@@ -1,0 +1,2697 @@
+{
+ "page": "Thep",
+ "cycle_key": "steel",
+ "audited_at": "2026-12-11",
+ "worktree": "wt-research-audit",
+ "tab_structure": {
+  "mt1": "Tổng quan ngành (00 Bản đồ ngành: th-05, th-cap-map)",
+  "mt2": "Bức tranh ngành (all 01 Toàn ngành, rebar 02, hrc 03, coat 04 CRC-tôn mạ-ống, china 05, policy 06 - 9 module)",
+  "mt14": "Tài chính ngành (fin 01: 22 chart; companies 02: th-60, th-03, consensus; valuation 03: pv-*, valuation-history, backtest)",
+  "mt7": "Chủ đề nóng (luồng tin, 9 chủ đề)",
+  "mtcy": "Chu kỳ ngành (s1..s5; 3 view all/long/coat)",
+  "hidden": "mt3, mt4, mt6 cũ và of-rest: giữ trong DOM, không hiển thị"
+ },
+ "charts": [
+  {
+   "id": "th-05 / steel-vc",
+   "tab": "mt1",
+   "sub_tab": "map (00 Bản đồ ngành)",
+   "title": "Chuỗi giá trị ngành thép + 4 chart cơ cấu",
+   "series": [],
+   "unit": "%/tỷ trọng",
+   "freq": "tĩnh",
+   "history": "không ghi kỳ",
+   "derived": null,
+   "data_source": "app/steel-chain.js; data/steel/capacity/plants.json",
+   "economic_meaning": "Vị trí mã niêm yết theo khâu quặng/than/phế -> BF-BOF/EAF -> XD/HRC -> tôn mạ/ống -> nội địa/XK",
+   "investment_question": "Mỗi mã nằm ở khâu nào, ăn spread nào",
+   "signal_type": "structural"
+  },
+  {
+   "id": "th-cap-map",
+   "tab": "mt1",
+   "sub_tab": "map",
+   "title": "Bản đồ năng lực sản xuất thép (nhà máy, công suất)",
+   "series": [
+    "công suất theo nhà máy"
+   ],
+   "unit": "triệu tấn/năm",
+   "freq": "tĩnh (changelog)",
+   "history": "theo checked_at",
+   "derived": null,
+   "data_source": "data/steel-capacity.js (STEEL_CAP); data/steel/capacity/plants.json",
+   "economic_meaning": "Cung: công suất BF/EAF/HRC, dự án mới",
+   "investment_question": "Ai thêm cung HRC/thép xây dựng, ai bị cạnh tranh",
+   "signal_type": "structural"
+  },
+  {
+   "id": "spk-rebar,spk-hrc,spk-ton,spk-ore,spk-bar,spk-coat,spk-exp,spk-pe,spk-spread,spk-hrc3,spk-us7210",
+   "tab": "mt2",
+   "sub_tab": "all/coat (ô số + sparkline)",
+   "title": "KPI sparkline: CB300, HRC SHFE, tôn lạnh, quặng, thép thanh, tôn mạ, XK, P/E, spread, HRC 3T, Mỹ 7210",
+   "series": [
+    "STEEL_PUBLIC.commodity/macro/sector_ratio"
+   ],
+   "unit": "đa đơn vị",
+   "freq": "ngày/tháng",
+   "history": "30 điểm cuối",
+   "derived": "YoY, 3T, P/E nhóm 281",
+   "data_source": "Thep/app/steel-dashboard.js:199; data/steel-public-data.js",
+   "economic_meaning": "Tóm tắt giá-chi phí-cầu-định giá",
+   "investment_question": "Chỉ báo nóng nhất của ngành",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "th-rb-29 (th-q-input)",
+   "tab": "mt2",
+   "sub_tab": "all (01 Đầu vào)",
+   "title": "Giá nguyên liệu đầu vào ngành thép (quặng DCE/spot/WB, than luyện cốc spot/FOB Úc, thép phế LME/HMS, rebar SHFE/spot/phôi)",
+   "series": [
+    "ore_dce",
+    "ore_spot(203221)",
+    "iron_ore_wb",
+    "coal_spot(203131)",
+    "coking_usd",
+    "scrap_lme",
+    "hms",
+    "rb_shfe",
+    "rebar_spot(203137)",
+    "billet_usd"
+   ],
+   "unit": "CNY/tấn; USD/tấn; USD/dmtu",
+   "freq": "ngày (Wi), tuần/tháng cộng gộp bằng ngày cuối kỳ; tham chiếu tháng",
+   "history": "Wi daily 2020-01..2026-12-04; WB 2015+; billet/coking/hms 2024..2026-05 (stale 7 tháng)",
+   "derived": "nút Ngày/Tuần/Tháng lấy GIÁ TRỊ CUỐI kỳ (steel-rebar-inputs.js:agg)",
+   "data_source": "data/steel/rebar/inputs-daily.js; data/raw/wi/steel-daily/*.json; data/steel/rebar/rebar-monitor.js",
+   "economic_meaning": "Chi phí lò cao (quặng, than) và lò điện (phế); spread biên gộp",
+   "investment_question": "Chi phí đầu vào đang nén/mở biên gộp HPG ra sao",
+   "signal_type": "leading",
+   "note": "Nguồn gốc của chỉ báo cycle ore_spot, coal_spot, thành phần spread"
+  },
+  {
+   "id": "th-q-prod / th-all-prod",
+   "tab": "mt2",
+   "sub_tab": "all (02 Sản xuất)",
+   "title": "Sản lượng sản xuất thép (VSA)",
+   "series": [
+    "VSA sản xuất"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "tháng/quý",
+   "history": "chưa kiểm",
+   "derived": "K.add trong steel-vsa.js:123",
+   "data_source": "app/steel-vsa.js:123 (SteelVSA.production); data/steel/vsa-products.js",
+   "economic_meaning": "Cung nội địa",
+   "investment_question": "Công suất đang chạy ở mức nào",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "th-19 / th-q-vsa",
+   "tab": "mt2",
+   "sub_tab": "all (03 Đầu ra)",
+   "title": "Tiêu thụ và xuất khẩu theo nhóm sản phẩm (VSA, 5 nhóm)",
+   "series": [
+    "rebar",
+    "hrc",
+    "crc",
+    "coat",
+    "pipe tiêu thụ + xuất khẩu"
+   ],
+   "unit": "tấn",
+   "freq": "quý",
+   "history": "2023-Q1..2026-Q3 (15 quý)",
+   "derived": null,
+   "data_source": "data/steel/vsa-products.js (STEEL_VSA_PRODUCTS)",
+   "economic_meaning": "Cầu nội địa và xuất khẩu theo sản phẩm",
+   "investment_question": "Nhóm sản phẩm nào đang tăng/giảm",
+   "signal_type": "coincident",
+   "note": "unverified: 2023-Q4"
+  },
+  {
+   "id": "th-xk-season",
+   "tab": "mt2",
+   "sub_tab": "all (03 Đầu ra)",
+   "title": "Xuất khẩu sắt thép theo tháng, so các năm",
+   "series": [
+    "steel_export"
+   ],
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2019-01..2026-11",
+   "derived": "chồng năm",
+   "data_source": "data/steel-public-data.js (macro.steel_export | export_markets.xk_total_wi)",
+   "economic_meaning": "Cầu ngoài, mùa vụ",
+   "investment_question": "XK đang cao/thấp hơn các năm trước",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "th-xk-mkt",
+   "tab": "mt2",
+   "sub_tab": "all (03 Đầu ra)",
+   "title": "Xuất khẩu sắt thép sang từng thị trường (17 nước)",
+   "series": [
+    "xk_us",
+    "xk_br",
+    "xk_it",
+    "xk_be",
+    "xk_es",
+    "xk_uk",
+    "xk_au",
+    "xk_cn",
+    "xk_kh",
+    "xk_in",
+    "xk_my",
+    "xk_kr",
+    "xk_jp",
+    "xk_id",
+    "xk_th",
+    "xk_tw",
+    "xk_tr"
+   ],
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2018-01..2026-10",
+   "derived": "cột chồng/% cơ cấu",
+   "data_source": "data/steel-public-data.js blocks.export_markets",
+   "economic_meaning": "Đa dạng hóa thị trường, rủi ro thuế",
+   "investment_question": "Thị trường nào thay Mỹ",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "th-xk-rank",
+   "tab": "mt2",
+   "sub_tab": "all (03)",
+   "title": "Thị trường xuất khẩu lớn nhất, N tháng đầu năm",
+   "series": [
+    "xk_* lũy kế"
+   ],
+   "unit": "triệu USD",
+   "freq": "tháng (lũy kế)",
+   "history": "năm hiện tại vs trước",
+   "derived": "xếp hạng",
+   "data_source": "data/steel-public-data.js",
+   "economic_meaning": "Cơ cấu XK",
+   "investment_question": "Top thị trường",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "th-xk-hrcus / th-xk-stack",
+   "tab": "mt2",
+   "sub_tab": "all (03)",
+   "title": "Xuất khẩu HRC/ thép theo nhóm sản phẩm (xếp chồng)",
+   "series": [
+    "xk theo nhóm"
+   ],
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "theo nguồn",
+   "derived": "cột chồng",
+   "data_source": "app/steel-export.js:145,167",
+   "economic_meaning": "Cơ cấu sản phẩm xuất khẩu",
+   "investment_question": "Nhóm nào dẫn XK",
+   "signal_type": "coincident",
+   "note": "chưa kiểm series chi tiết"
+  },
+  {
+   "id": "th-30",
+   "tab": "mt2",
+   "sub_tab": "all (03)",
+   "title": "Kim ngạch xuất nhập khẩu sắt thép theo tháng (chọn chuỗi Hải quan hoặc Hải quan qua WiData, XK/NK/mùa vụ)",
+   "series": [
+    "steel_export (Hải quan)",
+    "xk_total_wi",
+    "steel_import"
+   ],
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "XK 2019-01..2026-11 (95 điểm); WiData 2018-01..; NK 2023-01..2026-11 (47)",
+   "derived": "YoY (trục phải)",
+   "data_source": "data/steel-public-data.js; app/steel-export.js:108",
+   "economic_meaning": "Cán cân thương mại thép",
+   "investment_question": "Nhập khẩu có đang lấn nội địa; XK có bù cầu yếu",
+   "signal_type": "coincident",
+   "note": "Nguồn của chỉ báo cycle steel_export_usd; hai chuỗi lệch >0,5 triệu USD ở 15/95 tháng"
+  },
+  {
+   "id": "th-rb-21",
+   "tab": "mt2",
+   "sub_tab": "rebar (02 Thép xây dựng › Sản xuất)",
+   "title": "Sản lượng thép cán, thép thanh và thép góc",
+   "series": [
+    "steel_rolled (Wi #82123)",
+    "steel_bar (Wi #82124)"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "tháng",
+   "history": "2019-01..2026-10 (94)",
+   "derived": "YoY",
+   "data_source": "STEEL_REBAR.series.steel_rolled/steel_bar — Wi, KHÔNG phải bản NSO xlsx của STEEL_PUBLIC",
+   "economic_meaning": "Khối lượng sản xuất thép xây dựng và thép cán",
+   "investment_question": "Sản lượng đang tăng/giảm so cùng kỳ",
+   "signal_type": "coincident",
+   "note": "Nguồn gốc chỉ báo steel_rolled_vn nhưng KHÁC phiên bản dữ liệu (xem TH-01)"
+  },
+  {
+   "id": "th-rb-21v",
+   "tab": "mt2",
+   "sub_tab": "rebar › Sản xuất",
+   "title": "Sản lượng sản xuất và bán hàng thép xây dựng (VSA; chế độ sản xuất trừ bán hàng)",
+   "series": [
+    "VSA prod",
+    "VSA sales"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "tháng",
+   "history": "đến T3/2026 (nhãn gõ cứng steel-rebar.js:234)",
+   "derived": "prod - sales",
+   "data_source": "STEEL_REBAR (VSA)",
+   "economic_meaning": "Tồn kho thay đổi (proxy)",
+   "investment_question": "Sản xuất vượt bán hàng => tồn kho tăng",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-rb-22",
+   "tab": "mt2",
+   "sub_tab": "rebar › Đầu ra",
+   "title": "Cơ cấu tiêu thụ thép xây dựng: nội địa và xuất khẩu",
+   "series": [
+    "VSA dom",
+    "VSA exp"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "tháng",
+   "history": "đến T3/2026 (gõ cứng :256)",
+   "derived": "tỷ trọng",
+   "data_source": "STEEL_REBAR (VSA)",
+   "economic_meaning": "Phụ thuộc xuất khẩu",
+   "investment_question": "Cầu nội địa vs xuất khẩu",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "th-rb-23",
+   "tab": "mt2",
+   "sub_tab": "rebar › Đầu ra",
+   "title": "Bán hàng thép xây dựng (VSA hoặc NSO)",
+   "series": [
+    "VSA sales | NSO"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "tháng",
+   "history": "theo nguồn",
+   "derived": "YoY",
+   "data_source": "steel-rebar.js:72",
+   "economic_meaning": "Doanh thu = lượng x giá",
+   "investment_question": "Tăng trưởng lượng bán",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "th-rb-27",
+   "tab": "mt2",
+   "sub_tab": "rebar › Đầu ra",
+   "title": "Giá thép xây dựng theo thương hiệu (CB300: 9 hãng; CB240 HPG)",
+   "series": [
+    "cb300_hpg",
+    "cb300_viety",
+    "cb300_vduc",
+    "cb300_kyoei",
+    "cb300_vjs",
+    "cb300_pomina",
+    "cb300_vas",
+    "cb300_vsing",
+    "cb300_tungho",
+    "cb240_hpg"
+   ],
+   "unit": "nghìn đ/kg",
+   "freq": "tháng (cuối tháng)",
+   "history": "2023-01..2026-11 (46-47 điểm)",
+   "derived": null,
+   "data_source": "data/steel/rebar/rebar-monitor.js (STEEL_REBAR; scripts/build_steel_rebar.py)",
+   "economic_meaning": "ASP nội địa, sức mạnh định giá HPG",
+   "investment_question": "HPG có đang chiếm giá/thị phần",
+   "signal_type": "coincident",
+   "note": "9/10 hãng đứng yên Aug-Nov 2026 (CB300 HPG 14,21 suốt 5 tháng): nghi số cũ"
+  },
+  {
+   "id": "th-rb-28",
+   "tab": "mt2",
+   "sub_tab": "rebar › Đầu ra",
+   "title": "Giá thép xây dựng Việt Nam và Trung Quốc (chỉ số=100 hoặc giá tuyệt đối 2 trục)",
+   "series": [
+    "cb300_hpg",
+    "cn_rebar"
+   ],
+   "unit": "nghìn đ/kg; CNY/tấn",
+   "freq": "tháng cuối kỳ",
+   "history": "2023-04..2026-11 (44)",
+   "derived": "chỉ số tháng đầu = 100",
+   "data_source": "data/steel/rebar/rebar-monitor.js (STEEL_REBAR; scripts/build_steel_rebar.py)",
+   "economic_meaning": "Truyền dẫn giá TQ sang VN, chênh lệch nhập khẩu",
+   "investment_question": "Giá nội địa bám giá TQ ra sao",
+   "signal_type": "leading",
+   "note": "Nguồn chart của chỉ báo rebar_vn và (rebar TQ) thành phần spread"
+  },
+  {
+   "id": "th-rb-210",
+   "tab": "mt2",
+   "sub_tab": "rebar › Đầu ra · Chỉ báo nhu cầu",
+   "title": "Vốn đầu tư thực hiện từ ngân sách nhà nước (tháng/lũy kế) + YoY",
+   "series": [
+    "pub_inv",
+    "pub_inv_yoy"
+   ],
+   "unit": "nghìn tỷ đồng; %",
+   "freq": "tháng",
+   "history": "2019-01..2026-10 (94)",
+   "derived": "lũy kế từ T1",
+   "data_source": "STEEL_REBAR.series.pub_inv (NSO, Wi #76847)",
+   "economic_meaning": "Cầu xây dựng/hạ tầng",
+   "investment_question": "Đầu tư công kéo cầu thép xây dựng",
+   "signal_type": "leading",
+   "note": "Chưa có trong tab Chu kỳ"
+  },
+  {
+   "id": "th-rb-213",
+   "tab": "mt2",
+   "sub_tab": "rebar › Đầu ra",
+   "title": "Thị phần bán hàng thép xây dựng theo doanh nghiệp (VSA, 9T/2026 một kỳ)",
+   "series": [
+    "thị phần %"
+   ],
+   "unit": "%",
+   "freq": "lũy kế 9T/2026",
+   "history": "1 kỳ",
+   "derived": "snapshot (nhãn gõ cứng :289)",
+   "data_source": "STEEL_REBAR.meta (VSA)",
+   "economic_meaning": "Cạnh tranh, HPG ~ thị phần",
+   "investment_question": "Ai gom thị phần",
+   "signal_type": "structural"
+  },
+  {
+   "id": "th-17",
+   "tab": "mt2",
+   "sub_tab": "hrc (03 HRC)",
+   "title": "Bán hàng HRC của nhà sản xuất trong nước (quý | năm)",
+   "series": [
+    "VSA/VND/VietnamBiz bán HRC"
+   ],
+   "unit": "tấn",
+   "freq": "quý/năm",
+   "history": "2022-Q1..2026-Q3 (19 quý); năm 2017..",
+   "derived": "YoY; quý suy từ lũy kế",
+   "data_source": "data/steel/hrc/hrc-monitor.js (STEEL_HRC) + data/steel/hrc-sales.js",
+   "economic_meaning": "Thay thế nhập khẩu HRC",
+   "investment_question": "Dung Quất hút bao nhiêu thị phần",
+   "signal_type": "coincident",
+   "note": "Q1/2026 bản đầu 2,36 triệu tấn, sửa 2,48 (derived)"
+  },
+  {
+   "id": "th-hrc-hpg",
+   "tab": "mt2",
+   "sub_tab": "hrc",
+   "title": "Hòa Phát: sản lượng bán HRC nội địa và xuất khẩu",
+   "series": [
+    "sales_total",
+    "sales_domestic",
+    "sales_export"
+   ],
+   "unit": "triệu tấn",
+   "freq": "quý",
+   "history": "2021-Q1..(23 quý)",
+   "derived": "tách nội/xuất từ Q2/2024",
+   "data_source": "data/steel/hrc/hrc-monitor.js .hpg",
+   "economic_meaning": "Mix nội địa/XK của HPG",
+   "investment_question": "HPG phụ thuộc XK HRC bao nhiêu",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "th-hrc-px",
+   "tab": "mt2",
+   "sub_tab": "hrc",
+   "title": "Giá HRC Việt Nam và nhập khẩu (giá chào HPG, Formosa; CFR VN; SHFE quy USD) + mốc AD20",
+   "series": [
+    "hpg",
+    "fhs",
+    "cfr",
+    "SHFE hrc"
+   ],
+   "unit": "USD/tấn",
+   "freq": "theo lần chào / ngày",
+   "history": "2022-12..2026-12",
+   "derived": "SHFE quy USD theo tỷ giá cuối tháng, gồm VAT 13%",
+   "data_source": "STEEL_HRC.prices; STEEL_PUBLIC.commodity.hrc",
+   "economic_meaning": "Giá HRC, hiệu quả thuế CBPG",
+   "investment_question": "Giá nhập khẩu có dưới giá nội địa không",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-hrc-net / th-hrc-imp / th-hrc-uv / th-hrc-imp-cluster",
+   "tab": "mt2",
+   "sub_tab": "hrc",
+   "title": "Nhập khẩu, xuất khẩu và nhập khẩu ròng HRC (Comtrade; theo nước, đơn giá)",
+   "series": [
+    "tonnes",
+    "usd",
+    "world_tonnes",
+    "export_tonnes"
+   ],
+   "unit": "tấn; USD",
+   "freq": "tháng",
+   "history": "2018-01..(72 kỳ) HS 720810",
+   "derived": "ròng = NK - XK; đơn giá = USD/tấn",
+   "data_source": "STEEL_HRC.imports (UN Comtrade)",
+   "economic_meaning": "Áp lực nhập khẩu",
+   "investment_question": "Thuế có chặn được hàng nhập",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "th-hrc-mirror",
+   "tab": "mt2",
+   "sub_tab": "hrc",
+   "title": "Nhật, Hàn, Ấn Độ báo cáo xuất thép cán nóng sang Việt Nam",
+   "series": [
+    "mirror tonnes JP/KR/IN"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "tháng",
+   "history": "2018-01..(92-106 điểm)",
+   "derived": null,
+   "data_source": "STEEL_HRC.mirror (WiData)",
+   "economic_meaning": "Nguồn hàng nhập thay thế TQ",
+   "investment_question": "Nhập chuyển nguồn có lách thuế",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-hrc-cn",
+   "tab": "mt2",
+   "sub_tab": "hrc",
+   "title": "Trung Quốc báo cáo xuất thép cán nóng sang Việt Nam (giá trị, HS 7208+7225)",
+   "series": [
+    "cn_usd_m"
+   ],
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2018-01..(106)",
+   "derived": "YoY",
+   "data_source": "STEEL_HRC.mirror.cn_usd_m",
+   "economic_meaning": "Áp lực từ TQ",
+   "investment_question": "HRC TQ sang VN",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-hrc-uses",
+   "tab": "mt2",
+   "sub_tab": "hrc",
+   "title": "HRC được tiêu thụ ở đâu (sơ đồ)",
+   "series": [],
+   "unit": "",
+   "freq": "tĩnh",
+   "history": "-",
+   "derived": null,
+   "data_source": "steel-hrc.js:241 (gõ cứng, không có số)",
+   "economic_meaning": "Hạ nguồn HRC",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "note": "chưa có số xác thực về tỷ trọng (ghi trong chart)"
+  },
+  {
+   "id": "th-q-crc-vsa / th-q-coat-vsa / th-q-pipe-vsa (th-34..38)",
+   "tab": "mt2",
+   "sub_tab": "coat (04 CRC, tôn mạ & ống)",
+   "title": "Tiêu thụ và xuất khẩu CRC / tôn mạ / ống thép (VSA)",
+   "series": [
+    "consumption",
+    "exports theo nhóm"
+   ],
+   "unit": "tấn",
+   "freq": "quý",
+   "history": "2023-Q1..2026-Q3",
+   "derived": "YoY",
+   "data_source": "data/steel/vsa-products.js",
+   "economic_meaning": "Cầu tôn mạ/ống",
+   "investment_question": "Tôn mạ yếu hay hồi phục",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "th-18 (chHpgCoat) / th-q-coat-hpg",
+   "tab": "mt2",
+   "sub_tab": "coat",
+   "title": "Sản lượng bán tôn mạ, ống thép của Hòa Phát",
+   "series": [
+    "tôn mạ",
+    "ống"
+   ],
+   "unit": "triệu tấn",
+   "freq": "quý",
+   "history": "theo tin HPG",
+   "derived": "cột chồng",
+   "data_source": "data/steel/evidence.json (th-18)",
+   "economic_meaning": "Quy mô nhánh tôn mạ/ống HPG",
+   "investment_question": "HPG lấn thị phần HSG/NKG",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "th-21 (chHrc) / th-q-flat",
+   "tab": "mt2",
+   "sub_tab": "coat",
+   "title": "Giá HRC, thép mạ và tôn (chỉ số T2/2024=100)",
+   "series": [
+    "hrc",
+    "galv_cn",
+    "ton_lanh"
+   ],
+   "unit": "chỉ số",
+   "freq": "tháng cuối kỳ",
+   "history": "2024-01..2026-12",
+   "derived": "chỉ số gốc T2/2024",
+   "data_source": "data/steel-public-data.js commodity",
+   "economic_meaning": "Chênh giá đầu vào/đầu ra tôn mạ",
+   "investment_question": "Biên tôn mạ bị ép hay mở",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-42 / th-q-coat-sp",
+   "tab": "mt2",
+   "sub_tab": "coat",
+   "title": "Chênh tôn lạnh - HRC (ước, triệu đ/tấn)",
+   "series": [
+    "ton_lanh (Wi 74143)",
+    "hrc SHFE",
+    "usdvnd",
+    "cny_usd"
+   ],
+   "unit": "triệu đ/tấn",
+   "freq": "tháng",
+   "history": "2025-01..2026-12 (usdvnd 24)",
+   "derived": "tôn quy tấn (0,45 mm x 7.850 kg/m3) - HRC x tỷ giá",
+   "data_source": "data/steel-public-data.js",
+   "economic_meaning": "Biên gộp tôn mạ (HSG, NKG, VGS)",
+   "investment_question": "Spread tôn-HRC đang rộng hay hẹp",
+   "signal_type": "leading",
+   "note": "HRC chưa gồm cước, thuế CBPG; giá tôn bán lẻ có VAT"
+  },
+  {
+   "id": "th-32 / th-q-us",
+   "tab": "mt2",
+   "sub_tab": "coat",
+   "title": "Mỹ nhập khẩu tôn mạ (HS 7210) từ Việt Nam",
+   "series": [
+    "us_imp_7210"
+   ],
+   "unit": "USD (hiển thị triệu USD)",
+   "freq": "tháng",
+   "history": "2019-01..2026-09 (86)",
+   "derived": "-",
+   "data_source": "data/steel-public-data.js macro.us_imp_7210 (Wi bảng 312)",
+   "economic_meaning": "Rào cản thuế Mỹ",
+   "investment_question": "Thị trường Mỹ đã đóng",
+   "signal_type": "coincident",
+   "note": "7/2026 để trống; 5/2026 = 12,84 triệu USD (đột biến)"
+  },
+  {
+   "id": "th-cn-01",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Sản lượng thép thô Trung Quốc và thế giới (worldsteel)",
+   "series": [
+    "ws_cn_crude",
+    "ws_world_crude"
+   ],
+   "unit": "triệu tấn",
+   "freq": "tháng",
+   "history": "2022-01..2026-10",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-17/18/19",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Nhập khẩu quặng sắt, than (khối lượng) và đơn giá NK bình quân",
+   "series": [
+    "gacc_ore",
+    "gacc_coal",
+    "gacc_ore_px",
+    "gacc_coal_px"
+   ],
+   "unit": "triệu tấn; USD/tấn",
+   "freq": "tháng",
+   "history": "2018-01..2026-10",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-10/12",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Giá trị nhập khẩu quặng kim loại, phế; than",
+   "series": [
+    "cn_ore_scrap_val",
+    "cn_coal_val"
+   ],
+   "unit": "tỷ USD",
+   "freq": "tháng",
+   "history": "2018-01..2026-10",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-11/13",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Nguồn nhập quặng/than theo nước (giá trị)",
+   "series": [
+    "ore_from_*",
+    " coal_from_*"
+   ],
+   "unit": "tỷ USD",
+   "freq": "tháng",
+   "history": "2015-01..2026-10",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-14/15",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Sản lượng quặng sắt thô nội địa, than cốc",
+   "series": [
+    "cn_ore",
+    "cn_coke"
+   ],
+   "unit": "triệu tấn",
+   "freq": "tháng",
+   "history": "2010-02..2026-10",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-16",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Giá quặng sắt, than cốc, thép phế tại Trung Quốc (3 năm)",
+   "series": [
+    "px_ore(iron_ore_cny)",
+    " px_coke(coke)",
+    " px_scrap(scrap) từ STEEL_PUBLIC"
+   ],
+   "unit": "CNY/tấn (nhãn) - scrap thực là USD/tấn",
+   "freq": "tháng",
+   "history": "2024-01..2026-12",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading",
+   "note": "xem TH-14: nhãn đơn vị sai cho thép phế, spanGaps=true"
+  },
+  {
+   "id": "th-cn-20/21/22/25/26/27/28/29",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Sản lượng thép thô, gang, thành phẩm, thanh vằn, dây, băng, CRC, ống hàn (NBS)",
+   "series": [
+    "cn_crude",
+    "cn_pig",
+    "cn_rolled",
+    "cn_rebar",
+    "cn_wire",
+    "cn_strip",
+    "cn_crc",
+    "cn_pipe"
+   ],
+   "unit": "triệu tấn",
+   "freq": "tháng",
+   "history": "2010..2026-10",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-23/24",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Thép thô, gang bình quân ngày - CISA doanh nghiệp trọng điểm",
+   "series": [
+    "cisa_crude_daily",
+    "cisa_pig_daily"
+   ],
+   "unit": "nghìn tấn/ngày",
+   "freq": "tháng",
+   "history": "2026-01-20..2026-11-20 (31 kỳ 10 ngày, chỉ ~1 năm)",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-30/31",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Tồn kho thép tại DN trọng điểm CISA (mùa vụ + heatmap)",
+   "series": [
+    "cisa_inv"
+   ],
+   "unit": "triệu tấn",
+   "freq": "tháng",
+   "history": "2026-01-20..2026-11-20 (31 kỳ)",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-40/41/42",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Bất động sản/hạ tầng TQ: diện tích khởi công-đang xây-hoàn công, đầu tư (lũy kế YoY)",
+   "series": [
+    "re_*_yoy",
+    " re_inv_yoy",
+    " infra_yoy",
+    " re_start"
+   ],
+   "unit": "%; triệu m2",
+   "freq": "tháng",
+   "history": "2012-02..2026-10",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-43/45",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Sản lượng xi măng, xe cơ giới TQ",
+   "series": [
+    "cn_cement",
+    "cn_auto"
+   ],
+   "unit": "triệu tấn; triệu xe",
+   "freq": "tháng",
+   "history": "2010-02..2026-10",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-44/46",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Thép thô/IIP/ô tô YoY; PMI sản xuất",
+   "series": [
+    "cn_crude_yoy",
+    "iip_yoy",
+    "auto_iip_yoy",
+    "pmi"
+   ],
+   "unit": "%; điểm",
+   "freq": "tháng",
+   "history": "2012..2026-11",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-58..63",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Xuất/nhập/ròng thép thành phẩm TQ (khối lượng), đơn giá, nhóm sản phẩm XK, XK than cốc (GACC)",
+   "series": [
+    "gacc_exp",
+    "gacc_imp",
+    "gacc_net",
+    "gacc_exp_px",
+    "gacc_imp_px",
+    "gacc_exp_flat/bar/sec/wire",
+    "gacc_coke_exp"
+   ],
+   "unit": "triệu tấn; USD/tấn",
+   "freq": "tháng",
+   "history": "2018-01..2026-10",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-50/51/52",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Giá trị XK/NK/ròng sắt thép TQ (Wi)",
+   "series": [
+    "cn_exp_val",
+    "cn_imp_val",
+    "cn_net_val"
+   ],
+   "unit": "tỷ USD",
+   "freq": "tháng",
+   "history": "2018-01..2026-10",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-53/54",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "Thị trường nhập HRC (7208), thép mạ (7210) từ TQ (xếp hạng)",
+   "series": [
+    "rank_7208",
+    "rank_7210"
+   ],
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "kỳ gần nhất",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "th-cn-55/56/57",
+   "tab": "mt2",
+   "sub_tab": "china (05 Thép Trung Quốc)",
+   "title": "TQ xuất sang VN theo sản phẩm; VN nhập từ TQ; tỷ trọng TQ trong NK sắt thép VN",
+   "series": [
+    "cn2vn_*",
+    "vn_imp_cn",
+    "vn_share_cn"
+   ],
+   "unit": "triệu USD; %",
+   "freq": "tháng",
+   "history": "2015-01..2026-10",
+   "derived": null,
+   "data_source": "data/steel/china/china-steel.js (STEEL_CN, Wi + CISA + GACC)",
+   "economic_meaning": "Cung/cầu/tồn kho/xuất khẩu của thị trường giá tham chiếu (TQ) quyết định giá thép và nguyên liệu VN",
+   "investment_question": "TQ đang xuất khẩu thêm hay giảm cung, nhu cầu BĐS/hạ tầng TQ",
+   "signal_type": "leading"
+  },
+  {
+   "id": "1.1 th-50",
+   "tab": "mt2",
+   "sub_tab": "policy (06 Chính sách)",
+   "title": "Thuế chống bán phá giá thép nhập khẩu đang áp dụng",
+   "series": [
+    "rows trong module"
+   ],
+   "unit": "%",
+   "freq": "sự kiện/năm",
+   "history": "as_of 2026-12-02",
+   "derived": null,
+   "data_source": "data/steel-policy.js (scripts/build_steel_policy.py), app/steel-policy.js",
+   "economic_meaning": "Chính sách đánh vào doanh thu, biên, sản lượng",
+   "investment_question": "Rào cản thương mại/cầu công thay đổi ra sao",
+   "signal_type": "structural"
+  },
+  {
+   "id": "1.2 th-cs-02",
+   "tab": "mt2",
+   "sub_tab": "policy (06 Chính sách)",
+   "title": "Sản lượng bán hàng HRC toàn ngành theo quý và các mốc thuế",
+   "series": [
+    "rows trong module"
+   ],
+   "unit": "triệu tấn",
+   "freq": "sự kiện/năm",
+   "history": "as_of 2026-12-02",
+   "derived": null,
+   "data_source": "data/steel-policy.js (scripts/build_steel_policy.py), app/steel-policy.js",
+   "economic_meaning": "Chính sách đánh vào doanh thu, biên, sản lượng",
+   "investment_question": "Rào cản thương mại/cầu công thay đổi ra sao",
+   "signal_type": "structural"
+  },
+  {
+   "id": "1.3 th-52",
+   "tab": "mt2",
+   "sub_tab": "policy (06 Chính sách)",
+   "title": "Biện pháp phòng vệ còn hiệu lực và vụ đang mở tại VN (gantt)",
+   "series": [
+    "rows trong module"
+   ],
+   "unit": "ngày",
+   "freq": "sự kiện/năm",
+   "history": "as_of 2026-12-02",
+   "derived": null,
+   "data_source": "data/steel-policy.js (scripts/build_steel_policy.py), app/steel-policy.js",
+   "economic_meaning": "Chính sách đánh vào doanh thu, biên, sản lượng",
+   "investment_question": "Rào cản thương mại/cầu công thay đổi ra sao",
+   "signal_type": "structural"
+  },
+  {
+   "id": "2.1 th-51",
+   "tab": "mt2",
+   "sub_tab": "policy (06 Chính sách)",
+   "title": "Tổng thuế Mỹ áp lên thép VN theo doanh nghiệp (Mục 232 + CBPG)",
+   "series": [
+    "rows trong module"
+   ],
+   "unit": "%",
+   "freq": "sự kiện/năm",
+   "history": "as_of 2026-12-02",
+   "derived": null,
+   "data_source": "data/steel-policy.js (scripts/build_steel_policy.py), app/steel-policy.js",
+   "economic_meaning": "Chính sách đánh vào doanh thu, biên, sản lượng",
+   "investment_question": "Rào cản thương mại/cầu công thay đổi ra sao",
+   "signal_type": "structural"
+  },
+  {
+   "id": "2.2 th-cs-05",
+   "tab": "mt2",
+   "sub_tab": "policy (06 Chính sách)",
+   "title": "Thuế CBPG EU với thép cán nguội theo nước",
+   "series": [
+    "rows trong module"
+   ],
+   "unit": "%",
+   "freq": "sự kiện/năm",
+   "history": "as_of 2026-12-02",
+   "derived": null,
+   "data_source": "data/steel-policy.js (scripts/build_steel_policy.py), app/steel-policy.js",
+   "economic_meaning": "Chính sách đánh vào doanh thu, biên, sản lượng",
+   "investment_question": "Rào cản thương mại/cầu công thay đổi ra sao",
+   "signal_type": "structural"
+  },
+  {
+   "id": "2.3 th-cs-06",
+   "tab": "mt2",
+   "sub_tab": "policy (06 Chính sách)",
+   "title": "Phần phát thải CBAM phải mua theo năm",
+   "series": [
+    "rows trong module"
+   ],
+   "unit": "%",
+   "freq": "sự kiện/năm",
+   "history": "as_of 2026-12-02",
+   "derived": null,
+   "data_source": "data/steel-policy.js (scripts/build_steel_policy.py), app/steel-policy.js",
+   "economic_meaning": "Chính sách đánh vào doanh thu, biên, sản lượng",
+   "investment_question": "Rào cản thương mại/cầu công thay đổi ra sao",
+   "signal_type": "structural"
+  },
+  {
+   "id": "2.4 th-cs-07",
+   "tab": "mt2",
+   "sub_tab": "policy (06 Chính sách)",
+   "title": "Vụ việc phòng vệ với thép VN ở thị trường khác (gantt)",
+   "series": [
+    "rows trong module"
+   ],
+   "unit": "ngày",
+   "freq": "sự kiện/năm",
+   "history": "as_of 2026-12-02",
+   "derived": null,
+   "data_source": "data/steel-policy.js (scripts/build_steel_policy.py), app/steel-policy.js",
+   "economic_meaning": "Chính sách đánh vào doanh thu, biên, sản lượng",
+   "investment_question": "Rào cản thương mại/cầu công thay đổi ra sao",
+   "signal_type": "structural"
+  },
+  {
+   "id": "3.1 th-cs-08",
+   "tab": "mt2",
+   "sub_tab": "policy (06 Chính sách)",
+   "title": "Vốn đầu tư NSNN lũy kế từ đầu năm",
+   "series": [
+    "rows trong module"
+   ],
+   "unit": "nghìn tỷ đ",
+   "freq": "sự kiện/năm",
+   "history": "as_of 2026-12-02",
+   "derived": null,
+   "data_source": "data/steel-policy.js (scripts/build_steel_policy.py), app/steel-policy.js",
+   "economic_meaning": "Chính sách đánh vào doanh thu, biên, sản lượng",
+   "investment_question": "Rào cản thương mại/cầu công thay đổi ra sao",
+   "signal_type": "structural"
+  },
+  {
+   "id": "3.2 th-cs-09",
+   "tab": "mt2",
+   "sub_tab": "policy (06 Chính sách)",
+   "title": "Sản lượng thép so mục tiêu 2030 (QĐ 261)",
+   "series": [
+    "rows trong module"
+   ],
+   "unit": "triệu tấn",
+   "freq": "sự kiện/năm",
+   "history": "as_of 2026-12-02",
+   "derived": null,
+   "data_source": "data/steel-policy.js (scripts/build_steel_policy.py), app/steel-policy.js",
+   "economic_meaning": "Chính sách đánh vào doanh thu, biên, sản lượng",
+   "investment_question": "Rào cản thương mại/cầu công thay đổi ra sao",
+   "signal_type": "structural"
+  },
+  {
+   "id": "steel-fin-pnl",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Doanh thu và lợi nhuận theo nhóm",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-season",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Tính mùa vụ của lợi nhuận theo quý (heatmap năm x quý)",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-breadth",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Tăng trưởng lợi nhuận lan rộng hay tập trung",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-margin",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Biên lợi nhuận theo thời gian (gộp, EBITDA, EBIT, LNST)",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-cost",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Cơ cấu chi phí trên 100 đồng doanh thu",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-capex",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "CAPEX theo nhóm",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-intensity",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Cường độ đầu tư (CAPEX/KH, /DT, /TS, /CFO)",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-cip",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "XDCB dở dang theo nhóm",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-funding",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "CAPEX được tài trợ bằng nguồn nào",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-recv",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Phải thu khách hàng theo nhóm",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-dso",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Số ngày thu tiền DSO",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-conversion",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Lợi nhuận chuyển thành tiền (CFO/EBITDA, CFO/LNST)",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-debt",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Cơ cấu nợ vay",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-leverage",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Đòn bẩy tài chính",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-interest",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Chi phí vay và khả năng trả lãi",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-fcf",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Dòng tiền tự do và phân phối cho cổ đông",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-levdist",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Phân bố doanh nghiệp theo đòn bẩy",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-returns",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "ROE, ROA, ROIC",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-dupont",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Phân rã ROE (DuPont)",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-roic-cycle",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "ROIC và chu kỳ vốn",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-map",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Bản đồ hiệu quả vốn (nợ ròng/EBITDA vs ROIC)",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "steel-fin-pool",
+   "tab": "mt14",
+   "sub_tab": "fin (01 Tài chính ngành)",
+   "title": "Vốn đầu tư so với lợi nhuận tạo ra",
+   "series": [
+    "8 mã gộp theo 3 nhóm"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q? .. 2026Q3 (31 kỳ)",
+   "derived": "tỷ số nhóm = tổng tử / tổng mẫu",
+   "data_source": "data/steel-financials.json (STEEL_FIN; VNDirect finfo; scripts/build_steel_financials.py)",
+   "economic_meaning": "Earnings quality, đòn bẩy, vốn",
+   "investment_question": "Doanh nghiệp tạo lợi nhuận và tiền thế nào qua chu kỳ",
+   "signal_type": "confirmation",
+   "note": "LNST gộp 8 mã: HPG chiếm 75-101% thay đổi LNST mỗi quý (data/cycle/steel.json views.all.fin)"
+  },
+  {
+   "id": "th-03 chSectorVal",
+   "tab": "mt14",
+   "sub_tab": "companies (02)",
+   "title": "P/B các nhóm thép theo phiên (P/E trong bảng)",
+   "series": [
+    "281 Thép XD & HRC (HPG,POM,TVN)",
+    "282 Tôn mạ & ống",
+    "283 Thương mại thép"
+   ],
+   "unit": "lần",
+   "freq": "mỗi 5 phiên",
+   "history": "2024-01-02..2026-12-09 (726 điểm)",
+   "derived": "tổng vốn hóa / tổng vốn chủ",
+   "data_source": "data/steel-public-data.js blocks.sector_ratio (VNDirect); app/steel-dashboard.js:199",
+   "economic_meaning": "Định giá nhóm",
+   "investment_question": "Nhóm nào đang rẻ so lịch sử",
+   "signal_type": "confirmation",
+   "note": "P/E 2024-01 = 85 (nhóm 281), 203 (282): N/M, không phải tín hiệu"
+  },
+  {
+   "id": "sector-co-dash",
+   "tab": "mt14",
+   "sub_tab": "companies (02)",
+   "title": "Dashboard doanh nghiệp (sector-companies.js)",
+   "series": [
+    "8 mã"
+   ],
+   "unit": "-",
+   "freq": "ngày",
+   "history": "-",
+   "derived": null,
+   "data_source": "app/sector-companies.js:98",
+   "economic_meaning": "So sánh mã",
+   "investment_question": "-",
+   "signal_type": "confirmation",
+   "note": "chưa kiểm"
+  },
+  {
+   "id": "sector-cs-pb / sector-cs-pbgroup / sector-cs-lnst / sector-cs-rec",
+   "tab": "mt14",
+   "sub_tab": "companies (02) › Consensus CTCK",
+   "title": "P/B ngành theo tuần; P/B nhóm; LNST 2026F consensus; khuyến nghị CTCK",
+   "series": [
+    "P/B",
+    "lnst26f",
+    "gmt",
+    "rec"
+   ],
+   "unit": "lần; tỷ đồng; nghìn đ",
+   "freq": "tuần/ngày",
+   "history": "as_of 2026-12-09 (cửa sổ 180 ngày)",
+   "derived": "pe_fwd = vốn hóa / LNST26F trung vị",
+   "data_source": "data/consensus-steel.js (WiData co_reports)",
+   "economic_meaning": "Kỳ vọng sell-side",
+   "investment_question": "Thị trường đã định giá bao nhiêu",
+   "signal_type": "confirmation",
+   "note": "Forecast (lnst26f/lnst27f) hiển thị cùng thực tế; HPG 23/23 MUA"
+  },
+  {
+   "id": "financial-comparison (bảng)",
+   "tab": "mt14",
+   "sub_tab": "companies (02)",
+   "title": "Bảng so sánh tài chính năm/quý gần nhất (tìm kiếm, lọc nhóm)",
+   "series": [
+    "company-quarterly / comparison"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "năm/quý",
+   "history": "-",
+   "derived": null,
+   "data_source": "data/company-comparison.js; data/company-quarterly.js",
+   "economic_meaning": "So sánh",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "pv-pb_roe",
+   "tab": "mt14",
+   "sub_tab": "valuation (03)",
+   "title": "P/B so với ROE + hồi quy ngành",
+   "series": [
+    "pb",
+    "roe TTM"
+   ],
+   "unit": "lần; %",
+   "freq": "ngày/TTM",
+   "history": "-",
+   "derived": "hồi quy tuyến tính 8 mã",
+   "data_source": "app/peer-valuation.js (STEEL_FIN + COMPANY_VALUATION)",
+   "economic_meaning": "Định giá tương đối chất lượng",
+   "investment_question": "Mã nào rẻ so ROE",
+   "signal_type": "confirmation",
+   "note": "N=8, HPG ~88% vốn hóa; ROE ở đỉnh chu kỳ"
+  },
+  {
+   "id": "pv-gm_roe",
+   "tab": "mt14",
+   "sub_tab": "valuation (03)",
+   "title": "Biên gộp so với ROE",
+   "series": [
+    "gm TTM",
+    "roe"
+   ],
+   "unit": "%",
+   "freq": "TTM",
+   "history": "-",
+   "derived": null,
+   "data_source": "app/peer-valuation.js",
+   "economic_meaning": "Chất lượng biên",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "pv-yield",
+   "tab": "mt14",
+   "sub_tab": "valuation (03)",
+   "title": "Lợi suất lợi nhuận (1/PE) tách cổ tức tiền và lợi nhuận giữ lại",
+   "series": [
+    "ey",
+    "dy"
+   ],
+   "unit": "%",
+   "freq": "TTM",
+   "history": "-",
+   "derived": null,
+   "data_source": "app/peer-valuation.js",
+   "economic_meaning": "Lợi suất",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "pv-pe_evcf",
+   "tab": "mt14",
+   "sub_tab": "valuation (03)",
+   "title": "P/E TTM và EV/dòng tiền (FCF = CFO-CAPEX, âm thì ghi \"âm\")",
+   "series": [
+    "pe",
+    "ev/fcf"
+   ],
+   "unit": "lần",
+   "freq": "TTM",
+   "history": "-",
+   "derived": null,
+   "data_source": "app/peer-valuation.js",
+   "economic_meaning": "Định giá dòng tiền",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "valuation-history",
+   "tab": "mt14",
+   "sub_tab": "valuation (03)",
+   "title": "P/E, P/B từng mã theo ngày từ 2018 (bỏ P/E>60, P/B>10)",
+   "series": [
+    "pe",
+    "pb 8 mã"
+   ],
+   "unit": "lần",
+   "freq": "ngày",
+   "history": "2018..2026-12-09",
+   "derived": null,
+   "data_source": "data/valuation-daily/steel.js; app/valuation-history-chart.js",
+   "economic_meaning": "Định giá lịch sử",
+   "investment_question": "Mã đang ở phân vị nào so 5 năm",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "vbt-* (valuation-backtest)",
+   "tab": "mt14",
+   "sub_tab": "valuation (03)",
+   "title": "Backtest định giá ngành: percentile 60T của P/B, bucket, lift, OOS, chiến lược, mô hình logit",
+   "series": [
+    "series.pb/pe/pe_norm/pb_resid",
+    "fwd",
+    "fwd_ex",
+    "buckets",
+    "oos",
+    "strategy"
+   ],
+   "unit": "lần; %",
+   "freq": "tháng",
+   "history": "2017-12-29..2026-12-08 (109 tháng)",
+   "derived": "percentile PIT mid-rank 60 tháng",
+   "data_source": "data/valuation-backtest/steel.json (vbt-3.0); app/valuation-backtest.js",
+   "economic_meaning": "Bằng chứng lịch sử định giá -> lợi suất",
+   "investment_question": "P/B thấp có báo trước alpha không",
+   "signal_type": "confirmation",
+   "note": "snapshot reliability = insufficient; PIT cấp 2"
+  },
+  {
+   "id": "th-news (luồng tin + Chủ đề đang theo dõi)",
+   "tab": "mt7",
+   "sub_tab": "-",
+   "title": "Tin ngành (30 bài, 32 sự kiện) và chủ đề theo dõi",
+   "series": [
+    "articles",
+    "events",
+    "topics"
+   ],
+   "unit": "-",
+   "freq": "sự kiện",
+   "history": "updated 2026-11-28",
+   "derived": null,
+   "data_source": "data/steel/news.json -> data/steel-news.js; app/steel-news.js",
+   "economic_meaning": "Catalyst, rủi ro",
+   "investment_question": "Điều gì sắp xảy ra",
+   "signal_type": "risk"
+  },
+  {
+   "id": "th-10 chInput / th-16 chInputRb / th-11 chCrudeCn / th-13 chSteelOut / th-20 chRebar / th-15 chHpgVol / th-30-old chTrade",
+   "tab": "mt2",
+   "sub_tab": "of-rest (ẩn, không xóa)",
+   "title": "Chart cũ (chỉ số quặng-than-phế T2/2024=100; thép thô TQ; sản lượng thép cán & XD; giá CB300; HPG bán hàng + NK; XNK)",
+   "series": [
+    "STEEL_PUBLIC.*"
+   ],
+   "unit": "đa đơn vị",
+   "freq": "tháng",
+   "history": "xem từng thẻ",
+   "derived": null,
+   "data_source": "Thep/index.html:160-188 (SVG engine); app/steel-dashboard.js",
+   "economic_meaning": "Bản cũ, đã thay bằng th-rb-29/th-rb-21/th-rb-27/th-30",
+   "investment_question": "-",
+   "signal_type": "n/a",
+   "note": "giữ trong fold, không đề xuất bỏ; th-13 dùng STEEL_PUBLIC (NSO xlsx), th-rb-21 dùng Wi"
+  },
+  {
+   "id": "cy-head verdict",
+   "tab": "mtcy",
+   "sub_tab": "s1 Vị trí trong chu kỳ",
+   "title": "Kết luận pha + dải tăng trưởng 3T so cùng kỳ",
+   "series": [
+    "steel_rolled yoy3m",
+    "g3",
+    "d",
+    "phase"
+   ],
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2018-01..2026-11 (106 tháng; 18 unclear, 34 expansion, 21 slowdown, 23 stable, 8 contraction, 3 recovery)",
+   "derived": "yoy3m; vùng chết MAD expanding",
+   "data_source": "data/cycle/steel.json + data/cycle/steel-research.json; scripts/cycle_configs/steel.py; app/sector-cycle.js",
+   "economic_meaning": "Pha sản lượng thép cán",
+   "investment_question": "Ngành đang ở pha nào",
+   "signal_type": "coincident",
+   "note": "Pha chỉ do sản lượng NSO điều khiển"
+  },
+  {
+   "id": "cy-growth",
+   "tab": "mtcy",
+   "sub_tab": "s1",
+   "title": "Biểu đồ tăng trưởng + nền pha (3 view: Toàn ngành, Thép XD, Tôn mạ & ống - view coat no_phase)",
+   "series": [
+    "steel_rolled",
+    "steel_bar",
+    "steel_export"
+   ],
+   "unit": "nghìn tấn; triệu USD",
+   "freq": "tháng",
+   "history": "2018-01..2026-11",
+   "derived": null,
+   "data_source": "data/cycle/steel.json + data/cycle/steel-research.json; scripts/cycle_configs/steel.py; app/sector-cycle.js",
+   "economic_meaning": "-",
+   "investment_question": "-",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-d-* (s2 Động lực)",
+   "tab": "mtcy",
+   "sub_tab": "s2 Động lực chu kỳ",
+   "title": "Chuỗi driver: d_inputs -> d_price -> d_volume -> d_margin -> d_earn",
+   "series": [
+    "6 chỉ báo"
+   ],
+   "unit": "-",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "scripts/cycle_configs/steel.py drivers",
+   "economic_meaning": "Chuỗi kinh tế nguyên liệu->giá->lượng->biên->LN",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "note": "d_earn.indicators = []"
+  },
+  {
+   "id": "cy-c-spread_rebar_cn",
+   "tab": "mtcy",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo spread_rebar_cn (mức/YoY/z-score/phân vị/mùa vụ)",
+   "series": [
+    "spread_rebar_cn"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "transform theo config",
+   "data_source": "data/cycle/steel.json + data/cycle/steel-research.json; scripts/cycle_configs/steel.py; app/sector-cycle.js",
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "Chỉ báo có báo trước LN",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-c-ore_spot",
+   "tab": "mtcy",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo ore_spot (mức/YoY/z-score/phân vị/mùa vụ)",
+   "series": [
+    "ore_spot"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "transform theo config",
+   "data_source": "data/cycle/steel.json + data/cycle/steel-research.json; scripts/cycle_configs/steel.py; app/sector-cycle.js",
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "Chỉ báo có báo trước LN",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-c-coal_spot",
+   "tab": "mtcy",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo coal_spot (mức/YoY/z-score/phân vị/mùa vụ)",
+   "series": [
+    "coal_spot"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "transform theo config",
+   "data_source": "data/cycle/steel.json + data/cycle/steel-research.json; scripts/cycle_configs/steel.py; app/sector-cycle.js",
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "Chỉ báo có báo trước LN",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-c-rebar_vn",
+   "tab": "mtcy",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo rebar_vn (mức/YoY/z-score/phân vị/mùa vụ)",
+   "series": [
+    "rebar_vn"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "transform theo config",
+   "data_source": "data/cycle/steel.json + data/cycle/steel-research.json; scripts/cycle_configs/steel.py; app/sector-cycle.js",
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "Chỉ báo có báo trước LN",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-c-steel_rolled_vn",
+   "tab": "mtcy",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo steel_rolled_vn (mức/YoY/z-score/phân vị/mùa vụ)",
+   "series": [
+    "steel_rolled_vn"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "transform theo config",
+   "data_source": "data/cycle/steel.json + data/cycle/steel-research.json; scripts/cycle_configs/steel.py; app/sector-cycle.js",
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "Chỉ báo có báo trước LN",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-c-steel_export_usd",
+   "tab": "mtcy",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo steel_export_usd (mức/YoY/z-score/phân vị/mùa vụ)",
+   "series": [
+    "steel_export_usd"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "transform theo config",
+   "data_source": "data/cycle/steel.json + data/cycle/steel-research.json; scripts/cycle_configs/steel.py; app/sector-cycle.js",
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "Chỉ báo có báo trước LN",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-d-validation",
+   "tab": "mtcy",
+   "sub_tab": "s4 Kiểm định",
+   "title": "Chỉ báo nào báo trước lợi nhuận (forest r, CI95, p Holm; 3 target x 6 chỉ báo x 2 view)",
+   "series": [
+    "validation.items (30)"
+   ],
+   "unit": "r",
+   "freq": "quý",
+   "history": "n=10..27 quý (24/30 mẫu nhỏ)",
+   "derived": "Pearson + NW HAC + bootstrap khối; Holm",
+   "data_source": "data/cycle/steel.json + data/cycle/steel-research.json; scripts/cycle_configs/steel.py; app/sector-cycle.js",
+   "economic_meaning": "Bằng chứng",
+   "investment_question": "-",
+   "signal_type": "confirmation",
+   "note": "3/30 supported (ore_spot x2 revenue, steel_export_usd revenue)"
+  },
+  {
+   "id": "cy-d-contrib / cy-c-q-*",
+   "tab": "mtcy",
+   "sub_tab": "s4",
+   "title": "Lợi nhuận thay đổi nhờ cả nhóm hay vài mã; lưới chart BCTC quý (doanh thu, gộp, LNST, biên)",
+   "series": [
+    "views.all.fin (8 mã)"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "quý",
+   "history": "2018..2026Q3",
+   "derived": null,
+   "data_source": "data/cycle/steel.json + data/cycle/steel-research.json; scripts/cycle_configs/steel.py; app/sector-cycle.js",
+   "economic_meaning": "Chất lượng/độ rộng LN",
+   "investment_question": "HPG chi phối bao nhiêu",
+   "signal_type": "confirmation",
+   "note": "Q1/2026 top_share=1,01; Q3/2026 contrib"
+  },
+  {
+   "id": "cy-s5 (backtest, event study, rổ EW/cap/liq, so VN-Index, capacity)",
+   "tab": "mtcy",
+   "sub_tab": "s5 Chu kỳ cổ phiếu và backtest",
+   "title": "Chu kỳ cổ phiếu: rổ 8 mã vs VN-Index, event study theo tín hiệu pha, backtest trạng thái",
+   "series": [
+    "ew_price",
+    "cap_price",
+    "liq_price",
+    "vnindex",
+    "phase_backtest",
+    "survivorship"
+   ],
+   "unit": "chỉ số; %",
+   "freq": "ngày",
+   "history": "2016-01-29..2026-12-09",
+   "derived": null,
+   "data_source": "data/cycle/steel-research.json",
+   "economic_meaning": "Cổ phiếu có phản ánh pha không",
+   "investment_question": "Mua theo pha có alpha không",
+   "signal_type": "confirmation",
+   "note": "phase_backtest nhiều ô insufficient (n<12 hoặc <5 episode); không có mã hủy niêm yết"
+  }
+ ],
+ "tables": [
+  {
+   "id": "th-04",
+   "tab": "mt1 (ẩn trong of-rest)",
+   "title": "Doanh nghiệp theo dõi: mã, nhóm, mô hình (8 mã)",
+   "note": "index.html:156; hardcode \"HPG thép 97% doanh thu, 77% lợi nhuận 9T\" không có nguồn kiểm được trong repo"
+  },
+  {
+   "id": "th-60",
+   "tab": "mt14/companies",
+   "title": "Công suất, kế hoạch, kết quả mới nhất (tỷ đồng): 8 mã x 6 cột số + bảng Chi tiết (động lực, rủi ro, nguồn)",
+   "note": "index.html:210-222; số BCTC \"giữ như 04/11/2026\" trong khi STEEL_FIN đã có 2026Q3 (built 2026-12-10)"
+  },
+  {
+   "id": "th-90",
+   "tab": "mt7 (cuối trang)",
+   "title": "Nguồn dữ liệu và khả năng tự động cập nhật",
+   "note": "index.html:233; còn ghi \"Spread lò cao ... tính từ các chuỗi trên\" dù chart spread lò cao đã bỏ 03/12/2026; ghi BCTC \"Khi người dùng yêu cầu\""
+  },
+  {
+   "id": "tbl-* (Xem bảng dữ liệu)",
+   "tab": "mt2",
+   "title": "Bảng dữ liệu đi kèm th-03/th-rb-*/th-hrc-*...",
+   "note": "details.dtable dưới mỗi chart"
+  },
+  {
+   "id": "sector-cs-table",
+   "tab": "mt14/companies",
+   "title": "Bảng consensus CTCK từng mã (giá mục tiêu, LNST 26F/27F, khuyến nghị)",
+   "note": "data/consensus-steel.js"
+  },
+  {
+   "id": "financial-comparison",
+   "tab": "mt14/companies",
+   "title": "Bảng so sánh tài chính năm/quý gần nhất",
+   "note": "app/financial-comparison.js"
+  },
+  {
+   "id": "steel-fin-season (heatmap)",
+   "tab": "mt14/fin",
+   "title": "Bảng nhiệt LN năm x quý",
+   "note": "steel-finance.js:145"
+  },
+  {
+   "id": "th-cn-31 heatmap",
+   "tab": "mt2/china",
+   "title": "Tồn kho CISA theo kỳ 10 ngày (36 kỳ/năm)",
+   "note": "chỉ ~31 kỳ của năm 2026"
+  },
+  {
+   "id": "cy-validation table / forest",
+   "tab": "mtcy",
+   "title": "Kiểm định 30 cặp chỉ báo x mục tiêu",
+   "note": "data/cycle/steel.json validation.items"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "hero tagline",
+   "tab": "all",
+   "location": "index.html:144",
+   "kind": "chữ",
+   "quote": "Thép xây dựng theo cầu nội địa; HRC và tôn mạ theo giá Trung Quốc và thuế phòng vệ.",
+   "note": "khẳng định cơ chế chung, không số liệu; cycle cho thấy steel_rolled (cầu nội địa) r=0,27 với doanh thu và -0,02 với LNST"
+  },
+  {
+   "id": "hero .insight Đọc nhanh",
+   "tab": "all",
+   "location": "index.html:146 (data-update-kind=ai)",
+   "kind": "AI snapshot dựng lúc chạy",
+   "note": "ban đầu \"đang tải dữ liệu\"; nội dung sinh từ dữ liệu (sector-runtime.js)"
+  },
+  {
+   "id": "fiscbar / tag / footer 04/11/2026",
+   "tab": "all",
+   "location": "index.html:131,145,234",
+   "kind": "mốc thời gian gõ cứng",
+   "quote": "khung nghiên cứu gốc 04/11/2026",
+   "note": "lỗi thời so với dữ liệu 2026-12-09"
+  },
+  {
+   "id": "th-60 sub",
+   "tab": "mt14",
+   "location": "index.html:210",
+   "kind": "chữ",
+   "quote": "số BCTC giữ như 04/11/2026, chưa cập nhật 9T đợt này",
+   "note": "STEEL_FIN đã có 2026Q3"
+  },
+  {
+   "id": "th-60 note-icon",
+   "tab": "mt14",
+   "location": "index.html:222",
+   "kind": "chữ lưu ý",
+   "quote": "HPG doanh thu Q3 là số sơ bộ, Wi ghi 62.214 tỷ. POM doanh thu Q2 lệch: báo 1.711, Wi 1.480. TLH kế hoạch lệch: báo 4.000/64, Wi 7.900/120.",
+   "note": "khai báo sai lệch nguồn nhưng chưa giải quyết"
+  },
+  {
+   "id": "policy insight 1.1",
+   "tab": "mt2/policy",
+   "location": "data/steel-policy.js (modules[0].insight)",
+   "kind": "nhận định",
+   "quote": "hàng nhập từ nhà sản xuất không được miễn đắt thêm khoảng một phần tư trị giá, lợi thế giá thuộc về HRC của Hòa Phát và tôn mạ của Hoa Sen, Nam Kim.",
+   "note": "kết luận nhân quả; hiệu lực thuế chưa kiểm bằng giá nhập thực tế (th-hrc-px/net đã có số)"
+  },
+  {
+   "id": "policy insight 3.1",
+   "tab": "mt2/policy",
+   "location": "data/steel-policy.js (3.1)",
+   "kind": "nhận định",
+   "quote": "cầu thép xây dựng, ống thép cho hạ tầng có nền cao hơn năm trước.",
+   "note": "không kiểm: số 10T 784 nghìn tỷ +19,8% khác số th-rb-210 (781,1; +22,8%)"
+  },
+  {
+   "id": "policy insight 3.2",
+   "tab": "mt2/policy",
+   "location": "data/steel-policy.js (3.2)",
+   "kind": "nhận định + số",
+   "quote": "Thép thô cả năm 2025 đạt 24,7 triệu tấn và 9T/2026 đã 23,2 triệu tấn (+29%)",
+   "note": "STEEL_PUBLIC.macro.crude_vn (Wi): 2025=22,61 triệu tấn; 9T/2026=18,22 (+11,7%)"
+  },
+  {
+   "id": "steel-news topics",
+   "tab": "mt7",
+   "location": "data/steel-news.js topics (hrc-dung-quat, ton-ma-phan-hoa...)",
+   "kind": "nhận định ngày 28/11",
+   "quote": "Tôn mạ yếu, thép xây dựng mạnh",
+   "note": "lặp số đã có chart (HRC 5,47 triệu tấn, +59%, 23.746 tỷ) và dùng LNST hợp nhất báo chí, khác LNST cổ đông mẹ"
+  },
+  {
+   "id": "cycle drivers text",
+   "tab": "mtcy",
+   "location": "scripts/cycle_configs/steel.py:127-134",
+   "kind": "chữ chung",
+   "quote": "Giá thép nội địa bám giá thế giới với độ trễ.",
+   "note": "không kiểm trong tab; rebar_vn kiểm định insufficient (n=10-11)"
+  },
+  {
+   "id": "spread note",
+   "tab": "mtcy",
+   "location": "scripts/cycle_configs/steel.py:105",
+   "kind": "chữ",
+   "quote": "Đại diện biên gộp theo chu kỳ giá; dẫn trước biên gộp doanh nghiệp vài tháng do độ trễ tồn kho.",
+   "note": "kiểm định gm_chg: lag tốt nhất = 0, r=0,50, p_adj=1"
+  },
+  {
+   "id": "ore_spot note",
+   "tab": "mtcy",
+   "location": "steel.py:106-109",
+   "kind": "chữ",
+   "quote": "Chi phí đầu vào chính của lò cao; giá tăng nén biên gộp ngắn hạn.",
+   "note": "kiểm định: ore_spot vs gm_chg r=+0,29 (sai dấu), direction_ok=false"
+  },
+  {
+   "id": "peer-valuation steel note",
+   "tab": "mt14/valuation",
+   "location": "Thep/app/peer-valuation.js:48",
+   "kind": "cảnh báo định giá",
+   "quote": "Thép là ngành chu kỳ: P/E thấp ở đỉnh lợi nhuận không có nghĩa là rẻ, nên so P/B với lịch sử và EV/EBITDA.",
+   "note": "tốt, nhưng KPI spk-pe ở Tổng quan vẫn hiển thị P/E 5,98x không kèm cảnh báo"
+  },
+  {
+   "id": "th-18/th-15/th-42 notes",
+   "tab": "mt2",
+   "location": "index.html:179-198",
+   "kind": "lưu ý dữ liệu",
+   "note": "ghi rõ quy đổi, hạn chế; tốt"
+  }
+ ],
+ "driver_map": {
+  "chuoi": "Economic driver (đầu tư công, BĐS, tăng trưởng TQ, thuế phòng vệ) -> Supply/Demand (VSA bán hàng, NSO sản lượng, nhập khẩu, tồn kho TQ) -> Price (CB300, HRC, tôn, CFR VN) -> Volume/ASP (HPG HRC 5,47 triệu tấn 9T) -> Revenue -> Cost/Margin (quặng, than, phế; spread) -> Earnings (HPG 75-101% thay đổi LNST nhóm) -> Valuation (P/B ưu tiên) -> Stock (rổ 8 mã -18,4%/1Y vs VN-Index -4,3%)",
+  "demand": [
+   "th-rb-210 (đầu tư công NSNN)",
+   "th-19/th-q-vsa (tiêu thụ VSA 5 nhóm)",
+   "th-rb-22 (nội/xuất)",
+   "th-cn-40..46 (nhu cầu TQ)",
+   "policy 3.1"
+  ],
+  "supply": [
+   "th-cap-map (công suất)",
+   "th-q-prod/th-all-prod (sản xuất VSA)",
+   "th-rb-21 (NSO)",
+   "th-17/th-hrc-hpg (bán HRC)",
+   "th-cn-20..29 (sản xuất TQ)",
+   "policy 3.2"
+  ],
+  "pricing": [
+   "th-rb-27 (CB300 9 hãng)",
+   "th-rb-28 (VN vs TQ)",
+   "th-hrc-px",
+   "th-21 (HRC/mạ/tôn)",
+   "th-42 (chênh tôn-HRC)"
+  ],
+  "cost": [
+   "th-rb-29 (quặng, than, phế, rebar)",
+   "th-cn-16/17/18/19 (nguyên liệu TQ)",
+   "steel-fin-cost"
+  ],
+  "margin": [
+   "th-42 (spread tôn-HRC, ước)",
+   "steel-fin-margin",
+   "cycle spread_rebar_cn (chart gốc: KHÔNG có; spread lò cao đã bỏ 03/12/2026)"
+  ],
+  "utilization": "KHÔNG có chart sử dụng công suất; th-rb-21v (sản xuất - bán hàng) chỉ là proxy tồn kho; th-cap-map chỉ công suất danh nghĩa",
+  "inventory": [
+   "th-rb-21v (proxy)",
+   "th-cn-30/31 (CISA tồn kho TQ, chỉ 2026)",
+   "DIO trong peer-valuation"
+  ],
+  "capex": [
+   "steel-fin-capex",
+   "steel-fin-intensity",
+   "steel-fin-cip",
+   "steel-fin-funding",
+   "th-cap-map"
+  ],
+  "earnings": [
+   "steel-fin-pnl",
+   "steel-fin-season",
+   "steel-fin-breadth",
+   "cy-d-contrib",
+   "th-60"
+  ],
+  "valuation": [
+   "th-03",
+   "pv-pb_roe",
+   "pv-gm_roe",
+   "pv-yield",
+   "pv-pe_evcf",
+   "valuation-history",
+   "vbt-*",
+   "sector-cs-*"
+  ],
+  "policy": [
+   "policy 1.1..3.2 (9 module)",
+   "th-hrc-px (mốc AD20)",
+   "th-32 (Mỹ 7210)",
+   "th-news"
+  ],
+  "gaps": [
+   "Không có chart spread lò cao sau khi bỏ 03/12/2026; cycle vẫn dùng spread rebar-quặng-than",
+   "Không có biên gộp HPG theo quý đặt cạnh giá (steel-fin-margin tách riêng)",
+   "Không có chuỗi sản xuất HRC/tôn mạ/ống toàn ngành đủ kỳ (ghi trong chart)",
+   "Không có chỉ báo tồn kho VN"
+  ]
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "spread_rebar_cn",
+   "role": "leading",
+   "unit": "CNY/tấn",
+   "freq": "M",
+   "known_lag_days": 1,
+   "transform": "diff3m (3T chênh tuyệt đối)",
+   "source_chart": null,
+   "tab": "mt2",
+   "sub_tab": "all (th-rb-29 chỉ có 3 thành phần riêng)",
+   "source_chart_alt": "th-rb-29 cell ore (ore_spot), coal (coal_spot), rebar (rebar_spot) - spread KHÔNG được vẽ",
+   "dataset": "data/raw/wi/steel-daily/*.json (Wi 203137, 203221, 203131); scripts/cycle_configs/steel.py:57-60",
+   "formula": "rebar - 1,6 x ore - 0,5 x coal, trung bình tháng",
+   "expected_relation": "+ với doanh thu, biên gộp, LNST (lag 0-6 tháng)",
+   "validation": "6 cặp đều weak: revenue lag 2 r=0,68 (p_adj 0,116); npat lag 0 r=0,19; gm_chg lag 0 r=0,50 (p_adj 1); n=20-23 quý, mẫu nhỏ",
+   "limitations": "Không có chart gốc; hệ số 1,6/0,5 là tham chiếu, không đo chi phí thực HPG; dùng rebar, không dùng HRC dù HRC là sản phẩm chủ lực của HPG (5,47 triệu tấn 9T); ngoại lệ 2026-09 (z=-2,82)",
+   "match": "KHÔNG có chart gốc"
+  },
+  {
+   "indicator": "ore_spot",
+   "role": "leading",
+   "unit": "CNY/tấn",
+   "freq": "M",
+   "known_lag_days": 1,
+   "transform": "yoy3m",
+   "source_chart": "th-rb-29",
+   "tab": "mt2",
+   "sub_tab": "all (01 Đầu vào) - th-q-input",
+   "source_chart_alt": "th-cn-16 (px_ore = STEEL_PUBLIC.iron_ore_cny, cuối tháng)",
+   "dataset": "Wi 203221 daily -> inputs-daily.js (chart) | cycle: monthly_from_daily mean",
+   "expected_relation": "- với biên/LNST; + với doanh thu (target_directions)",
+   "validation": "revenue_yoy all lag 6 r=0,75 supported (p_adj 0,0003); npat r=+0,40 và gm_chg r=+0,29 SAI DẤU (direction_ok=false); lag 6 chạm biên [0,6]",
+   "limitations": "Chart nút Tháng lấy giá trị CUỐI tháng, cycle lấy TRUNG BÌNH tháng: 2024-03 855,5 vs 783 (cuối tháng, STEEL_PUBLIC); 2026-11 656,3 vs 664; supported có thể do chu kỳ hàng hóa chung 2021, không phải dẫn trước",
+   "match": "Cùng Wi indicator 203221; khác phép gộp tháng. 2026-09: 704,28 vs 704,5; 2026-10: 669,74 vs 675; 2024-03: 855,5 vs 783"
+  },
+  {
+   "indicator": "coal_spot",
+   "role": "leading",
+   "unit": "CNY/tấn",
+   "freq": "M",
+   "known_lag_days": 1,
+   "transform": "yoy3m",
+   "source_chart": "th-rb-29",
+   "tab": "mt2",
+   "sub_tab": "all (01 Đầu vào)",
+   "source_chart_alt": "th-cn-16 (px_coke = STEEL_PUBLIC.coke) - DÙNG CHUỖI KHÁC",
+   "dataset": "Wi 203131 daily; cycle trung bình tháng",
+   "expected_relation": "- với biên/LNST; + doanh thu",
+   "validation": "gm_chg lag 6 r=-0,71 (p_adj 0,12) weak; npat lag 6 r=-0,43 weak; revenue lag 0 r=0,59 weak",
+   "limitations": "LỆCH CHUỖI: th-cn-16 và STEEL_PUBLIC.coke (nhãn \"Than cốc\") khác Wi 203131 (nhãn \"Than luyện cốc\"): 2026-09 cycle 2.400,4 vs 1.956,5; 2026-10 2.246,2 vs 1.910,5; 2025-06 1.250,7 vs 1.423,5. 13 tháng ngoại lệ (2021-07..2022-04, 2026-09..11); chuỗi ngày lấp giá cũ cuối tuần (09-27..09-29 = 2.358,75)",
+   "match": "LỆCH giữa chart China th-cn-16 và chart th-rb-29/cycle"
+  },
+  {
+   "indicator": "rebar_vn",
+   "role": "coincident",
+   "unit": "nghìn VND/kg",
+   "freq": "M",
+   "known_lag_days": 1,
+   "transform": "yoy3m",
+   "source_chart": "th-rb-27",
+   "tab": "mt2",
+   "sub_tab": "rebar (02 Thép xây dựng › Đầu ra)",
+   "source_chart_alt": "th-rb-28 (cb300_hpg vs cn_rebar); KPI spk-rebar",
+   "dataset": "Wi 74362 (cycle: cuối tháng) = STEEL_REBAR.series.cb300_hpg; STEEL_PUBLIC.commodity.rebar_hpg",
+   "expected_relation": "+ doanh thu, biên",
+   "validation": "insufficient (n=10-11 quý); revenue r=0,74 lag 1 p_adj 0,15",
+   "limitations": "Số khớp từng điểm (2025-10 13,09 = 13,09; 2026-06 15,12 = 15,12) nhưng 2026-07..11 = 14,21 liên tục (16 cờ \"lặp đúng số tháng trước\"); 8/9 hãng khác cũng không đổi Aug-Nov -> nghi nguồn không cập nhật, vẫn hiển thị như thực tế; chuỗi từ 2022-03 thiếu 6 tháng",
+   "match": "KHỚP số liệu; cùng điểm stale ở cả hai"
+  },
+  {
+   "indicator": "steel_rolled_vn",
+   "role": "coincident",
+   "unit": "nghìn tấn/tháng",
+   "freq": "M",
+   "known_lag_days": 36,
+   "transform": "yoy3m (season=True)",
+   "source_chart": "th-rb-21",
+   "tab": "mt2",
+   "sub_tab": "rebar (02 Thép xây dựng › Sản xuất)",
+   "source_chart_alt": "th-13 chSteelOut (ẩn, STEEL_PUBLIC), KPI",
+   "dataset": "CYCLE: STEEL_PUBLIC.macro.steel_rolled (NSO xlsx, data/steel-public-data.json) | CHART th-rb-21: STEEL_REBAR.series.steel_rolled (Wi #82123)",
+   "expected_relation": "+ doanh thu; điều khiển pha view Toàn ngành",
+   "validation": "revenue r=0,27 (n=27), npat r=-0,02, gm_chg r=-0,23: weak, direction_ok=false cho 2/3",
+   "limitations": "HAI PHIÊN BẢN: 69/94 tháng lệch >0,5% đến 2025-11. 2019-01: 494,5 (cycle) vs 745,8 (chart); 2024-03: 1.171,7 vs 1.540,8; YoY 2025-03 +27,5% (cycle) vs -3,0% (chart); 2026-10: 1.711,4 vs 1.716,1. Từ 2025-12 trùng",
+   "match": "LỆCH nghiêm trọng (xem TH-01)"
+  },
+  {
+   "indicator": "steel_export_usd",
+   "role": "coincident",
+   "unit": "triệu USD/tháng",
+   "freq": "M",
+   "known_lag_days": 36,
+   "transform": "yoy3m (season=True)",
+   "source_chart": "th-30",
+   "tab": "mt2",
+   "sub_tab": "all (03 Đầu ra)",
+   "source_chart_alt": "th-xk-season; spk-exp",
+   "dataset": "STEEL_PUBLIC.macro.steel_export (Hải quan) - cùng nguồn mặc định của th-30",
+   "expected_relation": "+ doanh thu tôn mạ/ống",
+   "validation": "revenue lag 1 r=0,79 supported (p_adj 0); npat r=0,50 weak; gm r=0,58 weak",
+   "limitations": "USD gộp giá và lượng; không phải KL; WiData xk_total_wi lệch >0,5 triệu USD ở 15/95 tháng; chart cho chọn nguồn",
+   "match": "KHỚP (cùng chuỗi Hải quan): 2026-10 799,9894 cả hai"
+  },
+  {
+   "indicator": "(op) steel_bar",
+   "role": "điều khiển pha view Thép xây dựng",
+   "unit": "nghìn tấn/tháng",
+   "freq": "M",
+   "known_lag_days": 36,
+   "transform": "yoy3m",
+   "source_chart": "th-rb-21",
+   "tab": "mt2",
+   "sub_tab": "rebar",
+   "source_chart_alt": "-",
+   "dataset": "STEEL_PUBLIC.macro.steel_bar vs STEEL_REBAR.steel_bar (Wi #82124)",
+   "expected_relation": "pha",
+   "validation": "không có trong validation.items (chỉ chỉ báo)",
+   "limitations": "Cùng lỗi hai phiên bản: 69/94 tháng lệch >0,5%; 2019-01 611,0 vs 546,9; 2026-10 809,9 vs 828,2. Ghi chú config \"giảm mạnh từ giữa 2025, chưa đối chiếu VSA\" chưa được giải quyết",
+   "match": "LỆCH"
+  },
+  {
+   "indicator": "(không có trong cycle) pub_inv",
+   "role": "-",
+   "unit": "nghìn tỷ đ",
+   "freq": "M",
+   "known_lag_days": null,
+   "transform": "-",
+   "source_chart": "th-rb-210",
+   "tab": "mt2",
+   "sub_tab": "rebar › Đầu ra · Chỉ báo nhu cầu",
+   "source_chart_alt": "-",
+   "dataset": "STEEL_REBAR.series.pub_inv",
+   "expected_relation": "+ cầu thép xây dựng",
+   "validation": "chưa kiểm",
+   "limitations": "Chart có nhưng chưa đưa vào cycle: ứng viên chỉ báo cầu dẫn",
+   "match": "chart không có chỉ báo"
+  },
+  {
+   "indicator": "(không có trong cycle) HRC SHFE / bán HRC VSA / steel_import / CISA tồn kho",
+   "role": "-",
+   "unit": "-",
+   "freq": "-",
+   "known_lag_days": null,
+   "transform": "-",
+   "source_chart": "th-hrc-px, th-17, th-30, th-cn-30",
+   "tab": "mt2",
+   "sub_tab": "hrc, all, china",
+   "source_chart_alt": "-",
+   "dataset": "STEEL_PUBLIC.commodity.hrc (2016+ ngày), STEEL_HRC_SALES, steel_import (2023+), STEEL_CN.cisa_inv (chỉ 2026)",
+   "expected_relation": "-",
+   "validation": "-",
+   "limitations": "Có dữ liệu trong repo nhưng chưa vào cycle; HRC là sản phẩm chủ lực HPG"
+  }
+ ],
+ "findings": [
+  {
+   "id": "TH-01",
+   "severity": "P0",
+   "category": "data_consistency",
+   "location": "Cycle steel_rolled_vn / steel_bar vs Bức tranh › rebar › th-rb-21 (mt2)",
+   "problem": "Hai phiên bản dữ liệu NSO cho cùng chỉ tiêu: tab Chu kỳ dùng STEEL_PUBLIC (NSO xlsx), chart th-rb-21 dùng STEEL_REBAR (Wi #82123/#82124). Lệch lớn đến 2025-11, đổi cả dấu YoY.",
+   "evidence": "steel_rolled 2019-01: 494,5 vs 745,8; 2024-03: 1.171,7 vs 1.540,8; YoY 2025-03 +27,5% vs -3,0%; 69/94 tháng lệch >0,5%; từ 2025-12 trùng. steel_bar 69/94 tháng lệch (2019-01 611,0 vs 546,9). Pha 34 tháng \"Mở rộng\" tính trên bản STEEL_PUBLIC.",
+   "fix": "Chốt một nguồn/phiên bản (ghi vintage), đối chiếu NSO gốc; cho cycle và chart dùng chung dataset; nếu chưa chốt, ghi cảnh báo \"hai phiên bản\" ở card th-rb-21 và chỉ báo.",
+   "files": [
+    "scripts/cycle_configs/steel.py:34-43",
+    "scripts/build_steel_rebar.py",
+    "scripts/build_sector_public.py",
+    "data/steel/rebar/rebar-monitor.js",
+    "data/steel-public-data.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-02",
+   "severity": "P0",
+   "category": "cycle_logic",
+   "location": "Chu kỳ s1 (view Toàn ngành) - pha điều khiển bởi sản lượng NSO",
+   "problem": "Pha = tăng trưởng sản lượng thép cán, nhưng LNST/biên ngành do spread giá-nguyên liệu và HPG; kiểm định của chính tab cho thấy sản lượng không giải thích lợi nhuận. Nhãn \"Mở rộng\" dễ bị đọc là chu kỳ lợi nhuận.",
+   "evidence": "steel_rolled_vn: revenue r=0,27 (p_adj 1), npat r=-0,02, gm_chg r=-0,23 (data/cycle/steel.json validation.items). Pha 2026-11 = expansion (g3 +23,7%); NPAT Q1/2026 +155,5% nhưng ex-HPG -21,2%.",
+   "fix": "Thêm chú thích dưới verdict: \"Pha đo sản lượng, không phải lợi nhuận hay giá cổ phiếu\"; bổ sung lens pha thứ hai theo spread/biên gộp; hiển thị song song pha sản lượng và pha LNST (fin.phase đã có).",
+   "files": [
+    "scripts/cycle_configs/steel.py:74-82",
+    "Thep/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-03",
+   "severity": "P0",
+   "category": "quant",
+   "location": "Chu kỳ s4 & views.all.fin - LNST gộp 8 mã",
+   "problem": "Tổng LNST cổ đông mẹ gộp bị HPG chi phối; headline YoY và mục tiêu kiểm định (npat_yoy) thực chất là của HPG; POM VCSH âm vẫn cộng vào.",
+   "evidence": "top_share HPG: Q4/2025 0,755; Q1/2026 1,01 (npat_yoy +155,5% vs ex_top -21,2%); Q2/2026 0,818; HPG ~88,4% vốn hóa (valuation-backtest config.universe_notes); POM VCSH âm 948 (index.html th-60).",
+   "fix": "Hiển thị npat_yoy_ex_top (đã có trường) cạnh headline mọi quý; chạy lại kiểm định với target \"ex-HPG\"/median theo mã; gắn nhãn \"HPG-driven\".",
+   "files": [
+    "data/cycle/steel.json",
+    "scripts/cycle_configs/steel.py (validation.targets)",
+    "Thep/app/sector-cycle.js:753"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-04",
+   "severity": "P0",
+   "category": "cycle_logic",
+   "location": "Chu kỳ s3-s4: vai trò \"leading\" và ghi chú của spread, ore_spot, coal_spot",
+   "problem": "Chữ trong config khẳng định dẫn trước biên gộp / nén biên, nhưng kiểm định không ủng hộ; cặp \"supported\" có thể chỉ là chu kỳ hàng hóa chung với lag chạm biên.",
+   "evidence": "spread: gm_chg lag tốt nhất 0, r=0,50, p_adj 1 (note steel.py:105 \"dẫn trước biên gộp vài tháng\"). ore_spot: npat r=+0,40, gm_chg r=+0,29 trái dấu kỳ vọng (direction_ok=false); revenue lag 6 r=0,75 chạm biên [0,6], n=21 quý, p_adj 0,0003 -> \"supported\". coal_spot: p_adj 0,12-0,17 weak.",
+   "fix": "Sửa ghi chú: \"chưa kiểm chứng dẫn trước\"; hạ role ore_spot/coal_spot thành \"chi phí (chưa kiểm chứng)\"; cảnh báo lag chạm biên và chu kỳ hàng hóa chung cho verdict supported của ore_spot.",
+   "files": [
+    "scripts/cycle_configs/steel.py:105-113",
+    "data/cycle/steel.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-05",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Bức tranh › rebar › th-rb-27/th-rb-28; Chu kỳ rebar_vn",
+   "problem": "CB300 HPG đứng yên 14,21 suốt Jul-Nov 2026 (8/9 thương hiệu CB300 cũng không đổi) nhưng hiển thị như số thực; cycle đánh dấu 16 tháng \"lặp đúng số tháng trước\" nhưng vẫn dùng.",
+   "evidence": "rebar-monitor: cb300_hpg [15,12 | 14,21 x5]; viety 13,94 x5; vduc 13,95 x5; vas 13,84 x5; Wi 74362: 07-31..12-05 đều 14,21; cycle rebar_vn rows 2026-02..11 flag=\"lặp\".",
+   "fix": "Gắn nhãn \"có thể chưa cập nhật\" khi >=3 tháng lặp, ngắt đường; đối chiếu nguồn Wi; cycle bỏ điểm lặp khỏi yoy3m.",
+   "files": [
+    "data/steel/rebar/rebar-monitor.js",
+    "scripts/build_steel_rebar.py",
+    "scripts/cycle_configs/steel.py:64-70"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-06",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Bức tranh › china › th-cn-16 vs mt2 › all › th-rb-29 và cycle coal_spot",
+   "problem": "Hai chuỗi \"than cốc\" khác nhau cùng trang: th-cn-16 dùng STEEL_PUBLIC.coke (\"Than cốc\") còn th-rb-29/cycle dùng Wi 203131 \"Than luyện cốc\"; lệch 17-22%.",
+   "evidence": "2026-09: cycle 2.400,4 vs STEEL_PUBLIC.coke 1.956,5; 2026-10: 2.246,2 vs 1.910,5; 2025-06: 1.250,7 vs 1.423,5; 2024-03: 2.251,4 vs 1.999,5. Daily 203131 cuối 09/2026 = 2.333,75.",
+   "fix": "Chốt một chuỗi cho \"than luyện cốc TQ giao ngay\"; th-cn-16 dùng inputs-daily hoặc ghi rõ khác chỉ tiêu.",
+   "files": [
+    "Thep/app/steel-china.js:355-361",
+    "data/steel-public-data.json",
+    "data/steel/rebar/inputs-daily.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-07",
+   "severity": "P1",
+   "category": "integration",
+   "location": "Chu kỳ s3 spread_rebar_cn",
+   "problem": "Spread không có chart gốc: chart spread lò cao đã bỏ 03/12/2026 nhưng cycle và th-90 vẫn dựa/nhắc spread; hệ số 1,6 và 0,5 là giả định và dùng rebar không phải HRC.",
+   "evidence": "steel-hrc.js: \"người dùng bỏ spread lò cao\"; index.html:233 còn \"Spread lò cao ... tính từ các chuỗi trên\"; steel.py:57-60; HPG HRC 5,47 triệu tấn 9T (steel-news.js).",
+   "fix": "Thêm chỉ báo spread HRC SHFE - (1,6 x quặng + 0,5 x than) từ dữ liệu có sẵn (STEEL_PUBLIC.commodity.hrc 2016+); ghi hệ số là giả định; sửa dòng th-90.",
+   "files": [
+    "scripts/cycle_configs/steel.py",
+    "Thep/index.html:233"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-08",
+   "severity": "P1",
+   "category": "integration",
+   "location": "Chu kỳ ↔ Bức tranh ngành (toàn tab)",
+   "problem": "Không có liên kết indicator -> chart gốc; chart có sẵn (pub_inv, HRC giá, nhập khẩu, VSA bán hàng, CISA tồn kho) chưa vào cycle.",
+   "evidence": "sector-cycle.js không có href/?sub=/block-id nguồn; steel.py indicators không có trường source_chart; th-rb-210, th-hrc-px, th-17, th-30 (steel_import) không có trong indicators[].",
+   "fix": "Thêm trường source_chart (id + ?sub=...#mt2) vào config và render link; thêm ứng viên chỉ báo cầu/tồn kho đã có số.",
+   "files": [
+    "scripts/cycle_configs/steel.py",
+    "Thep/app/sector-cycle.js (dùng chung, cần phối hợp)"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-09",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Chính sách 3.2 (data/steel-policy.js) vs STEEL_PUBLIC.macro.crude_vn",
+   "problem": "Số sản lượng thép thô trong nhận định không khớp chuỗi cùng trang.",
+   "evidence": "Policy: 2025 = 24,7 triệu tấn; 9T/2026 = 23,2 (+29%). crude_vn (Wi): 2025 = 22,61; 9T/2026 = 18,22 (+11,7%).",
+   "fix": "Ghi nguồn/phạm vi (VSA hay NSO), đối chiếu hoặc đưa cả hai; nếu phạm vi khác thì gắn nhãn.",
+   "files": [
+    "data/steel-policy.js",
+    "scripts/build_steel_policy.py",
+    "data/steel-public-data.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-10",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Chính sách 3.1 vs th-rb-210",
+   "problem": "10T/2026 vốn NSNN: nhận định 784 nghìn tỷ +19,8% so với chart cộng tháng 781,1 nghìn tỷ +22,8% (YoY tháng 10 +23,7%).",
+   "evidence": "pub_inv 2026-01..10 cộng = 781.078,9; 2025-01..10 = 636.188,8; steel-policy 3.1 insight.",
+   "fix": "Dùng một cách tính (số lũy kế NSO hoặc cộng tháng) và ghi chú NSO điều chỉnh cùng kỳ.",
+   "files": [
+    "data/steel-policy.js",
+    "Thep/app/steel-rebar.js:178"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-11",
+   "severity": "P1",
+   "category": "stale_hardcode",
+   "location": "index.html hero/th-60/th-90/footer",
+   "problem": "Mốc và số gõ cứng lỗi thời: \"04/11/2026\", BCTC \"giữ như 04/11/2026\", \"cập nhật khi người dùng yêu cầu\" trong khi STEEL_FIN đã tự cập nhật (2026Q3, built 2026-12-10); HPG 9T LN 23.746 (hợp nhất, báo chí) vs npat_parent 9T 23.582; DT 171.539 vs 170.274.",
+   "evidence": "index.html:131,145,210,222,233,234; steel-financials.json HPG npat_parent Q1-3 = 8.994,0+6.371,0+8.217,3; revenue Q1-3 = 170.274.",
+   "fix": "Sinh bảng th-60 từ STEEL_FIN hoặc ghi rõ \"hợp nhất vs cổ đông mẹ\" và ngày; sửa mốc ngày; sửa th-90.",
+   "files": [
+    "Thep/index.html:131,145,210-222,233-234"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-12",
+   "severity": "P1",
+   "category": "quant",
+   "location": "Consensus CTCK (data/consensus-steel.js) HPG",
+   "problem": "P/E forward 6,45x cao hơn TTM 6,15x vì median LNST 2026F (26.190 tỷ) trộn dự báo cũ - hàm ý Q4/2026 chỉ ~2.608 tỷ so Q3 8.217; HPG 23/23 MUA.",
+   "evidence": "companies[HPG]: pe 6,15; pe_fwd 6,45; lnst26f 26.190; plan_lnst26 22.000; rec mua 23; STEEL_FIN npat_parent Q1-3 = 23.582 (26.190-23.582 = 2.608 vs Q3 = 8.217).",
+   "fix": "Lọc báo cáo sau KQ Q3 (>=30/10/2026) hoặc hiển thị Q4 hàm ý; gắn nhãn \"dự báo\" cạnh số thực tế; ghi cảnh báo thiên lệch sell-side.",
+   "files": [
+    "data/consensus-steel.js",
+    "Thep/app/sector-consensus.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-13",
+   "severity": "P1",
+   "category": "valuation",
+   "location": "Tổng quan KPI spk-pe vs backtest/consensus",
+   "problem": "P/E thép 5,98x hiển thị ở đỉnh lợi nhuận không kèm cảnh báo; cùng ngày có 3 P/B khác nhau (nhóm 281: 1,0988; rổ 8 mã: 1,0362; HPG: 1,13) mà không giải thích rổ.",
+   "evidence": "steel-dashboard.js:199; sector_ratio 281 @2026-12-09 pe 5,9803 pb 1,0988; valuation-backtest snapshot pb 1,0362 (asof 2026-12-08, reliability=insufficient, pb_pct=5); consensus HPG pb 1,13; peer-valuation.js:48 đã cảnh báo P/E đỉnh.",
+   "fix": "Thêm chú thích \"P/E ở đỉnh lợi nhuận, ưu tiên P/B/EV-EBITDA\" vào KPI; ghi tên rổ cạnh mỗi số P/B.",
+   "files": [
+    "Thep/app/steel-dashboard.js:199",
+    "Thep/index.html:150"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "TH-14",
+   "severity": "P1",
+   "category": "viz",
+   "location": "Bức tranh › china › th-cn-16 (steel-china.js lines())",
+   "problem": "Nhãn đơn vị sai và nối đường qua tháng thiếu: unit \"CNY/tấn\" áp cho thép phế (USD/tấn) trong tooltip; spanGaps:true trái nguyên tắc \"không nội suy\" của kit.",
+   "evidence": "steel-china.js:116 const unit = o.unit || ss[0].unit; spec th-cn-16 unit \"CNY/tấn\" với keys px_scrap (STEEL_PUBLIC.scrap unit USD/tấn); steel-china.js:126 spanGaps: true.",
+   "fix": "Đơn vị theo từng series trong tooltip; đổi spanGaps:false; không đụng chart khác.",
+   "files": [
+    "Thep/app/steel-china.js:116,126,357-361"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "TH-15",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Bức tranh th-rb-29 vs cycle (tháng)",
+   "problem": "Cùng chỉ báo nguyên liệu nhưng chart tháng lấy GIÁ TRỊ CUỐI tháng, cycle lấy TRUNG BÌNH tháng, không ghi trên card.",
+   "evidence": "steel-rebar-inputs.js agg(): out.v[j]=s.v[i] (cuối kỳ); steel.py _daily_month mean. Quặng 2024-03: 855,5 vs 783; coal 2026-09: 2.400,4 (trung bình) vs 2.333,75 (cuối tháng).",
+   "fix": "Ghi \"bình quân tháng\" ở card cycle và \"cuối kỳ\" ở chart; thêm tùy chọn bình quân tháng cho chart.",
+   "files": [
+    "Thep/app/steel-rebar-inputs.js",
+    "scripts/cycle_configs/steel.py:51-54"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-16",
+   "severity": "P2",
+   "category": "viz",
+   "location": "Bức tranh › rebar › th-rb-21v, th-rb-22, th-rb-213",
+   "problem": "Nhãn kỳ cuối gõ cứng \"T3/2026\", \"9T/2026\" trong code thay vì lấy từ dữ liệu.",
+   "evidence": "steel-rebar.js:234 last: \"T3/2026\"; :256 last: \"T3/2026\"; :289 last: \"9T/2026\".",
+   "fix": "Lấy nhãn từ chuỗi VSA đang vẽ.",
+   "files": [
+    "Thep/app/steel-rebar.js:234,256,289"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "TH-17",
+   "severity": "P2",
+   "category": "quant",
+   "location": "Chu kỳ steel_rolled yoy3m",
+   "problem": "Tăng trưởng NSO chưa hiệu chỉnh công suất mới (2020-2023, Dung Quất); NSO revise số cũ, known day 6 là giả định; mẫu <24 quý cho 24/30 cặp; steel_bar giảm mạnh giữa 2025 chưa đối chiếu VSA.",
+   "evidence": "steel.py: op note \"Chuỗi tăng cơ cấu 2020-2023\"; validation.method.sensitivity.summary n_small_sample=24/30; gaps 2018-03.",
+   "fix": "Ghi vintage dữ liệu; đối chiếu VSA; banner \"xu hướng cơ cấu\" cho 2021-2023.",
+   "files": [
+    "scripts/cycle_configs/steel.py",
+    "data/cycle/SCHEMA.md"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-18",
+   "severity": "P2",
+   "category": "insight",
+   "location": "Đánh giá ngành / Catalyst",
+   "problem": "Block \"Đánh giá ngành\" rỗng và Catalyst board không được nạp, dù tab Chủ đề nóng có 32 sự kiện, 9 chủ đề.",
+   "evidence": "data/sector-assessment/steel.json: status \"illustration\", theses [], catalysts []; Thep/index.html không có script catalyst-board.js (chỉ CSS dòng 95); steel-news.js events=32.",
+   "fix": "Điền catalysts từ events; hoặc ẩn khối trống.",
+   "files": [
+    "data/sector-assessment/steel.json",
+    "Thep/index.html:95"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-19",
+   "severity": "P2",
+   "category": "insight",
+   "location": "Chu kỳ s5 - phân kỳ giá cổ phiếu và lợi nhuận",
+   "problem": "Không có nhận định rõ về divergence: LNST Q3/2026 +133% nhưng rổ -18,4%/1 năm so với VN-Index -4,3%; P/E ~6x.",
+   "evidence": "steel-research.json views.all.compare 1Y: ew_price -0,1838 vs vnindex -0,043; fin Q3 npat_yoy 1,3329; sector_ratio pe 5,98.",
+   "fix": "Thêm một dòng diễn giải \"thị trường định giá đỉnh chu kỳ\" bằng số đã có.",
+   "files": [
+    "Thep/app/sector-cycle.js (verdictStrip)"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "TH-20",
+   "severity": "P2",
+   "category": "viz",
+   "location": "valuation-history-chart (03 Định giá)",
+   "problem": "P/E>60 và P/B>10 bị loại âm thầm, không đánh dấu N/M.",
+   "evidence": "valuation-history-chart.js:15 CAP = {pe: 60, pb: 10}; sector_ratio 281 P/E 85,3 (2024-01-02), 282 P/E 203,8.",
+   "fix": "Hiển thị marker N/M khi vượt ngưỡng.",
+   "files": [
+    "Thep/app/valuation-history-chart.js:15"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "TH-21",
+   "severity": "P2",
+   "category": "content",
+   "location": "policy insight 1.1, 3.1; hero",
+   "problem": "Kết luận nhân quả/chung chung không kèm kiểm chứng.",
+   "evidence": "\"lợi thế giá thuộc về HRC của Hòa Phát và tôn mạ của Hoa Sen, Nam Kim\"; \"Thép xây dựng theo cầu nội địa; HRC và tôn mạ theo giá Trung Quốc và thuế phòng vệ.\"",
+   "fix": "Gắn số kiểm chứng (giá nhập CFR vs giá HPG, th-hrc-px) cạnh câu.",
+   "files": [
+    "data/steel-policy.js",
+    "Thep/index.html:144"
+   ],
+   "auto_fixable": false
+  }
+ ],
+ "content_candidates": [
+  {
+   "location": "index.html:210-222 (th-60 Chi tiết: động lực, rủi ro, tài sản/nợ)",
+   "reason": "Lặp số doanh thu, LN, nợ vay, tồn kho đã có ở steel-fin-* và STEEL_FIN (và đang lỗi thời so 04/11)",
+   "action": "Tinh gọn chữ/bảng; sinh từ STEEL_FIN; giữ chart"
+  },
+  {
+   "location": "data/steel-news.js topics.background (9 chủ đề)",
+   "reason": "Lặp nhiều số đã có chart (HRC 5,47 triệu tấn, +59%, 9T 23.746 tỷ)",
+   "action": "Rút còn liên kết tới chart + điều kiện theo dõi"
+  },
+  {
+   "location": "data/steel-policy.js insight 2.1, 2.2, 3.1, 3.2",
+   "reason": "Lặp số hàng trong chart ranges/columns đã hiển thị",
+   "action": "Giảm số trong câu, giữ kết luận"
+  },
+  {
+   "location": "index.html:156 th-04 (ẩn)",
+   "reason": "Trùng sơ đồ steel-chain.js và bảng th-60",
+   "action": "Giữ ẩn"
+  },
+  {
+   "location": "Thep/index.html:233 th-90",
+   "reason": "Bảng nguồn không còn khớp pipeline",
+   "action": "Cập nhật/rút gọn"
+  }
+ ],
+ "review_list": [
+  "th-05/steel-vc: tỷ trọng 4 chart cơ cấu \"giữ nguyên bản gốc, không ghi kỳ\" (index.html:153) - chưa hiểu giá trị",
+  "th-all-prod / th-q-prod (steel-vsa.js:123): series VSA sản xuất, nguồn chưa xác minh",
+  "th-rb-23: chọn VSA hay NSO, đơn vị/tần suất chưa kiểm",
+  "th-xk-hrcus, th-xk-stack: series chi tiết chưa kiểm",
+  "th-cap-map / data/steel-capacity.js (meta.gaps 12 mục, ví dụ Pomina Steel 3 chưa xác minh công suất)",
+  "sector-co-dash, financial-comparison: chưa đọc code",
+  "Nhóm pv-* (peer-valuation) và vbt-* (valuation-backtest 783 dòng): chỉ đọc metadata",
+  "Hidden of-rest cards (th-10, th-11, th-13, th-15, th-16, th-20, th-30-old, th-t*): giữ nguyên, không đề xuất bỏ",
+  "th-cn-* (45 chart): dữ liệu NBS/GACC/CISA chưa đối chiếu nguồn gốc; CISA chỉ 31 kỳ (2026)",
+  "steel-fin-* (22 chart): chưa kiểm công thức từng chart (ROIC, DuPont)",
+  "Thị phần th-rb-213 (VSA 9T/2026, một kỳ)"
+ ],
+ "limitations": [
+  "Audit chỉ đọc mã và dữ liệu trong worktree; không chạy trình duyệt (không có ảnh chụp), DOM runtime (sub-tab, thẻ dời) suy ra từ steel-frame.js, không xác minh hiển thị/trục/tooltip",
+  "Không gọi Wi/MCP, không tìm dữ liệu mới; mọi so sánh số dùng file sẵn trong repo",
+  "45 chart China, 22 chart Tài chính ngành, nhóm peer-valuation/backtest chỉ kiểm cấu trúc và vài số điểm, không kiểm từng series",
+  "Kết luận \"stale\" cho CB300 dựa trên chuỗi giống nhau trong file, không xác minh được nguồn Wi thật sự đứng yên",
+  "Danh sách chart tính theo code; số lượng thực tế hiển thị phụ thuộc điều kiện dữ liệu (K.card bỏ chart khi thiếu series)"
+ ],
+ "scorecard_before": {
+  "total": 51,
+  "data_consistency": {
+   "score": 8,
+   "max": 20,
+   "why": "Hai phiên bản NSO (69/94 tháng lệch), hai chuỗi than cốc, CB300 đứng yên 5 tháng, chính sách vs data (24,7 vs 22,6; +19,8% vs +22,8%), hardcode 04/11 lỗi thời; bù: nhiều chart có ghi chú nguồn/giới hạn"
+  },
+  "economic_logic": {
+   "score": 13,
+   "max": 20,
+   "why": "Chuỗi nguyên liệu→giá→lượng→biên rõ; ghi chú trung thực nhiều chỗ; nhưng pha đo sản lượng không giải thích LN (r≈0), nhận định dẫn trước không được kiểm định ủng hộ"
+  },
+  "investment_insight": {
+   "score": 11,
+   "max": 20,
+   "why": "VSA/HRC/thuế/Mỹ/Trung Quốc phong phú; thiếu spread HRC, sử dụng công suất, tồn kho VN; assessment/catalyst trống; consensus có cảnh báo đỉnh nhưng KPI P/E không"
+  },
+  "integration": {
+   "score": 6,
+   "max": 20,
+   "why": "Cycle không link chart gốc; 2/6 chỉ báo khớp hoàn toàn, 1 lệch version nghiêm trọng, 1 lệch chuỗi, 1 không có chart (spread); chart cầu/HRC/nhập khẩu chưa vào cycle"
+  },
+  "quant": {
+   "score": 6,
+   "max": 10,
+   "why": "Khung kiểm định tốt (HAC, Holm, bootstrap, OOS, PIT cấp 2), minh bạch mẫu nhỏ; trừ điểm: aggregate HPG chi phối, verdict supported lag biên, n nhỏ, NSO vintage"
+  },
+  "viz": {
+   "score": 3,
+   "max": 5,
+   "why": "Kit chart đồng nhất, ghi nguồn; lỗi nhãn đơn vị th-cn-16, spanGaps, nhãn kỳ gõ cứng"
+  },
+  "cross_tab": {
+   "score": 4,
+   "max": 5,
+   "why": "Có link ?sub=, SUBALIAS và thẻ dẫn giữa sub-tab; nhưng hardcode lỗi thời và hai nguồn than cốc khác nhau"
+  }
+ }
+}

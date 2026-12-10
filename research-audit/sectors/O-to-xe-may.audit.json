@@ -1,0 +1,2236 @@
+{
+ "page": "O-to-xe-may",
+ "cycle_key": "auto",
+ "audited_at": "2026-12-11",
+ "worktree": "D:/Github/Repo-phan-tich-nganh/wt-research-audit",
+ "tabs": [
+  "mt1 Tổng quan ngành (sub: map)",
+  "mt2 Bức tranh ngành (sub: all Ô tô, moto Xe máy, margin Biên đại lý, policy Chính sách & thuế)",
+  "mt14 Tài chính ngành (sub: sector, listed, 03 Định giá)",
+  "mt7 Chủ đề nóng",
+  "mt15 Chu kỳ ngành (s1..s5)"
+ ],
+ "charts": [
+  {
+   "id": "chAutoChain (oto-01)",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "map: Bản đồ ngành",
+   "title": "Chuỗi giá trị ngành ô tô - xe máy VN",
+   "series": "sơ đồ 5 công đoạn, 3 chế độ (chuỗi/dòng tiền/sở hữu), 4 phân khúc",
+   "unit": "n/a",
+   "freq": "tĩnh",
+   "history": "n/a",
+   "derived": "đọc tỷ lệ sở hữu VEA, lãi LD, cổ tức từ data/auto-model.js",
+   "source_files": [
+    "O-to-xe-may/app/auto-chain-data.js",
+    "data/auto-model.js"
+   ],
+   "economic_meaning": "Vị trí doanh nghiệp niêm yết trong chuỗi, nguồn doanh thu/chi phí từng khâu",
+   "investment_question": "Mã nào hưởng lợi ở khâu nào",
+   "signal_type": "structural"
+  },
+  {
+   "id": "asHero (oto-101)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "all: Ô tô",
+   "title": "Doanh số ô tô theo nguồn công bố",
+   "series": "VAMA toàn thị trường (reported), Hyundai TC, VinFast, tổng hợp; đường YoY",
+   "unit": "nghìn xe",
+   "freq": "tháng/quý/năm",
+   "history": "2015-01..2026-10 (VAMA); VinFast từ 2021-02",
+   "derived": "tổng 3 nguồn khi đủ cả ba; YoY chỉ trong cùng đoạn định nghĩa VAMA (seg)",
+   "source_files": [
+    "data/auto-sales.json"
+   ],
+   "economic_meaning": "Khối lượng cầu ô tô (nguồn công bố, không là toàn thị trường)",
+   "investment_question": "Cầu ô tô đang tăng/giảm, VinFast thay thế xe xăng?",
+   "signal_type": "coincident",
+   "note": "Tổng hợp có thể trùng xe Hyundai nhập nguyên chiếc (ghi trong src, auto-sales.js:172)"
+  },
+  {
+   "id": "asGrowth (oto-102)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "all",
+   "title": "Tăng trưởng doanh số VAMA toàn thị trường",
+   "series": "YoY tháng, tổng 3T, tổng 12T",
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2016..2026-10",
+   "derived": "tổng n tháng / cùng kỳ - 1, không nối qua đứt gãy 2017-01, 2025-04",
+   "source_files": [
+    "data/auto-sales.json"
+   ],
+   "economic_meaning": "Động lượng cầu",
+   "investment_question": "Cầu đang tăng tốc hay chậm lại",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "asSeason (oto-103)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "all",
+   "title": "Doanh số VAMA theo tháng và năm",
+   "series": "số xe / YoY / chỉ số mùa vụ theo năm",
+   "unit": "nghìn xe, %, chỉ số",
+   "freq": "tháng",
+   "history": "5 năm mặc định (3/5/8/10/tất cả)",
+   "derived": "chỉ số mùa vụ = tháng / TB năm",
+   "source_files": [
+    "data/auto-sales.json"
+   ],
+   "economic_meaning": "Mùa vụ (Q4 cao điểm, Tết thấp)",
+   "investment_question": "Số tháng này cao/thấp là mùa vụ hay xu hướng",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "asWaterfall (oto-104)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "all",
+   "title": "Đóng góp tăng trưởng theo thương hiệu",
+   "series": "cầu nối kỳ gốc -> từng hãng -> kỳ này",
+   "unit": "xe",
+   "freq": "tháng/quý/năm",
+   "history": "hãng có báo cáo chi tiết (quarantine 2025-05, 2026-01, 2026-02)",
+   "derived": "tổng đóng góp = chênh lệch tập hãng có số ở cả hai kỳ",
+   "source_files": [
+    "data/auto-sales.json"
+   ],
+   "economic_meaning": "Hãng nào kéo/đè tăng trưởng",
+   "investment_question": "Cạnh tranh hãng, ai thắng thị phần",
+   "signal_type": "structural"
+  },
+  {
+   "id": "asShare (oto-105)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "all",
+   "title": "Tỷ trọng theo thương hiệu, chủng loại, công nghệ, nguồn gốc",
+   "series": "4 chế độ: brand, segm, pt, CKD/CBU",
+   "unit": "%",
+   "freq": "tháng/quý",
+   "history": "2015..2026-10",
+   "derived": "tỷ trọng trong tập có số, không là thị phần",
+   "source_files": [
+    "data/auto-sales.json"
+   ],
+   "economic_meaning": "Cơ cấu cầu, CKD vs CBU (CBU 56% VAMA Oct-2026: 16.204/28.957)",
+   "investment_question": "Cơ cấu dịch chuyển có đổi biên đại lý",
+   "signal_type": "structural"
+  },
+  {
+   "id": "asBubble (oto-106)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "all",
+   "title": "Tỷ trọng và tăng trưởng theo thương hiệu",
+   "series": "x: tỷ trọng, y: YoY, cỡ: số xe",
+   "unit": "%, xe",
+   "freq": "tháng/quý",
+   "history": "hãng có số",
+   "derived": "YoY từng hãng",
+   "source_files": [
+    "data/auto-sales.json"
+   ],
+   "economic_meaning": "Hãng nhanh/chậm",
+   "investment_question": "Ai đang giành thị phần",
+   "signal_type": "structural"
+  },
+  {
+   "id": "asPower (oto-107)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "all",
+   "title": "Doanh số theo công nghệ động cơ",
+   "series": "BEV (=VinFast), HEV/PHEV, chưa phân loại; tỷ trọng BEV",
+   "unit": "xe, %",
+   "freq": "tháng",
+   "history": "hybrid từ 2024-01; BEV = VinFast",
+   "derived": "BEV = VinFast giao tại VN",
+   "source_files": [
+    "data/auto-sales.json"
+   ],
+   "economic_meaning": "Chuyển dịch điện hóa",
+   "investment_question": "EV có hút cầu xe xăng, đại lý thuần xăng chịu áp lực",
+   "signal_type": "structural"
+  },
+  {
+   "id": "asSupply (oto-108)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "all",
+   "title": "Sản xuất, nhập khẩu nguyên chiếc và doanh số",
+   "series": "NSO sản xuất (nghìn xe), Hải quan nhập khẩu (xe), VAMA bán",
+   "unit": "nghìn xe",
+   "freq": "tháng/quý",
+   "history": "NSO 2018-01..2026-11; units NK từ 2021-11 (47 điểm, thưa)",
+   "derived": "không trừ ra tồn kho vì khác phạm vi",
+   "source_files": [
+    "data/auto-sales.json",
+    "data/retail-public-data.js"
+   ],
+   "economic_meaning": "Nguồn cung nội địa vs nhập",
+   "investment_question": "Cung vượt cầu/tồn kho?",
+   "signal_type": "coincident",
+   "note": "auto_car_output của Chu kỳ = production trong cùng file (0 lệch)"
+  },
+  {
+   "id": "asOrigin (oto-109)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "all",
+   "title": "Doanh số xe lắp ráp trong nước và nhập khẩu nguyên chiếc",
+   "series": "CKD, CBU, tỷ trọng CBU",
+   "unit": "xe, %",
+   "freq": "tháng",
+   "history": "2014-02..2026-10 (CKD 145 điểm, 8 tháng khuyết)",
+   "derived": "CKD+CBU = reported (0 lệch)",
+   "source_files": [
+    "data/auto-sales.json"
+   ],
+   "economic_meaning": "Mix nội địa/nhập: ảnh hưởng thuế NK, tỷ giá, biên",
+   "investment_question": "Nhà lắp ráp VN vs đại lý xe nhập",
+   "signal_type": "coincident",
+   "note": "Chuỗi CKD gốc của chỉ báo auto_vama_ckd (Chu kỳ)"
+  },
+  {
+   "id": "asImport (oto-110)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "all",
+   "title": "Nhập khẩu ô tô nguyên chiếc theo nước xuất xứ",
+   "series": "8 nước + Nước khác; sankey 12T; stacked quý",
+   "unit": "triệu USD",
+   "freq": "quý",
+   "history": "2018-01..2026-10",
+   "derived": "Nước khác = tổng - 8 nước (phủ 91-98%)",
+   "source_files": [
+    "data/auto-sales.json"
+   ],
+   "economic_meaning": "Nguồn nhập (ASEAN thuế 0%)",
+   "investment_question": "Thuế/tỷ giá ảnh hưởng xe nhập",
+   "signal_type": "leading",
+   "note": "Tổng tháng = auto_car_import_usd (Chu kỳ)"
+  },
+  {
+   "id": "asCoGrowth (oto-113)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "all",
+   "title": "Tăng trưởng ngành và doanh nghiệp",
+   "series": "YoY quý: VAMA, VinFast, doanh thu, LN gộp từng mã (HAX/SVC/CTF/TMT); chế độ TTM",
+   "unit": "%",
+   "freq": "quý",
+   "history": "2019..2026Q3",
+   "derived": "doanh số quý = tổng 3 tháng",
+   "source_files": [
+    "data/auto-sales.json",
+    "data/company-quarterly.json",
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Truyền dẫn doanh số -> doanh thu/LN gộp",
+   "investment_question": "Doanh thu đại lý có bám doanh số",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "mHero (oto-121)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto: Xe máy",
+   "title": "Doanh số xe máy thành viên VAMM",
+   "series": "quý/năm/4Q cộng dồn + YoY",
+   "unit": "nghìn xe",
+   "freq": "quý",
+   "history": "2017-Q4..2026-Q3 (686.661 Q3/2026)",
+   "derived": "YoY tự tính",
+   "source_files": [
+    "data/moto.json"
+   ],
+   "economic_meaning": "Cầu xe máy",
+   "investment_question": "Sức mua nhóm thu nhập thấp",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "mHonda (oto-122)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto",
+   "title": "Honda Việt Nam bán ra trong nước",
+   "series": "tháng/quý/năm/12T",
+   "unit": "nghìn xe",
+   "freq": "tháng",
+   "history": "2018-04..",
+   "derived": "12T cộng dồn, YoY",
+   "source_files": [
+    "data/moto.json"
+   ],
+   "economic_meaning": "Số xe Honda -> lãi LD VEA",
+   "investment_question": "Dẫn lợi nhuận VEA",
+   "signal_type": "leading"
+  },
+  {
+   "id": "mSeason (oto-123)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto",
+   "title": "Mùa vụ doanh số",
+   "series": "Honda theo tháng, VAMM theo quý",
+   "unit": "xe, %",
+   "freq": "tháng/quý",
+   "history": "",
+   "derived": "",
+   "source_files": [
+    "data/moto.json"
+   ],
+   "economic_meaning": "Mùa vụ",
+   "investment_question": "Mùa vụ vs xu hướng",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "mShare (oto-124)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto",
+   "title": "Honda VN và thành viên khác trong VAMM",
+   "series": "% trong VAMM",
+   "unit": "%",
+   "freq": "quý",
+   "history": "",
+   "derived": "thành viên khác = VAMM - Honda",
+   "source_files": [
+    "data/moto.json"
+   ],
+   "economic_meaning": "Thị phần Honda",
+   "investment_question": "Cạnh tranh",
+   "signal_type": "structural"
+  },
+  {
+   "id": "mEv (oto-125)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto",
+   "title": "VAMM và xe máy điện VinFast tại VN",
+   "series": "VAMM, VinFast VN (chỉ 2025 năm, 2026-Q3)",
+   "unit": "nghìn xe",
+   "freq": "quý",
+   "history": "VinFast VN chỉ 2 điểm",
+   "derived": "",
+   "source_files": [
+    "data/moto.json"
+   ],
+   "economic_meaning": "EV hóa xe máy",
+   "investment_question": "Rủi ro thay thế xe xăng (Hà Nội vành đai 1 2028)",
+   "signal_type": "structural",
+   "note": "moto.vinfast.vn chỉ có {2025: 406.453, 2026-Q3: 281.409}: chuỗi quá thưa"
+  },
+  {
+   "id": "mBridge (oto-126)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto",
+   "title": "Đóng góp vào thay đổi doanh số VAMM",
+   "series": "kỳ gốc -> Honda -> khác -> kỳ này",
+   "unit": "xe",
+   "freq": "quý",
+   "history": "",
+   "derived": "",
+   "source_files": [
+    "data/moto.json"
+   ],
+   "economic_meaning": "Ai kéo tăng trưởng",
+   "investment_question": "Ai dẫn tăng trưởng",
+   "signal_type": "structural"
+  },
+  {
+   "id": "mVfGlobal (oto-127)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto",
+   "title": "VinFast giao xe hai bánh điện toàn cầu",
+   "series": "quý, 4Q cộng dồn, YoY",
+   "unit": "nghìn xe",
+   "freq": "quý",
+   "history": "2023-Q2..2026-Q2 (thiếu 2025-Q1)",
+   "derived": "",
+   "source_files": [
+    "data/moto.json"
+   ],
+   "economic_meaning": "Quy mô EV 2 bánh",
+   "investment_question": "Mức độ EV hóa",
+   "signal_type": "structural"
+  },
+  {
+   "id": "mProd (oto-128)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto",
+   "title": "Sản xuất xe máy và bán ra thành viên VAMM",
+   "series": "NSO sản xuất, VAMM bán",
+   "unit": "nghìn xe",
+   "freq": "quý",
+   "history": "2018-01..2026-11",
+   "derived": "khác phạm vi, không suy tồn kho",
+   "source_files": [
+    "data/moto.json"
+   ],
+   "economic_meaning": "Sản xuất vs bán (gồm xuất khẩu)",
+   "investment_question": "Cung cầu xe máy",
+   "signal_type": "coincident",
+   "note": "moto.prod = auto_moto_output (Chu kỳ), 106 điểm, 0 lệch"
+  },
+  {
+   "id": "mExport (oto-129)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto",
+   "title": "Honda VN: bán trong nước và xuất khẩu",
+   "series": "số xe, YoY, tỷ trọng xuất khẩu",
+   "unit": "xe, %",
+   "freq": "tháng",
+   "history": "",
+   "derived": "",
+   "source_files": [
+    "data/moto.json"
+   ],
+   "economic_meaning": "Xuất khẩu của VEA hưởng gián tiếp",
+   "investment_question": "Nội địa vs xuất khẩu",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "mTrade (oto-130)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto",
+   "title": "Nhập khẩu xe máy và linh kiện, phụ tùng",
+   "series": "tháng + 12T",
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2014-01..",
+   "derived": "",
+   "source_files": [
+    "data/moto.json"
+   ],
+   "economic_meaning": "Nhu cầu linh kiện",
+   "investment_question": "Dẫn sản xuất",
+   "signal_type": "leading"
+  },
+  {
+   "id": "mLink (oto-131)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto",
+   "title": "Tăng trưởng Honda VN và lãi liên doanh VEA",
+   "series": "YoY quý / chỉ số",
+   "unit": "%",
+   "freq": "quý",
+   "history": "",
+   "derived": "",
+   "source_files": [
+    "data/moto.json",
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Truyền dẫn Honda -> VEA",
+   "investment_question": "Honda -> lợi nhuận VEA",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "mVea (oto-132)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto",
+   "title": "VEA: lãi liên doanh, cổ tức tiền, lợi nhuận",
+   "series": "năm/quý/4Q",
+   "unit": "tỷ đồng",
+   "freq": "quý",
+   "history": "",
+   "derived": "",
+   "source_files": [
+    "data/moto.json",
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "VEA kiếm tiền từ LD (hạch toán vốn chủ) khác cổ tức tiền",
+   "investment_question": "Chất lượng lợi nhuận VEA: lãi sổ sách vs tiền",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "mScatter (oto-133)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "moto",
+   "title": "Doanh số Honda theo quý và lãi LD VEA",
+   "series": "scatter lag 0-2 quý",
+   "unit": "xe, tỷ đồng",
+   "freq": "quý",
+   "history": "",
+   "derived": "Pearson mô tả",
+   "source_files": [
+    "data/moto.json"
+   ],
+   "economic_meaning": "Quan hệ Honda -> VEA",
+   "investment_question": "Có dẫn không",
+   "signal_type": "confirmation",
+   "note": "n quý nhỏ, chỉ mô tả"
+  },
+  {
+   "id": "chAutoGM (oto-20)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "margin: Biên đại lý",
+   "title": "Biên gộp và biên ròng theo quý",
+   "series": "HAX, SVC, CTF, TMT",
+   "unit": "%",
+   "freq": "quý",
+   "history": "2021Q1..2026Q3 (23 quý)",
+   "derived": "gross/revenue, NI(cổ đông mẹ)/revenue",
+   "source_files": [
+    "data/company-quarterly.json"
+   ],
+   "economic_meaning": "Biên mỏng 6-9% đại lý; TMT 13-15%",
+   "investment_question": "Biên đại lý mở rộng/thu hẹp",
+   "signal_type": "confirmation",
+   "note": "company-quarterly != auto-financials ở 31 ô"
+  },
+  {
+   "id": "autoTimeline (oto-52)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "policy: Chính sách & thuế",
+   "title": "Mốc hiệu lực văn bản đổi giá xe",
+   "series": "3 mốc: LPTB xe điện 0% đến 2030, lương tối thiểu vùng, hết giảm 2% VAT 2026",
+   "unit": "ngày",
+   "freq": "sự kiện",
+   "history": "2026-2030",
+   "derived": "",
+   "source_files": [
+    "O-to-xe-may/app/auto-config.js"
+   ],
+   "economic_meaning": "Chính sách thuế/phí",
+   "investment_question": "Catalyst chính sách",
+   "signal_type": "structural",
+   "note": "Hardcode trong JS, 3 mốc; không có TTĐB 66/2025 dù policy.json có"
+  },
+  {
+   "id": "auto-policy modules 1.1-3.2 (oto-cs-01..06)",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "policy",
+   "title": "Sáu thẻ chính sách: TTĐB ô tô con, TTĐB bán tải/VAN, LPTB xe điện, thuế NK ASEAN, cấm xe máy xăng Hà Nội, khí thải",
+   "series": "bảng mốc + so sánh",
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "2018..2032",
+   "derived": "",
+   "source_files": [
+    "data/auto/policy.json"
+   ],
+   "economic_meaning": "Chênh thuế xe điện/xe xăng (TTĐB 3% vs 35-150%)",
+   "investment_question": "Ai hưởng lợi từ chính sách",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chAutoPE (oto-03)",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "listed: Doanh nghiệp niêm yết",
+   "title": "P/E rổ bán lẻ xe theo phiên",
+   "series": "P/E rổ VNDirect 224 (HAX, SVC)",
+   "unit": "lần",
+   "freq": "phiên (mỗi 5)",
+   "history": "2024-01-02..2026-12-09",
+   "derived": "Σ vốn hóa / Σ LNST 4 quý",
+   "source_files": [
+    "data/retail-public-data.js"
+   ],
+   "economic_meaning": "Định giá đại lý",
+   "investment_question": "Đại lý đắt hay rẻ",
+   "signal_type": "confirmation",
+   "note": "13,68x (2026-12-09); 6,43x (2025-12-05) do LN bất thường SVC Q3/25"
+  },
+  {
+   "id": "chAutoRev (oto-06)",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "listed",
+   "title": "Doanh thu và lợi nhuận theo quý",
+   "series": "HAX, SVC, CTF, TMT",
+   "unit": "nghìn tỷ đồng",
+   "freq": "quý",
+   "history": "2021Q1..2026Q3",
+   "derived": "LNST cổ đông mẹ",
+   "source_files": [
+    "data/company-quarterly.json"
+   ],
+   "economic_meaning": "Quy mô, lợi nhuận mỏng",
+   "investment_question": "Doanh thu/lợi nhuận từng mã",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "chAutoPlan (oto-60)",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "listed",
+   "title": "Kế hoạch 2026 và kết quả gần nhất",
+   "series": "4 ô số HAX, SVC (hardcode)",
+   "unit": "tỷ đồng",
+   "freq": "kỳ",
+   "history": "6T/2026",
+   "derived": "",
+   "source_files": [
+    "O-to-xe-may/app/auto-config.js"
+   ],
+   "economic_meaning": "Tiến độ kế hoạch",
+   "investment_question": "Đạt kế hoạch không",
+   "signal_type": "confirmation",
+   "note": "Hardcode 6T; đã có 9T trong auto-financials"
+  },
+  {
+   "id": "financial-comparison",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "listed",
+   "title": "Bảng so sánh tài chính doanh nghiệp",
+   "series": "ROE, biên, nợ...",
+   "unit": "tỷ đồng, %",
+   "freq": "năm/quý",
+   "history": "FY2025",
+   "derived": "",
+   "source_files": [
+    "data/company-comparison.json"
+   ],
+   "economic_meaning": "So sánh DN",
+   "investment_question": "Mã nào sinh lời tốt hơn",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "company-consensus (sector-consensus.js)",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "Consensus CTCK",
+   "series": "giá mục tiêu, khuyến nghị, P/E fwd",
+   "unit": "lần",
+   "freq": "snapshot 2026-12-01",
+   "history": "",
+   "derived": "",
+   "source_files": [
+    "data/consensus-auto.js"
+   ],
+   "economic_meaning": "Kỳ vọng thị trường",
+   "investment_question": "Định giá forward",
+   "signal_type": "confirmation",
+   "note": "n_ctck = 0 cho HAX/SVC/CTF/TMT, VEA 1 (min 2): không có consensus; pe_fwd = null"
+  },
+  {
+   "id": "peer-valuation pv-card (peer-valuation.js, data-auto)",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "Định giá so sánh giữa các mã",
+   "series": "P/E, P/B từng mã (CAT keys)",
+   "unit": "lần",
+   "freq": "ngày",
+   "history": "2018..",
+   "derived": "",
+   "source_files": [
+    "data/company-valuation.json",
+    "data/valuation-daily/auto.js"
+   ],
+   "economic_meaning": "Định giá tương đối",
+   "investment_question": "Mã nào rẻ tương đối",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "valuation-history-chart",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "P/E, P/B từng mã theo ngày từ 2018",
+   "series": "HAX,SVC,CTF,TMT,VEA",
+   "unit": "lần",
+   "freq": "ngày",
+   "history": "2018-01-02..2026-12",
+   "derived": "",
+   "source_files": [
+    "data/valuation-daily/auto.js"
+   ],
+   "economic_meaning": "Lịch sử định giá",
+   "investment_question": "Định giá so với lịch sử",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-pnl",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Doanh thu và lợi nhuận theo nhóm",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-season",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Mùa vụ lợi nhuận (bảng nhiệt năm x quý)",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-breadth",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Số DN tăng/giảm LNST",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-margin",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Biên lợi nhuận theo thời gian",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-cost",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Cơ cấu chi phí/100đ doanh thu",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-capex",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "CAPEX theo nhóm",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-intensity",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Cường độ đầu tư",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-cip",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "XDCB dở dang",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-funding",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Nguồn tài trợ CAPEX",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-recv",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Phải thu khách hàng",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-dso",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "DSO",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-conversion",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "CFO/EBITDA, CFO/LNST",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-debt",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Cơ cấu nợ vay",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "risk"
+  },
+  {
+   "id": "oto-fin-leverage",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Đòn bẩy tài chính",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "risk"
+  },
+  {
+   "id": "oto-fin-interest",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Chi phí vay và khả năng trả lãi",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "risk"
+  },
+  {
+   "id": "oto-fin-fcf",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "FCF và phân phối cổ đông",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-levdist",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Phân bố DN theo đòn bẩy",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "risk"
+  },
+  {
+   "id": "oto-fin-returns",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "ROE, ROA, ROIC",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-dupont",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "DuPont",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-roic-cycle",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "ROIC và chu kỳ vốn",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-map",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Bản đồ hiệu quả vốn",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oto-fin-pool",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "sector: Tài chính ngành",
+   "title": "Vốn đầu tư so với lợi nhuận",
+   "series": "3 nhóm: đại lý (HAX,SVC,CTF), lắp ráp (TMT), VEA (mặc định tắt)",
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "tổng tử / tổng mẫu từng nhóm (IndustryFin); LNST = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/auto-financials.json"
+   ],
+   "economic_meaning": "Hiệu quả tài chính theo nhóm mô hình kinh doanh",
+   "investment_question": "Sinh lời, dòng tiền, đòn bẩy",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-main",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s1 Vị trí trong chu kỳ",
+   "title": "Doanh số CKD VAMA 3 tháng so cùng kỳ và pha chu kỳ",
+   "series": "auto_vama_ckd g3, d (gia tốc)",
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2014-02..2026-10",
+   "derived": "yoy3m, deadband MAD mở rộng, confirm 3 tháng",
+   "source_files": [
+    "data/cycle/auto.json"
+   ],
+   "economic_meaning": "Pha chu kỳ doanh số CKD",
+   "investment_question": "Ngành đang ở pha nào",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-monitor",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s1 Vị trí trong chu kỳ",
+   "title": "Phân ngành đang ở pha nào (1 phân ngành)",
+   "series": "auto_vama_ckd g3, d (gia tốc)",
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2014-02..2026-10",
+   "derived": "yoy3m, deadband MAD mở rộng, confirm 3 tháng",
+   "source_files": [
+    "data/cycle/auto.json"
+   ],
+   "economic_meaning": "Pha chu kỳ doanh số CKD",
+   "investment_question": "Ngành đang ở pha nào",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-heatmap",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s1 Vị trí trong chu kỳ",
+   "title": "Pha từng tháng",
+   "series": "auto_vama_ckd g3, d (gia tốc)",
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2014-02..2026-10",
+   "derived": "yoy3m, deadband MAD mở rộng, confirm 3 tháng",
+   "source_files": [
+    "data/cycle/auto.json"
+   ],
+   "economic_meaning": "Pha chu kỳ doanh số CKD",
+   "investment_question": "Ngành đang ở pha nào",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-posmap",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s1 Vị trí trong chu kỳ",
+   "title": "Bản đồ vị trí (chỉ khi nhiều phân ngành; ẩn)",
+   "series": "auto_vama_ckd g3, d (gia tốc)",
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2014-02..2026-10",
+   "derived": "yoy3m, deadband MAD mở rộng, confirm 3 tháng",
+   "source_files": [
+    "data/cycle/auto.json"
+   ],
+   "economic_meaning": "Pha chu kỳ doanh số CKD",
+   "investment_question": "Ngành đang ở pha nào",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-c-ind-auto_vama_ckd",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo auto_vama_ckd (3 chế độ: mức, YoY, cùng tháng các năm)",
+   "series": "auto_vama_ckd",
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "yoy3m hoặc level",
+   "source_files": [
+    "data/cycle/auto.json"
+   ],
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "xem indicator_mapping",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-c-ind-auto_vama_total",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo auto_vama_total (3 chế độ: mức, YoY, cùng tháng các năm)",
+   "series": "auto_vama_total",
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "yoy3m hoặc level",
+   "source_files": [
+    "data/cycle/auto.json"
+   ],
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "xem indicator_mapping",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-c-ind-auto_car_output",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo auto_car_output (3 chế độ: mức, YoY, cùng tháng các năm)",
+   "series": "auto_car_output",
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "yoy3m hoặc level",
+   "source_files": [
+    "data/cycle/auto.json"
+   ],
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "xem indicator_mapping",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-c-ind-auto_car_import_usd",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo auto_car_import_usd (3 chế độ: mức, YoY, cùng tháng các năm)",
+   "series": "auto_car_import_usd",
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "yoy3m hoặc level",
+   "source_files": [
+    "data/cycle/auto.json"
+   ],
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "xem indicator_mapping",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-c-ind-auto_retail_goods",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo auto_retail_goods (3 chế độ: mức, YoY, cùng tháng các năm)",
+   "series": "auto_retail_goods",
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "yoy3m hoặc level",
+   "source_files": [
+    "data/cycle/auto.json"
+   ],
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "xem indicator_mapping",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-c-ind-auto_moto_output",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo auto_moto_output (3 chế độ: mức, YoY, cùng tháng các năm)",
+   "series": "auto_moto_output",
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "yoy3m hoặc level",
+   "source_files": [
+    "data/cycle/auto.json"
+   ],
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "xem indicator_mapping",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-c-ind-auto_credit_total",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo auto_credit_total (3 chế độ: mức, YoY, cùng tháng các năm)",
+   "series": "auto_credit_total",
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "yoy3m hoặc level",
+   "source_files": [
+    "data/cycle/auto.json"
+   ],
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "xem indicator_mapping",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-c-ind-auto_deposit_rate_12m",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Chỉ báo auto_deposit_rate_12m (3 chế độ: mức, YoY, cùng tháng các năm)",
+   "series": "auto_deposit_rate_12m",
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "yoy3m hoặc level",
+   "source_files": [
+    "data/cycle/auto.json"
+   ],
+   "economic_meaning": "xem indicator_mapping",
+   "investment_question": "xem indicator_mapping",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-d-contrib",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s2/s4/s5",
+   "title": "Lợi nhuận thay đổi nhờ cả nhóm hay vài mã (đóng góp từng mã vào ΔLNST cổ đông mẹ)",
+   "series": "fin aggregate 5 mã / rổ",
+   "unit": "tỷ đồng, %, lần",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3; giá 2016..",
+   "derived": "LNST cổ đông mẹ tổng 5 mã; rổ equal-weight tái cân bằng quý",
+   "source_files": [
+    "data/cycle/auto.json",
+    "data/cycle/auto-research.json"
+   ],
+   "economic_meaning": "Truyền dẫn doanh số -> lợi nhuận -> giá cổ phiếu",
+   "investment_question": "Chu kỳ có dùng được để đầu tư",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-d-validation",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s2/s4/s5",
+   "title": "Chỉ báo nào báo trước lợi nhuận (tương quan quý, CI bootstrap, Holm)",
+   "series": "fin aggregate 5 mã / rổ",
+   "unit": "tỷ đồng, %, lần",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3; giá 2016..",
+   "derived": "LNST cổ đông mẹ tổng 5 mã; rổ equal-weight tái cân bằng quý",
+   "source_files": [
+    "data/cycle/auto.json",
+    "data/cycle/auto-research.json"
+   ],
+   "economic_meaning": "Truyền dẫn doanh số -> lợi nhuận -> giá cổ phiếu",
+   "investment_question": "Chu kỳ có dùng được để đầu tư",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-q-op",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s2/s4/s5",
+   "title": "Doanh số CKD theo quý YoY",
+   "series": "fin aggregate 5 mã / rổ",
+   "unit": "tỷ đồng, %, lần",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3; giá 2016..",
+   "derived": "LNST cổ đông mẹ tổng 5 mã; rổ equal-weight tái cân bằng quý",
+   "source_files": [
+    "data/cycle/auto.json",
+    "data/cycle/auto-research.json"
+   ],
+   "economic_meaning": "Truyền dẫn doanh số -> lợi nhuận -> giá cổ phiếu",
+   "investment_question": "Chu kỳ có dùng được để đầu tư",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-q-rev",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s2/s4/s5",
+   "title": "Doanh thu nhóm 5 mã YoY",
+   "series": "fin aggregate 5 mã / rổ",
+   "unit": "tỷ đồng, %, lần",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3; giá 2016..",
+   "derived": "LNST cổ đông mẹ tổng 5 mã; rổ equal-weight tái cân bằng quý",
+   "source_files": [
+    "data/cycle/auto.json",
+    "data/cycle/auto-research.json"
+   ],
+   "economic_meaning": "Truyền dẫn doanh số -> lợi nhuận -> giá cổ phiếu",
+   "investment_question": "Chu kỳ có dùng được để đầu tư",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-q-gm",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s2/s4/s5",
+   "title": "Biên gộp nhóm 5 mã (quý này vs cùng quý năm trước)",
+   "series": "fin aggregate 5 mã / rổ",
+   "unit": "tỷ đồng, %, lần",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3; giá 2016..",
+   "derived": "LNST cổ đông mẹ tổng 5 mã; rổ equal-weight tái cân bằng quý",
+   "source_files": [
+    "data/cycle/auto.json",
+    "data/cycle/auto-research.json"
+   ],
+   "economic_meaning": "Truyền dẫn doanh số -> lợi nhuận -> giá cổ phiếu",
+   "investment_question": "Chu kỳ có dùng được để đầu tư",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-q-npat",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s2/s4/s5",
+   "title": "LNST cổ đông mẹ nhóm 5 mã quý",
+   "series": "fin aggregate 5 mã / rổ",
+   "unit": "tỷ đồng, %, lần",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3; giá 2016..",
+   "derived": "LNST cổ đông mẹ tổng 5 mã; rổ equal-weight tái cân bằng quý",
+   "source_files": [
+    "data/cycle/auto.json",
+    "data/cycle/auto-research.json"
+   ],
+   "economic_meaning": "Truyền dẫn doanh số -> lợi nhuận -> giá cổ phiếu",
+   "investment_question": "Chu kỳ có dùng được để đầu tư",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-s5-cum",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s2/s4/s5",
+   "title": "Rổ cổ phiếu so VN-Index (trước/sau điều chỉnh thanh khoản)",
+   "series": "fin aggregate 5 mã / rổ",
+   "unit": "tỷ đồng, %, lần",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3; giá 2016..",
+   "derived": "LNST cổ đông mẹ tổng 5 mã; rổ equal-weight tái cân bằng quý",
+   "source_files": [
+    "data/cycle/auto.json",
+    "data/cycle/auto-research.json"
+   ],
+   "economic_meaning": "Truyền dẫn doanh số -> lợi nhuận -> giá cổ phiếu",
+   "investment_question": "Chu kỳ có dùng được để đầu tư",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-s5-compare",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s2/s4/s5",
+   "title": "Rổ hơn/kém VN-Index theo kỳ",
+   "series": "fin aggregate 5 mã / rổ",
+   "unit": "tỷ đồng, %, lần",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3; giá 2016..",
+   "derived": "LNST cổ đông mẹ tổng 5 mã; rổ equal-weight tái cân bằng quý",
+   "source_files": [
+    "data/cycle/auto.json",
+    "data/cycle/auto-research.json"
+   ],
+   "economic_meaning": "Truyền dẫn doanh số -> lợi nhuận -> giá cổ phiếu",
+   "investment_question": "Chu kỳ có dùng được để đầu tư",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-s5-bt",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s2/s4/s5",
+   "title": "Backtest: mua rổ khi ngành ở pha nào",
+   "series": "fin aggregate 5 mã / rổ",
+   "unit": "tỷ đồng, %, lần",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3; giá 2016..",
+   "derived": "LNST cổ đông mẹ tổng 5 mã; rổ equal-weight tái cân bằng quý",
+   "source_files": [
+    "data/cycle/auto.json",
+    "data/cycle/auto-research.json"
+   ],
+   "economic_meaning": "Truyền dẫn doanh số -> lợi nhuận -> giá cổ phiếu",
+   "investment_question": "Chu kỳ có dùng được để đầu tư",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-s5-group",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "s2/s4/s5",
+   "title": "Phân ngành mạnh/yếu hơn (1 view)",
+   "series": "fin aggregate 5 mã / rổ",
+   "unit": "tỷ đồng, %, lần",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3; giá 2016..",
+   "derived": "LNST cổ đông mẹ tổng 5 mã; rổ equal-weight tái cân bằng quý",
+   "source_files": [
+    "data/cycle/auto.json",
+    "data/cycle/auto-research.json"
+   ],
+   "economic_meaning": "Truyền dẫn doanh số -> lợi nhuận -> giá cổ phiếu",
+   "investment_question": "Chu kỳ có dùng được để đầu tư",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "vbt:v2-hero",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá (valuation-backtest.js)",
+   "title": "Định giá ngành theo thời gian (aggregate P/E 5,68x)",
+   "series": "pe,pb,ey,pe_median,pe_norm,percentile PIT 60T",
+   "unit": "lần,%",
+   "freq": "tháng",
+   "history": "2017-12..2026-12 (109 tháng)",
+   "derived": "percentile mid-rank 60 tháng lịch sử, Holm, bootstrap 5000",
+   "source_files": [
+    "data/valuation-backtest/auto.json",
+    "data/valuation-backtest/rs.js",
+    "data/valuation-backtest/survivorship.js"
+   ],
+   "economic_meaning": "Định giá lịch sử vs xác suất sinh lời",
+   "investment_question": "Mua ở vùng định giá thấp có thắng",
+   "signal_type": "confirmation",
+   "note": "reliability = insufficient (snapshot)"
+  },
+  {
+   "id": "vbt:v2-ret",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá (valuation-backtest.js)",
+   "title": "Định giá càng cao, lợi suất về sau ra sao",
+   "series": "pe,pb,ey,pe_median,pe_norm,percentile PIT 60T",
+   "unit": "lần,%",
+   "freq": "tháng",
+   "history": "2017-12..2026-12 (109 tháng)",
+   "derived": "percentile mid-rank 60 tháng lịch sử, Holm, bootstrap 5000",
+   "source_files": [
+    "data/valuation-backtest/auto.json",
+    "data/valuation-backtest/rs.js",
+    "data/valuation-backtest/survivorship.js"
+   ],
+   "economic_meaning": "Định giá lịch sử vs xác suất sinh lời",
+   "investment_question": "Mua ở vùng định giá thấp có thắng",
+   "signal_type": "confirmation",
+   "note": "reliability = insufficient (snapshot)"
+  },
+  {
+   "id": "vbt:v2-win",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá (valuation-backtest.js)",
+   "title": "Xác suất thắng theo vùng",
+   "series": "pe,pb,ey,pe_median,pe_norm,percentile PIT 60T",
+   "unit": "lần,%",
+   "freq": "tháng",
+   "history": "2017-12..2026-12 (109 tháng)",
+   "derived": "percentile mid-rank 60 tháng lịch sử, Holm, bootstrap 5000",
+   "source_files": [
+    "data/valuation-backtest/auto.json",
+    "data/valuation-backtest/rs.js",
+    "data/valuation-backtest/survivorship.js"
+   ],
+   "economic_meaning": "Định giá lịch sử vs xác suất sinh lời",
+   "investment_question": "Mua ở vùng định giá thấp có thắng",
+   "signal_type": "confirmation",
+   "note": "reliability = insufficient (snapshot)"
+  },
+  {
+   "id": "vbt:v2-dd",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá (valuation-backtest.js)",
+   "title": "Xác suất giảm sâu (MAE) và MDD",
+   "series": "pe,pb,ey,pe_median,pe_norm,percentile PIT 60T",
+   "unit": "lần,%",
+   "freq": "tháng",
+   "history": "2017-12..2026-12 (109 tháng)",
+   "derived": "percentile mid-rank 60 tháng lịch sử, Holm, bootstrap 5000",
+   "source_files": [
+    "data/valuation-backtest/auto.json",
+    "data/valuation-backtest/rs.js",
+    "data/valuation-backtest/survivorship.js"
+   ],
+   "economic_meaning": "Định giá lịch sử vs xác suất sinh lời",
+   "investment_question": "Mua ở vùng định giá thấp có thắng",
+   "signal_type": "confirmation",
+   "note": "reliability = insufficient (snapshot)"
+  },
+  {
+   "id": "vbt:v2-heat",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá (valuation-backtest.js)",
+   "title": "Ma trận định giá x pha chu kỳ",
+   "series": "pe,pb,ey,pe_median,pe_norm,percentile PIT 60T",
+   "unit": "lần,%",
+   "freq": "tháng",
+   "history": "2017-12..2026-12 (109 tháng)",
+   "derived": "percentile mid-rank 60 tháng lịch sử, Holm, bootstrap 5000",
+   "source_files": [
+    "data/valuation-backtest/auto.json",
+    "data/valuation-backtest/rs.js",
+    "data/valuation-backtest/survivorship.js"
+   ],
+   "economic_meaning": "Định giá lịch sử vs xác suất sinh lời",
+   "investment_question": "Mua ở vùng định giá thấp có thắng",
+   "signal_type": "confirmation",
+   "note": "reliability = insufficient (snapshot)"
+  },
+  {
+   "id": "vbt:v2-trig",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá (valuation-backtest.js)",
+   "title": "Lợi suất sau trigger",
+   "series": "pe,pb,ey,pe_median,pe_norm,percentile PIT 60T",
+   "unit": "lần,%",
+   "freq": "tháng",
+   "history": "2017-12..2026-12 (109 tháng)",
+   "derived": "percentile mid-rank 60 tháng lịch sử, Holm, bootstrap 5000",
+   "source_files": [
+    "data/valuation-backtest/auto.json",
+    "data/valuation-backtest/rs.js",
+    "data/valuation-backtest/survivorship.js"
+   ],
+   "economic_meaning": "Định giá lịch sử vs xác suất sinh lời",
+   "investment_question": "Mua ở vùng định giá thấp có thắng",
+   "signal_type": "confirmation",
+   "note": "reliability = insufficient (snapshot)"
+  },
+  {
+   "id": "vbt:regime/bucket/heat/scatter/corr/dist/joint/event/oos-w/oos-dd/oos-ex/oos-m/oos-cal/attr",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá (valuation-backtest.js)",
+   "title": "Các thẻ vbt v1 (regime, bucket, scatter, oos, attribution)",
+   "series": "pe,pb,ey,pe_median,pe_norm,percentile PIT 60T",
+   "unit": "lần,%",
+   "freq": "tháng",
+   "history": "2017-12..2026-12 (109 tháng)",
+   "derived": "percentile mid-rank 60 tháng lịch sử, Holm, bootstrap 5000",
+   "source_files": [
+    "data/valuation-backtest/auto.json",
+    "data/valuation-backtest/rs.js",
+    "data/valuation-backtest/survivorship.js"
+   ],
+   "economic_meaning": "Định giá lịch sử vs xác suất sinh lời",
+   "investment_question": "Mua ở vùng định giá thấp có thắng",
+   "signal_type": "confirmation",
+   "note": "reliability = insufficient (snapshot)"
+  }
+ ],
+ "tables": [
+  {
+   "id": "tbl-auto-gm",
+   "tab": "mt2/margin",
+   "desc": "Chi tiết biên gộp/ròng HAX,SVC,CTF,TMT theo quý"
+  },
+  {
+   "id": "tbl-auto-pe",
+   "tab": "mt14/listed",
+   "desc": "P/E rổ 224 theo phiên"
+  },
+  {
+   "id": "tbl-auto-rev",
+   "tab": "mt14/listed",
+   "desc": "Doanh thu/LNST từng mã theo quý"
+  },
+  {
+   "id": "asHero table",
+   "tab": "mt2/all",
+   "desc": "Tháng, VAMA, Hyundai, VinFast, link nguồn từng tháng"
+  },
+  {
+   "id": "asImport table",
+   "tab": "mt2/all",
+   "desc": "Quý x 8 nước + khác, triệu USD"
+  },
+  {
+   "id": "pv-tcard",
+   "tab": "mt14/03",
+   "desc": "So sánh theo mô hình kinh doanh"
+  },
+  {
+   "id": "financial-comparison",
+   "tab": "mt14/listed",
+   "desc": "Bảng so sánh tài chính (FY/quý/lũy kế)"
+  },
+  {
+   "id": "cy validation table",
+   "tab": "mt15 s4",
+   "desc": "24 cặp chỉ báo x mục tiêu (corr, n, CI, p_adj, verdict)"
+  },
+  {
+   "id": "cy phase_backtest table",
+   "tab": "mt15 s5",
+   "desc": "Pha x kỳ hạn 1/3/6/12 tháng"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "oto-t1",
+   "tab": "mt7 Chủ đề nóng",
+   "desc": "3 gạch đầu dòng VinFast 9T/2026 177.697 xe; HAX mua 65% Tương Lai Việt, Q2 DT 1.559 tỷ (+52%); LPTB xe điện 0% đến 2030; \"Mã chịu tác động: ▲ HAX · ▼ đại lý chỉ bán xe xăng\"",
+   "file": "O-to-xe-may/index.html:299-303"
+  },
+  {
+   "id": "outlook (SECTOR_OUTLOOK)",
+   "tab": "mt1",
+   "desc": "3 thẻ Triển vọng: nguồn cung/NK ô tô, xe máy bán ra, biên đại lý + lời giải thích chung",
+   "file": "O-to-xe-may/app/outlook-config.js"
+  },
+  {
+   "id": "sector-assessment",
+   "tab": "mt1",
+   "desc": "Đánh giá ngành: status=illustration, score=null, theses=[], catalysts=[] (trống)",
+   "file": "data/sector-assessment/auto.json"
+  },
+  {
+   "id": "insights AI (chart-insight)",
+   "tab": "mt2/mt14",
+   "desc": "Câu \"Cách hiểu trong bối cảnh ngành\" dưới chAutoGM, chAutoRev, chAutoPE",
+   "file": "O-to-xe-may/app/auto-config.js"
+  },
+  {
+   "id": "auto-news (17 sự kiện, 20 bài)",
+   "tab": "mt7/news",
+   "desc": "Tin theo 6 nhóm, cập nhật 2026-11-28",
+   "file": "data/auto/news.json"
+  },
+  {
+   "id": "cycle verdict/notes",
+   "tab": "mt15",
+   "desc": "mode_reason, notes, method_notes, conventions",
+   "file": "scripts/cycle_configs/auto.py; data/cycle/auto.json"
+  },
+  {
+   "id": "carTiles/chCarMix (không dựng)",
+   "tab": "n/a",
+   "desc": "Cấu hình PKG.charts không có host trong index.html; chứa số 9T cũ (282.029 xe, +12%, hybrid +64%)",
+   "file": "O-to-xe-may/app/auto-config.js:39-44"
+  }
+ ],
+ "driver_map": {
+  "chain": "Economic driver (thu nhập, tín dụng, lãi suất, chính sách) -> Cầu/Cung (doanh số VAMA, VinFast, NSO sản xuất, nhập khẩu) -> Volume/ASP (chỉ volume; ASP/khuyến mãi KHÔNG có chuỗi) -> Revenue (oto-06, oto-113) -> Cost/Margin (oto-20, oto-fin-margin; không có chi phí linh kiện/tỷ giá) -> Earnings (oto-06, oto-fin-pnl, cy-q-npat) -> Valuation (oto-03, vbt) -> Stock (cy-s5-*)",
+  "demand": [
+   "asHero",
+   "asGrowth",
+   "asSeason",
+   "mHero",
+   "mHonda",
+   "mSeason",
+   "cy-c-ind-auto_vama_ckd"
+  ],
+  "supply": [
+   "asSupply",
+   "asOrigin",
+   "asImport",
+   "mProd",
+   "mTrade",
+   "cy-c-ind-auto_car_output",
+   "cy-c-ind-auto_car_import_usd"
+  ],
+  "competition_mix": [
+   "asWaterfall",
+   "asShare",
+   "asBubble",
+   "asPower",
+   "mShare",
+   "mEv",
+   "mVfGlobal"
+  ],
+  "pricing": "KHÔNG có chart (ASP, khuyến mãi, chiết khấu hãng). Chỉ có tin ev1 (Toyota giảm 41-75 triệu) trong data/auto/news.json",
+  "cost": "KHÔNG có chart (linh kiện nhập, tỷ giá; lãi vay chỉ gián tiếp qua oto-fin-interest). cycle d_cost: indicators=[]",
+  "margin": [
+   "chAutoGM (oto-20)",
+   "oto-fin-margin",
+   "oto-fin-cost",
+   "cy-q-gm",
+   "mLink"
+  ],
+  "utilization": "KHÔNG có (công suất lắp ráp VN không có chuỗi)",
+  "inventory": [
+   "oto-fin-recv",
+   "oto-fin-dso",
+   "oto-fin-debt (HAX tồn kho 2.117 tỷ Q3/26 vs 812 Q3/25 chỉ có trong auto-financials, không có chart riêng)"
+  ],
+  "capex": [
+   "oto-fin-capex",
+   "oto-fin-intensity",
+   "oto-fin-cip",
+   "oto-fin-funding"
+  ],
+  "earnings": [
+   "chAutoRev (oto-06)",
+   "oto-fin-pnl",
+   "oto-fin-season",
+   "oto-fin-breadth",
+   "cy-d-contrib",
+   "cy-q-npat",
+   "mVea",
+   "mLink"
+  ],
+  "valuation": [
+   "chAutoPE (oto-03)",
+   "valuation-history-chart",
+   "peer-valuation",
+   "vbt:v2-hero",
+   "vbt:v2-heat",
+   "sector-consensus (trống)"
+  ],
+  "policy": [
+   "autoTimeline (oto-52)",
+   "auto-policy oto-cs-01..06",
+   "regime_flag regfee_cut (cycle, chỉ chú thích)"
+  ],
+  "cycle_stock": [
+   "cy-s5-cum",
+   "cy-s5-compare",
+   "cy-s5-bt",
+   "cy-s5-group"
+  ],
+  "gaps": "Thiếu: ASP/khuyến mãi, giá linh kiện/tỷ giá, tồn kho đại lý ngành, đăng ký xe theo tháng, lãi suất vay mua xe, doanh số VinFast/Hyundai đủ chuỗi, DRC/CSM/SRC/PAC (có trong sơ đồ nhưng không có số)"
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "auto_vama_ckd",
+   "label": "Doanh số ô tô CKD thành viên VAMA",
+   "role": "coincident",
+   "cycle_file": "data/cycle/auto.json indicators[0]",
+   "cycle_series_n": 145,
+   "source_chart_ids": [
+    "asOrigin (oto-109) mode so cùng kỳ/tỷ trọng",
+    "asShare (oto-105) mode orig CKD/CBU"
+   ],
+   "source_tab": "mt2 Bức tranh ngành, sub-tab all (Ô tô)",
+   "dataset": "data/auto-sales.json vama.ckd (145 điểm)",
+   "same_series": true,
+   "evidence": "Đối chiếu 145/145 tháng: 0 lệch (vd 2026-10 = 12.753; 2025-10 = 17.129; 2018-09 = 17.325)",
+   "transformation": "yoy3m = Σ3T/Σ3T cùng kỳ - 1; trễ 1 kỳ; xác nhận 3 tháng",
+   "frequency": "tháng",
+   "known_lag_days": 20,
+   "expected_relation": "+ đồng thời với doanh thu/biên gộp nhóm; validation: revenue_yoy corr 0,887 (n=23, supported), npat_yoy 0,754 (weak, p_adj 0,051), gm_chg 0,574 (supported)",
+   "limitations": [
+    "KHÔNG có chart nào trong Bức tranh vẽ CKD YoY 3T: asHero/asGrowth (oto-101/102) vẽ VAMA reported (CKD+CBU); người dùng không đối chiếu được pha",
+    "Không gồm VinFast/Hyundai TC: 3T đến 2026-09 VAMA reported +6,6%, VinFast +80,5%, tổng 3 nguồn +24,8% trong khi CKD -12,3%",
+    "Lag tốt nhất = 0 (chạm biên khoảng thử), n=23 quý < 24 cờ mẫu nhỏ",
+    "Pha Ổn định có thể gắn với YoY âm 10-12% (2026-07, 2026-09)"
+   ]
+  },
+  {
+   "indicator": "auto_vama_total",
+   "label": "Tổng doanh số VAMA (2018-01..2025-03)",
+   "role": "coincident",
+   "cycle_file": "data/cycle/auto.json indicators[1]",
+   "cycle_series_n": 86,
+   "source_chart_ids": [
+    "asHero (oto-101)",
+    "asGrowth (oto-102)"
+   ],
+   "source_tab": "mt2/all",
+   "dataset": "data/auto-sales.json vama.reported",
+   "same_series": true,
+   "evidence": "86/86 điểm khớp vama.reported (2018-01=26.037; 2022-06=25.159; 2024-12=31.598; 2025-03=31.750)",
+   "transformation": "yoy3m, dừng ở 2025-03 do đổi phạm vi",
+   "frequency": "tháng",
+   "known_lag_days": 20,
+   "expected_relation": "+; validation revenue_yoy 0,953 (n=21), npat 0,861, gm 0,652: supported",
+   "limitations": [
+    "Chuỗi dừng 2025-03, 19 tháng không cập nhật trong khi Bức tranh có đến 2026-10",
+    "Trùng nguồn với CKD, không là bằng chứng độc lập (config tự ghi)",
+    "n=21 quý < 24 mẫu nhỏ"
+   ]
+  },
+  {
+   "indicator": "auto_car_output",
+   "label": "Sản lượng ô tô trong nước (NSO)",
+   "role": "coincident",
+   "cycle_file": "indicators[2]",
+   "cycle_series_n": 106,
+   "source_chart_ids": [
+    "asSupply (oto-108)",
+    "KPI spk-car (Tổng quan, outlook)"
+   ],
+   "source_tab": "mt2/all; mt1",
+   "dataset": "data/auto-sales.json production = data/retail-public-data.js macro.car_output",
+   "same_series": true,
+   "evidence": "106/106 khớp (2018-01=21,486; 2026-10=50,502; 2026-11=50,234 nghìn chiếc)",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag_days": 6,
+   "expected_relation": "+; revenue corr 0,289 (weak, p_adj 0,064), npat 0,380 (supported), gm 0,233 (weak)",
+   "limitations": [
+    "Gồm VinFast, xe tải, xe khách; 50,2 nghìn xe tháng 11 vs CKD VAMA 12,8 nghìn tháng 10: khác phạm vi gấp ~4",
+    "Ước tính tháng gần nhất",
+    "Outlier \"lặp đúng số tháng trước\" 2021-01, 2022-01"
+   ]
+  },
+  {
+   "indicator": "auto_car_import_usd",
+   "label": "Kim ngạch nhập khẩu ô tô nguyên chiếc",
+   "role": "leading (khai báo)",
+   "cycle_file": "indicators[3]",
+   "cycle_series_n": 106,
+   "source_chart_ids": [
+    "asImport (oto-110) chỉ vẽ theo nước + tổng quý",
+    "asSupply (oto-108) dùng số xe, không dùng USD"
+   ],
+   "source_tab": "mt2/all",
+   "dataset": "data/auto-sales.json imports.usd (Wi 92797); KPI spk-carimp dùng data/retail-public-data.js macro.car_import (Hải quan) KHÁC chuỗi",
+   "same_series": "asImport=có; KPI spk-carimp=KHÔNG",
+   "evidence": "retail-public car_import 94 điểm (2019-01..2026-11) lệch 12 tháng so cycle: 2019-03 301,33 vs 308,9; 2019-10 299,29 vs 323,8; 2020-01 120,56 vs 111,0; retail-public có 2026-11 = 392,43 trong khi cycle/auto-sales dừng 2026-10 = 437,16",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag_days": 10,
+   "expected_relation": "+ dẫn 0-2 tháng; validation lag tốt nhất = 0, revenue 0,362 (weak), npat 0,479 (supported), gm weak: KHÔNG chứng minh tính dẫn",
+   "limitations": [
+    "Nhãn leading nhưng lag tối ưu 0",
+    "USD gồm giá và tỷ giá",
+    "Số sơ bộ tháng gần nhất; outlier 2026-07"
+   ]
+  },
+  {
+   "indicator": "auto_retail_goods",
+   "label": "Tổng mức bán lẻ hàng hóa",
+   "role": "coincident",
+   "cycle_file": "indicators[4]",
+   "cycle_series_n": 106,
+   "source_chart_ids": [],
+   "source_tab": "không có chart gốc trong mt2",
+   "dataset": "data/retail-public-data.js macro.retail_goods (NSO)",
+   "same_series": null,
+   "evidence": "Comment auto-config.js:72: \"Bỏ chart tín dụng toàn nền kinh tế, khung ảnh chụp ...\" - không còn chart retail_goods trên trang ô tô; chỉ còn trong Chu kỳ",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag_days": 6,
+   "expected_relation": "+; revenue 0,757 (weak p_adj 0,077), gm 0,534 (supported nhưng sens_robust=False)",
+   "limitations": [
+    "Không có chart gốc",
+    "Giá hiện hành gồm lạm phát, xu hướng chung",
+    "Tương quan có thể giả"
+   ]
+  },
+  {
+   "indicator": "auto_moto_output",
+   "label": "Sản lượng xe máy (NSO)",
+   "role": "coincident",
+   "cycle_file": "indicators[5]",
+   "cycle_series_n": 106,
+   "source_chart_ids": [
+    "mProd (oto-128) chỉ ở dạng quý, so với VAMM bán",
+    "KPI spk-moto"
+   ],
+   "source_tab": "mt2/moto; mt1",
+   "dataset": "data/moto.json prod = data/retail-public-data.js macro.moto_output",
+   "same_series": true,
+   "evidence": "106/106 khớp (2026-10=383,648; 2026-11=370,255 nghìn xe)",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag_days": 6,
+   "expected_relation": "+ yếu; mọi mục tiêu weak",
+   "limitations": [
+    "Không có mã niêm yết xe máy ngoài VEA (gián tiếp)",
+    "mProd vẽ theo quý, không có YoY 3T"
+   ]
+  },
+  {
+   "indicator": "auto_credit_total",
+   "label": "Dư nợ tín dụng toàn nền kinh tế",
+   "role": "leading (khai báo)",
+   "cycle_file": "indicators[6]",
+   "cycle_series_n": 40,
+   "source_chart_ids": [],
+   "source_tab": "không có chart gốc",
+   "dataset": "data/retail-public-data.js macro.credit_total (còn trong dữ liệu, chart đã bỏ)",
+   "same_series": null,
+   "evidence": "Bức tranh đã bỏ chart tín dụng 02/12/2026",
+   "transformation": "yoy3m (YoY từ 2024-06)",
+   "frequency": "tháng",
+   "known_lag_days": 30,
+   "expected_relation": "+; validation n=9 quý: insufficient, corr revenue -0,573 (ngược dấu)",
+   "limitations": [
+    "40 tháng, n=9 quý",
+    "Dấu ngược kỳ vọng",
+    "Không phải tín dụng mua xe"
+   ]
+  },
+  {
+   "indicator": "auto_deposit_rate_12m",
+   "label": "Lãi suất huy động 12 tháng (proxy chi phí vay)",
+   "role": "leading (khai báo)",
+   "cycle_file": "indicators[7]",
+   "cycle_series_n": 30,
+   "source_chart_ids": [],
+   "source_tab": "không có chart gốc",
+   "dataset": "Wi bảng 42 (data/raw/cycle/auto/series/auto_deposit_rate_12m.json)",
+   "same_series": null,
+   "evidence": "Không có trong dữ liệu Bức tranh",
+   "transformation": "level (direction -1)",
+   "frequency": "tháng",
+   "known_lag_days": 5,
+   "expected_relation": "- ; revenue corr -0,704 (n=10, insufficient)",
+   "limitations": [
+    "30 tháng, chưa một chu kỳ lãi suất",
+    "Tháng 2025-12..2026-11 đều là outlier theo MAD (lãi suất tăng cấu trúc)",
+    "Không phải lãi suất vay mua xe"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "F01",
+   "severity": "P0",
+   "category": "integration",
+   "location": "data/cycle/auto.json views.all.op rows 2026-09/10; scripts/cycle_configs/auto.py:44-52,113; O-to-xe-may/app/auto-sales.js:123",
+   "problem": "Pha Chu kỳ \"Suy giảm\" (g3 -17,5% T10/2026; -12,3% T9) dựa riêng CKD VAMA, trong khi Bức tranh headline là tổng 3 nguồn. Cùng kỳ 3T đến 2026-09: CKD -12,3% (37.542 vs 42.799), VAMA reported +6,6% (94.196 vs 88.400), VinFast +80,5% (65.566 vs 36.315), Hyundai -10,8%, tổng 3 nguồn +24,8% (170.105 vs 136.313). VinFast+Hyundai = 44,6% khối lượng tổng 3 nguồn. 10T/2026: CKD -3,1% nhưng VAMA reported +7,5% (tin ev1 cũng ghi +7%). HAX hợp nhất đại lý VinFast từ Q2/2026 nên doanh thu HAX không bám CKD. Chu kỳ và Bức tranh cho hai thông điệp trái chiều, không chú thích đối chiếu.",
+   "fix": "Thêm vào Chu kỳ (hoặc phase_note) dòng đối chiếu cố định: YoY 3T của VAMA reported, VinFast, tổng công bố cạnh pha CKD; cân nhắc thêm chỉ báo phụ auto_vama_reported (2025-04+) và auto_vinfast_vn từ data/auto-sales.json (dữ liệu đã có, cần chạy lại builder).",
+   "files": [
+    "scripts/cycle_configs/auto.py",
+    "O-to-xe-may/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F02",
+   "severity": "P0",
+   "category": "valuation",
+   "location": "data/valuation-backtest/auto.json snapshot (pe 5,68; pe_pct 1,67; bucket P0-10; pe_median 13,05); data/company-valuation.json",
+   "problem": "P/E aggregate \"rổ ngành\" 5,68x (percentile 1,67 -> vùng P0-10) thực chất là VEA: vốn hóa VEA 41.013 / 45.674 tỷ (89,8%) và P/E VEA 5,24x; các mã khác HAX 15,1x, SVC 13,05x, CTF 145,9x, TMT 4,78x; trung vị 5 mã = 13,05x. LNST VEA chủ yếu lãi liên doanh vốn chủ (Honda/Toyota/Ford) không phải đại lý. Cùng trang chAutoPE cho rổ HAX+SVC 13,68x (2026-12-09) và tại 2025-12-05 là 6,43x (do LNST bất thường SVC Q3/25 363,9 tỷ). Ba con số P/E ngành khác nhau cùng một ngày, không giải thích; snapshot reliability=insufficient nhưng bucket vẫn là \"rẻ\".",
+   "fix": "Hiện cạnh P/E aggregate các biến thể đã có trong file (pe_median, pe_norm); ghi chú VEA 89,8% vốn hóa trên thẻ v2-hero; thêm rổ đại lý (HAX,SVC,CTF) riêng cho backtest (cần chạy lại engine).",
+   "files": [
+    "scripts/build_valuation_backtest.py (hoặc engine vbt)",
+    "O-to-xe-may/app/valuation-backtest.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F03",
+   "severity": "P0",
+   "category": "data_consistency",
+   "location": "O-to-xe-may/app/auto-config.js:19-24,36 (dealerKpi, spk-dnp); data/auto-financials.json",
+   "problem": "KPI \"LNST đại lý TTM\" dùng npat hợp nhất (gồm lợi ích cổ đông không kiểm soát): TTM đến 2026Q3 = 333,7 tỷ (YoY -51%), trong khi LNST cổ đông mẹ (cùng 3 mã, cùng kỳ) = 192,5 tỷ (YoY -64%); chênh 73%. oto-06/oto-20 (company-quarterly), cy-q-npat và validation đều dùng cổ đông mẹ. Q3/2026 SVC hợp nhất 129,0 vs cổ đông mẹ 85,3.",
+   "fix": "Đổi dealerTTM(\"npat\") sang khóa npat_parent (đã có trong AUTO_FIN.data) và ghi rõ \"LNST cổ đông mẹ\" trong nhãn.",
+   "files": [
+    "O-to-xe-may/app/auto-config.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "F04",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/company-quarterly.json vs data/auto-financials.json; O-to-xe-may/app/pkg-dashboard.js SRC.cq",
+   "problem": "Hai bộ BCTC quý cho cùng mã/quý lệch ở 31 ô (>1% hoặc >0,5 tỷ): CTF 2025Q1 -0,068 vs +2,24; CTF 2025Q2 +2,743 vs -0,34 (đổi dấu); SVC 2024Q1 2,774 vs 13,73; TMT 2022Q4 -19,305 vs +0,37; TMT 2026Q3 6,214 vs 6,93; HAX 2025Q3 -30,626 vs -28,13. oto-06/oto-20/oto-113 dùng bộ thứ nhất, Tài chính ngành, Chu kỳ, KPI dùng bộ thứ hai. Nhãn nguồn pkg-dashboard SRC.cq ghi \"Stock Analysis\" trong khi company-quarterly.json ghi nguồn VNDirect finfo.",
+   "fix": "Chọn một bộ chuẩn (auto-financials/VNDirect) cho mọi chart; sửa nhãn nguồn SRC.cq khớp file.",
+   "files": [
+    "scripts/update_company_comparison.py",
+    "data/company-quarterly.json",
+    "O-to-xe-may/app/pkg-dashboard.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F05",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/cycle/auto.json views.all.fin (npat, top_share); validation items npat_yoy",
+   "problem": "Mục tiêu LNST của Chu kỳ = Σ cổ đông mẹ 5 mã, trong đó VEA chiếm 84-97% (2025Q3 84,2%; 2026Q2 97,3%; 2026Q3 95,1% = 1.893/1.990 tỷ). Validation \"CKD -> npat_yoy\" thực chất đo VEA, không phải đại lý; doanh thu gộp có SVC ~56%. Phân nhóm dealer/maker/owner khai nhưng không tách (config ghi \"Chỉ nhóm đại lý đủ 3 mã\").",
+   "fix": "Báo thêm tập đại lý (HAX,SVC,CTF) riêng cho validation và pha LNST; hoặc hiển thị npat_yoy_ex_top (đã có trong file, không dùng trên UI).",
+   "files": [
+    "scripts/cycle_configs/auto.py",
+    "scripts/sector_cycle_build.py"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F06",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "data/cycle/auto.json op rows; scripts/cycle_configs/auto.py phase band_g/band_d",
+   "problem": "Pha \"Ổn định\" gán chỉ theo |gia tốc| trong deadband, bỏ qua mức tăng trưởng: 7 tháng \"Ổn định\" có g3 < -8% (2026-07: -10,1%; 2026-09: -12,3%) và 4 tháng g3 > +15% (2015-12 +40,9%; 2022-07 +39,1%). Từ 2026-05 đến 2026-10 nhãn luân phiên stable/contraction/stable/contraction/stable/contraction dù g3 âm liên tục - nhiễu nhãn.",
+   "fix": "Khi g3 vượt deadband g cùng chiều, nhãn Ổn định đổi thành \"Suy giảm kéo dài\"/\"Tăng trưởng ổn định\" (sửa luật pha ở builder, cần build lại).",
+   "files": [
+    "scripts/sector_cycle_build.py",
+    "scripts/cycle_adapters.py"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F07",
+   "severity": "P1",
+   "category": "integration",
+   "location": "O-to-xe-may/app/sector-cycle.js (không tham chiếu mt2); data/cycle/auto.json indicators",
+   "problem": "5/8 chỉ báo Chu kỳ không có chart gốc cùng chuỗi trong Bức tranh: auto_retail_goods, auto_credit_total, auto_deposit_rate_12m (chart tín dụng bị bỏ 02/12/2026), auto_vama_ckd (chỉ gián tiếp qua oto-105/109, không vẽ YoY 3T), auto_car_import_usd (chỉ tổng quý theo nước). Chu kỳ không có liên kết \"xem chart gốc\".",
+   "fix": "Thêm trường source_chart (id thẻ + sub-tab) trong indicators[] và link trên mỗi thẻ chỉ báo Chu kỳ.",
+   "files": [
+    "scripts/cycle_configs/auto.py",
+    "O-to-xe-may/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F08",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/cycle/auto.json validation.items",
+   "problem": "Nhãn role \"leading\" cho car_import_usd, credit, deposit_rate nhưng lag tối ưu = 0 ở 21/24 cặp (chạm biên khoảng thử [0,3]); credit/deposit n=9-10 quý (insufficient, dấu ngược kỳ vọng: credit-revenue -0,573). Cả khối d_econ (retail, credit, deposit) không có chỉ báo nào supported trừ retail->gm_chg (sens_robust=False). 12/24 cặp mẫu nhỏ; Covid và 4 đợt giảm LPTB nằm trong mẫu chính, sensitivity.no_covid = null vì ngành không khai cờ stress dù mode_reason nêu Covid.",
+   "fix": "Đổi nhãn role theo kết quả validation hoặc ghi \"giả thuyết, chưa kiểm chứng\" trên UI; khai regime_flags stress cho 2020-Q2/Q3 để có độ nhạy loại Covid.",
+   "files": [
+    "scripts/cycle_configs/auto.py"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F09",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/cycle/auto-research.json phase_backtest",
+   "problem": "Backtest pha: mọi ô verdict weak/insufficient; duy nhất \"stable h12\" = contrary (mean_ex -24,7%, p_adj 0,08, n=16, 7 đợt) - trạng thái ít thông tin nhất. regime up/down: 4 đợt mỗi bên -> insufficient. Rổ 5 mã, VEA 89,8% vốn hóa, danh sách mã hiện tại (survivorship.delisted rỗng, chưa đo), giá chỉ 2016+. Không có bằng chứng dùng pha để vào/ra lệnh nhưng giao diện vẫn dựng backtest pha.",
+   "fix": "Ghi ngay cạnh verdict \"Chưa đủ bằng chứng\" và số đợt; không dùng nhãn contrary làm tín hiệu.",
+   "files": [
+    "O-to-xe-may/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F10",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "O-to-xe-may/app/auto-config.js:33,39-44,55-60; index.html:299-303",
+   "problem": "Số hardcode có nguy cơ lỗi thời: (a) spk-vamm fixed \"686.661, +10,4%, 9T 2.054.213\" - hiện khớp data/moto.json (686.661 vs 621.732) nhưng gõ tay, được Tổng quan đọc; (b) carTiles/chCarMix chứa 9T (282.029 xe, +12%) không có host trong index.html - mã chết; (c) chAutoPlan \"Kết quả 6T HAX LNTT 49,8 tỷ = 25% kế hoạch\": auto-financials đã có Q3 -> 9T PBT 57,0 (20,1+29,7+7,2) = 28-32% kế hoạch 180-200; (d) oto-t1 \"VinFast 9T/2026 177.697 xe\" vs tổng tháng trong data/auto-sales.json = 181.482 (lệch 3.785, 2,1%) và đã có tháng 10 = 22.896 (10T = 204.378).",
+   "fix": "Tính spk-vamm từ window.MOTO.vamm.q; thay carTiles/chCarMix bằng đọc data hoặc gỡ cấu hình chết; cập nhật chAutoPlan và oto-t1 từ data.",
+   "files": [
+    "O-to-xe-may/app/auto-config.js",
+    "O-to-xe-may/index.html"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F11",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "O-to-xe-may/index.html:301-302 (oto-t1)",
+   "problem": "Trích: \"Mã chịu tác động: ▲ HAX · ▼ đại lý chỉ bán xe xăng\" - không có số. Dữ liệu HAX: PBT Q3/2026 7,2 tỷ (Q2 29,7), LNST cổ đông mẹ 3,2 tỷ; tồn kho 2.117 tỷ (Q3/25: 812) +161%; chi phí lãi vay 28,0 vs 9,2 (x3); biên gộp 9,1% (Q2 5,8%). Nhãn tăng (▲) dựa doanh thu +52% do hợp nhất phạm vi, không phải lợi nhuận. \"đại lý chỉ bán xe xăng\" không gán mã cụ thể.",
+   "fix": "Thay bằng 3 số kiểm chứng (PBT 9T vs kế hoạch, tồn kho, lãi vay) và nêu mã (SVC, CTF) có/không bán xe điện.",
+   "files": [
+    "O-to-xe-may/index.html"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F12",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "O-to-xe-may/app/auto-config.js:46-58 (insight chAutoGM, chAutoRev)",
+   "problem": "Trích: \"Biên gộp đại lý phụ thuộc chiết khấu từ hãng và mức giảm giá cạnh tranh, nên có thể đi ngược sản lượng khi thị trường tăng nhờ khuyến mãi\" và \"Doanh thu đại lý đi sát số xe bán\". Không số kèm theo: biên gộp 3 đại lý TTM 7,55% vs 6,70% năm trước (+0,85 đ.p.) trong lúc CKD -12%; validation CKD->gm_chg +0,57 (đồng chiều). Doanh thu SVC Q3/26 6.074 vs 7.232 (-16%) bám CKD (-12%) chứ không bám VAMA reported (+6,6%). Hai câu chung chung, không chỉ ra chuỗi nào đang đúng.",
+   "fix": "Gắn số cụ thể (biên TTM, YoY doanh thu SVC vs CKD) hoặc để ở dạng câu hỏi kiểm chứng.",
+   "files": [
+    "O-to-xe-may/app/auto-config.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F13",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/retail-public-data.js macro.car_import vs data/auto-sales.json imports.usd",
+   "problem": "Hai chuỗi nhập khẩu ô tô cùng nhãn: KPI spk-carimp (Hải quan) mới nhất 2026-11 = 392,4 triệu USD, asImport/Chu kỳ (Wi 92797) mới nhất 2026-10 = 437,2; lệch 12 tháng lịch sử (2019-10: 299,3 vs 323,8; 2020-01: 120,6 vs 111,0).",
+   "fix": "Chọn một nguồn cho KPI và asImport hoặc ghi rõ hai nguồn.",
+   "files": [
+    "O-to-xe-may/app/auto-config.js",
+    "scripts/build_auto_sales.py"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F14",
+   "severity": "P1",
+   "category": "investment_insight",
+   "location": "data/sector-assessment/auto.json; data/consensus-auto.js",
+   "problem": "Đánh giá ngành rỗng (status \"illustration\", score null, theses [], catalysts []) và consensus CTCK: n_ctck = 0 cho HAX, SVC, CTF, TMT, VEA 1 (min 2) -> không có P/E forward, upside, giá mục tiêu. Định giá hoàn toàn trailing; CTF P/E 145,9x (median5 51,5x) không được xử lý. Không có bảng catalyst.",
+   "fix": "Điền luận điểm + catalyst từ dữ liệu có sẵn (VinFast/HAX, TTĐB 01/2026, hết giảm 2% VAT 31/12/2026) hoặc hiển thị \"chưa có\" rõ ràng.",
+   "files": [
+    "data/sector-assessment/auto.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F15",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "O-to-xe-may/app/auto-config.js:62-70 vs data/auto/policy.json modules 1.1",
+   "problem": "Timeline oto-52 ghi method: \"Thuế TTĐB xe điện tăng từ 3/2027 mới thấy trong bài báo, chưa mở được văn bản gốc nên chưa đưa vào\", nhưng policy.json 1.1 (Luật 66/2025/QH15, hiệu lực 01/01/2026) đã nêu TTĐB xe điện 3% năm 2026, xe xăng 35-150%. Chu kỳ: regfee_cut chỉ có 4 đợt giảm ô tô lắp ráp trong nước, ghi \"2025-2026 chưa xác minh\"; chính sách LPTB 0% xe điện (VinFast ~40-45% thị trường) không nằm trong biến chính sách.",
+   "fix": "Đồng bộ chú thích timeline với policy.json; thêm mốc TTĐB 01/2026; ghi điều kiện LPTB EV vào regime_flags dạng chú thích.",
+   "files": [
+    "O-to-xe-may/app/auto-config.js",
+    "scripts/cycle_configs/auto.py"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F16",
+   "severity": "P2",
+   "category": "presentation",
+   "location": "data/auto/news.json event ev1",
+   "problem": "Tin ev1 trộn nền so sánh: \"giảm 17,5%\" là so tháng 9 (28.957/35.094); YoY cùng tháng -23,6% (vs 37.910). \"Lắp ráp 12.753 (-7%)\" là MoM (13.784), YoY -25,5%; \"nhập khẩu 16.204 (-24%)\" MoM, YoY -22,0% (vs 20.781). Dễ đọc nhầm mùa vụ thành xu hướng.",
+   "fix": "Ghi rõ \"so tháng trước\" hoặc thêm YoY.",
+   "files": [
+    "data/auto/news.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F17",
+   "severity": "P2",
+   "category": "data_consistency",
+   "location": "O-to-xe-may/app/auto-sales.js:172 (asHero src)",
+   "problem": "Chế độ \"Tất cả\" của asHero cộng VAMA reported + Hyundai TC + VinFast; chính chú thích nguồn nói \"có thể trùng phần nhỏ xe Hyundai nhập nguyên chiếc\" - tổng có thể đếm trùng, chưa định lượng.",
+   "fix": "Giữ chú thích, thêm cờ trên KPI \"Doanh số công bố tổng hợp\".",
+   "files": [
+    "O-to-xe-may/app/auto-sales.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F18",
+   "severity": "P2",
+   "category": "data_consistency",
+   "location": "data/auto-sales.json imports.units; data/moto.json vinfast.vn",
+   "problem": "Chuỗi thưa: imports.units chỉ 47 điểm từ 2021-11 (units 2026-10 = 19.187 vs VAMA CBU 16.204; 2025-10 = 16.343 vs 20.781 - không khớp); moto.vinfast.vn chỉ 2 điểm (2025 năm, 2026-Q3) nhưng có chart mEv.",
+   "fix": "Gắn nhãn \"thưa\" hoặc ẩn đường khi < 8 điểm (giữ chart).",
+   "files": [
+    "O-to-xe-may/app/moto-sales.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F19",
+   "severity": "P2",
+   "category": "integration",
+   "location": "O-to-xe-may/app/auto-chain-data.js tickers vs data/auto-financials.json",
+   "problem": "Sơ đồ chuỗi giá trị liệt kê DRC, CSM, SRC, PAC (lốp, ắc quy) nhưng không có dữ liệu tài chính/định giá cho các mã này; rổ chỉ 5 mã (HAX, SVC, CTF, TMT, VEA). VinFast (VFS) và Hyundai TC ngoài phạm vi.",
+   "fix": "Ghi rõ phạm vi rổ trên sơ đồ; (mở rộng rổ cần dữ liệu mới - ngoài đợt này).",
+   "files": [
+    "O-to-xe-may/app/auto-chain-data.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F20",
+   "severity": "P2",
+   "category": "data_consistency",
+   "location": "data/cycle/auto.json data_quality; scripts/cycle_configs/auto.py:ind_vama_total",
+   "problem": "Chỉ báo auto_vama_total dừng 2025-03 (asof chỉ báo = 2025-03, các chỉ báo khác 2026-09..11), hiển thị cùng bảng; auto_deposit_rate_12m có 10 tháng gần nhất bị gắn outlier MAD (2025-12..2026-11) do lãi suất tăng cấu trúc, không phải lỗi dữ liệu.",
+   "fix": "Gắn nhãn \"đã dừng\" và tắt cờ outlier khi chuỗi dịch mức.",
+   "files": [
+    "O-to-xe-may/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F21",
+   "severity": "P2",
+   "category": "data_consistency",
+   "location": "O-to-xe-may/app/auto-config.js:62",
+   "problem": "oto-06 và oto-113 không gắn cờ HAX hợp nhất đại lý VinFast từ Q2/2026 (chỉ oto-20 method có nhắc); doanh thu HAX +52% YoY Q2 (1.559 vs 1.029) đọc như tăng trưởng hữu cơ. Cycle có cờ hax_scope_break nhưng chart Bức tranh không có.",
+   "fix": "Thêm marker 2026Q2 vào oto-06/oto-113.",
+   "files": [
+    "O-to-xe-may/app/auto-config.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F22",
+   "severity": "P2",
+   "category": "data_consistency",
+   "location": "data/consensus-auto.js sector_stats.pb_series",
+   "problem": "pb_series ngành nhảy theo cập nhật BCTC/thay đổi số cổ phiếu, không phải giá: 2022-10-28 1,998 -> 2022-11-04 2,890; 2021-03-26 3,025 -> 2021-04-02 2,172; 2026-07-24 1,510 -> 2026-07-31 1,808 (+20%/tuần).",
+   "fix": "Ghi chú nhảy do thay đổi mẫu số.",
+   "files": [
+    "data/consensus-auto.js"
+   ],
+   "auto_fixable": false
+  }
+ ],
+ "content_candidates": [
+  {
+   "location": "O-to-xe-may/app/auto-config.js (insight chAutoRev/chAutoGM/chAutoPE)",
+   "reason": "Ba câu \"Kiểm tiếp quý IV...\" lặp lại nội dung đã có trong chart và không kèm số",
+   "type": "chữ"
+  },
+  {
+   "location": "O-to-xe-may/app/outlook-config.js imp/next",
+   "reason": "Cả ba thẻ \"imp\" là mô tả cơ chế chung có thể dùng cho mọi ngành, không có số kèm",
+   "type": "chữ"
+  },
+  {
+   "location": "O-to-xe-may/index.html oto-90 (Nguồn dữ liệu)",
+   "reason": "Đoạn dài liệt kê script/file; trùng với dòng nguồn dưới từng chart",
+   "type": "chữ"
+  },
+  {
+   "location": "asHero tile \"Doanh số công bố tổng hợp\" subtitle",
+   "reason": "Lặp VAMA/Hyundai/VinFast đã có trong chart ngay dưới",
+   "type": "chữ"
+  }
+ ],
+ "review_list": [
+  "asBubble (oto-106), asWaterfall (oto-104): giá trị truyền dẫn sang doanh nghiệp niêm yết chưa rõ, giữ nguyên",
+  "mScatter (oto-133) Honda vs lãi VEA lag 0-2 quý: n nhỏ, chưa thấy dùng trong kết luận",
+  "oto-fin-levdist, oto-fin-pool, oto-fin-map: ít ý nghĩa khi chỉ 3-5 mã; giữ chart",
+  "cy-posmap: chỉ hiện khi nhiều phân ngành, ngành này 1 view, chart ẩn",
+  "mVfGlobal, mEv: VinFast xe máy điện chuỗi thưa, chưa rõ giá trị đầu tư",
+  "vbt v1 cards (regime, bucket, corr, dist, joint, event, oos-*): chưa kiểm hết khi snapshot insufficient",
+  "Tab Chu kỳ ở trình duyệt: chưa mở trang thực để xác nhận render các thẻ (chỉ đọc code/data)"
+ ],
+ "limitations": [
+  "Audit tĩnh từ code và dữ liệu; chưa chạy trình duyệt nên không kiểm tooltip/trục/dual-axis thực tế (mục 4f)",
+  "Không tải dữ liệu mới, không gọi WiData",
+  "Danh sách chart ở tab Tài chính (oto-fin-*), valuation-backtest, sector-cycle gộp theo thẻ; series chi tiết từng cái chưa liệt kê hết",
+  "Không đọc AI_WORKSPACE notes (không có trong worktree)",
+  "So sánh khớp giá trị thực hiện bằng script Python trên data/*.json, không qua JS runtime"
+ ],
+ "scorecard_before": {
+  "data_consistency": {
+   "score": 11,
+   "max": 20,
+   "reason": "Chuỗi cycle khớp auto-sales 100% nhưng KPI LNST hợp nhất vs cổ đông mẹ chênh 73%, 2 bộ BCTC quý lệch 31 ô, 2 chuỗi NK, hardcode 6T/9T"
+  },
+  "economic_logic": {
+   "score": 12,
+   "max": 20,
+   "reason": "Chuỗi driver rõ, cờ phạm vi, nhưng pha CKD bỏ 44% thị trường (VinFast/Hyundai), Ổn định khi YoY -12%, insight chung chung"
+  },
+  "investment_insight": {
+   "score": 10,
+   "max": 20,
+   "reason": "Không có ASP/chi phí, đánh giá ngành và catalyst rỗng, không consensus/P/E forward"
+  },
+  "integration": {
+   "score": 6,
+   "max": 20,
+   "reason": "Chu kỳ không liên kết chart Bức tranh; 5/8 chỉ báo không có chart gốc; thông điệp pha trái headline"
+  },
+  "quant": {
+   "score": 6,
+   "max": 10,
+   "reason": "PIT, Holm, bootstrap, HAC đúng; nhưng n=23, lag biên, VEA 95% mục tiêu, aggregate P/E bị VEA chi phối, backtest weak"
+  },
+  "viz": {
+   "score": 4,
+   "max": 5,
+   "reason": "Không chạy trình duyệt; code có source/ghi chú đủ"
+  },
+  "crosstab": {
+   "score": 3,
+   "max": 5,
+   "reason": "Tab Bức tranh/Tài chính/Chủ đề khớp nhau ở số HAX; lệch ở nhập khẩu, VinFast 9T, KPI"
+  },
+  "total": 52
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "page": "Chung-khoan",
+ "audit_file": "research-audit/sectors/Chung-khoan.audit.json",
+ "status": "STUB: nội dung nằm ở repo ngoài (bank-dashboard Vercel), không audit được chart nội bộ",
+ "charts": [],
+ "tables": [],
+ "text_blocks": [
+  {
+   "where": "Chung-khoan/index.html:22",
+   "text": "Dashboard ngành chứng khoán được nhúng từ bank-dashboard. Nếu không thấy nội dung, mở trang gốc."
+  }
+ ],
+ "driver_map": {
+  "note": "Không có chart trong repo nên không lập được map chart id. Chuỗi cần có: thanh khoản/nhà đầu tư mới -> doanh thu môi giới; margin/VCSH -> NII; tự doanh/ danh mục -> lãi đầu tư; IB/trái phiếu -> phí; lãi suất -> định giá; P/B vs ROE -> định giá."
+ },
+ "indicator_mapping": [],
+ "in_repo_evidence": {
+  "sector_intel": "data/sector-intel/sector-intel.json: 43 mã, 463 tuần (2018-W01..2026-W50), index_ew/index_cw, breadth, liq_share_4w, pe, pb, mf/br/rs score (không có fundamental)",
+  "valuation_latest": {
+   "pe": 16.49,
+   "pb": 0.87,
+   "week": "2026-W49"
+  }
+ },
+ "findings": [
+  {
+   "id": "CK-01",
+   "severity": "P1",
+   "category": "traceability",
+   "location": "Chung-khoan/index.html:22; assets/site-navigation.js:161-181",
+   "problem": "Trang Chứng khoán chỉ là stub: main.wrap chứa 1 câu + link, iframe nhúng bank-dashboard (Vercel, ck.html?embed=1 / dn.html?s=<MÃ>) do site-navigation.js tạo ở runtime. Repo không chứa chart, dataset, cấu hình chu kỳ hay mã dựng nào của ngành. Không thể inventory/truy xuất chỉ báo; PROGRESS.json:8 xếp ngoài phạm vi.",
+   "fix": "Audit phải chạy trên repo bank-dashboard (GitLab finsuccess/stock-dashboard) hoặc chép dữ liệu ck.html vào data/securities/*.json để audit tại repo này. Không sửa được từ worktree này.",
+   "auto_fixable": false,
+   "files": [
+    "Chung-khoan/index.html",
+    "assets/site-navigation.js"
+   ]
+  },
+  {
+   "id": "CK-02",
+   "severity": "P1",
+   "category": "cycle-integration",
+   "location": "data/cycle/ (không có securities*); scripts/cycle_configs/ (không có file); INDUSTRY_CYCLE_MASTER_PLAN.md:55",
+   "problem": "Không có tab Chu kỳ, không có indicators[] cho Chứng khoán. Ngành beta cao theo thanh khoản/margin/IPO/tự doanh lại là ngành cần chu kỳ thị trường nhất; mất toàn bộ điểm tích hợp Bức tranh x Chu kỳ.",
+   "fix": "Thiết kế securities.py theo cơ chế riêng: thanh khoản HOSE/HNX bình quân phiên (leading/coincident), dư nợ margin/VCSH (risk), số TK mở mới (coincident), lãi suất liên ngân hàng/room tín dụng (policy), P/B ngành vs ROE (valuation, tách khỏi pha cơ bản), IB/bond issuance (lagging). Cần dữ liệu mới nên chưa tự sửa.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/securities.py",
+    "data/cycle/securities.json"
+   ]
+  },
+  {
+   "id": "CK-03",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "assets/site-navigation.js:162 (CK_CODES) vs data/sector-intel/coverage.json:28-37",
+   "problem": "Hai định nghĩa 'ngành Chứng khoán': dashboard nhúng có 10 CTCK (SSI,TCX,VCK,VPX,HCM,VCI,MBS,VND,SHS,VIX), Sector Intelligence dùng rổ 43 mã (n_tickers=43). Cùng nhãn, khác phạm vi; người dùng đối chiếu P/E giữa hai nơi sẽ lệch (khác mẫu, cách gộp).",
+   "fix": "Ghi rõ phạm vi (10 vs 43 mã) trên nhãn hai nơi; liệt kê rổ 43 mã trong Sector Intelligence. Cần xác nhận tay.",
+   "auto_fixable": false,
+   "files": [
+    "assets/site-navigation.js",
+    "data/sector-intel/coverage.json"
+   ]
+  },
+  {
+   "id": "CK-04",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/sector-intel/sector-intel.json valuation.pe/pb.securities (tuần 2026-W48..W49); weeks=463",
+   "problem": "P/E ngành 16.41-16.49 trong khi P/B 0.87 => ROE ngầm ~5.3% (PB/PE). Đầu chuỗi 8.49/0.77 => ~9.1%. Tỷ lệ này thấp bất thường so với P/E 16x nếu CTCK đang lợi nhuận tốt; có khả năng P/E và P/B gộp theo cách khác nhau (hoặc EPS TTM thấp do lỗ tự doanh). Chưa có chú giải.",
+   "fix": "Đối chiếu cách gộp P/E (pooled vs median) và P/B trong build_sector_intel.py; ghi chú ROE ngầm. Chưa kết luận sai.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/build_sector_intel.py"
+   ]
+  },
+  {
+   "id": "CK-05",
+   "severity": "P1",
+   "category": "traceability",
+   "location": "assets/valuation-backtest.js:26; data/valuation-backtest/ (không có securities.*)",
+   "problem": "Văn bản khung nói 'Chứng khoán định giá theo vốn chủ (P/B so ROE)' nhưng không có bộ backtest/valuation-history securities; sector-intel.json fundamentals_extra.roe_pct.securities toàn null (n_tickers=0) và 'fundamental' coverage=0.0. Khẳng định P/B so ROE không có số ROE đi kèm trong repo.",
+   "fix": "Khi có BCTC CTCK (WiData) tính ROE pooled cho 10-43 mã, tạo data/valuation-backtest/securities.json.",
+   "auto_fixable": false,
+   "files": [
+    "assets/valuation-backtest.js",
+    "scripts/build_sector_intel.py"
+   ]
+  },
+  {
+   "id": "CK-06",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/sector-intel/METHODOLOGY.md:41; sector-intel.json fundamentals.n_tickers_with_quarterly.securities=0",
+   "problem": "Điểm Fundamental của Chứng khoán = rỗng (loại vì không có biên gộp), nên xếp hạng tổng hợp ngành chỉ dựa giá/dòng tiền/breadth; không phân biệt cycle thị trường với cycle cơ bản (doanh thu môi giới, tự doanh, margin lending, IB).",
+   "fix": "Thay biên gộp bằng tăng trưởng doanh thu hoạt động và LNST (không cần biên) cho CTCK; ghi rõ 'chỉ điểm thị trường'.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/build_sector_intel.py"
+   ]
+  },
+  {
+   "id": "CK-07",
+   "severity": "P2",
+   "category": "display",
+   "location": "Chung-khoan/index.html:22; assets/site-navigation.js:157-158",
+   "problem": "Phụ thuộc 100% vào URL Vercel cứng; khi iframe bị chặn chỉ còn 1 câu. Không có dải tab/khung chuẩn (DASHBOARD_WORKFLOW.md:530 xác nhận không có dải). Phạm vi 10 mã hardcode trong JS, thêm CTCK phải sửa mã.",
+   "fix": "Đưa CK_CODES và BANK_EMBED ra data/site-nav.js để dễ bảo trì.",
+   "auto_fixable": false,
+   "files": [
+    "assets/site-navigation.js"
+   ]
+  },
+  {
+   "id": "CK-08",
+   "severity": "P2",
+   "category": "economic-logic",
+   "location": "assets/research-layout.js:175",
+   "problem": "Câu data-gap gắn vào #bank-services-demand nêu 'Chưa có bộ doanh thu và lợi nhuận toàn ngành riêng cho chứng khoán' - thừa nhận không có dữ liệu doanh thu/LN toàn ngành CTCK trong repo; chỉ số nhu cầu dịch vụ là proxy.",
+   "fix": "Giữ; chuyển thành mục tiêu thu thập dữ liệu (doanh thu môi giới/tự doanh/margin/IB toàn ngành UBCK).",
+   "auto_fixable": false,
+   "files": [
+    "assets/research-layout.js"
+   ]
+  }
+ ],
+ "content_candidates": [],
+ "review_list": [
+  "Toàn bộ chart trong ck.html/dn.html của bank-dashboard (ngoài repo)",
+  "Cách gộp P/E vs P/B ngành CTCK trong sector-intel (ROE ngầm 5.3%)"
+ ],
+ "limitations": [
+  "Chỉ đọc repo wt-research-audit; nội dung ngành nằm ở repo/URL ngoài",
+  "Không có data/cycle, cycle_configs, valuation-backtest riêng cho Chứng khoán",
+  "Không dùng dữ liệu mới/web theo quy tắc audit"
+ ],
+ "scorecard_before": {
+  "data_consistency": 8,
+  "economic_logic": 6,
+  "investment_insight": 4,
+  "integration": 0,
+  "quant": 4,
+  "viz": 2,
+  "crosstab": 2,
+  "total": 26,
+  "reason": "Không có chart/dữ liệu/chu kỳ trong repo; điểm chỉ dựa trên phạm vi lệch 10 vs 43 mã, P/E-P/B sector-intel và thiếu ROE/fundamental."
+ }
+}

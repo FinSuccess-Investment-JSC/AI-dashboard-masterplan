@@ -1,0 +1,1745 @@
+{
+ "page": "Chan-nuoi",
+ "key": "livestock",
+ "audited": "2026-12-11",
+ "branch": "research-audit-2026-12",
+ "tabs": [
+  "mt1 Tổng quan ngành (00 Bản đồ, 01 Mô hình)",
+  "mt2 Bức tranh ngành (01 Thức ăn, 02 Chăn nuôi heo, 03 Chính sách)",
+  "mt14 Tài chính ngành (01 Tài chính ngành, 02 DN niêm yết, 03 Định giá)",
+  "mt15 Chu kỳ ngành",
+  "mt7 Chủ đề nóng"
+ ],
+ "charts": [
+  {
+   "id": "cnVcHost (CN_DRAW_CHAIN)",
+   "block": "cn-01",
+   "tab": "mt1 Tổng quan",
+   "subtab": "00 Bản đồ ngành",
+   "title": "Chuỗi giá trị + Corporate Value Chain Footprint",
+   "series": "ô số mới nhất từng khâu; footprint 5 mã x 7 khâu",
+   "unit": "mixed",
+   "freq": "rare",
+   "history": "n/a",
+   "source_file": "data/livestock/footprint.json (checked 2026-12-03)",
+   "derived": "tay",
+   "meaning": "Mỗi mã tham gia khâu nào (nguyên liệu, thức ăn, giống, heo, chế biến)",
+   "question": "Doanh nghiệp nào hưởng giá heo vs giá thức ăn?",
+   "signal": "structural"
+  },
+  {
+   "id": "chLiveModels",
+   "block": "cn-05",
+   "tab": "mt1 Tổng quan",
+   "subtab": "01 Mô hình kinh doanh",
+   "title": "Mô hình kiếm tiền DBC/BAF/HPA/MML/HAG",
+   "series": "thẻ chữ",
+   "unit": "text",
+   "freq": "rare",
+   "history": "n/a",
+   "source_file": "Chan-nuoi/app/livestock-config.js:48-56 (hardcode)",
+   "derived": "tay",
+   "meaning": "Biến quyết định biên từng mã",
+   "question": "Biến nào quyết định biên mỗi mã?",
+   "signal": "structural"
+  },
+  {
+   "id": "chHog3 (+cn-kpi-hog)",
+   "block": "cn-h1",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Chăn nuôi heo / Đầu ra",
+   "title": "Giá heo hơi ba miền (ngày, BQ 7 ngày)",
+   "series": "Bắc/Trung/Nam",
+   "unit": "đ/kg",
+   "freq": "daily",
+   "history": "2025-2026 (13 tỉnh)",
+   "source_file": "data/livestock-public-data.json hog.series (Báo Hà Tĩnh); raw hog-prices.json",
+   "derived": "BQ 7 ngày, QTD/quý trước",
+   "meaning": "Giá bán heo tại chuồng; cầu kém co giãn nên cung quyết định",
+   "question": "Giá hồi hay giảm?",
+   "signal": "coincident"
+  },
+  {
+   "id": "chHeat",
+   "block": "cn-h6",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / Đầu ra",
+   "title": "Bản đồ nhiệt giá heo tỉnh x tuần",
+   "series": "13 tỉnh",
+   "unit": "đ/kg",
+   "freq": "daily->tuần",
+   "history": "như trên",
+   "source_file": "data/livestock-public-data.json",
+   "derived": "tuần",
+   "meaning": "Giá lan rộng hay cục bộ",
+   "question": "Hồi diện rộng hay cục bộ?",
+   "signal": "coincident"
+  },
+  {
+   "id": "chBreadth",
+   "block": "cn-h7",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / Đầu ra",
+   "title": "% tỉnh tăng/đi ngang/giảm so 7 ngày",
+   "series": "13 tỉnh",
+   "unit": "%",
+   "freq": "daily",
+   "history": "như trên",
+   "source_file": "data/livestock-public-data.json",
+   "derived": "độ rộng",
+   "meaning": "Breadth giá",
+   "question": "Hồi có bền vững?",
+   "signal": "coincident"
+  },
+  {
+   "id": "chHogRef",
+   "block": "cn-h8",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / fold Kiểm tra dữ liệu",
+   "title": "Các nguồn báo giá cùng ngày",
+   "series": "Báo Hà Tĩnh vs nhachannuoi",
+   "unit": "đ/kg",
+   "freq": "daily",
+   "history": "14 lượt kiểm",
+   "source_file": "data/livestock-public-data.json hog.checks",
+   "derived": "đối chiếu",
+   "meaning": "QC dữ liệu (nhachannuoi lỗi SSLError, 5 tỉnh skipped)",
+   "question": "Nguồn giá tin cậy?",
+   "signal": "confirmation"
+  },
+  {
+   "id": "chSpread",
+   "block": "cn-h9",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / Đầu ra",
+   "title": "Chênh lệch giá heo giữa các miền",
+   "series": "Bắc-Nam, Bắc-Trung",
+   "unit": "nghìn đ/kg",
+   "freq": "daily",
+   "history": "ngắn",
+   "source_file": "data/livestock-public-data.json",
+   "derived": "chênh BQ miền",
+   "meaning": "Dòng chảy heo liên vùng",
+   "question": "Miền nào đắt hơn?",
+   "signal": "coincident"
+  },
+  {
+   "id": "chHog",
+   "block": "cn-10",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / Đầu ra",
+   "title": "Giá heo hơi toàn quốc nhiều năm + mùa vụ P25-P75",
+   "series": "hog_monthly_wi + BQ 12T; mùa vụ",
+   "unit": "nghìn đ/kg",
+   "freq": "monthly",
+   "history": "2018-01..2026-12 (108 điểm)",
+   "source_file": "data/livestock-public-data.json hog_monthly_wi (= agri-public-data blocks.commodity.hog, bản CUỐI THÁNG)",
+   "derived": "BQ12T, YoY, dải P25-P75",
+   "meaning": "Chu kỳ heo 2-3 năm, mùa vụ",
+   "question": "Giá ở đâu trong chu kỳ/mùa vụ?",
+   "signal": "coincident"
+  },
+  {
+   "id": "chHogFeed",
+   "block": "cn-h10",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / Đầu ra",
+   "title": "Giá heo so với giá nguyên liệu nhập (T1/2023=100)",
+   "series": "giá heo; đơn giá nhập ngô, đậu tương",
+   "unit": "chỉ số",
+   "freq": "monthly",
+   "history": "2023-01..",
+   "source_file": "hog_monthly_wi; feed_trade; fx",
+   "derived": "đơn giá = trị giá/lượng x tỷ giá",
+   "meaning": "Biên người nuôi dạng index",
+   "question": "Heo đi cùng hay ngược nguyên liệu?",
+   "signal": "coincident"
+  },
+  {
+   "id": "chHerd",
+   "block": "cn-21h",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / Sản xuất",
+   "title": "Tổng đàn heo cuối kỳ so cùng kỳ",
+   "series": "% YoY",
+   "unit": "%",
+   "freq": "monthly",
+   "history": "2025-01..2026-10 (20 điểm, thiếu 2025-09, 2025-12)",
+   "source_file": "evidence.observations herd_pig_yoy (NSO ước tính)",
+   "derived": "không",
+   "meaning": "Đàn tăng -> dư cung 6-10T sau",
+   "question": "Cung heo sắp tới?",
+   "signal": "leading"
+  },
+  {
+   "id": "chPigOut",
+   "block": "cn-22h",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / Sản xuất",
+   "title": "Sản lượng heo hơi xuất chuồng",
+   "series": "nghìn tấn",
+   "unit": "nghìn tấn",
+   "freq": "quarterly",
+   "history": "12 quan sát",
+   "source_file": "observations pig_output (NSO)",
+   "derived": "lũy kế/quý",
+   "meaning": "Cung thực tế ra thị trường",
+   "question": "Cung tăng hay giảm?",
+   "signal": "coincident"
+  },
+  {
+   "id": "chAsf",
+   "block": "cn-41",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / Sản xuất",
+   "title": "Dịch tả heo châu Phi 2025: tổng đàn và giá heo",
+   "series": "YoY đàn, YoY giá; số ổ dịch, heo tiêu hủy",
+   "unit": "%",
+   "freq": "monthly",
+   "history": "2025",
+   "source_file": "observations asf_*, herd_pig_yoy, hog_monthly_wi",
+   "derived": "YoY",
+   "meaning": "Cú sốc cung dịch bệnh",
+   "question": "ASF ảnh hưởng đàn/giá thế nào?",
+   "signal": "risk"
+  },
+  {
+   "id": "chPoultry",
+   "block": "cn-24",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / Đầu ra",
+   "title": "Sản lượng thịt gia cầm xuất chuồng",
+   "series": "nghìn tấn",
+   "unit": "nghìn tấn",
+   "freq": "quarterly",
+   "history": "12 QS",
+   "source_file": "observations poultry_output",
+   "derived": "không",
+   "meaning": "Protein thay thế",
+   "question": "Cung thay thế?",
+   "signal": "structural"
+  },
+  {
+   "id": "chImp",
+   "block": "cn-30",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / Đầu ra",
+   "title": "Thịt heo nhập khẩu HS0203 lũy kế",
+   "series": "tấn",
+   "unit": "tấn",
+   "freq": "monthly",
+   "history": "22 QS",
+   "source_file": "observations imp_hs0203_t (Hải quan)",
+   "derived": "lũy kế",
+   "meaning": "Cạnh tranh nhập khẩu",
+   "question": "NK cạnh tranh bao nhiêu?",
+   "signal": "confirmation"
+  },
+  {
+   "id": "chImpPx",
+   "block": "cn-31",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / Đầu ra",
+   "title": "Đơn giá thịt heo NK hàm ý",
+   "series": "USD/tấn",
+   "unit": "USD/tấn",
+   "freq": "monthly",
+   "history": "17 QS",
+   "source_file": "imp_hs0203_usd / _t",
+   "derived": "USD/tấn",
+   "meaning": "Giá trần cạnh tranh",
+   "question": "NK rẻ hơn heo nội?",
+   "signal": "confirmation"
+  },
+  {
+   "id": "chImpOrigin",
+   "block": "cn-32",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 / Đầu ra",
+   "title": "Thịt heo NK theo xuất xứ",
+   "series": "% share",
+   "unit": "%",
+   "freq": "monthly",
+   "history": "90 QS",
+   "source_file": "imp_hs0203_share",
+   "derived": "share",
+   "meaning": "Nguồn NK",
+   "question": "Từ đâu?",
+   "signal": "structural"
+  },
+  {
+   "id": "chGrain",
+   "block": "cn-h2",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Thức ăn / Đầu vào",
+   "title": "Giá ngô, khô đậu, đậu tương, lúa mì thế giới",
+   "series": "4 hàng hóa",
+   "unit": "USD/tấn",
+   "freq": "monthly",
+   "history": "2010-01..2026-11",
+   "source_file": "livestock-public-data pinksheet (World Bank)",
+   "derived": "chỉ số/VND/kg tùy chọn",
+   "meaning": "Chi phí đầu vào 60-70% giá thành",
+   "question": "Chi phí thức ăn đang đi đâu?",
+   "signal": "leading"
+  },
+  {
+   "id": "chFeedImp",
+   "block": "cn-12",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 / Đầu vào",
+   "title": "Nhập khẩu ngô, đậu tương, lúa mì (lượng, trị giá)",
+   "series": "tấn, triệu USD",
+   "unit": "mixed",
+   "freq": "monthly",
+   "history": "2019-01..",
+   "source_file": "feed_trade.series (Hải quan)",
+   "derived": "lượng/tiền",
+   "meaning": "Cầu nguyên liệu",
+   "question": "NK tăng về lượng hay tiền?",
+   "signal": "coincident"
+  },
+  {
+   "id": "chFeedPx",
+   "block": "cn-f3",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 / Đầu vào",
+   "title": "Đơn giá NK ngô, đậu tương, lúa mì",
+   "series": "USD/tấn",
+   "unit": "USD/tấn",
+   "freq": "monthly",
+   "history": "2019-01..",
+   "source_file": "feed_trade",
+   "derived": "trị giá/lượng",
+   "meaning": "Giá thực NK",
+   "question": "Giá nhập?",
+   "signal": "coincident"
+  },
+  {
+   "id": "chFeedGap",
+   "block": "cn-f4",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 / Đầu vào",
+   "title": "Giá thế giới vs đơn giá nhập VN",
+   "series": "USD/tấn",
+   "unit": "USD/tấn",
+   "freq": "monthly",
+   "history": "2019-01..",
+   "source_file": "pinksheet + feed_trade",
+   "derived": "chênh",
+   "meaning": "Premium/độ trễ nhập",
+   "question": "Nhập đắt/rẻ hơn thế giới?",
+   "signal": "confirmation"
+  },
+  {
+   "id": "chPsd",
+   "block": "cn-f5",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 / Đầu vào",
+   "title": "Cân đối cung cầu ngô/mì/đậu/khô đậu (USDA PSD)",
+   "series": "tồn kho cuối, tiêu thụ",
+   "unit": "nghìn tấn",
+   "freq": "năm niên vụ",
+   "history": "2005..",
+   "source_file": "psd.series",
+   "derived": "stocks-to-use",
+   "meaning": "Chu kỳ giá nguyên liệu",
+   "question": "Dư hay thiếu thế giới?",
+   "signal": "leading"
+  },
+  {
+   "id": "chFeed",
+   "block": "cn-11",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 / Sản xuất",
+   "title": "Sản lượng thức ăn gia súc",
+   "series": "nghìn tấn",
+   "unit": "nghìn tấn",
+   "freq": "monthly",
+   "history": "2018..2026-11 (106 QS)",
+   "source_file": "feed_output (NSO)",
+   "derived": "mùa vụ, lũy kế, 12T",
+   "meaning": "Cầu thức ăn = quy mô đàn thật",
+   "question": "Cầu thức ăn?",
+   "signal": "coincident"
+  },
+  {
+   "id": "chHerdF",
+   "block": "cn-f1",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 / Đầu ra",
+   "title": "Sản lượng thức ăn và tổng đàn so cùng kỳ",
+   "series": "2 YoY",
+   "unit": "%",
+   "freq": "monthly",
+   "history": "2025-01..",
+   "source_file": "feed_output, herd_pig_yoy",
+   "derived": "YoY",
+   "meaning": "Thức ăn đi theo đàn?",
+   "question": "Cầu thức ăn có khớp đàn?",
+   "signal": "coincident"
+  },
+  {
+   "id": "livestock-policy (CN_POLICY_MOUNT)",
+   "block": "cn-52 (ẩn)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "03 Chính sách",
+   "title": "Chính sách 3 nhóm 7 module + timeline",
+   "series": "văn bản/sự kiện",
+   "unit": "n/a",
+   "freq": "event",
+   "history": "n/a",
+   "source_file": "data/livestock-policy.js, data/livestock/policy.json",
+   "derived": "tay",
+   "meaning": "Chính sách đổi cung/giá thành",
+   "question": "Chính sách nào đổi cung/giá thành?",
+   "signal": "risk"
+  },
+  {
+   "id": "chCoView",
+   "block": "cn-d1",
+   "tab": "mt14 Tài chính",
+   "subtab": "02 Doanh nghiệp niêm yết",
+   "title": "Doanh thu và LNST theo quý (chọn BAF/DBC/MML)",
+   "series": "revenue, LNST",
+   "unit": "nghìn tỷ",
+   "freq": "quarterly",
+   "history": "12 quý (MML từ thông cáo)",
+   "source_file": "data/company-quarterly.js (BAF, DBC); observations co_* (MML)",
+   "derived": "chọn mã",
+   "meaning": "Kết quả từng mã",
+   "question": "Mã nào tăng/giảm?",
+   "signal": "lagging"
+  },
+  {
+   "id": "chCoMargin",
+   "block": "cn-d2",
+   "tab": "mt14 Tài chính",
+   "subtab": "02 DN",
+   "title": "Biên gộp vs giá heo BQ quý",
+   "series": "GM %, giá heo quý",
+   "unit": "%/nghìn đ/kg",
+   "freq": "quarterly",
+   "history": "12 quý",
+   "source_file": "company-quarterly + hog_monthly_wi (hogQuarterRef, hog-dashboard.js:274)",
+   "derived": "TB 3 điểm CUỐI THÁNG",
+   "meaning": "Biên đi theo giá heo?",
+   "question": "Biên có bám giá heo?",
+   "signal": "coincident"
+  },
+  {
+   "id": "chLiveRev (cn-06)",
+   "block": "cn-06",
+   "tab": "mt14 Tài chính",
+   "subtab": "02 DN",
+   "title": "Doanh thu và lợi nhuận theo quý từng mã",
+   "series": "DBC,BAF,HAG",
+   "unit": "tỷ",
+   "freq": "quarterly",
+   "history": "2019Q1..2026Q3",
+   "source_file": "data/livestock-financials.json",
+   "derived": "không cộng",
+   "meaning": "Quy mô từng mã",
+   "question": "So sánh quy mô?",
+   "signal": "lagging"
+  },
+  {
+   "id": "chLiveGM (cn-22)",
+   "block": "cn-22",
+   "tab": "mt14 Tài chính",
+   "subtab": "02 DN",
+   "title": "Biên gộp và biên ròng theo quý",
+   "series": "DBC,BAF,HAG",
+   "unit": "%",
+   "freq": "quarterly",
+   "history": "2019Q1..",
+   "source_file": "livestock-financials.json",
+   "derived": "gross/revenue",
+   "meaning": "Biên",
+   "question": "Biên?",
+   "signal": "lagging"
+  },
+  {
+   "id": ".financial-comparison",
+   "block": "compare",
+   "tab": "mt14 Tài chính",
+   "subtab": "02 DN",
+   "title": "So sánh tài chính DN theo kỳ",
+   "series": "chỉ tiêu",
+   "unit": "mixed",
+   "freq": "Q/TTM/Y",
+   "history": "-",
+   "source_file": "financial-comparison.js + company-quarterly",
+   "derived": "chọn kỳ",
+   "meaning": "Sinh lời/định giá so sánh",
+   "question": "DN nào tốt hơn?",
+   "signal": "lagging"
+  },
+  {
+   "id": "chLivePlan",
+   "block": "cn-60",
+   "tab": "mt14 Tài chính",
+   "subtab": "02 DN",
+   "title": "Kế hoạch 2026 và kết quả gần nhất",
+   "series": "ô số hardcode",
+   "unit": "tỷ",
+   "freq": "document",
+   "history": "2026",
+   "source_file": "livestock-config.js:72-79 (hardcode CAFEF/KH_BAF/TCCT/MA_HAG)",
+   "derived": "tay",
+   "meaning": "Tiến độ kế hoạch",
+   "question": "DN đạt bao nhiêu % KH?",
+   "signal": "lagging"
+  },
+  {
+   "id": "cn-fin-pnl",
+   "block": "cn-fin-pnl",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Doanh thu và lợi nhuận theo nhóm [1.1]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "lagging"
+  },
+  {
+   "id": "cn-fin-season",
+   "block": "cn-fin-season",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Mùa vụ lợi nhuận quý (heatmap) [1.1]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "structural"
+  },
+  {
+   "id": "cn-fin-breadth",
+   "block": "cn-fin-breadth",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Lợi nhuận lan rộng hay tập trung [1.1]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "confirmation"
+  },
+  {
+   "id": "cn-fin-margin",
+   "block": "cn-fin-margin",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Biên lợi nhuận theo thời gian [1.2]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "coincident"
+  },
+  {
+   "id": "cn-fin-cost",
+   "block": "cn-fin-cost",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Cơ cấu chi phí/100 đồng doanh thu [1.2]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "structural"
+  },
+  {
+   "id": "cn-fin-capex",
+   "block": "cn-fin-capex",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "CAPEX theo nhóm [1.3]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "lagging"
+  },
+  {
+   "id": "cn-fin-intensity",
+   "block": "cn-fin-intensity",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Cường độ đầu tư [1.3]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "structural"
+  },
+  {
+   "id": "cn-fin-cip",
+   "block": "cn-fin-cip",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "XDCB dở dang [1.3]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "leading"
+  },
+  {
+   "id": "cn-fin-funding",
+   "block": "cn-fin-funding",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "CAPEX tài trợ bằng nguồn nào [1.3]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "structural"
+  },
+  {
+   "id": "cn-fin-recv",
+   "block": "cn-fin-recv",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Phải thu theo nhóm [1.4]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "risk"
+  },
+  {
+   "id": "cn-fin-dso",
+   "block": "cn-fin-dso",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "DSO [1.4]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "risk"
+  },
+  {
+   "id": "cn-fin-conversion",
+   "block": "cn-fin-conversion",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "CFO/EBITDA, CFO/LNST [1.4]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "confirmation"
+  },
+  {
+   "id": "cn-fin-debt",
+   "block": "cn-fin-debt",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Cơ cấu nợ vay [1.5]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "risk"
+  },
+  {
+   "id": "cn-fin-leverage",
+   "block": "cn-fin-leverage",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Đòn bẩy [1.5]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "risk"
+  },
+  {
+   "id": "cn-fin-interest",
+   "block": "cn-fin-interest",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Chi phí vay, bao phủ lãi [1.5]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "risk"
+  },
+  {
+   "id": "cn-fin-fcf",
+   "block": "cn-fin-fcf",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "FCF và phân phối cổ đông [1.5]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "confirmation"
+  },
+  {
+   "id": "cn-fin-levdist",
+   "block": "cn-fin-levdist",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Phân bố đòn bẩy DN [1.5]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "risk"
+  },
+  {
+   "id": "cn-fin-returns",
+   "block": "cn-fin-returns",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "ROE, ROA, ROIC [1.6]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "lagging"
+  },
+  {
+   "id": "cn-fin-dupont",
+   "block": "cn-fin-dupont",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "DuPont [1.6]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "structural"
+  },
+  {
+   "id": "cn-fin-roic-cycle",
+   "block": "cn-fin-roic-cycle",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "ROIC và chu kỳ vốn [1.6]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "structural"
+  },
+  {
+   "id": "cn-fin-map",
+   "block": "cn-fin-map",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Bản đồ hiệu quả vốn (bubble) [1.6]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "structural"
+  },
+  {
+   "id": "cn-fin-pool",
+   "block": "cn-fin-pool",
+   "tab": "mt14 Tài chính",
+   "subtab": "01 Tài chính ngành (livestock-finance.js)",
+   "title": "Vốn đầu tư vs lợi nhuận [1.6]",
+   "series": "3 nhóm: chain (DBC,BAF,HPA), meat (MML), mixed (HAG); lọc mã",
+   "unit": "tỷ/%/lần",
+   "freq": "quarterly/TTM/năm",
+   "history": "2019Q1..2026Q3 (HPA từ 2025Q1)",
+   "source_file": "data/livestock-financials.json (VNDirect finfo, hiển thị Widata)",
+   "derived": "cộng gộp nhóm; TTM; YoY",
+   "meaning": "Sức khỏe tài chính ngành",
+   "question": "Lợi nhuận/vốn/nợ ngành thế nào?",
+   "signal": "structural"
+  },
+  {
+   "id": "peer-valuation (03 Định giá)",
+   "block": "peer-valuation",
+   "tab": "mt14 Tài chính",
+   "subtab": "03 Định giá",
+   "title": "Định giá từng mã (P/E, P/B theo ngày) + valuation history",
+   "series": "P/E, P/B DBC,BAF,MML,HAG,HPA",
+   "unit": "x",
+   "freq": "daily",
+   "history": "2013-",
+   "source_file": "assets/peer-valuation.js + data/valuation-backtest/livestock.json (assets/valuation-history-chart.js)",
+   "derived": "Σ vốn hóa/Σ LNST TTM cổ đông mẹ, percentile 60T",
+   "meaning": "Định giá so lịch sử",
+   "question": "Rẻ/đắt?",
+   "signal": "confirmation"
+  },
+  {
+   "id": "chLivePE (cn-03)",
+   "block": "cn-03",
+   "tab": "mt14 Tài chính",
+   "subtab": "(ẩn, bỏ khỏi bố cục)",
+   "title": "P/E rổ chăn nuôi VNDirect ind.240 (DBC,HAG,BAF) và 235",
+   "series": "P/E",
+   "unit": "x",
+   "freq": "daily (5 phiên)",
+   "history": "VNDirect ratios",
+   "source_file": "window ratios",
+   "derived": "P/E = vốn hóa/LN 4Q",
+   "meaning": "Định giá rổ",
+   "question": "Rẻ/đắt?",
+   "signal": "confirmation"
+  },
+  {
+   "id": "spk-hog/spk-feed/spk-soy/spk-pe/spk-herd/spk-pigout",
+   "block": "KPI",
+   "tab": "mt2 (đầu sub-tab)",
+   "subtab": "01/02",
+   "title": "6 ô KPI + sparkline",
+   "series": "giá heo; thức ăn NSO; khô đậu (AGRI_PUBLIC IMF/FRED); P/E; đàn; xuất chuồng",
+   "unit": "mixed",
+   "freq": "mixed",
+   "history": "12 điểm",
+   "source_file": "livestock-config.js:36-46; agri-public-data.json",
+   "derived": "calc",
+   "meaning": "Snapshot",
+   "question": "Ngành đang ở đâu?",
+   "signal": "coincident"
+  },
+  {
+   "id": "cy-verdict",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Dải kết luận pha + bằng chứng",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  },
+  {
+   "id": "cy-pos (data-cm=pos)",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Vị trí chu kỳ: g3 vs d (4 góc phần tư)",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  },
+  {
+   "id": "cy-heat/strip",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Pha từng tháng (heat strip)",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  },
+  {
+   "id": "cy-op chart",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Giá heo hơi + nền pha + đỉnh/đáy",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  },
+  {
+   "id": "ind-hog_price",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Giá heo hơi toàn quốc (YoY 3T)",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "coincident"
+  },
+  {
+   "id": "ind-hog_feed_ratio",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Tỷ lệ giá heo/chi phí thức ăn (proxy)",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "coincident"
+  },
+  {
+   "id": "ind-feed_cost_vnd",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Chi phí nguyên liệu thức ăn tham chiếu (proxy)",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  },
+  {
+   "id": "ind-maize_usd",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Ngô thế giới",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  },
+  {
+   "id": "ind-soymeal_usd",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Khô đậu tương thế giới",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  },
+  {
+   "id": "ind-herd_pig_yoy",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Tổng đàn heo YoY",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  },
+  {
+   "id": "ind-feed_output",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Sản lượng thức ăn NSO",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  },
+  {
+   "id": "cy-validation",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Kiểm định chỉ báo -> kết quả quý (21 cặp)",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  },
+  {
+   "id": "cy-fin",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Doanh thu/LNST/biên gộp rổ 4 mã theo quý + pha",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  },
+  {
+   "id": "cy-events",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Sự kiện đảo chiều + CAR rổ",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  },
+  {
+   "id": "cy-phase-backtest",
+   "block": "sector-cycle.js",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "Vị trí/Động lực/Chỉ báo dẫn dắt/Kiểm định/Backtest",
+   "title": "Backtest theo pha (rổ cap/ew/liq)",
+   "series": "view all: DBC,BAF,MML,HAG",
+   "unit": "%/mixed",
+   "freq": "monthly/quarterly",
+   "history": "2018-01..2026-11",
+   "source_file": "data/cycle/livestock.json, livestock-research.json",
+   "derived": "yoy3m; pha lag6 confirm2 deadband MAD",
+   "meaning": "Pha chu kỳ cung heo",
+   "question": "Chu kỳ đang ở pha nào, chỉ báo nào dẫn lợi nhuận?",
+   "signal": "mixed"
+  }
+ ],
+ "tables": [
+  {
+   "id": "tbl-hog3",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-h1"
+  },
+  {
+   "id": "tbl-grain",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-h2"
+  },
+  {
+   "id": "tbl-heat",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-h6"
+  },
+  {
+   "id": "tbl-breadth",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-h7"
+  },
+  {
+   "id": "tbl-hog",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-10"
+  },
+  {
+   "id": "tbl-cn-h9",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-h9"
+  },
+  {
+   "id": "tbl-cn-h10",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-h10"
+  },
+  {
+   "id": "tbl-herd",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-21h"
+  },
+  {
+   "id": "tbl-pigout",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-22h"
+  },
+  {
+   "id": "tbl-poultry",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-24"
+  },
+  {
+   "id": "tbl-imp",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-30"
+  },
+  {
+   "id": "tbl-asf",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-41"
+  },
+  {
+   "id": "tbl-herdf",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-f1"
+  },
+  {
+   "id": "tbl-coview",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-d1"
+  },
+  {
+   "id": "tbl-feedimp",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-12"
+  },
+  {
+   "id": "tbl-feed",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-11"
+  },
+  {
+   "id": "tbl-cn-f3",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-f3"
+  },
+  {
+   "id": "tbl-cn-f4",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-f4"
+  },
+  {
+   "id": "tbl-cn-f5",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-f5"
+  },
+  {
+   "id": "tbl-live-gm",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-22"
+  },
+  {
+   "id": "tbl-live-pe",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-03"
+  },
+  {
+   "id": "tbl-live-rev",
+   "tab": "mt2 Bức tranh ngành",
+   "note": "details.dtable (Chi tiết dữ liệu) của chart cn-06"
+  },
+  {
+   "id": "cy validation table",
+   "tab": "mt15 Chu kỳ ngành",
+   "note": "Bảng 21 cặp chỉ báo x mục tiêu (corr, n, p_adj, verdict)"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "hero",
+   "where": "Chan-nuoi/index.html:127",
+   "text": "Giá heo hơi quyết định doanh thu; giá ngô, khô đậu nhập khẩu và tỷ giá quyết định giá thành.",
+   "note": "Đúng cơ chế, không kèm số"
+  },
+  {
+   "id": "cn-t1",
+   "where": "Chan-nuoi/index.html:329-332 (mt7 Chủ đề nóng)",
+   "text": "Giá heo giảm, thức ăn tăng · Heo hơi 23/10/2026: 46.000–51.000 đ/kg toàn quốc (06/10: cao nhất 56.000) · Đàn heo doanh nghiệp tăng nhanh (BAF xuất bán 6T +61%) · Mã chịu tác động: ▼ DBC · BAF · HAG",
+   "note": "Hardcode 23/10, lỗi thời: cuối T11 heo 54,3 (+22% so đáy 44,5 cuối T10)"
+  },
+  {
+   "id": "cn-news",
+   "where": "livestock-news.js, data/livestock-news.js",
+   "text": "khối tin ngành",
+   "note": "dữ liệu tin, chưa đọc chi tiết"
+  },
+  {
+   "id": "cn-90",
+   "where": "index.html:337",
+   "text": "Nguồn dữ liệu và khả năng tự động cập nhật",
+   "note": "khối nguồn kỹ thuật dài"
+  },
+  {
+   "id": "cy meta_notes",
+   "where": "scripts/cycle_configs/livestock.py:121-129",
+   "text": "7 ghi chú phương pháp",
+   "note": "minh bạch tốt, nhưng mô tả sai định nghĩa giá heo sau 2023-08 (F2)"
+  },
+  {
+   "id": "cy mode_reason",
+   "where": "livestock.py:85",
+   "text": "Chỉ có 2-3 đợt trạng thái từ 2021 nên bằng chứng thống kê hạn chế.",
+   "note": "trung thực"
+  },
+  {
+   "id": "sub-tab descriptions",
+   "where": "livestock-config.js:97,109,134-140",
+   "text": "mô tả sub-tab",
+   "note": "ổn"
+  }
+ ],
+ "driver_map": {
+  "demand": [
+   "cn-11 chFeed (cầu thức ăn)",
+   "cn-f1 chHerdF",
+   "cn-24 chPoultry (protein thay thế)",
+   "CHƯA CÓ: tiêu thụ thịt heo/đầu người, CPI thịt, sức mua, xuất khẩu"
+  ],
+  "supply": [
+   "cn-21h chHerd",
+   "cn-22h chPigOut",
+   "cn-41 chAsf",
+   "cn-30/31/32 NK thịt heo",
+   "CHƯA CÓ: đàn nái (chỉ có ô số co_sows từng DN), giá heo giống"
+  ],
+  "pricing": [
+   "cn-h1 chHog3",
+   "cn-h6",
+   "cn-h7",
+   "cn-h9",
+   "cn-10 chHog",
+   "cy ind-hog_price"
+  ],
+  "cost": [
+   "cn-h2 chGrain",
+   "cn-12",
+   "cn-f3",
+   "cn-f4",
+   "cn-f5",
+   "cy ind-feed_cost_vnd/maize/soymeal",
+   "tỷ giá: không có chart riêng ở Bức tranh"
+  ],
+  "margin": [
+   "cn-h10 chHogFeed",
+   "cn-d2 chCoMargin",
+   "cn-22 chLiveGM",
+   "cn-fin-margin/cost",
+   "cy ind-hog_feed_ratio (KHÔNG có chart tương ứng ở Bức tranh)"
+  ],
+  "utilization": [
+   "không có (công suất trại/nhà máy thức ăn chỉ là ô số co_feed_capacity_designed)"
+  ],
+  "inventory": [
+   "không có chart tồn kho; heo đang nuôi = co_total_herd chỉ là ô số"
+  ],
+  "capex": [
+   "cn-fin-capex",
+   "cn-fin-intensity",
+   "cn-fin-cip",
+   "cn-fin-funding"
+  ],
+  "earnings": [
+   "cn-06",
+   "cn-22",
+   "cn-d1",
+   "cn-fin-pnl",
+   "cn-fin-season",
+   "cn-fin-breadth",
+   "cy cy-fin"
+  ],
+  "valuation": [
+   "peer-valuation 03 Định giá",
+   "data/valuation-backtest/livestock.json",
+   "cn-03 (ẩn)",
+   "spk-pe"
+  ],
+  "policy": [
+   "livestock-policy (03 Chính sách)",
+   "cn-52 timeline"
+  ],
+  "chain": "Giá ngô/khô đậu + tỷ giá (cn-h2,f3) -> chi phí thức ăn -> cung (đàn cn-21h, xuất chuồng cn-22h, ASF cn-41, NK cn-30) -> giá heo (cn-h1,cn-10) -> doanh thu x biên (cn-d2,cn-h10) -> LNST (cn-fin-pnl) -> định giá (peer-valuation) -> cổ phiếu (cy-events). Đứt đoạn: không có chart nối giá heo -> ASP thực nhận/sản lượng bán của DN (chỉ ô số)."
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "hog_price",
+   "chart": "cn-10 chHog (mt2/heo, rf-q-long): CÙNG nguồn Wi nhưng KHÁC định nghĩa; cn-h10, cn-41, cn-d2 cũng dùng hog_monthly_wi",
+   "dataset": "cycle: data/raw/cycle/livestock/series/hog_price.json (origin cmd-prices.json items.hog, BQ các điểm trong tháng); Bức tranh: data/livestock-public-data.json hog_monthly_wi (agri-public-data blocks.commodity.hog, điểm CUỐI THÁNG)",
+   "transform": "cycle yoy3m; Bức tranh: mức, BQ12T, YoY",
+   "freq": "tháng",
+   "known_lag": "1 ngày",
+   "expected": "cùng chiều doanh thu (+), LNST (+)",
+   "evidence": "validation: ->revenue_yoy lag4 corr 0,58 n=27 p_adj 0,69 weak; ->npat_yoy corr 0,115 p_adj 1,0 weak; ->gm_chg corr 0,49 p_adj 1,0 weak",
+   "match": "LỆCH: 76/107 tháng khác giá trị; từ 2023-08 chênh tới ±6,2 nghìn: 2026-10 cycle 50,678 vs Bức tranh 44,5; 2026-11 49,911 vs 54,333 (MoM cycle -1,5%, Bức tranh +22%). Trước 2023-08 khớp (làm tròn).",
+   "limits": "Cycle = BQ các điểm sẵn có (T10/2025 5 điểm, T10/2026 29 điểm ngày); Bức tranh nhãn \"bình quân tháng\" nhưng là giá cuối tháng; HOG_DEF_CHANGE=2023-08 (livestock.py:20) không khớp thực tế"
+  },
+  {
+   "indicator": "hog_feed_ratio",
+   "chart": "KHÔNG có chart gốc (cn-h10 chHogFeed là index T1/2023=100 dùng đơn giá NHẬP KHẨU Hải quan, không phải Pink Sheet 60/40)",
+   "dataset": "hog_feed_ratio.json = hog_price/[(0,6 ngô + 0,4 khô đậu) x USDVND/1e6]",
+   "transform": "mức",
+   "freq": "tháng",
+   "known_lag": "3 ngày",
+   "expected": "+ (biên người nuôi)",
+   "evidence": "->gm_chg corr 0,44 p_adj 0,33 weak; ->revenue lag3 0,64 p_adj 0,43 weak; ->npat 0,054",
+   "match": "Tái tính T11/2026: 49,911 / [(0,6x211,8+0,4x450) x 25.644,7/1e6 = 7,875] = 6,338, khớp 6,338. Không có chart Bức tranh dùng công thức này",
+   "limits": "Tỷ trọng 60/40 giả định; thiếu ASP thực nhận DN"
+  },
+  {
+   "indicator": "feed_cost_vnd",
+   "chart": "cn-h2 chGrain (có tùy chọn VND/kg từng hàng hóa); chỉ số 60/40 chưa có chart gốc",
+   "dataset": "maize_usd, soymeal_usd (Pink Sheet) x usdvnd.json",
+   "transform": "yoy3m",
+   "freq": "tháng",
+   "known_lag": "3 ngày",
+   "expected": "âm với biên (-), cùng chiều doanh thu (+)",
+   "evidence": "->gm_chg lag0 corr -0,85 n=23 supported; ->npat lag1 -0,35 weak; ->revenue -0,06 direction_ok=false",
+   "match": "Một phần",
+   "limits": "Nhãn leading nhưng best lag 0: đồng thời; n 20-23 quý nhỏ"
+  },
+  {
+   "indicator": "maize_usd",
+   "chart": "cn-h2 chGrain (Pink Sheet maize)",
+   "dataset": "livestock-public-data.json pinksheet.series.maize",
+   "transform": "yoy3m",
+   "freq": "tháng",
+   "known_lag": "3 ngày",
+   "expected": "-",
+   "evidence": "->gm_chg lag1 corr -0,74 n=27 supported p_adj 0,0; ->npat -0,32 weak",
+   "match": "KHỚP: 143/143 tháng chung giống hệt (diff=0); Bức tranh từ 2010, cycle từ 2015",
+   "limits": "AGRI_PUBLIC corn (IMF cent/bushel) là nguồn khác: 2026-10 551,01 cent/bu = 216,9 USD/t vs PS 220,3"
+  },
+  {
+   "indicator": "soymeal_usd",
+   "chart": "cn-h2 chGrain (Pink Sheet soymeal)",
+   "dataset": "pinksheet.series.soymeal",
+   "transform": "yoy3m",
+   "freq": "tháng",
+   "known_lag": "3 ngày",
+   "expected": "-",
+   "evidence": "->gm_chg lag0 corr -0,77 n=27 supported p_adj 0,00017",
+   "match": "KHỚP cn-h2 (diff=0, 143 tháng). LỆCH KPI spk-soy (AGRI_PUBLIC IMF/FRED): 2025-11 319,08 vs 411; 2026-10 488,26 vs 453 (YoY KPI +53% vs PS +9,5%)",
+   "limits": "Hai nguồn khô đậu cùng nhãn USD/tấn trong một trang"
+  },
+  {
+   "indicator": "herd_pig_yoy",
+   "chart": "cn-21h chHerd; cn-f1 chHerdF; cn-41 chAsf; KPI spk-herd",
+   "dataset": "livestock-public-data.json evidence.observations herd_pig_yoy (20 điểm)",
+   "transform": "mức (đã là YoY)",
+   "freq": "tháng",
+   "known_lag": "6 ngày",
+   "expected": "- (đàn tăng -> dư cung 6-10T sau)",
+   "evidence": "n=5-6 quý: insufficient cả 3 mục tiêu",
+   "match": "KHỚP 20/20 giá trị (3,7..5,1); cùng thiếu 2025-09, 2025-12",
+   "limits": "Chỉ 20 tháng; không kiểm định được; là chỉ báo dẫn giá hợp lý nhất nhưng không có bằng chứng; tăng tốc 2,2 -> 5,4 từ T7 đến T9/2026"
+  },
+  {
+   "indicator": "feed_output",
+   "chart": "cn-11 chFeed; cn-f1 chHerdF; KPI spk-feed",
+   "dataset": "livestock-public-data.json feed_output.points (NSO)",
+   "transform": "yoy3m, season=true",
+   "freq": "tháng",
+   "known_lag": "6 ngày",
+   "expected": "+",
+   "evidence": "->npat lag3 0,34 weak; ->revenue -0,002; ->gm -0,10 (direction_ok false)",
+   "match": "KHỚP 106/106 điểm (diff=0)",
+   "limits": "NSO T1-T2 gộp để trống; thức ăn gồm cả gia cầm, thủy sản, không riêng heo"
+  },
+  {
+   "indicator": "(không có chỉ báo)",
+   "chart": "Chart Bức tranh KHÔNG thành chỉ báo Chu kỳ: cn-30/31/32 thịt heo NK; cn-22h xuất chuồng; cn-24 gia cầm; cn-f5 PSD; cn-12 NK nguyên liệu; cn-41 ASF; breadth cn-h7; cn-fin-* capex/CIP",
+   "dataset": "livestock-public-data.json",
+   "transform": "-",
+   "freq": "-",
+   "known_lag": "-",
+   "expected": "-",
+   "evidence": "-",
+   "match": "Thiếu chỉ báo từ chart giàu thông tin: cn-22h (cung thực), cn-30 (NK), breadth (hồi giá)",
+   "limits": "Chu kỳ cung heo chủ yếu dựa giá + thức ăn; thiếu đàn nái, giá heo giống, xuất chuồng"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "severity": "P0",
+   "category": "data-consistency",
+   "location": "Chu kỳ hog_price vs Bức tranh cn-10 (hog_monthly_wi)",
+   "problem": "Cùng chuỗi \"giá heo hơi toàn quốc bình quân tháng\" nhưng khác giá trị từ 2023-08: cycle = BQ các điểm trong tháng (cmd-prices.json), Bức tranh = điểm cuối tháng (agri-public-data records date cuối tháng). 76/107 tháng lệch; T10/2026 50,678 vs 44,5; T11/2026 49,911 vs 54,333 (cycle MoM -1,5%, Bức tranh +22%). Chart cn-10 ghi \"bình quân tháng\" nhưng là giá cuối tháng. Pha \"Ổn định\" không thấy cú hồi cuối T11 (44,5 -> 54,3).",
+   "fix": "Thống nhất một định nghĩa: BQ tháng từ cmd-prices daily cho cả hai (build_livestock_public.py:62) hoặc sửa nhãn cn-10 thành \"giá cuối tháng\" và ghi ở Chu kỳ. Cần chọn định nghĩa nên không auto.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/build_livestock_public.py",
+    "scripts/cycle_configs/livestock.py",
+    "Chan-nuoi/app/livestock-picture-hog.js"
+   ]
+  },
+  {
+   "id": "F2",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "scripts/cycle_configs/livestock.py:20,76; data/cycle/livestock.json op.note",
+   "problem": "HOG_DEF_CHANGE=2023-08 khẳng định \"từ 2023-08 là BQ các điểm trong tháng\"; thực tế cmd-prices.json: 2023=29 điểm, 2024=58, 2025=57, 2026=147 (daily). 2-5 điểm/tháng đến 2025 và ~30 từ T10/2026 nên độ làm mượt khác nhau, YoY 3T giữa 2025 và 2026 so BQ thưa với BQ ngày.",
+   "fix": "Sửa ghi chú: BQ các điểm sẵn có, 2-5 điểm/tháng đến 2025, daily từ 2026.",
+   "auto_fixable": true,
+   "files": [
+    "scripts/cycle_configs/livestock.py"
+   ]
+  },
+  {
+   "id": "F3",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "KPI spk-soy (livestock-config.js:41, AGRI_PUBLIC soymeal IMF/FRED) vs cn-h2 / cy soymeal_usd (Pink Sheet)",
+   "problem": "Hai nguồn khô đậu tương cùng USD/tấn: 2025-11 319,08 (IMF) vs 411 (PS); 2026-09 488,27 vs 447; 2026-10 488,26 vs 453. YoY T10: +53% vs +9,5%. Ô KPI đầu trang mâu thuẫn chart bên dưới và Chu kỳ.",
+   "fix": "Đổi KPI spk-soy sang pinksheet.series.soymeal hoặc ghi rõ nguồn/loại.",
+   "auto_fixable": false,
+   "files": [
+    "Chan-nuoi/app/livestock-config.js",
+    "data/agri-public-data.json"
+   ]
+  },
+  {
+   "id": "F4",
+   "severity": "P0",
+   "category": "quant",
+   "location": "data/cycle/livestock.json validation + views.all.fin; data/livestock-financials.json",
+   "problem": "Mục tiêu npat_yoy/gm_chg là tổng 4 mã cổ đông mẹ; HAG chiếm 57-62% LNST quý 2026Q1-Q3 (1125,6/1826,7; 900,2/1448,5; 405,8/709,0) và khoản khác +1.530 tỷ ở 2026Q2 (miễn lãi trái phiếu, cũng nêu ở chLivePlan). DBC có BĐS, HAG có chuối/sầu riêng. Pha tài chính \"Suy giảm\" 2026Q2-Q3 và validation npat/gm nhiễu bởi HAG và mix (GM HAG 35-52% vs DBC 11-17%). Không có cảnh báo trên chart.",
+   "fix": "Thêm biến thể ex-HAG hoặc cờ one-off HAG 2026Q2 cạnh cy-fin. Cần tách dữ liệu nên chưa auto.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/livestock.py",
+    "Chan-nuoi/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "F5",
+   "severity": "P1",
+   "category": "economic-logic",
+   "location": "Chu kỳ pha hiện tại: data/cycle/livestock.json views.all.op.rows 2026-01..2026-11",
+   "problem": "Pha \"Ổn định\" 10 tháng liên tiếp (2026-01..11) trong khi giá giảm từ 71,7 (T1) xuống 49,9 (T11) = -30%; YoY 3T chỉ -0,7% vì T10-11/2025 đã ở đáy 50-52. Pha dựa YoY nên che việc giá đang sát đáy, trong khi đàn heo +5,1% YoY (T10) báo dư cung. Phân bố pha 107 tháng: stable 41, expansion 25, unclear 20, contraction 15, slowdown 5, recovery 1.",
+   "fix": "Thêm trong dải verdict: mức giá so phân vị chu kỳ và đàn heo YoY như cảnh báo mức; không đổi thuật toán pha.",
+   "auto_fixable": false,
+   "files": [
+    "Chan-nuoi/app/sector-cycle.js",
+    "scripts/sector_cycle_build.py"
+   ]
+  },
+  {
+   "id": "F6",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/cycle/livestock.json validation",
+   "problem": "Chỉ báo điều khiển pha (hog_price) KHÔNG được kiểm định ủng hộ: cả 3 mục tiêu weak (p_adj 0,69/1,0/1,0; corr npat 0,115). Chỉ chi phí supported (feed_cost gm -0,85; maize -0,74; soymeal -0,77), n=23-27. Nhãn hog_price coincident, cost leading nhưng best lag 0-1. herd_pig_yoy insufficient (n 5-6). Chu kỳ vẫn gán pha bằng giá heo.",
+   "fix": "Hiển thị nổi bật: pha dựa giả thuyết kinh tế, chưa được kiểm định (meta_notes có nhưng chưa nổi).",
+   "auto_fixable": true,
+   "files": [
+    "scripts/cycle_configs/livestock.py"
+   ]
+  },
+  {
+   "id": "F7",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "Chan-nuoi/app/livestock-config.js:72-79 chLivePlan (hardcode) vs data/livestock-financials.json",
+   "problem": "Ô hardcode HAG 6T/2026 \"3.707 / 2.299 tỷ\" nhưng BCTC hợp nhất VNDirect 1H26 = 3.039 / 2.204 (cổ đông mẹ 2.026); BAF doanh thu 6T \"3.899\" vs 3.889. DBC 8.377/663 khớp. Chênh HAG 22% doanh thu, không ghi cơ sở (thông cáo vs BCTC).",
+   "fix": "Ghi cơ sở từng ô (thông cáo ngày..., chưa soát xét) hoặc tính từ livestock-financials.json.",
+   "auto_fixable": false,
+   "files": [
+    "Chan-nuoi/app/livestock-config.js"
+   ]
+  },
+  {
+   "id": "F8",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "Chan-nuoi/index.html:329-332 cn-t1 (mt7)",
+   "problem": "Chủ đề nóng \"Giá heo giảm, thức ăn tăng\" hardcode 23/10/2026 (46-51 nghìn); sau đó cuối T10 44,5, cuối T11 54,333, 09/12 51,833: giá đã hồi +22% từ đáy. \"Mã chịu tác động ▼ DBC·BAF·HAG\" là kết luận chung không số kèm.",
+   "fix": "Cập nhật số mới nhất hoặc gắn nhãn \"snapshot 23/10\"; bỏ mũi tên ▼ không căn cứ.",
+   "auto_fixable": true,
+   "files": [
+    "Chan-nuoi/index.html"
+   ]
+  },
+  {
+   "id": "F9",
+   "severity": "P1",
+   "category": "economic-logic",
+   "location": "data/valuation-backtest/livestock.json snapshot",
+   "problem": "P/E tổng hợp 8,26 (percentile 60T 1,67 = P0-10) nhưng P/E chuẩn hóa 5N = 15,15. TTM LNST cổ đông mẹ 5 mã = 6.140 tỷ, HAG 3.305 (54%) gồm khoản khác TTM +1.064 tỷ; ex-HAG 2.835. P/E thấp do LN đỉnh/bất thường (bẫy chu kỳ), không chắc rẻ. Evidence class \"Insufficient Evidence\" (26 tháng percentile hợp lệ, T1 2 sự kiện); caveat P/B top1 HAG 34% vốn hóa.",
+   "fix": "Hiển thị cạnh P/E: nhãn \"LNST gồm khoản bất thường HAG\", ưu tiên pe_norm/ex-HAG; giữ Insufficient Evidence nổi bật.",
+   "auto_fixable": false,
+   "files": [
+    "assets/peer-valuation.js",
+    "assets/valuation-history-chart.js"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "P1",
+   "category": "cross-tab",
+   "location": "Rổ mã giữa các tab",
+   "problem": "Tài chính ngành 01: 5 mã (DBC,BAF,HPA,MML,HAG); Chu kỳ: 4 mã (không HPA); chLiveRev/GM: 3 mã (DBC,BAF,HAG); cn-d1: BAF,DBC,MML; chLivePE: DBC,HAG,BAF; HPA chỉ BCTC từ 2025Q1. Tổng LNST/biên khác nhau theo tab.",
+   "fix": "Ghi rổ mã ở mỗi chart; không đổi chart.",
+   "auto_fixable": true,
+   "files": [
+    "Chan-nuoi/app/livestock-config.js"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "P1",
+   "category": "traceability",
+   "location": "Chu kỳ -> Bức tranh",
+   "problem": "hog_feed_ratio và feed_cost_vnd (chỉ số 60/40) không có chart gốc ở Bức tranh; cn-h10 dùng đơn giá nhập Hải quan khác Pink Sheet/60-40; không truy ra được chuỗi.",
+   "fix": "Thêm lựa chọn chỉ số 60/40 vào chart sẵn có (cn-h2/cn-h10) hoặc link chéo; thêm chart mới cần duyệt.",
+   "auto_fixable": false,
+   "files": [
+    "Chan-nuoi/app/livestock-picture-hog.js",
+    "Chan-nuoi/app/hog-dashboard.js"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "P2",
+   "category": "chart-display",
+   "location": "cn-d2 chCoMargin: hog-dashboard.js:274 hogQuarterRef",
+   "problem": "Giá heo quý = TB 3 điểm CUỐI THÁNG (hog_monthly_wi), chỉ quý đủ 3 tháng; nhãn \"bình quân quý\". Biên gộp quý đối chiếu với giá đo bằng điểm cuối tháng.",
+   "fix": "Đổi nhãn \"TB 3 giá cuối tháng\" hoặc dùng BQ tháng sau F1.",
+   "auto_fixable": true,
+   "files": [
+    "Chan-nuoi/app/hog-dashboard.js"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "P2",
+   "category": "chart-display",
+   "location": "cn-10 chHog livestock-picture-hog.js:140",
+   "problem": "Tháng 12/2026 chưa hết (51,8 ngày 09/12) vẽ như điểm tháng và vào BQ12T/mùa vụ năm hiện tại; chỉ có ghi chú \"(tháng chưa hết)\" ở nguồn (cycle bỏ T12).",
+   "fix": "Vẽ điểm tháng chưa hết nét đứt/cờ, loại khỏi BQ12T.",
+   "auto_fixable": false,
+   "files": [
+    "Chan-nuoi/app/livestock-picture-hog.js",
+    "Chan-nuoi/app/livestock-picture-calc.js"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "P1",
+   "category": "missing-data",
+   "location": "cn-21h herd, cy herd_pig_yoy",
+   "problem": "Thiếu 2025-09 và 2025-12 trong chuỗi đàn heo NSO (20/22 tháng); không điền 0 (đúng). Tăng đàn +5,1% (T10/2026) là chỉ báo dư cung nổi nhất nhưng là \"ước tính\", không phân biệt trên KPI.",
+   "fix": "Giữ; thêm nhãn \"ước tính\" trên KPI và ghi các tháng thiếu.",
+   "auto_fixable": true,
+   "files": [
+    "Chan-nuoi/app/livestock-config.js"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/cycle/livestock-research.json phase_backtest",
+   "problem": "Backtest pha: contraction 15 tháng/4 episode, expansion 25/4, slowdown 5/2, recovery 1/1 đều insufficient (<5 episode); chỉ stable (41 tháng/6 episode) p=0,0491 (HAC) chưa hiệu chỉnh, rổ 4 mã sống sót. Không dùng làm tín hiệu.",
+   "fix": "Giữ nhãn \"Chưa đủ bằng chứng\"; không rút khuyến nghị theo pha.",
+   "auto_fixable": true,
+   "files": [
+    "Chan-nuoi/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "F16",
+   "severity": "P2",
+   "category": "content-trim",
+   "location": "cn-90 / cn-t1 / policy",
+   "problem": "Khối chữ nguồn kỹ thuật dài và chủ đề nóng lặp số giá heo đã có ở cn-h1.",
+   "fix": "Xem content_candidates (chỉ chữ, không chart).",
+   "auto_fixable": false,
+   "files": [
+    "Chan-nuoi/index.html"
+   ]
+  }
+ ],
+ "content_candidates": [
+  {
+   "id": "cn-90",
+   "what": "Khối \"Nguồn dữ liệu và khả năng tự động cập nhật\" liệt kê script/đường dẫn nội bộ (index.html:337)",
+   "why": "thông tin kỹ thuật, lặp nguồn ở từng chart",
+   "action": "thu gọn vào details"
+  },
+  {
+   "id": "cn-t1",
+   "what": "Chủ đề nóng 2 gạch đầu dòng + \"Mã chịu tác động\" hardcode",
+   "why": "lặp số giá heo đã có ở cn-h1, lỗi thời",
+   "action": "cập nhật hoặc link tới chart"
+  },
+  {
+   "id": "livestock-policy",
+   "what": "Khối chữ mô tả chính sách/mốc",
+   "why": "timeline lặp ASF ở cn-41",
+   "action": "chỉ rút gọn chữ, cần đọc thêm"
+  },
+  {
+   "id": "chLivePlan",
+   "what": "Tile kế hoạch lặp số BCTC đã có ở 02 DN",
+   "why": "số lặp so livestock-financials",
+   "action": "giữ, đối chiếu F7"
+  }
+ ],
+ "review_list": [
+  "cn-h8 chHogRef (đối chiếu nguồn): giá trị QC, nhachannuoi SSLError; chưa rõ giá trị với người dùng cuối",
+  "cn-h6 chHeat vs cn-h7 chBreadth vs cn-h9 chSpread: cùng dữ liệu 13 tỉnh, 3 góc nhìn; chưa đánh giá giá trị biên",
+  "cn-fin-levdist, cn-fin-map, cn-fin-pool: chart phân bố/bubble cho 5 mã (mẫu rất nhỏ) - giữ",
+  "cn-32 NK theo xuất xứ, cn-24 gia cầm: giá trị đầu tư gián tiếp",
+  "chLiveModels/cnVcHost footprint: giá trị cấu trúc, cần người dùng đánh giá",
+  "cn-03 chLivePE (ẩn): đã bỏ khỏi bố cục nhưng còn mã - không xóa"
+ ],
+ "limitations": [
+  "Không mở trình duyệt, không QA hiển thị: inventory suy ra từ code (livestock-config.js, hog-dashboard.js, livestock-picture-*.js, livestock-finance.js) và index.html; chart dựng động có thể khác khi chạy",
+  "Không đọc hết livestock-finance.js, livestock-chain.js, policy, news; series 22 thẻ cn-fin-* ghi chung",
+  "Không tải dữ liệu mới; không kiểm tra giá trị P/E trên giao diện (peer-valuation tính động)",
+  "Tab Chu kỳ dùng sector-cycle.js chung: danh sách chart cy-* ở mức tổng quát, chưa đối chiếu từng id thật"
+ ],
+ "scorecard_before": {
+  "data_consistency": {
+   "score": 10,
+   "max": 20,
+   "why": "Cùng chuỗi giá heo khác định nghĩa (76/107 tháng lệch, T11 ngược chiều), khô đậu 2 nguồn, hardcode HAG/BAF lệch; bù: ngô/khô đậu PS, NSO thức ăn, đàn heo khớp 100%"
+  },
+  "economic_logic": {
+   "score": 14,
+   "max": 20,
+   "why": "Cơ chế cung cobweb và chi phí thức ăn đúng, driver chain rõ; nhưng pha Ổn định che đáy giá, one-off HAG, P/E thấp ở đỉnh LN chưa nêu"
+  },
+  "investment_insight": {
+   "score": 11,
+   "max": 20,
+   "why": "Thiếu ASP thực nhận, đàn nái, giá heo giống, nối giá heo -> LNST từng DN; chủ đề nóng hardcode lỗi thời"
+  },
+  "integration": {
+   "score": 9,
+   "max": 20,
+   "why": "4/7 chỉ báo khớp chart (maize, soymeal, feed_output, herd); hog_price lệch định nghĩa; hog_feed_ratio và feed_cost không có chart gốc; chart giàu tin (xuất chuồng, NK, breadth) chưa thành chỉ báo"
+  },
+  "quant": {
+   "score": 6,
+   "max": 10,
+   "why": "Validation Holm/NW/bootstrap tốt, trung thực về n nhỏ; nhưng hog_price không được ủng hộ, HAG chi phối, n<24 quý, backtest pha insufficient"
+  },
+  "viz": {
+   "score": 4,
+   "max": 5,
+   "why": "Nhiều chart có nguồn/ghi chú; nhãn \"bình quân tháng\" sai, tháng chưa hết trộn"
+  },
+  "crosstab": {
+   "score": 3,
+   "max": 5,
+   "why": "Rổ mã khác nhau giữa tab (3/4/5 mã); KPI khô đậu khác chart"
+  },
+  "total": 57
+ }
+}

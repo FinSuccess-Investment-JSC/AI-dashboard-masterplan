@@ -1,0 +1,526 @@
+[
+ {
+  "file": "brand.css",
+  "pages": 28,
+  "variants": 1,
+  "majority": 28,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "catalyst-board.css",
+  "pages": 22,
+  "variants": 1,
+  "majority": 22,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "catalyst-board.js",
+  "pages": 22,
+  "variants": 1,
+  "majority": 22,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "chart-arrange.js",
+  "pages": 23,
+  "variants": 1,
+  "majority": 23,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "chart-cards.js",
+  "pages": 23,
+  "variants": 1,
+  "majority": 23,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "chart-types.js",
+  "pages": 28,
+  "variants": 6,
+  "majority": 18,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {
+   "Bat-dong-san": 3,
+   "Cang-bien": 3,
+   "Chan-nuoi": 6,
+   "Hang-khong": 16,
+   "Nhua": 13,
+   "Sua": 3,
+   "Sugar": 3,
+   "Thep": 7,
+   "Van-tai-bien": 3,
+   "Xut-clo": 3
+  }
+ },
+ {
+  "file": "company-trend.js",
+  "pages": 24,
+  "variants": 4,
+  "majority": 17,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 117,
+  "deviants": {
+   "Bat-dong-san-KCN": 2,
+   "Cang-bien": 111,
+   "Dau-khi": 111,
+   "Det-may": 111,
+   "Dien": 2,
+   "Nong-nghiep": 111,
+   "Van-tai-bien": 111
+  }
+ },
+ {
+  "file": "dashboard-ui.css",
+  "pages": 28,
+  "variants": 3,
+  "majority": 26,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {
+   "Dau-khi": 1,
+   "Dien": 90
+  }
+ },
+ {
+  "file": "dashboard-ui.js",
+  "pages": 23,
+  "variants": 2,
+  "majority": 22,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {
+   "Bat-dong-san": 2
+  }
+ },
+ {
+  "file": "data-math.js",
+  "pages": 22,
+  "variants": 1,
+  "majority": 22,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "fin-success-theme.css",
+  "pages": 28,
+  "variants": 2,
+  "majority": 26,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 1,
+  "deviants": {
+   "Bank": 1,
+   "Bao-hiem": 1
+  }
+ },
+ {
+  "file": "financial-comparison.js",
+  "pages": 23,
+  "variants": 1,
+  "majority": 23,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "layout-balance.js",
+  "pages": 23,
+  "variants": 1,
+  "majority": 23,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "motion.js",
+  "pages": 23,
+  "variants": 1,
+  "majority": 23,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "pane-subtabs.js",
+  "pages": 23,
+  "variants": 4,
+  "majority": 20,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {
+   "Bat-dong-san": 2,
+   "Bat-dong-san-KCN": 3,
+   "Thep": 2
+  }
+ },
+ {
+  "file": "peer-valuation.js",
+  "pages": 26,
+  "variants": 4,
+  "majority": 23,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 40,
+  "deviants": {
+   "Dau-khi": 6,
+   "Dien": 20,
+   "Thep": 8
+  }
+ },
+ {
+  "file": "research-editorial.js",
+  "pages": 23,
+  "variants": 12,
+  "majority": 9,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 6,
+  "deviants": {
+   "Bat-dong-san": 2,
+   "Bat-dong-san-KCN": 5,
+   "Ca-tra": 2,
+   "Cang-bien": 2,
+   "Dau-khi": 2,
+   "Det-may": 2,
+   "Dien": 4,
+   "Duoc": 2,
+   "Sugar": 2,
+   "Thep": 2,
+   "Tom": 2,
+   "Van-tai-bien": 2,
+   "Vat-lieu-xay-dung": 2,
+   "Xay-dung": 2
+  }
+ },
+ {
+  "file": "research-layout.css",
+  "pages": 28,
+  "variants": 1,
+  "majority": 28,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "research-layout.js",
+  "pages": 23,
+  "variants": 16,
+  "majority": 4,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 10,
+  "deviants": {
+   "Bank": 6,
+   "Bao-hiem": 4,
+   "Bat-dong-san": 15,
+   "Bat-dong-san-KCN": 31,
+   "Ca-tra": 6,
+   "Cang-bien": 6,
+   "Chan-nuoi": 2,
+   "Dau-khi": 16,
+   "Det-may": 4,
+   "Dien": 11,
+   "Duoc": 9,
+   "Hang-khong": 2,
+   "Nhua": 2,
+   "Sugar": 10,
+   "Thep": 8,
+   "Tom": 10,
+   "Van-tai-bien": 6,
+   "Vat-lieu-xay-dung": 10,
+   "Xay-dung": 10
+  }
+ },
+ {
+  "file": "research-sources.js",
+  "pages": 23,
+  "variants": 1,
+  "majority": 23,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "sector-base.css",
+  "pages": 27,
+  "variants": 1,
+  "majority": 27,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "sector-content.js",
+  "pages": 22,
+  "variants": 1,
+  "majority": 22,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "sector-cycle-core.js",
+  "pages": 25,
+  "variants": 1,
+  "majority": 25,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "sector-cycle.css",
+  "pages": 25,
+  "variants": 1,
+  "majority": 25,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "sector-cycle.js",
+  "pages": 25,
+  "variants": 1,
+  "majority": 25,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "sector-layout.js",
+  "pages": 21,
+  "variants": 3,
+  "majority": 19,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {
+   "Dau-khi": 2,
+   "Sugar": 4
+  }
+ },
+ {
+  "file": "sector-legal.js",
+  "pages": 6,
+  "variants": 4,
+  "majority": 3,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 14,
+  "deviants": {
+   "Ca-tra": 2,
+   "Cang-bien": 2,
+   "Tom": 2
+  }
+ },
+ {
+  "file": "sector-runtime.js",
+  "pages": 21,
+  "variants": 1,
+  "majority": 21,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "sector-smart.js",
+  "pages": 24,
+  "variants": 6,
+  "majority": 18,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 4,
+  "deviants": {
+   "Bat-dong-san-KCN": 13,
+   "Dau-khi": 6,
+   "Dien": 15,
+   "Vat-lieu-xay-dung": 17,
+   "Vien-thong": 15,
+   "Xay-dung": 17
+  }
+ },
+ {
+  "file": "sector-ticker.js",
+  "pages": 3,
+  "variants": 1,
+  "majority": 3,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "sector-visuals.js",
+  "pages": 18,
+  "variants": 8,
+  "majority": 8,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 2,
+  "deviants": {
+   "Ban-le": 7,
+   "Bia": 12,
+   "Ca-tra": 5,
+   "Chan-nuoi": 13,
+   "Duoc": 6,
+   "Hang-khong": 13,
+   "Nhua": 9,
+   "O-to-xe-may": 7,
+   "Sua": 7,
+   "Tom": 4
+  }
+ },
+ {
+  "file": "share-image.js",
+  "pages": 28,
+  "variants": 1,
+  "majority": 28,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "site-navigation.css",
+  "pages": 28,
+  "variants": 1,
+  "majority": 28,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "site-navigation.js",
+  "pages": 28,
+  "variants": 3,
+  "majority": 26,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 25,
+  "deviants": {
+   "Bank": 2,
+   "Dien": 8
+  }
+ },
+ {
+  "file": "site-sidebar.css",
+  "pages": 27,
+  "variants": 1,
+  "majority": 27,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "site-sidebar.js",
+  "pages": 27,
+  "variants": 1,
+  "majority": 27,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "site-tidy.css",
+  "pages": 27,
+  "variants": 1,
+  "majority": 27,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "site-tidy.js",
+  "pages": 27,
+  "variants": 1,
+  "majority": 27,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "source-gap.js",
+  "pages": 22,
+  "variants": 2,
+  "majority": 21,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 2,
+  "deviants": {
+   "Dien": 2
+  }
+ },
+ {
+  "file": "stock-dom.js",
+  "pages": 23,
+  "variants": 2,
+  "majority": 22,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 10,
+  "deviants": {
+   "Bat-dong-san-KCN": 4
+  }
+ },
+ {
+  "file": "table-fold.js",
+  "pages": 23,
+  "variants": 2,
+  "majority": 22,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 2,
+  "deviants": {
+   "Dien": 2
+  }
+ },
+ {
+  "file": "valuation-backtest.css",
+  "pages": 26,
+  "variants": 1,
+  "majority": 26,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "valuation-backtest.js",
+  "pages": 26,
+  "variants": 1,
+  "majority": 26,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ },
+ {
+  "file": "valuation-history-chart.js",
+  "pages": 25,
+  "variants": 2,
+  "majority": 24,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {
+   "Dau-khi": 2
+  }
+ },
+ {
+  "file": "value-chain.js",
+  "pages": 28,
+  "variants": 4,
+  "majority": 25,
+  "assets_eq_majority": false,
+  "assets_diff_lines_vs_majority": 2,
+  "deviants": {
+   "Cao-su": 2,
+   "Dien": 2,
+   "Vien-thong": 2
+  }
+ },
+ {
+  "file": "view-only.js",
+  "pages": 28,
+  "variants": 1,
+  "majority": 28,
+  "assets_eq_majority": true,
+  "assets_diff_lines_vs_majority": null,
+  "deviants": {}
+ }
+]

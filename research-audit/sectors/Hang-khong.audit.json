@@ -1,0 +1,1214 @@
+{
+ "page": "Hang-khong",
+ "cycle_key": "aviation",
+ "audited_at": "2026-12-11",
+ "tabs": [
+  "mt1 Tổng quan ngành (map, model)",
+  "mt2 Bức tranh ngành (demand, supply, cost, airport, cargo, policy)",
+  "mt14 Tài chính ngành (sector 1.1-1.6, listed 2.1-2.3, Định giá/Consensus runtime)",
+  "mt7 Chủ đề nóng (tin + 3 chủ đề)",
+  "mt15 Chu kỳ ngành (sector-cycle.js)"
+ ],
+ "charts": [
+  {
+   "block_id": "hk-01",
+   "element_id": "hkChain",
+   "tab": "mt1",
+   "subtab": "map",
+   "title": "Chuỗi giá trị ngành hàng không",
+   "series": "định tính (sơ đồ HTML)",
+   "unit": "-",
+   "frequency": "-",
+   "history": "-",
+   "derived": "không",
+   "source_files": [
+    "Hang-khong/app/aviation-config.js"
+   ],
+   "economic_meaning": "Ai thu tiền ở đâu trong một chuyến bay, link sang chart số liệu",
+   "investment_question": "Doanh nghiệp nào hưởng biến số nào",
+   "signal_type": "structural"
+  },
+  {
+   "block_id": "hk-05",
+   "element_id": "hkModels",
+   "tab": "mt1",
+   "subtab": "model",
+   "title": "Mô hình kiếm tiền theo loại hình (7 mô hình)",
+   "series": "định tính (Hang-khong/app/aviation-models.js, HK_BIZ)",
+   "unit": "-",
+   "frequency": "-",
+   "history": "-",
+   "derived": "công thức nằm trong HK_BIZ",
+   "source_files": [
+    "Hang-khong/app/aviation-models.js"
+   ],
+   "economic_meaning": "Biến nào quyết định doanh thu/biên từng mô hình",
+   "investment_question": "Biến vận hành nào cần theo dõi cho HVN/VJC/ACV/SCS",
+   "signal_type": "structural"
+  },
+  {
+   "block_id": "hk-d1",
+   "element_id": "hkD1",
+   "tab": "mt2",
+   "subtab": "demand",
+   "title": "Khách vận chuyển nội địa và quốc tế",
+   "series": "nội địa, quốc tế (Cục HK, quý từ lũy kế; NSO tháng)",
+   "unit": "triệu khách",
+   "frequency": "quý/tháng",
+   "history": "Cục HK 2022–10T/2026 (rời rạc), NSO 2018+",
+   "derived": "quý = lũy kế kỳ này trừ lũy kế kỳ trước",
+   "source_files": [
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "Tổng cầu đi lại theo hãng VN và mix nội/quốc tế",
+   "investment_question": "Tăng trưởng đến từ nội địa hay quốc tế (yield cao)",
+   "signal_type": "coincident"
+  },
+  {
+   "block_id": "hk-d2",
+   "element_id": "hkD2",
+   "tab": "mt2",
+   "subtab": "demand",
+   "title": "Tăng trưởng khách vận chuyển so cùng kỳ",
+   "series": "YoY nội địa, quốc tế",
+   "unit": "%",
+   "frequency": "kỳ lũy kế",
+   "history": "như d1",
+   "derived": "ưu tiên % nguồn, không có thì tự tính",
+   "source_files": [
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "Gia tốc cầu",
+   "investment_question": "Cầu đang tăng tốc hay chậm lại",
+   "signal_type": "coincident"
+  },
+  {
+   "block_id": "hk-d3",
+   "element_id": "hkD3",
+   "tab": "mt2",
+   "subtab": "demand",
+   "title": "Thị phần quốc tế của hãng Việt",
+   "series": "khách QT hãng Việt / toàn thị trường",
+   "unit": "%",
+   "frequency": "kỳ lũy kế",
+   "history": "2022–10T/2026",
+   "derived": "derived",
+   "source_files": [
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "Hãng VN có hưởng lợi từ cầu quốc tế",
+   "investment_question": "HVN/VJC giữ được phần tăng quốc tế?",
+   "signal_type": "structural"
+  },
+  {
+   "block_id": "hk-d4",
+   "element_id": "hkD4",
+   "tab": "mt2",
+   "subtab": "demand",
+   "title": "Tăng trưởng khách quốc tế: hãng Việt vs thị trường",
+   "series": "YoY",
+   "unit": "%",
+   "frequency": "kỳ lũy kế",
+   "history": "2023–10T/2026",
+   "derived": "đánh dấu khi hãng Việt thấp hơn thị trường",
+   "source_files": [
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "Mất/được thị phần",
+   "investment_question": "như d3",
+   "signal_type": "confirmation"
+  },
+  {
+   "block_id": "hk-d5",
+   "element_id": "hkD5",
+   "tab": "mt2",
+   "subtab": "demand",
+   "title": "Lượt khách thông qua cảng hàng không",
+   "series": "toàn hệ thống (Cục HK), hệ thống ACV",
+   "unit": "triệu lượt",
+   "frequency": "năm/lũy kế",
+   "history": "2019–10T/2026",
+   "derived": "không",
+   "source_files": [
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "Cầu phía hạ tầng; chuyến nội địa đếm 2 lần",
+   "investment_question": "Sản lượng ACV/SCS/SGN",
+   "signal_type": "coincident"
+  },
+  {
+   "block_id": "hk-d6",
+   "element_id": "hkD6",
+   "tab": "mt2",
+   "subtab": "demand",
+   "title": "Đóng góp tăng trưởng lượt khách qua cảng",
+   "series": "cầu nối cùng kỳ -> nội địa, quốc tế -> kỳ này",
+   "unit": "triệu lượt",
+   "frequency": "kỳ lũy kế",
+   "history": "2 kỳ gần nhất",
+   "derived": "derived",
+   "source_files": [
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "Phân rã tăng trưởng cảng",
+   "investment_question": "Tăng trưởng ACV đến từ phân khúc nào",
+   "signal_type": "coincident"
+  },
+  {
+   "block_id": "hk-13",
+   "element_id": "hkVisHeat",
+   "tab": "mt2",
+   "subtab": "demand",
+   "title": "Khách quốc tế đến theo thị trường (heatmap 12 thị trường x 18 tháng)",
+   "series": "vis_cn,kr,tw,jp,ru,us,in,kh,ph,au,th,my,sg",
+   "unit": "nghìn lượt",
+   "frequency": "tháng",
+   "history": "18 tháng gần nhất (dữ liệu từ 2018)",
+   "derived": "chia 1000",
+   "source_files": [
+    "data/aviation-data.json > blocks.macro.series"
+   ],
+   "economic_meaning": "Cơ cấu nguồn khách QT (mọi phương tiện, không riêng hàng không)",
+   "investment_question": "Thị trường nào kéo cầu quốc tế",
+   "signal_type": "leading (giả thuyết)"
+  },
+  {
+   "block_id": "hk-14",
+   "element_id": "hkVisAir",
+   "tab": "mt2",
+   "subtab": "demand",
+   "title": "Khách quốc tế đến bằng đường không",
+   "series": "visitors_air; tourists (tổng)",
+   "unit": "nghìn lượt",
+   "frequency": "tháng",
+   "history": "36 tháng gần nhất (dữ liệu từ 2018)",
+   "derived": "chia 1000",
+   "source_files": [
+    "data/aviation-data.json > blocks.macro.series"
+   ],
+   "economic_meaning": "Cầu quốc tế yield cao",
+   "investment_question": "Cầu QT tăng hay giảm tốc",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "block_id": "hk-21",
+   "element_id": "hkRpk",
+   "tab": "mt2",
+   "subtab": "supply",
+   "title": "RPK (HK.km) và số khách hãng Việt",
+   "series": "air_paxkm (cột), air_pax (đường)",
+   "unit": "triệu HK.km; nghìn lượt (cùng 1 trục)",
+   "frequency": "tháng",
+   "history": "36 tháng gần nhất (dữ liệu từ 2018)",
+   "derived": "không",
+   "source_files": [
+    "data/aviation-data.json > blocks.macro.series"
+   ],
+   "economic_meaning": "Sản lượng vận chuyển; HK.km/khách = cự ly",
+   "investment_question": "Sản lượng ngành; chuỗi điều khiển pha chu kỳ",
+   "signal_type": "coincident"
+  },
+  {
+   "block_id": "hk-22",
+   "element_id": "hkShare",
+   "tab": "mt2",
+   "subtab": "supply",
+   "title": "Thị phần nội địa theo hãng",
+   "series": "% lượt khách nội địa",
+   "unit": "%",
+   "frequency": "năm",
+   "history": "2017–2025",
+   "derived": "không",
+   "source_files": [
+    "data/aviation/domestic-share.csv"
+   ],
+   "economic_meaning": "Cạnh tranh nội địa",
+   "investment_question": "HVN vs VJC vs hãng khác",
+   "signal_type": "structural"
+  },
+  {
+   "block_id": "hk-24",
+   "element_id": "hkFleetReg",
+   "tab": "mt2",
+   "subtab": "supply",
+   "title": "Tàu bay đăng ký, khai thác, theo hãng",
+   "series": "số dư tại ngày",
+   "unit": "tàu bay",
+   "frequency": "điểm ngày",
+   "history": "4 điểm đăng ký",
+   "derived": "không",
+   "source_files": [
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "Cung ghế bị giới hạn",
+   "investment_question": "Trần tăng trưởng cung",
+   "signal_type": "structural"
+  },
+  {
+   "block_id": "hk-26",
+   "element_id": "hkOtpHeat",
+   "tab": "mt2",
+   "subtab": "supply",
+   "title": "OTP theo hãng theo tháng",
+   "series": "caa_otp",
+   "unit": "%",
+   "frequency": "tháng",
+   "history": "42 điểm obs",
+   "derived": "màu quanh 80%",
+   "source_files": [
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "Chất lượng khai thác",
+   "investment_question": "Rủi ro vận hành",
+   "signal_type": "risk"
+  },
+  {
+   "block_id": "hk-25",
+   "element_id": "hkOtp",
+   "tab": "mt2",
+   "subtab": "supply",
+   "title": "OTP theo hãng năm 2024",
+   "series": "otp_2024",
+   "unit": "%",
+   "frequency": "năm",
+   "history": "2024",
+   "derived": "không",
+   "source_files": [
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "như trên (SHS)",
+   "investment_question": "như trên",
+   "signal_type": "risk"
+  },
+  {
+   "block_id": "hk-30",
+   "element_id": "hkFuel + hkFx",
+   "tab": "mt2",
+   "subtab": "cost",
+   "title": "Giá nhiên liệu bay và tỷ giá USD/VND",
+   "series": "jet fuel USGC (EIA), USD/VND trung tâm NHNN",
+   "unit": "USD/gallon; đồng/USD",
+   "frequency": "tháng (BQ)",
+   "history": "CHỈ từ 2025-01 (config from:2025-01) dù fuel có từ 2015-01",
+   "derived": "không",
+   "source_files": [
+    "data/aviation-data.json > fuel, fx"
+   ],
+   "economic_meaning": "Chi phí đầu vào 25-35%, nợ/thuê USD",
+   "investment_question": "Áp lực biên HVN/VJC",
+   "signal_type": "leading (chi phí)"
+  },
+  {
+   "block_id": "hk-40",
+   "element_id": "hkMap",
+   "tab": "mt2",
+   "subtab": "airport",
+   "title": "Bản đồ cảng hàng không",
+   "series": "airports.json",
+   "unit": "-",
+   "frequency": "-",
+   "history": "-",
+   "derived": "không",
+   "source_files": [
+    "data/aviation/airports.json"
+   ],
+   "economic_meaning": "Mạng cảng, ai khai thác",
+   "investment_question": "Phạm vi ACV",
+   "signal_type": "structural"
+  },
+  {
+   "block_id": "hk-42",
+   "element_id": "hkLtProg",
+   "tab": "mt2",
+   "subtab": "airport",
+   "title": "Tiến độ Long Thành TP3",
+   "series": "% giá trị HĐ theo khối lượng, % giải ngân",
+   "unit": "%",
+   "frequency": "điểm",
+   "history": "25/11/2026: 88,63%; 57%",
+   "derived": "không",
+   "source_files": [
+    "data/aviation-data.json > extra.longthanh_progress"
+   ],
+   "economic_meaning": "Thời điểm khấu hao/khai thác",
+   "investment_question": "Capex và lịch ghi nhận doanh thu ACV",
+   "signal_type": "leading (capex)"
+  },
+  {
+   "block_id": "hk-43",
+   "element_id": "hkAcvPax",
+   "tab": "mt2",
+   "subtab": "airport",
+   "title": "Lượt khách/hàng qua hệ thống ACV",
+   "series": "acv_pax, acv_cargo x nội/quốc tế/tổng",
+   "unit": "triệu lượt; nghìn tấn",
+   "frequency": "năm/lũy kế",
+   "history": "2019–9T/2026",
+   "derived": "không",
+   "source_files": [
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "Sản lượng phí ACV",
+   "investment_question": "Doanh thu ACV",
+   "signal_type": "coincident"
+  },
+  {
+   "block_id": "hk-44",
+   "element_id": "hkAcvCapex",
+   "tab": "mt2",
+   "subtab": "airport",
+   "title": "ACV: XDCB dở dang, capex, CFO, CFO-capex",
+   "series": "cip,capex,cfo,fcf",
+   "unit": "tỷ đồng",
+   "frequency": "quý",
+   "history": "16 quý",
+   "derived": "fcf = cfo - capex",
+   "source_files": [
+    "data/aviation-financials.json"
+   ],
+   "economic_meaning": "Vốn đầu tư Long Thành",
+   "investment_question": "Cần thêm vốn? khấu hao tương lai",
+   "signal_type": "confirmation"
+  },
+  {
+   "block_id": "hk-50",
+   "element_id": "hkCargo",
+   "tab": "mt2",
+   "subtab": "cargo",
+   "title": "Hàng qua cảng hàng không",
+   "series": "caa_cargo_airport",
+   "unit": "triệu tấn",
+   "frequency": "năm/lũy kế",
+   "history": "6 điểm",
+   "derived": "không",
+   "source_files": [
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "Lớp cảng (gồm hãng nước ngoài)",
+   "investment_question": "Khối lượng cho SCS/NCT",
+   "signal_type": "coincident"
+  },
+  {
+   "block_id": "hk-51",
+   "element_id": "hkAirFreight",
+   "tab": "mt2",
+   "subtab": "cargo",
+   "title": "Hàng vận chuyển đường hàng không (NSO)",
+   "series": "air_freight",
+   "unit": "nghìn tấn",
+   "frequency": "tháng",
+   "history": "36 tháng (dữ liệu từ 2018-05, nhiều lỗ hổng)",
+   "derived": "không",
+   "source_files": [
+    "data/aviation-data.json > blocks.macro.series"
+   ],
+   "economic_meaning": "Lớp hãng VN chở",
+   "investment_question": "Cầu hàng không",
+   "signal_type": "coincident"
+  },
+  {
+   "block_id": "hk-52",
+   "element_id": "hkScsTon",
+   "tab": "mt2",
+   "subtab": "cargo",
+   "title": "Sản lượng nhà ga SCSC",
+   "series": "scs_tonnage quốc tế/nội địa",
+   "unit": "tấn",
+   "frequency": "quý",
+   "history": "16 quý (Q1-Q3/2024 trống)",
+   "derived": "Q2-Q4 từ chênh lệch lũy kế",
+   "source_files": [
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "Lớp nhà ga",
+   "investment_question": "Doanh thu SCS",
+   "signal_type": "coincident"
+  },
+  {
+   "block_id": "hk-53",
+   "element_id": "hkScsYield",
+   "tab": "mt2",
+   "subtab": "cargo",
+   "title": "SCS doanh thu trên tấn",
+   "series": "doanh thu thuần / tấn",
+   "unit": "nghìn đ/tấn",
+   "frequency": "quý",
+   "history": "theo hk-52",
+   "derived": "derived (revenue SCS x 1e6 / tấn)",
+   "source_files": [
+    "data/aviation-financials.json",
+    "data/aviation-data.json > obs (data/aviation/observations.json, passengers.csv)"
+   ],
+   "economic_meaning": "Giá/mix",
+   "investment_question": "Sức mạnh giá nhà ga",
+   "signal_type": "confirmation"
+  },
+  {
+   "block_id": "hk-54",
+   "element_id": "hkSvcFin",
+   "tab": "mt2",
+   "subtab": "cargo",
+   "title": "Doanh thu, LNST, biên ròng, thuế SCS/NCT/SGN/AST/SAS",
+   "series": "revenue,npat,margin_net,tax",
+   "unit": "tỷ đồng; %",
+   "frequency": "quý",
+   "history": "12 quý",
+   "derived": "npat = hợp nhất (gồm NCI)",
+   "source_files": [
+    "data/aviation-financials.json"
+   ],
+   "economic_meaning": "Kết quả dịch vụ sân bay",
+   "investment_question": "Doanh nghiệp dịch vụ",
+   "signal_type": "confirmation"
+  },
+  {
+   "block_id": "hk-60",
+   "element_id": "hkFinAll",
+   "tab": "mt14",
+   "subtab": "sector",
+   "title": "Doanh thu, LNST, biên ròng HVN/VJC/ACV",
+   "series": "revenue,npat,margin_net",
+   "unit": "tỷ đồng; %",
+   "frequency": "quý",
+   "history": "12 quý",
+   "derived": "npat = hợp nhất",
+   "source_files": [
+    "data/aviation-financials.json"
+   ],
+   "economic_meaning": "Kết quả hãng bay/cảng",
+   "investment_question": "Lợi nhuận kéo bởi ai",
+   "signal_type": "confirmation"
+  },
+  {
+   "block_id": "hk-61",
+   "element_id": "hkNetDebt",
+   "tab": "mt14",
+   "subtab": "sector",
+   "title": "Nợ vay ròng, chi phí lãi vay",
+   "series": "netdebt, interest",
+   "unit": "tỷ đồng",
+   "frequency": "quý",
+   "history": "12 quý",
+   "derived": "vay - tiền - đầu tư NH; không gồm thuê hoạt động",
+   "source_files": [
+    "data/aviation-financials.json"
+   ],
+   "economic_meaning": "Đòn bẩy",
+   "investment_question": "Rủi ro tài chính HVN/VJC/ACV",
+   "signal_type": "risk"
+  },
+  {
+   "block_id": "hk-62",
+   "element_id": "hkOps",
+   "tab": "mt14",
+   "subtab": "listed",
+   "title": "Số vận hành doanh nghiệp công bố 9T/2026",
+   "series": "tiles text",
+   "unit": "-",
+   "frequency": "kỳ",
+   "history": "9T/2026",
+   "derived": "không",
+   "source_files": [
+    "Hang-khong/app/aviation-config.js"
+   ],
+   "economic_meaning": "Số công bố HVN/VJC/ACV",
+   "investment_question": "Đối chiếu KQKD",
+   "signal_type": "confirmation"
+  },
+  {
+   "block_id": "hk-fin-*",
+   "element_id": "hk-fin-pnl ... hk-fin-pool (23 chart/thẻ runtime)",
+   "tab": "mt14",
+   "subtab": "sector 1.1-1.6",
+   "title": "Tài chính ngành: LNST theo nhóm, bridge, mùa vụ, lan tỏa, biên, cơ cấu chi phí, capex, CIP, tài trợ, phải thu, DSO, chuyển đổi tiền, CFO/LNST, nợ, đòn bẩy, lãi vay, FCF, ROE/DuPont/ROIC",
+   "series": "revenue,npat(hợp nhất),ebit,cfo,capex,equity",
+   "unit": "tỷ đồng; %; lần",
+   "frequency": "quý/TTM/năm",
+   "history": "2018Q1-2026Q3 (35 quý)",
+   "derived": "tổng rổ 8 mã, loại NCT khỏi tổng khi có HVN (industry-fin.js:55)",
+   "source_files": [
+    "Hang-khong/app/aviation-finance.js",
+    "data/aviation-financials.json"
+   ],
+   "economic_meaning": "Chất lượng lợi nhuận, dòng tiền, vốn",
+   "investment_question": "HVN/VJC/ACV lãi thật hay một lần",
+   "signal_type": "confirmation/risk"
+  },
+  {
+   "block_id": "hk-co-*",
+   "element_id": "hk-co-tiles, valuation, roe-pb, profit, table",
+   "tab": "mt14",
+   "subtab": "listed",
+   "title": "Định giá/hiệu quả từng mã: thẻ, P/E-P/B vs trung vị 5N, bubble ROE-P/B, LNST TTM 2 kỳ, bảng so sánh",
+   "series": "P/E,P/B (VNDirect, cổ đông mẹ); ROE (hợp nhất)",
+   "unit": "lần; %",
+   "frequency": "phiên/quý",
+   "history": "định giá 12/2026; median 5 năm",
+   "derived": "ROE = npat hợp nhất 4Q / VCSH bình quân (gồm NCI)",
+   "source_files": [
+    "Hang-khong/app/aviation-listed.js",
+    "data/aviation-valuation.json"
+   ],
+   "economic_meaning": "Định giá tương đối",
+   "investment_question": "Rẻ/đắt vs lịch sử",
+   "signal_type": "valuation"
+  },
+  {
+   "block_id": "cy-*",
+   "element_id": "sector-cycle (mt15)",
+   "tab": "mt15",
+   "subtab": "5 khu 01-05",
+   "title": "Chu kỳ ngành: vị trí pha, động lực, chỉ báo dẫn dắt, kiểm định, backtest",
+   "series": "air_paxkm (pha) + 7 chỉ báo; fin tổng rổ 7 mã",
+   "unit": "%/điểm %",
+   "frequency": "tháng/quý",
+   "history": "HK.km 2018-01 đến 2026-11; giá 2016+",
+   "derived": "yoy3m, vùng chết MAD expanding, confirm 3",
+   "source_files": [
+    "data/cycle/aviation.json",
+    "data/cycle/aviation-research.json",
+    "scripts/cycle_configs/aviation.py"
+   ],
+   "economic_meaning": "Pha khối lượng + xác nhận LNST",
+   "investment_question": "Đang ở pha nào, chỉ báo nào đáng tin",
+   "signal_type": "mixed"
+  },
+  {
+   "block_id": "val-*",
+   "element_id": "peer-valuation / valuation-history-chart / valuation-backtest / consensus",
+   "tab": "mt14",
+   "subtab": "Định giá (+Consensus)",
+   "title": "P/B ngành theo tuần, percentile 60T, trigger, backtest, consensus CTCK",
+   "series": "P/E,P/B tổng hợp (Sum cap / Sum LNST mẹ)",
+   "unit": "lần",
+   "frequency": "tuần/tháng",
+   "history": "2018-01 đến 2026-12",
+   "derived": "percentile PIT 60T",
+   "source_files": [
+    "data/valuation-backtest/aviation.json",
+    "data/consensus-aviation.js"
+   ],
+   "economic_meaning": "Định giá ngành vs lịch sử",
+   "investment_question": "Mua khi rẻ?",
+   "signal_type": "valuation"
+  },
+  {
+   "block_id": "hk-cs-*",
+   "element_id": "Chính sách (6 module, aviation-policy.js)",
+   "tab": "mt2",
+   "subtab": "policy",
+   "title": "Thuế nhiên liệu, phụ thu, Long Thành, phí dịch vụ, giá vé Tết, miễn thị thực",
+   "series": "regime/hbar",
+   "unit": "mixed",
+   "frequency": "sự kiện",
+   "history": "as_of 2026-12-02",
+   "derived": "không",
+   "source_files": [
+    "data/aviation/policy.json"
+   ],
+   "economic_meaning": "Cơ chế chính sách -> chi phí/sản lượng",
+   "investment_question": "Catalyst chính sách",
+   "signal_type": "structural/event"
+  },
+  {
+   "block_id": "hk-t1..t3",
+   "element_id": "topic cards",
+   "tab": "mt7",
+   "subtab": "Chủ đề nóng",
+   "title": "Giá nhiên liệu gấp đôi; Hãng Việt chở ít hơn; Long Thành chưa khai thác 2026",
+   "series": "số hardcode trong index.html:330-348",
+   "unit": "mixed",
+   "frequency": "tuần",
+   "history": "10/2026-11/2026",
+   "derived": "hardcode",
+   "source_files": [
+    "Hang-khong/index.html"
+   ],
+   "economic_meaning": "Catalyst",
+   "investment_question": "Biến số cần theo dõi (config topics)",
+   "signal_type": "event"
+  }
+ ],
+ "tables": [
+  {
+   "id": "tbl-*",
+   "where": "details.dtable dưới mỗi chart Bức tranh (tbl-visair, tbl-rpk, tbl-share, tbl-otp, tbl-fuelfx, tbl-ltprog, tbl-acvpax, tbl-cargo, tbl-airfreight, tbl-scston, tbl-scsyield, tbl-svcfin, tbl-finall, tbl-netdebt, tbl-acvcapex, tbl-visheat)",
+   "note": "bảng dữ liệu gốc thu gọn, cùng nguồn với chart"
+  },
+  {
+   "id": "hk-co-table",
+   "where": "mt14/listed 2.2",
+   "note": "bảng so sánh 8 mã, chọn quý, 13 cột"
+  },
+  {
+   "id": "pf-gtable",
+   "where": "mt14/sector",
+   "note": "bảng mảng nhóm-mã-trong tổng (bộ lọc rổ)"
+  },
+  {
+   "id": "cy-validation",
+   "where": "mt15 khu 04",
+   "note": "bảng kiểm định chỉ báo x mục tiêu: r, CI, p Holm, verdict"
+  },
+  {
+   "id": "policy.legal",
+   "where": "mt2/policy mỗi module",
+   "note": "bảng căn cứ pháp lý"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "hero",
+   "where": "Hang-khong/index.html:127",
+   "text": "Cầu đi lại quyết định sản lượng; cung ghế và giá vé quyết định yield; nhiên liệu bay và tỷ giá quyết định chi phí; hạ tầng sân bay quyết định trần tăng trưởng.",
+   "note": "khung kinh tế chung, không có số"
+  },
+  {
+   "id": "hk-t1",
+   "where": "index.html:330-334",
+   "text": "Giá nhiên liệu bay gấp đôi cùng kỳ ... Mã chịu tác động: HVN, VJC (giảm)",
+   "note": "số T10, đã lỗi thời (HK-03)"
+  },
+  {
+   "id": "hk-t2",
+   "where": "index.html:338-342",
+   "text": "Hãng Việt chở ít hơn phần tăng của thị trường quốc tế ... 41,4% năm 2025 -> 36,2% quý 1/2026",
+   "note": "sai số + lệch kỳ (HK-02)"
+  },
+  {
+   "id": "hk-t3",
+   "where": "index.html:346-350",
+   "text": "Long Thành chưa khai thác trong 2026 ... chưa có ngày khai thác thương mại",
+   "note": "mâu thuẫn policy 2.1 (HK-01)"
+  },
+  {
+   "id": "policy.insight x6",
+   "where": "data/aviation/policy.json",
+   "text": "6 câu insight có số (IATA 190,18 USD/thùng +111% tuần 9/10; Long Thành 24/12/2026, 86%)",
+   "note": "as_of 02/12 nhưng số cũ hơn dữ liệu trang"
+  },
+  {
+   "id": "news",
+   "where": "data/aviation/news.json (28 bài, 25 sự kiện, cập nhật 28/11)",
+   "text": "khối tin ngành (aviation-news.js)",
+   "note": "số có nguồn bài"
+  },
+  {
+   "id": "cycle.meta.notes",
+   "where": "data/cycle/aviation.json meta.notes",
+   "text": "Kiểm tra phụ ngoài builder: lượng khách -> doanh thu chỉ r 0,23-0,30 ...",
+   "note": "chỉ ở meta, không nằm trong bảng kiểm định (HK-09)"
+  },
+  {
+   "id": "hk-90",
+   "where": "index.html footer card",
+   "text": "Nguồn dữ liệu và khả năng tự động cập nhật",
+   "note": "dài, ứng viên tinh gọn"
+  }
+ ],
+ "driver_map": {
+  "chain": "Economic driver (thu nhập, du lịch, miễn thị thực, giá dầu, tỷ giá) -> Cung/Cầu (khách, tàu bay, slot) -> Volume/ASP (HK.km, khách; yield/ASP KHÔNG có số) -> Revenue -> Cost/Margin (nhiên liệu 25-35%, thuê tàu, phí cảng) -> Earnings (LNST, tỷ giá, bán thuê lại) -> Valuation -> Stock",
+  "demand": [
+   "hk-d1",
+   "hk-d2",
+   "hk-d3",
+   "hk-d4",
+   "hk-d5",
+   "hk-d6",
+   "hk-13",
+   "hk-14",
+   "hk-21"
+  ],
+  "supply": [
+   "hk-24 (đội tàu)",
+   "hk-22 (thị phần)",
+   "hk-26/hk-25 (OTP)",
+   "hk-40 (mạng cảng)",
+   "thiếu: ghế/ASK, load factor, slot"
+  ],
+  "pricing": [
+   "KHÔNG có chart yield/giá vé; chỉ chữ ở policy 1.2, 3.1"
+  ],
+  "cost": [
+   "hk-30 (jet fuel, FX)",
+   "hk-61 (lãi vay)",
+   "hk-fin-cost"
+  ],
+  "margin": [
+   "hk-fin-margin",
+   "hk-fin-cost",
+   "hk-60 (biên ròng)",
+   "hk-54"
+  ],
+  "utilization": [
+   "KHÔNG có load factor theo tháng (HVN 82% chỉ trong evidence)"
+  ],
+  "inventory": [
+   "không áp dụng cho hãng bay; hk-fin-recv/dso (phải thu)"
+  ],
+  "capex": [
+   "hk-44",
+   "hk-42",
+   "hk-fin-capex/intensity/cip/funding"
+  ],
+  "earnings": [
+   "hk-60",
+   "hk-54",
+   "hk-fin-pnl/bridge/season/breadth",
+   "hk-co-profit",
+   "mt15 fin phase"
+  ],
+  "valuation": [
+   "hk-co-valuation",
+   "hk-co-roe-pb",
+   "mt14 Định giá (P/B ngành, backtest)",
+   "Consensus (pe_fwd, upside)"
+  ],
+  "policy": [
+   "mt2/policy 6 module",
+   "hk-t3"
+  ],
+  "stock": [
+   "mt15 khu 05 (rổ vs VN-Index, backtest pha)"
+  ],
+  "gaps": [
+   "Không có chart yield/giá vé, ASK/load factor, hedge nhiên liệu, chi phí nhiên liệu/ghế; Brent không có chart ở Bức tranh ngành"
+  ]
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "air_paxkm",
+   "role": "coincident (điều khiển pha)",
+   "source_chart": "hk-21 / hkRpk (series Luân chuyển)",
+   "tab_subtab": "mt2 / supply (#rf-q-rpk)",
+   "dataset": "data/aviation-data.json > blocks.macro.series.air_paxkm (NSO)",
+   "transformation": "cycle: YoY 3T (tổng 3T/3T cùng kỳ -1), trễ 1, confirm 3; chart: giá trị tháng, 36T gần nhất",
+   "frequency": "tháng",
+   "known_lag": "6 ngày sau tháng (known = ngày 6 tháng kế)",
+   "expected": "+ với doanh thu (direction +)",
+   "validation": "revenue_yoy lag1 r=0,852 n=26 supported; npat_yoy r=0,559 n=17 weak (mẫu nhỏ); gm_chg r=0,475 n=28 supported; ngoài Covid r chỉ 0,23-0,30 (meta.notes)",
+   "match": "KHỚP: 2026-11 = 8263,8969 và 2026-10 = 7499,6312 ở cả hai file",
+   "limits": "cycle bỏ 2020-02 (-2655,2) còn raw giữ; Covid chi phối; NSO tháng mới nhất là ước tính",
+   "trace_link": "KHÔNG có link từ tab Chu kỳ sang chart"
+  },
+  {
+   "indicator": "air_pax",
+   "role": "coincident",
+   "source_chart": "hk-21 / hkRpk (đường Khách vận chuyển)",
+   "tab_subtab": "mt2 / supply",
+   "dataset": "air_pax (NSO)",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag": "6 ngày",
+   "expected": "+",
+   "validation": "revenue r=0,855 n=26 supported; npat r=0,405 n=16 weak (p_adj 0,488); gm r=0,479 weak",
+   "match": "KHỚP 2026-11 = 4954,1618; raw có thêm 4 điểm lỗi (2018-01 37,9; 2018-12 38,55; 2019-01 31,36; 2020-02 -4421,4) cycle đã loại",
+   "limits": "raw chưa loại điểm lỗi",
+   "trace_link": "không"
+  },
+  {
+   "indicator": "visitors_air",
+   "role": "leading (giả thuyết; ghi chú tự nhận có thể đồng pha)",
+   "source_chart": "hk-14 / hkVisAir (+ hk-13 heatmap theo thị trường)",
+   "tab_subtab": "mt2 / demand (#rf-q-vis)",
+   "dataset": "visitors_air (NSO)",
+   "transformation": "yoy3m; chart chia 1000, 36T",
+   "frequency": "tháng",
+   "known_lag": "6 ngày",
+   "expected": "+",
+   "validation": "revenue lag0 r=0,901 n=30 supported (lag 0 = đồng pha, không dẫn dắt); npat lag3 r=0,605 n=17 weak; gm lag0 r=0,498 supported",
+   "match": "LỆCH ĐƠN VỊ: raw nghìn (1150,969) trước 2019-04, lượt sau; cycle chuẩn hóa lượt (1.150.969): 14 tháng khác; 2026-11 = 1.653.446 khớp",
+   "limits": "role leading không được dữ liệu ủng hộ (lag 0)",
+   "trace_link": "không"
+  },
+  {
+   "indicator": "air_freight",
+   "role": "coincident",
+   "source_chart": "hk-51 / hkAirFreight",
+   "tab_subtab": "mt2 / cargo (#rf-q-cargo)",
+   "dataset": "air_freight (NSO)",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag": "6 ngày",
+   "expected": "+",
+   "validation": "revenue r=0,159 n=24 weak; npat r=0,855 n=12 insufficient; gm n=21 weak",
+   "match": "KHỚP 2026-11 = 43,0308; raw giữ 2020-02 -56,46 và 2021-01 105,8 (cycle bỏ)",
+   "limits": "chuỗi nhiều lỗ hổng, 93 điểm",
+   "trace_link": "không"
+  },
+  {
+   "indicator": "jetfuel_usgc",
+   "role": "leading, direction -1 (proxy, không phải giá hãng VN mua)",
+   "source_chart": "hk-30 / hkFuel",
+   "tab_subtab": "mt2 / cost (#rf-q-fuel)",
+   "dataset": "data/aviation-data.json > fuel.monthly (EIA)",
+   "transformation": "yoy3m; chart: giá tháng từ 2025-01 (không YoY)",
+   "frequency": "tháng",
+   "known_lag": "3 ngày",
+   "expected": "- với LNST và biên (chỉ kiểm LNST, gm)",
+   "validation": "npat lag6 r=-0,227 n=19 weak; gm_chg lag6 r=+0,371 n=31 weak, direction_ok=false (ngược kỳ vọng); kiểm tra phụ ngoài Covid r=-0,76 n=18 (meta.notes)",
+   "match": "KHỚP 2026-09 = 4,388; 2026-10 = 4,483; 2026-11 = 3,799",
+   "limits": "lag 6 chạm biên; chart Bức tranh 24 tháng, cycle 143 tháng",
+   "trace_link": "không"
+  },
+  {
+   "indicator": "brent",
+   "role": "leading, direction -1",
+   "source_chart": "KHÔNG CÓ (chỉ KPI IATA Brent 92,48 tuần 20/11 trong extra.iata, khác chuỗi FRED tháng)",
+   "tab_subtab": "-",
+   "dataset": "data/raw/cycle/aviation/series/brent.json (FRED), không có trong aviation-data.json",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag": "3 ngày",
+   "expected": "-",
+   "validation": "npat r=-0,133 n=19 weak; gm lag4 r=+0,324 ngược chiều, weak",
+   "match": "KHÔNG ĐỐI CHIẾU ĐƯỢC (không có chart gốc); cycle: 2026-10 = 123,93; 2026-11 = 95,66",
+   "limits": "cùng cơ chế với jet fuel, không phải bằng chứng độc lập",
+   "trace_link": "không"
+  },
+  {
+   "indicator": "usdvnd_sbv",
+   "role": "leading, direction -1",
+   "source_chart": "hk-30 / hkFx (cùng card hkFuel)",
+   "tab_subtab": "mt2 / cost",
+   "dataset": "data/aviation-data.json > fx.monthly (NHNN)",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag": "1 ngày",
+   "expected": "- với LNST (lỗ tỷ giá)",
+   "validation": "n=0 cặp: insufficient (chỉ 23 tháng từ 2025-01)",
+   "match": "KHỚP 2026-10 = 25634,48; chart có thêm 2026-12 (tháng chưa đủ: 25695,38), cycle chưa có",
+   "limits": "chưa đủ lịch sử để kiểm định",
+   "trace_link": "không"
+  }
+ ],
+ "findings": [
+  {
+   "id": "HK-01",
+   "severity": "P0",
+   "category": "logic-conflict",
+   "location": "Hang-khong/index.html:346-350 (hk-t3) vs data/aviation/policy.json module 2.1",
+   "problem": "Hai khối nói ngược nhau về Long Thành: policy 2.1 (as_of 02/12) \"Cục Hàng không dự kiến khai thác Long Thành từ 0h ngày 24/12/2026 ... gần 86% giá trị hợp đồng, 4/16 gói thầu\"; Chủ đề nóng hk-t3 \"không thể hoàn thành trong năm 2026 ... chưa có ngày khai thác thương mại\" (88,63%, 25/11). Số % cũng lệch (86% ngày 5/10 vs 88,63% ngày 25/11 ở KPI/chart hk-42).",
+   "fix": "Cập nhật policy 2.1 theo mốc 25/11 (88,63%, 76.953,8 tỷ), nêu cả hai: mốc 24/12 là kế hoạch ngày 30/10, ACV báo 25/11 không hoàn thành DATP3 trong 2026; ghi rõ khai thác thương mại khác hoàn thành DATP3. Dùng một nguồn số (extra.longthanh_progress).",
+   "auto_fixable": false,
+   "files": [
+    "data/aviation/policy.json",
+    "Hang-khong/index.html",
+    "scripts/build_aviation_policy.py"
+   ]
+  },
+  {
+   "id": "HK-02",
+   "severity": "P0",
+   "category": "data-hardcode",
+   "location": "Hang-khong/index.html:339 (hk-t2)",
+   "problem": "Câu \"Thị phần khách quốc tế của hãng Việt: 41,4% năm 2025 -> 36,2% quý 1/2026\". Dữ liệu: 2025 = 19,4 / 46,6 = 41,6%; 41,4 là số khách quốc tế TOÀN THỊ TRƯỜNG năm 2024 (41,4 triệu, observations.json:4767). Ngoài ra so cả năm 2025 với riêng Q1/2026 (mùa vụ). Cùng kỳ: 6T/2025 9,6/23,0 = 41,7% -> 6T/2026 9,6/26,2 = 36,6%.",
+   "fix": "Sửa 41,4% thành 41,6% và đổi so sánh sang cùng kỳ (6T/2025 41,7% -> 6T/2026 36,6%) hoặc tính động từ obs như hkD3; không hardcode.",
+   "auto_fixable": true,
+   "files": [
+    "Hang-khong/index.html"
+   ]
+  },
+  {
+   "id": "HK-03",
+   "severity": "P0",
+   "category": "stale-number",
+   "location": "Hang-khong/index.html:330-334 (hk-t1); data/aviation/policy.json 1.1/1.2",
+   "problem": "Tiêu đề \"Giá nhiên liệu bay gấp đôi cùng kỳ\" dựa T10/2026 (4,483 vs 2,154 = 2,08x). Dữ liệu mới hơn trong repo: T11/2026 = 3,799 vs 2,258 = +68% (không còn gấp đôi); giá ngày 08/12/2026 = 2,958 USD/gal (-34% so TB T10); Brent cycle T10 123,9 -> T11 95,7. Policy 1.1 vẫn ghi IATA 190,18 USD/thùng (+111%, tuần 9/10) trong khi hk-t1 ghi 154,76 (+71,9%, 20/11): hai số cùng trang, khác ngày. Kết luận HVN/VJC chịu tác động giảm không còn đúng chiều với giá hiện tại.",
+   "fix": "Cập nhật hk-t1 theo T11 và giá ngày mới nhất (lấy từ W.fuel), sinh câu từ dữ liệu; nêu đỉnh T10 và hạ nhiệt; policy 1.1/1.2 ghi ngày của từng số.",
+   "auto_fixable": true,
+   "files": [
+    "Hang-khong/index.html",
+    "data/aviation/policy.json"
+   ]
+  },
+  {
+   "id": "HK-04",
+   "severity": "P0",
+   "category": "metric-definition",
+   "location": "data/cycle/aviation.json views.all.fin vs Hang-khong/app/industry-fin.js (npat); aviation-finance.js:115",
+   "problem": "Cùng nhãn \"LNST\" nhưng khác định nghĩa: tab Chu kỳ tổng hợp npat_parent (cổ đông mẹ), tab Tài chính ngành/Bức tranh dùng npat hợp nhất (gồm NCI). Cùng rổ 7 mã: Q3/2026 3.215,7 (mẹ) vs 3.296,6 (hợp nhất); Q3/2025 4.088,3 vs 4.706,6 -> YoY Q3/2026 -21,3% (Chu kỳ) vs -30,0% (Tài chính ngành); Q1/2026 8.469,9 vs 9.413,0. HVN TTM 4.071 (mẹ) vs 4.604 (hợp nhất), ACV 10.558 vs 12.271. P/E VNDirect dùng mẹ (HVN cap/PE = 4.070,7 khớp mẹ).",
+   "fix": "Ghi rõ \"cổ đông mẹ\" hay \"hợp nhất\" ở mọi nhãn LNST; hiển thị cả hai hoặc chuyển Tài chính ngành sang npat_parent cho TTM/ROE/P/E; thêm chú thích định nghĩa.",
+   "auto_fixable": false,
+   "files": [
+    "Hang-khong/app/aviation-finance.js",
+    "Hang-khong/app/aviation-listed.js",
+    "Hang-khong/app/industry-fin.js",
+    "scripts/cycle_configs/aviation.py"
+   ]
+  },
+  {
+   "id": "HK-05",
+   "severity": "P1",
+   "category": "metric-mismatch",
+   "location": "Hang-khong/app/aviation-listed.js (roe(), bubble hk-co-roe-pb)",
+   "problem": "Bubble ROE vs P/B ghép ROE = LNST hợp nhất TTM / VCSH bình quân (gồm NCI) với P/B VNDirect (vốn hóa / VCSH cổ đông mẹ). HVN: ROE 55,4% (4.604 / bq(10.249; 6.369)) vì VCSH vừa tăng từ -3.099 (2025Q1) lên 6.369 (2025Q3) sau tái cấu trúc; P/B 7,22. Trục ROE bị HVN kéo; VJC 8,7%, ACV 17,1%.",
+   "fix": "Tính ROE theo npat_parent / VCSH mẹ (equity trừ nci); ghi chú HVN mới có VCSH dương từ 2025Q3 nên ROE/P/B không so được với lịch sử.",
+   "auto_fixable": false,
+   "files": [
+    "Hang-khong/app/aviation-listed.js"
+   ]
+  },
+  {
+   "id": "HK-06",
+   "severity": "P1",
+   "category": "quant-valuation",
+   "location": "data/aviation-valuation.json (median5 HVN); data/consensus-aviation.js sector_stats.pb_series; data/valuation-backtest/aviation.json",
+   "problem": "P/B trung vị 5 năm của HVN = 14,77 (hiện 7,22) vì VCSH âm/sát 0 giai đoạn 2021-2025: thẻ \"so với trung vị 5 năm\" coi HVN rẻ gấp đôi chỉ do mẫu số nhỏ. P/B ngành theo tuần nhảy 3,222 (2025-07-18) -> 4,818 (2025-07-25) khi số mã 7 -> 8 (HVN có VCSH dương): đứt gãy thành phần, không phải định giá. Backtest: P/B percentile 60T hiện 0 (P0-10) nhưng evidence class \"Insufficient Evidence\" (T1: 1 sự kiện; P/E percentile 0/71 tháng hợp lệ; break 2025-09-30).",
+   "fix": "Ghi N/M median P/B của HVN khi VCSH <= 0 trong cửa sổ; vẽ P/B ngành trên rổ cố định hoặc chú dấu đứt gãy; không dùng P0-10 như tín hiệu rẻ.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/build_aviation_valuation.py",
+    "scripts/valuation_cycle_join.py",
+    "Hang-khong/app/aviation-listed.js"
+   ]
+  },
+  {
+   "id": "HK-07",
+   "severity": "P1",
+   "category": "traceability",
+   "location": "Hang-khong/app/sector-cycle.js; data/cycle/aviation.json",
+   "problem": "Tab Chu kỳ (mt15) không có liên kết hay id chart gốc: grep \"rf-q-\" = 0 trong sector-cycle.js. 6/7 chỉ báo có chart gốc ở Bức tranh ngành (hk-21, hk-14, hk-51, hk-30), Brent không có chart; source_url của 4 chỉ báo NSO = null. Người dùng không đi được từ chỉ báo sang chart cùng chuỗi.",
+   "fix": "Thêm trường chart_ref vào indicators (hk-21/#rf-q-rpk, hk-14/#rf-q-vis, hk-51/#rf-q-cargo, hk-30/#rf-q-fuel) trong scripts/cycle_configs/aviation.py và render link ở khu 03; Brent: thêm line vào hk-30 hoặc ghi \"chỉ có ở Chu kỳ\".",
+   "auto_fixable": true,
+   "files": [
+    "scripts/cycle_configs/aviation.py",
+    "Hang-khong/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "HK-08",
+   "severity": "P1",
+   "category": "data-version",
+   "location": "data/aviation-data.json (blocks.macro.series) vs data/cycle/aviation.json indicators",
+   "problem": "Hai phiên bản cùng chuỗi NSO: raw trên trang còn 7 điểm lỗi cycle đã loại (air_pax 2018-01 37,9; 2018-12 38,55; 2019-01 31,36; 2020-02 -4.421,4; air_paxkm 2020-02 -2.655,2; air_freight 2020-02 -56,5; 2021-01 105,8) và đơn vị trộn (visitors_air, tourists, vis_*: nghìn trước 2019-04, lượt sau; 14 tháng lệch với cycle). Hiện ẩn do chart chỉ lấy 36T, nhưng bảng \"Chi tiết dữ liệu\" (S(c.base) toàn chuỗi) và mọi mở rộng cửa sổ sẽ lộ số âm/sai 1000 lần.",
+   "fix": "Áp bộ lọc lỗi và chuẩn hóa đơn vị của cycle vào scripts/build_aviation_data.py (null điểm lỗi, nhân 1000 nghìn thành lượt) để một nguồn sạch dùng chung.",
+   "auto_fixable": true,
+   "files": [
+    "scripts/build_aviation_data.py",
+    "data/aviation-data.json",
+    "scripts/cycle_configs/aviation.py"
+   ]
+  },
+  {
+   "id": "HK-09",
+   "severity": "P1",
+   "category": "validation",
+   "location": "data/cycle/aviation.json validation.items; scripts/cycle_configs/aviation.py meta_notes",
+   "problem": "Kiểm định chính (có Covid) volume -> revenue r=0,85-0,90 (n 24-30, supported) nhưng ngoài Covid chỉ r=0,23-0,30 (meta.notes tự ghi \"có thể do cú sốc Covid chi phối\"); jet fuel -> gm_chg chính r=+0,371 ngược chiều (direction_ok=false, lag 6 chạm biên) trong khi ngoài Covid r=-0,76 n=18: hai kết quả mâu thuẫn và kiểm tra phụ chỉ nằm ở meta, không ở bảng. Nhãn leading cho visitors_air nhưng lag tốt nhất 0 (đồng pha); jet fuel/Brent nhãn leading nhưng không chỉ báo nào đạt supported.",
+   "fix": "Đưa cột \"ngoài Covid\" vào bảng kiểm định khu 04; đổi nhãn visitors_air thành coincident; ghi jet fuel là cơ chế chi phí, bằng chứng yếu thay vì leading.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/sector_cycle_research.py",
+    "scripts/cycle_configs/aviation.py",
+    "Hang-khong/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "HK-10",
+   "severity": "P1",
+   "category": "cycle-logic",
+   "location": "data/cycle/aviation.json views.all.op.rows[-1], fin[-3:]; scripts/cycle_configs/aviation.py:53-60",
+   "problem": "Pha điều khiển bởi HK.km (khối lượng, đồng pha doanh thu). T11/2026: g3=+8,72%, pha \"Ổn định\", regime \"down\". Trong khi biên và LNST rổ đã co: gm tổng rổ 22,8% (2025Q2) -> 11,0% (2026Q2), 12,8% (2026Q3); LNST mẹ Q3/2026 -21,3%; fin phase 2026Q2 \"contraction\", Q3 \"recovery\". Chu kỳ lợi nhuận hãng bay là chu kỳ biên (nhiên liệu/tỷ giá) mà op phase không thấy; hai pha lệch nhau nhưng khu 01 chỉ ghép trong một dòng verdict. Regime \"down\" = dấu gia tốc d (75/107 tháng \"down\" dù g>0) nên dễ đọc nhầm là suy giảm.",
+   "fix": "Hiển thị song song \"pha khối lượng\" và \"pha biên/LNST\", gắn cờ phân kỳ; đổi nhãn regime thành tăng tốc/giảm tốc; đưa chỉ báo chi phí nhiên liệu vào lớp giải thích biên.",
+   "auto_fixable": false,
+   "files": [
+    "Hang-khong/app/sector-cycle.js",
+    "scripts/cycle_configs/aviation.py"
+   ]
+  },
+  {
+   "id": "HK-11",
+   "severity": "P1",
+   "category": "quant-sample",
+   "location": "data/cycle/aviation-research.json phase_backtest, survivorship",
+   "problem": "Backtest pha: dims.phase 20 ô thì 10 insufficient + 10 weak, 0 supported; 3 sự kiện lịch sử (2 downturn, 1 upturn); config tự ghi \"sau 3/2023 chỉ còn khoảng 1,5 đợt\". Rổ 8 mã theo danh sách hiện tại, survivorship \"CHƯA được đo\" (không có mã hủy niêm yết). Excess 6T sau tín hiệu: +2,4; +13,0; -8,3 điểm %.",
+   "fix": "Ghi rõ ở khu 05 \"chu kỳ không có bằng chứng thống kê cho hành động giao dịch\"; thêm danh sách hủy niêm yết khi có dữ liệu.",
+   "auto_fixable": false,
+   "files": [
+    "data/cycle/aviation-research.json",
+    "Hang-khong/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "HK-12",
+   "severity": "P1",
+   "category": "aggregate",
+   "location": "data/cycle/aviation.json views.all.fin; data/aviation-financials.json",
+   "problem": "LNST rổ là tổng cộng gộp: HVN một mình 4.388 (mẹ) / 4.515 (hợp nhất) trên 8.470 / 9.413 của Q1/2026 (khoảng 48-52%); HVN Q2/2026 -792 (mẹ). Pha \"expansion\" 2026Q1 và \"contraction\" 2026Q2 phần lớn do HVN (lãi một lần/tỷ giá chưa tách; config thừa nhận khoản bất thường nhưng không tách số). Không có phương án trung vị hay loại HVN, VJC.",
+   "fix": "Thêm bản ex-HVN hoặc trung vị ngành, chú đóng góp từng mã (đã có bridge hk-fin-bridge ở Tài chính ngành).",
+   "auto_fixable": false,
+   "files": [
+    "scripts/sector_cycle_build.py",
+    "Hang-khong/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "HK-13",
+   "severity": "P1",
+   "category": "consensus",
+   "location": "data/consensus-aviation.js companies[HVN]",
+   "problem": "LNST 2026F HVN: 1.130 (BSC 18/9), 2.648 (SHS 23/7), 4.011 (TCBS 19/11), 4.018 (MBS 17/8), 8.660 (Vietcap 2/11): chênh 7,7 lần; trung vị 4.011 trộn báo cáo từ 07/2026 đến 11/2026, không rõ cơ sở mẹ/hợp nhất; pe_fwd 16,83 và upside +44% dựa trên đó. VJC n_ctck=1 (consensus=false) vẫn có pe_fwd 56,2. 9T/2026 HVN thực tế (mẹ) 3.741 nên 4.011 hàm ý Q4 chỉ 270.",
+   "fix": "Hiển thị min-max và ngày báo cáo; chỉ dùng báo cáo sau Q3/2026; ẩn pe_fwd khi n<2 hoặc biên độ >3x.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/build_sector_consensus.py",
+    "Hang-khong/app/sector-consensus.js"
+   ]
+  },
+  {
+   "id": "HK-14",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "data/aviation-financials.json (ACV 2026Q3, HVN 2026Q2); data/aviation/news.json",
+   "problem": "ACV 2026Q3: npat_parent 2.206 > npat hợp nhất 2.083 (NCI âm -123) và LNST giảm 37% so Q2 (3.312): cần xác nhận không phải lỗi map. HVN Q2/2026 có 3 số: -606 (news ev1), -663 (npat hợp nhất), -792 (mẹ).",
+   "fix": "Đối chiếu BCTC gốc ACV Q3/2026 và HVN Q2/2026; thống nhất một định nghĩa khi dẫn số.",
+   "auto_fixable": false,
+   "files": [
+    "data/aviation-financials.json",
+    "data/aviation/news.json"
+   ]
+  },
+  {
+   "id": "HK-15",
+   "severity": "P1",
+   "category": "history-truncation",
+   "location": "Hang-khong/app/aviation-config.js:200 (hkFuel from:2025-01); mseries months:36",
+   "problem": "Chart giá nhiên liệu và tỷ giá chỉ vẽ từ 2025-01 (24 điểm), dù jet fuel có 143 tháng từ 2015-01 và cycle dùng đủ. Không thấy cú sốc 2022 so với 2026 hay quan hệ dài hạn với biên. NSO (hk-14, hk-21, hk-51) chỉ 36 tháng dù dữ liệu từ 2018.",
+   "fix": "Đặt from riêng cho jet fuel (2018-01 hoặc 2015-01), giữ FX từ 2025-01; thêm tùy chọn khoảng thời gian dài (không bỏ series).",
+   "auto_fixable": false,
+   "files": [
+    "Hang-khong/app/aviation-config.js"
+   ]
+  },
+  {
+   "id": "HK-16",
+   "severity": "P2",
+   "category": "method-lag",
+   "location": "data/cycle/aviation.json rows[].known; method hkVisAir",
+   "problem": "known = ngày 6 tháng kế (lần công bố đầu) nhưng giá trị là bản mới nhất; method hkVisAir ghi \"Số tháng mới nhất là ước tính\" nên NSO có hiệu chỉnh. Look-ahead nhỏ nhưng chưa có vintage.",
+   "fix": "Ghi chú vintage trong data_quality; lưu bản công bố đầu nếu có.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_adapters.py"
+   ]
+  },
+  {
+   "id": "HK-17",
+   "severity": "P2",
+   "category": "viz-axis",
+   "location": "Hang-khong/app/aviation-config.js hkRpk",
+   "problem": "hk-21 vẽ RPK (triệu HK.km, cột) và khách (nghìn lượt, đường) trên cùng một trục (đơn vị khác nhau, cùng bậc 8.264 vs 4.954); không có cự ly bình quân (HK.km / khách = 1,67 nghìn km/khách T11/2026).",
+   "fix": "Thêm đường phụ cự ly bình quân (derived) hoặc tách trục; giữ cả hai series.",
+   "auto_fixable": false,
+   "files": [
+    "Hang-khong/app/aviation-config.js"
+   ]
+  },
+  {
+   "id": "HK-18",
+   "severity": "P2",
+   "category": "basket-consistency",
+   "location": "data/aviation-valuation.json; data/valuation-backtest/aviation.json; data/cycle",
+   "problem": "Rổ khác nhau: định giá/consensus gồm NCT (8 mã; NCT là công ty con 55,13% của HVN nên cap và LNST HVN đã gồm NCT), cycle loại NCT (7 mã). P/E ngành 15,88 (consensus) = Sum cap / Sum LNST mẹ gồm NCT. Ngày định giá 12/09 (valuation, consensus) vs 12/08 (backtest; P/B 2,608 vs 2,595).",
+   "fix": "Thống nhất rổ (loại NCT hoặc ghi chú) và ngày as_of.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/build_aviation_valuation.py"
+   ]
+  },
+  {
+   "id": "HK-19",
+   "severity": "P2",
+   "category": "wording",
+   "location": "Hang-khong/index.html:332; data/aviation-data.json extra.iata",
+   "problem": "\"cao hơn 71,9% so bình quân năm trước\": extra.iata.global_yoy = 71,9 là so cùng kỳ theo IATA; nhãn \"bình quân năm trước\" có thể sai cách so sánh.",
+   "fix": "Đổi thành \"so cùng tuần năm trước\" sau khi đối chiếu IATA.",
+   "auto_fixable": true,
+   "files": [
+    "Hang-khong/index.html"
+   ]
+  }
+ ],
+ "content_candidates": [
+  {
+   "where": "mt7 hk-t1..hk-t3 (chữ)",
+   "problem": "lặp số đã có ở KPI/chart hk-30, hk-d3, hk-42; số hardcode lỗi thời",
+   "idea": "giữ khung câu hỏi + biến theo dõi (config topics), số sinh từ dữ liệu",
+   "only_text": true
+  },
+  {
+   "where": "mt2/policy insight + explain (6 module)",
+   "problem": "insight lặp số IATA/Long Thành đã nằm trong chart",
+   "idea": "rút insight còn 1 câu cơ chế, số lấy từ chart",
+   "only_text": true
+  },
+  {
+   "where": "mt2 method-note dưới từng chart",
+   "problem": "đoạn method dài (hkOtpHeat, hkFleetReg, hkShare)",
+   "idea": "thu gọn thành details",
+   "only_text": true
+  },
+  {
+   "where": "hk-90 footer + hk-62 tiles",
+   "problem": "đoạn nguồn dài; hk-62 là số công bố dạng chữ lặp hk-60",
+   "idea": "gộp vào source-note thu gọn",
+   "only_text": true
+  }
+ ],
+ "review_list": [
+  "hkChain, hkModels: sơ đồ định tính, giữ nguyên (chưa đánh giá giá trị đầu tư)",
+  "hkOtpHeat: cột \"Tổng\" tháng 9/2026 không khớp tổng các hãng (ghi chú method)",
+  "hkShare: nối SHS và BCTN Vietjet, nên kiểm tra mốc 2017-2025",
+  "hk-62 tiles: số HVN/VJC/ACV dạng báo chí, chưa đối chiếu BCTC",
+  "ACV 2026Q3 npat_parent > npat (HK-14)",
+  "Định giá/Consensus/Backtest: sinh runtime từ asset dùng chung, chưa duyệt từng chart",
+  "IATA \"+71,9%\" so sánh với gì (HK-19)",
+  "tourists (hk-14 đường thứ 2): đơn vị raw trộn (HK-08)"
+ ],
+ "limitations": [
+  "Chỉ đọc code + dữ liệu trong worktree; không chạy trình duyệt nên chưa xác nhận hiển thị thực (tên tab, thứ tự, tooltip, dual-axis).",
+  "Chart runtime (hk-fin-*, hk-co-*, mt14 Định giá, consensus, policy viz) liệt kê ở mức nhóm, chưa đối chiếu giá trị từng chart.",
+  "Không gọi dữ liệu mới; không kiểm chứng nguồn web (IATA, EIA, Cục HK).",
+  "Tab Chu kỳ chèn bằng sector-cycle.js (mt15); tên và vị trí tab suy từ code (pkg-frame ROUTES + sector-cycle.js:1082).",
+  "catalyst-board.js không được nạp trên trang này (chỉ css); catalyst là các thẻ hk-t1..t3 tĩnh."
+ ],
+ "scorecard_before": {
+  "data_consistency": {
+   "score": 11,
+   "max": 20,
+   "why": "Số khớp ở 6/7 chuỗi NSO/giá giữa Chu kỳ và Bức tranh, nhưng LNST mẹ vs hợp nhất lệch (-21% vs -30%), hardcode 41,4% sai, hk-t1 lỗi thời, policy mâu thuẫn hk-t3, raw chưa loại điểm lỗi"
+  },
+  "economic_logic": {
+   "score": 12,
+   "max": 20,
+   "why": "Chuỗi cầu-chi phí-biên rõ, có driver map; nhưng pha điều khiển bởi khối lượng không bắt chu kỳ biên 2026, nhãn leading không được dữ liệu ủng hộ"
+  },
+  "investment_insight": {
+   "score": 11,
+   "max": 20,
+   "why": "Có catalyst/chính sách chi tiết, tin có nguồn; thiếu yield/load factor/chi phí nhiên liệu trên ghế, kết luận chịu tác động HVN/VJC không lượng hóa, định giá HVN méo"
+  },
+  "integration": {
+   "score": 6,
+   "max": 20,
+   "why": "Chu kỳ không link sang chart; 1/7 chỉ báo không có chart gốc; verdict ghép pha khối lượng với LNST nhưng không nêu phân kỳ"
+  },
+  "quant": {
+   "score": 5,
+   "max": 10,
+   "why": "Có known date, Holm, bootstrap, vùng chết expanding; nhưng Covid chi phối, backtest insufficient, survivorship chưa đo, P/B đứt gãy"
+  },
+  "viz": {
+   "score": 4,
+   "max": 5,
+   "why": "Khung nhất quán, nguồn và method từng chart; mất lịch sử fuel/FX, trục chung RPK/khách"
+  },
+  "crosstab": {
+   "score": 2,
+   "max": 5,
+   "why": "Link chuỗi giá trị đến chart tốt trong Bức tranh; Chủ đề nóng/Policy/Tài chính lệch số, không cùng định nghĩa LNST"
+  },
+  "total": 51
+ }
+}

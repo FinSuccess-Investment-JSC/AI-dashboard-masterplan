@@ -1,0 +1,2283 @@
+{
+ "page": "Bat-dong-san",
+ "key": "re",
+ "audited_at": "2026-12-10",
+ "asof_data": "cycle asof op 2026-09, fin 2026Q3, price 2026-12-09",
+ "tabs": [
+  "mt1 Tổng quan ngành (00 Bản đồ ngành, 01 Mô hình kinh doanh, 02 Triển vọng)",
+  "mt2 Bức tranh ngành (01 Toàn thị trường, 02 Đất vốn & chi phí, 03 Nguồn cung & mở bán, 04 Giao dịch giá & tồn kho, 05 Doanh nghiệp & Quỹ đất, 06 Chính sách)",
+  "mt14 Tài chính ngành (01 Tài chính ngành, 02 Doanh nghiệp niêm yết, 03 Định giá)",
+  "mt7 Chủ đề nóng",
+  "mt15 Chu kỳ ngành (01-05 + 06 phương pháp)"
+ ],
+ "charts": [
+  {
+   "id": "spk-pb",
+   "block": "kpi",
+   "tab": "mt1 Tổng quan",
+   "subtab": "-",
+   "title": "KPI P/B BĐS dân cư (sparkline)",
+   "series": [
+    "P/B rổ 11 mã"
+   ],
+   "unit": "lần",
+   "freq": "ngày",
+   "history": "2024-01-02..2026-12-09 (726 điểm)",
+   "derived": "P/B=Σ vốn hóa/Σ(vốn hóa/P/B)",
+   "source_file": "data/realestate-public-data.json#blocks.sector_ratio.by_sector.160",
+   "economics": "P/B vốn hóa gia quyền, VHM ~73% vốn hóa",
+   "investment_question": "Ngành đang trả bao nhiêu lần giá trị sổ sách?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "spk-maturity",
+   "block": "kpi",
+   "tab": "mt1 Tổng quan",
+   "subtab": "-",
+   "title": "KPI Gốc TPDN BĐS đến hạn 12T (sparkline)",
+   "series": [
+    "gốc đến hạn"
+   ],
+   "unit": "tỷ VND",
+   "freq": "tháng",
+   "history": "xem chart gốc tương ứng",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json",
+   "economics": "KPI gọn của chart gốc cùng chỉ tiêu",
+   "investment_question": "Chỉ báo nhanh cùng chart gốc",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "spk-late",
+   "block": "kpi",
+   "tab": "mt1 Tổng quan",
+   "subtab": "-",
+   "title": "KPI TPDN BĐS chậm trả (sparkline)",
+   "series": [
+    "dư nợ chậm trả"
+   ],
+   "unit": "tỷ VND",
+   "freq": "tháng",
+   "history": "xem chart gốc tương ứng",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json",
+   "economics": "KPI gọn của chart gốc cùng chỉ tiêu",
+   "investment_question": "Chỉ báo nhanh cùng chart gốc",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "spk-fdi",
+   "block": "kpi",
+   "tab": "mt1 Tổng quan",
+   "subtab": "-",
+   "title": "KPI FDI đăng ký vào BĐS (sparkline)",
+   "series": [
+    "FDI lũy kế"
+   ],
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "xem chart gốc tương ứng",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json",
+   "economics": "KPI gọn của chart gốc cùng chỉ tiêu",
+   "investment_question": "Chỉ báo nhanh cùng chart gốc",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "spk-cpi",
+   "block": "kpi",
+   "tab": "mt1 Tổng quan",
+   "subtab": "-",
+   "title": "KPI CPI nhà ở & VLXD (sparkline)",
+   "series": [
+    "YoY"
+   ],
+   "unit": "%",
+   "freq": "tháng",
+   "history": "xem chart gốc tương ứng",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json",
+   "economics": "KPI gọn của chart gốc cùng chỉ tiêu",
+   "investment_question": "Chỉ báo nhanh cùng chart gốc",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "spk-refi",
+   "block": "kpi",
+   "tab": "mt1 Tổng quan",
+   "subtab": "-",
+   "title": "KPI Lãi suất tái cấp vốn (sparkline)",
+   "series": [
+    "refi"
+   ],
+   "unit": "%/năm",
+   "freq": "tháng",
+   "history": "xem chart gốc tương ứng",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json",
+   "economics": "KPI gọn của chart gốc cùng chỉ tiêu",
+   "investment_question": "Chỉ báo nhanh cùng chart gốc",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "bds-02 (bảng)",
+   "block": "bds-02",
+   "tab": "mt1 Tổng quan",
+   "subtab": "02 Triển vọng",
+   "title": "Vị trí trong chu kỳ (bảng cứng trong HTML)",
+   "series": [
+    "6 chỉ báo: giao dịch, hấp thụ HN, tồn kho, giá sơ cấp HN, trả trước 10 CĐT, trả trước VHM"
+   ],
+   "unit": "mixed",
+   "freq": "quý",
+   "history": "Q2/2025..Q3/2026",
+   "derived": null,
+   "source_file": "index.html:159-180 (số gõ tay, data-update-kind=ai)",
+   "economics": "Chuỗi cảnh báo chu kỳ: giao dịch giảm trước, tồn kho tăng sau, giá giảm cuối",
+   "investment_question": "Ngành ở đâu trong chu kỳ và lợi nhuận niêm yết còn đệm không?",
+   "signal_type": "leading/coincident/lagging hỗn hợp"
+  },
+  {
+   "id": "fsv-heat",
+   "block": "fsv-heat",
+   "tab": "mt1/mt2",
+   "subtab": "Toàn thị trường",
+   "title": "Heatmap nhịp chỉ báo YoY",
+   "series": [
+    "nhiều chỉ báo"
+   ],
+   "unit": "%",
+   "freq": "tháng/quý",
+   "history": "theo từng chỉ báo",
+   "derived": null,
+   "source_file": "sector-smart.js (đọc từ REALESTATE_PUBLIC)",
+   "economics": "Tổng hợp tăng/giảm so cùng kỳ",
+   "investment_question": "Chỉ báo nào đang tăng/giảm?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chGdpRe",
+   "block": "bds-04",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn thị trường",
+   "title": "GDP kinh doanh BĐS theo quý",
+   "series": [
+    "GDP BĐS giá hiện hành"
+   ],
+   "unit": "nghìn tỷ VND",
+   "freq": "quý",
+   "history": "2024Q1..2026Q3 (11 điểm; raw cycle có 60 quý từ 2011Q4)",
+   "derived": "YoY tự tính trên giá hiện hành",
+   "source_file": "data/realestate-public-data.json#macro.gdp_re_q",
+   "economics": "Giá trị gia tăng ngành, gồm tiền thuê nhà tự có",
+   "investment_question": "BĐS đóng góp GDP tăng hay chậm?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chFdiRe",
+   "block": "bds-05",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn thị trường",
+   "title": "FDI đăng ký vào kinh doanh BĐS theo năm",
+   "series": [
+    "FDI đăng ký lũy kế"
+   ],
+   "unit": "triệu USD",
+   "freq": "năm/YTD",
+   "history": "chỉ 2 cột: T8/2025=5.428, T8/2026=5.748 (4 điểm trong file)",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json#macro.fdi_re_ytd",
+   "economics": "Vốn ngoại vào KCN, nhà ở cao cấp, kho vận",
+   "investment_question": "FDI vào BĐS tăng hay giảm?",
+   "signal_type": "leading (cầu đất 2-6 quý)"
+  },
+  {
+   "id": "chFdiReMonthly",
+   "block": "bds-05c",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn thị trường",
+   "title": "FDI vào BĐS theo tháng",
+   "series": [
+    "FDI ròng tháng"
+   ],
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2 điểm (08/2025 119,1; 08/2026 94,3); raw cycle có 102 tháng từ 2018-01 đến 2026-09 (1.645,9)",
+   "derived": "tháng = YTD(t) - YTD(t-1)",
+   "source_file": "data/realestate-public-data.json#fdi_re_monthly; data/raw/cycle/re/series/re_fdi_registered_m.json",
+   "economics": "Dòng vốn theo thương vụ, nhiễu",
+   "investment_question": "Tháng nào đột biến?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chFdiSector",
+   "block": "bds-05d",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn thị trường",
+   "title": "FDI vào các ngành gắn với BĐS",
+   "series": [
+    "BĐS",
+    "chế biến chế tạo",
+    "xây dựng",
+    "lưu trú",
+    "vận tải",
+    "ICT"
+   ],
+   "unit": "triệu USD",
+   "freq": "YTD",
+   "history": "T7-T8/2025 và T7-T8/2026",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json#macro.fdi_*_ytd",
+   "economics": "Cầu đất KCN, data center, kho vận",
+   "investment_question": "Ngành nào ăn đất?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "bds-05b (bảng)",
+   "block": "bds-05b",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn thị trường",
+   "title": "Dự án FDI lớn",
+   "series": [
+    "danh sách dự án"
+   ],
+   "unit": "triệu USD",
+   "freq": "sự kiện",
+   "history": "2023..9/2026",
+   "derived": null,
+   "source_file": "data/realestate-market-history.js (moc_quarterly,hn_series,hcm_series,supply_detail,provinces,fdi_projects)#fdi_projects",
+   "economics": "Danh sách tin báo, không phải toàn bộ FDI",
+   "investment_question": "Dự án FDI lớn nào vào BĐS?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chInfraExpressway",
+   "block": "bds-48",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Cao tốc: kế hoạch vs thực tế",
+   "series": [
+    "kế hoạch",
+    "thực tế"
+   ],
+   "unit": "km",
+   "freq": "giai đoạn",
+   "history": "3 giai đoạn 2011-2030",
+   "derived": null,
+   "source_file": "realestate-dashboard.js:211 (giá trị gõ cứng trong JS)",
+   "economics": "Hạ tầng mở quỹ đất",
+   "investment_question": "Hạ tầng có theo kịp kế hoạch?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "bds-50 (bảng)",
+   "block": "bds-50",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Dự án hạ tầng trọng điểm",
+   "series": [
+    "trạng thái dự án"
+   ],
+   "unit": "-",
+   "freq": "sự kiện",
+   "history": "-",
+   "derived": null,
+   "source_file": "index.html:767-777",
+   "economics": "Danh mục dự án hạ tầng và nhóm hưởng lợi",
+   "investment_question": "Dự án nào khai thác?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chMortgage",
+   "block": "bds-36",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Lãi suất vay mua nhà 9/2026",
+   "series": [
+    "ưu đãi",
+    "thả nổi",
+    "khoảng ngân hàng"
+   ],
+   "unit": "%/năm",
+   "freq": "khảo sát rời",
+   "history": "1 kỳ (9/2026), không chuỗi",
+   "derived": null,
+   "source_file": "index.html:693 + realestate-dashboard.js:270-278 (khảo sát báo chí)",
+   "economics": "Chi phí vốn người mua",
+   "investment_question": "Chi phí vay mua nhà ở mức nào?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chRefiRate",
+   "block": "bds-16",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Lãi suất tái cấp vốn",
+   "series": [
+    "refi"
+   ],
+   "unit": "%/năm",
+   "freq": "tháng",
+   "history": "2023-06..2026-12 (43 điểm, tất cả = 4,5)",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json#macro.refi_rate",
+   "economics": "Lãi suất điều hành",
+   "investment_question": "Chính sách tiền tệ?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chCreditRe",
+   "block": "bds-33",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Tín dụng xây dựng vs tổng tín dụng (YTD)",
+   "series": [
+    "xây dựng",
+    "tổng"
+   ],
+   "unit": "% vs cuối năm trước",
+   "freq": "tháng",
+   "history": "2025-01..2026-09 (21 điểm)",
+   "derived": "YTD tự tính",
+   "source_file": "data/realestate-public-data.json#macro.credit_construction, credit_total",
+   "economics": "Vốn ngân hàng nghiêng về xây dựng",
+   "investment_question": "Tín dụng xây dựng nhanh hơn chung?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chCreditGap",
+   "block": "bds-34",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Tín dụng và tiền gửi YoY",
+   "series": [
+    "tín dụng",
+    "tiền gửi"
+   ],
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2025-01..2026-09 (YoY chỉ từ 2026-01)",
+   "derived": "YoY, tỷ lệ tín dụng/tiền gửi",
+   "source_file": "data/realestate-public-data.json#macro.credit_total, deposits_total",
+   "economics": "Áp lực thanh khoản, đi trước lãi suất vay",
+   "investment_question": "Tín dụng chạy nhanh hơn tiền gửi?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "bds-35 (bảng)",
+   "block": "bds-35",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Tín dụng BĐS theo NHNN và Bộ XD",
+   "series": [
+    "tín dụng BĐS/tổng",
+    "tăng trưởng 5T",
+    "dư nợ kinh doanh BĐS"
+   ],
+   "unit": "%, tỷ VND",
+   "freq": "rời",
+   "history": "cuối 5/2026, 6/2026, 9/2026",
+   "derived": null,
+   "source_file": "index.html:675-689 (số báo chí gõ tay)",
+   "economics": "Số chính thức duy nhất về tín dụng BĐS",
+   "investment_question": "Tín dụng BĐS tăng bao nhiêu?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chBondIssuance",
+   "block": "bds-28",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Phát hành TPDN BĐS theo tháng",
+   "series": [
+    "giá trị phát hành",
+    "(bảng: lãi suất BQ, kỳ hạn)"
+   ],
+   "unit": "tỷ VND",
+   "freq": "tháng",
+   "history": "36 tháng gần nhất (file từ 2020-12, 67 điểm)",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json#cbond_issuance",
+   "economics": "Kênh đảo nợ chủ đầu tư",
+   "investment_question": "Phát hành đã hồi lại chưa?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chBondOutstanding",
+   "block": "bds-29",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Dư nợ TPDN BĐS và gốc đã trả",
+   "series": [
+    "dư nợ cuối tháng",
+    "gốc đã trả"
+   ],
+   "unit": "nghìn tỷ VND",
+   "freq": "tháng",
+   "history": "48 tháng",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json#cbond_cashflow",
+   "economics": "Gánh nợ trái phiếu",
+   "investment_question": "Nghĩa vụ được gia hạn hay trả?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chBondLate",
+   "block": "bds-30",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Dư nợ chậm trả TPDN BĐS",
+   "series": [
+    "dư nợ chậm trả gốc+lãi"
+   ],
+   "unit": "nghìn tỷ VND",
+   "freq": "tháng",
+   "history": "36 tháng (đến 2026-10)",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json#cbond_cashflow.late_payment_debt",
+   "economics": "Căng thẳng nợ",
+   "investment_question": "Chậm trả giảm hay tăng?",
+   "signal_type": "lagging/risk"
+  },
+  {
+   "id": "chBondMaturity",
+   "block": "bds-31",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Lịch đáo hạn TPDN BĐS",
+   "series": [
+    "gốc đến hạn",
+    "lãi dồn tích ước tính"
+   ],
+   "unit": "tỷ VND",
+   "freq": "tháng",
+   "history": "2026-12..2027-12 (13 tháng)",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json#cbond_maturity",
+   "economics": "Áp lực đáo hạn",
+   "investment_question": "Tháng nào đáo hạn dồn?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "bds-32 (bảng)",
+   "block": "bds-32",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Top 15 tổ chức gốc đến hạn lớn nhất",
+   "series": [
+    "gốc đến hạn"
+   ],
+   "unit": "tỷ VND",
+   "freq": "-",
+   "history": "đến cuối 2027",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json#cbond_maturity.top_issuers",
+   "economics": "Tập trung rủi ro (VIC 19.000, VHM 18.500)",
+   "investment_question": "Ai đáo hạn?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "chSteel",
+   "block": "bds-14",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Giá thép CB300 D10 Hòa Phát",
+   "series": [
+    "giá thép"
+   ],
+   "unit": "nghìn VND/kg",
+   "freq": "cuối tháng",
+   "history": "2023-10..2026-12 (39 điểm)",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json#commodity.steel_price",
+   "economics": "Chi phí xây dựng",
+   "investment_question": "Giá thép tăng hay giảm?",
+   "signal_type": "coincident (cost)"
+  },
+  {
+   "id": "chCement",
+   "block": "bds-15",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Đất, vốn & chi phí",
+   "title": "Giá xi măng PCB40 Hà Nội",
+   "series": [
+    "giá trung vị"
+   ],
+   "unit": "VND/tấn",
+   "freq": "quý",
+   "history": "chỉ 2 điểm (Q1 và Q3/2026): 1.400.000 -> 1.450.000",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json#commodity.cement_price",
+   "economics": "Chi phí xây dựng",
+   "investment_question": "Giá xi măng?",
+   "signal_type": "coincident (cost)"
+  },
+  {
+   "id": "chCbreSupply",
+   "block": "bds-08b",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "03 Nguồn cung & mở bán",
+   "title": "Căn hộ mở bán mới HN, TP.HCM theo quý",
+   "series": [
+    "HN",
+    "TP.HCM"
+   ],
+   "unit": "căn",
+   "freq": "quý",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_file": "data/realestate-market-history.js (moc_quarterly,hn_series,hcm_series,supply_detail,provinces,fdi_projects)",
+   "economics": "Nguồn cung sơ cấp",
+   "investment_question": "Cung mở bán tăng hay giảm?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chSupplyFirms",
+   "block": "bds-08",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "03 Nguồn cung & mở bán",
+   "title": "So sánh nguồn Q2/2026 (CBRE vs Savills)",
+   "series": [
+    "CBRE",
+    "Savills"
+   ],
+   "unit": "căn",
+   "freq": "1 quý",
+   "history": "Q2/2026",
+   "derived": null,
+   "source_file": "realestate-market-history.js: giá trị gõ cứng [8590,6573],[5317,1800]",
+   "economics": "Độ lệch số liệu giữa hãng",
+   "investment_question": "Hãng nào đúng?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chSupplyLoc",
+   "block": "bds-08c",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "03 Nguồn cung & mở bán",
+   "title": "Cung mới theo khu vực",
+   "series": [
+    "tỉnh giáp ranh",
+    "ngoại thành",
+    "còn lại"
+   ],
+   "unit": "%",
+   "freq": "1 quý/TP",
+   "history": "HN Q1/2026; HCM Q2/2026",
+   "derived": null,
+   "source_file": "gõ cứng [42,37,21],[80,null,20]",
+   "economics": "Địa lý cung",
+   "investment_question": "Cung dồn vào đâu?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chSupplyPrice",
+   "block": "bds-08e",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "03 Nguồn cung & mở bán",
+   "title": "Cung mới theo mức giá",
+   "series": [
+    "60-80",
+    "80-100",
+    ">120",
+    "khác"
+   ],
+   "unit": "%",
+   "freq": "3 cột",
+   "history": "HN Q1, HN Q2, HCM Q2/2026",
+   "derived": null,
+   "source_file": "gõ cứng",
+   "economics": "Phân khúc giá",
+   "investment_question": "Cung dồn phân khúc nào?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "bds-08d (bảng)",
+   "block": "bds-08d",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "03 Nguồn cung & mở bán",
+   "title": "Thị trường tỉnh lớn",
+   "series": [
+    "cung mới",
+    "hấp thụ",
+    "giá"
+   ],
+   "unit": "-",
+   "freq": "quý",
+   "history": "ngắn",
+   "derived": null,
+   "source_file": "data/realestate-market-history.js (moc_quarterly,hn_series,hcm_series,supply_detail,provinces,fdi_projects)#provinces",
+   "economics": "Sơ cấp tỉnh",
+   "investment_question": "Tỉnh lớn ra sao?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chMocTx",
+   "block": "bds-07",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "04 Giao dịch, giá & tồn kho",
+   "title": "Giao dịch thành công cả nước theo quý",
+   "series": [
+    "căn hộ + nhà riêng lẻ",
+    "đất nền"
+   ],
+   "unit": "nghìn GD",
+   "freq": "quý",
+   "history": "Q1/2023..Q3/2026 (15 quý)",
+   "derived": "tổng = apt_house + land khi thiếu total",
+   "source_file": "data/realestate-market-history.js (moc_quarterly,hn_series,hcm_series,supply_detail,provinces,fdi_projects)#moc_quarterly",
+   "economics": "Cầu thực tế",
+   "investment_question": "Giao dịch tăng hay giảm?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chMocInv",
+   "block": "bds-07b",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "04 Giao dịch, giá & tồn kho",
+   "title": "Tồn kho chủ đầu tư theo quý",
+   "series": [
+    "căn hộ",
+    "nhà riêng lẻ",
+    "đất nền"
+   ],
+   "unit": "sản phẩm",
+   "freq": "quý",
+   "history": "Q2/2023..Q3/2026 (Q3/2026 chỉ có tổng 51.950)",
+   "derived": null,
+   "source_file": "data/realestate-market-history.js (moc_quarterly,hn_series,hcm_series,supply_detail,provinces,fdi_projects)#moc_quarterly",
+   "economics": "Hàng chưa bán, rủi ro giá",
+   "investment_question": "Tồn kho tăng hay giảm?",
+   "signal_type": "lagging/risk"
+  },
+  {
+   "id": "chCbrePriceVnd",
+   "block": "bds-13",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "04 Giao dịch, giá & tồn kho",
+   "title": "Giá sơ cấp HN, TP.HCM từ 2023",
+   "series": [
+    "HN",
+    "HCM cũ",
+    "HCM sau sáp nhập"
+   ],
+   "unit": "triệu đ/m²",
+   "freq": "quý",
+   "history": "Q2/2023..Q3/2026",
+   "derived": null,
+   "source_file": "data/realestate-market-history.js (moc_quarterly,hn_series,hcm_series,supply_detail,provinces,fdi_projects)#hn_series,hcm_series",
+   "economics": "Giá sơ cấp CBRE theo mix dự án",
+   "investment_question": "Giá còn tăng?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "chCbrePriceAll",
+   "block": "bds-13b",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "04 Giao dịch, giá & tồn kho",
+   "title": "Giá sơ cấp Q1/2019-Q3/2026 hai trục USD/VND",
+   "series": [
+    "HN USD",
+    "HCM USD",
+    "HN VND",
+    "HCM VND"
+   ],
+   "unit": "USD/m² và triệu đ/m²",
+   "freq": "quý",
+   "history": "2019Q1..2026Q3",
+   "derived": "dual-axis, có vạch đổi đơn vị",
+   "source_file": "data/realestate-market-history.js (moc_quarterly,hn_series,hcm_series,supply_detail,provinces,fdi_projects)",
+   "economics": "Chuỗi dài, không quy đổi tỷ giá",
+   "investment_question": "Giá qua chu kỳ?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "chPriceVsCpi",
+   "block": "bds-52",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "04 Giao dịch, giá & tồn kho",
+   "title": "Giá sơ cấp so CPI nhà ở (gốc 100)",
+   "series": [
+    "giá HN",
+    "giá HCM cũ",
+    "CPI nhà ở"
+   ],
+   "unit": "chỉ số",
+   "freq": "quý",
+   "history": "Q2/2023..Q3/2026",
+   "derived": "chia gốc quý đầu có đủ 3 chuỗi",
+   "source_file": "data/realestate-market-history.js (moc_quarterly,hn_series,hcm_series,supply_detail,provinces,fdi_projects); data/realestate-public-data.json#cpi_housing_index",
+   "economics": "Khả năng chi trả",
+   "investment_question": "Giá nhanh hơn CPI?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "chCpiHousing",
+   "block": "bds-06",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "04 Giao dịch, giá & tồn kho",
+   "title": "CPI nhà ở & VLXD YoY",
+   "series": [
+    "YoY"
+   ],
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2019-01..2026-11",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json#macro.cpi_housing_yoy",
+   "economics": "Chi phí ở, không phải giá mua",
+   "investment_question": "Chi phí ở tăng?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "re-explorer (≈12 chart)",
+   "block": "re-explorer",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "05 Doanh nghiệp & Quỹ đất",
+   "title": "Explorer: cơ cấu quỹ đất, sản phẩm, pipeline mở bán, doanh số, vận hành, tài chính, nợ, lịch đáo hạn trái phiếu, định giá theo mã",
+   "series": [
+    "theo mã"
+   ],
+   "unit": "căn/tỷ đ",
+   "freq": "dự án/quý",
+   "history": "xem data/realestate/explorer/GAPS.md",
+   "derived": null,
+   "source_file": "data/re-explorer.js (38 công ty, 110 dự án, 142 dòng sales)",
+   "economics": "Bottom-up theo chủ đầu tư",
+   "investment_question": "Mã nào có quỹ đất, tồn kho, pháp lý?",
+   "signal_type": "structural/leading"
+  },
+  {
+   "id": "chLandPrice",
+   "block": "bds-38",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "06 Chính sách",
+   "title": "Bảng giá đất 2026 các thị trường lớn",
+   "series": [
+    "% thay đổi bảng giá"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "1 kỳ (áp dụng 01/01/2026)",
+   "derived": null,
+   "source_file": "index.html:732 + realestate-dashboard.js:279",
+   "economics": "Giá đất đầu vào",
+   "investment_question": "Chi phí đất tăng bao nhiêu?",
+   "signal_type": "leading (cost)"
+  },
+  {
+   "id": "re-policy (10 module)",
+   "block": "bds-cs-01..10",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "06 Chính sách",
+   "title": "Bảng/khối chữ 10 module chính sách (đất, pháp lý, bán hàng, vốn)",
+   "series": [
+    "văn bản"
+   ],
+   "unit": "-",
+   "freq": "sự kiện",
+   "history": "as_of 2026-12-02",
+   "derived": null,
+   "source_file": "data/realestate-policy.js",
+   "economics": "Chính sách đánh vào khâu nào",
+   "investment_question": "Chính sách đã/sắp đổi gì?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "re-fin-pnl",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.1",
+   "title": "Doanh thu, lợi nhuận theo nhóm",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-season",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.1",
+   "title": "Lợi nhuận theo quý bàn giao (heatmap)",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-breadth",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.1",
+   "title": "Tăng trưởng lợi nhuận lan rộng hay tập trung",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-margin",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.2",
+   "title": "Biên lợi nhuận theo nhóm",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-pbtmix",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.2",
+   "title": "LNTT đến từ đâu",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-cost",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.2",
+   "title": "Cơ cấu chi phí trên 100 đ doanh thu",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-landcap",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.3",
+   "title": "Vốn nằm ở quỹ đất và dự án",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-landfund",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.3",
+   "title": "Tồn kho được tài trợ bằng gì",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-capex",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.3",
+   "title": "CAPEX theo nhóm",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-advance",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.4",
+   "title": "Người mua trả tiền trước theo nhóm",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-recv",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.4",
+   "title": "Phải thu khách hàng",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-conversion",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.4",
+   "title": "Lợi nhuận chuyển thành tiền",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-debt",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.5",
+   "title": "Cơ cấu nợ vay",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-leverage",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.5",
+   "title": "Đòn bẩy và thanh khoản",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-interest",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.5",
+   "title": "Lãi vay/nợ vay bình quân",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-fcf",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.5",
+   "title": "FCF và phân phối cổ đông",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-levdist",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.5",
+   "title": "Phân bố đòn bẩy",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-returns",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.6",
+   "title": "ROE, ROA, ROCE",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-dupont",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.6",
+   "title": "DuPont",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-roic-cycle",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.6",
+   "title": "ROCE và chu kỳ vốn",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-pool",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.6",
+   "title": "Vốn sử dụng vs lợi nhuận",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-fin-map",
+   "block": "re-fin",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › 1.6",
+   "title": "Bản đồ hiệu quả vốn",
+   "series": [
+    "theo 5 nhóm mô hình / 13 mã"
+   ],
+   "unit": "tỷ đ / % / lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (30 quý)",
+   "derived": "tổng tử/tổng mẫu cộng gộp; có trung vị mã",
+   "source_file": "data/re-financials.json (VNDirect finfo)",
+   "economics": "BCTC hợp nhất: LNST dùng cột npat (hợp nhất), khác Chu kỳ dùng npat_parent",
+   "investment_question": "Chu kỳ lợi nhuận/vốn của chủ đầu tư",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "re-cmp-21..26 (7 mục, ~25 chỉ tiêu)",
+   "block": "re-cmp",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "02 Doanh nghiệp niêm yết",
+   "title": "So sánh từng mã: quy mô, biên, ROE/ROA/ROIC, dòng tiền, backlog, tồn kho, nợ",
+   "series": [
+    "13 mã"
+   ],
+   "unit": "tỷ đ/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_file": "data/re-financials.json",
+   "economics": "Xếp hạng chéo mã",
+   "investment_question": "Mã nào tốt/xấu?",
+   "signal_type": "lagging/structural"
+  },
+  {
+   "id": "chBacklogCover",
+   "block": "bds-53 (ẩn trong re-frame.js:416)",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "02 Doanh nghiệp niêm yết",
+   "title": "Backlog cover = (trả trước ngắn+dài hạn)/doanh thu 4 quý",
+   "series": [
+    "11 mã"
+   ],
+   "unit": "lần",
+   "freq": "quý",
+   "history": "8 quý",
+   "derived": "st+lt (13130+13311) khác định nghĩa cycle adv_customers (chỉ 13130)",
+   "source_file": "data/realestate-backlog.js (scripts/fetch_realestate_backlog.py)",
+   "economics": "Đệm doanh thu bàn giao",
+   "investment_question": "Mã nào có bao nhiêu năm doanh thu đã bán?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chSectorPb",
+   "block": "bds-17",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "02 Doanh nghiệp niêm yết",
+   "title": "P/B nhà ở, cho thuê, môi giới theo phiên",
+   "series": [
+    "P/B 160",
+    "159",
+    "161"
+   ],
+   "unit": "lần",
+   "freq": "ngày (mỗi 5 phiên)",
+   "history": "2024-01..2026-12",
+   "derived": null,
+   "source_file": "data/realestate-public-data.json#sector_ratio",
+   "economics": "Định giá theo nhóm",
+   "investment_question": "Rẻ/đắt?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "re-cmp-27",
+   "block": "re-cmp-27",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "03 Định giá",
+   "title": "P/E, P/B từng mã theo tuần",
+   "series": [
+    "13 mã"
+   ],
+   "unit": "lần",
+   "freq": "tuần",
+   "history": "2017..2026-12 (cap P/E 100, P/B 20; bỏ ≤0)",
+   "derived": "bỏ P/E ≤0 và >100 (không hiển thị lỗ)",
+   "source_file": "RE_FIN history (VNDirect)",
+   "economics": "Đắt/rẻ so lịch sử",
+   "investment_question": "Mã nào rẻ?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "peer-valuation (10 chart)",
+   "block": "pv-*",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "03 Định giá",
+   "title": "pb_roe, gm_roe, yield, pe_evcf, ncash, pb_med, pe_med, inv_gm, pb_lev, adv_mcap",
+   "series": [
+    "13 mã"
+   ],
+   "unit": "lần/%",
+   "freq": "phiên/TTM",
+   "history": "hiện tại",
+   "derived": null,
+   "source_file": "peer-valuation.js CAT; data/company-valuation.json",
+   "economics": "Định giá chéo mã",
+   "investment_question": "Mã nào rẻ so ROE, đòn bẩy, trả trước?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "vbt (≈18 chart)",
+   "block": "vbt",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "03 Định giá",
+   "title": "Định giá và xác suất sinh lời: percentile 60T, bucket, event study, OOS, chiến lược, ma trận định giá×pha chu kỳ, RS ngành",
+   "series": [
+    "P/E P/B rổ vốn hóa gia quyền"
+   ],
+   "unit": "%/lần",
+   "freq": "tháng",
+   "history": "2017-12..2026-12-08 (109 tháng; percentile 60T chỉ 49 tháng)",
+   "derived": null,
+   "source_file": "data/valuation-backtest/re.json",
+   "economics": "Vùng định giá lịch sử",
+   "investment_question": "Mua ở vùng định giá nào?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "re-news",
+   "block": "re-news",
+   "tab": "mt7 Chủ đề nóng",
+   "subtab": "-",
+   "title": "Tin ngành, sự kiện, chủ đề",
+   "series": [
+    "30 bài, 31 sự kiện, 7 chủ đề"
+   ],
+   "unit": "-",
+   "freq": "tuần",
+   "history": "updated_at 2026-11-28 (trễ 12 ngày so build)",
+   "derived": null,
+   "source_file": "data/realestate-news.js",
+   "economics": "Catalyst theo tin",
+   "investment_question": "Chuyện gì đang xảy ra?",
+   "signal_type": "catalyst"
+  },
+  {
+   "id": "cy-main",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "01 Vị trí",
+   "title": "Chu kỳ chính: tốc độ tăng dư nợ tín dụng \"dịch vụ khác\" 3T + pha",
+   "series": [
+    "g3",
+    "pha"
+   ],
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2015-01..2026-09 (141 điểm)",
+   "derived": "yoy3m",
+   "source_file": "data/cycle/re.json#views.all.op.rows",
+   "economics": "Chu kỳ TÍN DỤNG (proxy), không phải chu kỳ bán hàng/lợi nhuận",
+   "investment_question": "Ngành ở pha nào?",
+   "signal_type": "leading (proxy)"
+  },
+  {
+   "id": "ind-credit_other",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "03 Chỉ báo dẫn dắt",
+   "title": "Dư nợ tín dụng \"dịch vụ khác\"",
+   "series": [
+    "indicator"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "xem indicator_mapping",
+   "history": "xem indicator_mapping",
+   "derived": null,
+   "source_file": "data/cycle/re.json#indicators",
+   "economics": "Xem indicator_mapping",
+   "investment_question": "Chỉ báo này dẫn/đồng/trễ lợi nhuận không?",
+   "signal_type": "xem indicator_mapping"
+  },
+  {
+   "id": "ind-yield10y",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "03 Chỉ báo dẫn dắt",
+   "title": "Lợi suất TPCP 10Y",
+   "series": [
+    "indicator"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "xem indicator_mapping",
+   "history": "xem indicator_mapping",
+   "derived": null,
+   "source_file": "data/cycle/re.json#indicators",
+   "economics": "Xem indicator_mapping",
+   "investment_question": "Chỉ báo này dẫn/đồng/trễ lợi nhuận không?",
+   "signal_type": "xem indicator_mapping"
+  },
+  {
+   "id": "ind-adv_customers",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "03 Chỉ báo dẫn dắt",
+   "title": "Người mua trả trước 11 mã",
+   "series": [
+    "indicator"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "xem indicator_mapping",
+   "history": "xem indicator_mapping",
+   "derived": null,
+   "source_file": "data/cycle/re.json#indicators",
+   "economics": "Xem indicator_mapping",
+   "investment_question": "Chỉ báo này dẫn/đồng/trễ lợi nhuận không?",
+   "signal_type": "xem indicator_mapping"
+  },
+  {
+   "id": "ind-eligible",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "03 Chỉ báo dẫn dắt",
+   "title": "Căn đủ điều kiện bán",
+   "series": [
+    "indicator"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "xem indicator_mapping",
+   "history": "xem indicator_mapping",
+   "derived": null,
+   "source_file": "data/cycle/re.json#indicators",
+   "economics": "Xem indicator_mapping",
+   "investment_question": "Chỉ báo này dẫn/đồng/trễ lợi nhuận không?",
+   "signal_type": "xem indicator_mapping"
+  },
+  {
+   "id": "ind-txn",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "03 Chỉ báo dẫn dắt",
+   "title": "Giao dịch BĐS thành công",
+   "series": [
+    "indicator"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "xem indicator_mapping",
+   "history": "xem indicator_mapping",
+   "derived": null,
+   "source_file": "data/cycle/re.json#indicators",
+   "economics": "Xem indicator_mapping",
+   "investment_question": "Chỉ báo này dẫn/đồng/trễ lợi nhuận không?",
+   "signal_type": "xem indicator_mapping"
+  },
+  {
+   "id": "ind-bond_issuance",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "03 Chỉ báo dẫn dắt",
+   "title": "Phát hành TPDN BĐS",
+   "series": [
+    "indicator"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "xem indicator_mapping",
+   "history": "xem indicator_mapping",
+   "derived": null,
+   "source_file": "data/cycle/re.json#indicators",
+   "economics": "Xem indicator_mapping",
+   "investment_question": "Chỉ báo này dẫn/đồng/trễ lợi nhuận không?",
+   "signal_type": "xem indicator_mapping"
+  },
+  {
+   "id": "ind-gdp_re",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "03 Chỉ báo dẫn dắt",
+   "title": "GDP BĐS",
+   "series": [
+    "indicator"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "xem indicator_mapping",
+   "history": "xem indicator_mapping",
+   "derived": null,
+   "source_file": "data/cycle/re.json#indicators",
+   "economics": "Xem indicator_mapping",
+   "investment_question": "Chỉ báo này dẫn/đồng/trễ lợi nhuận không?",
+   "signal_type": "xem indicator_mapping"
+  },
+  {
+   "id": "ind-bond_late",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "03 Chỉ báo dẫn dắt",
+   "title": "TPDN BĐS chậm trả",
+   "series": [
+    "indicator"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "xem indicator_mapping",
+   "history": "xem indicator_mapping",
+   "derived": null,
+   "source_file": "data/cycle/re.json#indicators",
+   "economics": "Xem indicator_mapping",
+   "investment_question": "Chỉ báo này dẫn/đồng/trễ lợi nhuận không?",
+   "signal_type": "xem indicator_mapping"
+  },
+  {
+   "id": "cy-d-contrib",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "02/04/05",
+   "title": "Đóng góp từng mã vào thay đổi LNST (VHM 91,3% Q3/2026)",
+   "series": [
+    "xem tiêu đề"
+   ],
+   "unit": "%/tỷ đ",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3 / 2016-01..2026-12",
+   "derived": null,
+   "source_file": "data/cycle/re.json",
+   "economics": "Kiểm chứng chu kỳ ↔ lợi nhuận ↔ cổ phiếu",
+   "investment_question": "Chu kỳ có báo trước lợi nhuận/giá?",
+   "signal_type": "coincident/lagging"
+  },
+  {
+   "id": "cy-d-validation",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "02/04/05",
+   "title": "Kiểm định chỉ báo -> lợi nhuận (24 cặp, 0 supported)",
+   "series": [
+    "xem tiêu đề"
+   ],
+   "unit": "%/tỷ đ",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3 / 2016-01..2026-12",
+   "derived": null,
+   "source_file": "data/cycle/re.json",
+   "economics": "Kiểm chứng chu kỳ ↔ lợi nhuận ↔ cổ phiếu",
+   "investment_question": "Chu kỳ có báo trước lợi nhuận/giá?",
+   "signal_type": "coincident/lagging"
+  },
+  {
+   "id": "q-op",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "02/04/05",
+   "title": "Chuỗi vận hành (tín dụng) theo quý",
+   "series": [
+    "xem tiêu đề"
+   ],
+   "unit": "%/tỷ đ",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3 / 2016-01..2026-12",
+   "derived": null,
+   "source_file": "data/cycle/re.json",
+   "economics": "Kiểm chứng chu kỳ ↔ lợi nhuận ↔ cổ phiếu",
+   "investment_question": "Chu kỳ có báo trước lợi nhuận/giá?",
+   "signal_type": "coincident/lagging"
+  },
+  {
+   "id": "q-rev",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "02/04/05",
+   "title": "Doanh thu YoY 11 mã",
+   "series": [
+    "xem tiêu đề"
+   ],
+   "unit": "%/tỷ đ",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3 / 2016-01..2026-12",
+   "derived": null,
+   "source_file": "data/cycle/re.json",
+   "economics": "Kiểm chứng chu kỳ ↔ lợi nhuận ↔ cổ phiếu",
+   "investment_question": "Chu kỳ có báo trước lợi nhuận/giá?",
+   "signal_type": "coincident/lagging"
+  },
+  {
+   "id": "q-gm",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "02/04/05",
+   "title": "Biên gộp 11 mã (đường quý này/cùng kỳ)",
+   "series": [
+    "xem tiêu đề"
+   ],
+   "unit": "%/tỷ đ",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3 / 2016-01..2026-12",
+   "derived": null,
+   "source_file": "data/cycle/re.json",
+   "economics": "Kiểm chứng chu kỳ ↔ lợi nhuận ↔ cổ phiếu",
+   "investment_question": "Chu kỳ có báo trước lợi nhuận/giá?",
+   "signal_type": "coincident/lagging"
+  },
+  {
+   "id": "q-npat",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "02/04/05",
+   "title": "LNST cổ đông mẹ 11 mã",
+   "series": [
+    "xem tiêu đề"
+   ],
+   "unit": "%/tỷ đ",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3 / 2016-01..2026-12",
+   "derived": null,
+   "source_file": "data/cycle/re.json",
+   "economics": "Kiểm chứng chu kỳ ↔ lợi nhuận ↔ cổ phiếu",
+   "investment_question": "Chu kỳ có báo trước lợi nhuận/giá?",
+   "signal_type": "coincident/lagging"
+  },
+  {
+   "id": "cy-s5-cum",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "02/04/05",
+   "title": "Rổ 11 mã vs VN-Index",
+   "series": [
+    "xem tiêu đề"
+   ],
+   "unit": "%/tỷ đ",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3 / 2016-01..2026-12",
+   "derived": null,
+   "source_file": "data/cycle/re.json",
+   "economics": "Kiểm chứng chu kỳ ↔ lợi nhuận ↔ cổ phiếu",
+   "investment_question": "Chu kỳ có báo trước lợi nhuận/giá?",
+   "signal_type": "coincident/lagging"
+  },
+  {
+   "id": "cy-s5-compare",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "02/04/05",
+   "title": "Rổ hơn/kém VN-Index từng kỳ",
+   "series": [
+    "xem tiêu đề"
+   ],
+   "unit": "%/tỷ đ",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3 / 2016-01..2026-12",
+   "derived": null,
+   "source_file": "data/cycle/re.json",
+   "economics": "Kiểm chứng chu kỳ ↔ lợi nhuận ↔ cổ phiếu",
+   "investment_question": "Chu kỳ có báo trước lợi nhuận/giá?",
+   "signal_type": "coincident/lagging"
+  },
+  {
+   "id": "cy-s5-bt",
+   "block": null,
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "02/04/05",
+   "title": "Backtest mua rổ theo pha",
+   "series": [
+    "xem tiêu đề"
+   ],
+   "unit": "%/tỷ đ",
+   "freq": "quý/ngày",
+   "history": "2019Q1..2026Q3 / 2016-01..2026-12",
+   "derived": null,
+   "source_file": "data/cycle/re.json",
+   "economics": "Kiểm chứng chu kỳ ↔ lợi nhuận ↔ cổ phiếu",
+   "investment_question": "Chu kỳ có báo trước lợi nhuận/giá?",
+   "signal_type": "coincident/lagging"
+  }
+ ],
+ "tables": [
+  {
+   "id": "bds-02",
+   "loc": "index.html:162-175 (mt1 › 02 Triển vọng)",
+   "desc": "Bảng 6 hàng: chỉ báo, thứ tự chu kỳ, mốc đỉnh, mới nhất, tín hiệu (hardcode)"
+  },
+  {
+   "id": "bds-03",
+   "loc": "index.html:182-190",
+   "desc": "Nhóm doanh nghiệp theo dõi và biến quyết định; cột \"Đọc ở tab\" dùng tên tab cũ"
+  },
+  {
+   "id": "bds-35",
+   "loc": "index.html:675-689",
+   "desc": "Tín dụng BĐS theo NHNN/BXD (5 dòng hardcode báo chí)"
+  },
+  {
+   "id": "bds-19/20/21/37/39",
+   "loc": "index.html:398-440, 704-750",
+   "desc": "Bảng luật, tín dụng-TPDN, dự án thí điểm"
+  },
+  {
+   "id": "bds-32",
+   "loc": "tbl-bond-top",
+   "desc": "Top 15 tổ chức gốc đến hạn lớn nhất"
+  },
+  {
+   "id": "bds-50",
+   "loc": "index.html:767-777",
+   "desc": "Dự án hạ tầng trọng điểm"
+  },
+  {
+   "id": "tbl-* (15 bảng \"Xem bảng dữ liệu\")",
+   "loc": "index.html",
+   "desc": "Bảng dữ liệu gấp kèm từng chart (gdp-re, fdi-re, moc-tx, moc-inv, cbre-price, bond-*, credit-*, refi, steel, cement, cpi-housing...)"
+  },
+  {
+   "id": "re-fin cmp tables",
+   "loc": "re-finance.js:554-622",
+   "desc": "Bảng xếp hạng từng mã trong 02 So sánh"
+  },
+  {
+   "id": "tbl-re-signals",
+   "loc": "realestate-dashboard.js:352 (mt5 cũ)",
+   "desc": "Tín hiệu theo mã: backlog cover (ngưỡng ≥1,5 Catalyst/<0,5 Risk) và nợ vay NH/tiền (>1 Risk/<0,5 Catalyst)"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "hero insight",
+   "loc": "index.html:145",
+   "desc": "\"Đọc nhanh\" điền bởi JS"
+  },
+  {
+   "id": "bds-02 hàm ý",
+   "loc": "index.html:176-178",
+   "quote": "Hàm ý: lợi nhuận 2026–2027 của doanh nghiệp niêm yết phần lớn đã nằm trong doanh số đã bán, nên KQKD còn tốt trong khi thị trường đã xấu đi."
+  },
+  {
+   "id": "chart insights (≈30)",
+   "loc": "realestate-dashboard.js:79-169,227,278-279,320",
+   "desc": "Khối \"Cách hiểu trong bối cảnh ngành · AI\" dưới từng chart"
+  },
+  {
+   "id": "bds-44/57/58/59/60",
+   "loc": "index.html:501-535",
+   "desc": "Chuyên đề Luật sửa đổi 2026: tác động theo doanh nghiệp, lộ trình, ẩn số"
+  },
+  {
+   "id": "policy modules",
+   "loc": "data/realestate-policy.js",
+   "desc": "10 module chính sách"
+  },
+  {
+   "id": "map/value chain",
+   "loc": "data/re-map.js, value-chain.js",
+   "desc": "Bản đồ 110 dự án (toàn bộ province_only, lat/lon null theo GAPS.md)"
+  },
+  {
+   "id": "cycle verdict/modeNote",
+   "loc": "sector-cycle.js:157; scripts/cycle_configs/re.py:mode_reason",
+   "desc": "Kết luận chu kỳ sinh theo quy tắc"
+  }
+ ],
+ "driver_map": {
+  "chain": "Economic driver (lãi suất, tín dụng, pháp lý) -> Supply (đủ điều kiện bán, mở bán) / Demand (giao dịch, hấp thụ, trả trước) -> Price (giá sơ cấp CBRE) -> Revenue (bàn giao, VAS) -> Cost/Margin (đất, xây dựng, lãi vay vốn hóa) -> Earnings (LNST, VHM chi phối) -> Valuation (P/B rổ) -> Stock (rổ 11 mã)",
+  "demand": [
+   "chMocTx (giao dịch BXD)",
+   "chCbreSupply (bán được/hấp thụ trong bảng)",
+   "re-fin-advance, chBacklogCover (tiền đã thu)",
+   "chFdiRe/Monthly/Sector (cầu đất KCN)",
+   "chCpiHousing (cầu thuê gián tiếp)",
+   "chGdpRe"
+  ],
+  "supply": [
+   "chCbreSupply",
+   "chSupplyFirms/Loc/Price",
+   "bds-08d tỉnh",
+   "re-explorer pipeline mở bán",
+   "chMocInv (tồn kho = cung chưa bán)",
+   "KHÔNG có chart số căn đủ điều kiện bán (eligible) dù có trong Chu kỳ"
+  ],
+  "pricing": [
+   "chCbrePriceVnd",
+   "chCbrePriceAll",
+   "chPriceVsCpi",
+   "chLandPrice (giá đất)",
+   "KHÔNG có giá thứ cấp"
+  ],
+  "cost": [
+   "chSteel",
+   "chCement (2 điểm)",
+   "chLandPrice",
+   "re-fin-cost",
+   "re-fin-interest (lãi vay vốn hóa)"
+  ],
+  "margin": [
+   "re-fin-margin",
+   "re-fin-pbtmix",
+   "q-gm (Chu kỳ)"
+  ],
+  "utilization": [
+   "chCbreSupply bảng hấp thụ",
+   "re-explorer (đã bán/đã mở bán)"
+  ],
+  "inventory": [
+   "chMocInv",
+   "re-fin-landcap",
+   "re-fin-landfund",
+   "re-cmp inv",
+   "chBacklogCover (đệm)"
+  ],
+  "capex": [
+   "re-fin-capex",
+   "re-fin-roic-cycle"
+  ],
+  "earnings": [
+   "re-fin-pnl",
+   "re-fin-season",
+   "re-fin-breadth",
+   "q-rev",
+   "q-npat",
+   "cy-d-contrib"
+  ],
+  "valuation": [
+   "chSectorPb",
+   "re-cmp-27",
+   "peer-valuation",
+   "vbt",
+   "spk-pb"
+  ],
+  "policy": [
+   "re-policy (10 module)",
+   "chLandPrice",
+   "bds-35",
+   "chRefiRate",
+   "chMortgage"
+  ],
+  "capital_funding": [
+   "chBondIssuance",
+   "chBondOutstanding",
+   "chBondLate",
+   "chBondMaturity",
+   "bds-32",
+   "chCreditRe",
+   "chCreditGap",
+   "re-fin-debt",
+   "re-fin-leverage"
+  ],
+  "gaps": [
+   "Không có tín dụng BĐS tháng riêng (chỉ proxy trong Chu kỳ)",
+   "Không có lợi suất TPCP 10Y trong Bức tranh dù tăng +217bp",
+   "Không có số căn đủ điều kiện bán/cấp phép/hoàn thành",
+   "Không có hấp thụ cả nước, giá thứ cấp, lãi suất vay mua nhà theo tháng"
+  ]
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "credit_other",
+   "label": "Dư nợ tín dụng \"dịch vụ khác\" (proxy BĐS) - CHUỖI ĐIỀU KHIỂN PHA",
+   "role": "leading",
+   "source_chart": null,
+   "related_charts": [
+    "chCreditRe (bds-33, mt2 › 02 Đất, vốn & chi phí)",
+    "chCreditGap (bds-34)",
+    "bds-35 (bảng)"
+   ],
+   "dataset": "NHNN qua WiData 75930; data/raw/cycle/re/series/re_credit_other_level.json (141 tháng, 2015-01..2026-09)",
+   "transformation": "yoy3m (tổng 3 tháng/cùng kỳ - 1), vùng chết MAD",
+   "freq": "tháng",
+   "known_lag_days": 70,
+   "expected": "dương: tín dụng tăng -> bán hàng/bàn giao tăng sau 6-24 tháng",
+   "validation": "3 cặp, n=27, corr 0,56/0,65/0,53, p_adj Holm 1,0/0,098/1,0, verdict weak; lag tốt nhất=6 chạm biên [6,24]; 0/24 cặp supported",
+   "match": "KHONG_CO_CHART_GOC",
+   "evidence": "9.702.497 tỷ = 46,7% tổng tín dụng 20.769.227 (2026-09) trong khi NHNN: tín dụng BĐS/tổng = 25,73% và kinh doanh BĐS ~2,519 triệu tỷ (~12%) (index.html:681-683). Tăng trưởng proxy g3=25,8%/YoY 27,3% so với tín dụng xây dựng +2,1% YTD vs tổng +11,7% YTD (chCreditRe) và tín dụng kinh doanh BĐS +14% 5T/2026 (bds-35). 09/2026 nhảy +5,0% m/m (9.238.445 -> 9.702.497) so tổng +1,4% m/m.",
+   "limitations": "Proxy ngoài phạm vi BĐS; gãy chuỗi 12/2016->01/2017 (-7%); NHNN đổi phương pháp 10/2025 (ghi ở chCreditGap) không được kiểm trong chuỗi; pha chỉ Mở rộng/Giảm tốc dù tăng trưởng 26-31%"
+  },
+  {
+   "indicator": "yield10y",
+   "label": "Lợi suất TPCP 10 năm",
+   "role": "leading",
+   "source_chart": null,
+   "related_charts": [
+    "chRefiRate (phẳng 4,5%)",
+    "chMortgage"
+   ],
+   "dataset": "data/raw/public/hnx-yield-10y.json -> re_gov_yield10y.json (33 tháng, 2024-01..2026-09)",
+   "transformation": "diff3m",
+   "freq": "tháng",
+   "known_lag_days": 1,
+   "expected": "âm (lợi suất tăng -> BĐS xấu)",
+   "validation": "3 cặp n=4, insufficient",
+   "match": "KHONG_CO_CHART_GOC",
+   "evidence": "2,326% (01/2024) -> 4,501% (09/2026) = +217 điểm cơ bản, nhưng Bức tranh chỉ có refi 4,5% phẳng (43 điểm bằng nhau)",
+   "limitations": "Chỉ 33 tháng; 2025-10, 2025-11 bị gắn outlier (3,451->3,691->3,789)"
+  },
+  {
+   "indicator": "adv_customers",
+   "label": "Người mua trả tiền trước (ngắn hạn, 11 mã)",
+   "role": "leading",
+   "source_chart": "re-fin-advance (mt14 › 01 › 1.4); chBacklogCover (mt14 › 02) dùng st+lt; bảng bds-02 mt1 › 02",
+   "related_charts": [
+    "peer-valuation adv_mcap",
+    "re-cmp-25 adv"
+   ],
+   "dataset": "data/re-financials.json adv_customers (mục 13130); raw cycle re_customer_prepay.json là st+lt (15 quý từ 2023Q1)",
+   "transformation": "tổng 11 mã, chỉ quý đủ 11 mã, yoy",
+   "freq": "quý",
+   "known_lag_days": 45,
+   "expected": "dương",
+   "validation": "n=25/25/18: revenue corr 0,59 (CI loại 0 nhưng p_adj 1,0), npat 0,41, gm 0,07; verdict weak",
+   "match": "KHOP_MOT_PHAN",
+   "evidence": "Khớp bảng bds-02: VHM 125,5 + 10 mã 55,5 = 181,0 nghìn tỷ = cycle 181.005 (2026Q3). Lệch định nghĩa: raw re_customer_prepay 2026Q3 = 182.818 (st+lt) vs chBacklogCover st+lt vs cycle chỉ st; chênh 1.813",
+   "limitations": "VHM 69% tổng; chưa gồm dài hạn; 5 điểm outlier (2022-09, 2025-09/12, 2026-03/06)"
+  },
+  {
+   "indicator": "eligible",
+   "label": "Số căn đủ điều kiện bán (Bộ XD)",
+   "role": "leading",
+   "source_chart": null,
+   "related_charts": [
+    "chCbreSupply (mở bán CBRE, khác khái niệm)"
+   ],
+   "dataset": "WiData 75032 -> re_eligible_q.json (27 quý, 2019Q3..2026Q2, thiếu Q4/2025)",
+   "transformation": "yoy",
+   "freq": "quý",
+   "known_lag_days": 45,
+   "expected": "dương",
+   "validation": "n=19/19/21 small_sample, weak",
+   "match": "KHONG_CO_CHART_GOC",
+   "evidence": "2026Q2=59.073 là cao nhất chuỗi (percentile 1,0), gấp 5,1 lần 2025Q2 (11.477) - đồng thời giao dịch giảm về 100.005; không chart nào trong Bức tranh hiển thị",
+   "limitations": "Thiếu 2025Q4; 4 quý 2025Q2-2026Q1 không đều"
+  },
+  {
+   "indicator": "txn",
+   "label": "Giao dịch BĐS thành công (Bộ XD)",
+   "role": "coincident",
+   "source_chart": "chMocTx (bds-07; mt2 › 04 Giao dịch, giá & tồn kho › 4.1)",
+   "related_charts": [
+    "bds-02 dòng giao dịch"
+   ],
+   "dataset": "cycle: WiData 75017 re_txn_q.json (từ 2021Q3, 18 điểm); chart: realestate-market-history moc_quarterly (từ Q1/2023)",
+   "transformation": "yoy",
+   "freq": "quý",
+   "known_lag_days": 45,
+   "expected": "dương",
+   "validation": "n=12/12/7, p_adj 0,0006/0,0016 nhưng insufficient (n<16)",
+   "match": "LECH_PHIEN_BAN",
+   "evidence": "Khớp: Q2/2026 100.005=100.005; Q4/2025 151.382=151.382; Q1/2026 139.855. Lệch: Q2/2024 150.876 vs 150.785; Q3/2025 136.681 vs 136.680; Q3/2024 cycle LOẠI (121.000 nghi trùng) nhưng chart có 141.363 (38.398+102.966); Q3/2023 cycle loại, chart cộng 29.700+91.200=120.900. Thiếu Q3/2026: chart 92.004 (công bố 13/10/2026), cycle dừng 2026Q2.",
+   "limitations": "Phạm vi tỉnh thay đổi 63->34 tỉnh sau 7/2025; Q1/2026 có số kép 139.855/115.650"
+  },
+  {
+   "indicator": "bond_issuance",
+   "label": "Phát hành TPDN của tổ chức BĐS",
+   "role": "coincident",
+   "source_chart": "chBondIssuance (bds-28; mt2 › 02 Đất, vốn & chi phí)",
+   "related_charts": [],
+   "dataset": "cycle: data/realestate-wi-data.json cbond_issuance (121 tháng); chart: data/realestate-public-data.json cbond_issuance (67 tháng từ 2020-12)",
+   "transformation": "yoy3m",
+   "freq": "tháng",
+   "known_lag_days": 15,
+   "expected": "dương",
+   "validation": "n=20/21/22 small_sample, weak",
+   "match": "LECH_PHIEN_BAN",
+   "evidence": "2026-06 59.901 vs 62.401 (-2.500); 2026-08 20.848 vs 19.848; 2026-09 22.300 vs 21.800; 2026-10 3.200 vs 3.740; 2026-11 2.110 vs 5.250. Cycle bỏ 10/2026 \"chưa chốt\" nhưng chart vẽ cả 10 và 11/2026",
+   "limitations": "Phạm vi 419 DN \"Bất động sản\" gồm KCN/VIC chứ không chỉ 11 mã dân cư; một đợt lớn làm nhảy"
+  },
+  {
+   "indicator": "gdp_re",
+   "label": "GDP ngành kinh doanh BĐS",
+   "role": "coincident",
+   "source_chart": "chGdpRe (bds-04; mt2 › 01 Toàn thị trường)",
+   "related_charts": [],
+   "dataset": "cycle: re_gdp_re_q.json 60 quý từ 2011Q4; chart: realestate-public-data gdp_re_q 11 quý từ 2024Q1",
+   "transformation": "yoy",
+   "freq": "quý",
+   "known_lag_days": 7,
+   "expected": "dương",
+   "validation": "n=27 x3, corr 0,27/0,34/0,13, p_adj 1,0, weak",
+   "match": "LECH_PHIEN_BAN",
+   "evidence": "2026Q1 107.255,6 (cycle) vs 107.318,9 (chart); 2026Q2 113.078,7 vs 112.646,3; 2026Q3 122.483,9 = 122.483,9. Chart chỉ 11 quý trong khi repo có 60",
+   "limitations": "Gồm tiền thuê nhà tự có; số sơ bộ bị sửa (Q2/2026 đổi 432 tỷ)"
+  },
+  {
+   "indicator": "bond_late",
+   "label": "Dư nợ TPDN BĐS chậm thanh toán",
+   "role": "lagging",
+   "source_chart": "chBondLate (bds-30; mt2 › 02)",
+   "related_charts": [
+    "spk-late"
+   ],
+   "dataset": "cùng nguồn cbond_cashflow HNX",
+   "transformation": "level",
+   "freq": "tháng",
+   "known_lag_days": 15,
+   "expected": "âm (nợ chậm trả tăng -> xấu)",
+   "validation": "n=17/19/18: dấu NGƯỢC kỳ vọng ở cả 3 mục tiêu",
+   "match": "KHOP",
+   "evidence": "2026-10: 68.680,225 = 68.680,2 (chart). 2026-11 68.723,9 (partial) và 2026-12 bản sao 68.723,9 as_of 12/01 trong file chart",
+   "limitations": "Chỉ từ 2022-01; 3 cặp validation dấu ngược nhưng nhãn lagging/risk không gán pha"
+  }
+ ],
+ "findings": [
+  {
+   "id": "RE-01",
+   "severity": "P0",
+   "category": "integration",
+   "location": "data/cycle/re.json views.all.op; scripts/cycle_configs/re.py:43-52,126-134",
+   "problem": "Chuỗi điều khiển pha là dư nợ \"Các hoạt động dịch vụ khác\" = 46,7% tổng tín dụng (9.702.497/20.769.227, 09/2026) trong khi NHNN: tín dụng BĐS 25,73% tổng, kinh doanh BĐS ~12% (index.html:681-683); tăng trưởng proxy +26-27% YoY, còn tín dụng xây dựng chỉ +2,1% YTD vs tổng +11,7% (chCreditRe). Không có chart gốc trong Bức tranh; pha \"Giảm tốc/regime down\" mô tả tín dụng chung đang tăng 26%. Validation: 0/24 cặp supported, lag tốt nhất chạm biên 6.",
+   "fix": "Giữ nguyên chuỗi và chart; (1) đổi nhãn hiển thị thành \"Tín dụng nhóm dịch vụ khác (proxy rộng, không phải BĐS)\" và ghi dưới verdict tỷ trọng 46,7% + tăng 26% vs NHNN BĐS +14%; (2) thêm chart gốc cùng chuỗi vào Bức tranh › 02 Đất, vốn & chi phí cạnh chCreditRe (thêm, không thay); (3) khi NHNN công bố tín dụng BĐS tháng thì thay op.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/re.py",
+    "Bat-dong-san/app/sector-cycle.js",
+    "Bat-dong-san/app/realestate-dashboard.js"
+   ]
+  },
+  {
+   "id": "RE-02",
+   "severity": "P0",
+   "category": "integration",
+   "location": "Bat-dong-san/index.html:159-180 vs tab Chu kỳ",
+   "problem": "Bằng chứng chu kỳ thật (giao dịch -33% YoY, tồn kho 51.950 gần gấp đôi, giá HN 95->86, hấp thụ HN 79%->63%) chỉ nằm trong bảng gõ tay bds-02; tab Chu kỳ báo pha theo tín dụng và không có chỉ báo tồn kho, hấp thụ, giá, giao dịch Q3/2026. Hai tab đưa hai thông điệp khác nhau: \"Đã qua đỉnh khối lượng, giá quay đầu\" vs \"Giảm tốc\" với tín dụng +26%.",
+   "fix": "Thêm vào tab Chu kỳ (mục 02/03) chỉ báo đọc từ moc_quarterly/hn_series đã có: tồn kho (risk), hấp thụ HN, giá HN; link-twin về chart gốc. Giữ bảng bds-02 và gắn nhãn thời điểm số.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/re.py",
+    "data/realestate-market-history.js"
+   ]
+  },
+  {
+   "id": "RE-03",
+   "severity": "P0",
+   "category": "data_consistency",
+   "location": "data/raw/cycle/re/series/re_txn_q.json vs data/realestate-market/moc_quarterly.json",
+   "problem": "Cycle loại Q3/2024 (121.000 nghi trùng Q3/2023) nhưng moc_quarterly đã có Q3/2024 = 141.363 (38.398+102.966); Q3/2023 chart = 29.700+91.200 = 120.900 ≈ 121.000 (số làm tròn, hợp lệ). Q3/2026 = 92.004 (13/10/2026) có trong chart, thiếu trong cycle (dừng 2026Q2 = 100.005). Q2/2024: 150.876 vs 150.785. Hệ quả: txn chỉ 12-18 quý, verdict insufficient.",
+   "fix": "Dùng moc_quarterly (đã có trong repo, không dữ liệu mới) bổ sung Q3/2024=141.363, Q3/2026=92.004 vào adapter ind_txn và ghi rõ quý là số làm tròn; sửa ghi chú config \"Q3/2023 và Q3/2024 trùng 121.000\".",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/re.py",
+    "data/raw/cycle/re/series/re_txn_q.json"
+   ]
+  },
+  {
+   "id": "RE-04",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/cycle/re.json bond_issuance vs data/realestate-public-data.json cbond_issuance",
+   "problem": "Cùng chỉ tiêu phát hành TPDN BĐS hai phiên bản: 2026-06 59.901 (WiData) vs 62.401 (HNX trực tiếp); 2026-08 20.848 vs 19.848; 2026-09 22.300 vs 21.800; 2026-10 3.200 vs 3.740; 2026-11 2.110 vs 5.250. Chart vẽ cả 10 và 11/2026 là số tạm, cycle bỏ 10/2026 vì \"chưa chốt\".",
+   "fix": "Chọn một nguồn chuẩn (ưu tiên WiData theo AGENTS.md) cho cả hai; đánh dấu cột tháng chưa chốt khác màu/hatched ở chBondIssuance và ghi nguồn chênh vào ghi chú.",
+   "auto_fixable": false,
+   "files": [
+    "Bat-dong-san/app/realestate-dashboard.js",
+    "scripts/cycle_configs/re.py"
+   ]
+  },
+  {
+   "id": "RE-05",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/cycle/re.json gdp_re vs chGdpRe",
+   "problem": "GDP BĐS 2026Q1 107.255,6 (cycle) vs 107.318,9 (chart); 2026Q2 113.078,7 vs 112.646,3. Chart chỉ 11 quý (2024Q1..) trong khi repo có 60 quý từ 2011Q4; YoY trên giá hiện hành không tách giá.",
+   "fix": "Dùng chung nguồn và kéo chart dài hơn (thêm quý, không bỏ); ghi vintage số sơ bộ.",
+   "auto_fixable": false,
+   "files": [
+    "Bat-dong-san/app/realestate-dashboard.js"
+   ]
+  },
+  {
+   "id": "RE-06",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Bat-dong-san/app/re-finance.js:121,150 vs Bat-dong-san/app/sector-cycle.js:825",
+   "problem": "Hợp nhất vs cổ đông mẹ: Tài chính ngành dùng cột npat (LNST hợp nhất) cho LNST, ROE, DuPont; Chu kỳ \"LNST cổ đông mẹ\" dùng npat_parent. Q3/2026 tổng 25.113,2 vs 25.065,1; Q3/2025 4.715,3 vs 4.286,7 (+10%); Q3/2026 KDH 168,8 vs 175,6, TCH 750,5 vs 537,7.",
+   "fix": "Ghi rõ \"LNST hợp nhất\" vs \"cổ đông mẹ\" trong tiêu đề/ghi chú re-fin-pnl, re-fin-returns; thêm tùy chọn npat_parent (số đã có trong re-financials.json).",
+   "auto_fixable": false,
+   "files": [
+    "Bat-dong-san/app/re-finance.js"
+   ]
+  },
+  {
+   "id": "RE-07",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "index.html:165-171 (bds-02) mốc đỉnh giao dịch",
+   "problem": "Bảng ghi đỉnh giao dịch 157.021 · Q2/2025 (chuỗi từ Q2/2024) nhưng cycle mode_reason/raw có đỉnh 2022Q2 = 282.097 (gấp 1,8 lần). \"Đỉnh\" phụ thuộc cửa sổ ngắn; Q2/2025 không phải đỉnh chu kỳ. Cột \"Mốc đỉnh\" của tồn kho ghi 26.700 Q3/2025 trong khi mức mới nhất mới là cực đại (51.950).",
+   "fix": "Sửa nhãn \"đỉnh trong chuỗi 2023-2026\" và thêm \"đỉnh 2022Q2 282.097 (WiData, phạm vi khác)\"; đổi tiêu đề cột tồn kho thành \"Mốc so sánh\".",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san/index.html"
+   ]
+  },
+  {
+   "id": "RE-08",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "index.html:171 và chCbrePriceVnd",
+   "problem": "\"Giá sơ cấp căn hộ Hà Nội ... −9% so quý trước, lần giảm đầu tiên của chu kỳ\" nhưng chính data: HN Q3/2025 90 -> Q4/2025 78 (-13%), và 95->86 phụ thuộc mix dự án (CBRE ghi Văn Giang chiếm >60% Q4/2025). Kết luận \"giá quay đầu\" dựa 1 điểm nhạy cơ cấu; so cùng kỳ Q3/2026 86 vs Q3/2025 90 = -4%. HCM Q3/2026 hấp thụ 45% (từ 73%), giá 75 không được nhắc ở bảng.",
+   "fix": "Sửa câu: \"lần giảm thứ hai (Q4/2025 -13% do mix Văn Giang); so cùng kỳ -4%\"; thêm dòng hấp thụ HCM 45%.",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san/index.html"
+   ]
+  },
+  {
+   "id": "RE-09",
+   "severity": "P1",
+   "category": "integration",
+   "location": "scripts/cycle_configs/re.py drivers d_price/d_margin/d_vol",
+   "problem": "Cycle có 8 chỉ báo nhưng driver margin trống, price chỉ có adv_customers; không có tồn kho, hấp thụ, giá sơ cấp, giá đất, lãi suất vay mua nhà dù Bức tranh đã có chart (chMocInv, chCbrePriceVnd, bds-52, chLandPrice, chMortgage). Chuỗi Economic driver->...->Earnings đứt ở Price/Margin.",
+   "fix": "Bổ sung chỉ báo từ số đã có: tồn kho BXD, hấp thụ HN (CBRE), giá HN; đánh dấu status=partial vì chuỗi ngắn.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/re.py"
+   ]
+  },
+  {
+   "id": "RE-10",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/cycle/re.json views.all.events",
+   "problem": "11 sự kiện chuyển pha: B (xác nhận lợi nhuận) có lag âm ở 3/11 (2021Q3 -70 ngày, 2024Q2 -42, 2026Q2 -11) tức lợi nhuận \"xác nhận\" TRƯỚC tín hiệu A; 4/11 ngoài phạm vi BCTC (<2019). Config nói lợi nhuận trễ 4-8 quý nhưng B chỉ cho phép trong b_window_q. Rổ hồi cứu theo danh sách hiện tại (survivorship) và VHM ~73% vốn hóa nên \"rổ\" ≈ VHM.",
+   "fix": "Ghi chú dưới bảng sự kiện: n=11, 4 ngoài phạm vi, VHM chi phối; không diễn giải thắng/thua pha như bằng chứng.",
+   "auto_fixable": false,
+   "files": [
+    "Bat-dong-san/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "RE-11",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "index.html:156,191 (bds-03 cột \"Đọc ở tab\") + realestate-dashboard.js:169",
+   "problem": "Tham chiếu tab cũ: \"Pháp lý dự án · Vốn & Trái phiếu\", \"Cung – Cầu\", \"tab Giá – Chi phí – Margin\" trong khi khung hiện tại là Tổng quan / Bức tranh ngành / Tài chính ngành / Chủ đề nóng / Chu kỳ (re-frame.js:107).",
+   "fix": "Sửa tên tab trong bds-03 và insight chCpiHousing thành \"Bức tranh ngành › 04 Giao dịch, giá & tồn kho\", \"02 Đất, vốn & chi phí\".",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san/index.html",
+    "Bat-dong-san/app/realestate-dashboard.js"
+   ]
+  },
+  {
+   "id": "RE-12",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data cycle q-rev/q-gm; data/valuation-backtest/re.json universe_notes",
+   "problem": "Tài chính ngành nói \"13 doanh nghiệp\" còn Chu kỳ 11 mã (loại VRE, DXS). Backtest: VHM >60% vốn hóa ở 37/109 tháng, cuối kỳ 73% (\"chỉ số thực chất là chỉ số VHM\"); Q3/2026 VHM chiếm 91,3% thay đổi LNST. Tổng gộp (GM 58,1% vs 25,0% Q3/2025, doanh thu +282%) do VHM, không đại diện ngành.",
+   "fix": "Ở chart q-rev/q-gm thêm đường \"ngoại trừ VHM\" (npat_yoy_ex_top đã có trong data); ghi chú \"chưa gồm VRE, DXS\" cạnh số cộng gộp.",
+   "auto_fixable": false,
+   "files": [
+    "Bat-dong-san/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "RE-13",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/valuation-backtest/re.json snapshot vs data/realestate-public-data.json sector_ratio 160",
+   "problem": "Hai nguồn định giá khác ngày: backtest 2026-12-08 P/E 4,97 P/B 1,2014; sector_ratio 2026-12-09 P/E 5,04 P/B 1,2522 (ngày 08 sector_ratio là 4,80/1,1925). P/E 4,97 là trailing cộng gộp bị VHM kéo (LNST 4 quý gần nhất 23-28 nghìn tỷ), percentile 60T chỉ có ở 49/109 tháng, ladder = insufficient.",
+   "fix": "Hiển thị ngày as-of cạnh mỗi số P/E P/B, ghi \"trailing, VHM ~73%\"; dùng pe_ex_top1/pb_ex_top1 đã có trong config làm đối chiếu.",
+   "auto_fixable": false,
+   "files": [
+    "Bat-dong-san/app/valuation-backtest.js"
+   ]
+  },
+  {
+   "id": "RE-14",
+   "severity": "P2",
+   "category": "economic_logic",
+   "location": "realestate-dashboard.js:143,162,169,227 (insight)",
+   "problem": "Kết luận chung chung không bằng chứng: \"FDI vào bất động sản chủ yếu chảy vào khu công nghiệp, kho vận và nhà ở cao cấp\" (không số phân tách); \"Thép ... giá tăng 10% làm chi phí xây dựng căn hộ tăng khoảng 1–2%\" (không nguồn); \"khoảng cách này đi trước lãi suất vay mua nhà vài tháng\" (không có chuỗi lãi suất vay tháng để kiểm). Ngược lại \"Quý IV luôn cao\" ĐÚNG (Q4/Q3 > 1 mọi năm 2012-2025).",
+   "fix": "Thêm nguồn/hạn chế hoặc đổi thành giả thuyết (\"có thể\"); câu Q4 đính kèm số 2012-2025.",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san/app/realestate-dashboard.js"
+   ]
+  },
+  {
+   "id": "RE-15",
+   "severity": "P2",
+   "category": "viz",
+   "location": "chFdiRe, chFdiReMonthly, chCement, chRefiRate",
+   "problem": "Chart gần như không có thông tin: FDI theo tháng 2 cột, FDI theo năm 2 cột, xi măng 2 điểm, refi 43 điểm cùng 4,5. FDI raw cycle có 102 tháng nhưng chart chỉ 2 và thiếu tháng 09/2026 (1.645,9, ~28% YTD).",
+   "fix": "Kéo chuỗi dài hơn từ data/raw/cycle/re/series/re_fdi_registered_m.json (không bỏ chart); thêm đường lợi suất TPCP 10Y cạnh refi.",
+   "auto_fixable": false,
+   "files": [
+    "Bat-dong-san/app/realestate-dashboard.js"
+   ]
+  },
+  {
+   "id": "RE-16",
+   "severity": "P2",
+   "category": "data_consistency",
+   "location": "realestate-market-history.js (chSupplyFirms/Loc/Price), realestate-dashboard.js:211",
+   "problem": "Số gõ cứng trong JS (8590,6573,5317,1800; 42,37,21; 80,20; km cao tốc) không đọc từ supply_detail.json; hiện khớp (HN Q2 8.590, HCM 6.573) nhưng sẽ lỗi thời khi data đổi. Q1/2026 HN price_unit ghi \"EXCLUDES Van Giang\" nhưng note ghi 84 gồm Văn Giang (102 nếu loại).",
+   "fix": "Đọc từ supply_detail.json; sửa nhãn price_unit HN Q1/2026 sau khi đối chiếu bản gốc CBRE.",
+   "auto_fixable": false,
+   "files": [
+    "Bat-dong-san/app/realestate-market-history.js",
+    "data/realestate-market/hn_series.json"
+   ]
+  },
+  {
+   "id": "RE-17",
+   "severity": "P2",
+   "category": "data_consistency",
+   "location": "index.html:681 (bds-35)",
+   "problem": "Số báo chí gõ tay lệch dataset: \"Tổng dư nợ +11,59% YTD, +16,59% YoY\" vs credit_total 11,69% YTD, 16,81% YoY (20.769.227/18.594.930). Mốc so sánh của 2,519 triệu tỷ \"chưa rõ\".",
+   "fix": "Tính từ credit_total; giữ số báo chí trong ngoặc kèm ngày.",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san/index.html"
+   ]
+  },
+  {
+   "id": "RE-18",
+   "severity": "P2",
+   "category": "viz",
+   "location": "data/realestate-news.js; index.html:86",
+   "problem": "Chủ đề nóng updated_at 2026-11-28 (12 ngày trước build); catalyst-board.css được nạp nhưng catalyst-board.js không có trong trang: tab 7 dùng re-news.js, không có catalyst có ngày/xác suất/tác động.",
+   "fix": "Rà lại tin; nếu CSS thừa thì xóa link (không đụng chart).",
+   "auto_fixable": false,
+   "files": [
+    "Bat-dong-san/index.html"
+   ]
+  },
+  {
+   "id": "RE-19",
+   "severity": "P2",
+   "category": "economic_logic",
+   "location": "scripts/cycle_configs/re.py CONFIG fin_exceptions",
+   "problem": "fin_exceptions liệt kê NVL, PDR, DIG, NTL nhưng bỏ KDH: Q2/2026 doanh thu 160,6 tỷ mà LNST cổ đông mẹ 751,6 tỷ (gấp 4,7 lần), Q3/2026 doanh thu 41,4 tỷ LNST 175,6 tỷ: lợi nhuận phi hoạt động kinh doanh bị coi như chu kỳ. TCH Q3/2026 LNST 537,7 trên doanh thu 1.958.",
+   "fix": "Thêm KDH (và TCH) vào fin_exceptions/data_quality.notes.",
+   "auto_fixable": true,
+   "files": [
+    "scripts/cycle_configs/re.py"
+   ]
+  },
+  {
+   "id": "RE-20",
+   "severity": "P2",
+   "category": "quant",
+   "location": "data/cycle/re.json validation items txn",
+   "problem": "txn: p_adj 0,00063/0,0016 với n=12 (HAC lag 2) trông \"có ý nghĩa\" nhưng verdict insufficient; người đọc dễ trích p nhỏ. Lag tốt nhất chạm biên 6 hoặc 24 ở nhiều cặp.",
+   "fix": "Ẩn p khi verdict=insufficient hoặc gắn nhãn \"n<16\".",
+   "auto_fixable": false,
+   "files": [
+    "Bat-dong-san/app/sector-cycle.js"
+   ]
+  }
+ ],
+ "content_candidates": [
+  {
+   "id": "C1",
+   "loc": "index.html:176-178 hàm ý bds-02",
+   "reason": "Lặp 4 con số đã có ở chMocTx/chMocInv/chCbrePriceVnd/re-fin-advance; giữ chart, chỉ gọn câu chữ"
+  },
+  {
+   "id": "C2",
+   "loc": "realestate-dashboard.js insight chBondOutstanding, chBondLate, chBondMaturity",
+   "reason": "Ba khối chữ cùng ý \"gia hạn/đảo nợ\" lặp nhau; gộp một khối dùng chung"
+  },
+  {
+   "id": "C3",
+   "loc": "15 bảng \"Xem bảng dữ liệu\" + source-note + method-note + insight dưới mỗi chart",
+   "reason": "Mỗi chart có 3 lớp chữ nguồn/phương pháp/insight, nhiều chỗ lặp tiêu đề; chỉ chữ/bảng, không chart"
+  },
+  {
+   "id": "C4",
+   "loc": "bds-35 nguồn dài một dòng 7 nguồn",
+   "reason": "Gấp chi tiết nguồn vào details"
+  }
+ ],
+ "review_list": [
+  "bds-01/value-chain: sơ đồ chuỗi giá trị, giữ nguyên",
+  "fsv-heat (sector-smart.js): chưa đọc cách tính YoY với chuỗi 2-4 điểm (FDI)",
+  "chCbrePriceAll: dual-axis USD/VND không quy đổi - giữ, cần người dùng xác nhận",
+  "re-map (110 dự án, toàn bộ province_only): giá trị bản đồ khi chưa có tọa độ",
+  "chSupplyPrice: cột HN Q1 \"60-80\" vẽ ở 60% từ \">60%\" - giữ, xác nhận",
+  "bds-02 hàng \"Người mua trả trước VHM -13% lần đầu giảm\": có thể do bàn giao ghi nhận doanh thu (không hẳn xấu) - cần người dùng quyết thông điệp",
+  "vbt/peer-valuation: chưa kiểm đầy đủ ~28 chart (ladder insufficient)"
+ ],
+ "limitations": [
+  "Chỉ đọc code/dữ liệu tĩnh; chưa chạy trình duyệt nên chart tạo bằng JS (fsv-heat, KPI ngoài 6 sparkline trong HTML, vbt, explorer) liệt kê theo mã nguồn, không kiểm tra hiển thị thực.",
+  "Không tải dữ liệu mới/WiData; số \"mới nhất\" là số trong repo ngày 10/12/2026.",
+  "Chưa đối chiếu từng số trong 10 module chính sách, tin ngành, bản đồ 110 dự án với nguồn gốc.",
+  "peer-valuation, vbt, explorer, re-cmp liệt kê theo nhóm, không tách từng chart.",
+  "Mapping txn dùng so sánh số trực tiếp giữa raw cycle và moc_quarterly; không kiểm văn bản bản tin BXD gốc."
+ ],
+ "scorecard_before": {
+  "data_consistency": {
+   "score": 12,
+   "max": 20,
+   "why": "2 phiên bản số cho bond_issuance/gdp/txn; hợp nhất vs mẹ; hardcode bds-02/35; nhưng phần lớn số bds-02 khớp data (trả trước 125,5/55,5, giao dịch 92.004, tồn kho 51.950)."
+  },
+  "economic_logic": {
+   "score": 13,
+   "max": 20,
+   "why": "Chuỗi bán hàng->bàn giao->LNST nêu rõ, lệch pha được thừa nhận; nhưng pha điều khiển bằng proxy tín dụng 47% tổng, kết luận giá quay đầu dựa 1 điểm mix."
+  },
+  "investment_insight": {
+   "score": 13,
+   "max": 20,
+   "why": "Bảng Triển vọng + backlog cover + đáo hạn trái phiếu hữu ích; thiếu giá thứ cấp/hấp thụ cả nước/lãi suất vay tháng; VHM chi phối che mờ."
+  },
+  "integration": {
+   "score": 6,
+   "max": 20,
+   "why": "Chỉ 1-2/8 chỉ báo khớp chart gốc (bond_late; adv_customers một phần); 3 không có chart; 3 lệch phiên bản; bằng chứng chu kỳ thật không có trong tab Chu kỳ."
+  },
+  "quant": {
+   "score": 5,
+   "max": 10,
+   "why": "Holm, HAC, bootstrap, PIT có; nhưng 0/24 supported, mẫu nhỏ 16/24, lag chạm biên, survivorship, VHM 73%."
+  },
+  "viz": {
+   "score": 4,
+   "max": 5,
+   "why": "Chart nhất quán FISC, source line đầy đủ; vài chart 2 điểm, dual-axis có vạch đổi đơn vị."
+  },
+  "cross_tab": {
+   "score": 3,
+   "max": 5,
+   "why": "re-frame deep-link tốt; nhưng tên tab cũ trong text, Chu kỳ không link về chart gốc."
+  },
+  "total": 56
+ }
+}

@@ -1,0 +1,1669 @@
+{
+ "data/agri-data.json": [
+  {
+   "path": ".series.wb_kcl",
+   "n": 203,
+   "unit": "USD/tấn",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 19,
+   "ffill_end": "2019-02",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2010-01",
+   "last": "2026-11"
+  },
+  {
+   "path": ".series.fao_rice_india25",
+   "n": 82,
+   "unit": "USD/tấn",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [
+    "2024-04"
+   ],
+   "nzeros": 1,
+   "ffill_run": 2,
+   "ffill_end": "2019-10",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2019-01",
+   "last": "2026-11"
+  }
+ ],
+ "data/agri-public-data.json": [
+  {
+   "path": ".blocks.fao_fpma.series.rice_india25",
+   "n": 82,
+   "unit": "USD/tấn",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [
+    "2024-04-01"
+   ],
+   "nzeros": 1,
+   "ffill_run": 2,
+   "ffill_end": "2019-10-01",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2019-01-01",
+   "last": "2026-11-01"
+  }
+ ],
+ "data/aviation-data.json": [
+  {
+   "path": ".blocks.macro.series.tourists",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-05-01",
+     1326.668,
+     "2019-06-01",
+     1185445.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.visitors_air",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-03-01",
+     1092.967,
+     "2019-04-01",
+     1157767.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.vis_cn",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-03-01",
+     391.185,
+     "2019-04-01",
+     426746.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.vis_kr",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-03-01",
+     335.612,
+     "2019-04-01",
+     338085.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.vis_tw",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-03-01",
+     65.39,
+     "2019-04-01",
+     77215.0
+    ],
+    [
+     "2020-03-01",
+     22344.0,
+     "2020-04-01",
+     71.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.vis_jp",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-03-01",
+     82.533,
+     "2019-04-01",
+     69449.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.vis_us",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-03-01",
+     61.619,
+     "2019-04-01",
+     61296.0
+    ],
+    [
+     "2020-03-01",
+     17653.0,
+     "2020-04-01",
+     41.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.vis_ru",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-03-01",
+     68.88,
+     "2019-04-01",
+     58164.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.vis_au",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-03-01",
+     27.899,
+     "2019-04-01",
+     38679.0
+    ],
+    [
+     "2020-03-01",
+     13821.0,
+     "2020-04-01",
+     59.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.vis_th",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-03-01",
+     44.606,
+     "2019-04-01",
+     50189.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.vis_my",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-03-01",
+     52.113,
+     "2019-04-01",
+     61834.0
+    ],
+    [
+     "2020-03-01",
+     23221.0,
+     "2020-04-01",
+     39.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.vis_sg",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 2,
+   "ffill_end": "2020-06-01",
+   "jumps": [
+    [
+     "2019-03-01",
+     24.651,
+     "2019-04-01",
+     26242.0
+    ],
+    [
+     "2020-03-01",
+     9883.0,
+     "2020-04-01",
+     8.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.vis_ph",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-03-01",
+     13.43,
+     "2019-04-01",
+     16004.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  },
+  {
+   "path": ".blocks.macro.series.vis_kh",
+   "n": 106,
+   "unit": "lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 2,
+   "ffill_end": "2020-05-01",
+   "jumps": [
+    [
+     "2019-03-01",
+     10.774,
+     "2019-04-01",
+     12844.0
+    ],
+    [
+     "2020-03-01",
+     35220.0,
+     "2020-04-01",
+     21.0
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  }
+ ],
+ "data/construction-public-data.json": [
+  {
+   "path": ".blocks.macro.series.pub_inv_moc",
+   "n": 96,
+   "unit": "tỷ VND",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2025-02-01",
+     14.67,
+     "2025-03-01",
+     4394.7
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  }
+ ],
+ "data/construction-wi-data.json": [
+  {
+   "path": ".blocks.commodity.series.rebar_hpg",
+   "n": 29,
+   "unit": "nghìn VND/kg",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2026-12-02",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-08-30",
+   "last": "2026-12-02"
+  },
+  {
+   "path": ".blocks.commodity.series.cement_price",
+   "n": 37,
+   "unit": "nghìn VND/kg",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 10,
+   "ffill_end": "2026-10-01",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2023-10-01",
+   "last": "2026-10-01"
+  },
+  {
+   "path": ".blocks.commodity.series.stone_1x2",
+   "n": 37,
+   "unit": "nghìn VND/tấn",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 16,
+   "ffill_end": "2025-06-01",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2023-10-01",
+   "last": "2026-10-01"
+  }
+ ],
+ "data/fertilizer-data.json": [
+  {
+   "path": ".series.phosrock",
+   "n": 143,
+   "unit": "USD/tấn",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 30,
+   "ffill_end": "2026-05",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2015-01",
+   "last": "2026-11"
+  },
+  {
+   "path": ".series.potash",
+   "n": 143,
+   "unit": "USD/tấn",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 19,
+   "ffill_end": "2019-02",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2015-01",
+   "last": "2026-11"
+  }
+ ],
+ "data/insurance-public-data.json": [
+  {
+   "path": ".blocks.sector_ratio.by_sector.154",
+   "n": 726,
+   "unit": null,
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 7,
+   "ffill_end": "2026-08-19",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-02",
+   "last": "2026-12-09"
+  }
+ ],
+ "data/insurance-wi-data.json": [
+  {
+   "path": ".blocks.gbond",
+   "n": 768,
+   "unit": null,
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2026-05-26",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-02",
+   "last": "2026-12-02"
+  }
+ ],
+ "data/oil-crude.json": [
+  {
+   "path": ".spr",
+   "n": 884,
+   "unit": "triệu thùng",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 60,
+   "ffill_end": "2014-03-28",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2010-01-01",
+   "last": "2026-12-04"
+  }
+ ],
+ "data/pharma-production.json": [
+  {
+   "path": ".series.iip_ytd",
+   "n": 95,
+   "unit": "%",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [
+    "2019-06-01"
+   ],
+   "nzeros": 1,
+   "ffill_run": 2,
+   "ffill_end": "2020-05-01",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2019-01-01",
+   "last": "2026-11-01"
+  }
+ ],
+ "data/port-authority.json": [
+  {
+   "path": "",
+   "n": 518,
+   "unit": null,
+   "dups": [
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04"
+   ],
+   "ndups": 37,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2026-12",
+     3706172,
+     "2025-10",
+     3363.73
+    ],
+    [
+     "2026-11",
+     6925,
+     "2023-12",
+     5141318.45
+    ]
+   ],
+   "unsorted": true,
+   "first": "2023-12",
+   "last": "2026-12"
+  }
+ ],
+ "data/port-public-data.json": [
+  {
+   "path": ".blocks.portwatch.series.pw_roro_exp",
+   "n": 94,
+   "unit": "triệu tấn",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [
+    "2019-09-01",
+    "2020-01-01",
+    "2020-07-01",
+    "2020-10-01",
+    "2022-03-01",
+    "2022-05-01"
+   ],
+   "nzeros": 13,
+   "ffill_run": 2,
+   "ffill_end": "2020-05-01",
+   "jumps": [
+    [
+     "2021-01-01",
+     0.008565,
+     "2021-02-01",
+     3.8e-05
+    ]
+   ],
+   "unsorted": false,
+   "first": "2019-01-01",
+   "last": "2026-10-01"
+  }
+ ],
+ "data/port-wi-data.json": [
+  {
+   "path": ".blocks.portwatch.series.pw_roro_exp",
+   "n": 94,
+   "unit": "triệu tấn",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [
+    "2019-09-01",
+    "2020-01-01",
+    "2020-07-01",
+    "2020-10-01",
+    "2022-03-01",
+    "2022-05-01"
+   ],
+   "nzeros": 13,
+   "ffill_run": 2,
+   "ffill_end": "2020-05-01",
+   "jumps": [
+    [
+     "2021-01-01",
+     0.008565,
+     "2021-02-01",
+     3.8e-05
+    ]
+   ],
+   "unsorted": false,
+   "first": "2019-01-01",
+   "last": "2026-10-01"
+  }
+ ],
+ "data/realestate-public-data.json": [
+  {
+   "path": ".blocks.commodity.series.steel_price",
+   "n": 39,
+   "unit": "nghìn VND/kg",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2026-12-02",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2023-10-31",
+   "last": "2026-12-02"
+  },
+  {
+   "path": ".blocks.macro.series.refi_rate",
+   "n": 43,
+   "unit": "%/năm",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 43,
+   "ffill_end": "2026-12-01",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2023-06-01",
+   "last": "2026-12-01"
+  },
+  {
+   "path": ".blocks.cbond_issuance",
+   "n": 67,
+   "unit": "tỷ VND",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2026-02-01",
+     79.5,
+     "2026-03-01",
+     25295.5
+    ]
+   ],
+   "unsorted": false,
+   "first": "2020-12-01",
+   "last": "2026-11-01"
+  }
+ ],
+ "data/realestate-wi-data.json": [
+  {
+   "path": ".blocks.macro.series.refi_rate",
+   "n": 92,
+   "unit": "%/năm",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 92,
+   "ffill_end": "2026-12-02",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-31",
+   "last": "2026-12-02"
+  },
+  {
+   "path": ".blocks.macro.series.fdi_construction_ytd",
+   "n": 102,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2020-12-01",
+     559.84758,
+     "2021-01-01",
+     0.36142
+    ],
+    [
+     "2021-12-01",
+     457.27801,
+     "2022-01-01",
+     2.21634
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-09-01"
+  },
+  {
+   "path": ".blocks.macro.series.fdi_transport_ytd",
+   "n": 102,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2021-12-01",
+     783.792,
+     "2022-01-01",
+     2.76943
+    ],
+    [
+     "2023-12-01",
+     463.78106,
+     "2024-01-01",
+     1.77006
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-09-01"
+  },
+  {
+   "path": ".blocks.commodity.series.cement_price",
+   "n": 70,
+   "unit": "nghìn VND/kg",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 10,
+   "ffill_end": "2026-10-01",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2021-01-01",
+   "last": "2026-10-01"
+  },
+  {
+   "path": ".blocks.commodity.series.steel_price",
+   "n": 39,
+   "unit": "nghìn VND/kg",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2026-12-02",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2023-10-31",
+   "last": "2026-12-02"
+  }
+ ],
+ "data/retail-public-data.json": [
+  {
+   "path": ".blocks.macro.series.tourists",
+   "n": 106,
+   "unit": "nghìn lượt",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2019-05-01",
+     1.3267,
+     "2019-06-01",
+     1185.445
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-11-01"
+  }
+ ],
+ "data/rubber-data.json": [
+  {
+   "path": ".series.vn_svr10",
+   "n": 955,
+   "unit": "US cent/kg",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 15,
+   "ffill_end": "2026-01-23",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2023-01-03",
+   "last": "2026-12-09"
+  },
+  {
+   "path": ".series.svr_spread",
+   "n": 797,
+   "unit": "US cent/kg",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [
+    "2023-10-10",
+    "2023-11-07",
+    "2023-11-27",
+    "2024-08-02"
+   ],
+   "nzeros": 4,
+   "ffill_run": 3,
+   "ffill_end": "2026-04-22",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2023-01-04",
+   "last": "2026-12-09"
+  }
+ ],
+ "data/seafood-public-data.json": [
+  {
+   "path": ".blocks.commodity.series.shrimp50",
+   "n": 15,
+   "unit": "nghìn VND/kg",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 13,
+   "ffill_end": "2026-12-04",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2025-10-23",
+   "last": "2026-12-04"
+  }
+ ],
+ "data/shipping-daily-public-data.json": [
+  {
+   "path": ".stocks.VIP",
+   "n": 232,
+   "unit": null,
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 8,
+   "ffill_end": "2026-06-03",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2025-12-31",
+   "last": "2026-12-09"
+  },
+  {
+   "path": ".eastmoney.series.bdi",
+   "n": 1937,
+   "unit": null,
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2021-12-31",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2019-01-02",
+   "last": "2026-12-09"
+  }
+ ],
+ "data/shipping-public-data.json": [
+  {
+   "path": ".blocks.fearnleys.series.sh5_vlcc",
+   "n": 36,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2024-09-27",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-12-09"
+  },
+  {
+   "path": ".blocks.fearnleys.series.sh10_vlcc",
+   "n": 36,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2024-09-27",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-12-09"
+  },
+  {
+   "path": ".blocks.fearnleys.series.sh5_suezmax",
+   "n": 36,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2024-09-27",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-12-09"
+  },
+  {
+   "path": ".blocks.fearnleys.series.sh10_suezmax",
+   "n": 36,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2024-09-27",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-12-09"
+  },
+  {
+   "path": ".blocks.fearnleys.series.sh5_mr",
+   "n": 34,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2024-07-26",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-10-23"
+  },
+  {
+   "path": ".blocks.fearnleys.series.nb_vlcc",
+   "n": 36,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 9,
+   "ffill_end": "2025-01-31",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-12-09"
+  },
+  {
+   "path": ".blocks.fearnleys.series.nb_product_tanker",
+   "n": 36,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 13,
+   "ffill_end": "2025-05-30",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-12-09"
+  }
+ ],
+ "data/shipping-wi-data.json": [
+  {
+   "path": ".blocks.fearnleys.series.sh5_vlcc",
+   "n": 34,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2024-09-27",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-10-23"
+  },
+  {
+   "path": ".blocks.fearnleys.series.sh10_vlcc",
+   "n": 34,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2024-09-27",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-10-23"
+  },
+  {
+   "path": ".blocks.fearnleys.series.sh5_suezmax",
+   "n": 34,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2024-09-27",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-10-23"
+  },
+  {
+   "path": ".blocks.fearnleys.series.sh10_suezmax",
+   "n": 34,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2024-09-27",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-10-23"
+  },
+  {
+   "path": ".blocks.fearnleys.series.sh5_mr",
+   "n": 34,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2024-07-26",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-10-23"
+  },
+  {
+   "path": ".blocks.fearnleys.series.nb_vlcc",
+   "n": 34,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 9,
+   "ffill_end": "2025-01-31",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-10-23"
+  },
+  {
+   "path": ".blocks.fearnleys.series.nb_product_tanker",
+   "n": 34,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 13,
+   "ffill_end": "2025-05-30",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-01-26",
+   "last": "2026-10-23"
+  }
+ ],
+ "data/steel-public-data.json": [
+  {
+   "path": ".blocks.commodity.series.rebar_hpg",
+   "n": 29,
+   "unit": "nghìn VND/kg",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2026-12-02",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-08-30",
+   "last": "2026-12-02"
+  },
+  {
+   "path": ".blocks.macro.series.us_imp_7210",
+   "n": 86,
+   "unit": "USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2021-02-01",
+     73693,
+     "2021-03-01",
+     21853779
+    ],
+    [
+     "2026-06-01",
+     47027,
+     "2026-08-01",
+     12838983
+    ],
+    [
+     "2026-08-01",
+     12838983,
+     "2026-09-01",
+     37136
+    ]
+   ],
+   "unsorted": false,
+   "first": "2019-01-01",
+   "last": "2026-09-01"
+  },
+  {
+   "path": ".blocks.export_markets.series.xk_br",
+   "n": 97,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2024-07-01",
+     0.0258,
+     "2024-08-01",
+     32.03881
+    ],
+    [
+     "2025-01-01",
+     18.0292,
+     "2025-02-01",
+     0.035813
+    ],
+    [
+     "2025-02-01",
+     0.035813,
+     "2025-03-01",
+     25.29132
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-10-01"
+  },
+  {
+   "path": ".blocks.export_markets.series.xk_tr",
+   "n": 104,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2022-12-01",
+     0.15275,
+     "2023-01-01",
+     32.81663
+    ],
+    [
+     "2023-02-01",
+     24.21064,
+     "2023-03-01",
+     0.06722
+    ],
+    [
+     "2024-03-01",
+     12.70532,
+     "2024-04-01",
+     0.040773
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-10-01"
+  }
+ ],
+ "data/steel-wi-data.json": [
+  {
+   "path": ".blocks.macro.series.us_imp_7210",
+   "n": 86,
+   "unit": "USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2021-02-01",
+     73693,
+     "2021-03-01",
+     21853779
+    ],
+    [
+     "2026-06-01",
+     47027,
+     "2026-08-01",
+     12838983
+    ],
+    [
+     "2026-08-01",
+     12838983,
+     "2026-09-01",
+     37136
+    ]
+   ],
+   "unsorted": false,
+   "first": "2019-01-01",
+   "last": "2026-09-01"
+  },
+  {
+   "path": ".blocks.commodity.series.rebar_hpg",
+   "n": 29,
+   "unit": "nghìn VND/kg",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 6,
+   "ffill_end": "2026-12-02",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2024-08-30",
+   "last": "2026-12-02"
+  },
+  {
+   "path": ".blocks.export_markets.series.xk_br",
+   "n": 97,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2024-07-01",
+     0.0258,
+     "2024-08-01",
+     32.03881
+    ],
+    [
+     "2025-01-01",
+     18.0292,
+     "2025-02-01",
+     0.035813
+    ],
+    [
+     "2025-02-01",
+     0.035813,
+     "2025-03-01",
+     25.29132
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-10-01"
+  },
+  {
+   "path": ".blocks.export_markets.series.xk_tr",
+   "n": 104,
+   "unit": "triệu USD",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2022-12-01",
+     0.15275,
+     "2023-01-01",
+     32.81663
+    ],
+    [
+     "2023-02-01",
+     24.21064,
+     "2023-03-01",
+     0.06722
+    ],
+    [
+     "2024-03-01",
+     12.70532,
+     "2024-04-01",
+     0.040773
+    ]
+   ],
+   "unsorted": false,
+   "first": "2018-01-01",
+   "last": "2026-10-01"
+  }
+ ],
+ "data/stone-sand-coverage.json": [
+  {
+   "path": ".loose[73]",
+   "n": 46,
+   "unit": null,
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 16,
+   "ffill_end": "2025-06",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2023-01",
+   "last": "2026-10"
+  },
+  {
+   "path": ".loose[118]",
+   "n": 46,
+   "unit": null,
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 16,
+   "ffill_end": "2025-06",
+   "jumps": [],
+   "unsorted": false,
+   "first": "2023-01",
+   "last": "2026-10"
+  },
+  {
+   "path": ".loose[136]",
+   "n": 24,
+   "unit": null,
+   "dups": [
+    "2025-10",
+    "2026-01",
+    "2026-03",
+    "2026-04",
+    "2026-05"
+   ],
+   "ndups": 8,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [],
+   "unsorted": false,
+   "first": "2025-10",
+   "last": "2026-09"
+  }
+ ],
+ "data/textile-public-data.json": [
+  {
+   "path": ".blocks.macro.series.iip_textile",
+   "n": 95,
+   "unit": "%",
+   "dups": [],
+   "ndups": 0,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [
+    [
+     "2020-02-01",
+     28.81,
+     "2020-03-01",
+     0.13
+    ]
+   ],
+   "unsorted": false,
+   "first": "2019-01-01",
+   "last": "2026-11-01"
+  }
+ ],
+ "data/kcn/explorer/project_landbank_snapshots.json": [
+  {
+   "path": "",
+   "n": 209,
+   "unit": null,
+   "dups": [
+    "2026-04",
+    "2025-04",
+    "2024-09-30",
+    "2026-06",
+    "2026-12-09"
+   ],
+   "ndups": 31,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [],
+   "unsorted": true,
+   "first": "2026-04",
+   "last": "2026-02-09"
+  }
+ ],
+ "data/kcn/explorer/project_legal_milestones.json": [
+  {
+   "path": "",
+   "n": 58,
+   "unit": null,
+   "dups": [
+    "2025-12-31",
+    "2026-10-20",
+    "2025-06-30",
+    "2025-12-19",
+    "2025-10-01"
+   ],
+   "ndups": 5,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [],
+   "unsorted": true,
+   "first": "2026-01-26",
+   "last": "2025-12-19"
+  }
+ ],
+ "data/pangasius/company_market_share.json": [
+  {
+   "path": "",
+   "n": 20,
+   "unit": null,
+   "dups": [
+    "2024-10",
+    "2023-09"
+   ],
+   "ndups": 2,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [],
+   "unsorted": true,
+   "first": "2024-10",
+   "last": "2023-09"
+  }
+ ],
+ "data/pangasius/industry_exports.json": [
+  {
+   "path": "",
+   "n": 104,
+   "unit": null,
+   "dups": [
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-04"
+   ],
+   "ndups": 12,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [],
+   "unsorted": true,
+   "first": "2025-09",
+   "last": "2026-10"
+  }
+ ],
+ "data/pangasius/export/vasep_export.json": [
+  {
+   "path": "",
+   "n": 52,
+   "unit": null,
+   "dups": [
+    "2023-08",
+    "2024-07",
+    "2026-01"
+   ],
+   "ndups": 3,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [],
+   "unsorted": true,
+   "first": "2023-08",
+   "last": "2026-11"
+  }
+ ],
+ "data/pangasius/policy/ad_rates.json": [
+  {
+   "path": "",
+   "n": 98,
+   "unit": "USD/kg",
+   "dups": [
+    "2010-03-17",
+    "2011-03-22",
+    "2012-03-14",
+    "2016-05-26",
+    "2013-03-21"
+   ],
+   "ndups": 24,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [],
+   "unsorted": true,
+   "first": "2010-03-17",
+   "last": "2021-10-06"
+  }
+ ],
+ "data/realestate/explorer/project_legal_milestones.json": [
+  {
+   "path": "",
+   "n": 27,
+   "unit": null,
+   "dups": [
+    "2026-11-06",
+    "2026-04",
+    "2026-09",
+    "2025-12"
+   ],
+   "ndups": 4,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [],
+   "unsorted": true,
+   "first": "2026-08-13",
+   "last": "2025-10-20"
+  }
+ ],
+ "data/shrimp/us_imports.json": [
+  {
+   "path": "",
+   "n": 450,
+   "unit": null,
+   "dups": [
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05"
+   ],
+   "ndups": 45,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [],
+   "unsorted": false,
+   "first": "2023-01",
+   "last": "2026-09"
+  }
+ ],
+ "data/shrimp/vn_exports.json": [
+  {
+   "path": "",
+   "n": 369,
+   "unit": null,
+   "dups": [
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05"
+   ],
+   "ndups": 34,
+   "zeros": [],
+   "nzeros": 0,
+   "ffill_run": 1,
+   "ffill_end": null,
+   "jumps": [],
+   "unsorted": true,
+   "first": "2024-01",
+   "last": "2026-11"
+  }
+ ]
+}
