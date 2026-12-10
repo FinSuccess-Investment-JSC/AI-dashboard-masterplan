@@ -139,13 +139,33 @@ function card(title, unit, body, src, cls, block) {
   if (src) c.append(el('div', 'pw-src rx-src', 'Nguồn: ' + src));
   return c;
 }
+/* Thẻ mỏng một dòng cho khối không có số nào (không canvas/placeholder lớn). */
+const thin = (title, hint, block, extra) => { const c = el('div', 'rx-thin-card'); if (block) c.dataset.rxBlock = block;
+  c.innerHTML = `<b>${title}</b><span class="rx-thin-n">Chưa có số công bố</span>${hint ? `<small>${esc(hint)}</small>` : ''}${extra || ''}`; return c; };
+// Thêm thẻ vào lưới: thẻ có số vào lưới chính, thẻ mỏng gom thành một hàng chip ngay dưới.
+const addCards = (box, grid, cards) => { const th = cards.filter(c => c.classList.contains('rx-thin-card')); grid.append(...cards.filter(c => !th.includes(c))); if (grid.children.length) box.append(grid); if (th.length) { const row = el('div', 'rx-thinrow'); row.append(...th); box.append(row); } };
 const flag = t => t === 'estimate' ? '<span class="rx-flag rx-f-est">estimate</span>' : t === 'forecast' ? '<span class="rx-flag rx-f-fc">forecast</span>' : '';
 
+// Mã có dự án và ít nhất một số bán hàng (mở bán / đã bán / giá trị bán) cấp dự án hoặc công ty.
+const hasSales = t => { const I = index(); if (!(I.own.get(t) || []).length) return false;
+  if ((I.sales.get(t) || []).some(r => fin(r.value) && r.data_type !== 'forecast' && /presales|launch|sold|unbilled/.test(r.metric))) return true;
+  return (I.own.get(t) || []).some(o => (I.snap.get(o.project_id) || []).some(x => fin(x.units_sold) || fin(x.units_launched) || fin(x.sold_value_bn))); };
+// Độ phủ dữ liệu của mã đang chọn (chỉ suy từ RE_EXPLORER).
+function coverage(list) {
+  const I = index(), M = I.mkt.get(st.tk) || [], D = debtRows();
+  const inv = list.some(r => fin(r.rem) || fin(r.unl) || fin(r.launched)) || (I.fin.get(st.tk) || []).some(r => fin(r.inventory_bn) || fin(r.inv_wip_bn));
+  return [['Dự án', list.length > 0], ['Tọa độ', list.some(placed)], ['Bán hàng', hasSales(st.tk)], ['Pháp lý', list.some(r => (I.mile.get(r.p.project_id) || []).length)], ['Tồn kho', inv],
+    ['Tài chính', (I.fin.get(st.tk) || []).some(r => (r.basis || 'Q') === 'Q')], ['Nợ vay', D.some(r => fin(r.outstanding_bn))], ['Định giá', M.some(r => fin(r.pe_ttm) || fin(r.pb) || fin(r.market_cap_bn))], ['Cổ tức', M.some(r => fin(r.cash_dps_vnd))]];
+}
+function covBar(list) {
+  const c = coverage(list), n = c.filter(x => x[1]).length, w = el('div', 'rx-cov'); w.setAttribute('aria-label', 'Độ phủ dữ liệu');
+  w.innerHTML = `<span class="rx-cov-t">Độ phủ dữ liệu <b>${n}/${c.length}</b></span>${c.map(([l, ok]) => `<span class="rx-cov-i ${ok ? 'rx-y' : 'rx-n'}" title="${ok ? 'Có số công bố' : 'Chưa có số công bố'}">${esc(l)} <i>${ok ? '✓' : '—'}</i></span>`).join('')}`; return w;
+}
 function selector() {
-  const U = universe(), co = t => index().co.get(t) || {}, has = t => (index().own.get(t) || []).length || (index().fin.get(t) || []).length;
+  const U = universe(), co = t => index().co.get(t) || {}, has = t => (index().own.get(t) || []).length || (index().fin.get(t) || []).length, lo = t => !hasSales(t);
   const w = el('div', 'rx-sel'); w.dataset.rxBlock = 'selector'; w.setAttribute('role', 'tablist'); w.setAttribute('aria-label', 'Chọn doanh nghiệp');
   w.innerHTML = GROUPS.map(([g, lab]) => { const ts = U.filter(t => (GROUPS.some(x => x[0] === co(t).group) ? co(t).group : 'other') === g); if (!ts.length) return '';
-    return `<span class="rx-grp"><small>${esc(lab)}</small>${ts.map(t => `<button type="button" role="tab" class="rx-tk${has(t) ? '' : ' rx-thin'}" data-rx-tk="${esc(t)}" aria-selected="${t === st.tk}" title="${has(t) ? '' : 'Dữ liệu còn mỏng'}">${esc(t)}</button>`).join('')}</span>`; }).join('') || '<span class="rx-gap">Chưa có danh sách doanh nghiệp.</span>';
+    return `<span class="rx-grp"><small>${esc(lab)}</small>${ts.map(t => `<button type="button" role="tab" class="rx-tk${has(t) ? '' : ' rx-thin'}${lo(t) ? ' rx-lo' : ''}" data-rx-tk="${esc(t)}" aria-selected="${t === st.tk}" title="${has(t) ? (lo(t) ? 'Ít dữ liệu: chưa có dự án hoặc số bán hàng' : '') : 'Dữ liệu còn mỏng'}">${esc(t)}</button>`).join('')}</span>`; }).join('') || '<span class="rx-gap">Chưa có danh sách doanh nghiệp.</span>';
   return w;
 }
 function header(co) {
@@ -183,9 +203,10 @@ function kpis(list) {
     tile('Doanh số chưa ghi nhận', fin(unb) ? nf(unb) + ' tỷ đồng' : '—', unbCo && !fin(sumK(d, 'unb')) ? 'Cấp công ty, ' + PL(unbCo.period) : 'Theo công bố doanh nghiệp / CTCK'),
     tile('Người mua trả tiền trước', fin(prepay) ? nf(prepay) + ' tỷ đồng' : '—', lastQ ? 'Số dư BCĐKT ' + PL(lastQ.period) : 'Chưa có BCTC'),
     tile('Pipeline mở bán 2026–2030 ' + flag('forecast'), fcL.length ? nf(fcL.reduce((a, r) => a + r.value, 0)) + ' căn' : '—', fcL.length ? 'Theo kế hoạch đã công bố' : 'Chưa có kế hoạch công bố')].join('');
-  wrap.append(r1, r2); return wrap;
+  wrap.append(covBar(list), r1, r2); return wrap;
 }
 function catBreak(list) {
+  if (!list.length) return thin('Dự án theo 5 nhóm', 'Cần: danh mục dự án từ báo cáo thường niên / thuyết minh');
   const w = el('div', 'rx-st-grid'), uncl = list.filter(r => !r.cat).length;
   w.innerHTML = CATS.map(([k, lab, col]) => { const a = list.filter(r => r.cat === k && (k === 'jv' || r.sum)); const l = sumK(a, 'land');
     return `<div style="--c:${col}"><span>${esc(lab)}</span><b>${a.length}</b><em>${fin(l) ? nf(l) + ' ha' : '—'}${k === 'jv' ? ' · không cộng vào tổng' : ''}</em></div>`; }).join('');
@@ -196,6 +217,7 @@ function catBreak(list) {
 const MSZ = [['land', 'Diện tích đất'], ['units', 'Số căn'], ['gdv', 'Giá trị đã bán']];
 const mval = r => (st.msize === 'units' ? r.units : st.msize === 'gdv' ? r.soldVal : r.land);
 function mapCard(list) {
+  if (!list.length) return thin('Bản đồ dự án ' + esc(st.tk), 'Cần: danh mục dự án có địa chỉ / tọa độ', 'map');
   const regs = [...new Set(list.map(r => r.p.region).filter(Boolean))], segs = [...new Set(list.map(r => r.p.segment).filter(Boolean))];
   const sts = Object.keys(STATUS).filter(k => list.some(r => r.p.status === k));
   const body = `<div class="rx-mapctl"><label>Vùng <select data-rx-f="region"><option value="all">Tất cả</option>${regs.map(r => `<option value="${r}" ${st.region === r ? 'selected' : ''}>${({N: 'Miền Bắc', C: 'Miền Trung', S: 'Miền Nam'})[r] || r}</option>`).join('')}</select></label>
@@ -276,7 +298,7 @@ function barCard(list) {
   const tog = `<div class="rx-mapctl"><span class="rx-seg" role="group" aria-label="Đơn vị">${UNITS.map(([k, t]) => `<button type="button" data-rx-unit="${k}" aria-pressed="${u === k}">${t}</button>`).join('')}</span></div><div class="rx-plot rx-tall"><canvas></canvas></div>`;
   const c = card('Cơ cấu bán hàng theo dự án', UNITS.find(x => x[0] === u)[2] + (st.basis === 'owner' ? ', theo tỷ lệ lợi ích' : ''), tog, null, 'rx-barcard', 'breakdown');
   const plot = $('.rx-plot', c);
-  if (!data.length) { plot.innerHTML = `<p class="kc-gap">${u === 'gdv' ? 'Chưa có giá trị đã bán cấp dự án' : 'Chưa có số đã bán / đã mở bán cấp dự án'} cho ${esc(st.tk)} — chưa có số công bố.</p>`; return c; }
+  if (!data.length) { const tc = thin('Cơ cấu bán hàng theo dự án', 'Cần: số đã bán / đã mở bán cấp dự án', 'breakdown', `<span class="rx-seg" role="group" aria-label="Đơn vị">${UNITS.map(([k, t]) => `<button type="button" data-rx-unit="${k}" aria-pressed="${u === k}">${t}</button>`).join('')}</span>`); tc.classList.add('rx-barcard'); return tc; }
   plot.style.height = Math.max(260, data.length * 28 + 70) + 'px';
   later(c, cv => new Chart(cv, {type: 'bar', data: {labels: data.map(r => r.p.name), datasets: segs.map(([lab, f, col]) => ({label: lab, data: data.map(r => f(r)), backgroundColor: col, stack: 's'}))},
     options: {indexAxis: 'y', maintainAspectRatio: false, animation: false, onHover: (e, a) => hilite(a.length ? data[a[0].index].p.project_id : null), onClick: (e, a) => a.length && hilite(data[a[0].index].p.project_id, true),
@@ -291,6 +313,7 @@ const COLS = [['name', 'Dự án'], ['province', 'Địa phương'], ['entity', 
 const val = (r, k) => ({name: r.p.name, province: r.p.province, entity: r.o.entity, interest: r.interest, segment: (SEG[r.p.segment] || [''])[0], land: r.land, units: r.units, nsa: r.nsa, launched: r.launched, sold: r.sold, absorb: r.absorb, asp: r.asp, unb: r.unb, handYear: r.handYear,
   status: (STATUS[r.p.status] || [r.p.status_raw])[0], period: pk(r.s.period)})[k];
 function tableCard(list) {
+  if (!list.length) return thin('Bảng dự án ' + esc(st.tk), 'Cần: danh mục dự án từ báo cáo thường niên / thuyết minh', 'projects');
   const L = filtered(list).slice().sort((a, b) => { const x = val(a, st.sort), y = val(b, st.sort); if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y, 'vi') : x - y) * st.dir; });
   const txt = ['name', 'province', 'entity', 'segment', 'status'];
   const cell = (r, k) => { const v = val(r, k), id = r.p.project_id;
@@ -334,16 +357,17 @@ function hilite(pid, pin) {
 function pipelineBlock(list) {
   const R = (index().sales.get(st.tk) || []).filter(r => r.metric === 'launch_units' && r.data_type === 'forecast' && fin(r.value) && /^20(2[6-9]|30)$/.test(r.period));
   const yrs = ['2026', '2027', '2028', '2029', '2030'], pids = [...new Set(R.map(r => r.project_id || ''))];
+  if (!R.length) return thin(`Pipeline mở bán 2026–2030 ${flag('forecast')}`, 'Cần: kế hoạch mở bán từ ĐHCĐ / báo cáo CTCK', 'pipeline');
   const c = card(`Pipeline mở bán 2026–2030 ${flag('forecast')}`, 'căn, theo kế hoạch đã công bố', '<div class="rx-plot"><canvas></canvas></div>', srcList(R.map(r => r.source_id)), 'rx-wide', 'pipeline');
-  if (!R.length) { $('.rx-plot', c).innerHTML = `<p class="kc-gap">Chưa có kế hoạch mở bán công bố cho ${esc(st.tk)} — chưa có số công bố.</p>`; return c; }
   const name = pid => pid ? ((index().prj.get(pid) || {}).name || pid) : 'Toàn công ty';
   later(c, cv => new Chart(cv, {type: 'bar', data: {labels: yrs, datasets: pids.map((pid, i) => ({label: name(pid), data: yrs.map(y => { const r = R.find(x => x.period === y && (x.project_id || '') === pid); return r ? r.value : null; }), backgroundColor: STACK[i % STACK.length], stack: 's'}))},
     options: {maintainAspectRatio: false, animation: false, plugins: {legend: {position: 'bottom', labels: {boxWidth: 10, font: {size: 11}}}, tooltip: {filter: t => fin(t.raw), callbacks: {label: t => `${t.dataset.label}: ${nf(t.raw)} căn (kế hoạch)`}}}, scales: {x: {stacked: true}, y: {stacked: true, grid: {color: '#EEF0F6'}}}}}));
   return c;
 }
 function legalBlock(list) {
-  const I = index(), P = list.filter(r => (I.mile.get(r.p.project_id) || []).length), c = card('Tiến độ pháp lý theo dự án', '', '', null, 'rx-wide', 'legal');
-  if (!P.length) { c.append(el('p', 'kc-gap', `Chưa có mốc pháp lý cho ${esc(st.tk)} — chưa có số công bố.`)); return c; }
+  const I = index(), P = list.filter(r => (I.mile.get(r.p.project_id) || []).length);
+  if (!P.length) return thin('Tiến độ pháp lý theo dự án', 'Cần: mốc pháp lý từ thuyết minh BCTC / công bố thông tin', 'legal');
+  const c = card('Tiến độ pháp lý theo dự án', '', '', null, 'rx-wide', 'legal');
   const dot = (r, k) => { const m = (I.mile.get(r.p.project_id) || []).filter(x => x.milestone === k).pop(); if (!m) return '<td class="rx-mdot rx-m0" title="Chưa có thông tin">·</td>';
     return `<td class="rx-mdot rx-m-${esc(m.status)}" title="${esc([m.date || (m.expected_year ? 'dự kiến ' + m.expected_year : ''), m.doc_no, m.note].filter(Boolean).join(' · '))}">${mileMark(m.status)}${m.doc_no ? `<small>${esc(m.doc_no)}</small>` : ''}${m.source_id && srcOf(m.source_id) && srcOf(m.source_id).url ? `<small>${srcA(m.source_id, 'link')}</small>` : ''}</td>`; };
   c.insertAdjacentHTML('beforeend', `<div class="tbl-wrap rx-scroll"><table class="rx-tbl rx-prog"><thead><tr><th>Dự án</th>${MILE.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${P.map(r => `<tr data-rx-pid="${esc(r.p.project_id)}"><td>${esc(r.p.name)}</td>${MILE.map(([k]) => dot(r, k)).join('')}</tr>`).join('')}</tbody></table></div><p class="rx-foot">● xong · ◐ đang làm · ○ kế hoạch · ✕ bị chặn · rê chuột để xem ngày, số văn bản.</p>`);
@@ -371,8 +395,9 @@ function opsBlock() {
     w.append(c);
   });
   if (w.children.length) box.append(w);
-  box.append(el('p', 'rx-foot', miss.length ? `Chưa có số thực tế công bố cho ${esc(st.tk)}: ${miss.map(esc).join(', ')}. Presales (đặt cọc, HĐMB) không phải doanh thu; số bulk sale ghi chú trong tooltip.` : 'Presales (đặt cọc, HĐMB) không phải doanh thu; số bulk sale ghi chú trong tooltip.'));
-  if (!w.children.length) box.prepend(el('p', 'kc-gap', `Chưa có số vận hành theo quý cho ${esc(st.tk)} — chưa có số công bố.`));
+  if (miss.length && w.children.length) { const row = el('div', 'rx-thinrow'); miss.forEach(m => row.append(thin(esc(m), ''))); box.append(row); }
+  box.append(el('p', 'rx-foot', miss.length ? `Presales (đặt cọc, HĐMB) không phải doanh thu; số bulk sale ghi chú trong tooltip.` : 'Presales (đặt cọc, HĐMB) không phải doanh thu; số bulk sale ghi chú trong tooltip.'));
+  if (!w.children.length) return thin('Doanh số và vận hành theo quý', 'Cần: báo cáo kết quả kinh doanh / bản tin nhà đầu tư', 'operations');
   return box;
 }
 
@@ -383,8 +408,8 @@ function finRows() {
 }
 const ttm = (arr, k, i) => { if (i < 3) return null; const s = arr.slice(i - 3, i + 1).map(r => r[k]); return s.every(fin) ? s.reduce((a, b) => a + b, 0) : null; };
 function mkChart(title, unit, labels, sets, opt = {}) {
+  if (!sets.some(s => s.data.some(fin))) return thin(title, opt.hint || '');
   const c = card(title, unit, '<div class="rx-plot"><canvas></canvas></div>', opt.src || null);
-  if (!sets.some(s => s.data.some(fin))) { $('.rx-plot', c).innerHTML = '<p class="kc-gap">Chưa có số công bố.</p>'; return c; }
   later(c, cv => new Chart(cv, {data: {labels, datasets: sets}, options: {maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
     plugins: {legend: {position: 'bottom', labels: {boxWidth: 10, font: {size: 11}}}, tooltip: {filter: t => fin(t.raw), callbacks: {label: t => `${t.dataset.label}: ${opt.pct ? pf(t.raw) : opt.x ? xf(t.raw) : nf(t.raw, opt.d || 0)}`}}},
     scales: {x: {stacked: !!opt.stacked, ticks: {maxRotation: 0, autoSkip: true, font: {size: 11}}}, y: {stacked: !!opt.stacked, grid: {color: '#EEF0F6'}, ticks: {callback: v => (opt.pct ? nf(v * 100) + '%' : nf(v))}}, ...(opt.y1 ? {y1: {position: 'right', grid: {display: false}, ticks: {callback: v => (opt.y1x ? nf(v, 1) + 'x' : pf(v, 0))}}} : {})}}}));
@@ -395,7 +420,7 @@ const line = (label, data, color, extra = {}) => ({type: 'line', label, data, bo
 function finBlock() {
   const box = el('div'); box.dataset.rxBlock = 'financials';
   const F = finRows(), Q = F.q.filter(r => r.period >= '2020-Q1'), srcs = srcList(F.all.map(r => r.source_id), 2);
-  if (!F.q.length) { box.append(el('p', 'kc-gap', `Chưa có BCTC quý của ${esc(st.tk)} trong cơ sở dữ liệu — chưa có số công bố.`)); return box; }
+  if (!F.q.length) return thin('Tài chính', 'Cần: BCTC quý (hợp nhất)', 'financials');
   const n = F.q.length - 1, last = F.q[n], yr = last.period.slice(0, 4), ytd = F.ytd.find(r => r.period === last.period) || null;
   const flows = [['revenue_bn', 'Doanh thu thuần'], ['gross_profit_bn', 'Lợi nhuận gộp'], ['npat_parent_bn', 'LNST cổ đông mẹ']];
   const g = (k, i) => (F.q[i] ? F.q[i][k] : null), div = (a, b) => (fin(a) && fin(b) && b !== 0 ? a / b : null);
@@ -413,16 +438,16 @@ function finBlock() {
   top.append(card('Tóm tắt tài chính ' + esc(st.tk), 'tỷ đồng', snap, srcs, '', 'financials-snapshot'));
   const lab = Q.map(r => PL(r.period)), s = k => Q.map(r => (fin(r[k]) ? r[k] : null));
   const SF = (index().seg.get(st.tk) || []).filter(r => r.basis === 'Q'), segs = [...new Set(SF.map(r => r.segment))], sper = Q.map(r => r.period).filter(p => SF.some(r => r.period === p));
-  const segChart = (title, key) => { const c = card(title, 'tỷ đồng, theo quý', '<div class="rx-plot"><canvas></canvas></div>', srcList(SF.map(r => r.source_id), 3));
-    if (!sper.length || !SF.some(r => fin(r[key]))) { $('.rx-plot', c).innerHTML = `<p class="kc-gap">${(index().seg.get(st.tk) || []).length ? 'Thuyết minh không tách chỉ tiêu này theo mảng cấp quý.' : 'Chưa có số theo mảng'} — chưa có số công bố.</p>`; return c; }
+  const segChart = (title, key) => { if (!sper.length || !SF.some(r => fin(r[key]))) return thin(title, (index().seg.get(st.tk) || []).length ? 'Thuyết minh không tách chỉ tiêu này theo mảng cấp quý' : 'Cần: thuyết minh BCTC theo mảng');
+    const c = card(title, 'tỷ đồng, theo quý', '<div class="rx-plot"><canvas></canvas></div>', srcList(SF.map(r => r.source_id), 3));
     later(c, cv => new Chart(cv, {type: 'bar', data: {labels: sper.map(p => PL(p)), datasets: segs.map((sg, i) => ({label: SEGF[sg] || sg, data: sper.map(p => { const r = SF.find(x => x.period === p && x.segment === sg); return r && fin(r[key]) ? r[key] : null; }), backgroundColor: STACK[i % STACK.length], stack: 's'}))},
       options: {maintainAspectRatio: false, animation: false, plugins: {legend: {position: 'bottom', labels: {boxWidth: 10, font: {size: 11}}}, tooltip: {filter: t => fin(t.raw)}}, scales: {x: {stacked: true}, y: {stacked: true, grid: {color: '#EEF0F6'}}}}})); return c; };
   const rev = s('revenue_bn'), gp = s('gross_profit_bn'), np = s('npat_parent_bn'), mg = (a, b) => a.map((v, i) => (fin(v) && fin(b[i]) && b[i] > 0 ? v / b[i] : null));
   const fcf = Q.map(r => (fin(r.cfo_bn) && fin(r.capex_bn) ? r.cfo_bn - Math.abs(r.capex_bn) : null)), eq = s('equity_bn');
   const nd = Q.map(r => (fin(r.net_debt_bn) ? r.net_debt_bn : fin(r.cash_bn) && (fin(r.debt_bank_bn) || fin(r.debt_bond_bn)) ? (r.debt_bank_bn || 0) + (r.debt_bond_bn || 0) - r.cash_bn : null));
   const hasSplit = Q.some(r => fin(r.inv_wip_bn) || fin(r.inv_finished_bn) || fin(r.inv_land_bn));
-  const grid = el('div', 'kc-grid rx-two');
-  grid.append(mkChart('Doanh thu và LNST cổ đông mẹ', 'tỷ đồng', lab, [bar('Doanh thu thuần', rev, C.blue), line('LNST cổ đông mẹ', np, C.purple)], {src: srcs}),
+  const grid = el('div', 'kc-grid rx-two'), cards = [];
+  cards.push(mkChart('Doanh thu và LNST cổ đông mẹ', 'tỷ đồng', lab, [bar('Doanh thu thuần', rev, C.blue), line('LNST cổ đông mẹ', np, C.purple)], {src: srcs}),
     segChart('Cơ cấu doanh thu theo mảng', 'revenue_bn'), segChart('Cơ cấu lợi nhuận gộp theo mảng', 'gross_profit_bn'),
     mkChart('Biên lợi nhuận', '%', lab, [line('Biên gộp', mg(gp, rev), C.navy), line('Biên ròng (cổ đông mẹ)', mg(np, rev), C.purple, {borderDash: [4, 3]})], {pct: true, src: srcs}),
     mkChart('Dòng tiền CFO, CFI và FCF', 'tỷ đồng, trong quý', lab, [bar('CFO', s('cfo_bn'), C.blue), bar('CFI', s('cfi_bn'), C.teal), line('FCF = CFO − capex', fcf, C.purple)], {src: srcs}),
@@ -431,7 +456,7 @@ function finBlock() {
     mkChart('Tiền, nợ vay và nợ ròng', 'tỷ đồng', lab, [bar('Tiền và tiền gửi', s('cash_bn'), C.teal), bar('Nợ vay ngân hàng', s('debt_bank_bn'), C.blue, {stack: 'd'}), bar('Trái phiếu', s('debt_bond_bn'), C.navy, {stack: 'd'}), line('Nợ ròng', nd, C.purple)], {src: srcs}),
     mkChart('Nợ ròng / VCSH', 'lần', lab, [line('Nợ ròng / VCSH', nd.map((v, i) => div(v, eq[i])), C.purple)], {x: true, d: 2, src: srcs}),
     mkChart('ROE, ROA', '', lab, [line('ROE', s('roe'), C.blue), line('ROA', s('roa'), C.teal)], {pct: true, src: srcs}));
-  box.append(top, grid, el('p', 'rx-foot', 'Người mua trả tiền trước, doanh thu chưa thực hiện là số dư bảng cân đối, không phải presales hay doanh số chưa ghi nhận. Quý thiếu để trống, không nội suy.'));
+  box.append(top); addCards(box, grid, cards); box.append(el('p', 'rx-foot', 'Người mua trả tiền trước, doanh thu chưa thực hiện là số dư bảng cân đối, không phải presales hay doanh số chưa ghi nhận. Quý thiếu để trống, không nội suy.'));
   return box;
 }
 
@@ -441,9 +466,8 @@ function debtBlock() {
   const box = el('div'), D = debtRows().filter(r => fin(r.outstanding_bn)), bonds = D.filter(r => r.instrument === 'bond'); box.dataset.rxBlock = 'debt';
   const yrs = ['2026', '2027', '2028', '2029', '2030'], yr = r => String(r.maturity_date || '').slice(0, 4), out = bonds.filter(r => !yrs.includes(yr(r)));
   const g = el('div', 'kc-grid rx-two');
-  const c = card('Lịch đáo hạn trái phiếu 2026–2030', 'tỷ đồng, dư nợ theo năm đáo hạn', '<div class="rx-plot"><canvas></canvas></div>', srcList(bonds.map(r => r.source_id)));
-  if (!bonds.length) $('.rx-plot', c).innerHTML = `<p class="kc-gap">Chưa có danh mục trái phiếu / lịch đáo hạn của ${esc(st.tk)} — chưa có số công bố.</p>`;
-  else {
+  const c = bonds.length ? card('Lịch đáo hạn trái phiếu 2026–2030', 'tỷ đồng, dư nợ theo năm đáo hạn', '<div class="rx-plot"><canvas></canvas></div>', srcList(bonds.map(r => r.source_id))) : thin('Lịch đáo hạn trái phiếu 2026–2030', 'Cần: danh mục trái phiếu từ HNX / thuyết minh');
+  if (bonds.length) {
     const grp = (f) => yrs.map(y => { const a = bonds.filter(r => yr(r) === y && f(r)); return a.length ? a.reduce((s, r) => s + r.outstanding_bn, 0) : null; });
     later(c, cv => new Chart(cv, {type: 'bar', data: {labels: yrs, datasets: [{label: 'Đã gia hạn / tái cơ cấu', data: grp(r => r.restructured === true), backgroundColor: C.purple, stack: 's'}, {label: 'Đúng hạn gốc', data: grp(r => r.restructured === false), backgroundColor: C.blue, stack: 's'}, {label: 'Chưa rõ', data: grp(r => r.restructured == null), backgroundColor: '#D9DEF4', stack: 's'}]},
       options: {maintainAspectRatio: false, animation: false, plugins: {legend: {position: 'bottom', labels: {boxWidth: 10, font: {size: 11}}}, tooltip: {filter: t => fin(t.raw), callbacks: {label: t => `${t.dataset.label}: ${nf(t.raw)} tỷ`}}}, scales: {x: {stacked: true}, y: {stacked: true, grid: {color: '#EEF0F6'}}}}}));
@@ -451,10 +475,10 @@ function debtBlock() {
   const tot = a => (a.length ? nf(a.reduce((s, r) => s + r.outstanding_bn, 0)) + ' tỷ' : '—');
   const tbl = `<div class="tbl-wrap rx-scroll"><table class="rx-tbl"><thead><tr><th>Công cụ</th><th>Mã</th><th>Đáo hạn</th><th>Dư nợ (tỷ)</th><th>Tái cơ cấu</th><th>Kỳ</th><th>Nguồn</th></tr></thead><tbody>${D.slice().sort((a, b) => String(a.maturity_date).localeCompare(String(b.maturity_date))).map(r => `<tr><td>${r.instrument === 'bond' ? 'Trái phiếu' : 'Ngân hàng'}</td><td>${esc(r.code || '') || NA}</td><td>${esc(r.maturity_date || '') || NA}</td><td class="kc-num">${nf(r.outstanding_bn)}</td><td>${r.restructured === true ? 'Có' : r.restructured === false ? 'Không' : NA}</td><td>${esc(PL(r.period))}</td><td>${srcA(r.source_id, 'nguồn')}</td></tr>`).join('') || `<tr><td colspan="7" class="kc-gap">Chưa có số công bố.</td></tr>`}</tbody></table></div>
     <p class="rx-foot">Tổng trái phiếu ${tot(bonds)} · Ngân hàng ${tot(D.filter(r => r.instrument === 'bank'))}${out.length ? ` · ngoài 2026–2030: ${tot(out)}` : ''}.</p>`;
-  g.append(c, card('Danh mục nợ vay', '', tbl));
   const cap = finRows().q.filter(r => r.period >= '2020-Q1');
-  g.append(mkChart('Chi phí vốn hóa lãi vay', 'tỷ đồng', cap.map(r => PL(r.period)), [bar('Lãi vay vốn hóa', cap.map(r => (fin(r.capitalized_interest_bn) ? r.capitalized_interest_bn : null)), C.blue)], {src: srcList(cap.map(r => r.source_id), 2)}));
-  box.append(g); return box;
+  const dcards = [c, D.length ? card('Danh mục nợ vay', '', tbl) : thin('Danh mục nợ vay', 'Cần: thuyết minh vay và trái phiếu'), mkChart('Chi phí vốn hóa lãi vay', 'tỷ đồng', cap.map(r => PL(r.period)), [bar('Lãi vay vốn hóa', cap.map(r => (fin(r.capitalized_interest_bn) ? r.capitalized_interest_bn : null)), C.blue)], {src: srcList(cap.map(r => r.source_id), 2)})];
+  if (dcards.every(x => x.classList.contains('rx-thin-card'))) return thin('Nợ vay và trái phiếu', 'Cần: thuyết minh vay, danh mục trái phiếu', 'debt');
+  addCards(box, g, dcards); return box;
 }
 
 /* ---------- Định giá ---------- */
@@ -462,14 +486,15 @@ function valBlock() {
   const box = el('div'), M = (index().mkt.get(st.tk) || []).slice(), vs = M.filter(r => (fin(r.pe_ttm) || fin(r.pb)) && r.as_of).sort((a, b) => a.as_of.localeCompare(b.as_of)), lv = vs[vs.length - 1] || {};
   const rn = M.filter(r => fin(r.p_rnav)).sort((a, b) => String(b.as_of).localeCompare(String(a.as_of)))[0], mc = M.filter(r => fin(r.market_cap_bn)).sort((a, b) => String(b.as_of).localeCompare(String(a.as_of)))[0], dv = M.filter(r => fin(r.cash_dps_vnd));
   box.dataset.rxBlock = 'valuation';
+  if (!vs.length && !mc && !rn && !dv.length) return thin('Định giá', 'Cần: giá, EPS, BVPS từ dữ liệu thị trường', 'valuation');
   const my = d => d.slice(5, 7) + '/' + d.slice(0, 4), g = el('div', 'kc-grid rx-two');
   const snap = `<div class="tbl-wrap"><table class="rx-tbl rx-snap"><tbody><tr><th>P/E TTM</th><td class="kc-num">${xf(lv.pe_ttm)}</td></tr><tr><th>P/B</th><td class="kc-num">${xf(lv.pb, 2)}</td></tr><tr><th>Vốn hóa (tỷ đồng)</th><td class="kc-num">${mc ? nf(mc.market_cap_bn) : NA}</td></tr>
     <tr><th>P/RNAV ${flag('estimate')}</th><td class="kc-num">${rn ? xf(rn.p_rnav, 2) + ` <small>${esc(rn.as_of)} · ${srcA(rn.source_id, 'nguồn CTCK')}</small>` : NA}</td></tr><tr><th>Ngày số liệu</th><td class="kc-num">${lv.as_of ? esc(PL(lv.as_of.slice(0, 7) === lv.as_of ? lv.as_of : lv.as_of)) : NA}</td></tr></tbody></table></div>`;
-  g.append(card('Chỉ số định giá ' + esc(st.tk), '', snap, srcList(M.map(r => r.source_id), 3)));
+  const cards = [card('Chỉ số định giá ' + esc(st.tk), '', snap, srcList(M.map(r => r.source_id), 3))];
   const ys = [...new Set(dv.map(r => r.dividend_year || String(r.ex_date).slice(0, 4)))].sort(), by = y => dv.filter(r => String(r.dividend_year || String(r.ex_date).slice(0, 4)) === y).reduce((s, r) => s + r.cash_dps_vnd, 0);
-  g.append(mkChart('P/E, P/B lịch sử', 'lần', vs.map(r => my(r.as_of)), [line('P/E TTM', vs.map(r => (fin(r.pe_ttm) && r.pe_ttm > 0 && r.pe_ttm < 200 ? r.pe_ttm : null)), C.blue), line('P/B', vs.map(r => (fin(r.pb) ? r.pb : null)), C.teal, {yAxisID: 'y1'})], {x: true, d: 1, y1: true, y1x: true, src: srcList(vs.map(r => r.source_id), 2)}),
-    mkChart('Cổ tức tiền mặt', 'đồng/cổ phiếu, theo năm', ys, ys.length ? [bar('Cổ tức tiền mặt', ys.map(by), C.blue)] : [], {src: srcList(dv.map(r => r.source_id), 2)}));
-  box.append(g); return box;
+  cards.push(mkChart('P/E, P/B lịch sử', 'lần', vs.map(r => my(r.as_of)), [line('P/E TTM', vs.map(r => (fin(r.pe_ttm) && r.pe_ttm > 0 && r.pe_ttm < 200 ? r.pe_ttm : null)), C.blue), line('P/B', vs.map(r => (fin(r.pb) ? r.pb : null)), C.teal, {yAxisID: 'y1'})], {x: true, d: 1, y1: true, y1x: true, src: srcList(vs.map(r => r.source_id), 2)}),
+    mkChart('Cổ tức tiền mặt', 'đồng/cổ phiếu, theo năm', ys, ys.length ? [bar('Cổ tức tiền mặt', ys.map(by), C.blue)] : [], {src: srcList(dv.map(r => r.source_id), 2), hint: 'Cần: lịch sử chia cổ tức'}));
+  addCards(box, g, cards); return box;
 }
 
 /* ---------- Chỉ số riêng ---------- */
@@ -486,8 +511,8 @@ function customBlock(co) {
   });
   if (st.tk === 'NVL') { const D = debtRows().filter(r => r.instrument === 'bond' && fin(r.outstanding_bn)), rs = D.filter(r => r.restructured === true).reduce((s, r) => s + r.outstanding_bn, 0), all = D.reduce((s, r) => s + r.outstanding_bn, 0);
     g.append(card('Trái phiếu đã tái cơ cấu', 'tỷ đồng', `<div class="tbl-wrap"><table class="rx-tbl rx-snap"><tbody><tr><th>Đã tái cơ cấu</th><td class="kc-num">${D.length ? nf(rs) : NA}</td></tr><tr><th>Tổng dư nợ trái phiếu</th><td class="kc-num">${D.length ? nf(all) : NA}</td></tr><tr><th>Tỷ trọng</th><td class="kc-num">${D.length && all > 0 ? pf(rs / all) : NA}</td></tr></tbody></table></div>`, srcList(D.map(r => r.source_id)))); }
-  if (g.children.length) box.append(g); else box.append(el('p', 'kc-gap', `Chưa có số công bố cho chỉ số riêng của ${esc(st.tk)}.`));
-  return box;
+  if (!g.children.length) return thin('Chỉ số riêng của ' + esc(st.tk), CUSTOM[st.tk] ? 'Cần: ' + CUSTOM[st.tk] : '', 'custom');
+  addCards(box, g, [...g.children]); return box;
 }
 
 /* ---------- Nguồn và giới hạn ---------- */
