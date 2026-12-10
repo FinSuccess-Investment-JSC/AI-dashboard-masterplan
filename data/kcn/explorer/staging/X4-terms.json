@@ -1,0 +1,173 @@
+{
+ "projects": [
+  {
+   "project_id": "long-duc-2",
+   "operation_term_to": 2075,
+   "operation_term_note": "50 năm kể từ ngày chấp thuận chủ trương đầu tư 11/02/2025 -> 2075 (tính: 2025+50). Nguồn x4-sip-bctn-2024 tr.30; chưa có số văn bản trong nguồn."
+  },
+  {
+   "project_id": "tan-tao",
+   "operation_term_to": 2047,
+   "operation_term_note": "HEPZA ghi thời hạn KCN Tân Tạo 17/6/2047 (KCN hiện hữu). x4-hepza-tan-tao"
+  },
+  {
+   "project_id": "hiep-phuoc-2",
+   "operation_term_to": 2058,
+   "operation_term_note": "HEPZA ghi thời hạn KCN Hiệp Phước (diện tích 597 ha = giai đoạn 2) đến 23/9/2058. x4-hepza-hiep-phuoc. Không áp cho GĐ1 (311 ha) vì trang không tách giai đoạn."
+  },
+  {
+   "project_id": "tan-phu-trung",
+   "operation_term_to": 2054,
+   "operation_term_note": "HEPZA ghi thời hạn KCN Tân Phú Trung 16/12/2054. x4-hepza-tan-phu-trung"
+  },
+  {
+   "project_id": "dong-nam-cu-chi",
+   "operation_term_to": 2058,
+   "operation_term_note": "HEPZA ghi thời hạn KCN Đông Nam 29/12/2058. x4-hepza-dong-nam"
+  },
+  {
+   "project_id": "giang-dien",
+   "operation_term_to": 2058,
+   "operation_term_note": "Trang investvietnam.gov.vn ghi thời hạn thuê lại đất tối thiểu 'Until August 08, 2058' (không có số văn bản). x4-investvn-giang-dien"
+  },
+  {
+   "project_id": "trang-due-3",
+   "operation_term_to": 2075,
+   "operation_term_note": "QĐ 86/QĐ-TTg 14/01/2025: 50 năm kể từ ngày có quyết định chấp thuận chủ trương đầu tư -> 2075 (2025+50). x4-ttg-86-2025"
+  },
+  {
+   "project_id": "bac-dong-phu-mr",
+   "operation_term_to": 2059,
+   "operation_term_note": "QĐ 145/QĐ-TTg 16/01/2025: thời hạn hoạt động từ 16/01/2025 đến 23/11/2059. x4-dnhn-bdp-gd2"
+  }
+ ],
+ "project_landbank_snapshots": [
+  {
+   "project_id": "tan-tao",
+   "period": "2026",
+   "source_id": "x4-hepza-tan-tao",
+   "page": null,
+   "quote": "Cho thuê đất ... Thời gian thuê ~300 USD/m2",
+   "data_type": "estimate",
+   "rent_usd_m2_term": 300,
+   "note": "HEPZA, trang KCN Tân Tạo; không ghi ngày cập nhật, không ghi thời hạn thuê cụ thể (chu kỳ còn lại).",
+   "definition": null
+  },
+  {
+   "project_id": "hiep-phuoc-2",
+   "period": "2026",
+   "source_id": "x4-hepza-hiep-phuoc",
+   "page": null,
+   "quote": "Cho thuê đất ... Thời gian thuê ~250 - 255 USD/m2",
+   "data_type": "estimate",
+   "rent_usd_m2_term": 250,
+   "note": "HEPZA, trang KCN Hiệp Phước (597 ha); khoảng 250-255 USD/m2, ghi cận dưới; không ghi ngày cập nhật.",
+   "definition": null
+  },
+  {
+   "project_id": "dong-nam-cu-chi",
+   "period": "2026",
+   "source_id": "x4-hepza-dong-nam",
+   "page": null,
+   "quote": "Cho thuê đất ... Thời gian thuê ~260 USD/m2",
+   "data_type": "estimate",
+   "rent_usd_m2_term": 260,
+   "note": "HEPZA, trang KCN Đông Nam; không ghi ngày cập nhật.",
+   "definition": null
+  },
+  {
+   "project_id": "khai-quang",
+   "period": "2026",
+   "source_id": "x4-investvn-khai-quang",
+   "page": null,
+   "quote": "Cost Land_lease 70 USD/m2",
+   "data_type": "estimate",
+   "rent_usd_m2_term": 70,
+   "note": "investvietnam.gov.vn không ghi ngày và không ghi thời hạn thuê; độ tin cậy thấp, đối chiếu thêm.",
+   "definition": null
+  }
+ ],
+ "data_sources": [
+  {
+   "source_id": "x4-hepza-tan-tao",
+   "title": "HEPZA - Khu công nghiệp Tân Tạo (thông tin KCN)",
+   "publisher": "Ban quản lý các Khu chế xuất và Công nghiệp TP.HCM (HEPZA)",
+   "doc_type": "gov",
+   "url": "https://hepza.hochiminhcity.gov.vn/vn/khu-cong-nghiep-tan-tao",
+   "published": null,
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-hepza-hiep-phuoc",
+   "title": "HEPZA - Khu công nghiệp Hiệp Phước (thông tin KCN)",
+   "publisher": "Ban quản lý các Khu chế xuất và Công nghiệp TP.HCM (HEPZA)",
+   "doc_type": "gov",
+   "url": "https://hepza.hochiminhcity.gov.vn/vn/khu-cong-nghiep-hiep-phuoc",
+   "published": null,
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-hepza-tan-phu-trung",
+   "title": "HEPZA - Khu công nghiệp Tân Phú Trung (thông tin KCN)",
+   "publisher": "Ban quản lý các Khu chế xuất và Công nghiệp TP.HCM (HEPZA)",
+   "doc_type": "gov",
+   "url": "https://hepza.hochiminhcity.gov.vn/vn/khu-cong-nghiep-tan-phu-trung",
+   "published": null,
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-hepza-dong-nam",
+   "title": "HEPZA - Khu công nghiệp Đông Nam (thông tin KCN)",
+   "publisher": "Ban quản lý các Khu chế xuất và Công nghiệp TP.HCM (HEPZA)",
+   "doc_type": "gov",
+   "url": "https://hepza.hochiminhcity.gov.vn/vn/khu-cong-nghiep-dong-nam",
+   "published": null,
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-sip-bctn-2024",
+   "title": "Báo cáo thường niên 2024 - CTCP Đầu tư Sài Gòn VRG (SIP)",
+   "publisher": "CTCP Đầu tư Sài Gòn VRG",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2024/BCTN/VN/SIP_Baocaothuongnien_2024.pdf",
+   "published": "2025",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-ttg-86-2025",
+   "title": "Quyết định 86/QĐ-TTg ngày 14/01/2025 chủ trương đầu tư KCN Tràng Duệ 3 (đăng trên LuatVietnam)",
+   "publisher": "Thủ tướng Chính phủ / LuatVietnam",
+   "doc_type": "gov",
+   "url": "https://luatvietnam.vn/dau-tu/quyet-dinh-86-qd-ttg-2025-chu-truong-xay-dung-ket-cau-ha-tang-khu-cong-nghiep-trang-due-3-386011-d1.html",
+   "published": "2025-01-14",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-dnhn-bdp-gd2",
+   "title": "Bình Phước chấp thuận chủ trương đầu tư dự án KCN Bắc Đồng Phú giai đoạn 2",
+   "publisher": "Doanh nghiệp & Hội nhập",
+   "doc_type": "news",
+   "url": "https://doanhnghiephoinhap.vn/binh-phuoc-chap-thuan-chu-truong-dau-tu-du-an-kcn-bac-dong-phu-giai-doan-2-93485.html",
+   "published": "2025-01-17",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-investvn-giang-dien",
+   "title": "Giang Dien Industrial Park - Cổng thông tin xúc tiến đầu tư (investvietnam.gov.vn)",
+   "publisher": "Bộ Tài chính / Cục Đầu tư nước ngoài",
+   "doc_type": "gov",
+   "url": "https://investvietnam.gov.vn/en/industrial-zones.pd/giang-dien-industrial-park.html",
+   "published": null,
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-investvn-khai-quang",
+   "title": "Khai Quang Industrial Park - Cổng thông tin xúc tiến đầu tư (investvietnam.gov.vn)",
+   "publisher": "Bộ Tài chính / Cục Đầu tư nước ngoài",
+   "doc_type": "gov",
+   "url": "https://investvietnam.gov.vn/en/industrial-zones.pd/khai-quang-industrial-park.html",
+   "published": null,
+   "accessed": "2026-12-10"
+  }
+ ]
+}

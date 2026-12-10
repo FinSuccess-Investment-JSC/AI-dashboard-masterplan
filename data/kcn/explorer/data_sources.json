@@ -2134,6 +2134,195 @@
    "published": "2026-05-27",
    "doc_type": "bao-cao-CTCK",
    "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "idc-vietcap-20260828",
+   "title": "IDC - Doanh số cho thuê đất KCN duy trì đúng kế hoạch (Báo cáo Gặp gỡ NĐT)",
+   "publisher": "Vietcap",
+   "doc_type": "broker",
+   "url": "https://www.vietcap.com.vn/",
+   "published": "2026-08-28",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "idc-vcbs-20260911",
+   "title": "IDC 07.09.2026 - Giai đoạn cải thiện dòng tiền",
+   "publisher": "VCBS",
+   "doc_type": "broker",
+   "url": "https://www.vcbs.com.vn/",
+   "published": "2026-09-11",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "szc-vfs-20261106",
+   "title": "SZC - Cập nhật kết quả kinh doanh 9T/2026",
+   "publisher": "VFS (Chứng khoán Nhất Việt)",
+   "doc_type": "broker",
+   "url": "https://www.vfs.com.vn/",
+   "published": "2026-11-06",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vgc-vietcap-20261026",
+   "title": "VGC - LNST-CĐTS quý 3 tăng gấp 5 lần YoY nhờ biên lợi nhuận KCN cao (Báo cáo KQKD)",
+   "publisher": "Vietcap",
+   "doc_type": "broker",
+   "url": "https://www.vietcap.com.vn/",
+   "published": "2026-10-26",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vgc-vietcap-20260511",
+   "title": "VGC - Triển vọng doanh số bán hàng & bàn giao KCN năm 2026 tích cực",
+   "publisher": "Vietcap",
+   "doc_type": "broker",
+   "url": "https://www.vietcap.com.vn/",
+   "published": "2026-05-11",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "sip-kbsv-20260619",
+   "title": "SIP - Doanh số cho thuê đất KCN hồi phục mạnh",
+   "publisher": "KBSV",
+   "doc_type": "broker",
+   "url": "https://www.kbsec.com.vn/",
+   "published": "2026-06-19",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "sip-vietcap-20260720",
+   "title": "SIP [MUA +31,9%] - Cập nhật",
+   "publisher": "Vietcap",
+   "doc_type": "broker",
+   "url": "https://www.vietcap.com.vn/",
+   "published": "2026-07-20",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "ntc-nhsv-20260807",
+   "title": "NTC - Viên ngọc thô bị lãng quên",
+   "publisher": "NHSV",
+   "doc_type": "broker",
+   "url": "https://www.nhsv.vn/",
+   "published": "2026-08-07",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "ntc-tcbs-20260716",
+   "title": "NTC - Báo cáo cập nhật KQKD Q2/2026",
+   "publisher": "TCBS",
+   "doc_type": "broker",
+   "url": "https://www.tcbs.com.vn/",
+   "published": "2026-07-16",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "lhg-vds-20260626",
+   "title": "LHG - Nhà xưởng trở thành một trong các trụ cột mới của doanh nghiệp",
+   "publisher": "VDS (Rồng Việt)",
+   "doc_type": "broker",
+   "url": "https://www.vdsc.com.vn/",
+   "published": "2026-06-26",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "lhg-dsc-20260824",
+   "title": "LHG (Q2/2026): Khoảng trống tăng trưởng hiện hữu",
+   "publisher": "DSC",
+   "doc_type": "broker",
+   "url": "https://www.dsc.com.vn/",
+   "published": "2026-08-24",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "tid-nqdhdcd-20260605",
+   "title": "Nghị quyết ĐHĐCĐ thường niên năm 2026 (tr.80-81)",
+   "publisher": "CTCP Tổng Công ty Tín Nghĩa",
+   "doc_type": "CBTT",
+   "url": "https://finance.vietstock.vn/TID/tai-lieu.htm",
+   "published": "2026-06-05",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-hepza-tan-tao",
+   "title": "HEPZA - Khu công nghiệp Tân Tạo (thông tin KCN)",
+   "publisher": "Ban quản lý các Khu chế xuất và Công nghiệp TP.HCM (HEPZA)",
+   "doc_type": "gov",
+   "url": "https://hepza.hochiminhcity.gov.vn/vn/khu-cong-nghiep-tan-tao",
+   "published": null,
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-hepza-hiep-phuoc",
+   "title": "HEPZA - Khu công nghiệp Hiệp Phước (thông tin KCN)",
+   "publisher": "Ban quản lý các Khu chế xuất và Công nghiệp TP.HCM (HEPZA)",
+   "doc_type": "gov",
+   "url": "https://hepza.hochiminhcity.gov.vn/vn/khu-cong-nghiep-hiep-phuoc",
+   "published": null,
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-hepza-tan-phu-trung",
+   "title": "HEPZA - Khu công nghiệp Tân Phú Trung (thông tin KCN)",
+   "publisher": "Ban quản lý các Khu chế xuất và Công nghiệp TP.HCM (HEPZA)",
+   "doc_type": "gov",
+   "url": "https://hepza.hochiminhcity.gov.vn/vn/khu-cong-nghiep-tan-phu-trung",
+   "published": null,
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-hepza-dong-nam",
+   "title": "HEPZA - Khu công nghiệp Đông Nam (thông tin KCN)",
+   "publisher": "Ban quản lý các Khu chế xuất và Công nghiệp TP.HCM (HEPZA)",
+   "doc_type": "gov",
+   "url": "https://hepza.hochiminhcity.gov.vn/vn/khu-cong-nghiep-dong-nam",
+   "published": null,
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-sip-bctn-2024",
+   "title": "Báo cáo thường niên 2024 - CTCP Đầu tư Sài Gòn VRG (SIP)",
+   "publisher": "CTCP Đầu tư Sài Gòn VRG",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2024/BCTN/VN/SIP_Baocaothuongnien_2024.pdf",
+   "published": "2025",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-ttg-86-2025",
+   "title": "Quyết định 86/QĐ-TTg ngày 14/01/2025 chủ trương đầu tư KCN Tràng Duệ 3 (đăng trên LuatVietnam)",
+   "publisher": "Thủ tướng Chính phủ / LuatVietnam",
+   "doc_type": "gov",
+   "url": "https://luatvietnam.vn/dau-tu/quyet-dinh-86-qd-ttg-2025-chu-truong-xay-dung-ket-cau-ha-tang-khu-cong-nghiep-trang-due-3-386011-d1.html",
+   "published": "2025-01-14",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-dnhn-bdp-gd2",
+   "title": "Bình Phước chấp thuận chủ trương đầu tư dự án KCN Bắc Đồng Phú giai đoạn 2",
+   "publisher": "Doanh nghiệp & Hội nhập",
+   "doc_type": "news",
+   "url": "https://doanhnghiephoinhap.vn/binh-phuoc-chap-thuan-chu-truong-dau-tu-du-an-kcn-bac-dong-phu-giai-doan-2-93485.html",
+   "published": "2025-01-17",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-investvn-giang-dien",
+   "title": "Giang Dien Industrial Park - Cổng thông tin xúc tiến đầu tư (investvietnam.gov.vn)",
+   "publisher": "Bộ Tài chính / Cục Đầu tư nước ngoài",
+   "doc_type": "gov",
+   "url": "https://investvietnam.gov.vn/en/industrial-zones.pd/giang-dien-industrial-park.html",
+   "published": null,
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "x4-investvn-khai-quang",
+   "title": "Khai Quang Industrial Park - Cổng thông tin xúc tiến đầu tư (investvietnam.gov.vn)",
+   "publisher": "Bộ Tài chính / Cục Đầu tư nước ngoài",
+   "doc_type": "gov",
+   "url": "https://investvietnam.gov.vn/en/industrial-zones.pd/khai-quang-industrial-park.html",
+   "published": null,
+   "accessed": "2026-12-10"
   }
  ]
 }
