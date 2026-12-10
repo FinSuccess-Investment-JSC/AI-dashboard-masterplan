@@ -24,7 +24,7 @@ SEL = {
     'active_cls': ('aria-pressed', 'aria-selected', 'class'),  # dấu hiệu nút đang bật
 }
 BLOCKS = ['selector', 'kpi', 'map', 'breakdown', 'projects', 'pipeline', 'legal',
-          'operations', 'financials', 'debt', 'valuation', 'custom', 'sources']
+          'products', 'operations', 'financials', 'debt', 'valuation', 'custom', 'sources']
 UNITS = ['units', 'nsa', 'gdv']
 BASES = ['gross', 'owner']
 
@@ -84,6 +84,11 @@ def check_toggles(pg, t):
             if not is_on(pg, s): bad.append(f'toggle {kind}={v} không bật')
             after = pg.evaluate("() => document.querySelector('%s').innerText.length" % SEL['root'])
             if before < 50 or after < 50: bad.append(f'toggle {kind}={v} làm trống khối')
+    for v in ('units', 'nsa'):  # chế độ xem khối Danh mục sản phẩm (nếu mã có số)
+        s = f'[data-rx-pu="{v}"]'
+        if pg.query_selector(s):
+            pg.click(s); pg.wait_for_timeout(250)
+            if not is_on(pg, s) or not pg.query_selector(SEL['block'].format(b='products')): bad.append(f'toggle products={v} lỗi')
     return bad
 
 

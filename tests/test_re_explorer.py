@@ -290,6 +290,76 @@ class GdvAndCustomMetrics(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+class ProjectProducts(unittest.TestCase):
+    """Bảng project_products (cơ cấu sản phẩm theo dự án)."""
+
+    def pp(self, **kw):
+        pid = B.load('projects')[0]['project_id']
+        sid = B.load('data_sources')[0]['source_id']
+        return {'project_id': pid, 'period': '2025-Q2', 'published': '2026-01-01', 'product_type': 'apartment', 'product_label': 'zz-test', 'units_total': 100,
+                'data_type': 'actual', 'source_id': sid, 'quote': 'x', **kw}
+
+    def run_(self, rows):
+        rc, issues, _ = run_build(None, {'project_products': rows})
+        return rc, {i['code'] for i in issues if i['level'] == 'error'}, {i['code'] for i in issues if i['level'] == 'warn'}
+
+    def test_clean_row_ok(self):
+        rc, errs, _ = self.run_([self.pp()])
+        self.assertEqual((rc, errs), (0, set()))
+
+    def test_duplicate_key(self):
+        self.assertIn('E_DUP_PRODUCT', self.run_([self.pp(), self.pp()])[1])
+
+    def test_unknown_project_and_source(self):
+        self.assertIn('E_PRODUCT_PID', self.run_([self.pp(project_id='zz-none')])[1])
+        self.assertIn('E_SRC_REF', self.run_([self.pp(source_id='zz-none')])[1])
+
+    def test_type_zero_negative_published(self):
+        self.assertIn('E_PRODUCT_TYPE', self.run_([self.pp(product_type='x')])[1])
+        self.assertIn('E_ZERO', self.run_([self.pp(units_total=0)])[1])
+        self.assertIn('E_NEG', self.run_([self.pp(units_total=-1)])[1])
+        self.assertIn('E_PUBLISHED', self.run_([self.pp(published='2025-01-01')])[1])
+
+    def test_sold_over_launched_is_warning(self):
+        rc, errs, warns = self.run_([self.pp(units_launched=10, units_sold=20)])
+        self.assertEqual((rc, errs), (0, set()))
+        self.assertIn('W_PRODUCT_SOLD', warns)
+
+    def test_sum_vs_total(self):
+        ok = [self.pp(product_type='total', product_label='Tổng', units_total=100), self.pp(product_label='a', units_total=60), self.pp(product_label='b', product_type='villa', units_total=40)]
+        self.assertNotIn('W_PRODUCT_SUM', self.run_(ok)[2])
+        bad = [ok[0], ok[1], {**ok[2], 'units_total': 10}]
+        self.assertIn('W_PRODUCT_SUM', self.run_(bad)[2])
+        other_src = [ok[0], {**ok[1], 'source_id': B.load('data_sources')[1]['source_id']}]  # khác nguồn: không đối soát
+        self.assertNotIn('W_PRODUCT_SUM', self.run_(other_src)[2])
+
+    def test_merge_staging_filters_and_sources(self):
+        d = Path(tempfile.mkdtemp())
+        try:
+            (d / 'staging').mkdir()
+            B.save('projects', [{'project_id': 'p1'}], d)
+            B.save('data_sources', [{'source_id': 'a', 'url': 'https://x', 'title': 'cũ'}], d)
+            row = {'project_id': 'p1', 'period': '2025', 'product_type': 'total', 'product_label': 'T', 'units_total': 5, 'source_id': 'a'}
+            doc = {'table': 'project_products', 'rows': [row, {**row, 'project_id': 'zz'}, {**row, 'product_label': 'U', 'source_id': 'nope'}],
+                   'data_sources': [{'source_id': 'a', 'url': 'https://x', 'title': 'đầy đủ hơn', 'publisher': 'P'}]}
+            (d / 'staging' / 'P.json').write_text(json.dumps(doc), encoding='utf-8')
+            B.merge_staging(d)
+            self.assertEqual(len(B.load('project_products', d)), 1)
+            self.assertEqual(B.load('data_sources', d)[0]['publisher'], 'P')
+            B.merge_staging(d)  # chạy lại: không nhân đôi
+            self.assertEqual(len(B.load('project_products', d)), 1)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_real_data(self):
+        X = load_js()
+        rows = X['tables']['project_products']
+        self.assertEqual(X['meta']['counts']['project_products'], len(rows))
+        self.assertGreaterEqual(len(rows), 100)
+        pids = {p['project_id'] for p in X['tables']['projects']}
+        self.assertTrue(all(r['project_id'] in pids for r in rows))
+
+
 class OverlayAndMerge(unittest.TestCase):
     """Cột nhập tay của bảng sinh tự động (overlay), gộp source_ids, thay dòng nợ trùng."""
 

@@ -26,7 +26,7 @@ LISTING = ROOT / 'data/realestate/map/listing.json'
 
 TABLES = ['companies', 'projects', 'project_ownership', 'project_inventory_snapshots', 'project_legal_milestones',
           'project_sales_metrics', 'company_financials', 'company_segment_financials', 'company_debt_schedule',
-          'company_market_metrics', 'data_sources', 'company_custom_metrics']
+          'company_market_metrics', 'data_sources', 'company_custom_metrics', 'project_products']
 AUTO_TABLES = {'company_financials', 'company_market_metrics'}  # sinh tự động: staging chỉ nạp cột nhập tay qua overlay (scripts/re_explorer_overlay.py)
 KEYS = {
     'companies': ('ticker',), 'projects': ('project_id',), 'project_ownership': ('project_id', 'ticker', 'entity'),
@@ -37,7 +37,10 @@ KEYS = {
     'company_segment_financials': ('ticker', 'period', 'basis', 'segment'),
     'company_debt_schedule': ('ticker', 'instrument', 'code', 'maturity_date', 'period'),
     'company_market_metrics': ('ticker', 'as_of'), 'data_sources': ('source_id',),
-    'company_custom_metrics': ('ticker', 'period', 'basis', 'metric_key', 'label')}
+    'company_custom_metrics': ('ticker', 'period', 'basis', 'metric_key', 'label'),
+    'project_products': ('project_id', 'period', 'product_type', 'product_label', 'source_id')}
+PRODUCT_TYPES = {'apartment', 'lowrise', 'villa', 'shophouse', 'land_plot', 'condotel', 'social_housing', 'commercial', 'other', 'total'}
+PRODUCT_NUM = ['units_total', 'units_launched', 'units_sold', 'units_remaining', 'units_unlaunched', 'nsa_m2', 'avg_price_mn_m2']
 
 CORE21 = ['VHM', 'NVL', 'KDH', 'NLG', 'DXG', 'PDR', 'DIG', 'CEO', 'HDG', 'HDC', 'NTL', 'TCH', 'VPI', 'AGG', 'TAL', 'KOS', 'NRC', 'SCR', 'LDG', 'DPG', 'NBB']
 EXTRA = ['SJS', 'IJC', 'KHG', 'HQC', 'HPX', 'NHA', 'TIG', 'CRE', 'DXS', 'VRE', 'QCG']
@@ -350,14 +353,77 @@ def _dedupe_debt(rows, new_rows):
     return [r for i, r in enumerate(rows) if i not in drop], len(drop)
 
 
+def _fullness(s):
+    return sum(1 for v in s.values() if v not in (None, '', []))
+
+
+def merge_products(files, d):
+    """Gộp staging bảng project_products (file dạng {table, rows, data_sources, ...}). Trả (số dòng nạp, danh sách dòng loại, cảnh báo nguồn)."""
+    srcs = {s['source_id']: s for s in load('data_sources', d) if s.get('source_id')}
+    warns, staged_src, staged_rows = [], {}, []
+    for f in files:
+        j = json.loads(f.read_text(encoding='utf-8'))
+        if not isinstance(j, dict) or j.get('table') != 'project_products':
+            continue
+        for s in j.get('data_sources') or []:
+            sid = s.get('source_id')
+            if not sid:
+                continue
+            if sid in staged_src and staged_src[sid] != s:
+                keep = s if _fullness(s) > _fullness(staged_src[sid]) else staged_src[sid]
+                warns.append(f'nguồn {sid} khác nội dung giữa các file staging (nay {f.name}); giữ bản đầy đủ hơn')
+                staged_src[sid] = keep
+            else:
+                staged_src.setdefault(sid, s)
+        staged_rows += [(f.name, r) for r in j.get('rows') or []]
+    for sid, s in staged_src.items():
+        old = srcs.get(sid)
+        if old is not None and old != s:
+            if _fullness(s) > _fullness(old):
+                srcs[sid] = s
+            warns.append(f'nguồn {sid} đã có trong data_sources với nội dung khác; giữ bản đầy đủ hơn ({"mới" if srcs[sid] is s else "cũ"})')
+        elif old is None:
+            srcs[sid] = s
+    pids = {p.get('project_id') for p in load('projects', d)}
+    cur = {tuple(str(r.get(k)) for k in KEYS['project_products']): r for r in load('project_products', d)}
+    rejected, ok = [], 0
+    norm_rows([x for _, x in staged_rows])
+    for fn, r in staged_rows:
+        why = []
+        if r.get('project_id') not in pids:
+            why.append('project_id không có trong projects')
+        if not r.get('source_id') or r['source_id'] not in srcs:
+            why.append('source_id thiếu hoặc không có trong data_sources')
+        if why:
+            rejected.append({'file': fn, 'project_id': r.get('project_id'), 'product_label': r.get('product_label'), 'source_id': r.get('source_id'), 'why': '; '.join(why)})
+            continue
+        cur[tuple(str(r.get(k)) for k in KEYS['project_products'])] = r
+        ok += 1
+    if staged_src:
+        save('data_sources', list(srcs.values()), d)
+    if staged_rows or cur:
+        save('project_products', list(cur.values()), d)
+    return ok, rejected, warns
+
+
 def merge_staging(d=None, tables=None, only=None):
     d = d or DIR
     files = sorted(f for f in (d / 'staging').glob('*.json') if not only or f.name in only)
     if not files:
         print('Không có file staging.')
         return
+    pfiles = [f for f in files if json.loads(f.read_text(encoding='utf-8')).get('table') == 'project_products'] if (not tables or 'project_products' in tables) else []
+    if pfiles:
+        ok, rej, warns = merge_products(pfiles, d)
+        print(f'project_products: nạp {ok} dòng, loại {len(rej)}; cảnh báo nguồn {len(warns)}')
+        for x in rej + warns:
+            print('  ', x)
+    pset = {f.name for f in pfiles}
+    files = [f for f in files if f.name not in pset]  # file P12 đã xử lý riêng (kể cả data_sources bên trong)
     for t in TABLES:
         if tables and t not in tables:
+            continue
+        if t == 'project_products':
             continue
         if t in AUTO_TABLES:  # nạp qua overlay (re_explorer_overlay), không ghi đè bảng sinh tự động
             staged = []
@@ -596,6 +662,42 @@ def build(check_only=False, d=None, out=None, qa_out=None):
             warn('W_QUOTE', 'số actual chưa có đoạn trích', row=ident(r))
         if fin(r.get('unbilled_bn')) and not r.get('definition'):
             warn('W_DEF', 'unbilled_bn thiếu definition (không đánh đồng với người mua trả tiền trước)', row=ident(r))
+
+    seen_pp, grp = set(), {}
+    for r in T['project_products']:
+        k = tuple(str(r.get(x)) for x in KEYS['project_products'])
+        if k in seen_pp:
+            err('E_DUP_PRODUCT', 'project_products: trùng khóa project_id+period+product_type+product_label+source_id', row=ident(r))
+        seen_pp.add(k)
+        if r.get('project_id') not in proj:
+            err('E_PRODUCT_PID', f"project_products: project_id {r.get('project_id')} không có trong projects", row=ident(r))
+        if r.get('product_type') not in PRODUCT_TYPES:
+            err('E_PRODUCT_TYPE', f"project_products: product_type lạ {r.get('product_type')}", row=ident(r))
+        if not r.get('product_label'):
+            err('E_PRODUCT_LABEL', 'project_products: thiếu product_label', row=ident(r))
+        if not r.get('data_type'):
+            err('E_DTYPE', 'project_products: thiếu data_type', row=ident(r))
+        chk_period(r, 'project_products')
+        need_src(r, 'project_products')
+        chk_nums(r, PRODUCT_NUM, 'project_products')
+        if r.get('sale_basis') is not None and r['sale_basis'] not in SALE_BASIS:
+            err('E_SALE_BASIS', f"project_products: sale_basis lạ {r['sale_basis']}", row=ident(r))
+        for c in PRODUCT_NUM:
+            if r.get(c) == 0:
+                err('E_ZERO', f'project_products.{c} = 0: không có số thì để null', row=ident(r))
+        ul, us = r.get('units_launched'), r.get('units_sold')
+        if fin(ul) and fin(us) and us > ul * 1.0001:
+            warn('W_PRODUCT_SOLD', f'project_products: đã bán {us} > đã mở bán {ul}', row=ident(r))
+        if r.get('data_type') == 'actual' and not r.get('quote'):
+            warn('W_QUOTE', 'project_products: số actual chưa có đoạn trích', row=ident(r))
+        if r.get('data_type') in ('estimate', 'forecast') and not r.get('definition'):
+            warn('W_PRODUCT_DEF', 'project_products: số estimate/forecast nên có definition', row=ident(r))
+        grp.setdefault((r.get('project_id'), r.get('period'), r.get('source_id')), []).append(r)
+    for (pid, per, sid), rs in grp.items():  # đối soát cơ cấu với dòng tổng cùng dự án, kỳ, nguồn
+        tot = [x['units_total'] for x in rs if x.get('product_type') == 'total' and fin(x.get('units_total'))]
+        parts = [x['units_total'] for x in rs if x.get('product_type') != 'total' and fin(x.get('units_total'))]
+        if tot and parts and abs(sum(parts) - tot[0]) > 0.02 * tot[0]:
+            warn('W_PRODUCT_SUM', f'project_products: tổng các loại {sum(parts):g} ≠ dòng tổng {tot[0]:g} (lệch > 2%), {pid} {per} {sid}', project_id=pid, period=per, source_id=sid)
 
     for r in T['project_legal_milestones']:
         pid = r.get('project_id')

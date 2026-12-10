@@ -1,0 +1,188 @@
+{
+  "table": "project_products",
+  "ticker": "DXG",
+  "rows": [
+    {
+      "project_id": "dxg-prive",
+      "period": "2025",
+      "published": "2026-04-20",
+      "product_type": "apartment",
+      "product_label": "Căn hộ cao cấp",
+      "units_total": 3175,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Quy mô do công ty phân phối trong hệ sinh thái công bố.",
+      "data_type": "actual",
+      "source_id": "dxs-bctn-2025",
+      "quote": "3.175 căn hộ cao cấp",
+      "page": "PDF tr. 36–37, The Privé",
+      "note": null
+    },
+    {
+      "project_id": "dxg-prive",
+      "period": "2025",
+      "published": "2026-03-09",
+      "product_type": "apartment",
+      "product_label": "Căn hộ mở bán giai đoạn 1 (tháp 5–8)",
+      "units_total": null,
+      "units_launched": 1024,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Quy mô lô mở bán GĐ1; VNDIRECT mô tả đã bán hết, không xác định đặt cọc hay HĐMB.",
+      "data_type": "estimate",
+      "source_id": "vndirect-dxg-20260309",
+      "quote": "Giai đoạn 1 (1.024 căn) đã bán hết",
+      "page": "PDF tr. 15, Phụ lục 2",
+      "note": "Không cộng quy mô này vào 3.175 căn toàn dự án. VNDIRECT, 2026-03-09, DXG – Báo cáo cập nhật 09/03/2026."
+    },
+    {
+      "project_id": "dxg-gem-sky-world",
+      "period": "2025",
+      "published": "2026-03-09",
+      "product_type": "total",
+      "product_label": "Tổng sản phẩm",
+      "units_total": 4026,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Tổng số sản phẩm theo phạm vi công bố.",
+      "data_type": "estimate",
+      "source_id": "vndirect-dxg-20260309",
+      "quote": "4.026",
+      "page": "PDF tr. 15, Phụ lục 2",
+      "note": "Bảng gọi chung là số lượng sản phẩm; không gán hết cho đất nền. Nguồn nêu khoảng 60% đã bán và khoảng 50% bàn giao; không quy đổi ra căn. VNDIRECT, 2026-03-09, DXG – Báo cáo cập nhật 09/03/2026."
+    },
+    {
+      "project_id": "dxg-regal-legend",
+      "period": "2025",
+      "published": "2026-04-20",
+      "product_type": "apartment",
+      "product_label": "Căn hộ",
+      "units_total": 3300,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Quy mô sản phẩm do Đất Xanh Services công bố; chủ đầu tư ghi Regal Group.",
+      "data_type": "actual",
+      "source_id": "dxs-bctn-2025",
+      "quote": "3.300 căn hộ",
+      "page": "PDF tr. 36–37, Regal Legend",
+      "note": "Không dùng như hàng sở hữu trực tiếp của DXG; cần đối chiếu quyền lợi kinh tế ở tầng công ty."
+    },
+    {
+      "project_id": "dxg-regal-legend",
+      "period": "2025",
+      "published": "2026-04-20",
+      "product_type": "shophouse",
+      "product_label": "Shophouse",
+      "units_total": 317,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Quy mô sản phẩm do Đất Xanh Services công bố; chủ đầu tư ghi Regal Group.",
+      "data_type": "actual",
+      "source_id": "dxs-bctn-2025",
+      "quote": "317 shophouse",
+      "page": "PDF tr. 36–37, Regal Legend",
+      "note": "Không dùng như hàng sở hữu trực tiếp của DXG; cần đối chiếu quyền lợi kinh tế ở tầng công ty."
+    }
+  ],
+  "data_sources": [
+    {
+      "source_id": "dxs-bctn-2025",
+      "title": "Báo cáo thường niên 2025 – Các dự án tiêu biểu",
+      "publisher": "Đất Xanh Services",
+      "doc_type": "BCTN",
+      "url": "https://datxanhservices.vn/wp-content/uploads/2026/04/DXS-BCTN-2025-VN-Final.pdf#page=36",
+      "published": "2026-04-20",
+      "accessed": "2026-12-10"
+    },
+    {
+      "source_id": "vndirect-dxg-20260309",
+      "title": "DXG – Báo cáo cập nhật 09/03/2026",
+      "publisher": "VNDIRECT",
+      "doc_type": "broker",
+      "url": "https://www.vndirect.com.vn/vndirect-resource/nextcom/attachment/2026-03-09/DXG_BCCapnhat_20260309.pdf#page=15",
+      "published": "2026-03-09",
+      "accessed": "2026-12-10"
+    }
+  ],
+  "not_found": [
+    {
+      "project_id": "dxg-prive",
+      "missing": "units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "Đất Xanh Services 2026-04-20 – Báo cáo thường niên 2025 – Các dự án tiêu biểu | https://datxanhservices.vn/wp-content/uploads/2026/04/DXS-BCTN-2025-VN-Final.pdf#page=36 | https://www.vietcap.com.vn/en/research-center/dxg-buy-35-0-the-prive-handovers-in-h2-2027f-to-drive-sharp-profit-growth-update",
+      "note": "Chưa xác minh được các trường này bằng công bố có số tuyệt đối, khớp kỳ và phạm vi."
+    },
+    {
+      "project_id": "dxg-prive",
+      "missing": "Số HĐMB lũy kế cuối Q3/2026",
+      "tried": "https://www.vietcap.com.vn/en/research-center/dxg-buy-35-0-the-prive-handovers-in-h2-2027f-to-drive-sharp-profit-growth-update",
+      "note": "Vietcap ước ~50% căn đã presold và doanh số 4.700 tỷ đồng. Không nhân tỷ lệ với tổng căn."
+    },
+    {
+      "project_id": "dxg-prive",
+      "missing": "Số hợp đồng và giá bình quân theo loại",
+      "tried": "https://www.kisvn.vn/hoc-dau-tu/du-an-vhm-dxg-q3-2026",
+      "note": "KIS 03/11/2026. Số người mua trả tiền trước là ở cấp hợp nhất, chưa có số HĐMB riêng The Privé."
+    },
+    {
+      "project_id": "dxg-gem-sky-world",
+      "missing": "units_total, units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "VNDIRECT 2026-03-09 – DXG – Báo cáo cập nhật 09/03/2026 | https://www.vndirect.com.vn/vndirect-resource/nextcom/attachment/2026-03-09/DXG_BCCapnhat_20260309.pdf#page=15",
+      "note": "Mới có công bố tổng hoặc chỉ tiêu tiến độ. Chưa xác nhận được cơ cấu theo loại."
+    },
+    {
+      "project_id": "dxg-home-park-city",
+      "missing": "units_total, units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "https://cdn.24hmoney.vn/upload/file/2026-2/2026-04-02/no-name-1775074990.pdf#page=36",
+      "note": "Chưa có số công khai đủ điều kiện nhập cho đúng phạm vi và kỳ P12."
+    },
+    {
+      "project_id": "dxg-home-park-city",
+      "missing": "Số sản phẩm và NSA của chính dự án",
+      "tried": "https://cdn.24hmoney.vn/upload/file/2026-2/2026-04-02/no-name-1775074990.pdf#page=36",
+      "note": "Diện tích hợp tác phân phối không đồng nghĩa diện tích sàn bán toàn dự án."
+    },
+    {
+      "project_id": "dxg-regal-legend",
+      "missing": "units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "Đất Xanh Services 2026-04-20 – Báo cáo thường niên 2025 – Các dự án tiêu biểu | https://datxanhservices.vn/wp-content/uploads/2026/04/DXS-BCTN-2025-VN-Final.pdf#page=36",
+      "note": "Chưa xác minh được các trường này bằng công bố có số tuyệt đối, khớp kỳ và phạm vi."
+    },
+    {
+      "project_id": "dxg-green-vision",
+      "missing": "units_total, units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "BCTN DXG/DXS 2025; tìm kiếm Green Vision, GreenVission và Tầm Nhìn Xanh.",
+      "note": "Chưa có số công khai đủ điều kiện nhập cho đúng phạm vi và kỳ P12."
+    },
+    {
+      "project_id": "dxg-green-vision",
+      "missing": "Pháp nhân, dự án và chỉ tiêu căn",
+      "tried": "BCTN DXG/DXS 2025; tìm kiếm Green Vision, GreenVission và Tầm Nhìn Xanh.",
+      "note": "Chưa nối được tên trong danh mục với một hồ sơ dự án có quy mô."
+    }
+  ],
+  "new_projects_seen": []
+}
