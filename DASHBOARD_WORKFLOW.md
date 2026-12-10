@@ -972,3 +972,9 @@ Tab lớn Tài chính ngành của mọi ngành (trừ Ngân hàng, Chứng kho�
 - `SECTOR_PROFILES` trong `scripts/valuation_backtest.py`: mỗi ngành có `primary` (pe/pb/pe_norm/pb_resid), `primary_reason`, `descriptive_only`, `universe_notes`, rút từ đánh giá của các agent chuyên gia (không rút từ kết quả backtest). Ngành không khai báo giữ hành vi cũ (PRIMARY_PB → pb, còn lại pe). Primary: Bia, Bán lẻ, Dược, Xút-clo = pe_norm; Nông nghiệp = pb_resid; Viễn thông = pe nhưng `descriptive_only` (hạng "Descriptive Only"); Sữa giữ pe, hiển thị pe_norm song song.
 - Biến thể bỏ mã vốn hóa lớn nhất tại từng tháng (`pe_ex_top1`, `pb_ex_top1`, PIT, null khi rổ còn <3 mã), chỉ tạo khi mã lớn nhất >=40% ở tháng cuối hoặc >=50% trên 12 tháng. Tên mã/tỷ trọng ở `data_quality.concentration`. Giao diện: chip "Chỉ số chính", chip "Ngành ≈ MÃ xx%", nút xem chỉ số bỏ mã lớn nhất.
 - Giới hạn: pe_norm chỉ từ 2018-03 (~70 tháng percentile 60T), pb_resid Nông nghiệp 38 tháng; mô hình M0-M5 vẫn dùng percentile P/E, P/B (chưa dùng percentile primary mới); chuỗi phụ giảm độ phân giải để file không phình quá 35%. Không có ngành nào đổi hạng lên validated.
+
+## 80. Phương pháp luận v2 — RS ngành và vùng mua 3–6 tháng (11/12/2026)
+- Engine `vbt-3.0`: percentile PIT nghiêm ngặt, NAV ròng, hao hụt mẫu, Covid giữ trong kết quả chính, thang bằng chứng 6 mức, màu vùng trung tính, module RS ngành (`rs.js`, `window.VALUATION_RS`), mô hình M0–M-VOL, policy theo đợt tín hiệu. Chi tiết: `data/valuation-backtest/METHODOLOGY.md` mục v3.0.
+- Chu kỳ ngành: vùng chết theo MAD, pha "Ổn định", rổ tối thiểu 4 mã, Covid giữ trong kết quả chính (`sensitivity.no_covid`), từ "độc lập" đổi thành "đợt trạng thái"/"cửa sổ không chồng lấn".
+- Quy tắc UI: không dùng màu xanh/đỏ đậm cho vùng chưa đạt `oos_criteria`; luôn ghi n, số đợt, cấp PIT.
+- Cuối cùng: ngành nào cũng chưa đủ bằng chứng là kết quả hợp lệ. Tiêu chí δ, d, π_max chờ người dùng khóa.

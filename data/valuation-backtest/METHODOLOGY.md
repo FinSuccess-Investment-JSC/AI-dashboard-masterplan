@@ -159,3 +159,14 @@ Module: `scripts/valuation_triggers.py`, `scripts/valuation_models.py`, gọi t�
 ## v2.1 — Hồ sơ riêng từng ngành
 - `SECTOR_PROFILES`: chỉ số chính theo mô hình kinh doanh (pe_norm, pb_resid khi lợi nhuận chu kỳ mạnh), `descriptive_only`, `universe_notes`. Chọn theo logic kinh tế, không theo kết quả backtest.
 - `pe_ex_top1`/`pb_ex_top1`: định giá gộp sau khi bỏ mã vốn hóa lớn nhất tại đúng tháng t (không dùng dữ liệu tương lai); null khi còn <3 mã.
+
+## v3.0 — Phương pháp luận v2 (RS ngành và vùng mua 3–6 tháng, 11/12/2026)
+- **Percentile PIT nghiêm ngặt**: cửa sổ 60 tháng lịch trước t (không gồm t), mid-rank, phải đủ 60/60 giá trị hợp lệ, thiếu là N/A (không coi là 0). Hệ quả: mỗi ngành chỉ còn ~46–49 tháng có percentile (từ cuối 2022); OOS thường n=0.
+- **Kết quả theo NAV ròng**: R_net trừ phí mua/bán và thuế bán, excess = hiệu lợi suất net so với VN-Index (giá); p_abs, p_rel, p_down 10/15/20, MAE (theo đóng cửa, tách khỏi MDD), mean_win/mean_loss.
+- **Hao hụt mẫu** (`sample_attrition`): thô → PIT → warm-up → nhãn hoàn tất → test OOS; "đợt trạng thái" và "cửa sổ không chồng lấn" thay cho "episode độc lập".
+- **Covid/stress giữ trong kết quả chính**; `sensitivity.no_covid` là độ nhạy riêng.
+- **Thang bằng chứng 6 mức** (`evidence.ladder`): descriptive / exploratory_retro / oos_retro / oos_criteria / monitoring / insufficient. Tiêu chí δ, d, π_max chưa khóa (`criteria_locked:false`) nên không ngành nào đạt oos_criteria. PIT cấp 2 tối đa exploratory_retro; chỉ PIT cấp 1 mới đạt oos_retro.
+- **Màu vùng trung tính**: không còn tô xanh/cam theo win rate; xanh/đỏ đậm chỉ khi ladder = oos_criteria.
+- **RS ngành** (`data/valuation-backtest/rs.json`): RS 12–1 theo thứ hạng liên ngành, IC Spearman (bootstrap theo khối), danh mục tercile long-only; hiện nhãn "Thăm dò hồi cứu", IC 6T trung bình −0,046 (CI95 [−0,149; +0,065]).
+- **Mô hình** (`models2`): M0, M-RS, M-V, M-RSV, M-RSVC, M-VOL, hiện cả mô hình thua, Brier là chuẩn chính, Δ Brier ghép cặp với M0 kèm CI bootstrap khối. **Policy** (`policy`): tín hiệu khóa trước, một đợt tín hiệu/ngành, giữ 6 tháng; <5 đợt hoàn tất thì chưa đủ bằng chứng.
+- **Hạn chế**: PIT mới cấp 2–3 (ngày công bố ~60% có thực); NAV theo giá (không cổ tức); robust Z vẫn cửa sổ cũ; nguồn `_wi` chưa có trường pit/free_float; breadth và RS bỏ mã lớn nhất của RS chưa có.

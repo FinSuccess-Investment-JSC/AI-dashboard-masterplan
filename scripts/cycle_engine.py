@@ -5,7 +5,9 @@ Quy ước chung (ghi lại trong meta của từng ngành):
 - Kỳ tháng 'YYYY-MM', kỳ quý 'YYYYQn', ngày 'YYYY-MM-DD'.
 - Thiếu số là None, không bao giờ thay bằng 0, không nội suy qua kỳ trống.
 - Tăng trưởng 3 tháng = tổng 3 tháng / tổng đúng 3 tháng cùng kỳ năm trước - 1; hai cửa sổ phải đủ.
-- Pha dựa trên dấu của tăng trưởng (g) và hướng thay đổi so với `lag` kỳ trước (d = g_t - g_{t-lag}).
+- Pha dựa trên dấu của tăng trưởng (g) và hướng thay đổi so với `lag` kỳ trước (d = g_t - g_{t-lag}, đơn vị điểm %/100).
+- Vùng chết (deadband) theo thang robust: ngưỡng = k x MAD của g và của d chỉ fit trên dữ liệu ĐẾN kỳ đang xét (expanding,
+  không dùng tương lai); |d| trong vùng chết -> pha 'stable' (Ổn định) dù g cao hay thấp.
 - Ngày tín hiệu = ngày thông tin của kỳ đủ xác nhận; vào lệnh tại giá đóng cửa phiên giao dịch đầu tiên SAU ngày đó.
 """
 from __future__ import annotations
@@ -19,6 +21,7 @@ PHASES = {
     'expansion': 'Mở rộng',
     'slowdown': 'Giảm tốc',
     'contraction': 'Suy giảm',
+    'stable': 'Ổn định',
     'unclear': 'Chưa rõ pha',
 }
 IMPROVING = {'recovery', 'expansion'}
@@ -81,12 +84,57 @@ def yoy(series: dict, lag: int, step) -> dict:
 
 
 # ---------- pha ----------
-def classify(g, d, band_g=0.01, band_d=0.01):
-    """Pha từ tăng trưởng g và thay đổi d. Dao động quá nhỏ -> Chưa rõ."""
+# Cấu hình vùng chết mặc định (chốt TRƯỚC khi xem kết quả backtest; ghi vào config của output):
+#   k_g = k_d = 0,5 x MAD (MAD chưa nhân 1,4826 nên 0,5 x MAD ~ 0,34 sigma nếu phân phối chuẩn): đủ rộng để bỏ nhiễu
+#   dao động quanh 0 của d (khoảng một phần tư số tháng ở trạng thái Ổn định), hẹp hơn 1 sigma để không nuốt các
+#   chuyển pha thật; min_n = 12 quan sát (một năm) trước khi tin MAD, trước đó dùng ngưỡng cấu hình (fallback).
+DEADBAND_DEFAULT = {'method': 'mad', 'k_g': 0.5, 'k_d': 0.5, 'min_n': 12, 'floor_g': 0.0, 'floor_d': 0.0}
+
+
+def _median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def mad(xs):
+    """Median absolute deviation (chưa chuẩn hóa) của xs; None nếu rỗng."""
+    if not xs:
+        return None
+    m = _median(xs)
+    return _median([abs(x - m) for x in xs])
+
+
+def deadband_from_history(g_hist, d_hist, spec, fallback_g=0.01, fallback_d=0.01):
+    """Ngưỡng (db_g, db_d, method) chỉ từ lịch sử g, d ĐẾN kỳ đang xét.
+
+    spec['method'] == 'fixed': ngưỡng kinh tế khai trong config ngành (spec['g'], spec['d']).
+    spec['method'] == 'mad'  : max(floor, k x MAD) khi đủ min_n quan sát d; chưa đủ -> ngưỡng cấu hình (fallback), method 'config_fallback'.
+    """
+    spec = {**DEADBAND_DEFAULT, **(spec or {})}
+    if spec['method'] == 'fixed':
+        return spec.get('g', fallback_g), spec.get('d', fallback_d), 'fixed'
+    if len(d_hist) < spec['min_n'] or len(g_hist) < spec['min_n']:
+        return fallback_g, fallback_d, 'config_fallback'
+    return (max(spec['floor_g'], spec['k_g'] * mad(g_hist)), max(spec['floor_d'], spec['k_d'] * mad(d_hist)), 'mad_expanding')
+
+
+def classify(g, d, band_g=0.01, band_d=0.01, db_g=None, db_d=None):
+    """Pha từ tăng trưởng g và thay đổi d.
+
+    Chế độ cũ (db_d is None): dao động quá nhỏ (cả |g| < band_g và |d| < band_d) -> 'unclear'. Giữ để đọc/so dữ liệu cũ.
+    Chế độ vùng chết (db_d không None): thiếu g/d -> 'unclear'; |d| <= db_d -> 'stable' (Ổn định, dù g cao hay thấp);
+    còn lại 4 pha theo dấu g và dấu d. db_g chỉ được ghi lại (|g| <= db_g: ranh giới Mở rộng/Phục hồi hay Giảm tốc/Suy giảm mơ hồ)
+    nhưng KHÔNG đổi pha vì chế độ up/down chỉ phụ thuộc dấu d: cho g gần 0 thành 'unclear' sẽ mất tín hiệu mà không có lý do.
+    """
     if g is None or d is None:
         return 'unclear'
-    if abs(g) < band_g and abs(d) < band_d:
-        return 'unclear'
+    if db_d is None:
+        if abs(g) < band_g and abs(d) < band_d:
+            return 'unclear'
+    else:
+        if abs(d) <= db_d:
+            return 'stable'
     if g >= 0:
         return 'expansion' if d > 0 else 'slowdown'
     return 'recovery' if d > 0 else 'contraction'
@@ -97,21 +145,35 @@ def regime(phase):
 
 
 def phase_path(periods: list, g: dict, lag: int, step, known: dict, confirm: int = 2,
-               band_g=0.01, band_d=0.01) -> tuple[list, list]:
+               band_g=0.01, band_d=0.01, deadband=None) -> tuple[list, list]:
     """Trả (dòng pha theo kỳ, danh sách sự kiện chuyển chế độ đã xác nhận).
 
-    Chế độ 'up' = Phục hồi/Mở rộng (đà cải thiện), 'down' = Giảm tốc/Suy giảm.
+    Chế độ 'up' = Phục hồi/Mở rộng (đà cải thiện), 'down' = Giảm tốc/Suy giảm; 'stable'/'unclear' không thuộc chế độ nào
+    và cắt chuỗi xác nhận (nhưng không xóa chế độ đã xác nhận trước đó).
     Sự kiện chỉ ghi khi chế độ mới giữ `confirm` kỳ liên tiếp; ngày tín hiệu là ngày
     thông tin của kỳ thứ `confirm`. Nhiều kỳ liên tiếp cùng chế độ chỉ là một sự kiện.
+    deadband=None: ngưỡng cố định band_g/band_d (hành vi cũ). deadband=dict: vùng chết robust (xem deadband_from_history);
+    mỗi dòng có thêm 'deadband': {g, d, method} đã dùng cho kỳ đó.
     """
     rows, events = [], []
     cur = None  # chế độ đã xác nhận
     run_reg, run = None, []
+    g_hist, d_hist = [], []
     for p in periods:
         gp = g.get(p)
         prev = g.get(step(p, -lag))
         d = None if gp is None or prev is None else gp - prev
-        ph = classify(gp, d, band_g, band_d)
+        db = None
+        if deadband is None:
+            ph = classify(gp, d, band_g, band_d)
+        else:
+            if gp is not None:
+                g_hist.append(gp)
+            if d is not None:
+                d_hist.append(d)
+            dg, dd, meth = deadband_from_history(g_hist, d_hist, deadband, band_g, band_d)
+            db = {'g': dg, 'd': dd, 'method': meth}
+            ph = classify(gp, d, band_g, band_d, dg, dd)
         rg = regime(ph)
         if rg is None:
             run_reg, run = None, []
@@ -134,8 +196,10 @@ def phase_path(periods: list, g: dict, lag: int, step, known: dict, confirm: int
             })
             cur = rg
             confirmed_now = True
-        rows.append({'p': p, 'g': gp, 'd': d, 'phase': ph, 'regime': cur,
-                     'signal': confirmed_now})
+        row = {'p': p, 'g': gp, 'd': d, 'phase': ph, 'regime': cur, 'signal': confirmed_now}
+        if db is not None:
+            row['deadband'] = db
+        rows.append(row)
     return rows, events
 
 

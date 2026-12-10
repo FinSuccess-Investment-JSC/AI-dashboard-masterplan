@@ -20,12 +20,14 @@ import cycle_adapters as A  # noqa: E402
 
 SERIES_DIR = ROOT / 'data/raw/cycle/aviation/series'
 
-# Cờ chế độ Covid-19. Builder chưa tự loại khỏi backtest theo cờ này: cờ được gắn vào từng dòng (rows[].flag) và khai ở
-# CONFIG['regime_flags'] để research/UI/test cùng đọc. Không xóa, không nội suy số thật.
+# Cờ chế độ Covid-19 (giai đoạn stress). Theo SPEC phương pháp luận v2 mục 2: giai đoạn stress NẰM TRONG kết quả chính
+# (exclude_from_backtest = False); bản loại tháng có cờ chỉ là độ nhạy (research.sensitivity.no_covid, dùng cờ 'stress').
+# Cờ được gắn vào từng dòng (rows[].flag, rows[].stress) và khai ở CONFIG['regime_flags'] để research/UI/test cùng đọc.
+# Không xóa, không nội suy số thật.
 COVID_SHOCK = ('2020-02', '2022-03')   # hạn chế đi lại / đóng biên quốc tế (mở lại bay quốc tế thường lệ 15/03/2022)
 COVID_BASE = ('2022-04', '2023-03')    # YoY còn so với nền bị Covid: tăng trưởng phục hồi, không phải chu kỳ
-FLAG_SHOCK = 'Covid-19: loại khỏi backtest (cầu bị chặn bởi hạn chế đi lại)'
-FLAG_BASE = 'Hậu Covid: YoY so nền thấp, loại khỏi backtest'
+FLAG_SHOCK = 'Covid-19: giai đoạn stress, cầu bị chặn bởi hạn chế đi lại (vẫn nằm trong kết quả chính)'
+FLAG_BASE = 'Hậu Covid: YoY so nền thấp (vẫn nằm trong kết quả chính)'
 
 
 def _regime_flag(p: str, covid: bool):
@@ -66,17 +68,17 @@ CONFIG = {
     'fin': {'path': 'data/aviation-financials.json'},
     'market': {'path': 'data/raw/cycle/aviation/market.json'},
     'regime_flags': {
-        'covid_shock': {'from': COVID_SHOCK[0], 'to': COVID_SHOCK[1], 'label': FLAG_SHOCK, 'exclude_from_backtest': True,
-                        'exclude_from_validation': True},
-        'covid_base': {'from': COVID_BASE[0], 'to': COVID_BASE[1], 'label': FLAG_BASE, 'exclude_from_backtest': True,
-                       'exclude_from_validation': True},
+        'covid_shock': {'from': COVID_SHOCK[0], 'to': COVID_SHOCK[1], 'label': FLAG_SHOCK, 'exclude_from_backtest': False,
+                        'exclude_from_validation': False, 'stress': True},
+        'covid_base': {'from': COVID_BASE[0], 'to': COVID_BASE[1], 'label': FLAG_BASE, 'exclude_from_backtest': False,
+                       'exclude_from_validation': False, 'stress': True},
     },
     'ops': {
         'air_paxkm': {
             'label': 'Luân chuyển hành khách đường không', 'unit': 'triệu HK.km/tháng', 'scope': 'Doanh nghiệp vận tải hàng không Việt Nam (nội địa + quốc tế)',
             'adapter': op_paxkm, 'source': 'Cục Thống kê (NSO) - biểu số liệu kinh tế - xã hội hằng tháng',
-            'note': 'HK.km phản ánh cả quãng đường bay (quốc tế/đường dài) nên sát doanh thu hơn số lượt khách. Tháng 3/2018 và 3/2019 NSO gộp quý nên thiếu; 2/2020 bị loại do lỗi nguồn (âm). Covid-19 (2/2020-3/2022) và nền thấp tới 3/2023 gắn cờ, không dùng cho backtest.',
-            'phase_note': 'Giai đoạn 2/2020-3/2023 bị Covid-19 làm méo pha (cầu bị chặn rồi phục hồi từ nền thấp); đọc pha như lịch sử, không phải bằng chứng chu kỳ.'},
+            'note': 'HK.km phản ánh cả quãng đường bay (quốc tế/đường dài) nên sát doanh thu hơn số lượt khách. Tháng 3/2018 và 3/2019 NSO gộp quý nên thiếu; 2/2020 bị loại do lỗi nguồn (âm). Covid-19 (2/2020-3/2022) và nền thấp tới 3/2023 gắn cờ nhưng vẫn nằm trong kết quả chính; bản loại Covid chỉ là độ nhạy.',
+            'phase_note': 'Giai đoạn 2/2020-3/2023 bị Covid-19 làm méo pha (cầu bị chặn rồi phục hồi từ nền thấp): vẫn tính trong kết quả chính, kèm bản độ nhạy loại Covid; đọc pha giai đoạn này như stress, không phải chu kỳ thông thường.'},
     },
     'views': {
         'all': {'label': 'Toàn ngành hàng không', 'color': '#2938A8', 'groups': ['airline', 'airport', 'cargo', 'service'], 'op': 'air_paxkm'},
@@ -132,15 +134,15 @@ CONFIG = {
     },
     'notes': [
         'Phân ngành: không tách view. Nhóm hãng bay có 2 mã (HVN, VJC), cảng 1 (ACV), nhà ga hàng hóa 2 (SCS, NCT; NCT hợp nhất vào HVN nên bị loại khỏi tổng hợp), dịch vụ 3 nhưng không cùng chuỗi cầu; dưới 3 mã/nhóm có BCTC nên dùng một view toàn ngành.',
-        'Covid-19: 2/2020-3/2022 là chế độ sốc, 4/2022-3/2023 là nền thấp (cờ trong rows[].flag và CONFIG.regime_flags). Pha trong giai đoạn này chỉ mô tả lịch sử.',
-        'Sau 3/2023 chỉ còn khoảng 1,5 chu kỳ độc lập: kết quả kiểm định và backtest có thể ở mức "chưa đủ bằng chứng".',
+        'Covid-19: 2/2020-3/2022 là chế độ sốc, 4/2022-3/2023 là nền thấp (cờ trong rows[].flag và CONFIG.regime_flags). Pha giai đoạn này giữ trong kết quả chính; độ nhạy loại Covid nằm ở research.sensitivity.no_covid.',
+        'Sau 3/2023 chỉ còn khoảng 1,5 đợt trạng thái: kết quả kiểm định và backtest có thể ở mức "chưa đủ bằng chứng".',
         'LNST HVN và VJC có khoản bất thường (lãi/lỗ tỷ giá, thanh lý và bán lại tàu bay): đọc kèm doanh thu và biên gộp.',
         'Chưa có chuỗi load factor, yield, đội tàu bay, hedge nhiên liệu và số khách theo hãng theo tháng.',
     ],
     'meta_notes': [
         'method_notes: op = HK.km (NSO) YoY 3 tháng, trễ 1 kỳ, xác nhận 3 tháng. Nhãn role dẫn dắt/đồng thời là giả thuyết kinh tế; validation và độ trễ do builder quyết.',
         'Nhiên liệu và Brent chỉ kiểm định với LNST và biên (không với doanh thu); tỷ giá chỉ với LNST và chưa đủ số tháng.',
-        'Covid-19 gắn cờ trong dữ liệu, builder chưa tự loại các quý Covid khỏi kiểm định: verdict "supported" của lượng khách -> doanh thu trên toàn mẫu do cú sốc Covid chi phối.',
+        'Covid-19 gắn cờ trong dữ liệu và NẰM TRONG kiểm định chính: verdict "supported" của lượng khách -> doanh thu trên toàn mẫu có thể do cú sốc Covid chi phối (đọc kèm kiểm tra phụ loại Covid bên dưới).',
         'Kiểm tra phụ ngoài builder (loại quý 2020Q1-2023Q1, 17-22 quý còn lại): lượng khách -> doanh thu chỉ r 0,23-0,30 (HK.km: weak); nhiên liệu phản lực -> biên gộp r -0,76 (n 18, supported); các cặp với LNST n 12-14 quý: chưa đủ bằng chứng.',
     ],
 }

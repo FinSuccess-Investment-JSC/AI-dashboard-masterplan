@@ -447,7 +447,7 @@ def build_v2(ctx):
             r['p_holm'] = float(a); r['p_bh'] = float(b_); r['p_by'] = float(c)
     rc = {str(h): reality_check_family(metrics, ctx['fwd_ex'], h, B, rng) for h in KEY_H}
 
-    # họ trigger: BH/BY trên p nhị thức của các loại có đủ độc lập
+    # họ trigger: BH/BY trên p nhị thức của các loại có đủ cửa sổ không chồng lấn
     tp = [(k, h, stats[k]['_p'][str(h)]) for k in stats if '_p' in stats[k] for h in KEY_H if stats[k]['_p'][str(h)] is not None]
     if tp:
         arr = np.array([x[2] for x in tp]); a1, a2, a3 = vb.holm(arr), vb.bh(arr), by_adjust(arr)
@@ -487,7 +487,7 @@ def build_v2(ctx):
     reasons = [f'Chuỗi percentile 60T chỉ có {months} tháng (ưu tiên >= {MIN_MONTHS_ROBUST} cho kết luận bền; >= {MIN_MONTHS_EXPL} cho exploratory).']
     for k in ('T1', 'T2', 'T3', 'T4'):
         s = stats[k]
-        reasons.append(f"{k} ({TYPE_NAMES[k]}): {s.get('n', 0)} sự kiện, {s.get('n_episodes', 0)} episode độc lập (cần >= {MIN_EP_ROBUST}); lớp {s.get('class')}" + (f"; {s['note']}" if s.get('note') else ''))
+        reasons.append(f"{k} ({TYPE_NAMES[k]}): {s.get('n', 0)} sự kiện, {s.get('n_episodes', 0)} cửa sổ không chồng lấn (cần >= {MIN_EP_ROBUST}); lớp {s.get('class')}" + (f"; {s['note']}" if s.get('note') else ''))
     if not nvalid:
         reasons.append('Không ngưỡng nào đồng thời ổn định lân cận, qua BH (q<0,05) và White Reality Check, đủ mẫu/episode: không có vùng rẻ/đắt được xác nhận; vùng chỉ mang tính mô tả.')
     if cyc is None:
@@ -507,7 +507,7 @@ def build_v2(ctx):
                 'cycle_source': cyc_note,
                 'notes': ['Ngưỡng tại mỗi tháng t chỉ fit từ nhãn forward 6T đã hoàn tất (s <= t-6); threshold_history = [tháng, ngưỡng thấp, nguồn, ngưỡng cao, nguồn] mỗi khi đổi.',
                           'fwd.status = pending khi chưa có phiên >= ngày vào + h tháng (không điền số); excluded khi cửa sổ giao giai đoạn loại khỏi backtest (cờ chu kỳ, vd Covid hàng không); no_benchmark khi thiếu VN-Index: loại khỏi mẫu win_rel/excess và đếm riêng ở by_h.n_no_benchmark. status của sự kiện là nhãn hậu kiểm.',
-                          'win_rel trong by_type = tỷ lệ sự kiện (độc lập, cách >= h tháng) đi đúng chiều kỳ vọng (T1/T2: excess>0; T3/T4: excess<0); base_win = tần suất vô điều kiện cùng chiều; excess = chênh tuyệt đối đ.p. với VN-Index chỉ số giá.',
+                          'win_rel trong by_type = tỷ lệ sự kiện (cửa sổ không chồng lấn, cách >= h tháng) đi đúng chiều kỳ vọng (T1/T2: excess>0; T3/T4: excess<0); base_win = tần suất vô điều kiện cùng chiều; excess = chênh tuyệt đối đ.p. với VN-Index chỉ số giá.',
                           'class: Insufficient (<60 tháng hoặc <5 episode) / Exploratory / Out-of-sample Tested (ngưỡng PIT, >=5 episode) / Validated (>=120 tháng, >=10 episode, CI>baseline, BH<0,05, hai nửa cùng chiều).']}
     thresholds = {'primary_metric': primary, 'primary_h': 6, 'tables': tables,
                   'candidates': {'low': LOW_CANDS, 'high': HIGH_CANDS},
@@ -521,7 +521,7 @@ def build_v2(ctx):
           'by': {'n_reject': int(sum(1 for *_, r, p in all_tests if r.get('p_by', 1) < 0.05)), 'min_q': _min(r.get('p_by') for *_, r, p in all_tests)},
           'reality_check': rc,
           'triggers': {'n_tests': len(tp), 'rows': [[k, h, p, stats[k]['by_h'][str(h)].get('p_bh'), stats[k]['by_h'][str(h)].get('p_by')] for k, h, p in tp],
-                       'note': 'rows = [loại, horizon, p nhị thức vs tần suất vô điều kiện (sự kiện độc lập), q BH, q BY]; chỉ loại có >= 8 episode độc lập'},
+                       'note': 'rows = [loại, horizon, p nhị thức vs tần suất vô điều kiện (cửa sổ không chồng lấn), q BH, q BY]; chỉ loại có >= 8 cửa sổ không chồng lấn'},
           'note': 'Reality Check: H0 không quy tắc nào hơn benchmark 0 trên excess; bootstrap dừng, block = horizon.'}
     lift = {'primary_metric': primary, 'by_zone': {str(h): zone_lift(pct, ctx['fwd'][h], ctx['fwd_ex'][h], ctx['path'][h][0], ctx['hit'], ctx['cens'][24], h) for h in KEY_H}}
 

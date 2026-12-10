@@ -109,7 +109,7 @@ def test_validation_honest():
 
 def test_only_two_phases_when_credit_never_negative():
     ph = {r['phase'] for r in D['views']['all']['op']['rows']} - {None}
-    assert ph <= {'expansion', 'slowdown', 'unclear'}
+    assert ph <= {'expansion', 'slowdown', 'unclear', 'stable'}
     assert all(r['g3'] > 0 for r in D['views']['all']['op']['rows'] if r['g3'] is not None)
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valuation Backtest engine (vbt-2.0): hàm thuần numpy/scipy/statsmodels, không sklearn, không số mock.
+"""Valuation Backtest engine (vbt-3.0): hàm thuần numpy/scipy/statsmodels, không sklearn, không số mock.
 
 Quy ước: tại tháng t chỉ dùng thông tin <= t (percentile, robust Z, ngưỡng zone, walk-forward). Chuỗi tháng là phiên cuối tháng;
 forward return t -> t+h tính trên chỉ số giá ngành (daily.px) tại phiên cuối tháng; excess = ngành - VN-Index cùng cửa sổ.
@@ -11,11 +11,13 @@ import warnings
 import numpy as np
 from scipy import stats as sps
 
-METHODOLOGY = 'vbt-2.0'
+METHODOLOGY = 'vbt-3.0'
 H_LIST = [1, 3, 6, 12, 24]
 WINDOWS = ['36', '60', '120', 'exp']
 WIN_MONTHS = {'36': 36, '60': 60, '120': 120, 'exp': None}
-MIN_OBS_PCT = {'36': 24, '60': 36, '120': 60, 'exp': 36}
+# Percentile PIT nghiêm ngặt (SPEC mục 6): cửa sổ L THÁNG LỊCH trước t (không gồm t), mid-rank, thiếu giá trị -> N/A. '60' phải đủ 60/60; 36 đủ 36/36;
+# 120 và exp là độ nhạy cho phép thiếu (tối thiểu khóa ở đây, mẫu số = số giá trị hợp lệ thực).
+MIN_OBS_PCT = {'36': 36, '60': 60, '120': 60, 'exp': 36}
 EDGES = [0, 10, 20, 40, 60, 80, 90, 100]
 LOW_CANDS = [5, 10, 15, 20, 25, 30]
 HIGH_CANDS = [70, 75, 80, 85, 90, 95]
@@ -141,7 +143,7 @@ SECTOR_PROFILES = {
               'primary_reason': 'Sữa tài sản nhẹ, ROE cao nên P/B chủ yếu phản ánh ROE (11,1 -> 2,96); giữ P/E, hiển thị song song pe_norm vì LNST TTM +34,5% làm P/E 10,39 thấp giả (pe_norm 12,30).',
               'universe_notes': ['VNM chiếm trên 60% vốn hóa ở 109/109 tháng (hiện 75,45%, tối đa 96,19%): P/E, P/B ngành gần như là của VNM.',
                                  'Rổ 5 mã đa mô hình; QNS có trong rổ định giá nhưng không có trong rổ chu kỳ; n_const chỉ 3-5 mã (3 mã giai đoạn 2017-2019).',
-                                 'Chưa dò survivorship; percentile 60T chỉ 74 tháng, 4 sự kiện T1 độc lập.']},
+                                 'Chưa dò survivorship; percentile 60T chỉ 74 tháng, 4 sự kiện T1 không chồng lấn.']},
 }
 PRIMARY_IDS = ('pe', 'pb', 'pe_norm', 'pb_resid')
 EXTRA_METRICS = ('pe_norm', 'pb_resid', 'pe_ex_top1', 'pb_ex_top1')   # chuỗi thêm lấy từ input monthly (nếu có)
@@ -176,8 +178,8 @@ CONFIG = {
     'favorable': {'win_rel_min': 0.65, 'lift_rel_min': 0.10, 'median_ret_gt0': True, 'median_ex_gt0': True, 'holm_p_lt': 0.05, 'oos_same_sign': True,
                   'note': 'Tiêu chí nghiên cứu, không phải khuyến nghị. Vùng cao đối xứng: win_rel <= 35%, lift_rel <= -10đ.p., median excess < 0.'},
     'primary_outcome': 'relative win (excess > 0) và median excess',
-    'episode': 'lần đầu vào vùng; tái kích hoạt sau khi rời vùng >= 1 tháng',
-    'multiple_testing': 'Holm và BH trên họ giả thuyết chính = chỉ số chính x cửa sổ 60 x mọi horizon x mọi bucket; hàng khác: Bonferroni theo kích thước họ',
+    'episode': 'đợt trạng thái: lần đầu vào vùng; tái kích hoạt sau khi rời vùng >= 1 tháng',
+    'multiple_testing': 'Holm = phương pháp chính cho họ xác nhận đã ghi trước (chỉ số chính x cửa sổ 60 x mọi horizon x mọi bucket); BH/BY chỉ cho bảng thăm dò; Reality Check chỉ cho tìm quy tắc thắng; hàng khác: Bonferroni theo kích thước họ',
     'oos': {'train_min': 60, 'test': 12, 'refit': 'Q', 'purge': 'h tháng'},
     'strategy': {'rule': 'nắm chỉ số ngành khi percentile (60T) của chỉ số chính <= ngưỡng thấp chọn trong train, ngược lại tiền mặt 0%',
                  'threshold_selection': 'max lift_rel trong train, n >= 15 (cố định, không dùng test)', 'cost': 'mua 0,15%, bán 0,15% + thuế 0,1%',
@@ -221,7 +223,8 @@ def excl_windows(mdates, h, excluded):
 
 
 def cycle_exclusions(key):
-    """(tập 'YYYY-MM' kỳ có excl_bt trong chu kỳ ghép với ngành, ghi chú). Lấy từ regime_flags[exclude_from_backtest] của data/cycle."""
+    """(tập 'YYYY-MM' kỳ stress đã gắn cờ trong chu kỳ ghép với ngành, ghi chú). Cờ = excl_bt/stress của dòng, hoặc nhãn 'loại khỏi backtest'.
+    Từ vbt-3.0 cờ CHỈ dùng cho độ nhạy sensitivity.no_covid và hiển thị, không loại khỏi kết quả chính."""
     try:
         import valuation_cycle_join as vcj  # noqa: PLC0415
         ck, view, _ = vcj.resolve_cycle(key)
@@ -229,8 +232,8 @@ def cycle_exclusions(key):
         if cyc is None:
             return set(), None
         rows = ((cyc.get('views') or {}).get(view) or {}).get('op', {}).get('rows') or []
-        ex = {r['p'] for r in rows if r.get('excl_bt')}
-        return ex, (f'{path.name}: {len(ex)} kỳ {min(ex)}..{max(ex)} (regime_flags exclude_from_backtest)' if ex else None)
+        ex = {r['p'] for r in rows if r.get('excl_bt') or r.get('stress') or 'loại khỏi backtest' in str(r.get('flag') or '')}
+        return ex, (f'{path.name}: {len(ex)} kỳ {min(ex)}..{max(ex)} (cờ stress của chu kỳ)' if ex else None)
     except Exception:  # noqa: BLE001
         return set(), None
 
@@ -285,6 +288,33 @@ def rolling_stats(x, window, min_obs, qs=(10, 20, 40, 60, 80, 90)):
 
 def rolling_percentile(x, window, min_obs=24):
     return rolling_stats(x, window, min_obs)['pct']
+
+
+def month_index(mdates):
+    """Số tháng lịch (năm*12 + tháng-1) của từng mốc, dùng để đo cửa sổ bằng tháng lịch chứ không bằng số dòng."""
+    return np.array([int(str(d)[:4]) * 12 + int(str(d)[5:7]) - 1 for d in mdates], dtype=int)
+
+
+def pit_stats(x, mdates, L, min_valid, qs=(10, 20, 40, 60, 80, 90)):
+    """Percentile PIT nghiêm ngặt (SPEC mục 6): q = 100/n * sum[1(V_{t-j} < V_t) + 0.5*1(V_{t-j} = V_t)] trên các giá trị HỢP LỆ trong L tháng lịch
+    TRƯỚC t (không gồm t). Cần V_t hợp lệ và >= min_valid giá trị hợp lệ trong cửa sổ, ngược lại N/A (nan); N/M không bao giờ coi là 0.
+    L=60 và min_valid=60: đủ 60/60 tháng (mẫu số = 60). L=None: mọi tháng trước t (expanding). Mẫu số n thực trả ở 'n'. Trả {'pct','med','q','n'}."""
+    x = np.asarray(x, float); T = len(x); mk = month_index(mdates)
+    pct = np.full(T, np.nan); med = np.full(T, np.nan); n = np.zeros(T, int); q = {k: np.full(T, np.nan) for k in qs}
+    for t in range(T):
+        if not np.isfinite(x[t]):
+            continue
+        hi = int(np.searchsorted(mk, mk[t], side='left'))
+        lo = 0 if L is None else int(np.searchsorted(mk, mk[t] - L, side='left'))
+        w = x[lo:hi]; w = w[np.isfinite(w)]
+        n[t] = len(w)
+        if len(w) < max(1, min_valid):
+            continue
+        pct[t] = 100.0 * ((w < x[t]).sum() + 0.5 * (w == x[t]).sum()) / len(w)
+        med[t] = np.median(w)
+        for k, v in zip(qs, np.percentile(w, qs)):
+            q[k][t] = v
+    return {'pct': pct, 'med': med, 'q': q, 'n': n}
 
 
 def _log_or_level(x):
@@ -351,6 +381,47 @@ def path_metrics(px, didx, h):
         entry[t] = seg.min() / seg[0] - 1
         mdd[t] = (seg / np.maximum.accumulate(seg) - 1).min()
     return entry, mdd
+
+
+DOWN_D = (10, 15, 20)
+
+
+def net_outcomes(px, vni, didx, h, cost=None):
+    """Kết quả NAV net theo từng tháng vào t (SPEC mục 5), giá ĐÓNG CỬA hằng ngày (chỉ số giá, không gồm cổ tức).
+    W(0)=1; mua trừ phí mua; phí bán + thuế bán chỉ trừ tại h. rnet = W(h)/W(0)-1; MAE = min_{0<=u<=h}(W(u)/W(0)-1) (u<h chưa trừ phí bán);
+    rnet_b = cùng quy tắc chi phí cho VN-Index; ex = rnet - rnet_b (hiệu lợi suất, điểm %). Đường chưa đủ h tháng = nan (chưa hoàn tất, không gán 0).
+    Trả (rnet, ex, mae) mỗi mảng độ dài T."""
+    cost = cost or CONFIG['cost']; buy = cost['buy']; sell = cost['sell'] + cost['sell_tax']
+    px = np.asarray(px, float); vni = np.asarray(vni, float); T = len(didx)
+    rn = np.full(T, np.nan); ex = np.full(T, np.nan); mae = np.full(T, np.nan)
+    for t in range(T - h):
+        d0, d1 = didx[t], didx[t + h]
+        if d0 < 0 or d1 < 0 or not (np.isfinite(px[d0]) and np.isfinite(px[d1])) or px[d0] <= 0:
+            continue
+        seg = px[d0:d1 + 1]; seg = seg[np.isfinite(seg)]; nav = (1 - buy) * seg / px[d0]
+        rn[t] = nav[-1] * (1 - sell) - 1
+        mae[t] = min(nav[:-1].min(), nav[-1] * (1 - sell)) - 1
+        if np.isfinite(vni[d0]) and np.isfinite(vni[d1]) and vni[d0] > 0:
+            ex[t] = rn[t] - ((1 - buy) * vni[d1] / vni[d0] * (1 - sell) - 1)
+    return rn, ex, mae
+
+
+def net_stats(rn, xn, mae):
+    """Thống kê net trên các mảng (đã chọn quan sát): p_abs, p_rel, p_down10/15/20, mean_win/mean_loss, mae_median, mean/median excess net."""
+    rn = rn[np.isfinite(rn)]; xn = xn[np.isfinite(xn)]; ma = mae[np.isfinite(mae)]; o = {}
+    if len(rn):
+        o['p_abs'] = (rn > 0).mean()
+        if (rn > 0).any():
+            o['mean_win'] = rn[rn > 0].mean()
+        if (rn < 0).any():
+            o['mean_loss'] = rn[rn < 0].mean()
+    if len(xn):
+        o['p_rel'] = (xn > 0).mean(); o['mean_ex_net'] = xn.mean(); o['med_ex_net'] = np.median(xn)
+    if len(ma):
+        for d in DOWN_D:
+            o[f'p_down{d}'] = (ma < -d / 100).mean()
+        o['mae_median'] = np.median(ma)
+    return o
 
 
 def hit_times(px, dates, didx, thresholds, maxh=24):
@@ -450,7 +521,7 @@ def _side(lo, hi):
 
 
 # ---------------------------------------------------------------- thống kê bucket
-def bucket_stats(pct, ret, ex, h, B, rng, edges=EDGES, block=None, min_n=30, min_ep=10, boot=True):
+def bucket_stats(pct, ret, ex, h, B, rng, edges=EDGES, block=None, min_n=30, min_ep=10, boot=True, net=None):
     """Trả (rows, info). rows theo bucket; có CI bootstrap đồng thời (cùng chỉ số tháng) cho lift/median/win."""
     pct = np.asarray(pct, float); valid = np.isfinite(pct) & np.isfinite(ret) & np.isfinite(ex)
     ot = np.where(valid)[0]; N = len(ot); nb = len(edges) - 1
@@ -459,6 +530,7 @@ def bucket_stats(pct, ret, ex, h, B, rng, edges=EDGES, block=None, min_n=30, min
     if N == 0:
         return [dict(b=f'P{edges[k]}-{edges[k+1]}', lo=edges[k], hi=edges[k + 1], n=0, ep=0, rel='insufficient') for k in range(nb)], {'N': 0}
     R = ret[ot]; X = ex[ot]; bk = bk_all[ot]; W = R > 0; WR = X > 0
+    NR, NX, NM = (None, None, None) if net is None else (net[0][ot], net[1][ot], net[2][ot])   # net NAV: rnet, excess net, MAE (cùng chỉ số quan sát)
     base, base_rel = W.mean(), WR.mean()
     half = N // 2
     if boot and N >= 8:
@@ -481,6 +553,8 @@ def bucket_stats(pct, ret, ex, h, B, rng, edges=EDGES, block=None, min_n=30, min
                    lift=win - base, lift_rel=win_rel - base_rel, med_ex=np.median(x),
                    payoff=(gains.mean() / abs(losses.mean())) if len(gains) and len(losses) else None,
                    es10=np.sort(r)[:k10].mean(), pgt={str(c): float((r > c / 100).mean()) for c in (5, 10, 20, 30)})
+        if NR is not None:
+            row.update(net_stats(NR[m], NX[m], NM[m]))
         # OOS cùng chiều: lift_rel cùng dấu ở cả hai nửa mẫu (mỗi nửa >= 5 quan sát trong bucket)
         hs = []
         for sl in (slice(0, half), slice(half, N)):
@@ -502,7 +576,7 @@ def bucket_stats(pct, ret, ex, h, B, rng, edges=EDGES, block=None, min_n=30, min
 
 
 # ---------------------------------------------------------------- correction / drawdown
-def correction_rows(pct, ret, entry, mdd, hit, cens, val, valmed, h, edges=EDGES, thr_entry=(5, 10, 15, 20, 30), thr_hit=(10, 15, 20)):
+def correction_rows(pct, ret, entry, mdd, hit, cens, val, valmed, h, edges=EDGES, thr_entry=(5, 10, 15, 20, 30), thr_hit=(10, 15, 20), mae=None):
     pct = np.asarray(pct, float); T = len(pct); bk = bucket_index(pct, edges)
     complete = np.isfinite(pct) & np.isfinite(entry) & np.isfinite(mdd) & np.isfinite(ret)
     allv = np.isfinite(pct) & np.isfinite(cens)
@@ -514,7 +588,11 @@ def correction_rows(pct, ret, entry, mdd, hit, cens, val, valmed, h, edges=EDGES
         o['neg'] = float((ret[sel] < 0).mean())
         o['entry'] = {str(x): float((entry[sel] <= -x / 100).mean()) for x in thr_entry}
         o['ptt'] = {str(x): float((mdd[sel] <= -x / 100).mean()) for x in thr_entry}
-        o['mdd_med'] = float(np.median(mdd[sel]))
+        o['mdd_med'] = float(np.median(mdd[sel]))       # MDD (đỉnh-đáy trong kỳ) khác MAE (đáy so với NAV vào, net chi phí mua)
+        if mae is not None and np.isfinite(mae[sel]).any():
+            ma = mae[sel][np.isfinite(mae[sel])]; o['mae_median'] = float(np.median(ma))
+            for d_ in DOWN_D:
+                o[f'p_down{d_}'] = float((ma < -d_ / 100).mean())
         th = {}
         for x in thr_hit:
             tm = np.where(np.isfinite(hit[x]), np.minimum(hit[x], cens), cens)
@@ -901,6 +979,85 @@ def _lst(a, nd=None):
     return [None if not np.isfinite(v) else v for v in np.asarray(a, float)]
 
 
+# ---------------------------------------------------------------- hao hụt mẫu, độ nhạy stress, thang bằng chứng (vbt-3.0)
+LADDER = ('descriptive', 'exploratory_retro', 'oos_retro', 'oos_criteria', 'monitoring', 'insufficient')
+LADDER_VI = {'descriptive': 'Mô tả', 'exploratory_retro': 'Thăm dò hồi cứu', 'oos_retro': 'Đã đánh giá ngoài mẫu hồi cứu',
+             'oos_criteria': 'Có bằng chứng OOS đáp ứng tiêu chí đã khóa', 'monitoring': 'Đang theo dõi', 'insufficient': 'Chưa đủ bằng chứng'}
+OLD_TO_LADDER = {'Insufficient Evidence': 'insufficient', 'Exploratory': 'exploratory_retro', 'Out-of-sample Tested': 'oos_retro', 'Validated': 'oos_retro'}
+
+
+def sample_attrition(mdates, val_p, px_m, vni_m, pct_p, rz_p, fwd_ex, mae6, oos_n, train_n, n_signal, h_list=(3, 6, 12, 24)):
+    """Bảng hao hụt mẫu (SPEC mục 4). Đếm thời điểm DUY NHẤT (không cộng lại quan sát train qua các lần refit)."""
+    T = len(mdates); mk = month_index(mdates)
+    pit_ok = np.isfinite(val_p) & np.isfinite(px_m) & np.isfinite(vni_m)
+    warm = pit_ok & np.isfinite(pct_p) & np.isfinite(rz_p)
+    lab = {h: warm & np.isfinite(fwd_ex[h]) for h in h_list}
+    state = np.where(np.isfinite(pct_p), np.where(pct_p <= 20, 0, np.where(pct_p >= 80, 2, 1)), -1)
+    ep_state = int(sum(1 for t in range(T) if state[t] >= 0 and (t == 0 or state[t] != state[t - 1])))
+    detail = {nm: int(sum(1 for t in range(T) if state[t] == k and (t == 0 or state[t - 1] != k))) for k, nm in ((0, 'cheap'), (1, 'neutral'), (2, 'expensive'))}
+    nonov = {}
+    for h in (3, 6, 12):
+        last = -10 ** 6; c = 0
+        for t in np.where(lab[h])[0]:
+            if t - last >= h:
+                c += 1; last = t
+        nonov[str(h)] = c
+    l6 = warm & np.isfinite(mae6); dn_e = {}; dn_b = {}
+    for d in DOWN_D:
+        ev = np.where(l6 & (mae6 < -d / 100))[0]; dn_e[str(d)] = int(len(ev)); dn_b[str(d)] = int(len({int(mk[t]) // 6 for t in ev}))
+    return {'raw_months': int(T), 'pit_ok_months': int(pit_ok.sum()), 'warmup_ok_months': int(warm.sum()),
+            'labels_done': {str(h): int(lab[h].sum()) for h in h_list},
+            'split': {'train': int(train_n), 'validation': 0, 'test': int(oos_n)},
+            'episodes_state': ep_state, 'episodes_state_detail': detail, 'episodes_signal': int(n_signal), 'nonoverlap_windows': nonov,
+            'down_events': dn_e, 'down_blocks': dn_b, 'oos_points_unique': int(oos_n),
+            'definitions': {'pit_ok_months': 'tháng có giá trị chỉ số chính hợp lệ (không N/M) và giá ngành, VN-Index',
+                            'warmup_ok_months': 'pit_ok và percentile PIT 60T (60 tháng lịch) và robust Z đều có giá trị (hết warm-up mọi feature)',
+                            'labels_done': 'số tháng vào t sau warm-up có nhãn excess h tháng đã hoàn tất (đủ h tháng)',
+                            'split': 'walk-forward mở rộng, logistic cố định (lambda 1, không có tập validation): train = nhãn hoàn tất trước điểm OOS đầu tiên, test = số thời điểm OOS duy nhất',
+                            'episodes_state': 'số đợt trạng thái = số lần vào một trong 3 vùng liên tiếp của percentile chính (rẻ <= P20, trung tính, đắt >= P80); N/A ngắt đợt',
+                            'episodes_signal': 'số sự kiện tín hiệu T1-T4 sau loại trùng (hysteresis, cooldown)',
+                            'nonoverlap_windows': 'số cửa sổ không chồng lấn tối đa theo h (chọn tham lam cách >= h tháng)',
+                            'down_events': 'số mốc vào t (h=6) có MAE net < -d; mốc liền kề chồng lấn nên không phải số biến cố độc nhất',
+                            'down_blocks': 'số khối lịch 6 tháng chứa >= 1 mốc có MAE net < -d'}}
+
+
+def no_covid_sensitivity(mdates, stress, pct_p, fwd6, net6, B, rng, primary):
+    """Độ nhạy: kết quả chính (chỉ số chính, h=6, cửa sổ 60) tính lại khi bỏ quan sát có cửa sổ [t, t+6] giao tháng có cờ stress. Percentile gốc giữ nguyên."""
+    if not stress:
+        return None
+    ok = horizon_ok(mdates, 6, stress); mk_ = lambda a: np.where(ok, a, np.nan)  # noqa: E731
+    rt = mk_(fwd6[0]); ex = mk_(fwd6[1]); nt = tuple(mk_(a) for a in net6)
+    rows, info = bucket_stats(pct_p, rt, ex, 6, B, rng, net=nt)
+    keep = ('b', 'n', 'ep', 'win', 'win_rel', 'med', 'med_ex', 'p_abs', 'p_rel', 'mean_ex_net', 'med_ex_net', 'p_down10', 'p_down15', 'p_down20', 'mean_win', 'mean_loss', 'mae_median', 'rel')
+    return {'metric': primary, 'h': 6, 'window': 60, 'flagged_months': sorted(stress), 'n_flagged_months': len(stress),
+            'n_obs': int(info.get('N', 0)), 'n_obs_removed': int((np.isfinite(fwd6[0]) & np.isfinite(pct_p)).sum() - info.get('N', 0)),
+            'rule': 'bỏ quan sát vào t có cửa sổ [t, t+6] giao tháng có cờ stress; percentile PIT giữ nguyên (tháng cờ vẫn trong cửa sổ 60T); không là mặc định',
+            'rows': [{k: r[k] for k in keep if k in r} for r in rows]}
+
+
+def apply_ladder(out, pit_grade, descriptive_only=False):
+    """evidence.ladder (SPEC mục 11) + criteria_locked=false; giữ evidence.class cũ. Cấp PIT 3 hoặc thiếu mẫu -> tối đa descriptive; cấp PIT 2 -> tối đa
+    exploratory_retro (chỉ cấp 1 được xét nâng hạng dự báo); criteria_locked=false nên không ngành nào đạt oos_criteria."""
+    ev = out.setdefault('evidence', {}); old = ev.get('class_computed') or ev.get('class'); reasons = []
+    base = OLD_TO_LADDER.get(old, 'insufficient')
+    if descriptive_only:
+        lad = 'descriptive'; reasons.append('hồ sơ ngành descriptive_only')
+    elif base == 'insufficient':
+        lad = 'insufficient'; reasons.append('thiếu mẫu (lớp cũ Insufficient Evidence)')
+    elif pit_grade >= 3:
+        lad = 'descriptive'; reasons.append('dữ liệu PIT cấp 3 (số mới nhất chiếu về quá khứ): tối đa Mô tả')
+    elif pit_grade == 2:
+        lad = 'exploratory_retro'; reasons.append('PIT cấp 2 (giả lập, ngày công bố ước lượng): tối đa Thăm dò hồi cứu')
+    else:
+        lad = base
+    if lad in ('oos_criteria', 'monitoring'):
+        lad = 'oos_retro'
+    reasons.append('criteria_locked = false (δ, d, π_max chưa được người dùng chốt): không có ngành nào đạt "Có bằng chứng OOS đáp ứng tiêu chí đã khóa"')
+    ev['ladder'] = lad; ev['ladder_label_vi'] = LADDER_VI[lad]; ev['criteria_locked'] = False; ev['pit_grade'] = pit_grade
+    ev['ladder_reasons'] = reasons; ev['ladder_scale'] = [{'id': k, 'label': LADDER_VI[k]} for k in LADDER]
+    return ev
+
+
 # ---------------------------------------------------------------- pipeline
 def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     rng = np.random.default_rng(seed)
@@ -913,8 +1070,9 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     pxl = to_arr(dd['px_liq']) if dd.get('px_liq') else None
     px_m = px[didx]; vni_m = vni[didx]
     pxl_m = pxl[didx] if pxl is not None else None
-    excl, excl_note = cycle_exclusions(key)
-    exm = np.array([str(d)[:7] in excl for d in mdates], bool)
+    stress, stress_note = cycle_exclusions(key)          # cờ giai đoạn stress (vd Covid): CHỈ mô tả + độ nhạy no_covid, KHÔNG loại khỏi kết quả chính (SPEC mục 2)
+    excl, excl_note = set(), None
+    exm = np.zeros(T, bool)
     val_raw = {'pe': to_arr(mo['pe_agg']), 'pb': to_arr(mo['pb_agg'])}
     gate = top1_gate(mo.get('top1_mcap_share'), mo.get('top1_ticker'), mo['dates'])
     for k in EXTRA_METRICS:                # chuỗi thêm từ input; ex_top1 chỉ khi mã lớn nhất đủ chi phối (top1_gate)
@@ -946,6 +1104,7 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     fwd_l = {h: mk(forward_returns(pxl_m, h), h) for h in H_LIST} if pxl_m is not None else None
     fwd_ex_l = {h: mk(forward_excess(pxl_m, vni_m, h), h) for h in H_LIST} if pxl_m is not None else None
     path = {h: tuple(mk(a, h) for a in path_metrics(px, didx, h)) for h in H_LIST}
+    net = {h: tuple(mk(a, h) for a in net_outcomes(px, vni, didx, h)) for h in H_LIST}     # (rnet, excess net, MAE) theo NAV net chi phí
     hit = hit_times(px, dates, didx, (10, 15, 20))
     n_d = len(px); cens = {}
     for h in H_LIST:
@@ -958,11 +1117,11 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     roll = {m: {} for m in METS}; pcts = {m: {} for m in METS}; pcts_l = {m: {} for m in METS}
     for m in METS:
         for w in wins(m):
-            s = rolling_stats(val[m], WIN_MONTHS[w], MIN_OBS_PCT[w]); pcts[m][w] = s['pct']
+            s = pit_stats(val[m], mdates, WIN_MONTHS[w], MIN_OBS_PCT[w]); pcts[m][w] = s['pct']
             roll[m][w] = {'med': s['med'], 'p10': s['q'][10], 'p20': s['q'][20], 'p40': s['q'][40], 'p60': s['q'][60], 'p80': s['q'][80],
                           'p90': s['q'][90], 'pct': s['pct']}
             if m in BASE and val_liq[m] is not None and w == '60':
-                pcts_l[m][w] = rolling_stats(val_liq[m], 60, MIN_OBS_PCT[w])['pct']
+                pcts_l[m][w] = pit_stats(val_liq[m], mdates, 60, MIN_OBS_PCT[w])['pct']
     rz = {m: robust_z(val[m], 60, 36) for m in FULLSET}; zz = {m: zscore(val[m], 60, 36) for m in FULLSET}
 
     # ---- bucket + bootstrap
@@ -979,7 +1138,7 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
                         pc, rt, ex = pcts_l[m]['60'], fwd_l[h], fwd_ex_l[h]
                     else:
                         pc, rt, ex = pcts[m][w], fwd[h], fwd_ex[h]
-                    rows, info = bucket_stats(pc, rt, ex, h, B, rng if m in BASE else rng_x)   # rng riêng cho chuỗi thêm: kết quả P/E, P/B không đổi
+                    rows, info = bucket_stats(pc, rt, ex, h, B, rng if m in BASE else rng_x, net=net[h] if uni == 'full' else None)   # rng riêng cho chuỗi thêm: kết quả P/E, P/B không đổi
                     buckets[m].setdefault(w, {}).setdefault(str(h), {})[uni] = rows
                     for r in rows:
                         r['_k'] = (m, w, h, uni)
@@ -1007,7 +1166,7 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     for m in QSET:
         for h in (H_LIST if m in FULLSET else (6,)):
             correction[m][str(h)] = {'rows': correction_rows(pcts[m]['60'], fwd[h], path[h][0], path[h][1], hit, cens[h], val[m],
-                                                             roll[m]['60']['med'], h)}
+                                                             roll[m]['60']['med'], h, mae=net[h][2])}
     for m in FULLSET:
         for h in H_LIST:
             correction[m][str(h)]['dist'] = {'entry': [v for v in path[h][0] if np.isfinite(v)], 'ptt': [v for v in path[h][1] if np.isfinite(v)]}
@@ -1130,7 +1289,7 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     roe = to_arr(mo['roe_ttm']) if mo.get('roe_ttm') else np.full(T, np.nan)
     g = to_arr(mo['eps_growth_yoy']) if mo.get('eps_growth_yoy') else np.full(T, np.nan)
     ey = to_arr(mo['ey']) if mo.get('ey') else np.full(T, np.nan)
-    ms = rolling_stats(ey, 60, 36)
+    ms = pit_stats(ey, mdates, 60, MIN_OBS_PCT['60'])
     norm_ey = ey - ms['med']
     state = np.where(~np.isfinite(g), -1, np.where(g > 0.10, 2, np.where(g < -0.10, 0, 1)))
     cyc = {}
@@ -1156,26 +1315,28 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     dq = dict(inp.get('data_quality') or {})
     warns = []
     first_pct = {m: (str(mdates[np.where(np.isfinite(pcts[m]['60']))[0][0]])[:7] if np.isfinite(pcts[m]['60']).any() else None) for m in FULLSET}
-    warns.append(f'Percentile 60T chỉ có từ {first_pct}; phần lớn bucket quá ít quan sát/episode độc lập nên phân loại insufficient là bình thường.')
-    warns.append('Quan sát forward return chồng lấn (tháng liền kề dùng chung cửa sổ): CI bootstrap dừng đồng thời theo khối, không phải mẫu độc lập.')
+    warns.append(f'Percentile PIT 60T (60 tháng lịch trước t, đủ 60/60) chỉ có từ {first_pct}; phần lớn bucket quá ít quan sát/đợt trạng thái nên phân loại insufficient là bình thường.')
+    warns.append('Quan sát forward return chồng lấn (tháng liền kề dùng chung cửa sổ): CI bootstrap dừng đồng thời theo khối, không phải mẫu không chồng lấn.')
     warns.append('Lợi nhuận tính trên chỉ số giá (không gồm cổ tức); rổ là danh sách mã hiện tại nếu input ghi survivorship.')
     if tests.get('ar1') and tests['ar1'].get('half_life') is None:
         warns.append('AR(1) của log chỉ số chính có phi ngoài (0,1): không tính half-life.')
     wn = {}
     for m in FULLSET:
-        oc = window_obs(val[m], 60); pc_ = pcts[m]['60']
-        sh = [t for t in range(T) if np.isfinite(pc_[t]) and oc[t] < 60]
-        wn[m] = {'n_months_short_window': len(sh), 'min_obs': MIN_OBS_PCT['60'], 'obs_min_max': [int(min(oc[t] for t in sh)), int(max(oc[t] for t in sh))] if sh else None,
-                 'first': str(mdates[sh[0]])[:7] if sh else None, 'last': str(mdates[sh[-1]])[:7] if sh else None}
-    window_note = (f"Percentile 'cửa sổ 60T' = vị trí trong tối đa 60 tháng gần nhất đến t, yêu cầu tối thiểu {MIN_OBS_PCT['60']} quan sát hữu hạn (không tính tháng N/M hoặc bị loại): "
-                   f"{wn['pe']['n_months_short_window']} tháng (P/E) và {wn['pb']['n_months_short_window']} tháng (P/B) có percentile nhưng chỉ dựa trên {MIN_OBS_PCT['60']}-59 quan sát (cửa sổ ngắn hơn 60T).")
+        pc_ = pcts[m]['60']; nv = int(np.isfinite(val[m]).sum()); npc = int(np.isfinite(pc_).sum())
+        wn[m] = {'n_months_short_window': 0, 'min_obs': MIN_OBS_PCT['60'], 'obs_min_max': None, 'first': None, 'last': None,
+                 'n_valid_months': nv, 'n_pct_months': npc, 'n_na_months': nv - npc}
+    window_note = ("Percentile 'cửa sổ 60T' (PIT nghiêm ngặt) = vị trí mid-rank của giá trị tháng t trong đúng 60 tháng LỊCH trước t (không gồm t); cần giá trị tháng t hợp lệ "
+                   f"và đủ 60/60 giá trị hợp lệ, thiếu thì N/A (N/M không bao giờ coi là 0): P/E có percentile ở {wn['pe']['n_pct_months']}/{wn['pe']['n_valid_months']} tháng hợp lệ, "
+                   f"P/B ở {wn['pb']['n_pct_months']}/{wn['pb']['n_valid_months']}.")
     if primary not in BASE:
-        window_note += (f" Chỉ số chính {primary}: {wn[primary]['n_months_short_window']} tháng có percentile nhưng chỉ dựa trên {MIN_OBS_PCT['60']}-59 quan sát"
-                        f" (chuỗi {primary} bắt đầu muộn hơn P/E, P/B nên có ít tháng percentile hơn; lớp bằng chứng áp quy tắc số tháng tối thiểu như mọi chỉ số).")
+        window_note += f" Chỉ số chính {primary}: {wn[primary]['n_pct_months']}/{wn[primary]['n_valid_months']} tháng hợp lệ có percentile."
+    window_note += ' Cửa sổ 36T, 120T (tối thiểu 60 giá trị) và expanding (tối thiểu 36) chỉ là độ nhạy.'
     dq['window_note'] = window_note; dq['min_obs_pct'] = dict(MIN_OBS_PCT); dq['short_window'] = wn
+    dq['pit_percentile'] = {'rule': 'mid-rank, 60 tháng lịch trước t, không gồm t', 'window_months': 60, 'min_valid': MIN_OBS_PCT['60'], 'denominator': 60,
+                            'sensitivity': {w: {'months': WIN_MONTHS[w], 'min_valid': MIN_OBS_PCT[w]} for w in ('36', '120', 'exp')}}
     warns.append(window_note)
-    if excl:
-        warns.append(f'Loại giai đoạn khỏi backtest theo chu kỳ: {len(excl)} tháng ({excl_note}).')
+    if stress:
+        warns.append(f'Giai đoạn stress được gắn cờ ({len(stress)} tháng, {stress_note}) nhưng GIỮ trong kết quả chính; bản loại tháng cờ nằm ở sensitivity.no_covid.')
     dq['engine_warnings'] = warns
     tried = [f'window {w}' for w in WINDOWS] + [f'horizon {h}M' for h in H_LIST] + \
         [f'ngưỡng thấp P{x}' for x in LOW_CANDS] + [f'ngưỡng cao P{x}' for x in HIGH_CANDS] + \
@@ -1202,8 +1363,18 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
         cfg['primary_metric_requested'] = primary_requested
         cfg['primary_metric_fallback'] = f'chuỗi {primary_requested} không có hoặc dưới {MIN_OBS_PCT["60"]} tháng hữu hạn trong input; dùng {primary} như quy ước cũ'
     cfg['metric_scope'] = {m: ('primary' if m == primary else 'base' if m in BASE else 'std' if m in STD else 'ex_top1') for m in METS}
-    cfg['excluded_periods'] = {'months': sorted(excl), 'source': excl_note,
-                               'rule': 'tháng thuộc giai đoạn loại bị bỏ khỏi percentile gốc (chuỗi hiển thị vẫn giữ); mọi forward có cửa sổ [t, t+h] giao giai đoạn này bị loại khỏi kiểm định/trigger'} if excl else None
+    cfg['excluded_periods'] = None            # vbt-3.0: không loại giai đoạn nào khỏi kết quả chính
+    cfg['stress_flags'] = {'months': sorted(stress), 'source': stress_note, 'in_main_results': True,
+                           'rule': 'cờ giai đoạn stress (vd Covid) chỉ để mô tả và độ nhạy sensitivity.no_covid; tháng có cờ vẫn nằm trong percentile, bucket, trigger và ngưỡng chính'} if stress else None
+    cfg['methodology_version'] = METHODOLOGY
+    cfg['targets'] = {'basis': 'NAV theo chỉ số giá đóng cửa (không gồm cổ tức); W(0)=1, trừ phí mua 0,15%; phí bán 0,15% + thuế 0,1% chỉ trừ tại h; VN-Index cùng quy tắc chi phí',
+                      'rnet': 'R_net = W(h)/W(0) - 1', 'excess': 'excess net = R_net ngành - R_net VN-Index, là HIỆU lợi suất (điểm phần trăm), không dùng tỷ số (1+Rs)/(1+Rb)-1',
+                      'p_rel': 'P(excess net > 0)', 'p_abs': 'P(R_net > 0), tách biệt với p_rel',
+                      'mae': 'MAE = min_{0<=u<=h} (W(u)/W(0) - 1), đáy so với NAV vào (net phí mua; u<h chưa trừ phí bán); MAE theo đóng cửa (không có giá trong ngày)',
+                      'p_down': 'p_down{10,15,20} = P(MAE < -d), d = 10/15/20% báo cả ba, không chọn d làm mục tiêu kiểm định chính',
+                      'mdd': 'MDD (đỉnh-đáy trong kỳ, mdd_med trong correction) là chỉ tiêu khác MAE', 'incomplete': 'đường chưa đủ h tháng = chưa hoàn tất, không gán 0',
+                      'size': 'mean_win = lợi suất net trung bình khi thắng; mean_loss = khi thua; mean_ex_net/med_ex_net = excess net trung bình/trung vị',
+                      'legacy_keys': 'win, win_rel, mean, med, med_ex... giữ nguyên nghĩa cũ (lợi suất giá gộp, chưa trừ chi phí)'}
     cfg['buckets_scope'] = ('chỉ số chính, P/E, P/B: cửa sổ 60 mọi horizon (full + liquid nếu có), cửa sổ 36/120/exp horizon 6 và 12 (full); '
                             'pe_norm, pb_resid (khi không là chỉ số chính): cửa sổ 60 mọi horizon (full), correction horizon 6, không scatter/qreg/event study/zone; '
                             'pe_ex_top1, pb_ex_top1: cửa sổ 60, horizon 6 và 12 (giảm độ phân giải để giữ kích thước file); '
@@ -1222,7 +1393,8 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     for k in METS:
         if k.endswith('_ex_top1'):
             series[k] = val_raw[k]
-    series['excluded'] = [str(d)[:7] for d, e in zip(mdates, exm) if e]
+    series['excluded'] = []                                    # không còn tháng bị loại; cờ stress ở stress_months (chỉ mô tả)
+    series['stress_months'] = sorted(stress)
     out = {'window_note': window_note, 'schema': 1, 'key': key, 'label': inp.get('label'), 'methodology_version': METHODOLOGY, 'built_at': built_at, 'asof': asof, 'config': cfg,
            'sources': inp.get('sources'), 'snapshot': snap, 'series': series, 'buckets': buckets, 'correction': correction, 'scatter': scatter,
            'qreg': qreg, 'joint': joint, 'event_study': event, 'oos': oos, 'tests': tests, 'fundamental': fundamental, 'data_quality': dq}
@@ -1266,10 +1438,10 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
                 extra[k] = a
         pc2 = {'pe': pcts['pe']['60'], 'pb': pcts['pb']['60']}
         for k, a in extra.items():
-            pc2[k] = rolling_stats(a, 60, 36)['pct']
+            pc2[k] = pit_stats(a, mdates, 60, MIN_OBS_PCT['60'])['pct']
         ctx = {'key': key, 'primary': primary, 'mdates': mdates, 'T': T, 'didx': didx, 'dates': dates, 'px': px, 'vni': vni, 'px_m': px_m, 'vni_m': vni_m,
                'tr_m': to_arr(dd['tr'])[didx] if dd.get('tr') else None, 'val': val, 'pcts': pc2, 'fwd': fwd, 'fwd_ex': fwd_ex, 'path': path, 'hit': hit,
-               'cens': cens, 'h_ok': h_ok, 'h_excl': h_excl, 'roe': roe, 'eps_g': g, 'mcap': to_arr(mo['mcap']) if mo.get('mcap') else px_m,
+               'cens': cens, 'h_ok': h_ok, 'h_excl': h_excl, 'net': net, 'roe': roe, 'eps_g': g, 'mcap': to_arr(mo['mcap']) if mo.get('mcap') else px_m,
                'n_const': to_arr(mo['n_const']) if mo.get('n_const') else None,
                'top1': to_arr(mo['top1_mcap_share']) if mo.get('top1_mcap_share') else None, 'seed': seed, 'B': B}
         out.update(vt.build_v2(ctx))
@@ -1283,7 +1455,42 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
         import traceback
         traceback.print_exc(file=sys.stderr)
         out['data_quality'] = dict(out['data_quality'], v2_error=f'{type(e).__name__}: {e}')
+    # ---- vbt-3.0: PIT, hao hụt mẫu, độ nhạy stress, thang bằng chứng, vai trò đa kiểm định
+    pit = (inp.get('data_quality') or {}).get('pit')
+    pit = dict(pit) if isinstance(pit, dict) and pit.get('grade') in (1, 2, 3) else {'grade': 3, 'reason': 'chưa phân loại'}
+    out['data_quality']['pit'] = pit
+    om = (oos.get('model') or {}); oos_n = int(om.get('n') or 0)
+    train_n = int(om.get('train_n') or 0)
+    n_sig = len((out.get('triggers') or {}).get('events') or [])
+    out['sample_attrition'] = sample_attrition(mdates, val[primary], px_m, vni_m, pcts[primary]['60'], rz[primary], fwd_ex, net[6][2], oos_n, train_n, n_sig)
+    nc = no_covid_sensitivity(mdates, stress, pcts[primary]['60'], (fwd[6], fwd_ex[6]), net[6], B, np.random.default_rng(seed + 31337), primary)
+    if nc:
+        out['sensitivity'] = {'no_covid': nc}
+    apply_ladder(out, pit['grade'], prof['descriptive_only'])
+    mt = out.setdefault('multiple_testing', {})
+    mt['roles'] = {'confirmatory': 'Holm', 'exploratory': 'BH', 'winner_search': 'Reality Check'}
+    mt['roles_note'] = ('Holm: họ xác nhận nhỏ đã ghi trước (phương pháp chính duy nhất cho kết luận xác nhận); BH/BY: bảng thăm dò; Reality Check: chỉ cho tìm quy tắc thắng trong nhiều quy tắc. '
+                        'Không báo nhiều hiệu chỉnh rồi chọn kết quả đẹp.')
+    out['tests']['diagnostics_note'] = 'Stambaugh, ADF, KPSS, AR(1), Bai-Perron là CHẨN ĐOÁN đặc tính chuỗi, không phải bộ sửa lỗi đa kiểm định chung.'
+    for k in ('stambaugh_bias', 'adf', 'kpss'):
+        if isinstance(out['tests'].get(k), dict):
+            out['tests'][k]['role'] = 'chẩn đoán'
     res = clean(out)
+    # ---- hook cho mô-đun D (models2, policy): thiếu hàm hoặc lỗi thì ghi v2_errors, không làm hỏng phần còn lại
+    for _mod, _fn, _key in (('valuation_models', 'build_models2', 'models2'), ('valuation_policy', 'build_policy', 'policy')):
+        try:
+            _m = __import__(_mod)
+            _f = getattr(_m, _fn, None)
+            if _f is None:
+                continue
+            _r = _f(res, inp)
+            if _r is not None:
+                res[_key] = clean(_r)
+        except ModuleNotFoundError as e:
+            if getattr(e, 'name', None) != _mod:
+                res.setdefault('v2_errors', {})[_key] = str(e)
+        except Exception as e:  # noqa: BLE001
+            res.setdefault('v2_errors', {})[_key] = str(e)
     res['config']['universe_notes'] = list(prof['universe_notes'])      # clean() bỏ khóa rỗng; các khóa hồ sơ luôn có mặt
     res['config']['primary_reason'] = prof['primary_reason']
     return res
@@ -1366,13 +1573,14 @@ def _oos(key, primary, pcts, rz, fwd, fwd_ex, px, didx, vni, mdates, T, h=6):
     feats = np.column_stack([pcts['pe']['60'] / 100, pcts['pb']['60'] / 100]); y = np.where(np.isfinite(ex), (ex > 0).astype(float), np.nan)
     p, b, st = walk_forward_model(feats, y, h, cfg['train_min'])
     ev = np.isfinite(p) & np.isfinite(y)
+    tr_n = int((np.isfinite(feats).all(1) & np.isfinite(y) & (np.arange(T) <= st - h)).sum()) if st is not None else 0   # nhãn hoàn tất trước điểm OOS đầu tiên
     if ev.sum() >= 12:
         pp = np.clip(p[ev], 1e-4, 1 - 1e-4); bb = np.clip(b[ev], 1e-4, 1 - 1e-4); yy = y[ev]
         br = float(((pp - yy) ** 2).mean()); bbr = float(((bb - yy) ** 2).mean())
         ll = float(-(yy * np.log(pp) + (1 - yy) * np.log(1 - pp)).mean()); bl = float(-(yy * np.log(bb) + (1 - yy) * np.log(1 - bb)).mean())
         out['model'] = {'brier': br, 'logloss': ll, 'auc': auc_score(pp, yy), 'base_brier': bbr, 'base_logloss': bl, 'calib': calibration(pp, yy),
-                        'n': int(ev.sum()), 'show': bool(br < bbr and ll < bl)}
+                        'n': int(ev.sum()), 'train_n': tr_n, 'show': bool(br < bbr and ll < bl)}
     else:
-        out['model'] = {'show': False, 'reason': 'insufficient_oos_obs', 'n': int(ev.sum())}
+        out['model'] = {'show': False, 'reason': 'insufficient_oos_obs', 'n': int(ev.sum()), 'train_n': tr_n}
     out['oos_r2'] = {m: oos_r2(rz[m], fwd[h], h, cfg['train_min']) for m in rz}
     return out

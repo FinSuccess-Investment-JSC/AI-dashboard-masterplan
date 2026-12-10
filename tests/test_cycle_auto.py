@@ -142,7 +142,7 @@ def test_scope_notes_present():
 
 def test_asof_and_phase_valid():
     assert OUT['asof']['fin'] == '2026Q3' and OUT['asof']['op']['all'] == '2026-10'
-    allowed = {'recovery', 'expansion', 'slowdown', 'contraction', 'unclear'}
+    allowed = {'recovery', 'expansion', 'slowdown', 'contraction', 'unclear', 'stable'}
     assert {r['phase'] for r in V['op']['rows']} <= allowed
 
 

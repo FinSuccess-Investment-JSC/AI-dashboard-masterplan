@@ -184,11 +184,12 @@ function skeleton() {
 /* ---------- pha, màu, nhãn ---------- */
 const PH_COL = {
   light: {expansion: ['#159A9C', '#DDF2F2', '#0B6466'], recovery: ['#2938A8', '#E4E8F8', '#1D2678'], slowdown: ['#D99A00', '#FBF0D2', '#6B4E00'], contraction: ['#A8323E', '#F7E3E5', '#8A2632'],
-    accel: ['#159A9C', '#DDF2F2', '#0B6466'], stable: ['#8997D6', '#E4E8F8', '#1D2678'], decel: ['#D99A00', '#FBF0D2', '#6B4E00'], unclear: ['#B4BCC8', '#EEF0F4', '#475569'], none: ['#B4BCC8', '#EEF0F4', '#475569']},
+    accel: ['#159A9C', '#DDF2F2', '#0B6466'], stable: ['#8FA0BF', '#E6EBF4', '#3B4A6B'], decel: ['#D99A00', '#FBF0D2', '#6B4E00'], unclear: ['#B4BCC8', '#EEF0F4', '#475569'], none: ['#B4BCC8', '#EEF0F4', '#475569']},
   dark: {expansion: ['#3FC1C3', '#133536', '#8FE0E1'], recovery: ['#7B8FF0', '#1C2347', '#B9C4FF'], slowdown: ['#E8B33A', '#3A2E10', '#F3D27D'], contraction: ['#E2656F', '#3D1A1E', '#F4A6AC'],
-    accel: ['#3FC1C3', '#133536', '#8FE0E1'], stable: ['#7B8FF0', '#1C2347', '#B9C4FF'], decel: ['#E8B33A', '#3A2E10', '#F3D27D'], unclear: ['#6B7380', '#262A31', '#CBD5E1'], none: ['#6B7380', '#262A31', '#CBD5E1']}
+    accel: ['#3FC1C3', '#133536', '#8FE0E1'], stable: ['#8E9BB5', '#252B38', '#C9D2E4'], decel: ['#E8B33A', '#3A2E10', '#F3D27D'], unclear: ['#6B7380', '#262A31', '#CBD5E1'], none: ['#6B7380', '#262A31', '#CBD5E1']}
 };
-const PH4 = ['expansion', 'recovery', 'slowdown', 'contraction'], MK = ['accel', 'stable', 'decel'];
+const PH4 = ['expansion', 'recovery', 'slowdown', 'contraction', 'stable'], MK = ['accel', 'stable', 'decel'];  // 'stable' = Ổn định: |d| trong vùng chết robust (dữ liệu cũ không có pha này thì legend vẫn đúng)
+if (!C.PHASE.stable) C.PHASE.stable = 'Ổn định';
 const phc = k => PH_COL[dark() ? 'dark' : 'light'][k] || PH_COL[dark() ? 'dark' : 'light'].unclear;
 const PH_LAB = {...C.PHASE, ...(P.phases || {}), ...C.MOM, ...(P.meta?.momentum_labels || {}), unclear: 'Chưa rõ pha', none: MOMENTUM ? 'Chưa đủ dữ liệu' : 'Chưa gán pha'};
 const PH_INK = () => dark() ? {ink: '#E5E7EB', mut: '#A3A3A3', grid: '#2A2A2A', axis: '#6B7280', card: '#161616', halo: 'rgba(22,22,22,.9)'} : {ink: '#334155', mut: '#64748B', grid: '#EEF0F6', axis: '#94A3B8', card: '#ffffff', halo: 'rgba(255,255,255,.92)'};
@@ -204,7 +205,9 @@ const BG = () => nf((P.config?.band_g ?? 0.01) * 100, 0), BD = () => nf((P.confi
 function phWhy(vk, r) {
   if (P.views[vk]?.no_phase) return P.views[vk].no_phase_reason || 'chưa gán pha';
   if (!fin(r?.d)) return 'thiếu tăng trưởng kỳ trước để tính thay đổi';
-  if (r.phase === 'unclear') return `vùng trung tính: |tăng trưởng| < ${BG()}% và |thay đổi| < ${BD()} đ.p.`;
+  const db = r.deadband && fin(r.deadband.d) ? nf(r.deadband.d * 100, 1) : null;
+  if (r.phase === 'stable') return db != null ? `thay đổi so kỳ trước trong vùng chết ±${db} đ.p. (${r.deadband.method === 'mad_expanding' ? '0,5 × MAD lịch sử đến kỳ đó' : 'ngưỡng dự phòng khi chưa đủ lịch sử'}), không coi là tăng tốc hay chậm lại` : 'thay đổi so kỳ trước trong vùng chết';
+  if (r.phase === 'unclear') return `chưa rõ pha: thiếu tăng trưởng hoặc thay đổi (cần đủ 3 tháng và so cùng kỳ năm trước)`;
   return C.PHASE_WHY[r.phase] || '';
 }
 const lastG = (vk, Dx) => { const rows = C.opRows(P, vk, Dx); for (let i = rows.length - 1; i >= 0; i--) if (fin(rows[i].g3)) return rows[i]; return null; };
@@ -496,7 +499,7 @@ const swatch = (fill, extra = '') => `<svg class="cy-sw" width="14" height="12" 
 function hmLegend() {
   const ink = PH_INK(), keys = MOMENTUM ? MK : PH4;
   return [...keys.map(k => `<span class="cy-key">${swatch(phc(k)[0])}${esc(PH_LAB[k])}</span>`),
-    `<span class="cy-key">${swatch(phc('unclear')[0], 'fill-opacity=".55"')}Chưa rõ / chưa gán</span>`,
+    `<span class="cy-key">${swatch(phc('unclear')[0], 'fill-opacity=".55"')}Chưa rõ pha (thiếu số) / chưa gán</span>`,
     `<span class="cy-key">${swatch('url(#cySwH)', `stroke="${dark() ? '#4B5563' : '#C4CCDA'}" stroke-width=".6"`)}Thiếu dữ liệu</span>`,
     st.asof ? `<span class="cy-key">${swatch('none', `stroke="${ink.axis}" stroke-dasharray="2 2"`)}Chưa công bố tại ${dmy(st.asof)}</span>` : '',
     `<span class="cy-key">${swatch('none', `stroke="${dark() ? '#F5F5F5' : '#1D2678'}" stroke-width="1.6"`)}Kỳ mới nhất</span>`].join('');
@@ -511,6 +514,9 @@ function mainChart(card, Dx) {
   const V2 = vals.slice(a, b + 1), ph = C.phaseMap(P, st.view, Dx), noPh = MOMENTUM || V().no_phase;
   const turns = turnsAll.map(t => ({...t, i: M.indexOf(t.p)})).filter(t => t.i >= 0), nm = C.uc(opName());
   const o = baseOpts(M, {unit: '%', digits: 0, tick, ref: 0, cb: {title: it => mLabel(M[it[0]?.dataIndex]), label: x => `${nm} 3 tháng so cùng kỳ: ${sg(x.raw, 1)}%`}});
+  { const ab = V2.filter(fin).map(Math.abs).sort((x, y) => x - y); const p90 = ab.length ? ab[Math.floor((ab.length - 1) * 0.75)] : 0, mx = ab.length ? ab[ab.length - 1] : 0;
+    host.parentNode.querySelectorAll('.cy-axis-note').forEach(e => e.remove());
+    if (p90 > 0 && mx > 3 * p90 && mx > 50) { const L = Math.max(10, Math.ceil(p90 * 2.5 / 5) * 5); o.scales.y.min = -L; o.scales.y.max = L; host.insertAdjacentHTML('afterend', `<p class="cy-axis-note" style="margin:4px 0 0;font-size:11px;opacity:.75">Trục được cắt ở ±${L}% để thấy rõ phần còn lại; đỉnh ${sg(mx, 0)}% (hiệu ứng nền thấp sau Covid) vẫn hiện trong tooltip.</p>`); } }
   const col = dark() ? '#8997D6' : BIN.line;
   mk(host, {type: 'line', data: {labels: M, datasets: [{type: 'line', label: nm, data: V2, borderColor: col, backgroundColor: col, borderWidth: 2.2, pointRadius: M.length > 80 ? 0 : 2, pointHoverRadius: 4, tension: 0, spanGaps: false}]}, options: o, aria: `${nm} 3 tháng so cùng kỳ${noPh ? '' : ' và pha chu kỳ'}`}, charts.mc, {bands: M.map(p => !noPh && ph.get(p) ? BAND[ph.get(p)] : null), turns}, 250);
 }
@@ -914,7 +920,7 @@ function backtestBlock(host) {
   const X = B.dims[bt.dim], order = ['expansion', 'recovery', 'slowdown', 'contraction', 'up', 'down'];
   const stName = s => PH_LAB[s] || ({up: 'Cải thiện', down: 'Suy yếu'})[s] || s;
   const card = dcard('cy-s5-bt', 'Mua rổ khi ngành ở pha nào thì thắng VN-Index?', '', `${SRC.px}; backtest tự tính theo ngày đã biết`, '', '');
-  addInfo(card, 'Mỗi cột là một trạng thái đã công bố; thanh đứng là khoảng tin cậy; số chỉ hiện khi đủ quan sát và số chu kỳ độc lập, kết luận đã hiệu chỉnh kiểm định bội. Lợi suất tính từ phiên đầu tiên sau ngày công bố, không dùng thông tin tương lai. ' + (RS.phase_backtest.notes || []).slice(0, 2).join(' '));
+  addInfo(card, 'Mỗi cột là một trạng thái đã công bố; thanh đứng là khoảng tin cậy; số chỉ hiện khi đủ quan sát và số đợt trạng thái, kết luận đã hiệu chỉnh kiểm định bội. Lợi suất tính từ phiên đầu tiên sau ngày công bố, không dùng thông tin tương lai. ' + (RS.phase_backtest.notes || []).slice(0, 2).join(' '));
   card.classList.add('cy-wide'); host.append(card);
   const ctl = el('div', 'cy-ctl', `${dims.length > 1 ? seg('dim', dims.map(d => [d, d === 'phase' ? 'Theo pha' : 'Theo chế độ đã xác nhận']), bt.dim) : ''}${seg('h', hs.map(h => [h, H_LAB[h] || h + ' tháng']), bt.h)}${seg('basket', ['ew', 'liq'].map(k => [k, k === 'ew' ? 'Trước điều chỉnh thanh khoản' : 'Sau điều chỉnh thanh khoản']), bt.basket)}`);
   card.querySelector('.cy-host').before(ctl);
@@ -923,8 +929,8 @@ function backtestBlock(host) {
     const X2 = B.dims[bt.dim], sts2 = Object.entries(X2.states || {}).sort((a, b) => (order.indexOf(a[0]) + 1 || 9) - (order.indexOf(b[0]) + 1 || 9));
     const cell = (s, h, b) => X2.states[s]?.by_horizon?.[h]?.[b] || null, cur = X2.current;
     const rows = sts2.map(([s, info]) => { const c = cell(s, bt.h, bt.basket), by = info.by_horizon?.[bt.h] || {}, ok = c && c.verdict !== 'insufficient' && fin(c.mean_excess), inv = by.investable;
-      return `<tr class="${cur?.state === s ? 'cy-bt-cur' : ''}"><th scope="row"><span class="cy-phc cy-phc-${PH4.includes(s) ? s : 'none'}">${esc(stName(s))}</span>${cur?.state === s ? '<small>trạng thái hiện tại</small>' : ''}<small>${info.n_months} tháng · ${info.n_episodes_total} chu kỳ</small></th>
-        <td>${c ? `${c.n_obs}<small>${c.n_nonoverlap} cửa sổ độc lập</small>` : '—'}</td>
+      return `<tr class="${cur?.state === s ? 'cy-bt-cur' : ''}"><th scope="row"><span class="cy-phc cy-phc-${PH4.includes(s) ? s : 'none'}">${esc(stName(s))}</span>${cur?.state === s ? '<small>trạng thái hiện tại</small>' : ''}<small>${info.n_months} tháng · ${info.n_episodes_total} đợt trạng thái</small></th>
+        <td>${c ? `${c.n_obs}<small>${c.n_nonoverlap} cửa sổ không chồng lấn</small>` : '—'}</td>
         ${ok ? `<td>${pct(c.mean_ret)}<small>trung vị ${pct(c.median_ret)}</small></td><td class="${c.mean_excess >= 0 ? 'cy-pos' : 'cy-neg'}"><b>${sg(c.mean_excess * 100, 1)} đ.p.</b><small>${Array.isArray(c.ci_excess) ? `CI ${sg(c.ci_excess[0] * 100, 1)} đến ${sg(c.ci_excess[1] * 100, 1)}` : ''}</small></td>
           <td>${fin(c.win_abs) ? nf(c.win_abs * 100, 0) + '%' : '—'}<small>tương đối ${fin(c.win_rel) ? nf(c.win_rel * 100, 0) + '%' : '—'}</small></td><td>${fin(c.mdd_mean) ? pct(c.mdd_mean) : '—'}<small>xấu nhất ${fin(c.mdd_worst) ? pct(c.mdd_worst) : '—'}</small></td>`
         : `<td colspan="4" class="cy-na"><b>Chưa đủ bằng chứng</b>${c?.reason ? `<small>${esc(String(c.reason).replace(/^Chưa đủ bằng chứng:\s*/, ''))}</small>` : ''}</td>`}
@@ -935,11 +941,11 @@ function backtestBlock(host) {
     const tgt = card.querySelector('[data-h="btx"]'), b = bt.basket;
     const items = sts2.map(([s, info]) => { const c = cell(s, bt.h, b), ok = c && c.verdict !== 'insufficient' && fin(c.mean_excess);
       return {s, info, c, miss: !ok, v: ok ? +(c.mean_excess * 100).toFixed(2) : null, ci: ok && Array.isArray(c.ci_excess) ? c.ci_excess.map(z => +(z * 100).toFixed(2)) : null, ver: c?.verdict}; });
-    if (!items.some(i => !i.miss)) { tgt.innerHTML = '<p class="cy-empty"><b>Chưa đủ bằng chứng</b> ở khung này: không vẽ vượt trội và win rate khi chưa đủ quan sát hoặc chu kỳ độc lập.</p>'; return; }
-    const cats = items.map(i => [stName(i.s) + (cur?.state === i.s ? ' (hiện tại)' : ''), i.miss ? `${i.info.n_episodes_total} chu kỳ` : verdLab(i.ver)]);
+    if (!items.some(i => !i.miss)) { tgt.innerHTML = '<p class="cy-empty"><b>Chưa đủ bằng chứng</b> ở khung này: không vẽ vượt trội và win rate khi chưa đủ quan sát hoặc đợt trạng thái.</p>'; return; }
+    const cats = items.map(i => [stName(i.s) + (cur?.state === i.s ? ' (hiện tại)' : ''), i.miss ? `${i.info.n_episodes_total} đợt trạng thái` : verdLab(i.ver)]);
     const ext = items.filter(i => !i.miss).flatMap(i => i.ci || [i.v]), mn = Math.min(0, ...ext), mx = Math.max(0, ...ext), pad = (mx - mn) * 0.14 || 5;
     const col = b === 'ew' ? COL.basket : '#861C52';
-    const o = baseOpts(cats, {unit: 'đ.p. so VN-Index', digits: 0, tick: l => l, ref: 0, top: 14, cb: {title: it => cats[it[0]?.dataIndex]?.[0] || '', label: x => { const i = items[x.dataIndex], c = i.c; return [`Vượt VN-Index TB: ${sg(i.v, 1)} đ.p.${i.ci ? ` (CI ${sg(i.ci[0], 1)} đến ${sg(i.ci[1], 1)})` : ''}`, `${c.n_obs} quan sát · ${c.n_nonoverlap} cửa sổ độc lập · ${i.info.n_episodes_total} chu kỳ`, `Thắng tương đối ${fin(c.win_rel) ? nf(c.win_rel * 100, 0) + '%' : '—'} · thắng tuyệt đối ${fin(c.win_abs) ? nf(c.win_abs * 100, 0) + '%' : '—'}`, `Sụt giảm TB ${fin(c.mdd_mean) ? pct(c.mdd_mean) : '—'} (xấu nhất ${fin(c.mdd_worst) ? pct(c.mdd_worst) : '—'})`, `Kết luận: ${verdLab(i.ver)}`]; }}});
+    const o = baseOpts(cats, {unit: 'đ.p. so VN-Index', digits: 0, tick: l => l, ref: 0, top: 14, cb: {title: it => cats[it[0]?.dataIndex]?.[0] || '', label: x => { const i = items[x.dataIndex], c = i.c; return [`Vượt VN-Index TB: ${sg(i.v, 1)} đ.p.${i.ci ? ` (CI ${sg(i.ci[0], 1)} đến ${sg(i.ci[1], 1)})` : ''}`, `${c.n_obs} quan sát · ${c.n_nonoverlap} cửa sổ không chồng lấn · ${i.info.n_episodes_total} đợt trạng thái`, `Thắng tương đối ${fin(c.win_rel) ? nf(c.win_rel * 100, 0) + '%' : '—'} · thắng tuyệt đối ${fin(c.win_abs) ? nf(c.win_abs * 100, 0) + '%' : '—'}`, `Sụt giảm TB ${fin(c.mdd_mean) ? pct(c.mdd_mean) : '—'} (xấu nhất ${fin(c.mdd_worst) ? pct(c.mdd_worst) : '—'})`, `Kết luận: ${verdLab(i.ver)}`]; }}});
     const stp = (mx - mn) > 60 ? 10 : 5; o.scales.y.min = Math.floor((mn - pad) / stp) * stp; o.scales.y.max = Math.ceil((mx + pad) / stp) * stp;
     const ch = mk(tgt, {type: 'bar', data: {labels: cats, datasets: [{type: 'bar', label: BASKET_LAB[b], data: items.map(i => i.v), backgroundColor: items.map(i => i.miss ? 'transparent' : i.ver === 'supported' ? col : hexA(col, 0.5)), borderColor: col, borderWidth: items.map(i => i.miss ? 0 : 1), borderRadius: 3, maxBarThickness: 64}]}, options: o, extraPlugins: [btPlugin], aria: 'Vượt VN-Index trung bình theo trạng thái chu kỳ'}, charts.bt, null, 260);
     ch.$bt = {items}; ch.draw();
@@ -947,7 +953,7 @@ function backtestBlock(host) {
   ctl.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; const k = b.closest('[data-k]').dataset.k; bt[k] = b.dataset.v; b.closest('.cy-seg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); });
   draw();
   const cur = X.current;
-  if (cur) card.querySelector('.cy-host').before(el('p', 'cy-note', `Hiện tại (${esc(V().label)}): <b>${esc(stName(cur.state))}</b>, công bố ${dmy(cur.known)}${cur.since_known ? `, giữ từ ${dmy(cur.since_known)}` : ''}. Số mẫu nhỏ: một lần đảo chiều chỉ là một chu kỳ độc lập.`));
+  if (cur) card.querySelector('.cy-host').before(el('p', 'cy-note', `Hiện tại (${esc(V().label)}): <b>${esc(stName(cur.state))}</b>, công bố ${dmy(cur.known)}${cur.since_known ? `, giữ từ ${dmy(cur.since_known)}` : ''}. Số mẫu nhỏ: một lần đảo chiều chỉ là một đợt trạng thái.`));
   return true;
 }
 // So phân ngành với nhóm ngành chung (chỉ khi có nhiều hơn một view): chỉ số giá rổ từng phân ngành cùng gốc 100 và sức mạnh tương đối so toàn ngành.
@@ -995,7 +1001,7 @@ function s6(host) {
   const src = Object.values(P.meta?.sources || {}).map(t => `<li>${esc(t)}</li>`).join('');
   const dqRows = ind.map(i => { const q = dq.indicators?.[i.id] || {}; return `<tr><th scope="row">${esc(i.label)}</th><td>${esc(C.STATUS[q.status || i.status] || '')}</td><td>${esc(q.first || '—')}</td><td>${esc(q.last || '—')}</td><td>${fin(q.n) ? q.n : '—'}</td><td>${Array.isArray(q.gaps) ? q.gaps.length : fin(q.gaps) ? q.gaps : '—'}</td></tr>`; }).join('');
   host.innerHTML = `<div class="cy-m-grid">
-    <div><h4>Cách đọc</h4><ul>${li([MOMENTUM ? `Chế độ động lượng: ${P.meta?.mode_reason || 'ngành tăng trưởng cấu trúc, không ép vào 4 pha'}.` : `Pha theo tăng trưởng 3 tháng so cùng kỳ và thay đổi so kỳ trước (ngưỡng ±${BG()}%): Mở rộng, Giảm tốc, Suy giảm, Phục hồi; chế độ chỉ đổi khi đủ ${P.config?.confirm || 2} kỳ liên tiếp.`, ...(P.meta?.conventions || [])])}</ul></div>
+    <div><h4>Cách đọc</h4><ul>${li([MOMENTUM ? `Chế độ động lượng: ${P.meta?.mode_reason || 'ngành tăng trưởng cấu trúc, không ép vào 4 pha'}.` : `Pha theo tăng trưởng 3 tháng so cùng kỳ và thay đổi so kỳ trước: Mở rộng, Giảm tốc, Suy giảm, Phục hồi; Ổn định khi thay đổi nằm trong vùng chết (${P.config?.deadband?.method === 'mad' ? '0,5 × MAD lịch sử đến kỳ đó, không dùng dữ liệu tương lai' : `ngưỡng ±${BD()} đ.p.`}); chế độ chỉ đổi khi đủ ${P.config?.confirm || 2} kỳ liên tiếp, kỳ Ổn định cắt chuỗi xác nhận.`, ...(P.meta?.conventions || [])])}</ul></div>
     <div><h4>Nguồn dữ liệu</h4><ul>${src}</ul></div>
     <div><h4>Giới hạn</h4><ul>${li([...(P.meta?.notes || []), ...(dq.notes || []), ...(RS?.notes || [])])}${RS?.assumptions?.phase_backtest ? `<li>${esc(RS.assumptions.phase_backtest)}</li>` : ''}</ul></div></div>
     ${dqRows ? `<div class="tbl-wrap cy-scroll"><table class="cy-tbl cy-mini"><thead><tr><th>Chỉ báo</th><th>Trạng thái</th><th>Kỳ đầu</th><th>Kỳ cuối</th><th>Số kỳ</th><th>Lỗ hổng</th></tr></thead><tbody>${dqRows}</tbody></table></div>` : ''}

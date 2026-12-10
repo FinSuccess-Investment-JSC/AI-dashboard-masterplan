@@ -173,11 +173,11 @@ CONFIG = {
         'VCG thuộc ngành Xây dựng, không đưa vào để tránh trùng.',
         'Chuỗi xi măng NSO không dùng điều khiển pha: gãy mức 2025-05 (xem chỉ báo cement_output_nso); chưa có chuỗi tiêu thụ xi măng theo lượng (VNCA/Bộ Xây dựng) hay giá xi măng tháng.',
         'Tín dụng xây dựng gãy 2026-08/09 chưa giải thích được; chỉ báo ghi cờ partial.',
-        'Chuỗi IIP bắt đầu 2019-01 nên tăng trưởng 3 tháng có từ 2019-03: chu kỳ độc lập ít (Covid 2020, 2021, 2023, 2025 bùng nổ).',
+        'Chuỗi IIP bắt đầu 2019-01 nên tăng trưởng 3 tháng có từ 2019-03: đợt trạng thái ít (Covid 2020, 2021, 2023, 2025 bùng nổ).',
     ],
     'meta_notes': [
         'Phương pháp: chuỗi điều khiển pha = IIP khoáng phi kim loại (tăng trưởng 3 tháng, độ trễ 1 kỳ, xác nhận 3 kỳ); nhãn vai trò dẫn dắt/đồng thời/trễ của chỉ báo chỉ là giả thuyết kinh tế, kết luận lấy từ kiểm định lag.',
-        'Chế độ chu kỳ (không phải động lượng) vì sản xuất khoáng phi kim loại đảo chiều rõ 2019-2026; nếu backtest không đủ chu kỳ độc lập thì kết luận là chưa đủ bằng chứng chứ không ép đẹp.',
+        'Chế độ chu kỳ (không phải động lượng) vì sản xuất khoáng phi kim loại đảo chiều rõ 2019-2026; nếu backtest không đủ đợt trạng thái thì kết luận là chưa đủ bằng chứng chứ không ép đẹp.',
         'Ngoại lệ: Covid 2020 và hiệu ứng Tết xử lý bằng tăng trưởng 3 tháng, không xóa số; tháng 1/2026 +48% là hiệu ứng nền Tết; không nội suy tháng thiếu.',
         'Chỉ số IIP liên hoàn là chuỗi dựng lại từ yoy NSO, không phải mức tuyệt đối; các tháng 2018 là mức cơ sở quy ước.',
         'Số liệu quý của nhóm 7 mã chỉ cộng khi đủ mọi mã; quý 4 là hiệu lũy kế do VNDirect xử lý.',

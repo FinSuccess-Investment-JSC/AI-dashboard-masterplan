@@ -42,7 +42,7 @@ CYCLE_STATES = ['recovery', 'expansion', 'slowdown', 'contraction']
 MOMENTUM_STATES = ['accel', 'stable', 'decel']
 HORIZONS = [1, 3, 6, 12, 24]
 PRIMARY_H = 6
-MIN_N = 20        # quy tắc định trước: ô có n < 20 quan sát (hợp lệ) hoặc < 4 episode độc lập => 'insufficient'
+MIN_N = 20        # quy tắc định trước: ô có n < 20 quan sát (hợp lệ) hoặc < 4 đợt trạng thái => 'insufficient'
 MIN_EP = 4
 STALE_MONTHS = 4
 CYCLE_ALIAS = {'power': 'power-cycle'}  # key định giá -> tên file chu kỳ nếu khác data/cycle/<key>.json
@@ -317,7 +317,7 @@ def build_joint(inp, key, pct, pct_pe, pct_pb, cyc_labels, cyc_mode, B=5000, see
             'excess': 'lợi suất ngành trừ lợi suất VN-Index cùng cửa sổ (hiệu tuyệt đối, không phải tỷ lệ hình học)',
             'win_rel': 'excess > 0', 'win_abs': 'lợi suất ngành > 0',
             'dd_prob': 'xác suất giá ngành chạm mức thấp <= -10/15/20% so với giá vào trong cửa sổ h tháng (loss from entry, không phải MDD peak-to-trough)',
-            'episodes': 'số lần vào ô sau >= 1 tháng ngoài ô (độc lập), trong mẫu có forward hợp lệ',
+            'episodes': 'số lần vào ô sau >= 1 tháng ngoài ô (đợt trạng thái), trong mẫu có forward hợp lệ',
             'ci_ex': 'CI 95% bootstrap dừng (khối = h tháng) của mean excess trong ô; quan sát chồng lấn nên n lớn hơn mẫu độc lập',
             'n_overlap': 'n đếm theo tháng, forward return chồng lấn: n_hiệu_dụng ~ episodes, không phải n'},
         'min_rule': f'ô có n < {MIN_N} hoặc episodes < {MIN_EP} => rel=insufficient, số liệu null (giữ n, episodes); ô đủ mẫu => rel=exploratory '
@@ -471,7 +471,7 @@ def attach(out, inp, key, B=5000, cycle_key=None, view=None):
             if m == 'pe_norm':
                 a = np.where(a > vb.PE_NM_MAX, np.nan, a)
             a = np.where([str(d)[:7] in excl for d in mdates], np.nan, a)
-            return vb.rolling_stats(a, 60, vb.MIN_OBS_PCT['60'])['pct']
+            return vb.pit_stats(a, mdates, 60, vb.MIN_OBS_PCT['60'])['pct']
     pe_p, pb_p = pct_of('pe'), pct_of('pb')
     extra = {}
     pn = (out.get('series') or {}).get('pe_norm') or inp['monthly'].get('pe_norm')
@@ -479,7 +479,7 @@ def attach(out, inp, key, B=5000, cycle_key=None, view=None):
         a = vb.to_arr(pn)
         a = np.where(a > vb.PE_NM_MAX, np.nan, a)
         a = np.where([str(d)[:7] in excl for d in mdates], np.nan, a)
-        extra['pe_norm_pct'] = vb.rolling_stats(a, 60, vb.MIN_OBS_PCT['60'])['pct']
+        extra['pe_norm_pct'] = vb.pit_stats(a, mdates, 60, vb.MIN_OBS_PCT['60'])['pct']
     joint, lab = build_joint(inp, key, pe_p if primary == 'pe' else pb_p if primary == 'pb' else pct_of(primary), pe_p, pb_p, meta['labels'], meta['mode'], B=B, extra=extra, meta=meta, excluded=excl)
     joint['primary_metric'] = primary
     out['joint5x4'] = vb.clean(joint, drop=False)

@@ -50,6 +50,7 @@ DEFAULTS = {
     'merge_gap': 2,                    # gộp nhiễu: chuỗi cùng trạng thái cách nhau <= 2 tháng thuộc một episode
     'liq_filter': dict(cr.LIQ_DEFAULT),   # GTGD trung vị 60 phiên >= 1 tỷ, >=95% ngày giao dịch, >=120 phiên niêm yết
     'cap_limit': 0.30,                 # trần 30%/mã
+    'min_names': 4,                    # rổ liq: trần 30%/mã cần >= 4 mã đủ điều kiện để phân bổ đủ 100% (3 mã chỉ phủ 90%)
     'participations': (0.05, 0.10, 0.15),   # giới hạn lệnh theo % GTGD phiên
     'rebalance': 'Q',
     'investable_ratio': 0.5,           # rổ liquidity-adjusted phải giữ >= 50% lợi thế vượt trội của rổ EW
@@ -151,7 +152,7 @@ def nonoverlap_count(obs):
 def state_rows(rows, field='phase', skip=('unclear',), merge_gap=2):
     """Dòng chuỗi vận hành -> [{'p','known','state','ep'}] theo thứ tự ngày biết. Episode = chuỗi dòng liên tiếp cùng trạng thái;
     dòng thiếu known hoặc trạng thái bị bỏ (None/unclear) ngắt episode. Hai chuỗi cùng trạng thái cách nhau <= merge_gap
-    dòng trạng thái khác (nhiễu 1-2 tháng) được gộp thành một episode để không đếm nhiễu là chu kỳ độc lập.
+    dòng trạng thái khác (nhiễu 1-2 tháng) được gộp thành một episode để không đếm nhiễu là đợt trạng thái.
     Không dùng bất kỳ giá trị nào sau `known`."""
     seq = sorted((x for x in rows if x.get('known')), key=lambda x: (x['known'], x['p']))
     out, ep, prev = [], -1, object()
@@ -511,8 +512,8 @@ def basket_set(cal, TK, mem, P, with_ff):
         'ew_total': cr.build_basket(cal, TK, mem, 'ew', 'total', reb),
         'cap_price': cr.build_basket(cal, TK, mem, 'cap', 'price', reb, use_free_float=False, start=cs),
         'cap_total': cr.build_basket(cal, TK, mem, 'cap', 'total', reb, use_free_float=False, start=cs),
-        'liq_price': cr.build_basket(cal, TK, mem, 'cap', 'price', reb, liq_filter=P['liq_filter'], cap_limit=P['cap_limit'], start=cs),
-        'liq_total': cr.build_basket(cal, TK, mem, 'cap', 'total', reb, liq_filter=P['liq_filter'], cap_limit=P['cap_limit'], start=cs),
+        'liq_price': cr.build_basket(cal, TK, mem, 'cap', 'price', reb, liq_filter=P['liq_filter'], cap_limit=P['cap_limit'], min_names=P['min_names'], start=cs),
+        'liq_total': cr.build_basket(cal, TK, mem, 'cap', 'total', reb, liq_filter=P['liq_filter'], cap_limit=P['cap_limit'], min_names=P['min_names'], start=cs),
         'liqw_price': cr.build_basket(cal, TK, mem, 'liqw', 'price', reb),
         'liqw_total': cr.build_basket(cal, TK, mem, 'liqw', 'total', reb),
     }
@@ -541,8 +542,11 @@ def run(cycle, mk, key, out_dir):
     tickers, dl, dq = build_tickers(mk, cal)
     liq_now = {t: rr(cr.liquidity(tk, len(cal) - 1), 4) for t, tk in tickers.items()}
     ff_available = sorted(t for t, tk in tickers.items() if tk.free_float)
+    # free-float chỉ được gọi là PIT khi có chuỗi tỷ lệ lịch sử (ngày biết) phủ từ cap_start; một ảnh chụp hiện tại kéo ngược thì KHÔNG phải free-float PIT
+    ff_pit = sorted(t for t in ff_available if tickers[t].free_float[0][0] <= P['cap_start'] and len(tickers[t].free_float) >= 2)
+    ff_snapshot_only = sorted(set(ff_available) - set(ff_pit))
 
-    out_views, bt_views = {}, {}
+    out_views, bt_views, sens_views = {}, {}, {}
     used = set()
     for vk in cycle['view_order']:
         v = cycle['views'][vk]
@@ -556,7 +560,7 @@ def run(cycle, mk, key, out_dir):
         if not pool:
             out_views[vk] = {'label': v.get('label'), 'tickers': [], 'missing': missing, 'chart': None}
             continue
-        has_ff = bool(pool) and all(t in ff_available for t in pool)
+        has_ff = bool(pool) and all(t in ff_pit for t in pool)
         print('view', vk, len(pool), 'mã', flush=True)
         B = basket_set(cal, TK, mem, P, has_ff)
         series = {k: rp.month_series(cal, b['nav']) for k, b in B.items()}
@@ -589,7 +593,8 @@ def run(cycle, mk, key, out_dir):
                     row[k + '_excess_pp'] = None if x is None or bm is None else r((x - bm) * 100, 2)
             row.update(rr(rp.liq_flags(B['liq_price'], a, b)))
             if row['liq_not_representative']:
-                row['liq_note'] = 'Rổ thanh khoản < 3 mã đạt chuẩn (phần còn lại tiền mặt 0%): không đại diện, không dùng để kết luận.'
+                row['liq_note'] = (f"Rổ thanh khoản < {P['min_names']} mã đạt chuẩn: trần {P['cap_limit']:.0%}/mã không phân bổ đủ 100% (phần còn lại là tiền mặt 0%): "
+                                   'không đại diện, không nhận quan sát backtest và không dùng để kết luận.')
             compare.append(row)
 
         evs = v.get('events') or []
@@ -650,8 +655,9 @@ def run(cycle, mk, key, out_dir):
                  'l': [r(x, 2) for x in B['liqw_price']['nav']], 'lt': [r(x, 2) for x in B['liqw_total']['nav']]}
 
         # ---- backtest theo pha/trạng thái ----
-        rows = (v.get('op') or {}).get('rows') or []
-        # giai đoạn bị cờ regime (vd Covid) bị loại khỏi backtest: che trạng thái, episode bị ngắt
+        raw_rows = (v.get('op') or {}).get('rows') or []
+        rows = raw_rows
+        # giai đoạn bị cờ exclude_from_backtest (mặc định KHÔNG có: stress/Covid nằm trong kết quả chính) bị loại: che trạng thái, episode bị ngắt
         rows = [{**x, 'phase': EXCL_STATE, 'regime': EXCL_STATE} if x.get('excl_bt') else x for x in rows]
         dims = [d for d in ('phase', 'regime') if sum(1 for x in rows if x.get(d)) >= max(1, len(rows) // 2)]
         if cycle.get('mode') == 'momentum' and 'phase' in dims and not any(x.get('phase') not in (None, 'unclear') for x in rows):
@@ -660,6 +666,14 @@ def run(cycle, mk, key, out_dir):
         bt = run_phase_backtest(cal, bl, {d: rows for d in dims}, baskets, TK, P, key=f'{key}|{vk}', asof=asof) if dims else {}
         bt_views[vk] = {'label': v.get('label'), 'n_tickers': len(pool), 'dims': bt, 'no_phase': bool(v.get('no_phase')),
                         'free_float': 'available' if has_ff else None, 'missing_tickers': missing}
+        # độ nhạy KHÔNG Covid: chỉ chỉ số chính (rổ ew), h = 6 (chính) và 3 (phụ), tính lại khi loại tháng có cờ stress
+        stress = sorted(x['p'] for x in raw_rows if x.get('stress') or x.get('excl_bt'))
+        if stress and dims:
+            sm = set(stress)
+            rows_nc = [{**x, 'phase': EXCL_STATE, 'regime': EXCL_STATE} if x['p'] in sm else x for x in raw_rows]
+            P_nc = {**P, 'horizons_m': (6, 3)}
+            snc = run_phase_backtest(cal, bl, {d: rows_nc for d in dims}, {'ew': B['ew_price'], 'liq': None, 'ff': None}, TK, P_nc, key=f'{key}|{vk}|nocovid', asof=asof)
+            sens_views[vk] = {'label': v.get('label'), 'basket': 'ew_price', 'excluded_months': stress, 'n_excluded_months': len(stress), 'dims': snc}
         # độ nhạy thiên lệch sống sót của backtest (rổ EW, có/không mã đã hủy niêm yết) cho góc nhìn đầu tiên
         out_views[vk] = {'label': v.get('label'), 'tickers': pool, 'missing': missing, 'chart': chart, 'rebalance_summary': rb_sum, 'compare': compare,
                          'event_study': es_out, 'beta_effect': beta_effect, 'strategies': strat_out,
@@ -697,8 +711,9 @@ def run(cycle, mk, key, out_dir):
 
     notes = ['Thanh khoản = khối lượng/GTGD khớp lệnh (không gồm thỏa thuận).',
              'Số cổ phiếu = số ngầm định vốn hóa/giá của VNDirect, có từ 12/2017; rổ vốn hóa và liquidity-adjusted bắt đầu ' + P['cap_start'] + '.',
-             ('Free-float: có dữ liệu cho mọi mã của góc nhìn nào thì mới dựng rổ ff_*; góc nhìn khác để null.' if ff_available else
-              'Không có free-float lịch sử: chưa có rổ free-float; rổ vốn hóa là vốn hóa thường.'),
+             ('Free-float PIT: chỉ dựng rổ ff_* khi MỌI mã của góc nhìn có chuỗi tỷ lệ free-float lịch sử (có ngày biết, từ ' + P['cap_start'] + ') ; góc nhìn khác để null.' if ff_pit else
+              'Không có free-float lịch sử point-in-time: chưa có rổ free-float; rổ vốn hóa là vốn hóa thường (số cổ phiếu ngầm định). '
+              'Tỷ lệ free-float hiện tại KHÔNG được kéo ngược để gọi là free-float PIT.'),
              'Events VNDirect chỉ phủ khoảng 2022 trở đi; trước đó sự kiện suy ra từ bước nhảy adClose/close (loại tiền/cổ phiếu là suy luận).',
              'Thành viên rổ theo views[vk].rebalance (point-in-time) khi có, nếu không là danh sách mã hiện tại (thiên lệch sống sót; xem survivorship).']
     assumptions = {**cr.ASSUMPTIONS,
@@ -714,20 +729,26 @@ def run(cycle, mk, key, out_dir):
           'verdict_values': ['supported', 'weak', 'contrary', 'insufficient'],
           'investable_values': {'true': 'còn lợi thế trên rổ liquidity-adjusted sau chi phí', 'false': 'lợi thế dồn ở mã kém thanh khoản hoặc bị chi phí xóa',
                                 'null': 'không có lợi thế thống kê hoặc chưa kiểm chứng được'},
-          'notes': ['Quan sát hàng tháng (một dòng trạng thái/tháng) chồng lấn ở horizon > 1 tháng: HAC Newey-West lag = horizon-1; n_episodes và n_nonoverlap là số mẫu độc lập hiệu dụng.',
+          'notes': ['Quan sát hàng tháng (một dòng trạng thái/tháng) chồng lấn ở horizon > 1 tháng: HAC Newey-West lag = horizon-1; n_episodes và n_nonoverlap là số cửa sổ không chồng lấn hiệu dụng.',
                     'excess = lợi suất rổ - lợi suất VN-Index (chỉ số giá) cùng cửa sổ; rổ price return, không gồm cổ tức.',
-                    'Rổ liq/ff chỉ nhận quan sát khi lần tái cân bằng gần nhất có >= 3 mã đạt chuẩn (rổ đại diện).',
+                    f"Rổ liq chỉ nhận quan sát khi lần tái cân bằng gần nhất có >= {P['min_names']} mã đạt chuẩn (trần {P['cap_limit']:.0%}/mã cần tối thiểu {P['min_names']} mã để phân bổ đủ 100%); rổ ít mã hơn bị bỏ quan sát (không giữ tiền mặt để tính lợi suất). Rổ ff chỉ nhận quan sát khi có >= 3 mã (không có trần).",
                     'cost_roundtrip = phí + thuế bán + 2 x nửa spread proxy theo GTGD (cr.COSTS) tại phiên vào lệnh; net_mean_excess = mean_excess - cost_roundtrip (một vòng mua-bán mỗi quan sát).',
-                    'Dữ liệu từ 2016 nên số chu kỳ độc lập thường nhỏ: ô nhiều khả năng ghi "Chưa đủ bằng chứng", không điền số giả.']}
+                    'Giai đoạn stress (Covid) nằm trong kết quả chính; bản loại tháng có cờ nằm ở sensitivity.no_covid (chỉ rổ ew, h = 6 và 3).',
+                    'Dữ liệu từ 2016 nên số đợt trạng thái thường nhỏ: ô nhiều khả năng ghi "Chưa đủ bằng chứng", không điền số giả.']}
     out = {'schema': 'sector-cycle-research/1', 'key': key, 'built_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'asof': asof,
            'assumptions': assumptions, 'cost_note': cr.COST_NOTE, 'notes': notes,
            'data_quality': {'tickers': dq, 'liquidity_now': liq_now, 'free_float_tickers': ff_available,
+                            'free_float_pit_tickers': ff_pit, 'free_float_snapshot_only_tickers': ff_snapshot_only,
                             'fetch_errors': (mk.get('meta') or {}).get('errors') or [],
                             'unused_tickers': sorted(set(tickers) - used)},
            'daily_dates': cal, 'daily_vnindex': [r(x, 2) for x in bl],
            'tickers_daily': {t: _tick_daily(cal, tickers[t]) for t in sorted(used)},
            'tickers_daily_start': rp.TICK_DAILY_START,
-           'views': out_views, 'survivorship': surv, 'phase_backtest': bt}
+           'views': out_views, 'survivorship': surv, 'phase_backtest': bt,
+           'sensitivity': {'no_covid': ({'definition': ('phase_backtest chỉ chỉ số chính (rổ tỷ trọng đều, price return), h = 6 (chính) và 3 (phụ), tính lại khi che trạng thái các tháng có cờ stress '
+                                                        '(op.rows[].stress hoặc excl_bt) và ngắt đợt trạng thái hai bên; KHÔNG phải kết quả chính, chỉ để xem kết quả có phụ thuộc giai đoạn stress không'),
+                                        'horizons_m': [6, 3], 'primary_horizon_m': 6, 'views': sens_views} if sens_views else None),
+                           'note': None if sens_views else 'Ngành không khai cờ stress (regime_flags[].stress): không có bản độ nhạy loại Covid.'}}
     out = rr(out)
     txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
     out_dir.mkdir(parents=True, exist_ok=True)

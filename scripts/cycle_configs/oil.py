@@ -128,7 +128,7 @@ CONFIG = {
     },
     'meta_notes': [
         'Cú sốc giá dầu 2026 (Brent 125 USD tháng 10, 95,3 tháng 11; chênh Brent - Dubai 12-28 USD từ 3/2026) được gắn cờ trong chuỗi, không loại; pha giá dầu 2026 phản ánh cú sốc, không phải chu kỳ thông thường.',
-        'Báo cáo tài chính chỉ từ 2018Q1: kiểm định quý có ít chu kỳ độc lập; nhiều kết quả sẽ ở mức Chưa đủ bằng chứng hoặc yếu.',
+        'Báo cáo tài chính chỉ từ 2018Q1: kiểm định quý có ít đợt trạng thái; nhiều kết quả sẽ ở mức Chưa đủ bằng chứng hoặc yếu.',
     ],
     'notes': [
         'Giá thuê giàn và hiệu suất giàn của PVD chưa có chuỗi công khai (chỉ 2 điểm rời rạc), nên không đưa vào chỉ báo.',

@@ -1,6 +1,6 @@
 # Hợp đồng dữ liệu `window.SECTOR_CYCLE[key]` (schema `sector-cycle/1`)
 
-Người viết: E1 (engine). Người dùng: U1 (UI), E2 (nghiên cứu/backtest), agent ngành. Chỉ được THÊM khóa, không đổi tên/xóa.
+Người viết: E1 (engine). Người dùng: U1 (UI), E2 (nghiên cứu/backtest), agent ngành. Chỉ được THÊM khóa, không đổi tên/xóa. `schema_rev` = 2 (phương pháp luận v2: vùng chết robust, pha `stable`, độ nhạy kiểm định, độ nhạy không Covid); `schema` giữ `sector-cycle/1` vì chỉ thêm khóa.
 Nguồn tham chiếu tên khóa: `data/power-cycle.json` (Điện). Builder: `python scripts/sector_cycle_build.py <key> [--check]`
 -> `data/cycle/<key>.json` + `data/cycle/<key>.js` (`window.SECTOR_CYCLE=window.SECTOR_CYCLE||{};window.SECTOR_CYCLE["<key>"]={...};`).
 
@@ -19,8 +19,8 @@ Nguồn tham chiếu tên khóa: `data/power-cycle.json` (Điện). Builder: `py
 | `benchmark` | string | `"VNINDEX"` |
 | `mode` | `"cycle"\|"momentum"` | `cycle` = 4 pha; `momentum` = không ép pha (ngành tăng trưởng cấu trúc) |
 | `built_at` | ISO UTC | |
-| `config` | object | `lag, confirm, band_g, band_d, fin_cov, b_window_q, horizon_m, cash_rate, price_start, transform` (như Điện, thêm `transform`) |
-| `phases` | `{recovery,expansion,slowdown,contraction,unclear: tên VN}` | nhãn pha. Mode momentum thêm `momentum_labels:{accel:"Tăng tốc",stable:"Ổn định",decel:"Chậm lại"}` ở `meta` |
+| `config` | object | `lag, confirm, band_g, band_d, fin_cov, b_window_q, horizon_m, cash_rate, price_start, transform` (như Điện, thêm `transform`), `deadband:{method:'mad'|'fixed', k_g, k_d, min_n, floor_g, floor_d, unit_d, rationale, note_band}`, `regime_flags`. `band_g/band_d` chỉ còn là ngưỡng DỰ PHÒNG khi chưa đủ `min_n` quan sát (và cho dữ liệu cũ) |
+| `phases` | `{recovery,expansion,slowdown,contraction,stable,unclear: tên VN}` | nhãn pha (`stable` = Ổn định). UI cũ chưa biết `stable` phải coi như trung tính. `schema_rev` (int) ở cấp cao nhất. Mode momentum thêm `momentum_labels:{accel:"Tăng tốc",stable:"Ổn định",decel:"Chậm lại"}` ở `meta` |
 | `vn_index` | `[[date, close],...]` | từ `price_start`; `[]` nếu thiếu giá |
 | `views` | `{vk: View}` | xem dưới |
 | `view_order` | `[vk,...]` | thứ tự bộ lọc phân ngành; phần tử đầu = `all` (toàn ngành) |
@@ -41,7 +41,10 @@ Nguồn tham chiếu tên khóa: `data/power-cycle.json` (Điện). Builder: `py
 - `op` (chuỗi vận hành điều khiển pha): `{id,label,unit,scope,source,freq:"Tháng",note,phase_note?,rows:[OpRow]}`
 - `OpRow`: `{p, v, sum3, g3, g1, d, phase, regime, signal, known, flag}`
   - `v` mức tháng (đơn vị `unit`); `sum3` tổng đúng 3 tháng; `g3` = sum3/sum3(-12 tháng) - 1; `g1` = v/v(-12) - 1; `d` = g3 - g3(trước `lag` kỳ).
-  - `phase` ∈ `recovery|expansion|slowdown|contraction|unclear` (mode cycle) hoặc `null` (momentum/no_phase); `regime` ∈ `up|down|null` (đã xác nhận `confirm` kỳ); `signal` true tại kỳ xác nhận chuyển chế độ.
+  - `phase` ∈ `recovery|expansion|slowdown|contraction|stable|unclear` (mode cycle) hoặc `null` (momentum/no_phase); `regime` ∈ `up|down|null` (đã xác nhận `confirm` kỳ); `signal` true tại kỳ xác nhận chuyển chế độ.
+  - Vùng chết (SPEC v2 mục 13): `deadband:{g, d, method}` là ngưỡng đã dùng cho kỳ đó. `d` (điểm %, 0,01 = 1 điểm %): `|d| <= deadband.d` -> `phase = stable` (Ổn định) dù g cao hay thấp; còn lại 4 pha theo dấu g và dấu d. `unclear` = thiếu g hoặc d. `deadband.g` chỉ để tham chiếu (|g| nhỏ: ranh giới Mở rộng/Phục hồi, Giảm tốc/Suy giảm mơ hồ; chế độ up/down chỉ phụ thuộc dấu d). `method`: `mad_expanding` (k x MAD của g, d, fit CHỈ trên quá khứ đến kỳ đó), `config_fallback` (chưa đủ `min_n` quan sát: dùng `band_g/band_d` của config), `fixed` (ngưỡng kinh tế khai trong `phase.deadband`). Kỳ `stable`/`unclear` có `regime` = null và cắt chuỗi xác nhận (không xóa chế độ đã xác nhận). Mode momentum dùng cùng vùng chết cho `d` (accel khi d > ngưỡng, decel khi d < -ngưỡng, còn lại `stable`).
+  - `known` của kỳ xác nhận: `Event.signal_known` = ngày thông tin của kỳ thứ `confirm`; không làm trơn hai phía; `g`, `d` là liên tục (không rời rạc hóa) để mô hình dùng.
+  - Cờ regime: `flag` (chuỗi), `stress:true` khi tháng nằm trong `regime_flags[].stress` (Covid), `excl_bt:true` chỉ khi `exclude_from_backtest = true` (mặc định false: stress nằm trong kết quả CHÍNH).
   - Mode momentum thêm `momentum` ∈ `accel|stable|decel|null` và `momentum_label` (VN); `phase`/`regime` = null.
 - `FinRow` (quý, như Điện): `q, n, n_total, sample[], known, known_note, known_basis("report_date"|"deadline"|null), revenue, gross, npat, gm, rev_yoy, gross_yoy, npat_yoy, npat_chg, npat_base, gm_prev, sign_flip, contrib{}, top, top_share, npat_yoy_ex_top, metric, metric_kind("npat"|"gross"), d, phase, regime, covered`. Đơn vị tỷ đồng.
 - `Event` (chuyển chế độ; rỗng ở momentum/no_phase): `type("upturn"|"downturn"), from, first_period, signal_period, signal_known, phase_at_signal, g_at_signal, d_at_signal, A:{date,pre3,post1,post3,post6}, B:{status,q,date?,metric?,metric_kind?,coverage?,lag_days?,pending?,pre3?,post*?}, early_vs_wait|hold_vs_reduce, fin_known_at_A`. A = tín hiệu vận hành; B = xác nhận lợi nhuận. `post*`/`pre3` = `null` khi thiếu giá.
@@ -60,8 +63,9 @@ Nguồn tham chiếu tên khóa: `data/power-cycle.json` (Điện). Builder: `py
 ## Validation
 `validation = {method:{...mô tả}, targets:[..], items:[...]}`; mỗi item:
 `{indicator, view, target:"revenue_yoy|npat_yoy|gm_chg", direction, lag_m, corr, n, ci95:[lo,hi]|null, p, p_adj, hac_se, direction_ok:bool|null, verdict:"supported|weak|insufficient", note}`
+- Lag HAC và khối bootstrap theo quy tắc theo n, KHÔNG cố định: lag HAC = `floor(n^(1/3))` giới hạn [1, 4] (`item.hac_lag`); khối = `max(2, ceil(n^(1/3)))` (`item.block`). Độ nhạy x0,5 và x2 lưu ở `item.sens = {hac_lag:{main,half,double}, block:{...}, ci95:{half,double}, p:{half,double}}`, `item.sens_robust` (chỉ có khi `supported`), `validation.method.sensitivity` (quy tắc + `summary`). `n < 24` quý: `item.small_sample = true` + ghi chú "mẫu nhỏ, không diễn giải như mẫu lớn". Holm vẫn là hiệu chỉnh chính duy nhất.
 - Lag riêng từng chỉ báo, chọn trong `lag_range` (tháng chỉ báo DẪN trước quý mục tiêu; 0 = cùng quý). Chọn lag làm tăng bội kiểm định -> `p` đã nhân số lag; `p_adj` = Holm trên mọi cặp (chỉ báo x mục tiêu).
-- `corr` Pearson trên chuỗi quý (YoY hai phía); `ci95` = bootstrap khối (khối 4 quý, 1000 lần, seed cố định); `hac_se` = Newey-West (lag 2) cho hệ số hồi quy chuẩn hóa; `p` tính từ t-HAC.
+- `corr` Pearson trên chuỗi quý (YoY hai phía); `ci95` = bootstrap khối (khối theo quy tắc trên, 1000 lần, seed cố định); `hac_se` = Newey-West (lag theo quy tắc trên) cho hệ số hồi quy chuẩn hóa; `p` tính từ t-HAC.
 - `supported` khi `n >= min_n`, `p_adj < 0.05`, CI không chứa 0 và dấu đúng `direction`; `weak` khi đủ n nhưng không đạt; `insufficient` khi `n < min_n` (mặc định 16 quý) hoặc chuỗi thiếu — khi đó `corr/ci95/p` vẫn có thể có nhưng UI phải hiện "Chưa đủ bằng chứng", không tô đẹp.
 
 ## Thêm ngành mới (≤ 1 trang)
@@ -101,13 +105,21 @@ Cell = {n_obs, n_episodes, n_nonoverlap, horizon_m, mean_ret, median_ret, mean_e
         vol_mean, return_risk, ep_mean_excess, ep_win_rel, ci_excess:[lo,hi], hac:{mean,se,t,p,lag}, p, p_adj, halves:{first,second,same_sign},
         cost_roundtrip, net_mean_excess, verdict, reason}
 ```
-- Ba rổ: `ew` = equal-weight price return; `ff` = free-float (null khi không có dữ liệu free-float lịch sử của MỌI mã); `liq` = liquidity-adjusted (vốn hóa, GTGD khớp lệnh trung vị 60 phiên >= 1 tỷ, >=95% ngày giao dịch, >= 120 phiên niêm yết, trần 30%/mã, tái cân bằng quý; chỉ nhận quan sát khi rổ có >= 3 mã đạt chuẩn). Ngưỡng cấu hình qua `config.research` của `data/cycle/<key>.json` (xem `sector_cycle_research.DEFAULTS`) và ghi trong `assumptions.params`.
+- Ba rổ: `ew` = equal-weight price return; `ff` = free-float point-in-time (null khi không có chuỗi tỷ lệ free-float LỊCH SỬ có ngày biết, từ `cap_start`, của MỌI mã; một ảnh chụp hiện tại kéo ngược KHÔNG được gọi là free-float PIT, xem `data_quality.free_float_snapshot_only_tickers`); `liq` = liquidity-adjusted (vốn hóa, GTGD khớp lệnh trung vị 60 phiên >= 1 tỷ, >=95% ngày giao dịch, >= 120 phiên niêm yết, trần 30%/mã, tái cân bằng quý; trần 30%/mã cần >= 4 mã đạt chuẩn (`config.research.min_names`, mặc định 4) để phân bổ đủ 100%: rổ ít mã hơn KHÔNG nhận quan sát backtest, `liq_not_representative` = true, phần còn lại là tiền mặt 0% chỉ để mô tả). Ngưỡng cấu hình qua `config.research` của `data/cycle/<key>.json` (xem `sector_cycle_research.DEFAULTS`) và ghi trong `assumptions.params`.
 - Trạng thái chỉ dùng từ ngày `known` (vào lệnh ở phiên đầu tiên SAU `known`); cửa sổ tương lai chưa kết thúc tới asof thì không có quan sát. `excess` = lợi suất rổ - VN-Index (price) cùng cửa sổ.
-- `n_episodes` = số lượt trạng thái liên tiếp (nhiễu <= 2 tháng được gộp); `n_nonoverlap` = số cửa sổ không chồng lấn. Quan sát hàng tháng chồng lấn khi horizon > 1: `hac` Newey-West lag = horizon-1, `ci_excess` bootstrap khối (800 lần, 95%, seed cố định), `p_adj` = Holm trên mọi (trạng thái x horizon) của cùng rổ/chiều.
+- `n_episodes` = số đợt trạng thái liên tiếp (nhiễu <= 2 tháng được gộp; chỉ là số đợt, không hàm ý các đợt không phụ thuộc nhau về thống kê); `n_nonoverlap` = số cửa sổ không chồng lấn. Quan sát hàng tháng chồng lấn khi horizon > 1: `hac` Newey-West lag = horizon-1, `ci_excess` bootstrap khối (800 lần, 95%, seed cố định), `p_adj` = Holm trên mọi (trạng thái x horizon) của cùng rổ/chiều.
 - `verdict`: `insufficient` khi < 12 quan sát hoặc < 5 episode -> TẤT CẢ số thống kê là `null` (UI hiện "Chưa đủ bằng chứng", chỉ được hiện n_obs/n_episodes); `supported`/`contrary` khi p_adj < 0.10, CI loại 0, dấu giống nhau ở hai nửa mẫu, >= 3 cửa sổ không chồng lấn; còn lại `weak` (số mô tả có nhưng không được diễn giải như lợi thế).
 - `investable` (mỗi ô trạng thái x horizon): `true` rổ liq còn bằng chứng và dương sau chi phí; `false` + `investable_reason` khi lợi thế ở rổ ew/ff mà rổ liq không còn (lợi thế dồn ở mã kém thanh khoản) hoặc bị chi phí xóa; `null` khi không có lợi thế ở ew hoặc chưa kiểm chứng được trên liq. UI: `false` phải hiện "không khả thi đầu tư".
 - `walk_forward`: train mở rộng chỉ gồm quan sát cùng trạng thái đã KẾT THÚC trước ngày vào lệnh; test ngoài mẫu; `verdict` tương tự (insufficient -> số null).
 - `survivorship`: rổ EW và rổ có lọc thanh khoản của góc nhìn đầu tiên, có/không mã hủy niêm yết (`data/raw/cycle/<key>/market.json` khối `delisted`); không có mã hủy niêm yết đã tải thì `rows:[]` + ghi chú.
+
+### `sensitivity.no_covid` (độ nhạy giai đoạn stress)
+Giai đoạn stress (Covid, ngành khai `regime_flags[].stress`) NẰM TRONG kết quả chính (`exclude_from_backtest` mặc định false). Research thêm khóa cấp cao nhất `sensitivity`:
+```
+sensitivity: {no_covid: null | {definition, horizons_m:[6,3], primary_horizon_m:6,
+   views:{vk:{label, basket:'ew_price', excluded_months:['YYYY-MM',...], n_excluded_months, dims:{phase|regime: <cùng cấu trúc phase_backtest.views[vk].dims, chỉ rổ ew, h '6' và '3'>}}}}, note}
+```
+Tính lại `phase_backtest` chỉ trên chỉ số chính (rổ tỷ trọng đều, price return) khi che trạng thái các tháng có cờ stress (`op.rows[].stress` hoặc `excl_bt`) và ngắt đợt trạng thái hai bên. Chỉ là độ nhạy, không thay kết quả chính. Ngành không có cờ stress: `no_covid = null` + `note`.
 
 ## Gắn vào trang (UI chung, U1)
 Bản gốc: `assets/sector-cycle-core.js`, `assets/sector-cycle.js`, `assets/sector-cycle.css` (test: `node tests/sector-cycle.test.cjs`). prepare_release băm theo file trong `<Trang>/app/`: CHÉP 3 file vào `<Trang>/app/` (`cp assets/sector-cycle*.{js,css} <Trang>/app/`), sửa bản gốc rồi chép lại.

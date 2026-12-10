@@ -135,7 +135,7 @@ class HorizonAndPolicyTests(unittest.TestCase):
     def test_window_obs_and_note(self):
         x = np.array([1, np.nan, 3, 4, 5.0]); self.assertEqual(list(vb.window_obs(x, 3)), [1, 1, 2, 2, 3])
         out = vb.build_output(make_input(T=100), B=100)
-        self.assertIn('60T', out['window_note']); self.assertEqual(out['config']['min_obs_pct']['60'], 36)
+        self.assertIn('60T', out['window_note']); self.assertEqual(out['config']['min_obs_pct']['60'], 60)
         self.assertIn('win_rel_rule', out['config'])
 
     def test_last_partial_month_not_complete_in_output(self):
@@ -252,6 +252,141 @@ class SectorProfileTests(unittest.TestCase):
         out2 = vb.build_output(self.with_extras(top1_now=0.30), B=100)
         self.assertNotIn('pe_ex_top1', out2['series']); self.assertNotIn('pe_ex_top1', out2['buckets'])
         self.assertFalse(out2['data_quality']['ex_top1']['created']); self.assertTrue(out2['data_quality']['ex_top1']['why_not'])
+
+
+def _md(n, start='2015-01'):
+    m = np.arange(np.datetime64(start), np.datetime64(start) + np.timedelta64(n, 'M'), dtype='datetime64[M]')
+    return [str((x + np.timedelta64(1, 'M')).astype('datetime64[D]') - np.timedelta64(1, 'D')) for x in m]
+
+
+class PitPercentileTests(unittest.TestCase):
+    def test_exact_value_60_calendar_months_before_t(self):
+        x = np.arange(1, 71, dtype=float); md = _md(70)
+        p = vb.pit_stats(x, md, 60, 60)
+        self.assertTrue(np.isnan(p['pct'][:60]).all())              # chưa đủ 60 tháng trước t
+        self.assertAlmostEqual(p['pct'][60], 100.0)                  # 60 giá trị trước đều nhỏ hơn
+        self.assertEqual(p['n'][60], 60); self.assertEqual(p['n'][65], 60)
+        y = x.copy(); y[65] = 0.0                                    # V_t thấp nhất: 0/60
+        self.assertAlmostEqual(vb.pit_stats(y, md, 60, 60)['pct'][65], 0.0)
+
+    def test_window_excludes_t_and_has_no_lookahead(self):
+        rng = np.random.default_rng(0); x = rng.lognormal(2, .3, 100); md = _md(100); y = x.copy(); y[80:] *= 7
+        a = vb.pit_stats(x, md, 60, 60)['pct']; b = vb.pit_stats(y, md, 60, 60)['pct']
+        np.testing.assert_array_equal(a[:80], b[:80])
+        z = x.copy(); z[70] = 1e9                                    # đổi chính giá trị t chỉ đổi tháng t và các tháng sau trong cửa sổ, không đổi t-1
+        self.assertEqual(vb.pit_stats(z, md, 60, 60)['pct'][69], a[69])
+
+    def test_missing_value_never_zero_and_na_when_window_short(self):
+        x = np.arange(1, 81, dtype=float); md = _md(80); x[40] = np.nan   # N/M trong cửa sổ của t = 61..99 -> thiếu 1 giá trị
+        p = vb.pit_stats(x, md, 60, 60)['pct']
+        self.assertTrue(np.isnan(p[40]))                             # V_t N/M: N/A
+        self.assertTrue(np.isnan(p[60]) and np.isnan(p[75]))         # cửa sổ có 59 giá trị: N/A (không điền 0)
+        self.assertFalse(np.isnan(vb.pit_stats(x, md, 60, 59)['pct'][60]))   # bản cho phép thiếu: khóa tối thiểu 59 và mẫu số thực = 59
+        self.assertAlmostEqual(vb.pit_stats(x, md, 60, 59)['pct'][60], 100.0); self.assertEqual(vb.pit_stats(x, md, 60, 59)['n'][60], 59)
+
+    def test_ties_use_mid_rank(self):
+        x = np.r_[np.full(60, 5.0), 5.0, 7.0]; md = _md(62)
+        p = vb.pit_stats(x, md, 60, 60)['pct']
+        self.assertAlmostEqual(p[60], 50.0); self.assertAlmostEqual(p[61], 100.0)
+        x2 = np.r_[np.full(30, 1.0), np.full(30, 3.0), 3.0]
+        self.assertAlmostEqual(vb.pit_stats(x2, _md(61), 60, 60)['pct'][60], 100 * (30 + 0.5 * 30) / 60)
+
+    def test_window_is_calendar_months_not_rows(self):
+        md = _md(80); keep = [i for i in range(80) if i % 2 == 0 or i > 70]      # bỏ nhiều tháng: dòng còn 44 nhưng trải trên 80 tháng lịch
+        x = np.arange(80, dtype=float)[keep]; mm = [md[i] for i in keep]
+        self.assertTrue(np.isnan(vb.pit_stats(x, mm, 60, 60)['pct']).all())      # 60 dòng trải rộng hơn 60 tháng lịch không được tính
+        self.assertEqual(vb.pit_stats(x, mm, 60, 20)['n'][-1], 34)               # cửa sổ lịch 60 tháng trước tháng cuối còn 34 giá trị hợp lệ (cho phép thiếu, khóa tối thiểu 20)
+
+
+class NetOutcomeTests(unittest.TestCase):
+    def test_net_path_formula(self):
+        px = np.array([100., 90, 120, 110]); vni = np.full(4, 100.0); didx = np.arange(4)
+        rn, ex, mae = vb.net_outcomes(px, vni, didx, 3)
+        b, s_ = 0.0015, 0.0025
+        want = (1 - b) * 1.10 * (1 - s_) - 1
+        self.assertAlmostEqual(rn[0], want)
+        self.assertAlmostEqual(mae[0], (1 - b) * 0.9 - 1)                         # đáy ngày 1, chưa trừ phí bán
+        self.assertAlmostEqual(ex[0], want - ((1 - b) * (1 - s_) - 1))           # hiệu lợi suất, không phải tỷ số
+        self.assertTrue(np.isnan(rn[1:]).all() and np.isnan(mae[1:]).all())     # chưa đủ h = chưa hoàn tất, không gán 0
+
+    def test_net_stats_keys_and_values(self):
+        rn = np.array([.2, -.1, .1, -.3, np.nan]); xn = np.array([.1, -.2, .0, -.1, np.nan]); ma = np.array([-.05, -.12, -.02, -.31, np.nan])
+        o = vb.net_stats(rn, xn, ma)
+        self.assertAlmostEqual(o['p_abs'], .5); self.assertAlmostEqual(o['p_rel'], .25)
+        self.assertAlmostEqual(o['mean_win'], .15); self.assertAlmostEqual(o['mean_loss'], -.2)
+        self.assertAlmostEqual(o['p_down10'], .5); self.assertAlmostEqual(o['p_down15'], .25); self.assertAlmostEqual(o['p_down20'], .25)
+        self.assertAlmostEqual(o['mae_median'], np.median([-.05, -.12, -.02, -.31]))
+
+    def test_output_buckets_and_correction_carry_net_keys(self):
+        out = vb.build_output(make_input(), B=100)
+        rows = [r for r in out['buckets']['pe']['60']['6']['full'] if r.get('n')]
+        self.assertTrue(rows)
+        for r in rows:
+            for k in ('win', 'win_rel', 'p_abs', 'p_rel', 'p_down10', 'p_down15', 'p_down20', 'mae_median'):
+                self.assertIn(k, r)
+            self.assertGreaterEqual(r['p_down10'], r['p_down15']); self.assertGreaterEqual(r['p_down15'], r['p_down20'])
+        crow = [r for r in out['correction']['pe']['6']['rows'] if r.get('n')][0]
+        self.assertIn('p_down15', crow); self.assertIn('mdd_med', crow); self.assertIn('p_down15', crow['base'])
+        self.assertIn('MAE', out['config']['targets']['mae'])
+        self.assertIn('HIỆU', out['config']['targets']['excess'])
+
+
+class V3OutputTests(unittest.TestCase):
+    def test_version_roles_and_ladder(self):
+        out = vb.build_output(make_input(), B=100)
+        self.assertEqual(out['methodology_version'], 'vbt-3.0'); self.assertEqual(out['config']['methodology_version'], 'vbt-3.0')
+        self.assertEqual(out['multiple_testing']['roles'], {'confirmatory': 'Holm', 'exploratory': 'BH', 'winner_search': 'Reality Check'})
+        self.assertIn('diagnostics_note', out['tests'])
+        ev = out['evidence']
+        self.assertIn('class', ev); self.assertIs(ev['criteria_locked'], False)
+        self.assertIn(ev['ladder'], vb.LADDER); self.assertNotEqual(ev['ladder'], 'oos_criteria')
+        self.assertEqual(ev['ladder_label_vi'], vb.LADDER_VI[ev['ladder']])
+        self.assertEqual(out['data_quality']['pit'], {'grade': 3, 'reason': 'chưa phân loại'})   # input không có pit
+        self.assertNotIn('độc lập', ' '.join(ev['reasons']).replace('không độc lập', ''))
+
+    def test_pit_passthrough_and_ladder_caps(self):
+        inp = make_input(); inp['data_quality']['pit'] = {'grade': 1, 'reason': 'xác minh', 'announce_date_quality': 'actual'}
+        out = vb.build_output(inp, B=100)
+        self.assertEqual(out['data_quality']['pit']['grade'], 1)
+        for cls, grade, desc, want in (('Validated', 1, False, 'oos_retro'), ('Validated', 2, False, 'exploratory_retro'), ('Validated', 3, False, 'descriptive'),
+                                       ('Out-of-sample Tested', 1, False, 'oos_retro'), ('Exploratory', 1, False, 'exploratory_retro'),
+                                       ('Insufficient Evidence', 1, False, 'insufficient'), ('Validated', 1, True, 'descriptive')):
+            ev = vb.apply_ladder({'evidence': {'class': cls}}, grade, desc)
+            self.assertEqual(ev['ladder'], want, (cls, grade, desc)); self.assertIs(ev['criteria_locked'], False)
+        self.assertEqual([vb.LADDER_VI[k] for k in vb.LADDER], ['Mô tả', 'Thăm dò hồi cứu', 'Đã đánh giá ngoài mẫu hồi cứu', 'Có bằng chứng OOS đáp ứng tiêu chí đã khóa',
+                                                                'Đang theo dõi', 'Chưa đủ bằng chứng'])
+
+    def test_sample_attrition_contract(self):
+        out = vb.build_output(make_input(), B=100); a = out['sample_attrition']
+        self.assertEqual(a['raw_months'], 150)
+        self.assertLessEqual(a['warmup_ok_months'], a['pit_ok_months']); self.assertLessEqual(a['pit_ok_months'], 150)
+        lb = a['labels_done']; self.assertGreaterEqual(lb['3'], lb['6']); self.assertGreaterEqual(lb['6'], lb['12']); self.assertGreaterEqual(lb['12'], lb['24'])
+        self.assertEqual(a['split']['test'], a['oos_points_unique']); self.assertEqual(a['oos_points_unique'], (out['oos'].get('model') or {}).get('n', 0))
+        for h in ('3', '6', '12'):
+            self.assertLessEqual(a['nonoverlap_windows'][h], lb[h])
+        for d in ('10', '15', '20'):
+            self.assertLessEqual(a['down_blocks'][d], a['down_events'][d])
+        self.assertGreaterEqual(a['down_events']['10'], a['down_events']['15']); self.assertGreaterEqual(a['down_events']['15'], a['down_events']['20'])
+        self.assertEqual(a['episodes_signal'], len(out['triggers']['events']))
+        self.assertEqual(a['episodes_state'], sum(a['episodes_state_detail'].values()))
+
+    def test_stress_kept_in_main_and_only_in_sensitivity(self):
+        inp = make_input(T=150)
+        base = vb.build_output(inp, B=100)
+        self.assertNotIn('sensitivity', base)                                   # ngành không có cờ: không có khóa
+        saved = vb.cycle_exclusions
+        months = [str(d)[:7] for d in inp['monthly']['dates']][100:112]
+        vb.cycle_exclusions = lambda key: (set(months), 'giả lập')
+        try:
+            out = vb.build_output(inp, B=100)
+        finally:
+            vb.cycle_exclusions = saved
+        self.assertEqual(out['buckets'], base['buckets'])                       # kết quả chính không đổi khi có cờ
+        self.assertEqual(out['series']['roll'], base['series']['roll'])
+        nc = out['sensitivity']['no_covid']
+        self.assertEqual(nc['h'], 6); self.assertEqual(nc['n_flagged_months'], 12); self.assertLess(nc['n_obs'], sum(r['n'] for r in base['buckets']['pe']['60']['6']['full']) + 1)
+        self.assertGreater(nc['n_obs_removed'], 0); self.assertIsNone(out['config'].get('excluded_periods'))
+        self.assertTrue(out['config']['stress_flags']['in_main_results'])
 
 
 if __name__ == '__main__':

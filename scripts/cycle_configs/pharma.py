@@ -198,7 +198,7 @@ CONFIG = {
         'Rổ vận hành 6 mã sản xuất thuốc (DHG, IMP, DBD, TRA, DMC, DVN). FRT (bán lẻ đa ngành: điện máy + nhà thuốc Long Châu, BCTC không tách mảng) và TNH (bệnh viện tư, lỗ kéo dài) không đại diện sản xuất thuốc nên loại khỏi rổ và tổng hợp BCTC; bán lẻ/bệnh viện chỉ 1 mã nên không tách phân ngành.',
         'DVN (Vinapharm) là tổng công ty có nhiều công ty con/liên kết, thiên phân phối; giữ trong rổ nhưng đóng góp lợi nhuận gộp thấp.',
         'Kênh ETC/OTC từng mã chưa có dữ liệu định lượng; mô tả DHG/TRA thiên OTC, IMP/DBD thiên ETC chỉ là ghi chú.',
-        'IIP là đo vĩ mô toàn ngành chứ không riêng doanh nghiệp niêm yết; chu kỳ độc lập ít (2020-2021 Covid, 2023-2024 thầu).',
+        'IIP là đo vĩ mô toàn ngành chứ không riêng doanh nghiệp niêm yết; đợt trạng thái ít (2020-2021 Covid, 2023-2024 thầu).',
         'Ngày known của chuỗi Hải quan tháng 11/2026 là 15/12/2026 (lịch bảo thủ) - sau ngày dựng nên bị loại khỏi chuỗi (as-of); WiData đã có số từ 03/12 nhưng không dùng để không look-ahead theo lịch.',
         'Chưa có chuỗi doanh thu ETC/OTC theo quý; số liệu trúng thầu (Cục Quản lý Dược) chỉ từ 05/2025 (5 quý) nên không đưa vào chỉ báo; chi phí KCB BHYT lũy kế quá thưa (2 điểm so được cùng mốc).',
         VINTAGE,

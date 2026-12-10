@@ -93,7 +93,7 @@ CONFIG = {
     'mode': 'cycle',
     'mode_reason': 'Giá xút NaOH giao ngay TQ đảo chiều rõ qua hai chu kỳ lớn (2016-18 lên, 2019-21 xuống, 2021-22 đỉnh, 2023-26 đáy) nên gán 4 pha. '
                    'Lưu ý: đây là pha GIÁ xút, không phải pha sản lượng - nguồn không có sản lượng/giá bán xút nội địa theo tháng. '
-                   'Chỉ 3 mã (CSV, HVT, DGC) nên n chu kỳ độc lập rất nhỏ; DGC lệch mô hình (P4 + xuất khẩu).',
+                   'Chỉ 3 mã (CSV, HVT, DGC) nên n đợt trạng thái rất nhỏ; DGC lệch mô hình (P4 + xuất khẩu).',
     'phase': {'transform': 'yoy3m', 'lag': 1, 'confirm': 3, 'band_g': 0.05, 'band_d': 0.03},
     'fin': {'obj': fin_obj()},
     'market': {'path': 'data/raw/cycle/chloralkali/market.json'},

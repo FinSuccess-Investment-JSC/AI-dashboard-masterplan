@@ -98,7 +98,8 @@ def test_covid_regime_flagged_not_deleted():
     assert rows['2022-09']['flag'] and rows['2023-03']['flag']
     assert rows['2023-06']['flag'] is None and rows['2019-06']['flag'] is None
     cfg = B.load_config('aviation')
-    assert cfg['regime_flags']['covid_shock']['exclude_from_backtest'] is True
+    assert cfg['regime_flags']['covid_shock']['exclude_from_backtest'] is False  # stress nằm trong kết quả chính (SPEC v2 mục 2)
+    assert cfg['regime_flags']['covid_shock'].get('stress') is True
 
 
 def test_air_pax_2022_09_10_not_duplicate():
@@ -135,5 +136,5 @@ def test_fin_matches_source_financials():
 
 def test_asof_and_phase_valid():
     assert OUT['asof']['fin'] == '2026Q3' and OUT['asof']['op']['all'] == '2026-11'
-    allowed = {'recovery', 'expansion', 'slowdown', 'contraction', 'unclear'}
+    allowed = {'recovery', 'expansion', 'slowdown', 'contraction', 'unclear', 'stable'}
     assert {r['phase'] for r in V['op']['rows']} <= allowed

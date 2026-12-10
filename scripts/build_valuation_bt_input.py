@@ -308,6 +308,77 @@ def ex_top1_valuation(mcap, earn, equity, min_n=3):
     return r['pe_agg'], r['pb_agg'], j
 
 
+MIN_NAMES_FULL, WEIGHT_CAP = 4, 0.30   # SPEC v2 mục 7: trần 30%/mã cần >= 4 mã đủ điều kiện mới phân bổ đủ 100%
+
+
+def pit_grade(src_counts, wi=False):
+    """Phân loại PIT 3 cấp (SPEC v2 mục 1) từ số quý BCTC theo nguồn ngày hiệu lực {'created': n, 'deadline': m}.
+    Cấp 1 (xác minh đúng giá trị + vintage + ngày công bố) KHÔNG có nguồn nào đạt: createdDate là ngày bản ghi của nhà cung cấp, chưa chứng minh là ngày công bố,
+    và giá trị là bản mới nhất (không lưu vintage). VNDirect = cấp 2 (ngày công bố ước lượng). WiData bản nạp 2026 (wi=True) = cấp 3. Không có BCTC = cấp 3."""
+    created, deadline = int((src_counts or {}).get('created', 0)), int((src_counts or {}).get('deadline', 0))
+    total = created + deadline
+    if wi:
+        return {'grade': 3, 'announce_date_quality': 'none_estimated_lag',
+                'reason': 'Chuỗi WiData (bản nạp 2026) là số mới nhất chiếu về quá khứ, không có ngày công bố thực của từng mã/quý; P/E, P/B, ROE chỉ dựng lại với độ trễ 45 ngày. Chỉ dùng mô tả/độ nhạy.'}
+    if total == 0:
+        return {'grade': 3, 'announce_date_quality': 'none',
+                'reason': 'Không có BCTC quý nào để xác định ngày công bố: không dựng được PIT.'}
+    pc, pd_ = 100.0 * created / total, 100.0 * deadline / total
+    q = 'estimated_statutory' if created == 0 else 'mixed_vendor_created_and_statutory'
+    return {'grade': 2, 'announce_date_quality': q,
+            'reason': (f'PIT giả lập (cấp 2): {pc:.0f}% quý BCTC ({created}/{total}) dùng createdDate của VNDirect (10-120 ngày sau cuối quý, không nạp hàng loạt; '
+                       f'là ngày bản ghi của nhà cung cấp, chưa xác minh là ngày công bố) và {pd_:.0f}% ({deadline}/{total}) dùng hạn luật định (ước lượng, bảo thủ). '
+                       'Giá trị là bản mới nhất của nguồn (không có vintage), nên không đạt cấp 1 (PIT xác minh).')}
+
+
+def classify_basket_month(i, prev_i, joined, last_idx, delisted, has_price, has_mcap):
+    """Độ phủ vốn hóa theo SỐ MÃ tại chỉ số phiên i. Mảng theo mã. Trả (n_basket, n_mcap, gap_kind).
+    Rổ tại i = mã đã vào rổ (i >= joined), trừ mã hủy niêm yết đã rời từ trước tháng này (last_idx <= prev_i).
+    gap_kind (chỉ xác định được từ dữ liệu giá/vốn hóa, không có nguồn đình chỉ riêng):
+      'vendor_gap' = có giá nhưng thiếu vốn hóa; 'delisted' = mã hủy niêm yết có phiên giá cuối trong tháng này;
+      'unknown' = không có giá (đình chỉ/không giao dịch/thiếu giá không phân biệt được); 'mixed' = nhiều loại; None = không thiếu."""
+    kinds, nb, nm = set(), 0, 0
+    for j in range(len(joined)):
+        if i < joined[j]:
+            continue
+        gone = i > last_idx[j]
+        if gone and delisted[j] and last_idx[j] <= prev_i:
+            continue
+        nb += 1
+        if has_mcap[j]:
+            nm += 1
+        elif gone:
+            kinds.add('delisted' if delisted[j] else 'unknown')
+        elif has_price[j]:
+            kinds.add('vendor_gap')
+        else:
+            kinds.add('unknown')
+    kind = None if not kinds else (next(iter(kinds)) if len(kinds) == 1 else 'mixed')
+    return nb, nm, kind
+
+
+def basket_flag(n_liq, n_const):
+    """Đếm tháng rổ thanh khoản < MIN_NAMES_FULL mã trên các tháng có rổ hợp lệ (n_const > 0). Chỉ đo, không đổi cách tính rổ."""
+    pairs = [(a, b) for a, b in zip(n_liq, n_const) if a is not None and b]
+    below = sum(1 for a, _ in pairs if a < MIN_NAMES_FULL)
+    return {'min_names_for_full_allocation': MIN_NAMES_FULL, 'cap': WEIGHT_CAP, 'months_below_min': below, 'months_total': len(pairs),
+            'note': (f'Rổ thanh khoản (trung vị {LIQ_WIN} phiên >= {LIQ_MIN_BN:g} tỷ đồng/phiên) có < {MIN_NAMES_FULL} mã ở {below}/{len(pairs)} tháng: với trần {WEIGHT_CAP:.0%}/mã '
+                     'không phân bổ đủ 100% (phần còn lại là tiền mặt hoặc không nhận quan sát). Chỉ đo và ghi cờ, không đổi cách tính rổ.')}
+
+
+def free_float_flag():
+    return {'available': False,
+            'note': 'Không có free-float lịch sử. Trọng số chỉ số giá và tổng hợp = vốn hóa (phiên trước), không phải free-float PIT; không gọi trọng số hiện tại kéo ngược là free-float.'}
+
+
+def return_index_flag(applied, skipped, has_tr):
+    return {'price_basis': 'price_return',
+            'px': 'Chỉ số giá ngành cap-weight, trọng số = vốn hóa phiên trước (biết trước kỳ) x lợi suất giá của mã (adClose điều chỉnh tách/thưởng, loại cổ tức tiền mặt khi sự kiện khớp); không tính từ tỷ lệ tổng vốn hóa tháng sau/trước',
+            'vni': 'VN-Index chỉ số giá (không gồm cổ tức)',
+            'px_tr_available': bool(has_tr), 'cash_dividend_events_applied': applied, 'cash_dividend_events_skipped': skipped,
+            'note': 'px_tr = tổng lợi suất ngành (cổ tức tái đầu tư, trọng số như px); benchmark VN-Index chỉ có price nên KHÔNG so trực tiếp px_tr với VN-Index, chỉ lưu để dùng sau. RS dùng px so với vni.'}
+
+
 def pit_stats(tick_data):
     """Kiểm PIT: ngày mẫu số P/E của VNDirect (mcap/PE) đổi bậc so với cuối quý; độ trễ công bố của số tự dựng."""
     off = {'0': 0, '1_19': 0, '20_90': 0, 'other': 0}
@@ -459,6 +530,10 @@ def enrich_wi():
                      'pb_resid': 'như nguồn VNDirect, ROE = eps/bvps trễ 45 ngày của Wi', 'valid_months': {k: nz(m[k]) for k in ('pe_norm', 'pb_resid', 'pb_just')},
                      'not_available': ['loss_ratio', 'loss_mcap_ratio', 'neg_equity_mcap_ratio', 'pe_rel', 'pb_rel',
                                        'Wi chỉ cho tổng LNST ngành (luôn dương) và không có từng mã nên không có tỷ lệ lỗ / VCSH âm / rổ thị trường']}
+    dq['pit'] = pit_grade(None, wi=True)
+    dq['free_float'] = free_float_flag()
+    inp['price_basis'] = 'price_return'
+    inp.get('daily', {})['price_basis'] = 'price_return'
     inp['methods'] = vf.methods_catalog()
     inp['metric_catalog'] = [
         {'id': 'pe', 'label': 'P/E', 'available': True, 'why_not': None}, {'id': 'pb', 'label': 'P/B', 'available': True, 'why_not': None},
@@ -579,6 +654,8 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_ticke
     n_price = (~np.isnan(CLOSE) & (np.arange(T)[:, None] >= joined[None, :])).sum(1)
     n_have = has.sum(1)
     gap_day = (n_price > 0) & (n_have < MCAP_COV_MIN * n_price)   # lỗ hổng vốn hóa của nguồn
+    last_idx = np.array([int(np.where(~np.isnan(CLOSE[:, j]))[0].max()) for j in range(N)])
+    is_delisted = [cons[t]['status_vendor'] == 'delisted' for t in tick]
     mcap = np.where(has.any(1) & ~gap_day, np.nansum(MC, 1), np.nan)
     Vm = np.where(has, np.nan_to_num(VAL), 0.0).sum(1)
     adtv = lambda w: pd.Series(Vm).rolling(w, min_periods=w).mean().to_numpy()  # noqa: E731
@@ -621,6 +698,18 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_ticke
         pe_x, pb_x, _ = ex_top1_valuation(mrow(a, i), E_m[a], B_m[a])
         mon['pe_ex_top1'].append(pe_x); mon['pb_ex_top1'].append(pb_x)
     mon_vni_pe = [None] * len(mi)
+    bk = {'n_basket': [], 'coverage_n': [], 'n_liq': [], 'gap_kind': []}
+    shifted_m = {x['month'] for x in shifted}
+    for a, i in enumerate(mi):
+        mr = mrow(a, i)
+        prev_i = mi[a - 1] if a else -1
+        nb, nm, kind = classify_basket_month(i, prev_i, joined, last_idx, is_delisted, ~np.isnan(CLOSE[i]), ~np.isnan(mr))
+        if cal[i][:7] in shifted_m or a in null_m:
+            kind = 'vendor_gap' if kind in (None, 'vendor_gap') else 'mixed'
+        bk['n_basket'].append(nb)
+        bk['coverage_n'].append(round(nm / nb, 4) if nb else None)
+        bk['n_liq'].append(None if a in null_m else int((LIQ[i] & ~np.isnan(mr)).sum()))
+        bk['gap_kind'].append(kind)
 
     # ------------- yếu tố v2 (valuation_factors): chỉ dùng dữ liệu đến t
     fx = {k: [] for k in ('loss_ratio', 'loss_mcap_ratio', 'neg_equity_mcap_ratio', 'roe_agg', 'pe_norm', 'pe_norm_cov', 'pe_norm_roe')}
@@ -690,6 +779,7 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_ticke
     verdict = (f'KHÔNG PIT: với {sum(pit["vendor_pe_first_step_after_ttm_change"].values())} quý có LNST TTM đổi >2%, mẫu số P/E VNDirect (mcap/P/E) đổi bậc đầu tiên '
                f'đúng ngày kết thúc quý ở {sh:.0%} trường hợp (trước ngày công bố vài chục ngày); nên dùng LNST tự dựng theo ngày công bố ước lượng.')
     pit['conclusion'] = verdict
+    pit_q = pit_grade(pit['own_avail_source_quarters'])
 
     missing = ['vni_pe', 'vni_pb']
     if noeq:
@@ -764,13 +854,13 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_ticke
         'wi_crosscheck': wi_crosscheck({'dates': [cal[i] for i in mi], 'pe_agg': mon['pe_agg'], 'pb_agg': mon['pb_agg'], 'roe_ttm': mon['roe_ttm']}) if key == 'power' else None,
     }
     out = {
-        'schema': 1, 'key': key, 'label': LABELS.get(key, key), 'built_at': dt.datetime.now().isoformat(timespec='seconds'),
+        'schema': 1, 'price_basis': 'price_return', 'key': key, 'label': LABELS.get(key, key), 'built_at': dt.datetime.now().isoformat(timespec='seconds'),
         'sources': {
             'prices': 'VNDirect finfo v4/stock_prices (close, adClose, nmValue), tải 2013 trở đi',
             'valuation_inputs': 'VNDirect finfo v4/ratios 51003 (vốn hóa) và v4/financial_statements 23000/14000/14240 (+ createdDate)',
             'cash_dividends': 'VNDirect finfo v4/events (DIVIDEND)',
             'vnindex': 'entrade chart-api ohlcs index VNINDEX 1D',
-            'basket_rule': 'Rổ theo ngày: mã vào từ ngày đầu tiên có cả giá và vốn hóa, rời sau phiên giá cuối; trọng số = vốn hóa phiên trước',
+            'basket_rule': 'Rổ theo ngày: mã vào từ ngày đầu tiên có cả giá và vốn hóa, rời sau phiên giá cuối; trọng số = vốn hóa phiên trước (không phải free-float, free-float lịch sử không có)',
             'liquid_rule': f'Mã có trung vị {LIQ_WIN} phiên gần nhất (đến t-1) GTGD khớp lệnh >= {LIQ_MIN_BN:g} tỷ đồng/phiên, tối thiểu {LIQ_MINOBS} phiên; px_liq cap-weight trong nhóm này',
             'earnings_rule': 'LNST TTM = tổng 4 quý liên tiếp, hiệu lực từ ngày createdDate hợp lệ (10-120 ngày sau cuối quý, không nạp hàng loạt), không thì hạn luật định (quý 1-3: +45 ngày, quý 4: +90 ngày)',
             'aggregate_rule': 'P/E = Σ vốn hóa / Σ LNST TTM cùng tập mã (âm tính vào tổng, Σ<=0 -> null); P/B tương tự; ey = ΣLNST/Σ vốn hóa; pe_pos chỉ mã lãi; median/EW(điều hòa)/liq như tên',
@@ -778,16 +868,21 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_ticke
         'start': cal[0],
         'constituents': cons,
         'daily': {'dates': cal, 'px': rr(px, 3), 'tr': rr(tr, 3), 'px_ew': rr(pxew, 3), 'px_liq': rr(pxliq, 3), 'vni': rr(vniv, 3),
+                  'px_tr': rr(tr, 3) if (applied > 0) else None, 'price_basis': 'price_return',
                   'mcap': rr(mcap, 1), 'adtv20': rr(adtv(20), 2), 'adtv60': rr(adtv(60), 2), 'n': [int(x) for x in n_have]},
         'monthly': {'dates': [cal[i] for i in mi],
                     **{k: rr(v, 4 if k not in ('mcap',) else 1) if k not in ('n_const', 'n_neg_earn', 'n_neg_equity') else v for k, v in mon.items()},
-                    'vni_pe': mon_vni_pe, 'vni_pb': mon_vni_pe, 'top1_ticker': top1_tk,
+                    'vni_pe': mon_vni_pe, 'vni_pb': mon_vni_pe, 'top1_ticker': top1_tk, **bk,
                     **{k: (v if k == 'n_ref' else rr(v, 4)) for k, v in fx.items()}},
         'methods': vf.methods_catalog(),
         'metric_catalog': metric_catalog,
         'data_quality': {
             'pit_method': 'LNST TTM và VCSH có hiệu lực từ ngày công bố ước lượng (createdDate hợp lệ hoặc hạn luật định); vốn hóa và giá theo ngày t; rổ theo ngày vào rổ. Chưa PIT: số BCTC dùng giá trị mới nhất của VNDirect (có thể đã điều chỉnh/kiểm toán sau ngày công bố).',
+            'pit': pit_q,
             'pit_check': pit,
+            'investable_basket': basket_flag(bk['n_liq'], mon['n_const']),
+            'free_float': free_float_flag(),
+            'return_indices': return_index_flag(applied, skipped, applied > 0),
             'survivorship': surv,
             'mcap_gap': gap_info,
             'basket_breaks': {'rule': f'Đổi số mã n_const giữa hai tháng liên tiếp >= {BREAK_ABS} mã và >= {BREAK_REL:.0%}: đứt gãy rổ, P/E, P/B tổng hợp có thể nhảy do đổi thành phần', 'months': breaks},

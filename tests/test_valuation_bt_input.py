@@ -5,7 +5,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from build_valuation_bt_input import aggregate_valuation, avail_dates, ex_top1_valuation, growth_yoy, pick_month_ends, top1_share, ttm_series  # noqa: E402
+from build_valuation_bt_input import (aggregate_valuation, avail_dates, basket_flag, classify_basket_month, ex_top1_valuation, free_float_flag,  # noqa: E402
+                                      growth_yoy, pick_month_ends, pit_grade, return_index_flag, top1_share, ttm_series)
 
 
 def test_aggregate_is_sum_over_sum_not_mean_of_ratios():
@@ -116,3 +117,56 @@ def test_ex_top1_is_point_in_time():
     M2[12:] *= 3.0; E2[12:] = -E2[12:]; B2[12:] *= 0.1                      # đổi mọi dữ liệu từ tháng 12 trở đi
     alt = [ex_top1_valuation(M2[t], E2[t], B2[t]) for t in range(T)]
     assert base[:12] == alt[:12]
+
+
+def test_pit_grade_is_never_1_and_reports_shares():
+    g = pit_grade({'created': 60, 'deadline': 40})
+    assert g['grade'] == 2 and g['announce_date_quality'] == 'mixed_vendor_created_and_statutory'
+    assert '60%' in g['reason'] and '40%' in g['reason']
+    assert pit_grade({'created': 0, 'deadline': 8})['announce_date_quality'] == 'estimated_statutory'
+    assert pit_grade({'created': 8, 'deadline': 0})['grade'] == 2        # có createdDate đầy đủ vẫn không phải PIT xác minh
+
+
+def test_pit_grade_missing_and_wi():
+    assert pit_grade({})['grade'] == 3 and pit_grade(None)['grade'] == 3
+    w = pit_grade(None, wi=True)
+    assert w['grade'] == 3 and w['announce_date_quality'] == 'none_estimated_lag'
+
+
+def test_basket_flag_counts_months_below_four_and_skips_invalid():
+    f = basket_flag([5, 3, None, 4, 0, 2], [6, 6, 6, 6, 0, 6])    # tháng 3 null, tháng 5 không có rổ -> bỏ
+    assert f['months_total'] == 4 and f['months_below_min'] == 2
+    assert f['min_names_for_full_allocation'] == 4 and f['cap'] == 0.30
+    e = basket_flag([], [])
+    assert e['months_total'] == 0 and e['months_below_min'] == 0
+
+
+def test_free_float_flag_unavailable():
+    f = free_float_flag()
+    assert f['available'] is False and 'free-float' in f['note']
+
+
+def _cb(i, prev_i, joined, last_idx, delisted, has_price, has_mcap):
+    return classify_basket_month(i, prev_i, np.array(joined), np.array(last_idx), delisted, np.array(has_price), np.array(has_mcap))
+
+
+def test_classify_basket_complete_and_vendor_gap():
+    assert _cb(10, 5, [0, 0, 0], [20, 20, 20], [False] * 3, [True] * 3, [True] * 3) == (3, 3, None)
+    nb, nm, k = _cb(10, 5, [0, 0, 0], [20, 20, 20], [False] * 3, [True] * 3, [True, False, False])
+    assert (nb, nm, k) == (3, 1, 'vendor_gap')
+
+
+def test_classify_basket_delisted_exit_month_then_dropped_unknown_when_no_price():
+    # mã 1 hủy niêm yết, phiên giá cuối (8) nằm trong tháng này (prev_i=5) -> còn tính, loại 'delisted'
+    assert _cb(10, 5, [0, 0], [20, 8], [False, True], [True, False], [True, False]) == (2, 1, 'delisted')
+    # tháng sau (prev_i=10 >= 8): rời rổ, không thành lỗ hổng
+    assert _cb(15, 10, [0, 0], [20, 8], [False, True], [True, False], [True, False]) == (1, 1, None)
+    # không có giá, không hủy niêm yết (đình chỉ/thiếu giá) -> 'unknown'; mã chưa vào rổ không tính
+    assert _cb(10, 5, [0, 0, 12], [20, 20, 20], [False] * 3, [True, False, False], [True, False, False]) == (2, 1, 'unknown')
+    assert _cb(10, 5, [0, 0], [20, 20], [False] * 2, [False, True], [False, False])[2] == 'mixed'
+
+
+def test_return_index_flag_states_price_basis_and_px_tr():
+    f = return_index_flag(12, 3, True)
+    assert f['price_basis'] == 'price_return' and f['px_tr_available'] is True and 'KHÔNG so trực tiếp' in f['note']
+    assert return_index_flag(0, 0, False)['px_tr_available'] is False

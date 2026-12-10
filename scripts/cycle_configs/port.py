@@ -30,7 +30,7 @@ CONFIG = {
     'mode': 'cycle',
     'mode_reason': ('Sản lượng hàng qua cảng tăng cấu trúc theo thương mại/FDI nhưng tốc độ tăng 3 tháng so cùng kỳ dao động rõ '
                     '(Covid 2020, đà 2021-2022, suy yếu 2023, phục hồi 2024-2025), nên gán 4 pha theo tốc độ tăng. '
-                    'Biên độ thấp: pha Suy giảm (tăng trưởng âm) hiếm. Backtest/research quyết định có đủ chu kỳ độc lập hay không.'),
+                    'Biên độ thấp: pha Suy giảm (tăng trưởng âm) hiếm. Backtest/research quyết định có đủ đợt trạng thái hay không.'),
     'phase': {'transform': 'yoy3m', 'lag': 1, 'confirm': 3, 'band_g': 0.03, 'band_d': 0.02},
     'fin': {'path': 'data/port-financials.json'},
     'market': {'path': 'data/raw/cycle/port/market.json'},

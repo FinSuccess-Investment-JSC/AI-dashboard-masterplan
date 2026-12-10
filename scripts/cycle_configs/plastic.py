@@ -85,7 +85,7 @@ COST_TD = {'revenue_yoy': 1, 'npat_yoy': -1, 'gm_chg': -1}  # giả thuyết: gi
 CONFIG = {
     'key': 'plastic', 'page': 'Nhua', 'label': 'Nhựa', 'benchmark': 'VNINDEX',
     'mode': 'cycle',
-    'mode_reason': 'Nhựa là ngành chu kỳ chi phí - biên: khối lượng nhập hạt (tiêu thụ) và giá hạt nhập khẩu (giá vốn) đảo chiều rõ theo dầu/naphtha và cầu xây dựng, bao bì; biên gộp quý dao động theo độ trễ tồn kho. Lực phân biệt pha vừa phải do ít mã và ít chu kỳ độc lập.',
+    'mode_reason': 'Nhựa là ngành chu kỳ chi phí - biên: khối lượng nhập hạt (tiêu thụ) và giá hạt nhập khẩu (giá vốn) đảo chiều rõ theo dầu/naphtha và cầu xây dựng, bao bì; biên gộp quý dao động theo độ trễ tồn kho. Lực phân biệt pha vừa phải do ít mã và ít đợt trạng thái.',
     'phase': {'transform': 'yoy3m', 'lag': 1, 'confirm': 3, 'band_g': 0.03, 'band_d': 0.02},
     'fin': {'path': 'data/plastic-financials.json'},
     'market': {'path': 'data/raw/cycle/plastic/market.json'},

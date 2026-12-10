@@ -65,7 +65,7 @@ CONFIG = {
     'key': 'livestock', 'page': 'Chan-nuoi', 'label': 'Chăn nuôi', 'benchmark': 'VNINDEX',
     'mode': 'cycle',
     'mode_reason': 'Giá heo hơi dao động mạnh theo chu kỳ cung kiểu cobweb (32-78 nghìn đồng/kg): ASF 2019, đỉnh-đáy 2021-22, nhịp 2025-26. '
-                   'Đủ đảo chiều để gán 4 pha, nhưng chỉ có 2-3 chu kỳ độc lập từ 2021 nên bằng chứng thống kê hạn chế.',
+                   'Đủ đảo chiều để gán 4 pha, nhưng chỉ có 2-3 đợt trạng thái từ 2021 nên bằng chứng thống kê hạn chế.',
     'phase': {'transform': 'yoy3m', 'lag': 6, 'confirm': 2, 'band_g': 0.05, 'band_d': 0.05},
     'fin': {'path': 'data/livestock-financials.json'},
     'market': {'path': 'data/raw/cycle/livestock/market.json'},
@@ -136,7 +136,7 @@ CONFIG = {
         'Nhãn vai trò (dẫn dắt/đồng thời/trễ) chỉ là giả thuyết kinh tế; kết luận dựa trên kiểm định lag (validation).',
         'Chỉ báo hog_feed_ratio và feed_cost_vnd là proxy: tỷ trọng 60% ngô + 40% khô đậu là giả định quy ước. Ngô và khô đậu cũng được đưa riêng.',
         'Giá heo trước 2023-08 là giá chốt cuối tháng, từ 2023-08 là bình quân tháng: các tháng trước gắn cờ, không ghép/nội suy.',
-        'Chỉ 2-3 chu kỳ độc lập từ 2021 và 4 mã có BCTC (DBC, BAF, MML, HAG); HPA (BCTC từ 2025Q1) chỉ là mã tham chiếu. DBC có mảng bất động sản, HAG đa ngành (chuối, sầu riêng) gây nhiễu.',
+        'Chỉ 2-3 đợt trạng thái từ 2021 và 4 mã có BCTC (DBC, BAF, MML, HAG); HPA (BCTC từ 2025Q1) chỉ là mã tham chiếu. DBC có mảng bất động sản, HAG đa ngành (chuối, sầu riêng) gây nhiễu.',
         'Điểm ngoại lai giá heo 2019-12 và 2020-05 là cú sốc cung do dịch tả ASF (số thật, giữ nguyên). Ngô/khô đậu 2020-10..2021-06 là đợt tăng giá hàng hóa nông sản thật.',
         'Kiểm định lag cho thấy chi phí thức ăn tác động biên gộp cùng quý/trễ 1 quý (không dẫn trước rõ rệt): nhãn "dẫn dắt" là giả thuyết kinh tế, kết luận theo validation.',
     ],

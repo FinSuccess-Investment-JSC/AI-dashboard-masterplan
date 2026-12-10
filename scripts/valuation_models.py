@@ -300,3 +300,314 @@ def build_attribution(ctx, events_by_t, h=12):
                            'Cửa sổ chồng lấn nên là mô tả, không phải mẫu độc lập. ' +
                            ('' if top1 is not None else 'Tỷ trọng mã lớn nhất (concentration_top1) chưa có trong input nên chưa đo. ') +
                            f'Thành phần rổ đổi {len(chg)} lần (xem basket_changes: [tháng, số mã trước, sau]); số liệu qua các thời điểm đổi rổ không thuần nhất.'}
+
+
+# =====================================================================================================================
+# v3 (SPEC_METHODOLOGY_V2 muc 9): mo hinh xac suat M0 / M-RS / M-V / M-RSV / M-RSVC / M-VOL tren nhan net (chi phi) + MAE theo NAV.
+# Moi ket qua la 'exploratory'. LUU MOI mo hinh (ke ca thua M0). Khong co co 'show'.
+# Tham so co dinh (khoa truoc khi xem ket qua):
+#   MIN_TRAIN=36 nhan hoan tat va >= MIN_MINORITY=5 bien co cua lop it hon moi lan fit; MIN_TEST2=12 diem OOS ghep cap voi M0.
+#   Thieu dieu kien -> status 'insufficient' (khong co brier/logloss/calibration).
+# =====================================================================================================================
+MIN_TRAIN = 36
+MIN_MINORITY = 5
+MIN_TEST2 = 12
+REFIT2 = 3
+LAMBDA_GRID = (0.3, 3.0, 30.0)     # luoi ridge co dinh, chon bang train/validation theo thoi gian (30% nhan cuoi cua train, purge theo interval)
+LAMBDA_DEFAULT = 3.0
+VAL_FRAC = 0.3
+MIN_SUBTRAIN = 20
+BOOT_B = 2000
+BOOT_SEED = 20261211
+COST2 = {'buy': 0.0015, 'sell': 0.0015, 'sell_tax': 0.001}
+DOWN_LEVELS = (0.10, 0.15, 0.20)
+VOL_WINDOW = 63                    # phien
+M2_MODELS = [
+    ('M0', 'Baseline vô điều kiện (tần suất train-only)', []),
+    ('M-RS', 'Sức mạnh tương đối ngành (active 12-1 so VN-Index)', ['rs']),
+    ('M-V', 'Định giá chính (percentile 60T)', ['val']),
+    ('M-RSV', 'M-RS + định giá', ['rs', 'val']),
+    ('M-RSVC', 'M-RSV + pha chu kỳ PIT', ['rs', 'val', 'cycle']),
+    ('M-VOL', 'Chỉ biến động quá khứ (63 phiên)', ['vol']),
+]
+CYCLE_DUMMIES = ('expansion', 'slowdown', 'contraction', 'stable', 'accel', 'decel')   # phan chuan: recovery; 'unclear'/None = thieu
+
+
+def _arr(x):
+    return np.array([np.nan if v is None else float(v) for v in x], float)
+
+
+def _r(v, nd=5):
+    return None if v is None or not np.isfinite(v) else round(float(v), nd)
+
+
+def primary_metric(out):
+    c = out.get('config') or {}
+    return c.get('primary_metric') or c.get('default_valuation') or (out.get('snapshot') or {}).get('primary_metric')
+
+
+def prep_market(out, inp, cost=None):
+    """Dựng đường NAV (tổng lợi suất nếu có), VN-Index (chỉ số giá), chỉ số tháng. Chỉ dùng dữ liệu trong inp."""
+    mo = inp['monthly']; dd = inp['daily']
+    mdates = np.array(mo['dates'], dtype='datetime64[D]'); dates = np.array(dd['dates'], dtype='datetime64[D]')
+    didx = np.searchsorted(dates, mdates, side='right') - 1
+    px = _arr(dd['px']); vni = _arr(dd['vni'])
+    tr = _arr(dd['tr']) if dd.get('tr') else None
+    use_tr = tr is not None and np.isfinite(tr).mean() >= 0.99
+    nav = tr if use_tr else px
+    return {'T': len(mdates), 'mdates': mdates, 'dates': dates, 'didx': didx, 'px': px, 'vni': vni, 'nav': nav,
+            'nav_basis': 'total_return' if use_tr else 'price_return', 'cost': dict(cost or COST2),
+            'px_m': np.where(didx >= 0, px[np.clip(didx, 0, None)], np.nan), 'vni_m': np.where(didx >= 0, vni[np.clip(didx, 0, None)], np.nan)}
+
+
+def net_labels(nav, bench, didx, h, cost=None):
+    """Theo tháng t (vào tại đóng cửa ngày cuối tháng): R_net, R_net benchmark, E_net = hiệu (điểm %), MAE theo NAV hằng ngày trong [0,h].
+    NAV có phí mua; phí bán trừ tại h. Đường chưa đủ h tháng = NaN (không gán 0)."""
+    c = cost or COST2; cb = c['buy']; cs = c['sell'] + c['sell_tax']
+    nav = np.asarray(nav, float); bench = np.asarray(bench, float); T = len(didx)
+    r = np.full(T, np.nan); rb = np.full(T, np.nan); mae = np.full(T, np.nan)
+    for t in range(T - h):
+        d0, d1 = int(didx[t]), int(didx[t + h])
+        if d0 < 0 or d1 <= d0 or not (np.isfinite(nav[d0]) and np.isfinite(nav[d1]) and np.isfinite(bench[d0]) and np.isfinite(bench[d1])):
+            continue
+        seg = nav[d0:d1 + 1]; seg = seg[np.isfinite(seg)]
+        w = (1 - cb) * seg / nav[d0]
+        mae[t] = w.min() - 1.0
+        r[t] = w[-1] * (1 - cs) - 1.0 if np.isfinite(nav[d1]) else np.nan
+        rb[t] = (1 - cb) * bench[d1] / bench[d0] * (1 - cs) - 1.0
+    return {'r': r, 'rb': rb, 'e': r - rb, 'mae': mae}
+
+
+def rs_active_12_1(px_m, vni_m):
+    """M12_1 = ln(P[t-1]/P[t-12]) - ln(B[t-1]/B[t-12]) trên chỉ số GIÁ (bỏ tháng vừa kết thúc). Cần t >= 12."""
+    T = len(px_m); a = np.full(T, np.nan)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        a[12:] = np.log(px_m[11:T - 1] / px_m[:T - 12]) - np.log(vni_m[11:T - 1] / vni_m[:T - 12])
+    a[~np.isfinite(a)] = np.nan
+    return a
+
+
+def past_vol(px, didx, window=VOL_WINDOW):
+    """Độ lệch chuẩn log-return ngày (quy năm) trong `window` phiên kết thúc tại ngày cuối tháng t (chỉ dữ liệu <= t)."""
+    px = np.asarray(px, float); T = len(didx); v = np.full(T, np.nan)
+    with np.errstate(invalid='ignore', divide='ignore'):
+        lr = np.log(px[1:] / px[:-1])
+    for t in range(T):
+        d = int(didx[t])
+        if d < window:
+            continue
+        seg = lr[d - window:d]; seg = seg[np.isfinite(seg)]
+        if len(seg) >= int(0.7 * window):
+            v[t] = seg.std() * math.sqrt(252)
+    return v
+
+
+def val_percentile(out):
+    """Percentile PIT của chỉ số chính (0-1) lấy từ out['series']['roll'][chính]['60']['pct'] (đã dựng PIT bởi engine)."""
+    try:
+        pm = primary_metric(out); p = _arr(out['series']['roll'][pm]['60']['pct']) / 100.0
+        return p, pm
+    except (KeyError, TypeError):
+        return None, None
+
+
+def cycle_dummies(out, T):
+    cyc = (out.get('series') or {}).get('cycle')
+    if not cyc or len(cyc) != T:
+        return None, []
+    D = np.full((T, len(CYCLE_DUMMIES)), np.nan)
+    for t, c in enumerate(cyc):
+        if c == 'recovery':
+            D[t] = 0.0
+        elif c in CYCLE_DUMMIES:
+            D[t] = [float(c == k) for k in CYCLE_DUMMIES]
+    keep = [j for j in range(D.shape[1]) if np.nanmax(D[:, j]) > 0] if np.isfinite(D).any() else []
+    if not keep:
+        return None, []
+    return D[:, keep], [f'phase_{CYCLE_DUMMIES[j]}' for j in keep]
+
+
+def build_features2(out, P):
+    T = P['T']; g = {}
+    g['rs'] = (rs_active_12_1(P['px_m'], P['vni_m'])[:, None], ['active_12_1'])
+    g['vol'] = (past_vol(P['px'], P['didx'])[:, None], ['vol_63d'])
+    pct, pm = val_percentile(out)
+    if pct is not None and len(pct) == T and np.isfinite(pct).any():
+        g['val'] = (pct[:, None], [f'{pm}_pct60'])
+    D, names = cycle_dummies(out, T)
+    if D is not None:
+        g['cycle'] = (D, names)
+    return g
+
+
+def _logit_fit2(X, y, lam, iters=60):
+    A = np.column_stack([np.ones(len(X)), X]); k = A.shape[1]; w = np.zeros(k)
+    pen = lam * np.eye(k); pen[0, 0] = 0
+    for _ in range(iters):
+        p = 1 / (1 + np.exp(-np.clip(A @ w, -30, 30)))
+        g = A.T @ (y - p) - pen @ w; H = A.T @ (A * (p * (1 - p))[:, None]) + pen + 1e-9 * np.eye(k)
+        st = np.linalg.solve(H, g); w += st
+        if np.abs(st).max() < 1e-8:
+            break
+    return w
+
+
+def _fit_std(X, y, lam):
+    mu = X.mean(0); sd = X.std(0); sd = np.where(sd < 1e-9, 1.0, sd)
+    return mu, sd, _logit_fit2((X - mu) / sd, y, lam)
+
+
+def _pred_std(m, x):
+    mu, sd, w = m
+    return float(1 / (1 + np.exp(-np.clip(w[0] + ((x - mu) / sd) @ w[1:], -30, 30))))
+
+
+def _choose_lambda(X, y, idx, h):
+    """Train/validation theo thời gian: validation = 30% nhãn cuối của train; phần fit chỉ gồm nhãn kết thúc trước điểm đầu validation (purge)."""
+    n = len(idx); nv = max(8, int(round(VAL_FRAC * n))); v = idx[-nv:]; tr = idx[:-nv]
+    tr = tr[tr + h <= v[0]]
+    if len(tr) < MIN_SUBTRAIN or min(y[tr].sum(), len(tr) - y[tr].sum()) < 3:
+        return LAMBDA_DEFAULT
+    best = None
+    for lam in LAMBDA_GRID:
+        m = _fit_std(X[tr], y[tr], lam)
+        pv = 1 / (1 + np.exp(-np.clip(m[2][0] + ((X[v] - m[0]) / m[1]) @ m[2][1:], -30, 30)))
+        b = float(np.mean((pv - y[v]) ** 2))
+        if best is None or b <= best[0] + 1e-12:
+            best = (b, lam)      # hoà -> lambda lớn hơn (lưới tăng dần)
+    return best[1]
+
+
+def walk_forward2(X, y, h, refit=REFIT2):
+    """Expanding, tại t chỉ dùng nhãn s với s+h <= t (interval nhãn kết thúc không sau thời điểm dự báo). X None = baseline (tần suất train).
+    Trả (p, n_train, lam)."""
+    y = np.asarray(y, float); T = len(y); p = np.full(T, np.nan); ntr = np.zeros(T, int); lam_t = np.full(T, np.nan)
+    ar = np.arange(T)
+    ok = np.isfinite(y) if X is None else (np.isfinite(y) & np.isfinite(X).all(1))
+    model = None; last = None; lam = None
+    for t in range(T):
+        idx = ar[ok & (ar <= t - h)]
+        ntr[t] = len(idx)
+        if len(idx) < MIN_TRAIN or min(y[idx].sum(), len(idx) - y[idx].sum()) < MIN_MINORITY:
+            continue
+        if model is None or t - last >= refit:
+            if X is None:
+                model = float(y[idx].mean())
+            else:
+                lam = _choose_lambda(X, y, idx, h); model = _fit_std(X[idx], y[idx], lam)
+            last = t
+        if X is None:
+            p[t] = model
+        elif np.isfinite(X[t]).all():
+            p[t] = _pred_std(model, X[t]); lam_t[t] = lam
+    return p, ntr, lam_t
+
+
+def block_boot_ci(d, L, B=BOOT_B, seed=BOOT_SEED, lvl=0.95):
+    """CI bootstrap theo khối thời gian liên tiếp (moving block, độ dài L) cho trung bình của chuỗi d (theo thứ tự thời gian)."""
+    d = np.asarray(d, float); d = d[np.isfinite(d)]; N = len(d)
+    if N < 5:
+        return None
+    L = int(max(1, min(L, N))); rng = np.random.default_rng(seed)
+    nb = -(-N // L); starts = rng.integers(0, N - L + 1, (B, nb))
+    idx = (starts[:, :, None] + np.arange(L)[None, None, :]).reshape(B, -1)[:, :N]
+    m = d[idx].mean(1)
+    return [float(np.percentile(m, 100 * (1 - lvl) / 2)), float(np.percentile(m, 100 * (1 + lvl) / 2))]
+
+
+def _calibration(p, y, nbins=5):
+    n = len(p); k = min(nbins, n // 6)
+    if k < 2:
+        return []
+    order = np.argsort(p, kind='stable'); rows = []
+    for i, ch in enumerate(np.array_split(order, k)):
+        rows.append({'bin': i + 1, 'n': int(len(ch)), 'pred': _r(p[ch].mean(), 4), 'obs': _r(y[ch].mean(), 4)})
+    return rows
+
+
+def _loss(p, y):
+    pp = np.clip(p, 1e-4, 1 - 1e-4)
+    return (pp - y) ** 2, -(y * np.log(pp) + (1 - y) * np.log(1 - pp))
+
+
+def run_target(groups, y, h, seed):
+    """Chạy mọi mô hình cho một nhãn nhị phân y (NaN = chưa hoàn tất). Trả (dict kết quả, tập chỉ số t OOS duy nhất)."""
+    T = len(y); preds = {}; info = {}
+    for mid, label, gs in M2_MODELS:
+        miss = [g for g in gs if g not in groups]
+        if miss:
+            info[mid] = {'why': 'thiếu dữ liệu: ' + ','.join(miss)}
+            continue
+        X = None if not gs else np.column_stack([groups[g][0] for g in gs])
+        preds[mid] = walk_forward2(X, y, h)
+    fin = np.isfinite(y)
+    models = []; used = set(); vol_p = preds.get('M-VOL', (None,))[0]
+    p0 = preds['M0'][0]
+    for mid, label, gs in M2_MODELS:
+        feats = sum((groups[g][1] for g in gs if g in groups), [])
+        rec = {'id': mid, 'label': label, 'features': feats, 'status': 'exploratory'}
+        if mid not in preds:
+            models.append(dict(rec, status='insufficient', why=info[mid]['why'])); continue
+        p, ntr, lam = preds[mid]
+        pair = fin & np.isfinite(p) & np.isfinite(p0); n = int(pair.sum())
+        yy = y[pair]; minority = int(min(yy.sum(), n - yy.sum())) if n else 0
+        if n < MIN_TEST2 or minority < 1:
+            why = (f'chưa đủ nhãn: số điểm dự báo ngoài mẫu ghép cặp với M0 = {n} (< {MIN_TEST2}); điều kiện fit: >= {MIN_TRAIN} nhãn hoàn tất và >= {MIN_MINORITY} biến cố lớp ít hơn'
+                   if n < MIN_TEST2 else 'nhãn ngoài mẫu chỉ có một lớp')
+            models.append(dict(rec, status='insufficient', why=why, n_test=n, n_train_last=int(ntr[-1]))); continue
+        used |= set(np.where(pair)[0].tolist())
+        bs, ll = _loss(p[pair], yy); b0, l0 = _loss(p0[pair], yy)
+        rec.update(n_test=n, n_events_test=int(yy.sum()), brier=_r(bs.mean()), logloss=_r(ll.mean()),
+                   calibration=_calibration(p[pair], yy), lambda_median=_r(np.nanmedian(lam[pair]), 2) if mid != 'M0' else None,
+                   n_train_first=int(ntr[np.where(pair)[0][0]]), n_train_last=int(ntr[np.where(pair)[0][-1]]),
+                   test_window=[int(np.where(pair)[0][0]), int(np.where(pair)[0][-1])])
+        if mid != 'M0':
+            d = b0 - bs; dl = l0 - ll
+            rec['brier_m0_same_points'] = _r(b0.mean())
+            ci = block_boot_ci(d, h, seed=seed)
+            rec['delta_brier'] = {'mean': _r(d.mean()), 'ci95': [_r(ci[0]), _r(ci[1])] if ci else None,
+                                  'note': 'd = Brier(M0) - Brier(Mk) trên cùng điểm dự báo; dương = mô hình tốt hơn M0; CI bootstrap khối thời gian dài h tháng'}
+            cl = block_boot_ci(dl, h, seed=seed + 1)
+            rec['delta_logloss'] = {'mean': _r(dl.mean()), 'ci95': [_r(cl[0]), _r(cl[1])] if cl else None}
+            rec['vs_m0'] = ('better' if ci and ci[0] > 0 else 'worse' if ci and ci[1] < 0 else 'inconclusive') if ci else 'inconclusive'
+            if vol_p is not None and mid != 'M-VOL':
+                pv = pair & np.isfinite(vol_p)
+                if pv.sum() >= MIN_TEST2:
+                    bv, _ = _loss(vol_p[pv], y[pv]); bk, _ = _loss(p[pv], y[pv]); dv = bv - bk; cv = block_boot_ci(dv, h, seed=seed + 2)
+                    rec['delta_brier_vs_vol'] = {'mean': _r(dv.mean()), 'ci95': [_r(cv[0]), _r(cv[1])] if cv else None, 'n': int(pv.sum()),
+                                                  'note': 'd = Brier(M-VOL) - Brier(Mk): mô hình có tốt hơn khi chỉ biết biến động quá khứ không'}
+        models.append(rec)
+    return {'models': models, 'base_rate_train_only': True, 'status': 'exploratory'}, used
+
+
+def build_models2(out, inp):
+    """D.models2 (SPEC mục 9 + hợp đồng dữ liệu D). Trả dict thuần JSON."""
+    P = prep_market(out, inp); T = P['T']; groups = build_features2(out, P)
+    lab = {h: net_labels(P['nav'], P['vni'], P['didx'], h) for h in (6, 3)}
+    mk = lambda cond, a: np.where(np.isfinite(a), cond.astype(float), np.nan)  # noqa: E731
+    specs = [('rel', 6, 'E_net > 0 (chênh lợi suất net so VN-Index, h=6T)', mk(lab[6]['e'] > 0, lab[6]['e'])),
+             ('rel_h3', 3, 'E_net > 0 (h=3T, phụ)', mk(lab[3]['e'] > 0, lab[3]['e']))]
+    for dl in DOWN_LEVELS:
+        specs.append((f'down{int(round(dl * 100))}', 6, f'MAE theo NAV hằng ngày < -{int(round(dl * 100))}% trong 6T', mk(lab[6]['mae'] < -dl, lab[6]['mae'])))
+    targets = {}; uniq = set()
+    for i, (name, h, desc, y) in enumerate(specs):
+        res, used = run_target(groups, y, h, BOOT_SEED + 100 * i)
+        res.update(h=h, event=desc, n_labeled=int(np.isfinite(y).sum()), n_events_labeled=int(np.nansum(y)), n_forecast_points_unique=len(used))
+        if used:
+            res['test_dates'] = [str(P['mdates'][min(used)]), str(P['mdates'][max(used)])]
+        for m in res['models']:
+            m.pop('test_window', None)
+        targets[name] = res
+        uniq |= {(h, t) for t in used}
+    uniq6 = {t for (h, t) in uniq if h == 6}
+    return {'horizon': 6, 'status': 'exploratory', 'base_rate_train_only': True, 'targets': targets,
+            'n_forecast_points_unique': len(uniq6), 'nav_basis': P['nav_basis'],
+            'method': {
+                'estimator': f'Logistic ridge, chuẩn hóa trong train, expanding, refit mỗi {REFIT2} tháng; penalty chọn trong lưới {list(LAMBDA_GRID)} bằng train/validation theo thời gian (validation = {int(VAL_FRAC * 100)}% nhãn cuối, purge theo interval nhãn); không winsorize.',
+                'purge': 'tại thời điểm dự báo t chỉ dùng nhãn có s + h <= t (nhãn kết thúc sau t bị loại)',
+                'labels': 'R_net = NAV(h)/NAV(0)-1 với phí mua 0,15%, phí bán 0,15% + thuế 0,1% trừ tại h; NAV = ' + ('tổng lợi suất' if P['nav_basis'] == 'total_return' else 'chỉ số giá') + ' ngành; benchmark VN-Index chỉ số giá (cùng chi phí); E_net = hiệu lợi suất; MAE = min NAV hằng ngày trong [0,h] so với NAV(0) (theo đóng cửa); vào tại đóng cửa ngày cuối tháng t.',
+                'features': {'rs': 'active 12-1 = ln(P[t-1]/P[t-12]) - ln(B[t-1]/B[t-12]) trên chỉ số giá ngành và VN-Index', 'val': 'percentile PIT 60T của chỉ số chính do engine dựng (out.series.roll[chính][60].pct, tối thiểu số quan sát do engine quy định)',
+                             'cycle': 'pha chu kỳ PIT (out.series.cycle), dummy; pha unclear/thiếu = N/A', 'vol': 'độ lệch chuẩn log-return ngày 63 phiên (quy năm), chỉ dữ liệu đến t'},
+                'sufficiency': f'mỗi lần fit cần >= {MIN_TRAIN} nhãn hoàn tất và >= {MIN_MINORITY} biến cố của lớp ít hơn; mô hình cần >= {MIN_TEST2} điểm dự báo ngoài mẫu ghép cặp với M0, nếu không status=insufficient và không có số',
+                'comparison': 'delta_brier = Brier(M0) - Brier(Mk) trên cùng điểm dự báo ghép cặp (khác mô hình có thể khác tập điểm vì cần feature); CI 95% bootstrap khối thời gian liên tiếp, độ dài = h tháng, B=' + str(BOOT_B) + ', seed cố định; log loss là phụ',
+                'caveat': 'Thăm dò hồi cứu: điểm dự báo chồng lấn nên CI chỉ gần đúng, mẫu ngoài mẫu nhỏ; mô hình thua M0 vẫn được lưu và hiển thị; không dùng SPA chuẩn cho mô hình nested.'}}
