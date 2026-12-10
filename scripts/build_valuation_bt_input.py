@@ -29,9 +29,11 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+import valuation_factors as vf  # noqa: E402
 CACHE = ROOT / 'data' / 'raw' / 'valuation-bt-cache'
 OUT = ROOT / 'data' / 'valuation-backtest' / 'input'
 DAILY_DIR = ROOT / 'data' / 'valuation-daily'
+WI_INPUT = OUT / 'power_wi.json'
 
 FINFO = 'https://api-finfo.vndirect.com.vn/v4/'
 URL_PRICE = FINFO + 'stock_prices?sort=date:asc&q=code:{t}~date:gte:2013-01-01&size=5000'
@@ -332,7 +334,98 @@ def pit_stats(tick_data):
     }
 
 
-def build_key(key, tickers, delisted_extra, fetch=True, refresh=False):
+# ---------------------------------------------------------------- yếu tố v2: rổ tham chiếu, độ nhạy độ trễ, đối chiếu Wi
+def reference_monthly(ref_tickers, cal, mi, fetch=True):
+    """P/E, P/B tổng hợp của rổ tham chiếu (cùng phương pháp, cùng PIT: vốn hóa tại t, LNST/VCSH theo ngày công bố ước lượng) tại cuối tháng.
+    Rổ = hợp các mã của MỌI ngành dashboard khác (không gồm ngân hàng, chứng khoán, bảo hiểm vì dashboard không có). Chỉ dùng mã có cache/tải được."""
+    used, miss = [], []
+    cols = []
+    for t in sorted(ref_tickers):
+        d = load_ticker(t, fetch, False)
+        if not d or not d['prices'] or not d['fs']['np']:
+            miss.append(t)
+            continue
+        px = {r[0] for r in d['prices']}
+        ttm = ttm_series(d['fs']['np'])[0]
+        eq = equity_series(d['fs']['eq'], d['fs']['nci'])
+        M = np.full(len(mi), np.nan); E = np.full(len(mi), np.nan); B = np.full(len(mi), np.nan)
+        for a, i in enumerate(mi):
+            d0 = cal[i]
+            mc = d['ratios'].get(d0, {}).get('51003')
+            if mc and d0 in px:
+                M[a] = mc / 1e9
+            v = vf.ttm_asof(ttm, d0)
+            if v is not None:
+                E[a] = v / 1e9
+            ks = [k for k, x in eq.items() if x[1] <= d0]
+            if ks:
+                B[a] = eq[max(ks)][0] / 1e9
+        if np.isfinite(M).any():
+            cols.append((M, E, B)); used.append(t)
+        else:
+            miss.append(t)
+    pe, pb, n = [], [], []
+    for a in range(len(mi)):
+        if not cols:
+            pe.append(None); pb.append(None); n.append(0); continue
+        r = aggregate_valuation([c[0][a] for c in cols], [c[1][a] for c in cols], [c[2][a] for c in cols])
+        pe.append(r['pe_agg']); pb.append(r['pb_agg']); n.append(r['n_const'])
+    return {'pe': pe, 'pb': pb, 'n': n, 'tickers': used, 'missing': miss}
+
+
+def wi_crosscheck(monthly):
+    """So chuỗi tháng VNDirect (rổ dashboard) với chuỗi WiData ngành Điện (input/power_wi.json) trên các tháng trùng; giữ nhãn nguồn."""
+    if not WI_INPUT.exists():
+        return None
+    w = json.loads(WI_INPUT.read_text(encoding='utf-8'))['monthly']
+    wm = {d[:7]: i for i, d in enumerate(w['dates'])}
+    out = {'source': 'WiData sector 384 (input/power_wi.json), PIT trễ 45 ngày; rổ theo phân ngành Wi, khác rổ dashboard (VNDirect)',
+           'wi_first_month': w['dates'][0][:7], 'wi_first_pe': next((w['dates'][i][:7] for i, v in enumerate(w['pe_agg']) if v is not None), None)}
+    for k in ('pe_agg', 'pb_agg', 'roe_ttm'):
+        a, b = [], []
+        for i, d in enumerate(monthly['dates']):
+            j = wm.get(d[:7])
+            if j is not None and monthly[k][i] is not None and w[k][j] is not None:
+                a.append(monthly[k][i]); b.append(w[k][j])
+        if len(a) >= 12:
+            a, b = np.array(a), np.array(b)
+            out[k] = {'n_months': len(a), 'corr_log' if k != 'roe_ttm' else 'corr': round(float(np.corrcoef(np.log(a) if k != 'roe_ttm' else a, np.log(b) if k != 'roe_ttm' else b)[0, 1]), 3),
+                      'median_ratio_wi_over_vnd': round(float(np.median(b / a)), 3), 'median_abs_diff_pct': round(float(np.median(np.abs(b / a - 1))), 3)}
+    return out
+
+
+def enrich_wi():
+    """Thêm pe_norm, pb_resid, pb_just (suy từ chuỗi cấp ngành) vào input/power_wi.json; nguồn Wi giữ nhãn riêng (từ 2014)."""
+    if not WI_INPUT.exists():
+        return None
+    inp = json.loads(WI_INPUT.read_text(encoding='utf-8'))
+    m = inp['monthly']
+    f = vf.factors_from_ratios(m['mcap'], m['pe_agg'], m['pb_agg'], m['roe_ttm'])
+    rr_ = lambda a, nd: [None if x is None else round(float(x), nd) for x in a]  # noqa: E731
+    m['pe_norm'] = rr_(f['pe_norm'], 4)
+    m['pb_resid'] = rr_(f['pb_resid'], 4)
+    m['pb_just'] = rr_(f['pb_just'], 4)
+    for k, why in (('pe_rel', 'Wi không có rổ thị trường nhất quán'), ('pb_rel', 'Wi không có rổ thị trường nhất quán')):
+        m[k] = [None] * len(m['dates'])
+    nz = lambda a: sum(x is not None for x in a)  # noqa: E731
+    dq = inp.setdefault('data_quality', {})
+    dq['factors'] = {'source_label': 'WiData (sector 384) – dựng từ chuỗi cấp ngành, không có số liệu từng mã',
+                     'pe_norm': f'LNST = vốn hóa / P/E (P/E > 0) tại các mốc năm t, t-12T ...; trung bình >= {vf.NORM_MIN_PTS} mốc trong {vf.NORM_YEARS} năm',
+                     'pb_resid': 'như nguồn VNDirect, ROE = eps/bvps trễ 45 ngày của Wi', 'valid_months': {k: nz(m[k]) for k in ('pe_norm', 'pb_resid', 'pb_just')},
+                     'not_available': ['loss_ratio', 'loss_mcap_ratio', 'neg_equity_mcap_ratio', 'pe_rel', 'pb_rel',
+                                       'Wi chỉ cho tổng LNST ngành (luôn dương) và không có từng mã nên không có tỷ lệ lỗ / VCSH âm / rổ thị trường']}
+    inp['methods'] = vf.methods_catalog()
+    inp['metric_catalog'] = [
+        {'id': 'pe', 'label': 'P/E', 'available': True, 'why_not': None}, {'id': 'pb', 'label': 'P/B', 'available': True, 'why_not': None},
+        {'id': 'pe_norm', 'label': f'P/E chuẩn hóa {vf.NORM_YEARS}N', 'available': nz(m['pe_norm']) >= 36, 'why_not': None if nz(m['pe_norm']) >= 36 else 'chưa đủ tháng hợp lệ'},
+        {'id': 'pb_resid', 'label': 'P/B hiệu chỉnh ROE', 'available': nz(m['pb_resid']) >= 36, 'why_not': None if nz(m['pb_resid']) >= 36 else 'chưa đủ tháng hợp lệ'},
+        {'id': 'pe_rel', 'label': 'P/E tương đối', 'available': False, 'why_not': 'Nguồn Wi chỉ có ngành Điện, không có P/E thị trường cùng phương pháp'},
+        {'id': 'pb_rel', 'label': 'P/B tương đối', 'available': False, 'why_not': 'Nguồn Wi chỉ có ngành Điện, không có P/B thị trường cùng phương pháp'}]
+    WI_INPUT.write_text(json.dumps(inp, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    return dq['factors']['valid_months']
+
+
+def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_tickers=None):
     td = {}
     for t in tickers + [x for x in delisted_extra if x not in tickers]:
         d = load_ticker(t, fetch, refresh)
@@ -469,6 +562,53 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False):
         mon['eps_growth_yoy'].append(g)
     mon_vni_pe = [None] * len(mi)
 
+    # ------------- yếu tố v2 (valuation_factors): chỉ dùng dữ liệu đến t
+    fx = {k: [] for k in ('loss_ratio', 'loss_mcap_ratio', 'neg_equity_mcap_ratio', 'roe_agg', 'pe_norm', 'pe_norm_cov', 'pe_norm_roe')}
+    for a, i in enumerate(mi):
+        d0 = cal[i]
+        m_row = np.where(has[i], MC[i], np.nan)
+        ls = vf.loss_stats(m_row, E_m[a], B_m[a])
+        for k in ('loss_ratio', 'loss_mcap_ratio', 'neg_equity_mcap_ratio', 'roe_agg'):
+            fx[k].append(ls[k])
+        eh = np.full((vf.NORM_YEARS, N), np.nan)
+        for j in range(vf.NORM_YEARS):
+            dj = vf.shift_years(d0, j)
+            for c, t in enumerate(tick):
+                v = vf.ttm_asof(ttm[t], dj)
+                if v is not None:
+                    eh[j, c] = v / 1e9
+        pn, pcov = vf.norm_earnings_agg(m_row, eh)
+        fx['pe_norm'].append(pn); fx['pe_norm_cov'].append(pcov)
+        fx['pe_norm_roe'].append(vf.norm_roe_pe(m_row, B_m[a], mon['roe_ttm'][:a + 1]))
+    resid, rmeta = vf.rolling_pb_resid(mon['pb_agg'], mon['roe_ttm'])
+    fx['pb_resid'] = resid
+    fx['pb_resid_r2'] = [None if x is None or x[1] is None else x[1] for x in rmeta]
+    fx['pb_just'] = vf.justified_pb(mon['roe_ttm'])
+    ref = None
+    if ref_tickers:
+        ref = reference_monthly([x for x in ref_tickers if x not in tick], cal, mi, fetch)
+        fx['pe_ref'], fx['pb_ref'], fx['n_ref'] = ref['pe'], ref['pb'], ref['n']
+        fx['pe_rel'] = vf.relative(mon['pe_agg'], ref['pe'])
+        fx['pb_rel'] = vf.relative(mon['pb_agg'], ref['pb'])
+    else:
+        for k in ('pe_ref', 'pb_ref', 'pe_rel', 'pb_rel'):
+            fx[k] = [None] * len(mi)
+        fx['n_ref'] = [0] * len(mi)
+
+    # độ nhạy độ trễ công bố: cộng thêm 0/+15/+30 ngày vào ngày có hiệu lực của LNST (VCSH giữ nguyên) -> P/E tổng hợp
+    lag_pe = {}
+    for L in vf.LAGS:
+        col = []
+        for a, i in enumerate(mi):
+            cut = (dt.date.fromisoformat(cal[i]) - dt.timedelta(days=L)).isoformat()
+            ev = [vf.ttm_asof(ttm[t], cut) for t in tick]
+            e_ = np.array([np.nan if v is None else v / 1e9 for v in ev], float)
+            m_ = np.where(has[i], MC[i], np.nan)
+            ok_ = ~np.isnan(e_) & ~np.isnan(m_) & (m_ > 0)
+            col.append(_agg_ratio(m_[ok_], e_[ok_]) if ok_.any() else None)
+        lag_pe[L] = col
+    lag_res = vf.lag_sensitivity(lag_pe)
+
     def rr(a, nd):
         return [None if (x is None or (isinstance(x, float) and np.isnan(x))) else round(float(x), nd) for x in a]
 
@@ -510,6 +650,37 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False):
     n_delisted = [t for t in tick if cons[t]['delisted']]
     surv = ('Rổ = danh sách mã hiện tại của dashboard' + (f' + mã đã hủy niêm yết có dữ liệu ({",".join(n_delisted)})' if n_delisted else '') +
             ': còn survivorship bias vì mã đã hủy niêm yết khác chưa được dò (chỉ rà tên công ty cho ngành điện).')
+    nvalid = lambda a: sum(x is not None for x in a)  # noqa: E731
+    ref_ok = ref is not None and nvalid(fx['pe_rel']) >= 60
+    cat_pb_why = None if nvalid(fx['pb_resid']) >= 36 else 'Chưa đủ 36 tháng huấn luyện hợp lệ (P/B > 0 và ROE > 0)'
+    cat_pe_why = None if nvalid(fx['pe_norm']) >= 36 else f'Chưa đủ tháng có >= {vf.NORM_MIN_PTS} mốc LNST TTM năm'
+    rel_why = None if ref_ok else ('Không có rổ tham chiếu (thiếu dữ liệu mã ngoài ngành) hoặc < 60 tháng hợp lệ' if ref is None or not ref['tickers'] else
+                                   'Rổ tham chiếu < 60 tháng có P/E hợp lệ')
+    r2_last = next((v for v in reversed(fx['pb_resid_r2']) if v is not None), None)
+    metric_catalog = [
+        {'id': 'pe', 'label': 'P/E', 'available': nvalid(mon['pe_agg']) >= 36, 'why_not': None},
+        {'id': 'pb', 'label': 'P/B', 'available': nvalid(mon['pb_agg']) >= 36, 'why_not': None},
+        {'id': 'pe_norm', 'label': f'P/E chuẩn hóa {vf.NORM_YEARS}N', 'available': cat_pe_why is None, 'why_not': cat_pe_why},
+        {'id': 'pb_resid', 'label': 'P/B hiệu chỉnh ROE', 'available': cat_pb_why is None, 'why_not': cat_pb_why,
+         'caveat': (f'R2 của hồi quy log P/B theo ROE rất thấp (cuối kỳ {r2_last:.2f}): residual gần bằng log P/B trừ trung bình, chưa chứng tỏ ROE giải thích P/B' if r2_last is not None and r2_last < 0.1 else None)},
+        {'id': 'pe_rel', 'label': 'P/E tương đối', 'available': ref_ok, 'why_not': rel_why},
+        {'id': 'pb_rel', 'label': 'P/B tương đối', 'available': ref_ok and nvalid(fx['pb_rel']) >= 60, 'why_not': rel_why if not ref_ok else (None if nvalid(fx['pb_rel']) >= 60 else 'Rổ tham chiếu < 60 tháng có P/B hợp lệ')}]
+    ls_last = {k: next((v for v in reversed(fx[k]) if v is not None), None) for k in ('loss_ratio', 'loss_mcap_ratio', 'neg_equity_mcap_ratio')}
+    factors = {
+        'version': 'factors-1', 'valid_months': {k: nvalid(fx[k]) for k in ('pe_norm', 'pe_norm_roe', 'pb_resid', 'pb_just', 'pe_rel', 'pb_rel', 'loss_ratio')},
+        'first_valid_month': {k: next((cal[mi[a]][:7] for a, v in enumerate(fx[k]) if v is not None), None) for k in ('pe_norm', 'pb_resid', 'pe_rel')},
+        'pit': 'Mọi yếu tố chỉ dùng dữ liệu đến t: LNST theo ngày công bố ước lượng; pb_resid fit trên tháng < t; trung vị ROE 60T gồm t; không điền 0.',
+        'assumptions': {'pe_norm_years': vf.NORM_YEARS, 'pe_norm_min_points': vf.NORM_MIN_PTS, 'roe_norm_window_months': vf.ROE_NORM_WIN, 'resid_min_train_months': vf.RESID_MIN_TRAIN,
+                        'justified_pb': {'ke': vf.KE_ASSUMED, 'g': vf.G_ASSUMED, 'note': 'Giả định, không phải dữ liệu; chỉ khi Ke > g'}},
+        'last_loss_stats': ls_last, 'pb_resid_last_r2': None if r2_last is None else round(r2_last, 4),
+        'reference': ({'label': 'Rổ tham chiếu = hợp mã của các ngành dashboard khác (không gồm ngân hàng/chứng khoán/bảo hiểm, không loại mã đã hủy niêm yết trừ khi có trong cache)',
+                       'method': 'P/E, P/B tổng hợp cùng phương pháp và PIT như ngành (Σ vốn hóa / Σ LNST TTM hoặc VCSH)', 'n_tickers': len(ref['tickers']),
+                       'n_missing': len(ref['missing']), 'missing': ref['missing'][:30],
+                       'limit': 'KHÔNG phải toàn thị trường (thiếu ngân hàng, chứng khoán, VIC, FPT...); thiên về cổ phiếu vốn hóa vừa/nhỏ cùng nhóm ngành; còn survivorship bias; pe_rel/pb_rel chỉ mang nghĩa tương đối so với rổ này.'}
+                      if ref is not None else None),
+        'lag_sensitivity': {'method': 'Cộng thêm 0/15/30 ngày vào ngày có hiệu lực của LNST TTM (VCSH giữ nguyên) rồi tính lại P/E tổng hợp; so với cơ sở (+0)', 'results': lag_res},
+        'wi_crosscheck': wi_crosscheck({'dates': [cal[i] for i in mi], 'pe_agg': mon['pe_agg'], 'pb_agg': mon['pb_agg'], 'roe_ttm': mon['roe_ttm']}) if key == 'power' else None,
+    }
     out = {
         'schema': 1, 'key': key, 'label': LABELS.get(key, key), 'built_at': dt.datetime.now().isoformat(timespec='seconds'),
         'sources': {
@@ -528,7 +699,10 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False):
                   'mcap': rr(mcap, 1), 'adtv20': rr(adtv(20), 2), 'adtv60': rr(adtv(60), 2), 'n': [int(x) for x in n_have]},
         'monthly': {'dates': [cal[i] for i in mi],
                     **{k: rr(v, 4 if k not in ('mcap',) else 1) if k not in ('n_const', 'n_neg_earn', 'n_neg_equity') else v for k, v in mon.items()},
-                    'vni_pe': mon_vni_pe, 'vni_pb': mon_vni_pe},
+                    'vni_pe': mon_vni_pe, 'vni_pb': mon_vni_pe,
+                    **{k: (v if k == 'n_ref' else rr(v, 4)) for k, v in fx.items()}},
+        'methods': vf.methods_catalog(),
+        'metric_catalog': metric_catalog,
         'data_quality': {
             'pit_method': 'LNST TTM và VCSH có hiệu lực từ ngày công bố ước lượng (createdDate hợp lệ hoặc hạn luật định); vốn hóa và giá theo ngày t; rổ theo ngày vào rổ. Chưa PIT: số BCTC dùng giá trị mới nhất của VNDirect (có thể đã điều chỉnh/kiểm toán sau ngày công bố).',
             'pit_check': pit,
@@ -536,6 +710,7 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False):
             'first_pe_agg_month': first_pe,
             'missing_fields': missing,
             'notes': notes,
+            'factors': factors,
         },
     }
     OUT.mkdir(parents=True, exist_ok=True)
@@ -567,12 +742,18 @@ def main(argv):
         pass
     for k in keys:
         try:
-            f, o = build_key(k, B[k], extra.get(k, []), fetch, refresh)
+            ref_t = sorted(set(sum(B.values(), [])) - set(B[k]))
+            f, o = build_key(k, B[k], extra.get(k, []), fetch, refresh, ref_t)
             m = o['monthly']
             print(f"{k}: {f.stat().st_size // 1024} KB start={o['start']} tickers={len(o['constituents'])} months={len(m['dates'])} "
                   f"pe_agg_từ={o['data_quality']['first_pe_agg_month']} cover_cuối={m['coverage'][-1]}")
         except Exception as e:  # noqa: BLE001
             print(k, 'LỖI', repr(e)[:200])
+    if 'power' in keys:
+        try:
+            print('power_wi enrich:', enrich_wi())
+        except Exception as e:  # noqa: BLE001
+            print('power_wi enrich LỖI', repr(e)[:200])
     return 0
 
 

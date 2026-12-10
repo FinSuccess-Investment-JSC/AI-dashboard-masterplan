@@ -106,3 +106,52 @@ Hai lệnh đầu chạy tự động trong `scripts/ci_public_feeds.sh` (lỗi 
 10. Harvey, C. R., Liu, Y., Zhu, H. (2016). ... and the Cross-Section of Expected Returns. Review of Financial Studies 29(1).
 11. Bai, J., Perron, P. (1998). Estimating and Testing Linear Models with Multiple Structural Changes. Econometrica 66(1).
 12. Benjamini, Y., Hochberg, Y. (1995). Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. Journal of the Royal Statistical Society B 57(1).
+
+## v2 — Nhãn chu kỳ PIT và ma trận Valuation State × Industry Cycle State (phần C)
+
+Mã: `scripts/valuation_cycle_join.py` (gọi từ `scripts/run_valuation_backtest.py` sau `build_output`; lỗi thì bỏ khóa mới, giữ output cũ). Output: `joint5x4`, `series.cycle`.
+
+**Nhãn chu kỳ PIT.** Pha lấy từ `data/cycle/<key>.json` (Điện: `data/power-cycle.json`, view `all`). Pha kỳ p chỉ phụ thuộc tăng trưởng 3 tháng so cùng kỳ của p và p-lag, ngưỡng cố định đăng ký trước, không fit toàn mẫu. Tháng m nhận nhãn của kỳ mới nhất có `known` <= ngày định giá của m (phiên cuối tháng); kỳ thiếu `known` bị bỏ; quá 4 tháng không có kỳ mới thì để trống. `unclear` không thuộc 4 trạng thái nên loại khỏi ô. Kiểm tự động (`pit_audit`): đủ `known`, `known` >= cuối kỳ, `known` không đi lùi theo kỳ. Ngành momentum: nhãn accel/stable/decel, ma trận 5×4 không áp dụng (chỉ 5×3, `matrix_applicable=false`).
+Giới hạn: giá trị gốc GSO là bản WiData nạp 09/12/2026 (có thể đã điều chỉnh so với công bố lần đầu); `known` là ngày quy ước (GSO ngày 6 tháng sau), không phải dấu thời gian thật.
+
+**Ma trận.** Valuation State theo percentile cuốn chiếu 60T của chỉ số chính: [0,10) very_cheap, [10,25) cheap, [25,75) neutral, [75,90) expensive, [90,100] very_expensive. Mỗi ô × horizon 1/3/6/12/24: n (đếm theo tháng, chồng lấn), episodes độc lập, mean excess (hiệu tuyệt đối ngành − VN-Index), median return, win_rel, win_abs, xác suất giảm tối thiểu >= 10/15/20% so với giá vào (loss from entry, không phải MDD), CI 95% bootstrap dừng (khối = h) của mean excess. Quy tắc mẫu định trước: n < 20 hoặc episodes < 4 → `rel=insufficient`, số liệu null; đủ mẫu → `exploratory` (không bao giờ validated vì chưa có OOS). Gộp định trước: định giá 3 nhóm (cheap/neutral/expensive) × 4 pha hoặc up (recovery+expansion)/down (slowdown+contraction) trong `pooled`.
+
+**Giả thuyết (họ đăng ký trước, H1–H6 × horizon 6 và 12, Holm trên horizon 6).** H1 Rẻ+Phục hồi vs Rẻ+Suy giảm; H2 Đắt+Mở rộng vs Đắt+(Giảm tốc|Suy giảm); H3 xác suất giảm >=15% của Đắt+Giảm tốc vs vô điều kiện; H4 P/E thấp (pct<=25) tại đỉnh lợi nhuận TTM ước (mcap/PE, >=95% đỉnh 36T) vs P/E thấp không ở đỉnh; H5 P/B thấp + ROE TTM tăng so 6 tháng trước vs không tăng; H6 rẻ theo P/E chuẩn hóa vs rẻ theo P/E thô (chạy khi có `pe_norm` từ phần A). So sánh bằng hiệu bootstrap dừng chung chỉ số tháng; verdict supported/contradicted/inconclusive/insufficient, không mặc định đáp án. Khi ô gốc thiếu mẫu dùng ô gộp và ghi `basis`.
+
+## v2 — Dữ liệu và yếu tố định giá (phần A, ngành Điện)
+
+Mã nguồn: `scripts/valuation_factors.py` (hàm thuần, có test `tests/test_valuation_factors.py`), tích hợp trong `scripts/build_valuation_bt_input.py`. Khóa series tháng mới nằm trong `monthly` của input; mô tả ở `methods`, `metric_catalog`, `data_quality.factors`. Mọi yếu tố chỉ dùng dữ liệu đến t, null = N/M hoặc thiếu mẫu (không điền 0, không nối).
+
+**Kiểm toán input/engine so với spec (trước v2).** Đã có: P/E, P/B tổng hợp = ΣMcap/ΣNI TTM hoặc ΣVCSH (gồm mã lỗ, Σ<=0 -> null); LNST và VCSH theo ngày công bố ước lượng (createdDate hợp lệ hoặc hạn luật định); số mã lỗ / VCSH âm (n_neg_earn, n_neg_equity); coverage theo vốn hóa; rổ theo ngày vào/ra, mã hủy niêm yết ngành Điện. Còn thiếu: tỷ trọng vốn hóa mã lỗ và VCSH âm, P/E chuẩn hóa, P/B hiệu chỉnh ROE, chỉ số tương đối so với thị trường (vni_pe, vni_pb = null vì không có nguồn), độ nhạy độ trễ công bố; survivorship chỉ rà được ngành Điện; số BCTC là giá trị mới nhất của VNDirect (có thể đã điều chỉnh sau công bố).
+
+| Khóa | Định nghĩa | Giới hạn |
+|---|---|---|
+| `loss_ratio` | số mã LNST TTM <= 0 / số mã có LNST | mẫu nhỏ (~20 mã) |
+| `loss_mcap_ratio` | vốn hóa mã LNST <= 0 / vốn hóa mã có LNST | |
+| `neg_equity_mcap_ratio` | vốn hóa mã VCSH <= 0 / vốn hóa mã có VCSH | Điện: luôn 0 trong mẫu |
+| `coverage`, `roe_agg` | vốn hóa mã có đủ LNST và VCSH / tổng vốn hóa; ΣLNST/ΣVCSH | roe_agg trùng roe_ttm |
+| `pe_norm` | Σ vốn hóa / Σ trung bình LNST TTM tại t, t-1y .. t-4y (mỗi mã cần >= 3 mốc; mỗi mốc là số đã công bố tại mốc đó); `pe_norm_cov` = tỷ trọng vốn hóa đủ mốc | KHÔNG gọi CAPE-10 (5 năm, danh nghĩa, không điều chỉnh CPI); bắt đầu 2018-03 |
+| `pe_norm_roe` | Σ vốn hóa / (trung vị ROE tổng hợp 60T đến t x ΣVCSH hiện tại) | cần >= 36 tháng ROE; bắt đầu 2020-12 |
+| `pb_resid` | log P/B_t - (a + b ROE_t); OLS cuốn chiếu chỉ trên tháng < t, chỉ P/B > 0 và ROE > 0, train >= 36 tháng | R2 rất thấp (~0.04 cuối kỳ): ROE tổng hợp biến động hẹp; không dùng tăng trưởng (LNST tổng hợp bất ổn khi có mã lỗ), hàm hỗ trợ tham số g nếu cần |
+| `pb_just` | (ROE - g)/(Ke - g) với Ke = 12%, g = 5% (GIẢ ĐỊNH, không phải dữ liệu); chỉ khi Ke > g và ROE > g | chỉ tham khảo |
+| `pe_ref`, `pb_ref`, `pe_rel`, `pb_rel` | P/E, P/B tổng hợp cùng phương pháp của rổ tham chiếu = hợp mã mọi ngành dashboard khác (~176 mã, không gồm ngân hàng/chứng khoán/bảo hiểm) và tỷ số ngành / rổ | KHÔNG phải toàn thị trường; không có nguồn P/E VN-Index PIT nhất quán; còn survivorship |
+
+**Độ nhạy độ trễ công bố** (`data_quality.factors.lag_sensitivity`): cộng thêm 0/15/30 ngày vào ngày có hiệu lực của LNST rồi tính lại P/E; báo độ lệch tương đối, tương quan hạng và độ lệch percentile 60T.
+
+**Nguồn Wi (`power_wi`).** Từ 2014 (P/E từ 2014-02). `pe_norm`, `pb_resid`, `pb_just` được suy từ chuỗi cấp ngành (LNST = vốn hóa / P/E) và giữ nhãn Wi; không có loss_ratio, VCSH âm, pe_rel/pb_rel. Đối chiếu trên tháng trùng ghi ở `data_quality.factors.wi_crosscheck` (rổ Wi khác rổ dashboard nên không trộn hai chuỗi).
+
+
+## v2 — Trigger, ngưỡng, mô hình, chiến lược, attribution (engine)
+
+Module: `scripts/valuation_triggers.py`, `scripts/valuation_models.py`, gọi từ `build_output` (khóa `triggers`, `thresholds`, `evidence`, `lift`, `multiple_testing`, `models`, `strategy`, `attribution`; tùy chọn, UI ẩn khi thiếu).
+
+- **Trigger (chỉ số chính, percentile 60T)**: T1 Deep Value Entry (cắt xuống ngưỡng thấp), T2 Confirmed Recovery (rẻ gần đây + pha chu kỳ PIT slowdown/contraction -> recovery/expansion + EPS yoy cải thiện), T3 Extreme Valuation Risk (cắt lên ngưỡng cao), T4 Deterioration Confirmation (đắt gần đây + pha chuyển xấu + giá ngành 3T yếu hơn VN-Index). Hysteresis 10 điểm percentile, cooldown 3/6 tháng, expiry 6 tháng; N/M ngắt episode. `status` (active/expired/resolved/invalidated) là nhãn hậu kiểm.
+- **Ngưỡng PIT**: mỗi quý refit từ nhãn forward 6T đã hoàn tất (s <= t-6), ứng viên P5..P30 / P70..P95, cần n>=15, episode>=3, lift>=10đ.p.; không đạt thì dùng P20/P80 đăng ký trước (`threshold_source`). Lịch sử ngưỡng trong `triggers.threshold_history`.
+- **Forward chưa đủ kỳ hạn**: `status:'pending'`, không điền số.
+- **Bảng ngưỡng lân cận** (`thresholds`): mỗi ứng viên có win-rate lift, correction lift (đáy <= -10/15/20% so với giá vào), CI bootstrap dừng, lift hai nửa mẫu; `stable` = cùng chiều ở chính nó, hai lân cận và cả hai nửa. Mô tả toàn mẫu, không phải kiểm chứng.
+- **Đa kiểm định**: họ khai báo = chỉ số x ngưỡng x horizon; Holm, Benjamini-Hochberg, Benjamini-Yekutieli, White Reality Check (h=6,12). Trigger: p nhị thức trên sự kiện độc lập (cách >= h tháng) so với tần suất vô điều kiện.
+- **Lớp bằng chứng**: Insufficient (<60 tháng percentile hoặc <5 episode), Exploratory, Out-of-sample Tested (ngưỡng PIT, >=5 episode), Validated (>=120 tháng, >=10 episode, CI>baseline, q BH<0,05, hai nửa cùng chiều). `validated_cheap/expensive` chỉ có khi ngưỡng đồng thời stable + BH + Reality Check + n>=30, episode>=10.
+- **Mô hình M0..M5**: logistic ridge walk-forward expanding, chuẩn hóa theo train, purge nhãn chồng lấn (s <= t-h), train tối thiểu 36 nhãn (không phải 60: percentile 60T của Điện chỉ có từ tháng 36). M0 baseline; M1 percentile P/E,P/B; M2 +pha chu kỳ; M3 +EPS yoy, thay đổi ROE 6T; M4 +excess giá 6T/12T; M5 tất cả. Cùng mẫu test; mô hình phức tạp chỉ `adds_value` khi CI 95% (bootstrap dừng) của chênh Brier so với mô hình cha < 0. Mục tiêu chính: excess 6T > 0; mục tiêu phụ: correction <= -15% trong 6T. Mẫu test < 24 -> không kết luận.
+- **Chiến lược** (quy tắc cố định, không fit): buy&hold, val (percentile <= P50), val+cycle (khác contraction), +momentum (giá ngành 6T > 0); nhị phân 100%/0%, tiền mặt 0%, phí mua 0,15%, bán 0,15% + thuế 0,1%, khớp phiên sau. So với chỉ số giá ngành và VN-Index (chỉ số giá). Hiển thị cả khi không thắng; là MỘT quỹ đạo lịch sử.
+- **Attribution** (cửa sổ 12T, mô tả): vốn hóa tổng hợp r = g + m + g*m (g LNST TTM tổng hợp gồm đổi số cổ phiếu/rổ, m P/E), phiên bản log khi P/E>0 hai đầu (N/M bị loại và đếm); cổ tức = TR - giá; `basket_changes` ghi các lần đổi số mã. Tỷ trọng mã lớn nhất chỉ đo khi input có `top1_mcap_share` (chưa có).
+- **Hạn chế**: Điện chỉ ~73 tháng có percentile 60T và vài episode; kết luận "Insufficient/Exploratory" là kết quả hợp lệ. Quan sát forward chồng lấn; benchmark VN-Index là chỉ số giá.

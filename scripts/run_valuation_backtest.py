@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import valuation_backtest as vb  # noqa: E402
+import valuation_cycle_join as vcj  # noqa: E402
 
 IN = ROOT / 'data/valuation-backtest/input'
 OUT = ROOT / 'data/valuation-backtest'
@@ -24,6 +25,10 @@ def run(key, boot=5000):
     inp = json.loads(src.read_text(encoding='utf-8'))
     t0 = time.time()
     out = vb.build_output(inp, B=boot, built_at=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+    try:  # v2 phần C: nhãn chu kỳ PIT + ma trận Valuation x Cycle (tùy chọn; lỗi -> bỏ khóa mới, giữ output cũ)
+        vcj.attach(out, inp, key, B=boot)
+    except Exception as e:  # noqa: BLE001
+        print(f'{key}: bỏ joint5x4 ({type(e).__name__}: {e})', file=sys.stderr)
     s = json.dumps(out, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f'{key}.json').write_text(s, encoding='utf-8', newline='\n')

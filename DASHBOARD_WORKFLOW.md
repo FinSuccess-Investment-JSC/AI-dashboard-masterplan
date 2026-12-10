@@ -951,3 +951,10 @@ Tab lớn Tài chính ngành của mọi ngành (trừ Ngân hàng, Chứng kho�
 - Quy tắc: không bịa/nội suy/điền 0; không look-ahead (lọc theo `known`); nhãn "dẫn dắt" chỉ là giả thuyết, kiểm định quyết định; ngành ít chu kỳ dùng `momentum`; ô `insufficient` hiện "Chưa đủ bằng chứng", không win rate; `investable` chỉ true khi rổ điều chỉnh thanh khoản cũng đạt.
 - Hạn chế và blocker: `INDUSTRY_CYCLE_DATA_GAPS.md`; QA: `INDUSTRY_CYCLE_QA_REPORT.md`.
 
+
+## 77. Định giá v2 (vbt-2.0) — Điện làm chuẩn (10/12/2026, người dùng gửi đề bài "Industry Valuation Cycle & Statistical Backtest")
+- Mở rộng §75, tương thích ngược (khóa mới tùy chọn, UI ẩn mục khi thiếu). Điện đã có đủ: `data/valuation-backtest/power.json` (rổ dashboard từ 12/2017) và `power_wi.json` (WiData từ 2014).
+- Code: `scripts/valuation_factors.py` (P/E chuẩn hóa = trung bình LNST TTM nhiều năm, không gọi CAPE-10; residual log P/B theo ROE fit PIT; P/E, P/B tương đối so với rổ tham chiếu; tỷ lệ lỗ, VCSH âm), `scripts/valuation_triggers.py` (T1-T4, hysteresis, cooldown, hết hạn, ngưỡng fit đến t, forward chưa đủ kỳ = pending), `scripts/valuation_models.py` (M0-M5 walk-forward, 4 chiến lược, attribution), `scripts/valuation_cycle_join.py` (nhãn chu kỳ PIT theo `known`, ma trận 5×4, giả thuyết). Giao diện `assets/valuation-backtest.js/.css` 6 mục (chép vào 22 trang).
+- Kết quả Điện: Insufficient Evidence (≤3 episode mỗi trigger, ma trận 5×4 toàn ô thiếu mẫu, Reality Check p=0,17-0,20, không có ngưỡng validated); màu xanh/đỏ đậm không bao giờ hiện khi chưa OOS. Giới hạn: rổ hiện tại + một số mã hủy niêm yết (survivorship), ngày công bố BCTC ước lượng, mẫu số "thị trường" là rổ 176 mã ngành khác (không có P/E VN-Index PIT), P/B residual R² thấp.
+- Chưa làm: các ngành khác chưa chạy trigger/ma trận (CI sẽ tự chạy engine v2, lỗi thì bỏ khóa mới); `top1_mcap_share` chưa có trong input.
+- Tài liệu: `data/valuation-backtest/METHODOLOGY.md` mục "v2"; checkpoint `VALUATION_CHECKPOINT.md`.

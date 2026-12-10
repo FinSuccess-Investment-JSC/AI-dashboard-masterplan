@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valuation Backtest engine (vbt-1.0): hàm thuần numpy/scipy/statsmodels, không sklearn, không số mock.
+"""Valuation Backtest engine (vbt-2.0): hàm thuần numpy/scipy/statsmodels, không sklearn, không số mock.
 
 Quy ước: tại tháng t chỉ dùng thông tin <= t (percentile, robust Z, ngưỡng zone, walk-forward). Chuỗi tháng là phiên cuối tháng;
 forward return t -> t+h tính trên chỉ số giá ngành (daily.px) tại phiên cuối tháng; excess = ngành - VN-Index cùng cửa sổ.
@@ -11,7 +11,7 @@ import warnings
 import numpy as np
 from scipy import stats as sps
 
-METHODOLOGY = 'vbt-1.0'
+METHODOLOGY = 'vbt-2.0'
 H_LIST = [1, 3, 6, 12, 24]
 WINDOWS = ['36', '60', '120', 'exp']
 WIN_MONTHS = {'36': 36, '60': 60, '120': 120, 'exp': None}
@@ -945,9 +945,33 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
               'roll': {m: {w: {k: (v if k != 'pct' else v) for k, v in roll[m][w].items()} for w in WINDOWS} for m in ('pe', 'pb')},
               'rz': rz, 'z': zz, 'zone': {m: list(zone[m]) for m in zone}, 'known_win6': known,
               'fwd': {str(h): fwd[h] for h in H_LIST}, 'fwd_ex': {str(h): fwd_ex[h] for h in H_LIST}, 'px': px_m, 'vni': vni_m}
+    for k in ('loss_ratio', 'loss_mcap_ratio', 'neg_equity_mcap_ratio', 'roe_agg', 'pe_norm', 'pe_norm_cov', 'pb_resid', 'pb_resid_r2', 'pb_just', 'pe_rel', 'pb_rel'):
+        if mo.get(k) is not None:
+            series[k] = to_arr(mo[k])
     out = {'schema': 1, 'key': key, 'label': inp.get('label'), 'methodology_version': METHODOLOGY, 'built_at': built_at, 'asof': asof, 'config': cfg,
            'sources': inp.get('sources'), 'snapshot': snap, 'series': series, 'buckets': buckets, 'correction': correction, 'scatter': scatter,
            'qreg': qreg, 'joint': joint, 'event_study': event, 'oos': oos, 'tests': tests, 'fundamental': fundamental, 'data_quality': dq}
+    for k in ('methods', 'metric_catalog'):
+        if inp.get(k) is not None:
+            out[k] = inp[k]
+    # ---- v2: trigger, ngưỡng, mô hình, chiến lược, attribution (module riêng; lỗi không làm hỏng phần v1)
+    try:
+        import valuation_triggers as vt
+        extra = {k: to_arr(mo[k]) for k in ('pe_norm', 'pb_resid', 'pe_rel', 'pb_rel') if mo.get(k) is not None and np.isfinite(to_arr(mo[k])).sum() >= 48}
+        pc2 = {'pe': pcts['pe']['60'], 'pb': pcts['pb']['60']}
+        for k, a in extra.items():
+            pc2[k] = rolling_stats(a, 60, 36)['pct']
+        ctx = {'key': key, 'primary': primary, 'mdates': mdates, 'T': T, 'didx': didx, 'dates': dates, 'px': px, 'vni': vni, 'px_m': px_m, 'vni_m': vni_m,
+               'tr_m': to_arr(dd['tr'])[didx] if dd.get('tr') else None, 'val': val, 'pcts': pc2, 'fwd': fwd, 'fwd_ex': fwd_ex, 'path': path, 'hit': hit,
+               'cens': cens, 'roe': roe, 'eps_g': g, 'mcap': to_arr(mo['mcap']) if mo.get('mcap') else px_m,
+               'n_const': to_arr(mo['n_const']) if mo.get('n_const') else None,
+               'top1': to_arr(mo['top1_mcap_share']) if mo.get('top1_mcap_share') else None, 'seed': seed, 'B': B}
+        out.update(vt.build_v2(ctx))
+    except Exception as e:  # noqa: BLE001
+        import sys
+        import traceback
+        traceback.print_exc(file=sys.stderr)
+        out['data_quality'] = dict(out['data_quality'], v2_error=f'{type(e).__name__}: {e}')
     return clean(out)
 
 

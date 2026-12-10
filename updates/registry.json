@@ -1465,7 +1465,7 @@
   {
    "id": "valuation.backtest",
    "tier": "A",
-   "title": "Định giá và xác suất sinh lời: P/E, P/B tổng hợp theo ngành, percentile, xác suất thắng VN-Index theo vùng định giá, walk-forward",
+   "title": "Định giá và xác suất sinh lời (v2: P/E chuẩn hóa, P/B hiệu chỉnh ROE, trigger T1-T4, ma trận định giá × chu kỳ, chiến lược; Điện trước): P/E, P/B tổng hợp theo ngành, percentile, xác suất thắng VN-Index theo vùng định giá, walk-forward",
    "schedule": {
     "type": "policy",
     "note": "mọi lượt refresh; build_valuation_bt_input.py chạy trước, run_valuation_backtest.py sau, trong ci_public_feeds.sh"
