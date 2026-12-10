@@ -36,10 +36,13 @@
    "ticker": "SNZ",
    "entity": "CTCP Sonadezi Châu Đức (SZC)",
    "relation": "subsidiary",
-   "interest_pct": null,
+   "interest_pct": 52.58,
    "consolidated": true,
    "period": "FY2025",
-   "source_id": "snz-bctn25-p10"
+   "source_id": "snz-bctn-2025",
+   "page": "Thuyết minh BCTC hợp nhất tr.15, mục 1.5",
+   "quote": "57,72% | 46,84% | 52,58%",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Sonadezi Châu Đức. Biểu quyết 57,72%, trực tiếp 46,84%, lợi ích kinh tế 52,58%."
   },
   {
    "project_id": "nhon-trach-2",
@@ -158,10 +161,13 @@
    "ticker": "DPR",
    "entity": "CTCP KCN Bắc Đồng Phú",
    "relation": "subsidiary",
-   "interest_pct": null,
+   "interest_pct": 51.0,
    "consolidated": true,
-   "period": "2026",
-   "source_id": "rubber-land-internal"
+   "period": "FY2025",
+   "source_id": "dpr-bctn-2025",
+   "page": "PDF 134",
+   "quote": "Công ty Cổ phần Khu công nghiệp Bắc Đồng Phú | Tỉnh Đồng Nai | 51,00% | 51,00%",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Khu công nghiệp Bắc Đồng Phú. DPR nắm trực tiếp 51%; CBTT GVR 1759 dẫn QĐ 1516/QĐ-UBND xác định pháp nhân này là nhà đầu tư."
   },
   {
    "project_id": "nam-dong-phu-gd2",

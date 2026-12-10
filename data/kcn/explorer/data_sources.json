@@ -1570,8 +1570,8 @@
   },
   {
    "source_id": "idc-ssi-20260504",
-   "title": "Cập nhật ĐHCĐ 2026 – Tổng Công ty IDICO – CTCP",
-   "publisher": "SSI Research",
+   "title": "Tổng Công ty IDICO – Cập nhật ĐHCĐ 2026",
+   "publisher": "SSI",
    "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/IDC_20260515142136_f6028ca0da07435b93ef8fa9.pdf",
    "published": "2026-05-04",
    "doc_type": "bao-cao-CTCK",
@@ -1921,8 +1921,8 @@
   },
   {
    "source_id": "snz-bctn-2025",
-   "title": "Báo cáo thường niên năm 2025",
-   "publisher": "Tổng công ty Cổ phần Phát triển Khu công nghiệp",
+   "title": "Báo cáo thường niên 2025, kèm BCTC hợp nhất kiểm toán",
+   "publisher": "Tổng CTCP Phát triển Khu công nghiệp – Sonadezi",
    "url": "https://cafef1.mediacdn.vn/download/150426/snz-bao-cao-thuong-nien-2025-0-608796.pdf",
    "published": "2026-04-15",
    "doc_type": "BCTN",
@@ -1958,8 +1958,8 @@
   {
    "source_id": "tip-bctn-2025",
    "title": "Báo cáo thường niên năm 2025",
-   "publisher": "CTCP Phát triển KCN Tín Nghĩa",
-   "url": "https://cafef1.mediacdn.vn/download/120326/tip-bao-cao-thuong-nien-nam-2025-0.pdf",
+   "publisher": "CTCP Phát triển Khu công nghiệp Tín Nghĩa",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/TIP_Baocaothuongnien_2025.pdf",
    "published": "2026-03-12",
    "doc_type": "BCTN",
    "accessed": "2026-12-10"
@@ -2155,28 +2155,28 @@
   },
   {
    "source_id": "szc-vfs-20261106",
-   "title": "SZC - Cập nhật kết quả kinh doanh 9T/2026",
-   "publisher": "VFS (Chứng khoán Nhất Việt)",
-   "doc_type": "broker",
-   "url": "https://www.vfs.com.vn/",
+   "title": "CTCP Sonadezi Châu Đức – Báo cáo cập nhật KQKD 9T2026",
+   "publisher": "VFS",
+   "doc_type": "bao-cao-CTCK",
+   "url": "https://image.vfs.com.vn/cmsupload/Bao-cao-cap-nhat-KQKD-SZC-9T2026-wa44.pdf",
    "published": "2026-11-06",
    "accessed": "2026-12-10"
   },
   {
    "source_id": "vgc-vietcap-20261026",
-   "title": "VGC - LNST-CĐTS quý 3 tăng gấp 5 lần YoY nhờ biên lợi nhuận KCN cao (Báo cáo KQKD)",
+   "title": "VGC – Báo cáo kết quả kinh doanh quý 3/2026",
    "publisher": "Vietcap",
-   "doc_type": "broker",
-   "url": "https://www.vietcap.com.vn/",
+   "doc_type": "bao-cao-CTCK",
+   "url": "https://www.vietcap.com.vn/trung-tam-phan-tich/vgc-lnst-cdts-quy-3-tang-gap-5-lan-yoy-nho-bien-loi-nhuan-kcn-cao-tiem-nang-dieu-chinh-tang-bao-cao-kqkd",
    "published": "2026-10-26",
    "accessed": "2026-12-10"
   },
   {
    "source_id": "vgc-vietcap-20260511",
-   "title": "VGC - Triển vọng doanh số bán hàng & bàn giao KCN năm 2026 tích cực",
+   "title": "CTCP Viglacera – Triển vọng doanh số bán hàng và bàn giao KCN năm 2026",
    "publisher": "Vietcap",
-   "doc_type": "broker",
-   "url": "https://www.vietcap.com.vn/",
+   "doc_type": "bao-cao-CTCK",
+   "url": "https://rs.nguoiquansat.vn/bcpt/VGC/VGC_8_20416_58.pdf",
    "published": "2026-05-11",
    "accessed": "2026-12-10"
   },
@@ -2618,6 +2618,186 @@
    "publisher": "CTCP KCN Hiệp Phước (cổng tham vấn môi trường)",
    "url": "https://thamvan.mae.gov.vn/Uploads/19012024/5620240111%20BCdx%20cGPMT%20KCN%20HiepPhuoc.pdf",
    "published": "2024-01-19",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vgc-bsc-20260326",
+   "title": "VGC – Báo cáo cập nhật doanh nghiệp",
+   "publisher": "BSC",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/VGC_20260330154859_23c11cbd223b4b4d93d153d3.pdf",
+   "published": "2026-03-26",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vgc-vietcap-20250819",
+   "title": "VGC – Báo cáo cập nhật",
+   "publisher": "Vietcap",
+   "url": "https://www.vietcap.com.vn/api/cms-api/uploads/file/202508/VGC-20250819-PHTT.pdf",
+   "published": "2025-08-19",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vgc-vietcap-20251024",
+   "title": "CTCP Viglacera – Báo cáo cập nhật",
+   "publisher": "Vietcap",
+   "url": "https://cdn02.wigroup.vn/baocaophantich/21451_VGC_Vietcap_2025-10-24.pdf",
+   "published": "2025-10-24",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vgc-nvs-20260626",
+   "title": "VGC – Báo cáo cập nhật KQKD Q1/2026",
+   "publisher": "Chứng khoán Nhất Việt",
+   "url": "https://web.stockbiz.vn/Reports/84059/vgc-bao-cao-cap-nhat-kqkd-q1-2026.aspx",
+   "published": "2026-06-26",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vgc-vfs-20261130",
+   "title": "VGC – Báo cáo phân tích doanh nghiệp, cập nhật Q3/2026 và 9T/2026",
+   "publisher": "VFS",
+   "url": "https://static.fireant.vn/reports/content/85706",
+   "published": "2026-11-30",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-vietcap-20261028",
+   "title": "KBC – Backlog hỗ trợ lợi nhuận mảng KCN, KĐT Tràng Cát thúc đẩy tăng trưởng năm 2027",
+   "publisher": "Vietcap",
+   "url": "https://static1.vietstock.vn/edocs/22744/KBC_20261028_KQ.pdf",
+   "published": "2026-10-28",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "gvr-mbs-20260610",
+   "title": "GVR – Báo cáo cổ phiếu",
+   "publisher": "MBS",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/GVR_20260613103816_6ea8bea3e5e145deb20d9530.pdf",
+   "published": "2026-06-10",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dpr-fpts-20260515",
+   "title": "CTCP Cao su Đồng Phú – Báo cáo định giá lần đầu",
+   "publisher": "FPTS",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/DPR_20260523111658_6be447ff799e4a3380f2fdf2.pdf",
+   "published": "2026-05-15",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "sip-kbsv-20260316",
+   "title": "Đầu tư Sài Gòn VRG – Báo cáo cập nhật",
+   "publisher": "KBSV",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/SIP_20260323101530_9236b6073c1a4099ae9bec47.pdf",
+   "published": "2026-03-16",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "long-duc-3-qh-20250828",
+   "title": "Phê duyệt quy hoạch phân khu tỷ lệ 1/2000 cho KCN Long Đức 3",
+   "publisher": "Ban Quản lý các KCN, KKT Đồng Nai",
+   "url": "https://dnieza.dongnai.gov.vn/Pages/newsdetail.aspx?CatId=108&NewsId=4661",
+   "published": "2025-08-28",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "sgt-dhdcd-20260325",
+   "title": "Bộ tài liệu ĐHĐCĐ thường niên 2026 – Báo cáo tình hình hoạt động kinh doanh năm 2025",
+   "publisher": "CTCP Công nghệ Viễn thông Sài Gòn",
+   "url": "https://static2.vietstock.vn/vietstock/2026/3/26/20260325___sgt___cbtt_bo_tai_lieu_dhdcd_thuong_nien_nam_2026__signed_.pdf",
+   "published": "2026-03-25",
+   "doc_type": "CBTT",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "hpi-dhdcd-20250426",
+   "title": "Nghị quyết và tài liệu ĐHĐCĐ thường niên 2025 – Báo cáo 18/2025/BC-HIPC-TGĐ",
+   "publisher": "CTCP Khu Công nghiệp Hiệp Phước",
+   "url": "https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2025/04/26/File_1_4300_HPI___Cong_bo_thong_tin_DHDCDTN_2025.pdf",
+   "published": "2025-04-26",
+   "doc_type": "NQ-DHDCD",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dpr-bctn-2025",
+   "title": "Báo cáo thường niên 2025, kèm BCTC riêng kiểm toán",
+   "publisher": "CTCP Cao su Đồng Phú",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/DPR_Baocaothuongnien_2025.pdf",
+   "published": "2026-04-14",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "gvr-cbtt-1759-20250630",
+   "title": "CBTT số 1759/CSVN-CBTT về chủ trương đầu tư KCN Nam Đồng Phú giai đoạn 2",
+   "publisher": "Tập đoàn Công nghiệp Cao su Việt Nam – CTCP",
+   "url": "https://vrg.vn/wp-content/uploads/2025/07/20250630-GVR-CBTT-Chu-truong-dau-tu-KCN-Nam-Dong-Phu-giai-doan-2-1.pdf",
+   "published": "2025-06-30",
+   "doc_type": "CBTT",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-211-kim-thanh-2",
+   "title": "Quyết định 211/QĐ-TTg về chủ trương đầu tư KCN Kim Thành 2, giai đoạn 1",
+   "publisher": "Thủ tướng Chính phủ",
+   "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/01/211-ttg.signed.pdf",
+   "published": "2025-01-22",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-phu-binh-20250702",
+   "title": "Dự án KCN Phú Bình được chấp thuận chủ trương đầu tư",
+   "publisher": "Tổng CT Phát triển Đô thị Kinh Bắc – CTCP",
+   "url": "https://kinhbaccity.vn/du-an-khu-cong-nghiep-phu-binh-thai-nguyen-duoc-chap-thuan-chu-truong-dau-tu.htm",
+   "published": "2025-07-02",
+   "doc_type": "CBTT",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-song-hau-2-20250605",
+   "title": "Dự án KCN Sông Hậu 2 được chấp thuận chủ trương đầu tư",
+   "publisher": "Tổng CT Phát triển Đô thị Kinh Bắc – CTCP",
+   "url": "https://kinhbaccity.vn/du-an-khu-cong-nghiep-gan-5600-ty-cua-kbc-tai-hau-giang-duoc-chap-thuan-chu-truong-dau-tu.htm",
+   "published": "2025-06-05",
+   "doc_type": "CBTT",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-01-tay-pho-yen",
+   "title": "Quyết định 01/QĐ-UBND về chủ trương đầu tư KCN Tây Phổ Yên giai đoạn 1",
+   "publisher": "UBND tỉnh Thái Nguyên",
+   "url": "https://storage-vnportal.vnpt.vn/gov-tnn/10298/FileVanBanChiDao/qd%2001%20UBND_0001.signed.pdf",
+   "published": "2026-01-01",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-3450-long-hau-3",
+   "title": "Quyết định 3450/QĐ-UBND về việc cho CTCP Long Hậu thuê đất giai đoạn 1, đợt 9",
+   "publisher": "UBND tỉnh Tây Ninh",
+   "url": "https://cdn.thuviennhadat.vn/upload/hinh-anh-bai-viet/2026/nhom3/TTR/Thang3/qd-3450-tay-ninh.pdf",
+   "published": "2026-03-05",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "tan-dan-dtm-20260420",
+   "title": "Báo cáo ĐTM Dự án đầu tư xây dựng và kinh doanh kết cấu hạ tầng KCN Tân Dân",
+   "publisher": "Hồ sơ chủ đầu tư công khai trên cổng tham vấn môi trường",
+   "url": "https://thamvan.mae.gov.vn/Uploads/20042026/UFMVBCTH%20DTM%20KCN%20TAN%20DAN.pdf",
+   "published": "2026-04-20",
    "doc_type": "khac",
    "accessed": "2026-12-10"
   }
