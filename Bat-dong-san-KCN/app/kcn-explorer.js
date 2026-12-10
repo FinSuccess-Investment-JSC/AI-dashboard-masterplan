@@ -34,7 +34,7 @@
   const SEG = {land: 'Cho thuê đất KCN', factory: 'Nhà xưởng, kho', util: 'Điện, nước, dịch vụ', re: 'BĐS dân cư', construction: 'Xây lắp', energy: 'Năng lượng', materials: 'Vật liệu xây dựng', rubber: 'Cao su', compensation: 'Đền bù đất', toll: 'BOT', other: 'Khác'};
   const CUSTOM = {BCM: 'VSIP và lãi liên kết', SIP: 'Điện, nước và dòng tiền KCN', IDC: 'Năng lượng', VGC: 'Vật liệu xây dựng', SZC: 'Giải phóng mặt bằng', GVR: 'Đền bù đất cao su', PHR: 'Đền bù đất cao su', DPR: 'Đền bù đất cao su', LHG: 'Nhà xưởng', SZL: 'Nhà xưởng'};
 
-  const st = {tk: null, adj: false, region: 'all', status: 'all', q: '', sort: 'commercial_ha', dir: -1, open: new Set(), hi: null};
+  const st = {tk: null, op: null, adj: false, region: 'all', status: 'all', q: '', sort: 'commercial_ha', dir: -1, open: new Set(), hi: null};
   let root = null, lmap = null, lay = {}, charts = [];
   const srcOf = id => (X && X.sources && X.sources[id]) || null;
   const srcA = (id, label) => { const s = srcOf(id); return s && s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(label || s.title || id)}</a>` : esc(label || (s && s.title) || id || ''); };
@@ -311,8 +311,9 @@
 
   /* ---------- Số vận hành ---------- */
   function opsBlock() {
+    // Một thẻ, nút chuyển chỉ tiêu (giống tab 04 Giá thuê); chỉ tiêu chưa có số thực tế liệt kê ở dòng .kc-gap.
     const R = (X.ops || []).filter(o => o.ticker === st.tk && fin(o.value) && o.data_type !== 'forecast'); // kế hoạch/dự phóng không vẽ chung với số thực tế
-    const w = el('div', 'kc-grid kx-two'), miss = [];
+    const specs = [], miss = [];
     OPS.forEach(([m, lab, unit]) => {
       const pts = R.filter(o => o.metric === m && !o.project_id || o.metric === m && !R.some(x => x.metric === m && !x.project_id));
       if (!pts.length) { miss.push(lab); return; }
@@ -322,19 +323,37 @@
       const isPct = m === 'occupancy', mult = isPct ? 100 : 1;
       const sets = projs.map((pid, i) => ({label: pid ? (X.projects.find(p => p.project_id === pid) || {}).name || pid : 'Toàn công ty', data: per.map(p => { const o = (byP.get(p) || []).find(x => (x.project_id || '') === pid); return o ? o.value * mult : null; }),
         backgroundColor: projs.length === 1 ? C.blue : STACK[i % STACK.length], borderColor: projs.length === 1 ? C.blue : STACK[i % STACK.length], kxMeta: per.map(p => (byP.get(p) || []).find(x => (x.project_id || '') === pid))}));
-      const c = card(lab, unit, '<div class="kx-plot"><canvas></canvas></div>', [...new Set(pts.map(o => o.source_id))].slice(0, 4).map(s => srcA(s)).join(' · '));
       const type = ['occupancy', 'rent_usd_m2', 'backlog_ha', 'remaining_ha'].includes(m) ? 'line' : 'bar';
-      later(c, cv => new Chart(cv, {type, data: {labels: per.map(PL), datasets: sets.map(s => ({...s, spanGaps: false, pointRadius: 3, stack: type === 'bar' && projs.length > 1 ? 's' : undefined}))},
-        options: {maintainAspectRatio: false, animation: false, plugins: {legend: {...FO.leg(), display: projs.length > 1}, tooltip: {...FO.tip(), callbacks: {label: t => `${t.dataset.label}: ${nf(t.raw, isPct ? 1 : 1)}${isPct ? '%' : ' ' + unit}`,
-          afterLabel: t => { const o = t.dataset.kxMeta[t.dataIndex]; return o ? [DT[o.data_type] || o.data_type, o.basis ? BASIS[o.basis] || o.basis : null, o.note].filter(Boolean) : []; }}}},
-          scales: {x: FO.x({stacked: type === 'bar' && projs.length > 1, ticks: FO.tick()}), y: FO.y({stacked: type === 'bar' && projs.length > 1, beginAtZero: !isPct, ticks: FO.tick()})}}}));
-      w.append(c);
+      specs.push({m, lab, unit: isPct ? '%' : unit, src: [...new Set(pts.map(o => o.source_id))].slice(0, 4).map(s => srcA(s)).join(' · '),
+        draw: cv => new Chart(cv, {type, data: {labels: per.map(PL), datasets: sets.map(s => ({...s, spanGaps: false, pointRadius: 3, stack: type === 'bar' && projs.length > 1 ? 's' : undefined}))},
+          options: {maintainAspectRatio: false, animation: false, plugins: {legend: {...FO.leg(), display: projs.length > 1}, tooltip: {...FO.tip(), callbacks: {label: t => `${t.dataset.label}: ${nf(t.raw, 1)}${isPct ? '%' : ' ' + unit}`,
+            afterLabel: t => { const o = t.dataset.kxMeta[t.dataIndex]; return o ? [DT[o.data_type] || o.data_type, o.basis ? BASIS[o.basis] || o.basis : null, o.note].filter(Boolean) : []; }}}},
+            scales: {x: FO.x({stacked: type === 'bar' && projs.length > 1, ticks: FO.tick()}), y: FO.y({stacked: type === 'bar' && projs.length > 1, beginAtZero: !isPct, ticks: FO.tick()})}}})});
     });
     const box = el('div');
-    if (w.children.length) box.append(w);
+    if (specs.length) {
+      if (!specs.some(x => x.m === st.op)) st.op = specs[0].m;
+      const cur = () => specs.find(x => x.m === st.op);
+      const c = card('Chỉ tiêu vận hành: ' + cur().lab, cur().unit, '<div class="kx-plot"><canvas></canvas></div>', cur().src, 'kx-full kx-ops');
+      c.querySelector('.kc-ch').insertAdjacentHTML('afterend', `<div class="kc-ctl" role="group" aria-label="Chỉ tiêu vận hành">${specs.map(x => `<button type="button" data-kx-op="${x.m}" aria-pressed="${x.m === st.op}">${esc(x.lab)}</button>`).join('')}</div>`);
+      later(c, cv => cur().draw(cv));
+      c.querySelector('.kc-ctl').addEventListener('click', e => {
+        const b = e.target.closest('[data-kx-op]'); if (!b || b.dataset.kxOp === st.op) return;
+        st.op = b.dataset.kxOp; const sp = cur();
+        c.querySelectorAll('[data-kx-op]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.kxOp === st.op)));
+        c.querySelector('.chart-title').textContent = 'Chỉ tiêu vận hành: ' + sp.lab;
+        c.querySelector('.kc-unit').textContent = 'Đơn vị: ' + sp.unit;
+        c.querySelector('.kx-src').innerHTML = 'Nguồn: ' + sp.src;
+        const old = c.querySelector('canvas'), ch = charts.find(x => x.canvas === old);
+        if (ch) { ch.destroy(); charts = charts.filter(x => x !== ch); }
+        const cv = document.createElement('canvas'); old.replaceWith(cv); cv._kx = 1; try { charts.push(sp.draw(cv)); } catch (er) { console.error(er); }
+      });
+      box.append(c);
+    }
     if (miss.length) box.append(el('p', 'kc-gap', `Chưa có số thực tế công bố cho ${esc(st.tk)}: ${miss.map(esc).join(', ')}.`));
     return box;
   }
+
 
   /* ---------- Tài chính ---------- */
   // Cấu hình Chart.js chung cho khối tài chính, theo tab 04 (font 12, lưới nhạt, legend dưới, tooltip navy có kỳ)
