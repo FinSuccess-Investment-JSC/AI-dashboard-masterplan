@@ -12,5 +12,9 @@ def test_bench():
     for k in ('vnallshare', 'vnindex_tr'):
         s = o['series'][k]
         assert (s is None) == (k in o['unavailable'])
-        if s: assert s['dates'] == v['dates'] and None not in s['close']
+        if s:
+            assert s['dates'] == v['dates'] and len(s['close']) == len(v['dates'])
+            nulls = [d for d, c in zip(s['dates'], s['close']) if c is None]
+            assert nulls == s['missing_dates'] and s['n_valid'] == len(s['dates']) - len(nulls)
+            assert all(c > 0 for c in s['close'] if c is not None)
     assert b.build() == o

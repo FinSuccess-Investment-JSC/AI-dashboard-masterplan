@@ -27,11 +27,15 @@ def build():
             raw = json.load(open(p, encoding='utf8'))
             m = dict(zip(raw['dates'], raw['close']))
             miss = [d for d in dates if d not in m]
-            if not miss:
-                series[k] = {'label': LABELS[k], 'basis': 'price' if k == 'vnallshare' else 'total_return',
-                             'source': raw['source'], 'dates': dates, 'close': [m[d] for d in dates]}
+            if len(miss) > 0.05 * len(dates):
+                unavailable[k] = 'Cache thiếu %d/%d ngày giao dịch (%s..%s); không nội suy.' % (len(miss), len(dates), miss[0], miss[-1])
                 continue
-            unavailable[k] = 'Cache thiếu %d/%d ngày giao dịch (%s..%s); không nội suy.' % (len(miss), len(dates), miss[0], miss[-1])
+            series[k] = {'label': LABELS[k], 'basis': 'price' if k == 'vnallshare' else 'total_return',
+                         'source': raw['source'], 'dates': dates, 'close': [m.get(d) for d in dates],
+                         'missing_dates': miss, 'n_valid': len(dates) - len(miss),
+                         'range': [min(d for d in dates if d in m), max(d for d in dates if d in m)],
+                         'excluded_source_days': raw.get('excluded', {})}
+            continue
         else:
             unavailable[k] = REASONS[k]
     return {'schema': 'power-bt-bench/1', 'asof': r['asof'], 'series': series, 'unavailable': unavailable,
