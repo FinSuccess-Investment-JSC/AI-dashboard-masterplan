@@ -1,0 +1,1012 @@
+{
+ "data_sources": [
+  {
+   "source_id": "kbc-bctn25",
+   "title": "Báo cáo thường niên 2025",
+   "publisher": "Tổng Công ty Phát triển Đô thị Kinh Bắc",
+   "url": "https://kinhbaccity.vn/pic/FileLibrary/20260407-kbc-bao-cao-thuong-nien-2025_2440.pdf",
+   "published": "2026-04-06",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qc-gpmt24",
+   "title": "Báo cáo đề xuất cấp GPMT KCN Quang Châu (516 ha)",
+   "publisher": "CTCP KCN Sài Gòn – Bắc Giang",
+   "url": "https://thamvan.mae.gov.vn/Uploads/30082024/1Q1.%20BC%20GPMT%20KCN%20Quang%20Ch%C3%A2u%20%28516ha%29.pdf#page=39",
+   "published": "2024-08-30",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "sgt-agm26",
+   "title": "Báo cáo tình hình hoạt động kinh doanh năm 2025 tại ĐHĐCĐ năm 2026",
+   "publisher": "Saigontel",
+   "url": "https://static2.vietstock.vn/vietstock/2026/3/26/20260325___sgt___cbtt_bo_tai_lieu_dhdcd_thuong_nien_nam_2026__signed_.pdf#page=43",
+   "published": "2026-03-26",
+   "doc_type": "CBTT",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "td-dtm26",
+   "title": "Báo cáo tham vấn ĐTM KCN Tân Dân – Phần 2",
+   "publisher": "CTCP Tập đoàn Đầu tư và Phát triển Hưng Yên",
+   "url": "https://thamvan.mae.gov.vn/Uploads/20042026/BCTH%20DTM%20KCN%20TAN%20DAN%20P2.pdf",
+   "published": "2026-04-20",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "idc-kb26",
+   "title": "IDC – Kỳ vọng doanh số mảng KCN tăng tốc 2H2026",
+   "publisher": "KBSV",
+   "url": "https://static1.vietstock.vn/edocs/20635/KBSV_Baocaocapnhat_IDC_20260604.pdf#page=6",
+   "published": "2026-06-04",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "ntc-acbs25",
+   "title": "Báo cáo lần đầu NTC – Nắm bắt cơ hội, đầu tư hiệu quả",
+   "publisher": "ACBS",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/NTC_241125_ACBS24112025094039.pdf#page=7",
+   "published": "2025-11-24",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "acbs-kcn26",
+   "title": "Báo cáo ngành Bất động sản Khu công nghiệp 6T2026",
+   "publisher": "ACBS",
+   "url": "https://acbs.com.vn/acbsmedia/2026/07/Nganh-KCN-6T2026-1.pdf#page=15",
+   "published": "2026-07-03",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "gvr-mbs26",
+   "title": "Báo cáo cổ phiếu GVR",
+   "publisher": "MBS",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/GVR_20260613103816_6ea8bea3e5e145deb20d9530.pdf",
+   "published": "2026-06-10",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "btu-dtm25",
+   "title": "Báo cáo ĐTM dự án KCN chuyên ngành cơ khí",
+   "publisher": "Công ty TNHH Đầu tư Phát triển KCN Thadico – Bình Dương",
+   "url": "https://thamvan.mae.gov.vn/Uploads/26062025/Y025.6.%20BC%20DTM%20DA%20KCN%20CN%20CO%20KHI.pdf",
+   "published": "2025-06-26",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "lhg-bctn25",
+   "title": "Báo cáo thường niên 2025",
+   "publisher": "CTCP Long Hậu",
+   "url": "https://cdn.24hmoney.vn/medialib/FG/2026/2026-03/2026-03-30/LHG/20260327--LHG--Bao-cao-thuong-nien-nam-2025--ky-so.pdf#page=19",
+   "published": "2026-03-30",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "ita-agm26",
+   "title": "Các báo cáo đính kèm ĐHĐCĐ thường niên năm 2026",
+   "publisher": "CTCP Đầu tư và Công nghiệp Tân Tạo",
+   "url": "https://static2.vietstock.vn/vietstock/2026/6/10/2_ita_2026_6_10_8080de8_2026_06_05__ita_cac_bao_cao_dinh_kem_khac_other_attached_newspapers.pdf#page=8",
+   "published": "2026-06-10",
+   "doc_type": "CBTT",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "tid-agm26",
+   "title": "Tài liệu sau ĐHĐCĐ thường niên năm 2026",
+   "publisher": "CTCP Tổng Công ty Tín Nghĩa",
+   "url": "https://cafef1.mediacdn.vn/download/050626/tid-nghi-quyet-ai-hoi-dong-co-dong-thuong-nien-nam-2026-0-618767.pdf#page=80",
+   "published": "2026-06-05",
+   "doc_type": "NQ-DHDCD",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dtd-bctn25",
+   "title": "Báo cáo thường niên 2025",
+   "publisher": "CTCP Đầu tư Phát triển Thành Đạt",
+   "url": "https://cafef1.mediacdn.vn/download/130426/dtd-bao-cao-thuong-nien-2025-0-608409.pdf#page=34",
+   "published": "2026-04-13",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "snz-bctn25",
+   "title": "Báo cáo thường niên 2025",
+   "publisher": "Tổng CTCP Phát triển Khu công nghiệp Sonadezi",
+   "url": "https://cmsv5.fiingroup.vn/medialib/FG/2026/2026-04/2026-04-15/SNZ/000000016143159_VN_Bao_Cao_Thuong_Nien_2025_SNZ.signed.pdf",
+   "published": "2026-04-14",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "idc-vc-fy24",
+   "title": "IDC – Cập nhật kết quả kinh doanh và triển vọng",
+   "publisher": "Vietcap",
+   "url": "https://www.vietcap.com.vn/trung-tam-phan-tich/idc",
+   "published": "2025-02-11",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "idc-vc-h126",
+   "title": "IDC – LNST 6T 2026 tăng 37% YoY nhờ lượng bàn giao đất KCN cao hơn",
+   "publisher": "Vietcap",
+   "url": "https://www.vietcap.com.vn/trung-tam-phan-tich/idc-lnst-sau-loi-ich-cdts-6t-2026-tang-37-yoy-nho-luong-ban-giao-dat-kcn-cao-hon-doanh-so-cho-thue-dat-kcn-phuc-hoi-dung-ky-vong-bao-cao-kqkd",
+   "published": "2026-07-31",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "szc-vc-q125",
+   "title": "SZC – Bàn giao các hợp đồng đã kí nhưng chưa ghi nhận thúc đẩy lợi nhuận quý 1/2025",
+   "publisher": "Vietcap",
+   "url": "https://www.vietcap.com.vn/trung-tam-phan-tich/szc-ban-giao-cac-hop-dong-da-ki-nhung-chua-ghi-nhan-thuc-day-loi-nhuan-trong-quy-1-2025-bao-cao-kqkd",
+   "published": "2025-04-17",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "szc-vc-q326",
+   "title": "SZC – Doanh thu bàn giao đất KCN quý 3 tiếp tục được ghi nhận theo phương pháp phân bổ",
+   "publisher": "Vietcap",
+   "url": "https://www.vietcap.com.vn/trung-tam-phan-tich/szc-doanh-thu-ban-giao-dat-kcn-quy-3-tiep-tuc-duoc-ghi-nhan-theo-phuong-phap-phan-bo-dong-tien-tu-mang-kcn-9t-2026-tang-so-voi-cung-ky-bao-cao-kqkd",
+   "published": "2026-10-21",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "amata-sr21",
+   "title": "Sustainability Report 2021",
+   "publisher": "AMATA VN Public Company Limited",
+   "url": "https://investor.amatavn.com/storage/content/download/sustainability-reports/20220308-amatav-sd2021-en.pdf#page=48",
+   "published": "2022-03-08",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-vsip25",
+   "title": "Nghị quyết HĐQT về việc góp tăng vốn điều lệ cho VSIP JV",
+   "publisher": "Becamex",
+   "url": "https://becamex.com.vn/wp-content/uploads/2025/12/20251216-BCM-NQ-HDQT-V.V-GOP-TANG-VON-DIEU-LE-CHO-CTY-VSIP-JV.pdf#page=4",
+   "published": "2025-12-16",
+   "doc_type": "CBTT",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-bcb25",
+   "title": "Bản cáo bạch",
+   "publisher": "Becamex",
+   "url": "https://becamex.com.vn/wp-content/uploads/2025/03/20250219_20250219-%E2%80%93-BCM-%E2%80%93-Ban-cao-bach.pdf",
+   "published": "2025-02-19",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-1118",
+   "title": "Quyết định 1118/QĐ-TTg về chủ trương đầu tư KCN Nam Pleiku",
+   "publisher": "Thủ tướng Chính phủ",
+   "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2019/09/1118.signed.pdf#page=1",
+   "published": "2019-09-03",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "lhg-bctn14",
+   "title": "Báo cáo thường niên 2014 – Thuyết minh BCTC",
+   "publisher": "CTCP Long Hậu",
+   "url": "https://static2.vietstock.vn/vietstock/2015/5/6/20150506_20150506%20-%20LHG%20-%20Bao%20cao%20thuong%20nien%202014.pdf#page=47",
+   "published": "2015-05-06",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "lk-dongnai20",
+   "title": "Điều chỉnh hình thức thuê đất một phần diện tích đất KCN Long Khánh",
+   "publisher": "Sở Công Thương Đồng Nai",
+   "url": "https://sct.dongnai.gov.vn/vi/news/Quan-ly-cong-nghiep/dieu-chinh-hinh-thuc-thue-dat-mot-phan-dien-tich-dat-kcn-long-khanh-1840.html",
+   "published": "2020-04-29",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "hepza-kcn",
+   "title": "Danh mục KCN – hồ sơ từng KCN (thời hạn hoạt động)",
+   "publisher": "Ban Quản lý các KCX và CN TP.HCM (HEPZA)",
+   "url": "https://hepza.gvbsoft.vn/",
+   "published": "2026-12-10",
+   "doc_type": "web-KCN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "heza-trang-due",
+   "title": "Khu công nghiệp Tràng Duệ",
+   "publisher": "Ban Quản lý Khu kinh tế Hải Phòng (HEZA)",
+   "url": "https://heza.gov.vn/kcn/khu-cong-nghiep-trang-due/",
+   "published": "2026-12-10",
+   "doc_type": "web-KCN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "trangdue-ic-web",
+   "title": "Cụm công nghiệp phụ trợ Tràng Duệ",
+   "publisher": "Chủ đầu tư CCN Tràng Duệ",
+   "url": "https://trangdue-ip.com.vn/vi/cum-cong-nghiep-phu-tro-trang-due-0",
+   "published": "2026-12-10",
+   "doc_type": "web-KCN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "ntc-agm26",
+   "title": "Tài liệu họp ĐHĐCĐ thường niên 2026 (kèm BCTC kiểm toán 2025)",
+   "publisher": "CTCP KCN Nam Tân Uyên",
+   "url": "https://cafef1.mediacdn.vn/download/050626/ntc-tai-lieu-h-c-tn-nam-2026-1.pdf",
+   "published": "2026-06-05",
+   "doc_type": "NQ-DHDCD",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-1733-chau-duc",
+   "title": "Quyết định 1733/QĐ-UBND cho thuê đất thực hiện dự án KCN Châu Đức",
+   "publisher": "UBND tỉnh",
+   "url": "https://cdn.thuviennhadat.vn/upload/hinh-anh-bai-viet/2026/nhom3/NTDM/Thang3/quyet-dinh-1733-qd-ubnd-cho-thue-dat-thuc-hien-du-an-khu-cong-nghiep-chau-duc.pdf#page=2",
+   "published": "2026-03-01",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "cafef-mariel-2025",
+   "title": "Hãng gạch nổi tiếng Việt Nam quyết làm một việc ở Cuba",
+   "publisher": "CafeF",
+   "url": "https://cafef.vn/hang-gach-noi-tieng-viet-nam-quyet-lam-mot-viec-o-cuba-hon-6-nam-sau-dat-ket-qua-dang-nguong-mo-188250508211158314.chn",
+   "published": "2025-05-08",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-kcn",
+   "title": "OpenStreetMap – vùng KCN",
+   "publisher": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/",
+   "published": "2026-12-10",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "szl-dtm-long-phuoc",
+   "title": "Báo cáo ĐTM KCN/CCN Long Phước",
+   "publisher": "Sở Nông nghiệp và Môi trường Đồng Nai (công khai)",
+   "url": "https://snnmt.dongnai.gov.vn/VN/Congkhai/NewsImage/tintuc/files/B%C3%81O%20C%C3%81O%20%C4%90TM%20KCN%20LONG%20PH%C6%AF%E1%BB%9AC.pdf",
+   "published": "2026-12-10",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  }
+ ],
+ "project_landbank_snapshots": [
+  {
+   "project_id": "quang-chau",
+   "period": "FY2025",
+   "source_id": "kbc-bctn25",
+   "page": "22 (PDF)",
+   "quote": "KCN Quang Châu có diện tích 516 ha",
+   "data_type": "actual",
+   "gross_ha": 516,
+   "occupancy": 1,
+   "note": "KCN gốc và mở rộng; lấp đầy 100% từ 2024.",
+   "definition": null
+  },
+  {
+   "project_id": "quang-chau",
+   "period": "2024-08-30",
+   "source_id": "qc-gpmt24",
+   "page": "39 (PDF)",
+   "quote": "Đất xây dựng nhà máy có tổng diện tích 374,31 ha",
+   "data_type": "actual",
+   "gross_ha": 516,
+   "commercial_ha": 374.31,
+   "note": "Cơ cấu đất quy hoạch KCN gốc và mở rộng.",
+   "definition": null
+  },
+  {
+   "project_id": "que-vo-group",
+   "period": "FY2025",
+   "source_id": "kbc-bctn25",
+   "page": "22 (PDF)",
+   "quote": "Hai KCN Quế Võ có tổng diện tích 611 ha",
+   "data_type": "actual",
+   "gross_ha": 611,
+   "occupancy": 1,
+   "note": "Quế Võ + Quế Võ mở rộng; không gồm Quế Võ mở rộng 2.",
+   "definition": null
+  },
+  {
+   "project_id": "trang-due-ic",
+   "period": "FY2025",
+   "source_id": "kbc-bctn25",
+   "page": "24 (PDF)",
+   "quote": "39,37 ha",
+   "data_type": "actual",
+   "gross_ha": 58.75,
+   "commercial_ha": 39.37,
+   "note": "Bảng quy mô dự án.",
+   "definition": null
+  },
+  {
+   "project_id": "tan-dan",
+   "period": "2026-04-20",
+   "source_id": "td-dtm26",
+   "page": "Bảng tính thoát nước",
+   "quote": "Đất xây dựng nhà máy, kho tầng 1 | CN-1 | 11,34",
+   "data_type": "calculated",
+   "gross_ha": 199.87,
+   "commercial_ha": 129.72,
+   "note": "Cộng CN-1 đến CN-8 = 11,34+13,73+10,94+5,86+12,38+35,35+27,10+13,02 ha.",
+   "definition": null
+  },
+  {
+   "project_id": "phu-my-2",
+   "period": "2026-06-04",
+   "source_id": "idc-kb26",
+   "page": "6",
+   "quote": "621 | 443 | 41 | 91%",
+   "data_type": "estimate",
+   "gross_ha": 621,
+   "commercial_ha": 443,
+   "remaining_ha": 41,
+   "occupancy": 0.91,
+   "note": "KBSV, 04/06/2026.",
+   "definition": null
+  },
+  {
+   "project_id": "phu-my-2-mr",
+   "period": "2026-06-04",
+   "source_id": "idc-kb26",
+   "page": "6",
+   "quote": "398 | 273 | 88 | 68%",
+   "data_type": "estimate",
+   "gross_ha": 398,
+   "commercial_ha": 273,
+   "remaining_ha": 88,
+   "occupancy": 0.68,
+   "note": "KBSV, 04/06/2026.",
+   "definition": null
+  },
+  {
+   "project_id": "my-xuan-a",
+   "period": "2026-06-04",
+   "source_id": "idc-kb26",
+   "page": "6",
+   "quote": "302 | 229 | 0 | 100%",
+   "data_type": "estimate",
+   "gross_ha": 302,
+   "commercial_ha": 229,
+   "remaining_ha": 0,
+   "occupancy": 1,
+   "note": "KBSV, 04/06/2026.",
+   "definition": null
+  },
+  {
+   "project_id": "my-xuan-b1",
+   "period": "2026-06-04",
+   "source_id": "idc-kb26",
+   "page": "6",
+   "quote": "227 | 160 | 0 | 100%",
+   "data_type": "estimate",
+   "gross_ha": 227,
+   "commercial_ha": 160,
+   "remaining_ha": 0,
+   "occupancy": 1,
+   "note": "KBSV, 04/06/2026. KCN gốc.",
+   "definition": null
+  },
+  {
+   "project_id": "que-vo-2",
+   "period": "2026-06-04",
+   "source_id": "idc-kb26",
+   "page": "6",
+   "quote": "270 | 177 | 32 | 82%",
+   "data_type": "estimate",
+   "gross_ha": 270,
+   "commercial_ha": 177,
+   "remaining_ha": 32,
+   "occupancy": 0.82,
+   "note": "KBSV, 04/06/2026.",
+   "definition": null
+  },
+  {
+   "project_id": "nhon-trach-1-v",
+   "period": "2026-06-04",
+   "source_id": "idc-kb26",
+   "page": "6",
+   "quote": "382 | 284 | 0 | 100% ; 309 | 229 | 0 | 100%",
+   "data_type": "calculated",
+   "gross_ha": 691,
+   "commercial_ha": 513,
+   "remaining_ha": 0,
+   "occupancy": 1,
+   "note": "Cộng hai dòng KBSV 04/06/2026: Nhơn Trạch I (382/284 ha) + Nhơn Trạch V (309/229 ha), cả hai 100%.",
+   "definition": null
+  },
+  {
+   "project_id": "kim-hoa",
+   "period": "2026-06-04",
+   "source_id": "idc-kb26",
+   "page": "6",
+   "quote": "50 | 46 | 0 | 100%",
+   "data_type": "estimate",
+   "gross_ha": 50,
+   "commercial_ha": 46,
+   "remaining_ha": 0,
+   "occupancy": 1,
+   "note": "KBSV, 04/06/2026.",
+   "definition": null
+  },
+  {
+   "project_id": "nam-tan-uyen",
+   "period": "2025-11-24",
+   "source_id": "ntc-acbs25",
+   "page": "7 (PDF)",
+   "quote": "96,4%",
+   "data_type": "estimate",
+   "gross_ha": 332,
+   "occupancy": 0.964,
+   "note": "ACBS, 24/11/2025. KCN gốc.",
+   "definition": null
+  },
+  {
+   "project_id": "nam-tan-uyen-mr",
+   "period": "2025-11-24",
+   "source_id": "ntc-acbs25",
+   "page": "7 (PDF)",
+   "quote": "97,3%",
+   "data_type": "estimate",
+   "gross_ha": 289,
+   "occupancy": 0.973,
+   "note": "ACBS, 24/11/2025. Mở rộng GĐ1.",
+   "definition": null
+  },
+  {
+   "project_id": "nam-tan-uyen-mr-gd2",
+   "period": "FY2025",
+   "source_id": "acbs-kcn26",
+   "page": "15",
+   "quote": "Lũy kế cho thuê đất NTC3 từ đầu dự án là 110 ha, đã lấp đầy 43%.",
+   "data_type": "estimate",
+   "leased_ha": 110,
+   "occupancy": 0.43,
+   "lease_basis": "signed",
+   "note": "ACBS, 03/07/2026.",
+   "definition": null
+  },
+  {
+   "project_id": "bac-tan-uyen-1-co-khi",
+   "period": "2025-06-26",
+   "source_id": "btu-dtm25",
+   "page": "58 (trang in)",
+   "quote": "Tổng diện tích đất công nghiệp, kho tàng là 482,26ha",
+   "data_type": "actual",
+   "gross_ha": 785.86,
+   "commercial_ha": 482.26,
+   "note": "Phạm vi đồ án ĐTM 06/2025; HEPZA ghi phạm vi 400 ha.",
+   "definition": null
+  },
+  {
+   "project_id": "long-hau",
+   "period": "FY2025",
+   "source_id": "lhg-bctn25",
+   "page": "19 (PDF)",
+   "quote": "Quy mô: 137,02 ha.",
+   "data_type": "actual",
+   "gross_ha": 137.02,
+   "occupancy": 1,
+   "note": "Lấp đầy 100%.",
+   "definition": null
+  },
+  {
+   "project_id": "long-hau-mr",
+   "period": "FY2025",
+   "source_id": "lhg-bctn25",
+   "page": "19 (PDF)",
+   "quote": "Quy mô: 108,48 ha.",
+   "data_type": "actual",
+   "gross_ha": 108.48,
+   "occupancy": 1,
+   "note": "Lấp đầy 100%.",
+   "definition": null
+  },
+  {
+   "project_id": "long-hau-3",
+   "period": "FY2025",
+   "source_id": "lhg-bctn25",
+   "page": "19 (PDF)",
+   "quote": "Tỷ lệ lấp đầy: 60%",
+   "data_type": "actual",
+   "gross_ha": 123.98,
+   "occupancy": 0.6,
+   "note": "Long Hậu 3 GĐ1.",
+   "definition": null
+  },
+  {
+   "project_id": "tan-tao",
+   "period": "FY2025",
+   "source_id": "ita-agm26",
+   "page": "8 (PDF)",
+   "quote": "97,14% KCN Tân Tạo hiện hữu",
+   "data_type": "actual",
+   "occupancy": 0.9714,
+   "note": "KCN hiện hữu.",
+   "definition": null
+  },
+  {
+   "project_id": "tan-tao-mr",
+   "period": "FY2025",
+   "source_id": "ita-agm26",
+   "page": "8 (PDF)",
+   "quote": "78,02% KCN Tân Tạo mở rộng",
+   "data_type": "actual",
+   "occupancy": 0.7802,
+   "note": "Phần mở rộng.",
+   "definition": null
+  },
+  {
+   "project_id": "tan-duc",
+   "period": "2026-06-10",
+   "source_id": "ita-agm26",
+   "page": "8 (PDF)",
+   "quote": "97,28 ha đất sẵn sàng cho thuê",
+   "data_type": "actual",
+   "clean_land_ha": 97.28,
+   "note": "Đất sẵn sàng cho thuê tại thời điểm báo cáo.",
+   "definition": null
+  },
+  {
+   "project_id": "an-phuoc",
+   "period": "2026-06-04",
+   "source_id": "tid-agm26",
+   "page": "80 (PDF)",
+   "quote": "KCN An Phước là 96,5%",
+   "data_type": "actual",
+   "occupancy": 0.965,
+   "note": "Mốc ĐHĐCĐ 2026.",
+   "definition": null
+  },
+  {
+   "project_id": "tan-phu-dn",
+   "period": "2026-06-04",
+   "source_id": "tid-agm26",
+   "page": "80 (PDF)",
+   "quote": "KCN Tân Phú là 85,5%",
+   "data_type": "actual",
+   "occupancy": 0.855,
+   "note": "Mốc ĐHĐCĐ 2026.",
+   "definition": null
+  },
+  {
+   "project_id": "nhon-trach-3",
+   "period": "2026-06-04",
+   "source_id": "tid-agm26",
+   "page": "80 (PDF)",
+   "quote": "KCN Nhơn Trạch 3 - GĐ 2 là 97,8%",
+   "data_type": "actual",
+   "occupancy": 0.978,
+   "note": "GĐ2.",
+   "definition": null
+  },
+  {
+   "project_id": "nhon-trach-6d",
+   "period": "2026-06-04",
+   "source_id": "tid-agm26",
+   "page": "80 (PDF)",
+   "quote": "Nhơn Trạch 6D là 100%",
+   "data_type": "actual",
+   "occupancy": 1,
+   "note": "Mốc ĐHĐCĐ 2026.",
+   "definition": null
+  },
+  {
+   "project_id": "dat-do",
+   "period": "2026-06-04",
+   "source_id": "tid-agm26",
+   "page": "80 (PDF)",
+   "quote": "Đất Đỏ là 69%",
+   "data_type": "actual",
+   "occupancy": 0.69,
+   "note": "KCN Đất Đỏ I.",
+   "definition": null
+  },
+  {
+   "project_id": "dong-van-3",
+   "period": "FY2025",
+   "source_id": "dtd-bctn25",
+   "page": "34 (PDF)",
+   "quote": "(đất công nghiệp 92,56 ha)",
+   "data_type": "calculated",
+   "gross_ha": 300,
+   "commercial_ha": 210.27,
+   "note": "92,56 ha GĐ1 + 117,71 ha GĐ2.",
+   "definition": null
+  }
+ ],
+ "project_operating_metrics": [
+  {
+   "ticker": "SNZ",
+   "project_id": "chau-duc",
+   "period": "2025Q4",
+   "basis": "Q",
+   "metric": "new_lease_ha",
+   "value": 4.2,
+   "unit": "ha",
+   "data_type": "actual",
+   "source_id": "snz-bctn25",
+   "page": "61 (trang in)",
+   "quote": "đã ký thỏa thuận với 01 khách hàng diện tích 4,2 ha",
+   "note": "Một thỏa thuận, không phải tổng kỳ; chưa rõ MOU hay hợp đồng."
+  },
+  {
+   "ticker": "SNZ",
+   "project_id": "chau-duc",
+   "period": "FY2025",
+   "basis": "FY",
+   "metric": "handover_ha",
+   "value": 1.27,
+   "unit": "ha",
+   "lease_basis": "handed_over",
+   "data_type": "actual",
+   "source_id": "snz-bctn25",
+   "page": "61 (trang in)",
+   "quote": "01 khách hàng với diện tích 1,27 ha",
+   "note": "Một hợp đồng, không phải tổng kỳ."
+  },
+  {
+   "ticker": "NTC",
+   "project_id": "nam-tan-uyen-mr-gd2",
+   "period": "FY2025",
+   "basis": "FY",
+   "metric": "new_lease_ha",
+   "value": 63,
+   "unit": "ha",
+   "lease_basis": "signed",
+   "data_type": "estimate",
+   "source_id": "acbs-kcn26",
+   "page": "15",
+   "quote": "đã ký 29 hợp đồng với tổng diện tích 63 ha",
+   "note": "ACBS, 03/07/2026."
+  },
+  {
+   "ticker": "IDC",
+   "project_id": null,
+   "period": "2024Q1",
+   "basis": "Q",
+   "metric": "new_lease_ha",
+   "value": 26.2,
+   "unit": "ha",
+   "data_type": "estimate",
+   "source_id": "idc-vc-fy24",
+   "page": "HTML",
+   "quote": "26,2 ha trong quý 1/2024",
+   "note": "Vietcap, 11/02/2025. Chưa tách hợp đồng/MOU."
+  },
+  {
+   "ticker": "IDC",
+   "project_id": null,
+   "period": "2024Q2",
+   "basis": "Q",
+   "metric": "new_lease_ha",
+   "value": 17.1,
+   "unit": "ha",
+   "data_type": "estimate",
+   "source_id": "idc-vc-fy24",
+   "page": "HTML",
+   "quote": "17,1 ha trong quý 2/2024",
+   "note": "Vietcap, 11/02/2025."
+  },
+  {
+   "ticker": "IDC",
+   "project_id": null,
+   "period": "2024Q3",
+   "basis": "Q",
+   "metric": "new_lease_ha",
+   "value": 21.8,
+   "unit": "ha",
+   "data_type": "estimate",
+   "source_id": "idc-vc-fy24",
+   "page": "HTML",
+   "quote": "21,8 ha trong quý 3/2024",
+   "note": "Vietcap, 11/02/2025."
+  },
+  {
+   "ticker": "IDC",
+   "project_id": null,
+   "period": "2024Q4",
+   "basis": "Q",
+   "metric": "new_lease_ha",
+   "value": 31.3,
+   "unit": "ha",
+   "data_type": "estimate",
+   "source_id": "idc-vc-fy24",
+   "page": "HTML",
+   "quote": "31,3 ha đã được ký trong quý 4/2024",
+   "note": "Vietcap, 11/02/2025."
+  },
+  {
+   "ticker": "IDC",
+   "project_id": null,
+   "period": "2024Q4",
+   "basis": "Q",
+   "metric": "handover_ha",
+   "value": 10.8,
+   "unit": "ha",
+   "lease_basis": "handed_over",
+   "data_type": "estimate",
+   "source_id": "idc-vc-fy24",
+   "page": "HTML",
+   "quote": "10,8 ha được bàn giao trong quý 4/2024",
+   "note": "Vietcap, 11/02/2025."
+  },
+  {
+   "ticker": "IDC",
+   "project_id": null,
+   "period": "H1/2026",
+   "basis": "H1",
+   "metric": "new_lease_ha",
+   "value": 45,
+   "unit": "ha",
+   "data_type": "estimate",
+   "source_id": "idc-vc-h126",
+   "page": "HTML",
+   "quote": "doanh số cho thuê đất KCN sơ bộ khoảng 45 ha",
+   "note": "Vietcap, 31/07/2026. Chưa tách hợp đồng/MOU."
+  },
+  {
+   "ticker": "SZC",
+   "project_id": "chau-duc",
+   "period": "2025Q1",
+   "basis": "Q",
+   "metric": "new_lease_ha",
+   "value": 9.6,
+   "unit": "ha",
+   "lease_basis": "mou",
+   "data_type": "estimate",
+   "source_id": "szc-vc-q125",
+   "page": "HTML",
+   "quote": "khoảng 9,6 ha MOU mới",
+   "note": "Vietcap, 17/04/2025."
+  },
+  {
+   "ticker": "SZC",
+   "project_id": "chau-duc",
+   "period": "2025Q1",
+   "basis": "Q",
+   "metric": "backlog_ha",
+   "value": 15.1,
+   "unit": "ha",
+   "lease_basis": "signed",
+   "data_type": "estimate",
+   "source_id": "szc-vc-q125",
+   "page": "HTML",
+   "quote": "là khoảng 15,1 ha",
+   "note": "Vietcap, 17/04/2025. Đã ký chưa ghi nhận, không gồm MOU."
+  },
+  {
+   "ticker": "SZC",
+   "project_id": "chau-duc",
+   "period": "2025Q1",
+   "basis": "Q",
+   "metric": "handover_ha",
+   "value": 18,
+   "unit": "ha",
+   "lease_basis": "handed_over",
+   "data_type": "estimate",
+   "source_id": "szc-vc-q125",
+   "page": "HTML",
+   "quote": "bàn giao 18 ha cho Tripod Electronics",
+   "note": "Vietcap, 17/04/2025. Một hợp đồng (Tripod), không phải tổng kỳ."
+  },
+  {
+   "ticker": "SZC",
+   "project_id": "chau-duc",
+   "period": "9M2026",
+   "basis": "9M",
+   "metric": "kcn_cash_collected_bn",
+   "value": 626,
+   "unit": "tỷ đồng",
+   "data_type": "estimate",
+   "source_id": "szc-vc-q326",
+   "page": "HTML",
+   "quote": "dòng tiền thu về từ mảng KCN trong 9T 2026 đạt 626 tỷ đồng",
+   "note": "Vietcap, 21/10/2026."
+  },
+  {
+   "ticker": "SZC",
+   "project_id": "chau-duc",
+   "period": "H1/2026",
+   "basis": "H1",
+   "metric": "new_lease_ha",
+   "value": 33,
+   "unit": "ha",
+   "data_type": "estimate",
+   "source_id": "szc-vc-q326",
+   "page": "HTML",
+   "quote": "trong 6T 2026 đạt 33 ha",
+   "note": "Vietcap, 21/10/2026. Chưa tách hợp đồng/MOU."
+  }
+ ],
+ "project_ownership": [
+  {
+   "ticker": "BCM",
+   "project_id": "kcn-quang-tri",
+   "entity": "Becamex/VSIP (chưa rõ pháp nhân)",
+   "interest_pct": 29.4,
+   "period": "2025-12-16",
+   "source_id": "amata-sr21",
+   "page": "48 (PDF)",
+   "quote": "VSIP holding 60%",
+   "data_type": "calculated",
+   "note": "Pháp nhân theo nguồn: Công ty TNHH Liên doanh Phát triển Quảng Trị. BCM → Liên doanh VSIP 49% (bcm-vsip25 tr.4) × VSIP nắm 60% Liên doanh Phát triển Quảng Trị (AMATA SR 2021) = 29,4%. Tầng dự án theo công bố 2021."
+  }
+ ],
+ "projects": [
+  {
+   "project_id": "my-phuoc-1",
+   "operation_term_to": 2052,
+   "operation_term_note": "HEPZA: 14/6/2052 (hepza.gvbsoft.vn id=406)."
+  },
+  {
+   "project_id": "my-phuoc-2",
+   "operation_term_to": 2055,
+   "operation_term_note": "MBS 13/05/2026 tr.8: 2005–2055; chưa đối chiếu GCN."
+  },
+  {
+   "project_id": "my-phuoc-3",
+   "operation_term_to": 2056,
+   "operation_term_note": "HEPZA: 31/8/2056 (id=3470)."
+  },
+  {
+   "project_id": "bau-bang",
+   "operation_term_to": 2057,
+   "operation_term_note": "HEPZA: 23/10/2057; MBS 13/05/2026 tr.8: 2007–2057."
+  },
+  {
+   "project_id": "bau-bang-mr",
+   "operation_term_to": 2066,
+   "operation_term_note": "Bản cáo bạch BCM 2025: VB 1767/TTg-KTN 06/10/2016; GCNĐKĐT 12/10/2016, 50 năm → 2066."
+  },
+  {
+   "project_id": "thoi-hoa",
+   "operation_term_to": 2056,
+   "operation_term_note": "HEPZA: 20/6/2056 (id=3474)."
+  },
+  {
+   "project_id": "trang-due-1",
+   "operation_term_to": 2056,
+   "operation_term_note": "HEZA Hải Phòng: Tràng Duệ GĐ I 2006–2056.",
+   "lat": 20.861842,
+   "lon": 106.564032,
+   "coord_status": "unverified",
+   "coord_source": "https://www.openstreetmap.org/way/654588622",
+   "coord_note": "Vùng OSM 'Khu công nghiệp Tràng Duệ' chung, chưa tách giai đoạn I."
+  },
+  {
+   "project_id": "trang-due-2",
+   "operation_term_to": 2064,
+   "operation_term_note": "HEZA Hải Phòng: Tràng Duệ GĐ II 2014–2064.",
+   "lat": 20.861842,
+   "lon": 106.564032,
+   "coord_status": "unverified",
+   "coord_source": "https://www.openstreetmap.org/way/654588622",
+   "coord_note": "Vùng OSM 'Khu công nghiệp Tràng Duệ' chung, chưa tách giai đoạn II."
+  },
+  {
+   "project_id": "trang-due-ic",
+   "operation_term_to": 2074,
+   "operation_term_note": "Web chủ đầu tư dẫn QĐ 4370/QĐ-UBND 20/11/2024, 50 năm từ ngày nhận QĐ → ~2074 (chưa xác minh ngày nhận)."
+  },
+  {
+   "project_id": "le-minh-xuan-2",
+   "operation_term_to": 2064,
+   "operation_term_note": "HEPZA: 12/8/2064 (id=3452)."
+  },
+  {
+   "project_id": "nam-pleiku",
+   "operation_term_to": 2069,
+   "operation_term_note": "QĐ 1118/QĐ-TTg 03/09/2019: 50 năm → 2069 (qd-1118)."
+  },
+  {
+   "project_id": "long-khanh",
+   "operation_term_to": 2058,
+   "operation_term_note": "QĐ 1287/QĐ-UBND 23/04/2020 (sửa QĐ 2612/QĐ-UBND): đến 14/05/2058 theo GCNĐT (lk-dongnai20)."
+  },
+  {
+   "project_id": "tan-binh-binh-duong",
+   "operation_term_to": 2062,
+   "operation_term_note": "HEPZA: 9/9/2062 (id=3473)."
+  },
+  {
+   "project_id": "bac-tan-uyen-1-co-khi",
+   "operation_term_to": 2073,
+   "operation_term_note": "HEPZA: 1/1/2073 cho phạm vi 400 ha (id=3477); chưa xác minh cho toàn ranh ĐTM 785,86 ha."
+  },
+  {
+   "project_id": "nam-tan-uyen",
+   "operation_term_to": 2054,
+   "operation_term_note": "HEPZA: 24/10/2054 (id=3471)."
+  },
+  {
+   "project_id": "nam-tan-uyen-mr-gd2",
+   "operation_term_to": 2068,
+   "operation_term_note": "BCTC kiểm toán 2025 NTC: TB 26533/TB-CTBDU 04/10/2024, thuê đất đến 13/09/2068 (ntc-agm26)."
+  },
+  {
+   "project_id": "long-hau",
+   "operation_term_to": 2057,
+   "operation_term_note": "BCTN LHG 2014 tr.47: HĐ 735/HĐTĐ 29/10/2007, đến 18/06/2057 (lhg-bctn14)."
+  },
+  {
+   "project_id": "long-hau-mr",
+   "operation_term_to": 2059,
+   "operation_term_note": "BCTN LHG 2014 tr.47: HĐ 871/HĐ-TĐ 30/12/2009, đến 22/12/2059 (lhg-bctn14)."
+  },
+  {
+   "project_id": "chau-duc",
+   "operation_term_to": 2058,
+   "operation_term_note": "QĐ 1733/QĐ-UBND năm 2026 tr.2: cho thuê đến 16/10/2058 (qd-1733-chau-duc)."
+  },
+  {
+   "project_id": "tan-tao-mr",
+   "operation_term_to": 2050,
+   "operation_term_note": "HEPZA: KCN mở rộng đến 16/08/2050 (id=205)."
+  },
+  {
+   "project_id": "mariel",
+   "operation_term_to": 2068,
+   "operation_term_note": "CafeF 08/05/2025: 50 năm (2018–2068); GCNĐKĐT ra nước ngoài 201800507 ngày 21/06/2018."
+  },
+  {
+   "project_id": "vsip-hai-phong",
+   "lat": 20.9091383,
+   "lon": 106.7111842,
+   "coord_status": "verified",
+   "coord_source": "https://www.openstreetmap.org/way/631139841",
+   "coord_note": "OSM landuse=industrial 'Khu công nghiệp VSIP', Thủy Nguyên, Hải Phòng."
+  },
+  {
+   "project_id": "tin-nghia",
+   "lat": 10.8669135,
+   "lon": 106.9395482,
+   "coord_status": "verified",
+   "coord_source": "https://www.openstreetmap.org/way/1178756648",
+   "coord_note": "OSM 'Khu công nghiệp Tam Phước', Đồng Nai."
+  },
+  {
+   "project_id": "yen-my",
+   "lat": 20.8944138,
+   "lon": 106.0646148,
+   "coord_status": "verified",
+   "coord_source": "https://www.openstreetmap.org/way/1308939951",
+   "coord_note": "OSM 'Khu công nghiệp Yên Mỹ', Hưng Yên."
+  },
+  {
+   "project_id": "dong-nam-cu-chi",
+   "lat": 10.9651901,
+   "lon": 106.6239366,
+   "coord_status": "verified",
+   "coord_source": "https://www.openstreetmap.org/way/654617274",
+   "coord_note": "OSM 'Khu công nghiệp Đông Nam Củ Chi', xã Bình Mỹ."
+  },
+  {
+   "project_id": "ccn-long-phuoc-1",
+   "lat": 10.6878776,
+   "lon": 107.000497,
+   "coord_status": "verified",
+   "coord_source": "https://snnmt.dongnai.gov.vn/VN/Congkhai/NewsImage/tintuc/files/B%C3%81O%20C%C3%81O%20%C4%90TM%20KCN%20LONG%20PH%C6%AF%E1%BB%9AC.pdf",
+   "coord_note": "Tâm đa giác mốc 1–5 (ĐTM tr.30–31), chuyển VN-2000 KTT 107°45′ múi 3° sang WGS84."
+  }
+ ]
+}
