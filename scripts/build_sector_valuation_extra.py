@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """P/E, P/B theo ngày từ 2018 cho các mã của data/sector-intel/weekly-stocks.json chưa có trong data/valuation-daily/.
 
-Nguồn: VNDirect finfo v4/ratios (51006 = P/E, 51012 = P/B), cùng cách gọi scripts/build_valuation_history.py.
+Nguồn: Widata v4/ratios (51006 = P/E, 51012 = P/B), cùng cách gọi scripts/build_valuation_history.py.
 Cache gia tăng: data/raw/sector-intel/valuation/<MÃ>.json (chỉ tải phần mới từ ngày cuối trong cache - 10 ngày).
 Giá trị <= 0 hoặc thiếu = null. Đầu ra: data/sector-intel/valuation-extra.json (cùng dạng valuation-daily).
 Dùng: python3 scripts/build_sector_valuation_extra.py [--no-fetch] [MÃ ...]
@@ -95,11 +95,11 @@ def main(argv: list) -> int:
         if not any(x is not None for x in pb):
             none_pb.append(t)
     out = {'schema': 1, 'captured': dt.date.today().isoformat(),
-           'source': 'VNDirect finfo v4/ratios (P/E 51006, P/B 51012), theo ngày; bổ sung các mã chưa có trong data/valuation-daily',
+           'source': 'Widata v4/ratios (P/E 51006, P/B 51012), theo ngày; bổ sung các mã chưa có trong data/valuation-daily',
            'key': 'sector-intel-extra', 'dates': dates, 'tickers': tickers,
            'coverage': {'n_tickers': len(todo), 'n_with_pe': len(todo) - len(none_pe), 'n_with_pb': len(todo) - len(none_pb),
                         'no_pe': none_pe, 'no_pb': none_pb,
-                        'note': 'null khi P/E, P/B <= 0 (lỗ) hoặc VNDirect không có số; không điền 0 hay ước lượng.'},
+                        'note': 'null khi P/E, P/B <= 0 (lỗ) hoặc Widata không có số; không điền 0 hay ước lượng.'},
            'errors': errors}
     save_atomic(OUT, out)
     print('ghi', OUT, len(dates), 'ngày;', 'có P/E', out['coverage']['n_with_pe'], 'có P/B', out['coverage']['n_with_pb'], '/', len(todo))

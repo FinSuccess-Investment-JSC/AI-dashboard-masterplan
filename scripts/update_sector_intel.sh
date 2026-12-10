@@ -1,5 +1,5 @@
 #!/bin/sh
-# Cập nhật Sector Intelligence (chạy từ máy/runner ở VN: VNDirect có thể chặn IP nước ngoài). Không git.
+# Cập nhật Sector Intelligence (chạy từ máy/runner ở VN: Widata (API finfo) có thể chặn IP nước ngoài). Không git.
 # Dùng: sh scripts/update_sector_intel.sh [--no-fetch] [--skip-tests]
 set -eu
 cd "$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"

@@ -394,6 +394,194 @@ class TestEngine(unittest.TestCase):
         self.assertGreater(len(txt), 1000)
 
 
+def make_fin(wk, quarters=14, nan_ticker=None):
+    """File BCTC gia lap cho cac ma s1..s3 (nam 2020-2023 theo fixture)."""
+    per = [f"{2020 + i // 4}Q{i % 4 + 1}" for i in range(quarters)]
+    data = {}
+    for s in ("s1", "s2"):
+        for j in range(6):
+            tk = f"{s.upper()}T{j}"
+            if tk not in wk["stocks"]:
+                continue
+            data[tk] = {"npat_parent": [10.0 + i for i in range(quarters)], "equity": [100.0 + 5 * i for i in range(quarters)],
+                        "nci": [0.0] * quarters, "st_debt": [20.0] * quarters, "lt_debt": [30.0] * quarters}
+    if nan_ticker:
+        data[nan_ticker]["npat_parent"][-1] = None
+    return {"periods": per, "data": data}
+
+
+class TestFollowup(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.wk = make_fixture()
+        W = len(cls.wk["weeks"])
+        rng = random.Random(5)
+        for st in cls.wk["stocks"].values():
+            st["ptval"] = [rng.uniform(1e8, 1e9) for _ in range(W)]
+        # tuan 100: ma S3T0 thieu ptval -> ngành s3 phải null (không bằng 0)
+        cls.wk["stocks"]["S3T0"]["ptval"][100] = None
+        cls.fin = make_fin(cls.wk)
+        cls.eng = bsi.Engine(cls.wk, financials=[cls.fin])
+        cls.out = cls.eng.run()
+
+    def test_negotiated_null_not_zero_and_share(self):
+        n = self.out["series"]["negotiated"]
+        self.assertIsNone(n["value_weekly"]["s3"][100])
+        for t in range(100, 104):
+            self.assertIsNone(n["value_4w"]["s3"][t])
+            self.assertIsNone(n["share_4w"]["s3"][t])
+        t = 120
+        sh = [n["share_4w"][k][t] for k in n["share_4w"] if n["share_4w"][k][t] is not None]
+        self.assertAlmostEqual(sum(sh), 100.0, places=0)
+        # khong double count: S0T0 chi tinh o s0
+        e = self.eng
+        self.assertAlmostEqual(n["value_weekly"]["s0"][120],
+                               sum(e.stocks[s]["ptval"][120] for s in e.primary["s0"]), delta=1)
+        # tuan chua hoan chinh = null
+        self.assertIsNone(n["value_weekly"]["s0"][-1])
+
+    def test_negotiated_unavailable_without_ptval(self):
+        wk = make_fixture(W=60, nsec=6)
+        for st in wk["stocks"].values():
+            st["ptval"] = [None] * 60
+        out = bsi.Engine(wk).run()
+        self.assertIsNone(out["series"]["negotiated"])
+
+    def test_fund_extra_roe_hand_check_and_asof(self):
+        fx = self.out["fundamentals_extra"]
+        e = self.eng
+        # tuan dau tien co BCTC khả dụng: quý index 4 (2021Q1, kết thúc 31/3/2021 + 60 ngày)
+        from datetime import date, timedelta
+        avail4 = date(2021, 3, 31) + timedelta(days=60)
+        roe = fx["roe_pct"]["s1"]
+        for t, w in enumerate(e.weeks):
+            wend = date.fromisoformat(w["end"])
+            if wend < avail4:
+                self.assertIsNone(roe[t], (t, w["end"]))
+        t = next(i for i, x in enumerate(roe) if x is not None)
+        # quý khả dụng cuối tại t
+        per = self.fin["periods"]
+        last = max(i for i, pid in enumerate(per)
+                   if date(int(pid[:4]), int(pid[-1]) * 3, {3: 31, 6: 30, 9: 30, 12: 31}[int(pid[-1]) * 3]) + timedelta(days=60)
+                   <= date.fromisoformat(e.weeks[t]["end"]))
+        ni = sum(10.0 + i for i in range(last - 3, last + 1))
+        eq = ((100.0 + 5 * last) + (100.0 + 5 * (last - 4))) / 2
+        self.assertAlmostEqual(roe[t], round(ni / eq * 100, 2), places=2)
+        self.assertAlmostEqual(fx["debt_to_equity"]["s1"][t], round(50.0 / (100.0 + 5 * last), 3), places=3)
+
+    def test_fund_extra_unavailable_reason_and_financials_excluded(self):
+        fx = self.out["fundamentals_extra"]
+        self.assertIn("s5", fx["unavailable_by_sector"])  # khong co BCTC
+        self.assertTrue(all(x is None for x in fx["roe_pct"]["s5"]))
+        # nganh tai chinh bi loai ngay ca khi co ma
+        wk = make_fixture(W=120, nsec=4)
+        wk["sectors"][0]["key"] = "bank"
+        wk["sectors"][0]["label"] = "Ngan hang"
+        for t in wk["sectors"][0]["tickers"]:
+            wk["stocks"][t]["primary_sector"] = "bank"
+            wk["stocks"][t]["sectors"] = ["bank"]
+        fin = make_fin(wk)
+        fin["data"].update({t: {"npat_parent": [1.0] * 14, "equity": [10.0] * 14, "nci": [0.0] * 14,
+                                "st_debt": [1.0] * 14, "lt_debt": [1.0] * 14} for t in wk["sectors"][0]["tickers"]})
+        o = bsi.Engine(wk, financials=[fin]).run()["fundamentals_extra"]
+        self.assertIn("bank", o["unavailable_by_sector"])
+        self.assertTrue(all(x is None for x in o["roe_pct"]["bank"]))
+
+    def test_fund_extra_missing_net_income_is_null(self):
+        wk = copy.deepcopy(self.wk)
+        fin = make_fin(wk)
+        for tk in fin["data"]:
+            fin["data"][tk]["npat_parent"] = [None] * 14
+        fx = bsi.Engine(wk, financials=[fin]).run()["fundamentals_extra"]
+        self.assertTrue(all(x is None for x in fx["roe_pct"]["s1"]))
+        self.assertIsNotNone(fx["debt_to_equity"]["s1"][-2])  # don bay van co (khong phu thuoc LNST)
+        self.assertIsNone(bsi.Engine(make_fixture(W=60, nsec=5)).run()["fundamentals_extra"].get("roe_pct"))
+
+    def test_weekly_series_structure(self):
+        ws = self.out["backtest"]["weekly_series"]
+        n = len(ws["weeks"])
+        self.assertGreater(n, 50)
+        self.assertEqual(len(ws["signal_weeks"]), n)
+        ids = self.out["weeks"]
+        lc = ids.index(self.out["last_complete_week"])
+        self.assertEqual(ws["weeks"][-1], ids[lc])  # khong co tuan chua hoan chinh
+        # tuan thuc hien = tin hieu + 2 tuan
+        for i in (0, 10, n - 1):
+            self.assertEqual(ids.index(ws["weeks"][i]), ids.index(ws["signal_weeks"][i]) + 2)
+        r = ws["by_score"]["rs_score"]
+        def walk(d):
+            for v in d.values():
+                if isinstance(v, dict):
+                    walk(v)
+                else:
+                    self.assertEqual(len(v), n)
+        walk(r)
+        # cumulative top quartile khop nhan gop tu weekly
+        w, qs = 1.0, r["quartile_weekly_excess"]["q1"]
+        for i, x in enumerate(qs):
+            if x is not None:
+                w *= 1 + x
+                self.assertAlmostEqual(r["quartile_cum_excess"]["q1"][i], w - 1, delta=3e-3)
+        # spread = q1 - q4
+        for i in range(n):
+            a, b, s = qs[i], r["quartile_weekly_excess"]["q4"][i], r["spread_weekly"][i]
+            if s is not None:
+                self.assertAlmostEqual(s, a - b, delta=2e-4)
+        dd = [x for x in r["drawdown_net"] if x is not None]
+        self.assertTrue(dd and all(x <= 1e-9 for x in dd))
+        for nm in ("win_rate_roll_26", "win_rate_roll_52"):
+            v = [x for x in r[nm] if x is not None]
+            self.assertTrue(v and all(0 <= x <= 1 for x in v))
+        self.assertIsNone(r["win_rate_roll_52"][0])
+        self.assertTrue(all(x is None for x in r["win_rate_roll_52"][:51]))
+        self.assertIn("by_score", self.out["backtest"])  # field cu giu nguyen
+        self.assertIn("event_study", self.out["backtest"])
+
+    def test_weekly_series_no_lookahead_and_no_zero_fill(self):
+        T = 140
+        short = copy.deepcopy(self.wk)
+        W = len(short["weeks"])
+        short["weeks"] = short["weeks"][:T + 1]
+        for st in short["stocks"].values():
+            for f, a in list(st.items()):
+                if isinstance(a, list) and len(a) == W:
+                    st[f] = a[:T + 1]
+        short["benchmark"]["VNINDEX"]["c"] = short["benchmark"]["VNINDEX"]["c"][:T + 1]
+        short["benchmark"]["VNINDEX"]["val"] = short["benchmark"]["VNINDEX"]["val"][:T + 1]
+        o2 = bsi.Engine(short, financials=[self.fin]).run()
+        a, b = self.out["backtest"]["weekly_series"], o2["backtest"]["weekly_series"]
+        n = len(b["weeks"])
+        self.assertEqual(a["weeks"][:n], b["weeks"])
+        for sc in ("rs_score", "ms_score"):
+            for key, v in b["by_score"][sc].items():
+                va = a["by_score"][sc][key]
+                if isinstance(v, dict):
+                    for q in v:
+                        self.assertEqual(va[q][:n], v[q], (sc, key, q))
+                else:
+                    self.assertEqual(va[:n], v, (sc, key))
+        for k in ("value_weekly", "value_4w", "share_4w"):
+            for s in self.out["series"]["negotiated"][k]:
+                self.assertEqual(self.out["series"]["negotiated"][k][s][:T + 1], o2["series"]["negotiated"][k][s][:T + 1])
+        for k in ("roe_pct", "debt_to_equity"):
+            for s in self.out["fundamentals_extra"][k]:
+                self.assertEqual(self.out["fundamentals_extra"][k][s][:T + 1], o2["fundamentals_extra"][k][s][:T + 1])
+
+    def test_weekly_series_gap_is_null_not_zero(self):
+        wk = make_fixture(W=260)
+        # 3 nganh mat gia 1 tuan -> < 8 nganh co diem trong ~52 tuan sau -> thieu quan sat
+        for s in ("s3", "s4", "s5"):
+            for st in wk["stocks"].values():
+                if st["primary_sector"] == s:
+                    st["adc"][200] = None
+        o = bsi.Engine(wk).run()["backtest"]["weekly_series"]
+        r = o["by_score"]["rs_score"]
+        self.assertNotIn(0, [x for x in r["spread_weekly"] if x == 0])
+        self.assertTrue(any(x is None for x in r["spread_weekly"]))
+        import json
+        json.dumps(o, allow_nan=False)
+
+
 def e_keys(eng):
     return eng.keys
 

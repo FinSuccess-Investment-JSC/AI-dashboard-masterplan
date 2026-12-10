@@ -6,11 +6,13 @@
   const D = window.SECTOR_INTEL || null;
   const SI = window.SI = {D, state: null, charts: [], cache: {}, listeners: []};
   const KEY = 'si_filters_v1';
-  const RANGES = {'3M': 13, '6M': 26, '1Y': 52, '2Y': 104, '3Y': 156, '5Y': 260, 'MAX': 99999};
-  const STATE_COLORS = {L: '#2E9E5B', I: '#2B6CD8', W: '#F2B705', G: '#D64545'};
+  // Khung thời gian hiển thị: 26W/52W/2Y/3Y/5Y/All (khớp SI_EXT.state.timeRange); khóa cũ 3M/6M/1Y/MAX giữ để tương thích và tự đổi khi nạp.
+  const RANGES = {'26W': 26, '52W': 52, '2Y': 104, '3Y': 156, '5Y': 260, 'All': 99999, '3M': 13, '6M': 26, '1Y': 52, 'MAX': 99999};
+  const RANGE_UI = ['26W', '52W', '2Y', '3Y', '5Y', 'All'], RANGE_LEGACY = {'3M': '26W', '6M': '26W', '1Y': '52W', 'MAX': 'All'};
+  const STATE_COLORS = {L: '#15803D', I: '#2938A8', W: '#c98a00', G: '#B42318'};
   const STATE_NAMES = {L: 'Dẫn dắt (Leading)', I: 'Cải thiện (Improving)', W: 'Suy yếu (Weakening)', G: 'Tụt hậu (Lagging)'};
   const MISSING = '#D5D9E2';
-  Object.assign(SI, {RANGES, STATE_COLORS, STATE_NAMES, MISSING});
+  Object.assign(SI, {RANGES, RANGE_UI, STATE_COLORS, STATE_NAMES, MISSING});
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const isNum = v => typeof v === 'number' && isFinite(v);
@@ -36,12 +38,15 @@
   // ---- Ngành, màu cố định ----
   SI.sectors = D && Array.isArray(D.sectors) ? D.sectors : [];
   SI.byKey = {}; SI.sectors.forEach(s => { SI.byKey[s.key] = s; });
-  // Bảng màu phân biệt, tránh dải xanh lá / xanh dương / vàng / đỏ dành cho 4 trạng thái; màu gán theo thứ tự ngành trong dữ liệu nên không đổi giữa các chart.
-  const HUES = [24, 172, 272, 336, 190, 292, 76, 252, 312];
-  const hsl = (h, s, l) => `hsl(${h} ${s}% ${l}%)`;
+  // Palette thương hiệu (cố định theo ngành): 6 màu gốc rồi các biến thể sáng/tối cùng tông; trạng thái L/I/W/G dùng STATE_COLORS riêng.
+  const BASE = ['#2938A8', '#59C5C8', '#861C52', '#A9B1E2', '#3d4653', '#c98a00'];
+  const hex2hsl = h => { const r = parseInt(h.slice(1, 3), 16) / 255, g = parseInt(h.slice(3, 5), 16) / 255, b = parseInt(h.slice(5, 7), 16) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; let H = 0, S = 0;
+    if (d) { S = d / (1 - Math.abs(2 * l - 1)); H = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; H = (H * 60 + 360) % 360; } return [H, S * 100, l * 100]; };
+  const SHIFT = [[0, 0], [0, -16], [0, 18], [14, -6], [-14, 8]];
   SI.colorOf = key => {
-    const i = Math.max(0, SI.sectors.findIndex(s => s.key === key));
-    return hsl(HUES[i % 9], i >= 27 ? 80 : 62, [40, 54, 28][Math.floor(i / 9) % 3] + (i >= 27 ? 12 : 0));
+    const i = Math.max(0, SI.sectors.findIndex(s => s.key === key)), b = hex2hsl(BASE[i % 6]), v = Math.floor(i / 6) % SHIFT.length, c = SHIFT[v];
+    if (!v) return BASE[i % 6];
+    return `hsl(${Math.round((b[0] + c[0] + 360) % 360)} ${Math.round(b[1])}% ${Math.round(Math.min(78, Math.max(22, b[2] + c[1])))}%)`;
   };
   // Cờ ít mã (low coverage): hiển thị cạnh tên ngành.
   SI.lowCov = key => { const c = SI.coverageInfo ? SI.coverageInfo(key) : null; if (c && c.low_coverage_latest != null) return !!c.low_coverage_latest; const lc = SI.ser('low_coverage'); const a = lc && lc[key]; if (!a) return false; for (let i = a.length - 1; i >= 0; i--) if (a[i] != null) return !!a[i]; return false; };
@@ -53,11 +58,12 @@
   };
 
   // ---- Bộ lọc ----
-  const defaults = {tab: 'ov', range: '1Y', bench: 'VNINDEX', weight: 'ew', win: 13, sel: [], liq: 'all', cov: 0, zoom: null, hover: null};
+  const defaults = {tab: 'ov', range: '52W', bench: 'VNINDEX', weight: 'ew', win: 13, sel: [], liq: 'all', cov: 0, zoom: null, hover: null};
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { /* mặc định */ }
   SI.state = Object.assign({}, defaults, saved, {zoom: null, hover: null});
-  if (!RANGES[SI.state.range]) SI.state.range = '1Y';
+  if (RANGE_LEGACY[SI.state.range]) SI.state.range = RANGE_LEGACY[SI.state.range];
+  if (!RANGES[SI.state.range]) SI.state.range = '52W';
   SI.save = () => { try { const {tab, zoom, hover, ...rest} = SI.state; localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) { /* chỉ phiên này */ } };
   SI.on = fn => SI.listeners.push(fn);
   SI.dirty = () => { SI.cache = {}; };
@@ -140,20 +146,21 @@
   };
   SI.benchName = () => SI.state.bench === 'VNINDEX' && vnArr() ? 'VN-Index' : 'Trung bình ngành (EW)';
   SI.bench = () => { const idx = SI.indexMap(); if (!idx) return null; const k = 'bench' + SI.state.bench + SI.state.weight + SI.state.liq + SI.state.cov; return SI.cache[k] || (SI.cache[k] = benchSeries(idx, SI.pool())); };
-  // Relative return (điểm %) theo cửa sổ win tuần so với benchmark. Trả {map, src}.
+  // Relative return (%, dạng tỷ lệ như engine) theo cửa sổ win tuần so với benchmark. Trả {map, src}.
   SI.rel = (win = SI.state.win) => {
     const ck = 'rel' + win + SI.state.bench + SI.state.weight + SI.state.liq + SI.state.cov; if (SI.cache[ck]) return SI.cache[ck];
-    const idx = SI.indexMap(), pool = SI.pool(), out = {};
+    const idx = SI.indexMap(), pool = SI.pool(), out = {}, segs = SI.ser('index_seg');
     let res;
     if (idx) {
       const b = SI.bench();
       pool.forEach(k => {
-        const a = idx[k]; if (!a) return;
+        const a = idx[k]; if (!a) return; const sg = segs && segs[k];
         out[k] = a.map((v, t) => {
           if (t < win || !isNum(v) || !isNum(a[t - win]) || a[t - win] <= 0) return null;
-          const r = (v / a[t - win] - 1) * 100;
-          if (!b) return r;
-          return isNum(b[t]) && isNum(b[t - win]) && b[t - win] > 0 ? r - (b[t] / b[t - win] - 1) * 100 : null;
+          if (sg && sg[t] !== sg[t - win]) return null;   // cửa sổ vắt qua đoạn chuỗi khác (như engine)
+          const g = v / a[t - win];   // tỷ lệ: RelRet = (1+r_s)/(1+r_b) − 1 = (I_s(t)/I_s(t−k)) / (B(t)/B(t−k)) − 1
+          if (!b) return (g - 1) * 100;
+          return isNum(b[t]) && isNum(b[t - win]) && b[t - win] > 0 && b[t] > 0 ? (g / (b[t] / b[t - win]) - 1) * 100 : null;
         });
       });
       res = {map: out, src: 'computed'};

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEV · SI ext RS charts (không phải trang sản phẩm)</title>
+<link rel="stylesheet" href="../../assets/dashboard-ui.css">
+<link rel="stylesheet" href="../../assets/sector-base.css">
+<link rel="stylesheet" href="../../assets/fin-success-theme.css">
+<link rel="stylesheet" href="../app/si.css">
+<style>body{padding:12px;max-width:1280px;margin:auto}.dev-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.si-grid{display:grid;grid-template-columns:1fr;gap:14px}</style>
+</head><body>
+<h3>DEV · chart ext (Sector-Intelligence/app/ext/si-x-rs.js)</h3>
+<div class="dev-bar si-filters" id="bar"></div><div class="si-grid" id="grid"></div><div class="si-tip" id="siTip" hidden></div>
+<script src="../../data/sector-intel/sector-intel.js"></script>
+<script src="../../data/sector-intel/derived.js"></script>
+<script src="../app/si-core.js"></script><script src="../app/si-draw.js"></script>
+<script src="../app/ext/si-x-state.js"></script><script src="../app/ext/si-x-labels.js"></script><script src="../app/ext/si-x-controls.js"></script>
+<script src="../app/ext/si-x-rs.js"></script>
+<script>
+(() => {
+  const SI = window.SI, EXT = window.SI_EXT, q = new URLSearchParams(location.search), only = q.get('only') ? q.get('only').split(',') : null;
+  SI.state.range = q.get('range') || '1Y'; SI.state.tab = 'dev';
+  const grid = document.getElementById('grid'), charts = [];
+  const esc = SI.esc;
+  EXT.specs.filter(s => !only || only.includes(s.id)).forEach(sp => {
+    const card = document.createElement('div'); card.className = 'card si-card w-full' + (sp.hero ? ' hero' : ''); card.id = sp.id;
+    card.innerHTML = `<div class="chart-title"><span><span class="id">${sp.id}</span> <b class="tt"></b></span></div><div class="chart-sub"></div><div class="si-ctls"></div><div class="si-legend"></div><div class="si-plot"></div>`;
+    grid.append(card); const ch = new SI.Chart(sp, card); charts.push(ch); SI.charts.push(ch);
+    const ctls = card.querySelector('.si-ctls');
+    (sp.controls || []).forEach(k => { const l = document.createElement('label'); l.className = 'ctl'; const o = k.opts(); l.innerHTML = `<span>${esc(k.label)}</span><select>${o.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select>`; const s = l.querySelector('select'); s.value = ch.ctl[k.id]; s.onchange = () => { ch.ctl[k.id] = s.value; ch.render(); }; ctls.append(l); });
+  });
+  function paint() { charts.forEach(ch => { const sp = ch.spec; ch.card.querySelector('.tt').textContent = sp.title; ch.card.querySelector('.chart-sub').textContent = sp.subtitleFn ? sp.subtitleFn(ch) : sp.subtitle; ch.render(); }); }
+  window.__paint = paint;
+  EXT.controlBar.render(document.getElementById('bar'), {sectors: SI.sectors, onChange: paint});
+  EXT.state.subscribe(paint); paint(); window.__ready = true;
+})();
+</script></body></html>

@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Weekly Database cổ phiếu cho Sector Intelligence (10/12/2026).
 
-Nguồn (tất cả VNDirect, công khai, không khóa API):
+Nguồn (tất cả Widata, công khai, không khóa API; tên miền kỹ thuật giữ nguyên bên dưới):
   * Giá ngày cổ phiếu : api-finfo.vndirect.com.vn/v4/stock_prices   (open/high/low/close, adClose, nmValue, ptValue...)
   * Khối ngoại ngày   : api-finfo.vndirect.com.vn/v4/foreigns       (buyVal/sellVal/netVal, room)
   * Vốn hóa ngày      : api-finfo.vndirect.com.vn/v4/ratios itemCode 51003 (MARKETCAP, VND)
   * Chỉ số VNINDEX/VN30/HNX/UPCOM: dchart-api.vndirect.com.vn/dchart/history (o/h/l/c/volume; KHÔNG có giá trị GD)
     (stock_prices không có mã chỉ số: đã kiểm tra, trả rỗng.)
   * P/E, P/B ngày     : data/valuation-daily/<khóa>.json (đã có sẵn trong repo)
-  * Free-float: KHÔNG có endpoint finfo (free_float, ratios không có itemCode) -> ghi unavailable.
+  * Free-float: KHÔNG có endpoint Widata (free_float, ratios không có itemCode) -> ghi unavailable.
 
 Rổ mã: data/*-financials.json (companies[].ticker) + data/agri-data.json (fin.companies); nhãn/route từ data/site-nav.js.
 Tải GIA TĂNG: cache data/raw/sector-intel/{prices,foreign,mcap,index}/<MÃ>.json; chỉ tải từ (ngày cuối đã có - 10 ngày).
@@ -115,7 +115,7 @@ def fetch_prices(t: str) -> int:
         c['rows'][r['date']] = [r2(r.get('open')), r2(r.get('high')), r2(r.get('low')), r2(r.get('close')), r2(r.get('adClose')),
                                 r.get('nmVolume'), r.get('nmValue'), r.get('ptVolume'), r.get('ptValue'), r.get('floor')]
     c['fetched'] = dt.date.today().isoformat()
-    c['source'] = 'finfo v4/stock_prices'
+    c['source'] = 'Widata v4/stock_prices'
     c['fields'] = ['open', 'high', 'low', 'close', 'adClose', 'nmVolume', 'nmValue', 'ptVolume', 'ptValue', 'floor']
     save_cache('prices', t, c)
     return len(rows)
@@ -127,7 +127,7 @@ def fetch_foreign(t: str) -> int:
     for r in rows:
         c['rows'][r['tradingDate']] = [r.get('buyVal'), r.get('sellVal'), r.get('netVal'), r.get('totalRoom'), r.get('currentRoom')]
     c['fetched'] = dt.date.today().isoformat()
-    c['source'] = 'finfo v4/foreigns'
+    c['source'] = 'Widata v4/foreigns'
     c['fields'] = ['buyVal', 'sellVal', 'netVal', 'totalRoom', 'currentRoom']
     save_cache('foreign', t, c)
     return len(rows)
@@ -139,7 +139,7 @@ def fetch_mcap(t: str) -> int:
     for r in rows:
         c['rows'][r['reportDate']] = [r.get('value')]
     c['fetched'] = dt.date.today().isoformat()
-    c['source'] = 'finfo v4/ratios itemCode 51003 MARKETCAP (VND)'
+    c['source'] = 'Widata v4/ratios itemCode 51003 MARKETCAP (VND)'
     c['fields'] = ['marketcap']
     save_cache('mcap', t, c)
     return len(rows)
@@ -157,7 +157,7 @@ def fetch_index(sym: str) -> int:
             c['rows'][day] = [d['o'][i], d['h'][i], d['l'][i], d['c'][i], d['v'][i]]
             n += 1
     c['fetched'] = dt.date.today().isoformat()
-    c['source'] = 'dchart-api.vndirect.com.vn/dchart/history (khong co gia tri GD)'
+    c['source'] = 'Widata dchart/history (khong co gia tri GD)'
     c['fields'] = ['open', 'high', 'low', 'close', 'volume']
     save_cache('index', sym, c)
     return n
@@ -526,16 +526,16 @@ def main(argv: list) -> int:
         tot = sum(by_ticker[t]['weeks_with_price'] for t in tickers)
         return round(sum(by_ticker[t][key] for t in tickers) / max(1, tot), 4)
     indicators = {
-        'price_ohlc_adclose': {'status': 'available', 'source': 'finfo v4/stock_prices', 'pct_weeks': 1.0},
-        'trading_value_nm_pt': {'status': 'available', 'source': 'finfo v4/stock_prices (nmValue, ptValue tách riêng)', 'pct_weeks': pct('weeks_val')},
-        'pe': {'status': 'available', 'source': 'data/valuation-daily + data/sector-intel/valuation-extra.json (VNDirect ratios 51006)', 'pct_weeks': pct('weeks_pe'),
+        'price_ohlc_adclose': {'status': 'available', 'source': 'Widata v4/stock_prices', 'pct_weeks': 1.0},
+        'trading_value_nm_pt': {'status': 'available', 'source': 'Widata v4/stock_prices (nmValue, ptValue tách riêng)', 'pct_weeks': pct('weeks_val')},
+        'pe': {'status': 'available', 'source': 'data/valuation-daily + data/sector-intel/valuation-extra.json (Widata ratios 51006)', 'pct_weeks': pct('weeks_pe'),
                'note': 'null khi lỗ/thiếu số; không điền 0'},
-        'pb': {'status': 'available', 'source': 'data/valuation-daily + data/sector-intel/valuation-extra.json (VNDirect ratios 51012)', 'pct_weeks': pct('weeks_pb')},
-        'market_cap': {'status': 'available', 'source': 'finfo v4/ratios itemCode 51003 (MARKETCAP, VND), quan sát cuối tuần',
+        'pb': {'status': 'available', 'source': 'data/valuation-daily + data/sector-intel/valuation-extra.json (Widata ratios 51012)', 'pct_weeks': pct('weeks_pb')},
+        'market_cap': {'status': 'available', 'source': 'Widata v4/ratios itemCode 51003 (MARKETCAP, VND), quan sát cuối tuần',
                        'pct_weeks': pct('weeks_mcap'), 'note': 'Có vốn hóa thật -> có thể dựng Market-cap-weighted (chưa phải free-float).'},
-        'foreign_flow': {'status': 'available', 'source': 'finfo v4/foreigns (buyVal/sellVal/netVal, room), tổng tuần', 'pct_weeks': pct('weeks_foreign'),
+        'foreign_flow': {'status': 'available', 'source': 'Widata v4/foreigns (buyVal/sellVal/netVal, room), tổng tuần', 'pct_weeks': pct('weeks_foreign'),
                          'note': 'Dữ liệu ngày có từ khoảng 2018; một số mã/thời kỳ trống -> null.'},
-        'free_float': {'status': 'unavailable', 'reason': 'finfo không có endpoint free-float (free_float, stocks, ratios không có itemCode tỷ lệ tự do chuyển nhượng); '
+        'free_float': {'status': 'unavailable', 'reason': 'Widata không có endpoint free-float (free_float, stocks, ratios không có itemCode tỷ lệ tự do chuyển nhượng); '
                                                           'chỉ có room ngoại (totalRoom/currentRoom) không đồng nghĩa free-float. Không ước lượng.'},
         'index_trading_value': {'status': 'unavailable', 'reason': 'dchart chỉ trả o/h/l/c/volume cho VNINDEX/VN30/HNX/UPCOM; stock_prices không có mã chỉ số.'},
     }

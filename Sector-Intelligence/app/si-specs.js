@@ -4,7 +4,7 @@
   'use strict';
   const SI = window.SI, D = SI.D, {isNum, nf, pf, esc} = SI, draw = SI.draw;
   const SPECS = SI.specs = {ov: [], rs: [], mf: [], rot: [], br: [], fv: [], bt: []};
-  const SRC = 'VNDirect (finfo): giá điều chỉnh, GTGD khớp lệnh theo tuần; FinSuccess tính theo rổ mã từng ngành';
+  const SRC = 'Widata: giá điều chỉnh, GTGD khớp lệnh theo tuần; FinSuccess tính theo rổ mã từng ngành';
   const miss = (what) => ({empty: what});
   const winLabel = () => SI.state.win + 'W';
   const winTxt = () => `cửa sổ ${winLabel()} so với ${SI.benchName()}`;
@@ -29,6 +29,8 @@
 
   let n = 0;
   const add = (tab, id, title, unit, o) => SPECS[tab].push(Object.assign({id, tab, title, unit, src: SRC, w: 'half', h: 300, order: n++}, o));
+  // Registry: chart mới thêm bằng SI.addSpec(tab, id, title, unit, {draw, how, controls…}) rồi SI.addToGroup(tab, groupIndex, id) (si-app.js); không cần sửa mã dựng thẻ.
+  SI.addSpec = add;
 
   // ---- khối dựng chung ----
   const lineOfMap = (name, o = {}) => c => {
@@ -175,7 +177,7 @@
   const fgn = (field, scale, fmt, lab) => c => { const f = SI.ser('foreign'); if (!f || !f[field]) return miss('foreign.' + field + ' chưa có trong sector-intel (chưa có nguồn khối ngoại theo mã)'); const m = scale ? SI.scaled(f[field], scale) : f[field]; const s = seriesOf(m, SI.scope(false, 8)); if (!s.length) return miss('không có ngành nào có dữ liệu khối ngoại'); return draw.line(c, {series: s, h: 300, zero: true, fmt}); };
   add('mf', 'MF10', 'Khối ngoại mua bán ròng 4 tuần', 'Tỷ đồng · lũy kế 4 tuần', {draw: fgn('net_value_4w', v => v / 1e9, v => nf(v, 0)), how: 'Khối ngoại mua trừ bán (giá trị) của các mã primary trong ngành, cộng dồn 4 tuần. Không đưa vào Money Flow Score theo thiết kế.'});
   add('mf', 'MF11', 'Khối ngoại ròng so với GTGD', '% GTGD ngành · 4 tuần', {draw: fgn('net_pct_of_value_4w', null, v => nf(v, 1) + '%'), how: 'Mua bán ròng khối ngoại chia tổng GTGD của ngành trong 4 tuần.'});
-  add('mf', 'MF12', 'Giao dịch thỏa thuận theo ngành', 'Tỷ đồng/tuần', {draw: c => { const m = SI.ser('ptval'); if (!m) return miss('series "ptval" (GTGD thỏa thuận theo ngành) chưa được engine tổng hợp'); return draw.line(c, {series: seriesOf(m, SI.scope(false)), h: 300}); }, how: 'Giá trị giao dịch thỏa thuận tổng theo ngành.'});
+  add('mf', 'MF12', 'Giao dịch thỏa thuận theo ngành', 'Tỷ đồng · tổng 4 tuần', {draw: c => { const ng = SI.ser('negotiated'), m = ng && ng.value_4w; if (!m) return miss('series "negotiated" (GTGD thỏa thuận theo ngành) không có nguồn trong sector-intel'); const ser = seriesOf(m, SI.scope(false)).map(x => ({...x, v: x.v.map(v => isNum(v) ? v / 1e9 : null)})); if (!ser.length) return miss('không có ngành nào trong bộ lọc có GTGD thỏa thuận'); return draw.line(c, {series: ser, h: 300, fmt: v => nf(v, 0), endLabels: false}); }, how: 'Giá trị giao dịch thỏa thuận tổng 4 tuần theo ngành (tỷ đồng); dễ bị vài thương vụ lớn chi phối.'});
   add('mf', 'MF13', 'Money flow score với băng percentile', 'Điểm 0–100 · băng P25–P75', {controls: [sectorCtl], draw: bandOfMap('mf_score', {fixed: [0, 100]}), how: 'Điểm dòng tiền của ngành chọn so với băng P25–P75 các ngành.'});
   add('mf', 'MF14', 'Tín hiệu dòng tiền (thăm dò)', 'Money flow score kèm tín hiệu', {controls: [sectorCtl], draw: signalChart('mf', 'mf_score', {fixed: [0, 100]}), how: 'Tín hiệu thăm dò dựa trên dòng tiền; không phải khuyến nghị.'});
 
@@ -234,7 +236,9 @@
   add('fv', 'FV12', 'Tăng trưởng LNST quý YoY', '% so với cùng kỳ (chỉ khi cơ sở dương)', {draw: fund(['ni_yoy'], v => v * 100, v => nf(v, 0) + '%'), how: 'Tăng trưởng lợi nhuận sau thuế quý so với cùng kỳ, chỉ tính khi kỳ gốc dương; giá trị cực đoan có thể xuất hiện khi nền thấp.'});
   add('fv', 'FV13', 'Thay đổi biên lợi nhuận gộp YoY', 'Điểm % so với cùng kỳ', {draw: fund(['gm_chg_pp'], null, v => nf(v, 1) + ' đ.%'), how: 'Biên gộp quý trừ biên gộp cùng kỳ năm trước, tổng hợp theo ngành.'});
   add('fv', 'FV14', 'Điểm cơ bản (0–100)', 'Percentile cross-section của tăng trưởng doanh thu, LNST và thay đổi biên', {draw: fund(['score'], null, v => nf(v, 0)), fixed: [0, 100], how: 'Điểm cơ bản = trung bình percentile của tăng trưởng doanh thu YoY, tăng trưởng LNST YoY và thay đổi biên gộp giữa các ngành; không gộp vào RS/MF/Breadth.'});
-  add('fv', 'FV15', 'ROE và đòn bẩy tài chính theo ngành', 'Lần / %', {draw: c => miss('engine chưa tổng hợp ROE và nợ/vốn chủ theo ngành (fundamentals chỉ có tăng trưởng doanh thu, LNST và biên gộp)'), how: 'Chưa có chỉ tiêu này trong sector-intel; sẽ bổ sung khi engine có dữ liệu bảng cân đối theo ngành.'});
+  add('fv', 'FV15', 'ROE và đòn bẩy tài chính theo ngành', 'Lần / %', {draw: c => { const F = D && D.fundamentals_extra; if (!F || !F.roe_pct) return miss('fundamentals_extra (ROE, nợ/vốn chủ) chưa có trong sector-intel'); const keys = SI.scope(false, 6).filter(k => F.roe_pct[k]), un = F.unavailable_by_sector || {}; if (!keys.length) { const r = SI.scope(false).map(k => un[k]).find(Boolean); return miss(r || 'không có ngành nào trong bộ lọc có ROE'); }
+      const roe = seriesOf(F.roe_pct, keys), de = seriesOf(F.debt_to_equity, keys).map(x => ({...x, dash: '5 3'}));
+      return draw.line(c, {series: roe, h: 300, fmt: v => nf(v, 1) + '%', endLabels: false, y2: de.length ? {series: de, fmt: v => nf(v, 2), label: 'D/E (lần)'} : null}); }, how: 'ROE (%, nét liền, trục trái) và nợ/vốn chủ (lần, nét đứt, trục phải) theo ngành, chỉ gồm mã thuộc ngành chính có BCTC quý. Giả định công bố = cuối quý + 60 ngày. Ngân hàng, chứng khoán, bảo hiểm và một số ngành chưa có BCTC không tính được.'});
 
   // ============ BACKTEST ============
   // Dữ liệu backtest là thống kê theo kỳ nắm giữ (không phải chuỗi tuần): vẽ cột nhóm theo kỳ / năm / loại tín hiệu.
@@ -275,15 +279,36 @@
   add('bt', 'BT14', 'Số tín hiệu phát ra theo tuần', 'Số tín hiệu/tuần (thăm dò)', {h: 280, how: 'Đếm tín hiệu trong signals theo tuần phát. Chỉ để kiểm tra tần suất, không nói gì về hiệu quả.', draw: c => { const sg = (D && D.signals) || []; if (!sg.length) return miss('signals rỗng trong sector-intel'); const v = new Array(SI.N).fill(0); sg.forEach(x => { const i = weekIdx(x.week); if (i >= 0) v[i]++; }); return draw.line(c, {series: [{key: 'n', label: 'Số tín hiệu', color: '#2938A8', v}], h: 280, fmt: x => nf(x, 0), zero: true}); }});
   add('bt', 'BT15', 'Tín hiệu thăm dò theo ngành', 'Chỉ số ngành base 100 kèm tín hiệu · bấm ▲ xem chi tiết', {controls: [sectorCtl], how: 'Mọi loại tín hiệu của ngành chọn trên đường chỉ số ngành (base 100 tại đầu khoảng xem). Bấm ▲ xem điều kiện, giá trị các điểm số và lợi suất forward.', draw: c => { const sigs = (D && D.signals) || []; if (!sigs.length) return miss('signals rỗng trong sector-intel'); const k = c.ctl.sector, s = base100([k], false); if (!s || !s.length) return miss('ngành chưa có chỉ số (index_ew)'); const markers = sigs.filter(x => x.sector === k).map(x => ({i: weekIdx(x.week), id: x.id, title: sigLabel(x.type), color: '#1D2678'})).filter(x => x.i >= 0); return draw.line(c, {series: s, markers, h: 320, unitLabel: markers.length ? '▲ ' + markers.length + ' tín hiệu thăm dò' : 'Ngành chưa có tín hiệu'}); }});
 
+
+  // ---- Backtest theo tuần: backtest.weekly_series.by_score.rs_score (trục riêng weekly_series.weeks) thay cột tĩnh bằng line chuỗi thời gian ----
+  const WS = () => { const b = bt(), w = b && b.weekly_series; return w && Array.isArray(w.weeks) && w.by_score && w.by_score.rs_score ? w : null; };
+  const wsAlign = arr => { const w = WS(); if (!w || !Array.isArray(arr)) return null; const m = new Map(w.weeks.map((x, i) => [typeof x === 'string' ? x : x && x.id, i])); return SI.weeks.map(x => { const i = m.get(x); return i != null && isNum(arr[i]) ? arr[i] : null; }); };
+  const BTP = {q1: ['Q1 (điểm cao nhất)', '#2938A8'], q2: ['Q2', '#59C5C8'], q3: ['Q3', '#D6893B'], q4: ['Q4 (điểm thấp nhất)', '#861C52']};
+  const wsDef = (id, o) => { const sp = SPECS.bt.find(x => x.id === id); if (!sp || !WS()) return; const old = sp.draw;
+    Object.assign(sp, {title: o.title, unit: o.unit, how: o.how + BTNOTE + ' Trục thời gian: các tuần thực hiện (từ ' + WS().weeks[0] + '), tín hiệu chốt sớm hơn 2 tuần.', controls: undefined});
+    sp.draw = c => { const w = WS(); if (!w) return old(c); const rs = w.by_score.rs_score;
+      const series = o.f.map(([k, lab, col, dash]) => { const raw = k.indexOf('.') > 0 ? (rs[k.split('.')[0]] || {})[k.split('.')[1]] : rs[k], v = wsAlign(raw); return v && v.some(isNum) ? {key: 'ws' + k, label: lab, color: col, dash, v: v.map(x => isNum(x) ? x * (o.scale || 1) : null)} : null; }).filter(Boolean);
+      if (!series.length) return miss('backtest.weekly_series chưa có ' + o.f.map(x => x[0]).join(', '));
+      return draw.line(c, {series, h: 300, fmt: o.fmt, zero: o.zero !== false, ref: o.ref, endLabels: false}); }; };
+  const P2 = v => nf(v, 1) + '%';
+  wsDef('BT01', {title: 'Lợi suất tương đối lũy kế theo quartile điểm RS', unit: '% lũy kế so với VN-Index · xấp xỉ nhân gộp', scale: 100, fmt: P2, f: ['q1', 'q2', 'q3', 'q4'].map(q => ['quartile_cum_excess.' + q, BTP[q][0], BTP[q][1]]), how: 'Lợi suất tương đối lũy kế của từng quartile ngành xếp theo điểm RS (Q1 là nhóm điểm cao nhất). Lũy kế là xấp xỉ nhân gộp.'});
+  wsDef('BT02', {title: 'Chênh lệch Q1 − Q4 lũy kế: gộp và ròng chi phí', unit: '% lũy kế', scale: 100, fmt: P2, f: [['spread_cum_gross', 'Gộp', '#2938A8'], ['spread_cum_net', 'Ròng chi phí', '#861C52']], how: 'Chênh lệch lợi suất lũy kế giữa quartile cao nhất và thấp nhất. Chi phí = 2 × 40bps × (turnover top + bottom), nên spread ròng thấp hơn nhiều so với gộp và khác công thức khứ hồi theo chu kỳ giữ của backtest.by_score.'});
+  wsDef('BT03', {title: 'Tỷ lệ thắng cuốn chiếu của quartile cao nhất', unit: '% tuần vượt benchmark · cửa sổ 26W và 52W', scale: 100, fmt: v => nf(v, 0) + '%', zero: false, ref: [{y: 50, label: '50%'}], f: [['win_rate_roll_26', '26 tuần', '#2938A8'], ['win_rate_roll_52', '52 tuần', '#59C5C8']], how: 'Tỷ lệ tuần quartile cao nhất vượt VN-Index trong cửa sổ trượt 26 và 52 tuần.'});
+  wsDef('BT04', {title: 'IC cuốn chiếu 26W và 52W', unit: 'Hệ số tương quan hạng', fmt: v => nf(v, 3), f: [['ic_roll_26', '26 tuần', '#2938A8'], ['ic_roll_52', '52 tuần', '#59C5C8']], how: 'Trung bình IC Spearman theo cửa sổ trượt: nếu thường xuyên quanh 0 thì điểm chưa có sức dự báo ổn định.'});
+  wsDef('BT05', {title: 'IC-IR cuốn chiếu 26W', unit: 'IC trung bình / độ lệch chuẩn IC', fmt: v => nf(v, 2), f: [['ic_ir_roll_26', 'IC-IR 26 tuần', '#2938A8']], how: 'Độ ổn định của IC trong cửa sổ trượt 26 tuần.'});
+  wsDef('BT06', {title: 'Information ratio của spread (cuốn chiếu 26W, quy năm)', unit: 'Lần', fmt: v => nf(v, 2), f: [['spread_ir_roll_26_ann', 'IR spread 26 tuần', '#2938A8']], how: 'Spread tuần Q1 − Q4 chia độ lệch chuẩn trong cửa sổ 26 tuần, quy năm.'});
+  wsDef('BT07', {title: 'Drawdown của chênh lệch Q1 − Q4', unit: '% từ đỉnh lũy kế', scale: 100, fmt: P2, f: [['drawdown_gross', 'Gộp', '#2938A8'], ['drawdown_net', 'Ròng chi phí', '#861C52']], how: 'Mức sụt giảm của đường spread lũy kế so với đỉnh trước đó.'});
+  wsDef('BT08', {title: 'Turnover nhóm cao nhất và thấp nhất', unit: '% danh mục đổi mỗi tuần', scale: 100, fmt: v => nf(v, 0) + '%', zero: false, f: [['turnover_top', 'Quartile cao nhất', '#2938A8'], ['turnover_bottom', 'Quartile thấp nhất', '#861C52']], how: 'Tỷ lệ ngành bị thay trong mỗi nhóm mỗi tuần; chi phí giao dịch tỷ lệ với turnover.'});
+  wsDef('BT09', {title: 'Chi phí giao dịch lũy kế (drag)', unit: '% lũy kế', scale: 100, fmt: P2, f: [['cost_cum_drag', 'Chi phí lũy kế', '#861C52']], how: 'Tổng chi phí giao dịch ước tính cộng dồn (2 × 40bps × turnover top + bottom mỗi tuần).'});
+
   // ---- cột nhóm theo danh mục (kỳ nắm giữ, năm) ----
   draw.cols = (c, o) => {
     const W = c.width(), H = c.H(o.h || 300), b = {l: 56, r: 16, t: 14, bb: 30}, w = W - b.l - b.r, h = H - b.t - b.bb, cats = o.cats, ser = o.series;
     const all = ser.flatMap(x => x.v).filter(isNum); if (!all.length) return {empty: 'Không có số liệu.'};
-    let lo = Math.min(0, ...all), hi = Math.max(0, ...all); if (hi === lo) hi = lo + 1;
-    const pad = (hi - lo) * .12; if (hi > 0) hi += pad; if (lo < 0) lo -= pad;
+    const sc = SI.nice(Math.min(0, ...all), Math.max(0, ...all), 5); let lo = sc.lo, hi = sc.hi; if (hi === lo) hi = lo + 1;
     const Y = v => b.t + (1 - (v - lo) / (hi - lo)) * h, f = o.fmt || (v => nf(v, 2)), gw = w / cats.length, bw = Math.min(46, gw * .7 / ser.length);
     let s = '';
-    const step = (hi - lo) / 5; [0, 1, 2, 3, 4, 5].forEach(k => { const v = lo + step * k; s += `<line x1="${b.l}" x2="${b.l + w}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--si-grid)"/><text x="${b.l - 7}" y="${(Y(v) + 4).toFixed(1)}" font-size="11" fill="var(--si-mute)" text-anchor="end">${esc(f(v))}</text>`; });
+    sc.t.forEach(v => { s += `<line x1="${b.l}" x2="${b.l + w}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--si-grid)"/><text x="${b.l - 7}" y="${(Y(v) + 4).toFixed(1)}" font-size="11" fill="var(--si-mute)" text-anchor="end">${esc(f(v))}</text>`; });
     s += `<line x1="${b.l}" x2="${b.l + w}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="var(--si-ink)" opacity=".6"/>`;
     cats.forEach((ct, i) => { const cx = b.l + gw * i + gw / 2; s += `<text x="${cx.toFixed(1)}" y="${H - 9}" font-size="12" font-weight="600" fill="var(--si-ink)" text-anchor="middle">${esc(ct)}</text>`;
       ser.forEach((x, k) => { const v = x.v[i]; if (!isNum(v)) return; const bx = cx - (ser.length * bw) / 2 + k * bw, y0 = Y(0), y1 = Y(v);
@@ -299,4 +324,5 @@
       s += `<text x="${b.l - 8}" y="${y + 19}" font-size="12" font-weight="600" fill="var(--si-ink)" text-anchor="end">${esc(x.label.length > (W < 500 ? 22 : 38) ? x.label.slice(0, W < 500 ? 21 : 37) + '…' : x.label)}</text><rect x="${(x.value >= 0 ? mid : mid - len).toFixed(1)}" y="${y + 5}" width="${len.toFixed(1)}" height="${rh - 10}" rx="3" fill="${x.color || '#2938A8'}"/><text x="${(x.value >= 0 ? mid + len + 5 : mid - len - 5).toFixed(1)}" y="${y + 19}" font-size="11.5" font-weight="650" fill="var(--si-ink)" text-anchor="${x.value >= 0 ? 'start' : 'end'}">${esc(o.fmt ? o.fmt(x.value) : nf(x.value, 1))}</text>`; });
     return {svg: s, H, W, i0: 0, i1: 0, cells: [], legend: [], tip: null, csv: () => ({head: ['Nhóm', 'Giá trị', 'Số mẫu'], rows: items.map(x => [x.label, +x.value.toFixed(4), x.n ?? ''])})};
   };
+  SI.helpers = {seriesOf, rowsOf, avgOf, miss, sortKeys, sortCtl, sectorCtl, lineOfMap, heatOfMap, multOfMap, barsOfMap, bumpOfRank, nmap, nf, pf};
 })();

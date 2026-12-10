@@ -4,7 +4,7 @@
 - macOS/Linux: `sh scripts/update_sector_intel.sh`
 - Windows: `powershell -File scripts\update_sector_intel.ps1`
 - Chỉ dựng lại từ cache, không gọi API: thêm `--no-fetch`; bỏ test: `--skip-tests`.
-- Chạy ở máy/runner **ở Việt Nam**: API VNDirect (`api-finfo.vndirect.com.vn`, `dchart-api`) có thể chặn IP nước ngoài (giống hồ EVN), nên không đưa vào GitHub/GitLab runner cloud.
+- Chạy ở máy/runner **ở Việt Nam**: API Widata (hostname kỹ thuật `api-finfo.vndirect.com.vn`, `dchart-api`) có thể chặn IP nước ngoài (giống hồ EVN), nên không đưa vào GitHub/GitLab runner cloud.
 
 ## Các bước (`scripts/update_sector_intel.py`)
 1. `build_sector_weekly.py` – tải gia tăng giá/khối ngoại/vốn hóa/chỉ số, ghi `weekly-stocks.json`, `coverage.json`.

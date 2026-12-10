@@ -1,4 +1,4 @@
-# Sector Intelligence: phương pháp (phiên bản 1.0.0)
+# Sector Intelligence: phương pháp (phiên bản 1.1.0)
 
 Engine: `scripts/build_sector_intel.py` đọc `data/sector-intel/weekly-stocks.json`, ghi `sector-intel.json` và `sector-intel.js` (`window.SECTOR_INTEL`). Mọi tham số nằm trong `methodology.params` của file xuất. Thiếu dữ liệu = `null`, không bao giờ 0. Test: `python tests/sector-intel.test.py`.
 
@@ -20,6 +20,7 @@ RelRet_k = (S_t/S_{t-k}) / (B_t/B_{t-k}) - 1, k in {1,4,13,26,52}. Điểm số 
 - LiquidityShare4W = GTGD 4W ngành / tổng các ngành (tổng = 100%/tuần); ShareChg4W (điểm %).
 - RelativeTradingValue = ADTV 4W / ADTV 13W liền trước (t-16..t-4), điều chỉnh số phiên.
 - Turnover = GTGD 4W / vốn hóa free-float (chỉ các mã primary có tỷ lệ; nếu không có free-float.json thì vốn hóa toàn bộ; null nếu thiếu vốn hóa), percentile 52W.
+- MF12 GTGD thỏa thuận (`series.negotiated`): ptval các mã primary_sector. Tuần t chỉ có giá trị khi mọi mã primary có GTGD khớp lệnh trong tuần đều có ptval (thiếu = null, không coi là 0). Có `value_weekly`, `value_4w`, `share_4w` (tỷ trọng ngành trong tổng thỏa thuận 4W, tổng 100%) và `pct_of_sector_trading_4w` = thỏa thuận / (khớp lệnh + thỏa thuận). Không vào Money Flow Score. Thỏa thuận mang tính block, dễ bị vài thương vụ chi phối; ptval = 0 trong nguồn được giữ là 0 thật (không phân biệt được với không có dữ liệu).
 - Khối ngoại ròng (fnet) báo riêng, không nằm trong score (theo spec).
 - Money Flow Score = 0.40 ShareChg4W + 0.25 RelTV + 0.20 TurnoverPct + 0.15 Persistence (percentile cross-section). Nếu thiếu một thành phần ở mọi tuần (vd turnover) thì trọng số được chuẩn hóa lại, ghi ở `params.mf_weights_effective`.
 
@@ -38,6 +39,7 @@ Breadth cấp ngành (outperform 4W/13W, abs>0 13W, trên MA10W/MA40W), tập tr
 ## Fundamental / Valuation
 - Valuation: P/E, P/B từ `weekly-stocks.json`; trung bình điều hòa equal-weight các mã đủ điều kiện có giá trị dương (loại lỗ), kèm coverage; percentile lịch sử 260 tuần chỉ dùng dữ liệu đến t (tối thiểu 104 quan sát).
 - Fundamental: từ `company-quarterly.json` (doanh thu, LNST, biên gộp). Không có ngày công bố thực nên quý khả dụng = cuối quý + 60 ngày (giả định bảo thủ, ghi trong limitations). Điểm = trung bình percentile của tăng trưởng doanh thu YoY, LNST YoY (chỉ khi cơ sở dương) và thay đổi biên gộp (không áp cho ngân hàng/chứng khoán/bảo hiểm); cần >= 2 thành phần. Không tính ROIC/op margin.
+- FV15 ROE và đòn bẩy (`fundamentals_extra`): từ `data/*-financials.json` (BCTC quý Widata), chỉ mã primary_sector có trong các file này, ngày khả dụng giả định như trên (cuối quý + 60 ngày). `roe_pct` = tổng LNST thuộc cổ đông mẹ 4 quý / vốn chủ bình quân (cuối kỳ và cùng kỳ năm trước, trừ NCI), cộng gộp theo ngành (pooled); `debt_to_equity` = (vay ngắn + dài hạn) / vốn chủ cuối kỳ. Loại mã vốn chủ <= 0, cần >= 2 mã. Ngân hàng/chứng khoán/bảo hiểm và ngành không có BCTC trong nguồn (agri, rubber, fertilizer, chloralkali): `unavailable_by_sector[key]` ghi lý do, mảng = null. Không đưa vào điểm Fundamental.
 
 ## Signals (thử nghiệm)
 Tín hiệu chỉ sinh từ tuần đầu có >= 8 ngành có điểm tổng hợp (cùng first_week của backtest, `signals` nhất quán với `backtest.event_study`) và khi mặt cắt có >= 8 ngành (>= 15 ngành với các tín hiệu dựa percentile/hạng: Emerging Leader, Liquidity Rotation, Triple Confirmation, Liquidity First, Fundamental Confirmation/Divergence, Valuation Stretch, Leadership Breakdown, Emerging Weakness). Emerging Leader = RS Score > 75 và hạng RS cải thiện >= 3 bậc trong 4W. Valuation Stretch = percentile P/E 5 năm > 90 (chỉ P/E, null thì không sinh tín hiệu; values ghi pct_pe, pct_basis) và RS >= 70. 14 loại: Emerging Leader, Leadership Breakout, Persistent Leader, Liquidity Rotation, Broad-based Strength, Triple Confirmation, Liquidity First, Price-Liquidity Divergence, Narrow Leadership, Fundamental Confirmation, Fundamental Divergence, Valuation Stretch, Leadership Breakdown, Emerging Weakness. Quy tắc định lượng ở `methodology.signal_definitions`. Sự kiện kích hoạt ở tuần đầu điều kiện đúng, cooldown 4 tuần. Mỗi sự kiện lưu forward relative return 1/4/13/26W: `fwd` (từ cuối tuần tín hiệu) và `fwd_exec` (từ cuối tuần kế tiếp, dùng cho event study). Tất cả gắn `exploratory`. Quy tắc và ngưỡng do người xây đặt ra, chưa kiểm định độc lập.
@@ -46,9 +48,13 @@ Weekly insights: tối đa 5 mục/tuần, dựa trên thay đổi so với tu�
 ## Backtest
 Chỉ dùng tuần hoàn chỉnh. Tín hiệu chốt cuối tuần t, vào lệnh cuối tuần t+1 (thực hiện sớm nhất tuần kế tiếp, không dùng lợi suất tuần t+1 hay giá trong tuần t). Lợi suất = relative return ngành vs VNINDEX qua h in {1,4,13,26}. Quartile spread (top - bottom quartile ngành), IC Spearman, t-stat Newey-West (HAC, lag max(4,h)), block bootstrap CI 95% (khối 4 tuần, seed cố định), chi phí 25 bps + trượt giá 15 bps mỗi chiều (spread ròng trừ 2 chân x khứ hồi cho mỗi chu kỳ giữ h), tách in-sample/out-of-sample (40% cuối là hold-out; trọng số cố định theo spec, không tối ưu), walk-forward IC theo năm (h=4), so sánh RS-only vs composite, event study theo loại tín hiệu. Không đủ dữ liệu thì `{unavailable:true, reason}`.
 
+### Chuỗi tuần (`backtest.weekly_series`)
+Mảng song song theo `weeks` (tuần THỰC HIỆN e = t+2: lợi suất h=1 kiếm được từ cuối t+1 đến cuối t+2; `signal_weeks` = t). Hai bộ `by_score.rs_score` / `ms_score`. Quartile q1 = top, q4 = bottom theo điểm tại t; `quartile_cum_excess` (BT01, nhân gộp lợi suất tương đối tuần, xấp xỉ), `spread_weekly` / `spread_cum_gross` / `spread_cum_net` (BT02), `win_rate_roll_26/52` (BT03/04, tỷ lệ tuần spread > 0), `ic_weekly`, `ic_roll_26/52` (BT05), `ic_ir_roll_26` và `spread_ir_roll_26_ann` (BT06), `drawdown_gross/net` (BT07), `turnover_top/bottom` (BT08, tỷ lệ mã mới vào so với tuần trước), `cost_weekly`, `cost_cum_drag` (BT09; chi phí tuần = 2 x 40bps x (turnover top + turnover bottom), tuần đầu không có turnover nên net/chi phí null). Tuần thiếu quan sát = null, rolling cần đủ cửa sổ liên tiếp; không điền 0. Test chống look-ahead (cắt dữ liệu sau T thì chuỗi tại tuần <= T không đổi). Net spread ở đây là chuỗi tuần có chi phí theo turnover thực, khác công thức khứ hồi theo chu kỳ giữ h của `by_score`.
+
 ## Hạn chế
 - Chỉ ~20 ngành nên IC/spread có sai số lớn; kết quả backtest mang tính tham khảo, quan sát chồng lấn khi h > 1.
-- Tập mã theo ngành là rổ hiện tại (survivorship bias); điều chỉnh adClose theo nguồn VNDirect.
+- Tập mã theo ngành là rổ hiện tại (survivorship bias); điều chỉnh adClose theo nguồn Widata.
 - Free-float là snapshot hiện tại (không point-in-time), vốn hóa lịch sử x tỷ lệ hiện tại; có thể lệch ở các mã đổi cơ cấu sở hữu. Khối ngoại không vào score.
 - Ngành thanh khoản thấp (bia, một số ngành khác) có ít mã đủ điều kiện: index null hoặc `low_coverage`.
+- ROE/đòn bẩy chỉ có cho ~21 ngành có BCTC; chuỗi tuần backtest h=1 chồng lấn bằng 0 nhưng chi phí tuần cao (turnover ~30%/tuần) nên net spread rất thấp.
 - Fundamental dùng ngày công bố giả định; P/E, P/B equal-weight harmonic.
