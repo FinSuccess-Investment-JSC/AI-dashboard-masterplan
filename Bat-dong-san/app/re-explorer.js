@@ -16,6 +16,8 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const fin = v => typeof v === 'number' && Number.isFinite(v);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+// số chữ số thập phân của nhãn trục theo bước chia (tránh nhãn 0 0 0 khi giá trị nhỏ)
+const axd = t => { const s = t && t.length > 1 ? Math.abs(t[1].value - t[0].value) : 1; return s >= 1 ? 0 : s >= 0.1 ? 1 : 2; };
 const nf = (v, d = 0) => fin(v) ? v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d}) : '—';
 const pf = (v, d = 1) => fin(v) ? nf(v * 100, d) + '%' : '—';
 const xf = (v, d = 1) => fin(v) ? nf(v, d) + 'x' : '—';
@@ -515,7 +517,7 @@ function mkChart(title, unit, labels, sets, opt = {}) {
   const c = card(title, unit, '<div class="rx-plot"><canvas></canvas></div>', opt.src || null);
   later(c, cv => new Chart(cv, {data: {labels, datasets: sets}, options: {maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
     plugins: {legend: {position: 'bottom', labels: {boxWidth: 10, font: {size: 11}}}, tooltip: {filter: t => fin(t.raw), callbacks: {label: t => `${t.dataset.label}: ${opt.pct ? pf(t.raw) : opt.x ? xf(t.raw) : nf(t.raw, opt.d || 0)}`}}},
-    scales: {x: {stacked: !!opt.stacked, ticks: {maxRotation: 0, autoSkip: true, font: {size: 11}}}, y: {stacked: !!opt.stacked, grid: {color: '#EEF0F6'}, ticks: {callback: v => (opt.pct ? nf(v * 100) + '%' : nf(v))}}, ...(opt.y1 ? {y1: {position: 'right', grid: {display: false}, ticks: {callback: v => (opt.y1x ? nf(v, 1) + 'x' : pf(v, 0))}}} : {})}}}));
+    scales: {x: {stacked: !!opt.stacked, ticks: {maxRotation: 0, autoSkip: true, font: {size: 11}}}, y: {stacked: !!opt.stacked, grid: {color: '#EEF0F6'}, ticks: {callback: (v, i, ticks) => (opt.pct ? nf(v * 100) + '%' : nf(v, opt.x ? axd(ticks) : 0))}}, ...(opt.y1 ? {y1: {position: 'right', grid: {display: false}, ticks: {callback: v => (opt.y1x ? nf(v, 1) + 'x' : pf(v, 0))}}} : {})}}}));
   return c;
 }
 const bar = (label, data, color, extra = {}) => ({type: 'bar', label, data, backgroundColor: color, borderColor: color, ...extra});
