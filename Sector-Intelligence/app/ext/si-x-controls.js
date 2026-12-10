@@ -27,7 +27,7 @@
     return rows.sort(function (a, b) { return cmp(a, b) || (a.k < b.k ? -1 : 1); }).slice(0, n).map(function (x) { return x.k; });
   }
   /* selectSectors(D, {mode, topN, custom, history}) ->
-     {keys: ngành hiển thị (top-N hiện tại), weekIdx, perWeek(i): ngành thuộc top-N tại tuần i (Historical Leadership),
+     {keys: ngành hiển thị (top-N hiện tại), weekIdx, perWeek(i): ngành thuộc top-N tại tuần i (Dẫn đầu theo từng thời điểm),
       history: 'Historical'|'Current', note}
      'Current': vẽ ngược lịch sử cho đúng nhóm hiện tại (survivor view, ghi rõ); 'Historical': nhóm đổi theo từng tuần (không look-ahead). */
   function selectSectors(D, o) {
@@ -49,7 +49,7 @@
 
   /* ---- DOM ---- */
   var LAB = {timeRange: 'Khung thời gian', rsWindow: 'Cửa sổ RS', smoothing: 'Làm mượt', metricMode: 'Chuẩn hóa', sectorMode: 'Chọn ngành', rawOverlay: 'Đường raw mờ'};
-  var VN = {Leaders: 'Dẫn đầu', Laggards: 'Tụt hậu', Improving: 'Cải thiện', Deteriorating: 'Xấu đi', Custom: 'Tùy chọn', Historical: 'Lịch sử theo tuần', Current: 'Nhóm hiện tại', Off: 'Tắt', On: 'Bật', Composite: 'Composite (4/13/26W)', Raw: 'Raw', 'Z-score': 'Z-score', Percentile: 'Percentile', Rank: 'Rank'};
+  var VN = {Leaders: 'Dẫn đầu', Laggards: 'Tụt hậu', Improving: 'Cải thiện', Deteriorating: 'Xấu đi', Custom: 'Tùy chọn', Historical: 'Lịch sử theo tuần', Current: 'Nhóm hiện tại', Off: 'Tắt', On: 'Bật', Composite: 'Tổng hợp (4/13/26 tuần)', Raw: 'Số gốc', 'Z-score': 'Điểm chuẩn hóa (Z)', Percentile: 'Phân vị', Rank: 'Hạng'};
   function seg(id, key, S) {
     return '<div class="f" data-x="' + key + '"><span>' + LAB[key] + '</span><div class="seg" id="' + id + '" role="group" aria-label="' + LAB[key] + '">' + S.OPTIONS[key].map(function (v) { return '<button type="button" data-k="' + key + '" data-v="' + esc(v) + '" aria-pressed="' + (S.get(key) === v) + '">' + esc(VN[v] || v) + '</button>'; }).join('') + '</div></div>';
   }

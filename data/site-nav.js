@@ -4,7 +4,7 @@
 window.FS_SITE_NAV = {
   version: '2026-12-10',
   groups: [
-    {title: 'Ngành', key: 'sectorintel', short: 'Sector Intelligence', hint: 'Sector Intelligence – sức mạnh và luân chuyển ngành', items: [
+    {title: 'Ngành', key: 'sectorintel', short: 'Sức mạnh & luân chuyển ngành', hint: 'Sức mạnh và luân chuyển ngành theo tuần', items: [
       {key: 'bank', label: 'Ngân hàng', icon: 'bank'},
       {key: 'securities', label: 'Chứng khoán', icon: 'candle'},
       {key: 'insurance', label: 'Bảo hiểm', icon: 'shield'},

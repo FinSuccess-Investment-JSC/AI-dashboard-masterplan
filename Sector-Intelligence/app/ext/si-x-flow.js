@@ -188,7 +188,7 @@
       if (!cn || !k) return miss('chưa nạp được flowbreadth.json (liquidity_robustness.concentration)');
       var sc = met === 'hhi' ? 1 : 100, ser = [];
       ['ffcw', 'cap15'].forEach(function (v) { var a = cn[v] && cn[v][met] && cn[v][met][k]; if (a) ser.push({key: v, label: v === 'ffcw' ? 'FF-CW' : 'Trần 15%', color: v === 'ffcw' ? '#1D2678' : '#59C5C8', v: a.map(function (x) { return isNum(x) ? x * sc : null; })}); });
-      var n = ec && ec[k]; if (n) ser.push({key: 'ew', label: 'Equal-weight', color: '#8B93A7', dash: '4 3', v: n.map(function (x) { return isNum(x) && x > 0 ? (met === 'hhi' ? 10000 : (met === 'top1_weight' ? 100 : 300)) / x : null; })});
+      var n = ec && ec[k]; if (n) ser.push({key: 'ew', label: 'Trọng số bằng nhau', color: '#8B93A7', dash: '4 3', v: n.map(function (x) { return isNum(x) && x > 0 ? (met === 'hhi' ? 10000 : (met === 'top1_weight' ? 100 : 300)) / x : null; })});
       ser.forEach(function (s) { if (met === 'top3_weight' && s.key === 'ew') s.v = s.v.map(function (v, i) { return isNum(v) && isNum(n[i]) ? Math.min(100, 300 / n[i]) : null; }); });
       if (!ser.length) return miss('ngành đã chọn chưa có chuỗi tập trung');
       return SI.draw.line(c, {series: ser, h: 300, fmt: function (v) { return met === 'hhi' ? SI.nf(v, 0) : SI.nf(v, 0) + '%'; }, fixed: met === 'hhi' ? null : [0, 100]});
@@ -245,7 +245,7 @@
       return SIx().draw.line(c, {series: [{key: 'top', label: 'Quintile mạnh nhất', color: '#2E9E5B', v: smbAlign(S, s.cum_top)}, {key: 'bot', label: 'Quintile yếu nhất', color: '#D64545', v: smbAlign(S, s.cum_bottom)}], h: 320, zero: true, fmt: pc(0), unitLabel: (p.prov ? 'Provisional · ' : '') + cf.label});
     }});
   smbMulti('XS02', 'Rolling IC theo cách làm mượt', 'Tương quan hạng Spearman giữa điểm RS và relative return kỳ sau · trượt 26 tuần', 'IC > 0 nghĩa là ngành xếp cao có xu hướng vượt thị trường ở kỳ sau.', 'ic_roll_26', {zero: true, fmt: function (v) { return SIx().nf(v, 2); }});
-  smbMulti('XS03', 'Rolling spread top - bottom', 'Chênh lệch relative return mỗi tuần giữa nhóm mạnh và yếu · trung bình trượt 26 tuần', 'Spread dương là nhóm mạnh vượt nhóm yếu.', 'spread_roll_26', {zero: true, fmt: pc(2)});
+  smbMulti('XS03', 'Chênh lệch nhóm mạnh − nhóm yếu (trung bình trượt)', 'Chênh lệch relative return mỗi tuần giữa nhóm mạnh và yếu · trung bình trượt 26 tuần', 'Spread dương là nhóm mạnh vượt nhóm yếu.', 'spread_roll_26', {zero: true, fmt: pc(2)});
   smbMulti('XS04', 'Tỷ lệ tuần nhóm mạnh thắng nhóm yếu', 'Rolling win rate · trượt 26 tuần · 50% = ngang nhau', 'Win rate trên 50% nghĩa là nhóm mạnh thắng nhiều tuần hơn thua trong cửa sổ.', 'win_rate_roll_26', {fmt: pc(0), ref: [{y: .5, label: '50%'}]});
   smbMulti('XS05', 'Mức đổi danh mục của nhóm top', 'Rolling turnover · % ngành trong nhóm top đổi mỗi tuần · trượt 26 tuần', 'Làm mượt càng mạnh thì danh sách top càng ít đổi; turnover thấp giảm chi phí nhưng có thể chậm tín hiệu.', 'turnover_roll_26', {fmt: pc(0)});
   smbMulti('XS06', 'Sụt giảm của chiến lược top - bottom', 'Drawdown so với đỉnh lũy kế của spread, sau chi phí 40 bps/chiều', 'Mức sụt giảm từ đỉnh lũy kế của spread top - bottom; dùng để so độ êm giữa các cách làm mượt. Chọn "trước chi phí" để xem chênh lệch do phí.', function (c) { return c.ctl.basis === 'gross' ? 'drawdown_gross' : 'drawdown_net'; }, {zero: true, fmt: pc(0), controls: [{id: 'basis', label: 'Chi phí', opts: function () { return [['net', 'Sau chi phí'], ['gross', 'Trước chi phí']]; }}]});

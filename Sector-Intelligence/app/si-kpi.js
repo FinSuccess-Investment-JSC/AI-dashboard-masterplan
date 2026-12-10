@@ -62,13 +62,13 @@
     const out = [], V = D && D.valuation, pe = V && V.pe; if (!pe) return out;
     const es = entries(pe).filter(x => x[1] > 0), srt = es.slice().sort((a, b) => a[1] - b[1]);
     if (srt.length) { const med = srt[Math.floor(srt.length / 2)][1]; out.push(['P/E trung vị các ngành', nf(med, 1) + ' lần', '', srt.length + ' ngành có P/E']); out.push(['P/E thấp nhất', nm(srt[0][0]), nf(srt[0][1], 1) + ' lần', '']); out.push(['P/E cao nhất', nm(srt[srt.length - 1][0]), nf(srt[srt.length - 1][1], 1) + ' lần', '']); }
-    const pp = V.pct_pe ? SI.pct100Of(V.pct_pe) : null, pe2 = pp ? entries(pp) : []; if (pe2.length) { const d = best(pe2, -1); out.push(['Rẻ nhất so với lịch sử', nm(d[0]), 'P' + nf(d[1], 0), 'percentile P/E']); }
+    const pp = V.pct_pe ? SI.pct100Of(V.pct_pe) : null, pe2 = pp ? entries(pp) : []; if (pe2.length) { const d = best(pe2, -1); out.push(['Rẻ nhất so với lịch sử', nm(d[0]), 'P' + nf(d[1], 0), 'phân vị P/E']); }
     return out;
   };
   SI.kpis.bt = () => {
     const b = D && D.backtest; if (!b || b.unavailable || !b.by_score) return [];
     const r = (b.by_score.rs_score || {})['4'], r13 = (b.by_score.rs_score || {})['13'], out = [], f = r && r.full, f13 = r13 && r13.full;
-    if (f && isNum(f.ic_mean)) out.push(['IC Spearman 4W (RS)', nf(f.ic_mean, 3), '', 'trung bình toàn mẫu']);
+    if (f && isNum(f.ic_mean)) out.push(['Tương quan hạng IC 4 tuần (điểm RS)', nf(f.ic_mean, 3), '', 'trung bình toàn mẫu']);
     if (f && isNum(f.ic_ir)) out.push(['IC-IR 4W (RS)', nf(f.ic_ir, 2), '', 'độ ổn định của IC']);
     if (f13 && isNum(f13.hit_rate)) out.push(['Tỷ lệ thắng quartile cao nhất', nf(f13.hit_rate * 100, 0) + '%', '', 'kỳ 13W, so với VN-Index']);
     if (f13 && isNum(f13.spread_net_mean)) out.push(['Chênh lệch ròng chi phí 13W', sg(f13.spread_net_mean * 100, 2) + '%', '', 'quartile trên − dưới']);
