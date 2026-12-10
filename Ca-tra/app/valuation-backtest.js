@@ -466,13 +466,14 @@ function build(host) {
     const vs = m === evMetric() ? curVS(pNow) : null, cs = lastCycle(), cell = vs && cs ? cellOf(vs, cs, h) : null, low = cellLow(cell);
     const q = cell ? (relKey(cell) ? REL[relKey(cell)] : evInfo()[0]) : '', qn = cell && fin(cell.n) ? `n=${nf(cell.n, 0)}${fin(cell.episodes) ? ', ' + nf(cell.episodes, 0) + ' đợt' : ''}` : '';
     const state = vs ? `${VSN[vs] || vs} × ${CSN[cs] || cs || 'N/A'} · ${hl(h)}` : 'chưa có ma trận định giá × pha';
-    const dist = vc && fin(vc.pct) && fin(pNow) ? pNow - vc.pct : null;
-    parent.append(el('div', 'vbt-kpis vbt-k5', [
+    const rbk = (D.buckets?.[m]?.[S2.win]?.[h]?.full || []).filter(r => fin(r.lo) && fin(r.hi)), rb = fin(pNow) ? rbk.find(r => pNow >= r.lo && (pNow < r.hi || r.hi >= 100)) : null;
+    parent.append(el('div', 'vbt-kpis ' + (low || !fin(cell?.mean_ex) ? 'vbt-k4' : 'vbt-k5'), [
       tile(esc(mname(m)) + ' hiện tại', mfmt(m, arr[n - 1]), esc(dmy(SER.dates[n - 1])) + (fin(SER.coverage?.[n - 1]) ? ` · phủ vốn hóa ${pf(P(SER.coverage[n - 1]), 0)}` : '') + (fin(arr[n - 1]) ? '' : ' · không xác định'), 'Bội số gộp tại ngày gần nhất'),
       tile('Percentile', fin(pNow) ? 'P' + nf(pNow, 0) : 'N/A', `cửa sổ ${WIN.find(w => w[0] === S2.win)[1]} · chỉ dữ liệu đến ngày này`, 'Percentile cuốn chiếu điểm-thời-gian'),
-      tile('Tới ngưỡng cheap đã kiểm chứng', fin(dist) ? (dist <= 0 ? 'Đã vào vùng' : '+' + nf(dist, 0) + ' đ.p.') : 'N/A', vc && fin(vc.pct) ? `ngưỡng P${nf(vc.pct, 0)}${fin(vc.value) ? ' (' + mfmt(evMetric(), vc.value) + ')' : ''} · ${esc(evInfo()[0])}` : `chưa có ngưỡng đã kiểm chứng · ${esc(evInfo()[0])}`, 'Khoảng cách percentile tới ngưỡng cheap validated; N/A khi engine chưa kiểm chứng được'),
-      tile(`Excess có điều kiện ${hl(h)}`, !low && fin(cell?.mean_ex) ? pf(R(cell.mean_ex), 1) : 'N/A', low ? `${esc(state)} · ${qn ? qn + ' · ' : ''}thiếu mẫu` : `${esc(state)} · ${qn} · ${esc(q)}`, 'Trung bình excess so benchmark, ô hiện tại của ma trận 5×4'),
-      tile(`Win rel ${hl(h)}`, !low && fin(cell?.win_rel) ? pf(P(cell.win_rel), 0) : 'N/A', low ? 'thiếu mẫu' : `${fin(cell.dd_prob15) ? 'giảm >15%: ' + pf(P(cell.dd_prob15), 0) + ' · ' : ''}${qn}`, 'Xác suất vượt benchmark, kèm xác suất giảm sâu cùng ô')].join('')));
+      tile(`Win rate ${hl(h)} ở vùng hiện tại`, rb && fin(rb.win) ? pf(P(rb.win), 0) : 'N/A', rb && fin(rb.win) ? `${esc(rb.b)} · n=${nf(rb.n, 0)}${fin(rb.ep) ? ', ' + nf(rb.ep, 0) + ' đợt' : ''}${fin(rb.base) ? ' · nền ' + pf(P(rb.base), 0) : ''}${(rb.n || 0) < 8 ? ' · mẫu mỏng' : ''}` : 'chưa có số liệu vùng này', 'Tỷ lệ lần giá tăng sau kỳ hạn đã chọn mỗi khi định giá ở cùng vùng percentile, trong lịch sử (trong mẫu, quan sát chồng lấn)'),
+      ...(low || !fin(cell?.mean_ex) ? [tile('Bằng chứng', esc((D.evidence?.class || 'N/A').replace('Insufficient Evidence', 'Chưa đủ')), `${vc && fin(vc.pct) ? 'đã có ngưỡng rẻ P' + nf(vc.pct, 0) : 'chưa có ngưỡng đã kiểm chứng'}${qn ? ' · ô hiện tại ' + qn : ''}${low ? ' · thiếu mẫu' : ''}`, 'Chưa đủ mẫu độc lập để coi vùng định giá là tín hiệu; đọc win rate như mô tả lịch sử')]
+        : [tile(`Excess có điều kiện ${hl(h)}`, pf(R(cell.mean_ex), 1), `${esc(state)} · ${qn} · ${esc(q)}`, 'Trung bình excess so benchmark, ô hiện tại của ma trận 5×4'),
+          tile(`Win rel ${hl(h)}`, fin(cell.win_rel) ? pf(P(cell.win_rel), 0) : 'N/A', `${fin(cell.dd_prob15) ? 'giảm >15%: ' + pf(P(cell.dd_prob15), 0) + ' · ' : ''}${qn}`, 'Xác suất vượt benchmark, kèm xác suất giảm sâu cùng ô')])].join('')));
   }
 
   // ---------- 2. Return response ----------
