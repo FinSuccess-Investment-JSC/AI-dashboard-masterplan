@@ -99,3 +99,21 @@ html[data-theme=dark] .rx-sel,html[data-theme=dark] .rx-kpi,html.dark .rx-sel,ht
 .rx-map{position:relative;z-index:0;isolation:isolate}
 .rx-proj td:nth-child(2){min-width:190px}.rx-proj td:nth-child(3){min-width:130px}
 .rx-card>.rx-h,.rx-card>h4{padding-right:36px}
+/* Làm gọn: khối không có số thu thành thẻ mỏng một dòng; thanh độ phủ dữ liệu; mã ít dữ liệu trong selector */
+.rx-thin-card{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-height:0;max-height:none;margin:0 0 8px;padding:6px 12px;border:1px dashed var(--fs-line,#dce1e9);border-radius:10px;background:#FAFBFE;font:500 12.5px Inter,Arial,sans-serif;color:#596272;min-width:0;line-height:1.35}
+.rx-thin-card b{font-weight:650;font-size:13px;color:#1D2678}.rx-thin-card .rx-flag{margin-left:2px}
+.rx-thin-n{color:#596272}.rx-thin-card small{font-size:11.5px;color:#7a8396}
+.rx-thin-card .rx-seg{margin-left:auto}.rx-thin-card .rx-seg button{padding:2px 8px;font-size:12px}
+.rx-thinrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 10px;margin:0 0 12px}
+.rx-thinrow>.rx-thin-card{margin:0}
+.rx-cov{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;padding:6px 10px;border:1px solid var(--fs-line,#dce1e9);border-radius:12px;background:#fff}
+.rx-cov-t{font:700 10.5px Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#596272;margin-right:4px}.rx-cov-t b{color:#1D2678}
+.rx-cov-i{display:inline-flex;gap:5px;align-items:center;border-radius:999px;padding:2px 9px;font:600 12px Inter,Arial,sans-serif;white-space:nowrap}
+.rx-cov-i i{font-style:normal;font-weight:700}
+.rx-cov-i.rx-y{background:#F0F3FF;color:#1D2678}.rx-cov-i.rx-n{background:#F5F6F9;color:#8a93a8}
+.rx-tk.rx-lo::after{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#B3BDE8;margin:0 0 6px 3px;vertical-align:middle}
+.rx-tk.rx-lo[aria-selected=true]::after{background:#FFD45D}
+.rx-tk.rx-lo:not([aria-selected=true]){color:#6b7488}
+html[data-theme=dark] .rx-thin-card,html.dark .rx-thin-card,html[data-theme=dark] .rx-cov,html.dark .rx-cov{background:#161616;border-color:#2A2A2A}
+@media (max-width:480px){.rx-thinrow{grid-template-columns:minmax(0,1fr)}.rx-thin-card{padding:6px 10px}.rx-cov{gap:5px}}
+.rx-split:has(>.rx-thin-card){grid-template-columns:minmax(0,1fr);gap:8px}.rx-split:has(>.rx-thin-card)>.rx-thin-card .rx-seg{margin-left:auto}
