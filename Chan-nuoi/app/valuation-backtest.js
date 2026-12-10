@@ -636,7 +636,7 @@ function build(host) {
   }
   new MutationObserver(() => { clearTimeout(build.t); build.t = setTimeout(() => { if (sect.isConnected) render(); }, 60); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
   legacy.addEventListener('toggle', () => { if (legacy.open) renderLegacy(); });
-  host.after(sect); press(); render();
+  (host.parentNode && host.parentNode.querySelector(':scope > .pv-wrap, :scope > .of-wide') || host).before(sect); press(); render();
   return true;
 }
 

@@ -89,7 +89,7 @@ COMPANIES = [
     {'ticker': 'PGV', 'group': 'gas', 'mixed': True, 'note': 'Khí Phú Mỹ ~2.540 MW; than Vĩnh Tân 2, Mông Dương 1 ~2.324 MW; thủy điện Buôn Kuốp 586 MW'},
     {'ticker': 'REE', 'group': 'hydro', 'mixed': True, 'note': 'Xếp thủy điện theo yêu cầu người dùng 10/12/2026; còn cơ điện lạnh, bất động sản, nước; hợp nhất VSH, liên kết TMP, CHP'},
     {'ticker': 'HDG', 'group': 'hydro', 'mixed': True, 'note': 'Thủy điện là mảng công suất lớn nhất; có điện mặt trời, gió và bất động sản (xếp thủy điện 10/12/2026)'},
-    {'ticker': 'PC1', 'group': 'diversified', 'note': 'Xây lắp, năng lượng, khu công nghiệp'},
+    {'ticker': 'PC1', 'group': 'hydro', 'mixed': True, 'note': 'Xếp thủy điện theo công suất vận hành lớn nhất (thủy điện 169 MW, gió 144 MW), được người dùng duyệt 10/12/2026; năng lượng chỉ khoảng 14% doanh thu, còn xây lắp, niken, khu công nghiệp. Rủi ro: giá PC1 chạy chủ yếu theo mảng khác'},
     {'ticker': 'TV2', 'group': 'epc', 'note': 'Tư vấn, tổng thầu EPC nguồn và lưới'},
     {'ticker': 'GEX', 'group': 'epc', 'note': 'Thiết bị điện (GELEX Electric) và đa ngành'},
 ]
