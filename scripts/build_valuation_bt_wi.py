@@ -134,6 +134,35 @@ def num(x):
 PIT_LAG_DAYS = 45
 
 
+def wi_quality_flags(lag=PIT_LAG_DAYS):
+    """Cờ PIT / free-float / rổ đầu tư được cho nguồn Wi, cùng khóa với nguồn VNDirect (data_quality.pit, .free_float, .investable_basket).
+    Chỉ ghi điều Wi cung cấp thật: không có ngày công bố từng mã/quý (chỉ có chuỗi cấp ngành), nên PIT là ước lượng trễ cố định (cấp 3)."""
+    return {
+        'pit': {'grade': 3, 'announce_date_quality': 'none_estimated_lag', 'pit_lag_days': lag, 'availability_label': 'estimated_availability',
+                'available_at_rule': 'available_at = ngày phiên + %d ngày: LN và VCSH dùng tại ngày t là của phiên <= t-%d; không có announce_date thực' % (lag, lag),
+                'announce_date': 'unavailable',
+                'reason': 'Chuỗi WiData (bản nạp 2026) là số mới nhất chiếu về quá khứ, không có ngày công bố thực của từng mã/quý; P/E, P/B, ROE chỉ dựng lại với độ trễ %d ngày. Chỉ dùng mô tả/độ nhạy.' % lag},
+        'free_float': {'available': False, 'status': 'unavailable',
+                       'note': 'Không có free-float lịch sử. Wi chỉ cho chuỗi cấp ngành (không có thành phần theo ngày); tỷ lệ sở hữu nhà nước/nước ngoài của Wi, nếu có, chỉ là ảnh chụp hiện tại nên không kéo ngược thành free-float PIT. Trọng số = vốn hóa ngành Wi, không phải free-float.'},
+        'investable_basket': {'available': False, 'status': 'unavailable',
+                              'note': 'Không có rổ thanh khoản (GTGD từng mã) vì Wi chỉ cho chuỗi cấp ngành; không kiểm được số mã đủ thanh khoản.'},
+    }
+
+
+def patch_all():
+    """Bổ sung pit/free_float/investable_basket vào mọi input/*_wi.json còn thiếu, KHÔNG đổi số liệu; giữ pit hiện có nếu đã có."""
+    for f in sorted(OUT.parent.glob('*_wi.json')):
+        j = json.loads(f.read_text(encoding='utf-8'))
+        dq = j.setdefault('data_quality', {})
+        fl = wi_quality_flags()
+        ch = [k for k in fl if k not in dq or (k == 'pit' and 'pit_lag_days' not in dq[k])]
+        for k in ch:
+            dq[k] = fl[k]
+        if ch:
+            f.write_text(json.dumps(j, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n', encoding='utf-8', newline='\n')
+        print(f.name, 'thêm', ch)
+
+
 def build():
     contract, ratio, price, vni_wi, used = load()
     dates = sorted(set(price) & set(ratio))
@@ -218,6 +247,7 @@ def build():
         'data_quality': {
             'pit_method': 'Wi không có ngày công bố và ghi LN quý mới ngay ngày cuối quý; P/E, P/B, ROE dựng lại với LN và VCSH trễ %d ngày (quy tắc thận trọng theo hạn công bố BCTC quý), vốn hóa theo ngày. Chưa dùng ngày công bố thực của từng mã. Rổ theo phân ngành Wi (sector_id 384), không phải rổ dashboard.' % PIT_LAG_DAYS,
             'pit_check': pit_check_txt,
+            **wi_quality_flags(),
             'survivorship': 'Chưa rõ: Wi không công bố thành phần ngành theo ngày nên không kiểm được mã đã hủy niêm yết/chuyển ngành có nằm trong chuỗi lịch sử hay không; rổ theo phân ngành Wi hiện hành.',
             'basket': 'Rổ theo phân ngành Wi (sector_id 384, cấp 3), khác rổ của dashboard Điện (nguồn VNDirect) – dùng để đối chiếu, không thay thế.',
             'missing_fields': ['constituents', 'tr', 'px_ew', 'px_liq', 'adtv20', 'adtv60', 'n', 'pe_pos', 'pe_median', 'pb_median', 'pe_ew', 'pb_ew', 'pe_liq', 'pb_liq', 'eps_growth_yoy', 'n_const', 'n_neg_earn', 'n_neg_equity', 'vni_pe', 'vni_pb', 'coverage'],
@@ -235,7 +265,9 @@ def build():
 
 
 if __name__ == '__main__':
-    if '--pit' in sys.argv:
+    if '--patch-all' in sys.argv:
+        patch_all()
+    elif '--pit' in sys.argv:
         c, ratio, price, vni, used = load()
         for o in qend_offsets(pit_check(ratio)[0]):
             print(o)

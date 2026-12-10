@@ -98,3 +98,71 @@ def test_bootstrap_blocks_keep_month_vectors():
 
 def test_net_cost():
     assert math.isclose(rs.net(0.0), (1 - .0015) * (1 - .0025) - 1)
+
+
+def _rand_panel(S=8, T=70, seed=3):
+    rng = np.random.default_rng(seed)
+    V = np.cumprod(1 + rng.normal(0.005, .04, T)) * 100
+    rm = V[1:] / V[:-1] - 1
+    P = np.zeros((S, T)); P[:, 0] = 100
+    for s in range(S):
+        P[s, 1:] = 100 * np.cumprod(1 + (0.5 + s * 0.2) * rm + rng.normal(0, .02, T - 1))
+    return P, V
+
+
+def test_resid_no_lookahead_and_na():
+    P, V = _rand_panel()
+    k = 50
+    base = rs.resid_12_1(P[0], V, k)
+    P2, V2 = P.copy(), V.copy()
+    P2[:, k:] *= 3; V2[k:] *= 2  # đổi giá từ tháng k trở đi
+    assert math.isclose(base, rs.resid_12_1(P2[0], V2, k))
+    assert np.isnan(rs.resid_12_1(P[0], V, 20))  # < 30 cặp
+    assert np.isnan(rs.resid_12_1(P[0], V, 5))
+
+
+def test_resid_removes_beta():
+    # ngành = 1.5 * thị trường (log) -> residual momentum ~ 0 dù M12_1 thô khác 0
+    rng = np.random.default_rng(5)
+    rm = rng.normal(0.01, .05, 69)
+    V = 100 * np.exp(np.concatenate([[0], np.cumsum(rm)]))
+    P = 100 * np.exp(np.concatenate([[0], np.cumsum(1.5 * rm)]))
+    assert abs(rs.resid_12_1(P, V, 60)) < 1e-9
+    assert abs(rs.m12_1(P, V, 60)) > 0.01
+
+
+def test_tail_stats_known():
+    t = rs.tail_stats(list(range(1, 101)))  # 1..100
+    assert t['n'] == 100 and math.isclose(t['cvar5'], 3.0) and math.isclose(t['q25'], 25.75)
+    assert rs.tail_stats([]) is None
+
+
+def test_tail_block_na_when_small():
+    Em = np.arange(10, dtype=float).reshape(1, 10)
+    out = rs.tail_block_for(Em, np.ones((1, 10)), 6)
+    assert out['status'] == 'N/A'
+
+
+def test_tail_block_conditional_and_ci():
+    rng = np.random.default_rng(2)
+    Em = rng.normal(0, 5, (3, 60))
+    on = (rng.random((3, 60)) > .5).astype(float)
+    out = rs.tail_block_for(Em, on, 6)
+    assert out['status'] == 'ok' and out['n_all'] == 180 and out['n_rs_on'] + out['n_rs_off'] == 180
+    assert out['n_episodes_all'] == 30 and out['cvar_diff_ci95'] is not None
+    assert out['all']['cvar5'] <= out['all']['q05']
+
+
+def test_rs_on_needs_history_and_pit():
+    M = np.full((1, 40), np.nan); M[0, 12:] = np.arange(28.0)
+    on = rs.rs_on_flags(M)
+    assert np.isnan(on[0, :36]).all() and on[0, 36] == 1.0  # cần >= 24 giá trị trước đó
+    M2 = M.copy(); M2[0, 39] = -99
+    assert np.array_equal(rs.rs_on_flags(M2)[0, :39], on[0, :39], equal_nan=True)
+
+
+def test_tail_risk_uses_net_excess():
+    P, V = _rand_panel(S=6, T=90)
+    M = rs.compute_rs(P, V)[0]
+    out = rs.tail_risk(M, P, V, [str(i) for i in range(6)], list(range(90)), 6)
+    assert out['pooled']['status'] == 'ok' and out['label'] == 'Thăm dò hồi cứu'

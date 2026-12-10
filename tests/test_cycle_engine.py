@@ -151,6 +151,26 @@ class PhasePathTests(unittest.TestCase):
         self.assertEqual([r['phase'] for r in rows][1:3], ['slowdown', 'expansion'])
         self.assertEqual([e['type'] for e in ev], ['downturn'])
         self.assertEqual(ev[0]['signal_period'], '2020-05')  # m1 down, m2 up (reset), m3 down, m4 down -> signal m4
+    def test_stable_is_neutral_between_same_regime(self):
+        dbs = {'method': 'fixed', 'g': 0.0, 'd': 0.015}
+        ps = months(5)
+        # g: m0 .10 | m1 .13 exp(d .03) | m2 .135 stable(d .005) | m3 .17 exp(d .035)
+        g = dict(zip(ps, [0.10, 0.13, 0.135, 0.17, 0.18]))
+        known = {p: 'K' + p for p in ps}
+        rows, ev = ce.phase_path(ps, g, 1, ce.month_add, known, 2, deadband=dbs)
+        self.assertEqual([r['phase'] for r in rows][1:4], ['expansion', 'stable', 'expansion'])
+        self.assertEqual(len(ev), 1)
+        self.assertEqual((ev[0]['first_period'], ev[0]['signal_period']), (ps[1], ps[3]))
+
+    def test_stable_between_opposite_regimes_resets(self):
+        dbs = {'method': 'fixed', 'g': 0.0, 'd': 0.015}
+        ps = months(5)
+        # m1 exp(up), m2 stable, m3 slowdown(down), m4 slowdown(down): up bị reset -> chỉ downturn ở m4
+        g = dict(zip(ps, [0.10, 0.13, 0.135, 0.10, 0.07]))
+        rows, ev = ce.phase_path(ps, g, 1, ce.month_add, {p: 'K' for p in ps}, 2, deadband=dbs)
+        self.assertEqual([e['type'] for e in ev], ['downturn'])
+        self.assertEqual(ev[0]['signal_period'], ps[4])
+
     def test_none_breaks_run(self):
         ps, rows, ev = self.run_path([-0.10, -0.05, None, -0.02, 0.0])
         # m1 recovery, m2 None (unclear, resets), m3 d=None unclear, m4 d=None? prev m3 None -> unclear

@@ -34,7 +34,7 @@ REQUIRED_TOP = ['schema', 'key', 'page', 'label', 'benchmark', 'mode', 'built_at
 CONVENTIONS = [
     'Tăng trưởng 3 tháng = tổng 3 tháng / tổng đúng 3 tháng cùng kỳ - 1; hai cửa sổ phải đủ dữ liệu, không nối qua kỳ trống.',
     'Pha: tăng trưởng >= 0 và tăng tốc = Mở rộng; >= 0 và chậm lại = Giảm tốc; < 0 và giảm sâu hơn = Suy giảm; < 0 nhưng thu hẹp = Phục hồi. |thay đổi| trong vùng chết robust (k x MAD fit trên quá khứ đến kỳ đó) = Ổn định; tăng trưởng quanh 0 hoặc thiếu số = Chưa rõ pha.',
-    'Tín hiệu chuyển chế độ chỉ ghi khi giữ `confirm` kỳ liên tiếp (kỳ Ổn định/Chưa rõ cắt chuỗi xác nhận); ngày tín hiệu = ngày thông tin (known) của kỳ xác nhận; không làm trơn hai phía.',
+    'Tín hiệu chuyển chế độ chỉ ghi khi giữ `confirm` kỳ liên tiếp (kỳ Chưa rõ cắt chuỗi xác nhận; kỳ Ổn định trung tính, không reset chuỗi nhưng không tính vào bộ đếm); ngày tín hiệu = ngày thông tin (known) của kỳ xác nhận; không làm trơn hai phía.',
     'Chuỗi dẫn xuất có known = max known các kỳ cấu thành; giao dịch tại giá đóng cửa phiên đầu tiên SAU ngày tín hiệu.',
     'A = tín hiệu vận hành; B = xác nhận lợi nhuận (quý đầu trong b_window_q quý có LNST cổ đông mẹ cùng chiều, mẫu đủ fin_cov).',
     'Giá cổ phiếu là giá điều chỉnh cổ tức; VN-Index là chỉ số giá (không gồm cổ tức). Rổ hồi cứu theo danh sách mã hiện tại: có thiên lệch sống sót.',

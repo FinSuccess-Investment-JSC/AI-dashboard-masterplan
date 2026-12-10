@@ -172,5 +172,6 @@ timeout 1500 python scripts/build_valuation_bt_input.py || true
 timeout 1500 python scripts/run_valuation_backtest.py || true
 # Relative Strength ngành (11/12/2026): đọc input/*.json -> data/valuation-backtest/rs.json/.js; lỗi giữ file cũ
 python scripts/run_valuation_rs.py || echo "::warning::run_valuation_rs lỗi, giữ rs.json cũ"
+python scripts/valuation_survivorship_audit.py || echo "::warning::valuation_survivorship_audit lỗi, giữ survivorship.json cũ"
 # Industry Cycle Rollout (10/12/2026): tab Chu kỳ ngành mọi ngành (build -> giá -> backtest, từng ngành độc lập, lỗi ngành nào giữ dữ liệu cũ ngành đó)
 timeout 2400 python scripts/run_sector_cycles.py || true

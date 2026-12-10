@@ -978,3 +978,9 @@ Tab lớn Tài chính ngành của mọi ngành (trừ Ngân hàng, Chứng kho�
 - Chu kỳ ngành: vùng chết theo MAD, pha "Ổn định", rổ tối thiểu 4 mã, Covid giữ trong kết quả chính (`sensitivity.no_covid`), từ "độc lập" đổi thành "đợt trạng thái"/"cửa sổ không chồng lấn".
 - Quy tắc UI: không dùng màu xanh/đỏ đậm cho vùng chưa đạt `oos_criteria`; luôn ghi n, số đợt, cấp PIT.
 - Cuối cùng: ngành nào cũng chưa đủ bằng chứng là kết quả hợp lệ. Tiêu chí δ, d, π_max chờ người dùng khóa.
+
+## 81. Bổ sung v3.1 (11/12/2026)
+
+- Chu kỳ: 'stable' không cắt chuỗi xác nhận; dựng lại 25 ngành bằng `scripts/run_sector_cycles.py` (cần `data/raw/cycle/*/market.json`, file bị gitignore).
+- Định giá: `rs.json` thêm `ic_resid`, `tail_risk`; `survivorship.json/.js` do `scripts/valuation_survivorship_audit.py` tạo (chạy trong `ci_public_feeds.sh`). Trang nạp `rs.js` và `survivorship.js` trước `app/valuation-backtest.js`.
+- Nguồn `*_wi`: sau khi chạy `enrich_wi` phải chạy `build_valuation_bt_wi.py --patch-all` để giữ các cờ PIT/free-float.

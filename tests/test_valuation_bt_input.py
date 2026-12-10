@@ -170,3 +170,17 @@ def test_return_index_flag_states_price_basis_and_px_tr():
     f = return_index_flag(12, 3, True)
     assert f['price_basis'] == 'price_return' and f['px_tr_available'] is True and 'KHÔNG so trực tiếp' in f['note']
     assert return_index_flag(0, 0, False)['px_tr_available'] is False
+
+
+def test_wi_inputs_carry_pit_and_free_float_flags():
+    import json
+    from pathlib import Path
+    d = Path(__file__).resolve().parents[1] / 'data' / 'valuation-backtest' / 'input'
+    files = sorted(d.glob('*_wi.json'))
+    assert files
+    for f in files:
+        dq = json.loads(f.read_text(encoding='utf-8'))['data_quality']
+        assert dq['pit']['grade'] == 3 and dq['pit']['pit_lag_days'] == 45, f.name
+        assert dq['pit']['availability_label'] == 'estimated_availability', f.name
+        assert dq['free_float']['available'] is False and dq['free_float']['note'], f.name
+        assert dq['investable_basket']['available'] is False, f.name

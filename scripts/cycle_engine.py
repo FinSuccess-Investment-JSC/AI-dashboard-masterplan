@@ -8,6 +8,7 @@ Quy ước chung (ghi lại trong meta của từng ngành):
 - Pha dựa trên dấu của tăng trưởng (g) và hướng thay đổi so với `lag` kỳ trước (d = g_t - g_{t-lag}, đơn vị điểm %/100).
 - Vùng chết (deadband) theo thang robust: ngưỡng = k x MAD của g và của d chỉ fit trên dữ liệu ĐẾN kỳ đang xét (expanding,
   không dùng tương lai); |d| trong vùng chết -> pha 'stable' (Ổn định) dù g cao hay thấp.
+  'stable' trung tính với chuỗi xác nhận (không reset); chỉ thiếu số ('unclear') mới cắt chuỗi.
 - Ngày tín hiệu = ngày thông tin của kỳ đủ xác nhận; vào lệnh tại giá đóng cửa phiên giao dịch đầu tiên SAU ngày đó.
 """
 from __future__ import annotations
@@ -148,8 +149,10 @@ def phase_path(periods: list, g: dict, lag: int, step, known: dict, confirm: int
                band_g=0.01, band_d=0.01, deadband=None) -> tuple[list, list]:
     """Trả (dòng pha theo kỳ, danh sách sự kiện chuyển chế độ đã xác nhận).
 
-    Chế độ 'up' = Phục hồi/Mở rộng (đà cải thiện), 'down' = Giảm tốc/Suy giảm; 'stable'/'unclear' không thuộc chế độ nào
-    và cắt chuỗi xác nhận (nhưng không xóa chế độ đã xác nhận trước đó).
+    Chế độ 'up' = Phục hồi/Mở rộng (đà cải thiện), 'down' = Giảm tốc/Suy giảm. 'stable' là TRUNG TÍNH: không thuộc chế độ nào
+    nhưng KHÔNG cắt chuỗi xác nhận (tháng Ổn định nằm giữa hai tháng cùng chế độ thì chuỗi vẫn tiếp tục, không tính vào bộ đếm
+    `confirm`; hai bên khác chế độ thì chuỗi đặt lại = chuyển pha). 'unclear' (thiếu số) vẫn cắt chuỗi.
+    Chuỗi chỉ dùng kỳ <= kỳ đang xét (PIT). Không xóa chế độ đã xác nhận trước đó.
     Sự kiện chỉ ghi khi chế độ mới giữ `confirm` kỳ liên tiếp; ngày tín hiệu là ngày
     thông tin của kỳ thứ `confirm`. Nhiều kỳ liên tiếp cùng chế độ chỉ là một sự kiện.
     deadband=None: ngưỡng cố định band_g/band_d (hành vi cũ). deadband=dict: vùng chết robust (xem deadband_from_history);
@@ -176,7 +179,8 @@ def phase_path(periods: list, g: dict, lag: int, step, known: dict, confirm: int
             ph = classify(gp, d, band_g, band_d, dg, dd)
         rg = regime(ph)
         if rg is None:
-            run_reg, run = None, []
+            if ph != 'stable':  # stable trung tính: giữ nguyên chuỗi xác nhận đang chạy
+                run_reg, run = None, []
         elif rg == run_reg:
             run.append(p)
         else:

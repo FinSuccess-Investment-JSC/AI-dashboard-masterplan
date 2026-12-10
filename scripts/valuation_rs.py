@@ -326,20 +326,181 @@ def portfolio(RS, P, V, months, h):
     }
 
 
+# ---------------------------------------------------------------- residual momentum
+BETA_WINDOW = 36
+BETA_MIN_OBS = 30
+MIN_N_Q = 40          # tối thiểu quan sát (ngành-tháng) cho phân vị/CVaR
+MIN_N_ON = 20         # tối thiểu quan sát RS_on
+RS_ON_MIN_HISTORY = 24
+Q_LEVELS = (5, 10, 25)
+
+
+def monthly_logret(x):
+    x = np.asarray(x, dtype=float)
+    out = np.full(len(x), np.nan)
+    ok = np.isfinite(x[1:]) & np.isfinite(x[:-1]) & (x[1:] > 0) & (x[:-1] > 0)
+    out[1:][ok] = np.log(x[1:][ok] / x[:-1][ok])
+    return out
+
+
+def resid_12_1(p, v, k):
+    """Residual momentum tại tháng k, strict PIT: beta OLS (có hằng số) của lợi suất log tháng ngành theo VN-Index
+    trên 36 tháng kết thúc tại k-1 (cần >= 30 cặp); residual = tổng 11 tháng (k-11..k-1) của r_s - beta*r_m
+    (không trừ alpha: phần alpha là một phần động lượng). Không dùng p[k] hay sau đó. nan nếu thiếu."""
+    if k - 12 < 0:
+        return float('nan')
+    rs_, rm_ = monthly_logret(p[:k]), monthly_logret(v[:k])   # chỉ số tới k-1
+    lo = max(1, k - BETA_WINDOW)
+    y, x = rs_[lo:k], rm_[lo:k]
+    ok = np.isfinite(y) & np.isfinite(x)
+    if ok.sum() < BETA_MIN_OBS or x[ok].std() == 0:
+        return float('nan')
+    beta = float(np.cov(x[ok], y[ok], ddof=1)[0, 1] / np.var(x[ok], ddof=1))
+    yy, xx = rs_[k - 11:k], rm_[k - 11:k]
+    if len(yy) != 11 or not (np.isfinite(yy).all() and np.isfinite(xx).all()):
+        return float('nan')
+    return float((yy - beta * xx).sum())
+
+
+def compute_resid(P, V):
+    S, T = P.shape
+    R = np.full((S, T), np.nan)
+    RSr = np.full((S, T), np.nan)
+    for k in range(T):
+        for s in range(S):
+            R[s, k] = resid_12_1(P[s], V, k)
+        RSr[:, k] = rs_scores(R[:, k])
+    return R, RSr
+
+
+def paired_ic_diff(ks_a, ic_a, ks_b, ic_b, h):
+    """Hiệu IC (b - a) trên các tháng chung, CI bootstrap khối."""
+    da, db = dict(zip(ks_a, ic_a)), dict(zip(ks_b, ic_b))
+    common = sorted(set(da) & set(db))
+    if len(common) < 3:
+        return None
+    d = np.array([db[k] - da[k] for k in common])
+    ci = block_boot_mean_ci(d, h)
+    return {'n_months': len(common), 'mean_diff': r4(d.mean()), 'ci95': [r4(x) for x in ci],
+            'definition': 'mean(IC rs_resid - IC RS thô) trên tháng chung; không phải kiểm định dự báo'}
+
+
+def rs_on_flags(M):
+    """RS_on[s,k] = M[s,k] > trung vị M[s,j] (j<k, hợp lệ), cần >= 24 giá trị; nan nếu thiếu."""
+    S, T = M.shape
+    on = np.full((S, T), np.nan)
+    for s in range(S):
+        for k in range(T):
+            if not np.isfinite(M[s, k]):
+                continue
+            hist = M[s, :k]
+            hist = hist[np.isfinite(hist)]
+            if len(hist) >= RS_ON_MIN_HISTORY:
+                on[s, k] = 1.0 if M[s, k] > np.median(hist) else 0.0
+    return on
+
+
+def tail_stats(vals):
+    """Phân vị 5/10/25 và CVaR5 (trung bình của ceil(5%*n) giá trị thấp nhất, gồm hòa tại ngưỡng không); nan-safe."""
+    v = np.sort(np.asarray(vals, dtype=float))
+    v = v[np.isfinite(v)]
+    n = len(v)
+    if n == 0:
+        return None
+    k = max(1, int(math.ceil(0.05 * n)))
+    return {'q05': float(np.percentile(v, 5)), 'q10': float(np.percentile(v, 10)), 'q25': float(np.percentile(v, 25)),
+            'cvar5': float(v[:k].mean()), 'mean': float(v.mean()), 'n': n}
+
+
+def _tail_block(vals):
+    t = tail_stats(vals)
+    if t is None:
+        return None
+    return {k_: (r4(x, 3) if k_ != 'n' else int(x)) for k_, x in t.items()}
+
+
+def cvar_diff_ci(Em, on, h, n_boot=N_BOOT, seed=SEED):
+    """Em, on: [S,T'] (E_net pp; cờ RS_on 1/0/nan). Hiệu CVaR5(RS_on) - CVaR5(toàn mẫu) với bootstrap khối theo THÁNG
+    (vector các ngành cùng tháng giữ nguyên). Trả None nếu không đủ mẫu."""
+    S, T = Em.shape
+    valid = np.isfinite(Em)
+    if T < 3 or (valid & (on == 1)).sum() < MIN_N_ON:
+        return None
+    rng = np.random.default_rng(seed)
+    diffs = []
+    for _ in range(n_boot):
+        idx = block_indices(T, h, rng)
+        e = Em[:, idx]; o = on[:, idx]
+        a = e[np.isfinite(e)]
+        b = e[np.isfinite(e) & (o == 1)]
+        if len(b) < 5 or len(a) < 20:
+            continue
+        ta, tb = tail_stats(a), tail_stats(b)
+        diffs.append(tb['cvar5'] - ta['cvar5'])
+    if len(diffs) < n_boot // 2:
+        return None
+    return [float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))]
+
+
+def tail_block_for(Em, on, h):
+    """Cấu trúc kết quả cho một nhóm ngành (Em [S,T'])."""
+    allv = Em[np.isfinite(Em)]
+    onv = Em[np.isfinite(Em) & (on == 1)]
+    offv = Em[np.isfinite(Em) & (on == 0)]
+    if len(allv) < MIN_N_Q:
+        return {'status': 'N/A', 'reason': 'n=%d < %d' % (len(allv), MIN_N_Q), 'n_all': int(len(allv))}
+    res = {'status': 'ok', 'h': h, 'n_all': int(len(allv)), 'n_rs_on': int(len(onv)), 'n_rs_off': int(len(offv)),
+           'n_episodes_all': int(math.ceil(len(allv) / h)), 'n_episodes_rs_on': int(math.ceil(len(onv) / h)),
+           'all': _tail_block(allv), 'rs_on': _tail_block(onv) if len(onv) >= MIN_N_ON else None,
+           'rs_off': _tail_block(offv) if len(offv) >= MIN_N_ON else None,
+           'cvar_diff_on_minus_all_pp': None, 'cvar_diff_ci95': None}
+    if res['rs_on'] is not None:
+        t_all, t_on = tail_stats(allv), tail_stats(onv)
+        res['cvar_diff_on_minus_all_pp'] = r4(t_on['cvar5'] - t_all['cvar5'], 3)
+        ci = cvar_diff_ci(Em, on, h)
+        res['cvar_diff_ci95'] = None if ci is None else [r4(x, 3) for x in ci]
+    return res
+
+
+def tail_risk(M, P, V, keys, months, h):
+    """Excess return h tháng NET phí (điểm %: 100*(net(R_s)-net(R_VNI))) theo ngành, có điều kiện RS_on vs toàn mẫu."""
+    _, R, RV = forward_excess(P, V, h)
+    S, T = P.shape
+    Em = 100.0 * (net(R) - net(RV[None, :]))
+    on = rs_on_flags(M)
+    out = {'pooled': tail_block_for(Em, on, h), 'by_sector': {}}
+    for si, key in enumerate(keys):
+        out['by_sector'][key] = tail_block_for(Em[si:si + 1], on[si:si + 1], h)
+    out.update({
+        'e_definition': 'excess 6T NET: 100*[(1-0,15%)(1+R_ngành)(1-0,25%)-1 - (cùng với R_VNI)] điểm %, nhãn ở t dùng giá đến t+h (chỉ hoàn tất khi t+h <= tháng cuối)',
+        'rs_on_definition': 'active 12-1 ngành > trung vị lịch sử PIT của chính nó (các tháng < t, >= %d giá trị); chỉ gồm điều kiện tại t' % RS_ON_MIN_HISTORY,
+        'cvar5_definition': 'trung bình ceil(5%%*n) giá trị excess thấp nhất; N/A nếu n < %d (RS_on < %d: không báo)' % (MIN_N_Q, MIN_N_ON),
+        'n_note': 'n = số cặp ngành-tháng; cửa sổ h tháng chồng lấn nên số đợt độc lập ~ n/h (n_episodes_*), CI bootstrap khối theo tháng độ dài h',
+        'label': 'Thăm dò hồi cứu', 'ladder': 'exploratory_retro',
+        'caveat': 'Mô tả đuôi rủi ro hồi cứu, không khẳng định RS dự báo được; không nâng hạng bằng chứng.'})
+    return out
+
+
 def run(input_dir=INPUT_DIR, out_dir=OUT_DIR):
     sectors, excluded, last_date = load_universe(input_dir)
     if len(sectors) < 2:
         raise RuntimeError('universe < 2 ngành')
     keys, months, P, V, vni_conflict = build_panel(sectors, last_date)
     M, A, RS, RK, N = compute_rs(P, V)
+    RES, RSR = compute_resid(P, V)
     T = len(months)
     tl = T - 1
     ic, topn, ic_series = {}, {}, {}
+    ic_resid, ic_resid_series, ic_cmp, tail = {}, {}, {}, {}
     for h in (H_MAIN, H_ALT):
         E, _, _ = forward_excess(P, V, h)
         ic[str(h)], ks, ics = ic_stats(RS, E, months, h)
         ic_series[str(h)] = {'dates': [mlabel(k) for k in ks[-SERIES_MONTHS:]], 'ic': [r4(x) for x in ics[-SERIES_MONTHS:]]}
         topn[str(h)] = portfolio(RS, P, V, months, h)
+        ic_resid[str(h)], ksr, icr = ic_stats(RSR, E, months, h)
+        ic_resid_series[str(h)] = {'dates': [mlabel(k) for k in ksr[-SERIES_MONTHS:]], 'ic': [r4(x) for x in icr[-SERIES_MONTHS:]]}
+        ic_cmp[str(h)] = paired_ic_diff(ks, ics, ksr, icr, h)
+    tail['6'] = tail_risk(M, P, V, keys, months, H_MAIN)
     first_series = max(0, T - SERIES_MONTHS)
     sec_out = {}
     for si, key in enumerate(keys):
@@ -352,7 +513,11 @@ def run(input_dir=INPUT_DIR, out_dir=OUT_DIR):
             'rs': [r4(RS[si, j], 1) for j in range(first_series, T)],
             'active': [r4(M[si, j]) for j in range(first_series, T)],
             'rank': [None if not np.isfinite(RK[si, j]) else int(RK[si, j]) for j in range(first_series, T)],
-            'n': [int(N[j]) for j in range(first_series, T)]}}
+            'n': [int(N[j]) for j in range(first_series, T)],
+            'rs_resid': [r4(RSR[si, j], 1) for j in range(first_series, T)],
+            'resid_12_1': [r4(RES[si, j]) for j in range(first_series, T)]}}
+        sec_out[key]['current_resid'] = None if not np.isfinite(RSR[si, tl]) else {
+            'rs_resid': r4(RSR[si, tl], 1), 'resid_12_1': r4(RES[si, tl])}
     nvalid = [int(x) for x in N[N >= 2]]
     out = {
         'schema': 1, 'asof': mlabel(months[-1]), 'data_last_date': last_date, 'price_basis': 'price_return',
@@ -365,6 +530,8 @@ def run(input_dir=INPUT_DIR, out_dir=OUT_DIR):
                      'note': 'Dữ liệu đã được xem khi thiết kế; không nâng hạng; kết quả không dương/không có ý nghĩa là hợp lệ.'},
         'universe': keys, 'n_sectors': len(keys), 'excluded': excluded,
         'sectors': sec_out, 'ic': ic, 'ic_series': ic_series, 'topn': topn,
+        'ic_resid': ic_resid, 'ic_resid_series': ic_resid_series, 'ic_resid_vs_raw': ic_cmp, 'tail_risk': tail,
+        'resid_method': 'rs_resid = RS 0-100 (cùng công thức) trên residual momentum: beta OLS ngành~VN-Index trên 36 tháng kết thúc tại t-1 (>= %d cặp), residual = tổng 11 tháng (t-11..t-1) của r_ngành - beta*r_VNI; strict PIT; nhãn thăm dò hồi cứu, so sánh với RS thô, không khẳng định dự báo được' % BETA_MIN_OBS,
         'data_quality': {
             'price_basis': 'price_return (chỉ số giá vốn hóa ngành, không gồm cổ tức); VN-Index là chỉ số giá; không trộn với tổng lợi suất',
             'survivorship': 'chưa dò: rổ ngành theo input (đã gồm mã hủy niêm yết nếu input có), chưa kiểm tra đầy đủ',

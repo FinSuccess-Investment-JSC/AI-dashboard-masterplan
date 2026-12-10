@@ -170,3 +170,11 @@ Module: `scripts/valuation_triggers.py`, `scripts/valuation_models.py`, gọi t�
 - **RS ngành** (`data/valuation-backtest/rs.json`): RS 12–1 theo thứ hạng liên ngành, IC Spearman (bootstrap theo khối), danh mục tercile long-only; hiện nhãn "Thăm dò hồi cứu", IC 6T trung bình −0,046 (CI95 [−0,149; +0,065]).
 - **Mô hình** (`models2`): M0, M-RS, M-V, M-RSV, M-RSVC, M-VOL, hiện cả mô hình thua, Brier là chuẩn chính, Δ Brier ghép cặp với M0 kèm CI bootstrap khối. **Policy** (`policy`): tín hiệu khóa trước, một đợt tín hiệu/ngành, giữ 6 tháng; <5 đợt hoàn tất thì chưa đủ bằng chứng.
 - **Hạn chế**: PIT mới cấp 2–3 (ngày công bố ~60% có thực); NAV theo giá (không cổ tức); robust Z vẫn cửa sổ cũ; nguồn `_wi` chưa có trường pit/free_float; breadth và RS bỏ mã lớn nhất của RS chưa có.
+
+## v3.1 — Bổ sung theo phương pháp luận v2 (11/12/2026)
+
+- **Pha "Ổn định" không cắt chuỗi xác nhận (chu kỳ):** tháng 'stable' nằm giữa hai tháng cùng chế độ (tăng/giảm) thì chuỗi xác nhận tiếp tục; hai bên khác chế độ vẫn là chuyển pha. Chỉ dùng dữ liệu ≤ kỳ đang xét. Hàng không vẫn 3 sự kiện vì chế độ đổi liên tục và `confirm: 3`, không phải do 'stable'.
+- **Nguồn Wi (`*_wi`):** thêm cờ `data_quality.pit` (cấp 3, trễ ước lượng 45 ngày, `estimated_availability`), `free_float` và `investable_basket` ghi rõ `unavailable` kèm lý do. Không bịa ngày công bố hay free-float lịch sử.
+- **Residual momentum:** RS 12–1 trừ phần beta với VN-Index (beta OLS rolling 36 tháng kết thúc t−1, ≥30 cặp). IC 6T residual so với RS thô: chênh lệch có CI chứa 0, không có ý nghĩa. Nhãn `exploratory_retro`.
+- **Rủi ro đuôi:** phân vị 5/10/25 và CVaR 5% của excess 6T net, có điều kiện RS_on so với toàn mẫu, block bootstrap theo tháng. Soi nhiều ngành, không hiệu chỉnh nhiều phép thử, nên chỉ tham khảo.
+- **Kiểm survivorship (`scripts/valuation_survivorship_audit.py` → `survivorship.json/.js`):** mọi ngành dùng danh sách mã hiện tại, không có lịch sử thành viên theo thời điểm. Cờ `low|medium|high`; mã đã hủy niêm yết mà rổ thiếu (FLC, ROS, HVG) ghi ở `known_gaps`. Chiều thiên lệch nghiêng làm đẹp kết quả. Chip "Sống sót" hiện ở khối RS và mục chất lượng dữ liệu.
