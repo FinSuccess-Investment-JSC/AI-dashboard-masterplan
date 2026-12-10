@@ -14,7 +14,7 @@
   };
   var DEFAULTS = {timeRange: '52W', rsWindow: 'Composite', smoothing: 'EMA6', metricMode: 'Z-score', sectorMode: 'Leaders', historyMode: 'Historical', topN: 5, customSectors: [], benchmark: 'VNINDEX', rawOverlay: 'Off'};
   var WEEKS = {'26W': 26, '52W': 52, '2Y': 104, '3Y': 156, '5Y': 260, 'All': 1e9};
-  var FILTER_LABEL = {smoothing: 'Làm mượt', metricMode: 'Chuẩn hóa', rsWindow: 'Cửa sổ RS', sectorMode: 'Chọn ngành', rawOverlay: 'Đường raw', timeRange: 'Khung thời gian', benchmark: 'Benchmark'};
+  var FILTER_LABEL = {smoothing: 'Làm mượt', metricMode: 'Chuẩn hóa', rsWindow: 'Cửa sổ RS', sectorMode: 'Chọn ngành', rawOverlay: 'Đường raw', timeRange: 'Khung thời gian', benchmark: 'Chỉ số so sánh'};
   var cur = {}, subs = [], ls = null;
   try { ls = root.localStorage || null; } catch (e) { ls = null; }
 

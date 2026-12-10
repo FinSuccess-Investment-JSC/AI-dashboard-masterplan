@@ -120,7 +120,7 @@
     let N = 0; for (let i = i0; i <= i1; i++) N = Math.max(N, o.n[i] || 0); if (!N) return {empty: noData};
     const Y = r => b.t + (N === 1 ? .5 : (r - 1) / (N - 1)) * b.h, q = Math.max(1, Math.ceil(N * .25)), step = N > 20 ? 5 : N > 10 ? 2 : 1;
     let s = `<rect x="${b.l}" y="${(Y(1) - 8).toFixed(1)}" width="${b.w}" height="${(Y(q) - Y(1) + 16).toFixed(1)}" fill="#2E9E5B" opacity=".10"/><rect x="${b.l}" y="${(Y(N - q + 1) - 8).toFixed(1)}" width="${b.w}" height="${(Y(N) - Y(N - q + 1) + 16).toFixed(1)}" fill="#D64545" opacity=".09"/>`;
-    s += T(b.l + 6, Y(1) - 1, 'Top 25%', {a: 'start', s: 10.5, c: '#2E7D4F', w: 650}) + T(b.l + 6, Y(N) + 14, 'Bottom 25%', {a: 'start', s: 10.5, c: '#B23B3B', w: 650});
+    s += T(b.l + 6, Y(1) - 1, 'Nhóm mạnh nhất 25%', {a: 'start', s: 10.5, c: '#2E7D4F', w: 650}) + T(b.l + 6, Y(N) + 14, 'Nhóm yếu nhất 25%', {a: 'start', s: 10.5, c: '#B23B3B', w: 650});
     for (let r = 1; r <= N; r++) if (r === 1 || r === N || r % step === 0) s += `<line x1="${b.l}" x2="${b.l + b.w}" y1="${Y(r).toFixed(1)}" y2="${Y(r).toFixed(1)}" stroke="${GRID}" stroke-width="1"/>` + T(b.l - 7, Y(r) + 4, String(r), {a: 'end'});
     s += xAxis(b);
     const list = o.keys.filter(k => !c.iso || k === c.iso), ends = [];

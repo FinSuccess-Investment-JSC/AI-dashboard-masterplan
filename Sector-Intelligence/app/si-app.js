@@ -34,7 +34,7 @@
   // Chiều cao thanh tab lớn → thanh bộ lọc dính ngay bên dưới.
   // Đường dẫn "Ngành › Sector Intelligence" như các trang ngành (site-sidebar chỉ dựng khi ngành nằm trong cây con; trang tổng quan là gốc nên tự gắn).
   const mountCrumb = () => { const inner = document.querySelector('.fs-brandbar .in'); if (!inner) return false; if (inner.querySelector('.fs-navpath')) return true;
-    const c = document.createElement('nav'); c.className = 'fs-navpath'; c.setAttribute('aria-label', 'Đang xem'); c.innerHTML = '<span>Ngành</span><b aria-hidden="true">›</b><span aria-current="page">Sector Intelligence</span>'; inner.prepend(c); return true; };
+    const c = document.createElement('nav'); c.className = 'fs-navpath'; c.setAttribute('aria-label', 'Đang xem'); c.innerHTML = '<span>Ngành</span><b aria-hidden="true">›</b><span aria-current="page">Sức mạnh và luân chuyển ngành</span>'; inner.prepend(c); return true; };
   [0, 150, 500, 1200, 2500].forEach(ms => setTimeout(mountCrumb, ms));
   const measureTabs = () => document.documentElement.style.setProperty('--si-tabs-h', TABBAR.offsetHeight + 'px');
   measureTabs(); addEventListener('resize', measureTabs); addEventListener('load', measureTabs);
@@ -48,13 +48,13 @@
     const st = SI.state, hasVn = !!SI.vnindex();
     const covOn = SI.coverageAvailable();
     F.innerHTML = `<div class="f"><span>Khoảng thời gian</span><div class="seg" id="fRange" role="group" aria-label="Khoảng thời gian">${SI.RANGE_UI.map(r => `<button type="button" data-r="${r}" aria-pressed="${st.range === r && !st.zoom}">${r}</button>`).join('')}</div></div>
-      ${sel('fBench', 'Benchmark', [['VNINDEX', 'VN-Index', !hasVn], ['EW', 'Trung bình ngành (EW)']], hasVn ? st.bench : 'EW')}
+      ${sel('fBench', 'Chỉ số so sánh', [['VNINDEX', 'VN-Index', !hasVn], ['EW', 'Trung bình ngành (EW)']], hasVn ? st.bench : 'EW')}
       <div class="f secf"><span>Ngành</span><button type="button" class="si-btn sm" id="fSecBtn" aria-haspopup="true" aria-expanded="false"></button>
         <div class="si-pop" id="fSecPop" hidden><input type="search" id="fSecQ" placeholder="Tìm ngành…" aria-label="Tìm ngành"><div class="acts"><button type="button" id="fSecAll">Tất cả</button><button type="button" id="fSecNone">Bỏ chọn</button><button type="button" id="fSecTop">Top 8 hiện tại</button></div><div class="list" id="fSecList"></div></div></div>
       <div class="f"><span>Trọng số chỉ số</span><div class="seg" id="fW" role="group" aria-label="Trọng số"><button type="button" data-w="ew" aria-pressed="${st.weight === 'ew'}">EW</button><button type="button" data-w="cw" aria-pressed="${st.weight === 'cw'}"${SI.cwOk() ? ' title="Free-float market-cap-weighted (free-float hiện tại, không point-in-time)"' : ' disabled title="CW chưa khả dụng: chưa có dữ liệu vốn hóa"'}>CW</button></div>${st.weight === 'cw' ? '<small class="cwnote">CW = Free-float market-cap-weighted (free-float hiện tại, không point-in-time)</small>' : ''}</div>
-      ${sel('fWin', 'Relative return', [[1, '1W'], [4, '4W'], [13, '13W'], [26, '26W'], [52, '52W']], st.win)}
+      ${sel('fWin', 'Lợi suất tương đối', [[1, '1W'], [4, '4W'], [13, '13W'], [26, '26W'], [52, '52W']], st.win)}
       ${sel('fLiq', 'Thanh khoản', [['all', 'Tất cả ngành'], ['p25', 'Bỏ 25% thấp nhất'], ['p50', 'Chỉ nửa cao nhất']], st.liq)}
-      ${sel('fCov', 'Coverage', [[0, 'Tất cả'], [3, '≥ 3 mã đủ điều kiện'], [5, '≥ 5 mã (bỏ low coverage)'], [8, '≥ 8 mã']].map(o => covOn ? o : [o[0], o[1], o[0] !== 0]), st.cov)}
+      ${sel('fCov', 'Độ phủ dữ liệu', [[0, 'Tất cả'], [3, '≥ 3 mã đủ điều kiện'], [5, '≥ 5 mã (bỏ low coverage)'], [8, '≥ 8 mã']].map(o => covOn ? o : [o[0], o[1], o[0] !== 0]), st.cov)}
       ${(SI.controls || []).map(k => sel('fX_' + k.id, k.label, k.opts(), st[k.id] != null ? st[k.id] : (k.def ? k.def() : (k.opts()[0] || [])[0]))).join('')}
       <div class="f zoomchip" id="fZoom" hidden></div><div class="si-xbar" id="siXBar"></div>`;
     (SI.controls || []).forEach(k => { const e = $('#fX_' + k.id); if (e) e.onchange = () => { SI.state[k.id] = e.value; SI.save(); SI.emit('filter'); }; });
@@ -129,12 +129,12 @@
   }
   // Sub-tab (kiểu .supply-tabs.pane-subtabs): mỗi tab lớn gom chart thành vài nhóm, chỉ dựng nhóm đang mở.
   const GROUPS = {
-    rs: [['Hạng & hiệu suất', ['RS01', 'RS02', 'RS03', 'RS09', 'RS10']], ['Heatmap & so sánh', ['RS04', 'RS05', 'RS06', 'RS07']], ['Phân bổ & tín hiệu', ['RS08', 'RS11', 'RS12']]],
+    rs: [['Hạng & hiệu suất', ['RS01', 'RS02', 'RS03', 'RS09', 'RS10']], ['Bản đồ nhiệt & so sánh', ['RS04', 'RS05', 'RS06', 'RS07']], ['Phân bổ & tín hiệu', ['RS08', 'RS11', 'RS12']]],
     mf: [['Thị phần & điểm', ['MF01', 'MF02', 'MF03', 'MF04', 'MF09']], ['GTGD & vòng quay', ['MF05', 'MF06', 'MF07', 'MF08', 'MF13']], ['Khối ngoại & tín hiệu', ['MF10', 'MF11', 'MF12', 'MF14']]],
     rot: [['Trạng thái', ['ROT01', 'ROT02', 'ROT03', 'ROT04']], ['Điểm & tín hiệu', ['ROT05', 'ROT06', 'ROT07', 'ROT08', 'ROT09']]],
     br: [['Điểm & hạng', ['BR01', 'BR02', 'BR09', 'BR10', 'BR08']], ['Tỷ lệ mã', ['BR03', 'BR04', 'BR05', 'BR07', 'BR11', 'BR12']], ['Toàn thị trường', ['BR06']]],
-    fv: [['Định giá', ['FV01', 'FV02', 'FV05', 'FV06', 'FV07']], ['Percentile', ['FV03', 'FV04', 'FV08', 'FV09', 'FV10']], ['Nền tảng cơ bản', ['FV11', 'FV12', 'FV13', 'FV14', 'FV15']]],
-    bt: [['Điểm số', ['BT01', 'BT02', 'BT03', 'BT04', 'BT05', 'BT06', 'BT07', 'BT08']], ['Walk-forward', ['BT09', 'BT10']], ['Tín hiệu', ['BT11', 'BT12', 'BT13', 'BT14', 'BT15']]]
+    fv: [['Định giá', ['FV01', 'FV02', 'FV05', 'FV06', 'FV07']], ['Phân vị lịch sử', ['FV03', 'FV04', 'FV08', 'FV09', 'FV10']], ['Nền tảng cơ bản', ['FV11', 'FV12', 'FV13', 'FV14', 'FV15']]],
+    bt: [['Điểm số', ['BT01', 'BT02', 'BT03', 'BT04', 'BT05', 'BT06', 'BT07', 'BT08']], ['Kiểm định theo năm', ['BT09', 'BT10']], ['Tín hiệu', ['BT11', 'BT12', 'BT13', 'BT14', 'BT15']]]
   };
   SI.groups = GROUPS;
   SI.addToGroup = (tab, gi, id) => { const g = GROUPS[tab] && GROUPS[tab][gi]; if (g && !g[1].includes(id)) g[1].push(id); };
@@ -174,10 +174,10 @@
       const pages = Math.max(1, Math.ceil(rows.length / SL.size)); SL.page = Math.min(SL.page, pages - 1);
       const f = (o, h) => o && isNum(o[h]) ? pf(o[h] * 100, 1) : '–';
       card.innerHTML = `<div class="chart-title"><span>Danh sách tín hiệu <span class="si-badge">Thăm dò (exploratory)</span></span></div><div class="chart-sub">${rows.length.toLocaleString('vi-VN')} / ${all.length.toLocaleString('vi-VN')} tín hiệu · relative return forward so với VN-Index · không phải khuyến nghị đầu tư</div>
-        <div class="si-ctls"><label class="ctl"><span>Loại</span><select data-f="type"><option value="">Tất cả</option>${types.map(t => `<option value="${esc(t)}"${t === SL.type ? ' selected' : ''}>${esc((def[t] || {}).label || t)}</option>`).join('')}</select></label>
+        <div class="si-ctls"><label class="ctl"><span>Loại</span><select data-f="type"><option value="">Tất cả</option>${types.map(t => `<option value="${esc(t)}"${t === SL.type ? ' selected' : ''}>${esc(SI.sigLabel(t))}</option>`).join('')}</select></label>
         <label class="ctl"><span>Ngành</span><select data-f="sector"><option value="">Tất cả</option>${secs.map(k => `<option value="${esc(k)}"${k === SL.sector ? ' selected' : ''}>${esc(SI.label(k))}</option>`).join('')}</select></label>
         <label class="ctl"><span>Trạng thái</span><select data-f="status"><option value="">Tất cả</option><option value="active"${SL.status === 'active' ? ' selected' : ''}>Đang hiệu lực</option><option value="closed"${SL.status === 'closed' ? ' selected' : ''}>Đã đóng</option></select></label></div>
-        <div class="tw si-sigtw"><table><thead><tr><th>Tuần</th><th>Ngành</th><th>Loại tín hiệu</th><th>Trạng thái</th><th>Fwd 4W</th><th>Fwd 13W</th><th></th></tr></thead><tbody>${rows.slice(SL.page * SL.size, (SL.page + 1) * SL.size).map(x => `<tr><td>${esc(x.week)}</td><td>${SI.hrefOf(x.sector) ? `<a href="${esc(SI.hrefOf(x.sector))}">${esc(SI.dispLabel(x.sector))}</a>` : esc(SI.dispLabel(x.sector))}</td><td>${esc((def[x.type] || {}).label || x.type)}</td><td>${x.status === 'active' ? 'đang hiệu lực' : 'đã đóng'}</td><td>${f(x.fwd, '4')}</td><td>${f(x.fwd, '13')}</td><td><button type="button" class="si-link" data-sig="${esc(x.id)}">Chi tiết</button></td></tr>`).join('') || '<tr><td colspan="7">Không có tín hiệu phù hợp bộ lọc</td></tr>'}</tbody></table></div>
+        <div class="tw si-sigtw"><table><thead><tr><th>Tuần</th><th>Ngành</th><th>Loại tín hiệu</th><th>Trạng thái</th><th>Sau 4 tuần</th><th>Sau 13 tuần</th><th></th></tr></thead><tbody>${rows.slice(SL.page * SL.size, (SL.page + 1) * SL.size).map(x => `<tr><td>${esc(x.week)}</td><td>${SI.hrefOf(x.sector) ? `<a href="${esc(SI.hrefOf(x.sector))}">${esc(SI.dispLabel(x.sector))}</a>` : esc(SI.dispLabel(x.sector))}</td><td>${esc(SI.sigLabel(x.type))}</td><td>${x.status === 'active' ? 'đang hiệu lực' : 'đã đóng'}</td><td>${f(x.fwd, '4')}</td><td>${f(x.fwd, '13')}</td><td><button type="button" class="si-link" data-sig="${esc(x.id)}">Chi tiết</button></td></tr>`).join('') || '<tr><td colspan="7">Không có tín hiệu phù hợp bộ lọc</td></tr>'}</tbody></table></div>
         <div class="si-pager"><button type="button" class="si-btn sm" data-p="-1"${SL.page === 0 ? ' disabled' : ''}>◀ Trước</button><span>Trang ${SL.page + 1}/${pages}</span><button type="button" class="si-btn sm" data-p="1"${SL.page >= pages - 1 ? ' disabled' : ''}>Sau ▶</button></div>`;
     };
     card.addEventListener('change', e => { const k = e.target.dataset.f; if (!k) return; SL[k] = e.target.value; SL.page = 0; draw(); });
@@ -232,10 +232,10 @@
 
   // ---- Insights ----
   function insightsBlock() {
-    const box = el('section', 'si-insights'), ins = D && D.insights; box.setAttribute('aria-label', 'AI Weekly Insights');
-    if (!ins || !ins.items || !ins.items.length) { box.innerHTML = '<h3>AI Weekly Insights</h3><p class="si-nodata"><b>Chưa có dữ liệu:</b> sector-intel.js chưa có mục insights cho tuần mới nhất.</p>'; return box; }
+    const box = el('section', 'si-insights'), ins = D && D.insights; box.setAttribute('aria-label', 'Nhận định tuần (tự động)');
+    if (!ins || !ins.items || !ins.items.length) { box.innerHTML = '<h3>Nhận định tuần (tự động)</h3><p class="si-nodata"><b>Chưa có dữ liệu:</b> sector-intel.js chưa có mục insights cho tuần mới nhất.</p>'; return box; }
     const items = ins.items.slice(0, 5);
-    box.innerHTML = `<h3>AI Weekly Insights <small>${esc((ins.week || '').replace(/^(\d{4})-W(\d+)$/, 'Tuần $2/$1'))}</small></h3><ul>${items.map(it => { const href = SI.hrefOf(it.sector); return `<li>${href ? `<a class="chip" href="${esc(href)}" style="--c:${SI.colorOf(it.sector)}">${esc(SI.label(it.sector))}</a>` : `<span class="chip" style="--c:${SI.colorOf(it.sector)}">${esc(SI.label(it.sector))}</span>`}<span>${esc(it.text)}</span></li>`; }).join('')}</ul><p class="note">Câu chữ do quy tắc tự động tạo từ các điểm số trong dữ liệu; không phải khuyến nghị đầu tư.</p>`;
+    box.innerHTML = `<h3>Nhận định tuần (tự động) <small>${esc((ins.week || '').replace(/^(\d{4})-W(\d+)$/, 'Tuần $2/$1'))}</small></h3><ul>${items.map(it => { const href = SI.hrefOf(it.sector); return `<li>${href ? `<a class="chip" href="${esc(href)}" style="--c:${SI.colorOf(it.sector)}">${esc(SI.label(it.sector))}</a>` : `<span class="chip" style="--c:${SI.colorOf(it.sector)}">${esc(SI.label(it.sector))}</span>`}<span>${esc(it.text)}</span></li>`; }).join('')}</ul><p class="note">Câu chữ do quy tắc tự động tạo từ các điểm số trong dữ liệu; không phải khuyến nghị đầu tư.</p>`;
     return box;
   }
 

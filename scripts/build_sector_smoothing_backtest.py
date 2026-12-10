@@ -84,7 +84,7 @@ def config_list():
         if pref == "comp":
             add("comp_raw", f"{name} thô", fam, base, "raw")
         for kind, n in smooths:
-            lab = {"sma": "SMA", "ema": "EMA", "med": "Median"}[kind]
+            lab = {"sma": "SMA", "ema": "EMA", "med": "Trung vị"}[kind]
             add(f"{pref}_{kind}{n}", f"{name} · {lab} {n}W", fam, base, kind, n)
     add("rob_comp", "Đa kỳ Robust Z (thô)", "robust", "robcomp", "raw")
     add("rob_comp_ema6", "Đa kỳ Robust Z · EMA 6W", "robust", "robcomp", "ema", 6)
