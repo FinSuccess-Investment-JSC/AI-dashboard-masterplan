@@ -1,0 +1,168 @@
+{
+ "schema": 1,
+ "generated": "2026-12-10T15:48:25+07:00",
+ "last_fetch_date": "2026-12-10",
+ "latest_session": "2026-12-10",
+ "weeks_total": 463,
+ "weeks_complete": 462,
+ "last_complete_week": "2026-W49",
+ "last_complete_week_end": "2026-12-06",
+ "current_week": "2026-W50",
+ "tickers": 300,
+ "sectors": 28,
+ "stale_tickers": [
+  "LTG"
+ ],
+ "no_price_tickers": [],
+ "fetch_errors": {},
+ "checks": {
+  "sum_val_mismatch": [],
+  "sum_vol_mismatch": [],
+  "zero_in_missing": 0,
+  "tickers_checked": 300
+ },
+ "coverage_by_sector": {
+  "bank": {
+   "n_tickers": 27,
+   "n_with_price": 27,
+   "pct_val": 1.0
+  },
+  "securities": {
+   "n_tickers": 43,
+   "n_with_price": 43,
+   "pct_val": 1.0
+  },
+  "insurance": {
+   "n_tickers": 13,
+   "n_with_price": 13,
+   "pct_val": 1.0
+  },
+  "steel": {
+   "n_tickers": 8,
+   "n_with_price": 8,
+   "pct_val": 1.0
+  },
+  "re": {
+   "n_tickers": 13,
+   "n_with_price": 13,
+   "pct_val": 1.0
+  },
+  "kcn": {
+   "n_tickers": 10,
+   "n_with_price": 10,
+   "pct_val": 1.0
+  },
+  "construction": {
+   "n_tickers": 17,
+   "n_with_price": 17,
+   "pct_val": 1.0
+  },
+  "materials": {
+   "n_tickers": 7,
+   "n_with_price": 7,
+   "pct_val": 1.0
+  },
+  "plastic": {
+   "n_tickers": 11,
+   "n_with_price": 11,
+   "pct_val": 1.0
+  },
+  "retail": {
+   "n_tickers": 7,
+   "n_with_price": 7,
+   "pct_val": 1.0
+  },
+  "auto": {
+   "n_tickers": 5,
+   "n_with_price": 5,
+   "pct_val": 1.0
+  },
+  "power": {
+   "n_tickers": 20,
+   "n_with_price": 20,
+   "pct_val": 1.0
+  },
+  "oil": {
+   "n_tickers": 12,
+   "n_with_price": 12,
+   "pct_val": 1.0
+  },
+  "port": {
+   "n_tickers": 12,
+   "n_with_price": 12,
+   "pct_val": 1.0
+  },
+  "ship": {
+   "n_tickers": 8,
+   "n_with_price": 8,
+   "pct_val": 1.0
+  },
+  "aviation": {
+   "n_tickers": 8,
+   "n_with_price": 8,
+   "pct_val": 1.0
+  },
+  "agri": {
+   "n_tickers": 25,
+   "n_with_price": 25,
+   "pct_val": 1.0
+  },
+  "rubber": {
+   "n_tickers": 13,
+   "n_with_price": 13,
+   "pct_val": 1.0
+  },
+  "textile": {
+   "n_tickers": 9,
+   "n_with_price": 9,
+   "pct_val": 1.0
+  },
+  "seafood": {
+   "n_tickers": 7,
+   "n_with_price": 7,
+   "pct_val": 1.0
+  },
+  "fertilizer": {
+   "n_tickers": 9,
+   "n_with_price": 9,
+   "pct_val": 1.0
+  },
+  "chloralkali": {
+   "n_tickers": 3,
+   "n_with_price": 3,
+   "pct_val": 1.0
+  },
+  "sugar": {
+   "n_tickers": 5,
+   "n_with_price": 5,
+   "pct_val": 1.0
+  },
+  "dairy": {
+   "n_tickers": 5,
+   "n_with_price": 5,
+   "pct_val": 1.0
+  },
+  "beer": {
+   "n_tickers": 12,
+   "n_with_price": 12,
+   "pct_val": 1.0
+  },
+  "livestock": {
+   "n_tickers": 5,
+   "n_with_price": 5,
+   "pct_val": 1.0
+  },
+  "pharma": {
+   "n_tickers": 8,
+   "n_with_price": 8,
+   "pct_val": 1.0
+  },
+  "telecom": {
+   "n_tickers": 11,
+   "n_with_price": 11,
+   "pct_val": 1.0
+  }
+ },
+ "engine_generated": "2026-12-10T08:48:21Z",
+ "note": "Tuần hiện tại (complete=false) là tạm thời; mọi chỉ số xếp hạng dùng tuần hoàn chỉnh cuối."
+}

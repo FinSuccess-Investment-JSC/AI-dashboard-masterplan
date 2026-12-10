@@ -2,9 +2,9 @@
    key = khóa route trong site-navigation.js (DashboardSite.href). sub/hash = mở thẳng sub-tab trong trang ngành.
    icon = tên biểu tượng trong ICONS của site-sidebar.js. soon = ngành chưa có dashboard: hiện mờ, không bấm được. Thêm ngành mới: thêm một dòng ở đây. */
 window.FS_SITE_NAV = {
-  version: '2026-12-03',
+  version: '2026-12-10',
   groups: [
-    {title: 'Ngành', items: [
+    {title: 'Ngành', key: 'sectorintel', short: 'Sector Intelligence', hint: 'Sector Intelligence – sức mạnh và luân chuyển ngành', items: [
       {key: 'bank', label: 'Ngân hàng', icon: 'bank'},
       {key: 'securities', label: 'Chứng khoán', icon: 'candle'},
       {key: 'insurance', label: 'Bảo hiểm', icon: 'shield'},
