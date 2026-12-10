@@ -194,11 +194,14 @@
    "ticker": "GVR",
    "entity": "GVR (nhà đầu tư trực tiếp); đất do TRC quản lý",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "2026",
-   "source_id": "rubber-land-internal",
-   "note": "Pháp nhân theo nguồn: Tập đoàn Công nghiệp Cao su Việt Nam – CTCP. Xác nhận chủ đầu tư trực tiếp; tài liệu không trình bày tỷ lệ phần trăm riêng cho dự án."
+   "period": "2026-06-10",
+   "source_id": "gvr-mbs26-b6",
+   "note": "Pháp nhân theo nguồn: Tập đoàn Công nghiệp Cao su Việt Nam – CTCP. QĐ 214/QĐ-TTg xác định GVR là nhà đầu tư trực tiếp giai đoạn 1. Tỷ lệ 100% theo MBS. Phần đất cao su do Cao su Tây Ninh quản lý là quan hệ về đất, không phải tầng vốn của pháp nhân dự án.",
+   "data_type": "estimate",
+   "page": "7",
+   "quote": "Hiệp Thạnh | Tây Ninh | 100%"
   },
   {
    "project_id": "bau-can-tan-hiep-gd1",
@@ -799,13 +802,16 @@
   {
    "project_id": "vsip-lam-dong",
    "ticker": "BCM",
-   "entity": "Liên doanh VSIP",
-   "relation": "jv",
-   "interest_pct": null,
+   "entity": "CTCP Đầu tư và Phát triển Công nghiệp Đông Sài Gòn",
+   "relation": "associate",
+   "interest_pct": 30,
    "consolidated": false,
-   "period": "FY2025",
-   "source_id": "BCM_AR25",
-   "note": "Dự án nêu ở BCTN tr.36 (địa bàn kinh doanh) cùng VSIP; tỷ lệ lợi ích của BCM chưa công bố"
+   "period": "2025Q1",
+   "source_id": "bcm-bctc-q125",
+   "note": "BCM nắm trực tiếp 30% pháp nhân được chấp thuận đầu tư Sơn Mỹ 2 giai đoạn 1 (QĐ 1002/QĐ-TTg, nguồn qd-son-my2). Báo cáo MBS ngày 13/05/2026 vẫn ghi 30%. Không nhân qua VSIP JV.",
+   "data_type": "actual",
+   "page": "13 (PDF)",
+   "quote": "30,00%"
   },
   {
    "project_id": "vsip-ha-tinh",
