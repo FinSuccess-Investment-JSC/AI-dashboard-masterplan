@@ -25,7 +25,7 @@
 .kc-grid>.kc-wide,.kc-ws .kc-card.kc-wide{grid-column:1/-1}
 .kc-ws .kc-card{margin:0 0 14px;padding:14px;min-width:0}.kc-grid>.kc-card{margin:0}
 .kc-ch{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.kc-tt{min-width:0}
-.kc-card.fs-share-host .kc-tools{margin-right:34px}
+.fs-share-host>.kc-ch{padding-right:var(--fs-tools-w,44px)}
 .kc-tools{display:flex;gap:4px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
 .kc-tool{border:1px solid #cfd6e4;background:#fff;border-radius:7px;padding:3px 8px;font:600 11.5px Inter,Arial,sans-serif;color:#2938A8;cursor:pointer;white-space:nowrap}
 .kc-tool[aria-pressed=true]{background:#2938A8;color:#fff;border-color:#2938A8}.kc-warn{color:#8a5a00;border-color:#e8c97a;background:#fff8e6}
@@ -91,7 +91,7 @@
 .kc-pv-t span{font-size:11.5px;color:var(--fs-muted,#596272)}.kc-pv-t b{font-size:17px;color:#1D2678;font-variant-numeric:tabular-nums}.kc-pv-t em{font-style:normal;font-size:11.5px;color:var(--ink2,#465064)}
 .kc-pv-go{display:inline-block;margin-top:10px;font-weight:700;font-size:13px;color:#2938A8}
 @media (max-width:860px){.kc-grid{grid-template-columns:minmax(0,1fr)}.kc-ins dl{grid-template-columns:1fr}.kc-reset{margin-left:0}.kc-filters label{flex:1 1 140px}.kc-filters select{max-width:none;flex:1}}
-@media (max-width:520px){.kc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-kpi b{font-size:16px}.kc-ch{flex-direction:column}.kc-tools{justify-content:flex-start}.kc-checks{columns:1}}
+@media (max-width:520px){.kc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-kpi b{font-size:16px}.kc-ch{flex-direction:column}.fs-share-host>.kc-ch{padding-right:0}.fs-share-host>.kc-ch>.kc-tt{padding-right:var(--fs-tools-w,44px);min-height:32px;box-sizing:border-box;align-self:stretch}.kc-tools{justify-content:flex-start}.kc-checks{columns:1}}
 @media print{.kc-nav,.kc-filters,.kc-tools{display:none}}
 /* 28/11/2026: ngày dữ liệu nhiều chuỗi xuống dòng ở màn hình hẹp (sector-frame.css đặt nowrap). */
 @media (max-width:760px){html body .pp-head .pp-asof{white-space:normal}}
