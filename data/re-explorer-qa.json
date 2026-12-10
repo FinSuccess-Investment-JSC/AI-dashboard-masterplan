@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T06:58:46Z",
+ "built": "2026-12-10T08:47:07Z",
  "errors": 0,
  "warnings": 35,
  "counts": {
@@ -13,8 +13,9 @@
   "company_segment_financials": 58,
   "company_debt_schedule": 27,
   "company_market_metrics": 904,
-  "data_sources": 152,
-  "company_custom_metrics": 24
+  "data_sources": 180,
+  "company_custom_metrics": 24,
+  "project_products": 100
  },
  "issues": [
   {

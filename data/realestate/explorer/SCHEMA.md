@@ -11,12 +11,12 @@ window.RE_EXPLORER = {
   schema: "re-explorer/1", built: "<ISO UTC>",
   tables: { companies:[...], projects:[...], project_ownership:[...], project_inventory_snapshots:[...],
             project_legal_milestones:[...], project_sales_metrics:[...], company_financials:[...],
-            company_segment_financials:[...], company_debt_schedule:[...], company_market_metrics:[...], data_sources:[...], company_custom_metrics:[...] },
+            company_segment_financials:[...], company_debt_schedule:[...], company_market_metrics:[...], data_sources:[...], company_custom_metrics:[...], project_products:[...] },
   qa:   { errors:<n>, warnings:<n>, items:[{level, code, msg, ...}] },
   meta: { universe:[ticker…], tickers_with_projects:[…], counts:{<bảng>:<n>}, project_count_top:<n>, period_max_actual:"2026-Q3", map_source:"…", map_reviewed_on:"…" }
 }
 ```
-Bảng thiếu/rỗng vẫn có mặt (mảng rỗng). UI không tự suy ra thứ không có trong bảng. Cả 12 bảng là phẳng (không lồng); UI tự nối theo `project_id`/`ticker`.
+Bảng thiếu/rỗng vẫn có mặt (mảng rỗng). UI không tự suy ra thứ không có trong bảng. Cả 13 bảng là phẳng (không lồng); UI tự nối theo `project_id`/`ticker`.
 
 ## Quy ước chung
 
@@ -80,9 +80,15 @@ URL bắt buộc, không trống, không phải link Widata (mcp.widata.vn / wid
 Khóa: `ticker+period+basis+metric_key+label`. Bảng này không nhập số mới: `python scripts/build_re_explorer.py --derive-custom` dựng từ `company_segment_financials` (môi giới, năng lượng, vật liệu, bulk sale, cho thuê), `project_sales_metrics` (unbilled VHM, bàn giao NVL theo dự án, tiền SDĐ KDH) và `company_debt_schedule` (trái phiếu NVL chỉ khi `restructured = true`). Ánh xạ nằm ở `CM_SEG_RULES`/`CM_SALES_RULES` trong builder; thiếu nguồn thì không có dòng, không bịa. Số liên doanh (NLG), quỹ đất theo dự án (KDH, CEO), diện tích/công suất thuê (VRE), số giao dịch môi giới (CRE, DXS), mốc gỡ pháp lý NVL chưa có nguồn nên chưa có dòng (xem GAPS.md). Bảng rỗng vẫn hợp lệ.
 QA chặn: thiếu `metric_key/label/unit`, `data_type` thiếu/lạ, `source_id` thiếu/không tồn tại, `period` sai/vượt 2026-Q3 với số thực tế, `published` < cuối kỳ, `value = 0` (phải null). Cảnh báo: ticker chưa có trong companies, estimate/forecast thiếu `definition`, actual thiếu page/quote.
 
+## 13. project_products — cơ cấu sản phẩm theo dự án (thêm 10/12/2026; prompt P12)
+`project_id, period, published, product_type (apartment|lowrise|villa|shophouse|land_plot|condotel|social_housing|commercial|other|total), product_label, units_total, units_launched, units_sold, units_remaining, units_unlaunched, sale_basis (deposit|spa|handed_over|recognised|null), nsa_m2, avg_price_mn_m2, definition, data_type, source_id, quote, page, note`
+Khóa: `project_id+period+product_type+product_label+source_id`. Mỗi dòng là một loại sản phẩm trong một phạm vi (dự án, phân khu, giai đoạn) ghi ở `product_label`/`definition`; `product_type = total` là dòng tổng do nguồn công bố, không phải tổng builder tính. `units_total` (quy mô) khác `units_sold` (đã bán, có `sale_basis`; `handed_over` = số đã bàn giao lũy kế): không tự suy `units_remaining`; nếu UI muốn hiển thị còn lại thì tự tính và gắn `calculated`. Số không có = null, không ghi 0.
+QA chặn: trùng khóa · `project_id` không có trong `projects` · `product_type`/`sale_basis`/`data_type` lạ · thiếu `source_id` hoặc không có trong `data_sources` (URL không Widata) · `published` < cuối `period` với actual/calculated · số âm/không hữu hạn · `0` phải null. Cảnh báo: `units_sold > units_launched` (`W_PRODUCT_SOLD`); tổng các loại (không tính dòng `total`) lệch dòng `total` > 2% khi cùng dự án, kỳ, nguồn (`W_PRODUCT_SUM`); actual thiếu `quote`; estimate/forecast thiếu `definition`.
+Cảnh báo đếm trùng khi cộng lên cấp công ty: phân khu con và dòng gốc, dòng NOXH, dự án đã chuyển nhượng/quy mô lịch sử, các dòng khác kỳ/nguồn của cùng dự án; chỉ cộng trong cùng dự án+kỳ+nguồn.
+
 ## Staging
 `data/realestate/explorer/staging/*.json`: `{ "<bảng>": [rows], ... }` (nhiều bảng một file). `--merge-staging` gộp theo khóa:
-companies `ticker`; projects `project_id`; project_ownership `project_id+ticker+entity`; project_inventory_snapshots `project_id+period+source_id+definition`; project_legal_milestones `project_id+milestone+date+doc_no`; project_sales_metrics `ticker+project_id+period+basis+metric`; company_segment_financials `ticker+period+basis+segment`; company_custom_metrics `ticker+period+basis+metric_key+label`; company_debt_schedule `ticker+instrument+code+maturity_date+period`; data_sources `source_id`. Bảng sinh tự động (company_financials, company_market_metrics) do script riêng ghi, không gộp từ staging.
+companies `ticker`; projects `project_id`; project_ownership `project_id+ticker+entity`; project_inventory_snapshots `project_id+period+source_id+definition`; project_legal_milestones `project_id+milestone+date+doc_no`; project_sales_metrics `ticker+project_id+period+basis+metric`; company_segment_financials `ticker+period+basis+segment`; company_custom_metrics `ticker+period+basis+metric_key+label`; project_products `project_id+period+product_type+product_label+source_id` (file staging dạng `{table, rows, data_sources}`: chỉ nạp dòng có `project_id` thuộc projects và `source_id` hợp lệ, nguồn trùng `source_id` khác nội dung thì giữ bản đầy đủ hơn và cảnh báo; dòng bị loại được in ra); company_debt_schedule `ticker+instrument+code+maturity_date+period`; data_sources `source_id`. Bảng sinh tự động (company_financials, company_market_metrics) do script riêng ghi, không gộp từ staging.
 
 ## QA chặn (error)
 project_id trùng/thiếu · ownership/snapshot/mốc trỏ tới dự án không có · source_id thiếu/không tồn tại · data_type lạ · period sai định dạng · số `actual` có kỳ > 2026-Q3 · published < cuối kỳ · URL nguồn trống hoặc Widata · hấp thụ/`units_sold > units_launched` · verified thiếu tọa độ/nguồn, hoặc `province_only` có lat/lon · số không phải số hữu hạn hoặc âm (diện tích, căn) · forecast gắn quý · interest_pct ngoài (0,100] · `0` ở trường vốn phải null (units_total/land_ha/gdv_bn/custom value = 0) · `gdv_bn` không có `gdv_data_type` estimate/forecast hoặc `gdv_source_id` hợp lệ · custom metric thiếu metric_key/label/unit.

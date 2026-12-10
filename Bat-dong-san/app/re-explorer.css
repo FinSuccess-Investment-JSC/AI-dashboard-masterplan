@@ -117,3 +117,9 @@ html[data-theme=dark] .rx-sel,html[data-theme=dark] .rx-kpi,html.dark .rx-sel,ht
 html[data-theme=dark] .rx-thin-card,html.dark .rx-thin-card,html[data-theme=dark] .rx-cov,html.dark .rx-cov{background:#161616;border-color:#2A2A2A}
 @media (max-width:480px){.rx-thinrow{grid-template-columns:minmax(0,1fr)}.rx-thin-card{padding:6px 10px}.rx-cov{gap:5px}}
 .rx-split:has(>.rx-thin-card){grid-template-columns:minmax(0,1fr);gap:8px}.rx-split:has(>.rx-thin-card)>.rx-thin-card .rx-seg{margin-left:auto}
+/* Danh mục sản phẩm: KPI rộng, bảng con theo loại */
+.rx-kpi-prod{grid-column:span 2}.rx-kpi-prod em{line-height:1.45}
+.rx-prodtbl{min-width:640px}.rx-prodtbl td:first-child{min-width:220px;white-space:normal}.rx-prodtbl td:last-child{white-space:normal;min-width:200px}
+.rx-prodtbl tr.rx-pold td{color:#8a93a8}.rx-prodtbl th:nth-child(n+2):nth-child(-n+6){text-align:right}
+.rx-det .rx-prodtbl{margin-top:4px}
+@media (max-width:480px){.rx-kpi-prod{grid-column:1/-1}}

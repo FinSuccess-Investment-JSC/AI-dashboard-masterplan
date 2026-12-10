@@ -1,0 +1,161 @@
+{
+  "table": "project_products",
+  "ticker": "DIG",
+  "rows": [
+    {
+      "project_id": "dig-nam-vinh-yen",
+      "period": "2025",
+      "published": "2026-04-16",
+      "product_type": "villa",
+      "product_label": "Biệt thự song lập thuộc tổ hợp DIC Star",
+      "units_total": 15,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Chỉ tính 15 căn trong phân khu 1 thuộc tổ hợp đã đưa vào khai thác, không phải tổng biệt thự toàn Nam Vĩnh Yên.",
+      "data_type": "actual",
+      "source_id": "dig-bctn-2025",
+      "quote": "15 căn biệt thự",
+      "page": "Trang in 54–55, Tình hình đầu tư dự án",
+      "note": "Không tính số này vào hàng sơ cấp còn bán."
+    },
+    {
+      "project_id": "dig-vi-thanh",
+      "period": "2025",
+      "published": "2026-04-16",
+      "product_type": "shophouse",
+      "product_label": "Nhà shophouse, phân khu 01",
+      "units_total": 127,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Mẫu số là số căn thuộc hạng mục/phân khu, tử số thể hiện tiến độ thi công. Không dùng tử số làm số bán.",
+      "data_type": "actual",
+      "source_id": "dig-bctn-2025",
+      "quote": "104/127 căn",
+      "page": "Trang in 58–59, Tình hình thực hiện đến 31/12/2025",
+      "note": "Không cộng hai phân khu thành quy mô toàn dự án."
+    },
+    {
+      "project_id": "dig-vi-thanh",
+      "period": "2025",
+      "published": "2026-04-16",
+      "product_type": "shophouse",
+      "product_label": "Nhà shophouse, phân khu 02",
+      "units_total": 325,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Mẫu số là số căn thuộc hạng mục/phân khu, tử số thể hiện tiến độ thi công. Không dùng tử số làm số bán.",
+      "data_type": "actual",
+      "source_id": "dig-bctn-2025",
+      "quote": "312/325 căn nhà Shophouse",
+      "page": "Trang in 58–59, Tình hình thực hiện đến 31/12/2025",
+      "note": "Không cộng hai phân khu thành quy mô toàn dự án."
+    }
+  ],
+  "data_sources": [
+    {
+      "source_id": "dig-bctn-2025",
+      "title": "Báo cáo thường niên 2025",
+      "publisher": "DIC Group",
+      "doc_type": "BCTN",
+      "url": "https://dic.vn/uploads/files/2026/04/16/DIC-BCTN2025-VN-doi.pdf",
+      "published": "2026-04-16",
+      "accessed": "2026-12-10"
+    }
+  ],
+  "not_found": [
+    {
+      "project_id": "dig-nam-vinh-yen",
+      "missing": "units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "DIC Group 2026-04-16 – Báo cáo thường niên 2025 | https://dic.vn/uploads/files/2026/04/16/DIC-BCTN2025-VN-doi.pdf",
+      "note": "Chưa xác minh được các trường này bằng công bố có số tuyệt đối, khớp kỳ và phạm vi."
+    },
+    {
+      "project_id": "dig-nam-vinh-yen-noxh",
+      "missing": "units_total, units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "https://vinhphuc.gov.vn/ct/cms/thongbao/PublishingImages/2021/05/vinhnt/huongdan/bctdmt%20-nhaoxahoi.pdf#page=7",
+      "note": "Chưa có số công khai đủ điều kiện nhập cho đúng phạm vi và kỳ P12."
+    },
+    {
+      "project_id": "dig-nam-vinh-yen-noxh",
+      "missing": "Số căn riêng lô E4-29 theo phạm vi hiện hành",
+      "tried": "https://vinhphuc.gov.vn/ct/cms/thongbao/PublishingImages/2021/05/vinhnt/huongdan/bctdmt%20-nhaoxahoi.pdf#page=7",
+      "note": "ĐTM cũ mô tả 5 tòa E4-29, 130 căn/tòa. BCTN 2025 mô tả hạng mục 01–02 có 2 tòa; không nhân để suy số căn của phạm vi mới."
+    },
+    {
+      "project_id": "dig-vi-thanh",
+      "missing": "units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "DIC Group 2026-04-16 – Báo cáo thường niên 2025 | https://dic.vn/uploads/files/2026/04/16/DIC-BCTN2025-VN-doi.pdf | https://cms.apsc.vn/wp-content/uploads/2025/01/APSC-17012025-DIG-outperform-stock-report.pdf#page=19",
+      "note": "Chưa xác minh được các trường này bằng công bố có số tuyệt đối, khớp kỳ và phạm vi."
+    },
+    {
+      "project_id": "dig-vi-thanh",
+      "missing": "Kiểm chứng tổng đất nền và số chuyển nhượng lũy kế từ 2025",
+      "tried": "https://cms.apsc.vn/wp-content/uploads/2025/01/APSC-17012025-DIG-outperform-stock-report.pdf#page=19",
+      "note": "APSC 17/01/2025 ghi 399/2.661 lô đã chuyển nhượng. Chưa chốt kỳ số liệu và chưa có số mới cùng định nghĩa."
+    },
+    {
+      "project_id": "dig-dai-phuoc",
+      "missing": "units_total, units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "https://www.dic.vn/uploads/files/2026/06/09/NGH-QUY-T-H-QT_131.31.12.2025.pdf#page=1",
+      "note": "Chưa có số công khai đủ điều kiện nhập cho đúng phạm vi và kỳ P12."
+    },
+    {
+      "project_id": "dig-dai-phuoc",
+      "missing": "Cơ cấu sản phẩm và quyền sở hữu hiện tại của DIC",
+      "tried": "https://www.dic.vn/uploads/files/2026/06/09/NGH-QUY-T-H-QT_131.31.12.2025.pdf#page=1",
+      "note": "Có chuyển nhượng một phần các phân khu 1–3. Không nhập số Elyse Island của Nam Long vào dự án gốc của DIG."
+    },
+    {
+      "project_id": "dig-long-tan",
+      "missing": "units_total, units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "https://dic.vn/uploads/files/2026/04/16/DIC-BCTN2025-VN-doi.pdf",
+      "note": "Chưa có số công khai đủ điều kiện nhập cho đúng phạm vi và kỳ P12."
+    },
+    {
+      "project_id": "dig-long-tan",
+      "missing": "Số căn theo bảng chỉ tiêu 1/500",
+      "tried": "https://dic.vn/uploads/files/2026/04/16/DIC-BCTN2025-VN-doi.pdf",
+      "note": "BCTN 2025 chỉ nêu diện tích, tình trạng 1/500 và tiến độ hạ tầng, chưa có số sản phẩm."
+    },
+    {
+      "project_id": "dig-csj",
+      "missing": "units_total, units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "https://dic.vn/uploads/files/2026/04/16/DIC-BCTN2025-VN-doi.pdf",
+      "note": "Chưa có số công khai đủ điều kiện nhập cho đúng phạm vi và kỳ P12."
+    },
+    {
+      "project_id": "dig-csj",
+      "missing": "Số Condotel theo khối và rổ chính thức tại kỳ 2025–2026",
+      "tried": "https://dic.vn/uploads/files/2026/04/16/DIC-BCTN2025-VN-doi.pdf",
+      "note": "BCTN 2025 xác nhận khối C1 đã hoàn thành và đưa vào sử dụng. Bản cáo bạch 2024 mô tả 372 căn khối C1; cần nguồn có số tại kỳ mới."
+    },
+    {
+      "project_id": "dig-hiep-phuoc",
+      "missing": "units_total, units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "https://dic.vn/khu-dan-cu-hiep-phuoc",
+      "note": "Chưa có số công khai đủ điều kiện nhập cho đúng phạm vi và kỳ P12."
+    },
+    {
+      "project_id": "dig-hiep-phuoc",
+      "missing": "Quy mô theo loại và kỳ chốt",
+      "tried": "https://dic.vn/khu-dan-cu-hiep-phuoc",
+      "note": "Trang dự án không ghi ngày, nêu 1.172 căn gộp biệt thự, nhà riêng lẻ và căn hộ. BCTN 2025 nêu đã xây xong 317 căn, không phải số đã bán."
+    }
+  ],
+  "new_projects_seen": []
+}

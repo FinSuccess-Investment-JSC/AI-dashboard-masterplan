@@ -1,0 +1,233 @@
+{
+  "table": "project_products",
+  "ticker": "PDR",
+  "rows": [
+    {
+      "project_id": "pdr-bac-ha-thanh",
+      "period": "2025-Q2",
+      "published": "2025-06-30",
+      "product_type": "total",
+      "product_label": "Tổng sản phẩm",
+      "units_total": 1422,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Tổng số sản phẩm theo phạm vi công bố.",
+      "data_type": "estimate",
+      "source_id": "nhsv-pdr-20250630",
+      "quote": "1.422 sản phẩm",
+      "page": "Trang in 17, bảng KĐT Bắc Hà Thanh",
+      "note": "Phát Đạt xác nhận cùng tổng số trong Bản tin NĐT tháng 07/2025; bảng NHSV có đầy đủ loại để đối soát. NHSV Research, 2025-06-30, PDR – Báo cáo phân tích lần đầu."
+    },
+    {
+      "project_id": "pdr-bac-ha-thanh",
+      "period": "2025-Q2",
+      "published": "2025-06-30",
+      "product_type": "shophouse",
+      "product_label": "Shophouse (Nhà phố xây sẵn)",
+      "units_total": 215,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Cơ cấu sản phẩm do NHSV tổng hợp từ Phát Đạt và Realty Holdings.",
+      "data_type": "estimate",
+      "source_id": "nhsv-pdr-20250630",
+      "quote": "Shophouse (Nhà phố xây sẵn): 215 sản phẩm",
+      "page": "Trang in 17, bảng KĐT Bắc Hà Thanh",
+      "note": "NHSV Research, 2025-06-30, PDR – Báo cáo phân tích lần đầu."
+    },
+    {
+      "project_id": "pdr-bac-ha-thanh",
+      "period": "2025-Q2",
+      "published": "2025-06-30",
+      "product_type": "land_plot",
+      "product_label": "Đất nền xây biệt thự",
+      "units_total": 54,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Cơ cấu sản phẩm do NHSV tổng hợp từ Phát Đạt và Realty Holdings.",
+      "data_type": "estimate",
+      "source_id": "nhsv-pdr-20250630",
+      "quote": "Đất nền xây biệt thự: 54 sản phẩm",
+      "page": "Trang in 17, bảng KĐT Bắc Hà Thanh",
+      "note": "NHSV Research, 2025-06-30, PDR – Báo cáo phân tích lần đầu."
+    },
+    {
+      "project_id": "pdr-bac-ha-thanh",
+      "period": "2025-Q2",
+      "published": "2025-06-30",
+      "product_type": "land_plot",
+      "product_label": "Đất nền xây nhà liên kế",
+      "units_total": 1153,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Cơ cấu sản phẩm do NHSV tổng hợp từ Phát Đạt và Realty Holdings.",
+      "data_type": "estimate",
+      "source_id": "nhsv-pdr-20250630",
+      "quote": "Đất nền xây nhà liên kế: 1.153 sản phẩm",
+      "page": "Trang in 17, bảng KĐT Bắc Hà Thanh",
+      "note": "NHSV Research, 2025-06-30, PDR – Báo cáo phân tích lần đầu."
+    },
+    {
+      "project_id": "pdr-everrich-2",
+      "period": "2025",
+      "published": "2026-04-15",
+      "product_type": "total",
+      "product_label": "Tổng sản phẩm",
+      "units_total": 3125,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Tổng số sản phẩm theo phạm vi công bố.",
+      "data_type": "actual",
+      "source_id": "pdr-bctn-2025",
+      "quote": "3.125 căn hộ và căn hộ penthouse",
+      "page": "PDF tr. 17, quá trình phát triển",
+      "note": "BCTN mô tả quy mô thiết kế lịch sử. Không đưa vào rổ hàng thuộc Phát Đạt hiện tại; tra BCTC Q3/2026 về chuyển nhượng."
+    },
+    {
+      "project_id": "pdr-everrich-2",
+      "period": "2025",
+      "published": "2026-04-15",
+      "product_type": "apartment",
+      "product_label": "Căn hộ và penthouse",
+      "units_total": 3125,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "Quy mô lịch sử của dự án theo BCTN.",
+      "data_type": "actual",
+      "source_id": "pdr-bctn-2025",
+      "quote": "3.125 căn hộ và căn hộ penthouse",
+      "page": "PDF tr. 17, quá trình phát triển",
+      "note": null
+    },
+    {
+      "project_id": "pdr-thuan-an-2",
+      "period": "2025",
+      "published": "2026-03-27",
+      "product_type": "lowrise",
+      "product_label": "Nhà phố liền kề",
+      "units_total": 16,
+      "units_launched": null,
+      "units_sold": null,
+      "units_remaining": null,
+      "units_unlaunched": null,
+      "sale_basis": null,
+      "nsa_m2": null,
+      "avg_price_mn_m2": null,
+      "definition": "16 căn MBS nêu ở hạng mục nhà phố trong bảng gộp. Công bố riêng Thuận An 2 của chủ đầu tư xác nhận 16 căn đều thuộc Thuận An 2.",
+      "data_type": "estimate",
+      "source_id": "mbs-pdr-20260327",
+      "quote": "nhà phố liền kề (16 căn)",
+      "page": "Trang in 10, Hình 16",
+      "note": "Chỉ nhập phần đã định danh được. Khoảng 6.000 căn hộ của hai dự án không chia theo tỷ lệ diện tích. MBS Research, 2026-03-27, PDR – Báo cáo cập nhật."
+    }
+  ],
+  "data_sources": [
+    {
+      "source_id": "nhsv-pdr-20250630",
+      "title": "PDR – Báo cáo phân tích lần đầu",
+      "publisher": "NHSV Research",
+      "doc_type": "broker",
+      "url": "https://nhsv.vn/uploadfile/source/Ph%C3%A2n%20t%C3%ADch%20doanh%20nghi%E1%BB%87p/Baocaolandau_PDR_202506_VN.pdf#page=17",
+      "published": "2025-06-30",
+      "accessed": "2026-12-10"
+    },
+    {
+      "source_id": "pdr-bctn-2025",
+      "title": "Báo cáo thường niên 2025",
+      "publisher": "Phát Đạt",
+      "doc_type": "BCTN",
+      "url": "https://www.phatdat.com.vn/wp-content/uploads/2026/04/BCTN-2025.pdf#page=17",
+      "published": "2026-04-15",
+      "accessed": "2026-12-10"
+    },
+    {
+      "source_id": "mbs-pdr-20260327",
+      "title": "PDR – Báo cáo cập nhật",
+      "publisher": "MBS Research",
+      "doc_type": "broker",
+      "url": "https://www.mbs.com.vn/files/uploads/2026/03/PDR_BCPT_20260327.pdf#page=10",
+      "published": "2026-03-27",
+      "accessed": "2026-12-10"
+    }
+  ],
+  "not_found": [
+    {
+      "project_id": "pdr-bac-ha-thanh",
+      "missing": "units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "NHSV Research 2025-06-30 – PDR – Báo cáo phân tích lần đầu | https://nhsv.vn/uploadfile/source/Ph%C3%A2n%20t%C3%ADch%20doanh%20nghi%E1%BB%87p/Baocaolandau_PDR_202506_VN.pdf#page=17 | https://bauca.phatdat.com.vn/news/quy-nhon-iconic-tao-song-181-can-duoc-dat-cho-nhieu-khach-hang-phai-cho-dot-2/",
+      "note": "Chưa xác minh được các trường này bằng công bố có số tuyệt đối, khớp kỳ và phạm vi."
+    },
+    {
+      "project_id": "pdr-bac-ha-thanh",
+      "missing": "Quy mô hiện hành tách đất nền / nhà ở / thương mại",
+      "tried": "https://bauca.phatdat.com.vn/news/quy-nhon-iconic-tao-song-181-can-duoc-dat-cho-nhieu-khach-hang-phai-cho-dot-2/",
+      "note": "Phát Đạt 03/12/2024 nêu 1.422 sản phẩm gộp. Giữ làm mốc lịch sử; không dùng con số 600 căn còn phải bàn giao của VFS như 600 căn chưa bán."
+    },
+    {
+      "project_id": "pdr-everrich-2",
+      "missing": "units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "Phát Đạt 2026-04-15 – Báo cáo thường niên 2025 | https://www.phatdat.com.vn/wp-content/uploads/2026/04/BCTN-2025.pdf#page=17",
+      "note": "Chưa xác minh được các trường này bằng công bố có số tuyệt đối, khớp kỳ và phạm vi."
+    },
+    {
+      "project_id": "pdr-thuan-an-1",
+      "missing": "units_total, units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "https://www.phatdat.com.vn/wp-content/uploads/2025/05/Ban-tin-Nha-dau-tu-Thang-05.2025.pdf#page=10",
+      "note": "Chưa có số công khai đủ điều kiện nhập cho đúng phạm vi và kỳ P12."
+    },
+    {
+      "project_id": "pdr-thuan-an-1",
+      "missing": "Tổng chính xác tách căn hộ / shophouse",
+      "tried": "https://www.phatdat.com.vn/wp-content/uploads/2025/05/Ban-tin-Nha-dau-tu-Thang-05.2025.pdf#page=10",
+      "note": "IR T5/2025 chỉ nêu gần 2.700 căn hộ và shophouse gộp. BCTC Q3/2026 xác nhận dự án đã chuyển nhượng qua pháp nhân ngày 30/01/2026."
+    },
+    {
+      "project_id": "pdr-thuan-an-2",
+      "missing": "units_launched, units_sold, units_remaining, units_unlaunched, nsa_m2, avg_price_mn_m2",
+      "tried": "MBS Research 2026-03-27 – PDR – Báo cáo cập nhật | https://www.mbs.com.vn/files/uploads/2026/03/PDR_BCPT_20260327.pdf#page=10 | https://bauca.phatdat.com.vn/news/du-an-khu-nha-o-phuc-hop-cao-tang-thuan-an-2-duoc-cap-phep-xay-dung-giai-doan-2/",
+      "note": "Chưa xác minh được các trường này bằng công bố có số tuyệt đối, khớp kỳ và phạm vi."
+    },
+    {
+      "project_id": "pdr-thuan-an-2",
+      "missing": "Quy mô mới nhất tách loại",
+      "tried": "https://bauca.phatdat.com.vn/news/du-an-khu-nha-o-phuc-hop-cao-tang-thuan-an-2-duoc-cap-phep-xay-dung-giai-doan-2/",
+      "note": "Phát Đạt công bố lịch sử khoảng 3.270 căn hộ và 16 căn nhà phố liên kế. Đang tìm công bố 2025–2026 riêng Thuận An 2; MBS mô tả gộp hai dự án."
+    }
+  ],
+  "new_projects_seen": [
+    {
+      "name": "Khu nhà ở phức hợp cao tầng ven sông phường Trấn Biên",
+      "ticker": "PDR",
+      "source": "https://www.mbs.com.vn/files/uploads/2026/03/PDR_BCPT_20260327.pdf#page=10"
+    }
+  ]
+}

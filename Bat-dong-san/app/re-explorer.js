@@ -6,6 +6,8 @@
    Quy tắc: số thiếu hiện "—" (không 0); tổng của mã chỉ cộng dự án direct/subsidiary (jv/associate/bcc/registered_developer tách riêng);
    đếm theo top_id (phân khu không tăng bộ đếm); hấp thụ = đã bán ÷ đã mở bán; province_only không đặt pin (liệt kê "Chưa định vị");
    không vẽ polygon dự án. estimate/forecast luôn có nhãn, không cộng vào số thực tế.
+   Danh mục sản phẩm (project_products): mỗi dự án lấy MỘT nhóm dòng mới nhất (period, published, nguồn); phân khu con chỉ dùng khi dự án gốc không có dòng riêng;
+   dòng kỳ/phạm vi khác chỉ hiện trong bảng con, không cộng; units_sold theo cơ sở bàn giao không tính là đã bán; còn lại chỉ khi nguồn nêu hoặc tính được từ tổng − đã bán.
    URL: ?sub=explorer&ticker=KDH#mt14 (đổi mã dùng history.replaceState). */
 (() => {
 'use strict';
@@ -30,6 +32,9 @@ const STATUS = {selling: ['Đang bán / bàn giao', C.green], construction: ['Đ
 const SEG = {apartment: ['Căn hộ', '#1D2678'], lowrise: ['Thấp tầng', '#59C5C8'], township: ['Đô thị tích hợp', '#861C52'], resort: ['Nghỉ dưỡng / condotel', '#D9822B'], social_housing: ['Nhà ở xã hội', '#2E8B57'], mixed: ['Hỗn hợp', '#6171C5'], unknown: ['Chưa phân loại', '#9AA3B2']};
 const REL = {direct: 'Trực tiếp', subsidiary: 'Công ty con', jv: 'Liên doanh', associate: 'Liên kết', bcc: 'BCC', registered_developer: 'Đứng tên CĐT (hưởng lợi ích)'};
 const OWN_SUM = ['direct', 'subsidiary'];
+const PT = {apartment: ['Căn hộ', '#1D2678'], lowrise: ['Thấp tầng, liền kề', '#59C5C8'], villa: ['Biệt thự', '#861C52'], shophouse: ['Shophouse', '#D9822B'], land_plot: ['Đất nền', '#8997D6'], condotel: ['Condotel', '#FFD45D'],
+  social_housing: ['Nhà ở xã hội', '#2E8B57'], commercial: ['Thương mại, dịch vụ', '#6171C5'], other: ['Loại khác', '#9AA3B2'], total: ['Tổng (chưa phân loại)', '#D9DEF4']};
+const PU = [['units', 'Số căn'], ['nsa', 'NSA (m²)'], ['status', 'Đã bán / Còn lại']];
 const MILE = [['investment_policy', 'Chủ trương'], ['master_plan_1_2000', 'QH 1/2000'], ['master_plan_1_500', 'QH 1/500'], ['land_allocation', 'Giao/thuê đất'], ['land_levy', 'Tiền SDĐ'],
   ['construction_permit', 'GPXD'], ['groundbreaking', 'Khởi công'], ['eligible_to_sell', 'Đủ ĐK bán'], ['handover', 'Bàn giao'], ['title_deed', 'Sổ hồng']];
 const DT = {actual: 'Thực tế', calculated: 'Tính toán', estimate: 'Ước tính', forecast: 'Dự phóng / kế hoạch'};
@@ -42,7 +47,7 @@ const OPS = [['launch_units', 'Số căn mở bán mới', 'căn', 'bar'], ['pre
   ['unbilled_bn', 'Doanh số chưa ghi nhận (cuối kỳ)', 'tỷ đồng', 'bar'], ['asp_mn_m2', 'Giá bán bình quân (ASP)', 'triệu đồng/m²', 'line'], ['absorption', 'Tỷ lệ hấp thụ', '%', 'line'],
   ['cash_collected_bn', 'Tiền thu từ khách hàng', 'tỷ đồng', 'bar'], ['land_levy_paid_bn', 'Tiền SDĐ đã nộp', 'tỷ đồng', 'bar']];
 
-const st = {tk: null, basis: 'gross', unit: 'units', msize: 'land', region: 'all', status: 'all', seg: 'all', q: '', sort: 'land', dir: -1, open: new Set(), hi: null};
+const st = {tk: null, basis: 'gross', unit: 'units', pu: 'units', msize: 'land', region: 'all', status: 'all', seg: 'all', q: '', sort: 'land', dir: -1, open: new Set(), hi: null};
 let root = null, lmap = null, lay = {}, charts = [], IDX = null, loadingData = null;
 
 /* ---------- Dữ liệu ---------- */
@@ -56,7 +61,7 @@ function index() {
   const by = (name, key) => { const m = new Map(); T(name).forEach(r => { const k = r[key]; if (k == null) return; (m.get(k) || m.set(k, []).get(k)).push(r); }); return m; };
   IDX = {co: new Map(T('companies').map(c => [c.ticker, c])), prj: new Map(T('projects').map(p => [p.project_id, p])), own: by('project_ownership', 'ticker'), snap: by('project_inventory_snapshots', 'project_id'),
     mile: by('project_legal_milestones', 'project_id'), sales: by('project_sales_metrics', 'ticker'), fin: by('company_financials', 'ticker'), seg: by('company_segment_financials', 'ticker'),
-    debt: by('company_debt_schedule', 'ticker'), cm: by('company_custom_metrics', 'ticker'), mkt: by('company_market_metrics', 'ticker'), src: new Map(T('data_sources').map(s => [s.source_id, s])),
+    pp: by('project_products', 'project_id'), debt: by('company_debt_schedule', 'ticker'), cm: by('company_custom_metrics', 'ticker'), mkt: by('company_market_metrics', 'ticker'), src: new Map(T('data_sources').map(s => [s.source_id, s])),
     kids: T('projects').reduce((m, p) => { if (p.parent_id) (m.get(p.parent_id) || m.set(p.parent_id, []).get(p.parent_id)).push(p); return m; }, new Map())};
   return IDX;
 }
@@ -82,10 +87,46 @@ function rows() {
     const a = v => (fin(v) && w != null ? v * w : null);
     const cat = ['jv', 'associate', 'bcc'].includes(o.relation) ? 'jv' : (p.category || ({selling: 'operating', construction: 'operating', legal_pending: 'legal_pending', proposed: 'proposed'})[p.status] || null);
     const absorb = fin(s.units_sold) && fin(s.units_launched) && s.units_launched > 0 ? s.units_sold / s.units_launched : null;
-    return {p, o, s, sum, cat, land: a(p.land_ha), units: a(p.units_total), nsa: a(p.nsa_m2), launched: a(s.units_launched), sold: a(s.units_sold), rem: a(s.units_remaining), unl: a(s.units_unlaunched),
+    return {p, o, s, sum, cat, w, land: a(p.land_ha), units: a(p.units_total), nsa: a(p.nsa_m2), launched: a(s.units_launched), sold: a(s.units_sold), rem: a(s.units_remaining), unl: a(s.units_unlaunched),
       soldNsa: a(s.nsa_sold_m2), soldVal: a(s.sold_value_bn), unb: a(s.unbilled_bn), handed: a(s.handed_over_units), absorb, asp: s.asp_mn_m2, interest: o.interest_pct,
       landOwn: fin(p.land_ha) && fin(o.interest_pct) ? p.land_ha * o.interest_pct / 100 : null, handYear: p.handover_expected_year};
   });
+}
+
+/* ---------- Danh mục sản phẩm (project_products) ---------- */
+const sm = (a, k) => { const v = a.map(x => x[k]).filter(fin); return v.length ? v.reduce((x, y) => x + y, 0) : null; };
+const pHas = x => [x.units_total, x.units_launched, x.units_sold, x.units_remaining, x.units_unlaunched, x.nsa_m2].some(fin);
+// Nhóm dòng mới nhất của một dự án: cùng (period, published, nguồn); nhóm cũ hơn/khác phạm vi chỉ hiển thị trong bảng con.
+function pgroup(pid) {
+  const rs = (index().pp.get(pid) || []).filter(x => x.data_type !== 'forecast' && pHas(x)); if (!rs.length) return null;
+  const gs = new Map(); rs.forEach(x => { const k = [x.period, x.published || '', x.source_id || ''].join('|'); (gs.get(k) || gs.set(k, []).get(k)).push(x); });
+  const cnt = g => g.filter(x => fin(x.units_total)).length, act = g => g.some(x => x.data_type === 'actual' || x.data_type === 'calculated') ? 1 : 0;
+  const best = [...gs.values()].sort((a, b) => pk(b[0].period) - pk(a[0].period) || String(b[0].published || '').localeCompare(String(a[0].published || '')) || act(b) - act(a) || cnt(b) - cnt(a))[0];
+  const tot = best.filter(x => x.product_type === 'total'), typed = best.filter(x => x.product_type !== 'total'), tr = tot.filter(x => fin(x.units_total)).sort((a, b) => b.units_total - a.units_total)[0] || tot[0] || null;
+  const types = new Map(); typed.forEach(x => { const c = types.get(x.product_type) || types.set(x.product_type, {units: null, nsa: null, labels: [], price: null}).get(x.product_type);
+    if (fin(x.units_total)) c.units = (c.units || 0) + x.units_total; if (fin(x.nsa_m2)) c.nsa = (c.nsa || 0) + x.nsa_m2; if (fin(x.avg_price_mn_m2)) c.price = x.avg_price_mn_m2; c.labels.push(x.product_label || (PT[x.product_type] || [x.product_type])[0]); });
+  const pick = k => (tr && fin(tr[k]) ? tr[k] : sm(typed, k)), units = tr && fin(tr.units_total) ? tr.units_total : sm(typed, 'units_total'), tsum = sm(typed, 'units_total');
+  const basis = (tr && fin(tr.units_sold) ? tr.sale_basis : (typed.find(x => fin(x.units_sold)) || {}).sale_basis) || null, soldRaw = pick('units_sold'), hand = basis === 'handed_over';
+  return {rows: best, others: rs.filter(x => !best.includes(x)).length, period: best[0].period, published: best[0].published, source_id: best[0].source_id, est: best.some(x => x.data_type === 'estimate'),
+    units, nsa: pick('nsa_m2'), sold: hand ? null : soldRaw, handed: hand ? soldRaw : null, rem: pick('units_remaining'), unl: pick('units_unlaunched'), basis, types, hasTotal: !!(tr && fin(tr.units_total)),
+    mism: tr && fin(tr.units_total) && fin(tsum) && typed.length && Math.abs(tsum - tr.units_total) > 0.5 ? tsum : null, notes: [...new Set(best.map(x => x.note).filter(Boolean))]};
+}
+// Dự án gốc: dùng dòng riêng; chỉ khi không có thì cộng các phân khu con (mỗi con một nhóm), tuyệt đối không cộng chồng.
+function pgroupTop(p) {
+  const g = pgroup(p.project_id); if (g) return Object.assign(g, {via: 'own'});
+  const ks = (index().kids.get(p.project_id) || []).map(k => ({k, g: pgroup(k.project_id)})).filter(x => x.g); if (!ks.length) return null;
+  const gs = ks.map(x => x.g), types = new Map(); gs.forEach(g => g.types.forEach((c, t) => { const m = types.get(t) || types.set(t, {units: null, nsa: null, labels: [], price: null}).get(t);
+    if (fin(c.units)) m.units = (m.units || 0) + c.units; if (fin(c.nsa)) m.nsa = (m.nsa || 0) + c.nsa; m.labels.push(...c.labels); }));
+  const ps = gs.map(g => g.period).sort((a, b) => pk(b) - pk(a));
+  return {rows: gs.flatMap(g => g.rows), others: sm(gs.map(g => ({v: g.others})), 'v') || 0, period: ps[0], published: gs[0].published, source_id: gs[0].source_id, est: gs.some(g => g.est), units: sm(gs, 'units'), nsa: sm(gs, 'nsa'), sold: sm(gs, 'sold'), handed: sm(gs, 'handed'),
+    rem: sm(gs, 'rem'), unl: sm(gs, 'unl'), basis: gs.find(g => g.basis) ? gs.find(g => g.basis).basis : null, types, hasTotal: gs.every(g => g.hasTotal), mism: null, via: 'kids', kids: ks.map(x => x.k.name), notes: [...new Set(gs.flatMap(g => g.notes))]};
+}
+// Còn lại trong rổ: số nguồn nêu (còn lại + chưa mở bán), hoặc tổng − đã bán khi nguồn có cả hai và cùng phạm vi; thiếu thì null.
+const remOf = g => (fin(g.rem) || fin(g.unl) ? (g.rem || 0) + (g.unl || 0) : (fin(g.units) && fin(g.sold) && g.sold <= g.units && g.hasTotal ? g.units - g.sold : null));
+// Bảng pid → số liệu sản phẩm đã quy về cách tính đang chọn (gross / theo lợi ích); dự án chưa rõ tỷ lệ ở chế độ owner thì bỏ.
+function prodMap(list) {
+  const m = new Map(); list.forEach(r => { if (['record_only', 'historical'].includes(r.p.status)) return; const g = pgroupTop(r.p); if (!g || r.w == null) return; const a = v => (fin(v) ? v * r.w : null);
+    m.set(r.p.project_id, Object.assign({}, g, {units: a(g.units), nsa: a(g.nsa), sold: a(g.sold), handed: a(g.handed), rem: a(g.rem), unl: a(g.unl), remAll: a(remOf(g)), g})); }); return m;
 }
 const sumK = (list, k) => { const v = list.map(r => r[k]).filter(fin); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
 const filtered = list => list.filter(r => (st.region === 'all' || r.p.region === st.region) && (st.status === 'all' || r.p.status === st.status) && (st.seg === 'all' || r.p.segment === st.seg) &&
@@ -120,7 +161,7 @@ function render() {
   root.replaceChildren();
   root.append(selector(), header(co), kpis(list), catBreak(list));
   root.append(sec('1', 'Dự án trên bản đồ và cơ cấu bán hàng', 'Bấm bong bóng, thanh hoặc dòng bảng để đánh dấu cùng một dự án.'));
-  const g = el('div', 'rx-split'); g.append(mapCard(list), barCard(list)); root.append(g, tableCard(list));
+  const g = el('div', 'rx-split'); g.append(mapCard(list), barCard(list)); root.append(g, tableCard(list), productCard(list));
   root.append(sec('2', 'Pipeline mở bán và tiến độ pháp lý', 'Pipeline chỉ lấy theo kế hoạch đã công bố, gắn nhãn forecast; không cộng vào số thực tế.'), pipelineBlock(list), legalBlock(list));
   root.append(sec('3', 'Doanh số và vận hành theo quý', 'Số thực tế công bố; lũy kế (9T, 6T, năm) ghi đúng kỳ, không chia đều cho quý, không nội suy.'), opsBlock());
   root.append(sec('4', 'Tài chính', 'BCTC ' + (co.report === 'separate' ? 'riêng' : 'hợp nhất') + ' theo quý; TTM = 4 quý gần nhất.'), finBlock());
@@ -154,7 +195,7 @@ const hasSales = t => { const I = index(); if (!(I.own.get(t) || []).length) ret
 function coverage(list) {
   const I = index(), M = I.mkt.get(st.tk) || [], D = debtRows();
   const inv = list.some(r => fin(r.rem) || fin(r.unl) || fin(r.launched)) || (I.fin.get(st.tk) || []).some(r => fin(r.inventory_bn) || fin(r.inv_wip_bn));
-  return [['Dự án', list.length > 0], ['Tọa độ', list.some(placed)], ['Bán hàng', hasSales(st.tk)], ['Pháp lý', list.some(r => (I.mile.get(r.p.project_id) || []).length)], ['Tồn kho', inv],
+  return [['Dự án', list.length > 0], ['Tọa độ', list.some(placed)], ['Bán hàng', hasSales(st.tk)], ['Pháp lý', list.some(r => (I.mile.get(r.p.project_id) || []).length)], ['Tồn kho', inv], ['Sản phẩm', prodMap(list).size > 0],
     ['Tài chính', (I.fin.get(st.tk) || []).some(r => (r.basis || 'Q') === 'Q')], ['Nợ vay', D.some(r => fin(r.outstanding_bn))], ['Định giá', M.some(r => fin(r.pe_ttm) || fin(r.pb) || fin(r.market_cap_bn))], ['Cổ tức', M.some(r => fin(r.cash_dps_vnd))]];
 }
 function covBar(list) {
@@ -190,11 +231,11 @@ function kpis(list) {
   const unbCo = (index().sales.get(st.tk) || []).filter(r => r.metric === 'unbilled_bn' && !r.project_id && fin(r.value) && r.data_type !== 'forecast').sort((a, b) => pk(b.period) - pk(a.period))[0];
   const unb = sumK(d, 'unb') ?? (unbCo ? unbCo.value : null);
   const fr = finRows(), lastQ = fr.q.slice(-1)[0], prepay = lastQ && fin(lastQ.buyer_prepay_bn) ? lastQ.buyer_prepay_bn : null;
-  const r1 = el('div', 'rx-kpis'), r2 = el('div', 'rx-kpis');
+  const r1 = el('div', 'rx-kpis'), r2 = el('div', 'rx-kpis'), prodTile = productKpi(d);
   r1.innerHTML = [tile('Số dự án (theo top_id)', String(d.length), `${oth ? oth + ' dự án LD-LK-BCC, đứng tên hộ: tách riêng' : 'Không đếm phân khu'}`),
     tile('Tổng diện tích đất', fin(land) ? nf(land) + ' ha' : '—', cnt(d, 'land')), tile('Diện tích theo lợi ích', fin(landOwn) ? nf(landOwn) + ' ha' : '—', 'Σ đất × tỷ lệ lợi ích'),
     tile('Diện tích sàn NSA', fin(nsa) ? nf(nsa) + ' m²' : '—', gfa.length && !fin(nsa) ? `GFA: ${nf(gfa.reduce((a, b) => a + b, 0))} m²` : cnt(d, 'nsa')),
-    tile('Tổng số sản phẩm (căn/lô)', fin(units) ? nf(units) : '—', cnt(d, 'units')), tile('GDV ước tính ' + flag('estimate'), fin(gdv) ? nf(gdv / 1000, 1) + ' nghìn tỷ' : '—', fin(gdv) ? `${d.filter(r => fin(r.p.gdv_bn)).length}/${d.length} dự án có GDV (estimate, không cộng vào số thực tế)` : 'Chưa có nguồn GDV công bố')].join('');
+    tile('Tổng số sản phẩm (căn/lô)', fin(units) ? nf(units) : '—', cnt(d, 'units')), tile('GDV ước tính ' + flag('estimate'), fin(gdv) ? nf(gdv / 1000, 1) + ' nghìn tỷ' : '—', fin(gdv) ? `${d.filter(r => fin(r.p.gdv_bn)).length}/${d.length} dự án có GDV (estimate, không cộng vào số thực tế)` : 'Chưa có nguồn GDV công bố'), prodTile].join('');
   r2.innerHTML = [tile('Đã mở bán', fin(sumK(d, 'launched')) ? nf(sumK(d, 'launched')) + ' căn' : '—', cnt(d, 'launched')),
     tile('Đã bán lũy kế', fin(sumK(d, 'sold')) ? nf(sumK(d, 'sold')) + ' căn' : '—', fin(sumK(d, 'soldVal')) ? nf(sumK(d, 'soldVal')) + ' tỷ đồng' : 'Giá trị: chưa có số'),
     tile('Tỷ lệ hấp thụ', pf(absorb), pairs.length ? `Đã bán ÷ đã mở bán, ${pairs.length} dự án đủ hai số` : 'Chưa đủ số cùng kỳ'),
@@ -205,6 +246,27 @@ function kpis(list) {
     tile('Pipeline mở bán 2026–2030 ' + flag('forecast'), fcL.length ? nf(fcL.reduce((a, r) => a + r.value, 0)) + ' căn' : '—', fcL.length ? 'Theo kế hoạch đã công bố' : 'Chưa có kế hoạch công bố')].join('');
   wrap.append(covBar(list), r1, r2); return wrap;
 }
+// KPI "Danh mục sản phẩm": chỉ cộng dự án gốc direct/subsidiary, mỗi dự án một nhóm dòng mới nhất; NOXH được ghi chú; thiếu số thì "—".
+function productKpi(d) {
+  const P = prodMap(list0(d)), A = d.map(r => P.get(r.p.project_id)).filter(Boolean), U = A.filter(x => fin(x.units));
+  const tile = (v, sub, extra) => `<div class="rx-kpi rx-kpi-prod" data-rx-kpi="products"><span>Danh mục sản phẩm${extra || ''}</span><b>${v}</b><em>${sub}</em></div>`;
+  if (!U.length) return tile('—', 'Chưa có số công bố theo loại sản phẩm' + (d.length ? ' · Cần: bảng quy mô sản phẩm từ BCTN, bản cáo bạch, báo cáo CTCK' : ''));
+  const tot = sm(U, 'units'), est = sm(U.filter(x => x.est), 'units'), act = sm(U.filter(x => !x.est), 'units');
+  const soc = U.reduce((a, x) => a + ((x.types.get('social_housing') || {}).units || 0) * (fin(x.units) && x.g && fin(x.g.units) && x.g.units ? x.units / x.g.units : 1), 0);
+  const S = A.filter(x => fin(x.sold)), R = A.filter(x => fin(x.remAll)), H = A.filter(x => fin(x.handed));
+  const ps = U.map(x => x.period).sort((a, b) => pk(a) - pk(b)), per = ps.length && ps[0] !== ps[ps.length - 1] ? `${PL(ps[0])} – ${PL(ps[ps.length - 1])}` : PL(ps[0]);
+  const srcs = srcList(U.map(x => x.source_id), 3), line = [];
+  line.push(`Theo quy hoạch, ${U.length}/${d.length} dự án có số · kỳ ${esc(per)}`);
+  if (est > 0) line.push(`Thực tế ${act ? nf(act) : '—'} · estimate ${nf(est)} (${U.filter(x => x.est).length} dự án)`);
+  line.push(`Đã bán ${S.length ? nf(sm(S, 'sold')) + ` (${S.length} dự án)` : '—'} · Còn lại trong rổ ${R.length ? nf(sm(R, 'remAll')) + ` (${R.length} dự án)` : '—'}`);
+  if (H.length) line.push(`Đã bàn giao lũy kế ${nf(sm(H, 'handed'))} (${H.length} dự án, không tính là đã bán)`);
+  if (soc > 0) line.push(`Gồm ${nf(soc)} căn NOXH`);
+  const via = A.filter(x => x.via === 'kids').length; if (via) line.push(`${via} dự án cộng từ phân khu (dự án gốc chưa có dòng riêng)`);
+  if (!R.length) line.push('Chưa có số rổ hàng còn lại, không suy diễn');
+  if (srcs) line.push('Nguồn: ' + srcs);
+  return tile(nf(tot) + ' <span class="rx-u">căn/lô</span>', line.join('<br>'), est > 0 ? ' ' + flag('estimate') : '');
+}
+const list0 = d => d;
 function catBreak(list) {
   if (!list.length) return thin('Dự án theo 5 nhóm', 'Cần: danh mục dự án từ báo cáo thường niên / thuyết minh');
   const w = el('div', 'rx-st-grid'), uncl = list.filter(r => !r.cat).length;
@@ -307,6 +369,46 @@ function barCard(list) {
   return c;
 }
 
+/* ---------- Danh mục sản phẩm theo loại ---------- */
+const PUSEG = () => `<span class="rx-seg" role="group" aria-label="Chế độ xem sản phẩm">${PU.map(([k, t]) => `<button type="button" data-rx-pu="${k}" aria-pressed="${st.pu === k}">${t}</button>`).join('')}</span>`;
+function productCard(list) {
+  const P = prodMap(list), L = filtered(list).filter(r => (r.sum || r.cat === 'jv') && P.get(r.p.project_id));
+  const hasSt = L.some(r => { const x = P.get(r.p.project_id); return fin(x.sold) || fin(x.remAll) || fin(x.unl); });
+  if (st.pu === 'status' && !hasSt) st.pu = 'units';
+  const mode = st.pu, TY = Object.keys(PT).filter(t => L.some(r => P.get(r.p.project_id).types.has(t) || (t === 'total' && !P.get(r.p.project_id).types.size)));
+  const tyv = (x, t, k) => t === 'total' ? (x.types.size ? null : (k === 'nsa' ? x.nsa : x.units)) : ((x.types.get(t) || {})[k] ?? null);
+  const own = x => x.w != null; void own;
+  const scaleOf = r => (st.basis === 'owner' && fin(r.w) ? r.w : 1);
+  const segs = mode === 'status' ? [['Đã bán (HĐMB/đặt cọc)', x => x.sold, C.blue], ['Còn lại, đã mở bán', x => (fin(x.rem) ? x.rem : null), C.teal], ['Chưa mở bán', x => x.unl, '#D9DEF4'], ['Còn lại (tổng − đã bán)', x => (!fin(x.rem) && !fin(x.unl) && fin(x.remAll) ? x.remAll : null), '#8997D6']]
+    : TY.map(t => [PT[t][0], (x, r) => { const v = tyv(x, t, mode === 'nsa' ? 'nsa' : 'units'); return fin(v) ? v * scaleOf(r) : null; }, PT[t][1]]);
+  const data = L.filter(r => segs.some(([, f]) => fin(f(P.get(r.p.project_id), r)))).sort((a, b) => segs.reduce((s, [, f]) => s + (f(P.get(b.p.project_id), b) || 0), 0) - segs.reduce((s, [, f]) => s + (f(P.get(a.p.project_id), a) || 0), 0));
+  const head = card('Danh mục sản phẩm theo loại', (mode === 'nsa' ? 'm² NSA' : 'căn / lô') + (mode === 'status' ? ', đã bán / còn lại / chưa mở bán' : ', theo quy hoạch') + (st.basis === 'owner' ? ', theo tỷ lệ lợi ích' : ''), '', null, 'rx-wide rx-prodcard', 'products');
+  if (!L.length || !data.length) { const tc = thin('Danh mục sản phẩm theo loại', !L.length ? 'Cần: quy mô sản phẩm theo loại (căn hộ, thấp tầng, biệt thự, NOXH…) từ BCTN, cáo bạch, báo cáo CTCK' : `Cần: số liệu ${mode === 'nsa' ? 'diện tích NSA' : 'đã bán / còn lại'} theo loại sản phẩm`, 'products', L.length ? PUSEG() : ''); tc.classList.add('rx-prodcard'); return tc; }
+  head.insertAdjacentHTML('beforeend', `<div class="rx-mapctl">${PUSEG()}</div><div class="rx-plot rx-tall"><canvas></canvas></div>`);
+  const plot = $('.rx-plot', head); plot.style.height = Math.max(240, data.length * 30 + 80) + 'px';
+  const n = L.length, est = data.filter(r => P.get(r.p.project_id).est).length, noRem = mode === 'status' ? '' : ' Số đã bán / còn lại chưa đủ để vẽ chung; xem chế độ "Đã bán / Còn lại" khi có.';
+  head.append(el('p', 'rx-foot', `${data.length}/${n} dự án có số ở chế độ này. Mỗi dự án dùng nhóm dòng mới nhất theo kỳ rồi ngày công bố; dòng kỳ/phạm vi khác chỉ hiện trong bảng con của dự án, không cộng. Phân khu con không cộng chồng với dự án gốc; dự án chỉ hồ sơ / lịch sử không đưa vào. Quy mô quy hoạch dài hạn rất lớn không phải rổ hàng sơ cấp.${est ? ` ${est} dự án là số estimate (CTCK/nguồn thứ cấp), di chuột để xem kỳ và nguồn.` : ''}${mode === 'status' ? ' "Đã bàn giao" không tính là đã bán.' : noRem}`));
+  later(head, cv => new Chart(cv, {type: 'bar', data: {labels: data.map(r => r.p.name + (r.sum ? '' : ' (LD-LK)')), datasets: segs.map(([lab, f, col]) => ({label: lab, data: data.map(r => f(P.get(r.p.project_id), r)), backgroundColor: col, stack: 's'}))},
+    options: {indexAxis: 'y', maintainAspectRatio: false, animation: false, onHover: (e, a) => hilite(a.length ? data[a[0].index].p.project_id : null), onClick: (e, a) => a.length && hilite(data[a[0].index].p.project_id, true),
+      plugins: {legend: {position: 'bottom', labels: {boxWidth: 10, font: {size: 11}}}, tooltip: {filter: t => fin(t.raw), callbacks: {label: t => `${t.dataset.label}: ${nf(t.raw)}${mode === 'nsa' ? ' m²' : ''}`,
+        afterBody: it => { const x = P.get(data[it[0].dataIndex].p.project_id); return [`Kỳ: ${PL(x.period)}${x.est ? ' (estimate)' : ''}`, `Nguồn: ${(srcOf(x.source_id) || {}).title || x.source_id || '—'}`, x.others ? `${x.others} dòng kỳ/phạm vi khác không cộng` : null].filter(Boolean); }}}},
+      scales: {x: {stacked: true, grid: {color: '#EEF0F6'}, ticks: {font: {size: 11}}}, y: {stacked: true, ticks: {font: {size: 11}, color: C.ink}}}}}), data.map(r => r.p.project_id));
+  return head;
+}
+// Bảng con theo loại sản phẩm trong dòng mở rộng của dự án (gồm cả phân khu con, đánh dấu dòng nào đang dùng).
+function prodDetail(r) {
+  const I = index(), id = r.p.project_id, kids = I.kids.get(id) || [], ids = [id, ...kids.map(k => k.project_id)], used = new Set(); const g = pgroupTop(r.p); if (g) g.rows.forEach(x => used.add(x));
+  const nm = pid => (I.prj.get(pid) || {}).name || pid, rs = ids.flatMap(pid => (I.pp.get(pid) || []).map(x => ({x, pid}))).sort((a, b) => pk(b.x.period) - pk(a.x.period) || String(b.x.published || '').localeCompare(String(a.x.published || '')) || (a.x.product_type === 'total' ? -1 : 0) - (b.x.product_type === 'total' ? -1 : 0));
+  if (!rs.length) return '<p>Chưa có số sản phẩm theo loại — chưa có số công bố.</p>';
+  const num = (v, d = 0) => (fin(v) ? nf(v, d) : NA), rem = x => (fin(x.units_remaining) || fin(x.units_unlaunched) ? num((x.units_remaining || 0) + (x.units_unlaunched || 0)) : NA);
+  const body = rs.map(({x, pid}) => { const on = used.has(x), t = PT[x.product_type] || [x.product_type];
+    return `<tr class="${on ? '' : 'rx-pold'}"><td>${esc(x.product_label || t[0])}${pid !== id ? ` <span class="rx-chip">${esc(nm(pid))}</span>` : ''}<small class="rx-old">${esc(t[0])}${on ? '' : ' · kỳ/phạm vi khác, không cộng'}</small></td><td class="kc-num">${num(x.units_total)}</td>
+      <td class="kc-num">${fin(x.units_sold) ? nf(x.units_sold) : NA}${fin(x.units_sold) && x.sale_basis ? `<small class="rx-old">${esc(SB[x.sale_basis] || x.sale_basis)}</small>` : ''}</td><td class="kc-num">${rem(x)}</td><td class="kc-num">${num(x.nsa_m2)}</td><td class="kc-num">${num(x.avg_price_mn_m2, 1)}</td>
+      <td>${esc(PL(x.period))}${x.data_type !== 'actual' ? ' ' + flag(x.data_type) : ''}</td><td>${x.source_id ? srcA(x.source_id) : ''}${x.page ? `<small class="rx-old">${esc(x.page)}</small>` : ''}${x.quote ? `<details><summary>Trích</summary><q>${esc(x.quote)}</q></details>` : ''}${x.note ? `<small class="rx-old">${esc(x.note)}</small>` : ''}</td></tr>`; }).join('');
+  return `<p><b>Sản phẩm theo loại</b> <small class="rx-old">${g ? `Đang dùng: ${esc(PL(g.period))}${g.via === 'kids' ? ' · cộng từ phân khu ' + esc(g.kids.join(', ')) : ''}${g.mism ? ` · cảnh báo: các loại cộng ${nf(g.mism)} khác tổng nguồn nêu` : ''}` : ''}</small></p>
+    <div class="tbl-wrap rx-scroll"><table class="rx-tbl rx-prodtbl"><thead><tr><th>Loại sản phẩm</th><th>Số căn</th><th>Đã bán</th><th>Còn lại</th><th>NSA (m²)</th><th>Giá (tr.đ/m²)</th><th>Kỳ</th><th>Nguồn</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
 /* ---------- Bảng dự án ---------- */
 const COLS = [['name', 'Dự án'], ['province', 'Địa phương'], ['entity', 'Chủ đầu tư'], ['interest', 'Sở hữu'], ['segment', 'Phân khúc'], ['land', 'Đất (ha)'], ['units', 'Số căn'], ['nsa', 'NSA (m²)'], ['launched', 'Đã mở bán'], ['sold', 'Đã bán'],
   ['absorb', 'Hấp thụ'], ['asp', 'ASP (tr.đ/m²)'], ['unb', 'DS chưa ghi nhận (tỷ)'], ['handYear', 'Bàn giao DK'], ['status', 'Pháp lý'], ['period', 'Kỳ']];
@@ -338,6 +440,7 @@ function detail(r) {
   const lim = [r.p.note, r.p.coord_status !== 'verified' ? (r.p.coord_status === 'missing' ? 'Chưa có tọa độ xác minh, không đặt pin' : 'Tọa độ chưa xác minh' + (r.p.coord_note ? ': ' + r.p.coord_note : '')) : null, r.p.status_raw ? 'Nhãn gốc của nguồn: ' + r.p.status_raw : null].filter(Boolean);
   return `<div class="rx-det"><p><b>Quan hệ sở hữu:</b> ${(I.own.get(st.tk) || []).filter(o => o.project_id === id).map(o => `${esc(REL[o.relation] || o.relation)}${fin(o.interest_pct) ? ' ' + nf(o.interest_pct, 1) + '%' : ''}${o.entity ? ' (' + esc(o.entity) + ')' : ''}`).join('; ') || '—'}</p>
     ${kids.length ? `<p><b>Phân khu / giai đoạn (không tính vào bộ đếm):</b> ${kids.map(k => esc(k.name)).join(', ')}</p>` : ''}
+    ${prodDetail(r)}
     ${lim.length ? `<p class="rx-warn">${lim.map(esc).join(' · ')}</p>` : ''}
     ${sn ? `<div class="tbl-wrap"><table class="rx-tbl"><thead><tr><th>Kỳ</th><th>Định nghĩa</th><th>Đã mở bán</th><th>Đã bán</th><th>Mở bán chưa bán</th><th>Chưa mở bán</th><th>Giá trị bán (tỷ)</th><th>ASP</th><th>DS chưa ghi nhận</th><th>Bàn giao</th><th>Loại số</th><th>Nguồn</th></tr></thead><tbody>${sn}</tbody></table></div>` : '<p>Chưa có snapshot hàng tồn / bán hàng — chưa có số công bố.</p>'}
     ${mi ? `<ul class="rx-miles">${mi}</ul>` : '<p>Chưa có mốc pháp lý.</p>'}</div>`;
@@ -518,13 +621,14 @@ function customBlock(co) {
 /* ---------- Nguồn và giới hạn ---------- */
 function sourcesBlock(list, co) {
   const I = index(), ids = new Set(), add = a => (a || []).forEach(r => r && r.source_id && ids.add(r.source_id));
-  add(I.own.get(st.tk)); list.forEach(r => { add(I.snap.get(r.p.project_id)); add(I.mile.get(r.p.project_id)); (r.p.source_ids || []).forEach(s => ids.add(s)); });
+  add(I.own.get(st.tk)); list.forEach(r => { add(I.snap.get(r.p.project_id)); add(I.mile.get(r.p.project_id)); (r.p.source_ids || []).forEach(s => ids.add(s)); add(I.pp.get(r.p.project_id)); (I.kids.get(r.p.project_id) || []).forEach(k => add(I.pp.get(k.project_id))); });
   [I.sales, I.fin, I.seg, I.debt, I.mkt].forEach(m => add(m.get(st.tk)));
   const S = [...ids].map(i => ({id: i, s: srcOf(i)})).sort((a, b) => String((b.s || {}).published || '').localeCompare(String((a.s || {}).published || '')));
   const box = el('div', 'rx-srcbox'); box.dataset.rxBlock = 'sources';
   const sd = list.filter(r => r.sum), noCoord = list.filter(r => !placed(r)).length, noInv = sd.filter(r => !fin(r.s.units_launched) && !fin(r.s.units_sold)).length;
   const nEst = [I.sales, I.mkt, I.debt].reduce((n, m) => n + (m.get(st.tk) || []).filter(r => r.data_type === 'estimate' || r.data_type === 'forecast').length, 0);
   const lim = [`${list.length ? `${noCoord}/${list.length} dự án chưa có tọa độ xác minh (không đặt pin)` : 'Chưa có dự án nào trong CSDL cho mã này'}`, list.length ? `${noInv}/${sd.length} dự án direct/subsidiary chưa có số hàng tồn / bán hàng` : null,
+    list.length ? `${prodMap(list).size}/${list.length} dự án có danh mục sản phẩm theo loại; số theo quy hoạch, đã bán/còn lại chỉ khi nguồn nêu (bàn giao không tính là đã bán)` : null,
     nEst ? `${nEst} số estimate/forecast (GDV, RNAV, pipeline) tách riêng, không cộng vào số thực tế` : null, 'Presales ≠ doanh thu; doanh số chưa ghi nhận ≠ người mua trả tiền trước; doanh thu chưa thực hiện ≠ tiền thu trong kỳ',
     'Hấp thụ = đã bán ÷ đã mở bán, không chia cho tổng quy hoạch', co.scope || null, co.note || null].filter(Boolean);
   box.innerHTML = `<div class="card kc-card rx-card"><h4 class="rx-h">Giới hạn dữ liệu</h4><ul class="rx-lim">${lim.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
@@ -547,6 +651,7 @@ function onClick(e) {
   const tk = e.target.closest('[data-rx-tk]'); if (tk) { st.tk = tk.dataset.rxTk; st.open.clear(); st.hi = null; st.region = 'all'; st.status = 'all'; st.seg = 'all'; st.q = ''; render(); return; }
   const b = e.target.closest('[data-rx-basis]'); if (b) { st.basis = b.dataset.rxBasis; render(); return; }
   const u = e.target.closest('[data-rx-unit]'); if (u) { st.unit = u.dataset.rxUnit; const bc = $('.rx-barcard', root); charts = charts.filter(ch => { if (ch.canvas.closest('.rx-barcard')) { ch.destroy(); return false; } return true; }); bc.replaceWith(barCard(rows())); return; }
+  const pu = e.target.closest('[data-rx-pu]'); if (pu) { st.pu = pu.dataset.rxPu; const pc = $('.rx-prodcard', root); charts = charts.filter(ch => { if (ch.canvas.closest('.rx-prodcard')) { ch.destroy(); return false; } return true; }); pc.replaceWith(productCard(rows())); if (st.hi) hilite(st.hi); return; }
   const ms = e.target.closest('[data-rx-ms]'); if (ms) { st.msize = ms.dataset.rxMs; $$('[data-rx-ms]', root).forEach(x => x.setAttribute('aria-pressed', String(x === ms))); drawBubbles(); return; }
   const so = e.target.closest('[data-rx-sort]'); if (so) { const k = so.dataset.rxSort; st.dir = st.sort === k ? -st.dir : (['name', 'province', 'entity', 'segment', 'status'].includes(k) ? 1 : -1); st.sort = k; rerenderTable(); return; }
   const op = e.target.closest('[data-rx-open]'); if (op) { const id = op.dataset.rxOpen; st.open.has(id) ? st.open.delete(id) : st.open.add(id); rerenderTable(); return; }
