@@ -1132,9 +1132,6 @@ function s5Stock(host) {
     : `Ngành điện ${pct(secR)}; ${grpR.map(g => `${esc(vName(g.k, true))} ${pct(g.r)}`).join(', ')}`;
   const winLab = {'1M': '1 tháng', '3M': '3 tháng', '6M': '6 tháng', '1Y': '1 năm', 'YTD': 'từ đầu năm'};
   host.innerHTML = `<p class="cy-insight">${winLab[s5w.win]} tới ${dmy(labels[labels.length - 1])} (price return, rổ tỷ trọng theo thanh khoản): ${vsTxt.replace(/\.$/, '')}.</p>
-  <div class="card cy-card cy-wide" data-block-id="cy-s5-status"><div class="chart-title">Trạng thái cổ phiếu ${esc(v.label.toLowerCase())}: 3 tháng tới ${S.w ? dmy(S.w.end) : '—'}</div>
-    <div class="chart-sub">Rổ ${N} mã (${esc(R.tickers.join(', '))}) · ${S.w ? `${dmy(S.w.start)}–${dmy(S.w.end)}` : ''} · tô xanh chỉ khi giá tăng và vượt VN-Index</div>${S.html}
-    <div class="pw-src">Nguồn: ${esc(SRC.px)}; giá thô, khớp lệnh và sự kiện quyền VNDirect; tự tính</div></div>
   <h4 class="cy-h4">Hiệu suất</h4>
   <div class="card cy-card cy-wide" data-block-id="cy-price" data-update-kind="public" data-cadence="daily">
     <div class="chart-title">${vks.length === 1 ? `${esc(v.label)} mạnh hay yếu hơn ngành điện?` : 'Nhóm nào mạnh hơn ngành điện?'} (gốc 100 tại ${dmy(labels[k0])})</div>
