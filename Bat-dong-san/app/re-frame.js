@@ -101,7 +101,8 @@ const PICT = [
 ];
 const FIN = [['sector', 'Tài chính ngành', 'Chỉ số cộng gộp từ BCTC hợp nhất quý theo nhóm mô hình kinh doanh (tổng tử số ÷ tổng mẫu số).'],
   ['listed', 'Doanh nghiệp niêm yết', 'Từng mã: mô hình và biến quyết định, xu hướng tài chính theo quý, kế hoạch – kết quả, P/B rổ mã.'],
-  ['valuation', 'Định giá', 'P/B, P/E so với ROE và lợi suất lợi nhuận giữa các mã, số theo phiên.']];
+  ['valuation', 'Định giá', 'P/B, P/E so với ROE và lợi suất lợi nhuận giữa các mã, số theo phiên.'],
+  ['explorer', 'Doanh nghiệp & Quỹ đất', 'Từng chủ đầu tư: dự án trên bản đồ, quỹ đất, hàng tồn, pháp lý, doanh số, tài chính, nợ vay và định giá (app/re-explorer.js).']];
 // 03/12/2026: Chính sách về lại sub-tab cuối của Bức tranh ngành (05), như Điện; #mt4 và ?sub=<văn bản cũ> tự chuyển tới đó (RePolicy.open mở đúng nhóm/module).
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
 // Link cũ: tab → [tab mới, sub-tab, đích cuộn, khóa văn bản cũ].
@@ -109,7 +110,7 @@ const ALIAS = {mt3: ['mt2', 'output', 're-st-output-px'], mt10: ['mt2', 'input',
   mt4: ['mt2', 'policy'], mt11: ['mt2', 'policy', null, 'docs'], mt5: ['mt1'], mt6: ['mt1'], mt8: ['mt1', 'map', 're-sources'], mt9: ['mt14', 'sector'], mt13: ['mt1']};
 // Khóa sub-tab cũ → [tab, sub-tab mới, đích cuộn, thẻ con Chính sách].
 const SUBALIAS = {
-  mt1: {listed: ['mt14', 'listed']},
+  mt1: {listed: ['mt14', 'listed'], explorer: ['mt14', 'explorer']},
   mt2: {macro: ['mt2', 'market'], demand: ['mt2', 'output', 're-st-output-tx'], price: ['mt2', 'output', 're-st-output-px'], capital: ['mt2', 'input', 're-st-input-capital'], infra: ['mt2', 'input', 're-st-input-land'],
     ...Object.fromEntries(POL.map(p => [p.k, ['mt2', 'policy', null, p.k]]))},
   mt14: {total: ['mt14', 'sector'], compare: ['mt14', 'listed']},
@@ -415,6 +416,7 @@ function financePane() {
   { const n = take('bds-03'); if (n) { n.classList.add('of-wide'); cb.append(n); } }
   { const cr = el('div', 'of-wide re-cmp-root'); cr.id = 're-cmp-root'; cb.append(cr); }
   { const vr = el('div', 'of-wide re-val-root'); vr.id = 're-val-root'; subs[2].body.append(vr); }
+  { const xr = el('div', 'of-wide rx-root'); xr.id = 're-explorer'; subs[3].body.append(xr); }
   // bds-53 (backlog cover cũ) trùng mục 2.5 mới: ẩn, không xóa.
   { const bl = take('bds-53'); if (bl) { bl.hidden = true; bl.classList.add('of-hidden-legacy'); cb.append(bl); } }
   { const d = el('details', 'research-fold of-wide re-cmp-old su-open'); d.hidden = true; d.append(el('summary', '', 'Bảng tổng hợp: chỉ số tài chính và định giá từng mã'));
@@ -430,10 +432,11 @@ function financePane() {
 }
 
 /* ---------- Điều hướng ---------- */
-let bar, finHost, finBuilt = false;
+let bar, finHost, finBuilt = false, xBuilt = false;
 function setUrl(key, sub, pol, push) {
   const u = new URL(location.href);
   if (sub) u.searchParams.set('sub', sub); else u.searchParams.delete('sub');
+  if (sub !== 'explorer') { u.searchParams.delete('ticker'); u.searchParams.delete('rxa'); }
   u.searchParams.delete('pol');
   if (sub !== 'policy') { u.searchParams.delete('policy'); u.searchParams.delete('m'); }  // ?policy=&m= do RePolicy giữ khi đang ở sub-tab Chính sách
   u.hash = key;
@@ -451,6 +454,7 @@ function open(key, sub, push) {
   const hit = subs.find(x => x.s.k === sub) || subs[0];
   subs.forEach(x => { const on = x === hit; x.b.setAttribute('aria-selected', String(on)); x.b.classList.toggle('active', on); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; });
   const nb = hit.b.parentElement; if (nb && nb.scrollWidth > nb.clientWidth) nb.scrollLeft = Math.max(0, hit.b.offsetLeft - 12);
+  if (key === 'mt14' && hit.s.k === 'explorer' && !xBuilt && window.ReExplorer) { xBuilt = true; window.ReExplorer.build($('#re-explorer')); }
   if (push != null) setUrl(key, hit.s.k, null, push);
   setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
 }

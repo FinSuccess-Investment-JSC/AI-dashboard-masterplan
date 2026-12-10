@@ -1,0 +1,312 @@
+{
+ "data_sources": [
+  {
+   "source_id": "osm-way-1145184206",
+   "title": "OpenStreetMap way/1145184206: The Empire Vinhomes Ocean Park 2",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1145184206",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1183925307",
+   "title": "OpenStreetMap way/1183925307: Vinhomes Ocean Park 3",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1183925307",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1582895897",
+   "title": "OpenStreetMap way/1582895897: Vinhomes Smart City",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1582895897",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1223373335",
+   "title": "OpenStreetMap way/1223373335: Vinhomes Grand Park",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1223373335",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1363046622",
+   "title": "OpenStreetMap way/1363046622: Vinhomes Wonder City",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1363046622",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1437148690",
+   "title": "OpenStreetMap way/1437148690: KĐT Vinhomes Golden City",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1437148690",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-relation-20780745",
+   "title": "OpenStreetMap relation/20780745: VinHomes Hạ Long Xanh",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/relation/20780745",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1216840382",
+   "title": "OpenStreetMap way/1216840382: Khu đô thị Akari City",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1216840382",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-relation-16717131",
+   "title": "OpenStreetMap relation/16717131: Mizuki Park",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/relation/16717131",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1353059075",
+   "title": "OpenStreetMap way/1353059075: The Privia",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1353059075",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1049357070",
+   "title": "OpenStreetMap way/1049357070: Regal Legend Quảng Trị",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1049357070",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-465861145",
+   "title": "OpenStreetMap way/465861145: Hà Đô Centrosa Garden",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/465861145",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1180039947",
+   "title": "OpenStreetMap way/1180039947: Khu đô thị Hoàng Huy New City",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1180039947",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1103243353",
+   "title": "OpenStreetMap way/1103243353: Khu đô thị Hoàng Huy Commerce - Võ Nguyên Giáp",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1103243353",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1442313308",
+   "title": "OpenStreetMap way/1442313308: KĐT Hoàng Huy Green River",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1442313308",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-755364579",
+   "title": "OpenStreetMap way/755364579: Golden Land Tower",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/755364579",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1547219727",
+   "title": "OpenStreetMap way/1547219727: Công trình nhà ở chung cư cao tầng tại lô đất ký hiệu NO-11 Khu đô thị mới Dịch Vọng",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1547219727",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1298159165",
+   "title": "OpenStreetMap way/1298159165: The Terra - An Hưng",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1298159165",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1308395613",
+   "title": "OpenStreetMap way/1308395613: Chung cư Jamona City",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1308395613",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1471534006",
+   "title": "OpenStreetMap way/1471534006: Long Biên Central",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1471534006",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-464111580",
+   "title": "OpenStreetMap way/464111580: The Sun Avenue _ Novaland",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/464111580",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-752165791",
+   "title": "OpenStreetMap way/752165791: Dự án The Grand Manhattan",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/752165791",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1157438656",
+   "title": "OpenStreetMap way/1157438656: Sunrise Riverside - Khu G",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1157438656",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-relation-19324303",
+   "title": "OpenStreetMap relation/19324303: NovaWorld Phan Thiết Golf Club",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/relation/19324303",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1442090499",
+   "title": "OpenStreetMap way/1442090499: NOVALAND Hồ Tràm",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1442090499",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1465587173",
+   "title": "OpenStreetMap way/1465587173: Quảng trường Aqua City",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1465587173",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1266201737",
+   "title": "OpenStreetMap way/1266201737: PK2 - KĐT Sinh Thái Nhơn Hội",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1266201737",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  },
+  {
+   "source_id": "osm-way-1266201740",
+   "title": "OpenStreetMap way/1266201740: PK4 - Takashi Ocean Suite Kỳ Co",
+   "publisher": "OpenStreetMap contributors (ODbL)",
+   "doc_type": "gov",
+   "tier": "secondary",
+   "url": "https://www.openstreetmap.org/way/1266201740",
+   "published": null,
+   "accessed": "2026-12-10",
+   "note": "Tọa độ/ranh OSM truy vấn qua Overpass ngày 10/12/2026; dữ liệu cộng đồng, cần đối chiếu với bản đồ quy hoạch khi phát hành."
+  }
+ ]
+}
