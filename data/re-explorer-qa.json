@@ -1,0 +1,415 @@
+{
+ "built": "2026-12-10T06:06:45Z",
+ "errors": 0,
+ "warnings": 47,
+ "counts": {
+  "companies": 38,
+  "projects": 110,
+  "project_ownership": 111,
+  "project_inventory_snapshots": 4,
+  "project_legal_milestones": 29,
+  "project_sales_metrics": 31,
+  "company_financials": 845,
+  "company_segment_financials": 57,
+  "company_debt_schedule": 26,
+  "company_market_metrics": 904,
+  "data_sources": 107,
+  "company_custom_metrics": 12
+ },
+ "issues": [
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "vhm-cam-ranh",
+   "ticker": "VHM"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "kdh-tan-tao-a",
+   "ticker": "KDH"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "kdh-solina",
+   "ticker": "KDH"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "kdh-binh-trung-mo-rong",
+   "ticker": "KDH"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "kdh-phong-phu-2",
+   "ticker": "KDH"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "pdr-everrich-2",
+   "ticker": "PDR"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "pdr-thuan-an-1",
+   "ticker": "PDR"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "agg-river-collection",
+   "ticker": "AGG"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "tch-tan-duong-hoa-dong",
+   "ticker": "TCH"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "tch-150-to-hieu",
+   "ticker": "TCH"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "ntl-dich-vong",
+   "ticker": "NTL"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "hdc-light-city",
+   "ticker": "HDC"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "hdc-ngoc-tuoc",
+   "ticker": "HDC"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "hdc-dai-duong",
+   "ticker": "HDC"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "hdc-wonderland",
+   "ticker": "HDC"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "nrc-nhon-hoi",
+   "ticker": "NRC"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "nrc-ky-co",
+   "ticker": "NRC"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "ldg-viva",
+   "ticker": "LDG"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "ldg-west-intela",
+   "ticker": "LDG"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "nvl-palm-city",
+   "ticker": "NVL"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "nvl-kingston",
+   "ticker": "NVL"
+  },
+  {
+   "level": "warn",
+   "code": "W_REL_UNKNOWN",
+   "msg": "quan hệ sở hữu chưa xác định (relation null): không cộng vào tổng",
+   "project_id": "nvl-sun-avenue",
+   "ticker": "NVL"
+  },
+  {
+   "level": "warn",
+   "code": "W_QUOTE",
+   "msg": "số actual chưa có đoạn trích",
+   "row": {
+    "project_id": "nvl-phan-thiet",
+    "period": "2025-Q4"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_QUOTE",
+   "msg": "số actual chưa có đoạn trích",
+   "row": {
+    "project_id": "nvl-ho-tram-tropicana",
+    "period": "2025-Q4"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_QUOTE",
+   "msg": "số actual chưa có đoạn trích",
+   "row": {
+    "project_id": "nvl-ho-tram-wonderland",
+    "period": "2025-Q4"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_QUOTE",
+   "msg": "số actual chưa có đoạn trích",
+   "row": {
+    "project_id": "nvl-aqua-city",
+    "ticker": "NVL",
+    "period": "2026-Q3",
+    "metric": "handover_units"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_QUOTE",
+   "msg": "số actual chưa có đoạn trích",
+   "row": {
+    "project_id": "nvl-aqua-city",
+    "ticker": "NVL",
+    "period": "2026-Q3",
+    "metric": "cash_collected_bn"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_QUOTE",
+   "msg": "số actual chưa có đoạn trích",
+   "row": {
+    "project_id": "nvl-ho-tram",
+    "ticker": "NVL",
+    "period": "2026-Q3",
+    "metric": "handover_units"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_QUOTE",
+   "msg": "số actual chưa có đoạn trích",
+   "row": {
+    "project_id": "nvl-ho-tram",
+    "ticker": "NVL",
+    "period": "2026-Q3",
+    "metric": "cash_collected_bn"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_QUOTE",
+   "msg": "số actual chưa có đoạn trích",
+   "row": {
+    "project_id": "nvl-phan-thiet",
+    "ticker": "NVL",
+    "period": "2026-Q3",
+    "metric": "handover_units"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_QUOTE",
+   "msg": "số actual chưa có đoạn trích",
+   "row": {
+    "project_id": "nvl-phan-thiet",
+    "ticker": "NVL",
+    "period": "2026-Q3",
+    "metric": "cash_collected_bn"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "NRC",
+    "period": "2024-Q2"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "NRC",
+    "period": "2025-Q4"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "LDG",
+    "period": "2023-Q3"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "LDG",
+    "period": "2023-Q4"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "LDG",
+    "period": "2024-Q1"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "LDG",
+    "period": "2024-Q2"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "LDG",
+    "period": "2024-Q3"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "LDG",
+    "period": "2026-Q1"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "LDG",
+    "period": "2026-Q3"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "NBB",
+    "period": "2026-Q2"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "KHG",
+    "period": "2023-Q2"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "HQC",
+    "period": "2024-Q4"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_NEG_REV",
+   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
+   "row": {
+    "ticker": "HQC",
+    "period": "2025-Q2"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_CM_QUOTE",
+   "msg": "số actual nên có page hoặc quote",
+   "row": {
+    "project_id": "nvl-aqua-city",
+    "ticker": "NVL",
+    "period": "2026-Q3"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_CM_QUOTE",
+   "msg": "số actual nên có page hoặc quote",
+   "row": {
+    "project_id": "nvl-ho-tram",
+    "ticker": "NVL",
+    "period": "2026-Q3"
+   }
+  },
+  {
+   "level": "warn",
+   "code": "W_CM_QUOTE",
+   "msg": "số actual nên có page hoặc quote",
+   "row": {
+    "project_id": "nvl-phan-thiet",
+    "ticker": "NVL",
+    "period": "2026-Q3"
+   }
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "projects": [
+  {
+   "project_id": "vhm-ocean-2",
+   "lat": 20.9434,
+   "lon": 105.97865,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1145184206 \"The Empire Vinhomes Ocean Park 2\" (https://www.openstreetmap.org/way/1145184206)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~460 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "vhm-ocean-3",
+   "lat": 20.95975,
+   "lon": 105.97525,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1183925307 \"Vinhomes Ocean Park 3\" (https://www.openstreetmap.org/way/1183925307)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~245 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "vhm-smart-city",
+   "lat": 21.0024,
+   "lon": 105.74575,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1582895897 \"Vinhomes Smart City\" (https://www.openstreetmap.org/way/1582895897)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~185 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "vhm-grand-park",
+   "lat": 10.8398,
+   "lon": 106.8417,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1223373335 \"Vinhomes Grand Park\" (https://www.openstreetmap.org/way/1223373335)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~263 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "vhm-wonder",
+   "lat": 21.09865,
+   "lon": 105.7132,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1363046622 \"Vinhomes Wonder City\" (https://www.openstreetmap.org/way/1363046622)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=construction, ~105 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "vhm-golden-city",
+   "lat": 20.77975,
+   "lon": 106.7048,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1437148690 \"KĐT Vinhomes Golden City\" (https://www.openstreetmap.org/way/1437148690)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~239 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "vhm-global-gate-ha-long",
+   "lat": 20.95395,
+   "lon": 106.9471,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap relation/20780745 \"VinHomes Hạ Long Xanh\" (https://www.openstreetmap.org/relation/20780745)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=construction (multipolygon)",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "nlg-akari",
+   "lat": 10.71755,
+   "lon": 106.6068,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1216840382 \"Khu đô thị Akari City\" (https://www.openstreetmap.org/way/1216840382)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~2,7 ha (có thể chỉ một phần dự án)",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "nlg-mizuki",
+   "lat": 10.7141,
+   "lon": 106.66355,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap relation/16717131 \"Mizuki Park\" (https://www.openstreetmap.org/relation/16717131)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential (multipolygon)",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "kdh-privia",
+   "lat": 10.737,
+   "lon": 106.62,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1353059075 \"The Privia\" (https://www.openstreetmap.org/way/1353059075)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~1,4 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "dxg-regal-legend",
+   "lat": 17.45645,
+   "lon": 106.6444,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1049357070 \"Regal Legend Quảng Trị\" (https://www.openstreetmap.org/way/1049357070)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~20 ha; vị trí Đồng Hới, nay thuộc tỉnh Quảng Trị",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "hdg-centrosa",
+   "lat": 10.7759,
+   "lon": 106.67875,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/465861145 \"Hà Đô Centrosa Garden\" (https://www.openstreetmap.org/way/465861145)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~6 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "tch-new-city",
+   "lat": 20.89265,
+   "lon": 106.6806,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1180039947 \"Khu đô thị Hoàng Huy New City\" (https://www.openstreetmap.org/way/1180039947)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=construction, ~62 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "tch-commerce",
+   "lat": 20.8292,
+   "lon": 106.687,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1103243353 \"Khu đô thị Hoàng Huy Commerce - Võ Nguyên Giáp\" (https://www.openstreetmap.org/way/1103243353)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~6,5 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "tch-green-river",
+   "lat": 20.903,
+   "lon": 106.6654,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1442313308 \"KĐT Hoàng Huy Green River\" (https://www.openstreetmap.org/way/1442313308)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=construction, ~36 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "tch-golden-land",
+   "lat": 20.993,
+   "lon": 105.8076,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/755364579 \"Golden Land Tower\" (https://www.openstreetmap.org/way/755364579)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~1,9 ha (tòa Golden Land, Nguyễn Trãi)",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "ntl-no11",
+   "lat": 21.02575,
+   "lon": 105.7925,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1547219727 \"Công trình nhà ở chung cư cao tầng tại lô đất ký hiệu NO-11 Khu đô thị mới Dịch Vọng\" (https://www.openstreetmap.org/way/1547219727)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=construction, ~0,6 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "vpi-terra-an-hung",
+   "lat": 20.9732,
+   "lon": 105.7565,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1298159165 \"The Terra - An Hưng\" (https://www.openstreetmap.org/way/1298159165)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~3,9 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "scr-jamona-city",
+   "lat": 10.73625,
+   "lon": 106.73895,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1308395613 \"Chung cư Jamona City\" (https://www.openstreetmap.org/way/1308395613)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~2,6 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "tal-long-bien",
+   "lat": 21.04845,
+   "lon": 105.8975,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1471534006 \"Long Biên Central\" (https://www.openstreetmap.org/way/1471534006)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=construction, ~2 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "nvl-sun-avenue",
+   "lat": 10.78505,
+   "lon": 106.7482,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/464111580 \"The Sun Avenue _ Novaland\" (https://www.openstreetmap.org/way/464111580)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~4,2 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "nvl-grand-manhattan",
+   "lat": 10.7637,
+   "lon": 106.6945,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/752165791 \"Dự án The Grand Manhattan\" (https://www.openstreetmap.org/way/752165791)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=construction, ~1,4 ha",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "nvl-sunrise-riverside",
+   "lat": 10.72265,
+   "lon": 106.70345,
+   "coord_status": "verified",
+   "coord_source": "OpenStreetMap way/1157438656 \"Sunrise Riverside - Khu G\" (https://www.openstreetmap.org/way/1157438656)",
+   "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~2,8 ha; chỉ là Khu G của dự án",
+   "location_precision": "osm_polygon"
+  },
+  {
+   "project_id": "nvl-phan-thiet",
+   "lat": 10.83025,
+   "lon": 108.0272,
+   "coord_status": "unverified",
+   "coord_source": "OpenStreetMap relation/19324303 \"NovaWorld Phan Thiết Golf Club\" (https://www.openstreetmap.org/relation/19324303)",
+   "coord_note": "Chưa xác minh toàn dự án: sân golf nằm trong NovaWorld Phan Thiết; chỉ là hợp phần, chưa phải ranh toàn dự án. Tọa độ là tâm khung bao đối tượng OSM này.",
+   "location_precision": "osm_component"
+  },
+  {
+   "project_id": "nvl-ho-tram",
+   "lat": 10.53505,
+   "lon": 107.5327,
+   "coord_status": "unverified",
+   "coord_source": "OpenStreetMap way/1442090499 \"NOVALAND Hồ Tràm\" (https://www.openstreetmap.org/way/1442090499)",
+   "coord_note": "Chưa xác minh toàn dự án: resort ~115 ha nằm trong NovaWorld Hồ Tràm; chỉ là hợp phần, chưa phải ranh toàn dự án. Tọa độ là tâm khung bao đối tượng OSM này.",
+   "location_precision": "osm_component"
+  },
+  {
+   "project_id": "nvl-aqua-city",
+   "lat": 10.8449,
+   "lon": 106.8616,
+   "coord_status": "unverified",
+   "coord_source": "OpenStreetMap way/1465587173 \"Quảng trường Aqua City\" (https://www.openstreetmap.org/way/1465587173)",
+   "coord_note": "Chưa xác minh toàn dự án: place=square, quảng trường bên trong Aqua City; chỉ xác nhận vị trí khu, không phải ranh dự án. Tọa độ là tâm khung bao đối tượng OSM này.",
+   "location_precision": "osm_component"
+  },
+  {
+   "project_id": "nrc-nhon-hoi",
+   "lat": 13.9099,
+   "lon": 109.25715,
+   "coord_status": "unverified",
+   "coord_source": "OpenStreetMap way/1266201737 \"PK2 - KĐT Sinh Thái Nhơn Hội\" (https://www.openstreetmap.org/way/1266201737)",
+   "coord_note": "Chưa xác minh toàn dự án: phân khu 2 KĐT Nhơn Hội, ~20 ha; chưa xác nhận tên pháp lý khớp Nhơn Hội New City. Tọa độ là tâm khung bao đối tượng OSM này.",
+   "location_precision": "osm_component"
+  },
+  {
+   "project_id": "nrc-ky-co",
+   "lat": 13.89625,
+   "lon": 109.2602,
+   "coord_status": "unverified",
+   "coord_source": "OpenStreetMap way/1266201740 \"PK4 - Takashi Ocean Suite Kỳ Co\" (https://www.openstreetmap.org/way/1266201740)",
+   "coord_note": "Chưa xác minh toàn dự án: tên OSM là Takashi Ocean Suite Kỳ Co; chưa xác nhận trùng Kỳ Co Gateway. Tọa độ là tâm khung bao đối tượng OSM này.",
+   "location_precision": "osm_component"
+  }
+ ]
+}

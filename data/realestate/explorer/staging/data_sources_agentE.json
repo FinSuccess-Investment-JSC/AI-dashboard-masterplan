@@ -1,0 +1,213 @@
+{
+ "data_sources": [
+  {
+   "source_id": "em-vhm-q3-baophapluat",
+   "title": "Vinhomes lợi nhuận 9 tháng vượt 75.000 tỷ (BCTC/thông cáo Q3/2026)",
+   "publisher": "Báo Doanh nhân & Pháp luật",
+   "doc_type": "news",
+   "url": "https://doanhnhan.baophapluat.vn/vinhomes-vhm-loi-nhuan-9-thang-vuot-75-000-ty-dong-gap-gan-5-lan-cung-ky.html",
+   "published": null,
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": "Báo dẫn thông cáo Q3/2026 của VHM; thông cáo gốc vinhomes.vn trả 403. Đối chiếu 24hmoney.vn. Cần thay bằng VHM_Q3 (earnings presentation) khi mở được."
+  },
+  {
+   "source_id": "em-vhm-mbs-0310",
+   "title": "Báo cáo cập nhật VHM (MBS Research) 10/03/2026",
+   "publisher": "MBS Research",
+   "doc_type": "broker",
+   "url": "https://image.tinnhanhchungkhoan.vn/Uploaded/2026/cqjwqcqdh/2026_03_10/baocaocapnhatvhm-7512.pdf",
+   "published": "2026-03-10",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": null
+  },
+  {
+   "source_id": "em-vhm-agm-nqs",
+   "title": "ĐHĐCĐ Vinhomes: mục tiêu lãi kỷ lục 60.000 tỷ, chia cổ tức 160%",
+   "publisher": "Người Quan Sát",
+   "doc_type": "news",
+   "url": "https://nguoiquansat.vn/dhdcd-vinhomes-muc-tieu-lai-ky-luc-60-000-ty-dong-chia-co-tuc-ty-le-160-bang-ca-tien-mat-va-co-phieu-287330.html",
+   "published": "2026-04-21",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": "Phát biểu lãnh đạo tại ĐHĐCĐ 21/04/2026"
+  },
+  {
+   "source_id": "em-nvl-tcbs-q3",
+   "title": "Báo cáo cập nhật KQKD Q3/2026 NVL (TCBS)",
+   "publisher": "TCBS Research",
+   "doc_type": "broker",
+   "url": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-11-14/20261113_NVL_Bao_cao_cap_nhat_KQKD_Quy_3_Nam_2026.pdf",
+   "published": "2026-11-13",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": null
+  },
+  {
+   "source_id": "em-nvl-vietcap-0618",
+   "title": "Dự án Aqua City dẫn dắt phục hồi doanh số BĐS - NVL (Vietcap) 18/06/2026",
+   "publisher": "Vietcap",
+   "doc_type": "broker",
+   "url": "https://cdn.simplize.vn/simplizevn/report/NVL/Du_an_Aqua_City_du_kien_dan_dat_a_phuc_hoi_manh_me_cua_doanh_so_ban_bat_ong_san_-_Cap_nhat.pdf",
+   "published": "2026-06-18",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": null
+  },
+  {
+   "source_id": "em-nvl-agm-bdt",
+   "title": "ĐHĐCĐ Novaland: sẵn sàng kinh doanh 2.100 sản phẩm",
+   "publisher": "Báo Đầu tư",
+   "doc_type": "news",
+   "url": "https://baodautu.vn/dhdcd-novaland-ong-bui-cao-nhat-quan-lam-chu-tich-hdqt-san-sang-kinh-doanh-2100-san-pham-d576364.html",
+   "published": "2026-04",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": null
+  },
+  {
+   "source_id": "NVL_NOV",
+   "title": "Novaland Earnings Call 3Q2026 (bản tin nhà đầu tư)",
+   "publisher": "Novaland",
+   "doc_type": "IR",
+   "url": "https://www.novaland.com.vn/Data/Sites/1/media/quan-h%E1%BB%87-%C4%91%E1%BA%A7u-t%C6%B0/2026/20261106/20261106_NVLG_Earnings%20Call%203Q2026_VI_Final.pdf",
+   "published": "2026-11-06",
+   "tier": "primary",
+   "accessed": "2026-12-10",
+   "note": "Trùng source_id trong bản đồ (re-map)"
+  },
+  {
+   "source_id": "NVL_IR",
+   "title": "Novaland Earnings Call 4Q2025 (bản tin nhà đầu tư)",
+   "publisher": "Novaland",
+   "doc_type": "IR",
+   "url": "https://www.novaland.com.vn/Data/Sites/1/media/quan-h%E1%BB%87-%C4%91%E1%BA%A7u-t%C6%B0/2026/20260212/20260211_nvlg_earnings-call-4q2025_vi_pl_n.pdf",
+   "published": "2026-02-12",
+   "tier": "primary",
+   "accessed": "2026-12-10",
+   "note": "Trùng source_id trong bản đồ (re-map)"
+  },
+  {
+   "source_id": "em-kdh-shinhan-0923",
+   "title": "KDH: MUA giá mục tiêu 24.200 (Shinhan Securities) 23/09/2026",
+   "publisher": "Shinhan Securities Vietnam",
+   "doc_type": "broker",
+   "url": "https://cdn.simplize.vn/simplizevn/report/KDH/20260924_kdh_mua_gia_mt_vnd_24_200_52_6_gladia_la_dong_luc_trong_ngan_han.pdf",
+   "published": "2026-09-23",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": null
+  },
+  {
+   "source_id": "em-kdh-vietcap-0828",
+   "title": "KDH: MUA (Vietcap) 28/08/2026",
+   "publisher": "Vietcap",
+   "doc_type": "broker",
+   "url": "https://cdn.24hmoney.vn/upload/file/2026-3/2026-09-05/KDH_20260828_MUA.pdf",
+   "published": "2026-08-28",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": null
+  },
+  {
+   "source_id": "em-nlg-24h-q3",
+   "title": "Nam Long Q3/2026: doanh số 9 tháng 5.726 tỷ",
+   "publisher": "24hmoney (bài cộng đồng)",
+   "doc_type": "news",
+   "url": "https://24hmoney.vn/posts/-c55a2854046.html",
+   "published": null,
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": "Bài cộng đồng, không phải báo chính thống; cần thay bằng bản tin IR Nam Long Q3/2026"
+  },
+  {
+   "source_id": "em-nlg-24h-backlog",
+   "title": "Nam Long: backlog chưa ghi nhận khoảng 13.000 tỷ cuối 9/2026",
+   "publisher": "24hmoney (bài cộng đồng)",
+   "doc_type": "news",
+   "url": "https://24hmoney.vn/posts/-c55a2854121.html",
+   "published": null,
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": "Đối chiếu elibook.vn/?p=124407; chưa có nguồn IR chính thức"
+  },
+  {
+   "source_id": "em-nlg-cafeland",
+   "title": "Nam Long đặt mục tiêu doanh số hơn 23.000 tỷ trong năm nay",
+   "publisher": "Cafeland",
+   "doc_type": "news",
+   "url": "https://cafeland.vn/tin-tuc/nam-long-dat-muc-tieu-doanh-so-hon-23000-ty-dong-trong-nam-nay-150967.html",
+   "published": null,
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": "Đối chiếu KBSV (new.bsc.com.vn/Report/ReportFile/12767628) cho 11.855 tỷ"
+  },
+  {
+   "source_id": "em-dxg-vcbs-0824",
+   "title": "DXG: báo cáo VCBS 24/08/2026 (The Privé)",
+   "publisher": "VCBS",
+   "doc_type": "broker",
+   "url": "https://static.fireant.vn/reports/content/85074",
+   "published": "2026-08-24",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": null
+  },
+  {
+   "source_id": "em-dxg-vietcap-0612",
+   "title": "DXG: báo cáo Vietcap 12/06/2026",
+   "publisher": "Vietcap",
+   "doc_type": "broker",
+   "url": "https://static.fireant.vn/reports/content/83995",
+   "published": "2026-06-12",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": null
+  },
+  {
+   "source_id": "em-pdr-mbs-1014",
+   "title": "PDR: báo cáo MBS 14/10/2026",
+   "publisher": "MBS Research",
+   "doc_type": "broker",
+   "url": "https://static.fireant.vn/reports/content/85137",
+   "published": "2026-10-14",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": null
+  },
+  {
+   "source_id": "em-tch-shs-1030",
+   "title": "TCH: New City II bắt đầu bàn giao (SHS) 30/10/2026",
+   "publisher": "SHS",
+   "doc_type": "broker",
+   "url": "https://cdn.simplize.vn/simplizevn/report/TCH/20261030_tch_new_city_ii_bat_dau_ban_giao_loi_nhuan_tang_truong_manh.pdf",
+   "published": "2026-10-30",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": null
+  },
+  {
+   "source_id": "em-tch-vdsc-0608",
+   "title": "TCH: Nhà phát triển BĐS tiên phong tại Hải Phòng (VDSC) 08/06/2026",
+   "publisher": "VDSC (Rồng Việt)",
+   "doc_type": "broker",
+   "url": "https://cdn.simplize.vn/simplizevn/report/TCH/Nha_phat_trien_Bat_ong_san_tien_phong_tai_Hai_Phong.pdf",
+   "published": "2026-06-08",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": null
+  },
+  {
+   "source_id": "em-kdh-mirae-1103",
+   "title": "KDH: cập nhật KQKD Q3/2026 (Mirae Asset)",
+   "publisher": "Mirae Asset",
+   "doc_type": "broker",
+   "url": "https://cdn.simplize.vn/simplizevn/report/KDH/20261103_ctcp_dau_tu_va_kinh_doanh_nha_khang_dien_kdh_cap_nhat_ket_qua_kinh_doanh_q3_2026.pdf",
+   "published": "2026-11-03",
+   "tier": "secondary",
+   "accessed": "2026-12-10",
+   "note": null
+  }
+ ]
+}

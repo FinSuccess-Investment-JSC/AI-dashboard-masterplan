@@ -1,0 +1,160 @@
+{
+ "data_sources": [
+  {
+   "source_id": "vhm-bctc-hn-2026q1",
+   "title": "BCTC hợp nhất Q1/2026, thuyết minh 27 (doanh thu)",
+   "publisher": "Vinhomes",
+   "doc_type": "BCTC",
+   "tier": "primary",
+   "url": "https://vinhomes.vn/vi/quan-he-co-dong",
+   "published": "2026-04-29",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "URL là trang IR/chủ của doanh nghiệp, CHƯA phải link PDF; cần thay bằng link tệp BCTC gốc trước khi phát hành."
+  },
+  {
+   "source_id": "vhm-bctc-hn-2026q2",
+   "title": "BCTC hợp nhất Q2/2026, thuyết minh 27",
+   "publisher": "Vinhomes",
+   "doc_type": "BCTC",
+   "tier": "primary",
+   "url": "https://vinhomes.vn/vi/quan-he-co-dong",
+   "published": "2026-07-31",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "URL là trang IR/chủ của doanh nghiệp, CHƯA phải link PDF; cần thay bằng link tệp BCTC gốc trước khi phát hành."
+  },
+  {
+   "source_id": "vhm-bctc-hn-2026q3",
+   "title": "BCTC hợp nhất Q3/2026, thuyết minh 27-28 (doanh thu, giá vốn)",
+   "publisher": "Vinhomes",
+   "doc_type": "BCTC",
+   "tier": "primary",
+   "url": "https://vinhomes.vn/vi/quan-he-co-dong",
+   "published": "2026-10-31",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "URL là trang IR/chủ của doanh nghiệp, CHƯA phải link PDF; cần thay bằng link tệp BCTC gốc trước khi phát hành."
+  },
+  {
+   "source_id": "nvl-bctc-hn-2026q3",
+   "title": "BCTC hợp nhất Q3/2026, thuyết minh 31",
+   "publisher": "Novaland",
+   "doc_type": "BCTC",
+   "tier": "primary",
+   "url": "https://www.novaland.com.vn/cong-bo-ket-qua-kinh-doanh",
+   "published": "2026-10-31",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "URL là trang IR/chủ của doanh nghiệp, CHƯA phải link PDF; cần thay bằng link tệp BCTC gốc trước khi phát hành."
+  },
+  {
+   "source_id": "kdh-bctc-hn-2026q3",
+   "title": "BCTC hợp nhất Q3/2026, thuyết minh 26-27",
+   "publisher": "Khang Điền",
+   "doc_type": "BCTC",
+   "tier": "primary",
+   "url": "https://www.khangdien.com.vn",
+   "published": "2026-10-30",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "URL là trang IR/chủ của doanh nghiệp, CHƯA phải link PDF; cần thay bằng link tệp BCTC gốc trước khi phát hành."
+  },
+  {
+   "source_id": "nlg-bctc-hn-2026q3",
+   "title": "BCTC hợp nhất Q3/2026, thuyết minh 29.1",
+   "publisher": "Nam Long",
+   "doc_type": "BCTC",
+   "tier": "primary",
+   "url": "https://www.namlongvn.com",
+   "published": "2026-10-30",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "URL là trang IR/chủ của doanh nghiệp, CHƯA phải link PDF; cần thay bằng link tệp BCTC gốc trước khi phát hành."
+  },
+  {
+   "source_id": "dxg-bctc-hn-2026q3",
+   "title": "BCTC hợp nhất Q3/2026, thuyết minh 28.1",
+   "publisher": "Đất Xanh",
+   "doc_type": "BCTC",
+   "tier": "primary",
+   "url": "https://datxanh.vn/quan-he-co-dong",
+   "published": "2026-10-30",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "URL là trang IR/chủ của doanh nghiệp, CHƯA phải link PDF; cần thay bằng link tệp BCTC gốc trước khi phát hành."
+  },
+  {
+   "source_id": "pdr-bctc-hn-2026q3",
+   "title": "BCTC hợp nhất Q3/2026, thuyết minh 24; công ty mẹ thuyết minh 25-26",
+   "publisher": "Phát Đạt",
+   "doc_type": "BCTC",
+   "tier": "primary",
+   "url": "https://www.phatdat.com.vn/wp-content/20261030-pdr-bao-cao-tai-chinh-hop-nhat-q3-2026.pdf",
+   "published": "2026-10-30",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "Link PDF lấy từ nguồn PDR_Q3 của bản đồ; trang thuyết minh doanh thu 48."
+  },
+  {
+   "source_id": "dig-bctc-hn-2026q3",
+   "title": "BCTC hợp nhất Q3/2026, thuyết minh doanh thu và giá vốn",
+   "publisher": "DIC Corp",
+   "doc_type": "BCTC",
+   "tier": "primary",
+   "url": "https://www.dic.vn",
+   "published": "2026-10-30",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "URL là trang IR/chủ của doanh nghiệp, CHƯA phải link PDF; cần thay bằng link tệp BCTC gốc trước khi phát hành."
+  },
+  {
+   "source_id": "hdg-bctc-hn-2026q3",
+   "title": "BCTC hợp nhất Q3/2026, thuyết minh VI.1-2",
+   "publisher": "Hà Đô",
+   "doc_type": "BCTC",
+   "tier": "primary",
+   "url": "https://hado.com.vn",
+   "published": "2026-11-01",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "URL là trang IR/chủ của doanh nghiệp, CHƯA phải link PDF; cần thay bằng link tệp BCTC gốc trước khi phát hành."
+  },
+  {
+   "source_id": "cre-bctc-hn-2026q3",
+   "title": "BCTC hợp nhất Q3/2026, thuyết minh 24",
+   "publisher": "CRE (Bất động sản Thế Kỷ)",
+   "doc_type": "BCTC",
+   "tier": "primary",
+   "url": "https://www.cre.com.vn",
+   "published": "2026-11-01",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "URL là trang IR/chủ của doanh nghiệp, CHƯA phải link PDF; cần thay bằng link tệp BCTC gốc trước khi phát hành. Domain CRE chưa kiểm tra."
+  },
+  {
+   "source_id": "dxs-bctc-me-2026q3",
+   "title": "BCTC công ty mẹ Q3/2026, thuyết minh 20-21",
+   "publisher": "Dịch vụ BĐS Đất Xanh",
+   "doc_type": "BCTC",
+   "tier": "primary",
+   "url": "https://datxanhservices.vn",
+   "published": "2026-10-30",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "URL là trang IR/chủ của doanh nghiệp, CHƯA phải link PDF; cần thay bằng link tệp BCTC gốc trước khi phát hành."
+  },
+  {
+   "source_id": "hnx-cbond-maturity-2026-12",
+   "title": "Lịch đáo hạn trái phiếu doanh nghiệp (tổng hợp theo tổ chức phát hành, dự phóng theo dư nợ)",
+   "publisher": "HNX",
+   "doc_type": "CBTT",
+   "tier": "primary",
+   "url": "https://hnx.vn",
+   "published": "2026-12",
+   "accessed": "2026-12-10",
+   "via": "Cơ sở dữ liệu thông tin của Wi (trích thuyết minh)",
+   "note": "Số lấy từ bảng bonds_corp_maturity_schedule_monthly của Cơ sở dữ liệu thông tin của Wi (nguồn HNX); chưa có link công bố từng mã. Chỉ phủ VHM, NLG, HDC, NVL: DXG, PDR, DIG, CEO, KDH không có dòng nào trong bảng."
+  }
+ ]
+}
