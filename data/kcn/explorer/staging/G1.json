@@ -1283,17 +1283,6 @@
    "note": null
   },
   {
-   "project_id": "tan-tap-ip",
-   "ticker": "KBC",
-   "entity": "Công ty TNHH Phát triển Hạ tầng KCN Tân Tập (TTC)",
-   "relation": "subsidiary",
-   "interest_pct": 89.26,
-   "consolidated": true,
-   "period": "FY2025",
-   "source_id": "KBC_BCTN2025",
-   "note": "Công ty con gián tiếp; Saigontel Long An (liên kết 22,32%) cũng liên quan – chưa phân định"
-  },
-  {
    "project_id": "binh-giang",
    "ticker": "KBC",
    "entity": null,

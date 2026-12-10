@@ -1985,8 +1985,8 @@
   {
    "source_id": "d2d-bctn-2025",
    "title": "Báo cáo thường niên năm 2025",
-   "publisher": "CTCP Phát triển Đô thị Công nghiệp Số 2",
-   "url": "https://cafef1.mediacdn.vn/download/270326/d2d-bao-cao-thuong-nien-nam-2025-0.pdf",
+   "publisher": "CTCP Phát triển Đô thị Công nghiệp số 2",
+   "url": "https://cdn.24hmoney.vn/medialib/FG/2026/2026-03/2026-03-27/D2D/20260327--D2D--Bao-cao-thuong-nien-nam-2025.pdf",
    "published": "2026-03-27",
    "doc_type": "BCTN",
    "accessed": "2026-12-10"
@@ -2047,8 +2047,8 @@
   },
   {
    "source_id": "bcm-shs-20260511",
-   "title": "BCM – Gã khổng lồ bất động sản khu công nghiệp",
-   "publisher": "SHS Research",
+   "title": "Tổng công ty Đầu tư & Phát triển Công nghiệp – Báo cáo lần đầu",
+   "publisher": "SHS",
    "url": "https://s3-storage.shs.com.vn/shs-website/Bao_cao_doanh_nghiep_BCM_b818d240f1.pdf",
    "published": "2026-05-11",
    "doc_type": "bao-cao-CTCK",
@@ -2092,9 +2092,9 @@
   },
   {
    "source_id": "szl-bctn-2025",
-   "title": "Báo cáo thường niên năm 2025",
+   "title": "Báo cáo thường niên 2025",
    "publisher": "CTCP Sonadezi Long Thành",
-   "url": "https://cafef1.mediacdn.vn/download/270326/szl-bao-cao-thuong-nien-nam-2025-0.pdf",
+   "url": "https://szl.com.vn/wp-content/uploads/2026/03/20260327-SZL-BCTN-2025-VN.pdf",
    "published": "2026-03-27",
    "doc_type": "BCTN",
    "accessed": "2026-12-10"
@@ -2119,8 +2119,8 @@
   },
   {
    "source_id": "bcm-mbs-20260513",
-   "title": "Báo cáo cổ phiếu BCM: Định giá hấp dẫn và triển vọng kinh doanh tích cực",
-   "publisher": "MBS Research",
+   "title": "BCM – Định giá hấp dẫn và triển vọng kinh doanh tích cực",
+   "publisher": "MBS",
    "url": "https://www.mbs.com.vn/files/uploads/2026/05/BCM_BCPT_20260513.pdf",
    "published": "2026-05-13",
    "doc_type": "bao-cao-CTCK",
@@ -2322,6 +2322,303 @@
    "doc_type": "gov",
    "url": "https://investvietnam.gov.vn/en/industrial-zones.pd/khai-quang-industrial-park.html",
    "published": null,
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-bsc-20230613",
+   "title": "KBC – Mở khóa quỹ đất từ dự án Tràng Duệ 3",
+   "publisher": "BSC",
+   "url": "https://www.bsc.com.vn/Report/ReportFile/11129",
+   "published": "2023-06-13",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-kbsv-20240905",
+   "title": "KBC – Tiến độ các dự án lớn chậm hơn dự kiến",
+   "publisher": "KBSV",
+   "url": "https://www.kbsec.com.vn/pic/Service/KBSV_KBC_Baocaocapnhat_2Q2024.pdf",
+   "published": "2024-09-05",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-kbsv-20241220",
+   "title": "KBC – Kỳ vọng khơi thông điểm nghẽn về pháp lý",
+   "publisher": "KBSV",
+   "url": "https://www.kbsec.com.vn/pic/Service/KBSV_KBC_Baocaocapnhat_3Q2024.pdf",
+   "published": "2024-12-20",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-mbs-20250307",
+   "title": "KBC – Báo cáo cổ phiếu, cập nhật KQKD 2024",
+   "publisher": "MBS",
+   "url": "https://mbs.com.vn/wp-content/uploads/2025/03/kbc_bcpt___20250307.pdf",
+   "published": "2025-03-07",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-kbsv-20250912",
+   "title": "KBC – Dự án Tràng Cát là động lực tăng trưởng chính",
+   "publisher": "KBSV",
+   "url": "https://kbsec.com.vn/pic/Service/KBSV_Baocaocapnhat_KBC_20250912.pdf",
+   "published": "2025-09-12",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-nvs-20260829",
+   "title": "KBC – Báo cáo cập nhật KQKD",
+   "publisher": "Chứng khoán Nhất Việt, bản tóm tắt đăng trên BSC",
+   "url": "https://khuyenmai2025.bsc.com.vn/bao-cao-phan-tich/chi-tiet-bao-cao/12769949",
+   "published": "2026-08-29",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dtd-bctn-2023",
+   "title": "Báo cáo thường niên 2023",
+   "publisher": "CTCP Đầu tư Phát triển Thành Đạt",
+   "url": "https://file.fpts.com.vn/FileStore2/File/2024/04/23/DTD_2024-4-23_234882a_Bao_cao_thuong_nien_2023_19-4_finalda_nen.pdf",
+   "published": "2024-04-23",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-bvsc-20260312",
+   "title": "BCM – Quỹ đất công nghiệp và đô thị lớn tại Bình Dương",
+   "publisher": "BVSC",
+   "url": "https://static1.vietstock.vn/edocs/19344/BCM_BVSC_20260312.pdf",
+   "published": "2026-03-12",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-bctc-2025q4",
+   "title": "Báo cáo tài chính hợp nhất quý IV năm 2025",
+   "publisher": "Tập đoàn Đầu tư và Phát triển Công nghiệp Becamex – CTCP",
+   "url": "https://becamex.com.vn/wp-content/uploads/2026/01/20260130-BCM-BAO-CAO-TAI-CHINH-HOP-NHAT-QUY-IV-2025.pdf",
+   "published": "2026-01-30",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-bctc-h1-2026",
+   "title": "Báo cáo tài chính riêng bán niên 2026 đã soát xét",
+   "publisher": "Tổng Công ty Phát triển Đô thị Kinh Bắc – CTCP",
+   "url": "https://static2.vietstock.vn/vietstock/2026/8/28/20260828___kbc___bao_cao_tai_chinh_soat_xet_ban_nien_2026___rieng.pdf",
+   "published": "2026-08-28",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-361-tan-tap",
+   "title": "Quyết định 361/QĐ-TTg về chủ trương đầu tư dự án KCN Tân Tập",
+   "publisher": "Thủ tướng Chính phủ",
+   "url": "https://dulieuphapluat.vn/van-ban/dau-tu-van-ban/quyet-dinh-361qd-ttg-nam-2022-ve-chu-truong-dau-tu-du-an-dau-tu-xay-dung-va-kinh-doanh-ket-cau-ha-tang-khu-cong-nghiep-tan-tap-tinh-long-an-do-thu-tuong-chinh-phu-ban-hanh-1140836.html",
+   "published": "2022-03-18",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-490-loc-giang",
+   "title": "Quyết định 490/QĐ-TTg về chủ trương đầu tư dự án KCN Lộc Giang",
+   "publisher": "Thủ tướng Chính phủ",
+   "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2022/04/490-ttg.signed.pdf",
+   "published": "2022-04-19",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-229-song-lo-2",
+   "title": "Quyết định 229/QĐ-TTg về chủ trương đầu tư dự án KCN Sông Lô II",
+   "publisher": "Thủ tướng Chính phủ",
+   "url": "https://caselaw.vn/van-ban-phap-luat/366779-quyet-dinh-so-229-qd-ttg-ngay-23-02-2021-cua-thu-tuong-chinh-phu-ve-chu-truong-dau-tu-du-an-dau-tu-xay-dung-va-kinh-doanh-ket-cau-ha-tang-ky-thuat-khu-cong-nghiep-song-lo-ii-huyen-song-lo-tinh-vinh-phuc",
+   "published": "2021-02-23",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-214-hiep-thanh",
+   "title": "Quyết định 214/QĐ-TTg về chủ trương đầu tư dự án KCN Hiệp Thạnh giai đoạn 1",
+   "publisher": "Thủ tướng Chính phủ",
+   "url": "https://thuvienphapluat.vn/van-ban/dau-tu/quyet-dinh-214-qd-ttg-2024-dau-tu-xay-dung-co-so-ha-tang-khu-cong-nghiep-hiep-thanh-tay-ninh-600657.aspx",
+   "published": "2024-03-01",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-1479-xuan-que-song-nhan",
+   "title": "Quyết định 1479/QĐ-TTg về chủ trương đầu tư dự án KCN Xuân Quế - Sông Nhạn giai đoạn 1",
+   "publisher": "Thủ tướng Chính phủ",
+   "url": "https://vanban.chinhphu.vn/?classid=2&docid=211827&pageid=27160",
+   "published": "2024-11-28",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "hatinh-vsip-20261203",
+   "title": "Bí thư Tỉnh ủy Hà Tĩnh dự lễ kỷ niệm 30 năm thành lập Liên doanh Khu công nghiệp Việt Nam - Singapore",
+   "publisher": "Báo Hà Tĩnh",
+   "url": "https://baohatinh.vn/bi-thu-tinh-uy-ha-tinh-du-le-ky-niem-30-nam-thanh-lap-lien-doanh-khu-cong-nghiep-viet-nam-singapore-post321287.html",
+   "published": "2026-12-03",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-cbtt-20260522",
+   "title": "KBC: Công bố thông tin Các hoạt động hợp tác và thu hút đầu tư",
+   "publisher": "Tổng Công ty Phát triển Đô thị Kinh Bắc – CTCP",
+   "url": "https://kinhbaccity.vn/kbc-cong-bo-thong-tin-cac-hoat-dong-hop-tac-va-thu-hut-dau-tu.htm",
+   "published": "2026-05-22",
+   "doc_type": "CBTT",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-vietcap-20260601",
+   "title": "Tổng CT Phát triển đô thị Kinh Bắc (KBC) – Báo cáo cập nhật",
+   "publisher": "Vietcap",
+   "url": "https://new.bsc.com.vn/Report/ReportFile/12768743",
+   "published": "2026-06-01",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-nhsv-20260519",
+   "title": "KBC – Báo cáo cập nhật KQKD quý 1/2026",
+   "publisher": "Chứng khoán NH Việt Nam",
+   "url": "https://nhsv.vn/uploadfile/source/Ph%C3%A2n%20t%C3%ADch%20doanh%20nghi%E1%BB%87p/KBC_2026Q1_VN.pdf",
+   "published": "2026-05-19",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-acbs-20250226",
+   "title": "Cập nhật KBC – KHẢ QUAN",
+   "publisher": "ACBS",
+   "url": "https://rs.nguoiquansat.vn/bcpt/KBC/KBC_68_16029_58.pdf",
+   "published": "2025-02-26",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "idv-dhdcd-20250120",
+   "title": "Nghị quyết ĐHĐCĐ thường niên năm 2024 và tài liệu kèm theo",
+   "publisher": "CTCP Phát triển Hạ tầng Vĩnh Phúc",
+   "url": "https://cafef1.mediacdn.vn/download/200125/idv-nghi-quyet-ai-hoi-dong-co-dong-thuong-nien-nam-2024-2-543275.pdf",
+   "published": "2025-01-20",
+   "doc_type": "NQ-DHDCD",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "idv-btg-20260111",
+   "title": "Báo cáo 02/2026/BC-VPID – Kết quả kinh doanh năm 2025 và kế hoạch năm 2026",
+   "publisher": "CTCP Phát triển Hạ tầng Vĩnh Phúc",
+   "url": "https://www.vpid.vn/datafiles/files/3_2_%20B%C3%A1o%20c%C3%A1o%20H%C4%90%20c%E1%BB%A7a%20Ban%20TG%C4%90%20n%C4%83m%202025_.pdf",
+   "published": "2026-01-11",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "ita-dhdcd-20260610",
+   "title": "Tài liệu ĐHĐCĐ – Các báo cáo đính kèm, mục Kết quả kinh doanh năm 2025",
+   "publisher": "CTCP Đầu tư và Công nghiệp Tân Tạo",
+   "url": "https://static2.vietstock.vn/vietstock/2026/6/10/2_ita_2026_6_10_8080de8_2026_06_05__ita_cac_bao_cao_dinh_kem_khac_other_attached_newspapers.pdf",
+   "published": "2026-06-10",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-acbs-20250813",
+   "title": "Cập nhật BCM – KHẢ QUAN",
+   "publisher": "ACBS",
+   "url": "https://acbs.com.vn/acbsmedia/2025/08/BCM_Cap-nhat_13.8.2025.pdf",
+   "published": "2025-08-13",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dtd-smc-20241106",
+   "title": "Báo cáo đề xuất cấp GPMT Nhà máy SMC Việt Nam – GĐ I, kèm hợp đồng thuê đất",
+   "publisher": "Công ty TNHH Đầu tư SMC Việt Nam (cổng tham vấn môi trường)",
+   "url": "https://thamvan.mae.gov.vn/Uploads/06112024/GF6.11.%20BC%20GCGPNHA%20MAY%20SMS..pdf",
+   "published": "2024-11-06",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "szg-apbev-20240719",
+   "title": "Báo cáo ĐTM Nhà máy nước giải khát APBEV Đồng Nai – GĐ 01",
+   "publisher": "CTCP SXTM AP Beverage (cổng tham vấn môi trường)",
+   "url": "https://thamvan.mae.gov.vn/Uploads/19072024/ZGBC%20DTM%20APBEV%20NUOC%20GIAI%20KHAT%20-%20DONG%20NAI.pdf",
+   "published": "2024-07-19",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "szg-cong-khai-dat-20241125",
+   "title": "Công khai tình hình sử dụng đất tại KCN Giang Điền",
+   "publisher": "CTCP Sonadezi Giang Điền",
+   "url": "https://www.sonadezi-giangdien.vn/news/tin-tuc-nganh/cong-khai-tinh-hinh-su-dung-dat-va-cac-truong-hop-cham-dua-dat-vao-su-dung-tai-kcn-giang-dien",
+   "published": "2024-11-25",
+   "doc_type": "web-KCN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "d2d-bctn-2023",
+   "title": "Báo cáo thường niên năm 2023",
+   "publisher": "CTCP Phát triển Đô thị Công nghiệp số 2",
+   "url": "https://static2.vietstock.vn/data/HOSE/2023/BCTN/VN/D2D_Baocaothuongnien_2023.pdf",
+   "published": "2024-03-26",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "d2d-bctn-2024",
+   "title": "Báo cáo thường niên năm 2024",
+   "publisher": "CTCP Phát triển Đô thị Công nghiệp số 2",
+   "url": "https://file.fpts.com.vn/FileStore2/File/2025/03/31/20250331_20250328_-_D2D_-_Bao_cao_thuong_nien_nam_2024.pdf",
+   "published": "2025-03-28",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "d2d-dhdcd-20250417",
+   "title": "Biên bản, nghị quyết và tài liệu ĐHĐCĐ thường niên năm 2025",
+   "publisher": "CTCP Phát triển Đô thị Công nghiệp số 2",
+   "url": "https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2025/04/17/File_1_1027_20250417_-_D2D_-_Bien_ban_hop_Nghi_quyet_Tai_lieu_hop_DHDCD_thuong_nien_2025.pdf",
+   "published": "2025-04-17",
+   "doc_type": "NQ-DHDCD",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "ita-tai-lieu-20250403",
+   "title": "Tài liệu họp ĐHĐCĐ thường niên năm 2025 – Kết quả kinh doanh năm 2024",
+   "publisher": "CTCP Đầu tư và Công nghiệp Tân Tạo",
+   "url": "https://static2.vietstock.vn/data/UPCOM/2025/TAI%20LIEU%20DHCD/VN/ITA_TAILIEU_DHDCD%20thuong%20nien_2025.pdf",
+   "published": "2025-04-03",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-mbs-20240325",
+   "title": "Báo cáo cổ phiếu – BCM",
+   "publisher": "MBS",
+   "url": "https://www.mbs.com.vn/media/x4fcg2d1/bcm_bccn_20240325.pdf",
+   "published": "2024-03-25",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "hpi-gpmt-202401",
+   "title": "Báo cáo đề xuất cấp giấy phép môi trường KCN Hiệp Phước",
+   "publisher": "CTCP KCN Hiệp Phước (cổng tham vấn môi trường)",
+   "url": "https://thamvan.mae.gov.vn/Uploads/19012024/5620240111%20BCdx%20cGPMT%20KCN%20HiepPhuoc.pdf",
+   "published": "2024-01-19",
+   "doc_type": "khac",
    "accessed": "2026-12-10"
   }
  ]

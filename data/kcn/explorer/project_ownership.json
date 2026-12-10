@@ -1230,13 +1230,15 @@
   {
    "project_id": "tan-tap-ip",
    "ticker": "KBC",
-   "entity": "Công ty TNHH Phát triển Hạ tầng KCN Tân Tập (TTC)",
+   "entity": "Công ty Cổ phần Đầu tư Phát triển Long An",
    "relation": "subsidiary",
-   "interest_pct": 89.26,
+   "interest_pct": 57.42,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "KBC_BCTN2025",
-   "note": "Công ty con gián tiếp; Saigontel Long An (liên kết 22,32%) cũng liên quan – chưa phân định"
+   "period": "H1/2026",
+   "source_id": "kbc-bctc-h1-2026",
+   "note": "QĐ 361/QĐ-TTg xác định CTCP Đầu tư Phát triển Long An là nhà đầu tư dự án. BCTC KBC: lợi ích 57,42%, biểu quyết 60%. Số cũ 89,26% thuộc Công ty TNHH Phát triển Hạ tầng KCN Tân Tập, không phải chủ đầu tư theo QĐ.",
+   "quote": "Công ty Cổ phần Đầu tư Phát triển Long An | 60,00 | 57,42",
+   "page": "PDF 17"
   },
   {
    "project_id": "binh-giang",

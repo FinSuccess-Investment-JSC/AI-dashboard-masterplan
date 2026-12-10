@@ -17,8 +17,8 @@
    "status": "leasing",
    "coord_note": "Đối tượng OSM landuse=industrial tên 'Khu công nghiệp Long Thành' khớp",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "giang-dien",
@@ -55,8 +55,8 @@
    "coord_source": "https://www.openstreetmap.org/relation/21324382",
    "coord_note": "OSM relation landuse=industrial tên khớp; dự án gốc do nhóm khác tạo",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "nhon-trach-2",
@@ -93,8 +93,8 @@
    "coord_source": "https://www.openstreetmap.org/way/627782061",
    "coord_note": "OSM tên khớp (NTC1/NTC2 chung đối tượng, chưa tách giai đoạn)",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "nam-tan-uyen-mr",
@@ -112,8 +112,8 @@
    "lon": 106.78835,
    "coord_source": "https://www.openstreetmap.org/node/4317981796",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "nam-tan-uyen-mr-gd2",
@@ -129,10 +129,10 @@
    "operation_term_note": "Xây dựng 6 năm, sử dụng 50 năm từ quyết định đầu tư (PHR/rubber-map)",
    "coord_note": "Không có đối tượng OSM riêng",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
+   "lon": null,
    "operation_term_to": null,
-   "lon": null
+   "coord_source": null
   },
   {
    "project_id": "tan-binh-binh-duong",
@@ -147,11 +147,11 @@
    "coord_status": "missing",
    "coord_note": "Nominatim không trả đối tượng khớp",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "tan-binh-binh-duong-mr",
@@ -165,12 +165,12 @@
    "status": "proposed",
    "coord_status": "missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "vsip-3",
@@ -188,8 +188,8 @@
    "region": "S",
    "category": "jv",
    "status": "construction",
-   "coord_note": null,
-   "polygon": null
+   "polygon": null,
+   "coord_note": null
   },
   {
    "project_id": "bac-tan-uyen-1-co-khi",
@@ -203,12 +203,12 @@
    "status": "construction",
    "coord_status": "missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "tan-lap-1",
@@ -221,13 +221,13 @@
    "status": "proposed",
    "coord_status": "missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "district_old": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "district_old": null,
+   "coord_source": null
   },
   {
    "project_id": "bac-tan-uyen-2",
@@ -240,13 +240,13 @@
    "status": "proposed",
    "coord_status": "missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "district_old": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "district_old": null,
+   "coord_source": null
   },
   {
    "project_id": "lai-hung",
@@ -259,13 +259,13 @@
    "status": "proposed",
    "coord_status": "missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "district_old": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "district_old": null,
+   "coord_source": null
   },
   {
    "project_id": "rach-bap-mr",
@@ -302,8 +302,8 @@
    "status": "leasing",
    "coord_note": "OSM tên khớp",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "bac-dong-phu-mr",
@@ -319,10 +319,10 @@
    "status": "legal_pending",
    "coord_status": "missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "nam-dong-phu-gd2",
@@ -337,11 +337,11 @@
    "coord_status": "missing",
    "operation_term_note": "Hoạt động 50 năm từ ngày chấp thuận chủ trương (1516/QĐ-UBND 27/6/2025)",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_to": null,
-   "lon": null
+   "coord_source": null
   },
   {
    "project_id": "minh-hung-3-gd2",
@@ -357,13 +357,15 @@
    "operation_term_to": 2058,
    "operation_term_note": "Hoạt động 27/2/2025–14/7/2058 (QĐ 440/QĐ-TTg)",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "hiep-thanh-gd1",
+   "operation_term_to": 2074,
+   "operation_term_note": "QĐ 214/QĐ-TTg ngày 01/03/2024: 50 năm kể từ ngày chấp thuận chủ trương đầu tư → 2074 (qd-214-hiep-thanh).",
    "name": "KCN Hiệp Thạnh giai đoạn 1",
    "type": "KCN",
    "province": "Tây Ninh",
@@ -374,12 +376,10 @@
    "status": "construction",
    "coord_status": "missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "bau-can-tan-hiep-gd1",
@@ -395,13 +395,15 @@
    "operation_term_to": 2074,
    "operation_term_note": "Thuê đất đến 19/9/2074 (QĐ 1005/QĐ-TTg)",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "xuan-que-song-nhan-gd1",
+   "operation_term_to": 2074,
+   "operation_term_note": "Hoạt động 50 năm",
    "name": "KCN Xuân Quế – Sông Nhạn giai đoạn 1",
    "type": "KCN",
    "province": "Đồng Nai",
@@ -410,14 +412,12 @@
    "category": "approved_dev",
    "status": "legal_pending",
    "coord_status": "missing",
-   "operation_term_note": "Hoạt động 50 năm",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
+   "coord_note": null,
+   "lon": null,
    "district_old": null,
-   "operation_term_to": null,
-   "lon": null
+   "coord_source": null
   },
   {
    "project_id": "long-duc-3",
@@ -433,10 +433,10 @@
    "operation_term_to": 2073,
    "operation_term_note": "50 năm từ 14/7/2023 (QĐ 842/QĐ-TTg)",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "nam-pleiku",
@@ -449,13 +449,13 @@
    "status": "legal_pending",
    "coord_status": "missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "district_old": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "district_old": null,
+   "coord_source": null
   },
   {
    "project_id": "bau-xeo",
@@ -473,8 +473,8 @@
    "coord_source": "https://www.openstreetmap.org/way/321136900",
    "coord_note": "OSM tên khớp; chủ đầu tư CTCP Thống Nhất (GVR liên kết 36,07%)",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "loc-an-binh-son",
@@ -492,8 +492,8 @@
    "coord_source": "https://www.openstreetmap.org/way/322590398",
    "coord_note": "OSM tên khớp; dự án gốc do nhóm khác tạo",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "ccn-long-phuoc-1",
@@ -508,11 +508,11 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "phuoc-binh-dong-nai",
@@ -526,12 +526,12 @@
    "status": "legal_pending",
    "coord_status": "missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "phuoc-an",
@@ -545,12 +545,12 @@
    "status": "construction",
    "coord_status": "missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "tan-tao",
@@ -584,11 +584,11 @@
    "coord_status": "missing",
    "coord_note": "Không tách được ranh giới mở rộng trên OSM",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "tan-duc",
@@ -606,8 +606,8 @@
    "coord_source": "https://www.openstreetmap.org/relation/21159875",
    "coord_note": "OSM relation 21159875 landuse=industrial, tên 'Khu công nghiệp Tân Đức' khớp",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "hiep-phuoc-1",
@@ -625,8 +625,8 @@
    "coord_source": "https://www.openstreetmap.org/way/1357939694",
    "coord_note": "OSM way 1357939694 landuse=industrial, tên 'Khu công nghiệp Hiệp Phước (OSM không tách GĐ1/GĐ2)' khớp",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "hiep-phuoc-2",
@@ -663,8 +663,8 @@
    "coord_source": "https://www.openstreetmap.org/way/596051675",
    "coord_note": "OSM way 596051675 landuse=industrial, tên 'Khu công nghiệp Khai Quang' khớp",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "chau-son-phu-ly",
@@ -679,14 +679,16 @@
    "coord_status": "missing",
    "coord_note": "OSM chỉ có 'KCN Thanh Liêm' (way 715162954), tên không khớp; để missing",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "song-lo-2",
+   "operation_term_to": 2071,
+   "operation_term_note": "QĐ 229/QĐ-TTg ngày 23/02/2021: 50 năm kể từ ngày quyết định chủ trương đầu tư → 2071 (qd-229-song-lo-2).",
    "name": "KCN Sông Lô II",
    "type": "KCN",
    "province": "Phú Thọ",
@@ -698,11 +700,9 @@
    "coord_status": "missing",
    "coord_note": "Nominatim không trả đối tượng khớp tên",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null,
-   "lon": null
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "hong-duc",
@@ -717,11 +717,11 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM; huyện cũ chưa xác minh từ nguồn",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "dong-van-3",
@@ -739,8 +739,8 @@
    "coord_source": "https://www.openstreetmap.org/way/1184923978",
    "coord_note": "OSM way 1184923978 landuse=industrial, tên 'Khu công nghiệp Đồng Văn III' khớp",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "an-phuoc",
@@ -752,14 +752,14 @@
    "status": "leasing",
    "coord_status": "missing",
    "coord_note": "Nominatim không trả KCN An Phước đúng đối tượng",
-   "lat": null,
-   "coord_source": null,
-   "polygon": null,
-   "district_old": null,
-   "operation_term_to": null,
    "province_old": null,
+   "lat": null,
+   "polygon": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "district_old": null,
+   "coord_source": null
   },
   {
    "project_id": "ong-keo",
@@ -774,11 +774,11 @@
    "coord_status": "missing",
    "coord_note": "Nominatim không có kết quả",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "tan-phu-dn",
@@ -790,14 +790,14 @@
    "status": "leasing",
    "coord_status": "missing",
    "coord_note": "Nominatim chỉ trả KCN Bắc Đồng Phú, không khớp; tỉnh/huyện cũ chưa xác minh từ nguồn",
-   "lat": null,
-   "coord_source": null,
-   "polygon": null,
-   "district_old": null,
-   "operation_term_to": null,
    "province_old": null,
+   "lat": null,
+   "polygon": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "district_old": null,
+   "coord_source": null
   },
   {
    "project_id": "nhon-trach-3",
@@ -812,11 +812,11 @@
    "coord_status": "missing",
    "coord_note": "OSM chỉ có 'KCN Nhơn Trạch' chung, không khớp",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "nhon-trach-6d",
@@ -831,11 +831,11 @@
    "coord_status": "missing",
    "coord_note": "Chưa tìm thấy trên OSM",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "dat-do",
@@ -872,8 +872,8 @@
    "coord_source": "https://www.openstreetmap.org/way/759187612",
    "coord_note": "Tâm đối tượng OSM landuse=industrial, name=\"Khu công nghiệp Mỹ Phước 1\"",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "my-phuoc-2",
@@ -888,11 +888,11 @@
    "coord_status": "missing",
    "coord_note": "Chưa tìm thấy đối tượng OSM có tên khớp (Nominatim 09/12/2026)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "my-phuoc-3",
@@ -910,8 +910,8 @@
    "coord_source": "https://www.openstreetmap.org/way/654555792",
    "coord_note": "Tâm đối tượng OSM landuse=industrial, name=\"Khu công nghiệp Mỹ Phước 3\"",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "bau-bang",
@@ -929,8 +929,8 @@
    "coord_source": "https://www.openstreetmap.org/way/790548272",
    "coord_note": "Tâm đối tượng OSM landuse=industrial, name=\"Khu công nghiệp Bàu Bàng\"",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "bau-bang-mr",
@@ -945,11 +945,11 @@
    "coord_status": "missing",
    "coord_note": "Chưa tìm thấy đối tượng OSM có tên khớp (Nominatim 09/12/2026)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "thoi-hoa",
@@ -964,11 +964,11 @@
    "coord_status": "missing",
    "coord_note": "Chưa tìm thấy đối tượng OSM có tên khớp (Nominatim 09/12/2026)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "cay-truong",
@@ -985,9 +985,9 @@
    "operation_term_to": 2056,
    "operation_term_note": "QĐ 1297/QĐ-UBND cho Becamex thuê 693,6 ha đến 30/09/2056 (kế thừa data/kcn/project-status.json, báo Pháp luật 18/05/2025)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "bau-bang-mr-gd2",
@@ -1002,11 +1002,11 @@
    "coord_status": "missing",
    "coord_note": "Chưa có đối tượng OSM riêng",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "vsip-binh-duong",
@@ -1021,11 +1021,11 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM chi tiết (dự án VSIP, ngoài trọng tâm)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "vsip-bac-ninh",
@@ -1098,10 +1098,10 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM chi tiết (dự án VSIP, ngoài trọng tâm)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
+   "lon": null,
    "district_old": null,
-   "lon": null
+   "coord_source": null
   },
   {
    "project_id": "vsip-quang-ngai",
@@ -1136,10 +1136,10 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM chi tiết (dự án VSIP, ngoài trọng tâm)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
+   "lon": null,
    "district_old": null,
-   "lon": null
+   "coord_source": null
   },
   {
    "project_id": "vsip-can-tho",
@@ -1156,9 +1156,9 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM chi tiết (dự án VSIP, ngoài trọng tâm)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "vsip-bac-ninh-2",
@@ -1174,10 +1174,10 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM chi tiết (dự án VSIP, ngoài trọng tâm)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
+   "lon": null,
    "district_old": null,
-   "lon": null
+   "coord_source": null
   },
   {
    "project_id": "vsip-nghe-an-2",
@@ -1193,10 +1193,10 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM chi tiết (dự án VSIP, ngoài trọng tâm)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
+   "lon": null,
    "district_old": null,
-   "lon": null
+   "coord_source": null
   },
   {
    "project_id": "kcn-quang-tri",
@@ -1210,12 +1210,12 @@
    "status": "construction",
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM chi tiết (dự án VSIP, ngoài trọng tâm)",
+   "province_old": null,
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "district_old": null,
    "lon": null,
-   "province_old": null
+   "district_old": null,
+   "coord_source": null
   },
   {
    "project_id": "vsip-lang-son",
@@ -1231,10 +1231,10 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM chi tiết (dự án VSIP, ngoài trọng tâm)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
+   "lon": null,
    "district_old": null,
-   "lon": null
+   "coord_source": null
   },
   {
    "project_id": "vsip-hung-yen",
@@ -1250,10 +1250,10 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM chi tiết (dự án VSIP, ngoài trọng tâm)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
+   "lon": null,
    "district_old": null,
-   "lon": null
+   "coord_source": null
   },
   {
    "project_id": "vsip-lam-dong",
@@ -1269,10 +1269,10 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM chi tiết (dự án VSIP, ngoài trọng tâm)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
+   "lon": null,
    "district_old": null,
-   "lon": null
+   "coord_source": null
   },
   {
    "project_id": "vsip-ha-tinh",
@@ -1288,10 +1288,10 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM chi tiết (dự án VSIP, ngoài trọng tâm)",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
+   "lon": null,
    "district_old": null,
-   "lon": null
+   "coord_source": null
   },
   {
    "project_id": "phuoc-dong-a",
@@ -1309,8 +1309,8 @@
    "coord_source": "https://www.openstreetmap.org/way/693607177",
    "coord_note": "Đối tượng OSM \"Khu công nghiệp Phước Đông\" (toàn KCN; áp dụng cho Khu A và B)",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "phuoc-dong-b",
@@ -1346,9 +1346,9 @@
    "coord_status": "missing",
    "coord_note": "OSM chỉ có điểm bus_stop trùng tên, không có landuse",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "le-minh-xuan-3",
@@ -1363,11 +1363,11 @@
    "coord_status": "missing",
    "coord_note": "OSM chỉ có \"Khu công nghiệp Lê Minh Xuân\" (không số 3) – không chắc cùng KCN nên để missing",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "long-duc-2",
@@ -1384,9 +1384,9 @@
    "coord_status": "missing",
    "coord_note": "Chưa tra OSM",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "long-hau",
@@ -1404,8 +1404,8 @@
    "status": "full",
    "coord_note": "OSM chỉ có node văn phòng \"Khu Công Nghiệp Long Hậu\", không có đối tượng landuse",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "long-hau-mr",
@@ -1420,11 +1420,11 @@
    "coord_status": "missing",
    "coord_note": "Chưa có đối tượng OSM landuse khớp",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "long-hau-3",
@@ -1442,8 +1442,8 @@
    "status": "leasing",
    "coord_note": "Đối tượng OSM landuse=industrial, name=\"Khu công nghiệp Long Hậu 3\"",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "long-hau-mr-gd2",
@@ -1458,11 +1458,11 @@
    "coord_status": "missing",
    "coord_note": "Chưa có OSM",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "long-hau-tan-tap",
@@ -1477,11 +1477,11 @@
    "coord_status": "missing",
    "coord_note": "Chưa có OSM",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "lhg-nxxs-long-hau",
@@ -1496,11 +1496,11 @@
    "coord_status": "missing",
    "coord_note": "Nhà xưởng, không đặt tọa độ KCN",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "lhg-long-hau-leed-park",
@@ -1514,12 +1514,12 @@
    "status": "legal_pending",
    "coord_status": "missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "lhg-cnc-da-nang",
@@ -1533,12 +1533,12 @@
    "status": "leasing",
    "coord_status": "missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "chau-duc-d2d",
@@ -1553,11 +1553,11 @@
    "coord_status": "missing",
    "coord_note": "Nằm trong KCN Châu Đức (SZC); không có tọa độ riêng",
    "lat": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "tin-nghia",
@@ -1595,8 +1595,8 @@
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu công nghiệp Nam Sơn - Hạp Lĩnh\"",
    "operation_term_to": 2060,
    "operation_term_note": "Hết hạn hợp đồng thuê đất với UBND tỉnh Bắc Ninh 26/05/2060 (BCTC KBC Q3/2026, thuyết minh 30.1); không phải thời hạn hoạt động của dự án",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "tan-phu-trung",
@@ -1653,10 +1653,10 @@
    "category": "existing",
    "status": "full",
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu công nghiệp Quang Châu\"",
+   "note": null,
    "polygon": null,
-   "operation_term_to": null,
    "operation_term_note": null,
-   "note": null
+   "operation_term_to": null
   },
   {
    "project_id": "trang-due-1",
@@ -1673,10 +1673,10 @@
    "coord_status": "unverified",
    "coord_source": "https://www.openstreetmap.org/way/654588622",
    "coord_note": "OSM có một đối tượng \"Khu công nghiệp Tràng Duệ\" không phân biệt giai đoạn 1/2; chưa chắc là riêng TD1 nên để unverified",
+   "note": null,
    "polygon": null,
-   "operation_term_to": null,
    "operation_term_note": null,
-   "note": null
+   "operation_term_to": null
   },
   {
    "project_id": "trang-due-2",
@@ -1693,10 +1693,10 @@
    "coord_status": "unverified",
    "coord_source": "https://www.openstreetmap.org/way/654588622",
    "coord_note": "Cùng đối tượng OSM \"Khu công nghiệp Tràng Duệ\" với TD1; chưa chắc là riêng TD2",
+   "note": null,
    "polygon": null,
-   "operation_term_to": null,
    "operation_term_note": null,
-   "note": null
+   "operation_term_to": null
   },
   {
    "project_id": "trang-due-3",
@@ -1713,10 +1713,10 @@
    "coord_status": "missing",
    "note": "OSM chưa có đối tượng riêng cho Tràng Duệ 3",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "que-vo-mr-2",
@@ -1735,8 +1735,8 @@
    "coord_note": "OSM landuse=construction \"Khu Công nghiệp Quế Võ mở rộng 2\" (tên khớp, đang xây dựng)",
    "note": "Khác dự án Quế Võ II giai đoạn 2 (Nhân Đạt Tiến, 277,64 ha)",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "phu-binh",
@@ -1751,12 +1751,12 @@
    "coord_status": "missing",
    "note": "GĐ1 khoảng 190 ha là tiểu phần của 675 ha",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "kim-thanh-2",
@@ -1769,17 +1769,19 @@
    "category": "approved_dev",
    "status": "construction",
    "coord_status": "missing",
+   "note": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null,
+   "coord_note": null,
    "lon": null,
-   "note": null
+   "operation_term_note": null,
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "loc-giang",
+   "operation_term_to": 2072,
+   "operation_term_note": "QĐ 490/QĐ-TTg ngày 19/04/2022, Điều 1 khoản 6: 50 năm kể từ ngày chấp thuận chủ trương đầu tư → 2072 (qd-490-loc-giang).",
    "name": "KCN Lộc Giang",
    "type": "KCN",
    "province": "Tây Ninh",
@@ -1789,14 +1791,12 @@
    "category": "approved_dev",
    "status": "construction",
    "coord_status": "missing",
+   "note": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null,
+   "coord_note": null,
    "lon": null,
-   "note": null
+   "coord_source": null
   },
   {
    "project_id": "hung-yen-ccn",
@@ -1810,13 +1810,13 @@
    "coord_status": "missing",
    "note": "Cụm công nghiệp (không phải KCN); chủ đầu tư HYG. OSM không tìm thấy đối tượng khớp tên Chính Nghĩa/Kim Động",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "district_old": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "district_old": null,
+   "coord_source": null
   },
   {
    "project_id": "trang-due-ic",
@@ -1829,14 +1829,14 @@
    "category": "approved_dev",
    "status": "construction",
    "coord_status": "missing",
+   "note": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null,
+   "coord_note": null,
    "lon": null,
-   "note": null
+   "operation_term_note": null,
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "binh-giang",
@@ -1849,14 +1849,14 @@
    "category": "approved_dev",
    "status": "legal_pending",
    "coord_status": "missing",
+   "note": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null,
+   "coord_note": null,
    "lon": null,
-   "note": null
+   "operation_term_note": null,
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "tan-dan",
@@ -1870,13 +1870,13 @@
    "coord_status": "missing",
    "note": "Tên theo BCTN tiếng Anh \"Tan Dan IP – Hung Yen\"; huyện cũ chưa xác minh",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "district_old": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "district_old": null,
+   "coord_source": null
   },
   {
    "project_id": "song-hau-2",
@@ -1890,13 +1890,13 @@
    "coord_status": "missing",
    "note": "Tỉnh cũ suy từ sáp nhập Hậu Giang vào Cần Thơ (BCTN chỉ nêu Cần Thơ)",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "district_old": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "district_old": null,
+   "coord_source": null
   },
   {
    "project_id": "tan-tap-phuoc-vinh-dong-ic",
@@ -1910,16 +1910,18 @@
    "coord_status": "missing",
    "note": "BCTN: hoàn tất thủ tục pháp lý và phương án bồi thường",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "district_old": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "district_old": null,
+   "coord_source": null
   },
   {
    "project_id": "tan-tap-ip",
+   "operation_term_to": 2072,
+   "operation_term_note": "QĐ 361/QĐ-TTg ngày 18/03/2022, Điều 1 khoản 6: 50 năm kể từ ngày chấp thuận chủ trương đầu tư → 2072 (qd-361-tan-tap).",
    "name": "KCN Tân Tập",
    "type": "KCN",
    "province": "Tây Ninh",
@@ -1932,12 +1934,10 @@
    "note": "BCTN 2025: \"completing legal procedures for ... Tan Tap IP\". Công ty con TTC (Tan Tap Industrial Infrastructure) và liên kết Saigontel Long An cùng liên quan; chưa xác định ranh giới, không cộng trùng",
    "category_note": "KCN Tân Tập đã có trong quy hoạch và được cấp phép; ACBS (23/10/2026) liệt kê 461 ha thương phẩm.",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "trung-lap-ip-gd1",
@@ -1950,14 +1950,14 @@
    "category": "proposed",
    "status": "legal_pending",
    "coord_status": "missing",
+   "note": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null,
+   "coord_note": null,
    "lon": null,
-   "note": null
+   "operation_term_note": null,
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "le-minh-xuan-2",
@@ -1972,12 +1972,12 @@
    "coord_status": "missing",
    "note": "Chủ đầu tư Le Minh Xuan 2 IP Investment Corp (liên kết gián tiếp)",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "nhon-hoi",
@@ -1990,14 +1990,14 @@
    "category": "jv",
    "status": "legal_pending",
    "coord_status": "missing",
+   "note": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null,
+   "coord_note": null,
    "lon": null,
-   "note": null
+   "operation_term_note": null,
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "chan-may-hue",
@@ -2010,14 +2010,14 @@
    "category": "jv",
    "status": "legal_pending",
    "coord_status": "missing",
+   "note": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null,
+   "coord_note": null,
    "lon": null,
-   "note": null
+   "operation_term_note": null,
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "hoa-khanh-mr",
@@ -2032,12 +2032,12 @@
    "coord_status": "missing",
    "note": "BCTN: đã lấp đầy; chủ đầu tư Sai Gon – Da Nang Investment Corp (liên kết 46,19%)",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "dai-dong-hoan-son",
@@ -2056,8 +2056,8 @@
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu công nghiệp Đại Đồng - Hoàn Sơn\"",
    "note": "BCTN: giai đoạn 1 đã lấp đầy; liên quan liên kết Saigon Telecom (21,48%) – quan hệ trực tiếp chưa xác nhận trong BCTN",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "huu-thanh",
@@ -2076,8 +2076,8 @@
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu công nghiệp Hựu Thạnh\"",
    "operation_term_to": 2069,
    "operation_term_note": "Chu kỳ thuê 2019–2069 theo BCTN IDC",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "phu-my-2",
@@ -2096,8 +2096,8 @@
    "coord_note": "OSM landuse=industrial \"Khu công nghiệp Phú Mỹ 2\" (phường Tân Phước)",
    "operation_term_to": 2055,
    "operation_term_note": "Chu kỳ thuê 2005–2055",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "phu-my-2-mr",
@@ -2114,10 +2114,10 @@
    "operation_term_note": "Chu kỳ thuê 2008–2058",
    "note": "OSM không có đối tượng tên khớp",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "que-vo-2",
@@ -2156,8 +2156,8 @@
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu công nghiệp Cầu Nghìn\"",
    "operation_term_to": 2062,
    "operation_term_note": "Chu kỳ thuê 2012–2062",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "nhon-trach-1-v",
@@ -2174,10 +2174,10 @@
    "operation_term_note": "Chu kỳ thuê 1998–2053",
    "note": "BCTN gộp 691 ha cho Nhơn Trạch 1 và V; OSM chỉ có đối tượng \"KCN Nhơn Trạch\" không rõ số nên để missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "my-xuan-a",
@@ -2196,8 +2196,8 @@
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu công nghiệp Mỹ Xuân A\"",
    "operation_term_to": 2052,
    "operation_term_note": "Chu kỳ thuê 2002–2052",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "my-xuan-b1",
@@ -2216,8 +2216,8 @@
    "coord_note": "OSM landuse=industrial \"Khu công nghiệp Mỹ Xuân B1 - Conac\" (OSM còn có \"B1 - Tiến Hùng\", đối tượng khác); chọn Conac do IDICO-CONAC phát triển",
    "operation_term_to": 2053,
    "operation_term_note": "Chu kỳ thuê 1998–2053",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "kim-hoa",
@@ -2236,8 +2236,8 @@
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu công nghiệp Kim Hoa\"",
    "operation_term_to": 2053,
    "operation_term_note": "Chu kỳ thuê 2003–2053",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "tan-phuoc-1",
@@ -2252,12 +2252,12 @@
    "coord_status": "missing",
    "operation_term_to": 2074,
    "operation_term_note": "Chu kỳ thuê 2024–2074",
+   "note": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
+   "coord_note": null,
    "lon": null,
-   "note": null
+   "coord_source": null
   },
   {
    "project_id": "my-xuan-b1-mr",
@@ -2272,12 +2272,12 @@
    "coord_status": "missing",
    "operation_term_to": 2074,
    "operation_term_note": "Chu kỳ thuê 2024–2074",
+   "note": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
+   "coord_note": null,
    "lon": null,
-   "note": null
+   "coord_source": null
   },
   {
    "project_id": "vinh-quang",
@@ -2294,10 +2294,10 @@
    "operation_term_note": "Chu kỳ thuê 2025–2075",
    "note": "GĐ2 124 ha chưa có quyết định riêng; không cộng 350 ha và 226 ha",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "phu-long",
@@ -2314,10 +2314,10 @@
    "operation_term_note": "Chu kỳ thuê 2025–2075",
    "note": "Huyện cũ chưa xác minh trong BCTN; tỉnh cũ suy từ sáp nhập Hà Nam vào Ninh Bình",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "yen-phong",
@@ -2356,8 +2356,8 @@
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu Công Nghiệp Yên Phong II C\"",
    "operation_term_to": 2068,
    "operation_term_note": "Thời gian hoạt động 2018–2068",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "tien-son",
@@ -2376,8 +2376,8 @@
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu công nghiệp Tiên Sơn\"",
    "operation_term_to": 2056,
    "operation_term_note": "GĐ1 1999–2049; GĐ2 2006–2056",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "thuan-thanh",
@@ -2394,10 +2394,10 @@
    "operation_term_note": "Thời gian dự án 2021–2071",
    "note": "OSM chỉ có KCN Thuận Thành 2/3/III (khác); để missing",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "song-cong-2-gd2",
@@ -2414,10 +2414,10 @@
    "operation_term_note": "Thời gian hoạt động 2024–2074",
    "note": "Khu 1 175,52 ha + Khu 2 120,72 ha; BCTN VGC 2025: khởi công 2025",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "tay-pho-yen",
@@ -2432,12 +2432,12 @@
    "coord_status": "missing",
    "note": "Trang web ViglaceraIP dùng cùng nội dung với Sông Công II GĐ2 (296 ha, 2024–2074) nên không lấy thời hạn; quy mô GĐ1 499 ha theo tin khởi công",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "dong-mai",
@@ -2476,8 +2476,8 @@
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu công nghiệp Hải Yên\"",
    "operation_term_to": 2057,
    "operation_term_note": "Thời gian dự án 2007–2057",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "phu-ha",
@@ -2492,12 +2492,12 @@
    "coord_status": "missing",
    "operation_term_to": 2064,
    "operation_term_note": "Thời gian dự án 2014–2064",
+   "note": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
+   "coord_note": null,
    "lon": null,
-   "note": null
+   "coord_source": null
   },
   {
    "project_id": "phu-ninh",
@@ -2514,10 +2514,10 @@
    "operation_term_note": "Thời gian dự án 2026–2076",
    "note": "Website: \"dự án trọng điểm mới của Viglacera tại tỉnh Phú Thọ\"",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "tran-yen-gd1",
@@ -2532,12 +2532,12 @@
    "coord_status": "missing",
    "operation_term_to": 2074,
    "operation_term_note": "Thời gian dự án 2024–2074",
+   "note": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
+   "coord_note": null,
    "lon": null,
-   "note": null
+   "coord_source": null
   },
   {
    "project_id": "phong-dien",
@@ -2556,8 +2556,8 @@
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu công nghiệp Phong Điền\"",
    "operation_term_to": 2064,
    "operation_term_note": "Thời gian dự án 2014–2064",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "dong-van-4",
@@ -2576,8 +2576,8 @@
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu công nghiệp Đồng Văn IV\"",
    "operation_term_to": 2066,
    "operation_term_note": "Thời gian dự án 2016–2066",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "yen-my",
@@ -2596,8 +2596,8 @@
    "coord_note": "OSM \"Khu công nghiệp Yên Mỹ\" (Tam Trạch) tên khớp nhưng địa chỉ OSM không nêu huyện/tỉnh rõ; chưa xác nhận là KCN của Viglacera",
    "operation_term_to": 2068,
    "operation_term_note": "Thời gian dự án 2018–2068",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "green-one",
@@ -2612,12 +2612,12 @@
    "coord_status": "missing",
    "operation_term_to": 2075,
    "operation_term_note": "Thời gian dự án 2025–2075",
+   "note": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
+   "coord_note": null,
    "lon": null,
-   "note": null
+   "coord_source": null
   },
   {
    "project_id": "tien-hai",
@@ -2636,8 +2636,8 @@
    "coord_note": "Tâm đối tượng OSM landuse=industrial \"Khu công nghiệp Tiền Hải\"",
    "operation_term_to": 2067,
    "operation_term_note": "Thời gian dự án 2017–2067",
-   "polygon": null,
-   "note": null
+   "note": null,
+   "polygon": null
   },
   {
    "project_id": "doc-da-trang",
@@ -2654,10 +2654,10 @@
    "operation_term_note": "Thời gian dự án 2024–2074",
    "note": "Khởi công tháng 8/2025 theo website",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "lon": null
+   "coord_note": null,
+   "lon": null,
+   "coord_source": null
   },
   {
    "project_id": "mariel",
@@ -2668,16 +2668,16 @@
    "status": "legal_pending",
    "coord_status": "missing",
    "note": "Chủ đầu tư ViMariel-CTCP; BCTN 2025: cho thuê KCN chưa ghi nhận doanh thu do kinh tế Cuba khó khăn, tiến độ giãn. Ngoài Việt Nam nên không có tỉnh/tọa độ",
+   "province_old": null,
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
    "region": null,
-   "district_old": null,
-   "operation_term_to": null,
-   "province_old": null,
+   "coord_note": null,
+   "lon": null,
    "operation_term_note": null,
-   "lon": null
+   "operation_term_to": null,
+   "district_old": null,
+   "coord_source": null
   },
   {
    "project_id": "dau-giay",
@@ -2695,8 +2695,8 @@
    "coord_source": "https://www.openstreetmap.org/way/631548585",
    "coord_note": "Nominatim: Khu công nghiệp Dầu Giây, Dầu Giây, Thành phố Đồng Nai",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "long-khanh",
@@ -2714,8 +2714,8 @@
    "coord_source": "https://www.openstreetmap.org/way/714064293",
    "coord_note": "Nominatim: Khu công nghiệp Long Khánh, Bình Lộc, Long Khánh, Đồng Nai",
    "polygon": null,
-   "operation_term_to": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null
   },
   {
    "project_id": "kcn-duc-linh",
@@ -2729,12 +2729,12 @@
    "coord_status": "missing",
    "note": "type=proposed. Đề xuất của GVR tại buổi làm việc ngày 15/07/2026. Chưa có tọa độ OSM/chính thức và thời hạn hoạt động được xác minh.",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
    "lon": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "kcn-tan-hung-lam-dong",
@@ -2748,12 +2748,12 @@
    "coord_status": "missing",
    "note": "type=proposed. Đề xuất của GVR tại buổi làm việc ngày 15/07/2026. Chưa có tọa độ OSM/chính thức và thời hạn hoạt động được xác minh.",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
    "lon": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null,
+   "coord_source": null
   },
   {
    "project_id": "kcn-gia-huynh",
@@ -2767,12 +2767,12 @@
    "coord_status": "missing",
    "note": "type=proposed. Đề xuất của GVR tại buổi làm việc ngày 15/07/2026. Chưa có tọa độ OSM/chính thức và thời hạn hoạt động được xác minh.",
    "lat": null,
-   "coord_note": null,
-   "coord_source": null,
    "polygon": null,
-   "operation_term_to": null,
+   "coord_note": null,
    "lon": null,
-   "operation_term_note": null
+   "operation_term_note": null,
+   "operation_term_to": null,
+   "coord_source": null
   }
  ]
 }
