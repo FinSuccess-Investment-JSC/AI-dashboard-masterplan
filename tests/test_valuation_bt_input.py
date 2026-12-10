@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from build_valuation_bt_input import aggregate_valuation, avail_dates, growth_yoy, pick_month_ends, top1_share, ttm_series  # noqa: E402
+from build_valuation_bt_input import aggregate_valuation, avail_dates, ex_top1_valuation, growth_yoy, pick_month_ends, top1_share, ttm_series  # noqa: E402
 
 
 def test_aggregate_is_sum_over_sum_not_mean_of_ratios():
@@ -88,3 +88,31 @@ def test_top1_share_and_empty():
     s, j = top1_share([900.0, 50.0, float('nan'), 50.0])
     assert math.isclose(s, 0.9) and j == 0
     assert top1_share([float('nan')] * 3) == (None, None)
+
+
+
+def test_ex_top1_drops_largest_cap_at_that_month_only():
+    m = [500.0, 100.0, 100.0, 100.0]
+    e = [50.0, 10.0, 10.0, 10.0]
+    b = [100.0, 50.0, 50.0, 50.0]
+    pe, pb, j = ex_top1_valuation(m, e, b)
+    assert j == 0 and math.isclose(pe, 300 / 30) and math.isclose(pb, 300 / 150)
+
+
+def test_ex_top1_null_when_fewer_than_three_remain():
+    assert ex_top1_valuation([500.0, 100.0, 100.0], [50.0, 10.0, 10.0], [100.0, 50.0, 50.0])[:2] == (None, None)   # còn 2 mã
+    assert ex_top1_valuation([500.0, 100.0, np.nan, 100.0, 100.0], [50.0, 10.0, 10.0, 10.0, 10.0], [1.0] * 5)[0] is not None  # mã không vốn hóa không tính
+    assert ex_top1_valuation([np.nan, np.nan, np.nan], [1.0] * 3, [1.0] * 3) == (None, None, None)
+    pe, pb, _ = ex_top1_valuation([500.0, 100.0, 100.0, 100.0], [50.0, -40.0, -40.0, -40.0], [100.0, 50.0, 50.0, 50.0])
+    assert pe is None and pb is not None                                                                         # Σ LNST <= 0 -> P/E null như P/E tổng hợp
+
+
+def test_ex_top1_is_point_in_time():
+    rng = np.random.default_rng(7)
+    T, N = 24, 6
+    M = rng.uniform(50, 500, (T, N)); E = rng.uniform(1, 30, (T, N)); B = rng.uniform(20, 200, (T, N))
+    base = [ex_top1_valuation(M[t], E[t], B[t]) for t in range(T)]
+    M2, E2, B2 = M.copy(), E.copy(), B.copy()
+    M2[12:] *= 3.0; E2[12:] = -E2[12:]; B2[12:] *= 0.1                      # đổi mọi dữ liệu từ tháng 12 trở đi
+    alt = [ex_top1_valuation(M2[t], E2[t], B2[t]) for t in range(T)]
+    assert base[:12] == alt[:12]

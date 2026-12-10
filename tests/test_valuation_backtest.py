@@ -144,5 +144,115 @@ class HorizonAndPolicyTests(unittest.TestCase):
         self.assertIsNone(out['series']['fwd']['6'][-1]); self.assertIsNone(out['series']['fwd']['6'][-6])
 
 
+class SectorProfileTests(unittest.TestCase):
+    def setUp(self):
+        self._saved = dict(vb.SECTOR_PROFILES)
+
+    def tearDown(self):
+        vb.SECTOR_PROFILES.clear(); vb.SECTOR_PROFILES.update(self._saved)
+
+    @staticmethod
+    def with_extras(T=150, seed=3, top1_now=0.3, ge50_months=0):
+        inp = make_input(T=T, seed=seed); rng = np.random.default_rng(seed + 1); mo = inp['monthly']
+        pn = 14 * np.exp(np.cumsum(rng.normal(0, 0.03, T))); pn[:36] = np.nan
+        pr = rng.normal(0, 0.3, T); pr[:36] = np.nan                      # P/B hiệu chỉnh ROE: có giá trị âm
+        f = lambda a: [None if not np.isfinite(v) else float(v) for v in a]  # noqa: E731
+        share = np.full(T, 0.30); share[:ge50_months] = 0.55; share[-1] = top1_now
+        mo['pe_norm'] = f(pn); mo['pb_resid'] = f(pr); mo['top1_mcap_share'] = f(share)
+        mo['top1_ticker'] = ['AAA'] * T
+        mo['pe_ex_top1'] = f(np.array(mo['pe_agg'], float) * 0.8); mo['pb_ex_top1'] = f(np.array(mo['pb_agg'], float) * 0.8)
+        return inp
+
+    def test_primary_override_goes_to_config_and_buckets(self):
+        vb.SECTOR_PROFILES['test'] = {'primary': 'pe_norm', 'primary_reason': 'Lý do thử', 'universe_notes': ['Ghi chú 1']}
+        out = vb.build_output(self.with_extras(), B=100)
+        c = out['config']
+        self.assertEqual(c['primary_metric'], 'pe_norm'); self.assertEqual(c['default_valuation'], 'pe_norm')
+        self.assertEqual(c['primary_reason'], 'Lý do thử'); self.assertEqual(c['universe_notes'], ['Ghi chú 1']); self.assertFalse(c['descriptive_only'])
+        self.assertEqual(out['snapshot']['primary_metric'], 'pe_norm'); self.assertEqual(out['tests']['multiple']['primary_metric'], 'pe_norm')
+        for m in ('pe', 'pb', 'pe_norm', 'pb_resid'):
+            self.assertIn(m, out['buckets'])
+        self.assertEqual(sorted(out['buckets']['pe_norm']), ['120', '36', '60', 'exp'])         # chỉ số chính: đủ cửa sổ
+        self.assertEqual(sorted(out['buckets']['pe_norm']['60']), ['1', '12', '24', '3', '6'])  # và đủ kỳ hạn
+        self.assertEqual(sorted(out['buckets']['pe_norm']['36']), ['12', '6'])
+        self.assertEqual(list(out['buckets']['pb_resid']), ['60'])
+        self.assertIn('pe_norm', out['correction']); self.assertIn('pe_norm', out['series']['roll'])
+        self.assertTrue(out['triggers']['rules']['T1']['metric'] == 'pe_norm' and out['thresholds']['primary_metric'] == 'pe_norm')
+        self.assertNotIn('v2_error', out['data_quality'])
+        # percentile PIT của chỉ số chính chỉ có từ khi đủ min_obs (36 mốc pe_norm sau 36 tháng NaN đầu)
+        pct = out['series']['roll']['pe_norm']['60']['pct']
+        self.assertTrue(all(v is None for v in pct[:71])); self.assertIsNotNone(pct[-1])
+
+    def test_pb_resid_primary_handles_negative_values(self):
+        vb.SECTOR_PROFILES['test'] = {'primary': 'pb_resid'}
+        out = vb.build_output(self.with_extras(), B=100)
+        self.assertEqual(out['config']['primary_metric'], 'pb_resid')
+        self.assertTrue(any(v is not None and v < 0 for v in out['series']['pb_resid']))
+        self.assertEqual(sorted(out['buckets']['pb_resid']), ['120', '36', '60', 'exp'])
+        self.assertTrue(any(v is not None for v in out['series']['rz']['pb_resid']))     # robust Z tuyến tính cho chuỗi có giá trị <= 0
+        self.assertNotIn('v2_error', out['data_quality'])
+
+    def test_primary_missing_in_input_falls_back_and_says_so(self):
+        vb.SECTOR_PROFILES['test'] = {'primary': 'pe_norm'}
+        out = vb.build_output(make_input(), B=100)
+        self.assertEqual(out['config']['primary_metric'], 'pe'); self.assertEqual(out['config']['primary_metric_requested'], 'pe_norm')
+        self.assertIn('primary_metric_fallback', out['config'])
+
+    def test_descriptive_only(self):
+        vb.SECTOR_PROFILES['test'] = {'primary': 'pe', 'descriptive_only': True}
+        out = vb.build_output(make_input(), B=100)
+        self.assertTrue(out['config']['descriptive_only']); self.assertEqual(out['evidence']['class'], 'Descriptive Only')
+        self.assertTrue(out['evidence']['descriptive_only']); self.assertIn('class_computed', out['evidence'])
+
+    def test_undeclared_sector_keeps_old_behaviour(self):
+        out = vb.build_output(make_input(), B=100)                 # key 'test' không khai báo
+        c = out['config']
+        self.assertEqual(c['primary_metric'], 'pe'); self.assertFalse(c['descriptive_only']); self.assertEqual(c['universe_notes'], [])
+        self.assertIsNone(c['primary_reason']); self.assertFalse(c['profile_declared'])
+        self.assertNotEqual(out['evidence']['class'], 'Descriptive Only')
+        self.assertEqual(vb.sector_profile('khong_khai_bao')['primary'], 'pe')
+        for k in vb.PRIMARY_PB:
+            if k not in vb.SECTOR_PROFILES:
+                self.assertEqual(vb.sector_profile(k)['primary'], 'pb')
+        self.assertEqual(vb.sector_profile('aviation')['primary_reason'], vb.PRIMARY_REASON['aviation'])
+
+    def test_declared_profiles_are_well_formed(self):
+        decided = {'beer': 'pe_norm', 'retail': 'pe_norm', 'pharma': 'pe_norm', 'chloralkali': 'pe_norm', 'agri': 'pb_resid', 'dairy': 'pe', 'telecom': 'pe'}
+        self.assertEqual(len(vb.SECTOR_PROFILES), 23)
+        for k, p in vb.SECTOR_PROFILES.items():
+            self.assertIn(p['primary'], vb.PRIMARY_IDS, k)
+            self.assertTrue(p['primary_reason'] and len(p['primary_reason']) <= 240, k)
+            self.assertTrue(0 < len(p['universe_notes']) <= 3, k)
+        for k, m in decided.items():
+            self.assertEqual(vb.sector_profile(k)['primary'], m, k)
+        self.assertTrue(vb.sector_profile('telecom')['descriptive_only'])
+        self.assertEqual(sum(1 for p in vb.SECTOR_PROFILES.values() if p.get('descriptive_only')), 1)
+        for k in vb.PRIMARY_PB & set(vb.SECTOR_PROFILES):
+            self.assertEqual(vb.SECTOR_PROFILES[k]['primary'], 'pb', k)
+
+    def test_top1_gate_rule(self):
+        md = [f'2020-{i:02d}-28' for i in range(1, 13)] * 2
+        self.assertTrue(vb.top1_gate([0.2] * 23 + [0.41], ['A'] * 24, md)['include'])            # >= 40% tháng cuối
+        self.assertFalse(vb.top1_gate([0.2] * 23 + [0.39], ['A'] * 24, md)['include'])
+        self.assertTrue(vb.top1_gate([0.55] * 13 + [0.2] * 11, ['A'] * 24, md)['include'])       # >= 50% ở > 12 tháng
+        self.assertFalse(vb.top1_gate([0.55] * 12 + [0.2] * 12, ['A'] * 24, md)['include'])
+        self.assertFalse(vb.top1_gate(None, None, md)['include'])
+
+    def test_ex_top1_series_buckets_and_concentration(self):
+        out = vb.build_output(self.with_extras(top1_now=0.45), B=100)
+        for m in ('pe_ex_top1', 'pb_ex_top1'):
+            self.assertIn(m, out['series']); self.assertIn(m, out['buckets']); self.assertEqual(sorted(out['buckets'][m]['60']), ['12', '6'])
+        ids = {c['id']: c for c in out['metric_catalog']}
+        self.assertEqual(ids['pe_ex_top1']['label'], 'P/E bỏ mã lớn nhất'); self.assertEqual(ids['pb_ex_top1']['label'], 'P/B bỏ mã lớn nhất')
+        conc = out['data_quality']['concentration']
+        self.assertEqual(conc['top1_ticker_now'], 'AAA'); self.assertAlmostEqual(conc['top1_share_now'], 0.45)
+        self.assertEqual(conc['top1_by_month'][0][1], 'AAA'); self.assertEqual(len(conc['top1_by_month']), 150)
+        self.assertTrue(out['data_quality']['ex_top1']['created'])
+        # không đủ chi phối: không tạo chuỗi, ghi lý do
+        out2 = vb.build_output(self.with_extras(top1_now=0.30), B=100)
+        self.assertNotIn('pe_ex_top1', out2['series']); self.assertNotIn('pe_ex_top1', out2['buckets'])
+        self.assertFalse(out2['data_quality']['ex_top1']['created']); self.assertTrue(out2['data_quality']['ex_top1']['why_not'])
+
+
 if __name__ == '__main__':
     unittest.main()

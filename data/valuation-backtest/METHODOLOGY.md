@@ -155,3 +155,7 @@ Module: `scripts/valuation_triggers.py`, `scripts/valuation_models.py`, gọi t�
 - **Chiến lược** (quy tắc cố định, không fit): buy&hold, val (percentile <= P50), val+cycle (khác contraction), +momentum (giá ngành 6T > 0); nhị phân 100%/0%, tiền mặt 0%, phí mua 0,15%, bán 0,15% + thuế 0,1%, khớp phiên sau. So với chỉ số giá ngành và VN-Index (chỉ số giá). Hiển thị cả khi không thắng; là MỘT quỹ đạo lịch sử.
 - **Attribution** (cửa sổ 12T, mô tả): vốn hóa tổng hợp r = g + m + g*m (g LNST TTM tổng hợp gồm đổi số cổ phiếu/rổ, m P/E), phiên bản log khi P/E>0 hai đầu (N/M bị loại và đếm); cổ tức = TR - giá; `basket_changes` ghi các lần đổi số mã. Tỷ trọng mã lớn nhất chỉ đo khi input có `top1_mcap_share` (chưa có).
 - **Hạn chế**: Điện chỉ ~73 tháng có percentile 60T và vài episode; kết luận "Insufficient/Exploratory" là kết quả hợp lệ. Quan sát forward chồng lấn; benchmark VN-Index là chỉ số giá.
+
+## v2.1 — Hồ sơ riêng từng ngành
+- `SECTOR_PROFILES`: chỉ số chính theo mô hình kinh doanh (pe_norm, pb_resid khi lợi nhuận chu kỳ mạnh), `descriptive_only`, `universe_notes`. Chọn theo logic kinh tế, không theo kết quả backtest.
+- `pe_ex_top1`/`pb_ex_top1`: định giá gộp sau khi bỏ mã vốn hóa lớn nhất tại đúng tháng t (không dùng dữ liệu tương lai); null khi còn <3 mã.

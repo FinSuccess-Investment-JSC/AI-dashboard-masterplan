@@ -467,7 +467,9 @@ def attach(out, inp, key, B=5000, cycle_key=None, view=None):
             v = out['series']['roll'][m]['60']['pct']
             return vb.to_arr(v)
         except (KeyError, TypeError):
-            a = vb.to_arr(inp['monthly'][f'{m}_agg'])
+            a = vb.to_arr(inp['monthly'][f'{m}_agg' if m in ('pe', 'pb') else m])
+            if m == 'pe_norm':
+                a = np.where(a > vb.PE_NM_MAX, np.nan, a)
             a = np.where([str(d)[:7] in excl for d in mdates], np.nan, a)
             return vb.rolling_stats(a, 60, vb.MIN_OBS_PCT['60'])['pct']
     pe_p, pb_p = pct_of('pe'), pct_of('pb')
@@ -478,7 +480,7 @@ def attach(out, inp, key, B=5000, cycle_key=None, view=None):
         a = np.where(a > vb.PE_NM_MAX, np.nan, a)
         a = np.where([str(d)[:7] in excl for d in mdates], np.nan, a)
         extra['pe_norm_pct'] = vb.rolling_stats(a, 60, vb.MIN_OBS_PCT['60'])['pct']
-    joint, lab = build_joint(inp, key, pe_p if primary == 'pe' else pb_p, pe_p, pb_p, meta['labels'], meta['mode'], B=B, extra=extra, meta=meta, excluded=excl)
+    joint, lab = build_joint(inp, key, pe_p if primary == 'pe' else pb_p if primary == 'pb' else pct_of(primary), pe_p, pb_p, meta['labels'], meta['mode'], B=B, extra=extra, meta=meta, excluded=excl)
     joint['primary_metric'] = primary
     out['joint5x4'] = vb.clean(joint, drop=False)
     out.setdefault('series', {})['cycle'] = lab

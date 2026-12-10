@@ -292,6 +292,22 @@ def top1_share(m_row):
     return float(m[j] / np.nansum(m)), j
 
 
+def ex_top1_valuation(mcap, earn, equity, min_n=3):
+    """P/E, P/B tổng hợp của rổ sau khi bỏ mã vốn hóa lớn nhất TẠI THÁNG NÀY (chỉ dùng hàng tháng t, không dữ liệu tương lai).
+    Trả (pe, pb, chỉ số cột mã bị bỏ). Sau khi bỏ còn < min_n mã có vốn hóa -> (None, None, j)."""
+    m = np.asarray(mcap, float)
+    hasm = ~np.isnan(m) & (m > 0)
+    if not hasm.any():
+        return None, None, None
+    j = int(np.nanargmax(np.where(hasm, m, -np.inf)))
+    keep = hasm.copy()
+    keep[j] = False
+    if int(keep.sum()) < min_n:
+        return None, None, j
+    r = aggregate_valuation(np.where(keep, m, np.nan), earn, equity, None)
+    return r['pe_agg'], r['pb_agg'], j
+
+
 def pit_stats(tick_data):
     """Kiểm PIT: ngày mẫu số P/E của VNDirect (mcap/PE) đổi bậc so với cuối quý; độ trễ công bố của số tự dựng."""
     off = {'0': 0, '1_19': 0, '20_90': 0, 'other': 0}
@@ -600,6 +616,10 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_ticke
         m_row = mrow(a, i)
         sh, jj = top1_share(m_row)
         mon['top1_mcap_share'].append(sh); top1_tk.append(None if jj is None else tick[jj])
+    mon['pe_ex_top1'], mon['pb_ex_top1'] = [], []
+    for a, i in enumerate(mi):
+        pe_x, pb_x, _ = ex_top1_valuation(mrow(a, i), E_m[a], B_m[a])
+        mon['pe_ex_top1'].append(pe_x); mon['pb_ex_top1'].append(pb_x)
     mon_vni_pe = [None] * len(mi)
 
     # ------------- yếu tố v2 (valuation_factors): chỉ dùng dữ liệu đến t
@@ -761,7 +781,7 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_ticke
                   'mcap': rr(mcap, 1), 'adtv20': rr(adtv(20), 2), 'adtv60': rr(adtv(60), 2), 'n': [int(x) for x in n_have]},
         'monthly': {'dates': [cal[i] for i in mi],
                     **{k: rr(v, 4 if k not in ('mcap',) else 1) if k not in ('n_const', 'n_neg_earn', 'n_neg_equity') else v for k, v in mon.items()},
-                    'vni_pe': mon_vni_pe, 'vni_pb': mon_vni_pe,
+                    'vni_pe': mon_vni_pe, 'vni_pb': mon_vni_pe, 'top1_ticker': top1_tk,
                     **{k: (v if k == 'n_ref' else rr(v, 4)) for k, v in fx.items()}},
         'methods': vf.methods_catalog(),
         'metric_catalog': metric_catalog,

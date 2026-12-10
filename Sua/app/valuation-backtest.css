@@ -99,3 +99,10 @@ html[data-theme=dark] .vbt-head h3.vbt-title{color:#FFD45D!important}
 html[data-theme=dark] .vbt-lead,html[data-theme=dark] .vbt-how,html[data-theme=dark] .vbt-src,html[data-theme=dark] .vbt-leg,html[data-theme=dark] .vbt-dq{color:#A3A3A3}
 html[data-theme=dark] .vbt-how b{color:#F5F5F5}
 .vbt .vbt-nlab{font:600 10px Inter,Arial,sans-serif;fill:currentColor}
+.vbt-chips2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.vbt-chip{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:3px 10px;font:700 11.5px Inter,Arial,sans-serif;background:#E8ECFB;color:#1D2678;cursor:default}
+button.vbt-chip{cursor:pointer}.vbt-chip i{font-style:normal;opacity:.7}
+.vbt-chip.gray{background:#ECEFF5;color:#5b6477}.vbt-chip.warn{background:#FFE9D1;color:#9a4a00}.vbt-chip.act{background:transparent;border:1px solid #c5cbe0;color:#2938A8}
+.vbt-chipx{flex:1 1 100%;margin:2px 0 0;font-size:12px;color:var(--muted,#596272)}.vbt-chipx[hidden]{display:none}
+html[data-theme=dark] .vbt-chip{background:#232a55;color:#c9cfea}html[data-theme=dark] .vbt-chip.gray{background:#262a36;color:#a9b0c4}
+html[data-theme=dark] .vbt-chip.warn{background:#4a2c10;color:#ffb866}html[data-theme=dark] .vbt-chip.act{background:transparent;border-color:#3a4380;color:#8997D6}

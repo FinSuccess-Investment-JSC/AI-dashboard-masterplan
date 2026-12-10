@@ -25,6 +25,148 @@ PRIMARY_PB = {'oil', 're', 'textile', 'steel', 'sugar', 'kcn', 'construction', '
 # Lý do chọn P/B (đăng ký trước, theo độ phủ dữ liệu, KHÔNG theo kết quả backtest). Ghi vào config.primary_metric_reason.
 PRIMARY_REASON = {'aviation': 'P/E tổng hợp là N/M (LNST tổng <= 0) ở 38/109 tháng nên percentile/thống kê thiếu mẫu; P/B có 109/109 tháng. '
                               'Chọn vì độ phủ dữ liệu, không vì kết quả backtest.'}
+# Hồ sơ cấu hình riêng từng ngành (đăng ký 10/12/2026, theo khuyến nghị của agent chuyên gia và quyết định của người dùng; KHÔNG chọn theo kết quả backtest).
+# primary: 'pe' | 'pb' | 'pe_norm' | 'pb_resid' (id thật của chuỗi chỉ số chính); primary_reason <= 240 ký tự; descriptive_only: chỉ mô tả, không đạt lớp bằng chứng nào;
+# universe_notes: <= 3 câu ngắn về rổ (mã chi phối, nhiều mô hình kinh doanh, thiếu doanh nghiệp không niêm yết). Ngành không khai báo: PRIMARY_PB -> 'pb', còn lại 'pe'.
+SECTOR_PROFILES = {
+    'oil': {'primary': 'pb',
+            'primary_reason': 'Lợi nhuận dầu khí theo giá Brent và crack spread nên P/E TTM đo pha lợi nhuận (42,8 rồi 7,36); VCSH ổn định hơn nên giữ P/B, đọc kèm pb_resid và pe_norm.',
+            'universe_notes': ['Tính trùng mẹ-con: CNG thuộc GAS, PVP thuộc PVT, PLC thuộc PLX đều nằm trong rổ.',
+                               'Rổ trộn nhiều mô hình (thượng nguồn, khí, vận tải, lọc dầu BSR, phân phối xăng dầu) với độ nhạy Brent khác nhau, có khi ngược chiều.',
+                               'Mã chi phối có tỷ trọng 0,43-0,62 (chuyên gia đoán GAS, chưa xác minh); còn survivorship bias.']},
+    'ship': {'primary': 'pb',
+             'primary_reason': 'Vận tải biển nặng tài sản: VCSH ổn định hơn LNST (cước, lãi bán tàu, Hormuz). P/E thấp nhất trùng đỉnh ROE (H4: 10/10 tháng). Giữ P/B, xác nhận bằng pb_resid.',
+             'universe_notes': ['PVT chi phối: 38,96% hiện tại, tối đa 65,68%, trên 60% ở 23/109 tháng; PVP-PVT bị đếm trùng.',
+                                'Rổ trộn 3 mô hình chu kỳ khác nhau: tàu dầu, hàng rời, container (hàng rời và container dưới 3 mã).',
+                                'Chỉ 8 mã, chưa dò survivorship; có thể thiếu mã UPCoM vốn hóa lớn (ví dụ MVN, chưa kiểm).']},
+    're': {'primary': 'pb',
+           'primary_reason': 'BĐS dân cư ghi nhận doanh thu theo bàn giao nên LNST lên xuống theo lịch bàn giao; VCSH ổn định hơn. P/E 4,97 hiện nay đến từ đỉnh lợi nhuận (EPS +271%). Giữ P/B, đọc kèm pe_norm và pb_resid.',
+           'universe_notes': ['VHM chi phối: trên 60% vốn hóa ở 37/109 tháng, cuối kỳ 73%; chỉ số thực chất là chỉ số VHM.',
+                              'VRE (cho thuê TTTM) và DXS (môi giới) khác mô hình, nằm trong rổ định giá nhưng bị loại khỏi rổ chu kỳ.',
+                              'Chưa dò mã hủy niêm yết; có thể thiếu một số mã BĐS (chưa rõ đã loại có chủ ý hay chưa).']},
+    'plastic': {'primary': 'pe',
+                'primary_reason': 'Giữ P/E theo quy ước hiện tại; chuyên gia khuyến nghị pe_norm vì P/E thô 8,31 rẻ do LNST đỉnh (pe_norm 12,78) và 9/9 tháng P/E thấp trùng đỉnh LNST. Đọc kèm pe_norm.',
+                'universe_notes': ['Mã chi phối top1 0,32-0,37 (nhiều khả năng BMP, suy luận); P/B tổng hợp 1,42 lệch xa pb_median 0,81.',
+                                   'Rổ trộn ống nhựa, bao bì, phụ gia, công nghệ; DNP đã thành holding đa ngành, nhóm An Phát (AAA, HII) có thể đếm trùng.',
+                                   'Rổ nhỏ 9-11 mã, chưa dò survivorship (có thể thiếu DAG, RDP).']},
+    'sugar': {'primary': 'pb',
+              'primary_reason': 'Lợi nhuận mía đường theo giá bán và giá mía đầu vụ, còn tài sản ổn định nên VCSH là mỏ neo hơn LNST; Spearman P/B với excess 6T -0,36, P/E -0,10 (mô tả). Giữ P/B, đối chiếu pe_norm.',
+              'universe_notes': ['Tập trung cao: SBT 0,5043 hiện tại, QNS tối đa 0,6027; 3 mã còn lại (SLS, LSS, KTS) thanh khoản thấp.',
+                                 'QNS nằm trong rổ định giá nhưng bị loại khỏi rổ chu kỳ; SBT tích hợp thương mại, niên độ có thể lệch năm dương lịch.',
+                                 'Chưa rà survivorship; dữ liệu chỉ từ 2017-12.']},
+    'livestock': {'primary': 'pe',
+                  'primary_reason': 'Giữ P/E theo quy ước hiện tại; chuyên gia khuyến nghị P/B kèm pe_norm vì giá heo hơi làm LNST âm/vọt (P/E N/M 2019, 225,7 ở 2021-10) và tín hiệu P/E bị đảo chiều.',
+                  'universe_notes': ['Rổ chỉ 5 mã (DBC, HAG, MML, BAF, HPA); 2017-12 đến 2019-11 chỉ có 2 mã nên chuỗi đầu không so sánh được.',
+                                     'Mô hình khác nhau: HAG (đa ngành, từng tái cơ cấu nợ), MML, DBC, BAF, HPA (chuỗi khép kín).',
+                                     'Nhóm thức ăn chăn nuôi không có doanh nghiệp niêm yết lớn (FDI chưa niêm yết); chưa dò survivorship.']},
+    'kcn': {'primary': 'pb',
+            'primary_reason': 'Doanh thu cho thuê đất ghi nhận theo đợt bàn giao nên LNST TTM dao động mạnh (EPS +55,9% rồi -40%); VCSH ổn định hơn. Giữ P/B, đọc kèm pb_resid và pe_norm; P/B không phản ánh RNAV.',
+            'universe_notes': ['BCM và VGC (đa ngành) nằm trong rổ định giá nhưng không có trong rổ chu kỳ KCN thuần; top1 dao động 0,29-0,59.',
+                               'D2D có mảng nhà ở, SIP có doanh thu điện nước lớn nên mô hình không đồng nhất.',
+                               'Rổ đổi 7 mã (2017-12), 8 mã (2018), 10 mã từ 2019-06; còn survivorship bias.']},
+    'port': {'primary': 'pe',
+             'primary_reason': 'Giữ P/E theo quy ước hiện tại; chuyên gia khuyến nghị P/B vì LNST cảng có đột biến không lặp lại (lãi thoái vốn) làm P/E nhảy không do giá, còn ROE ổn định 12,5-21%. Đọc kèm pe_norm.',
+             'universe_notes': ['Rổ định giá 12 mã khác rổ chu kỳ 7 mã; HAH trùng rổ ship, SCS và SGN là dịch vụ hàng không, TCL và STG là logistics.',
+                                'GMD chiếm 0,3856 vốn hóa và đang tăng; GMD, SGP có liên doanh/logistics nên LNST không thuần cảng.',
+                                'Thiếu các mã cảng như MVN, CLL, DXP, TOS, PAP (chưa kiểm lại); còn survivorship bias.']},
+    'steel': {'primary': 'pb',
+              'primary_reason': 'Lợi nhuận thép méo theo chênh lệch giá thép/nguyên liệu: P/E N/M 2023-04..12, Spearman P/E dương (bẫy chu kỳ), P/B đúng chiều. Giữ P/B; vẫn chịu méo cấu trúc do vốn đầu tư lớn.',
+              'universe_notes': ['HPG chiếm 88,4% vốn hóa (tối đa 89,2%) ở 109/109 tháng: P/E, P/B ngành gần như là của HPG.',
+                                 'Rổ 8 mã gồm 3 mô hình: lò cao tích hợp (HPG, POM, TVN), tôn mạ (HSG, NKG, VGS), thương mại (TLH, SMC).',
+                                 'Có thể thiếu mã UPCoM (ví dụ GDA, chưa kiểm); chưa dò survivorship; POM chuyển HOSE sang UPCoM 2024-05-23.']},
+    'construction': {'primary': 'pb',
+                     'primary_reason': 'Nhà thầu biên mỏng, LNST theo công trình và khoản bất thường (P/E 104,8-118,05 ở 2023-07..09, HBC lỗ). Giữ P/B; Spearman 12T P/B -0,61, P/E -0,25 (n_eff 5, mô tả). Hiển thị kèm pb_resid và pe_norm.',
+                     'universe_notes': ['Rổ 17 mã trộn nhà thầu, BOT, xi măng, đá/VLXD, nhựa đường và Viglacera; rổ chu kỳ chỉ 10 mã.',
+                                        'Lợi nhuận bị một mã chi phối theo từng quý (VCG 2025Q3, HBC 2022Q4, CII 2022Q1) dù vốn hóa không vượt 0,6.',
+                                        'Chưa rà survivorship; có thể thiếu một số nhà thầu hoặc hạ tầng khác.']},
+    'aviation': {'primary': 'pb',
+                 'primary_reason': PRIMARY_REASON['aviation'],
+                 'universe_notes': ['ACV chiếm trên 60% vốn hóa ở 35/109 tháng (tối đa 0,6861, cuối kỳ 0,4061); NCT bị tính trùng do HVN hợp nhất.',
+                                    'Rổ trộn hãng bay (HVN, VJC), cảng (ACV), nhà ga hàng hóa và dịch vụ; HVN có VCSH âm 2021-08 đến 2025-09 làm méo P/B.',
+                                    'Chỉ 8 mã, chưa dò survivorship; lịch sử từ 2017-12 chỉ có một chu kỳ đầy đủ, bị Covid chi phối.']},
+    'textile': {'primary': 'pb',
+                'primary_reason': 'May gia công biên mỏng, lợi nhuận theo đơn hàng Mỹ/EU (LNST TTM -65,1% rồi +109,0%): P/E đảo nghĩa (22,09 ở đáy, 5,06 ở đỉnh). Giữ P/B, đọc kèm ROE TTM/pe_norm; P/B chưa là tín hiệu (rho 0,023).',
+                'universe_notes': ['VGT hợp nhất HTG nên bị đếm trùng; VGT từng chi phối (tối đa 54,8%), hiện 29,95%.',
+                                   'GIL (gia dụng, BĐS KCN) khác mô hình; rổ định giá 9 mã khác rổ chu kỳ 7 mã; sợi (STK, ADS) chỉ 2 mã.',
+                                   'Chưa rà survivorship; chuỗi 8-9 mã chỉ từ 2017-12.']},
+    'auto': {'primary': 'pe',
+             'primary_reason': 'Lợi nhuận rổ gần như là lãi liên doanh của VEA (holding ROE 19-30%), ổn định nên P/E có nghĩa; P/B chủ yếu phản ánh ROE (pb_resid R2 0,132). Giữ P/E, đọc kèm pe_norm; thực chất là P/E của VEA.',
+             'universe_notes': ['VEA chiếm 0,87-0,96 vốn hóa từ 2018-07 (hiện 0,897): P/E, P/B ngành gần như là của VEA.',
+                                'Rổ 5 mã, 3 mô hình: owner VEA, dealer HAX/SVC/CTF, maker TMT; THACO, Hyundai Thành Công, VinFast không niêm yết.',
+                                'Trước 2018-07 rổ chỉ 4 mã; còn survivorship vì rổ lấy theo danh sách hiện tại.']},
+    'seafood': {'primary': 'pe',
+                'primary_reason': 'Giữ P/E theo quy ước hiện tại; chuyên gia khuyến nghị pe_norm vì LNST dao động 4.715 -> 2.317 -> 5.278 -> 1.362 tỷ và Spearman P/E với excess dương (sai chiều); pe_norm vùng cao đúng chiều.',
+                'universe_notes': ['Rổ 7 mã (ANV, ASM, CMX, FMC, IDI, MPC, VHC), top1 khoảng 0,35-0,45 (nhiều khả năng VHC, chưa kiểm).',
+                                   'Rổ gộp cá tra (VHC, ANV, IDI) và tôm (FMC, CMX, MPC) lệch pha chu kỳ; ASM là tập đoàn đa ngành.',
+                                   'MPC trên UPCoM thanh khoản thấp; chưa rà survivorship.']},
+    'rubber': {'primary': 'pe',
+               'primary_reason': 'Giữ P/E tổng hợp theo quy ước hiện tại; chuyên gia chưa đưa khuyến nghị riêng về chỉ số chính cho rổ cao su VNDirect (chỉ đánh giá nguồn Wi).',
+               'universe_notes': ['Chưa có đánh giá riêng về rổ cao su VNDirect; hạn chế chuyên gia nêu thuộc nguồn Wi (sector 622).',
+                                  'Rổ Wi 622 khác rổ dashboard (13 mã); GVR chi phối, không biết thành phần theo ngày nên không kiểm được survivorship.']},
+    'fertilizer': {'primary': 'pe',
+                   'primary_reason': 'Giữ P/E tổng hợp theo quy ước hiện tại; chuyên gia chưa đưa khuyến nghị riêng về chỉ số chính cho rổ phân bón VNDirect (chỉ đánh giá nguồn Wi).',
+                   'universe_notes': ['Chưa có đánh giá riêng về rổ phân bón VNDirect; hạn chế chuyên gia nêu thuộc nguồn Wi (sector 595).',
+                                      'Rổ Wi khác rổ dashboard (DPM DCM DHB DDV LAS VAF NFC BFC SFG); vài mã lớn (DPM, DCM) chi phối, không kiểm được survivorship.']},
+    'chloralkali': {'primary': 'pe_norm',
+                    'primary_reason': 'Chuyên gia đề xuất đổi từ P/E thô sang pe_norm hoặc pb; chốt dùng pe_norm (P/E chuẩn hóa 5 năm, chỉ từ 2018-03).',
+                    'universe_notes': ['Rổ dashboard 3 mã (CSV, HVT, DGC): chỉ HVT là xút-clo thuần, DGC chủ yếu phốt pho.',
+                                       'Theo nguồn Wi (7 mã), DGC áp đảo vốn hóa nên chuỗi phản ánh chủ yếu DGC; rổ nhỏ, rủi ro mã chi phối.',
+                                       'Chưa có thành phần theo ngày nên survivorship chưa rõ.']},
+    'telecom': {'primary': 'pe', 'descriptive_only': True,
+                'primary_reason': 'Rổ 11 mã, FOX chi phối (80,1%), P/E có nghĩa nhưng P/B lệch do ROE cao (pb_resid -0,007). Percentile P/E 60T phần lớn so với quá khứ LNST gần 0 (2019-2023); chỉ mô tả, chưa chỉ số nào qua kiểm định.',
+                'universe_notes': ['FOX chiếm 80,1% vốn hóa nên "ngành" thực chất là FOX; thiếu nhà mạng lớn không niêm yết (Viettel, VNPT, MobiFone).',
+                                   'Mô hình khác nhau: FOX cáp quang, CTR hạ tầng, VGI nhà mạng nước ngoài, nhóm dịch vụ và thiết bị.',
+                                   'Mã vào rổ muộn (MFS 2019-04, VGI 2018-09, ICT 2020-01); chưa dò survivorship.']},
+    'beer': {'primary': 'pe_norm',
+             'primary_reason': 'Bia tài sản nhẹ, ROE cao nên P/E hợp hơn P/B (P/B giảm 8,7 -> 2,29 do ROE giảm). Lợi nhuận bị chính sách bóp (NĐ 100, Covid, tiêu dùng yếu): dùng pe_norm làm chính, P/E thô đối chiếu.',
+             'universe_notes': ['SAB chiếm 79,6-89,2% vốn hóa (hiện 84,9%): P/E ngành gần như là P/E SAB.',
+                                '12 mã gộp 3 mô hình: nhãn hiệu (SAB, BHN), nhà máy bia và thương mại (HAT); Heineken VN, Carlsberg VN không niêm yết.',
+                                'Nhà máy nhỏ thanh khoản thấp (nhiều mã UPCOM); chưa rà survivorship, dữ liệu chỉ từ 2017-12.']},
+    'retail': {'primary': 'pe_norm',
+               'primary_reason': 'Bán lẻ tài sản nhẹ nên P/E hợp hơn P/B, nhưng P/E thô méo (72,35 khi ROE 5,2% so pe_norm 29,79; hiện 10,42 so 19,69). Dùng pe_norm (chỉ từ 2018-03, 5 năm danh nghĩa, không phải CAPE).',
+               'universe_notes': ['Rổ chỉ 7 mã (DGW, FRT, KDC, MSN, MWG, PET, PNJ); top1 từ 54,8% (2017-12) xuống 38,4% hiện nay (nhiều khả năng MWG, suy luận).',
+                                  'Rổ trộn bán lẻ hiện đại, phân phối, trang sức và FMCG; MSN, KDC biên và đòn bẩy khác bán lẻ thuần, rổ chu kỳ chỉ 5 mã.',
+                                  'FRT vào rổ 2018-04-26 nên chuỗi sớm lệch cơ cấu; chưa rà survivorship.']},
+    'agri': {'primary': 'pb_resid',
+             'primary_reason': 'Giá nông sản, nợ và đất làm LNST bất ổn: P/E thô nhảy 11,2 -> 29,7 -> 38,1 -> 12,6 vì mẫu số; Spearman P/E với excess 6T chỉ 0,185 (p_eff 0,64). Dùng pb_resid (R2 thấp, chỉ đối chiếu), kèm pe_norm.',
+             'universe_notes': ['GVR chi phối: 0,4799 hiện tại, tối đa 0,598 (chưa chạm ngưỡng cờ 0,6).',
+                                'Rổ 20 mã trộn cao su, đường, chăn nuôi, gạo/quả/giống nên P/E trộn nhiều chu kỳ; rổ chu kỳ chỉ 9 mã.',
+                                'Mới dò survivorship LTG (hủy 2026-08-25); percentile 60T chỉ 74 tháng, 3 mã lỗ trên 20.']},
+    'pharma': {'primary': 'pe_norm',
+               'primary_reason': 'Dược tài sản nhẹ, ROE cao, dòng lợi nhuận ổn định nên P/E đúng, nhưng P/E thô nhiễu theo lịch thầu và mã lỗ (14,36 so pe_norm 19,88). P/B không phải chính vì pb_resid R2 0,0115. Dùng pe_norm.',
+               'universe_notes': ['Rổ 8 mã: FRT (bán lẻ Long Châu) và TNH (bệnh viện) khác mô hình với 6 mã sản xuất; rổ chu kỳ chỉ phủ 6 mã sản xuất.',
+                                  'Có thể thiếu mã dược/y tế niêm yết khác (không kiểm được từ file).',
+                                  'Chưa dò survivorship; percentile 60T từ 2020-11, chỉ 73 tháng.']},
+    'dairy': {'primary': 'pe',
+              'primary_reason': 'Sữa tài sản nhẹ, ROE cao nên P/B chủ yếu phản ánh ROE (11,1 -> 2,96); giữ P/E, hiển thị song song pe_norm vì LNST TTM +34,5% làm P/E 10,39 thấp giả (pe_norm 12,30).',
+              'universe_notes': ['VNM chiếm trên 60% vốn hóa ở 109/109 tháng (hiện 75,45%, tối đa 96,19%): P/E, P/B ngành gần như là của VNM.',
+                                 'Rổ 5 mã đa mô hình; QNS có trong rổ định giá nhưng không có trong rổ chu kỳ; n_const chỉ 3-5 mã (3 mã giai đoạn 2017-2019).',
+                                 'Chưa dò survivorship; percentile 60T chỉ 74 tháng, 4 sự kiện T1 độc lập.']},
+}
+PRIMARY_IDS = ('pe', 'pb', 'pe_norm', 'pb_resid')
+EXTRA_METRICS = ('pe_norm', 'pb_resid', 'pe_ex_top1', 'pb_ex_top1')   # chuỗi thêm lấy từ input monthly (nếu có)
+TOP1_NOW = 0.40; TOP1_LONG = 0.50; TOP1_LONG_MONTHS = 12            # điều kiện tạo pe_ex_top1/pb_ex_top1
+
+
+def sector_profile(key):
+    """Hồ sơ ngành đã chuẩn hóa; ngành không khai báo giữ hành vi cũ (PRIMARY_PB -> 'pb', còn lại 'pe')."""
+    p = SECTOR_PROFILES.get(key) or {}
+    prim = p.get('primary') or ('pb' if key in PRIMARY_PB else 'pe')
+    return {'primary': prim, 'primary_reason': p.get('primary_reason') or PRIMARY_REASON.get(key),
+            'descriptive_only': bool(p.get('descriptive_only')), 'universe_notes': list(p.get('universe_notes') or []), 'declared': bool(p)}
+
+
+def top1_gate(share, ticker, mdates):
+    """Quyết định có tạo chuỗi bỏ mã lớn nhất hay không từ tỷ trọng mã lớn nhất theo tháng (input) và ghi chú tập trung.
+    Điều kiện: >= 40% ở tháng cuối có dữ liệu, hoặc >= 50% ở hơn 12 tháng bất kỳ. Trả dict {include, now, months_ge50, by_month, ticker_now}."""
+    s = np.asarray([np.nan if v is None else v for v in (share if share is not None else [])], float)
+    if not len(s) or not np.isfinite(s).any():
+        return {'include': False, 'now': None, 'months_ge50': 0, 'by_month': None, 'ticker_now': None}
+    last = int(np.where(np.isfinite(s))[0][-1]); now = float(s[last]); ge = int((s >= TOP1_LONG).sum())
+    tk = list(ticker) if ticker is not None else None
+    by = [[str(mdates[i])[:7], tk[i], round(float(s[i]), 3)] for i in range(len(s)) if tk is not None and tk[i] is not None and np.isfinite(s[i])] if tk else None
+    return {'include': bool(now >= TOP1_NOW or ge > TOP1_LONG_MONTHS), 'now': now, 'months_ge50': ge, 'by_month': by,
+            'ticker_now': (tk[last] if tk is not None else None)}
 PE_NM_MAX = 200   # P/E chuẩn hóa > 200 coi là N/M (mẫu số < 0,5% vốn hóa); khớp valuation_factors.PE_NM_MAX
 CONFIG = {
     'primary_horizon': 6, 'primary_window': 60, 'edges': EDGES, 'horizons': H_LIST, 'windows': WINDOWS,
@@ -145,9 +287,17 @@ def rolling_percentile(x, window, min_obs=24):
     return rolling_stats(x, window, min_obs)['pct']
 
 
+def _log_or_level(x):
+    """log(x) khi mọi giá trị hữu hạn > 0 (P/E, P/B: hành vi cũ); chuỗi có giá trị <= 0 (pb_resid = log P/B - hồi quy ROE) dùng mức gốc."""
+    x = np.asarray(x, float); f = np.isfinite(x)
+    if f.any() and x[f].min() <= 0:
+        return np.where(f, x, np.nan)
+    return np.where(x > 0, np.log(np.where(x > 0, x, 1.0)), np.nan)
+
+
 def robust_z(x, window, min_obs=24):
-    """Robust Z (median/MAD*1.4826) trên log(x), cửa sổ <= t."""
-    x = np.asarray(x, float); lx = np.where(x > 0, np.log(np.where(x > 0, x, 1.0)), np.nan); T = len(x); z = np.full(T, np.nan)
+    """Robust Z (median/MAD*1.4826) trên log(x) (mức gốc nếu chuỗi có giá trị <= 0), cửa sổ <= t."""
+    x = np.asarray(x, float); lx = _log_or_level(x); T = len(x); z = np.full(T, np.nan)
     for t in range(T):
         if not np.isfinite(lx[t]):
             continue
@@ -162,7 +312,7 @@ def robust_z(x, window, min_obs=24):
 
 
 def zscore(x, window, min_obs=24):
-    x = np.asarray(x, float); lx = np.where(x > 0, np.log(np.where(x > 0, x, 1.0)), np.nan); T = len(x); z = np.full(T, np.nan)
+    x = np.asarray(x, float); lx = _log_or_level(x); T = len(x); z = np.full(T, np.nan)
     for t in range(T):
         if not np.isfinite(lx[t]):
             continue
@@ -403,10 +553,11 @@ def ar1_halflife(x):
     return {'phi': phi, 'half_life': hl, 'n': int(len(x))}
 
 
-def stationarity_tests(x):
-    """ADF và KPSS trên log(x) (chỉ phần dương)."""
+def stationarity_tests(x, log=True):
+    """ADF và KPSS trên log(x) (chỉ phần dương); log=False (chuỗi có giá trị <= 0, vd pb_resid): trên mức gốc, bỏ NaN."""
     from statsmodels.tsa.stattools import adfuller, kpss
-    lx = np.log(np.asarray(x, float)[np.asarray(x, float) > 0]); out = {}
+    xa = np.asarray(x, float)
+    lx = np.log(xa[xa > 0]) if log else xa[np.isfinite(xa)]; out = {}
     if len(lx) < 30:
         return {'adf': None, 'kpss': None}
     try:
@@ -754,7 +905,7 @@ def _lst(a, nd=None):
 def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     rng = np.random.default_rng(seed)
     key = inp['key']; mo = inp['monthly']; dd = inp['daily']
-    primary = 'pb' if key in PRIMARY_PB else 'pe'
+    prof = sector_profile(key); primary = prof['primary']
     dates = np.array(dd['dates'], dtype='datetime64[D]'); mdates = np.array(mo['dates'], dtype='datetime64[D]')
     T = len(mdates)
     didx = np.searchsorted(dates, mdates, side='right') - 1
@@ -765,8 +916,26 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     excl, excl_note = cycle_exclusions(key)
     exm = np.array([str(d)[:7] in excl for d in mdates], bool)
     val_raw = {'pe': to_arr(mo['pe_agg']), 'pb': to_arr(mo['pb_agg'])}
+    gate = top1_gate(mo.get('top1_mcap_share'), mo.get('top1_ticker'), mo['dates'])
+    for k in EXTRA_METRICS:                # chuỗi thêm từ input; ex_top1 chỉ khi mã lớn nhất đủ chi phối (top1_gate)
+        if mo.get(k) is None or (k.endswith('_ex_top1') and not gate['include']):
+            continue
+        a = to_arr(mo[k])
+        if k == 'pe_norm':
+            a = np.where(a > PE_NM_MAX, np.nan, a)
+        if np.isfinite(a).sum() >= (1 if k == primary else MIN_OBS_PCT['60']):
+            val_raw[k] = a
+    primary_requested = primary
+    if primary not in val_raw:             # chuỗi chỉ số chính đã đăng ký không có trong input: về mặc định cũ, ghi vào config
+        primary = 'pb' if key in PRIMARY_PB else 'pe'
+    METS = list(val_raw); BASE = ('pe', 'pb')
+    FULLSET = tuple(dict.fromkeys(BASE + (primary,)))                  # đủ cửa sổ 36/60/120/exp, mọi kỳ hạn, correction, scatter, event study
+    STD = tuple(m for m in METS if m in ('pe_norm', 'pb_resid') and m not in FULLSET)   # bucket cửa sổ 60, mọi kỳ hạn (D.buckets[metric])
+    QSET = FULLSET + STD
+    wins = lambda m: WINDOWS if m in FULLSET else ['60']  # noqa: E731
+    hz = lambda m, w: H_LIST if (w == '60' and m in QSET) else [6, 12]  # noqa: E731
     val = {m: np.where(exm, np.nan, v) for m, v in val_raw.items()}     # thống kê dùng chuỗi đã loại giai đoạn loại trừ; hiển thị dùng val_raw
-    val_liq = {m: (np.where(exm, np.nan, to_arr(mo[f'{m}_liq'])) if mo.get(f'{m}_liq') else None) for m in ('pe', 'pb')}
+    val_liq = {m: (np.where(exm, np.nan, to_arr(mo[f'{m}_liq'])) if mo.get(f'{m}_liq') else None) for m in BASE}
     asof = str(mdates[-1])
 
     h_ok = {h: horizon_ok(mdates, h, excl) for h in H_LIST}              # đủ kỳ (phiên >= vào + h tháng) và không giao giai đoạn loại
@@ -786,31 +955,31 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
             c[t] = float((dates[e] - dates[didx[t]]) / np.timedelta64(1, 'D'))
         cens[h] = c
 
-    roll = {m: {} for m in ('pe', 'pb')}; pcts = {m: {} for m in ('pe', 'pb')}; pcts_l = {m: {} for m in ('pe', 'pb')}
-    for m in ('pe', 'pb'):
-        for w in WINDOWS:
+    roll = {m: {} for m in METS}; pcts = {m: {} for m in METS}; pcts_l = {m: {} for m in METS}
+    for m in METS:
+        for w in wins(m):
             s = rolling_stats(val[m], WIN_MONTHS[w], MIN_OBS_PCT[w]); pcts[m][w] = s['pct']
             roll[m][w] = {'med': s['med'], 'p10': s['q'][10], 'p20': s['q'][20], 'p40': s['q'][40], 'p60': s['q'][60], 'p80': s['q'][80],
                           'p90': s['q'][90], 'pct': s['pct']}
-            if val_liq[m] is not None and w == '60':
+            if m in BASE and val_liq[m] is not None and w == '60':
                 pcts_l[m][w] = rolling_stats(val_liq[m], 60, MIN_OBS_PCT[w])['pct']
-    rz = {m: robust_z(val[m], 60, 36) for m in ('pe', 'pb')}; zz = {m: zscore(val[m], 60, 36) for m in ('pe', 'pb')}
+    rz = {m: robust_z(val[m], 60, 36) for m in FULLSET}; zz = {m: zscore(val[m], 60, 36) for m in FULLSET}
 
     # ---- bucket + bootstrap
-    buckets = {'pe': {}, 'pb': {}}; all_rows = []
+    rng_x = np.random.default_rng(seed + 104729)
+    buckets = {m: {} for m in METS}; all_rows = []
     sens_block = {}
-    for m in ('pe', 'pb'):
-        for w in WINDOWS:
-            hs = H_LIST if w == '60' else [6, 12]
-            for h in hs:
-                for uni in (['full', 'liquid'] if w == '60' else ['full']):
+    for m in METS:
+        for w in wins(m):
+            for h in hz(m, w):
+                for uni in (['full', 'liquid'] if (w == '60' and m in BASE) else ['full']):
                     if uni == 'liquid':
                         if fwd_l is None or not len(pcts_l[m]):
                             continue
                         pc, rt, ex = pcts_l[m]['60'], fwd_l[h], fwd_ex_l[h]
                     else:
                         pc, rt, ex = pcts[m][w], fwd[h], fwd_ex[h]
-                    rows, info = bucket_stats(pc, rt, ex, h, B, rng)
+                    rows, info = bucket_stats(pc, rt, ex, h, B, rng if m in BASE else rng_x)   # rng riêng cho chuỗi thêm: kết quả P/E, P/B không đổi
                     buckets[m].setdefault(w, {}).setdefault(str(h), {})[uni] = rows
                     for r in rows:
                         r['_k'] = (m, w, h, uni)
@@ -834,23 +1003,24 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
         r.pop('_k', None)
 
     # ---- correction
-    correction = {'pe': {}, 'pb': {}}
-    for m in ('pe', 'pb'):
-        for h in H_LIST:
+    correction = {m: {} for m in QSET}
+    for m in QSET:
+        for h in (H_LIST if m in FULLSET else (6,)):
             correction[m][str(h)] = {'rows': correction_rows(pcts[m]['60'], fwd[h], path[h][0], path[h][1], hit, cens[h], val[m],
                                                              roll[m]['60']['med'], h)}
-    for m in ('pe', 'pb'):
+    for m in FULLSET:
         for h in H_LIST:
             correction[m][str(h)]['dist'] = {'entry': [v for v in path[h][0] if np.isfinite(v)], 'ptt': [v for v in path[h][1] if np.isfinite(v)]}
 
     # ---- scatter, qreg, spearman
-    scatter = {'pe': {}, 'pb': {}}; qreg = {'pe': {}, 'pb': {}}; spear = {'pe': {}, 'pb': {}}
-    for m in ('pe', 'pb'):
+    scatter = {m: {} for m in FULLSET}; qreg = {m: {} for m in FULLSET}; spear = {m: {} for m in FULLSET}
+    for m in FULLSET:
         pc = pcts[m]['60']
         for h in H_LIST:
             ok = np.isfinite(pc) & np.isfinite(fwd[h]) & np.isfinite(fwd_ex[h])
-            scatter[m][str(h)] = [[round(float(pc[t]), 1), round(float(fwd[h][t]), 3), round(float(fwd_ex[h][t]), 3), str(mdates[t])[:7]]
-                                  for t in np.where(ok)[0]]
+            if m in FULLSET:
+                scatter[m][str(h)] = [[round(float(pc[t]), 1), round(float(fwd[h][t]), 3), round(float(fwd_ex[h][t]), 3), str(mdates[t])[:7]]
+                                      for t in np.where(ok)[0]]
             qreg[m][str(h)] = quantreg(pc, fwd[h])
             if ok.sum() >= 12:
                 rho, p = sps.spearmanr(pc[ok], fwd[h][ok]); rho2, p2 = sps.spearmanr(pc[ok], fwd_ex[h][ok])
@@ -886,13 +1056,14 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
 
     # ---- event study
     regimes = {'low10': lambda p_: p_ <= 10, 'low20': lambda p_: p_ <= 20, 'high80': lambda p_: p_ >= 80, 'high90': lambda p_: p_ >= 90}
-    event = {m: event_study(pcts[m]['60'], px_m, vni_m, regimes) for m in ('pe', 'pb')}
+    event = {m: event_study(pcts[m]['60'], px_m, vni_m, regimes) for m in FULLSET}
 
     # ---- tests
     tests = {}
-    tests.update(stationarity_tests(val[primary]))
-    tests['ar1'] = ar1_halflife(np.log(np.where(val[primary] > 0, val[primary], np.nan)))
-    lv = np.log(np.where(val[primary] > 0, val[primary], np.nan)); okv = np.isfinite(lv)
+    pv = val[primary]; use_log = bool(np.isfinite(pv).any() and np.nanmin(pv) > 0)   # pb_resid có giá trị <= 0: kiểm định trên mức gốc
+    tests.update(stationarity_tests(pv, log=use_log))
+    lv = np.log(np.where(pv > 0, pv, np.nan)) if use_log else np.where(np.isfinite(pv), pv, np.nan)
+    tests['ar1'] = ar1_halflife(lv); okv = np.isfinite(lv)
     bp = bai_perron(lv[okv]); vd = mdates[okv]
     tests['breaks'] = {'dates': [str(vd[i]) for i in bp], 'method': 'Bai-Perron đơn giản: DP trên trung bình log, trim 15%, tối đa 4 gãy, chọn theo BIC; chỉ mô tả lịch sử, không dùng trong tín hiệu'}
     tests['spearman'] = spear
@@ -914,12 +1085,12 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
 
     # reality check
     cols = []; names = []
-    for m in ('pe', 'pb'):
+    for m in FULLSET:
         for thr in LOW_CANDS:
             cols.append(('low', m, thr)); names.append(f'{m} <= P{thr}')
         for thr in HIGH_CANDS:
             cols.append(('high', m, thr)); names.append(f'{m} >= P{thr}')
-    ex6 = fwd_ex[6]; okr = np.isfinite(ex6) & (np.isfinite(pcts['pe']['60']) | np.isfinite(pcts['pb']['60']))
+    ex6 = fwd_ex[6]; okr = np.isfinite(ex6) & np.any([np.isfinite(pcts[m]['60']) for m in FULLSET], axis=0)
     rc = None
     if okr.sum() >= 30:
         ot = np.where(okr)[0]; F = np.zeros((len(ot), len(cols)))
@@ -933,21 +1104,21 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
 
     # block-length sensitivity cho bucket hiện tại (chỉ số chính, horizon 6)
     sens = {}
-    for m in ('pe', 'pb'):
+    for m in FULLSET:
         pc = pcts[m]['60']; cur_t = np.where(np.isfinite(pc))[0]
         if not len(cur_t):
             continue
         cb = int(bucket_index(pc[cur_t[-1]:cur_t[-1] + 1])[0])
         for mult in (0.5, 1, 2):
-            rows, _ = bucket_stats(pc, fwd[6], fwd_ex[6], 6, B, rng, block=max(1, int(round(6 * mult))))
+            rows, _ = bucket_stats(pc, fwd[6], fwd_ex[6], 6, B, rng if m in BASE else rng_x, block=max(1, int(round(6 * mult))))
             r = rows[cb]
             sens.setdefault(m, {})[str(mult)] = {'block': max(1, int(round(6 * mult))), 'lift_ci': r.get('lift_ci'), 'lift_rel_ci': r.get('lift_rel_ci'),
                                                   'med_ci': r.get('med_ci'), 'p': r.get('p')}
     tests['block_sensitivity'] = sens
 
     # ---- zone, known win
-    zone = {m: zone_series(pcts[m]['60'], fwd[6], fwd_ex[6], 6) for m in ('pe', 'pb')}
-    known = {m: known_win(pcts[m]['60'], fwd[6], 6) for m in ('pe', 'pb')}
+    zone = {m: zone_series(pcts[m]['60'], fwd[6], fwd_ex[6], 6) for m in FULLSET}
+    known = {m: known_win(pcts[m]['60'], fwd[6], 6) for m in FULLSET}
 
     # ---- OOS: strategy + model
     oos = _oos(key, primary, pcts, rz, fwd, fwd_ex, px, didx, vni, mdates, T)
@@ -984,20 +1155,23 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     # ---- data quality + tried
     dq = dict(inp.get('data_quality') or {})
     warns = []
-    first_pct = {m: (str(mdates[np.where(np.isfinite(pcts[m]['60']))[0][0]])[:7] if np.isfinite(pcts[m]['60']).any() else None) for m in ('pe', 'pb')}
+    first_pct = {m: (str(mdates[np.where(np.isfinite(pcts[m]['60']))[0][0]])[:7] if np.isfinite(pcts[m]['60']).any() else None) for m in FULLSET}
     warns.append(f'Percentile 60T chỉ có từ {first_pct}; phần lớn bucket quá ít quan sát/episode độc lập nên phân loại insufficient là bình thường.')
     warns.append('Quan sát forward return chồng lấn (tháng liền kề dùng chung cửa sổ): CI bootstrap dừng đồng thời theo khối, không phải mẫu độc lập.')
     warns.append('Lợi nhuận tính trên chỉ số giá (không gồm cổ tức); rổ là danh sách mã hiện tại nếu input ghi survivorship.')
     if tests.get('ar1') and tests['ar1'].get('half_life') is None:
         warns.append('AR(1) của log chỉ số chính có phi ngoài (0,1): không tính half-life.')
     wn = {}
-    for m in ('pe', 'pb'):
+    for m in FULLSET:
         oc = window_obs(val[m], 60); pc_ = pcts[m]['60']
         sh = [t for t in range(T) if np.isfinite(pc_[t]) and oc[t] < 60]
         wn[m] = {'n_months_short_window': len(sh), 'min_obs': MIN_OBS_PCT['60'], 'obs_min_max': [int(min(oc[t] for t in sh)), int(max(oc[t] for t in sh))] if sh else None,
                  'first': str(mdates[sh[0]])[:7] if sh else None, 'last': str(mdates[sh[-1]])[:7] if sh else None}
     window_note = (f"Percentile 'cửa sổ 60T' = vị trí trong tối đa 60 tháng gần nhất đến t, yêu cầu tối thiểu {MIN_OBS_PCT['60']} quan sát hữu hạn (không tính tháng N/M hoặc bị loại): "
                    f"{wn['pe']['n_months_short_window']} tháng (P/E) và {wn['pb']['n_months_short_window']} tháng (P/B) có percentile nhưng chỉ dựa trên {MIN_OBS_PCT['60']}-59 quan sát (cửa sổ ngắn hơn 60T).")
+    if primary not in BASE:
+        window_note += (f" Chỉ số chính {primary}: {wn[primary]['n_months_short_window']} tháng có percentile nhưng chỉ dựa trên {MIN_OBS_PCT['60']}-59 quan sát"
+                        f" (chuỗi {primary} bắt đầu muộn hơn P/E, P/B nên có ít tháng percentile hơn; lớp bằng chứng áp quy tắc số tháng tối thiểu như mọi chỉ số).")
     dq['window_note'] = window_note; dq['min_obs_pct'] = dict(MIN_OBS_PCT); dq['short_window'] = wn
     warns.append(window_note)
     if excl:
@@ -1008,7 +1182,7 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
         ['bucket edges ' + str(EDGES), f'bootstrap B={B}, block = horizon (x0,5, x2 độ nhạy)', 'universe full và liquid (chỉ cửa sổ 60)',
          'bucket cửa sổ 36/120/exp chỉ horizon 6 và 12 (giảm kích thước)', 'logistic L2 lambda=1 cố định (không dò)',
          'chiến lược: chọn ngưỡng thấp trong train theo max lift_rel, n>=15; expanding (chính) và rolling 120',
-         'zone: ngưỡng validated trên dữ liệu đến t, Bonferroni theo số ứng viên', f'chỉ số chính = {primary} (đăng ký trước theo PROFILES)',
+         'zone: ngưỡng validated trên dữ liệu đến t, Bonferroni theo số ứng viên', f'chỉ số chính = {primary} (đăng ký trước theo SECTOR_PROFILES 10/12/2026, không chọn theo kết quả backtest)',
          'hồi quy M1 (ret ~ rz chỉ số chính), M2 (excess ~ rz_pe + rz_pb + mom12), HAC lag=h', 'quantile regression 10/25/50/75/90 trên percentile 60T',
          'event study 4 regime: P<=10, P<=20, P>=80, P>=90', 'ma trận P/E x P/B 5x5 theo quintile percentile 60T']
     tests['tried'] = tried
@@ -1019,22 +1193,35 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     cfg['horizon_rule'] = 'forward h tháng chỉ đủ kỳ khi có phiên >= ngày vào + h tháng (lịch); ngược lại pending, không điền số'
     cfg['win_rel_rule'] = 'win_rel/excess chỉ tính trên quan sát có cả lợi suất ngành lẫn VN-Index; thiếu VN-Index thì loại khỏi mẫu (trigger: status no_benchmark, đếm riêng)'
     cfg['pe_norm_rule'] = f'P/E chuẩn hóa > {PE_NM_MAX} (mẫu số < {100 / PE_NM_MAX:.1f}% vốn hóa) coi là N/M'
-    if key in PRIMARY_REASON:
-        cfg['primary_metric_reason'] = PRIMARY_REASON[key]
+    cfg['primary_reason'] = prof['primary_reason']
+    if prof['primary_reason']:
+        cfg['primary_metric_reason'] = prof['primary_reason']          # tên cũ, giữ cho tương thích
+    cfg['descriptive_only'] = prof['descriptive_only']; cfg['universe_notes'] = prof['universe_notes']
+    cfg['profile_declared'] = prof['declared']
+    if primary != primary_requested:
+        cfg['primary_metric_requested'] = primary_requested
+        cfg['primary_metric_fallback'] = f'chuỗi {primary_requested} không có hoặc dưới {MIN_OBS_PCT["60"]} tháng hữu hạn trong input; dùng {primary} như quy ước cũ'
+    cfg['metric_scope'] = {m: ('primary' if m == primary else 'base' if m in BASE else 'std' if m in STD else 'ex_top1') for m in METS}
     cfg['excluded_periods'] = {'months': sorted(excl), 'source': excl_note,
                                'rule': 'tháng thuộc giai đoạn loại bị bỏ khỏi percentile gốc (chuỗi hiển thị vẫn giữ); mọi forward có cửa sổ [t, t+h] giao giai đoạn này bị loại khỏi kiểm định/trigger'} if excl else None
-    cfg['buckets_scope'] = 'cửa sổ 60: mọi horizon, full + liquid; cửa sổ 36/120/exp: horizon 6 và 12, full'
+    cfg['buckets_scope'] = ('chỉ số chính, P/E, P/B: cửa sổ 60 mọi horizon (full + liquid nếu có), cửa sổ 36/120/exp horizon 6 và 12 (full); '
+                            'pe_norm, pb_resid (khi không là chỉ số chính): cửa sổ 60 mọi horizon (full), correction horizon 6, không scatter/qreg/event study/zone; '
+                            'pe_ex_top1, pb_ex_top1: cửa sổ 60, horizon 6 và 12 (giảm độ phân giải để giữ kích thước file); '
+                            'series.roll của pe_norm/pb_resid phụ chỉ có cửa sổ 60 và 4 khóa med, p20, p80, pct; của ex_top1 chỉ med, pct')
 
     series = {'dates': [str(d)[:7] if False else str(d) for d in mdates], 'pe': val_raw['pe'], 'pb': val_raw['pb'],
               'ey': to_arr(mo['ey']) if mo.get('ey') else None, 'pe_pos': to_arr(mo['pe_pos']) if mo.get('pe_pos') else None,
               'pe_median': to_arr(mo['pe_median']) if mo.get('pe_median') else None,
-              'roll': {m: {w: {k: (v if k != 'pct' else v) for k, v in roll[m][w].items()} for w in WINDOWS} for m in ('pe', 'pb')},
+              'roll': {m: {w: {k: v for k, v in roll[m][w].items() if m in FULLSET or k in (('med', 'pct') if m.endswith('_ex_top1') else ('med', 'p20', 'p80', 'pct'))} for w in wins(m)} for m in METS},
               'rz': rz, 'z': zz, 'zone': {m: list(zone[m]) for m in zone}, 'known_win6': known,
               'fwd': {str(h): fwd[h] for h in H_LIST}, 'fwd_ex': {str(h): fwd_ex[h] for h in H_LIST}, 'px': px_m, 'vni': vni_m}
     for k in ('loss_ratio', 'loss_mcap_ratio', 'neg_equity_mcap_ratio', 'roe_agg', 'pe_norm', 'pe_norm_cov', 'pb_resid', 'pb_resid_r2', 'pb_just', 'pe_rel', 'pb_rel'):
         if mo.get(k) is not None:
             a = to_arr(mo[k])
             series[k] = np.where(a > PE_NM_MAX, np.nan, a) if k == 'pe_norm' else a
+    for k in METS:
+        if k.endswith('_ex_top1'):
+            series[k] = val_raw[k]
     series['excluded'] = [str(d)[:7] for d, e in zip(mdates, exm) if e]
     out = {'window_note': window_note, 'schema': 1, 'key': key, 'label': inp.get('label'), 'methodology_version': METHODOLOGY, 'built_at': built_at, 'asof': asof, 'config': cfg,
            'sources': inp.get('sources'), 'snapshot': snap, 'series': series, 'buckets': buckets, 'correction': correction, 'scatter': scatter,
@@ -1042,6 +1229,28 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     for k in ('methods', 'metric_catalog'):
         if inp.get(k) is not None:
             out[k] = inp[k]
+    ex_ids = [k for k in METS if k.endswith('_ex_top1')]
+    if ex_ids:
+        labels = {'pe_ex_top1': 'P/E bỏ mã lớn nhất', 'pb_ex_top1': 'P/B bỏ mã lớn nhất'}
+        cat = [dict(c) for c in (out.get('metric_catalog') or [])]
+        for k in ex_ids:
+            nv = int(np.isfinite(val_raw[k]).sum())
+            cat.append({'id': k, 'label': labels[k], 'available': nv >= MIN_OBS_PCT['60'], 'why_not': None if nv >= MIN_OBS_PCT['60'] else f'Chỉ {nv} tháng hợp lệ',
+                        'caveat': f"Bỏ mã vốn hóa lớn nhất ({gate['ticker_now']}, {gate['now']:.0%} hiện tại) tại mỗi tháng; tháng còn < 3 mã = null"})
+        out['metric_catalog'] = cat
+        if isinstance(out.get('methods'), list):
+            out['methods'] = list(out['methods']) + [{'id': 'ex_top1', 'label': 'P/E, P/B bỏ mã lớn nhất',
+                'formula': 'Σ vốn hóa / Σ LNST TTM (hoặc VCSH) của rổ sau khi bỏ mã có vốn hóa lớn nhất tại chính tháng t',
+                'normalization': 'cùng PIT với P/E, P/B tổng hợp (mã bỏ chọn theo vốn hóa tại t, không nhìn tương lai)',
+                'limits': 'Còn < 3 mã sau khi bỏ -> null. Chỉ tạo khi mã lớn nhất >= 40% vốn hóa tháng cuối hoặc >= 50% ở hơn 12 tháng; rổ nhỏ nên nhiễu.'}]
+    dqo = out['data_quality']; conc = dict(dqo.get('concentration') or {})
+    if gate['ticker_now'] is not None:
+        conc.update(top1_ticker_now=gate['ticker_now'], top1_share_now=round(gate['now'], 4), top1_by_month=gate['by_month'])
+    dqo['concentration'] = conc
+    dqo['ex_top1'] = {'created': bool(ex_ids), 'metrics': ex_ids, 'rule': f'tạo khi mã lớn nhất >= {TOP1_NOW:.0%} vốn hóa tháng cuối hoặc >= {TOP1_LONG:.0%} ở hơn {TOP1_LONG_MONTHS} tháng',
+                      'share_now': None if gate['now'] is None else round(gate['now'], 4), 'months_ge_50pct': gate['months_ge50'],
+                      'resolution': 'bucket cửa sổ 60, horizon 6 và 12; không correction/scatter, series.roll rút gọn (giữ kích thước file)',
+                      'why_not': None if ex_ids else ('input chưa có top1_mcap_share/pe_ex_top1' if mo.get('pe_ex_top1') is None or gate['now'] is None else 'mã lớn nhất không đủ chi phối theo quy tắc')}
     # ---- v2: trigger, ngưỡng, mô hình, chiến lược, attribution (module riêng; lỗi không làm hỏng phần v1)
     try:
         import valuation_triggers as vt
@@ -1053,7 +1262,7 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
             if k == 'pe_norm':
                 a = np.where(a > PE_NM_MAX, np.nan, a)
             a = np.where(exm, np.nan, a)
-            if np.isfinite(a).sum() >= 48:
+            if np.isfinite(a).sum() >= 48 or k == primary:
                 extra[k] = a
         pc2 = {'pe': pcts['pe']['60'], 'pb': pcts['pb']['60']}
         for k, a in extra.items():
@@ -1064,17 +1273,26 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
                'n_const': to_arr(mo['n_const']) if mo.get('n_const') else None,
                'top1': to_arr(mo['top1_mcap_share']) if mo.get('top1_mcap_share') else None, 'seed': seed, 'B': B}
         out.update(vt.build_v2(ctx))
+        if prof['descriptive_only'] and isinstance(out.get('evidence'), dict):   # hồ sơ ngành: chỉ mô tả, không gắn lớp bằng chứng kiểm định nào
+            ev = out['evidence']
+            ev['class_computed'] = ev.get('class'); ev['class'] = 'Descriptive Only'; ev['descriptive_only'] = True
+            ev['reasons'] = ['Hồ sơ ngành khai báo descriptive_only: chuỗi chỉ dùng để mô tả, không xếp lớp bằng chứng kiểm định '
+                             f"(lớp tính theo quy tắc chung: {ev.get('class_computed')}; lớp từng loại trigger giữ trong triggers.by_type)."] + list(ev.get('reasons') or [])
     except Exception as e:  # noqa: BLE001
         import sys
         import traceback
         traceback.print_exc(file=sys.stderr)
         out['data_quality'] = dict(out['data_quality'], v2_error=f'{type(e).__name__}: {e}')
-    return clean(out)
+    res = clean(out)
+    res['config']['universe_notes'] = list(prof['universe_notes'])      # clean() bỏ khóa rỗng; các khóa hồ sơ luôn có mặt
+    res['config']['primary_reason'] = prof['primary_reason']
+    return res
 
 
 def _snapshot(primary, val, pcts, buckets, correction, sens, asof):
     out = {'window': 60, 'primary_metric': primary}
-    for m in ('pe', 'pb'):
+    by = {}
+    for m in [m for m in buckets if m in correction and '6' in correction[m]]:
         pc = pcts[m]['60']; ok = np.where(np.isfinite(pc))[0]
         d = {}
         if len(ok) and ok[-1] == len(pc) - 1:
@@ -1085,15 +1303,18 @@ def _snapshot(primary, val, pcts, buckets, correction, sens, asof):
                  'rel6': row.get('win_rel'), 'rel6_base': row.get('base_rel'), 'med6': row.get('med'), 'med6_ci': row.get('med_ci'),
                  'corr15': (crow.get('entry') or {}).get('15'), 'corr15_base': ((crow.get('base') or {}).get('entry') or {}).get('15'),
                  'n': row.get('n'), 'ep': row.get('ep'), 'reliability': row.get('rel')}
-        out[m] = d
-    p = out.get(primary) or {}
-    out['pe_val'] = (out.get('pe') or {}).get('v'); out['pb_val'] = (out.get('pb') or {}).get('v')
+        by[m] = d
+    p = by.get(primary) or {}
+    out['pe_val'] = (by.get('pe') or {}).get('v'); out['pb_val'] = (by.get('pb') or {}).get('v')
     for k in ('win6', 'win6_base', 'win6_ci', 'rel6', 'rel6_base', 'med6', 'med6_ci', 'corr15', 'corr15_base', 'reliability'):
         out[k] = p.get(k)
-    out['pe_pct'] = (out.get('pe') or {}).get('pct'); out['pb_pct'] = (out.get('pb') or {}).get('pct')
-    out['bucket_pe'] = (out.get('pe') or {}).get('bucket'); out['bucket_pb'] = (out.get('pb') or {}).get('bucket')
+    out['pe_pct'] = (by.get('pe') or {}).get('pct'); out['pb_pct'] = (by.get('pb') or {}).get('pct')
+    out['bucket_pe'] = (by.get('pe') or {}).get('bucket'); out['bucket_pb'] = (by.get('pb') or {}).get('bucket')
     out['pe'] = out.pop('pe_val'); out['pb'] = out.pop('pb_val')
     out['by_metric'] = {'pe': None, 'pb': None}
+    for m, d in by.items():                      # pe_norm, pb_resid (chỉ số chính hoặc phụ): cùng cấu trúc với snapshot gốc
+        if m not in ('pe', 'pb') and d:
+            out['by_metric'][m] = d
     return out
 
 
@@ -1153,5 +1374,5 @@ def _oos(key, primary, pcts, rz, fwd, fwd_ex, px, didx, vni, mdates, T, h=6):
                         'n': int(ev.sum()), 'show': bool(br < bbr and ll < bl)}
     else:
         out['model'] = {'show': False, 'reason': 'insufficient_oos_obs', 'n': int(ev.sum())}
-    out['oos_r2'] = {m: oos_r2(rz[m], fwd[h], h, cfg['train_min']) for m in ('pe', 'pb')}
+    out['oos_r2'] = {m: oos_r2(rz[m], fwd[h], h, cfg['train_min']) for m in rz}
     return out
