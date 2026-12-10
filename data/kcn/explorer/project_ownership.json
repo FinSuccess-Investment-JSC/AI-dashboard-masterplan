@@ -116,10 +116,11 @@
    "ticker": "DPR",
    "entity": "CTCP KCN Bắc Đồng Phú",
    "relation": "subsidiary",
-   "interest_pct": null,
+   "interest_pct": 51.0,
    "consolidated": true,
-   "period": "2026",
-   "source_id": "rubber-land-internal"
+   "period": "30/09/2026",
+   "source_id": "dpr-bctc-2026q3-hn",
+   "note": "Pháp nhân theo nguồn: CTCP KCN Bắc Đồng Phú. Tỷ lệ tại pháp nhân. Giai đoạn 2 được xác nhận chủ đầu tư tại công bố quy hoạch ngày 24/06/2026."
   },
   {
    "project_id": "bac-dong-phu",
@@ -136,10 +137,11 @@
    "ticker": "DPR",
    "entity": "CTCP KCN Bắc Đồng Phú",
    "relation": "subsidiary",
-   "interest_pct": null,
+   "interest_pct": 51.0,
    "consolidated": true,
-   "period": "2026",
-   "source_id": "rubber-land-internal"
+   "period": "30/09/2026",
+   "source_id": "dpr-bctc-2026q3-hn",
+   "note": "Pháp nhân theo nguồn: CTCP KCN Bắc Đồng Phú. Tỷ lệ tại pháp nhân. Giai đoạn 2 được xác nhận chủ đầu tư tại công bố quy hoạch ngày 24/06/2026."
   },
   {
    "project_id": "bac-dong-phu-mr",
@@ -189,7 +191,8 @@
    "interest_pct": null,
    "consolidated": true,
    "period": "2026",
-   "source_id": "rubber-land-internal"
+   "source_id": "rubber-land-internal",
+   "note": "Pháp nhân theo nguồn: Tập đoàn Công nghiệp Cao su Việt Nam – CTCP. Xác nhận chủ đầu tư trực tiếp; tài liệu không trình bày tỷ lệ phần trăm riêng cho dự án."
   },
   {
    "project_id": "bau-can-tan-hiep-gd1",
@@ -199,7 +202,8 @@
    "interest_pct": null,
    "consolidated": true,
    "period": "2026",
-   "source_id": "rubber-land-internal"
+   "source_id": "rubber-land-internal",
+   "note": "Pháp nhân theo nguồn: CTCP KCN Tân Hiệp. Nguồn xác nhận đất/vườn cao su liên quan Tổng Công ty Cao su Đồng Nai. Chưa xác minh tỷ lệ GVR góp vốn tại pháp nhân chủ đầu tư; không biến quyền quản lý đất cao su thành vốn sở hữu KCN."
   },
   {
    "project_id": "xuan-que-song-nhan-gd1",
@@ -209,7 +213,8 @@
    "interest_pct": null,
    "consolidated": true,
    "period": "2026",
-   "source_id": "rubber-land-internal"
+   "source_id": "rubber-land-internal",
+   "note": "Pháp nhân theo nguồn: CTCP KCN Xuân Quế. Nguồn xác nhận đất/vườn cao su liên quan Tổng Công ty Cao su Đồng Nai. Chưa xác minh tỷ lệ GVR góp vốn tại pháp nhân chủ đầu tư; không biến quyền quản lý đất cao su thành vốn sở hữu KCN."
   },
   {
    "project_id": "long-duc-3",
@@ -219,17 +224,19 @@
    "interest_pct": null,
    "consolidated": true,
    "period": "2026",
-   "source_id": "rubber-land-internal"
+   "source_id": "rubber-land-internal",
+   "note": "Pháp nhân theo nguồn: CTCP KCN Long Đức 3. Nguồn xác nhận đất/vườn cao su liên quan Tổng Công ty Cao su Đồng Nai. Chưa xác minh tỷ lệ GVR góp vốn tại pháp nhân chủ đầu tư; không biến quyền quản lý đất cao su thành vốn sở hữu KCN."
   },
   {
    "project_id": "nam-pleiku",
    "ticker": "GVR",
    "entity": "Công ty TNHH MTV Cao su Chư Sê",
    "relation": "subsidiary",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "2026",
-   "source_id": "rubber-land-internal"
+   "period": "30/09/2026",
+   "source_id": "gvr-bctc-2026q3-hn",
+   "note": "Pháp nhân theo nguồn: Công ty TNHH MTV Cao su Chư Sê. Tỷ lệ lợi ích tại pháp nhân được BCTC xác nhận là chủ đầu tư KCN Nam Pleiku."
   },
   {
    "project_id": "vsip-3",
@@ -239,7 +246,8 @@
    "interest_pct": null,
    "consolidated": false,
    "period": "FY2025",
-   "source_id": "phr-bctc25-tm32"
+   "source_id": "phr-bctc25-tm32",
+   "note": "Pháp nhân theo nguồn: Công ty TNHH Khu công nghiệp Việt Nam – Singapore. PHR được hưởng phần thu nhập theo hợp đồng bồi thường/hỗ trợ thiệt hại; tỷ lệ chia lợi nhuận không phải cổ phần sở hữu. GVR liên quan thông qua PHR, chưa có căn cứ xác nhận cổ phần GVR/PHR tại pháp nhân VSIP III."
   },
   {
    "project_id": "vsip-3",
@@ -249,27 +257,30 @@
    "interest_pct": null,
    "consolidated": false,
    "period": "FY2025",
-   "source_id": "phr-bctc25-tm32"
+   "source_id": "phr-bctc25-tm32",
+   "note": "Pháp nhân theo nguồn: Công ty TNHH Khu công nghiệp Việt Nam – Singapore. PHR được hưởng phần thu nhập theo hợp đồng bồi thường/hỗ trợ thiệt hại; tỷ lệ chia lợi nhuận không phải cổ phần sở hữu. GVR liên quan thông qua PHR, chưa có căn cứ xác nhận cổ phần GVR/PHR tại pháp nhân VSIP III."
   },
   {
    "project_id": "nam-tan-uyen-mr-gd2",
    "ticker": "PHR",
    "entity": "PHR (chủ đất cao su) / NTC (chủ đầu tư)",
    "relation": "rubber_land_contributor",
-   "interest_pct": null,
+   "interest_pct": 32.85,
    "consolidated": false,
-   "period": "FY2020",
-   "source_id": "phr-bctc20-tm33"
+   "period": "30/09/2026",
+   "source_id": "phr-bctc-2026q3-hn",
+   "note": "Pháp nhân theo nguồn: CTCP KCN Nam Tân Uyên. Tỷ lệ lợi ích và biểu quyết tại CTCPKCN NamTânUyên, thuyết minh4(b)."
   },
   {
    "project_id": "nam-tan-uyen-mr-gd2",
    "ticker": "GVR",
    "entity": "qua PHR",
    "relation": "rubber_land_contributor",
-   "interest_pct": null,
+   "interest_pct": 42.3,
    "consolidated": false,
-   "period": "FY2020",
-   "source_id": "phr-bctc20-tm33"
+   "period": "30/09/2026",
+   "source_id": "gvr-bctc-2026q3-hn",
+   "note": "Pháp nhân theo nguồn: CTCP KCN Nam Tân Uyên. Tỷ lệ lợi ích hợp nhất GVR công bố, không chỉ tỷ lệ cổ phần trực tiếp."
   },
   {
    "project_id": "bac-tan-uyen-1-co-khi",
@@ -279,7 +290,8 @@
    "interest_pct": null,
    "consolidated": false,
    "period": "2026Q3",
-   "source_id": "phr-bctc25-tm32"
+   "source_id": "phr-bctc25-tm32",
+   "note": "Pháp nhân theo nguồn: None. BCTC xác nhận bồi thường đất KCN chuyên ngành cơ khí, không xác nhận cổ phần của PHR hoặc GVR tại chủ đầu tư."
   },
   {
    "project_id": "bac-tan-uyen-1-co-khi",
@@ -289,17 +301,19 @@
    "interest_pct": null,
    "consolidated": false,
    "period": "2026Q3",
-   "source_id": "phr-bctc25-tm32"
+   "source_id": "phr-bctc25-tm32",
+   "note": "Pháp nhân theo nguồn: None. BCTC xác nhận bồi thường đất KCN chuyên ngành cơ khí, không xác nhận cổ phần của PHR hoặc GVR tại chủ đầu tư."
   },
   {
    "project_id": "tan-binh-binh-duong",
    "ticker": "PHR",
    "entity": "CTCP Cao su Phước Hòa",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 80.0,
    "consolidated": true,
-   "period": "2026",
-   "source_id": "rubber-land-internal"
+   "period": "30/09/2026",
+   "source_id": "phr-bctc-2026q3-hn",
+   "note": "Pháp nhân theo nguồn: CTCP KCN Tân Bình."
   },
   {
    "project_id": "tan-binh-binh-duong",
@@ -326,10 +340,11 @@
    "ticker": "PHR",
    "entity": "PHR (chủ đất, dự kiến chủ đầu tư)",
    "relation": "rubber_land_contributor",
-   "interest_pct": null,
+   "interest_pct": 51.0,
    "consolidated": false,
-   "period": "2026",
-   "source_id": "rubber-land-internal"
+   "period": "30/09/2026",
+   "source_id": "phr-bctc-2026q3-hn",
+   "note": "Pháp nhân theo nguồn: CTCP Thành phố Nội Thất Việt Nam. Tỷ lệ tại pháp nhân nghiên cứu/phát triển dự án; không đồng nghĩa đã được chấp thuận nhà đầu tư. Mối liên hệ dự án được nêu tại FPTS ngày 10/10/2025 trang 10."
   },
   {
    "project_id": "bac-tan-uyen-2",
@@ -356,11 +371,11 @@
    "ticker": "PHR",
    "entity": "PHR (nhà góp đất, qua NTC)",
    "relation": "rubber_land_contributor",
-   "interest_pct": null,
+   "interest_pct": 32.85,
    "consolidated": false,
-   "period": "2026",
-   "source_id": "rubber-land-internal",
-   "note": "Quan hệ NTC–PHR chưa xác minh tỷ lệ"
+   "period": "30/09/2026",
+   "source_id": "phr-bctc-2026q3-hn",
+   "note": "Pháp nhân theo nguồn: CTCP KCN Nam Tân Uyên. Tỷ lệ lợi ích và biểu quyết tại CTCPKCN NamTânUyên, thuyết minh4(b)."
   },
   {
    "project_id": "tan-tao",
@@ -430,7 +445,8 @@
    "interest_pct": 100,
    "consolidated": true,
    "period": "30/09/2026",
-   "source_id": "IDV_BCTC_ME_FY2026"
+   "source_id": "idv-bctc-rieng-fy2026",
+   "note": "Pháp nhân theo nguồn: Công ty TNHH một thành viên VPID Hà Nam. Tỷ lệ sở hữu tại VPID Hà Nam theo BCTC riêng; pháp nhân chủ đầu tư KCN Châu Sơn được BCTN FY2026 xác nhận trang 2."
   },
   {
    "project_id": "song-lo-2",
@@ -451,7 +467,7 @@
    "consolidated": true,
    "period": "FY2025",
    "source_id": "IDV_DHDCD2024",
-   "note": "Nguồn ghi 'Công ty' (IDV) theo dõi quy hoạch, không nêu pháp nhân/tỷ lệ"
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Phát triển Hạ tầng Vĩnh Phúc. BCTN xác nhận IDV được giao làm chủ đầu tư CCN năm 2021; không nêu tỷ lệ phần trăm sở hữu dự án nên giữ null. Định hướng KCN tiềm năng số 4 đang nghiên cứu, không đồng nhất với dự án đã được chấp thuận."
   },
   {
    "project_id": "dong-van-3",
@@ -461,8 +477,8 @@
    "interest_pct": 19.85,
    "consolidated": false,
    "period": "30/09/2026",
-   "source_id": "IDV_BCTC_ME_FY2026",
-   "note": "BCTC mẹ IDV xếp vào 'Đầu tư vào đơn vị khác' (19,85%), không hợp nhất, chưa phải công ty liên kết theo BCTC"
+   "source_id": "idv-bctc-rieng-fy2026",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Đầu tư Phát triển Hạ tầng KCN Đồng Văn III tỉnh Hà Nam. BCTC phân loại là đầu tư vào đơn vị khác, không phải công ty liên kết. Enum relation không có loại khoản đầu tư vốn khác nên để null; không gán associate. Tỷ lệ sở hữu và biểu quyết đều 19,85%."
   },
   {
    "project_id": "dong-van-3",
@@ -536,8 +552,9 @@
    "relation": "subsidiary",
    "interest_pct": 94.12,
    "consolidated": true,
-   "period": "Q3/2025",
-   "source_id": "TID_BCTC_Q3_2025"
+   "period": "31/12/2025",
+   "source_id": "tid-bctn-2025",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần KCN Tín Nghĩa – Phương Đông. Tỷ lệ sở hữu của Tổng Công ty Tín Nghĩa tại pháp nhân KCN Tín Nghĩa – Phương Đông, địa chỉ KCN Đất Đỏ I."
   },
   {
    "project_id": "my-phuoc-1",
@@ -698,11 +715,11 @@
    "ticker": "BCM",
    "entity": "Liên doanh VSIP",
    "relation": "jv",
-   "interest_pct": null,
+   "interest_pct": 40.0,
    "consolidated": false,
-   "period": "FY2025",
-   "source_id": "BCM_AR25",
-   "note": "Dự án nêu ở BCTN tr.36 (địa bàn kinh doanh) cùng VSIP; tỷ lệ lợi ích của BCM chưa công bố"
+   "period": "2026Q3",
+   "source_id": "bcm-bctc-2026q3",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Becamex Bình Định. Tỷ lệ BCM trực tiếp tại CTCP Becamex Bình Định theo bảng công ty liên kết. Chưa cộng phần gián tiếp qua VSIP; CTCP này có công ty con là Công ty TNHH Phát triển Hạ tầng Kỹ thuật Becamex Bình Định. Không coi 40% là tổng lợi ích kinh tế sau mọi tầng."
   },
   {
    "project_id": "vsip-can-tho",
@@ -1054,7 +1071,7 @@
    "consolidated": true,
    "period": "FY2025",
    "source_id": "TIP_AR25",
-   "note": null
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Phát triển Khu công nghiệp Tín Nghĩa. Pháp nhân TIP trực tiếp khai thác hạ tầng KCN Tam Phước; project_id tin-nghia là khóa do người dùng cung cấp, cần chuẩn hóa tên hiển thị thành KCN Tam Phước. Không có tỷ lệ phần trăm sở hữu dự án riêng trong phần đã rà nên không tự gán 100%."
   },
   {
    "project_id": "phuoc-an",
@@ -1226,33 +1243,33 @@
    "ticker": "KBC",
    "entity": null,
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "KBC_BCTN2025",
-   "note": "BCTN 2025 chỉ nêu dự án trong kế hoạch, không nêu pháp nhân chủ đầu tư/tỷ lệ"
+   "period": "23/10/2026",
+   "source_id": "kbc-acbs-20261023",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Phát triển Đô thị Kinh Bắc – CTCP. ACBS Research, báo cáo ngày 23/10/2026, công bố ngày 26/10/2026; bảng dự án ghi tỷ lệ sở hữu 100%. Chưa có quyết định đầu tư gốc trong fragment."
   },
   {
    "project_id": "tan-dan",
    "ticker": "KBC",
    "entity": null,
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 96.28,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "KBC_BCTN2025",
-   "note": "BCTN 2025 chỉ nêu dự án trong kế hoạch, không nêu pháp nhân chủ đầu tư/tỷ lệ"
+   "period": "31/12/2025",
+   "source_id": "kbc-bctn-2025",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Tập đoàn và Đầu tư Phát triển Hưng Yên. Tỷ lệ lợi ích tại pháp nhân HYG ở31/12/2025; chủ đầu tư TânDân đối chiếu báo cáoACBS15/05/2026. Không dùng98,69% quyền biểu quyết."
   },
   {
    "project_id": "song-hau-2",
    "ticker": "KBC",
    "entity": null,
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "KBC_BCTN2025",
-   "note": "BCTN 2025 chỉ nêu dự án trong kế hoạch, không nêu pháp nhân chủ đầu tư/tỷ lệ"
+   "period": "23/10/2026",
+   "source_id": "kbc-acbs-20261023",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Phát triển Đô thị Kinh Bắc – CTCP. ACBS Research, báo cáo ngày 23/10/2026, công bố ngày 26/10/2026; bảng dự án ghi tỷ lệ sở hữu 100%. Chưa có quyết định đầu tư gốc trong fragment."
   },
   {
    "project_id": "tan-tap-phuoc-vinh-dong-ic",
@@ -1283,9 +1300,9 @@
    "relation": "associate",
    "interest_pct": 22.72,
    "consolidated": false,
-   "period": "FY2025",
-   "source_id": "KBC_BCTN2025",
-   "note": "Liên kết gián tiếp; tỷ lệ theo bảng BCTN (Ownership rate)"
+   "period": "31/12/2025",
+   "source_id": "kbc-bctn-2025",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần KCN Lê Minh Xuân 2. Tỷ lệ lợi ích kinh tế theo BCTN2025; các tỷ lệ CTCK làm tròn/khác thời điểm không thay số này."
   },
   {
    "project_id": "nhon-hoi",
@@ -1294,9 +1311,9 @@
    "relation": "associate",
    "interest_pct": 37.2,
    "consolidated": false,
-   "period": "FY2025",
-   "source_id": "KBC_BCTN2025",
-   "note": "Liên kết gián tiếp"
+   "period": "31/12/2025",
+   "source_id": "kbc-bctn-2025",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần KCN Sài Gòn – Nhơn Hội. Tỷ lệ lợi ích kinh tế theo BCTN2025; các tỷ lệ CTCK làm tròn/khác thời điểm không thay số này."
   },
   {
    "project_id": "chan-may-hue",
@@ -1305,9 +1322,9 @@
    "relation": "associate",
    "interest_pct": 36.14,
    "consolidated": false,
-   "period": "FY2025",
-   "source_id": "KBC_BCTN2025",
-   "note": "Liên kết gián tiếp"
+   "period": "31/12/2025",
+   "source_id": "kbc-bctn-2025",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Đầu tư Sài Gòn – Huế. Tỷ lệ lợi ích kinh tế theo BCTN2025; các tỷ lệ CTCK làm tròn/khác thời điểm không thay số này."
   },
   {
    "project_id": "hoa-khanh-mr",
@@ -1336,77 +1353,77 @@
    "ticker": "IDC",
    "entity": "Tổng Công ty IDICO – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": "Trang KCN trong BCTN không nêu pháp nhân chủ đầu tư; ghi theo Tổng công ty, cần xác minh"
+   "period": "04/05/2026",
+   "source_id": "idc-ssi-20260504",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty IDICO – CTCP. SSI Research,04/05/2026; bảng ghi100%. NhơnTrạchI vàV đều100%, dùng project_id gộp người dùng cung cấp."
   },
   {
    "project_id": "phu-my-2",
    "ticker": "IDC",
    "entity": "Tổng Công ty IDICO – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": "Trang KCN trong BCTN không nêu pháp nhân chủ đầu tư; ghi theo Tổng công ty, cần xác minh"
+   "period": "04/05/2026",
+   "source_id": "idc-ssi-20260504",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty IDICO – CTCP. SSI Research,04/05/2026; bảng ghi100%. NhơnTrạchI vàV đều100%, dùng project_id gộp người dùng cung cấp."
   },
   {
    "project_id": "phu-my-2-mr",
    "ticker": "IDC",
    "entity": "Tổng Công ty IDICO – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": "Trang KCN trong BCTN không nêu pháp nhân chủ đầu tư; ghi theo Tổng công ty, cần xác minh"
+   "period": "04/05/2026",
+   "source_id": "idc-ssi-20260504",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty IDICO – CTCP. SSI Research,04/05/2026; bảng ghi100%. NhơnTrạchI vàV đều100%, dùng project_id gộp người dùng cung cấp."
   },
   {
    "project_id": "cau-nghin",
    "ticker": "IDC",
    "entity": "Tổng Công ty IDICO – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": "Trang KCN trong BCTN không nêu pháp nhân chủ đầu tư; ghi theo Tổng công ty, cần xác minh"
+   "period": "04/05/2026",
+   "source_id": "idc-ssi-20260504",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty IDICO – CTCP. SSI Research,04/05/2026; bảng ghi100%. NhơnTrạchI vàV đều100%, dùng project_id gộp người dùng cung cấp."
   },
   {
    "project_id": "nhon-trach-1-v",
    "ticker": "IDC",
    "entity": "Tổng Công ty IDICO – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": "Trang KCN trong BCTN không nêu pháp nhân chủ đầu tư; ghi theo Tổng công ty, cần xác minh"
+   "period": "04/05/2026",
+   "source_id": "idc-ssi-20260504",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty IDICO – CTCP. SSI Research,04/05/2026; bảng ghi100%. NhơnTrạchI vàV đều100%, dùng project_id gộp người dùng cung cấp."
   },
   {
    "project_id": "my-xuan-a",
    "ticker": "IDC",
    "entity": "Tổng Công ty IDICO – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": "Trang KCN trong BCTN không nêu pháp nhân chủ đầu tư; ghi theo Tổng công ty, cần xác minh"
+   "period": "04/05/2026",
+   "source_id": "idc-ssi-20260504",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty IDICO – CTCP. SSI Research,04/05/2026; bảng ghi100%. NhơnTrạchI vàV đều100%, dùng project_id gộp người dùng cung cấp."
   },
   {
    "project_id": "my-xuan-b1",
    "ticker": "IDC",
    "entity": "Tổng Công ty IDICO – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 51.0,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": "Trang KCN trong BCTN không nêu pháp nhân chủ đầu tư; ghi theo Tổng công ty, cần xác minh"
+   "period": "31/12/2025",
+   "source_id": "idc-bctn-2025",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Đầu tư xây dựng dầu khí IDICO. BCTN2025, bảng công ty con; tỷ lệ tại31/12/2025. Ưu tiên số doanh nghiệp hơn tỷ lệ làm tròn trong báo cáoCTCK."
   },
   {
    "project_id": "kim-hoa",
@@ -1415,9 +1432,9 @@
    "relation": "direct",
    "interest_pct": 100,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": "BCTN: IDICO làm chủ đầu tư giai đoạn I"
+   "period": "04/05/2026",
+   "source_id": "idc-ssi-20260504",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty IDICO – CTCP. SSI Research,04/05/2026; bảng ghi100%. NhơnTrạchI vàV đều100%, dùng project_id gộp người dùng cung cấp."
   },
   {
    "project_id": "que-vo-2",
@@ -1426,9 +1443,9 @@
    "relation": "subsidiary",
    "interest_pct": 54.94,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": "BCTN nêu IDICO-QUEVO đóng góp chính cùng công ty mẹ; pháp nhân sở hữu KCN suy từ ngành nghề kinh doanh hạ tầng KCN"
+   "period": "31/12/2025",
+   "source_id": "idc-bctn-2025",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Đầu tư phát triển đô thị và Khu công nghiệp Quế Võ IDICO. BCTN2025, bảng công ty con; tỷ lệ tại31/12/2025. Ưu tiên số doanh nghiệp hơn tỷ lệ làm tròn trong báo cáoCTCK."
   },
   {
    "project_id": "tan-phuoc-1",
@@ -1437,9 +1454,9 @@
    "relation": "subsidiary",
    "interest_pct": 65.0,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": null
+   "period": "31/12/2025",
+   "source_id": "idc-bctn-2025",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần IDICO Tiền Giang. BCTN2025, bảng công ty con; tỷ lệ tại31/12/2025. Ưu tiên số doanh nghiệp hơn tỷ lệ làm tròn trong báo cáoCTCK."
   },
   {
    "project_id": "my-xuan-b1-mr",
@@ -1448,9 +1465,9 @@
    "relation": "subsidiary",
    "interest_pct": 51.0,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": null
+   "period": "31/12/2025",
+   "source_id": "idc-bctn-2025",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Đầu tư xây dựng dầu khí IDICO. BCTN2025, bảng công ty con; tỷ lệ tại31/12/2025. Ưu tiên số doanh nghiệp hơn tỷ lệ làm tròn trong báo cáoCTCK."
   },
   {
    "project_id": "vinh-quang",
@@ -1459,9 +1476,9 @@
    "relation": "subsidiary",
    "interest_pct": 99.99,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": null
+   "period": "31/12/2025",
+   "source_id": "idc-bctn-2025",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần IDICO Vinh Quang. BCTN2025, bảng công ty con; tỷ lệ tại31/12/2025. Ưu tiên số doanh nghiệp hơn tỷ lệ làm tròn trong báo cáoCTCK."
   },
   {
    "project_id": "phu-long",
@@ -1470,152 +1487,152 @@
    "relation": "subsidiary",
    "interest_pct": 75.0,
    "consolidated": true,
-   "period": "FY2025",
-   "source_id": "IDC_BCTN2025",
-   "note": "Pháp nhân theo project-status.json (stockbiz); BCTN không nêu"
+   "period": "31/12/2025",
+   "source_id": "idc-bctn-2025",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần IDICO Ninh Bình. BCTN2025, bảng công ty con; tỷ lệ tại31/12/2025. Ưu tiên số doanh nghiệp hơn tỷ lệ làm tròn trong báo cáoCTCK."
   },
   {
    "project_id": "yen-phong",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "24/09/2026",
+   "source_id": "vgc-vpbs-20260924",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Viglacera – CTCP. VPBankS Research, 24/09/2026; tỷ lệ trong bảng danh mụcKCN. Chưa đối chiếu giấy chứng nhận đầu tư riêng từng dự án."
   },
   {
    "project_id": "yen-phong-2c",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "24/09/2026",
+   "source_id": "vgc-vpbs-20260924",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Viglacera – CTCP. VPBankS Research, 24/09/2026; tỷ lệ trong bảng danh mụcKCN. Chưa đối chiếu giấy chứng nhận đầu tư riêng từng dự án."
   },
   {
    "project_id": "tien-son",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "24/09/2026",
+   "source_id": "vgc-vpbs-20260924",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Viglacera – CTCP. VPBankS Research, 24/09/2026; tỷ lệ trong bảng danh mụcKCN. Chưa đối chiếu giấy chứng nhận đầu tư riêng từng dự án."
   },
   {
    "project_id": "thuan-thanh",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "24/09/2026",
+   "source_id": "vgc-vpbs-20260924",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Viglacera – CTCP. VPBankS Research, 24/09/2026; tỷ lệ trong bảng danh mụcKCN. Chưa đối chiếu giấy chứng nhận đầu tư riêng từng dự án."
   },
   {
    "project_id": "dong-mai",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "24/09/2026",
+   "source_id": "vgc-vpbs-20260924",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Viglacera – CTCP. VPBankS Research, 24/09/2026; tỷ lệ trong bảng danh mụcKCN. Chưa đối chiếu giấy chứng nhận đầu tư riêng từng dự án."
   },
   {
    "project_id": "hai-yen",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "24/09/2026",
+   "source_id": "vgc-vpbs-20260924",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Viglacera – CTCP. VPBankS Research, 24/09/2026; tỷ lệ trong bảng danh mụcKCN. Chưa đối chiếu giấy chứng nhận đầu tư riêng từng dự án."
   },
   {
    "project_id": "phu-ha",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "24/09/2026",
+   "source_id": "vgc-vpbs-20260924",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Viglacera – CTCP. VPBankS Research, 24/09/2026; tỷ lệ trong bảng danh mụcKCN. Chưa đối chiếu giấy chứng nhận đầu tư riêng từng dự án."
   },
   {
    "project_id": "phong-dien",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "24/09/2026",
+   "source_id": "vgc-vpbs-20260924",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Viglacera – CTCP. VPBankS Research, 24/09/2026; tỷ lệ trong bảng danh mụcKCN. Chưa đối chiếu giấy chứng nhận đầu tư riêng từng dự án."
   },
   {
    "project_id": "dong-van-4",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "24/09/2026",
+   "source_id": "vgc-vpbs-20260924",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Viglacera – CTCP. VPBankS Research, 24/09/2026; tỷ lệ trong bảng danh mụcKCN. Chưa đối chiếu giấy chứng nhận đầu tư riêng từng dự án."
   },
   {
    "project_id": "tien-hai",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 100,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "24/09/2026",
+   "source_id": "vgc-vpbs-20260924",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Viglacera – CTCP. VPBankS Research, 24/09/2026; tỷ lệ trong bảng danh mụcKCN. Chưa đối chiếu giấy chứng nhận đầu tư riêng từng dự án."
   },
   {
    "project_id": "doc-da-trang",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 60.0,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "30/09/2026",
+   "source_id": "vgc-bctc-rieng-q3-2026",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Phát triển Khu công nghiệp Viglacera Yên Mỹ. Chủ đầu tư dự án theo Quyết định234/QĐ-TTg18/03/2024."
   },
   {
    "project_id": "green-one",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 51.0,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "30/09/2026",
+   "source_id": "vgc-bctc-rieng-q3-2026",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Viglacera Hưng Yên. Xác minh chủ đầu tư trong tin khởi công16/10/2026."
   },
   {
    "project_id": "phu-ninh",
    "ticker": "VGC",
    "entity": "Tổng Công ty Viglacera – CTCP",
    "relation": "direct",
-   "interest_pct": null,
+   "interest_pct": 52.02,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Pháp nhân chủ đầu tư không nêu trên trang dự án ViglaceraIP; ghi theo Tổng công ty, cần xác minh"
+   "period": "30/09/2026",
+   "source_id": "vgc-bctc-rieng-q3-2026",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Viglacera Phú Thọ. Quyền biểu quyết51,00%; interest_pct lấy tỷ lệ lợi ích52,02%; tên PhùThọ trong bản tríchQ3 là lỗiOCR, đối chiếuBCTCH1trang14."
   },
   {
    "project_id": "tran-yen-gd1",
@@ -1624,9 +1641,9 @@
    "relation": "direct",
    "interest_pct": 100,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_IP_WEB",
-   "note": "Trang dự án ghi \"Chủ đầu tư: Tổng Công ty Viglacera - CTCP\""
+   "period": "24/09/2026",
+   "source_id": "vgc-vpbs-20260924",
+   "note": "Pháp nhân theo nguồn: Tổng Công ty Viglacera – CTCP. VPBankS Research, 24/09/2026; tỷ lệ trong bảng danh mụcKCN. Chưa đối chiếu giấy chứng nhận đầu tư riêng từng dự án."
   },
   {
    "project_id": "yen-my",
@@ -1635,9 +1652,9 @@
    "relation": "subsidiary",
    "interest_pct": 60.0,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_BCTC_Q32026",
-   "note": "Công ty con trực tiếp, tỷ lệ lợi ích 60,00% (BCTC Q3/2026 tr.14); gán KCN Yên Mỹ theo tên công ty"
+   "period": "30/09/2026",
+   "source_id": "vgc-bctc-rieng-q3-2026",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Phát triển Khu công nghiệp Viglacera Yên Mỹ."
   },
   {
    "project_id": "song-cong-2-gd2",
@@ -1646,9 +1663,9 @@
    "relation": "subsidiary",
    "interest_pct": 51.0,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_BCTC_Q32026",
-   "note": "Trang dự án ghi chủ đầu tư \"Viglacera Thai Nguyen Joint Stock Company\"; tỷ lệ lợi ích 51,00% theo BCTC Q3/2026"
+   "period": "30/09/2026",
+   "source_id": "vgc-bctc-rieng-q3-2026",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Viglacera Thái Nguyên. Xác minh chủ đầu tư trên websiteViglaceraTháiNguyên."
   },
   {
    "project_id": "tay-pho-yen",
@@ -1657,9 +1674,9 @@
    "relation": "subsidiary",
    "interest_pct": 51.0,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_BCTC_Q32026",
-   "note": "Trang dự án ghi chủ đầu tư \"Viglacera Thai Nguyen Joint Stock Company\"; tỷ lệ lợi ích 51,00% theo BCTC Q3/2026"
+   "period": "30/09/2026",
+   "source_id": "vgc-bctc-rieng-q3-2026",
+   "note": "Pháp nhân theo nguồn: Công ty Cổ phần Viglacera Thái Nguyên. Xác minh chủ đầu tư trong thông cáo27/10/2026."
   },
   {
    "project_id": "mariel",
@@ -1668,9 +1685,9 @@
    "relation": "subsidiary",
    "interest_pct": 99.94,
    "consolidated": true,
-   "period": "2026Q3",
-   "source_id": "VGC_BCTC_Q32026",
-   "note": "Tỷ lệ lợi ích 99,94%, biểu quyết 99,95%"
+   "period": "30/09/2026",
+   "source_id": "vgc-bctc-rieng-q3-2026",
+   "note": "Pháp nhân theo nguồn: Công ty ViMariel – CTCP. Quyền biểu quyết99,95%; interest_pct lấy tỷ lệ lợi ích99,94%."
   },
   {
    "project_id": "dau-giay",
@@ -1721,6 +1738,39 @@
    "consolidated": true,
    "period": "FY2025",
    "source_id": "gvr-bctc25-w-p22"
+  },
+  {
+   "project_id": "kcn-duc-linh",
+   "ticker": "GVR",
+   "entity": "Tập đoàn Công nghiệp Cao su Việt Nam (đề xuất)",
+   "relation": "direct",
+   "interest_pct": null,
+   "consolidated": true,
+   "period": "2026-07-15",
+   "source_id": "gvr-de-xuat-lam-dong-20260715",
+   "note": "GVR đề xuất nghiên cứu đầu tư; chưa có quyết định chủ trương."
+  },
+  {
+   "project_id": "kcn-gia-huynh",
+   "ticker": "GVR",
+   "entity": "Tập đoàn Công nghiệp Cao su Việt Nam (đề xuất)",
+   "relation": "direct",
+   "interest_pct": null,
+   "consolidated": true,
+   "period": "2026-07-15",
+   "source_id": "gvr-de-xuat-lam-dong-20260715",
+   "note": "GVR đề xuất nghiên cứu đầu tư; chưa có quyết định chủ trương."
+  },
+  {
+   "project_id": "kcn-tan-hung-lam-dong",
+   "ticker": "GVR",
+   "entity": "Tập đoàn Công nghiệp Cao su Việt Nam (đề xuất)",
+   "relation": "direct",
+   "interest_pct": null,
+   "consolidated": true,
+   "period": "2026-07-15",
+   "source_id": "gvr-de-xuat-lam-dong-20260715",
+   "note": "GVR đề xuất nghiên cứu đầu tư; chưa có quyết định chủ trương."
   }
  ]
 }

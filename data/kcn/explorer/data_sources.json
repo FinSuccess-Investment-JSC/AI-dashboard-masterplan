@@ -1459,6 +1459,681 @@
    "url": "https://mcp.widata.vn/nguon/Ae3APswJNSF_ByYdV8V3tg",
    "published": "2026-03-25",
    "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "hpi-bctc-2026q3",
+   "title": "Báo cáo tài chính  quý III/2026",
+   "publisher": "CTCP KCN Hiệp Phước",
+   "url": "https://cafefnew.mediacdn.vn/download/261026/hpi-bao-cao-tai-chinh-quy-3-2026-0-639326.pdf?v=1792990025841",
+   "published": "2026-10-26",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "ntc-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "CTCP KCN Nam Tân Uyên",
+   "url": "https://cafef1.mediacdn.vn/download/010426/ntc-bao-cao-thuong-nien-nam-2025-0.pdf",
+   "published": "2026-04-01",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "snz-bctc-2026q3",
+   "title": "Báo cáo tài chính hợp nhất quý III/2026",
+   "publisher": "Tổng công ty Cổ phần Phát triển Khu công nghiệp",
+   "url": "https://static2.vietstock.vn/vietstock/2026/10/29/2_snz_2026_10_29_98826ee_vi_baocaotaichinhhopnhat_q3_2026_signed.pdf",
+   "published": "2026-10-29",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-597872887",
+   "title": "OpenStreetMap way 597872887 — Khu công nghiệp Quế Võ",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/597872887",
+   "published": "2026-10-31",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dpr-bctc-2026q3-hn",
+   "title": "Báo cáo tài chính hợp nhất quý III năm 2026",
+   "publisher": "CTCP Cao su Đồng Phú",
+   "url": "https://doruco.com.vn/media/posts/attachments/2026/10/20261028-_DPR-_BCTC_HOP_NHAT_QUY__3__NAM_2026.pdf",
+   "published": "2026-10-28",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dtd-bctc-2026q3",
+   "title": "Báo cáo tài chính hợp nhất quý III/2026",
+   "publisher": "CTCP Đầu tư Phát triển Thành Đạt",
+   "url": "https://cafefnew.mediacdn.vn/download/291026/dtd-bao-cao-tai-chinh-quy-3-2026-0-640007.pdf?v=1793271017399",
+   "published": "2026-10-29",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-487991000",
+   "title": "OpenStreetMap way 487991000 — Khu công nghiệp Hải Yên",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/487991000",
+   "published": "2023-06-20",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-acbs-20261023",
+   "title": "Cập nhật KBC – Khả quan, ngày 23/10/2026",
+   "publisher": "ACBS Research",
+   "url": "https://acbs.com.vn/acbsmedia/2026/10/KBC-Cap-nhat-23.10.2026.pdf",
+   "published": "2026-10-26",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vsip-nghean-20260106",
+   "title": "Chủ tịch UBND tỉnh làm việc tại Khu công nghiệp, đô thị và dịch vụ VSIP Nghệ An",
+   "publisher": "Cổng thông tin điện tử tỉnh Nghệ An",
+   "url": "https://nghean.gov.vn/tin-noi-bat/chu-tich-ubnd-tinh-lam-viec-tai-khu-cong-nghiep-do-thi-va-dich-vu-vsip-nghe-an-991782",
+   "published": "2026-01-06",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vsip-quangngai-20260822",
+   "title": "Chủ tịch UBND tỉnh Nguyễn Đức Tâm kiểm tra tiến độ thực hiện các dự án VSIP",
+   "publisher": "Cổng thông tin điện tử tỉnh Quảng Ngãi",
+   "url": "https://quangngai.gov.vn/tin-tuc/hoat-dong-lanh-dao-tinh/chu-tich-ubnd-tinh-nguyen-duc-tam-kiem-tra-tien-do-thuc-hien-cac-du-an-vsip2.html",
+   "published": "2026-08-22",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vsip-quangtri-20261112",
+   "title": "Bí thư Tỉnh ủy làm việc với lãnh đạo Khu công nghiệp Việt Nam - Singapore",
+   "publisher": "Cổng thông tin điện tử tỉnh Quảng Trị",
+   "url": "https://www.quangtri.gov.vn/tin-tuc/bi-thu-tinh-uy-lam-viec-voi-lanh-dao-tap-doan-vsip",
+   "published": "2026-11-12",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-1548525579",
+   "title": "OpenStreetMap way 1548525579 — Khu công nghiệp Tân Phú Trung",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1548525579",
+   "published": "2026-08-10",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "idc-ssi-20260504",
+   "title": "Cập nhật ĐHCĐ 2026 – Tổng Công ty IDICO – CTCP",
+   "publisher": "SSI Research",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/IDC_20260515142136_f6028ca0da07435b93ef8fa9.pdf",
+   "published": "2026-05-04",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "idc-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "Tổng Công ty IDICO – CTCP",
+   "url": "https://admin.idico.com.vn/uploads/VI_Annual_Report_2025_942f6f68b7.pdf",
+   "published": "2026-04-16",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "idv-bctc-rieng-fy2026",
+   "title": "Báo cáo tài chính riêng đã kiểm toán cho năm tài chính kết thúc ngày 30/09/2026",
+   "publisher": "CTCP Phát triển Hạ tầng Vĩnh Phúc",
+   "url": "https://www.vpid.vn/datafiles/files/BCTC%20ri%C3%AAng%20%C4%91%C3%A3%20%C4%91%C6%B0%E1%BB%A3c%20ki%E1%BB%83m%20to%C3%A1n%20B%E1%BA%A3n%20TV.pdf",
+   "published": "2026-11-11",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "tid-bctc-2026q3",
+   "title": "Báo cáo tài chính hợp nhất quý III/2026",
+   "publisher": "Tổng công ty Tín Nghĩa",
+   "url": "https://tinnghiacorp.com.vn/download/378/quy-3-2026/5258/bao-cao-tai-chinh-hop-nhat-27-10-2026.pdf",
+   "published": "2026-10-27",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-806896214",
+   "title": "OpenStreetMap way 806896214 — Khu công nghiệp Quang Châu",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/806896214",
+   "published": "2026-10-02",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "gvr-de-xuat-lam-dong-20260715",
+   "title": "Tập đoàn VRG đề xuất đầu tư chuỗi dự án gần 42.000 tỷ đồng tại Lâm Đồng",
+   "publisher": "Báo Lâm Đồng",
+   "url": "https://baolamdong.vn/tap-doan-vrg-de-xuat-dau-tu-chuoi-du-an-gan-42-000-ty-dong-tai-lam-dong-453617.html",
+   "published": "2026-07-15",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-1434553935",
+   "title": "OpenStreetMap way 1434553935 — Khu công nghiệp Phong Điền",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1434553935",
+   "published": "2026-05-17",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vgc-vpbs-20260924",
+   "title": "VGC – Từ pha phục hồi đến chu kỳ tăng trưởng mới – Báo cáo cập nhật",
+   "publisher": "VPBankS Research",
+   "url": "https://finance.vietstock.vn/downloadedoc/22252",
+   "published": "2026-09-24",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "Tập đoàn Becamex",
+   "url": "https://becamex.com.vn/wp-content/uploads/2026/04/BAO-CAO-THUONG-NIEN-NAM-2025.pdf",
+   "published": "2026-04-20",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "sip-acbs-20260512",
+   "title": "Cập nhật SIP – MUA",
+   "publisher": "ACBS",
+   "url": "https://acbs.com.vn/acbsmedia/2026/05/SIP_Cap-Nhat-12.5.2026.pdf",
+   "published": "2026-05-12",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "rach-bap-mr-khoi-dong-20260330",
+   "title": "Khởi động dự án đầu tư và kinh doanh cơ sở hạ tầng kỹ thuật KCN Rạch Bắp mở rộng",
+   "publisher": "Tập đoàn Công nghiệp Cao su Việt Nam",
+   "url": "https://news.vrg.vn/su-kien-van-de/khoi-dong-du-an-dau-tu-va-kinh-doanh-co-so-ha-tang-ky-thuat-khu-cong-nghiep-rach-bap-mo-rong/",
+   "published": "2026-03-30",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-1548524683",
+   "title": "OpenStreetMap way 1548524683 — VSIP III",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1548524683",
+   "published": "2026-10-05",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-1183626964",
+   "title": "OpenStreetMap way 1183626964 — Khu công nghiệp Đông Mai",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1183626964",
+   "published": "2023-06-20",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bac-dong-phu-mr-qh-20260619",
+   "title": "Công bố Quyết định 132/QĐ-KCNKKT phê duyệt quy hoạch phân khu KCN Bắc Đồng Phú giai đoạn 2",
+   "publisher": "Ban Quản lý các KCN, KKT Đồng Nai",
+   "url": "https://dnieza.dongnai.gov.vn/Pages/newsdetail.aspx?CatId=105&NewsId=5018",
+   "published": "2026-06-24",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "szg-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "CTCP Sonadezi Giang Điền",
+   "url": "https://cafef1.mediacdn.vn/download/200426/szg-bao-cao-thuong-nien-2025-1-609542.pdf",
+   "published": "2026-04-20",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "idv-bctn-fy2026",
+   "title": "Báo cáo thường niên năm tài chính 2026",
+   "publisher": "CTCP Phát triển Hạ tầng Vĩnh Phúc",
+   "url": "https://www.vpid.vn/datafiles/files/VI_BaoCaoThuongNien2026.pdf",
+   "published": "2026-12-01",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "gvr-bctc-2026q3-hn",
+   "title": "Báo cáo tài chính hợp nhất quý III năm 2026",
+   "publisher": "Tập đoàn Công nghiệp Cao su Việt Nam – CTCP",
+   "url": "https://vrg.vn/wp-content/uploads/2026/10/20261030-GVR-Bao-cao-tai-chinh-hop-nhat-quy-3-nam-2026-kem-Giai-trinh.pdf",
+   "published": "2026-10-30",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-1423784487",
+   "title": "OpenStreetMap way 1423784487 — Khu công nghiệp Long Hậu 3",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1423784487",
+   "published": "2026-10-04",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "phr-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "CTCP Cao su Phước Hòa",
+   "url": "https://cafef1.mediacdn.vn/download/020426/phr-bao-cao-thuong-nien-nam-2025-0.pdf",
+   "published": "2026-03-31",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vgc-phu-ninh-20260120",
+   "title": "Viglacera được chấp thuận là nhà đầu tư Dự án Khu công nghiệp Phù Ninh tại Phú Thọ",
+   "publisher": "Tổng Công ty Viglacera – CTCP",
+   "url": "https://www.viglacera.com.vn/blog/viglacera-duoc-chap-thuan-la-nha-dau-tu-du-an-khu-cong-nghiep-phu-ninh-tai-phu-tho",
+   "published": "2026-01-20",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "xuan-que-song-nhan-qh-20251001",
+   "title": "Quyết định 234/QĐ-KCNKKT phê duyệt quy hoạch phân khu tỷ lệ 1/2000 KCN Xuân Quế – Sông Nhạn giai đoạn 1",
+   "publisher": "Ban Quản lý các KCN, KKT tỉnh Đồng Nai",
+   "url": "https://dnieza.dongnai.gov.vn/Shared%20Documents/234.QDHQ.KCNXQSN.01.10.2025-.pdf",
+   "published": "2025-10-27",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "tip-bctc-2026q3",
+   "title": "TIP — Báo cáo tài chính hợp nhất quý III năm 2026",
+   "publisher": "Công ty Cổ phần Phát triển Khu công nghiệp Tín Nghĩa",
+   "url": "https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2026/10/23/File_1_8391_TIP_-_BCTC_HOP_NHAT_QUY_3_NAM_2026.pdf",
+   "published": "2026-10-23",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-1337945101",
+   "title": "OpenStreetMap way 1337945101 — Khu công nghiệp Đồng Văn IV",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1337945101",
+   "published": "2024-11-26",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-1183609957",
+   "title": "OpenStreetMap way 1183609957 — Khu công nghiệp Hựu Thạnh",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1183609957",
+   "published": "2026-07-29",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-1193514671",
+   "title": "OpenStreetMap way 1193514671 — Khu công nghiệp Phú Mỹ 2",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1193514671",
+   "published": "2026-03-16",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-598146230",
+   "title": "OpenStreetMap way 598146230 — Khu công nghiệp Yên Phong - Giai đoạn 1",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/598146230",
+   "published": "2026-09-11",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-1342085617",
+   "title": "OpenStreetMap way 1342085617 — Khu công nghiệp Đất Đỏ",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1342085617",
+   "published": "2025-02-11",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-1265422032",
+   "title": "OpenStreetMap way 1265422032 — Khu công nghiệp Nam Sơn - Hạp Lĩnh",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1265422032",
+   "published": "2025-09-06",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "lhg-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "CTCP Long Hậu",
+   "url": "https://cafef1.mediacdn.vn/download/300326/lhg-bao-cao-thuong-nien-nam-2025-0.pdf",
+   "published": "2026-03-30",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "long-duc-3-qh-20250801",
+   "title": "Quyết định 40/QĐ-KCNKKT phê duyệt quy hoạch phân khu tỷ lệ 1/2000 KCN Long Đức 3",
+   "publisher": "Ban Quản lý các KCN, KKT tỉnh Đồng Nai",
+   "url": "https://dnieza.dongnai.gov.vn/Shared%20Documents/06.Quy%E1%BA%BFt%20%C4%91%E1%BB%8Bnh%20Long%20%C4%90%E1%BB%A9c.pdf",
+   "published": "2025-08-28",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vgc-bctc-rieng-q3-2026",
+   "title": "Báo cáo tài chính riêng quý III năm 2026",
+   "publisher": "Tổng Công ty Viglacera – CTCP",
+   "url": "https://cdn.financialreports.eu/financialreports/media/filings/67050/2026/RNS/67050_rns_2026-10-23_5ef4aba5-49f9-4de3-a8e4-304a1a38ecc7.pdf",
+   "published": "2026-10-23",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-1462512216",
+   "title": "OpenStreetMap way 1462512216 — Khu công nghiệp Bắc Đồng Phú",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/1462512216",
+   "published": "2026-05-17",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "sip-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "CTCP Đầu tư Sài Gòn VRG",
+   "url": "https://cafef1.mediacdn.vn/download/200426/sip-bao-cao-thuong-nien-nam-2025-0.pdf",
+   "published": "2026-04-20",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "fpts-phr-20251010",
+   "title": "Báo cáo cập nhật PHR quý III/2025",
+   "publisher": "CTCP Chứng khoán FPT",
+   "url": "https://file.fpts.com.vn/FileStore2/File/2025/10/10/PHRBCCNTT_Q32025101025_f6d3f559.pdf",
+   "published": "2025-10-10",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-793350526",
+   "title": "OpenStreetMap way 793350526 — Khu công nghiệp Giang Điền",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/793350526",
+   "published": "2021-11-05",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-317515592",
+   "title": "OpenStreetMap way 317515592 — Khu công nghiệp Mỹ Xuân A",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/317515592",
+   "published": "2026-03-14",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bau-can-tan-hiep-qh-20251001",
+   "title": "Quyết định 232/QĐ-KCNKKT phê duyệt quy hoạch phân khu tỷ lệ 1/2000 KCN Bàu Cạn – Tân Hiệp giai đoạn 1",
+   "publisher": "Ban Quản lý các KCN, KKT tỉnh Đồng Nai",
+   "url": "https://dnieza.dongnai.gov.vn/Shared%20Documents/232-QD%20Phe%20duyet%20QHPK%20Bau%20Can%20Tan%20Hiep%20Gd1.pdf",
+   "published": "2025-10-27",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-718462141",
+   "title": "OpenStreetMap way 718462141 — Khu công nghiệp Long Thành",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/718462141",
+   "published": "2021-11-05",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-bctc-2026q3",
+   "title": "Báo cáo tài chính hợp nhất quý III năm 2026",
+   "publisher": "Tập đoàn Becamex",
+   "url": "https://becamex.com.vn/wp-content/uploads/2026/10/20261029-BCM-BAO-CAO-TAI-CHINH-HOP-NHAT-QUY-III-2026.pdf",
+   "published": "2026-10-29",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "snz-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "Tổng công ty Cổ phần Phát triển Khu công nghiệp",
+   "url": "https://cafef1.mediacdn.vn/download/150426/snz-bao-cao-thuong-nien-2025-0-608796.pdf",
+   "published": "2026-04-15",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "hpi-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "CTCP KCN Hiệp Phước",
+   "url": "https://cafef1.mediacdn.vn/download/160326/hpi-bao-cao-thuong-nien-2025-1-602259.pdf",
+   "published": "2026-03-16",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "hcm-danh-muc-dau-tu-20260417",
+   "title": "Quyết định 2301/QĐ-UBND ban hành danh mục dự án thu hút đầu tư Thành phố Hồ Chí Minh giai đoạn 2026–2030",
+   "publisher": "UBND Thành phố Hồ Chí Minh",
+   "url": "https://thuvienphapluat.vn/van-ban/Dau-tu/Quyet-dinh-2301-QD-UBND-2026-Danh-muc-du-an-thu-hut-dau-tu-Ho-Chi-Minh-2026-2030-702552.aspx",
+   "published": "2026-04-17",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-28473576",
+   "title": "OpenStreetMap way 28473576 — Khu công nghiệp Tiên Sơn",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/28473576",
+   "published": "2026-08-17",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "tip-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "CTCP Phát triển KCN Tín Nghĩa",
+   "url": "https://cafef1.mediacdn.vn/download/120326/tip-bao-cao-thuong-nien-nam-2025-0.pdf",
+   "published": "2026-03-12",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "ita-dhdcd-2026-phuluc",
+   "title": "Các báo cáo đính kèm Đại hội đồng cổ đông thường niên năm 2026, gồm BCTC hợp nhất quý 4/2025",
+   "publisher": "CTCP Đầu tư và Công nghiệp Tân Tạo",
+   "url": "https://static2.vietstock.vn/vietstock/2026/6/10/2_ita_2026_6_10_8080de8_2026_06_05__ita_cac_bao_cao_dinh_kem_khac_other_attached_newspapers.pdf",
+   "published": "2026-06-06",
+   "doc_type": "CBTT",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "gvr-bctn-2025",
+   "title": "Báo cáo thường niên 2025",
+   "publisher": "Tập đoàn Công nghiệp Cao su Việt Nam – CTCP",
+   "url": "https://vrg.vn/wp-content/uploads/2026/04/Bao-cao-thuong-nien-2025.pdf",
+   "published": "2026-04-19",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "d2d-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "CTCP Phát triển Đô thị Công nghiệp Số 2",
+   "url": "https://cafef1.mediacdn.vn/download/270326/d2d-bao-cao-thuong-nien-nam-2025-0.pdf",
+   "published": "2026-03-27",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-916474171",
+   "title": "OpenStreetMap way 916474171 — Khu công nghiệp Cầu Nghìn",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/916474171",
+   "published": "2025-11-23",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "phr-cbtt-boi-thuong-20260520",
+   "title": "CBTT số 699/CSPH-TCKT về tiền bồi thường hỗ trợ giao đất địa phương khi thực hiện các dự án",
+   "publisher": "CTCP Cao su Phước Hòa",
+   "url": "https://cafef1.mediacdn.vn/download/200526/phr-cbtt-ve-tien-boi-thuong-ho-tro-0.pdf",
+   "published": "2026-05-20",
+   "doc_type": "CBTT",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "szg-bctc-2026q3",
+   "title": "Báo cáo tài chính  quý III/2026",
+   "publisher": "CTCP Sonadezi Giang Điền",
+   "url": "https://cafefnew.mediacdn.vn/download/211026/szg-bao-cao-tai-chinh-quy-3-2026-1-638844.pdf?v=1792598367227",
+   "published": "2026-10-21",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vgc-tay-pho-yen-20261027",
+   "title": "Thông cáo báo chí: Lễ khởi công KCN Tây Phổ Yên – Giai đoạn 1",
+   "publisher": "Tổng Công ty Viglacera – CTCP",
+   "url": "https://www.viglacera.com.vn/blog/thong-cao-bao-chi",
+   "published": "2026-10-27",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "phr-bctc-2026q3-hn",
+   "title": "Báo cáo tài chính hợp nhất quý III năm 2026 và giải trình",
+   "publisher": "CTCP Cao su Phước Hòa",
+   "url": "https://cdn.financialreports.eu/financialreports/media/filings/66928/2026/RNS/66928_rns_2026-11-09_dd0670d4-7ac8-4df4-8840-cd2135345a63.pdf",
+   "published": "2026-10-30",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "tid-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "CTCP Tổng Công ty Tín Nghĩa",
+   "url": "https://tinnghiacorp.com.vn/download/296/tai-lieu/4672/bao-cao-thuong-nien-nam-2025-20-04-2026.pdf",
+   "published": "2026-04-20",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-shs-20260511",
+   "title": "BCM – Gã khổng lồ bất động sản khu công nghiệp",
+   "publisher": "SHS Research",
+   "url": "https://s3-storage.shs.com.vn/shs-website/Bao_cao_doanh_nghiep_BCM_b818d240f1.pdf",
+   "published": "2026-05-11",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dongnai-gpmb-20260331",
+   "title": "Lãnh đạo tỉnh Đồng Nai khảo sát 3 khu công nghiệp chuẩn bị khởi công",
+   "publisher": "UBND tỉnh Đồng Nai",
+   "url": "https://dongnai.gov.vn/vi/news/hoat-dong-cua-lanh-dao-tinh/lanh-dao-tinh-dong-nai-khao-sat-3-khu-cong-nghiep-chuan-bi-khoi-cong-60486.html",
+   "published": "2026-03-31",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "kbc-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "Tổng Công ty Phát triển Đô thị Kinh Bắc – CTCP",
+   "url": "https://kinhbaccity.vn/Pic/files/20260407-kbc-bao-cao-thuong-nien-2025-.pdf",
+   "published": "2026-04-06",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "ita-bctc-2026q3",
+   "title": "ITA — Báo cáo tài chính hợp nhất quý III năm 2026 (Việt/Anh)",
+   "publisher": "Công ty Cổ phần Đầu tư và Công nghiệp Tân Tạo",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/ITA_000000016997913_20261030_ITA_VI_BaoCaoTaiChinhHopNhat_EN_ConsolidatedFinancialStatements_Q32026_06112026163137.pdf?v=1793957498237",
+   "published": "2026-11-02",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "osm-way-368243702",
+   "title": "OpenStreetMap way 368243702 — Khu công nghiệp Long Hậu 1",
+   "publisher": "OpenStreetMap contributors",
+   "url": "https://www.openstreetmap.org/way/368243702",
+   "published": "2026-11-25",
+   "doc_type": "OSM",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "szl-bctn-2025",
+   "title": "Báo cáo thường niên năm 2025",
+   "publisher": "CTCP Sonadezi Long Thành",
+   "url": "https://cafef1.mediacdn.vn/download/270326/szl-bao-cao-thuong-nien-nam-2025-0.pdf",
+   "published": "2026-03-27",
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vgc-green-one-20261016",
+   "title": "Viglacera khởi công Green One – Khu công nghiệp công nghệ cao đầu tiên tại Hưng Yên",
+   "publisher": "Tổng Công ty Viglacera – CTCP",
+   "url": "https://viglacera.com.vn/blog/viglacera-khoi-cong-green-one-khu-cong-nghiep-cong-nghe-cao-dau-tien-tai-hung-yen",
+   "published": "2026-10-16",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vsip-langson-20261124",
+   "title": "Đồng chí Đinh Hữu Học kiểm tra tiến độ dự án Khu VSIP Lạng Sơn và các cụm công nghiệp",
+   "publisher": "Cổng thông tin điện tử tỉnh Lạng Sơn",
+   "url": "https://langson.gov.vn/bai-viet/ong-chi-inh-huu-hoc-pho-chu-tich-thuong-truc-ubnd-tinh-kiem-tra-tien-o-trien-khai-du-an-khu-vsip-lang-son-cac-cum-cong-nghiep-ho-son-1-hoa-son-1-minh-son-ong-mo",
+   "published": "2026-11-24",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-mbs-20260513",
+   "title": "Báo cáo cổ phiếu BCM: Định giá hấp dẫn và triển vọng kinh doanh tích cực",
+   "publisher": "MBS Research",
+   "url": "https://www.mbs.com.vn/files/uploads/2026/05/BCM_BCPT_20260513.pdf",
+   "published": "2026-05-13",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-acbs-20260527",
+   "title": "Cập nhật BCM – MUA",
+   "publisher": "ACBS",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/BCM_20260528113740_9c0e55c6d5f24459bd008834.pdf",
+   "published": "2026-05-27",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
   }
  ]
 }

@@ -222,7 +222,7 @@ def build(check_only=False):
         out, per = {}, {}
         for k in LATEST_KEYS:
             for r in sorted(ss, key=lambda r: (pkey(r.get('period')), r.get('data_type') == 'actual'), reverse=True):
-                if r.get(k) not in (None, ''):
+                if r.get(k) not in (None, '') and not (r.get('data_type') == 'forecast' and k != 'gross_ha'):  # dự phóng không thay số thực tế
                     out[k] = r[k]; per[k] = r.get('period')
                     if k == 'leased_ha' or k == 'commercial_ha': out.setdefault('_src_' + k, r.get('source_id'))
                     break
