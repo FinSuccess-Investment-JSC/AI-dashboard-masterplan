@@ -1,0 +1,202 @@
+{
+ "table": "company_financials",
+ "rows": [
+  {
+   "ticker": "VHM",
+   "period": "2026-Q3",
+   "basis": "Q",
+   "manual_cols": [
+    "inv_finished_bn",
+    "inv_wip_bn",
+    "inventory_bn"
+   ],
+   "inv_wip_bn": 211079.295,
+   "inv_finished_bn": 5136.504,
+   "inventory_bn": 247408.218,
+   "manual_source_id": "vhm-bctc-hn-2026q3",
+   "manual_published": "2026-10-30",
+   "manual_note": "TM 9: «211.079.295 / 5.136.504 / 247.408.218»",
+   "manual_definition": "Dở dang và tổng tồn kho theo giá gốc trước dự phòng. VHM chỉ gồm bất động sản để bán đang xây dựng ở inv_wip_bn. Đổi số gốc sang tỷ đồng bằng cách chia 1,000.",
+   "data_type": "actual"
+  },
+  {
+   "ticker": "VHM",
+   "period": "2025-Q4",
+   "basis": "Q",
+   "manual_cols": [
+    "inv_finished_bn",
+    "inv_wip_bn",
+    "inventory_bn"
+   ],
+   "inv_wip_bn": 106955.459,
+   "inv_finished_bn": 9345.047,
+   "inventory_bn": 131520.017,
+   "manual_source_id": "vhm-bctc-hn-2026q3",
+   "manual_published": "2026-10-30",
+   "manual_note": "TM 9: «106.955.459 / 9.345.047 / 131.520.017»",
+   "manual_definition": "Dở dang và tổng tồn kho theo giá gốc trước dự phòng. VHM chỉ gồm bất động sản để bán đang xây dựng ở inv_wip_bn. Đổi số gốc sang tỷ đồng bằng cách chia 1,000.",
+   "data_type": "actual"
+  },
+  {
+   "ticker": "NVL",
+   "period": "2026-Q3",
+   "basis": "Q",
+   "manual_cols": [
+    "debt_bank_bn",
+    "debt_bond_bn",
+    "inv_finished_bn",
+    "inv_wip_bn",
+    "inventory_bn"
+   ],
+   "inv_wip_bn": 148946.756340606,
+   "inv_finished_bn": 8606.307549356,
+   "inventory_bn": 157666.968308884,
+   "debt_bank_bn": 32888.923539487,
+   "debt_bond_bn": 22068.536927755,
+   "manual_source_id": "nvl-bctc-hn-2026q3",
+   "manual_published": "2026-10-30",
+   "manual_note": "TM 10(a): «148.946.756.340.606 / 8.606.307.549.356 / 157.666.968.308.884» | TM Vay ngắn hạn/dài hạn: ngân hàng 7.958.480.828.662 + 24.930.442.710.825; phát hành trái phiếu 12.503.413.285.455 + 9.565.123.642.300. Mỗi tổng chia 10^9, trước khi khấu trừ chi phí phát hành; hai trường nợ là calculated.",
+   "manual_definition": "Dở dang và tổng tồn kho theo giá gốc trước dự phòng. Đổi số gốc sang tỷ đồng bằng cách chia 1,000,000,000.",
+   "data_type": "actual"
+  },
+  {
+   "ticker": "NVL",
+   "period": "2025-Q4",
+   "basis": "Q",
+   "manual_cols": [
+    "inv_finished_bn",
+    "inv_wip_bn",
+    "inventory_bn"
+   ],
+   "inv_wip_bn": 144877.131096827,
+   "inv_finished_bn": 8753.851320148,
+   "inventory_bn": 153744.729031033,
+   "manual_source_id": "nvl-bctc-hn-2026q3",
+   "manual_published": "2026-10-30",
+   "manual_note": "TM 10(a): «144.877.131.096.827 / 8.753.851.320.148 / 153.744.729.031.033»",
+   "manual_definition": "Dở dang và tổng tồn kho theo giá gốc trước dự phòng. Đổi số gốc sang tỷ đồng bằng cách chia 1,000,000,000.",
+   "data_type": "actual"
+  },
+  {
+   "ticker": "NLG",
+   "period": "2026-Q3",
+   "basis": "Q",
+   "manual_cols": [
+    "inv_wip_bn",
+    "inventory_bn"
+   ],
+   "inv_wip_bn": 8665.250366218,
+   "inventory_bn": 9196.407729113,
+   "manual_source_id": "nlg-bctc-hn-2026q3",
+   "manual_published": "2026-10-30",
+   "manual_note": "TM 10: «8.665.250.366.218 / 9.196.407.729.113»",
+   "manual_definition": "Dở dang và tổng tồn kho theo giá gốc trước dự phòng. Đổi số gốc sang tỷ đồng bằng cách chia 1,000,000,000.",
+   "data_type": "actual"
+  },
+  {
+   "ticker": "NLG",
+   "period": "2025-Q4",
+   "basis": "Q",
+   "manual_cols": [
+    "inv_wip_bn",
+    "inventory_bn"
+   ],
+   "inv_wip_bn": 8595.971911173,
+   "inventory_bn": 8742.39748828,
+   "manual_source_id": "nlg-bctc-hn-2026q3",
+   "manual_published": "2026-10-30",
+   "manual_note": "TM 10: «8.595.971.911.173 / 8.742.397.488.280»",
+   "manual_definition": "Dở dang và tổng tồn kho theo giá gốc trước dự phòng. Đổi số gốc sang tỷ đồng bằng cách chia 1,000,000,000.",
+   "data_type": "actual"
+  },
+  {
+   "ticker": "DIG",
+   "period": "2026-Q3",
+   "basis": "Q",
+   "manual_cols": [
+    "inv_wip_bn",
+    "inventory_bn"
+   ],
+   "inv_wip_bn": 6164.190158176,
+   "inventory_bn": 6207.826128831,
+   "manual_source_id": "dig-bctc-hn-2026q3",
+   "manual_published": "2026-10-30",
+   "manual_note": "TM V.6: «6.164.190.158.176 / 6.207.826.128.831»",
+   "manual_definition": "Dở dang và tổng tồn kho theo giá gốc trước dự phòng. Đổi số gốc sang tỷ đồng bằng cách chia 1,000,000,000.",
+   "data_type": "actual"
+  },
+  {
+   "ticker": "DIG",
+   "period": "2025-Q4",
+   "basis": "Q",
+   "manual_cols": [
+    "inv_wip_bn",
+    "inventory_bn"
+   ],
+   "inv_wip_bn": 6494.615754348,
+   "inventory_bn": 6629.78885685,
+   "manual_source_id": "dig-bctc-hn-2026q3",
+   "manual_published": "2026-10-30",
+   "manual_note": "TM V.6: «6.494.615.754.348 / 6.629.788.856.850»",
+   "manual_definition": "Dở dang và tổng tồn kho theo giá gốc trước dự phòng. Đổi số gốc sang tỷ đồng bằng cách chia 1,000,000,000.",
+   "data_type": "actual"
+  },
+  {
+   "ticker": "VHM",
+   "period": "2026-Q3",
+   "basis": "YTD",
+   "manual_cols": [
+    "capitalized_interest_bn"
+   ],
+   "capitalized_interest_bn": 5744,
+   "manual_source_id": "vhm-bctc-hn-2026q3",
+   "manual_published": "2026-10-30",
+   "manual_note": "TM 15: «đã vốn hóa chi phí đi vay với giá trị là 5.744 tỷ VND»",
+   "manual_definition": "Chi phí đi vay vốn hóa lũy kế 9 tháng.",
+   "data_type": "actual",
+   "basis_raw": "9M"
+  },
+  {
+   "ticker": "LDG",
+   "period": "2024-Q1",
+   "basis": "Q",
+   "manual_cols": [
+    "revenue_bn"
+   ],
+   "revenue_bn": -130.169215071,
+   "manual_source_id": "ldg-bctc-hn-2024q1",
+   "manual_published": "2024-04-26",
+   "manual_note": "Báo cáo KQKD hợp nhất, mã 10, quý tương ứng: «(130.169.215.071)» | Đối chiếu giải thích về hàng bán bị trả lại với bài Tuổi Trẻ ngày 27/04/2024.",
+   "manual_definition": "Doanh thu thuần theo BCTC hợp nhất. Chia số gốc cho 10^9. Khớp số cũ ở độ chính xác đã làm tròn.",
+   "data_type": "actual"
+  },
+  {
+   "ticker": "LDG",
+   "period": "2024-Q3",
+   "basis": "Q",
+   "manual_cols": [
+    "revenue_bn"
+   ],
+   "revenue_bn": -25.18841135,
+   "manual_source_id": "ldg-bctc-hn-2024q3",
+   "manual_published": "2024-10-30",
+   "manual_note": "Báo cáo KQKD hợp nhất, mã 10, quý tương ứng: «(25.188.411.350)»",
+   "manual_definition": "Doanh thu thuần theo BCTC hợp nhất. Chia số gốc cho 10^9. Khớp số cũ ở độ chính xác đã làm tròn.",
+   "data_type": "actual"
+  },
+  {
+   "ticker": "LDG",
+   "period": "2023-Q3",
+   "basis": "Q",
+   "manual_cols": [
+    "revenue_bn"
+   ],
+   "revenue_bn": -0.554744801,
+   "manual_source_id": "ldg-bctc-hn-2024q3",
+   "manual_published": "2024-10-30",
+   "manual_note": "Báo cáo KQKD hợp nhất, mã 10, quý tương ứng: «(554.744.801)»",
+   "manual_definition": "Doanh thu thuần theo BCTC hợp nhất. Chia số gốc cho 10^9. Khớp số cũ ở độ chính xác đã làm tròn.",
+   "data_type": "actual"
+  }
+ ]
+}

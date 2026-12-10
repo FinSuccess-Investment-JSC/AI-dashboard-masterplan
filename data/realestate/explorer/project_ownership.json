@@ -637,13 +637,13 @@
    "entity": "Cao ốc Thiên Long",
    "relation": null,
    "interest_pct": null,
-   "consolidated": null,
-   "period": null,
+   "consolidated": false,
+   "period": "2026-Q3",
    "effective_from": null,
    "effective_to": "2026-01-30",
-   "role_raw": "Lịch sử chuyển nhượng",
-   "source_id": "PDR_Q3",
-   "note": "Đã chuyển toàn bộ phần vốn nắm giữ tại chủ đầu tư Cao ốc Thiên Long theo BCTC Q3/2026. Chỉ hiện lớp lịch sử sau ngày giao dịch. | Quan hệ: Đến ngày chuyển nhượng toàn bộ phần vốn nắm giữ tại pháp nhân chủ đầu tư."
+   "role_raw": "Pháp nhân từng nắm dự án Thuận An 1; giao dịch chuyển nhượng 30/01/2026.",
+   "source_id": "pdr-bctc-hn-2026q3",
+   "note": "Thuyết minh hàng tồn kho, mục (vii): «Dự án Thuận An 1 đã được chuyển nhượng». Tỷ lệ lợi ích dự án hiện tại chưa xác minh."
   },
   {
    "project_id": "pdr-thuan-an-2",
