@@ -1,6 +1,6 @@
 /* Điện · Chu kỳ ngành · mục 06 "Kiểm chứng đầu tư qua các chu kỳ lịch sử (Historical Backtest)" (SPEC_POWER_BACKTEST.md).
    Khung mục, filter bar, nút Phương pháp, chart 01 NAV, 04A, 05 rolling excess, 07 drawdown, 08 thanh khoản & chi phí.
-   Chart 02/03/04B/06 do window.PowerBtEvtUI (power-backtest-evt-ui.js) vẽ vào thẻ .card được cấp; thiếu thì bỏ qua êm.
+   Chart 02/03/04B do window.PowerBtEvtUI (power-backtest-evt-ui.js) vẽ vào thẻ .card được cấp; thiếu thì bỏ qua êm.
    Dữ liệu: window.POWER_BT_NAV, window.POWER_BT_EVT. Chart.js 4.4.1. Không animation. */
 (() => {
 'use strict';
@@ -230,7 +230,6 @@ const FILTERS = [
   ['sigType', 'Tín hiệu', [['all', 'Tất cả'], ['up', 'Đi lên'], ['down', 'Đi xuống']], 'Áp dụng cho marker chart 01, 02, 03, 04B'],
   ['method', 'Phương pháp', [['A', 'Sớm (A)'], ['B', 'Xác nhận (B)']], 'Áp dụng cho chart 02, 03, 04B'],
   ['range', 'Khoảng', RANGES.map(r => [r[0], r[1]]), 'Áp dụng cho chart theo thời gian: 01, 04A, 05, 07, 08'],
-  ['hold', 'Holding', [['1', '1M'], ['3', '3M'], ['6', '6M'], ['12', '12M']], 'Áp dụng cho chart 06 (win rate)'],
   ['bench', 'Benchmark', [['vnindex', 'VN-Index'], ['sector_bh', 'B&H ngành']], 'Áp dụng cho chart 01, 07'],
   ['liq', 'Thanh khoản', [['all', 'Tất cả'], ['1', '≥1 tỷ'], ['3', '≥3 tỷ'], ['5', '≥5 tỷ']], 'Áp dụng cho chart 02 (rổ lọc thanh khoản) và 08']
 ];
@@ -239,7 +238,7 @@ function methodText(N, E) {
   const cost = Object.keys(cs).length ? Object.entries(cs).map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join('; ') : '';
   return `<ul>
     <li>Tín hiệu A (sản lượng) dùng ngày công bố; B (xác nhận lợi nhuận) dùng ngày công bố BCTC thực tế; vào lệnh ở phiên khả thi kế tiếp. Không dùng dữ liệu sau ngày đó.</li>
-    <li>Tiền mặt lãi 0%, không đòn bẩy, không bán khống. Sự kiện chưa đủ kỳ nắm là incomplete, không tính vào win rate.</li>
+    <li>Tiền mặt lãi 0%, không đòn bẩy, không bán khống.</li>
     <li>Tần suất chart: tuần. Benchmark VN-Index là chỉ số giá (price); NAV rổ là total return khi có cổ tức. Mỗi series ghi cơ sở (basis) trong chú giải.</li>
     ${P.weights ? `<li>Tái cân bằng ${esc(P.rebalance || '')}, trọng số ${esc(P.weights)}.</li>` : ''}
     ${P.adv_window ? `<li>Lọc thanh khoản: ADV trung vị ${P.adv_window} phiên trước ngày chọn mã, ngưỡng ${esc((P.adv_levels_bn || []).join(', '))} tỷ${fin(P.max_adv_pct) ? `, tối đa ${P.max_adv_pct}% ADV/phiên` : ''}.</li>` : ''}
@@ -288,7 +287,7 @@ function mount(host, ctx) {
     '08': 'Chiến lược Sớm, rổ lọc theo ADV trung vị 60 phiên trước ngày chọn mã; NAV chuẩn hóa 100'}[n]);
   const defs = [['01', 'NAV: Sớm, Xác nhận, Mua và giữ so với VN-Index', chart01], ['02', 'Event study quanh tín hiệu', 'chart02', 'Lợi suất tích lũy tương đối quanh T0 (tuần)'], ['03', 'Sớm so với Xác nhận', 'chart03', 'Cùng sự kiện, hai thời điểm vào lệnh'],
     ['04A', 'Lợi suất vượt trội lũy kế theo nhóm nguồn điện', chart04A], ['04B', 'Event study theo nhóm nguồn điện', 'chart04B', 'Trung vị vượt VN-Index quanh T0 theo từng nhóm'],
-    ['05', 'Lợi suất vượt trội theo cửa sổ trượt', chart05], ['06', 'Tỷ lệ thắng (win rate)', 'chart06', 'Tỷ lệ sự kiện vượt VN-Index, mở rộng theo số sự kiện đã đủ kỳ nắm'],
+    ['05', 'Lợi suất vượt trội theo cửa sổ trượt', chart05],
     ['07', 'Sụt giảm từ đỉnh (Drawdown)', chart07], ['08', 'Thanh khoản và chi phí giao dịch', chart08]];
   const UI = window.PowerBtEvtUI, helpers = {col, dark: isDark, mk, axis, tooltip, dmy, nf, pct, esc, el, legend, na, group: ui.group, plugin: btPlugin, lastLE};
   const ectx = {E, N, f: {view, sigType: F.sigType, method: F.method, range: F.range, hold: F.hold, bench: F.bench, liq: F.liq, asof: cx.asof}, view, asof: cx.asof, helpers};
