@@ -765,11 +765,14 @@
    "ticker": "BCM",
    "entity": "Becamex/VSIP (chưa rõ pháp nhân)",
    "relation": "jv",
-   "interest_pct": null,
+   "interest_pct": 29.4,
    "consolidated": false,
-   "period": "FY2025",
-   "source_id": "BCM_AR25",
-   "note": "Dự án nêu ở BCTN tr.36 (địa bàn kinh doanh) cùng VSIP; tỷ lệ lợi ích của BCM chưa công bố"
+   "period": "2025-12-16",
+   "source_id": "amata-sr21",
+   "note": "Pháp nhân theo nguồn: Công ty TNHH Liên doanh Phát triển Quảng Trị. BCM → Liên doanh VSIP 49% (bcm-vsip25 tr.4) × VSIP nắm 60% Liên doanh Phát triển Quảng Trị (AMATA SR 2021) = 29,4%. Tầng dự án theo công bố 2021.",
+   "page": "48 (PDF)",
+   "quote": "VSIP holding 60%",
+   "data_type": "calculated"
   },
   {
    "project_id": "vsip-lang-son",
