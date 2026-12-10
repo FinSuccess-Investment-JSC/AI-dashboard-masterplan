@@ -32,12 +32,14 @@ def baskets() -> dict:
         ts = [c['ticker'] for c in cs if c.get('ticker')]
         if ts:
             out[f.name[:-len('-financials.json')]] = ts
-    agri = ROOT / 'data' / 'agri-data.json'
-    if agri.exists():
-        fin = json.loads(agri.read_text(encoding='utf-8')).get('fin') or {}
-        ts = [c['ticker'] for c in fin.get('companies', []) if c.get('ticker')]
-        if ts:
-            out['agri'] = ts
+    # ngành lưu rổ BCTC trong khóa `fin` của data/<ngành>-data.json (không có <ngành>-financials.json)
+    for k in ('agri', 'fertilizer', 'rubber', 'chloralkali'):
+        f = ROOT / 'data' / f'{k}-data.json'
+        if f.exists():
+            fin = json.loads(f.read_text(encoding='utf-8')).get('fin') or {}
+            ts = [c['ticker'] for c in fin.get('companies', []) if c.get('ticker')]
+            if ts:
+                out[k] = ts
     return out
 
 

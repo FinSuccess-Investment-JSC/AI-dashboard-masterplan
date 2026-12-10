@@ -46,7 +46,7 @@ URL_IDX = 'https://services.entrade.com.vn/chart-api/v2/ohlcs/index?symbol=VNIND
 
 LABELS = {
     'agri': 'Nông nghiệp', 'auto': 'Ô tô - xe máy', 'aviation': 'Hàng không', 'beer': 'Bia', 'construction': 'Xây dựng',
-    'dairy': 'Sữa', 'kcn': 'BĐS khu công nghiệp', 'livestock': 'Chăn nuôi', 'oil': 'Dầu khí', 'pharma': 'Dược',
+    'chloralkali': 'Xút - Clo', 'dairy': 'Sữa', 'fertilizer': 'Phân bón', 'rubber': 'Cao su', 'kcn': 'BĐS khu công nghiệp', 'livestock': 'Chăn nuôi', 'oil': 'Dầu khí', 'pharma': 'Dược',
     'plastic': 'Nhựa', 'port': 'Cảng biển', 'power': 'Điện', 're': 'Bất động sản', 'retail': 'Bán lẻ',
     'seafood': 'Thủy sản', 'ship': 'Vận tải biển', 'steel': 'Thép', 'sugar': 'Mía đường', 'telecom': 'Viễn thông',
     'textile': 'Dệt may',
@@ -54,6 +54,11 @@ LABELS = {
 LIQ_MIN_BN = 1.0   # tỷ đồng/phiên, trung vị 60 phiên
 LIQ_WIN, LIQ_MINOBS = 60, 20
 SLEEP = 0.12
+MCAP_COV_MIN = 0.6      # ngày/tháng có số mã có vốn hóa < 60% số mã có giá (đã vào rổ) -> lỗ hổng nguồn, không dùng làm điểm cuối tháng
+MCAP_BACK_MAX = 5       # lùi tối đa số phiên trong tháng để tìm phiên đủ độ phủ; không có -> tháng null
+MCAP_FFILL_W = 10       # chỉ dùng để tính TRỌNG SỐ chỉ số giá: giữ vốn hóa phiên gần nhất tối đa 10 phiên (tránh bước nhảy giả)
+TOP1_DOMINANT = 0.6     # mã lớn nhất > 60% vốn hóa rổ -> ghi cờ chi phối
+BREAK_ABS, BREAK_REL = 3, 0.25  # đổi số mã giữa hai tháng liên tiếp >= 3 và >= 25% -> cờ đứt gãy rổ
 
 
 # ---------------------------------------------------------------- mạng
@@ -261,6 +266,30 @@ def month_ends(cal):
     for i, d in enumerate(cal):
         out[d[:7]] = i
     return [out[k] for k in sorted(out)]
+
+
+def pick_month_ends(mi0, cal, gap_day):
+    """Điểm cuối tháng: nếu phiên cuối là lỗ hổng vốn hóa thì lùi tối đa MCAP_BACK_MAX phiên trong tháng; không có -> tháng null."""
+    mi, null_m, shifted = [], set(), []
+    for a, i0 in enumerate(mi0):
+        if not gap_day[i0]:
+            mi.append(i0); continue
+        m0 = cal[i0][:7]
+        cand = [i0 - k for k in range(1, MCAP_BACK_MAX + 1) if i0 - k >= 0 and cal[i0 - k][:7] == m0 and not gap_day[i0 - k]]
+        if cand:
+            mi.append(cand[0]); shifted.append({'month': m0, 'from': cal[i0], 'to': cal[cand[0]]})
+        else:
+            mi.append(i0); null_m.add(a)
+    return mi, null_m, shifted
+
+
+def top1_share(m_row):
+    """(tỷ trọng, chỉ số cột) của mã vốn hóa lớn nhất / tổng rổ; (None, None) nếu rỗng."""
+    m = np.asarray(m_row, float)
+    if np.isnan(m).all() or np.nansum(m) <= 0:
+        return None, None
+    j = int(np.nanargmax(m))
+    return float(m[j] / np.nansum(m)), j
 
 
 def pit_stats(tick_data):
@@ -521,21 +550,27 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_ticke
             n[i] = int(ok.sum())
         return lvl, n
 
-    Mprev = lambda i: np.nan_to_num(MC[i - 1], nan=0.0)  # noqa: E731
+    # trọng số: vốn hóa phiên trước, giữ giá trị gần nhất tối đa MCAP_FFILL_W phiên (lỗ hổng nguồn không làm rổ co lại giả)
+    MCw = pd.DataFrame(MC).ffill(limit=MCAP_FFILL_W).to_numpy()
+    Mprev = lambda i: np.nan_to_num(MCw[i - 1], nan=0.0)  # noqa: E731
     px, n_px = chain(RP, Mprev)
     tr, _ = chain(RA, Mprev)
-    pxew, _ = chain(RP, lambda i: (~np.isnan(MC[i - 1])).astype(float))
-    pxliq, _ = chain(RP, lambda i: np.where(LIQ[i], np.nan_to_num(MC[i - 1], nan=0.0), 0.0))
+    pxew, _ = chain(RP, lambda i: (~np.isnan(MCw[i - 1])).astype(float))
+    pxliq, _ = chain(RP, lambda i: np.where(LIQ[i], np.nan_to_num(MCw[i - 1], nan=0.0), 0.0))
     vniv = np.array([vni_d.get(d, np.nan) for d in cal]); vniv = vniv / vniv[~np.isnan(vniv)][0] * 100
     n_vni_gap = int(np.isnan(vniv).sum())
     has = ~np.isnan(MC) & ~np.isnan(CLOSE)
-    mcap = np.where(has.any(1), np.nansum(MC, 1), np.nan)
+    n_price = (~np.isnan(CLOSE) & (np.arange(T)[:, None] >= joined[None, :])).sum(1)
+    n_have = has.sum(1)
+    gap_day = (n_price > 0) & (n_have < MCAP_COV_MIN * n_price)   # lỗ hổng vốn hóa của nguồn
+    mcap = np.where(has.any(1) & ~gap_day, np.nansum(MC, 1), np.nan)
     Vm = np.where(has, np.nan_to_num(VAL), 0.0).sum(1)
     adtv = lambda w: pd.Series(Vm).rolling(w, min_periods=w).mean().to_numpy()  # noqa: E731
-    n_have = has.sum(1)
 
     # ------------- hàng tháng
-    mi = month_ends(cal)
+    mi0 = month_ends(cal)
+    mi, null_m, shifted = pick_month_ends(mi0, cal, gap_day)
+    mrow = lambda a, i: np.full(N, np.nan) if a in null_m else np.where(has[i], MC[i], np.nan)  # noqa: E731
     E_m, B_m = np.full((len(mi), N), np.nan), np.full((len(mi), N), np.nan)
     ttm, eqs = {}, {}
     for j, t in enumerate(tick):
@@ -554,19 +589,24 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_ticke
             'n_const', 'n_neg_earn', 'n_neg_equity', 'coverage']
     mon = {k: [] for k in keys + ['eps_growth_yoy']}
     for a, i in enumerate(mi):
-        m_row = np.where(has[i], MC[i], np.nan)
+        m_row = mrow(a, i)
         r = aggregate_valuation(m_row, E_m[a], B_m[a], LIQ[i])
         for k in keys:
             mon[k].append(r[k])
         g = growth_yoy(E_m[a], E_m[a - 12]) if a >= 12 else None
         mon['eps_growth_yoy'].append(g)
+    mon['top1_mcap_share'], top1_tk = [], []
+    for a, i in enumerate(mi):
+        m_row = mrow(a, i)
+        sh, jj = top1_share(m_row)
+        mon['top1_mcap_share'].append(sh); top1_tk.append(None if jj is None else tick[jj])
     mon_vni_pe = [None] * len(mi)
 
     # ------------- yếu tố v2 (valuation_factors): chỉ dùng dữ liệu đến t
     fx = {k: [] for k in ('loss_ratio', 'loss_mcap_ratio', 'neg_equity_mcap_ratio', 'roe_agg', 'pe_norm', 'pe_norm_cov', 'pe_norm_roe')}
     for a, i in enumerate(mi):
         d0 = cal[i]
-        m_row = np.where(has[i], MC[i], np.nan)
+        m_row = mrow(a, i)
         ls = vf.loss_stats(m_row, E_m[a], B_m[a])
         for k in ('loss_ratio', 'loss_mcap_ratio', 'neg_equity_mcap_ratio', 'roe_agg'):
             fx[k].append(ls[k])
@@ -603,7 +643,7 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_ticke
             cut = (dt.date.fromisoformat(cal[i]) - dt.timedelta(days=L)).isoformat()
             ev = [vf.ttm_asof(ttm[t], cut) for t in tick]
             e_ = np.array([np.nan if v is None else v / 1e9 for v in ev], float)
-            m_ = np.where(has[i], MC[i], np.nan)
+            m_ = mrow(a, i)
             ok_ = ~np.isnan(e_) & ~np.isnan(m_) & (m_ > 0)
             col.append(_agg_ratio(m_[ok_], e_[ok_]) if ok_.any() else None)
         lag_pe[L] = col
@@ -648,8 +688,30 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_ticke
     if note_nci:
         notes.append('Không thấy 14240 (lợi ích CĐ không kiểm soát) ở: ' + ','.join(note_nci) + ' -> VCSH có thể gồm lợi ích CĐ không kiểm soát nếu công ty có công ty con.')
     n_delisted = [t for t in tick if cons[t]['delisted']]
-    surv = ('Rổ = danh sách mã hiện tại của dashboard' + (f' + mã đã hủy niêm yết có dữ liệu ({",".join(n_delisted)})' if n_delisted else '') +
-            ': còn survivorship bias vì mã đã hủy niêm yết khác chưa được dò (chỉ rà tên công ty cho ngành điện).')
+    if key == 'power':
+        surv = ('Rổ = danh sách mã hiện tại của dashboard + danh sách mã đã hủy niêm yết dò riêng (DELISTED, rà tên công ty) có dữ liệu'
+                + (f': {",".join(n_delisted)}' if n_delisted else '') + '; vẫn có thể sót mã hủy niêm yết không rà được.')
+    else:
+        surv = ('Rổ = danh sách mã hiện tại của dashboard' + (f' + mã đã hủy niêm yết có dữ liệu trong cache ({",".join(n_delisted)})' if n_delisted else '') +
+                ': CHƯA dò danh sách mã đã hủy niêm yết của ngành này -> còn survivorship bias (kết quả nghiêng về mã còn sống).')
+    mdates = [cal[i] for i in mi]
+    nc = mon['n_const']
+    breaks = [{'month': mdates[a][:7], 'n_prev': nc[a - 1], 'n': nc[a]} for a in range(1, len(nc))
+              if abs(nc[a] - nc[a - 1]) >= BREAK_ABS and abs(nc[a] - nc[a - 1]) >= BREAK_REL * max(nc[a - 1], 1)]
+    t1 = [(x, k) for x, k in zip(mon['top1_mcap_share'], top1_tk) if x is not None]
+    dom = [(a, x, k) for a, (x, k) in enumerate(zip(mon['top1_mcap_share'], top1_tk)) if x is not None and x > TOP1_DOMINANT]
+    conc = {'threshold': TOP1_DOMINANT, 'months_dominant': len(dom), 'months_valid': len(t1),
+            'dominant_tickers': sorted({k for _, _, k in dom}),
+            'last_top1': ({'ticker': t1[-1][1], 'share': round(t1[-1][0], 4)} if t1 else None),
+            'max_top1': ({'ticker': max(t1)[1], 'share': round(max(t1)[0], 4)} if t1 else None),
+            'flag': (f'Mã chi phối: {",".join(sorted({k for _, _, k in dom}))} chiếm > {TOP1_DOMINANT:.0%} vốn hóa rổ ở {len(dom)}/{len(t1)} tháng -> P/E, P/B tổng hợp chủ yếu phản ánh mã này'
+                     if dom else None)}
+    gap_info = {'rule': f'Ngày có số mã có vốn hóa < {MCAP_COV_MIN:.0%} số mã có giá (đã vào rổ) là lỗ hổng nguồn (VNDirect 51003): daily.mcap = null; không dùng làm điểm cuối tháng, '
+                        f'lùi tối đa {MCAP_BACK_MAX} phiên trong tháng tìm phiên đủ độ phủ, không có thì tháng null (không điền, không nội suy); trọng số chỉ số giá giữ vốn hóa gần nhất tối đa {MCAP_FFILL_W} phiên.',
+                'gap_sessions': int(gap_day.sum()), 'months_shifted': shifted, 'months_null': [mdates[a][:7] for a in sorted(null_m)]}
+    if shifted or null_m:
+        notes.append(f'Lỗ hổng vốn hóa nguồn: {int(gap_day.sum())} phiên bị loại. Tháng lùi về phiên đủ độ phủ: {", ".join(x["month"] + "->" + x["to"] for x in shifted) or "không"}. '
+                     f'Tháng để null (lỗ hổng nguồn, không điền): {", ".join(gap_info["months_null"]) or "không"}.')
     nvalid = lambda a: sum(x is not None for x in a)  # noqa: E731
     ref_ok = ref is not None and nvalid(fx['pe_rel']) >= 60
     cat_pb_why = None if nvalid(fx['pb_resid']) >= 36 else 'Chưa đủ 36 tháng huấn luyện hợp lệ (P/B > 0 và ROE > 0)'
@@ -707,6 +769,9 @@ def build_key(key, tickers, delisted_extra, fetch=True, refresh=False, ref_ticke
             'pit_method': 'LNST TTM và VCSH có hiệu lực từ ngày công bố ước lượng (createdDate hợp lệ hoặc hạn luật định); vốn hóa và giá theo ngày t; rổ theo ngày vào rổ. Chưa PIT: số BCTC dùng giá trị mới nhất của VNDirect (có thể đã điều chỉnh/kiểm toán sau ngày công bố).',
             'pit_check': pit,
             'survivorship': surv,
+            'mcap_gap': gap_info,
+            'basket_breaks': {'rule': f'Đổi số mã n_const giữa hai tháng liên tiếp >= {BREAK_ABS} mã và >= {BREAK_REL:.0%}: đứt gãy rổ, P/E, P/B tổng hợp có thể nhảy do đổi thành phần', 'months': breaks},
+            'concentration': conc,
             'first_pe_agg_month': first_pe,
             'missing_fields': missing,
             'notes': notes,

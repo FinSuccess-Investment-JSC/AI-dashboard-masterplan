@@ -21,7 +21,11 @@ LOW_CANDS = [5, 10, 15, 20, 25, 30]
 HIGH_CANDS = [70, 75, 80, 85, 90, 95]
 # Chỉ số chính theo ngành (đăng ký trước 09/12/2026, theo PROFILES trong assets/peer-valuation.js: ngành mà profile đặt
 # P/B lên đầu hoặc nêu P/E một kỳ không đại diện thì dùng P/B; còn lại P/E). Không chọn theo kết quả backtest.
-PRIMARY_PB = {'oil', 're', 'textile', 'steel', 'sugar', 'kcn', 'construction', 'ship', 'bank'}
+PRIMARY_PB = {'oil', 're', 'textile', 'steel', 'sugar', 'kcn', 'construction', 'ship', 'bank', 'aviation'}
+# Lý do chọn P/B (đăng ký trước, theo độ phủ dữ liệu, KHÔNG theo kết quả backtest). Ghi vào config.primary_metric_reason.
+PRIMARY_REASON = {'aviation': 'P/E tổng hợp là N/M (LNST tổng <= 0) ở 38/109 tháng nên percentile/thống kê thiếu mẫu; P/B có 109/109 tháng. '
+                              'Chọn vì độ phủ dữ liệu, không vì kết quả backtest.'}
+PE_NM_MAX = 200   # P/E chuẩn hóa > 200 coi là N/M (mẫu số < 0,5% vốn hóa); khớp valuation_factors.PE_NM_MAX
 CONFIG = {
     'primary_horizon': 6, 'primary_window': 60, 'edges': EDGES, 'horizons': H_LIST, 'windows': WINDOWS,
     'low_candidates': LOW_CANDS, 'high_candidates': HIGH_CANDS, 'bootstrap': {'method': 'stationary (Politis-Romano 1994)', 'B': 5000,
@@ -40,6 +44,62 @@ CONFIG = {
     'cost': {'buy': 0.0015, 'sell': 0.0015, 'sell_tax': 0.001},
 }
 _EP = np.finfo(float).eps
+
+
+# ---------------------------------------------------------------- horizon đủ kỳ + giai đoạn loại trừ
+def _add_months(d, h):
+    import calendar
+    import datetime as _dt
+    d = _dt.date.fromisoformat(str(d)[:10]); m = d.month - 1 + h; y = d.year + m // 12; m = m % 12 + 1
+    r = _dt.date(y, m, min(d.day, calendar.monthrange(y, m)[1]))
+    while r.weekday() >= 5:      # ngày đích rơi cuối tuần: lùi về thứ Sáu gần nhất (không có phiên cuối tuần)
+        r -= _dt.timedelta(days=1)
+    return r
+
+
+def horizon_ok(mdates, h, excluded=None, last_session=None):
+    """Bool theo tháng t: forward h tháng chỉ ĐỦ KỲ khi t+h < T và phiên đích mdates[t+h] >= ngày vào + h tháng (lịch); ngày cuối dữ liệu
+    không phải cuối tháng (vd 08/12) KHÔNG đủ kỳ cho vào cuối tháng 6. excluded: tập 'YYYY-MM' bị loại khỏi backtest;
+    cửa sổ [t, t+h] giao tập này thì không hợp lệ (loại khỏi mẫu)."""
+    T = len(mdates); ok = np.zeros(T, bool); ex = set(excluded or ())
+    ms = [str(d)[:7] for d in mdates]
+    for t in range(T - h):
+        if str(mdates[t + h])[:10] < _add_months(mdates[t], h).isoformat():
+            continue
+        if ex and any(m in ex for m in ms[t:t + h + 1]):
+            continue
+        ok[t] = True
+    return ok
+
+
+def excl_windows(mdates, h, excluded):
+    """Bool: cửa sổ [t, t+h] giao giai đoạn loại (để phân biệt 'excluded' với 'pending')."""
+    ex = set(excluded or ()); ms = [str(d)[:7] for d in mdates]
+    return np.array([bool(ex) and any(m in ex for m in ms[t:t + h + 1]) for t in range(len(ms))], bool)
+
+
+def cycle_exclusions(key):
+    """(tập 'YYYY-MM' kỳ có excl_bt trong chu kỳ ghép với ngành, ghi chú). Lấy từ regime_flags[exclude_from_backtest] của data/cycle."""
+    try:
+        import valuation_cycle_join as vcj  # noqa: PLC0415
+        ck, view, _ = vcj.resolve_cycle(key)
+        cyc, path = vcj.load_cycle(ck)
+        if cyc is None:
+            return set(), None
+        rows = ((cyc.get('views') or {}).get(view) or {}).get('op', {}).get('rows') or []
+        ex = {r['p'] for r in rows if r.get('excl_bt')}
+        return ex, (f'{path.name}: {len(ex)} kỳ {min(ex)}..{max(ex)} (regime_flags exclude_from_backtest)' if ex else None)
+    except Exception:  # noqa: BLE001
+        return set(), None
+
+
+def window_obs(x, window):
+    """Số quan sát hữu hạn trong cửa sổ <= t (cùng quy tắc rolling_stats)."""
+    x = np.asarray(x, float); out = np.zeros(len(x), int)
+    for t in range(len(x)):
+        lo = 0 if window is None else max(0, t - window + 1)
+        out[t] = int(np.isfinite(x[lo:t + 1]).sum())
+    return out
 
 
 # ---------------------------------------------------------------- tiện ích
@@ -702,15 +762,21 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     pxl = to_arr(dd['px_liq']) if dd.get('px_liq') else None
     px_m = px[didx]; vni_m = vni[didx]
     pxl_m = pxl[didx] if pxl is not None else None
-    val = {'pe': to_arr(mo['pe_agg']), 'pb': to_arr(mo['pb_agg'])}
-    val_liq = {'pe': to_arr(mo['pe_liq']) if mo.get('pe_liq') else None, 'pb': to_arr(mo['pb_liq']) if mo.get('pb_liq') else None}
+    excl, excl_note = cycle_exclusions(key)
+    exm = np.array([str(d)[:7] in excl for d in mdates], bool)
+    val_raw = {'pe': to_arr(mo['pe_agg']), 'pb': to_arr(mo['pb_agg'])}
+    val = {m: np.where(exm, np.nan, v) for m, v in val_raw.items()}     # thống kê dùng chuỗi đã loại giai đoạn loại trừ; hiển thị dùng val_raw
+    val_liq = {m: (np.where(exm, np.nan, to_arr(mo[f'{m}_liq'])) if mo.get(f'{m}_liq') else None) for m in ('pe', 'pb')}
     asof = str(mdates[-1])
 
-    fwd = {h: forward_returns(px_m, h) for h in H_LIST}
-    fwd_ex = {h: forward_excess(px_m, vni_m, h) for h in H_LIST}
-    fwd_l = {h: forward_returns(pxl_m, h) for h in H_LIST} if pxl_m is not None else None
-    fwd_ex_l = {h: forward_excess(pxl_m, vni_m, h) for h in H_LIST} if pxl_m is not None else None
-    path = {h: path_metrics(px, didx, h) for h in H_LIST}
+    h_ok = {h: horizon_ok(mdates, h, excl) for h in H_LIST}              # đủ kỳ (phiên >= vào + h tháng) và không giao giai đoạn loại
+    h_excl = {h: excl_windows(mdates, h, excl) for h in H_LIST}
+    mk = lambda a, h: np.where(h_ok[h], a, np.nan)  # noqa: E731
+    fwd = {h: mk(forward_returns(px_m, h), h) for h in H_LIST}
+    fwd_ex = {h: mk(forward_excess(px_m, vni_m, h), h) for h in H_LIST}
+    fwd_l = {h: mk(forward_returns(pxl_m, h), h) for h in H_LIST} if pxl_m is not None else None
+    fwd_ex_l = {h: mk(forward_excess(pxl_m, vni_m, h), h) for h in H_LIST} if pxl_m is not None else None
+    path = {h: tuple(mk(a, h) for a in path_metrics(px, didx, h)) for h in H_LIST}
     hit = hit_times(px, dates, didx, (10, 15, 20))
     n_d = len(px); cens = {}
     for h in H_LIST:
@@ -924,6 +990,18 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     warns.append('Lợi nhuận tính trên chỉ số giá (không gồm cổ tức); rổ là danh sách mã hiện tại nếu input ghi survivorship.')
     if tests.get('ar1') and tests['ar1'].get('half_life') is None:
         warns.append('AR(1) của log chỉ số chính có phi ngoài (0,1): không tính half-life.')
+    wn = {}
+    for m in ('pe', 'pb'):
+        oc = window_obs(val[m], 60); pc_ = pcts[m]['60']
+        sh = [t for t in range(T) if np.isfinite(pc_[t]) and oc[t] < 60]
+        wn[m] = {'n_months_short_window': len(sh), 'min_obs': MIN_OBS_PCT['60'], 'obs_min_max': [int(min(oc[t] for t in sh)), int(max(oc[t] for t in sh))] if sh else None,
+                 'first': str(mdates[sh[0]])[:7] if sh else None, 'last': str(mdates[sh[-1]])[:7] if sh else None}
+    window_note = (f"Percentile 'cửa sổ 60T' = vị trí trong tối đa 60 tháng gần nhất đến t, yêu cầu tối thiểu {MIN_OBS_PCT['60']} quan sát hữu hạn (không tính tháng N/M hoặc bị loại): "
+                   f"{wn['pe']['n_months_short_window']} tháng (P/E) và {wn['pb']['n_months_short_window']} tháng (P/B) có percentile nhưng chỉ dựa trên {MIN_OBS_PCT['60']}-59 quan sát (cửa sổ ngắn hơn 60T).")
+    dq['window_note'] = window_note; dq['min_obs_pct'] = dict(MIN_OBS_PCT); dq['short_window'] = wn
+    warns.append(window_note)
+    if excl:
+        warns.append(f'Loại giai đoạn khỏi backtest theo chu kỳ: {len(excl)} tháng ({excl_note}).')
     dq['engine_warnings'] = warns
     tried = [f'window {w}' for w in WINDOWS] + [f'horizon {h}M' for h in H_LIST] + \
         [f'ngưỡng thấp P{x}' for x in LOW_CANDS] + [f'ngưỡng cao P{x}' for x in HIGH_CANDS] + \
@@ -937,9 +1015,17 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     tests['multiple'] = multiple
 
     cfg = dict(CONFIG); cfg['primary_metric'] = primary; cfg['default_valuation'] = primary; cfg['units'] = {'prob': 'fraction', 'ret': 'fraction', 'pct': 'percent'}; cfg['bootstrap'] = dict(CONFIG['bootstrap'], B=B)
+    cfg['min_obs_pct'] = dict(MIN_OBS_PCT)
+    cfg['horizon_rule'] = 'forward h tháng chỉ đủ kỳ khi có phiên >= ngày vào + h tháng (lịch); ngược lại pending, không điền số'
+    cfg['win_rel_rule'] = 'win_rel/excess chỉ tính trên quan sát có cả lợi suất ngành lẫn VN-Index; thiếu VN-Index thì loại khỏi mẫu (trigger: status no_benchmark, đếm riêng)'
+    cfg['pe_norm_rule'] = f'P/E chuẩn hóa > {PE_NM_MAX} (mẫu số < {100 / PE_NM_MAX:.1f}% vốn hóa) coi là N/M'
+    if key in PRIMARY_REASON:
+        cfg['primary_metric_reason'] = PRIMARY_REASON[key]
+    cfg['excluded_periods'] = {'months': sorted(excl), 'source': excl_note,
+                               'rule': 'tháng thuộc giai đoạn loại bị bỏ khỏi percentile gốc (chuỗi hiển thị vẫn giữ); mọi forward có cửa sổ [t, t+h] giao giai đoạn này bị loại khỏi kiểm định/trigger'} if excl else None
     cfg['buckets_scope'] = 'cửa sổ 60: mọi horizon, full + liquid; cửa sổ 36/120/exp: horizon 6 và 12, full'
 
-    series = {'dates': [str(d)[:7] if False else str(d) for d in mdates], 'pe': val['pe'], 'pb': val['pb'],
+    series = {'dates': [str(d)[:7] if False else str(d) for d in mdates], 'pe': val_raw['pe'], 'pb': val_raw['pb'],
               'ey': to_arr(mo['ey']) if mo.get('ey') else None, 'pe_pos': to_arr(mo['pe_pos']) if mo.get('pe_pos') else None,
               'pe_median': to_arr(mo['pe_median']) if mo.get('pe_median') else None,
               'roll': {m: {w: {k: (v if k != 'pct' else v) for k, v in roll[m][w].items()} for w in WINDOWS} for m in ('pe', 'pb')},
@@ -947,8 +1033,10 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
               'fwd': {str(h): fwd[h] for h in H_LIST}, 'fwd_ex': {str(h): fwd_ex[h] for h in H_LIST}, 'px': px_m, 'vni': vni_m}
     for k in ('loss_ratio', 'loss_mcap_ratio', 'neg_equity_mcap_ratio', 'roe_agg', 'pe_norm', 'pe_norm_cov', 'pb_resid', 'pb_resid_r2', 'pb_just', 'pe_rel', 'pb_rel'):
         if mo.get(k) is not None:
-            series[k] = to_arr(mo[k])
-    out = {'schema': 1, 'key': key, 'label': inp.get('label'), 'methodology_version': METHODOLOGY, 'built_at': built_at, 'asof': asof, 'config': cfg,
+            a = to_arr(mo[k])
+            series[k] = np.where(a > PE_NM_MAX, np.nan, a) if k == 'pe_norm' else a
+    series['excluded'] = [str(d)[:7] for d, e in zip(mdates, exm) if e]
+    out = {'window_note': window_note, 'schema': 1, 'key': key, 'label': inp.get('label'), 'methodology_version': METHODOLOGY, 'built_at': built_at, 'asof': asof, 'config': cfg,
            'sources': inp.get('sources'), 'snapshot': snap, 'series': series, 'buckets': buckets, 'correction': correction, 'scatter': scatter,
            'qreg': qreg, 'joint': joint, 'event_study': event, 'oos': oos, 'tests': tests, 'fundamental': fundamental, 'data_quality': dq}
     for k in ('methods', 'metric_catalog'):
@@ -957,13 +1045,22 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     # ---- v2: trigger, ngưỡng, mô hình, chiến lược, attribution (module riêng; lỗi không làm hỏng phần v1)
     try:
         import valuation_triggers as vt
-        extra = {k: to_arr(mo[k]) for k in ('pe_norm', 'pb_resid', 'pe_rel', 'pb_rel') if mo.get(k) is not None and np.isfinite(to_arr(mo[k])).sum() >= 48}
+        extra = {}
+        for k in ('pe_norm', 'pb_resid', 'pe_rel', 'pb_rel'):
+            if mo.get(k) is None:
+                continue
+            a = to_arr(mo[k])
+            if k == 'pe_norm':
+                a = np.where(a > PE_NM_MAX, np.nan, a)
+            a = np.where(exm, np.nan, a)
+            if np.isfinite(a).sum() >= 48:
+                extra[k] = a
         pc2 = {'pe': pcts['pe']['60'], 'pb': pcts['pb']['60']}
         for k, a in extra.items():
             pc2[k] = rolling_stats(a, 60, 36)['pct']
         ctx = {'key': key, 'primary': primary, 'mdates': mdates, 'T': T, 'didx': didx, 'dates': dates, 'px': px, 'vni': vni, 'px_m': px_m, 'vni_m': vni_m,
                'tr_m': to_arr(dd['tr'])[didx] if dd.get('tr') else None, 'val': val, 'pcts': pc2, 'fwd': fwd, 'fwd_ex': fwd_ex, 'path': path, 'hit': hit,
-               'cens': cens, 'roe': roe, 'eps_g': g, 'mcap': to_arr(mo['mcap']) if mo.get('mcap') else px_m,
+               'cens': cens, 'h_ok': h_ok, 'h_excl': h_excl, 'roe': roe, 'eps_g': g, 'mcap': to_arr(mo['mcap']) if mo.get('mcap') else px_m,
                'n_const': to_arr(mo['n_const']) if mo.get('n_const') else None,
                'top1': to_arr(mo['top1_mcap_share']) if mo.get('top1_mcap_share') else None, 'seed': seed, 'B': B}
         out.update(vt.build_v2(ctx))

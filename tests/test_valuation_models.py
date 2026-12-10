@@ -57,6 +57,18 @@ class Tests(unittest.TestCase):
         T = 30; ctx = {'T': T, 'mcap': np.full(T, 100.), 'val': {'pe': np.where(np.arange(T) == 15, -5.0, 10.0)}, 'px_m': np.full(T, 100.), 'tr_m': None}
         self.assertEqual(vm._decomp(ctx, 3, 12), {'excluded': 'nm'})
 
+class MomentumTests(unittest.TestCase):
+    def test_cycle_features_use_momentum_states(self):
+        T = 8
+        ctx = {'T': T, 'px_m': np.linspace(100, 110, T), 'vni_m': np.linspace(100, 105, T), 'pcts': {'pe': np.full(T, 50.0), 'pb': np.full(T, 50.0)},
+               'eps_g': np.zeros(T), 'roe': np.full(T, .1), 'cycle': np.array(['accel', 'stable', 'decel', None, 'accel', 'decel', 'stable', 'accel'], dtype=object),
+               'cycle_mode': 'momentum'}
+        X, names = vm.build_features(ctx)['cycle']
+        self.assertEqual(names, ['phase_stable', 'phase_decel']); self.assertEqual(X.shape, (T, 2))
+        self.assertTrue(np.isnan(X[3]).all()); self.assertEqual(list(X[0]), [0, 0]); self.assertEqual(list(X[2]), [0, 1])
+        ctx['cycle_mode'] = 'cycle'; ctx['cycle'] = np.array(['recovery'] * T, dtype=object)
+        self.assertEqual(vm.build_features(ctx)['cycle'][0].shape, (T, 3))
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -63,6 +63,14 @@ def test_norm_earnings_negative_sum_is_null_and_smooths_loss_year():
     assert pe is None
 
 
+def test_pe_norm_blocked_when_denominator_tiny():
+    h = np.array([[0.002], [0.002], [0.002]])       # mẫu số 0,002 so với vốn hóa 100 -> 50000x vô nghĩa
+    assert vf.norm_earnings_agg([100.0], h)[0] is None
+    assert vf.norm_earnings_agg([100.0], np.array([[0.6]] * 3))[0] is not None      # 166x còn <= 200
+    r = vf.factors_from_ratios([100.0] * 36, [50000.0] * 36, [2.0] * 36, [0.1] * 36)
+    assert all(v is None for v in r['pe_norm'])
+
+
 def test_norm_earnings_uses_only_given_history():
     # P/E chuẩn hóa tại t không đổi nếu thay đổi dữ liệu SAU t (hàm không nhận dữ liệu tương lai)
     h = np.array([[10.0], [10.0], [10.0]])

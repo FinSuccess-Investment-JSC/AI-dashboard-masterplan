@@ -28,6 +28,10 @@ EXPIRY = {'T1': 6, 'T2': 6, 'T3': 6, 'T4': 6}
 FAV = {'T1': 1, 'T2': 1, 'T3': -1, 'T4': -1}  # chiều kỳ vọng của excess
 GOOD = {'recovery', 'expansion'}
 BAD = {'slowdown', 'contraction'}
+# Chế độ momentum (đăng ký trước): accel ~ cải thiện, decel ~ xấu đi, stable trung tính.
+# T2 = (decel|stable) -> accel; T4 = (accel|stable) -> decel.
+MOM_FROM = {'T2': {'decel', 'stable'}, 'T4': {'accel', 'stable'}}
+MOM_TO = {'T2': {'accel'}, 'T4': {'decel'}}
 KEY_H = (6, 12)
 MIN_MONTHS_EXPL, MIN_MONTHS_ROBUST = 60, 120
 MIN_EP_EXPL, MIN_EP_ROBUST = 5, 10
@@ -47,23 +51,27 @@ def by_adjust(p):
     return np.minimum(1.0, vb.bh(p) * c)
 
 
-def load_cycle(key, mdates):
-    """Nhãn pha chu kỳ PIT theo tháng từ scripts/valuation_cycle_join.py (agent C). Trả (mảng str|None, ghi chú) hoặc (None, lý do)."""
+def load_cycle(key, mdates, with_mode=False):
+    """Nhãn chu kỳ PIT theo tháng từ valuation_cycle_join (ghép khóa/view theo CYCLE_MAP, known <= ngày định giá từng tháng).
+    Trả (mảng str|None, ghi chú) hoặc (None, lý do); with_mode=True trả thêm chế độ ('cycle'|'momentum'|None) ở phần tử thứ 3."""
+    def ret(a, n, m=None):
+        return (a, n, m) if with_mode else (a, n)
     try:
         import valuation_cycle_join as vcj  # noqa: PLC0415
     except ImportError:
-        return None, 'cycle chưa sẵn sàng (chưa có scripts/valuation_cycle_join.py)'
+        return ret(None, 'cycle chưa sẵn sàng (chưa có scripts/valuation_cycle_join.py)')
     try:
-        lab = vcj.cycle_labels_monthly(key)
+        meta = vcj.cycle_meta(key, [str(d) for d in mdates])
     except Exception as e:  # noqa: BLE001
-        return None, f'cycle lỗi: {type(e).__name__}: {e}'
+        return ret(None, f'cycle lỗi: {type(e).__name__}: {e}')
+    lab = meta.get('labels')
     if not lab:
-        return None, 'cycle chưa sẵn sàng (không có nhãn cho ngành này)'
+        return ret(None, f"cycle chưa sẵn sàng ({meta.get('note') or 'không có nhãn cho ngành này'})")
     arr = np.array([lab.get(str(d)[:7]) for d in mdates], dtype=object)
     arr = np.array([str(v).lower() if v is not None else None for v in arr], dtype=object)
     if sum(v is not None for v in arr) < 12:
-        return None, 'cycle chưa sẵn sàng (quá ít nhãn)'
-    return arr, 'valuation_cycle_join.cycle_labels_monthly'
+        return ret(None, 'cycle chưa sẵn sàng (quá ít nhãn)')
+    return ret(arr, f"valuation_cycle_join: {meta.get('cycle_key')}/{meta.get('view')} (mode={meta.get('mode')})", meta.get('mode'))
 
 
 def months_between(a, b):
@@ -132,7 +140,7 @@ def detect_cross(pct, thr, side, cooldown, hyst=HYST):
     return ev, blocked
 
 
-def detect_cycle_events(kind, pct, thr_lo, thr_hi, cycle, eps_g, px_m, vni_m, cooldown):
+def detect_cycle_events(kind, pct, thr_lo, thr_hi, cycle, eps_g, px_m, vni_m, cooldown, momentum=False):
     """T2/T4: chuyển pha chu kỳ + điều kiện định giá gần đây + xác nhận cơ bản/giá. Cần nhãn chu kỳ PIT."""
     T = len(pct); ev = []; last = -10 ** 6
     for t in range(3, T):
@@ -142,12 +150,13 @@ def detect_cycle_events(kind, pct, thr_lo, thr_hi, cycle, eps_g, px_m, vni_m, co
         w = pct[max(0, t - 6):t + 1]; w = w[np.isfinite(w)]
         if not len(w):
             continue
+        frm, to = (MOM_FROM[kind], MOM_TO[kind]) if momentum else ((BAD, GOOD) if kind == 'T2' else (GOOD, BAD))
         if kind == 'T2':
-            if not (c0 in BAD and c1 in GOOD) or not np.isfinite(thr_lo[t]) or w.min() > thr_lo[t] + HYST:
+            if not (c0 in frm and c1 in to) or not np.isfinite(thr_lo[t]) or w.min() > thr_lo[t] + HYST:
                 continue
             ok = np.isfinite(eps_g[t]) and np.isfinite(eps_g[t - 3]) and eps_g[t] > eps_g[t - 3]
         else:
-            if not (c0 in GOOD and c1 in BAD) or not np.isfinite(thr_hi[t]) or w.max() < thr_hi[t] - HYST:
+            if not (c0 in frm and c1 in to) or not np.isfinite(thr_hi[t]) or w.max() < thr_hi[t] - HYST:
                 continue
             a = px_m[t] / px_m[t - 3] - 1 if px_m[t - 3] > 0 else np.nan; b = vni_m[t] / vni_m[t - 3] - 1 if vni_m[t - 3] > 0 else np.nan
             ok = np.isfinite(a) and np.isfinite(b) and a < b
@@ -178,8 +187,16 @@ def make_event(kind, t, ctx, thr_lo, thr_hi, src_lo, src_hi, pct):
     thr = thr_lo[t] if low else thr_hi[t]; src = src_lo[t] if low else src_hi[t]
     fwd = {}
     for h in H_LIST:
+        hx = ctx.get('h_excl', {}).get(h)
+        if hx is not None and hx[t]:
+            fwd[str(h)] = {'status': 'excluded'}      # cửa sổ giao giai đoạn loại khỏi backtest (cờ exclude_from_backtest của chu kỳ)
+            continue
         if t + h >= T or not np.isfinite(ctx['fwd'][h][t]):
-            fwd[str(h)] = {'status': 'pending'}
+            fwd[str(h)] = {'status': 'pending'}       # chưa đủ kỳ: cần phiên >= ngày vào + h tháng
+            continue
+        if not np.isfinite(ctx['fwd_ex'][h][t]):
+            fwd[str(h)] = {'ret': float(ctx['fwd'][h][t]), 'ex': None, 'mdd': _f(ctx['path'][h][1][t]), 'entry_dd': _f(ctx['path'][h][0][t]),
+                           'status': 'no_benchmark'}  # thiếu VN-Index: loại khỏi mẫu win_rel/excess, đếm riêng (n_no_benchmark)
             continue
         fwd[str(h)] = {'ret': float(ctx['fwd'][h][t]), 'ex': float(ctx['fwd_ex'][h][t]), 'mdd': _f(ctx['path'][h][1][t]), 'entry_dd': _f(ctx['path'][h][0][t]),
                        'status': 'ok'}
@@ -234,7 +251,9 @@ def type_stats(kind, ev_t, events_by_t, ctx, months, rng, B):
         ind = independent(ok_t, h)
         exs = np.array([events_by_t[t]['fwd'][str(h)]['ex'] for t in ind]); allex = np.array([events_by_t[t]['fwd'][str(h)]['ex'] for t in ok_t])
         valid = np.isfinite(ctx['fwd_ex'][h]); base = float((d * ctx['fwd_ex'][h][valid] > 0).mean()) if valid.any() else None
-        row = {'n_ok': len(ok_t), 'n_episodes': len(ind), 'base_win': base}
+        row = {'n_ok': len(ok_t), 'n_episodes': len(ind), 'base_win': base,
+               'n_no_benchmark': sum(1 for t in ev_t if events_by_t[t]['fwd'][str(h)]['status'] == 'no_benchmark'),
+               'n_excluded': sum(1 for t in ev_t if events_by_t[t]['fwd'][str(h)]['status'] == 'excluded')}
         if len(ok_t):
             row['median_ex'] = float(np.median(allex)); row['mean_ex'] = float(allex.mean())
             row['win_rel'] = float((d * allex > 0).mean())
@@ -387,13 +406,13 @@ def build_v2(ctx):
     import valuation_models as vm  # noqa: PLC0415
     rng = np.random.default_rng(ctx['seed'] + 7919); B = ctx['B']; T = ctx['T']; primary = ctx['primary']
     pct = ctx['pcts'][primary]; ex6 = ctx['fwd_ex'][6]
-    cyc, cyc_note = load_cycle(ctx['key'], ctx['mdates']); ctx['cycle'] = cyc
+    cyc, cyc_note, cyc_mode = load_cycle(ctx['key'], ctx['mdates'], with_mode=True); ctx['cycle'] = cyc; ctx['cycle_mode'] = cyc_mode
     months = int(np.isfinite(pct).sum())
     thr_lo, thr_hi, src_lo, src_hi = threshold_series(pct, ex6, 6)
 
     ev1, b1 = detect_cross(pct, thr_lo, 'low', COOLDOWN['T1']); ev3, b3 = detect_cross(pct, thr_hi, 'high', COOLDOWN['T3'])
-    ev2 = detect_cycle_events('T2', pct, thr_lo, thr_hi, cyc, ctx['eps_g'], ctx['px_m'], ctx['vni_m'], COOLDOWN['T2']) if cyc is not None else []
-    ev4 = detect_cycle_events('T4', pct, thr_lo, thr_hi, cyc, ctx['eps_g'], ctx['px_m'], ctx['vni_m'], COOLDOWN['T4']) if cyc is not None else []
+    ev2 = detect_cycle_events('T2', pct, thr_lo, thr_hi, cyc, ctx['eps_g'], ctx['px_m'], ctx['vni_m'], COOLDOWN['T2'], cyc_mode == 'momentum') if cyc is not None else []
+    ev4 = detect_cycle_events('T4', pct, thr_lo, thr_hi, cyc, ctx['eps_g'], ctx['px_m'], ctx['vni_m'], COOLDOWN['T4'], cyc_mode == 'momentum') if cyc is not None else []
     idx_by = {'T1': ev1, 'T2': ev2, 'T3': ev3, 'T4': ev4}
     events = []; by_t = {}
     for kind, idxs in idx_by.items():
@@ -462,7 +481,9 @@ def build_v2(ctx):
     # ---- evidence tổng
     order = ['Insufficient Evidence', 'Exploratory', 'Out-of-sample Tested', 'Validated']
     best = max((stats[k].get('class', 'Insufficient Evidence') for k in stats), key=order.index)
-    cls = best if nvalid else (best if best != 'Validated' else 'Out-of-sample Tested')
+    # không có ngưỡng nào được xác nhận (BH + Reality Check + ổn định lân cận) -> tổng thể không vượt 'Exploratory' (một loại trigger riêng lẻ
+    # có thể 'Out-of-sample Tested' nhưng vùng định giá vẫn chỉ mô tả); lớp từng loại nằm ở by_type
+    cls = best if nvalid else (best if order.index(best) <= order.index('Exploratory') else 'Exploratory')
     reasons = [f'Chuỗi percentile 60T chỉ có {months} tháng (ưu tiên >= {MIN_MONTHS_ROBUST} cho kết luận bền; >= {MIN_MONTHS_EXPL} cho exploratory).']
     for k in ('T1', 'T2', 'T3', 'T4'):
         s = stats[k]
@@ -478,14 +499,14 @@ def build_v2(ctx):
     rules['T1'].update(definition=f'percentile 60T của chỉ số chính cắt xuống <= ngưỡng thấp (fit từ dữ liệu đến t theo lift_rel nếu đạt n>={FIT_MIN_N}, episode>={FIT_MIN_EP}, lift>={FIT_MIN_LIFT}; không thì P{PRE["low"]} đăng ký trước); armed lại khi percentile > ngưỡng+{HYST}', thr_candidates=LOW_CANDS, blocked_by_cooldown=b1)
     rules['T3'].update(definition=f'percentile 60T cắt lên >= ngưỡng cao (fit tương tự, mặc định P{PRE["high"]}); armed lại khi percentile < ngưỡng-{HYST}', thr_candidates=HIGH_CANDS, blocked_by_cooldown=b3)
     rules['T2'].update(definition='trong 6 tháng gần nhất percentile <= ngưỡng thấp+hysteresis, pha chu kỳ PIT chuyển từ slowdown/contraction sang recovery/expansion, EPS yoy cao hơn 3 tháng trước',
-                       requires='cycle PIT', available=cyc is not None)
+                       requires='cycle PIT', available=cyc is not None, momentum_rule='chế độ momentum: chuyển (decel|stable) -> accel')
     rules['T4'].update(definition='trong 6 tháng gần nhất percentile >= ngưỡng cao-hysteresis, pha chu kỳ chuyển từ recovery/expansion sang slowdown/contraction, giá ngành 3T yếu hơn VN-Index (chỉ số giá)',
-                       requires='cycle PIT', available=cyc is not None)
+                       requires='cycle PIT', available=cyc is not None, momentum_rule='chế độ momentum: chuyển (accel|stable) -> decel')
     thr_hist = [[str(ctx['mdates'][t])[:7], thr_lo[t], src_lo[t], thr_hi[t], src_hi[t]] for t in range(T) if np.isfinite(thr_lo[t]) and (t == 0 or not np.isfinite(thr_lo[t - 1]) or (thr_lo[t], thr_hi[t]) != (thr_lo[t - 1], thr_hi[t - 1]))]
     triggers = {'rules': rules, 'events': events, 'by_type': stats, 'event_paths': paths, 'threshold_history': thr_hist,
                 'cycle_source': cyc_note,
                 'notes': ['Ngưỡng tại mỗi tháng t chỉ fit từ nhãn forward 6T đã hoàn tất (s <= t-6); threshold_history = [tháng, ngưỡng thấp, nguồn, ngưỡng cao, nguồn] mỗi khi đổi.',
-                          'fwd.status = pending khi t+h vượt dữ liệu: không điền số. status của sự kiện là nhãn hậu kiểm.',
+                          'fwd.status = pending khi chưa có phiên >= ngày vào + h tháng (không điền số); excluded khi cửa sổ giao giai đoạn loại khỏi backtest (cờ chu kỳ, vd Covid hàng không); no_benchmark khi thiếu VN-Index: loại khỏi mẫu win_rel/excess và đếm riêng ở by_h.n_no_benchmark. status của sự kiện là nhãn hậu kiểm.',
                           'win_rel trong by_type = tỷ lệ sự kiện (độc lập, cách >= h tháng) đi đúng chiều kỳ vọng (T1/T2: excess>0; T3/T4: excess<0); base_win = tần suất vô điều kiện cùng chiều; excess = chênh tuyệt đối đ.p. với VN-Index chỉ số giá.',
                           'class: Insufficient (<60 tháng hoặc <5 episode) / Exploratory / Out-of-sample Tested (ngưỡng PIT, >=5 episode) / Validated (>=120 tháng, >=10 episode, CI>baseline, BH<0,05, hai nửa cùng chiều).']}
     thresholds = {'primary_metric': primary, 'primary_h': 6, 'tables': tables,

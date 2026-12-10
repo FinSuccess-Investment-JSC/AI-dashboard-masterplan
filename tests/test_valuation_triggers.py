@@ -85,6 +85,28 @@ class Tests(unittest.TestCase):
         self.assertIsNone(out['data_quality'].get('v2_error'))
         self.assertIn(out['evidence']['class'], ('Insufficient Evidence', 'Exploratory'))
 
+class MomentumTests(unittest.TestCase):
+    def test_momentum_t2_t4_transitions(self):
+        T = 12; pct = np.full(T, 10.0); thr = np.full(T, 20.0); thr_hi = np.full(T, 80.0)
+        cyc = np.array(['decel'] * 5 + ['stable'] + ['accel'] * 6, dtype=object)
+        eps = np.linspace(0, 1, T); px = np.linspace(100, 90, T); vni = np.linspace(100, 110, T)
+        self.assertEqual(vt.detect_cycle_events('T2', pct, thr, thr_hi, cyc, eps, px, vni, 3, momentum=True), [6])   # stable -> accel
+        self.assertEqual(vt.detect_cycle_events('T2', pct, thr, thr_hi, cyc, eps, px, vni, 3, momentum=False), [])   # nhãn momentum không phải GOOD/BAD của 4 pha
+        pct2 = np.full(T, 90.0); cyc2 = np.array(['accel'] * 5 + ['stable'] + ['decel'] * 6, dtype=object)
+        self.assertEqual(vt.detect_cycle_events('T4', pct2, thr, thr_hi, cyc2, eps, px, vni, 3, momentum=True), [6])
+
+    def test_load_cycle_momentum_sector(self):
+        md = np.array(['2024-01-31', '2024-02-29'] + [f'2025-{m:02d}-28' for m in range(1, 13)], dtype='datetime64[D]')
+        arr, note, mode = vt.load_cycle('sugar', md, with_mode=True)
+        self.assertEqual(mode, 'momentum'); self.assertIsNotNone(arr)
+        self.assertTrue(set(v for v in arr if v) <= {'accel', 'stable', 'decel'})
+
 
 if __name__ == '__main__':
     unittest.main()
+
+
+def test_overall_evidence_capped_without_validated_threshold():
+    """Không có ngưỡng validated -> lớp tổng thể tối đa Exploratory, dù một loại trigger đạt Out-of-sample Tested."""
+    src = open('scripts/valuation_triggers.py', encoding='utf-8').read()
+    assert "order.index(best) <= order.index('Exploratory')" in src

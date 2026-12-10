@@ -16,6 +16,11 @@ REFIT = 3
 LAMBDA = 1.0
 MIN_TEST = 24
 PHASES = ('recovery', 'expansion', 'slowdown', 'contraction')
+MOM_PHASES = ('accel', 'stable', 'decel')   # chế độ momentum (dummy gốc = accel); ngành momentum không có 4 pha
+
+
+def cycle_states(ctx):
+    return MOM_PHASES if ctx.get('cycle_mode') == 'momentum' else PHASES
 MODEL_DEF = {
     'M0': ('Baseline vô điều kiện', []),
     'M1': ('Định giá (percentile 60T P/E, P/B)', ['val']),
@@ -39,13 +44,13 @@ def build_features(ctx):
         m6[6:] = (px[6:] / px[:-6] - 1) - (vn[6:] / vn[:-6] - 1)
         m12[12:] = (px[12:] / px[:-12] - 1) - (vn[12:] / vn[:-12] - 1)
     groups['price'] = (np.column_stack([m6, m12]), ['ex_mom_6m', 'ex_mom_12m'])
-    cyc = ctx.get('cycle')
+    cyc = ctx.get('cycle'); st = cycle_states(ctx)
     if cyc is not None:
-        D = np.full((T, 3), np.nan)
+        D = np.full((T, len(st) - 1), np.nan)
         for t in range(T):
-            if cyc[t] in PHASES:
-                D[t] = [float(cyc[t] == p) for p in PHASES[1:]]
-        groups['cycle'] = (D, [f'phase_{p}' for p in PHASES[1:]])
+            if cyc[t] in st:
+                D[t] = [float(cyc[t] == p) for p in st[1:]]
+        groups['cycle'] = (D, [f'phase_{p}' for p in st[1:]])
     return groups
 
 
@@ -166,7 +171,7 @@ def build_models(ctx):
 STRAT_RULES = {
     'bh': 'Mua và nắm giữ chỉ số giá ngành từ ngày bắt đầu chung',
     'val': 'Nắm ngành khi percentile 60T chỉ số chính <= P50 (rẻ hơn trung vị của chính nó), ngược lại tiền mặt',
-    'val_cycle': 'val và pha chu kỳ PIT khác contraction',
+    'val_cycle': 'val và pha chu kỳ PIT khác contraction (ngành momentum: khác decel)',
     'val_cycle_mom': 'val_cycle và lợi suất giá ngành 6T > 0',
 }
 
@@ -183,7 +188,7 @@ def build_strategy(ctx):
         return dict(base, verdict='insufficient', why='không có percentile')
     start = first
     if cyc is not None:
-        fc = next((i for i in range(T) if cyc[i] in PHASES), None)
+        fc = next((i for i in range(T) if cyc[i] in cycle_states(ctx)), None)
         start = max(start, fc) if fc is not None else start
     if start >= T - 12:
         return dict(base, verdict='insufficient', why='lịch sử sau ngày bắt đầu chung quá ngắn')
@@ -191,7 +196,8 @@ def build_strategy(ctx):
     cheap = np.where(np.isfinite(pct), (pct <= 50).astype(float), 0.0)
     sig['val'] = np.where(np.arange(T) >= start, cheap, np.nan)
     if cyc is not None:
-        noc = np.array([0.0 if c == 'contraction' or c is None else 1.0 for c in cyc])
+        bad = 'decel' if ctx.get('cycle_mode') == 'momentum' else 'contraction'   # momentum: loại tháng decel
+        noc = np.array([0.0 if c == bad or c is None else 1.0 for c in cyc])
         mom = np.zeros(T); mom[6:] = (px_m[6:] > px_m[:-6]).astype(float)
         sig['val_cycle'] = np.where(np.arange(T) >= start, cheap * noc, np.nan)
         sig['val_cycle_mom'] = np.where(np.arange(T) >= start, cheap * noc * mom, np.nan)
@@ -237,7 +243,7 @@ def build_strategy(ctx):
 def _decomp(ctx, t, h):
     """Phân rã vốn hóa tổng hợp t -> t+h: (1+r) = (1+g)(1+m); r = g + m + g*m. g = thay đổi LNST TTM tổng hợp (gồm số cổ phiếu/rổ), m = thay đổi P/E."""
     T = ctx['T']
-    if t + h >= T:
+    if t + h >= T or (ctx.get('h_ok') is not None and not ctx['h_ok'][h][t]):
         return None
     mc0, mc1 = ctx['mcap'][t], ctx['mcap'][t + h]; pe0, pe1 = ctx['val']['pe'][t], ctx['val']['pe'][t + h]
     if not all(np.isfinite(v) and v > 0 for v in (mc0, mc1, pe0, pe1)):
@@ -277,7 +283,7 @@ def build_attribution(ctx, events_by_t, h=12):
     by_zone['all'] = _agg([_decomp(ctx, t, h) for t in range(T - h) if np.isfinite(pct[t])], top1[[t for t in range(T - h) if np.isfinite(pct[t])]] if top1 is not None else None)
     by_trigger = {}
     for k, ev in (events_by_t or {}).items():
-        idx = [t for t in sorted(ev) if t + h < T]
+        idx = [t for t in sorted(ev) if t + h < T and (ctx.get('h_ok') is None or ctx['h_ok'][h][t])]
         by_trigger[k] = _agg([_decomp(ctx, t, h) for t in idx], top1[idx] if top1 is not None and idx else None)
         by_trigger[k]['n_pending'] = len(ev) - len(idx)
     nc = ctx.get('n_const')

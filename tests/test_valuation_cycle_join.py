@@ -116,7 +116,44 @@ class CellTests(unittest.TestCase):
         j, lab = vcj.build_joint(inp, 'x', pct, pct, pct, labs, 'momentum', B=100)
         self.assertFalse(j['matrix_applicable']); self.assertEqual(j['cycle_states'], vcj.MOMENTUM_STATES)
         self.assertEqual(len(lab), T)
-        self.assertEqual([h for h in j['hypotheses'] if h['id'] == 'H1'][0]['verdict'], 'not_applicable')
+        self.assertNotEqual([h for h in j['hypotheses'] if h['id'] == 'H1'][0]['verdict'], 'not_applicable')   # momentum: H1 dùng accel/decel
+        self.assertIn('accel', j['momentum_mapping'])
+
+class MappingTests(unittest.TestCase):
+    def test_every_input_key_has_explicit_map_to_existing_view(self):
+        keys = [p.stem for p in (vcj.ROOT / 'data/valuation-backtest/input').glob('*.json')]
+        self.assertTrue(keys)
+        for k in keys:
+            self.assertIn(k, vcj.CYCLE_MAP, k)
+            meta = vcj.cycle_meta(k)
+            self.assertTrue(meta['labels'], f'{k}: {meta.get("note")}')
+
+    def test_momentum_no_phase_view_still_labels(self):
+        meta = vcj.cycle_meta('sugar')
+        self.assertEqual(meta['mode'], 'momentum')
+        self.assertTrue(set(meta['labels'].values()) - {None} <= set(vcj.MOMENTUM_STATES))
+        self.assertTrue(any(v for v in meta['labels'].values()))
+
+    def test_seafood_uses_pang_view(self):
+        meta = vcj.cycle_meta('seafood')
+        self.assertEqual(meta['view'], 'pang'); self.assertTrue(meta['labels'])
+
+    def test_explicit_args_override_map(self):
+        self.assertEqual(vcj.resolve_cycle('seafood', view='shrimp')[1], 'shrimp')
+
+    def test_basket_note_reports_differences(self):
+        b = vcj._basket_note({'constituents': {'A': {}, 'B': {}, 'C': {}}}, {'view_tickers': ['A', 'B', 'D']})
+        self.assertEqual(b['only_valuation'], ['C']); self.assertEqual(b['only_cycle'], ['D']); self.assertFalse(b['same'])
+
+    def test_joint_excludes_covid_months_and_incomplete_horizon(self):
+        from test_valuation_backtest import make_input  # noqa: PLC0415
+        inp = make_input(T=120); mdates = np.array(inp['monthly']['dates'], dtype='datetime64[D]')
+        months = [str(d)[:7] for d in mdates]
+        labs = {m: 'expansion' for m in months}
+        pct = vb.rolling_stats(np.exp(np.cumsum(np.random.default_rng(3).normal(0, .05, 120))), 60, 36)['pct']
+        j, lab = vcj.build_joint(inp, 'x', pct, pct, pct, labs, 'cycle', B=100, excluded=set(months[70:80]))
+        self.assertTrue(all(lab[i] is None for i in range(70, 80)))
+        self.assertEqual(j['cycle_pit']['excluded_months'], months[70:80])
 
 
 if __name__ == '__main__':

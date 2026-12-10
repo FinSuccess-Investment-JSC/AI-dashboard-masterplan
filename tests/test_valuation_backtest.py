@@ -113,6 +113,36 @@ class Tests(unittest.TestCase):
         r = vb.ar1_halflife(x); self.assertTrue(0 < r['phi'] < 1 and r['half_life'] > 0)
         self.assertIsNone(vb.ar1_halflife(1.05 ** np.arange(100.) + np.sin(np.arange(100.)))['half_life'])
 
+class HorizonAndPolicyTests(unittest.TestCase):
+    def test_horizon_needs_session_after_entry_plus_h_months(self):
+        md = np.array(['2026-05-29', '2026-06-30', '2026-07-31', '2026-08-31', '2026-09-30', '2026-10-30', '2026-11-30', '2026-12-08'], dtype='datetime64[D]')
+        ok = vb.horizon_ok(md, 6)
+        self.assertTrue(ok[0])                    # 29/05 + 6T = 29/11 <= 30/11
+        self.assertFalse(ok[1])                   # 30/06 + 6T = 30/12 > 08/12: chưa đủ kỳ (pending)
+        self.assertFalse(vb.horizon_ok(md, 1)[-1])
+        self.assertFalse(vb.horizon_ok(md, 1)[-2])   # 30/11 + 1T = 30/12 > 08/12
+
+    def test_horizon_excluded_window_dropped(self):
+        md = np.array(['2020-01-31', '2020-02-28', '2020-03-31', '2020-04-30', '2020-05-29', '2020-06-30'], dtype='datetime64[D]')
+        ok = vb.horizon_ok(md, 1, excluded={'2020-03'})
+        self.assertEqual(list(ok), [True, False, False, True, True, False])
+
+    def test_aviation_primary_pb_with_reason_and_covid_excluded(self):
+        self.assertIn('aviation', vb.PRIMARY_PB); self.assertIn('aviation', vb.PRIMARY_REASON)
+        ex, note = vb.cycle_exclusions('aviation')
+        self.assertIn('2020-06', ex); self.assertNotIn('2019-12', ex); self.assertTrue(note)
+
+    def test_window_obs_and_note(self):
+        x = np.array([1, np.nan, 3, 4, 5.0]); self.assertEqual(list(vb.window_obs(x, 3)), [1, 1, 2, 2, 3])
+        out = vb.build_output(make_input(T=100), B=100)
+        self.assertIn('60T', out['window_note']); self.assertEqual(out['config']['min_obs_pct']['60'], 36)
+        self.assertIn('win_rel_rule', out['config'])
+
+    def test_last_partial_month_not_complete_in_output(self):
+        inp = make_input(T=100); inp['monthly']['dates'][-1] = str(np.datetime64(inp['monthly']['dates'][-1]) - np.timedelta64(20, 'D'))
+        out = vb.build_output(inp, B=100)
+        self.assertIsNone(out['series']['fwd']['6'][-1]); self.assertIsNone(out['series']['fwd']['6'][-6])
+
 
 if __name__ == '__main__':
     unittest.main()

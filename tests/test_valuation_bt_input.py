@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from build_valuation_bt_input import aggregate_valuation, avail_dates, growth_yoy, ttm_series  # noqa: E402
+from build_valuation_bt_input import aggregate_valuation, avail_dates, growth_yoy, pick_month_ends, top1_share, ttm_series  # noqa: E402
 
 
 def test_aggregate_is_sum_over_sum_not_mean_of_ratios():
@@ -68,3 +68,23 @@ def test_avail_falls_back_to_deadline_on_bulk_load():
     q = avail_dates(rows)
     assert all(src == 'deadline' for _, _, src in q.values())
     assert sorted(a for _, a, _ in q.values()) == ['2019-05-15', '2019-08-14', '2019-11-14', '2020-03-30']
+
+
+def _cal():
+    return [f'2024-03-{d:02d}' for d in (20, 21, 22, 25, 26, 27, 28, 29)] + ['2024-04-01', '2024-04-02']
+
+
+def test_month_end_in_mcap_gap_steps_back_to_covered_session():
+    cal = _cal()
+    gap = np.array([False, False, True, True, True, True, True, True, True, False])  # 22/03 - 01/04 thiếu vốn hóa
+    mi, nul, sh = pick_month_ends([7, 9], cal, gap)
+    assert nul == {0} and mi[1] == 9           # tháng 3: cả 5 phiên cuối đều lỗ hổng -> null
+    gap2 = gap.copy(); gap2[5] = False         # phiên 27/03 đủ độ phủ
+    mi, nul, sh = pick_month_ends([7, 9], cal, gap2)
+    assert mi[0] == 5 and not nul and sh == [{'month': '2024-03', 'from': '2024-03-29', 'to': '2024-03-27'}]
+
+
+def test_top1_share_and_empty():
+    s, j = top1_share([900.0, 50.0, float('nan'), 50.0])
+    assert math.isclose(s, 0.9) and j == 0
+    assert top1_share([float('nan')] * 3) == (None, None)

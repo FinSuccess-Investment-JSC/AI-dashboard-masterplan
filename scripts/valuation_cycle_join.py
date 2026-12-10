@@ -11,6 +11,12 @@ QUY TẮC PIT (nêu rõ, kiểm bằng tests/test_valuation_cycle_join.py):
 - Pha 'unclear' giữ nguyên trong nhãn tháng nhưng KHÔNG thuộc 4 trạng thái của ma trận (loại khỏi ô).
 - Chế độ momentum (ngành tăng trưởng cấu trúc, không ép 4 pha): nhãn = accel/stable/decel; ma trận 5x4 KHÔNG áp dụng
   đủ, chỉ tính 5x3 và đánh dấu `matrix_applicable=false`.
+- Chế độ momentum: view có no_phase=true (không ép 4 pha) VẪN có nhãn động lượng ở cột `momentum` của op.rows (kỳ đầu thiếu cửa sổ -> None).
+  Ghép dùng cùng quy tắc known/stale. Ánh xạ cho T2/T4/M2/M5/val_cycle (đăng ký trước, không fit): accel ~ cải thiện (GOOD), decel ~ xấu đi (BAD),
+  stable ~ trung tính. T2 = chuyển (decel|stable) -> accel; T4 = chuyển (accel|stable) -> decel; M2/M5 dùng dummy theo MOMENTUM_STATES (gốc = accel);
+  val_cycle = loại tháng decel. Ma trận định giá x động lượng là 5x3 (khóa joint5x4 giữ nguyên, trạng thái ở `cycle_states`).
+- Ghép khóa định giá -> (file chu kỳ, view) tường minh ở CYCLE_MAP (mọi khóa data/valuation-backtest/input/*.json phải có mặt, kiểm bởi test).
+  Rổ định giá và rổ chu kỳ có thể khác nhau; sai khác ghi ở joint5x4.cycle_pit.basket.
 GIỚI HẠN: giá trị gốc (GSO qua WiData) là phiên bản nạp 2026-12-09, có thể đã điều chỉnh so với số công bố lần đầu;
 `known` là ngày quy ước bảo thủ, không phải dấu thời gian thật. Builder dựng pha không có --as-of cho Điện; vì pha chỉ
 phụ thuộc g(p), g(p-lag) và known tăng đơn điệu theo kỳ (kiểm bởi `pit_audit`) nên cắt theo known tương đương dựng lại.
@@ -40,6 +46,22 @@ MIN_N = 20        # quy tắc định trước: ô có n < 20 quan sát (hợp l
 MIN_EP = 4
 STALE_MONTHS = 4
 CYCLE_ALIAS = {'power': 'power-cycle'}  # key định giá -> tên file chu kỳ nếu khác data/cycle/<key>.json
+# Bảng ánh xạ tường minh: khóa định giá -> (khóa file chu kỳ, view, lý do). Chọn trước, không theo kết quả backtest.
+CYCLE_MAP = {
+    'agri': ('agri', 'all', 'momentum'), 'auto': ('auto', 'all', None), 'aviation': ('aviation', 'all', None),
+    'beer': ('beer', 'all', 'momentum'), 'construction': ('construction', 'all', 'view tổng (rổ định giá gồm cả thầu và hạ tầng)'),
+    'dairy': ('dairy', 'all', 'momentum'), 'kcn': ('kcn', 'all', None), 'livestock': ('livestock', 'all', None),
+    'oil': ('oil', 'all', 'view tổng (thượng + hạ nguồn)'), 'pharma': ('pharma', 'all', 'momentum'), 'plastic': ('plastic', 'all', None),
+    'port': ('port', 'all', None), 'power': ('power', 'all', 'file data/power-cycle.json'), 'power_wi': ('power', 'all', 'cùng chu kỳ với power (data/power-cycle.json)'),
+    're': ('re', 'all', None), 'retail': ('retail', 'all', 'momentum'), 'ship': ('ship', 'all', 'view tổng'), 'steel': ('steel', 'all', 'view tổng'),
+    'sugar': ('sugar', 'all', 'momentum'), 'telecom': ('telecom', 'all', 'momentum'), 'textile': ('textile', 'all', None),
+    'fertilizer': ('fertilizer', 'all', None), 'fertilizer_wi': ('fertilizer', 'all', 'cùng chu kỳ với fertilizer'),
+    'rubber': ('rubber', 'all', None), 'rubber_wi': ('rubber', 'all', 'cùng chu kỳ với rubber'),
+    'chloralkali': ('chloralkali', 'all', None), 'chloralkali_wi': ('chloralkali', 'all', 'cùng chu kỳ với chloralkali'),
+    'seafood': ('seafood', 'pang', 'file chu kỳ không có view tổng, chỉ pang (VHC, ANV, IDI) và shrimp (FMC, CMX, MPC); chọn pang vì VHC+ANV chiếm phần lớn vốn hóa rổ '
+                                   'định giá và chuỗi pha dài hơn (131 so với 95 kỳ); rổ chu kỳ không phủ ASM'),
+}
+
 POOL_VAL = {'cheap': ['very_cheap', 'cheap'], 'neutral': ['neutral'], 'expensive': ['expensive', 'very_expensive']}
 POOL_CYC = {'up': ['recovery', 'expansion'], 'down': ['slowdown', 'contraction']}
 POOL_MOM = {'up': ['accel'], 'down': ['decel']}
@@ -63,11 +85,20 @@ def load_cycle(key, root=ROOT):
     return None, None
 
 
+def resolve_cycle(key, cycle_key=None, view=None):
+    """(khóa file chu kỳ, view, ghi chú) cho khóa định giá. Tham số tường minh thắng bảng CYCLE_MAP; khóa lạ -> (key, 'all', 'không có trong CYCLE_MAP')."""
+    ck, vw, why = CYCLE_MAP.get(key, (key, 'all', 'không có trong CYCLE_MAP (mặc định cùng khóa, view all)'))
+    return (cycle_key or ck), (view or (vw if not cycle_key else 'all')), why
+
+
 def _rows(cyc, view='all'):
     v = (cyc.get('views') or {}).get(view)
-    if not v or v.get('no_phase'):
+    momentum = cyc.get('mode') == 'momentum'
+    if not v or not (v.get('op') or {}).get('rows'):
         return None, None
-    return v['op']['rows'], ('momentum' if cyc.get('mode') == 'momentum' else 'cycle')
+    if v.get('no_phase') and not momentum:  # momentum: no_phase=true là ý định (không ép 4 pha), nhãn nằm ở cột momentum
+        return None, None
+    return v['op']['rows'], ('momentum' if momentum else 'cycle')
 
 
 def labels_from_rows(rows, mode, months, cutoffs=None, max_stale=STALE_MONTHS):
@@ -98,24 +129,28 @@ def pit_audit(rows):
             'pit_ok': not early and not back}
 
 
-def cycle_labels_monthly(key, asof_dates=None, view='all', max_stale=STALE_MONTHS, root=ROOT):
+def cycle_labels_monthly(key, asof_dates=None, view=None, max_stale=STALE_MONTHS, root=ROOT):
     """{YYYY-MM: phase} PIT. asof_dates: danh sách 'YYYY-MM-DD' (ngày quan sát từng tháng, mặc định cuối tháng).
     Trả {} nếu ngành không có chu kỳ/pha. Chế độ momentum trả accel/stable/decel. Xem docstring module cho quy tắc."""
     meta = cycle_meta(key, asof_dates, view, max_stale, root)
     return meta['labels']
 
 
-def cycle_meta(key, asof_dates=None, view='all', max_stale=STALE_MONTHS, root=ROOT):
-    cyc, path = load_cycle(key, root)
+def cycle_meta(key, asof_dates=None, view=None, max_stale=STALE_MONTHS, root=ROOT, cycle_key=None):
+    ck, view, why = resolve_cycle(key, cycle_key, view)
+    cyc, path = load_cycle(ck, root)
     if cyc is None:
-        return {'labels': {}, 'mode': None, 'source': None, 'note': 'Không có file chu kỳ'}
+        return {'labels': {}, 'mode': None, 'source': None, 'cycle_key': ck, 'view': view, 'note': 'Không có file chu kỳ'}
     rows, mode = _rows(cyc, view)
+    tick = sorted(((cyc.get('views') or {}).get(view) or {}).get('tickers') or [])
     if rows is None:
-        return {'labels': {}, 'mode': cyc.get('mode'), 'source': str(path.relative_to(root)).replace('\\', '/'), 'note': 'View không gán pha'}
+        return {'labels': {}, 'mode': cyc.get('mode'), 'source': str(path.relative_to(root)).replace('\\', '/'), 'cycle_key': ck, 'view': view,
+                'note': f'View {view} không có dòng pha/động lượng'}
     months = sorted({d[:7] for d in asof_dates}) if asof_dates else sorted({r['p'] for r in rows} | {_next(r['p']) for r in rows})
     cut = {d[:7]: d for d in asof_dates} if asof_dates else None
     labels = labels_from_rows(rows, mode, months, cut, max_stale)
-    return {'labels': labels, 'mode': mode, 'source': str(path.relative_to(root)).replace('\\', '/'), 'audit': pit_audit(rows)}
+    return {'labels': labels, 'mode': mode, 'source': str(path.relative_to(root)).replace('\\', '/'), 'audit': pit_audit(rows),
+            'cycle_key': ck, 'view': view, 'view_tickers': tick, 'map_note': why}
 
 
 def _next(m):
@@ -212,7 +247,7 @@ def _verdict(cmp, direction, min_ep_ok=True):
 
 
 # ---------------------------------------------------------------- ma trận chính
-def build_joint(inp, key, pct, pct_pe, pct_pb, cyc_labels, cyc_mode, B=5000, seed=20261210, extra=None):
+def build_joint(inp, key, pct, pct_pe, pct_pb, cyc_labels, cyc_mode, B=5000, seed=20261210, extra=None, meta=None, excluded=None):
     """Trả (joint5x4, series_cycle). pct* là percentile 0-100 theo tháng (đã PIT), căn mdates của inp.
     extra: {'pe_norm_pct': array|None} nếu agent A đã cung cấp."""
     rng = np.random.default_rng(seed)
@@ -226,15 +261,17 @@ def build_joint(inp, key, pct, pct_pe, pct_pb, cyc_labels, cyc_mode, B=5000, see
     months = [str(d)[:7] for d in mdates]
     momentum = cyc_mode == 'momentum'
     cstates = MOMENTUM_STATES if momentum else CYCLE_STATES
-    lab = [cyc_labels.get(m) for m in months]
+    excluded = set(excluded or ())
+    lab = [None if m in excluded else cyc_labels.get(m) for m in months]
     cyc_idx = np.array([cstates.index(x) if x in cstates else -1 for x in lab])
     vs = val_state_index(pct)
 
     ctxs = {}
     for h in HORIZONS:
-        ret = vb.forward_returns(px_m, h)
-        ex = vb.forward_excess(px_m, vni_m, h)
-        entry = vb.path_metrics(px, didx, h)[0]
+        okh = vb.horizon_ok(mdates, h, excluded)   # đủ kỳ (phiên >= vào + h tháng) và không giao giai đoạn loại
+        ret = np.where(okh, vb.forward_returns(px_m, h), np.nan)
+        ex = np.where(okh, vb.forward_excess(px_m, vni_m, h), np.nan)
+        entry = np.where(okh, vb.path_metrics(px, didx, h)[0], np.nan)
         ctxs[h] = _Ctx(ret, ex, entry, h, B, rng)
 
     cells, pooled3, pooled_ud, base = {}, {}, {}, {}
@@ -265,13 +302,16 @@ def build_joint(inp, key, pct, pct_pe, pct_pb, cyc_labels, cyc_mode, B=5000, see
 
     hyps = _hypotheses(inp, mo, ctxs, vs, cyc_idx, cstates, pct_pe, pct_pb, extra or {}, momentum, vsets, csets)
 
-    meta = cycle_meta(key, [str(d) for d in mdates])
+    meta = meta or cycle_meta(key, [str(d) for d in mdates])
     n_labeled = int((cyc_idx >= 0).sum())
     joint = {
         'val_states': VAL_STATES, 'cycle_states': cstates, 'horizons': HORIZONS, 'primary_horizon': PRIMARY_H,
         'matrix_applicable': not momentum,
-        'matrix_note': ('Ngành ở chế độ momentum (không ép 4 pha): ma trận 5x4 không áp dụng đủ; dùng 5x3 theo động lượng accel/stable/decel.'
-                        if momentum else None),
+        'matrix_note': ('Ngành ở chế độ momentum (không ép 4 pha): ma trận 5x4 không áp dụng đủ; dùng 5x3 theo động lượng accel/stable/decel '
+                        '(khóa joint5x4 giữ nguyên, các cột là cycle_states).' if momentum else None),
+        'momentum_mapping': ('accel ~ cải thiện (nhóm up, GOOD), decel ~ xấu đi (nhóm down, BAD), stable trung tính. T2 = (decel|stable)->accel; T4 = (accel|stable)->decel; '
+                             'M2/M5: dummy stable, decel (gốc accel); val_cycle: loại tháng decel; H1/H2/H3: recovery,expansion ~ accel và slowdown,contraction ~ decel.'
+                             if momentum else None),
         'definitions': {
             'val_state': 'percentile cuốn chiếu 60T (chỉ dữ liệu đến t) của chỉ số chính: [0,10) very_cheap, [10,25) cheap, [25,75) neutral, [75,90) expensive, [90,100] very_expensive',
             'excess': 'lợi suất ngành trừ lợi suất VN-Index cùng cửa sổ (hiệu tuyệt đối, không phải tỷ lệ hình học)',
@@ -296,6 +336,9 @@ def build_joint(inp, key, pct, pct_pe, pct_pb, cyc_labels, cyc_mode, B=5000, see
             'labels': {m: l for m, l in zip(months, lab)},
             'audit': meta.get('audit'),
             'n_labeled_months': n_labeled, 'n_months': T,
+            'cycle_key': meta.get('cycle_key'), 'view': meta.get('view'), 'map_note': meta.get('map_note'),
+            'basket': _basket_note(inp, meta),
+            'excluded_months': sorted(excluded) if excluded else None,
             'limits': ['Giá trị gốc là phiên bản nạp 2026-12-09 (WiData/GSO), có thể đã điều chỉnh so với số công bố lần đầu; known là ngày quy ước bảo thủ (GSO: ngày 6 tháng sau).',
                        'Pha dựa trên tăng trưởng sản lượng 3 tháng so cùng kỳ; tháng quanh Tết/nền cao có thể đổi pha ngắn hạn (không lọc).']},
         'hypotheses': hyps,
@@ -303,12 +346,26 @@ def build_joint(inp, key, pct, pct_pe, pct_pb, cyc_labels, cyc_mode, B=5000, see
     return joint, lab
 
 
+def _basket_note(inp, meta):
+    """So rổ định giá (input.constituents) với rổ của view chu kỳ."""
+    vt = sorted((inp.get('constituents') or {}).keys()); ct = list(meta.get('view_tickers') or [])
+    both = sorted(set(vt) & set(ct))
+    return {'valuation_basket': vt, 'cycle_basket': ct, 'overlap': both, 'only_valuation': sorted(set(vt) - set(ct)), 'only_cycle': sorted(set(ct) - set(vt)),
+            'same': bool(vt) and set(vt) == set(ct),
+            'note': 'Rổ chu kỳ trùng rổ định giá.' if vt and set(vt) == set(ct) else
+                    'Rổ định giá và rổ chu kỳ KHÁC nhau: pha chu kỳ đo sản lượng/chỉ báo ngành chung, không phải chu kỳ riêng của rổ định giá; đọc ma trận với giới hạn này.'}
+
+
 def _hypotheses(inp, mo, ctxs, vs, cyc_idx, cstates, pct_pe, pct_pb, extra, momentum, vsets, csets):
     T = len(vs)
     cheap, expensive = vsets['cheap'], vsets['expensive']
     hyps = []
 
+    alias = {'recovery': 'accel', 'expansion': 'accel', 'slowdown': 'decel', 'contraction': 'decel'}
+
     def cyc(name):
+        if momentum:
+            name = alias.get(name, name)   # momentum: recovery/expansion ~ accel, slowdown/contraction ~ decel
         return cyc_idx == cstates.index(name) if name in cstates else np.zeros(T, bool)
 
     def run(hid, text, A, Bm, metric, direction, note=None, na_reason=None, fallback=None):
@@ -329,22 +386,22 @@ def _hypotheses(inp, mo, ctxs, vs, cyc_idx, cstates, pct_pe, pct_pb, extra, mome
         hyps.append({'id': hid, 'text': text, 'metric': metric, 'direction': 'A>B' if direction > 0 else 'A<B', 'result': res, 'n': ns,
                      'verdict': res[str(PRIMARY_H)]['verdict'], 'note': note})
 
-    nc = 'Chế độ momentum: không có pha 4 trạng thái.' if momentum else None
+    nc = None   # momentum: dùng ánh xạ accel ~ recovery/expansion, decel ~ slowdown/contraction (ghi ở note)
     # H1
     run('H1', 'Rẻ + Phục hồi cho excess cao hơn Rẻ + Suy giảm (mean excess 6M/12M, A=cheap&recovery, B=cheap&contraction)',
         cheap & cyc('recovery'), cheap & cyc('contraction'), 'mean_ex', +1, na_reason=nc,
         fallback=(cheap & csets.get('up', cyc('recovery')), cheap & csets.get('down', cyc('contraction')), 'cheap&(recovery|expansion) vs cheap&(slowdown|contraction)'),
-        note='Ô gốc thường thiếu mẫu ở ngành chỉ có ~5 năm percentile; nếu dùng gộp, basis ghi rõ.')
+        note='Ô gốc thường thiếu mẫu ở ngành chỉ có ~5 năm percentile; nếu dùng gộp, basis ghi rõ.' + (' Momentum: A = cheap&accel, B = cheap&decel.' if momentum else ''))
     # H2
     run('H2', 'Đắt + Mở rộng: excess không thấp hơn Đắt + (Giảm tốc|Suy giảm) (A=expensive&expansion, B=expensive&(slowdown|contraction))',
         expensive & cyc('expansion'), expensive & (cyc('slowdown') | cyc('contraction')), 'mean_ex', +1, na_reason=nc,
-        note='Giả thuyết: chu kỳ đang mở rộng làm giảm rủi ro "đắt" so với đắt khi chu kỳ yếu; hướng không biết trước, verdict chỉ nói A>B.')
+        note='Giả thuyết: chu kỳ đang mở rộng làm giảm rủi ro "đắt" so với đắt khi chu kỳ yếu; hướng không biết trước, verdict chỉ nói A>B.' + (' Momentum: A = expensive&accel, B = expensive&decel.' if momentum else ''))
     # H3
     allv = (vs >= 0) & (cyc_idx >= 0)
     run('H3', 'Đắt + Giảm tốc có xác suất giảm >= 15% từ giá vào (6M) cao hơn mẫu vô điều kiện (rủi ro điều chỉnh)',
         expensive & cyc('slowdown'), allv, 'dd15', +1, na_reason=nc,
         fallback=(expensive & csets.get('down', cyc('slowdown')), allv, 'expensive&(slowdown|contraction) vs vô điều kiện'),
-        note='Lift rủi ro điều chỉnh = P(drawdown>=15% | ô) - P(vô điều kiện).')
+        note='Lift rủi ro điều chỉnh = P(drawdown>=15% | ô) - P(vô điều kiện).' + (' Momentum: ô = expensive&decel.' if momentum else ''))
     # H4: P/E thấp tại đỉnh lợi nhuận = bẫy
     pe = vb.to_arr(mo['pe_agg']); mc = vb.to_arr(mo['mcap']) if mo.get('mcap') else None
     if mc is None or not np.isfinite(mc).sum():
@@ -393,13 +450,16 @@ def _hypotheses(inp, mo, ctxs, vs, cyc_idx, cstates, pct_pe, pct_pb, extra, mome
 
 
 # ---------------------------------------------------------------- tích hợp vào output
-def attach(out, inp, key, B=5000, cycle_key=None):
-    """Gắn joint5x4 và series.cycle vào output đã build (không sửa khóa cũ). Trả out. Ngành không có chu kỳ: không gắn gì."""
-    cycle_key = cycle_key or key
+def attach(out, inp, key, B=5000, cycle_key=None, view=None):
+    """Gắn joint5x4 và series.cycle vào output đã build (không sửa khóa cũ). Trả out. Khóa chu kỳ/view lấy từ CYCLE_MAP (tham số thắng).
+    Không ghép được: không gắn joint5x4, ghi lý do vào data_quality.cycle_join."""
     mdates = inp['monthly']['dates']
-    meta = cycle_meta(cycle_key, mdates)
+    meta = cycle_meta(key, mdates, view, cycle_key=cycle_key)
+    dq = out.setdefault('data_quality', {})
     if not meta['labels']:
+        dq['cycle_join'] = {'available': False, 'cycle_key': meta.get('cycle_key'), 'view': meta.get('view'), 'why': meta.get('note')}
         return out
+    excl = {m for m in ((out.get('config') or {}).get('excluded_periods') or {}).get('months', [])}
     primary = (out.get('config') or {}).get('primary_metric') or ('pb' if key in vb.PRIMARY_PB else 'pe')
 
     def pct_of(m):
@@ -407,16 +467,22 @@ def attach(out, inp, key, B=5000, cycle_key=None):
             v = out['series']['roll'][m]['60']['pct']
             return vb.to_arr(v)
         except (KeyError, TypeError):
-            return vb.rolling_stats(vb.to_arr(inp['monthly'][f'{m}_agg']), 60, vb.MIN_OBS_PCT['60'])['pct']
+            a = vb.to_arr(inp['monthly'][f'{m}_agg'])
+            a = np.where([str(d)[:7] in excl for d in mdates], np.nan, a)
+            return vb.rolling_stats(a, 60, vb.MIN_OBS_PCT['60'])['pct']
     pe_p, pb_p = pct_of('pe'), pct_of('pb')
     extra = {}
     pn = (out.get('series') or {}).get('pe_norm') or inp['monthly'].get('pe_norm')
     if pn is not None:
-        extra['pe_norm_pct'] = vb.rolling_stats(vb.to_arr(pn), 60, vb.MIN_OBS_PCT['60'])['pct']
-    joint, lab = build_joint(inp, key, pe_p if primary == 'pe' else pb_p, pe_p, pb_p, meta['labels'], meta['mode'], B=B, extra=extra)
+        a = vb.to_arr(pn)
+        a = np.where(a > vb.PE_NM_MAX, np.nan, a)
+        a = np.where([str(d)[:7] in excl for d in mdates], np.nan, a)
+        extra['pe_norm_pct'] = vb.rolling_stats(a, 60, vb.MIN_OBS_PCT['60'])['pct']
+    joint, lab = build_joint(inp, key, pe_p if primary == 'pe' else pb_p, pe_p, pb_p, meta['labels'], meta['mode'], B=B, extra=extra, meta=meta, excluded=excl)
     joint['primary_metric'] = primary
     out['joint5x4'] = vb.clean(joint, drop=False)
     out.setdefault('series', {})['cycle'] = lab
+    dq['cycle_join'] = {'available': True, 'cycle_key': meta.get('cycle_key'), 'view': meta.get('view'), 'mode': meta.get('mode'), 'map_note': meta.get('map_note')}
     return out
 
 

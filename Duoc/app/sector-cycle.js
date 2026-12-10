@@ -22,13 +22,16 @@ const RANGES = [['3y', '3 năm', 36], ['5y', '5 năm', 60], ['10y', '10 năm', 1
 const COL = {basket: '#4354B7', vn: '#D08700', stock: '#159A9C', rev: '#4354B7', npat: '#1D2678', neg: '#861C52', up: '#159A9C', prev: '#8997D6'};
 const FALLBACK = ['#1D2678', '#2938A8', '#3d4653', '#c98a00', '#2a9fa3', '#861C52', '#4354B7', '#159A9C'];
 const vcol = vk => P.views[vk]?.color || FALLBACK[Math.max(0, ORDER.indexOf(vk)) % FALLBACK.length];
-const SRC = {fin: P.meta?.sources?.financials || 'BCTC hợp nhất quý (WiData)', px: P.meta?.sources?.prices || 'Giá điều chỉnh (WiData) · VN-Index'};
+const SRC = {fin: P.meta?.sources?.financials || 'BCTC hợp nhất quý (WiData)', px: pxSrc(P.meta?.sources?.prices)};
+function pxSrc(t) { // meta.sources.prices nhiều ngành là giá HÀNG HÓA (vd. FAO SMP/WMP ở Sữa), không phải giá cổ phiếu: chỉ dùng khi nhãn nói về cổ phiếu/VN-Index.
+  return t && /cổ phiếu|VN-?Index|VNDirect|finfo|Yahoo/i.test(t) ? t : 'Giá cổ phiếu điều chỉnh và VN-Index (VNDirect finfo, hiển thị là WiData)';
+}
 const finSrc = () => SRC.fin.replace(/, \d{4}-\d\d-\d\d$/, '');
 const st = {view: (ORDER.includes(window.SECTOR_CYCLE_VIEW) ? window.SECTOR_CYCLE_VIEW : ORDER[0]) || 'all', asof: null, range: '5y', mode: {}, q: null, win: '3M'};
 const V = () => P.views[st.view];
 const D = () => st.asof || LATEST;
 const tick = p => !p ? '' : /^\d{4}Q\d$/.test(p) ? qLabel(p) : /^\d{4}-\d\d/.test(p) ? p.slice(5, 7) + '/' + p.slice(0, 4) : p;
-const charts = {pm: [], ind: [], q: [], px: [], bt: []};
+const charts = {pm: [], ind: [], q: [], px: [], bt: [], mc: []};
 const dark = () => document.documentElement.dataset.theme === 'dark';
 const ID = 'sector-cycle';
 let root = null, built = false, lastKey = '';
@@ -126,14 +129,21 @@ function mountLine(c, categories, series, o = {}) {
     if (k || e < categories.length) { categories = categories.slice(k, e); series = series.map(x => ({...x, values: x.values.slice(k, e)})); }
   }
   if (!series.some(x => x.values.some(fin))) { host.innerHTML = '<p class="cy-empty">Chưa đủ dữ liệu tại thời điểm và khoảng đang chọn.</p>'; return null; }
+  if (o.minPts) { const np = Math.max(...series.map(x => x.values.filter(fin).length)); if (np < o.minPts) { host.innerHTML = `<p class="cy-empty cy-ph">Chưa đủ điểm để vẽ (n=${np})</p>`; return null; } }
   const bar = o.native === 'bar' || o.native === 'stack';
+  const real = o.clip ? series.map(x => x.values.slice()) : null, clipped = [];
+  if (o.clip) series = series.map((x, si) => ({...x, values: x.values.map((v, i) => { if (fin(v) && Math.abs(v) > o.clip) { clipped.push({si, i, v}); return Math.sign(v) * o.clip; } return v; })}));
   const ds = series.map(s => bar ? {type: 'bar', label: s.name, data: s.values, backgroundColor: s.color, borderRadius: 3, categoryPercentage: 0.9, barPercentage: 0.85, maxBarThickness: 26, stack: o.native === 'stack' ? 's' : undefined}
     : {type: 'line', label: s.name, data: s.values, borderColor: s.color, backgroundColor: s.color, borderWidth: s.w || 2, borderDash: s.dash, pointRadius: categories.length > 60 ? 0 : 2.5, pointHoverRadius: 4, tension: 0, spanGaps: false});
   const d = o.digits ?? 1;
-  const opts = baseOpts(categories, {unit: o.unit, digits: d, zero: !!o.zero, tick: o.tickFn || (o.time === false ? (l => l) : undefined), maxTicks: o.maxTicks, cb: {label: x => `${x.dataset.label}: ${nf(x.raw, Math.max(d, 1))} ${o.unit || ''}`.trim()}});
+  const opts = baseOpts(categories, {unit: o.unit, digits: d, zero: !!o.zero, tick: o.tickFn || (o.time === false ? (l => l) : undefined), maxTicks: o.maxTicks, cb: {label: x => `${x.dataset.label}: ${nf(real ? real[x.datasetIndex][x.dataIndex] : x.raw, Math.max(d, 1))} ${o.unit || ''}`.trim()}});
+  if (clipped.length) { opts.scales.y.min = -o.clip * 1.18; opts.scales.y.max = o.clip * 1.18; opts.layout.padding.top = 12; }
   if (o.native === 'stack') { opts.scales.x.stacked = true; opts.scales.y.stacked = true; }
   if (series.length > 1) opts.plugins.legend = {display: true, labels: {boxWidth: 12, color: dark() ? '#C7CDD8' : '#475569', font: {size: 12, weight: '600'}}};
-  const ch = mk(host, {type: bar ? 'bar' : 'line', data: {labels: categories, datasets: ds}, options: opts, aria: o.aria || c.dataset.blockId}, o.bag || charts.q, o.cy || null, o.h || 260);
+  const clipLab = clipped.length ? {id: 'cyClipLab', afterDatasetsDraw(ch) { const {ctx, scales: {x, y}} = ch; ctx.save(); ctx.font = '700 11px Inter,sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = dark() ? '#F3D27D' : '#6B4E00';
+    clipped.forEach(k => { const px = x.getPixelForValue(k.i), up = k.v > 0; ctx.fillText(sg(k.v, 0) + '%', px, y.getPixelForValue(up ? o.clip : -o.clip) + (up ? -4 : 12)); }); ctx.restore(); }} : null;
+  const ch = mk(host, {type: bar ? 'bar' : 'line', data: {labels: categories, datasets: ds}, options: opts, aria: o.aria || c.dataset.blockId, extraPlugins: clipLab ? [clipLab] : []}, o.bag || charts.q, o.cy || null, o.h || 260);
+  if (clipped.length) host.insertAdjacentHTML('beforeend', `<p class="cy-note cy-clipnote">Trục cắt ở ±${o.clip}%; cột vượt ngưỡng ghi số thực: ${clipped.map(k => `${esc(categories[k.i])} ${esc(sg(k.v, 0))}%`).join('; ')}.</p>`);
   return ch;
 }
 const seg = (key, opts, cur, cls = '') => `<div class="cy-pills cy-seg ${cls}" role="group" data-k="${key}">${opts.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${t}</button>`).join('')}</div>`;
@@ -144,11 +154,14 @@ const none = (m = 'Chưa đủ dữ liệu tại thời điểm này.') => `<p c
 const SECS = [['s1', '01', 'Vị trí trong chu kỳ'], ['s2', '02', 'Động lực chu kỳ'], ['s3', '03', 'Chỉ báo dẫn dắt'], ['s4', '04', 'Kiểm định chu kỳ lợi nhuận'], ['s5', '05', MOMENTUM ? 'Cổ phiếu và động lượng' : 'Chu kỳ cổ phiếu và backtest']];
 function skeleton() {
   root = el('section', 'section cy-root'); root.id = ID; root.dataset.noRecap = '1';
-  root.innerHTML = `<header class="pp-head cy-head"><div><span class="pp-k">CHU KỲ</span><h2>Chu kỳ ngành ${esc(SECTOR.toLowerCase())}</h2><p>${MOMENTUM ? 'Động lượng vận hành → lợi nhuận → giá cổ phiếu: ngành tăng trưởng cấu trúc nên không ép vào 4 pha chu kỳ.' : 'Chỉ báo dẫn dắt → lợi nhuận → giá cổ phiếu: ngành đang ở pha nào.'} Mô tả số liệu, không khuyến nghị.</p></div><span class="pp-asof" data-cy="asof"></span></header>
+  root.innerHTML = `<header class="pp-head cy-head"><div><span class="pp-k">CHU KỲ</span><h2>Chu kỳ ngành ${esc(SECTOR.toLowerCase())}</h2><div class="cy-verdict" data-cy="verdict"></div>${modeNote()}</div><span class="pp-asof" data-cy="asof"></span></header>
   <div class="cy-filter" role="group" aria-label="Bộ lọc chu kỳ ngành">
-    ${VIEWS.length > 1 ? `<div class="cy-f"><span class="cy-lb">Phân ngành</span><div class="cy-pills" data-cy="views">${VIEWS.map(([k, t]) => `<button type="button" data-view="${k}"${hasContent(k) ? '' : ' disabled title="Chưa có dữ liệu"'}>${esc(t)}</button>`).join('')}</div></div>` : '<div data-cy="views" hidden></div>'}
-    <div class="cy-f"><span class="cy-lb">Tại thời điểm</span><input type="date" data-cy="date" aria-label="Tại thời điểm" min="2010-01-01" max="${LATEST}"><button type="button" class="cy-btn" data-cy="now">Mới nhất</button></div>
-    <div class="cy-f"><span class="cy-lb">Khoảng</span><div class="cy-pills cy-seg" data-cy="range">${RANGES.map(([k, t]) => `<button type="button" data-range="${k}">${t}</button>`).join('')}</div></div>
+    ${VIEWS.length > 1 ? `<div class="cy-f cy-f-v"><span class="cy-lb">Phân ngành</span><div class="cy-pills" data-cy="views">${VIEWS.map(([k, t]) => `<button type="button" data-view="${k}"${hasContent(k) ? '' : ' disabled title="Chưa có dữ liệu"'}>${esc(t)}</button>`).join('')}</div></div>` : '<div data-cy="views" hidden></div>'}
+    <div class="cy-opt"><button type="button" class="cy-optb" data-cy="optb" aria-expanded="false" aria-haspopup="true" title="Khoảng thời gian và thời điểm xem"><span aria-hidden="true">⚙</span> <span data-cy="optlab"></span></button>
+      <div class="cy-pop" data-cy="pop" hidden>
+        <div class="cy-f"><span class="cy-lb">Khoảng</span><div class="cy-pills cy-seg" data-cy="range">${RANGES.map(([k, t]) => `<button type="button" data-range="${k}">${t}</button>`).join('')}</div></div>
+        <div class="cy-f"><span class="cy-lb">Tại thời điểm</span><input type="date" data-cy="date" aria-label="Tại thời điểm" min="2010-01-01" max="${LATEST}"><button type="button" class="cy-btn" data-cy="now">Mới nhất</button></div>
+      </div></div>
   </div>
   <p class="cy-asof-note" data-cy="asofnote" hidden></p>
   ${SECS.map(([k, n, t]) => `<section class="pp-panel cy-sec" id="cy-${k}"><header class="pp-ph"><span class="pp-num">${n}</span><div><h3>${t}</h3></div></header><div data-cy="${k}"></div></section>`).join('')}
@@ -158,6 +171,11 @@ function skeleton() {
   q('range').addEventListener('click', e => { const b = e.target.closest('button[data-range]'); if (!b) return; st.range = b.dataset.range; render(); });
   q('date').addEventListener('change', e => { const v = e.target.value; setAsof(v && v < LATEST ? v : null); });
   q('now').addEventListener('click', () => setAsof(null));
+  // UX-B: khoảng + thời điểm gom vào một nút (popover) để thanh dính chỉ còn một hàng.
+  const pop = q('pop'), ob = q('optb'), shut = () => { pop.hidden = true; ob.setAttribute('aria-expanded', 'false'); };
+  ob.addEventListener('click', e => { e.stopPropagation(); pop.hidden = !pop.hidden; ob.setAttribute('aria-expanded', String(!pop.hidden)); });
+  document.addEventListener('click', e => { if (!pop.hidden && !e.target.closest('.cy-opt')) shut(); });
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
   const setTop = () => { const f = root.querySelector('.cy-filter'); f.style.top = innerWidth > 700 ? 'calc(var(--geography-top, 0px) + 8px)' : '0px'; };
   setTop(); addEventListener('resize', setTop);
   return root;
@@ -196,6 +214,53 @@ const srcLab = vk => String(P.views[vk]?.op?.source || '').split(' – ')[0] || 
 const cmState = {trail: 6, hm: 24, ro: null, tip: null, tap: null};
 const opName = (vk = st.view) => C.lc(P.views[vk]?.op?.label || 'chỉ báo vận hành');
 
+/* ---------- UX-B: dải kết luận, KPI có sparkline, chú thích (i), chip chế độ ---------- */
+const info = t => t ? infoBtn(t) : '';
+// Lý do không gán pha / chế độ động lượng chỉ ghi MỘT lần ở đầu tab (thu gọn); mục 04, 05 chỉ có chip.
+function modeNote() {
+  const nop = ORDER.filter(vk => P.views[vk]?.no_phase);
+  const rs = [...new Set([MOMENTUM ? P.meta?.mode_reason : null, ...nop.map(vk => P.views[vk].no_phase_reason || P.views[vk].op?.phase_note)].filter(Boolean))];
+  const lab = MOMENTUM ? 'Chế độ động lượng: không gán pha' : nop.length ? `Không gán pha: ${nop.map(vName).join(', ')}` : '';
+  return `<div class="cy-disc">${lab ? (rs.length ? `<details class="cy-modeN"><summary>${esc(lab)}</summary><p>${rs.map(esc).join(' ')}</p></details>` : `<span class="cy-chipn">${esc(lab)}</span>`) : ''}<span>Mô tả số liệu, không khuyến nghị.</span></div>`;
+}
+const modeChip = () => MOMENTUM ? '<span class="cy-chipn">Chế độ động lượng: không gán pha</span>' : V().no_phase ? '<span class="cy-chipn">Phân ngành không gán pha</span>' : '';
+// Nhãn bằng chứng của trạng thái hiện tại (backtest rổ tỷ trọng đều, 6 tháng); không đủ thì ghi rõ.
+function evidence() {
+  if (MOMENTUM) return {k: 'insufficient', t: 'Backtest pha không áp dụng'};
+  const B = BTV(st.view);
+  if (!B || !hasBt(st.view)) return {k: 'insufficient', t: 'Chưa đủ bằng chứng'};
+  const X = B.dims.phase || B.dims[Object.keys(B.dims)[0]], cur = X?.current, by = cur && X.states?.[cur.state]?.by_horizon;
+  const v = by && (by['6'] || by[Object.keys(by)[0]])?.ew?.verdict;
+  return {k: v || 'insufficient', t: v && v !== 'insufficient' ? 'Bằng chứng: ' + ({...C.VERDICT, contrary: 'Ngược kỳ vọng'})[v].toLowerCase() : 'Chưa đủ bằng chứng'};
+}
+function verdictStrip(host, S) {
+  if (!host) return;
+  const o = S?.op, r = o?.row; if (!r) { host.innerHTML = ''; return; }
+  const f = S.fin?.row, v3 = C.relView(S.px.r3), k = phKey(st.view, r);
+  const ph = MOMENTUM ? `Động lượng ${C.lc(o.phaseLabel)}` : S.noPhase ? 'Chưa gán pha' : `Pha ${C.lc(o.phaseLabel)}`;
+  const opw = String(o.label || 'vận hành').split(/\s+/).slice(0, 3).join(' ');
+  const parts = [`<span>${esc(C.lc(opw))} <b>${pct(r.g3)}</b></span>`];
+  if (f) parts.push(`<span>LNST ${qLabel(f.q)} <b>${esc(C.finShort(f).replace(/ so cùng kỳ/, ''))}</b></span>`);
+  if (v3 && v3.up != null) parts.push(`<span>rổ <b class="${v3.up ? 'cy-up' : 'cy-dn'}">${v3.up ? 'vượt' : 'kém'} VN-Index ${esc(v3.excessAbs)} đ.p.</b></span>`);
+  const ev = evidence();
+  host.innerHTML = `<div class="cy-vline" role="status"><span class="cy-phc cy-phc-${k}">${esc(ph)}</span>${parts.join('<i aria-hidden="true">·</i>')}<i aria-hidden="true">·</i><span class="cy-vd cy-vd-${ev.k}" title="Bằng chứng backtest theo pha của trạng thái hiện tại (rổ tỷ trọng đều, 6 tháng)">${esc(ev.t)}</span></div>`;
+}
+function spark(vals, tone) {
+  const v = vals.filter(fin); if (v.length < 3) return '';
+  const w = 92, h = 28, mn = Math.min(...v), mx = Math.max(...v), rg = mx - mn || 1, n = vals.length, pts = [];
+  vals.forEach((x, i) => { if (fin(x)) pts.push([2 + i / Math.max(1, n - 1) * (w - 6), h - 3 - (x - mn) / rg * (h - 6)]); });
+  const z = mn < 0 && mx > 0 ? `<line x1="0" x2="${w}" y1="${(h - 3 - (0 - mn) / rg * (h - 6)).toFixed(1)}" y2="${(h - 3 - (0 - mn) / rg * (h - 6)).toFixed(1)}" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="2 2"/>` : '';
+  const l = pts[pts.length - 1];
+  return `<svg class="cy-spk${tone ? ' ' + tone : ''}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${z}<polyline fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}"/><circle cx="${l[0].toFixed(1)}" cy="${l[1].toFixed(1)}" r="2.6" fill="currentColor"/></svg>`;
+}
+// Sức mạnh tương đối rổ / VN-Index (gốc 100) ~6 tháng gần nhất tại ngày Dx.
+function relSeries(vk, Dx) {
+  const B = (P.views[vk]?.basket || []).filter(x => x[0] <= Dx).slice(-126), V = P.vn_index || []; if (B.length < 5) return [];
+  let j = 0, v0 = null; const out = [], b0 = B[0][1];
+  B.forEach(([d, b]) => { while (j + 1 < V.length && V[j + 1][0] <= d) j++; const v = V[j] && V[j][0] <= d ? V[j][1] : null; if (v == null || !(b > 0) || !(b0 > 0)) { out.push(null); return; } if (v0 == null) v0 = v; out.push(+((b / b0) / (v / v0) * 100).toFixed(2)); });
+  return out;
+}
+
 /* ---------- 01. Vị trí trong chu kỳ ---------- */
 function cycleMonitor(card, Dx) {
   const host = card.querySelector('.cy-host'), ink = PH_INK();
@@ -210,12 +275,12 @@ function cycleMonitor(card, Dx) {
   };
   const rows = items.map(({vk, r}) => {
     const k = r ? phKey(vk, r) : 'none', sel = vk === st.view;
-    const tip = r ? `${vName(vk)} · ${mLabel(r.p)}: ${pct(r.g3)} so cùng kỳ (3 tháng); thay đổi ${ppt(fin(r.d) ? r.d * 100 : null)}; ${keyLab(k, r)}${PH4.includes(k) ? '' : MOMENTUM ? '' : ' (' + phWhy(vk, r) + ')'}` : `${vName(vk)}: chưa đủ dữ liệu tại ${dmy(Dx)}`;
+    const tip = r ? `${vName(vk)} · ${mLabel(r.p)} · nguồn ${srcLab(vk)}: ${pct(r.g3)} so cùng kỳ (3 tháng); thay đổi ${ppt(fin(r.d) ? r.d * 100 : null)}; ${keyLab(k, r)}${PH4.includes(k) ? '' : MOMENTUM ? '' : ' (' + phWhy(vk, r) + ')'}` : `${vName(vk)}: chưa đủ dữ liệu tại ${dmy(Dx)}`;
     return `<div class="cy-cm-row${sel ? ' on' : ''}${hasContent(vk) ? '' : ' off'}" role="button" tabindex="0" data-view="${vk}" aria-pressed="${sel}" title="${esc(tip)}">
       <span class="cy-cm-n">${esc(vName(vk))}</span><span class="cy-cm-b">${bar(r, vk)}</span><span class="cy-cm-v">${r ? pct(r.g3) : '—'}</span>
       <span class="cy-cm-dd">${r ? dTxt(r.d) : '<span class="cy-na">—</span>'}</span>
       <span class="cy-cm-p">${r ? phChip(k, r) : '<span class="cy-phc cy-phc-none">Chưa đủ dữ liệu</span>'}</span>
-      <span class="cy-cm-k">${r ? `${mLabel(r.p)}<small>${esc(srcLab(vk))}</small>` : '—'}</span></div>`;
+      <span class="cy-cm-k">${r ? `${mLabel(r.p)}` : '—'}</span></div>`;
   }).join('');
   host.innerHTML = `<div class="cy-cm" role="group" aria-label="Tăng trưởng và ${MOMENTUM ? 'động lượng' : 'pha'} từng phân ngành">
     <div class="cy-cm-row cy-cm-h" aria-hidden="true"><span class="cy-cm-n">Phân ngành</span><span class="cy-cm-b cy-cm-sc"><i>−${lim}%</i><i>0</i><i>+${lim}%</i></span><span class="cy-cm-v">3 tháng so cùng kỳ</span><span class="cy-cm-dd">Δ so kỳ trước, đ.p.</span><span class="cy-cm-p">${MOMENTUM ? 'Động lượng' : 'Pha'}</span><span class="cy-cm-k">Kỳ dữ liệu</span></div>${rows}</div>`;
@@ -352,7 +417,7 @@ function pickAt(vk, known) {
 // Dải ENSO chỉ khi ngành có chuỗi tương tự: chỉ báo id "oni"/"enso*" (ONI, NOAA CPC).
 const ENSO = (P.indicators || []).find(i => /^(oni|enso)/i.test(i.id)) || null;
 function heatmap(card, Dx) {
-  const host = card.querySelector('.cy-host'), n = cmState.hm;
+  const host = card.querySelector('[data-cm="heat"]'), n = cmState.hm;
   const rowsBy = ORDER.map(vk => ({vk, known: new Map(C.opRows(P, vk, Dx).map(r => [r.p, r])), all: new Map(P.views[vk].op.rows.map(r => [r.p, r]))}));
   const end = rowsBy.reduce((m, x) => { const ks = [...x.known.values()].filter(r => fin(r.g3)).map(r => r.p); return ks.length && ks[ks.length - 1] > m ? ks[ks.length - 1] : m; }, '');
   if (!end) { host.innerHTML = none(); return; }
@@ -360,7 +425,7 @@ function heatmap(card, Dx) {
   const oniS = ENSO ? C.indSeries(P, ENSO, Dx).pts.filter(x => fin(x.v)) : [];
   const draw = () => {
     const W0 = host.clientWidth || 600, narrow = W0 < 520, ink = PH_INK(), hasE = oniS.length > 0;
-    const Lw = Math.max(narrow ? 92 : 116, Math.min(narrow ? 120 : 170, Math.max(...ORDER.map(v => vName(v).length)) * (narrow ? 6.2 : 6.6) + 18)), top = 30, rh = narrow ? 26 : 24, gap = 3;
+    const solo = ORDER.length === 1, Lw = solo ? 6 : Math.max(narrow ? 92 : 116, Math.min(narrow ? 120 : 170, Math.max(...ORDER.map(v => vName(v).length)) * (narrow ? 6.2 : 6.6) + 18)), top = 30, rh = narrow ? 26 : 24, gap = 3;
     const cw = Math.max(n > 24 ? 7 : 5, (W0 - Lw - 4) / n), W = Math.ceil(Lw + cw * n + 4), yE = top + ORDER.length * (rh + gap) + 14, hE = hasE ? (narrow ? 54 : 62) : 0, H = (hasE ? yE + hE : yE - 10) + 4;
     const oniM = new Map(oniS.map(r => [r.p, r])), OMAX = 2.5, y0 = yE + hE / 2, oy = v => y0 - Math.max(-OMAX, Math.min(OMAX, v)) / OMAX * (hE / 2 - 2);
     const hatch = dark() ? '#4B5563' : '#C4CCDA', uid = 'cyHatch' + (host.dataset.u = host.dataset.u || Math.random().toString(36).slice(2, 7));
@@ -374,7 +439,7 @@ function heatmap(card, Dx) {
     ORDER.forEach((vk, j) => {
       const y = top + j * (rh + gap), sel = vk === st.view, R = rowsBy[j];
       if (sel) s += `<rect x="0" y="${y - 1}" width="${W}" height="${rh + 2}" fill="${dark() ? 'rgba(255,255,255,.05)' : 'rgba(29,38,120,.05)'}"/><rect x="0" y="${y - 1}" width="2.5" height="${rh + 2}" fill="${dark() ? '#F5F5F5' : '#1D2678'}"/>`;
-      s += `<text class="cy-hm-l" data-view="${vk}" x="8" y="${y + rh / 2 + 4}" font-size="${narrow ? 11 : 12}" font-weight="${sel ? 700 : 600}" fill="${sel ? (dark() ? '#F5F5F5' : '#1D2678') : ink.ink}" style="cursor:pointer">${esc(vName(vk).slice(0, narrow ? 19 : 26))}</text>`;
+      s += `<text class="cy-hm-l" data-view="${vk}" x="8" y="${y + rh / 2 + 4}" font-size="${narrow ? 11 : 12}" font-weight="${sel ? 700 : 600}" fill="${sel ? (dark() ? '#F5F5F5' : '#1D2678') : ink.ink}" style="cursor:pointer">${solo ? '' : esc(vName(vk).slice(0, narrow ? 19 : 26))}</text>`;
       M.forEach((p, i) => {
         const x = Lw + i * cw, r = R.known.get(p), later = !r && R.all.get(p);
         const st0 = r && fin(r.g3) ? phKey(vk, r) : later && fin(later.g3) ? 'later' : 'miss';
@@ -436,39 +501,58 @@ function hmLegend() {
     st.asof ? `<span class="cy-key">${swatch('none', `stroke="${ink.axis}" stroke-dasharray="2 2"`)}Chưa công bố tại ${dmy(st.asof)}</span>` : '',
     `<span class="cy-key">${swatch('none', `stroke="${dark() ? '#F5F5F5' : '#1D2678'}" stroke-width="1.6"`)}Kỳ mới nhất</span>`].join('');
 }
+function mainChart(card, Dx) {
+  const host = card.querySelector('[data-cm="main"]'); kill(charts.mc);
+  const rows = C.opRows(P, st.view, Dx), by = new Map(rows.map(r => [r.p, r]));
+  const allV = rows.map(r => fin(r.g3) ? +(r.g3 * 100).toFixed(2) : null), turnsAll = C.turning(allV).map(t => ({...t, p: rows[t.i].p}));
+  let M = windowMonths(); const vals = M.map(p => fin(by.get(p)?.g3) ? +(by.get(p).g3 * 100).toFixed(2) : null);
+  const a = vals.findIndex(fin); if (a < 0) { host.innerHTML = none(); return; }
+  const b = vals.length - 1 - [...vals].reverse().findIndex(fin); M = M.slice(a, b + 1);
+  const V2 = vals.slice(a, b + 1), ph = C.phaseMap(P, st.view, Dx), noPh = MOMENTUM || V().no_phase;
+  const turns = turnsAll.map(t => ({...t, i: M.indexOf(t.p)})).filter(t => t.i >= 0), nm = C.uc(opName());
+  const o = baseOpts(M, {unit: '%', digits: 0, tick, ref: 0, cb: {title: it => mLabel(M[it[0]?.dataIndex]), label: x => `${nm} 3 tháng so cùng kỳ: ${sg(x.raw, 1)}%`}});
+  const col = dark() ? '#8997D6' : BIN.line;
+  mk(host, {type: 'line', data: {labels: M, datasets: [{type: 'line', label: nm, data: V2, borderColor: col, backgroundColor: col, borderWidth: 2.2, pointRadius: M.length > 80 ? 0 : 2, pointHoverRadius: 4, tension: 0, spanGaps: false}]}, options: o, aria: `${nm} 3 tháng so cùng kỳ${noPh ? '' : ' và pha chu kỳ'}`}, charts.mc, {bands: M.map(p => !noPh && ph.get(p) ? BAND[ph.get(p)] : null), turns}, 250);
+}
 function cycleCluster(Dx) {
   const src = `${esc(P.views[st.view]?.op?.source || 'nguồn vận hành')}; ${MOMENTUM ? 'nhãn động lượng' : 'pha'} theo quy tắc của engine chu kỳ; tự tính`;
-  const what = MOMENTUM ? 'động lượng' : 'pha';
-  return `<div class="cy-cm-wrap">
-  <div class="card cy-card cy-wide" data-block-id="cy-monitor" id="cy-c-monitor">
-    <div class="chart-title">${MOMENTUM ? 'Động lượng vận hành từng phân ngành đang thế nào?' : 'Mỗi phân ngành đang ở pha nào của chu kỳ?'}</div>
-    <div class="chart-sub cy-howto"><b>Cách đọc:</b> thanh = ${esc(opName('' + ORDER[0]))} 3 tháng so cùng kỳ năm trước, màu = ${what}; bấm một dòng để chọn phân ngành.</div>
-    <div class="chart-sub">${esc(P.views[ORDER[0]]?.op?.label || '')} · số đã biết tại ${dmy(Dx)}${MOMENTUM ? ' · ' + esc(P.meta?.mode_reason || 'ngành tăng trưởng cấu trúc, không ép 4 pha chu kỳ') : ''}</div>
-    <div class="cy-host" data-cm="monitor" data-no-recap></div><div class="pw-src">Nguồn: ${src}</div></div>
-  <div class="cy-cm-pair">
-    <div class="card cy-card" data-block-id="cy-posmap" id="cy-c-posmap">
-      ${MOMENTUM ? `<div class="chart-title">Tăng trưởng 3 tháng theo thời gian</div><div class="chart-sub cy-howto"><b>Cách đọc:</b> mỗi đường là một phân ngành, đường đậm là phân ngành đang chọn; trên 0 là cao hơn cùng kỳ năm trước.</div>
-      <div class="chart-sub">Tăng trưởng ${esc(opName())} 3 tháng so cùng kỳ (%), theo khoảng đang chọn</div><div class="cy-host" data-cm="pos" data-no-recap></div><div class="cy-cm-note" data-cm="note"></div>`
-      : `<div class="chart-title">Vị trí trên bản đồ chu kỳ</div>
-      <div class="chart-sub cy-howto"><b>Cách đọc:</b> phải = tăng trưởng nhanh lên, trên = cao hơn cùng kỳ; ô xám giữa = vùng chưa rõ pha.</div>
+  const what = MOMENTUM ? 'động lượng' : 'pha', multi = ORDER.length > 1, grow = MOMENTUM && multi;
+  const mainHow = `đường là ${opName()} 3 tháng so cùng kỳ năm trước${MOMENTUM ? '' : '; nền màu là pha; ▼ đỉnh, ▲ đáy cục bộ'}; dải dưới là ${what} từng tháng.`;
+  const posCard = grow
+    ? `<div class="card cy-card cy-wide" data-block-id="cy-posmap" id="cy-c-posmap"><div class="chart-title">Tăng trưởng ${esc(opName())} 3 tháng theo phân ngành${info('Mỗi đường là một phân ngành, đường đậm là phân ngành đang chọn; trên 0 là cao hơn cùng kỳ năm trước.')}</div>
+      <div class="chart-sub">% so cùng kỳ, theo khoảng đang chọn · số đã biết tại ${dmy(Dx)}</div><div class="cy-host" data-cm="pos" data-no-recap></div><div class="cy-cm-note" data-cm="note"></div><div class="pw-src">Nguồn: ${src}</div></div>`
+    : multi ? `<details class="cy-more-ind cy-posd"${cmState.posOpen ? ' open' : ''}><summary>Bản đồ vị trí và quỹ đạo các phân ngành</summary><div class="card cy-card" data-block-id="cy-posmap" id="cy-c-posmap"><div class="chart-title">Vị trí trên bản đồ chu kỳ${info('Phải = tăng trưởng nhanh lên, trên = cao hơn cùng kỳ; ô xám giữa = vùng chưa rõ pha.')}</div>
       <div class="cy-ctl"><span class="cy-lb">Quỹ đạo ${esc(vName(st.view))}</span>${seg('trail', [[3, '3 tháng'], [6, '6 tháng'], [12, '12 tháng']], cmState.trail)}</div>
-      <div class="cy-host" data-cm="pos" data-no-recap></div><div class="cy-cm-note" data-cm="note"></div>`}
-      <div class="pw-src">Nguồn: ${src}</div></div>
-    <div class="card cy-card" data-block-id="cy-heatmap" id="cy-c-heatmap">
-      <div class="chart-title">${MOMENTUM ? 'Động lượng' : 'Pha'} từng tháng của các phân ngành</div>
-      <div class="chart-sub cy-howto"><b>Cách đọc:</b> mỗi ô là ${what} của một tháng; rê chuột/chạm để xem số, bấm ô để xem trang tại ngày số đó được biết.${ENSO ? ` Dải dưới là ${esc(ENSO.label)} (${esc(ENSO.unit)}) cùng cột tháng.` : ''}</div>
-      <div class="cy-ctl"><span class="cy-lb">Số tháng</span>${seg('hm', [[12, '12'], [24, '24'], [36, '36']], cmState.hm)}</div>
-      <div class="cy-host" data-cm="heat" data-no-recap></div><div class="cy-legend cy-hm-lg">${hmLegend()}</div>
-      ${st.asof ? `<div class="cy-cm-note">Tại ${dmy(st.asof)}: chỉ tô các tháng đã công bố tới ngày đó; các tháng công bố sau không hiện.</div>` : ''}
-      <div class="pw-src">Nguồn: ${src}${ENSO ? '; ' + esc(ENSO.source) : ''}</div></div>
-  </div></div>`;
+      <div class="cy-host" data-cm="pos" data-no-recap></div><div class="cy-cm-note" data-cm="note"></div><div class="pw-src">Nguồn: ${src}</div></div></details>` : '';
+  const main = grow ? posCard : `<div class="card cy-card cy-wide" data-block-id="cy-main" id="cy-c-main">
+    <div class="chart-title">${esc(C.uc(opName()))} 3 tháng so cùng kỳ${MOMENTUM ? '' : ' và pha chu kỳ'}${info(mainHow)}</div>
+    <div class="chart-sub">${MOMENTUM ? '' : 'Nền màu = pha · ▼ đỉnh · ▲ đáy cục bộ · '}số đã biết tại ${dmy(Dx)}</div>
+    <div class="cy-host" data-cm="main" data-no-recap></div>
+    ${multi ? '' : `<div class="cy-strip-l">${MOMENTUM ? 'Động lượng' : 'Pha'} từng tháng</div><div class="cy-host cy-strip" data-cm="heat" data-no-recap></div><div class="cy-legend cy-hm-lg">${hmLegend()}</div>${st.asof ? `<div class="cy-cm-note">Tại ${dmy(st.asof)}: chỉ tô các tháng đã công bố tới ngày đó.</div>` : ''}`}
+    <div class="pw-src">Nguồn: ${src}</div></div>`;
+  const monitor = !multi ? '' : `<div class="card cy-card cy-wide" data-block-id="cy-monitor" id="cy-c-monitor">
+    <div class="chart-title">${MOMENTUM ? 'Động lượng vận hành từng phân ngành đang thế nào?' : 'Mỗi phân ngành đang ở pha nào của chu kỳ?'}${info(`Thanh = ${opName('' + ORDER[0])} 3 tháng so cùng kỳ năm trước, màu = ${what}; bấm một dòng để chọn phân ngành.`)}</div>
+    <div class="chart-sub">${esc(P.views[ORDER[0]]?.op?.label || '')} · số đã biết tại ${dmy(Dx)}</div>
+    <div class="cy-host" data-cm="monitor" data-no-recap></div><div class="pw-src">Nguồn: ${src}</div></div>`;
+  const heat = !multi ? '' : `<div class="card cy-card cy-wide" data-block-id="cy-heatmap" id="cy-c-heatmap">
+    <div class="chart-title">${MOMENTUM ? 'Động lượng' : 'Pha'} từng tháng của các phân ngành${info(`Mỗi ô là ${what} của một tháng; rê chuột/chạm để xem số, bấm ô để xem trang tại ngày số đó được biết.${ENSO ? ` Dải dưới là ${ENSO.label} (${ENSO.unit}) cùng cột tháng.` : ''}`)}</div>
+    <div class="cy-ctl"><span class="cy-lb">Số tháng</span>${seg('hm', [[12, '12'], [24, '24'], [36, '36']], cmState.hm)}</div>
+    <div class="cy-host" data-cm="heat" data-no-recap></div><div class="cy-legend cy-hm-lg">${hmLegend()}</div>
+    ${st.asof ? `<div class="cy-cm-note">Tại ${dmy(st.asof)}: chỉ tô các tháng đã công bố tới ngày đó; các tháng công bố sau không hiện.</div>` : ''}
+    <div class="pw-src">Nguồn: ${src}${ENSO ? '; ' + esc(ENSO.source) : ''}</div></div>`;
+  return `<div class="cy-cm-wrap">${main}${monitor}${heat}${grow ? '' : posCard}</div>`;
 }
 function drawCluster(host, Dx) {
   setPhaseVars();
-  const q = k => host.querySelector(`[data-cm="${k}"]`).closest('.card');
-  cycleMonitor(q('monitor'), Dx); (MOMENTUM ? growthLines : posMap)(q('pos'), Dx); heatmap(q('heat'), Dx);
+  const has = k => host.querySelector(`[data-cm="${k}"]`), q = k => has(k)?.closest('.card');
+  if (has('main')) mainChart(q('main'), Dx);
+  if (has('monitor')) cycleMonitor(q('monitor'), Dx);
+  const det = host.querySelector('.cy-posd');
+  if (has('pos')) { if (MOMENTUM) growthLines(q('pos'), Dx); else if (!det || det.open) posMap(q('pos'), Dx); }
+  if (det) det.addEventListener('toggle', () => { cmState.posOpen = det.open; if (det.open) { posMap(q('pos'), D()); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); } });
+  if (has('heat')) heatmap(q('heat'), Dx);
   const lg = host.querySelector('.cy-hm-lg'); if (lg) lg.innerHTML = hmLegend();
-  host.querySelectorAll('.cy-cm-pair .cy-seg').forEach(g => !g.dataset.on && (g.dataset.on = '1') && g.addEventListener('click', e => {
+  host.querySelectorAll('.cy-seg').forEach(g => !g.dataset.on && (g.dataset.on = '1') && g.addEventListener('click', e => {
     const b = e.target.closest('button[data-v]'); if (!b) return;
     const v = +b.dataset.v, k = g.dataset.k; if (cmState[k] === v) return; cmState[k] = v;
     g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.v === v)));
@@ -477,22 +561,16 @@ function drawCluster(host, Dx) {
 }
 function kpis(S) {
   const vk = st.view, o = S.op, r = o?.row, f = S.fin?.row, v3 = C.relView(S.px.r3), t3 = C.pxVerdict(S.px.r3);
-  const all = vk === ORDER[0] ? null : C.summary(P, ORDER[0], st.asof);
-  const opsK = C.opRows(P, vk, S.D).filter(x => fin(x.g3)), med5 = C.median(opsK.slice(-60).map(x => x.g3));
-  const prevQ = f ? C.finRows(P, vk, S.D).find(x => x.q === C.qAdd(f.q, -1)) : null, allF = all?.fin?.row;
-  const k = (lab, val, per, bench, cls = '') => `<div class="cy-kpi ${cls}"><span class="cy-kpi-l">${lab}</span><b class="cy-kpi-v">${val}</b><span class="cy-kpi-p">${per}</span><span class="cy-kpi-b">${bench}</span></div>`;
-  return `<div class="cy-kpis2">
-    ${k(`${esc(S.op?.label || 'Vận hành')} 3 tháng so cùng kỳ`, r ? pct(r.g3) : '—', r ? `3 tháng tới ${mLabel(r.p)} · ${esc(S.opSrc || '')}` : 'chưa đủ dữ liệu', vk === ORDER[0] ? (fin(med5) ? `Trung vị 5 năm: ${pct(med5)}` : '') : (all?.op ? `${esc(all.label)} ${mLabel(all.op.row.p)}: ${pct(all.op.row.g3)}` : ''))}
-    ${k('LNST cổ đông mẹ quý so cùng kỳ', f ? esc(C.finShort(f).replace(/ so cùng kỳ/, '')) : '—', f ? `${qLabel(f.q)} · cùng mẫu ${esc(S.fin.coverage)} mã` : 'chưa có quý đã công bố', vk === ORDER[0] ? (prevQ ? `Quý trước (${qLabel(prevQ.q)}): ${esc(C.finShort(prevQ))}` : '') : (allF ? `${esc(all.label)} ${qLabel(allF.q)}: ${esc(C.finShort(allF))}` : ''))}
-    ${k('Biên lợi nhuận gộp', f && fin(f.gm) ? nf(f.gm * 100, 1) + '%' : '—', f ? `${qLabel(f.q)} · nhóm ${S.finTickers.length} mã` : '', f && fin(f.gm_prev) ? `Cùng kỳ (cùng mẫu): ${nf(f.gm_prev * 100, 1)}% · ${ppt((f.gm - f.gm_prev) * 100)}` : '')}
-    ${k('Giá cổ phiếu 3 tháng', v3 ? esc(v3.ret) : '—', v3 ? `Rổ ${S.tickers.length} mã · ${dmy(S.px.r3.start)}–${dmy(S.px.r3.end)}` : 'chưa có giá hoặc chưa đủ dữ liệu', v3 ? `VN-Index cùng kỳ: ${esc(v3.bench)}` : '')}
-    ${k('So VN-Index 3 tháng', v3 ? esc(v3.excess) : '—', t3 ? esc(t3.text) : '', 'Chưa điều chỉnh beta/thanh khoản (xem mục 05)', toneCls(t3?.tone))}
-  </div>`;
-}
-function insight1(S) {
-  const o = S.op, r = o?.row, f = S.fin?.row, v3 = C.relView(S.px.r3), t3 = C.pxVerdict(S.px.r3); if (!r) return '';
-  const ph = MOMENTUM ? `động lượng: ${C.lc(o.phaseLabel)}` : S.noPhase ? 'chưa gán pha' : `pha ${C.lc(o.phaseLabel)}`;
-  return `${esc(S.label)}: ${esc(C.lc(o.label))} 3 tháng tới ${mLabel(r.p)} ${pct(r.g3)} so cùng kỳ (${esc(ph)})${f ? `, LNST cổ đông mẹ ${qLabel(f.q)} ${esc(C.finShort(f))}` : ''}${v3 ? `; giá rổ 3 tháng ${esc(v3.ret)} (${esc(C.lc(t3.text))})` : ''}.`;
+  const opR = C.opRows(P, vk, S.D).filter(x => fin(x.g3)).slice(-36).map(x => x.g3 * 100), fr = C.finRows(P, vk, S.D).slice(-8);
+  const k = (lab, val, sub, spk, cls = '', tip = '') => `<div class="cy-kpi ${cls}"><span class="cy-kpi-l">${lab}${info(tip)}</span><div class="cy-kpi-r"><b class="cy-kpi-v">${val}</b>${spk}</div><span class="cy-kpi-p">${sub}</span></div>`;
+  const out = [];
+  if (r) out.push(k(`${esc(C.uc(o.label || 'Vận hành'))} 3T`, pct(r.g3), `so cùng kỳ · ${mLabel(r.p)}`, spark(opR), '', `${V().op?.label || ''}, 3 tháng so cùng kỳ năm trước. Nguồn: ${V().op?.source || ''}`));
+  if (f) {
+    out.push(k('LNST quý', esc(C.finShort(f).replace(/ so cùng kỳ/, '')), `so cùng kỳ · ${qLabel(f.q)} · ${esc(S.fin.coverage)} mã`, spark(fr.map(x => fin(x.npat) ? x.npat : null)), '', `LNST cổ đông mẹ, cộng gộp nhóm doanh nghiệp, so cùng kỳ trên cùng mẫu hai kỳ. Nguồn: ${finSrc()}`));
+    if (fin(f.gm)) out.push(k('Biên gộp', nf(f.gm * 100, 1) + '%', fin(f.gm_prev) ? `${ppt((f.gm - f.gm_prev) * 100)} so cùng kỳ · ${qLabel(f.q)}` : qLabel(f.q), spark(fr.map(x => fin(x.gm) ? x.gm * 100 : null)), '', `Biên lợi nhuận gộp nhóm ${S.finTickers.length} mã. Nguồn: ${finSrc()}`));
+  }
+  if (v3) out.push(k('Rổ so VN-Index 3T', esc(v3.excess), `rổ ${esc(v3.ret)} · VN-Index ${esc(v3.bench)}<small>chưa hiệu chỉnh beta/thanh khoản</small>`, spark(relSeries(vk, S.D)), toneCls(t3?.tone), `Rổ ${S.tickers.length} mã, tỷ trọng đều, price return ${dmy(S.px.r3.start)}–${dmy(S.px.r3.end)}; đường nhỏ là sức mạnh tương đối rổ/VN-Index 6 tháng. Chưa điều chỉnh beta/thanh khoản (xem mục 05).`));
+  return `<div class="cy-kpis2 cy-kpis4">${out.join('')}</div>`;
 }
 function afterBlock() {
   const rows = [3, 6].map(n => { const r = C.fwd(P, st.view, st.asof, n), v = r && !r.pending ? C.relView(r) : null;
@@ -505,8 +583,8 @@ function afterBlock() {
     ${o ? `<p class="cy-later-t">Số mới nhất hiện nay: ${esc(C.lc(o.label))} ${mLabel(o.row.p)} ${now.noPhase && !MOMENTUM ? '' : `ở ${MOMENTUM ? 'trạng thái' : 'pha'} <b>${esc(o.phaseLabel)}</b> `}(${pct(o.row.g3)} so cùng kỳ, 3 tháng)${now.fin ? `; lợi nhuận ${qLabel(now.fin.row.q)}: ${esc(C.finShort(now.fin.row))}` : ''}.</p>` : ''}</div></div>`;
 }
 function s1(host) {
-  const S = C.summary(P, st.view, st.asof), ins = insight1(S);
-  const known = `${ins ? `<p class="cy-insight">${ins}</p>` : ''}${S.noPhase && !MOMENTUM && V().no_phase_reason ? `<p class="cy-note">${esc(V().no_phase_reason)}</p>` : ''}${kpis(S)}${cycleCluster(S.D)}`;
+  const S = C.summary(P, st.view, st.asof);
+  const known = `${kpis(S)}${cycleCluster(S.D)}`;
   host.innerHTML = st.asof ? `<div class="cy-then"><div class="cy-blk-h">Thông tin đã biết lúc ${dmy(st.asof)} <small>chỉ số đã công bố tới ngày này</small></div>${known}</div>${afterBlock()}` : known;
   drawCluster(host.querySelector('.cy-cm-wrap'), S.D);
   return S;
@@ -518,12 +596,11 @@ function s2(host) {
   const dr = (Array.isArray(P.drivers) ? P.drivers : []).filter(d => d && d.label);
   if (!dr.length) { host.innerHTML = none('Chưa có sơ đồ động lực chu kỳ cho ngành này.'); return; }
   const have = new Set(C.indsFor(P, st.view).map(i => i.id));
-  const col = ([id, name, stages]) => { const ds = dr.filter(d => stages.includes(d.stage)); if (!ds.length) return '';
-    return `<div class="cy-dcol cy-dcol-${id}"><div class="cy-dcol-h">${name}</div>${ds.map(d => { const ids = (d.indicators || []).filter(i => have.has(i));
-      return `<${ids.length ? 'button type="button"' : 'div'} class="cy-chip cy-chip-x${ids.length ? '' : ' cy-chip-na'}"${ids.length ? ` data-to="${esc(ids[0])}"` : ' title="Chưa có chuỗi số trên trang"'}><b>${esc(d.label)}</b>${d.text ? `<span>${esc(d.text)}</span>` : ''}</${ids.length ? 'button' : 'div'}>`; }).join('')}</div>`; };
-  const cols = STAGE_COLS.map(col).filter(Boolean);
-  host.innerHTML = `<div class="cy-drv" aria-label="Sơ đồ động lực chu kỳ ${esc(SECTOR)}"><div class="cy-chain cy-chain-x">${cols.join('<span class="cy-arrow" aria-hidden="true">→</span>')}</div></div>
-    <p class="cy-drv-k"><span class="cy-chip cy-chip-sm">Ô đậm</span> bấm để tới chart chỉ báo tương ứng · <span class="cy-chip cy-chip-na cy-chip-sm">Ô nhạt</span> chưa có chuỗi số trên trang.</p>`;
+  const chip = d => { const ids = (d.indicators || []).filter(i => have.has(i)), t = d.text || '';
+    return ids.length ? `<button type="button" class="cy-chip cy-chip-s" data-to="${esc(ids[0])}" title="${esc(t ? t + ' · bấm để tới chart' : 'Bấm để tới chart chỉ báo')}">${esc(d.label)}</button>` : `<span class="cy-chip cy-chip-s cy-chip-na" title="${esc((t ? t + ' · ' : '') + 'Chưa có chuỗi số trên trang')}">${esc(d.label)}</span>`; };
+  const grp = STAGE_COLS.map(([id, name, stages]) => { const ds = dr.filter(d => stages.includes(d.stage)); return ds.length ? `<div class="cy-dg"><span class="cy-dg-h">${name}</span>${ds.map(chip).join('')}</div>` : ''; }).filter(Boolean);
+  host.innerHTML = `<div class="cy-drv cy-drv-r" aria-label="Chuỗi động lực chu kỳ ${esc(SECTOR)}">${grp.join('<span class="cy-arrow" aria-hidden="true">→</span>')}</div>
+    <p class="cy-drv-k">Chip đậm: bấm để tới chart chỉ báo · chip nhạt: chưa có chuỗi số trên trang.</p>`;
   host.querySelectorAll('[data-to]').forEach(b => b.addEventListener('click', () => {
     const c = root.querySelector('#cy-c-ind-' + b.dataset.to); if (!c) return;
     const det = c.closest('details'); if (det && !det.open) det.open = true;
@@ -533,14 +610,19 @@ function s2(host) {
 
 /* ---------- 03. Chỉ báo dẫn dắt ---------- */
 const BIN = {line: '#1D2678'};
+const MOMBAND = {accel: 'rgba(21,154,156,.14)', stable: 'rgba(137,151,214,.22)', decel: 'rgba(224,161,0,.17)'};
+const infoBtn = txt => `<button type="button" class="cy-i" data-tip="${esc(txt)}" aria-label="Chú thích: ${esc(txt)}">i</button>`;
+function addInfo(c, txt) { if (txt) c.querySelector('.chart-title').insertAdjacentHTML('beforeend', infoBtn(txt)); }
+const defMode = ind => st.mode[ind.id] || (ind.season ? 'gr' : 'lv');
 function indCard(grid, ind, defer) {
-  const sub = `${esc(ind.unit)} · ${C.FREQ[ind.freq] || ''} · ${esc(C.ROLE[ind.role] || '')}${fin(ind.known_lag_days) ? ` · công bố trễ ~${ind.known_lag_days} ngày` : ''}${ind.status && ind.status !== 'actual' ? ` · <b class="cy-flag">${esc(C.STATUS[ind.status] || ind.status)}</b>` : ''}`;
-  const how = `đường là mức của chỉ báo; nền màu là ${MOMENTUM ? 'trạng thái' : 'pha'} ${esc(C.lc(opName()))} cùng kỳ; đường nét đứt là vùng cao/thấp lịch sử (phân vị 80% / 20%); ▼ đỉnh, ▲ đáy cục bộ.${ind.direction === 1 ? ' Chỉ báo tăng thường đi cùng lợi nhuận tăng.' : ind.direction === -1 ? ' Chỉ báo tăng thường đi cùng lợi nhuận giảm.' : ''}`;
-  const c = dcard('ind-' + ind.id, ind.label, sub, `${ind.source || ''}${ind.status === 'proxy' ? ' (chuỗi thay thế)' : ''}`, [ind.formula ? `Công thức: ${esc(ind.formula)}.` : '', ind.note ? esc(ind.note) : ''].filter(Boolean).join(' '), how);
+  const sub = `${esc(ind.unit)} · ${C.FREQ[ind.freq] || ''}`;
+  const tip = [ind.formula ? `Công thức: ${ind.formula}.` : '', ind.note || '', `Vai trò: ${C.ROLE[ind.role] || ''}.`, ind.direction === 1 ? 'Chỉ báo tăng thường đi cùng lợi nhuận tăng.' : ind.direction === -1 ? 'Chỉ báo tăng thường đi cùng lợi nhuận giảm.' : ''].filter(Boolean).join(' ');
+  const c = dcard('ind-' + ind.id, ind.label, sub, `${ind.source || ''}${ind.status === 'proxy' ? ' (chuỗi thay thế)' : ''}`, '', '');
+  addInfo(c, tip);
   c.querySelector('.cy-host').after(el('div', 'cy-readout', ''));
-  const modes = [['lv', 'Mức dài hạn'], ['gr', 'Tốc độ thay đổi'], ...(ind.season && ind.freq !== 'Q' ? [['se', 'So cùng tháng các năm']] : [])];
-  const ctl = el('div', 'cy-ctl', seg('m', modes, st.mode[ind.id] || 'lv'));
-  c.querySelector('.chart-sub:not(.cy-howto)').after(ctl);
+  const modes = [['lv', 'Mức'], ['gr', 'Tốc độ thay đổi (YoY)'], ...(ind.season && ind.freq !== 'Q' ? [['se', 'Cùng tháng các năm']] : [])];
+  const ctl = el('div', 'cy-ctl', seg('m', modes, defMode(ind)));
+  c.querySelector('.chart-sub').after(ctl);
   ctl.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; st.mode[ind.id] = b.dataset.v; ctl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === b.dataset.v))); drawInd(c, ind); });
   grid.append(c);
   const run = () => { try { drawInd(c, ind); } catch (e) { console.error('[sector-cycle] ' + ind.id, e); } };
@@ -553,24 +635,32 @@ function inWin(S, extra) {
   return S.pts.map(x => ({...x, ...(extra ? extra(x) : {})})).filter(x => endM(x.p) >= a && endM(x.p) <= b);
 }
 function drawInd(c, ind) {
-  const host = c.querySelector('.cy-host'), ro = c.querySelector('.cy-readout'), mode = st.mode[ind.id] || 'lv';
+  const host = c.querySelector('.cy-host'), ro = c.querySelector('.cy-readout'), mode = defMode(ind);
   const S = C.indSeries(P, ind, st.asof), all = S.pts.filter(x => fin(x.v));
   killIn(host);
   if (all.length < 2) { host.innerHTML = none('Chưa đủ dữ liệu tại thời điểm và khoảng đang chọn.'); ro.textContent = ''; return; }
-  const ph = C.phaseMap(P, st.view, D()), band = x => { const ph0 = ph.get(endM(x.p)); return ph0 && !MOMENTUM ? BAND[ph0] : null; };
+  const ph = C.phaseMap(P, st.view, D()), mom = MOMENTUM ? new Map(C.opRows(P, st.view, D()).map(r => [r.p, r.momentum])) : null, band = x => { if (MOMENTUM) return MOMBAND[mom.get(endM(x.p))] || null; const ph0 = ph.get(endM(x.p)); return ph0 ? BAND[ph0] : null; };
   const unit = ind.unit, d = ind.unit === '%' || /^%/.test(ind.unit) ? 1 : Math.abs(all[all.length - 1].v) >= 100 ? 0 : Math.abs(all[all.length - 1].v) >= 10 ? 1 : 2;
   const z = C.zones(all.map(x => x.v)), rank = C.pctRank(all.map(x => x.v)), lastRow = (ind.rows || []).filter(r => fin(r.pct) && (C.isLatest(P, st.asof) || (r.known && r.known <= D()))).pop();
   const rk = fin(lastRow?.pct) ? (lastRow.pct > 1 ? lastRow.pct / 100 : lastRow.pct) : rank, zl = C.zoneLabel(rk);
-  const lab = x => S.freq === 'Q' ? qLabel(x.p) : mLabel(x.p), lag = Array.isArray(ind.lag_range) ? ` · dẫn trước lợi nhuận khoảng ${ind.lag_range[0] === ind.lag_range[1] ? ind.lag_range[0] : ind.lag_range[0] + '–' + ind.lag_range[1]} tháng` : '';
+  const lab = x => S.freq === 'Q' ? qLabel(x.p) : mLabel(x.p), lag = Array.isArray(ind.lag_range) ? (ind.lag_range[1] === 0 ? 'đồng thời' : `dẫn ${ind.lag_range[0] === ind.lag_range[1] ? ind.lag_range[0] : ind.lag_range[0] + '–' + ind.lag_range[1]} tháng`) : '';
   const last = all[all.length - 1];
-  ro.innerHTML = `<span>Mới nhất ${lab(last)}: <b>${nf(last.v, d)} ${esc(unit)}</b></span>${zl ? `<span>Phân vị lịch sử: <b>${nf(rk * 100, 0)}%</b> → <b class="cy-z cy-z-${zl.tone}">${zl.t}</b></span>` : '<span class="cy-na">Chưa đủ 24 điểm để xác định vùng cao/thấp</span>'}${last.known ? `<span>Biết ngày ${dmy(last.known)}</span>` : ''}${lag ? `<span>${lag.slice(3)}</span>` : ''}`;
+  const chip = (t, cls = '') => `<span class="cy-chip ${cls}">${t}</span>`;
+  ro.innerHTML = `<span>${lab(last)}: <b>${nf(last.v, d)} ${esc(unit)}</b></span>${zl ? chip(`phân vị <b>${nf(rk * 100, 0)}%</b> · <b class="cy-z cy-z-${zl.tone}">${zl.t}</b>`) : chip('chưa đủ 24 điểm để xác định vùng cao/thấp', 'cy-na')}${lag ? chip(lag) : ''}${ind.status && ind.status !== 'actual' ? chip(esc(C.STATUS[ind.status] || ind.status), 'cy-flag-chip') : ''}${fin(ind.known_lag_days) ? chip('trễ ~' + ind.known_lag_days + ' ngày') : ''}${last.known ? chip('biết ' + dmy(last.known)) : ''}`;
   if (mode === 'se') { seasonCard(host, ind, S); return; }
   if (mode === 'gr') {
     const g = C.growthOf(ind, S), pts = inWin({pts: g.pts}), gp = g.unit === '%' ? 100 : 1;
     if (!pts.some(x => fin(x.v))) { host.innerHTML = none('Chưa đủ dữ liệu để tính tốc độ thay đổi (cần cùng kỳ năm trước).'); return; }
     const labels = pts.map(x => x.p), vals = pts.map(x => fin(x.v) ? +(x.v * gp).toFixed(2) : null), du = g.unit === '%' ? '%' : unit;
     const o = baseOpts(labels, {unit: du, digits: 1, zero: false, tick: tick, cb: {title: it => lab(pts[it[0]?.dataIndex]), label: x => `${ind.label} (${g.note}): ${g.unit === '%' ? sg(x.raw, 1) + '%' : nf(x.raw, d) + ' ' + unit}`}});
+    const ab = vals.filter(fin).map(Math.abs).sort((a, b) => a - b), p95 = ab[Math.floor(ab.length * 0.95)] || 0, mx = ab[ab.length - 1] || 0;
+    if (g.unit === '%' && ab.length > 12 && mx > Math.max(60, p95 * 2.5)) {
+      const L = Math.max(20, Math.ceil(p95 * 1.4 / 10) * 10), big = vals.map((v, i) => fin(v) && Math.abs(v) > L ? `${tick(labels[i])} ${sg(v, 0)}%` : null).filter(Boolean);
+      o.scales.y.min = vals.some(v => fin(v) && v < 0) ? -L : 0; o.scales.y.max = L; o.scales.y.ticks.callback = v => nf(v, 0);
+      host.dataset.clip = `Trục cắt ở ${nf(L, 0)}%; vượt ngưỡng (số thực): ${big.slice(0, 6).join('; ')}${big.length > 6 ? '; …' : ''}.`;
+    } else delete host.dataset.clip;
     mk(host, {type: 'bar', data: {labels, datasets: [{type: 'bar', label: ind.label, data: vals, backgroundColor: BIN.line, borderRadius: 2, categoryPercentage: 0.95, barPercentage: 0.9, maxBarThickness: 18}]}, options: o, aria: `${ind.label}, ${g.note}`}, charts.ind, {bands: pts.map(band)});
+    if (host.dataset.clip) host.insertAdjacentHTML('beforeend', `<p class="cy-note cy-clipnote">${esc(host.dataset.clip)}</p>`);
     return;
   }
   const pts = inWin(S), labels = pts.map(x => x.p), vals = pts.map(x => fin(x.v) ? +x.v.toFixed(4) : null);
@@ -598,31 +688,37 @@ function seasonCard(host, ind, S) {
   mk(box, {type: 'line', data: {labels, datasets: ds}, aria: ind.label + ' theo tháng các năm', options: baseOpts(labels, {unit: ind.unit, digits: d, tick: l => l, maxTicks: 12, cb: {title: it => `${labels[it[0]?.dataIndex]} · ${ind.label}`, label: x => `${x.dataset.label}: ${nf(x.raw, d + 1)} ${ind.unit}`}})}, charts.ind, null);
   box.insertAdjacentHTML('afterbegin', key);
 }
-function insight3() {
-  const inds = C.indsFor(P, st.view).slice(0, 8);
-  const parts = inds.map(ind => { const S = C.indSeries(P, ind, st.asof), v = S.pts.filter(x => fin(x.v)); const rk = C.pctRank(v.map(x => x.v)), zl = C.zoneLabel(rk); return zl && zl.tone !== 'mid' ? `${ind.label} ${C.lc(zl.t)}` : null; }).filter(Boolean);
-  return parts.length ? `Vị trí so lịch sử: ${parts.join('; ')}.` : '';
+// Dải phân vị: mỗi chỉ báo một hàng, chấm trên thang 0–100% (vùng thấp <20%, vùng cao >80%).
+function pctStrip(inds) {
+  const rows = inds.map(ind => { const S = C.indSeries(P, ind, st.asof), v = S.pts.filter(x => fin(x.v)), lr = (ind.rows || []).filter(r => fin(r.pct) && (C.isLatest(P, st.asof) || (r.known && r.known <= D()))).pop();
+    const rk = fin(lr?.pct) ? (lr.pct > 1 ? lr.pct / 100 : lr.pct) : C.pctRank(v.map(x => x.v)); return {ind, rk, zl: rk == null ? null : C.zoneLabel(rk)}; });
+  if (!rows.some(r => r.rk != null)) return null;
+  const TC = {hi: '#A8323E', lo: '#159A9C', mid: '#1D2678'};
+  const h = rows.map(({ind, rk, zl}) => `<div class="cy-ps-row"><span class="cy-ps-l" title="${esc(ind.label)}">${esc(ind.label)}</span>${rk == null ? '<span class="cy-ps-na">chưa đủ 24 điểm</span>' :
+    `<span class="cy-ps-t"><svg class="cy-ps-svg" viewBox="0 0 100 14" preserveAspectRatio="none" role="img" aria-label="${esc(ind.label)}: phân vị ${nf(rk * 100, 0)}%"><rect x="0" y="4" width="100" height="6" rx="3" class="cy-ps-bg"/><rect x="0" y="4" width="20" height="6" rx="3" fill="${TC.lo}" opacity=".28"/><rect x="80" y="4" width="20" height="6" rx="3" fill="${TC.hi}" opacity=".28"/></svg><i class="cy-ps-dot" style="left:${(rk * 100).toFixed(1)}%;background:${TC[zl?.tone] || TC.mid}"></i></span>`}<b class="cy-ps-v">${rk == null ? '' : nf(rk * 100, 0) + '%'}</b></div>`).join('');
+  return `<div class="cy-ps" role="group" aria-label="Phân vị lịch sử của từng chỉ báo"><div class="cy-ps-h"><span></span><span class="cy-ps-ax"><em>0% thấp</em><em>50%</em><em>cao 100%</em></span><span></span></div>${h}</div>`;
 }
 function s3(host) {
   killIn(host); host.innerHTML = ''; kill(charts.ind);
-  const inds = C.indsFor(P, st.view).slice(0, 8);
+  const inds = C.indsFor(P, st.view).slice(0, 12);
   if (!inds.length) {
     const lbl = VIEWS.find(x => x[0] === st.view)?.[1] || '', home = ORDER[0];
     host.innerHTML = none(`Phân ngành${lbl ? ' “' + esc(lbl) + '”' : ''} chưa có chỉ báo dẫn dắt riêng (không liên quan tới ngày đang chọn). Chỉ báo của cả ngành xem ở phân ngành khác.`);
     if (home && home !== st.view && hasContent(home)) { const b = el('button', 'cy-btn', 'Xem chỉ báo ' + esc(VIEWS.find(x => x[0] === home)?.[1] || 'toàn ngành')); b.type = 'button'; b.addEventListener('click', () => setView(home)); host.append(b); }
     return;
   }
-  const ins = insight3(); if (ins) host.append(el('p', 'cy-insight', esc(ins)));
+  host.append(el('p', 'cy-legend-1', `<span><i class="cy-lg-bg"></i>Nền = ${MOMENTUM ? 'trạng thái động lượng' : 'pha'} ${esc(C.lc(opName()))}</span><span><i class="cy-lg-dash"></i>Nét đứt = phân vị 80% / 20%</span><span><b class="cy-lg-pk">▼</b> đỉnh <b class="cy-lg-tr">▲</b> đáy cục bộ</span><span>(i) = công thức, giả thuyết</span>`));
+  try { const ps = pctStrip(inds); if (ps) host.insertAdjacentHTML('beforeend', ps); } catch (e) { console.error('[sector-cycle] pctStrip', e); }
   const grid = el('div', 'cy-grid2'); host.append(grid);
   const main = inds.slice(0, 6), more = inds.slice(6);
   main.forEach(i => indCard(grid, i));
   if (more.length) {
-    const det = el('details', 'cy-more-ind', `<summary>Thêm chỉ báo (${more.length})</summary>`); host.append(det);
+    const det = el('details', 'cy-more-ind', `<summary>Xem thêm ${more.length} chỉ báo</summary>`); host.append(det);
     const g2 = el('div', 'cy-grid2'); det.append(g2);
     const cards = more.map(i => indCard(g2, i, true)); let done = false;
     det.addEventListener('toggle', () => { if (det.open && !done) { done = true; cards.forEach(c => c.$draw()); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); } });
   }
-  host.append(el('p', 'cy-foot', 'Chỉ báo chỉ dùng điểm đã công bố tới thời điểm đang chọn (ngày biết ghi trong dữ liệu); chỉ báo gián tiếp hoặc ngắn được gắn nhãn. Thiếu số để trống, không nội suy. Phân vị lịch sử cần tối thiểu 24 điểm.'));
+  host.append(el('p', 'cy-foot', 'Chỉ dùng số đã công bố tới thời điểm chọn; thiếu số để trống, không nội suy; phân vị cần ≥24 điểm.'));
 }
 
 /* ---------- 04. Kiểm định chu kỳ lợi nhuận ---------- */
@@ -648,11 +744,11 @@ function contribCard(box) {
     <div><small>Mã có LNST tăng</small><b>${B.up}/${B.n} mã</b><span>${nf(B.up / B.n * 100, 0)}% số mã cùng mẫu</span></div>
     <div><small>Bỏ mã đóng góp lớn nhất (${esc(B.top)})</small><b>${esc(ex)}</b><span>${esc(B.top)} đóng góp ${sg(r.contrib[B.top], 1)} tỷ đồng</span></div>
     <div class="cy-breadth cy-br-${B.label === 'Diện rộng' ? 'wide' : B.label === 'Phân hóa' ? 'mix' : 'few'}"><small>Kết luận theo quy tắc</small><b>${B.label}</b><span>${B.same}/${B.n} mã cùng chiều nhóm</span></div></div>`;
-  const c = dcard('cy-d-contrib', 'Lợi nhuận thay đổi nhờ cả nhóm hay chỉ vài mã?', `Nhóm DN niêm yết trong mẫu · đóng góp từng mã vào thay đổi LNST cổ đông mẹ so cùng kỳ (tỷ đồng), cùng mẫu ${ks.length} mã`, `${finSrc()}; tự tính`, '',
-    `mỗi cột là phần một mã làm LNST cổ đông mẹ của cả nhóm tăng (xanh ngọc) hoặc giảm (tím). Quy tắc: <b>Do vài mã chi phối</b> khi bỏ mã đóng góp lớn nhất mà tăng trưởng nhóm đổi dấu hoặc còn chưa tới một nửa; nếu không, <b>Diện rộng</b> khi ≥${BREADTH_SHARE * 100}% số mã cùng chiều nhóm, còn lại là <b>Phân hóa</b>.`);
+  const c = dcard('cy-d-contrib', 'Lợi nhuận thay đổi nhờ cả nhóm hay chỉ vài mã?', `Nhóm DN niêm yết trong mẫu · đóng góp từng mã vào thay đổi LNST cổ đông mẹ so cùng kỳ (tỷ đồng), cùng mẫu ${ks.length} mã`, `${finSrc()}; tự tính`, '', '');
+  addInfo(c, `Mỗi cột là phần một mã làm LNST cổ đông mẹ của cả nhóm tăng (xanh ngọc) hoặc giảm (tím). Quy tắc: Do vài mã chi phối khi bỏ mã đóng góp lớn nhất mà tăng trưởng nhóm đổi dấu hoặc còn chưa tới một nửa; nếu không, Diện rộng khi ≥${BREADTH_SHARE * 100}% số mã cùng chiều nhóm, còn lại là Phân hóa.`);
   c.id = 'cy-c-q-contrib'; box.append(c);
   const sel = el('label', 'cy-sel cy-qsel', `Quý <select>${withC.map(x => `<option value="${x.q}"${x.q === r.q ? ' selected' : ''}>${qLabel(x.q)}</option>`).join('')}</select>`);
-  c.querySelector('.chart-sub:not(.cy-howto)').after(sel); sel.after(el('div', '', stats));
+  c.querySelector('.chart-sub').after(sel); sel.after(el('div', '', stats));
   sel.querySelector('select').addEventListener('change', e => { st.q = e.target.value; contribCard(box); });
   mountLine(c, ks, [{name: 'Đóng góp tăng', color: COL.up, values: ks.map(t => r.contrib[t] >= 0 ? r.contrib[t] : null)}, {name: 'Đóng góp giảm', color: COL.neg, values: ks.map(t => r.contrib[t] < 0 ? r.contrib[t] : null)}],
     {unit: 'tỷ đồng', digits: 1, native: 'stack', zero: true, time: false, aria: 'Đóng góp vào thay đổi LNST'});
@@ -667,44 +763,65 @@ function ciBar(v) {
 function validationCard(host) {
   const items = C.validationItems(P, st.view), ind = new Map((P.indicators || []).map(i => [i.id, i]));
   if (!items.length) { host.append(el('p', 'cy-note', 'Chưa có kiểm định chỉ báo → lợi nhuận cho ngành này (không đủ chuỗi quý hoặc chưa chạy).')); return; }
+  const lbl = v => ind.get(v.indicator)?.label || v.indicator;
+  const targets = [...new Set(items.map(v => v.target))], def = targets.includes('npat_yoy') ? 'npat_yoy' : targets[0];
+  const c = dcard('cy-d-validation', 'Chỉ báo nào thực sự báo trước lợi nhuận?', `Hệ số tương quan quý (YoY) chỉ báo → lợi nhuận nhóm ${esc(V().label)}; thanh = khoảng tin cậy 95%, mỗi chỉ báo một độ trễ riêng`, `${finSrc()}; chỉ báo theo mục 03; tự tính`, '', '');
+  addInfo(c, 'Được ủng hộ khi đủ số quý, p đã hiệu chỉnh kiểm định bội < 0,05, khoảng tin cậy 95% không chứa 0 và đúng dấu kỳ vọng; Yếu khi đủ số quý nhưng không đạt; Chưa đủ bằng chứng khi thiếu số quý: không hiện hệ số để tránh tô đẹp.');
+  host.append(c);
+  const hc = c.querySelector('.cy-host'); hc.removeAttribute('data-no-recap');
+  const X = x => (Math.max(-1, Math.min(1, x)) + 1) / 2 * 100, sum = c.querySelector('.chart-sub');
+  let tg = def;
+  const forest = () => {
+    const rows = items.filter(v => v.target === tg), ok = v => v.verdict !== 'insufficient' && fin(v.corr);
+    rows.sort((a, b) => (ok(b) - ok(a)) || (ok(a) && ok(b) ? Math.abs(b.corr) - Math.abs(a.corr) : 0));
+    const nOk = rows.filter(v => v.verdict === 'supported').length, nIns = rows.filter(v => !ok(v)).length;
+    const line = `<p class="cy-vsum ${nOk ? 'cy-vsum-ok' : 'cy-vsum-no'}"><b>${nOk}/${rows.length}</b> chỉ báo được ủng hộ${nIns ? ` · ${nIns} chưa đủ bằng chứng` : ''}</p>`;
+    const leg = '<div class="cy-legend cy-legend-i"><span class="cy-key"><i class="cy-vdot cy-vdot-supported"></i>Được ủng hộ</span><span class="cy-key"><i class="cy-vdot cy-vdot-weak"></i>Yếu</span><span class="cy-key"><i class="cy-vdot cy-vdot-insufficient"></i>Chưa đủ bằng chứng</span></div>';
+    const body = rows.map(v => { const k = ok(v), ci = k && Array.isArray(v.ci95) && fin(v.ci95[0]) && fin(v.ci95[1]) ? v.ci95 : null;
+      const tip = `${lbl(v)} · ${C.VERDICT[v.verdict]}${k ? ` · r=${nf(v.corr, 2)}${ci ? ` [${nf(ci[0], 2)}; ${nf(ci[1], 2)}]` : ''}${fin(v.p_adj) ? ` · p hiệu chỉnh ${nf(v.p_adj, 3)}` : ''}` : ''}${fin(v.n) ? ` · ${v.n} quý` : ''}`;
+      const plot = k ? `<svg class="cy-fp-svg" viewBox="0 0 100 20" preserveAspectRatio="none" role="img" aria-label="${esc(tip)}"><line x1="50" x2="50" y1="0" y2="20" class="cy-fp-0" vector-effect="non-scaling-stroke"/>${ci ? `<line x1="${X(ci[0])}" x2="${X(ci[1])}" y1="10" y2="10" class="cy-fp-ci cy-fp-${v.verdict}" vector-effect="non-scaling-stroke"/>` : ''}</svg><i class="cy-fp-dot cy-vdot-${v.verdict}" style="left:${X(v.corr).toFixed(1)}%"></i>`
+        : `<svg class="cy-fp-svg" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><line x1="50" x2="50" y1="0" y2="20" class="cy-fp-0" vector-effect="non-scaling-stroke"/></svg><i class="cy-fp-dot cy-vdot-insufficient" style="left:50%"></i>`;
+      return `<div class="cy-fp-row cy-v-${v.verdict}" title="${esc(tip)}"><span class="cy-fp-l">${esc(lbl(v))}</span><span class="cy-fp-t">${plot}</span><span class="cy-fp-r">${k ? nf(v.corr, 2) : 'chưa đủ'}</span><span class="cy-fp-g">${fin(v.lag_m) ? 'trễ ' + v.lag_m + 't' : ''}</span></div>`; }).join('');
+    fh.innerHTML = line + leg + `<div class="cy-fp"><div class="cy-fp-row cy-fp-ax"><span></span><span class="cy-fp-t cy-fp-axl"><em>−1</em><em>0</em><em>+1</em></span><span></span><span></span></div>${body}</div>`;
+  };
+  if (targets.length > 1) { const ctl = el('div', 'cy-ctl', seg('t', targets.map(t => [t, esc(C.targetLabel(t))]), tg)); sum.after(ctl); ctl.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; tg = b.dataset.v; ctl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === tg))); forest(); }); }
+  const fh = el('div', 'cy-forest'); hc.append(fh); forest();
   const rows = items.map(v => { const i = ind.get(v.indicator), ok = v.verdict !== 'insufficient';
     return `<tr class="cy-v-${v.verdict}"><th scope="row">${esc(i?.label || v.indicator)}<small>${esc(C.ROLE[i?.role] || '')}${i?.status && i.status !== 'actual' ? ' · ' + esc(C.STATUS[i.status] || '') : ''}</small></th><td>${esc(C.targetLabel(v.target))}</td>
       <td>${fin(v.lag_m) ? v.lag_m + ' tháng' : '—'}</td><td>${ok && fin(v.corr) ? nf(v.corr, 2) : '—'}</td><td class="cy-ci-c">${ciBar(v)}${ok && Array.isArray(v.ci95) && fin(v.ci95[0]) ? `<small>${nf(v.ci95[0], 2)} đến ${nf(v.ci95[1], 2)}</small>` : ''}</td>
       <td>${fin(v.n) ? v.n : '—'}</td><td>${ok && fin(v.p_adj) ? nf(v.p_adj, 3) : '—'}</td><td><span class="cy-vd cy-vd-${v.verdict}">${esc(C.VERDICT[v.verdict])}</span>${v.note ? `<small>${esc(v.note)}</small>` : ''}</td></tr>`; }).join('');
-  const m = P.validation?.method;
-  const c = dcard('cy-d-validation', 'Chỉ báo nào thực sự báo trước lợi nhuận?', `Tương quan quý (YoY) chỉ báo → ${(P.validation?.targets || []).map(C.targetLabel).join(', ') || 'doanh thu, LNST, biên'} của nhóm ${esc(V().label)}, độ trễ riêng từng chỉ báo`, `${finSrc()}; chỉ báo theo mục 03; tự tính`,
-    m ? esc(typeof m === 'string' ? m : (m.text || m.description || Object.values(m).filter(x => typeof x === 'string').join('. '))) : '',
-    '<b>Được ủng hộ</b> khi đủ số quý, p đã hiệu chỉnh kiểm định bội &lt; 0,05, khoảng tin cậy 95% không chứa 0 và đúng dấu kỳ vọng; <b>Yếu</b> khi đủ số quý nhưng không đạt; <b>Chưa đủ bằng chứng</b> khi thiếu số quý: không hiện hệ số để tránh tô đẹp.');
-  host.append(c);
-  const hc = c.querySelector('.cy-host'); hc.innerHTML = `<div class="tbl-wrap cy-scroll"><table class="cy-tbl cy-vt"><thead><tr><th>Chỉ báo</th><th>Mục tiêu</th><th>Độ trễ</th><th>Hệ số tương quan</th><th>Khoảng tin cậy 95%</th><th>Số quý</th><th>p hiệu chỉnh</th><th>Kết luận</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const m = P.validation?.method, mt = m ? esc(typeof m === 'string' ? m : (m.text || m.description || Object.values(m).filter(x => typeof x === 'string').join('. '))) : '';
+  hc.insertAdjacentHTML('beforeend', `<details class="cy-more-ind cy-vdet"><summary>Bảng số và phương pháp</summary>${mt ? `<p class="cy-note">${mt}</p>` : ''}<div class="tbl-wrap cy-scroll"><table class="cy-tbl cy-vt"><thead><tr><th>Chỉ báo</th><th>Mục tiêu</th><th>Độ trễ</th><th>Hệ số tương quan</th><th>Khoảng tin cậy 95%</th><th>Số quý</th><th>p hiệu chỉnh</th><th>Kết luận</th></tr></thead><tbody>${rows}</tbody></table></div></details>`);
 }
 function s4(host) {
   killIn(host); kill(charts.q); host.innerHTML = '';
   const v = V(), M = windowMonths(), Dx = D(), inW = q => C.qEndMonth(q) >= M[0] && C.qEndMonth(q) <= M[M.length - 1];
-  const Q = C.finRows(P, st.view, st.asof).filter(r => inW(r.q)), opBy = new Map(C.opRows(P, st.view, Dx).map(r => [r.p, r])), lab = Q.map(r => qLabel(r.q));
+  const QALL = C.finRows(P, st.view, st.asof).filter(r => inW(r.q)), NQ = 12, Q = QALL.slice(-NQ), opBy = new Map(C.opRows(P, st.view, Dx).map(r => [r.p, r])), lab = Q.map(r => qLabel(r.q));
   const ins = el('p', 'cy-insight'); host.append(ins);
-  const sub = `Nhóm DN niêm yết trong mẫu (${(v.fin_tickers || []).length} mã: ${esc((v.fin_tickers || []).join(', '))}) · BCTC hợp nhất quý, so cùng kỳ trên cùng mẫu hai kỳ`;
-  const grid = el('div', 'cy-grid2 cy-grid-q'); host.append(grid);
-  if (!Q.length) grid.innerHTML = '<p class="cy-empty">Chưa có quý BCTC đã công bố trong khoảng đang chọn.</p>';
-  else {
-    const q1 = dcard('q-op', `${C.uc(v.op?.label || 'Vận hành')} theo quý tăng hay giảm so cùng kỳ?`, `${esc(v.op?.scope || '')} · tổng 3 tháng của quý so cùng kỳ năm trước (%)`, `${v.op?.source || ''}; tự tính`, v.no_phase ? esc(v.no_phase_reason || v.op?.phase_note || '') : '', 'cột trên 0 là quý cao hơn cùng quý năm trước; đặt cạnh doanh thu và lợi nhuận cùng quý ở ba chart còn lại.'); grid.append(q1);
-    mountLine(q1, lab, [{name: 'Vận hành quý', color: vcol(st.view), values: Q.map(r => { const o = opBy.get(C.qEndMonth(r.q)); return fin(o?.g3) ? +(o.g3 * 100).toFixed(2) : null; })}], {unit: '%', native: 'bar', zero: true, aria: 'Tăng trưởng vận hành quý'});
-    const q2 = dcard('q-rev', 'Doanh thu nhóm doanh nghiệp tăng hay giảm so cùng kỳ?', sub, `${finSrc()}; tự tính`, '', 'cột là tăng trưởng doanh thu thuần quý so cùng kỳ (cùng mẫu hai kỳ).'); grid.append(q2);
-    mountLine(q2, lab, [{name: 'Doanh thu so cùng kỳ', color: COL.rev, values: Q.map(r => fin(r.rev_yoy) ? +(r.rev_yoy * 100).toFixed(2) : null)}], {unit: '%', native: 'bar', zero: true, aria: 'Tăng trưởng doanh thu quý'});
-    const q3 = dcard('q-gm', 'Biên lợi nhuận gộp đang mở rộng hay thu hẹp?', sub.replace(', so cùng kỳ trên cùng mẫu hai kỳ', ''), `${finSrc()}; tự tính`, '', 'đường đậm là biên gộp quý, đường nhạt là biên gộp cùng quý năm trước (cùng mẫu).'); grid.append(q3);
-    mountLine(q3, lab, [{name: 'Biên gộp', color: COL.rev, values: Q.map(r => fin(r.gm) ? +(r.gm * 100).toFixed(2) : null)}, {name: 'Cùng kỳ năm trước', color: COL.prev, values: Q.map(r => fin(r.gm_prev) ? +(r.gm_prev * 100).toFixed(2) : null)}], {unit: '%', aria: 'Biên lợi nhuận gộp'});
-    const q4 = dcard('q-npat', 'LNST cổ đông mẹ quý này so với cùng quý năm trước?', sub, `${finSrc()}; tự tính`, '', 'cột đậm là LNST cổ đông mẹ quý này, cột nhạt là cùng quý năm trước, trên cùng mẫu doanh nghiệp có số ở cả hai kỳ.'); grid.append(q4);
-    mountLine(q4, lab, [{name: 'Quý này', color: COL.npat, values: Q.map(r => fin(r.npat_base) && fin(r.npat_chg) ? +(r.npat_base + r.npat_chg).toFixed(1) : null)}, {name: 'Cùng kỳ năm trước', color: COL.prev, values: Q.map(r => fin(r.npat_base) ? r.npat_base : null)}], {unit: 'tỷ đồng', digits: 0, native: 'bar', zero: true, aria: 'LNST cổ đông mẹ quý'});
-    const fx = v.fin_excluded || [], fxp = fx.filter(x => x.parent), fxr = fx.filter(x => !x.parent);
-    if (fxp.length) grid.after(el('p', 'cy-foot', `Cộng gộp bỏ công ty con khi công ty mẹ cùng mẫu: ${esc(fxp.map(x => x.parent + ' ⊃ ' + x.ticker).join(', '))}.`));
-    if (fxr.length) grid.after(el('p', 'cy-foot', `Cộng gộp bỏ các mã thiếu báo cáo tài chính: ${esc(fxr.map(x => x.ticker + (x.reason ? ' (' + x.reason + ')' : '')).join(', '))}.`));
-  }
   const cb = el('div', 'cy-contrib'); host.append(cb);
   let out = null; try { out = contribCard(cb); } catch (e) { console.error('[sector-cycle] contrib', e); }
   if (out) { const {r, B} = out, grp = C.npatPct(r) != null ? pct(r.npat_yoy) : `${sg(r.npat_chg, 1)} tỷ đồng`;
     ins.textContent = `${qLabel(r.q)}: LNST cổ đông mẹ nhóm ${grp} so cùng kỳ; bỏ ${B.top} còn ${B.pctOk ? pct(r.npat_yoy_ex_top) : sg(B.exChg, 1) + ' tỷ đồng'}, ${B.up}/${B.n} mã tăng → ${B.label.toLowerCase()}.`;
   } else ins.remove();
   validationCard(host);
+  const tk = v.fin_tickers || [];
+  host.append(el('details', 'cy-more-ind cy-sample', `<summary>Mẫu ${tk.length} mã · BCTC hợp nhất quý${QALL.length > NQ ? ` · ${NQ} quý gần nhất` : ''}</summary><p class="cy-note">${esc(tk.join(', '))}. So cùng kỳ trên cùng mẫu hai kỳ.</p>`));
+  const grid = el('div', 'cy-grid2 cy-grid-q'); host.append(grid);
+  if (!Q.length) grid.innerHTML = '<p class="cy-empty">Chưa có quý BCTC đã công bố trong khoảng đang chọn.</p>';
+  else {
+    const H = 190, mp = 3;
+    const q1 = dcard('q-op', `${C.uc(v.op?.label || 'Vận hành')} theo quý so cùng kỳ`, `${esc(v.op?.scope || '')} · tổng 3 tháng so cùng kỳ (%)`, `${v.op?.source || ''}; tự tính`, modeChip(), ''); grid.append(q1);
+    mountLine(q1, lab, [{name: 'Vận hành quý', color: vcol(st.view), values: Q.map(r => { const o = opBy.get(C.qEndMonth(r.q)); return fin(o?.g3) ? +(o.g3 * 100).toFixed(2) : null; })}], {unit: '%', native: 'bar', zero: true, h: H, minPts: mp, clip: 100, aria: 'Tăng trưởng vận hành quý'});
+    const q2 = dcard('q-rev', 'Doanh thu so cùng kỳ', 'Tăng trưởng doanh thu thuần quý (%)', `${finSrc()}; tự tính`, '', ''); grid.append(q2);
+    mountLine(q2, lab, [{name: 'Doanh thu so cùng kỳ', color: COL.rev, values: Q.map(r => fin(r.rev_yoy) ? +(r.rev_yoy * 100).toFixed(2) : null)}], {unit: '%', native: 'bar', zero: true, h: H, minPts: mp, clip: 100, aria: 'Tăng trưởng doanh thu quý'});
+    const q3 = dcard('q-gm', 'Biên lợi nhuận gộp', 'Đường đậm = quý này, nhạt = cùng quý năm trước (%)', `${finSrc()}; tự tính`, '', ''); grid.append(q3);
+    mountLine(q3, lab, [{name: 'Biên gộp', color: COL.rev, values: Q.map(r => fin(r.gm) ? +(r.gm * 100).toFixed(2) : null)}, {name: 'Cùng kỳ năm trước', color: COL.prev, values: Q.map(r => fin(r.gm_prev) ? +(r.gm_prev * 100).toFixed(2) : null)}], {unit: '%', h: H, minPts: mp, aria: 'Biên lợi nhuận gộp'});
+    const q4 = dcard('q-npat', 'LNST cổ đông mẹ quý', 'Cột đậm = quý này, nhạt = cùng quý năm trước (tỷ đồng)', `${finSrc()}; tự tính`, '', ''); grid.append(q4);
+    mountLine(q4, lab, [{name: 'Quý này', color: COL.npat, values: Q.map(r => fin(r.npat_base) && fin(r.npat_chg) ? +(r.npat_base + r.npat_chg).toFixed(1) : null)}, {name: 'Cùng kỳ năm trước', color: COL.prev, values: Q.map(r => fin(r.npat_base) ? r.npat_base : null)}], {unit: 'tỷ đồng', digits: 0, native: 'bar', zero: true, h: H, minPts: mp, aria: 'LNST cổ đông mẹ quý'});
+    const fx = v.fin_excluded || [], fxp = fx.filter(x => x.parent), fxr = fx.filter(x => !x.parent);
+    if (fxp.length) grid.after(el('p', 'cy-foot', `Cộng gộp bỏ công ty con khi công ty mẹ cùng mẫu: ${esc(fxp.map(x => x.parent + ' ⊃ ' + x.ticker).join(', '))}.`));
+    if (fxr.length) grid.after(el('p', 'cy-foot', `Cộng gộp bỏ các mã thiếu báo cáo tài chính: ${esc(fxr.map(x => x.ticker + (x.reason ? ' (' + x.reason + ')' : '')).join(', '))}.`));
+  }
 }
 
 /* ---------- 05. Chu kỳ cổ phiếu và backtest ---------- */
@@ -715,16 +832,11 @@ const bt = {dim: null, h: '6', basket: 'ew'};
 const BASKET_LAB = {ew: 'Rổ nghiên cứu (tỷ trọng đều)', ff: 'Rổ free-float', liq: 'Rổ điều chỉnh thanh khoản'};
 const verdictChip = v => `<span class="cy-vd cy-vd-${v || 'insufficient'}">${esc(({...C.VERDICT, contrary: 'Ngược kỳ vọng'})[v] || 'Chưa đủ bằng chứng')}</span>`;
 const hasBt = vk => { const b = BTV(vk); return !!(b && b.dims && Object.keys(b.dims).length); };
-function stockStatus(vk, Dx) {
-  const S = C.summary(P, vk, Dx), r3 = S.px.r3, v3 = C.relView(r3), t3 = C.pxVerdict(r3), R = RV(vk), N = (V().tickers || []).length;
-  let liq = '<span class="cy-na">N/A (chưa có dữ liệu thanh khoản)</span>';
-  const e = (R?.rebalance_summary?.liq_price?.n_eligible_by_rebalance || []).filter(x => x[0] <= Dx).pop();
-  if (e) liq = e[1] < 3 ? `<b>N/A</b><small>không đại diện: ${e[1]}/${N} mã đạt chuẩn (cần ≥ 3) tại ${dmy(e[0])}</small>` : `<b>${e[1]}/${N} mã đạt</b><small>tái cân bằng ${dmy(e[0])}</small>`;
-  const trend = r3 && fin(r3.ret) ? `<b>${r3.ret >= 0 ? 'Tăng' : 'Giảm'} ${C.pctPlain(Math.abs(r3.ret))}</b><small>rổ tỷ trọng đều, price return</small>` : '<span class="cy-na">chưa có giá hoặc chưa đủ dữ liệu</span>';
-  const rel = v3 && fin(r3.excess_pp) ? `<b>${esc(v3.excess)}</b><small>VN-Index ${esc(v3.bench)} · ${esc(C.lc(t3.text))}</small>` : '<span class="cy-na">—</span>';
-  const cmp = (R?.compare || []).find(x => /^3M/.test(x.window)), lw = cmp && fin(cmp.liqw_price_excess_pp) ? `<b>${esc(sg(cmp.liqw_price_excess_pp, 1))} đ.p.</b><small>rổ trọng số thanh khoản, ${esc(winName(cmp.window))}</small>` : '<span class="cy-na">N/A</span>';
-  return {S, r3, html: `<div class="tbl-wrap cy-scroll"><table class="cy-tbl cy-s5t"><thead><tr><th>Xu hướng giá tuyệt đối (3 tháng)</th><th>So VN-Index (price return)</th><th>Sau điều chỉnh thanh khoản</th><th>Rổ lọc thanh khoản</th></tr></thead>
-    <tbody><tr><td>${trend}</td><td class="${toneCls(t3?.tone)}">${rel}</td><td>${lw}</td><td>${liq}</td></tr></tbody></table></div>`};
+function liqChip(vk, Dx) {
+  const R = RV(vk); if (!R) return '';
+  const N = (V().tickers || []).length, e = (R.rebalance_summary?.liq_price?.n_eligible_by_rebalance || []).filter(x => x[0] <= Dx).pop();
+  if (!e) return '<span class="cy-chipn">Rổ lọc thanh khoản: N/A (chưa có dữ liệu thanh khoản)</span>';
+  return e[1] < 3 ? `<span class="cy-chipn cy-chipn-w">Rổ lọc thanh khoản: không đại diện (${e[1]}/${N} mã đạt chuẩn, cần ≥ 3, tại ${dmy(e[0])})</span>` : `<span class="cy-chipn">Rổ lọc thanh khoản: ${e[1]}/${N} mã đạt chuẩn · ${dmy(e[0])}</span>`;
 }
 // Chart hiệu suất lũy kế từ chuỗi tháng của nghiên cứu: rổ tỷ trọng đều, rổ trọng số thanh khoản (trước/sau điều chỉnh thanh khoản) và VN-Index cùng gốc 100.
 function cumCard(grid) {
@@ -736,8 +848,8 @@ function cumCard(grid) {
   const use = idx.filter(i => i >= k0), reb = k => use.map(i => fin(ch[k][i]) && fin(ch[k][k0]) ? +(ch[k][i] / ch[k][k0] * 100).toFixed(2) : null);
   const ph = C.phaseMap(P, st.view, D());
   const c = dcard('cy-s5-cum', 'Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản', `Rổ ${(R.tickers || V().tickers || []).length} mã price return, cùng gốc 100 tại ${mLabel(ch.months[k0])} · giá trị cuối tháng${MOMENTUM ? '' : ' · nền màu = pha vận hành'}`, `${SRC.px}; tự tính`,
-    'Rổ trọng số thanh khoản: tỷ trọng ∝ trung vị GTGD khớp lệnh 60 phiên, đặt lại đầu quý. Nếu đường tỷ trọng đều vượt xa đường trọng số thanh khoản thì phần vượt trội đến từ mã kém thanh khoản, khó thực hiện được trên thị trường.',
-    'đường đậm là rổ tỷ trọng đều, đường nhạt là rổ điều chỉnh thanh khoản, đường cam nét đứt là VN-Index; khoảng cách giữa các đường là ảnh hưởng của cách đặt trọng số.');
+    '', '');
+  addInfo(c, 'Đường đậm là rổ tỷ trọng đều, đường nhạt là rổ điều chỉnh thanh khoản, đường cam nét đứt là VN-Index. Rổ trọng số thanh khoản: tỷ trọng ∝ trung vị GTGD khớp lệnh 60 phiên, đặt lại đầu quý; nếu đường tỷ trọng đều vượt xa đường trọng số thanh khoản thì phần vượt trội đến từ mã kém thanh khoản, khó thực hiện được trên thị trường.');
   grid.append(c);
   const labels = use.map(i => ch.months[i]);
   const ds = [{n: 'Tỷ trọng đều', k: 'ew_price', c: COL.basket, w: 2.4}, {n: 'Trọng số thanh khoản', k: 'liqw_price', c: '#861C52', w: 1.8}, {n: 'VN-Index', k: 'vnindex', c: COL.vn, w: 1.8, dash: [5, 4]}].filter(x => keys.includes(x.k))
@@ -746,29 +858,63 @@ function cumCard(grid) {
   o.plugins.legend = {display: true, labels: {boxWidth: 12, color: dark() ? '#C7CDD8' : '#475569', font: {size: 12, weight: '600'}}};
   mk(host, {type: 'line', data: {labels, datasets: ds}, options: o, aria: 'Hiệu suất lũy kế rổ so với VN-Index'}, charts.px, {bands: labels.map(m => !MOMENTUM && ph.get(m) ? BAND[ph.get(m)] : null)});
 }
+// Cột nhóm: rổ (tỷ trọng đều) và VN-Index theo kỳ; chênh (đ.p.) ghi trên mỗi nhóm; trọng số thanh khoản và rổ lọc thanh khoản nằm trong tooltip.
+const WS = w => { const m = String(w).match(/^(\d+)M/), y = String(w).match(/^(\d+)Y$/); return m ? m[1] + 'T' : y ? y[1] + 'N' : /^since_(\d{4})$/.test(w) ? 'Từ ' + String(w).slice(6) : ({since_start: 'Từ đầu', YTD: 'Từ đầu năm'})[w] || w; };
+const exPlugin = {id: 'cyEx', afterDatasetsDraw(ch) {
+  const ex = ch.$ex; if (!ex || ch.data.datasets.length < 2) return;
+  const {ctx, scales: {y}} = ch, m0 = ch.getDatasetMeta(0), m1 = ch.getDatasetMeta(1), y0 = y.getPixelForValue(0);
+  ctx.save(); ctx.font = '700 12px Inter,system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+  m0.data.forEach((b0, i) => { const e = ex[i], b1 = m1.data[i]; if (!fin(e) || !b1) return;
+    ctx.fillStyle = e >= 0 ? (dark() ? '#5fd3d5' : '#0c6f71') : (dark() ? '#F4A6AC' : '#861C52');
+    ctx.fillText(`${sg(e, 1)} đ.p.`, (b0.x + b1.x) / 2, Math.min(b0.y, b1.y, y0) - 4); });
+  ctx.restore(); }};
 function compareCard(grid) {
-  const R = RV(st.view), rows = (R?.compare || []).filter(x => x.window); if (!rows.length) return;
-  const f = x => fin(x) ? sg(x * 100, 1) + '%' : '—', pp = x => fin(x) ? sg(x, 1) : '—';
-  const c = dcard('cy-s5-compare', 'Hiệu suất rổ theo kỳ: trước và sau điều chỉnh thanh khoản', `Lợi suất price return và chênh so VN-Index (đ.p.) theo cách đặt trọng số · tới ${dmy(RS.asof)}`, `${SRC.px}; tự tính`,
-    'Cột "Lọc thanh khoản" chỉ có nghĩa khi đủ ≥ 3 mã đạt chuẩn; khi rổ chủ yếu là tiền mặt, kết quả ghi "không đại diện".', 'chênh dương là rổ hơn VN-Index; so hai cột tỷ trọng đều và trọng số thanh khoản để thấy phần vượt trội có dồn ở mã kém thanh khoản hay không.');
+  const R = RV(st.view), rows = (R?.compare || []).filter(x => x.window && fin(x.ew_price)); if (!rows.length) return;
+  const f = x => fin(x) ? sg(x * 100, 1) + '%' : '—', pp = x => fin(x) ? sg(x, 1) + ' đ.p.' : '—';
+  const c = dcard('cy-s5-compare', 'Rổ hơn hay kém VN-Index theo từng kỳ?', `Lợi suất price return (%), rổ tỷ trọng đều · số trên nhóm = chênh so VN-Index (đ.p.) · tới ${dmy(RS.asof)}`, `${SRC.px}; tự tính`, '', '');
+  addInfo(c, 'Chênh dương là rổ hơn VN-Index. Rổ trọng số thanh khoản và rổ lọc thanh khoản (chỉ có nghĩa khi đủ ≥ 3 mã đạt chuẩn) xem trong tooltip từng nhóm.');
   grid.append(c);
-  c.querySelector('.cy-host').innerHTML = `<div class="tbl-wrap cy-scroll"><table class="cy-tbl"><thead><tr><th>Kỳ</th><th>VN-Index</th><th>Tỷ trọng đều</th><th>Chênh (đ.p.)</th><th>Trọng số thanh khoản</th><th>Chênh (đ.p.)</th><th>Lọc thanh khoản</th></tr></thead><tbody>${rows.map(x =>
-    `<tr><th scope="row">${esc(winName(x.window))}</th><td>${f(x.vnindex)}</td><td>${f(x.ew_price)}</td><td class="${x.ew_price_excess_pp > 0 ? 'cy-pos' : x.ew_price_excess_pp < 0 ? 'cy-neg' : ''}">${pp(x.ew_price_excess_pp)}</td><td>${f(x.liqw_price)}</td><td class="${x.liqw_price_excess_pp > 0 ? 'cy-pos' : x.liqw_price_excess_pp < 0 ? 'cy-neg' : ''}">${pp(x.liqw_price_excess_pp)}</td><td>${x.liq_not_representative ? '<span class="cy-na">không đại diện</span>' : `${f(x.liq_price)}<small>${pp(x.liq_price_excess_pp)} đ.p.</small>`}</td></tr>`).join('')}</tbody></table></div>`;
+  const labels = rows.map(x => WS(x.window)), o = baseOpts(labels, {unit: '%', digits: 0, tick: l => l, top: 16, cb: {
+    title: it => { const x = rows[it[0]?.dataIndex]; return x ? `${winName(x.window)} (${dmy(x.start)}–${dmy(x.end)})` : ''; },
+    label: x => `${x.dataset.label}: ${sg(x.raw, 1)}%`,
+    afterBody: it => { const x = rows[it[0]?.dataIndex]; return x ? [`Chênh so VN-Index: ${pp(x.ew_price_excess_pp)}`, `Trọng số thanh khoản: ${f(x.liqw_price)} (${pp(x.liqw_price_excess_pp)})`, `Rổ lọc thanh khoản: ${x.liq_not_representative ? 'không đại diện' : `${f(x.liq_price)} (${pp(x.liq_price_excess_pp)})`}`] : []; }}});
+  o.plugins.legend = {display: true, labels: {boxWidth: 12, color: dark() ? '#C7CDD8' : '#475569', font: {size: 12, weight: '600'}}};
+  const bar = (n, k, col) => ({type: 'bar', label: n, data: rows.map(x => fin(x[k]) ? +(x[k] * 100).toFixed(1) : null), backgroundColor: col, borderRadius: 3, categoryPercentage: 0.8, barPercentage: 0.92, maxBarThickness: 40});
+  const ch = mk(c.querySelector('.cy-host'), {type: 'bar', data: {labels, datasets: [bar('Rổ (tỷ trọng đều)', 'ew_price', COL.basket), bar('VN-Index', 'vnindex', COL.vn)]}, options: o, extraPlugins: [exPlugin], aria: 'Lợi suất rổ so với VN-Index theo kỳ'}, charts.px, null, 260);
+  ch.$ex = rows.map(x => x.ew_price_excess_pp); ch.draw();
 }
 const H_LAB = {1: '1 tháng', 3: '3 tháng', 6: '6 tháng', 12: '12 tháng'};
+const verdLab = v => ({...C.VERDICT, contrary: 'Ngược kỳ vọng'})[v] || 'Chưa đủ bằng chứng';
+// Chart vượt VN-Index theo trạng thái, có thanh CI; trạng thái thiếu mẫu = ô gạch chéo xám + nhãn "Chưa đủ bằng chứng".
+const btPlugin = {id: 'cyBt', afterDatasetsDraw(ch) {
+  const o = ch.$bt; if (!o || !ch.chartArea) return;
+  const {ctx, chartArea: a, scales: {x, y}} = ch, n = o.items.length, slot = (a.right - a.left) / n, ink = PH_INK();
+  if (!o.pat) { const cv = document.createElement('canvas'); cv.width = cv.height = 8; const g = cv.getContext('2d'); g.strokeStyle = dark() ? '#4B5563' : '#C4CCDA'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(0, 8); g.lineTo(8, 0); g.moveTo(-2, 2); g.lineTo(2, -2); g.moveTo(6, 10); g.lineTo(10, 6); g.stroke(); o.pat = ctx.createPattern(cv, 'repeat'); }
+  ctx.save(); ctx.textAlign = 'center';
+  o.items.forEach((it, i) => {
+    const cx = x.getPixelForValue(i);
+    if (it.miss) {
+      const w = Math.min(slot * 0.72, 96), l = cx - w / 2, t = a.top + 4, h = a.bottom - a.top - 8;
+      ctx.fillStyle = o.pat; ctx.fillRect(l, t, w, h); ctx.strokeStyle = dark() ? '#4B5563' : '#C4CCDA'; ctx.lineWidth = 1; ctx.strokeRect(l + 0.5, t + 0.5, w - 1, h - 1);
+      ctx.font = '600 11.5px Inter,system-ui,sans-serif'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = ink.halo; ctx.fillStyle = ink.mut;
+      ['Chưa đủ', 'bằng chứng'].forEach((s, k) => { const yy = t + h / 2 + (k - 0.5) * 14; ctx.strokeText(s, cx, yy); ctx.fillText(s, cx, yy); });
+    } else {
+      const lo = it.ci ? it.ci[0] : it.v, hi = it.ci ? it.ci[1] : it.v;
+      if (it.ci) { const y1 = y.getPixelForValue(lo), y2 = y.getPixelForValue(hi); ctx.strokeStyle = ink.ink; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(cx, y1); ctx.lineTo(cx, y2); ctx.moveTo(cx - 6, y1); ctx.lineTo(cx + 6, y1); ctx.moveTo(cx - 6, y2); ctx.lineTo(cx + 6, y2); ctx.stroke(); }
+      const up = it.v >= 0; ctx.font = '700 12px Inter,system-ui,sans-serif'; ctx.textBaseline = up ? 'bottom' : 'top'; ctx.lineWidth = 4; ctx.strokeStyle = ink.halo; ctx.fillStyle = ink.ink;
+      const yy = up ? y.getPixelForValue(hi) - 4 : y.getPixelForValue(lo) + 4, s = sg(it.v, 1); ctx.strokeText(s, cx, yy); ctx.fillText(s, cx, yy);
+    }
+  });
+  ctx.restore(); }};
 function backtestBlock(host) {
   const B = BTV(st.view);
-  if (MOMENTUM || !B || !hasBt(st.view)) {
-    host.append(el('div', 'card cy-card cy-wide cy-gapcard', `<div class="chart-title">Backtest theo pha chu kỳ: ${MOMENTUM ? 'không áp dụng' : 'Chưa đủ bằng chứng'}</div><p class="cy-note">${MOMENTUM ? 'Ngành tăng trưởng cấu trúc (chế độ động lượng): không ép vào 4 pha nên không backtest theo pha. ' + esc(P.meta?.mode_reason || '') : B?.no_phase ? 'Phân ngành này không có pha để backtest. ' + esc(V().no_phase_reason || '') : 'Chưa có kết quả backtest theo pha cho phân ngành này (thiếu giá, thiếu số quan sát hoặc chưa chạy nghiên cứu). Không hiển thị win rate khi chưa kiểm định được.'}</p>`));
-    return;
-  }
+  if (MOMENTUM || !B || !hasBt(st.view)) return false;
   const dims = Object.keys(B.dims); if (!B.dims[bt.dim]) bt.dim = dims.includes('phase') ? 'phase' : dims[0];
   const hs = (RS.phase_backtest.horizons_m || [1, 3, 6, 12]).map(String); if (!hs.includes(bt.h)) bt.h = hs.includes('6') ? '6' : hs[0];
   const X = B.dims[bt.dim], order = ['expansion', 'recovery', 'slowdown', 'contraction', 'up', 'down'];
-  const sts = Object.entries(X.states || {}).sort((a, b) => (order.indexOf(a[0]) + 1 || 9) - (order.indexOf(b[0]) + 1 || 9));
   const stName = s => PH_LAB[s] || ({up: 'Cải thiện', down: 'Suy yếu'})[s] || s;
-  const card = dcard('cy-s5-bt', 'Mua rổ khi ngành ở pha nào thì thắng VN-Index?', '', `${SRC.px}; backtest tự tính theo ngày đã biết`,
-    esc((RS.phase_backtest.notes || []).slice(0, 2).join(' ')), 'mỗi hàng là một trạng thái đã công bố; số chỉ hiện khi đủ quan sát và số chu kỳ độc lập, kết luận đã hiệu chỉnh kiểm định bội. Lợi suất tính từ phiên đầu tiên sau ngày công bố, không dùng thông tin tương lai.');
+  const card = dcard('cy-s5-bt', 'Mua rổ khi ngành ở pha nào thì thắng VN-Index?', '', `${SRC.px}; backtest tự tính theo ngày đã biết`, '', '');
+  addInfo(card, 'Mỗi cột là một trạng thái đã công bố; thanh đứng là khoảng tin cậy; số chỉ hiện khi đủ quan sát và số chu kỳ độc lập, kết luận đã hiệu chỉnh kiểm định bội. Lợi suất tính từ phiên đầu tiên sau ngày công bố, không dùng thông tin tương lai. ' + (RS.phase_backtest.notes || []).slice(0, 2).join(' '));
   card.classList.add('cy-wide'); host.append(card);
   const ctl = el('div', 'cy-ctl', `${dims.length > 1 ? seg('dim', dims.map(d => [d, d === 'phase' ? 'Theo pha' : 'Theo chế độ đã xác nhận']), bt.dim) : ''}${seg('h', hs.map(h => [h, H_LAB[h] || h + ' tháng']), bt.h)}${seg('basket', ['ew', 'liq'].map(k => [k, k === 'ew' ? 'Trước điều chỉnh thanh khoản' : 'Sau điều chỉnh thanh khoản']), bt.basket)}`);
   card.querySelector('.cy-host').before(ctl);
@@ -784,22 +930,25 @@ function backtestBlock(host) {
         : `<td colspan="4" class="cy-na"><b>Chưa đủ bằng chứng</b>${c?.reason ? `<small>${esc(String(c.reason).replace(/^Chưa đủ bằng chứng:\s*/, ''))}</small>` : ''}</td>`}
         <td>${verdictChip(c?.verdict)}${inv === false ? '<small class="cy-neg">Không khả thi đầu tư: lợi thế dồn ở mã kém thanh khoản hoặc bị chi phí xóa</small>' : inv === true ? '<small>Còn lợi thế trên rổ thanh khoản, sau chi phí</small>' : ''}</td></tr>`; }).join('');
     if (subEl) subEl.textContent = `${BASKET_LAB[bt.basket]} · ${B.n_tickers || (V().tickers || []).length} mã · lợi suất ${H_LAB[bt.h] || bt.h + ' tháng'} sau khi biết trạng thái, so VN-Index`;
-    card.querySelector('.cy-host').innerHTML = `<div class="tbl-wrap cy-scroll"><table class="cy-tbl cy-bt"><thead><tr><th>Trạng thái</th><th>Số quan sát</th><th>Lợi suất TB</th><th>Vượt VN-Index (TB)</th><th>Win rate tuyệt đối</th><th>Sụt giảm tối đa TB</th><th>Kết luận</th></tr></thead><tbody>${rows}</tbody></table></div><div class="cy-bt-ch" data-h="btx"></div>`;
+    card.querySelector('.cy-host').innerHTML = `<div class="cy-bt-ch" data-h="btx"></div><details class="cy-bt-det"><summary>Bảng số chi tiết (${sts2.length} trạng thái)</summary><div class="tbl-wrap cy-scroll"><table class="cy-tbl cy-bt"><thead><tr><th>Trạng thái</th><th>Số quan sát</th><th>Lợi suất TB</th><th>Vượt VN-Index (TB)</th><th>Win rate tuyệt đối</th><th>Sụt giảm tối đa TB</th><th>Kết luận</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
     kill(charts.bt);
-    const pts = sts2.filter(([s]) => ['ew', 'liq'].some(b => { const c = cell(s, bt.h, b); return c && c.verdict !== 'insufficient' && fin(c.mean_excess); }));
-    const tgt = card.querySelector('[data-h="btx"]');
-    if (!pts.length) { tgt.innerHTML = '<p class="cy-empty"><b>Chưa đủ bằng chứng</b> ở khung này: không vẽ vượt trội và win rate khi chưa đủ quan sát hoặc chu kỳ độc lập.</p>'; return; }
-    const val = (b, f, k) => pts.map(([s]) => { const c = cell(s, bt.h, b); return c && c.verdict !== 'insufficient' && fin(c[f]) ? +(c[f] * k).toFixed(2) : null; });
-    const cats = pts.map(([s]) => stName(s));
-    const wrap = el('div', 'cy-grid2'); tgt.append(wrap);
-    const a = el('div', 'cy-ch', '<div class="cy-ch-t">Vượt VN-Index trung bình <small>(đ.p., trước và sau điều chỉnh thanh khoản)</small></div><div class="cy-host"></div>'), b2 = el('div', 'cy-ch', '<div class="cy-ch-t">Tỷ lệ thắng tương đối <small>(% quan sát hơn VN-Index)</small></div><div class="cy-host"></div>'); wrap.append(a, b2);
-    mountLine({dataset: {blockId: 'cy-bt-x'}, querySelector: () => a.querySelector('.cy-host')}, cats, [{name: 'Trước điều chỉnh thanh khoản', color: COL.basket, values: val('ew', 'mean_excess', 100)}, {name: 'Sau điều chỉnh thanh khoản', color: '#861C52', values: val('liq', 'mean_excess', 100)}], {unit: 'đ.p.', digits: 1, native: 'bar', zero: true, time: false, bag: charts.bt, aria: 'Vượt VN-Index theo pha', h: 240});
-    mountLine({dataset: {blockId: 'cy-bt-w'}, querySelector: () => b2.querySelector('.cy-host')}, cats, [{name: 'Trước điều chỉnh thanh khoản', color: COL.basket, values: val('ew', 'win_rel', 100)}, {name: 'Sau điều chỉnh thanh khoản', color: '#861C52', values: val('liq', 'win_rel', 100)}], {unit: '%', digits: 0, native: 'bar', zero: true, time: false, bag: charts.bt, aria: 'Tỷ lệ thắng tương đối theo pha', h: 240});
+    const tgt = card.querySelector('[data-h="btx"]'), b = bt.basket;
+    const items = sts2.map(([s, info]) => { const c = cell(s, bt.h, b), ok = c && c.verdict !== 'insufficient' && fin(c.mean_excess);
+      return {s, info, c, miss: !ok, v: ok ? +(c.mean_excess * 100).toFixed(2) : null, ci: ok && Array.isArray(c.ci_excess) ? c.ci_excess.map(z => +(z * 100).toFixed(2)) : null, ver: c?.verdict}; });
+    if (!items.some(i => !i.miss)) { tgt.innerHTML = '<p class="cy-empty"><b>Chưa đủ bằng chứng</b> ở khung này: không vẽ vượt trội và win rate khi chưa đủ quan sát hoặc chu kỳ độc lập.</p>'; return; }
+    const cats = items.map(i => [stName(i.s) + (cur?.state === i.s ? ' (hiện tại)' : ''), i.miss ? `${i.info.n_episodes_total} chu kỳ` : verdLab(i.ver)]);
+    const ext = items.filter(i => !i.miss).flatMap(i => i.ci || [i.v]), mn = Math.min(0, ...ext), mx = Math.max(0, ...ext), pad = (mx - mn) * 0.14 || 5;
+    const col = b === 'ew' ? COL.basket : '#861C52';
+    const o = baseOpts(cats, {unit: 'đ.p. so VN-Index', digits: 0, tick: l => l, ref: 0, top: 14, cb: {title: it => cats[it[0]?.dataIndex]?.[0] || '', label: x => { const i = items[x.dataIndex], c = i.c; return [`Vượt VN-Index TB: ${sg(i.v, 1)} đ.p.${i.ci ? ` (CI ${sg(i.ci[0], 1)} đến ${sg(i.ci[1], 1)})` : ''}`, `${c.n_obs} quan sát · ${c.n_nonoverlap} cửa sổ độc lập · ${i.info.n_episodes_total} chu kỳ`, `Thắng tương đối ${fin(c.win_rel) ? nf(c.win_rel * 100, 0) + '%' : '—'} · thắng tuyệt đối ${fin(c.win_abs) ? nf(c.win_abs * 100, 0) + '%' : '—'}`, `Sụt giảm TB ${fin(c.mdd_mean) ? pct(c.mdd_mean) : '—'} (xấu nhất ${fin(c.mdd_worst) ? pct(c.mdd_worst) : '—'})`, `Kết luận: ${verdLab(i.ver)}`]; }}});
+    const stp = (mx - mn) > 60 ? 10 : 5; o.scales.y.min = Math.floor((mn - pad) / stp) * stp; o.scales.y.max = Math.ceil((mx + pad) / stp) * stp;
+    const ch = mk(tgt, {type: 'bar', data: {labels: cats, datasets: [{type: 'bar', label: BASKET_LAB[b], data: items.map(i => i.v), backgroundColor: items.map(i => i.miss ? 'transparent' : i.ver === 'supported' ? col : hexA(col, 0.5)), borderColor: col, borderWidth: items.map(i => i.miss ? 0 : 1), borderRadius: 3, maxBarThickness: 64}]}, options: o, extraPlugins: [btPlugin], aria: 'Vượt VN-Index trung bình theo trạng thái chu kỳ'}, charts.bt, null, 260);
+    ch.$bt = {items}; ch.draw();
   };
   ctl.addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; const k = b.closest('[data-k]').dataset.k; bt[k] = b.dataset.v; b.closest('.cy-seg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); });
   draw();
   const cur = X.current;
-  if (cur) card.querySelector('.cy-host').before(el('p', 'cy-insight', `Trạng thái hiện tại (${esc(V().label)}): <b>${esc(stName(cur.state))}</b>, công bố ${dmy(cur.known)}${cur.since_known ? `, giữ từ ${dmy(cur.since_known)}` : ''}. Số mẫu nhỏ: một lần đảo chiều chỉ là một chu kỳ độc lập, nên các ô ít chu kỳ được ghi "Chưa đủ bằng chứng".`));
+  if (cur) card.querySelector('.cy-host').before(el('p', 'cy-note', `Hiện tại (${esc(V().label)}): <b>${esc(stName(cur.state))}</b>, công bố ${dmy(cur.known)}${cur.since_known ? `, giữ từ ${dmy(cur.since_known)}` : ''}. Số mẫu nhỏ: một lần đảo chiều chỉ là một chu kỳ độc lập.`));
+  return true;
 }
 // So phân ngành với nhóm ngành chung (chỉ khi có nhiều hơn một view): chỉ số giá rổ từng phân ngành cùng gốc 100 và sức mạnh tương đối so toàn ngành.
 function groupCard(grid) {
@@ -809,7 +958,8 @@ function groupCard(grid) {
   if (common.length < 2) return;
   const maps = vks.map((vk, i) => new Map(rows[i])), d0 = common[0], labels = common;
   const idx = vk => { const m = maps[vks.indexOf(vk)], b = m.get(d0); return labels.map(d => { const v = m.get(d); return fin(v) && fin(b) && b > 0 ? +(v / b * 100).toFixed(2) : null; }); };
-  const c = dcard('cy-s5-group', st.view === ref ? `Các phân ngành mạnh hay yếu hơn ${C.lc(vName(ref))}?` : `${vName(st.view)} mạnh hay yếu hơn ${C.lc(vName(ref))}?`, `Chỉ số giá rổ từng phân ngành (tỷ trọng đều) và sức mạnh tương đối so ${esc(C.lc(vName(ref)))}, gốc 100 tại ${dmy(d0)}`, `${SRC.px}; tự tính`, '', 'chart trên là chỉ số giá từng nhóm cùng gốc 100; chart dưới trên 100 là nhóm đang chọn mạnh hơn cả ngành kể từ ngày gốc.');
+  const c = dcard('cy-s5-group', st.view === ref ? `Các phân ngành mạnh hay yếu hơn ${C.lc(vName(ref))}?` : `${vName(st.view)} mạnh hay yếu hơn ${C.lc(vName(ref))}?`, `Chỉ số giá rổ từng phân ngành (tỷ trọng đều) và sức mạnh tương đối so ${esc(C.lc(vName(ref)))}, gốc 100 tại ${dmy(d0)}`, `${SRC.px}; tự tính`, '', '');
+  addInfo(c, 'Chart trên là chỉ số giá từng nhóm cùng gốc 100; chart dưới trên 100 là nhóm đang chọn mạnh hơn cả ngành kể từ ngày gốc.');
   c.classList.add('cy-wide'); grid.append(c);
   const host = c.querySelector('.cy-host'); host.innerHTML = '<div class="cy-ch"><div class="cy-ch-t">Chỉ số giá các phân ngành <small>(gốc 100)</small></div><div class="cy-host" data-h="g1"></div></div><div class="cy-ch"><div class="cy-ch-t">Sức mạnh tương đối so toàn ngành <small>(100 = bằng ngành)</small></div><div class="cy-host" data-h="g2"></div></div>';
   const ln = (n, data, color, w) => ({type: 'line', label: n, data, borderColor: color, backgroundColor: color, borderWidth: w, pointRadius: 0, pointHoverRadius: 4, tension: 0, spanGaps: true});
@@ -822,20 +972,20 @@ function groupCard(grid) {
 }
 function s5(host) {
   killIn(host); kill(charts.px); kill(charts.bt); host.innerHTML = '';
-  const v = V(), S0 = stockStatus(st.view, D());
-  if (!(v.basket || []).length && !RV(st.view)) { host.innerHTML = none('Chưa có dữ liệu giá cổ phiếu cho ngành này (thiếu rổ cổ phiếu hoặc chưa tải giá). Không hiển thị hiệu suất hay win rate khi chưa có giá.'); return; }
-  const r3 = S0.r3, v3 = C.relView(r3);
-  host.insertAdjacentHTML('beforeend', `${v3 ? `<p class="cy-insight">3 tháng tới ${dmy(r3.end)} (price return, rổ ${(v.tickers || []).length} mã tỷ trọng đều): rổ ${esc(v3.ret)}, VN-Index ${esc(v3.bench)} → ${esc(C.lc(C.pxVerdict(r3).text))}.</p>` : ''}
-    <div class="card cy-card cy-wide" data-block-id="cy-s5-status"><div class="chart-title">Trạng thái cổ phiếu ${esc(C.lc(v.label))}: 3 tháng tới ${r3 ? dmy(r3.end) : '—'}</div>
-    <div class="chart-sub">Rổ ${(v.tickers || []).length} mã (${esc((v.tickers || []).join(', '))}) · ${r3 ? `${dmy(r3.start)}–${dmy(r3.end)}` : ''} · tô xanh chỉ khi giá tăng và vượt VN-Index</div>${S0.html}
-    <div class="pw-src">Nguồn: ${esc(SRC.px)}; tự tính</div></div>`);
+  const v = V(), R = RV(st.view);
+  if (!(v.basket || []).length && !R) { host.innerHTML = none('Chưa có dữ liệu giá cổ phiếu cho ngành này (thiếu rổ cổ phiếu hoặc chưa tải giá). Không hiển thị hiệu suất hay win rate khi chưa có giá.'); return; }
+  const chips = el('div', 'cy-chips'); host.append(chips);
   if (!RS) host.append(el('p', 'cy-note', 'Chưa nạp dữ liệu nghiên cứu cổ phiếu (data/cycle/' + esc(KEY) + '-research.js): chưa có so sánh trước/sau điều chỉnh thanh khoản và backtest theo pha.'));
   const grid = el('div', 'cy-grid2'); host.append(grid);
   const safe = (n, f) => { try { f(); } catch (e) { console.error('[sector-cycle] s5 ' + n, e); } };
   safe('cum', () => cumCard(grid)); safe('compare', () => compareCard(grid)); safe('group', () => groupCard(host));
-  safe('bt', () => backtestBlock(host));
-  if (RS?.survivorship?.note) host.append(el('p', 'cy-foot', esc(RS.survivorship.note)));
-  if (RS?.cost_note) host.append(el('p', 'cy-foot', esc(RS.cost_note)));
+  let did = false; safe('bt', () => { did = backtestBlock(host); });
+  const B = BTV(st.view);
+  const btChip = did ? '' : MOMENTUM ? '<span class="cy-chipn">Backtest theo pha: không áp dụng</span>' : B?.no_phase ? '<span class="cy-chipn">Phân ngành không có pha để backtest</span>' : RS ? '<span class="cy-chipn cy-chipn-w" title="Chưa có kết quả backtest theo pha cho phân ngành này (thiếu giá, thiếu số quan sát hoặc chưa chạy nghiên cứu). Không hiển thị win rate khi chưa kiểm định được.">Backtest theo pha: chưa đủ bằng chứng</span>' : '';
+  chips.innerHTML = [modeChip(), liqChip(st.view, D()), btChip].filter(Boolean).join('');
+  if (!chips.innerHTML) chips.remove();
+  const lim = [['phí giao dịch', RS?.cost_note], ['thiên lệch sống sót', RS?.survivorship?.note]].filter(x => x[1]);
+  if (lim.length) host.append(el('details', 'cy-limit', `<summary>Giới hạn: ${lim.map(x => x[0]).join(' · ')}</summary>${lim.map(x => `<p>${esc(x[1])}</p>`).join('')}`));
 }
 
 /* ---------- 06. Dữ liệu và phương pháp ---------- */
@@ -865,11 +1015,13 @@ function render() {
   q('views').querySelectorAll('button').forEach(b => { const on = b.dataset.view === st.view; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('active', on); });
   q('range').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.range === st.range)));
   q('date').value = D(); q('now').disabled = !st.asof;
+  q('optlab').textContent = `${RANGES.find(r => r[0] === st.range)[1]} · ${st.asof ? dmy(st.asof) : 'mới nhất'}`;
   const note = q('asofnote'); note.hidden = !st.asof;
   if (st.asof) note.innerHTML = `<b>Đang xem tại thời điểm ${dmy(st.asof)}.</b> Mục 01–04 chỉ dùng số đã công bố tới ngày này (mục 01 tách riêng kết quả nhìn lại sau này); backtest ở mục 05 là kết quả toàn mẫu, không đổi theo ngày chọn.`;
-  kill(charts.pm); kill(charts.ind); kill(charts.q);
+  kill(charts.pm); kill(charts.mc); kill(charts.ind); kill(charts.q);
   let S = null;
   try { S = s1(q('s1')); } catch (e) { console.error('[sector-cycle] s1', e); }
+  try { verdictStrip(q('verdict'), S); } catch (e) { console.error('[sector-cycle] verdict', e); }
   if (S) q('asof').textContent = `${st.asof ? 'Dữ liệu đã biết tại ' + dmy(st.asof) : 'Dữ liệu mới nhất'}: vận hành ${mLabel(S.dates.op)}${S.dates.fin ? ' · BCTC ' + qLabel(S.dates.fin) : ''}${S.dates.price ? ' · giá ' + dmy(S.dates.price) : ''}`;
   try { s3(q('s3')); } catch (e) { console.error('[sector-cycle] s3', e); }
   try { s4(q('s4')); } catch (e) { console.error('[sector-cycle] s4', e); }

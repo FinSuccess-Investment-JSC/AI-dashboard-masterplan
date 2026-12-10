@@ -345,7 +345,7 @@ function build(host) {
   const charts2 = [], hidden2 = [];
   const MET = {pe: ['P/E', 1, 'x'], pb: ['P/B', 2, 'x'], pe_norm: ['P/E chuẩn hóa', 1, 'x'], pb_resid: ['P/B residual theo ROE', 2, ''], pe_rel: ['P/E so thị trường', 2, 'x'], pb_rel: ['P/B so thị trường', 2, 'x']};
   const VSN = {very_cheap: 'Rất rẻ', cheap: 'Rẻ', neutral: 'Trung tính', expensive: 'Đắt', very_expensive: 'Rất đắt'};
-  const CSN = {recovery: 'Phục hồi', expansion: 'Mở rộng', slowdown: 'Chậm lại', contraction: 'Co hẹp'};
+  const CSN = {recovery: 'Phục hồi', expansion: 'Mở rộng', slowdown: 'Chậm lại', contraction: 'Co hẹp', accel: 'Tăng tốc', accelerating: 'Tăng tốc', stable: 'Ổn định', decel: 'Giảm tốc', decelerating: 'Giảm tốc'};
   const EVL = {'descriptive only': ['Chỉ mô tả', 'insufficient'], 'exploratory': ['Thăm dò', 'indicative'], 'out-of-sample tested': ['Đã thử ngoài mẫu', 'validated'], 'validated': ['Đã kiểm chứng', 'validated'], 'insufficient evidence': ['Chưa đủ bằng chứng', 'not_supported']};
   const MINW = 24, RANGES = [['1', '1N'], ['3', '3N'], ['5', '5N'], ['10', '10N'], ['max', 'Tối đa']];
   const hasV2 = () => !!(D.metric_catalog || D.triggers || D.joint5x4 || D.strategy || D.evidence);
@@ -376,7 +376,7 @@ function build(host) {
   const evIndex = (dates, d) => { if (!d) return -1; let i = dates.indexOf(d); if (i >= 0) return i; const ym = String(d).slice(0, 7); return dates.findIndex(x => String(x).slice(0, 7) === ym); };
   const evMetric = () => D.evidence?.metric || CFG.primary_metric || 'pe';
   const lastCycle = () => { const a = SER.cycle || []; for (let i = a.length - 1; i >= 0; i--) if (a[i]) return a[i]; return null; };
-  const phaseCols = c => ({recovery: c.teal, expansion: c.blue, slowdown: c.gold, contraction: c.purple});
+  const phaseCols = c => ({recovery: c.teal, expansion: c.blue, slowdown: c.gold, contraction: c.purple, accel: c.teal, accelerating: c.teal, stable: c.blue, decel: c.purple, decelerating: c.purple});
   const hzList = () => ['1', '3', '6', '12', '24'].filter(h => (SER.fwd?.[h] || []).some(fin));
   const J5 = () => D.joint5x4 && D.joint5x4.cells && Array.isArray(D.joint5x4.val_states) && Array.isArray(D.joint5x4.cycle_states) ? D.joint5x4 : null;
   const cellOf = (vs, cs, h) => J5()?.cells?.[vs]?.[cs]?.[h] || null;
@@ -445,7 +445,7 @@ function build(host) {
     const tile = (l, v, sub, t) => `<div class="vbt-kpi" title="${esc(t || '')}"><div class="l">${l}</div><div class="v${v === 'N/A' || v === 'N/M' ? ' na' : ''}">${v}</div><div class="s">${sub || ''}</div></div>`;
     const vs = m === evMetric() ? curVS(pNow) : null, cs = lastCycle(), cell = vs && cs ? cellOf(vs, cs, h) : null, low = cellLow(cell);
     const q = cell ? (relKey(cell) ? REL[relKey(cell)] : evInfo()[0]) : '', qn = cell && fin(cell.n) ? `n=${nf(cell.n, 0)}${fin(cell.episodes) ? ', ' + nf(cell.episodes, 0) + ' đợt' : ''}` : '';
-    const state = vs ? `${VSN[vs] || vs} × ${CSN[cs] || cs || 'N/A'} · ${hl(h)}` : 'chưa có ma trận 5×4';
+    const state = vs ? `${VSN[vs] || vs} × ${CSN[cs] || cs || 'N/A'} · ${hl(h)}` : 'chưa có ma trận định giá × pha';
     const dist = vc && fin(vc.pct) && fin(pNow) ? pNow - vc.pct : null;
     parent.append(el('div', 'vbt-kpis vbt-k5', [
       tile(esc(mname(m)) + ' hiện tại', mfmt(m, arr[n - 1]), esc(dmy(SER.dates[n - 1])) + (fin(SER.coverage?.[n - 1]) ? ` · phủ vốn hóa ${pf(P(SER.coverage[n - 1]), 0)}` : '') + (fin(arr[n - 1]) ? '' : ' · không xác định'), 'Bội số gộp tại ngày gần nhất'),
@@ -495,7 +495,7 @@ function build(host) {
     const key = 'dd_prob' + (['10', '15', '20'].includes(S2.ddth) ? S2.ddth : '15');
     const agg = vs => { const o = {n: 0, w: 0, wn: 0, d: 0, dn: 0}; J.cycle_states.forEach(cs => { const x = cellOf(vs, cs, h); if (cellLow(x)) return; o.n += x.n; if (fin(x.win_rel)) { o.w += x.win_rel * x.n; o.wn += x.n; } if (fin(x[key])) { o.d += x[key] * x.n; o.dn += x.n; } }); return o; };
     const a = J.val_states.map(agg); if (!a.some(x => x.wn)) return null; const sum = k => a.reduce((s, x) => s + x[k], 0);
-    return {src: 'ma trận 5×4 gộp mọi pha (trọng số n)', labels: J.val_states.map(v => VSN[v] || v), n: a.map(x => x.n), ep: a.map(() => null), win: a.map(x => x.wn ? x.w / x.wn : null), base: sum('wn') ? sum('w') / sum('wn') : null, dd: a.map(x => x.dn ? x.d / x.dn : null), ddb: sum('dn') ? sum('d') / sum('dn') : null, mdd: a.map(() => null), low: a.map(x => !x.n)};
+    return {src: 'ma trận định giá × pha gộp mọi pha (trọng số n)', labels: J.val_states.map(v => VSN[v] || v), n: a.map(x => x.n), ep: a.map(() => null), win: a.map(x => x.wn ? x.w / x.wn : null), base: sum('wn') ? sum('w') / sum('wn') : null, dd: a.map(x => x.dn ? x.d / x.dn : null), ddb: sum('dn') ? sum('d') / sum('dn') : null, mdd: a.map(() => null), low: a.map(x => !x.n)};
   }
   function zones2(parent) {
     const m = S2.metric, h = S2.h, c = C(), Z = zoneStats(m, h), sr = 'engine vbt' + (Z ? ', ' + Z.src : '');
@@ -505,15 +505,17 @@ function build(host) {
     if (!Z) { na2(m1, 'Win rate theo vùng', 'chưa có bảng theo vùng'); na2(m2, 'Giảm sâu theo vùng', 'chưa có bảng theo vùng'); return; }
     const tip = i => [`n = ${fin(Z.n[i]) ? nf(Z.n[i], 0) : 'N/A'}${fin(Z.ep[i]) ? ', ' + nf(Z.ep[i], 0) + ' đợt' : ''}`, Z.low[i] ? 'Thiếu mẫu, đọc thận trọng' : ''].filter(Boolean);
     const [, c1] = ctl2(m1, ''), [b2, c2] = ctl2(m2, `<label>Ngưỡng giảm ${segH('ddth', THR.filter(t => ['10', '15', '20'].includes(t)).map(t => [t, t + '%']), S2.ddth)}</label>`); wire2(b2);
+    const nLab = {id: 'vbtN', afterDatasetsDraw(ch) { const m = ch.getDatasetMeta(0), x = ch.ctx; x.save(); x.font = '600 10px Inter,Arial,sans-serif'; x.textAlign = 'center'; x.fillStyle = c.mut; m.data.forEach((bar, i) => { if (!fin(Z.n[i])) return; x.fillText('n=' + nf(Z.n[i], 0) + (Z.low[i] ? ' *' : ''), bar.x, Math.max(10, bar.y - 4)); }); x.restore(); }};
     const fade = a => Z.low.map(l => l ? alpha(a, .3) : alpha(a, .85)), xs = {...axis(), grid: {display: false}, ticks: {color: c.mut, autoSkip: false, maxRotation: SM ? 60 : 0, font: {size: 10.5}}};
-    mk2(c1, {type: 'bar', data: {labels: Z.labels, datasets: [{label: 'Win rate tương đối (%)', data: Z.win.map(P), backgroundColor: fade(c.blue), borderRadius: 4}, {type: 'line', label: `Nền ${fin(Z.base) ? nf(P(Z.base), 0) + '%' : 'N/A'}`, data: Z.labels.map(() => P(Z.base)), borderColor: c.gray, borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5}]}, __label: 'Win rate tương đối theo vùng',
+    mk2(c1, {type: 'bar', data: {labels: Z.labels, datasets: [{label: 'Win rate tương đối (%)', data: Z.win.map(P), backgroundColor: fade(c.blue), borderRadius: 4}, {type: 'line', label: `Nền ${fin(Z.base) ? nf(P(Z.base), 0) + '%' : 'N/A'}`, data: Z.labels.map(() => P(Z.base)), borderColor: c.gray, borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5}]}, __label: 'Win rate tương đối theo vùng', plugins: [nLab],
       options: baseOpts({plugins: {legend: legendOpts, tooltip: {callbacks: {afterBody: x => tip(x[0].dataIndex)}}}, scales: {x: xs, y: {...axis({min: 0, max: 100, title: '%'}), ticks: {color: c.mut, callback: v => nf(v, 0)}}}})});
+    if (Z.low.some(Boolean)) [m1, m2].forEach(m => m.insertAdjacentHTML('beforeend', '<div class="vbt-leg"><span>n = số quan sát; cột mờ có dấu * là vùng thiếu mẫu, chưa kiểm chứng, không đọc như xác suất ổn định</span></div>'));
     const hasM = Z.mdd.some(fin);
-    mk2(c2, {type: 'bar', data: {labels: Z.labels, datasets: [{label: `Xác suất giảm > ${S2.ddth}% (%)`, data: Z.dd.map(P), backgroundColor: fade(c.purple), borderRadius: 4, yAxisID: 'y'}, {type: 'line', label: `Nền ${fin(Z.ddb) ? nf(P(Z.ddb), 0) + '%' : 'N/A'}`, data: Z.labels.map(() => P(Z.ddb)), borderColor: c.gray, borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5, yAxisID: 'y'}].concat(hasM ? [{type: 'line', label: 'MDD median (%)', data: Z.mdd.map(R), borderColor: c.risk, backgroundColor: c.risk, pointRadius: 4, borderWidth: 1.5, yAxisID: 'y1'}] : [])}, __label: 'Xác suất giảm sâu và MDD theo vùng',
+    mk2(c2, {type: 'bar', data: {labels: Z.labels, datasets: [{label: `Xác suất giảm > ${S2.ddth}% (%)`, data: Z.dd.map(P), backgroundColor: fade(c.purple), borderRadius: 4, yAxisID: 'y'}, {type: 'line', label: `Nền ${fin(Z.ddb) ? nf(P(Z.ddb), 0) + '%' : 'N/A'}`, data: Z.labels.map(() => P(Z.ddb)), borderColor: c.gray, borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5, yAxisID: 'y'}].concat(hasM ? [{type: 'line', label: 'MDD median (%)', data: Z.mdd.map(R), borderColor: c.risk, backgroundColor: c.risk, pointRadius: 4, borderWidth: 1.5, yAxisID: 'y1'}] : [])}, __label: 'Xác suất giảm sâu và MDD theo vùng', plugins: [nLab],
       options: baseOpts({plugins: {legend: legendOpts, tooltip: {callbacks: {afterBody: x => tip(x[0].dataIndex)}}}, scales: {x: xs, y: {...axis({min: 0, title: '% xác suất'}), ticks: {color: c.mut, callback: v => nf(v, 0)}}, ...(hasM ? {y1: {...axis({position: 'right', title: 'MDD (%)'}), grid: {display: false}, ticks: {color: c.mut, callback: v => nf(v, 0)}}} : {})}})});
   }
 
-  // ---------- 4. Heatmap 5×4 ----------
+  // ---------- 4. Heatmap ----------
   function heat2(parent) {
     const J = J5(), h = S2.h;
     const m0 = card(parent, {id: 'v2-heat', cls: 'vbt-wide', title: 'Ma trận định giá × pha chu kỳ', how: '', src: 'engine vbt; pha chu kỳ điểm-thời-gian; ô thiếu mẫu để mờ', rel: null});
@@ -524,12 +526,12 @@ function build(host) {
     const val = x => S2.heat === 'ex' ? R(x.mean_ex) : S2.heat === 'abs' ? R(x.median_ret) : S2.heat === 'win' ? P(x.win_rel) : S2.heat === 'corr' ? P(x['dd_prob' + dk]) : x.n;
     const fmt = v => !fin(v) ? 'N/A' : S2.heat === 'n' ? nf(v, 0) : nf(v, S2.heat === 'ex' || S2.heat === 'abs' ? 1 : 0) + '%';
     const vals = []; J.val_states.forEach(vs => J.cycle_states.forEach(cs => { const x = cellOf(vs, cs, h); if (!cellLow(x) && fin(val(x))) vals.push(val(x)); }));
-    if (!vals.length) { na2(g, 'Ma trận 5×4', 'mọi ô thiếu mẫu cho kỳ hạn này'); return; }
+    if (!vals.length) { na2(g, 'Ma trận định giá × pha', 'mọi ô thiếu mẫu cho kỳ hạn này'); return; }
     const div = ['ex', 'abs', 'win'].includes(S2.heat), ctr = S2.heat === 'win' ? 50 : 0, mx = Math.max(...vals.map(v => Math.abs(v - ctr))) || 1, mn = Math.min(...vals), rg = (Math.max(...vals) - mn) || 1;
     const pos = dark() ? '#8997D6' : '#2938A8', neg = dark() ? '#FFB074' : '#d9741a', seq = S2.heat === 'corr' ? (dark() ? '#d77aa8' : '#861C52') : (dark() ? '#59C5C8' : '#2B8E91');
     const bgOf = v => div ? [v >= ctr ? pos : neg, .1 + .62 * Math.min(1, Math.abs(v - ctr) / mx)] : [seq, .1 + .62 * ((v - mn) / rg)];
     const pNow = pit(S2.metric, S2.win).pct.slice(-1)[0], cvs = S2.metric === evMetric() ? curVS(pNow) : null, ccs = lastCycle();
-    let html = `<div class="vbt-grid v2g" style="grid-template-columns:76px repeat(${J.cycle_states.length},minmax(0,1fr))"><div class="c h"></div>${J.cycle_states.map(cs => `<div class="c h">${esc(CSN[cs] || cs)}</div>`).join('')}`;
+    let html = `<div class="vbt-grid v2g" style="--vc:${J.cycle_states.length};grid-template-columns:76px repeat(${J.cycle_states.length},minmax(0,1fr))"><div class="c h"></div>${J.cycle_states.map(cs => `<div class="c h">${esc(CSN[cs] || cs)}</div>`).join('')}`;
     J.val_states.forEach(vs => { html += `<div class="c h">${esc(VSN[vs] || vs)}</div>`; J.cycle_states.forEach(cs => { const x = cellOf(vs, cs, h), lowc = cellLow(x) || !fin(val(x)), isCur = vs === cvs && cs === ccs;
       const [col, a] = lowc ? [null, 0] : bgOf(val(x)), txt = lowc ? '' : (dark() ? (a > .45 ? '#10131f' : '#F5F5F5') : (a > .45 ? '#fff' : '#1b2133'));
       const t = x ? [`${VSN[vs] || vs} × ${CSN[cs] || cs} · ${hl(h)}`, `n = ${fin(x.n) ? nf(x.n, 0) : 'N/A'}${fin(x.episodes) ? ', ' + nf(x.episodes, 0) + ' đợt' : ''}`, `Excess TB ${fin(x.mean_ex) ? pf(R(x.mean_ex), 1) : 'N/A'}${Array.isArray(x.ci_ex) && fin(x.ci_ex[0]) ? ` (CI ${nf(R(x.ci_ex[0]), 1)}…${nf(R(x.ci_ex[1]), 1)})` : ''}`, `Median tuyệt đối ${fin(x.median_ret) ? pf(R(x.median_ret), 1) : 'N/A'}`, `Win rel ${fin(x.win_rel) ? pf(P(x.win_rel), 0) : 'N/A'} · Win tuyệt đối ${fin(x.win_abs) ? pf(P(x.win_abs), 0) : 'N/A'}`, `Giảm >10/15/20%: ${[x.dd_prob10, x.dd_prob15, x.dd_prob20].map(v => fin(v) ? pf(P(v), 0) : 'N/A').join(' / ')}`, lowc ? 'Thiếu mẫu, không kết luận' : (relKey(x) ? REL[relKey(x)] : '')].filter(Boolean).join('|') : 'N/A: thiếu ô';
@@ -638,7 +640,7 @@ function build(host) {
   return true;
 }
 
-const mount = () => { const h = document.querySelector('.ov3'); if (!h || document.querySelector('.vbt')) return !!document.querySelector('.vbt'); return build(h); };
+const mount = () => { const h = document.querySelector('.ov3') || (window.RE_FIN && document.querySelector('#of-mt14-valuation .pv-wrap')); if (!h || document.querySelector('.vbt')) return !!document.querySelector('.vbt'); return build(h); };
 const mo = new MutationObserver(() => { if (mount()) mo.disconnect(); });
 mo.observe(document.documentElement, {childList: true, subtree: true});
 if (document.readyState === 'complete') mount(); else window.addEventListener('load', mount);

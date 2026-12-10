@@ -27,6 +27,7 @@ RESID_MIN_TRAIN = 36    # tháng
 KE_ASSUMED = 0.12       # giả định cho P/B hợp lý, KHÔNG phải dữ liệu
 G_ASSUMED = 0.05
 LAGS = (0, 15, 30)
+PE_NM_MAX = 200         # P/E chuẩn hóa > 200 (mẫu số < 0,5% vốn hóa) coi là N/M: mẫu số gần 0 làm tỷ số vô nghĩa (vd 48819x); quy tắc cấu trúc, không fit
 
 
 def _isnum(x):
@@ -97,7 +98,8 @@ def norm_earnings_agg(mcap, e_hist, min_pts=NORM_MIN_PTS):
         return None, None
     cov = float(m[ok].sum() / m[hasm].sum())
     s = float(en[ok].sum())
-    return (float(m[ok].sum() / s) if s > 0 else None), cov
+    mc = float(m[ok].sum())
+    return (float(mc / s) if s > 0 and mc / s <= PE_NM_MAX else None), cov
 
 
 def norm_roe_pe(mcap, equity, roe_hist, win=ROE_NORM_WIN, min_obs=ROE_NORM_MIN):
@@ -112,7 +114,8 @@ def norm_roe_pe(mcap, equity, roe_hist, win=ROE_NORM_WIN, min_obs=ROE_NORM_MIN):
     med = float(np.median(r))
     if med <= 0:
         return None
-    return float(m[ok].sum() / (med * b[ok].sum()))
+    v = float(m[ok].sum() / (med * b[ok].sum()))
+    return v if v <= PE_NM_MAX else None
 
 
 # --------------------------------------------------------------- residual P/B theo ROE
@@ -216,7 +219,7 @@ def factors_from_ratios(mcap, pe, pb, roe, min_pts=NORM_MIN_PTS, step=12, years=
     pen = [None] * T
     for t in range(T):
         pts = [E[t - j * step] for j in range(years) if t - j * step >= 0 and not np.isnan(E[t - j * step])]
-        if len(pts) >= min_pts and not np.isnan(mc[t]) and np.mean(pts) > 0:
+        if len(pts) >= min_pts and not np.isnan(mc[t]) and np.mean(pts) > 0 and mc[t] / np.mean(pts) <= PE_NM_MAX:
             pen[t] = float(mc[t] / np.mean(pts))
     resid, _ = rolling_pb_resid(pb_, roe_)
     return {'pe_norm': pen, 'pb_resid': resid, 'pb_just': justified_pb(roe)}
