@@ -9,7 +9,7 @@ Phương pháp (xem meta.method_notes):
   trên tăng trưởng (z-score có thể âm, builder tính tăng trưởng trên mức nên không dùng được). Bản z-score gộp được đưa vào chỉ báo `fdi_activity_z`.
 - Doanh thu KCN lumpy theo bàn giao: BCTC quý được thay bằng TTM 4 quý (tổng 4 quý gần nhất) trước khi tính YoY, pha tài chính và kiểm định.
   Hệ quả: tăng trưởng/biên của mỗi `FinRow` là TTM (xem meta.notes); chồng lấn 3/4 mẫu nên HAC lag 2 của builder có thể đánh giá thấp sai số.
-- FDI đăng ký dẫn doanh thu khoảng 5-6 quý (giả thuyết): lag_range tới 18 tháng; p đã nhân số lag thử và hiệu chỉnh Holm.
+- FDI đăng ký dẫn doanh thu khoảng 5-6 quý (giả thuyết, kiểm định chưa xác nhận): lag_range tới 18 tháng; p đã nhân số lag thử và hiệu chỉnh Holm.
 - Hấp thụ CBRE chỉ từ 2022Q1 (TTM yoy từ 2023Q4, 12 quý): luôn "chưa đủ bằng chứng", chỉ hiển thị.
 Dữ liệu thô do scout thu: data/raw/cycle/kcn/series/*.json (đọc trực tiếp). BCTC: data/kcn-financials.json (VNDirect finfo, hiển thị là WiData).
 """
@@ -158,22 +158,28 @@ CONFIG = {
     },
     'view_order': ['all', 'ref'],
     'indicators': [
-        {'id': 'fdi_registered_ttm', 'label': 'FDI đăng ký, tổng 12 tháng', 'unit': 'triệu USD/12 tháng', 'freq': 'M', 'role': 'leading',
+        {'id': 'fdi_registered_ttm', 'label': 'FDI đăng ký toàn nền kinh tế, tổng 12 tháng', 'unit': 'triệu USD/12 tháng', 'freq': 'M', 'role': 'leading',
          'direction': 1, 'transform': 'yoy', 'season': False, 'views': ['all', 'ref'], 'status': 'actual', 'known_lag_days': 6,
          'lag_range': [0, 18], 'adapter': ind_registered_ttm,
          'formula': 'tổng vốn FDI đăng ký (cấp mới + tăng vốn + góp vốn mua cổ phần) 12 tháng gần nhất; tăng trưởng so với 12 tháng cùng kỳ',
          'source': 'Tổng cục Thống kê / Bộ Tài chính (Cục Đầu tư nước ngoài) qua WiData', 'source_url': None,
-         'note': 'Giả thuyết dẫn doanh thu KCN khoảng 5-6 quý (đăng ký -> thuê đất -> bàn giao); lag do kiểm định chọn, không gán trước. '
-                 'Các dự án siêu lớn tại TP.HCM 2026 làm số tháng méo, tổng 12 tháng giảm bớt nhiễu.'},
+         'note': 'Phạm vi toàn nền kinh tế (cấp mới + tăng vốn + góp vốn), gồm TP.HCM và dự án siêu lớn; không riêng chế biến chế tạo (nhóm hưởng cầu KCN). '
+                 'Giả thuyết dẫn doanh thu KCN khoảng 5-6 quý (đăng ký -> thuê đất -> bàn giao), kiểm định chưa xác nhận; lag do kiểm định chọn, không gán trước. '
+                 'Các dự án siêu lớn tại TP.HCM 2026 làm số tháng méo (đỉnh quý vẫn nằm trong tổng 12 tháng).',
+         'source_chart': [{'block': 'kcn-de-fdiflow', 'tab': 'mt2', 'sub': 'mt2-pp-demand', 'label': 'FDI đăng ký và thực hiện, 2022–2028F (HSC Hình 11)'},
+                          {'block': 'kcn-de-fdiprov', 'tab': 'mt2', 'sub': 'mt2-pp-demand', 'label': 'FDI đăng ký theo tỉnh, 10T/2026 (HSC Hình 7)'}],
+         'transform_note': 'Chart gốc là FDI đăng ký theo NĂM (cột, đã gồm góp vốn) và theo tỉnh, không phải chuỗi tháng; chu kỳ dùng tổng 12 tháng rồi YoY. Cộng 12 tháng khớp chart ở 2022, 2024, 2025; 2023 lệch (chart 39,4, chuỗi NSO 36,6 tỷ USD).'},
         {'id': 'fdi_realized', 'label': 'FDI thực hiện', 'unit': 'triệu USD/tháng', 'freq': 'M', 'role': 'coincident', 'direction': 1,
          'transform': 'yoy3m', 'season': True, 'views': ['all', 'ref'], 'status': 'actual', 'known_lag_days': 6, 'lag_range': [0, 8],
          'adapter': ind_realized, 'source': 'Tổng cục Thống kê qua WiData', 'source_url': None,
-         'note': 'Vốn giải ngân thực tế của nhà đầu tư nước ngoài; một vế của chuỗi điều khiển pha.'},
+         'note': 'Vốn giải ngân thực tế của nhà đầu tư nước ngoài; một vế của chuỗi điều khiển pha. Vai trò đồng pha theo cấu hình; file series thu thập ghi "leading", chưa có kiểm chứng riêng.',
+         'source_chart': {'block': 'kcn-de-fdiflow', 'tab': 'mt2', 'sub': 'mt2-pp-demand', 'label': 'FDI đăng ký và thực hiện, 2022–2028F (HSC Hình 11)'},
+         'transform_note': 'Chart gốc là FDI thực hiện theo NĂM; cộng 12 tháng khớp chart 2022-2025 (22,4/23,2/25,4/27,6 tỷ USD). Chu kỳ dùng tổng 3 tháng so cùng kỳ (yoy3m).'},
         {'id': 'fdi_mach_import', 'label': 'Nhập khẩu máy móc khối FDI', 'unit': 'triệu USD/tháng', 'freq': 'M', 'role': 'coincident',
          'direction': 1, 'transform': 'yoy3m', 'season': True, 'views': ['all', 'ref'], 'status': 'actual', 'known_lag_days': 15,
          'lag_range': [0, 8], 'adapter': ind_mach_fdi, 'source': 'Tổng cục Hải quan qua WiData', 'source_url': None,
          'note': 'Nhà máy FDI đang lắp đặt thường SAU khi thuê đất, nên có thể trùng pha hoặc trễ so với doanh thu bàn giao; vai trò do kiểm định quyết. '
-                 'Một vế của chuỗi điều khiển pha.'},
+                 'Một vế của chuỗi điều khiển pha. Vai trò đồng pha theo cấu hình; file series thu thập ghi "leading". Chưa có chart gốc trong Bức tranh ngành.'},
         {'id': 'fdi_activity_z', 'label': 'Chỉ số hoạt động FDI (z-score gộp)', 'unit': 'độ lệch chuẩn', 'freq': 'M', 'role': 'coincident',
          'direction': 1, 'transform': 'level', 'season': False, 'views': ['all', 'ref'], 'status': 'proxy', 'known_lag_days': 15,
          'lag_range': [0, 8], 'adapter': ind_activity_z,
@@ -184,20 +190,27 @@ CONFIG = {
         {'id': 'iip_mfg', 'label': 'IIP ngành chế biến, chế tạo', 'unit': '% so cùng kỳ', 'freq': 'M', 'role': 'coincident', 'direction': 1,
          'transform': 'level', 'season': False, 'views': ['all', 'ref'], 'status': 'actual', 'known_lag_days': 6, 'lag_range': [0, 8],
          'adapter': ind_iip, 'source': 'Cục Thống kê (NSO)', 'source_url': None,
-         'note': 'Sản xuất công nghiệp của khối FDI quyết định cầu thuê nhà xưởng, đất KCN. Chuỗi từ 2019-01.'},
+         'note': 'Sản xuất công nghiệp của khối FDI quyết định cầu thuê nhà xưởng, đất KCN. Chuỗi từ 2019-01.',
+         'source_chart': {'block': 'kcn-de-iip', 'tab': 'mt2', 'sub': 'mt2-pp-demand', 'label': 'IIP công nghiệp chế biến, chế tạo so cùng kỳ'},
+         'transform_note': 'Chart gốc và chu kỳ cùng chuỗi IIP chế biến, chế tạo (% so cùng kỳ, theo tháng); chu kỳ dùng mức, không biến đổi. Chart nằm trong mục "Chỉ báo bổ trợ" (mở rộng).'},
         {'id': 'pmi_mfg', 'label': 'PMI ngành sản xuất', 'unit': 'điểm', 'freq': 'M', 'role': 'coincident', 'direction': 1,
          'transform': 'level', 'season': False, 'views': ['all', 'ref'], 'status': 'actual', 'known_lag_days': 1, 'lag_range': [0, 8],
          'adapter': ind_pmi, 'source': 'S&P Global qua WiData', 'source_url': None,
-         'note': 'Trên 50 là mở rộng. Chuỗi từ 2015-07; đo tâm lý sản xuất, không riêng khối FDI.'},
+         'note': 'Trên 50 là mở rộng. Chuỗi từ 2015-07; đo tâm lý sản xuất, không riêng khối FDI. Chưa có chart gốc trong Bức tranh ngành.'},
         {'id': 'kcn_absorption_ttm', 'label': 'Hấp thụ KCN cấp 1 (Bắc + Nam), tổng 4 quý', 'unit': 'ha/4 quý', 'freq': 'Q', 'role': 'coincident',
          'direction': 1, 'transform': 'yoy', 'season': False, 'views': ['all', 'ref'], 'status': 'partial', 'known_lag_days': 35,
          'lag_range': [0, 6], 'adapter': ind_absorption_ttm,
          'formula': 'tổng diện tích hấp thụ ròng (ha) của thị trường cấp 1 miền Bắc và miền Nam trong 4 quý gần nhất; đặt tại tháng cuối quý, tăng trưởng so với 4 quý cùng kỳ',
          'source': 'CBRE Việt Nam (Tier-1) qua báo cáo Vietcap 03/11/2026; đọc từ biểu đồ, không gồm MOU', 'source_url': None,
-         'note': 'Chỉ từ 2022Q1 (19 quý): tăng trưởng 4 quý chỉ có từ 2023Q4 nên chưa đủ n kiểm định. Địa giới đổi sau sáp nhập tỉnh 7/2025.'},
+         'note': 'Chỉ từ 2022Q1 (19 quý): tăng trưởng 4 quý chỉ có từ 2023Q4 nên chưa đủ n kiểm định. Địa giới đổi sau sáp nhập tỉnh 7/2025. '
+                 'Ngày công bố (known) là giả định quý + 35 ngày; số lấy từ báo cáo 03/11/2026, có thể đã được CBRE hiệu chỉnh. '
+                 'Số Q3/2026 là phần dư ước tính (9 tháng trừ nửa đầu năm), CBRE không công bố trực tiếp.',
+         'source_chart': [{'block': 'kcn-de-roll', 'tab': 'mt2', 'sub': 'mt2-pp-demand', 'label': 'Tổng hấp thụ 4 quý trượt · CBRE Tier 1'},
+                          {'block': 'kcn-de-abs', 'tab': 'mt2', 'sub': 'mt2-pp-demand', 'label': 'Hấp thụ ròng đất KCN theo quý · CBRE Tier 1'}],
+         'transform_note': 'Chart gốc cùng bộ số CBRE (Bắc, Nam tách hai đường, số hóa từ biểu đồ ±1 ha); chu kỳ cộng Bắc + Nam rồi lấy tổng 4 quý và YoY.'},
     ],
     'drivers': [
-        {'id': 'd_fdi_commit', 'stage': 'economic', 'label': 'Vốn FDI cam kết', 'text': 'Vốn FDI đăng ký là tín hiệu sớm của cầu thuê đất KCN; thuế quan Mỹ và chính sách thu hút đầu tư làm thay đổi dòng vốn.',
+        {'id': 'd_fdi_commit', 'stage': 'economic', 'label': 'Vốn FDI cam kết', 'text': 'Giả thuyết: vốn FDI đăng ký (toàn nền kinh tế, gồm góp vốn và TP.HCM) đi trước cầu thuê đất KCN; kiểm định chưa xác nhận. Thuế quan Mỹ và chính sách thu hút đầu tư làm thay đổi dòng vốn.',
          'indicators': ['fdi_registered_ttm']},
         {'id': 'd_fdi_exec', 'stage': 'volume', 'label': 'Giải ngân, máy móc và sản xuất', 'text': 'FDI thực hiện, nhập khẩu máy móc khối FDI, IIP và PMI cho biết nhà đầu tư đang triển khai nhà máy thật.',
          'indicators': ['fdi_realized', 'fdi_mach_import', 'fdi_activity_z', 'iip_mfg', 'pmi_mfg']},
@@ -218,6 +231,8 @@ CONFIG = {
         'market_survey': 'CBRE Việt Nam qua báo cáo Vietcap 03/11/2026 (hấp thụ)',
     },
     'notes': [
+        'Chu kỳ chỉ đo phía cầu vĩ mô (FDI, IIP, PMI, hấp thụ). Giá thuê, biên gộp và doanh thu bàn giao có driver nhưng chưa có chỉ báo; pha FDI (cầu vĩ mô) và pha lợi nhuận (doanh nghiệp, theo lô bàn giao) có thể lệch nhau, không đồng nghĩa với giá cổ phiếu.',
+        'Tổng 8 mã trộn BCTC hợp nhất (KBC, IDC, SZC, SIP, TIP) với BCTC riêng (LHG, NTC, D2D).',
         'BCTC dùng TTM 4 quý (doanh thu, lợi nhuận gộp, LNST cổ đông mẹ): mỗi dòng tài chính, tăng trưởng và biên là TTM, không phải quý riêng lẻ; quý thiếu 1 trong 4 quý thì để trống.',
         'Doanh thu KCN ghi nhận theo lô bàn giao nên một quý lẻ có thể gấp nhiều lần quý khác; TTM giảm nhưng không loại bỏ hiệu ứng lô lớn (xem top_share).',
         'Kiểm định dùng chuỗi TTM chồng lấn 3/4 mẫu liền kề: HAC lag 2 có thể đánh giá thấp sai số, nên đọc kết quả thận trọng.',
@@ -230,7 +245,7 @@ CONFIG = {
         'method_notes: gia tốc d so với 3 tháng trước (lag 3), cần 4 tháng liên tiếp để xác nhận chuyển chế độ và biên độ d 5 điểm %: chuỗi FDI tháng nhiễu, lag 1 hoặc xác nhận 3 tháng cho nhiều tín hiệu đảo chiều giả khi tăng trưởng vẫn cao.',
         'method_notes: chuỗi điều khiển pha là trung bình nhân của FDI thực hiện và nhập khẩu máy móc khối FDI (thay cho z-score gộp vì z-score có thể âm); '
         'z-score gộp được cung cấp riêng ở chỉ báo fdi_activity_z.',
-        'method_notes: FDI đăng ký được giả thuyết dẫn doanh thu 5-6 quý; lag chọn bởi kiểm định trong [0, 18] tháng, p nhân số lag đã thử và hiệu chỉnh Holm.',
+        'method_notes: FDI đăng ký (toàn nền kinh tế) chỉ là giả thuyết dẫn doanh thu 5-6 quý, kiểm định chưa xác nhận; lag chọn bởi kiểm định trong [0, 18] tháng, p nhân số lag đã thử và hiệu chỉnh Holm.',
         'method_notes: nhập khẩu máy móc khối FDI có thể là chỉ báo đồng pha hoặc trễ (máy móc về sau khi đã thuê đất); không gắn nhãn dẫn dắt.',
         'method_notes: các dòng tài chính là TTM 4 quý (cơ sở: ttm_4q), không so sánh trực tiếp với số quý đơn lẻ.',
     ],

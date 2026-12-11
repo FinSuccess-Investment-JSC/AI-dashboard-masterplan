@@ -51,7 +51,7 @@ if(fdiYtd&&document.getElementById('chFdiMfg')){
  barLineChart('chFdiMfg',{categories:rs.map(lab),series:[{name:'FDI đăng ký · chế biến, chế tạo · '+m+' tháng',color:C.navy,values:rs.map(r=>r.v)}],unit:'triệu USD',digits:0,height:260,rotateLabels:false});
  fillTable('tbl-fdi-mfg',['Kỳ','Triệu USD','So cùng kỳ'],rs.map((r,i)=>[lab(r),nf(r.v,0),yoyCell(rs,i)]).reverse());
  sourceLine('chFdiMfg',[SRC.fia,SRC.nso],m+'T/'+rs.at(-1).y,'FDI đăng ký vào công nghiệp chế biến, chế tạo, lũy kế '+m+' tháng đầu mỗi năm . Năm trước suy từ % tăng/giảm cùng kỳ trong báo cáo.');
- insight('chFdiMfg','Khách thuê KCN là nhà máy chế biến chế tạo, nên FDI nhóm này là chỉ báo cầu sớm 2–6 quý trước khi doanh nghiệp KCN ghi doanh thu bàn giao đất. Vốn đăng ký tăng nhưng dồn vào mở rộng nhà máy cũ sẽ không tạo cầu đất mới.');
+ insight('chFdiMfg','Khách thuê KCN là nhà máy chế biến chế tạo, nên FDI nhóm này được giả thuyết là chỉ báo cầu sớm trước khi doanh nghiệp KCN ghi doanh thu bàn giao đất (kiểm định ở tab Chu kỳ chưa xác nhận độ trễ). Vốn đăng ký tăng nhưng dồn vào mở rộng nhà máy cũ sẽ không tạo cầu đất mới.');
 }
 if(fdiYtd&&document.getElementById('chFdiRealized')){
  const {m,realRows:rs,realLast}=fdiYtd,lab=r=>m+'T/'+r.y;
@@ -89,5 +89,5 @@ if(sec['157']?.records?.length&&document.getElementById('chIpPb')){
  sourceLine('chIpPb',[['VNDirect finfo','https://dstock.vndirect.com.vn/']],short(rs.at(-1)[0]),'Rổ mã theo dõi: BĐS khu công nghiệp (KBC, IDC, BCM, SZC, SIP, VGC, LHG). P/E = tổng vốn hóa / tổng lợi nhuận (vốn hóa ÷ P/E từng mã, VNDirect); mã lỗ không có P/E chỉ vào P/B và vốn hóa. Không phải toàn ngành. Vẽ mỗi 5 phiên.');
  insight('chIpPb',(()=>{const L=[['157','BĐS khu công nghiệp']].filter(([id])=>sec[id]?.records?.length);const l0=sec[L[0][0]].records.at(-1);return 'P/B rổ mã theo dõi, phiên '+short(l0[0])+': '+L.map(([id,name])=>{const r=sec[id].records,l=r.at(-1),y=r.find(x=>x[0]>=String(+l[0].slice(0,4)-1)+l[0].slice(4));return name+' '+nf(l[2],(2==2?2:1))+'x'+(y&&y[2]!=null?' (1 năm trước '+nf(y[2],(2==2?2:1))+'x)':'')}).join('; ')+'.'})());
 }
-insight('chKcnRent','Giá thuê đất miền Nam cao hơn miền Bắc khoảng 35% và tăng chậm hơn, trong khi lấp đầy cũng cao hơn (76% so với 64%): cầu miền Nam bị giới hạn bởi quỹ đất, miền Bắc bị giới hạn bởi cung mới. Đây là giá chào, không phải giá ký thực tế.');
+insight('chKcnRent','Giá thuê đất hai miền khác nhau theo quỹ đất và nguồn cung mới; số lấp đầy từng quý xem chart Nguồn cung và lấp đầy (mục 03). Đây là giá chào, không phải giá ký thực tế.');
 })();
