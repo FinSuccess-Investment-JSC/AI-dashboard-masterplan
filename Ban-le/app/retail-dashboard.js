@@ -91,8 +91,8 @@ if(rt.length&&document.getElementById('chRetail')){
  barLineChart('chRetail',{categories:rs.map(r=>mon(r.date)),series:[{name:'Tổng mức bán lẻ HH & DV',color:C.navy,values:rs.map(r=>r.value/1000)},{name:'Bán lẻ hàng hóa',color:C.teal,kind:'line',values:rs.map(r=>(gm[ym(r.date)]?.value??NaN)/1000)}],unit:'nghìn tỷ',digits:0,height:260,rotateLabels:true});
  legend('chRetail',[['Tổng mức bán lẻ HH & DV',C.navy],['Bán lẻ hàng hóa',C.teal]]);
  fillTable('tbl-retail',['Tháng','Tổng (nghìn tỷ)','YoY','Hàng hóa (nghìn tỷ)','YoY'],rt.slice().reverse().map(r=>{const g=gm[ym(r.date)];return [mon(r.date),nf(r.value/1000,1),signed(yoyAt(rt,r),1)+'%',nf((g?.value??NaN)/1000,1),signed(yoyAt(rg,g),1)+'%']}));
- sourceLine('chRetail',[SRC.nso],mon(rt.at(-1).date),'Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng, trong đó bán lẻ hàng hóa; giá hiện hành, chưa loại trừ giá.');
- insight('chRetail','Doanh thu danh nghĩa của chuỗi bán lẻ đi theo đường này, nhưng một phần tăng là do giá nên cần đọc cùng CPI ở lớp chỉ báo giải thích. Kiểm tiếp bán lẻ hàng hóa tháng 11–12 (mùa khuyến mãi, Tết sớm 17/02/2027) và số loại trừ giá cả năm khi NSO công bố.');
+ sourceLine('chRetail',[SRC.nso],mon(rt.at(-1).date),'Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng, trong đó bán lẻ hàng hóa; giá hiện hành, chưa loại trừ giá. Tháng 1–2 lệch theo ngày Tết (2026: 17/02; 2027: 06/02) nên so cùng kỳ T1–T2 nên đọc gộp.');
+ insight('chRetail','Doanh thu danh nghĩa của chuỗi bán lẻ đi theo đường này, nhưng một phần tăng là do giá nên cần đọc cùng CPI ở lớp chỉ báo giải thích. Kiểm tiếp bán lẻ hàng hóa tháng 11–12 (mùa khuyến mãi; Tết Đinh Mùi 06/02/2027, sớm hơn Tết 2026 ngày 17/02 nên T1–T2 so cùng kỳ bị lệch mùa vụ) và số loại trừ giá cả năm khi NSO công bố.');
 }
 if(cpi.length&&document.getElementById('chCpi')){
  const rs=cpi.slice(-36),fm=byMonth(S('cpi_food_yoy')),bm=byMonth(S('cpi_bev_yoy'));
@@ -109,12 +109,17 @@ if(tour.length&&document.getElementById('chTourist')){
  sourceLine('chTourist',[SRC.nso],mon(tour.at(-1).date),'Tổng khách quốc tế đến Việt Nam.');
  insight('chTourist','Khách quốc tế là kênh cầu thứ hai của ăn uống, trang sức ở điểm du lịch và bia kênh nhà hàng, tác động qua doanh thu chứ không qua biên. Kiểm tiếp mùa cao điểm quý IV–quý I và doanh thu lưu trú, ăn uống ở cơ cấu chi tiêu.');
 }
+// Tiền gửi dân cư YoY: NHNN đổi phương pháp 10/2025 (mức tuyệt đối nhảy ~+30%), nên YoY tự tính từ mức tuyệt đối công khai 2026 so số cũ 2025 bị phình (+44–47%).
+// Dùng chuỗi % so cùng kỳ cùng cơ sở của tab Chu kỳ (data/cycle/retail.js, chỉ tiêu household_deposits_yoy, WiData); tháng không có số thì để trống.
+const cyDep=(()=>{const rows=window.SECTOR_CYCLE?.retail?.indicators?.find(i=>i.id==='household_deposits_yoy')?.rows||[];const m={};rows.forEach(x=>{if(Number.isFinite(x.v))m[x.p]=x.v});return m})();
+const depYoy=r=>r&&cyDep[ym(r.date)]!=null?cyDep[ym(r.date)]:null;
 if(dep.length&&document.getElementById('chCredit')){
  const rs=dep.filter(r=>Number.isFinite(yoyAt(dep,r))).slice(-36),cm=byMonth(cred);
- barLineChart('chCredit',{categories:rs.map(r=>mon(r.date)),series:[{name:'Tiền gửi dân cư YoY',color:C.navy,kind:'line',values:rs.map(r=>yoyAt(dep,r))},{name:'Tín dụng toàn nền kinh tế YoY',color:C.red,kind:'line',values:rs.map(r=>cm[ym(r.date)]?yoyAt(cred,cm[ym(r.date)]):null)}],unit:'%',digits:1,height:260,rotateLabels:true,zeroBase:true});
+ barLineChart('chCredit',{categories:rs.map(r=>mon(r.date)),series:[{name:'Tiền gửi dân cư YoY',color:C.navy,kind:'line',values:rs.map(r=>depYoy(r))},{name:'Tín dụng toàn nền kinh tế YoY',color:C.red,kind:'line',values:rs.map(r=>cm[ym(r.date)]?yoyAt(cred,cm[ym(r.date)]):null)}],unit:'%',digits:1,height:260,rotateLabels:true,zeroBase:true});
  legend('chCredit',[['Tiền gửi dân cư',C.navy],['Tín dụng',C.red]]);
- fillTable('tbl-credit',['Tháng','Tiền gửi dân cư (nghìn tỷ)','YoY','Tín dụng (nghìn tỷ)','YoY'],dep.slice().reverse().map(r=>{const c=cm[ym(r.date)];return [mon(r.date),nf(r.value/1000,0),signed(yoyAt(dep,r),1)+'%',nf((c?.value??NaN)/1000,0),signed(yoyAt(cred,c),1)+'%']}));
- sourceLine('chCredit',[SRC.sbv],mon(dep.at(-1).date),'Tiền gửi của dân cư và tổng dư nợ tín dụng nền kinh tế (NHNN, số liệu từ 01/2025). NHNN đổi phương pháp thống kê tiền gửi từ 10/2025 nên so cùng kỳ quanh mốc này có sai lệch. Nguồn công khai chưa tách tín dụng tiêu dùng.');
+ fillTable('tbl-credit',['Tháng','Tiền gửi dân cư (nghìn tỷ)','YoY (WiData, cùng cơ sở)','Tín dụng (nghìn tỷ)','YoY'],dep.slice().reverse().map(r=>{const c=cm[ym(r.date)];return [mon(r.date),nf(r.value/1000,0),signed(depYoy(r),1)+'%',nf((c?.value??NaN)/1000,0),signed(yoyAt(cred,c),1)+'%']}));
+ const rawY=rs.map(r=>yoyAt(dep,r)).filter(Number.isFinite),cyL=Object.keys(cyDep).sort().at(-1);
+ sourceLine('chCredit',[SRC.sbv],mon(dep.at(-1).date),'Tiền gửi của dân cư và tổng dư nợ tín dụng nền kinh tế (NHNN, số liệu từ 01/2025). NHNN đổi phương pháp thống kê tiền gửi từ 10/2025 nên mức tuyệt đối nhảy và YoY tự tính từ số công khai không so sánh được'+(rawY.length?` (cách đó cho ${signed(Math.min(...rawY),0)}% đến ${signed(Math.max(...rawY),0)}%, không vẽ)`:'')+'. Đường tiền gửi lấy chuỗi % so cùng kỳ cùng cơ sở (WiData, như tab Chu kỳ)'+(cyL?`, dừng ở ${mon(cyL+'-01')}`:', hiện chưa có')+'; tháng chưa có số để trống. Nguồn công khai chưa tách tín dụng tiêu dùng.');
  insight('chCredit','Tín dụng ở đây là tổng dư nợ nền kinh tế, không phải tín dụng tiêu dùng, nên chỉ là chỉ báo gián tiếp cho hàng trả góp (điện thoại, điện máy, xe). Tiền gửi dân cư so cùng kỳ bị méo do NHNN phân tổ lại từ 10/2025; đọc lại khi đủ 12 tháng cùng phương pháp.');
 }
 // Tiêu dùng nhanh
@@ -142,11 +147,12 @@ if(sugar.length&&document.getElementById('chInputs')){
 if(Object.keys(sec).length&&document.getElementById('chSectorVal')){
  const ids=[['220','Chuỗi bán lẻ (MWG, FRT)',C.navy],['215','Phân phối điện tử',C.grey],['227','Trang sức (PNJ)',C.red]].filter(([id])=>sec[id]?.records?.length);
  const dates=[...new Set(ids.flatMap(([id])=>sec[id].records.map(r=>r[0])))].sort(),weekly=dates.filter((d,i)=>i%5===0||i===dates.length-1);
- const at=(id,d,k)=>{const r=sec[id].records.find(x=>x[0]===d);return r?r[k]:null};
- barLineChart('chSectorVal',{categories:weekly.map(d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4)),series:ids.map(([id,name,color])=>({name:'P/E '+name,color,kind:'line',values:weekly.map(d=>{const v=at(id,d,1);return v>0&&v<60?v:null})})),unit:'x',digits:1,height:260,zeroBase:false,rotateLabels:true});
+ const at=(id,d,k)=>{const r=sec[id].records.find(x=>x[0]===d);return r?r[k]:null},PE_CAP=60;
+ let hid=0,tot=0;ids.forEach(([id])=>weekly.forEach(d=>{const v=at(id,d,1);if(v!=null){tot++;if(!(v>0&&v<PE_CAP))hid++}}));
+ barLineChart('chSectorVal',{categories:weekly.map(d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4)),series:ids.map(([id,name,color])=>({name:'P/E '+name,color,kind:'line',values:weekly.map(d=>{const v=at(id,d,1);return v>0&&v<PE_CAP?v:null})})),unit:'x',digits:1,height:260,zeroBase:false,rotateLabels:true});
  legend('chSectorVal',ids.map(([,n,c])=>[n,c]));
  fillTable('tbl-sector-val',['Rổ mã','P/B','P/E','Vốn hóa (nghìn tỷ)','Phiên'],ids.map(([id,name])=>{const r=sec[id].records.at(-1);return [name,nf(r[2],2),nf(r[1],1),nf(r[3]/1000,1),short(r[0])]}));
- sourceLine('chSectorVal',[['VNDirect finfo','https://dstock.vndirect.com.vn/']],short(dates.at(-1)),'Rổ mã theo dõi: Chuỗi bán lẻ (MWG, FRT); Phân phối điện tử (DGW, PET); Trang sức (PNJ, rổ riêng từ 05/11/2026 vì Wi không phân ngành PNJ). P/E = tổng vốn hóa / tổng lợi nhuận (vốn hóa ÷ P/E từng mã, VNDirect); mã lỗ không có P/E (PNJ lỗ Q2–Q3/2026) chỉ vào P/B và vốn hóa. Không phải toàn ngành. Vẽ mỗi 5 phiên.');
+ sourceLine('chSectorVal',[['VNDirect finfo','https://dstock.vndirect.com.vn/']],short(dates.at(-1)),'Rổ mã theo dõi: Chuỗi bán lẻ (MWG, FRT); Phân phối điện tử (DGW, PET); Trang sức (PNJ, rổ riêng từ 05/11/2026 vì Wi không phân ngành PNJ). P/E = tổng vốn hóa / tổng lợi nhuận (vốn hóa ÷ P/E từng mã, VNDirect); mã lỗ không có P/E (PNJ lỗ Q2–Q3/2026) chỉ vào P/B và vốn hóa. P/E là TTM (lợi nhuận 4 quý đã báo cáo), chưa phản ánh kế hoạch lỗ 2026 của PNJ nên P/E thấp của PNJ không có nghĩa là rẻ: đọc cùng P/B. Phiên có P/E ≥ '+PE_CAP+'x hoặc ≤ 0 không vẽ ('+hid+' trên '+tot+' điểm đã chọn). Không phải toàn ngành. Vẽ mỗi 5 phiên.');
  insight('chSectorVal','P/E của mỗi rổ đọc cùng chu kỳ lợi nhuận: rổ có lợi nhuận đang hồi phục mạnh thường có P/E giảm dù giá cổ phiếu tăng. Kiểm tiếp lợi nhuận 4 quý của từng rổ ở chart doanh thu, lợi nhuận bên dưới.');
 }
 
@@ -278,6 +284,7 @@ if(CQ_?.quarters?.length&&gS.length&&document.getElementById('chPnjGold')){
 if(document.getElementById('chGoldGap')){
  hbarCompare('chGoldGap',{items:[{label:'SJC miếng, bán ra',value:144.8,color:C.gold},{label:'Nhẫn SJC, bán ra',value:144.3,color:C.plum},{label:'Thế giới quy đổi (bài nguồn)',value:131.7,color:C.grey},{label:'Thế giới quy đổi (tự tính)',value:130.5,color:'#9aa3c7'}],unit:'triệu/lượng',digits:1,labelW:200,ariaLabel:'Giá vàng trong nước và thế giới quy đổi ngày 11/10/2026'});
  sourceLine('chGoldGap',[LK.vov],'11/10/2026','Một ngày đã đối chiếu, không phải chuỗi. Tự tính: 4.152 USD/oz × 26.070 đ/USD × 1,2057 oz/lượng = 130,5; bài nguồn ghi 131,7 (chênh 1,2 triệu, bài không nêu cách quy đổi). Chênh SJC − thế giới: +13,1 (bài) hoặc +14,3 (tự tính).',false);
+ {const l=gS.at(-1),n=document.getElementById('chGoldGap')?.parentElement?.querySelector('.method-note');if(l&&n){const days=Math.round((new Date(l.date)-new Date('2026-10-11'))/864e5);n.append(` Số này đã cũ ${days} ngày: vàng miếng SJC (WiData) ${short(l.date)} là ${nf(l.value/1000,1)} triệu/lượng, so 144,8 ngày 11/10/2026.`)}}
  insight('chGoldGap','Chênh lệch trong nước – thế giới là phần PNJ trả thêm khi mua vàng nguyên liệu trong nước; nếu được nhập vàng (Nghị định 232/2025), chênh lệch thu hẹp giúp biên trang sức nhưng giảm lãi mảng vàng 24K. Kiểm tiếp quyết định cấp phép nhập khẩu vàng cho PNJ và chuỗi XAU/USD, tỷ giá theo ngày để dựng chuỗi chênh lệch.');
 }
 // Chính sách: 01/12/2026 thay timeline thẻ + bảng văn bản bằng Policy Monitor (app/policy-monitor.js, app/retail-policy.js)
@@ -295,7 +302,7 @@ if(CQ_?.quarters?.length&&document.getElementById('chFinRev')){
  mk(document.getElementById('finGroupCtl'),[['revenue','Doanh thu thuần'],['net_income','Lợi nhuận sau thuế']],k=>barLineChart('chFinRev',{categories:qs,series:ser(k),unit:'nghìn tỷ',digits:1,height:260,rotateLabels:true,stackable:true}));
  legend('chFinRev',G.map(g=>[g.name+' ('+g.syms.join(', ')+')',g.color]));
  fillTable('tbl-fin-rev',['Quý',...G.map(g=>g.name+' · DT (tỷ)'),...G.map(g=>g.name+' · LNST (tỷ)')],qs.map((q,j)=>[q,...G.map(g=>nf(sum(g.syms,'revenue',from+j),0)),...G.map(g=>nf(sum(g.syms,'net_income',from+j),0))]).reverse());
- sourceLine('chFinRev',[LK.cq],qs.at(-1),'Cộng BCTC hợp nhất quý của các mã trong rổ; không có công ty mẹ – con trùng nhau giữa các mã (WinCommerce đã nằm trong MSN, Long Châu trong FRT, Bách Hóa Xanh trong MWG). QNS chưa có BCTC quý trong bộ dữ liệu nên chưa vào rổ. Thiếu số của một mã thì để trống quý đó. Lợi nhuận sau thuế theo định nghĩa nguồn (hợp nhất).',false);
+ sourceLine('chFinRev',[LK.cq],qs.at(-1),'Cộng BCTC hợp nhất quý của các mã trong rổ; không có công ty mẹ – con trùng nhau giữa các mã (WinCommerce đã nằm trong MSN, Long Châu trong FRT, Bách Hóa Xanh trong MWG). QNS chưa có BCTC quý trong bộ dữ liệu nên chưa vào rổ. Thiếu số của một mã thì để trống quý đó. Doanh thu là số hợp nhất. Lợi nhuận sau thuế lấy từ dữ liệu company-quarterly: với MWG là phần của cổ đông công ty mẹ (đã đối chiếu retail-financials), các mã khác chưa xác minh định nghĩa; PNJ Q4/2025 lệch giữa hai nguồn (981,4 và 1.218,1 tỷ), giữ nguyên số của chart.',false);
  insight('chFinRev','Doanh thu cho thấy quy mô, lợi nhuận cho thấy nhóm nào đang chuyển doanh thu thành lãi; nhóm Hàng lâu bền bị kéo xuống bởi dự phòng thu đổi của PNJ. Kiểm tiếp quý IV (mùa cao điểm) và phần dự phòng còn lại của PNJ.');
  const mctl=make('div','rf-ctl');document.getElementById('chFinMargin')?.before(mctl);
  mk(mctl,[['gross_profit','Biên gộp'],['net_income','Biên ròng']],k=>barLineChart('chFinMargin',{categories:qs,series:mser(k),unit:'%',digits:1,height:260,rotateLabels:true,zeroBase:false}));
@@ -323,11 +330,11 @@ window.RETAIL_POLICY=POLICY;
 
 // ---------- 4. KPIs, quick read, catalyst brief ----------
 const rL=rt.at(-1),cL=cpi.at(-1),tL=tour.at(-1),caL=car.at(-1),bL=beer.at(-1),sL=sugar.at(-1),rs220=sec['220']?.records||[],v220=rs220.at(-1),v239=(sec['239']?.records||[]).at(-1);
-const rtY=ytdYo(rt),rtM=yoyAt(rt,rL),tY=ytdYo(tour),caY=ytdYo(car),beY=ytdYo(beer),suY=yoyAt(sugar,sL),dpY=yoyAt(dep,dep.at(-1)),ipB=iipB.at(-1)?.value;
+const rtY=ytdYo(rt),rtM=yoyAt(rt,rL),tY=ytdYo(tour),caY=ytdYo(car),beY=ytdYo(beer),suY=yoyAt(sugar,sL),dpYk=Object.keys(cyDep).sort().at(-1),dpY=dpYk?cyDep[dpYk]:null,ipB=iipB.at(-1)?.value;
 kpi('spk-retail',rL?nf(rL.value/1000,0):'—',rL?'nghìn tỷ · '+mon(rL.date):'—',rL?signed(rtM,0)+'% so cùng kỳ · lũy kế '+signed(rtY,0)+'%':'',rt.slice(-12).map(r=>r.value));
 kpi('spk-cpi',cL?nf(cL.value,2)+'%':'—',cL?'CPI so cùng kỳ · '+mon(cL.date):'—',cpi.length>12?'cùng kỳ '+nf(cpi[cpi.length-13].value,2)+'%':'',cpi.slice(-12).map(r=>r.value),C.red);
 kpi('spk-tourist',tL?nf(tL.value/1000,2):'—',tL?'triệu lượt · '+mon(tL.date):'—',tL?'lũy kế '+signed(tY,0)+'%':'',tour.slice(-12).map(r=>r.value),C.teal);
-kpi('spk-pe',v220?nf(v220[1],1)+'x':'—',v220?'P/E chuỗi bán lẻ · '+short(v220[0]):'—',v239?'Sữa '+nf(v239[1],1)+'x':'',rs220.slice(-30).map(r=>r[1]),C.grey);
+kpi('spk-pe',v220?nf(v220[1],1)+'x':'—',v220?'P/E TTM chuỗi bán lẻ (MWG, FRT) · '+short(v220[0]):'—',v239?'Sữa '+nf(v239[1],1)+'x':'',rs220.slice(-30).map(r=>r[1]),C.grey);
 const quick=document.querySelector('.hero .insight');
 if(quick&&rL){
  quick.innerHTML='';quick.append(make('b','','Đọc nhanh từ dữ liệu công khai: '),`Tổng mức bán lẻ ${mon(rL.date)} ${nf(rL.value/1000,0)} nghìn tỷ (${signed(rtM,0)}%, lũy kế ${signed(rtY,0)}%). CPI ${nf(cL?.value,1)}%. Khách quốc tế lũy kế ${signed(tY,0)}%. Đường thô ${signed(suY,0)}% YoY. P/E chuỗi bán lẻ ${v220?nf(v220[1],1):'—'}x.`);
@@ -341,15 +348,15 @@ const score=[
  row('Cầu','Xe mới bán tốt',[signed(caY,0)+'%','ô tô sản xuất lũy kế'],'Nhập khẩu ô tô '+signed(ytdYo(cimp),0)+'%; VAMA 9T +12%','Sản xuất lũy kế về dưới 0%',caY==null?'na':caY>10?'good':caY<0?'risk':'watch','▲ HAX · SVC','chCar'),
  row('Cung','Bia, thực phẩm chạy máy mạnh',[signed(beY,0)+'%','sản lượng bia lũy kế'],'IIP đồ uống '+signed(ipB,0)+'%; thực phẩm '+signed(iipF.at(-1)?.value,0)+'%','IIP đồ uống về dưới +5%',beY==null?'na':beY>8?'good':beY<0?'risk':'watch','▲ SAB · VNM · MSN · KDC','chFmcgOut'),
  row('Chi phí','Đường đổi chiều tăng',[signed(suY,0)+'%','đường thô YoY'],'Dầu cọ '+signed(yoyAt(palm,palm.at(-1)),0)+'%, khô đậu '+signed(yoyAt(soy,soy.at(-1)),0)+'%','Đường về dưới 15 US cent/lb',suY==null?'na':suY>20?'risk':suY<-10?'good':'watch','▲ QNS (bán đường) · ▼ VNM, nước giải khát','chInputs'),
- row('Vốn','Hộ gia đình gửi tiết kiệm nhiều hơn',[signed(dpY,0)+'%','tiền gửi dân cư YoY'],'Tín dụng '+signed(yoyAt(cred,cred.at(-1)),0)+'%; lãi huy động tăng gần 1 điểm %','Tiền gửi dân cư tăng chậm lại dưới +8%',dpY==null?'na':dpY>12?'watch':'info','▼ hàng lâu bền trả góp','chCredit'),
+ row('Vốn','Tiền gửi dân cư',[signed(dpY,0)+'%','tiền gửi dân cư YoY'+(dpYk?' · '+mon(dpYk+'-01'):'')],'Tín dụng '+signed(yoyAt(cred,cred.at(-1)),0)+'%; lãi huy động tăng gần 1 điểm %','Tiền gửi dân cư tăng chậm lại dưới +8%',dpY==null?'na':dpY>12?'watch':'info','▼ hàng lâu bền trả góp','chCredit'),
  row('Định giá','Bán lẻ hạ nhiệt, F&B rẻ',[v220?nf(v220[1],1)+'x':'—','P/E chuỗi bán lẻ'],'Sữa '+(v239?nf(v239[1],1):'—')+'x, bia '+nf((sec['120']?.records||[]).at(-1)?.[1],1)+'x','BCTC quý III (20–30/10); KQ tháng của MWG, FRT',v220?'info':'na','MWG · VNM · SAB','chSectorVal')];
 const nGood=score.filter(r=>r.st==='good').length,nRisk=score.filter(r=>r.st==='risk').length;
 window.RETAIL_BRIEF={
- headline:'Sức mua '+(rtY==null?'thiếu số':rtY>10?'mạnh nhất từ 2022':rtY>6?'tăng vừa':'yếu đi')+' · Chọn chuỗi đang tăng trưởng: MWG, FRT · Tránh bia, đồ uống có đường trước thuế 1/1/2027 · '+nGood+' thuận, '+nRisk+' rủi ro',
+ headline:'Sức mua '+(rtY==null?'thiếu số':rtY>10?'tăng hai chữ số danh nghĩa (chưa loại giá)':rtY>6?'tăng vừa (danh nghĩa)':'yếu đi (danh nghĩa)')+' · Chọn chuỗi đang tăng trưởng: MWG, FRT · Tránh bia, đồ uống có đường trước thuế 1/1/2027 · '+nGood+' thuận, '+nRisk+' rủi ro',
  segs:[['Bán lẻ hiện đại & điện máy','MWG · FRT · DGW · PET',rtY!=null&&rtY>10?'up':'flat','Bán lẻ '+signed(rtY,0)+'%'],['Hàng lâu bền','PNJ · HAX · SVC',caY!=null&&caY>10?'up':'flat','Ô tô '+signed(caY,0)+'%'],['Hàng tiêu dùng nhanh','VNM · SAB · QNS · MSN · KDC',beY!=null&&beY>8?'up':'flat','Bia '+signed(beY,0)+'%']],
  headers:['Biến số đang thay đổi','Đang thấy (số mới nhất)','Đổi đánh giá khi','','Hưởng lợi ▲ / chịu thiệt ▼'],
  score,
- events:[['11/11 · 27/11 · 12/12','Mùa khuyến mãi online: MWG, FRT, DGW'],['31/12/2026','Hết giảm VAT 2% — giá bán +2 điểm từ 1/1/2027'],['01/01/2027','Thuế TTĐB: bia 70%, nước giải khát có đường 8% (SAB, QNS, MSN, VNM)'],['17/02/2027','Tết Đinh Mùi — doanh thu Tết rơi trọn Q1/2027; Thần Tài ~26/02'],['Đầu tháng','NSO: bán lẻ, CPI, khách quốc tế, sản lượng'],['Giữa tháng','VAMA, VAMM doanh số xe; MWG, FRT, PNJ báo tháng']]
+ events:[['11/11 · 27/11 · 12/12','Mùa khuyến mãi online: MWG, FRT, DGW'],['31/12/2026','Hết giảm VAT 2% — giá bán +2 điểm từ 1/1/2027'],['01/01/2027','Thuế TTĐB: bia 70%, nước giải khát có đường 8% (SAB, QNS, MSN, VNM)'],['06/02/2027','Tết Đinh Mùi — doanh thu Tết rơi trọn Q1/2027; Thần Tài ~15/02'],['Đầu tháng','NSO: bán lẻ, CPI, khách quốc tế, sản lượng'],['Giữa tháng','VAMA, VAMM doanh số xe; MWG, FRT, PNJ báo tháng']]
 };
 const built=document.getElementById('wi-built');if(built&&W.built_at)built.textContent='Dựng từ nguồn công khai lúc '+new Date(W.built_at).toLocaleString('vi-VN')+' (NSO, NHNN, FRED, ICE, VNDirect)'+(W.wi_filled?.length?'; WiData lấp: '+W.wi_filled.join(', '):'')+'.';
 })();
