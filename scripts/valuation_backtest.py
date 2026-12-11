@@ -173,6 +173,12 @@ SECTOR_PROFILES = {
               'universe_notes': ['VNM chiếm trên 60% vốn hóa ở 109/109 tháng (hiện 75,45%, tối đa 96,19%): P/E, P/B ngành gần như là của VNM.',
                                  'Rổ 5 mã đa mô hình; QNS có trong rổ định giá nhưng không có trong rổ chu kỳ; n_const chỉ 3-5 mã (3 mã giai đoạn 2017-2019).',
                                  'Chưa dò survivorship; percentile 60T chỉ 74 tháng, 4 sự kiện T1 không chồng lấn.']},
+    # Điện (vòng 3 kiểm toán, F-02): chỉ ghi chú rổ, không đổi chỉ số chính (vẫn mặc định 'pe').
+    'power': {'primary': 'pe',
+              'primary_reason': 'Giữ P/E mặc định, chưa đăng ký chỉ số riêng cho Điện. LNST TTM đang ở pha cao nên P/E thấp chưa chắc là rẻ: đọc kèm P/E chuẩn hóa và P/B.',
+              'universe_notes': ['Rổ định giá tính trùng mẹ-con (POW và NT2, PGV và BTP, REE và VSH) và có GEX, TV2 không thuần phát điện; rổ chu kỳ chỉ gồm mã phát điện và bỏ công ty con khi có mẹ, nên hai tab dùng hai rổ khác nhau.',
+                                 'POW là mã lớn nhất của rổ; REE và GEX là doanh nghiệp đa ngành nên P/E ngành không thuần điện.',
+                                 'LNST ngành đang ở pha cao: đọc P/E kèm P/E chuẩn hóa, không coi P/E thấp là rẻ.']},
 }
 PRIMARY_IDS = ('pe', 'pb', 'pe_norm', 'pb_resid')
 EXTRA_METRICS = ('pe_norm', 'pb_resid', 'pe_ex_top1', 'pb_ex_top1')   # chuỗi thêm lấy từ input monthly (nếu có)

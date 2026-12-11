@@ -575,6 +575,9 @@ function build(host) {
   }
 
   // ---------- 4. Heatmap ----------
+  // Tỷ lệ tháng 'chưa rõ pha' và số lần đổi nhãn pha (từ series.cycle): ô ma trận chỉ có ở tháng có pha rõ.
+  const cycNote = () => { const cy = (SER.cycle || []).filter(x => x != null), un = cy.filter(x => x === 'unclear').length, sw = cy.reduce((n, x, i) => n + (i && x !== cy[i - 1] ? 1 : 0), 0);
+    return cy.length >= 12 ? `Pha chưa rõ: ${nf(un, 0)}/${nf(cy.length, 0)} tháng (${nf(un / cy.length * 100, 0)}%) không vào ô nào; nhãn pha theo tháng, đổi nhãn ${nf(sw, 0)} lần.` : ''; };
   function heat2(parent) {
     const J = J5(), h = S2.h;
     const m0 = card(parent, {id: 'v2-heat', cls: 'vbt-wide', title: 'Ma trận định giá × pha chu kỳ', how: '', src: 'engine vbt; pha chu kỳ điểm-thời-gian; ô thiếu mẫu để mờ', rel: null});
@@ -585,7 +588,7 @@ function build(host) {
     const val = x => S2.heat === 'ex' ? R(x.mean_ex) : S2.heat === 'abs' ? R(x.median_ret) : S2.heat === 'win' ? P(x.win_rel) : S2.heat === 'corr' ? P(x['dd_prob' + dk]) : x.n;
     const fmt = v => !fin(v) ? 'N/A' : S2.heat === 'n' ? nf(v, 0) : nf(v, S2.heat === 'ex' || S2.heat === 'abs' ? 1 : 0) + '%';
     const vals = []; J.val_states.forEach(vs => J.cycle_states.forEach(cs => { const x = cellOf(vs, cs, h); if (!cellLow(x) && fin(val(x))) vals.push(val(x)); }));
-    if (!vals.length) { na2(g, 'Ma trận định giá × pha', 'mọi ô thiếu mẫu cho kỳ hạn này'); return; }
+    if (!vals.length) { na2(g, 'Ma trận định giá × pha', 'mọi ô thiếu mẫu cho kỳ hạn này' + (cycNote() ? '. ' + cycNote() : '')); return; }
     const div = ['ex', 'abs', 'win'].includes(S2.heat), ctr = S2.heat === 'win' ? 50 : 0, mx = Math.max(...vals.map(v => Math.abs(v - ctr))) || 1, mn = Math.min(...vals), rg = (Math.max(...vals) - mn) || 1;
     const pos = dark() ? '#8997D6' : '#2938A8', neg = dark() ? '#FFB074' : '#d9741a', seq = S2.heat === 'corr' ? (dark() ? '#d77aa8' : '#861C52') : (dark() ? '#59C5C8' : '#2B8E91');
     const bgOf = v => div ? [v >= ctr ? pos : neg, .1 + .62 * Math.min(1, Math.abs(v - ctr) / mx)] : [seq, .1 + .62 * ((v - mn) / rg)];
@@ -595,7 +598,7 @@ function build(host) {
       const [col, a] = lowc ? [null, 0] : bgOf(val(x)), txt = lowc ? '' : (dark() ? (a > .45 ? '#10131f' : '#F5F5F5') : (a > .45 ? '#fff' : '#1b2133'));
       const t = x ? [`${VSN[vs] || vs} × ${CSN[cs] || cs} · ${hl(h)}`, `n = ${fin(x.n) ? nf(x.n, 0) : 'N/A'}${fin(x.episodes) ? ', ' + nf(x.episodes, 0) + ' đợt trạng thái' : ''}`, `Excess TB ${fin(x.mean_ex) ? pf(R(x.mean_ex), 1) : 'N/A'}${Array.isArray(x.ci_ex) && fin(x.ci_ex[0]) ? ` (CI ${nf(R(x.ci_ex[0]), 1)}…${nf(R(x.ci_ex[1]), 1)})` : ''}`, `Median tuyệt đối ${fin(x.median_ret) ? pf(R(x.median_ret), 1) : 'N/A'}`, `Win rel ${fin(x.win_rel) ? pf(P(x.win_rel), 0) : 'N/A'} · Win tuyệt đối ${fin(x.win_abs) ? pf(P(x.win_abs), 0) : 'N/A'}`, `Giảm >10/15/20%: ${[x.dd_prob10, x.dd_prob15, x.dd_prob20].map(v => fin(v) ? pf(P(v), 0) : 'N/A').join(' / ')}`, lowc ? 'Thiếu mẫu, không kết luận' : (relKey(x) ? REL[relKey(x)] : '')].filter(Boolean).join('|') : 'N/A: thiếu ô';
       html += `<div class="c${lowc ? ' low' : ''}${isCur ? ' cur' : ''}" ${lowc ? '' : `style="background:${alpha(col, a)};color:${txt}"`} data-t="${esc(t)}">${lowc ? 'N/A' : fmt(val(x))}<small>${x && fin(x.n) ? 'n=' + nf(x.n, 0) : ''}</small></div>`; }); });
-    g.innerHTML = html + '</div><div class="vbt-leg"><span>' + (div ? `Hai màu theo dấu so với ${ctr === 50 ? '50%' : '0'}, không phải nhận định tốt/xấu` : 'Đậm = giá trị lớn hơn') + '</span><span>Ô viền đậm: trạng thái hiện tại</span></div>';
+    g.innerHTML = html + '</div><div class="vbt-leg"><span>' + (div ? `Hai màu theo dấu so với ${ctr === 50 ? '50%' : '0'}, không phải nhận định tốt/xấu` : 'Đậm = giá trị lớn hơn') + '</span><span>Ô viền đậm: trạng thái hiện tại</span>' + (cycNote() ? `<span>${esc(cycNote())}</span>` : '') + '</div>';
     g.querySelectorAll('.c[data-t]').forEach(c2 => { c2.onmousemove = e => showTip(e, c2.dataset.t.split('|').map(esc).join('<br>')); c2.onmouseleave = hideTip; });
   }
 
@@ -735,11 +738,16 @@ function build(host) {
 
   // ---------- render ----------
   const factors = () => { const f = DQ.factors; const arr = Array.isArray(f) ? f : f && typeof f === 'object' ? Object.entries(f).map(([k, v]) => ({id: k, ...(typeof v === 'object' ? v : {note: v})})) : []; return arr.map(x => typeof x === 'string' ? x : [x.id || x.name, x.note || x.description || x.text || x.limit].filter(Boolean).join(': ')).filter(Boolean); };
+  // Cảnh báo P/E thấp nhưng LNST TTM có thể đang cao hơn mức chuẩn hóa (số từ snapshot, không nhập tay): P/E chuẩn hóa = LNST bình quân nhiều năm.
+  const peNormWarn = () => { const bm = SNAP.by_metric?.pe_norm, pe = SNAP.pe, pp = Q(SNAP.pe_pct);
+    if (!bm || !fin(bm.v) || !fin(pe) || !(pe > 0) || !fin(pp) || pp > 20 || bm.v < pe * 1.2) return '';
+    return `P/E ${nf(pe, 1)}x đang ở P${nf(pp, 0)} nhưng P/E chuẩn hóa là ${nf(bm.v, 1)}x${fin(bm.pct) ? ' (P' + nf(Q(bm.pct), 0) + ')' : ''}: LNST 12 tháng gần nhất có thể cao hơn mức bình quân nhiều năm, nên P/E thấp chưa chắc là rẻ. Xem chỉ số P/E chuẩn hóa ở chart bên dưới.`; };
   function renderTop() {
     const pc = DQ.pit_check?.conclusion;
     const dq = [...(DQ.missing_fields || []).map(x => 'Thiếu: ' + x), ...(DQ.engine_warnings || []), pc && 'Kiểm tra điểm-thời-gian: ' + pc, DQ.survivorship && 'Thiên lệch sống sót: ' + DQ.survivorship, (() => { const sv = svOf(); return sv && sv.flag ? 'Kiểm tra sống sót (mức ' + (SVL[sv.flag] || sv.flag) + '): ' + (sv.note || '') + (Array.isArray(sv.known_gaps) && sv.known_gaps.length ? ' Mã đã hủy niêm yết chưa có trong rổ: ' + sv.known_gaps.map(g => g.ticker).join(', ') + '.' : '') : null; })(), DQ.pit_method && 'Điểm-thời-gian: ' + DQ.pit_method, ...(DQ.notes || []), ...factors(), ...(Array.isArray(CFG.universe_notes) ? CFG.universe_notes.filter(x => typeof x === 'string') : [])].filter(Boolean);
     const basket = CFG.basket_note || 'rổ = danh sách mã hiện tại (có thiên lệch sống sót)';
-    notes.innerHTML = `<details class="vbt-dq vbt-info"><summary>Dữ liệu đến ${esc(dmy(D.asof))} · ${esc(basket)} · ${dq.length} lưu ý về dữ liệu <span class="vbt-more">(bấm để mở)</span></summary><p>Định giá P/E, P/B gộp theo tổng vốn hóa và tổng lợi nhuận/vốn chủ, không lấy trung bình cộng.</p><ul>${dq.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`;
+    const pw = peNormWarn();
+    notes.innerHTML = (pw ? `<div class="vbt-note warn">${esc(pw)}</div>` : '') + `<details class="vbt-dq vbt-info"><summary>Dữ liệu đến ${esc(dmy(D.asof))} · ${esc(basket)} · ${dq.length} lưu ý về dữ liệu <span class="vbt-more">(bấm để mở)</span></summary><p>Định giá P/E, P/B gộp theo tổng vốn hóa và tổng lợi nhuận/vốn chủ, không lấy trung bình cộng.</p><ul>${dq.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`;
   }
   let lastHas = null;
   function render() {

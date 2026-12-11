@@ -218,7 +218,7 @@ class SectorProfileTests(unittest.TestCase):
 
     def test_declared_profiles_are_well_formed(self):
         decided = {'beer': 'pe_norm', 'retail': 'pe_norm', 'pharma': 'pe_norm', 'chloralkali': 'pe_norm', 'agri': 'pb_resid', 'dairy': 'pe', 'telecom': 'pe'}
-        self.assertEqual(len(vb.SECTOR_PROFILES), 23)
+        self.assertEqual(len(vb.SECTOR_PROFILES), 24)
         for k, p in vb.SECTOR_PROFILES.items():
             self.assertIn(p['primary'], vb.PRIMARY_IDS, k)
             self.assertTrue(p['primary_reason'] and len(p['primary_reason']) <= 240, k)
