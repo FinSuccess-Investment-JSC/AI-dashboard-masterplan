@@ -1,0 +1,592 @@
+{
+ "schema": "indicator-mapping/1",
+ "rubber": {
+  "page": "Cao-su",
+  "cycle_key": "rubber",
+  "note": "verdict/lag_m/p_adj sao chép từ data/cycle/rubber.json validation.items (không tính lại). backtest = mục tiêu liên quan nhất; backtest_all = cả 3 mục tiêu.",
+  "indicators": [
+   {
+    "cycle_indicator": "tsr20",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "cs-10-host",
+    "source_block_id": "cs-10",
+    "tab": "mt2",
+    "sub": "price",
+    "dynamic": true,
+    "dataset_id": "data/rubber-data.json#series.wb_tsr20 (= data/raw/cycle/rubber/series/wb_tsr20.json, 143/143 tháng trùng)",
+    "transformation": "bình quân tháng USD/kg -> YoY 3 tháng (yoy3m)",
+    "freq": "M",
+    "known_lag_days": 4,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "giá bán mủ -> doanh thu/biên mảng mủ -> LNST"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 0,
+     "p_adj": 0.0,
+     "ref": "data/cycle/rubber.json validation.items[1]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 0.25211,
+      "corr": 0.5941,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[0]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.0,
+      "corr": 0.6364,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[1]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 2,
+      "p_adj": 0.0,
+      "corr": 0.783,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[2]"
+     }
+    ],
+    "role_config": "leading",
+    "rationale": "Giá TSR20 (SGX) quyết định giá bán mủ của GVR/PHR/DPR; chi phí khai thác gần cố định nên biên nhạy giá. Chuỗi điều khiển pha view Trồng & khai thác mủ.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/rubber.py",
+      "line": 63
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Cao-su.audit.json indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Role \"leading\" là giả thuyết: kiểm định cho lag 0 với doanh thu/LNST, lag 2 với biên gộp (đồng thời với DT/LNST)",
+     "Cùng nhân tố giá với export_uv và tsr20_cost (đếm đôi)",
+     "Chart gốc cs-10 là mức tháng; cs-12 so cùng tháng các năm"
+    ]
+   },
+   {
+    "cycle_indicator": "export_uv",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "cs-21-host",
+    "source_block_id": "cs-21",
+    "tab": "mt2",
+    "sub": "export",
+    "dynamic": true,
+    "dataset_id": "data/rubber-data.json#series.exp_px (trị giá/lượng; 95/95 tháng, lệch tối đa 0,1 do làm tròn)",
+    "transformation": "trị giá ÷ lượng theo tháng USD/tấn -> YoY 3 tháng",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "đơn giá bán (proxy ASP) -> doanh thu/biên"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 0,
+     "p_adj": 0.0,
+     "ref": "data/cycle/rubber.json validation.items[4]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 0.061,
+      "corr": 0.5347,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[3]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.0,
+      "corr": 0.6293,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[4]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 1,
+      "p_adj": 0.0,
+      "corr": 0.8227,
+      "n": 26,
+      "ref": "data/cycle/rubber.json validation.items[5]"
+     }
+    ],
+    "role_config": "coincident",
+    "rationale": "Đơn giá xuất khẩu VN bám giá thế giới; proxy ASP của doanh nghiệp mủ.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/rubber.py",
+      "line": 68
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Cao-su.audit.json indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Cùng nhân tố giá với tsr20",
+     "Số tháng gần nhất sơ bộ",
+     "Gồm mọi chủng loại cao su"
+    ]
+   },
+   {
+    "cycle_indicator": "export_qty",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "cs-20-host",
+    "source_block_id": "cs-20",
+    "tab": "mt2",
+    "sub": "export",
+    "dynamic": true,
+    "dataset_id": "data/rubber-data.json#series.exp_q (95/95 tháng trùng)",
+    "transformation": "lượng tháng nghìn tấn -> YoY 3 tháng có mùa vụ",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "sản lượng bán -> doanh thu"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 1,
+     "p_adj": 0.99932,
+     "ref": "data/cycle/rubber.json validation.items[6]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 0.99932,
+      "corr": 0.5646,
+      "n": 26,
+      "ref": "data/cycle/rubber.json validation.items[6]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.3615,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[7]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": 0.1952,
+      "n": 26,
+      "ref": "data/cycle/rubber.json validation.items[8]"
+     }
+    ],
+    "role_config": "coincident",
+    "rationale": "Khối lượng bán theo mùa cạo; công ty VN là price-taker. Lượng có thể phân kỳ với giá.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/rubber.py",
+      "line": 75
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Cao-su.audit.json indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Kiểm định weak ở cả 3 mục tiêu",
+     "Số tháng gần nhất sơ bộ",
+     "Chart phụ cs-24 (so cùng tháng), cs-25 (heatmap YoY)"
+    ]
+   },
+   {
+    "cycle_indicator": "oni",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "tab": null,
+    "sub": null,
+    "dynamic": false,
+    "source_chart_note": "Không có chart gốc trong trang; để trống source_chart.",
+    "dataset_id": "data/raw/cycle/rubber/series/oni.json (NOAA CPC); không có trong data/rubber-data.json",
+    "transformation": "mức ONI 3 tháng trượt (level), không biến đổi",
+    "freq": "M",
+    "known_lag_days": 38,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "ENSO -> sản lượng mủ sau 6-12 tháng -> giá"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 13,
+     "p_adj": 0.07258,
+     "ref": "data/cycle/rubber.json validation.items[10]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 15,
+      "p_adj": 1.0,
+      "corr": 0.3616,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[9]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 13,
+      "p_adj": 0.07258,
+      "corr": 0.5791,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[10]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 15,
+      "p_adj": 0.17244,
+      "corr": 0.5236,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[11]"
+     }
+    ],
+    "role_config": "leading",
+    "rationale": "Giả thuyết El Niño giảm sản lượng, đẩy giá lên.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/rubber.py",
+      "line": 81
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Cao-su.audit.json indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Không có chart gốc trong trang Cao su (chưa thêm chart ONI; thêm chart là việc nội dung mới ngoài phạm vi sửa này)",
+     "Lag tối ưu 13-15 chạm biên [3,15]; weak",
+     "p đã nhân số lag nên p_adj có thể 1,0 trong khi CI95 loại 0"
+    ]
+   },
+   {
+    "cycle_indicator": "cn_import",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "cs-33-host",
+    "source_block_id": "cs-33",
+    "tab": "mt2",
+    "sub": "demand",
+    "dynamic": true,
+    "dataset_id": "data/rubber-data.json#demand.series.cn_nr_sr_import (58/58 tháng trùng)",
+    "transformation": "nhập khẩu NR+SR tháng -> YoY 3 tháng có mùa vụ",
+    "freq": "M",
+    "known_lag_days": 18,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "cầu Trung Quốc -> lượng/giá bán"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "p_adj": 1.0,
+     "ref": "data/cycle/rubber.json validation.items[12]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "insufficient",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": -0.0463,
+      "n": 14,
+      "ref": "data/cycle/rubber.json validation.items[12]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": -0.059,
+      "n": 15,
+      "ref": "data/cycle/rubber.json validation.items[13]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.0212,
+      "n": 15,
+      "ref": "data/cycle/rubber.json validation.items[14]"
+     }
+    ],
+    "role_config": "leading",
+    "rationale": "Trung Quốc là nhà nhập cao su lớn nhất.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/rubber.py",
+      "line": 86
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Cao-su.audit.json indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "n=14-15 quý: insufficient",
+     "Chuỗi từ 2022-01, làm tròn 10 nghìn tấn",
+     "Khác phạm vi cs-34 (Comtrade HS4001 dừng 12/2024)"
+    ]
+   },
+   {
+    "cycle_indicator": "tsr20_cost",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "tire"
+    ],
+    "source_chart_id": "cs-10-host",
+    "source_block_id": "cs-10",
+    "tab": "mt2",
+    "sub": "price",
+    "dynamic": true,
+    "dataset_id": "data/rubber-data.json#series.wb_tsr20 (cùng chuỗi tsr20)",
+    "transformation": "bình quân tháng USD/kg -> YoY 3 tháng; direction -1 cho lốp",
+    "freq": "M",
+    "known_lag_days": 4,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "chi phí NR đầu vào -> biên gộp lốp"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 5,
+     "p_adj": 1.0,
+     "ref": "data/cycle/rubber.json validation.items[17]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 1.0,
+      "corr": 0.2234,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[15]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 4,
+      "p_adj": 1.0,
+      "corr": -0.1509,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[16]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 5,
+      "p_adj": 1.0,
+      "corr": -0.369,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[17]"
+     }
+    ],
+    "role_config": "leading",
+    "rationale": "Lốp mua NR: giá tăng ép biên; giá bán lốp điều chỉnh trễ.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/rubber.py",
+      "line": 92
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Cao-su.audit.json indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Bản sao tsr20 (100% trùng): không phải chỉ báo độc lập",
+     "Kiểm định weak ở cả 3 mục tiêu"
+    ]
+   },
+   {
+    "cycle_indicator": "brent",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "tire"
+    ],
+    "source_chart_id": "cs-19-host",
+    "source_block_id": "cs-19",
+    "tab": "mt2",
+    "sub": "price",
+    "dynamic": true,
+    "dataset_id": "chart: data/rubber-data.json#series.brent_fut_d/brent_spot_d (ngày); chu kỳ: data/raw/cycle/rubber/series/brent_wb.json (World Bank tháng)",
+    "transformation": "bình quân tháng USD/thùng -> YoY 3 tháng; direction -1",
+    "freq": "M",
+    "known_lag_days": 4,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "Brent -> BR/SR, carbon black -> biên gộp lốp"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 4,
+     "p_adj": 0.6645,
+     "ref": "data/cycle/rubber.json validation.items[20]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.2637,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[18]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 4,
+      "p_adj": 1.0,
+      "corr": 0.0354,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[19]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 4,
+      "p_adj": 0.6645,
+      "corr": -0.3869,
+      "n": 27,
+      "ref": "data/cycle/rubber.json validation.items[20]"
+     }
+    ],
+    "role_config": "leading",
+    "rationale": "Chi phí đầu vào hóa dầu của lốp.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/rubber.py",
+      "line": 98
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Cao-su.audit.json indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Chart gốc khác nguồn/tần suất với chuỗi chu kỳ (EIA/BZ=F ngày vs World Bank tháng)",
+     "Kiểm định weak"
+    ]
+   },
+   {
+    "cycle_indicator": "cn_tire_export",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "tire"
+    ],
+    "source_chart_id": "cs-31-host",
+    "source_block_id": "cs-31",
+    "tab": "mt2",
+    "sub": "demand",
+    "dynamic": true,
+    "dataset_id": "data/rubber-data.json#demand.series.cn_tire_export (58/58 tháng trùng)",
+    "transformation": "lượng lốp xuất khẩu tháng -> YoY 3 tháng có mùa vụ",
+    "freq": "M",
+    "known_lag_days": 18,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "cầu lốp/cạnh tranh giá -> doanh thu lốp"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "p_adj": 1.0,
+     "ref": "data/cycle/rubber.json validation.items[21]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "insufficient",
+      "lag_m": 1,
+      "p_adj": 1.0,
+      "corr": -0.1601,
+      "n": 14,
+      "ref": "data/cycle/rubber.json validation.items[21]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "p_adj": 0.41984,
+      "corr": 0.3956,
+      "n": 15,
+      "ref": "data/cycle/rubber.json validation.items[22]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "insufficient",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": 0.2076,
+      "n": 14,
+      "ref": "data/cycle/rubber.json validation.items[23]"
+     }
+    ],
+    "role_config": "coincident",
+    "rationale": "Cầu lốp thế giới và áp lực cạnh tranh giá.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/rubber.py",
+      "line": 104
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Cao-su.audit.json indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "n=14-15 quý: insufficient",
+     "Chuỗi từ 2022-01; view lốp không gán pha"
+    ]
+   }
+  ]
+ }
+}

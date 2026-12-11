@@ -181,8 +181,8 @@ function cashPanel(p) {
   const T = ['GVR', 'PHR', 'DPR', 'TRC', 'DRI', 'TNC', 'HRC', 'BRR', 'DRG', 'RTB'].filter(t => F.data[t]);
   const q = panel('·', 'Biên gộp từng doanh nghiệp đang tăng hay giảm?'), q2 = panel('·', 'Lợi nhuận có chuyển thành tiền không?');
   const c1 = card('cs-59', 'Biên gộp theo quý', {sub: '% · lợi nhuận gộp ÷ doanh thu thuần · BCTC hợp nhất (gồm mảng ngoài mủ)', cadence: 'quarterly', source: K.SRC.vnd + '; tự tính'});
-  const c2 = card('cs-60', 'CFO so với LNST theo năm', {sub: 'tỷ đồng · lưu chuyển tiền thuần từ HĐKD (báo cáo năm) và LNST', cadence: 'annual', source: K.SRC.vnd + '; tự tính',
-    info: 'CFO lấy từ báo cáo lưu chuyển tiền tệ năm (VNDirect); LNST năm = cộng 4 quý. Tiền đền bù đất có thể nằm ở hoạt động đầu tư (thu thanh lý tài sản) thay vì CFO, xem thuyết minh từng doanh nghiệp.'});
+  const c2 = card('cs-60', 'CFO so với LNST theo năm', {sub: 'tỷ đồng · lưu chuyển tiền thuần từ HĐKD (báo cáo năm) và LNST hợp nhất (cộng 4 quý)', cadence: 'annual', source: K.SRC.vnd + '; tự tính',
+    info: 'CFO lấy từ báo cáo lưu chuyển tiền tệ năm (VNDirect); LNST năm = cộng 4 quý, là LNST hợp nhất (gồm lợi ích cổ đông thiểu số), khác LNST cổ đông công ty mẹ ở các chart Doanh nghiệp niêm yết và Chu kỳ. Dòng tiền theo quý có khoảng trống 2019-2023 nên chart này dùng số năm. Tiền đền bù đất có thể nằm ở hoạt động đầu tư (thu thanh lý tài sản) thay vì CFO, xem thuyết minh từng doanh nghiệp.'});
   q.append(c1.el); q2.append(c2.el); p.append(q, q2);  // 28/11/2026: tách hai câu hỏi
   let t1 = ['PHR', 'DPR', 'TRC', 'DRI'];
   const P = F.periods;
@@ -235,7 +235,7 @@ function demand() {
   if (CN && CN.by_hs && CN.by_hs['4001']) {
     const R = CN.by_hs['4001'], pal = [C.navy, C.teal, C.gold, C.plum, C.grey, C.sky];
     const qq = panel('·', 'Trung Quốc nhập cao su tự nhiên từ những nước nào?');
-    const c = card('cs-34', 'Trung Quốc nhập HS 4001 theo nước xuất xứ', {sub: `nghìn tấn · theo tháng · đến ${mL(String(CN.latest).slice(0, 4) + '-' + String(CN.latest).slice(4))} (độ trễ của Comtrade)`, source: K.SRC.comtrade,
+    const c = card('cs-34', 'Trung Quốc nhập HS 4001 theo nước xuất xứ', {sub: `nghìn tấn · theo tháng · đến ${mL(String(CN.latest).slice(0, 4) + '-' + String(CN.latest).slice(4))} (Comtrade chưa có kỳ sau) · phạm vi HS 4001, khác chart GACC (cao su tự nhiên + tổng hợp) ở trên`, source: K.SRC.comtrade,
       info: 'Số Trung Quốc khai báo nhập (CIF, kỳ nhập), không cộng với số xuất khẩu Việt Nam (FOB, kỳ xuất). HS 4001 gồm latex 400110, RSS 400121, TSNR 400122, loại khác 400129. Hỗn hợp cao su tự nhiên và tổng hợp HS 400280 là chuỗi riêng (chọn ở nút). Khối lượng một số kỳ là ước tính của nguồn.'});
     qq.append(c.el); p.append(qq);
     let v = 'p';
@@ -297,7 +297,7 @@ function supply() {
   const AW = dser('anrpc_world');
   if (AW.length) {
     const qq = panel('·', 'Thế giới đang thừa hay thiếu cao su tự nhiên?');
-    const c = card('cs-43', 'Cung cầu cao su tự nhiên thế giới', {sub: `${esc(DM.anrpc_world.unit || 'nghìn tấn')} · theo năm · nhãn công bố / ước tính / dự báo theo kỳ phát hành`, source: dsrc('anrpc_world'), kind: 'manual', cadence: 'monthly',
+    const c = card('cs-43', 'Cung cầu cao su tự nhiên thế giới', {sub: `${esc(DM.anrpc_world.unit || 'nghìn tấn')} · theo năm · nhãn công bố / ước tính / dự báo theo kỳ phát hành${(() => { const e = AW.filter(r => r.status && r.status !== 'công bố'); return e.length ? ` · ${e.length === AW.length ? 'cả ' + AW.length + ' năm' : e.length + '/' + AW.length + ' năm'} là ước tính/dự báo${AW.at(-1).vintage ? ', kỳ phát hành ' + esc(AW.at(-1).vintage) : ''}, chưa có số thực` : ''; })()}`, source: dsrc('anrpc_world'), kind: 'manual', cadence: 'monthly',
       info: 'ANRPC báo cáo tháng; số năm hiện tại và năm sau là ước tính/dự báo, ghi kỳ phát hành (vintage). Cột chênh = sản lượng − tiêu thụ, chỉ khi hai vế cùng nguồn, cùng phạm vi.'});
     qq.append(c.el); p.append(qq);
     const lab = AW.map(r => `${r.date}${r.status && r.status !== 'công bố' ? ' (' + r.status + ')' : ''}`);
