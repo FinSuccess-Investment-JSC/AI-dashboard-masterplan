@@ -1,0 +1,585 @@
+{
+ "schema": "indicator-mapping/1",
+ "re": {
+  "page": "Bat-dong-san",
+  "built_from": "data/cycle/re.json (sao chép verdict/lag/p_adj, không tính lại)",
+  "indicators": [
+   {
+    "cycle_indicator": "credit_other",
+    "industry_driver": "d_fund",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_tab": null,
+    "source_sub": null,
+    "dynamic": false,
+    "dataset_id": "data/raw/cycle/re/series/re_credit_other_level.json",
+    "transformation": "dư nợ cuối tháng -> YoY 3 tháng (yoy3m)",
+    "freq": "M",
+    "known_lag_days": 70,
+    "expected_sign": 1,
+    "role": "leading",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy",
+     "channel": "cung vốn cho người mua và chủ đầu tư -> doanh số -> bàn giao (trễ 4-8 quý) -> doanh thu/LNST"
+    },
+    "backtest": {
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 6,
+     "p_adj": 0.10815,
+     "n": 27,
+     "direction_ok": true,
+     "ref": "data/cycle/re.json validation.items[indicator=credit_other,target=npat_yoy]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "n": 27,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=credit_other,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 0.10815,
+      "n": 27,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=credit_other,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "n": 27,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=credit_other,target=gm_chg]"
+     }
+    ],
+    "rationale": "Cung vốn cho người mua và chủ đầu tư; giả thuyết dẫn trước doanh thu bàn giao 2-8 quý.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/re.py",
+      "line": 122
+     }
+    ],
+    "limitations": [
+     "proxy rộng, không phải tín dụng BĐS riêng",
+     "gãy chuỗi 12/2016 -> 01/2017",
+     "lag tốt nhất chạm biên 6 tháng"
+    ],
+    "no_source_chart_reason": "Không có chart gốc: Bức tranh ngành › 02 chỉ có chCreditRe (tín dụng ngành xây dựng so tổng, YTD) và chart tín dụng/tiền gửi, không vẽ dư nợ nhóm \"dịch vụ khác\". Chuỗi là proxy rộng (46,7% tổng tín dụng 09/2026), không phải tín dụng BĐS."
+   },
+   {
+    "cycle_indicator": "yield10y",
+    "industry_driver": "d_fund",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_tab": null,
+    "source_sub": null,
+    "dynamic": false,
+    "dataset_id": "data/raw/cycle/re/series/re_gov_yield10y.json",
+    "transformation": "par yield cuối tháng -> thay đổi 3 tháng (diff3m)",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": -1,
+    "role": "leading",
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "lợi suất tăng -> lãi vay mua nhà và chi phí vốn tăng -> cầu và biên giảm"
+    },
+    "backtest": {
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 9,
+     "p_adj": null,
+     "n": 4,
+     "direction_ok": true,
+     "ref": "data/cycle/re.json validation.items[indicator=yield10y,target=npat_yoy]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "insufficient",
+      "lag_m": 8,
+      "p_adj": null,
+      "n": 4,
+      "direction_ok": false,
+      "ref": "data/cycle/re.json validation.items[indicator=yield10y,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 9,
+      "p_adj": null,
+      "n": 4,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=yield10y,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "insufficient",
+      "lag_m": 9,
+      "p_adj": null,
+      "n": 4,
+      "direction_ok": false,
+      "ref": "data/cycle/re.json validation.items[indicator=yield10y,target=gm_chg]"
+     }
+    ],
+    "rationale": "Chỉ từ 01/2024 trong dữ liệu hiện có (33 tháng): chưa đủ quý để kiểm định; cần kéo dài về 2015.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/re.py",
+      "line": 127
+     }
+    ],
+    "limitations": [
+     "chỉ từ 2024-01 (33 tháng)",
+     "n=4 quý: insufficient"
+    ],
+    "no_source_chart_reason": "Bức tranh ngành chỉ có refi phẳng 4,5% (chRefiRate) và lãi suất vay mua nhà một thời điểm (chMortgage); không chart nào vẽ lợi suất TPCP 10 năm."
+   },
+   {
+    "cycle_indicator": "adv_customers",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "re-fin-advance-host",
+    "source_block_id": "re-fin-advance",
+    "source_tab": "mt14",
+    "source_sub": "of-mt14-listed",
+    "dynamic": true,
+    "dataset_id": "data/re-financials.json#data.<mã>.adv_customers",
+    "transformation": "cộng 11 mã cuối quý (chỉ quý đủ 11 mã) -> YoY",
+    "freq": "Q",
+    "known_lag_days": 45,
+    "expected_sign": 1,
+    "role": "leading",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "tiền cọc/bán trước chờ bàn giao -> doanh thu ghi nhận lúc bàn giao"
+    },
+    "backtest": {
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 3,
+     "p_adj": 1.0,
+     "n": 25,
+     "direction_ok": true,
+     "ref": "data/cycle/re.json validation.items[indicator=adv_customers,target=npat_yoy]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "n": 25,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=adv_customers,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "n": 25,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=adv_customers,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 24,
+      "p_adj": 1.0,
+      "n": 18,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=adv_customers,target=gm_chg]"
+     }
+    ],
+    "rationale": "Tiền cọc/bán trước chờ bàn giao = doanh thu tương lai; chuỗi tồn kho, đứng trước doanh thu ghi nhận. Chưa gồm phần dài hạn.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/re.py",
+      "line": 131
+     }
+    ],
+    "limitations": [
+     "chỉ phần ngắn hạn (mục 13130)",
+     "VHM chiếm phần lớn",
+     "chart gốc theo nhóm, chu kỳ cộng 11 mã"
+    ]
+   },
+   {
+    "cycle_indicator": "eligible",
+    "industry_driver": "d_vol",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_tab": null,
+    "source_sub": null,
+    "dynamic": false,
+    "dataset_id": "data/raw/cycle/re/series/re_eligible_q.json",
+    "transformation": "quý đặt tại tháng cuối quý -> YoY",
+    "freq": "Q",
+    "known_lag_days": 45,
+    "expected_sign": 1,
+    "role": "leading",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "số căn đủ pháp lý bán -> nguồn cung mở bán -> doanh số"
+    },
+    "backtest": {
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 18,
+     "p_adj": 1.0,
+     "n": 19,
+     "direction_ok": true,
+     "ref": "data/cycle/re.json validation.items[indicator=eligible,target=npat_yoy]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 18,
+      "p_adj": 1.0,
+      "n": 19,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=eligible,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 18,
+      "p_adj": 1.0,
+      "n": 19,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=eligible,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 12,
+      "p_adj": 1.0,
+      "n": 21,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=eligible,target=gm_chg]"
+     }
+    ],
+    "rationale": "Nguồn cung đủ pháp lý; thiếu Q4/2025. Chuỗi ngắn (từ 2019Q3).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/re.py",
+      "line": 136
+     }
+    ],
+    "limitations": [
+     "thiếu Q4/2025",
+     "chuỗi từ 2019Q3"
+    ],
+    "no_source_chart_reason": "Không chart nào hiển thị số căn đủ điều kiện bán toàn quốc (59.073 ở 2026Q2); re-explorer chỉ có giai đoạn \"Đủ ĐK bán\" theo dự án."
+   },
+   {
+    "cycle_indicator": "txn",
+    "industry_driver": "d_vol",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chMocTx",
+    "source_block_id": "bds-07",
+    "source_tab": "mt2",
+    "source_sub": "of-mt2-output",
+    "dynamic": false,
+    "dataset_id": "data/realestate-market/moc_quarterly.json (đối chiếu); data/raw/cycle/re/series/re_txn_q.json",
+    "transformation": "tổng quý -> YoY",
+    "freq": "Q",
+    "known_lag_days": 45,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giao dịch -> doanh số bán -> bàn giao trễ 4-8 quý"
+    },
+    "backtest": {
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 9,
+     "p_adj": 1.0,
+     "n": 14,
+     "direction_ok": true,
+     "ref": "data/cycle/re.json validation.items[indicator=txn,target=npat_yoy]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "insufficient",
+      "lag_m": 24,
+      "p_adj": 1.0,
+      "n": 9,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=txn,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 9,
+      "p_adj": 1.0,
+      "n": 14,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=txn,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "insufficient",
+      "lag_m": 24,
+      "p_adj": 1.0,
+      "n": 9,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=txn,target=gm_chg]"
+     }
+    ],
+    "rationale": "Chỉ từ 2021Q3 (trước đó phủ tỉnh chưa đủ). Q3/2023 (121.000, làm tròn từ 29.700 + 91.200), Q3/2024 (141.363) và Q3/2026 (92.004) lấy từ moc_quarterly; Q2/2024 có hai số (150.876 / 150.785), giữ số WiData.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/re.py",
+      "line": 140
+     }
+    ],
+    "limitations": [
+     "Q2/2024 hai số (150.876 WiData / 150.785 moc_quarterly): CONFLICT",
+     "từ 2021Q3, phạm vi tỉnh khác trước đó",
+     "Q3/2023 làm tròn"
+    ]
+   },
+   {
+    "cycle_indicator": "bond_issuance",
+    "industry_driver": "d_fund",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chBondIssuance",
+    "source_block_id": "bds-28",
+    "source_tab": "mt2",
+    "source_sub": "of-mt2-input",
+    "dynamic": false,
+    "dataset_id": "data/raw/cycle/re/series/re_bond_issuance.json vs data/realestate-public-data.json#cbond_issuance",
+    "transformation": "tổng 3 tháng -> YoY (yoy3m)",
+    "freq": "M",
+    "known_lag_days": 15,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy",
+     "channel": "vốn huy động chủ đầu tư -> khởi công/bán hàng"
+    },
+    "backtest": {
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 15,
+     "p_adj": 1.0,
+     "n": 21,
+     "direction_ok": true,
+     "ref": "data/cycle/re.json validation.items[indicator=bond_issuance,target=npat_yoy]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 16,
+      "p_adj": 1.0,
+      "n": 20,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=bond_issuance,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 15,
+      "p_adj": 1.0,
+      "n": 21,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=bond_issuance,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 12,
+      "p_adj": 1.0,
+      "n": 22,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=bond_issuance,target=gm_chg]"
+     }
+    ],
+    "rationale": "Vốn huy động của chủ đầu tư, rất nhiễu (lô lớn). Tháng thiếu dòng để trống, không điền 0; 10/2026 chưa chốt nên bị loại.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/re.py",
+      "line": 144
+     }
+    ],
+    "limitations": [
+     "hai bản số HNX/WiData lệch ở vài tháng (CONFLICT, giữ nguyên)",
+     "tháng cuối chưa chốt",
+     "nhiễu theo lô lớn"
+    ]
+   },
+   {
+    "cycle_indicator": "gdp_re",
+    "industry_driver": "d_earn",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chGdpRe",
+    "source_block_id": "bds-04",
+    "source_tab": "mt2",
+    "source_sub": "of-mt2-market",
+    "dynamic": false,
+    "dataset_id": "data/raw/cycle/re/series/re_gdp_re_q.json vs data/realestate-public-data.json#gdp_re_q",
+    "transformation": "quý -> YoY (giá hiện hành)",
+    "freq": "Q",
+    "known_lag_days": 7,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "hoạt động ngành rộng, gồm tiền thuê ở nhà tự có -> phản ứng chậm"
+    },
+    "backtest": {
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 6,
+     "p_adj": 1.0,
+     "n": 27,
+     "direction_ok": true,
+     "ref": "data/cycle/re.json validation.items[indicator=gdp_re,target=npat_yoy]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "n": 27,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=gdp_re,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "n": 27,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=gdp_re,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "n": 27,
+      "direction_ok": true,
+      "ref": "data/cycle/re.json validation.items[indicator=gdp_re,target=gm_chg]"
+     }
+    ],
+    "rationale": "Chuỗi dài nhất (2011Q4+); gồm cả tiền thuê ở nhà tự có nên phản ứng chậm với chu kỳ bán dự án.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/re.py",
+      "line": 148
+     }
+    ],
+    "limitations": [
+     "hai vintage lệch 1-3% ở cùng quý (CONFLICT, giữ nguyên)",
+     "giá hiện hành, gồm yếu tố giá"
+    ]
+   },
+   {
+    "cycle_indicator": "bond_late",
+    "industry_driver": "d_earn",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chBondLate",
+    "source_block_id": "bds-30",
+    "source_tab": "mt2",
+    "source_sub": "of-mt2-input",
+    "dynamic": false,
+    "dataset_id": "data/raw/cycle/re/series/re_bond_late_debt.json",
+    "transformation": "mức tuyệt đối (level), không biến đổi",
+    "freq": "M",
+    "known_lag_days": 15,
+    "expected_sign": -1,
+    "role": "lagging",
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "căng thẳng nợ chủ đầu tư -> trích lập/lãi vay"
+    },
+    "backtest": {
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 1,
+     "p_adj": 1.0,
+     "n": 19,
+     "direction_ok": false,
+     "ref": "data/cycle/re.json validation.items[indicator=bond_late,target=npat_yoy]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "n": 17,
+      "direction_ok": false,
+      "ref": "data/cycle/re.json validation.items[indicator=bond_late,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 1.0,
+      "n": 19,
+      "direction_ok": false,
+      "ref": "data/cycle/re.json validation.items[indicator=bond_late,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 4,
+      "p_adj": 1.0,
+      "n": 18,
+      "direction_ok": false,
+      "ref": "data/cycle/re.json validation.items[indicator=bond_late,target=gm_chg]"
+     }
+    ],
+    "rationale": "Chỉ từ 2022-01 khi HNX bắt đầu ghi nhận chậm trả (các tháng trước bị bỏ vì không phải quan sát thật); tín hiệu căng thẳng nợ, không dùng gán pha.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/re.py",
+      "line": 152
+     }
+    ],
+    "limitations": [
+     "từ 2022-01",
+     "dấu validation ngược kỳ vọng ở cả 3 mục tiêu",
+     "không dùng gán pha"
+    ]
+   }
+  ]
+ }
+}
