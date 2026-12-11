@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-11T02:28:05+00:00",
- "commit": "a68d2f53a4bc57ff1b3d34bb738a84bd893cc863",
+ "generated_at": "2026-12-11T03:30:27+00:00",
+ "commit": "b165578bd7306373173a507618c277ddbe96c0a1",
  "lazy": false,
  "pages": {
   "/": {
@@ -2902,6 +2902,40 @@
     {
      "id": "",
      "card_id": "",
+     "title": "Nhiệt điện khí mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)",
+     "kind": "chartjs",
+     "type": "line",
+     "tab": "mt15",
+     "subtab": "Chu kỳ ngành",
+     "labels": 65,
+     "x_first": "2026-09-09",
+     "x_last": "2026-12-09",
+     "datasets": [
+      {
+       "label": "ONI",
+       "type": "line",
+       "points": 65,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 0,
+      "inputs": 0,
+      "buttons": 5,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": true,
+     "dup": 2,
+     "key": "hub|mt15|Chu kỳ ngành|Nhiệt điện khí mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup2"
+    },
+    {
+     "id": "",
+     "card_id": "",
      "title": "Nhiệt điện than mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)",
      "kind": "chartjs",
      "type": "line",
@@ -2973,6 +3007,40 @@
      "visible": true,
      "dup": 1,
      "key": "hub|mt15|Chu kỳ ngành|Nhiệt điện than mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup1"
+    },
+    {
+     "id": "",
+     "card_id": "",
+     "title": "Nhiệt điện than mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)",
+     "kind": "chartjs",
+     "type": "line",
+     "tab": "mt15",
+     "subtab": "Chu kỳ ngành",
+     "labels": 65,
+     "x_first": "2026-09-09",
+     "x_last": "2026-12-09",
+     "datasets": [
+      {
+       "label": "ONI",
+       "type": "line",
+       "points": 65,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 0,
+      "inputs": 0,
+      "buttons": 5,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": true,
+     "dup": 2,
+     "key": "hub|mt15|Chu kỳ ngành|Nhiệt điện than mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup2"
     },
     {
      "id": "",
@@ -3094,6 +3162,40 @@
     {
      "id": "",
      "card_id": "",
+     "title": "Nhóm nào mạnh hơn ngành điện? (gốc 100 tại 09/09/2026)",
+     "kind": "chartjs",
+     "type": "line",
+     "tab": "mt15",
+     "subtab": "Chu kỳ ngành",
+     "labels": 65,
+     "x_first": "2026-09-09",
+     "x_last": "2026-12-09",
+     "datasets": [
+      {
+       "label": "ONI",
+       "type": "line",
+       "points": 65,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 0,
+      "inputs": 0,
+      "buttons": 8,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": true,
+     "dup": 2,
+     "key": "hub|mt15|Chu kỳ ngành|Nhóm nào mạnh hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup2"
+    },
+    {
+     "id": "",
+     "card_id": "",
      "title": "Thủy điện mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)",
      "kind": "chartjs",
      "type": "line",
@@ -3165,6 +3267,40 @@
      "visible": true,
      "dup": 1,
      "key": "hub|mt15|Chu kỳ ngành|Thủy điện mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup1"
+    },
+    {
+     "id": "",
+     "card_id": "",
+     "title": "Thủy điện mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)",
+     "kind": "chartjs",
+     "type": "line",
+     "tab": "mt15",
+     "subtab": "Chu kỳ ngành",
+     "labels": 65,
+     "x_first": "2026-09-09",
+     "x_last": "2026-12-09",
+     "datasets": [
+      {
+       "label": "ONI",
+       "type": "line",
+       "points": 65,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 0,
+      "inputs": 0,
+      "buttons": 5,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": true,
+     "dup": 2,
+     "key": "hub|mt15|Chu kỳ ngành|Thủy điện mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup2"
     },
     {
      "id": "",
@@ -4290,6 +4426,40 @@
      "visible": true,
      "dup": 1,
      "key": "hub|mt15|Chu kỳ ngành|Điện gió & mặt trời mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup1"
+    },
+    {
+     "id": "",
+     "card_id": "",
+     "title": "Điện gió & mặt trời mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)",
+     "kind": "chartjs",
+     "type": "line",
+     "tab": "mt15",
+     "subtab": "Chu kỳ ngành",
+     "labels": 65,
+     "x_first": "2026-09-09",
+     "x_last": "2026-12-09",
+     "datasets": [
+      {
+       "label": "ONI",
+       "type": "line",
+       "points": 65,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 0,
+      "inputs": 0,
+      "buttons": 5,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": true,
+     "dup": 2,
+     "key": "hub|mt15|Chu kỳ ngành|Điện gió & mặt trời mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup2"
     },
     {
      "id": "",
@@ -8695,6 +8865,40 @@
     "mt15"
    ],
    "charts": [
+    {
+     "id": "chGasDomPrice",
+     "card_id": "rfc-chGasDomPrice",
+     "title": "Giá khí nội địa cấp cho Phú MỹUSD/MMBtu",
+     "kind": "chartjs",
+     "type": "bar",
+     "tab": "-",
+     "subtab": "",
+     "labels": 102,
+     "x_first": "T5/18",
+     "x_last": "T10/26",
+     "datasets": [
+      {
+       "label": "Giá khí nội địa (Phú Mỹ)",
+       "type": "line",
+       "points": 102,
+       "nulls": 3,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 0,
+      "inputs": 0,
+      "buttons": 4,
+      "legends": 0,
+      "tables": 1,
+      "table_rows": 103
+     },
+     "has_id": true,
+     "visible": true,
+     "dup": 0,
+     "key": "Dau-khi/|-||chGasDomPrice"
+    },
     {
      "id": "chGoBalance",
      "card_id": "rfc-chGoBalance",
@@ -14369,7 +14573,7 @@
     {
      "id": "chRfBrentDubai",
      "card_id": "rfc-chRfBrentDubai",
-     "title": "Chênh lệch giá dầu thô Brent – DubaiGiá tham chiếuⓘ",
+     "title": "Chênh lệch giá dầu thô Brent – DubaiGiá tham chiếu",
      "kind": "chartjs",
      "type": "bar",
      "tab": "mt2",
@@ -18159,8 +18363,8 @@
      "key": "Dau-khi/|mt4|Chính sách > 05Quy hoạch điện VIII & LNG|Điện khí thực tế: sản lượng theo tháng và tỷ trọng trong tổng sản lượng#"
     }
    ],
-   "tables": 97,
-   "table_rows": 5622,
+   "tables": 98,
+   "table_rows": 5725,
    "errors": []
   },
   "Sugar/": {
@@ -23296,9 +23500,7 @@
    ],
    "tables": 14,
    "table_rows": 273,
-   "errors": [
-    "console: Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED"
-   ]
+   "errors": []
   },
   "Chung-khoan/": {
    "tabs": [],
@@ -26206,6 +26408,40 @@
     {
      "id": "",
      "card_id": "",
+     "title": "Nhiệt điện khí mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)",
+     "kind": "chartjs",
+     "type": "line",
+     "tab": "mt15",
+     "subtab": "Chu kỳ ngành",
+     "labels": 65,
+     "x_first": "2026-09-09",
+     "x_last": "2026-12-09",
+     "datasets": [
+      {
+       "label": "ONI",
+       "type": "line",
+       "points": 65,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 0,
+      "inputs": 0,
+      "buttons": 5,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": true,
+     "dup": 2,
+     "key": "Dien/|mt15|Chu kỳ ngành|Nhiệt điện khí mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup2"
+    },
+    {
+     "id": "",
+     "card_id": "",
      "title": "Nhiệt điện than mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)",
      "kind": "chartjs",
      "type": "line",
@@ -26277,6 +26513,40 @@
      "visible": true,
      "dup": 1,
      "key": "Dien/|mt15|Chu kỳ ngành|Nhiệt điện than mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup1"
+    },
+    {
+     "id": "",
+     "card_id": "",
+     "title": "Nhiệt điện than mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)",
+     "kind": "chartjs",
+     "type": "line",
+     "tab": "mt15",
+     "subtab": "Chu kỳ ngành",
+     "labels": 65,
+     "x_first": "2026-09-09",
+     "x_last": "2026-12-09",
+     "datasets": [
+      {
+       "label": "ONI",
+       "type": "line",
+       "points": 65,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 0,
+      "inputs": 0,
+      "buttons": 5,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": true,
+     "dup": 2,
+     "key": "Dien/|mt15|Chu kỳ ngành|Nhiệt điện than mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup2"
     },
     {
      "id": "",
@@ -26398,6 +26668,40 @@
     {
      "id": "",
      "card_id": "",
+     "title": "Nhóm nào mạnh hơn ngành điện? (gốc 100 tại 09/09/2026)",
+     "kind": "chartjs",
+     "type": "line",
+     "tab": "mt15",
+     "subtab": "Chu kỳ ngành",
+     "labels": 65,
+     "x_first": "2026-09-09",
+     "x_last": "2026-12-09",
+     "datasets": [
+      {
+       "label": "ONI",
+       "type": "line",
+       "points": 65,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 0,
+      "inputs": 0,
+      "buttons": 8,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": true,
+     "dup": 2,
+     "key": "Dien/|mt15|Chu kỳ ngành|Nhóm nào mạnh hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup2"
+    },
+    {
+     "id": "",
+     "card_id": "",
      "title": "Thủy điện mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)",
      "kind": "chartjs",
      "type": "line",
@@ -26469,6 +26773,40 @@
      "visible": true,
      "dup": 1,
      "key": "Dien/|mt15|Chu kỳ ngành|Thủy điện mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup1"
+    },
+    {
+     "id": "",
+     "card_id": "",
+     "title": "Thủy điện mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)",
+     "kind": "chartjs",
+     "type": "line",
+     "tab": "mt15",
+     "subtab": "Chu kỳ ngành",
+     "labels": 65,
+     "x_first": "2026-09-09",
+     "x_last": "2026-12-09",
+     "datasets": [
+      {
+       "label": "ONI",
+       "type": "line",
+       "points": 65,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 0,
+      "inputs": 0,
+      "buttons": 5,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": true,
+     "dup": 2,
+     "key": "Dien/|mt15|Chu kỳ ngành|Thủy điện mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup2"
     },
     {
      "id": "",
@@ -27594,6 +27932,40 @@
      "visible": true,
      "dup": 1,
      "key": "Dien/|mt15|Chu kỳ ngành|Điện gió & mặt trời mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup1"
+    },
+    {
+     "id": "",
+     "card_id": "",
+     "title": "Điện gió & mặt trời mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)",
+     "kind": "chartjs",
+     "type": "line",
+     "tab": "mt15",
+     "subtab": "Chu kỳ ngành",
+     "labels": 65,
+     "x_first": "2026-09-09",
+     "x_last": "2026-12-09",
+     "datasets": [
+      {
+       "label": "ONI",
+       "type": "line",
+       "points": 65,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 0,
+      "inputs": 0,
+      "buttons": 5,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": true,
+     "dup": 2,
+     "key": "Dien/|mt15|Chu kỳ ngành|Điện gió & mặt trời mạnh hay yếu hơn ngành điện? (gốc 100 tại 09/09/2026)#~dup2"
     },
     {
      "id": "",
@@ -32452,6 +32824,68 @@
     {
      "id": "",
      "card_id": "",
+     "title": "Người mua trả tiền trước theo nhóm doanh nghiệpⓘ",
+     "kind": "chartjs",
+     "type": "bar",
+     "tab": "mt14",
+     "subtab": "Tài chính ngành > 01Tài chính ngành",
+     "labels": 31,
+     "x_first": "Q1/2019",
+     "x_last": "Q3/2026",
+     "datasets": [
+      {
+       "label": "Đại đô thị, quỹ đất lớn",
+       "type": "bar",
+       "points": 31,
+       "nulls": 0,
+       "hidden": false
+      },
+      {
+       "label": "Nhà ở đô thị lớn",
+       "type": "bar",
+       "points": 31,
+       "nulls": 1,
+       "hidden": false
+      },
+      {
+       "label": "Đất nền & tỉnh",
+       "type": "bar",
+       "points": 31,
+       "nulls": 0,
+       "hidden": false
+      },
+      {
+       "label": "Cho thuê trung tâm thương mại",
+       "type": "bar",
+       "points": 31,
+       "nulls": 0,
+       "hidden": false
+      },
+      {
+       "label": "Môi giới",
+       "type": "bar",
+       "points": 31,
+       "nulls": 8,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 2,
+      "inputs": 0,
+      "buttons": 23,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": false,
+     "dup": 0,
+     "key": "Bat-dong-san/|mt14|Tài chính ngành > 01Tài chính ngành|Người mua trả tiền trước theo nhóm doanh nghiệpⓘ#"
+    },
+    {
+     "id": "",
+     "card_id": "",
      "title": "Phân bố doanh nghiệp theo mức đòn bẩy",
      "kind": "chartjs",
      "type": "bar",
@@ -34142,7 +34576,7 @@
      "controls": {
       "selects": 0,
       "inputs": 0,
-      "buttons": 3,
+      "buttons": 4,
       "legends": 0,
       "tables": 0,
       "table_rows": 0
@@ -34183,7 +34617,7 @@
      "controls": {
       "selects": 0,
       "inputs": 0,
-      "buttons": 3,
+      "buttons": 4,
       "legends": 0,
       "tables": 0,
       "table_rows": 0
@@ -34217,7 +34651,7 @@
      "controls": {
       "selects": 0,
       "inputs": 0,
-      "buttons": 3,
+      "buttons": 4,
       "legends": 0,
       "tables": 0,
       "table_rows": 0
@@ -34410,7 +34844,7 @@
      "controls": {
       "selects": 0,
       "inputs": 0,
-      "buttons": 3,
+      "buttons": 4,
       "legends": 0,
       "tables": 0,
       "table_rows": 0
@@ -35483,7 +35917,7 @@
      "controls": {
       "selects": 0,
       "inputs": 0,
-      "buttons": 7,
+      "buttons": 8,
       "legends": 1,
       "tables": 0,
       "table_rows": 0
@@ -56829,7 +57263,7 @@
     {
      "id": "",
      "card_id": "nn-55",
-     "title": "Chỉ số giá ngũ cốc FAO theo thángⓘ",
+     "title": "Chỉ số giá ngũ cốc FAOⓘⓘ",
      "kind": "chartjs",
      "type": "bar",
      "tab": "mt2",
@@ -56863,7 +57297,7 @@
     {
      "id": "",
      "card_id": "nn-56",
-     "title": "Chỉ số ENSO (ONI) theo thángⓘ",
+     "title": "Chỉ số ENSO (ONI)ⓘⓘ",
      "kind": "chartjs",
      "type": "bar",
      "tab": "mt2",
@@ -57143,7 +57577,7 @@
     {
      "id": "",
      "card_id": "nn-31",
-     "title": "Benchmark theo mặt hàng và dải mùa vụ 5 nămⓘ",
+     "title": "Benchmark theo mặt hàng và dải mùa vụ 5 nămⓘⓘ",
      "kind": "chartjs",
      "type": "bar",
      "tab": "mt2",
@@ -57485,7 +57919,7 @@
     {
      "id": "",
      "card_id": "nn-40",
-     "title": "Lượng, đơn giá và kim ngạch xuất khẩu — chung trục thời gianⓘ",
+     "title": "Lượng, đơn giá và kim ngạch xuất khẩu — chung trục thời gianⓘⓘ",
      "kind": "chartjs",
      "type": "bar",
      "tab": "mt2",
@@ -57519,7 +57953,7 @@
     {
      "id": "",
      "card_id": "nn-40",
-     "title": "Lượng, đơn giá và kim ngạch xuất khẩu — chung trục thời gianⓘ",
+     "title": "Lượng, đơn giá và kim ngạch xuất khẩu — chung trục thời gianⓘⓘ",
      "kind": "chartjs",
      "type": "bar",
      "tab": "mt2",
@@ -57553,7 +57987,7 @@
     {
      "id": "",
      "card_id": "nn-40",
-     "title": "Lượng, đơn giá và kim ngạch xuất khẩu — chung trục thời gianⓘ",
+     "title": "Lượng, đơn giá và kim ngạch xuất khẩu — chung trục thời gianⓘⓘ",
      "kind": "chartjs",
      "type": "bar",
      "tab": "mt2",
@@ -57744,7 +58178,7 @@
     {
      "id": "",
      "card_id": "nn-48",
-     "title": "Kim ngạch xuất khẩu 6 nhóm nông sản cốt lõi (tổng)ⓘ",
+     "title": "Kim ngạch xuất khẩu 6 nhóm nông sản cốt lõi (tổng)ⓘⓘ",
      "kind": "chartjs",
      "type": "bar",
      "tab": "mt2",
@@ -60112,7 +60546,7 @@
      "subtab": "Tổng quan ngành > 00Bản đồ ngànhGiống, thức ăn → nuôi → phi lê → xuất khẩu",
      "paths": 14,
      "rects": 0,
-     "circles": 3,
+     "circles": 11,
      "texts": 0,
      "datasets": [],
      "controls": {
@@ -63451,7 +63885,7 @@
      "subtab": "Bức tranh ngành > 05Chính sách > Thẻ vàng IUU",
      "labels": 0,
      "x_first": "1508716800000",
-     "x_last": "1796955818332",
+     "x_last": "1796959456652",
      "datasets": [
       {
        "label": "Thời gian chịu thẻ vàng",
@@ -75655,96 +76089,6 @@
     {
      "id": "",
      "card_id": "",
-     "title": "Giá thép xây dựng theo thương hiệu (nghìn đ/kg)",
-     "kind": "chartjs",
-     "type": "line",
-     "tab": "mt2",
-     "subtab": "Bức tranh ngành > 02Thép xây dựng",
-     "labels": 36,
-     "x_first": "T12/23",
-     "x_last": "T11/26",
-     "datasets": [
-      {
-       "label": "Hòa Phát",
-       "type": "line",
-       "points": 36,
-       "nulls": 0,
-       "hidden": false
-      },
-      {
-       "label": "Việt Đức",
-       "type": "line",
-       "points": 36,
-       "nulls": 0,
-       "hidden": false
-      },
-      {
-       "label": "VAS",
-       "type": "line",
-       "points": 36,
-       "nulls": 1,
-       "hidden": false
-      },
-      {
-       "label": "Pomina",
-       "type": "line",
-       "points": 36,
-       "nulls": 2,
-       "hidden": false
-      },
-      {
-       "label": "Kyoei",
-       "type": "line",
-       "points": 36,
-       "nulls": 1,
-       "hidden": false
-      },
-      {
-       "label": "Việt Ý",
-       "type": "line",
-       "points": 36,
-       "nulls": 1,
-       "hidden": false
-      },
-      {
-       "label": "Việt Sing",
-       "type": "line",
-       "points": 36,
-       "nulls": 0,
-       "hidden": false
-      },
-      {
-       "label": "VJS",
-       "type": "line",
-       "points": 36,
-       "nulls": 5,
-       "hidden": false
-      },
-      {
-       "label": "Tung Ho",
-       "type": "line",
-       "points": 36,
-       "nulls": 1,
-       "hidden": false
-      }
-     ],
-     "legend_display": true,
-     "controls": {
-      "selects": 0,
-      "inputs": 0,
-      "buttons": 6,
-      "legends": 0,
-      "tables": 0,
-      "table_rows": 0
-     },
-     "has_id": false,
-     "visible": true,
-     "dup": 0,
-     "key": "Thep/|mt2|Bức tranh ngành > 02Thép xây dựng|Giá thép xây dựng theo thương hiệu (nghìn đ/kg)#"
-    },
-    {
-     "id": "",
-     "card_id": "",
      "title": "Giá thép xây dựng theo thương hiệu (nghìn đ/kg)ⓘ",
      "kind": "chartjs",
      "type": "line",
@@ -75828,7 +76172,7 @@
       "table_rows": 0
      },
      "has_id": false,
-     "visible": false,
+     "visible": true,
      "dup": 0,
      "key": "Thep/|mt2|Bức tranh ngành > 02Thép xây dựng|Giá thép xây dựng theo thương hiệu (nghìn đ/kg)ⓘ#"
     },
@@ -75883,54 +76227,6 @@
     {
      "id": "",
      "card_id": "",
-     "title": "Sản lượng thép cán, thép thanh và thép góc (nghìn tấn)",
-     "kind": "chartjs",
-     "type": "bar",
-     "tab": "mt2",
-     "subtab": "Bức tranh ngành > 02Thép xây dựng",
-     "labels": 36,
-     "x_first": "T11/23",
-     "x_last": "T10/26",
-     "datasets": [
-      {
-       "label": "Thép cán",
-       "type": "bar",
-       "points": 36,
-       "nulls": 0,
-       "hidden": false
-      },
-      {
-       "label": "Thép thanh, thép góc",
-       "type": "bar",
-       "points": 36,
-       "nulls": 0,
-       "hidden": false
-      },
-      {
-       "label": "Thép thanh, góc so cùng kỳ (%, trục phải)",
-       "type": "line",
-       "points": 36,
-       "nulls": 0,
-       "hidden": false
-      }
-     ],
-     "legend_display": true,
-     "controls": {
-      "selects": 0,
-      "inputs": 0,
-      "buttons": 4,
-      "legends": 0,
-      "tables": 0,
-      "table_rows": 0
-     },
-     "has_id": false,
-     "visible": true,
-     "dup": 0,
-     "key": "Thep/|mt2|Bức tranh ngành > 02Thép xây dựng|Sản lượng thép cán, thép thanh và thép góc (nghìn tấn)#"
-    },
-    {
-     "id": "",
-     "card_id": "",
      "title": "Sản lượng thép cán, thép thanh và thép góc (nghìn tấn)ⓘ",
      "kind": "chartjs",
      "type": "bar",
@@ -75972,7 +76268,7 @@
       "table_rows": 0
      },
      "has_id": false,
-     "visible": false,
+     "visible": true,
      "dup": 0,
      "key": "Thep/|mt2|Bức tranh ngành > 02Thép xây dựng|Sản lượng thép cán, thép thanh và thép góc (nghìn tấn)ⓘ#"
     },
@@ -76136,8 +76432,8 @@
      "tab": "mt2",
      "subtab": "Bức tranh ngành > 02Thép xây dựng",
      "labels": 60,
-     "x_first": "T11/21",
-     "x_last": "T10/26",
+     "x_first": "T12/21",
+     "x_last": "T11/26",
      "datasets": [
       {
        "label": "Vốn thực hiện trong tháng",
@@ -79965,6 +80261,68 @@
      "visible": true,
      "dup": 0,
      "key": "Xay-dung/|mt14|Tài chính ngành > 01Tài chính ngành|Phải thu, ứng trước, tồn kho (tỷ đồng)#"
+    },
+    {
+     "id": "",
+     "card_id": "",
+     "title": "Phải thu, ứng trước, tồn kho (tỷ đồng)ⓘ",
+     "kind": "chartjs",
+     "type": "bar",
+     "tab": "mt14",
+     "subtab": "Tài chính ngành > 01Tài chính ngành",
+     "labels": 31,
+     "x_first": "Q1/2019",
+     "x_last": "Q3/2026",
+     "datasets": [
+      {
+       "label": "Phải thu khách hàng ngắn hạn",
+       "type": "line",
+       "points": 31,
+       "nulls": 0,
+       "hidden": false
+      },
+      {
+       "label": "Phải thu theo tiến độ HĐXD",
+       "type": "line",
+       "points": 31,
+       "nulls": 0,
+       "hidden": false
+      },
+      {
+       "label": "Người mua trả tiền trước (ngắn + dài hạn)",
+       "type": "line",
+       "points": 31,
+       "nulls": 0,
+       "hidden": false
+      },
+      {
+       "label": "Hàng tồn kho (gồm chi phí SXKD dở dang)",
+       "type": "line",
+       "points": 31,
+       "nulls": 0,
+       "hidden": false
+      },
+      {
+       "label": "Phải trả theo tiến độ HĐXD",
+       "type": "line",
+       "points": 31,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 3,
+      "inputs": 0,
+      "buttons": 21,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": true,
+     "dup": 0,
+     "key": "Xay-dung/|mt14|Tài chính ngành > 01Tài chính ngành|Phải thu, ứng trước, tồn kho (tỷ đồng)ⓘ#"
     },
     {
      "id": "",
@@ -93165,28 +93523,28 @@
      "type": "line",
      "tab": "mt15",
      "subtab": "Chu kỳ ngành",
-     "labels": 58,
+     "labels": 59,
      "x_first": "2022-01",
-     "x_last": "2026-10",
+     "x_last": "2026-11",
      "datasets": [
       {
        "label": "Giá dầu Brent",
        "type": "line",
-       "points": 58,
+       "points": 59,
        "nulls": 0,
        "hidden": false
       },
       {
        "label": "Vùng cao (phân vị 80%)",
        "type": "line",
-       "points": 58,
+       "points": 59,
        "nulls": 0,
        "hidden": false
       },
       {
        "label": "Vùng thấp (phân vị 20%)",
        "type": "line",
-       "points": 58,
+       "points": 59,
        "nulls": 0,
        "hidden": false
       }
@@ -122547,7 +122905,7 @@
     {
      "id": "",
      "card_id": "",
-     "title": "Nhập khẩu nguyên phụ liệu dược phẩmⓘ",
+     "title": "Nhập khẩu nguyên phụ liệu dược phẩm",
      "kind": "chartjs",
      "type": "bar",
      "tab": "mt2",
@@ -122576,7 +122934,7 @@
      "has_id": false,
      "visible": false,
      "dup": 0,
-     "key": "Duoc/|mt2|Bức tranh ngành > 01Toàn ngành|Nhập khẩu nguyên phụ liệu dược phẩmⓘ#"
+     "key": "Duoc/|mt2|Bức tranh ngành > 01Toàn ngành|Nhập khẩu nguyên phụ liệu dược phẩm#"
     },
     {
      "id": "",
@@ -122732,54 +123090,6 @@
     {
      "id": "",
      "card_id": "",
-     "title": "Cơ cấu nhập khẩu nguyên phụ liệu dược theo nước",
-     "kind": "chartjs",
-     "type": "bar",
-     "tab": "mt2",
-     "subtab": "Bức tranh ngành > 02Sản xuất dược",
-     "labels": 106,
-     "x_first": "T1/2018",
-     "x_last": "T10/2026",
-     "datasets": [
-      {
-       "label": "Trung Quốc",
-       "type": "bar",
-       "points": 106,
-       "nulls": 0,
-       "hidden": false
-      },
-      {
-       "label": "Ấn Độ",
-       "type": "bar",
-       "points": 106,
-       "nulls": 0,
-       "hidden": false
-      },
-      {
-       "label": "Nước khác",
-       "type": "bar",
-       "points": 106,
-       "nulls": 0,
-       "hidden": false
-      }
-     ],
-     "legend_display": false,
-     "controls": {
-      "selects": 2,
-      "inputs": 0,
-      "buttons": 23,
-      "legends": 1,
-      "tables": 0,
-      "table_rows": 0
-     },
-     "has_id": false,
-     "visible": true,
-     "dup": 0,
-     "key": "Duoc/|mt2|Bức tranh ngành > 02Sản xuất dược|Cơ cấu nhập khẩu nguyên phụ liệu dược theo nước#"
-    },
-    {
-     "id": "",
-     "card_id": "",
      "title": "Cơ cấu nhập khẩu nguyên phụ liệu dược theo nướcⓘ",
      "kind": "chartjs",
      "type": "bar",
@@ -122821,7 +123131,7 @@
       "table_rows": 0
      },
      "has_id": false,
-     "visible": false,
+     "visible": true,
      "dup": 0,
      "key": "Duoc/|mt2|Bức tranh ngành > 02Sản xuất dược|Cơ cấu nhập khẩu nguyên phụ liệu dược theo nướcⓘ#"
     },
@@ -123012,19 +123322,19 @@
     {
      "id": "",
      "card_id": "",
-     "title": "Kim ngạch nhập khẩu nguyên phụ liệu dược",
+     "title": "Kim ngạch nhập khẩu nguyên phụ liệu dượcⓘ",
      "kind": "chartjs",
      "type": "bar",
      "tab": "mt2",
      "subtab": "Bức tranh ngành > 02Sản xuất dược",
-     "labels": 106,
+     "labels": 107,
      "x_first": "T1/2018",
-     "x_last": "T10/2026",
+     "x_last": "T11/2026",
      "datasets": [
       {
        "label": "Nguyên phụ liệu dược",
        "type": "bar",
-       "points": 106,
+       "points": 107,
        "nulls": 0,
        "hidden": false
       }
@@ -123040,40 +123350,6 @@
      },
      "has_id": false,
      "visible": true,
-     "dup": 0,
-     "key": "Duoc/|mt2|Bức tranh ngành > 02Sản xuất dược|Kim ngạch nhập khẩu nguyên phụ liệu dược#"
-    },
-    {
-     "id": "",
-     "card_id": "",
-     "title": "Kim ngạch nhập khẩu nguyên phụ liệu dượcⓘ",
-     "kind": "chartjs",
-     "type": "bar",
-     "tab": "mt2",
-     "subtab": "Bức tranh ngành > 02Sản xuất dược",
-     "labels": 106,
-     "x_first": "T1/2018",
-     "x_last": "T10/2026",
-     "datasets": [
-      {
-       "label": "Nguyên phụ liệu dược",
-       "type": "bar",
-       "points": 106,
-       "nulls": 0,
-       "hidden": false
-      }
-     ],
-     "legend_display": false,
-     "controls": {
-      "selects": 2,
-      "inputs": 0,
-      "buttons": 17,
-      "legends": 0,
-      "tables": 0,
-      "table_rows": 0
-     },
-     "has_id": false,
-     "visible": false,
      "dup": 0,
      "key": "Duoc/|mt2|Bức tranh ngành > 02Sản xuất dược|Kim ngạch nhập khẩu nguyên phụ liệu dượcⓘ#"
     },
@@ -123859,7 +124135,7 @@
      "subtab": "Bức tranh ngành > 04Nhà thuốc & dịch vụ y tế",
      "labels": 3,
      "x_first": "2023",
-     "x_last": "2025 (ước)",
+     "x_last": "2025",
      "datasets": [
       {
        "label": "Tỷ đồng",
@@ -124575,7 +124851,7 @@
      "subtab": "Bức tranh ngành > 04Nhà thuốc & dịch vụ y tế",
      "labels": 3,
      "x_first": "2023",
-     "x_last": "2025 (ước)",
+     "x_last": "2025",
      "datasets": [
       {
        "label": "Triệu lượt",
@@ -145752,11 +146028,11 @@
  "totals": {
   "pages": 34,
   "pages_redirected": 1,
-  "charts": 3006,
-  "chartjs": 2867,
+  "charts": 3010,
+  "chartjs": 2871,
   "svg": 139,
   "datasets": 7964,
-  "tables": 1023,
-  "pages_with_errors": 2
+  "tables": 1024,
+  "pages_with_errors": 1
  }
 }

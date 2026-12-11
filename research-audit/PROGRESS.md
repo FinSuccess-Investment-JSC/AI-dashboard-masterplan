@@ -11,6 +11,7 @@
 - [x] Đợt 5 Regression: 0 chart mất (2.993→3.005; sau release 3.006), pytest 1.118 pass (lỗi còn lại có sẵn trên HEAD), node 19/19. Sửa thêm: nhãn verdict `sign_only` + chặn crash verdict lạ trong sector-cycle.js.
 - [x] Đợt 6 Tổng hợp: FINAL_INVESTMENT_RESEARCH_REPORT.md, HANDOFF_BACKLOG.md (196 mục).
 - [x] Đo lại sau merge + release (Chart.js local): 1 chart "mất" là do commit main ce212c354 (SI heatmap), controls_reduced kiểm tay = nhiễu; không regression. Đẩy nhánh + mở MR.
+- [x] Vòng 3 (wf_24162886-4c8, 18 agent, red team 9/9 pass) + CONFLICT theo DECISIONS.md (wf_34c16136-7fc, 3/3 pass) + merge main + release r3; manifest: không mất chart.
 - [ ] Vòng sau: HANDOFF_BACKLOG ưu tiên §4 báo cáo cuối; quyết định người dùng §5.
 
 ## Cách tiếp tục nếu phiên bị ngắt

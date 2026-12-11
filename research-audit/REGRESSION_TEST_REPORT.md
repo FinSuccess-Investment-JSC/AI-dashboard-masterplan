@@ -49,3 +49,10 @@ Trước: `CHART_MANIFEST_BEFORE.json` (commit 8de77263a). Sau: `CHART_MANIFEST_
 - ds_missing / points_reduced / x_first_changed / retitled / added: cùng danh sách đã đối chiếu ở mục trên (đổi nhãn "VN-Index (giá)", Q-14, sửa đơn vị/nhãn theo từng ngành, lịch sử dài hơn).
 
 Kết luận: không chart nào của nhánh audit bị mất. Manifest sau: `CHART_MANIFEST_AFTER.json`.
+
+## Vòng 3 + CONFLICT + merge main (11/12/2026, bản 20261211-research-audit-r3)
+
+Manifest (Chart.js local, 4 luồng): {'pages': 34, 'pages_redirected': 1, 'charts': 3010, 'chartjs': 2871, 'svg': 139, 'datasets': 7964, 'tables': 1024, 'pages_with_errors': 1}.
+- So baseline: MISSING 1 (Sector Intelligence OV01, do commit main ce212c354), controls_reduced 1 (KCN nút T4, chủ đích Q-14), new_errors 0. Các nhóm còn lại như mục trên.
+- So bản sau đợt 2: 4 chart "mất" ở Dược và Thép tab 02 là bản trùng (đợt 2 dựng hai lần); nay mỗi chart còn 1 bản như baseline. Thêm 13 chart (5 chart nhóm phân ngành so ngành điện từ main, BĐS người mua trả trước theo nhóm, Xây dựng phải thu/ứng trước/tồn kho, giá khí Phú Mỹ).
+- pytest: 1.161 pass; lỗi còn lại đã có từ trước (bank_wi, fertilizer news, kcn_parks, re_map, re_explorer; 4 file import fcntl không chạy trên Windows). node tests đều pass. sync_cycle_link 0 lệch.
