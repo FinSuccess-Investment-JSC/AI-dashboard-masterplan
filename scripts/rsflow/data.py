@@ -65,6 +65,9 @@ def load_universe(cfg: dict) -> pd.DataFrame:
     d = json.loads((ROOT / cfg['groups_source']).read_text(encoding='utf-8'))
     comps = d['companies'] if isinstance(d['companies'], list) else [dict(v, ticker=k) for k, v in d['companies'].items()]
     rows = [{'t': c.get('ticker') or c.get('t') or c.get('code'), 'group': c.get('group'), 'name': c.get('name') or c.get('short') or ''} for c in comps]
+    have = {r['t'] for r in rows}
+    # Mã bổ sung ngoài rổ BCTC (config.extra_tickers, mỗi mã ghi căn cứ phân nhóm); không đổi nhóm của mã đã có.
+    rows += [{'t': x['t'], 'group': x['group'], 'name': x.get('name', '')} for x in cfg.get('extra_tickers', []) if x['t'] not in have]
     return pd.DataFrame(rows)
 
 

@@ -21,7 +21,8 @@ COLORS = {'VSH': '#1f77b4', 'CHP': '#4a9fd8', 'SBA': '#0b5394', 'TMP': '#6fb7e9'
           'PPC': '#6b4423', 'QTP': '#a0662b', 'HND': '#c8924f', 'DTK': '#8a5a2b',
           'NT2': '#c0392b', 'BTP': '#e57368', 'POW': '#8e1b1b', 'PGV': '#e08a3c',
           'GEG': '#2e8b57', 'TTA': '#6cc08b',
-          'REE': '#7d3c98', 'HDG': '#b07cc6', 'PC1': '#4b2a63', 'TV2': '#5f6a72', 'GEX': '#98a3ab'}
+          'REE': '#7d3c98', 'HDG': '#b07cc6', 'PC1': '#4b2a63', 'TV2': '#5f6a72', 'GEX': '#98a3ab',
+          'SJD': '#17a2b8', 'DRL': '#3949ab', 'GHC': '#5b8fb9'}
 LIMITS = [
     'Kiểm định ngoài mẫu 2023-nay (data/rs-flow/BACKTEST.md): chưa có bằng chứng xếp hạng hay dòng tiền dự báo được lợi suất vượt trội; dùng để mô tả, không phải tín hiệu giao dịch.',
     'Áp lực mua/bán dùng CMF (vị trí đóng cửa trong biên độ × GTGD) từ OHLCV, là xấp xỉ, không phải mua/bán chủ động thật.',

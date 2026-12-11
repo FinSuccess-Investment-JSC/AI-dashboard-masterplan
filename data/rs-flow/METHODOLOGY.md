@@ -37,3 +37,6 @@ Do `flow.py`, `pressure.py`, `states.py`, `quality.py` tính (xem docstring); bu
 
 ## Hạn chế
 CMF là xấp xỉ; vòng quay theo vốn hóa; rổ hiện tại (thiên lệch sống sót) và không có thành phần ngành theo thời điểm; nhóm nhỏ nên N thấp; adClose do VNDirect điều chỉnh, benchmark là chỉ số giá; lịch sử niêm yết suy ra từ dữ liệu giao dịch. Với ngưỡng 100 triệu/phiên, 15/20 mã đủ điều kiện; nhóm phân ngành chỉ 2–5 mã nên phần trăm nội bộ phân ngành thường null (N<3). Vốn hóa tuần thiếu ở nguồn (vd 2024-W13) mang giá trị tuần trước tối đa 2 tuần.
+
+## Rổ mã
+20 mã của `data/power-financials.json` (nhóm theo file đó) + `extra_tickers` trong config, mỗi mã ghi căn cứ phân nhóm: SJD, DRL, GHC (thủy điện, thêm 11/12/2026, đủ ngưỡng thanh khoản). Các mã điện khác đã kiểm (VPD, HNA, TBC, KHP, NED, SBH, ISH, BSA, HPD...) dưới ngưỡng 100 triệu/phiên nên chưa thêm.
