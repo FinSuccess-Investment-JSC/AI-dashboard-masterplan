@@ -1,0 +1,41 @@
+{
+ "sector": "Dau-khi",
+ "entries": [
+  {
+   "id": "ai-px-brent-2026-12-08",
+   "date": "2026-12-08",
+   "type": "data",
+   "title": "Brent giao ngay +6,5% trong phiên 08/12/2026: 101,36 USD/thùng",
+   "bodyHtml": "<p>Brent giao ngay (EIA) đóng cửa 101,36 USD/thùng ngày 08/12/2026, tăng 6,48% so với phiên 07/12 (95,19) và 3,13% so với 01/12 (98,28). Mức này cao hơn trung bình 1 tháng (từ 09/11, 22 phiên) khoảng 95,45 USD/thùng.</p><p>Brent futures tháng gần nhất (Yahoo Finance, không chính thức) chỉ ở 90,75 USD/thùng cùng ngày, thấp hơn giá giao ngay EIA khoảng 10,6 USD. Chênh lệch lớn bất thường, cần analyst kiểm tra nguồn số liệu.</p><p>Chưa xác định được nguyên nhân của phiên tăng từ nguồn công khai (tìm kiếm không thấy bài viết nào về phiên 08/12/2026). Bối cảnh: dự báo STEO ngày 08/12/2026 nêu gián đoạn sản lượng Trung Đông liên quan eo Hormuz, lượng ngừng khai thác ước tính 3,2 triệu thùng/ngày trong tháng 11.</p><p><i>Nguồn: <a href=\"https://www.eia.gov/outlooks/steo/\">EIA STEO</a>, <a href=\"https://www.eia.gov/dnav/pet/hist_xls/RBRTEd.xls\">EIA giá Brent giao ngay</a>, ngày 08/12/2026.</i></p>",
+   "body": "Brent giao ngay (EIA) 101,36 USD/thùng ngày 08/12/2026, +6,48% ngày, +3,13% 5 phiên; trung bình 1 tháng 95,45. Futures 90,75, lệch ~10,6 USD, cần kiểm. Chưa xác định được nguyên nhân từ nguồn công khai.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "EIA",
+   "ts": 1796968955121
+  },
+  {
+   "id": "ai-px-henry_hub-2026-12-08",
+   "date": "2026-12-08",
+   "type": "data",
+   "title": "Khí Henry Hub +21,7% trong phiên 08/12/2026: 3,09 USD/MMBtu",
+   "bodyHtml": "<p>Henry Hub giao ngay (EIA) 3,09 USD/MMBtu ngày 08/12/2026, tăng 21,65% so với phiên 07/12 (2,54), nhưng giảm 1,59% so với 01/12 (3,14). Giá trung bình 1 tháng (từ 09/11, 21 phiên) là 3,09 USD/MMBtu, tức phiên này chỉ đưa giá về mức trung bình sau nhịp giảm từ 3,29 (27/11) xuống 2,54 (04/12 và 07/12).</p><p>Chưa xác định được nguyên nhân từ nguồn công khai. Bối cảnh: AGA (03/12/2026) nhận định giá tháng gần nhất thấp hơn cùng kỳ năm trước do nguồn cung dồi dào và đầu mùa sưởi ấm ôn hòa.</p><p><i>Nguồn: <a href=\"https://www.aga.org/research-policy/resource-library/natural-gas-market-indicators-december-3-2026/\">AGA Natural Gas Market Indicators</a>, dữ liệu giá EIA, ngày 08/12/2026.</i></p>",
+   "body": "Henry Hub 3,09 USD/MMBtu ngày 08/12/2026, +21,65% ngày, -1,59% 5 phiên; bằng trung bình 1 tháng. Chưa xác định được nguyên nhân.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "EIA, AGA",
+   "ts": 1796968955121
+  },
+  {
+   "id": "ai-ol-eia-steo-2026-12",
+   "date": "2026-12-08",
+   "type": "outlook",
+   "title": "EIA STEO tháng 12/2026: Brent 96 USD/thùng năm 2026, 85 USD/thùng năm 2027",
+   "bodyHtml": "<ul><li>Brent: 96 USD/thùng bình quân 2026; 85 USD/thùng bình quân 2027 (dưới 90 trong quý 2/2027, 77 trong quý 4/2027). Không lấy được dự báo WTI và số điều chỉnh giá so với STEO 10/11/2026 từ trang tóm tắt; analyst kiểm file so sánh của EIA.</li><li>Cung (triệu thùng/ngày): 101,9 (2026), 108,2 (2027). Cầu: 102,5 (2026), 104,4 (2027). Tồn kho toàn cầu tăng hơn 1 triệu thùng/ngày trong quý 4/2026.</li><li>Điều chỉnh so với kỳ trước: cầu 2026 giữ nguyên nhưng mức giảm so với 2025 sâu hơn (-2,3 triệu thùng/ngày) do số liệu 2025 sửa tăng 0,4 và 2022–2024 sửa tăng khoảng 1.</li><li>Lý do báo cáo nêu: tiêu thụ thấp ở Trung Quốc và Trung Đông (giảm hoạt động kinh tế, hàng không); gián đoạn sản lượng Trung Đông, lượng ngừng khai thác ước tính 3,2 triệu thùng/ngày trong tháng 11 so với 1,8 trong tháng 10; kỳ vọng sản lượng phục hồi.</li></ul><p><i>Nguồn: <a href=\"https://www.eia.gov/outlooks/steo/\">EIA STEO</a>, ngày 08/12/2026.</i></p>",
+   "body": "EIA STEO 12/2026: Brent 96 (2026), 85 (2027) USD/thùng; cầu 2026 -2,3 triệu thùng/ngày; ngừng khai thác Trung Đông 3,2 triệu thùng/ngày.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "EIA STEO",
+   "ts": 1796968955121
+  }
+ ]
+}
