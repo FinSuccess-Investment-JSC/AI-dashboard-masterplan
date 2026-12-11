@@ -290,6 +290,264 @@
     }
    ],
    "found": "2026-12-11T13:56+07:00"
+  },
+  {
+   "sector": "Bia",
+   "kind": "price",
+   "key": "beer_output",
+   "label": "Sản lượng bia",
+   "unit": "triệu lít",
+   "date": "2026-11-01",
+   "value": 486.8367,
+   "prev": {
+    "date": "2025-11-01",
+    "value": 414.9039
+   },
+   "week_ago": {
+    "date": "2025-11-01",
+    "value": 414.9039
+   },
+   "chg_day_pct": 17.34,
+   "chg_5d_pct": 17.34,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/retail-public-data.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Nhua",
+   "kind": "price",
+   "key": "brent_m",
+   "label": "Dầu Brent (bình quân tháng)",
+   "unit": "USD/thùng",
+   "date": "2026-10",
+   "value": 108.413,
+   "prev": {
+    "date": "2026-09",
+    "value": 102.088
+   },
+   "week_ago": {
+    "date": "2026-07",
+    "value": 83.734
+   },
+   "chg_day_pct": 6.2,
+   "chg_5d_pct": 29.47,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/plastic-prices.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "O-to-xe-may",
+   "kind": "price",
+   "key": "vama",
+   "label": "Doanh số ô tô VAMA",
+   "unit": "xe",
+   "date": "2026-10",
+   "value": 28957,
+   "prev": {
+    "date": "2025-10",
+    "value": 37910
+   },
+   "week_ago": {
+    "date": "2025-10",
+    "value": 37910
+   },
+   "chg_day_pct": -23.62,
+   "chg_5d_pct": -23.62,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/auto-sales.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "O-to-xe-may",
+   "kind": "price",
+   "key": "moto_output",
+   "label": "Sản lượng sản xuất xe máy",
+   "unit": "nghìn chiếc",
+   "date": "2026-11-01",
+   "value": 370.255,
+   "prev": {
+    "date": "2025-11-01",
+    "value": 321.677
+   },
+   "week_ago": {
+    "date": "2025-11-01",
+    "value": 321.677
+   },
+   "chg_day_pct": 15.1,
+   "chg_5d_pct": 15.1,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/retail-public-data.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Hang-khong",
+   "kind": "price",
+   "key": "air_pax",
+   "label": "Khách vận chuyển hàng không",
+   "unit": "nghìn lượt",
+   "date": "2026-11-01",
+   "value": 4954.1618,
+   "prev": {
+    "date": "2025-11-01",
+    "value": 4391.166
+   },
+   "week_ago": {
+    "date": "2025-11-01",
+    "value": 4391.166
+   },
+   "chg_day_pct": 12.82,
+   "chg_5d_pct": 12.82,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/aviation-data.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Hang-khong",
+   "kind": "price",
+   "key": "brent",
+   "label": "Brent (chi phí nhiên liệu bay)",
+   "unit": "USD/thùng",
+   "date": "2026-12-08",
+   "value": 101.36,
+   "prev": {
+    "date": "2026-12-07",
+    "value": 95.19
+   },
+   "week_ago": {
+    "date": "2026-12-01",
+    "value": 98.28
+   },
+   "chg_day_pct": 6.48,
+   "chg_5d_pct": 3.13,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/daily-data.js",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Ban-le",
+   "kind": "price",
+   "key": "retail_total",
+   "label": "Tổng mức bán lẻ hàng hóa & dịch vụ",
+   "unit": "tỷ VND",
+   "date": "2026-11-01",
+   "value": 718011.2403,
+   "prev": {
+    "date": "2025-11-01",
+    "value": 604509.2735
+   },
+   "week_ago": {
+    "date": "2025-11-01",
+    "value": 604509.2735
+   },
+   "chg_day_pct": 18.78,
+   "chg_5d_pct": 18.78,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/retail-public-data.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Ban-le",
+   "kind": "price",
+   "key": "gold_sjc",
+   "label": "Vàng miếng SJC",
+   "unit": "nghìn VND/lượng",
+   "date": "2026-12-02",
+   "value": 130000,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 131200
+   },
+   "week_ago": {
+    "date": "2026-08-29",
+    "value": 145700
+   },
+   "chg_day_pct": -0.91,
+   "chg_5d_pct": -10.78,
+   "back": 4,
+   "freq": "m",
+   "source_file": "data/retail-public-data.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Duoc",
+   "kind": "price",
+   "key": "import_drugs",
+   "label": "Nhập khẩu dược phẩm",
+   "unit": "triệu USD",
+   "date": "2026-11-01",
+   "value": 438.4008,
+   "prev": {
+    "date": "2025-11-01",
+    "value": 283.8176
+   },
+   "week_ago": {
+    "date": "2025-11-01",
+    "value": 283.8176
+   },
+   "chg_day_pct": 54.47,
+   "chg_5d_pct": 54.47,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/pharma-public-data.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Bat-dong-san",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "cbre-vn",
+     "name": "CBRE Vietnam Market Insights (quý)",
+     "url": "https://www.cbre.com.vn/insights"
+    },
+    {
+     "id": "dkra",
+     "name": "DKRA Group báo cáo thị trường (tháng/quý)",
+     "url": "https://dkra.vn/"
+    }
+   ],
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Bat-dong-san-KCN",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "cw-marketbeat",
+     "name": "Cushman & Wakefield MarketBeat KCN (quý)",
+     "url": "https://www.cushmanwakefield.com/en/vietnam/insights"
+    },
+    {
+     "id": "cbre-vn",
+     "name": "CBRE Vietnam Market Insights (quý)",
+     "url": "https://www.cbre.com.vn/insights"
+    },
+    {
+     "id": "mpi-fdi",
+     "name": "FDI đăng ký/giải ngân hằng tháng (Cục Đầu tư nước ngoài)",
+     "url": "https://fia.mof.gov.vn/"
+    }
+   ],
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Vien-thong",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "mic-telecom",
+     "name": "Số liệu viễn thông của Bộ KH&CN (thuê bao, doanh thu)",
+     "url": "https://mst.gov.vn/"
+    }
+   ],
+   "found": "2026-12-11T14:19+07:00"
   }
  ]
 }
