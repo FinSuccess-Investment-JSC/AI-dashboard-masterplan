@@ -7,7 +7,7 @@ from power_fin_items import ITEMS  # noqa: F401  (cùng mã khoản mục)
 
 GROUPS = [
     {'id': 'merchant', 'label': 'Xút thương mại', 'color': '#2938A8', 'default': True},
-    {'id': 'project', 'label': 'Dự án Nghi Sơn (DGC hợp nhất)', 'color': '#c98a00', 'default': True},
+    {'id': 'project', 'label': 'DGC (P4, hóa chất phốt pho; xút Nghi Sơn đang xây)', 'color': '#c98a00', 'default': True},
 ]
 COMPANIES = [
     {'ticker': 'CSV', 'group': 'merchant', 'note': 'Hóa chất Cơ bản Miền Nam: xút, axit, sản phẩm gốc clo (hợp nhất cả Hóa chất Biên Hòa)'},

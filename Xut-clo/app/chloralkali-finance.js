@@ -33,7 +33,9 @@ function card(id, title, sub) {
 function foot(c, note) {
   c.el.querySelectorAll(':scope > .pw-src, :scope > .pw-src-note').forEach(n => n.remove());
   c.el.append(el('div', 'pw-src', `Nguồn: ${SRC}; tự tính`));
-  c.el.append(el('div', 'pw-src-note', `${note ? esc(note) + ' · ' : ''}cập nhật ${esc(D.captured.split('-').reverse().join('/'))}`));
+  const cfMis = ['xc-fin-conversion', 'xc-fin-fcf', 'xc-fin-capex'].includes(c.el.dataset.blockId) ? (D.checks?.cf_year_mismatch || []) : [];
+  const cfNote = cfMis.length ? ' · Lưu ý: tổng 4 quý không khớp LCTT cả năm ở ' + [...new Set(cfMis.map(x => x.ticker))].map(t => `${t} (${cfMis.filter(x => x.ticker === t).map(x => x.year).join(', ')})`).join('; ') : '';
+  c.el.append(el('div', 'pw-src-note', `${note ? esc(note) + ' · ' : ''}cập nhật ${esc(D.captured.split('-').reverse().join('/'))}${esc(cfNote)}`));
 }
 function seg(c, name, opts, get, set) {
   // Nút "Cách xem" / "Đơn vị" tách thành ô riêng, đặt bên phải; nút chọn chỉ tiêu ở bên trái (25/11/2026, theo yêu cầu người dùng).
