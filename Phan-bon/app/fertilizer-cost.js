@@ -77,7 +77,7 @@ function views() {
   const qOf = key => { const q = quarterly(recs(key)); return P.slice(st).map(p => q[p] ?? null); };
   const gm = t => E ? E.ratio({m: 'gross'}, {m: 'revenue'}, [t], 'q', 100).values.slice(st) : [];
   const insight = t => el('p', 'fb-insight', t);
-  const corrNote = (t, key) => { const r0 = pearson(gm(t), qOf(key)); return fin(r0.r) ? `${t}: hệ số tương quan biên gộp quý với giá ${key === 'urea' ? 'urê' : key === 'dap' ? 'DAP' : key === 'coal_au' ? 'than Newcastle' : key} cùng quý ${nf(r0.r, 2)} (${r0.n} quý)` : `${t}: chưa đủ quý để tính tương quan`; };
+  const corrNote = (t, key) => { const r0 = pearson(gm(t), qOf(key)); return fin(r0.r) ? `${t}: hệ số tương quan mức biên gộp quý với giá ${key === 'urea' ? 'urê' : key === 'dap' ? 'DAP' : key === 'coal_au' ? 'than Newcastle' : key} cùng quý ${nf(r0.r, 2)} (${r0.n} quý)` : `${t}: chưa đủ quý để tính tương quan`; };
   const gasRows = (D.plants && D.plants.gas_pricing) || [];
 
   const V = {
@@ -85,7 +85,7 @@ function views() {
       const q1 = panel('·', 'Giá urê thế giới có truyền vào biên gộp DPM, DCM không?');
       const a = card('pb-c-gas-px', 'Giá urê thế giới, bình quân quý', {sub: 'USD/tấn · FOB Trung Đông · Actual', source: SRC.wb + '; bình quân 3 tháng', info: 'Quý chỉ tính khi đủ 3 tháng. Đây là benchmark quốc tế, không phải giá bán thực tế của DPM, DCM; giá urê nội địa chưa có (WiData).'});
       const b = card('pb-c-gas-gm', 'Biên lợi nhuận gộp DPM, DCM theo quý', {sub: '% · LN gộp ÷ doanh thu thuần hợp nhất · Actual', source: SRC.vnd + '; tự tính', info: 'Biên gộp hợp nhất gồm urê, NPK và hàng kinh doanh thương mại; không phải biên riêng mảng urê.'});
-      q1.append(b.el, a.el, insight(`${corrNote('DPM', 'urea')}; ${corrNote('DCM', 'urea')}. Tương quan là thống kê mô tả, không thay cho phân tích giá khí đầu vào.`)); h.append(q1);
+      q1.append(b.el, a.el, insight(`${corrNote('DPM', 'urea')}; ${corrNote('DCM', 'urea')}. Tương quan mức (không sai phân, khoảng 20 quý, dễ nhiễu do xu hướng chung và cú sốc 2021-22, 2026) là thống kê mô tả; kiểm định theo tăng trưởng cùng kỳ ở tab Chu kỳ ngành.`)); h.append(q1);
       chart(a.host, 'pb-c-gas-px', QL, [{name: 'Urê (World Bank)', color: C.blue, values: qOf('urea')}], {unit: 'USD/tấn', zeroBase: false});
       chart(b.host, 'pb-c-gas-gm', QL, [{name: 'DPM', color: C.blue, values: gm('DPM')}, {name: 'DCM', color: C.sky, values: gm('DCM')}], {unit: '%', digits: 1, zeroBase: false});
     },
@@ -132,8 +132,8 @@ function views() {
       const q2 = panel('·', 'Giá nguyên liệu vào biên gộp NPK trễ bao lâu?');
       const b = card('pb-c-npk-gm', 'Biên gộp BFC, SFG theo quý', {sub: '% · Actual', source: SRC.vnd + '; tự tính'});
       const c = card('pb-c-npk-dio', 'Số ngày tồn kho BFC, SFG', {sub: 'ngày · hàng tồn kho bình quân ÷ giá vốn 4 quý × 365 · Calculated', source: SRC.vnd + '; tự tính', info: 'Hàng tồn kho bình quân = (cuối kỳ + cùng kỳ năm trước) ÷ 2. Số ngày tồn kho cho biết khoảng thời gian giá nguyên liệu mua vào nằm trong giá vốn trước khi bán ra.'});
-      const lagTxt = ['BFC', 'SFG'].map(t => { const g = gm(t), u = qOf('urea'); const r0 = pearson(g, u), r1 = pearson(g.slice(1), u.slice(0, -1)); return fin(r0.r) ? `${t}: tương quan biên gộp với giá urê cùng quý ${nf(r0.r, 2)}, trễ 1 quý ${nf(r1.r, 2)}` : `${t}: chưa đủ quý`; }).join('; ');
-      q2.append(b.el, c.el, insight(lagTxt + '. Hệ số âm nghĩa là giá urê tăng đi kèm biên gộp NPK giảm.')); h.append(q2);
+      const lagTxt = ['BFC', 'SFG'].map(t => { const g = gm(t), u = qOf('urea'); const r0 = pearson(g, u), r1 = pearson(g.slice(1), u.slice(0, -1)); return fin(r0.r) ? `${t}: tương quan mức biên gộp với giá urê cùng quý ${nf(r0.r, 2)}, trễ 1 quý ${nf(r1.r, 2)}` : `${t}: chưa đủ quý`; }).join('; ');
+      q2.append(b.el, c.el, insight(lagTxt + '. Tương quan mức theo quý, mẫu nhỏ: không suy ra quan hệ nhân quả.')); h.append(q2);
       chart(b.host, 'pb-c-npk-gm', QL, [['BFC', C.teal], ['SFG', C.grey]].map(([t, col]) => ({name: t, color: col, values: gm(t)})), {unit: '%', digits: 1, zeroBase: false});
       if (E) chart(c.host, 'pb-c-npk-dio', QL, [['BFC', C.teal], ['SFG', C.grey]].map(([t, col]) => ({name: t, color: col, values: E.ratio({m: 'inventory', avg: true}, {m: 'cogs'}, [t], 'ttm', 365).values.slice(st)})), {unit: 'ngày'});
     },
@@ -144,7 +144,7 @@ function views() {
       q1.append(a.el, k.heat('pb-c-intl-heat', 'Giá khí châu Âu tăng giảm bao nhiêu so cùng kỳ, từng tháng', '% · so cùng tháng năm trước', 'gas_eu', k.lastYears('gas_eu', 3), SRC.wb)); h.append(q1);
       chart(a.host, 'pb-c-intl-gas', L.map(mL), [['gas_eu', 'Châu Âu (TTF)', C.blue], ['lng_jp', 'LNG Nhật Bản', C.gold], ['gas_us', 'Mỹ (Henry Hub)', C.teal]].map(([key, n, col]) => ({name: n, color: col, values: L.map(m => k.val(key, m))})), {unit: 'USD/MMBtu', digits: 2});
       const q3 = panel('·', 'Giá dầu trong công thức giá khí đang tăng hay giảm?');
-      const c = card('pb-c-gas-brent', 'Dầu Brent, bình quân quý', {sub: 'USD/thùng · Proxy cho nhóm giá khí gắn với giá dầu', source: SRC.wb, info: 'Brent không phải giá FO Singapore; chỉ thể hiện xu hướng nhóm giá dầu. Giá khí thực tế phụ thuộc công thức hợp đồng từng doanh nghiệp (2A.2).'});
+      const c = card('pb-c-gas-brent', 'Dầu Brent, bình quân quý', {sub: 'USD/thùng · Proxy cho nhóm giá khí gắn với giá dầu', source: SRC.wb, info: 'Brent không phải giá FO Singapore; chỉ thể hiện xu hướng nhóm giá dầu. Giá khí thực tế phụ thuộc công thức hợp đồng từng doanh nghiệp.'});
       q3.append(c.el); h.append(q3);
       chart(c.host, 'pb-c-gas-brent', QL, [{name: 'Brent (proxy)', color: C.grey, values: qOf('brent')}], {unit: 'USD/thùng', digits: 1, zeroBase: false});
       // 26/11/2026: bỏ mục cơ chế giá khí theo doanh nghiệp (pb-c-gas-mech) và dòng chú thích spread theo yêu cầu người dùng; hợp đồng khí DPM, DCM xem bản đồ 4.3 (chế độ DPM/DCM).

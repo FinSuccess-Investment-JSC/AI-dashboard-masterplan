@@ -1465,7 +1465,7 @@
    "background": "Năm 2026, gián đoạn vận chuyển qua eo Hormuz đẩy giá urê FOB Trung Đông lên đỉnh 908 USD/tấn cuối tháng 4, sau đó giảm về khoảng 400 USD/tấn khi Trung Quốc cấp hạn ngạch xuất khẩu từ cuối tháng 5. Các phiên thầu của Ấn Độ (IPL, NFL, RCF) là mốc tham chiếu giá; phiên đóng 7/10/2026 có giá chào thấp nhất quanh 352–356 USD/tấn CFR. Giá khí châu Âu (TTF) ở mức cao khiến chi phí sản xuất urê Tây Bắc Âu lên khoảng 740 USD/tấn và Yara cắt giảm sản lượng amoniac.",
    "next_check": "Theo dõi: phiên thầu urê tiếp theo của Ấn Độ, hạn mức xuất khẩu urê Trung Quốc cho 2027, giá TTF mùa đông, lưu thông qua eo Hormuz.",
    "related_data": [
-    "Bức tranh ngành › 01 Phân đạm (urê)",
+    "Bức tranh ngành › 02 Phân đạm (urê)",
     "?sub=urea#mt2"
    ]
   },
@@ -1475,7 +1475,7 @@
    "background": "DPM dùng khí từ hệ thống Nam Côn Sơn/Cửu Long với giá khí neo theo giá dầu FO Singapore; giá khí quý II/2026 là 11,23 USD/mmBTU và tiếp tục tăng trong quý III. DCM dùng khí PM3-CAA và Lô 46 Cái Nước; ban lãnh đạo cho biết khí đủ đến trước 2028, mỏ Nam Du – U Minh dự kiến cấp khí từ cuối 2028. Ngày 23/9/2026 ĐHĐCĐ bất thường DCM bàn sửa đổi lần 12 hợp đồng khí để bổ sung nguồn Nam Du – U Minh.",
    "next_check": "Theo dõi: giá khí đầu vào DPM quý IV, nội dung hợp đồng khí sửa đổi của DCM, tiến độ Nam Du – U Minh và Lô B, lịch bảo dưỡng hệ thống khí 2027.",
    "related_data": [
-    "Bức tranh ngành › 04 Nguồn khí",
+    "Bức tranh ngành › 03 Nguồn khí",
     "?sub=gas#mt2"
    ]
   },
@@ -1485,8 +1485,8 @@
    "background": "Từ 1/7/2025, theo Luật Thuế GTGT 48/2024/QH15, phân bón chuyển sang chịu thuế suất 5% và doanh nghiệp được khấu trừ thuế GTGT đầu vào. Thuế xuất khẩu urê, supe lân, SOP hiện là 5% theo Nghị định 26/2023/NĐ-CP; tháng 10/2026 Bộ Tài chính gửi thẩm định dự thảo giảm về 0%. Từ 1/7/2026 doanh nghiệp được tự công bố hợp quy chất lượng phân bón theo Thông tư 27/2026/TT-BNNMT.",
    "next_check": "Theo dõi: thời điểm ban hành nghị định sửa Nghị định 26 và danh mục mặt hàng áp thuế 0%, hướng dẫn hoàn thuế GTGT, quy định nhãn theo Nghị định 37/2026.",
    "related_data": [
-    "Bức tranh ngành › 05 Ma trận tác động",
-    "?sub=matrix#mt2"
+    "Bức tranh ngành › 01 Toàn ngành",
+    "?sub=all#mt2"
    ]
   },
   {
@@ -1495,7 +1495,7 @@
    "background": "Chín tháng 2026 Việt Nam xuất khẩu khoảng 2,2 triệu tấn phân bón, thu gần 1,2 tỷ USD, tăng 31,6% về lượng và 69% về giá trị. Nhập khẩu 7 tháng giảm 36,6% về lượng còn 2,38 triệu tấn; Trung Quốc vẫn là nguồn cung lớn nhất. Campuchia là thị trường xuất khẩu lớn nhất, Philippines và Thái Lan tăng mạnh.",
    "next_check": "Theo dõi: số liệu Hải quan 10–11 tháng, xuất khẩu urê tháng 11 của DCM/DPM, nhập khẩu từ Trung Quốc khi nước này điều chỉnh xuất khẩu.",
    "related_data": [
-    "Bức tranh ngành › 01 Phân đạm (urê)",
+    "Bức tranh ngành › 02 Phân đạm (urê)",
     "?sub=urea#mt2"
    ]
   },
@@ -1515,7 +1515,7 @@
    "background": "Khoảng một nửa thương mại lưu huỳnh đường biển đi qua eo Hormuz; gián đoạn năm 2026 đẩy giá lưu huỳnh lên trên 1.000 USD/tấn. Giá DAP Mỹ quanh 850–950 USD/tấn trong nửa cuối 2026. Hợp đồng kali 2026: Trung Quốc 348 USD/tấn, Ấn Độ 383 USD/tấn CFR.",
    "next_check": "Theo dõi: giá lưu huỳnh quý IV (QatarEnergy, Trung Quốc), chính sách xuất khẩu DAP/MAP của Trung Quốc, giá amoniac, hợp đồng kali 2027.",
    "related_data": [
-    "Bức tranh ngành › 02 Phân lân & DAP",
+    "Bức tranh ngành › 04 Phân lân & DAP",
     "?sub=phos#mt2"
    ]
   }
