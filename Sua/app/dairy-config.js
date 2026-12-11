@@ -31,7 +31,7 @@ window.PKG = {
   ],
   charts: [
     // 11/12/2026: infographic 4 phân khu do app/dairy-chain.js vẽ vào #dvc-root; số đọc từ window.DAIRY_* / RETAIL_PUBLIC / DAIRY_CHAIN, thiếu thì N/A.
-    {id: 'chDairyChain', type: 'html', src: [['FinSuccess tổng hợp, nguồn từng phân khu ở chân khối', '#rf-q-map']],
+    {id: 'chDairyChain', type: 'html', src: [['FinSuccess tổng hợp, nguồn từng tầng ở chân khối', '#rf-q-map']],
       method: 'Số đọc từ dữ liệu của trang (FAOSTAT, OECD-FAO, NSO, FAO GIEWS, IMF, BCTC hợp nhất quý và dữ liệu chuỗi giá trị); mục chưa có nguồn hiển thị N/A. Cơ cấu doanh thu, thị phần và kênh là của toàn thị trường sữa Việt Nam, không phải của một doanh nghiệp.',
       render: () => '<div class="dvc" id="dvc-root"></div>'},
     {id: 'chDairyModels', type: 'models', items: [
@@ -79,7 +79,7 @@ window.PKG = {
   tree: {
     mt1: {title: 'Tổng quan ngành', subs: [
       {k: 'map', t: 'Bản đồ ngành', sub: 'Bò sữa, sữa bột nhập → chế biến → kênh bán', d: 'Nguồn sữa (bò trong nước, sữa bột nhập) → chế biến → kênh bán → biên.', items: [
-        {q: 'Sữa đi qua những khâu nào trước khi thành lợi nhuận?', id: 'rf-q-map', take: ['sua-01']}]},
+        {q: 'Sữa đi từ đâu, tiền đi qua ai, ai giữ biên lợi nhuận?', id: 'rf-q-map', take: ['sua-01']}]},
     ]},
     // Bức tranh ngành: 01 Toàn ngành → 02 Giá đầu vào → biên (luồng Đầu vào → Sản xuất → Đầu ra) → Chính sách cuối. Ngày dữ liệu đọc kỳ cuối của chính chuỗi trong sub-tab.
     mt2: {title: 'Bức tranh ngành', subs: [

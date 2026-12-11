@@ -1,52 +1,31 @@
-/* Sữa · Tổng quan ngành › Bản đồ ngành › sua-01 Chuỗi giá trị (11/12/2026): infographic 4 phân khu
-   01 Nguyên liệu → 02 Sản xuất & sản phẩm → 03 Phân phối & tiêu dùng → 04 Động lực lợi nhuận (cây driver + chart 8 quý).
-   Mọi số đọc từ window.DAIRY_SUPPLY, DAIRY_MARKET, DAIRY_OVERVIEW, DAIRY_FIN, RETAIL_PUBLIC, DAIRY_CHAIN (data/dairy-chain.js
-   ← data/dairy/chain/*.json); thiếu số thì hiện N/A, không nhập tay số nào ở đây. Không có nhận định, chỉ dữ kiện + công thức. */
+/* Sữa · Tổng quan ngành › Bản đồ ngành › sua-01 Chuỗi giá trị (12/12/2026, cùng khung "Bản đồ ngành" của Điện).
+   Tầng A: sơ đồ SVG 5 cột Nguồn đầu vào → Chế biến → Sản phẩm → Phân phối → Người tiêu dùng, ba lớp luồng
+   (vật lý, giá trị, quan hệ & yếu tố ảnh hưởng). Tầng B: luồng giá trị của một mã (VNM | MCM | IDP | HNM).
+   Tầng C: 3 panel (giá đầu vào, thị phần theo giá trị, hiệu quả tài chính 8 quý).
+   Mọi số đọc từ window.DAIRY_SUPPLY, DAIRY_MARKET, DAIRY_FIN, RETAIL_PUBLIC, DAIRY_CHAIN (data/dairy-chain.js ← data/dairy/chain/*.json);
+   thiếu số thì hiện N/A, không nhập tay số nào ở đây. Không nhận định, chỉ dữ kiện + công thức. */
 (() => {
 'use strict';
 const NA = 'N/A';
-const short = p => p.ticker || String(p.name).split(' ')[0];
 const dedupe = m => { const seen = new Set(); return [...m].filter(([, n]) => { const k = String(n).split(/[;(]/)[0].trim(); if (seen.has(k)) return false; seen.add(k); return true; }); };
-const COL = {s1: '#2938A8', s2: '#861C52', s3: '#4A6FA5', s4: '#1f8f92', s4l: '#59C5C8', gold: '#c29100', grey: '#6b7686', red: '#d1583f', green: '#27af95', dark: '#3D4352', mute: '#9aa3b5'};
+const COL = {navy: '#2938A8', ink: '#1D2678', plum: '#861C52', slate: '#4A6FA5', teal: '#1f8f92', gold: '#c29100', red: '#d1583f', green: '#27af95', dark: '#3D4352', mute: '#9aa3b5'};
+const K = {phy: '#5b6378', val: '#7a3fa0', rel: '#8c6a2e'};
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const fin = v => typeof v === 'number' && Number.isFinite(v);
 const nf = (v, d = 0) => fin(v) ? v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d}) : NA;
 const sg = (v, d = 1) => fin(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), d) : NA;
-const nice = v => !fin(v) ? NA : Math.abs(v) >= 1000 ? nf(v, 0) : Math.abs(v) >= 100 ? nf(v, 0) : Math.abs(v) >= 10 ? nf(v, 1) : nf(v, 2);
-const W = () => ({S: window.DAIRY_SUPPLY || {}, M: window.DAIRY_MARKET || {}, O: window.DAIRY_OVERVIEW || {}, F: window.DAIRY_FIN || {}, R: window.RETAIL_PUBLIC?.blocks || {}, C: window.DAIRY_CHAIN || {}});
+const nice = v => !fin(v) ? NA : Math.abs(v) >= 100 ? nf(v, 0) : Math.abs(v) >= 10 ? nf(v, 1) : nf(v, 2);
+const W = () => ({S: window.DAIRY_SUPPLY || {}, M: window.DAIRY_MARKET || {}, F: window.DAIRY_FIN || {}, R: window.RETAIL_PUBLIC?.blocks || {}, C: window.DAIRY_CHAIN || {}});
 const TYPE = {actual: 'Số thực', calculated: 'Tính từ số thực', estimate: 'Ước tính'};
-const BRAND = [[/vinamilk|vnm/i, '#2938A8'], [/mộc châu|moc chau|mcm/i, '#59C5C8'], [/idp|lof|quốc tế/i, '#861C52'], [/hanoi|hà nội|hnm/i, '#c29100'], [/^th\b|th true/i, '#27af95'],
+const BRAND = [[/vinamilk|vnm/i, '#2938A8'], [/mộc châu|moc chau|mcm/i, '#1f8f92'], [/idp|lof|quốc tế/i, '#861C52'], [/hanoi|hà nội|hnm/i, '#c29100'], [/^th\b|th true/i, '#27af95'],
   [/nutifood/i, '#d1583f'], [/friesland/i, '#6b7686'], [/nestl/i, '#3D4352'], [/abbott/i, '#4A6FA5'], [/mead/i, '#8a6d3b'], [/yakult/i, '#b04a5a']];
 const tint = (hex, a) => { const m = /^#([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return '#f3f5fa'; const n = parseInt(m[1], 16), f = v => Math.round(v * a + 255 * (1 - a)).toString(16).padStart(2, '0'); return '#' + f(n >> 16 & 255) + f(n >> 8 & 255) + f(n & 255); };
-const brandColor = (...names) => { for (const n of names) for (const [re, c] of BRAND) if (n && re.test(n)) return c; return '#cfd5e1'; };
-
-/* ---------- Icon 24×24 nét mảnh (inline, không <use> để xuất ảnh không mất) ---------- */
-const P = {
-  cow: '<path d="M4 9h11v6H4zM15 8l3-2 3 3v4h-4M6 15v5M9 15v5M12 15v5M14 15v5M4 10c-1.5 0-2 1.2-2 3M18 6l1-2M20 7l2-1"/><circle cx="18.5" cy="10.5" r=".6"/>',
-  barn: '<path d="M3 20V10l9-6 9 6v10zM9 20v-6h6v6M9 14l6 6M15 14l-6 6"/>',
-  tank: '<path d="M6 6a6 3 0 0 1 12 0v12a6 3 0 0 1-12 0zM6 6a6 3 0 0 0 12 0M6 12a6 3 0 0 0 12 0"/>',
-  ship: '<path d="M3 15h18l-2 5H5zM6 15V9h12v6M9 9V5h6v4M9 12h6"/>',
-  factory: '<path d="M3 20V9l5 3V9l5 3V5h3v15zM7 20v-3M11 20v-3M15 20v-3M18 20h3v-8h-3"/>',
-  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
-  pack: '<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9M8 6l8 4"/>',
-  pallet: '<path d="M5 12h14v5H5zM8 12V8h8v4M3 20h18M7 17v3M17 17v3M12 8V5"/>',
-  truck: '<path d="M2 7h11v9H2zM13 10h5l3 3v3h-8z"/><circle cx="6" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
-  store: '<path d="M3 9l2-5h14l2 5zM3 9c0 2 4 2 4.5 0 .5 2 4 2 4.5 0 .5 2 4 2 4.5 0 .5 2 4.5 2 4.5 0M4 12v8h16v-8M9 20v-5h6v5"/>',
-  liquid: '<path d="M8 3h8l2 4v14H6V7zM6 7h12M10 12h4v4h-4z"/>',
-  powder: '<path d="M6 4h12v3H6zM7 7h10v13H7zM7 12h10M10 15h4"/>',
-  yogurt: '<path d="M5 7h14l-2 13H7zM5 7c0-2.5 14-2.5 14 0M7 12h10"/>',
-  condensed: '<path d="M6 5h12v15H6zM6 9h12M6 16h12M12 10.5c1.8 1.8 1.8 3 0 4.5-1.8-1.5-1.8-2.700 0-4.500z"/>',
-  butter_cheese: '<path d="M3 17l18-3V9L3 8zM3 8l18 1M8 13h.01M13 12.5h.01M17 11.500h.01"/>',
-  other: '<path d="M10 3h4v4l2 3v11H8V10l2-3zM8 14h8"/>',
-  sugar: '<path d="M4 9l8-4 8 4v8l-8 4-8-4zM4 9l8 4 8-4M12 13v8"/>',
-  flavor: '<path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/>',
-  grain: '<path d="M12 21V8M12 8c-3 0-4-2-4-4 3 0 4 2 4 4zM12 8c3 0 4-2 4-4-3 0-4 2-4 4zM12 14c-3 0-4-2-4-4M12 14c3 0 4-2 4-4"/>',
-  infant: '<circle cx="12" cy="8" r="4.5"/><path d="M6 21c0-3.500 2.500-5.500 6-5.500s6 2 6 5.500M10.500 8h.01M13.500 8h.01"/>',
-  child: '<circle cx="12" cy="7" r="3.500"/><path d="M6.500 21v-5a5.500 5.500 0 0 1 11 0v5M9 21v-3M15 21v-3"/>',
-  adult: '<circle cx="12" cy="5.500" r="3"/><path d="M6.500 21v-8a5.500 5.500 0 0 1 11 0v8M12 13v8"/>',
-  senior: '<circle cx="11" cy="5.500" r="3"/><path d="M6 21v-8a5 5 0 0 1 10 0v8M19 10v11M17 10h2"/>',
-};
-const ico = (n, size, color, x, y) => `<svg ${x == null ? '' : `x="${x}" y="${y}"`} width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n] || ''}</svg>`;
+const brandColor = (...names) => { for (const n of names) for (const [re, c] of BRAND) if (n && re.test(n)) return c; return '#9aa3b5'; };
+// Độ rộng chữ ước lượng (Inter) để cắt nhãn vừa ô.
+const CTX = (() => { try { return document.createElement('canvas').getContext('2d'); } catch (e) { return null; } })(), CWC = new Map();
+const CW = (t, fs = 10.5, wt = fs >= 12 ? 600 : 500) => { t = String(t); const k = wt + '|' + fs + '|' + t; if (CWC.has(k)) return CWC.get(k);
+  let w = t.length * fs * .56; if (CTX) { CTX.font = `${wt} ${fs}px Inter, system-ui, sans-serif`; w = CTX.measureText(t).width; } CWC.set(k, w); return w; };
+const fit = (t, px, fs = 10.5) => { t = String(t ?? ''); if (CW(t, fs) <= px) return t; let n = t.length; while (n > 1 && CW(t.slice(0, n) + '…', fs) > px) n--; return t.slice(0, n).trimEnd() + '…'; };
 
 /* ---------- Chuỗi số ---------- */
 const mLabel = p => /^\d{4}-\d{2}$/.test(p) ? 'T' + Number(p.slice(5)) + '/' + p.slice(0, 4) : String(p);
@@ -60,7 +39,6 @@ function series(key) {
   if (rs) return mk({...rs, data_type: 'actual'}, rec(rs));
   const dem = M.demography?.series?.find(s => s.key === key) || M.consumption?.series?.find(s => s.key === key) || M.market_growth?.series?.find(s => s.key === key) || S.herd_milk?.series?.find(s => s.key === key);
   if (dem) return mk(dem, dem.observations.filter(o => fin(o.value)).map(o => [String(o.period), o.value]), {signed: dem.signed});
-  if (key === 'import_total' && S.imports?.total) { const t = S.imports.total; return mk(t, t.observations.filter(o => fin(o.value)).map(o => [o.period, o.value])); }
   if (key === 'births') {
     const cbr = series('cbr'), pop = series('pop'); if (!cbr || !pop) return null;
     const pp = new Map(pop.pts), pts = cbr.pts.filter(([p]) => pp.has(p)).map(([p, v]) => [p, v * pp.get(p) / 1e6]);
@@ -73,209 +51,146 @@ function yoy(s) {
   const l = last(s); if (!l || s.signed) return null; const [p, v] = l, m = /^\d{4}-\d{2}$/.test(p), q = m ? (Number(p.slice(0, 4)) - 1) + p.slice(4) : String(Number(p) - 1);
   const b = s.pts.find(x => x[0] === q); return b && b[1] > 0 ? (v / b[1] - 1) * 100 : null;
 }
+const sum12 = k => { const s = series(k); if (!s || s.pts.length < 12) return null; const a = s.pts.slice(-12), b = s.pts.slice(-24, -12), sum = a.reduce((x, p) => x + p[1], 0), pv = b.length === 12 ? b.reduce((x, p) => x + p[1], 0) : null; return {s, sum, g: pv ? (sum / pv - 1) * 100 : null, from: a[0][0], to: a.at(-1)[0]}; };
+function imports12() {
+  const {S} = W(), T = S.imports?.total, ok = a => (a || []).filter(o => fin(o.value)), t = ok(T?.observations).slice(-12); if (t.length < 12) return null;
+  const sum = t.reduce((x, o) => x + o.value, 0), pv = ok(T.observations).slice(-24, -12), pvs = pv.length === 12 ? pv.reduce((x, o) => x + o.value, 0) : null;
+  const top = (S.imports.markets || []).map(m => { const a = ok(m.observations).slice(-12); return {m, v: a.length === 12 ? a.reduce((x, o) => x + o.value, 0) : null}; }).filter(r => fin(r.v)).sort((a, b) => b.v - a.v).slice(0, 3).map(r => ({name: r.m.name, pc: r.v / sum * 100}));
+  return {sum, g: pvs ? (sum / pvs - 1) * 100 : null, from: t[0].period, to: t.at(-1).period, top, T};
+}
+function capOf(t) {
+  const cap = W().C.capacity?.items || [], rows = cap.filter(i => i.ticker === t), byP = (a, b) => String(a.period).localeCompare(String(b.period));
+  const util = rows.filter(i => i.metric === 'utilization' && fin(i.value)).sort(byP).at(-1), plant = i => /nhà máy|\(/i.test(i.entity || '');
+  const pick = m => { const c = rows.filter(i => i.metric === m && fin(i.value)); return (util && c.find(i => i.period === util.period && !plant(i))) || c.filter(i => !plant(i)).sort(byP).at(-1) || c.at(-1); };
+  return {cap: pick('design_capacity') || pick('capacity_target'), util};
+}
 
-/* ---------- Tooltip registry ---------- */
-const STAGE_SRC = {1: new Map(), 2: new Map(), 3: new Map(), 4: new Map()}, TIP = {};
+/* ---------- Tooltip + nguồn ---------- */
+const SRC = {A: new Map(), B: new Map(), C: new Map()}, TIP = {};
 let tipN = 0;
-function tip(stage, o) {
+function tip(g, o) {
   const id = 't' + (++tipN); TIP[id] = o;
   const src = o.src && o.src[0] && o.src[1] ? [o.src] : (o.srcs || []);
-  src.forEach(([n, u]) => { if (u && /^https:\/\//.test(u)) STAGE_SRC[stage].set(u, n); });
+  src.forEach(([n, u]) => { if (u && /^https:\/\//.test(u)) SRC[g].set(u, n); });
   return id;
 }
-const sTip = (stage, s, extra = {}) => !s ? null : tip(stage, {t: s.title, v: nice(last(s)?.[1]), u: s.unit, p: mLabel(last(s)?.[0] || ''), s: s.scope, src: s.src, d: s.type, ...extra});
+const sTip = (g, s, extra = {}) => !s || !last(s) ? null : tip(g, {t: s.title, v: nice(last(s)[1]), u: s.unit, p: mLabel(last(s)[0]), s: s.scope, src: s.src, d: s.type, yoy: yoy(s), ...extra});
 
-/* ---------- Spark + KPI ---------- */
-function sparkSvg(pts, color) {
-  const v = pts.map(p => p[1]), lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1, n = pts.length;
-  const xy = pts.map((p, i) => [n < 2 ? 50 : 2 + i * 96 / (n - 1), 3 + (1 - (p[1] - lo) / r) * 20]);
-  return `<svg class="dvc-spk" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polyline points="${xy.map(a => a.map(x => x.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
-}
-function spark(stage, s, label, color, extra = {}) {
-  if (!s || !s.pts.length) return '';
-  const l = last(s), y = yoy(s), id = sTip(stage, s, {yoy: y, ...extra}), pts = s.pts.slice(-12);
-  return `<div class="dvc-sp" tabindex="0" data-tip="${id}"><span class="dl">${esc(label)}</span><b>${nice(l[1])}<i>${esc(extra.unitShort || s.unit)}</i></b>
-    <span class="dvc-yoy${y > 0 ? ' up' : y < 0 ? ' dn' : ''}">${fin(y) ? sg(y, 1) + '% YoY' : mLabel(l[0])}</span>${sparkSvg(pts, color)}</div>`;
-}
-const kpi = (stage, label, val, unit, tipObj, color) => `<div class="dvc-k" tabindex="0" ${tipObj ? `data-tip="${tip(stage, tipObj)}"` : ''}><span class="dl">${esc(label)}</span><b${color ? ` style="color:${color}"` : ''}>${val}</b><i>${esc(unit)}</i></div>`;
-
-/* ---------- 01 Nguyên liệu ---------- */
-function stage1() {
-  const {S, O, C} = W(), c = COL.s1;
-  const herd = series('herd'), milk = series('milk');
-  const hm = new Map((herd?.pts) || []), pr = milk?.pts.filter(([p]) => hm.has(p)).at(-1);
-  const hv = pr ? hm.get(pr[0]) : null, mv = pr ? pr[1] : null, prod = fin(hv) && fin(mv) && hv > 0 ? mv / hv : null;
-  const note = 'FAOSTAT "milk animals": tổng đàn bò sữa, không phải riêng bò đang vắt sữa';
-  const kH = kpi(1, 'Đàn bò sữa', nice(hv), 'nghìn con · ' + (pr ? pr[0] : ''), herd && {t: herd.title, v: nice(hv), u: herd.unit, p: pr?.[0], s: herd.scope, src: herd.src, d: 'actual'}, c);
-  const kM = kpi(1, 'Sữa tươi NL', nice(mv), 'nghìn tấn · ' + (pr ? pr[0] : ''), milk && {t: milk.title, v: nice(mv), u: milk.unit, p: pr?.[0], s: milk.scope, src: milk.src, d: 'actual'}, c);
-  const kP = kpi(1, 'Năng suất', nice(prod), 'tấn/con/năm · ' + (pr ? pr[0] : ''), herd && milk && {t: 'Năng suất sữa trên đầu bò', v: nice(prod), u: 'tấn/con/năm', p: pr?.[0], s: 'sữa tươi nguyên liệu ÷ đàn bò sữa; ' + note, f: 'sản lượng sữa ÷ đàn bò', srcs: [herd.src, milk.src], d: 'calculated'}, c);
-  // Tự cung nội địa vs nhập khẩu
-  const ss = S.self_sufficiency?.observations || [], cur = ss.find(o => o.key === 'current'), t30 = ss.find(o => o.key === 't2030');
-  let bar = `<div class="dvc-bar dvc-na"><span>${NA}</span></div>`;
-  if (cur && fin(cur.low)) {
-    const lo = cur.low, hi = cur.high ?? cur.low, imp = 100 - hi, mid = (lo + hi) / 2;
-    const id = tip(1, {t: 'Nguyên liệu sữa tươi nội địa / nhập khẩu', v: (lo === hi ? '' : lo + '–') + hi + '%', u: cur.unit, p: cur.period, s: cur.scope, src: [cur.source_name, cur.source_url], d: 'estimate', f: 'nhập khẩu = 100% − nội địa (' + (cur.qualifier || '') + ')'});
-    const t30id = t30 && tip(1, {t: 'Mục tiêu nội địa ' + t30.period, v: t30.low + '–' + t30.high + '%', u: t30.unit, p: t30.period, s: t30.scope, src: [t30.source_name, t30.source_url], d: 'estimate'});
-    bar = `<div class="dvc-bar" data-tip="${id}" tabindex="0"><span class="dom" style="width:${mid}%;background:${c}"><b>${nf(lo)}${lo === hi ? '' : '–' + nf(hi)}%</b>nội địa</span><span class="imp" style="width:${100 - mid}%"><b>${nf(100 - hi)}%</b>nhập khẩu</span>
-      ${t30 ? `<u class="dvc-mark" style="left:${t30.low}%" data-tip="${t30id}" tabindex="0"><em>${nf(t30.low)}–${nf(t30.high)}% · ${esc(t30.period)}</em></u>` : ''}</div>
-      <div class="dvc-cap">% nhu cầu chế biến · ${esc(cur.period)} · ${esc(cur.qualifier || '')}</div>`;
-  }
-  // Doanh nghiệp theo dạng sở hữu / liên kết / thu mua
-  const pl = C.players?.players || [];
-  let chips = '';
-  const sym = (k, col) => k === 'owned' ? `<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.6" fill="${col}"/></svg>` : k === 'linked' ? `<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="3.2" fill="none" stroke="${col}" stroke-width="1.5"/></svg>` : `<svg viewBox="0 0 10 10"><path d="M5 1.2l4 7.2H1z" fill="${col}"/></svg>`;
-  if (pl.length) {
-    chips = pl.filter(p => p.roles && (p.roles.farm_owned || p.roles.farm_linked || p.roles.procurement)).map(p => {
-      const col = p.color || brandColor(p.name, p.ticker), r = p.roles;
-      const id = tip(1, {t: p.name, v: [r.farm_owned && 'Sở hữu trang trại', r.farm_linked && 'Liên kết nông hộ', r.procurement && 'Thu mua'].filter(Boolean).join(' · '), u: '', s: p.role_note, src: [p.source_name, p.source_url], d: 'actual'});
-      return `<span class="dvc-chip" tabindex="0" data-tip="${id}" style="--c:${col};--cb:${tint(col, .1)};--cd:${tint(col, .35)}">${r.farm_owned ? sym('owned', col) : ''}${r.farm_linked ? sym('linked', col) : ''}${r.procurement ? sym('proc', col) : ''}${esc(p.ticker || p.name)}</span>`;
-    }).join('');
-  } else {
-    const nodes = (O.chain?.lanes || []).flatMap(l => l.nodes.filter(n => n.stage === 'farm').map(n => ({...n, lane: l})));
-    chips = nodes.map(n => {
-      const col = brandColor(n.name, n.ticker, n.lane.label), id = tip(1, {t: n.name, v: fin(n.herd) ? nf(n.herd) : NA, u: 'con (' + (n.herd_q || '') + ', ' + (n.herd_note || '') + ')', s: 'đàn bò của doanh nghiệp, báo cáo thường niên', src: [O.chain.source_name, n.herd_src || O.chain.source_url], d: 'actual'});
-      return `<span class="dvc-chip" tabindex="0" data-tip="${id}" style="--c:${col};--cb:${tint(col, .1)};--cd:${tint(col, .35)}">${sym('owned', col)}${esc(n.ticker || n.name)}</span>`;
-    }).join('');
-  }
-  const leg = `<div class="dvc-leg"><span>${sym('owned', COL.dark)}Sở hữu trang trại</span><span>${sym('linked', COL.dark)}Liên kết nông hộ</span><span>${sym('proc', COL.dark)}Thu mua</span></div>`;
-  // Sparkline giá đầu vào
-  const sp = [['wmp', 'WMP', COL.red], ['smp', 'SMP', COL.s2], ['amf', 'AMF', COL.gold], ['whey', 'Whey', COL.s3], ['corn', 'Ngô', COL.green], ['soymeal', 'Khô đậu nành', COL.gold], ['feed_vn', 'Thức ăn CN (VN)', COL.green], ['usdvnd', 'USD/VND', COL.s1], ['import_total', 'Nhập khẩu sữa & SP sữa', COL.s2]]
-    .map(([k, l, col]) => spark(1, series(k), l, col, k === 'corn' ? {unitShort: 'cent/bu'} : k === 'import_total' ? {unitShort: 'tr. USD'} : {})).join('');
-  // Nhập khẩu theo nước: tỷ trọng 12 tháng gần nhất trong tổng kim ngạch nhập khẩu sữa và sản phẩm sữa
-  let ctry = '';
-  { const tot = S.imports?.total?.observations || [], mk = S.imports?.markets || [], l12 = a => a.filter(o => fin(o.value)).slice(-12), tsum = l12(tot).reduce((x, o) => x + o.value, 0);
-    const rows = mk.map(m => { const a = l12(m.observations); return {m, v: a.length === 12 ? a.reduce((x, o) => x + o.value, 0) : null, a}; }).filter(r => fin(r.v) && tsum > 0).sort((x, y) => y.v - x.v).slice(0, 5);
-    if (rows.length) { const mx = rows[0].v / tsum * 100;
-      ctry = `<div class="dvc-sh">Nhập khẩu theo nước · 12T</div><ul class="dvc-ctry">${rows.map(r => { const pc = r.v / tsum * 100, id = tip(1, {t: 'Nhập khẩu sữa và sản phẩm sữa từ ' + r.m.name, v: nf(pc, 1), u: '% kim ngạch nhập khẩu sữa (12 tháng)', p: mLabel(r.a[0].period) + ' – ' + mLabel(r.a.at(-1).period), s: r.m.scope + '; tỷ trọng = kim ngạch từ nước đó ÷ tổng kim ngạch nhập khẩu nhóm hàng', f: nf(r.v, 0) + ' triệu USD ÷ ' + nf(tsum, 0) + ' triệu USD', src: [r.m.source_name, r.m.source_url], d: 'calculated'});
-        return `<li data-tip="${id}" tabindex="0"><span>${esc(r.m.name)}</span><u><s style="width:${(pc / mx * 100).toFixed(0)}%"></s></u><b>${nf(pc, 0)}%</b></li>`; }).join('')}</ul>`; } }
-  // Cảnh minh họa + hai nhánh
-  const pill = (x, y, w, t, id) => `<g class="dvc-pill"${id ? ` data-tip="${id}" tabindex="0"` : ''}><rect x="${x}" y="${y}" width="${w}" height="17" rx="8.5"/><text x="${x + w / 2}" y="${y + 12}" text-anchor="middle">${esc(t)}</text></g>`;
-  const sid = k => { const s = series(k); return s && last(s) ? sTip(1, s) : null; };
-  const scene = `<svg class="dvc-scene" viewBox="0 0 300 156" role="img" aria-label="Hai nhánh nguyên liệu hội tụ vào nhà máy: sữa tươi nội địa và nhập khẩu">
-    <text x="0" y="9" class="dvc-lb" fill="${c}">A · SỮA TƯƠI NỘI ĐỊA</text>
-    <path d="M0 62Q40 30 96 54T136 58V70H0z" fill="#e6eaf8"/><path d="M0 68Q50 46 110 64L136 66V70H0z" fill="#d4dbf3"/>
-    ${ico('barn', 34, c, 6, 22)}${ico('cow', 30, c, 46, 32)}${ico('tank', 28, c, 92, 24)}
-    ${pill(142, 16, 72, 'Trang trại DN')}${pill(218, 16, 68, 'Hộ liên kết')}${pill(142, 38, 72, 'Thức ăn CN', sid('corn') || sid('feed_vn'))}${pill(218, 38, 68, 'Thu mua')}
-    <text x="0" y="86" class="dvc-lb" fill="${c}">B · NHẬP KHẨU</text>
-    ${ico('ship', 30, c, 4, 90)}
-    ${pill(42, 92, 40, 'WMP', sid('wmp'))}${pill(86, 92, 40, 'SMP', sid('smp'))}${pill(130, 92, 40, 'AMF', sid('amf'))}${pill(174, 92, 44, 'Whey', sid('whey'))}${pill(222, 92, 64, 'Khác')}
-    <path d="M292 25V101M286 25h6M286 47h6M286 100h6M292 62h8" fill="none" stroke="${c}" stroke-width="1.4"/><path d="M296 58l5 4-5 4z" fill="${c}"/>
-    <line x1="0" x2="300" y1="122" y2="122" stroke="#e3e7f2"/>
-    ${ico('sugar', 20, c, 0, 128)}<text x="24" y="142" class="dvc-sm"${''}>Đường</text>${ico('pack', 20, c, 74, 128)}<text x="98" y="142" class="dvc-sm">Bao bì</text>${ico('flavor', 20, c, 150, 128)}<text x="174" y="142" class="dvc-sm">Hương liệu</text>
-  </svg>`;
-  return `${scene}${bar}<div class="dvc-kr">${kH}${kM}${kP}</div>${ctry}<div class="dvc-sps">${sp}</div><div class="dvc-chips">${leg}<div>${chips || `<span class="dvc-nap">${NA}</span>`}</div></div>`;
-}
-
-/* ---------- 02 Sản xuất & sản phẩm ---------- */
-const PROD = [['liquid', 'Sữa nước', '#2938A8'], ['powder', 'Sữa bột', '#861C52'], ['yogurt', 'Sữa chua', '#59C5C8'], ['condensed', 'Sữa đặc', '#c29100'], ['butter_cheese', 'Bơ, phô mai', '#d1583f'], ['other', 'Khác', '#9aa3b5']];
-function donut(vals) {
-  const R = 38, Cc = 2 * Math.PI * R; let off = 0, out = '';
-  vals.forEach(([v, col]) => { if (!fin(v) || v <= 0) return; const len = Math.min(v, 100 - off) / 100 * Cc; out += `<circle cx="50" cy="50" r="${R}" fill="none" stroke="${col}" stroke-width="15" stroke-dasharray="${len.toFixed(2)} ${(Cc - len).toFixed(2)}" stroke-dashoffset="${(-off / 100 * Cc).toFixed(2)}" transform="rotate(-90 50 50)"/>`; off += v; });
-  return out || `<circle cx="50" cy="50" r="${R}" fill="none" stroke="#e3e7f2" stroke-width="15"/><text x="50" y="54" text-anchor="middle" class="dvc-na-t">${NA}</text>`;
-}
-function stage2() {
-  const {C, M} = W(), c = COL.s2, seg = C.product_mix?.segments || [], pl = C.players?.players || [];
-  const by = k => seg.find(s => s.key === k);
-  const proc = [['tank', 'Thu mua'], ['gear', 'Chế biến'], ['pack', 'Đóng gói'], ['pallet', 'Thành phẩm']];
-  const flow = `<svg class="dvc-scene" viewBox="0 0 300 76" role="img" aria-label="Quy trình Thu mua, Chế biến, Đóng gói, Thành phẩm">
-    <path d="M0 64h300" stroke="#e3e7f2"/>${proc.map(([ic, t], i) => `${ico(ic, 34, c, 10 + i * 76, 6)}<text x="${27 + i * 76}" y="56" text-anchor="middle" class="dvc-sm">${t}</text>${i < 3 ? `<path d="M${50 + i * 76} 23h22m-5-4l5 4-5 4" fill="none" stroke="${c}" stroke-width="1.4"/>` : ''}`).join('')}${ico('factory', 18, COL.mute, 280, 0)}</svg>`;
-  const tot = PROD.reduce((a, [k]) => a + (fin(by(k)?.value) ? by(k).value : 0), 0);
-  const dn = seg.find(s => fin(s.value));
-  const d = donut(PROD.map(([k, , col]) => [by(k)?.value, col]));
-  const dtip = dn && tip(2, {t: 'Cơ cấu doanh thu thị trường sữa', v: nf(tot, 0) + '%', u: dn.unit, p: dn.period, s: dn.scope, src: [dn.source_name, dn.source_url], d: dn.data_type});
-  const rows = PROD.map(([k, lb, col]) => {
-    const s = by(k), has = s && fin(s.value), g = s?.growth;
-    const id = s ? tip(2, {t: lb, v: has ? nf(s.value, 1) : NA, u: s.unit, p: s.period, s: s.scope + (s.basis ? ' · tính theo ' + (s.basis === 'value' ? 'giá trị' : 'sản lượng') : ''), src: [s.source_name, s.source_url], d: s.data_type, yoy: g}) : '';
-    const who = pl.filter(p => (p.products || []).includes(k)).map(p => { const cc = p.color || brandColor(p.name, p.ticker); return `<span class="dvc-dn" title="${esc(p.name)}" style="--c:${cc}"><s></s>${esc(short(p))}</span>`; }).join('');
-    const gb = fin(g) ? `<span class="dvc-g ${g >= 0 ? 'up' : 'dn'}"><u style="width:${Math.min(100, Math.abs(g) * 4)}%"></u></span><em>${sg(g, 1)}%</em>` : '';
-    return `<li ${id ? `data-tip="${id}" tabindex="0"` : ''}><span class="ic">${ico(k, 22, col)}</span><span class="nm">${esc(lb)}</span><span class="vl" style="color:${col}">${has ? nf(s.value, 0) + '<i>%</i>' : NA}</span>${gb || who ? `<span class="sub">${who}${gb ? `<span class="gr">${gb}</span>` : ''}</span>` : ''}</li>`;
-  }).join('');
-  const dc = `<div class="dvc-mix"><svg viewBox="0 0 100 100" class="dvc-donut" ${dtip ? `data-tip="${dtip}" tabindex="0"` : ''} role="img" aria-label="Cơ cấu doanh thu theo nhóm sản phẩm">${d}<text x="50" y="47" text-anchor="middle" class="dvc-dt">Doanh thu</text><text x="50" y="59" text-anchor="middle" class="dvc-dt2">${dn ? esc(dn.period) : NA}</text></svg>
-    <ul class="dvc-prod">${rows}</ul></div><div class="dvc-cap">${dn ? esc(dn.unit) + ' · ' + esc(dn.period) + ' · ' + esc(dn.source_name) : 'Cơ cấu doanh thu toàn thị trường: ' + NA}</div>`;
-  // Công suất
-  const cap = C.capacity?.items || [], tks = [...new Set(cap.map(i => i.ticker))];
-  const capRows = tks.map(t => {
-    const rows = cap.filter(i => i.ticker === t), util = rows.filter(i => i.metric === 'utilization').sort((a, b) => String(a.period).localeCompare(String(b.period))).at(-1), plant = i => /nhà máy|\(/i.test(i.entity || ''), pick = m => { const c = rows.filter(i => i.metric === m && fin(i.value)); return (util && c.find(i => i.period === util.period && !plant(i))) || c.filter(i => !plant(i)).sort((a, b) => String(a.period).localeCompare(String(b.period))).at(-1) || c.at(-1); }, g = m => m === 'design_capacity' ? (pick(m) || pick('capacity_target')) : pick(m), cell = (m, lb) => { const i = g(m); if (i && i.metric === 'capacity_target') lb = 'Mục tiêu CS'; if (!i || !fin(i.value)) return `<span><span class="dl">${lb}</span><b>${NA}</b></span>`; const id = tip(2, {t: t + ' · ' + lb, v: nf(i.value, 1), u: i.unit, p: i.period, s: i.scope, src: [i.source_name, i.source_url], d: i.data_type}); return `<span data-tip="${id}" tabindex="0"><span class="dl">${lb}</span><b>${fin(i.value_low) && fin(i.value_high) ? nf(i.value_low, 0) + '–' + nf(i.value_high, 0) : nice(i.value)}<i>${esc(i.unit)} · ${esc(i.period)}</i></b></span>`; };
-    return `<div class="dvc-cp" style="--c:${brandColor(t)}"><em>${esc(t)}</em>${cell('design_capacity', 'Công suất')}${cell('actual_output', 'Sản lượng')}${cell('utilization', 'Sử dụng')}</div>`;
-  }).join('') || `<div class="dvc-cp"><em>—</em><span><span class="dl">Công suất</span><b>${NA}</b></span><span><span class="dl">Sản lượng</span><b>${NA}</b></span><span><span class="dl">Sử dụng</span><b>${NA}</b></span></div>`;
-  // Sản lượng 12T toàn ngành (NSO)
-  const o12 = (k, lb, unit) => {
-    const s = series(k); if (!s || s.pts.length < 12) return kpi(2, lb, NA, unit, null);
-    const a = s.pts.slice(-12), sum = a.reduce((x, p) => x + p[1], 0), b = s.pts.slice(-24, -12), pv = b.length === 12 ? b.reduce((x, p) => x + p[1], 0) : null, g = pv ? (sum / pv - 1) * 100 : null;
-    return kpi(2, lb + ' · 12T', nice(sum), `${unit} · ${mLabel(a[0][0])}–${mLabel(a.at(-1)[0])}${fin(g) ? ' · ' + sg(g, 1) + '% YoY' : ''}`, {t: lb + ' 12 tháng', v: nice(sum), u: unit, p: mLabel(a[0][0]) + ' – ' + mLabel(a.at(-1)[0]), s: 'toàn ngành (NSO), cộng 12 tháng gần nhất; không phải sản lượng của một doanh nghiệp', f: 'tổng 12 tháng', src: s.src, d: 'calculated', yoy: g}, c);
-  };
-  return `${flow}${dc}<div class="dvc-sh">Công suất doanh nghiệp</div>${capRows}<div class="dvc-sh">Sản lượng sản xuất toàn ngành</div><div class="dvc-kr dvc-kr2">${o12('milk_output', 'Sữa tươi', 'triệu lít')}${o12('milkpowder_output', 'Sữa bột', 'nghìn tấn')}</div>`;
-}
-
-/* ---------- 03 Phân phối & tiêu dùng ---------- */
-const CH = [['gt', 'Truyền thống', '#4A6FA5'], ['mt', 'Hiện đại', '#2938A8'], ['specialty', 'Chuyên biệt', '#59C5C8'], ['ecom', 'TMĐT', '#861C52'], ['b2b', 'B2B', '#c29100'], ['export', 'Xuất khẩu', '#27af95']];
-function channelSvg() {
-  const {C} = W(), chs = C.channels?.channels || [], pl = C.players?.players || [], by = k => chs.find(x => x.key === k);
-  const have = CH.every(([k]) => fin(by(k)?.share)), tot = have ? CH.reduce((a, [k]) => a + by(k).share, 0) : 0;
-  const top = 34, H = 150, gap = 6, avail = H - gap * 5, hs = CH.map(([k]) => have && tot > 0 ? Math.max(7, by(k).share / tot * avail) : avail / 6);
-  const sum = hs.reduce((a, b) => a + b, 0), sc = avail / sum; let y = top, sy = top, out = '';
-  const links = CH.map(([k, lb, col], i) => {
-    const h = hs[i] * sc, y1 = sy + h / 2, y2 = y + h / 2; sy += h; y += h + gap;
-    const ch = by(k), who = pl.filter(p => (p.channels || []).includes(k));
-    const id = tip(3, {t: lb, v: fin(ch?.share) ? nf(ch.share, 1) : NA, u: ch?.unit || '', p: ch?.period || '', s: (ch?.scope || C.channels?.share_scope || '') + (who.length ? ' · doanh nghiệp: ' + who.map(p => p.ticker || p.name).join(', ') : ''), src: ch ? [ch.source_name, ch.source_url] : null, d: ch?.data_type || 'actual'});
-    out += `<g class="dvc-ch" data-tip="${id}" tabindex="0"><path d="M26 ${y1.toFixed(1)}C120 ${y1.toFixed(1)} 120 ${y2.toFixed(1)} 196 ${y2.toFixed(1)}" fill="none" stroke="${col}" stroke-opacity=".38" stroke-width="${h.toFixed(1)}"/>
-      <rect x="196" y="${(y2 - h / 2).toFixed(1)}" width="6" height="${h.toFixed(1)}" fill="${col}"/><text x="208" y="${(y2 + (h >= 12 ? -1 : 3.5)).toFixed(1)}" class="dvc-sm">${lb}${fin(ch?.share) ? ' · <tspan font-weight="700">' + nf(ch.share, 0) + '%</tspan>' : ''}</text>
-       ${h >= 12 ? who.slice(0, 8).map((p, j) => `<circle cx="${211 + j * 8}" cy="${(y2 + 7).toFixed(1)}" r="2.8" fill="${p.color || brandColor(p.name, p.ticker)}"/>`).join('') : ''}</g>`;
-    return '';
-  }).join('');
-  return `<svg class="dvc-scene" viewBox="0 0 300 ${top + H + 2}" role="img" aria-label="Kênh phân phối từ thành phẩm tới khách hàng">
-    ${ico('truck', 26, COL.s3, 0, 0)}<text x="30" y="17" class="dvc-lb" fill="${COL.s3}">THÀNH PHẨM</text>${ico('store', 26, COL.s3, 272, 0)}
-    <rect x="20" y="${top}" width="6" height="${H}" rx="2" fill="${COL.s3}"/>${out}</svg>${have ? '' : '<div class="dvc-cap">Độ rộng đường bằng nhau: chưa có số chia sẻ đủ cho cả 6 kênh</div>'}`;
-}
-function pack(items, Wd, Ht) {
-  const cs = items.map(it => ({...it, r: Math.sqrt(Math.max(it.v, .01))})).sort((a, b) => b.r - a.r), pl = [];
-  cs.forEach((c, i) => {
-    if (!i) { c.x = 0; c.y = 0; pl.push(c); return; }
-    let done = false;
-    for (let rho = c.r + pl[0].r; !done && rho < 400; rho += 1.5) for (let a = 0; a < 360; a += 9) {
-      const x = rho * Math.cos(a * Math.PI / 180) * 1.25, y = rho * Math.sin(a * Math.PI / 180);
-      if (pl.every(p => Math.hypot(p.x - x, p.y - y) >= p.r + c.r + 1.2)) { c.x = x; c.y = y; pl.push(c); done = true; break; }
-    }
-  });
-  const x0 = Math.min(...pl.map(p => p.x - p.r)), x1 = Math.max(...pl.map(p => p.x + p.r)), y0 = Math.min(...pl.map(p => p.y - p.r)), y1 = Math.max(...pl.map(p => p.y + p.r));
-  const k = Math.min((Wd - 8) / (x1 - x0), (Ht - 8) / (y1 - y0));
-  return pl.map(p => ({...p, x: (p.x - (x0 + x1) / 2) * k + Wd / 2, y: (p.y - (y0 + y1) / 2) * k + Ht / 2, r: p.r * k}));
-}
-const SEGN = {all: 'Toàn ngành', liquid: 'Sữa nước', powder: 'Sữa bột', yogurt: 'Sữa chua'};
-let shareKey = null;
-function bubbles(host) {
-  if (!host) return;
-  const segs = (W().C.market_share?.segments || []).filter(s => (s.brands || []).some(b => fin(b.value)));
-  if (!segs.length) { host.innerHTML = `<svg class="dvc-scene" viewBox="0 0 300 120"><circle cx="150" cy="60" r="50" fill="none" stroke="#e3e7f2" stroke-width="3" stroke-dasharray="4 4"/><text x="150" y="64" text-anchor="middle" class="dvc-na-t">${NA}</text></svg><div class="dvc-cap">Thị phần thương hiệu: ${NA}</div>`; return; }
-  if (!segs.some(s => s.key === shareKey)) shareKey = segs[0].key;
-  const s = segs.find(x => x.key === shareKey), bs = s.brands.filter(b => fin(b.value) && b.value > 0);
-  const circ = pack(bs.map(b => ({b, v: b.value})), 300, 168);
-  const tabs = segs.length > 1 ? `<div class="dvc-tabs">${segs.map(x => `<button type="button" data-k="${esc(x.key)}" class="${x.key === shareKey ? 'on' : ''}">${esc(x.label || SEGN[x.key] || x.key)}</button>`).join('')}</div>` : '';
-  const svg = circ.map(c => {
-    const b = c.b, other = b.calc || /^khác$/i.test(b.brand), col = other ? '#d9deea' : brandColor(b.brand, b.ticker);
-    const id = tip(3, {t: b.brand + (b.ticker ? ' (' + b.ticker + ')' : ''), v: nf(b.value, 1), u: '% thị phần ' + (s.basis === 'value' ? 'giá trị' : 'sản lượng'), p: s.period, s: s.scope + ' · phân khúc: ' + (s.label || SEGN[s.key] || s.key), src: [s.source_name, s.source_url], d: b.calc ? 'calculated' : s.data_type, f: b.calc ? '100% − tổng các thương hiệu nêu' : ''});
-    const name = b.ticker || String(b.brand).split(' ')[0], big = c.r >= 15, mid = c.r >= 10;
-    return `<g class="dvc-bb" data-tip="${id}" tabindex="0"><circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${c.r.toFixed(1)}" fill="${col}" fill-opacity="${other ? 1 : .92}"/>
-      ${mid ? `<text x="${c.x.toFixed(1)}" y="${(c.y + (big ? -1 : 3.5)).toFixed(1)}" text-anchor="middle" class="dvc-bt" fill="${other ? COL.dark : '#fff'}">${big ? esc(String(name).slice(0, 9)) : nf(b.value, 0) + '%'}</text>${big ? `<text x="${c.x.toFixed(1)}" y="${(c.y + 11).toFixed(1)}" text-anchor="middle" class="dvc-bt2" fill="${other ? COL.dark : '#fff'}">${nf(b.value, 1)}%</text>` : ''}` : ''}</g>`;
-  }).join('');
-  host.innerHTML = `${tabs}<svg class="dvc-scene dvc-bub" viewBox="0 0 300 168" role="img" aria-label="Thị phần thương hiệu, diện tích bong bóng tỷ lệ thị phần">${svg}</svg>
-    <div class="dvc-cap">Thị phần theo ${s.basis === 'value' ? 'giá trị' : 'sản lượng'} · ${esc(s.period)} · ${esc(s.source_name)}</div>`;
-  host.querySelector('.dvc-tabs')?.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { shareKey = b.dataset.k; bubbles(host); refreshSrc(host.closest('.dvc')); } });
-}
-function stage3() {
-  const {M} = W(), c = COL.s3;
-  const cons = series('fresh_vnm'), gr = series('dairy_value_growth'), bi = series('births'), p65 = series('pop65'), ex = series('dairy_export');
-  const geo = M.vnm_geo?.series?.find(s => s.key === 'overseas');
-  const exS = ex || (geo && {title: 'Doanh thu nước ngoài Vinamilk', unit: geo.unit, scope: 'doanh thu thuần hợp nhất của VNM tại khách hàng ngoài Việt Nam, không phải xuất khẩu toàn ngành', src: [geo.source_name, geo.observations.at(-1)?.source_url || geo.source_url], type: 'actual', pts: geo.observations.filter(o => fin(o.value)).map(o => [String(o.period), o.value])});
-  const grp = [['infant', 'Trẻ sơ sinh', bi && `${nice(last(bi)[1])}<i>nghìn trẻ sinh · ${last(bi)[0]}</i>`, bi && sTip(3, bi)], ['child', 'Trẻ em'], ['adult', 'Người trưởng thành'], ['senior', 'Người cao tuổi', p65 && `${nice(last(p65)[1])}<i>% dân số ≥65 · ${last(p65)[0]}</i>`, p65 && sTip(3, p65)]];
-  const cust = `<div class="dvc-cust">${grp.map(([ic, lb, v, id]) => `<div ${id ? `data-tip="${id}" tabindex="0"` : ''}>${ico(ic, 34, c)}<span>${lb}</span>${v ? `<b>${v}</b>` : ''}</div>`).join('')}</div>`;
-  const sp = [spark(3, cons, 'Tiêu thụ sữa tươi/người', COL.s3, {unitShort: 'kg/năm'}), spark(3, gr, 'Tăng trưởng thị trường', COL.s4, {unitShort: '%'}), spark(3, bi, 'Số trẻ sinh', COL.s2, {unitShort: 'nghìn'}), spark(3, p65, 'Dân số ≥65', COL.gold, {unitShort: '%'}), spark(3, exS, exS?.title || 'Xuất khẩu sữa', COL.green)].join('');
-  return `${channelSvg()}<div class="dvc-sh">Thị phần thương hiệu</div><div id="dvc-bub"></div><div class="dvc-sh">Nhóm khách hàng</div>${cust}<div class="dvc-sps">${sp}</div>`;
-}
-
-/* ---------- 04 Động lực lợi nhuận ---------- */
-const TICKERS = ['VNM', 'MCM', 'IDP', 'HNM'];
+/* ---------- Tầng A: sơ đồ luồng ---------- */
+const FLOW = {phy: ['Luồng vật lý', 'nguyên liệu, sản phẩm, hàng hóa'], val: ['Luồng giá trị', 'doanh thu, chi phí, lợi nhuận'], rel: ['Quan hệ & yếu tố ảnh hưởng', 'biến tác động lên biên']};
+const PROD = [['liquid', 'Sữa nước', '#2938A8'], ['yogurt', 'Sữa chua', '#1f8f92'], ['powder', 'Sữa bột', '#861C52'], ['condensed', 'Sữa đặc', '#c29100'], ['other', 'Bơ, phô mai', '#9aa3b5']];
+const SEG_OF = {p_liquid: 'liquid', p_yogurt: 'yogurt', p_powder: 'powder', p_condensed: 'condensed'};
+const CHS = ['ch_gt', 'ch_mt', 'ch_store', 'ch_online', 'ch_export'];
+const pname = p => p.ticker || (/^th\b/i.test(p.name) ? 'TH' : /friesland/i.test(p.name) ? 'Friesland' : String(p.name).split(' ')[0]);
 let tk = 'VNM';
+
+function chipsSvg(list, x, y, maxW) {
+  let cx = x, out = '', shown = 0; const MORE = 28;
+  for (const c of list) { const w = Math.round(CW(c.t, 9.5, 700) + 12), rest = list.length - shown - 1; if (cx + w + (rest > 0 ? MORE + 5 : 0) > x + maxW) break;
+    out += `<g class="dvm-chip"${c.tid ? ` data-tip="${c.tid}"` : ''}><rect x="${cx}" y="${y}" width="${w}" height="15" rx="4" fill="#fff" stroke="${c.c || '#c9cfdd'}"/><text x="${cx + w / 2}" y="${y + 11}" text-anchor="middle" fill="${c.c || COL.ink}">${esc(c.t)}</text></g>`; cx += w + 5; shown++; }
+  if (list.length > shown) out += `<g class="dvm-chip"><rect x="${cx}" y="${y}" width="${MORE}" height="15" rx="4" fill="#EEF1FB" stroke="${COL.navy}"/><text x="${cx + MORE / 2}" y="${y + 11}" text-anchor="middle" fill="${COL.navy}">+${list.length - shown}</text></g>`;
+  return out;
+}
+function boxSvg(n) {
+  const row = n.kind === 'prod', fsV = 12;
+  let s = `<g class="dvm-n dvm-${n.kind}" data-id="${n.id}"${n.tid ? ` data-tip="${n.tid}"` : ''} tabindex="0" role="button" aria-label="${esc(n.title)}">
+    <rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="7" fill="${n.fill || '#fff'}" stroke="${n.stroke || '#c9cfdd'}"${n.dash ? ` stroke-dasharray="${n.dash}"` : ''}/>`;
+  if (row) {
+    const tv = n.val ? CW(n.val, fsV, 700) + 10 : 0, ty = n.y + n.h / 2 + 1;
+    s += `<text x="${n.x + 10}" y="${ty}" class="dvm-t">${esc(fit(n.title, n.w - 20 - tv, 12))}</text>`;
+    if (n.val) s += `<text x="${n.x + n.w - 10}" y="${ty}" class="dvm-v${n.val === NA ? ' dvm-na' : ''}" text-anchor="end"${n.vc && n.val !== NA ? ` fill="${n.vc}"` : ''}>${esc(n.val)}</text>`;
+  } else {
+    s += `<text x="${n.x + 10}" y="${n.y + 17}" class="dvm-t">${esc(fit(n.title, n.w - 20, 12))}</text>`;
+    if (n.val || n.sub) { const vw = n.val ? CW(n.val, fsV, 700) + 6 : 0;
+      s += `<text x="${n.x + 10}" y="${n.y + 33}">${n.val ? `<tspan class="dvm-v${n.val === NA ? ' dvm-na' : ''}"${n.vc && n.val !== NA ? ` fill="${n.vc}"` : ''}>${esc(n.val)}</tspan>` : ''}${n.sub ? `<tspan class="dvm-s" dx="${n.val ? 6 : 0}">${esc(fit(n.sub, n.w - 20 - vw))}</tspan>` : ''}</text>`; }
+  }
+  if (n.chips) s += chipsSvg(n.chips, n.x + 10, n.y + n.h - 20, n.w - 20);
+  if (fin(n.bar)) s += `<rect x="${n.x + 10}" y="${n.y + n.h - 8}" width="${n.w - 20}" height="3" rx="1.5" fill="#eef0f6"/><rect x="${n.x + 10}" y="${n.y + n.h - 8}" width="${((n.w - 20) * Math.min(1, n.bar)).toFixed(1)}" height="3" rx="1.5" fill="${n.stroke}"/>`;
+  return s + '</g>';
+}
+const sn = v => !fin(v) ? NA : Math.abs(v) >= 100 ? nf(v, 0) : nf(v, Number.isInteger(+v.toFixed(1)) ? 0 : 1);
+
+function model() {
+  const {S, M, C} = W();
+  // ---- số dùng chung ----
+  const herd = series('herd'), milk = series('milk'), hm = new Map(herd?.pts || []), pr = milk?.pts.filter(([p]) => hm.has(p)).at(-1);
+  const ss = S.self_sufficiency?.observations || [], cur = ss.find(o => o.key === 'current'), t30 = ss.find(o => o.key === 't2030');
+  const imp = imports12(), sugar = series('sugar'), soy = series('soymeal'), corn = series('corn'), fx = series('usdvnd'), wmp = series('wmp'), smp = series('smp');
+  const farms = S.farms?.observations || [], farm = farms.filter(o => o.key === 'vnm_farm' && fin(o.value)).sort((a, b) => String(a.period).localeCompare(String(b.period))).at(-1);
+  const pl = C.players?.players || [], mix = C.product_mix?.segments || [], mixBy = k => mix.find(s => s.key === k);
+  const chs = C.channels?.channels || [], chBy = k => chs.find(c => c.key === k), comp = C.channels?.company_scope;
+  const nso1 = sum12('milk_output'), nso2 = sum12('milkpowder_output');
+  const births = series('births'), pop = series('pop'), gdp = series('gdppc'), cons = series('fresh_vnm'), p65 = series('pop65'), tfr = series('tfr'), cbr = series('cbr');
+  const geo = M.vnm_geo?.series?.find(s => s.key === 'overseas'), geoL = geo?.observations?.filter(o => fin(o.value)).at(-1);
+  const N = {};
+  const add = (id, o) => { N[id] = {id, ...o}; };
+  const yy = s => { const y = yoy(s); return fin(y) ? sg(y, 1) + '% svck' : ''; };
+  const chip = (p, extra) => { const c = p.color || brandColor(p.name, p.ticker); return {t: pname(p), c, tid: tip('A', {t: p.name, v: extra, u: '', s: p.role_note, src: [p.source_name, p.source_url], d: 'actual'})}; };
+  const role = p => [p.roles?.farm_owned && 'sở hữu trang trại', p.roles?.farm_linked && 'liên kết nông hộ', p.roles?.procurement && 'thu mua sữa tươi'].filter(Boolean).join(' · ');
+  const prodChips = keys => pl.filter(p => (p.products || []).some(k => keys.includes(k))).map(p => chip(p, 'Sản phẩm: ' + p.products.map(k => (PROD.find(x => x[0] === k) || [, k])[1]).join(', ')));
+
+  // ---- Lớp ảnh hưởng (trên cùng) ----
+  add('inf_world', {kind: 'rel', title: 'Giá sữa thế giới', val: wmp && last(wmp) ? 'WMP ' + nf(last(wmp)[1], 0) : NA, sub: wmp ? `USD/t · ${yy(wmp)}` : '', tid: sTip('A', wmp)});
+  add('inf_policy', {kind: 'rel', title: 'QĐ 309/QĐ-TTg (2026)', val: t30 ? `${nf(t30.low)}–${nf(t30.high)}%` : NA, sub: t30 ? `tự chủ sữa tươi · ${t30.period}` : '',
+    tid: t30 && tip('A', {t: 'Mục tiêu tự chủ sữa tươi ' + t30.period, v: t30.low + '–' + t30.high, u: t30.unit, p: t30.period, s: t30.scope, src: [t30.source_name, t30.source_url], d: 'estimate'})});
+  add('inf_demo', {kind: 'rel', title: 'Nhân khẩu học', val: tfr && last(tfr) ? 'TFR ' + nf(last(tfr)[1], 2) : NA, sub: cbr && last(cbr) ? `sinh thô ${nf(last(cbr)[1], 1)}‰ · ${last(cbr)[0]}` : '', tid: sTip('A', tfr)});
+
+  // ---- Cột 1: nguồn đầu vào ----
+  const hv = pr ? hm.get(pr[0]) : null, mv = pr ? pr[1] : null;
+  add('in_milk', {kind: 'src', title: 'Sữa tươi nội địa', val: fin(mv) ? nf(mv, 0) + ' ng.tấn' : NA, sub: [pr?.[0], cur ? `tự cung ~${nf(cur.low)}%` : ''].filter(Boolean).join(' · '),
+    tid: milk && tip('A', {t: 'Sữa tươi nguyên liệu nội địa', v: nice(mv), u: milk.unit, p: pr?.[0], s: milk.scope + (cur ? '; tự cung ~' + cur.low + '% nhu cầu chế biến (' + cur.period + ', ' + cur.source_name + ')' : '') + (fin(hv) ? '; đàn bò sữa ' + nf(hv, 1) + ' nghìn con' : ''), srcs: [milk.src, herd?.src, cur && [cur.source_name, cur.source_url]].filter(Boolean), d: 'actual'})});
+  add('in_powder', {kind: 'src', title: 'Sữa bột & SP sữa nhập khẩu', val: imp ? nf(imp.sum, 0) + ' tr.USD' : NA, sub: imp ? '12T' + (imp.top[0] ? ` · ${imp.top[0].name} ${nf(imp.top[0].pc, 0)}%` : '') : '',
+    tid: imp && tip('A', {t: 'Nhập khẩu sữa và sản phẩm sữa, 12 tháng', v: nf(imp.sum, 0), u: 'triệu USD', p: mLabel(imp.from) + ' – ' + mLabel(imp.to), s: imp.T.scope + '; thị trường: ' + imp.top.map(r => r.name + ' ' + nf(r.pc, 1) + '%').join(', '), f: 'cộng 12 tháng; tỷ trọng = kim ngạch từ nước đó ÷ tổng', src: [imp.T.source_name, imp.T.source_url], d: 'calculated', yoy: imp.g})});
+  add('in_sugar', {kind: 'src', title: 'Đường & phụ liệu', val: sugar && last(sugar) ? nf(last(sugar)[1], 1) + ' ¢/lb' : NA, sub: sugar ? yy(sugar) : '', tid: sTip('A', sugar)});
+  add('in_pack', {kind: 'src', title: 'Bao bì', val: NA, sub: 'chưa có chuỗi giá công khai', tid: tip('A', {t: 'Bao bì', v: NA, u: '', s: 'Chưa có chuỗi giá bao bì công khai trong dữ liệu trang', d: 'actual'})});
+  add('in_feed', {kind: 'src', title: 'Thức ăn chăn nuôi', val: soy && last(soy) ? nf(last(soy)[1], 0) + ' USD/t' : NA, sub: soy ? 'khô đậu ' + yy(soy) : '', tid: sTip('A', soy)});
+  add('in_fx', {kind: 'rel', title: 'Tỷ giá USD/VND', val: fx && last(fx) ? nf(last(fx)[1], 0) : NA, sub: fx ? yy(fx) : '', tid: sTip('A', fx)});
+
+  // ---- Cột 2: chế biến ----
+  const farmP = pl.filter(p => p.roles && (p.roles.farm_owned || p.roles.farm_linked || p.roles.procurement));
+  add('pr_farm', {kind: 'proc', title: 'Thu mua & vùng nguyên liệu', val: farm ? '~' + nf(farm.value / 1000, 1) + ' ng.con' : NA, sub: farm ? `bò tại trang trại ${farm.entity.replace('Vinamilk + Mộc Châu Milk', 'VNM + MCM')} · ${farm.period}` : '', chips: farmP.map(p => chip(p, role(p))),
+    tid: farm && tip('A', {t: 'Đàn bò tại trang trại ' + farm.entity, v: nf(farm.value, 0), u: farm.unit, p: farm.period, s: farm.scope, src: [farm.source_name, farm.source_url], d: 'actual'})});
+  const nso = (o, unit) => o ? nf(o.sum, 0) + ' ' + unit : NA, nsoTip = (o, t, unit) => o && tip('A', {t, v: nf(o.sum, 0), u: unit, p: mLabel(o.from) + ' – ' + mLabel(o.to), s: 'Sản lượng sản xuất công nghiệp toàn ngành (NSO), cộng 12 tháng; không phải sản lượng của một doanh nghiệp', f: 'tổng 12 tháng', src: o.s.src, d: 'calculated', yoy: o.g});
+  add('pr_liquid', {kind: 'proc', title: 'Nhà máy sữa nước', val: nso(nso1, 'tr.lít'), sub: nso1 ? 'sữa tươi SX toàn ngành 12T' + (fin(nso1.g) ? ' · ' + sg(nso1.g, 1) + '%' : '') : '', chips: prodChips(['liquid']), tid: nsoTip(nso1, 'Sữa tươi sản xuất toàn ngành, 12 tháng', 'triệu lít')});
+  add('pr_yc', {kind: 'proc', title: 'Nhà máy sữa chua · sữa đặc', val: NA, sub: 'NSO không tách sản lượng', chips: prodChips(['yogurt', 'condensed']), tid: tip('A', {t: 'Sản lượng sữa chua, sữa đặc', v: NA, u: '', s: 'NSO không công bố riêng chuỗi tháng cho sữa chua, sữa đặc', d: 'actual'})});
+  add('pr_powder', {kind: 'proc', title: 'Nhà máy sữa bột · dinh dưỡng', val: nso(nso2, 'ng.tấn'), sub: nso2 ? 'SX toàn ngành 12T' + (fin(nso2.g) ? ' · ' + sg(nso2.g, 1) + '%' : '') : '', chips: prodChips(['powder']), tid: nsoTip(nso2, 'Sữa bột sản xuất toàn ngành, 12 tháng', 'nghìn tấn')});
+  const capT = [...new Set((C.capacity?.items || []).map(i => i.ticker))];
+  add('pr_cap', {kind: 'proc', title: 'Công suất doanh nghiệp (tổng hợp)', val: '', sub: 'công suất thiết kế · % sử dụng', chips: capT.map(t => { const {cap, util} = capOf(t); if (!cap) return null;
+    const tgt = cap.metric === 'capacity_target', u = String(cap.unit).replace(/\/năm$/, '').replace('triệu', 'tr.').replace('tấn sữa/ngày', 't/ngày');
+    return {t: `${t} ${tgt ? 'mục tiêu ' : ''}${sn(cap.value)} ${u}${util && util.period === cap.period ? ' · ' + (fin(util.value_low) ? nf(util.value_low) + '–' + nf(util.value_high) : nf(util.value, 0)) + '%' : ''}`, c: brandColor(t),
+      tid: tip('A', {t: t + ' · ' + (tgt ? 'mục tiêu công suất' : 'công suất thiết kế'), v: nice(cap.value), u: cap.unit, p: cap.period, s: cap.scope + (util && util.period === cap.period ? '; sử dụng ' + nf(util.value, 1) + '% (' + util.scope + ')' : ''), srcs: [[cap.source_name, cap.source_url], util && util.period === cap.period && [util.source_name, util.source_url]].filter(Boolean), d: cap.data_type})}; }).filter(Boolean)});
+
+  // ---- Cột 3: sản phẩm ----
+  const mval = k => k === 'other' ? (() => { const a = [mixBy('butter_cheese')?.value, mixBy('other')?.value].filter(fin); return a.length ? a.reduce((x, y) => x + y, 0) : null; })() : mixBy(k)?.value;
+  const mrec = k => mixBy(k === 'other' ? 'butter_cheese' : k) || mixBy('other');
+  const mmax = Math.max(1, ...PROD.map(([k]) => mval(k)).filter(fin));
+  PROD.forEach(([k, lb, c]) => { const v = mval(k), r = mrec(k);
+    add('p_' + k, {kind: 'prod', title: lb, val: fin(v) ? nf(v, 0) + '%' : NA, vc: c, stroke: c, fill: tint(c, .06), bar: fin(v) ? v / mmax : null,
+      tid: r ? tip('A', {t: lb + ' · tỷ trọng doanh thu thị trường', v: fin(v) ? nf(v, 1) : NA, u: r.unit, p: r.period || r.period_note, s: r.scope + (r.period_note ? ' · ' + r.period_note : ''), src: [r.source_name, r.source_url], d: r.data_type}) : null}); });
+
+  // ---- Cột 4: phân phối ----
+  const ch = (id, key, lb, extraSub) => { const c = chBy(key), v = c?.share;
+    add(id, {kind: 'ch', title: lb, val: fin(v) ? nf(v, 1) + '%' : NA, sub: extraSub || (fin(v) ? c.period : ''), bar: fin(v) ? v / 60 : null, stroke: COL.slate, fill: '#fff',
+      tid: tip('A', {t: lb, v: fin(v) ? nf(v, 1) : NA, u: c?.unit || '', p: c?.period || '', s: c?.scope || C.channels?.share_scope || '', src: c ? [c.source_name, c.source_url] : null, d: c?.data_type || 'actual'})}); };
+  const de = comp?.channels?.find(x => /store|special|ecom|direct/.test(x.key));
+  ch('ch_gt', 'gt', 'GT · tạp hóa, đại lý'); ch('ch_mt', 'mt', 'MT · siêu thị, tiện lợi');
+  ch('ch_store', 'specialty', 'Cửa hàng riêng', de && fin(de.share) ? `VNM ~${nf(de.share, 1)}% (gồm online)` : '');
+  if (de) N.ch_store.tid = tip('A', {t: 'Cửa hàng riêng · Vinamilk', v: nf(de.share, 1), u: de.unit, p: de.period, s: de.scope + '; toàn ngành: chưa có số cùng phạm vi', src: [de.source_name, de.source_url], d: de.data_type});
+  ch('ch_online', 'ecom', 'Online · TMĐT');
+  ch('ch_export', 'export', 'Xuất khẩu', 'ngành: chưa có số');
+
+  // ---- Cột 5: người tiêu dùng ----
+  add('cu_kids', {kind: 'cons', title: 'Trẻ em', val: births && last(births) ? nf(last(births)[1], 0) + ' ng.trẻ' : NA, sub: births ? `trẻ sinh/năm · ${last(births)[0]}` : '', tid: sTip('A', births)});
+  add('cu_family', {kind: 'cons', title: 'Gia đình', val: pop && last(pop) ? nf(last(pop)[1] / 1e6, 1) + ' tr.dân' : NA, sub: cons && last(cons) ? `sữa tươi ${nf(last(cons)[1], 1)} kg/người` : '', tid: sTip('A', cons) || sTip('A', pop)});
+  add('cu_adult', {kind: 'cons', title: 'Người trưởng thành', val: gdp && last(gdp) ? nf(last(gdp)[1], 0) + ' USD' : NA, sub: gdp ? `GDP/người · ${last(gdp)[0]}` : '', tid: sTip('A', gdp)});
+  add('cu_senior', {kind: 'cons', title: 'Người cao tuổi', val: p65 && last(p65) ? nf(last(p65)[1], 1) + '%' : NA, sub: p65 ? `dân số ≥65 tuổi · ${last(p65)[0]}` : '', tid: sTip('A', p65)});
+  add('cu_abroad', {kind: 'cons', title: 'Thị trường nước ngoài', val: geoL ? nf(geoL.value, 0) + ' tỷ' : NA, sub: geoL ? `DT nước ngoài VNM · ${geoL.period}` : '',
+    tid: geoL && tip('A', {t: 'Doanh thu nước ngoài Vinamilk', v: nf(geoL.value, 0), u: geo.unit, p: geoL.period, s: geo.scope || 'doanh thu thuần hợp nhất VNM tại khách hàng ngoài Việt Nam; không phải xuất khẩu toàn ngành', src: [geo.source_name, geoL.source_url || geo.source_url], d: geoL.status === 'audited' ? 'actual' : 'actual'})});
+  return N;
+}
+
+/* ---------- Tầng B: luồng giá trị của một mã ---------- */
+const TICKERS = ['VNM', 'MCM', 'IDP', 'HNM'];
 function fn() {
   const {F} = W(), ps = F.periods || [], d = F.data?.[tk]; if (!d || !ps.length) return null;
   const g = (k, i) => { const v = d[k]?.[i]; return fin(v) ? v : null; }, n = ps.length;
@@ -289,128 +204,235 @@ function fn() {
     out.roic[i] = fin(eb) && fin(tx) && fin(pb) && pb > 0 && fin(a) ? (() => { const t = Math.min(.4, Math.max(0, tx / pb)), avg = fin(b) ? (a + b) / 2 : a; return avg > 0 ? eb * (1 - t) / avg * 100 : null; })() : null;
     out.fcf[i] = ttm(i, j => { const cf = g('cfo', j), cx = g('capex', j); return fin(cf) && fin(cx) ? cf - Math.abs(cx) : null; });
   }
-  const L = n - 1, q = (k, i = L) => g(k, i);
-  const r = rec(L), pbt = q('pbt'), tax = q('tax'), npat = q('npat'), t = fin(pbt) && pbt > 0 && fin(tax) ? Math.min(.4, Math.max(0, tax / pbt)) : null;
+  const L = n - 1, q = (k, i = L) => g(k, i), r = rec(L), pbt = q('pbt'), tax = q('tax'), npat = q('npat'), t = fin(pbt) && pbt > 0 && fin(tax) ? Math.min(.4, Math.max(0, tax / pbt)) : null;
   const nopat = fin(r.core) && fin(t) ? r.core * (1 - t) : null, wc = ['chg_receivables', 'chg_inventory', 'chg_payables'].map(k => q(k)), dwc = wc.every(fin) ? -(wc[0] + wc[1] + wc[2]) : null;
-  const da = q('da'), cx = q('capex'), fcff = [nopat, da, cx, dwc].every(fin) ? nopat + da - Math.abs(cx) - dwc : null;
-  const prev = k => rec(L - 4)[k] ?? null, yy = (a, b) => fin(a) && fin(b) && b > 0 ? (a / b - 1) * 100 : null;
-  const cogs = q('cogs');
-  out.nodes = {rev: [r.rev, yy(r.rev, prev('rev'))], cogs: [fin(cogs) ? Math.abs(cogs) : null, null], gross: [r.gross, yy(r.gross, prev('gross'))], sell: [r.sell, yy(r.sell, prev('sell'))], adm: [r.adm, yy(r.adm, prev('adm'))], core: [r.core, yy(r.core, prev('core'))],
-    fin: [fin(pbt) && fin(r.core) ? pbt - r.core : null, null], tax: [tax, null], npat: [npat, yy(npat, g('npat', L - 4))], nopat: [nopat, null], da: [da, null], capex: [fin(cx) ? Math.abs(cx) : null, null], wc: [dwc, null], fcff: [fcff, null]};
-  out.t = t; out.L = L; return out;
+  const da = q('da'), cx = q('capex'), fcff = [nopat, da, cx, dwc].every(fin) ? nopat + da - Math.abs(cx) - dwc : null, prev = rec(L - 4);
+  out.now = {...r, revY: fin(r.rev) && fin(prev.rev) && prev.rev > 0 ? (r.rev / prev.rev - 1) * 100 : null, npat, fcff, nopat, da, capex: fin(cx) ? Math.abs(cx) : null, dwc};
+  out.L = L; out.q = 'Q' + ps[L].slice(-1) + '/' + ps[L].slice(0, 4); return out;
 }
-const NODE = (() => {
-  const YS = 1.3, A = (x, y, w, h = 28) => ({x, y: Math.round(y * YS), w, h});
-  return {
-    mix: {...A(10, 6, 66), l: 'Product mix', k: 'rev', link: null, tr: 'Cơ cấu sản phẩm'}, asp: {...A(10, 46, 66), l: 'ASP', k: 'rev', tr: 'Giá bán bình quân'}, vol: {...A(84, 46, 66), l: 'Volume', k: 'rev', link: '#rf-q-output', tr: 'Sản lượng'},
-    rev: {...A(38, 106, 84, 30), l: 'Doanh thu', k: 'rev', fin: 'rev', link: '#rf-q-rev'},
-    c1: {...A(170, 6, 74, 26), l: 'Sữa bột nhập', k: 'cost', link: '#rf-q-input', ser: 'wmp'}, c2: {...A(250, 6, 74, 26), l: 'Sữa tươi NL', k: 'cost', link: '#rf-q-input'},
-    c3: {...A(170, 38, 74, 26), l: 'USD/VND', k: 'cost', ser: 'usdvnd'}, c4: {...A(250, 38, 74, 26), l: 'Thức ăn CN', k: 'cost', link: '#rf-q-input', ser: 'soymeal'},
-    c5: {...A(170, 70, 74, 26), l: 'Bao bì, phụ liệu', k: 'cost', ser: 'sugar'}, c6: {...A(250, 70, 74, 26), l: 'Công suất SD', k: 'cost', link: '#rf-q-output'},
-    cogs: {...A(206, 106, 84, 30), l: 'Giá vốn', k: 'cost', fin: 'cogs', link: '#rf-q-lag'},
-    gross: {...A(112, 160, 106, 30), l: 'LN gộp', k: 'prof', fin: 'gross', link: '#rf-q-gm'},
-    sell: {...A(10, 160, 84), l: 'CP bán hàng', k: 'cost', fin: 'sell', link: '#rf-q-compare'}, adm: {...A(236, 160, 84), l: 'CP quản lý', k: 'cost', fin: 'adm', link: '#rf-q-compare'},
-    core: {...A(112, 212, 106, 30), l: 'LN HĐ cốt lõi', k: 'prof', fin: 'core', link: '#rf-q-gm'},
-    fin: {...A(10, 264, 70), l: 'TC + khác', k: 'prof', fin: 'fin'}, tax: {...A(250, 264, 70), l: 'Thuế', k: 'cost', fin: 'tax'}, npat: {...A(112, 264, 106, 30), l: 'LNST', k: 'prof', fin: 'npat', link: '#rf-q-rev'},
-    nopat: {...A(10, 322, 74, 30), l: 'LN HĐ sau thuế', k: 'cash', fin: 'nopat'}, da: {...A(90, 322, 70, 30), l: '+ Khấu hao', k: 'cash', fin: 'da'}, capex: {...A(166, 322, 70, 30), l: '− CAPEX', k: 'cash', fin: 'capex'}, wc: {...A(242, 322, 78, 30), l: '− ΔVLĐ', k: 'cash', fin: 'wc'},
-    fcff: {...A(112, 376, 106, 30), l: 'FCFF', k: 'cash', fin: 'fcff'},
-  };
-})();
-const KC = {rev: ['#e8eefa', COL.s3], cost: ['#f7e8ef', COL.s2], prof: ['#e1f4f4', COL.s4], cash: ['#e8eafa', COL.s1]};
-const LINKS = [['mix', 'asp', 'rev'], ['asp', 'rev', 'rev'], ['vol', 'rev', 'rev'], ['rev', 'gross', 'rev', '+'], ['cogs', 'gross', 'cost', '−'], ['gross', 'core', 'prof'], ['sell', 'core', 'cost', '−'], ['adm', 'core', 'cost', '−'], ['core', 'npat', 'prof'], ['fin', 'npat', 'prof', '+'], ['tax', 'npat', 'cost', '−'],
-  ['nopat', 'fcff', 'cash'], ['da', 'fcff', 'cash', '+'], ['capex', 'fcff', 'cash', '−'], ['wc', 'fcff', 'cash', '−']];
-const NTIP = {
-  mix: ['Product mix → ASP', 'Cơ cấu doanh thu theo nhóm sản phẩm là một yếu tố của giá bán bình quân; số cơ cấu ở phân khu 02', null], asp: ['ASP (giá bán bình quân)', 'Doanh thu ÷ sản lượng bán; không có số công bố riêng', null], vol: ['Volume (sản lượng)', 'Sản lượng sữa tươi sản xuất toàn ngành (NSO) là chuỗi đo sản lượng gần nhất', 'milk_output'],
-  rev: ['Doanh thu = Volume × ASP', 'Doanh thu thuần, BCTC hợp nhất quý', null], cogs: ['Giá vốn hàng bán', 'Giá vốn hàng bán, BCTC hợp nhất; sáu đầu vào nối vào node này là các khoản mục chi phí/đầu vào theo dõi', null],
-  gross: ['LN gộp = Doanh thu − Giá vốn', 'Biên gộp = LN gộp ÷ doanh thu', null], sell: ['Chi phí bán hàng', 'Chi phí bán hàng, BCTC hợp nhất', null], adm: ['Chi phí quản lý', 'Chi phí quản lý doanh nghiệp, BCTC hợp nhất', null],
-  core: ['LN hoạt động cốt lõi', 'LN gộp − chi phí bán hàng − chi phí quản lý', null], fin: ['Tài chính + khác', 'LN trước thuế − LN hoạt động cốt lõi (thu nhập tài chính, chi phí tài chính, lãi liên kết, thu nhập khác)', null], tax: ['Thuế TNDN', 'Chi phí thuế thu nhập doanh nghiệp, BCTC hợp nhất', null],
-  npat: ['LNST', 'Lợi nhuận sau thuế (gồm lợi ích cổ đông không kiểm soát), BCTC hợp nhất', null], nopat: ['LN hoạt động sau thuế', 'LN hoạt động cốt lõi × (1 − thuế suất hiệu dụng); thuế suất = thuế ÷ LN trước thuế của quý, giới hạn 0–40%', null],
-  da: ['Khấu hao', 'Khấu hao và phân bổ trong báo cáo lưu chuyển tiền tệ', null], capex: ['CAPEX', 'Tiền chi mua sắm tài sản cố định (giá trị tuyệt đối)', null], wc: ['ΔVLĐ (tăng vốn lưu động)', 'Tăng vốn lưu động = −(thay đổi phải thu + hàng tồn kho + phải trả theo lưu chuyển tiền tệ); dương là tiền bị giữ lại', null],
-  fcff: ['FCFF (quý) = LN HĐ sau thuế + Khấu hao − CAPEX − ΔVLĐ', 'Dòng tiền tự do doanh nghiệp, tính từ số BCTC', null],
-  c1: ['Giá sữa bột nhập', 'Giá sữa bột nguyên kem (WMP) nhập khẩu', 'wmp'], c2: ['Sữa tươi nguyên liệu', 'Chưa có chuỗi giá sữa tươi nguyên liệu trong dữ liệu trang', null], c3: ['USD/VND', 'Tỷ giá trung tâm bình quân tháng', 'usdvnd'],
-  c4: ['Thức ăn chăn nuôi (khô đậu nành)', 'Giá khô đậu nành, thành phần thức ăn chăn nuôi', 'soymeal'], c5: ['Bao bì, phụ liệu (đường thô)', 'Đường thô là phụ liệu có chuỗi giá công khai; bao bì chưa có chuỗi', 'sugar'], c6: ['Công suất sử dụng', 'Tỷ lệ sử dụng công suất nhà máy', null],
-};
-function stage4() {
-  const {F, C} = W(), f = fn(), c = COL.s4, qlab = f ? 'Q' + f.ps[f.L].slice(-1) + '/' + f.ps[f.L].slice(0, 4) : '';
-  const FSRC = [F.source || 'BCTC hợp nhất theo quý', F.url || 'https://api-finfo.vndirect.com.vn/v4/financial_statements'];
-  const col = k => KC[k], anchor = (n, side) => side === 'b' ? [n.x + n.w / 2, n.y + n.h] : side === 't' ? [n.x + n.w / 2, n.y] : side === 'l' ? [n.x, n.y + n.h / 2] : [n.x + n.w, n.y + n.h / 2];
-  let ls = '', ops = '';
-  const mk = (a, b, k, op, bus) => { const A = NODE[a], B = NODE[b], [x1, y1] = anchor(A, 'b'), [x2, y2] = anchor(B, 't'), ym = (y1 + y2) / 2, cc = col(k)[1]; ls += `<path d="M${x1} ${y1}C${x1} ${ym} ${x2} ${ym} ${x2} ${y2}" fill="none" stroke="${cc}" stroke-width="1.5" marker-end="url(#dvc-ar-${k})"/>`; if (op) ops += `<g><circle cx="${(x1 + x2) / 2}" cy="${ym}" r="6.5" fill="#fff" stroke="${cc}"/><text x="${(x1 + x2) / 2}" y="${ym + 3.600}" text-anchor="middle" fill="${cc}" class="dvc-op">${op}</text></g>`; };
-  LINKS.forEach(([a, b, k, op]) => {
-    // sell/adm/fin/tax đi ngang vào node cùng hàng
-    if (['sell', 'adm'].includes(a) || ['fin', 'tax'].includes(a)) { const A = NODE[a], B = NODE[b], right = A.x < B.x, [x1, y1] = anchor(A, right ? 'r' : 'l'), tgt = ['sell', 'adm'].includes(a) ? 't' : (right ? 'l' : 'r');
-      if (['fin', 'tax'].includes(a)) { const [x2, y2] = anchor(B, tgt); ls += `<path d="M${x1} ${y1}H${x2}" stroke="${col(k)[1]}" stroke-width="1.5" fill="none" marker-end="url(#dvc-ar-${k})"/>`; if (op) ops += `<g><circle cx="${(x1 + x2) / 2}" cy="${y1}" r="6.5" fill="#fff" stroke="${col(k)[1]}"/><text x="${(x1 + x2) / 2}" y="${y1 + 3.6}" text-anchor="middle" fill="${col(k)[1]}" class="dvc-op">${op}</text></g>`; return; }
-      const [x2, y2] = anchor(B, 't'), xe = right ? x2 - 22 : x2 + 22; ls += `<path d="M${A.x + A.w / 2} ${A.y + A.h}C${A.x + A.w / 2} ${y2 - 8} ${xe} ${y2 - 12} ${xe} ${y2}" fill="none" stroke="${col(k)[1]}" stroke-width="1.5" marker-end="url(#dvc-ar-${k})"/>`; if (op) ops += `<g><circle cx="${(A.x + A.w / 2 + xe) / 2}" cy="${(A.y + A.h + y2) / 2}" r="6.5" fill="#fff" stroke="${col(k)[1]}"/><text x="${(A.x + A.w / 2 + xe) / 2}" y="${(A.y + A.h + y2) / 2 + 3.6}" text-anchor="middle" fill="${col(k)[1]}" class="dvc-op">${op}</text></g>`; return; }
-    mk(a, b, k, op);
+function valueRow(f, FSRC) {
+  const wmp = series('wmp'), smp = series('smp'), fx = series('usdvnd'), q = f?.q || '', now = f?.now || {}, L = f?.L;
+  const pc = (a, b) => fin(a) && fin(b) && b > 0 ? a / b * 100 : null, cons = (W().F.consolidation || []).find(c => c.child === tk);
+  const note = cons ? ` · ${tk} nằm trong hợp nhất của ${cons.parent}, không cộng hai mã` : '';
+  const T = (t, v, u, s, d = 'calculated', extra = {}) => tip('B', {t: t + ' · ' + tk, v, u, p: q, s: s + note, src: FSRC, d, ...extra});
+  return [
+    {id: 'v_input', title: 'Giá nguyên liệu', val: wmp && fin(yoy(wmp)) ? 'WMP ' + sg(yoy(wmp), 1) + '%' : NA, sub: `SMP ${smp && fin(yoy(smp)) ? sg(yoy(smp), 0) + '%' : NA} · FX ${fx && fin(yoy(fx)) ? sg(yoy(fx), 1) + '%' : NA}`, tid: sTip('B', wmp)},
+    {id: 'v_rev', title: 'Doanh thu (ASP × sản lượng)', val: fin(now.rev) ? nf(now.rev, 0) + ' tỷ' : NA, sub: fin(now.revY) ? sg(now.revY, 1) + '% svck' : '', tid: T('Doanh thu thuần', nf(now.rev, 0), 'tỷ đồng', 'BCTC hợp nhất quý; ASP và sản lượng bán không công bố riêng', 'actual', {yoy: now.revY})},
+    {id: 'v_gm', title: 'Biên gộp', val: fin(f?.gm?.[L]) ? nf(f.gm[L], 1) + '%' : NA, sub: fin(now.gross) ? `LN gộp ${nf(now.gross, 0)} tỷ` : '', tid: T('Biên gộp', nf(f?.gm?.[L], 1), '%', 'LN gộp ÷ doanh thu thuần')},
+    {id: 'v_sell', title: 'CP bán hàng / DT', val: fin(f?.sell?.[L]) ? nf(f.sell[L], 1) + '%' : NA, sub: fin(now.sell) ? `${nf(now.sell, 0)} tỷ` : '', tid: T('Chi phí bán hàng / doanh thu', nf(f?.sell?.[L], 1), '%', 'Chi phí bán hàng ÷ doanh thu thuần')},
+    {id: 'v_core', title: 'LN HĐ cốt lõi', val: fin(f?.core?.[L]) ? nf(f.core[L], 1) + '%' : NA, sub: fin(now.core) ? `${nf(now.core, 0)} tỷ` : '', tid: T('Biên LN hoạt động cốt lõi', nf(f?.core?.[L], 1), '%', '(LN gộp − CPBH − CPQL) ÷ doanh thu thuần; LNST gồm lợi ích cổ đông không kiểm soát')},
+    {id: 'v_fcff', title: 'FCFF (quý)', val: fin(now.fcff) ? nf(now.fcff, 0) + ' tỷ' : NA, sub: fin(f?.fcf?.[L]) ? `TTM ${nf(f.fcf[L], 0)}` : '', tid: T('FCFF', nf(now.fcff, 0), 'tỷ đồng', 'LN HĐ cốt lõi × (1 − thuế suất hiệu dụng) + khấu hao − CAPEX − tăng vốn lưu động (phải thu, tồn kho, phải trả)', 'calculated', {f: `${nf(now.nopat, 0)} + ${nf(now.da, 0)} − ${nf(now.capex, 0)} − ${nf(now.dwc, 0)}`})},
+  ];
+}
+
+/* ---------- Dựng SVG ---------- */
+const PRE = 16, GAP = 30;
+const geo = Wd => { const U = Wd - 2 * PRE - 4 * GAP, r = k => Math.round(U * k), X = {a: PRE, aw: r(.18), bw: r(.25), cw: r(.14), dw: r(.19)};
+  X.b = X.a + X.aw + GAP; X.c = X.b + X.bw + GAP; X.d = X.c + X.cw + GAP; X.e = X.d + X.dw + GAP; X.ew = Wd - PRE - X.e; return X; };
+const REL = {v_input: ['in_milk', 'in_powder', 'in_sugar', 'in_feed', 'in_fx', 'inf_world'], v_rev: ['p_liquid', 'p_yogurt', 'p_powder', 'p_condensed', 'p_other', 'dist'], v_gm: ['pr_farm', 'pr_liquid', 'pr_yc', 'pr_powder', 'pr_cap'], v_sell: ['dist'], v_core: [], v_fcff: ['pr_cap'],
+  pr_cap: ['pr_liquid', 'pr_powder', 'pr_yc'], in_fx: ['v_input'], inf_demo: ['cu_kids', 'cu_family', 'cu_adult', 'cu_senior'], ch_export: ['cu_abroad']};
+function svgFor(Wd, N, VR) {
+  const X = geo(Wd), y0 = 104, HB = 330, yb = y0 + HB, g = 8, E = [], out = [];
+  const place = (ids, x, w, top, avail, gap = g) => { const h = (avail - (ids.length - 1) * gap) / ids.length; ids.forEach((id, i) => Object.assign(N[id], {x, y: Math.round(top + i * (h + gap)), w, h: Math.round(h)})); };
+  // lớp ảnh hưởng
+  Object.assign(N.inf_world, {x: X.a, y: 24, w: X.aw, h: 44}); Object.assign(N.inf_policy, {x: X.b, y: 24, w: Math.round(X.bw * .8), h: 44}); Object.assign(N.inf_demo, {x: X.e, y: 24, w: X.ew, h: 44});
+  place(['in_milk', 'in_powder', 'in_sugar', 'in_pack', 'in_feed', 'in_fx'], X.a, X.aw, y0, HB);
+  place(['pr_farm', 'pr_liquid', 'pr_yc', 'pr_powder', 'pr_cap'], X.b, X.bw, y0, HB);
+  place(['p_liquid', 'p_yogurt', 'p_powder', 'p_condensed', 'p_other'], X.c, X.cw, y0, HB - 34);
+  place(CHS, X.d + 8, X.dw - 16, y0 + 24, HB - 32, 6);
+  place(['cu_kids', 'cu_family', 'cu_adult', 'cu_senior', 'cu_abroad'], X.e, X.ew, y0, HB);
+  Object.values(N).forEach(n => { if (n.kind === 'src') Object.assign(n, {stroke: '#5b6378'}); if (n.kind === 'rel') Object.assign(n, {stroke: K.rel, dash: '2 3', fill: tint('#8c6a2e', .06)}); if (n.kind === 'proc') Object.assign(n, {stroke: COL.navy, fill: tint(COL.navy, .04)}); if (n.kind === 'cons') Object.assign(n, {stroke: '#9fb0bd', fill: tint('#5f7a8c', .05)}); });
+  const R = n => n.x + n.w, M = n => n.y + n.h / 2, C = n => n.x + n.w / 2;
+  const link = (a, b, t, d) => E.push({a, b, t, d});
+  const elbow = (A, B, xm) => { const x1 = R(A), y1 = M(A), x2 = B.x, y2 = M(B); return Math.abs(y1 - y2) < 1 ? `M${x1} ${y1}H${x2 - 2}` : `M${x1} ${y1}H${xm}V${y2}H${x2 - 2}`; };
+  // vật lý: đầu vào → chế biến
+  const xmA = X.a + X.aw + GAP / 2, xmB = X.b + X.bw + GAP / 2, xmC = X.c + X.cw + GAP / 2;
+  [['in_milk', 'pr_farm'], ['in_feed', 'pr_farm'], ['in_powder', 'pr_liquid'], ['in_powder', 'pr_yc'], ['in_powder', 'pr_powder'], ['in_sugar', 'pr_yc'], ['in_sugar', 'pr_liquid'], ['in_pack', 'pr_liquid'], ['in_pack', 'pr_yc'], ['in_pack', 'pr_powder']]
+    .forEach(([a, b]) => link(a, b, 'phy', elbow(N[a], N[b], xmA)));
+  { const A = N.pr_farm, B = N.pr_liquid, x = A.x + Math.round(A.w * .82); link('pr_farm', 'pr_liquid', 'phy', `M${x} ${A.y + A.h}V${B.y - 2}`); }
+  [['pr_liquid', 'p_liquid'], ['pr_liquid', 'p_other'], ['pr_yc', 'p_yogurt'], ['pr_yc', 'p_condensed'], ['pr_powder', 'p_powder']].forEach(([a, b]) => link(a, b, 'phy', elbow(N[a], N[b], xmB)));
+  PROD.forEach(([k]) => { const A = N['p_' + k]; link('p_' + k, 'dist', 'phy', `M${R(A)} ${M(A)}H${X.d - 2}`); });
+  link('dist', 'cons', 'phy', `M${X.d + X.dw} ${y0 + HB / 2 - 30}H${X.e - 3}`);
+  link('ch_export', 'cu_abroad', 'phy', `M${R(N.ch_export)} ${M(N.ch_export)}H${X.d + X.dw + GAP / 2}V${M(N.cu_abroad)}H${X.e - 2}`);
+  // quan hệ & ảnh hưởng
+  link('inf_world', 'in_powder', 'rel', `M${R(N.inf_world) - 14} 68V${y0 - 12}H${R(N.in_powder) + 7}V${M(N.in_powder)}H${R(N.in_powder) + 2}`);
+  link('in_fx', 'in_powder', 'rel', `M${X.a} ${M(N.in_fx)}H${X.a - 9}V${M(N.in_powder)}H${X.a - 2}`);
+  link('inf_policy', 'pr_farm', 'rel', `M${X.b + 36} 68V${y0 - 2}`);
+  link('inf_demo', 'cu_kids', 'rel', `M${X.e + 22} 68V${y0 - 2}`);
+  // luồng tiền (giá trị) dưới các cột
+  const L1 = yb + 16, L2 = yb + 32, L3 = yb + 48;
+  link('cons', 'dist', 'val', `M${C(N.cu_family)} ${yb}V${L1}H${X.d + X.dw * .75}V${yb + 3}`);
+  link('dist', 'pr_cap', 'val', `M${X.d + X.dw * .25} ${yb}V${L2}H${X.b + X.bw * .7}V${yb + 3}`);
+  link('pr_cap', 'in_fx', 'val', `M${X.b + X.bw * .3} ${yb}V${L3}H${X.a + X.aw * .5}V${yb + 3}`);
+  const labs = [[C(N.cu_family) + 6, L1 - 4, 'tiền mua hàng', 'start'], [X.c + X.cw / 2, L2 - 4, 'giá bán qua kênh (chiết khấu)', 'middle'], [X.a + X.aw * .5 + 8, L3 - 4, 'mua nguyên liệu', 'start'],
+    [R(N.inf_world) - 20, 86, 'giá nhập khẩu', 'end'], [X.b + 42, 86, 'mục tiêu ' + (N.inf_policy.sub.match(/\d{4}$/) || [''])[0], 'start'], [X.e + 28, 86, 'cầu theo nhóm tuổi', 'start']];
+  // tầng B
+  const yv = yb + 86, hv = 46, gv = 26, wv = (Wd - 2 * PRE - 5 * gv) / 6;
+  VR.forEach((v, i) => { N[v.id] = {...v, kind: 'val', x: Math.round(PRE + i * (wv + gv)), y: yv, w: Math.round(wv), h: hv, stroke: K.val, dash: '5 3', fill: tint(K.val, .05)}; if (i) link(VR[i - 1].id, v.id, 'val', `M${N[VR[i - 1].id].x + N[VR[i - 1].id].w} ${yv + hv / 2}H${N[v.id].x - 2}`); });
+  const H = yv + hv + 8;
+  // vẽ
+  const defs = Object.entries(K).map(([k, c]) => `<marker id="dvmA-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('');
+  const heads = [[X.a + X.aw / 2, 'Nguồn đầu vào'], [X.b + X.bw / 2, 'Chế biến · doanh nghiệp'], [X.c + X.cw / 2, 'Sản phẩm · % DT thị trường'], [X.d + X.dw / 2, 'Phân phối'], [X.e + X.ew / 2, 'Người tiêu dùng']]
+    .map(([x, t]) => `<text x="${x}" y="14" class="dvm-col">${t}</text>`).join('');
+  // khung phân phối
+  const chRec = (W().C.channels?.channels || []).find(c => fin(c.share));
+  const distTip = tip('A', {t: 'Kênh bán lẻ ngành sữa', v: '', u: '', p: chRec?.period || '', s: W().C.channels?.share_scope || '', src: chRec ? [chRec.source_name, chRec.source_url] : null, d: 'actual'});
+  const dist = `<g class="dvm-n dvm-dist" data-id="dist" data-tip="${distTip}"><rect x="${X.d}" y="${y0}" width="${X.dw}" height="${HB}" rx="9" fill="${tint('#5f7a8c', .05)}" stroke="#9fb0bd"/><text x="${X.d + 10}" y="${y0 + 16}" class="dvm-s dvm-b">Kênh bán lẻ toàn ngành${chRec?.period ? ' · ' + esc(String(chRec.period).match(/\d{4}/)?.[0] || '') : ''}</text></g>`;
+  // thanh cơ cấu doanh thu (cột sản phẩm)
+  const mixT = PROD.map(([k, , c]) => [k, fin(+String(N['p_' + k].val).replace(',', '.').replace('%', '')) ? +String(N['p_' + k].val).replace('%', '').replace(',', '.') : 0, c]), mt = mixT.reduce((a, b) => a + b[1], 0);
+  let sx = X.c, stack = '';
+  if (mt > 0) mixT.forEach(([k, v, c]) => { if (!v) return; const w = X.cw * v / mt; stack += `<g class="dvm-seg" data-id="p_${k}" data-tip="${N['p_' + k].tid || ''}"><rect x="${sx.toFixed(1)}" y="${yb - 22}" width="${Math.max(1, w - 1).toFixed(1)}" height="14" fill="${c}"/>${w > 24 ? `<text x="${(sx + w / 2).toFixed(1)}" y="${yb - 11.5}" text-anchor="middle" class="dvm-segt">${nf(v, 0)}</text>` : ''}</g>`; sx += w; });
+  else stack = `<rect x="${X.c}" y="${yb - 22}" width="${X.cw}" height="14" fill="#eef0f6"/><text x="${X.c + X.cw / 2}" y="${yb - 11.5}" text-anchor="middle" class="dvm-s">${NA}</text>`;
+  const vlab = `<text x="${PRE}" y="${yv - 9}" class="dvm-col" style="text-anchor:start">Luồng giá trị · ${esc(tk)}${VR.q ? ' · ' + esc(VR.q) : ''}</text>`;
+  const order = ['phy', 'rel', 'val'];
+  out.push(`<svg class="dvm-svg" width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" role="group" aria-label="Sơ đồ chuỗi giá trị ngành sữa: luồng vật lý, luồng giá trị, yếu tố ảnh hưởng"><defs>${defs}</defs>${heads}${dist}`,
+    order.map(t => E.filter(e => e.t === t).map(e => `<path class="dvm-e dvm-e-${t}" data-a="${e.a}" data-b="${e.b}" d="${e.d}" marker-end="url(#dvmA-${t})"/>`).join('')).join(''),
+    labs.map(([x, y, t, a], i) => `<text x="${x}" y="${y}" class="dvm-lab ${i < 3 ? 'dvm-lab-val' : 'dvm-lab-rel'}" style="text-anchor:${a}">${esc(t)}</text>`).join(''),
+    Object.values(N).filter(n => fin(n.x)).map(boxSvg).join(''), stack, vlab, '</svg>');
+  return {svg: out.join(''), E};
+}
+
+/* ---------- Tầng C: panel ---------- */
+function sparkSvg(pts, color) {
+  const v = pts.map(p => p[1]), lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1, n = pts.length;
+  const xy = pts.map((p, i) => [n < 2 ? 50 : 2 + i * 96 / (n - 1), 3 + (1 - (p[1] - lo) / r) * 20]);
+  return `<svg class="dvm-spk" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><polyline points="${xy.map(a => a.map(x => x.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function tile(s, label, color, unitShort) {
+  if (!s || !s.pts.length) return `<div class="dvm-tile"><span class="dl">${esc(label)}</span><b class="dvm-na">${NA}</b></div>`;
+  const l = last(s), y = yoy(s), id = sTip('C', s);
+  return `<div class="dvm-tile" tabindex="0" data-tip="${id}"><span class="dl">${esc(label)}</span><b>${nice(l[1])}<i>${esc(unitShort || s.unit)}</i></b><span class="dvm-yoy${y > 0 ? ' up' : y < 0 ? ' dn' : ''}">${fin(y) ? sg(y, 1) + '% svck' : mLabel(l[0])}</span>${sparkSvg(s.pts.slice(-12), color)}</div>`;
+}
+function pack(items, Wd, Ht) {
+  const cs = items.map(it => ({...it, r: Math.sqrt(Math.max(it.v, .01))})).sort((a, b) => b.r - a.r), pl = [];
+  cs.forEach((c, i) => {
+    if (!i) { c.x = 0; c.y = 0; pl.push(c); return; }
+    let done = false;
+    for (let rho = c.r + pl[0].r; !done && rho < 400; rho += 1.5) for (let a = 0; a < 360; a += 9) {
+      const x = rho * Math.cos(a * Math.PI / 180) * 1.35, y = rho * Math.sin(a * Math.PI / 180);
+      if (pl.every(p => Math.hypot(p.x - x, p.y - y) >= p.r + c.r + 1.5)) { c.x = x; c.y = y; pl.push(c); done = true; break; }
+    }
   });
-  // bus giá vốn: sáu driver chi phí
-  const cg = NODE.cogs, cy = cg.y + cg.h / 2;
-  ['c1', 'c3', 'c5'].forEach(k => { const n = NODE[k]; ls += `<path d="M${n.x} ${n.y + n.h / 2}H162V${cy}H${cg.x}" fill="none" stroke="${COL.s2}" stroke-width="1.3" marker-end="url(#dvc-ar-cost)"/>`; });
-  ['c2', 'c4', 'c6'].forEach(k => { const n = NODE[k]; ls += `<path d="M${n.x + n.w} ${n.y + n.h / 2}H330V${cy}H${cg.x + cg.w}" fill="none" stroke="${COL.s2}" stroke-width="1.3" marker-end="url(#dvc-ar-cost)"/>`; });
-  const core = NODE.core; ls += `<path d="M${core.x} ${core.y + 15}H5V${NODE.nopat.y + 15}H${NODE.nopat.x}" fill="none" stroke="${COL.s4}" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#dvc-ar-prof)"/>`;
-  // node
-  const nodes = Object.entries(NODE).map(([id, n]) => {
-    const [fill, st] = col(n.k), nt = NTIP[id], sK = nt?.[2] || n.ser, ser = sK && series(sK);
-    let val = null, sub = '', unit = '', tid;
-    if (n.fin && f) { const [v, y] = f.nodes[n.fin] || []; val = v; sub = fin(v) ? nf(v, 0) : NA; unit = 'tỷ đồng'; tid = tip(4, {t: nt[0] + ' · ' + tk, v: nf(v, 0), u: 'tỷ đồng', p: qlab, s: nt[1] + ' · ' + tk + ' hợp nhất', src: FSRC, d: ['cogs', 'rev', 'gross', 'sell', 'adm', 'tax', 'npat', 'da'].includes(n.fin) ? 'actual' : 'calculated', yoy: y}); }
-    else if (ser && last(ser)) { const y = yoy(ser); sub = fin(y) ? sg(y, 1) + '%' : nice(last(ser)[1]); tid = sTip(4, ser, {yoy: y, s: nt[1] + ' · ' + ser.scope}); }
-    else if (id === 'c6') { const u = (C.capacity?.items || []).filter(i => i.metric === 'utilization' && i.ticker === tk).at(-1); if (u && fin(u.value)) { sub = nf(u.value, 0) + '%'; tid = tip(4, {t: nt[0] + ' · ' + tk, v: nf(u.value, 1), u: u.unit, p: u.period, s: u.scope, src: [u.source_name, u.source_url], d: u.data_type}); } }
-    if (!tid && nt) tid = tip(4, {t: nt[0], v: NA, u: '', s: nt[1], d: 'calculated'});
-    const lbl = n.h < 28 ? `<text x="${n.x + n.w / 2}" y="${n.y + (sub ? 11 : 16)}" text-anchor="middle" class="dvc-nl">${esc(n.l)}</text>${sub ? `<text x="${n.x + n.w / 2}" y="${n.y + 21.5}" text-anchor="middle" class="dvc-nv">${esc(sub)}</text>` : ''}`
-      : `<text x="${n.x + n.w / 2}" y="${n.y + (sub ? 12 : 18)}" text-anchor="middle" class="dvc-nl">${esc(n.l)}</text>${sub ? `<text x="${n.x + n.w / 2}" y="${n.y + 24}" text-anchor="middle" class="dvc-nv">${esc(sub)}</text>` : ''}`;
-    const body = `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="5" fill="${fill}" stroke="${st}" stroke-width="${n.fin ? 1.4 : 1}"/>${lbl}`;
-    return n.link ? `<a href="${n.link}" class="dvc-n" data-tip="${tid}" aria-label="${esc(n.l)}">${body}</a>` : `<g class="dvc-n" data-tip="${tid}" tabindex="0">${body}</g>`;
+  const x0 = Math.min(...pl.map(p => p.x - p.r)), x1 = Math.max(...pl.map(p => p.x + p.r)), y0 = Math.min(...pl.map(p => p.y - p.r)), y1 = Math.max(...pl.map(p => p.y + p.r));
+  const k = Math.min((Wd - 8) / (x1 - x0), (Ht - 8) / (y1 - y0));
+  return pl.map(p => ({...p, x: (p.x - (x0 + x1) / 2) * k + Wd / 2, y: (p.y - (y0 + y1) / 2) * k + Ht / 2, r: p.r * k}));
+}
+const SEGN = {all: 'Toàn ngành', liquid: 'Sữa nước', powder: 'Sữa bột', yogurt: 'Sữa chua', condensed: 'Sữa đặc'};
+let shareKey = null;
+function bubbles(host) {
+  if (!host) return;
+  const segs = (W().C.market_share?.segments || []).filter(s => (s.brands || []).some(b => fin(b.value)));
+  if (!segs.length) { host.innerHTML = `<div class="dvm-na dvm-pad">${NA}</div>`; return; }
+  if (!segs.some(s => s.key === shareKey)) shareKey = segs[0].key;
+  const s = segs.find(x => x.key === shareKey), bs = s.brands.filter(b => fin(b.value) && b.value > 0);
+  const circ = pack(bs.map(b => ({b, v: b.value})), 340, 150);
+  const tabs = `<div class="dvm-tabs" role="group" aria-label="Phân khúc">${segs.map(x => `<button type="button" data-k="${esc(x.key)}" aria-pressed="${x.key === shareKey}">${esc(SEGN[x.key] || x.label || x.key)}</button>`).join('')}</div>`;
+  const svg = circ.map(c => {
+    const b = c.b, other = b.calc || /^khác$/i.test(b.brand), col = other ? '#d9deea' : brandColor(b.brand, b.ticker), fg = other ? COL.dark : '#fff';
+    const id = tip('C', {t: b.brand + (b.ticker ? ' (' + b.ticker + ')' : ''), v: nf(b.value, 1), u: '% thị phần ' + (s.basis === 'value' ? 'giá trị' : 'sản lượng'), p: s.period, s: s.scope + ' · phân khúc: ' + (SEGN[s.key] || s.label || s.key), src: [s.source_name, s.source_url], d: b.calc ? 'calculated' : s.data_type, f: b.calc ? '100% − tổng các thương hiệu nêu' : ''});
+    const name = b.ticker || String(b.brand).split(' ')[0], big = c.r >= 17, mid = c.r >= 10;
+    return `<g class="dvm-bb" data-tip="${id}" tabindex="0"><circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${c.r.toFixed(1)}" fill="${col}"/>
+      ${big ? `<text x="${c.x.toFixed(1)}" y="${(c.y - 1).toFixed(1)}" text-anchor="middle" class="dvm-bt" fill="${fg}">${esc(String(name).slice(0, Math.max(3, Math.floor(c.r * 2 / 6.2))))}</text><text x="${c.x.toFixed(1)}" y="${(c.y + 11).toFixed(1)}" text-anchor="middle" class="dvm-bt2" fill="${fg}">${nf(b.value, 1)}%</text>`
+        : mid ? `<text x="${c.x.toFixed(1)}" y="${(c.y + 3.5).toFixed(1)}" text-anchor="middle" class="dvm-bt2" fill="${fg}">${nf(b.value, 0)}%</text>` : ''}</g>`;
   }).join('');
-  const defs = Object.entries(KC).map(([k, v]) => `<marker id="dvc-ar-${k}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l8 4-8 4z" fill="${v[1]}"/></marker>`).join('');
-  const tree = `<svg class="dvc-tree" viewBox="0 0 336 ${Math.max(...Object.values(NODE).map(n => n.y + n.h)) + 8}" role="img" aria-label="Cây động lực lợi nhuận: doanh thu, giá vốn, lợi nhuận, dòng tiền tự do"><defs>${defs}</defs>${ls}${nodes}${ops}</svg>`;
-  return `<div class="dvc-sel" role="group" aria-label="Chọn doanh nghiệp">${TICKERS.map(t => `<button type="button" data-t="${t}" class="${t === tk ? 'on' : ''}" style="--c:${brandColor(t)}">${t}</button>`).join('')}</div>${tree}<div class="dvc-mcs">${microcharts(f, FSRC)}</div>`;
+  const legend = bs.filter(b => !(b.calc || /^khác$/i.test(b.brand))).map(b => `<span><i style="background:${brandColor(b.brand, b.ticker)}"></i>${esc(b.ticker || b.brand)} ${nf(b.value, 1)}%</span>`).join('');
+  host.innerHTML = `${tabs}<svg class="dvm-bub" viewBox="0 0 340 150" role="img" aria-label="Thị phần thương hiệu, diện tích bong bóng tỷ lệ thị phần">${svg}</svg><div class="dvm-lg">${legend}</div>
+    <div class="dvm-cap">% thị phần theo ${s.basis === 'value' ? 'giá trị' : 'sản lượng'} · ${esc(s.period)} · ${esc(s.source_name)}</div>`;
 }
 function microcharts(f, FSRC) {
-  if (!f) return `<div class="dvc-nap">${NA}</div>`;
+  if (!f) return `<div class="dvm-na dvm-pad">${NA}</div>`;
   const ps = f.ps, i0 = Math.max(0, ps.length - 8), qL = i => 'Q' + ps[i].slice(-1) + '/' + ps[i].slice(2, 4);
   const items = [
     ['Biên gộp', f.gm, '%', 'LN gộp ÷ doanh thu thuần', 'line', 'actual'], ['CPBH / doanh thu', f.sell, '%', 'Chi phí bán hàng ÷ doanh thu thuần', 'line', 'actual'],
     ['Biên LN HĐ cốt lõi', f.core, '%', '(LN gộp − CPBH − CPQL) ÷ doanh thu thuần', 'line', 'calculated'],
-    ['ROIC (TTM)', f.roic, '%', 'LN HĐ cốt lõi TTM × (1 − thuế suất hiệu dụng TTM) ÷ vốn đầu tư bình quân đầu–cuối kỳ; vốn đầu tư = vốn chủ + nợ vay − tiền − đầu tư ngắn hạn; thiếu khoản nào tính 0 với nợ dài hạn và đầu tư ngắn hạn', 'line', 'calculated'],
+    ['ROIC (TTM)', f.roic, '%', 'LN HĐ cốt lõi TTM × (1 − thuế suất hiệu dụng TTM) ÷ vốn đầu tư bình quân đầu–cuối kỳ; vốn đầu tư = vốn chủ + nợ vay − tiền − đầu tư ngắn hạn', 'line', 'calculated'],
     ['FCF (TTM)', f.fcf, 'tỷ đồng', 'FCF đơn giản = dòng tiền kinh doanh − CAPEX, cộng 4 quý; chưa điều chỉnh lãi vay nên không phải FCFF đầy đủ', 'bar', 'calculated']];
   return items.map(([lb, arr, unit, formula, kind, dtp]) => {
     const pts = []; for (let i = i0; i < ps.length; i++) pts.push([i, arr[i]]);
-    const ok = pts.filter(p => fin(p[1])); if (!ok.length) return `<div class="dvc-mc"><span class="dl">${lb}</span><b>${NA}</b></div>`;
-    const v = ok.map(p => p[1]), lo = Math.min(0, ...v), hi = Math.max(0, ...v), r = hi - lo || 1, X = i => 4 + (i - i0) * 92 / 7, Y = x => 4 + (1 - (x - lo) / r) * 28;
-    const g = kind === 'bar' ? ok.map(p => `<rect x="${(X(p[0]) - 4).toFixed(1)}" y="${Math.min(Y(p[1]), Y(0)).toFixed(1)}" width="8" height="${Math.max(1, Math.abs(Y(p[1]) - Y(0))).toFixed(1)}" fill="${p[1] >= 0 ? COL.s4 : COL.red}"/>`).join('') + `<line x1="0" x2="100" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="#cfd5e1" stroke-width=".6"/>`
-      : `<polyline points="${ok.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${COL.s4}" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>` + ok.map(p => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="1.6" fill="${COL.s4}"/>`).join('');
-    const l = ok.at(-1), id = tip(4, {t: lb + ' · ' + tk, v: nice(l[1]), u: unit, p: qL(l[0]) + ' (8 quý: ' + qL(i0) + ' – ' + qL(ps.length - 1) + ')', s: formula, src: FSRC, d: dtp});
-    return `<div class="dvc-mc" tabindex="0" data-tip="${id}"><span class="dl">${lb}</span><b>${nice(l[1])}<i>${unit === '%' ? '%' : unit}</i></b><svg viewBox="0 0 100 36" preserveAspectRatio="none">${g}</svg></div>`;
+    const ok = pts.filter(p => fin(p[1])); if (!ok.length) return `<div class="dvm-tile"><span class="dl">${lb}</span><b class="dvm-na">${NA}</b></div>`;
+    const v = ok.map(p => p[1]), lo = kind === 'bar' ? Math.min(0, ...v) : Math.min(...v), hi = kind === 'bar' ? Math.max(0, ...v) : Math.max(...v), r = hi - lo || 1, X = i => 4 + (i - i0) * 92 / 7, Y = x => 3 + (1 - (x - lo) / r) * 22;
+    const gph = kind === 'bar' ? ok.map(p => `<rect x="${(X(p[0]) - 4).toFixed(1)}" y="${Math.min(Y(p[1]), Y(0)).toFixed(1)}" width="8" height="${Math.max(1, Math.abs(Y(p[1]) - Y(0))).toFixed(1)}" fill="${p[1] >= 0 ? COL.navy : COL.red}"/>`).join('')
+      : `<polyline points="${ok.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${COL.navy}" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+    const l = ok.at(-1), prev = ok.find(p => p[0] === l[0] - 4), d = prev ? l[1] - prev[1] : null;
+    const id = tip('C', {t: lb + ' · ' + tk, v: nice(l[1]), u: unit, p: qL(l[0]) + ' (8 quý: ' + qL(i0) + ' – ' + qL(ps.length - 1) + ')', s: formula, src: FSRC, d: dtp});
+    return `<div class="dvm-tile" tabindex="0" data-tip="${id}"><span class="dl">${lb}</span><b>${nice(l[1])}<i>${unit === '%' ? '%' : ' ' + unit}</i></b><span class="dvm-yoy${d > 0 ? ' up' : d < 0 ? ' dn' : ''}">${fin(d) ? (unit === '%' ? sg(d, 1) + ' điểm %' : sg(prev[1] ? d / Math.abs(prev[1]) * 100 : null, 1) + '%') + ' svck' : qL(l[0])}</span><svg class="dvm-spk" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">${gph}</svg></div>`;
   }).join('');
 }
 
-/* ---------- Khung chung, tooltip, nguồn ---------- */
-const HEAD = [[1, 'NGUYÊN LIỆU', COL.s1], [2, 'SẢN XUẤT & SẢN PHẨM', COL.s2], [3, 'PHÂN PHỐI & TIÊU DÙNG', COL.s3], [4, 'ĐỘNG LỰC LỢI NHUẬN', COL.s4]];
+/* ---------- Khung, tương tác ---------- */
+const GUIDE = 'Bấm một khâu để xem số liệu và các khâu liên quan; bấm một loại sản phẩm để xem cơ cấu doanh thu và thị phần phân khúc; rê chuột để làm nổi luồng liên quan; Esc để bỏ chọn.';
 function mount(root) {
-  Object.values(STAGE_SRC).forEach(m => m.clear());
-  const body = [stage1, stage2, stage3, stage4].map(f => { try { return f(); } catch (e) { console.error('dairy-chain', e); return `<div class="dvc-nap">${NA}</div>`; } });
-  root.innerHTML = `<div class="dvc-flow">${HEAD.map(([n, t, c], i) => `<section class="dvc-st dvc-s${n}" style="--sc:${c}"><div class="dvc-h"><b>${String(n).padStart(2, '0')}</b><span>${t}</span></div><div class="dvc-b" id="dvc-b${n}">${body[i]}</div></section>`).join('')}</div>
+  const F = W().F, FSRC = [F.source || 'BCTC hợp nhất theo quý', F.url || 'https://api-finfo.vndirect.com.vn/v4/financial_statements'];
+  const st = {off: new Set(), pin: null, W: 0};
+  root.innerHTML = `<div class="dvm-ctl" role="group" aria-label="Lớp luồng">${Object.entries(FLOW).map(([k, v]) => `<button type="button" data-layer="${k}" aria-pressed="true"><i class="dvm-k-${k}"></i>${v[0]}<small>${v[1]}</small></button>`).join('')}<button type="button" class="dvm-reset">Đặt lại</button>
+      <span class="dvm-sel" role="group" aria-label="Doanh nghiệp ở luồng giá trị và panel tài chính"><small>Luồng giá trị &amp; tài chính</small>${TICKERS.map(t => `<button type="button" data-t="${t}" aria-pressed="${t === tk}">${t}</button>`).join('')}</span></div>
+    <div class="dvm-wrap"><div class="dvm-scroll"></div></div>
+    <div class="dvm-detail" aria-live="polite"><span class="muted">${GUIDE}</span></div>
+    <div class="dvm-panels"><section><h5>Giá &amp; chỉ số đầu vào</h5><div class="dvm-grid3" id="dvm-p1"></div></section><section><h5>Thị phần theo giá trị</h5><div id="dvm-p2"></div></section><section><h5>Hiệu quả tài chính &amp; vận hành · <span id="dvm-tk">${tk}</span></h5><div class="dvm-grid3" id="dvm-p3"></div></section></div>
     <div class="dvc-tip" role="tooltip" hidden></div>`;
   root.dataset.ok = '1';
+  const scroll = root.querySelector('.dvm-scroll'), det = root.querySelector('.dvm-detail');
+  let s = null, E = [];
+  const panels = () => {
+    SRC.C.clear();
+    root.querySelector('#dvm-p1').innerHTML = [['wmp', 'WMP', COL.red, 'USD/t'], ['smp', 'SMP', COL.plum, 'USD/t'], ['whey', 'Whey', COL.slate, 'USD/lb'], ['corn', 'Ngô', COL.green, '¢/bu'], ['soymeal', 'Khô đậu nành', COL.gold, 'USD/t'], ['usdvnd', 'USD/VND', COL.navy, '']].map(([k, l, c, u]) => tile(series(k), l, c, u)).join('');
+    bubbles(root.querySelector('#dvm-p2'));
+    root.querySelector('#dvm-p3').innerHTML = microcharts(fn(), FSRC); root.querySelector('#dvm-tk').textContent = tk;
+  };
+  const render = Wd => {
+    st.W = Wd; SRC.A.clear(); SRC.B.clear(); Object.keys(TIP).forEach(k => delete TIP[k]);
+    const f = fn(), VR = valueRow(f, FSRC); VR.q = f?.q;
+    const r = svgFor(Wd, model(), VR); E = r.E; scroll.innerHTML = r.svg; s = scroll.querySelector('svg');
+    st.off.forEach(k => s.classList.add('dvm-off-' + k)); panels(); refreshSrc(root); if (st.pin) applyHl(st.pin);
+  };
+  const width = () => { const cw = Math.floor(scroll.clientWidth || 0); return cw ? Math.min(2200, Math.max(1040, cw)) : 1280; };
+  const fitW = () => { if (!root.isConnected || !scroll.clientWidth) return; const w = width(); if (Math.abs(w - st.W) >= 6) render(w); };
+  // highlight
+  const nb = id => { const set = new Set([id]);
+    const addN = x => { E.forEach(e => { if (e.a === x) set.add(e.b); if (e.b === x) set.add(e.a); }); (REL[x] || []).forEach(y => set.add(y)); Object.entries(REL).forEach(([k, v]) => { if (v.includes(x)) set.add(k); }); };
+    addN(id); if (id.startsWith('ch_')) { set.add('dist'); addN('dist'); } if (set.has('dist')) CHS.forEach(c => set.add(c)); if (set.has('cons')) ['cu_kids', 'cu_family', 'cu_adult', 'cu_senior', 'cu_abroad'].forEach(c => set.add(c));
+    if (id.startsWith('cu_')) { set.add('dist'); CHS.forEach(c => set.add(c)); } return set; };
+  const clearHl = () => { if (!s) return; s.classList.remove('dvm-focus'); s.querySelectorAll('.hl').forEach(n => n.classList.remove('hl')); };
+  const applyHl = id => { clearHl(); if (!s || !id) return; const set = nb(id); s.classList.add('dvm-focus');
+    s.querySelectorAll('[data-id]').forEach(n => n.classList.toggle('hl', set.has(n.dataset.id)));
+    s.querySelectorAll('.dvm-e').forEach(e => e.classList.toggle('hl', (set.has(e.dataset.a) && set.has(e.dataset.b)) || (e.dataset.a === id || e.dataset.b === id) || (id.startsWith('cu_') && e.dataset.b === 'cons') || (id.startsWith('ch_') && (e.dataset.a === 'dist' || e.dataset.b === 'dist')))); };
+  const nodeOf = el => el.closest?.('[data-id]');
+  scroll.addEventListener('mouseover', e => { const n = nodeOf(e.target); if (n && !st.pin) applyHl(n.dataset.id); });
+  scroll.addEventListener('mouseleave', () => { if (!st.pin) clearHl(); });
+  scroll.addEventListener('click', e => { const n = nodeOf(e.target); if (!n) { st.pin = null; clearHl(); det.innerHTML = `<span class="muted">${GUIDE}</span>`; return; }
+    const id = n.dataset.id; st.pin = st.pin === id ? null : id; applyHl(st.pin);
+    if (!st.pin) { det.innerHTML = `<span class="muted">${GUIDE}</span>`; return; }
+    const o = TIP[n.dataset.tip]; det.innerHTML = o ? detailHtml(o, nb(id)) : `<span class="muted">${GUIDE}</span>`;
+    if (SEG_OF[id] && (W().C.market_share?.segments || []).some(x => x.key === SEG_OF[id])) { shareKey = SEG_OF[id]; bubbles(root.querySelector('#dvm-p2')); refreshSrc(root); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && st.pin) { st.pin = null; clearHl(); det.innerHTML = `<span class="muted">${GUIDE}</span>`; } });
+  const detailHtml = (o, set) => { const src = o.srcs && !o.src ? o.srcs : (o.src ? [o.src] : []), links = src.filter(x => x && x[0]).map(([n, u]) => u && /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n)).join('; ');
+    const rel = [...set].map(x => s.querySelector(`[data-id="${x}"] .dvm-t`)?.textContent).filter(Boolean).slice(1, 9);
+    return `<div class="dvm-dh"><b>${esc(o.t)}</b><span>${esc(o.v ?? NA)} ${esc(o.u || '')}${fin(o.yoy) ? ' · ' + sg(o.yoy, 1) + '% svck' : ''}${o.p ? ' · ' + esc(o.p) : ''}</span></div>${o.s ? `<div class="dvm-dl">${esc(o.s)}</div>` : ''}${o.f ? `<div class="dvm-dl">Công thức: ${esc(o.f)}</div>` : ''}${rel.length ? `<div class="dvm-rel">${rel.map(t => `<em>${esc(t)}</em>`).join('')}</div>` : ''}${links ? `<div class="dvm-dl">Nguồn: ${links}${o.d ? ' · ' + esc(TYPE[o.d] || '') : ''}</div>` : ''}`; };
+  // điều khiển
+  root.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); on ? st.off.delete(b.dataset.layer) : st.off.add(b.dataset.layer); s?.classList.toggle('dvm-off-' + b.dataset.layer, !on); }));
+  root.querySelector('.dvm-reset').addEventListener('click', () => { st.off.clear(); st.pin = null; root.querySelectorAll('[data-layer]').forEach(b => b.setAttribute('aria-pressed', 'true')); Object.keys(FLOW).forEach(k => s?.classList.remove('dvm-off-' + k)); clearHl(); det.innerHTML = `<span class="muted">${GUIDE}</span>`; });
+  root.querySelector('.dvm-sel').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b) return; tk = b.dataset.t; root.querySelectorAll('.dvm-sel button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(st.W || width()); });
+  root.querySelector('#dvm-p2').addEventListener('click', e => { const b = e.target.closest('.dvm-tabs button'); if (b) { shareKey = b.dataset.k; bubbles(root.querySelector('#dvm-p2')); refreshSrc(root); } });
   const card = root.closest('.card');
-  if (card) { card.querySelectorAll(':scope>.pw-src').forEach(n => n.remove()); const sd = document.createElement('div'); sd.className = 'dvc-src'; card.append(sd); }
-  bubbles(root.querySelector('#dvc-bub')); refreshSrc(root);
-  const rebuild4 = () => { Object.values(STAGE_SRC)[3].clear(); root.querySelector('#dvc-b4').innerHTML = stage4(); refreshSrc(root); };
-  root.querySelector('#dvc-b4').addEventListener('click', e => { const b = e.target.closest('.dvc-sel button'); if (b) { tk = b.dataset.t; rebuild4(); } });
+  if (card) { card.querySelectorAll(':scope>.pw-src').forEach(n => n.remove()); if (!card.querySelector(':scope>.dvc-src')) { const sd = document.createElement('div'); sd.className = 'dvc-src'; card.append(sd); } }
+  render(width());
+  if (window.ResizeObserver) new ResizeObserver(fitW).observe(scroll);
+  if (window.IntersectionObserver) new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) fitW(); }).observe(scroll);
+  [600, 1800, 4000].forEach(ms => setTimeout(fitW, ms));
   wireTip(root);
 }
 function refreshSrc(root) {
   const s = (root.closest('.card') || root).querySelector('.dvc-src'); if (!s) return;
-  const t = document.createElement('div'); t.innerHTML = [1, 2, 3, 4].map(n => { const m = STAGE_SRC[n]; return m.size ? `<span><em style="background:${HEAD[n - 1][2]}">${String(n).padStart(2, '0')}</em>${dedupe(m).map(([u, nm]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(String(nm).split(/[;(]/)[0].trim() || u)}</a>`).join('; ')}</span>` : ''; }).join('');
-  s.innerHTML = '<b>Nguồn:</b>' + t.innerHTML;
+  const lab = {A: 'Sơ đồ', B: 'Luồng giá trị', C: 'Panel'};
+  s.innerHTML = '<b>Nguồn:</b>' + Object.entries(SRC).map(([k, m]) => m.size ? `<span><em>${lab[k]}</em>${dedupe(m).map(([u, nm]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(String(nm).split(/[;(]/)[0].trim() || u)}</a>`).join('; ')}</span>` : '').join('');
 }
 function wireTip(root) {
-  const box = root.querySelector('.dvc-tip'); let hideT = 0, pinned = null;
+  const box = root.querySelector('.dvc-tip'); let hideT = 0;
   const fill = o => {
     const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
     const src = o.srcs && !o.src ? o.srcs : (o.src ? [o.src] : []);
-    const links = src.filter(s => s[0]).map(([n, u]) => u && /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n)).join('; ');
-    box.innerHTML = `<b>${esc(o.t)}</b><div class="v">${esc(o.v ?? NA)} <i>${esc(o.u || '')}</i>${fin(o.yoy) ? `<span class="${o.yoy >= 0 ? 'up' : 'dn'}"> ${sg(o.yoy, 1)}% YoY</span>` : ''}</div><dl>${row('Kỳ', esc(o.p || ''))}${row('Phạm vi', esc(o.s || ''))}${row('Công thức', esc(o.f || ''))}${row('Loại số liệu', esc(TYPE[o.d] || ''))}${row('Nguồn', links)}</dl>`;
+    const links = src.filter(x => x && x[0]).map(([n, u]) => u && /^https:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>` : esc(n)).join('; ');
+    box.innerHTML = `<b>${esc(o.t)}</b><div class="v">${esc(o.v ?? NA)} <i>${esc(o.u || '')}</i>${fin(o.yoy) ? `<span class="${o.yoy >= 0 ? 'up' : 'dn'}"> ${sg(o.yoy, 1)}% svck</span>` : ''}</div><dl>${row('Kỳ', esc(o.p || ''))}${row('Phạm vi', esc(o.s || ''))}${row('Công thức', esc(o.f || ''))}${row('Loại số liệu', esc(TYPE[o.d] || ''))}${row('Nguồn', links)}</dl>`;
   };
   const show = el => {
     clearTimeout(hideT); const o = TIP[el.dataset.tip]; if (!o) return; fill(o); box.hidden = false;
@@ -419,14 +441,13 @@ function wireTip(root) {
     x = Math.max(4, Math.min(r.width - bw - 4, x)); if (e.bottom + bh + 12 > innerHeight && e.top - r.top - bh - 8 > 0) y = e.top - r.top - bh - 8;
     box.style.left = x + 'px'; box.style.top = y + 'px';
   };
-  const hide = () => { hideT = setTimeout(() => { if (!pinned) box.hidden = true; }, 160); };
-  root.addEventListener('mouseover', e => { const el = e.target.closest('[data-tip]'); if (el && root.contains(el)) { pinned = null; show(el); } });
+  const hide = () => { hideT = setTimeout(() => { box.hidden = true; }, 160); };
+  root.addEventListener('mouseover', e => { const el = e.target.closest('[data-tip]'); if (el && root.contains(el) && el.dataset.tip) show(el); });
   root.addEventListener('mouseout', e => { if (e.target.closest('[data-tip]')) hide(); });
-  root.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) show(el); });
+  root.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el && el.dataset.tip) show(el); });
   root.addEventListener('focusout', hide);
   box.addEventListener('mouseenter', () => clearTimeout(hideT)); box.addEventListener('mouseleave', hide);
-  root.addEventListener('click', e => { const el = e.target.closest('[data-tip]'); if (el && !el.closest('a[href^="#"]') && !e.target.closest('.dvc-tabs,.dvc-sel')) { pinned = el; show(el); } else if (!e.target.closest('.dvc-tip')) { pinned = null; box.hidden = true; } });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { pinned = null; box.hidden = true; } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') box.hidden = true; });
 }
 
 /* ---------- Gắn vào host khi trang đã dựng ---------- */
