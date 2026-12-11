@@ -24,7 +24,7 @@
 <script src="../data/retail-public-data.js?v=bd57936d56a2" defer></script>
 <script src="app/sector-visuals.js?v=0d8667f742c6" defer></script>
 <script src="../data/company-quarterly.js?v=d311d437efa4" defer></script>
-<script src="app/dairy-config.js?v=99aa8b94d756" defer></script>
+<script src="app/dairy-config.js?v=f8635d515ae5" defer></script>
 <script src="../data/dairy-supply.js?v=24a8cd810f75" defer></script>
 <script src="app/dairy-supply.js?v=c3ab1768b54f" defer></script>
 <script src="../data/dairy-market.js?v=b2c38326e0a8" defer></script>
@@ -44,6 +44,8 @@
 <script src="../data/company-comparison.js?v=acf0532ac83f" defer></script>
 <script src="../data/dairy-manual.js?v=4df6548659b2" defer></script>
 <script src="../data/dairy-financials.js?v=ac3b7fc21e81" defer></script>
+<script src="../data/dairy-chain.js?v=2ddb0d49457a" defer></script>
+<script src="app/dairy-chain.js?v=16a069cc29a6" defer></script>
 <script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
 <script src="../data/consensus-dairy.js?v=3e19a8557335" defer></script>
 <script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
@@ -114,6 +116,7 @@
 <link rel="stylesheet" href="app/dairy-supply.css?v=2f7f29d31dc9">
 <link rel="stylesheet" href="app/dairy-market.css?v=f4e99d518f91">
 <link rel="stylesheet" href="app/dairy-overview.css?v=9433bfebc880">
+<link rel="stylesheet" href="app/dairy-chain.css?v=1f431ac470a6">
 <link rel="stylesheet" href="app/policy-monitor.css?v=a9b92c44bafc">
 <link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
 <script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
@@ -154,7 +157,7 @@
     <div class="supply-pane" id="supply-world"></div><div class="supply-pane" id="supply-vietnam"></div>
       <div class="card" data-block-id="sua-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
         <div class="chart-title">Chuỗi giá trị ngành sữa</div>
-        <div class="chart-sub">đầu vào → quy trình sản xuất → đầu ra</div>
+        <div class="chart-sub">nguyên liệu → sản xuất → phân phối → động lực lợi nhuận</div>
         <div id="chDairyChain"></div>
       </div>
       <div class="card" data-block-id="sua-10" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">

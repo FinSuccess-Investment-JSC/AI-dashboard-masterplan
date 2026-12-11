@@ -1,0 +1,173 @@
+{
+ "note": "Vai trò null = chưa có nguồn mở được (N/A). IDP và Nestlé VN không có bản ghi vì chưa tìm được nguồn.",
+ "players": [
+  {
+   "id": "vnm",
+   "name": "Vinamilk",
+   "ticker": "VNM",
+   "color": "#2938A8",
+   "roles": {
+    "farm_owned": true,
+    "farm_linked": true,
+    "procurement": true
+   },
+   "products": [
+    "liquid",
+    "powder",
+    "yogurt",
+    "condensed",
+    "butter_cheese",
+    "other"
+   ],
+   "channels": [
+    "gt",
+    "mt",
+    "specialty",
+    "ecom",
+    "export"
+   ],
+   "role_note": "39.500 bò tại 15 trang trại; nông hộ liên kết; tổng đàn trên 130.000 con",
+   "source_name": "Vinamilk, Báo cáo thường niên 2025, tr.38-39 (qua WiData)",
+   "source_url": "https://mcp.widata.vn/nguon/AfDxCu8oJmyHVrEjWZ--6g",
+   "quote": "Với đàn bò sữa trên 130.000 con trong đó 39.500 con bò sữa đang được nuôi tại 15 Trang trại hiện đại, công nghệ cao trực thuộc Vinamilk và Mộc Châu Milk ... Tổng lượng sữa tươi nguyên liệu cung cấp cho các nhà máy sản xuất của Vinamilk năm 2025 đạt 410.000 tấn.",
+   "products_source": {
+    "source_name": "Vinamilk, Báo cáo thường niên 2025, tr.46 (qua WiData)",
+    "source_url": "https://mcp.widata.vn/nguon/AYvyCu8oLq1RI6VOC6jLUw",
+    "quote": "Vinamilk tiếp tục khẳng định hình ảnh “thương hiệu quốc dân” với sự phục hồi tích cực của ngành hàng sữa nước và vị thế dẫn đầu tuyệt đối trong phân khúc sữa đặc ... sữa chua uống Probi ... kem Gelato ... sữa hạt và sữa bột"
+   },
+   "products_butter_cheese_source": {
+    "source_name": "Vinamilk, Báo cáo thường niên 2025, tr.44 (qua WiData)",
+    "source_url": "https://mcp.widata.vn/nguon/AYLyCu8oLMUjQr2zMdtILQ",
+    "quote": "dây chuyền phô mai Lollipop tại nhà máy sữa Trường Thọ ... dây chuyền đóng gói bơ 100gr/200gr tại nhà máy sữa Tiên Sơn ... dây chuyền rót phô mai tam giác số 2"
+   },
+   "channels_source": {
+    "source_name": "MAS, báo cáo VNM 08/11/2022, tr.2-3 (qua WiData)",
+    "source_url": "https://mcp.widata.vn/nguon/AZWQrQG9uAICSWyax5_vCp5f",
+    "quote": "VNM dự kiến mở thêm 120 cửa hàng chuỗi Giấc mơ sữa Việt ... kênh hiện đại đang là động lực tăng trưởng chính ... lên kế hoạch tăng trưởng mạnh kênh thương mại điện tử ... nâng tổng số thị trường xuất khẩu lũy kế lên 57 quốc gia",
+    "period": "2022"
+   },
+   "channels_note": "gt/mt: mở rộng kênh truyền thống 250.000 điểm bán lẻ (cuối 2021) và kênh hiện đại; b2b không có nguồn",
+   "last_verified": "2026-12-11"
+  },
+  {
+   "id": "mcm",
+   "name": "Mộc Châu Milk",
+   "ticker": "MCM",
+   "color": "#59C5C8",
+   "roles": {
+    "farm_owned": true,
+    "farm_linked": null,
+    "procurement": null
+   },
+   "products": [],
+   "channels": [],
+   "role_note": "Trang trại Mộc Châu thuộc 39.500 bò hệ thống Vinamilk+MCM",
+   "source_name": "Vinamilk, Báo cáo thường niên 2025, tr.38-39 (qua WiData)",
+   "source_url": "https://mcp.widata.vn/nguon/AfDxCu8oJmyHVrEjWZ--6g",
+   "quote": "39.500 con bò sữa đang được nuôi tại 15 Trang trại hiện đại, công nghệ cao trực thuộc Vinamilk và Mộc Châu Milk",
+   "note": "Chưa có nguồn mở được cho nhóm sản phẩm, kênh, thu mua nông hộ của MCM -> N/A",
+   "last_verified": "2026-12-11"
+  },
+  {
+   "id": "th",
+   "name": "TH true MILK",
+   "ticker": null,
+   "color": "#27af95",
+   "roles": {
+    "farm_owned": true,
+    "farm_linked": null,
+    "procurement": null
+   },
+   "products": [
+    "liquid",
+    "yogurt"
+   ],
+   "channels": [
+    "specialty",
+    "export"
+   ],
+   "role_note": "Đàn tập trung hơn 73.000 bò; chuỗi cửa hàng TH true mart",
+   "source_name": "VCCI, TH true MILK và năm của những dấu ấn tự hào",
+   "source_url": "https://www.vcci.com.vn/en/news/th-true-milk-va-nam-cua-nhung-dau-an-tu-hao",
+   "quote": "Tính đến cuối năm 2025, TH đã sở hữu đàn bò sữa chăn nuôi tập trung hơn 73.000 con. ... Chuỗi cửa hàng TH true mart ghi nhận doanh số vượt trội so với các năm, tiếp tục được mở rộng trên toàn quốc. ... Từ năm 2025, thương hiệu sữa tươi sạch TH true MILK đã hiện diện tại Liên bang Nga.",
+   "note": "Bài chỉ nêu sữa tươi và sữa chua; không có nguồn bơ/phô mai/bột; thu mua nông hộ: bài không nêu",
+   "last_verified": "2026-12-11"
+  },
+  {
+   "id": "nutifood",
+   "name": "Nutifood",
+   "ticker": null,
+   "color": "#d1583f",
+   "roles": {
+    "farm_owned": true,
+    "farm_linked": null,
+    "procurement": null
+   },
+   "products": [],
+   "channels": [
+    "export"
+   ],
+   "role_note": "Sở hữu Trang trại Bò sữa NutiMilk 6S",
+   "source_name": "Nutifood, Về chúng tôi",
+   "source_url": "https://www.nutifood.com.vn/ve-chung-toi",
+   "quote": "Chúng tôi sở hữu Trang trại Bò sữa NutiMilk 6S ... Đến nay, sản phẩm của Nutifood đã có mặt tại khắp các châu lục",
+   "note": "Trang không nêu nhóm sản phẩm, kênh trong nước, liên kết/thu mua -> N/A",
+   "last_verified": "2026-12-11"
+  },
+  {
+   "id": "hnm",
+   "name": "Hanoimilk",
+   "ticker": "HNM",
+   "color": "#c29100",
+   "roles": {
+    "farm_owned": false,
+    "farm_linked": null,
+    "procurement": null
+   },
+   "products": [
+    "yogurt",
+    "liquid",
+    "powder"
+   ],
+   "channels": [
+    "b2b",
+    "export"
+   ],
+   "role_note": "Dự án trồng cỏ nuôi bò tại Mê Linh; nhận gia công",
+   "source_name": "Hanoimilk, Báo cáo thường niên 2025, tr.9 (qua WiData)",
+   "source_url": "https://mcp.widata.vn/nguon/AbnmA9UuCdGAf_FkOfH2-w",
+   "quote": "các trụ cột tăng trưởng chính gồm: (1) Sữa chua, (2) Sữa UHT và các sản phẩm từ sữa, (3) Sữa bột công thức. ... công suất 190 triệu lít sữa/năm để phục vụ bán hàng trong nước, xuất khẩu và gia công cho các đối tác trong nước và quốc tế. ... Dự án trồng cỏ nuôi bò sữa tự nhiên tại xã Văn Khê và xã Hoàng Kim, Mê Linh, Hà Nội",
+   "note": "farm_owned=false: trang trại mới ở mức dự án trồng cỏ, chưa nêu đàn bò",
+   "last_verified": "2026-12-11"
+  },
+  {
+   "id": "fc",
+   "name": "FrieslandCampina Việt Nam",
+   "ticker": null,
+   "color": "#6b7686",
+   "roles": {
+    "farm_owned": null,
+    "farm_linked": true,
+    "procurement": null
+   },
+   "products": [
+    "liquid",
+    "powder",
+    "yogurt",
+    "condensed"
+   ],
+   "channels": [],
+   "role_note": "Hơn 2.500 hộ nuôi bò sữa đối tác (đến 2020)",
+   "source_name": "VietnamPlus, Phát triển bền vững - kim chỉ nam cho thành công của FrieslandCampina (18/01/2022)",
+   "source_url": "https://www.vietnamplus.vn/phat-trien-ben-vung-kim-chi-nam-cho-thanh-cong-cua-frieslandcampina/768943.vnp",
+   "quote": "đến năm 2020, mô hình \"đại gia đình nông dân\" đã được lan tỏa tại Việt Nam với hơn 2.500 hộ nuôi bò sữa tham gia.",
+   "products_source": {
+    "source_name": "FrieslandCampina Careers, Thương hiệu Cô Gái Hà Lan",
+    "source_url": "https://careers.frieslandcampina.com/index.php/vnm/vi/page/brands",
+    "quote": "Thương hiệu Cô Gái Hà Lan bao gồm một loạt các sản phẩm sữa ngon cho toàn bộ gia đình. (tóm lược phần còn lại của đoạn: từ sữa bột đến sữa đầy đủ chất béo, sữa chua, đồ uống sữa chua, sữa đặc có đường)"
+   },
+   "note": "Bài không nói có thu mua sữa hay sở hữu trang trại; kênh: không có nguồn",
+   "last_verified": "2026-12-11"
+  }
+ ]
+}
