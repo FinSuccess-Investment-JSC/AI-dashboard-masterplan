@@ -327,7 +327,7 @@ function map(host, ctx) {
 }
 
 /* ===================== Module 01 · chuỗi giá trị theo công nghệ (0.2) ===================== */
-// 02/12/2026: bốn công đoạn Nguồn đầu vào → Sản xuất điện → Huy động → Bán điện & thanh toán; bấm công đoạn đổi ô số và biểu đồ bên dưới.
+// 02/12/2026: bốn công đoạn Nguồn đầu vào → Sản xuất điện → Huy động → Bán điện & thanh toán (than, khí, LNG bỏ Sản xuất điện từ 11/12/2026, còn ba); bấm công đoạn đổi ô số và biểu đồ bên dưới.
 // Chỉ dựng chỉ tiêu có dữ liệu; công đoạn chưa có chuỗi công khai hiện mờ, không bấm được. Không văn bản phân tích, không thanh kéo giả định.
 const STAGES = [['in', 'Nguồn đầu vào'], ['make', 'Sản xuất điện'], ['run', 'Huy động'], ['sell', 'Bán điện & thanh toán']];
 function tech(host, ctx, id0, stage0) {
@@ -344,22 +344,20 @@ function tech(host, ctx, id0, stage0) {
   const cf = (gwh, mw, days, note) => fin(gwh) && fin(mw) && mw > 0 && days ? K('Hệ số công suất (ước)', nf(gwh * 1000 / (mw * 24 * days) * 100, 1), '%', note) : null;
   const fmpK = [K('FMP', nf(fmpLast?.fmp, 0), 'đ/kWh', fmpLast ? ml(fmpLast.period) : ''), K('FMP so cùng kỳ', fmpLast && fmpLy ? pc((fmpLast.fmp / fmpLy.fmp - 1) * 100) : null, '', fmpLast ? ml(fmpLast.period) : ''),
     K('FMP bình quân từ đầu năm', fmpYtd ? nf(fmpYtd.cur, 0) : null, 'đ/kWh', fmpYtd ? fmpYtd.n + ' tháng' : '')];
-  const fx = fxLast?.[1]?.v, coalCost = () => { const w = wbLast('coal_au'), f = w && fxm.get(w.date.slice(0, 7))?.v; return w && f && FP.HR_COAL ? [w.coal_au * f / 1000 * FP.HR_COAL / FP.HHV_NC, w.date.slice(0, 7)] : null; };
-  const lngCost = () => { const w = wbLast('lng_japan'), f = w && fxm.get(w.date.slice(0, 7))?.v; return w && f && FP.HR_GAS ? [(w.lng_japan + FP.FEE_USD) * FP.HR_GAS / 1e6 * f, w.date.slice(0, 7)] : null; };
-  const domCoal = FP.COAL_DOM ? FP.COAL_DOM / 1000 * FP.HR_COAL / FP.HHV_DOM : null, domGas = FP.GAS_USD ? (FP.GAS_USD + FP.FEE_USD) * FP.HR_GAS / 1e6 * FP.FX_QD : null;
+  const fx = fxLast?.[1]?.v; // chi phí nhiên liệu/kWh ước tính bỏ cùng bước Sản xuất điện (11/12/2026)
   const S = id => SUM[id] || {};
   const reYtd = k => { const v = k === 'wind' ? D.ytdWind : D.ytdSolar; return v; };
   const CFG = {
     coal: {in: {sub: 'Than nội (TKV), than nhập', k: [coal3 && K('Than Newcastle', nf(coal3.now, 1), 'USD/tấn', `${dm(coal3.date)} · ${pc(coal3.pct)} 3 tháng`), K('Than Úc (World Bank)', nf(wbLast('coal_au')?.coal_au, 1), 'USD/tấn', wbLast('coal_au') ? ms(wbLast('coal_au').date.slice(0, 7)) : ''), K('Than nội (mốc khung giá)', nf(FP.COAL_DOM, 0), 'đ/tấn', 'tham số 2026'), K('Nhiệt trị than nhập (tham số)', nf(FP.HHV_NC, 0), 'kcal/kg', 'QĐ 1692/QĐ-BCT')], c: ['coal_price', 'coal_nc']},
-      make: {sub: 'Lò hơi, tua bin', k: [K('Suất hao nhiệt (tham số)', nf(FP.HR_COAL, 1), 'kcal/kWh', 'QĐ 1692/QĐ-BCT'), coalCost() && K('Chi phí than nhập/kWh (ước)', nf(coalCost()[0], 0), 'đ/kWh', ms(coalCost()[1])), K('Chi phí than nội/kWh (ước)', nf(domCoal, 0), 'đ/kWh', 'mốc 2026')], c: ['coal_cost']},
+      make: null, // bỏ bước Sản xuất điện (11/12/2026, người dùng)
       run: {sub: 'NSMO huy động theo bản chào', k: [share('coal'), out('coal'), yoy3('coal'), cf(Y?.get('coal')?.cur, capOf(0), Y?.n, 'công suất đặt EVN cuối 2025')], c: ['coal_out', 'coal_share']},
       sell: {sub: 'PPA, Qc + thị trường', k: [...fmpK, K('Qc tham chiếu', CFG_QC('coal'), '%', 'tỷ lệ sản lượng hợp đồng')], c: ['fmp_trend']}},
     gas: {in: {sub: 'Khí mỏ Nam Côn Sơn, Cửu Long, PM3-CAA', k: [K('Giá khí (tham số khung giá)', nf(FP.GAS_USD, 2), 'USD/MMBtu', 'QĐ 1882/QĐ-BCT'), K('Cước vận chuyển (tham số)', nf(FP.FEE_USD, 2), 'USD/MMBtu', 'QĐ 1882/QĐ-BCT'), ...gasSupplyK()], c: ['gas_supply']},
-      make: {sub: 'Tua bin khí chu trình hỗn hợp', k: [K('Suất hao nhiệt (tham số)', nf(FP.HR_GAS, 0), 'BTU/kWh', 'QĐ 1882/QĐ-BCT'), K('Chi phí khí/kWh (ước)', nf(domGas, 0), 'đ/kWh', 'theo tham số khung giá')], c: ['gas_cost']},
+      make: null, // bỏ bước Sản xuất điện (11/12/2026, người dùng)
       run: {sub: 'NSMO huy động', k: [share('gas'), out('gas'), yoy3('gas'), K('Công suất trong danh sách', nf(S('gas').op_mw, 0), 'MW', 'đang vận hành')], c: ['gas_out']},
       sell: {sub: 'PPA, Qc + thị trường', k: [...fmpK, K('Qc tham chiếu', CFG_QC('gas'), '%', 'tỷ lệ sản lượng hợp đồng')], c: ['fmp_trend']}},
     lng: {in: {sub: 'LNG nhập khẩu', k: [jkm3 && K('LNG JKM (quốc tế)', nf(jkm3.now, 2), 'USD/MMBtu', `${dm(jkm3.date)} · ${pc(jkm3.pct)} 3 tháng`), K('LNG Nhật (World Bank)', nf(wbLast('lng_japan')?.lng_japan, 2), 'USD/MMBtu', wbLast('lng_japan') ? ms(wbLast('lng_japan').date.slice(0, 7)) : ''), K('Tỷ giá', nf(fx, 0), 'VND/USD', fxLast ? ms(fxLast[0]) : '')], c: ['lng_price', 'lng_wb']},
-      make: {sub: 'Tái hóa khí → tua bin', k: [lngCost() && K('Chi phí LNG/kWh (ước)', nf(lngCost()[0], 0), 'đ/kWh', ms(lngCost()[1])), K('Cước, tái hóa (tham số khí nội)', nf(FP.FEE_USD, 2), 'USD/MMBtu', 'QĐ 1882/QĐ-BCT'), K('Suất hao nhiệt (tham số)', nf(FP.HR_GAS, 0), 'BTU/kWh', '')], c: ['lng_buildup']},
+      make: null, // bỏ bước Sản xuất điện (11/12/2026, người dùng)
       run: {sub: 'NSMO huy động', k: [K('Công suất vận hành', nf(S('lng').op_mw, 0), 'MW', 'Nhơn Trạch 3&4'), K('Đang xây dựng', nf(S('lng').con_mw, 0), 'MW', 'danh sách dự án'), share('gas')].map(x => x && x.l === 'Tỷ trọng sản lượng' ? {...x, l: 'Tỷ trọng khí, dầu & LNG', s: (x.s || '') + ' · EVN gộp'} : x), c: ['gas_out', 'lng_status']},
       sell: {sub: 'PPA, cơ chế giá LNG', k: [...fmpK.slice(0, 2), K('Trần khung giá LNG', nf((POL.price_frameworks || []).find(f => /^LNG/.test(f.label))?.ceiling, 0), 'đ/kWh', (POL.price_frameworks || []).find(f => /^LNG/.test(f.label))?.decision)], c: ['fmp_trend']}},
     hydro: {in: {sub: 'Mưa, nước về hồ', k: [oni?.length && K('ONI', sg(oni.at(-1).oni, 2), '°C', oni.at(-1).season + ' ' + oni.at(-1).year), D.inflow.filter(x => x.med != null).at(-1) && K('Nước về so TB 5 năm', pc(D.inflow.filter(x => x.med != null).at(-1).med, 0), '', ml(D.inflow.filter(x => x.med != null).at(-1).m))], c: ['oni', 'inflow']},
@@ -386,11 +384,11 @@ function tech(host, ctx, id0, stage0) {
     const headK = [t.mix === 'wind' ? K('Tỷ trọng từ đầu năm', nf(D.share.wind, 1), '%', '') : t.mix === 'solar' ? K('Tỷ trọng từ đầu năm', nf(D.share.solar, 1), '%', '') : K('Tỷ trọng từ đầu năm', nf(Y?.get(t.mix)?.shareCur, 1), '%', t.id === 'gas' || t.id === 'lng' ? 'khí, dầu & LNG gộp' : '')].filter(Boolean);
     const tk = (SUM[t.id]?.tickers || []).map(x => x.t);
     body.innerHTML = `<div class="vt-head" style="--c:${col}"><div><b>${esc(t.long)}</b><span>${esc(t.source)}</span></div><div class="vt-hk">${headK.map(k => `<span>${esc(k.l)}<b>${k.v}${k.u}</b>${k.s ? `<small>${esc(k.s)}</small>` : ''}</span>`).join('')}</div></div>
-      <ol class="vt-stages" aria-label="Chuỗi giá trị ${esc(t.long)}">${STAGES.map(([k, l], i) => `<li>${i ? '<span class="vt-arr" aria-hidden="true">→</span>' : ''}<button type="button" class="vt-sg" data-s="${k}" style="--c:${col}" ${has(k) ? '' : 'disabled title="Chưa có chuỗi dữ liệu công khai"'}><small>${String(i + 1).padStart(2, '0')}</small><b>${l}</b><span>${esc(cfg[k].sub)}</span></button></li>`).join('')}</ol>
+      <ol class="vt-stages" aria-label="Chuỗi giá trị ${esc(t.long)}">${STAGES.filter(([k]) => cfg[k]).map(([k, l], i) => `<li>${i ? '<span class="vt-arr" aria-hidden="true">→</span>' : ''}<button type="button" class="vt-sg" data-s="${k}" style="--c:${col}" ${has(k) ? '' : 'disabled title="Chưa có chuỗi dữ liệu công khai"'}><small>${String(i + 1).padStart(2, '0')}</small><b>${l}</b><span>${esc(cfg[k].sub)}</span></button></li>`).join('')}</ol>
       <div class="vt-kpis"></div><div class="vt-charts"></div>
       <div class="vt-co"><span>Doanh nghiệp</span>${tk.length ? tk.map(x => ctx.chip(x)).join(' ') : '<span class="muted">Không có doanh nghiệp niêm yết sở hữu trực tiếp.</span>'}</div>
       <details class="vt-method"><summary>Dữ liệu & phương pháp</summary><dl>${t.stages.map(st => `<dt>${esc(st.t)}</dt><dd>${esc(st.fn)} ${esc(st.kpi || '')}</dd>`).join('')}</dl>
-        <p>Chi phí nhiên liệu/kWh (ước) = giá nhiên liệu × tỷ giá × suất hao nhiệt ÷ nhiệt trị, theo tham số khung giá (QĐ 1692, QĐ 1882/QĐ-BCT); không phải chi phí thực tế của nhà máy nào, chênh lệch với FMP không phải biên lợi nhuận. Hệ số công suất (ước) = sản lượng ÷ (công suất × số giờ) trên cùng các ngày có bản tin EVN. Mã doanh nghiệp: sở hữu nhà máy đang vận hành (trực thuộc, công ty con, liên kết trực tiếp) theo danh sách nhà máy ở mục 0.4.</p></details>`;
+        <p>Hệ số công suất (ước) = sản lượng ÷ (công suất × số giờ) trên cùng các ngày có bản tin EVN. Mã doanh nghiệp: sở hữu nhà máy đang vận hành (trực thuộc, công ty con, liên kết trực tiếp) theo danh sách nhà máy ở mục 0.4.</p></details>`;
     const kbox = body.querySelector('.vt-kpis'), cbox = body.querySelector('.vt-charts');
     const pick = sid2 => {
       const k = has(sid2) ? sid2 : STAGES.map(s => s[0]).find(has); const st = cfg[k];
