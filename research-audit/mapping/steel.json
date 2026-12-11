@@ -1,0 +1,592 @@
+{
+ "schema": "indicator-mapping/1",
+ "steel": {
+  "view_phase_series": [
+   {
+    "view": "all",
+    "series": "steel_rolled (NSO) -> block th-rb-21"
+   },
+   {
+    "view": "long",
+    "series": "steel_bar (NSO) -> block th-rb-21 (cùng chart)"
+   },
+   {
+    "view": "coat",
+    "series": "steel_export -> block th-30; no_phase"
+   }
+  ],
+  "indicators": [
+   {
+    "cycle_indicator": "spread_rebar_cn",
+    "industry_driver": "d_margin",
+    "subsector": [
+     "all",
+     "long"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "dynamic": false,
+    "tab": "mt2",
+    "sub": null,
+    "dataset_id": "data/raw/wi/steel-daily/*.json (Wi 203137 thép thanh, 203221 quặng, 203131 than luyện cốc)",
+    "transformation": "rebar - 1,6 x quặng - 0,5 x than (bình quân tháng, CNY/tấn) -> chênh 3 tháng (diff3m)",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "chênh giá thép - nguyên liệu -> biên gộp công nghệ lò cao"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 2,
+     "p_adj": 0.11616,
+     "ref": "validation.items[indicator=spread_rebar_cn, view=all, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 0.11616,
+      "corr": 0.6803,
+      "n": 22,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1883,
+      "n": 21,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.5017,
+      "n": 23,
+      "direction_ok": true
+     },
+     {
+      "view": "long",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 0.11336,
+      "corr": 0.6617,
+      "n": 22,
+      "direction_ok": true
+     },
+     {
+      "view": "long",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 1.0,
+      "corr": 0.0911,
+      "n": 20,
+      "direction_ok": true
+     },
+     {
+      "view": "long",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.5252,
+      "n": 23,
+      "direction_ok": true
+     }
+    ],
+    "rationale": "Đại diện biên gộp theo chu kỳ giá; chưa kiểm định dẫn trước biên (lag 0, p_adj 1)",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/steel.py",
+      "note": "ind_spread, indicators[spread_rebar_cn]"
+     },
+     {
+      "type": "audit",
+      "ref": "TH-04, TH-07"
+     }
+    ],
+    "limitations": [
+     "hệ số 1,6/0,5 là giả định",
+     "dùng giá thép thanh thay HRC",
+     "không có chart gốc (chart spread lò cao đã bỏ 03/12/2026); KPI spk-spread ở Bức tranh ngành dùng công thức USD khác"
+    ],
+    "no_source_chart_reason": "Chỉ báo tổng hợp; chart spread lò cao đã bỏ 03/12/2026, trang chỉ còn các thành phần ở th-rb-29"
+   },
+   {
+    "cycle_indicator": "ore_spot",
+    "industry_driver": "d_inputs",
+    "subsector": [
+     "all",
+     "long"
+    ],
+    "source_chart_id": null,
+    "source_block_id": "th-rb-29",
+    "dynamic": true,
+    "tab": "mt2",
+    "sub": "all",
+    "dataset_id": "data/raw/wi/steel-daily/*.json#203221; chart gốc: data/steel/rebar/inputs-daily.js (DCE iron ore, EOD)",
+    "transformation": "bình quân tháng -> yoy3m (chart: giá cuối tháng)",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "chi phí quặng -> biên gộp; kiểm định ghi nhận tương quan dương với doanh thu (chu kỳ hàng hóa chung)"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 6,
+     "p_adj": 0.00029,
+     "ref": "validation.items[indicator=ore_spot, view=all, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 6,
+      "p_adj": 0.00029,
+      "corr": 0.7495,
+      "n": 21,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.4048,
+      "n": 19,
+      "direction_ok": false
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.2877,
+      "n": 21,
+      "direction_ok": false
+     },
+     {
+      "view": "long",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 6,
+      "p_adj": 0.04172,
+      "corr": 0.6438,
+      "n": 21,
+      "direction_ok": true
+     },
+     {
+      "view": "long",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.3349,
+      "n": 19,
+      "direction_ok": false
+     },
+     {
+      "view": "long",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.3245,
+      "n": 21,
+      "direction_ok": false
+     }
+    ],
+    "rationale": "Chi phí đầu vào chính của lò cao",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/steel.py",
+      "note": "indicators[ore_spot]"
+     },
+     {
+      "type": "audit",
+      "ref": "TH-04, TH-15"
+     }
+    ],
+    "limitations": [
+     "verdict supported với doanh thu có lag chạm biên 6 tháng, n=21",
+     "trái dấu kỳ vọng với biên và LNST",
+     "chart giá cuối tháng, chu kỳ bình quân tháng"
+    ]
+   },
+   {
+    "cycle_indicator": "coal_spot",
+    "industry_driver": "d_inputs",
+    "subsector": [
+     "all",
+     "long"
+    ],
+    "source_chart_id": null,
+    "source_block_id": "th-rb-29",
+    "dynamic": true,
+    "tab": "mt2",
+    "sub": "all",
+    "dataset_id": "data/raw/wi/steel-daily/*.json#203131; chart gốc: data/steel/rebar/inputs-daily.js",
+    "transformation": "bình quân tháng -> yoy3m (chart: giá cuối tháng)",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "chi phí than -> biên gộp"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 0,
+     "p_adj": 0.11525,
+     "ref": "validation.items[indicator=coal_spot, view=all, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 0.11525,
+      "corr": 0.5882,
+      "n": 23,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 0.6831,
+      "corr": -0.4271,
+      "n": 19,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 0.12098,
+      "corr": -0.711,
+      "n": 21,
+      "direction_ok": true
+     },
+     {
+      "view": "long",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 0.1701,
+      "corr": 0.5847,
+      "n": 23,
+      "direction_ok": true
+     },
+     {
+      "view": "long",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": -0.3711,
+      "n": 19,
+      "direction_ok": true
+     },
+     {
+      "view": "long",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 0.1701,
+      "corr": -0.6893,
+      "n": 21,
+      "direction_ok": true
+     }
+    ],
+    "rationale": "Chi phí đầu vào thứ hai của lò cao",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/steel.py",
+      "note": "indicators[coal_spot]"
+     },
+     {
+      "type": "audit",
+      "ref": "TH-06, TH-15"
+     }
+    ],
+    "limitations": [
+     "CONFLICT: chuỗi \"Than cốc\" của th-cn-16 (STEEL_PUBLIC.coke) lệch 17-22% so với Wi 203131",
+     "lag chạm biên 6 tháng"
+    ]
+   },
+   {
+    "cycle_indicator": "rebar_vn",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all",
+     "long"
+    ],
+    "source_chart_id": null,
+    "source_block_id": "th-rb-27",
+    "dynamic": true,
+    "tab": "mt2",
+    "sub": "rebar",
+    "dataset_id": "data/raw/wi/steel-daily/*.json#74362; chart gốc: data/steel/rebar/rebar-monitor.js (cb300_hpg)",
+    "transformation": "giá cuối tháng -> yoy3m",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá bán -> doanh thu"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "p_adj": 0.15246,
+     "ref": "validation.items[indicator=rebar_vn, view=all, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "insufficient",
+      "lag_m": 1,
+      "p_adj": 0.15246,
+      "corr": 0.7433,
+      "n": 11,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": -0.2161,
+      "n": 11,
+      "direction_ok": false
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "insufficient",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": 0.0572,
+      "n": 10,
+      "direction_ok": true
+     },
+     {
+      "view": "long",
+      "target": "revenue_yoy",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "p_adj": 0.09558,
+      "corr": 0.7105,
+      "n": 11,
+      "direction_ok": true
+     },
+     {
+      "view": "long",
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 2,
+      "p_adj": 1.0,
+      "corr": -0.0876,
+      "n": 10,
+      "direction_ok": false
+     },
+     {
+      "view": "long",
+      "target": "gm_chg",
+      "verdict": "insufficient",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": -0.1571,
+      "n": 10,
+      "direction_ok": false
+     }
+    ],
+    "rationale": "Giá bán thép xây dựng trong nước (CB300 Hòa Phát); chart thay thế th-rb-28 so với giá Trung Quốc",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/steel.py",
+      "note": "indicators[rebar_vn]"
+     },
+     {
+      "type": "audit",
+      "ref": "TH-05"
+     }
+    ],
+    "limitations": [
+     "chuỗi từ 2022-03, n=10-11 quý (insufficient)",
+     "CB300 HPG 14,21 đứng yên Jul-Nov 2026, nhiều hãng khác cũng đứng yên",
+     "th-20 cũ nằm trong fold ẩn nên dùng th-rb-27/28"
+    ],
+    "source_block_alt": [
+     "th-rb-28"
+    ]
+   },
+   {
+    "cycle_indicator": "steel_rolled_vn",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": "th-rb-21",
+    "dynamic": true,
+    "tab": "mt2",
+    "sub": "rebar",
+    "dataset_id": "data/steel-public-data.json#blocks.macro.series.steel_rolled (NSO xlsx, tab Chu kỳ); chart gốc: data/steel/rebar/rebar-monitor.js#series.steel_rolled (Wi 82123)",
+    "transformation": "NSO tháng -> yoy3m (có mùa vụ)",
+    "freq": "M",
+    "known_lag_days": 36,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "sản lượng -> doanh thu; kiểm định không ủng hộ liên hệ tới LNST/biên"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "ref": "validation.items[indicator=steel_rolled_vn, view=all, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.2717,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 1.0,
+      "corr": -0.0181,
+      "n": 25,
+      "direction_ok": false
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": -0.2293,
+      "n": 27,
+      "direction_ok": false
+     }
+    ],
+    "rationale": "Sản lượng thép cán điều khiển pha view Toàn ngành",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/steel.py",
+      "note": "op_steel_rolled, indicators[steel_rolled_vn]"
+     },
+     {
+      "type": "audit",
+      "ref": "TH-01, TH-02, TH-17"
+     }
+    ],
+    "limitations": [
+     "CONFLICT: hai phiên bản NSO lệch 69/94 tháng trước 2025-12, chưa chốt",
+     "pha đo sản lượng, không phải lợi nhuận (r=0,27 doanh thu, -0,02 LNST)",
+     "chưa hiệu chỉnh công suất 2020-2023"
+    ]
+   },
+   {
+    "cycle_indicator": "steel_export_usd",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": "th-30",
+    "dynamic": true,
+    "tab": "mt2",
+    "sub": "all",
+    "dataset_id": "data/steel-public-data.json#blocks.macro.series.steel_export (Hải quan); chart: steel-export.js",
+    "transformation": "kim ngạch tháng -> yoy3m (có mùa vụ)",
+    "freq": "M",
+    "known_lag_days": 36,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "xuất khẩu -> doanh thu nhóm tôn mạ/HRC"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 1,
+     "p_adj": 0.0,
+     "ref": "validation.items[indicator=steel_export_usd, view=all, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 1,
+      "p_adj": 0.0,
+      "corr": 0.794,
+      "n": 26,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 0.2565,
+      "corr": 0.4981,
+      "n": 25,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.5804,
+      "n": 27,
+      "direction_ok": true
+     }
+    ],
+    "rationale": "Cầu ngoài, gộp giá và lượng",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/steel.py",
+      "note": "indicators[steel_export_usd]"
+     }
+    ],
+    "limitations": [
+     "USD gộp giá và lượng"
+    ]
+   }
+  ]
+ }
+}

@@ -39,7 +39,7 @@ function kpis(root) {
 function outputChart(g) {
   const a = S('steel_rolled'), b = S('steel_bar'); if (!a || !b) return;
   const {bar, body} = K.card(g, {title: 'Sản lượng thép cán, thép thanh và thép góc (nghìn tấn)', id: 'th-rb-21', src: srcOf([a, b]), last: per(a.pts.at(-1)[0]),
-    note: 'Số công nghiệp toàn ngành của Cục Thống kê, không phải số bán hàng VSA thành viên. Thép thanh, thép góc là một phần của thép cán. Chuỗi sản xuất–bán hàng–tồn kho theo VSA chưa dựng do chưa có số công bố dạng bảng.'});
+    note: 'Số công nghiệp toàn ngành của Cục Thống kê, không phải số bán hàng VSA thành viên. Thép thanh, thép góc là một phần của thép cán. Chuỗi sản xuất–bán hàng–tồn kho theo VSA chưa dựng do chưa có số công bố dạng bảng. Bản số này lấy qua WiData (#82123, #82124); tab Chu kỳ ngành dùng bản NSO khác (data/steel-public-data.json) và hai bản lệch ở nhiều tháng trước 12/2025, chưa chốt phiên bản.'});
   let years = 3; const ma = mp(a), mb = mp(b);
   const draw = () => {
     const pts = cut(a.pts, years), dates = pts.map(p => p[0]), opt = K.baseOpts('nghìn tấn');
@@ -213,6 +213,21 @@ function shareChartSnapshot(g) {
 const VY = ['2020', '2021', '2022', '2023', '2024', '2025'], V9 = ['2023-9M', '2024-9M', '2025-9M', '2026-9M'];
 const VQ = ['2023-Q4', '2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1'];
 const VM = (() => { const a = []; for (let y = 2023; y <= 2026; y++) for (let m = 1; m <= 12; m++) { const k = y + '-' + String(m).padStart(2, '0'); if (k <= '2026-03') a.push(k); } return a; })();
+// Tháng cuối lấy theo dữ liệu VSA hiện có (trước đây cắt cứng ở 2026-03 nên ẩn T4–T6/2026).
+function extendVM() {
+  const ks = Object.values(R.meta?.vsa || {}).flatMap(o => Object.keys(o.month || {})), mx = ks.sort().at(-1); if (!mx) return;
+  let [y, m] = VM.at(-1).split('-').map(Number);
+  while ((y + '-' + String(m).padStart(2, '0')) < mx) { m++; if (m > 12) { m = 1; y++; } VM.push(y + '-' + String(m).padStart(2, '0')); }
+}
+// Nhãn kỳ cuối: kỳ muộn nhất có số trong các chuỗi VSA đang vẽ (tháng, quý, lũy kế).
+function vsaLast(keys) {
+  const end = (mode, p) => mode === 'month' ? p : mode === 'quarter' ? p.slice(0, 4) + '-' + String(+p.slice(6) * 3).padStart(2, '0') : p.slice(0, 4) + '-' + String(parseInt(p.slice(5), 10)).padStart(2, '0');
+  let best = null;
+  keys.forEach(k => ['month', 'quarter', 'ytd'].forEach(md => Object.keys(R.meta?.vsa?.[k]?.[md] || {}).forEach(p => { const e = end(md, p); if (!best || e > best[0]) best = [e, md, p]; })));
+  if (!best) return '';
+  const [, md, p] = best;
+  return md === 'month' ? per(p) : md === 'quarter' ? 'Q' + p.slice(6) + '/' + p.slice(0, 4) : parseInt(p.slice(5), 10) + 'T/' + p.slice(0, 4) + ' (lũy kế)';
+}
 const MODES = {y: ['year', VY, 'Năm'], ytd: ['ytd', V9, '9 tháng'], qt: ['quarter', VQ, 'Quý'], m: ['month', VM, 'Tháng']};
 const vsaPts = (key, mode) => (R.meta?.vsa?.[key]?.[MODES[mode][0]]) || {};
 const vLab = (p, mode) => mode === 'y' ? p : mode === 'ytd' ? '9T/' + p.slice(2, 4) : mode === 'qt' ? p.slice(5) + '/' + p.slice(2, 4) : 'T' + (+p.slice(5)) + '/' + p.slice(2, 4);
@@ -231,7 +246,8 @@ const modeTitle = (m, p) => m === 'y' ? 'Năm ' + p : m === 'ytd' ? '9 tháng đ
 const vsaXAxis = opt => { opt.scales.x.ticks.autoSkip = true; opt.scales.x.ticks.maxRotation = 0; };
 function vsaChart(g) {
   const P = R.meta?.vsa; if (!P?.prod?.year || !P?.sales?.year) return;
-  const {bar, body} = K.card(g, {title: 'Sản lượng sản xuất và bán hàng thép xây dựng (nghìn tấn)', id: 'th-rb-21v', src: vsaFoot(['prod', 'sales']), last: 'T3/2026', note: vsaNote + ' Chế độ "Sản xuất trừ bán hàng": chênh lệch cùng kỳ, cùng phạm vi, không phải tồn kho; dương = sản xuất lớn hơn bán hàng.'});
+  extendVM();
+  const {bar, body} = K.card(g, {title: 'Sản lượng sản xuất và bán hàng thép xây dựng (nghìn tấn)', id: 'th-rb-21v', src: vsaFoot(['prod', 'sales']), last: vsaLast(['prod', 'sales']), note: vsaNote + ' Chế độ "Sản xuất trừ bán hàng": chênh lệch cùng kỳ, cùng phạm vi, không phải tồn kho; dương = sản xuất lớn hơn bán hàng.'});
   let mode = 'y', view = 'sh'; const cov = K.el('div', 'pw-src cn-src'); bar.after(cov);
   const draw = () => {
     const per_ = MODES[mode][1], pp = vsaPts('prod', mode), ss = vsaPts('sales', mode), opt = K.baseOpts('nghìn tấn'); vsaXAxis(opt);
@@ -253,7 +269,8 @@ function vsaChart(g) {
 }
 function mixChart(g) {
   const P = R.meta?.vsa; if (!P?.dom?.year || !P?.exp?.year) return;
-  const {bar, body} = K.card(g, {title: 'Cơ cấu tiêu thụ thép xây dựng: nội địa và xuất khẩu (nghìn tấn)', id: 'th-rb-22', src: vsaFoot(['dom', 'exp']), last: 'T3/2026',
+  extendVM();
+  const {bar, body} = K.card(g, {title: 'Cơ cấu tiêu thụ thép xây dựng: nội địa và xuất khẩu (nghìn tấn)', id: 'th-rb-22', src: vsaFoot(['dom', 'exp']), last: vsaLast(['dom', 'exp']),
     note: vsaNote + ' Nội địa = bán hàng trừ xuất khẩu trong cùng bảng nguồn; tỷ trọng xuất khẩu = xuất khẩu / (nội địa + xuất khẩu). 9T/2026 chưa có số nội địa và xuất khẩu.'});
   let mode = 'y';
   const draw = () => {
@@ -286,7 +303,7 @@ function shareChart(g) {
   const order = ['2023', '2025-01', '2025-11M', '2026-9M'].filter(p => SH[p]); if (!order.length) return;
   const NAMES = ['Hòa Phát', 'VNSTEEL', 'Vina Kyoei', 'Việt Đức', 'Việt Ý', 'Formosa', 'Posco Yamato Vina'], COL = {'Posco Yamato Vina': '#7a5af5', 'Hòa Phát': NAVY, 'VNSTEEL': TEAL, 'Vina Kyoei': GOLD, 'Việt Đức': '#861C52', 'Việt Ý': '#5b8c2a', 'Formosa': '#e07b39', 'Khác': '#c3c9d6'};
   const lab = p => p === '2023' ? 'Năm 2023' : p === '2025-01' ? 'Tháng 1/2025' : p === '2025-11M' ? '11T/2025 (lũy kế)' : '9T/2026 (lũy kế)';
-  const {bar, body} = K.card(g, {title: 'Thị phần bán hàng thép xây dựng theo doanh nghiệp (%)', id: 'th-rb-213', wide: true, src: [...new Set(order.map(p => SH[p].src))].join(' · '), last: '9T/2026',
+  const {bar, body} = K.card(g, {title: 'Thị phần bán hàng thép xây dựng theo doanh nghiệp (%)', id: 'th-rb-213', wide: true, src: [...new Set(order.map(p => SH[p].src))].join(' · '), last: lab(order.at(-1)),
     note: 'Thị phần VSA tại bốn kỳ có số (năm 2023, tháng 1/2025, 11 tháng 2025, 9 tháng 2026), mỗi cột là một kỳ riêng; chưa có chuỗi liên tục nên chưa vẽ diễn biến và không áp cơ cấu kỳ này cho kỳ khác. Pháp nhân/hợp nhất chưa xác nhận. "Khác" là số VSA công bố khi có, nếu không thì bằng 100% trừ các doanh nghiệp công bố. Doanh nghiệp không có số ở kỳ nào thì không có phần ở kỳ đó (Pomina, VAS chưa có số).'});
   const opt = K.baseOpts('%'); opt.scales.x.stacked = true; opt.scales.y.stacked = true; opt.scales.y.max = 100; opt.scales.y.ticks.callback = v => v + '%';
   const val = (p, n) => { const r = SH[p].rows; if (n === 'Khác') return r['Khác'] ?? Math.max(0, 100 - Object.values(r).reduce((s, v) => s + v, 0)); return r[n] ?? null; };
