@@ -128,7 +128,7 @@
       view: vk, label: V.label, D: Dx, opSrc: String(V.op?.source || '').split(' – ')[0], latest: isLatest(P, D), scope: SCOPE[vk], tickers: V.tickers, finTickers: V.fin_tickers,
       noPhase: !!V.no_phase, phaseNote: V.op?.phase_note || '',
       op: op && {row: op, last: ops[ops.length - 1], label: V.op.label, unit: V.op.unit, phase: op.phase, phaseLabel: V.no_phase ? 'Chưa gán pha' : PHASE[op.phase] || 'Chưa rõ pha',
-        regime: op.regime, regimeLabel: REGIME[op.regime] || 'chưa xác nhận', rg: rgOf(op.phase), run, pending: !!(rgOf(op.phase) && rgOf(op.phase) !== op.regime)},
+        regime: op.regime, regimeLabel: op.regime === 'down' && fin(op.g3) && op.g3 > 0 ? `giảm tốc (Giảm tốc/Suy giảm; sản lượng 3 tháng vẫn ${op.g3 >= 0 ? '+' : ''}${(op.g3 * 100).toFixed(1).replace('.', ',')}% so cùng kỳ, chỉ tăng chậm lại)` : REGIME[op.regime] || 'chưa xác nhận', rg: rgOf(op.phase), run, pending: !!(rgOf(op.phase) && rgOf(op.phase) !== op.regime)},
       lastEvent: lastEv, lastEventIndex: lastEv ? events(P, vk).indexOf(lastEv) : -1, pendingB,
       fin: fq && {row: fq, phaseLabel: PHASE[fq.phase] || '—', regime: fq.regime, coverage: (fq.sample || []).length + '/' + fq.n_total, text: npatText(fq)},
       px: {r3, r6, date: r3?.end || r6?.end || null},

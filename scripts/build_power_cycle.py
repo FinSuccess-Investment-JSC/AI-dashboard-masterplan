@@ -506,7 +506,8 @@ def main():
     inflow3 = ce.roll_sum(inflow, 3, ce.month_add)
     wb = D['wb_energy_monthly']['records']
     drivers = {
-        'inflow': {'label': f'Nước về {len(full)} hồ EVN đủ số liệu', 'unit': 'm³/s (tổng bình quân tháng)',
+        'inflow': {'label': f'Nước về {len(full)}/{len(names)} hồ EVN đủ số liệu (không gồm {", ".join(n for n in ("Hòa Bình", "Sơn La", "Lai Châu", "Tuyên Quang", "Thác Bà") if n not in full)}…)',
+                   'excluded_reservoirs': sorted(names - set(full)), 'unit': 'm³/s (tổng bình quân tháng)',
                    'source': 'EVN – thông tin hồ thủy điện (mốc 00h hằng ngày)', 'reservoirs': full,
                    'rows': [{'p': m, 'v': r(inflow[m], 1), 'g3': r(ce.growth(inflow3.get(m), inflow3.get(ce.month_add(m, -12)))),
                              'known': next_day(ce.month_end(m))} for m in sorted(inflow)]},

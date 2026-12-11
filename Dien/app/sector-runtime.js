@@ -375,6 +375,7 @@ else if(power){
   const state=last.oni>=0.5?'El Niño':last.oni<=-0.5?'La Niña':'trung tính';
   setKpi('kpi-oni',signed(last.oni,2),last.season+' '+last.year+' · '+state,state==='trung tính'?'d-good':'d-warn');
   spark('spk-oni',rs.slice(-12).map(r=>r.oni),color[2]);
+  const rqS=document.getElementById('rq-oni-season'),rqV=document.getElementById('rq-oni');if(rqS)rqS.textContent=last.season+' '+last.year;if(rqV)rqV.textContent=signed(last.oni,2)+' °C';
  }else gap('chEnso','Chưa tải được ONI của NOAA.');
  const nino=pick('nino34_weekly');
  if(nino){

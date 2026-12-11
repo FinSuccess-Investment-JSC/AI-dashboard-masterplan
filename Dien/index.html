@@ -186,7 +186,7 @@
       <span class="tag">ENSO: <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" target="_blank" rel="noopener">NOAA CPC</a></span>
       <span class="tag">Mọi khoảng trống dữ liệu được hiển thị là khoảng trống</span>
     </div>
-    <div class="insight" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot"><b>Đọc nhanh:</b> sản lượng toàn hệ thống 9 tháng 2026 đạt <b>265,79 tỷ kWh (+9,3%)</b>; than vẫn gánh <b>49,9%</b>, thủy điện <b>25,8%</b>. El Niño đang mạnh lên (ONI JAS 2026 <b>+2,16 °C</b>), rủi ro chính là nước về hồ mùa khô 2026–27. Giá bán lẻ <b>giảm 2% còn 2.159,90 đ/kWh</b> từ 01/11/2026 (QĐ 1305/QĐ-EVN) — lần giảm đầu tiên, thu hẹp dư địa EVN thanh toán cho nhà máy khi nhiên liệu đắt lên.</div>
+    <div class="insight" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot"><b>Đọc nhanh:</b> sản lượng toàn hệ thống 9 tháng 2026 đạt <b>265,79 tỷ kWh (+9,3%)</b>; than vẫn gánh <b>49,9%</b>, thủy điện <b>25,8%</b>. El Niño đang mạnh lên (ONI <span id="rq-oni-season">SON 2026</span> <b id="rq-oni">+2,73 °C</b>), rủi ro chính là nước về hồ mùa khô 2026–27. Giá bán lẻ <b>giảm 2% còn 2.159,90 đ/kWh</b> từ 01/11/2026 (QĐ 1305/QĐ-EVN) — lần giảm đầu tiên, thu hẹp dư địa EVN thanh toán cho nhà máy khi nhiên liệu đắt lên.</div>
   </section>
 
   <div class="majorpane active" data-tab="mt1" id="pane-mt1">
@@ -204,7 +204,7 @@
     </div>
     <div class="kpi">
       <div class="label">Pmax 2026</div><div class="value" id="kpi-pmax">57.537</div>
-      <div class="delta d-warn" id="kpi-pmax-delta">kỷ lục ngày 25/06/2026</div>
+      <div class="delta d-warn" id="kpi-pmax-delta">kỷ lục ngày 24/06/2026 (thương phẩm)</div>
       <div class="sub">MW · <a class="src-link" href="https://en.evn.com.vn/d/en-US/news/EVN-ensures-reliable-power-supply-in-first-half-of-2026-proactively-prepares-for-2027-60-163-501548" target="_blank" rel="noopener">EVN, 07/07/2026</a></div>
       <svg class="spark" id="spk-pmax" viewBox="0 0 100 26" width="100" height="26"></svg>
     </div>
@@ -214,8 +214,8 @@
       <div class="sub">đ/kWh · <a class="src-link" href="https://www.evn.com.vn/d/vi-VN/news/Dieu-chinh-gia-ban-le-dien-binh-quan-tu-ngay-01-thang-11-nam-2026-60-134-510169" target="_blank" rel="noopener">QĐ 1305/QĐ-EVN</a></div>
     </div>
     <div class="kpi">
-      <div class="label">ONI · El Niño</div><div class="value" id="kpi-oni">+2,16</div>
-      <div class="delta d-bad" id="kpi-oni-delta">JAS 2026 · El Niño mạnh</div>
+      <div class="label">ONI · El Niño</div><div class="value" id="kpi-oni">+2,73</div>
+      <div class="delta d-bad" id="kpi-oni-delta">SON 2026 · El Niño mạnh</div>
       <div class="sub">°C · <a class="src-link" href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt" target="_blank" rel="noopener">NOAA CPC</a></div>
       <svg class="spark" id="spk-oni" viewBox="0 0 100 26" width="100" height="26"></svg>
     </div>
@@ -236,8 +236,8 @@
       </div>
       <div class="card" data-block-id="dien-02" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
         <h3 style="margin-top:0;font-size:13.5px">Vị trí trong chu kỳ</h3>
-                <p style="font-size:12.5px;line-height:1.6;color:var(--ink2);margin:0 0 8px">Cầu tăng nhanh hơn nguồn mới: sản lượng 9T/2026 <b>+9,3%</b>, Pmax kỷ lục <b>57.537 MW</b> (25/06/2026), trong khi theo Báo cáo 760/BC-BCT mới khoảng <b>5%</b> dự án nguồn trong quy hoạch đã vận hành.</p>
-        <p style="font-size:12.5px;line-height:1.6;color:var(--ink2);margin:0">El Niño mạnh lên làm mùa khô 2026–27 nghiêng về thiếu nước; than đang gánh <b>49,9%</b> sản lượng 9 tháng. EVN đã xóa hết lỗ lũy kế (30/06/2026) nhưng giá bán lẻ <b>giảm 2% từ 01/11/2026</b> (lần giảm đầu tiên): nhiên liệu đắt lên sẽ dồn vào tài chính EVN và tiến độ thanh toán cho nhà máy.</p>
+                <p style="font-size:12.5px;line-height:1.6;color:var(--ink2);margin:0 0 8px">Cầu tăng nhanh hơn nguồn mới: sản lượng 9T/2026 <b>+9,3%</b>, Pmax kỷ lục <b>57.537 MW</b> (24/06/2026, cơ sở thương phẩm), trong khi theo Báo cáo 760/BC-BCT mới khoảng <b>5%</b> dự án nguồn trong quy hoạch đã vận hành.</p>
+        <p style="font-size:12.5px;line-height:1.6;color:var(--ink2);margin:0">El Niño mạnh lên làm mùa khô 2026–27 nghiêng về thiếu nước; than đang gánh <b>49,9%</b> sản lượng 9 tháng. EVN đã xóa hết lỗ lũy kế (30/06/2026) nhưng giá bán lẻ <b>giảm 2% từ 01/11/2026</b> (lần giảm đầu tiên): nhiên liệu đắt lên có thể dồn vào tài chính EVN và tiến độ thanh toán cho nhà máy (xem phải thu và số ngày thu tiền ở tab Tài chính).</p>
       </div>
     </div>
     <div class="card" style="margin-top:14px" data-block-id="dien-03" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
@@ -371,11 +371,11 @@
       <div id="chOutputSources"></div>
       <div class="legend"><span class="li"><span class="dot" style="background:#A9B1E2"></span>9T/2025</span><span class="li"><span class="dot" style="background:#2938A8"></span>9T/2026</span></div>
       <div class="conf-note"><b>Than +17,39 tỷ kWh</b>, tương đương khoảng 72% mức tăng ròng của 5 nhóm; thủy điện giảm 6,67 tỷ kWh.</div>
-      <div class="tablewrap compare-table" style="margin-top:10px"><table>
+      <details class="dtable" style="margin-top:10px"><summary>Xem bảng so sánh theo nguồn (tăng/giảm, %)</summary><div class="tablewrap compare-table"><table>
         <thead><tr><th>Nguồn</th><th>9T/2025</th><th>9T/2026</th><th>Tăng/giảm</th><th>So cùng kỳ</th></tr></thead>
         <tbody id="tbl-output-sources-summary"></tbody>
-      </table></div>
-      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>EVN ghi tổng sản lượng 9T/2026 tăng 9,3% so cùng kỳ; hai mức tổng đã công bố (241,51 và 265,79 tỷ kWh) cho kết quả tự tính 10,1%. Chưa rõ nguyên nhân chênh lệch; % theo từng nguồn ở trên tính từ các mức công bố.</div></details>
+      </table></div></details>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>EVN ghi tổng sản lượng 9T/2026 tăng 9,3% so cùng kỳ; hai mức tổng đã công bố (241,51 và 265,79 tỷ kWh) cho kết quả tự tính 10,1%. Chưa rõ nguyên nhân chênh lệch; % theo từng nguồn ở trên tính từ các mức công bố. Đối chiếu bản tin vận hành ngày EVN (cộng 271/273 ngày năm 2026 và 269/273 ngày năm 2025): thủy điện 9T/2026 64,98 tỷ kWh so 73,41 cùng kỳ (−11,5%), thấp hơn lũy kế tháng EVN 68,48 so 75,15 (−8,9%); tổng điện sản xuất cộng ngày 264,06 so 237,74 (+11,1%) so với +9,3% EVN công bố. Hai nguồn khác phạm vi và số ngày; chưa chọn nguồn nào làm chuẩn.</div></details>
       <div class="source-note">Nguồn: <a href="https://evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-quy-III-nam-2025-muc-tieu-nhiem-vu-cong-tac-thang-10-nam-2025-60-142-505456" target="_blank" rel="noopener">EVN, 9T/2025</a> · <a href="https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-9-nam-2026-nhiem-vu-trong-tam-3-thang-cuoi-nam-2026-60-142-509877" target="_blank" rel="noopener">EVN, 9T/2026</a>. Năm nhóm cộng lại lệch tổng khoảng 0,3 tỷ kWh mỗi kỳ; số làm tròn. Quy hoạch điện VIII điều chỉnh công bố tổng sản lượng 2030 và công suất MW theo nguồn, chưa có sản lượng kWh mục tiêu theo từng nguồn.</div>
       <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-output-sources"></table></div></details>
     </div>
