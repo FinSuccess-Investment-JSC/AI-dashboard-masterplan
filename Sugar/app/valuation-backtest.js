@@ -127,7 +127,8 @@ function build(host) {
   // plugin nền vùng theo thời gian
   const zonePlugin = zone => ({id: 'vbtZone', beforeDatasetsDraw(ch) {
     const {ctx, chartArea: a, scales: {x}} = ch; if (!a || !zone) return; const c = C();
-    const col = {fav: alpha(c.fav, .16), risk: alpha(c.risk, .15), neutral: alpha(c.gray, .09), unval: alpha(c.gray, .03)};
+    const ok = evValidated(); // xanh/đỏ chỉ khi đạt tiêu chí OOS đã khóa; chưa thì vùng rẻ/đắt tô xám (mô tả)
+    const col = ok ? {fav: alpha(c.fav, .16), risk: alpha(c.risk, .15), neutral: alpha(c.gray, .09), unval: alpha(c.gray, .03)} : {fav: alpha(c.gray, .14), risk: alpha(c.gray, .22), neutral: alpha(c.gray, .05), unval: alpha(c.gray, .03)};
     ctx.save(); let i = 0; const n = zone.length;
     while (i < n) { const z = zone[i]; let j = i; while (j + 1 < n && zone[j + 1] === z) j++;
       if (z && col[z]) { const x0 = Math.max(a.left, x.getPixelForValue(i) - (i ? (x.getPixelForValue(i) - x.getPixelForValue(i - 1)) / 2 : 0)), x1 = Math.min(a.right, x.getPixelForValue(j) + (x.getPixelForValue(Math.min(j + 1, n - 1)) - x.getPixelForValue(j)) / 2); ctx.fillStyle = col[z]; ctx.fillRect(x0, a.top, Math.max(1, x1 - x0), a.bottom - a.top); }
@@ -166,7 +167,7 @@ function build(host) {
   // ---------- Row 2: regime ----------
   function regime(parent, val) {
     const dates = SER.dates || [], ser = SER[val] || [], r = rollOf(val), zone = SER.zone?.[val] || [], kw = SER.known_win6?.[val] || [], fw = SER.fwd?.[S.h] || [], fx = SER.fwd_ex?.[S.h] || [];
-    const m = card(parent, {id: 'regime-' + val, title: `${VALN[val]} đang ở vùng nào so với lịch sử?`, how: 'Đường là định giá; nét đứt là trung vị cửa sổ; dải là P10–P90. Nền xanh: vùng rẻ đã kiểm chứng, đỏ: vùng đắt/rủi ro, xám: trung tính, nhạt: chưa kiểm chứng được.', src: 'WiData/VNDirect, tính theo dữ liệu đến từng ngày (không nhìn trước)', rel: cap(relOf(curRow(val)))});
+    const m = card(parent, {id: 'regime-' + val, title: `${VALN[val]} đang ở vùng nào so với lịch sử?`, how: 'Đường là định giá; nét đứt là trung vị cửa sổ; dải là P10–P90. ' + (evValidated() ? 'Nền xanh: vùng rẻ đã kiểm chứng, đỏ: vùng đắt/rủi ro, xám: trung tính, nhạt: chưa kiểm chứng được.' : 'Nền xám: vùng rẻ (xám vừa) và vùng đắt (xám đậm) là mô tả lịch sử, chưa kiểm chứng ngoài mẫu.'), src: 'WiData/VNDirect, tính theo dữ liệu đến từng ngày (không nhìn trước)', rel: cap(relOf(curRow(val)))});
     if (!dates.length || !ser.some(fin)) return na(m, naMsg(val, 'thiếu chuỗi ' + VALN[val]));
     const c = C(), n = dates.length, pick = k => r?.[k] ? r[k] : null, d = val === 'pb' ? 2 : 1;
     const ds = [{label: VALN[val], data: ser, borderColor: c.navy, borderWidth: 1.8, pointRadius: 0, tension: 0, order: 1}];
@@ -179,12 +180,12 @@ function build(host) {
     mk(m, {type: 'line', data: {labels: dates, datasets: ds}, __label: `Đường ${VALN[val]} theo thời gian, nền theo vùng`,
       options: baseOpts({plugins: {legend: {...legendOpts, labels: {...legendOpts.labels, filter: i => !String(i.text).startsWith('_')}}, tooltip: {filter: x => x.datasetIndex === 0,
         callbacks: {title: x => dmy(x[0]?.label), label: x => ` ${VALN[val]}: ${nf(x.parsed.y, d)}x`,
-          afterBody: x => { const i = x[0].dataIndex, z = zone[i], zt = {fav: 'Vùng rẻ (đã kiểm chứng)', risk: 'Vùng đắt/rủi ro', neutral: 'Trung tính', unval: 'Chưa kiểm chứng'}[z] || 'N/A';
+          afterBody: x => { const i = x[0].dataIndex, z = zone[i], zt = (evValidated() ? {fav: 'Vùng rẻ (đã kiểm chứng)', risk: 'Vùng đắt/rủi ro', neutral: 'Trung tính', unval: 'Chưa kiểm chứng'} : {fav: 'Vùng rẻ (vùng mô tả)', risk: 'Vùng đắt (vùng mô tả)', neutral: 'Trung tính', unval: 'Chưa kiểm chứng'})[z] || 'N/A';
             const out = [`Percentile: ${fin(r?.pct?.[i]) ? 'P' + nf(Q(r.pct[i]), 0) : 'N/A'}`, `Vùng: ${zt}`, `Win rate 6T đã biết: ${fin(kw[i]) ? pf(P(kw[i])) : 'N/A'}`];
             const f = (S.rel ? fx : fw)[i]; out.push(`Lợi suất ${HZ.find(q => q[0] === S.h)[1]} sau đó: ${fin(f) ? pf(R(f), 1) : 'chưa hoàn tất'}`); return out; }}}},
         scales: {x: {...axis(), grid: {display: false}, ticks: {color: c.mut, maxTicksLimit: SM ? 4 : 8, maxRotation: 0, callback(v) { return my(this.getLabelForValue(v)); }}}, y: {...axis({beginAtZero: false}), ticks: {color: c.mut, callback: v => nf(v, val === 'pb' ? 1 : 0) + 'x'}}}}),
       plugins: [zonePlugin(zone)]});
-    m.insertAdjacentHTML('beforeend', `<div class="vbt-leg"><span><i style="background:${alpha(c.fav, .4)}"></i>Rẻ (đã kiểm chứng)</span><span><i style="background:${alpha(c.risk, .4)}"></i>Đắt/rủi ro</span><span><i style="background:${alpha(c.gray, .25)}"></i>Trung tính</span></div>`);
+    m.insertAdjacentHTML('beforeend', `<div class="vbt-leg">${evValidated() ? `<span><i style="background:${alpha(c.fav, .4)}"></i>Rẻ (đã kiểm chứng)</span><span><i style="background:${alpha(c.risk, .4)}"></i>Đắt/rủi ro</span>` : `<span><i style="background:${alpha(c.gray, .3)}"></i>Rẻ (vùng mô tả)</span><span><i style="background:${alpha(c.gray, .5)}"></i>Đắt (vùng mô tả)</span>`}<span><i style="background:${alpha(c.gray, .25)}"></i>Trung tính</span></div>`);
   }
 
   // ---------- Row 3: bucket ----------
@@ -314,15 +315,15 @@ function build(host) {
     if (fin(yrs) && yrs < 3) parent.append(el('div', 'vbt-note warn vbt-wide', `Mới có ${nf(yrs, 1)} năm ngoài mẫu${O.start ? ' (từ ' + esc(dmy(O.start)) + ')' : ''}${ms && ms.invested === 0 ? '; chiến lược chưa vào lệnh nào trong giai đoạn này' : ''}. Chưa đủ để kết luận.`));
     const m4 = card(parent, {...base, id: 'oos-m', title: 'Con số tổng kết ngoài mẫu', how: 'CAGR, độ biến động, Sharpe, mức sụt tối đa. Số vòng quay và phí đã tính trong kết quả chiến lược.'});
     const M = O.metrics || {}, f = (k, v) => !fin(v) ? 'N/A' : ['cagr', 'vol', 'mdd'].includes(k) ? pf(R(v), 1) : k === 'cost_bps' ? nf(v, 0) + ' bp' : nf(v, 2);
-    const KS = [['cagr', 'CAGR'], ['vol', 'Biến động'], ['sharpe', 'Sharpe'], ['sortino', 'Sortino'], ['mdd', 'Sụt tối đa'], ['turnover', 'Vòng quay'], ['cost_bps', 'Phí']];
+    const KS = [['cagr', 'CAGR'], ['vol', 'Biến động'], ['sharpe', 'Sharpe (Rf=0)'], ['sortino', 'Sortino (Rf=0)'], ['mdd', 'Sụt tối đa'], ['turnover', 'Vòng quay'], ['cost_bps', 'Phí']];
     if (!(ms && (ms.invested > 0 || ms.turnover > 0))) na(m4, 'chiến lược chưa có giao dịch ngoài mẫu'); else gridCard(m4, `<table class="vbt-tbl"><thead><tr><th></th><th>Chiến lược</th><th>Mua giữ</th><th>VN-Index</th></tr></thead><tbody>${KS.map(([k, t]) => `<tr><td>${t}</td>${['strat', 'bh', 'vni'].map(g => `<td>${f(k, M[g]?.[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
     const mo = D.models2 ? null : O.model;
-    if (mo && mo.show && Array.isArray(mo.calib) && mo.calib.length) {
-      const m5 = card(parent, {...base, id: 'oos-cal', title: 'Xác suất mô hình dự báo có khớp tần suất thực tế không?', how: 'Chấm gần đường chéo là mô hình hiệu chỉnh tốt. Chỉ hiện khi mô hình tốt hơn mức nền ngoài mẫu.'});
+    if (mo && mo.show !== false && Array.isArray(mo.calib) && mo.calib.length) {
+      const m5 = card(parent, {...base, id: 'oos-cal', title: 'Xác suất mô hình dự báo có khớp tần suất thực tế không?', how: 'Chấm gần đường chéo là mô hình hiệu chỉnh tốt. Hiện cả khi mô hình không hơn mức nền ngoài mẫu.' + (mo.beats_baseline === false ? ' <b>Mô hình này kém hơn mức nền (Brier hoặc log loss).</b>' : '')});
       const pts = mo.calib.filter(r => fin(r[0]) && fin(r[1])).map(r => ({x: P(r[0]), y: P(r[1]), n: r[2]}));
       mk(m5, {type: 'scatter', __label: 'Hiệu chỉnh xác suất', data: {datasets: [{label: 'Mô hình', data: pts, backgroundColor: c.navy, pointRadius: pts.map(p => 4 + Math.min(8, Math.sqrt(p.n || 1) / 2))}, {type: 'line', label: 'Lý tưởng', data: [{x: 0, y: 0}, {x: 100, y: 100}], borderColor: c.gray, borderDash: [5, 4], pointRadius: 0}]},
         options: baseOpts({interaction: {mode: 'nearest', intersect: true}, plugins: {legend: legendOpts, tooltip: {callbacks: {label: x => ` dự báo ${nf(x.raw.x, 0)}% → thực tế ${nf(x.raw.y, 0)}%${x.raw.n ? ` (n=${nf(x.raw.n, 0)})` : ''}`}}}, scales: {x: {...axis({title: 'Xác suất dự báo (%)', min: 0, max: 100}), ticks: {color: c.mut}}, y: {...axis({title: 'Tần suất thực tế (%)', min: 0, max: 100}), ticks: {color: c.mut}}}})});
-    } else if (mo && mo.show === false) parent.append(el('div', 'vbt-note vbt-wide', 'Mô hình xác suất (logistic) không tốt hơn mức nền ngoài mẫu nên không hiển thị đường hiệu chỉnh.'));
+    } else if (mo && mo.show === false) parent.append(el('div', 'vbt-note vbt-wide', 'Mô hình xác suất (logistic) chưa đủ dữ liệu ngoài mẫu để vẽ đường hiệu chỉnh' + (mo.reason ? ' (' + esc(String(mo.reason)) + ')' : '') + '.'));
   }
 
   // ---------- Row 10: fundamental ----------
@@ -686,7 +687,7 @@ function build(host) {
         afterBody: x => { const q = ms[x[0].dataIndex]; return [`Brier ${nf(q.brier, 4)}${fin(q.logloss) ? ' · log loss ' + nf(q.logloss, 4) : ''}`, fin(q.n_test) ? `n test = ${nf(q.n_test, 0)}` : '', Array.isArray(q.features) && q.features.length ? 'Biến: ' + q.features.join(', ') : '', ...(Array.isArray(q.calibration) ? q.calibration.slice(0, 5).filter(b => fin(b.pred) && fin(b.obs)).map(b => `Nhóm ${b.bin ?? ''}: dự báo ${nf(P(b.pred), 0)}% · thực tế ${nf(P(b.obs), 0)}% (n=${fin(b.n) ? nf(b.n, 0) : 'N/A'})`) : [])].filter(Boolean); }}}},
         scales: {x: {...axis({title: 'Δ Brier = M0 − mô hình (dương = tốt hơn M0)'}), min: xr[0], max: xr[1], grid: {color: cx => cx.tick && cx.tick.value === 0 ? c.ink : c.grid}, ticks: {color: c.mut, callback: v => nf(v, 3)}}, y: {...axis(), grid: {display: false}, ticks: {color: c.mut, font: {size: 11}, autoSkip: false}}}})});
     ch.canvas.setAttribute('aria-label', 'Chênh lệch Brier của từng mô hình so với M0'); charts2.push(ch);
-    cvh.insertAdjacentHTML('beforeend', `<div class="vbt-leg"><span class="vbt-chip warn">Thăm dò, không xác nhận</span><span>Hiện cả mô hình thua M0 · thanh sai số = CI 95% bootstrap theo khối · M0 là base rate chỉ từ train · hiệu chỉnh xem trong tooltip</span></div>`);
+    cvh.insertAdjacentHTML('beforeend', `<div class="vbt-leg"><span class="vbt-chip warn">Thăm dò, không xác nhận</span><span>Hiện cả mô hình thua M0 · thanh sai số = CI 95% bootstrap theo khối (2h tháng) · nhãn vượt trội = giá ngành so VN-Index (cùng cơ sở giá) · M0 là base rate chỉ từ train · hiệu chỉnh xem trong tooltip</span></div>`);
   }
 
   // ---------- Thử nghiệm quy tắc (D.policy) ----------

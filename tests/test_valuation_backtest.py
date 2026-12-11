@@ -334,7 +334,7 @@ class NetOutcomeTests(unittest.TestCase):
 class V3OutputTests(unittest.TestCase):
     def test_version_roles_and_ladder(self):
         out = vb.build_output(make_input(), B=100)
-        self.assertEqual(out['methodology_version'], 'vbt-3.0'); self.assertEqual(out['config']['methodology_version'], 'vbt-3.0')
+        self.assertEqual(out['methodology_version'], 'vbt-3.1'); self.assertEqual(out['config']['methodology_version'], 'vbt-3.1')
         self.assertEqual(out['multiple_testing']['roles'], {'confirmatory': 'Holm', 'exploratory': 'BH', 'winner_search': 'Reality Check'})
         self.assertIn('diagnostics_note', out['tests'])
         ev = out['evidence']
@@ -361,7 +361,12 @@ class V3OutputTests(unittest.TestCase):
         self.assertEqual(a['raw_months'], 150)
         self.assertLessEqual(a['warmup_ok_months'], a['pit_ok_months']); self.assertLessEqual(a['pit_ok_months'], 150)
         lb = a['labels_done']; self.assertGreaterEqual(lb['3'], lb['6']); self.assertGreaterEqual(lb['6'], lb['12']); self.assertGreaterEqual(lb['12'], lb['24'])
-        self.assertEqual(a['split']['test'], a['oos_points_unique']); self.assertEqual(a['oos_points_unique'], (out['oos'].get('model') or {}).get('n', 0))
+        self.assertEqual(a['split']['test'], a['oos_points_unique'])
+        m2 = (out.get('models2') or {}).get('targets', {}).get('rel') or {}   # vbt-3.1 (Q-08): số điểm OOS lấy từ models2, không từ logistic legacy
+        if m2.get('n_forecast_points_unique') is not None:
+            self.assertEqual(a['oos_points_unique'], m2['n_forecast_points_unique'])
+        else:
+            self.assertEqual(a['oos_points_unique'], (out['oos'].get('model') or {}).get('n', 0))
         for h in ('3', '6', '12'):
             self.assertLessEqual(a['nonoverlap_windows'][h], lb[h])
         for d in ('10', '15', '20'):

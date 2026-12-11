@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valuation Backtest engine (vbt-3.0): hàm thuần numpy/scipy/statsmodels, không sklearn, không số mock.
+"""Valuation Backtest engine (vbt-3.1): hàm thuần numpy/scipy/statsmodels, không sklearn, không số mock.
 
 Quy ước: tại tháng t chỉ dùng thông tin <= t (percentile, robust Z, ngưỡng zone, walk-forward). Chuỗi tháng là phiên cuối tháng;
 forward return t -> t+h tính trên chỉ số giá ngành (daily.px) tại phiên cuối tháng; excess = ngành - VN-Index cùng cửa sổ.
@@ -11,25 +11,54 @@ import warnings
 import numpy as np
 from scipy import stats as sps
 
-METHODOLOGY = 'vbt-3.0'
+METHODOLOGY = 'vbt-3.1'
 H_LIST = [1, 3, 6, 12, 24]
 WINDOWS = ['36', '60', '120', 'exp']
 WIN_MONTHS = {'36': 36, '60': 60, '120': 120, 'exp': None}
 # Percentile PIT nghiêm ngặt (SPEC mục 6): cửa sổ L THÁNG LỊCH trước t (không gồm t), mid-rank, thiếu giá trị -> N/A. '60' phải đủ 60/60; 36 đủ 36/36;
 # 120 và exp là độ nhạy cho phép thiếu (tối thiểu khóa ở đây, mẫu số = số giá trị hợp lệ thực).
 MIN_OBS_PCT = {'36': 36, '60': 60, '120': 60, 'exp': 36}
+COVERAGE_MIN = 0.70    # vbt-3.1 (Q-14): tháng có coverage (tỷ trọng vốn hóa có đủ LNST/VCSH) < 0,70 -> P/E, P/B và chuỗi dẫn xuất = null (không điền, không nội suy)
+COVERAGE_GATED = ('pe_agg', 'pb_agg', 'ey', 'pe_pos', 'pe_median', 'pb_median', 'pe_ew', 'pb_ew', 'pe_liq', 'pb_liq', 'pe_ex_top1', 'pb_ex_top1',
+                  'pe_norm', 'pe_norm_roe', 'pb_resid', 'pb_just', 'pe_rel', 'pb_rel', 'pe_ref', 'pb_ref')
+
+
+def apply_coverage_gate(inp, min_cov=COVERAGE_MIN):
+    """Trả bản sao nông của inp với chuỗi định giá = None tại tháng coverage < min_cov. Idempotent (đặt inp['_coverage_gate']); không có coverage -> không đổi."""
+    if inp.get('_coverage_gate') is not None:
+        return inp
+    mo = inp['monthly']; cov = mo.get('coverage')
+    if cov is None:
+        return dict(inp, _coverage_gate={'applied': False, 'min': min_cov, 'reason': 'input không có monthly.coverage'})
+    c = np.array([np.nan if v is None else float(v) for v in cov], float)
+    bad = np.isfinite(c) & (c < min_cov)
+    mo2 = dict(mo); keys = []
+    for k in COVERAGE_GATED:
+        if mo.get(k) is None:
+            continue
+        mo2[k] = [None if bad[i] else v for i, v in enumerate(mo[k])]; keys.append(k)
+    months = [str(d)[:7] for d, b in zip(mo['dates'], bad) if b]
+    info = {'applied': True, 'min': min_cov, 'n_months_nulled': int(bad.sum()), 'months': months[:60], 'first': months[0] if months else None, 'last': months[-1] if months else None,
+            'min_coverage': None if not np.isfinite(c).any() else round(float(np.nanmin(c)), 4), 'series': keys,
+            'rule': f'coverage (tỷ trọng vốn hóa có đủ LNST và VCSH) < {min_cov:.2f}: P/E, P/B và chuỗi dẫn xuất = null tại tháng đó; percentile PIT 60T đòi đủ 60/60 tháng nên cửa sổ chứa tháng null cũng N/A'}
+    return dict(inp, monthly=mo2, _coverage_gate=info)
+
+
 EDGES = [0, 10, 20, 40, 60, 80, 90, 100]
 LOW_CANDS = [5, 10, 15, 20, 25, 30]
 HIGH_CANDS = [70, 75, 80, 85, 90, 95]
 # Chỉ số chính theo ngành (đăng ký trước 09/12/2026, theo PROFILES trong assets/peer-valuation.js: ngành mà profile đặt
-# P/B lên đầu hoặc nêu P/E một kỳ không đại diện thì dùng P/B; còn lại P/E). Không chọn theo kết quả backtest.
+# P/B lên đầu hoặc nêu P/E một kỳ không đại diện thì dùng P/B; còn lại P/E). Ý định: không chọn theo kết quả backtest; nhưng primary_reason của các ngành trong OUTCOME_INFORMED có trích kết quả
+# (Spearman, rho, H4...) và hồ sơ đăng ký 10/12/2026 sau output 09/12/2026 nên cờ primary_informed_by_outcomes = true (vbt-3.1, Q-06).
 PRIMARY_PB = {'oil', 're', 'textile', 'steel', 'sugar', 'kcn', 'construction', 'ship', 'bank', 'aviation'}
 # Lý do chọn P/B (đăng ký trước, theo độ phủ dữ liệu, KHÔNG theo kết quả backtest). Ghi vào config.primary_metric_reason.
 PRIMARY_REASON = {'aviation': 'P/E tổng hợp là N/M (LNST tổng <= 0) ở 38/109 tháng nên percentile/thống kê thiếu mẫu; P/B có 109/109 tháng. '
                               'Chọn vì độ phủ dữ liệu, không vì kết quả backtest.'}
-# Hồ sơ cấu hình riêng từng ngành (đăng ký 10/12/2026, theo khuyến nghị của agent chuyên gia và quyết định của người dùng; KHÔNG chọn theo kết quả backtest).
+# Hồ sơ cấu hình riêng từng ngành (đăng ký 10/12/2026, theo khuyến nghị của agent chuyên gia và quyết định của người dùng; KHÔNG chọn theo kết quả backtest: xem OUTCOME_INFORMED).
 # primary: 'pe' | 'pb' | 'pe_norm' | 'pb_resid' (id thật của chuỗi chỉ số chính); primary_reason <= 240 ký tự; descriptive_only: chỉ mô tả, không đạt lớp bằng chứng nào;
 # universe_notes: <= 3 câu ngắn về rổ (mã chi phối, nhiều mô hình kinh doanh, thiếu doanh nghiệp không niêm yết). Ngành không khai báo: PRIMARY_PB -> 'pb', còn lại 'pe'.
+# OUTCOME_INFORMED: ngành mà primary_reason trích số liệu kết quả kiểm định (Spearman/rho/H4/tín hiệu đảo chiều): lựa chọn chỉ số chính có thể đã nhìn kết quả, họ Holm chưa tính việc chọn giữa pe/pb/pe_norm/pb_resid.
+# Hệ quả vbt-3.1: các ngành này bị chặn ở bậc 'descriptive' (không lên exploratory_retro/oos_retro) và config.primary_informed_by_outcomes = true.
 SECTOR_PROFILES = {
     'oil': {'primary': 'pb',
             'primary_reason': 'Lợi nhuận dầu khí theo giá Brent và crack spread nên P/E TTM đo pha lợi nhuận (42,8 rồi 7,36); VCSH ổn định hơn nên giữ P/B, đọc kèm pb_resid và pe_norm.',
@@ -150,12 +179,16 @@ EXTRA_METRICS = ('pe_norm', 'pb_resid', 'pe_ex_top1', 'pb_ex_top1')   # chuỗi 
 TOP1_NOW = 0.40; TOP1_LONG = 0.50; TOP1_LONG_MONTHS = 12            # điều kiện tạo pe_ex_top1/pb_ex_top1
 
 
+OUTCOME_INFORMED = frozenset({'ship', 'sugar', 'livestock', 'steel', 'construction', 'textile', 'seafood', 'agri', 'plastic'})
+
+
 def sector_profile(key):
     """Hồ sơ ngành đã chuẩn hóa; ngành không khai báo giữ hành vi cũ (PRIMARY_PB -> 'pb', còn lại 'pe')."""
     p = SECTOR_PROFILES.get(key) or {}
     prim = p.get('primary') or ('pb' if key in PRIMARY_PB else 'pe')
     return {'primary': prim, 'primary_reason': p.get('primary_reason') or PRIMARY_REASON.get(key),
-            'descriptive_only': bool(p.get('descriptive_only')), 'universe_notes': list(p.get('universe_notes') or []), 'declared': bool(p)}
+            'descriptive_only': bool(p.get('descriptive_only')), 'universe_notes': list(p.get('universe_notes') or []), 'declared': bool(p),
+            'informed_by_outcomes': key in OUTCOME_INFORMED}
 
 
 def top1_gate(share, ticker, mdates):
@@ -173,10 +206,10 @@ PE_NM_MAX = 200   # P/E chuẩn hóa > 200 coi là N/M (mẫu số < 0,5% vốn 
 CONFIG = {
     'primary_horizon': 6, 'primary_window': 60, 'edges': EDGES, 'horizons': H_LIST, 'windows': WINDOWS,
     'low_candidates': LOW_CANDS, 'high_candidates': HIGH_CANDS, 'bootstrap': {'method': 'stationary (Politis-Romano 1994)', 'B': 5000,
-        'block': 'bằng horizon tháng; độ nhạy x0,5 và x2', 'ci': 0.95, 'resample': 'chỉ số tháng đồng thời (valuation, ngành, VN-Index)'},
+        'block': 'bằng 2 x horizon tháng (vbt-3.1; trước đó = horizon); độ nhạy x0,5, x1, x2, x4 horizon', 'ci': 0.95, 'resample': 'chỉ số tháng đồng thời (valuation, ngành, VN-Index)'},
     'min_obs': 30, 'min_episodes': 10,
-    'favorable': {'win_rel_min': 0.65, 'lift_rel_min': 0.10, 'median_ret_gt0': True, 'median_ex_gt0': True, 'holm_p_lt': 0.05, 'oos_same_sign': True,
-                  'note': 'Tiêu chí nghiên cứu, không phải khuyến nghị. Vùng cao đối xứng: win_rel <= 35%, lift_rel <= -10đ.p., median excess < 0.'},
+    'favorable': {'win_rel_min': 0.65, 'lift_rel_min': 0.10, 'median_ret_gt0': True, 'median_ex_gt0': True, 'holm_p_lt': 0.05, 'half_consistent_same_sign': True,
+                  'note': 'Tiêu chí nghiên cứu, không phải khuyến nghị. half_consistent = cùng dấu ở hai nửa mẫu (TRONG mẫu, không phải OOS) và không còn là điều kiện gán validated (vbt-3.1). Vùng cao đối xứng: win_rel <= 35%, lift_rel <= -10đ.p., median excess < 0.'},
     'primary_outcome': 'relative win (excess > 0) và median excess',
     'episode': 'đợt trạng thái: lần đầu vào vùng; tái kích hoạt sau khi rời vùng >= 1 tháng',
     'multiple_testing': 'Holm = phương pháp chính cho họ xác nhận đã ghi trước (chỉ số chính x cửa sổ 60 x mọi horizon x mọi bucket); BH/BY chỉ cho bảng thăm dò; Reality Check chỉ cho tìm quy tắc thắng; hàng khác: Bonferroni theo kích thước họ',
@@ -466,6 +499,14 @@ def episode_starts(mask):
     return m & ~prev
 
 
+BLOCK_MULT = 2       # vbt-3.1 (Q-04): khối bootstrap chính = 2 x horizon tháng (quan sát forward return chồng lấn h tháng; khối = h bác bỏ H0 quá 5% trong mô phỏng)
+
+
+def main_block(h):
+    """Độ dài khối trung bình (tháng) của bootstrap dừng cho horizon h: max(2, BLOCK_MULT x h)."""
+    return max(2, int(round(BLOCK_MULT * h)))
+
+
 def stationary_bootstrap_idx(N, B, L, rng):
     p = 1.0 / max(1.0, L)
     idx = np.empty((B, N), dtype=np.int64); idx[:, 0] = rng.integers(0, N, B)
@@ -500,17 +541,13 @@ def _pboot(a):
 
 
 def reliability(row, side, min_n=30, min_ep=10, cfg=CONFIG['favorable']):
-    """validated | indicative | insufficient | not_supported. side: 'low' | 'high' | 'mid'."""
+    """insufficient | indicative | not_supported (vbt-3.1: KHÔNG gán 'validated' từ thống kê trong mẫu; chỉ kiểm OOS thật mới nâng bậc, xem evidence/ladder).
+    side: 'low' | 'high' | 'mid'. half_consistent (dấu lift_rel giống nhau ở hai nửa mẫu, bucket chọn trên toàn mẫu) chỉ là mô tả nhất quán trong mẫu, không phải OOS."""
     if row.get('n', 0) < min_n or row.get('ep', 0) < min_ep or row.get('lift_rel') is None:
         return 'insufficient'
     lr = row['lift_rel']; ex = row.get('med_ex'); med = row.get('med'); wr = row.get('win_rel')
-    padj = row.get('p_adj'); p = row.get('p'); oos = row.get('oos_ok')
+    p = row.get('p')
     d = 1 if side == 'low' else -1 if side == 'high' else (1 if lr > 0 else -1)
-    if side != 'mid':
-        crit = (wr >= cfg['win_rel_min'] and lr >= cfg['lift_rel_min'] and med > 0 and ex > 0) if side == 'low' else \
-               (wr <= 1 - cfg['win_rel_min'] and lr <= -cfg['lift_rel_min'] and ex < 0)
-        if crit and padj is not None and padj < cfg['holm_p_lt'] and oos == 1:
-            return 'validated'
     if d * lr > 0 and ex is not None and d * ex > 0 and p is not None and p < 0.05:
         return 'indicative'
     return 'not_supported'
@@ -534,7 +571,7 @@ def bucket_stats(pct, ret, ex, h, B, rng, edges=EDGES, block=None, min_n=30, min
     base, base_rel = W.mean(), WR.mean()
     half = N // 2
     if boot and N >= 8:
-        idx = stationary_bootstrap_idx(N, B, block or h, rng)
+        idx = stationary_bootstrap_idx(N, B, block or main_block(h), rng)
         Rb, Xb, Bb = R[idx], X[idx], bk[idx]; bW = Rb > 0; bWR = Xb > 0
         base_b, base_rel_b = bW.mean(1), bWR.mean(1)
     for k in range(nb):
@@ -555,13 +592,13 @@ def bucket_stats(pct, ret, ex, h, B, rng, edges=EDGES, block=None, min_n=30, min
                    es10=np.sort(r)[:k10].mean(), pgt={str(c): float((r > c / 100).mean()) for c in (5, 10, 20, 30)})
         if NR is not None:
             row.update(net_stats(NR[m], NX[m], NM[m]))
-        # OOS cùng chiều: lift_rel cùng dấu ở cả hai nửa mẫu (mỗi nửa >= 5 quan sát trong bucket)
+        # Nhất quán hai nửa mẫu (TRONG mẫu, không phải OOS): lift_rel cùng dấu ở cả hai nửa (mỗi nửa >= 5 quan sát trong bucket)
         hs = []
         for sl in (slice(0, half), slice(half, N)):
             mm = m[sl]
             hs.append((WR[sl][mm].mean() - WR[sl].mean()) if mm.sum() >= 5 else None)
         if None not in hs:
-            row['oos_ok'] = int(np.sign(hs[0]) == np.sign(hs[1]) and hs[0] != 0)
+            row['half_consistent'] = int(np.sign(hs[0]) == np.sign(hs[1]) and hs[0] != 0)
         if boot and N >= 8 and n >= 5:
             M = Bb == k; cnt = M.sum(1)
             with np.errstate(invalid='ignore', divide='ignore'):
@@ -1035,7 +1072,7 @@ def no_covid_sensitivity(mdates, stress, pct_p, fwd6, net6, B, rng, primary):
             'rows': [{k: r[k] for k in keep if k in r} for r in rows]}
 
 
-def apply_ladder(out, pit_grade, descriptive_only=False):
+def apply_ladder(out, pit_grade, descriptive_only=False, informed=False):
     """evidence.ladder (SPEC mục 11) + criteria_locked=false; giữ evidence.class cũ. Cấp PIT 3 hoặc thiếu mẫu -> tối đa descriptive; cấp PIT 2 -> tối đa
     exploratory_retro (chỉ cấp 1 được xét nâng hạng dự báo); criteria_locked=false nên không ngành nào đạt oos_criteria."""
     ev = out.setdefault('evidence', {}); old = ev.get('class_computed') or ev.get('class'); reasons = []
@@ -1050,6 +1087,8 @@ def apply_ladder(out, pit_grade, descriptive_only=False):
         lad = 'exploratory_retro'; reasons.append('PIT cấp 2 (giả lập, ngày công bố ước lượng): tối đa Thăm dò hồi cứu')
     else:
         lad = base
+    if informed and lad not in ('insufficient', 'descriptive'):
+        lad = 'descriptive'; reasons.append('chỉ số chính có thể đã chọn sau khi nhìn kết quả (primary_informed_by_outcomes): họ Holm chưa gồm việc chọn giữa các chỉ số, tối đa Mô tả')
     if lad in ('oos_criteria', 'monitoring'):
         lad = 'oos_retro'
     reasons.append('criteria_locked = false (δ, d, π_max chưa được người dùng chốt): không có ngành nào đạt "Có bằng chứng OOS đáp ứng tiêu chí đã khóa"')
@@ -1060,6 +1099,7 @@ def apply_ladder(out, pit_grade, descriptive_only=False):
 
 # ---------------------------------------------------------------- pipeline
 def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
+    inp = apply_coverage_gate(inp)
     rng = np.random.default_rng(seed)
     key = inp['key']; mo = inp['monthly']; dd = inp['daily']
     prof = sector_profile(key); primary = prof['primary']
@@ -1199,7 +1239,7 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
         v = (qpe >= 0) & (qpb >= 0) & np.isfinite(fwd[h]) & np.isfinite(fwd_ex[h]) & np.isfinite(path[h][0])
         ot = np.where(v)[0]; N = len(ot); cells = [[{'n': 0} for _ in range(5)] for _ in range(5)]
         if N >= 8:
-            idx = stationary_bootstrap_idx(N, B, h, rng); cb = (qpe[ot] * 5 + qpb[ot]); Wb = (fwd[h][ot] > 0)[idx]; Cb = cb[idx]
+            idx = stationary_bootstrap_idx(N, B, main_block(h), rng); cb = (qpe[ot] * 5 + qpb[ot]); Wb = (fwd[h][ot] > 0)[idx]; Cb = cb[idx]
             for i in range(5):
                 for j in range(5):
                     sel = ot[(qpe[ot] == i) & (qpb[ot] == j)]; c = {'n': int(len(sel))}
@@ -1256,7 +1296,7 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
         for j, (sd, m, thr) in enumerate(cols):
             pc = pcts[m]['60'][ot]; sig = np.isfinite(pc) & ((pc <= thr) if sd == 'low' else (pc >= thr))
             F[:, j] = sig * (ex6[ot] if sd == 'low' else -ex6[ot])
-        idx = stationary_bootstrap_idx(len(ot), B, 6, rng)
+        idx = stationary_bootstrap_idx(len(ot), B, main_block(6), rng)
         rc = reality_check(F, idx); rc['best'] = names[rc['best']]; rc['n_rules'] = len(cols); rc['n'] = int(len(ot))
         rc['note'] = 'Hiệu suất = tín hiệu x excess 6M (âm cho vùng cao), benchmark 0; H0: không quy tắc nào hơn benchmark'
     tests['reality_check'] = rc
@@ -1268,10 +1308,10 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
         if not len(cur_t):
             continue
         cb = int(bucket_index(pc[cur_t[-1]:cur_t[-1] + 1])[0])
-        for mult in (0.5, 1, 2):
+        for mult in (0.5, 1, 2, 4):
             rows, _ = bucket_stats(pc, fwd[6], fwd_ex[6], 6, B, rng if m in BASE else rng_x, block=max(1, int(round(6 * mult))))
             r = rows[cb]
-            sens.setdefault(m, {})[str(mult)] = {'block': max(1, int(round(6 * mult))), 'lift_ci': r.get('lift_ci'), 'lift_rel_ci': r.get('lift_rel_ci'),
+            sens.setdefault(m, {})[str(mult)] = {'block': max(1, int(round(6 * mult))), 'is_main': mult == BLOCK_MULT, 'lift_ci': r.get('lift_ci'), 'lift_rel_ci': r.get('lift_rel_ci'),
                                                   'med_ci': r.get('med_ci'), 'p': r.get('p')}
     tests['block_sensitivity'] = sens
 
@@ -1316,7 +1356,7 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     warns = []
     first_pct = {m: (str(mdates[np.where(np.isfinite(pcts[m]['60']))[0][0]])[:7] if np.isfinite(pcts[m]['60']).any() else None) for m in FULLSET}
     warns.append(f'Percentile PIT 60T (60 tháng lịch trước t, đủ 60/60) chỉ có từ {first_pct}; phần lớn bucket quá ít quan sát/đợt trạng thái nên phân loại insufficient là bình thường.')
-    warns.append('Quan sát forward return chồng lấn (tháng liền kề dùng chung cửa sổ): CI bootstrap dừng đồng thời theo khối, không phải mẫu không chồng lấn.')
+    warns.append('Quan sát forward return chồng lấn (tháng liền kề dùng chung cửa sổ): CI bootstrap dừng đồng thời với khối trung bình 2 x horizon, không phải mẫu không chồng lấn; số quan sát hiệu dụng ~ n / horizon nên CI vẫn có thể hẹp hơn thực tế.')
     warns.append('Lợi nhuận tính trên chỉ số giá (không gồm cổ tức); rổ là danh sách mã hiện tại nếu input ghi survivorship.')
     if tests.get('ar1') and tests['ar1'].get('half_life') is None:
         warns.append('AR(1) của log chỉ số chính có phi ngoài (0,1): không tính half-life.')
@@ -1337,13 +1377,26 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     warns.append(window_note)
     if stress:
         warns.append(f'Giai đoạn stress được gắn cờ ({len(stress)} tháng, {stress_note}) nhưng GIỮ trong kết quả chính; bản loại tháng cờ nằm ở sensitivity.no_covid.')
+    # ---- vbt-3.1: giới hạn phương pháp hiển thị (Q-07, Q-12, Q-14, Q-15, Q-18)
+    cg = inp.get('_coverage_gate') or {}
+    if cg.get('applied') and cg.get('n_months_nulled'):
+        warns.append(f"Độ phủ dữ liệu thấp: {cg['n_months_nulled']} tháng ({cg['first']} đến {cg['last']}) có coverage < {cg['min']:.0%} nên P/E, P/B = null; cửa sổ percentile 60T chứa tháng null cũng N/A (đòi đủ 60/60).")
+    nc_arr = to_arr(mo['n_const']) if mo.get('n_const') else None
+    if nc_arr is not None and np.isfinite(nc_arr).any():
+        n_small = int((nc_arr < 5).sum())
+        if n_small:
+            warns.append(f'Rổ nhỏ: {n_small}/{int(np.isfinite(nc_arr).sum())} tháng có dưới 5 mã; rổ là danh sách mã hiện tại (survivorship), rà hệ thống mã hủy niêm yết mới có cho ngành Điện.')
+    warns.append('Percentile PIT 60T dùng mid-rank trên 60 tháng trước t (không gồm t). Robust Z, percentile của tab Chu kỳ và Sector-Intelligence định nghĩa khác (gồm t hoặc đếm <=): không so trực tiếp, không coi là PIT nghiêm.')
+    warns.append('Sharpe/Sortino dùng Rf = 0 và tiền mặt lãi 0%; chiến lược minh họa đã trừ phí, mua giữ và VN-Index không trừ phí.')
+    if str(key).endswith('_wi'):
+        warns.append(f'pe_norm nguồn Wi: lợi nhuận = vốn hóa / P/E chỉ khi P/E > 0 (bỏ năm lỗ) nên lợi nhuận bình quân cao hơn và pe_norm thấp hơn chuỗi dashboard; ngưỡng N/M {PE_NM_MAX} tùy ý.')
     dq['engine_warnings'] = warns
     tried = [f'window {w}' for w in WINDOWS] + [f'horizon {h}M' for h in H_LIST] + \
         [f'ngưỡng thấp P{x}' for x in LOW_CANDS] + [f'ngưỡng cao P{x}' for x in HIGH_CANDS] + \
-        ['bucket edges ' + str(EDGES), f'bootstrap B={B}, block = horizon (x0,5, x2 độ nhạy)', 'universe full và liquid (chỉ cửa sổ 60)',
+        ['bucket edges ' + str(EDGES), f'bootstrap B={B}, block = 2 x horizon (độ nhạy x0,5, x1, x2, x4 horizon)', 'universe full và liquid (chỉ cửa sổ 60)',
          'bucket cửa sổ 36/120/exp chỉ horizon 6 và 12 (giảm kích thước)', 'logistic L2 lambda=1 cố định (không dò)',
          'chiến lược: chọn ngưỡng thấp trong train theo max lift_rel, n>=15; expanding (chính) và rolling 120',
-         'zone: ngưỡng validated trên dữ liệu đến t, Bonferroni theo số ứng viên', f'chỉ số chính = {primary} (đăng ký trước theo SECTOR_PROFILES 10/12/2026, không chọn theo kết quả backtest)',
+         'zone: ngưỡng validated trên dữ liệu đến t, Bonferroni theo số ứng viên', (f'chỉ số chính = {primary} (hồ sơ SECTOR_PROFILES đăng ký 10/12/2026 SAU output 09/12/2026; hồ sơ trích kết quả kiểm định nên chỉ số có thể đã chọn sau khi nhìn kết quả: primary_informed_by_outcomes)' if prof['informed_by_outcomes'] else f'chỉ số chính = {primary} (hồ sơ SECTOR_PROFILES đăng ký 10/12/2026 theo logic kinh tế; hồ sơ không trích kết quả backtest nhưng đăng ký sau output 09/12/2026)'),
          'hồi quy M1 (ret ~ rz chỉ số chính), M2 (excess ~ rz_pe + rz_pb + mom12), HAC lag=h', 'quantile regression 10/25/50/75/90 trên percentile 60T',
          'event study 4 regime: P<=10, P<=20, P>=80, P>=90', 'ma trận P/E x P/B 5x5 theo quintile percentile 60T']
     tests['tried'] = tried
@@ -1355,6 +1408,8 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     cfg['win_rel_rule'] = 'win_rel/excess chỉ tính trên quan sát có cả lợi suất ngành lẫn VN-Index; thiếu VN-Index thì loại khỏi mẫu (trigger: status no_benchmark, đếm riêng)'
     cfg['pe_norm_rule'] = f'P/E chuẩn hóa > {PE_NM_MAX} (mẫu số < {100 / PE_NM_MAX:.1f}% vốn hóa) coi là N/M'
     cfg['primary_reason'] = prof['primary_reason']
+    cfg['primary_informed_by_outcomes'] = prof['informed_by_outcomes']
+    cfg['primary_informed_note'] = ('primary_reason trích số liệu kết quả kiểm định (Spearman/rho/H4...) nên lựa chọn chỉ số chính có thể đã nhìn kết quả; họ Holm chỉ gồm chỉ số chính đã chọn, chưa gồm việc chọn giữa pe/pb/pe_norm/pb_resid; bậc bằng chứng tối đa Mô tả.' if prof['informed_by_outcomes'] else None)
     if prof['primary_reason']:
         cfg['primary_metric_reason'] = prof['primary_reason']          # tên cũ, giữ cho tương thích
     cfg['descriptive_only'] = prof['descriptive_only']; cfg['universe_notes'] = prof['universe_notes']
@@ -1459,6 +1514,8 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     pit = (inp.get('data_quality') or {}).get('pit')
     pit = dict(pit) if isinstance(pit, dict) and pit.get('grade') in (1, 2, 3) else {'grade': 3, 'reason': 'chưa phân loại'}
     out['data_quality']['pit'] = pit
+    if inp.get('_coverage_gate'):
+        out['data_quality']['coverage_gate'] = inp['_coverage_gate']
     om = (oos.get('model') or {}); oos_n = int(om.get('n') or 0)
     train_n = int(om.get('train_n') or 0)
     n_sig = len((out.get('triggers') or {}).get('events') or [])
@@ -1466,7 +1523,7 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
     nc = no_covid_sensitivity(mdates, stress, pcts[primary]['60'], (fwd[6], fwd_ex[6]), net[6], B, np.random.default_rng(seed + 31337), primary)
     if nc:
         out['sensitivity'] = {'no_covid': nc}
-    apply_ladder(out, pit['grade'], prof['descriptive_only'])
+    apply_ladder(out, pit['grade'], prof['descriptive_only'], prof['informed_by_outcomes'])
     mt = out.setdefault('multiple_testing', {})
     mt['roles'] = {'confirmatory': 'Holm', 'exploratory': 'BH', 'winner_search': 'Reality Check'}
     mt['roles_note'] = ('Holm: họ xác nhận nhỏ đã ghi trước (phương pháp chính duy nhất cho kết luận xác nhận); BH/BY: bảng thăm dò; Reality Check: chỉ cho tìm quy tắc thắng trong nhiều quy tắc. '
@@ -1476,7 +1533,16 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
         if isinstance(out['tests'].get(k), dict):
             out['tests'][k]['role'] = 'chẩn đoán'
     res = clean(out)
-    # ---- hook cho mô-đun D (models2, policy): thiếu hàm hoặc lỗi thì ghi v2_errors, không làm hỏng phần còn lại
+    run_models_hook(res, inp)
+    res['config']['universe_notes'] = list(prof['universe_notes'])      # clean() bỏ khóa rỗng; các khóa hồ sơ luôn có mặt
+    res['config']['primary_reason'] = prof['primary_reason']
+    return res
+
+
+
+def run_models_hook(res, inp):
+    """Hook mô-đun D (models2, policy): thiếu hàm hoặc lỗi thì ghi v2_errors, không làm hỏng phần còn lại.
+    Gọi lại sau khi gắn series.cycle (valuation_cycle_join.attach) để M-RSVC có pha chu kỳ (vbt-3.1, Q-03); sau đó cập nhật hao hụt mẫu từ models2 (Q-08)."""
     for _mod, _fn, _key in (('valuation_models', 'build_models2', 'models2'), ('valuation_policy', 'build_policy', 'policy')):
         try:
             _m = __import__(_mod)
@@ -1486,14 +1552,37 @@ def build_output(inp, B=5000, seed=20261209, built_at=None, quiet=True):
             _r = _f(res, inp)
             if _r is not None:
                 res[_key] = clean(_r)
+            res.get('v2_errors', {}).pop(_key, None)
         except ModuleNotFoundError as e:
             if getattr(e, 'name', None) != _mod:
                 res.setdefault('v2_errors', {})[_key] = str(e)
         except Exception as e:  # noqa: BLE001
             res.setdefault('v2_errors', {})[_key] = str(e)
-    res['config']['universe_notes'] = list(prof['universe_notes'])      # clean() bỏ khóa rỗng; các khóa hồ sơ luôn có mặt
-    res['config']['primary_reason'] = prof['primary_reason']
+    if not res.get('v2_errors'):
+        res.pop('v2_errors', None)
+    attrition_from_models2(res)
     return res
+
+
+def attrition_from_models2(res):
+    """Q-08: số điểm OOS/train của sample_attrition lấy từ models2 (mục tiêu `rel`, h=6) thay vì mô hình logistic legacy.
+    train = số nhãn hoàn tất tại lần fit đầu của M0 trừ phần validation nội bộ chọn lambda; validation = 30% nhãn cuối của train (tối thiểu 8) tại lần fit đầu;
+    test = số điểm dự báo OOS duy nhất (hợp mọi mô hình của mục tiêu rel). Không có models2 thì giữ số legacy."""
+    a = res.get('sample_attrition'); m2 = res.get('models2')
+    if not isinstance(a, dict) or not isinstance(m2, dict):
+        return
+    tg = (m2.get('targets') or {}).get('rel') or {}
+    n_test = tg.get('n_forecast_points_unique')
+    m0 = next((m for m in tg.get('models') or [] if m.get('id') == 'M0'), None)
+    if n_test is None or not m0 or m0.get('n_train_first') is None:
+        return
+    n_tr = int(m0['n_train_first']); nv = max(8, int(round(0.3 * n_tr)))
+    a['split'] = {'train': max(0, n_tr - nv), 'validation': nv, 'test': int(n_test)}
+    a['oos_points_unique'] = int(n_test)
+    d = a.setdefault('definitions', {})
+    d['split'] = ('walk-forward mở rộng của models2 (mục tiêu rel, h=6): tại lần fit đầu, train + validation = nhãn hoàn tất (validation = 30% nhãn cuối, tối thiểu 8, dùng chọn lambda ridge), '
+                  'test = số thời điểm dự báo OOS duy nhất; nguồn models2, không phải mô hình logistic legacy')
+    d['oos_points_unique'] = 'số thời điểm dự báo ngoài mẫu duy nhất của models2 (mục tiêu rel, h=6)'
 
 
 def _snapshot(primary, val, pcts, buckets, correction, sens, asof):
@@ -1579,7 +1668,7 @@ def _oos(key, primary, pcts, rz, fwd, fwd_ex, px, didx, vni, mdates, T, h=6):
         br = float(((pp - yy) ** 2).mean()); bbr = float(((bb - yy) ** 2).mean())
         ll = float(-(yy * np.log(pp) + (1 - yy) * np.log(1 - pp)).mean()); bl = float(-(yy * np.log(bb) + (1 - yy) * np.log(1 - bb)).mean())
         out['model'] = {'brier': br, 'logloss': ll, 'auc': auc_score(pp, yy), 'base_brier': bbr, 'base_logloss': bl, 'calib': calibration(pp, yy),
-                        'n': int(ev.sum()), 'train_n': tr_n, 'show': bool(br < bbr and ll < bl)}
+                        'n': int(ev.sum()), 'train_n': tr_n, 'show': True, 'beats_baseline': bool(br < bbr and ll < bl)}   # vbt-3.1: luôn hiển thị, kể cả khi thua baseline (nhãn beats_baseline)
     else:
         out['model'] = {'show': False, 'reason': 'insufficient_oos_obs', 'n': int(ev.sum()), 'train_n': tr_n}
     out['oos_r2'] = {m: oos_r2(rz[m], fwd[h], h, cfg['train_min']) for m in rz}
