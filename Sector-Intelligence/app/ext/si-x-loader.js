@@ -6,7 +6,11 @@
   var DEFS = {
     derived: {file: 'derived.js', global: 'SECTOR_INTEL_DERIVED', schema: /^sector-intel-derived\//},
     flowbreadth: {file: 'flowbreadth.js', global: 'SECTOR_INTEL_FB', schema: /^sector-intel-(fb|flowbreadth)/},
-    smb: {file: 'smoothing-backtest.js', global: 'SECTOR_INTEL_SMB', schema: /^sector-intel-(smb|smoothing)/}
+    smb: {file: 'smoothing-backtest.js', global: 'SECTOR_INTEL_SMB', schema: /^sector-intel-(smb|smoothing)/},
+    /* Heatmap sức mạnh ngành (percentile): strength.js do build_sector_strength.py; backtest và insights có thể không kèm weeks nên loose = không bắt buộc weeks (có thì vẫn kiểm tra). */
+    strength: {file: 'strength.js', global: 'SI_STRENGTH', schema: /^si-strength\//},
+    strengthbt: {file: 'strength-backtest.js', global: 'SI_STRENGTH_BT', schema: /^si-strength/, loose: true},
+    strengthins: {file: 'strength-insights.js', global: 'SI_STRENGTH_INS', schema: /^si-strength/, loose: true}
   };
   var cache = {}, status = {}, inject = null;
   function nWeeks() { var SI = root.SI; return SI && SI.N ? SI.N : (root.SECTOR_INTEL && root.SECTOR_INTEL.weeks ? root.SECTOR_INTEL.weeks.length : null); }
@@ -18,7 +22,7 @@
     if (!d || typeof d !== 'object') return ['dữ liệu rỗng'];
     if (def.schema && !(typeof d.schema === 'string' && def.schema.test(d.schema))) err.push('schema lạ: ' + d.schema);
     var N = nWeeks(), W = Array.isArray(d.weeks) ? d.weeks.length : null;
-    if (W == null) err.push('thiếu weeks'); else if (N != null && W !== N) err.push('số tuần ' + W + ' ≠ ' + N + ' của sector-intel');
+    if (def.loose) { /* weeks tùy chọn, không ép khớp SI */ } else if (W == null) err.push('thiếu weeks'); else if (N != null && W !== N) err.push('số tuần ' + W + ' ≠ ' + N + ' của sector-intel');
     else { var ids = weekIds(); if (ids && d.weeks[W - 1] !== ids[W - 1]) err.push('tuần cuối lệch: ' + d.weeks[W - 1] + ' ≠ ' + ids[W - 1]); }
     if (W != null && d.series && typeof d.series === 'object') {
       var bad = 0, first = '';
@@ -97,6 +101,6 @@
   }
   var api = {load: load, mount: mount, validate: validate, status: function (n) { return status[n] || 'idle'; }, windowByRange: windowByRange, monthEndDownsample: monthEndDownsample, displayIndices: displayIndices, alignToWeeks: alignToWeeks, DEFS: DEFS,
     _setInjector: function (f) { inject = f; }, _reset: function () { cache = {}; status = {}; }};
-  EXT.loader = api; EXT.loaders = Object.assign(EXT.loaders || {}, {derived: function () { return load('derived'); }, flowbreadth: function () { return load('flowbreadth'); }, smb: function () { return load('smb'); }});
+  EXT.loader = api; EXT.loaders = Object.assign(EXT.loaders || {}, {derived: function () { return load('derived'); }, flowbreadth: function () { return load('flowbreadth'); }, smb: function () { return load('smb'); }, strength: function () { return load('strength'); }, strengthbt: function () { return load('strengthbt'); }, strengthins: function () { return load('strengthins'); }});
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

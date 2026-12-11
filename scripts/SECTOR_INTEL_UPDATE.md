@@ -11,10 +11,17 @@
 2. `build_sector_valuation_extra.py` – chỉ chạy nếu file tồn tại.
 3. `build_sector_intel.py` – ghi `sector-intel.json|js`.
 4. `tests/sector-intel.test.py` (25 test).
-5. Sanity: ≥100 tuần, không giảm so với trước, danh sách tuần engine = weekly, `last_complete_week` đúng và không cũ quá 14 ngày, không NaN/Inf, độ dài mảng = số tuần, ≥10 ngành.
-6. Ghi `data/sector-intel/data-quality.json` (ngày tải cuối, phiên mới nhất, tuần hoàn chỉnh cuối, coverage, mã stale/không có giá, lỗi tải).
+5. `build_sector_index_variants.py` – chỉ số ngành EW/MCW/FF/capped FF + liquidity eligibility -> `index-variants.json|js`.
+6. `build_sector_strength.py` – factor, composite, percentile, rotation, reliability -> `strength.json|js`.
+7. `build_sector_strength_backtest.py` – forward return, quintile, IC, HAC/bootstrap, walk-forward -> `strength-forward.json`, `strength-backtest.json|js`.
+8. `build_sector_strength_insights.py` -> `strength-insights.json|js`.
+9. Test: `tests/si-index-variants.test.py`, `tests/si-strength.test.py`, `tests/si-strength-backtest.test.py` (bỏ bằng `--skip-tests`). Bước 5-8 chỉ đọc file đã có trong `data/sector-intel/`, không gọi API (cờ `--no-fetch` chỉ ảnh hưởng bước 1).
+10. Sanity: ≥100 tuần, không giảm so với trước, danh sách tuần engine = weekly, `last_complete_week` đúng và không cũ quá 14 ngày, không NaN/Inf, độ dài mảng = số tuần, ≥10 ngành; thêm: đủ 9 file Strength (`index-variants`, `strength`, `strength-forward`, `strength-backtest`, `strength-insights`, kèm `.js`), `last_complete_week` của 4 file chính khớp weekly, không NaN/Inf.
+11. Ghi `data/sector-intel/data-quality.json` (ngày tải cuối, phiên mới nhất, tuần hoàn chỉnh cuối, coverage, mã stale/không có giá, lỗi tải).
 
-Lỗi ở bất kỳ bước nào: khôi phục toàn bộ `data/sector-intel/` từ bản sao lưu trong thư mục tạm (đường dẫn in ra), mã thoát 1. Script **không chạy git**; commit/publish theo quy trình GitLab (nhánh riêng + MR, `pull --rebase` trước khi push).
+Phương pháp Sector Strength: `data/sector-intel/STRENGTH-METHODOLOGY.md`. Mô hình chính thức hiện là A (100% RS) + EMA3 tạm thời; kết quả backtest không đạt ý nghĩa thống kê sau Holm và OOS không xác nhận, nên dashboard phải giữ nhãn exploratory.
+
+Lỗi ở bất kỳ bước nào: khôi phục toàn bộ `data/sector-intel/` (gồm mọi file `strength*`, `index-variants.*`) từ bản sao lưu trong thư mục tạm (đường dẫn in ra), mã thoát 1. Script **không chạy git**; commit/publish theo quy trình GitLab (nhánh riêng + MR, `pull --rebase` trước khi push).
 
 ## Lịch (sau phiên giao dịch cuối tuần)
 VN = UTC+7. Chạy thứ Sáu sau 16:00 và thứ Bảy sáng (bù nếu thứ Sáu API lỗi). Tuần hiện tại luôn `complete=false` cho tới khi sang tuần mới; bảng xếp hạng dùng tuần hoàn chỉnh cuối.
