@@ -1020,7 +1020,7 @@ Tab lớn Tài chính ngành của mọi ngành (trừ Ngân hàng, Chứng kho�
   - Chỉ dùng tuần đã hoàn thành (`complete=true`) cho lịch sử, percentile và backtest; forward return chưa đủ kỳ = null.
   - Giữ hiển thị giới hạn: free-float snapshot không PIT, rổ hiện tại (survivorship), VN-Index là price index.
 
-## Điện · Tài chính ngành › Sức mạnh giá & Dòng tiền (11/12/2026)
+## Điện · Tài chính ngành › Sức mạnh giá (11/12/2026; tên cũ "Sức mạnh giá & Dòng tiền", bỏ 2 chart dòng tiền cùng ngày)
 - Sub-tab cuối của #mt14 (`?fin=rsflow#mt14`), luôn đứng sau Định giá, số thứ tự đánh lại theo vị trí. UI chung `assets/rs-flow.js` + `.css` (bản sao giống hệt ở `Dien/app/`), chỉ đọc `window.RS_FLOW.<ngành>`; 3 chart theo thời gian (Chart.js) + 1 heatmap phân vị tuần, không KPI/bảng thống kê.
 - Engine theo cấu hình `config/rs-flow/<ngành>.json`: `python scripts/build_rs_flow.py --sector power` (tự tải gia tăng giá ngày VNDirect vào bộ đệm git-ignored `data/raw/sector-intel/`, cần IP VN; trước 15:30 giờ VN bỏ phiên hôm nay; không có phiên mới thì không ghi file). Lịch: runner launchd VN 06:40/18:40 gọi trong `scripts/hydro_capture_run.sh`, publish cùng lượt (cần numpy/pandas trên máy runner). Test: `tests/rs-flow*.py`. Phương pháp: `data/rs-flow/METHODOLOGY.md`; backtest (không lên UI): `python scripts/backtest_rs_flow.py` → `data/rs-flow/BACKTEST.md`.
 - Ngành khác: thêm file config + nhóm, chạy build, gắn `RSFlow.build(pane, window.RS_FLOW.<key>)` vào tab Tài chính ngành. Chưa triển khai ngành nào khác.

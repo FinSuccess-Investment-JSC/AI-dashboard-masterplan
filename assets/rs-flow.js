@@ -17,7 +17,7 @@ const wkNum = id => { const m = /W(\d+)/.exec(id || ''); return m ? 'T' + +m[1] 
 function build(host, P, opt) {
   const FLOW = !!(opt && opt.flow);
   if (!host || host.dataset.rsfBuilt) return;
-  if (!P || !P.weeks || !P.tickers) { host.append(el('p', 'rsf-empty', 'Chưa có dữ liệu Sức mạnh giá & Dòng tiền.')); return; }
+  if (!P || !P.weeks || !P.tickers) { host.append(el('p', 'rsf-empty', 'Chưa có dữ liệu Sức mạnh giá.')); return; }
   host.dataset.rsfBuilt = '1';
   try { new Mod(host, P); } catch (e) { console.error(e); host.append(el('p', 'rsf-empty', 'Không dựng được tab này.')); }
 }
