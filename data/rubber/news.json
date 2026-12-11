@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-26",
+ "updated_at": "2026-12-11",
  "articles": [
   {
    "id": "a1",
@@ -196,6 +196,41 @@
    "title": "Giá cao su hôm nay 15/11: Khởi sắc phiên cuối tuần",
    "url": "https://thuonghieucongluan.com.vn/gia-cao-su-hom-nay-15-11-khoi-sac-phien-cuoi-tuan-a341947.html",
    "published_at": "2026-11-15"
+  },
+  {
+   "id": "a29",
+   "source_name": "Thời báo Tài chính Việt Nam",
+   "title": "Ngày 9/12: Giá cao su tại Singapore và Trung Quốc đồng loạt tăng mạnh",
+   "url": "https://thoibaotaichinhvietnam.vn/ngay-9-12-gia-cao-su-tai-singapore-va-trung-quoc-dong-loat-tang-manh-208195.html",
+   "published_at": "2026-12-09"
+  },
+  {
+   "id": "a30",
+   "source_name": "Thương hiệu và Công luận",
+   "title": "Giá cao su hôm nay 7/12: Phiên giao dịch đầu tuần khởi sắc",
+   "url": "https://thuonghieucongluan.com.vn/gia-cao-su-hom-nay-7-12-phien-giao-dich-dau-tuan-khoi-sac-a344549.html",
+   "published_at": "2026-12-07"
+  },
+  {
+   "id": "a31",
+   "source_name": "Thời báo Tài chính Việt Nam",
+   "title": "Ngày 3/12: Giá cao su tại ba sàn chủ chốt ở châu Á đồng loạt tăng",
+   "url": "https://thoibaotaichinhvietnam.vn/ngay-3-12-gia-cao-su-tai-ba-san-chu-chot-o-chau-a-dong-loat-tang-207893.html",
+   "published_at": "2026-12-03"
+  },
+  {
+   "id": "a32",
+   "source_name": "ChinaEVHome (số liệu CPCA)",
+   "title": "China's Passenger Car Retail Sales Fall 22.9% YoY in Nov., NEV Penetration Hits Record 72.6%",
+   "url": "https://chinaevhome.com/2026/12/08/chinas-passenger-car-retail-sales-fall-22-9-yoy-in-nov-nev-penetration-hits-record-72-6/",
+   "published_at": "2026-12-08"
+  },
+  {
+   "id": "a33",
+   "source_name": "VnEconomy",
+   "title": "Giá tăng bù lượng giảm, xuất khẩu cao su chuyển dịch thị trường",
+   "url": "https://vneconomy.vn/gia-tang-bu-luong-giam-xuat-khau-cao-su-chuyen-dich-thi-truong.htm",
+   "published_at": "2026-11-26"
   }
  ],
  "events": [
@@ -1258,14 +1293,130 @@
     "a24"
    ],
    "impact": "Biến số liên quan: thu nhập tín chỉ carbon, quy định đất trồng cây lâu năm."
+  },
+  {
+   "id": "ev41",
+   "title": "SGX TSR20 hồi lên 258,40 cent Mỹ/kg ngày 9/12, tăng 5,13% trong một phiên",
+   "summary": "Giá TSR20 kỳ hạn 1/2027 trên SGX tăng 2,31% lên 247,60 cent Mỹ/kg (kỳ hạn 12/2026) ngày 3/12, 252,30 ngày 7/12 rồi 258,40 cent (+5,13%) ngày 9/12; kỳ hạn 2/2027 257,30 (+4,76%). Trên SHFE, cao su tự nhiên 1/2027 19.920 NDT/tấn (+1,71%), cao su butadiene 16.205 NDT/tấn (+3,18%).",
+   "new_information": "Giá thoát vùng 237–251 cent của tháng 11 và vượt mức 241,30 cent ngày 20/11; vẫn dưới đỉnh 270,80 cent ngày 12/10. Các bài không nêu nguyên nhân tăng.",
+   "key_figures": [
+    "SGX TSR20 1/2027: 258,40 cent Mỹ/kg (9/12), +5,13%",
+    "SHFE 1/2027: 19.920 NDT/tấn (+1,71%)",
+    "SHFE butadiene 1/2027: 16.205 NDT/tấn (+3,18%)",
+    "RSS3 Thái Lan: 94,23 baht/kg"
+   ],
+   "companies": [],
+   "segments": [
+    "Giá",
+    "Cao su tổng hợp"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "price"
+   ],
+   "importance": 3,
+   "event_date": "2026-12-09",
+   "article_ids": [
+    "a29",
+    "a30",
+    "a31"
+   ],
+   "impact": "Biến số liên quan: giá bán mủ quý 4 của GVR, PHR, DPR; chênh lệch giữa giá SGX và giá thu mua mủ trong nước."
+  },
+  {
+   "id": "ev42",
+   "title": "Giá mủ thu mua trong nước đứng yên đầu tháng 12: Bình Long 540 đồng/TSC",
+   "summary": "Ngày 9/12/2026 giá thu mua mủ chưa theo kịp đà tăng trên sàn: Bình Long mủ nước 540 đồng/TSC tại nhà máy, mủ tạp DRC 60% 18.000 đồng/kg; Bà Rịa mủ nước 420 đồng/TSC; Phú Riềng 420 đồng/TSC; Mang Yang khoảng 458–463 đồng/TSC.",
+   "new_information": "Giá mủ đứng yên so với 20/11 (Bình Long 540 đồng/TSC) dù TSR20 SGX đã tăng thêm khoảng 7% từ 241,30 lên 258,40 cent.",
+   "key_figures": [
+    "Bình Long: 540 đồng/TSC",
+    "Bà Rịa: 420 đồng/TSC",
+    "Phú Riềng: 420 đồng/TSC"
+   ],
+   "companies": [
+    "GVR",
+    "PHR",
+    "DPR"
+   ],
+   "segments": [
+    "Giá trong nước"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "price",
+    "companies"
+   ],
+   "importance": 1,
+   "event_date": "2026-12-09",
+   "article_ids": [
+    "a29"
+   ],
+   "impact": "Biến số liên quan: độ trễ giữa giá SGX và giá bán mủ của các công ty cao su niêm yết trong quý 4 và quý 1/2027."
+  },
+  {
+   "id": "ev43",
+   "title": "Bán lẻ xe du lịch Trung Quốc tháng 11 giảm 22,9% xuống 1,717 triệu xe; xuất khẩu xe +46,8%",
+   "summary": "Theo CPCA (qua ChinaEVHome, 8/12/2026), bán lẻ xe du lịch tháng 11 đạt 1,717 triệu xe, giảm 22,9% so với cùng kỳ nhưng tăng 4,2% so với tháng 10; 11 tháng 16,7 triệu xe (-22,4%). Xuất khẩu xe du lịch 882.000 chiếc (+46,8%); sản xuất 2,757 triệu xe (-11,3%).",
+   "new_information": "Doanh số nội địa phục hồi nhẹ so với tháng 10 (1,65 triệu xe theo ev22) nhưng vẫn giảm sâu so với cùng kỳ; xe xăng thuần giảm 48% còn 470.000 xe.",
+   "key_figures": [
+    "Bán lẻ tháng 11: 1,717 triệu xe (-22,9%; +4,2% so tháng 10)",
+    "11 tháng: 16,7 triệu xe (-22,4%)",
+    "Xuất khẩu: 882.000 xe (+46,8%)",
+    "Sản xuất: 2,757 triệu xe (-11,3%)"
+   ],
+   "companies": [
+    "CSM"
+   ],
+   "segments": [
+    "Trung Quốc",
+    "Ô tô",
+    "Lốp xe"
+   ],
+   "category": "demand",
+   "topic_ids": [
+    "demand"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-08",
+   "article_ids": [
+    "a32"
+   ],
+   "impact": "Biến số liên quan: nhu cầu lốp thay thế và lốp OEM tại Trung Quốc, lượng nhập cao su tự nhiên của Trung Quốc tháng 11–12."
+  },
+  {
+   "id": "ev44",
+   "title": "Xuất khẩu cao su 10 tháng 1,2 triệu tấn (-16,6%), giá bình quân 2.063 USD/tấn (+17,3%); Trung Quốc chiếm 58,3% kim ngạch",
+   "summary": "Theo Forest Trends tổng hợp từ Hải quan và Trung tâm Thông tin Công nghiệp và Thương mại (VnEconomy, 26/11/2026): xuất khẩu 10 tháng hơn 1,2 triệu tấn (-16,6%), gần 2,6 tỷ USD (-2,1%). Trung Quốc 715,2 nghìn tấn (-33,4% lượng, -20,6% trị giá); Ấn Độ 94,2 nghìn tấn (+43,3%); Indonesia 84,6 nghìn tấn (+119,3%).",
+   "new_information": "Giá bình quân tăng 17,3% bù gần hết đà giảm lượng; tỷ trọng Ấn Độ 8,3% và Indonesia 6,5% kim ngạch, Malaysia 4,1%.",
+   "key_figures": [
+    "Lượng: >1,2 triệu tấn (-16,6%)",
+    "Trị giá: gần 2,6 tỷ USD (-2,1%)",
+    "Giá bình quân: 2.063 USD/tấn (+17,3%)",
+    "Trung Quốc: 715,2 nghìn tấn (-33,4%), 58,3% kim ngạch"
+   ],
+   "companies": [],
+   "segments": [
+    "Xuất khẩu",
+    "Trung Quốc"
+   ],
+   "category": "trade",
+   "topic_ids": [
+    "export"
+   ],
+   "importance": 2,
+   "event_date": "2026-11-26",
+   "article_ids": [
+    "a33"
+   ],
+   "impact": "Biến số liên quan: tỷ trọng Trung Quốc trong xuất khẩu và giá xuất bình quân, đơn hàng sang Ấn Độ, Indonesia, Malaysia."
   }
  ],
  "topics": [
   {
    "id": "price",
    "title": "Giá cao su thế giới",
-   "background": "SGX TSR20 lập đỉnh 13 năm cuối tháng 9/2026 (2.548 USD/tấn kỳ hạn tháng 11 ngày 30/9) và lên 270,80 cent Mỹ/kg ngày 12/10. Đầu tháng 11 giá giảm về 237,30 cent Mỹ/kg, phục hồi lên 251,50 giữa tháng rồi còn 241,30 ngày 20/11 cùng chiều giá dầu. Giá chào RSS3 Thái Lan giảm từ 97,59 (12/10) xuống 93,16 baht/kg (20/11); giá mủ thu mua trong nước đứng yên giữa tháng 11 (Bình Long 540 đồng/TSC).",
-   "next_check": "Theo dõi: SGX TSR20 quanh 240–250 cent Mỹ/kg, giá dầu và butadiene SHFE, giá chào RSS3 Thái Lan, giá mủ trong nước tháng 12.",
+   "background": "SGX TSR20 lập đỉnh 13 năm cuối tháng 9/2026 (2.548 USD/tấn kỳ hạn tháng 11 ngày 30/9) và lên 270,80 cent Mỹ/kg ngày 12/10. Đầu tháng 11 giá giảm về 237,30 cent Mỹ/kg, phục hồi lên 251,50 giữa tháng rồi còn 241,30 ngày 20/11 cùng chiều giá dầu. Giá chào RSS3 Thái Lan giảm từ 97,59 (12/10) xuống 93,16 baht/kg (20/11); giá mủ thu mua trong nước đứng yên giữa tháng 11 (Bình Long 540 đồng/TSC). Đầu tháng 12 giá hồi mạnh: TSR20 SGX 247,60 cent (3/12), 252,30 (7/12) và 258,40 cent Mỹ/kg (9/12, +5,13% trong phiên); SHFE 19.920 NDT/tấn; giá mủ trong nước vẫn đứng yên (Bình Long 540 đồng/TSC).",
+   "next_check": "Theo dõi: SGX TSR20 quanh 250–260 cent Mỹ/kg và mốc đỉnh 270,80 (12/10), giá dầu và butadiene SHFE (16.205 NDT/tấn ngày 9/12), giá chào RSS3 Thái Lan, thời điểm giá mủ trong nước điều chỉnh. Cập nhật 11/12/2026.",
    "related_data": [
     "Bức tranh ngành › 01 Giá cao su",
     "?sub=price#mt2"
@@ -1284,7 +1435,7 @@
   {
    "id": "export",
    "title": "Xuất khẩu cao su Việt Nam",
-   "background": "9 tháng 2026 xuất 1,08 triệu tấn (-15,8%), 2,19 tỷ USD (-3,7%), giá bình quân 2.022 USD/tấn (+14,4%). Kim ngạch 10 tháng đạt 2,54 tỷ USD (-2,5%). Xuất sang Trung Quốc 9 tháng giảm 31,3% còn 635,77 nghìn tấn, trong khi Ấn Độ, Malaysia, Indonesia tăng mạnh. Tháng 9 là tháng thứ sáu liên tiếp lượng xuất khẩu giảm so cùng kỳ.",
+   "background": "9 tháng 2026 xuất 1,08 triệu tấn (-15,8%), 2,19 tỷ USD (-3,7%), giá bình quân 2.022 USD/tấn (+14,4%). Kim ngạch 10 tháng đạt 2,54 tỷ USD (-2,5%). Xuất sang Trung Quốc 9 tháng giảm 31,3% còn 635,77 nghìn tấn, trong khi Ấn Độ, Malaysia, Indonesia tăng mạnh. Tháng 9 là tháng thứ sáu liên tiếp lượng xuất khẩu giảm so cùng kỳ. Forest Trends: 10 tháng xuất 1,2 triệu tấn (-16,6%), giá bình quân 2.063 USD/tấn (+17,3%); Trung Quốc 715,2 nghìn tấn (-33,4%), 58,3% kim ngạch; Ấn Độ +43,3%, Indonesia +119,3%.",
    "next_check": "Theo dõi: số liệu Hải quan tháng 10–11/2026 (lượng, giá, thị trường), tỷ trọng Trung Quốc, xuất sang EU trước mốc EUDR.",
    "related_data": [
     "Bức tranh ngành › 02 Xuất khẩu Việt Nam",
@@ -1294,8 +1445,8 @@
   {
    "id": "demand",
    "title": "Cầu Trung Quốc",
-   "background": "Trung Quốc nhập khẩu cao su tự nhiên và tổng hợp 9 tháng 2026 giảm 7,1% còn 5,683 triệu tấn. Doanh số xe du lịch nội địa tháng 10/2026 giảm 27,3% còn 1,65 triệu chiếc, xuất khẩu xe tăng 68,2% lên 932.000 chiếc. Lượng cao su Việt Nam xuất sang Trung Quốc tháng 8 giảm 41,2%, tháng 9 giảm 38,8% so cùng kỳ.",
-   "next_check": "Theo dõi: nhập khẩu cao su Trung Quốc tháng 10–11, doanh số ô tô tháng 11, công suất nhà máy lốp, tồn kho Thanh Đảo.",
+   "background": "Trung Quốc nhập khẩu cao su tự nhiên và tổng hợp 9 tháng 2026 giảm 7,1% còn 5,683 triệu tấn. Doanh số xe du lịch nội địa tháng 10/2026 giảm 27,3% còn 1,65 triệu chiếc, xuất khẩu xe tăng 68,2% lên 932.000 chiếc. Lượng cao su Việt Nam xuất sang Trung Quốc tháng 8 giảm 41,2%, tháng 9 giảm 38,8% so cùng kỳ. CPCA: bán lẻ xe du lịch Trung Quốc tháng 11 đạt 1,717 triệu xe (-22,9% cùng kỳ, +4,2% so tháng 10), 11 tháng -22,4%; xuất khẩu xe +46,8% lên 882.000 chiếc.",
+   "next_check": "Theo dõi: nhập khẩu cao su Trung Quốc tháng 10–11, doanh số ô tô tháng 11, công suất nhà máy lốp, tồn kho Thanh Đảo. Thêm (11/12): nhập khẩu cao su tháng 11 của Trung Quốc (Hải quan, chưa tìm thấy số liệu).",
    "related_data": [
     "Bức tranh ngành › 03 Cầu Trung Quốc",
     "?sub=demand#mt2"

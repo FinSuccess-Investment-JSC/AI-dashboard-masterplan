@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-28",
+ "updated_at": "2026-12-11",
  "articles": [
   {
    "id": "a1",
@@ -196,6 +196,34 @@
    "title": "Giá lợn hơi hôm nay 28/11/2026: Tăng tại cả ba miền, cao nhất 57.000 đồng/kg",
    "url": "https://baolaocai.vn/gia-lon-hoi-hom-nay-28112026-tang-tai-ca-ba-mien-cao-nhat-57000-dongkg-post915659.html",
    "published_at": "2026-11-28"
+  },
+  {
+   "id": "a29",
+   "source_name": "Thương hiệu & Công luận",
+   "title": "Giá heo hơi hôm nay 8/12: Cao nhất 56.000 đồng/kg",
+   "url": "https://thuonghieucongluan.com.vn/gia-heo-hoi-hom-nay-8-12-cao-nhat-56-000-dong-kg-a344620.html",
+   "published_at": "2026-12-08"
+  },
+  {
+   "id": "a30",
+   "source_name": "Báo Lào Cai",
+   "title": "Giá lợn hơi hôm nay 9/12/2026: Cập nhật bảng giá ba miền mới nhất",
+   "url": "https://baolaocai.vn/gia-lon-hoi-hom-nay-9122026-cap-nhat-bang-gia-ba-mien-moi-nhat-post916459.html",
+   "published_at": "2026-12-09"
+  },
+  {
+   "id": "a31",
+   "source_name": "VnBusiness",
+   "title": "Kim ngạch nhập khẩu thịt tăng mạnh, nguồn cung Ấn Độ vẫn áp đảo",
+   "url": "https://vnbusiness.vn/kim-ngach-nhap-khau-thit-tang-manh-nguon-cung-an-do-van-ap-dao.html",
+   "published_at": "2026-12-07"
+  },
+  {
+   "id": "a32",
+   "source_name": "Tạp chí Kinh tế - Tài chính",
+   "title": "Ngành thức ăn chăn nuôi Việt và bài toán nguồn cung trong giai đoạn mới",
+   "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/nganh-thuc-an-chan-nuoi-viet-va-bai-toan-nguon-cung-trong-giai-doan-moi-174755.html",
+   "published_at": "2026-12-07"
   }
  ],
  "events": [
@@ -958,14 +986,95 @@
     "a28"
    ],
    "impact": "Biến số liên quan: giá bán bình quân tháng 12 và quý 4 của các mã chăn nuôi heo."
+  },
+  {
+   "id": "ev28",
+   "title": "Heo hơi đi ngang 51.000–56.000 đ/kg đầu tháng 12, đỉnh toàn quốc lùi từ 57.000 về 56.000",
+   "summary": "Ngày 8/12 giá heo hơi miền Bắc phổ biến 52.000–53.000 đ/kg, miền Trung – Tây Nguyên 52.000–55.000, miền Nam 53.000–56.000 (Đồng Nai, Tây Ninh cao nhất 56.000). Bảng ngày 8/12 đăng 9/12: cả nước 51.000–56.000 đ/kg; so với 7/12 có 3 địa phương giảm, 1 tăng, 30 giữ nguyên.",
+   "new_information": "Giá hết đà tăng cuối tháng 11 (đỉnh 57.000 đ/kg), chuyển sang đi ngang.",
+   "key_figures": [
+    "8/12: miền Bắc 52.000–53.000; Trung – Tây Nguyên 52.000–55.000; miền Nam 53.000–56.000 đ/kg",
+    "Đỉnh cả nước: 56.000 đ/kg (trước đó 57.000)",
+    "So với 7/12: 3 địa phương giảm, 1 tăng, 30 giữ nguyên"
+   ],
+   "companies": [
+    "DBC",
+    "BAF",
+    "HAG",
+    "HPA"
+   ],
+   "segments": [
+    "Heo hơi"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "hog_cycle"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-08",
+   "article_ids": [
+    "a29",
+    "a30"
+   ],
+   "impact": "Biến số liên quan: giá bán bình quân tháng 12 và nhu cầu trước Tết Đinh Mùi 2027."
+  },
+  {
+   "id": "ev29",
+   "title": "Nhập khẩu thịt và phụ phẩm 10T: 793.500 tấn (+1,1%), 2,44 tỷ USD (+25,4%); thịt lợn giá nhập −17,6%",
+   "summary": "Theo số sơ bộ của Hải quan, 10T/2026 nhập khẩu thịt và phụ phẩm đạt 793.500 tấn (+1,1%), hơn 2,44 tỷ USD (+25,4%). Riêng thịt lợn tươi, ướp lạnh, đông lạnh: 130.600 tấn (−3,5%), 288,46 triệu USD (−20,5%), giá bình quân 2.207 USD/tấn (−17,6%); Brazil 34,12%, Nga 26,27%, Tây Ban Nha 22,88%. Ấn Độ là nguồn thịt lớn nhất (22,32% lượng).",
+   "new_information": "Lượng thịt lợn nhập lùi nhẹ nhưng vẫn giá nhập thấp hơn nhiều so với heo hơi trong nước.",
+   "key_figures": [
+    "Thịt và phụ phẩm 10T: 793.500 tấn (+1,1%), 2,44 tỷ USD (+25,4%)",
+    "Thịt lợn: 130.600 tấn (−3,5%), giá 2.207 USD/tấn (−17,6%)",
+    "Brazil 34,12%, Nga 26,27%, Tây Ban Nha 22,88%"
+   ],
+   "companies": [],
+   "segments": [
+    "Heo hơi"
+   ],
+   "category": "trade",
+   "topic_ids": [
+    "meat_import"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-07",
+   "article_ids": [
+    "a31"
+   ],
+   "impact": "Biến số liên quan: cạnh tranh của thịt nhập với heo hơi trong nước, nhất là dịp Tết."
+  },
+  {
+   "id": "ev30",
+   "title": "10T: nhập ngô, lúa mì, đậu tương 20,83 triệu tấn (+27%), vượt cả năm 2025",
+   "summary": "Theo số sơ bộ của Hải quan, 10T/2026 nhập khẩu ngô, lúa mì, đậu tương đạt 20,83 triệu tấn (+27,0%), vượt tổng cả năm 2025 (19,97 triệu tấn), trị giá 6,14 tỷ USD (+32,2%). Ngô 11,56 triệu tấn (+21,5%), lúa mì 6,19 triệu tấn (+31%), đậu tương lượng +42,9%, trị giá +52,6%. Đơn giá bình quân ba mặt hàng tăng từ 283 lên khoảng 295 USD/tấn (+4,1%).",
+   "new_information": "Số 10T tính cả lúa mì nên khác con số ngô +26,5%, đậu tương +43,6% của nguồn khác; chiều hướng giống nhau.",
+   "key_figures": [
+    "Ba mặt hàng 10T: 20,83 triệu tấn (+27,0%), 6,14 tỷ USD (+32,2%)",
+    "Ngô 11,56 triệu tấn (+21,5%); lúa mì 6,19 triệu tấn (+31%)",
+    "Đơn giá bình quân: 283 → ~295 USD/tấn (+4,1%)"
+   ],
+   "companies": [],
+   "segments": [
+    "Thức ăn chăn nuôi"
+   ],
+   "category": "feed",
+   "topic_ids": [
+    "feed_cost"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-07",
+   "article_ids": [
+    "a32"
+   ],
+   "impact": "Biến số liên quan: giá vốn thức ăn của các mã chăn nuôi quý IV/2026 và quý I/2027."
   }
  ],
  "topics": [
   {
    "id": "hog_cycle",
    "title": "Giá heo giảm, thức ăn tăng",
-   "background": "Heo hơi giữ 57.000–60.000 đ/kg ngày 11/9/2026, rồi giảm về bình quân 48.000 đ/kg ngày 23/10 (thấp nhất từ đầu năm) và chạm vùng 43.000–46.000 đ/kg ngày 1/11; từ giữa tháng 11 giá hồi lên 52.000–57.000 đ/kg (28/11). Chi phí đi ngược chiều: giá thức ăn chăn nuôi tăng khoảng 20% từ đầu năm, thức ăn chiếm 60–70% giá thành. Nguồn cung dồi dào: 9 tháng tổng đàn lợn tăng 5,4%, thịt lợn hơi xuất chuồng khoảng 4,28 triệu tấn (+4,4%). VCBS ước giá heo quý 3 bình quân 56.100 đ/kg, tháng 10 về 46.000–49.000 đ/kg, sát ngưỡng hòa vốn.",
-   "next_check": "Theo dõi: giá heo hơi tháng 12 và nhu cầu Tết; giá thức ăn chăn nuôi; tổng đàn cuối năm của Cục Thống kê; giá bán bình quân quý 4 của DBC, BAF, HAG, HPA.",
+   "background": "Heo hơi giữ 57.000–60.000 đ/kg ngày 11/9/2026, rồi giảm về bình quân 48.000 đ/kg ngày 23/10 (thấp nhất từ đầu năm) và chạm vùng 43.000–46.000 đ/kg ngày 1/11; từ giữa tháng 11 giá hồi lên 52.000–57.000 đ/kg (28/11). Chi phí đi ngược chiều: giá thức ăn chăn nuôi tăng khoảng 20% từ đầu năm, thức ăn chiếm 60–70% giá thành. Nguồn cung dồi dào: 9 tháng tổng đàn lợn tăng 5,4%, thịt lợn hơi xuất chuồng khoảng 4,28 triệu tấn (+4,4%). VCBS ước giá heo quý 3 bình quân 56.100 đ/kg, tháng 10 về 46.000–49.000 đ/kg, sát ngưỡng hòa vốn. Cập nhật 11/12: đầu tháng 12 giá đi ngang 51.000–56.000 đ/kg (8–9/12), đỉnh cả nước lùi từ 57.000 về 56.000 đ/kg.",
+   "next_check": "Theo dõi: giá heo hơi tuần 2–3 tháng 12 và nhu cầu trước Tết Đinh Mùi 2027; giá thức ăn chăn nuôi; tổng đàn cuối năm của Cục Thống kê; giá bán bình quân quý 4 của DBC, BAF, HAG, HPA.",
    "related_data": [
     "Bức tranh ngành › Giá heo ba miền",
     "#rf-q-hog"
@@ -984,7 +1093,7 @@
   {
    "id": "feed_cost",
    "title": "Giá ngô, khô đậu và thức ăn chăn nuôi",
-   "background": "Giá thức ăn chăn nuôi tăng khoảng 20% từ đầu năm 2026 (tăng bình quân 1.000–1.200 đ/kg theo VnBusiness); một trại 1.000 con ở Hà Nội có chi phí cám tăng từ 715 lên 850 triệu đồng/tháng. 10 tháng 2026 nhập khẩu ngô tăng 26,5% (~3,01 tỷ USD) và đậu tương tăng 43,6% (~1,54 tỷ USD). Hiệp hội Gia cầm cho biết khô dầu đậu tương, ngô, lúa mì nhập khẩu khoảng 70–80% và cơ chế thuế GTGT làm giá thành thức ăn nội địa tăng khoảng 3–5%.",
+   "background": "Giá thức ăn chăn nuôi tăng khoảng 20% từ đầu năm 2026 (tăng bình quân 1.000–1.200 đ/kg theo VnBusiness); một trại 1.000 con ở Hà Nội có chi phí cám tăng từ 715 lên 850 triệu đồng/tháng. 10 tháng 2026 nhập khẩu ngô tăng 26,5% (~3,01 tỷ USD) và đậu tương tăng 43,6% (~1,54 tỷ USD). Hiệp hội Gia cầm cho biết khô dầu đậu tương, ngô, lúa mì nhập khẩu khoảng 70–80% và cơ chế thuế GTGT làm giá thành thức ăn nội địa tăng khoảng 3–5%. Cập nhật 11/12: 10T nhập ngô, lúa mì, đậu tương đạt 20,83 triệu tấn (+27%), vượt cả năm 2025 (19,97 triệu tấn); đơn giá bình quân tăng 4,1% lên khoảng 295 USD/tấn.",
    "next_check": "Theo dõi: giá ngô, khô đậu nhập khẩu và tỷ giá; điều chỉnh giá bán cám của các hãng; phản hồi về kiến nghị thuế GTGT, ân hạn thuế nhập khẩu nguyên liệu.",
    "related_data": [
     "Bức tranh ngành › Giá ngô, khô đậu",
@@ -1004,7 +1113,7 @@
   {
    "id": "meat_import",
    "title": "Thịt heo nhập khẩu",
-   "background": "7 tháng 2026 Việt Nam nhập khoảng 112.090 tấn thịt heo (+27% lượng, −21% trị giá), giá bình quân khoảng 1.638 USD/tấn (~43.000 đ/kg); Brazil chiếm 44,5%. Đến 8 tháng lượng nhập đạt 124.100 tấn (+18,8%), giá nhập bình quân khoảng 45.000 đ/kg (−36%). 10 tháng nhập thịt và phụ phẩm ăn được đạt 1,8 tỷ USD (+12,6%). Cục Chăn nuôi và Thú y cho rằng chưa có cơ sở khẳng định thịt nhập là nguyên nhân khiến giá thịt trong nước giảm.",
+   "background": "7 tháng 2026 Việt Nam nhập khoảng 112.090 tấn thịt heo (+27% lượng, −21% trị giá), giá bình quân khoảng 1.638 USD/tấn (~43.000 đ/kg); Brazil chiếm 44,5%. Đến 8 tháng lượng nhập đạt 124.100 tấn (+18,8%), giá nhập bình quân khoảng 45.000 đ/kg (−36%). 10 tháng nhập thịt và phụ phẩm ăn được đạt 1,8 tỷ USD (+12,6%). Cục Chăn nuôi và Thú y cho rằng chưa có cơ sở khẳng định thịt nhập là nguyên nhân khiến giá thịt trong nước giảm. Cập nhật 11/12: 10T nhập thịt và phụ phẩm (cả thịt trâu, bò, gia cầm) đạt 793.500 tấn, 2,44 tỷ USD (+25,4%); thịt lợn 130.600 tấn (−3,5%), giá 2.207 USD/tấn (−17,6%).",
    "next_check": "Theo dõi: số liệu hải quan nhập khẩu thịt heo 10–11 tháng; giá thịt nhập từ Brazil, Nga; các đề xuất hạn chế hay kiểm soát thịt nhập.",
    "related_data": [
     "Bức tranh ngành › Thịt heo nhập khẩu",
@@ -1134,6 +1243,10 @@
   {
    "article_id": "a28",
    "quote": "Tại miền Nam, giá lợn hơi tiếp tục đi lên, với mặt bằng thu mua từ 52.000 - 57.000 đồng/kg."
+  },
+  {
+   "article_id": "a30",
+   "quote": "chưa phải biến động mới của ngày 9/12"
   }
  ]
 }

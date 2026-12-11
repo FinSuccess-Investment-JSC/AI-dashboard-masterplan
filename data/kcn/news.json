@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-26",
+  "updated_at": "2026-12-11",
   "articles": [
     {"id": "tbtc-fdi-6t", "source_name": "Thời báo Tài chính Việt Nam", "published_at": "2026-07-03T11:02:00+07:00", "url": "https://thoibaotaichinhvietnam.vn/von-fdi-thuc-hien-6-thang-dau-nam-cao-nhat-trong-5-nam-qua-200091.html"},
     {"id": "bdt-fdi-9t", "source_name": "Báo Đấu thầu", "published_at": "2026-10-04T10:00:00+07:00", "url": "https://baodauthau.vn/von-fdi-thuc-hien-9-thang-dat-hon-21-ty-usd-cao-nhat-5-nam-post208924.html"},
@@ -29,7 +29,12 @@
     {"id": "dn-szc-q3", "source_name": "Doanh nhân (Báo Pháp luật)", "published_at": "2026-10-23T03:48:00+07:00", "url": "https://doanhnhan.baophapluat.vn/sonadezi-chau-duc-szc-bao-lai-9-thang-giam-76-do-hut-thu-mang-khu-cong-nghiep.html"},
     {"id": "dn-phr-9t", "source_name": "Doanh nhân (Báo Pháp luật)", "published_at": "2026-10-20T01:43:00+07:00", "url": "https://doanhnhan.baophapluat.vn/cao-su-phuoc-hoa-phr-bao-lai-vuot-ke-hoach-nam-chi-sau-9-thang-day-manh-mo-rong-quy-dat-cong-nghiep.html"},
     {"id": "cafef-wha-danang", "source_name": "CafeF", "published_at": "2026-10-10T11:30:00+07:00", "url": "https://cafef.vn/da-nang-chap-thuan-dau-tu-khu-cong-nghiep-wha-2709-ty-dong-188261010103802606.chn"},
-    {"id": "dn-bacninh-xuancam", "source_name": "Doanh nhân (Báo Pháp luật)", "published_at": "2026-06-08T13:40:00+07:00", "url": "https://doanhnhan.baophapluat.vn/bac-ninh-chap-thuan-dau-tu-khu-cong-nghiep-hon-1-560-ty-dong-tai-xuan-cam.html"}
+    {"id": "dn-bacninh-xuancam", "source_name": "Doanh nhân (Báo Pháp luật)", "published_at": "2026-06-08T13:40:00+07:00", "url": "https://doanhnhan.baophapluat.vn/bac-ninh-chap-thuan-dau-tu-khu-cong-nghiep-hon-1-560-ty-dong-tai-xuan-cam.html"},
+    {"id": "tbtc-fdi-11t", "source_name": "Thời báo Tài chính Việt Nam", "title": "Giải ngân vốn FDI 11 tháng đạt 26,8 tỷ USD, cao nhất trong 5 năm qua", "url": "https://thoibaotaichinhvietnam.vn/giai-ngan-von-fdi-11-thang-dat-26-8-ty-usd-cao-nhat-trong-5-nam-qua-207906.html", "published_at": "2026-12-03T10:50:00+07:00"},
+    {"id": "vov-s301-35", "source_name": "VOV", "title": "Mỹ đề xuất mức thuế bổ sung tối đa 35% với hàng nhập khẩu Việt Nam theo Mục 301", "url": "https://vov.vn/kinh-te/my-de-xuat-muc-thue-bo-sung-toi-da-35-voi-hang-nhap-khau-viet-nam-theo-muc-301-post1353293.vov", "published_at": "2026-11-26T06:03:00+07:00"},
+    {"id": "nso-iip-11t", "source_name": "Cục Thống kê", "title": "Chỉ số sản xuất công nghiệp tháng Mười một năm 2026", "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/12/chi-so-san-xuat-cong-nghiep-thang-muoi-mot-nam-2026/", "published_at": "2026-12-03"},
+    {"id": "vietstock-bctc-kcn", "source_name": "Vietstock", "title": "Đọc BCTC mẫu mới (Kỳ 2): Lợi nhuận khu công nghiệp nhảy múa", "url": "https://vietstock.vn/2026/12/doc-bctc-mau-moi-ky-2-loi-nhuan-khu-cong-nghiep-nhay-mua-737-1521095.htm", "published_at": "2026-12-05T10:27:00+07:00"},
+    {"id": "dnvn-becamex-vsip-kh", "source_name": "Tạp chí Doanh Nhân VN", "title": "Becamex góp 390 tỷ, cùng VSIP phát triển hai khu công nghiệp quy mô gần 1.000 ha", "url": "https://baomoi.com/becamex-gop-390-ty-cung-vsip-phat-trien-hai-khu-cong-nghiep-quy-mo-gan-1-000-ha-c56712304.epi", "published_at": "2026-12-09"}
   ],
   "events": [
     {
@@ -325,17 +330,140 @@
       "article_ids": ["vne-hcm-credit-10t"],
       "new_information": "Cho vay xây dựng, cải tạo, thuê hạ tầng KCN-KCX để chuyển nhượng, cho thuê tăng 18,2%.",
       "key_figures": ["78.868 tỷ đồng, +2,24% so với cuối 2025, +11,1% so với cùng kỳ", "70.558 tỷ đồng cho vay xây dựng, cho thuê hạ tầng, +18,2%", "Tổng tín dụng nhà ở xã hội, KCN-KCX và du lịch 112.600 tỷ đồng"]
+    },
+    {
+      "id": "fdi-11t-2026",
+      "title": "FDI đăng ký 11 tháng đạt 58,11 tỷ USD (+72,5%), vốn thực hiện 26,8 tỷ USD",
+      "summary": "Cục Thống kê: đến 30/11/2026 vốn FDI đăng ký 58,11 tỷ USD (+72,5%); dự án cấp mới 3.815 với 31,59 tỷ USD (+98% về vốn); vốn thực hiện ước 26,8 tỷ USD (+13,6%), cao nhất 5 năm.",
+      "category": "demand",
+      "event_date": "2026-11-30",
+      "importance": 3,
+      "topic_ids": [
+        "fdi-tariff"
+      ],
+      "segments": [
+        "Cả nước"
+      ],
+      "article_ids": [
+        "tbtc-fdi-11t"
+      ],
+      "new_information": "Chế biến, chế tạo chiếm 47,8% vốn cấp mới (15,07 tỷ USD) và 82,9% vốn thực hiện (22,21 tỷ USD); bất động sản đứng thứ hai về vốn đăng ký (7,38 tỷ USD, 14,9%).",
+      "key_figures": [
+        "58,11 tỷ USD vốn đăng ký, +72,5%",
+        "26,8 tỷ USD vốn thực hiện, +13,6%",
+        "Chế biến, chế tạo thực hiện 22,21 tỷ USD (82,9%)",
+        "Singapore dẫn đầu vốn cấp mới: 9,69 tỷ USD (30,7%); Hàn Quốc 18,5%, Luxembourg 15,8%"
+      ]
+    },
+    {
+      "id": "us-s301-35-prelim",
+      "title": "USTR đề xuất thuế bổ sung tối đa 35% với hàng Việt Nam theo Mục 301 (dư thừa công suất)",
+      "summary": "Tối 25/11 (giờ Việt Nam), USTR công bố kết luận sơ bộ điều tra Mục 301 về dư thừa công suất sản xuất: đề xuất mức thuế bổ sung tối đa 35% với hàng Việt Nam, có thể giảm xuống 20% nếu đạt Hiệp định thương mại đối ứng.",
+      "category": "policy",
+      "event_date": "2026-11-25",
+      "importance": 3,
+      "topic_ids": [
+        "fdi-tariff"
+      ],
+      "segments": [
+        "Cả nước"
+      ],
+      "article_ids": [
+        "vov-s301-35"
+      ],
+      "new_information": "Đây mới là đề xuất, chưa có hiệu lực; mức cuối có thể điều chỉnh theo các khoản thuế Mục 301 và Mục 232 đang áp dụng. Danh mục loại trừ 2.121 sản phẩm (mã HS 8 số). Điều trần từ 25/1/2027, quyết định cuối dự kiến từ tháng 2 đến muộn nhất 11/3/2027.",
+      "key_figures": [
+        "Thuế bổ sung tối đa đề xuất: 35%; 20% nếu có hiệp định đối ứng",
+        "Danh mục loại trừ: 2.121 sản phẩm",
+        "Điều trần công khai từ 25/1/2027; quyết định cuối trước 11/3/2027"
+      ]
+    },
+    {
+      "id": "iip-11-2026",
+      "title": "Sản xuất công nghiệp tháng 11 tăng 18,6% so cùng kỳ, chế biến, chế tạo +19,3%",
+      "summary": "Cục Thống kê: chỉ số sản xuất công nghiệp tháng 11/2026 ước tăng 3,6% so tháng trước và 18,6% so cùng kỳ; chế biến, chế tạo tăng 19,3%.",
+      "category": "demand",
+      "event_date": "2026-11-30",
+      "importance": 2,
+      "topic_ids": [],
+      "segments": [
+        "Cả nước"
+      ],
+      "article_ids": [
+        "nso-iip-11t"
+      ],
+      "new_information": "Địa phương tăng mạnh so tháng trước: TP.HCM +6,0%, Đà Nẵng +5,7%, Đồng Nai +5,4%, Hải Phòng +3,2%, Bắc Ninh +2,8%.",
+      "key_figures": [
+        "IIP tháng 11: +18,6% so cùng kỳ, +3,6% so tháng 10",
+        "Chế biến, chế tạo: +19,3% so cùng kỳ"
+      ]
+    },
+    {
+      "id": "kcn-circular99-revenue",
+      "title": "Thông tư 99/2025 đổi cách ghi nhận tiền thuê đất trả trước, lợi nhuận chủ KCN biến động",
+      "summary": "Vietstock: từ 2026 tiền thuê đất trả trước nhiều kỳ phải phân bổ theo thời hạn thuê thay vì ghi nhận một lần, khiến lợi nhuận chủ KCN lệch pha giữa các quý và giữa các doanh nghiệp.",
+      "category": "finance",
+      "event_date": "2026-12-05",
+      "importance": 2,
+      "topic_ids": [],
+      "segments": [
+        "Cả nước"
+      ],
+      "article_ids": [
+        "vietstock-bctc-kcn"
+      ],
+      "new_information": "KBC: lợi nhuận mẹ 15,5 tỷ (quý II) rồi 911 tỷ (quý III), dòng tiền kinh doanh 9 tháng −7.266 tỷ. SZC lãi 9 tháng 58 tỷ (−76%). SIP: doanh thu thuê 342 tỷ, doanh thu chờ phân bổ 15.077 tỷ. IDC đã ghi nhận theo thời gian nên không đổi.",
+      "key_figures": [
+        "KBC: doanh thu cho thuê đất, hạ tầng 9 tháng 3.293 tỷ (64% doanh thu thuần)",
+        "SZC: lãi sau thuế 9 tháng 58 tỷ, −76%",
+        "SIP: doanh thu chờ phân bổ 15.077 tỷ (khoảng 48% tổng tài sản)",
+        "NTC: doanh thu chờ phân bổ 5.264 tỷ (74% tổng tài sản)"
+      ],
+      "companies": [
+        "KBC",
+        "SZC",
+        "SIP",
+        "NTC",
+        "IDC",
+        "VGC"
+      ]
+    },
+    {
+      "id": "becamex-vsip-khanhhoa",
+      "title": "Becamex góp 390 tỷ vào liên doanh Becamex – VSIP Khánh Hòa, gộp hai KCN Ninh Xuân gần 1.000 ha",
+      "summary": "Ngày 8/12 HĐQT Becamex công bố góp khoảng 389,94 tỷ đồng (30%) vào Công ty TNHH Becamex – VSIP Khánh Hòa, vốn điều lệ khoảng 1.299,8 tỷ đồng; VSIP JV nắm 70%.",
+      "category": "supply",
+      "event_date": "2026-12-08",
+      "importance": 2,
+      "topic_ids": [
+        "quy-dat"
+      ],
+      "segments": [
+        "Khánh Hòa"
+      ],
+      "article_ids": [
+        "dnvn-becamex-vsip-kh"
+      ],
+      "new_information": "Pháp nhân mới tiếp nhận KCN Ninh Xuân 1 (khoảng 495,8 ha, 4.631 tỷ đồng) và Ninh Xuân 2 (khoảng 490 ha, 4.033 tỷ đồng), tổng gần 985,8 ha; thủ tục dự kiến xong quý I/2027.",
+      "key_figures": [
+        "Vốn điều lệ khoảng 1.299,8 tỷ đồng; Becamex 30% (389,94 tỷ), VSIP JV 70%",
+        "Ninh Xuân 1: khoảng 495,8 ha; Ninh Xuân 2: khoảng 490 ha",
+        "Tổng đầu tư hai KCN khoảng 8.664 tỷ đồng"
+      ],
+      "companies": [
+        "BCM"
+      ]
     }
   ],
   "topics": [
     {
       "id": "fdi-tariff",
       "title": "FDI kỷ lục & thuế quan Mỹ",
-      "thesis": "FDI đăng ký 10 tháng 2026 đạt 54,85 tỷ USD (+74%), chế biến, chế tạo 24,19 tỷ USD, nhưng vốn thực hiện chỉ tăng 13,1% lên 24,08 tỷ USD. Sau khi thuế 10% Section 122 hết hạn ngày 24/7/2026, hàng Việt Nam chịu thuế Section 301 bổ sung 12,5%.",
-      "analysis_date": "2026-11-25",
-      "background": "Thuế đối ứng 20% của Mỹ bị Tòa án Tối cao bác (2/2026) và thay bằng thuế toàn cầu 10% theo Section 122 đến 24/7/2026. Từ 24/7/2026, USTR áp thuế Section 301 (sau điều tra lao động cưỡng bức) 10% hoặc 12,5% với 60 đối tác; Việt Nam ở mức 12,5%, thời hạn 4 năm, có danh mục loại trừ.",
+      "thesis": "FDI đăng ký 11 tháng 2026 đạt 58,11 tỷ USD (+72,5%), vốn thực hiện 26,8 tỷ USD (+13,6%, cao nhất 5 năm). Hàng Việt Nam đang chịu thuế Section 301 bổ sung 12,5% (từ 24/7/2026); USTR (25/11) đề xuất thêm thuế Mục 301 tối đa 35% theo điều tra dư thừa công suất, có thể giảm xuống 20% nếu có hiệp định đối ứng.",
+      "analysis_date": "2026-12-11",
+      "background": "Thuế đối ứng 20% của Mỹ bị Tòa án Tối cao bác (2/2026) và thay bằng thuế toàn cầu 10% theo Section 122 đến 24/7/2026. Từ 24/7/2026, USTR áp thuế Section 301 (sau điều tra lao động cưỡng bức) 10% hoặc 12,5% với 60 đối tác; Việt Nam ở mức 12,5%, thời hạn 4 năm, có danh mục loại trừ. Ngày 25/11/2026 USTR công bố kết luận sơ bộ điều tra Mục 301 về dư thừa công suất: đề xuất mức tối đa 35% với hàng Việt Nam (20% nếu đạt hiệp định thương mại đối ứng), danh mục loại trừ 2.121 sản phẩm; điều trần từ 25/1/2027, quyết định cuối từ tháng 2 đến muộn nhất 11/3/2027. Chưa có hiệu lực.",
       "end_condition": "Chế độ thuế quan Mỹ ổn định sau 24/07/2026 và lấp đầy KCN miền Bắc trở lại trên 70%.",
-      "next_check": "Số FDI 11 tháng của Cục Thống kê đầu tháng 12; diễn biến điều tra Section 301 về sở hữu trí tuệ với Việt Nam.",
+      "next_check": "Hiệp định thương mại đối ứng Việt Nam – Mỹ có được ký hay không, điều trần Mục 301 từ 25/1/2027 và quyết định cuối trước 11/3/2027; số FDI cả năm 2026 của Cục Thống kê (đầu tháng 1/2027).",
       "related_data": ["Cầu thuê & FDI", "?kcn=demand#mt2"]
     },
     {

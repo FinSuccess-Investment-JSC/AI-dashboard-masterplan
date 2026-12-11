@@ -29,6 +29,7 @@ BENCH_JS = ROOT / 'data/telecom-benchmarks.js'
 NEWS = ROOT / 'data/telecom-news.json'
 NEWS_JS = ROOT / 'data/telecom-news.js'
 TODAY = dt.date.today().isoformat()
+NEWS_CHECKED = '2026-12-11'  # ngày rà soát tin Chủ đề nóng gần nhất (cập nhật khi thêm tin vào policy.json)
 
 # khóa chuẩn của trang  ← (tệp, khóa trong tệp[, doanh nghiệp])
 SERIES_MAP = {
@@ -329,16 +330,16 @@ TOPICS = [
      'Theo dõi: nghĩa vụ số trạm sau cấp phép, các đợt đấu giá tiếp theo.', ['Bức tranh ngành › Chính sách', '?section=policy#mt2']),
     ('cable', 'Cáp quang biển', 'Kết nối quốc tế đi qua các tuyến cáp biển (AAG, APG, IA, AAE-1, SJC2, ADC).',
      'Theo dõi: thời gian sửa chữa, tuyến mới đưa vào khai thác.', None),
-    ('tower', 'TowerCo & hạ tầng dùng chung', 'CTR là TowerCo lớn nhất theo số trạm sở hữu; phần lớn trạm do nhà mạng tự sở hữu.',
-     'Theo dõi: số trạm CTR, tỷ lệ thuê chung, doanh thu hạ tầng cho thuê hằng tháng.', ['Bức tranh ngành › TowerCo & hạ tầng', '?section=tower#mt2']),
+    ('tower', 'TowerCo & hạ tầng dùng chung', 'CTR là TowerCo lớn nhất theo số trạm sở hữu; phần lớn trạm do nhà mạng tự sở hữu. CTR 10 tháng 2026 đạt doanh thu 13.759 tỷ đồng (+22%), LNTT 704,4 tỷ đồng (+16%), tức 88% và 91% kế hoạch năm. Cục Viễn thông (03/12/2026): cả nước có 42 trung tâm dữ liệu, khoảng 373 MW, trong đó 10 trung tâm dữ liệu AI.',
+     'Theo dõi: số trạm CTR, tỷ lệ thuê chung, doanh thu hạ tầng cho thuê hằng tháng; kết quả năm 2026 của CTR so với kế hoạch 15.653 tỷ đồng doanh thu và 778 tỷ đồng LNTT; công suất trung tâm dữ liệu AI đưa vào vận hành.', ['Bức tranh ngành › TowerCo & hạ tầng', '?section=tower#mt2']),
     ('price', 'Giá cước', 'Giá gói niêm yết thay đổi theo đợt; khách hiện hữu giữ giá theo hợp đồng.',
      'Theo dõi: giá gói thấp nhất theo tốc độ và khu vực.', ['Bức tranh ngành › Internet cố định', '?section=fixed#mt2']),
-    ('ownership', 'Sở hữu & tái cấu trúc', 'Vốn nhà nước tại MobiFone, GTEL và FPT Telecom chuyển về Bộ Công an; VNPT có đề xuất chuyển về Bộ KH&CN (dự thảo).',
-     'Theo dõi: văn bản chính thức về VNPT, thay đổi quản trị tại FOX.', None),
+    ('ownership', 'Sở hữu & tái cấu trúc', 'Vốn nhà nước tại MobiFone, GTEL và FPT Telecom chuyển về Bộ Công an; VNPT có đề xuất chuyển về Bộ KH&CN (dự thảo). FPT Telecom sau chuyển chủ sở hữu vẫn tăng trưởng: quý 3/2026 lãi sau thuế hơn 1.022 tỷ đồng (+9%), quý thứ hai liên tiếp trên 1.000 tỷ.',
+     'Theo dõi: văn bản chính thức về VNPT, thay đổi quản trị tại FOX; kết quả quý 4 và thực hiện kế hoạch 22.000 tỷ đồng doanh thu của FOX.', None),
     ('tech', 'Tắt 2G → đấu giá 900 MHz → nghĩa vụ triển khai', 'Theo trình tự: thuê bao chỉ dùng máy 2G bị khóa từ 16/10/2024 → QĐ 3168/QĐ-BKHCN (21/07/2026) duyệt phương án đấu giá 900 MHz → mạng 2G tắt hoàn toàn 15/09/2026 → đấu giá 3 cặp khối 900 MHz ngày 09/09/2026.',
      'Theo dõi: nghĩa vụ giấy phép 900 MHz — ≥20% số BTS sau 12 tháng (09/2027), ≥5.500 BTS và 60% xã có BTS sau 2 năm (09/2028), 85% xã sau 3 năm, 100% xã sau 4 năm (09/2030).', ['Tổng quan › Triển vọng', '?ov=outlook#mt1']),
-    ('competition', 'Cạnh tranh & nhà mạng di động ảo', 'Thị trường di động có ba nhà mạng lớn và các nhà mạng di động ảo (MVNO).',
-     'Theo dõi: thị phần thuê bao, số MVNO.', ['Bức tranh ngành › Toàn thị trường', '?section=market#mt2']),
+    ('competition', 'Cạnh tranh & nhà mạng di động ảo', 'Thị trường di động có ba nhà mạng lớn và các nhà mạng di động ảo (MVNO). Vietnam Post (Pottel) trúng mã mạng 75 (đầu số 075) ngày 15/10/2026, chưa vận hành; ngày 25/11/2026 ký hợp tác chiến lược với Rakuten Viber.',
+     'Theo dõi: thị phần thuê bao, số MVNO; thời điểm đầu số 075 hoạt động và số thuê bao Pottel.', ['Bức tranh ngành › Toàn thị trường', '?section=market#mt2']),
     ('satellite', 'Internet vệ tinh', 'Starlink được cấp phép tần số thí điểm (2/2026) với tối đa 600.000 thiết bị đầu cuối.',
      'Theo dõi: số thuê bao, giá dịch vụ.', None),
 ]
@@ -429,7 +430,7 @@ def build_news(P):
             e['topic_ids'].append('tech')
     used = {t for e in events for t in e['topic_ids']}
     topics = [{'id': i, 'title': t, 'background': b, 'next_check': n, 'related_data': r} for i, t, b, n, r in TOPICS if i in used]
-    return {'updated_at': max(a['published_at'] for a in articles.values()), 'articles': sorted(articles.values(), key=lambda a: a['id']),
+    return {'updated_at': max(NEWS_CHECKED, *(a['published_at'] for a in articles.values())), 'articles': sorted(articles.values(), key=lambda a: a['id']),
             'events': events, 'topics': topics}
 
 if __name__ == '__main__':

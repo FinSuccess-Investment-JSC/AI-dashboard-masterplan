@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-26",
+ "updated_at": "2026-12-11",
  "articles": [
   {
    "id": "a01",
@@ -224,6 +224,20 @@
    "title": "Hóa chất Đức Giang (DGC) sụt giảm lợi nhuận, chi phí nguyên liệu bào mòn đà tăng trưởng",
    "url": "https://doanhnhan.baophapluat.vn/hoa-chat-duc-giang-dgc-sut-giam-loi-nhuan-chi-phi-nguyen-lieu-bao-mon-da-tang-truong.md",
    "published_at": "2026-11-12"
+  },
+  {
+   "id": "a33",
+   "source_name": "Doanh nhân (Báo Pháp luật)",
+   "title": "Hóa chất Cơ bản miền Nam (CSV) đóng cửa Nhà máy Hóa chất Đồng Nai từ ngày 1/1/2027 để di dời về Nhơn Trạch 6",
+   "url": "https://doanhnhan.baophapluat.vn/hoa-chat-co-ban-mien-nam-csv-dong-cua-nha-may-hoa-chat-dong-nai-tu-ngay-1-1-2027-de-di-doi-ve-nhon-trach-6.html",
+   "published_at": "2026-12-03"
+  },
+  {
+   "id": "a34",
+   "source_name": "Báo Đầu tư",
+   "title": "Cổ phiếu DGC thoát diện hạn chế giao dịch",
+   "url": "https://baodautu.vn/co-phieu-dgc-thoat-dien-han-che-giao-dich-d752608.html",
+   "published_at": "2026-12-02"
   }
  ],
  "events": [
@@ -990,6 +1004,65 @@
     "a32"
    ],
    "impact": "Biến số liên quan: thời điểm xút Nghi Sơn ra thị trường."
+  },
+  {
+   "id": "e28",
+   "title": "CSV chấm dứt hoạt động Nhà máy Hóa chất Đồng Nai từ 1/1/2027, di dời về Nhơn Trạch 6",
+   "summary": "HĐQT CSV đã dừng sản xuất tại nhà máy từ 11/6/2026; chi nhánh chính thức chấm dứt hoạt động từ 1/1/2027 trong lộ trình chuyển đổi KCN Biên Hòa 1.",
+   "new_information": "Chi phí xây dựng dở dang dự án Nhơn Trạch đạt khoảng 52 tỷ đồng tại 30/9/2026, gấp hơn 8 lần đầu năm (6,4 tỷ). Quý III biên gộp giảm từ 26% xuống 23,1% do giá vốn tăng 65,9%, nhanh hơn doanh thu.",
+   "key_figures": [
+    "Chấm dứt hoạt động: 1/1/2027",
+    "XDCB Nhơn Trạch 52 tỷ đồng (đầu năm 6,4 tỷ)",
+    "Quý III: doanh thu 814,1 tỷ (+59,6%), LNST 96,3 tỷ (+60,4%)",
+    "Biên gộp quý III: 23,1% (cùng kỳ 26%)"
+   ],
+   "companies": [
+    "CSV"
+   ],
+   "segments": [
+    "Xút-clo",
+    "Công suất"
+   ],
+   "category": "capacity",
+   "topic_ids": [
+    "domestic_capacity",
+    "companies"
+   ],
+   "importance": 3,
+   "event_date": "2026-12-03",
+   "article_ids": [
+    "a33"
+   ],
+   "impact": "Biến số liên quan: tiến độ xút Nhơn Trạch 100.000 t/năm thay thế công suất Biên Hòa; biên gộp CSV khi giá vốn tăng nhanh."
+  },
+  {
+   "id": "e29",
+   "title": "HoSE đưa DGC ra khỏi diện hạn chế giao dịch từ 2/12/2026, vẫn trong diện cảnh báo",
+   "summary": "Hạn chế bắt đầu từ 20/5/2026 do nộp BCTC năm 2025 đã kiểm toán trễ hơn 45 ngày; doanh nghiệp đã khắc phục nguyên nhân.",
+   "new_information": "DGC vẫn bị cảnh báo do báo cáo soát xét bán niên 2026 có ý kiến kiểm toán ngoại trừ. Lũy kế 9 tháng doanh thu 7.009 tỷ, LNST 1.369 tỷ (-45,9%), đạt 85,6% kế hoạch lợi nhuận năm.",
+   "key_figures": [
+    "Quý III: doanh thu 2.469 tỷ (-12,3%), LNST ~507 tỷ (-37%)",
+    "9 tháng: LNST 1.369 tỷ (-45,9%), 85,6% kế hoạch",
+    "Giá cổ phiếu 2/12: 33.150 đồng (trần)"
+   ],
+   "companies": [
+    "DGC"
+   ],
+   "segments": [
+    "Xút-clo",
+    "Doanh nghiệp"
+   ],
+   "category": "companies",
+   "topic_ids": [
+    "companies",
+    "nghison"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-02",
+   "article_ids": [
+    "a34"
+   ],
+   "impact": "Biến số liên quan: tính thanh khoản cổ phiếu DGC; rủi ro ý kiến kiểm toán trên BCTC năm 2026."
   }
  ],
  "topics": [
