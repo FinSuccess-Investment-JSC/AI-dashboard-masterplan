@@ -446,11 +446,12 @@ function heatmap(card, Dx) {
   const end = rowsBy.reduce((m, x) => { const ks = [...x.known.values()].filter(r => fin(r.g3)).map(r => r.p); return ks.length && ks[ks.length - 1] > m ? ks[ks.length - 1] : m; }, '');
   if (!end) { host.innerHTML = '<p class="cy-empty">Chưa đủ dữ liệu tại thời điểm này.</p>'; return; }
   const M = Array.from({length: n}, (_, i) => C.mAdd(end, i - n + 1));
+  const oniM0 = p => { const r = ONI.find(x => x.p === p && x.known <= Dx); return r ? r.v : null; };
   const draw = () => {
     const W0 = host.clientWidth || 600, narrow = W0 < 520, ink = PH_INK();
     const Lw = narrow ? 92 : 116, top = 30, rh = narrow ? 26 : 24, gap = 3;
-    const cw = Math.max(n > 24 ? 7 : 5, (W0 - Lw - 4) / n), W = Math.ceil(Lw + cw * n + 4), yE = top + ORDER.length * (rh + gap) + 14, hE = narrow ? 54 : 62, H = yE + hE + 4;
-    const oniM = new Map(ONI.filter(r => r.known <= Dx).map(r => [r.p, r])), OMAX = 2.5, y0 = yE + hE / 2, oy = v => y0 - Math.max(-OMAX, Math.min(OMAX, v)) / OMAX * (hE / 2 - 2);
+    const cw = Math.max(n > 24 ? 7 : 5, (W0 - Lw - 4) / n), W = Math.ceil(Lw + cw * n + 4), yE = top + ORDER.length * (rh + gap) + 14, hE = narrow ? 96 : 120, H = yE + hE + 4;
+    const oniM = new Map(ONI.filter(r => r.known <= Dx).map(r => [r.p, r])), OMAX = Math.max(1.5, Math.ceil(Math.max(0, ...M.map(p => Math.abs(oniM0(p) ?? 0))) * 2) / 2), y0 = yE + hE / 2, oy = v => y0 - Math.max(-OMAX, Math.min(OMAX, v)) / OMAX * (hE / 2 - 2);
     const hatch = dark() ? '#4B5563' : '#C4CCDA';
     let s = `<svg class="chart cy-hm-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pha chu kỳ sản lượng theo tháng, ${n} tháng tới ${mLabel(end)}">
       <defs><pattern id="cyHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="${hatch}" stroke-width="1.3"/></pattern></defs>`;
@@ -474,16 +475,20 @@ function heatmap(card, Dx) {
       });
     });
     // Dải ENSO (ONI, NOAA CPC) cùng cột tháng: ±0,5 °C là vùng trung tính; trên = El Niño (thường ít mưa), dưới = La Niña (thường mưa nhiều)
-    const oc = dark() ? '#C98BB0' : '#861C52';
-    s += `<text x="8" y="${yE + 12}" font-size="${narrow ? 11 : 12}" font-weight="600" fill="${ink.ink}">ENSO (ONI)</text>`
-      + `<text x="8" y="${yE + 27}" font-size="10" fill="${ink.mut}">°C · ↑ El Niño</text><text x="8" y="${yE + 40}" font-size="10" fill="${ink.mut}">↓ La Niña</text>`
+    const ocEl = dark() ? '#E2656F' : '#B8443A', ocLa = dark() ? '#7B8FF0' : '#2938A8', ocN = dark() ? '#6B7380' : '#B4BCC8';
+    const ocOf = v => v >= 0.5 ? ocEl : v <= -0.5 ? ocLa : ocN;
+    s += `<text x="8" y="${yE + 14}" font-size="${narrow ? 11 : 12}" font-weight="600" fill="${ink.ink}">ENSO (ONI)</text>`
+      + `<text x="8" y="${yE + 30}" font-size="10" fill="${ink.mut}">°C, ngưỡng ±0,5</text>`
+      + `<text x="8" y="${yE + 50}" font-size="10.5" font-weight="700" fill="${ocEl}">▲ El Niño</text><text x="8" y="${yE + 64}" font-size="10" fill="${ink.mut}">thường ít mưa</text>`
+      + `<text x="8" y="${yE + 82}" font-size="10.5" font-weight="700" fill="${ocLa}">▼ La Niña</text><text x="8" y="${yE + 96}" font-size="10" fill="${ink.mut}">thường mưa nhiều</text>`
+      + [OMAX, -OMAX].map(v => `<text x="${Lw - 4}" y="${(oy(v) + (v > 0 ? 8 : -1)).toFixed(1)}" font-size="9.5" text-anchor="end" fill="${ink.mut}">${v > 0 ? '+' : '−'}${nf(Math.abs(v), 1)}</text>`).join('')
       + `<rect x="${Lw}" y="${oy(0.5).toFixed(1)}" width="${(cw * n).toFixed(1)}" height="${(oy(-0.5) - oy(0.5)).toFixed(1)}" fill="${dark() ? 'rgba(255,255,255,.05)' : 'rgba(29,38,120,.045)'}"/>`
       + `<line x1="${Lw}" x2="${(Lw + cw * n).toFixed(1)}" y1="${y0}" y2="${y0}" stroke="${ink.axis}" stroke-width="1"/>`;
     M.forEach((p, i) => {
       const r = oniM.get(p), x = Lw + i * cw, w = Math.max(1, cw - 2).toFixed(1);
       if (!r) return;
       const yv = oy(r.v), strong = Math.abs(r.v) >= 0.5;
-      s += `<rect data-oni="${i}" x="${x.toFixed(1)}" y="${Math.min(yv, y0).toFixed(1)}" width="${w}" height="${Math.max(1, Math.abs(yv - y0)).toFixed(1)}" fill="${oc}" fill-opacity="${strong ? 0.9 : 0.4}"/>`
+      s += `<rect data-oni="${i}" x="${x.toFixed(1)}" y="${Math.min(yv, y0).toFixed(1)}" width="${w}" height="${Math.max(1, Math.abs(yv - y0)).toFixed(1)}" fill="${ocOf(r.v)}" fill-opacity="${strong ? 0.9 : 0.55}"/>`
         + `<rect data-oni="${i}" x="${x.toFixed(1)}" y="${yE}" width="${w}" height="${hE}" fill="transparent"/>`;
     });
     const xl = Lw + (n - 1) * cw;
