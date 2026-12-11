@@ -71,7 +71,7 @@ function sourceLine(id,parts,period,method,wi=true){
  const host=document.getElementById(id);if(!host)return;const block=host.closest('.card');
  const n=make('div','source-note cadence-note');n.append('Nguồn: ');
  parts.forEach(([name,url],i)=>{if(i)n.append(' · ');if(url){const a=make('a','',name);a.href=url;a.target='_blank';a.rel='noopener';n.append(a)}else n.append(name)});
- n.append(` · Kỳ cuối: ${period}`+(wi?` · Kiểm: ${checked?short(checked.slice(0,4)+'-'+checked.slice(4,6)+'-'+checked.slice(6,8)):'—'}`:''));host.after(n);
+ n.append(` · Kỳ cuối: ${period}`+(wi?` · Kiểm: ${checked?short(/^\d{4}-\d{2}-\d{2}/.test(checked)?checked.slice(0,10):checked.slice(0,4)+'-'+checked.slice(4,6)+'-'+checked.slice(6,8)):'—'}`:''));host.after(n);
  if(method)n.after(make('div','source-note method-note',method));
  if(block&&wi){block.dataset.refreshStatus='loaded';block.dataset.sourceIds='public'}
 }
@@ -80,6 +80,10 @@ function legend(id,items){const host=document.getElementById(id);if(!host)return
 function kpi(spark,value,sub,delta,series,color=C.navy){const sp=document.getElementById(spark),card=sp?.closest('.kpi');if(!card)return;const ve=card.querySelector('.value'),seg=String(sub??'').split(' · '),hasU=value!=='—'&&seg.length>1&&/^(nghìn|triệu|tỷ|USD|CNY|VND|US cent|điểm|lượt)/.test(seg[0]);ve.textContent=value;if(hasU){const u=document.createElement('span');u.className='unit';u.style.cssText='font-size:12px;font-weight:600;color:var(--muted,#6b7a90);margin-left:6px;letter-spacing:0';u.textContent=seg[0];ve.append(u)}card.querySelector('.sub').textContent=hasU?seg.slice(1).join(' · '):sub;card.querySelector('.delta').textContent=delta;sp.replaceChildren();const sv=(series||[]).filter(Number.isFinite);if(sv.length>1)sparkline(spark,sv,color)}
 function lines(id,base,series,unit,digits,zeroBase=false){barLineChart(id,{categories:base.map(r=>mon(r.date)),series:series.map(([n,c,f])=>({name:n,color:c,kind:'line',values:base.map(f)})),unit,digits,height:260,zeroBase,rotateLabels:true})}
 const BASE='2024-01';
+// Gãy mức chuỗi xi măng NSO từ 2025-05 (khớp CEMENT_BREAK của scripts/cycle_configs/construction_materials.py): số lấy từ chuỗi, không viết cứng.
+function cemBreakNote(cem,iipN){const a=cem.find(r=>r.date.slice(0,7)==='2025-04'),b=cem.find(r=>r.date.slice(0,7)==='2025-05'),i=iipN.find(r=>r.date.slice(0,7)==='2025-05');
+ if(!a||!b||!a.value)return 'Chuỗi có thể không cùng định nghĩa giữa các giai đoạn; kiểm tra điểm gãy trước khi đọc YoY, lũy kế.';
+ return 'Chuỗi gãy mức từ T5/2025: T4/2025 '+nf(a.value,1)+' → T5/2025 '+nf(b.value,1)+' triệu tấn ('+signed((b.value/a.value-1)*100,0)+'%)'+(i?' trong khi IIP khoáng phi kim cùng tháng '+signed(i.value,1)+'%':'')+'. Hai giai đoạn không so sánh được: YoY, lũy kế qua mốc này chỉ tham khảo; các tháng sau gãy nhảy qua lại giữa hai mức (vd T3/2026 16,6 rồi T4 10,5). Chu kỳ ngành loại các tháng từ T5/2025.';}
 
 // Xi măng & VLXD
 const cem=S('cement_output'),cexp=S('cement_export'),iipN=S('iip_nonmetal');
@@ -95,8 +99,8 @@ if(cem.length&&document.getElementById('chCement')){
  barLineChart('chCement',{categories:rs.map(r=>mon(r.date)),series:[{name:'Xi măng',color:C.navy,values:rs.map(r=>r.value)}],unit:'triệu tấn',digits:1,height:260,rotateLabels:true});
  const im=byMonth(iipN);
  fillTable('tbl-cement',['Tháng','Sản lượng (triệu tấn)','YoY','IIP khoáng phi kim YoY'],cem.slice().reverse().map(r=>[mon(r.date),nf(r.value,2),signed(yoyAt(cem,r),1)+'%',signed(im[ym(r.date)]?.value,1)+'%']));
- sourceLine('chCement',[SRC.nso],mon(cem.at(-1).date),'Sản lượng xi măng. Bảng kèm IIP sản xuất sản phẩm từ khoáng phi kim — gộp xi măng, gạch, kính, không tách được. Chuỗi xi măng có tháng nhảy bất thường (vd T3/2026 16,6 triệu tấn rồi T4 10,5) do cách NSO cập nhật ước tính; đọc theo lũy kế.');
- insight('chCement','Lũy kế xi măng '+signed(ytdYo(cem),0)+'%, IIP khoáng phi kim tháng gần nhất '+signed(iipN.at(-1)?.value,0)+'%. Sản lượng tăng nhưng ngành vẫn dư công suất (công suất trên 130 triệu tấn/năm, tiêu thụ nội địa 2025 ước 75 triệu tấn, xuất khẩu 37,5 triệu tấn) — giá khó tăng mạnh, biên phụ thuộc giá than.');
+ sourceLine('chCement',[SRC.nso],mon(cem.at(-1).date),'Sản lượng xi măng. Bảng kèm IIP sản xuất sản phẩm từ khoáng phi kim — gộp xi măng, gạch, kính, không tách được. '+cemBreakNote(cem,iipN));
+ insight('chCement','Lũy kế xi măng '+signed(ytdYo(cem),0)+'% (gộp hai mức do gãy chuỗi T5/2025, chỉ tham khảo), IIP khoáng phi kim tháng gần nhất '+signed(iipN.at(-1)?.value,0)+'%. Công suất trên 130 triệu tấn/năm so tiêu thụ nội địa 2025 ước 75 triệu tấn, xuất khẩu 37,5 triệu tấn (data/construction/evidence.json): dư công suất, nên giá khó tăng mạnh và biên phụ thuộc giá than.');
 }
 if(cexp.length&&document.getElementById('chCementExp')){
  const rs=cexp.slice(-36);
@@ -161,13 +165,13 @@ if(Object.keys(sec).length&&document.getElementById('chSectorVal')){
 const pi=S('pub_inv'),piC=S('pub_inv_central'),piL=S('pub_inv_local'),piM=S('pub_inv_moc');
 if(pi.length&&document.getElementById('chPubInv')){
  const lm=byMonth(piL),rs=piC.slice(-36);
- barLineChart('chPubInv',{categories:rs.map(r=>mon(r.date)),series:[{name:'Trung ương',color:C.navy,values:rs.map(r=>r.value/1000)},{name:'Địa phương',color:C.teal,values:rs.map(r=>(lm[ym(r.date)]?.value??0)/1000)}],unit:'nghìn tỷ',digits:0,height:260,rotateLabels:true,stackable:true});
+ barLineChart('chPubInv',{categories:rs.map(r=>mon(r.date)),series:[{name:'Trung ương',color:C.navy,values:rs.map(r=>r.value/1000)},{name:'Địa phương',color:C.teal,values:rs.map(r=>{const v=lm[ym(r.date)]?.value;return v==null?null:v/1000})}],unit:'nghìn tỷ',digits:0,height:260,rotateLabels:true,stackable:true});
  legend('chPubInv',[['Trung ương',C.navy],['Địa phương',C.teal]]);
  const cm=byMonth(piC);
  fillTable('tbl-pub-inv',['Tháng','Tổng (nghìn tỷ)','YoY','Trung ương','Địa phương','Bộ Xây dựng'],pi.slice().reverse().map(r=>{const k=ym(r.date),mm=byMonth(piM)[k];return [mon(r.date),nf(r.value/1000,1),signed(yoyAt(pi,r),1)+'%',nf((cm[k]?.value??NaN)/1000,1),nf((lm[k]?.value??NaN)/1000,1),nf((mm?.value??NaN)/1000,2)]}));
  sourceLine('chPubInv',[SRC.nso],mon(pi.at(-1).date),'Vốn đầu tư thực hiện từ ngân sách Nhà nước trong tháng, tách Trung ương và địa phương. Đây là số NSO thống kê, khác số giải ngân Bộ Tài chính báo cáo theo kế hoạch vốn (xem bảng dưới).');
  const L=pi.at(-1),y=L.date.slice(0,4),m=L.date.slice(5,7);
- insight('chPubInv','9T/'+y+' vốn NSNN thực hiện '+nf(ytdSum(pi,y,m)/1000,0)+' nghìn tỷ, '+signed(ytdYo(pi),0)+'% so cùng kỳ; tháng '+Number(m)+' '+signed(yoyAt(pi,L),0)+'%. Địa phương chiếm ~85% và tăng nhanh — sau sáp nhập tỉnh, vốn dồn vào dự án liên tỉnh, vành đai. Vốn Trung ương qua Bộ Xây dựng (gồm cao tốc) lại thấp hơn năm ngoái: các dự án cao tốc lớn đã qua đỉnh giải ngân, nhóm mới (đường sắt) chưa vào khối lượng.');
+ insight('chPubInv',Number(m)+'T/'+y+' vốn NSNN thực hiện '+nf(ytdSum(pi,y,m)/1000,0)+' nghìn tỷ, '+signed(ytdYo(pi),0)+'% so cùng kỳ; tháng '+Number(m)+' '+signed(yoyAt(pi,L),0)+'%. Địa phương chiếm ~85% và tăng nhanh — sau sáp nhập tỉnh, vốn dồn vào dự án liên tỉnh, vành đai. Vốn Trung ương qua Bộ Xây dựng (gồm cao tốc) lại thấp hơn năm ngoái: các dự án cao tốc lớn đã qua đỉnh giải ngân, nhóm mới (đường sắt) chưa vào khối lượng.');
 }
 if(pi.length&&document.getElementById('chPubYtd')){
  const years=['2023','2024','2025','2026'],cols=[C.grey,C.gold,C.teal,C.navy];

@@ -158,7 +158,7 @@ function s2() {
   const c3 = card('xd-fin-adv', 'Ứng trước / Doanh thu TTM theo doanh nghiệp (lần)', 'Người mua trả tiền trước (13130 + 13311, số dư) ÷ doanh thu thuần 4 quý (phát sinh)');
   function draw3() { const mode = S.mode === 'y' ? 'y' : 'ttm';
     chart(c3.host, 'xd-fin-adv', E.labels(mode), tkRatio((x, md) => E.ratio({m: 'adv_total'}, {m: 'revenue'}, x, md).values, mode), {unit: 'lần', digits: 2});
-    foot(c3, 'cùng công thức trường backlog_cover của data/construction-backlog.js; là tiền tạm ứng của chủ đầu tư, không phải giá trị backlog hợp đồng'); }
+    foot(c3, 'cùng công thức trường backlog_cover của data/construction-backlog.js; là tiền tạm ứng của chủ đầu tư, không phải giá trị backlog hợp đồng' + (document.body.dataset.xdVariant === 'materials' ? '. Với nhà sản xuất vật liệu (xi măng, đá, nhựa đường) chỉ số này phản ánh người mua trả trước tiền hàng, ý nghĩa yếu hơn so với nhà thầu' : '')); }
   renders.push(draw3);
   const c4 = card('xd-fin-dio', 'Số ngày tồn kho, gồm dở dang (ngày)', 'Hàng tồn kho bình quân ÷ giá vốn TTM × 365');
   function draw4() { const mode = S.mode === 'y' ? 'y' : 'ttm';
