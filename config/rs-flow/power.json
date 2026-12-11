@@ -128,5 +128,6 @@
       "name": "CTCP Thủy điện Gia Lai",
       "basis": "data/power-plants.json (chủ sở hữu nhà máy thủy điện); tên DN trên VNDirect"
     }
-  ]
+  ],
+  "backtest_note": "Kiểm định ngoài mẫu 2023-nay (data/rs-flow/BACKTEST.md): chưa có bằng chứng xếp hạng hay dòng tiền dự báo được lợi suất vượt trội; dùng để mô tả, không phải tín hiệu giao dịch."
 }

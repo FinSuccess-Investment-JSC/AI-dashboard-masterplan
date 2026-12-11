@@ -61,7 +61,10 @@ def load_index(sym: str) -> pd.DataFrame:
 
 
 def load_universe(cfg: dict) -> pd.DataFrame:
-    """[{t, group}] từ file nhóm của dashboard (power-financials.json companies[].group). Không tự đổi phân loại."""
+    """[{t, group}] từ file nhóm của dashboard (power-financials.json companies[].group). Không tự đổi phân loại.
+    Ngành khác có thể khai thẳng rổ trong config: "universe": [{"t","group","name"}] (lấy từ rổ sẵn có của trang ngành)."""
+    if cfg.get('universe'):
+        return pd.DataFrame([{'t': x['t'], 'group': x['group'], 'name': x.get('name', '')} for x in cfg['universe']])
     d = json.loads((ROOT / cfg['groups_source']).read_text(encoding='utf-8'))
     comps = d['companies'] if isinstance(d['companies'], list) else [dict(v, ticker=k) for k, v in d['companies'].items()]
     rows = [{'t': c.get('ticker') or c.get('t') or c.get('code'), 'group': c.get('group'), 'name': c.get('name') or c.get('short') or ''} for c in comps]
@@ -144,3 +147,20 @@ def refresh_daily_cache(tickers: list[str]) -> dict:
         except Exception as e:
             errors[f'{sym}:index'] = str(e)[:200]
     return errors
+
+
+def fetch_missing(tickers: list[str]) -> list[str]:
+    """Mã chưa có cache giá: tải riêng giá/khối ngoại/vốn hóa (không đụng cache chỉ số, an toàn khi nhiều ngành build song song)."""
+    miss = [t for t in tickers if not (CACHE / 'prices' / f'{t}.json').exists()]
+    if not miss:
+        return []
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('bsw', ROOT / 'scripts' / 'build_sector_weekly.py')
+    bsw = importlib.util.module_from_spec(spec); spec.loader.exec_module(bsw)
+    for t in miss:
+        for fn in (bsw.fetch_prices, bsw.fetch_foreign, bsw.fetch_mcap):
+            try:
+                fn(t)
+            except Exception as e:
+                print('Tải lỗi', t, fn.__name__, str(e)[:120])
+    return miss

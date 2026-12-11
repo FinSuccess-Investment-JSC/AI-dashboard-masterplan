@@ -23,8 +23,12 @@ COLORS = {'VSH': '#1f77b4', 'CHP': '#4a9fd8', 'SBA': '#0b5394', 'TMP': '#6fb7e9'
           'GEG': '#2e8b57', 'TTA': '#6cc08b',
           'REE': '#7d3c98', 'HDG': '#b07cc6', 'PC1': '#4b2a63', 'TV2': '#5f6a72', 'GEX': '#98a3ab',
           'SJD': '#17a2b8', 'DRL': '#3949ab', 'GHC': '#5b8fb9'}
+# Màu cho mã không có trong COLORS (ngành khác): 24 màu phân biệt, cố định theo thứ tự mã trong rổ.
+PALETTE = ['#1f77b4', '#d62728', '#2ca02c', '#ff7f0e', '#9467bd', '#8c564b', '#e377c2', '#17becf', '#bcbd22', '#7f7f7f',
+           '#393b79', '#ad494a', '#637939', '#e6550d', '#6b6ecf', '#843c39', '#d6616b', '#3182bd', '#8ca252', '#636363',
+           '#9c9ede', '#e7969c', '#31a354', '#fd8d3c']
+
 LIMITS = [
-    'Kiểm định ngoài mẫu 2023-nay (data/rs-flow/BACKTEST.md): chưa có bằng chứng xếp hạng hay dòng tiền dự báo được lợi suất vượt trội; dùng để mô tả, không phải tín hiệu giao dịch.',
     'Áp lực mua/bán dùng CMF (vị trí đóng cửa trong biên độ × GTGD) từ OHLCV, là xấp xỉ, không phải mua/bán chủ động thật.',
     'Vòng quay tính theo vốn hóa toàn bộ: dữ liệu free-float theo thời điểm không có (chỉ ảnh chụp hiện tại).',
     'Rổ là danh sách mã hiện tại: thiên lệch sống sót; không có dữ liệu thành phần ngành theo thời điểm.',
@@ -64,6 +68,9 @@ def _events():
 def build(sector='power', asof=None, no_fetch=True, out_dir=None):
     cfg = D.load_config(sector)
     uni = D.load_universe(cfg)
+    miss = D.fetch_missing(list(uni['t']))   # luôn tải mã chưa có cache (kể cả --no-fetch)
+    if miss:
+        print('Đã tải mới:', miss)
     if not no_fetch:  # tải gia tăng phần còn thiếu (chạy ở máy IP VN: runner launchd hydro_capture_run.sh)
         err = D.refresh_daily_cache(list(uni['t']))
         if err:
@@ -79,7 +86,7 @@ def build(sector='power', asof=None, no_fetch=True, out_dir=None):
     uni = uni.sort_values('o', kind='stable').reset_index(drop=True)
     tick = list(uni['t']); n = len(tick)
     fgroup_of = dict(zip(uni['t'], uni['fg'])); raw_group = dict(zip(uni['t'], uni['group']))
-    in_index = {t: raw_group[t] in cfg['index_member_groups'] for t in tick}
+    in_index = {t: raw_group[t] in cfg.get('index_member_groups', [g for fg in cfg['filter_groups'] for g in fg['members']]) for t in tick}
     fgm = {g['id']: [t for t in tick if fgroup_of[t] == g['id']] for g in cfg['filter_groups']}
     fgm_idx = {g: [t for t in ts if in_index[t]] for g, ts in fgm.items()}   # thành viên chỉ số nhóm
 
@@ -188,14 +195,15 @@ def build(sector='power', asof=None, no_fetch=True, out_dir=None):
                    'foreign': 'https://api-finfo.vndirect.com.vn/v4/foreigns', 'mcap': 'https://api-finfo.vndirect.com.vn/v4/ratios'},
         'params': {k: cfg[k] for k in ['benchmarks', 'default_benchmark', 'start_date', 'weighting', 'liquidity', 'residual', 'ranking', 'flow', 'pressure']},
         'groups': [{'id': g['id'], 'label': g['label'], 'tickers': fgm[g['id']]} for g in cfg['filter_groups']],
-        'tickers': [{'t': t, 'group': raw_group[t], 'fgroup': fgroup_of[t], 'color': COLORS.get(t, '#888888'), 'in_index': in_index[t]} for t in tick],
+        'tickers': [{'t': t, 'group': raw_group[t], 'fgroup': fgroup_of[t], 'color': COLORS.get(t) or PALETTE[tick.index(t) % len(PALETTE)], 'in_index': in_index[t]} for t in tick],
         'weeks': weeks,
         'bench': {b: _lst(bweek[b].to_numpy(), 2) for b in bweek},
         'px': _dfd(px, tick, 3),
         'index': index, 'rank': rank,
         'eligible': {t: [int(x) for x in elig[t].to_numpy()] for t in tick},
         'quality': quality, 'flow': flow, 'pressure': pressure, 'states': states,
-        'events': _events(), 'limitations': LIMITS,
+        'events': _events() if sector == 'power' else {},
+        'limitations': [cfg.get('backtest_note') or 'Chưa kiểm định ngoài mẫu riêng cho ngành này (ngành Điện: không có bằng chứng dự báo, xem data/rs-flow/BACKTEST.md); dùng để mô tả, không phải tín hiệu giao dịch.'] + LIMITS + cfg.get('limitations', []),
     }
     out_dir = Path(out_dir) if out_dir else ROOT / 'data' / 'rs-flow'
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -18,14 +18,17 @@ python3 scripts/fetch_sxd_hanoi.py || echo "Sở Xây dựng Hà Nội lỗi; gi
 if [ -n "$(git status --porcelain data/raw/public/fia-fdi.json data/raw/public/sxd-hanoi-quarterly.json)" ]; then
   python3 scripts/build_sector_public.py
 fi
-# Điện › Sức mạnh giá & Dòng tiền: tải gia tăng giá ngày VNDirect (cache git-ignored) rồi dựng data/rs-flow; không có phiên mới thì không ghi file.
-python3 scripts/build_rs_flow.py --sector power || echo "RS & Dòng tiền (Điện) lỗi; giữ số cũ."
+# Tab Sức mạnh giá (mọi ngành có config/rs-flow/<ngành>.json): tải gia tăng giá ngày VNDirect (cache git-ignored) rồi dựng data/rs-flow; không có phiên mới thì không ghi file.
+for cfg in config/rs-flow/*.json; do
+  s=$(basename "$cfg" .json)
+  python3 scripts/build_rs_flow.py --sector "$s" || echo "Sức mạnh giá ($s) lỗi; giữ số cũ."
+done
 if git diff --quiet -- data/hydro-reservoirs.js data/rs-flow data/raw/public assets/brand.css assets/share-image.js assets/motion.js "*/app/brand.css" "*/app/share-image.js" "*/app/motion.js" "*/app/chart-arrange.js" && [ -z "$(git status --porcelain data/raw/evn-reservoirs data/raw/public)" ]; then
   echo 'Không có quan sát mới (EVN, Cục ĐTNN, Sở Xây dựng, RS & Dòng tiền).'; exit 0
 fi
 python3 scripts/prepare_release.py --version "$(date -u +%Y%m%dT%H%M%SZ)-hydro"
 python3 -m unittest discover -s tests -q
-git add assets/brand.css assets/share-image.js assets/motion.js */app/ data/raw/evn-reservoirs data/hydro-reservoirs.js data/raw/public data/*-public-data.js data/*-public-data.json data/rs-flow/power.json data/rs-flow/power.js data/site-release.json index.html 404.html */index.html
-git commit -q -m "Cập nhật nguồn chỉ truy cập từ VN: hồ EVN 00h (đến $(ls data/raw/evn-reservoirs | tail -1 | cut -c1-10)), Cục ĐTNN, Sở Xây dựng Hà Nội, RS & Dòng tiền Điện"
+git add assets/brand.css assets/share-image.js assets/motion.js */app/ data/raw/evn-reservoirs data/hydro-reservoirs.js data/raw/public data/*-public-data.js data/*-public-data.json data/rs-flow/*.json data/rs-flow/*.js data/site-release.json index.html 404.html */index.html
+git commit -q -m "Cập nhật nguồn chỉ truy cập từ VN: hồ EVN 00h (đến $(ls data/raw/evn-reservoirs | tail -1 | cut -c1-10)), Cục ĐTNN, Sở Xây dựng Hà Nội, Sức mạnh giá các ngành"
 git pull -q --rebase origin main && git push -q origin HEAD:main
 echo "Đã publish."
