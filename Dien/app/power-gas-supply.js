@@ -70,7 +70,20 @@
 
     /* ---- khung ---- */
     const ctl = el('div', 'pp-ctl gsm-ctl'); wrap.append(ctl);
-    const pill = (items, isOn, pick, aria) => { const g = el('div', 'gsm-pills'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', aria); items.forEach(([k, t]) => { const b = el('button', '', esc(t)); b.type = 'button'; b.setAttribute('aria-pressed', String(isOn(k))); b.addEventListener('click', () => { pick(k); draw(); }); g.append(b); }); return g; };
+    // 11/12/2026: draw() dựng lại cả khối nên trang ngắn lại một nhịp và trình duyệt kéo cuộn lên trên; giữ chiều cao, đặt lại cuộn theo nhóm nút vừa bấm.
+    let keepT = 0;
+    const keepPlace = (g, aria, fn) => {
+      const top = g.getBoundingClientRect().top;
+      host.style.minHeight = Math.max(host.offsetHeight, parseFloat(host.style.minHeight) || 0) + 'px';
+      fn();
+      const align = () => { const ng = [...host.querySelectorAll('.gsm-pills')].find(x => x.getAttribute('aria-label') === aria); if (!ng) return; const d = ng.getBoundingClientRect().top - top; if (Math.abs(d) > 1) window.scrollBy({top: d, behavior: 'instant'}); };
+      align();
+      const y1 = scrollY;
+      // Chart.js đặt lại kích thước canvas sau một nhịp vẽ: giữ chiều cao tới khi chart ổn định rồi mới thả, căn lại theo nút vừa bấm.
+      clearTimeout(keepT);
+      keepT = setTimeout(() => { const still = Math.abs(scrollY - y1) < 2; host.style.minHeight = ''; if (still) align(); }, 900); // người dùng đã tự cuộn thì không kéo lại
+    };
+    const pill = (items, isOn, pick, aria) => { const g = el('div', 'gsm-pills'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', aria); items.forEach(([k, t]) => { const b = el('button', '', esc(t)); b.type = 'button'; b.setAttribute('aria-pressed', String(isOn(k))); b.addEventListener('click', () => { pick(k); keepPlace(g, aria, draw); }); g.append(b); }); return g; };
     const grid = el('div', 'gsm-grid'); wrap.append(grid);
     const card = (title, sub, wide, extra) => { const c = el('div', 'card pp-card gsm-card' + (wide ? ' gsm-wide' : '')); Object.assign(c.dataset, {noRecap: '1', blockId: 'gsm-' + (String(title).match(/^[A-Z]?\d+/)?.[0] || '').toLowerCase(), updateKind: 'public', cadence: 'monthly', refreshStatus: 'snapshot'});  // cùng bộ nhãn với Hydro monitor / Sản lượng doanh nghiệp: bản tin PGV công bố theo tháng
       c.innerHTML = `<div class="chart-title">${esc(title)}</div>${sub ? `<div class="chart-sub">${esc(sub)}</div>` : ''}<div class="pp-ctl gsm-cctl"></div><div class="gsm-cv"><canvas></canvas></div><div class="source-note"></div>`;
