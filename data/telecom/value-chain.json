@@ -722,7 +722,7 @@
     "f": "Nhà mạng thuê chung trạm",
     "a": "Thêm khách thuê trên trạm sẵn có",
     "k": "Tenancy 1,03; 653 trạm có từ 2 nhà mạng (10/2026)",
-    "r": "Doanh thu tăng mà chi phí trạm gần như giữ nguyên, nên biên lợi nhuận tăng",
+    "r": "Nếu thêm khách thuê trên trạm sẵn có thì chi phí trạm gần như không đổi, biên tăng; nhưng 2023-2025 biên gộp hạ tầng giảm 31,0% -> 28,9% khi tenancy phẳng ~1,03",
     "c": "MobiFone, VinaPhone chọn thuê thay vì tự xây; NQ 66.10/2025 có thể giảm nhu cầu thuê",
     "src": [
      "com:2",
