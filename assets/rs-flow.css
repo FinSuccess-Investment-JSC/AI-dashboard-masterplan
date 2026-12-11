@@ -64,3 +64,7 @@ table.rsf-heat tbody tr:nth-child(n) td.s1,table.rsf-heat tbody tr:nth-child(n) 
 table.rsf-heat tbody tr.sel:nth-child(n) td.s1,table.rsf-heat tbody tr.sel:nth-child(n) td.s2{background:#e8ecff!important}
 table.rsf-heat tbody tr:nth-child(n) td.na{background:#eef0f4!important}
 table.rsf-heat thead tr th.s1,table.rsf-heat thead tr th.s2{background:#f7f8fc!important}
+/* fin-success-theme.css: th:not(#fs-x){background:transparent!important} có độ ưu tiên cấp ID; tiêu đề heatmap cần nền đặc để cột tuần cuộn không lộ dưới #/Mã CP. */
+table.rsf-heat thead tr th:not(#rsf-x){background:#f7f8fc!important;padding:0 2px}
+table.rsf-heat thead tr th.s1:not(#rsf-x),table.rsf-heat thead tr th.s2:not(#rsf-x){background:#f7f8fc!important}
+table.rsf-heat thead tr th.s2:not(#rsf-x){padding-left:6px}
