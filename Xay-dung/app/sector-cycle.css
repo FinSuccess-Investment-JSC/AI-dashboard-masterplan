@@ -373,10 +373,11 @@ html[data-theme="dark"] .cy-root .pp-head h2{color:#e8ecf6;-webkit-text-fill-col
 .cy-vd-supported{background:#DDF2F2;color:#0B6466}
 .cy-vd-weak{background:#FBF0D2;color:#6B4E00}
 .cy-vd-contrary{background:#F7E3E5;color:#8A2632}
+.cy-vd-sign_only{background:#E4E8F8;color:#1D2678}
 .cy-vd-insufficient{background:#EEF0F4;color:#475569}
 .cy-v-insufficient td,.cy-v-insufficient th{color:var(--cy-mut)}
 :root[data-theme=dark] .cy-vd-supported{background:#133536;color:#8FE0E1}:root[data-theme=dark] .cy-vd-weak{background:#3A2E10;color:#F3D27D}
-:root[data-theme=dark] .cy-vd-contrary{background:#3D1A1E;color:#F4A6AC}:root[data-theme=dark] .cy-vd-insufficient{background:#262A31;color:#CBD5E1}
+:root[data-theme=dark] .cy-vd-sign_only{background:#1C2347;color:#B9C4FF}:root[data-theme=dark] .cy-vd-contrary{background:#3D1A1E;color:#F4A6AC}:root[data-theme=dark] .cy-vd-insufficient{background:#262A31;color:#CBD5E1}
 :root[data-theme=dark] .cy-ci{color:#B9C4FF}
 /* 05 Backtest */
 .cy-bt-cur{background:rgba(29,38,120,.05)}

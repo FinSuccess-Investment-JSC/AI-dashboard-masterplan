@@ -74,13 +74,15 @@ function chartUrl(loc, spec, from) {
   u.searchParams.set('chart', spec.el || spec.block); if (from) u.searchParams.set('from', from); else u.searchParams.delete('from');
   return u.pathname + u.search + '#' + tab;
 }
-// Chart dựng động (spec.dynamic + spec.tab): chưa có trong DOM cho tới khi tab đích được mở lần đầu; vẫn coi là đích hợp lệ.
-const dyn = spec => arr(spec).find(s => s && s.dynamic && s.tab && here(s)) || null;
+// Chart dựng động/lười (spec.dynamic + spec.tab, hoặc spec.sub trỏ tới sub-pane đã có trong DOM nhưng chưa dựng chart): chưa có trong DOM cho tới khi tab/sub-tab đích được mở lần đầu; vẫn coi là đích hợp lệ.
+const dyn = spec => arr(spec).find(s => s && s.tab && here(s) && (s.dynamic || (s.sub && document.getElementById(String(s.sub))))) || null;
+// Mở sub-tab chứa chart dựng lười (nút #<sub>-tab hoặc [aria-controls=<sub>]), như openAncestors làm cho panel [hidden].
+function openSub(s) { const id = s && s.sub; if (!id) return; (document.getElementById(id + '-tab') || document.querySelector('[aria-controls="' + String(id).replace(/["\\]/g, '\\$&') + '"]'))?.click(); }
 function reveal(spec, o = {}) {
   const list = arr(spec), loc = locate(list), hint = (loc?.spec || dyn(list) || list[0] || {}).tab;
   if (o.push) { const s = loc?.spec || dyn(list) || list[0] || {}; try { history.pushState({cl: 1, chart: s.el || s.block, from: o.from || ''}, '', chartUrl(loc, s, o.from)); } catch (e) { /* file:// */ } }
   if (loc) { arrive(loc, hint); return true; }
-  showTab(hint); stopWait();
+  showTab(hint); openSub(dyn(list) || list.find(s => s && here(s))); stopWait();
   const t0 = performance.now(); let q = false;
   waitMo = new MutationObserver(() => {
     if (q) return; if (performance.now() - t0 > 6000) { stopWait(); return; }
@@ -131,6 +133,8 @@ function register(r) {
   watch(); [1500, 3500].forEach(ms => setTimeout(refresh, ms));
 }
 
+// Chart dựng lười xuất hiện sau khi người dùng mở tab/sub-tab: đếm lại liên kết thuận sau mỗi lần bấm nút tab.
+document.addEventListener('click', e => { if (e.target.closest?.('.majortabbtn,.tabbtn,[role="tab"]')) [500, 1800, 4000].forEach(ms => setTimeout(refresh, ms)); });
 document.addEventListener('click', e => {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const f = e.target.closest?.('a[data-cl-fwd]'), b = e.target.closest?.('a[data-cl-back]');

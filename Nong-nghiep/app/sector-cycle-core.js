@@ -153,7 +153,7 @@
       rows.forEach(r => { if (!fin(r.v)) return; const k = r.p.slice(0, 7), x = g.get(k) || {s: 0, n: 0, known: ''}; x.s += r.v; x.n++; if ((r.known || '') > x.known) x.known = r.known || ''; g.set(k, x); });
       return {freq: 'M', pts: [...g].sort((a, b) => a[0].localeCompare(b[0])).map(([p, x]) => ({p, v: x.s / x.n, known: x.known || null}))};
     }
-    return {freq: ind.freq === 'Q' ? 'Q' : 'M', pts: rows.map(r => ({p: ind.freq === 'Q' ? normQ(r.p) : r.p.slice(0, 7), v: fin(r.v) ? r.v : null, known: r.known || null})).sort((a, b) => a.p.localeCompare(b.p))};
+    return {freq: ind.freq === 'Q' ? 'Q' : 'M', pts: rows.map(r => ({p: ind.freq === 'Q' ? normQ(r.p) : r.p.slice(0, 7), v: fin(r.v) ? r.v : null, known: r.known || null, flag: r.flag || null})).sort((a, b) => a.p.localeCompare(b.p))};
   }
   const sAdd = (freq, p, n) => freq === 'Q' ? qAdd(p, n) : mAdd(p, n);
   const perYear = freq => freq === 'Q' ? 4 : 12;

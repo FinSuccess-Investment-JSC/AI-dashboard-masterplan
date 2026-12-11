@@ -345,3 +345,5 @@ html[data-theme="dark"] #power-cycle :is(.chart-title,.card>h3):not(#fs-x){color
 .cl-back{display:inline-flex;align-items:center;text-decoration:none}
 .cl-back-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .card[data-cl-target]{scroll-margin-top:190px}
+.cy-stale{color:#861C52;font-weight:600;margin-left:6px;white-space:nowrap}
+.bt-concl{margin:0 0 10px}

@@ -49,4 +49,17 @@ t('register lọc mục thiếu source_chart; gắn liên kết Chu kỳ ngành 
   assert.strictEqual(appended.length, 1); const row = appended[0]; assert.strictEqual(row.className, 'cl-back-row'); assert.strictEqual(row.kids.length, 1);
   assert.strictEqual(row.kids[0].href, '/Thep/index.html?cy=all&ind=b#mtcy'); assert.strictEqual(row.kids[0].textContent, 'Chu kỳ ngành');
 });
+t('chart dựng lười: spec dynamic+tab hoặc sub có trong DOM thì liên kết thuận vẫn hiện; thiếu cả hai thì ẩn', () => {
+  const mkA = id => ({dataset: {clFwd: id}, hidden: true, href: '', title: ''});
+  const a1 = mkA('lz1'), a2 = mkA('lz2'), a3 = mkA('lz3'), anchors = [a1, a2, a3];
+  const oldQ = document.querySelectorAll; document.querySelectorAll = s => s === 'a[data-cl-fwd]' ? anchors : [];
+  byId.sup = sub;
+  L.register({key: 'steel', tab: 'mtcy', items: [
+    {id: 'lz1', label: 'Lười động', source_chart: {el: 'chLazy', tab: 'mt2', dynamic: true, label: 'Chart lười'}},
+    {id: 'lz2', label: 'Lười sub', source_chart: {el: 'chLazy2', tab: 'mt2', sub: 'sup'}},
+    {id: 'lz3', label: 'Không có', source_chart: {el: 'chNone', tab: 'mt2'}}]});
+  assert.strictEqual(a1.hidden, false); assert.ok(a1.href.includes('chart=chLazy') && a1.href.endsWith('#mt2'), a1.href);
+  assert.strictEqual(a2.hidden, false); assert.strictEqual(a3.hidden, true);
+  document.querySelectorAll = oldQ; delete byId.sup;
+});
 console.log(n + ' test cycle-link đạt');
