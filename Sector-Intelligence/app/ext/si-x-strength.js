@@ -56,6 +56,15 @@
     return f === 1 ? a : a.map(function (v) { return isNum(v) ? v * f : v; });
   };
   var bucket = function (v) { return v < 20 ? 1 : v < 40 ? 2 : v < 60 ? 3 : v < 80 ? 4 : 5; };
+  // Thang màu liên tục FinSuccess: 0 xanh navy đậm -> 50 tím nhạt (vẫn có màu) -> 100 đỏ đậm. Ô nào có điểm cũng được tô.
+  var GRAD = [[0, [29, 38, 120]], [25, [88, 102, 186]], [50, [176, 160, 206]], [75, [226, 128, 120]], [100, [178, 28, 28]]];
+  var heatColor = function (v) {
+    v = Math.max(0, Math.min(100, v));
+    for (var k = 1; k < GRAD.length; k++) if (v <= GRAD[k][0]) break;
+    var a = GRAD[k - 1], b = GRAD[k], t = (v - a[0]) / (b[0] - a[0]), c = [0, 1, 2].map(function (i) { return Math.round(a[1][i] + (b[1][i] - a[1][i]) * t); });
+    var lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+    return {bg: 'rgb(' + c.join(',') + ')', fg: lum > 0.62 ? '#24283a' : '#fff'};
+  };
 
   /* ---------- tooltip dùng chung (#siTip) ---------- */
   function showTip(e, html) {
@@ -138,7 +147,7 @@
       var cells = '';
       cols.forEach(function (wi) {
         var v = r.a ? r.a[wi] : null, last = wi === li ? ' sx-lastc' : '';
-        cells += isNum(v) ? '<td class="sx-c sx-b' + bucket(v) + last + '" data-w="' + wi + '">' + Math.round(v) + '</td>' : '<td class="sx-c sx-nd' + last + '" data-w="' + wi + '">–</td>';
+        cells += isNum(v) ? (function () { var hc = heatColor(v); return '<td class="sx-c sx-g sx-b' + bucket(v) + last + '" style="--sx-bg:' + hc.bg + ';--sx-fg:' + hc.fg + '" data-w="' + wi + '">'; })() + Math.round(v) + '</td>' : '<td class="sx-c sx-nd' + last + '" data-w="' + wi + '">–</td>';
       });
       body += '<tr class="sx-row' + (stt.sel === r.key ? ' sx-sel' : '') + '" data-k="' + esc(r.key) + '" tabindex="0" aria-label="Mở chi tiết ' + esc(r.label) + '">'
         + '<th class="sx-f1 sx-rk" scope="row">' + (isNum(r.rank) ? r.rank : '–') + '</th><th class="sx-f2 sx-nm" scope="row">' + nm + '</th>'
@@ -219,7 +228,7 @@
     host.innerHTML = '<div class="sx-root"><div class="sx-bar"><div class="sx-grp"><span>Khoảng</span>' + seg('data-sx-range', RANGES.map(function (r) { return [r[0], r[0]]; }), stt.range) + '</div>'
       + '<div class="sx-grp"><span>Điểm</span>' + seg('data-sx-metric', METRICS, stt.metric) + '</div>'
       + '<label class="sx-grp"><span>Sắp xếp</span><select data-sx-sort>' + SORTS.map(function (s) { return '<option value="' + s[0] + '"' + (stt.sort.k === s[0] ? ' selected' : '') + '>' + esc(s[1]) + '</option>'; }).join('') + '</select></label></div>'
-      + '<div class="sx-legend" aria-label="Thang màu percentile"><span>Percentile 0–100 so với các ngành cùng tuần:</span>' + [[1, '0–19'], [2, '20–39'], [3, '40–59'], [4, '60–79'], [5, '80–100']].map(function (b) { return '<i class="sx-b' + b[0] + '"></i>' + b[1]; }).join(' ') + '<i class="sx-nd"></i>thiếu dữ liệu</div>'
+      + '<div class="sx-legend" aria-label="Thang màu percentile"><span>Percentile 0–100 so với các ngành cùng tuần:</span>' + '0 <i class="sx-grad" style="background:linear-gradient(90deg,' + [0, 25, 50, 75, 100].map(function (x) { return heatColor(x).bg + ' ' + x + '%'; }).join(',') + ')"></i> 100' + '<i class="sx-nd"></i>thiếu dữ liệu</div>'
       + '<div class="sx-scroll" tabindex="0" role="region" aria-label="Bảng heatmap, cuộn ngang để xem các tuần">' + heatHtml(D, stt, rows, cols) + '</div>'
       + '<p class="sx-note">Tuần <b>' + esc(wkLabel(D.weeks[li])) + '</b>. Click hàng xem chi tiết. SLCP = số mã đủ ĐK / Effective N.' + (nNull ? ' ' + nNull + ' ngành chưa có điểm.' : '') + ' <a href="#bt" data-sx-bt>Kiểm chứng</a>.</p>'
       + '<div class="sx-dd" id="sxdd-' + esc(spec.id) + '"></div></div>';
