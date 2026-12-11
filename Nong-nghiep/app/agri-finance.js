@@ -74,6 +74,7 @@ function filterBar() {
   renders.push(() => { const s = sel(), cons = E.consolidation.filter(c => s.includes(c.parent) && s.includes(c.child));
     f.querySelector('.pf-legend').innerHTML = `<table class="pf-gtable"><thead><tr><th>Nhóm doanh nghiệp</th><th>Doanh nghiệp</th><th>Trong tổng</th></tr></thead><tbody>${D.groups.map(g => { const on = S.groups.includes(g.id);
         return `<tr class="${on ? '' : 'off'}"><td><i style="background:${g.color}"></i>${esc(g.label)}</td><td>${D.companies.filter(c => c.group === g.id).map(c => `<span class="pf-tk" title="${esc(c.note || '')}">${c.ticker}${c.mixed ? '*' : ''}</span>`).join('')}</td><td>${on ? 'Có' : 'Không'}</td></tr>`; }).join('')}</tbody></table>
+      <p class="pf-note">Phạm vi tổng hợp: ${s.length} mã trong ${D.groups.filter(g => S.groups.includes(g.id)).length} nhóm đang chọn${S.groups.some(g => ['sugar', 'rubber'].includes(g)) ? ' (có nhóm Mía đường, Cao su: mã lớn như GVR, SBT, QNS chi phối tổng và các nhóm này đã có dashboard riêng)' : ''}. Tab Chu kỳ ngành dùng rổ riêng gồm các mã có BCTC liên tục nên tổng không so trực tiếp được với tab này; tắt nhóm ở bộ lọc để so cùng phạm vi.</p>
       <p class="pf-note">Mỗi mã là BCTC hợp nhất của chính công ty; GVR đã hợp nhất PHR, DPR, TRC nên ba mã này được trừ khỏi tổng khi cùng có GVR. Quan hệ sở hữu khác chưa đối chiếu, tổng có thể tính trùng một phần.${cons.length ? ` Loại trùng hợp nhất: ${cons.map(c => `${c.parent} trừ ${c.child}`).join(', ')}.` : ''}</p>`; });
   return f;
 }

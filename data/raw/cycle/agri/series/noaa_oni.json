@@ -13,7 +13,7 @@
  "status": "actual",
  "fetched": "2026-12-10",
  "origin": "data/raw/cycle/fertilizer/series/noaa_oni.json (NOAA CPC)",
- "note": "Quan hệ với cầu phân bón gián tiếp, cần kiểm định.",
+ "note": "Quan hệ với sản lượng/giá nông sản gián tiếp (hạn, xâm nhập mặn sau 3-9 tháng), cần kiểm định. Chuỗi chép từ bộ Phân bón; nhãn tháng ONI là trung bình trượt 3 tháng, quy ước nhãn và ngày known chưa xác minh offline.",
  "rows": [
   {
    "p": "2015-01",

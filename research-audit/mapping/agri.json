@@ -1,0 +1,516 @@
+{
+ "schema": "indicator-mapping/1",
+ "agri": {
+  "page": "Nong-nghiep",
+  "note": "Chart gốc dựng động bằng Nong-nghiep/app/agri.js (không có trong HTML tĩnh), nên dynamic=true; id host = <block>-host. nn-48, nn-55, nn-56 là thẻ mới thêm 11/12/2026 để chỉ báo có chart gốc. verdict/lag/p_adj sao chép từ data/cycle/agri.json validation.items, không tính lại. backtest = cặp theo target ưu tiên của chỉ báo.",
+  "indicators": [
+   {
+    "cycle_indicator": "exp_agri_core_usd",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "nn-48-host",
+    "source_block_id": "nn-48",
+    "source_chart_alt": null,
+    "dynamic": true,
+    "dataset_id": "data/agri-data.json#series.hq_x_{rice,coffee,pepper,cashew,tea,fruit}.value (tổng 6 nhóm) -> data/raw/cycle/agri/series/exp_agri_core_usd.json",
+    "transformation": "yoy3m; Chart gốc là tổng kim ngạch tháng (triệu USD, tháng đủ cả 6 nhóm); chu kỳ dùng tăng trưởng 3 tháng so cùng kỳ (yoy3m) của chính tổng này. Thành phần từng nhóm ở thẻ nn-40.",
+    "freq": "M",
+    "known_lag_days": 9,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "cầu ngoài x giá xuất khẩu -> doanh thu rổ (yếu: rổ không có doanh nghiệp cà phê/điều/tiêu/chè)"
+    },
+    "backtest": {
+     "target": "revenue_yoy",
+     "verdict": "weak",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "corr": 0.0458,
+     "n": 27,
+     "direction_ok": true
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.0458,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.4117,
+      "n": 15,
+      "direction_ok": true
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": 0.5564,
+      "n": 26,
+      "direction_ok": true
+     }
+    ],
+    "rationale": "Cầu ngoài x giá xuất khẩu; chuỗi điều khiển động lượng. Tháng cuối sơ bộ. Cà phê, điều, hồ tiêu, chè chiếm phần lớn kim ngạch nhưng rổ niêm yết không có doanh nghiệp thuần các nhóm này; gạo gắn với TAR, VSF, LTG, rau quả gắn với HAG, HNG, PAN: chỉ báo tổng đo cầu ngoài chung, không đo trực tiếp doanh thu từng mã.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/agri.py",
+      "line": 88
+     },
+     {
+      "file": "data/cycle/agri.json",
+      "ref": "validation.items (indicator=exp_agri_core_usd)"
+     }
+    ],
+    "limitations": [
+     "tháng cuối sơ bộ",
+     "chỉ từ 2019-01",
+     "không gồm cao su/thủy sản/gỗ/chăn nuôi",
+     "45% kim ngạch (cà phê, điều, tiêu, chè) không có doanh nghiệp tương ứng trong rổ"
+    ]
+   },
+   {
+    "cycle_indicator": "exp_rice_usd",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "nn-40-host",
+    "source_block_id": "nn-40",
+    "source_chart_alt": null,
+    "dynamic": true,
+    "dataset_id": "data/agri-data.json#series.hq_x_rice.value",
+    "transformation": "yoy3m; Chart gốc là kim ngạch tháng (triệu USD) của nhóm đang chọn, cần chọn Gạo; chu kỳ dùng yoy3m.",
+    "freq": "M",
+    "known_lag_days": 9,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "kim ngạch gạo -> doanh thu TAR, VSF, LTG"
+    },
+    "backtest": {
+     "target": "revenue_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "p_adj": 0.01596,
+     "corr": 0.5111,
+     "n": 27,
+     "direction_ok": true
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.01596,
+      "corr": 0.5111,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1227,
+      "n": 15,
+      "direction_ok": true
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 1.0,
+      "corr": -0.0486,
+      "n": 26,
+      "direction_ok": false
+     }
+    ],
+    "rationale": "Doanh thu TAR, VSF, LTG bám xuất khẩu gạo và hợp đồng G2G. Cũng nằm trong bộ chỉ báo Phân bón: không cộng điểm hai lần khi xếp hạng chéo ngành.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/agri.py",
+      "line": 93
+     },
+     {
+      "file": "data/cycle/agri.json",
+      "ref": "validation.items (indicator=exp_rice_usd)"
+     }
+    ],
+    "limitations": [
+     "VSF, TAR thanh khoản thấp",
+     "tháng cuối sơ bộ",
+     "trùng chỉ báo Phân bón"
+    ]
+   },
+   {
+    "cycle_indicator": "exp_fruit_usd",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "nn-40-host",
+    "source_block_id": "nn-40",
+    "source_chart_alt": null,
+    "dynamic": true,
+    "dataset_id": "data/agri-data.json#series.hq_x_fruit.value",
+    "transformation": "yoy3m; Chart gốc là kim ngạch tháng (triệu USD) của nhóm đang chọn, cần chọn Rau quả; chu kỳ dùng yoy3m. Hải quan không ghi lượng rau quả nên không có đơn giá.",
+    "freq": "M",
+    "known_lag_days": 9,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "kim ngạch rau quả -> LNST HAG, HNG, PAN"
+    },
+    "backtest": {
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 2,
+     "p_adj": 0.11016,
+     "corr": 0.7251,
+     "n": 14,
+     "direction_ok": true
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1134,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 2,
+      "p_adj": 0.11016,
+      "corr": 0.7251,
+      "n": 14,
+      "direction_ok": true
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": 0.248,
+      "n": 26,
+      "direction_ok": true
+     }
+    ],
+    "rationale": "Nhóm tăng trưởng cấu trúc (sầu riêng, chuối, thanh long sang Trung Quốc); liên quan HAG, HNG, PAN.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/agri.py",
+      "line": 97
+     },
+     {
+      "file": "data/cycle/agri.json",
+      "ref": "validation.items (indicator=exp_fruit_usd)"
+     }
+    ],
+    "limitations": [
+     "Hải quan không có lượng rau quả",
+     "npat n nhỏ (14 quý)"
+    ]
+   },
+   {
+    "cycle_indicator": "rice_vn5_wb",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "nn-31-host",
+    "source_block_id": "nn-31",
+    "source_chart_alt": [
+     {
+      "el": "nn-43-host",
+      "block": "nn-43"
+     }
+    ],
+    "dynamic": true,
+    "dataset_id": "data/agri-data.json#series.wb_rice_vn5",
+    "transformation": "yoy3m; Chart gốc là giá World Bank bình quân tháng (USD/tấn); chu kỳ dùng yoy3m. Chart gạo chính nn-33 dùng FAO nên số tháng khác (cùng loại gạo, khác nguồn).",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá bán gạo -> doanh thu (biên mỏng, tồn kho mua trước nên tác động lên biên không đơn điệu)"
+    },
+    "backtest": {
+     "target": "revenue_yoy",
+     "verdict": "weak",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "corr": 0.2032,
+     "n": 27,
+     "direction_ok": true
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.2032,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1921,
+      "n": 15,
+      "direction_ok": true
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 4,
+      "p_adj": 1.0,
+      "corr": -0.4945,
+      "n": 27,
+      "direction_ok": false
+     }
+    ],
+    "rationale": "Giá bán gạo xuất khẩu. Cũng nằm trong bộ chỉ báo Phân bón (cầu phân theo giá nông sản): tránh đếm trùng khi xếp hạng.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/agri.py",
+      "line": 101
+     },
+     {
+      "file": "data/cycle/agri.json",
+      "ref": "validation.items (indicator=rice_vn5_wb)"
+     }
+    ],
+    "limitations": [
+     "chart gạo chính nn-33 dùng FAO, chỉ báo dùng World Bank (lệch cùng tháng)",
+     "trùng chỉ báo Phân bón",
+     "dấu gm_chg ngược kỳ vọng"
+    ]
+   },
+   {
+    "cycle_indicator": "ffpi_cereals",
+    "industry_driver": "d_weather",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "nn-55-host",
+    "source_block_id": "nn-55",
+    "source_chart_alt": null,
+    "dynamic": true,
+    "dataset_id": "data/raw/cycle/agri/ffpi_raw.csv (cột Cereals) -> series/ffpi_cereals.json",
+    "transformation": "yoy3m; Chart gốc là chỉ số tháng (2014-2016 = 100); chu kỳ dùng yoy3m. Thẻ nn-54 chỉ có FFPI chung một kỳ.",
+    "freq": "M",
+    "known_lag_days": 5,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá ngũ cốc thế giới lan sang giá gạo, cà phê -> doanh thu (giả thuyết dẫn dắt)"
+    },
+    "backtest": {
+     "target": "revenue_yoy",
+     "verdict": "weak",
+     "lag_m": 6,
+     "p_adj": 1.0,
+     "corr": 0.365,
+     "n": 27,
+     "direction_ok": true
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.365,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": -0.2531,
+      "n": 15,
+      "direction_ok": false
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": -0.0894,
+      "n": 27,
+      "direction_ok": false
+     }
+    ],
+    "rationale": "Giả thuyết dẫn dắt: giá ngũ cốc toàn cầu lan sang giá gạo và cà phê. Vai trò do kiểm định lag quyết định.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/agri.py",
+      "line": 105
+     },
+     {
+      "file": "data/cycle/agri.json",
+      "ref": "validation.items (indicator=ffpi_cereals)"
+     }
+    ],
+    "limitations": [
+     "lag tốt nhất chạm biên 6 tháng"
+    ]
+   },
+   {
+    "cycle_indicator": "noaa_oni",
+    "industry_driver": "d_weather",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "nn-56-host",
+    "source_block_id": "nn-56",
+    "source_chart_alt": null,
+    "dynamic": true,
+    "dataset_id": "data/raw/cycle/agri/series/noaa_oni.json (chép từ data/raw/cycle/fertilizer/series/noaa_oni.json)",
+    "transformation": "level; Chart gốc và chu kỳ đều là mức ONI (độ C), không biến đổi.",
+    "freq": "M",
+    "known_lag_days": 12,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "El Nino -> hạn, xâm nhập mặn -> giảm sản lượng, nâng giá (3-9 tháng; giả thuyết)"
+    },
+    "backtest": {
+     "target": "revenue_yoy",
+     "verdict": "weak",
+     "lag_m": 5,
+     "p_adj": 1.0,
+     "corr": -0.0326,
+     "n": 27,
+     "direction_ok": false
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 5,
+      "p_adj": 1.0,
+      "corr": -0.0326,
+      "n": 27,
+      "direction_ok": false
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.3502,
+      "n": 15,
+      "direction_ok": true
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": 0.2286,
+      "n": 27,
+      "direction_ok": true
+     }
+    ],
+    "rationale": "El Nino (ONI > +0,5) gây hạn và xâm nhập mặn, giảm sản lượng sau 3-9 tháng, nâng giá nông sản. Dẫn dắt yếu, cần kiểm định; giữ nguyên dấu hướng kỳ vọng dương.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/agri.py",
+      "line": 109
+     },
+     {
+      "file": "data/cycle/agri.json",
+      "ref": "validation.items (indicator=noaa_oni)"
+     }
+    ],
+    "limitations": [
+     "quy ước nhãn tháng/ngày known chưa xác minh offline (nghi look-ahead ~1 tháng)",
+     "chép từ ngành Phân bón"
+    ]
+   },
+   {
+    "cycle_indicator": "urea_wb",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "nn-31-host",
+    "source_block_id": "nn-31",
+    "source_chart_alt": [
+     {
+      "el": "nn-30-host",
+      "block": "nn-30"
+     }
+    ],
+    "dynamic": true,
+    "dataset_id": "data/agri-data.json#series.wb_urea",
+    "transformation": "yoy3m; Chart gốc là giá urê World Bank (USD/tấn; nn-30 là dạng chỉ số 100); chu kỳ dùng yoy3m với dấu kỳ vọng âm và chỉ kiểm định với thay đổi biên gộp.",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "giá phân đạm (chi phí đầu vào) -> biên gộp"
+    },
+    "backtest": {
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "corr": 0.1775,
+     "n": 27,
+     "direction_ok": false
+    },
+    "backtest_all_targets": [
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1775,
+      "n": 27,
+      "direction_ok": false
+     }
+    ],
+    "rationale": "Chi phí đầu vào trồng trọt (phân đạm); chỉ kiểm định với thay đổi biên gộp. Cũng nằm trong bộ chỉ báo Phân bón.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/agri.py",
+      "line": 113
+     },
+     {
+      "file": "data/cycle/agri.json",
+      "ref": "validation.items (indicator=urea_wb)"
+     }
+    ],
+    "limitations": [
+     "trùng chỉ báo Phân bón",
+     "biên gộp doanh nghiệp không phải chi phí phân đạm trực tiếp",
+     "dấu ngược kỳ vọng"
+    ]
+   }
+  ]
+ }
+}

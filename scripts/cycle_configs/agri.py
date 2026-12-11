@@ -89,7 +89,7 @@ CONFIG = {
          'direction': 1, 'transform': 'yoy3m', 'season': True, 'views': ['all'], 'status': 'actual', 'known_lag_days': 9, 'lag_range': [0, 3],
          'adapter': flagged('exp_agri_core_usd'), 'formula': 'tổng kim ngạch xuất khẩu gạo + cà phê + hồ tiêu + hạt điều + chè + rau quả (triệu USD, Hải quan)',
          'source': 'Tổng cục Hải quan', 'source_url': None,
-         'note': 'Cầu ngoài x giá xuất khẩu; chuỗi điều khiển động lượng. Tháng cuối sơ bộ.'},
+         'note': 'Cầu ngoài x giá xuất khẩu; chuỗi điều khiển động lượng. Tháng cuối sơ bộ. Cà phê, điều, hồ tiêu, chè chiếm phần lớn kim ngạch nhưng rổ niêm yết không có doanh nghiệp thuần các nhóm này; gạo gắn với TAR, VSF, LTG, rau quả gắn với HAG, HNG, PAN: chỉ báo tổng đo cầu ngoài chung, không đo trực tiếp doanh thu từng mã.'},
         {'id': 'exp_rice_usd', 'label': 'Kim ngạch xuất khẩu gạo', 'unit': 'triệu USD/tháng', 'freq': 'M', 'role': 'coincident',
          'direction': 1, 'transform': 'yoy3m', 'season': True, 'views': ['all'], 'status': 'actual', 'known_lag_days': 9, 'lag_range': [0, 3],
          'adapter': flagged('exp_rice_usd'), 'source': 'Tổng cục Hải quan', 'source_url': None,
@@ -143,3 +143,29 @@ CONFIG = {
         'Mã kém thanh khoản (TAR, VSF, NSC, SSC) vẫn vào backtest theo chuẩn thanh khoản chung; rổ liquidity-adjusted có thể ít mã hoặc không đủ bằng chứng.',
     ],
 }
+
+
+# Liên kết hai chiều Chu kỳ <-> Bức tranh ngành (research-audit/LINK_DESIGN.md mục 1). el = id host chart ('<block>-host'), block = data-block-id
+# của thẻ; tab/sub là gợi ý, runtime suy ra từ DOM. Chỉ báo không có chart gốc thật thì không gán (không có mục nào bị bỏ trống trong bộ hiện tại).
+_P = 'Nong-nghiep'
+SOURCE_CHART = {
+    'exp_agri_core_usd': ({'el': 'nn-48-host', 'block': 'nn-48', 'tab': 'mt2', 'sub': 'nn-pp-trade', 'label': 'Kim ngạch xuất khẩu 6 nhóm nông sản cốt lõi (tổng)', 'page': _P},
+                          'Chart gốc là tổng kim ngạch tháng (triệu USD, tháng đủ cả 6 nhóm); chu kỳ dùng tăng trưởng 3 tháng so cùng kỳ (yoy3m) của chính tổng này. Thành phần từng nhóm ở thẻ nn-40.'),
+    'exp_rice_usd': ({'el': 'nn-40-host', 'block': 'nn-40', 'tab': 'mt2', 'sub': 'nn-pp-trade', 'label': 'Lượng, đơn giá, kim ngạch xuất khẩu (chọn Gạo)', 'page': _P},
+                      'Chart gốc là kim ngạch tháng (triệu USD) của nhóm đang chọn, cần chọn Gạo; chu kỳ dùng yoy3m.'),
+    'exp_fruit_usd': ({'el': 'nn-40-host', 'block': 'nn-40', 'tab': 'mt2', 'sub': 'nn-pp-trade', 'label': 'Lượng, đơn giá, kim ngạch xuất khẩu (chọn Rau quả)', 'page': _P},
+                       'Chart gốc là kim ngạch tháng (triệu USD) của nhóm đang chọn, cần chọn Rau quả; chu kỳ dùng yoy3m. Hải quan không ghi lượng rau quả nên không có đơn giá.'),
+    'rice_vn5_wb': ([{'el': 'nn-31-host', 'block': 'nn-31', 'tab': 'mt2', 'sub': 'nn-pp-price', 'label': 'Benchmark theo mặt hàng (chọn Gạo VN 5%)', 'page': _P},
+                     {'el': 'nn-43-host', 'block': 'nn-43', 'tab': 'mt2', 'sub': 'nn-pp-trade', 'label': 'Đơn giá xuất khẩu so với benchmark (chọn Gạo)', 'page': _P}],
+                    'Chart gốc là giá World Bank bình quân tháng (USD/tấn); chu kỳ dùng yoy3m. Chart gạo chính nn-33 dùng FAO nên số tháng khác (cùng loại gạo, khác nguồn).'),
+    'ffpi_cereals': ({'el': 'nn-55-host', 'block': 'nn-55', 'tab': 'mt2', 'sub': 'nn-pp-balance', 'label': 'Chỉ số giá ngũ cốc FAO theo tháng', 'page': _P},
+                     'Chart gốc là chỉ số tháng (2014-2016 = 100); chu kỳ dùng yoy3m. Thẻ nn-54 chỉ có FFPI chung một kỳ.'),
+    'noaa_oni': ({'el': 'nn-56-host', 'block': 'nn-56', 'tab': 'mt2', 'sub': 'nn-pp-balance', 'label': 'Chỉ số ENSO (ONI) theo tháng', 'page': _P},
+                 'Chart gốc và chu kỳ đều là mức ONI (độ C), không biến đổi.'),
+    'urea_wb': ([{'el': 'nn-31-host', 'block': 'nn-31', 'tab': 'mt2', 'sub': 'nn-pp-price', 'label': 'Benchmark theo mặt hàng (chọn Urê)', 'page': _P},
+                 {'el': 'nn-30-host', 'block': 'nn-30', 'tab': 'mt2', 'sub': 'nn-pp-price', 'label': 'Giá đầu vào quốc tế (chỉ số 100)', 'page': _P}],
+                'Chart gốc là giá urê World Bank (USD/tấn; nn-30 là dạng chỉ số 100); chu kỳ dùng yoy3m với dấu kỳ vọng âm và chỉ kiểm định với thay đổi biên gộp.'),
+}
+for _ind in CONFIG['indicators']:
+    if _ind['id'] in SOURCE_CHART:
+        _ind['source_chart'], _ind['transform_note'] = SOURCE_CHART[_ind['id']]

@@ -6,7 +6,7 @@
  "source": "FAO",
  "source_url": "https://www.fao.org/worldfoodsituation/foodpricesindex/en/",
  "definition": "FAO Cereals Price Index, giá thế giới nominal (2014-2016=100).",
- "role": "coincident",
+ "role": "leading",
  "direction": 1,
  "transform_hint": "yoy3m",
  "publication_lag_days": 5,

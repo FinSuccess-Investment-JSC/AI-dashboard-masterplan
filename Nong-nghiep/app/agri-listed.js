@@ -4,7 +4,7 @@
 'use strict';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
-const CORE_DEFAULT = ['GVR', 'DBC', 'SBT', 'HAG'];  // Lõi chung: mã lớn mỗi nhóm, các mã khác bật qua chú giải
+const CORE_DEFAULT = ['GVR', 'DBC', 'SBT', 'HAG', 'VSF', 'PAN'];  // Lõi chung: mã lớn mỗi nhóm, các mã khác bật qua chú giải
 
 function build(host) {
   const D = window.AGRI_FIN, CT = window.CompanyTrend, Q = window.COMPANY_QUARTERLY;
@@ -13,7 +13,7 @@ function build(host) {
   [...host.children].forEach(n => { if (!n.matches('.ol3')) { n.hidden = true; n.classList.add('of-hidden-legacy'); } });  // khối cũ của 02 (mô hình kinh doanh, bảng, chart một khối)
   const ALL = D.companies.map(c => c.ticker), tickersOf = ids => D.companies.filter(c => ids.includes(c.group)).map(c => c.ticker);
   const wrap = el('div', 'ol3 of-wide');  // of-wide: .of-body là lưới 2 cột, khối này trải hết hàng wrap.dataset.blockId = 'dau-khi-listed-trends'; wrap.dataset.updateKind = 'derived'; wrap.dataset.cadence = 'quarterly';
-  wrap.append(el('div', 'ol3-head', `<div class="chart-title">So sánh 25 doanh nghiệp theo kỳ: lõi chung + chỉ tiêu riêng từng công đoạn</div>
+  wrap.append(el('div', 'ol3-head', `<div class="chart-title">So sánh ${ALL.length} doanh nghiệp theo kỳ: lõi chung + chỉ tiêu riêng từng công đoạn</div>
     <div class="chart-sub">Mỗi chỉ tiêu một chart, theo quý từ BCTC hợp nhất (TTM cho số phát sinh, cuối quý cho số dư) · mục nhóm chỉ vẽ mã của nhóm · bấm chú giải để thêm bớt mã. Định giá ở sub-tab 03.</div>`));
   let n = 0;
   CT.XMATRIX.AGRI_FIN.forEach(([sec, keys, gs], si) => {
