@@ -1,5 +1,5 @@
 /* SI ext · Sector Strength Percentile Heatmap (12/2026).
-   - OV01 và RS02 (tab Tổng quan / Sức mạnh tương đối) được thay bằng heatmap bảng: Rank | Ngành | SLCP | các tuần | Δ4W | Δ13W.
+   - OV01 và RS02 (tab Tổng quan / Sức mạnh tương đối) được thay bằng heatmap bảng: Rank | Ngành | SLCP | các tuần.
    - Click hàng mở drill-down 6 chart bên dưới. Tab "Kiểm chứng định lượng": 6 chart backtest + bảng compact + phương pháp thu gọn.
    - Đọc window.SI_STRENGTH / SI_STRENGTH_BT / SI_STRENGTH_INS qua SI_EXT.loader (nạp lười). Chưa có file thì hiện "chưa có dữ liệu" kèm lý do; không có mock.
    Giả định (ghi trong báo cáo): "SLCP" = số cổ phiếu đủ điều kiện (eligible_n) kèm Effective N (effective_n);
@@ -12,7 +12,7 @@
   var PAL = ['#2938A8', '#59C5C8', '#861C52', '#c98a00', '#3d4653', '#6C7BC9'];
   var METRICS = [['strength', 'Sức mạnh tổng hợp'], ['momentum', 'Động lượng giá'], ['breadth', 'Độ rộng'], ['trading', 'Hoạt động giao dịch']];
   var RANGES = [['13W', 13], ['26W', 26], ['52W', 52], ['104W', 104], ['Tất cả', 1e9]];
-  var SORTS = [['last', 'Điểm tuần mới nhất'], ['d4', 'Δ4W (tăng nhiều nhất)'], ['d13', 'Δ13W (tăng nhiều nhất)'], ['breadth', 'Độ rộng (breadth)'], ['trading', 'Giao dịch (trading)'], ['hist', 'Historical percentile 156 tuần'], ['neff', 'Effective N'], ['name', 'Tên ngành (A–Z)']];
+  var SORTS = [['last', 'Điểm tuần mới nhất'], ['breadth', 'Độ rộng (breadth)'], ['trading', 'Giao dịch (trading)'], ['hist', 'Historical percentile 156 tuần'], ['neff', 'Effective N'], ['name', 'Tên ngành (A–Z)']];
   var REL = {high: ['Cao', 'hi', 3], medium: ['Trung bình', 'md', 2], low: ['Thấp', 'lo', 1], insufficient: ['Không đủ dữ liệu', 'na', 0]};
   var ROT = {leading: 'Dẫn dắt', weakening: 'Suy yếu', lagging: 'Tụt hậu', improving: 'Cải thiện', stable: 'Ổn định'};
   var isNum = function (v) { return typeof v === 'number' && isFinite(v); };
@@ -132,9 +132,7 @@
     });
     var head = '<tr><th class="sx-f1 sx-rk" scope="col" data-sort="rank" aria-sort="' + ariaS('last') + '" title="Hạng theo điểm tuần mới nhất">Rank</th>'
       + '<th class="sx-f2 sx-nm" scope="col" data-sort="name" aria-sort="' + ariaS('name') + '">Ngành' + arrow('name') + '</th>'
-      + '<th class="sx-f3 sx-sl" scope="col" data-sort="neff" aria-sort="' + ariaS('neff') + '" title="SLCP: số cổ phiếu đủ điều kiện / Effective N (số mã hiệu dụng sau trọng số)">SLCP<small>ĐK / Eff.N</small></th>' + ths
-      + '<th class="sx-dc" scope="col" data-sort="d4" aria-sort="' + ariaS('d4') + '" title="Thay đổi điểm percentile so với 4 tuần trước">Δ4W' + arrow('d4') + '</th><th class="sx-dc" scope="col" data-sort="d13" aria-sort="' + ariaS('d13') + '" title="Thay đổi điểm percentile so với 13 tuần trước">Δ13W' + arrow('d13') + '</th></tr>';
-    var dcell = function (v) { return '<td class="sx-dc ' + (!isNum(v) ? 'sx-na' : Math.round(v) > 0 ? 'sx-up' : Math.round(v) < 0 ? 'sx-dn' : '') + '">' + (isNum(v) ? (Math.round(v) > 0 ? '▲ +' : Math.round(v) < 0 ? '▼ −' : '') + Math.abs(Math.round(v)) : '–') + '</td>'; };
+      + '<th class="sx-f3 sx-sl" scope="col" data-sort="neff" aria-sort="' + ariaS('neff') + '" title="SLCP: số cổ phiếu đủ điều kiện / Effective N (số mã hiệu dụng sau trọng số)">SLCP<small>ĐK / Eff.N</small></th>' + ths + '</tr>';
     rows.forEach(function (r, ri) {
       var href = hrefOf(r.sec), nm = '<span class="sx-dot" style="background:' + (root.SI && root.SI.colorOf ? root.SI.colorOf(r.key) : '#2938A8') + '"></span>' + (href ? '<a href="' + esc(href) + '" title="Mở dashboard ' + esc(r.label) + '">' + esc(r.label) + '</a>' : '<span>' + esc(r.label) + '</span>');
       var cells = '';
@@ -144,7 +142,7 @@
       });
       body += '<tr class="sx-row' + (stt.sel === r.key ? ' sx-sel' : '') + '" data-k="' + esc(r.key) + '" tabindex="0" aria-label="Mở chi tiết ' + esc(r.label) + '">'
         + '<th class="sx-f1 sx-rk" scope="row">' + (isNum(r.rank) ? r.rank : '–') + '</th><th class="sx-f2 sx-nm" scope="row">' + nm + '</th>'
-        + '<td class="sx-f3 sx-sl">' + (isNum(r.elig) ? nf(r.elig, 0) : '–') + '<small>' + (isNum(r.eff) ? nf(r.eff, 1) : '–') + '</small></td>' + cells + dcell(r.d4) + dcell(r.d13) + '</tr>';
+        + '<td class="sx-f3 sx-sl">' + (isNum(r.elig) ? nf(r.elig, 0) : '–') + '<small>' + (isNum(r.eff) ? nf(r.eff, 1) : '–') + '</small></td>' + cells + '</tr>';
     });
     return '<table class="sx-tbl" aria-label="Heatmap percentile sức mạnh các ngành"><thead>' + head + '</thead><tbody>' + body + '</tbody></table>';
   }
@@ -196,22 +194,13 @@
     miniChart(g, 'Đối chiếu: lợi suất vượt VN-Index 4W', 'Xem cùng các chart giao dịch ở trên: thanh khoản tăng khi giá vượt trội hay khi bán tháo (điểm phần trăm)', mk([{f: 'ex_4w', l: 'Vượt VN-Index 4W', sc: 'x100', c: PAL[2]}], {zero: true, fmt: function (v) { return nf(v, 1); }}), win);
   }
 
-  function insightsHtml(D) {
-    var I = dataOf('strengthins'); if (!I) return '';
-    var items = Array.isArray(I.insights) ? I.insights : Array.isArray(I.items) ? I.items : [];
-    items = items.slice(0, 6).map(function (x) { var t = typeof x === 'string' ? x : (x && (x.text || x.summary || x.vi)); if (!t) return ''; var sec = x && x.sector ? secOf(D, x.sector) : null, href = sec ? hrefOf(Object.assign({route_key: x.route_key}, sec)) : (x && x.route_key && root.DashboardSite ? (function () { try { return root.DashboardSite.href(x.route_key); } catch (e) { return null; } })() : null);
-      return '<li>' + (sec ? (href ? '<a class="sx-chip" href="' + esc(href) + '">' + esc(sec.label) + '</a> ' : '<span class="sx-chip">' + esc(sec.label) + '</span> ') : '') + esc(sec && t.indexOf(sec.label) === 0 ? t.slice(sec.label.length).replace(/^\s*[:\-–,]?\s*/, '') || t : t) + '</li>'; }).filter(Boolean);
-    return items.length ? '<ul class="sx-ins" aria-label="Nhận định tự động">' + items.join('') + '</ul>' : '';
-  }
-
   function drawHeat(spec) {
     return function (c) {
       var wait = ensure('strength', rerender(c)); if (wait) return wait;
       var D = dataOf('strength'); if (!D || !Array.isArray(D.weeks) || !D.sectors || !D.series) return {empty: 'strength.js có cấu trúc lạ (thiếu weeks/sectors/series)'};
       var stt = stateOf(spec.id, spec.metric), li = lastIdx(D), W = c.width();
-      soft('strengthins', rerender(c));
       var out = {svg: '', W: W, H: 20, i0: 0, i1: 0, cells: [], legend: [], csv: function () {
-        var rows = buildRows(D, stt.metric), cols = colsOf(D, stt); return {head: ['Ngành'].concat(cols.map(function (i) { return D.weeks[i]; })).concat(['Δ4W', 'Δ13W', 'Số CP đủ ĐK', 'Effective N']), rows: sortRows(rows, stt.sort).map(function (r) { return [r.label].concat(cols.map(function (i) { return r.a && isNum(r.a[i]) ? +r.a[i].toFixed(2) : ''; })).concat([isNum(r.d4) ? +r.d4.toFixed(2) : '', isNum(r.d13) ? +r.d13.toFixed(2) : '', isNum(r.elig) ? r.elig : '', isNum(r.eff) ? +r.eff.toFixed(2) : '']); })}; }};
+        var rows = buildRows(D, stt.metric), cols = colsOf(D, stt); return {head: ['Ngành'].concat(cols.map(function (i) { return D.weeks[i]; })).concat(['Số CP đủ ĐK', 'Effective N']), rows: sortRows(rows, stt.sort).map(function (r) { return [r.label].concat(cols.map(function (i) { return r.a && isNum(r.a[i]) ? +r.a[i].toFixed(2) : ''; })).concat([isNum(r.elig) ? r.elig : '', isNum(r.eff) ? +r.eff.toFixed(2) : '']); })}; }};
       Promise.resolve().then(function () { if (c.body.isConnected) mountHeat(c, D, spec, stt); });
       return out;
     };
@@ -231,7 +220,6 @@
       + '<div class="sx-grp"><span>Điểm</span>' + seg('data-sx-metric', METRICS, stt.metric) + '</div>'
       + '<label class="sx-grp"><span>Sắp xếp</span><select data-sx-sort>' + SORTS.map(function (s) { return '<option value="' + s[0] + '"' + (stt.sort.k === s[0] ? ' selected' : '') + '>' + esc(s[1]) + '</option>'; }).join('') + '</select></label></div>'
       + '<div class="sx-legend" aria-label="Thang màu percentile"><span>Percentile 0–100 so với các ngành cùng tuần:</span>' + [[1, '0–19'], [2, '20–39'], [3, '40–59'], [4, '60–79'], [5, '80–100']].map(function (b) { return '<i class="sx-b' + b[0] + '"></i>' + b[1]; }).join(' ') + '<i class="sx-nd"></i>thiếu dữ liệu</div>'
-      + insightsHtml(D)
       + '<div class="sx-scroll" tabindex="0" role="region" aria-label="Bảng heatmap, cuộn ngang để xem các tuần">' + heatHtml(D, stt, rows, cols) + '</div>'
       + '<p class="sx-note">Tuần <b>' + esc(wkLabel(D.weeks[li])) + '</b>. Click hàng xem chi tiết. SLCP = số mã đủ ĐK / Effective N.' + (nNull ? ' ' + nNull + ' ngành chưa có điểm.' : '') + ' <a href="#bt" data-sx-bt>Kiểm chứng</a>.</p>'
       + '<div class="sx-dd" id="sxdd-' + esc(spec.id) + '"></div></div>';
@@ -251,7 +239,7 @@
     host.onchange = function (e) { var s = e.target.closest('[data-sx-sort]'); if (s) { stt.sort = {k: s.value, dir: s.value === 'name' ? 1 : -1}; again(); } };
     host.onkeydown = function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('sx-row')) { e.preventDefault(); e.target.click(); } };
     host.onmousemove = function (e) {
-      var td = e.target.closest && e.target.closest('td.sx-c'); if (!td) { var h = e.target.closest && e.target.closest('td.sx-dc,td.sx-sl'); if (!h) return hideTip(); return showTip(e, rowTip(D, stt, h.parentNode.dataset.k, h)); }
+      var td = e.target.closest && e.target.closest('td.sx-c'); if (!td) { var h = e.target.closest && e.target.closest('td.sx-sl'); if (!h) return hideTip(); return showTip(e, rowTip(D, stt, h.parentNode.dataset.k, h)); }
       showTip(e, tipCell(D, stt.metric, td.parentNode.dataset.k, +td.dataset.w));
     };
     host.onmouseleave = hideTip;
@@ -374,7 +362,7 @@
 
   /* ---------- đăng ký spec ---------- */
   function reg(sp) { sp.order = sp.order == null ? 700 + EXT.specs.length : sp.order; sp.src = sp.src || SRC; sp.source = sp.src; EXT.specs.push(sp); return sp; }
-  var HOW = 'Mỗi ô là percentile (0–100) của ngành so với các ngành khác trong cùng tuần, tính từ điểm tổng hợp = sức mạnh tương đối + độ rộng + hoạt động giao dịch (chuẩn hóa chéo ngành, làm mượt, không look-ahead). Ô trống "–" là thiếu dữ liệu, không nội suy. Δ4W/Δ13W là thay đổi điểm percentile. SLCP = số cổ phiếu đủ điều kiện / Effective N. Chỉ mang tính mô tả và nghiên cứu, không phải khuyến nghị đầu tư.';
+  var HOW = 'Mỗi ô là percentile (0–100) của ngành so với các ngành khác trong cùng tuần, tính từ điểm tổng hợp = sức mạnh tương đối + độ rộng + hoạt động giao dịch (chuẩn hóa chéo ngành, làm mượt, không look-ahead). Ô trống "–" là thiếu dữ liệu, không nội suy. SLCP = số cổ phiếu đủ điều kiện / Effective N. Chỉ mang tính mô tả và nghiên cứu, không phải khuyến nghị đầu tư.';
   var h1 = {id: 'OV01', replaces: 'OV01', tab: 'ov', sub: '', title: 'Heatmap sức mạnh các ngành (percentile)', unit: 'Percentile 0–100 theo tuần · điểm tổng hợp sức mạnh, động lượng, độ rộng, giao dịch', w: 'full', h: 520, how: HOW, metric: 'strength'}; h1.draw = drawHeat(h1); reg(h1);
   var h2 = {id: 'RS02', replaces: 'RS02', tab: 'rs', sub: 'Hạng & hiệu suất', title: 'Heatmap động lượng giá theo tuần (percentile)', unit: 'Percentile 0–100 theo tuần · mặc định điểm Động lượng giá, chuyển được sang các điểm khác', w: 'full', h: 520, how: HOW, metric: 'momentum'}; h2.draw = drawHeat(h2); reg(h2);
   var BT = [['STR_BT01', 'Lợi suất forward theo nhóm ngũ phân vị', 'Trung bình lợi suất vượt trội theo từng nhóm sức mạnh (Q1 yếu nhất, Q5 mạnh nhất)', 'bt_quintile'],
