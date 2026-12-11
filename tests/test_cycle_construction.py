@@ -109,13 +109,22 @@ def test_gdp_decumulated():
     """GDP xây dựng quý lẻ = lũy kế - lũy kế quý trước (đọc lại nguồn Wi)."""
     cum = {r['date'][:7]: r['value'] for r in WI['gdp_construction_real']['records']}
     g = ind('gdp_construction')
-    for y, q in (('2023', 3), ('2025', 2), ('2026', 3)):
+    for y, q in (('2023', 3), ('2025', 2)):
         end, prev = f'{y}-{q * 3:02d}', f'{y}-{(q - 1) * 3:02d}'
         if end in cum and prev in cum:
             assert abs(g[end]['v'] - (cum[end] - cum[prev])) < 1e-3
-    for q1 in ('2024-03', '2026-03'):
+    for q1 in ('2024-03',):
         if q1 in cum:
             assert abs(g[q1]['v'] - cum[q1]) < 1e-3
+
+
+def test_gdp_real_2026_base_break_is_blank():
+    """Lũy kế Wi 2026 sang năm gốc mới (YoY ~+58-64% nhân tạo): quý 2026 để trống (None), không 0, có cờ giải thích."""
+    g = ind('gdp_construction')
+    for p in ('2026-03', '2026-06', '2026-09'):
+        assert g[p]['v'] is None and g[p].get('t') is None, p
+        assert 'năm gốc' in (g[p].get('flag') or ''), p
+    assert next(x for x in D['indicators'] if x['id'] == 'gdp_construction')['status'] == 'partial'
 
 
 def test_backlog_matches_financials():

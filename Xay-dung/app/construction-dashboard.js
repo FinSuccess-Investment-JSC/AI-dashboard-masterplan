@@ -133,18 +133,22 @@ if(asph.length&&document.getElementById('chVlxdPrice')){
 // Xây dựng & hạ tầng
 const cred=S('credit_construction'),gdpN=S('gdp_construction_nominal');
 if(cred.length&&document.getElementById('chCredit')){
- const rs=cred.slice(-36);
+ // Lịch sử đầy đủ: ghép bản Wi (2019-01 đến 2026-08) với số công khai; trùng tháng thì ưu tiên số công khai (hai bản khớp nhau ở phần giao nhau).
+ const wiCr=window.CONSTRUCTION_WI?.blocks?.macro?.series?.credit_construction?.records||[],pubKeys=new Set(cred.map(r=>ym(r.date)));
+ const credAll=wiCr.filter(r=>!pubKeys.has(ym(r.date))).concat(cred).sort((a,b)=>a.date<b.date?-1:1);
+ const rs=credAll.slice(-36);
  barLineChart('chCredit',{categories:rs.map(r=>mon(r.date)),series:[{name:'Dư nợ tín dụng xây dựng',color:C.navy,values:rs.map(r=>r.value/1000)}],unit:'nghìn tỷ',digits:0,height:260,rotateLabels:true,zeroBase:false});
- fillTable('tbl-credit',['Tháng','Dư nợ (nghìn tỷ)','YoY'],cred.slice().reverse().map(r=>[mon(r.date),nf(r.value/1000,0),signed(yoyAt(cred,r),1)+'%']));
- sourceLine('chCredit',[SRC.sbv],mon(cred.at(-1).date),'Dư nợ tín dụng ngành xây dựng, cuối tháng (NHNN, số liệu từ 01/2025).');
- insight('chCredit','Tín dụng xây dựng '+signed(yoyAt(cred,cred.at(-1)),0)+'% YoY, nhanh hơn tăng trưởng tín dụng chung: nhà thầu vay vốn lưu động theo khối lượng đầu tư công và nhà ở. Mặt trái là nợ vay và phải thu của nhà thầu tăng cùng (xem Key players).');
+ fillTable('tbl-credit',['Tháng','Dư nợ (nghìn tỷ)','YoY'],credAll.slice().reverse().map(r=>[mon(r.date),nf(r.value/1000,0),signed(yoyAt(credAll,r),1)+'%']));
+ const cL=credAll.at(-1),cP=credAll.at(-2),cMom=cP&&cP.value?(cL.value/cP.value-1)*100:null;
+ sourceLine('chCredit',[SRC.sbv],mon(cL.date),'Dư nợ tín dụng ngành xây dựng, cuối tháng (NHNN). Biểu đồ 36 tháng gần nhất; bảng có toàn bộ chuỗi từ 01/2019 (tháng trước 01/2025 lấy từ WiData).'+(cMom!=null&&cMom<-5?' Điểm '+mon(cL.date)+' giảm '+nf(-cMom,1)+'% so tháng trước, chưa đối chiếu được nguyên nhân (có thể điều chỉnh phân loại ngành).':''));
+ insight('chCredit','Dư nợ tín dụng xây dựng '+mon(cL.date)+' '+signed(yoyAt(credAll,cL),1)+'% so cùng kỳ'+(cMom!=null?', '+signed(cMom,1)+'% so tháng trước':'')+'. Đọc cùng nợ vay và phải thu của nhà thầu ở Tài chính ngành: tín dụng cấp cho ngành không đồng nghĩa nhà thầu có thêm đơn hàng.');
 }
 if(gdpN.length&&document.getElementById('chGdpCons')){
  const rs=gdpN.filter(r=>r.date>='2025-01').map(r=>({date:r.date,value:yoyAt(gdpN,r)})).filter(r=>r.value!=null);
  barLineChart('chGdpCons',{categories:rs.map(r=>qtr(r.date)),series:[{name:'GDP xây dựng lũy kế, giá hiện hành',color:C.teal,values:rs.map(r=>r.value)}],unit:'%',digits:1,height:260,rotateLabels:false});
  fillTable('tbl-gdp-cons',['Kỳ (lũy kế)','GDP xây dựng giá hiện hành (nghìn tỷ)','YoY'],gdpN.slice().reverse().map(r=>[qtr(r.date),nf(r.value/1000,0),signed(yoyAt(gdpN,r),1)+'%']));
  sourceLine('chGdpCons',[SRC.nso],qtr(gdpN.at(-1).date),'GDP ngành xây dựng giá hiện hành, lũy kế từ đầu năm, % so cùng kỳ, từ 2024; số công bố lúc đó (sơ bộ), chưa gồm điều chỉnh năm sau. Không vẽ chuỗi giá so sánh: năm 2026 nhảy +60% so cùng kỳ, nhiều khả năng đổi năm gốc, không so được với các năm trước.');
- insight('chGdpCons','GDP xây dựng giá hiện hành 9T/2026 '+signed(yoyAt(gdpN,gdpN.at(-1)),0)+'%. Phần tăng gồm cả giá vật liệu; khối lượng thực tăng ít hơn.');
+ insight('chGdpCons','GDP xây dựng giá hiện hành lũy kế '+qtr(gdpN.at(-1).date)+' '+signed(yoyAt(gdpN,gdpN.at(-1)),1)+'% so cùng kỳ. Số này gồm cả biến động giá vật liệu, không phải khối lượng thuần.');
 }
 // Định giá
 if(Object.keys(sec).length&&document.getElementById('chSectorVal')){
@@ -160,14 +164,19 @@ if(Object.keys(sec).length&&document.getElementById('chSectorVal')){
 // Giải ngân đầu tư công
 const pi=S('pub_inv'),piC=S('pub_inv_central'),piL=S('pub_inv_local'),piM=S('pub_inv_moc');
 if(pi.length&&document.getElementById('chPubInv')){
- const lm=byMonth(piL),rs=piC.slice(-36);
- barLineChart('chPubInv',{categories:rs.map(r=>mon(r.date)),series:[{name:'Trung ương',color:C.navy,values:rs.map(r=>r.value/1000)},{name:'Địa phương',color:C.teal,values:rs.map(r=>(lm[ym(r.date)]?.value??0)/1000)}],unit:'nghìn tỷ',digits:0,height:260,rotateLabels:true,stackable:true});
+ const lm=byMonth(piL),tm=byMonth(pi),rs=piC.slice(-36);
+ // Tháng thiếu số Địa phương: suy ra = tổng NSNN − Trung ương (cả hai có trong dữ liệu); không có tổng thì để trống (null), không vẽ 0.
+ const loc=r=>{const k=ym(r.date);if(lm[k])return lm[k].value;return tm[k]?tm[k].value-r.value:null};
+ const locDerived=r=>!lm[ym(r.date)]&&tm[ym(r.date)]!=null;
+ barLineChart('chPubInv',{categories:rs.map(r=>mon(r.date)),series:[{name:'Trung ương',color:C.navy,values:rs.map(r=>r.value/1000)},{name:'Địa phương',color:C.teal,values:rs.map(r=>{const v=loc(r);return v==null?null:v/1000})}],unit:'nghìn tỷ',digits:0,height:260,rotateLabels:true,stackable:true});
  legend('chPubInv',[['Trung ương',C.navy],['Địa phương',C.teal]]);
  const cm=byMonth(piC);
- fillTable('tbl-pub-inv',['Tháng','Tổng (nghìn tỷ)','YoY','Trung ương','Địa phương','Bộ Xây dựng'],pi.slice().reverse().map(r=>{const k=ym(r.date),mm=byMonth(piM)[k];return [mon(r.date),nf(r.value/1000,1),signed(yoyAt(pi,r),1)+'%',nf((cm[k]?.value??NaN)/1000,1),nf((lm[k]?.value??NaN)/1000,1),nf((mm?.value??NaN)/1000,2)]}));
- sourceLine('chPubInv',[SRC.nso],mon(pi.at(-1).date),'Vốn đầu tư thực hiện từ ngân sách Nhà nước trong tháng, tách Trung ương và địa phương. Đây là số NSO thống kê, khác số giải ngân Bộ Tài chính báo cáo theo kế hoạch vốn (xem bảng dưới).');
+ fillTable('tbl-pub-inv',['Tháng','Tổng (nghìn tỷ)','YoY','Trung ương','Địa phương','Bộ Xây dựng'],pi.slice().reverse().map(r=>{const k=ym(r.date),mm=byMonth(piM)[k];return [mon(r.date),nf(r.value/1000,1),signed(yoyAt(pi,r),1)+'%',nf((cm[k]?.value??NaN)/1000,1),(lm[k]?nf(lm[k].value/1000,1):(cm[k]&&tm[k]?nf((tm[k].value-cm[k].value)/1000,1)+'*':'—')),nf((mm?.value??NaN)/1000,2)]}));
+ sourceLine('chPubInv',[SRC.nso],mon(pi.at(-1).date),'Vốn đầu tư thực hiện từ ngân sách Nhà nước trong tháng, tách Trung ương và địa phương. Đây là số NSO thống kê, khác số giải ngân Bộ Tài chính báo cáo theo kế hoạch vốn (xem bảng dưới).'+(piC.slice(-36).some(locDerived)?' * Tháng NSO không công bố riêng địa phương (T12/2023, T12/2024): địa phương = tổng − Trung ương.':''));
  const L=pi.at(-1),y=L.date.slice(0,4),m=L.date.slice(5,7);
- insight('chPubInv','9T/'+y+' vốn NSNN thực hiện '+nf(ytdSum(pi,y,m)/1000,0)+' nghìn tỷ, '+signed(ytdYo(pi),0)+'% so cùng kỳ; tháng '+Number(m)+' '+signed(yoyAt(pi,L),0)+'%. Địa phương chiếm ~85% và tăng nhanh — sau sáp nhập tỉnh, vốn dồn vào dự án liên tỉnh, vành đai. Vốn Trung ương qua Bộ Xây dựng (gồm cao tốc) lại thấp hơn năm ngoái: các dự án cao tốc lớn đã qua đỉnh giải ngân, nhóm mới (đường sắt) chưa vào khối lượng.');
+ insight('chPubInv',(()=>{const ym0=y+'-',lo=piL.filter(r=>r.date.slice(0,4)===y&&r.date.slice(5,7)<=m),lt=lo.reduce((a,r)=>a+(tm[ym(r.date)]?.value||0),0),ls=lo.reduce((a,r)=>a+r.value,0),sh=lt?ls/lt*100:null;
+  const mo=piM.length&&piM.some(r=>r.date.slice(0,4)===String(y-1))?ytdYo(piM):null;
+  return Number(m)+'T/'+y+' vốn NSNN thực hiện '+nf(ytdSum(pi,y,m)/1000,0)+' nghìn tỷ, '+signed(ytdYo(pi),0)+'% so cùng kỳ'+(sh!=null?'; địa phương chiếm '+nf(sh,0)+'% tổng vốn lũy kế (các tháng có công bố riêng)':'')+'. '+(mo!=null?'Vốn Trung ương qua Bộ Xây dựng '+signed(mo,0)+'% so cùng kỳ: chuỗi này đổi phạm vi khi Bộ Giao thông Vận tải sáp nhập vào Bộ Xây dựng (suy luận, chưa kiểm), nên chỉ đọc chiều, không đọc mức.':'')})());
 }
 if(pi.length&&document.getElementById('chPubYtd')){
  const years=['2023','2024','2025','2026'],cols=[C.grey,C.gold,C.teal,C.navy];
@@ -176,7 +185,11 @@ if(pi.length&&document.getElementById('chPubYtd')){
  legend('chPubYtd',years.map((y,i)=>[y,cols[i]]));
  fillTable('tbl-pub-ytd',['Tháng',...years],Array.from({length:12},(_,i)=>['T'+(i+1),...years.map(y=>nf(cum(y)[i],0))]));
  sourceLine('chPubYtd',[SRC.nso],mon(pi.at(-1).date),'Cộng dồn vốn NSNN thực hiện theo tháng cho từng năm.');
- insight('chPubYtd','Đường 2026 nằm trên mọi năm trước từ tháng 2 và khoảng cách với 2025 đang mở rộng. Theo mùa vụ, quý IV thường chiếm 30–35% cả năm, nên cả năm 2026 có thể quanh 0,95–1 triệu tỷ nếu giữ nhịp.');
+ insight('chPubYtd',(()=>{const Lr=pi.at(-1),y=Lr.date.slice(0,4),mm=Lr.date.slice(5,7),ys=String(+y-1),a=ytdSum(pi,y,mm),b=ytdSum(pi,ys,mm);
+  const head=b?'Lũy kế '+Number(mm)+'T/'+y+' '+nf(a/1000,0)+' nghìn tỷ so '+nf(b/1000,0)+' cùng kỳ '+ys+' ('+signed((a/b-1)*100,0)+'%). ':'';
+  const sh=[];for(let yy=+y-3;yy<+y;yy++){const a2=ytdSum(pi,String(yy),mm),f=ytdSum(pi,String(yy),'12');if(pi.some(r=>r.date.slice(0,7)===yy+'-12')&&a2)sh.push(a2/f)}
+  const est=sh.length?'Ước tính cả năm '+y+' từ tỷ trọng lũy kế '+Number(mm)+'T so cả năm của '+sh.length+' năm trước: khoảng '+nf(a/Math.max(...sh)/1000000,2)+'–'+nf(a/Math.min(...sh)/1000000,2)+' triệu tỷ (ước tính, không phải dự báo chính thức).':'';
+  return head+est})());
 }
 
 // Tài liệu: cung – cầu xi măng, kế hoạch so giải ngân (số có evidence)
@@ -221,10 +234,12 @@ if(priceSec&&Object.values(mats).every(r=>r.length)){
  const card=make('div','card');card.dataset.blockId='xd-72';card.dataset.refreshStatus='loaded';
  card.append(make('div','chart-title','Rổ giá vật liệu nhà thầu đường — chỉ số 2024 = 100'),make('div','chart-sub','bình quân 2024 = 100 · tháng · đá, nhựa đường, xi măng, thép'));
  const h=make('div');h.id='chBasket';card.append(h);const d=make('details','dtable');d.innerHTML='<summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-basket"></table></div>';card.append(d);
- card.append(note('Trọng số (ghi rõ): đá 1x2 37,5% · nhựa đường 31,25% · xi măng 18,75% · thép 12,5% — khung đá 30/cát 20/nhựa 25/xi măng 15/thép 10 chia lại sau khi bỏ cát (chưa có chuỗi tháng; Sở XD Hà Nội mới có Q3/2026). Nguồn: đá 1x2 (80968), xi măng (80961) theo Sở Xây dựng qua '+link('WiData','https://widata.vn/')+'; thép CB300 Hòa Phát (Wi 74362, từ 6/2024 nên gốc thép là bình quân 6–12/2024); nhựa đường '+link('SHFE','https://www.shfe.com.cn/eng/Market/Futures/')+' (CNY/tấn, phiên cuối tháng). Tháng thiếu một thành phần thì không tính rổ. Đây là bước 1 của "biên bị bào": chưa so với đơn giá hợp đồng.'));
+ card.append(note('Trọng số (ghi rõ): đá 1x2 37,5% · nhựa đường 31,25% · xi măng 18,75% · thép 12,5% — khung đá 30/cát 20/nhựa 25/xi măng 15/thép 10 chia lại sau khi bỏ cát (chưa có chuỗi tháng; Sở XD Hà Nội mới có Q3/2026). Nguồn: đá 1x2 (80968), xi măng (80961) theo Sở Xây dựng qua '+link('WiData','https://widata.vn/')+'; thép CB300 Hòa Phát (Wi 74362, từ 6/2024 nên gốc thép là bình quân 6–12/2024); nhựa đường '+link('SHFE','https://www.shfe.com.cn/eng/Market/Futures/')+' (CNY/tấn, phiên cuối tháng). Tháng thiếu một thành phần thì không tính rổ. Đây là bước 1 của "biên bị bào": chưa so với đơn giá hợp đồng. Giá đá, xi măng Wi nhiều tháng liền cùng một mức (công bố theo kỳ, được giữ nguyên đến kỳ sau), không phải quan sát từng tháng; giá đá là giá tại mỏ, chưa gồm vận chuyển nên không so trực tiếp với giá đá giao tại công trình hay chỉ số Bắc Ninh ở thẻ bên dưới. * Tháng đang chạy, chưa trọn tháng.'));
  priceSec.after(card);
- barLineChart('chBasket',{categories:months.map(m=>mon(m+'-01')),series:[{name:'Rổ vật liệu',color:C.navy,kind:'line',values:basket},{name:'Đá 1x2',color:C.gold,kind:'line',values:cs.stone},{name:'Nhựa đường',color:C.plum,kind:'line',values:cs.asphalt},{name:'Xi măng',color:C.teal,kind:'line',values:cs.cement},{name:'Thép',color:C.grey,kind:'line',values:cs.steel}],unit:'chỉ số',digits:0,height:260,zeroBase:false,rotateLabels:true});
- fillTable('tbl-basket',['Tháng','Rổ','Đá','Nhựa đường','Xi măng','Thép'],months.map((m,i)=>[mon(m+'-01'),nf(basket[i],1),nf(cs.stone[i],1),nf(cs.asphalt[i],1),nf(cs.cement[i],1),nf(cs.steel[i],1)]).reverse());
+ // Tháng đang chạy (phiên cuối chưa phải cuối tháng): gắn dấu * ở nhãn trục và bảng, không đổi số.
+ const lastD=asph.at(-1).date,partial=m=>m===ym(lastD)&&+lastD.slice(8,10)<25,mlab=m=>mon(m+'-01')+(partial(m)?'*':'');
+ barLineChart('chBasket',{categories:months.map(mlab),series:[{name:'Rổ vật liệu',color:C.navy,kind:'line',values:basket},{name:'Đá 1x2',color:C.gold,kind:'line',values:cs.stone},{name:'Nhựa đường',color:C.plum,kind:'line',values:cs.asphalt},{name:'Xi măng',color:C.teal,kind:'line',values:cs.cement},{name:'Thép',color:C.grey,kind:'line',values:cs.steel}],unit:'chỉ số',digits:0,height:260,zeroBase:false,rotateLabels:true});
+ fillTable('tbl-basket',['Tháng','Rổ','Đá','Nhựa đường','Xi măng','Thép'],months.map((m,i)=>[mlab(m),nf(basket[i],1),nf(cs.stone[i],1),nf(cs.asphalt[i],1),nf(cs.cement[i],1),nf(cs.steel[i],1)]).reverse());
  window.XD_SHARE=Object.assign(window.XD_SHARE||{},{basket:{months,values:basket,parts:cs}});
  const li=basket.findLastIndex(v=>v!=null),pi12=months.indexOf(String(+months[li].slice(0,4)-1)+months[li].slice(4));basketYoY=pi12>=0&&basket[pi12]?(basket[li]/basket[pi12]-1)*100:null;
  insight('chBasket','Rổ '+mon(months[li]+'-01')+': '+nf(basket[li],0)+' (2024 = 100), '+signed(basketYoY,1)+'% so cùng kỳ; đá '+nf(cs.stone[li],0)+', nhựa đường '+nf(cs.asphalt[li],0)+'. Đá và nhựa đường kéo rổ lên, xi măng và thép gần đi ngang: nhà thầu đường (C4G, LCG, HHV) chịu phần tăng nếu đơn giá hợp đồng chưa điều chỉnh; bên bán đá (VLB, KSB, DHA) hưởng.');
@@ -284,6 +299,9 @@ if(quick&&piLast){
  quick.innerHTML='';quick.append(make('b','','Đọc nhanh từ dữ liệu công khai: '),`Vốn NSNN thực hiện ${Number(piMo)}T/${piY} ${nf(ytdSum(pi,piY,piMo)/1000,0)} nghìn tỷ (${signed(ytdYo(pi),0)}%). Xi măng lũy kế ${signed(ytdYo(cem),0)}%. Nhựa đường ${signed(yoyAt(asph,aL),0)}%, than ${signed(yoyAt(coal,coalL),0)}%. P/E xi măng ${peL?nf(peL[1],1):'—'}x.`);
  Object.assign(quick.dataset,{updateKind:'ai',cadence:'on-data-change',refreshStatus:'derived'});
 }
+{const set=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t},wk=WEEK.at(-1);
+ set('xd02-asph',aL?signed(yoyAt(asph,aL),0)+'% (phiên '+short(aL.date).slice(0,5)+')':'—');set('xd02-coal',coalL?signed(yoyAt(coal,coalL),0)+'% (phiên '+short(coalL.date).slice(0,5)+')':'—');
+ const xl=document.getElementById('xd02-latest');if(xl&&wk)xl.textContent='mới nhất '+wk[0]+'/2026: '+nf(wk[1]/1000,0)+' nghìn tỷ, '+nf(wk[2],1)+'% kế hoạch. '}
 const piYo=ytdYo(pi),cY=ytdYo(cem),aY=yoyAt(asph,aL),coY=yoyAt(coal,coalL),crY=yoyAt(cred,cred.at(-1));
 const row=(group,name,big,evidence,cond,st,who,chart)=>({group,name,big,chart,st,mid:[evidence,cond],end:[who]});
 const score=[
