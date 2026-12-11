@@ -1,0 +1,491 @@
+{
+ "schema": "indicator-mapping/1",
+ "insurance": {
+  "page": "Bao-hiem",
+  "cycle_key": null,
+  "note": "Không có tab Chu kỳ: verdict/lag/p_adj không có để sao chép (backtest.verdict=insufficient). Bảng này là driver map -> chart. Quan sát lag TPCP->LN tài chính (n=7-11 quý, tương quan mức) từ audit đợt 1 ghi ở indicator tương ứng, chưa phải kiểm định.",
+  "indicators": [
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "demand",
+    "proposed_indicator": "phi_goc_pnt_yoy",
+    "source_chart_id": [
+     "chNlPrem",
+     "chNlSD",
+     "spk-nlprem"
+    ],
+    "source_block_id": null,
+    "dataset_id": "data/insurance-public-data.json#blocks.fs.by_sector.285",
+    "transformation": "phí gốc 5 mã PNT, YoY cùng quý",
+    "freq": "Q",
+    "known_lag_days": 25,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "phí gốc -> doanh thu phí"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "chưa có validation trong repo"
+    },
+    "rationale": "Cầu bảo hiểm phi nhân thọ niêm yết (coincident)",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "5 mã, thiếu BVH PNT"
+    ]
+   },
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "cost",
+    "proposed_indicator": "ty_le_boi_thuong_gop_pnt",
+    "source_chart_id": "chNlLoss",
+    "source_block_id": null,
+    "dataset_id": "data/insurance-public-data.json#blocks.fs.by_sector.285",
+    "transformation": "chi bồi thường gộp / phí thuần (cột 3 / cột 2)",
+    "freq": "Q",
+    "known_lag_days": 25,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "bồi thường -> biên bảo hiểm"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "chưa có validation trong repo"
+    },
+    "rationale": "Chi phí rủi ro; định nghĩa gộp/thuần khác chClaimQ",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "tử gộp / mẫu thuần, không so được với net/net Wi"
+    ]
+   },
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "cost",
+    "proposed_indicator": "ty_le_boi_thuong_thuan_ma",
+    "source_chart_id": "chClaimQ",
+    "source_block_id": null,
+    "dataset_id": "data/insurance-public-data.json#blocks.ratio_ins (claim_ratio_nonlife_insurance)",
+    "transformation": "net/net theo mã; trung vị 5 mã ở catalyst",
+    "freq": "Q",
+    "known_lag_days": 25,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "bồi thường thuần -> biên bảo hiểm"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "chưa có validation trong repo"
+    },
+    "rationale": "Wi ratio_ins, công thức trong blocks.ratio_ins.formulas",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "Wi chỉ trả 11/22 cột đã xin: thiếu bồi thường theo nghiệp vụ, nhân thọ, cơ cấu đầu tư"
+    ]
+   },
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "cost",
+    "proposed_indicator": "boi_thuong_theo_nghiep_vu",
+    "source_chart_id": "chClaimLines",
+    "source_block_id": null,
+    "dataset_id": "data/insurance-public-data.json#blocks.ratio_ins (claim_ratio_<line>)",
+    "transformation": "quý gần nhất mỗi mã",
+    "freq": "Q",
+    "known_lag_days": 25,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "bồi thường theo nghiệp vụ"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "chưa có validation trong repo"
+    },
+    "rationale": "Không có dữ liệu trong repo (cột chưa về)",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "chart rỗng do thiếu cột Wi (BH-01)"
+    ]
+   },
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "demand",
+    "proposed_indicator": "san_luong_o_to_xe_may",
+    "source_chart_id": [
+     "chNlDemand"
+    ],
+    "source_block_id": null,
+    "dataset_id": "data/insurance-public-data.json#blocks.macro.series.car_output|moto_output (NSO)",
+    "transformation": "mức tháng; YoY lũy kế",
+    "freq": "M",
+    "known_lag_days": 35,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "xe mới -> phí xe cơ giới"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "chưa có validation trong repo"
+    },
+    "rationale": "Giả thuyết cầu xe cơ giới; chưa kiểm tương quan với phí xe cơ giới",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "car_output NSO lệch car_output Wi (indicator 82112) ở nhiều tháng: CONFLICT định nghĩa"
+    ]
+   },
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "demand",
+    "proposed_indicator": "phi_nhan_tho_bvh",
+    "source_chart_id": "chLifePrem",
+    "source_block_id": null,
+    "dataset_id": "data/insurance-public-data.json#blocks.fs.by_sector.151",
+    "transformation": "phí gốc BVH hợp nhất, YoY",
+    "freq": "Q",
+    "known_lag_days": 25,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "phí gốc -> doanh thu"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "chưa có validation trong repo"
+    },
+    "rationale": "Proxy nhân thọ (BVH hợp nhất gồm cả PNT)",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "không đại diện thị trường nhân thọ"
+    ]
+   },
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "demand",
+    "proposed_indicator": "tong_phi_chi_tra_thi_truong",
+    "source_chart_id": "chMarket",
+    "source_block_id": "bh-02",
+    "dataset_id": "hardcode trong insurance-dashboard.js (nguồn tạp chí, evidence.json)",
+    "transformation": "9T/2025 suy ra từ % tăng",
+    "freq": "Y",
+    "known_lag_days": 30,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "phí toàn thị trường"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "chưa có validation trong repo"
+    },
+    "rationale": "Quy mô thị trường",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "2 điểm; 9T/2025 suy ra"
+    ]
+   },
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "float",
+    "proposed_indicator": "lai_suat_huy_dong_12t",
+    "source_chart_id": "chYield",
+    "source_block_id": null,
+    "dataset_id": "data/insurance-public-data.json#blocks.macro.series.deposit_12m (Wi 242557)",
+    "transformation": "mức tháng",
+    "freq": "M",
+    "known_lag_days": 30,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "lãi tiền gửi tái tục sau 2-4 quý"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "chưa có validation trong repo"
+    },
+    "rationale": "PNT giữ 55-80% danh mục ở tiền gửi (khi cột pct_investment có dữ liệu)",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "KPI trước đây dùng VCB 5,40% khác chuỗi Wi"
+    ]
+   },
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "float",
+    "proposed_indicator": "tpcp_10n",
+    "source_chart_id": [
+     "chYield",
+     "chYieldLag",
+     "spk-yield"
+    ],
+    "source_block_id": null,
+    "dataset_id": "data/insurance-public-data.json#blocks.gbond (HNX par yield)",
+    "transformation": "bình quân quý, dịch 2 quý (chYieldLag)",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "lợi suất đầu tư TPCP"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "audit đợt 1: tương quan mức NL lag0 0,37 / lag1 0,53 / lag2 0,34 / lag3 0,68 (n=7-11), BVH 0,84-0,95 mọi lag; không phải kiểm định có hiệu chỉnh"
+    },
+    "rationale": "Giả thuyết lag 2 quý chưa kiểm định",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "HNX lệch Wi 234526 (data/insurance-wi-data.json) 11-33 đcb cùng ngày: CONFLICT, giữ nguyên",
+     "điểm cuối 16/10/2026 stale"
+    ]
+   },
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "earnings",
+    "proposed_indicator": "ln_tai_chinh",
+    "source_chart_id": [
+     "chFin",
+     "chYieldLag"
+    ],
+    "source_block_id": null,
+    "dataset_id": "data/insurance-public-data.json#blocks.fs.by_sector.285|151 (cột fin_profit)",
+    "transformation": "mức quý; YoY",
+    "freq": "Q",
+    "known_lag_days": 25,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "lãi tài chính -> LNTT"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "chưa có validation trong repo"
+    },
+    "rationale": "Mắt xích float -> lợi nhuận",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "trộn đơn vị trên một trục ở chYieldLag"
+    ]
+   },
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "float",
+    "proposed_indicator": "do_nhay_lai_suat",
+    "source_chart_id": "tbl-sens",
+    "source_block_id": null,
+    "dataset_id": "hardcode EV trong insurance-dashboard.js + ratio_ins pct_investment_*",
+    "transformation": "tiền gửi x 1 điểm % / LNTT 2025",
+    "freq": "Y",
+    "known_lag_days": null,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "+1 điểm % lãi suất -> lãi tiền gửi"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "chưa có validation trong repo"
+    },
+    "rationale": "Cận trên trước thuế, chưa trừ phần chia cho khách (nhân thọ)",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "thiếu tỷ trọng tiền gửi Wi => nhiều mã chỉ tính được từ bài báo"
+    ]
+   },
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "earnings",
+    "proposed_indicator": "nguon_loi_nhuan",
+    "source_chart_id": [
+     "chProfitMix"
+    ],
+    "source_block_id": null,
+    "dataset_id": "data/insurance-public-data.json#blocks.ratio_ins (pct_profit_*)",
+    "transformation": "quý gần nhất, loại |x|>300%",
+    "freq": "Q",
+    "known_lag_days": 25,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "cơ cấu LNTT nghiệp vụ vs tài chính"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "chưa có validation trong repo"
+    },
+    "rationale": "Mã phụ thuộc tài chính vs nghiệp vụ",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "1 quý nhiễu khi LNTT nhỏ; nên dùng TTM"
+    ]
+   },
+   {
+    "cycle_indicator": null,
+    "cycle_indicator_note": "Trang không có tab Chu kỳ/data/cycle/insurance.json",
+    "industry_driver": "valuation",
+    "proposed_indicator": "pb_rổ_vs_lich_su",
+    "source_chart_id": "chSectorVal",
+    "source_block_id": null,
+    "dataset_id": "data/insurance-public-data.json#blocks.sector_ratio.by_sector.151|285|154",
+    "transformation": "P/B, P/E rổ (cộng vốn hóa)",
+    "freq": "D",
+    "known_lag_days": 0,
+    "expected_sign": 0,
+    "earnings_impact": {
+     "target": "valuation",
+     "channel": "P/B"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "ref": null,
+     "note": "chưa có validation trong repo"
+    },
+    "rationale": "Định giá; chưa có ROE/median5 trên chart",
+    "evidence": [
+     {
+      "file": "Bao-hiem/app/insurance-dashboard.js"
+     }
+    ],
+    "limitations": [
+     "lịch sử từ 02/01/2024; chưa có backtest định giá bảo hiểm"
+    ]
+   }
+  ],
+  "driver_to_chart": {
+   "demand": [
+    "chNlPrem",
+    "chNlSD",
+    "chNlLines",
+    "chNlDemand",
+    "chLifePrem",
+    "chMarket"
+   ],
+   "cost": [
+    "chNlLoss",
+    "chClaimQ",
+    "chClaimLines"
+   ],
+   "margin": [
+    "chProfitMix"
+   ],
+   "float": [
+    "chYield",
+    "chYieldLag",
+    "chInvMix",
+    "tbl-sens"
+   ],
+   "earnings": [
+    "chFin"
+   ],
+   "valuation": [
+    "chSectorVal"
+   ],
+   "thiếu": [
+    "combined ratio",
+    "ROL tái bảo hiểm (chỉ text, evidence.json bh-51)",
+    "vốn/RBC",
+    "ROE"
+   ]
+  }
+ }
+}
