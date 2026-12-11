@@ -51,7 +51,8 @@ function Mod(host, P, opt) {
   const persist = () => { const u = new URL(location.href); u.searchParams.set('rsf_g', S.grp); u.searchParams.set('rsf_b', S.bench); u.searchParams.set('rsf_r', S.range); history.replaceState(history.state, '', u.pathname + u.search + u.hash); };
 
   /* ---------- khung DOM ---------- */
-  host.classList.add('rsf');
+  // Bọc trong một khối riêng: khung sub-tab của một số ngành là lưới 2 cột, phải chiếm trọn hàng.
+  { const root = el('div', 'rsf'); host.append(root); host = root; }
   const bar = el('div', 'rsf-bar'); host.append(bar);
   const row1 = el('div', 'rsf-row1'), row2 = el('div', 'rsf-row1'), row3 = el('div', 'rsf-row2');
   host.append(row1, row2); if (FLOW) host.append(row3);

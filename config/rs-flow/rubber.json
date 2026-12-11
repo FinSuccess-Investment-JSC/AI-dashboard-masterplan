@@ -1,0 +1,158 @@
+{
+  "sector": "rubber",
+  "label": "Cao su",
+  "dashboard": "Cao-su",
+  "filter_groups": [
+    {
+      "id": "group",
+      "label": "GVR",
+      "members": [
+        "group"
+      ]
+    },
+    {
+      "id": "upstream",
+      "label": "Trồng & khai thác mủ",
+      "members": [
+        "upstream"
+      ]
+    },
+    {
+      "id": "tire",
+      "label": "Săm lốp",
+      "members": [
+        "tire"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "group",
+    "upstream",
+    "tire"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "GVR",
+      "group": "group",
+      "name": "GVR"
+    },
+    {
+      "t": "PHR",
+      "group": "upstream",
+      "name": "PHR"
+    },
+    {
+      "t": "DPR",
+      "group": "upstream",
+      "name": "DPR"
+    },
+    {
+      "t": "TRC",
+      "group": "upstream",
+      "name": "TRC"
+    },
+    {
+      "t": "DRI",
+      "group": "upstream",
+      "name": "DRI"
+    },
+    {
+      "t": "TNC",
+      "group": "upstream",
+      "name": "TNC"
+    },
+    {
+      "t": "HRC",
+      "group": "upstream",
+      "name": "HRC"
+    },
+    {
+      "t": "BRR",
+      "group": "upstream",
+      "name": "BRR"
+    },
+    {
+      "t": "DRG",
+      "group": "upstream",
+      "name": "DRG"
+    },
+    {
+      "t": "RTB",
+      "group": "upstream",
+      "name": "RTB"
+    },
+    {
+      "t": "DRC",
+      "group": "tire",
+      "name": "DRC"
+    },
+    {
+      "t": "CSM",
+      "group": "tire",
+      "name": "CSM"
+    },
+    {
+      "t": "SRC",
+      "group": "tire",
+      "name": "SRC"
+    }
+  ],
+  "group_labels_short": {
+    "group": "GVR",
+    "upstream": "Trồng & khai thác mủ",
+    "tire": "Săm lốp"
+  }
+}

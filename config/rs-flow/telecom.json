@@ -1,0 +1,159 @@
+{
+  "sector": "telecom",
+  "label": "Viễn thông",
+  "dashboard": "Vien-thong",
+  "filter_groups": [
+    {
+      "id": "fixed",
+      "label": "Internet cố định",
+      "members": [
+        "fixed"
+      ]
+    },
+    {
+      "id": "infra",
+      "label": "Hạ tầng & TowerCo",
+      "members": [
+        "infra"
+      ]
+    },
+    {
+      "id": "intl",
+      "label": "Quốc tế",
+      "members": [
+        "intl"
+      ]
+    },
+    {
+      "id": "services",
+      "label": "Dịch vụ & nội dung số",
+      "members": [
+        "services"
+      ]
+    },
+    {
+      "id": "equipment",
+      "label": "Thiết bị",
+      "members": [
+        "equipment"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "fixed",
+    "infra",
+    "intl",
+    "services",
+    "equipment"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "FOX",
+      "group": "fixed",
+      "name": "FPT Telecom"
+    },
+    {
+      "t": "CTR",
+      "group": "infra",
+      "name": "Viettel Construction"
+    },
+    {
+      "t": "VGI",
+      "group": "intl",
+      "name": "Viettel Global"
+    },
+    {
+      "t": "MFS",
+      "group": "services",
+      "name": "Dịch vụ kỹ thuật MobiFone"
+    },
+    {
+      "t": "TTN",
+      "group": "services",
+      "name": "Công nghệ & Truyền thông Việt Nam"
+    },
+    {
+      "t": "VTC",
+      "group": "services",
+      "name": "Viễn thông VTC"
+    },
+    {
+      "t": "ABC",
+      "group": "services",
+      "name": "VMG Media"
+    },
+    {
+      "t": "SGT",
+      "group": "services",
+      "name": "Saigontel"
+    },
+    {
+      "t": "ELC",
+      "group": "equipment",
+      "name": "Elcom"
+    },
+    {
+      "t": "ICT",
+      "group": "equipment",
+      "name": "Viễn thông – Tin học Bưu điện"
+    },
+    {
+      "t": "POT",
+      "group": "equipment",
+      "name": "Thiết bị Bưu điện"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "sector": "steel",
+  "label": "Thép",
+  "dashboard": "Thep",
+  "filter_groups": [
+    {
+      "id": "long",
+      "label": "Thép xây dựng & HRC",
+      "members": [
+        "long"
+      ]
+    },
+    {
+      "id": "coat",
+      "label": "Tôn mạ & ống",
+      "members": [
+        "coat"
+      ]
+    },
+    {
+      "id": "trade",
+      "label": "Thương mại thép",
+      "members": [
+        "trade"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "long",
+    "coat",
+    "trade"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "HPG",
+      "group": "long",
+      "name": "CTCP Tập đoàn Hòa Phát"
+    },
+    {
+      "t": "POM",
+      "group": "long",
+      "name": "CTCP Thép Pomina"
+    },
+    {
+      "t": "TVN",
+      "group": "long",
+      "name": "CTCP Thép Việt Nam (VNSTEEL)"
+    },
+    {
+      "t": "HSG",
+      "group": "coat",
+      "name": "CTCP Tập đoàn Hoa Sen"
+    },
+    {
+      "t": "NKG",
+      "group": "coat",
+      "name": "CTCP Thép Nam Kim"
+    },
+    {
+      "t": "VGS",
+      "group": "coat",
+      "name": "CTCP Ống thép Việt Đức VG PIPE"
+    },
+    {
+      "t": "TLH",
+      "group": "trade",
+      "name": "CTCP Tập đoàn Thép Tiến Lên"
+    },
+    {
+      "t": "SMC",
+      "group": "trade",
+      "name": "CTCP Đầu tư Thương mại SMC"
+    }
+  ]
+}

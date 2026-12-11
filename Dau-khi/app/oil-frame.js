@@ -259,6 +259,7 @@ function open(key, sub, push) {
     history.replaceState(null, '', u.pathname + u.search + u.hash); }
   // Thanh con cuộn ngang (điện thoại): đưa nút đang chọn vào giữa khung nhìn, nhất là khi vào bằng ?sub=crude (nút thứ 6).
   { const nv = hit.b.parentElement; if (nv && nv.scrollWidth > nv.clientWidth + 2) { const r = hit.b.getBoundingClientRect(), n = nv.getBoundingClientRect(); nv.scrollLeft += (r.left - n.left) - (n.width - r.width) / 2; } }
+  if (key === 'mt14' && hit.s.k === 'rsflow' && !hit.p.dataset.rsBuilt) { hit.p.dataset.rsBuilt = '1'; try { window.RSFlow?.build(hit.p.querySelector('.of-body'), window.RS_FLOW?.oil); } catch (e) { console.error(e); } }
   if (key === 'mt2' && hit.s.k === 'geo') window.GeoFlows?.onShow?.();
   setTimeout(() => { window.dispatchEvent(new Event('resize')); hit.p.querySelectorAll('canvas').forEach(c => { const ch = window.Chart?.getChart?.(c); if (ch && c.offsetParent) ch.resize(); }); }, 30);
 }
@@ -622,7 +623,8 @@ function financePane() {
   const CMP_IDS = ['dau-khi-34', 'dau-khi-30', 'dau-khi-31', 'dau-khi-32', 'dau-khi-33', 'dau-khi-35'];  // thẻ cũ tab Key players (research-layout.js đã rút khỏi trang; còn thì dời vào 02)
   const fnav = el('div', 'pp-nav'); fnav.setAttribute('role', 'tablist'); fnav.setAttribute('aria-label', 'Tài chính ngành'); sec.append(fnav);
   const subs = [{k: 'fin', t: 'Tài chính ngành', d: 'Chỉ số cộng gộp của doanh nghiệp dầu khí niêm yết theo khâu (tổng tử số ÷ tổng mẫu số), từ BCTC hợp nhất quý.'},
-    {k: 'listed', t: 'Doanh nghiệp niêm yết', d: 'So từng doanh nghiệp với nhau bằng chỉ tiêu đặc trưng ngành (biên, ROE, tiền ròng, tồn kho, khách trả trước…), xu hướng theo kỳ, số vận hành và mô hình kinh doanh. Định giá ở 03.'}].map((s, i) => {
+    {k: 'listed', t: 'Doanh nghiệp niêm yết', d: 'So từng doanh nghiệp với nhau bằng chỉ tiêu đặc trưng ngành (biên, ROE, tiền ròng, tồn kho, khách trả trước…), xu hướng theo kỳ, số vận hành và mô hình kinh doanh. Định giá ở 03.'},
+    {k: 'rsflow', t: 'Sức mạnh giá', d: 'Cổ phiếu dầu khí mạnh hay yếu hơn ngành và thị trường.'}].map((s, i) => {
     const num = String(i + 1).padStart(2, '0');
     const b = el('button', 'tabbtn pp-tab', `<span>${num}</span>${s.t}`); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.sub = s.k; b.id = `of-mt14-${s.k}-tab`;
     const sp = el('div', 'pane-subpane pp-pane of-pane'); sp.id = `of-mt14-${s.k}`; sp.dataset.sub = s.k; sp.setAttribute('role', 'tabpanel'); sp.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', sp.id);
@@ -654,6 +656,9 @@ function financePane() {
     [...cb.children].forEach(n => { if (n.matches('.of-wide,.of-gap,details,table,.tablewrap')) flush(); else run.push(n); }); flush(); }
   p.replaceChildren(sec);
   FIN.host = host; FIN.pane = subs[0].p;
+  // Sức mạnh giá luôn đứng cuối (sau Định giá do peer-valuation.js gắn thêm), đánh số theo vị trí.
+  { const rb = subs[2].b; const renum = () => { if (rb !== fnav.lastElementChild) fnav.append(rb); [...fnav.children].forEach((x, i) => { const sp = x.querySelector('span'), w = String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== w) sp.textContent = w; }); };
+    new MutationObserver(renum).observe(fnav, {childList: true}); renum(); }
   TABS.mt14 = subs; open('mt14', 'fin');
   // 01/12/2026: bấm thẳng nút 03 (peer-valuation.js tự thêm) cũng phải ẩn pane 01/02 — script bố cục đã dời pane khỏi cha chung nên peer-valuation.js không ẩn được.
   fnav.addEventListener('click', e => { if (e.target.closest('[data-sub="valuation"]')) subs.forEach(x => { x.b.setAttribute('aria-selected', 'false'); x.b.classList.remove('active'); x.b.tabIndex = -1; x.p.hidden = true; }); });

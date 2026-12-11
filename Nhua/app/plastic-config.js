@@ -144,6 +144,15 @@ window.PKG = {
         {q: 'Doanh thu, lợi nhuận nhựa xây dựng đi thế nào?', id: 'rf-q-rev', meta: 'nghìn tỷ đồng · hợp nhất quý từng mã', take: ['nh-40']},
         {q: 'Doanh thu, lợi nhuận nhựa bao bì, kỹ thuật, gia dụng đi thế nào?', id: 'rf-q-rev2', meta: 'nghìn tỷ đồng · hợp nhất quý từng mã', take: ['nh-41']},
         {q: 'Biên gộp từng mã đang mở rộng hay thu hẹp?', id: 'rf-q-gm', meta: '% · BCTC hợp nhất quý', take: ['nh-42']}]},
+      {k: 'rsflow', t: 'Sức mạnh giá', d: 'Cổ phiếu nhựa mạnh hay yếu hơn ngành và thị trường.', items: [
+        {html: () => { const h = document.createElement('div'); h.className = 'rf-wide'; h.id = 'nh-rsflow-root';
+          // dựng khi sub-tab hiện lần đầu; luôn đứng cuối thanh sub-tab (peer-valuation.js gắn thêm "Định giá" sau) và đánh số theo vị trí
+          let built = false; const build = () => { if (built || !h.offsetParent) return; built = true; try { window.RSFlow?.build(h, window.RS_FLOW?.plastic); } catch (e) { console.error(e); } };
+          const fix = () => { const nav = document.querySelector('#pane-mt14 .pp-nav'); if (!nav) return false; const rb = nav.querySelector('[data-sub="rsflow"]');
+            if (rb && rb !== nav.lastElementChild) nav.append(rb);
+            [...nav.children].forEach((x, i) => { const sp = x.querySelector('span'), w = String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== w) sp.textContent = w; }); return true; };
+          const t0 = Date.now(), iv = setInterval(() => { if (fix()) { const nav = document.querySelector('#pane-mt14 .pp-nav'); new MutationObserver(fix).observe(nav, {childList: true}); clearInterval(iv); } else if (Date.now() - t0 > 15000) clearInterval(iv); }, 300);
+          new MutationObserver(build).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style']}); setTimeout(build, 600); return h; }}]},
     ]},
   },
 };

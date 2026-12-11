@@ -301,6 +301,16 @@ window.PKG = {
         {q: 'Nợ vay ròng của từng mã tăng hay giảm?', id: 'rf-q-debt', take: ['hk-61']}]},
       {k: 'listed', t: 'Doanh nghiệp niêm yết', d: 'Định giá, hiệu quả và lợi nhuận của 8 doanh nghiệp hàng không; so sánh chi tiết theo quý; số vận hành doanh nghiệp công bố.', items: [
         {q: 'Doanh nghiệp công bố vận hành 9T/2026 ra sao?', id: 'rf-q-ops', take: ['hk-62']}]},
+      // 11/12/2026: Sức mạnh giá (app/rs-flow.js, data/rs-flow/aviation.js); dựng khi mở lần đầu, luôn là sub-tab cuối (sau Định giá do peer-valuation.js gắn thêm).
+      {k: 'rsflow', t: 'Sức mạnh giá', d: 'Cổ phiếu hàng không mạnh hay yếu hơn ngành và thị trường.', items: [
+        {html: () => { const d = document.createElement('div'); d.className = 'hk-rsflow-mount';
+          const iv = setInterval(() => { if (!d.isConnected) return; const pane = d.closest('.rf-pane'); if (!pane || pane.hidden || !window.RSFlow || !window.RS_FLOW?.aviation) return; clearInterval(iv);
+            try { window.RSFlow.build(d, window.RS_FLOW.aviation); } catch (e) { console.error('rsflow', e); } }, 400);
+          const fix = () => { const nav = d.closest('.rf-pane')?.parentElement?.querySelector(':scope > .pp-nav'); if (!nav) return false; const rb = nav.querySelector('[data-sub="rsflow"]'); if (!rb) return false;
+            const run = () => { if (rb !== nav.lastElementChild) nav.append(rb); [...nav.children].forEach((x, i) => { const w = String(i + 1).padStart(2, '0'), sp = x.querySelector('span'); if (sp && sp.textContent !== w) sp.textContent = w; const pk = document.getElementById(x.getAttribute('aria-controls') || 'x')?.querySelector('.pp-k'); if (pk && pk.textContent !== w) pk.textContent = w; }); };
+            new MutationObserver(run).observe(nav, {childList: true}); run(); return true; };
+          const t2 = setInterval(() => { if (fix()) clearInterval(t2); }, 400); setTimeout(() => clearInterval(t2), 30000);
+          return d; }}]},
     ]},
   },
 };

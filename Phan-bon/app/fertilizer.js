@@ -357,6 +357,24 @@ function buildListed() {
   ListedCompare.mount(F, {prefix: 'pb-fin-dn', src: SRC.vnd}).forEach(q => pane.append(q));
   mainify(pane); renum(pane, 2);
 }
+// Tài chính ngành › Sức mạnh giá (cuối cùng, sau Định giá do peer-valuation.js thêm). Dựng lười khi mở lần đầu.
+function rsFlowTab() {
+  const nav = $('#pane-mt14 .pp-nav'), sec = nav?.parentElement; if (!nav) return;
+  const b = el('button', 'tabbtn pp-tab', '<span>04</span>Sức mạnh giá'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.sub = 'rsflow'; b.id = 'of-mt14-rsflow-tab'; b.setAttribute('aria-selected', 'false');
+  const p = el('div', 'pane-subpane pp-pane'); p.id = 'of-mt14-rsflow'; p.dataset.sub = 'rsflow'; p.dataset.fin = 'rsflow'; p.setAttribute('role', 'tabpanel'); p.hidden = true;
+  p.innerHTML = '<header class="pp-head"><div><span class="pp-k">04</span><h2>Sức mạnh giá</h2><p>Cổ phiếu phân bón mạnh hay yếu hơn ngành và thị trường.</p></div></header>';
+  nav.append(b); sec.append(p);
+  let built = false;
+  const show = () => { sec.querySelectorAll(':scope > .pp-pane').forEach(x => { x.hidden = x !== p; if (x !== p) x.classList.remove('active'); }); p.style.display = '';
+    nav.querySelectorAll('.pp-tab').forEach(x => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-selected', String(on)); });
+    if (!built) { built = true; try { window.RSFlow?.build(p, window.RS_FLOW?.fertilizer); } catch (e) { console.error(e); } }
+    const u = new URL(location.href); u.searchParams.set('sub', 'rsflow'); history.replaceState(null, '', u.pathname + u.search + u.hash);
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 30); };
+  b.addEventListener('click', show);
+  const renum = () => { if (nav.lastElementChild !== b) nav.append(b); [...nav.children].forEach((x, i) => { const sp = x.querySelector('span'), w = String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== w) sp.textContent = w; }); };
+  new MutationObserver(renum).observe(nav, {childList: true}); renum();
+  if (new URL(location.href).searchParams.get('sub') === 'rsflow') { showTab('mt14'); setTimeout(show, 0); }
+}
 function showOv(key) {
   $$('#pane-mt1 .ov-pane').forEach(p => { p.hidden = p.dataset.ov !== key; });
   $$('#pane-mt1 .ov-tab').forEach(b => { const on = b.dataset.ov === key; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
@@ -406,6 +424,7 @@ function init() {
   $$('#pane-mt1 .ov-tab').forEach(b => b.addEventListener('click', () => showOv(b.dataset.ov)));
   $$('#pane-mt2 .pp-tab').forEach(b => b.addEventListener('click', () => { showPic(b.dataset.sub); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); }));
   $$('#pane-mt14 .pp-tab[data-fin]').forEach(b => b.addEventListener('click', () => showFin(b.dataset.fin)));
+  rsFlowTab();
   $$('.majortabbtn').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
   addEventListener('hashchange', () => showTab(location.hash.slice(1)));
   document.addEventListener('click', e => {

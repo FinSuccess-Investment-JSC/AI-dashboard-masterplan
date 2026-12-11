@@ -73,7 +73,8 @@ const PICT = [
 const FIN = [
   {k: 'fin', t: 'Tài chính ngành', d: 'Số cộng gộp BCTC hợp nhất quý của doanh nghiệp đường niêm yết, theo nhóm mô hình.'},
   {k: 'listed', t: 'Doanh nghiệp niêm yết', d: 'So sánh từng doanh nghiệp: sinh lời, nợ vay, định giá và xu hướng tài chính theo quý.'},
-  {k: 'valuation', t: 'Định giá', d: 'P/B so với ROE, biên gộp, lợi suất lợi nhuận và bội số dòng tiền giữa các mã.'}
+  {k: 'valuation', t: 'Định giá', d: 'P/B so với ROE, biên gộp, lợi suất lợi nhuận và bội số dòng tiền giữa các mã.'},
+  {k: 'rsflow', t: 'Sức mạnh giá', d: 'Cổ phiếu đường mạnh hay yếu hơn ngành và thị trường.'}
 ];
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
 const ALIAS = {mt3: ['mt2', 'all'], mt4: ['mt2', 'policy'], mt5: ['mt1'], mt6: ['mt14', 'listed'], mt8: ['mt1', 'map', 'sg-sources'], mt9: ['mt14', 'fin'], mt10: ['mt2']};
@@ -307,6 +308,7 @@ function open(key, sub, mode) {
   const hit = subs.find(x => x.s.k === sub) || subs[0];
   subs.forEach(x => { const on = x === hit; x.b.setAttribute('aria-selected', String(on)); x.b.classList.toggle('active', on); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; });
   const bar = hit.b.parentElement; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, hit.b.offsetLeft - 12);
+  if (hit.s.k === 'rsflow' && !hit.built) { hit.built = true; try { window.RSFlow?.build(hit.body, window.RS_FLOW?.sugar); } catch (e) { console.error('[sugar-frame] rsflow', e); } }  // dựng lười lần đầu mở
   if (mode) setUrl(key, hit.s.k, mode);
   try { window.DashboardPopover?.close?.(); } catch (e) { /* popover nguồn: research-sources.js gắn vào nút tab cũ */ }
   setTimeout(() => window.dispatchEvent(new Event('resize')), 30);

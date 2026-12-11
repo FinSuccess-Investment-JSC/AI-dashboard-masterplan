@@ -143,6 +143,17 @@ window.PKG = {
         {q: 'Doanh nghiệp nào sinh lời tốt hơn, định giá ra sao?', id: 'rf-q-compare', meta: 'số quý, lũy kế hoặc cả năm theo bộ chọn kỳ', take: ['.financial-comparison'], after: anchor('rf-q-pe')},
         {q: 'Doanh nghiệp đã đi được bao nhiêu so với kế hoạch 2026?', id: 'rf-q-plan', take: ['cn-60']}]},
         // 08/12/2026 (rà soát): P/E chỉ giữ ở 03 Định giá (từng mã theo ngày, WiData); cn-03 (rổ VNDirect, mỗi 5 phiên) trùng nên bỏ khỏi bố cục.
+      {k: 'rsflow', t: 'Sức mạnh giá', d: 'Cổ phiếu chăn nuôi mạnh hay yếu hơn ngành và thị trường.', items: [
+        // 11/12/2026: sub-tab Sức mạnh giá (assets/rs-flow.js), dựng lười khi mở lần đầu; luôn đứng cuối sau Định giá (peer-valuation.js gắn thêm).
+        {html: () => { const h = document.createElement('div'); h.className = 'rsflow-host rf-wide'; let done = false;
+          const go = () => { const p = h.closest('.pp-pane'); if (!p) return setTimeout(go, 300);
+            const run = () => { if (done || p.hidden) return; done = true; try { window.RSFlow?.build(h, window.RS_FLOW?.livestock); } catch (e) { console.error(e); } };
+            new MutationObserver(run).observe(p, {attributes: true, attributeFilter: ['hidden']}); run();
+            const nav = p.parentElement?.querySelector(':scope > .pp-nav'); if (!nav) return;
+            const renum = () => { const rb = nav.querySelector('[data-sub="rsflow"]'); if (rb && rb !== nav.lastElementChild) nav.append(rb);
+              [...nav.children].forEach((x, i) => { const sp = x.querySelector('span'), want = String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== want) sp.textContent = want; if (x.dataset.sub === 'rsflow') { const k = p.querySelector('.pp-k'); if (k && k.textContent !== want) k.textContent = want; } }); };
+            new MutationObserver(renum).observe(nav, {childList: true}); renum(); };
+          setTimeout(go, 0); return h; }}]},
     ]},
   },
 };

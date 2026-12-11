@@ -111,7 +111,7 @@ const PICT = [
 ];
 const POLICY = {k: 'policy', t: 'Chính sách', title: 'Chính sách', goal: 'Thuế Mỹ, FTA và xuất xứ, chi phí trong nước, phòng vệ thương mại sợi, văn bản mới duyệt.'};
 /* ---------- Tài chính ngành: 01 · 02 · 03 ---------- */
-const FIN = [{k: 'sector', t: 'Tài chính ngành'}, {k: 'listed', t: 'Doanh nghiệp niêm yết'}, {k: 'valuation', t: 'Định giá'}];
+const FIN = [{k: 'sector', t: 'Tài chính ngành'}, {k: 'listed', t: 'Doanh nghiệp niêm yết'}, {k: 'valuation', t: 'Định giá'}, {k: 'rsflow', t: 'Sức mạnh giá'}];
 const LISTED = ['.business-models', 'dm-03', '.financial-comparison', 'dm-13'];  // P/E rổ (dm-13) cuối cùng như Thép, Chăn nuôi
 
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
@@ -361,6 +361,7 @@ function financePane() {
   subs[2].body.querySelector('.pv-wrap')?.classList.add('of-wide');
   if (!subs[2].body.children.length) subs[2].body.insertAdjacentHTML('beforeend', GAP('Chưa có dữ liệu định giá.'));
   TABS.mt14 = subs;
+  subs[3].body.dataset.rsflow = '1';  // dựng lười khi mở lần đầu (open)
   return host;
 }
 
@@ -381,6 +382,7 @@ function open(key, sub, push) {
     POLSUBS.forEach(x => { const on = x === ih; x.b.setAttribute('aria-selected', String(on)); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; });
     inner = ih.s.k;
   }
+  if (key === 'mt14' && hit.s.k === 'rsflow' && !hit.built) { hit.built = true; try { window.RSFlow?.build(hit.body, window.RS_FLOW?.textile); } catch (e) { console.error(e); } }
   if (push) { const u = new URL(location.href); u.searchParams.set('sub', inner || hit.s.k); u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
   refit();
 }

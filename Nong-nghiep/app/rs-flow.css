@@ -1,0 +1,70 @@
+/* RS & Flow: Sức mạnh giá & Dòng tiền (generic) */
+.rsf{display:flex;flex-direction:column;gap:14px;min-width:0;grid-column:1/-1;width:100%;font-family:Inter,Arial,system-ui,sans-serif;color:#303540}
+.rsf-bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:flex-end;padding:10px 12px;background:#fff;border:1px solid #dce1e9;border-radius:14px}
+.rsf-fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rsf-lbl{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#596272}
+.rsf-chips{display:flex;flex-wrap:wrap;gap:4px}
+.rsf-chip,.rsf-lg,.rsf-focus{font:600 12px/1.2 Inter,Arial,sans-serif;padding:5px 10px;border:1px solid #dce1e9;border-radius:999px;background:#fff;color:#303540;cursor:pointer}
+.rsf-chip:hover,.rsf-lg:hover{background:#f0f4ff}
+.rsf-chip[aria-pressed="true"]{background:#1D2678;border-color:#1D2678;color:#fff}
+.rsf-chip:disabled{opacity:.4;cursor:not-allowed}
+.rsf-static{font-size:12px;font-weight:600;padding:5px 10px;border:1px dashed #dce1e9;border-radius:999px;color:#596272}
+.rsf-asof{margin-left:auto;font-size:12px;color:#596272;align-self:center}
+.rsf-focus{background:#861C52;border-color:#861C52;color:#fff}
+.rsf-ms{position:relative}
+.rsf-ms summary{list-style:none;cursor:pointer;font:600 12px/1.2 Inter,Arial,sans-serif;padding:5px 12px;border:1px solid #dce1e9;border-radius:999px;background:#fff;min-width:56px;text-align:center}
+.rsf-ms summary::-webkit-details-marker{display:none}
+.rsf-mspan{position:absolute;z-index:20;top:30px;left:0;width:200px;max-height:300px;overflow:auto;padding:8px;background:#fff;border:1px solid #dce1e9;border-radius:12px;box-shadow:0 10px 28px rgba(16,24,64,.16);display:flex;flex-direction:column;gap:4px}
+.rsf-mi{display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer}
+.rsf-dot,.rsf-lg i,.rsf-tk i{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.rsf-row1{display:block;min-width:0}
+.rsf-row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+.rsf-card{min-width:0;position:relative}
+.rsf-card .chart-title{margin:0 0 2px}
+.rsf-sub{margin:0 0 8px;font-size:12px;color:#596272}
+.rsf-tools{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px}
+.rsf-tools:empty{display:none}
+.rsf-cv{position:relative;height:340px}
+.rsf-leg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12px}
+.rsf-lg{display:inline-flex;align-items:center;gap:5px;padding:3px 9px}
+.rsf-lg.off{opacity:.4;text-decoration:line-through}
+.rsf-note{font-size:11.5px;color:#596272}
+.rsf-states{font-size:11.5px;color:#303540}
+.rsf-states i{display:inline-block;width:11px;height:11px;border:1px solid;border-radius:3px;vertical-align:-2px;margin:0 3px 0 8px}
+.rsf-src{margin:8px 0 0;font-size:11.5px;color:#596272}
+.rsf-src a{color:#2938A8}
+.rsf-empty{padding:20px;color:#596272}
+.rsf-lim{font-size:12px;color:#596272}.rsf-lim ul{margin:6px 0 0 18px;padding:0}
+/* heatmap */
+.rsf-scroll{overflow-x:auto;max-width:100%;border:1px solid #e9ecf3;border-radius:10px}
+.rsf-heat{border-collapse:separate;border-spacing:0;font-size:11.5px;font-variant-numeric:tabular-nums;width:max-content}
+.rsf-heat th,.rsf-heat td{min-width:34px;width:34px;height:26px;padding:0 2px;text-align:center;border-right:1px solid #fff;border-bottom:1px solid #fff;box-sizing:border-box}
+.rsf-heat thead th{position:sticky;top:0;z-index:2;background:#f7f8fc;color:#596272;font-weight:600;height:38px;line-height:1.15}
+.rsf-heat thead th b{display:block;font-size:11px;color:#303540}.rsf-heat thead th small{font-size:9.5px}
+.rsf-heat .s1,.rsf-heat .s2{position:sticky;z-index:3;background:#fff}
+.rsf-heat thead .s1,.rsf-heat thead .s2{background:#f7f8fc;z-index:4}
+.rsf-heat .s1{left:0;width:34px;min-width:34px;color:#596272}
+.rsf-heat .s2{left:34px;width:74px;min-width:74px;text-align:left;box-shadow:2px 0 0 #e9ecf3;padding-left:6px}
+.rsf-tk{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:700 12px Inter,Arial,sans-serif;color:#1D2678;cursor:pointer;padding:0}
+.rsf-tk:hover{text-decoration:underline}
+.rsf-heat td.na{background:#eef0f4!important;color:#8A93A6!important}
+.rsf-heat td{cursor:pointer}
+.rsf-heat th.last,.rsf-heat td.last{border-left:2px solid #1D2678;border-right:2px solid #1D2678}
+.rsf-heat tr.sel .s1,.rsf-heat tr.sel .s2{background:#e8ecff}
+.rsf-heat tr.sel td:not(.s1):not(.s2){outline:2px solid #861C52;outline-offset:-2px}
+.rsf-heat .hov{box-shadow:inset 2px 0 0 rgba(29,38,120,.7),inset -2px 0 0 rgba(29,38,120,.7)}
+.rsf-scale{display:inline-flex;gap:0}
+.rsf-scale i{font-style:normal;font-size:10.5px;padding:2px 8px;min-width:44px;text-align:center}
+.rsf-scale i.na{background:#eef0f4;color:#8A93A6}
+.rsf-tip{position:fixed;z-index:10000;max-width:280px;padding:8px 10px;border-radius:10px;background:#1D2678;color:#fff;font-size:12px;line-height:1.45;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.rsf-tip small,.rsf-tip em{opacity:.85}
+@media(max-width:900px){.rsf-row2{grid-template-columns:minmax(0,1fr)}.rsf-asof{margin-left:0;width:100%}.rsf-cv{height:300px}}
+/* brand.css làm nền hàng chẵn trong suốt (!important, độ ưu tiên 0,2,4): cột cố định và ô thiếu phải thắng, nếu không cột tuần cuộn qua sẽ lộ ra dưới Rank/Mã CP. */
+table.rsf-heat tbody tr:nth-child(n) td.s1,table.rsf-heat tbody tr:nth-child(n) td.s2{background:#fff!important}
+table.rsf-heat tbody tr.sel:nth-child(n) td.s1,table.rsf-heat tbody tr.sel:nth-child(n) td.s2{background:#e8ecff!important}
+table.rsf-heat tbody tr:nth-child(n) td.na{background:#eef0f4!important}
+table.rsf-heat thead tr th.s1,table.rsf-heat thead tr th.s2{background:#f7f8fc!important}
+/* fin-success-theme.css: th:not(#fs-x){background:transparent!important} có độ ưu tiên cấp ID; tiêu đề heatmap cần nền đặc để cột tuần cuộn không lộ dưới #/Mã CP. */
+table.rsf-heat thead tr th:not(#rsf-x){background:#f7f8fc!important;padding:0 2px}
+table.rsf-heat thead tr th.s1:not(#rsf-x),table.rsf-heat thead tr th.s2:not(#rsf-x){background:#f7f8fc!important}
+table.rsf-heat thead tr th.s2:not(#rsf-x){padding-left:6px}

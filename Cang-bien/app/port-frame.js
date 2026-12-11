@@ -403,6 +403,32 @@ function financePane() {
 // Dựng số tài chính khi chỗ chứa đã hiện (đo đúng chiều rộng chart).
 function finBuild() { if (finBuilt || !finHost || !finHost.offsetParent || !CFG.fin()) return; finBuilt = true; try { CFG.fin().build(finHost); } catch (e) { console.error(e); } }
 
+
+/* Sub-tab cuối "Sức mạnh giá" (11/12/2026): dựng lười khi bấm, luôn đứng cuối sau Định giá do peer-valuation.js gắn thêm. */
+let rsHide = () => {};
+function rsTab() {
+  const sec = $('.majorpane[data-tab="mt14"] .section'), nav = sec && sec.querySelector('.pp-nav'); if (!nav) return;
+  const b = tabBtn('tabbtn pp-tab', '<span>04</span>Sức mạnh giá', 'of-mt14-rsflow-tab', 'rsflow'); b.setAttribute('aria-selected', 'false'); nav.append(b);
+  const p = pane('pane-subpane pp-pane of-pane', 'of-mt14-rsflow', 'rsflow', b); p.hidden = true;
+  p.append(el('header', 'pp-head', '<div><span class="pp-k">04</span><h2>Sức mạnh giá</h2><p>Cổ phiếu cảng biển mạnh hay yếu hơn ngành và thị trường.</p></div>'));
+  const body = el('div', 'of-body'); p.append(body); sec.append(p);
+  const tabs = () => [...nav.querySelectorAll('.pp-tab')], panes = () => [...sec.querySelectorAll(':scope > .pp-pane')];
+  const renum = () => { if (b !== nav.lastElementChild) nav.append(b); tabs().forEach((x, i) => { const sp = x.querySelector('span'), w = String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== w) sp.textContent = w; }); const k = p.querySelector('.pp-k'); if (k) k.textContent = b.querySelector('span').textContent; };
+  new MutationObserver(renum).observe(nav, {childList: true}); renum();
+  let built = false;
+  const hide = () => { p.hidden = true; p.style.display = 'none'; b.setAttribute('aria-selected', 'false'); b.classList.remove('active'); };
+  rsHide = hide;
+  const show = () => {
+    tabs().forEach(x => { if (x !== b) { x.setAttribute('aria-selected', 'false'); x.classList.remove('active'); x.tabIndex = -1; } });
+    panes().forEach(x => { if (x !== p) { x.hidden = true; x.style.display = 'none'; x.classList.remove('active'); } });
+    p.hidden = false; p.style.display = ''; b.setAttribute('aria-selected', 'true'); b.classList.add('active'); b.tabIndex = 0;
+    if (!built) { built = true; try { window.RSFlow?.build(body, window.RS_FLOW?.port); } catch (e) { console.error(e); } }
+    const u = new URL(location.href); u.searchParams.set('sub', 'rsflow'); u.hash = 'mt14'; history.replaceState(null, '', u.pathname + u.search + u.hash);
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+  };
+  nav.addEventListener('click', e => { const t = e.target.closest('.pp-tab'); if (!t) return; if (t === b) show(); else hide(); }, true);
+  if (new URL(location.href).searchParams.get('sub') === 'rsflow' && location.hash === '#mt14') setTimeout(() => b.click(), 500);
+}
 /* ---------- Mở sub-tab, điều hướng ---------- */
 function open(tab, sub, push) {
   const subs = TABS[tab]; if (!subs) return;
@@ -412,7 +438,7 @@ function open(tab, sub, push) {
   if (tab === 'mt14' && sub === 'valuation') { const v = $('#of-mt14-valuation-tab'); if (v) { v.click(); return; } }
   const hit = subs.find(x => x.k === sub) || subs[0];
   subs.forEach(x => { const on = x === hit; x.b.setAttribute('aria-selected', String(on)); x.b.classList.toggle('active', on); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; x.p.style.display = ''; });
-  if (tab === 'mt14') { const v = $('#of-mt14-valuation'); if (v) { v.hidden = true; v.style.display = 'none'; $('#of-mt14-valuation-tab')?.setAttribute('aria-selected', 'false'); $('#of-mt14-valuation-tab')?.classList.remove('active'); } setTimeout(finBuild, 30); }
+  if (tab === 'mt14') { rsHide(); const v = $('#of-mt14-valuation'); if (v) { v.hidden = true; v.style.display = 'none'; $('#of-mt14-valuation-tab')?.setAttribute('aria-selected', 'false'); $('#of-mt14-valuation-tab')?.classList.remove('active'); } setTimeout(finBuild, 30); }
   if (hit.k === 'policy') openPol(inner || polCur);
   if (push) { const u = new URL(location.href); u.searchParams.set('sub', hit.k === 'policy' ? polCur : hit.k); u.hash = tab; history.replaceState(null, '', u.pathname + u.search + u.hash); }
   refit();
@@ -477,7 +503,7 @@ function run() {
   const k = $('.majorpane[data-tab="mt1"] .kpis'), m2 = $('.majorpane[data-tab="mt2"]'); if (k && m2) m2.prepend(k);
   buildOverview();
   buildPicture();
-  financePane();
+  financePane(); rsTab();
   ['mt1', 'mt2', 'mt14'].forEach(t => { if (TABS[t]) open(t, TABS[t][0].k); });  // mỗi tab luôn có đúng một sub-tab đang mở
   nav();
   CFG.extra?.();

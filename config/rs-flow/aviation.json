@@ -1,0 +1,136 @@
+{
+  "sector": "aviation",
+  "label": "Hàng không",
+  "dashboard": "Hang-khong",
+  "filter_groups": [
+    {
+      "id": "airline",
+      "label": "Hãng bay",
+      "members": [
+        "airline"
+      ]
+    },
+    {
+      "id": "airport",
+      "label": "Cảng hàng không",
+      "members": [
+        "airport"
+      ]
+    },
+    {
+      "id": "cargo",
+      "label": "Nhà ga hàng hóa",
+      "members": [
+        "cargo"
+      ]
+    },
+    {
+      "id": "service",
+      "label": "Dịch vụ sân bay",
+      "members": [
+        "service"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "airline",
+    "airport",
+    "cargo",
+    "service"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "HVN",
+      "group": "airline",
+      "name": "Vietnam Airlines"
+    },
+    {
+      "t": "VJC",
+      "group": "airline",
+      "name": "Vietjet Air"
+    },
+    {
+      "t": "ACV",
+      "group": "airport",
+      "name": "Tổng CTCP Cảng hàng không Việt Nam"
+    },
+    {
+      "t": "SCS",
+      "group": "cargo",
+      "name": "CTCP Dịch vụ hàng hóa Sài Gòn"
+    },
+    {
+      "t": "NCT",
+      "group": "cargo",
+      "name": "CTCP Dịch vụ hàng hóa Nội Bài"
+    },
+    {
+      "t": "SGN",
+      "group": "service",
+      "name": "CTCP Dịch vụ Hàng không sân bay Tân Sơn Nhất"
+    },
+    {
+      "t": "AST",
+      "group": "service",
+      "name": "CTCP Dịch vụ Hàng không Taseco"
+    },
+    {
+      "t": "SAS",
+      "group": "service",
+      "name": "CTCP Dịch vụ Hàng không Sân bay Sài Gòn"
+    }
+  ]
+}

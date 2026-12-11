@@ -613,7 +613,8 @@ const OTAB = [
 ];
 const FTAB = [
   ['fin', '01', 'Tài chính ngành', 'Tài chính ngành', 'Kết quả kinh doanh → biên lợi nhuận → CAPEX và dở dang → công nợ, chuyển đổi tiền → nợ, thanh khoản, FCF → hiệu quả vốn, theo rổ doanh nghiệp đang chọn', financePane],
-  ['listed', '02', 'Doanh nghiệp niêm yết', 'Doanh nghiệp niêm yết', 'Quy mô, biên lợi nhuận, cường độ đầu tư và bảng cân đối từng doanh nghiệp; hồ sơ doanh nghiệp', listedPane]
+  ['listed', '02', 'Doanh nghiệp niêm yết', 'Doanh nghiệp niêm yết', 'Quy mô, biên lợi nhuận, cường độ đầu tư và bảng cân đối từng doanh nghiệp; hồ sơ doanh nghiệp', listedPane],
+  ['rsflow', '03', 'Sức mạnh giá', 'Sức mạnh giá', 'Cổ phiếu viễn thông mạnh hay yếu hơn ngành và thị trường.', () => {}]
 ];
 function head(pane, title, text) { pane.append(el('div', 'sectionhead', `<div><h2 class="sec">${esc(title)}</h2><p>${text}</p></div>`)); }
 function start() {
@@ -622,7 +623,12 @@ function start() {
   document.querySelectorAll('.majortabbtn').forEach(b => { b.setAttribute('role', 'tab'); b.addEventListener('click', () => showTab(b.dataset.tab, true)); });
   const p1 = pane('mt1'); if (p1) { const b = dataBrief(); if (b) p1.append(b); head(p1, 'Tổng quan ngành viễn thông', 'Bản đồ ngành → triển vọng. Doanh nghiệp niêm yết ở tab Tài chính ngành.'); subtabs(p1, 'mt1', OTAB); }
   const p2 = pane('mt2'); if (p2) { head(p2, 'Bức tranh ngành', 'Mỗi mục đi theo các khâu; mỗi nhóm trả lời một câu hỏi bằng dữ liệu, biểu đồ đặt ngay bên dưới.'); subtabs(p2, 'mt2', BTAB); }
-  const p14 = pane('mt14'); if (p14) { head(p14, 'Tài chính ngành', 'Số tổng hợp từ BCTC hợp nhất của rổ doanh nghiệp niêm yết đang chọn; không đại diện toàn thị trường viễn thông Việt Nam.'); subtabs(p14, 'mt14', FTAB); }
+  const p14 = pane('mt14'); if (p14) { head(p14, 'Tài chính ngành', 'Số tổng hợp từ BCTC hợp nhất của rổ doanh nghiệp niêm yết đang chọn; không đại diện toàn thị trường viễn thông Việt Nam.'); subtabs(p14, 'mt14', FTAB);
+    // Sức mạnh giá: dựng khi mở lần đầu; luôn là sub-tab cuối (sau Định giá do peer-valuation.js gắn thêm), đánh số theo vị trí.
+    { const ctl = SUBS.mt14, nav = p14.querySelector(':scope > .pp-nav'), rp = ctl.panes.rsflow, rb = nav.querySelector('[data-section="rsflow"]'), sel = ctl.select; let built = false;
+      ctl.select = key => { sel(key); if (key === 'rsflow' && !built) { built = true; try { window.RSFlow?.build(rp, window.RS_FLOW?.telecom); } catch (e) { document.documentElement.dataset.vtError = (document.documentElement.dataset.vtError || '') + 'rsflow:' + e.message + ';'; console.error(e); } } };
+      const renum = () => { if (rb !== nav.lastElementChild) nav.append(rb); [...nav.children].forEach((x, i) => { const sp = x.querySelector('span'), w = String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== w) sp.textContent = w; }); };
+      new MutationObserver(renum).observe(nav, {childList: true}); renum(); } }
   const p7 = pane('mt7'); if (p7) { const s = el('section', 'section'); s.innerHTML = '<div id="vt-news" aria-label="Tin ngành Viễn thông"><p role="status">Đang tải tin ngành Viễn thông…</p></div>'; p7.append(s); }
   queue.splice(0).forEach(f => { try { f(); } catch (e) { console.error(e); } });
   apply(route(), false);

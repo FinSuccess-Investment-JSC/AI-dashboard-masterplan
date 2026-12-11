@@ -1,0 +1,172 @@
+{
+  "sector": "oil",
+  "label": "Dầu khí",
+  "dashboard": "Dau-khi",
+  "universe": [
+    {
+      "t": "PVS",
+      "group": "upstream",
+      "name": "PTSC"
+    },
+    {
+      "t": "PVD",
+      "group": "upstream",
+      "name": "PV Drilling"
+    },
+    {
+      "t": "PVB",
+      "group": "upstream",
+      "name": "Bọc ống dầu khí"
+    },
+    {
+      "t": "GAS",
+      "group": "gas",
+      "name": "PV GAS"
+    },
+    {
+      "t": "CNG",
+      "group": "gas",
+      "name": "CNG Việt Nam"
+    },
+    {
+      "t": "PVT",
+      "group": "shipping",
+      "name": "PV Trans"
+    },
+    {
+      "t": "PVP",
+      "group": "shipping",
+      "name": "Vận tải dầu khí Thái Bình Dương"
+    },
+    {
+      "t": "BSR",
+      "group": "refining",
+      "name": "Lọc hóa dầu Bình Sơn"
+    },
+    {
+      "t": "PLX",
+      "group": "distribution",
+      "name": "Petrolimex"
+    },
+    {
+      "t": "OIL",
+      "group": "distribution",
+      "name": "PV OIL"
+    },
+    {
+      "t": "PLC",
+      "group": "other",
+      "name": "Hóa dầu Petrolimex"
+    },
+    {
+      "t": "PET",
+      "group": "other",
+      "name": "Petrosetco"
+    }
+  ],
+  "filter_groups": [
+    {
+      "id": "upstream",
+      "label": "Thượng nguồn",
+      "members": [
+        "upstream"
+      ]
+    },
+    {
+      "id": "gas",
+      "label": "Khí",
+      "members": [
+        "gas"
+      ]
+    },
+    {
+      "id": "shipping",
+      "label": "Vận tải",
+      "members": [
+        "shipping"
+      ]
+    },
+    {
+      "id": "refining",
+      "label": "Lọc dầu",
+      "members": [
+        "refining"
+      ]
+    },
+    {
+      "id": "distribution",
+      "label": "Phân phối",
+      "members": [
+        "distribution"
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Khác",
+      "members": [
+        "other"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "upstream",
+    "gas",
+    "shipping",
+    "refining",
+    "distribution",
+    "other"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  }
+}

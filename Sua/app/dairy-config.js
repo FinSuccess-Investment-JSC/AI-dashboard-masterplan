@@ -10,6 +10,10 @@ const finLast = key => { const p = window[key]?.periods?.at(-1); return p ? 'Q' 
 const lastMilestone = id => { const d = (window.PKG.charts.find(c => c.id === id)?.items || []).map(x => x.d).sort().at(-1); return d ? 'mốc ' + d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : ''; };
 const valDate = () => { const V = window.COMPANY_VALUATION?.companies || {}; return (window.DAIRY_FIN?.companies || []).map(c => V[c.ticker]?.date).filter(Boolean).sort().at(-1) || ''; };
 // Tài chính ngành › 03 Định giá: app/peer-valuation.js (data-auto) tìm #of-mt14-valuation .of-body rồi vẽ 4 chart vào đó.
+// Sức mạnh giá (11/12/2026): app/rs-flow.js dựng lười khi mở sub-tab (pane hết hidden), số từ window.RS_FLOW.dairy.
+const rsHost = () => { const h = document.createElement('div'); h.className = 'rf-wide'; let done = false;
+  const go = () => { if (done) return; const pane = h.closest('.rf-pane'); if (!pane || pane.hidden) return; done = true; try { window.RSFlow?.build(h, window.RS_FLOW?.dairy); } catch (e) { console.error(e); } };
+  new MutationObserver(go).observe(document.documentElement, {subtree: true, attributes: true, attributeFilter: ['hidden']}); setTimeout(go, 0); return h; };
 const valHost = () => { const h = document.createElement('div'); h.id = 'of-mt14-valuation'; h.className = 'rf-wide'; h.innerHTML = '<div class="of-body"></div>'; return h; };
 window.PKG = {
   key: 'dairy', prefix: 'sua', label: 'Sữa',
@@ -157,6 +161,7 @@ window.PKG = {
         {q: 'Thị trường định giá cổ phiếu sữa ở mức nào?', id: 'rf-q-pe', meta: 'lần · rổ "Sữa" VNDirect (VNM)', take: ['sua-03']}]},
       {k: 'valuation', t: 'Định giá', d: 'P/B so với ROE, biên gộp so với ROE, lợi suất lợi nhuận và bội số dòng tiền giữa các mã sữa.', asof: () => valDate(), items: [
         {q: 'Mã sữa nào đang rẻ hay đắt so với khả năng sinh lời?', id: 'rf-q-val', meta: 'P/E, P/B theo phiên (VNDirect) · số tài chính TTM từ BCTC hợp nhất quý', after: valHost}]},
+      {k: 'rsflow', t: 'Sức mạnh giá', d: 'Cổ phiếu sữa mạnh hay yếu hơn ngành và thị trường.', asof: () => window.RS_FLOW?.dairy?.as_of, items: [{html: rsHost}]},
     ]},
   },
 };

@@ -346,6 +346,7 @@ function open(key, sub, push) {
   if (push) { const u = new URL(location.href); u.searchParams.set('sub', hit.s.k); u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
   setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
   if (key === 'mt14') setTimeout(finBuild, 30);
+  if (hit.s.k === 'rsflow' && !hit.rs) { hit.rs = 1; try { window.RSFlow?.build(hit.body, window.RS_FLOW?.pharma); } catch (e) { console.error(e); } }
 }
 // Dựng Tài chính ngành › 01 khi chỗ chứa đã hiện (đo đúng chiều rộng chart); mở thẳng ?sub=companies hoặc ?sub=valuation thì đợi tới khi bấm 01.
 let finHostEl = null;
@@ -363,7 +364,8 @@ function financePane() {
   const CMP_IDS = ['duoc-03'], CMP_SEL = ['.sector-valuation'];
   const fnav = el('div', 'pp-nav'); fnav.setAttribute('role', 'tablist'); fnav.setAttribute('aria-label', 'Tài chính ngành'); sec.append(fnav);
   const FIN = [{k: 'fin', t: 'Tài chính ngành', goal: 'Lợi nhuận, biên, đầu tư, công nợ và dòng tiền của 8 doanh nghiệp dược & y tế niêm yết, cộng gộp từ BCTC quý.'},
-    {k: 'companies', t: 'Doanh nghiệp niêm yết', goal: 'Từng mã: so sánh tài chính, xu hướng theo quý và định giá rổ ngành theo phiên.'}];
+    {k: 'companies', t: 'Doanh nghiệp niêm yết', goal: 'Từng mã: so sánh tài chính, xu hướng theo quý và định giá rổ ngành theo phiên.'},
+    {k: 'rsflow', t: 'Sức mạnh giá', goal: 'Cổ phiếu dược & y tế mạnh hay yếu hơn ngành và thị trường.'}];
   const subs = FIN.map((s, i) => {
     const num = String(i + 1).padStart(2, '0');
     const b = el('button', 'tabbtn pp-tab', `<span>${num}</span>${esc(s.t)}`); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.sub = s.k; b.id = `of-mt14-${s.k}-tab`;
@@ -375,6 +377,10 @@ function financePane() {
     return {s, b, p: sp, body};
   });
   subs[0].body.append(host); host.classList.add('of-wide');
+  // Sức mạnh giá luôn đứng cuối (sau Định giá do peer-valuation.js gắn thêm); đánh số theo vị trí.
+  const renum = () => { const rb = fnav.querySelector('[data-sub="rsflow"]'); if (rb && rb !== fnav.lastElementChild) fnav.append(rb);
+    [...fnav.children].forEach((x, i) => { const sp = x.querySelector('span'), w = String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== w) sp.textContent = w; }); };
+  new MutationObserver(renum).observe(fnav, {childList: true}); renum();
   const cb = subs[1].body, moved = new Set();
   const take = n => { if (!n || moved.has(n) || [...moved].some(m => m.contains(n))) return; const was = n.closest('.of-rest'); n.hidden = false; cb.append(n); moved.add(n);
     if (n.matches('.financial-comparison') || n.querySelector('table')) n.classList.add('of-wide');

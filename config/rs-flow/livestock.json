@@ -1,0 +1,113 @@
+{
+  "sector": "livestock",
+  "label": "Chăn nuôi",
+  "dashboard": "Chan-nuoi",
+  "universe": [
+    {
+      "t": "DBC",
+      "group": "chain",
+      "name": "CTCP Tập đoàn Dabaco Việt Nam"
+    },
+    {
+      "t": "BAF",
+      "group": "chain",
+      "name": "CTCP Nông nghiệp BAF Việt Nam"
+    },
+    {
+      "t": "HPA",
+      "group": "chain",
+      "name": "CTCP Tập đoàn Nông nghiệp Hòa Phát"
+    },
+    {
+      "t": "MML",
+      "group": "meat",
+      "name": "CTCP Masan MEATLife"
+    },
+    {
+      "t": "HAG",
+      "group": "mixed",
+      "name": "CTCP Hoàng Anh Gia Lai"
+    }
+  ],
+  "filter_groups": [
+    {
+      "id": "chain",
+      "label": "Chuỗi khép kín",
+      "members": [
+        "chain"
+      ]
+    },
+    {
+      "id": "meat",
+      "label": "Chế biến thịt",
+      "members": [
+        "meat"
+      ]
+    },
+    {
+      "id": "mixed",
+      "label": "Chăn nuôi & cây ăn trái",
+      "members": [
+        "mixed"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "chain",
+    "meat",
+    "mixed"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  }
+}

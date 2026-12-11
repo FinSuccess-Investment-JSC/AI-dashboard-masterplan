@@ -1,0 +1,128 @@
+{
+  "sector": "pharma",
+  "label": "Dược & y tế",
+  "dashboard": "Duoc",
+  "filter_groups": [
+    {
+      "id": "mfg",
+      "label": "Sản xuất dược",
+      "members": [
+        "mfg"
+      ]
+    },
+    {
+      "id": "retail",
+      "label": "Bán lẻ dược",
+      "members": [
+        "retail"
+      ]
+    },
+    {
+      "id": "hosp",
+      "label": "Bệnh viện",
+      "members": [
+        "hosp"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "mfg",
+    "retail",
+    "hosp"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "DHG",
+      "group": "mfg",
+      "name": "CTCP Dược Hậu Giang"
+    },
+    {
+      "t": "IMP",
+      "group": "mfg",
+      "name": "CTCP Dược phẩm Imexpharm"
+    },
+    {
+      "t": "DBD",
+      "group": "mfg",
+      "name": "CTCP Dược - Trang thiết bị y tế Bình Định (Bidiphar)"
+    },
+    {
+      "t": "TRA",
+      "group": "mfg",
+      "name": "CTCP Traphaco"
+    },
+    {
+      "t": "DMC",
+      "group": "mfg",
+      "name": "CTCP Xuất nhập khẩu Y tế Domesco"
+    },
+    {
+      "t": "DVN",
+      "group": "mfg",
+      "name": "Tổng công ty Dược Việt Nam (Vinapharm)"
+    },
+    {
+      "t": "FRT",
+      "group": "retail",
+      "name": "CTCP Bán lẻ Kỹ thuật số FPT"
+    },
+    {
+      "t": "TNH",
+      "group": "hosp",
+      "name": "CTCP Bệnh viện Quốc tế Thái Nguyên"
+    }
+  ]
+}

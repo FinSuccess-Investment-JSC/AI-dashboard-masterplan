@@ -102,7 +102,8 @@ const PICT = [
 ];
 const FIN = [['sector', 'Tài chính ngành', 'Chỉ số cộng gộp từ BCTC hợp nhất quý theo nhóm mô hình kinh doanh (tổng tử số ÷ tổng mẫu số).'],
   ['listed', 'Doanh nghiệp niêm yết', 'Từng mã: mô hình và biến quyết định, xu hướng tài chính theo quý, kế hoạch – kết quả, P/B rổ mã.'],
-  ['valuation', 'Định giá', 'P/B, P/E so với ROE và lợi suất lợi nhuận giữa các mã, số theo phiên.']];
+  ['valuation', 'Định giá', 'P/B, P/E so với ROE và lợi suất lợi nhuận giữa các mã, số theo phiên.'],
+  ['rsflow', 'Sức mạnh giá', 'Cổ phiếu bất động sản mạnh hay yếu hơn ngành và thị trường.']];
 // 03/12/2026: Chính sách về lại sub-tab cuối của Bức tranh ngành (05), như Điện; #mt4 và ?sub=<văn bản cũ> tự chuyển tới đó (RePolicy.open mở đúng nhóm/module).
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
 // Link cũ: tab → [tab mới, sub-tab, đích cuộn, khóa văn bản cũ].
@@ -454,6 +455,7 @@ function open(key, sub, push) {
   const hit = subs.find(x => x.s.k === sub) || subs[0];
   subs.forEach(x => { const on = x === hit; x.b.setAttribute('aria-selected', String(on)); x.b.classList.toggle('active', on); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; });
   const nb = hit.b.parentElement; if (nb && nb.scrollWidth > nb.clientWidth) nb.scrollLeft = Math.max(0, hit.b.offsetLeft - 12);
+  if (key === 'mt14' && hit.s.k === 'rsflow' && !hit.rsBuilt) { hit.rsBuilt = true; try { window.RSFlow?.build(hit.body, window.RS_FLOW?.realestate); } catch (e) { console.error(e); } }
   if (key === 'mt2' && hit.s.k === 'explorer' && !xBuilt && window.ReExplorer) { xBuilt = true; window.ReExplorer.build($('#re-explorer')); }
   if (push != null) setUrl(key, hit.s.k, null, push);
   setTimeout(() => window.dispatchEvent(new Event('resize')), 30);

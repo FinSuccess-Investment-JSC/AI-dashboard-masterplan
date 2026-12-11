@@ -1,0 +1,128 @@
+{
+  "sector": "shipping",
+  "label": "Vận tải biển",
+  "dashboard": "Van-tai-bien",
+  "filter_groups": [
+    {
+      "id": "tanker",
+      "label": "Tàu dầu & khí",
+      "members": [
+        "tanker"
+      ]
+    },
+    {
+      "id": "bulk",
+      "label": "Hàng rời",
+      "members": [
+        "bulk"
+      ]
+    },
+    {
+      "id": "container",
+      "label": "Container",
+      "members": [
+        "container"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "tanker",
+    "bulk",
+    "container"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "PVT",
+      "group": "tanker",
+      "name": "CTCP Vận tải Dầu khí"
+    },
+    {
+      "t": "VTO",
+      "group": "tanker",
+      "name": "CTCP Vận tải Xăng dầu VITACO"
+    },
+    {
+      "t": "VIP",
+      "group": "tanker",
+      "name": "CTCP Vận tải Xăng dầu VIPCO"
+    },
+    {
+      "t": "PVP",
+      "group": "tanker",
+      "name": "CTCP Vận tải Dầu khí Thái Bình Dương"
+    },
+    {
+      "t": "GSP",
+      "group": "tanker",
+      "name": "CTCP Vận tải Sản phẩm khí quốc tế"
+    },
+    {
+      "t": "VOS",
+      "group": "bulk",
+      "name": "CTCP Vận tải biển Việt Nam"
+    },
+    {
+      "t": "VNA",
+      "group": "bulk",
+      "name": "CTCP Vận tải biển Vinaship"
+    },
+    {
+      "t": "HAH",
+      "group": "container",
+      "name": "CTCP Vận tải và Xếp dỡ Hải An"
+    }
+  ]
+}
