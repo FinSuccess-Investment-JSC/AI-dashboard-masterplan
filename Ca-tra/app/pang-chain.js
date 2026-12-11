@@ -74,7 +74,7 @@ function drawWeekly(c, s, e, datasets, opts) {
 /* pg-302 Bã đậu nành và ngô CBOT */
 {const S = WS.soymeal || [], O = WS.corn || [];
  if (S.filter(fin).length >= 26) {
-  const c = K.card('pg-302', 'Giá bã đậu nành và ngô CBOT', 'hợp đồng tương lai sàn Chicago · đóng cửa cuối tuần · bã đậu nành trục trái (USD/short ton), ngô trục phải (US cent/bushel)');
+  const c = K.card('pg-302', 'Giá bã đậu nành và ngô CBOT', 'hợp đồng tương lai sàn Chicago · đóng cửa cuối tuần · bã đậu nành trục trái (USD/short ton), ngô trục phải (US cent/bushel) · tab Chu kỳ dùng khô đậu IMF/FRED (USD/tấn), số khác nguồn này');
   const render = span => {
     const [s, e] = windowFrom(['soymeal', 'corn'], span), idx = range(s, e);
     drawWeekly(c, s, e, [
@@ -193,7 +193,7 @@ const costQ = ({q: 'Chi phí nuôi và thức ăn gồm những gì?', id: 'pg-q
  const SER = [['Cá tra nguyên liệu', R, C.navy, 2.6], ['Bã đậu nành', vnd(S), C.gold, 1.8], ['Ngô', vnd(O), C.light, 1.8], ['Bột cá', vnd(F), C.teal, 1.8]];
  const e = lastIdx(R);
  if (e >= 24) {
-  const c = K.card('pg-322', 'Giá cá nguyên liệu so với giá nguyên liệu thức ăn (chỉ số)', 'tháng đầu kỳ = 100 · bã đậu nành, ngô, bột cá: giá thế giới quy VND theo tỷ giá trung tâm');
+  const c = K.card('pg-322', 'Giá cá nguyên liệu so với giá nguyên liệu thức ăn (chỉ số)', 'tháng đầu kỳ = 100 · bã đậu nành (CBOT), ngô, bột cá: giá thế giới quy VND theo tỷ giá trung tâm · tab Chu kỳ dùng khô đậu IMF/FRED, hai nguồn cho số khác nhau');
   const render = span => {
     let s = Math.max(0, e - Number(span) + 1);
     while (s < e && !SER.every(x => fin(x[1][s]))) s++;

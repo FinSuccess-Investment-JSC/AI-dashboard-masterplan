@@ -1,0 +1,840 @@
+{
+ "schema": "indicator-mapping/1",
+ "key": "seafood",
+ "page": "Thuy-san",
+ "note": "Trang Thuy-san chỉ là trang chọn (redirect) sang Ca-tra/ hoặc Tom/; chart nằm ở trang đó. \"page\":\"Thuy-san\" theo yêu cầu điều phối, \"actual_page\" là trang thật chứa chart. Điều phối viên gộp vào data/cycle config seafood (không sửa tại đây).",
+ "indicators": [
+  {
+   "cycle_indicator": "pang_raw_price",
+   "industry_driver": "d_price",
+   "subsector": [
+    "pang"
+   ],
+   "source_chart": [
+    {
+     "el": "chPang",
+     "tab": "mt2",
+     "sub": null,
+     "label": "Giá cá tra nguyên liệu",
+     "page": "Thuy-san",
+     "actual_page": "Ca-tra"
+    },
+    {
+     "el": "chPangSpread",
+     "tab": "mt3",
+     "page": "Thuy-san",
+     "actual_page": "Ca-tra"
+    }
+   ],
+   "source_chart_id": "chPang",
+   "source_block_id": null,
+   "dataset_id": "public: seafood-public-data.json#commodity.pangasius (VASEP điểm giữa, 2019+); chu kỳ: commodity.pangasius_wi (WiData 74384, 2016+)",
+   "transformation": "yoy3m",
+   "transform_note": "Chart: VASEP điểm giữa khoảng giá (0,25). Chu kỳ: WiData số nguyên. KHÁC phiên bản (94/95 tháng chung lệch; 2026-11 36,75 vs 35). Chu kỳ dùng YoY 3 tháng, lag 1, xác nhận 3 tháng.",
+   "freq": "M",
+   "known_lag_days": 7,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "giá bán -> doanh thu/biên"
+   },
+   "backtest": [
+    {
+     "view": "pang",
+     "target": "revenue_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.748,
+     "n": 27,
+     "p_adj": 0.00702,
+     "ref": "validation.items[0]"
+    },
+    {
+     "view": "pang",
+     "target": "npat_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.5759,
+     "n": 27,
+     "p_adj": 0.00056,
+     "ref": "validation.items[1]"
+    },
+    {
+     "view": "pang",
+     "target": "gm_chg",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.7626,
+     "n": 27,
+     "p_adj": 0.0,
+     "ref": "validation.items[2]"
+    }
+   ],
+   "rationale": "Giá bán tăng -> doanh thu, biên DN khép kín (VHC, ANV) tăng; IDI mua ngoài chịu giá vốn.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Thuy-san.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "WiData làm tròn số nguyên, bước 1 nghìn ~2,9% ~ band_g 3%",
+    "đồng thời không dẫn dắt",
+    "rổ gộp triệt tiêu VHC/ANV vs IDI",
+    "CONFLICT 2 phiên bản chưa chốt nguồn chuẩn"
+   ]
+  },
+  {
+   "cycle_indicator": "pang_fry_price",
+   "industry_driver": "d_price",
+   "subsector": [
+    "pang"
+   ],
+   "source_chart": [
+    {
+     "el": "chFryLead",
+     "tab": "mt3",
+     "page": "Thuy-san",
+     "actual_page": "Ca-tra"
+    },
+    {
+     "block": "pg-301",
+     "page": "Thuy-san",
+     "actual_page": "Ca-tra"
+    }
+   ],
+   "source_chart_id": "chFryLead",
+   "source_block_id": "pg-301",
+   "dataset_id": "chFryLead: seafood-public-data.json#commodity.pangasius_fry_wi (WiData 264825) = chu kỳ; chPang dùng pangasius_fry (VASEP 13 điểm)",
+   "transformation": "yoy3m",
+   "transform_note": "Khớp chFryLead 42/42 (yoy3m). chPang vẽ VASEP 54,0 vs WiData 45 (2026-11): KHÁC phiên bản.",
+   "freq": "M",
+   "known_lag_days": 7,
+   "role": "leading",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "giống -> cung 6-8 tháng -> giá cá"
+   },
+   "backtest": [
+    {
+     "view": "pang",
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 5,
+     "corr": 0.6259,
+     "n": 7,
+     "p_adj": 1.0,
+     "ref": "validation.items[3]"
+    },
+    {
+     "view": "pang",
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "corr": -0.0249,
+     "n": 9,
+     "p_adj": 1.0,
+     "ref": "validation.items[4]"
+    },
+    {
+     "view": "pang",
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "corr": 0.1637,
+     "n": 9,
+     "p_adj": 1.0,
+     "ref": "validation.items[5]"
+    }
+   ],
+   "rationale": "Giá giống tăng -> thả nhiều -> cung tăng -> giá cá giảm sau 6-8 tháng (với giá cá tương lai ÂM; với doanh thu cùng kỳ DƯƠNG).",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Thuy-san.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "chuỗi từ 2023-06",
+    "lag_range [0,6] < kỳ vọng 6-8 tháng",
+    "chưa kiểm giá giống -> giá cá NL",
+    "n=7-9 quý"
+   ]
+  },
+  {
+   "cycle_indicator": "pang_export_value",
+   "industry_driver": "d_volume",
+   "subsector": [
+    "pang"
+   ],
+   "source_chart": {
+    "block": "pg-201",
+    "page": "Thuy-san",
+    "actual_page": "Ca-tra"
+   },
+   "source_chart_id": "pg-201",
+   "source_block_id": "pg-201",
+   "dataset_id": "data/pangasius/export/vasep_export.json metric=value, period_type=M",
+   "transformation": "yoy3m, mùa vụ",
+   "transform_note": "Khớp nguồn (2026-11 223,1 ước tính). Chỉ có ở module pg-201, không có chart ở mt2 lõi. yoy3m, có mùa vụ.",
+   "freq": "M",
+   "known_lag_days": 25,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "kim ngạch XK -> doanh thu"
+   },
+   "backtest": [
+    {
+     "view": "pang",
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.8672,
+     "n": 6,
+     "p_adj": 0.46706,
+     "ref": "validation.items[6]"
+    },
+    {
+     "view": "pang",
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.8164,
+     "n": 6,
+     "p_adj": 1.0,
+     "ref": "validation.items[7]"
+    },
+    {
+     "view": "pang",
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.9388,
+     "n": 6,
+     "p_adj": 0.02375,
+     "ref": "validation.items[8]"
+    }
+   ],
+   "rationale": "Kim ngạch XK cá tra tăng -> doanh thu DN xuất khẩu tăng.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Thuy-san.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "thiếu 2023-03,04,07, 2024-12",
+    "tháng cuối là ước tính VASEP, có thể điều chỉnh (TS-15)",
+    "n=6 quý"
+   ]
+  },
+  {
+   "cycle_indicator": "us_pang_fillet_value",
+   "industry_driver": "d_demand",
+   "subsector": [
+    "pang"
+   ],
+   "source_chart": {
+    "block": "pg-101",
+    "page": "Thuy-san",
+    "actual_page": "Ca-tra"
+   },
+   "source_chart_id": "pg-101",
+   "source_block_id": "pg-101",
+   "dataset_id": "data/pangasius/world/noaa_us_imports.json (NOAA FOSS HTS 0304620020) vs chUsShare dùng macro.us_imp_0304_vn (WiData HS 0304)",
+   "transformation": "yoy3m, mùa vụ",
+   "transform_note": "KHÁC định nghĩa: 2026-09 12,68 (FOSS HTS 0304620020) vs 48,26 triệu USD (WiData HS 0304) = 3,8 lần. Chu kỳ dùng FOSS, yoy3m, có mùa vụ.",
+   "freq": "M",
+   "known_lag_days": 60,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "cầu Mỹ -> doanh thu"
+   },
+   "backtest": [
+    {
+     "view": "pang",
+     "target": "revenue_yoy",
+     "verdict": "weak",
+     "lag_m": 1,
+     "corr": 0.6102,
+     "n": 27,
+     "p_adj": 1.0,
+     "ref": "validation.items[9]"
+    },
+    {
+     "view": "pang",
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 1,
+     "corr": 0.4325,
+     "n": 27,
+     "p_adj": 1.0,
+     "ref": "validation.items[10]"
+    },
+    {
+     "view": "pang",
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 0,
+     "corr": 0.6893,
+     "n": 27,
+     "p_adj": 0.14536,
+     "ref": "validation.items[11]"
+    }
+   ],
+   "rationale": "Mỹ nhập phi lê cá tra từ VN tăng -> đơn hàng/doanh thu DN tăng; nhạy thuế POR.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Thuy-san.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "trễ 60 ngày",
+    "nhạy POR",
+    "định nghĩa khác chart thị phần chUsShare (CONFLICT, không ghép)"
+   ]
+  },
+  {
+   "cycle_indicator": "seafood_export_total",
+   "industry_driver": "d_volume",
+   "subsector": [
+    "pang",
+    "shrimp"
+   ],
+   "source_chart": {
+    "el": "chMkt",
+    "tab": "mt2",
+    "page": "Thuy-san",
+    "actual_page": "Ca-tra"
+   },
+   "source_chart_id": "chMkt",
+   "source_block_id": null,
+   "dataset_id": "seafood-public-data.json#macro.exp_seafood (WiData 83499)",
+   "transformation": "yoy3m, mùa vụ",
+   "transform_note": "Khớp 95/95 điểm (2026-11 1117,6586). yoy3m, có mùa vụ.",
+   "freq": "M",
+   "known_lag_days": 7,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "kim ngạch XK toàn ngành -> doanh thu"
+   },
+   "backtest": [
+    {
+     "view": "pang",
+     "target": "revenue_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.8692,
+     "n": 27,
+     "p_adj": 0.0,
+     "ref": "validation.items[12]"
+    },
+    {
+     "view": "pang",
+     "target": "npat_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.6683,
+     "n": 27,
+     "p_adj": 0.00216,
+     "ref": "validation.items[13]"
+    },
+    {
+     "view": "pang",
+     "target": "gm_chg",
+     "verdict": "supported",
+     "lag_m": 1,
+     "corr": 0.7819,
+     "n": 26,
+     "p_adj": 0.0,
+     "ref": "validation.items[14]"
+    },
+    {
+     "view": "shrimp",
+     "target": "revenue_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.7964,
+     "n": 27,
+     "p_adj": 0.0,
+     "ref": "validation.items[15]"
+    },
+    {
+     "view": "shrimp",
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 2,
+     "corr": 0.4354,
+     "n": 24,
+     "p_adj": 1.0,
+     "ref": "validation.items[16]"
+    },
+    {
+     "view": "shrimp",
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 2,
+     "corr": 0.5121,
+     "n": 26,
+     "p_adj": 0.08064,
+     "ref": "validation.items[17]"
+    }
+   ],
+   "rationale": "Kim ngạch XK thủy sản tăng -> doanh thu nhóm niêm yết tăng.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Thuy-san.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "toàn ngành thủy sản, không riêng cá tra/tôm",
+    "điều khiển pha view Tôm (TS-02: lệch kim ngạch tôm yoy3m +2,3%)"
+   ]
+  },
+  {
+   "cycle_indicator": "soymeal_usd",
+   "industry_driver": "d_cost",
+   "subsector": [
+    "pang",
+    "shrimp"
+   ],
+   "source_chart": [
+    {
+     "el": "chFeed",
+     "tab": "mt2",
+     "page": "Thuy-san",
+     "actual_page": "Ca-tra"
+    },
+    {
+     "el": "chFeedIdx",
+     "tab": "mt3",
+     "page": "Thuy-san",
+     "actual_page": "Ca-tra"
+    }
+   ],
+   "source_chart_id": "chFeed",
+   "source_block_id": null,
+   "dataset_id": "seafood-public-data.json#commodity.soymeal (IMF PSMEAUSDM); Tom shm-feed/pg-302 dùng CBOT futures (WiData)",
+   "transformation": "yoy3m",
+   "transform_note": "Khớp chFeed (sai số làm tròn 0,01). KHÁC shm-feed/pg-302 (CBOT). yoy3m. Nhãn chart \"CBOT\" nhưng nguồn IMF (TS-17).",
+   "freq": "M",
+   "known_lag_days": 40,
+   "role": "leading",
+   "expected_sign": -1,
+   "earnings_impact": {
+    "target": "gm_chg",
+    "channel": "chi phí thức ăn -> biên"
+   },
+   "backtest": [
+    {
+     "view": "pang",
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 1,
+     "corr": -0.2457,
+     "n": 27,
+     "p_adj": 1.0,
+     "ref": "validation.items[18]"
+    },
+    {
+     "view": "pang",
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 5,
+     "corr": -0.1593,
+     "n": 27,
+     "p_adj": 1.0,
+     "ref": "validation.items[19]"
+    },
+    {
+     "view": "shrimp",
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 6,
+     "corr": -0.3055,
+     "n": 25,
+     "p_adj": 1.0,
+     "ref": "validation.items[20]"
+    },
+    {
+     "view": "shrimp",
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 6,
+     "corr": 0.0273,
+     "n": 27,
+     "p_adj": 1.0,
+     "ref": "validation.items[21]"
+    }
+   ],
+   "rationale": "Khô đậu tăng -> giá thức ăn tăng -> biên gộp giảm.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Thuy-san.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "khô đậu +64% YoY (2026-10) nhưng chưa tách được tác động lên biên",
+    "validation weak, p_adj 1,0",
+    "thức ăn 84% giá thành (chart/Funan) vs 50-70% (config) (TS-06)"
+   ]
+  },
+  {
+   "cycle_indicator": "fishmeal_usd",
+   "industry_driver": "d_cost",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart": [
+    {
+     "block": "pg-303",
+     "page": "Thuy-san",
+     "actual_page": "Ca-tra"
+    },
+    {
+     "el": "chFeedIdx",
+     "tab": "mt3",
+     "page": "Thuy-san",
+     "actual_page": "Ca-tra"
+    }
+   ],
+   "source_chart_id": "pg-303",
+   "source_block_id": "pg-303",
+   "dataset_id": "seafood-public-data.json#commodity.fishmeal (IMF PFISHUSDM)",
+   "transformation": "yoy3m",
+   "transform_note": "Khớp (sai số làm tròn). Chart Tôm không có đường bột cá; chFeedIdx gán 0,15 bột cá cho CÁ TRA.",
+   "freq": "M",
+   "known_lag_days": 40,
+   "role": "leading",
+   "expected_sign": -1,
+   "earnings_impact": {
+    "target": "npat_yoy",
+    "channel": "chi phí thức ăn -> biên"
+   },
+   "backtest": [
+    {
+     "view": "shrimp",
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 6,
+     "corr": 0.2806,
+     "n": 25,
+     "p_adj": 1.0,
+     "ref": "validation.items[22]"
+    },
+    {
+     "view": "shrimp",
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 6,
+     "corr": -0.0228,
+     "n": 27,
+     "p_adj": 1.0,
+     "ref": "validation.items[23]"
+    }
+   ],
+   "rationale": "Bột cá tăng -> thức ăn tôm đắt -> LNST giảm.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Thuy-san.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "validation weak, sai dấu npat +0,281",
+    "không có chart bột cá ở trang Tôm"
+   ]
+  },
+  {
+   "cycle_indicator": "shrimp_export_value",
+   "industry_driver": "d_volume",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart": {
+    "block": "shm-vnx",
+    "dynamic": true,
+    "page": "Thuy-san",
+    "actual_page": "Tom"
+   },
+   "source_chart_id": "shm-vnx",
+   "source_block_id": "shm-vnx",
+   "dataset_id": "data/shrimp-market.json#vn_monthly.total (VASEP)",
+   "transformation": "yoy3m, mùa vụ",
+   "transform_note": "Khớp 35/35 điểm. yoy3m, có mùa vụ.",
+   "freq": "M",
+   "known_lag_days": 25,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "kim ngạch tôm -> doanh thu"
+   },
+   "backtest": [
+    {
+     "view": "shrimp",
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.6279,
+     "n": 6,
+     "p_adj": 1.0,
+     "ref": "validation.items[24]"
+    },
+    {
+     "view": "shrimp",
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.5525,
+     "n": 5,
+     "p_adj": null,
+     "ref": "validation.items[25]"
+    },
+    {
+     "view": "shrimp",
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 2,
+     "corr": -0.0985,
+     "n": 6,
+     "p_adj": 1.0,
+     "ref": "validation.items[26]"
+    }
+   ],
+   "rationale": "Kim ngạch XK tôm tăng -> doanh thu nhóm tôm tăng.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Thuy-san.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "2026-11 sơ bộ, known 2026-12-25 sau ngày build (TS-15)",
+    "n=5-6 quý",
+    "shm-vnx đã có cột nhạt cho số sơ bộ"
+   ]
+  },
+  {
+   "cycle_indicator": "us_shrimp_value_vn",
+   "industry_driver": "d_demand",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart": {
+    "block": "shm-imp",
+    "dynamic": true,
+    "page": "Thuy-san",
+    "actual_page": "Tom"
+   },
+   "source_chart_id": "shm-imp",
+   "source_block_id": "shm-imp",
+   "dataset_id": "NOAA FOSS 0306+1605 (chu kỳ) vs shrimp-market.json#us_price.VN (0306 thô) vs us_imp_0306_vn (WiData)",
+   "transformation": "yoy3m, mùa vụ",
+   "transform_note": "KHÁC 3 định nghĩa: 2026-09 54,60 (FOSS 0306+1605) vs 18,71 (0306 thô) vs 19,23 (WiData); 2023-01 40,72 vs 12,66 (3,2 lần). yoy3m, có mùa vụ.",
+   "freq": "M",
+   "known_lag_days": 60,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "cầu Mỹ -> doanh thu"
+   },
+   "backtest": [
+    {
+     "view": "shrimp",
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.3292,
+     "n": 10,
+     "p_adj": 1.0,
+     "ref": "validation.items[27]"
+    },
+    {
+     "view": "shrimp",
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "corr": -0.1791,
+     "n": 9,
+     "p_adj": 1.0,
+     "ref": "validation.items[28]"
+    },
+    {
+     "view": "shrimp",
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "corr": -0.0287,
+     "n": 10,
+     "p_adj": 1.0,
+     "ref": "validation.items[29]"
+    }
+   ],
+   "rationale": "Mỹ nhập tôm từ VN tăng -> doanh thu nhóm tôm tăng.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Thuy-san.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "trễ 60 ngày",
+    "3 định nghĩa cùng nhãn \"Mỹ nhập tôm VN\" (TS-10, CONFLICT không ghép)",
+    "n=9-10"
+   ]
+  },
+  {
+   "cycle_indicator": "shrimp_price_camau",
+   "industry_driver": "d_price",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart": {
+    "el": "chShrimp",
+    "tab": "mt2",
+    "page": "Thuy-san",
+    "actual_page": "Tom"
+   },
+   "source_chart_id": "chShrimp",
+   "source_block_id": null,
+   "dataset_id": "seafood-public-data.json#commodity.shrimp50_camau (WiData 74379)",
+   "transformation": "yoy3m",
+   "transform_note": "Khớp 37/37. Chart từ 2023-11, chu kỳ từ 2022-01. yoy3m. 2026-11 115 vs 2025-11 132 = -12,9% YoY.",
+   "freq": "M",
+   "known_lag_days": 7,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "giá bán tôm -> doanh thu/biên"
+   },
+   "backtest": [
+    {
+     "view": "shrimp",
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "corr": 0.397,
+     "n": 15,
+     "p_adj": 1.0,
+     "ref": "validation.items[30]"
+    },
+    {
+     "view": "shrimp",
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "corr": -0.045,
+     "n": 12,
+     "p_adj": 1.0,
+     "ref": "validation.items[31]"
+    },
+    {
+     "view": "shrimp",
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "corr": 0.3908,
+     "n": 14,
+     "p_adj": 1.0,
+     "ref": "validation.items[32]"
+    }
+   ],
+   "rationale": "Giá tôm tăng -> DN khép kín hưởng, DN mua ngoài chịu giá vốn.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Thuy-san.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "chart ngắn hơn chu kỳ",
+    "n=12-15",
+    "chuỗi VASEP Đồng Tháp shrimp50 đứng yên 107,5 suốt 12 điểm: không dùng (TS-01)"
+   ]
+  }
+ ]
+}

@@ -120,3 +120,138 @@ CONFIG = {
         'Thiếu dữ liệu: NOAA FOSS lỗi 503 lúc tải (không có tôm Mỹ trước 2023, cá tra Mỹ trước 2018, sau 2026-09); kim ngạch cá tra tháng chỉ từ 2023, tôm từ 2024 (VASEP trả phí).',
     ],
 }
+
+
+# Liên kết chỉ báo -> chart gốc (research audit 12/2026; gộp đề xuất Ca-tra + Tom, xem research-audit/mapping/seafood.*.json).
+# Một khóa dùng cho hai trang: source_chart là mảng, UI dùng phần tử đầu tiên có trong DOM của trang đang mở.
+SOURCE_CHART = {
+ "pang_raw_price": [
+  {
+   "block": "pg-312",
+   "tab": "mt2",
+   "label": "Giá cá tra nguyên liệu (tuần)",
+   "page": "Ca-tra"
+  },
+  {
+   "block": "pg-321",
+   "tab": "mt2",
+   "label": "Giá phi lê vào Mỹ và giá cá nguyên liệu",
+   "page": "Ca-tra"
+  }
+ ],
+ "pang_fry_price": [
+  {
+   "block": "pg-301",
+   "tab": "mt2",
+   "label": "Giá cá tra giống (tuần)",
+   "page": "Ca-tra"
+  }
+ ],
+ "pang_export_value": [
+  {
+   "block": "pg-201",
+   "tab": "mt2",
+   "label": "Kim ngạch xuất khẩu cá tra theo tháng",
+   "page": "Ca-tra"
+  }
+ ],
+ "us_pang_fillet_value": [
+  {
+   "block": "pg-101",
+   "tab": "mt2",
+   "label": "Mỹ nhập khẩu phi lê cá tra Việt Nam theo tháng",
+   "page": "Ca-tra"
+  }
+ ],
+ "soymeal_usd": [
+  {
+   "block": "pg-302",
+   "tab": "mt2",
+   "label": "Giá bã đậu nành và ngô CBOT (tuần)",
+   "page": "Ca-tra"
+  },
+  {
+   "block": "pg-322",
+   "tab": "mt2",
+   "label": "Giá cá so với giá nguyên liệu thức ăn (chỉ số)",
+   "page": "Ca-tra"
+  },
+  {
+   "block": "ts-74",
+   "tab": "mt2",
+   "sub": "sf-q-shrimp-feed",
+   "label": "Giá nguyên liệu thức ăn tôm (CBOT, tuần)",
+   "page": "Tom"
+  }
+ ],
+ "fishmeal_usd": [
+  {
+   "block": "pg-303",
+   "tab": "mt2",
+   "label": "Giá bột cá thế giới (USD/tấn)",
+   "page": "Ca-tra"
+  }
+ ],
+ "seafood_export_total": [
+  {
+   "el": "chMkt",
+   "block": "ts-10",
+   "tab": "mt2",
+   "sub": "sf-q-market",
+   "label": "Xuất khẩu thủy sản theo thị trường (cả ngành)",
+   "page": "Tom"
+  }
+ ],
+ "shrimp_export_value": [
+  {
+   "block": "ts-72",
+   "tab": "mt2",
+   "sub": "sf-q-shrimp-vnx",
+   "label": "Kim ngạch xuất khẩu tôm Việt Nam theo tháng",
+   "page": "Tom"
+  }
+ ],
+ "us_shrimp_value_vn": [
+  {
+   "block": "ts-70",
+   "tab": "mt2",
+   "sub": "sf-q-shrimp-imp",
+   "label": "Giá nhập khẩu tôm theo nước xuất xứ (Mỹ: HTS 0306 thô)",
+   "page": "Tom"
+  },
+  {
+   "el": "chUsShare",
+   "tab": "mt2",
+   "sub": "sf-q-usshare",
+   "label": "Thị phần trong nhập khẩu thủy sản của Mỹ",
+   "page": "Tom"
+  }
+ ],
+ "shrimp_price_camau": [
+  {
+   "el": "chShrimp",
+   "block": "ts-20",
+   "tab": "mt2",
+   "sub": "sf-q-shrimp-in",
+   "label": "Giá tôm thẻ nguyên liệu Cà Mau 50 con/kg",
+   "page": "Tom"
+  }
+ ]
+}
+TRANSFORM_NOTE = {
+ "pang_raw_price": "Chart: giá tuần Đồng Tháp, giá thấp trong khoảng VASEP (hoặc TB tháng/quý); chu kỳ: giá cuối tháng WiData 74384, YoY 3 tháng. Hai nguồn lệch ở 46/71 tháng chung; KPI trang dùng điểm giữa khoảng VASEP.",
+ "pang_fry_price": "Chart: giá tuần Đồng Tháp kèm cùng tuần năm trước; chu kỳ: YoY 3 tháng của giá WiData 264825. Giá giống cao -> thả nhiều -> cung cá thương phẩm 6-8 tháng sau (ngược chiều).",
+ "pang_export_value": "Chart: triệu USD theo tháng và % so cùng kỳ VASEP (1 tháng); chu kỳ: YoY 3 tháng. Điểm 2026-11 là số ước tính.",
+ "us_pang_fillet_value": "Chart và chu kỳ cùng chuỗi NOAA FOSS HTS 0304620020 xuất xứ Việt Nam (giá trị triệu USD); chu kỳ dùng YoY 3 tháng. Ghi chú config \"từ mọi nước\" sai: dữ liệu là xuất xứ Việt Nam.",
+ "soymeal_usd": "CONFLICT chưa có căn cứ chọn: chu kỳ dùng IMF/FRED PSMEAUSDM (USD/tấn, 2026-10 = 488,26, YoY +64%), chart dùng CBOT (USD/short ton; 2026-10 = 348,04 = 383,6 USD/t, YoY +20%). IMF 2026-09 và 10 gần trùng sau bước nhảy +33% m/m. Chưa đối chiếu FRED. | KHÁC CHUỖI: IMF tháng vs CBOT tuần: 2023-12 454,2 vs 398,2; 2026-08 367,7 vs 316; 2026-09 488,27 vs 355,0; 2026-10 488,26 vs 348,0. IMF 2026-09/10 ngh",
+ "fishmeal_usd": "Chart và chu kỳ cùng FRED PFISHUSDM (USD/tấn, 95/95 tháng khớp); chu kỳ dùng YoY 3 tháng. Chỉ gắn view Tôm dù chart nằm ở trang Cá tra.",
+ "seafood_export_total": "KHỚP chart gốc 95/95 tháng. Chart vẽ tổng toàn ngành (cột chồng theo thị trường); chu kỳ dùng YoY 3 tháng của tổng này làm op cho view Tôm. Tôm chỉ 37-43% kim ngạch nên pha là của cả ngành.",
+ "shrimp_export_value": "Khớp giá trị chart. Chart phân biệt reported/chart_digitized/calculated/preliminary (cột nhạt); chu kỳ coi mọi tháng như số thực. Tháng 2026-11 là sơ bộ, known 2026-12-25 sau ngày dựng.",
+ "us_shrimp_value_vn": "LỆCH ĐỊNH NGHĨA: chỉ báo gồm HTS 0306+1605 (tôm chế biến, ~2/3 giá trị): 2023-01 40,72 tr USD vs ts-70 12,66 vs WiData HS0306 12,87; 2026-09 54,60 vs 18,71 vs 19,23. Chart gốc không vẽ giá trị này (ts-70 vẽ đơn giá USD/kg; chUsShare vẽ thị phần). CONFLICT định nghĩa, không tự chọn.",
+ "shrimp_price_camau": "KHỚP từ 2023-11 (2026-11 115; 2026-10 112,5). Chart 37 điểm từ 2023-11, chỉ báo 59 điểm từ 2022-01 (22 tháng đầu không hiện ở Bức tranh). Dấu kỳ vọng +1 trong chu kỳ nhưng giá nguyên liệu là chi phí đầu vào của nhà chế biến: dấu thực chưa rõ."
+}
+for _ind in CONFIG['indicators']:
+    if _ind['id'] in SOURCE_CHART:
+        _ind['source_chart'] = SOURCE_CHART[_ind['id']]
+    if _ind['id'] in TRANSFORM_NOTE:
+        _ind['transform_note'] = TRANSFORM_NOTE[_ind['id']]
