@@ -97,9 +97,12 @@ function build(host, D) {
   const q = () => fold(S.q.trim());
   const isListed = p => (p.owners || []).some(o => o.rel !== 'operator' && TK[o.t]?.listed !== false);  // mã đã hủy niêm yết (BCG) không tính
   const ownOk = p => S.own === 'all' || (S.own === 'listed' ? isListed(p) : S.own === 'evn' ? !!p.evn : !isListed(p) && !p.evn);
-  const match = p => { const s = q(); if (!s) return true; return fold(p.name).includes(s) || (p.owners || []).some(o => o.t.toLowerCase() === s) || fold(p.owner).includes(s) || fold(p.prov).includes(s); };
+  const match = p => { const s = q(); if (!s) return true; return fold(p.name).includes(s) || (p.aka || []).some(a => fold(a).includes(s)) || (p.owners || []).some(o => o.t.toLowerCase() === s) || fold(p.owner).includes(s) || fold(p.prov).includes(s); };
   const pass = p => (S.reg === 'all' || p.region === S.reg) && S.types.has(tkey(p.type)) && S.st.has(p.status) && ownOk(p) && match(p);
   const inTk = p => !S.tk || (p.owners || []).some(o => o.t === S.tk);
+  // Tổng MW chỉ cộng bản ghi được tính (không count:false như cụm đã tách thành phần, số chưa xác minh) và không phải nguồn tự dùng.
+  const cnt = p => p.count !== false && p.role !== 'captive';
+  const cmw = p => cnt(p) ? (p.mw || 0) : 0;
   const vis = () => P.filter(p => !p.agg && pass(p));  // danh mục áp mái (agg) chỉ hiện trong danh mục của mã
 
   /* ---------- Vẽ ---------- */
@@ -110,13 +113,14 @@ function build(host, D) {
     const z = map.getZoom(), list = vis().filter(p => fin(p.lat) && fin(p.lon) && p.region === M.r);
     const style = (p, on) => {
       const c = TCOL[tkey(p.type)], st = p.status;
+      if (!cnt(p)) return {radius: rad(p.mw, z), color: c, weight: 1.2, dashArray: '3 2', fillColor: c, fillOpacity: on ? 0.12 : 0.04, opacity: on ? 0.9 : 0.25};
       return {radius: rad(p.mw, z), color: '#fff', weight: 0.8, fillColor: c, fillOpacity: on ? 0.78 : 0.12, opacity: on ? 1 : 0.25};
     };
     if (z < 7 && !S.tk && !q()) {
       // Gom theo ô lưới 34 px × loại nguồn × trạng thái.
       const cells = new Map();
       list.forEach(p => { const pt = map.latLngToLayerPoint([p.lat, p.lon]), k = `${Math.floor(pt.x / 34)}:${Math.floor(pt.y / 34)}:${tkey(p.type)}`;
-        const c = cells.get(k) || {ps: [], mw: 0, la: 0, lo: 0}; c.ps.push(p); c.mw += p.mw || 0; c.la += p.lat; c.lo += p.lon; cells.set(k, c); });
+        const c = cells.get(k) || {ps: [], mw: 0, la: 0, lo: 0}; c.ps.push(p); c.mw += cmw(p); c.la += p.lat; c.lo += p.lon; cells.set(k, c); });
       [...cells.values()].sort((a, b) => b.mw - a.mw).forEach(c => {
         const p0 = c.ps[0], at = [c.la / c.ps.length, c.lo / c.ps.length];
         const m = L.circleMarker(at, {...style({...p0, mw: c.mw}, true)}).addTo(layer);
@@ -139,17 +143,17 @@ function build(host, D) {
   /* ---------- Ô số, cơ cấu 3 miền ---------- */
   function legendMw() {
     const base = P.filter(p => !p.agg && (S.reg === 'all' || p.region === S.reg) && S.st.has(p.status) && ownOk(p) && match(p) && inTk(p)), m = {};
-    base.forEach(p => { const k = tkey(p.type); m[k] = (m[k] || 0) + (p.mw || 0); });
+    base.forEach(p => { const k = tkey(p.type); m[k] = (m[k] || 0) + cmw(p); });
     host.querySelectorAll('.pm-lg-t').forEach(b => { b.querySelector('b').textContent = m[b.dataset.t] ? nf(m[b.dataset.t]) + ' MW' : '0'; });
   }
   function stats() {
     legendMw();
-    const list = vis().filter(inTk), mw = list.reduce((a, p) => a + (p.mw || 0), 0);
-    const by = k => list.filter(p => p.status === k).reduce((a, p) => a + (p.mw || 0), 0);
-    host.querySelector('.pm-kpis').innerHTML = [['Số nhà máy', nf(list.length), ''], ['Đang vận hành', nf(by('op')), 'MW'], ['Đang xây dựng', nf(by('con')), 'MW'], ['Quy hoạch', S.st.has('plan') ? nf(by('plan')) : 'ẩn', S.st.has('plan') ? 'MW' : '']]
+    const list = vis().filter(inTk);
+    const by = k => list.filter(p => p.status === k).reduce((a, p) => a + cmw(p), 0);
+    host.querySelector('.pm-kpis').innerHTML = [['Số nhà máy', nf(list.filter(cnt).length), ''], ['Đang vận hành', nf(by('op')), 'MW'], ['Đang xây dựng', nf(by('con')), 'MW'], ['Quy hoạch', S.st.has('plan') ? nf(by('plan')) : 'ẩn', S.st.has('plan') ? 'MW' : '']]
       .map(([l, v, u]) => `<div class="pm-k"><span>${l}</span><b>${v}${u ? ` <small>${u}</small>` : ''}</b></div>`).join('');
     const tot = {N: 0, C: 0, S: 0}, cell = {};
-    list.forEach(p => { if (!tot.hasOwnProperty(p.region)) return; tot[p.region] += p.mw || 0; const k = p.region + tkey(p.type); cell[k] = (cell[k] || 0) + (p.mw || 0); });
+    list.forEach(p => { if (!tot.hasOwnProperty(p.region)) return; tot[p.region] += cmw(p); const k = p.region + tkey(p.type); cell[k] = (cell[k] || 0) + cmw(p); });
     const max = Math.max(1, ...Object.values(tot));
     REG.forEach(([r]) => { const b = host.querySelector(`.pm-mbox[data-r="${r}"] figcaption b`); if (b) b.textContent = nf(tot[r]) + ' MW'; });
     host.querySelector('.pm-reg-bars').innerHTML = REG.map(([r, name]) => `<div class="pm-rb${S.reg !== 'all' && S.reg !== r ? ' dim' : ''}"><span class="pm-rb-l">${name}</span><span class="pm-rb-t" style="width:${tot[r] / max * 100}%">${TYPES.map(([k, t, c]) => cell[r + k] ? `<i style="flex:${cell[r + k]};background:${c}" title="${esc(t)}: ${nf(cell[r + k])} MW (${nf(cell[r + k] / tot[r] * 100, 0)}%)"></i>` : '').join('')}</span><b>${nf(tot[r])}</b></div>`).join('')
@@ -161,28 +165,32 @@ function build(host, D) {
   /* ---------- Khung bên ---------- */
   function summary() {
     if (S.tk) return portfolio(S.tk);
-    const list = vis(), mw = list.reduce((a, p) => a + (p.mw || 0), 0), byT = {};
-    list.forEach(p => { const k = tkey(p.type); byT[k] = (byT[k] || 0) + (p.mw || 0); });
-    side.innerHTML = `<div class="pm-sh">${S.reg === 'all' ? 'Toàn quốc' : RNAME[S.reg]}</div><div class="pm-big">${nf(mw)} <small>MW</small></div><div class="pm-sub">${nf(list.length)} nhà máy theo bộ lọc</div>
-      ${mixBar(byT, mw)}<p class="pm-hint">Bấm một nhà máy để xem chi tiết; chọn mã cổ phiếu để xem danh mục tài sản.</p>`;
+    const list = vis(), mw = list.reduce((a, p) => a + cmw(p), 0), byT = {};
+    list.forEach(p => { const k = tkey(p.type); byT[k] = (byT[k] || 0) + cmw(p); });
+    const cap = list.filter(p => p.role === 'captive'), capMw = cap.reduce((a, p) => a + (p.mw || 0), 0);
+    const nopos = list.filter(p => cnt(p) && !(fin(p.lat) && fin(p.lon))).length, dcOnly = list.filter(p => cnt(p) && !fin(p.mw) && fin(p.mwp));
+    side.innerHTML = `<div class="pm-sh">${S.reg === 'all' ? 'Toàn quốc' : RNAME[S.reg]}</div><div class="pm-big">${nf(mw)} <small>MW</small></div><div class="pm-sub">${nf(list.filter(cnt).length)} nhà máy theo bộ lọc</div>
+      ${mixBar(byT, mw)}${cap.length ? `<div class="pm-sub">Nguồn tự dùng công nghiệp, không cộng vào tổng: ${nf(cap.length)} nhà máy · ${nf(capMw)} MW</div>` : ''}
+      ${dcOnly.length ? `<div class="pm-sub">${nf(dcOnly.length)} nhà máy chỉ có công suất DC (${nf(dcOnly.reduce((a, p) => a + p.mwp, 0))} MWp), không cộng vào MW.</div>` : ''}
+      ${nopos ? `<div class="pm-sub">${nf(nopos)} nhà máy chưa có tọa độ: có trong số liệu, không có chấm trên bản đồ.</div>` : ''}<p class="pm-hint">Bấm một nhà máy để xem chi tiết; chọn mã cổ phiếu để xem danh mục tài sản.</p>`;
   }
   const mixBar = (byT, tot) => `<div class="pm-mix">${TYPES.filter(([k]) => byT[k]).sort((a, b) => byT[b[0]] - byT[a[0]]).map(([k, t, c]) => `<div class="pm-mx"><span><i style="background:${c}"></i>${esc(t)}</span><span class="pm-mx-t"><i style="width:${byT[k] / tot * 100}%;background:${c}"></i></span><b>${nf(byT[k])}</b></div>`).join('')}</div>`;
   function portfolio(t) {
     const ps = P.filter(p => (p.owners || []).some(o => o.t === t) && S.st.has(p.status));
     const own = p => (p.owners || []).filter(o => o.t === t);
-    const phys = ps.reduce((a, p) => a + (p.mw || 0), 0);
-    const eqKnown = ps.filter(p => own(p).some(o => fin(o.pct)) && fin(p.mw));
+    const phys = ps.reduce((a, p) => a + cmw(p), 0);
+    const eqKnown = ps.filter(p => cnt(p) && own(p).some(o => fin(o.pct)) && fin(p.mw));
     const eq = eqKnown.reduce((a, p) => a + p.mw * Math.min(100, Math.max(...own(p).map(o => o.pct).filter(fin))) / 100, 0);
     const byT = {}, byR = {};
-    ps.forEach(p => { const k = tkey(p.type); byT[k] = (byT[k] || 0) + (p.mw || 0); byR[p.region] = (byR[p.region] || 0) + (p.mw || 0); });
+    ps.forEach(p => { const k = tkey(p.type); byT[k] = (byT[k] || 0) + cmw(p); byR[p.region] = (byR[p.region] || 0) + cmw(p); });
     const info = TK[t] || {};
     side.innerHTML = `<div class="pm-sh">${esc(t)}${info.exchange ? ` <small>${esc(info.exchange)}</small>` : ''}</div><div class="pm-sub">${esc(info.name || '')}${info.listed === false ? ' · đã hủy niêm yết' : ''}</div>
       <div class="pm-two"><div><span>Công suất vật lý</span><b>${nf(phys)} <small>MW</small></b></div><div><span>Quy đổi theo tỷ lệ sở hữu</span><b>${eqKnown.length ? nf(eq) : 'N/A'} <small>MW</small></b></div></div>
-      ${ps.length - eqKnown.length ? `<div class="pm-sub">${ps.length - eqKnown.length}/${ps.length} nhà máy chưa có tỷ lệ sở hữu công bố, không tính vào số quy đổi.</div>` : ''}
+      ${ps.filter(cnt).length - eqKnown.length ? `<div class="pm-sub">${ps.filter(cnt).length - eqKnown.length}/${ps.filter(cnt).length} nhà máy chưa có tỷ lệ sở hữu công bố, không tính vào số quy đổi.</div>` : ''}
       <div class="pm-sh2">Theo nguồn</div>${mixBar(byT, phys || 1)}
       <div class="pm-sh2">Theo miền</div><div class="pm-mix">${REG.filter(([r]) => byR[r]).map(([r, n]) => `<div class="pm-mx"><span>${n}</span><span class="pm-mx-t"><i style="width:${byR[r] / (phys || 1) * 100}%;background:#1D2678"></i></span><b>${nf(byR[r])}</b></div>`).join('')}</div>
       <div class="pm-sh2">Nhà máy (${ps.length})</div><ul class="pm-list">${ps.sort((a, b) => (b.mw || 0) - (a.mw || 0)).map(p => { const o = own(p)[0];
-        return `<li><button type="button" data-id="${esc(p.id)}"><i style="background:${TCOL[tkey(p.type)]}"></i><span>${esc(p.name)}${fin(p.lat) ? '' : ' <em>(chưa có tọa độ)</em>'}</span><b>${nf(p.mw)}</b><small>${esc(REL[o?.rel] || 'N/A')} · ${fin(o?.pct) ? nf(o.pct, o.pct % 1 ? 1 : 0) + '%' : 'N/A'}</small></button></li>`; }).join('')}</ul>`;
+        return `<li><button type="button" data-id="${esc(p.id)}"><i style="background:${TCOL[tkey(p.type)]}"></i><span>${esc(p.name)}${fin(p.lat) ? '' : ' <em>(chưa có tọa độ)</em>'}</span><b>${nf(p.mw)}${cnt(p) ? '' : '*'}</b><small>${esc(REL[o?.rel] || 'N/A')} · ${fin(o?.pct) ? nf(o.pct, o.pct % 1 ? 1 : 0) + '%' : 'N/A'}</small></button></li>`; }).join('')}</ul>`;
     side.querySelectorAll('[data-id]').forEach(b => b.addEventListener('click', () => { const p = P.find(x => x.id === b.dataset.id); S.sel = p.id; if (fin(p.lat)) { const M = mapOf(p); M.map.setView([p.lat, p.lon], Math.max(M.map.getZoom(), 8)); M.el.scrollIntoView({block: 'nearest'}); } detail(p); draw(); }));
   }
   function detail(p) {
@@ -192,10 +200,12 @@ function build(host, D) {
     side.innerHTML = `<button type="button" class="pm-back">← ${S.tk ? 'Danh mục ' + esc(S.tk) : 'Tổng quan'}</button>
       <div class="pm-sh"><i class="pm-dot" style="background:${TCOL[tkey(p.type)]}"></i>${esc(p.name)}</div>
       <dl class="pm-dl">${row('Địa điểm', [p.prov, RNAME[p.region]].filter(Boolean).map(esc).join(' · '))}${row('Loại nguồn', esc(TNAME[tkey(p.type)] + (tkey(p.type) === 'other' && p.type !== 'other' ? ' (' + ({biomass: 'sinh khối', oil: 'dầu', waste: 'rác thải'}[p.type] || p.type) + ')' : '')))}
-        ${row('Công suất lắp đặt', fin(p.mw) ? nf(p.mw, p.mw % 1 ? 1 : 0) + ' MW' : null)}${row('Chủ đầu tư', esc(p.owner || ''))}${row('Đơn vị vận hành', esc(p.operator || ''))}
+        ${row('Công suất lắp đặt', fin(p.mw) || fin(p.mwp) ? [fin(p.mw) ? nf(p.mw, p.mw % 1 ? 1 : 0) + (fin(p.mwp) ? ' MWac' : ' MW') : '', fin(p.mwp) ? nf(p.mwp, p.mwp % 1 ? 1 : 0) + ' MWp' : ''].filter(Boolean).join(' · ')
+          + (p.count === false && p.count_note ? `<br><small class="pm-na">Không cộng vào tổng: ${esc(p.count_note)}</small>` : '') + (p.role === 'captive' ? '<br><small class="pm-na">Nguồn tự dùng công nghiệp, không cộng vào tổng nguồn lưới.</small>' : '') : null)}
+        ${(p.aka || []).length ? row('Tên gọi khác', esc(p.aka.join(' · '))) : ''}${row('Chủ đầu tư', esc(p.owner || ''))}${row('Đơn vị vận hành', esc(p.operator || ''))}
         ${row('Công ty mẹ, mã cổ phiếu', own.length ? own.map(o => `<b>${esc(o.t)}</b>${o.via ? ' qua ' + esc(o.via) : ''} · ${esc(REL[o.rel] || 'N/A')}`).join('<br>') : null)}
         ${row('Tỷ lệ sở hữu', own.length ? own.map(o => `${esc(o.t)}: ${fin(o.pct) ? nf(o.pct, o.pct % 1 ? 2 : 0) + '%' : 'N/A'}`).join('<br>') : null)}
-        ${row('Công suất quy đổi theo tỷ lệ', eq || null)}${row('Năm vận hành (COD)', p.cod ? esc(p.cod) : null)}${row('Trạng thái', esc(SNAME[p.status] || '') + (p.note ? `<br><small class="pm-na">${esc(p.note)}</small>` : ''))}
+        ${row('Công suất quy đổi theo tỷ lệ', eq || null)}${row('Năm vận hành (COD)', p.cod ? esc(p.cod) : p.detail?.planned_cod ? 'Chưa COD · dự kiến ' + esc(p.detail.planned_cod) : null)}${row('Trạng thái', esc(SNAME[p.status] || '') + (p.stb ? `<br><small class="pm-na">${esc(p.stb)}</small>` : '') + (p.note ? `<br><small class="pm-na">${esc(p.note)}</small>` : ''))}
         ${row(p.type === 'hydro' ? 'Lưu vực' : 'Nhiên liệu', esc(p.fuel || ''))}${row('Cơ chế giá / PPA', esc(p.ppa || ''))}
         ${row('Nguồn dữ liệu', (p.src || []).map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label || 'nguồn')}</a>` : esc(s.label)).join('<br>'))}${row('Cập nhật', esc(p.checked || D.meta?.checked_at || ''))}</dl>`;
     side.querySelector('.pm-back').addEventListener('click', () => { S.sel = null; draw(); });
@@ -222,7 +232,7 @@ function build(host, D) {
   inp.addEventListener('input', () => {
     const v = inp.value.trim(), up = v.toUpperCase();
     if (tickers.includes(up)) { inp.value = ''; S.q = ''; pickTk(up); return; }
-    const exact = P.find(p => p.name === v);
+    const exact = P.find(p => p.name === v) || P.find(p => (p.aka || []).includes(v));
     if (exact) { S.q = ''; S.sel = exact.id; if (fin(exact.lat)) { const M = mapOf(exact); M.map.setView([exact.lat, exact.lon], 9); M.el.scrollIntoView({block: 'nearest'}); } detail(exact); draw(); return; }
     if (S.tk) { S.tk = ''; press(tkBox, x => x.dataset.tk === ''); }  // gõ tên nhà máy: bỏ chọn mã
     S.q = v; S.sel = null; draw();

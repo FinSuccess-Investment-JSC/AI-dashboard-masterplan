@@ -1,0 +1,1065 @@
+{
+ "about": "Hạng mục thủy điện HY-OP01…19 (gói đối chiếu 11/12/2026).",
+ "checked_at": "2026-12-11",
+ "sources": {
+  "HY01": {
+   "title": "EVN: Năm 2025, EVN tiếp tục vượt kế hoạch công tác đầu tư xây dựng",
+   "url": "https://www.evn.com.vn/d/vi-VN/news/Nam-2025-EVN-tiep-tuc-vuot-ke-hoach-cong-tac-dau-tu-xay-dung-60-12-506770",
+   "publisher": "EVN",
+   "published": "2026-02-06",
+   "evidence": "Hoàn thành Ialy mở rộng 360 MW và Hòa Bình mở rộng 480 MW trong giai đoạn 2021–2025.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY02": {
+   "title": "EVN: Khánh thành Nhà máy Thủy điện Hòa Bình mở rộng",
+   "url": "https://evn.com.vn/d/vi-VN/news/Khanh-thanh-Nha-may-Thuy-dien-Hoa-Binh-mo-rong-He-thong-dien-quoc-gia-co-them-480MW-cong-suat-nguon-dien-60-13-506122",
+   "publisher": "EVN",
+   "published": "2025-12-19",
+   "evidence": "480 MW, 2 tổ máy 240 MW; hoàn thành, nghiệm thu đưa vào sử dụng. Vị trí TP Hòa Bình cũ, nay thuộc Phú Thọ. Ngày 19/12/2025 là khánh thành, không phải COD.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY03": {
+   "title": "EVNGENCO2: Thủy điện Thác Mơ chuyển mình bằng công nghệ",
+   "url": "https://evngenco2.vn/vi/news/tin-tuc/thuy-dien-thac-mo-chuyen-minh-bang-cong-nghe-huong-toi-phat-trien-ben-vung-3329.html",
+   "publisher": "EVNGENCO2",
+   "published": "2026-09-02",
+   "evidence": "Thác Mơ gốc 150 MW năm 1995; tháng 7/2017 mở rộng thêm 75 MW; tổng hiện hữu 225 MW.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY04": {
+   "title": "Giấy phép môi trường Nhà máy thủy điện Đắk R’Tih",
+   "url": "https://dahc.com.vn/upload/105208/20261118/giay_phep_moi_truong_d86a3.pdf",
+   "publisher": "Bộ Nông nghiệp và Môi trường (bản trên website doanh nghiệp)",
+   "published": null,
+   "page": "2/10",
+   "evidence": "144 MW = bậc trên 82 MW (2x41) + bậc dưới 62 MW (2x31).",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY05": {
+   "title": "Đắk Lắk tìm giải pháp tháo gỡ khó khăn cho các doanh nghiệp thủy điện",
+   "url": "https://vpubnd.daklak.gov.vn/dak-lak-tim-giai-phap-thao-go-kho-khan-cho-cac-doanh-nghiep-thuy-dien-18631.html",
+   "publisher": "Văn phòng UBND tỉnh Đắk Lắk",
+   "published": "2026-10-23",
+   "evidence": "Srêpốk 4: 80 MW, Chi nhánh CTCP Đầu tư và Phát triển điện Đại Hải; có sản lượng 9T/2026. Khác Srêpốk 4A 64 MW.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY06": {
+   "title": "Lễ khánh thành Nhà máy thủy điện Krông Nô 2",
+   "url": "https://trungnamgroup.com.vn/khanh-thanh-nha-may-thuy-dien-krong-no-2-1",
+   "publisher": "Trungnam Group",
+   "published": "2017-01-07",
+   "evidence": "Krông Nô 2: 30 MW; dự án thuộc Lạc Dương (Lâm Đồng) và Lắk (Đắk Lắk). Ngày khánh thành, không phải COD.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY07": {
+   "title": "Trungnam Group: Hơn hai thập kỷ kiến tạo hạ tầng cho tương lai",
+   "url": "https://trungnamgroup.com.vn/trungnam-hon-hai-thap-ky-kien-tao-ha-tang-cho-tuong-lai",
+   "publisher": "Trungnam Group",
+   "published": null,
+   "evidence": "Thủy điện Đồng Nai 2 70 MW, Krông Nô 2 30 MW, Krông Nô 3 18 MW.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY08": {
+   "title": "Báo cáo đề xuất GPMT nhà máy thủy điện Nhạn Hạc",
+   "url": "https://datafiles.nghean.gov.vn/nan-ubnd/2909/quantritintuc202410/gpmt_nhan_hac_20241015083255398390.pdf",
+   "publisher": "CTCP Za Hưng; công bố trên cổng UBND Nghệ An",
+   "published": null,
+   "page": "trang in 7–8",
+   "evidence": "Tổng 59 MW gồm Nhạn Hạc A 55 MW và Nhạn Hạc B 4 MW.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY09": {
+   "title": "Giới thiệu Tập đoàn Hà Đô",
+   "url": "https://hado.com.vn/gioi-thieu",
+   "publisher": "Hà Đô",
+   "published": null,
+   "evidence": "Za Hưng 30 MW; tên viết liền/cách là cùng nhà máy.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY10": {
+   "title": "Bản cáo bạch CTCP Thủy điện Cần Đơn 2015",
+   "url": "https://static2.vietstock.vn/vietstock/2015/4/24/20150424_Ban%20cao%20back%20SJD.pdf",
+   "publisher": "CTCP Thủy điện Cần Đơn (bản lưu trên Vietstock)",
+   "published": "2015-04-24",
+   "page": "trang in 19–20",
+   "evidence": "Ry Ninh II 8,1 MW vận hành 26/4/2002; Nà Lơi 9,3 MW vận hành thương mại tháng 5/2003.",
+   "data_type": "actual",
+   "source_type": "company_report_mirror"
+  },
+  "HY11": {
+   "title": "Công ty thành viên – Nậm Mu – Nậm An",
+   "url": "https://ptic.vn/cong-ty-nam-mu-nam-an/",
+   "publisher": "iCapital, cổ đông HJS",
+   "published": null,
+   "evidence": "Nậm An 6 MW, Tân Thành/Bắc Quang/Hà Giang (tỉnh cũ), hoạt động năm 2012, tài sản thuộc CTCP Thủy điện Nậm Mu.",
+   "data_type": "actual",
+   "source_type": "secondary"
+  },
+  "HY12": {
+   "title": "Quyết định 92/2015/QĐ-UBND kế hoạch KT-XH Ninh Thuận 2016–2020",
+   "url": "https://vbpl.moj.gov.vn/ninhthuan/Pages/vbpq-toanvan.aspx?ItemID=101252&dvid=222",
+   "publisher": "UBND tỉnh Ninh Thuận; CSDL quốc gia VBPL",
+   "published": "2015",
+   "evidence": "2011–2015: đã đưa vào hoạt động Hạ Sông Pha 1 5,4 MW, Hạ Sông Pha 2 5,1 MW.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY13": {
+   "title": "BCTN 2025 CTCP Thủy điện Đa Nhim – Hàm Thuận – Đa Mi",
+   "url": "https://www.dhd.com.vn/userfile/User/cbtt/files/2026/4/VI_BaoCaoThuongNien_2025-20260417235024077.pdf",
+   "publisher": "DNH/DHD",
+   "published": "2026-04-17",
+   "evidence": "Hạ Sông Pha 1 và 2 hiện hữu (hợp đồng nhân sự vận hành, khoản vay hình thành tài sản).",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY14": {
+   "title": "Thông tuyến hầm đầu tiên Dự án thủy điện tích năng Bác Ái",
+   "url": "https://www.evn.com.vn/d/vi-VN/news/Thong-tuyen-ham-dau-tien-Du-an-Thuy-dien-tich-nang-Bac-Ai-60-13-510553",
+   "publisher": "EVN",
+   "published": "2026-12-05",
+   "evidence": "Đang thi công; 1.200 MW, 4 tổ máy; khởi công 22/2/2025; dự kiến tổ 1 12/2029, ba tổ còn lại 2030, toàn bộ công trình 5/2031.",
+   "data_type": "forecast",
+   "source_type": "primary"
+  },
+  "HY15": {
+   "title": "Khởi động nhiệm vụ liên danh tư vấn SSC tại dự án Trị An mở rộng",
+   "url": "https://www.evn.com.vn/d/vi-VN/news/Khoi-dong-nhiem-vu-cua-Lien-danh-tu-van-SSC-tai-Du-an-Thuy-dien-Tri-An-mo-rong-60-12-509278",
+   "publisher": "EVN",
+   "published": null,
+   "evidence": "Trị An mở rộng 200 MW = 2x100; khởi công 19/8/2025; đang thực hiện.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY16": {
+   "title": "Quyết định 2204/QĐ-TTg quy hoạch tổng hợp lưu vực Sê San",
+   "url": "https://tulieuvankien.dangcongsan.vn/upload/3000006/20251024/e3ca5d08098d400ea31b66e37eee547dQD-2204.pdf",
+   "publisher": "Thủ tướng Chính phủ",
+   "published": "2021",
+   "page": "35",
+   "evidence": "Phụ lục liệt kê Hà Tây 9 MW, xã Hà Tây/Chư Păh/Gia Lai.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY17": {
+   "title": "Hoàn thành công tác thử nghiệm tại thủy điện Hà Tây",
+   "url": "https://www.ialyhpc.vn/d6/vi-VN/news/Hoan-thanh-cong-tac-thu-nghiem-tai-Thuy-dien-Ha-Tay-2-2019-1141",
+   "publisher": "Công ty Thủy điện Ialy",
+   "published": "2015",
+   "evidence": "Bài thử nghiệm năm 2015 ghi 9,4 MW.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY18": {
+   "title": "Nhà máy thủy điện Đăk R’Tih",
+   "url": "https://pecc.vn/vn/nha-may-thuy-dien-dak-r-tih.html",
+   "publisher": "PECC2 (tư vấn thiết kế)",
+   "published": null,
+   "evidence": "144 MW; bậc trên 82, bậc dưới 62; hòa lưới 8/2011; Đắk Nông trước sáp nhập.",
+   "data_type": "actual",
+   "source_type": "secondary"
+  },
+  "HY19": {
+   "title": "Ea Krông Rou: lĩnh vực kinh doanh",
+   "url": "https://mientrungpid.com.vn/Gioi-thieu/linh-vuc-kinh-doanh",
+   "publisher": "CTCP Đầu tư và Phát triển điện Miền Trung",
+   "published": null,
+   "evidence": "Ea Krông Rou 28 MW, Ninh Hòa/Khánh Hòa; tổ 1 phát điện 10/5/2007, tổ 2 ngày 5/6/2007.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY20": {
+   "title": "GPMT Nhà máy Đrây H’Linh 2",
+   "url": "https://thamvan.mae.gov.vn/Uploads/18122024/0VBao%20cao%20cGPMT%20-%20NM%20thuy%20dien%20Dray%20Hlinh2.pdf",
+   "publisher": "CTCP Thủy điện – Điện lực 3, trên cổng Bộ TNMT",
+   "published": "2024",
+   "page": "trang in 16",
+   "evidence": "16 MW = 2 x 8 MW; chủ cơ sở CTCP Thủy điện – Điện lực 3; Ea Pô, Cư Jút, Đắk Nông.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY21": {
+   "title": "Giới thiệu CTCP Thủy điện – Điện lực 3",
+   "url": "https://www.pc3hp.com.vn/gioi-thieu",
+   "publisher": "CTCP Thủy điện – Điện lực 3",
+   "published": null,
+   "evidence": "Tháng 2/2007 Đrây H’Linh 2 vận hành thương mại hai tổ máy 16 MW.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY22": {
+   "title": "Giới thiệu CTCP Đầu tư và Phát triển điện Miền Trung",
+   "url": "https://mientrungpid.com.vn/Gioi-thieu/gioi-thieu-chung",
+   "publisher": "CTCP Đầu tư và Phát triển điện Miền Trung",
+   "published": null,
+   "evidence": "Công ty con CTCP Thủy điện Trà Xom vận hành nhà máy Trà Xom 20 MW; chưa nêu tỷ lệ sở hữu.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY23": {
+   "title": "Báo cáo thường niên SJD 2025",
+   "url": "https://candon.com.vn/wp-content/uploads/2026/04/20260401-SJD-CBTT-Bao-cao-thuong-nien-nam-2025.pdf",
+   "publisher": "CTCP Thủy điện Cần Đơn",
+   "published": "2026-04-01",
+   "evidence": "Xác nhận chi nhánh Ry Ninh II, Nà Lơi và công ty con Sông Đà Tây Nguyên (SJD 81,25%). Không có số công suất Hà Tây.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "HY_GEO_1455073469": {
+   "title": "OpenStreetMap way 1455073469",
+   "url": "https://www.openstreetmap.org/way/1455073469",
+   "publisher": "OpenStreetMap",
+   "published": null,
+   "period": "phiên bản 2026-01-02T14:02:01Z",
+   "evidence": "Hình học nhà máy (power=plant, hydro). Tọa độ = trung điểm bbox; chỉ chứng minh vị trí, không chứng minh MW/COD.",
+   "data_type": "calculated",
+   "source_type": "geospatial_only"
+  },
+  "HY_GEO_1395534242": {
+   "title": "OpenStreetMap way 1395534242",
+   "url": "https://www.openstreetmap.org/way/1395534242",
+   "publisher": "OpenStreetMap",
+   "published": null,
+   "period": "phiên bản 2025-06-15T15:38:10Z",
+   "evidence": "Hình học nhà máy (power=plant, hydro). Tọa độ = trung điểm bbox; chỉ chứng minh vị trí, không chứng minh MW/COD.",
+   "data_type": "calculated",
+   "source_type": "geospatial_only"
+  },
+  "HY_GEO_827889687": {
+   "title": "OpenStreetMap way 827889687",
+   "url": "https://www.openstreetmap.org/way/827889687",
+   "publisher": "OpenStreetMap",
+   "published": null,
+   "period": "phiên bản 2024-10-04T18:12:05Z",
+   "evidence": "Hình học nhà máy (power=plant, hydro). Tọa độ = trung điểm bbox; chỉ chứng minh vị trí, không chứng minh MW/COD.",
+   "data_type": "calculated",
+   "source_type": "geospatial_only"
+  },
+  "HY_GEO_1318145130": {
+   "title": "OpenStreetMap way 1318145130",
+   "url": "https://www.openstreetmap.org/way/1318145130",
+   "publisher": "OpenStreetMap",
+   "published": null,
+   "period": "phiên bản 2024-10-04T18:12:05Z",
+   "evidence": "Hình học nhà máy (power=plant, hydro). Tọa độ = trung điểm bbox; chỉ chứng minh vị trí, không chứng minh MW/COD. OSM gắn nhầm tên 'Điện mặt trời Krông Nô 2' nhưng plant:source=hydro.",
+   "data_type": "calculated",
+   "source_type": "geospatial_only"
+  },
+  "HY_GEO_624211580": {
+   "title": "OpenStreetMap way 624211580",
+   "url": "https://www.openstreetmap.org/way/624211580",
+   "publisher": "OpenStreetMap",
+   "published": null,
+   "period": "phiên bản 2024-10-04T18:12:05Z",
+   "evidence": "Way nhà máy Za Hưng (power=plant, hydro).",
+   "data_type": "calculated",
+   "source_type": "geospatial_only"
+  },
+  "HY_GEO_624211586": {
+   "title": "OpenStreetMap way 624211586",
+   "url": "https://www.openstreetmap.org/way/624211586",
+   "publisher": "OpenStreetMap",
+   "published": null,
+   "period": "phiên bản 2026-01-10T18:06:43Z",
+   "evidence": "Way 'Đập Thuỷ điện Za Hung' (waterway=dam): là đập, không phải nguồn phát thứ hai.",
+   "data_type": "calculated",
+   "source_type": "geospatial_only"
+  },
+  "HY_GEO_1320784058": {
+   "title": "OpenStreetMap way 1320784058",
+   "url": "https://www.openstreetmap.org/way/1320784058",
+   "publisher": "OpenStreetMap",
+   "published": null,
+   "period": null,
+   "evidence": "Điểm OSM 'Nhà máy thủy điện Nhạn Hạc B' (osm-vn.json). Chỉ chứng minh vị trí.",
+   "data_type": "calculated",
+   "source_type": "geospatial_only"
+  },
+  "HY_GEO_1193927744": {
+   "title": "OpenStreetMap way 1193927744",
+   "url": "https://www.openstreetmap.org/way/1193927744",
+   "publisher": "OpenStreetMap",
+   "published": null,
+   "period": null,
+   "evidence": "Dòng OSM 'Nhà máy Thủy điện Thác Mơ MR' 75 MW: phần mở rộng nằm trong tổng 225 MW của Thác Mơ.",
+   "data_type": "calculated",
+   "source_type": "geospatial_only"
+  }
+ },
+ "actions": [
+  {
+   "action_id": "HY-OP01",
+   "op": "patch",
+   "match": {
+    "id": "thuy-dien-nam-an-hydro"
+   },
+   "set": {
+    "mw": 6,
+    "prov": "Hà Giang",
+    "cod": "2012",
+    "owner": "CTCP Thủy điện Nậm Mu",
+    "detail": {
+     "cod_precision": "year"
+    }
+   },
+   "sources": [
+    "HY11"
+   ],
+   "note": "Tọa độ chưa xác minh.",
+   "reason": "Bổ sung MW, tỉnh (Bắc Quang, Hà Giang cũ), năm vận hành, chủ tài sản; giữ sở hữu HJS.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP02",
+   "op": "patch",
+   "match": {
+    "id": "thuy-dien-na-loi-hydro"
+   },
+   "set": {
+    "mw": 9.3,
+    "cod": "2003-05",
+    "owner": "CTCP Thủy điện Cần Đơn",
+    "detail": {
+     "first_grid_connection_date": "2003-03-08",
+     "cod_precision": "month"
+    }
+   },
+   "sources": [
+    "HY10",
+    "HY23"
+   ],
+   "reason": "Bổ sung 9,3 MW và COD 5/2003 (khác ngày hòa lưới đầu 8/3/2003).",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP03",
+   "op": "patch",
+   "match": {
+    "id": "thuy-dien-ry-ninh-ii-hydro"
+   },
+   "set": {
+    "mw": 8.1,
+    "cod": "2002",
+    "owner": "CTCP Thủy điện Cần Đơn",
+    "detail": {
+     "operation_date_reported": "2002-04-26",
+     "cod_precision": "year"
+    }
+   },
+   "sources": [
+    "HY10",
+    "HY23"
+   ],
+   "reason": "Bổ sung 8,1 MW, năm vận hành 2002.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP04",
+   "op": "patch",
+   "match": {
+    "id": "thuy-dien-ha-song-pha-1-hydro"
+   },
+   "set": {
+    "mw": 5.4
+   },
+   "sources": [
+    "HY12",
+    "HY13"
+   ],
+   "reason": "Bổ sung 5,4 MW; COD giữ trống.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP05",
+   "op": "patch",
+   "match": {
+    "id": "thuy-dien-ha-song-pha-2-hydro"
+   },
+   "set": {
+    "mw": 5.1
+   },
+   "sources": [
+    "HY12",
+    "HY13"
+   ],
+   "reason": "Bổ sung 5,1 MW; không lấy dự kiến 11/2014 làm COD.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP06",
+   "op": "patch",
+   "match": {
+    "id": "thuy-dien-thac-mo-hydro"
+   },
+   "set": {
+    "mw": 225,
+    "aka": [
+     "Nhà máy Thủy điện Thác Mơ MR"
+    ],
+    "detail": {
+     "capacity_base_mw": 150,
+     "expansion_mw": 75,
+     "expansion_commissioned": "2017-07",
+     "original_cod": "1995",
+     "grain": "plant_total_including_expansion",
+     "expansion_osm": "https://www.openstreetmap.org/way/1193927744"
+    }
+   },
+   "sources": [
+    "HY03",
+    "HY_GEO_1193927744"
+   ],
+   "note": "225 MW gồm 150 MW gốc (1995) và 75 MW mở rộng (7/2017).",
+   "reason": "Cấp toàn nhà máy: 150 → 225 MW; dòng OSM 'Thác Mơ MR' không thành bản ghi riêng.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP07",
+   "op": "patch",
+   "match": {
+    "id": "dien-mat-troi-krong-no-3-hydro"
+   },
+   "set": {
+    "name": "Thủy điện Krông Nô 3",
+    "aka": [
+     "Điện mặt trời Krông Nô 3"
+    ]
+   },
+   "sources": [
+    "HY07"
+   ],
+   "reason": "Sửa tên sai loại (là thủy điện 18 MW); giữ id để không đứt liên kết.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP08",
+   "op": "upsert",
+   "match": {
+    "name": "Thủy điện Ialy mở rộng",
+    "type": "hydro"
+   },
+   "set": {
+    "id": "thuy-dien-ialy-mo-rong-hydro",
+    "name": "Thủy điện Ialy mở rộng",
+    "type": "hydro",
+    "mw": 360,
+    "status": "op",
+    "owner": "EVN",
+    "operator": "Công ty Thủy điện Ialy",
+    "detail": {
+     "grain": "incremental_expansion",
+     "parent_plant_id": "thuy-dien-ialy-hydro",
+     "province_candidates": [
+      "Gia Lai",
+      "Kon Tum"
+     ],
+     "region_hint": "C"
+    }
+   },
+   "sources": [
+    "HY01"
+   ],
+   "note": "Phần mở rộng 360 MW, cộng riêng với Ialy 720 MW (tổng 1.080 MW). Chưa xác định tỉnh và tọa độ.",
+   "reason": "Thêm phần mở rộng đã hoàn thành; tỉnh/tọa độ/COD chưa có bằng chứng.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP09",
+   "op": "upsert",
+   "match": {
+    "name": "Thủy điện Hòa Bình mở rộng",
+    "type": "hydro"
+   },
+   "set": {
+    "id": "thuy-dien-hoa-binh-mo-rong-hydro",
+    "name": "Thủy điện Hòa Bình mở rộng",
+    "type": "hydro",
+    "mw": 480,
+    "status": "op",
+    "owner": "EVN",
+    "operator": "Công ty Thủy điện Hòa Bình",
+    "prov": "Hòa Bình",
+    "cod": "2025",
+    "lat": 20.8116955,
+    "lon": 105.3309228,
+    "detail": {
+     "coordinate_precision": "project_footprint",
+     "coordinate_method": "center_of_observed_OSM_way_bbox",
+     "coordinate_source": "https://www.openstreetmap.org/way/1455073469",
+     "grain": "incremental_expansion",
+     "parent_plant_id": "thuy-dien-hoa-binh-hydro",
+     "province_current": "Phú Thọ",
+     "cod_precision": "year",
+     "inauguration_date": "2025-12-19",
+     "unit_mw": [
+      240,
+      240
+     ]
+    }
+   },
+   "sources": [
+    "HY01",
+    "HY02",
+    "HY_GEO_1455073469"
+   ],
+   "note": "Phần mở rộng 480 MW, cộng riêng với Hòa Bình 1.920 MW (tổng 2.400 MW).",
+   "reason": "Thêm phần mở rộng; dòng OSM reserved way/1455073469 cho tọa độ.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP10",
+   "op": "upsert",
+   "match": {
+    "name": "Thủy điện Đắk R’Tih bậc trên",
+    "type": "hydro"
+   },
+   "set": {
+    "id": "thuy-dien-dak-r-tih-bac-tren-hydro",
+    "name": "Thủy điện Đắk R’Tih bậc trên",
+    "type": "hydro",
+    "mw": 82,
+    "status": "op",
+    "owner": "CTCP Thủy điện Đắk R’Tih",
+    "prov": "Đắk Nông",
+    "lat": 11.9458857,
+    "lon": 107.6599135,
+    "aka": [
+     "Nhà máy Thủy điện Đăk R’Tih 1"
+    ],
+    "detail": {
+     "coordinate_precision": "plant_footprint",
+     "coordinate_method": "center_of_observed_OSM_way_bbox",
+     "coordinate_source": "https://www.openstreetmap.org/way/1395534242",
+     "province_current": "Lâm Đồng",
+     "unit_mw": [
+      41,
+      41
+     ],
+     "plant_complex_total_mw": 144,
+     "first_grid_connection": "2011-08"
+    }
+   },
+   "sources": [
+    "HY04",
+    "HY18",
+    "HY_GEO_1395534242"
+   ],
+   "note": "Bậc trên 82 MW; cùng bậc dưới 62 MW tạo tổng 144 MW.",
+   "reason": "Thêm bậc trên còn thiếu.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP10b",
+   "op": "patch",
+   "match": {
+    "id": "thuy-dien-dak-r-tih-2-hydro"
+   },
+   "set": {
+    "aka": [
+     "Thủy điện Đắk R’Tih bậc dưới"
+    ],
+    "detail": {
+     "unit_mw": [
+      31,
+      31
+     ],
+     "plant_complex_total_mw": 144
+    }
+   },
+   "sources": [
+    "HY04"
+   ],
+   "reason": "Ghi rõ đây là bậc dưới 62 MW; MW giữ nguyên.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP11",
+   "op": "upsert",
+   "match": {
+    "name": "Thủy điện Srêpốk 4",
+    "type": "hydro"
+   },
+   "set": {
+    "id": "thuy-dien-serepok-4-hydro",
+    "name": "Thủy điện Srêpốk 4",
+    "type": "hydro",
+    "mw": 80,
+    "status": "op",
+    "owner": "CTCP Đầu tư và Phát triển điện Đại Hải",
+    "operator": "Chi nhánh CTCP Đầu tư và Phát triển điện Đại Hải",
+    "prov": "Đắk Lắk",
+    "lat": 12.8082477,
+    "lon": 107.855762,
+    "aka": [
+     "Thủy điện Sêrêpôk 4"
+    ],
+    "detail": {
+     "coordinate_precision": "plant_footprint",
+     "coordinate_method": "center_of_observed_OSM_way_bbox",
+     "coordinate_source": "https://www.openstreetmap.org/way/827889687"
+    }
+   },
+   "sources": [
+    "HY05",
+    "HY_GEO_827889687"
+   ],
+   "note": "Khác nhà máy Srêpốk 4A 64 MW.",
+   "reason": "Thêm nhà máy bị bỏ do trùng tên gốc.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP12",
+   "op": "upsert",
+   "match": {
+    "name": "Thủy điện Krông Nô 2",
+    "type": "hydro"
+   },
+   "set": {
+    "id": "thuy-dien-krong-no-2-hydro",
+    "name": "Thủy điện Krông Nô 2",
+    "type": "hydro",
+    "mw": 30,
+    "status": "op",
+    "operator": "Trungnam Group",
+    "prov": "Đắk Lắk",
+    "lat": 12.2308042,
+    "lon": 108.342226,
+    "aka": [
+     "Nhà máy Điện mặt trời Krông Nô 2"
+    ],
+    "detail": {
+     "coordinate_precision": "plant_footprint",
+     "coordinate_method": "center_of_observed_OSM_way_bbox",
+     "coordinate_source": "https://www.openstreetmap.org/way/1318145130",
+     "province_candidates": [
+      "Lâm Đồng",
+      "Đắk Lắk"
+     ],
+     "province_assignment": {
+      "method": "point_in_polygon_legacy63",
+      "data_type": "calculated",
+      "geometry": "data/power/plants/provinces.json",
+      "input_point": [
+       12.2308042,
+       108.342226
+      ],
+      "result": [
+       "Đắk Lắk"
+      ],
+      "caveat": "Dự án trải Lạc Dương (Lâm Đồng) và Lắk (Đắk Lắk); tỉnh gán theo điểm nhà máy, không phải địa chỉ pháp lý."
+     },
+     "inauguration_date": "2017-01-07"
+    }
+   },
+   "sources": [
+    "HY06",
+    "HY07",
+    "HY_GEO_1318145130"
+   ],
+   "note": "Tỉnh gán theo vị trí điểm nhà máy (dự án trải Lâm Đồng và Đắk Lắk).",
+   "reason": "Thêm nhà máy bị bỏ do trùng tên gốc với Krông Nô 3.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP13",
+   "op": "merge",
+   "match": {
+    "id": "thuy-dien-za-hung-hydro"
+   },
+   "dup": {
+    "id": "thuy-dien-zahung-hydro"
+   },
+   "set": {
+    "lat": 15.8476793,
+    "lon": 107.6538082,
+    "aka": [
+     "thủy điện ZaHưng"
+    ],
+    "detail": {
+     "coordinate_precision": "plant_footprint",
+     "coordinate_method": "center_of_observed_OSM_way_bbox",
+     "coordinate_source": "https://www.openstreetmap.org/way/624211580",
+     "dam_geometry": "https://www.openstreetmap.org/way/624211586"
+    }
+   },
+   "sources": [
+    "HY09",
+    "HY_GEO_624211580",
+    "HY_GEO_624211586"
+   ],
+   "note": "Tọa độ là nhà máy (way 624211580); way 624211586 là đập.",
+   "reason": "Hai dòng 30 MW là cùng nhà máy. Giữ id có sở hữu HDG.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP14a",
+   "op": "patch",
+   "match": {
+    "id": "thuy-dien-nhan-hac-hydro"
+   },
+   "set": {
+    "lat": 19.5547,
+    "lon": 104.9725,
+    "detail": {
+     "component_ids": [
+      "thuy-dien-nhan-hac-a-hydro",
+      "thuy-dien-nhan-hac-b-hydro"
+     ],
+     "grain": "parent_total_nonadditive",
+     "coordinate_note": "Lấy theo vị trí Nhạn Hạc A để hiển thị."
+    }
+   },
+   "count": false,
+   "count_note": "Tổng 59 MW = Nhạn Hạc A 55 MW + Nhạn Hạc B 4 MW (cộng theo từng bậc).",
+   "sources": [
+    "HY08"
+   ],
+   "reason": "Bỏ cộng trùng 59 + 55; parent giữ hồ sơ nhưng không cộng.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP14b",
+   "op": "component",
+   "match": {
+    "id": "thuy-dien-nhan-hac-a-hydro"
+   },
+   "parent": {
+    "id": "thuy-dien-nhan-hac-hydro"
+   },
+   "set": {
+    "name": "Thủy điện Nhạn Hạc A",
+    "owner": "CTCP Za Hưng",
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 51.8,
+      "rel": "subsidiary",
+      "via": "CTCP Za Hưng"
+     }
+    ]
+   },
+   "sources": [
+    "HY08"
+   ],
+   "note": "Bậc A 55 MW của cụm Nhạn Hạc 59 MW.",
+   "reason": "Bậc A được cộng; chuyển sở hữu HDG từ parent sang để giữ MW quy đổi.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP14c",
+   "op": "upsert",
+   "match": {
+    "name": "Thủy điện Nhạn Hạc B",
+    "type": "hydro"
+   },
+   "set": {
+    "id": "thuy-dien-nhan-hac-b-hydro",
+    "name": "Thủy điện Nhạn Hạc B",
+    "type": "hydro",
+    "mw": 4,
+    "status": "op",
+    "owner": "CTCP Za Hưng",
+    "prov": "Nghệ An",
+    "lat": 19.55792,
+    "lon": 104.9732,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 51.8,
+      "rel": "subsidiary",
+      "via": "CTCP Za Hưng"
+     }
+    ],
+    "detail": {
+     "coordinate_precision": "osm_point",
+     "coordinate_method": "center_of_observed_OSM_way_bbox",
+     "coordinate_source": "https://www.openstreetmap.org/way/1320784058"
+    }
+   },
+   "sources": [
+    "HY08",
+    "HY_GEO_1320784058"
+   ],
+   "note": "Bậc B 4 MW của cụm Nhạn Hạc 59 MW.",
+   "reason": "Thêm bậc B (OSM reserved, trước bị loại do dưới 10 MW).",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP14d",
+   "op": "component",
+   "match": {
+    "id": "thuy-dien-nhan-hac-b-hydro"
+   },
+   "parent": {
+    "id": "thuy-dien-nhan-hac-hydro"
+   },
+   "sources": [
+    "HY08"
+   ],
+   "reason": "Gắn bậc B vào cụm Nhạn Hạc.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP15",
+   "op": "upsert",
+   "match": {
+    "name": "Thủy điện Trị An mở rộng",
+    "type": "hydro"
+   },
+   "set": {
+    "id": "thuy-dien-tri-an-mo-rong-hydro",
+    "name": "Thủy điện Trị An mở rộng",
+    "type": "hydro",
+    "mw": 200,
+    "status": "con",
+    "owner": "EVN",
+    "prov": "Đồng Nai",
+    "detail": {
+     "construction_start_date": "2025-08-19",
+     "unit_mw": [
+      100,
+      100
+     ],
+     "parent_plant_id": "thuy-dien-tri-an-hydro"
+    }
+   },
+   "sources": [
+    "HY15"
+   ],
+   "note": "Đang xây dựng, không cộng vào công suất vận hành.",
+   "reason": "Thêm dự án đang xây dựng; tọa độ chưa xác minh.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP16",
+   "op": "upsert",
+   "match": {
+    "name": "Thủy điện tích năng Bác Ái",
+    "type": "hydro"
+   },
+   "set": {
+    "id": "thuy-dien-tich-nang-bac-ai-hydro",
+    "name": "Thủy điện tích năng Bác Ái",
+    "type": "hydro",
+    "mw": 1200,
+    "status": "con",
+    "owner": "EVN",
+    "prov": "Ninh Thuận",
+    "detail": {
+     "technology_subtype": "pumped_storage",
+     "province_current": "Khánh Hòa",
+     "construction_start_date": "2025-02-22",
+     "planned_cod": {
+      "first_unit": "2029-12",
+      "all_units": "2030",
+      "full_works": "2031-05",
+      "data_type": "forecast"
+     },
+     "unit_count": 4
+    }
+   },
+   "sources": [
+    "HY14"
+   ],
+   "note": "Thủy điện tích năng, đang thi công; mốc 2029–2031 là dự kiến.",
+   "reason": "Thêm dự án đang xây dựng.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP17",
+   "op": "upsert",
+   "match": {
+    "name": "Thủy điện Ea Krông Rou",
+    "type": "hydro"
+   },
+   "set": {
+    "id": "thuy-dien-ea-krong-rou-hydro",
+    "name": "Thủy điện Ea Krông Rou",
+    "type": "hydro",
+    "mw": 28,
+    "status": "op",
+    "owner": "CTCP Đầu tư và Phát triển điện Miền Trung",
+    "prov": "Khánh Hòa",
+    "cod": "2007",
+    "detail": {
+     "unit_first_generation_dates": [
+      "2007-05-10",
+      "2007-06-05"
+     ],
+     "cod_precision": "year"
+    }
+   },
+   "sources": [
+    "HY19"
+   ],
+   "note": "Tọa độ chưa xác minh.",
+   "reason": "Thêm nhà máy chưa có trong danh mục.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP18",
+   "op": "upsert",
+   "match": {
+    "name": "Thủy điện Đrây H’Linh 2",
+    "type": "hydro"
+   },
+   "set": {
+    "id": "thuy-dien-dray-h-linh-2-hydro",
+    "name": "Thủy điện Đrây H’Linh 2",
+    "type": "hydro",
+    "mw": 16,
+    "status": "op",
+    "owner": "CTCP Thủy điện – Điện lực 3",
+    "prov": "Đắk Nông",
+    "cod": "2007-02",
+    "detail": {
+     "unit_mw": [
+      8,
+      8
+     ],
+     "cod_precision": "month"
+    }
+   },
+   "sources": [
+    "HY20",
+    "HY21"
+   ],
+   "note": "Tọa độ chưa xác minh.",
+   "reason": "Thêm nhà máy chưa có trong danh mục.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OP19",
+   "op": "patch",
+   "match": {
+    "id": "thuy-dien-tra-xom-hydro"
+   },
+   "set": {
+    "owner": "CTCP Thủy điện Trà Xom",
+    "operator": "CTCP Thủy điện Trà Xom",
+    "detail": {
+     "parent_company": "CTCP Đầu tư và Phát triển điện Miền Trung (tỷ lệ chưa công bố)"
+    }
+   },
+   "sources": [
+    "HY22"
+   ],
+   "reason": "Bổ sung chủ sở hữu/vận hành; không điền tỷ lệ.",
+   "status": "apply"
+  },
+  {
+   "action_id": "HY-OSM-RYNINH",
+   "op": "skip",
+   "match": {
+    "name": "Nhà máy Thủy điện Ry Ninh",
+    "type": "hydro"
+   },
+   "status": "deferred",
+   "reason": "OSM way/827889672 'Ry Ninh' (không MW) cách Ry Ninh II ~1 km; chưa có bằng chứng về Ry Ninh I. Không thêm bản ghi."
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "thuy-dien-ha-tay-hydro",
+   "name": "Thủy điện Hà Tây",
+   "field": "mw",
+   "candidates": [
+    9,
+    9.4
+   ],
+   "searched_sources": [
+    "HY16",
+    "HY17",
+    "HY23"
+   ],
+   "reason": "QĐ 2204/QĐ-TTg (2021) ghi 9 MW, bài Ialy 2015 ghi 9,4 MW; BCTN SJD 2025 không nêu công suất.",
+   "next_source": "BCTN SJD 2026 hoặc giấy phép hoạt động điện lực / GPMT của CTCP Thủy điện Sông Đà Tây Nguyên."
+  },
+  {
+   "id": "thuy-dien-ialy-mo-rong-hydro",
+   "name": "Thủy điện Ialy mở rộng",
+   "field": "prov, lat/lon, cod",
+   "searched_sources": [
+    "HY01"
+   ],
+   "reason": "Chỉ có xác nhận hoàn thành 360 MW; chưa có vị trí (ranh Gia Lai/Kon Tum) và COD.",
+   "next_source": "Hồ sơ dự án EVN/PECC, GPMT, OSM."
+  },
+  {
+   "id": "thuy-dien-tri-an-mo-rong-hydro",
+   "name": "Thủy điện Trị An mở rộng",
+   "field": "lat/lon",
+   "searched_sources": [
+    "HY15"
+   ],
+   "reason": "Chưa có tọa độ công trình.",
+   "next_source": "Hồ sơ ĐTM, OSM."
+  },
+  {
+   "id": "thuy-dien-tich-nang-bac-ai-hydro",
+   "name": "Thủy điện tích năng Bác Ái",
+   "field": "lat/lon",
+   "searched_sources": [
+    "HY14"
+   ],
+   "reason": "Chưa có tọa độ công trình.",
+   "next_source": "Hồ sơ dự án EVN, OSM."
+  },
+  {
+   "id": "thuy-dien-ea-krong-rou-hydro",
+   "name": "Thủy điện Ea Krông Rou",
+   "field": "lat/lon",
+   "searched_sources": [
+    "HY19"
+   ],
+   "reason": "Chưa có tọa độ.",
+   "next_source": "OSM / GPMT."
+  },
+  {
+   "id": "thuy-dien-dray-h-linh-2-hydro",
+   "name": "Thủy điện Đrây H’Linh 2",
+   "field": "lat/lon",
+   "searched_sources": [
+    "HY20"
+   ],
+   "reason": "Chưa trích tọa độ từ GPMT.",
+   "next_source": "GPMT HY20 (tọa độ VN2000), OSM."
+  },
+  {
+   "id": "thuy-dien-nam-an-hydro",
+   "name": "Thủy điện Nậm An",
+   "field": "lat/lon",
+   "searched_sources": [
+    "HY11"
+   ],
+   "reason": "Chưa có tọa độ.",
+   "next_source": "OSM, hồ sơ tỉnh Hà Giang."
+  },
+  {
+   "id": "thuy-dien-tra-xom-hydro",
+   "name": "Thủy điện Trà Xom",
+   "field": "owners.pct",
+   "searched_sources": [
+    "HY22"
+   ],
+   "reason": "Chỉ có quan hệ công ty con, không có tỷ lệ.",
+   "next_source": "BCTN/BCTC CTCP Đầu tư và Phát triển điện Miền Trung."
+  },
+  {
+   "name": "Thủy điện Ry Ninh (OSM way/827889672)",
+   "field": "identity",
+   "searched_sources": [],
+   "reason": "Dòng OSM không MW, có thể là Ry Ninh I; không có nguồn sơ cấp.",
+   "next_source": "Danh mục nhà máy EVN/Gia Lai."
+  }
+ ]
+}

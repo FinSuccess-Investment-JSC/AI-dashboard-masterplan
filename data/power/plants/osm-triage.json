@@ -1,0 +1,864 @@
+{
+ "about": "Phân loại 122 dòng OSM power=plant mà generator bỏ sót: add (thêm), dup (trùng/cụm của bản ghi baseline), exclude (không phải nhà máy hoặc cần xác minh), reserved (agent nhóm xử lý).",
+ "checked_at": "2026-12-11",
+ "rows": [
+  {
+   "osm": "way/181482774",
+   "name": "Đập thủy điện Đăk Đrinh",
+   "decision": "exclude",
+   "type": "hydro",
+   "reason": "Đập thủy điện Đăk Đrinh: hạng mục đập, nhà máy đã có (thuy-dien-dakdrinh-hydro)"
+  },
+  {
+   "osm": "way/406463333",
+   "name": "La Hieng 2",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "La Hieng 2"
+  },
+  {
+   "osm": "way/434818298",
+   "name": "Nhà máy thủy điện Sông Côn 1",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Sông Côn 1 khác Sông Côn 2 (baseline, cách ~10 km)"
+  },
+  {
+   "osm": "way/470401936",
+   "name": "Nhà máy Nhiệt điện Đăk Psi 3",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Đăk Psi 3; OSM gắn nhãn 'Nhiệt điện' nhưng nguồn hydro"
+  },
+  {
+   "osm": "way/479648364",
+   "name": "Đập Thuỷ điện A Vương",
+   "decision": "exclude",
+   "type": "hydro",
+   "reason": "Đập A Vương: hạng mục đập, nhà máy đã có (thuy-dien-a-vuong-hydro)"
+  },
+  {
+   "osm": "way/534693095",
+   "name": "Nhà Máy Thủy Điện Yantiansien",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/542458425",
+   "name": "Nhà máy thủy điện Ankroet",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Ankroet 3 MW"
+  },
+  {
+   "osm": "way/549914182",
+   "name": "Nhà máy Nhiệt điện Phả Lại",
+   "decision": "reserved",
+   "type": "coal",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "way/805174036",
+   "name": "Đập thủy điện Krông Kmar",
+   "decision": "exclude",
+   "type": "hydro",
+   "reason": "Đập thủy điện Krông Kmar: hạng mục đập, không phải nhà máy"
+  },
+  {
+   "osm": "way/823246914",
+   "name": "CMX RE Sunseap Solar Power Company",
+   "decision": "add",
+   "type": "solar",
+   "reason": "CMX RE Sunseap, tên dự án gắn công ty"
+  },
+  {
+   "osm": "way/823246919",
+   "name": "Nhà máy điện Mỹ Sơn HLV",
+   "decision": "exclude",
+   "type": "solar",
+   "reason": "cần xác minh: có thể trùng dien-mat-troi-my-son-2-solar (cách 1,9 km, tên 'Mỹ Sơn HLV' không rõ dự án)"
+  },
+  {
+   "osm": "way/824596808",
+   "name": "Nhà máy Thuỷ điện Bản Giốc",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/827889634",
+   "name": "Nhà máy thủy điện Vĩnh Sơn 5",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Vĩnh Sơn 5 28 MW, tổ máy riêng ngoài cụm Vĩnh Sơn baseline"
+  },
+  {
+   "osm": "way/827889643",
+   "name": "Hoa Phu",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/827889671",
+   "name": "Ia Grai 1",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Ia Grai 1"
+  },
+  {
+   "osm": "way/827889672",
+   "name": "Nhà máy Thủy điện Ry Ninh",
+   "decision": "reserved",
+   "type": "hydro",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "way/827889677",
+   "name": "Nhà máy Thuỷ điện Quảng Tín",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/827889678",
+   "name": "Nhà máy Thuỷ điện Đăk Ru",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/827889687",
+   "name": "Thủy điện Sêrêpôk 4",
+   "decision": "reserved",
+   "type": "hydro",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "way/846480787",
+   "name": "Nhà máy Thuỷ điện Nậm Nghẹ",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/859289423",
+   "name": "Nhà máy Thuỷ điện A Lin B2",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "A Lin B2"
+  },
+  {
+   "osm": "way/862428826",
+   "name": "Nhà máy điện (ngưng hoạt động)",
+   "decision": "exclude",
+   "type": "oil",
+   "reason": "Không định danh: tên chung 'Nhà máy điện (ngưng hoạt động)', đã ngưng"
+  },
+  {
+   "osm": "way/864183646",
+   "name": "Nhà máy Thuỷ điện Sông Miện 5A",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Sông Miện 5A khác Sông Miện 5 (baseline 16,5 MW)"
+  },
+  {
+   "osm": "way/868661251",
+   "name": "Nhà máy thuỷ điện La La",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/870314776",
+   "name": "Nhà máy thủy điện Đakrông 2",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Đakrông 2"
+  },
+  {
+   "osm": "way/875395288",
+   "name": "Nhà máy thủy điện Hạ Rào Quán",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Hạ Rào Quán khác Quảng Trị (Rào Quán) baseline"
+  },
+  {
+   "osm": "way/881704479",
+   "name": "Nhà máy điện mặt trời BIM 1",
+   "decision": "reserved",
+   "type": "solar",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "way/924406416",
+   "name": "Nhà máy điện mặt trời Vĩnh Hảo 6",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Vĩnh Hảo 6 50 MW khác Vĩnh Hảo 4"
+  },
+  {
+   "osm": "way/963999215",
+   "name": "Nhà máy điện Mặt trời EVNCPC",
+   "decision": "exclude",
+   "type": "solar",
+   "reason": "Tên đơn vị chung EVNCPC, không định danh dự án"
+  },
+  {
+   "osm": "way/963999216",
+   "name": "Nhà máy điện Mặt trời EVNCPC",
+   "decision": "exclude",
+   "type": "solar",
+   "reason": "Tên đơn vị chung EVNCPC, không định danh dự án"
+  },
+  {
+   "osm": "way/963999287",
+   "name": "Điện mặt trời AMI Khánh Hòa",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/963999295",
+   "name": "Nhà máy điện Mặt trời EVNCPC",
+   "decision": "exclude",
+   "type": "solar",
+   "reason": "Tên đơn vị chung EVNCPC, không định danh dự án"
+  },
+  {
+   "osm": "way/963999301",
+   "name": "Điện mặt trời Tuấn Ân",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/963999302",
+   "name": "Nhà máy ĐIỆN MẶT TRỜI Sông Giang",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Điện mặt trời Sông Giang (solar) khác thủy điện Sông Giang 2 baseline"
+  },
+  {
+   "osm": "way/1050769344",
+   "name": "Nhà máy thủy điện Đakrông 3",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Đakrông 3"
+  },
+  {
+   "osm": "way/1085803920",
+   "name": "Da Mi 1",
+   "decision": "exclude",
+   "type": "hydro",
+   "reason": "cần xác minh: có thể trùng nha-may-thuy-dien-da-mi-hydro (cách 2,9 km; Đa Mi baseline không đánh số)"
+  },
+  {
+   "osm": "way/1091686587",
+   "name": "Nhà máy điện mặt trời BIM 3",
+   "decision": "reserved",
+   "type": "solar",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "way/1134826433",
+   "name": "Nhà Máy Xử Lý Rác Bến Tre",
+   "decision": "exclude",
+   "type": "waste",
+   "reason": "Nhà máy xử lý rác, không có dữ kiện phát điện"
+  },
+  {
+   "osm": "way/1148143998",
+   "name": "Nhà máy điện mặt trời TTC 01",
+   "decision": "add",
+   "type": "solar",
+   "reason": "TTC 01; cách TTC Đức Huệ 2 ~10 km"
+  },
+  {
+   "osm": "way/1193927744",
+   "name": "Nhà máy Thủy điện Thác Mơ MR",
+   "decision": "reserved",
+   "type": "hydro",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "way/1205472554",
+   "name": "Nhà máy Thủy điện Lộc Phát",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1227602233",
+   "name": "Nhà máy thủy điện Sông Lô 8B",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Sông Lô 8B"
+  },
+  {
+   "osm": "way/1228023250",
+   "name": "Nhà máy điện mặt trời Mỹ Sơn 1",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Mỹ Sơn 1 khác Mỹ Sơn 2 baseline"
+  },
+  {
+   "osm": "way/1238214272",
+   "name": "NMĐMT Xuân Thọ 1",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1238214274",
+   "name": "NMĐMT Xuân Thọ 2",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1245291753",
+   "name": "Nhà mày Thuỷ điện Đạ Dâng 3",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Đạ Dâng 3 khác Đạ Dâng 2"
+  },
+  {
+   "osm": "way/1263497525",
+   "name": "Nhà máy thủy điện Nậm Chiến 2",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nậm Chiến 2 khác Nậm Chiến 1"
+  },
+  {
+   "osm": "way/1270939023",
+   "name": "Nhà máy thủy điện Sông Tranh 3",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Sông Tranh 3 khác Sông Tranh 2 và 4"
+  },
+  {
+   "osm": "way/1271492914",
+   "name": "Dak Psi 3",
+   "decision": "exclude",
+   "type": "hydro",
+   "reason": "cần xác minh: có thể trùng Đăk Psi 3 (way/470401936), cách ~13 km, có thể là cụm đầu mối khác"
+  },
+  {
+   "osm": "way/1271779983",
+   "name": "Nuoc Trong",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1272389001",
+   "name": "Thủy Điện Định Bình",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1276487678",
+   "name": "Ayun Ha",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Ayun Hạ khác Ayun Thượng 1A"
+  },
+  {
+   "osm": "way/1317937609",
+   "name": "Nhà máy điện Nhơn Trạch 3 & 4",
+   "decision": "reserved",
+   "type": "gas",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "way/1318145096",
+   "name": "Nhà máy Thuỷ điện Nậm He",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1318145130",
+   "name": "Nhà máy Điện mặt trời Krông Nô 2",
+   "decision": "reserved",
+   "type": "hydro",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "way/1318145156",
+   "name": "Nhà máy thủy điện Sông Bung 5",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Sông Bung 5 khác 2, 4, 4A, 6"
+  },
+  {
+   "osm": "way/1318145165",
+   "name": "Dohwa Lệ Thủy",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1318441711",
+   "name": "Thủy điện Đray H'Linh",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1320783732",
+   "name": "Nhà máy điện mặt trời Hồng Phong 5.2",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Hồng Phong 5.2"
+  },
+  {
+   "osm": "way/1320783745",
+   "name": "Nhà máy Thuỷ điện Đăk Mê",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1320783830",
+   "name": "Nhà mày Thuỷ điện Suối Sập 3",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Suối Sập 3 khác Suối Sập 1 và 2A"
+  },
+  {
+   "osm": "way/1320783837",
+   "name": "Nhà mày Thuỷ điện Háng Đồng A1",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Háng Đồng A1 khác Háng Đồng A baseline"
+  },
+  {
+   "osm": "way/1320783913",
+   "name": "Nhà máy thủy điện Sử Pán 2",
+   "decision": "dup",
+   "dup_of": "thuy-dien-nam-toong-hydro",
+   "type": "hydro",
+   "reason": "Sử Pán 2 34 MW trùng vị trí (0,1 km) và công suất với Nậm Tóong baseline"
+  },
+  {
+   "osm": "way/1320783935",
+   "name": "Nhà máy thủy điện Nậm Na 1",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nậm Na 1 khác Nậm Na 2 và 3"
+  },
+  {
+   "osm": "way/1320783953",
+   "name": "Nhà máy thủy điện Đăk Srông 1",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Đăk Srông 1 khác 2, 2A, 3A, 3B"
+  },
+  {
+   "osm": "way/1320783985",
+   "name": "Dak Lo",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1320784004",
+   "name": "Nhà mày Thuỷ điện Thác Cá 1",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Thác Cá 1 khác Thác Cá 2"
+  },
+  {
+   "osm": "way/1320784020",
+   "name": "Nhà máy thủy điện Nho Quế 2",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nho Quế 2 khác Nho Quế 1 và 3"
+  },
+  {
+   "osm": "way/1320784058",
+   "name": "Nhà máy thủy điện Nhạn Hạc B",
+   "decision": "reserved",
+   "type": "hydro",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "way/1332739370",
+   "name": "Nhà máy thủy điện Khe Giông",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1332743011",
+   "name": "Nhà máy thủy điện Đakrông 4",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Đakrông 4"
+  },
+  {
+   "osm": "way/1332746280",
+   "name": "NMTĐ Đakrông 1",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Đakrông 1"
+  },
+  {
+   "osm": "way/1346139116",
+   "name": "Nhà máy Thuỷ điện Nậm Cấu",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1346139120",
+   "name": "Nhà máy Thuỷ điện Nậm Cấu Thượng",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nậm Cấu Thượng"
+  },
+  {
+   "osm": "way/1346335967",
+   "name": "Nhà máy Thuỷ điện Nậm Thi 2",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1377172020",
+   "name": "Thuỷ điện Hoa Thám",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1377410715",
+   "name": "Thoong Cot 2",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1392345109",
+   "name": "Nhà máy Thủy điện Văn Phong",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Thủy điện Văn Phong; khác nhiệt điện Vân Phong 1 (coal)"
+  },
+  {
+   "osm": "way/1395472730",
+   "name": "Nhà máy Thủy điện Sơn Giang",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Sơn Giang thủy điện"
+  },
+  {
+   "osm": "way/1395472737",
+   "name": "Năng lượng Mặt trời Sơn Giang 2",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Sơn Giang 2 điện mặt trời"
+  },
+  {
+   "osm": "way/1395472738",
+   "name": "Năng lượng Mặt trời Sơn Giang 1",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Sơn Giang 1 điện mặt trời"
+  },
+  {
+   "osm": "way/1395534242",
+   "name": "Nhà máy Thủy điện Đăk R’Tih 1",
+   "decision": "reserved",
+   "type": "hydro",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "way/1396189549",
+   "name": "Nhà máy Thủy điện TTC H'Mun",
+   "decision": "dup",
+   "dup_of": "thuy-dien-h-mun-hydro",
+   "type": "hydro",
+   "reason": "TTC H'Mun là thủy điện H'Mun 16,2 MW (baseline, chưa có tọa độ)"
+  },
+  {
+   "osm": "way/1423259442",
+   "name": "THONG NHAT STEEL INCORPORATED",
+   "decision": "exclude",
+   "type": "coal",
+   "reason": "Tên công ty thép (Thống Nhất Steel), nguồn tự dùng 10 MW không định danh dự án phát điện lưới"
+  },
+  {
+   "osm": "way/1455073469",
+   "name": "Thủy điện Hòa Bình mở rộng",
+   "decision": "reserved",
+   "type": "hydro",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "way/1458074478",
+   "name": "Thủy điện Hòa Thuận",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1459741548",
+   "name": "Nhà máy điện mặt trời BIM 1",
+   "decision": "reserved",
+   "type": "solar",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "way/1462548615",
+   "name": "Nhà máy Thủy điện Bái Thượng",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1462564263",
+   "name": "Nhà máy thuỷ điện Ea Krông Rou",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1462564264",
+   "name": "Dak Rung 1",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1462564269",
+   "name": "Ea MDoal 3",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1462564278",
+   "name": "Dak Po ne 2",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1463793759",
+   "name": "Dak Pia",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1466065796",
+   "name": "Dak Nong 2",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Dak Nong 2"
+  },
+  {
+   "osm": "way/1466065797",
+   "name": "Bu Ca Mau",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1466065798",
+   "name": "Ia Grai 3",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Ia Grai 3 khác Ia Grai 1"
+  },
+  {
+   "osm": "way/1466065799",
+   "name": "Ia Grai 1",
+   "decision": "exclude",
+   "type": "hydro",
+   "reason": "cần xác minh: có thể trùng Ia Grai 1 (way/827889671), cách ~5 km"
+  },
+  {
+   "osm": "way/1470265326",
+   "name": "Nam Ho",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1470265327",
+   "name": "Song Chay 5",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1470277667",
+   "name": "Nam La",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1470277668",
+   "name": "Nam Mo 3",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nậm Mô 3"
+  },
+  {
+   "osm": "way/1470277669",
+   "name": "Nam Cat",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1528336537",
+   "name": "Nhà máy Thủy điện Đăk Bla 1",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1546093470",
+   "name": "Nhà máy Thủy điện Dambri 1",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Dambri 1 7,5 MW"
+  },
+  {
+   "osm": "way/1557337240",
+   "name": "Thuỷ điện Bạch Đằng",
+   "decision": "add",
+   "type": "hydro",
+   "reason": "Nhà máy phát điện riêng, tên định danh, chưa có trong baseline"
+  },
+  {
+   "osm": "way/1566371340",
+   "name": "Hạ tầng cơ sở kỹ thuật",
+   "decision": "exclude",
+   "type": "other",
+   "reason": "Hạ tầng cơ sở kỹ thuật: không phải nhà máy điện, loại nguồn rỗng"
+  },
+  {
+   "osm": "relation/11380488",
+   "name": "Nhà máy Điện mặt trời Châu Đức",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Châu Đức"
+  },
+  {
+   "osm": "relation/11987125",
+   "name": "Nhà máy điện mặt trời Hồng Phong 1A",
+   "decision": "reserved",
+   "type": "solar",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "relation/13714489",
+   "name": "NHÀ MÁY ĐIỆN MẶT TRỜI THIÊN TÂN 1.2",
+   "decision": "reserved",
+   "type": "solar",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "relation/14026715",
+   "name": "Điện gió Hướng Linh",
+   "decision": "dup",
+   "dup_of": "dien-gio-huong-linh-1-wind",
+   "type": "wind",
+   "reason": "Cụm Hướng Linh 60 MW bao trùm các tổ máy Hướng Linh 1, 2, 8… baseline"
+  },
+  {
+   "osm": "relation/14541051",
+   "name": "Binh Thuan Wind Farm",
+   "decision": "dup",
+   "dup_of": "dien-gio-tuy-phong-binh-thanh-1-giai-doan-1-wind",
+   "type": "wind",
+   "reason": "Cách 0,2 km, cùng 30 MW với Tuy Phong - Bình Thạnh 1 giai đoạn 1"
+  },
+  {
+   "osm": "relation/16291454",
+   "name": "Solar Cam Lam",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Solar Cam Lâm; cách các dự án baseline > 30 km"
+  },
+  {
+   "osm": "relation/18092595",
+   "name": "Nhà máy ĐMT Gelex Ninh Thuận",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Gelex Ninh Thuận"
+  },
+  {
+   "osm": "relation/18092599",
+   "name": "Điện mặt trời Ninh Phước 6",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Ninh Phước 6"
+  },
+  {
+   "osm": "relation/18092600",
+   "name": "Nhà máy Điện Mặt trời Phước Thái",
+   "decision": "reserved",
+   "type": "solar",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "relation/18092601",
+   "name": "Nhà máy điện mặt trời Xuân Thành",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Xuân Thành"
+  },
+  {
+   "osm": "relation/18122774",
+   "name": "ĐIỆN MẶT TRỜI THIÊN TÂN 1.4",
+   "decision": "reserved",
+   "type": "solar",
+   "reason": "Agent nhóm xử lý (danh sách reserved SPEC)"
+  },
+  {
+   "osm": "relation/18122776",
+   "name": "Nhà máy điện mặt trời Phan Lâm 1",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Phan Lâm 1 khác Phan Lâm 2"
+  },
+  {
+   "osm": "relation/18122779",
+   "name": "Nhà máy Điện mặt trời Lộc Ninh 4",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Lộc Ninh 4 khác cụm Lộc Ninh 1-2-3"
+  },
+  {
+   "osm": "relation/18122790",
+   "name": "Nhà máy ĐIỆN MẶT TRỜI Hacom Solar",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Hacom Solar"
+  },
+  {
+   "osm": "relation/19293321",
+   "name": "Đập giữ nước thành phố Cao Bằng",
+   "decision": "exclude",
+   "type": "hydro",
+   "reason": "Đập giữ nước thành phố Cao Bằng: hạng mục đập"
+  },
+  {
+   "osm": "relation/19914933",
+   "name": "Điện mặt trời Fujiwara",
+   "decision": "add",
+   "type": "solar",
+   "reason": "Fujiwara"
+  }
+ ]
+}

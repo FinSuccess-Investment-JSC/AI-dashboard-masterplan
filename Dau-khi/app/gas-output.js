@@ -36,8 +36,8 @@ function demandKpis() {
   tiles.push({k: 'Khí khô cấp cho khách hàng điện', v: '~70', u: '% sản lượng', s: 'bình quân 2019–2025 là 76% (FPTS); số tuyệt đối theo nhóm chưa có chuỗi công bố'});
   strip('go-kpi-demand', tiles);
 }
-const PLANTS = [  // công suất (MW) theo data/power-plants.json; Phú Mỹ = PM1 + PM2.1 + PM2.1 mở rộng + PM4 (các tổ máy EVNGENCO3), chưa đối chiếu phạm vi số liệu PGV
-  {id: 'phumy', c: 'PGV', n: 'Phú Mỹ', mw: 2503, col: '#1D2678'}, {id: 'baria', c: 'PGV', n: 'Bà Rịa', mw: 390, col: '#6171C5'},
+const PLANTS = [  // công suất (MW) theo data/power-plants.json; Phú Mỹ = PM1 1.118 + PM2.1 477 + PM2.1 mở rộng 468 + PM4 477 (các tổ máy EVNGENCO3; PM1, PM4 cập nhật 11/12/2026 theo EVNGENCO3), chưa đối chiếu phạm vi số liệu PGV
+  {id: 'phumy', c: 'PGV', n: 'Phú Mỹ', mw: 2540, col: '#1D2678'}, {id: 'baria', c: 'PGV', n: 'Bà Rịa', mw: 390, col: '#6171C5'},
   {id: 'nt1', c: 'POW', n: 'Nhơn Trạch 1', mw: 450, col: '#2BA5A8'}, {id: 'nt2', c: 'POW', n: 'Nhơn Trạch 2', mw: 750, col: '#B8962E'},
   {id: 'nt34', c: 'POW', n: 'Nhơn Trạch 3&4 (LNG)', mw: 1624, col: '#861C52'}, {id: 'camau', c: 'POW', n: 'Cà Mau 1&2', mw: 1500, col: '#8A93A8'}];
 function chartPower() {

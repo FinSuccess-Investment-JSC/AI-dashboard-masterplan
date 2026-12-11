@@ -1,0 +1,940 @@
+{
+ "about": "Lớp đã xác minh: nhiệt điện than, khí, LNG, dầu và nguồn tự dùng công nghiệp (T01–T23, gói đối chiếu 11/12/2026).",
+ "checked_at": "2026-12-11",
+ "sources": {
+  "T-S01": {
+   "title": "EVNGENCO3 Báo cáo thường niên 2025 – danh mục nhà máy",
+   "url": "https://www.genco3.com/data/files/20260504/639134907794556043_0.pdf#page=16",
+   "publisher": "EVNGENCO3",
+   "published": "2026-05-04",
+   "page": "PDF trang 16 (trang in 30–31)",
+   "evidence": "Phú Mỹ 1: 1.118 MW, COD 2002. Phú Mỹ 2.1: 477 MW, chu trình đơn 1997, hỗn hợp 2003. Phú Mỹ 2.1 MR: 468 MW, đơn 1999, hỗn hợp 2006. Phú Mỹ 4: 477 MW. Vĩnh Tân 2 COD quý I/2015.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S02": {
+   "title": "Nhiệt điện Phú Mỹ góp phần bảo đảm an ninh năng lượng quốc gia",
+   "url": "https://www.genco3.com/tin-tuc/tin-tuc-evngenco-3/nhiet-dien-phu-my-gop-phan-bao-dam-an-ninh-nang-luong-quoc-gia.html",
+   "publisher": "EVNGENCO3",
+   "published": null,
+   "evidence": "Bốn nhà máy do Công ty Nhiệt điện Phú Mỹ vận hành cộng 2.540 MW: 477+468+1.118+477.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S03": {
+   "title": "GENCO3 BCTN 2022 – thông tin kỹ thuật Phú Mỹ 1",
+   "url": "https://www.genco3.com/baocaothuongnien/tong-quan-ve-evngenco3.html",
+   "publisher": "EVNGENCO3",
+   "published": "2023",
+   "evidence": "1.090 MW là công suất cơ bản Phú Mỹ 1; dùng fogging/high fogging đạt 1.118 MW.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S04": {
+   "title": "Nhà máy điện Phú Mỹ 2.2 chính thức chuyển giao cho EVN",
+   "url": "https://www.genco3.com/tin-tuc/tin-tuc-evngenco-3/nha-may-dien-phu-my-22-chinh-thuc-chuyen-giao-cho-evn.html",
+   "publisher": "EVNGENCO3",
+   "published": "2025-02-04",
+   "evidence": "Chuyển giao EVN 04/02/2025; GENCO3 nhận O&M theo hợp đồng. COD 04/02/2005. Nguồn ghi công suất dự án 715 MW.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S05": {
+   "title": "EVN Báo cáo tài chính riêng 2024 – tiếp nhận Phú Mỹ 3",
+   "url": "https://www.evn.com.vn/userfile/User/tcdl/files/baocaoriengscan_2404-20250729093414547.pdf#page=15",
+   "publisher": "EVN",
+   "published": "2025",
+   "page": "PDF 15 / trang in 13",
+   "evidence": "EVN ghi tăng tài sản và vốn nhà nước khi tiếp nhận Phú Mỹ 3 ngày 01/03/2024.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S06": {
+   "title": "EPS tiếp nhận quản lý vận hành, sửa chữa Nhà máy điện Phú Mỹ 3",
+   "url": "https://www.evn.com.vn/d/vi-VN/news/EPS-tiep-nhan-quan-ly-van-hanh-sua-chua-Nha-may-dien-Phu-My-3-60-12-123493",
+   "publisher": "EVN",
+   "published": "2024-03",
+   "evidence": "COD Phú Mỹ 3 ngày 01/03/2004, chuyển giao 01/03/2024; EPS vận hành theo hợp đồng.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S07": {
+   "title": "POW – Báo cáo Ban Kiểm soát thẩm định công tác quản lý HĐQT 2025",
+   "url": "https://pvpower.vn/pow-media/to-ir/bao-cao-tham-dinh-bao-cao-quan-ly-hdqt-nam-2025---5-5-26.pdf#page=6",
+   "publisher": "PV Power (POW)",
+   "published": "2026-05-05",
+   "page": "PDF trang 5–6",
+   "evidence": "Nhơn Trạch 3 được cấp COD 21/11/2025; Nhơn Trạch 4 được cấp COD 17/12/2025.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S08": {
+   "title": "POW Báo cáo thường niên 2025 – tình hình thực hiện NT3&4",
+   "url": "https://pvpower.vn/pow-media/to-ir/POW_BCTN-2025-TV---6-4-26.pdf#page=35",
+   "publisher": "PV Power (POW)",
+   "published": "2026-04-06",
+   "page": "PDF trang 33, 35, 48",
+   "evidence": "NT3 COD 21/11/2025, NT4 COD 17/12/2025, mỗi nhà máy 812 MW; vận hành thương mại toàn dự án từ 01/01/2026.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S09": {
+   "title": "Nhiệt điện Cần Thơ – 47 năm vững bước",
+   "url": "https://www.evngenco2.vn/vi/news/tin-tuc-su-kien/nhiet-dien-can-tho-47-nam-vung-buoc-2198.html",
+   "publisher": "EVNGENCO2",
+   "published": "2023-08-08",
+   "evidence": "GENCO2 quản lý Cần Thơ 188 MW và Ô Môn 1 660 MW; hai tổ máy Ô Môn 1 vận hành năm 2009 và 2015.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S10": {
+   "title": "Chi nhánh Phát điện Dầu khí – thông tin giới thiệu",
+   "url": "https://pvpgb.vn/",
+   "publisher": "PVPGB (Petrovietnam)",
+   "published": null,
+   "evidence": "Thái Bình 2 và Sông Hậu 1 bàn giao PVPGB ngày 01/07/2023 theo Quyết định 4201/QĐ-DKVN.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S11": {
+   "title": "Thu Duc Thermal Power Plant: Remains high availability for dispatching when the system requires",
+   "url": "https://en.evn.com.vn/d/en-US/news/Thu-Duc-Thermal-Power-Plant-Remains-high-availability-for-dispatching-when-the-system-requires-60-203-501220",
+   "publisher": "EVN",
+   "published": "2026-01-12",
+   "evidence": "Thủ Đức tiếp tục là nguồn dự phòng năm 2026; bài không nêu công suất.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S12": {
+   "title": "EVN Chiến lược phát triển công nghệ điện – các nhà máy phía Nam",
+   "url": "https://www.evn.com.vn/UserFile/User/tcdl/Chien%20luoc%20phat%20trien%20cong%20nghe%20dien%20cua%20EVN.pdf#page=15",
+   "publisher": "EVN",
+   "published": null,
+   "page": "PDF 15",
+   "evidence": "Thủ Đức gồm tổ máy nhiệt điện dầu FO và turbine dùng DO. Nguồn cũ, chỉ dùng xác minh nhiên liệu.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S13": {
+   "title": "Cục Thông tin KH&CN – nghiên cứu ký quỹ môi trường",
+   "url": "https://www.vista.gov.vn/vi/news/ket-qua-nghien-cuu-trien-khai/nghien-cuu-co-so-khoa-hoc-va-thuc-tien-nham-xay-dung-co-che-ky-quy-moi-truong-doi-voi-cac-du-an-co-tiem-an-nguy-co-o-nhiem-su-co-moi-truong-cao-11321.html",
+   "publisher": "Cục Thông tin KH&CN Quốc gia",
+   "published": null,
+   "evidence": "Nêu nhà máy nhiệt điện đốt than Lee & Man công suất 125 MW.",
+   "data_type": "actual",
+   "source_type": "secondary"
+  },
+  "T-S14": {
+   "title": "Dự án LNG Quảng Trạch II triển khai thi công san nền",
+   "url": "https://www.evn.com.vn/d/vi-VN/news/Du-an-Nha-may-Nhiet-dien-LNG-Quang-Trach-II-trien-khai-thi-cong-san-nen-60-13-510509",
+   "publisher": "EVN",
+   "published": "2026-12-02",
+   "evidence": "Khởi công 20/10/2026, công suất 1.612,8 MW. Kế hoạch EPC: tổ 1 ngày 28/02/2030; tổ 2 ngày 30/04/2030.",
+   "data_type": "forecast",
+   "source_type": "primary"
+  },
+  "T-S15": {
+   "title": "EVN – thi đua 90 ngày đưa Quảng Trạch I vào phát điện thương mại",
+   "url": "https://www.evn.com.vn/d/vi-VN/news/Phat-dong-thi-dua-90-ngay-dem-dua-hai-to-may-Du-an-Nha-may-Nhiet-dien-Quang-Trach-I-vao-phat-dien-thuong-mai-60-2030-510023",
+   "publisher": "EVN",
+   "published": "2026-10",
+   "evidence": "Nhà máy chạy thử/chạy tin cậy; kế hoạch hoàn thành chạy tin cậy tổ 1 ngày 23/11/2026, tổ 2 ngày 31/12/2026; chưa phải xác nhận COD.",
+   "data_type": "forecast",
+   "source_type": "primary"
+  },
+  "T-S16": {
+   "title": "EVN – lễ khởi công QTII và công bố phát điện QTI lên lưới",
+   "url": "https://www.evn.com.vn/d/vi-VN/news/Le-khoi-cong-phat-dong-thi-dua-Du-an-Nha-may-Nhiet-dien-LNG-Quang-Trach-II-va-cong-bo-phat-dien-Nha-may-Nhiet-dien-Quang-Trach-I-len-luoi-dien-quoc-gia-60-142-510032",
+   "publisher": "EVN",
+   "published": "2026-10-20",
+   "evidence": "QTI 2×701,5 MW đang phát lên lưới trong giai đoạn chạy thử. QTII 2×806,4 MW. Phát điện không đồng nghĩa COD.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S17": {
+   "title": "Công an Hưng Yên – tiến độ LNG Thái Bình",
+   "url": "https://congan.hungyen.gov.vn/cong-an-xa-dong-thai-ninh-chu-dong-bao-dam-antt-gop-phan-day-nhanh-tien-do-giai-phong-mat-bang-du-an-c243424.html",
+   "publisher": "Công an tỉnh Hưng Yên",
+   "published": "2026-12-09",
+   "evidence": "Khởi công 10/10/2025, 1.500 MW; vận hành thương mại dự kiến quý IV/2029.",
+   "data_type": "forecast",
+   "source_type": "secondary"
+  },
+  "T-S18": {
+   "title": "VIA – LNG Quỳnh Lập bước sang chặng đường mới",
+   "url": "https://via.gov.vn/tin-tuc/t24808/-sieu-du-an-lng-quynh-lap-buoc-vao-chang-duong-moi",
+   "publisher": "Cục Đầu tư nước ngoài (VIA)",
+   "published": "2026-09-28",
+   "evidence": "CTCP Điện LNG Quỳnh Lập thành lập 14/09/2026; PV Power 51%, SK 34%, NASU 15%. Lễ khởi công tháng 5 là hạ tầng kỹ thuật.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S19": {
+   "title": "Hòa Phát – phát điện 10 tháng 2026",
+   "url": "https://www.hoaphat.com.vn/tin-tuc/10-thang-dau-nam-2026-hoa-phat-tu-chu-90-luong-dien-san-xuat-thep-tiet-kiem-tuong-duong-8-798-ty-dong.html",
+   "publisher": "Tập đoàn Hòa Phát",
+   "published": "2026-11-10",
+   "evidence": "Dung Quất vận hành 2 nhà máy/10 tổ máy tổng 600 MW; Hải Dương 5 tổ máy tổng 114 MW. Đốt khí dư và thu hồi nhiệt, phục vụ chủ yếu tự dùng.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S20": {
+   "title": "AES – Mong Duong 2 BOT Project",
+   "url": "https://www.aes-vietnam.com/en/mong-duong-2-bot-thermal-power-plant-project",
+   "publisher": "AES Vietnam",
+   "published": null,
+   "evidence": "Công suất net 1.120 MW, COD 04/2015, than nội địa.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S21": {
+   "title": "EVN – khánh thành Mông Dương 2",
+   "url": "https://www.evn.com.vn/d6/news/Khanh-thanh-Nha-may-Nhiet-dien-Mong-Duong-26-12-16696.aspx",
+   "publisher": "EVN",
+   "published": "2015-10",
+   "evidence": "Hai tổ máy tổng 1.240 MW; khác 1.120 MW net của AES.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-S22": {
+   "title": "Báo Chính phủ – Dự án LNG Hiệp Phước",
+   "url": "https://baochinhphu.vn/dua-vao-van-hanh-du-an-nha-may-dien-khi-lng-hiep-phuoc-trong-nam-2027-102251120122949976.htm",
+   "publisher": "Báo Chính phủ",
+   "published": "2025-11-20",
+   "evidence": "Hiệp Phước dầu 375 MW COD 1998; đang phát triển LNG. Mốc dự kiến 2027 cũ hơn nguồn 2026 trong repo, không áp.",
+   "data_type": "actual",
+   "source_type": "secondary"
+  },
+  "T-S23": {
+   "title": "GENCO3 – sản xuất kinh doanh",
+   "url": "https://www.genco3.com/gioi-thieu/linh-vuc-hoat-dong/san-xuat-kinh-doanh.html",
+   "publisher": "EVNGENCO3",
+   "published": null,
+   "evidence": "Bà Rịa 389 MW (dữ liệu hiện 390). Trang chứa nhiều dữ liệu cũ.",
+   "data_type": "actual",
+   "source_type": "primary"
+  },
+  "T-EVN-PM3": {
+   "title": "EVN: Phú Mỹ 3 đạt chứng nhận quốc tế về chất lượng, môi trường và an toàn",
+   "url": "https://www.evn.com.vn/d/vi-VN/news/Nha-may-dien-Phu-My-3-dat-chung-nhan-quoc-te-ve-chat-luong-moi-truong-va-an-toan-60-12-501882",
+   "publisher": "EVN",
+   "published": "2025",
+   "evidence": "Nêu các mức 715,6 MW (lắp đặt) và 716,8 MW (hợp đồng, 2024) — định nghĩa chưa thống nhất.",
+   "data_type": "actual",
+   "source_type": "primary"
+  }
+ },
+ "actions": [
+  {
+   "action_id": "T01",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-phu-my-1-gas"
+   },
+   "set": {
+    "mw": 1118,
+    "mw_basis": "installed_reported",
+    "cod": "2002",
+    "detail": {
+     "capacity_base_mw": 1090,
+     "capacity_basis": "company_reported_installed_with_fogging"
+    }
+   },
+   "sources": [
+    "T-S01",
+    "T-S02",
+    "T-S03"
+   ],
+   "note": "1.118 MW theo GENCO3 (gồm tăng công suất bằng fogging); công suất cơ bản 1.090 MW.",
+   "reason": "MW 1.090→1.118 và COD 2001→2002 theo BCTN 2025 GENCO3; giữ 1.090 làm công suất cơ bản.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T02",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-phu-my-4-gas"
+   },
+   "set": {
+    "mw": 477
+   },
+   "sources": [
+    "T-S01",
+    "T-S02"
+   ],
+   "reason": "MW 468→477 theo GENCO3; tổng 4 nhà máy Phú Mỹ = 2.540 MW.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T03",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-vinh-tan-2-coal"
+   },
+   "set": {
+    "cod": "2015",
+    "detail": {
+     "cod_period": "2015Q1"
+    }
+   },
+   "sources": [
+    "T-S01"
+   ],
+   "reason": "COD 2014→2015 (quý I/2015 theo GENCO3).",
+   "status": "apply"
+  },
+  {
+   "action_id": "T04",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-phu-my-2-1-gas"
+   },
+   "set": {
+    "detail": {
+     "first_simple_cycle_year": 1997,
+     "combined_cycle_cod_year": 2003
+    }
+   },
+   "sources": [
+    "T-S01"
+   ],
+   "note": "COD 1997 là chu trình đơn; chu trình hỗn hợp năm 2003.",
+   "reason": "Bổ sung mốc; giữ cod 1997.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T05",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-phu-my-2-1-mo-rong-gas"
+   },
+   "set": {
+    "detail": {
+     "first_simple_cycle_year": 1999,
+     "combined_cycle_cod_year": 2006
+    }
+   },
+   "sources": [
+    "T-S01"
+   ],
+   "note": "COD 1999 là chu trình đơn; chu trình hỗn hợp năm 2006.",
+   "reason": "Bổ sung mốc; giữ cod 1999.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T06",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-phu-my-2-2-gas"
+   },
+   "set": {
+    "owner": "Tập đoàn Điện lực Việt Nam (EVN)",
+    "operator": "EVNGENCO3 theo hợp đồng O&M (thông tin tại thời điểm bàn giao 02/2025)",
+    "detail": {
+     "transfer_to_evn_date": "2025-02-04",
+     "cod_date": "2005-02-04",
+     "capacity_basis": "unresolved_720_vs_715"
+    }
+   },
+   "sources": [
+    "T-S04"
+   ],
+   "note": "Đã bàn giao EVN 04/02/2025; GENCO3 vận hành theo hợp đồng O&M, không sở hữu công suất.",
+   "reason": "Chủ BOT cũ → EVN; giữ PGV rel operator pct null; chưa đổi MW (720 vs 715).",
+   "status": "apply"
+  },
+  {
+   "action_id": "T07",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-phu-my-3-gas"
+   },
+   "set": {
+    "owner": "Tập đoàn Điện lực Việt Nam (EVN)",
+    "operator": "EVNGENCO3/EPS theo hợp đồng O&M (thông tin tại thời điểm bàn giao 03/2024)",
+    "detail": {
+     "transfer_to_evn_date": "2024-03-01",
+     "cod_date": "2004-03-01",
+     "capacity_basis": "unresolved_720_vs_715.6_vs_716.8"
+    }
+   },
+   "sources": [
+    "T-S05",
+    "T-S06"
+   ],
+   "note": "Đã bàn giao EVN 01/03/2024; GENCO3/EPS vận hành theo hợp đồng O&M, không sở hữu công suất.",
+   "reason": "Chủ BOT cũ → EVN; giữ PGV rel operator; chưa đổi MW.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T08",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-nhon-trach-3-lng"
+   },
+   "set": {
+    "detail": {
+     "cod_date": "2025-11-21",
+     "market_operation_start_date": "2026-01-01"
+    }
+   },
+   "sources": [
+    "T-S07",
+    "T-S08"
+   ],
+   "note": "COD 21/11/2025; vận hành thương mại toàn dự án NT3&4 từ 01/01/2026.",
+   "reason": "Bổ sung ngày; giữ cod 2025, mw 812.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T09",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-nhon-trach-4-lng"
+   },
+   "set": {
+    "detail": {
+     "cod_date": "2025-12-17",
+     "market_operation_start_date": "2026-01-01"
+    }
+   },
+   "sources": [
+    "T-S07",
+    "T-S08"
+   ],
+   "note": "COD 17/12/2025; vận hành thương mại toàn dự án NT3&4 từ 01/01/2026.",
+   "reason": "Bổ sung ngày; giữ cod 2025, mw 812.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T10",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-can-tho-tra-noc-oil"
+   },
+   "set": {
+    "detail": {
+     "capacity_historical_mw": 188,
+     "capacity_historical_as_of": "2023-08-08"
+    }
+   },
+   "sources": [
+    "T-S09"
+   ],
+   "note": "GENCO2 nêu 188 MW (08/2023); công suất hiện hành chưa xác minh nên chưa cộng.",
+   "reason": "Chỉ lưu số lịch sử; mw vẫn null.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T11",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-o-mon-i-oil"
+   },
+   "set": {
+    "detail": {
+     "unit_operation_years": [
+      2009,
+      2015
+     ]
+    }
+   },
+   "sources": [
+    "T-S09"
+   ],
+   "note": "660 MW gồm 2 tổ máy vận hành năm 2009 và 2015.",
+   "reason": "Bổ sung năm từng tổ; không đổi MW.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T12",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-thai-binh-2-coal"
+   },
+   "set": {
+    "owner": "Petrovietnam",
+    "operator": "Chi nhánh Phát điện Dầu khí (PVPGB)",
+    "detail": {
+     "operator_since": "2023-07-01"
+    }
+   },
+   "sources": [
+    "T-S10"
+   ],
+   "note": "PVPGB (Petrovietnam) vận hành từ 01/07/2023; không thuộc tài sản POW.",
+   "reason": "Sửa chủ sở hữu/đơn vị vận hành; không gán owners POW.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T13",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-song-hau-1-coal"
+   },
+   "set": {
+    "owner": "Petrovietnam",
+    "operator": "Chi nhánh Phát điện Dầu khí (PVPGB)",
+    "detail": {
+     "operator_since": "2023-07-01"
+    }
+   },
+   "sources": [
+    "T-S10"
+   ],
+   "note": "PVPGB (Petrovietnam) vận hành từ 01/07/2023.",
+   "reason": "Bổ sung đơn vị vận hành.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T14",
+   "op": "merge",
+   "match": {
+    "id": "nhiet-dien-thu-duc-oil"
+   },
+   "dup": {
+    "id": "nhiet-dien-thu-duc-coal"
+   },
+   "set": {
+    "type": "oil",
+    "mw": 240,
+    "mw_basis": "unresolved",
+    "detail": {
+     "capacity_status": "unverified",
+     "dispatch_role": "reserve",
+     "capacity_note": "240 MW là thuộc tính OpenStreetMap, chưa có nguồn chính thức; số lịch sử 247/165 MW không áp."
+    }
+   },
+   "count": false,
+   "count_note": "Công suất 240 MW lấy từ OpenStreetMap, chưa xác minh; không cộng vào tổng.",
+   "sources": [
+    "T-S11",
+    "T-S12"
+   ],
+   "note": "Nhiệt điện dầu FO/DO, nguồn dự phòng năm 2026 (EVN).",
+   "reason": "Hai dòng cùng một nhà máy (cùng OSM way, cùng tọa độ): gộp, nhiên liệu dầu; MW chưa xác minh nên không cộng.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T15",
+   "op": "merge",
+   "match": {
+    "id": "nhiet-dien-lee-man-hau-giang-coal"
+   },
+   "dup": {
+    "id": "hau-giang-lee-man-power-station-coal"
+   },
+   "set": {
+    "mw": 125,
+    "prov": "Hậu Giang",
+    "type": "coal",
+    "aka": [
+     "Hau Giang Lee & Man power station"
+    ],
+    "role": "captive",
+    "detail": {
+     "generation_role": "captive"
+    }
+   },
+   "count_note": "Nguồn tự dùng công nghiệp: điện phục vụ chủ yếu nhu cầu của chính khu sản xuất, không cộng vào tổng công suất nguồn lưới (tính ở dòng tự dùng riêng).",
+   "sources": [
+    "T-S13"
+   ],
+   "note": "Nhà máy điện than của nhà máy giấy Lee & Man; nguồn tự dùng công nghiệp.",
+   "reason": "Cùng một nhà máy (cùng OSM way và tọa độ): bỏ 125 MW cộng trùng; tỉnh theo bộ 63 tỉnh.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T16",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-lng-quang-trach-ii-lng"
+   },
+   "set": {
+    "mw": 1612.8,
+    "status": "con",
+    "detail": {
+     "construction_start_date": "2026-10-20",
+     "planned_cod": "2030",
+     "planned_unit_cod_dates": [
+      "2030-02-28",
+      "2030-04-30"
+     ],
+     "unit_mw": [
+      806.4,
+      806.4
+     ]
+    }
+   },
+   "unset": [
+    "cod"
+   ],
+   "sources": [
+    "T-S14",
+    "T-S16"
+   ],
+   "note": "Khởi công 20/10/2026; COD dự kiến tổ 1 28/02/2030, tổ 2 30/04/2030 (kế hoạch EPC).",
+   "reason": "MW 1.613→1.612,8; mốc 2030 là dự kiến nên chuyển sang planned_cod.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T17",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-quang-trach-i-coal"
+   },
+   "set": {
+    "status": "con",
+    "detail": {
+     "construction_phase": "commissioning_reliability_run",
+     "unit_mw": [
+      701.5,
+      701.5
+     ],
+     "planned_cod": "2026",
+     "planned_reliability_run_dates": [
+      "2026-11-23",
+      "2026-12-31"
+     ]
+    }
+   },
+   "unset": [
+    "cod"
+   ],
+   "sources": [
+    "T-S15",
+    "T-S16"
+   ],
+   "note": "Đang chạy thử/chạy tin cậy, đã phát lên lưới; chưa có xác nhận COD tổ máy nào.",
+   "reason": "Giữ con; năm 2026 là dự kiến nên không để ở cod.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T18",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-lng-thai-binh-lng"
+   },
+   "set": {
+    "status": "con",
+    "detail": {
+     "planned_cod": "2029Q4",
+     "construction_start_date": "2025-10-10"
+    }
+   },
+   "unset": [
+    "cod"
+   ],
+   "sources": [
+    "T-S17"
+   ],
+   "note": "Khởi công 10/10/2025; COD dự kiến quý IV/2029.",
+   "reason": "Mốc 2028 cũ là dự kiến → planned_cod 2029Q4 theo nguồn 09/12/2026.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T19",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-lng-quynh-lap-lng"
+   },
+   "set": {
+    "owner": "CTCP Điện LNG Quỳnh Lập",
+    "owners": [
+     {
+      "t": "POW",
+      "pct": 51,
+      "rel": "subsidiary",
+      "via": "CTCP Điện LNG Quỳnh Lập"
+     }
+    ],
+    "detail": {
+     "construction_phase": "site_infrastructure_and_project_preparation",
+     "planned_cod": "2028",
+     "shareholders": "PV Power 51%, SK 34%, NASU 15%"
+    }
+   },
+   "unset": [
+    "cod"
+   ],
+   "sources": [
+    "T-S18"
+   ],
+   "note": "Mới khởi công hạ tầng kỹ thuật; mốc 2028 là dự kiến cũ, chưa có nguồn mới.",
+   "reason": "POW own/null → subsidiary 51%; mốc 2028 là dự kiến.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T20",
+   "op": "upsert",
+   "match": {
+    "name": "Nguồn điện tự dùng Hòa Phát Dung Quất",
+    "type": "other"
+   },
+   "set": {
+    "id": "nguon-dien-tu-dung-hoa-phat-dung-quat-other",
+    "name": "Nguồn điện tự dùng Hòa Phát Dung Quất",
+    "type": "other",
+    "status": "op",
+    "mw": 600,
+    "mw_basis": "installed_reported",
+    "fuel": "Khí dư luyện kim và thu hồi nhiệt",
+    "owner": "CTCP Thép Hòa Phát Dung Quất",
+    "prov": "Quảng Ngãi",
+    "lat": null,
+    "lon": null,
+    "role": "captive",
+    "detail": {
+     "generation_role": "captive",
+     "unit_count": 10,
+     "physical_plant_count": 2,
+     "capacity_as_of": "2026-10-31",
+     "record_grain": "portfolio_aggregate_2_plants"
+    }
+   },
+   "count_note": "Nguồn tự dùng công nghiệp: điện phục vụ chủ yếu nhu cầu của chính khu sản xuất, không cộng vào tổng công suất nguồn lưới (tính ở dòng tự dùng riêng).",
+   "sources": [
+    "T-S19"
+   ],
+   "note": "Cụm 2 nhà máy/10 tổ máy tại KLH Dung Quất; tọa độ chưa xác minh nên không chấm trên bản đồ.",
+   "reason": "Thêm nguồn tự dùng cùng phạm vi với Formosa, Lee & Man.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T21",
+   "op": "upsert",
+   "match": {
+    "name": "Nguồn điện tự dùng Hòa Phát Hải Dương",
+    "type": "other"
+   },
+   "set": {
+    "id": "nguon-dien-tu-dung-hoa-phat-hai-duong-other",
+    "name": "Nguồn điện tự dùng Hòa Phát Hải Dương",
+    "type": "other",
+    "status": "op",
+    "mw": 114,
+    "mw_basis": "installed_reported",
+    "fuel": "Khí dư luyện kim và thu hồi nhiệt",
+    "owner": "Thép Hòa Phát Hải Dương",
+    "prov": "Hải Dương",
+    "lat": null,
+    "lon": null,
+    "role": "captive",
+    "detail": {
+     "generation_role": "captive",
+     "unit_count": 5,
+     "capacity_as_of": "2026-10-31"
+    }
+   },
+   "count_note": "Nguồn tự dùng công nghiệp: điện phục vụ chủ yếu nhu cầu của chính khu sản xuất, không cộng vào tổng công suất nguồn lưới (tính ở dòng tự dùng riêng).",
+   "sources": [
+    "T-S19"
+   ],
+   "note": "5 tổ máy tại KLH Hòa Phát Hải Dương; tọa độ chưa xác minh nên không chấm trên bản đồ.",
+   "reason": "Thêm nguồn tự dùng cùng phạm vi với Formosa, Lee & Man.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T22",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-mong-duong-2-coal"
+   },
+   "set": {
+    "mw_basis": "installed_reported",
+    "detail": {
+     "capacity_net_mw": 1120,
+     "cod_month": "2015-04"
+    }
+   },
+   "sources": [
+    "T-S20",
+    "T-S21"
+   ],
+   "note": "1.240 MW theo EVN (tổng 2 tổ máy); AES công bố công suất net 1.120 MW.",
+   "reason": "Giữ mw 1.240 (đã đúng), thêm net 1.120 và tháng COD.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T23",
+   "op": "patch",
+   "match": {
+    "id": "nha-may-dien-hiep-phuoc-oil"
+   },
+   "set": {
+    "cod": "1998",
+    "detail": {
+     "conversion_project_id": "nhiet-dien-lng-hiep-phuoc-giai-doan-i-lng"
+    }
+   },
+   "sources": [
+    "T-S22"
+   ],
+   "note": "Nhà máy dầu 375 MW (COD 1998); dự án LNG Hiệp Phước GĐ I đang phát triển tại cùng khu vực.",
+   "reason": "Bổ sung COD; tình trạng vận hành/cải hoán chưa xác minh (xem unresolved).",
+   "status": "apply"
+  },
+  {
+   "action_id": "T-CAP-FHT",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-formosa-ha-tinh-coal"
+   },
+   "set": {
+    "role": "captive",
+    "detail": {
+     "generation_role": "captive"
+    }
+   },
+   "count_note": "Nguồn tự dùng công nghiệp: điện phục vụ chủ yếu nhu cầu của chính khu sản xuất, không cộng vào tổng công suất nguồn lưới (tính ở dòng tự dùng riêng).",
+   "sources": [],
+   "reason": "Gắn role captive nhất quán với Hòa Phát: dữ liệu sẵn có ghi tự dùng cho KLH thép.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T-CAP-FDN",
+   "op": "patch",
+   "match": {
+    "id": "nhiet-dien-formosa-dong-nai-coal"
+   },
+   "set": {
+    "role": "captive",
+    "detail": {
+     "generation_role": "captive"
+    }
+   },
+   "count_note": "Nguồn tự dùng công nghiệp: điện phục vụ chủ yếu nhu cầu của chính khu sản xuất, không cộng vào tổng công suất nguồn lưới (tính ở dòng tự dùng riêng).",
+   "sources": [],
+   "reason": "Gắn role captive nhất quán: nhà máy điện phục vụ khu sản xuất Formosa Đồng Nai.",
+   "status": "apply"
+  },
+  {
+   "action_id": "T-OSM-PL",
+   "op": "skip",
+   "match": {
+    "name": "Nhà máy Nhiệt điện Phả Lại",
+    "type": "coal"
+   },
+   "sources": [],
+   "reason": "Dòng OSM cụm 1.040 MW: đã có Phả Lại 1 và Phả Lại 2 riêng; không thêm bản ghi để tránh cộng trùng.",
+   "status": "already_applied"
+  },
+  {
+   "action_id": "T-OSM-NT34",
+   "op": "skip",
+   "match": {
+    "name": "Nhà máy điện Nhơn Trạch 3 & 4",
+    "type": "gas"
+   },
+   "sources": [],
+   "reason": "Dòng OSM cụm 1.624 MW: đã có Nhơn Trạch 3 và 4 riêng (812+812); không thêm bản ghi.",
+   "status": "already_applied"
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "nhiet-dien-ba-ria-gas",
+   "name": "Nhiệt điện Bà Rịa",
+   "field": "mw",
+   "candidates": [
+    390,
+    389
+   ],
+   "searched_sources": [
+    "T-S23"
+   ],
+   "reason": "Dữ liệu 390 MW; trang GENCO3 ghi 389 MW nhưng chứa nhiều dữ liệu cũ.",
+   "next_source": "BCTN 2025 của BTP: công suất lắp đặt và định nghĩa."
+  },
+  {
+   "id": "nhiet-dien-phu-my-2-2-gas",
+   "name": "Nhiệt điện Phú Mỹ 2.2",
+   "field": "mw",
+   "candidates": [
+    720,
+    715
+   ],
+   "searched_sources": [
+    "T-S04"
+   ],
+   "reason": "Bài chuyển giao ghi 715 MW; chưa rõ là danh định/gross/net/hợp đồng.",
+   "next_source": "BCTN EVN/GENCO3 2025 hoặc hồ sơ tiếp nhận có định nghĩa công suất."
+  },
+  {
+   "id": "nhiet-dien-phu-my-3-gas",
+   "name": "Nhiệt điện Phú Mỹ 3",
+   "field": "mw",
+   "candidates": [
+    720,
+    715.6,
+    716.8
+   ],
+   "searched_sources": [
+    "T-S05",
+    "T-S06",
+    "T-EVN-PM3"
+   ],
+   "reason": "EVN nêu 715,6 MW lắp đặt và 716,8 MW hợp đồng; định nghĩa không thống nhất.",
+   "next_source": "BCTN EVN/GENCO3 2025, danh mục nhà máy."
+  },
+  {
+   "id": "nhiet-dien-can-tho-tra-noc-oil",
+   "name": "Nhiệt điện Cần Thơ (Trà Nóc)",
+   "field": "mw",
+   "candidates": [
+    188
+   ],
+   "searched_sources": [
+    "T-S09"
+   ],
+   "reason": "188 MW là số năm 2023; chưa rõ tổ máy nào còn vận hành năm 2026.",
+   "next_source": "BCTN EVNGENCO2 2025: danh mục tổ máy vận hành."
+  },
+  {
+   "id": "nhiet-dien-thu-duc-oil",
+   "name": "Nhiệt điện Thủ Đức",
+   "field": "mw",
+   "candidates": [
+    240,
+    247,
+    165
+   ],
+   "searched_sources": [
+    "T-S11",
+    "T-S12"
+   ],
+   "reason": "Bài EVN 2026 không nêu công suất; 240 là OSM, 247/165 là số lịch sử.",
+   "next_source": "BCTN EVNGENCO 2025 hoặc danh mục nguồn dự phòng QHĐ VIII điều chỉnh."
+  },
+  {
+   "id": "nha-may-dien-hiep-phuoc-oil",
+   "name": "Nhà máy điện Hiệp Phước (dầu)",
+   "field": "status",
+   "candidates": [
+    "op",
+    "retired",
+    "conversion"
+   ],
+   "searched_sources": [
+    "T-S22"
+   ],
+   "reason": "Chưa xác minh 375 MW dầu còn vận hành hay đã dừng để cải hoán sang LNG.",
+   "next_source": "Chủ đầu tư Hiệp Phước / NSMO danh sách nhà máy tham gia thị trường 2026."
+  },
+  {
+   "id": "nhiet-dien-quang-trach-i-coal",
+   "name": "Nhiệt điện Quảng Trạch I",
+   "field": "status",
+   "candidates": [
+    "con",
+    "op (tổ 1)"
+   ],
+   "searched_sources": [
+    "T-S15",
+    "T-S16"
+   ],
+   "reason": "Chưa có nguồn sau 23/11/2026 xác nhận COD tổ 1.",
+   "next_source": "Tin EVN/Ban QLDA Điện 2 về COD tổ máy."
+  }
+ ]
+}
