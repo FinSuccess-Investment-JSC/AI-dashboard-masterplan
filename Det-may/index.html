@@ -23,6 +23,7 @@
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
 <script src="../data/textile-public-data.js?v=bbbc0cd5df9d" defer></script>
 <script src="app/sector-visuals.js?v=b6d8862318b6" defer></script>
+<script src="../data/cycle/textile.js?v=d4c8fe38f7df" defer></script>
 <script src="app/textile-dashboard.js?v=5e566ecd2cda" defer></script>
 <script src="../data/textile-fdi-export.js?v=6aaad8547d20" defer></script>
 <script src="app/textile-fdi.js?v=aa3c1cc729ca" defer></script>
@@ -171,15 +172,15 @@
       </div></div></section>
       <div class="card" data-block-id="dm-02" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
         <h3 style="margin-top:0;font-size:13.5px">Vị trí trong chu kỳ</h3>
-        <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Xuất khẩu đi ngang, phân hóa.</mark> 9T/2026 dệt may <b>35,72 tỷ USD (+3,3%)</b>, nhanh hơn 6T (+1,7%); may mặc 28,24 tỷ USD (+2,2%). Mục tiêu phấn đấu của VITAS: <b>48 tỷ USD</b> (trước đây nêu 49–49,5); Q4 cần ~12,3 tỷ USD.</p>
-        <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Thuế Mỹ: bất lợi tương đối.</mark> Từ 24/07/2026 hàng Việt Nam chịu <b>12,5%</b> theo Mục 301, cao hơn mức <b>10%</b> của Bangladesh, Campuchia, Indonesia, Ấn Độ; ba nước đầu còn được hạn ngạch miễn thuế nếu dùng bông, vải Mỹ.</p>
-        <p style="font-size:12.5px;line-height:1.65;margin-bottom:0"><mark class="key-phrase">Chi phí tăng.</mark> Lương tối thiểu vùng <b>+7,2%</b> từ 01/01/2026; bông ICE và xơ PSF cùng tăng trong 2026. Nhãn hàng: Nike, Gap tồn kho đi ngang; Inditex, Fast Retailing tồn kho tăng nhanh hơn doanh thu (FR +20,8% so với +16,6%). Mỹ nhập may mặc 8T/2026 −7,4%, từ Việt Nam −0,8%.</p>
-        <div class="source-note">Phân tích AI ngày 28/10/2026 · Nguồn: <a href="https://thuehaiquan.tapchikinhtetaichinh.vn/nang-noi-luc-de-tang-suc-canh-tranh-xuat-khau-cho-nganh-det-may-170388.html" target="_blank" rel="noopener">Thuế – Hải quan 23/10/2026 (9T/2026)</a> · <a href="https://www.tbsnews.net/economy/bangladesh-outperforms-rivals-us-apparel-imports-fall-scope-gains-remains-1565601" target="_blank" rel="noopener">TBS 07/10/2026 (OTEXA 8T)</a> · <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100800271.pdf" target="_blank" rel="noopener">Fast Retailing FY2026 (HKEX)</a> · <a href="https://tapchikinhtetaichinh.vn/nganh-det-may-tang-truong-phan-hoa-ap-luc-bien-loi-nhuan-gia-tang-166977.html" target="_blank" rel="noopener">Tạp chí Kinh tế Tài chính 14/9/2026</a> · <a href="https://vnbusiness.vn/thue-quan-my-bien-dong-co-hoi-hoan-thue-va-bai-toan-15-voi-det-may-viet-nam.html" target="_blank" rel="noopener">VnBusiness – Thuế quan Mỹ biến động</a> · <a href="https://www.morganlewis.com/pubs/2026/07/us-administration-rebuilds-global-tariff-program-under-section-301" target="_blank" rel="noopener">Morgan Lewis – Section 301 global tariff program</a> · <a href="https://baophapluat.vn/chinh-phu-quyet-dinh-tang-luong-toi-thieu-vung-tu-1-1-2026.html" target="_blank" rel="noopener">Báo Pháp luật – Tăng lương tối thiểu vùng từ 1/1/2026</a></div>
+        <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Xuất khẩu tăng thấp, phân hóa.</mark> <span id="dm02-live">Chuỗi Hải quan nhóm “Hàng dệt, may” (cùng số với chart xuất khẩu): đang nạp.</span> Số của VITAS, Thuế – Hải quan 23/10/2026: 9T/2026 theo VITAS <b>35,72 tỷ USD (+3,3%)</b>, may mặc 28,24 tỷ USD (+2,2%); mục tiêu phấn đấu của VITAS 48 tỷ USD. Phạm vi của số VITAS chưa đối chiếu được với nhóm “Hàng dệt, may” của chart (cùng 9T chart: 30,26 tỷ USD, +1,7%), nên hai bộ số và mục tiêu 48 tỷ không so trực tiếp với nền 39,6 tỷ USD (2025, chuỗi chart).</p>
+        <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Thuế Mỹ: bất lợi tương đối.</mark> Từ 24/07/2026 hàng Việt Nam chịu <b>12,5%</b> theo Mục 301, cao hơn mức <b>10%</b> của Bangladesh, Campuchia, Indonesia, Ấn Độ; ba nước đầu còn được hạn ngạch miễn thuế nếu dùng bông, vải Mỹ. Ngày 25/11/2026 USTR đề xuất thêm tối đa <b>35%</b> (Mục 301 dư thừa công suất; 20% nếu ký hiệp định đối ứng), quyết định muộn nhất 11/03/2027.</p>
+        <p style="font-size:12.5px;line-height:1.65;margin-bottom:0"><mark class="key-phrase">Chi phí tăng.</mark> Lương tối thiểu vùng <b>+7,2%</b> từ 01/01/2026<span id="dm02-cost"></span>. Nhãn hàng: Nike, Gap tồn kho đi ngang; Inditex, Fast Retailing tồn kho tăng nhanh hơn doanh thu (FR +20,8% so với +16,6%). Mỹ nhập may mặc 8T/2026 −7,4%, từ Việt Nam −0,8%.</p>
+        <div class="source-note">Phân tích AI ngày 28/10/2026, số chuỗi Hải quan và chi phí tự cập nhật theo dữ liệu · Nguồn: <a href="https://thuehaiquan.tapchikinhtetaichinh.vn/nang-noi-luc-de-tang-suc-canh-tranh-xuat-khau-cho-nganh-det-may-170388.html" target="_blank" rel="noopener">Thuế – Hải quan 23/10/2026 (9T/2026)</a> · <a href="https://www.tbsnews.net/economy/bangladesh-outperforms-rivals-us-apparel-imports-fall-scope-gains-remains-1565601" target="_blank" rel="noopener">TBS 07/10/2026 (OTEXA 8T)</a> · <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100800271.pdf" target="_blank" rel="noopener">Fast Retailing FY2026 (HKEX)</a> · <a href="https://tapchikinhtetaichinh.vn/nganh-det-may-tang-truong-phan-hoa-ap-luc-bien-loi-nhuan-gia-tang-166977.html" target="_blank" rel="noopener">Tạp chí Kinh tế Tài chính 14/9/2026</a> · <a href="https://vnbusiness.vn/thue-quan-my-bien-dong-co-hoi-hoan-thue-va-bai-toan-15-voi-det-may-viet-nam.html" target="_blank" rel="noopener">VnBusiness – Thuế quan Mỹ biến động</a> · <a href="https://www.morganlewis.com/pubs/2026/07/us-administration-rebuilds-global-tariff-program-under-section-301" target="_blank" rel="noopener">Morgan Lewis – Section 301 global tariff program</a> · <a href="https://baophapluat.vn/chinh-phu-quyet-dinh-tang-luong-toi-thieu-vung-tu-1-1-2026.html" target="_blank" rel="noopener">Báo Pháp luật – Tăng lương tối thiểu vùng từ 1/1/2026</a></div>
       </div>
     </div>
     <div class="card sector-valuation" style="margin-top:14px" data-block-id="dm-13" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
         <div class="chart-title">P/E hai phân ngành dệt may — theo phiên</div>
-        <div class="chart-sub">lần · rổ mã theo dõi (VNDirect) · mỗi 5 phiên · P/B ở bảng</div>
+        <div class="chart-sub">lần · P/E trailing VNDirect · rổ May: TCM, TNG, MSH, GIL (có GIL; khác rổ 7 mã ở tab Chu kỳ ngành) · mỗi 5 phiên · P/B ở bảng</div>
         <div id="chSectorVal"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-sector-val"></table></div></details>
       </div>
@@ -536,11 +537,11 @@
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-us-is"></table></div></details>
       </div>
       <div class="card" data-block-id="dm-35" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Kho Mỹ dẫn trước đơn hàng Việt Nam: tồn kho/doanh số (đảo chiều, dịch +6 tháng) và XK dệt may sang Mỹ YoY</div>
+        <div class="chart-title">Tồn kho/doanh số Mỹ (đảo chiều, dịch 6 tháng) và XK dệt may sang Mỹ YoY</div>
         <div class="chart-sub">% YoY · tồn kho/doanh số đảo chiều = (2,3 − tỷ lệ) × 100, vẽ tại t + 6 tháng · hệ số tương quan ở ⓘ Insight</div>
         <div id="chLeadLag"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-lead-lag"></table></div></details>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Tỷ lệ tồn kho/doanh số cửa hàng quần áo Mỹ (FRED MRTSIR448USS, điều chỉnh mùa vụ) được đảo chiều và dịch 6 tháng về sau để chồng lên XK hàng dệt, may Việt Nam sang Mỹ (Hải quan, YoY). Hệ số tương quan Pearson tính trong trình duyệt giữa XK YoY tháng t và tỷ lệ tồn kho/doanh số tháng t − k (k = 3, 6, 9), cửa sổ từ 01/2021 để bỏ nhiễu Covid; dấu âm là đúng chiều kỳ vọng (kho giảm → đơn tăng). Tương quan không phải nhân quả; thuế quan 2025–2026 làm lệch nhịp.</div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Tỷ lệ tồn kho/doanh số cửa hàng quần áo Mỹ (FRED MRTSIR448USS, điều chỉnh mùa vụ) được đảo chiều và dịch 6 tháng về sau để chồng lên XK hàng dệt, may Việt Nam sang Mỹ (Hải quan, YoY). Hệ số tương quan Pearson tính trong trình duyệt giữa XK YoY tháng t và tỷ lệ tồn kho/doanh số tháng t − k (k = 3, 6, 9), cửa sổ từ 01/2021 để bỏ nhiễu Covid; dấu âm là đúng chiều kỳ vọng (kho giảm → đơn tăng). Tương quan không phải nhân quả; thuế quan 2025–2026 làm lệch nhịp. Quan hệ dẫn trước không ổn định giữa các giai đoạn: tab Chu kỳ ngành kiểm định tồn kho/doanh số là chỉ báo đồng thời (độ trễ 0 với LNST, biên gộp) và không dùng làm tín hiệu dẫn trước.</div></details>
       </div>
     </div>
     <div class="card cl-wide-src" style="margin-top:14px" data-block-id="dm-33" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
@@ -924,7 +925,6 @@ window.addEventListener("hashchange", () => {
   if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
 });
 </script>
-<script src="../data/cycle/textile.js?v=d4c8fe38f7df" defer></script>
 <script src="../data/cycle/textile-research.js?v=d0341d5cfe0c" defer></script>
 <script src="app/sector-cycle-core.js?v=29d8f11743cd" defer></script>
 <script>window.SECTOR_CYCLE_KEY='textile';window.SECTOR_CYCLE_TAB='mt15';</script>
