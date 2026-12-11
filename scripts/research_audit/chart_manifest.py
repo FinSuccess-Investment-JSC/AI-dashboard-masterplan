@@ -237,6 +237,7 @@ def main():
     ap.add_argument("--pages", default="", help="danh sach path cach nhau dau phay, vd Dau-khi/,Bank/ ; '/' = hub")
     ap.add_argument("--lazy", action="store_true", help="giu chart-lazy (mac dinh tat bang ?lazy=0)")
     ap.add_argument("--headed", action="store_true")
+    ap.add_argument("--vendor-chartjs", default="", help="file chart.umd.min.js local thay CDN; chan Google Fonts (tranh nhieu mang khi do)")
     ap.add_argument("--workers", type=int, default=1, help="so tien trinh song song (moi tien trinh 1 cong)")
     a = ap.parse_args()
     paths = routes()
@@ -254,6 +255,9 @@ def main():
         for p in paths:
             t = time.time()
             ctx = br.new_context(viewport={"width": 1440, "height": 900}, accept_downloads=False)
+            if a.vendor_chartjs:
+                ctx.route("**/chart.umd.min.js", lambda r: r.fulfill(path=a.vendor_chartjs, content_type="application/javascript"))
+                ctx.route(re.compile(r"https://fonts\.(googleapis|gstatic)\.com/.*"), lambda r: r.abort())
             r = audit_page(ctx, base, p, a.lazy)
             ctx.close()
             pages[p or "/"] = r
