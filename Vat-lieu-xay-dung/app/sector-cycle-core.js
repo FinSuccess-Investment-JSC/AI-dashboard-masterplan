@@ -203,7 +203,7 @@
   const indsFor = (P, vk) => (P.indicators || []).filter(i => !i.views || !i.views.length || i.views.includes(vk));
 
   /* ---------- kiểm định chỉ báo → lợi nhuận ---------- */
-  const VERDICT = {supported: 'Được ủng hộ', weak: 'Yếu', insufficient: 'Chưa đủ bằng chứng'};
+  const VERDICT = {supported: 'Được ủng hộ', weak: 'Yếu', sign_only: 'Dấu dương, chưa kiểm định', insufficient: 'Chưa đủ bằng chứng'};
   const TARGET = {revenue_yoy: 'Doanh thu so cùng kỳ', npat_yoy: 'LNST so cùng kỳ', gm_chg: 'Thay đổi biên gộp'};
   const targetLabel = t => TARGET[t] || t || '—';
   const validationItems = (P, vk) => (Array.isArray(P.validation?.items) ? P.validation.items : []).filter(v => !vk || !v.view || v.view === vk).map(v => ({...v, verdict: VERDICT[v.verdict] ? v.verdict : 'insufficient'}));

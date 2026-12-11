@@ -1,3 +1,5 @@
+> **Trạng thái 11/12/2026:** các mục chuỗi riêng ngành đã sửa ở đợt 2 (vd Bán lẻ: khách quốc tế đổi đơn vị 1000× → `lượt`; tiền gửi dân cư YoY null qua mốc đổi phương pháp 2025-10; PNJ Q2 −739 sau soát xét; forward-fill/0 thay thiếu ở chuỗi ngành). Mọi mục **CONFLICT** (Brent 5 phiên bản, BDTI/BCTI 2025-01, NSNN public vs Wi, xi măng NSO, heo hơi, IIP dược, tiền gửi, khô đậu IMF vs CBOT, GSO vs EVN, JKM ICE vs Yahoo, CBRE Q3, FDI 2023, crack/Dubai, TPCP 10N…) **giữ nguyên số gốc, chỉ ghi chú định nghĩa/nguồn trên chart**, chờ người dùng chọn nguồn chuẩn — danh sách ở `HANDOFF_BACKLOG.md` và `FINAL_INVESTMENT_RESEARCH_REPORT.md` §5. Thay đổi cụ thể từng ngành: `sectors/<Trang>.changes.md`.
+
 # DATA CONSISTENCY AUDIT (bản nháp, chỉ đọc)
 
 Phạm vi: worktree `wt-research-audit` (origin/main), ngày 11/12/2026. Không sửa file ứng dụng/dữ liệu. Script phân tích tạm ở `research-audit/tools/` (asset_drift.py, series_index.py, series_pairs.py, cycle_vs_chart.py, meta_vs_last.py, asof_check.py, history_scan.py). Dò theo chuỗi có cấu trúc (records/rows/pts dạng ngày-giá trị): 2.191 chuỗi từ 2.370 file; bỏ 20 file >9MB.

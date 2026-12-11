@@ -239,7 +239,7 @@ function evidence() {
   if (!B || !hasBt(st.view)) return {k: 'insufficient', t: 'Chưa đủ bằng chứng'};
   const X = B.dims.phase || B.dims[Object.keys(B.dims)[0]], cur = X?.current, by = cur && X.states?.[cur.state]?.by_horizon;
   const v = by && (by['6'] || by[Object.keys(by)[0]])?.ew?.verdict;
-  return {k: v || 'insufficient', t: v && v !== 'insufficient' ? 'Bằng chứng: ' + ({...C.VERDICT, contrary: 'Ngược kỳ vọng'})[v].toLowerCase() : 'Chưa đủ bằng chứng'};
+  return {k: v || 'insufficient', t: v && v !== 'insufficient' ? 'Bằng chứng: ' + (({...C.VERDICT, contrary: 'Ngược kỳ vọng'})[v] || 'chưa đủ').toLowerCase() : 'Chưa đủ bằng chứng'};
 }
 function verdictStrip(host, S) {
   if (!host) return;

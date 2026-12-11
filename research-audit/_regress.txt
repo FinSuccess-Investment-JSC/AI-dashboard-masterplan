@@ -1,0 +1,147 @@
+== MISSING: 0
+== ds_missing: 38
+   Ban-le/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Bao-hiem/cu.html [mt1] P/B nhân thọ, phi nhân thọ, tái bảo hiểm (lần) :: 'P/B Nhân thọ (BVH)' (sau có: ['P/B BVH hợp nhất (nhân thọ + PNT)', 'P/B Phi nhân thọ', 'P/B Tái bảo hiểm'])
+   Bao-hiem/cu.html [mt2] Lợi nhuận hoạt động tài chính (tỷ đồng) :: 'Nhân thọ (BVH)' (sau có: ['Phi nhân thọ', 'BVH hợp nhất'])
+   Bat-dong-san-KCN/ [mt14] Xác suất thắng 6T theo vùng :: 'Nền p_rel 11%' (sau có: ['p_rel: hơn VN-Index (%)', 'p_abs: lãi > 0 (%)', 'Nền p_rel 13%'])
+   Bat-dong-san-KCN/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: 'Vô điều kiện (-11,0%)' (sau có: ['Tháng quan sát', '_lo', 'CI 95% (xấp xỉ, đã trừ chồng lấn)', 'Đường làm trơn', 'Trung bình theo nhóm percentile', 'Vô điều kiện (-15,5%)'])
+   Bat-dong-san-KCN/ [mt14] Định giá ngành theo thời gian :: 'T4' (sau có: ['P/B', '_lo', 'P10–P90 cuốn chiếu (chỉ dữ liệu đến t)', 'Trung vị cuốn chiếu', 'T1'])
+   Bat-dong-san-KCN/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Bat-dong-san-KCN/ [mt15] FDI đăng ký, tổng 12 tháng :: 'FDI đăng ký, tổng 12 tháng' (sau có: ['FDI đăng ký toàn nền kinh tế, tổng 12 tháng', 'Vùng cao (phân vị 80%)', 'Vùng thấp (phân vị 20%)'])
+   Bat-dong-san/ [mt14] Xác suất thắng 6T theo vùng :: 'Nền p_rel 46%' (sau có: ['p_rel: hơn VN-Index (%)', 'p_abs: lãi > 0 (%)', 'Nền p_rel 42%'])
+   Bat-dong-san/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: 'Vô điều kiện (4,9%)' (sau có: ['Tháng quan sát', '_lo', 'CI 95% (xấp xỉ, đã trừ chồng lấn)', 'Đường làm trơn', 'Trung bình theo nhóm percentile', 'Vô điều kiện (4,5%)'])
+   Bat-dong-san/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Bia/ [mt14] P/E rổ bia (lần) :: 'P/E Bia (SAB)' (sau có: ['P/E SAB (đại diện ngành)'])
+   Bia/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Cang-bien/ [mt2] Vận chuyển hàng hóa đường biển (triệu tấn) :: 'Vận chuyển ngoài nước (mọi phương thức)' (sau có: ['Đường biển', 'Vận chuyển hàng hóa ngoài nước (NSO)'])
+   Cao-su/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Chan-nuoi/ [mt14] Xác suất thắng 6T theo vùng :: 'Nền p_rel 17%' (sau có: ['p_rel: hơn VN-Index (%)', 'p_abs: lãi > 0 (%)', 'Nền p_rel 6%'])
+   Chan-nuoi/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: 'Vô điều kiện (-9,6%)' (sau có: ['Tháng quan sát', '_lo', 'CI 95% (xấp xỉ, đã trừ chồng lấn)', 'Đường làm trơn', 'Trung bình theo nhóm percentile', 'Vô điều kiện (-12,5%)'])
+   Chan-nuoi/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Chan-nuoi/ [mt2] Giá heo hơi toàn quốc nhiều năm và mùa vụ :: 'Giá heo hơi bình quân tháng' (sau có: ['Giá heo hơi cuối tháng', 'Bình quân 12 tháng'])
+   Chan-nuoi/ [mt14] Biên gộp so với giá heo bình quân quý :: 'Giá heo BQ quý (nghìn đ/kg, trục chung)' (sau có: ['BAF biên gộp', 'Giá heo TB 3 giá cuối tháng của quý (nghìn đ/kg, trục chung)'])
+   Det-may/ [mt2] Sản lượng quần áo và IIP sản xuất trang phục (triệu cái) :: 'IIP trang phục YoY (%) ×10' (sau có: ['Quần áo mặc thường (triệu cái)', 'IIP trang phục YoY (%) ×10 (số thật: ÷10, xem bảng)'])
+   Hang-khong/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Nhua/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Nong-nghiep/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   O-to-xe-may/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Phan-bon/ [mt14] Lợi nhuận chuyển thành tiền đến đâu? :: 'Biên CFO (%) ÷ 100' (sau có: ['CFO/EBITDA (lần)', 'CFO/LNST (lần)', 'Biên CFO (tỷ lệ)'])
+   Phan-bon/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Sua/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Vat-lieu-xay-dung/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Vien-thong/ [mt14] Lợi nhuận chuyển thành tiền đến đâu? :: 'Biên CFO (%) ÷ 100' (sau có: ['CFO/EBITDA (lần)', 'CFO/LNST (lần)', 'Biên CFO (tỷ lệ, 0,2 = 20%)'])
+   Vien-thong/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Xay-dung/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+   Xut-clo/ [mt14] CAPEX toàn ngành theo nhóm doanh nghiệp (tỷ đồng) :: 'Dự án Nghi Sơn (DGC hợp nhất)' (sau có: ['Xút thương mại', 'DGC (P4, hóa chất phốt pho; xút Nghi Sơn đang xây)'])
+   Xut-clo/ [mt14] Doanh thu và lợi nhuận theo nhóm doanh nghiệp (tỷ đồng) :: 'Dự án Nghi Sơn (DGC hợp nhất)' (sau có: ['Xút thương mại', 'DGC (P4, hóa chất phốt pho; xút Nghi Sơn đang xây)'])
+   Xut-clo/ [mt14] Phải thu khách hàng theo nhóm doanh nghiệp (tỷ đồng) :: 'Dự án Nghi Sơn (DGC hợp nhất)' (sau có: ['Xút thương mại', 'DGC (P4, hóa chất phốt pho; xút Nghi Sơn đang xây)'])
+   Xut-clo/ [mt14] Số ngày thu tiền bình quân (DSO) theo nhóm doanh nghiệp (ngày) :: 'Dự án Nghi Sơn (DGC hợp nhất)' (sau có: ['Xút thương mại', 'DGC (P4, hóa chất phốt pho; xút Nghi Sơn đang xây)'])
+   Xut-clo/ [mt14] XDCB dở dang theo nhóm doanh nghiệp :: 'Dự án Nghi Sơn (DGC hợp nhất)' (sau có: ['Xút thương mại', 'DGC (P4, hóa chất phốt pho; xút Nghi Sơn đang xây)'])
+   Xut-clo/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
+== points_reduced: 51
+   Bat-dong-san-KCN/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: 'Mua và giữ ngành' 49->33 x:2022-12-30..2026-12-08 -> 2024-04-26..2026-12-08
+   Bat-dong-san-KCN/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: 'Định giá' 49->33 x:2022-12-30..2026-12-08 -> 2024-04-26..2026-12-08
+   Bat-dong-san-KCN/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: '+ Chu kỳ' 49->33 x:2022-12-30..2026-12-08 -> 2024-04-26..2026-12-08
+   Bat-dong-san-KCN/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: '+ Động lượng' 49->33 x:2022-12-30..2026-12-08 -> 2024-04-26..2026-12-08
+   Bat-dong-san-KCN/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: 'VN-Index' 49->33 x:2022-12-30..2026-12-08 -> 2024-04-26..2026-12-08
+   Bat-dong-san-KCN/ [mt14] Mức sụt giảm từ đỉnh :: 'Mua và giữ ngành' 49->33 x:2022-12-30..2026-12-08 -> 2024-04-26..2026-12-08
+   Bat-dong-san-KCN/ [mt14] Mức sụt giảm từ đỉnh :: 'Định giá' 49->33 x:2022-12-30..2026-12-08 -> 2024-04-26..2026-12-08
+   Bat-dong-san-KCN/ [mt14] Mức sụt giảm từ đỉnh :: '+ Chu kỳ' 49->33 x:2022-12-30..2026-12-08 -> 2024-04-26..2026-12-08
+   Bat-dong-san-KCN/ [mt14] Mức sụt giảm từ đỉnh :: '+ Động lượng' 49->33 x:2022-12-30..2026-12-08 -> 2024-04-26..2026-12-08
+   Bat-dong-san-KCN/ [mt14] Mức sụt giảm từ đỉnh :: 'VN-Index' 49->33 x:2022-12-30..2026-12-08 -> 2024-04-26..2026-12-08
+   Bat-dong-san-KCN/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: 'Tháng quan sát' 37->23 x:60..0 -> 35..0
+   Bat-dong-san-KCN/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: '_lo' 29->12 x:60..0 -> 35..0
+   Bat-dong-san-KCN/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: 'CI 95% (xấp xỉ, đã trừ chồng lấn)' 29->12 x:60..0 -> 35..0
+   Bat-dong-san-KCN/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: 'Đường làm trơn' 29->12 x:60..0 -> 35..0
+   Bat-dong-san-KCN/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: 'Trung bình theo nhóm percentile' 3->2 x:60..0 -> 35..0
+   Bat-dong-san/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: 'Mua và giữ ngành' 49->45 x:2022-12-30..2026-12-08 -> 2023-04-28..2026-12-08
+   Bat-dong-san/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: 'Định giá' 49->45 x:2022-12-30..2026-12-08 -> 2023-04-28..2026-12-08
+   Bat-dong-san/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: '+ Chu kỳ' 49->45 x:2022-12-30..2026-12-08 -> 2023-04-28..2026-12-08
+   Bat-dong-san/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: '+ Động lượng' 49->45 x:2022-12-30..2026-12-08 -> 2023-04-28..2026-12-08
+   Bat-dong-san/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: 'VN-Index' 49->45 x:2022-12-30..2026-12-08 -> 2023-04-28..2026-12-08
+   Bat-dong-san/ [mt14] Mức sụt giảm từ đỉnh :: 'Mua và giữ ngành' 49->45 x:2022-12-30..2026-12-08 -> 2023-04-28..2026-12-08
+   Bat-dong-san/ [mt14] Mức sụt giảm từ đỉnh :: 'Định giá' 49->45 x:2022-12-30..2026-12-08 -> 2023-04-28..2026-12-08
+   Bat-dong-san/ [mt14] Mức sụt giảm từ đỉnh :: '+ Chu kỳ' 49->45 x:2022-12-30..2026-12-08 -> 2023-04-28..2026-12-08
+   Bat-dong-san/ [mt14] Mức sụt giảm từ đỉnh :: '+ Động lượng' 49->45 x:2022-12-30..2026-12-08 -> 2023-04-28..2026-12-08
+   Bat-dong-san/ [mt14] Mức sụt giảm từ đỉnh :: 'VN-Index' 49->45 x:2022-12-30..2026-12-08 -> 2023-04-28..2026-12-08
+   Bat-dong-san/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: 'Tháng quan sát' 37->33 x:0..70 -> 1.6667..70
+   Bat-dong-san/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: '_lo' 20->19 x:0..70 -> 1.6667..70
+   Bat-dong-san/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: 'CI 95% (xấp xỉ, đã trừ chồng lấn)' 20->19 x:0..70 -> 1.6667..70
+   Bat-dong-san/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: 'Đường làm trơn' 20->19 x:0..70 -> 1.6667..70
+   Cao-su/ [mt2] Dầu Brent :: 'Giao ngay (EIA)' 256->255 x:10/12/2025..08/12/2026 -> 11/12/2025..08/12/2026
+   Cao-su/ [mt2] Dầu Brent :: 'Hợp đồng gần nhất (BZ=F)' 256->255 x:10/12/2025..08/12/2026 -> 11/12/2025..08/12/2026
+   Cao-su/ [mt2] Giá cao su khu vực theo ngày :: 'SVR 10 Việt Nam' 258->257 x:10/12/2025..09/12/2026 -> 11/12/2025..09/12/2026
+   Cao-su/ [mt2] Giá cao su khu vực theo ngày :: 'STR 20 Thái Lan' 258->257 x:10/12/2025..09/12/2026 -> 11/12/2025..09/12/2026
+   Cao-su/ [mt2] Giá cao su khu vực theo ngày :: 'SMR 20 Malaysia' 258->257 x:10/12/2025..09/12/2026 -> 11/12/2025..09/12/2026
+   Chan-nuoi/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: 'Mua và giữ ngành' 26->24 x:2024-11-29..2026-12-08 -> 2025-01-24..2026-12-08
+   Chan-nuoi/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: 'Định giá' 26->24 x:2024-11-29..2026-12-08 -> 2025-01-24..2026-12-08
+   Chan-nuoi/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: '+ Chu kỳ' 26->24 x:2024-11-29..2026-12-08 -> 2025-01-24..2026-12-08
+   Chan-nuoi/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: '+ Động lượng' 26->24 x:2024-11-29..2026-12-08 -> 2025-01-24..2026-12-08
+   Chan-nuoi/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? :: 'VN-Index' 26->24 x:2024-11-29..2026-12-08 -> 2025-01-24..2026-12-08
+   Chan-nuoi/ [mt14] Mức sụt giảm từ đỉnh :: 'Mua và giữ ngành' 26->24 x:2024-11-29..2026-12-08 -> 2025-01-24..2026-12-08
+   Chan-nuoi/ [mt14] Mức sụt giảm từ đỉnh :: 'Định giá' 26->24 x:2024-11-29..2026-12-08 -> 2025-01-24..2026-12-08
+   Chan-nuoi/ [mt14] Mức sụt giảm từ đỉnh :: '+ Chu kỳ' 26->24 x:2024-11-29..2026-12-08 -> 2025-01-24..2026-12-08
+   Chan-nuoi/ [mt14] Mức sụt giảm từ đỉnh :: '+ Động lượng' 26->24 x:2024-11-29..2026-12-08 -> 2025-01-24..2026-12-08
+   Chan-nuoi/ [mt14] Mức sụt giảm từ đỉnh :: 'VN-Index' 26->24 x:2024-11-29..2026-12-08 -> 2025-01-24..2026-12-08
+   Chan-nuoi/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? :: 'Tháng quan sát' 18->16 x:16.67..0 -> 10..0
+   Vien-thong/ [mt2] Tăng trưởng so với năm trước (%) :: 'Doanh thu hoạt động viễn thông' 8->7 x:2017..2025 -> 2018..2025
+   Vien-thong/ [mt2] Tăng trưởng so với năm trước (%) :: 'Thuê bao di động' 8->7 x:2017..2025 -> 2018..2025
+   Vien-thong/ [mt2] Tăng trưởng so với năm trước (%) :: 'Thuê bao băng rộng cố định' 8->7 x:2017..2025 -> 2018..2025
+   Vien-thong/ [mt2] Thuê bao 5G: thực hiện và mục tiêu (triệu) :: 'Toàn quốc · thực hiện' 9->8 x:T11/2024..T9/2026 -> T11/2024..T9/2026
+   Vien-thong/ [mt2] Thuê bao 5G: thực hiện và mục tiêu (triệu) :: 'Viettel · thực hiện' 9->8 x:T11/2024..T9/2026 -> T11/2024..T9/2026
+   Vien-thong/ [mt2] Thuê bao 5G: thực hiện và mục tiêu (triệu) :: 'Viettel · mục tiêu' 9->8 x:T11/2024..T9/2026 -> T11/2024..T9/2026
+== x_first_changed: 21
+   Bao-hiem/cu.html [mt2] Cung – cầu toàn thị trường: phí so chi trả (nghìn tỷ đồng) 9T/2025 (suy ra) -> 9T/2025 (suy ra, không phải số công bố) (n 2->2)
+   Bat-dong-san-KCN/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? 2022-12-30 -> 2024-04-26 (n 49->33)
+   Bat-dong-san-KCN/ [mt14] Mức sụt giảm từ đỉnh 2022-12-30 -> 2024-04-26 (n 49->33)
+   Bat-dong-san-KCN/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? 60 -> 35 (n 0->0)
+   Bat-dong-san/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? 2022-12-30 -> 2023-04-28 (n 49->45)
+   Bat-dong-san/ [mt14] Mức sụt giảm từ đỉnh 2022-12-30 -> 2023-04-28 (n 49->45)
+   Bat-dong-san/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? 0 -> 1.6667 (n 0->0)
+   Bat-dong-san/ [mt2] FDI đăng ký vào các ngành gắn với bất động sản (triệu USD) 2025 (đến T8) -> 2018 (n 2->9)
+   Bat-dong-san/ [mt2] FDI đăng ký vào kinh doanh bất động sản (triệu USD) 2025 (đến T8) -> 2020 (n 2->7)
+   Bat-dong-san/ [mt2] FDI đăng ký vào kinh doanh bất động sản (triệu USD) T8/25 -> T10/22 (n 2->36)
+   Bia/ [mt14] Doanh thu và lợi nhuận (nghìn tỷ đồng) Q4/2023 -> Q1/2021 (n 12->23)
+   Bia/ [mt2] Biên gộp và biên ròng (% doanh thu thuần) Q4/2023 -> Q1/2021 (n 12->23)
+   Cao-su/ [mt2] Dầu Brent 10/12/2025 -> 11/12/2025 (n 256->255)
+   Cao-su/ [mt2] Giá cao su khu vực theo ngày 10/12/2025 -> 11/12/2025 (n 258->257)
+   Chan-nuoi/ [mt14] Làm theo quy tắc định giá, tài sản ra sao? 2024-11-29 -> 2025-01-24 (n 26->24)
+   Chan-nuoi/ [mt14] Mức sụt giảm từ đỉnh 2024-11-29 -> 2025-01-24 (n 26->24)
+   Chan-nuoi/ [mt14] Định giá càng cao, lợi suất về sau thay đổi ra sao? 16.67 -> 10 (n 0->0)
+   Det-may/ [mt2] Giá bông thế giới: Cotlook A (US cent/pound) T1/23 -> T1/15 (n 46->142)
+   Hang-khong/ [mt2] Giá nhiên liệu bay và tỷ giá USD/VND T1/25 -> T1/18 (n 24->107)
+   Vien-thong/ [mt2] Tăng trưởng so với năm trước (%) 2017 -> 2018 (n 8->7)
+   Xay-dung/ [mt2] Tín dụng ngành xây dựng (nghìn tỷ đồng) T1/25 -> T10/23 (n 21->36)
+== controls_reduced: 1
+   Bat-dong-san-KCN/ [mt14] Sau khi trigger kích hoạt, lợi suất tích lũy diễn ra thế nào? buttons 6->5
+== new_errors: 2
+   /: requestfailed: /assets/site-sidebar.js?v=d76f559a8263
+   /: requestfailed: /data/site-nav.js?v=5d24c57ff03e
+== retitled: 14
+   Bao-hiem/cu.html [mt2] 'Phí gốc và chi trả quyền lợi — Bảo Việt (nghìn tỷ đồng)ⓘ' -> 'Phí gốc và chi trả quyền lợi — BVH hợp nhất (nghìn tỷ đồng)ⓘ'
+   Bao-hiem/cu.html [mt2] 'Tỷ lệ bồi thường (% doanh thu phí thuần)ⓘ' -> 'Tỷ lệ bồi thường gộp (chi bồi thường / phí thuần)ⓘ'
+   Bat-dong-san-KCN/ [mt15] 'FDI đăng ký, tổng 12 thángi' -> 'FDI đăng ký toàn nền kinh tế, tổng 12 thángi'
+   Ca-tra/ [mt2] 'Mỹ nhập khẩu phi lê cá tra Việt Nam theo tháng (triệu USD)i' -> 'Mỹ nhập khẩu phi lê cá tra Việt Nam theo tháng (triệu USD)iⓘ'
+   Ca-tra/ [mt2] 'Kim ngạch xuất khẩu cá tra theo tháng (triệu USD)i' -> 'Kim ngạch xuất khẩu cá tra theo tháng (triệu USD)iⓘ'
+   Ca-tra/ [mt2] 'Giá bã đậu nành và ngô CBOTi' -> 'Giá bã đậu nành và ngô CBOTiⓘ'
+   Ca-tra/ [mt2] 'Giá bột cá thế giới (USD/tấn)i' -> 'Giá bột cá thế giới (USD/tấn)iⓘ'
+   Ca-tra/ [mt2] 'Giá cá tra giống (nghìn đ/kg)i' -> 'Giá cá tra giống (nghìn đ/kg)iⓘ'
+   Ca-tra/ [mt2] 'Giá cá tra nguyên liệu (nghìn đ/kg)i' -> 'Giá cá tra nguyên liệu (nghìn đ/kg)iⓘ'
+   Chan-nuoi/ [mt14] 'Biên gộp so với giá heo bình quân quý' -> 'Biên gộp so với giá heo (TB 3 giá cuối tháng của quý)'
+   Chan-nuoi/ [mt2] 'Giá ngô, khô đậu tương, đậu tương, lúa mì thế giới' -> 'Giá ngô, khô đậu tương, đậu tương, lúa mì thế giớiⓘ'
+   Det-may/ [mt2] 'Kho Mỹ dẫn trước đơn hàng Việt Nam: tồn kho/doanh số (đảo chiều, dịch +6 tháng) và XK dệt may sang Mỹ so cùng kỳ (% so cùng kỳ)ⓘ' -> 'Tồn kho/doanh số Mỹ (đảo chiều, dịch 6 tháng) và XK dệt may sang Mỹ so cùng kỳ (% so cùng kỳ)ⓘ'
+   Sua/ [mt14] 'P/E rổ sữa (lần)ⓘ' -> 'P/E VNM (rổ Sữa WiData)ⓘ'
+   Tom/ [mt2] 'Kim ngạch xuất khẩu tôm Việt Nam theo tháng' -> 'Kim ngạch xuất khẩu tôm Việt Namⓘ'
+== added: 12
+   Bia/ [mt2] Chỉ số giá đầu vào tổng hợp và biên gộp SAB, BHN theo quý
+   Bia/ [mt2] Chỉ số giá đầu vào tổng hợp và biên gộp SAB, BHN theo quý
+   Nong-nghiep/ [mt2] Chỉ số giá ngũ cốc FAO theo thángⓘ
+   Nong-nghiep/ [mt2] Chỉ số ENSO (ONI) theo thángⓘ
+   Nong-nghiep/ [mt2] Kim ngạch xuất khẩu 6 nhóm nông sản cốt lõi (tổng)ⓘ
+   Thep/ [mt2] Giá nguyên liệu đầu vào ngành thépⓘ
+   Thep/ [mt2] Giá nguyên liệu đầu vào ngành thépⓘ
+   Thep/ [mt2] Giá nguyên liệu đầu vào ngành thépⓘ
+   Thep/ [mt2] Giá nguyên liệu đầu vào ngành thépⓘ
+   Thep/ [mt2] Kim ngạch xuất nhập khẩu sắt thépⓘ
+   Thep/ [mt2] Giá thép xây dựng theo thương hiệu (nghìn đ/kg)ⓘ
+   Thep/ [mt2] Sản lượng thép cán, thép thanh và thép góc (nghìn tấn)ⓘ
