@@ -89,6 +89,8 @@ const FMP = (glob('fmpRows') || []).filter(r => fin(r.fmp)).map(r => ({p: r.peri
 // LNG JKM (Yahoo Finance, không chính thức): bình quân tháng của các phiên, chỉ tháng đã kết thúc.
 const JKM = (() => { const g = new Map(); recs('lng_jkm_history').forEach(r => { if (!fin(r.value)) return; const k = r.date.slice(0, 7), x = g.get(k) || {s: 0, n: 0}; x.s += r.value; x.n++; g.set(k, x); });
   return [...g].sort((a, b) => a[0].localeCompare(b[0])).map(([p, x]) => ({p, v: x.s / x.n, known: C.addDays(C.monthEnd(p), 1)})); })();
+// Niño 3.4 tuần (NOAA CPC, OISST): tuần đặt giữa vào thứ Tư, NOAA công bố thứ Hai kế tiếp → coi là biết sau 5 ngày.
+const NINO = recs('nino34_weekly').filter(r => fin(r.ssta)).map(r => ({d: r.date, v: r.ssta, known: C.addDays(r.date, 5)}));
 const ONI = recs('enso_oni').filter(r => fin(r.oni)).map(r => ({p: r.date.slice(0, 7), v: r.oni, known: C.addDays(r.date, 1), season: r.season}));
 // Chuỗi không có ngày công bố riêng: chỉ tháng đã kết thúc trước thời điểm đang chọn.
 const endedBy = (p, Dx) => C.monthEnd(p) < Dx;
@@ -1146,8 +1148,8 @@ function s5Stock(host) {
       <span class="cy-legend cy-legend-i"><span class="cy-key"><i style="background:${VCOL.all}"></i>Ngành điện</span>${grp.map(g => `<span class="cy-key"><i style="background:${VCOL[g.k]}"></i>${esc(vName(g.k, true))}</span>`).join('')}${marks.length ? '<span class="cy-key"><b class="cy-ab">A</b><b class="cy-ab cy-ab-b">B</b>bấm mốc để xem sự kiện</span>' : ''}</span></div>
     <div class="cy-ch"><div class="cy-ch-t">Chỉ số giá ${vks.length === 1 ? 'nhóm' : 'các nhóm'} và ngành điện <small>(gốc 100)</small></div><div class="cy-host" data-h="px"></div></div>
     <div class="cy-ch"><div class="cy-ch-t">Sức mạnh tương đối so với ngành điện <small>(100 = bằng ngành)</small></div><div class="cy-host" data-h="rs"></div></div>
-    <div class="cy-ch"><div class="cy-ch-t">ENSO – chỉ số ONI <small>(°C, trung bình trượt 3 tháng, số NOAA đã công bố tại từng ngày; trên +0,5 là El Niño, thường ít mưa; dưới −0,5 là La Niña, thường mưa nhiều)</small></div><div class="cy-host" data-h="enso"></div></div>
-    <div class="pw-src">Nguồn: ${esc(SRC.px)}; NOAA CPC – Oceanic Niño Index; tự tính</div>
+    <div class="cy-ch"><div class="cy-ch-t">ENSO – nhiệt độ bất thường mặt biển vùng Niño 3.4 <small>(°C, số NOAA đã công bố tại từng ngày; trên +0,5 là El Niño, thường ít mưa; dưới −0,5 là La Niña, thường mưa nhiều)</small></div><div class="cy-legend cy-legend-i"><span class="cy-key"><i style="background:#B8443A"></i>ONI (trung bình 3 tháng, chỉ số chính thức)</span><span class="cy-key"><i style="background:#475569"></i>Niño 3.4 tuần (tham khảo xu hướng gần)</span></div><div class="cy-host" data-h="enso"></div></div>
+    <div class="pw-src">Nguồn: ${esc(SRC.px)}; NOAA CPC – Oceanic Niño Index; NOAA CPC – Niño 3.4 tuần (OISST); tự tính</div>
     ${st.asof ? '<div class="pw-src-note">Vùng xám: sau thời điểm đang chọn.</div>' : ''}
   </div>
   <div class="cy-grid2" data-h="perf2"></div>
@@ -1169,16 +1171,18 @@ function s5Stock(host) {
     // ENSO cùng trục ngày: giá trị ONI mới nhất đã biết tại từng phiên (bậc thang, không nội suy)
     const oniAt = labels.map(d => { let r = null; for (const x of ONI) { if (x.known <= d) r = x; else break; } return r; });
     const oniV = oniAt.map(r => r ? r.v : null);
+    const ninoAt = labels.map(d => { let r = null; for (const x of NINO) { if (x.known <= d) r = x; else break; } return r; });
+    const ninoV = ninoAt.map(r => r ? r.v : null);
     let c3 = null;
-    if (oniV.some(fin)) {
+    if (oniV.some(fin) || ninoV.some(fin)) {
       const ensoK = v => v >= 0.5 ? 'El Niño' : v <= -0.5 ? 'La Niña' : 'trung tính';
-      const o3 = baseOpts(labels, {unit: '°C', ref: 0, tick: tick2, cb: {title: it => dmy(labels[it[0]?.dataIndex]), label: x => { const r = oniAt[x.dataIndex]; return r ? `ONI ${r.season} ${r.p.slice(0, 4)}: ${sg(r.v, 2)} °C (${ensoK(r.v)})` : ''; }, footer: it => markFoot(it)}, onClick: click, offset: false, digits: 1});
-      const lo = Math.min(-1, ...oniV.filter(fin)), hi = Math.max(1, ...oniV.filter(fin));
+      const o3 = baseOpts(labels, {unit: '°C', ref: 0, tick: tick2, cb: {title: it => dmy(labels[it[0]?.dataIndex]), label: x => { if (x.datasetIndex === 1) { const w = ninoAt[x.dataIndex]; return w ? `Niño 3.4 tuần ${dmy(w.d)}: ${sg(w.v, 1)} °C` : ''; } const r = oniAt[x.dataIndex]; return r ? `ONI ${r.season} ${r.p.slice(0, 4)}: ${sg(r.v, 2)} °C (${ensoK(r.v)})` : ''; }, footer: it => markFoot(it)}, onClick: click, offset: false, digits: 1});
+      const all = [...oniV, ...ninoV].filter(fin), lo = Math.min(-1, ...all), hi = Math.max(1, ...all);
       o3.scales.y.suggestedMin = Math.floor(lo * 2) / 2; o3.scales.y.suggestedMax = Math.ceil(hi * 2) / 2;
       const thr = {id: 'cyEnsoThr', beforeDatasetsDraw(ch) { const {ctx, chartArea: a, scales: {y}} = ch; ctx.save(); ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
         [0.5, -0.5].forEach(v => { const py = y.getPixelForValue(v); if (py >= a.top && py <= a.bottom) { ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke(); } }); ctx.restore(); }};
-      c3 = mk(host.querySelector('[data-h="enso"]'), {type: 'line', data: {labels, datasets: [{...ln('ONI', oniV, '#B8443A', 2), stepped: 'before', fill: {target: {value: 0}, above: 'rgba(184,68,58,.12)', below: 'rgba(41,56,168,.10)'}}]}, options: o3, aria: 'Chỉ số ENSO (ONI) cùng khung thời gian', extraPlugins: [thr]}, charts.px, {marks, after, group}, 170);
-    } else host.querySelector('[data-h="enso"]').innerHTML = '<p class="cy-empty">Chưa có số ONI trong khung đang chọn.</p>';
+      c3 = mk(host.querySelector('[data-h="enso"]'), {type: 'line', data: {labels, datasets: [{...ln('ONI', oniV, '#B8443A', 2), stepped: 'before', fill: {target: {value: 0}, above: 'rgba(184,68,58,.12)', below: 'rgba(41,56,168,.10)'}}, {...ln('Niño 3.4 tuần', ninoV, '#475569', 1.5), stepped: 'before'}]}, options: o3, aria: 'Chỉ số ENSO (ONI và Niño 3.4 tuần) cùng khung thời gian', extraPlugins: [thr]}, charts.px, {marks, after, group}, 170);
+    } else host.querySelector('[data-h="enso"]').innerHTML = '<p class="cy-empty">Chưa có số ENSO trong khung đang chọn.</p>';
     // ba chart cùng bề rộng trục y để các ngày thẳng hàng
     [c1, c2, c3].filter(Boolean).forEach(c => { c.options.scales.y.afterFit = s => { s.width = 58; }; c.update('none'); });
     group.charts.push(c1, c2, ...(c3 ? [c3] : []));
