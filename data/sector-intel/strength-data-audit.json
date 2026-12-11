@@ -1,0 +1,3174 @@
+{
+ "schema": "si-strength-data-audit/1",
+ "generated_for": "weekly-stocks.json 2026-12-10T15:58:46+07:00",
+ "by_sector": {
+  "bank": {
+   "label": "Ngân hàng",
+   "n_tickers_basket": 27,
+   "n_tickers": 27,
+   "n_eligible_latest": 23,
+   "price_coverage": {
+    "mean": 0.8786,
+    "last": 1.0,
+    "min": 0.5556
+   },
+   "value_coverage": {
+    "mean": 0.8783,
+    "last": 1.0,
+    "min": 0.5556
+   },
+   "mcap_coverage": {
+    "mean": 0.877,
+    "last": 1.0,
+    "min": 0.0741
+   },
+   "stale_weeks_pct": 6.313,
+   "zero_trade_weeks_pct": 0.036,
+   "n_late_listed": 12,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "VBB",
+     "week": "2021-W21",
+     "ret_adc": 0.4057,
+     "ret_c": 0.4056,
+     "ret_mcap": 0.4163,
+     "implied_shares_chg": 0.0076,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 1591381.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.1674,
+    "top3": 0.3551,
+    "hhi": 0.0794,
+    "effective_n": 12.6
+   },
+   "n_eligible_latest_adtv_0.1bn": 26,
+   "n_eligible_latest_adtv_0.2bn": 23,
+   "n_eligible_latest_adtv_0.5bn": 23,
+   "n_eligible_latest_adtv_1bn": 23,
+   "n_eligible_latest_engine_old": 23,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 23,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "securities": {
+   "label": "Chứng khoán",
+   "n_tickers_basket": 43,
+   "n_tickers": 43,
+   "n_eligible_latest": 29,
+   "price_coverage": {
+    "mean": 0.8047,
+    "last": 1.0,
+    "min": 0.6279
+   },
+   "value_coverage": {
+    "mean": 0.7801,
+    "last": 0.9302,
+    "min": 0.6047
+   },
+   "mcap_coverage": {
+    "mean": 0.8031,
+    "last": 1.0,
+    "min": 0.093
+   },
+   "stale_weeks_pct": 12.023,
+   "zero_trade_weeks_pct": 3.056,
+   "n_late_listed": 16,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "AAS",
+     "week": "2020-W32",
+     "ret_adc": 0.5545,
+     "ret_c": 0.5545,
+     "ret_mcap": 0.4014,
+     "implied_shares_chg": -0.0985,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 940191.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "APS",
+     "week": "2022-W48",
+     "ret_adc": 0.5541,
+     "ret_c": 0.5541,
+     "ret_mcap": 0.5541,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 12909874.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "ART",
+     "week": "2018-W28",
+     "ret_adc": 0.663,
+     "ret_c": 0.6629,
+     "ret_mcap": 0.5774,
+     "implied_shares_chg": -0.0514,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 13236362.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "ART",
+     "week": "2021-W03",
+     "ret_adc": 0.4528,
+     "ret_c": 0.4528,
+     "ret_mcap": 0.4528,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 51852080.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "ART",
+     "week": "2021-W13",
+     "ret_adc": 0.4933,
+     "ret_c": 0.4933,
+     "ret_mcap": 0.4933,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 52175633.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "ART",
+     "week": "2022-W17",
+     "ret_adc": 0.4898,
+     "ret_c": 0.4898,
+     "ret_mcap": 0.4898,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 15082040.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "BMS",
+     "week": "2020-W15",
+     "ret_adc": 0.4516,
+     "ret_c": 0.4516,
+     "ret_mcap": 0.4516,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 800.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "BMS",
+     "week": "2020-W34",
+     "ret_adc": 0.4319,
+     "ret_c": 0.4318,
+     "ret_mcap": 0.5076,
+     "implied_shares_chg": 0.053,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 129600.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "BMS",
+     "week": "2021-W22",
+     "ret_adc": 0.4424,
+     "ret_c": 0.4423,
+     "ret_mcap": 0.464,
+     "implied_shares_chg": 0.015,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 929256.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "BMS",
+     "week": "2021-W33",
+     "ret_adc": 0.4184,
+     "ret_c": 0.4184,
+     "ret_mcap": 0.4252,
+     "implied_shares_chg": 0.0048,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 2977468.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "CSI",
+     "week": "2019-W12",
+     "ret_adc": 0.9603,
+     "ret_c": 0.9603,
+     "ret_mcap": 0.954,
+     "implied_shares_chg": -0.0032,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 55100.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "CSI",
+     "week": "2022-W20",
+     "ret_adc": 0.4118,
+     "ret_c": 0.4118,
+     "ret_mcap": 0.3163,
+     "implied_shares_chg": -0.0676,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 449811.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "DSC",
+     "week": "2018-W02",
+     "ret_adc": 0.7227,
+     "ret_c": 0.7227,
+     "ret_mcap": 0.7227,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 400.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "DSC",
+     "week": "2019-W03",
+     "ret_adc": 0.4364,
+     "ret_c": 0.4364,
+     "ret_mcap": 0.3666,
+     "implied_shares_chg": -0.0485,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 31210.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "DSC",
+     "week": "2021-W11",
+     "ret_adc": 0.6967,
+     "ret_c": 0.6966,
+     "ret_mcap": 0.6654,
+     "implied_shares_chg": -0.0184,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 200000.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "DSC",
+     "week": "2021-W26",
+     "ret_adc": 0.4286,
+     "ret_c": 0.4286,
+     "ret_mcap": 0.4681,
+     "implied_shares_chg": 0.0277,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 511738.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "HAC",
+     "week": "2021-W13",
+     "ret_adc": 0.4167,
+     "ret_c": 0.4167,
+     "ret_mcap": 0.4254,
+     "implied_shares_chg": 0.0061,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 535190.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "IVS",
+     "week": "2020-W52",
+     "ret_adc": 0.5254,
+     "ret_c": 0.5254,
+     "ret_mcap": 0.5254,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 399754.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "ORS",
+     "week": "2019-W13",
+     "ret_adc": 0.4118,
+     "ret_c": 0.4118,
+     "ret_mcap": 0.4118,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 233700.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "ORS",
+     "week": "2019-W21",
+     "ret_adc": 0.553,
+     "ret_c": 0.5532,
+     "ret_mcap": 0.5608,
+     "implied_shares_chg": 0.0049,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 590010.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "PHS",
+     "week": "2026-W04",
+     "ret_adc": 0.4951,
+     "ret_c": 0.495,
+     "ret_mcap": 0.4679,
+     "implied_shares_chg": -0.0181,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 3,
+     "vol": 21719.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "PSI",
+     "week": "2021-W22",
+     "ret_adc": 0.5769,
+     "ret_c": 0.5769,
+     "ret_mcap": 0.5769,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 1998779.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "SBS",
+     "week": "2020-W51",
+     "ret_adc": 0.8,
+     "ret_c": 0.8,
+     "ret_mcap": 0.8017,
+     "implied_shares_chg": 0.001,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 17661949.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "SBS",
+     "week": "2021-W03",
+     "ret_adc": 0.4262,
+     "ret_c": 0.4262,
+     "ret_mcap": 0.3969,
+     "implied_shares_chg": -0.0205,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 22986563.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "SBS",
+     "week": "2021-W22",
+     "ret_adc": 0.6364,
+     "ret_c": 0.6364,
+     "ret_mcap": 0.7013,
+     "implied_shares_chg": 0.0397,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 30583268.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "TCI",
+     "week": "2020-W34",
+     "ret_adc": 0.4642,
+     "ret_c": 0.4643,
+     "ret_mcap": 0.4643,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 3,
+     "vol": 300.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "TCI",
+     "week": "2020-W35",
+     "ret_adc": 0.5853,
+     "ret_c": 0.5854,
+     "ret_mcap": 0.5798,
+     "implied_shares_chg": -0.0035,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 14800.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "UPS",
+     "week": "2026-W13",
+     "ret_adc": 0.931,
+     "ret_c": 0.931,
+     "ret_mcap": 0.6787,
+     "implied_shares_chg": -0.1307,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 73700.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VIG",
+     "week": "2020-W51",
+     "ret_adc": 0.4545,
+     "ret_c": 0.4545,
+     "ret_mcap": 0.4545,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 18566824.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VIG",
+     "week": "2021-W02",
+     "ret_adc": 0.5,
+     "ret_c": 0.5,
+     "ret_mcap": 0.5,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 17868921.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VIG",
+     "week": "2021-W03",
+     "ret_adc": 0.5385,
+     "ret_c": 0.5385,
+     "ret_mcap": 0.5385,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 20424087.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VIG",
+     "week": "2021-W46",
+     "ret_adc": 0.5096,
+     "ret_c": 0.5096,
+     "ret_mcap": 0.5096,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 20565797.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VUA",
+     "week": "2023-W42",
+     "ret_adc": 0.4337,
+     "ret_c": 0.4337,
+     "ret_mcap": 0.4758,
+     "implied_shares_chg": 0.0294,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 155200.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.1903,
+    "top3": 0.4358,
+    "hhi": 0.0905,
+    "effective_n": 11.05
+   },
+   "n_eligible_latest_adtv_0.1bn": 32,
+   "n_eligible_latest_adtv_0.2bn": 29,
+   "n_eligible_latest_adtv_0.5bn": 28,
+   "n_eligible_latest_adtv_1bn": 25,
+   "n_eligible_latest_engine_old": 29,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 29,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "insurance": {
+   "label": "Bảo hiểm",
+   "n_tickers_basket": 13,
+   "n_tickers": 13,
+   "n_eligible_latest": 7,
+   "price_coverage": {
+    "mean": 0.9006,
+    "last": 1.0,
+    "min": 0.7692
+   },
+   "value_coverage": {
+    "mean": 0.8944,
+    "last": 1.0,
+    "min": 0.6923
+   },
+   "mcap_coverage": {
+    "mean": 0.8984,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 9.222,
+   "zero_trade_weeks_pct": 0.682,
+   "n_late_listed": 3,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "AIC",
+     "week": "2021-W02",
+     "ret_adc": 0.9793,
+     "ret_c": 0.9793,
+     "ret_mcap": 0.9793,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 47850.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "BHI",
+     "week": "2023-W34",
+     "ret_adc": 0.6083,
+     "ret_c": 0.6083,
+     "ret_mcap": 0.6083,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 2,
+     "vol": 1500.0,
+     "class": "thin_week_move"
+    },
+    {
+     "ticker": "BHI",
+     "week": "2023-W35",
+     "ret_adc": 0.4508,
+     "ret_c": 0.4508,
+     "ret_mcap": 0.4508,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 4,
+     "sessions": 4,
+     "vol": 2300.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "BHI",
+     "week": "2026-W29",
+     "ret_adc": 0.4167,
+     "ret_c": 0.4167,
+     "ret_mcap": 0.4167,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 3,
+     "vol": 1402.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VNR",
+     "week": "2021-W37",
+     "ret_adc": 0.4119,
+     "ret_c": 0.412,
+     "ret_mcap": 0.412,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 1510945.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.524,
+    "top3": 0.7589,
+    "hhi": 0.3204,
+    "effective_n": 3.12
+   },
+   "n_eligible_latest_adtv_0.1bn": 7,
+   "n_eligible_latest_adtv_0.2bn": 7,
+   "n_eligible_latest_adtv_0.5bn": 4,
+   "n_eligible_latest_adtv_1bn": 2,
+   "n_eligible_latest_engine_old": 7,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 7,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "steel": {
+   "label": "Thép",
+   "n_tickers_basket": 8,
+   "n_tickers": 8,
+   "n_eligible_latest": 7,
+   "price_coverage": {
+    "mean": 0.9997,
+    "last": 1.0,
+    "min": 0.875
+   },
+   "value_coverage": {
+    "mean": 0.9986,
+    "last": 1.0,
+    "min": 0.875
+   },
+   "mcap_coverage": {
+    "mean": 0.9976,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 5.589,
+   "zero_trade_weeks_pct": 0.135,
+   "n_late_listed": 0,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "VGS",
+     "week": "2021-W33",
+     "ret_adc": 0.4905,
+     "ret_c": 0.4905,
+     "ret_mcap": 0.4905,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 6891845.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.8827,
+    "top3": 0.9559,
+    "hhi": 0.7829,
+    "effective_n": 1.28
+   },
+   "n_eligible_latest_adtv_0.1bn": 7,
+   "n_eligible_latest_adtv_0.2bn": 7,
+   "n_eligible_latest_adtv_0.5bn": 6,
+   "n_eligible_latest_adtv_1bn": 5,
+   "n_eligible_latest_engine_old": 7,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 7,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "re": {
+   "label": "Dân dụng",
+   "n_tickers_basket": 13,
+   "n_tickers": 13,
+   "n_eligible_latest": 13,
+   "price_coverage": {
+    "mean": 0.9489,
+    "last": 1.0,
+    "min": 0.7692
+   },
+   "value_coverage": {
+    "mean": 0.9489,
+    "last": 1.0,
+    "min": 0.7692
+   },
+   "mcap_coverage": {
+    "mean": 0.9469,
+    "last": 1.0,
+    "min": 0.0769
+   },
+   "stale_weeks_pct": 2.836,
+   "zero_trade_weeks_pct": 0.0,
+   "n_late_listed": 3,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "CEO",
+     "week": "2021-W45",
+     "ret_adc": 0.5921,
+     "ret_c": 0.592,
+     "ret_mcap": 0.592,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 54455278.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "CEO",
+     "week": "2021-W46",
+     "ret_adc": 0.5829,
+     "ret_c": 0.5829,
+     "ret_mcap": 0.5829,
+     "implied_shares_chg": -0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 46524678.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "CEO",
+     "week": "2022-W48",
+     "ret_adc": 0.5942,
+     "ret_c": 0.5942,
+     "ret_mcap": 0.5942,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 61312992.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.7364,
+    "top3": 0.8632,
+    "hhi": 0.554,
+    "effective_n": 1.81
+   },
+   "n_eligible_latest_adtv_0.1bn": 13,
+   "n_eligible_latest_adtv_0.2bn": 13,
+   "n_eligible_latest_adtv_0.5bn": 13,
+   "n_eligible_latest_adtv_1bn": 13,
+   "n_eligible_latest_engine_old": 13,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 13,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "kcn": {
+   "label": "Khu công nghiệp",
+   "n_tickers_basket": 10,
+   "n_tickers": 9,
+   "n_eligible_latest": 9,
+   "price_coverage": {
+    "mean": 0.9671,
+    "last": 1.0,
+    "min": 0.6667
+   },
+   "value_coverage": {
+    "mean": 0.9666,
+    "last": 1.0,
+    "min": 0.6667
+   },
+   "mcap_coverage": {
+    "mean": 0.9649,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 2.802,
+   "zero_trade_weeks_pct": 0.05,
+   "n_late_listed": 3,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "SIP",
+     "week": "2019-W24",
+     "ret_adc": 0.6047,
+     "ret_c": 0.6047,
+     "ret_mcap": 0.6047,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 2,
+     "vol": 200.0,
+     "class": "thin_week_move"
+    },
+    {
+     "ticker": "SIP",
+     "week": "2019-W25",
+     "ret_adc": 1.0,
+     "ret_c": 1.0,
+     "ret_mcap": 1.0,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 25887.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "SIP",
+     "week": "2019-W31",
+     "ret_adc": 0.4157,
+     "ret_c": 0.4157,
+     "ret_mcap": 0.4518,
+     "implied_shares_chg": 0.0255,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 643042.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "SIP",
+     "week": "2020-W51",
+     "ret_adc": 0.4167,
+     "ret_c": 0.4167,
+     "ret_mcap": 0.4791,
+     "implied_shares_chg": 0.0441,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 11720383.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.3659,
+    "top3": 0.791,
+    "hhi": 0.245,
+    "effective_n": 4.08
+   },
+   "n_eligible_latest_adtv_0.1bn": 9,
+   "n_eligible_latest_adtv_0.2bn": 9,
+   "n_eligible_latest_adtv_0.5bn": 8,
+   "n_eligible_latest_adtv_1bn": 7,
+   "n_eligible_latest_engine_old": 9,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 9,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "construction": {
+   "label": "Xây dựng",
+   "n_tickers_basket": 17,
+   "n_tickers": 10,
+   "n_eligible_latest": 10,
+   "price_coverage": {
+    "mean": 0.989,
+    "last": 1.0,
+    "min": 0.9
+   },
+   "value_coverage": {
+    "mean": 0.9706,
+    "last": 1.0,
+    "min": 0.8
+   },
+   "mcap_coverage": {
+    "mean": 0.9872,
+    "last": 1.0,
+    "min": 0.2
+   },
+   "stale_weeks_pct": 6.767,
+   "zero_trade_weeks_pct": 1.855,
+   "n_late_listed": 1,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "HHV",
+     "week": "2020-W14",
+     "ret_adc": 0.4424,
+     "ret_c": 0.4423,
+     "ret_mcap": 0.4537,
+     "implied_shares_chg": 0.0079,
+     "complete": true,
+     "trading_days": 4,
+     "sessions": 3,
+     "vol": 3907.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.2524,
+    "top3": 0.5895,
+    "hhi": 0.1583,
+    "effective_n": 6.32
+   },
+   "n_eligible_latest_adtv_0.1bn": 10,
+   "n_eligible_latest_adtv_0.2bn": 10,
+   "n_eligible_latest_adtv_0.5bn": 10,
+   "n_eligible_latest_adtv_1bn": 9,
+   "n_eligible_latest_engine_old": 10,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 10,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "materials": {
+   "label": "Vật liệu xây dựng",
+   "n_tickers_basket": 7,
+   "n_tickers": 7,
+   "n_eligible_latest": 7,
+   "price_coverage": {
+    "mean": 0.9997,
+    "last": 1.0,
+    "min": 0.8571
+   },
+   "value_coverage": {
+    "mean": 0.9972,
+    "last": 1.0,
+    "min": 0.8571
+   },
+   "mcap_coverage": {
+    "mean": 0.9978,
+    "last": 1.0,
+    "min": 0.1429
+   },
+   "stale_weeks_pct": 5.492,
+   "zero_trade_weeks_pct": 0.247,
+   "n_late_listed": 0,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "VLB",
+     "week": "2018-W09",
+     "ret_adc": 0.514,
+     "ret_c": 0.5139,
+     "ret_mcap": 0.4741,
+     "implied_shares_chg": -0.0263,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 3,
+     "vol": 400.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VLB",
+     "week": "2018-W30",
+     "ret_adc": 0.4679,
+     "ret_c": 0.4679,
+     "ret_mcap": 0.2192,
+     "implied_shares_chg": -0.1694,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 8700.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.6,
+    "top3": 0.8475,
+    "hhi": 0.401,
+    "effective_n": 2.49
+   },
+   "n_eligible_latest_adtv_0.1bn": 7,
+   "n_eligible_latest_adtv_0.2bn": 7,
+   "n_eligible_latest_adtv_0.5bn": 6,
+   "n_eligible_latest_adtv_1bn": 5,
+   "n_eligible_latest_engine_old": 7,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 7,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "plastic": {
+   "label": "Nhựa",
+   "n_tickers_basket": 11,
+   "n_tickers": 11,
+   "n_eligible_latest": 7,
+   "price_coverage": {
+    "mean": 0.9494,
+    "last": 1.0,
+    "min": 0.8182
+   },
+   "value_coverage": {
+    "mean": 0.9298,
+    "last": 1.0,
+    "min": 0.7273
+   },
+   "mcap_coverage": {
+    "mean": 0.9475,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 9.41,
+   "zero_trade_weeks_pct": 2.084,
+   "n_late_listed": 2,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "DNP",
+     "week": "2022-W11",
+     "ret_adc": 0.4718,
+     "ret_c": 0.4718,
+     "ret_mcap": 0.4718,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 564893.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "NTP",
+     "week": "2024-W21",
+     "ret_adc": 0.4627,
+     "ret_c": 0.4626,
+     "ret_mcap": 0.4626,
+     "implied_shares_chg": -0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 2601864.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.3218,
+    "top3": 0.7159,
+    "hhi": 0.2227,
+    "effective_n": 4.49
+   },
+   "n_eligible_latest_adtv_0.1bn": 9,
+   "n_eligible_latest_adtv_0.2bn": 7,
+   "n_eligible_latest_adtv_0.5bn": 6,
+   "n_eligible_latest_adtv_1bn": 6,
+   "n_eligible_latest_engine_old": 7,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 6,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "retail": {
+   "label": "Bán lẻ",
+   "n_tickers_basket": 7,
+   "n_tickers": 7,
+   "n_eligible_latest": 7,
+   "price_coverage": {
+    "mean": 0.9951,
+    "last": 1.0,
+    "min": 0.8571
+   },
+   "value_coverage": {
+    "mean": 0.9951,
+    "last": 1.0,
+    "min": 0.8571
+   },
+   "mcap_coverage": {
+    "mean": 0.9929,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 3.194,
+   "zero_trade_weeks_pct": 0.0,
+   "n_late_listed": 1,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [],
+   "latest_concentration_mcap": {
+    "top1": 0.3838,
+    "top3": 0.8675,
+    "hhi": 0.3058,
+    "effective_n": 3.27
+   },
+   "n_eligible_latest_adtv_0.1bn": 7,
+   "n_eligible_latest_adtv_0.2bn": 7,
+   "n_eligible_latest_adtv_0.5bn": 7,
+   "n_eligible_latest_adtv_1bn": 7,
+   "n_eligible_latest_engine_old": 7,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 7,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "auto": {
+   "label": "Ô tô - Xe máy",
+   "n_tickers_basket": 5,
+   "n_tickers": 5,
+   "n_eligible_latest": 3,
+   "price_coverage": {
+    "mean": 0.9887,
+    "last": 1.0,
+    "min": 0.8
+   },
+   "value_coverage": {
+    "mean": 0.9792,
+    "last": 1.0,
+    "min": 0.8
+   },
+   "mcap_coverage": {
+    "mean": 0.987,
+    "last": 1.0,
+    "min": 0.2
+   },
+   "stale_weeks_pct": 5.461,
+   "zero_trade_weeks_pct": 0.961,
+   "n_late_listed": 1,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 26,
+   "suspicious_jumps": [],
+   "latest_concentration_mcap": {
+    "top1": 0.8958,
+    "top3": 0.9741,
+    "hhi": 0.806,
+    "effective_n": 1.24
+   },
+   "n_eligible_latest_adtv_0.1bn": 3,
+   "n_eligible_latest_adtv_0.2bn": 3,
+   "n_eligible_latest_adtv_0.5bn": 3,
+   "n_eligible_latest_adtv_1bn": 2,
+   "n_eligible_latest_engine_old": 3,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 3,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": true
+  },
+  "power": {
+   "label": "Điện",
+   "n_tickers_basket": 20,
+   "n_tickers": 20,
+   "n_eligible_latest": 13,
+   "price_coverage": {
+    "mean": 0.9824,
+    "last": 1.0,
+    "min": 0.85
+   },
+   "value_coverage": {
+    "mean": 0.9683,
+    "last": 1.0,
+    "min": 0.75
+   },
+   "mcap_coverage": {
+    "mean": 0.9802,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 8.681,
+   "zero_trade_weeks_pct": 1.429,
+   "n_late_listed": 3,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "DTK",
+     "week": "2020-W47",
+     "ret_adc": 0.6499,
+     "ret_c": 0.65,
+     "ret_mcap": 0.6651,
+     "implied_shares_chg": 0.0092,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 20600.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.2148,
+    "top3": 0.4944,
+    "hhi": 0.1137,
+    "effective_n": 8.8
+   },
+   "n_eligible_latest_adtv_0.1bn": 15,
+   "n_eligible_latest_adtv_0.2bn": 13,
+   "n_eligible_latest_adtv_0.5bn": 11,
+   "n_eligible_latest_adtv_1bn": 10,
+   "n_eligible_latest_engine_old": 13,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 13,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "oil": {
+   "label": "Dầu khí",
+   "n_tickers_basket": 12,
+   "n_tickers": 8,
+   "n_eligible_latest": 7,
+   "price_coverage": {
+    "mean": 0.9954,
+    "last": 1.0,
+    "min": 0.75
+   },
+   "value_coverage": {
+    "mean": 0.9954,
+    "last": 1.0,
+    "min": 0.75
+   },
+   "mcap_coverage": {
+    "mean": 0.9932,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 4.095,
+   "zero_trade_weeks_pct": 0.0,
+   "n_late_listed": 2,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [],
+   "latest_concentration_mcap": {
+    "top1": 0.4618,
+    "top3": 0.8788,
+    "hhi": 0.3268,
+    "effective_n": 3.06
+   },
+   "n_eligible_latest_adtv_0.1bn": 7,
+   "n_eligible_latest_adtv_0.2bn": 7,
+   "n_eligible_latest_adtv_0.5bn": 7,
+   "n_eligible_latest_adtv_1bn": 7,
+   "n_eligible_latest_engine_old": 7,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 7,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "port": {
+   "label": "Cảng & kho bãi",
+   "n_tickers_basket": 12,
+   "n_tickers": 9,
+   "n_eligible_latest": 7,
+   "price_coverage": {
+    "mean": 0.9998,
+    "last": 1.0,
+    "min": 0.8889
+   },
+   "value_coverage": {
+    "mean": 0.9959,
+    "last": 1.0,
+    "min": 0.8889
+   },
+   "mcap_coverage": {
+    "mean": 0.9978,
+    "last": 1.0,
+    "min": 0.1111
+   },
+   "stale_weeks_pct": 6.311,
+   "zero_trade_weeks_pct": 0.384,
+   "n_late_listed": 0,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "SGP",
+     "week": "2019-W32",
+     "ret_adc": 0.5,
+     "ret_c": 0.5,
+     "ret_mcap": 0.5569,
+     "implied_shares_chg": 0.0379,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 481630.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.4707,
+    "top3": 0.7437,
+    "hhi": 0.281,
+    "effective_n": 3.56
+   },
+   "n_eligible_latest_adtv_0.1bn": 7,
+   "n_eligible_latest_adtv_0.2bn": 7,
+   "n_eligible_latest_adtv_0.5bn": 5,
+   "n_eligible_latest_adtv_1bn": 3,
+   "n_eligible_latest_engine_old": 7,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 7,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "ship": {
+   "label": "Vận tải biển",
+   "n_tickers_basket": 8,
+   "n_tickers": 8,
+   "n_eligible_latest": 7,
+   "price_coverage": {
+    "mean": 0.9997,
+    "last": 1.0,
+    "min": 0.875
+   },
+   "value_coverage": {
+    "mean": 0.9965,
+    "last": 1.0,
+    "min": 0.875
+   },
+   "mcap_coverage": {
+    "mean": 0.9976,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 6.857,
+   "zero_trade_weeks_pct": 0.324,
+   "n_late_listed": 0,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "PVP",
+     "week": "2018-W05",
+     "ret_adc": 0.6615,
+     "ret_c": 0.6615,
+     "ret_mcap": 0.8029,
+     "implied_shares_chg": 0.0851,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 64210.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VNA",
+     "week": "2019-W19",
+     "ret_adc": 0.5264,
+     "ret_c": 0.5263,
+     "ret_mcap": 0.5174,
+     "implied_shares_chg": -0.0059,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 1102467.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VNA",
+     "week": "2021-W24",
+     "ret_adc": 0.6707,
+     "ret_c": 0.6709,
+     "ret_mcap": 0.6715,
+     "implied_shares_chg": 0.0004,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 2408744.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VNA",
+     "week": "2021-W31",
+     "ret_adc": 0.4212,
+     "ret_c": 0.4213,
+     "ret_mcap": 0.349,
+     "implied_shares_chg": -0.0508,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 2347895.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VOS",
+     "week": "2021-W25",
+     "ret_adc": 0.401,
+     "ret_c": 0.401,
+     "ret_mcap": 0.401,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 21164500.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.401,
+    "top3": 0.8298,
+    "hhi": 0.2994,
+    "effective_n": 3.34
+   },
+   "n_eligible_latest_adtv_0.1bn": 7,
+   "n_eligible_latest_adtv_0.2bn": 7,
+   "n_eligible_latest_adtv_0.5bn": 5,
+   "n_eligible_latest_adtv_1bn": 5,
+   "n_eligible_latest_engine_old": 7,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 7,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "aviation": {
+   "label": "Hàng không",
+   "n_tickers_basket": 8,
+   "n_tickers": 8,
+   "n_eligible_latest": 8,
+   "price_coverage": {
+    "mean": 0.9995,
+    "last": 1.0,
+    "min": 0.875
+   },
+   "value_coverage": {
+    "mean": 0.9995,
+    "last": 1.0,
+    "min": 0.875
+   },
+   "mcap_coverage": {
+    "mean": 0.9976,
+    "last": 1.0,
+    "min": 0.125
+   },
+   "stale_weeks_pct": 3.942,
+   "zero_trade_weeks_pct": 0.0,
+   "n_late_listed": 0,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [],
+   "latest_concentration_mcap": {
+    "top1": 0.4065,
+    "top3": 0.9521,
+    "hhi": 0.3203,
+    "effective_n": 3.12
+   },
+   "n_eligible_latest_adtv_0.1bn": 8,
+   "n_eligible_latest_adtv_0.2bn": 8,
+   "n_eligible_latest_adtv_0.5bn": 6,
+   "n_eligible_latest_adtv_1bn": 6,
+   "n_eligible_latest_engine_old": 8,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 8,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "agri": {
+   "label": "Nông nghiệp",
+   "n_tickers_basket": 25,
+   "n_tickers": 9,
+   "n_eligible_latest": 5,
+   "price_coverage": {
+    "mean": 0.9779,
+    "last": 0.8889,
+    "min": 0.6667
+   },
+   "value_coverage": {
+    "mean": 0.9574,
+    "last": 0.7778,
+    "min": 0.5556
+   },
+   "mcap_coverage": {
+    "mean": 0.9759,
+    "last": 0.8889,
+    "min": 0.1111
+   },
+   "stale_weeks_pct": 8.607,
+   "zero_trade_weeks_pct": 2.109,
+   "n_late_listed": 2,
+   "n_delisted_or_halted": 1,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "TAR",
+     "week": "2019-W09",
+     "ret_adc": 0.4031,
+     "ret_c": 0.4031,
+     "ret_mcap": 0.4031,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 402800.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VSF",
+     "week": "2018-W32",
+     "ret_adc": 0.4516,
+     "ret_c": 0.4516,
+     "ret_mcap": 0.4516,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 3,
+     "vol": 1300.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VSF",
+     "week": "2018-W52",
+     "ret_adc": 0.4915,
+     "ret_c": 0.4915,
+     "ret_mcap": 0.4915,
+     "implied_shares_chg": -0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 3,
+     "vol": 300.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VSF",
+     "week": "2020-W01",
+     "ret_adc": 0.6491,
+     "ret_c": 0.6491,
+     "ret_mcap": 0.5537,
+     "implied_shares_chg": -0.0579,
+     "complete": true,
+     "trading_days": 4,
+     "sessions": 4,
+     "vol": 17029.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VSF",
+     "week": "2023-W08",
+     "ret_adc": 0.4107,
+     "ret_c": 0.4107,
+     "ret_mcap": 0.4757,
+     "implied_shares_chg": 0.0461,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 135476.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VSF",
+     "week": "2023-W30",
+     "ret_adc": 0.8481,
+     "ret_c": 0.8481,
+     "ret_mcap": 0.8415,
+     "implied_shares_chg": -0.0036,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 644683.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VSF",
+     "week": "2023-W31",
+     "ret_adc": 0.9521,
+     "ret_c": 0.9521,
+     "ret_mcap": 0.9403,
+     "implied_shares_chg": -0.006,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 1481072.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.5103,
+    "top3": 0.8389,
+    "hhi": 0.3278,
+    "effective_n": 3.05
+   },
+   "n_eligible_latest_adtv_0.1bn": 5,
+   "n_eligible_latest_adtv_0.2bn": 5,
+   "n_eligible_latest_adtv_0.5bn": 5,
+   "n_eligible_latest_adtv_1bn": 4,
+   "n_eligible_latest_engine_old": 5,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 5,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "rubber": {
+   "label": "Cao su",
+   "n_tickers_basket": 13,
+   "n_tickers": 13,
+   "n_eligible_latest": 7,
+   "price_coverage": {
+    "mean": 0.9814,
+    "last": 1.0,
+    "min": 0.8462
+   },
+   "value_coverage": {
+    "mean": 0.9416,
+    "last": 1.0,
+    "min": 0.6923
+   },
+   "mcap_coverage": {
+    "mean": 0.9794,
+    "last": 1.0,
+    "min": 0.0769
+   },
+   "stale_weeks_pct": 10.257,
+   "zero_trade_weeks_pct": 4.062,
+   "n_late_listed": 2,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "BRR",
+     "week": "2021-W11",
+     "ret_adc": 0.419,
+     "ret_c": 0.419,
+     "ret_mcap": 0.3718,
+     "implied_shares_chg": -0.0333,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 31700.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "BRR",
+     "week": "2022-W49",
+     "ret_adc": 0.4583,
+     "ret_c": 0.4583,
+     "ret_mcap": 0.4674,
+     "implied_shares_chg": 0.0062,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 86500.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "DRG",
+     "week": "2020-W04",
+     "ret_adc": 0.4564,
+     "ret_c": 0.4565,
+     "ret_mcap": 0.4565,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 3,
+     "sessions": 3,
+     "vol": 400.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "DRG",
+     "week": "2020-W22",
+     "ret_adc": 0.4546,
+     "ret_c": 0.4545,
+     "ret_mcap": 0.5152,
+     "implied_shares_chg": 0.0417,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 2300.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "DRG",
+     "week": "2020-W23",
+     "ret_adc": 0.6041,
+     "ret_c": 0.6042,
+     "ret_mcap": 0.54,
+     "implied_shares_chg": -0.04,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 1000.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "DRG",
+     "week": "2021-W18",
+     "ret_adc": 0.7251,
+     "ret_c": 0.725,
+     "ret_mcap": 0.725,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 4,
+     "sessions": 4,
+     "vol": 5600.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "DRG",
+     "week": "2021-W19",
+     "ret_adc": 0.4782,
+     "ret_c": 0.4783,
+     "ret_mcap": 0.4978,
+     "implied_shares_chg": 0.0132,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 20101.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "DRG",
+     "week": "2021-W21",
+     "ret_adc": 0.4397,
+     "ret_c": 0.4397,
+     "ret_mcap": 0.4241,
+     "implied_shares_chg": -0.0109,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 8600.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "DRG",
+     "week": "2025-W08",
+     "ret_adc": 0.4999,
+     "ret_c": 0.5,
+     "ret_mcap": 0.4651,
+     "implied_shares_chg": -0.0233,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 487148.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "HRC",
+     "week": "2026-W20",
+     "ret_adc": 0.4003,
+     "ret_c": 0.4003,
+     "ret_mcap": 0.4003,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 81100.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "RTB",
+     "week": "2020-W21",
+     "ret_adc": 0.4111,
+     "ret_c": 0.4111,
+     "ret_mcap": 0.3864,
+     "implied_shares_chg": -0.0175,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 44700.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "RTB",
+     "week": "2021-W41",
+     "ret_adc": 0.5187,
+     "ret_c": 0.5188,
+     "ret_mcap": 0.5188,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 45602.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.829,
+    "top3": 0.8989,
+    "hhi": 0.6912,
+    "effective_n": 1.45
+   },
+   "n_eligible_latest_adtv_0.1bn": 7,
+   "n_eligible_latest_adtv_0.2bn": 7,
+   "n_eligible_latest_adtv_0.5bn": 7,
+   "n_eligible_latest_adtv_1bn": 7,
+   "n_eligible_latest_engine_old": 7,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 7,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "textile": {
+   "label": "Dệt may",
+   "n_tickers_basket": 9,
+   "n_tickers": 9,
+   "n_eligible_latest": 7,
+   "price_coverage": {
+    "mean": 0.9887,
+    "last": 1.0,
+    "min": 0.8889
+   },
+   "value_coverage": {
+    "mean": 0.9887,
+    "last": 1.0,
+    "min": 0.8889
+   },
+   "mcap_coverage": {
+    "mean": 0.9865,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 4.223,
+   "zero_trade_weeks_pct": 0.0,
+   "n_late_listed": 1,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "VGT",
+     "week": "2018-W04",
+     "ret_adc": 0.4,
+     "ret_c": 0.4,
+     "ret_mcap": 0.388,
+     "implied_shares_chg": -0.0086,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 2778338.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VGT",
+     "week": "2021-W02",
+     "ret_adc": 0.5283,
+     "ret_c": 0.5283,
+     "ret_mcap": 0.493,
+     "implied_shares_chg": -0.0231,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 11818072.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.3022,
+    "top3": 0.6015,
+    "hhi": 0.1685,
+    "effective_n": 5.94
+   },
+   "n_eligible_latest_adtv_0.1bn": 7,
+   "n_eligible_latest_adtv_0.2bn": 7,
+   "n_eligible_latest_adtv_0.5bn": 5,
+   "n_eligible_latest_adtv_1bn": 5,
+   "n_eligible_latest_engine_old": 7,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 7,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "seafood": {
+   "label": "Thủy sản",
+   "n_tickers_basket": 7,
+   "n_tickers": 7,
+   "n_eligible_latest": 5,
+   "price_coverage": {
+    "mean": 1.0,
+    "last": 1.0,
+    "min": 1.0
+   },
+   "value_coverage": {
+    "mean": 1.0,
+    "last": 1.0,
+    "min": 1.0
+   },
+   "mcap_coverage": {
+    "mean": 0.9981,
+    "last": 1.0,
+    "min": 0.1429
+   },
+   "stale_weeks_pct": 2.53,
+   "zero_trade_weeks_pct": 0.0,
+   "n_late_listed": 0,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "MPC",
+     "week": "2018-W04",
+     "ret_adc": 0.6763,
+     "ret_c": 0.6764,
+     "ret_mcap": 0.6069,
+     "implied_shares_chg": -0.0415,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 16220.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.4137,
+    "top3": 0.7846,
+    "hhi": 0.2544,
+    "effective_n": 3.93
+   },
+   "n_eligible_latest_adtv_0.1bn": 7,
+   "n_eligible_latest_adtv_0.2bn": 5,
+   "n_eligible_latest_adtv_0.5bn": 5,
+   "n_eligible_latest_adtv_1bn": 3,
+   "n_eligible_latest_engine_old": 5,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 5,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "fertilizer": {
+   "label": "Phân bón",
+   "n_tickers_basket": 9,
+   "n_tickers": 9,
+   "n_eligible_latest": 6,
+   "price_coverage": {
+    "mean": 0.9995,
+    "last": 1.0,
+    "min": 0.8889
+   },
+   "value_coverage": {
+    "mean": 0.9158,
+    "last": 1.0,
+    "min": 0.6667
+   },
+   "mcap_coverage": {
+    "mean": 0.9974,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 13.943,
+   "zero_trade_weeks_pct": 8.375,
+   "n_late_listed": 0,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "DDV",
+     "week": "2021-W09",
+     "ret_adc": 0.7368,
+     "ret_c": 0.7368,
+     "ret_mcap": 0.6712,
+     "implied_shares_chg": -0.0378,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 7542588.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "NFC",
+     "week": "2021-W42",
+     "ret_adc": 0.4343,
+     "ret_c": 0.4344,
+     "ret_mcap": 0.4344,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 7459.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "NFC",
+     "week": "2025-W17",
+     "ret_adc": 0.6007,
+     "ret_c": 0.6007,
+     "ret_mcap": 0.6007,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 231485.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.4007,
+    "top3": 0.7967,
+    "hhi": 0.2685,
+    "effective_n": 3.72
+   },
+   "n_eligible_latest_adtv_0.1bn": 6,
+   "n_eligible_latest_adtv_0.2bn": 6,
+   "n_eligible_latest_adtv_0.5bn": 6,
+   "n_eligible_latest_adtv_1bn": 5,
+   "n_eligible_latest_engine_old": 6,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 6,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "chloralkali": {
+   "label": "Hóa chất",
+   "n_tickers_basket": 3,
+   "n_tickers": 3,
+   "n_eligible_latest": 3,
+   "price_coverage": {
+    "mean": 0.9993,
+    "last": 1.0,
+    "min": 0.6667
+   },
+   "value_coverage": {
+    "mean": 0.9942,
+    "last": 1.0,
+    "min": 0.6667
+   },
+   "mcap_coverage": {
+    "mean": 0.9971,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 6.335,
+   "zero_trade_weeks_pct": 0.504,
+   "n_late_listed": 0,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 462,
+   "suspicious_jumps": [],
+   "latest_concentration_mcap": {
+    "top1": 0.8204,
+    "top3": 1.0,
+    "hhi": 0.6959,
+    "effective_n": 1.44
+   },
+   "n_eligible_latest_adtv_0.1bn": 3,
+   "n_eligible_latest_adtv_0.2bn": 3,
+   "n_eligible_latest_adtv_0.5bn": 2,
+   "n_eligible_latest_adtv_1bn": 2,
+   "n_eligible_latest_engine_old": 3,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 3,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": true
+  },
+  "sugar": {
+   "label": "Đường",
+   "n_tickers_basket": 5,
+   "n_tickers": 5,
+   "n_eligible_latest": 3,
+   "price_coverage": {
+    "mean": 1.0,
+    "last": 1.0,
+    "min": 1.0
+   },
+   "value_coverage": {
+    "mean": 0.9918,
+    "last": 1.0,
+    "min": 0.8
+   },
+   "mcap_coverage": {
+    "mean": 0.9978,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 4.363,
+   "zero_trade_weeks_pct": 0.821,
+   "n_late_listed": 0,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "KTS",
+     "week": "2023-W16",
+     "ret_adc": 0.4645,
+     "ret_c": 0.4645,
+     "ret_mcap": 0.4645,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 112453.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.5107,
+    "top3": 0.9807,
+    "hhi": 0.4564,
+    "effective_n": 2.19
+   },
+   "n_eligible_latest_adtv_0.1bn": 4,
+   "n_eligible_latest_adtv_0.2bn": 3,
+   "n_eligible_latest_adtv_0.5bn": 2,
+   "n_eligible_latest_adtv_1bn": 2,
+   "n_eligible_latest_engine_old": 3,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 3,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": true
+  },
+  "dairy": {
+   "label": "Sữa",
+   "n_tickers_basket": 5,
+   "n_tickers": 4,
+   "n_eligible_latest": 3,
+   "price_coverage": {
+    "mean": 0.8323,
+    "last": 1.0,
+    "min": 0.5
+   },
+   "value_coverage": {
+    "mean": 0.7635,
+    "last": 0.75,
+    "min": 0.25
+   },
+   "mcap_coverage": {
+    "mean": 0.8306,
+    "last": 1.0,
+    "min": 0.25
+   },
+   "stale_weeks_pct": 17.758,
+   "zero_trade_weeks_pct": 8.231,
+   "n_late_listed": 2,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 462,
+   "suspicious_jumps": [
+    {
+     "ticker": "IDP",
+     "week": "2022-W47",
+     "ret_adc": 0.4474,
+     "ret_c": 0.4474,
+     "ret_mcap": 0.4474,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 3,
+     "vol": 800.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "IDP",
+     "week": "2023-W27",
+     "ret_adc": -0.4905,
+     "ret_c": -0.4905,
+     "ret_mcap": -0.4566,
+     "implied_shares_chg": 0.0665,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 400.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "MCM",
+     "week": "2020-W52",
+     "ret_adc": 0.9048,
+     "ret_c": 0.9048,
+     "ret_mcap": 0.8573,
+     "implied_shares_chg": -0.0249,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 936433.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.8572,
+    "top3": 0.9971,
+    "hhi": 0.7494,
+    "effective_n": 1.33
+   },
+   "n_eligible_latest_adtv_0.1bn": 3,
+   "n_eligible_latest_adtv_0.2bn": 3,
+   "n_eligible_latest_adtv_0.5bn": 2,
+   "n_eligible_latest_adtv_1bn": 2,
+   "n_eligible_latest_engine_old": 3,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 3,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": true
+  },
+  "beer": {
+   "label": "Bia",
+   "n_tickers_basket": 12,
+   "n_tickers": 12,
+   "n_eligible_latest": 2,
+   "price_coverage": {
+    "mean": 0.9949,
+    "last": 1.0,
+    "min": 0.9167
+   },
+   "value_coverage": {
+    "mean": 0.9201,
+    "last": 0.9167,
+    "min": 0.5
+   },
+   "mcap_coverage": {
+    "mean": 0.9928,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 20.108,
+   "zero_trade_weeks_pct": 7.505,
+   "n_late_listed": 1,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "BSH",
+     "week": "2022-W04",
+     "ret_adc": 0.7424,
+     "ret_c": 0.7424,
+     "ret_mcap": 0.7424,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 2800.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "BSP",
+     "week": "2026-W29",
+     "ret_adc": 0.4286,
+     "ret_c": 0.4286,
+     "ret_mcap": 0.4731,
+     "implied_shares_chg": 0.0312,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 155507.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "THB",
+     "week": "2023-W46",
+     "ret_adc": 0.4198,
+     "ret_c": 0.4198,
+     "ret_mcap": 0.4198,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 4,
+     "vol": 2850.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.8483,
+    "top3": 0.956,
+    "hhi": 0.7285,
+    "effective_n": 1.37
+   },
+   "n_eligible_latest_adtv_0.1bn": 2,
+   "n_eligible_latest_adtv_0.2bn": 2,
+   "n_eligible_latest_adtv_0.5bn": 1,
+   "n_eligible_latest_adtv_1bn": 1,
+   "n_eligible_latest_engine_old": 2,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 2,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": true
+  },
+  "livestock": {
+   "label": "Chăn nuôi",
+   "n_tickers_basket": 5,
+   "n_tickers": 5,
+   "n_eligible_latest": 5,
+   "price_coverage": {
+    "mean": 0.6874,
+    "last": 1.0,
+    "min": 0.4
+   },
+   "value_coverage": {
+    "mean": 0.6874,
+    "last": 1.0,
+    "min": 0.4
+   },
+   "mcap_coverage": {
+    "mean": 0.6857,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 2.699,
+   "zero_trade_weeks_pct": 0.0,
+   "n_late_listed": 3,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 419,
+   "suspicious_jumps": [
+    {
+     "ticker": "MML",
+     "week": "2020-W16",
+     "ret_adc": 0.4375,
+     "ret_c": 0.4375,
+     "ret_mcap": 0.4104,
+     "implied_shares_chg": -0.0188,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 265562.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.3383,
+    "top3": 0.7355,
+    "hhi": 0.2333,
+    "effective_n": 4.29
+   },
+   "n_eligible_latest_adtv_0.1bn": 5,
+   "n_eligible_latest_adtv_0.2bn": 5,
+   "n_eligible_latest_adtv_0.5bn": 5,
+   "n_eligible_latest_adtv_1bn": 5,
+   "n_eligible_latest_engine_old": 5,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 5,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": false
+  },
+  "pharma": {
+   "label": "Dược & y tế",
+   "n_tickers_basket": 8,
+   "n_tickers": 7,
+   "n_eligible_latest": 4,
+   "price_coverage": {
+    "mean": 0.9518,
+    "last": 1.0,
+    "min": 0.8571
+   },
+   "value_coverage": {
+    "mean": 0.9515,
+    "last": 1.0,
+    "min": 0.8571
+   },
+   "mcap_coverage": {
+    "mean": 0.9496,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 4.538,
+   "zero_trade_weeks_pct": 0.032,
+   "n_late_listed": 1,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [],
+   "latest_concentration_mcap": {
+    "top1": 0.3721,
+    "top3": 0.6756,
+    "hhi": 0.2165,
+    "effective_n": 4.62
+   },
+   "n_eligible_latest_adtv_0.1bn": 6,
+   "n_eligible_latest_adtv_0.2bn": 4,
+   "n_eligible_latest_adtv_0.5bn": 3,
+   "n_eligible_latest_adtv_1bn": 0,
+   "n_eligible_latest_engine_old": 4,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 4,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": true
+  },
+  "telecom": {
+   "label": "Viễn thông",
+   "n_tickers_basket": 11,
+   "n_tickers": 11,
+   "n_eligible_latest": 4,
+   "price_coverage": {
+    "mean": 0.9589,
+    "last": 1.0,
+    "min": 0.7273
+   },
+   "value_coverage": {
+    "mean": 0.9543,
+    "last": 1.0,
+    "min": 0.6364
+   },
+   "mcap_coverage": {
+    "mean": 0.9567,
+    "last": 1.0,
+    "min": 0.0
+   },
+   "stale_weeks_pct": 7.514,
+   "zero_trade_weeks_pct": 0.471,
+   "n_late_listed": 3,
+   "n_delisted_or_halted": 0,
+   "n_free_float_missing": 0,
+   "n_weeks_with_lt5_priced": 0,
+   "suspicious_jumps": [
+    {
+     "ticker": "ABC",
+     "week": "2018-W35",
+     "ret_adc": 0.5135,
+     "ret_c": 0.5135,
+     "ret_mcap": 0.5129,
+     "implied_shares_chg": -0.0004,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 326788.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "ABC",
+     "week": "2020-W46",
+     "ret_adc": 0.4365,
+     "ret_c": 0.4365,
+     "ret_mcap": 0.3904,
+     "implied_shares_chg": -0.0321,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 871482.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "MFS",
+     "week": "2024-W23",
+     "ret_adc": 0.4699,
+     "ret_c": 0.47,
+     "ret_mcap": 0.4469,
+     "implied_shares_chg": -0.0157,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 609121.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "MFS",
+     "week": "2024-W25",
+     "ret_adc": 0.7775,
+     "ret_c": 0.7775,
+     "ret_mcap": 0.7755,
+     "implied_shares_chg": -0.0011,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 1363176.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "MFS",
+     "week": "2025-W03",
+     "ret_adc": 0.5562,
+     "ret_c": 0.5562,
+     "ret_mcap": 0.5084,
+     "implied_shares_chg": -0.0307,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 2619144.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "POT",
+     "week": "2022-W14",
+     "ret_adc": 0.5948,
+     "ret_c": 0.5947,
+     "ret_mcap": 0.5947,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 147249.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "TTN",
+     "week": "2024-W23",
+     "ret_adc": 0.5725,
+     "ret_c": 0.5726,
+     "ret_mcap": 0.5871,
+     "implied_shares_chg": 0.0093,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 4794781.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VTC",
+     "week": "2020-W02",
+     "ret_adc": 0.4001,
+     "ret_c": 0.4,
+     "ret_mcap": 0.4,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 25079.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VTC",
+     "week": "2022-W12",
+     "ret_adc": 0.5133,
+     "ret_c": 0.4474,
+     "ret_mcap": 0.4474,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 244396.0,
+     "class": "adjusted_ok(c!=adc: c jump differs)"
+    },
+    {
+     "ticker": "VTC",
+     "week": "2025-W48",
+     "ret_adc": 0.5739,
+     "ret_c": 0.5741,
+     "ret_mcap": 0.5741,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 162391.0,
+     "class": "genuine_or_unexplained_move"
+    },
+    {
+     "ticker": "VTC",
+     "week": "2025-W49",
+     "ret_adc": 0.5942,
+     "ret_c": 0.5941,
+     "ret_mcap": 0.5941,
+     "implied_shares_chg": 0.0,
+     "complete": true,
+     "trading_days": 5,
+     "sessions": 5,
+     "vol": 203175.0,
+     "class": "genuine_or_unexplained_move"
+    }
+   ],
+   "latest_concentration_mcap": {
+    "top1": 0.8068,
+    "top3": 0.9837,
+    "hhi": 0.6743,
+    "effective_n": 1.48
+   },
+   "n_eligible_latest_adtv_0.1bn": 8,
+   "n_eligible_latest_adtv_0.2bn": 4,
+   "n_eligible_latest_adtv_0.5bn": 4,
+   "n_eligible_latest_adtv_1bn": 4,
+   "n_eligible_latest_engine_old": 4,
+   "n_eligible_latest_adtv_0.2bn_flat_le_40pct": 4,
+   "eligible_rule": "engine cũ: ≥26 tuần giá, median ADTV13W (val/days) ≥ 0.2 tỷ, tỷ lệ phiên ≥0.8; mã primary_sector; tuần 2026-W49",
+   "low_coverage_flag": true
+  }
+ },
+ "global": {
+  "n_tickers": 300,
+  "n_weeks": 463,
+  "n_complete_weeks": 462,
+  "last_complete_week": "2026-W49",
+  "jump_threshold": 0.4,
+  "n_jumps_total": 103,
+  "n_jumps_by_class": {
+   "genuine_or_unexplained_move": 100,
+   "thin_week_move": 2,
+   "adjusted_ok(c!=adc: c jump differs)": 1
+  },
+  "weekly_stock_returns_adc": {
+   "n": 129614,
+   "n_abs_gt25pct": 724,
+   "n_abs_gt40pct": 103,
+   "n_abs_gt100pct": 0
+  },
+  "mcap": {
+   "price_obs": 129950,
+   "price_obs_without_mcap": 275,
+   "coverage": 0.99788,
+   "note": "mcap lịch sử có theo từng tuần (cuối tuần), dùng được cho cap-weight với trọng số t-1"
+  },
+  "value_zero_or_null_with_price": {
+   "zero": 2172,
+   "null": 0
+  },
+  "benchmark_gap": {
+   "weekly_mean_ew_adc_minus_ew_c_bp": 16.38,
+   "annualized_pp": 8.52,
+   "cw_adc_minus_cw_c_annualized_pp": 10.27,
+   "ew_adc_minus_vnindex_annualized_pp": 7.18,
+   "ew_c_minus_vnindex_annualized_pp": -1.34,
+   "by_year": {
+    "2018": {
+     "ew_adc": -0.0339,
+     "ew_c": -0.1296,
+     "vnindex": -0.1186,
+     "adc_minus_c_pp": 9.57
+    },
+    "2019": {
+     "ew_adc": 0.0663,
+     "ew_c": -0.0166,
+     "vnindex": 0.0795,
+     "adc_minus_c_pp": 8.29
+    },
+    "2020": {
+     "ew_adc": 0.4732,
+     "ew_c": 0.3691,
+     "vnindex": 0.1255,
+     "adc_minus_c_pp": 10.41
+    },
+    "2021": {
+     "ew_adc": 0.9783,
+     "ew_c": 0.818,
+     "vnindex": 0.362,
+     "adc_minus_c_pp": 16.03
+    },
+    "2022": {
+     "ew_adc": -0.3162,
+     "ew_c": -0.3794,
+     "vnindex": -0.3092,
+     "adc_minus_c_pp": 6.32
+    },
+    "2023": {
+     "ew_adc": 0.358,
+     "ew_c": 0.2547,
+     "vnindex": 0.1074,
+     "adc_minus_c_pp": 10.33
+    },
+    "2024": {
+     "ew_adc": 0.1458,
+     "ew_c": 0.0614,
+     "vnindex": 0.1285,
+     "adc_minus_c_pp": 8.44
+    },
+    "2025": {
+     "ew_adc": 0.1194,
+     "ew_c": 0.0347,
+     "vnindex": 0.3566,
+     "adc_minus_c_pp": 8.47
+    },
+    "2026": {
+     "ew_adc": -0.118,
+     "ew_c": -0.1864,
+     "vnindex": -0.0406,
+     "adc_minus_c_pp": 6.84
+    }
+   },
+   "n_weeks": 461
+  },
+  "first_listing_year_counts": {
+   "2018": 258,
+   "2020": 13,
+   "2023": 2,
+   "2021": 9,
+   "2019": 9,
+   "2024": 1,
+   "2026": 4,
+   "2025": 3,
+   "2022": 1
+  },
+  "halted_or_delisted_before_last_week": [
+   [
+    "LTG",
+    "2026-W35"
+   ]
+  ],
+  "tickers_no_price": [],
+  "tickers_lt26_weeks_price": [
+   [
+    "KAI",
+    14
+   ],
+   [
+    "LPS",
+    17
+   ]
+  ],
+  "stale_hi_tickers_gt15pct": [
+   [
+    "UPS",
+    66.7,
+    39
+   ],
+   [
+    "ART",
+    54.6,
+    463
+   ],
+   [
+    "NFC",
+    49.5,
+    463
+   ],
+   [
+    "BSH",
+    46.5,
+    437
+   ],
+   [
+    "TPP",
+    41.0,
+    463
+   ],
+   [
+    "IDP",
+    40.7,
+    307
+   ],
+   [
+    "PHS",
+    39.0,
+    382
+   ],
+   [
+    "DTK",
+    38.4,
+    463
+   ],
+   [
+    "DHB",
+    37.8,
+    463
+   ],
+   [
+    "THB",
+    37.4,
+    463
+   ],
+   [
+    "BSP",
+    30.0,
+    463
+   ],
+   [
+    "BHI",
+    27.3,
+    176
+   ],
+   [
+    "HNM",
+    26.1,
+    463
+   ],
+   [
+    "BSL",
+    25.5,
+    463
+   ],
+   [
+    "SBL",
+    24.6,
+    463
+   ],
+   [
+    "WSS",
+    24.2,
+    463
+   ],
+   [
+    "HBS",
+    24.0,
+    463
+   ],
+   [
+    "BSQ",
+    23.1,
+    463
+   ],
+   [
+    "HHV",
+    22.9,
+    463
+   ],
+   [
+    "TCI",
+    22.7,
+    428
+   ],
+   [
+    "DRG",
+    22.6,
+    363
+   ],
+   [
+    "VIG",
+    21.8,
+    463
+   ],
+   [
+    "CSI",
+    21.6,
+    402
+   ],
+   [
+    "SBS",
+    21.2,
+    463
+   ],
+   [
+    "BRR",
+    20.7,
+    463
+   ],
+   [
+    "BAB",
+    20.3,
+    463
+   ],
+   [
+    "PSI",
+    20.1,
+    463
+   ],
+   [
+    "RTB",
+    19.7,
+    463
+   ],
+   [
+    "HAD",
+    19.4,
+    463
+   ],
+   [
+    "VUA",
+    19.4,
+    252
+   ],
+   [
+    "VTZ",
+    19.2,
+    261
+   ],
+   [
+    "VSF",
+    18.8,
+    447
+   ],
+   [
+    "HND",
+    18.4,
+    463
+   ],
+   [
+    "APS",
+    17.9,
+    463
+   ],
+   [
+    "HAC",
+    17.9,
+    463
+   ],
+   [
+    "HRC",
+    17.7,
+    463
+   ],
+   [
+    "VTC",
+    16.8,
+    463
+   ],
+   [
+    "TNC",
+    16.6,
+    463
+   ],
+   [
+    "BLI",
+    16.4,
+    463
+   ],
+   [
+    "TVN",
+    16.0,
+    463
+   ],
+   [
+    "HVT",
+    15.8,
+    463
+   ],
+   [
+    "SSC",
+    15.8,
+    463
+   ]
+  ],
+  "zero_trade_hi_tickers_gt10pct": [
+   [
+    "ART",
+    45.1,
+    463
+   ],
+   [
+    "NFC",
+    40.4,
+    463
+   ],
+   [
+    "BSH",
+    35.0,
+    437
+   ],
+   [
+    "UPS",
+    33.3,
+    39
+   ],
+   [
+    "DHB",
+    31.5,
+    463
+   ],
+   [
+    "DTK",
+    27.0,
+    463
+   ],
+   [
+    "IDP",
+    26.7,
+    307
+   ],
+   [
+    "HHV",
+    18.4,
+    463
+   ],
+   [
+    "PHS",
+    16.5,
+    382
+   ],
+   [
+    "TPP",
+    16.0,
+    463
+   ],
+   [
+    "BSP",
+    15.1,
+    463
+   ],
+   [
+    "CSI",
+    13.7,
+    402
+   ],
+   [
+    "DRG",
+    13.2,
+    363
+   ],
+   [
+    "TCI",
+    13.1,
+    428
+   ],
+   [
+    "THB",
+    12.1,
+    463
+   ],
+   [
+    "BRR",
+    11.9,
+    463
+   ],
+   [
+    "RTB",
+    10.8,
+    463
+   ],
+   [
+    "TNC",
+    10.6,
+    463
+   ]
+  ],
+  "free_float": {
+   "n": 300,
+   "point_in_time": false,
+   "missing": []
+  },
+  "survivorship": {
+   "basket_is_current_list": true,
+   "delisted_in_data": 1,
+   "note": "Rổ 300 mã là danh sách hiện tại; mã đã hủy niêm yết/sáp nhập không có trong dữ liệu => sai lệch sống sót (thường làm lợi suất ngành bị thổi phồng, đặc biệt tuần lịch sử xa)."
+  },
+  "jump_filter_test": {
+   "note": "Số bước nhảy |ret tuần|>40% còn lại sau lọc eligibility tại t-1",
+   "results": {
+    "engine_old_0.2bn": {
+     "surviving": 31,
+     "of": 103
+    },
+    "0.5bn": {
+     "surviving": 25,
+     "of": 103
+    },
+    "1bn": {
+     "surviving": 23,
+     "of": 103
+    },
+    "0.2bn+flat<=0.4": {
+     "surviving": 28,
+     "of": 103
+    }
+   }
+  },
+  "adc_vs_c": {
+   "conclusion": "adc là giá điều chỉnh (cổ tức tiền + chia tách/thưởng) nhất quán: 2560 tuần-mã có hệ số adc/c đổi >1%, 179 tuần >30% (sự kiện quyền). Trong 103 tuần-mã |ret_adc|>40%, 102 có ret_c≈ret_adc (biến động giá thật, không phải corporate action chưa điều chỉnh), 1 (VTC 2022-W12) c≠adc do điều chỉnh. Không phát hiện bước nhảy nghi corporate action chưa điều chỉnh (shares ngầm định mcap/c không đổi tại các tuần nhảy, trừ UPS 2026-W13 shares -13% ở mã mới niêm yết).",
+   "implied_shares_jumps_gt25pct": 343,
+   "implied_shares_jump_reversals_1w": [
+    "ACV 2025-W28/29",
+    "DHB 2021-W24/25",
+    "HNM 2020-W25/26",
+    "IDP 2022-W45/46",
+    "VSF 2019-W50/51",
+    "VUA 2026-W01/02"
+   ],
+   "adc_ne_c_at_last_complete_week_tickers": [
+    "BID",
+    "DPR",
+    "FOX",
+    "MSB",
+    "PRE",
+    "TV2",
+    "VAF",
+    "VHC"
+   ],
+   "adc_ne_c_note": "adc lùi hệ số cho sự kiện có ex-date trong tuần chưa hoàn thành 2026-W50 (vd DPR 0.5x); tỷ suất chỉ dùng tỷ số adc nên không ảnh hưởng, nhưng không so mức adc với c/giá niêm yết."
+  },
+  "jump_by_year": {
+   "2018": 10,
+   "2019": 10,
+   "2020": 20,
+   "2021": 30,
+   "2022": 10,
+   "2023": 9,
+   "2024": 4,
+   "2025": 5,
+   "2026": 5
+  },
+  "jump_stats": {
+   "n": 103,
+   "one_week_reversal_gt25pct_next_week": 11,
+   "within_4w_of_first_price": 12,
+   "thin_week_sessions_le2": 2,
+   "negative": 1,
+   "positive": 102,
+   "winsorize_40pct_effect": {
+    "ew_cum_raw": 2.154,
+    "ew_cum_winsor40": 1.997,
+    "max_weekly_diff_bp": 28.5
+   }
+  },
+  "universe_by_year_end": {
+   "2018-W52": {
+    "priced": 258,
+    "adtv_ge_0.5bn": 185
+   },
+   "2019-W52": {
+    "priced": 267,
+    "adtv_ge_0.5bn": 185
+   },
+   "2020-W52": {
+    "priced": 279,
+    "adtv_ge_0.5bn": 221
+   },
+   "2021-W51": {
+    "priced": 289,
+    "adtv_ge_0.5bn": 271
+   },
+   "2022-W51": {
+    "priced": 290,
+    "adtv_ge_0.5bn": 249
+   },
+   "2023-W52": {
+    "priced": 292,
+    "adtv_ge_0.5bn": 246
+   },
+   "2024-W52": {
+    "priced": 293,
+    "adtv_ge_0.5bn": 246
+   },
+   "2025-W52": {
+    "priced": 296,
+    "adtv_ge_0.5bn": 255
+   },
+   "2026-W49": {
+    "priced": 299,
+    "adtv_ge_0.5bn": 240
+   }
+  },
+  "eligible_latest_total": {
+   "adtv>=0.1bn": 268,
+   "0.2bn": 253,
+   "0.5bn": 239,
+   "1bn": 220,
+   "note": "tính trên 300 mã, daily-ADTV, 26w history chưa áp (≥13w)"
+  },
+  "look_ahead_old_engine": {
+   "ok": [
+    "Trọng số CW dùng mcap t-1; EW/CW chỉ lấy mã elig[t-1] cho lợi suất tuần t",
+    "Eligibility ADTV/session ratio chỉ dùng cửa sổ ≤t",
+    "Tuần chưa hoàn thành (t>Lc) loại",
+    "Fundamental lag 60 ngày (giả định)"
+   ],
+   "risks": [
+    "Free-float là snapshot 2026-12-10 áp cho toàn lịch sử (look-ahead nhẹ + không PIT)",
+    "Rổ ngành và primary_sector là danh sách hiện tại (survivorship + hindsight phân loại)",
+    "Không có bộ lọc giá đứng yên (stale): chỉ có session ratio ≥0.8",
+    "Engine cũ dùng members (rổ đầy đủ, mã thuộc nhiều ngành) cho EW/CW nhưng primary cho dòng tiền: hai tập khác nhau",
+    "Điều chỉnh adc hồi tố theo ngày tải: chỉ an toàn khi dùng tỷ số adc[t]/adc[t-1]; mức adc/MA dùng cửa sổ ngắn cũng ổn"
+   ]
+  },
+  "benchmark_note": "VN-Index là price index; adc gồm điều chỉnh cổ tức tiền và chia tách/thưởng. Đo trên dữ liệu: EW(adc) - EW(c) = +8.5 điểm %/năm (6.3–16.0 theo năm), CW +10.3 điểm %/năm; EW(adc) - VN-Index = +7.2 điểm %/năm, EW(c) - VN-Index = -1.3 điểm %/năm. Chênh adc-c gộp cả cổ tức tiền lẫn điều chỉnh quyền (c chưa điều chỉnh nên giảm cơ học ở ngày ex-quyền); dữ liệu này không tách riêng được phần cổ tức. Hệ quả: excess return của ngành (adc) so với VN-Index (price) bị thổi phồng một phần bằng cổ tức, phần còn lại là khác biệt EW vs CW + rổ 300 mã. Cần benchmark EW-universe adc cùng cơ sở."
+ },
+ "recommendations": [
+  {
+   "id": "R1",
+   "priority": "high",
+   "action": "Dùng adc cho mọi tính toán lợi suất; không dùng c. Không cần loại mã do corporate action chưa điều chỉnh (không phát hiện)."
+  },
+  {
+   "id": "R2",
+   "priority": "high",
+   "action": "Benchmark kép: VN-Index (price) và EW-universe adc (cùng cơ sở, 300 mã, elig t-1). Excess vs VN-Index gắn nhãn \"VN-Index là price index; ngành gồm cổ tức và điều chỉnh quyền\"."
+  },
+  {
+   "id": "R3",
+   "priority": "high",
+   "action": "Winsorize lợi suất cổ phiếu tuần ở ±40% (hoặc ±35%) trước khi gộp EW (103 quan sát; ảnh hưởng tối đa 28.5bp/tuần, EW tích lũy 215%→200%). Với CW/capped đã bị giới hạn bởi trọng số nhưng vẫn winsorize cho nhất quán. Gắn cờ list jump trong strength-data-audit.json by_sector.suspicious_jumps."
+  },
+  {
+   "id": "R4",
+   "priority": "high",
+   "action": "Eligibility tại t-1: ADTV13W median ≥0.5 tỷ (daily-ADTV) + tỷ lệ phiên ≥0.8 + ≥26 tuần giá + tỷ lệ tuần giá đứng yên 13W ≤40%. Lọc này loại 78/103 bước nhảy (còn 25 ở 0.5 tỷ; 23 ở 1 tỷ) — phần còn lại là biến động thật của mã thanh khoản đủ, giữ lại + winsorize."
+  },
+  {
+   "id": "R5",
+   "priority": "medium",
+   "action": "Gắn cờ low_coverage khi n_eligible<5: chloralkali (3), dairy (3), auto (3), sugar (3 ở 0.2bn), beer (2), pharma (0 ở 1bn), telecom (4); và n_eligible<3 khi dùng 0.5 tỷ: beer (1), sugar (2). Chưa đủ ổn định cho percentile — reliability=insufficient/low, không loại khỏi bảng."
+  },
+  {
+   "id": "R6",
+   "priority": "medium",
+   "action": "Concentration: top1 >50% ở steel 88%, auto 90%, re 74%, rubber 83%, beer 85%, dairy 86%, chloralkali 82%, telecom 81%, materials 60% (mcap cuối). Capped 25% không khả thi khi n<4 (cap=max(cap,1/n)); gắn cờ cap_infeasible và dùng EW làm chỉ số chính cho các ngành này hoặc ghi rõ."
+  },
+  {
+   "id": "R7",
+   "priority": "medium",
+   "action": "mcap: phủ 99.79% quan sát có giá, theo tuần (PIT cuối tuần) — đủ cho cap-weight theo mcap t-1. 275 quan sát thiếu mcap (mỗi mã 1 tuần ~ tuần đầu): loại khỏi CW tuần đó, không điền. 6 cặp tuần shares ngầm định nhảy rồi đảo (ACV 2025-W28/29, DHB 2021-W24/25, HNM 2020-W25/26, IDP 2022-W45/46, VSF 2019-W50/51, VUA 2026-W01/02): nghi mcap sai 1 tuần, cân nhắc dùng min(mcap[t-1], mcap[t-2]) hoặc cờ."
+  },
+  {
+   "id": "R8",
+   "priority": "medium",
+   "action": "Free-float chỉ là snapshot: FFMCW ghi \"not point-in-time\"; kiểm tra độ nhạy (FFMCW vs MCW) và ưu tiên MCW capped làm chỉ số chính nếu ff gây lệch lớn. Không dùng ff làm bộ lọc lịch sử."
+  },
+  {
+   "id": "R9",
+   "priority": "medium",
+   "action": "Survivorship: rổ là danh sách hiện tại 300 mã (chỉ LTG ngừng giao dịch từ 2026-W35 còn trong dữ liệu). Ghi limitation trên UI; không diễn giải backtest như hiệu suất thực thi. Lịch sử 2018–2019 chỉ có 258/267 mã có giá (185 mã ADTV≥0.5 tỷ), sau 2021 ~270–290."
+  },
+  {
+   "id": "R10",
+   "priority": "low",
+   "action": "Mã cần cờ stale (≥15% tuần giá đứng yên và ≥26 tuần): UPS 67%, ART 55%, NFC 50%, BSH 47%, TPP 41%, IDP 41%, PHS 39%, DTK 38%, DHB 38%, THB 37%, BSP 30% ... (42 mã, xem global.stale_hi_tickers_gt15pct); zero_trade >10%: ART 45%, NFC 40%, BSH 35%, UPS 33%, DHB 32%, DTK 27%, IDP 27% (18 mã). Phần lớn bị loại sẵn bởi eligibility 0.5 tỷ."
+  },
+  {
+   "id": "R11",
+   "priority": "low",
+   "action": "Mã niêm yết muộn (KAI 14 tuần, LPS 17 tuần giá; UPS 39 tuần): loại tự động bởi ≥26 tuần lịch sử. 42 mã có first_date >2018 (xem first_listing_year_counts): tuần đầu tiên có thể có biên độ giá rộng → bỏ tuần ≤4 sau niêm yết (12/103 bước nhảy nằm ở đây)."
+  },
+  {
+   "id": "R12",
+   "priority": "low",
+   "action": "Tuần có ≤2 phiên (11 tuần) và tuần nghỉ lễ 3-4 phiên (37 tuần): lợi suất tuần vẫn hợp lệ, nhưng ADTV phải chia theo days (đã làm trong engine cũ); không tính turnover tuần thô."
+  },
+  {
+   "id": "R13",
+   "priority": "low",
+   "action": "val=0 nhưng giá có (2172 quan sát) và 23 quan sát val=0 trong khi sessions>0: coi là không giao dịch, trong ADTV giữ 0 (không null) để median phản ánh thanh khoản thật; value_coverage trong tính toán dùng val>0."
+  }
+ ]
+}

@@ -1013,3 +1013,9 @@ Tab lớn Tài chính ngành của mọi ngành (trừ Ngân hàng, Chứng kho�
   - Tín hiệu là exploratory, không trình bày như khuyến nghị hay edge đã kiểm chứng.
 - Thêm ngành mới: thêm vào site-nav, thêm mã vào `data/sector-intel/baskets-extra.json` và `free-float.json`, rồi chạy pipeline. Trang mới nào cũng phải thêm vào `PAGES` của `scripts/prepare_release.py`.
 - Nơi chạy cập nhật: máy có IP Việt Nam (nguồn chặn IP nước ngoài), lịch thứ Sáu 16:15 và thứ Bảy 08:30 (xem `scripts/SECTOR_INTEL_UPDATE.md`).
+- Sector Strength Percentile Heatmap (tab Sector-Intelligence):
+  - File: `data/sector-intel/index-variants.json`, `strength.json`, `strength-forward.json`, `strength-backtest.json`, `strength-insights.json` (+ `.js`); phương pháp, giới hạn và kết luận backtest ở `STRENGTH-METHODOLOGY.md`; tài liệu nghiên cứu/kiểm toán: `STRENGTH-RESEARCH.md`, `STRENGTH-DATA-AUDIT.md`, `STRENGTH-STAT-REVIEW.md`, `STRENGTH-QA.md`. Pipeline: `index_variants -> strength -> strength_backtest -> strength_insights` (chạy trong `update_sector_intel.sh`).
+  - Model chính thức tạm thời: A (100% RS) + EMA3; Trading Activity chỉ là indicator xác nhận, không vào composite. Backtest không đạt ý nghĩa thống kê sau Holm và OOS không xác nhận: không trình bày như edge hay khuyến nghị; percentile không phải xác suất tăng giá.
+  - Không fabricate: thiếu dữ liệu = `null` hiển thị "–", không 0, không nội suy, không tự phân bổ lại trọng số; mọi con số trên UI/tooltip/insight phải đọc từ JSON.
+  - Chỉ dùng tuần đã hoàn thành (`complete=true`) cho lịch sử, percentile và backtest; forward return chưa đủ kỳ = null.
+  - Giữ hiển thị giới hạn: free-float snapshot không PIT, rổ hiện tại (survivorship), VN-Index là price index.

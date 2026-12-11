@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Cập nhật Sector Intelligence sau phiên: weekly (gia tăng) -> valuation_extra (nếu có) -> engine -> test -> sanity.
+"""Cập nhật Sector Intelligence sau phiên: weekly (gia tăng) -> valuation_extra (nếu có) -> engine -> test
+-> Sector Strength (index-variants -> strength -> backtest -> insights -> test) -> sanity.
 Sao lưu data/sector-intel trước khi chạy; nếu bất kỳ bước/sanity nào lỗi thì khôi phục bản tốt. Không git.
 Dùng: python scripts/update_sector_intel.py [--no-fetch] [--skip-tests]
 Mã thoát: 0 ok, 1 lỗi (đã khôi phục), 2 cấu hình.
@@ -35,6 +36,39 @@ def has_nan(o, path="", out=None):
         for i, v in enumerate(o):
             has_nan(v, f"{path}[{i}]", out)
     return out
+
+
+STRENGTH_STEPS = [
+    ("scripts/build_sector_index_variants.py", "5/9 index variants"),
+    ("scripts/build_sector_strength.py", "6/9 strength"),
+    ("scripts/build_sector_strength_backtest.py", "7/9 strength backtest"),
+    ("scripts/build_sector_strength_insights.py", "8/9 strength insights"),
+]
+STRENGTH_TESTS = [
+    "tests/si-index-variants.test.py",
+    "tests/si-strength.test.py",
+    "tests/si-strength-backtest.test.py",
+]
+STRENGTH_OUT = ["index-variants.json", "index-variants.js", "strength.json", "strength.js", "strength-forward.json",
+                "strength-backtest.json", "strength-backtest.js", "strength-insights.json", "strength-insights.js"]
+
+
+def strength_sanity(last_ok):
+    errs = []
+    for f in STRENGTH_OUT:
+        if not (SI / f).exists() or (SI / f).stat().st_size == 0:
+            errs.append(f"thiếu/rỗng {f}")
+    if errs:
+        return errs
+    lcw = last_ok[-1]["id"] if last_ok else None
+    for f in ("index-variants.json", "strength.json", "strength-backtest.json", "strength-insights.json"):
+        o = load(SI / f)
+        if o.get("last_complete_week") != lcw:
+            errs.append(f"{f}: last_complete_week {o.get('last_complete_week')} != {lcw}")
+        bad = has_nan(o)
+        if bad:
+            errs.append(f"{f}: {len(bad)} giá trị NaN/Inf, vd {bad[:2]}")
+    return errs
 
 
 def sanity(old_weeks):
@@ -118,16 +152,22 @@ def main():
     except Exception:
         pass
     try:
-        run(["scripts/build_sector_weekly.py", *(["--no-fetch"] if a.no_fetch else [])], "1/4 weekly")
+        run(["scripts/build_sector_weekly.py", *(["--no-fetch"] if a.no_fetch else [])], "1/9 weekly")
         extra = ROOT / "scripts" / "build_sector_valuation_extra.py"
         if extra.exists():
-            run([extra], "2/4 valuation extra")
+            run([extra], "2/9 valuation extra")
         else:
-            print("\n== 2/4 valuation extra: bỏ qua (chưa có script)")
-        run(["scripts/build_sector_intel.py"], "3/4 engine")
+            print("\n== 2/9 valuation extra: bỏ qua (chưa có script)")
+        run(["scripts/build_sector_intel.py"], "3/9 engine")
         if not a.skip_tests:
-            run(["tests/sector-intel.test.py"], "4/4 test")
+            run(["tests/sector-intel.test.py"], "4/9 test")
+        for script, label in STRENGTH_STEPS:
+            run([script], label)
+        if not a.skip_tests:
+            for t in STRENGTH_TESTS:
+                run([t], "9/9 test " + Path(t).name)
         errs, wk, si, last_ok = sanity(old_weeks)
+        errs += strength_sanity(last_ok)
         if errs:
             raise RuntimeError("sanity thất bại:\n - " + "\n - ".join(errs))
         dq = write_data_quality(wk, si, last_ok)
