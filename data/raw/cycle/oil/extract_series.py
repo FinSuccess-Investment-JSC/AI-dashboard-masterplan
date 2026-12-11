@@ -115,7 +115,7 @@ for k, id, label in [('lng_japan', 'lng_japan_usd', 'Giá LNG nhập khẩu Nh�
 
 # 10 Giá khí nội địa (bản tin PGV) ------------------------------------------------
 pg = R('data/gas/pgv_gas.json')['records']
-save('pgv_domestic_gas_price', [dict(p=r['period'], v=r['domestic_gas_price_usd_mmbtu'], known=r['publication_date']) for r in pg if r['domestic_gas_price_usd_mmbtu'] is not None],
+save('pgv_domestic_gas_price', [dict(p=r['period'], v=r['domestic_gas_price_usd_mmbtu'], known=((r.get('field_source') or {}).get('domestic_gas_price_usd_mmbtu') or {}).get('publication_date') or r['publication_date']) for r in pg if r['domestic_gas_price_usd_mmbtu'] is not None],
      label='Giá khí nội địa cấp cho Phú Mỹ (bản tin EVNGENCO3)', unit='USD/MMBtu', freq='M', source='EVNGENCO3 (PGV) bản tin nhà đầu tư',
      source_url='https://www.genco3.com/', definition='Giá khí nội địa theo bản tin tháng của PGV; không phải giá bán trung bình của PV GAS.',
      role='lagging', direction=1, transform_hint='level', publication_lag_days=16, status='partial', origin='data/gas/pgv_gas.json',

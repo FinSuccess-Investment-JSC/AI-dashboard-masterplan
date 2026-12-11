@@ -275,7 +275,7 @@ const PICT = [
   // Bảng dự án dau-khi-19 → timeline #up-projects; chart năm dau-khi-15 + tháng #chVnOutputM → hai thẻ #up-oil, #up-gas (Tháng/Quý/Năm/YTD/TTM/Mùa vụ, YoY; app/oil-output.js);
   // bốn thẻ thị trường giàn → hai cụm #rig-supply, #rig-perf (app/pvd-rigs.js); #chExpCrude → #up-export (app/oil-upstream.js). Thẻ cũ không xóa, vào details.of-rest ẩn.
   {k: 'upstream', t: 'Thượng nguồn VN', goal: 'Dự án dầu khí mới, sản lượng khai thác dầu và khí trong nước, dịch vụ khoan và xuất khẩu dầu thô.',
-    kpis: [['old', 'Khai thác PVN'], ['cus', 'exp_crude', 'Xuất khẩu dầu thô']],
+    kpis: [['old', 'Khai thác dầu thô'], ['cus', 'exp_crude', 'Xuất khẩu dầu thô']],
     asof: {cus: ['exp_crude'], nso: ['crude_output', 'gas_output']},
     flow: [['inv', 'Dự án & đầu tư', 'Dự án dầu khí mới, mốc dòng dầu, dòng khí đầu tiên'], ['prod', 'Khai thác', 'Sản lượng dầu thô và khí tự nhiên trong nước'], ['rig', 'Dịch vụ khoan', 'Lịch hợp đồng giàn PVD, thị trường giàn quốc tế'], ['out', 'Đầu ra dầu thô', 'Xuất khẩu dầu thô']],
     items: [
@@ -1055,7 +1055,13 @@ function outlook() {
     ['Giá dầu và cân đối cung cầu 2027', [br && `Brent ${dm(br.date)}: ${nfv(br.value, 1)} USD/thùng, ${sg(brY)}% so cùng kỳ`,
         cFar && `WTI kỳ hạn ${cFar.maturity.slice(5)}/${cFar.maturity.slice(0, 4)}: ${nfv(cFar.value, 1)} USD/thùng`,
         ...wb.map(r => `EIA STEO ${r.year}${r.estimate ? ' (dự báo)' : ''}: ${r.balance >= 0 ? 'dư' : 'thiếu'} ${nfv(Math.abs(r.balance), 2)} triệu thùng/ngày`)],
-      'Giá dầu cao đang đỡ giá bán khí (neo giá dầu) và dòng tiền thượng nguồn; nhưng giá kỳ hạn xa thấp hơn giá giao ngay và EIA dự báo dư cung — rủi ro giảm giá dầu cho GAS, PVS, PVD nếu dư cung thành hiện thực.',
+      (() => {  // Quan sát có số -> hàm ý; hướng đường cong và dư/thiếu lấy từ cùng số liệu động; hệ số kiểm định lấy từ tab Chu kỳ khi đã nạp.
+        const vi = (window.SECTOR_CYCLE?.oil?.validation?.items || []).find(x => x.indicator === 'brent_usd' && x.view === 'upstream' && x.target === 'revenue_yoy');
+        const vr = vi ? ` (kiểm định tab Chu kỳ: tương quan Brent với doanh thu nhóm thượng nguồn r = ${nfv(vi.corr, 3)}, ${vi.verdict === 'supported' ? 'có ủng hộ' : 'chưa đủ bằng chứng'})` : '';
+        const b0 = wb.at(-1), cv = br && cFar ? (cFar.value < br.value ? 'thấp hơn' : 'cao hơn') : null;
+        const bal = b0 ? (b0.balance >= 0 ? `EIA dự báo dư cung ${b0.year}, áp lực giảm giá dầu nếu thành hiện thực` : `EIA dự báo thiếu cung ${b0.year}, đỡ giá dầu`) : '';
+        return `Giá dầu truyền nhanh vào doanh thu PLX, BSR. Doanh thu PVD, PVS đi theo backlog và giá thuê giàn nhiều quý${vr}, nên giá dầu cao chưa đủ để suy ra lợi nhuận thượng nguồn.${cv ? ` WTI kỳ hạn xa ${cv} giao ngay` : ''}${bal ? `${cv ? '; ' : ' '}${bal}` : ''}.`;
+      })(),
       'EIA STEO kỳ tới, tồn kho Mỹ hằng tuần', ['mt2', 'crude'], 'Dầu thô toàn cầu'],
     ['Biên lọc dầu và giá bán lẻ từ 2027', [ck && `Crack dầu diesel Singapore ${dm(ck.date)}: ${nfv(ck.gasoil_crack, 1)} USD/thùng; xăng: ${nfv(ck.gasoline_crack, 1)} USD/thùng`,
         rf && `Giá bán lẻ ${dm(rf.date)}: E10 RON95 ${nfv(rf.ron95)} đ/lít, diesel ${nfv(rf.diesel)} đ/lít`, 'Thuế BVMT 0 đồng và miễn GTGT xăng dầu hết 31/12/2026'],
@@ -1070,6 +1076,7 @@ function outlook() {
     + `<p class="pw-src ol3-src">Nguồn: EIA (Brent, STEO), Yahoo Finance (WTI kỳ hạn, JKM; không chính thức), KNOC Opinet (crack Singapore), Petrolimex (giá bán lẻ); văn bản ở Bức tranh ngành › 07 Chính sách. Số lấy từ cùng chuỗi dữ liệu với chart trên trang.</p>`;
   body.querySelectorAll(':scope > .of-gap').forEach(g => g.remove());
   body.prepend(box);
+  if (!window.SECTOR_CYCLE?.oil) { const again = () => { if (window.SECTOR_CYCLE?.oil && body.contains(box)) { box.remove(); outlook(); } }; document.readyState === 'complete' ? setTimeout(again, 1500) : addEventListener('load', again, {once: true}); }  // dữ liệu chu kỳ nạp sau cùng: dựng lại thẻ để có hệ số kiểm định
   box.addEventListener('click', e => { const a = e.target.closest('a[data-ol-key]'); if (!a) return; e.preventDefault(); window.OilFrame?.go(a.dataset.olKey, a.dataset.olSub, null, true); window.scrollTo({top: 0, behavior: 'smooth'}); });
   if (!$('#ol3-style')) { const st = el('style'); st.id = 'ol3-style'; st.textContent = `.ol3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ol3-c{padding:16px}.ol3-c h4{display:flex;gap:8px;align-items:center;margin:0 0 10px;font:700 15px/1.3 Inter,sans-serif;color:#1F2A5C}.ol3-c h4 span{flex:none;width:24px;height:24px;border-radius:50%;background:#2938A8;color:#fff;display:grid;place-items:center;font-size:12.5px}
 .ol3-num{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;padding:10px;border-radius:8px;background:#F6F8FE}.ol3-num span{font:600 13px/1.45 Inter,sans-serif;color:#2938A8}.ol3-c p{font-size:13.5px;line-height:1.55;margin:0 0 8px}.ol3-next{color:#6B7392}.ol3-src{grid-column:1/-1;margin:0}@media(max-width:900px){.ol3{grid-template-columns:1fr}}`; document.head.append(st); }

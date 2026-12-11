@@ -122,7 +122,7 @@ function kpis() {
     const dAbs = (v, d = 0) => fin(v[i]) && fin(v[i - 4]) ? v[i] - v[i - 4] : null;
     // 28/11/2026: bỏ ô Doanh thu (cộng dọc chuỗi có trùng), XDCB dở dang (2% tổng tài sản), Nợ vay ròng/EBITDA (âm vì ngành giữ tiền ròng).
     g.innerHTML = [
-      tile('LNST TTM nhóm đã chọn', nf(npat.values[i]), 'tỷ đ', null, `${sg(ch(0, 'npat'))}% so cùng kỳ`, npat.cov[i], npat.values),
+      tile('LNST hợp nhất TTM nhóm đã chọn', nf(npat.values[i]), 'tỷ đ', null, `${sg(ch(0, 'npat'))}% so cùng kỳ`, npat.cov[i], npat.values),
       tile('ROE TTM', nf(roe.values[i], 1), '%', null, `${sg(dAbs(roe.values))} đ.p. so cùng kỳ`, roe.cov[i], roe.values, 'LNST ÷ VCSH bình quân'),
       tile('Tiền ròng', nf(nc.values[i]), 'tỷ đ', null, `${sg(dAbs(nc.values), 0)} tỷ đ so cùng kỳ`, nc.cov[i], nc.values, 'tiền + đầu tư ngắn hạn − nợ vay'),
       tile('Hàng tồn kho', nf(inv.values[i]), 'tỷ đ', null, `${sg(ch(0, 'inventory', 'q'))}% so cùng kỳ`, inv.cov[i], inv.values),
@@ -153,7 +153,7 @@ function s71() {
     else if (v1 === 'yoy') chart(c1.host, 'dk-fin-pnl-yoy', b.labels, b.groups.map(g => ({name: g.label, color: g.color, values: growth(m1, sel(), S.mode).groups.find(z => z.id === g.id)?.values || []})), {unit: '%', digits: 1, zeroBase: false});
     else { const tot = b.labels.map((_, i) => b.groups.reduce((a, g) => a + (fin(g.values[i]) ? g.values[i] : 0), 0)), neg = b.labels.map((_, i) => b.groups.some(g => fin(g.values[i]) && g.values[i] < 0));
       chart(c1.host, 'dk-fin-pnl-share', b.labels, b.groups.map(g => ({name: g.label, color: g.color, values: g.values.map((v, i) => fin(v) && tot[i] > 0 && !neg[i] ? v / tot[i] * 100 : null)})), {unit: '%', digits: 1, native: 'stack', stackable: true}); }
-    foot(c1, `${name} ${modeName(S.mode)}; EBIT = LN gộp − CP bán hàng − CP QLDN; EBITDA = EBIT + khấu hao (LCTT)${v1 === 'share' ? '; tỷ trọng để trống ở kỳ có nhóm lỗ' : ''}${m1 === 'revenue' ? '; doanh thu cộng dọc chuỗi có trùng (BSR bán cho PLX, OIL)' : ''}; ${covNote(b.groups.reduce((a, g) => a.map((x, i) => x + g.cov[i]), b.labels.map(() => 0)), sel().length, b.labels.length - 1)}`); }
+    foot(c1, `${name}${m1 === 'npat' ? ' hợp nhất (gồm lợi ích CĐKKS; tab Chu kỳ và định giá dùng LNST cổ đông công ty mẹ)' : ''} ${modeName(S.mode)}; EBIT = LN gộp − CP bán hàng − CP QLDN; EBITDA = EBIT + khấu hao (LCTT)${v1 === 'share' ? '; tỷ trọng để trống ở kỳ có nhóm lỗ' : ''}${m1 === 'revenue' ? '; doanh thu cộng dọc chuỗi có trùng (BSR bán cho PLX, OIL)' : ''}; ${covNote(b.groups.reduce((a, g) => a.map((x, i) => x + g.cov[i]), b.labels.map(() => 0)), sel().length, b.labels.length - 1)}`); }
   renders.push(draw1);
   // Chart "Chu kỳ lợi nhuận theo khâu" bỏ 25/11/2026 (trùng chart doanh thu và lợi nhuận ở trên).
   // Chart thác nước "đóng góp vào thay đổi LNST" bỏ 25/11/2026 theo yêu cầu người dùng.
