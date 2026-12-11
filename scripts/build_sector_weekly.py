@@ -194,7 +194,7 @@ def parse_nav() -> tuple:
     txt = (DATA / 'site-nav.js').read_text(encoding='utf-8')
     order, labels, group_of = [], {}, {}
     group = None
-    for m in re.finditer(r"\{\s*(?:key:\s*'([^']+)',\s*)?label:\s*'([^']+)'(,\s*children:)?", txt):
+    for m in re.finditer(r"\{\s*(?:key:\s*'([^']+)',\s*)?label:\s*'([^']+)'(?:,\s*icon:\s*'[^']*')?(,\s*children:)?", txt):
         key, label, has_children = m.group(1), m.group(2), m.group(3)
         if has_children:
             group = label
@@ -230,6 +230,18 @@ def baskets() -> dict:
         for k, b in json.loads(extra.read_text(encoding='utf-8')).get('baskets', {}).items():
             if k not in out and b.get('tickers'):
                 out[k] = list(dict.fromkeys(b['tickers']))
+    # Mã bổ sung theo phân ngành ICB của Widata (data/sector-intel/icb-map/*.json, scripts/fetch_sector_icb.py):
+    # nối thêm vào sau rổ dashboard, không bỏ mã nào của rổ gốc. Chỉ nhận mã có trong danh sách niêm yết đã tải.
+    listed = set()
+    lp = DATA / 'raw' / 'sector-intel' / 'icb' / 'stocks.json'
+    if lp.exists():
+        listed = {r['code'] for r in json.loads(lp.read_text(encoding='utf-8')).get('data', [])}
+    for f in sorted((OUT_DIR / 'icb-map').glob('*.json')):
+        for k, rows in json.loads(f.read_text(encoding='utf-8')).get('sectors', {}).items():
+            if k not in out:
+                continue
+            add = [r['t'] for r in rows if r.get('t') and (not listed or r['t'] in listed)]
+            out[k] = list(dict.fromkeys(out[k] + add))
     return out
 
 
@@ -465,9 +477,15 @@ def main(argv: list) -> int:
     fg = {t: load_cache('foreign', t)['rows'] for t in tickers}
     mc = {t: load_cache('mcap', t)['rows'] for t in tickers}
     ix = {s: load_cache('index', s)['rows'] for s in INDICES}
-    sess = set()
+    # Phiên thị trường: ngày chỉ số sàn có dữ liệu, hoặc ngày có ít nhất MIN_SESSION_TICKERS mã thực sự giao dịch
+    # (khối lượng > 0). Một vài dòng giá lẻ vào ngày nghỉ (vd. BCF 31/01/2022, nghỉ Tết) không tạo ra tuần giả.
+    cnt = {}
     for t in tickers:
-        sess |= {d for d, r in px[t].items() if (r[5] or 0) + (r[7] or 0) > 0 or r[3] is not None}
+        for d, r in px[t].items():
+            if (r[5] or 0) + (r[7] or 0) > 0:
+                cnt[d] = cnt.get(d, 0) + 1
+    MIN_SESSION_TICKERS = 10
+    sess = {d for d, n in cnt.items() if n >= MIN_SESSION_TICKERS}
     for s in INDICES:
         sess |= set(ix[s])
     sess = {d for d in sess if d >= SINCE}
@@ -543,7 +561,7 @@ def main(argv: list) -> int:
     sources = {
         'prices': 'https://api-finfo.vndirect.com.vn/v4/stock_prices', 'foreign': 'https://api-finfo.vndirect.com.vn/v4/foreigns',
         'marketcap': 'https://api-finfo.vndirect.com.vn/v4/ratios (itemCode 51003)', 'index': DCHART,
-        'valuation': 'data/valuation-daily/*.json', 'basket': 'data/*-financials.json, data/agri-data.json; nhãn: data/site-nav.js'}
+        'valuation': 'data/valuation-daily/*.json', 'basket': 'data/*-financials.json, data/agri-data.json, data/sector-intel/icb-map/*.json (ICB Widata); nhãn: data/site-nav.js'}
     coverage = {
         'schema': 1, 'generated': now, 'downloaded': {'cache_dir': 'data/raw/sector-intel', 'last_fetch_date': today.isoformat()},
         'latest_session': sess[-1], 'sources': sources, 'by_sector': by_sector, 'by_ticker': by_ticker, 'indicators': indicators,
