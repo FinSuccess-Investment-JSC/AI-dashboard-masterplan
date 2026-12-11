@@ -1,16 +1,375 @@
 {
- "_note": "Nhật ký chuyên viên ngành (11/12/2026): ngưỡng biến động giá và danh sách báo cáo dự báo để AI soạn nháp. Thêm ngành: thêm khóa thư mục ngành.",
+ "_note": "Nhật ký chuyên viên ngành: ngưỡng biến động giá và báo cáo dự báo để AI soạn nháp. Chuỗi: key (data/daily-data.js) hoặc file+path (JSON ngành, bản ghi date/value). day = % so với điểm trước, week = % so với 'back' điểm trước (mặc định 5). freq m = chuỗi cuối tháng (điểm cuối có thể là giữa tháng).",
  "Dau-khi": {
   "series": [
-   {"key": "brent", "label": "Brent giao ngay (EIA)", "unit": "USD/thùng", "day": 3, "week": 7},
-   {"key": "wti", "label": "WTI (EIA)", "unit": "USD/thùng", "day": 4, "week": 8},
-   {"key": "henry_hub", "label": "Khí Henry Hub (EIA)", "unit": "USD/MMBtu", "day": 8, "week": 15}
+   {
+    "key": "brent",
+    "label": "Brent giao ngay (EIA)",
+    "unit": "USD/thùng",
+    "day": 3,
+    "week": 7
+   },
+   {
+    "key": "wti",
+    "label": "WTI (EIA)",
+    "unit": "USD/thùng",
+    "day": 4,
+    "week": 8
+   },
+   {
+    "key": "henry_hub",
+    "label": "Khí Henry Hub (EIA)",
+    "unit": "USD/MMBtu",
+    "day": 8,
+    "week": 15
+   }
   ],
   "outlooks": [
-   {"id": "eia-steo", "name": "EIA Short-Term Energy Outlook", "url": "https://www.eia.gov/outlooks/steo/"},
-   {"id": "opec-momr", "name": "OPEC Monthly Oil Market Report", "url": "https://www.opec.org/opec_web/en/publications/338.htm"},
-   {"id": "iea-omr", "name": "IEA Oil Market Report", "url": "https://www.iea.org/topics/oil-market-report"},
-   {"id": "opecplus", "name": "Quyết định sản lượng OPEC+ (họp JMMC/ministerial)", "url": "https://www.opec.org/opec_web/en/press_room/28.htm"}
+   {
+    "id": "eia-steo",
+    "name": "EIA Short-Term Energy Outlook",
+    "url": "https://www.eia.gov/outlooks/steo/"
+   },
+   {
+    "id": "opec-momr",
+    "name": "OPEC Monthly Oil Market Report",
+    "url": "https://www.opec.org/opec_web/en/publications/338.htm"
+   },
+   {
+    "id": "iea-omr",
+    "name": "IEA Oil Market Report",
+    "url": "https://www.iea.org/topics/oil-market-report"
+   },
+   {
+    "id": "opecplus",
+    "name": "Quyết định sản lượng OPEC+ (họp JMMC/ministerial)",
+    "url": "https://www.opec.org/opec_web/en/press_room/28.htm"
+   }
   ]
+ },
+ "Thep": {
+  "series": [
+   {
+    "key": "hrc",
+    "label": "HRC SHFE",
+    "unit": "CNY/tấn",
+    "file": "data/steel-public-data.json",
+    "path": "blocks/commodity/series/hrc",
+    "day": 5,
+    "week": 10,
+    "freq": "m",
+    "back": 3
+   },
+   {
+    "key": "rebar_cn",
+    "label": "Thép thanh SHFE",
+    "unit": "CNY/tấn",
+    "file": "data/steel-public-data.json",
+    "path": "blocks/commodity/series/rebar_cn",
+    "day": 5,
+    "week": 10,
+    "freq": "m",
+    "back": 3
+   },
+   {
+    "key": "iron_ore_cny",
+    "label": "Quặng sắt giao ngay",
+    "unit": "CNY/tấn",
+    "file": "data/steel-wi-data.json",
+    "path": "blocks/commodity/series/iron_ore_cny",
+    "day": 6,
+    "week": 12,
+    "freq": "m",
+    "back": 4
+   },
+   {
+    "key": "coke",
+    "label": "Than cốc",
+    "unit": "CNY/tấn",
+    "file": "data/steel-wi-data.json",
+    "path": "blocks/commodity/series/coke",
+    "day": 6,
+    "week": 12,
+    "freq": "m",
+    "back": 4
+   },
+   {
+    "key": "rebar_hpg",
+    "label": "Thép CB300 Hòa Phát",
+    "unit": "nghìn VND/kg",
+    "file": "data/steel-public-data.json",
+    "path": "blocks/commodity/series/rebar_hpg",
+    "day": 3,
+    "week": 6,
+    "freq": "m",
+    "back": 4
+   }
+  ],
+  "outlooks": [
+   {
+    "id": "worldsteel-sro",
+    "name": "worldsteel Short Range Outlook",
+    "url": "https://worldsteel.org/media/press-releases/"
+   }
+  ]
+ },
+ "Van-tai-bien": {
+  "series": [
+   {
+    "key": "bdi",
+    "label": "Baltic Dry Index",
+    "unit": "điểm",
+    "file": "data/shipping-public-data.json",
+    "path": "blocks/commodity/series/bdi",
+    "day": 10,
+    "week": 20,
+    "freq": "m",
+    "back": 3
+   },
+   {
+    "key": "bdti",
+    "label": "Baltic Dirty Tanker Index",
+    "unit": "điểm",
+    "file": "data/shipping-public-data.json",
+    "path": "blocks/commodity/series/bdti",
+    "day": 10,
+    "week": 20,
+    "freq": "m",
+    "back": 3
+   },
+   {
+    "key": "bcti",
+    "label": "Baltic Clean Tanker Index",
+    "unit": "điểm",
+    "file": "data/shipping-public-data.json",
+    "path": "blocks/commodity/series/bcti",
+    "day": 10,
+    "week": 20,
+    "freq": "m",
+    "back": 3
+   }
+  ],
+  "outlooks": []
+ },
+ "Cang-bien": {
+  "series": [
+   {
+    "key": "bdi",
+    "label": "Baltic Dry Index",
+    "unit": "điểm",
+    "file": "data/port-public-data.json",
+    "path": "blocks/commodity/series/bdi",
+    "day": 10,
+    "week": 20,
+    "freq": "m",
+    "back": 3
+   }
+  ],
+  "outlooks": []
+ },
+ "Det-may": {
+  "series": [
+   {
+    "key": "cotton_cn",
+    "label": "Bông ZCE",
+    "unit": "CNY/tấn",
+    "file": "data/textile-public-data.json",
+    "path": "blocks/commodity/series/cotton_cn",
+    "day": 5,
+    "week": 10,
+    "freq": "m",
+    "back": 3
+   },
+   {
+    "key": "yarn_cn",
+    "label": "Sợi cotton ZCE",
+    "unit": "CNY/tấn",
+    "file": "data/textile-public-data.json",
+    "path": "blocks/commodity/series/yarn_cn",
+    "day": 5,
+    "week": 10,
+    "freq": "m",
+    "back": 3
+   },
+   {
+    "key": "psf",
+    "label": "Xơ polyester PSF",
+    "unit": "CNY/tấn",
+    "file": "data/textile-public-data.json",
+    "path": "blocks/commodity/series/psf",
+    "day": 5,
+    "week": 10,
+    "freq": "m",
+    "back": 3
+   }
+  ],
+  "outlooks": [
+   {
+    "id": "usda-wasde",
+    "name": "USDA WASDE (bông)",
+    "url": "https://www.usda.gov/oce/commodity/wasde"
+   }
+  ]
+ },
+ "Ca-tra": {
+  "series": [
+   {
+    "key": "pangasius",
+    "label": "Cá tra nguyên liệu Đồng Tháp",
+    "unit": "nghìn VND/kg",
+    "file": "data/seafood-public-data.json",
+    "path": "blocks/commodity/series/pangasius",
+    "day": 4,
+    "week": 8,
+    "freq": "m",
+    "back": 4
+   }
+  ],
+  "outlooks": []
+ },
+ "Tom": {
+  "series": [
+   {
+    "key": "shrimp50_camau",
+    "label": "Tôm thẻ 50 con/kg Cà Mau",
+    "unit": "nghìn VND/kg",
+    "file": "data/seafood-public-data.json",
+    "path": "blocks/commodity/series/shrimp50_camau",
+    "day": 4,
+    "week": 8,
+    "freq": "m",
+    "back": 4
+   }
+  ],
+  "outlooks": []
+ },
+ "Chan-nuoi": {
+  "series": [
+   {
+    "key": "hog",
+    "label": "Heo hơi toàn quốc",
+    "unit": "nghìn VND/kg",
+    "file": "data/agri-public-data.json",
+    "path": "blocks/commodity/series/hog",
+    "day": 5,
+    "week": 10,
+    "freq": "m",
+    "back": 3
+   }
+  ],
+  "outlooks": [
+   {
+    "id": "usda-wasde",
+    "name": "USDA WASDE (ngô, đậu tương)",
+    "url": "https://www.usda.gov/oce/commodity/wasde"
+   }
+  ]
+ },
+ "Sugar": {
+  "series": [
+   {
+    "key": "sugar_futures",
+    "label": "Đường thô ICE No.11",
+    "unit": "US cent/lb",
+    "day": 4,
+    "week": 8
+   }
+  ],
+  "outlooks": [
+   {
+    "id": "iso-sugar",
+    "name": "ISO Quarterly Market Outlook",
+    "url": "https://www.isosugar.org/publications"
+   }
+  ]
+ },
+ "Dien": {
+  "series": [
+   {
+    "key": "coal_newcastle",
+    "label": "Than Newcastle",
+    "unit": "USD/tấn",
+    "day": 5,
+    "week": 10
+   },
+   {
+    "key": "lng_jkm",
+    "label": "LNG JKM",
+    "unit": "USD/MMBtu",
+    "day": 6,
+    "week": 12
+   }
+  ],
+  "outlooks": []
+ },
+ "Xay-dung": {
+  "series": [
+   {
+    "key": "rebar_hpg",
+    "label": "Thép CB300 Hòa Phát",
+    "unit": "nghìn VND/kg",
+    "file": "data/steel-public-data.json",
+    "path": "blocks/commodity/series/rebar_hpg",
+    "day": 3,
+    "week": 6,
+    "freq": "m",
+    "back": 4
+   },
+   {
+    "key": "asphalt",
+    "label": "Nhựa đường SHFE",
+    "unit": "CNY/tấn",
+    "file": "data/construction-public-data.json",
+    "path": "blocks/commodity/series/asphalt",
+    "day": 5,
+    "week": 10,
+    "freq": "m",
+    "back": 3
+   }
+  ],
+  "outlooks": []
+ },
+ "Vat-lieu-xay-dung": {
+  "series": [
+   {
+    "key": "coal_newcastle",
+    "label": "Than Newcastle",
+    "unit": "USD/tấn",
+    "file": "data/construction-public-data.json",
+    "path": "blocks/commodity/series/coal_newcastle",
+    "day": 6,
+    "week": 12,
+    "freq": "m",
+    "back": 3
+   }
+  ],
+  "outlooks": []
+ },
+ "Sua": {
+  "series": [
+   {
+    "key": "wmp",
+    "label": "Sữa bột nguyên kem WMP",
+    "unit": "USD/tấn",
+    "file": "data/retail-public-data.json",
+    "path": "blocks/commodity/series/wmp",
+    "day": 5,
+    "week": 10,
+    "freq": "m",
+    "back": 3
+   },
+   {
+    "key": "smp",
+    "label": "Sữa bột gầy SMP",
+    "unit": "USD/tấn",
+    "file": "data/retail-public-data.json",
+    "path": "blocks/commodity/series/smp",
+    "day": 5,
+    "week": 10,
+    "freq": "m",
+    "back": 3
+   }
+  ],
+  "outlooks": []
  }
 }

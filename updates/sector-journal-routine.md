@@ -21,11 +21,12 @@ Quy tắc viết:
 1. `git pull --rebase origin main`. Đọc `updates/sector-journal-candidates.json › items`.
 2. Xử lý từng mục theo loại:
    - **`kind: "price"`** (giá biến động vượt ngưỡng). Soạn một nháp `type: "data"`, `id: "ai-px-<key>-<date>"`, tiêu đề dạng "Brent +6,5% trong phiên 08/12/2026: 101,36 USD/thùng".
-     - Nội dung 3–5 câu: mức giá, % ngày và % 5 phiên lấy từ mục tín hiệu, so với trung bình 1 tháng tính từ `data/daily-data.js`.
-     - Tìm nguyên nhân bằng WebSearch trên Reuters, Bloomberg, OilPrice, EIA, OPEC. Chỉ ghi nguyên nhân khi có nguồn nói rõ, kèm link. Không tìm được thì ghi "chưa xác định được nguyên nhân từ nguồn công khai".
+     - Nháp ghi vào `<sector>/journal.json` của đúng ngành trong mục. `id: "ai-px-<sector>-<key>-<date>"`.
+     - Nội dung 3–5 câu: mức giá, % so với điểm trước (`prev`) và % so với `back` điểm trước (`week_ago`), số lấy từ mục tín hiệu; luôn ghi ngày của từng điểm. Chuỗi `freq: "m"` là chuỗi cuối tháng, điểm cuối có thể là giữa tháng: viết "từ cuối tháng mm/yyyy đến dd/mm/yyyy", không gọi là "phiên". Trung bình tham chiếu tính từ `source_file`.
+     - Tìm nguyên nhân bằng WebSearch trên nguồn đúng ngành (Reuters, Bloomberg, Mysteel/SteelOrbis cho thép, Baltic Exchange/Clarksons cho cước, VASEP cho thủy sản, Agromonitor/Bộ NN cho heo hơi…). Chỉ ghi nguyên nhân khi có nguồn nói rõ, kèm link. Không tìm được thì ghi "chưa xác định được nguyên nhân từ nguồn công khai".
      - Nếu giá EIA và giá futures lệch nhau bất thường thì ghi rõ để analyst kiểm.
-   - **`kind: "outlooks"`** (danh sách báo cáo dự báo). Mở từng `url` (WebFetch) và tìm kỳ công bố mới nhất. So với `updates/sector-outlooks-seen.json` (`{<id>: "<kỳ/ngày>"}`). Với mỗi báo cáo có kỳ mới, soạn một nháp `type: "outlook"`, `id: "ai-ol-<id>-<kỳ>"`:
-     - dự báo giá Brent/WTI các năm, cung và cầu thế giới (triệu thùng/ngày);
+   - **`kind: "outlooks"`** (danh sách báo cáo dự báo). Mở từng `url` (WebFetch) và tìm kỳ công bố mới nhất. So với `updates/sector-outlooks-seen.json` (`{"<sector>:<id>": "<kỳ/ngày>"}`; cùng một báo cáo như USDA WASDE có thể nằm ở nhiều ngành, mỗi ngành viết nháp theo góc của ngành mình). Với mỗi báo cáo có kỳ mới, soạn một nháp `type: "outlook"`, `id: "ai-ol-<sector>-<id>-<kỳ>"`:
+     - số dự báo chính của báo cáo (dầu: giá Brent/WTI, cung–cầu thế giới; thép: nhu cầu thép theo vùng; bông/ngô/đậu tương: sản lượng, tồn kho cuối vụ, giá; đường: thiếu/dư cung);
      - **mức điều chỉnh so với kỳ trước**: tăng hay giảm bao nhiêu, ghi rõ kỳ so sánh;
      - lý do mà báo cáo nêu.
      Sau đó cập nhật `sector-outlooks-seen.json`. Báo cáo không có kỳ mới thì không soạn. Lần đầu chạy, file seen còn trống: chỉ ghi lại kỳ hiện tại và soạn nháp cho kỳ đó nếu kỳ phát hành cách đây không quá 10 ngày.

@@ -1,3 +1,190 @@
 {
- "items": []
+ "items": [
+  {
+   "sector": "Thep",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "worldsteel-sro",
+     "name": "worldsteel Short Range Outlook",
+     "url": "https://worldsteel.org/media/press-releases/"
+    }
+   ],
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Van-tai-bien",
+   "kind": "price",
+   "key": "bcti",
+   "label": "Baltic Clean Tanker Index",
+   "unit": "điểm",
+   "date": "2026-12-09",
+   "value": 2854.0,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 2493.0
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 2364.0
+   },
+   "chg_day_pct": 14.48,
+   "chg_5d_pct": 20.73,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/shipping-public-data.json",
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Det-may",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "usda-wasde",
+     "name": "USDA WASDE (bông)",
+     "url": "https://www.usda.gov/oce/commodity/wasde"
+    }
+   ],
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Ca-tra",
+   "kind": "price",
+   "key": "pangasius",
+   "label": "Cá tra nguyên liệu Đồng Tháp",
+   "unit": "nghìn VND/kg",
+   "date": "2026-12-04",
+   "value": 36.75,
+   "prev": {
+    "date": "2026-11-27",
+    "value": 36.75
+   },
+   "week_ago": {
+    "date": "2026-08-28",
+    "value": 31.0
+   },
+   "chg_day_pct": 0.0,
+   "chg_5d_pct": 18.55,
+   "back": 4,
+   "freq": "m",
+   "source_file": "data/seafood-public-data.json",
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Tom",
+   "kind": "price",
+   "key": "shrimp50_camau",
+   "label": "Tôm thẻ 50 con/kg Cà Mau",
+   "unit": "nghìn VND/kg",
+   "date": "2026-11-25",
+   "value": 115,
+   "prev": {
+    "date": "2026-10-31",
+    "value": 112.5
+   },
+   "week_ago": {
+    "date": "2026-07-31",
+    "value": 98.5
+   },
+   "chg_day_pct": 2.22,
+   "chg_5d_pct": 16.75,
+   "back": 4,
+   "freq": "m",
+   "source_file": "data/seafood-public-data.json",
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Chan-nuoi",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "usda-wasde",
+     "name": "USDA WASDE (ngô, đậu tương)",
+     "url": "https://www.usda.gov/oce/commodity/wasde"
+    }
+   ],
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Sugar",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "iso-sugar",
+     "name": "ISO Quarterly Market Outlook",
+     "url": "https://www.isosugar.org/publications"
+    }
+   ],
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Dien",
+   "kind": "price",
+   "key": "lng_jkm",
+   "label": "LNG JKM",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-09",
+   "value": 23.672,
+   "prev": {
+    "date": "2026-12-08",
+    "value": 24.774
+   },
+   "week_ago": {
+    "date": "2026-12-02",
+    "value": 27.056
+   },
+   "chg_day_pct": -4.45,
+   "chg_5d_pct": -12.51,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/daily-data.js",
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Xay-dung",
+   "kind": "price",
+   "key": "asphalt",
+   "label": "Nhựa đường SHFE",
+   "unit": "CNY/tấn",
+   "date": "2026-12-09",
+   "value": 4200,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 4330
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 5091
+   },
+   "chg_day_pct": -3.0,
+   "chg_5d_pct": -17.5,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/construction-public-data.json",
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Sua",
+   "kind": "price",
+   "key": "smp",
+   "label": "Sữa bột gầy SMP",
+   "unit": "USD/tấn",
+   "date": "2026-09-01",
+   "value": 3566.91,
+   "prev": {
+    "date": "2026-08-01",
+    "value": 3312.42
+   },
+   "week_ago": {
+    "date": "2026-06-01",
+    "value": 3311.99
+   },
+   "chg_day_pct": 7.68,
+   "chg_5d_pct": 7.7,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/retail-public-data.json",
+   "found": "2026-12-11T13:53+07:00"
+  }
+ ]
 }
