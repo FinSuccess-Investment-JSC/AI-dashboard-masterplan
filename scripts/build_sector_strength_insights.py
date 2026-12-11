@@ -258,11 +258,11 @@ def candidates(cx, i, fund_at):
         if n_top >= 4 and num(ex13) and num(out13):
             add("sustained_leader", n_top, {"weeks_top_q": n_top, "ex_13w": ex13, "out13_pct": out13},
                 f"{lab}: percentile ≥80 liên tiếp {n_top} tuần, hiện {fm(pct)} (hạng {rk}/{nn}); lợi suất 13W chênh VN-Index "
-                f"{fm(ex13 * 100, 1, True)} điểm %, {fm(out13)}% mã outperform 13W. Độ tin cậy: {REL_VI.get(rel, 'không rõ')}.")
+                f"{fm(ex13 * 100, 1, True)} điểm %, {fm(out13)}% mã outperform 13W.")
         if num(d13) and d13 >= 25 and (not num(d4) or d4 > 0):
             add("fast_improving", d13, {"pct_13w_ago": round(pct - d13, 2)},
                 f"{lab}: percentile tăng từ {fm(pct - d13)} lên {fm(pct)} sau 13 tuần ({fm(d13, 0, True)} điểm; 4 tuần "
-                f"{fm(d4, 0, True) if num(d4) else 'n/a'} điểm), hạng {rk}/{nn}. Độ tin cậy: {REL_VI.get(rel, 'không rõ')}.")
+                f"{fm(d4, 0, True) if num(d4) else 'n/a'} điểm), hạng {rk}/{nn}.")
         mom, brd = cx.mp("momentum", k, i), cx.mp("breadth", k, i)
         o4, ma10, t3 = cx.g("out4_pct", k, i), cx.g("ma10_pct", k, i), cx.g("top3_contrib", k, i)
         if num(mom) and num(brd) and mom >= 70 and brd <= 40 and num(out13) and num(ma10):
@@ -279,13 +279,6 @@ def candidates(cx, i, fund_at):
             add("liquidity_up_rs_weak", rv, {"rel_volume26": rv, "val_share_chg4": vs4, "val_share": vsh, "ex_13w": ex13},
                 f"{lab}: GTGD 26W gấp {fm(rv, 2)} lần trung vị, thị phần GTGD {fm(vs4, 1, True)} điểm % trong 4 tuần, nhưng lợi suất 13W "
                 f"chênh VN-Index {fm(ex13 * 100, 1, True)} điểm % (percentile {fm(pct)}). GTGD tăng không đồng nghĩa dòng tiền mua ròng.")
-        if pct >= TOP_Q and rel in ("low", "insufficient"):
-            en, t1 = cx.g("effective_n", k, i), cx.g("top1_w", k, i)
-            fl = [FLAG_VI.get(f, f) for f in (cx.g("reliability_flags", k, i) or [])]
-            if num(en) and num(t1):
-                add("high_pct_low_reliability", pct, {"effective_n": en, "top1_w": t1, "flags": cx.g("reliability_flags", k, i) or []},
-                    f"{lab}: percentile {fm(pct)} nhưng độ tin cậy {REL_VI.get(rel)}; Effective N {fm(en, 1)}, mã lớn nhất chiếm "
-                    f"{fm(t1 * 100)}% trọng số" + (f" ({'; '.join(fl[:2])})." if fl else "."))
         # lệch pha giá - chu kỳ
         fs = fund_at(k, cx.weeks[i])
         ms = market_status(d13)
@@ -309,7 +302,7 @@ def candidates(cx, i, fund_at):
                     "metrics": {"pct": pct, "pct_prev_week": prev, "rank": rk, "n_ranked": nn, "reliability": rel, "d_pct_4w": cx.g("d_pct_4w", k, i), "d_pct_13w": cx.g("d_pct_13w", k, i)},
                     "text": f"{cx.label[k]}: vào Top Quintile (≥80) với percentile {fm(pct)}"
                             + (f", tuần trước {fm(prev)}" if num(prev) else "")
-                            + f"; hạng {rk}/{nn}, độ tin cậy {REL_VI.get(rel, 'không rõ')}."})
+                            + f"; hạng {rk}/{nn}."})
     for e in cx.ev.get((cx.weeks[i], "exit_top_quintile"), []):
         k = e["sector"]
         prev = cx.g("pct_xs", k, i - 1)

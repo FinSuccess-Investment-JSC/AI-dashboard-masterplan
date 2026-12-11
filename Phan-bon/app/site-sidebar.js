@@ -112,12 +112,12 @@
     if (document.querySelector('.fs-sb')) return;
     const cur = current(), act = activeItem(cur);
     act.root = !!rootKey && cur.key === rootKey;
-    const rootOpen = opened[ROOT_ID] !== false;
+    const rootOpen = true;   // nhóm Ngành luôn mở, không có nút đóng/mở
     const groupHead = (g, gi) => {
       const ico = gi ? '' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4 12V7M8 12V3M12 12V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
       if (gi || !rootKey) return `<div class="fs-sb-h${gi ? ' sub' : ''}">${ico}${esc(g.title)}</div>`;
       const h = hrefOf({key: rootKey}) || '#';
-      return `<div class="fs-sb-h link${act.root ? ' on' : ''}"><a class="fs-sb-hlink" href="${esc(h)}" title="${esc(g.hint || g.title)}"${act.root ? ' aria-current="page"' : ''}>${ico}${esc(g.title)}</a><button type="button" class="fs-sb-tog" data-g="${ROOT_ID}" aria-expanded="${rootOpen}" aria-controls="fs-sb-${ROOT_ID}" aria-label="Mở hoặc đóng danh sách ngành"></button></div>`;
+      return `<div class="fs-sb-h link${act.root ? ' on' : ''}"><a class="fs-sb-hlink" href="${esc(h)}" title="${esc(g.hint || g.title)}"${act.root ? ' aria-current="page"' : ''}>${ico}${esc(g.title)}</a></div>`;
     };
     const homeA = document.querySelector('.fs-brandbar a[data-site-route="home"]'), logo = homeA?.querySelector('img');
     const sb = document.createElement('aside'); sb.className = 'fs-sb'; sb.setAttribute('aria-label', 'Danh mục ngành');

@@ -4,7 +4,7 @@
   'use strict';
   const SI = window.SI, D = SI.D, {isNum, nf, pf, esc} = SI, draw = SI.draw;
   const SPECS = SI.specs = {ov: [], rs: [], mf: [], rot: [], br: [], fv: [], bt: []};
-  const SRC = 'Widata: giá điều chỉnh, GTGD khớp lệnh theo tuần; FinSuccess tính theo rổ mã từng ngành';
+  const SRC = 'Widata';
   const miss = (what) => ({empty: what});
   const winLabel = () => SI.state.win + 'W';
   const winTxt = () => `cửa sổ ${winLabel()} so với ${SI.benchName()}`;
@@ -169,7 +169,6 @@
   add('mf', 'MF01', 'Thị phần thanh khoản (100% stacked)', '% tổng GTGD · trung bình 4 tuần', {h: 340, how: SPECS.ov[3].how, draw: SPECS.ov[3].draw});
   add('mf', 'MF02', 'Thay đổi thị phần thanh khoản', 'Điểm % so với 4 tuần trước · xám = thiếu', {w: 'full', controls: [sortCtl], draw: heatOfMap('liq_share_chg', {pct: false, fmt: v => (v > 0 ? '+' : '') + nf(v, 2) + ' đ.%'}), how: 'Chênh lệch thị phần thanh khoản hiện tại so với 4 tuần trước: xanh = hút thêm dòng tiền, đỏ = bị rút.'});
   add('mf', 'MF03', 'Điểm dòng tiền (0–100)', 'Điểm dòng tiền tổng hợp', {draw: lineOfMap('mf_score', {fixed: [0, 100]}), how: 'mf_score: tổng hợp thị phần thanh khoản, thay đổi thị phần và GTGD tương đối, quy về 0–100 theo percentile.'});
-  add('mf', 'MF04', 'Hạng dòng tiền', 'Hạng 1 = dòng tiền mạnh nhất', {h: 400, draw: bumpOfRank('mf_rank'), how: 'Hạng theo mf_score mỗi tuần.'});
   add('mf', 'MF05', 'GTGD tương đối so với trung bình', 'Lần so với TB (1 = trung bình)', {draw: lineOfMap('rel_trading_value', {fmt: v => nf(v, 2) + 'x', ref: [{y: 1, label: 'TB'}]}), how: 'GTGD tuần chia cho trung bình dài hạn của chính ngành.'});
   add('mf', 'MF06', 'Vòng quay thanh khoản theo ngành', '% vốn hóa · GTGD 4 tuần / vốn hóa', {draw: c => { const m = SI.ser('turnover'); if (!m) return miss(needMsg(['turnover'])); const s = seriesOf(SI.scaled(m, v => v * 100), SI.scope(false, 8)); if (!s.length) return miss('không có ngành nào có turnover'); return draw.line(c, {series: s, h: 300, fmt: v => nf(v, 1) + '%'}); }, how: 'GTGD khớp lệnh 4 tuần chia vốn hóa toàn bộ (không điều chỉnh free-float). Tuần nào thiếu vốn hóa thì để trống.'});
   add('mf', 'MF07', 'Thay đổi thị phần tại tuần chọn', 'Điểm % · rê chuột lên chart khác để đổi tuần', {hoverRedraw: true, h: 480, draw: barsOfMap('liq_share_chg', {fmt: v => (v > 0 ? '+' : '') + nf(v, 2) + ' đ.%'}), how: 'Bar phân kỳ thay đổi thị phần tại tuần đang rê chuột (mặc định tuần cuối).'});

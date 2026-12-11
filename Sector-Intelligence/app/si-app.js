@@ -130,7 +130,7 @@
   // Sub-tab (kiểu .supply-tabs.pane-subtabs): mỗi tab lớn gom chart thành vài nhóm, chỉ dựng nhóm đang mở.
   const GROUPS = {
     rs: [['Hạng & hiệu suất', ['RS01', 'RS02', 'RS03', 'RS09', 'RS10']], ['Bản đồ nhiệt & so sánh', ['RS04', 'RS05', 'RS06', 'RS07']], ['Phân bổ & tín hiệu', ['RS08', 'RS11', 'RS12']]],
-    mf: [['Thị phần & điểm', ['MF01', 'MF02', 'MF03', 'MF04', 'MF09']], ['GTGD & vòng quay', ['MF05', 'MF06', 'MF07', 'MF08', 'MF13']], ['Khối ngoại & tín hiệu', ['MF10', 'MF11', 'MF12', 'MF14']]],
+    mf: [['Thị phần & điểm', ['MF01', 'MF02', 'MF03', 'MF09']], ['GTGD & vòng quay', ['MF05', 'MF06', 'MF07', 'MF08', 'MF13']], ['Khối ngoại & tín hiệu', ['MF10', 'MF11', 'MF12', 'MF14']]],
     rot: [['Trạng thái', ['ROT01', 'ROT02', 'ROT03', 'ROT04']], ['Điểm & tín hiệu', ['ROT05', 'ROT06', 'ROT07', 'ROT08', 'ROT09']]],
     br: [['Điểm & hạng', ['BR01', 'BR02', 'BR09', 'BR10', 'BR08']], ['Tỷ lệ mã', ['BR03', 'BR04', 'BR05', 'BR07', 'BR11', 'BR12']], ['Toàn thị trường', ['BR06']]],
     fv: [['Định giá', ['FV01', 'FV02', 'FV05', 'FV06', 'FV07']], ['Phân vị lịch sử', ['FV03', 'FV04', 'FV08', 'FV09', 'FV10']], ['Nền tảng cơ bản', ['FV11', 'FV12', 'FV13', 'FV14', 'FV15']]],
@@ -198,7 +198,6 @@
       specs = groups[gi][1].map(id => SPECS[tab].find(x => x.id === id)).filter(Boolean);
     } else sub.innerHTML = '';
     const kh = SI.kpiHtml ? SI.kpiHtml(tab) : ''; if (kh) body.insertAdjacentHTML('beforeend', kh);
-    if (tab === 'ov') body.append(insightsBlock());
     const tn = TABS.findIndex(t => t[0] === tab) + 1, panel = el('section', 'pp-panel pp-q si-panel');
     panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${tn}.${gi + 1}</span><div><h3>${esc(groups ? groups[gi][0] : TABS[tn - 1][1])}</h3><div class="pp-find">${esc(QTXT[tab])}</div></div></header>`;
     body.append(panel);
@@ -229,15 +228,6 @@
   function rerenderCharts() {
     const kp = document.querySelector('.si-kpis'), nk = SI.kpiHtml ? SI.kpiHtml(SI.state.tab) : ''; if (kp) { if (nk) kp.outerHTML = nk; else kp.remove(); }
     mountIdStrip(); SI.charts.forEach(c => { if (c.card.querySelector('.si-plot')) { fillControls(c.card, c); c.render(); } }); $('#siFTsum').textContent = '· ' + filterSummary(); }
-
-  // ---- Insights ----
-  function insightsBlock() {
-    const box = el('section', 'si-insights'), ins = D && D.insights; box.setAttribute('aria-label', 'Nhận định tuần (tự động)');
-    if (!ins || !ins.items || !ins.items.length) { box.innerHTML = '<h3>Nhận định tuần (tự động)</h3><p class="si-nodata"><b>Chưa có dữ liệu:</b> sector-intel.js chưa có mục insights cho tuần mới nhất.</p>'; return box; }
-    const items = ins.items.slice(0, 5);
-    box.innerHTML = `<h3>Nhận định tuần (tự động) <small>${esc((ins.week || '').replace(/^(\d{4})-W(\d+)$/, 'Tuần $2/$1'))}</small></h3><ul>${items.map(it => { const href = SI.hrefOf(it.sector); return `<li>${href ? `<a class="chip" href="${esc(href)}" style="--c:${SI.colorOf(it.sector)}">${esc(SI.label(it.sector))}</a>` : `<span class="chip" style="--c:${SI.colorOf(it.sector)}">${esc(SI.label(it.sector))}</span>`}<span>${esc(it.text)}</span></li>`; }).join('')}</ul><p class="note">Câu chữ do quy tắc tự động tạo từ các điểm số trong dữ liệu; không phải khuyến nghị đầu tư.</p>`;
-    return box;
-  }
 
   // ---- Drawer ----
   const drawer = $('#siDrawer'), dBody = $('#siDrawerBody');
