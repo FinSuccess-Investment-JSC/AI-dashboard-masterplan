@@ -15,14 +15,14 @@ const dm = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '';
 const wkNum = id => { const m = /W(\d+)/.exec(id || ''); return m ? 'T' + +m[1] : id; };
 
 function build(host, P, opt) {
-  const FLOW = !!(opt && opt.flow);
   if (!host || host.dataset.rsfBuilt) return;
   if (!P || !P.weeks || !P.tickers) { host.append(el('p', 'rsf-empty', 'Chưa có dữ liệu Sức mạnh giá.')); return; }
   host.dataset.rsfBuilt = '1';
-  try { new Mod(host, P); } catch (e) { console.error(e); host.append(el('p', 'rsf-empty', 'Không dựng được tab này.')); }
+  try { new Mod(host, P, opt); } catch (e) { console.error(e); host.append(el('p', 'rsf-empty', 'Không dựng được tab này.')); }
 }
 
-function Mod(host, P) {
+function Mod(host, P, opt) {
+  const FLOW = !!(opt && opt.flow);   // Chart 03/04 chỉ khi ngành bật
   const W = P.weeks, N = W.length, T = P.tickers, byT = Object.fromEntries(T.map(x => [x.t, x]));
   const lastC = (() => { for (let i = N - 1; i >= 0; i--) if (W[i].complete) return i; return N - 1; })();
   const q = new URL(location.href).searchParams;
