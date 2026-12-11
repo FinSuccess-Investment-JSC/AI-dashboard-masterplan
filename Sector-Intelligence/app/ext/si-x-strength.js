@@ -224,7 +224,20 @@
       + '<p class="sx-note">Tuần <b>' + esc(wkLabel(D.weeks[li])) + '</b>. Click hàng xem chi tiết. SLCP = số mã đủ ĐK / Effective N.' + (nNull ? ' ' + nNull + ' ngành chưa có điểm.' : '') + ' <a href="#bt" data-sx-bt>Kiểm chứng</a>.</p>'
       + '<div class="sx-dd" id="sxdd-' + esc(spec.id) + '"></div></div>';
     var bl = host.querySelector('[data-sx-bt]'); if (bl) bl.addEventListener('click', function () { var n = 0, go = function () { var bs = document.querySelectorAll('#siSub .tabbtn'), b = null; for (var i = 0; i < bs.length; i++) if (/Kiểm chứng Sức mạnh/.test(bs[i].textContent)) b = bs[i]; if (b) b.click(); else if (n++ < 20) setTimeout(go, 100); }; setTimeout(go, 50); });
-    var sc = host.querySelector('.sx-scroll'); sc.scrollLeft = stt.atEnd !== false || stt.scroll == null ? sc.scrollWidth : stt.scroll;
+    var sc = host.querySelector('.sx-scroll');
+    // Giãn cột tuần cho bảng lấp đầy khung khi số tuần ít (13W/26W); nhiều tuần thì giữ độ rộng tối thiểu và cuộn ngang.
+    var fit = function () {
+      if (!sc.isConnected) return;
+      sc.style.removeProperty('--sx-cw');
+      var cs = getComputedStyle(sc), px = function (k) { return parseFloat(cs.getPropertyValue(k)) || 0; };
+      var base = px('--sx-cw'), avail = sc.clientWidth - px('--sx-w1') - px('--sx-w2') - px('--sx-w3') - 2;
+      var cw = cols.length ? Math.floor(avail / cols.length) : base;
+      if (cw > base) sc.style.setProperty('--sx-cw', Math.min(avail / cols.length, 96).toFixed(2) + 'px');
+    };
+    fit();
+    if (!host._sxFit) { var tm; host._sxFit = function () { clearTimeout(tm); tm = setTimeout(function () { if (host._sxRefit) host._sxRefit(); }, 120); }; window.addEventListener('resize', host._sxFit); }
+    host._sxRefit = fit;
+    sc.scrollLeft = stt.atEnd !== false || stt.scroll == null ? sc.scrollWidth : stt.scroll;
     if (stt.sel && rows.some(function (r) { return r.key === stt.sel; })) drilldown(D, stt, host.querySelector('.sx-dd'));
     var again = function () { mountHeat(c, D, spec, stt); };
     host.onclick = function (e) {
@@ -234,7 +247,7 @@
       if ((b = t.closest('[data-sx="close"]'))) { stt.sel = null; return again(); }
       if ((b = t.closest('th[data-sort]'))) { var k = b.dataset.sort === 'rank' ? 'last' : b.dataset.sort; stt.sort = stt.sort.k === k ? {k: k, dir: -stt.sort.dir} : {k: k, dir: k === 'name' ? 1 : -1}; return again(); }
       if (t.closest('a')) return;
-      if ((b = t.closest('tr.sx-row'))) { stt.sel = stt.sel === b.dataset.k ? null : b.dataset.k; stt.scrollY = null; again(); var dd = host.querySelector('.sx-dd'); if (stt.sel && dd && dd.scrollIntoView) dd.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+      if ((b = t.closest('tr.sx-row'))) { stt.sel = stt.sel === b.dataset.k ? null : b.dataset.k; if (stt.sel) { try { document.dispatchEvent(new CustomEvent('si:sector', {detail: stt.sel})); } catch (x) {} } stt.scrollY = null; again(); var dd = host.querySelector('.sx-dd'); if (stt.sel && dd && dd.scrollIntoView) dd.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
     };
     host.onchange = function (e) { var s = e.target.closest('[data-sx-sort]'); if (s) { stt.sort = {k: s.value, dir: s.value === 'name' ? 1 : -1}; again(); } };
     host.onkeydown = function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('sx-row')) { e.preventDefault(); e.target.click(); } };
