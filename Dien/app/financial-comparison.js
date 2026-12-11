@@ -8,7 +8,9 @@ function mount(host,{sector,sources}){
  const bank=sector==='bank',bundle=window.COMPANY_COMPARISON;
  const live=window.COMPANY_VALUATION?.companies||{};
  const rows=(bundle?.companies||[]).filter(r=>r.sector===sector).map(r=>live[r.symbol]?{...r,quote:live[r.symbol]}:r); // daily P/E, P/B, market cap (VNDirect) override the statement snapshot
- const heading=make('div','comparison-heading'),headline=make('div');headline.append(make('span','comparison-eyebrow','FINANCIAL SNAPSHOT'),make('h2','','So sánh tài chính & định giá'));heading.append(headline,make('span','comparison-unit','Tỷ VND · % · lần'));host.append(heading);
+ // Điện (11/12/2026): workspace "So sánh doanh nghiệp" (power-company-workspace.js) thay chart xu hướng; bảng giữ nguyên, tiêu đề gọn thay banner.
+ const ws=sector==='power'&&window.PowerCompanyWorkspace?window.PowerCompanyWorkspace.mount(host,{sector}):null;if(ws){host.classList.add('has-cws');host.append(ws)}
+ let heading;if(ws){heading=make('div','comparison-subhead');heading.append(make('h4','','Bảng snapshot tài chính & định giá'),make('span','comparison-unit','Kỳ gần nhất của từng mã · tỷ VND · % · lần'))}else{heading=make('div','comparison-heading');const headline=make('div');headline.append(make('span','comparison-eyebrow','FINANCIAL SNAPSHOT'),make('h2','','So sánh tài chính & định giá'));heading.append(headline,make('span','comparison-unit','Tỷ VND · % · lần'))}host.append(heading);
  const tools=make('div','comparison-tools'),search=make('input');search.id='comparison-search';search.type='search';search.placeholder='Tìm mã cổ phiếu';search.setAttribute('aria-label','Tìm mã cổ phiếu');
  const group=make('select');group.id='comparison-group';group.setAttribute('aria-label','Lọc nhóm doanh nghiệp');[['all','Tất cả doanh nghiệp'],...[...new Set(rows.map(r=>r.group))].map(g=>[g,g])].forEach(([v,t])=>{const o=make('option','',t);o.value=v;group.append(o)});
  const period=make('select');period.id='comparison-period';period.setAttribute('aria-label','Kỳ tài chính');[['year','Năm gần nhất'],['quarter','Quý gần nhất']].forEach(([v,t])=>{const o=make('option','',t);o.value=v;period.append(o)});
@@ -53,7 +55,7 @@ function mount(host,{sector,sources}){
  rows.forEach(r=>{const n=make('p');n.append(make('b','',r.symbol+' · '));const urls=new Set([...(r.year?.source_urls||[]),...(r.quarter?.source_urls||[]),r.quote?.source_url].filter(Boolean));urls.forEach((url,i)=>{const a=make('a','',url.includes('vndirect')?'Định giá VNDirect ↗':i===urls.size-1&&url.includes('ratios')?'Định giá ↗':url.includes('balance-sheet')?'CĐKT '+(url.includes('quarterly')?'quý':'năm')+' ↗':'KQKD '+(url.includes('quarterly')?'quý':'năm')+' ↗');a.href=url;a.target='_blank';a.rel='noopener';n.append(a,' · ')});if(!urls.size)n.append('Chưa lấy được dữ liệu công khai cho đúng mã/sàn.');body.append(n)});source.append(body);host.append(source);
  const registry=make('details','research-fold');registry.append(make('summary','','Nguồn bảng so sánh tài chính'));const registryBody=body.cloneNode(true);registryBody.className='research-detail';registry.append(registryBody);sources.append(registry);
  draw();
- const trend=window.CompanyTrend?.mount(host,{sector});if(trend)host.insertBefore(trend,tools);
+ const trend=ws?null:window.CompanyTrend?.mount(host,{sector});if(trend)host.insertBefore(trend,tools);
 }
 if(typeof window!=='undefined')window.FinancialComparison={mount,compare};
 if(typeof module!=='undefined'&&module.exports)module.exports={compare};

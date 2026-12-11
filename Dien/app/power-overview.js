@@ -217,7 +217,7 @@ function transmission(p) {
   const dnFold = dn ? el('details', 'research-fold ov-dnfold', '<summary>Bảng 18 doanh nghiệp: tài sản phát điện, biến lợi nhuận, sự kiện 2025–26</summary>') : null;
   if (dnFold) { dnFold.id = 'ov-companies'; dnFold.append(dn); dn.querySelectorAll(':scope .grid.two').forEach(g => { if (!g.children.length) g.remove(); }); }
   // 03/12/2026 theo yêu cầu người dùng: bảng so sánh chi tiết lên trước, khối 18 doanh nghiệp (định giá, hiệu quả, lợi nhuận) xuống cuối tab.
-  p.append(sec('tr-data', '2.1', 'Bảng so sánh chi tiết và xu hướng theo quý', [fc, dnFold].filter(Boolean)),
+  p.append(sec('tr-data', '2.1', 'So sánh doanh nghiệp', [fc, dnFold].filter(Boolean)),
     sec('co-dash', '2.2', '18 doanh nghiệp điện: định giá, hiệu quả, lợi nhuận', host, {sub: 'Bấm nhóm để lọc mọi biểu đồ.'}));
 }
 
