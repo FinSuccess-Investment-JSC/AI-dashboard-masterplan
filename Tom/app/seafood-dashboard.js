@@ -130,7 +130,7 @@ function sourceLine(id,parts,period,method,wi=true){
  const host=document.getElementById(id);if(!host)return;const block=host.closest('.card');
  const n=make('div','source-note cadence-note');n.append('Nguồn: ');
  parts.forEach(([name,url],i)=>{if(i)n.append(' · ');if(url){const a=make('a','',name);a.href=url;a.target='_blank';a.rel='noopener';n.append(a)}else n.append(name)});
- n.append(` · Kỳ cuối: ${period}`+(wi?` · Kiểm: ${checked?short(checked.slice(0,4)+'-'+checked.slice(4,6)+'-'+checked.slice(6,8)):'—'}`:''));host.after(n);
+ n.append(` · Kỳ cuối: ${period}`+(wi?` · Kiểm: ${checked?short(/^\d{8}/.test(checked)?checked.slice(0,4)+'-'+checked.slice(4,6)+'-'+checked.slice(6,8):checked.slice(0,10)):'—'}`:''));host.after(n);
  if(method)n.after(make('div','source-note method-note',method));
  if(block&&wi){block.dataset.refreshStatus='loaded';block.dataset.sourceIds='public'}
 }
@@ -148,8 +148,8 @@ if(us.length&&document.getElementById('chMkt')){
  stack('chMkt',{categories:rs.map(r=>mon(r.date)),series:[{name:'Trung Quốc',color:C.red,values:rs.map(r=>v(cm,r))},{name:'Mỹ',color:C.navy,values:rs.map(r=>r.value)},{name:'Nhật Bản',color:C.gold,values:rs.map(r=>v(jm,r))},{name:'Hàn Quốc',color:C.teal,values:rs.map(r=>v(km,r))},{name:'Khác (EU, ASEAN…)',color:C.grey,values:rest}],unit:'triệu USD',digits:0,aria:'Xuất khẩu thủy sản theo thị trường'});
  legend('chMkt',[['Trung Quốc',C.red],['Mỹ',C.navy],['Nhật Bản',C.gold],['Hàn Quốc',C.teal],['Khác (EU, ASEAN…)',C.grey]]);
  fillTable('tbl-mkt',['Tháng','Tổng','Trung Quốc','Mỹ','Nhật','Hàn','TQ YoY','Mỹ YoY'],us.slice().reverse().map(r=>[mon(r.date),nf(v(em,r),0),nf(v(cm,r),0),nf(r.value,0),nf(v(jm,r),0),nf(v(km,r),0),signed(yoyAt(cn,cm[ym(r.date)]),1)+'%',signed(yoyAt(us,r),1)+'%']));
- sourceLine('chMkt',[SRC.customs],mon(us.at(-1).date),'XK hàng thủy sản và theo nước: Mỹ, Trung Quốc, Nhật, Hàn. Số theo nước có đến tháng 8; tổng có đến tháng 9. Gồm cả cá tra, tôm, hải sản khai thác.');
- insight('chMkt','Lũy kế 8T/2026: sang Trung Quốc '+signed(ytdYo(cn),0)+'%, sang Mỹ '+signed(ytdYo(us),0)+'%. Trung Quốc lớn hơn Mỹ và là thị trường lớn duy nhất tăng mạnh; thuế Mục 301 từ 24/07/2026 làm Mỹ khó phục hồi. Doanh nghiệp bán nhiều sang Trung Quốc (VHC +56% tháng 8) bù được phần mất ở Mỹ; doanh nghiệp phụ thuộc Mỹ thì không.');
+ sourceLine('chMkt',[SRC.customs],mon(us.at(-1).date),'XK hàng thủy sản và theo nước: Mỹ, Trung Quốc, Nhật, Hàn. Số theo nước đến '+mon(us.at(-1).date)+'; tổng toàn ngành đến '+mon(ex.at(-1).date)+'. Cột “Khác” = tổng toàn ngành trừ bốn nước theo Hải quan: hai chuỗi khác nguồn và kỳ nên “Khác” chỉ là số xấp xỉ. Gồm cả cá tra, tôm, hải sản khai thác.');
+ insight('chMkt','Lũy kế đến '+mon(us.at(-1).date)+' (Hải quan): sang Trung Quốc '+signed(ytdYo(cn),0)+'%, sang Mỹ '+signed(ytdYo(us),0)+'%. Doanh nghiệp bán nhiều sang Mỹ chịu thêm Mục 301 (từ 24/07/2026) cộng CBPG, CVD; phần bán sang Trung Quốc không chịu các thuế này.');
 }
 if(us.length&&document.getElementById('chMktYear')){
  const sumY=(rs,y)=>{const m=rs.filter(r=>r.date.slice(0,4)===y);return m.length===12?m.reduce((a,r)=>a+r.value,0):null};
@@ -173,9 +173,9 @@ if(pa.length&&document.getElementById('chPang')){
 const VA=['VASEP – XK thủy sản 10 tháng (04/11/2026)','https://vasep.com.vn/san-pham-xuat-khau/tin-tong-hop/xuat-nhap-khau/xuat-khau-thuy-san-10-thang-vuot-10-4-ty-usd-tang-truong-kha-nhung-tom-va-thi-truong-my-chung-lai-38645.html'];
 if(document.getElementById('chVasep')){
  ctBar('chVasep',{categories:['Tôm','Cá tra','Cá ngừ'],series:[{name:'10T/2026',color:C.navy,values:[4.2199,2.0,0.8172]}],unit:'tỷ USD',digits:2,aria:'XK tôm, cá tra, cá ngừ 10T/2026'});
- fillTable('tbl-vasep',['Chỉ tiêu','10T/2026','So cùng kỳ'],[['XK thủy sản','10,459 tỷ USD','+12,1%'],['Tháng 10/2026 (ước)','1,315 tỷ USD','+13,5%'],['Tôm các loại','4,22 tỷ USD','+9,0%'],['Cá tra','tiến sát 2 tỷ USD','+11%'],['Cá ngừ','817 triệu USD','+5,1%']]);
- sourceLine('chVasep',[VA],'10T/2026','Số VASEP (theo mã HS của hiệp hội, khác chút số hải quan tổng). Cá tra VASEP ghi "tiến sát 2 tỷ USD", vẽ 2,0.',false);
- insight('chVasep','Tôm vẫn lớn gấp đôi cá tra nhưng tăng chậm hơn (+9% so với +11%); VASEP ghi XK tôm tháng 10 giảm. Tăng trưởng 10 tháng dựa vào nhóm cá và thị trường châu Á.');
+ fillTable('tbl-vasep',['Chỉ tiêu','10T/2026','So cùng kỳ'],[['XK thủy sản','10,459 tỷ USD','+12,1%'],['Tháng 10/2026 (VASEP ước)','1,315 tỷ USD','+13,5%'],['Tôm các loại','4,22 tỷ USD','+9,0%'],['Cá tra','tiến sát 2 tỷ USD','+11%'],['Cá ngừ','817 triệu USD','+5,1%']]);
+ sourceLine('chVasep',[VA],'10T/2026','Số VASEP (theo mã HS của hiệp hội, khác chút số hải quan tổng). Cá tra VASEP ghi "tiến sát 2 tỷ USD", vẽ 2,0.'+(()=>{const o=ex.find(r=>ym(r.date)==='2026-10');return o?' Tháng 10 theo Hải quan (chart XK theo tháng): '+nf(o.value,1)+' triệu USD ('+signed(yoyAt(ex,o),1)+'% YoY), khác số ước VASEP; hai nguồn không cộng lẫn.':''})(),false);
+ insight('chVasep','Tôm 4,22 tỷ USD (+9,0%) lớn gấp hơn hai lần cá tra nhưng tăng chậm hơn tổng ngành (+12,1%) và cá tra (+11%); tháng 10 XK tôm giảm 6,1% so cùng kỳ (VASEP).');
 }
 if(document.getElementById('chMkt2')){
  const cats=['Trung Quốc + HK','Mỹ','ASEAN'];
@@ -199,8 +199,10 @@ if((sh.length||cm50.length)&&document.getElementById('chShrimp')){
  barLineChart('chShrimp',{categories:months.map(m=>mon(m+'-01')),series:[{name:'Cà Mau 50 con/kg (Wi)',color:C.plum,kind:'line',values:months.map(m=>b[m]?.value??null)},{name:'Đồng Tháp '+shSize+' (VASEP)',color:C.gold,kind:'line',values:months.map(m=>a[m]?.value??null)}],unit:'nghìn đ/kg',digits:1,height:260,zeroBase:false,rotateLabels:true});
  legend('chShrimp',[['Cà Mau 50 con/kg · Wi',C.plum],['Đồng Tháp '+shSize+' · VASEP',C.gold]]);
  fillTable('tbl-shrimp',['Tháng','Cà Mau 50 con (Wi)','So cùng kỳ','Đồng Tháp (VASEP)','So cùng kỳ'],months.slice().reverse().map(m=>[mon(m+'-01'),nf(b[m]?.value,1),signed(yoyAt(cm50,b[m]),1)+'%',nf(a[m]?.value,1),signed(yoyAt(sh,a[m]),1)+'%']));
- sourceLine('chShrimp',[['WiData 74379 (Cà Mau 50 con/kg)','https://widata.vn/'],SRC.vasep],(cm50.length?'Cà Mau '+short(cm50.at(-1).date):'')+(sh.length?' · Đồng Tháp '+short(sh.at(-1).date):''),'Hai chuỗi khác vùng và cỡ: Wi 74379 tôm thẻ 50 con/kg Cà Mau (giá ngày, Wi nén về cuối tháng); VASEP tôm chân trắng Đồng Tháp cỡ '+shSize+', điểm giữa khoảng giá theo tuần (khoảng cỡ rộng nên ít nhạy).');
- {const L=cm50.at(-1),V=sh.at(-1);insight('chShrimp',(L?'Cà Mau 50 con '+nf(L.value,1)+' nghìn đ/kg ('+short(L.date)+', '+signed(yoyAt(cm50,L),0)+'% YoY)':'')+(V?'; Đồng Tháp '+nf(V.value,1)+' ('+short(V.date)+')':'')+'. Tôm nguyên liệu là chi phí chính của FMC, MPC (mua của hộ nuôi): giá nguyên liệu giảm nhanh hơn giá bán XK thì biên mở rộng.')}
+ const shStale=(()=>{let n=0;for(let i=sh.length-1;i>0&&sh[i].value===sh[i-1].value;i--)n++;return n>=3?{n:n+1,v:sh.at(-1).value,from:sh[sh.length-1-n].date}:null})();
+ sourceLine('chShrimp',[['WiData 74379 (Cà Mau 50 con/kg)','https://widata.vn/'],SRC.vasep],(cm50.length?'Cà Mau '+short(cm50.at(-1).date):'')+(sh.length?' · Đồng Tháp '+short(sh.at(-1).date):''),'Hai chuỗi khác vùng và cỡ: Wi 74379 tôm thẻ 50 con/kg Cà Mau (giá ngày, Wi nén về cuối tháng); VASEP tôm chân trắng Đồng Tháp cỡ '+shSize+', điểm giữa khoảng giá theo tuần (khoảng cỡ rộng nên ít nhạy).'+(shStale?' Chuỗi Đồng Tháp đứng yên ở '+nf(shStale.v,1)+' nghìn đ/kg qua '+shStale.n+' quan sát liên tiếp từ '+short(shStale.from)+': giá niêm yết không cập nhật, không dùng để đọc xu hướng.':''));
+ {const L=cm50.at(-1);if(L){const w=cm50.slice(-12),lo=w.reduce((x,r)=>r.value<x.value?r:x,w[0]),up=lo.value?(L.value/lo.value-1)*100:null;
+  insight('chShrimp','Cà Mau 50 con '+nf(L.value,1)+' nghìn đ/kg ('+short(L.date)+', '+signed(yoyAt(cm50,L),0)+'% YoY), '+(up!=null&&lo.date!==L.date?signed(up,0)+'% so với đáy 12 tháng '+nf(lo.value,1)+' ('+short(lo.date)+')':'đang ở đáy 12 tháng')+'. Đồng Tháp chỉ để tham chiếu cỡ khác'+(shStale?' (chuỗi đứng yên, xem ghi chú nguồn)':'')+'.')}}
 }
 if(document.getElementById('chMkt2T')){
  const cats=['Trung Quốc (+HK với tôm)','Mỹ','EU'];
@@ -318,21 +320,22 @@ kpi('spk-us',uL?nf(uL.value,0):'—',uL?'triệu USD · '+mon(uL.date):'—',uL?
 kpi('spk-pang',pL?nf(pL.value,1):'—',pL?'nghìn đ/kg · '+short(pL.date):'—',pL?signed(yoyAt(pa,pL),1)+'% so cùng kỳ':'',pa.slice(-12).map(r=>r.value),C.navy);
 {const cL=cm50.at(-1);kpi('spk-shrimp',cL?nf(cL.value,1):'—',cL?'nghìn đ/kg · Cà Mau (Wi) · '+short(cL.date):'—',cL?signed(yoyAt(cm50,cL),1)+'% so cùng kỳ':'',cm50.slice(-12).map(r=>r.value),C.plum)}
 kpi('spk-pe',peL?nf(peL[1],1)+'x':'—',peL?'P/E thủy sản · '+short(peL[0]):'—',peL?'P/B '+nf(peL[2],2)+'x':'',pe.slice(-30).map(r=>r[1]),C.grey);
-{const set=(k,v)=>document.querySelectorAll('[data-sf="'+k+'"]').forEach(e=>{e.textContent=v});set('pang',pL?nf(pL.value,1):'—');set('pang-date',pL?short(pL.date):'—');set('soy-yoy',signed(yoyAt(sm,sm.at(-1)),0)+'%')}
+const soyL=sm.at(-1),soyP=sm.at(-2),soyP2=sm.at(-3),soyFlag=!!(soyL&&soyP&&soyP2&&Math.abs(soyL.value-soyP.value)<0.05&&Math.abs(soyP.value/soyP2.value-1)>0.2);
+{const set=(k,v)=>document.querySelectorAll('[data-sf="'+k+'"]').forEach(e=>{e.textContent=v});set('pang',pL?nf(pL.value,1):'—');set('pang-date',pL?short(pL.date):'—');set('soy-yoy',signed(yoyAt(sm,sm.at(-1)),0)+'%');set('soy-flag',soyFlag?' (IMF; hai tháng cuối gần như bằng nhau sau cú nhảy, cần kiểm lại)':'')}
 const quick=document.querySelector('.hero .insight');
 if(quick&&eL){
- quick.innerHTML='';quick.append(make('b','','Đọc nhanh từ dữ liệu công khai: '),`XK thủy sản ${mon(eL.date)} ${nf(eL.value,0)} triệu USD (${signed(yoyAt(ex,eL),1)}%), lũy kế ${signed(ytdYo(ex),1)}%. Sang Trung Quốc lũy kế ${signed(ytdYo(cn),0)}%, sang Mỹ ${signed(ytdYo(us),0)}% (đến ${uL?mon(uL.date):''}). Cá tra nguyên liệu ${nf(pL?.value,1)}, tôm thẻ ${(cm50.at(-1)?'Cà Mau 50 con '+nf(cm50.at(-1).value,1):'Đồng Tháp '+nf(sL?.value,1))} nghìn đ/kg${spr.length?`; spread cá tra (EU) ${nf(spr.at(-1).vhc,2)} USD/kg`:''}. Khô đậu ${signed(yoyAt(sm,sm.at(-1)),0)}% YoY.`);
+ quick.innerHTML='';quick.append(make('b','','Đọc nhanh từ dữ liệu công khai: '),`XK thủy sản ${mon(eL.date)} ${nf(eL.value,0)} triệu USD (${signed(yoyAt(ex,eL),1)}%), lũy kế ${signed(ytdYo(ex),1)}%. Sang Trung Quốc lũy kế ${signed(ytdYo(cn),0)}%, sang Mỹ ${signed(ytdYo(us),0)}% (đến ${uL?mon(uL.date):''}). Cá tra nguyên liệu ${nf(pL?.value,1)}, tôm thẻ ${(cm50.at(-1)?'Cà Mau 50 con '+nf(cm50.at(-1).value,1):'Đồng Tháp '+nf(sL?.value,1))} nghìn đ/kg${spr.length?`; spread cá tra (EU) ${nf(spr.at(-1).vhc,2)} USD/kg`:''}. Khô đậu ${signed(yoyAt(sm,sm.at(-1)),0)}% YoY${soyFlag?' (IMF; hai tháng cuối gần như bằng nhau sau cú nhảy, cần kiểm lại)':''}.`);
  Object.assign(quick.dataset,{updateKind:'ai',cadence:'on-data-change',refreshStatus:'derived'});
 }
-const cnY=ytdYo(cn),usY=ytdYo(us),smY=yoyAt(sm,sm.at(-1)),shY=yoyAt(sh,sL);
+const cnY=ytdYo(cn),usY=ytdYo(us),smY=yoyAt(sm,sm.at(-1)),shY=yoyAt(cm50,cm50.at(-1));
 const row=(group,name,big,evidence,cond,st,who,chart)=>({group,name,big,chart,st,mid:[evidence,cond],end:[who]});
 const score=[
- row('Thị trường','Trung Quốc tăng mạnh',[signed(cnY,0)+'%','XK sang TQ lũy kế'],'XK sang TQ '+(cL?mon(cL.date)+' '+nf(cL.value,0)+' triệu USD':'—')+'; VHC TQ tháng 8 +56%','XK sang TQ lũy kế về dưới +10%',cnY==null?'na':cnY>15?'good':cnY<0?'risk':'watch','▲ VHC · ANV · MPC','chMkt'),
- row('Thị trường','Mỹ không tăng',[signed(usY,0)+'%','XK sang Mỹ lũy kế'],'Mục 301 +12,5% từ 24/07/2026; VHC Mỹ tháng 8 −15%','XK sang Mỹ trở lại tăng > 5% YoY',usY==null?'na':usY<3?'risk':'watch','▼ cả ngành','chMkt'),
+ row('Thị trường','Trung Quốc tăng mạnh',[signed(cnY,0)+'%','XK sang TQ lũy kế'],'XK sang TQ '+(cL?mon(cL.date)+' '+nf(cL.value,0)+' triệu USD':'—'),'XK sang TQ lũy kế về dưới +10%',cnY==null?'na':cnY>15?'good':cnY<0?'risk':'watch','▲ VHC · ANV · MPC','chMkt'),
+ row('Thị trường','Mỹ không tăng',[signed(usY,0)+'%','XK sang Mỹ lũy kế'],'Mục 301 +12,5% từ 24/07/2026','XK sang Mỹ trở lại tăng > 5% YoY',usY==null?'na':usY<3?'risk':'watch','▼ cả ngành','chMkt'),
  row('Thuế Mỹ','CBPG cá tra tăng ở POR21',['0,84','USD/kg ANV (từ 0)'],'Biên Đông 1,00; NTSF 0,38; VHC đã rút khỏi lệnh','Kỳ POR22 về 0','risk','▼ ANV · ▲ VHC (tương đối)','chPangDuty'),
  row('Thuế Mỹ','CBPG tôm POR19 cao hơn',['10,71%','Sao Ta cuối cùng 06/11/2026 (POR18: 4,58%)'],'Ecuador không có CBPG, CVD 3,78%','POR20 sơ bộ (dự kiến ~5/2027) thấp hơn 10,71%','risk','▼ FMC','chShrimpDuty'),
  row('Chi phí','Thức ăn cá tra tăng',[signed(smY,0)+'%','khô đậu YoY'],'Ngô '+signed(yoyAt(co,co.at(-1)),0)+'% YoY; ANV biên gộp Q2 16,1%','Khô đậu, ngô về âm YoY',smY==null?'na':smY>10?'risk':smY<0?'good':'watch','▼ ANV · VHC · IDI','chFeed'),
- row('Chi phí','Tôm nguyên liệu rẻ',[signed(shY,0)+'%','tôm chân trắng Đồng Tháp YoY'],'Từ đỉnh 146 nghìn đ/kg (12/2025) về '+(sL?nf(sL.value,1):'—'),'Giá tôm nguyên liệu tăng lại > 120 nghìn',shY==null?'na':shY<-5?'good':shY>10?'risk':'watch','▲ FMC · MPC','chShrimp'),
+ row('Chi phí','Giá tôm nguyên liệu (Cà Mau)',[signed(shY,0)+'%','tôm thẻ Cà Mau 50 con YoY'],'Cà Mau '+(cm50.at(-1)?nf(cm50.at(-1).value,1)+' nghìn đ/kg ('+short(cm50.at(-1).date)+')':'—')+'; Đồng Tháp đứng yên, không dùng','Giá tôm nguyên liệu Cà Mau tăng lại > 120 nghìn',shY==null?'na':shY<-5?'good':shY>10?'risk':'watch','▲ FMC · MPC','chShrimp'),
  row('Margin','Spread cá tra sau thuế',[spr.length?nf(spr.at(-1).anv,2):'—','USD/kg ANV (EU − cá NL − 0,84)'],spr.length?'VHC '+nf(spr.at(-1).vhc,2)+' USD/kg ('+mon(spr.at(-1).m+'-01')+')':'—','Spread ANV dưới 1,0 USD/kg',spr.length?(spr.at(-1).anv<1?'risk':spr.at(-1).anv<1.5?'watch':'good'):'na','▼ ANV · ▲ VHC (tương đối)','chPangSpread'),
  row('Định giá','Định giá đã hạ',[peL?nf(peL[1],1)+'x':'—','P/E thủy sản'],'P/E '+(peL?nf(peL[1],1)+'x':'—')+(pe0?' (đầu kỳ '+nf(pe0[1],1)+'x, '+short(pe0[0])+')':''),'Lợi nhuận quý III giảm do thuế Mỹ',peL?'info':'na','VHC · ANV · FMC · MPC','chSectorVal')];
 const nGood=score.filter(r=>r.st==='good').length,nRisk=score.filter(r=>r.st==='risk').length;
@@ -343,5 +346,15 @@ window.SEAFOOD_BRIEF={
  score,
  events:[['Đầu tháng','Hải quan, VASEP: XK tháng trước'],['Hằng tháng','VHC, FMC công bố doanh số tháng'],['20–30/10','BCTC quý III'],['~05/2027','Sơ bộ POR20 tôm; đã có cuối POR19 (06/11/2026) (đếm ngược ở tab Thuế); sơ bộ POR22 cá tra'],['Pending đợt 2','CNA Ecuador: XK tôm theo nước (xlsx tháng)']]
 };
+// Tôm: số mới nhất cho Triển vọng (ts-02, ts-05 biến 2), lấy động từ dữ liệu trên trang.
+{const L=cm50.at(-1),M=window.SHRIMP_MARKET?.blocks||{},vn=(M.vn_monthly?.total||[]).filter(r=>r[3]==='reported').at(-1),usv=M.us_price?.VN||[],ul=usv.at(-1),up=ul?usv.find(r=>r[0]===String(+ul[0].slice(0,4)-1)+ul[0].slice(4)):null;
+ const mm=m=>'T'+Number(m.slice(5,7))+'/'+m.slice(2,4);
+ if(L){const w=cm50.slice(-12),lo=w.reduce((x,r)=>r.value<x.value?r:x,w[0]),upc=lo.value?(L.value/lo.value-1)*100:null,yy=yoyAt(cm50,L);
+  const ev=['Cà Mau 50 con/kg '+mm(L.date)+': '+nf(L.value,1)+' nghìn đ/kg ('+signed(yy,1)+'% YoY)'+(upc!=null&&lo.date!==L.date?', '+signed(upc,0)+'% so với đáy 12 tháng ('+nf(lo.value,1)+', '+mm(lo.date)+')':'')+(vn?'. Kim ngạch XK tôm VN '+mm(vn[0])+': '+nf(vn[1]/1e6,1)+' triệu USD'+(vn[2]!=null?' ('+signed(vn[2],1)+'% YoY, VASEP)':''):'')+'.'];
+  const e1=document.querySelector('[data-sf-ev="shrimp"]');if(e1)e1.textContent=ev[0];
+  const e2=document.querySelector('[data-sf-ev="shrimp-short"]');if(e2)e2.textContent=ev[0].split('. Kim ngạch')[0];
+  const asp=ul&&up&&up[3]?(ul[3]/up[3]-1)*100:null,i2=document.querySelector('[data-sf-imp="shrimp"]');
+  if(i2&&asp!=null&&yy!=null){i2.innerHTML='<b>Hàm ý:</b> đơn giá tôm thô VN tại Mỹ '+mm(ul[0])+' '+nf(ul[3],2)+' USD/kg ('+signed(asp,1)+'% YoY, chưa quy tỷ giá); giá nguyên liệu '+signed(yy,1)+'% YoY, '+(yy<asp?'giảm nhanh hơn giá bán nên chi phí đầu vào hỗ trợ biên':'không giảm nhanh hơn giá bán nên không hỗ trợ biên')+'. Hai kỳ lệch nhau.'}}
+}
 const built=document.getElementById('wi-built');if(built&&W.built_at)built.textContent='Dựng từ nguồn công khai lúc '+new Date(W.built_at).toLocaleString('vi-VN')+'; giá hàng hóa: IMF/FRED, EIA, ICE.';
 })();
