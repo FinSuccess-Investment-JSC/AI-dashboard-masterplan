@@ -371,5 +371,126 @@
    }
   ],
   "outlooks": []
+ },
+ "Cao-su": {
+  "series": [
+   {
+    "key": "th_str20",
+    "label": "STR 20 Thái Lan",
+    "unit": "US cent/kg",
+    "file": "data/rubber-data.json",
+    "path": "series/th_str20",
+    "day": 3,
+    "week": 6,
+    "freq": "d",
+    "back": 5
+   },
+   {
+    "key": "sg_tsr20",
+    "label": "TSR 20 Singapore",
+    "unit": "US cent/kg",
+    "file": "data/rubber-data.json",
+    "path": "series/sg_tsr20",
+    "day": 3,
+    "week": 6,
+    "freq": "d",
+    "back": 5
+   }
+  ],
+  "outlooks": [
+   {
+    "id": "anrpc-mrrt",
+    "name": "ANRPC Monthly Rubber Market Report",
+    "url": "https://www.anrpc.org/"
+   }
+  ]
+ },
+ "Phan-bon": {
+  "series": [
+   {
+    "key": "urea",
+    "label": "Urê Trung Đông",
+    "unit": "USD/tấn",
+    "file": "data/fertilizer-data.json",
+    "path": "series/urea",
+    "day": 6,
+    "week": 12,
+    "freq": "m",
+    "back": 3
+   },
+   {
+    "key": "dap",
+    "label": "DAP",
+    "unit": "USD/tấn",
+    "file": "data/fertilizer-data.json",
+    "path": "series/dap",
+    "day": 6,
+    "week": 12,
+    "freq": "m",
+    "back": 3
+   },
+   {
+    "key": "potash",
+    "label": "Kali MOP",
+    "unit": "USD/tấn",
+    "file": "data/fertilizer-data.json",
+    "path": "series/potash",
+    "day": 6,
+    "week": 12,
+    "freq": "m",
+    "back": 3
+   }
+  ],
+  "outlooks": [
+   {
+    "id": "wb-pinksheet",
+    "name": "World Bank Commodity Markets (Pink Sheet)",
+    "url": "https://www.worldbank.org/en/research/commodity-markets"
+   }
+  ]
+ },
+ "Nong-nghiep": {
+  "series": [
+   {
+    "key": "wb_coffee_robusta",
+    "label": "Cà phê Robusta",
+    "unit": "USD/kg",
+    "file": "data/agri-data.json",
+    "path": "series/wb_coffee_robusta",
+    "day": 6,
+    "week": 12,
+    "freq": "m",
+    "back": 3
+   },
+   {
+    "key": "wb_rice_th5",
+    "label": "Gạo Thái Lan 5% tấm",
+    "unit": "USD/tấn",
+    "file": "data/agri-data.json",
+    "path": "series/wb_rice_th5",
+    "day": 5,
+    "week": 10,
+    "freq": "m",
+    "back": 3
+   },
+   {
+    "key": "rice5",
+    "label": "Gạo XK 5% tấm ĐBSCL",
+    "unit": "nghìn VND/kg",
+    "file": "data/agri-public-data.json",
+    "path": "blocks/commodity/series/rice5",
+    "day": 4,
+    "week": 8,
+    "freq": "m",
+    "back": 4
+   }
+  ],
+  "outlooks": [
+   {
+    "id": "usda-wasde",
+    "name": "USDA WASDE (gạo, cà phê)",
+    "url": "https://www.usda.gov/oce/commodity/wasde"
+   }
+  ]
  }
 }

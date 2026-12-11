@@ -185,6 +185,111 @@
    "freq": "m",
    "source_file": "data/retail-public-data.json",
    "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Cao-su",
+   "kind": "price",
+   "key": "sg_tsr20",
+   "label": "TSR 20 Singapore",
+   "unit": "US cent/kg",
+   "date": "2026-12-09",
+   "value": 257.6,
+   "prev": {
+    "date": "2026-12-08",
+    "value": 255.0
+   },
+   "week_ago": {
+    "date": "2026-12-02",
+    "value": 242.3
+   },
+   "chg_day_pct": 1.02,
+   "chg_5d_pct": 6.31,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/rubber-data.json",
+   "found": "2026-12-11T13:56+07:00"
+  },
+  {
+   "sector": "Cao-su",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "anrpc-mrrt",
+     "name": "ANRPC Monthly Rubber Market Report",
+     "url": "https://www.anrpc.org/"
+    }
+   ],
+   "found": "2026-12-11T13:56+07:00"
+  },
+  {
+   "sector": "Phan-bon",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "wb-pinksheet",
+     "name": "World Bank Commodity Markets (Pink Sheet)",
+     "url": "https://www.worldbank.org/en/research/commodity-markets"
+    }
+   ],
+   "found": "2026-12-11T13:56+07:00"
+  },
+  {
+   "sector": "Nong-nghiep",
+   "kind": "price",
+   "key": "wb_coffee_robusta",
+   "label": "Cà phê Robusta",
+   "unit": "USD/kg",
+   "date": "2026-11",
+   "value": 3.32,
+   "prev": {
+    "date": "2026-10",
+    "value": 3.63
+   },
+   "week_ago": {
+    "date": "2026-08",
+    "value": 3.98
+   },
+   "chg_day_pct": -8.54,
+   "chg_5d_pct": -16.58,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/agri-data.json",
+   "found": "2026-12-11T13:56+07:00"
+  },
+  {
+   "sector": "Nong-nghiep",
+   "kind": "price",
+   "key": "rice5",
+   "label": "Gạo XK 5% tấm ĐBSCL",
+   "unit": "nghìn VND/kg",
+   "date": "2026-11-12",
+   "value": 11.593,
+   "prev": {
+    "date": "2026-10-29",
+    "value": 10.886
+   },
+   "week_ago": {
+    "date": "2026-07-30",
+    "value": 11.193
+   },
+   "chg_day_pct": 6.49,
+   "chg_5d_pct": 3.57,
+   "back": 4,
+   "freq": "m",
+   "source_file": "data/agri-public-data.json",
+   "found": "2026-12-11T13:56+07:00"
+  },
+  {
+   "sector": "Nong-nghiep",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "usda-wasde",
+     "name": "USDA WASDE (gạo, cà phê)",
+     "url": "https://www.usda.gov/oce/commodity/wasde"
+    }
+   ],
+   "found": "2026-12-11T13:56+07:00"
   }
  ]
 }
