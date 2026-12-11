@@ -1,0 +1,24 @@
+{
+  "sector": "power",
+  "label": "Điện",
+  "dashboard": "Dien",
+  "groups_source": "data/power-financials.json",
+  "group_labels_short": {"hydro": "Thủy điện", "coal": "Than", "gas": "Khí", "re": "Tái tạo", "diversified": "Khác", "epc": "Khác"},
+  "filter_groups": [
+    {"id": "hydro", "label": "Thủy điện", "members": ["hydro"]},
+    {"id": "coal", "label": "Than", "members": ["coal"]},
+    {"id": "gas", "label": "Khí", "members": ["gas"]},
+    {"id": "re", "label": "Tái tạo", "members": ["re"]},
+    {"id": "other", "label": "Khác", "members": ["diversified", "epc"]}
+  ],
+  "index_member_groups": ["hydro", "coal", "gas", "re", "diversified"],
+  "benchmarks": ["VN100", "VNINDEX"],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {"method": "capped_mcap", "cap": 0.20, "rebalance": "weekly, mcap of last session of previous week"},
+  "liquidity": {"adtv_window": 60, "min_median_adtv_vnd": 100000000, "min_traded_ratio": 0.80, "max_flat_ratio": 0.60, "min_history_sessions": 252},
+  "residual": {"window": 252, "min_obs": 150, "horizons_weeks": [4, 13, 26, 52], "weights": [0.20, 0.35, 0.30, 0.15], "winsor_z": 3.0},
+  "ranking": {"min_n_group_show": 3, "min_n_group_warn": 5},
+  "flow": {"median_weeks": 26, "min_median_obs": 13, "ema_weeks": 3},
+  "pressure": {"windows": [10, 20, 60], "default_window": 20, "min_valid_ratio": 0.6}
+}
