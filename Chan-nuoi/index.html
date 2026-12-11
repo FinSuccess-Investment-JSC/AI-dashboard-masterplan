@@ -184,7 +184,7 @@
       </div>
       <div class="card" data-block-id="cn-10" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
         <div class="chart-title">Giá heo hơi toàn quốc nhiều năm và mùa vụ</div>
-        <div class="chart-sub">nghìn đ/kg · bình quân tháng · WiData</div>
+        <div class="chart-sub">nghìn đ/kg · giá phiên cuối tháng · WiData</div>
         <div id="chHog"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-hog"></table></div></details>
       </div>
@@ -248,14 +248,14 @@
       </div>
       <div class="card" data-block-id="cn-d1" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
         <div class="chart-title">Doanh thu và lợi nhuận theo quý</div>
-        <div class="chart-sub">nghìn tỷ đồng · mã đang chọn</div>
+        <div class="chart-sub">nghìn tỷ đồng · mã đang chọn (BAF, DBC, MML)</div>
         <div id="chCoView"></div>
         <div id="coKpis" class="hd-cokpis"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-coview"></table></div></details>
       </div>
       <div class="card" data-block-id="cn-d2" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">Biên gộp so với giá heo bình quân quý</div>
-        <div class="chart-sub">% và nghìn đ/kg · mã đang chọn</div>
+        <div class="chart-title">Biên gộp so với giá heo (TB 3 giá cuối tháng của quý)</div>
+        <div class="chart-sub">% và nghìn đ/kg · mã đang chọn (BAF, DBC, MML)</div>
         <div id="chCoMargin"></div>
       </div>
       <div class="card" data-block-id="cn-12" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
@@ -307,7 +307,7 @@
       </div>
       <div class="card" data-block-id="cn-06" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
         <div class="chart-title">Doanh thu và lợi nhuận theo quý</div>
-        <div class="chart-sub">nghìn tỷ đồng · từng mã, không cộng</div>
+        <div class="chart-sub">nghìn tỷ đồng · DBC, BAF, HAG, từng mã không cộng (rổ 5 mã đầy đủ ở 01 Tài chính ngành)</div>
         <div id="chLiveRev"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-live-rev"></table></div></details>
       </div>
@@ -326,17 +326,19 @@
     <!-- 28/11/2026: khối tin như Điện (app/livestock-news.js); thẻ chủ đề cũ bên dưới được dời vào details.of-rest ẩn khi dựng -->
     <section class="section"><div id="cn-news" aria-label="Tin ngành Chăn nuôi"><p role="status">Đang tải tin ngành Chăn nuôi…</p></div></section>
     <div class="sectionhead"><div><h2>Chủ đề nóng</h2><p>Câu chuyện đang dẫn dắt ngành.</p></div></div>
-    <div data-topic-key="hog_cycle" data-topic-segment="Chăn nuôi" data-topic-title="Giá heo giảm, thức ăn tăng">
+    <div data-topic-key="hog_cycle" data-topic-segment="Chăn nuôi" data-topic-title="Giá heo và chi phí thức ăn">
       <div class="card" data-block-id="cn-t1" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
-        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Heo hơi 23/10/2026: <b>46.000–51.000 đ/kg</b> toàn quốc (06/10: cao nhất 56.000)</li><li>Đàn heo doanh nghiệp tăng nhanh (BAF xuất bán 6T +61%)</li></ul>
-        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▼ DBC · BAF · HAG</p>
-        <div class="source-note">Nguồn: <a href="https://baovanhoa.vn/kinh-te/gia-heo-hoi-hom-nay-24102026-theo-doi-cung-cau-sau-dot-giam-278504.html" target="_blank" rel="noopener">Báo Văn hóa 24/10/2026</a> · <a href="https://baolaocai.vn/gia-lon-hoi-hom-nay-6102026-cao-nhat-56000-dongkg-post911190.html" target="_blank" rel="noopener">Báo Lào Cai 06/10/2026</a> · <a href="https://tapchicongthuong.vn/baf-tang-61--san-luong-heo-6-thang-dau-nam-2026--day-manh-dau-tu-cho-chu-ky-tang-truong-moi-538213.htm" target="_blank" rel="noopener">Tạp chí Công Thương</a></div>
+        <!-- 11/12/2026: số lấy động từ dữ liệu trên trang (hog-dashboard.js hotTopic); nội dung tĩnh dưới đây chỉ là snapshot 23/10/2026 khi chưa có dữ liệu -->
+        <ul id="cnHotHog" style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Snapshot 23/10/2026: heo hơi <b>46.000–51.000 đ/kg</b> toàn quốc (06/10: cao nhất 56.000)</li><li>Snapshot 6T/2026: BAF xuất bán heo +61%</li></ul>
+        <p id="cnHotHogImp" style="font-size:12.5px;margin:0"></p>
+        <div class="source-note" id="cnHotHogSrc">Nguồn: <a href="https://baovanhoa.vn/kinh-te/gia-heo-hoi-hom-nay-24102026-theo-doi-cung-cau-sau-dot-giam-278504.html" target="_blank" rel="noopener">Báo Văn hóa 24/10/2026</a> · <a href="https://baolaocai.vn/gia-lon-hoi-hom-nay-6102026-cao-nhat-56000-dongkg-post911190.html" target="_blank" rel="noopener">Báo Lào Cai 06/10/2026</a> · <a href="https://tapchicongthuong.vn/baf-tang-61--san-luong-heo-6-thang-dau-nam-2026--day-manh-dau-tu-cho-chu-ky-tang-truong-moi-538213.htm" target="_blank" rel="noopener">Tạp chí Công Thương</a></div>
       </div>
     </div>
   </div>
   <div class="card" style="margin-top:14px" data-block-id="cn-90" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-    <h3 style="margin-top:0;font-size:13.5px">Nguồn dữ liệu và khả năng tự động cập nhật</h3>
+    <details><summary style="cursor:pointer;font-size:13.5px;font-weight:700">Nguồn dữ liệu và khả năng tự động cập nhật</summary>
     <div class="source-note">Giá heo ba miền và tỉnh: scripts/fetch_hog_prices.py (Báo Hà Tĩnh, mỗi lượt 07:30 và 15:30) → data/raw/public/hog-prices.json; ngô, khô đậu: scripts/fetch_pinksheet.py (World Bank); ghép: scripts/build_livestock_public.py → data/livestock-public-data.js; quan sát nhập tay có kiểm: data/livestock/observations.json. Chuỗi tháng khác: scripts/build_sector_public.py (heo hơi WiData, ngô và khô đậu IMF/FRED, thức ăn NSO, nhập khẩu Hải quan, tỷ giá NHNN, P/E rổ VNDirect) → data/agri-public-data.js. BCTC quý: scripts/update_company_comparison.py (rổ livestock) → data/company-comparison.js, data/company-quarterly.js. Số tài liệu: data/agri/evidence.json.</div>
+    </details>
   </div>
   <div class="footer">Ngành Chăn nuôi Việt Nam · Dựng từ nguồn công khai có trích dẫn · 26/11/2026.</div>
 </div>

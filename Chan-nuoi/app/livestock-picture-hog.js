@@ -117,9 +117,9 @@ function hogLong() {
   const draw = () => {
     if (mode === 'long') {
       plot(id, {categories: ms.map(myl), tickLabels: ms.map(my), series: [
-        {name: 'Giá heo hơi bình quân tháng', color: '#d1583f', kind: 'line', values: ms.map(m => r1(WI.get(m)))},
+        {name: 'Giá heo hơi cuối tháng', color: '#d1583f', kind: 'line', values: ms.map(m => r1(WI.get(m)))},
         {name: 'Bình quân 12 tháng', color: '#e9a99b', kind: 'line', strokeWidth: 1.5, values: ms.map(m => r1(C.ma(WI, m, 12)))}],
-        unit: 'nghìn đ/kg', digits: 1, zeroBase: false, rotateLabels: true, key: 'long', aria: 'Giá heo hơi toàn quốc bình quân tháng'});
+        unit: 'nghìn đ/kg', digits: 1, zeroBase: false, rotateLabels: true, key: 'long', aria: 'Giá heo hơi toàn quốc, giá phiên cuối tháng'});
       fillTable('tbl-hog', ['Tháng', 'Giá (nghìn đ/kg)', 'Bình quân 12 tháng', 'So cùng kỳ'], ms.slice().reverse().map(m => [myl(m), nf(WI.get(m), 1), nf(C.ma(WI, m, 12), 1), fin(C.yoy(WI, m)) ? sg(C.yoy(WI, m)) + '%' : '—']));
     } else {
       const band = C.seasonalBand(WI, y0, y1), cats = band.map(b => 'T' + b.month);
@@ -137,8 +137,8 @@ function hogLong() {
   seg(id, [['long', 'Nhiều năm'], ['season', 'Mùa vụ']], v => { mode = v; draw(); });
   draw();
   const partial = sp.last >= new Date().toISOString().slice(0, 7);
-  srcLine(id, ['wi'], myl(sp.last) + (partial ? ' (tháng chưa hết)' : ''), `Heo hơi toàn quốc, bình quân tháng (WiData), ${myl(sp.first)}–${myl(sp.last)}.`
-    + (partial ? ` ${myl(sp.last)} là bình quân các phiên đã có trong tháng, chưa phải số cả tháng.` : '')
+  srcLine(id, ['wi'], myl(sp.last) + (partial ? ' (tháng chưa hết)' : ''), `Heo hơi toàn quốc, giá phiên cuối tháng (WiData), ${myl(sp.first)}–${myl(sp.last)}. Tab Chu kỳ ngành dùng bình quân các điểm giá trong tháng nên khác chuỗi này từ 2023-08.`
+    + (partial ? ` ${myl(sp.last)} là giá phiên mới nhất đã có trong tháng, chưa phải giá cuối tháng; điểm này cũng nằm trong bình quân 12 tháng và đường mùa vụ của năm hiện tại.` : '')
     + ` Mùa vụ: phân vị 25%, 50%, 75% của từng tháng lịch trên các năm đủ 12 tháng ${y0}–${y1}; chuỗi tháng này khác nguồn với giá ngày ba miền nên không nối hai chuỗi. Bình quân 12 tháng cần đủ 12 tháng.`);
 }
 
