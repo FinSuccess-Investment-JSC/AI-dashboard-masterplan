@@ -174,7 +174,7 @@
     var pf = function (v) { return nf(v, 0); }, p1 = function (v) { return nf(v, 1) + '%'; };
     host.innerHTML = '<div class="sx-dd-head"><div><b>' + esc(sec.label || key) + '</b> · chi tiết ' + esc(wkLabel(D.weeks[win[0]])) + ' – ' + esc(wkLabel(D.weeks[win[1]])) + (href ? ' · <a href="' + esc(href) + '">Mở dashboard ngành ›</a>' : '') + '</div><button type="button" class="si-btn sm sx-close" data-sx="close" aria-label="Đóng chi tiết">Đóng ×</button></div><div class="si-grid sx-dd-grid"></div>';
     var g = host.querySelector('.sx-dd-grid');
-    var ref = [{y: 80, label: '80', color: '#5B66AD'}, {y: 20, label: '20', color: '#C8553D'}];
+    var ref = [{y: 80, label: '80', color: '#C62828'}, {y: 20, label: '20', color: '#1D2678'}];
     miniChart(g, 'Percentile theo bốn nhóm điểm', 'Thang 0–100 so với các ngành cùng tuần · đường tham chiếu 80 và 20', mk(METRICS.map(function (m, i) { return {f: 'M', m: m[0], l: m[1], c: PAL[i]}; }), {fixed: [0, 100], fmt: pf, ref: ref}), win);
     miniChart(g, 'Sức mạnh tổng hợp và vùng các mô hình', 'Percentile mô hình chính; vùng = min–max của các mô hình A/B/C, nét đứt = trung vị', function () {
       var base = mk([{f: 'M', m: 'strength', l: 'Sức mạnh tổng hợp', c: PAL[0]}], {fixed: [0, 100], fmt: pf, ref: ref})(); if (!base) return null;

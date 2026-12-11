@@ -5,7 +5,7 @@
 .sx-grp select{height:34px;border:1px solid var(--si-line);border-radius:9px;background:var(--si-card);color:var(--si-ink);font:500 13px Inter,Arial,sans-serif;padding:0 8px}
 .sx-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:11.5px;color:var(--si-mute);margin:0 0 8px}
 .sx-legend i{display:inline-block;width:16px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.08)}
-.sx-b1{background:#E6A99A;color:#3a1d16}.sx-b2{background:#F0C9A0;color:#3a2a14}.sx-b3{background:#F0E3A8;color:#37330f}.sx-b4{background:#BFDDB1;color:#1b3319}.sx-b5{background:#5B66AD;color:#fff}
+.sx-b1{background:#1D2678;color:#fff}.sx-b2{background:#7F89C9;color:#fff}.sx-b3{background:#ECEEF4;color:#303540}.sx-b4{background:#EE9A94;color:#4a1310}.sx-b5{background:#C62828;color:#fff}
 .sx-nd{background:#EEF0F3;color:#8a92a3}
 html[data-theme=dark] .sx-nd{background:#23273d;color:#7d859b}
 .sx-ins{margin:0 0 8px;padding:8px 12px 8px 26px;border:1px solid var(--si-line);border-radius:10px;background:var(--si-card2);font-size:12.5px;line-height:1.5}
@@ -60,3 +60,8 @@ html[data-theme=dark] .sx-nd{background:#23273d;color:#7d859b}
 }
 .sx-tbl thead th.sx-wk small{width:auto!important;min-width:0!important;max-width:none!important;display:block!important;white-space:nowrap!important;margin:0 -2px!important}
 .sx-tbl thead th.sx-wk{padding-left:1px!important;padding-right:1px!important}
+/* Thang màu FinSuccess: xanh dương đậm (điểm thấp) -> nhạt -> đỏ (điểm cao). Ép thắng nền trong suốt hàng chẵn của brand.css. */
+.sx-tbl tbody td.sx-b1:not(#fs-x),.sx-legend i.sx-b1{background-color:#1D2678!important;color:#fff!important}.sx-tbl tbody td.sx-b2:not(#fs-x),.sx-legend i.sx-b2{background-color:#7F89C9!important;color:#fff!important}.sx-tbl tbody td.sx-b3:not(#fs-x),.sx-legend i.sx-b3{background-color:#ECEEF4!important;color:#303540!important}.sx-tbl tbody td.sx-b4:not(#fs-x),.sx-legend i.sx-b4{background-color:#EE9A94!important;color:#4a1310!important}.sx-tbl tbody td.sx-b5:not(#fs-x),.sx-legend i.sx-b5{background-color:#C62828!important;color:#fff!important}
+.sx-tbl tbody td.sx-nd:not(#fs-x),.sx-legend i.sx-nd{background:repeating-linear-gradient(135deg,#fff 0 4px,#EEF0F3 4px 8px)!important;color:#8a92a3!important}
+html[data-theme=dark] .sx-tbl tbody td.sx-nd:not(#fs-x),html[data-theme=dark] .sx-legend i.sx-nd{background:repeating-linear-gradient(135deg,#14172b 0 4px,#23273d 4px 8px)!important}
+html[data-theme=dark] .sx-tbl tbody td.sx-b3:not(#fs-x),html[data-theme=dark] .sx-legend i.sx-b3{background-color:#3a3f5a!important;color:#E8EAF2!important}
