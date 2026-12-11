@@ -111,7 +111,7 @@ function drawMkt() {
   src('chDMMkt', 'Vinamilk, báo cáo thường niên (dẫn NielsenIQ); ' + VNMS);
   table('chDMMkt', ['Năm', 'Ngành sữa (%)', 'Vinamilk trong nước (%)'], ys.map(y => [y, fin(MG[y]) ? sg(MG[y], 1) : '—', sg(yoy(DOM, y), 1)]));
   const ks = Object.keys(MG).sort(), neg = ks.filter(y => MG[y] < 0);
-  insight('chDMMkt', `Giá trị ngành sữa giảm ở ${neg.length}/${ks.length} năm có số (${neg.join(', ')}), trong khi doanh thu trong nước của Vinamilk đi ngang quanh ${nf(DOM[GY.at(-1)] / 1000, 0)} nghìn tỷ đồng: thị trường trong nước không còn tăng về giá trị.`);
+  insight('chDMMkt', `Giá trị ngành sữa giảm ở ${neg.length}/${ks.length} năm có số (${neg.join(', ')}), trong khi doanh thu trong nước của Vinamilk đi ngang quanh ${nf(DOM[GY.at(-1)] / 1000, 0)} nghìn tỷ đồng (năm ${GY.at(-1)}): ở các năm có số, thị trường trong nước chưa tăng về giá trị; chưa gồm kết quả quý của năm đang chạy.`);
 }
 function drawGeo() {
   mount('chDMGeo', {categories: GY, series: [{name: 'Trong nước', color: C.navy, kind: 'bar', values: GY.map(y => DOM[y])}, {name: 'Nước ngoài', color: C.teal, kind: 'bar', values: GY.map(y => OVS[y])}], unit: 'tỷ đồng', digits: 0, stackable: true, native: 'stack', aria: 'Doanh thu Vinamilk theo thị trường'});
