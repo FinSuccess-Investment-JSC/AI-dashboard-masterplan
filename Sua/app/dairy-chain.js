@@ -303,15 +303,15 @@ const NODE = (() => {
   const YS = 1.3, A = (x, y, w, h = 28) => ({x, y: Math.round(y * YS), w, h});
   return {
     mix: {...A(10, 6, 66), l: 'Product mix', k: 'rev', link: null, tr: 'Cơ cấu sản phẩm'}, asp: {...A(10, 46, 66), l: 'ASP', k: 'rev', tr: 'Giá bán bình quân'}, vol: {...A(84, 46, 66), l: 'Volume', k: 'rev', link: '#rf-q-output', tr: 'Sản lượng'},
-    rev: {...A(38, 106, 84, 30), l: 'Doanh thu', k: 'rev', fin: 'rev', link: '#rf-q-model'},
+    rev: {...A(38, 106, 84, 30), l: 'Doanh thu', k: 'rev', fin: 'rev', link: '#rf-q-rev'},
     c1: {...A(170, 6, 74, 26), l: 'Sữa bột nhập', k: 'cost', link: '#rf-q-input', ser: 'wmp'}, c2: {...A(250, 6, 74, 26), l: 'Sữa tươi NL', k: 'cost', link: '#rf-q-input'},
     c3: {...A(170, 38, 74, 26), l: 'USD/VND', k: 'cost', ser: 'usdvnd'}, c4: {...A(250, 38, 74, 26), l: 'Thức ăn CN', k: 'cost', link: '#rf-q-input', ser: 'soymeal'},
     c5: {...A(170, 70, 74, 26), l: 'Bao bì, phụ liệu', k: 'cost', ser: 'sugar'}, c6: {...A(250, 70, 74, 26), l: 'Công suất SD', k: 'cost', link: '#rf-q-output'},
     cogs: {...A(206, 106, 84, 30), l: 'Giá vốn', k: 'cost', fin: 'cogs', link: '#rf-q-lag'},
     gross: {...A(112, 160, 106, 30), l: 'LN gộp', k: 'prof', fin: 'gross', link: '#rf-q-gm'},
-    sell: {...A(10, 160, 84), l: 'CP bán hàng', k: 'cost', fin: 'sell', link: '#rf-q-model'}, adm: {...A(236, 160, 84), l: 'CP quản lý', k: 'cost', fin: 'adm', link: '#rf-q-model'},
+    sell: {...A(10, 160, 84), l: 'CP bán hàng', k: 'cost', fin: 'sell', link: '#rf-q-compare'}, adm: {...A(236, 160, 84), l: 'CP quản lý', k: 'cost', fin: 'adm', link: '#rf-q-compare'},
     core: {...A(112, 212, 106, 30), l: 'LN HĐ cốt lõi', k: 'prof', fin: 'core', link: '#rf-q-gm'},
-    fin: {...A(10, 264, 70), l: 'TC + khác', k: 'prof', fin: 'fin'}, tax: {...A(250, 264, 70), l: 'Thuế', k: 'cost', fin: 'tax'}, npat: {...A(112, 264, 106, 30), l: 'LNST', k: 'prof', fin: 'npat', link: '#rf-q-model'},
+    fin: {...A(10, 264, 70), l: 'TC + khác', k: 'prof', fin: 'fin'}, tax: {...A(250, 264, 70), l: 'Thuế', k: 'cost', fin: 'tax'}, npat: {...A(112, 264, 106, 30), l: 'LNST', k: 'prof', fin: 'npat', link: '#rf-q-rev'},
     nopat: {...A(10, 322, 74, 30), l: 'LN HĐ sau thuế', k: 'cash', fin: 'nopat'}, da: {...A(90, 322, 70, 30), l: '+ Khấu hao', k: 'cash', fin: 'da'}, capex: {...A(166, 322, 70, 30), l: '− CAPEX', k: 'cash', fin: 'capex'}, wc: {...A(242, 322, 78, 30), l: '− ΔVLĐ', k: 'cash', fin: 'wc'},
     fcff: {...A(112, 376, 106, 30), l: 'FCFF', k: 'cash', fin: 'fcff'},
   };
