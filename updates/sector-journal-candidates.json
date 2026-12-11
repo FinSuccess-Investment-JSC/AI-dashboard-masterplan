@@ -1,0 +1,71 @@
+{
+ "items": [
+  {
+   "sector": "Dau-khi",
+   "kind": "price",
+   "key": "brent",
+   "label": "Brent giao ngay (EIA)",
+   "unit": "USD/thùng",
+   "date": "2026-12-08",
+   "value": 101.36,
+   "prev": {
+    "date": "2026-12-07",
+    "value": 95.19
+   },
+   "week_ago": {
+    "date": "2026-12-01",
+    "value": 98.28
+   },
+   "chg_day_pct": 6.48,
+   "chg_5d_pct": 3.13,
+   "found": "2026-12-11T11:22+07:00"
+  },
+  {
+   "sector": "Dau-khi",
+   "kind": "price",
+   "key": "henry_hub",
+   "label": "Khí Henry Hub (EIA)",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-08",
+   "value": 3.09,
+   "prev": {
+    "date": "2026-12-07",
+    "value": 2.54
+   },
+   "week_ago": {
+    "date": "2026-12-01",
+    "value": 3.14
+   },
+   "chg_day_pct": 21.65,
+   "chg_5d_pct": -1.59,
+   "found": "2026-12-11T11:22+07:00"
+  },
+  {
+   "sector": "Dau-khi",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "eia-steo",
+     "name": "EIA Short-Term Energy Outlook",
+     "url": "https://www.eia.gov/outlooks/steo/"
+    },
+    {
+     "id": "opec-momr",
+     "name": "OPEC Monthly Oil Market Report",
+     "url": "https://www.opec.org/opec_web/en/publications/338.htm"
+    },
+    {
+     "id": "iea-omr",
+     "name": "IEA Oil Market Report",
+     "url": "https://www.iea.org/topics/oil-market-report"
+    },
+    {
+     "id": "opecplus",
+     "name": "Quyết định sản lượng OPEC+ (họp JMMC/ministerial)",
+     "url": "https://www.opec.org/opec_web/en/press_room/28.htm"
+    }
+   ],
+   "found": "2026-12-11T11:22+07:00"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "_note": "Nhật ký chuyên viên ngành (11/12/2026): ngưỡng biến động giá và danh sách báo cáo dự báo để AI soạn nháp. Thêm ngành: thêm khóa thư mục ngành.",
+ "Dau-khi": {
+  "series": [
+   {"key": "brent", "label": "Brent giao ngay (EIA)", "unit": "USD/thùng", "day": 3, "week": 7},
+   {"key": "wti", "label": "WTI (EIA)", "unit": "USD/thùng", "day": 4, "week": 8},
+   {"key": "henry_hub", "label": "Khí Henry Hub (EIA)", "unit": "USD/MMBtu", "day": 8, "week": 15}
+  ],
+  "outlooks": [
+   {"id": "eia-steo", "name": "EIA Short-Term Energy Outlook", "url": "https://www.eia.gov/outlooks/steo/"},
+   {"id": "opec-momr", "name": "OPEC Monthly Oil Market Report", "url": "https://www.opec.org/opec_web/en/publications/338.htm"},
+   {"id": "iea-omr", "name": "IEA Oil Market Report", "url": "https://www.iea.org/topics/oil-market-report"},
+   {"id": "opecplus", "name": "Quyết định sản lượng OPEC+ (họp JMMC/ministerial)", "url": "https://www.opec.org/opec_web/en/press_room/28.htm"}
+  ]
+ }
+}

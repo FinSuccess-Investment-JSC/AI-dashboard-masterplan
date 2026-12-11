@@ -5,6 +5,11 @@
 - Clone mới: `git clone https://gitlab.fisc.vn/finsuccess/AI-dashboard-masterplan.git`. Nếu `git remote -v` còn trỏ github.com thì đổi: `git remote set-url origin https://gitlab.fisc.vn/finsuccess/AI-dashboard-masterplan.git`.
 - Không dùng `gh`/PR GitHub; dùng Merge Request trên GitLab. CI chạy bằng `.gitlab-ci.yml` (GitHub Actions đã tắt).
 
+## Nhật ký chuyên viên ngành (người dùng chốt 11/12/2026)
+- Tab lớn "Nhật ký chuyên viên" cuối thanh tab mọi trang ngành có `nav.majortabs` (hash `#mtj`). Nguồn duy nhất `assets/sector-journal.js`; `python scripts/sync_sector_journal.py` chép vào `<Ngành>/app/` và nạp cuối `<body>` (ngành mới phải chạy lại; `--check` để kiểm). Dữ liệu `<Ngành>/journal.json`.
+- Năm loại: Short note · Biến động giá & số liệu · Báo cáo & dự báo · Tin đồn · Tổng hợp tuần. Analyst mở khóa bằng token GitLab (quyền api trên repo này) để viết/sửa/xóa/duyệt, ghi qua GitLab Files API.
+- AI soạn nháp (`status:"draft"`, chỉ analyst thấy, bấm Duyệt mới đăng; không bao giờ tự đăng): job `sector-journal` (SCHED=journal 8:30/16:30, SCHED=weekly thứ Hai 8:00) chạy `scripts/sector_journal_scan.py` (ngưỡng ở `config/sector-journal.json`: giá biến động mạnh, kỳ mới của EIA STEO/OPEC MOMR/IEA OMR/OPEC+) rồi Claude theo `updates/sector-journal-routine.md`. Hiện cấu hình Dầu khí; ngành khác thêm khóa trong config.
+
 ## Chế độ chỉ xem trong website tổng (05/12/2026)
 - fisc.vn (terminal, mục Ngành) gắn `?fisc_mode=view` vào URL iframe cho thành viên hạng Vàng, `?fisc_mode=full` cho Kim cương. Chỉ xem: cuộn, chuyển ngành (thanh ngành, Tra cứu ngành), tab, sub-tab, tab mô hình kinh doanh, nhóm/mục lục tab Chính sách, Mục lục ☰, link "→" mục tiếp theo, Gọn/Đầy đủ, `<details>`, ⓘ; khóa thao tác chart/bản đồ, Bảng, Phóng to, Ghép, Chia sẻ ảnh, bảng, Bố cục, ⌘K, sáng/tối, Khách/Analyst. Cùng cách làm với Stock dashboard (`_template/view-only.js` bên repo nguồn Stock).
 - Nguồn duy nhất `assets/view-only.js`; `python scripts/sync_view_only.py` chép vào `<Ngành>/app/` và nạp nó đầu tiên trong `<head>` mọi trang (rồi chạy `prepare_release.py`). **Ngành/trang mới phải chạy lại script này**; `--check` để kiểm. Vùng điều hướng mới cần bấm được thì thêm selector vào `ZONES`/`ITEMS` trong file đó.
