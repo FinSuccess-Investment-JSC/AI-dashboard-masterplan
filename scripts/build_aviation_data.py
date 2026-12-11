@@ -47,6 +47,13 @@ NSO_KEYS = {
     'vis_kh': ('Cam-pu-chia', 'lượt', 1),
 }
 SINCE = '2018-01'
+# Làm sạch lỗi nguồn NSO (12/2026, cùng quy tắc với Chu kỳ ngành: scripts/cycle_configs/aviation.py, data/raw/cycle/aviation/series):
+# (a) điểm lỗi (số âm hoặc lệch cả bậc) bỏ khỏi chuỗi, không thay bằng 0 hay nội suy;
+# (b) NSO ghi nghìn lượt đến hết 3/2019 (khách quốc tế đến theo đường không, theo thị trường) và hết 5/2019 (tổng khách quốc tế),
+#     sau đó ghi lượt: nhân 1000 các tháng cũ để cả chuỗi cùng đơn vị 'lượt'.
+BAD_POINTS = {'air_pax': ['2018-01', '2018-12', '2019-01', '2020-02'], 'air_paxkm': ['2020-02'], 'air_freight': ['2020-02', '2021-01']}
+THOUSAND_UNTIL = {'tourists': '2019-05'}  # còn lại (visitors_air, vis_*): xem UNIT_CUT
+UNIT_CUT = '2019-03'
 
 
 def http(url):
@@ -86,7 +93,9 @@ def main():
     series = {}
     for k, (name, unit, f) in NSO_KEYS.items():
         s = nso['series'].get(k) or {}
-        recs = [{'date': m + '-01', 'value': round(v * f, 4)} for m, v in sorted(s.items()) if m >= SINCE]
+        cut = THOUSAND_UNTIL.get(k, UNIT_CUT) if unit == 'lượt' else None
+        recs = [{'date': m + '-01', 'value': round(v * f * (1000 if cut and m <= cut else 1), 4)} for m, v in sorted(s.items())
+                if m >= SINCE and m not in BAD_POINTS.get(k, ())]
         if recs:
             series[k] = {'name': name, 'unit': unit, 'time_type': 'monthly', 'source': nso['source'], 'url': url, 'records': recs}
     sbv = json.loads(SBV.read_text(encoding='utf-8')) if SBV.exists() else {}

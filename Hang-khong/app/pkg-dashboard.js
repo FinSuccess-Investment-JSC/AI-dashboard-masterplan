@@ -242,9 +242,11 @@ T.fuelfx = c => {
   const F = W.fuel || {}, X = W.fx || {};
   const months = [...new Set([...(F.monthly || []).map(r => r[0]), ...(X.monthly || []).map(r => r[0])])].filter(m => m >= (c.from || '2023-01')).sort();
   const fm = Object.fromEntries(F.monthly || []), xm = Object.fromEntries(X.monthly || []);
-  const mk = (id, name, map, col, unit, d) => { if (!document.getElementById(id)) return; barLineChart(id, {categories: months.map(m => mon(m + '-01')), series: [{name, color: col, kind: 'line', values: months.map(m => map[m] ?? null)}], unit, digits: d, height: 210, rotateLabels: true, zeroBase: false}); };
-  mk(c.id, 'Jet fuel spot – US Gulf Coast', fm, C.red, 'USD/gallon', 2);
-  mk(c.id2, 'Tỷ giá trung tâm USD/VND', xm, C.navy, 'đồng/USD', 0);
+  // 12/2026: jet fuel có chuỗi tháng từ 2015 nên vẽ từ c.fromFuel (nếu có); tỷ giá chỉ có từ 2025 nên giữ c.from.
+  const fmonths = c.fromFuel ? (F.monthly || []).map(r => r[0]).filter(m => m >= c.fromFuel).sort() : months;
+  const mk = (id, name, map, col, unit, d, ms) => { if (!document.getElementById(id)) return; barLineChart(id, {categories: ms.map(m => mon(m + '-01')), series: [{name, color: col, kind: 'line', values: ms.map(m => map[m] ?? null)}], unit, digits: d, height: 210, rotateLabels: true, zeroBase: false}); };
+  mk(c.id, 'Jet fuel spot – US Gulf Coast', fm, C.red, 'USD/gallon', 2, fmonths);
+  mk(c.id2, 'Tỷ giá trung tâm USD/VND', xm, C.navy, 'đồng/USD', 0, months);
   const fd = (F.daily || []).at(-1), xd = (X.daily || []).at(-1);
   const q = m => m.slice(0, 4) + 'Q' + Math.ceil(Number(m.slice(5)) / 3);
   const qa = list => { const a = {}; (list || []).forEach(([d, v]) => { if (d >= (c.from || '2023-01')) (a[q(d)] = a[q(d)] || []).push(v); }); return Object.fromEntries(Object.entries(a).map(([k, v]) => [k, v.reduce((x, y) => x + y, 0) / v.length])); };
