@@ -41,3 +41,11 @@ Sau khi chạy OK: kiểm tra `git status data/sector-intel`, mở trang `Sector
 - "sanity thất bại": đọc danh sách lỗi; dữ liệu cũ đã được khôi phục, không cần dọn.
 - Cache thô: `data/raw/sector-intel/*.json` (theo loại/mã). Xóa file của một mã để tải lại toàn bộ lịch sử mã đó.
 - Ngày/tuần lễ: tuần lễ nghỉ dài không có phiên bị loại (`holiday_weeks_dropped` trong coverage).
+
+## Rổ mã mở rộng theo ICB (11/12/2026)
+
+- `scripts/fetch_sector_icb.py` tải phân ngành ICB cấp 2–4 và danh sách mã niêm yết từ Widata (API VND) vào `data/raw/sector-intel/icb/`.
+- `data/sector-intel/icb-map/*.json`: mã ICB đã xếp vào 28 ngành (theo tên công ty + ICB, có lý do và danh sách mã bỏ qua). `build_sector_weekly.py` nối các mã này vào sau rổ dashboard, không bỏ mã nào của rổ gốc. Rổ tăng từ 300 lên 867 mã; bộ lọc thanh khoản (median GTGD 13 tuần ≥ 0,2 tỷ) quyết định mã nào vào chỉ số.
+- Free-float (Vietcap IQ, snapshot) đã lấy cho mọi mã từng đạt ngưỡng thanh khoản (617/867); 250 mã chưa từng đạt ngưỡng chưa có free-float.
+- Phiên thị trường: ngày có chỉ số sàn hoặc ít nhất 10 mã có khối lượng > 0 (tránh dòng giá lẻ ngày nghỉ tạo tuần giả, vd BCF 31/01/2022).
+- Khi cần cập nhật phân ngành: chạy lại `fetch_sector_icb.py`, xếp mã mới vào `icb-map`, lấy free-float cho mã mới đủ ngưỡng, rồi chạy `update_sector_intel.py`.

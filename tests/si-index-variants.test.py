@@ -275,7 +275,8 @@ class RealDataTests(unittest.TestCase):
     def test_shapes(self):
         d = self.d
         NWk = len(d["weeks"])
-        self.assertEqual(NWk, 463)
+        with open(os.path.join(ROOT, "data", "sector-intel", "weekly-stocks.json"), encoding="utf-8") as fh:
+            self.assertEqual(NWk, len(json.load(fh)["weeks"]))  # số tuần theo dữ liệu tuần hiện hành, không cố định
         for f, m in d["series"].items():
             self.assertEqual(len(m), len(d["sectors"]), f)
             for k, arr in m.items():
