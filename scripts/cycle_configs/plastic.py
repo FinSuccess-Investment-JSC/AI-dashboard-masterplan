@@ -32,22 +32,34 @@ TET = {'2015-02': 'Tết 19/02', '2016-02': 'Tết 08/02', '2017-01': 'Tết 28/
        '2025-01': 'Tết 29/01', '2026-02': 'Tết 17/02'}
 COVID = {'2020-04': 'Covid-19: giãn cách xã hội', '2021-07': 'Covid-19 đợt 4: giãn cách phía Nam', '2021-08': 'Covid-19 đợt 4: giãn cách phía Nam',
          '2021-09': 'Covid-19 đợt 4: giãn cách phía Nam'}
-SHOCK_2026 = 'Cú sốc 2026: giá hạt PP/PE tăng ~50% từ 03/2026 cùng Brent trên 100 USD/thùng; số từ tháng này là giai đoạn đặc biệt, không phải chu kỳ thường'
+SHOCK_2026 = 'Cú sốc 2026: giá hạt và dầu tăng mạnh từ 03/2026 (PP Trung Quốc +40% T3 so T2, Brent 69 -> 99 USD/thùng); số từ tháng này là giai đoạn đặc biệt, không phải chu kỳ thường'
+# Cờ riêng theo từng chuỗi (số tính từ chính chuỗi trong data/raw/cycle/plastic/series; T2/2026 = mốc trước cú sốc).
+SHOCK_BY = {
+    'pp_china': 'Cú sốc 2026: PP Trung Quốc 6.663 -> 9.317 CNY/tấn (+40%) T3 so T2, +72% đến T10; giai đoạn đặc biệt, không phải chu kỳ thường',
+    'hdpe_china': 'Cú sốc 2026: HDPE Trung Quốc 7.318 -> 10.138 CNY/tấn (+39%) T3 so T2; giai đoạn đặc biệt, không phải chu kỳ thường',
+    'pvc_china': 'Cú sốc 2026: PVC Trung Quốc tăng ít hơn PE/PP (4.555 -> 5.462 CNY/tấn, +20% T3 so T2; +12% đến T11); giai đoạn đặc biệt, không phải chu kỳ thường',
+    'vn_resin_import_price': 'Cú sốc 2026: đơn giá nhập khẩu 1,22 -> 1,64 USD/kg (+34%) từ T2 đến T6; giai đoạn đặc biệt, không phải chu kỳ thường',
+    'brent': 'Cú sốc 2026: Brent 69 USD/thùng (T2) -> 99 (T3), dao động 84-108 USD/thùng từ T3 đến T10 (không luôn trên 100); giai đoạn đặc biệt, không phải chu kỳ thường',
+    'us_resin_ppi': 'Cú sốc 2026: PPI hạt nhựa Mỹ 258,5 (T2) -> 310,0 (T5), +20%; giai đoạn đặc biệt, không phải chu kỳ thường',
+}
 SHOCK_FROM = '2026-03'
 
 
 def _flag(p, tet=False, shock=False):
     f = []
+    shock_text = shock if isinstance(shock, str) else SHOCK_2026
     if tet and p in TET:
         f.append(TET[p])
     if p in COVID:
         f.append(COVID[p])
     if shock and SHOCK_FROM <= p <= LAST_FULL_MONTH:
-        f.append(SHOCK_2026)
+        f.append(shock_text)
     return '; '.join(f) or None
 
 
 def _series(name, tet=False, shock=False):
+    if shock is True and name in SHOCK_BY:
+        shock = SHOCK_BY[name]
     d = json.loads((SERIES / f'{name}.json').read_text(encoding='utf-8'))
     out = []
     for x in d['rows']:
@@ -94,8 +106,8 @@ CONFIG = {
             'label': 'Khối lượng nhập khẩu chất dẻo nguyên liệu (suy ra)', 'unit': 'nghìn tấn/tháng', 'scope': 'Nhập khẩu hạt nhựa của cả nước (đầu vào của toàn ngành)',
             'adapter': resin_import_volume,
             'source': 'Hải quan/NSO qua WiData: kim ngạch nhập khẩu chất dẻo nguyên liệu (92760) chia đơn giá nhập khẩu (93000)',
-            'note': 'Khối lượng suy ra = kim ngạch / đơn giá, không phải số công bố trực tiếp. 03/2026 trở đi là cú sốc giá hạt và dầu: gắn cờ, không xóa số.',
-            'phase_note': 'Các phân ngành (xây dựng, bao bì, phụ gia) dùng chung chuỗi vận hành này vì không có sản lượng theo phân ngành đủ dài; chỉ BCTC và rổ cổ phiếu khác nhau.'},
+            'note': 'Khối lượng suy ra = kim ngạch / đơn giá, không phải số công bố trực tiếp. 03/2026 trở đi là cú sốc giá hạt và dầu: gắn cờ, không xóa số. Từ 08/2025 Long Sơn thay một phần nhập khẩu; 03/2026 có tích trữ.',
+            'phase_note': 'Pha đo khối lượng nhập hạt: kiểm định ở mục Kiểm định không thấy liên hệ có ý nghĩa của chuỗi này với doanh thu, biên gộp hay LNST; biên chịu chi phối bởi giá hạt (đơn giá nhập, PPI hạt Mỹ), nên đọc pha cùng pha lợi nhuận quý. Các phân ngành (xây dựng, bao bì, phụ gia) dùng chung chuỗi vận hành này vì không có sản lượng theo phân ngành đủ dài, nên pha trùng nhau từng tháng và không phải bằng chứng độc lập; chỉ BCTC và rổ cổ phiếu khác nhau. Long Sơn thay thế nhập khẩu từ 08/2025 làm khối lượng nhập thấp hơn cầu thực.'},
     },
     'views': {
         'all': {'label': 'Toàn ngành', 'color': '#2938A8', 'groups': ['build', 'pack', 'tech', 'additive'], 'op': 'resin_import_vol'},
@@ -110,7 +122,9 @@ CONFIG = {
          'lag_range': [0, 3], 'adapter': resin_import_volume,
          'formula': 'kim ngạch nhập khẩu chất dẻo nguyên liệu (triệu USD) / đơn giá nhập khẩu (USD/kg) = nghìn tấn; tháng nào thiếu một vế thì để trống',
          'source': 'Hải quan/NSO qua WiData (92760, 93000)', 'source_url': None,
-         'note': 'Chuỗi điều khiển pha. Đo nhu cầu hạt của doanh nghiệp (cầu cuối cộng tích trữ), không phải sản lượng thành phẩm.'},
+         'source_chart': {'el': 'chNhImport', 'block': 'nh-31', 'tab': 'mt2', 'sub': 'vn', 'label': 'Nhập khẩu và xuất khẩu chất dẻo nguyên liệu'},
+         'transform_note': 'Chart gốc là số năm và lũy kế 10T (Hải quan sơ bộ, nghìn tấn); chu kỳ dùng chuỗi tháng suy ra = kim ngạch / đơn giá, tổng 3 tháng so cùng kỳ (yoy3m). Số năm hai nơi lệch tối đa 0,3%.',
+         'note': 'Chuỗi điều khiển pha. Đo nhu cầu hạt của doanh nghiệp (cầu cuối cộng tích trữ), không phải sản lượng thành phẩm. Từ 08/2025 nhà máy Long Sơn (1,4 triệu tấn PE, PP/năm) thay một phần hạt nhập khẩu nên khối lượng nhập thấp hơn cầu thực; 03/2026 có tích trữ trước đợt tăng giá (outlier gắn cờ).'},
         {'id': 'iip_rubber_plastic', 'label': 'Chỉ số sản xuất công nghiệp: sản phẩm cao su và plastic', 'unit': '% yoy', 'freq': 'M', 'role': 'coincident',
          'direction': 1, 'transform': 'level', 'season': False, 'views': ['all', 'build', 'pack', 'additive'], 'status': 'partial', 'known_lag_days': 6,
          'lag_range': [0, 3], 'adapter': ind('vn_iip_rubber_plastic', tet=True, shock=True),
@@ -121,6 +135,8 @@ CONFIG = {
          'views': ['all', 'build', 'pack', 'additive'], 'status': 'actual', 'known_lag_days': 12, 'lag_range': [0, 6],
          'adapter': ind('vn_resin_import_price', shock=True),
          'source': 'Hải quan/NSO qua WiData (93000): kim ngạch / khối lượng', 'source_url': None,
+         'source_chart': {'el': 'chNhImport', 'block': 'nh-31', 'tab': 'mt2', 'sub': 'vn', 'label': 'Nhập khẩu và xuất khẩu chất dẻo nguyên liệu'},
+         'transform_note': 'Chart gốc không vẽ giá; phần phương pháp của chart nêu giá nhập bình quân năm (USD/tấn, khớp chuỗi này trong 4 USD/tấn). Chu kỳ dùng đơn giá tháng, yoy 3 tháng.',
          'note': 'Giá vốn thực tế của doanh nghiệp VN (gộp nhiều loại hạt). Chiều tác động lên LNST là giả thuyết: lãi tồn kho khi giá lên có thể đảo dấu.'},
         {'id': 'pvc_china', 'label': 'Giá hạt PVC giao ngay (Trung Quốc)', 'unit': 'CNY/tấn', 'freq': 'M', 'role': 'leading',
          'direction': -1, 'target_directions': COST_TD, 'transform': 'yoy3m', 'season': False, 'views': ['all', 'build'], 'status': 'partial', 'known_lag_days': 1,
@@ -141,11 +157,15 @@ CONFIG = {
          'direction': -1, 'target_directions': COST_TD, 'transform': 'yoy3m', 'season': False, 'views': ['all', 'build', 'pack', 'additive'], 'status': 'actual', 'known_lag_days': 10,
          'lag_range': [0, 6], 'adapter': ind('brent', shock=True),
          'source': 'FRED (St. Louis Fed) POILBREUSDM, trung bình tháng', 'source_url': 'https://fred.stlouisfed.org/series/POILBREUSDM',
-         'note': 'Nhãn đồng thời vì kiểm định chỉ cho thấy liên hệ ở lag 0 (không dẫn trước). Nguồn gốc chi phí PE/PP qua naphtha; PVC phụ thuộc điện thạch than và muối nhiều hơn dầu.'},
+         'source_chart': {'el': 'chNhPrice', 'block': 'nh-20', 'tab': 'mt2', 'sub': 'world', 'label': 'Giá hạt nhựa (PPI Mỹ), Brent, Henry Hub'},
+         'transform_note': 'Chart gốc là % thay đổi so với T1/2007 của cùng chuỗi FRED (trung bình tháng, 142/142 tháng trùng); chu kỳ dùng yoy 3 tháng. Khác bản Pink Sheet ở trang Dầu khí.',
+         'note': 'Nhãn đồng thời vì kiểm định chỉ cho thấy liên hệ ở lag 0 (không dẫn trước). Nguồn gốc chi phí PE/PP qua naphtha; PVC phụ thuộc điện thạch than và muối nhiều hơn dầu. Nguồn IMF/FRED (dated Brent) lệch Pink Sheet của trang Dầu khí 15-17 USD/thùng ở 03-10/2026.'},
         {'id': 'us_resin_ppi', 'label': 'Chỉ số giá nhà sản xuất hạt nhựa và vật liệu nhựa (Mỹ)', 'unit': '1982 = 100', 'freq': 'M', 'role': 'leading',
          'direction': -1, 'target_directions': COST_TD, 'transform': 'yoy3m', 'season': False, 'views': ['all'], 'status': 'actual', 'known_lag_days': 15,
          'lag_range': [0, 6], 'adapter': ind('us_resin_ppi', shock=True),
          'source': 'FRED (St. Louis Fed) WPU066', 'source_url': 'https://fred.stlouisfed.org/series/WPU066',
+         'source_chart': {'el': 'chNhPrice', 'block': 'nh-20', 'tab': 'mt2', 'sub': 'world', 'label': 'Giá hạt nhựa (PPI Mỹ), Brent, Henry Hub'},
+         'transform_note': 'Chart gốc là % thay đổi so với T1/2007 của cùng chuỗi FRED WPU066 (142/142 tháng trùng); chu kỳ dùng yoy 3 tháng.',
          'note': 'Giá hạt nhựa Mỹ, đối chiếu chu kỳ giá hạt toàn cầu; không phản ánh giá nhập khẩu của Việt Nam.'},
     ],
     'drivers': [
@@ -170,10 +190,13 @@ CONFIG = {
         'Spread giá bán - giá hạt KHÔNG dựng được (không có giá bán công khai); biên gộp quý từ BCTC là proxy duy nhất.',
     ],
     'notes': [
-        'Giai đoạn 2026-03 trở đi: giá hạt PP/PE tăng ~50% và Brent trên 100 USD/thùng là cú sốc; gắn cờ trên các chuỗi, không xóa số, không coi là chu kỳ thường.',
+        'Giai đoạn 2026-03 trở đi là cú sốc giá hạt và dầu (PP Trung Quốc +40% T3 so T2 và +72% đến T10, đơn giá nhập VN +34% T2-T6, PPI Mỹ +20% T2-T5, Brent 84-108 USD/thùng; PVC chỉ +12% T2-T11); gắn cờ riêng từng chuỗi, không xóa số, không coi là chu kỳ thường.',
+        'Từ 08/2025 nhà máy Long Sơn (1,4 triệu tấn PE, PP/năm) thay một phần hạt nhập khẩu; 03/2026 nhập 1.015 nghìn tấn so 624 của 02/2026 do tích trữ trước tăng giá (outlier gắn cờ). Khối lượng nhập vì vậy thấp hơn hoặc lệch so với cầu thực từ các mốc này.',
+        'Kiểm định cho thấy giá hạt (không phải khối lượng nhập) liên hệ với biên gộp; doanh thu danh nghĩa đồng biến với giá hạt do giá bán bám giá vốn, không phải bằng chứng về cầu. Chưa chỉ báo nào cho liên hệ có ý nghĩa với LNST.',
         'Điểm 2026-12 của giá hạt TQ (ngày 08/12) chưa trọn tháng nên bị loại. Giá hạt TQ trước 2021 chỉ có theo quý (khác định nghĩa) nên không ghép.',
         'Phân ngành Tech/gia dụng (NHH, VTZ) chỉ có 2 mã nên chỉ nằm trong Toàn ngành. DNP (nước sạch), AAA và HII (thương mại hạt), HCD (thép) là doanh nghiệp hỗn hợp.',
         'Khối lượng nhập khẩu là suy ra (kim ngạch/đơn giá); IIP cao su-plastic gộp cao su; không có giá bán/khối lượng bán sản phẩm nhựa công khai.',
         'Ngày công bố (known) của số Hải quan/NSO là ước bảo thủ theo lịch công bố, không phải ngày thực.',
+        'Kiểm chứng cổ phiếu theo pha: nhiều ô chưa đủ quan sát (insufficient), chưa có mã hủy niêm yết nên thiên lệch sống sót chưa đo được, rổ gồm mã vốn hóa nhỏ và không có free-float theo thời điểm; đọc kết quả s5 như tham khảo.',
     ],
 }

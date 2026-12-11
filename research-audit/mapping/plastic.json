@@ -1,0 +1,1682 @@
+{
+ "schema": "indicator-mapping/1",
+ "plastic": {
+  "page": "Nhua",
+  "cycle_key": "plastic",
+  "generated": "2026-12-11",
+  "note": "verdict/lag/p_adj sao chép từ data/cycle/plastic.json validation.items, không tính lại. brent/us_resin_ppi khớp chart gốc 142/142 tháng; resin_import_* khớp gần đúng (chart năm/10T, chuỗi tháng suy ra).",
+  "indicators": [
+   {
+    "cycle_indicator": "resin_import_vol",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all",
+     "build",
+     "pack",
+     "additive"
+    ],
+    "source_chart_id": "chNhImport",
+    "source_block_id": "nh-31",
+    "source_tab": "mt2",
+    "source_sub": "vn",
+    "dataset_id": "data/raw/cycle/plastic/series/vn_resin_import_usd.json + vn_resin_import_price.json (WiData 92760, 93000); chart: Nhua/app/plastic-config.js:76 (Hải quan sơ bộ gõ cứng)",
+    "transformation": "yoy3m (chuỗi suy ra: kim ngạch / đơn giá)",
+    "freq": "M",
+    "known_lag_days": 12,
+    "role": "coincident",
+    "expected_sign": 1,
+    "target_directions": null,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "+ với doanh thu; không có giả thuyết rõ với biên (cầu hạt + tích trữ)"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "summary": "0/12 cặp supported (copy từ validation.items, không tính lại)",
+     "best_p_adj": {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 3,
+      "corr": 0.0168,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[0]"
+     },
+     "supported": []
+    },
+    "backtests": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 3,
+      "corr": 0.0168,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[0]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "lag_m": 0,
+      "corr": 0.2272,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[1]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": 0.1879,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[2]"
+     },
+     {
+      "view": "build",
+      "target": "revenue_yoy",
+      "lag_m": 3,
+      "corr": 0.1132,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[3]"
+     },
+     {
+      "view": "build",
+      "target": "npat_yoy",
+      "lag_m": 0,
+      "corr": -0.0517,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": false,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[4]"
+     },
+     {
+      "view": "build",
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": -0.0928,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": false,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[5]"
+     },
+     {
+      "view": "pack",
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": -0.0393,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": false,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[6]"
+     },
+     {
+      "view": "pack",
+      "target": "npat_yoy",
+      "lag_m": 0,
+      "corr": 0.4215,
+      "n": 26,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[7]"
+     },
+     {
+      "view": "pack",
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": 0.3907,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[8]"
+     },
+     {
+      "view": "additive",
+      "target": "revenue_yoy",
+      "lag_m": 3,
+      "corr": -0.0026,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": false,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[9]"
+     },
+     {
+      "view": "additive",
+      "target": "npat_yoy",
+      "lag_m": 0,
+      "corr": 0.0266,
+      "n": 23,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[10]"
+     },
+     {
+      "view": "additive",
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": 0.2661,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[11]"
+     }
+    ],
+    "match_status": "APPROX",
+    "match_detail": "KHỚP GẦN ĐÚNG nhưng KHÁC bản/định nghĩa/tần suất: chart năm + 10T, số Hải quan sơ bộ; cycle tháng, suy ra. 2025: 9.657,5 vs 9.657,6; 2024: 8.433,8 vs 8.426,8; 2023: 6.836,0 vs 6.814,3; 2022: 7.113,0 vs 7.116,9; 10T/2026: 8.001,4 vs 7.996,5. Giá BQ suy ra 1.740/1.428/1.398/1.297/1.442 vs chart 1.741/1.432/1.398/1.298/1.445.",
+    "rationale": "+ với doanh thu; không có giả thuyết rõ với biên (cầu hạt + tích trữ)",
+    "validation_note": "resin_import_vol -> revenue_yoy r=0,017 lag3 n=27 p_adj=1 weak; npat_yoy r=0,227 lag0 weak; gm_chg r=0,188 weak; 0/12 cặp (4 view x 3 mục tiêu) supported",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/plastic.py",
+      "note": "CONFIG.indicators[resin_import_vol]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Nhua.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Không có chart tháng; chuỗi gán pha không có kiểm định; Long Sơn thay thế nhập khẩu từ T8/2025; tích trữ trước tăng giá (03/2026 = 1.015 vs 02/2026 = 624; cờ outlier)"
+    ],
+    "dynamic": false
+   },
+   {
+    "cycle_indicator": "iip_rubber_plastic",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all",
+     "build",
+     "pack",
+     "additive"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_tab": null,
+    "source_sub": null,
+    "dataset_id": "data/raw/cycle/plastic/series/vn_iip_rubber_plastic.json (NSO qua WiData 202912)",
+    "transformation": "level",
+    "freq": "M",
+    "known_lag_days": 6,
+    "role": "coincident",
+    "expected_sign": 1,
+    "target_directions": null,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "+ với doanh thu"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "summary": "1/12 cặp supported (copy từ validation.items, không tính lại)",
+     "best_p_adj": {
+      "view": "pack",
+      "target": "gm_chg",
+      "lag_m": 2,
+      "corr": 0.587,
+      "n": 27,
+      "p_adj": 0.00128,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[20]"
+     },
+     "supported": [
+      {
+       "view": "pack",
+       "target": "gm_chg",
+       "lag_m": 2,
+       "corr": 0.587,
+       "n": 27,
+       "p_adj": 0.00128,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": false,
+       "sens_robust": true,
+       "ref": "validation.items[20]"
+      }
+     ]
+    },
+    "backtests": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 0,
+      "corr": -0.1473,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": false,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[12]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "lag_m": 0,
+      "corr": 0.4311,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[13]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "lag_m": 1,
+      "corr": 0.4814,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[14]"
+     },
+     {
+      "view": "build",
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.0216,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[15]"
+     },
+     {
+      "view": "build",
+      "target": "npat_yoy",
+      "lag_m": 1,
+      "corr": 0.067,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[16]"
+     },
+     {
+      "view": "build",
+      "target": "gm_chg",
+      "lag_m": 1,
+      "corr": 0.2409,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[17]"
+     },
+     {
+      "view": "pack",
+      "target": "revenue_yoy",
+      "lag_m": 0,
+      "corr": -0.1148,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": false,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[18]"
+     },
+     {
+      "view": "pack",
+      "target": "npat_yoy",
+      "lag_m": 2,
+      "corr": 0.579,
+      "n": 26,
+      "p_adj": 0.2065,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[19]"
+     },
+     {
+      "view": "pack",
+      "target": "gm_chg",
+      "lag_m": 2,
+      "corr": 0.587,
+      "n": 27,
+      "p_adj": 0.00128,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[20]"
+     },
+     {
+      "view": "additive",
+      "target": "revenue_yoy",
+      "lag_m": 0,
+      "corr": -0.2298,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": false,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[21]"
+     },
+     {
+      "view": "additive",
+      "target": "npat_yoy",
+      "lag_m": 2,
+      "corr": 0.1759,
+      "n": 23,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[22]"
+     },
+     {
+      "view": "additive",
+      "target": "gm_chg",
+      "lag_m": 1,
+      "corr": 0.5294,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[23]"
+     }
+    ],
+    "match_status": "NO_CHART",
+    "match_detail": "KHÔNG có chart gốc trong Bức tranh ngành; không có chart sản xuất công nghiệp nào",
+    "rationale": "+ với doanh thu",
+    "validation_note": "all: revenue r=-0,147 (direction_ok=false), npat r=0,431, gm r=0,481, đều weak; pack gm_chg r=0,587 lag2 p_adj=0,0013 supported (1/12)",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/plastic.py",
+      "note": "CONFIG.indicators[iip_rubber_plastic]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Nhua.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Gộp cao su; Tết/Covid gắn cờ; không dùng gán pha; 11/2026 = +29,9% yoy không hiển thị ở đâu ngoài thẻ chỉ báo"
+    ],
+    "source_chart_null_reason": "Không có chart sản xuất công nghiệp trong Nhua/index.html hay JS dựng động; chỉ hiện ở thẻ chỉ báo tab Chu kỳ"
+   },
+   {
+    "cycle_indicator": "resin_import_price",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all",
+     "build",
+     "pack",
+     "additive"
+    ],
+    "source_chart_id": "chNhImport",
+    "source_block_id": "nh-31",
+    "source_tab": "mt2",
+    "source_sub": "vn",
+    "dataset_id": "data/raw/cycle/plastic/series/vn_resin_import_price.json (WiData 93000); chart chỉ nêu giá BQ năm trong method (plastic-config.js:76)",
+    "transformation": "yoy3m",
+    "freq": "M",
+    "known_lag_days": 12,
+    "role": "leading",
+    "expected_sign": -1,
+    "target_directions": {
+     "revenue_yoy": 1,
+     "npat_yoy": -1,
+     "gm_chg": -1
+    },
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "+ doanh thu (giá bán bám giá hạt), - biên và LNST (người nhận giá)"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "summary": "5/12 cặp supported (copy từ validation.items, không tính lại)",
+     "best_p_adj": {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 4,
+      "corr": 0.8811,
+      "n": 27,
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[24]"
+     },
+     "supported": [
+      {
+       "view": "all",
+       "target": "revenue_yoy",
+       "lag_m": 4,
+       "corr": 0.8811,
+       "n": 27,
+       "p_adj": 0.0,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": false,
+       "sens_robust": true,
+       "ref": "validation.items[24]"
+      },
+      {
+       "view": "all",
+       "target": "gm_chg",
+       "lag_m": 3,
+       "corr": -0.8114,
+       "n": 27,
+       "p_adj": 0.0,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": false,
+       "sens_robust": true,
+       "ref": "validation.items[26]"
+      },
+      {
+       "view": "build",
+       "target": "gm_chg",
+       "lag_m": 1,
+       "corr": -0.7809,
+       "n": 27,
+       "p_adj": 0.0,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": false,
+       "sens_robust": true,
+       "ref": "validation.items[29]"
+      },
+      {
+       "view": "pack",
+       "target": "revenue_yoy",
+       "lag_m": 1,
+       "corr": 0.8575,
+       "n": 27,
+       "p_adj": 0.0,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": false,
+       "sens_robust": true,
+       "ref": "validation.items[30]"
+      },
+      {
+       "view": "additive",
+       "target": "revenue_yoy",
+       "lag_m": 1,
+       "corr": 0.822,
+       "n": 27,
+       "p_adj": 0.0,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": false,
+       "sens_robust": true,
+       "ref": "validation.items[33]"
+      }
+     ]
+    },
+    "backtests": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 4,
+      "corr": 0.8811,
+      "n": 27,
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[24]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "lag_m": 3,
+      "corr": -0.3638,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[25]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "lag_m": 3,
+      "corr": -0.8114,
+      "n": 27,
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[26]"
+     },
+     {
+      "view": "build",
+      "target": "revenue_yoy",
+      "lag_m": 6,
+      "corr": 0.6304,
+      "n": 27,
+      "p_adj": 0.56045,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[27]"
+     },
+     {
+      "view": "build",
+      "target": "npat_yoy",
+      "lag_m": 0,
+      "corr": -0.2125,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[28]"
+     },
+     {
+      "view": "build",
+      "target": "gm_chg",
+      "lag_m": 1,
+      "corr": -0.7809,
+      "n": 27,
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[29]"
+     },
+     {
+      "view": "pack",
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.8575,
+      "n": 27,
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[30]"
+     },
+     {
+      "view": "pack",
+      "target": "npat_yoy",
+      "lag_m": 6,
+      "corr": -0.1759,
+      "n": 26,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[31]"
+     },
+     {
+      "view": "pack",
+      "target": "gm_chg",
+      "lag_m": 5,
+      "corr": -0.4713,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[32]"
+     },
+     {
+      "view": "additive",
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.822,
+      "n": 27,
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[33]"
+     },
+     {
+      "view": "additive",
+      "target": "npat_yoy",
+      "lag_m": 6,
+      "corr": -0.0591,
+      "n": 23,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[34]"
+     },
+     {
+      "view": "additive",
+      "target": "gm_chg",
+      "lag_m": 6,
+      "corr": -0.3823,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[35]"
+     }
+    ],
+    "match_status": "APPROX",
+    "match_detail": "KHỚP về giá trị năm (lệch <= 4 USD/tấn) nhưng KHÔNG có chart/đường tháng; chỉ là chữ",
+    "rationale": "+ doanh thu (giá bán bám giá hạt), - biên và LNST (người nhận giá)",
+    "validation_note": "revenue_yoy lag4 r=0,881 supported (all), pack lag1 r=0,858, additive lag1 r=0,822; gm_chg lag3 r=-0,811 (all), build lag1 r=-0,781 supported; npat_yoy r=-0,364 weak (p_adj=1). Cặp mạnh nhất toàn tab",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/plastic.py",
+      "note": "CONFIG.indicators[resin_import_price]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Nhua.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "revenue_yoy danh nghĩa nên đồng biến giá là cơ học (pass-through), không phải cầu; n=27 quý chứa hai cú sốc (2021-22 và 2026); gộp mọi loại hạt"
+    ],
+    "dynamic": false
+   },
+   {
+    "cycle_indicator": "pvc_china",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all",
+     "build"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_tab": null,
+    "source_sub": null,
+    "dataset_id": "data/raw/cycle/plastic/series/pvc_china.json (Wi 203192)",
+    "transformation": "yoy3m",
+    "freq": "M",
+    "known_lag_days": 1,
+    "role": "leading",
+    "expected_sign": -1,
+    "target_directions": {
+     "revenue_yoy": 1,
+     "npat_yoy": -1,
+     "gm_chg": -1
+    },
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "- biên, - LNST nhựa xây dựng (BMP, NTP)"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "summary": "0/6 cặp supported (copy từ validation.items, không tính lại)",
+     "best_p_adj": {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 6,
+      "corr": 0.5944,
+      "n": 17,
+      "p_adj": 0.22098,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[36]"
+     },
+     "supported": []
+    },
+    "backtests": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 6,
+      "corr": 0.5944,
+      "n": 17,
+      "p_adj": 0.22098,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[36]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "lag_m": 6,
+      "corr": -0.2357,
+      "n": 17,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[37]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "lag_m": 6,
+      "corr": -0.2784,
+      "n": 17,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[38]"
+     },
+     {
+      "view": "build",
+      "target": "revenue_yoy",
+      "lag_m": 6,
+      "corr": 0.5713,
+      "n": 17,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[39]"
+     },
+     {
+      "view": "build",
+      "target": "npat_yoy",
+      "lag_m": 0,
+      "corr": -0.4962,
+      "n": 19,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[40]"
+     },
+     {
+      "view": "build",
+      "target": "gm_chg",
+      "lag_m": 5,
+      "corr": -0.6222,
+      "n": 17,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[41]"
+     }
+    ],
+    "match_status": "NO_CHART",
+    "match_detail": "KHÔNG có chart gốc (chNhFcst là USD/tấn năm, dự báo, định nghĩa khác: 2025F PVC 712 USD vs TQ ~4.696 CNY/tấn TB 2025)",
+    "rationale": "- biên, - LNST nhựa xây dựng (BMP, NTP)",
+    "validation_note": "all: revenue lag6 r=0,594 n=17 p_adj=0,221 weak; npat r=-0,236 weak; gm r=-0,278 weak; mẫu nhỏ (n=17, từ 2021)",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/plastic.py",
+      "note": "CONFIG.indicators[pvc_china]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Nhua.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "từ 2021-01, số cuối tháng, giá TQ không phải giá VN; PVC theo điện/than nhiều hơn dầu; chỉ báo PVC nhưng 2026 PVC TQ TB 4.813 vs 4.696 (+2,5%) trong khi PP +25%: PVC không dính cú sốc"
+    ],
+    "source_chart_null_reason": "Không có chart giá PVC/PP/HDPE Trung Quốc theo tháng; chNhFcst là USD/tấn năm dự báo Bloomberg, khác định nghĩa"
+   },
+   {
+    "cycle_indicator": "pp_china",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all",
+     "pack",
+     "additive"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_tab": null,
+    "source_sub": null,
+    "dataset_id": "data/raw/cycle/plastic/series/pp_china.json (Wi 203191)",
+    "transformation": "yoy3m",
+    "freq": "M",
+    "known_lag_days": 1,
+    "role": "leading",
+    "expected_sign": -1,
+    "target_directions": {
+     "revenue_yoy": 1,
+     "npat_yoy": -1,
+     "gm_chg": -1
+    },
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "- biên bao bì (AAA, TDP, TPP)"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "summary": "1/9 cặp supported (copy từ validation.items, không tính lại)",
+     "best_p_adj": {
+      "view": "additive",
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.7044,
+      "n": 18,
+      "p_adj": 0.00066,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": true,
+      "ref": "validation.items[48]"
+     },
+     "supported": [
+      {
+       "view": "additive",
+       "target": "revenue_yoy",
+       "lag_m": 1,
+       "corr": 0.7044,
+       "n": 18,
+       "p_adj": 0.00066,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": true,
+       "sens_robust": true,
+       "ref": "validation.items[48]"
+      }
+     ]
+    },
+    "backtests": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.6369,
+      "n": 18,
+      "p_adj": 0.05208,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[42]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "lag_m": 6,
+      "corr": -0.5434,
+      "n": 17,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[43]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "lag_m": 6,
+      "corr": -0.5812,
+      "n": 17,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[44]"
+     },
+     {
+      "view": "pack",
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.6118,
+      "n": 18,
+      "p_adj": 0.42336,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[45]"
+     },
+     {
+      "view": "pack",
+      "target": "npat_yoy",
+      "lag_m": 5,
+      "corr": -0.1561,
+      "n": 16,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[46]"
+     },
+     {
+      "view": "pack",
+      "target": "gm_chg",
+      "lag_m": 6,
+      "corr": -0.3198,
+      "n": 17,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[47]"
+     },
+     {
+      "view": "additive",
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.7044,
+      "n": 18,
+      "p_adj": 0.00066,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": true,
+      "ref": "validation.items[48]"
+     },
+     {
+      "view": "additive",
+      "target": "npat_yoy",
+      "lag_m": 3,
+      "corr": -0.5087,
+      "n": 14,
+      "p_adj": 1.0,
+      "verdict": "insufficient",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[49]"
+     },
+     {
+      "view": "additive",
+      "target": "gm_chg",
+      "lag_m": 6,
+      "corr": -0.4882,
+      "n": 17,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[50]"
+     }
+    ],
+    "match_status": "NO_CHART",
+    "match_detail": "KHÔNG có chart gốc",
+    "rationale": "- biên bao bì (AAA, TDP, TPP)",
+    "validation_note": "all revenue lag1 r=0,637 p_adj=0,052 weak; npat lag6 r=-0,543 weak; additive revenue lag1 r=0,704 p_adj=0,00066 supported (n=18)",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/plastic.py",
+      "note": "CONFIG.indicators[pp_china]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Nhua.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "03/2026 và 04/2026 cùng 9.316,67 (cờ nguồn); 14 tháng bị gắn outlier; mẫu nhỏ"
+    ],
+    "source_chart_null_reason": "Không có chart giá PP Trung Quốc theo tháng; chNhFcst khác định nghĩa (USD/tấn, năm, dự báo)"
+   },
+   {
+    "cycle_indicator": "hdpe_china",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all",
+     "build",
+     "pack"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_tab": null,
+    "source_sub": null,
+    "dataset_id": "data/raw/cycle/plastic/series/hdpe_china.json (Wi 203200)",
+    "transformation": "yoy3m",
+    "freq": "M",
+    "known_lag_days": 1,
+    "role": "leading",
+    "expected_sign": -1,
+    "target_directions": {
+     "revenue_yoy": 1,
+     "npat_yoy": -1,
+     "gm_chg": -1
+    },
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "- biên ống HDPE (DNP, BMP), bao bì"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "summary": "1/9 cặp supported (copy từ validation.items, không tính lại)",
+     "best_p_adj": {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 2,
+      "corr": 0.6754,
+      "n": 27,
+      "p_adj": 0.03654,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": false,
+      "ref": "validation.items[51]"
+     },
+     "supported": [
+      {
+       "view": "all",
+       "target": "revenue_yoy",
+       "lag_m": 2,
+       "corr": 0.6754,
+       "n": 27,
+       "p_adj": 0.03654,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": false,
+       "sens_robust": false,
+       "ref": "validation.items[51]"
+      }
+     ]
+    },
+    "backtests": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 2,
+      "corr": 0.6754,
+      "n": 27,
+      "p_adj": 0.03654,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": false,
+      "ref": "validation.items[51]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "lag_m": 6,
+      "corr": -0.1172,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[52]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "lag_m": 5,
+      "corr": -0.6025,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[53]"
+     },
+     {
+      "view": "build",
+      "target": "revenue_yoy",
+      "lag_m": 6,
+      "corr": 0.29,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[54]"
+     },
+     {
+      "view": "build",
+      "target": "npat_yoy",
+      "lag_m": 0,
+      "corr": -0.1752,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[55]"
+     },
+     {
+      "view": "build",
+      "target": "gm_chg",
+      "lag_m": 4,
+      "corr": -0.5615,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[56]"
+     },
+     {
+      "view": "pack",
+      "target": "revenue_yoy",
+      "lag_m": 2,
+      "corr": 0.7208,
+      "n": 27,
+      "p_adj": 0.24852,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[57]"
+     },
+     {
+      "view": "pack",
+      "target": "npat_yoy",
+      "lag_m": 2,
+      "corr": 0.0195,
+      "n": 26,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": false,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[58]"
+     },
+     {
+      "view": "pack",
+      "target": "gm_chg",
+      "lag_m": 6,
+      "corr": -0.219,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[59]"
+     }
+    ],
+    "match_status": "NO_CHART",
+    "match_detail": "KHÔNG có chart gốc (chNhFcst HDPE USD/tấn dự báo là định nghĩa khác)",
+    "rationale": "- biên ống HDPE (DNP, BMP), bao bì",
+    "validation_note": "all revenue lag2 r=0,675 p_adj=0,037 supported nhưng KHÔNG sens_robust; npat, gm weak",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/plastic.py",
+      "note": "CONFIG.indicators[hdpe_china]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Nhua.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "chuỗi dài nhất nhóm (từ 2018); n=27"
+    ],
+    "source_chart_null_reason": "Không có chart giá HDPE Trung Quốc theo tháng; chNhFcst khác định nghĩa (USD/tấn, năm, dự báo)"
+   },
+   {
+    "cycle_indicator": "brent",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all",
+     "build",
+     "pack",
+     "additive"
+    ],
+    "source_chart_id": "chNhPrice",
+    "source_block_id": "nh-20",
+    "source_tab": "mt2",
+    "source_sub": "world",
+    "dataset_id": "data/plastic-prices.json#series.brent (FRED POILBREUSDM) = data/raw/cycle/plastic/series/brent.json",
+    "transformation": "yoy3m",
+    "freq": "M",
+    "known_lag_days": 10,
+    "role": "coincident",
+    "expected_sign": -1,
+    "target_directions": {
+     "revenue_yoy": 1,
+     "npat_yoy": -1,
+     "gm_chg": -1
+    },
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "+ doanh thu (pass-through); - biên"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "summary": "3/12 cặp supported (copy từ validation.items, không tính lại)",
+     "best_p_adj": {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 0,
+      "corr": 0.8709,
+      "n": 27,
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[60]"
+     },
+     "supported": [
+      {
+       "view": "all",
+       "target": "revenue_yoy",
+       "lag_m": 0,
+       "corr": 0.8709,
+       "n": 27,
+       "p_adj": 0.0,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": false,
+       "sens_robust": true,
+       "ref": "validation.items[60]"
+      },
+      {
+       "view": "pack",
+       "target": "revenue_yoy",
+       "lag_m": 0,
+       "corr": 0.8458,
+       "n": 27,
+       "p_adj": 0.0,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": false,
+       "sens_robust": true,
+       "ref": "validation.items[66]"
+      },
+      {
+       "view": "additive",
+       "target": "revenue_yoy",
+       "lag_m": 0,
+       "corr": 0.7907,
+       "n": 27,
+       "p_adj": 0.00066,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": false,
+       "sens_robust": true,
+       "ref": "validation.items[69]"
+      }
+     ]
+    },
+    "backtests": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 0,
+      "corr": 0.8709,
+      "n": 27,
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[60]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "lag_m": 4,
+      "corr": -0.3217,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[61]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": -0.6459,
+      "n": 27,
+      "p_adj": 0.14457,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[62]"
+     },
+     {
+      "view": "build",
+      "target": "revenue_yoy",
+      "lag_m": 6,
+      "corr": 0.559,
+      "n": 27,
+      "p_adj": 0.1686,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[63]"
+     },
+     {
+      "view": "build",
+      "target": "npat_yoy",
+      "lag_m": 0,
+      "corr": -0.023,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[64]"
+     },
+     {
+      "view": "build",
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": -0.5748,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[65]"
+     },
+     {
+      "view": "pack",
+      "target": "revenue_yoy",
+      "lag_m": 0,
+      "corr": 0.8458,
+      "n": 27,
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[66]"
+     },
+     {
+      "view": "pack",
+      "target": "npat_yoy",
+      "lag_m": 5,
+      "corr": -0.2961,
+      "n": 26,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[67]"
+     },
+     {
+      "view": "pack",
+      "target": "gm_chg",
+      "lag_m": 5,
+      "corr": -0.5211,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[68]"
+     },
+     {
+      "view": "additive",
+      "target": "revenue_yoy",
+      "lag_m": 0,
+      "corr": 0.7907,
+      "n": 27,
+      "p_adj": 0.00066,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[69]"
+     },
+     {
+      "view": "additive",
+      "target": "npat_yoy",
+      "lag_m": 6,
+      "corr": -0.2134,
+      "n": 23,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": true,
+      "sens_robust": null,
+      "ref": "validation.items[70]"
+     },
+     {
+      "view": "additive",
+      "target": "gm_chg",
+      "lag_m": 5,
+      "corr": -0.5312,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[71]"
+     }
+    ],
+    "match_status": "MATCH",
+    "match_detail": "KHỚP TUYỆT ĐỐI với chart: 142/142 tháng chung, 0 lệch (2026-10 = 108,413). LỆCH với tab Dầu khí (Pink Sheet): 2026-04 102,8 vs 120,4; 2026-09 102,1 vs 116,8; 2026-10 108,4 vs 125,0; Nhựa thiếu 2026-11 (Pink = 95,3)",
+    "rationale": "+ doanh thu (pass-through); - biên",
+    "validation_note": "all revenue lag0 r=0,871 supported; pack 0,846, additive 0,791 supported; npat lag4 r=-0,322 weak; gm lag0 r=-0,646 p_adj=0,145 weak",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/plastic.py",
+      "note": "CONFIG.indicators[brent]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Nhua.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Brent -> doanh thu là giá bán danh nghĩa; PVC theo điện/than; bản Brent khác tab Dầu khí 15-17 USD"
+    ],
+    "dynamic": false
+   },
+   {
+    "cycle_indicator": "us_resin_ppi",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chNhPrice",
+    "source_block_id": "nh-20",
+    "source_tab": "mt2",
+    "source_sub": "world",
+    "dataset_id": "data/plastic-prices.json#series.resin_ppi (FRED WPU066) = data/raw/cycle/plastic/series/us_resin_ppi.json",
+    "transformation": "yoy3m",
+    "freq": "M",
+    "known_lag_days": 15,
+    "role": "leading",
+    "expected_sign": -1,
+    "target_directions": {
+     "revenue_yoy": 1,
+     "npat_yoy": -1,
+     "gm_chg": -1
+    },
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "+ doanh thu, - biên"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "summary": "2/3 cặp supported (copy từ validation.items, không tính lại)",
+     "best_p_adj": {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.8664,
+      "n": 27,
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[72]"
+     },
+     "supported": [
+      {
+       "view": "all",
+       "target": "revenue_yoy",
+       "lag_m": 1,
+       "corr": 0.8664,
+       "n": 27,
+       "p_adj": 0.0,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": false,
+       "sens_robust": true,
+       "ref": "validation.items[72]"
+      },
+      {
+       "view": "all",
+       "target": "gm_chg",
+       "lag_m": 1,
+       "corr": -0.7948,
+       "n": 27,
+       "p_adj": 0.0,
+       "verdict": "supported",
+       "direction_ok": true,
+       "small_sample": false,
+       "sens_robust": true,
+       "ref": "validation.items[74]"
+      }
+     ]
+    },
+    "backtests": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.8664,
+      "n": 27,
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[72]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "lag_m": 2,
+      "corr": -0.2944,
+      "n": 27,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": null,
+      "ref": "validation.items[73]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "lag_m": 1,
+      "corr": -0.7948,
+      "n": 27,
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "direction_ok": true,
+      "small_sample": false,
+      "sens_robust": true,
+      "ref": "validation.items[74]"
+     }
+    ],
+    "match_status": "MATCH",
+    "match_detail": "KHỚP TUYỆT ĐỐI 142/142 tháng (2026-10 = 283,875)",
+    "rationale": "+ doanh thu, - biên",
+    "validation_note": "all revenue lag1 r=0,866 supported; gm_chg lag1 r=-0,795 supported; npat lag2 r=-0,294 weak",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/plastic.py",
+      "note": "CONFIG.indicators[us_resin_ppi]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Nhua.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Giá hạt Mỹ, không phản ánh giá nhập VN (PPI +12% T12/2025-T10/2026 trong khi giá nhập VN +25% và PP TQ +72%)"
+    ],
+    "dynamic": false
+   }
+  ]
+ }
+}
