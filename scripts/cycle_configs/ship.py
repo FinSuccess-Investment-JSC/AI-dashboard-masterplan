@@ -148,7 +148,7 @@ CONFIG = {
         {'id': 'd_earn', 'stage': 'earnings', 'label': 'Doanh thu và LNST', 'text': 'Doanh thu theo cước x số ngày tàu; LNST nhạy với cước, lãi vay và lãi bán tàu bất thường.',
          'indicators': []},
     ],
-    'validation': {'targets': ['revenue_yoy', 'npat_yoy', 'gm_chg'], 'min_n': 16, 'lag_range': [0, 4], 'seed': 7},
+    'validation': {'targets': ['revenue_yoy', 'npat_yoy', 'gm_chg'], 'min_n': 16, 'lag_range': [0, 4], 'seed': 7, 'diff_check': True},
     'sources': {
         'operating': 'Baltic Exchange (qua East Money) - BDI, BSI, BDTI, BCTI; IMF PortWatch; Cục Thống kê (NSO); Cục Hải quan; NY Fed GSCPI',
         'prices': 'Giá cổ phiếu và VN-Index (VNDirect finfo)',

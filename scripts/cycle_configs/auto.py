@@ -193,7 +193,7 @@ CONFIG = {
         {'id': 'd_margin', 'stage': 'margin', 'label': 'Biên gộp', 'text': 'Đại lý có biên mỏng 6-9% nhưng ổn định; nhà lắp ráp đòn bẩy hoạt động cao khi sản lượng giảm.', 'indicators': []},
         {'id': 'd_earn', 'stage': 'earnings', 'label': 'Doanh thu và LNST', 'text': 'Doanh thu đại lý bám doanh số giao khách; LNST nhạy với biên, lãi vay tồn kho và (VEA) lãi liên doanh hạch toán vốn chủ.', 'indicators': []},
     ],
-    'validation': {'targets': ['revenue_yoy', 'npat_yoy', 'gm_chg'], 'min_n': 16, 'lag_range': [0, 3], 'seed': 7},
+    'validation': {'targets': ['revenue_yoy', 'npat_yoy', 'gm_chg'], 'min_n': 16, 'lag_range': [0, 3], 'seed': 7, 'by_ticker': True},
     'sources': {
         'operating': 'VAMA (doanh số CKD, tổng) qua data/auto-sales.json; Cục Thống kê (NSO) - sản lượng ô tô, xe máy, bán lẻ hàng hóa',
         'prices': 'Tổng cục Hải quan qua WiData (nhập khẩu ô tô nguyên chiếc); NHTM/NHNN qua WiData (lãi suất huy động, tín dụng); giá cổ phiếu VNDirect',

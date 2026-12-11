@@ -147,3 +147,13 @@ transform_note: "1 câu: chart gốc là gì, chu kỳ dùng phép biến đổi
 - Builder (`scripts/sector_cycle_build.py`, `build_indicator`) chép hai khóa từ `scripts/cycle_configs/<key>.py`; ngành chưa gán không đổi JSON. Ghép nhanh không chạy lại builder (không cần mạng/market.json): `python -X utf8 scripts/cycle_link_merge.py <key> [--check]`.
 - Điện (`Dien/app/power-cycle.js`) không có `indicators[]` trong JSON: bảng `SRC_CHART` trong JS.
 - Deep link: thuận `?chart=<el|block>&from=cy#<tab thật>`; nghịch `?cy=<view>&ind=<id>#<tab chu kỳ>`. Mã: `assets/cycle-link.js` (nạp động từ `sector-cycle.js`/`power-cycle.js`; chép sang `<Trang>/app/` bằng `scripts/sync_cycle_link.py`). Kiểm: `tests/test_cycle_links.py`, `tests/cycle-link.test.cjs`.
+
+## Khóa bổ sung vòng 3 (12/2026, chỉ thêm, không đổi `schema`/`schema_rev`)
+- `views[].events[].A|B.post{1,3,6}`: thêm `ret_net`, `excess_net_pp` (mua đầu kỳ, bán cuối kỳ, trừ phí). `ret`, `excess_pp` là bản GỘP phí (không trừ), giữ nguyên.
+- `events[].early_vs_wait`: thêm `early_net`, `wait_net`, `diff_pp_net`, `cost`. Phía chờ chỉ chịu phí khi thực sự vào lệnh (`wait_entry` khác null). `events[].hold_vs_reduce`: thêm `hold_net`, `reduce_net` (= -phí bán), `diff_pp_net`.
+- Chi phí sự kiện `EVENT_COST` trong builder: phí 0,15%/chiều + nửa spread 0,2% (mua); + thuế bán 0,1% (bán). Giả định, chưa đo bằng sổ lệnh; khớp `cycle_research.default_trade_cost`.
+- `validation.items[].p`: t-stat Newey-West nhân n/(n-2) (HC1), t với bậc tự do hiệu dụng `hac_df = max(2, floor(n/(lag+1)) - 2)`; bản cũ dùng t(n-2) bác bỏ H0 sai quá nhiều (mô phỏng iid 11-16%, nay 4-6%).
+- Tùy chọn `config validation` (mặc định tắt, bật theo ngành): `npat_min_base` (tỷ đồng, bỏ quý nền LNST quá nhỏ khỏi mục tiêu npat_yoy), `by_ticker` (item.by_ticker = corr mô tả từng mã), `diff_check` (item.diff = corr sai phân quý-quý; `diff_robust`).
+- `views[].op.rows[].stable_level` ('up'|'down'): pha Ổn định nhưng g3 vẫn vượt vùng chết g (tăng/giảm kéo dài). `ops.*.resolution` {step, note, step_pct_of_last, band_g}: nguồn làm tròn thô.
+- `data_quality.indicators.*.outliers`: cờ "lặp đúng số tháng trước" không gắn khi chuỗi làm tròn thô (trung vị |thay đổi tháng| <= 3 bước làm tròn).
+- Rổ dựng từ adClose (lợi suất gần tổng) KHÔNG phải price return thuần; VN-Index là chỉ số giá: so rổ với VN-Index lệch có lợi cho rổ phần cổ tức tiền.

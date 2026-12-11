@@ -137,13 +137,14 @@ CONFIG = {
         {'id': 'd_margin', 'stage': 'margin', 'label': 'Biên gộp', 'text': 'Biên = giá bán - giá mía/đường thô nhập. Giả thuyết tồn kho làm biên trễ 1-2 quý so với giá chưa được kiểm định ủng hộ.', 'indicators': []},
         {'id': 'd_earn', 'stage': 'earnings', 'label': 'Doanh thu và LNST', 'text': 'Doanh thu dồn vụ ép T11-T3 (mùa vụ mạnh) nên so cùng kỳ năm trước.', 'indicators': []},
     ],
-    'validation': {'targets': ['revenue_yoy', 'npat_yoy', 'gm_chg'], 'min_n': 16, 'lag_range': [0, 6], 'seed': 7},
+    'validation': {'targets': ['revenue_yoy', 'npat_yoy', 'gm_chg'], 'min_n': 16, 'lag_range': [0, 6], 'seed': 7, 'npat_min_base': 10},
     'sources': {
         'operating': 'ICE #11 (Wi/Yahoo), World Bank Pink Sheet, NHTW Brazil (BCB), Cục Thống kê (NSO) qua WiData, UN Comtrade',
         'prices': 'Yahoo Finance (giá cổ phiếu), ICE #11',
         'financials': 'BCTC hợp nhất quý (VNDirect finfo, hiển thị là WiData), data/sugar-financials.json',
     },
     'notes': [
+        'Kiểm định npat_yoy bỏ quý có nền LNST cùng kỳ < 10 tỷ đồng (2020Q2: nền 3,2 tỷ, +9094% là outlier làm tương quan nhạy); chỉ áp cho kiểm định, số tăng trưởng hiển thị ở fin giữ nguyên.',
         'BCTC bắt đầu 2019Q1: chu kỳ 2015-2018 chưa có phần lợi nhuận.',
         'QNS (đa ngành: sữa đậu nành, bia, bánh kẹo) bị loại khỏi rổ; còn 4 mã SLS, LSS, KTS, SBT nên rổ nhỏ, thanh khoản SLS/KTS/LSS thấp.',
         'SBT tích hợp + thương mại: biên gộp không thuần mía.',

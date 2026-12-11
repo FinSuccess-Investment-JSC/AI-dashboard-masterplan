@@ -22,10 +22,33 @@ SERIES = ROOT / 'data/raw/cycle/seafood/series'
 TICKERS = ['VHC', 'ANV', 'IDI', 'FMC', 'CMX', 'MPC']
 
 
+# Tháng cuối chưa chốt (TS-15, F13): ước tính/sơ bộ, có thể được sửa; ghi cờ để UI nêu, KHÔNG đổi số, KHÔNG nội suy.
+ESTIMATE_FLAGS = {
+    'pang_export_value': {'2026-11': 'ước tính (VASEP), có thể điều chỉnh'},
+    'shrimp_export_value': {'2026-11': 'sơ bộ, chưa chốt (known sau ngày dựng)'},
+}
+STATUS_TEXT = {'chart_digitized': 'đọc từ biểu đồ nguồn, sai số vài triệu USD', 'preliminary': 'sơ bộ, có thể được sửa',
+               'calculated': 'số tính lại, không phải số công bố', 'reported_rounded': 'số công bố đã làm tròn'}
+
+
+def _shrimp_status() -> dict:
+    """data_status từng tháng của kim ngạch tôm (data/shrimp/vn_exports.json, tổng ALL, tháng đơn) -> cờ cho chỉ báo (T10)."""
+    f = ROOT / 'data/shrimp/vn_exports.json'
+    if not f.exists():
+        return {}
+    out = {}
+    for x in json.loads(f.read_text(encoding='utf-8')).get('records', []):
+        if x.get('series') == 'total' and x.get('market') == 'ALL' and x.get('period_type') == 'M' and x.get('data_status') in STATUS_TEXT:
+            out[x['period']] = STATUS_TEXT[x['data_status']]
+    return out
+
+
 def series(sid: str) -> list:
-    """Chuỗi tháng gốc của scout: [{p, v, known}] (giữ nguyên số thật, tháng thiếu không có dòng)."""
+    """Chuỗi tháng gốc của scout: [{p, v, known}] (giữ nguyên số thật, tháng thiếu không có dòng); thêm flag cho tháng ước tính/sơ bộ."""
     d = json.loads((SERIES / f'{sid}.json').read_text(encoding='utf-8'))
-    return [{'p': x['p'], 'v': x['v'], 'known': x.get('known')} for x in d['rows']]
+    fl = dict(_shrimp_status()) if sid == 'shrimp_export_value' else {}
+    fl.update(ESTIMATE_FLAGS.get(sid, {}))
+    return [{'p': x['p'], 'v': x['v'], 'known': x.get('known'), **({'flag': fl[x['p']]} if x['p'] in fl else {})} for x in d['rows']]
 
 
 def meta(sid: str, key: str):
@@ -48,7 +71,8 @@ CONFIG = {
     'mode': 'cycle',
     'mode_reason': 'Cá tra có chu kỳ giá nguyên liệu rõ (2016: 20,6; 2018: 31,0; 2020: 18,6; 2022: 29,0; 2025-26: ~31 nghìn đ/kg) do thả nuôi trễ 6-8 tháng -> '
                    'dùng 4 pha. Tôm chịu cung Ecuador/Ấn Độ và thuế Mỹ, chỉ có lịch sử giá nội địa từ 2022 -> view tôm cũng chạy theo kim ngạch '
-                   'xuất khẩu thủy sản cả nước (proxy 2019+) nhưng thận trọng: kiểm định/backtest nhiều khả năng chưa đủ bằng chứng.',
+                   'xuất khẩu thủy sản cả nước (proxy 2019+) nhưng thận trọng: kiểm định/backtest nhiều khả năng chưa đủ bằng chứng. Pha Tôm là chu kỳ CẦU xuất khẩu của cả ngành, không phải chu kỳ cung nuôi (thả giống, giá Ecuador/Ấn Độ chưa là chỉ báo); '
+                   'Tôm chỉ chiếm khoảng 37-43% kim ngạch nên pha có thể lệch với chuỗi tôm riêng (shrimp_export_value).',
     'phase': {'transform': 'yoy3m', 'lag': 1, 'confirm': 3, 'band_g': 0.03, 'band_d': 0.02},
     'fin': {'path': 'data/seafood-financials.json'},
     'market': {'path': 'data/raw/cycle/seafood/market.json'},
@@ -57,6 +81,7 @@ CONFIG = {
         'pang_raw_price': {
             'label': 'Giá cá tra thịt trắng nguyên liệu (Đồng Tháp)', 'unit': 'nghìn VND/kg', 'scope': 'Cá tra thương phẩm ĐBSCL',
             'adapter': lambda: series('pang_raw_price'), 'source': 'VASEP (giá nguyên liệu thủy sản Đồng Tháp) qua WiData 74384',
+            'resolution': {'step': 1.0, 'note': 'Nguồn làm tròn số nguyên nghìn đ/kg: một bước = 1 nghìn đ/kg; pha có thể đổi vì độ phân giải khi |thay đổi| dưới 1 bước.'},
             'note': 'Quan sát cuối tháng (WiData nén chuỗi ngày/tuần); tháng đang chạy bị loại. Giá cao khuyến khích thả nuôi, cung dư 12-18 tháng sau kéo giá giảm.'},
         'seafood_export_total': {
             'label': 'Kim ngạch xuất khẩu thủy sản cả nước', 'unit': 'triệu USD/tháng', 'scope': 'Toàn ngành thủy sản (không tách tôm/cá tra)',
@@ -70,19 +95,19 @@ CONFIG = {
     'view_order': ['pang', 'shrimp'],
     'indicators': [
         _ind('pang_raw_price', role='coincident', direction=1, transform='yoy3m', views=['pang'], lag_range=[0, 3],
-             note='Giá nguyên liệu quyết định giá vốn của DN mua ngoài (IDI) và biên của DN khép kín (VHC, ANV); chuỗi điều khiển pha view Cá tra.'),
-        _ind('pang_fry_price', role='leading', direction=1, transform='yoy3m', views=['pang'], lag_range=[0, 6],
-             note='Giá cá giống phản ánh ý định thả nuôi; chuỗi chỉ từ 2023-06 nên số quý kiểm định rất ít.'),
+             note='Giá nguyên liệu quyết định giá vốn của DN mua ngoài (IDI) và biên của DN khép kín (VHC, ANV); chuỗi điều khiển pha view Cá tra. Nguồn làm tròn số nguyên nghìn đ/kg (chuỗi dạng bậc thang, nhiều tháng lặp giá): một bước 1 nghìn đ/kg tương đương khoảng 3% giá, bằng ngưỡng band_g 3%, nên pha có thể đổi chỉ vì độ phân giải dữ liệu, đọc thận trọng khi thay đổi dưới 1 bước.'),
+        _ind('pang_fry_price', role='leading', direction=1, transform='yoy3m', views=['pang'], lag_range=[0, 9],
+             note='Giá cá giống phản ánh ý định thả nuôi; chuỗi chỉ từ 2023-06 nên số quý kiểm định rất ít. Cơ chế giá giống -> cung -> giá cá thương phẩm sau 6-8 tháng: khoảng thử lag mở tới 9 tháng để chứa độ trễ này; kiểm trực tiếp tác động lên giá cá chưa làm (mục tiêu hiện chỉ gồm doanh thu, LNST, biên).'),
         _ind('pang_export_value', role='coincident', direction=1, transform='yoy3m', views=['pang'], lag_range=[0, 3], season=True,
              note='Kim ngạch xuất khẩu cá tra (VASEP/Hải quan); thiếu 2023-03, 2023-04, 2023-07, 2024-12, không nội suy; tháng 2026-11 là ước tính.'),
         _ind('us_pang_fillet_value', role='coincident', direction=1, transform='yoy3m', views=['pang'], lag_range=[0, 3], season=True,
-             note='Nhập khẩu phi lê cá tra (HTS 0304620020) của Mỹ từ mọi nước theo NOAA FOSS, trễ 60 ngày; nhạy với thuế POR.'),
+             note='Nhập khẩu phi lê cá tra (HTS 0304620020) của Mỹ, xuất xứ Việt Nam, theo NOAA FOSS, trễ 60 ngày; nhạy với thuế POR.'),
         _ind('seafood_export_total', role='coincident', direction=1, transform='yoy3m', views=['pang', 'shrimp'], lag_range=[0, 3], season=True,
-             note='Proxy cả ngành thủy sản (không tách cá tra/tôm); chuỗi điều khiển pha view Tôm.', formula=
+             note='Proxy cả ngành thủy sản (không tách cá tra/tôm); chuỗi điều khiển pha view Tôm. Là chu kỳ cầu xuất khẩu của cả ngành, không phải chu kỳ cung nuôi tôm; cặp "supported" của view Tôm nhờ proxy toàn ngành này, kim ngạch tôm riêng (shrimp_export_value) có thể chậm hơn hoặc lệch pha so với chuỗi này.', formula=
              'Kim ngạch xuất khẩu thủy sản cả nước theo tháng (NSO/Hải quan qua WiData); không phải chuỗi riêng của cá tra hay tôm'),
         _ind('soymeal_usd', role='leading', direction=-1, transform='yoy3m', views=['pang', 'shrimp'], lag_range=[0, 6],
              targets=['npat_yoy', 'gm_chg'], target_directions={'npat_yoy': -1, 'gm_chg': -1},
-             note='Khô đậu (IMF): thức ăn chiếm 50-70% giá thành nuôi; chỉ kiểm định với LNST và biên (chi phí chưa chắc đổi doanh thu).'),
+             note='Khô đậu (IMF): thức ăn khoảng 84% giá thành nuôi cá tra (chart pg-502, Funan 05/2026); chưa có số riêng cho tôm; chỉ kiểm định với LNST và biên (chi phí chưa chắc đổi doanh thu).'),
         _ind('fishmeal_usd', role='leading', direction=-1, transform='yoy3m', views=['shrimp'], lag_range=[0, 6],
              targets=['npat_yoy', 'gm_chg'], target_directions={'npat_yoy': -1, 'gm_chg': -1},
              note='Bột cá (IMF): chi phí thức ăn tôm; chỉ kiểm định với LNST và biên.'),
@@ -100,12 +125,12 @@ CONFIG = {
          'indicators': ['pang_export_value', 'shrimp_export_value']},
         {'id': 'd_price', 'stage': 'price', 'label': 'Giá nguyên liệu', 'text': 'Cá tra: giá cao thả nhiều giống 6-8 tháng trước, cung dư 12-18 tháng sau kéo giá giảm. Tôm: giá chịu cung thế giới.',
          'indicators': ['pang_raw_price', 'pang_fry_price', 'shrimp_price_camau']},
-        {'id': 'd_cost', 'stage': 'cost', 'label': 'Thức ăn', 'text': 'Khô đậu và bột cá là 50-70% giá thành nuôi; DN mua ngoài chịu giá nguyên liệu, DN khép kín chịu thức ăn.',
+        {'id': 'd_cost', 'stage': 'cost', 'label': 'Thức ăn', 'text': 'Thức ăn (khô đậu, bột cá) khoảng 84% giá thành nuôi cá tra (chart pg-502, Funan 05/2026; tôm chưa có số riêng); DN mua ngoài chịu giá nguyên liệu, DN khép kín chịu thức ăn.',
          'indicators': ['soymeal_usd', 'fishmeal_usd']},
         {'id': 'd_margin', 'stage': 'margin', 'label': 'Biên gộp', 'text': 'Giá nguyên liệu tăng giúp DN khép kín (VHC, ANV) nhưng ép DN mua ngoài (IDI); thức ăn tăng nén biên.', 'indicators': []},
         {'id': 'd_earn', 'stage': 'earnings', 'label': 'Doanh thu và LNST', 'text': 'Doanh thu = khối lượng xuất khẩu x giá; LNST nhạy với biên và chênh lệch tỷ giá.', 'indicators': []},
     ],
-    'validation': {'targets': ['revenue_yoy', 'npat_yoy', 'gm_chg'], 'min_n': 16, 'lag_range': [0, 6], 'seed': 7},
+    'validation': {'targets': ['revenue_yoy', 'npat_yoy', 'gm_chg'], 'min_n': 16, 'lag_range': [0, 6], 'seed': 7, 'by_ticker': True},
     'sources': {
         'operating': 'VASEP/WiData (giá cá tra, tôm); Cục Thống kê/Hải quan qua WiData (kim ngạch thủy sản); NOAA FOSS (nhập khẩu Mỹ); IMF (khô đậu, bột cá)',
         'financials': 'BCTC hợp nhất quý (VNDirect finfo, hiển thị là WiData), data/seafood-financials.json',

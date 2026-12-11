@@ -192,11 +192,30 @@ def rolling_percentile(rows: list, window: int | None = None, min_n: int = 24) -
     return out
 
 
+def _coarse_resolution(s: dict, ps: list, mult: float = 3.0) -> bool:
+    """Chuỗi làm tròn thô so với biến động thật (TX-19): bước làm tròn = 10^-d (d = số chữ số thập phân lớn nhất, tối đa 4) và
+    trung vị |thay đổi tháng| <= mult x bước -> hai tháng liền cùng số có thể chỉ do làm tròn, không gắn cờ 'lặp'.
+    Chuỗi giá phẳng thật (biến động lớn hơn bước nhiều lần) vẫn bị gắn cờ lặp."""
+    vals = [s[p] for p in ps if s[p] is not None]
+    if len(vals) < 12:
+        return False
+    d = 0
+    for v in vals:
+        t = f'{v:.6f}'.rstrip('0').rstrip('.')
+        d = max(d, len(t.split('.')[1]) if '.' in t else 0)
+        if d >= 4:
+            break
+    d = min(d, 4)
+    diffs = sorted(abs(vals[i] - vals[i - 1]) for i in range(1, len(vals)))
+    return diffs[len(diffs) // 2] <= mult * 10 ** -d
+
+
 def flag_outliers(rows: list, z: float = 4.0, window: int = 24) -> list:
     """Đánh dấu (KHÔNG xóa) quan sát lệch > z độ lệch chuẩn so với trung vị cuốn chiếu `window` tháng trước đó (MAD), và các
     số lặp y hệt tháng trước. Trả [{p, v, reason}]."""
     s, ps = _full(rows)
     flags = []
+    coarse = _coarse_resolution(s, ps)
     for i, p in enumerate(ps):
         v = s[p]
         if v is None:
@@ -207,7 +226,7 @@ def flag_outliers(rows: list, z: float = 4.0, window: int = 24) -> list:
             mad = st.median([abs(x - med) for x in prev]) * 1.4826
             if mad > 0 and abs(v - med) / mad > z:
                 flags.append({'p': p, 'v': v, 'reason': f'lệch > {z:g} MAD so với {window} tháng trước'})
-        if i and s[ps[i - 1]] is not None and s[ps[i - 1]] == v and v != 0:
+        if i and s[ps[i - 1]] is not None and s[ps[i - 1]] == v and v != 0 and not coarse:
             flags.append({'p': p, 'v': v, 'reason': 'lặp đúng số tháng trước'})
     return flags
 

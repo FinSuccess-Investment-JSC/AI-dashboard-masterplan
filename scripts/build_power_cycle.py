@@ -466,20 +466,21 @@ def main():
             a = ev['signal_known']
             ev['A'] = {'date': a,
                        'pre3': ce.pre_return(bidx, vn, a, 3),
-                       **{f'post{h}': ce.path_stats(bidx, vn, a, h) for h in (1, 3, 6)}}
+                       **{f'post{h}': ce.path_stats(bidx, vn, a, h, ce.EVENT_COST) for h in (1, 3, 6)}}
             b = find_b(ev, fq, ev['type'])
             ev['B'] = b
             if b.get('date'):
                 ev['B'].update({'pre3': ce.pre_return(bidx, vn, b['date'], 3),
-                                **{f'post{h}': ce.path_stats(bidx, vn, b['date'], h) for h in (1, 3, 6)}})
+                                **{f'post{h}': ce.path_stats(bidx, vn, b['date'], h, ce.EVENT_COST) for h in (1, 3, 6)}})
                 ev['B']['lag_days'] = (dt.date.fromisoformat(b['date']) - dt.date.fromisoformat(a)).days
             if ev['type'] == 'upturn':
-                ev['early_vs_wait'] = ce.early_vs_wait(bidx, a, b.get('date'), CONFIG['horizon_m'], CONFIG['cash_rate'])
+                ev['early_vs_wait'] = ce.early_vs_wait(bidx, a, b.get('date'), CONFIG['horizon_m'], CONFIG['cash_rate'], ce.EVENT_COST)
             else:
-                hold = ce.path_stats(bidx, vn, a, CONFIG['horizon_m'])
+                hold = ce.path_stats(bidx, vn, a, CONFIG['horizon_m'], ce.EVENT_COST)
                 ev['hold_vs_reduce'] = None if hold is None else {
                     'entry': hold['entry'], 'end': hold['end'], 'hold': hold['ret'], 'reduce': 0.0,
-                    'diff_pp': hold['ret'] * 100, 'bench': hold['bench']}
+                    'diff_pp': hold['ret'] * 100, 'bench': hold['bench'],
+                    'hold_net': hold['ret'], 'reduce_net': -ce.EVENT_COST['sell'], 'diff_pp_net': (hold['ret'] + ce.EVENT_COST['sell']) * 100}
             # thông tin đã biết tại A: quý tài chính mới nhất đã công bố
             known_q = [row for row in fq if row.get('known') and row['known'] <= a]
             ev['fin_known_at_A'] = ({'q': known_q[-1]['q'], 'npat_yoy': known_q[-1].get('npat_yoy'),
