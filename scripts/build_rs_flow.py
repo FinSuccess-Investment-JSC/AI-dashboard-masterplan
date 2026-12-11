@@ -62,9 +62,11 @@ def _events():
 
 def build(sector='power', asof=None, no_fetch=True, out_dir=None):
     cfg = D.load_config(sector)
-    if not no_fetch:
-        D.fetch_index_if_missing('VN100', refresh_days=0)
     uni = D.load_universe(cfg)
+    if not no_fetch:  # tải gia tăng phần còn thiếu (chạy ở máy IP VN: runner launchd hydro_capture_run.sh)
+        err = D.refresh_daily_cache(list(uni['t']))
+        if err:
+            print('Tải lỗi (giữ cache cũ):', err)
     gl = {r['id']: r for r in cfg['filter_groups']}
     fof = {}
     for g in cfg['filter_groups']:
@@ -197,6 +199,15 @@ def build(sector='power', asof=None, no_fetch=True, out_dir=None):
     out_dir = Path(out_dir) if out_dir else ROOT / 'data' / 'rs-flow'
     out_dir.mkdir(parents=True, exist_ok=True)
     js = json.dumps(out, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    # Không đổi gì ngoài thời điểm dựng thì không ghi lại, để runner không publish bản trùng.
+    prev = out_dir / f'{sector}.json'
+    if prev.exists():
+        try:
+            old = json.loads(prev.read_text(encoding='utf-8')); old.pop('generated', None)
+            if old == json.loads(json.dumps({k: v for k, v in out.items() if k != 'generated'}, ensure_ascii=False)):
+                print('Không có dữ liệu mới, giữ nguyên', prev.name); return out
+        except Exception:
+            pass
     (out_dir / f'{sector}.json').write_text(js, encoding='utf-8')
     (out_dir / f'{sector}.js').write_text(f'window.RS_FLOW=window.RS_FLOW||{{}};window.RS_FLOW.{sector}={js};', encoding='utf-8')
     return out

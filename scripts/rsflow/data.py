@@ -73,6 +73,10 @@ def load_daily(tickers: list[str], start: str) -> dict[str, pd.DataFrame]:
     fbuy, fsell, fnet. Lịch phiên = phiên VNINDEX từ start. Không forward-fill."""
     cal = load_index('VNINDEX')
     cal = cal.index[cal.index >= pd.Timestamp(start)]
+    # Phiên hôm nay chỉ dùng sau 15:30 giờ VN (đã đóng cửa); chạy trong phiên thì bỏ số tạm của hôm nay.
+    now_vn = dt.datetime.now(dt.timezone(dt.timedelta(hours=7)))
+    if now_vn.time() < dt.time(15, 30):
+        cal = cal[cal < pd.Timestamp(now_vn.date())]
     out = {f: pd.DataFrame(index=cal, columns=tickers, dtype=float) for f in
            ['open', 'high', 'low', 'close', 'adClose', 'nmVolume', 'nmValue', 'ptValue', 'mcap', 'fbuy', 'fsell', 'fnet']}
     for t in tickers:
@@ -115,3 +119,25 @@ def iso_weeks(cal: pd.DatetimeIndex, today: dt.date | None = None) -> pd.DataFra
         rows.append({'id': wid, 'start': start.isoformat(), 'end': end.isoformat(), 'last': days.iloc[-1].date().isoformat(),
                      'sessions': len(days), 'complete': end < today})
     return pd.DataFrame(rows).sort_values('start').reset_index(drop=True)
+
+
+def refresh_daily_cache(tickers: list[str]) -> dict:
+    """Tải gia tăng giá/khối ngoại/vốn hóa của rổ và chỉ số VNINDEX, VN100 vào data/raw/sector-intel (git-ignored),
+    dùng đúng hàm tải của scripts/build_sector_weekly.py (cùng định dạng cache). Không ghi file nào được commit.
+    Trả {mã: lỗi} cho phần tải hỏng; phần hỏng giữ cache cũ."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('bsw', ROOT / 'scripts' / 'build_sector_weekly.py')
+    bsw = importlib.util.module_from_spec(spec); spec.loader.exec_module(bsw)
+    errors = {}
+    for t in tickers:
+        for fn in (bsw.fetch_prices, bsw.fetch_foreign, bsw.fetch_mcap):
+            try:
+                fn(t)
+            except Exception as e:  # mạng lỗi: giữ cache cũ
+                errors[f'{t}:{fn.__name__}'] = str(e)[:200]
+    for sym in ('VNINDEX', 'VN100'):
+        try:
+            bsw.fetch_index(sym)
+        except Exception as e:
+            errors[f'{sym}:index'] = str(e)[:200]
+    return errors
