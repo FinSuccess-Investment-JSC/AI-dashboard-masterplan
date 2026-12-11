@@ -285,7 +285,11 @@ def build_indicator(spec, as_of=None):
             o['g3'] = o['t']
         out.append(o)
     ind = {k: spec.get(k) for k in ('id', 'label', 'unit', 'freq', 'source', 'source_url', 'role', 'direction', 'transform', 'season',
-                                    'views', 'status', 'known_lag_days', 'formula', 'note', 'lag_range', 'targets', 'target_directions')}
+                                    'views', 'status', 'known_lag_days', 'formula', 'note', 'lag_range', 'targets', 'target_directions',
+                                    'source_chart', 'transform_note')}
+    for k in ('source_chart', 'transform_note'):  # liên kết chart gốc (assets/cycle-link.js): chỉ ghi khi ngành đã gán, ngành chưa gán không đổi JSON
+        if ind.get(k) is None:
+            ind.pop(k, None)
     ind['freq'] = ind['freq'] or 'M'
     ind['transform'] = tf
     ind['season'] = bool(spec.get('season'))
@@ -614,6 +618,9 @@ def build(cfg: dict, as_of: str | None = None, now: str | None = None) -> dict:
         tmaps[ind['id']] = tm
         if ind['status'] == 'proxy' and not ind.get('formula'):
             notes.append(f"Chỉ báo {ind['id']} là proxy nhưng thiếu formula")
+        sc = [x for x in (ind['source_chart'] if isinstance(ind.get('source_chart'), list) else [ind.get('source_chart')]) if x is not None]
+        if ind.get('source_chart') is not None and not all(isinstance(x, dict) and (x.get('el') or x.get('block')) for x in sc):
+            notes.append(f"Chỉ báo {ind['id']}: source_chart thiếu cả el lẫn block")
     vcfg = cfg.get('validation', {})
     items = validate([i for i in indicators if i['rows']], tmaps, views, vcfg) if fin['periods'] else []
     sup = [it for it in items if it['verdict'] == 'supported']

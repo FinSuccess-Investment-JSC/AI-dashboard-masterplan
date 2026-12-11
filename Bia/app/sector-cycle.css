@@ -526,3 +526,9 @@ body:has(.majorpane:not([hidden])>#sector-cycle) .pv-fab-toc::before{content:"�
 body:has(.majorpane:not([hidden])>#sector-cycle) .pv-fab-k::before{content:"⌕";font-size:17px}
 body:has(.majorpane:not([hidden])>#sector-cycle) .pv-fab kbd{display:none}
 }
+/* Liên kết hai chiều Chu kỳ ngành <-> Bức tranh ngành (assets/cycle-link.js) */
+.cy-chip.cl-link{margin-left:8px;text-decoration:none;cursor:pointer;vertical-align:middle}
+.cy-chip.cl-link[hidden]{display:none}
+.cl-back{display:inline-flex;align-items:center;text-decoration:none}
+.cl-back-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.card[data-cl-target],.cy-card[data-cl-target]{scroll-margin-top:190px}

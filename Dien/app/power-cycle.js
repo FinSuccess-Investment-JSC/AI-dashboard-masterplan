@@ -10,7 +10,7 @@
    chart giá và chart tổng hợp cũ vẽ trực tiếp bằng Chart.js 4.4.1. Nguồn ghi bằng chữ, không liên kết ra ngoài. */
 (() => {
 'use strict';
-const P = window.POWER_CYCLE, C = window.PowerCycleCore;
+const P = window.POWER_CYCLE, C = window.PowerCycleCore, SCR = document.currentScript;
 if (!P || !C || !P.views) return;
 const {fin, nf, sg, pct, ppt, dmy, mLabel, qLabel} = C;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -28,7 +28,7 @@ const LATEST = C.latest(P);
 const CFG = P.config || {};
 const SRC = {fin: P.meta?.sources?.financials || 'BCTC hợp nhất quý (WiData)', px: P.meta?.sources?.prices || 'Giá điều chỉnh (WiData) · VN-Index'};
 const finSrc = () => SRC.fin.replace(/, \d{4}-\d\d-\d\d$/, '');
-const st = {view: 'all', ev: -1, asof: null, range: '5y', mode: 'level', rev: 'rev', ticker: '', q: null, season: {}};
+const st = {ind: null, view: 'all', ev: -1, asof: null, range: '5y', mode: 'level', rev: 'rev', ticker: '', q: null, season: {}};
 const V = () => P.views[st.view];
 const D = () => st.asof || LATEST;
 const evs = () => V().events || [];
@@ -36,10 +36,12 @@ const tick = p => p ? p.slice(5, 7) + '/' + p.slice(0, 4) : '';
 const charts = {biz: [], px: [], pm: [], ss: [], es: []};
 const dark = () => document.documentElement.dataset.theme === 'dark';
 let root = null, built = false, lastKey = '';
+const skey = () => { const u = new URL(location.href); u.searchParams.delete('chart'); u.searchParams.delete('from'); return u.search; };  // khóa so sánh URL: bỏ tham số chỉ để cuộn tới chart gốc
 
 /* ---------- URL ---------- */
 function readUrl() {
   const u = new URL(location.href), v = u.searchParams.get('cy'), a = u.searchParams.get('asof'), e = u.searchParams.get('ev');
+  st.ind = u.searchParams.get('ind') || null;
   st.view = VIEWS.some(x => x[0] === v) && hasContent(v) ? v : 'all';
   st.asof = /^\d{4}-\d\d-\d\d$/.test(a || '') && a < LATEST ? a : null;
   st.ev = e != null && /^\d+$/.test(e) && +e < evs().length ? +e : -1;
@@ -50,10 +52,11 @@ function writeUrl(push) {
   u.searchParams.set('cy', st.view);
   if (st.ev >= 0) u.searchParams.set('ev', st.ev); else u.searchParams.delete('ev');
   if (st.asof) u.searchParams.set('asof', st.asof); else u.searchParams.delete('asof');
+  ['chart', 'from', 'ind'].forEach(k => u.searchParams.delete(k));  // liên kết chart gốc không dính lại khi đổi phân ngành/ngày
   const url = u.pathname + u.search + '#mt15';
   if (url === location.pathname + location.search + location.hash) return;
   history[push ? 'pushState' : 'replaceState']({cy: st.view}, '', url);
-  lastKey = location.search;
+  lastKey = skey();
 }
 const hasContent = v => !!(P.views[v]?.op?.rows?.length && P.views[v]?.basket?.length);
 function setView(v) { if (!hasContent(v) || v === st.view) return; st.view = v; st.ev = -1; st.q = null; st.ticker = ''; writeUrl(true); render(); }
@@ -705,8 +708,44 @@ function seasonal(card, id, vk, name, color) {
   box.insertAdjacentHTML('afterbegin', key);
   return ch;
 }
+/* ---------- liên kết hai chiều với Bức tranh ngành (cycle-link.js nạp động) ---------- */
+// Chỉ báo vận hành (def id trong indicatorDefs) -> chart gốc trong Dien/index.html (id host + data-block-id của thẻ). Chỉ báo không có chart gốc tương ứng (growth, inflow, wind, solar, compete, iip) để trống.
+const SRC_CHART = {
+  output: {src: {el: 'chMonthly', block: 'dien-08', tab: 'mt2'}, label: 'Điện sản xuất theo tháng'},
+  pmax: {src: {el: 'chPmax', block: 'dien-09', tab: 'mt2'}, label: 'Phụ tải đỉnh Pmax'},
+  mix: {src: {el: 'chMixShare', block: 'dien-07', tab: 'mt2'}, label: 'Cơ cấu nguồn điện'},
+  oni: {src: [{el: 'chEnso', block: 'dien-04', tab: 'mt1'}, {el: 'chNino34', block: 'dien-05', tab: 'mt1'}], label: 'ENSO / ONI'},
+  coal_px: {src: {el: 'chCoalM', block: 'dien-12', tab: 'mt3'}, label: 'Giá than'},
+  jkm: {src: {el: 'chGasM', block: 'dien-13', tab: 'mt3'}, label: 'Giá khí/LNG'},
+  lng_jp: {src: {el: 'chGasM', block: 'dien-13', tab: 'mt3'}, label: 'Giá khí/LNG'},
+  fmp: {src: {el: 'chFmpTrend', block: 'dien-15', tab: 'mt3'}, label: 'Giá thị trường điện FMP'}};
+const viewHas = (vk, id) => { const d = indicatorDefs(vk); return [...d.main, ...d.more].some(x => x.id === id); };
+function pendingInd() {
+  const id = st.ind; if (!id || !window.CycleLink) return;
+  const card = document.getElementById('cy-c-' + id), pane = document.getElementById('pane-mt15');
+  if (!card || !pane || pane.hidden) return;
+  st.ind = null; window.CycleLink.focusCard(card, 'cy-flash');
+}
+function gotoInd(id, push) {
+  if (!SRC_CHART[id]) return;
+  const vk = viewHas(st.view, id) ? st.view : (ORDER.find(v => hasContent(v) && viewHas(v, id)) || st.view);
+  st.view = vk; st.ev = -1; st.q = null; st.ind = id;
+  const u = new URL(location.href); u.searchParams.set('cy', vk); u.searchParams.set('ind', id); ['chart', 'from', 'ev'].forEach(k => u.searchParams.delete(k));
+  const url = u.pathname + u.search + '#mt15';
+  if (url !== location.pathname + location.search + location.hash) history[push ? 'pushState' : 'replaceState']({cy: vk}, '', url);
+  window.showMajorTab?.('mt15'); onShow(); pendingInd();
+}
+function loadLink() {
+  if (!SCR?.src || !(Object.keys(SRC_CHART).length)) return;
+  const items = Object.entries(SRC_CHART).map(([id, m]) => ({id, label: m.label, view: 'all', source_chart: m.src, transform_note: ''}));
+  const done = () => { window.CycleLink.register({key: 'power', tab: 'mt15', items, goto: gotoInd}); pendingInd(); };
+  if (window.CycleLink) { done(); return; }
+  const u = new URL(SCR.src, location.href); u.pathname = u.pathname.replace(/[^/]*$/, 'cycle-link.js');
+  const sc = document.createElement('script'); sc.src = u.href; sc.onload = done; document.head.append(sc);
+}
 function idxCard(grid, def, defer) {
   const c = dcard(def.id, def.q, def.sub, def.src, def.note || '', def.how);
+  if (SRC_CHART[def.id]) c.querySelector('.pw-src')?.insertAdjacentHTML('beforeend', `<a class="cy-chip cy-chip-sm cl-link" data-cl-fwd="${esc(def.id)}" href="#" hidden>Xem chart gốc</a>`);  // liên kết thuận: assets/cycle-link.js hiện khi chart gốc có trong DOM
   grid.append(c);
   const draw = () => {
     if (def.season && st.season[def.id]) { seasonal(c, def.season.id, st.view, def.season.name, def.season.color || '#1D2678'); return; }
@@ -1402,6 +1441,7 @@ function render() {
   try { s6History(q('s6')); } catch (e) { console.error('[power-cycle] s6', e); }
   try { s7(q('s7')); } catch (e) { console.error('[power-cycle] s7', e); }
   setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
+  window.CycleLink?.refresh(); pendingInd();
 }
 function build() {
   const pane = document.getElementById('pane-mt15'); if (!pane || built) return;
@@ -1409,7 +1449,7 @@ function build() {
 }
 function onShow() {
   const pane = document.getElementById('pane-mt15'); if (!pane || pane.hidden) return;
-  const key = location.search;
+  const key = skey();
   if (!built) { build(); lastKey = key; return; }
   if (key !== lastKey) { lastKey = key; readUrl(); render(); }
 }
@@ -1428,11 +1468,12 @@ function summaryCard() {
   return sec;
 }
 function open(view) {
-  const u = new URL(location.href); u.searchParams.set('cy', view || 'all'); u.searchParams.delete('ev'); u.searchParams.delete('asof');
+  const u = new URL(location.href); u.searchParams.set('cy', view || 'all'); u.searchParams.delete('ev'); u.searchParams.delete('asof'); ['chart', 'from', 'ind'].forEach(k => u.searchParams.delete(k));
   history.pushState({cy: view || 'all'}, '', u.pathname + u.search + '#mt15');
   window.showMajorTab?.('mt15'); window.scrollTo({top: 0, behavior: 'instant'}); onShow();
 }
 
+loadLink();
 window.PowerCycle = {summaryCard, open, csv: () => C.csv(P, st.view), state: st, render: () => render(), select: selectEvent, setAsof: d => setAsof(d, true), setView: v => { if (hasContent(v)) { st.view = v; st.ev = -1; st.q = null; writeUrl(false); render(); } },
   // HOOK cho mục 05/06: engine nghiên cứu có thể gọi lại hai hàm này sau khi nạp dữ liệu mới.
   sections: {s5Stock: host => s5Stock(host), s6History: host => s6History(host)}};

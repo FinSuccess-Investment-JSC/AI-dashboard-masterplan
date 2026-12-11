@@ -133,3 +133,17 @@ Trong `<Trang>/index.html` thêm (sau các script chung và dữ liệu của tr
 <script src="app/sector-cycle.js?v=..." defer></script>
 ```
 Tab "Chu kỳ ngành" tự thêm sau "Tài chính ngành" (mt14) hoặc cuối thanh tab, tự tạo `#pane-<tab>`, đánh lại số thứ tự nếu thanh tab có "n. tên". Hoạt động với research-layout.js, steel-frame, tab dựng sẵn (Cao-su, Viễn thông). Vien-thong: `telecom-dashboard.js` addIndex tra TABS theo `.majorpane`, cần thêm `['mt15','Chu kỳ ngành']` vào TABS để chỉ mục Tìm nhanh không báo lỗi. UI đọc: `indicators[].rows[].known`, `validation.items`, `views[vk].op.rows[].momentum*`, `research.phase_backtest.views[vk].dims.{phase|regime}`.
+
+## Liên kết chart gốc (`source_chart`, `transform_note`; tùy chọn, tương thích ngược)
+Thêm vào `indicators[]` (và tùy chọn `drivers[]`) để chỉ báo chu kỳ trỏ tới chart gốc trong Bức tranh ngành và ngược lại. Không đổi `schema`/`schema_rev`. Thiếu trường: UI không hiện liên kết, không lỗi.
+```
+source_chart: {el?, block?, tab?, sub?, label?, page?, dynamic?}  hoặc MẢNG các đối tượng như vậy (chart thay thế: dùng cái đầu tiên tồn tại trong DOM)
+transform_note: "1 câu: chart gốc là gì, chu kỳ dùng phép biến đổi nào"   // nối vào tooltip (i) của thẻ chỉ báo
+```
+- `el`: id phần tử host chart trong `<Trang>/index.html` (hoặc id do JS ngành dựng động). `block`: `data-block-id` của `.card` chứa chart (ổn định hơn id khi chart dựng động). Cần ít nhất một trong hai.
+- `tab`, `sub`: GỢI Ý; runtime lấy tab thật từ DOM (`el.closest('.majorpane')`, vì mt3 gộp vào mt2 lúc chạy, một số chart nằm ở tab khác HTML tĩnh). `label`: chữ trên tooltip (mặc định `.chart-title`). `page`: chỉ khi một key phục vụ nhiều trang (seafood: `Tom`, `Ca-tra`), so với đoạn thư mục trong URL.
+- `dynamic: true` (kèm `tab`): chart do JS dựng khi mở tab đích lần đầu (chưa có trong DOM lúc tải trang): liên kết vẫn hiện, bấm thì mở tab rồi chờ chart xuất hiện (tối đa ~6 s). Chart nằm trong vùng ẩn vĩnh viễn (vd. `details.of-rest` display:none) không phải đích hợp lệ: dùng chart đang hiển thị.
+- Chart không có trong DOM (và không `dynamic`) thì liên kết ẩn; chỉ báo không có chart gốc (spread tổng hợp, iip...) để trống.
+- Builder (`scripts/sector_cycle_build.py`, `build_indicator`) chép hai khóa từ `scripts/cycle_configs/<key>.py`; ngành chưa gán không đổi JSON. Ghép nhanh không chạy lại builder (không cần mạng/market.json): `python -X utf8 scripts/cycle_link_merge.py <key> [--check]`.
+- Điện (`Dien/app/power-cycle.js`) không có `indicators[]` trong JSON: bảng `SRC_CHART` trong JS.
+- Deep link: thuận `?chart=<el|block>&from=cy#<tab thật>`; nghịch `?cy=<view>&ind=<id>#<tab chu kỳ>`. Mã: `assets/cycle-link.js` (nạp động từ `sector-cycle.js`/`power-cycle.js`; chép sang `<Trang>/app/` bằng `scripts/sync_cycle_link.py`). Kiểm: `tests/test_cycle_links.py`, `tests/cycle-link.test.cjs`.

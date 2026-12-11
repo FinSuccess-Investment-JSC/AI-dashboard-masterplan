@@ -339,3 +339,9 @@ html[data-theme="dark"] #power-cycle :is(.chart-title,.card>h3):not(#fs-x){color
 @media (max-width:760px){.cy-svs-t td,.cy-svs-t th{padding:5px 6px}.cy-svs-t tr>:nth-child(3){display:none}.cy-svs-t .cy-svs-up b{color:#0c6f71}.cy-svs-t .cy-svs-dn b{color:#861C52}
 :root[data-theme=dark] .cy-svs-t .cy-svs-up b{color:#5fc9cb}:root[data-theme=dark] .cy-svs-t .cy-svs-dn b{color:#e58fb6}
 .cy-svs-t td small.cy-na{display:block;margin:0}}
+/* Liên kết hai chiều Chu kỳ ngành <-> Bức tranh ngành (assets/cycle-link.js) */
+.cy-chip.cl-link{margin-left:8px;text-decoration:none;cursor:pointer;vertical-align:middle}
+.cy-chip.cl-link[hidden]{display:none}
+.cl-back{display:inline-flex;align-items:center;text-decoration:none}
+.cl-back-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.card[data-cl-target]{scroll-margin-top:190px}
