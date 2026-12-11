@@ -1,5 +1,5 @@
 /* RS & Flow: Sức mạnh giá & Dòng tiền (generic, đọc toàn bộ từ payload window.RS_FLOW[sector]).
-   API: window.RSFlow.build(hostEl, payload). Chart.js 4 có sẵn ở window.Chart. Quan sát, không phải khuyến nghị. */
+   API: window.RSFlow.build(hostEl, payload, {flow}). flow=true mới vẽ Chart 03/04 (dòng tiền, áp lực); Điện bỏ 2 chart này 11/12/2026 theo người dùng. Chart.js 4 có sẵn ở window.Chart. Quan sát, không phải khuyến nghị. */
 (function () {
 'use strict';
 const BANDS = [[20, '#F7CDCD', '#4A2323'], [40, '#FBDFC2', '#4A3213'], [60, '#FBF1BC', '#4A4113'], [80, '#CFEBD4', '#173D22'], [101, '#2938A8', '#FFFFFF']];
@@ -14,7 +14,8 @@ const fmt = (v, d = 2) => isN(v) ? v.toLocaleString('vi-VN', {minimumFractionDig
 const dm = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) : '';
 const wkNum = id => { const m = /W(\d+)/.exec(id || ''); return m ? 'T' + +m[1] : id; };
 
-function build(host, P) {
+function build(host, P, opt) {
+  const FLOW = !!(opt && opt.flow);
   if (!host || host.dataset.rsfBuilt) return;
   if (!P || !P.weeks || !P.tickers) { host.append(el('p', 'rsf-empty', 'Chưa có dữ liệu Sức mạnh giá & Dòng tiền.')); return; }
   host.dataset.rsfBuilt = '1';
@@ -53,7 +54,7 @@ function Mod(host, P) {
   host.classList.add('rsf');
   const bar = el('div', 'rsf-bar'); host.append(bar);
   const row1 = el('div', 'rsf-row1'), row2 = el('div', 'rsf-row1'), row3 = el('div', 'rsf-row2');
-  host.append(row1, row2, row3);
+  host.append(row1, row2); if (FLOW) host.append(row3);
   const mkCard = (title, sub, srcKeys) => {
     const c = el('div', 'card rsf-card'); c.innerHTML = `<h3 class="chart-title">${esc(title)}</h3><p class="rsf-sub">${esc(sub)}</p><div class="rsf-tools"></div><div class="rsf-body"></div><div class="rsf-leg"></div>`;
     const s = P.source || {}, links = srcKeys.filter(k => s[k]).map(k => `<a href="${esc(s[k])}" target="_blank" rel="noopener">${esc(SRC_LABEL[k] || k)}</a>`);
@@ -64,7 +65,7 @@ function Mod(host, P) {
   const c2 = mkCard('Lịch sử xếp hạng sức mạnh giá', '100 = đứng đầu nhóm tại thời điểm đó, không phải xác suất tăng', ['prices', 'index']);
   const c3 = mkCard('Mức độ thu hút dòng tiền', 'Hoạt động giao dịch, không phải mua ròng', ['prices', 'mcap']);
   const c4 = mkCard('Áp lực mua – bán', 'Proxy CMF từ OHLCV, không phải mua ròng thực tế', ['prices', 'foreign']);
-  row1.append(c1); row2.append(c2); row3.append(c3, c4);
+  row1.append(c1); row2.append(c2); if (FLOW) row3.append(c3, c4);
   const part = (c, s) => c.querySelector('.rsf-' + s);
   part(c1, 'body').innerHTML = '<div class="rsf-cv"><canvas></canvas></div>';
   part(c3, 'body').innerHTML = '<div class="rsf-cv"><canvas></canvas></div>';
@@ -251,7 +252,7 @@ function Mod(host, P) {
   function renderAll(keepBar) {
     charts.forEach(c => c.destroy()); charts = []; S.hover = null;
     if (!keepBar || true) drawBar();
-    [drawC1, drawHeat, drawC3, drawC4].forEach(f => { try { f(); } catch (e) { console.error(e); } });
+    [drawC1, drawHeat].concat(FLOW ? [drawC3, drawC4] : []).forEach(f => { try { f(); } catch (e) { console.error(e); } });
     host.dataset.rsfFocus = S.focus || '';
     window.dispatchEvent(new Event('pv:toc'));
   }
