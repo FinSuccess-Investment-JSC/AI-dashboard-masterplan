@@ -10,6 +10,7 @@
 # Lịch (CI/CD → Schedules, múi giờ Asia/Ho_Chi_Minh):
 #   "30 7 * * *"  biến SLOT=am      "30 15 * * *"  biến SLOT=pm
 # Chạy tay: Run pipeline, tùy chọn FORCE_RELEASE=true, JOB=hydro (chụp hồ thủy điện EVN).
+#   "0 8 * * *"   biến SCHED=ai-news — bot Chủ đề nóng (cần biến ANTHROPIC_API_KEY, masked).
 
 workflow:
   rules:
@@ -193,6 +194,37 @@ sync-github:
 # Đăng bản website ngành song song với GitHub Pages: lấy HEAD mới nhất của main (sau job refresh nếu có),
 # chép các file được git theo dõi, bỏ thư mục/tệp bắt đầu bằng "." hoặc "_" (như Jekyll của GitHub Pages).
 # Chỉ đăng khi commit khác bản đang chạy (deploy-sha.txt); FORCE_PAGES=true để ép.
+# ── Bot Chủ đề nóng (11/12/2026): Claude API (web search + web fetch) tìm tin mới cho tab "Chủ đề nóng" ──
+# mọi ngành, ghép vào data/<ngành>/news.json qua đúng script kiểm/dựng của ngành (lỗi thì giữ feed cũ), rồi publish.
+# Lịch "0 8 * * *" SCHED=ai-news (Asia/Ho_Chi_Minh). Chạy tay: JOB=ai-news (tùy chọn AI_NEWS_ONLY=steel,oil).
+ai-news:
+  timeout: 60m
+  resource_group: dashboard-data-refresh
+  rules:
+    - if: ($SCHED == "ai-news" || $JOB == "ai-news") && $CI_PIPELINE_SOURCE =~ /^(schedule|web|api)$/
+  variables:
+    TZ: Asia/Ho_Chi_Minh
+  script:
+    - test -n "$ANTHROPIC_API_KEY" || { echo 'Thiếu biến CI/CD ANTHROPIC_API_KEY'; exit 1; }
+    - pip install --quiet "anthropic>=2.20,<3"
+    - git checkout -B "$CI_DEFAULT_BRANCH"
+    - python scripts/ai_news_crawl.py --workers 6 ${AI_NEWS_ONLY:+--only "$AI_NEWS_ONLY"} --notify-file .notify.txt
+    - |
+      if git diff --quiet -- data; then echo 'Không có tin mới đủ chuẩn.'; exit 0; fi
+      python scripts/prepare_release.py --version "$(date +%Y%m%dT%H%M)-ai-news"
+      git add -A -- data '*.html'
+      git commit -qm 'Chủ đề nóng: cập nhật tin mới (bot AI)'
+      git pull -q --rebase --autostash "https://oauth2:${GITLAB_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "$CI_DEFAULT_BRANCH"
+    - *push_helper
+    - |
+      pushed=false
+      for i in 1 2 3; do
+        push_both && { pushed=true; break; }
+        git pull -q --rebase "https://oauth2:${GITLAB_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "$CI_DEFAULT_BRANCH"
+      done
+      [ "$pushed" = true ] || { echo 'Không đẩy được sau 3 lần'; exit 1; }
+    - python scripts/notify.py .notify.txt || true
+
 # ── Nhật ký chuyên viên ngành: AI soạn nháp (11/12/2026, updates/sector-journal-routine.md) ──
 # Lịch: "30 8,16 * * *" SCHED=journal · "0 8 * * 1" SCHED=weekly (Asia/Ho_Chi_Minh). Cần biến CLAUDE_CODE_OAUTH_TOKEN.
 sector-journal:
@@ -236,6 +268,8 @@ pages:
   timeout: 20m
   needs:
     - job: refresh
+      optional: true
+    - job: ai-news
       optional: true
   rules:
     - if: $JOB == "hydro"
