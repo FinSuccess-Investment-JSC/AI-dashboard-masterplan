@@ -405,7 +405,7 @@ function build() {
 const FIN_TABS = [
   ['fin', '01', 'Tài chính ngành', 'Lợi nhuận, dòng vốn đầu tư, công nợ và dòng tiền của doanh nghiệp phát điện niêm yết, từ BCTC quý.'],
   ['companies', '02', 'Doanh nghiệp niêm yết', 'Định giá, hiệu quả và lợi nhuận của 18 doanh nghiệp điện; so sánh chi tiết theo quý.'],
-  ['rsflow', '05', 'Sức mạnh giá', 'Cổ phiếu điện mạnh hay yếu hơn ngành và thị trường.']
+  ['rsflow', '04', 'Sức mạnh giá', 'Cổ phiếu điện mạnh hay yếu hơn ngành và thị trường.']
 ];
 function finTab() {
   const mp = document.getElementById('pane-mt14'); if (!mp) return null;
@@ -420,9 +420,9 @@ function finTab() {
     S.append(p); P2[key] = p;
   });
   transmission(P2.companies);
-  // Sức mạnh giá luôn đứng cuối (sau Định giá do peer-valuation.js gắn thêm) và giữ số 05 (người dùng chốt 11/12/2026); các sub-tab khác đánh số theo vị trí.
+  // Sức mạnh giá luôn đứng cuối (sau Định giá do peer-valuation.js gắn thêm); mọi sub-tab đánh số theo vị trí (Consensus nằm trong Định giá từ 11/12/2026 nên Sức mạnh giá là 04).
   const renum = () => { const rb = nav.querySelector('[data-fn="rsflow"]'); if (rb && rb !== nav.lastElementChild) nav.append(rb);
-    [...nav.children].forEach((x, i) => { const sp = x.querySelector('span'); const want = x === rb ? '05' : String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== want) sp.textContent = want; }); };
+    [...nav.children].forEach((x, i) => { const sp = x.querySelector('span'); const want = String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== want) sp.textContent = want; }); };
   new MutationObserver(renum).observe(nav, {childList: true}); renum();
   const btns = [...nav.children], keys = FIN_TABS.map(x => x[0]);
   const run = key => { if (built.has(key)) return; built.add(key);

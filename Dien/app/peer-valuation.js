@@ -385,7 +385,37 @@ function auto() {
     mount(body, D, opt);
     body.querySelector('.pv-wrap')?.classList.add('of-wide');
     // Tab phụ do trang đăng ký (Điện: "Định giá · Consensus", 03/12/2026), tách riêng khỏi tab Định giá.
-    if (nav) (window.VALUATION_EXTRA_TABS || []).forEach(t => { if (!pane.querySelector('#of-mt14-' + t.sub)) t.mount(mkTab(t.sub, t.label)); });
+    // Tab phụ do trang đăng ký (Consensus, 03/12/2026) nằm TRONG sub-tab Định giá (11/12/2026, người dùng chốt): Định giá ngành | Consensus.
+    // Khối #of-mt14-valuation > .of-body giữ nguyên làm "Định giá ngành" vì các script khác gắn nội dung vào đó; tab phụ là khối anh em ẩn/hiện.
+    const innerTab = (vp, vb, t) => {
+      let nav2 = vp.querySelector(':scope > .pv-subnav');
+      if (!nav2) {
+        nav2 = el('div', 'pv-subnav', '<button type="button" data-k="main" aria-pressed="true">Định giá ngành</button>'); nav2.setAttribute('role', 'tablist'); nav2.setAttribute('aria-label', 'Định giá');
+        vp.prepend(nav2);
+        // dải ô số tự sinh (tab-recap) chèn vào đầu khối: giữ thanh chọn ở trên cùng
+        new MutationObserver(() => { if (vp.firstElementChild !== nav2) vp.prepend(nav2); }).observe(vp, {childList: true});
+        nav2.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) showInner(vp, b.dataset.k, true); });
+      }
+      const host = el('div', 'of-body pv-subbody'); host.id = 'of-mt14-' + t.sub; host.dataset.k = t.sub; host.hidden = true;
+      (vp.querySelector(':scope > .pv-subbody:last-of-type') || vb).after(host);
+      nav2.insertAdjacentHTML('beforeend', `<button type="button" data-k="${esc(t.sub)}" aria-pressed="false">${esc(t.label.replace(/^Định giá\s*·\s*/, ''))}</button>`);
+      if (!document.getElementById('pv-subnav-style')) { const s = el('style'); s.id = 'pv-subnav-style'; s.textContent = '.pv-subnav{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 14px}.pv-sub-x>.tr-recap{display:none!important}.pv-subnav button{height:34px;padding:0 16px;border:1px solid #D6DBE8;border-radius:999px;background:#fff;color:#1D2678;font:600 13px/1 Inter,system-ui,sans-serif;cursor:pointer}.pv-subnav button:hover{border-color:#1D2678}.pv-subnav button[aria-pressed="true"]{background:#1D2678;border-color:#1D2678;color:#fff}html[data-theme="dark"] .pv-subnav button{background:#161616;border-color:#2A2A2A;color:#E5E7EB}html[data-theme="dark"] .pv-subnav button[aria-pressed="true"]{background:#F5F5F5;border-color:#F5F5F5;color:#0A0A0A}'; document.head.append(s); }
+      const u = new URL(location.href), want = u.searchParams.get('vsub') || u.searchParams.get('sub');
+      if (want === t.sub) setTimeout(() => { const vt = document.querySelector('#of-mt14-valuation-tab, [id$="-mt14-valuation-tab"], [aria-controls="of-mt14-valuation"]'); if (vt && vt.getAttribute('aria-selected') !== 'true') vt.click(); showInner(vp, t.sub, true); }, 0);
+      return host;
+    };
+    const showInner = (vp, k, push) => {
+      vp.querySelectorAll(':scope > .pv-subnav button[data-k]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); vp.classList.toggle('pv-sub-x', k !== 'main');
+      const vb = vp.querySelector(':scope > .of-body:not(.pv-subbody)'); if (vb) { vb.hidden = k !== 'main'; vb.style.display = k === 'main' ? '' : 'none'; }
+      vp.querySelectorAll(':scope > .pv-subbody').forEach(h => { const on = h.dataset.k === k; h.hidden = !on; h.style.display = on ? '' : 'none'; });
+      if (push) { const u = new URL(location.href); u.searchParams.set('sub', 'valuation'); if (k === 'main') u.searchParams.delete('vsub'); else u.searchParams.set('vsub', k); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
+    };
+    if (nav) (window.VALUATION_EXTRA_TABS || []).forEach(t => {
+      if (pane.querySelector('#of-mt14-' + t.sub)) return;
+      const vp = pane.querySelector('#of-mt14-valuation'), vb = vp?.querySelector(':scope > .of-body');
+      t.mount(vp && vb ? innerTab(vp, vb, t) : mkTab(t.sub, t.label));  // không có khối Định giá chuẩn: giữ cách cũ (sub-tab riêng)
+    });
   };
   tick();
 }
