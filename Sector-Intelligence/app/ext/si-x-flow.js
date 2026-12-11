@@ -7,7 +7,7 @@
   'use strict';
   var EXT = root.SI_EXT = root.SI_EXT || {specs: [], controls: [], loaders: {}};
   var GLOB = {derived: 'SECTOR_INTEL_DERIVED', flowbreadth: 'SECTOR_INTEL_FB', smb: 'SECTOR_INTEL_SMB'};
-  var SRC = 'Widata: giá điều chỉnh, GTGD khớp lệnh theo tuần; FinSuccess tính theo rổ mã từng ngành';
+  var SRC = 'Widata';
   var isNum = function (v) { return typeof v === 'number' && isFinite(v); };
   var miss = function (what) { return {empty: what}; };
   var SIx = function () { return root.SI; };

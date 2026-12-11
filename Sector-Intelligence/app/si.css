@@ -181,7 +181,7 @@ section.grid.kpis.si-kpis .kpi{background-image:none!important;background-color:
 .si-card .si-tools .ic{width:32px;padding:0;justify-content:center}
 .si-card .chart-title{padding-right:120px;display:block}
 .si-card .chart-title>span:first-child{display:inline}
-.si-card .pw-src{margin:8px 0 4px;text-align:right}
+.si-card .pw-src{margin:8px 0 4px;text-align:left}
 .si-panel .pp-ph{margin-top:4px}
 .si-recap,.tr-recap.si-kpis{margin:0 0 14px}
 .si-card .pw-src{font-size:11px;line-height:1.4;color:var(--si-mute)}

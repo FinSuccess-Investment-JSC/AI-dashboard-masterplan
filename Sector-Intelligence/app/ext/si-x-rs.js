@@ -5,7 +5,7 @@
   'use strict';
   var EXT = root.SI_EXT = root.SI_EXT || {specs: [], controls: [], loaders: {}};
   EXT.specs = EXT.specs || [];
-  var NS_SRC = 'Widata: giá điều chỉnh, GTGD khớp lệnh theo tuần; FinSuccess tính (derived.json, EMA/Z-score một chiều, không look-ahead)';
+  var NS_SRC = 'Widata';
   var NEED = 'chưa nạp data/sector-intel/derived.js (window.SECTOR_INTEL_DERIVED)';
   var INK = 'var(--si-ink)', MUTE = 'var(--si-mute)', GRID = 'var(--si-grid)', FONT = 'Inter,Arial,sans-serif';
   var SI = function () { return root.SI; };
