@@ -720,3 +720,72 @@ html body .majortabbtn.active,html body .majortabbtn[aria-selected="true"]{backg
 .card:has(.ct-canvas){display:flex!important;flex-direction:column}
 .card:has(.ct-canvas)>:has(>.ct-canvas){flex:1 1 auto;display:flex;flex-direction:column}
 .card:has(.ct-canvas) .ct-canvas{flex:1 1 auto;height:auto!important;min-height:280px;max-height:360px}
+/* === Dark mode: component dùng chung (so sánh doanh nghiệp, rs-flow, company-trend, table-fold, note-icon, chu kỳ, peer-valuation) === */
+html[data-theme="dark"] :is(.financial-comparison,#company-comparison):not(#fs-x){background:#161616!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] .comparison-heading h2:not(#fs-x){color:#fff!important}
+html[data-theme="dark"] .comparison-views button:not(#fs-x){background:#1F1F1F!important;border-color:#2A2A2A!important;color:#A3A3A3!important}
+html[data-theme="dark"] .comparison-views button[aria-pressed="true"]:not(#fs-x){background:#2938A8!important;border-color:#2938A8!important;color:#fff!important}
+html[data-theme="dark"] :is(.comparison-period-note,.comparison-limit):not(#fs-x){background:transparent!important;color:#A3A3A3!important}
+html[data-theme="dark"] table.comparison-table :is(th,td):not(#fs-x){background:#161616!important;border-color:#2A2A2A!important;box-shadow:none}
+html[data-theme="dark"] table.comparison-table :is(th,td).symbol-col:not(#fs-x){background:#1F1F1F!important;box-shadow:1px 0 #2A2A2A}
+html[data-theme="dark"] table.comparison-table :is(th,td).period-cell:not(#fs-x){background:#161616!important}
+html[data-theme="dark"] table.comparison-table th.comparison-band:not(#fs-x){background:#1F1F1F!important;color:#A3A3A3!important}
+html[data-theme="dark"] table.comparison-table thead :is(button,small):not(#fs-x){background:transparent!important;color:#A3A3A3!important}
+html[data-theme="dark"] table.comparison-table td.metric:not(#fs-x){color:#F5F5F5!important}
+html[data-theme="dark"] table.comparison-table td :is(small,.quote-date):not(#fs-x){color:#A3A3A3!important}
+html[data-theme="dark"] :is(.rsf-bar,.rsf-mspan):not(#fs-x){background:#161616!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] :is(.rsf-chip,.rsf-lg,.rsf-ms summary):not(#fs-x){background:#1F1F1F!important;border-color:#2A2A2A!important;color:#D4D4D4!important}
+html[data-theme="dark"] .rsf-chip[aria-pressed="true"]:not(#fs-x){background:#2938A8!important;border-color:#2938A8!important;color:#fff!important}
+html[data-theme="dark"] .rsf-mi:not(#fs-x){color:#D4D4D4!important}
+html[data-theme="dark"] table.rsf-heat :is(th,td):not(#fs-x){border-color:#161616}
+html[data-theme="dark"] table.rsf-heat :is(th.s1,th.s2,td.s1,td.s2):not(#fs-x){background:#1F1F1F!important}
+html[data-theme="dark"] table.rsf-heat thead th:not(#fs-x){background:#1F1F1F!important}
+html[data-theme="dark"] table.rsf-heat thead :is(b,small):not(#fs-x){color:#D4D4D4!important}
+html[data-theme="dark"] table.rsf-heat .rsf-tk:not(#fs-x){color:#F5F5F5!important;background:transparent!important}
+html[data-theme="dark"] .rsf-scale i.na:not(#fs-x){background:#2A2A2A;color:#A3A3A3}
+html[data-theme="dark"] .company-trend :is(.ct-types,.ct-axis):not(#fs-x){background:#1F1F1F!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] .company-trend :is(.ct-types,.ct-axis) button:not(#fs-x){background:transparent!important;color:#A3A3A3!important}
+html[data-theme="dark"] .company-trend :is(.ct-types,.ct-axis) button.on:not(#fs-x){background:#2938A8!important;color:#fff!important}
+html[data-theme="dark"] .pv-groups button:not(#fs-x){background:#1F1F1F!important;border-color:#2A2A2A!important;color:#D4D4D4!important}
+html[data-theme="dark"] .pv-head :is(label,select):not(#fs-x){color:#D4D4D4!important}
+html[data-theme="dark"] .pv-bar:not(#fs-x){background:#2A2A2A!important}
+html[data-theme="dark"] .table-fold:not(#fs-x){background:#161616!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] .table-fold>summary:not(#fs-x){background:#1F1F1F!important;color:#F5F5F5!important}
+html[data-theme="dark"] .table-fold>summary :is(.table-fold-label,.table-fold-meta):not(#fs-x){color:#D4D4D4!important}
+html[data-theme="dark"] .note-icon>summary:not(#fs-x){background:#1F1F1F!important;border-color:#2A2A2A!important;color:#D4D4D4!important}
+html[data-theme="dark"] .note-icon>div:not(#fs-x){background:#1F1F1F!important;color:#D4D4D4!important}
+html[data-theme="dark"] .cy-more-ind>summary:not(#fs-x){background:#1F1F1F!important;border-color:#2A2A2A!important;color:#F5F5F5!important}
+html[data-theme="dark"] #sector-cycle .cy-head h2:not(#fs-x){color:#F5F5F5!important}
+html[data-theme="dark"] .cl-idsrc:not(#fs-x){color:#A3A3A3!important}
+html[data-theme="dark"] .leaflet-control-attribution:not(#fs-x){background:rgba(22,22,22,.85)!important;color:#A3A3A3!important}
+html[data-theme="dark"] .leaflet-control-attribution a:not(#fs-x){color:#59C5C8!important}
+html[data-theme="dark"] table.comparison-table:not(.fintbl) tbody tr td.symbol-col:not(#fs-x),html[data-theme="dark"] table.comparison-table:not(.fintbl) thead tr th.symbol-col:not(#fs-x){background:#1F1F1F!important}
+html[data-theme="dark"] table.comparison-table td.symbol-col :is(b,small):not(#fs-x){background:transparent!important}
+html[data-theme="dark"] table.comparison-table td.symbol-col b:not(#fs-x){color:#F5F5F5!important}
+html[data-theme="dark"] :is(.rsf-lbl,.rsf-static,.rsf-asof):not(#fs-x){color:#A3A3A3!important;border-color:#2A2A2A}
+html[data-theme="dark"] .research-roadmap h2:not(#fs-x){color:#F5F5F5!important}
+html[data-theme="dark"] #sector-cycle details>summary:not(#fs-x){color:#F5F5F5!important}
+html[data-theme="dark"] .pv-co-val i:not(#fs-x){color:#8FA0FF!important}
+html[data-theme="dark"] .pv-co-val b:not(#fs-x){color:#F5F5F5!important}
+html[data-theme="dark"] body .th-link:not(#fs-x){background:#161616!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] body .th-link :is(span,small):not(#fs-x){color:#A3A3A3!important}
+html[data-theme="dark"] body .th-link b:not(#fs-x){color:#8FA0FF!important}
+html[data-theme="dark"] :is(h1,h2,h3,h4):not(#fs-x){-webkit-text-fill-color:currentColor}
+html[data-theme="dark"] .comparison-heading h2:not(#fs-x){color:#fff!important}
+html[data-theme="dark"] .source-details-body:not(#fs-x){background:#1F1F1F!important;border-color:#2A2A2A!important;color:#A3A3A3!important}
+html[data-theme="dark"] .source-details-body :is(p,span,li,small,div):not(#fs-x){color:#A3A3A3!important}
+html[data-theme="dark"] .source-details-body a:not(#fs-x){color:#59C5C8!important}
+html[data-theme="dark"] .pv-table:not(#fs-x){color:#F5F5F5!important}
+html[data-theme="dark"] .pv-table :is(th,td):not(#fs-x){border-color:#2A2A2A!important}
+html[data-theme="dark"] .pv-table th:not(#fs-x){color:#A3A3A3!important;background:#1F1F1F!important}
+html[data-theme="dark"] .pv-table tr.pv-g td:not(#fs-x){background:#1F1F1F!important;color:#D4D4D4!important}
+html[data-theme="dark"] .pv-subnav button:not(#fs-x){background:#1F1F1F!important;border-color:#2A2A2A!important;color:#D4D4D4!important}
+html[data-theme="dark"] .pv-subnav button[aria-pressed="true"]:not(#fs-x){background:#2938A8!important;border-color:#2938A8!important;color:#fff!important}
+html[data-theme="dark"] .leaflet-marker-icon:is(.cm-isl,.bn-isl):not(#fs-x){color:#F5F5F5!important;background:transparent!important;text-shadow:0 0 3px #0A0A0A,0 0 3px #0A0A0A}
+html[data-theme="dark"] [data-update-kind]:not(#fs-x){--block-bg:#1F1F1F;background:#1F1F1F!important;color:#D4D4D4}
+html[data-theme="dark"] .kpi .delta:not(.d-good):not(.d-bad):not(.d-warn):not(#fs-x){color:#A3A3A3}
+
+html[data-theme="dark"]{--ink2:#D4D4D4;--muted:#A3A3A3;--fs-muted:#A3A3A3}
+
+html[data-theme="dark"] :is(.sectionhead h2, h2.sec, .majorpane h2:not(.card h2):not(.pv-hub h2)):not(#fs-x){color:#F5F5F5!important;-webkit-text-fill-color:#F5F5F5}
+html[data-theme="dark"] .majorpane .comparison-heading h2:not(#fs-x):not(#fs-y){color:#fff!important;-webkit-text-fill-color:#fff}

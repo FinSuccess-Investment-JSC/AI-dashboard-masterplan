@@ -86,3 +86,6 @@ html[data-theme="dark"] #sugar-policy .sp-chip.t-direct{color:#0A0A0A}
   #sugar-policy .sp-module{padding:14px 12px}
   #sugar-policy .sp-title{font-size:16px}
 }
+html[data-theme="dark"] #sugar-policy .sp-module[data-update-kind]{background:#161616!important;border-color:#2A2A2A!important;border-top-color:#2A2A2A!important}
+html[data-theme="dark"] #sugar-policy .sp-module :is(.chart-sub,.sp-src,.sp-legend span,.sp-cchips span){color:#A3A3A3!important}
+html[data-theme="dark"] #sugar-policy .sp-module .sp-cchips b{color:#F5F5F5!important}

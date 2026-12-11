@@ -193,3 +193,25 @@
 .of-rest{display:none!important}
 /* Ngày dữ liệu nhiều chuỗi: cho xuống dòng ở màn hình hẹp (sector-frame.css đặt nowrap). */
 @media (max-width:760px){html body .pp-head .pp-asof{white-space:normal}}
+
+/* ===== Chế độ tối (dark-mode-fix) ===== */
+html[data-theme="dark"] .pf-scope{background:#1F1F1F;color:#D4D4D4}
+html[data-theme="dark"] .xd-grp{background:#1F1F1F;color:#C7CDF5}
+html[data-theme="dark"] .xd-grp small{color:#A3A3A3}
+html[data-theme="dark"] .xd-mtabs{background:#1F1F1F}
+html[data-theme="dark"] .xd-mtab{color:#D4D4D4}
+html[data-theme="dark"] .xd-mtab:hover{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .xd-mtab[aria-selected=true],html[data-theme="dark"] .xd-mtab.active{background:#2938A8!important;color:#fff!important;box-shadow:none}
+html[data-theme="dark"] .xd-mtab[aria-selected=true] :is(span,small),html[data-theme="dark"] .xd-mtab.active :is(span,small){color:#dfe3ff!important}
+html[data-theme="dark"] .xd-mtab :is(span,small){color:#A3A3A3!important}
+html[data-theme="dark"] :is(.pf-chips,.pf-seg) button{color:#D4D4D4;background:#1F1F1F;border-color:#2A2A2A}
+html[data-theme="dark"] :is(.pf-chips,.pf-seg) button[aria-pressed=true],html[data-theme="dark"] :is(.pf-chips,.pf-seg) button[aria-selected=true],html[data-theme="dark"] :is(.pf-chips,.pf-seg) button.on{background:#2938A8;color:#fff}
+html[data-theme="dark"] .pp-nav .pp-tab{color:#A3A3A3}
+html[data-theme="dark"] .xd-st-plan{background:#262626;color:#D4D4D4;border-color:#3a3a3a}
+html[data-theme="dark"] .xd-st-award{background:#3a3214;color:#FFE3A6;border-color:#5a4a1a}
+html[data-theme="dark"] .xd-st-signed{background:#123536;color:#8fe0e3;border-color:#1f5a5c}
+html[data-theme="dark"] .xd-st-construction{background:#1F2547;color:#C7CDF5;border-color:#3a4590}
+html[data-theme="dark"] .xd-st-operation{background:#173d27;color:#bfe8cc;border-color:#2a6a45}
+html[data-theme="dark"] details.note-icon>summary,html[data-theme="dark"] details.note-icon>div{background:#1F1F1F!important;color:#D4D4D4!important;border-color:#2A2A2A!important}
+html[data-theme="dark"][data-theme][data-theme][data-theme] .xd-mtab[aria-selected=true]{background:#2938A8!important;color:#fff!important}
+html[data-theme="dark"][data-theme][data-theme][data-theme] .xd-mtabs button.xd-mtab:not([aria-selected=true]){background:transparent!important}

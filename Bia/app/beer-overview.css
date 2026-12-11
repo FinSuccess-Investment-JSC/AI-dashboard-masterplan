@@ -96,3 +96,13 @@
 .bm-offtab p{margin:6px 0 0;font-size:11px;color:var(--muted,#7a8399)}
 @media (max-width:900px){.bm-offwrap{grid-template-columns:minmax(0,1fr)}}
 .fsv-inline{margin:14px 0 6px;padding:12px 0 0;border-top:1px solid var(--line,#e3e7f0)}.fsv-inline .chart-title{font-size:14px}
+
+/* Chế độ tối: nhãn mức độ, tiêu đề cột vàng, nhãn kênh */
+html[data-theme="dark"] .bc-imp{background:#3a2b10;color:#f5d9a8}
+html[data-theme="dark"] .bc-dom{background:#173324;color:#a8e6bf}
+html[data-theme="dark"] .bc-h3 b,html[data-theme="dark"] .bc-h4 b{color:#1b1500!important}
+html[data-theme="dark"] .bc-chn h6{color:#D4D4D4}
+html[data-theme="dark"] .bc-chn.bc-on h6{color:#ff8a90}
+html[data-theme="dark"] .bc-chn.bc-off h6{color:#B3BDFF}
+html[data-theme="dark"]{--ink2:#D4D4D4}
+html[data-theme="dark"] .bc-grid .bc-col .bc-h3 b,html[data-theme="dark"] .bc-grid .bc-col .bc-h4 b{color:#1b1500!important}

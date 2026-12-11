@@ -102,3 +102,6 @@ html.fs-compact .ov-nav .tabbtn.cl-policy:hover,html.fs-compact .pp-nav .tabbtn.
 html.fs-compact .ov-nav .tabbtn.cl-policy.active,html.fs-compact .pp-nav .tabbtn.cl-policy.active{background:#1D2678!important;border-color:#c98a00!important;color:#fff!important;box-shadow:0 0 0 2px rgba(201,138,0,.5)!important}
 html[data-theme=dark] .ov-nav .tabbtn.cl-policy:not(.active),html[data-theme=dark] .pp-nav .tabbtn.cl-policy:not(.active){background:#3a2f12!important;color:#ffd77a!important;border-color:#c98a00!important}
 @media (max-width:760px){html.fs-compact .ov-nav .tabbtn.cl-policy,html.fs-compact .pp-nav .tabbtn.cl-policy{margin-left:4px}}
+
+/* ===== Chế độ tối (dark-mode-fix) ===== */
+html[data-theme="dark"] .cl-idsrc{color:#A3A3A3}

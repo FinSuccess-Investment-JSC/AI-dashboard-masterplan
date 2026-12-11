@@ -155,3 +155,28 @@
  .fc-map>.fc-hd:nth-child(1){order:0}.fc-c1{order:1}.fc-map>.fc-hd:nth-child(2){order:2}.fc-c2{order:3}.fc-map>.fc-hd:nth-child(3){order:4}.fc-c3{order:5}.fc-map>.fc-hd:nth-child(4){order:6}.fc-c4{order:7}
 }
 @media (prefers-reduced-motion:reduce){.fc-n,.fc-e{transition:none}}
+
+/* Chế độ tối: sơ đồ chuỗi giá trị bán lẻ (chỉ áp dụng khi data-theme=dark). */
+html[data-theme="dark"] .rc{--rc-ink:#F5F5F5;--rc-mut:#A3A3A3;--rc-line:#2A2A2A;--rc-sup:#1F1F1F;--rc-dis:#1F1F1F;--rc-ret:#26306b;--rc-navy:#8FA0FF}
+html[data-theme="dark"] :is(.rf-n,.fc-n,.rf-ch span,.fc-sup span){color:#F5F5F5!important}
+html[data-theme="dark"] :is(.rf-n span,.fc-d,.rf-ch small,.fc-sup small,.rf-hd,.fc-hd,.fc-leg,.fc-src,.fc-fbt){color:#A3A3A3!important;fill:#A3A3A3}
+html[data-theme="dark"] .rf-n b,html[data-theme="dark"] .fc-n b{color:#F5F5F5!important}
+html[data-theme="dark"] .rf-sup,html[data-theme="dark"] .fc-up,html[data-theme="dark"] .rf-ch,html[data-theme="dark"] .fc-sup{background:#1F1F1F!important}
+html[data-theme="dark"] .rf-dis,html[data-theme="dark"] .fc-ch{background:#232B36!important}
+html[data-theme="dark"] .rf-ret{background:#222A52!important}
+html[data-theme="dark"] .rf-sup.act{background:#2A2A2A!important}
+html[data-theme="dark"] .rf-dis.act{background:#2B3645!important}
+html[data-theme="dark"] .rf-ret.act{background:#2C3668!important}
+html[data-theme="dark"] .fc-prod{background:#222A52!important;border-color:#33407a!important}
+html[data-theme="dark"] .fc-pr{background:#1F1F1F!important}
+html[data-theme="dark"] :is(.rf-ch span,.fc-sup span){border-left-color:#2A2A2A!important}
+html[data-theme="dark"] .fc-c{background:#1F1F1F!important;color:#D4D4D4!important;border-color:#5A6275!important}
+html[data-theme="dark"] .fc-c.fc-l{background:#26306b!important;color:#dfe4ff!important;border-color:#6171C5!important}
+html[data-theme="dark"] .fc-ch .fc-c{background:rgba(255,255,255,.08)!important}
+html[data-theme="dark"] .fc-models span{background:rgba(255,255,255,.08)!important;color:#D4D4D4!important}
+html[data-theme="dark"] .fc-lg-l{background:#26306b;border-color:#6171C5}
+html[data-theme="dark"] .fc-lg-u{background:#1F1F1F;border-color:#5A6275}
+html[data-theme="dark"] .fc-e{stroke:#6B7388}
+html[data-theme="dark"] .fc-e.act,html[data-theme="dark"] .rf-n.act,html[data-theme="dark"] .fc-n.act{stroke:#8FA0FF;border-color:#8FA0FF}
+html[data-theme="dark"] .rc-flow button.on b,html[data-theme="dark"] .rc-flow li li b{color:#F5F5F5!important}
+html[data-theme="dark"] .rc-flow li li span,html[data-theme="dark"] .rc-flow li li small{color:#A3A3A3!important}

@@ -287,3 +287,11 @@
 .ict-donut{flex-wrap:wrap;justify-content:center}.ict-donut svg{width:96px;height:96px}.ict-donut ul{flex:1 1 150px;min-width:0}.ict-donut li{min-width:0}.ict-donut li span{white-space:normal;overflow:visible;flex:1;min-width:0}
 .ict-donut text.c{font-size:9.5px}.ict-donut text.s{font-size:5.5px}
 .ict-tree{height:170px}.ict-tree .col>div{flex-direction:row!important;flex-wrap:wrap;align-items:flex-end;justify-content:space-between!important;gap:0 6px;min-height:40px}.ict-tree .col>div b,.ict-tree .col>div span{line-height:1.15}
+
+/* Chế độ tối: bản đồ, treemap ICT, tooltip */
+html[data-theme="dark"] .leaflet-control-attribution{background:rgba(22,22,22,.85)!important;color:#A3A3A3!important}
+html[data-theme="dark"] .leaflet-control-attribution a{color:#59C5C8!important}
+html[data-theme="dark"] .ict-tree>div,html[data-theme="dark"] .ict-tree .col>div{color:#fff!important}
+html[data-theme="dark"] .ict-tree b,html[data-theme="dark"] .ict-tree span{color:#fff!important}
+html[data-theme="dark"] :is(.pf-chips,.pf-seg,.rf-grid,.rf-sources){--ink2:#D4D4D4;--muted:#A3A3A3}
+html[data-theme="dark"] .pf-chips button small{color:#A3A3A3}

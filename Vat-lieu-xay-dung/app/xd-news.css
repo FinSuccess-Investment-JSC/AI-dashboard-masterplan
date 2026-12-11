@@ -63,3 +63,16 @@
 @media (max-width: 440px) {
   #xd-news .pn-featured, #xd-news .pn-feed, #xd-news .pn-sidebar-section { padding: .72rem; }
 }
+
+/* ===== Chế độ tối (dark-mode-fix) ===== */
+html[data-theme="dark"] #xd-news{--pn-navy:#C7CDF5;--pn-border:#2A2A2A;--pn-muted:#A3A3A3;color:#F5F5F5}
+html[data-theme="dark"] #xd-news :is(.pn-featured,.pn-feed,.pn-sidebar-section){background:#161616!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] #xd-news .pn-lead{background:#1F1F1F;border-left-color:#59C5C8}
+html[data-theme="dark"] #xd-news .pn-detail{background:#1F1F1F}
+html[data-theme="dark"] #xd-news :is(h2,h3,h4){color:#F5F5F5!important}
+html[data-theme="dark"] #xd-news :is(.pn-lead button,.pn-short button,.pn-topic button,.pn-row summary strong){color:#C7CDF5!important}
+html[data-theme="dark"] #xd-news :is(.pn-controls input,.pn-controls select,button){background:#1F1F1F;border-color:#2A2A2A;color:#C7CDF5}
+html[data-theme="dark"] #xd-news :is(.pn-lead button,.pn-short button,.pn-topic button){background:transparent;border:0}
+html[data-theme="dark"] #xd-news .pn-pills button[aria-pressed="true"]{background:#2938A8;color:#fff}
+html[data-theme="dark"] #xd-news .pn-dialog{background:#161616;color:#F5F5F5;border-color:#2A2A2A}
+html[data-theme="dark"] #xd-news :is(.pn-meta,p,li,label){color:#A3A3A3!important}

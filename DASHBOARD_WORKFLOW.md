@@ -1028,3 +1028,9 @@ Tab lớn Tài chính ngành của mọi ngành (trừ Ngân hàng, Chứng kho�
 - Chưa gắn: Ngân hàng, Chứng khoán, Bảo hiểm (trang nhúng app Vercel, sub-tab không hiện); Tôm (2 mã đủ thanh khoản), Xút-clo, Ô tô-xe máy, Bia (không đủ 3 mã đủ điều kiện để so ngành) — không giữ config để runner khỏi dựng thừa.
 - Ngành mới: thêm config + nhóm, chạy build, chép module, gắn `RSFlow.build(pane, window.RS_FLOW.<key>)` lazy khi mở sub-tab, cập nhật `?v=` (sha256[:12]); giữ đuôi dòng gốc của file khi sửa.
 - Kiểm định OOS 2023–nay không ủng hộ khả năng dự báo; trạng thái A–D chỉ là "trạng thái quan sát", không dùng từ mua/bán.
+
+## Chế độ tối (11/12/2026)
+- Mọi luật tối có tiền tố `html[data-theme="dark"]` (chế độ sáng không đổi). Phần dùng chung ở khối cuối `assets/fin-success-theme.css` (chép sang `<Ngành>/app/`); phần riêng từng trang ở `app/dark-fix.css` (hoặc `hk-dark.css`, `oto-dark.css`, `vt-dark.css`) hay khối dark cuối CSS riêng của trang.
+- `assets/chart-dark.js` (nạp cuối `<body>` mọi trang có chart): plugin Chart.js đổi màu trục/lưới/legend và series navy sang bản sáng khi bật tối, trả lại màu gốc khi về sáng.
+- Kiểm: `python scripts/dark_mode_audit.py --pages Thep/,Dien/ --port 8811 --out <thư mục>` (liệt kê khối nền sáng và chữ tương phản < 3, chụp từng tab). Còn lại có chủ ý: ô heatmap tự đặt màu, nhãn trên tile bản đồ sáng.
+- **Bẫy:** `:is(.sectionhead h2, h2.sec, .majorpane h2…):not(#fs-x)` tô navy `!important` với độ ưu tiên có id → luật tối phải dùng cùng bộ chọn (đã thêm).

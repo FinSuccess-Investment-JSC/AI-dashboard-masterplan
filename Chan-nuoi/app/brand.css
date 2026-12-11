@@ -843,7 +843,7 @@ table .fs-num{text-align:right!important}
 :root[data-theme=dark] .card:hover{border-color:rgba(89,197,200,.4)!important}
 :root[data-theme=dark] .db.card{background:linear-gradient(#161616,#161616) padding-box,conic-gradient(from var(--fx-a),rgba(41,56,168,.35),#59C5C8,rgba(41,56,168,.35) 28%,rgba(41,56,168,.35)) border-box!important}
 :root[data-theme=dark] :is(input,select,textarea,.tsctl select,.ctl,.seg-share-ctl,.fin-subnav,.fs-mode,.fs-view,.fs-play,.db-ask,.tick,.icon-note-pop,[role=tooltip],.chart .axis-mode,.vc-mode){background:#18204A!important;border-color:#2A3360!important;color:#F3F5FF!important}
-:root[data-theme=dark] :is(.ctl,.bandctl,.card) button:not(.on):not(.active):not([aria-pressed=true]){background:transparent!important;color:#B4BBDD!important;border-color:#2A3360!important}
+:root[data-theme=dark] :is(.ctl,.bandctl,.card) button:not(.on):not(.active):not([aria-pressed=true]):not([aria-selected=true]):not([aria-checked=true]){background:transparent!important;color:#B4BBDD!important;border-color:#2A3360!important}
 :root[data-theme=dark] :is(.ctl,.bandctl,.seg-share-ctl,.fin-subnav,.subnav,.fs-mode,.vc-mode,.chart .axis-mode) :is(button.on,button.active,button[aria-pressed=true]),:root[data-theme=dark] .fs-view span.on{background:#2938A8!important;border-color:#2938A8!important;color:#fff!important}
 :root[data-theme=dark] .tabs button.active{border-bottom-color:#59C5C8!important}
 :root[data-theme=dark] table:not(.fintbl) th{color:#A3A3A3!important;border-color:#2A2A2A!important}
