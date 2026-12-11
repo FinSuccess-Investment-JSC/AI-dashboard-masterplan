@@ -80,6 +80,7 @@ const BLOCKS = [
   ['bia-i05', 'chBIAlu', 'Giá nhôm theo USD và quy ra VND (chỉ số, bình quân 2019 = 100)', 'Nhôm LME giao ngay bình quân tháng × tỷ giá trung tâm'],
   ['bia-i06', 'chBIFx', 'Tỷ giá trung tâm USD/VND (VND)', 'Bình quân tháng tỷ giá NHNN công bố hằng ngày'],
   ['bia-i07', 'chBICost', 'Cơ cấu chi phí theo yếu tố (%)', 'SAB, BHN · chọn từng hãng hoặc so cạnh nhau · hợp nhất, gồm chi phí bán hàng, quản lý, không riêng giá vốn'],
+  ['bia-i08', 'chBICompIn', 'Chỉ số giá đầu vào tổng hợp và biên gộp SAB, BHN theo quý', 'Rổ lúa mạch, nhôm quy VND, gạo (trọng số bằng nhau, 2019 = 100; tỷ trọng nguyên vật liệu theo SAB) · biên gộp BCTC hợp nhất quý'],
   ['bia-i11', 'chBIPrice', 'Cơ cấu giá bán của nhà sản xuất gồm thuế (đồng)', 'Minh họa trên 100 đồng giá chưa thuế · chưa gồm lãi đại lý, bán lẻ'],
 ];
 const CAD = {'bia-i01': 'monthly', 'bia-i05': 'monthly', 'bia-i06': 'monthly'};
@@ -89,6 +90,7 @@ BLOCKS.forEach(([bid, cid, title, note]) => {
   Object.assign(c.dataset, {blockId: bid, updateKind: 'document', cadence: CAD[bid] || 'annual', refreshStatus: 'snapshot'});
   pool.append(c);
 });
+{ const c = pool.querySelector('[data-block-id="bia-i08"]'); c?.append(make('div', 'bi-host', '')); const h2 = c?.lastElementChild; if (h2) h2.id = 'chBICompGm'; }
 document.body.append(pool);
 
 /* ================= Phần chung của thẻ ================= */
@@ -116,7 +118,7 @@ function drawRaw() {
   dtable('chBIRaw', ['Tháng', 'Lúa mạch (USD/tấn)', 'Gạo (USD/tấn)', 'Đường thô (US cent/pound)'], ms.slice().reverse().map(q => [mLabel(q), nf(MAP.barley[q], 1), nf(MAP.rice[q], 1), nf(MAP.sugar[q], 2)]));
   srcLine('chBIRaw', ['imf'], mLabel(ms[0]) + '–' + mLabel(p));
   method('chBIRaw', 'Chỉ số = giá tháng ÷ giá bình quân 12 tháng năm 2019 × 100, tính từ giá USD. Lúa mạch: giá Canada (Winnipeg); gạo: Thái Lan 5% tấm; đường: ISA No.11. Malt nhập khẩu làm từ lúa mạch; gạo chủ yếu mua trong nước.');
-  insight('chBIRaw', `Tháng ${mLabel(p)}, lúa mạch ở mức ${nf(idx('barley', p), 0)} (2019 = 100), ${sg(yoy('barley', p), 1)}% so cùng kỳ; gạo ${nf(idx('rice', p), 0)}, đường ${nf(idx('sugar', p), 0)}.`);
+  insight('chBIRaw', `Tháng ${mLabel(p)}: lúa mạch ${sg(yoy('barley', p), 1)}%, gạo ${sg(yoy('rice', p), 1)}%, đường ${sg(yoy('sugar', p), 1)}% so cùng kỳ. Lúa mạch là giá feed barley Canada (IMF), chỉ là proxy cho lúa mạch nấu malt.`);
 }
 function drawMaltPx() {
   const ys = MY.filter(y => fin(unitVal(y)) && fin(barleyYear(y)));
@@ -125,7 +127,7 @@ function drawMaltPx() {
   srcLine('chBIMaltPx', ['com', 'imf'], ys[0] + '–' + ys.at(-1));
   method('chBIMaltPx', 'Đơn giá malt = giá trị nhập khẩu (CIF) ÷ khối lượng tịnh, tính từ UN Comtrade. Lúa mạch: bình quân 12 tháng giá IMF. Chênh lệch gồm chế biến malt, vận chuyển, bảo hiểm.');
   const a = ys.at(-2), b = ys.at(-1);
-  insight('chBIMaltPx', `Đơn giá malt nhập khẩu năm ${b} là ${nf(unitVal(b), 0)} USD/tấn, ${sg((unitVal(b) / unitVal(a) - 1) * 100, 1)}% so với ${a}, trong khi lúa mạch thế giới ${sg((barleyYear(b) / barleyYear(a) - 1) * 100, 1)}%: giá malt đi sau giá lúa mạch vì hợp đồng mua thường chốt trước theo vụ.`);
+  insight('chBIMaltPx', `Đơn giá malt nhập khẩu năm ${b} là ${nf(unitVal(b), 0)} USD/tấn, ${sg((unitVal(b) / unitVal(a) - 1) * 100, 1)}% so với ${a}, trong khi lúa mạch thế giới ${sg((barleyYear(b) / barleyYear(a) - 1) * 100, 1)}%: hai chuỗi ${(unitVal(b) / unitVal(a) - 1) * (barleyYear(b) / barleyYear(a) - 1) >= 0 ? 'cùng chiều' : 'ngược chiều'}. Đơn giá malt gồm cước và chế biến, lúa mạch là proxy Canada; chưa kiểm chứng giả thuyết malt trễ vì hợp đồng chốt trước.`);
 }
 function drawMalt() {
   const col = [C.navy, C.teal, C.gold, C.plum, C.grey], ys = MY;
@@ -136,7 +138,7 @@ function drawMalt() {
   srcLine('chBIMalt', ['com'], ys[0] + '–' + ys.at(-1));
   method('chBIMalt', 'Số Việt Nam khai báo với UN Comtrade, mã HS 1107 (malt, rang hoặc chưa rang). "Nước khác" = tổng − năm nước lớn nhất cả giai đoạn.');
   const y = ys.at(-1);
-  insight('chBIMalt', `Năm ${y} Việt Nam nhập ${nf(maltTot(y).value_usd / 1e6, 0)} triệu USD malt; Úc chiếm ${nf(maltVal(y, 'Úc') / maltTot(y).value_usd * 100, 0)}%, nên giá lúa mạch Úc và tỷ giá USD/VND đi thẳng vào chi phí malt của ngành.`);
+  insight('chBIMalt', `Năm ${y} Việt Nam nhập ${nf(maltTot(y).value_usd / 1e6, 0)} triệu USD malt; Úc chiếm ${nf(maltVal(y, 'Úc') / maltTot(y).value_usd * 100, 0)}%, nên chi phí malt phụ thuộc giá lúa mạch (chuỗi IMF trong trang là Canada, proxy) và tỷ giá USD/VND.`);
 }
 function drawMaltVol() {
   const ys = MY;
@@ -159,7 +161,7 @@ function drawFx() {
   mount('chBIFx', {categories: ms.map(mLabel), series: [{name: 'Tỷ giá trung tâm', color: C.navy, kind: 'line', values: ms.map(q => MAP.usdvnd[q])}], unit: 'VND', digits: 0, zeroBase: false, native: 'line', aria: 'Tỷ giá trung tâm USD/VND'});
   dtable('chBIFx', ['Tháng', 'Tỷ giá trung tâm (VND/USD)', 'So cùng kỳ (%)'], ms.slice().reverse().map(q => [mLabel(q), nf(MAP.usdvnd[q], 0), sg(yoy('usdvnd', q), 1)]));
   srcLine('chBIFx', ['fx'], mLabel(ms[0]) + '–' + mLabel(p));
-  insight('chBIFx', `Tỷ giá trung tâm tháng ${mLabel(p)} là ${nf(MAP.usdvnd[p], 0)} VND/USD, ${sg(yoy('usdvnd', p), 1)}% so cùng kỳ; malt và nhôm đều mua theo giá USD.`);
+  insight('chBIFx', `Tháng ${mLabel(p)}: ${sg(yoy('usdvnd', p), 1)}% so cùng kỳ; malt và nhôm mua theo USD nên tỷ giá tác động lên giá vốn, nhưng cũng lên giá bán nên chiều tác động lên biên chưa rõ.`);
 }
 function drawCost() {
   const id = 'chBICost', host = $(id), card = host?.closest('.card'); if (!host || !card) return;
@@ -180,9 +182,23 @@ function drawCost() {
     srcLine(id, tks.map(tk => tk === 'SAB' ? 'sab' : 'bhn'), ys[0] + '–' + ys.at(-1));
     method(id, 'Thuyết minh "Chi phí sản xuất, kinh doanh theo yếu tố" của BCTC hợp nhất: tổng chi phí phát sinh trong năm (gồm sản xuất, bán hàng, quản lý), không phải riêng giá vốn hàng bán. Tỷ trọng = yếu tố ÷ tổng năm.' + (tks.includes('BHN') ? ' Từ năm 2024 BHN gộp công cụ dụng cụ vào nguyên vật liệu.' : '') + (mode === 'both' ? ' Chế độ "Cả hai" chỉ gồm các năm cả hai hãng đều có số.' : ''));
     const t0 = tks[0], a = ys[0], b = ys.at(-1);
-    insight(id, tks.map(tk => `Nguyên vật liệu chiếm ${nf(share(tk, b, 'materials'), 0)}% chi phí của ${tk} năm ${b} (năm ${a}: ${nf(share(tk, a, 'materials'), 0)}%)`).join('; ') + ', là khoản lớn nhất, nên giá malt, nhôm, gạo quyết định phần lớn biến động chi phí.');
+    insight(id, tks.map(tk => `Nguyên vật liệu chiếm ${nf(share(tk, b, 'materials'), 0)}% chi phí của ${tk} năm ${b} (năm ${a}: ${nf(share(tk, a, 'materials'), 0)}%)`).join('; ') + ', là khoản lớn nhất trong chi phí theo yếu tố: giá malt, nhôm, gạo là yếu tố cần theo dõi cho biên (độ dẫn lên biên gộp chưa được kiểm chứng).');
   }
   draw();
+}
+// Chỉ số giá đầu vào tổng hợp (rổ) đặt cạnh biên gộp SAB, BHN theo quý; hai chart xếp dọc cùng trục quý (khác đơn vị nên không chung trục).
+function drawComp() {
+  const id1 = 'chBICompIn', id2 = 'chBICompGm', card = $(id1)?.closest('.card'); if (!card || !$(id2) || !QS.length) return;
+  const IN = QS.map(compQ), GM = {SAB: QS.map(q => gmQ('SAB', q)), BHN: QS.map(q => gmQ('BHN', q))};
+  const lastIn = IN.map((v, i) => fin(v) ? i : -1).filter(i => i >= 0).at(-1);
+  mount(id1, {categories: QS, series: [{name: 'Chỉ số giá đầu vào tổng hợp', color: C.navy, kind: 'line', values: IN}], unit: '2019 = 100', digits: 0, zeroBase: false, native: 'line', aria: 'Chỉ số giá đầu vào tổng hợp theo quý'});
+  mount(id2, {categories: QS, series: [{name: 'Biên gộp SAB', color: C.gold, kind: 'line', values: GM.SAB}, {name: 'Biên gộp BHN', color: C.teal, kind: 'line', values: GM.BHN}], unit: '%', digits: 1, zeroBase: false, native: 'line', aria: 'Biên gộp SAB, BHN theo quý'});
+  dtable(id2, ['Quý', 'Chỉ số đầu vào (2019 = 100)', 'Biên gộp SAB (%)', 'Biên gộp BHN (%)'], QS.map((q, i) => [q, nf(IN[i], 1), nf(GM.SAB[i], 1), nf(GM.BHN[i], 1)]).reverse());
+  srcLine(id2, ['imf', 'fx', 'sab', 'cq'], QS[0] + '–' + QS.at(-1));
+  method(id2, 'Rổ = bình quân chỉ số giá quy VND của lúa mạch, nhôm, gạo (trọng số bằng nhau), tỷ trọng nguyên vật liệu theo chi phí theo yếu tố của SAB, phần còn lại giữ 100. FinSuccess tự tính, không phải giá vốn thực của hãng.');
+  const pair = s => { const xs = [], ys = []; QS.forEach((_, i) => { if (i >= 4 && fin(IN[i]) && fin(IN[i - 4]) && fin(GM[s][i]) && fin(GM[s][i - 4])) { xs.push(IN[i] / IN[i - 4] * 100 - 100); ys.push(GM[s][i] - GM[s][i - 4]); } }); return [corr(xs, ys), xs.length]; };
+  const [rS, nS] = pair('SAB'), [rB, nB] = pair('BHN');
+  if (lastIn != null) insight(id2, `${QS[lastIn]}: chỉ số đầu vào ${sg(IN[lastIn] / IN[lastIn - 4] * 100 - 100, 1)}% so cùng quý năm trước, biên gộp SAB ${sg(GM.SAB[lastIn] - GM.SAB[lastIn - 4], 1)} điểm %. Tương quan giữa hai mức thay đổi theo năm: SAB ${nf(rS, 2)} (n = ${nS}), BHN ${nf(rB, 2)} (n = ${nB}); mẫu nhỏ, chưa phải bằng chứng nhân quả.`);
 }
 function drawPrice() {
   const rows = TY.map(price), a = rows[0], b = rows.at(-1);
@@ -205,6 +221,7 @@ Object.assign(sub, {
     {q: 'Nhôm làm lon và tỷ giá đẩy chi phí bao bì lên bao nhiêu?', id: 'rf-q-in-pack', meta: 'chỉ số 2019 = 100 · nhôm LME × tỷ giá trung tâm', main: ['bia-i05'], sup: ['bia-i06'], build: safe(() => { drawAlu(); drawFx(); })},
     {stage: 'cost'},
     {q: 'Nguyên vật liệu chiếm bao nhiêu trong chi phí của SAB, BHN?', id: 'rf-q-in-cost', meta: '% tổng chi phí theo yếu tố · thuyết minh BCTC hợp nhất', main: ['bia-i07'], sup: [], build: safe(() => { drawCost(); })},
+    {q: 'Giá đầu vào tổng hợp có đi cùng biên gộp không?', id: 'rf-q-in-comp', meta: 'chỉ số rổ 2019 = 100 · biên gộp % · theo quý · FinSuccess tự tính', main: ['bia-i08'], sup: [], build: safe(() => { drawComp(); })},
     {stage: 'price'},
     {q: 'Thuế chiếm bao nhiêu trong giá bia khi thuế TTĐB lên 90%?', id: 'rf-q-in-price', meta: '<b>minh họa</b> trên 100 đồng giá chưa thuế · thuế TTĐB 65% → 90% (2026–2031), VAT 10%', main: ['bia-i11'], sup: [], build: safe(() => { drawPrice(); })},
   ],

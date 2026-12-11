@@ -1,7 +1,7 @@
 """Cấu hình Chu kỳ ngành Bia (chế độ momentum). Builder: scripts/sector_cycle_build.py beer. Hợp đồng: data/cycle/SCHEMA.md.
 
 Chuỗi kinh tế: thu nhập khả dụng + du lịch/ăn uống ngoài nhà -> sản lượng bia -> giá bán (nâng giá 1-2 năm/lần, nhạy thuế TTĐB)
--> giá vốn (malt/lúa mạch, nhôm lon, tỷ giá; mua kỳ hạn nên trễ 2-3 quý) -> biên gộp -> LNST.
+-> giá vốn (malt/lúa mạch, nhôm lon, tỷ giá; giả thuyết mua kỳ hạn làm tác động trễ, kiểm định chưa thấy) -> biên gộp -> LNST.
 Bia là cầu cấu trúc; cú sốc chính là chính sách (Nghị định 100/2020, Covid-19, tiêu dùng yếu 2023-24, lộ trình thuế TTĐB), không phải chu kỳ
 hàng hóa. Chỉ 2 lần suy giảm sản lượng trong 2018-2026 -> KHÔNG gán 4 pha; dùng `momentum` (tăng tốc / ổn định / chậm lại).
 Chuỗi điều khiển: sản lượng bia NSO, tổng 3 tháng so cùng kỳ (yoy3m). Sản lượng là chỉ báo ĐỒNG PHA với doanh thu; giá đầu vào mới là biến
@@ -71,7 +71,7 @@ CONFIG = {
             'label': 'Sản lượng bia sản xuất (NSO)', 'unit': 'triệu lít/tháng',
             'scope': 'Sản lượng bia các loại sản xuất toàn quốc trong tháng (không phải tiêu thụ; thiếu 2018-03)',
             'adapter': op_beer_output, 'source': 'Cục Thống kê (NSO), biểu số liệu kinh tế - xã hội hằng tháng',
-            'note': ('Chuỗi đồng pha với doanh thu SAB+BHN (tương quan yoy quý 0,79 theo sơ bộ của scout), không dẫn trước. Mùa vụ mạnh (Tết, hè): chỉ so cùng kỳ. '
+            'note': ('Chuỗi đồng pha với doanh thu SAB+BHN, không dẫn trước. Tương quan yoy quý (tự tính ngoài builder, chưa nằm trong validation): 0,79 (n 27, từ 2020Q1, bị Covid chi phối) giảm còn 0,35 (n 15, từ 2023Q1): mạnh trong giai đoạn Covid, yếu hơn từ 2023. Mùa vụ mạnh (Tết, hè): chỉ so cùng kỳ. '
                      'Tết, Nghị định 100 và Covid-19 gắn cờ, không xóa số. Thiếu 2018-03 giữ trống nên tổng 3 tháng quanh 2018-03 và yoy tương ứng trống. ' + VINTAGE),
             'phase_note': 'Chế độ momentum: chỉ đo tăng tốc/chậm lại của sản lượng 3 tháng so cùng kỳ, không gán pha chu kỳ.'},
     },
@@ -80,7 +80,7 @@ CONFIG = {
     },
     'view_order': ['all'],
     'indicators': [
-        {'id': 'tourists', 'label': 'Khách quốc tế đến Việt Nam', 'unit': 'lượt/tháng', 'freq': 'M', 'role': 'leading', 'direction': 1,
+        {'id': 'tourists', 'source_chart': {'el': 'chBeerTourist', 'block': 'bia-13', 'tab': 'mt2', 'sub': 'all', 'label': 'Khách quốc tế đến Việt Nam'}, 'transform_note': 'Chart gốc là số khách theo tháng (triệu lượt, mức tuyệt đối); chu kỳ dùng yoy3m.', 'label': 'Khách quốc tế đến Việt Nam', 'unit': 'lượt/tháng', 'freq': 'M', 'role': 'leading', 'direction': 1,
          'transform': 'yoy3m', 'season': True, 'views': ['all'], 'status': 'actual', 'known_lag_days': 35, 'lag_range': [0, 3],
          'adapter': ind('tourists'), 'source': 'Cục Thống kê (NSO)', 'source_url': None,
          'note': 'Giả thuyết: cầu on-trade (nhà hàng, quán) theo du lịch. Chuẩn hóa nghìn -> lượt trước 2019-06. Covid-19 2020-22 làm chuỗi gãy mạnh nên giữ cờ; kiểm định có thể bị chi phối bởi giai đoạn này. ' + VINTAGE},
@@ -89,26 +89,26 @@ CONFIG = {
          'adapter': ind('retail_total'), 'source': 'Cục Thống kê (NSO)', 'source_url': None,
          'formula': 'Bán lẻ hàng hóa + dịch vụ tiêu dùng danh nghĩa toàn nền kinh tế (proxy sức mua; không riêng ăn uống/đồ uống)',
          'note': 'Giá hiện hành nên gồm lạm phát. ' + VINTAGE},
-        {'id': 'iip_bev', 'label': 'Chỉ số sản xuất đồ uống (IIP, so cùng kỳ)', 'unit': '% so cùng kỳ', 'freq': 'M', 'role': 'coincident', 'direction': 1,
+        {'id': 'iip_bev', 'source_chart': {'el': 'chBeerIip', 'block': 'bia-11', 'tab': 'mt2', 'sub': 'all', 'label': 'IIP sản xuất đồ uống'}, 'transform_note': 'Chart gốc vẽ cùng chuỗi (% so cùng kỳ); chu kỳ dùng nguyên giá trị, không biến đổi thêm.', 'label': 'Chỉ số sản xuất đồ uống (IIP, so cùng kỳ)', 'unit': '% so cùng kỳ', 'freq': 'M', 'role': 'coincident', 'direction': 1,
          'transform': 'level', 'season': False, 'views': ['all'], 'status': 'actual', 'known_lag_days': 35, 'lag_range': [0, 3],
          'adapter': ind('iip_bev', False), 'source': 'Cục Thống kê (NSO)', 'source_url': None,
          'note': 'Gồm cả nước ngọt nên không thuần bia; đã là tăng trưởng so cùng kỳ nên không biến đổi thêm. Từ 2019-01.'},
-        {'id': 'cpi_bev', 'label': 'CPI đồ uống và thuốc lá (so cùng kỳ)', 'unit': '% so cùng kỳ', 'freq': 'M', 'role': 'coincident', 'direction': 1,
+        {'id': 'cpi_bev', 'source_chart': {'el': 'chBeerCpi', 'block': 'bia-12', 'tab': 'mt2', 'sub': 'all', 'label': 'CPI đồ uống và thuốc lá'}, 'transform_note': 'Chart gốc vẽ cùng chuỗi (% so cùng kỳ) cạnh CPI chung; chu kỳ dùng nguyên giá trị.', 'label': 'CPI đồ uống và thuốc lá (so cùng kỳ)', 'unit': '% so cùng kỳ', 'freq': 'M', 'role': 'coincident', 'direction': 1,
          'transform': 'level', 'season': False, 'views': ['all'], 'status': 'proxy', 'known_lag_days': 35, 'lag_range': [0, 3],
          'adapter': ind('cpi_bev', False), 'source': 'Cục Thống kê (NSO)', 'source_url': None,
          'formula': 'CPI nhóm đồ uống và thuốc lá so cùng kỳ (proxy giá bán; lẫn thuốc lá, không có giá bia riêng)',
          'note': 'Proxy kém cho giá bán bia (lẫn thuốc lá); thiếu 2019-03 và 2020-03. Từ 2019-01.'},
-        {'id': 'input_barley', 'label': 'Giá lúa mạch thế giới', 'unit': 'USD/tấn', 'freq': 'M', 'role': 'leading', 'direction': -1,
+        {'id': 'input_barley', 'source_chart': [{'el': 'chBIRaw', 'block': 'bia-i01', 'tab': 'mt2', 'sub': 'input', 'label': 'Giá nguyên liệu bia thế giới'}, {'el': 'chBIMaltPx', 'block': 'bia-i02', 'tab': 'mt2', 'sub': 'input', 'label': 'Đơn giá malt và giá lúa mạch'}], 'transform_note': 'Chart gốc là chỉ số 2019 = 100 (chart 2: bình quân năm USD/tấn); chu kỳ dùng yoy3m trên giá USD/tấn theo tháng.', 'label': 'Giá lúa mạch thế giới', 'unit': 'USD/tấn', 'freq': 'M', 'role': 'leading', 'direction': -1,
          'target_directions': {'revenue_yoy': 1, 'npat_yoy': -1, 'gm_chg': -1}, 'transform': 'yoy3m', 'season': False, 'views': ['all'],
          'status': 'actual', 'known_lag_days': 38, 'lag_range': [0, 6], 'adapter': ind('input_barley', False),
          'source': 'IMF Primary Commodity Prices (PBARLUSDM), qua FRED', 'source_url': None,
-         'note': 'Nguyên liệu malt; mua kỳ hạn nên tác động lên giá vốn trễ 2-3 quý. Doanh thu không kỳ vọng ngược chiều, nên hướng riêng từng mục tiêu.'},
-        {'id': 'input_aluminum', 'label': 'Giá nhôm (LME)', 'unit': 'USD/tấn', 'freq': 'M', 'role': 'leading', 'direction': -1,
+         'note': 'Nguyên liệu malt; giả thuyết mua kỳ hạn làm tác động lên giá vốn trễ, nhưng kiểm định không thấy độ trễ (tương quan với biên gộp yếu, lag 0). Chuỗi là giá feed barley Canada (IMF), proxy cho lúa mạch nấu malt. Doanh thu không kỳ vọng ngược chiều, nên hướng riêng từng mục tiêu.'},
+        {'id': 'input_aluminum', 'source_chart': {'el': 'chBIAlu', 'block': 'bia-i05', 'tab': 'mt2', 'sub': 'input', 'label': 'Giá nhôm theo USD và quy VND'}, 'transform_note': 'Chart gốc là chỉ số 2019 = 100 theo USD và quy VND; chu kỳ chỉ dùng yoy3m trên giá USD/tấn.', 'label': 'Giá nhôm (LME)', 'unit': 'USD/tấn', 'freq': 'M', 'role': 'leading', 'direction': -1,
          'target_directions': {'revenue_yoy': 1, 'npat_yoy': -1, 'gm_chg': -1}, 'transform': 'yoy3m', 'season': False, 'views': ['all'],
          'status': 'actual', 'known_lag_days': 38, 'lag_range': [0, 6], 'adapter': ind('input_aluminum', False),
          'source': 'IMF Primary Commodity Prices, qua FRED', 'source_url': None,
-         'note': 'Nguyên liệu lon bia; cùng cơ chế trễ với lúa mạch, hai chuỗi chi phí không coi là bằng chứng độc lập.'},
-        {'id': 'usdvnd', 'label': 'Tỷ giá trung tâm USD/VND', 'unit': 'VND/USD', 'freq': 'M', 'role': 'leading', 'direction': -1,
+         'note': 'Nguyên liệu lon bia; giá lon còn gồm phí cán, gia công. Hai chuỗi chi phí (lúa mạch, nhôm) không coi là bằng chứng độc lập.'},
+        {'id': 'usdvnd', 'source_chart': {'el': 'chBIFx', 'block': 'bia-i06', 'tab': 'mt2', 'sub': 'input', 'label': 'Tỷ giá trung tâm USD/VND'}, 'transform_note': 'Chart gốc là mức VND/USD bình quân tháng; chu kỳ dùng yoy3m.', 'label': 'Tỷ giá trung tâm USD/VND', 'unit': 'VND/USD', 'freq': 'M', 'role': 'leading', 'direction': -1,
          'target_directions': {'revenue_yoy': 1, 'npat_yoy': -1, 'gm_chg': -1}, 'transform': 'yoy3m', 'season': False, 'views': ['all'],
          'status': 'actual', 'known_lag_days': 1, 'lag_range': [0, 6], 'adapter': ind('usdvnd', False),
          'source': 'Ngân hàng Nhà nước Việt Nam (tỷ giá trung tâm)', 'source_url': None,
@@ -121,9 +121,9 @@ CONFIG = {
          'indicators': ['iip_bev']},
         {'id': 'd_price', 'stage': 'price', 'label': 'Giá bán', 'text': 'Giá bán nâng 1-2 năm/lần, nhạy thuế TTĐB; chưa có chuỗi giá bia riêng, chỉ có CPI đồ uống và thuốc lá làm proxy.',
          'indicators': ['cpi_bev']},
-        {'id': 'd_cost', 'stage': 'cost', 'label': 'Giá vốn đầu vào', 'text': 'Lúa mạch (malt), nhôm lon và tỷ giá quyết định giá vốn, tác động trễ 2-3 quý do mua kỳ hạn.',
+        {'id': 'd_cost', 'stage': 'cost', 'label': 'Giá vốn đầu vào', 'text': 'Lúa mạch (malt), nhôm lon và tỷ giá là các khoản giá vốn nhập khẩu; giả thuyết tác động trễ do mua kỳ hạn chưa được kiểm định ủng hộ.',
          'indicators': ['input_barley', 'input_aluminum', 'usdvnd']},
-        {'id': 'd_margin', 'stage': 'margin', 'label': 'Biên gộp', 'text': 'Giá bán trừ giá vốn quyết định biên gộp SAB+BHN (đo từ BCTC); đây là nguồn biến động lợi nhuận chính.',
+        {'id': 'd_margin', 'stage': 'margin', 'label': 'Biên gộp', 'text': 'Biên gộp SAB+BHN (đo từ BCTC) là giá bán trừ giá vốn; giả thuyết đầu vào là nguồn biến động biên chính, kiểm định hiện chỉ thấy tương quan yếu.',
          'indicators': ['input_barley', 'input_aluminum']},
         {'id': 'd_earn', 'stage': 'earnings', 'label': 'Doanh thu và LNST', 'text': 'Doanh thu bám sản lượng; LNST nhạy biên gộp và chính sách thuế.', 'indicators': []},
     ],

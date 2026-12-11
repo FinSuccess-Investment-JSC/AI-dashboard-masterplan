@@ -29,10 +29,10 @@
     {"id": "a25", "source_name": "Mekong ASEAN", "title": "ĐHĐCĐ Habeco 2026: Chỉ tiêu lợi nhuận giảm sâu, tham vọng mở rộng thị phần phía Nam", "url": "https://mekongasean.vn/dhdcd-habeco-2026-chi-tieu-loi-nhuan-giam-sau-tham-vong-mo-rong-thi-phan-phia-nam-54350.html", "published_at": "2026-04-22"}
   ],
   "events": [
-    {"id": "e1", "title": "Thuế TTĐB bia lên 70% từ 1/1/2027, giảm 2% VAT hết hạn cuối năm",
-     "summary": "Bậc thứ hai của lộ trình thuế tiêu thụ đặc biệt áp dụng từ 1/1/2027: bia từ 65% lên 70%. Cùng lúc, mức giảm thuế GTGT từ 10% xuống 8% hết hạn 31/12/2026 nếu không được gia hạn.",
-     "new_information": "Hai thay đổi thuế cùng rơi vào đầu năm 2027: TTĐB bia +5 điểm % và VAT có thể quay lại 10%.",
-     "key_figures": ["Thuế TTĐB bia: 65% → 70% từ 1/1/2027", "Rượu từ 20 độ: 65% → 70%; rượu dưới 20 độ: 35% → 40%", "Giảm thuế GTGT 10% → 8% (Nghị quyết 204/2025/QH15) áp dụng đến 31/12/2026"],
+    {"id": "e1", "title": "Thuế TTĐB bia lên 70% từ 1/1/2027",
+     "summary": "Bậc thứ hai của lộ trình thuế tiêu thụ đặc biệt áp dụng từ 1/1/2027: bia từ 65% lên 70%. Mức giảm VAT 10% xuống 8% (hết 31/12/2026) không áp dụng cho hàng chịu thuế TTĐB, trong đó có bia, nên không phải thay đổi của bia.",
+     "new_information": "Thay đổi thuế đầu năm 2027 với bia là TTĐB +5 điểm %; VAT bia giữ 10%.",
+     "key_figures": ["Thuế TTĐB bia: 65% → 70% từ 1/1/2027", "Rượu từ 20 độ: 65% → 70%; rượu dưới 20 độ: 35% → 40%", "Giảm VAT 10% → 8% (Nghị quyết 204/2025/QH15) không áp dụng cho hàng chịu thuế TTĐB (gồm bia); VAT bia giữ 10%"],
      "companies": ["SAB", "BHN", "SMB", "HAD"], "segments": ["Thuế"], "category": "tax", "topic_ids": ["sintax"], "importance": 3, "article_ids": ["a17"],
      "impact": "Biến số liên quan: giá bán lẻ bia đầu năm 2027, sản lượng quý I/2027, biên gộp SAB, BHN."},
     {"id": "e2", "title": "Vietcap: Sabeco có thể chuyển toàn bộ phần thuế tăng thêm vào giá bán",
@@ -176,7 +176,7 @@
   ],
   "topics": [
     {"id": "sintax", "title": "Thuế TTĐB bia tăng bậc từ 2027",
-     "background": "Luật Thuế TTĐB 2025 (Luật 66/2025/QH15) đưa thuế bia từ 65% năm 2026 lên 70% từ 1/1/2027, tăng 5 điểm %/năm đến 90% năm 2031. Giảm 2% VAT hết hiệu lực 31/12/2026. Sabeco đã tăng giá ba đợt năm 2026 và định chuyển phần thuế tăng thêm vào giá; Heineken và DSC cảnh báo nhà phân phối tích hàng quý IV, quý I/2027 chậm lại. Mã chịu tác động: SAB, BHN, SMB, HAD. Phân tích ngày 28/11/2026.",
+     "background": "Luật Thuế TTĐB 2025 (Luật 66/2025/QH15) đưa thuế bia từ 65% năm 2026 lên 70% từ 1/1/2027, tăng 5 điểm %/năm đến 90% năm 2031. Bia chịu thuế TTĐB nên không thuộc diện giảm 2% VAT (VAT giữ 10%). Sabeco đã tăng giá ba đợt năm 2026 và định chuyển phần thuế tăng thêm vào giá; Heineken và DSC cảnh báo nhà phân phối tích hàng quý IV, quý I/2027 chậm lại. Mã chịu tác động: SAB, BHN, SMB, HAD. Phân tích ngày 28/11/2026.",
      "next_check": "Theo dõi: giá bán lẻ bia tháng 1/2027, sản lượng bia tháng 1–2/2027 (NSO), IIP đồ uống; chủ đề đóng khi đã có số quý I/2027 sau bậc thuế 70%.",
      "related_data": ["Bức tranh ngành › Chính sách & thuế", "?sub=policy#mt2"]},
     {"id": "sab", "title": "Sabeco: tăng giá nhưng mất thị phần",
