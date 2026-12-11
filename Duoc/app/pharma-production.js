@@ -18,8 +18,9 @@ const sg = (v, d = 1) => fin(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.a
 const mLabel = d => 'T' + Number(d.slice(5, 7)) + '/' + d.slice(0, 4);
 const qLabel = p => /Q\d$/.test(p) ? 'Q' + p.slice(-1) + '/' + p.slice(0, 4) : p;
 const SER = id => P.series[id].records;
-const SRC_CUSTOMS = '<a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Hải quan</a> qua WiData';
-const SRC_NSO = '<a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">Cục Thống kê (NSO)</a> qua WiData';
+const SRC_CUSTOMS = '<a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Hải quan</a> (số liệu tháng đã công bố; tháng chưa có lấy từ WiData)';
+const SRC_CUSTOMS_WI = '<a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Hải quan</a> (tổng nhóm: bản công bố; theo nước: WiData bảng 64)';
+const SRC_NSO = '<a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">Cục Thống kê (NSO)</a> (biểu tháng đã công bố; tháng chưa có lấy từ WiData)';
 const SRC_FIN = '<a href="https://api-finfo.vndirect.com.vn/v4/financial_statements" target="_blank" rel="noopener">BCTC hợp nhất theo quý (VNDirect finfo)</a>';
 const NAVY = '#2938A8', TEAL = '#59C5C8', GOLD = '#c29100', PLUM = '#861C52', GREY = '#6b7686', RED = '#d1583f';
 const CO = {DHG: '#59C5C8', IMP: '#c29100', DBD: '#2938A8', TRA: '#27af95', DMC: '#861C52', DVN: '#6b7686'};
@@ -96,7 +97,7 @@ function originCard() {
         if (!ChartTypes.hbar(c.host, {items, digits: 1, unit})) c.host.textContent = ''; }
       else c.host.textContent = '';
     }
-    foot(c, SRC_CUSTOMS, p, ['nước khác = tổng nhóm trừ Trung Quốc và Ấn Độ', modeNote(mode)].filter(Boolean).join(' · '));
+    foot(c, SRC_CUSTOMS_WI, p, ['nước khác = tổng nhóm trừ Trung Quốc và Ấn Độ', modeNote(mode)].filter(Boolean).join(' · '));
   }
   renders.push(draw); return c;
 }

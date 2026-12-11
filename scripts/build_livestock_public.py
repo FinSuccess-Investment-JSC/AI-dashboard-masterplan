@@ -4,7 +4,7 @@
 Đầu vào (không gọi mạng):
   data/raw/public/hog-prices.json     giá heo hơi ngày, ba miền + tỉnh (scripts/fetch_hog_prices.py, chạy mỗi lượt refresh)
   data/raw/public/pinksheet-feed.json ngô, khô đậu tương World Bank theo tháng (scripts/fetch_pinksheet.py)
-  data/agri-public-data.json          tỷ giá trung tâm USD/VND bình quân tháng; heo hơi toàn quốc WiData (bình quân tháng, chuỗi dài);
+  data/agri-public-data.json          tỷ giá trung tâm USD/VND bình quân tháng; heo hơi toàn quốc WiData (giá phiên cuối tháng, chuỗi dài; tab Chu kỳ dùng bình quân tháng, khác định nghĩa);
                                       nhập khẩu ngô, đậu tương, thức ăn (Hải quan); sản lượng thức ăn gia súc (NSO)
   data/raw/public/customs-monthly.json  08/12/2026: trị giá (triệu USD) và lượng (tấn) nhập ngô, đậu tương, lúa mì; trị giá thức ăn gia súc
                                       (scripts/fetch_customs.py, cùng dòng biểu 2N) → đơn giá nhập = trị giá ÷ lượng tính ở trang

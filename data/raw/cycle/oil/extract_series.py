@@ -19,14 +19,21 @@ def save(id, rows, **meta):
     json.dump(d, open(OUT + id + '.json', 'w', encoding='utf-8'), ensure_ascii=False)
     print(id, len(rows), rows[0]['p'], rows[-1]['p'])
 
-# 1 Brent (World Bank Pink Sheet) --------------------------------------------
+# 1 Brent: EIA Europe Brent Spot FOB (bình quân ngày -> tháng) = bản thắng theo DECISIONS 3 (EIA > Pink Sheet); Pink Sheet giữ làm đối chiếu
 b = R('data/oil/refinery/refinery_crude_benchmarks.json')
 PS = b['source_url']
-save('brent_usd', [dict(p=r['period'], v=r['brent'], known=nxt(r['period'], 3)) for r in b['records'] if r['period'] >= '2015-01'],
-     label='Giá dầu Brent bình quân tháng', unit='USD/thùng', freq='M', source='World Bank Commodity Price Data (Pink Sheet)',
-     source_url=PS, definition='Giá Brent bình quân tháng, danh nghĩa USD (sheet Monthly Prices).', role='leading', direction=1,
+_t = open('data/daily-data.js', encoding='utf-8').read()
+_eia = json.loads(_t[_t.index('=') + 1:].rstrip().rstrip(';'))['sources']['brent']
+_acc = collections.defaultdict(list)
+for r in _eia['records']:
+    if r['value'] is not None: _acc[r['date'][:7]].append(r['value'])
+_last = max(r['date'] for r in _eia['records'])[:7]
+save('brent_usd', [dict(p=p, v=round(sum(v) / len(v), 3), known=nxt(p, 3)) for p, v in sorted(_acc.items()) if '2015-01' <= p < _last],
+     label='Giá dầu Brent bình quân tháng (EIA)', unit='USD/thùng', freq='M', source='EIA - Europe Brent Spot Price FOB (RBRTE), bình quân các ngày giao dịch trong tháng',
+     source_url='https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=D', definition='Giá Brent giao ngay bình quân tháng, danh nghĩa USD; tháng đang chạy bị loại. Bản World Bank Pink Sheet (chênh 0-5 USD/thùng) giữ ở data/oil/refinery/refinery_crude_benchmarks.json làm đối chiếu.',
+     role='leading', direction=1,
      transform_hint='yoy3m; level để so với chi phí khoan/điểm hòa vốn', publication_lag_days=3, status='actual',
-     origin='data/oil/refinery/refinery_crude_benchmarks.json')
+     origin='data/daily-data.js (sources.brent, EIA)')
 save('dubai_usd', [dict(p=r['period'], v=r['dubai'], known=nxt(r['period'], 3)) for r in b['records'] if r['period'] >= '2015-01'],
      label='Giá dầu Dubai bình quân tháng', unit='USD/thùng', freq='M', source='World Bank Commodity Price Data (Pink Sheet)',
      source_url=PS, definition='Giá Dubai bình quân tháng, danh nghĩa USD; chuẩn dầu thô chua châu Á (đối chiếu giá vốn BSR).',

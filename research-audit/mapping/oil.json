@@ -10,14 +10,14 @@
      "upstream",
      "downstream"
     ],
-    "source_chart_id": "chRfBrentDubai",
+    "source_chart_id": "oc-price",
     "source_block_id": null,
     "dynamic": true,
     "tab": "mt2",
-    "sub_pane": "of-mt2-refining",
+    "sub_pane": "of-mt2-crude",
     "source_chart_missing_reason": null,
-    "dataset_id": "data/oil/refinery/refinery_crude_benchmarks.json (Pink Sheet) -> data/raw/cycle/oil/series/brent_usd.json",
-    "transformation": "bình quân tháng Pink Sheet -> yoy3m",
+    "dataset_id": "data/daily-data.js sources.brent (EIA RBRTE, bình quân ngày -> tháng) -> data/raw/cycle/oil/series/brent_usd.json",
+    "transformation": "bình quân tháng EIA -> yoy3m",
     "freq": "M",
     "known_lag_days": 3,
     "expected_sign": 1,
@@ -29,10 +29,10 @@
      {
       "view": "all",
       "target": "revenue_yoy",
-      "verdict": "supported",
+      "verdict": "weak",
       "lag_m": 0,
-      "p_adj": 0.04352,
-      "corr": 0.7886,
+      "p_adj": 1.0,
+      "corr": 0.7729,
       "n": 31,
       "ref": "data/cycle/oil.json#validation.items[0]"
      },
@@ -41,8 +41,8 @@
       "target": "npat_yoy",
       "verdict": "weak",
       "lag_m": 0,
-      "p_adj": 0.05487,
-      "corr": 0.5772,
+      "p_adj": 1.0,
+      "corr": 0.5833,
       "n": 30,
       "ref": "data/cycle/oil.json#validation.items[1]"
      },
@@ -52,7 +52,7 @@
       "verdict": "weak",
       "lag_m": 0,
       "p_adj": 1.0,
-      "corr": 0.1722,
+      "corr": 0.1796,
       "n": 31,
       "ref": "data/cycle/oil.json#validation.items[2]"
      },
@@ -62,7 +62,7 @@
       "verdict": "weak",
       "lag_m": 6,
       "p_adj": 1.0,
-      "corr": -0.0046,
+      "corr": -0.0143,
       "n": 30,
       "ref": "data/cycle/oil.json#validation.items[3]"
      },
@@ -72,7 +72,7 @@
       "verdict": "weak",
       "lag_m": 6,
       "p_adj": 1.0,
-      "corr": 0.3247,
+      "corr": 0.3034,
       "n": 29,
       "ref": "data/cycle/oil.json#validation.items[4]"
      },
@@ -82,17 +82,17 @@
       "verdict": "weak",
       "lag_m": 6,
       "p_adj": 1.0,
-      "corr": 0.3109,
+      "corr": 0.323,
       "n": 30,
       "ref": "data/cycle/oil.json#validation.items[5]"
      },
      {
       "view": "downstream",
       "target": "revenue_yoy",
-      "verdict": "supported",
-      "lag_m": 0,
-      "p_adj": 0.01023,
-      "corr": 0.8175,
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 0.98604,
+      "corr": 0.8079,
       "n": 31,
       "ref": "data/cycle/oil.json#validation.items[6]"
      },
@@ -102,7 +102,7 @@
       "verdict": "weak",
       "lag_m": 0,
       "p_adj": 1.0,
-      "corr": 0.1129,
+      "corr": 0.1045,
       "n": 27,
       "ref": "data/cycle/oil.json#validation.items[7]"
      },
@@ -112,7 +112,7 @@
       "verdict": "weak",
       "lag_m": 0,
       "p_adj": 1.0,
-      "corr": 0.1066,
+      "corr": 0.1159,
       "n": 31,
       "ref": "data/cycle/oil.json#validation.items[8]"
      }
@@ -130,7 +130,7 @@
      "revenue_yoy gần như truyền dẫn giá cơ học",
      "lag tốt nhất chạm biên 0",
      "cú sốc 2020 và 2026 không loại",
-     "chart Brent/WTI (oc-price) dùng EIA ngày, lệch 0,4-3,2 USD các tháng sốc 2026"
+     "chart chênh lệch Brent - Dubai (chRfBrentDubai) dùng Pink Sheet cho cả hai chuẩn, lệch Brent EIA 0-5 USD/thùng; chỉ báo chu kỳ đã chuyển sang EIA (bản thắng theo quy tắc nguồn)"
     ]
    },
    {

@@ -214,7 +214,7 @@ function poultry() {
   srcLine('chPoultry', obsSrc(rs), pLab(rs.at(-1).period), 'Chỉ báo cung protein thay thế (NSO), không đo sức mua.');
 }
 /* ---------- 4b. Chart vẽ tại chỗ thay thẻ dẫn (30/11/2026, người dùng: "đưa dữ liệu ra chứ đừng nối link") ---------- */
-// Đợt ASF 2025 đi vào ngành: tổng đàn % so cùng kỳ (NSO) và giá heo hơi % so cùng kỳ (WiData, bình quân tháng) trên cùng trục %.
+// Đợt ASF 2025 đi vào ngành: tổng đàn % so cùng kỳ (NSO) và giá heo hơi % so cùng kỳ (WiData, giá phiên cuối tháng) trên cùng trục %.
 function asfImpact() {
   const id = 'chAsf'; if (!$(id)) return;
   const herdM = Object.fromEntries(obs('herd_pig_yoy').map(o => [o.period, o.value]));

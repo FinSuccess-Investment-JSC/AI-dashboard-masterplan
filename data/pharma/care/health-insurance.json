@@ -41,7 +41,7 @@
    "delta_vs_prev": 18685
   },
   {
-   "series_id": "visits",
+   "series_id": "visits_prior_estimate",
    "entity": "VN",
    "period": "2025",
    "frequency": "annual",
@@ -56,10 +56,28 @@
    "last_verified": "2026-10-12",
    "data_status": "estimate",
    "evidence_quote": "Năm 2025, ước có khoảng 195,5 triệu lượt khám chữa bệnh BHYT",
-   "note": ""
+   "note": " Bản ước đăng 01/2026, giữ để đối chiếu; chart dùng bản đã công bố 04/2026 (cùng nguồn gốc BHXH VN)."
   },
   {
-   "series_id": "cost_claimed",
+   "series_id": "visits",
+   "entity": "VN",
+   "period": "2025",
+   "frequency": "annual",
+   "value": 195.1,
+   "unit": "triệu lượt",
+   "scope": "lượt KCB BHYT cả năm, toàn quốc (ít nhất, bài ghi \"hơn\")",
+   "data_definition": "",
+   "source_url": "https://nhandan.vn/ocop/quy-bao-hiem-y-te-chi-tra-cho-hon-33-trieu-benh-nhan-dai-thao-duong-post956323.html",
+   "source_document": "Báo Nhân Dân dẫn BHXH Việt Nam",
+   "publication_date": "2026-04-17",
+   "opened_at": "2026-12-09",
+   "last_verified": "2026-12-09",
+   "data_status": "actual",
+   "evidence_quote": "Số lượt khám, chữa bệnh bảo hiểm y tế đạt hơn 195,1 triệu lượt, tăng 11,5 triệu lượt (6,5%) so với năm 2024.",
+   "note": "Thay bản ước 195,5 (01/2026) theo quy tắc nguồn: bản đã công bố sau thay bản ước cùng nguồn gốc (BHXH VN)."
+  },
+  {
+   "series_id": "cost_claimed_prior_estimate",
    "entity": "VN",
    "period": "2025",
    "frequency": "annual",
@@ -74,8 +92,27 @@
    "last_verified": "2026-10-12",
    "data_status": "estimate",
    "evidence_quote": "chi phí đề nghị thanh toán khoảng 161.628 tỷ đồng",
-   "note": "Mức tăng 14,3% công bố không khớp phép chia 161.628/142.985 (13,0%) vì khác nguồn/phạm vi năm gốc, nên không tính tốc độ tăng chéo nguồn",
+   "note": "Mức tăng 14,3% công bố không khớp phép chia 161.628/142.985 (13,0%) vì khác nguồn/phạm vi năm gốc, nên không tính tốc độ tăng chéo nguồn Bản ước đăng 01/2026, giữ để đối chiếu; chart dùng bản đã công bố 04/2026 (cùng nguồn gốc BHXH VN).",
    "yoy_published_pct": 14.3
+  },
+  {
+   "series_id": "cost_claimed",
+   "entity": "VN",
+   "period": "2025",
+   "frequency": "annual",
+   "value": 166400,
+   "unit": "tỷ đồng",
+   "scope": "chi phí đề nghị thanh toán cả năm",
+   "data_definition": "",
+   "source_url": "https://nhandan.vn/ocop/quy-bao-hiem-y-te-chi-tra-cho-hon-33-trieu-benh-nhan-dai-thao-duong-post956323.html",
+   "source_document": "Báo Nhân Dân dẫn BHXH Việt Nam",
+   "publication_date": "2026-04-17",
+   "opened_at": "2026-12-09",
+   "last_verified": "2026-12-09",
+   "data_status": "actual",
+   "evidence_quote": "Tổng số chi đề nghị thanh toán bảo hiểm y tế lên tới 166,4 nghìn tỷ đồng, tăng hơn 23,5 nghìn tỷ đồng, tương ứng mức tăng... [16,43%]",
+   "note": "Thay bản ước 161.628 (01/2026) theo quy tắc nguồn: bản đã công bố sau thay bản ước cùng nguồn gốc (BHXH VN). Mức tăng công bố 16,43% khớp 142.985 + 23.500 ≈ 166.4 nghìn tỷ.",
+   "yoy_published_pct": 16.43
   },
   {
    "series_id": "visits_ytd",

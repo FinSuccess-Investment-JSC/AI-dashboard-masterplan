@@ -264,8 +264,8 @@ SOURCE_CHART = {
  ]
 }
 TRANSFORM_NOTE = {
- "pang_raw_price": "Chart: giá tuần Đồng Tháp, giá thấp trong khoảng VASEP (hoặc TB tháng/quý); chu kỳ: giá cuối tháng WiData 74384, YoY 3 tháng. Hai nguồn lệch ở 46/71 tháng chung; KPI trang dùng điểm giữa khoảng VASEP.",
- "pang_fry_price": "Chart: giá tuần Đồng Tháp kèm cùng tuần năm trước; chu kỳ: YoY 3 tháng của giá WiData 264825. Giá giống cao -> thả nhiều -> cung cá thương phẩm 6-8 tháng sau (ngược chiều).",
+ "pang_raw_price": "Chart: giá tuần Đồng Tháp, giá thấp trong khoảng VASEP (hoặc TB tháng/quý); chu kỳ: giá cuối tháng WiData 74384, YoY 3 tháng. Hai nguồn lệch ở 46/71 tháng chung; KPI trang dùng điểm giữa khoảng VASEP. 11/12/2026: chart giữ VASEP trực tiếp; chu kỳ giữ VASEP qua WiData vì bản trực tiếp chỉ từ 2019 (96 vs 131 tháng); không ghép.",
+ "pang_fry_price": "Chart: giá tuần Đồng Tháp kèm cùng tuần năm trước; chu kỳ: YoY 3 tháng của giá WiData 264825. Giá giống cao -> thả nhiều -> cung cá thương phẩm 6-8 tháng sau (ngược chiều). Cá giống: chart ghi rõ nguồn từng đường (VASEP trực tiếp chỉ có 13 điểm nên chart chu kỳ giống dùng WiData 264825; chPang cá giống VASEP 54,0 (2026-11) khác WiData 45 do định nghĩa điểm giữa khoảng vs số nguyên cuối tháng).",
  "pang_export_value": "Chart: triệu USD theo tháng và % so cùng kỳ VASEP (1 tháng); chu kỳ: YoY 3 tháng. Điểm 2026-11 là số ước tính.",
  "us_pang_fillet_value": "Chart và chu kỳ cùng chuỗi NOAA FOSS HTS 0304620020 xuất xứ Việt Nam (giá trị triệu USD); chu kỳ dùng YoY 3 tháng. Ghi chú config \"từ mọi nước\" sai: dữ liệu là xuất xứ Việt Nam.",
  "soymeal_usd": "CONFLICT chưa có căn cứ chọn: chu kỳ dùng IMF/FRED PSMEAUSDM (USD/tấn, 2026-10 = 488,26, YoY +64%), chart dùng CBOT (USD/short ton; 2026-10 = 348,04 = 383,6 USD/t, YoY +20%). IMF 2026-09 và 10 gần trùng sau bước nhảy +33% m/m. Chưa đối chiếu FRED. | KHÁC CHUỖI: IMF tháng vs CBOT tuần: 2023-12 454,2 vs 398,2; 2026-08 367,7 vs 316; 2026-09 488,27 vs 355,0; 2026-10 488,26 vs 348,0. IMF 2026-09/10 ngh",

@@ -16,9 +16,9 @@ import cycle_adapters as A  # noqa: E402
 
 SER = 'data/raw/cycle/oil/series/{}.json'
 
-COVID = 'Covid-19: cầu dầu sụp (3-6/2020), Brent trung bình tháng 4/2020 chỉ 23,3 USD; giữ nguyên số thật, không loại'
-SHOCK = ('Cú sốc giá dầu 2026 (căng thẳng eo biển Hormuz theo tin tức trong repo): Brent từ ~71 USD (2/2026) lên 103,7 (3/2026), 125 (10/2026) '
-         'rồi 95,3 (11/2026); chênh Brent - Dubai (Pink Sheet) 5,1-27,7 USD/thùng, đỉnh 4/2026 (2,7-2,9 ở 1-2/2026); số Pink Sheet giữ nguyên, không loại. Dubai KNOC dùng cho crack khác Pink Sheet (CONFLICT chưa chốt chuẩn)')
+COVID = 'Covid-19: cầu dầu sụp (3-6/2020), Brent EIA trung bình tháng 4/2020 chỉ 18,4 USD (Pink Sheet 23,3); giữ nguyên số thật, không loại'
+SHOCK = ('Cú sốc giá dầu 2026 (căng thẳng eo biển Hormuz theo tin tức trong repo): Brent EIA từ ~71 USD (2/2026) lên 103,1 (3/2026), 123,9 (10/2026) '
+         'rồi 95,7 (11/2026); chênh Brent - Dubai theo Pink Sheet 5,1-27,7 USD/thùng, đỉnh 4/2026 (2,7-2,9 ở 1-2/2026), giữ nguyên, không loại. Dubai KNOC dùng cho crack là bảng giá KNOC khác phương pháp Dubai Pink Sheet (không phải cùng một chuỗi, không so trực tiếp)')
 FLAG_BRENT = {**{p: COVID for p in ('2020-03', '2020-04', '2020-05', '2020-06')},
               **{p: SHOCK for p in ('2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11')}}
 FLAG_CRACK = {p: ('Crack tăng vọt cùng cú sốc giá dầu 2026 (xăng dầu thành phẩm tăng mạnh hơn dầu thô); giữ nguyên số thật' if p >= '2026-03' else COVID)
@@ -57,9 +57,9 @@ CONFIG = {
     'ops': {
         'brent': {
             'label': 'Giá dầu Brent', 'unit': 'USD/thùng', 'scope': 'Giá dầu thế giới (trung bình tháng)', 'adapter': op_brent,
-            'source': 'Ngân hàng Thế giới - Pink Sheet (giá dầu Brent trung bình tháng)',
+            'source': 'EIA - Europe Brent Spot FOB (bình quân các ngày giao dịch trong tháng)',
             'note': 'Tăng trưởng 3 tháng so cùng kỳ của giá dầu trung bình. Có hai cú sốc được gắn cờ, không loại: Covid-19 (3-6/2020) và cú sốc giá 2026 '
-                    '(Brent 125 USD tháng 10, 95,3 tháng 11). Pha chỉ nói giá dầu đang tăng hay giảm, không bảo đảm lợi nhuận từng doanh nghiệp cùng chiều.'},
+                    '(Brent EIA 123,9 USD tháng 10, 95,7 tháng 11). Pha chỉ nói giá dầu đang tăng hay giảm, không bảo đảm lợi nhuận từng doanh nghiệp cùng chiều.'},
         'us_rigs': {
             'label': 'Số giàn khoan dầu đang hoạt động (Mỹ)', 'unit': 'giàn', 'scope': 'Đại diện chu kỳ ngân sách thăm dò khai thác toàn cầu', 'adapter': op_rigs,
             'source': 'Baker Hughes / EIA (số giàn khoan dầu Mỹ, trung bình tháng)',
@@ -76,10 +76,10 @@ CONFIG = {
     'indicators': [
         {'id': 'brent_usd', 'label': 'Giá dầu Brent', 'unit': 'USD/thùng', 'freq': 'M', 'role': 'leading', 'direction': 1, 'transform': 'yoy3m', 'season': False,
          'views': ['all', 'upstream', 'downstream'], 'status': 'actual', 'known_lag_days': 3, 'lag_range': [0, 6], 'adapter': op_brent,
-         'source': 'Ngân hàng Thế giới - Pink Sheet', 'source_url': None,
-         'source_chart': {'el': 'chRfBrentDubai', 'tab': 'mt2', 'sub': 'of-mt2-refining', 'label': 'Chênh lệch giá dầu thô Brent – Dubai'},
-         'transform_note': 'Chart gốc vẽ Brent và Dubai bình quân tháng (Pink Sheet); chu kỳ dùng YoY 3 tháng của giá Brent. Chart Brent/WTI (oc-price) dùng EIA ngày nên lệch vài USD ở các tháng sốc 2026.',
-         'note': 'Biến giá gốc của cả chuỗi; nhãn dẫn dắt chỉ là giả thuyết kinh tế, kiểm định lag quyết định. Cú sốc 2026 gắn cờ. Bình quân tháng theo Pink Sheet (World Bank); EIA bình quân ngày ở chart Brent/WTI lệch 0,4-3,2 USD các tháng sốc 2026.'},
+         'source': 'EIA - Europe Brent Spot FOB (RBRTE)', 'source_url': 'https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=D',
+         'source_chart': {'el': 'oc-price', 'tab': 'mt2', 'sub': 'of-mt2-crude', 'label': 'Giá dầu Brent và WTI (chọn Tháng)'},
+         'transform_note': 'Chart gốc oc-price vẽ Brent EIA ngày/tháng; chu kỳ dùng cùng chuỗi EIA bình quân tháng rồi YoY 3 tháng (đổi từ Pink Sheet theo quy tắc EIA > Pink Sheet). Chart Brent - Dubai dùng Pink Sheet cho cả hai chuẩn nên lệch Brent EIA 0-5 USD/thùng.',
+         'note': 'Biến giá gốc của cả chuỗi; nhãn dẫn dắt chỉ là giả thuyết kinh tế, kiểm định lag quyết định. Cú sốc 2026 gắn cờ. Bình quân tháng theo EIA (bình quân ngày giao dịch). Bản Pink Sheet (World Bank) vẫn ở data/oil/refinery/refinery_crude_benchmarks.json làm đối chiếu và là nguồn của chart chênh lệch Brent - Dubai.'},
         {'id': 'us_oil_rigs', 'label': 'Số giàn khoan dầu Mỹ', 'unit': 'giàn', 'freq': 'M', 'role': 'leading', 'direction': 1, 'transform': 'yoy3m', 'season': False,
          'views': ['all', 'upstream'], 'status': 'proxy', 'known_lag_days': 5, 'lag_range': [0, 9], 'adapter': op_rigs,
          'formula': 'Số giàn khoan dầu Mỹ đang hoạt động, trung bình tháng; đại diện cho nhịp đầu tư thượng nguồn thế giới, không phải số giàn của PVD',
@@ -136,11 +136,11 @@ CONFIG = {
     'validation': {'targets': ['revenue_yoy', 'npat_yoy', 'gm_chg'], 'min_n': 16, 'lag_range': [0, 6], 'seed': 7},
     'sources': {
         'operating': 'Cục Thống kê (NSO) - sản lượng dầu thô, khí, xăng dầu; Cục Hải quan - nhập khẩu dầu thô, xăng dầu',
-        'prices': 'Ngân hàng Thế giới (Pink Sheet) - Brent, Dubai, LNG, TTF; KNOC Opinet - crack Singapore; Baker Hughes/EIA - số giàn khoan Mỹ',
+        'prices': 'EIA - Brent giao ngay (bình quân tháng); Ngân hàng Thế giới (Pink Sheet) - Dubai, LNG, TTF; KNOC Opinet - crack Singapore; Baker Hughes/EIA - số giàn khoan Mỹ',
         'financials': 'BCTC hợp nhất quý (VNDirect finfo, hiển thị là WiData), data/oil-financials.json (từ 2018Q1)',
     },
     'meta_notes': [
-        'Cú sốc giá dầu 2026 (Brent 125 USD tháng 10, 95,3 tháng 11; chênh Brent - Dubai Pink Sheet 5,1-27,7 USD từ 3/2026) được gắn cờ trong chuỗi, không loại; pha giá dầu 2026 phản ánh cú sốc, không phải chu kỳ thông thường.',
+        'Cú sốc giá dầu 2026 (Brent EIA 123,9 USD tháng 10, 95,7 tháng 11; chênh Brent - Dubai Pink Sheet 5,1-27,7 USD từ 3/2026) được gắn cờ trong chuỗi, không loại; pha giá dầu 2026 phản ánh cú sốc, không phải chu kỳ thông thường.',
         'Báo cáo tài chính chỉ từ 2018Q1: kiểm định quý có ít đợt trạng thái; nhiều kết quả sẽ ở mức Chưa đủ bằng chứng hoặc yếu.',
         'Kiểm định theo trạng thái pha (khoảng nắm giữ x trạng thái x phân ngành) chủ yếu ở mức yếu hoặc chưa đủ bằng chứng: pha mô tả vị trí giá và động lượng, chưa phải bằng chứng dự báo vượt trội so với VN-Index.',
         'Rổ giá cổ phiếu gồm cả CNG, PLC, PVP (công ty con của GAS, PLX, PVT) nên công ty mẹ được tính hai lần trong rổ giá, trong khi phần LNST đã loại các mã con để không tính trùng.',

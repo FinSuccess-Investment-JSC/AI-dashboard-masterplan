@@ -103,10 +103,16 @@ def main():
         p, s = recs(mac, key)
         add(key, nm, p, s['unit'], 'M', nm, 'Việt Nam toàn ngành', 'Cục Thống kê (công nghiệp), qua WiData #%d; không phải số VSA thành viên' % s['indicator_id'],
             'Cục Thống kê (NSO)', 'https://www.nso.gov.vn/', mac['captured_at'])
+    # Vốn NSNN: dùng bản NSO công bố trực tiếp (data/construction-public-data.json) thay vì bản WiData (quy tắc nguồn: cơ quan phát hành > nhà tổng hợp; DECISIONS mục 3).
+    pmac = jl('data/construction-public-data.json')['blocks']['macro']
     for key, nm in (('pub_inv', 'Vốn đầu tư thực hiện từ NSNN trong tháng'), ('pub_inv_yoy', 'Vốn đầu tư từ NSNN, so cùng kỳ')):
-        p, s = recs(mac, key)
-        add(key, nm, p, s['unit'], 'M', 'Vốn đầu tư thực hiện từ NSNN', 'Việt Nam', 'Vốn đầu tư thực hiện (không phải số giải ngân Bộ Tài chính), WiData #%d' % s['indicator_id'],
-            'Cục Thống kê (NSO)', 'https://www.nso.gov.vn/', mac['captured_at'])
+        p, s = recs(pmac, key)
+        pw, _ = recs(mac, key)
+        have = {k for k, _v in p}
+        p = sorted(p + [(k, v) for k, v in pw if k not in have])   # tháng NSO bản public chưa có: giữ điểm WiData (không rút lịch sử)
+        wi_id = mac['series'][key]['indicator_id']
+        add(key, nm, p, s['unit'], 'M', 'Vốn đầu tư thực hiện từ NSNN', 'Việt Nam', 'Vốn đầu tư thực hiện (không phải số giải ngân Bộ Tài chính); NSO biểu số liệu tháng, bản WiData #%d giữ làm đối chiếu' % wi_id,
+            'Cục Thống kê (NSO)', s.get('url') or 'https://www.nso.gov.vn/', pmac['captured_at'])
     # --- nguyên liệu (WiData) ---
     com = sw['commodity']
     for key, nm, cat in (('iron_ore_cny', 'Quặng sắt giao ngay', 'Quặng sắt'), ('coke', 'Than cốc', 'Than cốc'), ('scrap', 'Thép phế', 'Thép phế')):
