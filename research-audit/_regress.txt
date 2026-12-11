@@ -1,4 +1,5 @@
-== MISSING: 0
+== MISSING: 1
+   Sector-Intelligence/ [-|Tổng quan ngành] Hạng sức mạnh các ngànhⓘ (id=, ds=0)
 == ds_missing: 38
    Ban-le/ [mt15] Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoản :: 'VN-Index' (sau có: ['Tỷ trọng đều', 'Trọng số thanh khoản', 'VN-Index (giá)'])
    Bao-hiem/cu.html [mt1] P/B nhân thọ, phi nhân thọ, tái bảo hiểm (lần) :: 'P/B Nhân thọ (BVH)' (sau có: ['P/B BVH hợp nhất (nhân thọ + PNT)', 'P/B Phi nhân thọ', 'P/B Tái bảo hiểm'])
@@ -112,11 +113,15 @@
    Hang-khong/ [mt2] Giá nhiên liệu bay và tỷ giá USD/VND T1/25 -> T1/18 (n 24->107)
    Vien-thong/ [mt2] Tăng trưởng so với năm trước (%) 2017 -> 2018 (n 8->7)
    Xay-dung/ [mt2] Tín dụng ngành xây dựng (nghìn tỷ đồng) T1/25 -> T10/23 (n 21->36)
-== controls_reduced: 1
+== controls_reduced: 6
    Bat-dong-san-KCN/ [mt14] Sau khi trigger kích hoạt, lợi suất tích lũy diễn ra thế nào? buttons 6->5
-== new_errors: 2
-   /: requestfailed: /assets/site-sidebar.js?v=d76f559a8263
-   /: requestfailed: /data/site-nav.js?v=5d24c57ff03e
+   Bat-dong-san/ [mt14] Nợ vay đến hạn so với tiền: VHM 1,18 lần; 4/13 mã trên 1 lần (VHM, NVL, PDR, DXS) buttons 4->3
+   Bat-dong-san/ [mt14] P/B so với ROE: VHM đắt hơn đường xu hướng 19% buttons 4->3
+   Bat-dong-san/ [mt14] P/B so với đòn bẩy: VHM nợ vay ròng 60% vốn chủ, P/B 1,58x; PDR đòn bẩy cao nhất (95%) buttons 4->3
+   Bat-dong-san/ [mt14] Tiền khách trả trước so với vốn hóa: VHM 28%; cao nhất AGG (251%) buttons 4->3
+   Bat-dong-san/ [mt1]  buttons 8->7
+== new_errors: 1
+   Bank/: console: Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED
 == retitled: 14
    Bao-hiem/cu.html [mt2] 'Phí gốc và chi trả quyền lợi — Bảo Việt (nghìn tỷ đồng)ⓘ' -> 'Phí gốc và chi trả quyền lợi — BVH hợp nhất (nghìn tỷ đồng)ⓘ'
    Bao-hiem/cu.html [mt2] 'Tỷ lệ bồi thường (% doanh thu phí thuần)ⓘ' -> 'Tỷ lệ bồi thường gộp (chi bồi thường / phí thuần)ⓘ'
@@ -132,9 +137,11 @@
    Det-may/ [mt2] 'Kho Mỹ dẫn trước đơn hàng Việt Nam: tồn kho/doanh số (đảo chiều, dịch +6 tháng) và XK dệt may sang Mỹ so cùng kỳ (% so cùng kỳ)ⓘ' -> 'Tồn kho/doanh số Mỹ (đảo chiều, dịch 6 tháng) và XK dệt may sang Mỹ so cùng kỳ (% so cùng kỳ)ⓘ'
    Sua/ [mt14] 'P/E rổ sữa (lần)ⓘ' -> 'P/E VNM (rổ Sữa WiData)ⓘ'
    Tom/ [mt2] 'Kim ngạch xuất khẩu tôm Việt Nam theo tháng' -> 'Kim ngạch xuất khẩu tôm Việt Namⓘ'
-== added: 12
+== added: 14
    Bia/ [mt2] Chỉ số giá đầu vào tổng hợp và biên gộp SAB, BHN theo quý
    Bia/ [mt2] Chỉ số giá đầu vào tổng hợp và biên gộp SAB, BHN theo quý
+   Duoc/ [mt2] Cơ cấu nhập khẩu nguyên phụ liệu dược theo nướcⓘ
+   Duoc/ [mt2] Kim ngạch nhập khẩu nguyên phụ liệu dượcⓘ
    Nong-nghiep/ [mt2] Chỉ số giá ngũ cốc FAO theo thángⓘ
    Nong-nghiep/ [mt2] Chỉ số ENSO (ONI) theo thángⓘ
    Nong-nghiep/ [mt2] Kim ngạch xuất khẩu 6 nhóm nông sản cốt lõi (tổng)ⓘ

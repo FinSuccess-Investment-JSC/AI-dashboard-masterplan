@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-11T00:36:06+00:00",
- "commit": "9e92e0d4a8622ee261aa9c58f500cf066b71456e",
+ "generated_at": "2026-12-11T02:28:05+00:00",
+ "commit": "a68d2f53a4bc57ff1b3d34bb738a84bd893cc863",
  "lazy": false,
  "pages": {
   "/": {
@@ -8518,41 +8518,12 @@
    ],
    "tables": 68,
    "table_rows": 1344,
-   "errors": [
-    "requestfailed: /assets/site-sidebar.js?v=d76f559a8263",
-    "requestfailed: /data/site-nav.js?v=5d24c57ff03e"
-   ],
+   "errors": [],
    "redirected_to": "Dien/"
   },
   "Sector-Intelligence/": {
    "tabs": [],
    "charts": [
-    {
-     "id": "",
-     "card_id": "OV01",
-     "title": "Hạng sức mạnh các ngànhⓘ",
-     "kind": "svg",
-     "type": "svg",
-     "tab": "-",
-     "subtab": "Tổng quan ngành",
-     "paths": 19,
-     "rects": 3,
-     "circles": 9,
-     "texts": 19,
-     "datasets": [],
-     "controls": {
-      "selects": 0,
-      "inputs": 0,
-      "buttons": 4,
-      "legends": 1,
-      "tables": 0,
-      "table_rows": 0
-     },
-     "has_id": false,
-     "visible": true,
-     "dup": 0,
-     "key": "Sector-Intelligence/|-|Tổng quan ngành|OV01~svg"
-    },
     {
      "id": "",
      "card_id": "OV02",
@@ -8710,8 +8681,8 @@
      "key": "Sector-Intelligence/|-|Tổng quan ngành|OV07~svg"
     }
    ],
-   "tables": 0,
-   "table_rows": 0,
+   "tables": 1,
+   "table_rows": 29,
    "errors": []
   },
   "Dau-khi/": {
@@ -23325,7 +23296,9 @@
    ],
    "tables": 14,
    "table_rows": 273,
-   "errors": []
+   "errors": [
+    "console: Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED"
+   ]
   },
   "Chung-khoan/": {
    "tabs": [],
@@ -34169,7 +34142,7 @@
      "controls": {
       "selects": 0,
       "inputs": 0,
-      "buttons": 4,
+      "buttons": 3,
       "legends": 0,
       "tables": 0,
       "table_rows": 0
@@ -34210,7 +34183,7 @@
      "controls": {
       "selects": 0,
       "inputs": 0,
-      "buttons": 4,
+      "buttons": 3,
       "legends": 0,
       "tables": 0,
       "table_rows": 0
@@ -34244,7 +34217,7 @@
      "controls": {
       "selects": 0,
       "inputs": 0,
-      "buttons": 4,
+      "buttons": 3,
       "legends": 0,
       "tables": 0,
       "table_rows": 0
@@ -34437,7 +34410,7 @@
      "controls": {
       "selects": 0,
       "inputs": 0,
-      "buttons": 4,
+      "buttons": 3,
       "legends": 0,
       "tables": 0,
       "table_rows": 0
@@ -35510,7 +35483,7 @@
      "controls": {
       "selects": 0,
       "inputs": 0,
-      "buttons": 8,
+      "buttons": 7,
       "legends": 1,
       "tables": 0,
       "table_rows": 0
@@ -60139,7 +60112,7 @@
      "subtab": "Tổng quan ngành > 00Bản đồ ngànhGiống, thức ăn → nuôi → phi lê → xuất khẩu",
      "paths": 14,
      "rects": 0,
-     "circles": 11,
+     "circles": 3,
      "texts": 0,
      "datasets": [],
      "controls": {
@@ -63478,7 +63451,7 @@
      "subtab": "Bức tranh ngành > 05Chính sách > Thẻ vàng IUU",
      "labels": 0,
      "x_first": "1508716800000",
-     "x_last": "1796949205898",
+     "x_last": "1796955818332",
      "datasets": [
       {
        "label": "Thời gian chịu thẻ vàng",
@@ -122759,7 +122732,7 @@
     {
      "id": "",
      "card_id": "",
-     "title": "Cơ cấu nhập khẩu nguyên phụ liệu dược theo nướcⓘ",
+     "title": "Cơ cấu nhập khẩu nguyên phụ liệu dược theo nước",
      "kind": "chartjs",
      "type": "bar",
      "tab": "mt2",
@@ -122801,6 +122774,54 @@
      },
      "has_id": false,
      "visible": true,
+     "dup": 0,
+     "key": "Duoc/|mt2|Bức tranh ngành > 02Sản xuất dược|Cơ cấu nhập khẩu nguyên phụ liệu dược theo nước#"
+    },
+    {
+     "id": "",
+     "card_id": "",
+     "title": "Cơ cấu nhập khẩu nguyên phụ liệu dược theo nướcⓘ",
+     "kind": "chartjs",
+     "type": "bar",
+     "tab": "mt2",
+     "subtab": "Bức tranh ngành > 02Sản xuất dược",
+     "labels": 106,
+     "x_first": "T1/2018",
+     "x_last": "T10/2026",
+     "datasets": [
+      {
+       "label": "Trung Quốc",
+       "type": "bar",
+       "points": 106,
+       "nulls": 0,
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ",
+       "type": "bar",
+       "points": 106,
+       "nulls": 0,
+       "hidden": false
+      },
+      {
+       "label": "Nước khác",
+       "type": "bar",
+       "points": 106,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 2,
+      "inputs": 0,
+      "buttons": 23,
+      "legends": 1,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": false,
      "dup": 0,
      "key": "Duoc/|mt2|Bức tranh ngành > 02Sản xuất dược|Cơ cấu nhập khẩu nguyên phụ liệu dược theo nướcⓘ#"
     },
@@ -122991,7 +123012,7 @@
     {
      "id": "",
      "card_id": "",
-     "title": "Kim ngạch nhập khẩu nguyên phụ liệu dượcⓘ",
+     "title": "Kim ngạch nhập khẩu nguyên phụ liệu dược",
      "kind": "chartjs",
      "type": "bar",
      "tab": "mt2",
@@ -123019,6 +123040,40 @@
      },
      "has_id": false,
      "visible": true,
+     "dup": 0,
+     "key": "Duoc/|mt2|Bức tranh ngành > 02Sản xuất dược|Kim ngạch nhập khẩu nguyên phụ liệu dược#"
+    },
+    {
+     "id": "",
+     "card_id": "",
+     "title": "Kim ngạch nhập khẩu nguyên phụ liệu dượcⓘ",
+     "kind": "chartjs",
+     "type": "bar",
+     "tab": "mt2",
+     "subtab": "Bức tranh ngành > 02Sản xuất dược",
+     "labels": 106,
+     "x_first": "T1/2018",
+     "x_last": "T10/2026",
+     "datasets": [
+      {
+       "label": "Nguyên phụ liệu dược",
+       "type": "bar",
+       "points": 106,
+       "nulls": 0,
+       "hidden": false
+      }
+     ],
+     "legend_display": false,
+     "controls": {
+      "selects": 2,
+      "inputs": 0,
+      "buttons": 17,
+      "legends": 0,
+      "tables": 0,
+      "table_rows": 0
+     },
+     "has_id": false,
+     "visible": false,
      "dup": 0,
      "key": "Duoc/|mt2|Bức tranh ngành > 02Sản xuất dược|Kim ngạch nhập khẩu nguyên phụ liệu dượcⓘ#"
     },
@@ -145697,11 +145752,11 @@
  "totals": {
   "pages": 34,
   "pages_redirected": 1,
-  "charts": 3005,
-  "chartjs": 2865,
-  "svg": 140,
-  "datasets": 7960,
-  "tables": 1022,
+  "charts": 3006,
+  "chartjs": 2867,
+  "svg": 139,
+  "datasets": 7964,
+  "tables": 1023,
   "pages_with_errors": 2
  }
 }

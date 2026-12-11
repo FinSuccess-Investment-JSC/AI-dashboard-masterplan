@@ -8,8 +8,9 @@
 - [!] 11/12 ~05:00: `wf_8b3346ec-420` bị ngắt do hạn mức 5 giờ: 28/55 agent xong. Xong: SI (shared), fix 22 trang, red team pass 5 trang (Chung-khoan, Thuy-san, Cang-bien, Bat-dong-san-KCN, Ca-tra). Dở: cyclelink, quant, fix 8 trang (Vien-thong, Cao-su, Xut-clo, Bia, Hang-khong, O-to-xe-may, Phan-bon, Duoc), red team 17 trang.
 - [x] 11/12 07:10: tiếp nối `wf_e03f608e-fba` xong 35/35 (cyclelink, quant, fix 8 trang, red team 25 trang: 30/30 pass, 0 rework).
 - [x] Gộp seafood (10/10 chỉ báo), build lại 25 cấu hình (141/176 chỉ báo có source_chart), research 25 key, commit 34 nhóm.
-- [x] Đợt 5 Regression: 0 chart mất (2.993→3.005), pytest 1.118 pass (lỗi còn lại có sẵn trên HEAD), node 19/19. Sửa thêm: nhãn verdict `sign_only` + chặn crash verdict lạ trong sector-cycle.js.
+- [x] Đợt 5 Regression: 0 chart mất (2.993→3.005; sau release 3.006), pytest 1.118 pass (lỗi còn lại có sẵn trên HEAD), node 19/19. Sửa thêm: nhãn verdict `sign_only` + chặn crash verdict lạ trong sector-cycle.js.
 - [x] Đợt 6 Tổng hợp: FINAL_INVESTMENT_RESEARCH_REPORT.md, HANDOFF_BACKLOG.md (196 mục).
+- [x] Đo lại sau merge + release (Chart.js local): 1 chart "mất" là do commit main ce212c354 (SI heatmap), controls_reduced kiểm tay = nhiễu; không regression. Đẩy nhánh + mở MR.
 - [ ] Vòng sau: HANDOFF_BACKLOG ưu tiên §4 báo cáo cuối; quyết định người dùng §5.
 
 ## Cách tiếp tục nếu phiên bị ngắt

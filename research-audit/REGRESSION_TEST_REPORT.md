@@ -38,3 +38,14 @@ Trước: `CHART_MANIFEST_BEFORE.json` (commit 8de77263a). Sau: `CHART_MANIFEST_
 - Agent cyclelink: Playwright thật trên Thép (#mtcy), Cảng biển, Điện (#mt15): liên kết 2 chiều, tải lạnh `?chart=`, Back/Forward, 1440 và 390 px, sáng/tối, không tràn ngang.
 - Mỗi agent ngành: mở trang trước/sau, đếm canvas/svg mỗi tab, không lỗi console mới; ảnh trước/sau ở `research-audit/shots/` (không commit, 29 MB).
 - Chưa kiểm bằng mắt toàn bộ 30 trang sau bước prepare_release; Chứng khoán, Bảo hiểm (iframe Vercel ngoài) không đo được bằng manifest.
+
+## Đo lại sau merge origin/main + bản phát hành (11/12/2026)
+
+`chart_manifest.py --workers 3 --vendor-chartjs <Chart.js local>` (bỏ nhiễu CDN cdnjs/Google Fonts; hai lần đo trước dùng CDN báo 580–692 chart "mất" do timeout). So bằng `research-audit/tools/regress_norm.py`.
+
+- **MISSING 1:** Sector-Intelligence OV01 "Hạng sức mạnh các ngành" — do commit `ce212c354` trên main (đồng nghiệp thay OV01/RS02 bằng heatmap phân vị), không thuộc nhánh audit.
+- **controls_reduced 6:** kiểm tay bằng Playwright trên baseline `32dd3b2d8` và HEAD: 4 card BĐS mt14 và card drawdown có số nút giống hệt (Phóng to, Ghép, Chia sẻ ảnh, ⠿) — manifest đếm thiếu do nút kéo gắn trễ. KCN "Sau khi trigger" mất nút T4 là chủ đích (Q-14 cắt mẫu, T4 không còn tín hiệu).
+- **new_errors 1:** Bank `ERR_NETWORK_IO_SUSPENDED` (iframe ngoài, mạng).
+- ds_missing / points_reduced / x_first_changed / retitled / added: cùng danh sách đã đối chiếu ở mục trên (đổi nhãn "VN-Index (giá)", Q-14, sửa đơn vị/nhãn theo từng ngành, lịch sử dài hơn).
+
+Kết luận: không chart nào của nhánh audit bị mất. Manifest sau: `CHART_MANIFEST_AFTER.json`.
