@@ -110,7 +110,7 @@ function build(host, D) {
   function drawOne(M) {
     const {map, layer} = M;
     layer.clearLayers();
-    const z = map.getZoom(), list = vis().filter(p => fin(p.lat) && fin(p.lon) && p.region === M.r);
+    const z = map.getZoom(), list = vis().filter(p => fin(p.lat) && fin(p.lon) && p.region === M.r && inTk(p));  // chọn mã: chỉ vẽ nhà máy của mã, ẩn phần còn lại
     const style = (p, on) => {
       const c = TCOL[tkey(p.type)], st = p.status;
       if (!cnt(p)) return {radius: rad(p.mw, z), color: c, weight: 1.2, dashArray: '3 2', fillColor: c, fillOpacity: on ? 0.12 : 0.04, opacity: on ? 0.9 : 0.25};
