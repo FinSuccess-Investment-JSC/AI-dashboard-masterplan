@@ -1,0 +1,20 @@
+/* Danh sách mã theo nhóm ngành (cuối trang). Dùng token màu chung của trang. */
+.bk-card{margin-top:16px}
+.bk-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:10px 0}
+.bk-ctl.si-ctls select{min-width:240px;max-width:none}
+.bk-sum{font-size:12px;color:var(--si-mute);}.bk-sum a{color:var(--si-blue)}
+.bk-wrap{overflow:auto;max-height:min(70vh,640px);border:1px solid var(--si-line);border-radius:10px;background:var(--si-card)}
+.bk-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;font-variant-numeric:tabular-nums}
+.bk-tbl th,.bk-tbl td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--si-line)}
+.bk-tbl thead th{position:sticky;top:0;z-index:2;background:var(--si-card2);color:var(--si-mute);font-weight:600;font-size:11.5px;cursor:pointer;user-select:none}
+.bk-tbl thead th:hover{color:var(--si-navy)}
+.bk-tbl .bk-l{text-align:left}
+.bk-tbl .bk-t{font-weight:700;color:var(--si-navy)}
+.bk-tbl tbody tr:hover td{background:var(--si-soft)}
+.bk-tbl tbody tr:last-child td{border-bottom:0}
+.bk-tag{font-weight:500;font-size:10.5px;color:var(--si-mute);margin-left:4px}
+.bk-sec td{color:var(--si-mute)}
+.bk-up{color:#1a7f4b}.bk-dn{color:#b4332b}
+.bk-ok{color:#1a7f4b;font-weight:700}.bk-no{color:var(--si-mute)}
+.bk-tbl td a{color:var(--si-ink);text-decoration:none}.bk-tbl td a:hover{color:var(--si-blue);text-decoration:underline}
+@media (max-width:720px){.bk-ctl select{min-width:0;width:100%}.bk-tbl th,.bk-tbl td{padding:6px 7px}}

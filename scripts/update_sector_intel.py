@@ -43,6 +43,7 @@ STRENGTH_STEPS = [
     ("scripts/build_sector_strength.py", "6/9 strength"),
     ("scripts/build_sector_strength_backtest.py", "7/9 strength backtest"),
     ("scripts/build_sector_strength_insights.py", "8/9 strength insights"),
+    ("scripts/build_sector_baskets.py", "8b/9 danh sách mã theo ngành"),
 ]
 STRENGTH_TESTS = [
     "tests/si-index-variants.test.py",
@@ -50,7 +51,8 @@ STRENGTH_TESTS = [
     "tests/si-strength-backtest.test.py",
 ]
 STRENGTH_OUT = ["index-variants.json", "index-variants.js", "strength.json", "strength.js", "strength-forward.json",
-                "strength-backtest.json", "strength-backtest.js", "strength-insights.json", "strength-insights.js"]
+                "strength-backtest.json", "strength-backtest.js", "strength-insights.json", "strength-insights.js",
+                "baskets.json", "baskets.js"]
 
 
 def strength_sanity(last_ok):
