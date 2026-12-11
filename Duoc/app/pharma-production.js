@@ -110,7 +110,9 @@ function iipCard() {
     const ser = view === 'yoy' ? [{name: 'So cùng tháng', color: TEAL, kind: 'bar', values: m.map(r => r[1])}, {name: 'Trung bình 3 tháng', color: NAVY, kind: 'line', values: M.avg3(m).map(r => r[1])}]
       : (() => { const y = fill(SER('iip_ytd')); return [{name: 'Lũy kế từ đầu năm', color: TEAL, kind: 'bar', values: labels.map(l => { const r = y.find(x => mLabel(x[0]) === l); return r ? r[1] : null; })}]; })();
     const p = mount(c, 'duoc-p-iip-' + view, labels, ser, {unit: '%', digits: 1, native: 'bar'});
-    foot(c, SRC_NSO, p, view === 'yoy' ? 'đường: trung bình 3 tháng liền của tốc độ tăng; Wi không có chỉ số mức tuyệt đối' : 'Wi không có chỉ số mức tuyệt đối');
+    // Hai bản số IIP (data/pharma-production vs PHARMA_PUBLIC dùng ở sub-tab Toàn ngành và Chu kỳ): ghi vintage nếu lệch, không tự chọn bản nào
+    const alt = (window.PHARMA_PUBLIC?.blocks?.macro?.series?.iip_pharma?.records || []), diffs = m.slice(-12).map(r => { const a = alt.find(x => x.date.slice(0, 7) === r[0].slice(0, 7)); return a && Number.isFinite(a.value) && Number.isFinite(r[1]) && Math.abs(a.value - r[1]) > 0.5 ? mLabel(r[0]) + ': ' + r[1].toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '% ở đây vs ' + a.value.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '% ở sub-tab Toàn ngành và Chu kỳ' : null; }).filter(Boolean);
+    foot(c, SRC_NSO, p, (view === 'yoy' ? 'đường: trung bình 3 tháng liền của tốc độ tăng; Wi không có chỉ số mức tuyệt đối' : 'Wi không có chỉ số mức tuyệt đối') + (diffs.length ? ' · Lệch hai bản số (chưa đối chiếu biểu NSO): ' + diffs.join('; ') : ''));
   }
   renders.push(draw); return c;
 }
