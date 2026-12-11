@@ -65,3 +65,6 @@ html[data-theme=dark] .sx-nd{background:#23273d;color:#7d859b}
 .sx-tbl tbody td.sx-nd:not(#fs-x),.sx-legend i.sx-nd{background:repeating-linear-gradient(135deg,#fff 0 4px,#EEF0F3 4px 8px)!important;color:#8a92a3!important}
 html[data-theme=dark] .sx-tbl tbody td.sx-nd:not(#fs-x),html[data-theme=dark] .sx-legend i.sx-nd{background:repeating-linear-gradient(135deg,#14172b 0 4px,#23273d 4px 8px)!important}
 html[data-theme=dark] .sx-tbl tbody td.sx-b3:not(#fs-x),html[data-theme=dark] .sx-legend i.sx-b3{background-color:#3a3f5a!important;color:#E8EAF2!important}
+/* Màu liên tục theo điểm (biến --sx-bg/--sx-fg đặt trên từng ô), thắng mọi quy tắc nền hàng chẵn. */
+.sx-tbl tbody td.sx-c.sx-g:not(#fs-x){background-color:var(--sx-bg)!important;color:var(--sx-fg)!important}
+.sx-legend i.sx-grad{width:180px;height:12px;border-radius:3px;border:0;margin:0 4px}
