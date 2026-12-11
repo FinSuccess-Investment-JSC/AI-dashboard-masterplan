@@ -1141,7 +1141,8 @@ function s5Stock(host) {
       <span class="cy-legend cy-legend-i"><span class="cy-key"><i style="background:${VCOL.all}"></i>Ngành điện</span>${grp.map(g => `<span class="cy-key"><i style="background:${VCOL[g.k]}"></i>${esc(vName(g.k, true))}</span>`).join('')}${marks.length ? '<span class="cy-key"><b class="cy-ab">A</b><b class="cy-ab cy-ab-b">B</b>bấm mốc để xem sự kiện</span>' : ''}</span></div>
     <div class="cy-ch"><div class="cy-ch-t">Chỉ số giá ${vks.length === 1 ? 'nhóm' : 'các nhóm'} và ngành điện <small>(gốc 100)</small></div><div class="cy-host" data-h="px"></div></div>
     <div class="cy-ch"><div class="cy-ch-t">Sức mạnh tương đối so với ngành điện <small>(100 = bằng ngành)</small></div><div class="cy-host" data-h="rs"></div></div>
-    <div class="pw-src">Nguồn: ${esc(SRC.px)}; tự tính</div>
+    <div class="cy-ch"><div class="cy-ch-t">ENSO – chỉ số ONI <small>(°C, trung bình trượt 3 tháng, số NOAA đã công bố tại từng ngày; trên +0,5 là El Niño, thường ít mưa; dưới −0,5 là La Niña, thường mưa nhiều)</small></div><div class="cy-host" data-h="enso"></div></div>
+    <div class="pw-src">Nguồn: ${esc(SRC.px)}; NOAA CPC – Oceanic Niño Index; tự tính</div>
     ${st.asof ? '<div class="pw-src-note">Vùng xám: sau thời điểm đang chọn.</div>' : ''}
   </div>
   <div class="cy-grid2" data-h="perf2"></div>
@@ -1160,7 +1161,22 @@ function s5Stock(host) {
     const c1 = mk(host.querySelector('[data-h="px"]'), {type: 'line', data: {labels, datasets: [ln('Ngành điện', sec, VCOL.all, 2.5), ...grp.map(g => ln(vName(g.k, true), g.v, VCOL[g.k], 1.8))]}, options: o1, aria: 'Chỉ số giá nhóm so với ngành điện'}, charts.px, {marks, markLabels: true, after, afterLabel: st.asof ? 'Tại thời điểm ' + dmy(st.asof) : '', group});
     const o2 = baseOpts(labels, {unit: 'chỉ số', ref: 100, tick: tick2, cb: {title: it => dmy(labels[it[0]?.dataIndex]), label: x => `${x.dataset.label}/ngành = ${nf(x.raw, 1)} (tỷ số, không phải chênh điểm phần trăm)`, footer: it => markFoot(it)}, onClick: click, offset: false, digits: 1});
     const c2 = mk(host.querySelector('[data-h="rs"]'), {type: 'line', data: {labels, datasets: grp.length === 1 ? [{...ln(vName(grp[0].k, true), rsOf(grp[0].v), VCOL[grp[0].k]), fill: {target: {value: 100}, above: 'rgba(21,154,156,.12)', below: 'rgba(134,28,82,.10)'}}] : grp.map(g => ln(vName(g.k, true), rsOf(g.v), VCOL[g.k], 1.8))}, options: o2, aria: 'Sức mạnh tương đối nhóm so với ngành điện'}, charts.px, {marks, after, group});
-    group.charts.push(c1, c2);
+    // ENSO cùng trục ngày: giá trị ONI mới nhất đã biết tại từng phiên (bậc thang, không nội suy)
+    const oniAt = labels.map(d => { let r = null; for (const x of ONI) { if (x.known <= d) r = x; else break; } return r; });
+    const oniV = oniAt.map(r => r ? r.v : null);
+    let c3 = null;
+    if (oniV.some(fin)) {
+      const ensoK = v => v >= 0.5 ? 'El Niño' : v <= -0.5 ? 'La Niña' : 'trung tính';
+      const o3 = baseOpts(labels, {unit: '°C', ref: 0, tick: tick2, cb: {title: it => dmy(labels[it[0]?.dataIndex]), label: x => { const r = oniAt[x.dataIndex]; return r ? `ONI ${r.season} ${r.p.slice(0, 4)}: ${sg(r.v, 2)} °C (${ensoK(r.v)})` : ''; }, footer: it => markFoot(it)}, onClick: click, offset: false, digits: 1});
+      const lo = Math.min(-1, ...oniV.filter(fin)), hi = Math.max(1, ...oniV.filter(fin));
+      o3.scales.y.suggestedMin = Math.floor(lo * 2) / 2; o3.scales.y.suggestedMax = Math.ceil(hi * 2) / 2;
+      const thr = {id: 'cyEnsoThr', beforeDatasetsDraw(ch) { const {ctx, chartArea: a, scales: {y}} = ch; ctx.save(); ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+        [0.5, -0.5].forEach(v => { const py = y.getPixelForValue(v); if (py >= a.top && py <= a.bottom) { ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke(); } }); ctx.restore(); }};
+      c3 = mk(host.querySelector('[data-h="enso"]'), {type: 'line', data: {labels, datasets: [{...ln('ONI', oniV, '#B8443A', 2), stepped: 'before', fill: {target: {value: 0}, above: 'rgba(184,68,58,.12)', below: 'rgba(41,56,168,.10)'}}]}, options: o3, aria: 'Chỉ số ENSO (ONI) cùng khung thời gian', extraPlugins: [thr]}, charts.px, {marks, after, group}, 170);
+    } else host.querySelector('[data-h="enso"]').innerHTML = '<p class="cy-empty">Chưa có số ONI trong khung đang chọn.</p>';
+    // ba chart cùng bề rộng trục y để các ngày thẳng hàng
+    [c1, c2, c3].filter(Boolean).forEach(c => { c.options.scales.y.afterFit = s => { s.width = 58; }; c.update('none'); });
+    group.charts.push(c1, c2, ...(c3 ? [c3] : []));
   }
   host.querySelector('[data-s5w]')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.k === s5w.win) return; s5w.win = b.dataset.k; const y = window.scrollY; s5Stock(host); window.scrollTo(0, y); });
   const safe = (n, f) => { try { f(); } catch (e) { console.error('[power-cycle] s5 ' + n, e); } };
