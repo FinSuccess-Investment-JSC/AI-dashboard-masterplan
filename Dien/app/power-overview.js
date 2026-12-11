@@ -404,7 +404,8 @@ function build() {
 // Doanh nghiệp niêm yết (trước ở Tổng quan ngành). URL: ?fin=<fin|companies>#mt14; link cũ ?section=finance#mt2, ?ov=transmission#mt1 tự chuyển.
 const FIN_TABS = [
   ['fin', '01', 'Tài chính ngành', 'Lợi nhuận, dòng vốn đầu tư, công nợ và dòng tiền của doanh nghiệp phát điện niêm yết, từ BCTC quý.'],
-  ['companies', '02', 'Doanh nghiệp niêm yết', 'Định giá, hiệu quả và lợi nhuận của 18 doanh nghiệp điện; so sánh chi tiết theo quý.']
+  ['companies', '02', 'Doanh nghiệp niêm yết', 'Định giá, hiệu quả và lợi nhuận của 18 doanh nghiệp điện; so sánh chi tiết theo quý.'],
+  ['rsflow', '05', 'Sức mạnh giá & Dòng tiền', 'Cổ phiếu điện mạnh hay yếu hơn ngành và thị trường, và dòng tiền giao dịch đang đổ vào đâu.']
 ];
 function finTab() {
   const mp = document.getElementById('pane-mt14'); if (!mp) return null;
@@ -419,9 +420,13 @@ function finTab() {
     S.append(p); P2[key] = p;
   });
   transmission(P2.companies);
+  // Sức mạnh giá & Dòng tiền luôn đứng cuối (sau Định giá do peer-valuation.js gắn thêm) và giữ số 05 (người dùng chốt 11/12/2026); các sub-tab khác đánh số theo vị trí.
+  const renum = () => { const rb = nav.querySelector('[data-fn="rsflow"]'); if (rb && rb !== nav.lastElementChild) nav.append(rb);
+    [...nav.children].forEach((x, i) => { const sp = x.querySelector('span'); const want = x === rb ? '05' : String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== want) sp.textContent = want; }); };
+  new MutationObserver(renum).observe(nav, {childList: true}); renum();
   const btns = [...nav.children], keys = FIN_TABS.map(x => x[0]);
   const run = key => { if (built.has(key)) return; built.add(key);
-    try { if (key === 'fin') window.PowerFinance?.build(P2.fin); else renders.transmission.forEach(f => f()); } catch (e) { document.documentElement.dataset.ovError = (document.documentElement.dataset.ovError || '') + 'fin-' + key + ':' + e.message + ';'; console.error(e); } };
+    try { if (key === 'fin') window.PowerFinance?.build(P2.fin); else if (key === 'rsflow') window.RSFlow?.build(P2.rsflow, window.RS_FLOW?.power); else renders.transmission.forEach(f => f()); } catch (e) { document.documentElement.dataset.ovError = (document.documentElement.dataset.ovError || '') + 'fin-' + key + ':' + e.message + ';'; console.error(e); } };
   const show = (key, push) => {
     if (!keys.includes(key)) key = 'fin';
     keys.forEach((k, i) => { const on = k === key; P2[k].hidden = !on; btns[i].setAttribute('aria-selected', String(on)); btns[i].tabIndex = on ? 0 : -1; btns[i].classList.toggle('active', on); });

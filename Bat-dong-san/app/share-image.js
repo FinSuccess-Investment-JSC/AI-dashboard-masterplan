@@ -83,8 +83,11 @@ html[data-theme="dark"] .fs-tools button{background:#1F1F1F;color:#F5F5F5;border
 html.fs-zoom-lock{overflow:hidden}
 .fs-zoom-anc{content-visibility:visible!important;contain:none!important;transform:none!important;filter:none!important;perspective:none!important;will-change:auto!important;backdrop-filter:none!important}
 .fs-share-host.fs-zoomed{position:fixed!important;inset:56px 40px 32px!important;z-index:9999!important;width:auto!important;max-width:none!important;height:auto!important;margin:0!important;overflow:auto!important;display:block!important;grid-column:auto!important;box-shadow:0 12px 48px rgba(0,0,0,.4)}
-.fs-share-host.fs-zoomed [data-fs-zb]{height:calc(100vh - 290px)!important;min-height:340px!important;max-height:none!important}
+.fs-share-host.fs-zoomed [data-fs-zb]{height:calc((100vh - 290px - (var(--fs-zn,1) - 1) * 56px) / var(--fs-zn,1))!important;min-height:calc(340px / var(--fs-zn,1) + 60px)!important;max-height:none!important}
 @media(max-width:700px){.fs-share-host.fs-zoomed{inset:52px 6px 6px!important}}
+/* Khối chart không có nền riêng (vd .viz-block): khi phóng to vẫn phải là thẻ đặc, không để trang phía sau xuyên qua */
+.fs-share-host.fs-zoomed{background:#fff!important;padding:20px 24px!important;border-radius:14px!important;box-sizing:border-box!important;opacity:1!important}
+html[data-theme=dark] .fs-share-host.fs-zoomed{background:#161616!important}
 /* Nguồn ở góc trái dưới chart (fisc.vn vẫn ở góc phải) */
 .fs-share-host :is(.pw-src,.pw-src-note,.source-note,.chart-source,.srcrow){text-align:left!important}
 /* Cửa sổ chia sẻ ảnh: toàn màn hình, thanh công cụ biểu tượng, đổi cỡ xem trước */
@@ -1145,7 +1148,7 @@ html.fs-zoom-lock{overflow:hidden}
   let zoomed=null;
   function unzoom(){
     if(!zoomed)return;const z=zoomed;zoomed=null;
-    z.card.classList.remove('fs-zoomed');z.anc.forEach(n=>n.classList.remove('fs-zoom-anc'));z.boxes.forEach(b=>b.removeAttribute('data-fs-zb'));
+    z.card.classList.remove('fs-zoomed');z.anc.forEach(n=>n.classList.remove('fs-zoom-anc'));z.boxes.forEach(b=>b.removeAttribute('data-fs-zb'));z.card.style.removeProperty('--fs-zn');
     z.bg.remove();z.x.remove();document.documentElement.classList.remove('fs-zoom-lock');document.removeEventListener('keydown',z.key,true);
     const zb=z.card.querySelector('.fs-tools [data-act="zoom"]');if(zb)zb.setAttribute('aria-pressed','false');
     resizeCharts(z.card);setTimeout(()=>resizeCharts(z.card),120);
@@ -1156,7 +1159,7 @@ html.fs-zoom-lock{overflow:hidden}
     const bg=el('div','fs-zoom-bg'),x=el('button','fs-zoom-x','×');x.type='button';x.setAttribute('aria-label','Đóng phóng to');
     const anc=[];for(let n=card.parentElement;n&&n!==document.documentElement;n=n.parentElement){n.classList.add('fs-zoom-anc');anc.push(n)}
     const boxes=[...new Set([...card.querySelectorAll('canvas,svg')].filter(n=>!n.closest('.fs-tools,button,.legend,[class*="legend"]')).map(n=>n.parentElement).filter(n=>n&&n!==card&&n.offsetHeight>120))];
-    boxes.forEach(b=>b.setAttribute('data-fs-zb','1'));
+    boxes.forEach(b=>b.setAttribute('data-fs-zb','1'));card.style.setProperty('--fs-zn',String(Math.max(1,boxes.length)));
     const key=e=>{if(e.key==='Escape'&&!state){e.stopPropagation();unzoom()}};
     document.addEventListener('keydown',key,true);bg.onclick=x.onclick=unzoom;
     document.body.append(bg,x);card.classList.add('fs-zoomed');document.documentElement.classList.add('fs-zoom-lock');

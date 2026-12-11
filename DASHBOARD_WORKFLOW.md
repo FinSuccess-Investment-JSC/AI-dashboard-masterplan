@@ -1019,3 +1019,9 @@ Tab lớn Tài chính ngành của mọi ngành (trừ Ngân hàng, Chứng kho�
   - Không fabricate: thiếu dữ liệu = `null` hiển thị "–", không 0, không nội suy, không tự phân bổ lại trọng số; mọi con số trên UI/tooltip/insight phải đọc từ JSON.
   - Chỉ dùng tuần đã hoàn thành (`complete=true`) cho lịch sử, percentile và backtest; forward return chưa đủ kỳ = null.
   - Giữ hiển thị giới hạn: free-float snapshot không PIT, rổ hiện tại (survivorship), VN-Index là price index.
+
+## Điện · Tài chính ngành › Sức mạnh giá & Dòng tiền (11/12/2026)
+- Sub-tab cuối của #mt14 (`?fin=rsflow#mt14`), luôn đứng sau Định giá, số thứ tự đánh lại theo vị trí. UI chung `assets/rs-flow.js` + `.css` (bản sao giống hệt ở `Dien/app/`), chỉ đọc `window.RS_FLOW.<ngành>`; 3 chart theo thời gian (Chart.js) + 1 heatmap phân vị tuần, không KPI/bảng thống kê.
+- Engine theo cấu hình `config/rs-flow/<ngành>.json`: `python scripts/build_rs_flow.py --sector power` (đọc bộ đệm giá ngày `data/raw/sector-intel/` của Sector Intelligence, chạy trên máy có cache, IP VN; tự tải VN100). Test: `tests/rs-flow*.py`. Phương pháp: `data/rs-flow/METHODOLOGY.md`; backtest (không lên UI): `python scripts/backtest_rs_flow.py` → `data/rs-flow/BACKTEST.md`.
+- Ngành khác: thêm file config + nhóm, chạy build, gắn `RSFlow.build(pane, window.RS_FLOW.<key>)` vào tab Tài chính ngành. Chưa triển khai ngành nào khác.
+- Kiểm định OOS 2023–nay không ủng hộ khả năng dự báo; trạng thái A–D chỉ là "trạng thái quan sát", không dùng từ mua/bán.
