@@ -59,3 +59,8 @@
 .rsf-tip{position:fixed;z-index:10000;max-width:280px;padding:8px 10px;border-radius:10px;background:#1D2678;color:#fff;font-size:12px;line-height:1.45;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .rsf-tip small,.rsf-tip em{opacity:.85}
 @media(max-width:900px){.rsf-row2{grid-template-columns:minmax(0,1fr)}.rsf-asof{margin-left:0;width:100%}.rsf-cv{height:300px}}
+/* brand.css làm nền hàng chẵn trong suốt (!important, độ ưu tiên 0,2,4): cột cố định và ô thiếu phải thắng, nếu không cột tuần cuộn qua sẽ lộ ra dưới Rank/Mã CP. */
+table.rsf-heat tbody tr:nth-child(n) td.s1,table.rsf-heat tbody tr:nth-child(n) td.s2{background:#fff!important}
+table.rsf-heat tbody tr.sel:nth-child(n) td.s1,table.rsf-heat tbody tr.sel:nth-child(n) td.s2{background:#e8ecff!important}
+table.rsf-heat tbody tr:nth-child(n) td.na{background:#eef0f4!important}
+table.rsf-heat thead tr th.s1,table.rsf-heat thead tr th.s2{background:#f7f8fc!important}
