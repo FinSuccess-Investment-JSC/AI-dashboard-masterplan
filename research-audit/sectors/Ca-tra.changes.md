@@ -60,3 +60,18 @@ Worktree wt-research-audit, chưa commit. Không đụng scripts/, data/, file d
 | viz (5) | 4 | 4 | Không đổi; chưa QA sâu |
 | crosstab (5) | 2 | 2 | P/E gắn nhãn nhưng chưa có P/E rổ cá tra |
 | Tổng | 55 | 59 | |
+
+## Vòng 3
+| Mục | Trạng thái | Lý do |
+|---|---|---|
+| F09 news.json feed_cost + giá 38.000-38.500 | done | data/seafood/news.json (chung Tom, chỉ hiện ở line pang): tiêu đề "Giá cá nguyên liệu kỷ lục: biên cá tra thu hẹp, tác động khác nhau theo mô hình"; giá "37.000–38.500 đ/kg (tùy nguồn, cá 700 g–1 kg)" khớp ba bài nguồn; thêm câu "có lợi DN tự nuôi, chỉ ép DN mua ngoài; giá cá tăng nhưng biên gộp rổ vẫn thu hẹp"; impact bỏ khẳng định biên hẹp do giá cá chung cho cả ba mã. Build lại data/seafood-news.js (diff chỉ 1 dòng dữ liệu). |
+| F04 thống nhất nguồn giá tuần chain.js/overview.js | skip | cần chọn nguồn (31,5/33,0 của overview vs ô trống chain): CONFLICT/dữ liệu, không tự điền |
+| F01 khô đậu IMF vs CBOT | skip: cần người dùng/dữ liệu | CONFLICT |
+| F05, F07, F10, F12, F13, F15 | skip | file chung (sector-cycle.js, seafood.py) |
+| F06 | skip | UI link thuộc agent UI chu kỳ |
+| F11 P/E riêng VHC/ANV/IDI | skip | scripts/run_valuation_backtest.py (chung) |
+| F19 | skip | không kiểm sâu, cần dữ liệu |
+
+File: data/seafood/news.json, data/seafood-news.js (sinh bởi scripts/build_seafood_news.py).
+Kiểm thử: node --check data/seafood-news.js OK; pytest test_cycle_seafood + test_shrimp_policy 12 passed. Playwright: KHÔNG chạy được (lệnh khởi động http.server cổng 9125 bị bộ phân loại quyền từ chối); không đo lỗi console/chart trước-sau vòng này. Thay đổi chỉ là chuỗi chữ trong JSON nên rủi ro thấp.
+Content log (Chủ đề feed_cost, trước -> sau): title "Nguyên liệu, thức ăn đắt: biên cá tra hẹp" -> nêu trên; background "38.000–38.500 đ/kg" -> "37.000–38.500 đ/kg (tùy nguồn...)"; impact "Giá cá nguyên liệu, chi phí thức ăn, biên gộp nhóm cá tra · ▼ ANV · IDI · VHC" -> "Biên gộp nhóm cá tra (giá cá nguyên liệu, thức ăn) · ▼ biên doanh nghiệp mua cá ngoài (IDI); ANV, VHC: biên gộp Q3 giảm dù có vùng nuôi". Khôi phục: git diff data/seafood/news.json.

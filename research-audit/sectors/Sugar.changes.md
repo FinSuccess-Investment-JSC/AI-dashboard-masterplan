@@ -59,3 +59,19 @@ Không đối chiếu nguồn gốc PSD/VSSA; Green Pool 6,3 (sg3) và 6,91 (sg1
 | Viz | 3 | 4 | HFCS năm đủ, cột 2024 smuggled |
 | Cross-tab | 2 | 3 | caption rổ trong Tài chính; Định giá chưa |
 Tổng 53 -> 62.
+
+## Vòng 3
+
+Kết quả: không có mục nào còn lại nằm trọn trong phạm vi sở hữu và không cần người dùng/dữ liệu mới/file chung. Không sửa file nào của trang.
+
+| Mục | Trạng thái |
+|---|---|
+| SUG-04, SUG-06, SUG-12, SUG-17, SUG-02 (caption Định giá) | skip: sector-cycle.js, sector_cycle_build.py, valuation-backtest.js, adapters là file chung |
+| SUG-13 | skip: catalyst-board.js chung; sector-assessment cần analyst |
+| SUG-14 (khoảng 500-600), ENSO/tồn kho TG | skip: cần dữ liệu mới / đổi kiểm định |
+| CONFLICT HFCS 247,2 vs 231,9; diện tích mía | skip: không có căn cứ chọn |
+| sector-runtime.js:420 '426 nghìn tấn' | skip: khối monitor không hiển thị, không có nguồn số trong repo để thay động; ghi nhận |
+| Tinh gọn chữ | skip: giữ nguyên, đã ghi lý do ở content log |
+
+File trước -> sau: không đổi.
+Kiểm thử: không có thay đổi mã nên không cần node --check/pytest/Playwright mới.

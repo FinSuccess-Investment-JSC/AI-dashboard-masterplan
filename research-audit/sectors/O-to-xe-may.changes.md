@@ -57,3 +57,8 @@ node --check 5 file JS sửa: ok. pytest tests/test_auto_policy.py test_cycle_au
 | Viz | 4/5 | 4 | Chạy trình duyệt: 0 lỗi, chart đủ |
 | Cross-tab | 3/5 | 4 | oto-t1 giữ cả hai số VinFast, HAX số khớp chAutoPlan |
 | Tổng | 52 | 62 | |
+
+## Vòng 3
+- F19 (một phần, done): tooltip sơ đồ chuỗi của DRC, CSM, SRC, PAC thêm "chưa có số tài chính trong rổ theo dõi (rổ gồm HAX, SVC, CTF, TMT, VEA)" (O-to-xe-may/app/auto-chain-data.js). Không mở rộng rổ (cần dữ liệu mới).
+- skip: F21 marker trên chart (đã có ghi chú phạm vi HAX ở method), F04 CONFLICT, F06/F09/F20/F22/F02/F05 file chung.
+- Kiểm thử: node --check đạt; Playwright cổng 9148, chart 75 -> 75, lỗi 0 -> 0; pytest test_auto_policy, test_cycle_auto đạt.

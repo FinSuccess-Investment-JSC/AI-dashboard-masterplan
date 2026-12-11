@@ -65,3 +65,19 @@ Phạm vi sửa: `Nong-nghiep/app/agri.js`, `agri-finance.js`, `agri-listed.js`,
 | Viz (5) | 4 | 4 | nn-51 chỉ đổi nhãn; thêm 3 chart không đổi theme |
 | Cross-tab (5) | 2 | 3 | dòng phạm vi tài chính ngành và KPI |
 | Tổng | 50 | 55 | |
+
+## Vòng 3
+
+Kết quả: không có mục nào còn lại nằm trọn trong phạm vi sở hữu và không cần người dùng/dữ liệu mới/file chung. Không sửa file nào của trang.
+
+| Mục | Trạng thái |
+|---|---|
+| F01, F03, F07, F15, F16 | skip: nằm trong peer-valuation.js, valuation-*.js, sector-cycle.js, sector_cycle_build.py (file dùng chung của agent khác) |
+| F14, F11 (catalyst), F22 | skip: cần người dùng/analyst hoặc dữ liệu mới (số tỉnh chưa có trong repo) |
+| F02 (đổi default bộ lọc) | skip: đổi hành vi bộ lọc, cần người dùng quyết |
+| F04, F08, F09 (CONFLICT ONI, gạo WB vs FAO, MAE vs Hải quan) | skip: không có căn cứ chọn nguồn, giữ nguyên |
+| Tinh gọn chữ còn tồn | skip: không có đoạn nào lặp rõ ràng ngoài phạm vi đã log; không xóa chữ khi chưa chắc |
+| Build lại data/cycle/agri.json, ?v= | skip: việc của điều phối viên (data/cycle, prepare_release.py) |
+
+File trước -> sau: không đổi.
+Kiểm thử: không có thay đổi mã nên không cần node --check/pytest/Playwright mới.

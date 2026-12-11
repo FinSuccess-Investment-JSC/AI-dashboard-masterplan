@@ -408,9 +408,9 @@
    "related_data": [["Thuế tôm theo quốc gia", "#sf-q-shrimpduty"], ["Cấu phần thuế vào Mỹ", "#sf-q-landed"], ["Lịch POR", "#sf-q-por"]]
   },
   {
-   "id": "feed_cost", "lines": ["pang"], "title": "Nguyên liệu, thức ăn đắt: biên cá tra hẹp", "analyzed": "2026-11-28",
-   "background": "Cá tra nguyên liệu lên 38.000–38.500 đ/kg giữa tháng 11/2026, cao nhất ba năm và hơn đỉnh 2022 khoảng 3.000 đ/kg, do cá giống hao hụt và nguồn cung cuối năm hụt. Biên gộp quý III của VHC thu hẹp từ 17% xuống 14,5%; ANV lãi gộp giảm 17% vì giá vốn tăng 10%. Giá xuất khẩu bắt đầu tăng từ cuối tháng 10.",
-   "impact": "Giá cá nguyên liệu, chi phí thức ăn, biên gộp nhóm cá tra · ▼ ANV · IDI · VHC",
+   "id": "feed_cost", "lines": ["pang"], "title": "Giá cá nguyên liệu kỷ lục: biên cá tra thu hẹp, tác động khác nhau theo mô hình", "analyzed": "2026-11-28",
+   "background": "Cá tra nguyên liệu 37.000–38.500 đ/kg (tùy nguồn, cá 700 g–1 kg) giữa tháng 11/2026, cao nhất ba năm và hơn đỉnh 2022 khoảng 3.000 đ/kg, do cá giống hao hụt và nguồn cung cuối năm hụt. Biên gộp quý III của VHC thu hẹp từ 17% xuống 14,5%; ANV lãi gộp giảm 17% vì giá vốn tăng 10%. Giá xuất khẩu bắt đầu tăng từ cuối tháng 10. Giá cá cao có lợi doanh nghiệp tự nuôi, chỉ ép doanh nghiệp mua cá ngoài; giá cá tăng nhưng biên gộp rổ vẫn thu hẹp nên hai chuỗi đang phân kỳ.",
+   "impact": "Biên gộp nhóm cá tra (giá cá nguyên liệu, thức ăn) · ▼ biên doanh nghiệp mua cá ngoài (IDI); ANV, VHC: biên gộp Q3 giảm dù có vùng nuôi",
    "next_check": "Theo dõi giá cá nguyên liệu tháng 12 (sau Lễ hội Cá tra 3–6/12), giá xuất sang Mỹ, Trung Quốc và biên gộp quý IV/2026 của VHC, ANV.",
    "related_data": [["Cá tra › Đầu vào", "#sf-q-pang-in"], ["Cá tra › Đầu ra (spread mô phỏng)", "#sf-q-pang-out"], ["Biên gộp BCTC theo nhóm", "#sf-q-gm"]]
   },

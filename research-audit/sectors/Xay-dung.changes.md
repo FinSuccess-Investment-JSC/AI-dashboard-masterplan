@@ -67,3 +67,15 @@ Số bảng xd-60 chưa so với bài gốc; chưa đọc kỹ ảnh chụp; XD-
 | Viz | 3 | 4 | Bar Dec, dấu * tháng chưa trọn, ghi chú điểm tín dụng |
 | Cross-tab | 3 | 3 | Không đổi |
 | Tổng | 53 | 61 | |
+
+
+## Vòng 3
+
+- XD-20: done. `Xay-dung/app/sector-consensus.js`: legend chart P/B ngành "(31/12)" -> "(mốc vẽ 31/12, không phải ngày đạt mục tiêu)"; tooltip "(giá mục tiêu)" -> "(mốc vẽ giá mục tiêu, không phải ngày đạt)". Trục và marker giữ nguyên, không đổi số. Bản chép cùng thay đổi ở Thep/app/sector-consensus.js; các ngành khác còn bản cũ (handoff điều phối: đồng bộ nếu muốn).
+- Builder chu kỳ construction: đã có source_chart/transform_note; `--check` OK.
+- XD-03, XD-04 nhãn, XD-05, XD-07, XD-15: skip (file dùng chung).
+- XD-08 bảng xd-60 sinh động từ XD_FIN: skip (bảng doanh nghiệp, đổi cấu trúc dễ mất số; cần so bài gốc).
+- XD-11 nét đứt điểm ffill/Bắc Ninh: skip (chuỗi chưa có cờ ffill; cần đổi dữ liệu).
+- XD-12 GDP/NSNN mở rộng: skip (cần dữ liệu mới). XD-14, XD-19: skip (UI chung). XD-16: skip CONFLICT. XD-18: skip (cần chuyên viên).
+- CC-03/04/05 tinh gọn: không làm (bảng doanh nghiệp/nguồn, giữ nguyên).
+- Kiểm thử: node --check OK; Playwright 1440x900 cổng 9131 trước/sau: 47 canvas, lỗi console/pageerror 0 -> 0.

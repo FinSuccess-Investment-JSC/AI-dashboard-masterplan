@@ -80,3 +80,14 @@ Chỉ nâng khi đã sửa và có bằng chứng.
 | viz (5) | 3 | 3 | chGarment vẫn ×10 cùng trục |
 | cross_tab (5) | 3 | 3 | nhãn rổ P/E; chưa có đối chiếu số liệu tự động giữa tab |
 | Tổng | 54 | 61 | |
+
+## Vòng 3 (11/12/2026)
+Không có mục nào nằm hoàn toàn trong phạm vi sở hữu còn làm được: không đổi file.
+| Mục | Kết quả | Lý do |
+|---|---|---|
+| TX-04, 05, 20 (sector-cycle.js), TX-12 (valuation-backtest.js), TX-13 catalyst (catalyst-board), TX-17 trục phụ (chart-types.js), TX-19 (sector_cycle_build.py) | skip | file chung |
+| TX-09, TX-15 | skip | cần cột dữ liệu mới / quyết định thiết kế |
+| TX-13 luận điểm, CC-02, CC-03 | skip | cần người dùng |
+| CONFLICT VITAS 35,72 vs Hải quan 30,26; Mỹ 40% vs 45-46%; P/E rổ May vs 7 mã | skip | giữ nguyên, không có căn cứ chọn |
+| Tinh gọn chữ | skip | không còn ứng viên chắc chắn |
+Kiểm thử: Playwright (cổng 9140): 0 lỗi; canvas mt1 0 (svg 1), mt2 21, mt14 62, mt15 15.

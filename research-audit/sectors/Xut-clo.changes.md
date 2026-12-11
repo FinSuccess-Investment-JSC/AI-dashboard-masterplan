@@ -40,3 +40,18 @@ Config: source_chart + transform_note cho naoh_cn_spot (xc-15, xc-16), p4_cn_spo
 
 ## Scorecard sau (không tự nâng khi chưa sửa)
 Nhất quán dữ liệu 13/20 (+1: LNST mẹ/hợp nhất, nhãn nhóm, hardcode); Logic 11; Insight 8; Tích hợp 8/20 (+1: source_chart cho 4/6 chỉ báo); Quant 6; Viz 4; Cross-tab 3. Tổng 53/100.
+
+## Vòng 3 (11/12/2026)
+| Mục | Kết quả | Chi tiết |
+|---|---|---|
+| XC-09 | done (phần chữ) | policy.json mô-đun 2.1: "lợi nhuận sau thuế hợp nhất 9 tháng 1.369,4 tỷ (−45,9%; cổ đông mẹ 1.267,1 tỷ, −47,3%) ... 85,6% kế hoạch (79,2% nếu so LNST mẹ; nguồn không nêu cơ sở kế hoạch)"; mục legal "Kế hoạch 2026" ghi cơ sở chưa nêu; news e24 gắn "cổ đông mẹ", e25 và bullet 9T gắn "hợp nhất". Rebuild build_chloralkali_policy.py, build_chloralkali.py. Chưa tính lại xc-policy chart |
+| XC-17 | partial | news.json impact của 9/9 sự kiện importance 3 (e02, e05, e07, e08, e11, e21, e22, e26, e27) nay nêu chiều + số có trong repo (giá điện +4,8%, 50 nghìn t xút ≈ 21% công suất nội địa 240 nghìn t theo FPTS, >82.300 m2, -2% ...). 18 sự kiện còn lại giữ "Biến số liên quan". Sector-assessment: skip (cần người dùng) |
+| XC-23 | done | sector-consensus.js: ô upside bảng không tô xanh/đỏ khi n_ctck<2, thêm dấu "*" + title "Chỉ 1 CTCK, khuyến nghị ...: chưa là đồng thuận"; tooltip chart upside thêm "chưa là đồng thuận"; chú thích nêu dấu *. Không bỏ thanh nào (series giữ) |
+| XC-05, XC-07, evn_tariff | skip | CONFLICT nguồn, cần người dùng |
+| XC-10, XC-14, XC-16 | skip | cần chart/dữ liệu mới |
+| XC-13 | skip | file chung (valuation-backtest) |
+| XC-19, XC-20, XC-22 | skip | XC-19 đổi chart policy, XC-20 CONFLICT FPTS 7,2/7,3, XC-22 cần dữ liệu mới |
+| Tinh gọn chữ lặp | skip | không chắc chữ nào không mang dữ liệu độc nhất; giữ nguyên |
+Tệp: Xut-clo/app/sector-consensus.js, data/chloralkali/news.json, data/chloralkali/policy.json, data/chloralkali-{news,policy,data}.js(on) rebuilt (data.json chỉ đổi built_at).
+Kiểm thử: node --check ok; pytest chloralkali (cycle, build, policy) pass; Playwright (cổng 9144, r3_measure.py): 0 lỗi console/pageerror; canvas mt1 4, mt2 35, mt14 42, mt15 15 (phương pháp đếm có mở sub-tab, khác lần trước); title upside hiện đúng cho CSV, DGC.
+Content log (nguyên văn cũ, khôi phục `git show HEAD:<file>`): news.json impact 9 mục cũ đều dạng "Biến số liên quan: ..." (e02 "giá điện sản xuất cấp 110 kV, chi phí điện trên mỗi tấn xút" v.v., nội dung biến liên quan nay gộp vào câu mới); policy 2.1 cũ "lợi nhuận sau thuế 9 tháng 1.369,4 tỷ đồng (−45,9%) đã đạt 85,6% kế hoạch 1.600 tỷ"; legal cũ "Lợi nhuận sau thuế 1.600 tỷ đồng, thông qua tại ĐHĐCĐ ngày 13/08/2026".

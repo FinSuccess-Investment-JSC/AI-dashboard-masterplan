@@ -64,3 +64,7 @@ Phạm vi sửa: `Bank/app/bank-wi.js`, `scripts/cycle_configs/bank.py`, `data/c
 | viz /5 | 3 | 3 | Không đổi chart; 0 lỗi console |
 | crosstab /5 | 2 | 3 | Nhãn kỳ thống nhất qua PQ, cảnh báo kỳ ROE; ROE vẫn hai nguồn |
 | total /100 | 47 | 55 | |
+
+## Vòng 3
+
+Rà toàn bộ mục `fix:` trong HANDOFF_BACKLOG: mọi mục còn lại đều thuộc file dùng chung (site-navigation.js, valuation-backtest.js, research-layout.js, sector-cycle*, power-cycle*, power-backtest*, cycle_engine.py), cần dữ liệu mới (Wi ratio_ins, bank-ratios Q3/2026, tín dụng T9), hoặc cần người dùng quyết (CONFLICT nguồn, logic pha Điện T03, nguồn chân lý iframe, luận điểm F-16). Skip: cần người dùng/dữ liệu/file chung. Không sửa file, không đổi chart; không cần đo lại.

@@ -12,3 +12,7 @@ Không xóa bảng/chart/chữ lớn. Chỉ thay chữ gõ cứng lỗi thời b
 | scripts/chloralkali_fin_items.py nhóm project | "Dự án Nghi Sơn (DGC hợp nhất)" | "DGC (P4, hóa chất phốt pho; xút Nghi Sơn đang xây)" | XC-08: Nghi Sơn chưa có doanh thu | như trên (rebuild data/chloralkali-data.*) |
 
 Chưa tinh gọn chữ lặp (insight Chính sách lặp số chart, lead xc-00, notes Chu kỳ): không đủ thời gian xác minh chữ nào không mang dữ liệu độc nhất; giữ nguyên.
+
+## Vòng 3
+| news.json impact e02,e05,e07,e08,e11,e21,e22,e26,e27 | "Biến số liên quan: <biến>." (nguyên văn từng mục xem git show HEAD:data/chloralkali/news.json) | XC-17: nêu chiều và số | biến liên quan vẫn suy ra từ câu mới và summary | git show HEAD:data/chloralkali/news.json |
+| policy.json 2.1 insight, legal Kế hoạch 2026 | xem changes.md Vòng 3 | XC-09 ghi cơ sở LNST | cùng chỗ | git show HEAD:data/chloralkali/policy.json |

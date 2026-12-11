@@ -55,3 +55,19 @@ Không chạy trình duyệt thật ngoài Chromium headless. Insight động tr
 - Tích hợp Bức tranh x Chu kỳ 12/20 (trước 8): source_chart cho 6/7 chỉ báo (chưa hiển thị đến khi build lại); retail_total chưa có chart.
 - Quant 6/10, Viz 4/5 (+1: chart 23 quý, bia-i08), Liên tab 3/5: không đổi.
 - Tổng 64/100 (trước 54).
+
+## Vòng 3
+
+Kết quả: không có mục nào còn lại nằm trọn trong phạm vi sở hữu và không cần người dùng/dữ liệu mới/file chung. Không sửa file nào của trang.
+
+| Mục | Trạng thái |
+|---|---|
+| F04, F05 | skip: CONFLICT nguồn, giữ nguyên |
+| F06 kiểm định beer_output | skip: sector_cycle_build.py chung |
+| F07 retail_total | skip: không có chart gốc, dữ liệu chung họ Bán lẻ |
+| F12 chart chết chSinTax, beerTimeline | skip: chờ chủ trang xác nhận, không xóa chart |
+| F15 forward P/E, F16 sector-assessment | skip: cần dữ liệu/analyst |
+| F01 sửa tận nguồn | skip: data/retail-public-data.* và build_sector_public.py chung |
+
+File trước -> sau: không đổi.
+Kiểm thử: không có thay đổi mã nên không cần node --check/pytest/Playwright mới.

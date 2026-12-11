@@ -58,3 +58,13 @@ Chưa đối chiếu số BIMCO/Clarksons hardcode; vtb-policy, vt-80/81/82/90 k
 - viz 3/5 (không đổi)
 - cross_tab 4/5 (nhãn hợp nhất/cổ đông mẹ, ghi phép gộp)
 Tổng 67/100 (trước 56).
+
+## Vòng 3
+| Mục | Trạng thái | Lý do |
+|---|---|---|
+| VT-07 chart GSCPI/NK/BSI lịch sử | skip: cần người dùng/dữ liệu | |
+| VT-09 VTO 79,6 vs 109,4; PVT 1.066 vs 1.093,8 | skip: CONFLICT | giữ cả hai |
+| VT-15 số snapshot 10/10/2026 | skip | đã có nguồn/ngày, không căn cứ đổi |
+| VT-02, VT-08, VT-14, VT-17 | skip | sector-cycle.js, sector_cycle_build.py, build_valuation_backtest.py, sync assets (chung) |
+| Tinh gọn chữ C1-C3 | skip | chữ mang số liệu độc nhất |
+Không thay đổi file Van-tai-bien. Không chạy Playwright (quyền).

@@ -48,3 +48,15 @@ Chưa thêm chart ONI. cycle-link.js chưa được nạp vào Cao-su/index.html
 
 ## scorecard_after
 Trước 58/100. Sau: 60/100. Data consistency 15/20 (CS-05, 09, 13, 15, 16 sửa; CS-01/02 còn). Economic logic 14/20 (chưa đổi, CS-03/07 chưa). Investment insight 10/20. Integration 8/20 (source_chart 7/8 có trong config, chưa kiểm UI link). Quant 6/10. Viz 4/5. Cross-tab 3/5.
+
+## Vòng 3 (11/12/2026)
+| Mục | Kết quả | Chi tiết |
+|---|---|---|
+| CS-17 | done | rubber-more.js: info cs-52 bỏ cứng "T4/2026: 52,14 / 71,72" và "T8/2026 641,47"; thay bằng hàm aspGapNote() đọc từ dữ liệu: tháng chênh lớn nhất (nay T4/2026, 52,14 công bố, 71,72 tự tính, +38%) và tháng công bố để trống (T8/2026) kèm trỏ mục gaps của data/rubber/dpr-monthly.json (bản data/rubber-data.json không mang gaps, không đổi dữ liệu) |
+| CS-18 | partial | sub của cs-44 (FAOSTAT, đến 2024), cs-42 (Malaysia, đến T9/2026), cs-41 (tồn kho, đến T9/2026) nay ghi kỳ cuối đọc từ chuỗi; cs-34 đã có từ trước. Tin ngành/ANRPC chưa |
+| CS-02, CS-08 | skip | cần dữ liệu mới |
+| CS-12 | skip | cần người dùng |
+| CS-01, CS-03, CS-14, CS-20, CS-07, CS-10 | skip | file chung/builder chung |
+Tệp: Cao-su/app/rubber-more.js.
+Kiểm thử: node --check ok; pytest rubber + cycle rubber pass (trừ test_rubber_policy float, lỗi sẵn có, đã khôi phục data/rubber-policy.js về HEAD); Playwright (cổng 9142): 0 lỗi; canvas mt1 7, mt2 38, mt14 66, mt15 16.
+Content log: info cs-52 cũ "...khác số công bố ở một số tháng (vd T4/2026: 52,14 công bố, 71,72 tự tính) do khác phạm vi doanh thu ... T8/2026 số in 641,47 là lỗi in, để trống." Nội dung tương đương nay sinh từ dữ liệu (số 641,47 không còn trên trang, vẫn ở dpr-monthly.json gaps). Khôi phục: git diff HEAD -- Cao-su/app/rubber-more.js.

@@ -58,3 +58,18 @@ Không đối chiếu giá trị hiển thị P/E; chưa xử lý nét đứt th
 | Viz (5) | 4 | 4 | nhãn "bình quân tháng" đã đúng; chưa xử lý nét đứt tháng dở |
 | Cross-tab (5) | 3 | 4 | ghi rổ mã từng chart, KPI khô đậu khớp; ticker còn lệch |
 | Tổng | 57 | 68 | |
+
+## Vòng 3
+
+Kết quả: không có mục nào còn lại nằm trọn trong phạm vi sở hữu và không cần người dùng/dữ liệu mới/file chung. Không sửa file nào của trang.
+
+| Mục | Trạng thái |
+|---|---|
+| F1 định nghĩa giá heo, ticker khô đậu IMF | skip: CONFLICT / shared render (data/agri-public-data.json, build_sector_public.py) |
+| F4, F5, F9 | skip: sector-cycle.js, peer-valuation.js, valuation-history-chart.js chung |
+| F11 chart hog_feed_ratio, feed_cost_vnd | skip: thêm chart mới cần duyệt |
+| F13 nét đứt tháng chưa hết | skip: đổi cách vẽ chart + tính BQ12T, rủi ro lệch số; để sau khi người dùng duyệt |
+| Tinh gọn livestock-policy, news, chain | skip: không rút chữ khi chưa đọc đủ |
+
+File trước -> sau: không đổi.
+Kiểm thử: không có thay đổi mã nên không cần node --check/pytest/Playwright mới.

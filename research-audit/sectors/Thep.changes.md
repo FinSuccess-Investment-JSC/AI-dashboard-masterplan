@@ -59,3 +59,12 @@ Không kiểm hình ảnh chi tiết toàn trang; spread HRC chưa thêm; bảng
 
 ## scorecard_after
 Nhất quán dữ liệu 10/20 (+2: CONFLICT được ghi rõ, 781/784 giải thích, kỳ cuối đúng; hai NSO/hai than chưa chốt). Logic kinh tế 14/20 (+1: bỏ nhân quả, note kiểm định). Insight 11/20 (không đổi). Tích hợp Bức tranh x Chu kỳ 11/20 (+5: source_chart 5/6 định vị được trong DOM; UI link chờ agent khác). Quant 6/10, Viz 4/5 (+1: đơn vị/spanGaps th-cn-16, T4-T6 hiện lại), Liên tab 4/5. Tổng 60/100.
+
+
+## Vòng 3
+
+- TH-12: skip một phần. Cần lọc báo cáo sau Q3 trong data/consensus-steel.js (dữ liệu dựng chung, không thuộc phạm vi). Đã sửa nhãn mốc vẽ ở `Thep/app/sector-consensus.js` (cùng thay đổi như XD-20).
+- TH-18, TH-19, TH-20, TH-02/03/04 (phần UI/engine): skip (catalyst-board, sector-cycle.js, valuation-history-chart.js, cycle_engine dùng chung; TH-18 cần nội dung mới).
+- TH-01/06/09: skip CONFLICT. Bảng th-60 hardcode: không chuyển sang sinh động (bảng doanh nghiệp, rủi ro mất số).
+- Builder chu kỳ steel: `--check` OK.
+- Kiểm thử: node --check OK; Playwright 1440x900 cổng 9131 trước/sau: 48 canvas, lỗi console/pageerror 0 -> 0.

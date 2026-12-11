@@ -498,7 +498,8 @@ function towerPane(p) {
   const LB = T.labelled || {}, own = k => LB[k] ? LB[k].rows : [], tot = k => own(k).reduce((a, r) => a + r[1], 0);
   const c1 = tableCard('vt-tw-owners-market', 'Toàn thị trường cuối 2019: ai sở hữu vị trí trạm?', ['Chủ sở hữu', 'Số vị trí trạm', 'Tỷ trọng toàn thị trường'], own('tower_owner_2019').map(r => [esc(r[0]), nf(r[1]), nf(r[1] / tot('tower_owner_2019') * 100, 1) + '%']), own('tower_owner_2019').map(r => r[3]), 'Đếm theo vị trí trạm (site); tỷ trọng tự tính');
   const tp = (S('ctr_towers')?.points || []).filter(x => fin(x[1]));
-  const c4 = tp.length > 1 ? chartCard({id: 'vt-tw-towers', title: 'CTR: số trạm sở hữu (trạm)', cats: tp.map(x => x[0]), series: [{name: 'Trạm sở hữu', color: COL[0], values: tp.map(x => x[1]), kind: 'bar'}], unit: 'trạm', digits: 0, native: 'bar', src: tp.map(x => x[3]), cadence: 'monthly', note: 'CTR công bố số trạm sở hữu, không công bố riêng số trạm đang khai thác'}) : null;
+  const rep = [...new Set(tp.filter(x => tp.filter(y => y[1] === x[1]).length > 1).map(x => nf(x[1])))];
+  const c4 = tp.length > 1 ? chartCard({id: 'vt-tw-towers', title: 'CTR: số trạm sở hữu (trạm)', cats: tp.map(x => x[0]), series: [{name: 'Trạm sở hữu', color: COL[0], values: tp.map(x => x[1]), kind: 'bar'}], unit: 'trạm', digits: 0, native: 'bar', src: tp.map(x => x[3]), cadence: 'monthly', note: 'CTR công bố số trạm sở hữu, không công bố riêng số trạm đang khai thác. Trục theo mốc công bố nên khoảng cách tháng không đều' + (rep.length ? '; ' + rep.join(', ') + ' là số làm tròn trong tin, không phải đo từng kỳ' : '')}) : null;
   const tn = (S('ctr_tenancy')?.points || []).filter(x => fin(x[1]));
   // Chart tỷ lệ thuê chung CTR bỏ 26/11/2026 theo yêu cầu người dùng (số vẫn nêu trong câu chốt đầu mục).
   const ct = (S('ctr_cotenant')?.points || []).filter(x => fin(x[1]));

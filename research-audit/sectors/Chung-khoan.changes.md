@@ -36,3 +36,7 @@ Không đánh giá được nội dung iframe (ngoài repo, có thể không t�
 
 ## scorecard_after
 26/100 (không đổi; không sửa gì nên không nâng điểm). Data 8, Logic 6, Insight 4, Tích hợp 0, Quant 4, Viz 2, Cross-tab 2.
+
+## Vòng 3
+
+Rà toàn bộ mục `fix:` trong HANDOFF_BACKLOG: mọi mục còn lại đều thuộc file dùng chung (site-navigation.js, valuation-backtest.js, research-layout.js, sector-cycle*, power-cycle*, power-backtest*, cycle_engine.py), cần dữ liệu mới (Wi ratio_ins, bank-ratios Q3/2026, tín dụng T9), hoặc cần người dùng quyết (CONFLICT nguồn, logic pha Điện T03, nguồn chân lý iframe, luận điểm F-16). Skip: cần người dùng/dữ liệu/file chung. Không sửa file, không đổi chart; không cần đo lại.

@@ -41,3 +41,7 @@ Không thu thập dữ liệu mới. Thị phần hk-t2 phụ thuộc obs Cục 
 
 ## scorecard_after (không nâng ở mục chưa sửa)
 Nhất quán dữ liệu 16/20 (P0 HK-01..04 sửa; HK-13/14 còn); Logic kinh tế 14/20 (nhãn role, ROE/P-B cùng cơ sở; pha khối lượng vs biên mới ghi limitation); Insight 11/20 (không đổi); Tích hợp 12/20 (source_chart đã khai, chờ builder/cycle-link); Quant 5/10; Viz 5/5 (fuel đủ lịch sử); Cross-tab 4/5. Tổng 67/100.
+
+## Vòng 3
+- Không có mục nào trong phạm vi sở hữu còn làm được: HK-10/11/13 (engine, định giá chung), HK-14 CONFLICT, HK-16..19 cần dữ liệu mới = skip. HK-15 đã xong ở đợt 2 (`fromFuel: '2018-01'`).
+- Kiểm thử: Playwright cổng 9146, chart 95 -> 95, lỗi console 0 -> 0; pytest test_aviation_policy, test_cycle_aviation đạt. Không đổi file.

@@ -56,3 +56,15 @@ Không QA thị giác chi tiết ngoài ảnh chụp; dữ liệu Brent WB vs EI
 
 ## scorecard_after
 Nhất quán dữ liệu 13/20 (DHB chỉ thêm cờ, chưa chuẩn hóa); Logic kinh tế 14/20 (sửa nhận định sản lượng, tương quan mức, đếm trùng); Insight 11/20 (không đổi); Tích hợp 11/20 (source_chart khai báo cho 7/8, chờ UI); Quant 6/10; Viz 4/5; Cross-tab 4/5 (nhãn nav đúng). Tổng 63/100 (trước 58).
+
+## Vòng 3 (11/12/2026)
+| Mục | Kết quả | Chi tiết |
+|---|---|---|
+| PB-F19 | done (nhánh sản lượng) | fertilizer.js output(): info của pb-30 và pb-33 nối động danh sách tháng có số bằng đúng tháng liền trước (urê: T10/2023, T11/2023; NPK: T1/2021, T1/2022), "chưa xác minh với nguồn". Không đổi dữ liệu, không đổi hình. Cờ giá WB (urea_wb ...) chưa gắn: cần sửa chart.js dùng chung |
+| PB-F21 | done | data/fertilizer/news.json: bullet DPM ghi "LNST hợp nhất khoảng 45 tỷ ... dashboard dùng LNST cổ đông mẹ nên số quý có thể khác"; rebuild build_fertilizer_news.py |
+| PB-F18 | skip | đổi cửa sổ lịch sử Brent là đổi chart, cần người quyết |
+| PB-F02, F03, F12, F15 | skip | file chung |
+| PB-F20 | skip | cần người dùng |
+Tệp: Phan-bon/app/fertilizer.js, data/fertilizer/news.json, data/fertilizer-news.js.
+Kiểm thử: node --check ok; pytest fertilizer (cycle + build) pass; Playwright (cổng 9143): 0 lỗi; canvas mt1 5, mt2 46, mt14 49, mt15 17; ghi chú lặp số hiện ở pb-30 và pb-33.
+Content log: chỉ thêm chữ; bullet news cũ "DPM: LNST khoảng 45 tỷ đồng (-81,2%)" khôi phục bằng git show HEAD:data/fertilizer/news.json.

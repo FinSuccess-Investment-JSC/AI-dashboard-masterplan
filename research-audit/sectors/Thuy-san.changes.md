@@ -35,3 +35,6 @@ Không QA trình duyệt. Thuy-san không có chart nên mapping dùng `actual_p
 
 ## scorecard_after (không đổi vì chưa sửa)
 Data consistency 11/20, Economic logic 13/20, Investment insight 12/20, Integration 9/20 (mapping đã soạn nhưng chưa vào UI), Quant 6/10, Viz 3/5, Cross-tab 3/5. Tổng 57/100.
+
+## Vòng 3
+- Thuy-san/index.html chỉ là trang chọn, không có app/. TS-01,05,07,08,09,14,17,19 đã xử lý ở Ca-tra/Tom (xem hai file đó). Vòng này chỉ thêm sửa data/seafood/news.json (feed_cost, F09 Ca-tra). TS-03/04 CONFLICT giữ; TS-02,06,11,12,15,18 là config/chung: skip. Không đo trình duyệt (xem Ca-tra.changes.md).

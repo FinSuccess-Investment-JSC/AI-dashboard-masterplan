@@ -64,3 +64,12 @@ Phạm vi sửa: `Tom/index.html`, `Tom/app/seafood-dashboard.js`, `seafood-fram
 | Viz | 4 | 4 | không đổi |
 | Cross-tab | 3 | 3 | T19 chưa |
 | Tổng | 53 | 58 | |
+
+## Vòng 3
+| Mục | Trạng thái | Lý do |
+|---|---|---|
+| T09-T11 thêm HTS 1605, bột cá, nối Cà Mau 2022-23 | skip: cần dữ liệu mới | chưa có chuỗi trong repo; không mock |
+| T02, T04 | skip | CONFLICT IMF/CBOT, FMC Q1-Q2 |
+| T14 | skip | analyst nhập qua sheet |
+| T01, T12, T13, T19 | skip | sector-cycle.js/seafood.py (chung) |
+Không có thay đổi file của Tom/. news.json chung (feed_cost) chỉ hiện ở Cá tra (lines: pang), Tôm không bị ảnh hưởng. Kiểm thử: pytest 12 passed; không chạy Playwright (cổng 9125 bị từ chối quyền).

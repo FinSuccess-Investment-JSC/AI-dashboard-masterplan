@@ -90,3 +90,17 @@ Id đã xác minh bằng Playwright (tồn tại trên DOM, thuộc `.majorpane[
 | Trình bày | 4 | 4 | Chưa kiểm trực quan chi tiết |
 | Cross-tab | 4 | 4 | Không đổi |
 | Tổng | 57 | 66 | |
+
+## Vòng 3
+
+| Mục | Kết quả | Ghi chú |
+|---|---|---|
+| DK-07 | done | Thêm chart "Giá khí nội địa cấp cho Phú Mỹ" (USD/MMBtu, tháng, 99/102 tháng có số, tháng thiếu để trống) ở mt2 Khí & LNG, đọc `window.GAS_SUPPLY` (data/gas-supply.js, bản tin PGV). Là chuỗi gốc của `pgv_gas_price`. Ghi chú nêu bản tin 2018-2019 không nói rõ Phú Mỹ. Chart mới, không đổi chart cũ |
+| DK-09 | done (kiểm, không sửa) | GAS 2026Q3: LNST 4.568,97 < LNST cổ đông mẹ 4.576,46 tỷ: lỗ của cổ đông thiểu số 7,5 tỷ; khớp nguồn VNDirect, `checks.is_recon` không báo GAS. Không phải lỗi dữ liệu |
+| DK-01/02 | skip: cần người dùng | CONFLICT crack/Dubai |
+| DK-05/10/12/14/15 | skip: file dùng chung/quyết định | sector-cycle.js, valuation-backtest.js, peer-valuation.js |
+| DK-13 mảng index.html | skip | fallback bị sector-runtime.js ghi đè |
+| Điều phối (oil build, research) | skip | scripts chung, ngoài phạm vi |
+
+File: `Dau-khi/app/gas-lng.js` (+13 dòng: hàm `chartDomPrice`, thêm vào danh sách build).
+Kiểm thử: node --check OK; pytest test_cycle_oil, test_oil_source_chart, test_oil_output (kết quả ở dòng trên); Playwright cổng 9124: lỗi console 0 / pageerror 0 trước và sau; số canvas/svg mỗi tab giữ nguyên (mt1 4, mt2 99, mt4 7, mt14 75, mt15 17); #chGasDomPrice render 102 nhãn, 99 điểm.

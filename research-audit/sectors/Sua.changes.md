@@ -58,3 +58,19 @@ Chưa mở bảng NSO gốc để xác nhận nhãn CPI; số hardcode chuỗi g
 | Viz | 3/5 | 3 | Không đổi |
 | Cross-tab | 3/5 | 4 | Nhãn P/E, CPI, 9T thống nhất |
 | Tổng | 57 | 65 | |
+
+## Vòng 3
+
+Kết quả: không có mục nào còn lại nằm trọn trong phạm vi sở hữu và không cần người dùng/dữ liệu mới/file chung. Không sửa file nào của trang.
+
+| Mục | Trạng thái |
+|---|---|
+| SUA-01, SUA-13 | skip: CONFLICT nguồn, giữ nguyên |
+| SUA-03/07/18, SUA-16 | skip: sector-cycle.js, cycle-link.js, valuation_*.py chung |
+| SUA-06, SUA-19 | skip: thêm chỉ số/mở lịch sử là đổi chart, chưa được duyệt |
+| SUA-14 | skip: cần analyst |
+| SUA-15 | skip: cần dữ liệu mới (xuất khẩu) |
+| SUA-20 chart mồ côi | skip: cần duyệt, không xóa |
+
+File trước -> sau: không đổi.
+Kiểm thử: không có thay đổi mã nên không cần node --check/pytest/Playwright mới.

@@ -52,3 +52,9 @@ Ghi chú: agent trước bị ngắt giữa chừng; phần đã đúng được
 - integration 7/20 (+2: source_chart cho 5/6 chỉ báo, liên kết hiện 4; chưa có chart quý mới).
 - quant 5/10, viz 3/5 (VT-20 nhưng trục hạng mục chưa đổi: giữ 3), cross_tab 3/5.
 - total 55.
+
+## Vòng 3
+- VT-21 (một phần, done): câu "gấp 20 lần ngưỡng một giấy phép" viết lại thành "còn toàn quốc hiện có 60.034 trạm (cộng gộp mọi giấy phép, không so trực tiếp với nghĩa vụ một giấy phép)": data/telecom/cs.json và data/telecom-policy.js (sửa cùng nội dung, cs.json là nguồn). Hằng chữ khóa SIM/quý 4/2026 vẫn trong JS (skip: cần nguồn có src).
+- VT-16 (một phần, done): note chart vt-tw-towers thêm "trục theo mốc công bố, khoảng cách tháng không đều" và tự liệt kê giá trị lặp (12.000) là số làm tròn trong tin; không đổi trục (Vien-thong/app/telecom-dashboard.js).
+- skip: VT-15 ARPU thô (định nghĩa gộp NSO/thuê bao chưa xác minh), VT-07/VT-12 CONFLICT, VT-09/VT-11 cần người, VT-02/03/04/13/14 file chung.
+- Kiểm thử: node --check đạt; Playwright cổng 9147, chart 77 -> 77, lỗi 0 -> 0; pytest test_telecom_policy, test_cycle_telecom đạt.

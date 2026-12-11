@@ -51,3 +51,13 @@ Sửa thêm: ngày "Kiểm:" trên chart công khai bị hiển thị "2-/-1/202
 - integration 12/20 (+4): 7/8 chỉ báo có source_chart, mapping; giao diện do agent khác.
 - quant 6/10, viz 3/5, cross_tab 3/5: không đổi (chưa sửa).
 - Tổng 62 (từ 52).
+
+
+## Vòng 3
+
+- F10: đã sửa ở bản chép Xay-dung/app/construction-dashboard.js (chPubInv dùng null, không `?? 0`); không cần thêm.
+- F05, F06, F09, F12: skip (sector-cycle.js, valuation-backtest, script/data định giá dùng chung).
+- F02 KPI lũy kế (CONFLICT wi vs public 17,111 vs 10,223), F07 NSO 142,7: skip, giữ nguyên.
+- F13: skip (không có chart tín dụng ở VLXD). F14 hub.json analysis_date: file dùng chung với Xây dựng, không sửa. F01 chart vốn NSNN ở tab Xi măng: skip (cần chart mới).
+- Builder chu kỳ construction_materials: `--check` OK.
+- File sửa: không có.

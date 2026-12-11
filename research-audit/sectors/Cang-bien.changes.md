@@ -60,3 +60,13 @@ Chưa xem ảnh chụp bằng mắt từng chart; chart chThroughput có giá tr
 | Trình bày (5) | 4 | 4 | không đổi |
 | Liên tab (5) | 2 | 3 | TEU 14% -> chuỗi 14/9/8 đồng bộ cg-02, chart, catalyst; kế hoạch 6T vs 9T còn |
 | Tổng | 45 | 57 | |
+
+## Vòng 3
+| Mục | Trạng thái | Lý do |
+|---|---|---|
+| F01 NK 01/2025 | skip: cần dữ liệu mới | không nội suy |
+| F08, F16 | skip: CONFLICT | SGP 481/385,12; DVP 460/273,6; XNK Q3 29,6% vs 35,7%: đã có chú thích, không chọn |
+| F15 catalyst-board / sector-assessment port.json | skip: cần người dùng | duyệt luận điểm |
+| F20 chBdi mã chết, chTrade thêm tổng/YoY | skip | thêm tổng vào chart xếp chồng sẽ đếm đôi; mã chết vô hại |
+| F02, F13, F14, F06, F07, F18 | skip | file chung (sector-cycle.js, valuation-backtest, research) |
+Không thay đổi file Cang-bien. Mapping port.json đã đúng chSea/cg-14 (lỗi nằm ở bảng mẫu LINK_DESIGN, ngoài phạm vi). Không chạy Playwright (quyền).

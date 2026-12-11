@@ -109,6 +109,18 @@ function chartBench() {
   paint();
 }
 
+/* Giá khí nội địa cấp cho CTNĐ Phú Mỹ (bản tin PGV/EVNGENCO3, tháng) — chuỗi gốc của chỉ báo pgv_gas_price ở tab Chu kỳ (DK-07). Tháng thiếu để trống. */
+function chartDomPrice() {
+  const GS = window.GAS_SUPPLY, recs = (GS?.records || []).filter(r => r.domestic_gas_price_usd_mmbtu != null); if (!recs.length) return;
+  const by = new Map(recs.map(r => [r.period, r.domestic_gas_price_usd_mmbtu])), ks = recs.map(r => r.period).sort();
+  const all = []; for (let y = +ks[0].slice(0, 4), m = +ks[0].slice(5); y + '-' + String(m).padStart(2, '0') <= ks.at(-1); m++) { if (m > 12) { m = 1; y++; } all.push(y + '-' + String(m).padStart(2, '0')); }
+  const card = mkCard('chGasDomPrice', {title: 'Giá khí nội địa cấp cho Phú Mỹ', h: 300, badge: 'USD/MMBtu',
+    note: 'Giá khí nội địa bình quân tháng theo bản tin PGV (EVNGENCO3). Bản tin 2018–2019 ghi "Giá khí" mà không nêu rõ Phú Mỹ. Tháng không có bản tin để trống, không nội suy. Là chuỗi gốc của chỉ báo giá khí nội địa ở tab Chu kỳ.',
+    src: link(recs.at(-1).source_url, 'PGV · bản tin nhà đầu tư (EVNGENCO3)')});
+  paintNoGap(card, all.map(LB.m), [{label: 'Giá khí nội địa (Phú Mỹ)', data: all.map(k => by.has(k) ? +by.get(k).toFixed(2) : null), color: COL.dom, w: 2.5, pr: 0, unit: 'USD/MMBtu', dig: 2}], {yTitle: 'USD/MMBtu', zero: true, digits: 1});
+  const k = ks.at(-1); setSub(card, `USD/MMBtu · mới nhất ${nf(by.get(k), 2)} (${LB.m(k)})`);
+}
+
 /* ================= C. NHU CẦU ================= */
 // 2.12: nhập khẩu nhóm hàng "khí đốt hóa lỏng" của Hải quan (lượng, kim ngạch, đơn giá) — kỳ thiếu không gộp quý/năm/TTM.
 function chartLpg() {
@@ -149,7 +161,7 @@ function chartLpg() {
 
 function build() {
   const safe = f => { try { f(); } catch (e) { console.error('[gas-lng]', f.name, e); } };
-  [chartLanded, chartPm3, chartBench, chartLpg].forEach(safe);
+  [chartLanded, chartPm3, chartDomPrice, chartBench, chartLpg].forEach(safe);
   window.dispatchEvent(new Event('oil:gas-lng'));
 }
 if (window.SectorBoot) SectorBoot.add(1592, build);

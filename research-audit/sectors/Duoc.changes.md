@@ -64,3 +64,7 @@ Worktree wt-research-audit, chưa commit. Tiếp nối agent trước bị ngắ
 - Quant 5 -> 5/10: không đổi (kiểm định giữ nguyên, chỉ sửa chữ giải thích).
 - Viz 3 -> 3/5; Cross-tab 2 -> 3/5 (link Chu kỳ -> chart gốc).
 - Tổng: 48 -> ~63.
+
+## Vòng 3
+- skip hết: PH-19 chStores gõ cứng trong index.html chạy trước script defer nạp pharma-care.js và data/pharma-care.js không có chuỗi trung tâm tiêm chủng, nên đổi sang đọc dữ liệu sẽ làm mất series (chưa làm). PH-04/06/07 CONFLICT hoặc cần đối chiếu Hải quan; PH-10/13/15/16/18 file chung.
+- Kiểm thử: Playwright cổng 9149, chart 113 -> 113, lỗi 0 -> 0; pytest test_pharma_care, test_cycle_pharma đạt. Không đổi file.

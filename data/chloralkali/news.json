@@ -282,7 +282,7 @@
     "a02",
     "a03"
    ],
-   "impact": "Biến số liên quan: giá điện sản xuất cấp 110 kV, chi phí điện trên mỗi tấn xút."
+   "impact": "Chiều bất lợi cho nhà sản xuất xút: giá điện bình quân +4,8% lên 2.103,1 đ/kWh từ 11/10/2024. Mức chuyển vào chi phí mỗi tấn xút chưa tính trong dữ liệu."
   },
   {
    "id": "e03",
@@ -366,7 +366,7 @@
    "article_ids": [
     "a06"
    ],
-   "impact": "Biến số liên quan: công suất xút nội địa, tiến độ giai đoạn 1."
+   "impact": "Chiều tăng cung: công suất thiết kế giai đoạn 1 là 151 nghìn t/năm sản phẩm, trong đó xút 50 nghìn t (bằng khoảng 21% công suất nội địa 240 nghìn t theo FPTS 6/2025), tổng vốn 12.000 tỷ đồng, 3 giai đoạn."
   },
   {
    "id": "e06",
@@ -422,7 +422,7 @@
    "article_ids": [
     "a08"
    ],
-   "impact": "Biến số liên quan: giá điện sản xuất cấp 110 kV, chi phí điện trên mỗi tấn xút."
+   "impact": "Chiều bất lợi cho nhà sản xuất xút: giá điện bình quân +4,8% lên 2.204,07 đ/kWh từ 10/5/2025. Mức chuyển vào chi phí mỗi tấn xút chưa tính trong dữ liệu."
   },
   {
    "id": "e08",
@@ -452,7 +452,7 @@
    "article_ids": [
     "a09"
    ],
-   "impact": "Biến số liên quan: giá xút nội địa, giá xuất khẩu xút Trung Quốc, lượng nhập khẩu."
+   "impact": "Mặt bằng giá để đối chiếu: xút lỏng nội địa 13.000-16.000 đ/kg (4T/2025); xút xuất khẩu Trung Quốc 325 USD/tấn quý I/2025, là giá trần nhập khẩu tham chiếu."
   },
   {
    "id": "e09",
@@ -542,7 +542,7 @@
    "article_ids": [
     "a12"
    ],
-   "impact": "Biến số liên quan: công suất xút giai đoạn 1A, tỷ lệ bao tiêu, tiến độ giải ngân."
+   "impact": "Chiều tăng cung: giai đoạn 1A thêm 50 nghìn t NaOH (khoảng 21% công suất nội địa 240 nghìn t theo FPTS), bao tiêu 50% công suất; giải ngân 724 tỷ đến hết 6/2025, kế hoạch quý III/2025 thêm 600 tỷ."
   },
   {
    "id": "e12",
@@ -819,7 +819,7 @@
    "article_ids": [
     "a24"
    ],
-   "impact": "Biến số liên quan: thời điểm vận hành Nghi Sơn, nguồn cung thiết bị điện phân."
+   "impact": "Chiều lùi tiến độ cung xút Nghi Sơn: giấy phép xuất khẩu thiết bị titan và lớp lót chống ăn mòn mất 3-6 tháng; mốc vận hành xem timeline Nghi Sơn ở tab Xút."
   },
   {
    "id": "e22",
@@ -847,7 +847,7 @@
    "article_ids": [
     "a25"
    ],
-   "impact": "Biến số liên quan: công suất xút CSV trong giai đoạn di dời."
+   "impact": "Chiều giảm cung tạm thời của CSV: cưỡng chế >82.300 m2 đất Tân Bình trong 15/7-31/12/2026, dừng sản xuất sau 15/8/2026; nhà máy thay thế Nhơn Trạch 100 nghìn t xút/năm (e13)."
   },
   {
    "id": "e23",
@@ -882,7 +882,7 @@
   },
   {
    "id": "e24",
-   "title": "CSV quý III/2026: doanh thu 814 tỷ (+60%), LNST 85 tỷ (+48%)",
+   "title": "CSV quý III/2026: doanh thu 814 tỷ (+60%), LNST cổ đông mẹ 85 tỷ (+48%)",
    "summary": "Doanh thu tăng chủ yếu nhờ giá bán H2SO4 (+289%), HCl (+72%) và phốt pho vàng của công ty con.",
    "new_information": "Biên gộp giảm từ 26% xuống 23%; 9T/2026 doanh thu ~2.130 tỷ, LNST 258 tỷ. Bài báo không nêu số liệu xút.",
    "key_figures": [
@@ -910,9 +910,9 @@
   },
   {
    "id": "e25",
-   "title": "DGC quý III/2026: LNST 506,7 tỷ, -37%; khai trường 25 tạm dừng",
+   "title": "DGC quý III/2026: LNST hợp nhất 506,7 tỷ, -37%; khai trường 25 tạm dừng",
    "summary": "Doanh thu quý III/2026 2.469,45 tỷ (-12,3%); biên gộp giảm từ 31,1% xuống 20,5%.",
-   "new_information": "Khai trường 25 dừng để cơ quan chức năng điều tra; DGC dùng hoàn toàn quặng nhập/mua ngoài. 9T/2026 LNST 1.369,4 tỷ (-45,9%), đạt 85,6% kế hoạch.",
+   "new_information": "Khai trường 25 dừng để cơ quan chức năng điều tra; DGC dùng hoàn toàn quặng nhập/mua ngoài. 9T/2026 LNST hợp nhất 1.369,4 tỷ (-45,9%), đạt 85,6% kế hoạch.",
    "key_figures": [
     "LNST Q3 506,68 tỷ (-37%)",
     "Biên gộp 20,5%",
@@ -961,7 +961,7 @@
     "a30",
     "a31"
    ],
-   "impact": "Biến số liên quan: giá điện sản xuất theo cấp điện áp, chi phí điện trên mỗi tấn xút."
+   "impact": "Chiều thuận cho nhà sản xuất xút: giá điện bình quân -2% còn 2.159,9 đ/kWh, hiệu lực 01/11/2026. Biểu giá sản xuất theo cấp điện áp mới, mức áp cho nhà máy xút chưa tính."
   },
   {
    "id": "e27",
@@ -989,7 +989,7 @@
    "article_ids": [
     "a32"
    ],
-   "impact": "Biến số liên quan: thời điểm xút Nghi Sơn ra thị trường."
+   "impact": "Chiều lùi mốc cung xút Nghi Sơn: toàn dự án sang quý I/2027, xút và PAC vận hành trước; công suất xút 50 nghìn t/năm giai đoạn 1A."
   }
  ],
  "topics": [

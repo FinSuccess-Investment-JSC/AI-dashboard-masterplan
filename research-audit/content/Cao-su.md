@@ -12,3 +12,6 @@ Không xóa chart/bảng nào. Chỉ chữ được viết lại (nhẹ hóa nh�
 | rubber.js (đã làm trước đó) mtdYoy, brief, KPI; cs-16 `sub` | YoY tháng đang chạy so tháng đầy đủ; cs-16 không nói VAT | CS-15, CS-16 | MTD so cùng số ngày đầu tháng năm trước; sub cs-16 thêm "RU gồm VAT 13%..." | xem git diff |
 
 Không có chữ/bảng nào bị bỏ hay chuyển vào tooltip.
+
+## Vòng 3
+| Cao-su/app/rubber-more.js info cs-52 | "... (vd T4/2026: 52,14 công bố, 71,72 tự tính) ... T8/2026 số in 641,47 là lỗi in, để trống." | CS-17 bỏ chữ cứng, sinh từ dữ liệu | cùng thẻ (aspGapNote); 641,47 còn ở data/rubber/dpr-monthly.json gaps | git diff HEAD -- Cao-su/app/rubber-more.js |

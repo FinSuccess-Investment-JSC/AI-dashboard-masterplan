@@ -53,3 +53,12 @@ Không mở được ảnh mức pixel để so sánh tinh; chỉ đo số chart
 | Viz | 4/5 | 4/5 | trục động (F14), nhưng pane mồ côi chưa xử lý |
 | Cross-tab | 3/5 | 3/5 | ba rổ chưa thống nhất |
 | Tổng | 55 | 62 | |
+
+
+## Vòng 3
+
+- Build lại chu kỳ kcn: đã có source_chart/transform_note trong data/cycle/kcn.json; `--check` OK.
+- F05, F07, F10, F17, F01 cờ outlier: skip (sector-cycle.js, valuation-history-chart.js dùng chung).
+- F12, CBRE Q3/2026, FDI 2023, FDI CBCT: skip CONFLICT, giữ nguyên.
+- F15, F16: skip (cần chủ sở hữu quyết). F01 chuỗi chế biến chế tạo theo tháng, F03: skip (cần dữ liệu mới / chart mới).
+- File sửa: không có.

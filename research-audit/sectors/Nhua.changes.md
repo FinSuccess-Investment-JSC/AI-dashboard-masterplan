@@ -64,3 +64,14 @@ Không xác minh bằng nguồn ngoài repo các số gõ cứng (Hải quan PDF
 | viz (5) | 3 | 3 | chưa thêm cột 10T/2025 |
 | crosstab (5) | 2 | 3 | Brent khác Dầu khí đã ghi chú ở chart |
 | Tổng | 52 | 58 | |
+
+## Vòng 3 (11/12/2026)
+Không đổi file. Các mục còn lại đều ngoài phạm vi hoặc cần người/dữ liệu:
+| Mục | Kết quả | Lý do |
+|---|---|---|
+| NH-06, 11, 12, 16, 17, 18 | skip | file chung (sector-cycle.js, sector-consensus.js, valuation-backtest.js, peer-valuation.js) |
+| NH-10 | skip | plastic.json do người dùng điền từ Google Sheet |
+| NH-04 | skip | CONFLICT Brent IMF vs Pink Sheet, cần người quyết |
+| NH-07, NH-13 | skip | cần dữ liệu mới / người xác minh |
+| Tinh gọn chữ (nh-t1/t2, insight 3.2, spk-law) | skip | đã xử lý các lặp số chắc chắn ở đợt 2; phần còn lại không chắc là không độc nhất |
+Kiểm thử: Playwright (cổng 9141): 0 lỗi; canvas mt1 4, mt2 9, mt14 43, mt15 17.

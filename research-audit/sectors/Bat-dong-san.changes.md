@@ -69,3 +69,15 @@ Không kiểm bằng mắt câu mới trong chart-insight; ảnh after chỉ ch�
 | Viz | 4 | 4 | FDI 2 -> 7/36 điểm; không đổi layout |
 | Cross-tab | 3 | 4 | tên tab cũ đã sửa |
 Tổng: 56 -> 62.
+
+
+## Vòng 3
+
+- RE-01/02/09: skip (cần sửa sector-cycle.js / SCHEMA 4-8 chỉ báo).
+- RE-04, RE-05: skip CONFLICT (WiData vs HNX; hai vintage GDP), giữ nguyên.
+- RE-10/12/20, RE-13: skip (sector-cycle.js, valuation-backtest.js dùng chung).
+- RE-16: skip (cần đối chiếu bản gốc CBRE, dữ liệu mới).
+- RE-18: skip (tin trễ cần dữ liệu mới).
+- Builder chu kỳ `re`: đã có source_chart/transform_note; `--check` OK, không cần chạy lại.
+- Tinh gọn chữ: không làm (không có chỗ details/tooltip an toàn).
+- File sửa: không có.

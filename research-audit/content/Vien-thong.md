@@ -10,3 +10,6 @@ Không xóa chart, bảng hay dữ liệu. Chỉ các thay đổi chữ sau:
 | telecom-dashboard.js, note chart vt-5g-coverage | `...các đợt công bố thực hiện có thể khác cách đo giữa nguồn` | Nói rõ cận trên và bước nhảy giữa các điểm (VT-12) | Câu mới bao gồm nội dung cũ | Chép lại câu cũ |
 
 Ứng viên tinh gọn khác trong audit (content_candidates: dataBrief lead, towerPane sublead, leadMarket, policy insight, next_check) KHÔNG đụng: cần người xác nhận, ưu tiên không bỏ chữ khi chưa chắc.
+
+## Vòng 3
+- Vị trí: data/telecom/cs.json và data/telecom-policy.js, insight "Mỗi giấy phép băng 5G...". Cũ: "trong khi cả nước đã có 60.034 trạm (gấp 20 lần ngưỡng một giấy phép) và phủ". Mới: "còn toàn quốc hiện có 60.034 trạm (cộng gộp mọi giấy phép, không so trực tiếp với nghĩa vụ một giấy phép) và phủ". Lý do: so tổng toàn quốc với nghĩa vụ một giấy phép gây hiểu sai. Số 60.034 và 3.000 vẫn còn. Khôi phục: git diff hai file.

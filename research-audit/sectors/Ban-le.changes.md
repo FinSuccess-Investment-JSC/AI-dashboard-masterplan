@@ -57,3 +57,8 @@ Không QA thị giác toàn trang ngoài ảnh before/after và chCredit; Tết 
 | Viz | 4/5 | 4/5 | trục chCredit hết bẹt, không thêm chart |
 | Chéo tab | 3/5 | 3/5 | rổ ghi rõ hơn nhưng vẫn 4 rổ |
 | Tổng | 55 | 66 | |
+
+## Vòng 3
+- Sửa đơn vị `tourists` (data/retail-public-data.json|js, dùng chung Bia/Nhua/O-to-xe-may/Sua): 16 điểm 2018-01..2019-05 ở đơn vị triệu (1,43) nhân 1000 thành nghìn lượt (1.430,2), khớp đơn vị khai báo và các tháng sau. Chỉ đổi thang đơn vị, không thêm/bớt điểm. Bia đã có vá runtime cùng điều kiện (value<10) nên không bị nhân đôi. Lưu ý: nếu job refresh dựng lại file từ nguồn NSO cũ, lỗi thang có thể quay lại (builder không nằm trong phạm vi).
+- skip: household_deposits lệch cơ sở với retail-wi-data (7,19 vs 9,32): CONFLICT nguồn. BL-05 P/B, BL-06, BL-09 PNJ Q4/2025: CONFLICT/cần quyết. BL-07/10/13/14 và universe_notes: file chung hoặc cần điều phối. BL-15: không dọn code chết khi chưa hỏi người dùng.
+- Kiểm thử: Playwright cổng 9145, chart 84 -> 84, lỗi console 0 -> 0; pytest test_cycle_retail, test_retail_policy đạt.

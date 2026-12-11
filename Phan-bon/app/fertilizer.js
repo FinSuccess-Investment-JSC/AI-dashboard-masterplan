@@ -323,7 +323,9 @@ function capacity(p, id, name, prods) {
 function output(p, k, name, id, hid, yid, color) {
   const info = 'Sản lượng sản phẩm công nghiệp chủ yếu do Cục Thống kê công bố hằng tháng. Tháng gần nhất là số ước tính; số sơ bộ của tháng trước thay số ước tính khi có biểu tháng sau. Tháng không có số để trống.';
   const lc = name.replace(/^Phân/, 'phân'), o = last(k), M = +o.date.slice(5), y = +o.date.slice(0, 4);
-  const pn = panel('·', `Sản lượng ${lc} năm nay cao hay thấp hơn các năm trước?`), a = card(id, `Sản lượng ${lc} — so cùng tháng`, {sub: 'nghìn tấn', source: SRC.nso, info});
+  // Tháng có số bằng đúng tháng liền trước (nghi lặp số) đọc từ chính chuỗi, không cứng trong chữ.
+  const rp = recs(k).filter((r, i, A) => i && fin(r.value) && A[i - 1].value === r.value && +r.date.slice(5, 7) === (+A[i - 1].date.slice(5, 7) % 12) + 1).map(r => mL(r.date));
+  const pn = panel('·', `Sản lượng ${lc} năm nay cao hay thấp hơn các năm trước?`), a = card(id, `Sản lượng ${lc} — so cùng tháng`, {sub: 'nghìn tấn', source: SRC.nso, info: info + (rp.length ? ` Tháng có số bằng đúng tháng liền trước (nghi lặp số, chưa xác minh với nguồn): ${rp.join(', ')}.` : '')});
   // Lũy kế: năm thiếu một tháng thì để trống.
   const c = card(yid, `Sản lượng ${lc} lũy kế ${M} tháng đầu năm`, {sub: 'nghìn tấn', source: SRC.nso, info: `Cộng tháng 1 đến tháng ${M} của từng năm. Năm thiếu số một tháng thì để trống, không ước lượng.`});
   pn.append(a.el, c.el, heat(hid, `Sản lượng ${lc} tăng giảm bao nhiêu so cùng kỳ, từng tháng`, '% · sản lượng so cùng tháng năm trước', k, lastYears(k, 3), SRC.nso)); p.append(pn);
