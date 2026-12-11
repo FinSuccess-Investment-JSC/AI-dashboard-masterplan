@@ -1,0 +1,25 @@
+# Bảng thuật ngữ chuẩn (đợt 2, 11/12/2026)
+
+Phạm vi: Chu kỳ (25 ngành + Điện), Sector-Intelligence (SI, tuần), Backtest định giá (`data/valuation-backtest`), Hub. Nguồn lệch: `CROSS_SECTOR_TERMS.draft.md`, `terms.findings.json`. Quy ước: không gộp số của các module khác nhau; chỉ chuẩn hóa tên và ghi rõ công thức.
+
+| Thuật ngữ | Định nghĩa chuẩn | SI | Chu kỳ | Backtest định giá | Còn khác, vì sao |
+|---|---|---|---|---|---|
+| Relative Strength | Luôn ghi kèm [tần suất, vũ trụ N, trọng số, cửa sổ, benchmark] | 3 thứ, gọi riêng: "Hạng relative return N tuần" (bộ lọc, mặc định 13W), "Điểm RS tổ hợp" 0-100 (percentile 4/13/26/52W, 0,25/0,35/0,25/0,15, cố định so VN-Index), "Z sức mạnh" (derived, EMA) | "Đường RS" = tỷ số rổ/VN-Index gốc 100 | "RS 12-1" tháng, 24 ngành, cap-weight, bỏ tháng cuối, log | Khác tần suất/vũ trụ/trọng số nên hạng không so được giữa module. Chưa gộp (T09, T10) |
+| Excess Return | Chuẩn: R_ngành − R_VN-Index (điểm %), cùng cửa sổ, cùng cơ sở giá | Không dùng: SI dùng "relative return" dạng TỶ SỐ (1+r_s)/(1+r_b)−1, hiển thị %, KPI/tooltip ghi rõ | Hiệu số điểm % (`sector-cycle-core.js`) | Hiệu net NAV điểm % | SI vẫn là tỷ số vì rs_score, quadrant (buffer 1%), tín hiệu và backtest SI đều dựng trên nó; đổi công thức phải dựng lại toàn bộ `data/sector-intel` và backtest, chưa làm (Q-11 CONFLICT với SPEC mục 5). `RS 12-1` là hiệu log, không gọi excess |
+| Earnings Momentum | Tách "Operating momentum" (g3, d của chỉ báo vận hành, tháng) và "Earnings confirmation" (LNST cổ đông mẹ yoy, quý) | "Điểm cơ bản (tăng trưởng, quý)" = percentile tăng trưởng doanh thu, LNST, biên gộp; không gộp vào RS/MF/Breadth | Operating momentum (g3, d); Điện có "B xác nhận lợi nhuận" >= 70% mã | Không có | 3 khái niệm khác nhau, chưa đổi tên ở Chu kỳ/Điện (ngoài phạm vi SI) |
+| Liquidity | "Đủ điều kiện" = median GTGD khớp lệnh 13 tuần >= 0,2 tỷ (SI) | ADTV >= 0,2 tỷ, 13 tuần | median 60 phiên >= 1 tỷ | median 60 phiên >= 1 tỷ | Ngưỡng khác vì SI cần 28 ngành tuần, rổ nhỏ (T08) |
+| Market Breadth | % mã trên MA10/MA40 và % mã vượt benchmark 13W, tuần, >= 3 mã (chỉ SI). Tab SI tên "Độ rộng thị trường" | Có (br_score, pct_ma10/40, pct_out_13); thêm "% ngành trên MA" ở cấp thị trường | Không có | `breadth: null` | Không thêm chart ở module khác |
+| Valuation Percentile | Chuẩn = Backtest (PIT, cap, 60 tháng trước t, không gồm t) | "P/E điều hòa EW, chưa PIT"; percentile 260 tuần GỒM tuần t, min 104 quan sát; chỉ mã P/E>0; nhãn "có thể lệch tab Định giá" | Chart mã: P/E vendor, trung vị 5 năm (bỏ P/E>60) | Σ vốn hóa/ΣLNST TTM, đủ 60/60, PIT | 3 định nghĩa tồn tại song song; SI chưa đọc percentile PIT (cần dữ liệu ngành khớp mã). Tín hiệu "Định giá căng" ở SI gắn "(P/E chưa PIT)" (T07) |
+| Cycle Phase | 4 pha Phục hồi/Mở rộng/Giảm tốc/Suy giảm (+ Ổn định, Chưa rõ) từ chỉ báo vận hành, tháng | KHÔNG dùng chữ pha. SI dùng "trạng thái giá tương đối": Dẫn dắt (Leading), RS cải thiện (Improving), RS suy yếu (Weakening), Tụt hậu (Lagging), tuần | Pha vận hành; "cải thiện/suy yếu" = nhóm (Phục hồi+Mở rộng)/(Giảm tốc+Suy giảm) | Không có | Hai khái niệm khác bản chất (giá tương đối tuần vs đà vận hành tháng), đã thêm tiền tố "RS" ở SI để không trùng (T06) |
+| Leading Indicator | "Dẫn dắt" chỉ khi kiểm định lag đạt (Chu kỳ) | Dùng "Dẫn dắt (Leading)" chỉ cho trạng thái luân chuyển giá; không phải chỉ báo dẫn dắt | role dẫn dắt/đồng thời là giả thuyết, kiểm lại bằng Newey-West + Holm | Không có | Cùng chữ "Dẫn dắt" nhưng khác nghĩa; giữ cặp "Dẫn dắt (Leading)" ở SI theo bản Việt hóa, tooltip phân biệt |
+| Forward Return | Ghi [horizon, mốc vào, phí, benchmark] | 1/4/13/26 tuần, mốc vào tuần kế tiếp (`fwd_exec`), phí 25+15 bps, relative return tỷ số | post 1/3/6 tháng, không phí | 1/3/6/12/24 tháng, phí 0,15+0,15+0,1% | Khác chân trời, chưa thống nhất (T13, ngoài phạm vi SI) |
+| Benchmark | Mặc định VN-Index giá | VN-Index chỉ số giá (mặc định) hoặc EW ngành tùy chọn; rổ ngành dùng giá điều chỉnh adClose, không gọi "price return thuần" | VN-Index giá | VN-Index giá | Chưa có VNAllshare/total return (T02, T15). Điểm RS tổ hợp và quadrant luôn VN-Index, không đổi theo bộ lọc benchmark |
+| Data freshness | Hiện kỳ cuối của từng nguồn | Tuần hoàn chỉnh cuối (W49), SI weekly, "cập nhật" ở đầu trang | asof của chỉ báo vận hành 2026-09..11 | Tháng cuối | Trộn kỳ giữa module, chưa có cờ cũ thống nhất (T12) |
+
+## Nhãn bắt buộc cạnh bảng xếp hạng (T10)
+Hàm `SI.rankTag()` (`Sector-Intelligence/app/si-core.js`) sinh: `tuần · N ngành · EW|FF-CW · cửa sổ · so benchmark`, gắn vào tooltip ô số "Dẫn đầu/Yếu nhất/Biên độ", "Điểm RS tổ hợp cao nhất" và phụ đề chart Hạng sức mạnh (OV01, RS02).
+
+## Chưa làm, vì sao
+- Đổi Excess SI sang hiệu điểm %: cần dựng lại `data/sector-intel` và backtest; điểm số/ngưỡng/tín hiệu hiện hành dựa trên tỷ số. Chưa kiểm tái lập offline nên không đổi (CONFLICT Q-11).
+- SI đọc percentile PIT của Backtest: cần dữ liệu ngành khớp rổ; chưa có.
+- Cờ mismatch "price return" ở `build_sector_smoothing_backtest.py:609,673` (ngoài sở hữu): handoff.

@@ -6,9 +6,9 @@
   const QTXT = {ov: 'Ngành nào đang dẫn dắt, dòng tiền đi đâu và thị trường đang luân chuyển thế nào?', rs: 'Ngành nào mạnh hơn thị trường và sức mạnh đó đang tăng hay giảm?', mf: 'Dòng tiền và thanh khoản đang dịch chuyển giữa các ngành ra sao?', rot: 'Mỗi ngành đang ở pha nào của chu kỳ luân chuyển?', br: 'Sức mạnh có lan rộng trong từng ngành hay chỉ vài mã kéo?', fv: 'Định giá và nền tảng cơ bản của từng ngành đang ở đâu so với lịch sử?', bt: 'Điểm số và tín hiệu này đã từng có sức dự báo hay chưa?'};
   const INTRO = {
     ov: 'Bảy chart chính: ngành nào đang mạnh lên, dòng tiền đi đâu, thị trường rộng hay hẹp và đang luân chuyển thế nào.',
-    rs: 'Sức mạnh tương đối: lợi suất ngành trừ lợi suất benchmark, hạng, điểm RS, và tín hiệu thăm dò.',
+    rs: 'Sức mạnh tương đối: relative return (tỷ số so benchmark), hạng theo cửa sổ, điểm RS tổ hợp 4/13/26/52W và tín hiệu thăm dò.',
     mf: 'Dòng tiền: thị phần thanh khoản, thay đổi thị phần, GTGD tương đối, vòng quay và khối ngoại.',
-    rot: 'Luân chuyển: trạng thái Leading / Improving / Weakening / Lagging và thời gian ở mỗi trạng thái.',
+    rot: 'Luân chuyển (theo giá tương đối, tuần): Dẫn dắt (Leading) / RS cải thiện (Improving) / RS suy yếu (Weakening) / Tụt hậu (Lagging); khác pha vận hành của tab Chu kỳ.',
     br: 'Độ rộng: tỷ lệ mã trên MA10/MA40, vượt benchmark và điểm tổng hợp độ rộng.',
     fv: 'Định giá và nền tảng cơ bản: P/E, P/B, percentile lịch sử, tăng trưởng doanh thu và lợi nhuận quý.',
     bt: 'Backtest định lượng của các điểm số và tín hiệu: chỉ mang tính nghiên cứu, đã trừ chi phí khi ghi rõ.'
@@ -216,7 +216,7 @@
     const li = (k, v, title) => `<li${title ? ` title="${esc(title)}"` : ''}><span class="k">${k}</span><span class="v">${v}</span></li>`;
     const top = rel.length ? rel.slice().sort((a, b) => b[1] - a[1])[0] : null, up = rel.filter(x => x[1] > 0).length, wk = (SI.weeks[t] || '').replace(/^(\d{4})-W(\d+)$/, 'T$2/$1');
     const html = li('Số ngành theo dõi', `${SI.sectors.length}<small>ngành</small>`, 'Ngành trong bộ lọc hiện tại: ' + SI.pool().length)
-      + (top ? li(`Dẫn đầu ${SI.state.win}W`, `${esc(SI.label(top[0]))}<em>${top[1] > 0 ? '+' : ''}${nf(top[1], 1)} đ.%</em>`, 'Relative return ' + SI.state.win + 'W so với ' + SI.benchName()) : '')
+      + (top ? li(`Dẫn đầu ${SI.state.win}W`, `${esc(SI.label(top[0]))}<em>${top[1] > 0 ? '+' : ''}${nf(top[1], 1)}%</em>`, 'Relative return ' + SI.state.win + 'W so với ' + SI.benchName() + ' (tỷ số, không phải hiệu điểm %)') : '')
       + (rel.length ? li(`Vượt ${esc(SI.benchName().replace(/ \(.*/, ''))}`, `${nf(up / rel.length * 100, 0)}<small>% ngành</small><em>${SI.state.win}W</em>`) : '')
       + li('Tuần mới nhất', `${esc(wk)}`);
     let ul = band.querySelector('.cl-id');

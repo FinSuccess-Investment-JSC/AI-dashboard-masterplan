@@ -44,7 +44,7 @@
       return out.slice(0, 2);
     },
     turn: function (c) {
-      var st = c.S.rot_h2, N = {L: 'Leading', W: 'Weakening', G: 'Lagging', I: 'Improving'}, out = [];
+      var st = c.S.rot_h2, N = {L: 'Dẫn dắt (Leading)', W: 'RS suy yếu (Weakening)', G: 'Tụt hậu (Lagging)', I: 'RS cải thiện (Improving)'}, out = [];
       var ev = [];
       c.keys.forEach(function (k) {
         for (var j = c.L; j > c.L - 3 && j >= 1; j--) { var a = at(st, k, j - 1), b = at(st, k, j); if (a && b && a !== b) { ev.push({k: k, a: a, b: b, j: j}); break; } }
