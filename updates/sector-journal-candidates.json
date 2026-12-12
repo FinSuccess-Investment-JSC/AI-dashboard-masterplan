@@ -548,6 +548,33 @@
     }
    ],
    "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Dau-khi",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "eia-steo",
+     "name": "EIA Short-Term Energy Outlook",
+     "url": "https://www.eia.gov/outlooks/steo/"
+    },
+    {
+     "id": "opec-momr",
+     "name": "OPEC Monthly Oil Market Report",
+     "url": "https://www.opec.org/opec_web/en/publications/338.htm"
+    },
+    {
+     "id": "iea-omr",
+     "name": "IEA Oil Market Report",
+     "url": "https://www.iea.org/topics/oil-market-report"
+    },
+    {
+     "id": "opecplus",
+     "name": "Quyết định sản lượng OPEC+ (họp JMMC/ministerial)",
+     "url": "https://www.opec.org/opec_web/en/press_room/28.htm"
+    }
+   ],
+   "found": "2026-12-12T09:10+07:00"
   }
  ]
 }
