@@ -162,5 +162,12 @@ html[data-theme="dark"] :is(svg,.chart,.ct-svg) [stroke="#861C52" i]{stroke:#D25
 /* Ảnh chia sẻ luôn bản sáng */
 html[data-theme="dark"] .fs-share-modal,html[data-theme="dark"] .shotcard{--navy:#1D2678;--ink:#303540;--muted:#596272;--blue:#2938A8;--card:#fff;--line:#E5E7F0;color:#303540}
 html[data-theme="dark"] .shotcard{background:#fff!important}
+/* Thắng luật :is(.tabs button…) có độ ưu tiên cao của brand.css (Stock) */
+html[data-theme="dark"] body .majortabs .majortabbtn:not(#fs-x){color:#A9B1D6!important}
+html[data-theme="dark"] body .majortabs .majortabbtn:not(#fs-x):hover{background:#2A2A2A!important;color:#fff!important}
+html[data-theme="dark"] body .majortabs .majortabbtn:not(#fs-x):is(.active,[aria-selected="true"]){background:#59C5C8!important;color:#0F1624!important}
+/* Nút nổi sắp xếp chart (chart-arrange.js) */
+html[data-theme="dark"] :is(.fs-arr-reset,.fs-arr-toggle){background:#161616!important;border-color:#2A2A2A!important;color:#59C5C8!important;box-shadow:0 4px 16px rgba(0,0,0,.5)!important}
+html[data-theme="dark"] :is(.fs-arr-reset,.fs-arr-toggle):hover{background:#2A2A2A!important;color:#fff!important}
 }
 @media print{html[data-theme="dark"] body{background:#fff!important;color:#303540}}
