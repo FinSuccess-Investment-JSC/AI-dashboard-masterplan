@@ -155,10 +155,10 @@
 @media (prefers-reduced-motion:reduce){.eco-sec *{transition:none!important}}
 
 /* ===== Chế độ tối (chỉ áp khi data-theme=dark) ===== */
-html[data-theme="dark"]{--ink2:#D4D4D4}
+html[data-theme="dark"]{--ink2:#A9B1D6}
 /* Bản đồ hệ sinh thái (eco-*) */
-html[data-theme="dark"] .eco-h h3{color:#F5F5F5}
-html[data-theme="dark"] .eco-colh{border-bottom-color:#2A2A2A;color:#B3BDFF}
+html[data-theme="dark"] .eco-h h3{color:#F3F5FF}
+html[data-theme="dark"] .eco-colh{border-bottom-color:#2A2A2A;color:#8FB0FF}
 html[data-theme="dark"] :is(.eco-grid>.eco-n,.eco-sub,.eco-lg,.eco-std,.eco-tab,.eco-bm-body,.eco-g.std,.eco-c,.eco-cash-b.ccc,.eco-pop){background:#1F1F1F!important;border-color:#2A2A2A!important}
 html[data-theme="dark"] .eco-lg[aria-pressed=false]{background:#161616!important}
 html[data-theme="dark"] .eco-n.raw,html[data-theme="dark"] .eco-frame,html[data-theme="dark"] .eco-mgmt,html[data-theme="dark"] .eco-ent,html[data-theme="dark"] .eco-box{background:#1A1A1A!important;border-color:#2A2A2A!important}
@@ -166,14 +166,14 @@ html[data-theme="dark"] .eco-n.imp{background:#102A2B!important;border-color:#1F
 html[data-theme="dark"] .eco-n.exp{background:#1F1A38!important;border-color:#3A3066!important}
 html[data-theme="dark"] .eco-n.dist{background:#1A2040!important;border-color:#2C3670!important}
 html[data-theme="dark"] .eco-n.user{background:#2938A8!important;border-color:#2938A8!important}
-html[data-theme="dark"] .eco-n.raw .eco-c,html[data-theme="dark"] .eco-sub .eco-c,html[data-theme="dark"] .eco-var,html[data-theme="dark"] .eco-pop-w i{background:#26306b!important;border-color:#33407a!important;color:#E3E7FF!important}
+html[data-theme="dark"] .eco-n.raw .eco-c,html[data-theme="dark"] .eco-sub .eco-c,html[data-theme="dark"] .eco-var,html[data-theme="dark"] .eco-pop-w i{background:#26306b!important;border-color:#33407a!important;color:#F3F5FF!important}
 html[data-theme="dark"] .eco-n.user .eco-c{background:rgba(255,255,255,.14)!important;color:#fff!important}
-html[data-theme="dark"] :is(.eco-nt,.eco-lg,.eco-std,.eco-tab,.eco-ent-h b,.eco-pop-t b,.eco-fact2 b,.eco-formula,.eco-cash-b){color:#F5F5F5!important}
+html[data-theme="dark"] :is(.eco-nt,.eco-lg,.eco-std,.eco-tab,.eco-ent-h b,.eco-pop-t b,.eco-fact2 b,.eco-formula,.eco-cash-b){color:#F3F5FF!important}
 html[data-theme="dark"] .eco-n.user .eco-nt{color:#fff!important}
 html[data-theme="dark"] :is(.eco-ns,.eco-c,.eco-ent-t,.eco-pop-n,.eco-pop-t span,.eco-pop-w,.eco-mt,.eco-rep-l,.eco-fact2 .eco-u,.eco-fact2 .eco-l,.eco-fs,.eco-cs.eco-o .eco-c,.eco-tk.un){color:#B8B8B8!important}
 html[data-theme="dark"] .eco-tk.un{background:#2A2A2A!important;border-color:#3A3A3A!important}
 html[data-theme="dark"] .eco-tab.on{background:#2938A8!important;color:#fff!important;border-color:#2938A8!important}
-html[data-theme="dark"] .eco-tab span{background:#26306b;color:#E3E7FF}
+html[data-theme="dark"] .eco-tab span{background:#26306b;color:#F3F5FF}
 html[data-theme="dark"] .eco-tab.on span{background:#fff;color:#2938A8}
 html[data-theme="dark"] .eco-g{background:#102A2B;color:#7fd6d9}
 html[data-theme="dark"] .eco-g.gacp{background:#14281D;color:#7FE0B0}
@@ -183,27 +183,27 @@ html[data-theme="dark"] .eco-fk,html[data-theme="dark"] .eco-eq{color:#59C5C8}
 html[data-theme="dark"] .eco-cash-b.inv{background:#1A2040}html[data-theme="dark"] .eco-cash-b.rec{background:#222B5E}html[data-theme="dark"] .eco-cash-b.pay{background:#102A2B}
 html[data-theme="dark"] .eco-cash-b.ccc{color:#59C5C8!important}
 /* Chăm sóc / thị trường / đấu thầu / sản xuất (inline CSS trong pharma-*.js) */
-html[data-theme="dark"] #pharma-care :is(.pc-nav a,.pc-kpi,.pc-seg button){background:#1F1F1F!important;border-color:#2A2A2A!important;color:#F5F5F5}
+html[data-theme="dark"] #pharma-care :is(.pc-nav a,.pc-kpi,.pc-seg button){background:#1F1F1F!important;border-color:#2A2A2A!important;color:#F3F5FF}
 html[data-theme="dark"] #pharma-care .pc-seg{border-color:#2A2A2A}
 html[data-theme="dark"] #pharma-care .pc-seg button[aria-pressed="true"]{background:#2938A8!important;color:#fff}
 html[data-theme="dark"] #pharma-care :is(.pc-kpi .l,.pc-kpi .s,.pc-kpi .v i,.pc-brief){color:#A3A3A3!important}
-html[data-theme="dark"] #pharma-care :is(.pc-kpi .v,.pc-bl,.pc-bl .r,.pc-bl span){color:#F5F5F5!important}
-html[data-theme="dark"] #pharma-care .pc-kpi .d{color:#B3BDFF}
+html[data-theme="dark"] #pharma-care :is(.pc-kpi .v,.pc-bl,.pc-bl .r,.pc-bl span){color:#F3F5FF!important}
+html[data-theme="dark"] #pharma-care .pc-kpi .d{color:#8FB0FF}
 html[data-theme="dark"] :is(#pharma-care .pc-bl .t,#pharma-market .pm-track,#pharma-tender .pm-track){background:#2A2A2A}
-html[data-theme="dark"] :is(#pharma-market,#pharma-tender) :is(.pm-bl>span,.pm-cr,.pm-sub,.pm-heat th[scope=row]){color:#F5F5F5!important}
+html[data-theme="dark"] :is(#pharma-market,#pharma-tender) :is(.pm-bl>span,.pm-cr,.pm-sub,.pm-heat th[scope=row]){color:#F3F5FF!important}
 html[data-theme="dark"] :is(#pharma-market,#pharma-tender) :is(.pm-cr.pm-ch,.pm-leg,.pm-heat th){color:#A3A3A3!important}
-html[data-theme="dark"] #pharma-market .pm-up{color:#8FA0FF}html[data-theme="dark"] #pharma-market .pm-dn{color:#F08A93}
-html[data-theme="dark"] #pharma-tender .pm-hit{background:#1F1F1F;color:#F5F5F5}
+html[data-theme="dark"] #pharma-market .pm-up{color:#8FB0FF}html[data-theme="dark"] #pharma-market .pm-dn{color:#F08A93}
+html[data-theme="dark"] #pharma-tender .pm-hit{background:#1F1F1F;color:#F3F5FF}
 html[data-theme="dark"] #pharma-tender .pm-hit:hover,html[data-theme="dark"] #pharma-tender .pm-hit[aria-pressed="true"]{background:#26306b}
 html[data-theme="dark"] #pharma-tender .pm-hits{border-color:#2A2A2A}
-html[data-theme="dark"] #pharma-tender .pm-search input{background:#161616;color:#F5F5F5;border-color:#2A2A2A}
+html[data-theme="dark"] #pharma-tender .pm-search input{background:#161616;color:#F3F5FF;border-color:#2A2A2A}
 html[data-theme="dark"] #pharma-tender .pm-heat td.na{background:#2A2A2A;color:#8A8A8A}
-html[data-theme="dark"] :is(.pr-chips,.pr-seg){--ink2:#D4D4D4}
+html[data-theme="dark"] :is(.pr-chips,.pr-seg){--ink2:#A9B1D6}
 html[data-theme="dark"] :is(.eco-sec,.eco-sec[data-update-kind],.eco-gc){background:#161616!important;border-color:#2A2A2A!important;border-top-color:#2A2A2A!important}
-html[data-theme="dark"] .eco-box-h{color:#F5F5F5!important}
+html[data-theme="dark"] .eco-box-h{color:#F3F5FF!important}
 html[data-theme="dark"] .eco-brow,html[data-theme="dark"] .eco-brow span{color:#C8C8C8!important}
-html[data-theme="dark"] .eco-gc-t,html[data-theme="dark"] .eco-gr-t{color:#F5F5F5!important}
+html[data-theme="dark"] .eco-gc-t,html[data-theme="dark"] .eco-gr-t{color:#F3F5FF!important}
 html[data-theme="dark"] .eco-gc-d{color:#B8B8B8!important}
-html[data-theme="dark"] .eco-gc-m,html[data-theme="dark"] .eco-ar{color:#B3BDFF!important}
+html[data-theme="dark"] .eco-gc-m,html[data-theme="dark"] .eco-ar{color:#8FB0FF!important}
 html[data-theme="dark"] :is(.eco-gr-s,.eco-gr-h,.eco-bnote){color:#A3A3A3!important}
 html[data-theme="dark"] .eco-gc-h{background:transparent}

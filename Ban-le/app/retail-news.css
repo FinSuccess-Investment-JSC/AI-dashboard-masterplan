@@ -65,13 +65,22 @@
 }
 #rt-news .pn-impact { color: var(--pn-navy); font-size: .85rem; font-weight: 600; }
 #rt-news .pn-widen { margin: .3rem 0 .6rem; border: 1px solid var(--pn-navy); background: #fff; color: var(--pn-navy); border-radius: 999px; padding: .35rem .9rem; font-weight: 700; }
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] #rt-news{--pn-navy:#8997D6;--pn-border:#2A2A2A;--pn-muted:#A9B1D6;color:#A9B1D6}
+:root[data-theme=dark] #rt-news .pn-featured,:root[data-theme=dark] #rt-news .pn-feed,:root[data-theme=dark] #rt-news .pn-sidebar-section{background:#161616}
+:root[data-theme=dark] #rt-news .pn-lead{background:#1F1F1F}
+:root[data-theme=dark] #rt-news button:focus-visible,:root[data-theme=dark] #rt-news summary:focus-visible,:root[data-theme=dark] #rt-news a:focus-visible{outline:2px solid #8997D6}
+:root[data-theme=dark] #rt-news .pn-controls input,:root[data-theme=dark] #rt-news .pn-controls select,:root[data-theme=dark] #rt-news button{background:#161616}
+:root[data-theme=dark] #rt-news .pn-detail{background:#1F1F1F}
+:root[data-theme=dark] #rt-news .pn-dialog{color:#A9B1D6}
+:root[data-theme=dark] #rt-news .pn-widen{background:#161616}
 
 /* Chế độ tối: tin Bán lẻ */
-html[data-theme="dark"] #rt-news{--pn-navy:#B3BDFF;--pn-border:#2A2A2A;--pn-muted:#A3A3A3;color:#F5F5F5}
+html[data-theme="dark"] #rt-news{--pn-navy:#8FB0FF;--pn-border:#2A2A2A;--pn-muted:#A3A3A3;color:#F3F5FF}
 html[data-theme="dark"] #rt-news :is(.pn-featured,.pn-feed,.pn-sidebar-section){background:#161616!important;border-color:#2A2A2A!important}
 html[data-theme="dark"] #rt-news .pn-lead{background:#1F1F1F!important}
 html[data-theme="dark"] #rt-news .pn-detail{background:#1F1F1F!important}
-html[data-theme="dark"] #rt-news :is(.pn-pills,.pn-detail,.pn-controls,.pn-feed) button{background:#1F1F1F;color:#F5F5F5;border-color:#2A2A2A}
+html[data-theme="dark"] #rt-news :is(.pn-pills,.pn-detail,.pn-controls,.pn-feed) button{background:#1F1F1F;color:#F3F5FF;border-color:#2A2A2A}
 html[data-theme="dark"] #rt-news .pn-pills button[aria-pressed="true"]{background:#2938A8;color:#fff}
 html[data-theme="dark"] #rt-news :is(.pn-meta,.pn-impact){color:#A3A3A3!important}
-html[data-theme="dark"] #rt-news :is(.pn-impact,.pn-row summary strong){color:#B3BDFF!important}
+html[data-theme="dark"] #rt-news :is(.pn-impact,.pn-row summary strong){color:#8FB0FF!important}

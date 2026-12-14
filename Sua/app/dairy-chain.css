@@ -1,0 +1,112 @@
+/* Sữa · sua-01 Chuỗi giá trị (dairy-chain.js), cùng khung "Bản đồ ngành" của Điện (power-overview.css .vm-*).
+   Không dùng color-mix(): công cụ xuất ảnh không đọc được; màu nền tính sẵn trong JS. */
+.dvc{--ink:var(--fs-ink,#1a1f36);--mut:var(--fs-muted,#6b7390);--ln:var(--fs-line,#d6dbe8);position:relative;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+.dvc *{box-sizing:border-box}
+[data-tip]{cursor:help}
+/* hàng chú giải luồng + chọn mã */
+.dvm-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.dvm-ctl button{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--card,#fff);color:#3b4256;border-radius:8px;padding:5px 10px;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+.dvm-ctl button small{font-weight:500;color:var(--mut)}
+.dvm-ctl button[data-layer][aria-pressed=false]{opacity:.45}
+.dvm-ctl i{display:inline-block;width:22px;height:0;border-top:3px solid #5b6378}
+.dvm-k-val{border-top:3px dashed #7a3fa0!important}.dvm-k-rel{border-top:3px dotted #8c6a2e!important}
+.dvm-ctl .dvm-reset{border:1px dashed #c9cfdd;background:transparent;color:var(--mut);border-radius:999px;padding:4px 11px;font-size:11.5px}
+.dvm-ctl .dvm-reset:hover{background:#f1f3fb}
+.dvm-sel{margin-left:auto;display:flex;align-items:center;gap:4px}
+.dvm-sel small{font-size:11px;color:var(--mut);margin-right:4px}
+.dvm-ctl .dvm-sel button{padding:4px 10px;border-radius:999px;font-size:11.5px}
+.dvm-ctl .dvm-sel button[aria-pressed=true]{background:#2938A8;border-color:#2938A8;color:#fff}
+/* sơ đồ */
+.dvm-wrap{position:relative}
+.dvm-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.dvm-svg{display:block;max-width:none;font-family:Inter,system-ui,sans-serif}
+.dvm-svg text{font-family:Inter,system-ui,sans-serif}
+.dvm-n{cursor:pointer;outline:none}
+.dvm-n rect{stroke-width:1.5}
+.dvm-n:hover>rect,.dvm-n:focus-visible>rect{stroke-width:2.4;filter:drop-shadow(0 2px 4px rgba(29,38,120,.16))}
+.dvm-dist>rect,.dvm-dist:hover>rect{stroke-width:1.2;filter:none}
+.dvm-t{font-weight:600;font-size:12px;fill:#1a1f36}
+.dvm-v{font-weight:700;font-size:12px;fill:#1D2678;font-variant-numeric:tabular-nums}
+.dvm-v.dvm-na{fill:#9aa3b5;font-weight:600}
+.dvm-s{font-weight:500;font-size:10.5px;fill:#6b7390}
+.dvm-b{font-weight:700;fill:#4a5168}
+.dvm-col{font-weight:700;font-size:10.5px;fill:#7a8399;text-anchor:middle;letter-spacing:.05em;text-transform:uppercase}
+.dvm-chip text{font-weight:700;font-size:9.5px}
+.dvm-chip{cursor:help}
+.dvm-e{fill:none}
+.dvm-e-phy{stroke:#5b6378;stroke-width:2}
+.dvm-e-val{stroke:#7a3fa0;stroke-width:1.7;stroke-dasharray:6 4}
+.dvm-e-rel{stroke:#8c6a2e;stroke-width:1.7;stroke-dasharray:2 3}
+.dvm-lab{font-weight:500;font-size:10.5px}
+.dvm-lab-val{fill:#7a3fa0}.dvm-lab-rel{fill:#6e5323}
+.dvm-seg{cursor:pointer}.dvm-segt{font-weight:700;font-size:9.5px;fill:#fff}
+/* lớp bật/tắt và làm nổi */
+.dvm-n,.dvm-e,.dvm-lab,.dvm-seg{transition:opacity .18s ease}
+.dvm-off-phy .dvm-e-phy{opacity:.08}
+.dvm-off-val .dvm-e-val,.dvm-off-val .dvm-val,.dvm-off-val .dvm-lab-val{opacity:.08}
+.dvm-off-rel .dvm-e-rel,.dvm-off-rel .dvm-rel,.dvm-off-rel .dvm-lab-rel{opacity:.08}
+.dvm-focus .dvm-n:not(.hl):not(.dvm-dist),.dvm-focus .dvm-e:not(.hl),.dvm-focus .dvm-lab,.dvm-focus .dvm-seg:not(.hl){opacity:.22}
+.dvm-focus .dvm-n.hl>rect{stroke-width:2.6}
+/* ô diễn giải khi bấm */
+.dvm-detail{margin-top:8px;padding:10px 12px;border-radius:10px;background:#f3f5fb;font-size:12.5px;line-height:1.5;min-height:40px}
+.dvm-detail .muted{color:var(--mut)}
+.dvm-dh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border-left:4px solid #2938A8;padding-left:8px;margin-bottom:4px}
+.dvm-dh b{font-size:13.5px;color:#1D2678}.dvm-dh span{color:#3b4256;font-weight:600}
+.dvm-dl{color:#4a5168;font-size:12px}.dvm-dl a{color:#2938A8}
+.dvm-rel{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.dvm-rel em{font-style:normal;border:1px solid #c9cfdd;border-radius:6px;padding:1px 7px;background:#fff;font-size:11.5px}
+/* tầng C: 3 panel */
+.dvm-panels{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:12px}
+.dvm-panels>section{border:1px solid #e3e7f2;border-radius:10px;padding:10px 12px;min-width:0;background:var(--card,#fff)}
+.dvm-panels h5{margin:0 0 8px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#7a8399}
+.dvm-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px}
+.dvm-tile{min-width:0;display:flex;flex-direction:column}
+.dvm-tile .dl{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dvm-tile b{font-size:15px;font-weight:700;color:#1D2678;font-variant-numeric:tabular-nums;line-height:1.25}
+.dvm-tile b i{font-style:normal;font-size:10px;font-weight:500;color:var(--mut);margin-left:2px}
+.dvm-tile b.dvm-na,.dvm-na{color:#9aa3b5;font-weight:600}
+.dvm-pad{padding:8px 0}
+.dvm-yoy{font-size:10px;color:var(--mut);font-weight:600}.dvm-yoy.up{color:#1f8f62}.dvm-yoy.dn{color:#c0392b}
+.dvm-spk{display:block;width:100%;height:24px;margin-top:2px}
+.dvm-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}
+.dvm-tabs button{border:1px solid #d6dbe8;background:#fff;border-radius:999px;padding:2px 9px;font:600 11px Inter,system-ui,sans-serif;color:#3b4256;cursor:pointer}
+.dvm-tabs button[aria-pressed=true]{background:#2938A8;border-color:#2938A8;color:#fff}
+.dvm-bub{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
+.dvm-bb{cursor:help}.dvm-bt{font-weight:700;font-size:10px}.dvm-bt2{font-weight:600;font-size:9.5px}
+.dvm-lg{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:10.5px;color:#3b4256;margin-top:2px}
+.dvm-lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:0}
+.dvm-cap{font-size:10px;color:var(--mut);margin-top:4px}
+@media (max-width:1100px){.dvm-panels{grid-template-columns:1fr}.dvm-sel{margin-left:0}}
+/* tooltip */
+.dvc-tip{position:absolute;z-index:20;max-width:300px;background:#fff;border:1px solid #d6dbe8;border-radius:10px;box-shadow:0 6px 20px rgba(29,38,120,.18);padding:8px 10px;font-size:11.5px;line-height:1.45;color:#303540}
+.dvc-tip>b{display:block;color:#1D2678;font-size:12px}
+.dvc-tip .v{font-weight:700;font-size:13px;margin:2px 0}.dvc-tip .v i{font-style:normal;font-weight:500;color:#6b7390;font-size:11px}
+.dvc-tip .up{color:#1f8f62}.dvc-tip .dn{color:#c0392b}
+.dvc-tip dl{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin:4px 0 0}
+.dvc-tip dt{color:#7a8399}.dvc-tip dd{margin:0}.dvc-tip a{color:#2938A8}
+/* dòng nguồn chân card */
+.dvc-src{margin-top:10px;font-size:11px;color:#6b7390;line-height:1.55}
+.dvc-src>b{margin-right:4px;color:#3b4256}
+.dvc-src>span{display:block}
+.dvc-src em{font-style:normal;font-weight:700;color:#4a5168;margin-right:6px}
+.dvc-src a{color:#2938A8}
+:root[data-theme=dark] .dvm-n>rect{fill:var(--card,#141a33)}
+:root[data-theme=dark] .dvm-detail{background:#1b2150}
+@media (prefers-reduced-motion:reduce){.dvm-n,.dvm-e,.dvm-lab,.dvm-seg{transition:none}}
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .dvc-h b{background:#161616}
+html[data-theme="dark"] .dvc-pill rect{stroke:#2A2A2A}
+html[data-theme="dark"] .dvc-pill text{fill:#F3F5FF}
+html[data-theme="dark"] .dvc-pill[data-tip] rect{fill:#1F1F1F}
+html[data-theme="dark"] .dvc-na{background:#1F1F1F}
+html[data-theme="dark"] .dvc-mark em{color:#F3F5FF}
+html[data-theme="dark"] .dvc-yoy.up,html[data-theme="dark"] .dvc-tip .up{color:#4FD69C}
+html[data-theme="dark"] .dvc-yoy.dn,html[data-theme="dark"] .dvc-tip .dn{color:#FF7A8A}
+html[data-theme="dark"] .dvc-ctry u{background:#1F1F1F}
+html[data-theme="dark"] .dvc-prod li{border-top:1px solid #2A2A2A}
+html[data-theme="dark"] .dvc-g{background:#1F1F1F}
+html[data-theme="dark"] .dvc-cp{border-top:1px solid #2A2A2A}
+html[data-theme="dark"] .dvc-tabs button,html[data-theme="dark"] .dvc-sel button{background:#161616}
+html[data-theme="dark"] .dvc-tip{background:#161616;border:1px solid #2A2A2A}
+html[data-theme="dark"] .dvc-tip>b{color:#F3F5FF}
+html[data-theme="dark"] .dvc-tip a{color:#8FB6FF}

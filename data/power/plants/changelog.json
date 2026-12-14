@@ -1,0 +1,4993 @@
+{
+ "about": "Nhật ký áp dụng lớp dữ liệu đã xác minh (verified/*.json) khi dựng; sinh tự động, không sửa tay.",
+ "redirects": {
+  "thuy-dien-zahung-hydro": "thuy-dien-za-hung-hydro",
+  "dien-gio-7a-ninh-thuan-wind": "dien-gio-7a-wind",
+  "dien-mat-troi-ha-do-ninh-phuoc-solar": "dien-mat-troi-infra-1-sp-infra-1-ninh-phuoc-solar",
+  "nhiet-dien-thu-duc-coal": "nhiet-dien-thu-duc-oil",
+  "hau-giang-lee-man-power-station-coal": "nhiet-dien-lee-man-hau-giang-coal"
+ },
+ "actions": [
+  {
+   "action_id": "HY-OP01",
+   "file": "hydro.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "HY11"
+   ],
+   "reason": "Bổ sung MW, tỉnh (Bắc Quang, Hà Giang cũ), năm vận hành, chủ tài sản; giữ sở hữu HJS.",
+   "before": {
+    "name": "Thủy điện Nậm An",
+    "type": "hydro",
+    "status": "op",
+    "mw": null,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": null,
+    "lat": null,
+    "lon": null,
+    "owner": null,
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "HJS",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "thuy-dien-nam-an-hydro",
+   "after": {
+    "name": "Thủy điện Nậm An",
+    "type": "hydro",
+    "status": "op",
+    "mw": 6,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2012",
+    "prov": "Hà Giang",
+    "lat": null,
+    "lon": null,
+    "owner": "CTCP Thủy điện Nậm Mu",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "HJS",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Tọa độ chưa xác minh."
+   },
+   "changed": [
+    "cod",
+    "mw",
+    "note",
+    "owner",
+    "prov"
+   ]
+  },
+  {
+   "action_id": "HY-OP02",
+   "file": "hydro.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "HY10",
+    "HY23"
+   ],
+   "reason": "Bổ sung 9,3 MW và COD 5/2003 (khác ngày hòa lưới đầu 8/3/2003).",
+   "before": {
+    "name": "Thủy điện Nà Lơi",
+    "type": "hydro",
+    "status": "op",
+    "mw": null,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Điện Biên",
+    "lat": 21.440278,
+    "lon": 103.045278,
+    "owner": null,
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "SJD",
+      "pct": 100.0,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "thuy-dien-na-loi-hydro",
+   "after": {
+    "name": "Thủy điện Nà Lơi",
+    "type": "hydro",
+    "status": "op",
+    "mw": 9.3,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2003-05",
+    "prov": "Điện Biên",
+    "lat": 21.440278,
+    "lon": 103.045278,
+    "owner": "CTCP Thủy điện Cần Đơn",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "SJD",
+      "pct": 100.0,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "changed": [
+    "cod",
+    "mw",
+    "owner"
+   ]
+  },
+  {
+   "action_id": "HY-OP03",
+   "file": "hydro.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "HY10",
+    "HY23"
+   ],
+   "reason": "Bổ sung 8,1 MW, năm vận hành 2002.",
+   "before": {
+    "name": "Thủy điện Ry Ninh II",
+    "type": "hydro",
+    "status": "op",
+    "mw": null,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Gia Lai",
+    "lat": 14.21298,
+    "lon": 107.81376,
+    "owner": null,
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "SJD",
+      "pct": 100.0,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "thuy-dien-ry-ninh-ii-hydro",
+   "after": {
+    "name": "Thủy điện Ry Ninh II",
+    "type": "hydro",
+    "status": "op",
+    "mw": 8.1,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2002",
+    "prov": "Gia Lai",
+    "lat": 14.21298,
+    "lon": 107.81376,
+    "owner": "CTCP Thủy điện Cần Đơn",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "SJD",
+      "pct": 100.0,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "changed": [
+    "cod",
+    "mw",
+    "owner"
+   ]
+  },
+  {
+   "action_id": "HY-OP04",
+   "file": "hydro.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "HY12",
+    "HY13"
+   ],
+   "reason": "Bổ sung 5,4 MW; COD giữ trống.",
+   "before": {
+    "name": "Thủy điện Hạ Sông Pha 1",
+    "type": "hydro",
+    "status": "op",
+    "mw": null,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Ninh Thuận",
+    "lat": 11.82839,
+    "lon": 108.69062,
+    "owner": "CTCP Thủy điện Hạ Sông Pha",
+    "operator": null,
+    "fuel": "sông Pha",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "DNH",
+      "pct": 70.0,
+      "rel": "subsidiary",
+      "via": "CTCP Thủy điện Hạ Sông Pha"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "thuy-dien-ha-song-pha-1-hydro",
+   "after": {
+    "name": "Thủy điện Hạ Sông Pha 1",
+    "type": "hydro",
+    "status": "op",
+    "mw": 5.4,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Ninh Thuận",
+    "lat": 11.82839,
+    "lon": 108.69062,
+    "owner": "CTCP Thủy điện Hạ Sông Pha",
+    "operator": null,
+    "fuel": "sông Pha",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "DNH",
+      "pct": 70.0,
+      "rel": "subsidiary",
+      "via": "CTCP Thủy điện Hạ Sông Pha"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "changed": [
+    "mw"
+   ]
+  },
+  {
+   "action_id": "HY-OP05",
+   "file": "hydro.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "HY12",
+    "HY13"
+   ],
+   "reason": "Bổ sung 5,1 MW; không lấy dự kiến 11/2014 làm COD.",
+   "before": {
+    "name": "Thủy điện Hạ Sông Pha 2",
+    "type": "hydro",
+    "status": "op",
+    "mw": null,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Ninh Thuận",
+    "lat": 11.83204,
+    "lon": 108.70817,
+    "owner": "CTCP Thủy điện Hạ Sông Pha",
+    "operator": null,
+    "fuel": "sông Pha",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "DNH",
+      "pct": 70.0,
+      "rel": "subsidiary",
+      "via": "CTCP Thủy điện Hạ Sông Pha"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "thuy-dien-ha-song-pha-2-hydro",
+   "after": {
+    "name": "Thủy điện Hạ Sông Pha 2",
+    "type": "hydro",
+    "status": "op",
+    "mw": 5.1,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Ninh Thuận",
+    "lat": 11.83204,
+    "lon": 108.70817,
+    "owner": "CTCP Thủy điện Hạ Sông Pha",
+    "operator": null,
+    "fuel": "sông Pha",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "DNH",
+      "pct": 70.0,
+      "rel": "subsidiary",
+      "via": "CTCP Thủy điện Hạ Sông Pha"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "changed": [
+    "mw"
+   ]
+  },
+  {
+   "action_id": "HY-OP06",
+   "file": "hydro.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "HY03",
+    "HY_GEO_1193927744"
+   ],
+   "reason": "Cấp toàn nhà máy: 150 → 225 MW; dòng OSM 'Thác Mơ MR' không thành bản ghi riêng.",
+   "before": {
+    "name": "Thủy điện Thác Mơ",
+    "type": "hydro",
+    "status": "op",
+    "mw": 150.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 1995,
+    "prov": "Bình Phước",
+    "lat": 11.85886,
+    "lon": 107.01404,
+    "owner": null,
+    "operator": "Công ty CP Thủy điện Thác Mơ",
+    "fuel": "sông Bé",
+    "ppa": "Hợp đồng Qc + thị trường điện",
+    "role": null,
+    "owners": [
+     {
+      "t": "REE",
+      "pct": 42.63,
+      "rel": "associate",
+      "via": "CTCP Thủy điện Thác Mơ (TMP)"
+     },
+     {
+      "t": "TMP",
+      "pct": 100.0,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "thuy-dien-thac-mo-hydro",
+   "after": {
+    "name": "Thủy điện Thác Mơ",
+    "type": "hydro",
+    "status": "op",
+    "mw": 225,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 1995,
+    "prov": "Bình Phước",
+    "lat": 11.85886,
+    "lon": 107.01404,
+    "owner": null,
+    "operator": "Công ty CP Thủy điện Thác Mơ",
+    "fuel": "sông Bé",
+    "ppa": "Hợp đồng Qc + thị trường điện",
+    "role": null,
+    "owners": [
+     {
+      "t": "REE",
+      "pct": 42.63,
+      "rel": "associate",
+      "via": "CTCP Thủy điện Thác Mơ (TMP)"
+     },
+     {
+      "t": "TMP",
+      "pct": 100.0,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "225 MW gồm 150 MW gốc (1995) và 75 MW mở rộng (7/2017)."
+   },
+   "changed": [
+    "mw",
+    "note"
+   ]
+  },
+  {
+   "action_id": "HY-OP07",
+   "file": "hydro.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "HY07"
+   ],
+   "reason": "Sửa tên sai loại (là thủy điện 18 MW); giữ id để không đứt liên kết.",
+   "before": {
+    "name": "Điện mặt trời Krông Nô 3",
+    "type": "hydro",
+    "status": "op",
+    "mw": 18.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2016",
+    "prov": "Đắk Lắk",
+    "lat": 12.21122,
+    "lon": 108.284,
+    "owner": null,
+    "operator": "Trungnam Group",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "dien-mat-troi-krong-no-3-hydro",
+   "after": {
+    "name": "Thủy điện Krông Nô 3",
+    "type": "hydro",
+    "status": "op",
+    "mw": 18.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2016",
+    "prov": "Đắk Lắk",
+    "lat": 12.21122,
+    "lon": 108.284,
+    "owner": null,
+    "operator": "Trungnam Group",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "changed": [
+    "name"
+   ]
+  },
+  {
+   "action_id": "HY-OP08",
+   "file": "hydro.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "HY01"
+   ],
+   "reason": "Thêm phần mở rộng đã hoàn thành; tỉnh/tọa độ/COD chưa có bằng chứng.",
+   "before": null,
+   "created": "thuy-dien-ialy-mo-rong-hydro",
+   "id": "thuy-dien-ialy-mo-rong-hydro",
+   "after": {
+    "name": "Thủy điện Ialy mở rộng",
+    "type": "hydro",
+    "status": "op",
+    "mw": 360,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": null,
+    "lat": null,
+    "lon": null,
+    "owner": "EVN",
+    "operator": "Công ty Thủy điện Ialy",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Phần mở rộng 360 MW, cộng riêng với Ialy 720 MW (tổng 1.080 MW). Chưa xác định tỉnh và tọa độ."
+   },
+   "changed": [
+    "evn",
+    "mw",
+    "name",
+    "note",
+    "operator",
+    "owner",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "HY-OP09",
+   "file": "hydro.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "HY01",
+    "HY02",
+    "HY_GEO_1455073469"
+   ],
+   "reason": "Thêm phần mở rộng; dòng OSM reserved way/1455073469 cho tọa độ.",
+   "before": null,
+   "created": "thuy-dien-hoa-binh-mo-rong-hydro",
+   "id": "thuy-dien-hoa-binh-mo-rong-hydro",
+   "after": {
+    "name": "Thủy điện Hòa Bình mở rộng",
+    "type": "hydro",
+    "status": "op",
+    "mw": 480,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2025",
+    "prov": "Hòa Bình",
+    "lat": 20.8116955,
+    "lon": 105.3309228,
+    "owner": "EVN",
+    "operator": "Công ty Thủy điện Hòa Bình",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Phần mở rộng 480 MW, cộng riêng với Hòa Bình 1.920 MW (tổng 2.400 MW)."
+   },
+   "changed": [
+    "cod",
+    "evn",
+    "lat",
+    "lon",
+    "mw",
+    "name",
+    "note",
+    "operator",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "HY-OP10",
+   "file": "hydro.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "HY04",
+    "HY18",
+    "HY_GEO_1395534242"
+   ],
+   "reason": "Thêm bậc trên còn thiếu.",
+   "before": null,
+   "created": "thuy-dien-dak-r-tih-bac-tren-hydro",
+   "id": "thuy-dien-dak-r-tih-bac-tren-hydro",
+   "after": {
+    "name": "Thủy điện Đắk R’Tih bậc trên",
+    "type": "hydro",
+    "status": "op",
+    "mw": 82,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Đắk Nông",
+    "lat": 11.9458857,
+    "lon": 107.6599135,
+    "owner": "CTCP Thủy điện Đắk R’Tih",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Bậc trên 82 MW; cùng bậc dưới 62 MW tạo tổng 144 MW."
+   },
+   "changed": [
+    "evn",
+    "lat",
+    "lon",
+    "mw",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "HY-OP10b",
+   "file": "hydro.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "HY04"
+   ],
+   "reason": "Ghi rõ đây là bậc dưới 62 MW; MW giữ nguyên.",
+   "before": {
+    "name": "Thủy điện Đăk R'Tíh 2",
+    "type": "hydro",
+    "status": "op",
+    "mw": 62.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Đắk Nông",
+    "lat": 11.91335,
+    "lon": 107.67196,
+    "owner": null,
+    "operator": "Công ty CP Thủy điện Dakr’tih",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "thuy-dien-dak-r-tih-2-hydro",
+   "after": {
+    "name": "Thủy điện Đăk R'Tíh 2",
+    "type": "hydro",
+    "status": "op",
+    "mw": 62.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Đắk Nông",
+    "lat": 11.91335,
+    "lon": 107.67196,
+    "owner": null,
+    "operator": "Công ty CP Thủy điện Dakr’tih",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "changed": []
+  },
+  {
+   "action_id": "HY-OP11",
+   "file": "hydro.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "HY05",
+    "HY_GEO_827889687"
+   ],
+   "reason": "Thêm nhà máy bị bỏ do trùng tên gốc.",
+   "before": null,
+   "created": "thuy-dien-serepok-4-hydro",
+   "id": "thuy-dien-serepok-4-hydro",
+   "after": {
+    "name": "Thủy điện Srêpốk 4",
+    "type": "hydro",
+    "status": "op",
+    "mw": 80,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Đắk Lắk",
+    "lat": 12.8082477,
+    "lon": 107.855762,
+    "owner": "CTCP Đầu tư và Phát triển điện Đại Hải",
+    "operator": "Chi nhánh CTCP Đầu tư và Phát triển điện Đại Hải",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Khác nhà máy Srêpốk 4A 64 MW."
+   },
+   "changed": [
+    "evn",
+    "lat",
+    "lon",
+    "mw",
+    "name",
+    "note",
+    "operator",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "HY-OP12",
+   "file": "hydro.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "HY06",
+    "HY07",
+    "HY_GEO_1318145130"
+   ],
+   "reason": "Thêm nhà máy bị bỏ do trùng tên gốc với Krông Nô 3.",
+   "before": null,
+   "created": "thuy-dien-krong-no-2-hydro",
+   "id": "thuy-dien-krong-no-2-hydro",
+   "after": {
+    "name": "Thủy điện Krông Nô 2",
+    "type": "hydro",
+    "status": "op",
+    "mw": 30,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Đắk Lắk",
+    "lat": 12.2308042,
+    "lon": 108.342226,
+    "owner": null,
+    "operator": "Trungnam Group",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Tỉnh gán theo vị trí điểm nhà máy (dự án trải Lâm Đồng và Đắk Lắk)."
+   },
+   "changed": [
+    "evn",
+    "lat",
+    "lon",
+    "mw",
+    "name",
+    "note",
+    "operator",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "HY-OP13",
+   "file": "hydro.json",
+   "op": "merge",
+   "status": "apply",
+   "sources": [
+    "HY09",
+    "HY_GEO_624211580",
+    "HY_GEO_624211586"
+   ],
+   "reason": "Hai dòng 30 MW là cùng nhà máy. Giữ id có sở hữu HDG.",
+   "before": {
+    "name": "Thủy điện Za Hưng",
+    "type": "hydro",
+    "status": "op",
+    "mw": 30,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2009,
+    "prov": "Quảng Nam",
+    "lat": 15.85988,
+    "lon": 107.65375,
+    "owner": "CTCP Za Hưng",
+    "operator": null,
+    "fuel": null,
+    "ppa": "Biểu giá chi phí tránh được",
+    "role": null,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 51.75,
+      "rel": "subsidiary",
+      "via": "CTCP Za Hưng"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "thuy-dien-za-hung-hydro",
+   "merged": "thuy-dien-zahung-hydro",
+   "after": {
+    "name": "Thủy điện Za Hưng",
+    "type": "hydro",
+    "status": "op",
+    "mw": 30,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2009,
+    "prov": "Quảng Nam",
+    "lat": 15.8476793,
+    "lon": 107.6538082,
+    "owner": "CTCP Za Hưng",
+    "operator": "Công ty cổ phần Tập đoàn Za Hưng",
+    "fuel": null,
+    "ppa": "Biểu giá chi phí tránh được",
+    "role": null,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 51.75,
+      "rel": "subsidiary",
+      "via": "CTCP Za Hưng"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Tọa độ là nhà máy (way 624211580); way 624211586 là đập."
+   },
+   "changed": [
+    "lat",
+    "lon",
+    "note",
+    "operator"
+   ]
+  },
+  {
+   "action_id": "HY-OP14a",
+   "file": "hydro.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "HY08"
+   ],
+   "reason": "Bỏ cộng trùng 59 + 55; parent giữ hồ sơ nhưng không cộng.",
+   "before": {
+    "name": "Thủy điện Nhạn Hạc",
+    "type": "hydro",
+    "status": "op",
+    "mw": 59,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2018,
+    "prov": "Nghệ An",
+    "lat": null,
+    "lon": null,
+    "owner": "CTCP Za Hưng",
+    "operator": null,
+    "fuel": null,
+    "ppa": "Biểu giá chi phí tránh được",
+    "role": null,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 51.8,
+      "rel": "subsidiary",
+      "via": "CTCP Za Hưng"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "thuy-dien-nhan-hac-hydro",
+   "after": {
+    "name": "Thủy điện Nhạn Hạc",
+    "type": "hydro",
+    "status": "op",
+    "mw": 59,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2018,
+    "prov": "Nghệ An",
+    "lat": 19.5547,
+    "lon": 104.9725,
+    "owner": "CTCP Za Hưng",
+    "operator": null,
+    "fuel": null,
+    "ppa": "Biểu giá chi phí tránh được",
+    "role": null,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 51.8,
+      "rel": "subsidiary",
+      "via": "CTCP Za Hưng"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": false,
+    "count_note": "Tổng 59 MW = Nhạn Hạc A 55 MW + Nhạn Hạc B 4 MW (cộng theo từng bậc).",
+    "parent": null,
+    "note": null
+   },
+   "changed": [
+    "count",
+    "count_note",
+    "lat",
+    "lon"
+   ]
+  },
+  {
+   "action_id": "HY-OP14b",
+   "file": "hydro.json",
+   "op": "component",
+   "status": "apply",
+   "sources": [
+    "HY08"
+   ],
+   "reason": "Bậc A được cộng; chuyển sở hữu HDG từ parent sang để giữ MW quy đổi.",
+   "before": {
+    "name": "thủy điện Nhạn Hạc A",
+    "type": "hydro",
+    "status": "op",
+    "mw": 55.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Nghệ An",
+    "lat": 19.55475,
+    "lon": 104.97251,
+    "owner": null,
+    "operator": "Công ty cổ phần Tập đoàn Za Hưng",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "thuy-dien-nhan-hac-a-hydro",
+   "after": {
+    "name": "Thủy điện Nhạn Hạc A",
+    "type": "hydro",
+    "status": "op",
+    "mw": 55.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Nghệ An",
+    "lat": 19.55475,
+    "lon": 104.97251,
+    "owner": "CTCP Za Hưng",
+    "operator": "Công ty cổ phần Tập đoàn Za Hưng",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 51.8,
+      "rel": "subsidiary",
+      "via": "CTCP Za Hưng"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": "thuy-dien-nhan-hac-hydro",
+    "note": "Bậc A 55 MW của cụm Nhạn Hạc 59 MW."
+   },
+   "changed": [
+    "name",
+    "note",
+    "owner",
+    "owners",
+    "parent"
+   ]
+  },
+  {
+   "action_id": "HY-OP14c",
+   "file": "hydro.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "HY08",
+    "HY_GEO_1320784058"
+   ],
+   "reason": "Thêm bậc B (OSM reserved, trước bị loại do dưới 10 MW).",
+   "before": null,
+   "created": "thuy-dien-nhan-hac-b-hydro",
+   "id": "thuy-dien-nhan-hac-b-hydro",
+   "after": {
+    "name": "Thủy điện Nhạn Hạc B",
+    "type": "hydro",
+    "status": "op",
+    "mw": 4,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Nghệ An",
+    "lat": 19.55792,
+    "lon": 104.9732,
+    "owner": "CTCP Za Hưng",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 51.8,
+      "rel": "subsidiary",
+      "via": "CTCP Za Hưng"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Bậc B 4 MW của cụm Nhạn Hạc 59 MW."
+   },
+   "changed": [
+    "evn",
+    "lat",
+    "lon",
+    "mw",
+    "name",
+    "note",
+    "owner",
+    "owners",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "HY-OP14d",
+   "file": "hydro.json",
+   "op": "component",
+   "status": "apply",
+   "sources": [
+    "HY08"
+   ],
+   "reason": "Gắn bậc B vào cụm Nhạn Hạc.",
+   "before": {
+    "name": "Thủy điện Nhạn Hạc B",
+    "type": "hydro",
+    "status": "op",
+    "mw": 4,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Nghệ An",
+    "lat": 19.55792,
+    "lon": 104.9732,
+    "owner": "CTCP Za Hưng",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 51.8,
+      "rel": "subsidiary",
+      "via": "CTCP Za Hưng"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Bậc B 4 MW của cụm Nhạn Hạc 59 MW."
+   },
+   "id": "thuy-dien-nhan-hac-b-hydro",
+   "after": {
+    "name": "Thủy điện Nhạn Hạc B",
+    "type": "hydro",
+    "status": "op",
+    "mw": 4,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Nghệ An",
+    "lat": 19.55792,
+    "lon": 104.9732,
+    "owner": "CTCP Za Hưng",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 51.8,
+      "rel": "subsidiary",
+      "via": "CTCP Za Hưng"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": "thuy-dien-nhan-hac-hydro",
+    "note": "Bậc B 4 MW của cụm Nhạn Hạc 59 MW."
+   },
+   "changed": [
+    "parent"
+   ]
+  },
+  {
+   "action_id": "HY-OP15",
+   "file": "hydro.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "HY15"
+   ],
+   "reason": "Thêm dự án đang xây dựng; tọa độ chưa xác minh.",
+   "before": null,
+   "created": "thuy-dien-tri-an-mo-rong-hydro",
+   "id": "thuy-dien-tri-an-mo-rong-hydro",
+   "after": {
+    "name": "Thủy điện Trị An mở rộng",
+    "type": "hydro",
+    "status": "con",
+    "mw": 200,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Đồng Nai",
+    "lat": null,
+    "lon": null,
+    "owner": "EVN",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Đang xây dựng, không cộng vào công suất vận hành."
+   },
+   "changed": [
+    "evn",
+    "mw",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "HY-OP16",
+   "file": "hydro.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "HY14"
+   ],
+   "reason": "Thêm dự án đang xây dựng.",
+   "before": null,
+   "created": "thuy-dien-tich-nang-bac-ai-hydro",
+   "id": "thuy-dien-tich-nang-bac-ai-hydro",
+   "after": {
+    "name": "Thủy điện tích năng Bác Ái",
+    "type": "hydro",
+    "status": "con",
+    "mw": 1200,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Ninh Thuận",
+    "lat": null,
+    "lon": null,
+    "owner": "EVN",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Thủy điện tích năng, đang thi công; mốc 2029–2031 là dự kiến."
+   },
+   "changed": [
+    "evn",
+    "mw",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "HY-OP17",
+   "file": "hydro.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "HY19"
+   ],
+   "reason": "Thêm nhà máy chưa có trong danh mục.",
+   "before": {
+    "name": "thuỷ điện Ea Krông Rou",
+    "type": "hydro",
+    "status": "op",
+    "mw": null,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Khánh Hòa",
+    "lat": 12.57643,
+    "lon": 108.96217,
+    "owner": null,
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": "Trạng thái suy từ OpenStreetMap (chưa có nguồn vận hành chính thức)",
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "thuy-dien-ea-krong-rou-hydro",
+   "after": {
+    "name": "Thủy điện Ea Krông Rou",
+    "type": "hydro",
+    "status": "op",
+    "mw": 28,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2007",
+    "prov": "Khánh Hòa",
+    "lat": 12.57643,
+    "lon": 108.96217,
+    "owner": "CTCP Đầu tư và Phát triển điện Miền Trung",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": "Trạng thái suy từ OpenStreetMap (chưa có nguồn vận hành chính thức)",
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Tọa độ chưa xác minh."
+   },
+   "changed": [
+    "cod",
+    "mw",
+    "name",
+    "note",
+    "owner"
+   ]
+  },
+  {
+   "action_id": "HY-OP18",
+   "file": "hydro.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "HY20",
+    "HY21"
+   ],
+   "reason": "Thêm nhà máy chưa có trong danh mục.",
+   "before": null,
+   "created": "thuy-dien-dray-h-linh-2-hydro",
+   "id": "thuy-dien-dray-h-linh-2-hydro",
+   "after": {
+    "name": "Thủy điện Đrây H’Linh 2",
+    "type": "hydro",
+    "status": "op",
+    "mw": 16,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2007-02",
+    "prov": "Đắk Nông",
+    "lat": null,
+    "lon": null,
+    "owner": "CTCP Thủy điện – Điện lực 3",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Tọa độ chưa xác minh."
+   },
+   "changed": [
+    "cod",
+    "evn",
+    "mw",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "HY-OP19",
+   "file": "hydro.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "HY22"
+   ],
+   "reason": "Bổ sung chủ sở hữu/vận hành; không điền tỷ lệ.",
+   "before": {
+    "name": "thủy điện Trà Xom",
+    "type": "hydro",
+    "status": "op",
+    "mw": 20.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Bình Định",
+    "lat": 14.28736,
+    "lon": 108.72236,
+    "owner": null,
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "thuy-dien-tra-xom-hydro",
+   "after": {
+    "name": "thủy điện Trà Xom",
+    "type": "hydro",
+    "status": "op",
+    "mw": 20.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Bình Định",
+    "lat": 14.28736,
+    "lon": 108.72236,
+    "owner": "CTCP Thủy điện Trà Xom",
+    "operator": "CTCP Thủy điện Trà Xom",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "changed": [
+    "operator",
+    "owner"
+   ]
+  },
+  {
+   "action_id": "HY-OSM-RYNINH",
+   "file": "hydro.json",
+   "op": "skip",
+   "status": "deferred",
+   "sources": [],
+   "reason": "OSM way/827889672 'Ry Ninh' (không MW) cách Ry Ninh II ~1 km; chưa có bằng chứng về Ry Ninh I. Không thêm bản ghi."
+  },
+  {
+   "action_id": "REN-C01",
+   "file": "renewables.json",
+   "op": "merge",
+   "status": "apply",
+   "sources": [
+    "REN-S01"
+   ],
+   "reason": "Hai bản ghi cùng một dự án Điện gió 7A 50 MW; gộp để không cộng 100 MW.",
+   "before": {
+    "name": "Điện gió 7A",
+    "type": "wind",
+    "status": "op",
+    "mw": 50,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2021,
+    "prov": "Ninh Thuận",
+    "lat": null,
+    "lon": null,
+    "owner": "Công ty TNHH MTV Điện gió Hà Đô Thuận Nam",
+    "operator": null,
+    "fuel": null,
+    "ppa": "FIT 8,5 UScent/kWh",
+    "role": null,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 99.97,
+      "rel": "subsidiary",
+      "via": "Công ty TNHH MTV Điện gió Hà Đô Thuận Nam"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "dien-gio-7a-wind",
+   "merged": "dien-gio-7a-ninh-thuan-wind",
+   "after": {
+    "name": "Điện gió 7A",
+    "type": "wind",
+    "status": "op",
+    "mw": 50,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2021-10-30",
+    "prov": "Ninh Thuận",
+    "lat": 11.4079,
+    "lon": 108.8648,
+    "owner": "Công ty TNHH MTV Điện gió Hà Đô Thuận Nam",
+    "operator": null,
+    "fuel": null,
+    "ppa": "FIT 8,5 UScent/kWh",
+    "role": null,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 99.97,
+      "rel": "subsidiary",
+      "via": "Công ty TNHH MTV Điện gió Hà Đô Thuận Nam"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Một dự án 50 MW; COD toàn bộ 30/10/2021."
+   },
+   "changed": [
+    "cod",
+    "lat",
+    "lon",
+    "note"
+   ]
+  },
+  {
+   "action_id": "REN-C02",
+   "file": "renewables.json",
+   "op": "merge",
+   "status": "apply",
+   "sources": [
+    "REN-S02",
+    "REN-S03",
+    "REN-OSM-HADO"
+   ],
+   "reason": "SP Infra 1 và Hà Đô Ninh Phước là cùng tài sản (cùng địa điểm 58,7 ha, COD 04/09/2020); 50 là MWp, không phải MWac.",
+   "before": {
+    "name": "Điện mặt trời Infra 1 (SP Infra 1, Ninh Phước)",
+    "type": "solar",
+    "status": "op",
+    "mw": 50,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2020,
+    "prov": "Ninh Thuận",
+    "lat": 11.584,
+    "lon": 108.862,
+    "owner": "Công ty TNHH Năng lượng Surya Prakash Việt Nam",
+    "operator": null,
+    "fuel": null,
+    "ppa": "FIT1 9,35 UScent/kWh (ưu đãi Ninh Thuận; đang bị xem xét)",
+    "role": null,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 99.97,
+      "rel": "subsidiary",
+      "via": "Công ty TNHH Năng lượng Surya Prakash Việt Nam"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "dien-mat-troi-infra-1-sp-infra-1-ninh-phuoc-solar",
+   "merged": "dien-mat-troi-ha-do-ninh-phuoc-solar",
+   "after": {
+    "name": "Điện mặt trời SP Infra 1 (Hà Đô Ninh Phước)",
+    "type": "solar",
+    "status": "op",
+    "mw": null,
+    "mwp": 50,
+    "mw_basis": "dc_only",
+    "cod": "2020-09-04",
+    "prov": "Ninh Thuận",
+    "lat": 11.58468,
+    "lon": 108.86051,
+    "owner": "Công ty TNHH Năng lượng Surya Prakash Việt Nam",
+    "operator": null,
+    "fuel": null,
+    "ppa": "FIT1 9,35 UScent/kWh (ưu đãi Ninh Thuận; đang bị xem xét)",
+    "role": null,
+    "owners": [
+     {
+      "t": "HDG",
+      "pct": 99.97,
+      "rel": "subsidiary",
+      "via": "Công ty TNHH Năng lượng Surya Prakash Việt Nam"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "50 MWp (DC); nguồn không công bố MWac."
+   },
+   "changed": [
+    "cod",
+    "lat",
+    "lon",
+    "mw",
+    "mw_basis",
+    "mwp",
+    "name",
+    "note"
+   ]
+  },
+  {
+   "action_id": "REN-C03",
+   "file": "renewables.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "REN-S04"
+   ],
+   "reason": "Loại 1.000 MW quy hoạch khỏi tổng vận hành; không thêm bản ghi phase 50 MW khi chưa định danh được phase.",
+   "before": {
+    "name": "Điện Mặt trời Thiên Tân Solar Ninh Thuận",
+    "type": "solar",
+    "status": "op",
+    "mw": 1000.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Ninh Thuận",
+    "lat": 11.68297,
+    "lon": 108.96723,
+    "owner": null,
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "dien-mat-troi-thien-tan-solar-ninh-thuan-solar",
+   "after": {
+    "name": "Điện Mặt trời Thiên Tân Solar Ninh Thuận",
+    "type": "solar",
+    "status": "op",
+    "mw": 1000.0,
+    "mwp": null,
+    "mw_basis": "planning",
+    "cod": null,
+    "prov": "Ninh Thuận",
+    "lat": 11.68297,
+    "lon": 108.96723,
+    "owner": "CTCP Thiên Tân Solar Ninh Thuận",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": false,
+    "count_note": "1.000 MW là quy hoạch nhiều giai đoạn; chỉ GĐ1 50 MW được xác nhận hòa lưới 02/2020, chưa gắn được phase.",
+    "parent": null,
+    "note": "1.000 MW là quy mô quy hoạch; GĐ1 50 MW hòa lưới 02/2020."
+   },
+   "changed": [
+    "count",
+    "count_note",
+    "mw_basis",
+    "note",
+    "owner"
+   ]
+  },
+  {
+   "action_id": "REN-C04",
+   "file": "renewables.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "REN-S05"
+   ],
+   "reason": "Tỉnh gán sai Vĩnh Phúc; nhà máy nằm trong Khu liên hợp Nam Sơn, Hà Nội.",
+   "before": {
+    "name": "điện rác Sóc Sơn",
+    "type": "waste",
+    "status": "op",
+    "mw": 90.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Vĩnh Phúc",
+    "lat": 21.32998,
+    "lon": 105.83511,
+    "owner": null,
+    "operator": "Công ty Cổ phần Năng lượng Môi trường Thiên Ý",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "dien-rac-soc-son-waste",
+   "after": {
+    "name": "điện rác Sóc Sơn",
+    "type": "waste",
+    "status": "op",
+    "mw": 90.0,
+    "mwp": null,
+    "mw_basis": "installed_reported",
+    "cod": null,
+    "prov": "Hà Nội",
+    "lat": 21.32998,
+    "lon": 105.83511,
+    "owner": "CTCP Năng lượng Môi trường Thiên Ý Hà Nội",
+    "operator": "Công ty Cổ phần Năng lượng Môi trường Thiên Ý",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "90 MW lắp đặt gồm 15 MW dự phòng."
+   },
+   "changed": [
+    "mw_basis",
+    "note",
+    "owner",
+    "prov"
+   ]
+  },
+  {
+   "action_id": "REN-C05",
+   "file": "renewables.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "REN-S06"
+   ],
+   "reason": "Tỉnh gán sai Trà Vinh; nhà máy ở Vũng Liêm, Vĩnh Long. Không đổi tỷ lệ sở hữu.",
+   "before": {
+    "name": "điện mặt trời Vĩnh Long",
+    "type": "solar",
+    "status": "op",
+    "mw": 49.3,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2020,
+    "prov": "Trà Vinh",
+    "lat": 10.03188,
+    "lon": 106.21316,
+    "owner": null,
+    "operator": "Bamboo Capital Group",
+    "fuel": null,
+    "ppa": "FIT2 7,09 UScent/kWh (đang bị xem xét)",
+    "role": null,
+    "owners": [
+     {
+      "t": "BCG",
+      "pct": 24.09,
+      "rel": "indirect",
+      "via": "BCG Energy → CTCP BCG Vĩnh Long"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "dien-mat-troi-vinh-long-solar",
+   "after": {
+    "name": "Điện mặt trời VNECO/BCG Vĩnh Long",
+    "type": "solar",
+    "status": "op",
+    "mw": 49.3,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2020,
+    "prov": "Vĩnh Long",
+    "lat": 10.03188,
+    "lon": 106.21316,
+    "owner": null,
+    "operator": "Bamboo Capital Group",
+    "fuel": null,
+    "ppa": "FIT2 7,09 UScent/kWh (đang bị xem xét)",
+    "role": null,
+    "owners": [
+     {
+      "t": "BCG",
+      "pct": 24.09,
+      "rel": "indirect",
+      "via": "BCG Energy → CTCP BCG Vĩnh Long"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "changed": [
+    "name",
+    "prov"
+   ]
+  },
+  {
+   "action_id": "REN-C06",
+   "file": "renewables.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "REN-S07"
+   ],
+   "reason": "Tỉnh gán sai Đồng Nai; 35 là MWp, không phải MWac.",
+   "before": {
+    "name": "Hồ Gia Hoét floating solar power plant",
+    "type": "solar",
+    "status": "op",
+    "mw": 35.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Đồng Nai",
+    "lat": 10.7035,
+    "lon": 107.28862,
+    "owner": null,
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "ho-gia-hoet-floating-solar-power-plant-solar",
+   "after": {
+    "name": "Hồ Gia Hoét floating solar power plant",
+    "type": "solar",
+    "status": "op",
+    "mw": null,
+    "mwp": 35,
+    "mw_basis": "dc_only",
+    "cod": null,
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.7035,
+    "lon": 107.28862,
+    "owner": null,
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "35 MWp (DC). Nguồn chỉ xác nhận địa điểm và thiết kế, chưa có ngày COD."
+   },
+   "changed": [
+    "mw",
+    "mw_basis",
+    "mwp",
+    "note",
+    "prov"
+   ]
+  },
+  {
+   "action_id": "REN-C07",
+   "file": "renewables.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "REN-S08"
+   ],
+   "reason": "Làm rõ 600 là MWac, bổ sung 831 MWp; không cộng hai số.",
+   "before": {
+    "name": "Điện mặt trời Ea Súp",
+    "type": "solar",
+    "status": "op",
+    "mw": 600.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2020",
+    "prov": "Đắk Lắk",
+    "lat": 13.30238,
+    "lon": 107.73272,
+    "owner": null,
+    "operator": "Tập đoàn Xuân Thiện",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "dien-mat-troi-ea-sup-solar",
+   "after": {
+    "name": "Điện mặt trời Ea Súp",
+    "type": "solar",
+    "status": "op",
+    "mw": 600,
+    "mwp": 831,
+    "mw_basis": "ac",
+    "cod": "2020",
+    "prov": "Đắk Lắk",
+    "lat": 13.30238,
+    "lon": 107.73272,
+    "owner": null,
+    "operator": "Tập đoàn Xuân Thiện",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Xuân Thiện Ea Súp GĐ1: 600 MWac / 831 MWp."
+   },
+   "changed": [
+    "mw_basis",
+    "mwp",
+    "note"
+   ]
+  },
+  {
+   "action_id": "REN-C08",
+   "file": "renewables.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "REN-S31"
+   ],
+   "reason": "COD 2020 duy nhất gây hiểu nhầm toàn bộ 330 MWp vận hành năm 2020; 330 là MWp. Không đổi sở hữu.",
+   "before": {
+    "name": "điện mặt trời Phù Mỹ",
+    "type": "solar",
+    "status": "op",
+    "mw": 330.0,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2020,
+    "prov": "Bình Định",
+    "lat": 14.30199,
+    "lon": 109.15802,
+    "owner": null,
+    "operator": "Bamboo Capital Group",
+    "fuel": null,
+    "ppa": "216 MW FIT2 7,09 UScent/kWh; 114 MW giá chuyển tiếp",
+    "role": null,
+    "owners": [
+     {
+      "t": "BCG",
+      "pct": 19.69,
+      "rel": "indirect",
+      "via": "BCG Energy → CTCP Phát triển Tầm nhìn Năng lượng Sạch"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "dien-mat-troi-phu-my-solar",
+   "after": {
+    "name": "điện mặt trời Phù Mỹ",
+    "type": "solar",
+    "status": "op",
+    "mw": null,
+    "mwp": 330,
+    "mw_basis": "dc_only",
+    "cod": "2023-05-30",
+    "prov": "Bình Định",
+    "lat": 14.30199,
+    "lon": 109.15802,
+    "owner": null,
+    "operator": "Bamboo Capital Group",
+    "fuel": null,
+    "ppa": "216 MW FIT2 7,09 UScent/kWh; 114 MW giá chuyển tiếp",
+    "role": null,
+    "owners": [
+     {
+      "t": "BCG",
+      "pct": 19.69,
+      "rel": "indirect",
+      "via": "BCG Energy → CTCP Phát triển Tầm nhìn Năng lượng Sạch"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "3 phase 120/110/100 MWp; COD một phần 2020, phần còn lại 30/05/2023."
+   },
+   "changed": [
+    "cod",
+    "mw",
+    "mw_basis",
+    "mwp",
+    "note"
+   ]
+  },
+  {
+   "action_id": "REN-A01",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S09",
+    "REN-OSM-BIM1",
+    "REN-OSM-BIM1B"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-mat-troi-bim-1-solar",
+   "id": "dien-mat-troi-bim-1-solar",
+   "after": {
+    "name": "Điện mặt trời BIM 1",
+    "type": "solar",
+    "status": "op",
+    "mw": null,
+    "mwp": 30,
+    "mw_basis": "dc_only",
+    "cod": null,
+    "prov": "Ninh Thuận",
+    "lat": 11.442757,
+    "lon": 108.89914,
+    "owner": "BIM Energy",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Hòa lưới 04/2019; chưa có ngày COD."
+   },
+   "changed": [
+    "evn",
+    "lat",
+    "lon",
+    "mw_basis",
+    "mwp",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A02",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S09"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-mat-troi-bim-2-solar",
+   "id": "dien-mat-troi-bim-2-solar",
+   "after": {
+    "name": "Điện mặt trời BIM 2",
+    "type": "solar",
+    "status": "op",
+    "mw": null,
+    "mwp": 250,
+    "mw_basis": "dc_only",
+    "cod": null,
+    "prov": "Ninh Thuận",
+    "lat": null,
+    "lon": null,
+    "owner": "BIM Energy",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Hòa lưới 04/2019; chưa có ngày COD, chưa có tọa độ đã đối chiếu."
+   },
+   "changed": [
+    "evn",
+    "mw_basis",
+    "mwp",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A03",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S09",
+    "REN-OSM-BIM3"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-mat-troi-bim-3-solar",
+   "id": "dien-mat-troi-bim-3-solar",
+   "after": {
+    "name": "Điện mặt trời BIM 3",
+    "type": "solar",
+    "status": "op",
+    "mw": null,
+    "mwp": 50,
+    "mw_basis": "dc_only",
+    "cod": null,
+    "prov": "Ninh Thuận",
+    "lat": 11.397275,
+    "lon": 108.880389,
+    "owner": "BIM Energy",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Hòa lưới 04/2019; chưa có ngày COD."
+   },
+   "changed": [
+    "evn",
+    "lat",
+    "lon",
+    "mw_basis",
+    "mwp",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A04",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S10",
+    "REN-OSM-PT"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-mat-troi-phuoc-thai-1-solar",
+   "id": "dien-mat-troi-phuoc-thai-1-solar",
+   "after": {
+    "name": "Điện mặt trời Phước Thái 1",
+    "type": "solar",
+    "status": "op",
+    "mw": null,
+    "mwp": 50,
+    "mw_basis": "dc_only",
+    "cod": "2020-07-09",
+    "prov": "Ninh Thuận",
+    "lat": null,
+    "lon": null,
+    "owner": "EVN",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "EVN làm chủ đầu tư; COD 09/07/2020."
+   },
+   "changed": [
+    "cod",
+    "evn",
+    "mw_basis",
+    "mwp",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A05",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S11",
+    "REN-S12",
+    "REN-S13",
+    "REN-OSM-PT"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-mat-troi-phuoc-thai-2-solar",
+   "id": "dien-mat-troi-phuoc-thai-2-solar",
+   "after": {
+    "name": "Điện mặt trời Phước Thái 2",
+    "type": "solar",
+    "status": "op",
+    "mw": 87.5,
+    "mwp": 100,
+    "mw_basis": "ac",
+    "cod": null,
+    "prov": "Ninh Thuận",
+    "lat": null,
+    "lon": null,
+    "owner": "EVN",
+    "operator": "Nhà máy Nhiệt điện Vĩnh Tân 4",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Hòa lưới 28/08/2025; nghiệm thu đưa vào sử dụng 17/12/2025; chưa có ngày COD."
+   },
+   "changed": [
+    "evn",
+    "mw",
+    "mw_basis",
+    "mwp",
+    "name",
+    "note",
+    "operator",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A06",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S12",
+    "REN-S13",
+    "REN-OSM-PT"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-mat-troi-phuoc-thai-3-solar",
+   "id": "dien-mat-troi-phuoc-thai-3-solar",
+   "after": {
+    "name": "Điện mặt trời Phước Thái 3",
+    "type": "solar",
+    "status": "op",
+    "mw": null,
+    "mwp": 50,
+    "mw_basis": "dc_only",
+    "cod": null,
+    "prov": "Ninh Thuận",
+    "lat": null,
+    "lon": null,
+    "owner": "EVN",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "EVN xác nhận đã đưa vào vận hành; hòa lưới 28/08/2025; chưa có ngày COD."
+   },
+   "changed": [
+    "evn",
+    "mw_basis",
+    "mwp",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A07",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S14",
+    "REN-S15"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-sinh-khoi-an-khe-biomass",
+   "id": "dien-sinh-khoi-an-khe-biomass",
+   "after": {
+    "name": "Điện sinh khối An Khê",
+    "type": "biomass",
+    "status": "op",
+    "mw": 95,
+    "mwp": null,
+    "mw_basis": "installed_reported",
+    "cod": null,
+    "prov": "Gia Lai",
+    "lat": null,
+    "lon": null,
+    "owner": "CTCP Đường Quảng Ngãi",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "QNS",
+      "pct": 100,
+      "rel": "own",
+      "via": "Chi nhánh"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "95 MW hiện hữu; phần mở rộng 40 MW (tổng 135 MW) chưa có COD nên không cộng."
+   },
+   "changed": [
+    "evn",
+    "mw",
+    "mw_basis",
+    "name",
+    "note",
+    "owner",
+    "owners",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A08",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S16",
+    "REN-S17"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-sinh-khoi-kcp-phu-yen-giai-doan-1-biomass",
+   "id": "dien-sinh-khoi-kcp-phu-yen-giai-doan-1-biomass",
+   "after": {
+    "name": "Điện sinh khối KCP Phú Yên - giai đoạn 1",
+    "type": "biomass",
+    "status": "op",
+    "mw": 30,
+    "mwp": null,
+    "mw_basis": "installed_reported",
+    "cod": null,
+    "prov": "Phú Yên",
+    "lat": null,
+    "lon": null,
+    "owner": "Công ty TNHH Công nghiệp KCP Việt Nam",
+    "operator": null,
+    "fuel": "Bã mía",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "GĐ1 30 MW hòa lưới 2017; quy mô 60 MW là thiết kế/mở rộng."
+   },
+   "changed": [
+    "evn",
+    "fuel",
+    "mw",
+    "mw_basis",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A09",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S18",
+    "REN-S19"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-rac-seraphin-xuan-son-waste",
+   "id": "dien-rac-seraphin-xuan-son-waste",
+   "after": {
+    "name": "Điện rác Seraphin (Xuân Sơn)",
+    "type": "waste",
+    "status": "op",
+    "mw": 37,
+    "mwp": null,
+    "mw_basis": "installed_reported",
+    "cod": "2025-07-01",
+    "prov": "Hà Nội",
+    "lat": null,
+    "lon": null,
+    "owner": "AMACCAO",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Phát điện thương mại 01/07/2025; khánh thành 18/09/2025."
+   },
+   "changed": [
+    "cod",
+    "evn",
+    "mw",
+    "mw_basis",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A10",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S20",
+    "REN-S21",
+    "REN-OSM-CT"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-rac-can-tho-thoi-lai-eb-can-tho-waste",
+   "id": "dien-rac-can-tho-thoi-lai-eb-can-tho-waste",
+   "after": {
+    "name": "Điện rác Cần Thơ (Thới Lai/EB Cần Thơ)",
+    "type": "waste",
+    "status": "op",
+    "mw": 7.5,
+    "mwp": null,
+    "mw_basis": "installed_reported",
+    "cod": null,
+    "prov": "Cần Thơ",
+    "lat": 9.993455,
+    "lon": 105.542944,
+    "owner": "Công ty TNHH Năng lượng Môi trường EB Cần Thơ",
+    "operator": "Công ty TNHH Năng lượng Môi trường EB",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Bắt đầu vận hành năm 2018; chưa có ngày COD. Khác Nhiệt điện Cần Thơ (Trà Nóc)."
+   },
+   "changed": [
+    "evn",
+    "lat",
+    "lon",
+    "mw",
+    "mw_basis",
+    "name",
+    "note",
+    "operator",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A11",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S22",
+    "REN-S23"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-mat-troi-yen-dinh-yen-thai-solar",
+   "id": "dien-mat-troi-yen-dinh-yen-thai-solar",
+   "after": {
+    "name": "Điện mặt trời Yên Định (Yên Thái)",
+    "type": "solar",
+    "status": "op",
+    "mw": 30,
+    "mwp": null,
+    "mw_basis": "unresolved",
+    "cod": null,
+    "prov": "Thanh Hóa",
+    "lat": null,
+    "lon": null,
+    "owner": null,
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "30 MW theo EVNNPC/Sở Công Thương; chưa rõ là MWac hay MWp."
+   },
+   "changed": [
+    "evn",
+    "mw",
+    "mw_basis",
+    "name",
+    "note",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A12",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S24",
+    "REN-S25",
+    "REN-S26"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-mat-troi-cam-hung-solar",
+   "id": "dien-mat-troi-cam-hung-solar",
+   "after": {
+    "name": "Điện mặt trời Cẩm Hưng",
+    "type": "solar",
+    "status": "op",
+    "mw": null,
+    "mwp": 29,
+    "mw_basis": "dc_only",
+    "cod": null,
+    "prov": "Hà Tĩnh",
+    "lat": null,
+    "lon": null,
+    "owner": null,
+    "operator": "CTCP PowerCare",
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "29 MWp; chưa có ngày COD."
+   },
+   "changed": [
+    "evn",
+    "mw_basis",
+    "mwp",
+    "name",
+    "note",
+    "operator",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A13",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S26",
+    "REN-S27"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-mat-troi-cam-hoa-solar",
+   "id": "dien-mat-troi-cam-hoa-solar",
+   "after": {
+    "name": "Điện mặt trời Cẩm Hòa",
+    "type": "solar",
+    "status": "op",
+    "mw": null,
+    "mwp": 50,
+    "mw_basis": "dc_only",
+    "cod": null,
+    "prov": "Hà Tĩnh",
+    "lat": null,
+    "lon": null,
+    "owner": "Tập đoàn Hoành Sơn",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "50 MWp thiết kế; đã vận hành theo nguồn tỉnh cuối 2025; chưa có ngày COD."
+   },
+   "changed": [
+    "evn",
+    "mw_basis",
+    "mwp",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-A14",
+   "file": "renewables.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "REN-S28"
+   ],
+   "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+   "before": null,
+   "created": "dien-mat-troi-mo-duc-solar",
+   "id": "dien-mat-troi-mo-duc-solar",
+   "after": {
+    "name": "Điện mặt trời Mộ Đức",
+    "type": "solar",
+    "status": "op",
+    "mw": null,
+    "mwp": 19.2,
+    "mw_basis": "dc_only",
+    "cod": null,
+    "prov": "Quảng Ngãi",
+    "lat": null,
+    "lon": null,
+    "owner": "Công ty Thiên Tân Solar",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "19,2 MWp; đang vận hành năm 2019; chưa có ngày COD."
+   },
+   "changed": [
+    "evn",
+    "mw_basis",
+    "mwp",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "REN-W01",
+   "file": "renewables.json",
+   "op": "skip",
+   "status": "already_applied",
+   "sources": [
+    "REN-W-HADUONG",
+    "REN-W-EVN2024"
+   ],
+   "reason": "GĐ1 25 MW nằm trong danh sách được công nhận COD trước 01/11/2021 (FIT); GĐ 2021-2025 (45 MW đã COD + 30 MW chưa COD) là dự án chuyển tiếp COD sau 01/11/2021 – hai giai đoạn khác nhau, không chứa nhau. Giữ cả dien-gio-tan-an-1-giai-doan-1-wind và dien-gio-tan-an-1-giai-doan-2021-2025-45-mw-wind."
+  },
+  {
+   "action_id": "REN-W02",
+   "file": "renewables.json",
+   "op": "skip",
+   "status": "already_applied",
+   "sources": [
+    "REN-W-HADUONG",
+    "REN-W-V12MR"
+   ],
+   "reason": "V1-2 48 MW được công nhận COD trước 01/11/2021; V1-2 mở rộng 48 MW khởi công 28/9/2025 – tài sản riêng. Giữ cả dien-gio-v1-2-tra-vinh-wind và dien-gio-v1-2-tra-vinh-mo-rong-wind."
+  },
+  {
+   "action_id": "REN-W03",
+   "file": "renewables.json",
+   "op": "skip",
+   "status": "already_applied",
+   "sources": [
+    "REN-W-HADUONG"
+   ],
+   "reason": "LIG Hướng Hóa 1 và 2 là hai dự án được liệt kê riêng (cùng 48 MW, cùng chủ đầu tư), đều ở trạng thái quy hoạch nên không vào tổng vận hành. Giữ cả dien-gio-lig-huong-hoa-1-wind và dien-gio-lig-huong-hoa-2-wind."
+  },
+  {
+   "action_id": "REN-W04",
+   "file": "renewables.json",
+   "op": "skip",
+   "status": "already_applied",
+   "sources": [
+    "REN-W-HADUONG"
+   ],
+   "reason": "Nexif Bến Tre GĐ1 30 MW và GĐ2-3 50 MW là các giai đoạn riêng, đều ở trạng thái quy hoạch nên không vào tổng vận hành. Giữ cả dien-gio-nexif-ben-tre-giai-doan-1-wind và dien-gio-nexif-ben-tre-giai-doan-2-3-wind."
+  },
+  {
+   "action_id": "T01",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S01",
+    "T-S02",
+    "T-S03"
+   ],
+   "reason": "MW 1.090→1.118 và COD 2001→2002 theo BCTN 2025 GENCO3; giữ 1.090 làm công suất cơ bản.",
+   "before": {
+    "name": "Nhiệt điện Phú Mỹ 1",
+    "type": "gas",
+    "status": "op",
+    "mw": 1090,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2001,
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.60544,
+    "lon": 107.03624,
+    "owner": "EVNGENCO3 (Công ty Nhiệt điện Phú Mỹ)",
+    "operator": null,
+    "fuel": "khí Nam Côn Sơn/Cửu Long (+ LNG tái hóa trộn)",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-phu-my-1-gas",
+   "after": {
+    "name": "Nhiệt điện Phú Mỹ 1",
+    "type": "gas",
+    "status": "op",
+    "mw": 1118,
+    "mwp": null,
+    "mw_basis": "installed_reported",
+    "cod": "2002",
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.60544,
+    "lon": 107.03624,
+    "owner": "EVNGENCO3 (Công ty Nhiệt điện Phú Mỹ)",
+    "operator": null,
+    "fuel": "khí Nam Côn Sơn/Cửu Long (+ LNG tái hóa trộn)",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "1.118 MW theo GENCO3 (gồm tăng công suất bằng fogging); công suất cơ bản 1.090 MW."
+   },
+   "changed": [
+    "cod",
+    "mw",
+    "mw_basis",
+    "note"
+   ]
+  },
+  {
+   "action_id": "T02",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S01",
+    "T-S02"
+   ],
+   "reason": "MW 468→477 theo GENCO3; tổng 4 nhà máy Phú Mỹ = 2.540 MW.",
+   "before": {
+    "name": "Nhiệt điện Phú Mỹ 4",
+    "type": "gas",
+    "status": "op",
+    "mw": 468,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2004,
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.60423,
+    "lon": 107.03703,
+    "owner": "EVNGENCO3 (Công ty Nhiệt điện Phú Mỹ)",
+    "operator": null,
+    "fuel": "khí Nam Côn Sơn",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-phu-my-4-gas",
+   "after": {
+    "name": "Nhiệt điện Phú Mỹ 4",
+    "type": "gas",
+    "status": "op",
+    "mw": 477,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2004,
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.60423,
+    "lon": 107.03703,
+    "owner": "EVNGENCO3 (Công ty Nhiệt điện Phú Mỹ)",
+    "operator": null,
+    "fuel": "khí Nam Côn Sơn",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "changed": [
+    "mw"
+   ]
+  },
+  {
+   "action_id": "T03",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S01"
+   ],
+   "reason": "COD 2014→2015 (quý I/2015 theo GENCO3).",
+   "before": {
+    "name": "Nhiệt điện Vĩnh Tân 2",
+    "type": "coal",
+    "status": "op",
+    "mw": 1244,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2014,
+    "prov": "Bình Thuận",
+    "lat": 11.31433,
+    "lon": 108.80368,
+    "owner": "EVNGENCO3",
+    "operator": null,
+    "fuel": "than",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-vinh-tan-2-coal",
+   "after": {
+    "name": "Nhiệt điện Vĩnh Tân 2",
+    "type": "coal",
+    "status": "op",
+    "mw": 1244,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2015",
+    "prov": "Bình Thuận",
+    "lat": 11.31433,
+    "lon": 108.80368,
+    "owner": "EVNGENCO3",
+    "operator": null,
+    "fuel": "than",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "changed": [
+    "cod"
+   ]
+  },
+  {
+   "action_id": "T04",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S01"
+   ],
+   "reason": "Bổ sung mốc; giữ cod 1997.",
+   "before": {
+    "name": "Nhiệt điện Phú Mỹ 2.1",
+    "type": "gas",
+    "status": "op",
+    "mw": 477,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 1997,
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.60075,
+    "lon": 107.03692,
+    "owner": "EVNGENCO3 (Công ty Nhiệt điện Phú Mỹ)",
+    "operator": null,
+    "fuel": "khí Nam Côn Sơn/Cửu Long",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-phu-my-2-1-gas",
+   "after": {
+    "name": "Nhiệt điện Phú Mỹ 2.1",
+    "type": "gas",
+    "status": "op",
+    "mw": 477,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 1997,
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.60075,
+    "lon": 107.03692,
+    "owner": "EVNGENCO3 (Công ty Nhiệt điện Phú Mỹ)",
+    "operator": null,
+    "fuel": "khí Nam Côn Sơn/Cửu Long",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "COD 1997 là chu trình đơn; chu trình hỗn hợp năm 2003."
+   },
+   "changed": [
+    "note"
+   ]
+  },
+  {
+   "action_id": "T05",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S01"
+   ],
+   "reason": "Bổ sung mốc; giữ cod 1999.",
+   "before": {
+    "name": "Nhiệt điện Phú Mỹ 2.1 mở rộng",
+    "type": "gas",
+    "status": "op",
+    "mw": 468,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 1999,
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.60167,
+    "lon": 107.03687,
+    "owner": "EVNGENCO3 (Công ty Nhiệt điện Phú Mỹ)",
+    "operator": null,
+    "fuel": "khí Nam Côn Sơn/Cửu Long",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-phu-my-2-1-mo-rong-gas",
+   "after": {
+    "name": "Nhiệt điện Phú Mỹ 2.1 mở rộng",
+    "type": "gas",
+    "status": "op",
+    "mw": 468,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 1999,
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.60167,
+    "lon": 107.03687,
+    "owner": "EVNGENCO3 (Công ty Nhiệt điện Phú Mỹ)",
+    "operator": null,
+    "fuel": "khí Nam Côn Sơn/Cửu Long",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "COD 1999 là chu trình đơn; chu trình hỗn hợp năm 2006."
+   },
+   "changed": [
+    "note"
+   ]
+  },
+  {
+   "action_id": "T06",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S04"
+   ],
+   "reason": "Chủ BOT cũ → EVN; giữ PGV rel operator pct null; chưa đổi MW (720 vs 715).",
+   "before": {
+    "name": "Nhiệt điện Phú Mỹ 2.2",
+    "type": "gas",
+    "status": "op",
+    "mw": 720,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2005,
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.60302,
+    "lon": 107.03735,
+    "owner": "Mekong Energy Co. (EDF – Sumitomo – TEPCO, BOT)",
+    "operator": null,
+    "fuel": "khí Nam Côn Sơn",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": null,
+      "rel": "operator",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-phu-my-2-2-gas",
+   "after": {
+    "name": "Nhiệt điện Phú Mỹ 2.2",
+    "type": "gas",
+    "status": "op",
+    "mw": 720,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2005,
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.60302,
+    "lon": 107.03735,
+    "owner": "Tập đoàn Điện lực Việt Nam (EVN)",
+    "operator": "EVNGENCO3 theo hợp đồng O&M (thông tin tại thời điểm bàn giao 02/2025)",
+    "fuel": "khí Nam Côn Sơn",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": null,
+      "rel": "operator",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Đã bàn giao EVN 04/02/2025; GENCO3 vận hành theo hợp đồng O&M, không sở hữu công suất."
+   },
+   "changed": [
+    "note",
+    "operator",
+    "owner"
+   ]
+  },
+  {
+   "action_id": "T07",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S05",
+    "T-S06"
+   ],
+   "reason": "Chủ BOT cũ → EVN; giữ PGV rel operator; chưa đổi MW.",
+   "before": {
+    "name": "Nhiệt điện Phú Mỹ 3",
+    "type": "gas",
+    "status": "op",
+    "mw": 720,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2004,
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.59778,
+    "lon": 107.03447,
+    "owner": "Phu My 3 BOT Power Co. (BOT)",
+    "operator": null,
+    "fuel": "khí Nam Côn Sơn",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": null,
+      "rel": "operator",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-phu-my-3-gas",
+   "after": {
+    "name": "Nhiệt điện Phú Mỹ 3",
+    "type": "gas",
+    "status": "op",
+    "mw": 720,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2004,
+    "prov": "Bà Rịa - Vũng Tàu",
+    "lat": 10.59778,
+    "lon": 107.03447,
+    "owner": "Tập đoàn Điện lực Việt Nam (EVN)",
+    "operator": "EVNGENCO3/EPS theo hợp đồng O&M (thông tin tại thời điểm bàn giao 03/2024)",
+    "fuel": "khí Nam Côn Sơn",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "PGV",
+      "pct": null,
+      "rel": "operator",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Đã bàn giao EVN 01/03/2024; GENCO3/EPS vận hành theo hợp đồng O&M, không sở hữu công suất."
+   },
+   "changed": [
+    "note",
+    "operator",
+    "owner"
+   ]
+  },
+  {
+   "action_id": "T08",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S07",
+    "T-S08"
+   ],
+   "reason": "Bổ sung ngày; giữ cod 2025, mw 812.",
+   "before": {
+    "name": "Nhiệt điện Nhơn Trạch 3",
+    "type": "lng",
+    "status": "op",
+    "mw": 812,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2025,
+    "prov": "Đồng Nai",
+    "lat": 10.64221,
+    "lon": 106.83624,
+    "owner": "PV Power",
+    "operator": null,
+    "fuel": "LNG nhập (kho Thị Vải)",
+    "ppa": "HĐMBĐ với EVN còn đang đàm phán tại ĐHĐCĐ 20/5/2026 (báo chí)",
+    "role": null,
+    "owners": [
+     {
+      "t": "POW",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-nhon-trach-3-lng",
+   "after": {
+    "name": "Nhiệt điện Nhơn Trạch 3",
+    "type": "lng",
+    "status": "op",
+    "mw": 812,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2025,
+    "prov": "Đồng Nai",
+    "lat": 10.64221,
+    "lon": 106.83624,
+    "owner": "PV Power",
+    "operator": null,
+    "fuel": "LNG nhập (kho Thị Vải)",
+    "ppa": "HĐMBĐ với EVN còn đang đàm phán tại ĐHĐCĐ 20/5/2026 (báo chí)",
+    "role": null,
+    "owners": [
+     {
+      "t": "POW",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "COD 21/11/2025; vận hành thương mại toàn dự án NT3&4 từ 01/01/2026."
+   },
+   "changed": [
+    "note"
+   ]
+  },
+  {
+   "action_id": "T09",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S07",
+    "T-S08"
+   ],
+   "reason": "Bổ sung ngày; giữ cod 2025, mw 812.",
+   "before": {
+    "name": "Nhiệt điện Nhơn Trạch 4",
+    "type": "lng",
+    "status": "op",
+    "mw": 812,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2025,
+    "prov": "Đồng Nai",
+    "lat": 10.64204,
+    "lon": 106.83457,
+    "owner": "PV Power",
+    "operator": null,
+    "fuel": "LNG nhập (kho Thị Vải)",
+    "ppa": "HĐMBĐ với EVN còn đang đàm phán tại ĐHĐCĐ 20/5/2026 (báo chí)",
+    "role": null,
+    "owners": [
+     {
+      "t": "POW",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-nhon-trach-4-lng",
+   "after": {
+    "name": "Nhiệt điện Nhơn Trạch 4",
+    "type": "lng",
+    "status": "op",
+    "mw": 812,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2025,
+    "prov": "Đồng Nai",
+    "lat": 10.64204,
+    "lon": 106.83457,
+    "owner": "PV Power",
+    "operator": null,
+    "fuel": "LNG nhập (kho Thị Vải)",
+    "ppa": "HĐMBĐ với EVN còn đang đàm phán tại ĐHĐCĐ 20/5/2026 (báo chí)",
+    "role": null,
+    "owners": [
+     {
+      "t": "POW",
+      "pct": 100,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "COD 17/12/2025; vận hành thương mại toàn dự án NT3&4 từ 01/01/2026."
+   },
+   "changed": [
+    "note"
+   ]
+  },
+  {
+   "action_id": "T10",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S09"
+   ],
+   "reason": "Chỉ lưu số lịch sử; mw vẫn null.",
+   "before": {
+    "name": "Nhiệt điện Cần Thơ (Trà Nóc)",
+    "type": "oil",
+    "status": "op",
+    "mw": null,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Cần Thơ",
+    "lat": 10.09948,
+    "lon": 105.71802,
+    "owner": "EVNGENCO2 (Công ty Nhiệt điện Cần Thơ)",
+    "operator": null,
+    "fuel": "dầu",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-can-tho-tra-noc-oil",
+   "after": {
+    "name": "Nhiệt điện Cần Thơ (Trà Nóc)",
+    "type": "oil",
+    "status": "op",
+    "mw": null,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Cần Thơ",
+    "lat": 10.09948,
+    "lon": 105.71802,
+    "owner": "EVNGENCO2 (Công ty Nhiệt điện Cần Thơ)",
+    "operator": null,
+    "fuel": "dầu",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "GENCO2 nêu 188 MW (08/2023); công suất hiện hành chưa xác minh nên chưa cộng."
+   },
+   "changed": [
+    "note"
+   ]
+  },
+  {
+   "action_id": "T11",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S09"
+   ],
+   "reason": "Bổ sung năm từng tổ; không đổi MW.",
+   "before": {
+    "name": "Nhiệt điện Ô Môn I",
+    "type": "oil",
+    "status": "op",
+    "mw": 660,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2009,
+    "prov": "Cần Thơ",
+    "lat": 10.13373,
+    "lon": 105.67106,
+    "owner": "EVNGENCO2 (Công ty Nhiệt điện Cần Thơ)",
+    "operator": null,
+    "fuel": "dầu FO (sẽ chuyển sang khí Lô B)",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-o-mon-i-oil",
+   "after": {
+    "name": "Nhiệt điện Ô Môn I",
+    "type": "oil",
+    "status": "op",
+    "mw": 660,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2009,
+    "prov": "Cần Thơ",
+    "lat": 10.13373,
+    "lon": 105.67106,
+    "owner": "EVNGENCO2 (Công ty Nhiệt điện Cần Thơ)",
+    "operator": null,
+    "fuel": "dầu FO (sẽ chuyển sang khí Lô B)",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "660 MW gồm 2 tổ máy vận hành năm 2009 và 2015."
+   },
+   "changed": [
+    "note"
+   ]
+  },
+  {
+   "action_id": "T12",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S10"
+   ],
+   "reason": "Sửa chủ sở hữu/đơn vị vận hành; không gán owners POW.",
+   "before": {
+    "name": "Nhiệt điện Thái Bình 2",
+    "type": "coal",
+    "status": "op",
+    "mw": 1200,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Thái Bình",
+    "lat": 20.48199,
+    "lon": 106.5636,
+    "owner": "PVN (PV Power vận hành)",
+    "operator": null,
+    "fuel": "than",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-thai-binh-2-coal",
+   "after": {
+    "name": "Nhiệt điện Thái Bình 2",
+    "type": "coal",
+    "status": "op",
+    "mw": 1200,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Thái Bình",
+    "lat": 20.48199,
+    "lon": 106.5636,
+    "owner": "Petrovietnam",
+    "operator": "Chi nhánh Phát điện Dầu khí (PVPGB)",
+    "fuel": "than",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "PVPGB (Petrovietnam) vận hành từ 01/07/2023; không thuộc tài sản POW."
+   },
+   "changed": [
+    "note",
+    "operator",
+    "owner"
+   ]
+  },
+  {
+   "action_id": "T13",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S10"
+   ],
+   "reason": "Bổ sung đơn vị vận hành.",
+   "before": {
+    "name": "Nhiệt điện Sông Hậu 1",
+    "type": "coal",
+    "status": "op",
+    "mw": 1200,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Hậu Giang",
+    "lat": 9.95285,
+    "lon": 105.86141,
+    "owner": "PVN",
+    "operator": null,
+    "fuel": "than nhập",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-song-hau-1-coal",
+   "after": {
+    "name": "Nhiệt điện Sông Hậu 1",
+    "type": "coal",
+    "status": "op",
+    "mw": 1200,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Hậu Giang",
+    "lat": 9.95285,
+    "lon": 105.86141,
+    "owner": "Petrovietnam",
+    "operator": "Chi nhánh Phát điện Dầu khí (PVPGB)",
+    "fuel": "than nhập",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "PVPGB (Petrovietnam) vận hành từ 01/07/2023."
+   },
+   "changed": [
+    "note",
+    "operator",
+    "owner"
+   ]
+  },
+  {
+   "action_id": "T14",
+   "file": "thermal.json",
+   "op": "merge",
+   "status": "apply",
+   "sources": [
+    "T-S11",
+    "T-S12"
+   ],
+   "reason": "Hai dòng cùng một nhà máy (cùng OSM way, cùng tọa độ): gộp, nhiên liệu dầu; MW chưa xác minh nên không cộng.",
+   "before": {
+    "name": "Nhiệt điện Thủ Đức",
+    "type": "oil",
+    "status": "op",
+    "mw": null,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "TP. Hồ Chí Minh",
+    "lat": 10.82877,
+    "lon": 106.75773,
+    "owner": "EVNGENCO (Công ty Nhiệt điện Thủ Đức)",
+    "operator": null,
+    "fuel": "dầu FO/DO",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Dự án dự phòng trong QHĐ VIII điều chỉnh."
+   },
+   "id": "nhiet-dien-thu-duc-oil",
+   "merged": "nhiet-dien-thu-duc-coal",
+   "after": {
+    "name": "Nhiệt điện Thủ Đức",
+    "type": "oil",
+    "status": "op",
+    "mw": 240,
+    "mwp": null,
+    "mw_basis": "unresolved",
+    "cod": null,
+    "prov": "TP. Hồ Chí Minh",
+    "lat": 10.82877,
+    "lon": 106.75773,
+    "owner": "EVNGENCO (Công ty Nhiệt điện Thủ Đức)",
+    "operator": null,
+    "fuel": "dầu FO/DO",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": true,
+    "count": false,
+    "count_note": "Công suất 240 MW lấy từ OpenStreetMap, chưa xác minh; không cộng vào tổng.",
+    "parent": null,
+    "note": "Dự án dự phòng trong QHĐ VIII điều chỉnh. Nhiệt điện dầu FO/DO, nguồn dự phòng năm 2026 (EVN)."
+   },
+   "changed": [
+    "count",
+    "count_note",
+    "mw",
+    "mw_basis",
+    "note"
+   ]
+  },
+  {
+   "action_id": "T15",
+   "file": "thermal.json",
+   "op": "merge",
+   "status": "apply",
+   "sources": [
+    "T-S13"
+   ],
+   "reason": "Cùng một nhà máy (cùng OSM way và tọa độ): bỏ 125 MW cộng trùng; tỉnh theo bộ 63 tỉnh.",
+   "before": {
+    "name": "Nhiệt điện Lee & Man Hậu Giang",
+    "type": "coal",
+    "status": "op",
+    "mw": 125,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2018,
+    "prov": "Hậu Giang",
+    "lat": 9.94467,
+    "lon": 105.874,
+    "owner": "Lee & Man Vietnam Paper",
+    "operator": null,
+    "fuel": "than",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-lee-man-hau-giang-coal",
+   "merged": "hau-giang-lee-man-power-station-coal",
+   "after": {
+    "name": "Nhiệt điện Lee & Man Hậu Giang",
+    "type": "coal",
+    "status": "op",
+    "mw": 125,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2018,
+    "prov": "Hậu Giang",
+    "lat": 9.94467,
+    "lon": 105.874,
+    "owner": "Lee & Man Vietnam Paper",
+    "operator": null,
+    "fuel": "than",
+    "ppa": null,
+    "role": "captive",
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Nhà máy điện than của nhà máy giấy Lee & Man; nguồn tự dùng công nghiệp."
+   },
+   "changed": [
+    "note",
+    "role"
+   ]
+  },
+  {
+   "action_id": "T16",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S14",
+    "T-S16"
+   ],
+   "reason": "MW 1.613→1.612,8; mốc 2030 là dự kiến nên chuyển sang planned_cod.",
+   "before": {
+    "name": "Nhiệt điện LNG Quảng Trạch II",
+    "type": "lng",
+    "status": "con",
+    "mw": 1613,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2030,
+    "prov": "Quảng Bình",
+    "lat": 17.94714,
+    "lon": 106.49247,
+    "owner": "EVN",
+    "operator": null,
+    "fuel": "LNG nhập",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Tọa độ gần đúng (cấp vùng/cụm)."
+   },
+   "id": "nhiet-dien-lng-quang-trach-ii-lng",
+   "after": {
+    "name": "Nhiệt điện LNG Quảng Trạch II",
+    "type": "lng",
+    "status": "con",
+    "mw": 1612.8,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Quảng Bình",
+    "lat": 17.94714,
+    "lon": 106.49247,
+    "owner": "EVN",
+    "operator": null,
+    "fuel": "LNG nhập",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Tọa độ gần đúng (cấp vùng/cụm). Khởi công 20/10/2026; COD dự kiến tổ 1 28/02/2030, tổ 2 30/04/2030 (kế hoạch EPC)."
+   },
+   "changed": [
+    "cod",
+    "mw",
+    "note"
+   ]
+  },
+  {
+   "action_id": "T17",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S15",
+    "T-S16"
+   ],
+   "reason": "Giữ con; năm 2026 là dự kiến nên không để ở cod.",
+   "before": {
+    "name": "Nhiệt điện Quảng Trạch I",
+    "type": "coal",
+    "status": "con",
+    "mw": 1403,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2026,
+    "prov": "Quảng Bình",
+    "lat": 17.95161,
+    "lon": 106.49069,
+    "owner": "EVN",
+    "operator": null,
+    "fuel": "than nhập",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-quang-trach-i-coal",
+   "after": {
+    "name": "Nhiệt điện Quảng Trạch I",
+    "type": "coal",
+    "status": "con",
+    "mw": 1403,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Quảng Bình",
+    "lat": 17.95161,
+    "lon": 106.49069,
+    "owner": "EVN",
+    "operator": null,
+    "fuel": "than nhập",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": true,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Đang chạy thử/chạy tin cậy, đã phát lên lưới; chưa có xác nhận COD tổ máy nào."
+   },
+   "changed": [
+    "cod",
+    "note"
+   ]
+  },
+  {
+   "action_id": "T18",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S17"
+   ],
+   "reason": "Mốc 2028 cũ là dự kiến → planned_cod 2029Q4 theo nguồn 09/12/2026.",
+   "before": {
+    "name": "Nhiệt điện LNG Thái Bình",
+    "type": "lng",
+    "status": "con",
+    "mw": 1500,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2028",
+    "prov": "Thái Bình",
+    "lat": null,
+    "lon": null,
+    "owner": "Thai Binh LNG Power JSC (Tokyo Gas 40%, Kyuden 30%, TTVN 30%)",
+    "operator": null,
+    "fuel": "LNG nhập",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-lng-thai-binh-lng",
+   "after": {
+    "name": "Nhiệt điện LNG Thái Bình",
+    "type": "lng",
+    "status": "con",
+    "mw": 1500,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Thái Bình",
+    "lat": null,
+    "lon": null,
+    "owner": "Thai Binh LNG Power JSC (Tokyo Gas 40%, Kyuden 30%, TTVN 30%)",
+    "operator": null,
+    "fuel": "LNG nhập",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Khởi công 10/10/2025; COD dự kiến quý IV/2029."
+   },
+   "changed": [
+    "cod",
+    "note"
+   ]
+  },
+  {
+   "action_id": "T19",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S18"
+   ],
+   "reason": "POW own/null → subsidiary 51%; mốc 2028 là dự kiến.",
+   "before": {
+    "name": "Nhiệt điện LNG Quỳnh Lập",
+    "type": "lng",
+    "status": "con",
+    "mw": 1500,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "2028",
+    "prov": "Nghệ An",
+    "lat": 19.27563,
+    "lon": 105.78019,
+    "owner": "Liên danh PV Power – SK Innovation – NASU",
+    "operator": null,
+    "fuel": "LNG nhập",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "POW",
+      "pct": null,
+      "rel": "own",
+      "via": null
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Tọa độ gần đúng (cấp vùng/cụm)."
+   },
+   "id": "nhiet-dien-lng-quynh-lap-lng",
+   "after": {
+    "name": "Nhiệt điện LNG Quỳnh Lập",
+    "type": "lng",
+    "status": "con",
+    "mw": 1500,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "Nghệ An",
+    "lat": 19.27563,
+    "lon": 105.78019,
+    "owner": "CTCP Điện LNG Quỳnh Lập",
+    "operator": null,
+    "fuel": "LNG nhập",
+    "ppa": null,
+    "role": null,
+    "owners": [
+     {
+      "t": "POW",
+      "pct": 51,
+      "rel": "subsidiary",
+      "via": "CTCP Điện LNG Quỳnh Lập"
+     }
+    ],
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Tọa độ gần đúng (cấp vùng/cụm). Mới khởi công hạ tầng kỹ thuật; mốc 2028 là dự kiến cũ, chưa có nguồn mới."
+   },
+   "changed": [
+    "cod",
+    "note",
+    "owner",
+    "owners"
+   ]
+  },
+  {
+   "action_id": "T20",
+   "file": "thermal.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "T-S19"
+   ],
+   "reason": "Thêm nguồn tự dùng cùng phạm vi với Formosa, Lee & Man.",
+   "before": null,
+   "created": "nguon-dien-tu-dung-hoa-phat-dung-quat-other",
+   "id": "nguon-dien-tu-dung-hoa-phat-dung-quat-other",
+   "after": {
+    "name": "Nguồn điện tự dùng Hòa Phát Dung Quất",
+    "type": "other",
+    "status": "op",
+    "mw": 600,
+    "mwp": null,
+    "mw_basis": "installed_reported",
+    "cod": null,
+    "prov": "Quảng Ngãi",
+    "lat": null,
+    "lon": null,
+    "owner": "CTCP Thép Hòa Phát Dung Quất",
+    "operator": null,
+    "fuel": "Khí dư luyện kim và thu hồi nhiệt",
+    "ppa": null,
+    "role": "captive",
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Cụm 2 nhà máy/10 tổ máy tại KLH Dung Quất; tọa độ chưa xác minh nên không chấm trên bản đồ."
+   },
+   "changed": [
+    "evn",
+    "fuel",
+    "mw",
+    "mw_basis",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "role",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "T21",
+   "file": "thermal.json",
+   "op": "upsert",
+   "status": "apply",
+   "sources": [
+    "T-S19"
+   ],
+   "reason": "Thêm nguồn tự dùng cùng phạm vi với Formosa, Lee & Man.",
+   "before": null,
+   "created": "nguon-dien-tu-dung-hoa-phat-hai-duong-other",
+   "id": "nguon-dien-tu-dung-hoa-phat-hai-duong-other",
+   "after": {
+    "name": "Nguồn điện tự dùng Hòa Phát Hải Dương",
+    "type": "other",
+    "status": "op",
+    "mw": 114,
+    "mwp": null,
+    "mw_basis": "installed_reported",
+    "cod": null,
+    "prov": "Hải Dương",
+    "lat": null,
+    "lon": null,
+    "owner": "Thép Hòa Phát Hải Dương",
+    "operator": null,
+    "fuel": "Khí dư luyện kim và thu hồi nhiệt",
+    "ppa": null,
+    "role": "captive",
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "5 tổ máy tại KLH Hòa Phát Hải Dương; tọa độ chưa xác minh nên không chấm trên bản đồ."
+   },
+   "changed": [
+    "evn",
+    "fuel",
+    "mw",
+    "mw_basis",
+    "name",
+    "note",
+    "owner",
+    "prov",
+    "role",
+    "status",
+    "type"
+   ]
+  },
+  {
+   "action_id": "T22",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S20",
+    "T-S21"
+   ],
+   "reason": "Giữ mw 1.240 (đã đúng), thêm net 1.120 và tháng COD.",
+   "before": {
+    "name": "Nhiệt điện Mông Dương 2",
+    "type": "coal",
+    "status": "op",
+    "mw": 1240,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2015,
+    "prov": "Quảng Ninh",
+    "lat": 21.0732,
+    "lon": 107.34864,
+    "owner": "AES-VCM Mong Duong Power Co. (BOT)",
+    "operator": null,
+    "fuel": "than nội (TKV)",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-mong-duong-2-coal",
+   "after": {
+    "name": "Nhiệt điện Mông Dương 2",
+    "type": "coal",
+    "status": "op",
+    "mw": 1240,
+    "mwp": null,
+    "mw_basis": "installed_reported",
+    "cod": 2015,
+    "prov": "Quảng Ninh",
+    "lat": 21.0732,
+    "lon": 107.34864,
+    "owner": "AES-VCM Mong Duong Power Co. (BOT)",
+    "operator": null,
+    "fuel": "than nội (TKV)",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "1.240 MW theo EVN (tổng 2 tổ máy); AES công bố công suất net 1.120 MW."
+   },
+   "changed": [
+    "mw_basis",
+    "note"
+   ]
+  },
+  {
+   "action_id": "T23",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [
+    "T-S22"
+   ],
+   "reason": "Bổ sung COD; tình trạng vận hành/cải hoán chưa xác minh (xem unresolved).",
+   "before": {
+    "name": "Nhà máy điện Hiệp Phước",
+    "type": "oil",
+    "status": "op",
+    "mw": 375,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": null,
+    "prov": "TP. Hồ Chí Minh",
+    "lat": 10.64256,
+    "lon": 106.74738,
+    "owner": "Công ty TNHH Điện lực Hiệp Phước (IPP)",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nha-may-dien-hiep-phuoc-oil",
+   "after": {
+    "name": "Nhà máy điện Hiệp Phước",
+    "type": "oil",
+    "status": "op",
+    "mw": 375,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": "1998",
+    "prov": "TP. Hồ Chí Minh",
+    "lat": 10.64256,
+    "lon": 106.74738,
+    "owner": "Công ty TNHH Điện lực Hiệp Phước (IPP)",
+    "operator": null,
+    "fuel": null,
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": "Nhà máy dầu 375 MW (COD 1998); dự án LNG Hiệp Phước GĐ I đang phát triển tại cùng khu vực."
+   },
+   "changed": [
+    "cod",
+    "note"
+   ]
+  },
+  {
+   "action_id": "T-CAP-FHT",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [],
+   "reason": "Gắn role captive nhất quán với Hòa Phát: dữ liệu sẵn có ghi tự dùng cho KLH thép.",
+   "before": {
+    "name": "Nhiệt điện Formosa Hà Tĩnh",
+    "type": "coal",
+    "status": "op",
+    "mw": 650,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2015,
+    "prov": "Hà Tĩnh",
+    "lat": 18.02931,
+    "lon": 106.44434,
+    "owner": "Hưng Nghiệp Formosa Hà Tĩnh (tự dùng cho KLH thép)",
+    "operator": null,
+    "fuel": "than + khí lò cao",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-formosa-ha-tinh-coal",
+   "after": {
+    "name": "Nhiệt điện Formosa Hà Tĩnh",
+    "type": "coal",
+    "status": "op",
+    "mw": 650,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2015,
+    "prov": "Hà Tĩnh",
+    "lat": 18.02931,
+    "lon": 106.44434,
+    "owner": "Hưng Nghiệp Formosa Hà Tĩnh (tự dùng cho KLH thép)",
+    "operator": null,
+    "fuel": "than + khí lò cao",
+    "ppa": null,
+    "role": "captive",
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "changed": [
+    "role"
+   ]
+  },
+  {
+   "action_id": "T-CAP-FDN",
+   "file": "thermal.json",
+   "op": "patch",
+   "status": "apply",
+   "sources": [],
+   "reason": "Gắn role captive nhất quán: nhà máy điện phục vụ khu sản xuất Formosa Đồng Nai.",
+   "before": {
+    "name": "Nhiệt điện Formosa Đồng Nai",
+    "type": "coal",
+    "status": "op",
+    "mw": 450,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2004,
+    "prov": "Đồng Nai",
+    "lat": 10.73271,
+    "lon": 106.93437,
+    "owner": "Hưng Nghiệp Formosa (Đồng Nai)",
+    "operator": null,
+    "fuel": "than",
+    "ppa": null,
+    "role": null,
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "id": "nhiet-dien-formosa-dong-nai-coal",
+   "after": {
+    "name": "Nhiệt điện Formosa Đồng Nai",
+    "type": "coal",
+    "status": "op",
+    "mw": 450,
+    "mwp": null,
+    "mw_basis": null,
+    "cod": 2004,
+    "prov": "Đồng Nai",
+    "lat": 10.73271,
+    "lon": 106.93437,
+    "owner": "Hưng Nghiệp Formosa (Đồng Nai)",
+    "operator": null,
+    "fuel": "than",
+    "ppa": null,
+    "role": "captive",
+    "owners": null,
+    "stb": null,
+    "evn": false,
+    "count": null,
+    "count_note": null,
+    "parent": null,
+    "note": null
+   },
+   "changed": [
+    "role"
+   ]
+  },
+  {
+   "action_id": "T-OSM-PL",
+   "file": "thermal.json",
+   "op": "skip",
+   "status": "already_applied",
+   "sources": [],
+   "reason": "Dòng OSM cụm 1.040 MW: đã có Phả Lại 1 và Phả Lại 2 riêng; không thêm bản ghi để tránh cộng trùng."
+  },
+  {
+   "action_id": "T-OSM-NT34",
+   "file": "thermal.json",
+   "op": "skip",
+   "status": "already_applied",
+   "sources": [],
+   "reason": "Dòng OSM cụm 1.624 MW: đã có Nhơn Trạch 3 và 4 riêng (812+812); không thêm bản ghi."
+  }
+ ],
+ "unresolved": [
+  {
+   "file": "hydro.json",
+   "id": "thuy-dien-ha-tay-hydro",
+   "name": "Thủy điện Hà Tây",
+   "field": "mw",
+   "candidates": [
+    9,
+    9.4
+   ],
+   "searched_sources": [
+    "HY16",
+    "HY17",
+    "HY23"
+   ],
+   "reason": "QĐ 2204/QĐ-TTg (2021) ghi 9 MW, bài Ialy 2015 ghi 9,4 MW; BCTN SJD 2025 không nêu công suất.",
+   "next_source": "BCTN SJD 2026 hoặc giấy phép hoạt động điện lực / GPMT của CTCP Thủy điện Sông Đà Tây Nguyên."
+  },
+  {
+   "file": "hydro.json",
+   "id": "thuy-dien-ialy-mo-rong-hydro",
+   "name": "Thủy điện Ialy mở rộng",
+   "field": "prov, lat/lon, cod",
+   "searched_sources": [
+    "HY01"
+   ],
+   "reason": "Chỉ có xác nhận hoàn thành 360 MW; chưa có vị trí (ranh Gia Lai/Kon Tum) và COD.",
+   "next_source": "Hồ sơ dự án EVN/PECC, GPMT, OSM."
+  },
+  {
+   "file": "hydro.json",
+   "id": "thuy-dien-tri-an-mo-rong-hydro",
+   "name": "Thủy điện Trị An mở rộng",
+   "field": "lat/lon",
+   "searched_sources": [
+    "HY15"
+   ],
+   "reason": "Chưa có tọa độ công trình.",
+   "next_source": "Hồ sơ ĐTM, OSM."
+  },
+  {
+   "file": "hydro.json",
+   "id": "thuy-dien-tich-nang-bac-ai-hydro",
+   "name": "Thủy điện tích năng Bác Ái",
+   "field": "lat/lon",
+   "searched_sources": [
+    "HY14"
+   ],
+   "reason": "Chưa có tọa độ công trình.",
+   "next_source": "Hồ sơ dự án EVN, OSM."
+  },
+  {
+   "file": "hydro.json",
+   "id": "thuy-dien-ea-krong-rou-hydro",
+   "name": "Thủy điện Ea Krông Rou",
+   "field": "lat/lon",
+   "searched_sources": [
+    "HY19"
+   ],
+   "reason": "Chưa có tọa độ.",
+   "next_source": "OSM / GPMT."
+  },
+  {
+   "file": "hydro.json",
+   "id": "thuy-dien-dray-h-linh-2-hydro",
+   "name": "Thủy điện Đrây H’Linh 2",
+   "field": "lat/lon",
+   "searched_sources": [
+    "HY20"
+   ],
+   "reason": "Chưa trích tọa độ từ GPMT.",
+   "next_source": "GPMT HY20 (tọa độ VN2000), OSM."
+  },
+  {
+   "file": "hydro.json",
+   "id": "thuy-dien-nam-an-hydro",
+   "name": "Thủy điện Nậm An",
+   "field": "lat/lon",
+   "searched_sources": [
+    "HY11"
+   ],
+   "reason": "Chưa có tọa độ.",
+   "next_source": "OSM, hồ sơ tỉnh Hà Giang."
+  },
+  {
+   "file": "hydro.json",
+   "id": "thuy-dien-tra-xom-hydro",
+   "name": "Thủy điện Trà Xom",
+   "field": "owners.pct",
+   "searched_sources": [
+    "HY22"
+   ],
+   "reason": "Chỉ có quan hệ công ty con, không có tỷ lệ.",
+   "next_source": "BCTN/BCTC CTCP Đầu tư và Phát triển điện Miền Trung."
+  },
+  {
+   "file": "hydro.json",
+   "name": "Thủy điện Ry Ninh (OSM way/827889672)",
+   "field": "identity",
+   "searched_sources": [],
+   "reason": "Dòng OSM không MW, có thể là Ry Ninh I; không có nguồn sơ cấp.",
+   "next_source": "Danh mục nhà máy EVN/Gia Lai."
+  },
+  {
+   "file": "renewables.json",
+   "id": "dien-mat-troi-thien-tan-solar-ninh-thuan-solar",
+   "name": "Điện Mặt trời Thiên Tân Solar Ninh Thuận",
+   "field": "phases",
+   "candidates": [
+    "GĐ1 50 MW hòa lưới 02/2020",
+    "OSM relation/13714489 THIÊN TÂN 1.2 (không MW)",
+    "OSM relation/18122774 THIÊN TÂN 1.4 (không MW)"
+   ],
+   "searched_sources": [
+    "REN-S04",
+    "REN-OSM-TT"
+   ],
+   "reason": "Chưa xác định phase 50 MW (1.1/1.2/1.3/1.4) và basis AC/DC; không thêm bản ghi phase.",
+   "next_source": "Danh sách COD EVN/EPTC, giấy phép hoạt động điện lực của Thiên Tân Solar Ninh Thuận."
+  },
+  {
+   "file": "renewables.json",
+   "id": "dien-rac-soc-son-waste",
+   "name": "điện rác Sóc Sơn",
+   "field": "lat/lon",
+   "candidates": [
+    [
+     21.33,
+     105.8351
+    ]
+   ],
+   "searched_sources": [
+    "REN-S05"
+   ],
+   "reason": "Điểm hiện có rơi vào polygon Vĩnh Phúc của provinces.json (có thể do polygon đơn giản hóa sát ranh giới); giữ tọa độ, chưa đối chiếu footprint.",
+   "next_source": "Footprint OSM relation/21186931 và ranh giới hành chính chi tiết."
+  },
+  {
+   "file": "renewables.json",
+   "id": "dien-mat-troi-vinh-long-solar",
+   "name": "Điện mặt trời VNECO/BCG Vĩnh Long",
+   "field": "lat/lon",
+   "candidates": [
+    [
+     10.0319,
+     106.2132
+    ]
+   ],
+   "searched_sources": [
+    "REN-S06"
+   ],
+   "reason": "Điểm hiện có rơi vào polygon Trà Vinh trong khi nhà máy ở Vũng Liêm, Vĩnh Long; giữ tọa độ, chưa có tọa độ đã đối chiếu.",
+   "next_source": "Footprint OSM/ảnh vệ tinh tại Vũng Liêm."
+  },
+  {
+   "file": "renewables.json",
+   "id": "ho-gia-hoet-floating-solar-power-plant-solar",
+   "name": "Hồ Gia Hoét floating solar",
+   "field": "lat/lon, cod",
+   "candidates": [
+    [
+     10.7035,
+     107.2886
+    ]
+   ],
+   "searched_sources": [
+    "REN-S07"
+   ],
+   "reason": "Điểm rơi vào polygon Đồng Nai, nguồn ghi Quảng Thành, Châu Đức, Bà Rịa - Vũng Tàu; chưa có ngày COD.",
+   "next_source": "Footprint OSM way/1500864095 và quyết định COD."
+  },
+  {
+   "file": "renewables.json",
+   "id": "dien-mat-troi-yen-dinh-yen-thai-solar",
+   "name": "Điện mặt trời Yên Định (Yên Thái)",
+   "field": "mw_basis",
+   "candidates": [
+    30
+   ],
+   "searched_sources": [
+    "REN-S22",
+    "REN-S23"
+   ],
+   "reason": "30 MW chưa rõ AC hay DC; không dùng 38 MWp từ nguồn thứ cấp.",
+   "next_source": "Giấy phép hoạt động điện lực/hồ sơ kỹ thuật dự án."
+  },
+  {
+   "file": "renewables.json",
+   "id": "*",
+   "name": "Tọa độ nhà máy mới chưa đối chiếu",
+   "field": "lat/lon",
+   "candidates": [
+    "dien-mat-troi-bim-2-solar",
+    "dien-mat-troi-phuoc-thai-1-solar",
+    "dien-mat-troi-phuoc-thai-2-solar",
+    "dien-mat-troi-phuoc-thai-3-solar",
+    "dien-sinh-khoi-an-khe-biomass",
+    "dien-sinh-khoi-kcp-phu-yen-giai-doan-1-biomass",
+    "dien-rac-seraphin-xuan-son-waste",
+    "dien-mat-troi-yen-dinh-yen-thai-solar",
+    "dien-mat-troi-cam-hung-solar",
+    "dien-mat-troi-cam-hoa-solar",
+    "dien-mat-troi-mo-duc-solar"
+   ],
+   "searched_sources": [
+    "REN-OSM-PT"
+   ],
+   "reason": "Chưa có footprint/tọa độ đã đối chiếu; không đặt tâm tỉnh/xã. Phước Thái chỉ có tâm cụm.",
+   "next_source": "Footprint OSM theo tên/địa điểm từng nhà máy."
+  },
+  {
+   "file": "renewables.json",
+   "id": "*",
+   "name": "COD các nhà máy mới",
+   "field": "cod",
+   "candidates": [
+    "BIM 1/2/3 hòa lưới 2019-04",
+    "Phước Thái 2/3 hòa lưới 2025-08-28",
+    "An Khê 2018",
+    "KCP 2017",
+    "EB Cần Thơ 2018",
+    "Yên Định 2019",
+    "Mộ Đức 2019",
+    "Cẩm Hưng",
+    "Cẩm Hòa"
+   ],
+   "searched_sources": [
+    "REN-S09",
+    "REN-S12",
+    "REN-S15",
+    "REN-S17",
+    "REN-S20",
+    "REN-S21",
+    "REN-S23",
+    "REN-S28"
+   ],
+   "reason": "Chỉ có mốc hòa lưới/năm vận hành; không suy COD.",
+   "next_source": "Danh sách COD EVN/EPTC."
+  },
+  {
+   "file": "renewables.json",
+   "id": "dien-gio-tan-an-1-giai-doan-1-wind",
+   "name": "Điện gió Tân Ân 1 giai đoạn 1",
+   "field": "lat/lon",
+   "candidates": [
+    [
+     8.6885,
+     105.1298
+    ]
+   ],
+   "searched_sources": [
+    "REN-W-HADUONG"
+   ],
+   "reason": "Cùng tọa độ với Tân Ân 1 GĐ 2021-2025 (45 MW); là vị trí cụm, chưa có footprint riêng từng giai đoạn.",
+   "next_source": "Footprint OSM/ảnh vệ tinh."
+  },
+  {
+   "file": "renewables.json",
+   "id": "REN-P01",
+   "name": "GELEX 1, GELEX 2, GELEX 3, Hướng Phùng 2, Hướng Phùng 3, Sông Bung 4A, Điện mặt trời GELEX Ninh Thuận",
+   "field": "owners",
+   "candidates": [],
+   "searched_sources": [
+    "REN-S29",
+    "REN-S30"
+   ],
+   "reason": "Owner gốc GELEX có khả năng lỗi thời sau Sembcorp mua 196 MWwind/solar 2024 và 49 MWhydro 2025.",
+   "next_source": "Đọc BCTNSembcorp 2025/bảngsubsidiariestoànbộđểmap SPV, tỷlệvàtàisản; táchlegalowner/ultimateowner/operator. Chưa overwrite% từng nhàmáy."
+  },
+  {
+   "file": "renewables.json",
+   "id": "REN-P02",
+   "name": "Điện mặt trời Hồng Phong 1A, Điện mặt trời Hồng Phong 1B",
+   "field": "mw",
+   "candidates": [],
+   "searched_sources": [],
+   "reason": "Thiếu hai nhàmáy lớn; có dữ liệu thứ cấp 150 MWac/195 MWp và 100 MWac/130 MWp nhưng chưa xác minh nguồn sơcấp đủ.",
+   "next_source": "Đối chiếu danh sách COD EVN/EPTC và giấyphép hoạtđộng; đưa vào backlog, không tự thêm MW vào verified total."
+  },
+  {
+   "file": "renewables.json",
+   "id": "REN-P03",
+   "name": "Sinh khối Lam Sơn, Sinh khối Việt Đài, Sinh khối Nông Cống",
+   "field": "mw",
+   "candidates": [],
+   "searched_sources": [
+    "REN-S23"
+   ],
+   "reason": "Nguồn tỉnh xác nhận 3 nhàmáyđanghoạtđộng, tổng 47.7 MW nhưng chưa có breakdown từng nhàmáy.",
+   "next_source": "Tìm riênglẻ côngsuấtnguồnsơcấp; khôngchia 47.7 cho 3, khôngvẽmộtđiểmgiảđạidiệncảba."
+  },
+  {
+   "file": "renewables.json",
+   "id": "REN-P04",
+   "name": "TTC Đức Huệ 2",
+   "field": "status/cod",
+   "candidates": [],
+   "searched_sources": [
+    "REN-P04-X1",
+    "REN-P04-X2"
+   ],
+   "reason": "File ghi COD 2026. GEG BCTN 2025 mới lênkếhoạch Q 2/2026, nghiêncứu CTCKQ 3/2026 ghi COD 31/05/2026 nhưng chưa lấyđược xácnhậnsơcấp.",
+   "next_source": "BCTCquý 2/quý 3, IRGEGvàvănbản COD. Khônghạstatuschỉvì BCTNcũ; gắnneeds_primary_confirmation."
+  },
+  {
+   "file": "renewables.json",
+   "id": "REN-P05",
+   "name": "Khối 65 dự án đang xây dựng",
+   "field": "status/cod",
+   "candidates": [],
+   "searched_sources": [],
+   "reason": "Nhiều recorddẫnlist EVN 31/10/2024; đangchờ CODkhôngđồngnghĩavẫnđangxâydựngnăm 2026; partial CODkhôngbằngfull COD.",
+   "next_source": "Cậpnhậtconditionplantbypartialoperatingcapacity, commissioning, construction; giữasof và nguồn."
+  },
+  {
+   "file": "thermal.json",
+   "id": "nhiet-dien-ba-ria-gas",
+   "name": "Nhiệt điện Bà Rịa",
+   "field": "mw",
+   "candidates": [
+    390,
+    389
+   ],
+   "searched_sources": [
+    "T-S23"
+   ],
+   "reason": "Dữ liệu 390 MW; trang GENCO3 ghi 389 MW nhưng chứa nhiều dữ liệu cũ.",
+   "next_source": "BCTN 2025 của BTP: công suất lắp đặt và định nghĩa."
+  },
+  {
+   "file": "thermal.json",
+   "id": "nhiet-dien-phu-my-2-2-gas",
+   "name": "Nhiệt điện Phú Mỹ 2.2",
+   "field": "mw",
+   "candidates": [
+    720,
+    715
+   ],
+   "searched_sources": [
+    "T-S04"
+   ],
+   "reason": "Bài chuyển giao ghi 715 MW; chưa rõ là danh định/gross/net/hợp đồng.",
+   "next_source": "BCTN EVN/GENCO3 2025 hoặc hồ sơ tiếp nhận có định nghĩa công suất."
+  },
+  {
+   "file": "thermal.json",
+   "id": "nhiet-dien-phu-my-3-gas",
+   "name": "Nhiệt điện Phú Mỹ 3",
+   "field": "mw",
+   "candidates": [
+    720,
+    715.6,
+    716.8
+   ],
+   "searched_sources": [
+    "T-S05",
+    "T-S06",
+    "T-EVN-PM3"
+   ],
+   "reason": "EVN nêu 715,6 MW lắp đặt và 716,8 MW hợp đồng; định nghĩa không thống nhất.",
+   "next_source": "BCTN EVN/GENCO3 2025, danh mục nhà máy."
+  },
+  {
+   "file": "thermal.json",
+   "id": "nhiet-dien-can-tho-tra-noc-oil",
+   "name": "Nhiệt điện Cần Thơ (Trà Nóc)",
+   "field": "mw",
+   "candidates": [
+    188
+   ],
+   "searched_sources": [
+    "T-S09"
+   ],
+   "reason": "188 MW là số năm 2023; chưa rõ tổ máy nào còn vận hành năm 2026.",
+   "next_source": "BCTN EVNGENCO2 2025: danh mục tổ máy vận hành."
+  },
+  {
+   "file": "thermal.json",
+   "id": "nhiet-dien-thu-duc-oil",
+   "name": "Nhiệt điện Thủ Đức",
+   "field": "mw",
+   "candidates": [
+    240,
+    247,
+    165
+   ],
+   "searched_sources": [
+    "T-S11",
+    "T-S12"
+   ],
+   "reason": "Bài EVN 2026 không nêu công suất; 240 là OSM, 247/165 là số lịch sử.",
+   "next_source": "BCTN EVNGENCO 2025 hoặc danh mục nguồn dự phòng QHĐ VIII điều chỉnh."
+  },
+  {
+   "file": "thermal.json",
+   "id": "nha-may-dien-hiep-phuoc-oil",
+   "name": "Nhà máy điện Hiệp Phước (dầu)",
+   "field": "status",
+   "candidates": [
+    "op",
+    "retired",
+    "conversion"
+   ],
+   "searched_sources": [
+    "T-S22"
+   ],
+   "reason": "Chưa xác minh 375 MW dầu còn vận hành hay đã dừng để cải hoán sang LNG.",
+   "next_source": "Chủ đầu tư Hiệp Phước / NSMO danh sách nhà máy tham gia thị trường 2026."
+  },
+  {
+   "file": "thermal.json",
+   "id": "nhiet-dien-quang-trach-i-coal",
+   "name": "Nhiệt điện Quảng Trạch I",
+   "field": "status",
+   "candidates": [
+    "con",
+    "op (tổ 1)"
+   ],
+   "searched_sources": [
+    "T-S15",
+    "T-S16"
+   ],
+   "reason": "Chưa có nguồn sau 23/11/2026 xác nhận COD tổ 1.",
+   "next_source": "Tin EVN/Ban QLDA Điện 2 về COD tổ máy."
+  }
+ ]
+}

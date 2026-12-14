@@ -110,7 +110,7 @@ function build(root, data, sector) {
   // ---- Trạng thái (lưu trên trình duyệt; đổi chỉ tiêu không làm mất bộ lọc) ----
   const firstGroup = groups[0];
   const defaults = () => ({scope: firstGroup, selected: base.filter(c => c.group === firstGroup).map(c => c.symbol), freq: 'Q', hz: '3N', from: null, to: null,
-    type: 'line', fit: false, yoy: false, agg: false, bench: 'off', panels: DEFAULT_PANELS.filter(k => MI[k] && has[k]), single: -1, adv: false});
+    type: 'line', fit: false, yoy: false, agg: false, bench: 'off', phide: [], panels: DEFAULT_PANELS.filter(k => MI[k] && has[k]), single: -1, adv: false});
   let S = defaults();
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -123,6 +123,7 @@ function build(root, data, sector) {
       if (!(S.scope === 'all' || groups.includes(S.scope))) S.scope = 'all';
       if (!S.panels.length) S.panels = defaults().panels;
       if (!(S.single >= 0 && S.single < S.panels.length)) S.single = -1;
+      S.phide = Array.isArray(s.phide) ? s.phide.slice(0, S.panels.length).map(a => Array.isArray(a) ? a.filter(x => typeof x === 'string') : []) : [];
     }
   } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -186,7 +187,7 @@ function build(root, data, sector) {
   presetSel.setAttribute('aria-label', 'Bộ chart');
   const o0 = make('option', '', 'Chọn bộ chart…'); o0.value = ''; presetSel.append(o0);
   PRESETS.forEach(([k, t, ks]) => { const o = make('option', '', t + ' (' + ks.length + ')'); o.value = k; presetSel.append(o); });
-  presetSel.onchange = () => { const p = PRESETS.find(x => x[0] === presetSel.value); if (p) { S.panels = [...p[2]]; S.single = -1; } presetSel.value = ''; update(); };
+  presetSel.onchange = () => { const p = PRESETS.find(x => x[0] === presetSel.value); if (p) { S.panels = [...p[2]]; S.phide = []; S.single = -1; } presetSel.value = ''; update(); };
   const resetBtn = make('button', 'cws-link', 'Đặt lại mặc định');
   resetBtn.type = 'button';
   resetBtn.onclick = () => { S = {...defaults(), adv: true}; syncTable(); update(); };
@@ -364,8 +365,12 @@ function build(root, data, sector) {
     big.onclick = () => { S.single = single ? -1 : i; update(); };
     btns.append(big);
     if (S.panels.length > 1) { const x = make('button', 'cws-ibtn', '×'); x.type = 'button'; x.title = 'Bỏ chart này'; x.setAttribute('aria-label', 'Bỏ chart ' + m.label);
-      x.onclick = () => { S.panels.splice(i, 1); if (S.single >= S.panels.length || S.single === i) S.single = -1; update(); }; btns.append(x); }
+      x.onclick = () => { S.panels.splice(i, 1); S.phide.splice(i, 1); if (S.single >= S.panels.length || S.single === i) S.single = -1; update(); }; btns.append(x); }
     const P = panelData(m);
+    // Bật/tắt từng doanh nghiệp trong riêng chart này (11/12/2026): bấm mã ở chú giải để ẩn/hiện, trục co theo các mã còn lại; bấm đúp = chỉ xem mã đó.
+    if (!S.phide) S.phide = [];
+    const hid = new Set((S.phide[i] || []).filter(x => P.lines.some(l => l.label === x)));
+    const shown = P.lines.filter(l => !hid.has(l.label));
     const sub = make('div', 'chart-sub cws-unit', unitLine(m, P));
     ph.append(sub, sel, btns);
     const box = make('div', 'cws-canvas');
@@ -374,18 +379,30 @@ function build(root, data, sector) {
     // Chú giải gọn: chỉ các đường đang vẽ (để ảnh chia sẻ / phóng to vẫn đọc được), không liệt kê mã đang tắt.
     const leg = make('div', 'cws-legend');
     cell.append(title, ph, leg, box, note, srcN);
+    const setHid = arr => { S.phide[i] = arr; save(); drawPanel(i, cell); };
+    P.lines.forEach(l => {
+      const on = !hid.has(l.label), it = make('button', 'cws-li' + (on ? '' : ' off'));
+      it.type = 'button'; it.setAttribute('aria-pressed', String(on));
+      it.title = (on ? 'Bấm để ẩn ' : 'Bấm để hiện ') + l.label + ' trong chart này · bấm đúp: chỉ xem ' + l.label;
+      const d = make('span', 'cws-dot'); d.style.background = l.color; it.append(d, l.label);
+      let t = 0;
+      it.onclick = () => { clearTimeout(t); t = setTimeout(() => { const n = new Set(hid); on ? n.add(l.label) : n.delete(l.label); setHid([...n]); }, 220); };
+      it.ondblclick = () => { clearTimeout(t); const solo = on && hid.size === P.lines.length - 1; setHid(solo ? [] : P.lines.filter(x => x !== l).map(x => x.label)); };
+      leg.append(it);
+    });
+    if (hid.size) { const r = make('button', 'cws-link cws-li-reset', 'Hiện lại tất cả'); r.type = 'button'; r.onclick = () => setHid([]); leg.append(r); }
     const old = cell._chart; if (old) { old.destroy(); WS.charts = WS.charts.filter(c => c !== old); }
-    const vals = [...P.lines.flatMap(l => P.idx.map(j => l.v[j])), ...(P.bench ? P.idx.flatMap(j => [P.bench.med[j], P.bench.p25[j], P.bench.p75[j]]) : [])].filter(finite);
+    const vals = [...shown.flatMap(l => P.idx.map(j => l.v[j])), ...(P.bench ? P.idx.flatMap(j => [P.bench.med[j], P.bench.p25[j], P.bench.p75[j]]) : [])].filter(finite);
     const notes = [];
     if (S.yoy && P.mode === 'none') notes.push('So cùng kỳ không áp dụng cho chỉ tiêu này; đang hiện giá trị theo kỳ.');
     if (P.skipped.length) notes.push('Chưa cộng gộp được chỉ tiêu này cho: ' + P.skipped.join(', ') + '.');
     if (!P.picked.length || !P.lines.length || !vals.length) {
-      box.append(make('div', 'gap-empty', !P.picked.length ? 'Chưa chọn doanh nghiệp nào. Bấm mã ở thanh trên.' : 'Không có dữ liệu trong khoảng đã chọn.'));
+      box.append(make('div', 'gap-empty', !P.picked.length ? 'Chưa chọn doanh nghiệp nào. Bấm mã ở thanh trên.' : P.lines.length && !shown.length ? 'Đã ẩn hết doanh nghiệp trong chart này. Bấm mã ở chú giải để hiện lại.' : 'Không có dữ liệu trong khoảng đã chọn.'));
       if (notes.length) note.textContent = notes.join(' ');
       return;
     }
     const fit = S.fit && S.type !== 'bar', sc = scale(vals, P.clamp, fit), clipped = [];
-    P.lines.forEach(l => P.idx.forEach(j => { const v = l.v[j]; if (P.clamp && finite(v) && (v < sc.lo || v > sc.hi)) clipped.push(l.label + ' ' + P.L[j] + ': ' + fmt(v, 1) + P.unitS); }));
+    shown.forEach(l => P.idx.forEach(j => { const v = l.v[j]; if (P.clamp && finite(v) && (v < sc.lo || v > sc.hi)) clipped.push(l.label + ' ' + P.L[j] + ': ' + fmt(v, 1) + P.unitS); }));
     if (clipped.length) notes.push('Ngoài thang (vẽ tại mép): ' + clipped.slice(0, 6).join('; ') + (clipped.length > 6 ? ' và ' + (clipped.length - 6) + ' điểm khác' : '') + '.');
     if (!S.agg) P.lines.filter(l => l.note).forEach(l => notes.push(l.label + ': ' + l.note));
     if (S.agg) P.lines.forEach(l => { if (!l.members) return; const need = m.kind === 'ratio' ? [m.num, m.den] : m.src ? [m.src] : [m.key]; const miss = l.members.filter(c => P.idx.some(j => S.freq === 'Q' && need.some(n => Array.isArray(c[n]) && !finite(c[n][j])))); if (miss.length) notes.push(l.label + ': có kỳ trống do thiếu số của ' + miss.map(c => c.symbol).join(', ') + '.'); });
@@ -397,11 +414,11 @@ function build(root, data, sector) {
     box.style.height = (single ? 460 : 270) + 'px';
     const cv = document.createElement('canvas');
     cv.setAttribute('role', 'img');
-    cv.setAttribute('aria-label', m.label + ' · ' + P.lines.map(l => l.label).join(', '));
+    cv.setAttribute('aria-label', m.label + ' · ' + shown.map(l => l.label).join(', '));
     box.append(cv);
     const clampV = v => finite(v) ? Math.min(Math.max(v, sc.lo), sc.hi) : null;
     const isBar = S.type === 'bar';
-    const ds = P.lines.map(l => ({label: l.label, data: P.idx.map(j => clampV(l.v[j])), raw: P.idx.map(j => l.v[j]), borderColor: l.color,
+    const ds = shown.map(l => ({label: l.label, data: P.idx.map(j => clampV(l.v[j])), raw: P.idx.map(j => l.v[j]), borderColor: l.color,
       backgroundColor: S.type === 'area' ? l.color + '26' : l.color, borderWidth: S.agg ? 2.25 : 1.75, fill: S.type === 'area' ? 'origin' : false,
       pointRadius: P.idx.length > 14 ? 0 : 2, pointHoverRadius: 3.5, tension: 0, spanGaps: false, borderRadius: 2, maxBarThickness: 20}));
     if (P.bench) {
@@ -425,7 +442,6 @@ function build(root, data, sector) {
               label: x => { const r = x.dataset.raw[x.dataIndex]; return x.dataset.label + (x.dataset.bench ? ' (n=' + x.dataset.n[x.dataIndex] + ')' : '') + ': ' + (P.mode !== 'none' && r > 0 ? '+' : '') + fmt(r, P.dig) + P.unitS; }}}}},
       plugins: [syncPlugin, endLabels]});
     cell._chart = ch;
-    P.lines.forEach(l => { const it = make('span', 'cws-li'); const d = make('span', 'cws-dot'); d.style.background = l.color; it.append(d, l.label); leg.append(it); });
     if (P.bench) { const it = make('span', 'cws-li cws-li-b'); it.append(make('span', 'cws-dash'), S.bench === 'band' ? 'Trung vị nhóm · vùng P25–P75' : 'Trung vị nhóm'); leg.append(it); }
     WS.charts.push(ch);
   }

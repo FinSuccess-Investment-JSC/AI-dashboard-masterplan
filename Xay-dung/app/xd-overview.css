@@ -103,10 +103,10 @@ a.ov-tk{color:#2938A8;border-color:#b9c3ee}a.ov-tk:hover{background:#2938A8;colo
 .ov-tl-list li::before{content:'';position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--card,#fff);border:2px solid #9AA3BD}
 .ov-tl-list li.past{opacity:.65}.ov-tl-d{font:600 12px Inter,sans-serif;color:var(--c);font-variant-numeric:tabular-nums}.ov-tl-list small{display:block;color:var(--muted,#7a8399);font-size:11.5px}
 .ov-vcfold,.ov-dnfold{margin-top:6px}
-:root[data-theme=dark] .ov-sec{background:color-mix(in srgb,var(--card,#141a33) 94%,#6171C5 6%)}
-:root[data-theme=dark] .ov-k-up,:root[data-theme=dark] .ov-st-up{background:#173a26;color:#9fe0b6}:root[data-theme=dark] .ov-k-dn,:root[data-theme=dark] .ov-st-dn{background:#45201d;color:#ffb4ab}
-:root[data-theme=dark] .ov-k-nt,:root[data-theme=dark] .ov-role{background:#262c45;color:#c9cfdd}:root[data-theme=dark] .ov-st-nt{background:#4a3b12;color:#ffe3a6}
-:root[data-theme=dark] #pane-mt1 .up{color:#7fd39d}:root[data-theme=dark] #pane-mt1 .dn{color:#ff9b90}:root[data-theme=dark] a.ov-tk{color:#b9c3ff;border-color:#3d4a8f}
+:root[data-theme=dark] .ov-sec{background:color-mix(in srgb,var(--card,#161616) 94%,#6171C5 6%)}
+:root[data-theme=dark] .ov-k-up,:root[data-theme=dark] .ov-st-up{background:#123B33;color:#4FD69C}:root[data-theme=dark] .ov-k-dn,:root[data-theme=dark] .ov-st-dn{background:#43172A;color:#FF7A8A}
+:root[data-theme=dark] .ov-k-nt,:root[data-theme=dark] .ov-role{background:#232D5E;color:#C9CFEA}:root[data-theme=dark] .ov-st-nt{background:#3A3410;color:#FFD45D}
+:root[data-theme=dark] #pane-mt1 .up{color:#4FD69C}:root[data-theme=dark] #pane-mt1 .dn{color:#FF7A8A}:root[data-theme=dark] a.ov-tk{color:#8FB6FF;border-color:#3d4a8f}
 @media (max-width:1100px){.ov-sigs{grid-template-columns:1fr}.ov-mech{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
  .ov-wwh,.ov-sum-grid,.ov-bm,.ov-mech,.ov-src-grid,.ov-steps,.ov-thesis,.ov-map{grid-template-columns:1fr}.ov-mapbox:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-14px;transform:none}
@@ -177,7 +177,7 @@ a.ov-tk{color:#2938A8;border-color:#b9c3ee}a.ov-tk:hover{background:#2938A8;colo
 .ov-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ov-tile{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line,#e3e7f0);border-radius:12px;padding:10px 12px;background:var(--card,#fff);color:inherit;text-decoration:none;min-width:0}
 .ov-tile:hover{border-color:#2938A8;box-shadow:0 2px 10px rgba(29,38,120,.12)}.ov-tile b{font-size:13.5px}.ov-tile span{font-size:12.5px;color:var(--ink2,#3b4256)}.ov-tile em{font-style:normal;font-size:12px;font-weight:600;color:#2938A8}.ov-tile .ov-spark{height:40px}
-:root[data-theme=dark] .vm-node rect,:root[data-theme=dark] .vz-box{fill:var(--card,#141a33)}
+:root[data-theme=dark] .vm-node rect,:root[data-theme=dark] .vz-box{fill:var(--card,#161616)}
 @media (max-width:900px){.vt-dgrid{grid-template-columns:1fr}.ov-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Kinh tế đơn vị (vu-, vw-), heatmap (vh), triển vọng nguồn cung (vo-) */
 .ov-unit,.ov-heat,.ov-outlook{padding:14px}.vu-sec{margin:0 0 18px}.vu-sec:last-child{margin-bottom:0}.vu-sec h4{margin:0 0 4px;font-size:14px}
@@ -233,7 +233,7 @@ table.vc-ht{border-collapse:separate;border-spacing:2px;font-size:11.5px;width:1
 .ov-pcal .ov-tl-list li{grid-template-columns:86px 1fr}.ov-pcal .ov-tl-list b{display:block;margin-top:2px}.ov-pcal .ov-tl-list p{margin:2px 0;font-size:12.5px;color:var(--ink2,#3b4256)}
 .ov-pc-k{display:inline-block;font:600 10.5px/1.6 Inter,sans-serif;border-radius:4px;padding:0 6px;background:#e8ebf8;color:#1D2678}
 .ov-pc-t{margin-top:3px;display:flex;flex-wrap:wrap;gap:4px}
-:root[data-theme=dark] .ov-pc-k{background:#262c45;color:#c9cfdd}
+:root[data-theme=dark] .ov-pc-k{background:#232D5E;color:#C9CFEA}
 @media (max-width:900px){.ov-pcal{grid-template-columns:1fr}.vo-groups{grid-template-columns:1fr}}
 .company-trend .ct-legend-g{font-weight:700;font-size:11.5px;margin:0 2px 0 10px}.company-trend .ct-legend-g:first-child{margin-left:0}
 /* 0.2 ma trận doanh nghiệp × chuỗi giá trị (23/11/2026) */
@@ -266,3 +266,30 @@ table.vc-ht{border-collapse:separate;border-spacing:2px;font-size:11.5px;width:1
 body[data-sector=construction] #pane-mt4 .pp-concl,body[data-sector=construction] .cr-verdict,body[data-sector=construction] .cr-score-wrap,body[data-sector=construction] .cr-state,
 body[data-sector=construction] .thesis-state,body[data-sector=construction] .thesis-impact,body[data-sector=construction] .thesis-condition,body[data-sector=construction] .thesis-howto,
 body[data-sector=construction] .thesis-limitation,body[data-sector=construction] .thesis-assumption,body[data-sector=construction] .thesis-notice,body[data-sector=construction] .ov-note{display:none!important}
+
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .ov-eyebrow{color:#8FB6FF}
+html[data-theme="dark"] .ov-sp-zero{stroke:#2A2A2A}
+html[data-theme="dark"] .ov-layer{border-left:3px solid #2A2A2A}
+html[data-theme="dark"] .ov-arrow{color:#8FB6FF}
+html[data-theme="dark"] .ov-bar-t{background:#1F1F1F}
+html[data-theme="dark"] .ov-mapbox:not(:last-child)::after{color:#8FB6FF}
+html[data-theme="dark"] .ov-now b{color:#8FB6FF}
+html[data-theme="dark"] .vt-dot{color:#FF7A8A}
+html[data-theme="dark"] .vz-eq b{color:#FFD45D}
+html[data-theme="dark"] .vz-own small{color:#FFD45D}
+html[data-theme="dark"] .vz-curt>div{border:1.5px solid #2A2A2A}
+html[data-theme="dark"] .vz-curt>span{color:#A9B1D6}
+html[data-theme="dark"] .vz-curt em{color:#FF7A8A}
+html[data-theme="dark"] .ov-tile em{color:#8FB6FF}
+html[data-theme="dark"] .vu-kt{background:#1F1F1F}
+html[data-theme="dark"] .vu-warn{background:#3A3410}
+html[data-theme="dark"] .vc-pt circle{stroke:#2A2A2A}
+html[data-theme="dark"] .ov-q8 h4{color:#59C5C8}
+html[data-theme="dark"] .ov-q8-k>div{background:#1F1F1F}
+html[data-theme="dark"] .ov-q8-k small{color:#A9B1D6}
+html[data-theme="dark"] .ov-q8-k b{color:#F3F5FF}
+html[data-theme="dark"] .ov-q8-leg{color:#A9B1D6}
+html[data-theme="dark"] .ov-q8-l small{color:#A9B1D6}
+html[data-theme="dark"] .ov-q8-t{background:#1F1F1F}
+html[data-theme="dark"] .ov-q8-v{color:#F3F5FF}

@@ -510,7 +510,7 @@ html[data-theme="dark"] #power-policy :is(.pp-sstep,.pp-dc,.pp-tax,.pp-pr-c,.pp-
 html[data-theme="dark"] #power-policy :is(.pp-seg,.pp-rv-btn){background:#1F1F1F;border-color:#2A2A2A}
 html[data-theme="dark"] #power-policy .pp-seg button{color:#F5F5F5}
 html[data-theme="dark"] #power-policy .pp-seg button[aria-pressed="true"]{background:#c7cdf5;color:#0A0A0A}
-html[data-theme="dark"] #power-policy .pp-rv-ver{background:#1F2440;color:#c7cdf5}
+html[data-theme="dark"] #power-policy .pp-rv-ver{background:#232D5E;color:#c7cdf5}
 html[data-theme="dark"] #power-policy .pp-rv-svg .rv-old{fill:#161616}
 html[data-theme="dark"] #power-policy .pp-rv-svg .rv-new,html[data-theme="dark"] #power-policy .pp-rv-svg .rv-bar.n,html[data-theme="dark"] #power-policy .pp-rv-svg .rv-pt.n{fill:#8997D6}
 html[data-theme="dark"] #power-policy .pp-rv-svg :is(.rv-row,.rv-prow):is(:hover,:focus) .rv-hit,html[data-theme="dark"] #power-policy .pp-rv-svg .rv-row.on .rv-hit{fill:#232323}
@@ -590,3 +590,91 @@ html[data-theme="dark"] #power-policy .p8-svg .p8-row:is(:hover,:focus) .p8-hit{
 #power-policy .p8-gl dt{font-weight:700;color:var(--pp-navy);white-space:nowrap}#power-policy .p8-gl dd{margin:0;color:var(--pp-ink)}
 #power-policy .p8-sdesc{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:11.5px;color:var(--pp-muted);line-height:1.45}#power-policy .p8-sdesc b{color:var(--pp-ink)}
 @media (max-width:560px){#power-policy .p8-gl{grid-template-columns:minmax(0,1fr)}#power-policy .p8-gl dd{margin-bottom:4px}}
+/* Dark mode — theo DARK_MODE.md */
+html[data-theme="dark"] #power-policy{--pp-navy:#59C5C8;--pp-blue:#8FB6FF;--pp-teal-ink:#59C5C8;--pp-purple:#D2559A;--pp-ink:#F3F5FF;--pp-muted:#A9B1D6;--pp-neg:#FF7A8A;--pp-pos:#4FD69C;--pp-warn:#FFD45D;--pp-card:#161616;--pp-line:#2A2A2A;--pp-soft:#1F1F1F}
+html[data-theme="dark"] #power-policy .pp-kpi b{color:#fff}
+html[data-theme="dark"] #power-policy .pp-kpi.hl{background:#2A1620!important;border-color:#D2559A}
+html[data-theme="dark"] #power-policy .pp-kpi.hl b{color:#FF7A8A}
+html[data-theme="dark"] #power-policy :is(.pp-filters select,.pp-controls select){background:#1F1F1F;color:#F5F5F5;border-color:#3A3A3A}
+html[data-theme="dark"] #power-policy .pp-filters button{background:#1F1F1F;color:#8FB6FF}
+html[data-theme="dark"] #power-policy .pp-rc,html[data-theme="dark"] #power-policy .pp-fw,html[data-theme="dark"] #power-policy .pp-pcol,html[data-theme="dark"] #power-policy .dp-p,html[data-theme="dark"] #power-policy details.research-fold,html[data-theme="dark"] #power-policy .pp-seg{background:#161616!important;border-color:#2A2A2A}
+html[data-theme="dark"] #power-policy .pp-badge.st-Effective,html[data-theme="dark"] #power-policy .pp-badge.dir-Positive,html[data-theme="dark"] #power-policy .pp-lv.lv-l{background:#123B33;color:#4FD69C}
+html[data-theme="dark"] #power-policy .pp-badge.cf-Unverified,html[data-theme="dark"] #power-policy .pp-lv.lv-h,html[data-theme="dark"] #power-policy .pp-cuts span{background:#43172A;color:#FF7A8A;border-color:#6B2A4A}
+html[data-theme="dark"] #power-policy .pp-lv.lv-m{background:#3A3410;color:#FFD45D}
+html[data-theme="dark"] #power-policy .pp-badge.lv-High{border-color:#8997D6;color:#C9CFEA}
+html[data-theme="dark"] #power-policy .pp-chip.t-direct,html[data-theme="dark"] #power-policy .pp-tier.t-direct .pp-chip{background:#2938A8!important;border-color:#2938A8;color:#fff}
+html[data-theme="dark"] #power-policy .pp-chip.t-indirect{border-color:#8997D6;color:#9AA6EE}
+html[data-theme="dark"] #power-policy .pp-chip.t-potential{color:#7F8EEB}
+html[data-theme="dark"] #power-policy .pp-chip.t-none{color:#A3A3A3}
+html[data-theme="dark"] #power-policy .pp-subnav button{background:#18204A!important;border-color:#2A3360;color:#B4BBDD}
+html[data-theme="dark"] #power-policy .pp-subnav button[aria-selected="true"]{background:#2938A8!important;border-color:#2938A8;color:#fff}
+html[data-theme="dark"] #power-policy .pp-toc a.active{background:rgba(89,197,200,.12);color:#59C5C8}
+html[data-theme="dark"] #power-policy .pp-itype,html[data-theme="dark"] #power-policy .pp-chan,html[data-theme="dark"] #power-policy .pp-ptag,html[data-theme="dark"] #power-policy .pp-rv-ver{background:#232D5E;color:#C9CFEA}
+html[data-theme="dark"] #power-policy .pp-gap,html[data-theme="dark"] #power-policy .pp-pit,html[data-theme="dark"] #power-policy .pp-mini.pp-short,html[data-theme="dark"] #power-policy .pp-cbx.short,html[data-theme="dark"] #power-policy .pp-flow .pp-step.warn,html[data-theme="dark"] #power-policy .pp-sstep.warn,html[data-theme="dark"] #power-policy .pp-pr-r{background:#2A1F14!important;border-color:#4A3A20;color:#F0C8A0}
+html[data-theme="dark"] #power-policy .pp-gap b,html[data-theme="dark"] #power-policy .pp-pit b,html[data-theme="dark"] #power-policy .pp-stop{color:#F0A978}
+html[data-theme="dark"] #power-policy .pp-drafts,html[data-theme="dark"] #power-policy .pp-draftb{background:#2A2614;border-color:#4A4220;color:#FFE9A6}
+html[data-theme="dark"] #power-policy .pp-drafts b{color:#FFD45D}
+html[data-theme="dark"] #power-policy .pp-mini.pp-surplus,html[data-theme="dark"] #power-policy .pp-cbx.surplus,html[data-theme="dark"] #power-policy .pp-stage.s4{background:#0F2B22!important;border-color:#1F3F33}
+html[data-theme="dark"] #power-policy .pp-flow .pp-step.hl,html[data-theme="dark"] #power-policy .pp-cmp>div.after{background:#1C2553!important;border-color:#6274F0}
+html[data-theme="dark"] #power-policy .pp-svg .ax,html[data-theme="dark"] #power-policy .pp-svg .lb,html[data-theme="dark"] #power-policy .dp-nl{fill:#E5E5E5}
+html[data-theme="dark"] #power-policy .pp-svg .gl{stroke:rgba(169,177,214,.12)}
+html[data-theme="dark"] #power-policy table.pp-table tr.pp-row:hover td,html[data-theme="dark"] #power-policy table.pp-table tr.pp-row:focus-visible td{background:rgba(89,197,200,.06)!important}
+html[data-theme="dark"] #power-policy :is(.pp-arrow,.pp-sarr,.pp-i){color:#8997D6}
+html[data-theme="dark"] #power-policy .pp-cal li::before{background:#161616;border-color:#8997D6}
+html[data-theme="dark"] #power-policy .pp-cal li.s-Upcoming::before{background:#6274F0;border-color:#6274F0}
+html[data-theme="dark"] #power-policy .pp-cal li.s-Effective::before{background:#4FD69C;border-color:#4FD69C}
+html[data-theme="dark"] #power-policy .pp-cal li.s-Delayed::before{background:#161616;border-color:#FF7A8A}
+html[data-theme="dark"] #power-policy .pp-cal .pp-cal-date{color:#59C5C8}
+html[data-theme="dark"] #power-policy .pp-dir.d-up :is(.pp-dir-ic,em),html[data-theme="dark"] #power-policy .pp-dc.d-up :is(b,small){color:#4FD69C}
+html[data-theme="dark"] #power-policy .pp-dir.d-down :is(.pp-dir-ic,em),html[data-theme="dark"] #power-policy .pp-dc.d-down :is(b,small){color:#FF7A8A}
+html[data-theme="dark"] #power-policy .pp-dir.d-flat :is(.pp-dir-ic,em),html[data-theme="dark"] #power-policy .pp-dc.d-flat :is(b,small){color:#9AA6EE}
+html[data-theme="dark"] #power-policy .pp-proc-n,html[data-theme="dark"] #power-policy .pp-sn{background:#2938A8;color:#fff}
+html[data-theme="dark"] #power-policy .pp-steps li.stop .pp-sn{background:#FF7A8A;color:#0A0A0A}
+html[data-theme="dark"] #power-policy .pp-steps li::before,html[data-theme="dark"] #power-policy .pp-tl::before{background:#2A3360}
+html[data-theme="dark"] #power-policy .pp-dot{background:#FF7A8A;box-shadow:0 0 0 3px #43172A}
+html[data-theme="dark"] #power-policy .pp-sstep{background:#1F1F1F;border-color:#2A3360;color:#C9CFEA}
+html[data-theme="dark"] #power-policy .pp-sstep.hl{background:#2938A8;border-color:#2938A8;color:#fff}
+html[data-theme="dark"] #power-policy .pp-dc{background:#161616}
+html[data-theme="dark"] #power-policy .pp-pr-bar,html[data-theme="dark"] #power-policy .dp-bt{background:#2A2A2A}
+html[data-theme="dark"] #power-policy .pp-pr-bar i,html[data-theme="dark"] #power-policy .pp-exbar i{background:#6274F0}
+html[data-theme="dark"] #power-policy .pp-pr-bar i.mk,html[data-theme="dark"] #power-policy .pp-exbar i.p1{background:#D2559A;color:#fff}
+html[data-theme="dark"] #power-policy .pp-sc-seg{border-right-color:#161616}
+html[data-theme="dark"] #power-policy .pp-se-f{background:#232D5E;color:#C9CFEA}
+html[data-theme="dark"] #power-policy .pp-heat td.lv-h,html[data-theme="dark"] #power-policy .pp-key i.lv-h{background:#43172A!important;color:#FF7A8A}
+html[data-theme="dark"] #power-policy .pp-heat td.lv-m,html[data-theme="dark"] #power-policy .pp-key i.lv-m{background:#3A3410!important;color:#FFD45D}
+html[data-theme="dark"] #power-policy .pp-heat td.lv-l,html[data-theme="dark"] #power-policy .pp-key i.lv-l{background:#123B33!important;color:#4FD69C}
+html[data-theme="dark"] #power-policy .pp-key i.k1,html[data-theme="dark"] #power-policy .pp-pr-h i.k1{background:#6274F0}
+html[data-theme="dark"] #power-policy .dp-ctl button[aria-pressed="true"]{background:#2938A8;color:#fff;box-shadow:none}
+html[data-theme="dark"] #power-policy .dp-nb{fill:#161616;stroke:#2A3360}
+html[data-theme="dark"] #power-policy .dp-ic{stroke:#8997D6}html[data-theme="dark"] #power-policy .dp-ic .dp-fill{fill:#8997D6}html[data-theme="dark"] #power-policy .dp-ic .dp-doc{fill:#2A2614}
+html[data-theme="dark"] #power-policy .dp-el{stroke:#0A0A0A}
+html[data-theme="dark"] #power-policy .dp-e[data-k="money"] .dp-el{fill:#7FE0E2}
+html[data-theme="dark"] #power-policy .dp-e[data-k="contract"] .dp-el,html[data-theme="dark"] #power-policy .dp-sim-l{fill:#FFD45D}
+html[data-theme="dark"] #power-policy .dp-tip{background:#18204A;border:1px solid #2A3360;color:#F3F5FF}
+html[data-theme="dark"] #power-policy .dp-sim{background:#161616}
+html[data-theme="dark"] #power-policy .dp-tag{background:#3A3410;border-color:#4A4220;color:#FFD45D}
+html[data-theme="dark"] #power-policy .dp-sim-k .dp-dir{color:#FFD45D}
+html[data-theme="dark"] #power-policy .dp-bt .b-x{background:repeating-linear-gradient(135deg,#43172A 0 4px,#161616 4px 7px)}
+html[data-theme="dark"] #power-policy .pp-rv-ver{color:#C9CFEA}
+html[data-theme="dark"] #power-policy .pp-seg button[aria-pressed="true"]{background:#2938A8;color:#fff}
+html[data-theme="dark"] #power-policy .pp-rv-svg .rv-hit{fill:transparent}
+html[data-theme="dark"] #power-policy .pp-rv-svg :is(.rv-row,.rv-prow):is(:hover,:focus) .rv-hit,html[data-theme="dark"] #power-policy .pp-rv-svg .rv-row.on .rv-hit{fill:#232D5E}
+html[data-theme="dark"] #power-policy .pp-rv-svg .rv-link{stroke:#4A5170}
+html[data-theme="dark"] #power-policy .pp-rv-svg .rv-old{fill:#161616;stroke:#6B7392}
+html[data-theme="dark"] #power-policy .pp-rv-svg .rv-st.st-op{fill:#4FD69C}
+html[data-theme="dark"] #power-policy .pp-term:hover::after,html[data-theme="dark"] #power-policy .pp-term:focus::after{background:#18204A;border:1px solid #2A3360;color:#F3F5FF}
+html[data-theme="dark"] .pp-dialog{border-color:#2A2A2A;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+html[data-theme="dark"] .pp-dialog::backdrop{background:rgba(0,0,0,.6)}
+html[data-theme="dark"] .pp-dialog .pp-dlg-head{border-bottom-color:#2A2A2A}
+html[data-theme="dark"] .pp-dialog h3,html[data-theme="dark"] .pp-dialog section h4{color:#59C5C8}
+html[data-theme="dark"] .pp-dialog .pp-close{color:#A9B1D6}
+html[data-theme="dark"] .pp-empty{border-color:#2A2A2A;color:#A9B1D6}
+html[data-theme="dark"] .pp-cmp>div small{color:#A9B1D6}
+html[data-theme="dark"] #power-policy .pp-rv-svg .rv-st.st-build{fill:#9AA6EE}
+html[data-theme="dark"] #power-policy .pp-rv-svg .rv-st.st-model{fill:#D2559A}
+html[data-theme="dark"] #power-policy .pp-rv-svg :is(.rv-bar.o,.rv-pt.o){fill:#4A5170}
+html[data-theme="dark"] #power-policy [stroke="#303540"]{stroke:#F3F5FF}
+html[data-theme="dark"] #power-policy path[fill="#fff"]{fill:#161616}
+html[data-theme="dark"] #power-policy [stroke="#861C52"]{stroke:#D2559A}
+html[data-theme="dark"] .pp-dialog :is([style*="color:#64748B"],small[style*="#64748B"]){color:#A9B1D6!important}
+html[data-theme="dark"] #power-policy [style*="color:#64748B"]{color:#A9B1D6!important}

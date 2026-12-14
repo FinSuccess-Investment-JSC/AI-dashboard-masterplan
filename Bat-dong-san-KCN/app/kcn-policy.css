@@ -80,3 +80,47 @@ html[data-theme="dark"] .kp-svg :is(.lb,.ax){fill:#E5E5E5}
 html[data-theme="dark"] .kp-svg .gh,html[data-theme="dark"] .kp-svg .tl-d{fill:#c7cdf5}
 html[data-theme="dark"] .kp-svg .gl{stroke:#2A2A2A}
 html[data-theme="dark"] .kp-svg .tl-plan{fill:#161616}
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] .kp{--kp-line:var(--line,#2A2A2A);--kp-ink:var(--ink,#F3F5FF);--kp-mut:var(--muted,#A9B1D6);--kp-card:var(--card,#1F1F1F)}
+:root[data-theme=dark] .kp-col.kp-on{border-color:#8997D6}
+:root[data-theme=dark] .kp-ch span{color:#F3F5FF}
+:root[data-theme=dark] .kp-node:hover,:root[data-theme=dark] .kp-node:focus-visible{border-color:#8997D6}
+:root[data-theme=dark] .kp-node.kp-sel{background:#1F1F1F;border-color:#8997D6;border-left-color:#8997D6}
+:root[data-theme=dark] .kp-bdg{color:#FFD45D;background:#3A3410}
+:root[data-theme=dark] .kp-panel{border:1px solid #8997D6}
+:root[data-theme=dark] .kp-ph h4{color:#59C5C8}
+:root[data-theme=dark] .kp-chip-r{color:#8FB6FF}
+:root[data-theme=dark] .kp-ac b{color:#F3F5FF}
+:root[data-theme=dark] .kp-ac[aria-pressed="true"]{border-color:#8997D6;background:#1F1F1F}
+:root[data-theme=dark] .kp-rc b{color:#F3F5FF}
+:root[data-theme=dark] .kp-v.kp-prev{border-left-color:#2A2A2A}
+:root[data-theme=dark] .kp-st-current{background:#123B33;color:#4FD69C}
+:root[data-theme=dark] .kp-st-upcoming{background:#3A3410;color:#FFD45D}
+:root[data-theme=dark] .kp-st-replaced,:root[data-theme=dark] .kp-st-expired{background:#1F1F1F;color:#F3F5FF}
+:root[data-theme=dark] .kp-st-unknown,:root[data-theme=dark] .kp-st-future{background:#1F1F1F;color:#A9B1D6}
+:root[data-theme=dark] .kp-tr{color:#FFD45D}
+:root[data-theme=dark] .kp-more summary{color:#8FB6FF}
+:root[data-theme=dark] .kp-drill{border:1px solid #8997D6;color:#8FB6FF}
+:root[data-theme=dark] .kp-pr i{color:#8FB6FF}
+:root[data-theme=dark] .kp-bx{background:#161616;color:#F3F5FF}
+:root[data-theme=dark] .kp-bx2{color:#4FD69C}
+:root[data-theme=dark] .kp-flows span{background:#161616}
+:root[data-theme=dark] .kp-steps li::before{border:1.5px solid #8997D6;color:#8FB6FF}
+:root[data-theme=dark] .kp-steps b{color:#F3F5FF}
+:root[data-theme=dark] .kp-ln b{color:#F3F5FF}
+:root[data-theme=dark] .kp-blk{background:#1F1F1F;color:#F3F5FF}
+:root[data-theme=dark] .kp-blk.kp-cash{background:#1F1F1F;color:#4FD69C}
+:root[data-theme=dark] .kp-tlh{color:#F3F5FF}
+:root[data-theme=dark] .kp-lg i.o{border:1.5px solid #8997D6}
+:root[data-theme=dark] .kp-lane{fill:#F3F5FF}
+:root[data-theme=dark] .kp-ax{stroke:#2A2A2A}
+:root[data-theme=dark] .kp-grid{stroke:#2A2A2A}
+:root[data-theme=dark] .kp-tk{fill:#A9B1D6}
+:root[data-theme=dark] .kp-nowt{fill:#FFD45D}
+:root[data-theme=dark] .kp-trt{fill:#FFD45D}
+:root[data-theme=dark] .kp-ev circle.f{fill:#8FB6FF;stroke:#2A2A2A}
+:root[data-theme=dark] .kp-ev circle.o{fill:#161616;stroke:#8997D6}
+:root[data-theme=dark] .kp-ev .kp-n{fill:#161616}
+:root[data-theme=dark] .kp-ev .kp-n.o{fill:#8FB6FF}
+:root[data-theme=dark] .kp-dl{fill:#F3F5FF}
+:root[data-theme=dark] .kp-lk{color:#8FB6FF}

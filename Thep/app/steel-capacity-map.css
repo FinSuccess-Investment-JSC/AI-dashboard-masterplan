@@ -51,8 +51,21 @@
 .scm-mk{background:none;border:0}.scm-mk svg{display:block;overflow:visible}.scm-mk.on svg{filter:drop-shadow(0 0 0 #111) drop-shadow(0 0 2px #111)}.scm-mk.hi svg{filter:drop-shadow(0 2px 4px rgba(29,38,120,.35))}
 .scm-tip{font:500 12px/1.5 Inter,sans-serif;max-width:340px;white-space:normal}.scm-tip-s{color:#7a8399}
 .scm-isl{font:600 11px Inter,sans-serif;color:#2938A8;white-space:nowrap}
-:root[data-theme=dark] .scm-map{background:#121a2c}:root[data-theme=dark] .scm-side,:root[data-theme=dark] .scm-k,:root[data-theme=dark] .scm-pipe,:root[data-theme=dark] .scm-ins{background:var(--card,#141a33)}
-:root[data-theme=dark] .scm-sh,:root[data-theme=dark] .scm-ch-h,:root[data-theme=dark] .scm-k b,:root[data-theme=dark] .scm-in b{color:#E8EBFA}
+:root[data-theme=dark] .scm-map{background:#161616}:root[data-theme=dark] .scm-side,:root[data-theme=dark] .scm-k,:root[data-theme=dark] .scm-pipe,:root[data-theme=dark] .scm-ins{background:var(--card,#161616)}
+:root[data-theme=dark] .scm-sh,:root[data-theme=dark] .scm-ch-h,:root[data-theme=dark] .scm-k b,:root[data-theme=dark] .scm-in b{color:#F3F5FF}
 @media (max-width:1180px){.scm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:980px){.scm-wrap{grid-template-columns:minmax(0,1fr);height:auto}.scm-map{height:500px}.scm-below{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.scm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.scm-map{height:420px}.scm-bar{grid-template-columns:90px 1fr 46px}}
+
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .scm-reset{color:#8FB6FF}
+html[data-theme="dark"] .scm-home{background:#161616;color:#8FB6FF}
+html[data-theme="dark"] .scm-bt{background:#1F1F1F}
+html[data-theme="dark"] .scm-rb:hover span:first-child{color:#8FB6FF}
+html[data-theme="dark"] .scm-rt{background:#1F1F1F}
+html[data-theme="dark"] .scm-back{color:#8FB6FF}
+html[data-theme="dark"] .scm-noxy summary{color:#FF7A8A}
+html[data-theme="dark"] .scm-noxy button{color:#8FB6FF}
+html[data-theme="dark"] .scm-gaps summary{color:#8FB6FF}
+html[data-theme="dark"] .scm-tip-s{color:#A9B1D6}
+html[data-theme="dark"] .scm-isl{color:#8FB6FF}

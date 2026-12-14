@@ -29,8 +29,18 @@ def series_file(rel, path):
     for k in path.strip('/').split('/'):
         if not isinstance(o, dict) or k not in o: return None
         o = o[k]
-    r = o.get('records') or o.get('data') or [] if isinstance(o, dict) else []
-    return [x for x in r if isinstance(x, dict) and x.get('value') is not None]
+    if isinstance(o, dict) and ('records' in o or 'data' in o): o = o.get('records') or o.get('data')
+    if isinstance(o, dict):  # {"2026-11": 123, ...}
+        o = [{'date': k, 'value': v} for k, v in sorted(o.items()) if isinstance(v, (int, float))]
+    out = []
+    for x in o or []:
+        if isinstance(x, (list, tuple)) and len(x) >= 2: x = {'date': x[0], 'value': x[1]}
+        if isinstance(x, dict) and isinstance(x.get('value'), (int, float)): out.append(x)
+    return out
+
+def same_month_last_year(r):
+    d = str(r[-1]['date']); key = f'{int(d[:4]) - 1}{d[4:7]}'
+    return next((x for x in reversed(r[:-1]) if str(x['date'])[:7] == key), None)
 
 def load(p, d):
     return json.loads(p.read_text(encoding='utf-8')) if p.exists() else d
@@ -47,9 +57,15 @@ def main():
             back = s.get('back', 5)
             if not r or len(r) < back + 1: continue
             last, prev, wk = r[-1], r[-2], r[-1 - back]
-            d1 = (last['value'] / prev['value'] - 1) * 100; d5 = (last['value'] / wk['value'] - 1) * 100
             sk = f'{sector}:{s["key"]}'
             if seen.get(sk) == last['date']: continue
+            if s.get('yoy'):  # số sản lượng/doanh số theo tháng có mùa vụ: chỉ so cùng kỳ năm trước
+                ly = same_month_last_year(r)
+                if not ly or not ly['value']: continue
+                prev = wk = ly; d1 = d5 = (last['value'] / ly['value'] - 1) * 100; back = 'yoy'
+            else:
+                if not prev['value'] or not wk['value']: continue
+                d1 = (last['value'] / prev['value'] - 1) * 100; d5 = (last['value'] / wk['value'] - 1) * 100
             if abs(d1) >= s['day'] or abs(d5) >= s['week']:
                 seen[sk] = last['date']; added += 1
                 cand['items'].append({'sector': sector, 'kind': 'price', 'key': s['key'], 'label': s['label'], 'unit': s['unit'],

@@ -1,5 +1,5 @@
 {
- "_note": "Nhật ký chuyên viên ngành: ngưỡng biến động giá và báo cáo dự báo để AI soạn nháp. Chuỗi: key (data/daily-data.js) hoặc file+path (JSON ngành, bản ghi date/value). day = % so với điểm trước, week = % so với 'back' điểm trước (mặc định 5). freq m = chuỗi cuối tháng (điểm cuối có thể là giữa tháng).",
+ "_note": "Nhật ký chuyên viên ngành: ngưỡng biến động giá và báo cáo dự báo để AI soạn nháp. Chuỗi: key (data/daily-data.js) hoặc file+path (JSON ngành, bản ghi date/value). day = % so với điểm trước, week = % so với 'back' điểm trước (mặc định 5). freq m = chuỗi cuối tháng (điểm cuối có thể là giữa tháng). yoy:true = chỉ so với cùng tháng năm trước (sản lượng, doanh số có mùa vụ); ngưỡng là 'day'.",
  "Dau-khi": {
   "series": [
    {
@@ -368,6 +368,18 @@
     "week": 10,
     "freq": "m",
     "back": 3
+   },
+   {
+    "key": "milk_output",
+    "label": "Sản lượng sữa tươi",
+    "unit": "triệu lít",
+    "file": "data/retail-public-data.json",
+    "path": "blocks/macro/series/milk_output",
+    "day": 12,
+    "week": 12,
+    "freq": "m",
+    "back": 3,
+    "yoy": true
    }
   ],
   "outlooks": []
@@ -490,6 +502,242 @@
     "id": "usda-wasde",
     "name": "USDA WASDE (gạo, cà phê)",
     "url": "https://www.usda.gov/oce/commodity/wasde"
+   }
+  ]
+ },
+ "Bia": {
+  "series": [
+   {
+    "key": "beer_output",
+    "label": "Sản lượng bia",
+    "unit": "triệu lít",
+    "file": "data/retail-public-data.json",
+    "path": "blocks/macro/series/beer_output",
+    "day": 15,
+    "week": 15,
+    "freq": "m",
+    "back": 3,
+    "yoy": true
+   }
+  ],
+  "outlooks": []
+ },
+ "Nhua": {
+  "series": [
+   {
+    "key": "resin_ppi",
+    "label": "PPI hạt nhựa (Mỹ)",
+    "unit": "1982 = 100",
+    "file": "data/plastic-prices.json",
+    "path": "series/resin_ppi",
+    "day": 3,
+    "week": 6,
+    "freq": "m",
+    "back": 3
+   },
+   {
+    "key": "brent_m",
+    "label": "Dầu Brent (bình quân tháng)",
+    "unit": "USD/thùng",
+    "file": "data/plastic-prices.json",
+    "path": "series/brent",
+    "day": 8,
+    "week": 15,
+    "freq": "m",
+    "back": 3
+   }
+  ],
+  "outlooks": []
+ },
+ "O-to-xe-may": {
+  "series": [
+   {
+    "key": "vama",
+    "label": "Doanh số ô tô VAMA",
+    "unit": "xe",
+    "file": "data/auto-sales.json",
+    "path": "vama/reported",
+    "day": 20,
+    "week": 20,
+    "freq": "m",
+    "back": 3,
+    "yoy": true
+   },
+   {
+    "key": "car_output",
+    "label": "Sản lượng sản xuất ô tô",
+    "unit": "nghìn chiếc",
+    "file": "data/retail-public-data.json",
+    "path": "blocks/macro/series/car_output",
+    "day": 20,
+    "week": 20,
+    "freq": "m",
+    "back": 3,
+    "yoy": true
+   },
+   {
+    "key": "moto_output",
+    "label": "Sản lượng sản xuất xe máy",
+    "unit": "nghìn chiếc",
+    "file": "data/retail-public-data.json",
+    "path": "blocks/macro/series/moto_output",
+    "day": 15,
+    "week": 15,
+    "freq": "m",
+    "back": 3,
+    "yoy": true
+   }
+  ],
+  "outlooks": []
+ },
+ "Hang-khong": {
+  "series": [
+   {
+    "key": "air_pax",
+    "label": "Khách vận chuyển hàng không",
+    "unit": "nghìn lượt",
+    "file": "data/aviation-data.json",
+    "path": "blocks/macro/series/air_pax",
+    "day": 12,
+    "week": 12,
+    "freq": "m",
+    "back": 3,
+    "yoy": true
+   },
+   {
+    "key": "visitors_air",
+    "label": "Khách quốc tế đến bằng đường không",
+    "unit": "lượt",
+    "file": "data/aviation-data.json",
+    "path": "blocks/macro/series/visitors_air",
+    "day": 15,
+    "week": 15,
+    "freq": "m",
+    "back": 3,
+    "yoy": true
+   },
+   {
+    "key": "brent",
+    "label": "Brent (chi phí nhiên liệu bay)",
+    "unit": "USD/thùng",
+    "day": 4,
+    "week": 8
+   }
+  ],
+  "outlooks": []
+ },
+ "Ban-le": {
+  "series": [
+   {
+    "key": "retail_total",
+    "label": "Tổng mức bán lẻ hàng hóa & dịch vụ",
+    "unit": "tỷ VND",
+    "file": "data/retail-public-data.json",
+    "path": "blocks/macro/series/retail_total",
+    "day": 12,
+    "week": 12,
+    "freq": "m",
+    "back": 3,
+    "yoy": true
+   },
+   {
+    "key": "gold_sjc",
+    "label": "Vàng miếng SJC",
+    "unit": "nghìn VND/lượng",
+    "file": "data/retail-public-data.json",
+    "path": "blocks/gold/series/gold_sjc",
+    "day": 3,
+    "week": 6,
+    "freq": "m",
+    "back": 4
+   }
+  ],
+  "outlooks": []
+ },
+ "Duoc": {
+  "series": [
+   {
+    "key": "import_drugs",
+    "label": "Nhập khẩu dược phẩm",
+    "unit": "triệu USD",
+    "file": "data/pharma-public-data.json",
+    "path": "blocks/macro/series/import_drugs",
+    "day": 20,
+    "week": 20,
+    "freq": "m",
+    "back": 3,
+    "yoy": true
+   },
+   {
+    "key": "import_api",
+    "label": "Nhập khẩu nguyên liệu dược",
+    "unit": "triệu USD",
+    "file": "data/pharma-public-data.json",
+    "path": "blocks/macro/series/import_api",
+    "day": 20,
+    "week": 20,
+    "freq": "m",
+    "back": 3,
+    "yoy": true
+   }
+  ],
+  "outlooks": []
+ },
+ "Bat-dong-san": {
+  "series": [
+   {
+    "key": "cbond",
+    "label": "Phát hành TPDN",
+    "unit": "tỷ VND",
+    "file": "data/realestate-public-data.json",
+    "path": "blocks/cbond_issuance",
+    "day": 50,
+    "week": 50,
+    "freq": "m",
+    "back": 3,
+    "yoy": true
+   }
+  ],
+  "outlooks": [
+   {
+    "id": "cbre-vn",
+    "name": "CBRE Vietnam Market Insights (quý)",
+    "url": "https://www.cbre.com.vn/insights"
+   },
+   {
+    "id": "dkra",
+    "name": "DKRA Group báo cáo thị trường (tháng/quý)",
+    "url": "https://dkra.vn/"
+   }
+  ]
+ },
+ "Bat-dong-san-KCN": {
+  "series": [],
+  "outlooks": [
+   {
+    "id": "cw-marketbeat",
+    "name": "Cushman & Wakefield MarketBeat KCN (quý)",
+    "url": "https://www.cushmanwakefield.com/en/vietnam/insights"
+   },
+   {
+    "id": "cbre-vn",
+    "name": "CBRE Vietnam Market Insights (quý)",
+    "url": "https://www.cbre.com.vn/insights"
+   },
+   {
+    "id": "mpi-fdi",
+    "name": "FDI đăng ký/giải ngân hằng tháng (Cục Đầu tư nước ngoài)",
+    "url": "https://fia.mof.gov.vn/"
+   }
+  ]
+ },
+ "Vien-thong": {
+  "series": [],
+  "outlooks": [
+   {
+    "id": "mic-telecom",
+    "name": "Số liệu viễn thông của Bộ KH&CN (thuê bao, doanh thu)",
+    "url": "https://mst.gov.vn/"
    }
   ]
  }

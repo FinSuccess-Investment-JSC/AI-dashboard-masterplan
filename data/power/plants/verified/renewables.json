@@ -1,0 +1,1530 @@
+{
+  "about": "Sửa và bổ sung nhà máy điện gió, mặt trời, sinh khối, điện rác (REN-C01…C08, REN-A01…A14, REN-P01…P05, 4 cặp gió REN-W01…W04) theo audit 11/12/2026.",
+  "checked_at": "2026-12-11",
+  "sources": {
+    "REN-S01": {
+      "title": "Hà Đô",
+      "url": "https://hado.com.vn/du-an-dien-gi%C3%B3-7a-chinh-thuc-cod-4-turbine-cuoi-cung",
+      "publisher": "Hà Đô",
+      "published": "2021-10-30",
+      "period": null,
+      "page": null,
+      "evidence": "Một dự án gió 7 A 50 MW tại Phước Minh, Thuận Nam, Ninh Thuận; COD toàn bộ 30/10/2021.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S02": {
+      "title": "Hà Đô",
+      "url": "https://hado.com.vn/du-an-dien-mat-troi-sp-infra-1-chinh-thuc-van-hanh-thuong-mai-tu-ngay-4-9-2020",
+      "publisher": "Hà Đô",
+      "published": "2020-09-04",
+      "period": null,
+      "page": null,
+      "evidence": "SP Infra 1 là dự án 50 MWp, 58, 7 ha tại Phước Thái/Phước Vinh; COD 04/09/2020.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S03": {
+      "title": "Hà Đô",
+      "url": "https://hado.com.vn/tap-doan-ha-do-khanh-thanh-nha-may-dien-mat-troi-ha-do-ninh-phuoc-tai-ninh-thuan",
+      "publisher": "Hà Đô",
+      "published": "2020-10-24",
+      "period": null,
+      "page": null,
+      "evidence": "Hà Đô Ninh Phước cùng địa điểm, 50 MWp, 58, 7 ha, COD 04/09/2020; là cùng tài sản với SP Infra 1.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S04": {
+      "title": "Thiên Tân Group",
+      "url": "https://www.thientangroup.vn/du-an/du-an-dien-mat-troi-ninh-thuan.html",
+      "publisher": "Thiên Tân Group",
+      "published": "2025-12-01",
+      "period": null,
+      "page": null,
+      "evidence": "1.000 MW là quy hoạch nhiều giai đoạn; chủ đầu tư xác nhận GĐ 1 50 MW hòa lưới 02/2020. Không chứng minh toàn bộ các phase khác chưa COD.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S05": {
+      "title": "Bộ Công Thương",
+      "url": "https://moit.gov.vn/bao-ve-moi-truong/nha-may-dien-rac-soc-son-duoc-cap-giay-phep-moi-truong.html",
+      "publisher": "Bộ Công Thương",
+      "published": "2023-11-30",
+      "period": null,
+      "page": null,
+      "evidence": "Sóc Sơn nằm trong Khu liên hợp Nam Sơn, Hà Nội; 3 tổ ×30 MW =90 MW, gồm 15 MW dự phòng.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S06": {
+      "title": "BCG Energy",
+      "url": "https://bcgenergy.com.vn/bcg-vinh-long",
+      "publisher": "BCG Energy",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "VNECO/BCG Vĩnh Long tại Vũng Liêm, tỉnh Vĩnh Long; 49, 3 MW được nhà phát triển ghi đang vận hành.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S07": {
+      "title": "Báo Chính phủ",
+      "url": "https://baochinhphu.vn/ba-ria-vung-tau-chuan-bi-van-hanh-2-nha-may-dien-mat-troi-102273787.htm",
+      "publisher": "Báo Chính phủ",
+      "published": "2020-06-08",
+      "period": null,
+      "page": null,
+      "evidence": "Hồ Gia Hoét 1 và Hồ Tầm Bó đặt tại Quảng Thành, Châu Đức, Bà Rịa–Vũng Tàu; mỗi dự án 35 MWp. Nguồn này chỉ chứng minh địa điểm/thiết kế, không chứng minh COD.",
+      "data_type": "actual",
+      "source_type": "secondary"
+    },
+    "REN-S08": {
+      "title": "Xuân Thiện Group",
+      "url": "https://xuanthiengroup.vn/dong-dien-tram-bien-ap-500kv-nha-may-dien-mat-troi-lon-nhat-dong-nam-a/",
+      "publisher": "Xuân Thiện Group",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Xuân Thiện Ea Súp GĐ 1:600 MWac/831 MWp.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S09": {
+      "title": "BIM Group",
+      "url": "https://www.bimgroup.com/tin-tuc/bai-viet/bim-energy--nang-luong-tai-tao-la-tuong-lai",
+      "publisher": "BIM Group",
+      "published": null,
+      "period": "2019-04; bài mô tả diễn đàn năm 2020",
+      "page": null,
+      "evidence": "Cụm BIM 1/2/3 hòa lưới tháng 4/2019; lần lượt 30/250/50 MWp, tổng 330 MWp.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S10": {
+      "title": "Báo Chính phủ dẫn nghiệm thu EVN",
+      "url": "https://baochinhphu.vn/evn-nghiem-thu-va-dua-vao-su-dung-nha-may-dien-mat-troi-phuoc-thai-1-102277234.htm",
+      "publisher": "Báo Chính phủ dẫn nghiệm thu EVN",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Phước Thái 1 công suất 50 MWp, COD 09/07/2020, EVN làm chủ đầu tư.",
+      "data_type": "actual",
+      "source_type": "secondary"
+    },
+    "REN-S11": {
+      "title": "EVN",
+      "url": "https://evn.com.vn/d/vi-VN/news/Nghiem-thu-hoan-thanh-cap-chu-dau-tu-doi-voi-du-an-Nha-may-dien-mat-troi-Phuoc-Thai-2-60-13-506091",
+      "publisher": "EVN",
+      "published": "2025-12-17",
+      "period": null,
+      "page": null,
+      "evidence": "Phước Thái 2 nghiệm thu đưa vào sử dụng 17/12/2025, 87, 5 MW tương đương 100 MWp; EVN owner, Vĩnh Tân 4 tiếp nhận vận hành.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S12": {
+      "title": "EVN",
+      "url": "https://www.evn.com.vn/d/vi-VN/news/Cac-nha-may-dien-mat-troi-Phuoc-Thai-da-hoa-luoi-phat-dien-60-17-504422",
+      "publisher": "EVN",
+      "published": "2025-08-29",
+      "period": null,
+      "page": null,
+      "evidence": "Phước Thái 2/3 hòa lưới 28/08/2025; 100/50 MWp. Ngày hòa lưới không mặc định là COD.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S13": {
+      "title": "EVN",
+      "url": "https://www.evn.com.vn/d/vi-VN/news/Tai-lieu-sinh-hoat-chuyen-de-so-9-60-210-508042",
+      "publisher": "EVN",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "EVN xác nhận trong kế hoạch 2021–2025 đã đưa Phước Thái 2(100 MWp), Phước Thái 3(50 MWp) vào vận hành.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S14": {
+      "title": "QNS",
+      "url": "https://qns.com.vn/nha-may-duong-an-khe-buoc-vao-nien-vu-mia-duong-2024-2025-1733408051?page=14",
+      "publisher": "QNS",
+      "published": "2024-12-05",
+      "period": null,
+      "page": null,
+      "evidence": "Nhà máy Điện sinh khối An Khê đang sản xuất công suất 95 MW; đơn vị chi nhánh QNS tại Gia Lai.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S15": {
+      "title": "BCTN2019 QNS",
+      "url": "https://qns.com.vn/storages/shareholders/files/qns-cong-bo-bao-cao-thuong-nien-nam-2019-1584931247-15849317691.pdf",
+      "publisher": "BCTN2019 QNS",
+      "published": "2020-03-23",
+      "period": null,
+      "page": "40",
+      "evidence": "An Khê 95 MW chạy thử cuối 2017, khai thác hòa lưới từ đầu 2018.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S16": {
+      "title": "KCP Việt Nam",
+      "url": "https://kcp.vn/gioi-thieu",
+      "publisher": "KCP Việt Nam",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "KCP Phú Yên dùng bã mía, 30 MW GĐ 1 đang hòa lưới; 60 MW là quy mô thiết kế/mở rộng.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S17": {
+      "title": "EVN",
+      "url": "https://www.evn.com.vn/d6/news/Nha-may-dien-sinh-khoi-KCP-Phu-Yen-chinh-thuc-hoa-luoi-dien-quoc-gia-120-17-19796.aspx",
+      "publisher": "EVN",
+      "published": "2017-04-04",
+      "period": null,
+      "page": null,
+      "evidence": "KCP Phú Yên hoàn thành GĐ 1 30 MW hòa lưới 2017 tại Sơn Hòa, Phú Yên.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S18": {
+      "title": "AMACCAO",
+      "url": "https://amaccao.vn/amaccao-doanh-nghiep-thuan-viet-bien-diem-nong-rac-thai-thanh-diem-den-cong-nghe-moi-truong/",
+      "publisher": "AMACCAO",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Seraphin tại Xuân Sơn/Sơn Tây, Hà Nội 37 MW; tiếp nhận rác 01/05/2025, hòa lưới/phát thương mại 01/07/2025, khánh thành 18/09/2025.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S19": {
+      "title": "UBND phường Tùng Thiện,Hà Nội",
+      "url": "https://tungthien.hanoi.gov.vn/tin-tuc-su-kien/ha-noi-khanh-thanh-nha-may-dien-rac-seraphin-cong-suat-2250-tan-ngay-dem-2694250918151404001.htm",
+      "publisher": "UBND phường Tùng Thiện,Hà Nội",
+      "published": "2025-09-18",
+      "period": null,
+      "page": null,
+      "evidence": "Seraphin 37 MW khánh thành 18/09/2025, khu Xuân Sơn, Hà Nội.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S20": {
+      "title": "Bộ Môi trường Nhật Bản, báo cáo hợp tác2022",
+      "url": "https://www.env.go.jp/earth/coop/lowcarbon-asia/english/project/data/EN_VNM_2022_07.pdf",
+      "publisher": "Bộ Môi trường Nhật Bản, báo cáo hợp tác2022",
+      "published": null,
+      "period": null,
+      "page": "122",
+      "evidence": "Thoi Lai Waste Power Plant, Cần Thơ, China Everbright, 7.5 MW; hoạt động từ 10/2018 (có thể gồm giai đoạn thử).",
+      "data_type": "actual",
+      "source_type": "secondary"
+    },
+    "REN-S21": {
+      "title": "Thông cáo China Everbright",
+      "url": "https://doc.irasia.com/listco/hk/cebenvironment/press/p181209.pdf",
+      "publisher": "Thông cáo China Everbright",
+      "published": "2018-12-09",
+      "period": null,
+      "page": null,
+      "evidence": "Cần Thơ WTE commenced operation; thông cáo 09/12/2018.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S22": {
+      "title": "EVNNPC",
+      "url": "https://npc.com.vn/tin-dien-luc-mien-bac/tang-cuong-phoi-hop-khach-hang-lon-bao-dam-cung-ung-dien-mua-nang-nong-2026-49052.html",
+      "publisher": "EVNNPC",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Nguồn cấp điện hiện tại Thanh Hóa có NMĐMT Yên Định 30 MW; bài năm 2026.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S23": {
+      "title": "Trung tâm Xúc tiến Công Thương Thanh Hóa",
+      "url": "https://khuyencongthanhhoa.gov.vn/bai-viet/7740",
+      "publisher": "Trung tâm Xúc tiến Công Thương Thanh Hóa",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Yên Định/Yên Thái 30 MW, hoạt động từ 2019; còn 3 điện sinh khối Lam Sơn/Việt Đài/Nông Cống, tổng 47, 7 MW.",
+      "data_type": "actual",
+      "source_type": "secondary"
+    },
+    "REN-S24": {
+      "title": "PowerCare,đơn vị O&M",
+      "url": "https://powercare.vn/cam-hung-solar-power-plant/",
+      "publisher": "PowerCare,đơn vị O&M",
+      "published": "2021-09-29",
+      "period": null,
+      "page": null,
+      "evidence": "Cẩm Hưng 29 MWp, tại Cẩm Hưng/Cẩm Quan, Cẩm Xuyên, Hà Tĩnh.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S25": {
+      "title": "PowerCare",
+      "url": "https://www.powercare.vn/vi/thanh-lap-chi-bo-nha-may-dien-nang-luong-mat-troi-xa-cam-hung/",
+      "publisher": "PowerCare",
+      "published": "2025-01-18",
+      "period": null,
+      "page": null,
+      "evidence": "Power Care là đơn vị quản lý vận hành Nhà máy ĐMT Cẩm Hưng, có nhân sự vận hành hiện hữu năm 2025.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S26": {
+      "title": "Xúc tiến đầu tư Hà Tĩnh",
+      "url": "https://xuctiendautu.hatinh.gov.vn/vi/bai-viet/ha-tinh-dan-tro-thanh-trung-tam-nang-luong-cua-khu-vuc-1765156343850.html",
+      "publisher": "Xúc tiến đầu tư Hà Tĩnh",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Cẩm Hòa và Cẩm Hưng đã đi vào hoạt động; bài cuối 2025.",
+      "data_type": "actual",
+      "source_type": "secondary"
+    },
+    "REN-S27": {
+      "title": "Ban QL KKT Hà Tĩnh",
+      "url": "https://khukinhte.hatinh.gov.vn/portal/pages/2019/Cong-nghiep-Ha-Tinh-tiep-da-tang-truong-650789.aspx",
+      "publisher": "Ban QL KKT Hà Tĩnh",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Cẩm Hòa thiết kế 50 MWp. Chỉ dùng công suất thiết kế; trạng thái dùng nguồn REN-S 26.",
+      "data_type": "actual",
+      "source_type": "secondary"
+    },
+    "REN-S28": {
+      "title": "Thiên Tân Group",
+      "url": "https://thientangroup.vn/tin-noi-bo/ban-tuyen-giao-trung-uong-tham-va-lam-viec-tai-nha-may-dien-mat-troi-mo-duc.html",
+      "publisher": "Thiên Tân Group",
+      "published": "2019-06-06",
+      "period": null,
+      "page": null,
+      "evidence": "Mộ Đức đang hoạt động 19, 2 MWp, pháp nhân Thiên Tân Solar.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S29": {
+      "title": "SembcorpFY2025 operationaldata",
+      "url": "https://www.sembcorp.com/media/fidmtsut/sci_fy2025_operational-data.pdf",
+      "publisher": "SembcorpFY2025 operationaldata",
+      "published": null,
+      "period": null,
+      "page": "4",
+      "evidence": "Mua danh mục GELEX một phần hoàn tất 19/06/2024; phần thủy điện hoàn tất 10/12/2025.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S30": {
+      "title": "SembcorpBCTN2025",
+      "url": "https://media.sembcorp.com/data/cms/ar/ar2025/assets/pdf/Sembcorp_AR25_Single_Pages.pdf",
+      "publisher": "SembcorpBCTN2025",
+      "published": null,
+      "period": null,
+      "page": "24",
+      "evidence": "Đã mua 196 MW điện gió/mặt trời của GELEX 2024; thêm 49 MW thủy điện 2025.",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-S31": {
+      "title": "BCTN2024 BCG Energy, bản sao công bố thông tin",
+      "url": "https://cafef1.mediacdn.vn/download/210425/bge-bao-cao-thuong-nien-2024-1-558286.pdf",
+      "publisher": "BCTN2024 BCG Energy, bản sao công bố thông tin",
+      "published": null,
+      "period": null,
+      "page": "35",
+      "evidence": "Phù Mỹ 1/2/3:120/110/100 MW; các phần COD 2020 và 30/05/2023; chi tiết các phase bằng MWp. Cần lấy đúng bản đính chính từ IR nếu cập nhật ownership.",
+      "data_type": "actual",
+      "source_type": "company_report_mirror"
+    },
+    "REN-OSM-BIM1": {
+      "title": "OpenStreetMap way/881704479 – Nhà máy điện mặt trời BIM 1",
+      "url": "https://www.openstreetmap.org/way/881704479",
+      "publisher": "OpenStreetMap",
+      "published": "2026-08-28",
+      "period": null,
+      "page": null,
+      "evidence": "Footprint nhà máy trên OSM; chỉ chứng minh hình học/vị trí.",
+      "data_type": "calculated",
+      "source_type": "geospatial_only"
+    },
+    "REN-OSM-BIM1B": {
+      "title": "OpenStreetMap way/1459741548 – Nhà máy điện mặt trời BIM 1 (footprint phụ)",
+      "url": "https://www.openstreetmap.org/way/1459741548",
+      "publisher": "OpenStreetMap",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Footprint nhà máy trên OSM; chỉ chứng minh hình học/vị trí.",
+      "data_type": "calculated",
+      "source_type": "geospatial_only"
+    },
+    "REN-OSM-BIM3": {
+      "title": "OpenStreetMap way/1091686587 – Nhà máy điện mặt trời BIM 3",
+      "url": "https://www.openstreetmap.org/way/1091686587",
+      "publisher": "OpenStreetMap",
+      "published": "2026-08-28",
+      "period": null,
+      "page": null,
+      "evidence": "Footprint nhà máy trên OSM; chỉ chứng minh hình học/vị trí.",
+      "data_type": "calculated",
+      "source_type": "geospatial_only"
+    },
+    "REN-OSM-CT": {
+      "title": "OpenStreetMap way/1547171533 – Nhà máy xử lý chất thải rắn Cần Thơ",
+      "url": "https://www.openstreetmap.org/way/1547171533",
+      "publisher": "OpenStreetMap",
+      "published": "2026-08-04",
+      "period": null,
+      "page": null,
+      "evidence": "Footprint nhà máy trên OSM; chỉ chứng minh hình học/vị trí.",
+      "data_type": "calculated",
+      "source_type": "geospatial_only"
+    },
+    "REN-OSM-PT": {
+      "title": "OpenStreetMap relation/18092600 – Nhà máy Điện Mặt trời Phước Thái",
+      "url": "https://www.openstreetmap.org/relation/18092600",
+      "publisher": "OpenStreetMap",
+      "published": "2026-08-28",
+      "period": null,
+      "page": null,
+      "evidence": "Multipolygon cụm Phước Thái, không ghi phase; tâm bbox 11.57032, 108.86273 chỉ là ứng viên cụm.",
+      "data_type": "calculated",
+      "source_type": "geospatial_only"
+    },
+    "REN-OSM-HADO": {
+      "title": "OpenStreetMap way/881706485 – Nhà máy điện mặt trời Hà Đô Ninh Phước",
+      "url": "https://www.openstreetmap.org/way/881706485",
+      "publisher": "OpenStreetMap",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Footprint nhà máy trên OSM; chỉ chứng minh hình học/vị trí.",
+      "data_type": "calculated",
+      "source_type": "geospatial_only"
+    },
+    "REN-OSM-TT": {
+      "title": "OpenStreetMap relation/13714489 – THIÊN TÂN 1.2 (và relation/18122774 THIÊN TÂN 1.4)",
+      "url": "https://www.openstreetmap.org/relation/13714489",
+      "publisher": "OpenStreetMap",
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Hai relation THIÊN TÂN 1.2 và 1.4 không có công suất.",
+      "data_type": "calculated",
+      "source_type": "geospatial_only"
+    },
+    "REN-W-HADUONG": {
+      "title": "Bộ dữ liệu điện gió Ha-Duong (4/2022), phụ lục 3",
+      "url": "https://zenodo.org/records/6517279",
+      "publisher": null,
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Liệt kê riêng Tân Ân 1 GĐ1 25 MW và V1-2 Trà Vinh 48 MW trong 84 NM được EVN công nhận COD đến 31/10/2021; liệt kê riêng LIG Hướng Hóa 1/2 và Nexif Bến Tre GĐ1/GĐ2-3 ở giai đoạn triển khai.",
+      "data_type": "actual",
+      "source_type": "secondary"
+    },
+    "REN-W-EVN2024": {
+      "title": "EVN – cập nhật COD dự án NLTT chuyển tiếp 31/10/2024",
+      "url": "https://www.evn.com.vn/userfile/User/giangtcdl/files/2024/11/31102024capnhatCODduanNLTTchuyentiep.pdf",
+      "publisher": null,
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Tân Ân 1 GĐ 2021-2025: phần 45 MW đã COD, phần 30 MW chưa COD (dự án chuyển tiếp, COD sau 01/11/2021).",
+      "data_type": "actual",
+      "source_type": "primary"
+    },
+    "REN-W-V12MR": {
+      "title": "The Investor – 4 dự án điện gió với Tokyo Gas, Kumagai Gumi",
+      "url": "https://theinvestor.vn/vietnam-firms-partner-with-tokyo-gas-kumagai-gumi-to-build-4-wind-power-projects-in-southern-vietnam-d17214.html",
+      "publisher": null,
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "V1-2 Trà Vinh mở rộng 48 MW khởi công 28/9/2025 tại KKT Định An, mục tiêu COD Q4/2026.",
+      "data_type": "actual",
+      "source_type": "secondary"
+    },
+    "REN-P04-X1": {
+      "title": "https://web-cdn.geccom.vn/geccom/bc27ae658e6102be1bdd75da8a613b314.pdf",
+      "url": "https://web-cdn.geccom.vn/geccom/bc27ae658e6102be1bdd75da8a613b314.pdf",
+      "publisher": null,
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Nguồn tham khảo bổ sung của REN-P04",
+      "data_type": "forecast",
+      "source_type": "secondary"
+    },
+    "REN-P04-X2": {
+      "title": "https://dsc.com.vn/bao-cao-phan-tich/geg_capnhat26q3",
+      "url": "https://dsc.com.vn/bao-cao-phan-tich/geg_capnhat26q3",
+      "publisher": null,
+      "published": null,
+      "period": null,
+      "page": null,
+      "evidence": "Nguồn tham khảo bổ sung của REN-P04",
+      "data_type": "forecast",
+      "source_type": "secondary"
+    }
+  },
+  "actions": [
+    {
+      "action_id": "REN-C01",
+      "op": "merge",
+      "match": {
+        "id": "dien-gio-7a-wind"
+      },
+      "dup": {
+        "id": "dien-gio-7a-ninh-thuan-wind"
+      },
+      "set": {
+        "prov": "Ninh Thuận",
+        "lat": 11.4079,
+        "lon": 108.8648,
+        "cod": "2021-10-30",
+        "aka": [
+          "Điện gió 7A Ninh Thuận"
+        ],
+        "detail": {
+          "coordinate_source": "Tọa độ của bản ghi gộp dien-gio-7a-ninh-thuan-wind",
+          "site": "Phước Minh, Thuận Nam, Ninh Thuận"
+        }
+      },
+      "sources": [
+        "REN-S01"
+      ],
+      "note": "Một dự án 50 MW; COD toàn bộ 30/10/2021.",
+      "reason": "Hai bản ghi cùng một dự án Điện gió 7A 50 MW; gộp để không cộng 100 MW.",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-C02",
+      "op": "merge",
+      "match": {
+        "id": "dien-mat-troi-infra-1-sp-infra-1-ninh-phuoc-solar"
+      },
+      "dup": {
+        "id": "dien-mat-troi-ha-do-ninh-phuoc-solar"
+      },
+      "set": {
+        "name": "Điện mặt trời SP Infra 1 (Hà Đô Ninh Phước)",
+        "mw": null,
+        "mwp": 50,
+        "mw_basis": "dc_only",
+        "cod": "2020-09-04",
+        "lat": 11.58468,
+        "lon": 108.86051,
+        "aka": [
+          "Điện mặt trời Hà Đô Ninh Phước",
+          "Điện mặt trời Infra 1 (SP Infra 1, Ninh Phước)"
+        ],
+        "detail": {
+          "site_area_ha": 58.7,
+          "coordinate_source": "OSM way/881706485 (Hà Đô Ninh Phước), tọa độ có sẵn của bản ghi gộp"
+        }
+      },
+      "sources": [
+        "REN-S02",
+        "REN-S03",
+        "REN-OSM-HADO"
+      ],
+      "note": "50 MWp (DC); nguồn không công bố MWac.",
+      "reason": "SP Infra 1 và Hà Đô Ninh Phước là cùng tài sản (cùng địa điểm 58,7 ha, COD 04/09/2020); 50 là MWp, không phải MWac.",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-C03",
+      "op": "patch",
+      "match": {
+        "id": "dien-mat-troi-thien-tan-solar-ninh-thuan-solar"
+      },
+      "set": {
+        "owner": "CTCP Thiên Tân Solar Ninh Thuận",
+        "mw_basis": "planning",
+        "detail": {
+          "planning_capacity_mw": 1000,
+          "verified_phase_mw": 50,
+          "verified_phase_grid_month": "2020-02",
+          "phase_mapping": "Chưa xác định 50 MW ứng với phase nào (1.1/1.2/1.3/1.4); basis AC/DC chưa rõ."
+        }
+      },
+      "count": false,
+      "count_note": "1.000 MW là quy hoạch nhiều giai đoạn; chỉ GĐ1 50 MW được xác nhận hòa lưới 02/2020, chưa gắn được phase.",
+      "sources": [
+        "REN-S04"
+      ],
+      "note": "1.000 MW là quy mô quy hoạch; GĐ1 50 MW hòa lưới 02/2020.",
+      "reason": "Loại 1.000 MW quy hoạch khỏi tổng vận hành; không thêm bản ghi phase 50 MW khi chưa định danh được phase.",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-C04",
+      "op": "patch",
+      "match": {
+        "id": "dien-rac-soc-son-waste"
+      },
+      "set": {
+        "prov": "Hà Nội",
+        "owner": "CTCP Năng lượng Môi trường Thiên Ý Hà Nội",
+        "mw_basis": "installed_reported",
+        "detail": {
+          "reserve_mw": 15,
+          "units": "3 × 30 MW",
+          "site": "Khu liên hợp xử lý chất thải Nam Sơn, Sóc Sơn, Hà Nội"
+        }
+      },
+      "sources": [
+        "REN-S05"
+      ],
+      "note": "90 MW lắp đặt gồm 15 MW dự phòng.",
+      "reason": "Tỉnh gán sai Vĩnh Phúc; nhà máy nằm trong Khu liên hợp Nam Sơn, Hà Nội.",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-C05",
+      "op": "patch",
+      "match": {
+        "id": "dien-mat-troi-vinh-long-solar"
+      },
+      "set": {
+        "prov": "Vĩnh Long",
+        "name": "Điện mặt trời VNECO/BCG Vĩnh Long",
+        "aka": [
+          "điện mặt trời Vĩnh Long"
+        ],
+        "detail": {
+          "site": "Vũng Liêm, Vĩnh Long"
+        }
+      },
+      "sources": [
+        "REN-S06"
+      ],
+      "reason": "Tỉnh gán sai Trà Vinh; nhà máy ở Vũng Liêm, Vĩnh Long. Không đổi tỷ lệ sở hữu.",
+      "status": "apply",
+      "note": ""
+    },
+    {
+      "action_id": "REN-C06",
+      "op": "patch",
+      "match": {
+        "id": "ho-gia-hoet-floating-solar-power-plant-solar"
+      },
+      "set": {
+        "prov": "Bà Rịa - Vũng Tàu",
+        "mw": null,
+        "mwp": 35,
+        "mw_basis": "dc_only",
+        "detail": {
+          "site": "Quảng Thành, Châu Đức, Bà Rịa - Vũng Tàu"
+        }
+      },
+      "sources": [
+        "REN-S07"
+      ],
+      "note": "35 MWp (DC). Nguồn chỉ xác nhận địa điểm và thiết kế, chưa có ngày COD.",
+      "reason": "Tỉnh gán sai Đồng Nai; 35 là MWp, không phải MWac.",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-C07",
+      "op": "patch",
+      "match": {
+        "id": "dien-mat-troi-ea-sup-solar"
+      },
+      "set": {
+        "mw": 600,
+        "mwp": 831,
+        "mw_basis": "ac",
+        "detail": {
+          "capacity_scope": "phase_1_cluster"
+        }
+      },
+      "sources": [
+        "REN-S08"
+      ],
+      "note": "Xuân Thiện Ea Súp GĐ1: 600 MWac / 831 MWp.",
+      "reason": "Làm rõ 600 là MWac, bổ sung 831 MWp; không cộng hai số.",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-C08",
+      "op": "patch",
+      "match": {
+        "id": "dien-mat-troi-phu-my-solar"
+      },
+      "set": {
+        "mw": null,
+        "mwp": 330,
+        "mw_basis": "dc_only",
+        "cod": "2023-05-30",
+        "detail": {
+          "phases": [
+            {
+              "name": "Phù Mỹ 1",
+              "mwp": 120
+            },
+            {
+              "name": "Phù Mỹ 2",
+              "mwp": 110
+            },
+            {
+              "name": "Phù Mỹ 3",
+              "mwp": 100
+            }
+          ],
+          "cod_reported": [
+            "2020 (một phần)",
+            "2023-05-30"
+          ],
+          "first_partial_cod_year": 2020
+        }
+      },
+      "sources": [
+        "REN-S31"
+      ],
+      "note": "3 phase 120/110/100 MWp; COD một phần 2020, phần còn lại 30/05/2023.",
+      "reason": "COD 2020 duy nhất gây hiểu nhầm toàn bộ 330 MWp vận hành năm 2020; 330 là MWp. Không đổi sở hữu.",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A01",
+      "op": "upsert",
+      "match": {
+        "name": "Điện mặt trời BIM 1",
+        "type": "solar"
+      },
+      "set": {
+        "id": "dien-mat-troi-bim-1-solar",
+        "name": "Điện mặt trời BIM 1",
+        "type": "solar",
+        "status": "op",
+        "mw": null,
+        "mwp": 30,
+        "mw_basis": "dc_only",
+        "prov": "Ninh Thuận",
+        "lat": 11.442757,
+        "lon": 108.89914,
+        "owner": "BIM Energy",
+        "aka": [
+          "Nhà máy điện mặt trời BIM 1"
+        ],
+        "detail": {
+          "developer": "BIM Energy",
+          "commissioning_month": "2019-04",
+          "cluster": "BIM 1/2/3 (330 MWp)",
+          "coordinate_method": "calculated_planar_polygon_centroid_from_osm_way",
+          "coordinate_precision": "site_footprint_approximate",
+          "osm_timestamp": "2026-08-28T00:06:43Z",
+          "osm_version": 3,
+          "confidence": "medium_high_site_geolocation_not_surveyed",
+          "coordinate_source": "https://www.openstreetmap.org/way/881704479",
+          "secondary_footprint": "way/1459741548 (cùng tên BIM 1, chỉ là phần diện tích, không thêm nhà máy)"
+        }
+      },
+      "sources": [
+        "REN-S09",
+        "REN-OSM-BIM1",
+        "REN-OSM-BIM1B"
+      ],
+      "note": "Hòa lưới 04/2019; chưa có ngày COD.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A02",
+      "op": "upsert",
+      "match": {
+        "name": "Điện mặt trời BIM 2",
+        "type": "solar"
+      },
+      "set": {
+        "id": "dien-mat-troi-bim-2-solar",
+        "name": "Điện mặt trời BIM 2",
+        "type": "solar",
+        "status": "op",
+        "mw": null,
+        "mwp": 250,
+        "mw_basis": "dc_only",
+        "prov": "Ninh Thuận",
+        "owner": "BIM Energy",
+        "detail": {
+          "developer": "BIM Energy",
+          "commissioning_month": "2019-04",
+          "cluster": "BIM 1/2/3 (330 MWp)",
+          "coordinate_status": "not_verified"
+        }
+      },
+      "sources": [
+        "REN-S09"
+      ],
+      "note": "Hòa lưới 04/2019; chưa có ngày COD, chưa có tọa độ đã đối chiếu.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A03",
+      "op": "upsert",
+      "match": {
+        "name": "Điện mặt trời BIM 3",
+        "type": "solar"
+      },
+      "set": {
+        "id": "dien-mat-troi-bim-3-solar",
+        "name": "Điện mặt trời BIM 3",
+        "type": "solar",
+        "status": "op",
+        "mw": null,
+        "mwp": 50,
+        "mw_basis": "dc_only",
+        "prov": "Ninh Thuận",
+        "lat": 11.397275,
+        "lon": 108.880389,
+        "owner": "BIM Energy",
+        "aka": [
+          "Nhà máy điện mặt trời BIM 3"
+        ],
+        "detail": {
+          "developer": "BIM Energy",
+          "commissioning_month": "2019-04",
+          "cluster": "BIM 1/2/3 (330 MWp)",
+          "coordinate_method": "calculated_planar_polygon_centroid_from_osm_way",
+          "coordinate_precision": "site_footprint_approximate",
+          "osm_timestamp": "2026-08-28T00:06:43Z",
+          "osm_version": 2,
+          "confidence": "medium_high_site_geolocation_not_surveyed",
+          "coordinate_source": "https://www.openstreetmap.org/way/1091686587"
+        }
+      },
+      "sources": [
+        "REN-S09",
+        "REN-OSM-BIM3"
+      ],
+      "note": "Hòa lưới 04/2019; chưa có ngày COD.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A04",
+      "op": "upsert",
+      "match": {
+        "name": "Điện mặt trời Phước Thái 1",
+        "type": "solar"
+      },
+      "set": {
+        "id": "dien-mat-troi-phuoc-thai-1-solar",
+        "name": "Điện mặt trời Phước Thái 1",
+        "type": "solar",
+        "status": "op",
+        "mw": null,
+        "mwp": 50,
+        "mw_basis": "dc_only",
+        "cod": "2020-07-09",
+        "prov": "Ninh Thuận",
+        "owner": "EVN",
+        "detail": {
+          "cluster_coordinate_candidate": "OSM relation/18092600 (11.57032, 108.86273) – chỉ là tâm cụm, không dùng làm điểm từng nhà máy",
+          "coordinate_status": "not_verified"
+        }
+      },
+      "sources": [
+        "REN-S10",
+        "REN-OSM-PT"
+      ],
+      "note": "EVN làm chủ đầu tư; COD 09/07/2020.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A05",
+      "op": "upsert",
+      "match": {
+        "name": "Điện mặt trời Phước Thái 2",
+        "type": "solar"
+      },
+      "set": {
+        "id": "dien-mat-troi-phuoc-thai-2-solar",
+        "name": "Điện mặt trời Phước Thái 2",
+        "type": "solar",
+        "status": "op",
+        "mw": 87.5,
+        "mwp": 100,
+        "mw_basis": "ac",
+        "prov": "Ninh Thuận",
+        "owner": "EVN",
+        "operator": "Nhà máy Nhiệt điện Vĩnh Tân 4",
+        "detail": {
+          "cluster_coordinate_candidate": "OSM relation/18092600 (11.57032, 108.86273) – chỉ là tâm cụm, không dùng làm điểm từng nhà máy",
+          "coordinate_status": "not_verified",
+          "grid_connection_date": "2025-08-28",
+          "acceptance_date": "2025-12-17"
+        }
+      },
+      "sources": [
+        "REN-S11",
+        "REN-S12",
+        "REN-S13",
+        "REN-OSM-PT"
+      ],
+      "note": "Hòa lưới 28/08/2025; nghiệm thu đưa vào sử dụng 17/12/2025; chưa có ngày COD.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A06",
+      "op": "upsert",
+      "match": {
+        "name": "Điện mặt trời Phước Thái 3",
+        "type": "solar"
+      },
+      "set": {
+        "id": "dien-mat-troi-phuoc-thai-3-solar",
+        "name": "Điện mặt trời Phước Thái 3",
+        "type": "solar",
+        "status": "op",
+        "mw": null,
+        "mwp": 50,
+        "mw_basis": "dc_only",
+        "prov": "Ninh Thuận",
+        "owner": "EVN",
+        "detail": {
+          "cluster_coordinate_candidate": "OSM relation/18092600 (11.57032, 108.86273) – chỉ là tâm cụm, không dùng làm điểm từng nhà máy",
+          "coordinate_status": "not_verified",
+          "grid_connection_date": "2025-08-28"
+        }
+      },
+      "sources": [
+        "REN-S12",
+        "REN-S13",
+        "REN-OSM-PT"
+      ],
+      "note": "EVN xác nhận đã đưa vào vận hành; hòa lưới 28/08/2025; chưa có ngày COD.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A07",
+      "op": "upsert",
+      "match": {
+        "name": "Điện sinh khối An Khê",
+        "type": "biomass"
+      },
+      "set": {
+        "id": "dien-sinh-khoi-an-khe-biomass",
+        "name": "Điện sinh khối An Khê",
+        "type": "biomass",
+        "status": "op",
+        "mw": 95,
+        "mw_basis": "installed_reported",
+        "prov": "Gia Lai",
+        "owner": "CTCP Đường Quảng Ngãi",
+        "owners": [
+          {
+            "t": "QNS",
+            "pct": 100,
+            "rel": "own",
+            "via": "Chi nhánh"
+          }
+        ],
+        "detail": {
+          "reported_operation_year": 2018,
+          "trial_run": "cuối 2017",
+          "expansion_mw_not_counted": 40,
+          "design_total_mw": 135,
+          "coordinate_status": "not_verified"
+        }
+      },
+      "sources": [
+        "REN-S14",
+        "REN-S15"
+      ],
+      "note": "95 MW hiện hữu; phần mở rộng 40 MW (tổng 135 MW) chưa có COD nên không cộng.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A08",
+      "op": "upsert",
+      "match": {
+        "name": "Điện sinh khối KCP Phú Yên - giai đoạn 1",
+        "type": "biomass"
+      },
+      "set": {
+        "id": "dien-sinh-khoi-kcp-phu-yen-giai-doan-1-biomass",
+        "name": "Điện sinh khối KCP Phú Yên - giai đoạn 1",
+        "type": "biomass",
+        "status": "op",
+        "mw": 30,
+        "mw_basis": "installed_reported",
+        "prov": "Phú Yên",
+        "owner": "Công ty TNHH Công nghiệp KCP Việt Nam",
+        "fuel": "Bã mía",
+        "detail": {
+          "reported_operation_year": 2017,
+          "grid_connection": "2017",
+          "design_total_mw_not_counted": 60,
+          "site": "Sơn Hòa, Phú Yên",
+          "province_current": "Đắk Lắk",
+          "coordinate_status": "not_verified"
+        }
+      },
+      "sources": [
+        "REN-S16",
+        "REN-S17"
+      ],
+      "note": "GĐ1 30 MW hòa lưới 2017; quy mô 60 MW là thiết kế/mở rộng.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A09",
+      "op": "upsert",
+      "match": {
+        "name": "Điện rác Seraphin (Xuân Sơn)",
+        "type": "waste"
+      },
+      "set": {
+        "id": "dien-rac-seraphin-xuan-son-waste",
+        "name": "Điện rác Seraphin (Xuân Sơn)",
+        "type": "waste",
+        "status": "op",
+        "mw": 37,
+        "mw_basis": "installed_reported",
+        "cod": "2025-07-01",
+        "prov": "Hà Nội",
+        "owner": "AMACCAO",
+        "detail": {
+          "developer": "AMACCAO",
+          "waste_intake_start": "2025-05-01",
+          "inauguration": "2025-09-18",
+          "site": "Khu xử lý chất thải Xuân Sơn, Sơn Tây, Hà Nội",
+          "coordinate_status": "not_verified"
+        }
+      },
+      "sources": [
+        "REN-S18",
+        "REN-S19"
+      ],
+      "note": "Phát điện thương mại 01/07/2025; khánh thành 18/09/2025.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A10",
+      "op": "upsert",
+      "match": {
+        "name": "Điện rác Cần Thơ (Thới Lai/EB Cần Thơ)",
+        "type": "waste"
+      },
+      "set": {
+        "id": "dien-rac-can-tho-thoi-lai-eb-can-tho-waste",
+        "name": "Điện rác Cần Thơ (Thới Lai/EB Cần Thơ)",
+        "type": "waste",
+        "status": "op",
+        "mw": 7.5,
+        "mw_basis": "installed_reported",
+        "prov": "Cần Thơ",
+        "lat": 9.993455,
+        "lon": 105.542944,
+        "owner": "Công ty TNHH Năng lượng Môi trường EB Cần Thơ",
+        "operator": "Công ty TNHH Năng lượng Môi trường EB",
+        "aka": [
+          "Nhà máy xử lý chất thải rắn Cần Thơ"
+        ],
+        "detail": {
+          "developer": "China Everbright International",
+          "reported_operation_year": 2018,
+          "operation_start_reported": "2018-10 (có thể gồm vận hành thử); thông cáo 09/12/2018",
+          "coordinate_method": "calculated_planar_polygon_centroid_from_osm_way",
+          "coordinate_precision": "site_footprint_approximate",
+          "osm_timestamp": "2026-08-04T09:29:39Z",
+          "osm_version": 1,
+          "confidence": "medium_high_site_geolocation_not_surveyed",
+          "coordinate_source": "https://www.openstreetmap.org/way/1547171533"
+        }
+      },
+      "sources": [
+        "REN-S20",
+        "REN-S21",
+        "REN-OSM-CT"
+      ],
+      "note": "Bắt đầu vận hành năm 2018; chưa có ngày COD. Khác Nhiệt điện Cần Thơ (Trà Nóc).",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A11",
+      "op": "upsert",
+      "match": {
+        "name": "Điện mặt trời Yên Định (Yên Thái)",
+        "type": "solar"
+      },
+      "set": {
+        "id": "dien-mat-troi-yen-dinh-yen-thai-solar",
+        "name": "Điện mặt trời Yên Định (Yên Thái)",
+        "type": "solar",
+        "status": "op",
+        "mw": 30,
+        "mw_basis": "unresolved",
+        "prov": "Thanh Hóa",
+        "aka": [
+          "Điện mặt trời Yên Thái"
+        ],
+        "detail": {
+          "capacity_reported_mw": 30,
+          "capacity_basis_reported": "MW nối lưới, chưa rõ AC/DC",
+          "reported_operation_year": 2019,
+          "coordinate_status": "not_verified"
+        }
+      },
+      "sources": [
+        "REN-S22",
+        "REN-S23"
+      ],
+      "note": "30 MW theo EVNNPC/Sở Công Thương; chưa rõ là MWac hay MWp.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A12",
+      "op": "upsert",
+      "match": {
+        "name": "Điện mặt trời Cẩm Hưng",
+        "type": "solar"
+      },
+      "set": {
+        "id": "dien-mat-troi-cam-hung-solar",
+        "name": "Điện mặt trời Cẩm Hưng",
+        "type": "solar",
+        "status": "op",
+        "mw": null,
+        "mwp": 29,
+        "mw_basis": "dc_only",
+        "prov": "Hà Tĩnh",
+        "operator": "CTCP PowerCare",
+        "detail": {
+          "site": "Cẩm Hưng/Cẩm Quan, Cẩm Xuyên, Hà Tĩnh",
+          "coordinate_status": "not_verified"
+        }
+      },
+      "sources": [
+        "REN-S24",
+        "REN-S25",
+        "REN-S26"
+      ],
+      "note": "29 MWp; chưa có ngày COD.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A13",
+      "op": "upsert",
+      "match": {
+        "name": "Điện mặt trời Cẩm Hòa",
+        "type": "solar"
+      },
+      "set": {
+        "id": "dien-mat-troi-cam-hoa-solar",
+        "name": "Điện mặt trời Cẩm Hòa",
+        "type": "solar",
+        "status": "op",
+        "mw": null,
+        "mwp": 50,
+        "mw_basis": "dc_only",
+        "prov": "Hà Tĩnh",
+        "owner": "Tập đoàn Hoành Sơn",
+        "detail": {
+          "developer": "Tập đoàn Hoành Sơn",
+          "capacity_note": "50 MWp thiết kế",
+          "coordinate_status": "not_verified"
+        }
+      },
+      "sources": [
+        "REN-S26",
+        "REN-S27"
+      ],
+      "note": "50 MWp thiết kế; đã vận hành theo nguồn tỉnh cuối 2025; chưa có ngày COD.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-A14",
+      "op": "upsert",
+      "match": {
+        "name": "Điện mặt trời Mộ Đức",
+        "type": "solar"
+      },
+      "set": {
+        "id": "dien-mat-troi-mo-duc-solar",
+        "name": "Điện mặt trời Mộ Đức",
+        "type": "solar",
+        "status": "op",
+        "mw": null,
+        "mwp": 19.2,
+        "mw_basis": "dc_only",
+        "prov": "Quảng Ngãi",
+        "owner": "Công ty Thiên Tân Solar",
+        "detail": {
+          "developer": "Thiên Tân Group",
+          "reported_operation_year": 2019,
+          "coordinate_status": "not_verified"
+        }
+      },
+      "sources": [
+        "REN-S28"
+      ],
+      "note": "19,2 MWp; đang vận hành năm 2019; chưa có ngày COD.",
+      "reason": "Nhà máy đang vận hành chưa có trong dữ liệu (đã kiểm id, tên và OSM bị loại).",
+      "status": "apply"
+    },
+    {
+      "action_id": "REN-W01",
+      "op": "skip",
+      "match": {
+        "id": "dien-gio-tan-an-1-giai-doan-1-wind"
+      },
+      "sources": [
+        "REN-W-HADUONG",
+        "REN-W-EVN2024"
+      ],
+      "status": "already_applied",
+      "note": "",
+      "reason": "GĐ1 25 MW nằm trong danh sách được công nhận COD trước 01/11/2021 (FIT); GĐ 2021-2025 (45 MW đã COD + 30 MW chưa COD) là dự án chuyển tiếp COD sau 01/11/2021 – hai giai đoạn khác nhau, không chứa nhau. Giữ cả dien-gio-tan-an-1-giai-doan-1-wind và dien-gio-tan-an-1-giai-doan-2021-2025-45-mw-wind."
+    },
+    {
+      "action_id": "REN-W02",
+      "op": "skip",
+      "match": {
+        "id": "dien-gio-v1-2-tra-vinh-wind"
+      },
+      "sources": [
+        "REN-W-HADUONG",
+        "REN-W-V12MR"
+      ],
+      "status": "already_applied",
+      "note": "",
+      "reason": "V1-2 48 MW được công nhận COD trước 01/11/2021; V1-2 mở rộng 48 MW khởi công 28/9/2025 – tài sản riêng. Giữ cả dien-gio-v1-2-tra-vinh-wind và dien-gio-v1-2-tra-vinh-mo-rong-wind."
+    },
+    {
+      "action_id": "REN-W03",
+      "op": "skip",
+      "match": {
+        "id": "dien-gio-lig-huong-hoa-1-wind"
+      },
+      "sources": [
+        "REN-W-HADUONG"
+      ],
+      "status": "already_applied",
+      "note": "",
+      "reason": "LIG Hướng Hóa 1 và 2 là hai dự án được liệt kê riêng (cùng 48 MW, cùng chủ đầu tư), đều ở trạng thái quy hoạch nên không vào tổng vận hành. Giữ cả dien-gio-lig-huong-hoa-1-wind và dien-gio-lig-huong-hoa-2-wind."
+    },
+    {
+      "action_id": "REN-W04",
+      "op": "skip",
+      "match": {
+        "id": "dien-gio-nexif-ben-tre-giai-doan-1-wind"
+      },
+      "sources": [
+        "REN-W-HADUONG"
+      ],
+      "status": "already_applied",
+      "note": "",
+      "reason": "Nexif Bến Tre GĐ1 30 MW và GĐ2-3 50 MW là các giai đoạn riêng, đều ở trạng thái quy hoạch nên không vào tổng vận hành. Giữ cả dien-gio-nexif-ben-tre-giai-doan-1-wind và dien-gio-nexif-ben-tre-giai-doan-2-3-wind."
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "dien-mat-troi-thien-tan-solar-ninh-thuan-solar",
+      "name": "Điện Mặt trời Thiên Tân Solar Ninh Thuận",
+      "field": "phases",
+      "candidates": [
+        "GĐ1 50 MW hòa lưới 02/2020",
+        "OSM relation/13714489 THIÊN TÂN 1.2 (không MW)",
+        "OSM relation/18122774 THIÊN TÂN 1.4 (không MW)"
+      ],
+      "searched_sources": [
+        "REN-S04",
+        "REN-OSM-TT"
+      ],
+      "reason": "Chưa xác định phase 50 MW (1.1/1.2/1.3/1.4) và basis AC/DC; không thêm bản ghi phase.",
+      "next_source": "Danh sách COD EVN/EPTC, giấy phép hoạt động điện lực của Thiên Tân Solar Ninh Thuận."
+    },
+    {
+      "id": "dien-rac-soc-son-waste",
+      "name": "điện rác Sóc Sơn",
+      "field": "lat/lon",
+      "candidates": [
+        [
+          21.33,
+          105.8351
+        ]
+      ],
+      "searched_sources": [
+        "REN-S05"
+      ],
+      "reason": "Điểm hiện có rơi vào polygon Vĩnh Phúc của provinces.json (có thể do polygon đơn giản hóa sát ranh giới); giữ tọa độ, chưa đối chiếu footprint.",
+      "next_source": "Footprint OSM relation/21186931 và ranh giới hành chính chi tiết."
+    },
+    {
+      "id": "dien-mat-troi-vinh-long-solar",
+      "name": "Điện mặt trời VNECO/BCG Vĩnh Long",
+      "field": "lat/lon",
+      "candidates": [
+        [
+          10.0319,
+          106.2132
+        ]
+      ],
+      "searched_sources": [
+        "REN-S06"
+      ],
+      "reason": "Điểm hiện có rơi vào polygon Trà Vinh trong khi nhà máy ở Vũng Liêm, Vĩnh Long; giữ tọa độ, chưa có tọa độ đã đối chiếu.",
+      "next_source": "Footprint OSM/ảnh vệ tinh tại Vũng Liêm."
+    },
+    {
+      "id": "ho-gia-hoet-floating-solar-power-plant-solar",
+      "name": "Hồ Gia Hoét floating solar",
+      "field": "lat/lon, cod",
+      "candidates": [
+        [
+          10.7035,
+          107.2886
+        ]
+      ],
+      "searched_sources": [
+        "REN-S07"
+      ],
+      "reason": "Điểm rơi vào polygon Đồng Nai, nguồn ghi Quảng Thành, Châu Đức, Bà Rịa - Vũng Tàu; chưa có ngày COD.",
+      "next_source": "Footprint OSM way/1500864095 và quyết định COD."
+    },
+    {
+      "id": "dien-mat-troi-yen-dinh-yen-thai-solar",
+      "name": "Điện mặt trời Yên Định (Yên Thái)",
+      "field": "mw_basis",
+      "candidates": [
+        30
+      ],
+      "searched_sources": [
+        "REN-S22",
+        "REN-S23"
+      ],
+      "reason": "30 MW chưa rõ AC hay DC; không dùng 38 MWp từ nguồn thứ cấp.",
+      "next_source": "Giấy phép hoạt động điện lực/hồ sơ kỹ thuật dự án."
+    },
+    {
+      "id": "*",
+      "name": "Tọa độ nhà máy mới chưa đối chiếu",
+      "field": "lat/lon",
+      "candidates": [
+        "dien-mat-troi-bim-2-solar",
+        "dien-mat-troi-phuoc-thai-1-solar",
+        "dien-mat-troi-phuoc-thai-2-solar",
+        "dien-mat-troi-phuoc-thai-3-solar",
+        "dien-sinh-khoi-an-khe-biomass",
+        "dien-sinh-khoi-kcp-phu-yen-giai-doan-1-biomass",
+        "dien-rac-seraphin-xuan-son-waste",
+        "dien-mat-troi-yen-dinh-yen-thai-solar",
+        "dien-mat-troi-cam-hung-solar",
+        "dien-mat-troi-cam-hoa-solar",
+        "dien-mat-troi-mo-duc-solar"
+      ],
+      "searched_sources": [
+        "REN-OSM-PT"
+      ],
+      "reason": "Chưa có footprint/tọa độ đã đối chiếu; không đặt tâm tỉnh/xã. Phước Thái chỉ có tâm cụm.",
+      "next_source": "Footprint OSM theo tên/địa điểm từng nhà máy."
+    },
+    {
+      "id": "*",
+      "name": "COD các nhà máy mới",
+      "field": "cod",
+      "candidates": [
+        "BIM 1/2/3 hòa lưới 2019-04",
+        "Phước Thái 2/3 hòa lưới 2025-08-28",
+        "An Khê 2018",
+        "KCP 2017",
+        "EB Cần Thơ 2018",
+        "Yên Định 2019",
+        "Mộ Đức 2019",
+        "Cẩm Hưng",
+        "Cẩm Hòa"
+      ],
+      "searched_sources": [
+        "REN-S09",
+        "REN-S12",
+        "REN-S15",
+        "REN-S17",
+        "REN-S20",
+        "REN-S21",
+        "REN-S23",
+        "REN-S28"
+      ],
+      "reason": "Chỉ có mốc hòa lưới/năm vận hành; không suy COD.",
+      "next_source": "Danh sách COD EVN/EPTC."
+    },
+    {
+      "id": "dien-gio-tan-an-1-giai-doan-1-wind",
+      "name": "Điện gió Tân Ân 1 giai đoạn 1",
+      "field": "lat/lon",
+      "candidates": [
+        [
+          8.6885,
+          105.1298
+        ]
+      ],
+      "searched_sources": [
+        "REN-W-HADUONG"
+      ],
+      "reason": "Cùng tọa độ với Tân Ân 1 GĐ 2021-2025 (45 MW); là vị trí cụm, chưa có footprint riêng từng giai đoạn.",
+      "next_source": "Footprint OSM/ảnh vệ tinh."
+    },
+    {
+      "id": "REN-P01",
+      "name": "GELEX 1, GELEX 2, GELEX 3, Hướng Phùng 2, Hướng Phùng 3, Sông Bung 4A, Điện mặt trời GELEX Ninh Thuận",
+      "field": "owners",
+      "candidates": [],
+      "searched_sources": [
+        "REN-S29",
+        "REN-S30"
+      ],
+      "reason": "Owner gốc GELEX có khả năng lỗi thời sau Sembcorp mua 196 MWwind/solar 2024 và 49 MWhydro 2025.",
+      "next_source": "Đọc BCTNSembcorp 2025/bảngsubsidiariestoànbộđểmap SPV, tỷlệvàtàisản; táchlegalowner/ultimateowner/operator. Chưa overwrite% từng nhàmáy."
+    },
+    {
+      "id": "REN-P02",
+      "name": "Điện mặt trời Hồng Phong 1A, Điện mặt trời Hồng Phong 1B",
+      "field": "mw",
+      "candidates": [],
+      "searched_sources": [],
+      "reason": "Thiếu hai nhàmáy lớn; có dữ liệu thứ cấp 150 MWac/195 MWp và 100 MWac/130 MWp nhưng chưa xác minh nguồn sơcấp đủ.",
+      "next_source": "Đối chiếu danh sách COD EVN/EPTC và giấyphép hoạtđộng; đưa vào backlog, không tự thêm MW vào verified total."
+    },
+    {
+      "id": "REN-P03",
+      "name": "Sinh khối Lam Sơn, Sinh khối Việt Đài, Sinh khối Nông Cống",
+      "field": "mw",
+      "candidates": [],
+      "searched_sources": [
+        "REN-S23"
+      ],
+      "reason": "Nguồn tỉnh xác nhận 3 nhàmáyđanghoạtđộng, tổng 47.7 MW nhưng chưa có breakdown từng nhàmáy.",
+      "next_source": "Tìm riênglẻ côngsuấtnguồnsơcấp; khôngchia 47.7 cho 3, khôngvẽmộtđiểmgiảđạidiệncảba."
+    },
+    {
+      "id": "REN-P04",
+      "name": "TTC Đức Huệ 2",
+      "field": "status/cod",
+      "candidates": [],
+      "searched_sources": [
+        "REN-P04-X1",
+        "REN-P04-X2"
+      ],
+      "reason": "File ghi COD 2026. GEG BCTN 2025 mới lênkếhoạch Q 2/2026, nghiêncứu CTCKQ 3/2026 ghi COD 31/05/2026 nhưng chưa lấyđược xácnhậnsơcấp.",
+      "next_source": "BCTCquý 2/quý 3, IRGEGvàvănbản COD. Khônghạstatuschỉvì BCTNcũ; gắnneeds_primary_confirmation."
+    },
+    {
+      "id": "REN-P05",
+      "name": "Khối 65 dự án đang xây dựng",
+      "field": "status/cod",
+      "candidates": [],
+      "searched_sources": [],
+      "reason": "Nhiều recorddẫnlist EVN 31/10/2024; đangchờ CODkhôngđồngnghĩavẫnđangxâydựngnăm 2026; partial CODkhôngbằngfull COD.",
+      "next_source": "Cậpnhậtconditionplantbypartialoperatingcapacity, commissioning, construction; giữasof và nguồn."
+    }
+  ],
+  "osm_reserved": [
+    {
+      "osm": "way/881704479",
+      "name": "Nhà máy điện mặt trời BIM 1",
+      "decision": "dup",
+      "dup_of": "dien-mat-troi-bim-1-solar",
+      "type": "solar",
+      "reason": "Footprint chính của BIM 1 (REN-A01); tọa độ bản ghi lấy từ polygon này."
+    },
+    {
+      "osm": "way/1459741548",
+      "name": "Nhà máy điện mặt trời BIM 1",
+      "decision": "dup",
+      "dup_of": "dien-mat-troi-bim-1-solar",
+      "type": "solar",
+      "reason": "Footprint phụ cùng tên BIM 1; không thêm nhà máy, không cộng công suất."
+    },
+    {
+      "osm": "way/1091686587",
+      "name": "Nhà máy điện mặt trời BIM 3",
+      "decision": "dup",
+      "dup_of": "dien-mat-troi-bim-3-solar",
+      "type": "solar",
+      "reason": "Footprint của BIM 3 (REN-A03)."
+    },
+    {
+      "osm": "way/1547171533",
+      "name": "Nhà máy xử lý chất thải rắn Cần Thơ",
+      "decision": "dup",
+      "dup_of": "dien-rac-can-tho-thoi-lai-eb-can-tho-waste",
+      "type": "waste",
+      "reason": "Khớp tên, đơn vị vận hành EB và 7,5 MW (REN-A10); không gộp với Nhiệt điện Cần Thơ (Trà Nóc)."
+    },
+    {
+      "osm": "relation/18092600",
+      "name": "Nhà máy Điện Mặt trời Phước Thái",
+      "decision": "exclude",
+      "type": "solar",
+      "reason": "Cụm Phước Thái 1/2/3, không ghi phase; chỉ là ứng viên tọa độ cụm (eligible_for_phase_markers=false), không thêm điểm, không cộng công suất."
+    },
+    {
+      "osm": "relation/13714489",
+      "name": "NHÀ MÁY ĐIỆN MẶT TRỜI THIÊN TÂN 1.2",
+      "decision": "exclude",
+      "type": "solar",
+      "reason": "Phase Thiên Tân không có MW; chưa ánh xạ với GĐ1 50 MW (xem unresolved)."
+    },
+    {
+      "osm": "relation/18122774",
+      "name": "ĐIỆN MẶT TRỜI THIÊN TÂN 1.4",
+      "decision": "exclude",
+      "type": "solar",
+      "reason": "Phase Thiên Tân không có MW; chưa ánh xạ (xem unresolved)."
+    },
+    {
+      "osm": "relation/11987125",
+      "name": "Nhà máy điện mặt trời Hồng Phong 1A",
+      "decision": "exclude",
+      "type": "solar",
+      "reason": "Chưa có nguồn sơ cấp về công suất/COD (REN-P02); để backlog, không thêm."
+    }
+  ],
+  "coordinate_candidates": [
+    {
+      "id": "REN-GEO-PT-CLUSTER",
+      "targets": [
+        "REN-A04",
+        "REN-A05",
+        "REN-A06"
+      ],
+      "osm_id": "relation/18092600",
+      "name_in_osm": "Nhà máy Điện Mặt trời Phước Thái",
+      "lat": 11.57031655,
+      "lon": 108.8627314,
+      "coordinate_method": "bbox_center_of_osm_multipolygon",
+      "coordinate_precision": "cluster_only_phase_unresolved",
+      "eligible_for_phase_markers": false,
+      "source_url": "https://www.openstreetmap.org/relation/18092600",
+      "api_url": "https://api.openstreetmap.org/api/0.6/relation/18092600/full.json",
+      "osm_timestamp": "2026-08-28T00:10:50Z",
+      "note": "OSM không ghi rõ phase. Dùng candidate để xác minh phạm vi; không copy tọa độ này vào cả ba nhà máy, không dùng làm điểm độc lập cộng thêm công suất."
+    }
+  ],
+  "notes_for_main_agent": [
+    "QNS chưa có trong data/power/plants/ownership.json (tickers) nhưng REN-A07 gán owners QNS 100% (chi nhánh).",
+    "Yên Định mw 30 có mw_basis unresolved: cần tách khỏi tổng AC đã xác minh."
+  ]
+}

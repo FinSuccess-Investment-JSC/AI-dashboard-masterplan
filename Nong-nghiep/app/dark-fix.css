@@ -4,8 +4,8 @@ html[data-theme="dark"] .nn-scope span,html[data-theme="dark"] .nn-kpi-t,html[da
 html[data-theme="dark"] .nn-scope button,html[data-theme="dark"] .nn-crops button,html[data-theme="dark"] .nn-grp button,html[data-theme="dark"] .nn-pg button,html[data-theme="dark"] .nn-sel,html[data-theme="dark"] .ac-sel,html[data-theme="dark"] .nn-q,html[data-theme="dark"] .nn-asm input{background:#1F1F1F;border-color:#2A2A2A;color:#E4E7F5}
 html[data-theme="dark"] .nn-scope button[aria-pressed="true"],html[data-theme="dark"] .nn-crops button[aria-pressed="true"]{background:#2938A8;border-color:#2938A8;color:#fff}
 html[data-theme="dark"] .nn-kpi,html[data-theme="dark"] .nn-node-det,html[data-theme="dark"] .ac-dv{background:#161616;border-color:#2A2A2A}
-html[data-theme="dark"] .nn-kpi-v,html[data-theme="dark"] .nn-node b,html[data-theme="dark"] .nn-node-det h4,html[data-theme="dark"] .ac-xn b,html[data-theme="dark"] .ac-xg,html[data-theme="dark"] .ac-xk,html[data-theme="dark"] .ac-co b{color:#F5F5F5}
-html[data-theme="dark"] .nn-kpi-s,html[data-theme="dark"] .nn-asm,html[data-theme="dark"] .nn-base,html[data-theme="dark"] .nn-node{color:#D4D4D4}
+html[data-theme="dark"] .nn-kpi-v,html[data-theme="dark"] .nn-node b,html[data-theme="dark"] .nn-node-det h4,html[data-theme="dark"] .ac-xn b,html[data-theme="dark"] .ac-xg,html[data-theme="dark"] .ac-xk,html[data-theme="dark"] .ac-co b{color:#F3F5FF}
+html[data-theme="dark"] .nn-kpi-s,html[data-theme="dark"] .nn-asm,html[data-theme="dark"] .nn-base,html[data-theme="dark"] .nn-node{color:#A9B1D6}
 html[data-theme="dark"] .nn-node{background:#1F1F1F;border-color:#2A2A2A}
 html[data-theme="dark"] .nn-node.on{background:#2938A8;border-color:#2938A8}
 html[data-theme="dark"] .nn-node-det a,html[data-theme="dark"] .ac-co a,html[data-theme="dark"] .nn-dl{color:#9FA9F0}
@@ -21,7 +21,7 @@ html[data-theme="dark"] .nn-t th,html[data-theme="dark"] .nn-t td{border-color:#
 html[data-theme="dark"] .nn-tree-b,html[data-theme="dark"] .nn-tree-b b{color:#0A0A0A}
 html[data-theme="dark"] .nn-related a.th-link span{color:#C4C9E2}
 html[data-theme="dark"] div.ac.ac-v3 .ac-strip,html[data-theme="dark"] div.ac.ac-v3 .ac-strip-in,html[data-theme="dark"] div.ac.ac-v3 .ac-strip-sup,html[data-theme="dark"] #ac-dyn,html[data-theme="dark"] .ac-brow .ac-br,html[data-theme="dark"] .ac-dfoot .ac-kd>span,html[data-theme="dark"] .ac-kpi{background:#1F1F1F;border-color:#2A2A2A;color:#E4E4E4}
-html[data-theme="dark"] .ac-strip-h,html[data-theme="dark"] .ac-sp,html[data-theme="dark"] .ac-kpi b,html[data-theme="dark"] .ac-kh b,html[data-theme="dark"] .ac-br span,html[data-theme="dark"] .ac-kd span,html[data-theme="dark"] #ac-dyn .ac-src{color:#F5F5F5}
+html[data-theme="dark"] .ac-strip-h,html[data-theme="dark"] .ac-sp,html[data-theme="dark"] .ac-kpi b,html[data-theme="dark"] .ac-kh b,html[data-theme="dark"] .ac-br span,html[data-theme="dark"] .ac-kd span,html[data-theme="dark"] #ac-dyn .ac-src{color:#F3F5FF}
 html[data-theme="dark"] .ac-sp{background:#262626;border-color:#2A2A2A}
 html[data-theme="dark"] .ac-sp[href]{color:#9FA9F0}
 html[data-theme="dark"] .ac-kh small,html[data-theme="dark"] .ac-kpi small,html[data-theme="dark"] .ac-br small,html[data-theme="dark"] .ac-kd small{color:#A3A3A3}
@@ -49,4 +49,4 @@ html[data-theme="dark"] .ac-cbtn:hover{background:#262626}
 html[data-theme="dark"] .ac-modes{border-color:#2A2A2A}
 html[data-theme="dark"] .ac-stg *{color:inherit}
 html[data-theme="dark"] .ac-stg{color:#E4E4E4}
-html[data-theme="dark"] .ac-stg .ac-sh,html[data-theme="dark"] .ac-stg header,html[data-theme="dark"] .ac-stg h4{color:#F5F5F5}
+html[data-theme="dark"] .ac-stg .ac-sh,html[data-theme="dark"] .ac-stg header,html[data-theme="dark"] .ac-stg h4{color:#F3F5FF}

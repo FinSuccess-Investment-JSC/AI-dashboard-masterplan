@@ -103,10 +103,10 @@ a.ov-tk{color:#2938A8;border-color:#b9c3ee}a.ov-tk:hover{background:#2938A8;colo
 .ov-tl-list li::before{content:'';position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--card,#fff);border:2px solid #9AA3BD}
 .ov-tl-list li.past{opacity:.65}.ov-tl-d{font:600 12px Inter,sans-serif;color:var(--c);font-variant-numeric:tabular-nums}.ov-tl-list small{display:block;color:var(--muted,#7a8399);font-size:11.5px}
 .ov-vcfold,.ov-dnfold{margin-top:6px}
-:root[data-theme=dark] .ov-sec{background:color-mix(in srgb,var(--card,#141a33) 94%,#6171C5 6%)}
-:root[data-theme=dark] .ov-k-up,:root[data-theme=dark] .ov-st-up{background:#173a26;color:#9fe0b6}:root[data-theme=dark] .ov-k-dn,:root[data-theme=dark] .ov-st-dn{background:#45201d;color:#ffb4ab}
-:root[data-theme=dark] .ov-k-nt,:root[data-theme=dark] .ov-role{background:#262c45;color:#c9cfdd}:root[data-theme=dark] .ov-st-nt{background:#4a3b12;color:#ffe3a6}
-:root[data-theme=dark] #pane-mt1 .up{color:#7fd39d}:root[data-theme=dark] #pane-mt1 .dn{color:#ff9b90}:root[data-theme=dark] a.ov-tk{color:#b9c3ff;border-color:#3d4a8f}
+:root[data-theme=dark] .ov-sec{background:color-mix(in srgb,var(--card,#161616) 94%,#6171C5 6%)}
+:root[data-theme=dark] .ov-k-up,:root[data-theme=dark] .ov-st-up{background:#123B33;color:#4FD69C}:root[data-theme=dark] .ov-k-dn,:root[data-theme=dark] .ov-st-dn{background:#43172A;color:#FF7A8A}
+:root[data-theme=dark] .ov-k-nt,:root[data-theme=dark] .ov-role{background:#232D5E;color:#C9CFEA}:root[data-theme=dark] .ov-st-nt{background:#3A3410;color:#FFD45D}
+:root[data-theme=dark] #pane-mt1 .up{color:#4FD69C}:root[data-theme=dark] #pane-mt1 .dn{color:#FF7A8A}:root[data-theme=dark] a.ov-tk{color:#b9c3ff;border-color:#3d4a8f}
 @media (max-width:1100px){.ov-sigs{grid-template-columns:1fr}.ov-mech{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
  .ov-wwh,.ov-sum-grid,.ov-bm,.ov-mech,.ov-src-grid,.ov-steps,.ov-thesis,.ov-map{grid-template-columns:1fr}.ov-mapbox:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-14px;transform:none}
@@ -177,7 +177,7 @@ a.ov-tk{color:#2938A8;border-color:#b9c3ee}a.ov-tk:hover{background:#2938A8;colo
 .ov-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ov-tile{display:flex;flex-direction:column;gap:3px;border:1px solid var(--line,#e3e7f0);border-radius:12px;padding:10px 12px;background:var(--card,#fff);color:inherit;text-decoration:none;min-width:0}
 .ov-tile:hover{border-color:#2938A8;box-shadow:0 2px 10px rgba(29,38,120,.12)}.ov-tile b{font-size:13.5px}.ov-tile span{font-size:12.5px;color:var(--ink2,#3b4256)}.ov-tile em{font-style:normal;font-size:12px;font-weight:600;color:#2938A8}.ov-tile .ov-spark{height:40px}
-:root[data-theme=dark] .vm-node rect,:root[data-theme=dark] .vz-box{fill:var(--card,#141a33)}
+:root[data-theme=dark] .vm-node rect,:root[data-theme=dark] .vz-box{fill:var(--card,#161616)}
 @media (max-width:900px){.vt-dgrid{grid-template-columns:1fr}.ov-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* Kinh tế đơn vị (vu-, vw-), heatmap (vh), triển vọng nguồn cung (vo-) */
 .ov-unit,.ov-heat,.ov-outlook{padding:14px}.vu-sec{margin:0 0 18px}.vu-sec:last-child{margin-bottom:0}.vu-sec h4{margin:0 0 4px;font-size:14px}
@@ -233,7 +233,7 @@ table.vc-ht{border-collapse:separate;border-spacing:2px;font-size:11.5px;width:1
 .ov-pcal .ov-tl-list li{grid-template-columns:86px 1fr}.ov-pcal .ov-tl-list b{display:block;margin-top:2px}.ov-pcal .ov-tl-list p{margin:2px 0;font-size:12.5px;color:var(--ink2,#3b4256)}
 .ov-pc-k{display:inline-block;font:600 10.5px/1.6 Inter,sans-serif;border-radius:4px;padding:0 6px;background:#e8ebf8;color:#1D2678}
 .ov-pc-t{margin-top:3px;display:flex;flex-wrap:wrap;gap:4px}
-:root[data-theme=dark] .ov-pc-k{background:#262c45;color:#c9cfdd}
+:root[data-theme=dark] .ov-pc-k{background:#232D5E;color:#C9CFEA}
 @media (max-width:900px){.ov-pcal{grid-template-columns:1fr}.vo-groups{grid-template-columns:1fr}}
 .company-trend .ct-legend-g{font-weight:700;font-size:11.5px;margin:0 2px 0 10px}.company-trend .ct-legend-g:first-child{margin-left:0}
 /* 0.2 ma trận doanh nghiệp × chuỗi giá trị (23/11/2026) */
@@ -291,7 +291,169 @@ body[data-sector=industrial] .thesis-limitation,body[data-sector=industrial] .th
 .kvc-list{list-style:none;padding:0!important}.kvc-list li{padding:6px 9px;margin:5px 0!important;border-left:3px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 6%,transparent);font-weight:600}
 .kvc-ar{position:relative}.kvc-ar::after{content:"";position:absolute;top:50%;left:4px;border:7px solid transparent;border-left:12px solid var(--muted,#9aa1b5);transform:translateY(-50%)}
 .kvc-orig{margin-top:10px;font-size:12.5px}.kvc-orig summary{cursor:pointer;font-weight:600;color:var(--ink2,#3b4256)}.kvc-orig img{display:block;max-width:100%;height:auto;margin-top:8px;border:1px solid var(--line,#e3e7f0);border-radius:8px}
-:root[data-theme=dark] .kvc{--kvc-in:#8f9bff;--kvc-mid:#e07aa8;--kvc-out:#b9c0d6}
+:root[data-theme=dark] .kvc{--kvc-in:#59C5C8;--kvc-mid:#e07aa8;--kvc-out:#b9c0d6}
 :root[data-theme=dark] .kvc-band{color:#10142a}
 :root[data-theme=dark] .kvc-cost span{color:#10142a}
 @media (max-width:900px){.kvc-flow{grid-template-columns:minmax(0,1fr)}.kvc-ar{height:22px}.kvc-ar::after{top:2px;left:50%;border:7px solid transparent;border-top:12px solid var(--muted,#9aa1b5);transform:translateX(-50%)}.kvc-band{clip-path:none!important;border-radius:8px}}
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] .ov-bar{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .ov-asof{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-asof b{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-jump>span{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-layer-t button,:root[data-theme=dark] .ov-jump button,:root[data-theme=dark] .ov-ctl button{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616);color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-layer-t button[aria-pressed=true],:root[data-theme=dark] .ov-ctl button[aria-pressed=true],:root[data-theme=dark] .ov-ctl button[aria-selected=true]{border-color:#8997D6}
+:root[data-theme=dark] .ov-jump button:hover,:root[data-theme=dark] .ov-ctl button:hover{border-color:#8997D6}
+:root[data-theme=dark] .ov-nav{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .ov-nav .ov-tab{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-nav .ov-tab span{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-nav .ov-tab small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-head p{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-k{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-wwh>div{border:1px solid var(--line,#2A2A2A);border-left:3px solid #8997D6;background:var(--card,#161616)}
+:root[data-theme=dark] .ov-wwh h4{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-sh p{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-method,:root[data-theme=dark] .ov-insall{border-top:1px dashed var(--line,#2A2A2A)}
+:root[data-theme=dark] .ov-method summary,:root[data-theme=dark] .ov-insall summary{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-method>div{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-eyebrow{color:#8FB6FF}
+:root[data-theme=dark] .ov-sum-lead{color:var(--ink,#F3F5FF)}
+:root[data-theme=dark] .ov-list li{border-top:1px solid var(--line,#2A2A2A)}
+:root[data-theme=dark] .ov-foot,:root[data-theme=dark] .ov-cap{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-ins{border-top:1px solid var(--line,#2A2A2A)}
+:root[data-theme=dark] .ov-ins dt,:root[data-theme=dark] .ov-dl dt{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-kv{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .ov-kv span{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-kv b small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-kv em{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-sp figcaption{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-sp-zero{stroke:#2A2A2A}
+:root[data-theme=dark] .ov-layer{border-left:3px solid #2A2A2A}
+:root[data-theme=dark] .ov-layer small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-ctl label{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-ctl select{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .ov-node{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .ov-node small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-node:hover,:root[data-theme=dark] .ov-node.on{border-color:#8997D6}
+:root[data-theme=dark] .ov-arrow{color:#8FB6FF}
+:root[data-theme=dark] .ov-flow-d{background:color-mix(in srgb,var(--card,#161616) 90%,#2938A8 6%)}
+:root[data-theme=dark] .ov-bm-c{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .ov-bm-c header span{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-formula{background:color-mix(in srgb,var(--card,#161616) 88%,#2938A8 8%)}
+:root[data-theme=dark] .ov-bm-c dt{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-tk{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616);color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-mc{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .ov-mc details{border-top:1px dashed var(--line,#2A2A2A)}
+:root[data-theme=dark] .ov-mc summary{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-bar-l small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-bar-t{background:#2A2A2A}
+:root[data-theme=dark] .ov-legend{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-tr small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-peer thead th{border-bottom:3px solid var(--c,#8997D6)}
+:root[data-theme=dark] .ov-peer tbody th{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-mapbox{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .ov-mapbox:not(:last-child)::after{color:#8FB6FF}
+:root[data-theme=dark] .ov-mapbox span{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-steps>li{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .ov-th{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .ov-tl-list{border-left:2px solid var(--line,#2A2A2A)}
+:root[data-theme=dark] .ov-tl-list li::before{background:var(--card,#161616)}
+:root[data-theme=dark] .ov-tl-list small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-now{color:var(--ink,#F3F5FF)}
+:root[data-theme=dark] .ov-now b{color:#8FB6FF}
+:root[data-theme=dark] .vm-ctl button{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616);color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .vm-ctl button small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vm-t{fill:var(--ink,#F3F5FF)}
+:root[data-theme=dark] .vm-s{fill:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vm-col{fill:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vm-grid rect{fill:color-mix(in srgb,var(--card,#161616) 92%,#A9B1D6 8%)}
+:root[data-theme=dark] .vm-dis rect{fill:color-mix(in srgb,var(--card,#161616) 92%,#FFD45D 8%)}
+:root[data-theme=dark] .vm-com rect{fill:color-mix(in srgb,var(--card,#161616) 93%,#C9CFEA 7%)}
+:root[data-theme=dark] .vm-epc rect{fill:color-mix(in srgb,var(--card,#161616) 94%,#C9CFEA 6%)}
+:root[data-theme=dark] .vm-lc{fill:#C9CFEA}
+:root[data-theme=dark] .vm-ld{fill:#FFD45D}
+:root[data-theme=dark] .vm-detail{background:color-mix(in srgb,var(--card,#161616) 90%,#2938A8 6%)}
+:root[data-theme=dark] .vm-dh{border-left:4px solid var(--c,#8997D6)}
+:root[data-theme=dark] .vm-dh span{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vm-flow em{background:var(--card,#161616)}
+:root[data-theme=dark] .vt-sel button{background:var(--card,#161616);color:var(--ink,#F3F5FF)}
+:root[data-theme=dark] .vt-head>div:first-child span{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vt-kpi>span{border:1px solid var(--line,#2A2A2A);color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vt-kpi b{color:var(--ink,#F3F5FF)}
+:root[data-theme=dark] .vt-legend{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vt-st{background:var(--card,#161616)}
+:root[data-theme=dark] .vt-st small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vt-st.on{background:color-mix(in srgb,var(--card,#161616) 85%,var(--c) 15%)}
+:root[data-theme=dark] .vt-dot{color:#C9CFEA}
+:root[data-theme=dark] .vz-ic{color:var(--c,#8FB6FF)}
+:root[data-theme=dark] .vt-detail{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .vt-txt dt{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vz-tag{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .vz-none{border:1px dashed var(--line,#2A2A2A);color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vz-fig figcaption span{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vz-bar small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vz-unit{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vz-eq b{color:#FFD45D}
+:root[data-theme=dark] .vz-own>span{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .vz-own small{color:#FFD45D}
+:root[data-theme=dark] .vz-curt>div{border:1.5px solid #2A2A2A}
+:root[data-theme=dark] .vz-curt>span{color:#A9B1D6}
+:root[data-theme=dark] .vz-curt small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vz-curt em{color:#FF7A8A}
+:root[data-theme=dark] .vz-mini em{border:1px solid var(--line,#2A2A2A)}
+:root[data-theme=dark] .vz-mini small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vz-t{fill:var(--ink,#F3F5FF)}
+:root[data-theme=dark] .vz-s{fill:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vz-sd{fill:#FFD45D}
+:root[data-theme=dark] .vz-sc{fill:#C9CFEA}
+:root[data-theme=dark] .vz-qcleg{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .vz-mech{border-top:1px dashed var(--line,#2A2A2A)}
+:root[data-theme=dark] .ov-chip{background:color-mix(in srgb,var(--card,#161616) 90%,var(--c) 10%)}
+:root[data-theme=dark] .ov-fold>summary{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-sig .ov-fold{border-top:1px dashed var(--line,#2A2A2A)}
+:root[data-theme=dark] .ov-tile{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .ov-tile:hover{border-color:#8997D6}
+:root[data-theme=dark] .ov-tile span{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-tile em{color:#8FB6FF}
+:root[data-theme=dark] .vu-kt{background:#2A2A2A}
+:root[data-theme=dark] .vu-k em small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vu-leg{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .vu-fam{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vu-k span small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vu-warn{background:#3A3410}
+:root[data-theme=dark] .vu-in input{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .vu-reset{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616);color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .vc-g{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .vc-big small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vc-kv{border-top:1px solid var(--line,#2A2A2A)}
+:root[data-theme=dark] .vc-kv em{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vc-box{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .vc-grid{stroke:var(--line,#2A2A2A)}
+:root[data-theme=dark] .vc-ax{fill:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vc-pt circle{stroke:#2A2A2A}
+:root[data-theme=dark] .vc-lb{fill:#161616}
+:root[data-theme=dark] .vc-yr small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vc-yr em{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vc-ht th{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .vc-ht tbody th{color:var(--ink,#F3F5FF)}
+:root[data-theme=dark] .vc-ht td{border:1px solid var(--line,#2A2A2A)}
+:root[data-theme=dark] .vc-note{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .vc-m em{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] #pane-mt1 .vc-g .up,:root[data-theme=dark] #pane-mt1 .vc-yr .up{color:#4FD69C}
+:root[data-theme=dark] #pane-mt1 .vc-g .dn,:root[data-theme=dark] #pane-mt1 .vc-yr .dn{color:#FF7A8A}
+:root[data-theme=dark] .ov-pc-col h4 small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .ov-pcal .ov-tl-list p{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .ov-q8 h4{color:#59C5C8}
+:root[data-theme=dark] .ov-q8-k>div{border:1px solid var(--line,#2A2A2A);background:#1F1F1F}
+:root[data-theme=dark] .ov-q8-k small{color:#A9B1D6}
+:root[data-theme=dark] .ov-q8-k b{color:#F3F5FF}
+:root[data-theme=dark] .ov-q8-leg{color:#A9B1D6}
+:root[data-theme=dark] .ov-q8-l small{color:#A9B1D6}
+:root[data-theme=dark] .ov-q8-t{background:#2A2A2A}
+:root[data-theme=dark] .ov-q8-v{color:#A9B1D6}
+:root[data-theme=dark] .pw-src{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .kvc-lead{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .kvc-box{border:1px dashed color-mix(in srgb,var(--c,#8997D6) 45%,transparent);background:var(--card,#161616)}
+:root[data-theme=dark] .kvc-note{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .kvc-foot{border-top:1px dashed var(--line,#2A2A2A);color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .kvc-orig summary{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .kvc-orig img{border:1px solid var(--line,#2A2A2A)}

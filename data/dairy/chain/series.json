@@ -1,0 +1,226 @@
+{
+ "note": "AMF, feed_vn, births, dairy_export: không có nguồn mở được -> N/A (không tạo bản ghi). Giá GDT AMF chỉ có theo phiên, không có chuỗi tháng.",
+ "series": [
+  {
+   "key": "butter",
+   "title": "Giá xuất khẩu bơ Châu Đại Dương (FOB)",
+   "unit": "USD/tấn",
+   "freq": "month",
+   "scope": "Oceania export price - butter, USDA ERS dựa trên dữ liệu USDA Dairy Market News",
+   "data_type": "actual",
+   "source_name": "USDA ERS, U.S. Dairy Situation at a Glance",
+   "source_url": "https://www.ers.usda.gov/data-products/dairy-data",
+   "source_table": "us-dairy-situation-at-a-glance-monthly-and-annual.csv, Category 'Oceania export prices', Data_item 'Butter'",
+   "quote": "2026,\"November\",11,\"Monthly\",\"Oceania export prices\",\"Butter\",4350,\"Dollars per metric ton\" ; 2025,\"October\",10,\"Monthly\",\"Oceania export prices\",\"Butter\",6744,\"Dollars per metric ton\"",
+   "last_verified": "2026-12-11",
+   "observations": [
+    {
+     "period": "2025-10",
+     "value": 6744.0
+    },
+    {
+     "period": "2025-11",
+     "value": 6150.0
+    },
+    {
+     "period": "2025-12",
+     "value": 5288.0
+    },
+    {
+     "period": "2026-01",
+     "value": 5270.0
+    },
+    {
+     "period": "2026-02",
+     "value": 5913.0
+    },
+    {
+     "period": "2026-03",
+     "value": 6822.0
+    },
+    {
+     "period": "2026-04",
+     "value": 6323.0
+    },
+    {
+     "period": "2026-05",
+     "value": 5914.0
+    },
+    {
+     "period": "2026-06",
+     "value": 5869.0
+    },
+    {
+     "period": "2026-07",
+     "value": 5533.0
+    },
+    {
+     "period": "2026-08",
+     "value": 5236.0
+    },
+    {
+     "period": "2026-09",
+     "value": 4948.0
+    },
+    {
+     "period": "2026-10",
+     "value": 4741.0
+    },
+    {
+     "period": "2026-11",
+     "value": 4350.0
+    }
+   ]
+  },
+  {
+   "key": "whey",
+   "title": "Giá whey khô Mỹ (bán buôn)",
+   "unit": "USD/lb",
+   "freq": "month",
+   "scope": "U.S. wholesale dry whey price, USDA ERS; không phải giá thế giới",
+   "data_type": "actual",
+   "source_name": "USDA ERS, U.S. Dairy Situation at a Glance",
+   "source_url": "https://www.ers.usda.gov/data-products/dairy-data",
+   "source_table": "us-dairy-situation-at-a-glance-monthly-and-annual.csv, Category 'Wholesale dairy product prices', Data_item 'Dry whey'",
+   "quote": "2026,\"November\",11,\"Monthly\",\"Wholesale dairy product prices\",\"Dry whey\",0.751,\"Dollars per pound\" ; 2025,\"October\",10,\"Monthly\",\"Wholesale dairy product prices\",\"Dry whey\",0.593,\"Dollars per pound\"",
+   "last_verified": "2026-12-11",
+   "observations": [
+    {
+     "period": "2025-10",
+     "value": 0.593
+    },
+    {
+     "period": "2025-11",
+     "value": 0.6415
+    },
+    {
+     "period": "2025-12",
+     "value": 0.6893
+    },
+    {
+     "period": "2026-01",
+     "value": 0.6986
+    },
+    {
+     "period": "2026-02",
+     "value": 0.6931
+    },
+    {
+     "period": "2026-03",
+     "value": 0.6724
+    },
+    {
+     "period": "2026-04",
+     "value": 0.6443
+    },
+    {
+     "period": "2026-05",
+     "value": 0.6396
+    },
+    {
+     "period": "2026-06",
+     "value": 0.6428
+    },
+    {
+     "period": "2026-07",
+     "value": 0.6522
+    },
+    {
+     "period": "2026-08",
+     "value": 0.6602
+    },
+    {
+     "period": "2026-09",
+     "value": 0.6694
+    },
+    {
+     "period": "2026-10",
+     "value": 0.7191
+    },
+    {
+     "period": "2026-11",
+     "value": 0.751
+    }
+   ]
+  },
+  {
+   "key": "pop65",
+   "title": "Dân số từ 65 tuổi trở lên",
+   "unit": "% tổng dân số",
+   "freq": "year",
+   "scope": "Việt Nam, World Bank SP.POP.65UP.TO.ZS (cập nhật 11/11/2026); giá trị gốc làm tròn 2 chữ số",
+   "data_type": "actual",
+   "source_name": "World Bank, Population ages 65 and above (% of total population)",
+   "source_url": "https://api.worldbank.org/v2/country/VNM/indicator/SP.POP.65UP.TO.ZS?format=json&per_page=30&date=2010:2025",
+   "source_table": "SP.POP.65UP.TO.ZS",
+   "quote": "Viet Nam, Population ages 65 and above (% of total population): 2025 = 9.49453578200007; 2024 = 9.04718319297274; 2020 = 7.56724481954587; 2015 = 6.45078979885794; 2010 = 6.04689250352508 (lastupdated 2026-11-11)",
+   "last_verified": "2026-12-11",
+   "observations": [
+    {
+     "period": "2010",
+     "value": 6.05
+    },
+    {
+     "period": "2011",
+     "value": 6.05
+    },
+    {
+     "period": "2012",
+     "value": 6.09
+    },
+    {
+     "period": "2013",
+     "value": 6.17
+    },
+    {
+     "period": "2014",
+     "value": 6.28
+    },
+    {
+     "period": "2015",
+     "value": 6.45
+    },
+    {
+     "period": "2016",
+     "value": 6.61
+    },
+    {
+     "period": "2017",
+     "value": 6.77
+    },
+    {
+     "period": "2018",
+     "value": 6.98
+    },
+    {
+     "period": "2019",
+     "value": 7.25
+    },
+    {
+     "period": "2020",
+     "value": 7.57
+    },
+    {
+     "period": "2021",
+     "value": 7.89
+    },
+    {
+     "period": "2022",
+     "value": 8.23
+    },
+    {
+     "period": "2023",
+     "value": 8.62
+    },
+    {
+     "period": "2024",
+     "value": 9.05
+    },
+    {
+     "period": "2025",
+     "value": 9.49
+    }
+   ]
+  }
+ ]
+}

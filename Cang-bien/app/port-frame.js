@@ -223,7 +223,7 @@ html body .pp-subnav button span{color:var(--muted,#7a8399);margin-right:5px;fon
 html body .pp-subnav button[aria-selected=true]{background:#E8ECFB;border-color:#2938A8;color:#1D2678;font-weight:700}
 :root[data-theme=dark] body .pp-subnav button{background:#161616;border-color:#2A2A2A;color:#C8CCE0}:root[data-theme=dark] body .pp-subnav button[aria-selected=true]{background:#2938A8;color:#fff}
 :root[data-theme=dark] .of-next{background:#161616;border-color:#2A2A2A;color:#C8CCE0}
-@media (max-width:900px){.of-body,.fr-grid{grid-template-columns:minmax(0,1fr)}}`;
+@media (max-width:900px){.of-body,.fr-grid{grid-template-columns:minmax(0,1fr)}}/* Dark mode — theo DARK_MODE.md */:root[data-theme=dark] .of-gap{border:1px dashed var(--line,#2A2A2A);color:var(--muted,#A9B1D6)}:root[data-theme=dark] .of-next:hover{border-color:#8997D6}`;
   document.head.append(st);
 }
 

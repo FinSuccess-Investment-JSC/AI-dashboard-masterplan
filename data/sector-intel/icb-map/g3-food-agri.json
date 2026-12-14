@@ -1,0 +1,1113 @@
+{
+ "group": "g3",
+ "source": "Widata (industry_classification ICB cấp 4, stocks)",
+ "retrieved": "2026-12-11",
+ "sectors": {
+  "seafood": [
+   {
+    "t": "VHC",
+    "icb4": "3573",
+    "existing": true,
+    "reason": "Vĩnh Hoàn, cá tra - Công ty Cổ phần Vĩnh Hoàn"
+   },
+   {
+    "t": "ANV",
+    "icb4": "3573",
+    "existing": true,
+    "reason": "Nam Việt, cá tra - Công ty TNHH Amicogen Nam Việt"
+   },
+   {
+    "t": "IDI",
+    "icb4": "3573",
+    "existing": true,
+    "reason": "IDI, cá tra - Công ty Cổ phần Đầu tư và Phát triển Đa Quốc Gia ("
+   },
+   {
+    "t": "FMC",
+    "icb4": "3573",
+    "existing": true,
+    "reason": "Sao Ta, tôm - Công ty Cổ phần Thực phẩm Sao Ta"
+   },
+   {
+    "t": "CMX",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "Camimex Group, tôm/cá tra - Công ty cổ phần Camimex Group"
+   },
+   {
+    "t": "MPC",
+    "icb4": "3573",
+    "existing": true,
+    "reason": "Minh Phú, tôm - Công ty cổ phần Tập đoàn Thủy sản Minh Phú"
+   },
+   {
+    "t": "AAM",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Thủy sản Mekong - Công ty Cổ phần Thủy sản Mekong"
+   },
+   {
+    "t": "ABT",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "XNK thủy sản Bến Tre - Công ty Cổ phần Xuất nhập khẩu thủy sản Bến Tre"
+   },
+   {
+    "t": "ACL",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "XNK thủy sản Cửu Long An Giang - Công ty Cổ phần Xuất nhập khẩu Thủy sản Cửu Long A"
+   },
+   {
+    "t": "CMM",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Camimex, tôm - Công ty Cổ phần Camimex"
+   },
+   {
+    "t": "AGF",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "XNK thủy sản An Giang - Công ty Cổ phần Xuất nhập khẩu thủy sản An Giang"
+   },
+   {
+    "t": "SEA",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Tổng CT Thủy sản VN - Tổng Công ty Thủy sản Việt Nam – Công ty cổ phần"
+   },
+   {
+    "t": "JOS",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Chế biến thủy sản Minh Hải - Công ty cổ phần Chế biến Thủy sản Xuất khẩu Minh H"
+   },
+   {
+    "t": "SPD",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "XNK thủy sản miền Trung - Công ty Cổ phần Xuất nhập khẩu Thủy sản miền Trung"
+   },
+   {
+    "t": "ICF",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Thương mại thủy sản - Công ty Cổ phần Đầu tư Thương mại Thủy sản"
+   },
+   {
+    "t": "CAD",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Cadovimex, chế biến thủy sản - Công ty Cổ phần Chế biến và Xuất nhập khẩu Thủy sả"
+   },
+   {
+    "t": "UXC",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Chế biến thủy sản Út Xi - CÔNG TY CỔ PHẦN CHẾ BIẾN THỦY SẢN ÚT XI"
+   },
+   {
+    "t": "BLF",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Thủy sản Bạc Liêu - Công ty Cổ phần Thủy sản Bạc Liêu"
+   },
+   {
+    "t": "THP",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Thủy sản Thuận Phước - Công ty cổ phần Thủy sản và Thương mại Thuận Phước"
+   },
+   {
+    "t": "SPH",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "XNK thủy sản Hà Nội - Công ty Cổ phần xuất nhập khẩu thủy sản Hà Nội"
+   },
+   {
+    "t": "VNH",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Thủy hải sản Việt Nhật - Công ty Cổ phần Thủy hải sản Việt Nhật"
+   },
+   {
+    "t": "KHS",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Kiên Hùng, thủy sản - Công ty Cổ phần Kiên Hùng"
+   },
+   {
+    "t": "CAT",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Thủy sản Cà Mau - Công ty Cổ phần Thủy sản Cà Mau"
+   },
+   {
+    "t": "SNC",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "XNK thủy sản Năm Căn - Công ty Cổ phần Xuất nhập khẩu Thủy sản Năm Căn"
+   },
+   {
+    "t": "APT",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Kinh doanh thủy hải sản Sài Gòn - Công ty Cổ phần Kinh doanh Thủy hải sản Sài Gòn"
+   },
+   {
+    "t": "CCA",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "XNK thủy sản Cần Thơ - Công ty cổ phần Xuất nhập khẩu Thủy sản Cần Thơ"
+   },
+   {
+    "t": "VUG",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Thủy sản Việt Úc - Cổ phiếu CTCP Thủy sản Việt Úc"
+   },
+   {
+    "t": "SPV",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Thủy đặc sản - Công ty cổ phần Thủy Đặc Sản"
+   },
+   {
+    "t": "PRO",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Procimex, chế biến thủy sản - Công ty Cổ phần Procimex Việt Nam"
+   }
+  ],
+  "rubber": [
+   {
+    "t": "GVR",
+    "icb4": "1353",
+    "existing": true,
+    "reason": "Tập đoàn Cao su VN - Tập đoàn Công nghiệp Cao su Việt Nam - Công ty cổ "
+   },
+   {
+    "t": "PHR",
+    "icb4": "1353",
+    "existing": true,
+    "reason": "Cao su Phước Hòa - Công ty Cổ phần Cao su Phước Hòa"
+   },
+   {
+    "t": "DPR",
+    "icb4": "1353",
+    "existing": true,
+    "reason": "Cao su Đồng Phú - Công ty Cổ phần Cao su Đồng Phú"
+   },
+   {
+    "t": "TRC",
+    "icb4": "1353",
+    "existing": true,
+    "reason": "Cao su Tây Ninh - Công ty Cổ phần Cao su Tây Ninh"
+   },
+   {
+    "t": "DRI",
+    "icb4": "1353",
+    "existing": true,
+    "reason": "Đầu tư cao su Đắk Lắk - Công ty Cổ phần Đầu tư cao su Đắk Lắk"
+   },
+   {
+    "t": "TNC",
+    "icb4": "1353",
+    "existing": true,
+    "reason": "Cao su Thống Nhất - Công ty Cổ phần Cao su Thống Nhất"
+   },
+   {
+    "t": "HRC",
+    "icb4": "1353",
+    "existing": true,
+    "reason": "Cao su Hòa Bình - Công ty Cổ phần Cao su Hòa Bình"
+   },
+   {
+    "t": "BRR",
+    "icb4": "1353",
+    "existing": true,
+    "reason": "Cao su Bà Rịa - Công ty Cổ phần Cao su Bà Rịa"
+   },
+   {
+    "t": "DRG",
+    "icb4": "1733",
+    "existing": true,
+    "reason": "Cao su Đắk Lắk (ICB chế phẩm gỗ) - Công ty Cổ phân cao su Đắk Lắk"
+   },
+   {
+    "t": "RTB",
+    "icb4": "1353",
+    "existing": true,
+    "reason": "Cao su Tân Biên - Công ty cổ phần Cao su Tân Biên"
+   },
+   {
+    "t": "SBR",
+    "icb4": "1353",
+    "existing": false,
+    "reason": "Cao su Sông Bé - Công ty cổ phần Cao su Sông Bé"
+   }
+  ],
+  "sugar": [
+   {
+    "t": "SLS",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "Mía đường Sơn La - Công ty Cổ phần Mía đường Sơn La"
+   },
+   {
+    "t": "LSS",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "Mía đường Lam Sơn - Công ty Cổ phần Mía đường Lam Sơn"
+   },
+   {
+    "t": "KTS",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "Đường Kon Tum - Công ty Cổ phần Đường Kon Tum"
+   },
+   {
+    "t": "SBT",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "TTC Biên Hòa, đường - Công ty Cổ phần Thành Thành Công - Biên Hòa"
+   },
+   {
+    "t": "CBS",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Mía đường Cao Bằng - Công ty Cổ phần Mía đường Cao Bằng"
+   }
+  ],
+  "dairy": [
+   {
+    "t": "VNM",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "Vinamilk - Công ty Cổ phần Sữa Việt Nam"
+   },
+   {
+    "t": "MCM",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "Giống bò sữa Mộc Châu - CÔNG TY CỔ PHẦN GIỐNG BÒ SỮA MỘC CHÂU"
+   },
+   {
+    "t": "IDP",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "Sữa Lof - Công ty Cổ phần Sữa Quốc tế Lof"
+   },
+   {
+    "t": "HNM",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "Sữa Hà Nội - Công ty Cổ phần Sữa Hà Nội"
+   },
+   {
+    "t": "QNS",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "Đường Quảng Ngãi; doanh thu chính sữa đậu nành Vinasoy nên xếp sữa - Công Ty Cổ Phần Đường Quảng Ngãi"
+   }
+  ],
+  "beer": [
+   {
+    "t": "BHP",
+    "icb4": "3533",
+    "existing": false,
+    "reason": "Bia - Công ty Cổ phần Bia Hà Nội - Hải Phòng"
+   },
+   {
+    "t": "SB1",
+    "icb4": "3533",
+    "existing": false,
+    "reason": "Bia - Công ty cổ phần bia Sài Gòn - Nghệ Tĩnh"
+   },
+   {
+    "t": "BSL",
+    "icb4": "3533",
+    "existing": true,
+    "reason": "Bia - Công ty Cổ phần Bia Sài Gòn - Sông Lam"
+   },
+   {
+    "t": "SAB",
+    "icb4": "3533",
+    "existing": true,
+    "reason": "Bia - Tổng Công ty Cổ phần Bia - Rượu - Nước giải khát S"
+   },
+   {
+    "t": "SBL",
+    "icb4": "3533",
+    "existing": true,
+    "reason": "Bia - Công ty cổ phần Bia Sài Gòn - Bạc Liêu"
+   },
+   {
+    "t": "HBH",
+    "icb4": "3533",
+    "existing": false,
+    "reason": "Bia - Công ty Cổ phần Habeco - Hải Phòng"
+   },
+   {
+    "t": "THB",
+    "icb4": "3533",
+    "existing": true,
+    "reason": "Bia - Công ty Cổ phần Bia Hà Nội - Thanh Hóa"
+   },
+   {
+    "t": "BSP",
+    "icb4": "3533",
+    "existing": true,
+    "reason": "Bia - Công ty Cổ phần Bia Sài Gòn - Phú Thọ"
+   },
+   {
+    "t": "BSH",
+    "icb4": "3533",
+    "existing": true,
+    "reason": "Bia - Công ty Cổ phần Bia Sài Gòn - Hà Nội"
+   },
+   {
+    "t": "BTB",
+    "icb4": "3533",
+    "existing": false,
+    "reason": "Bia - Công ty Cổ phần Bia Hà Nội - Thái Bình"
+   },
+   {
+    "t": "BHN",
+    "icb4": "3533",
+    "existing": true,
+    "reason": "Bia - Tổng Công ty Cổ phần Bia - Rượu - Nước giải khát H"
+   },
+   {
+    "t": "BSD",
+    "icb4": "3533",
+    "existing": false,
+    "reason": "Bia - Công ty cổ phần Bia, Rượu Sài Gòn - Đồng Xuân"
+   },
+   {
+    "t": "BBM",
+    "icb4": "3533",
+    "existing": false,
+    "reason": "Bia - Công ty Cổ phần Bia Hà Nội - Nam Định"
+   },
+   {
+    "t": "HAT",
+    "icb4": "3533",
+    "existing": true,
+    "reason": "Bia - Công ty Cổ phần Thương mại Bia Hà Nội"
+   },
+   {
+    "t": "BSQ",
+    "icb4": "3533",
+    "existing": true,
+    "reason": "Bia - Công ty cổ phần Bia Sài Gòn - Quảng Ngãi"
+   },
+   {
+    "t": "HHB",
+    "icb4": "3533",
+    "existing": false,
+    "reason": "Bia - Công ty Cổ phần Bia Hà Nội - Hồng Hà"
+   },
+   {
+    "t": "STD",
+    "icb4": "3533",
+    "existing": false,
+    "reason": "Bia - CTCP Bia - Nước giải khát Sài Gòn - Tây Đô"
+   },
+   {
+    "t": "HAD",
+    "icb4": "3533",
+    "existing": true,
+    "reason": "Bia - Công ty Cổ phần Bia Hà Nội - Hải Dương"
+   },
+   {
+    "t": "BQB",
+    "icb4": "3533",
+    "existing": false,
+    "reason": "Bia - Công ty Cổ phần Bia Hà Nội - Quảng Bình"
+   },
+   {
+    "t": "HLB",
+    "icb4": "3533",
+    "existing": false,
+    "reason": "Bia - Công ty Cổ phần Bia và Nước giải khát Hạ Long"
+   },
+   {
+    "t": "WSB",
+    "icb4": "3533",
+    "existing": true,
+    "reason": "Bia - Công ty Cổ phần Bia Sài Gòn - Miền Tây"
+   },
+   {
+    "t": "BHK",
+    "icb4": "3533",
+    "existing": false,
+    "reason": "Bia - Công ty cổ phần Bia Hà Nội - Kim Bài"
+   },
+   {
+    "t": "BHH",
+    "icb4": "3533",
+    "existing": false,
+    "reason": "Bia - Công Ty Cổ Phần Bia Hà Nội - Hưng Yên 89"
+   },
+   {
+    "t": "HNR",
+    "icb4": "3535",
+    "existing": false,
+    "reason": "Rượu & NGK Hà Nội - Công ty Cổ phần Rượu và Nước giải khát Hà Nội"
+   },
+   {
+    "t": "HAV",
+    "icb4": "3535",
+    "existing": false,
+    "reason": "Rượu Hapro - Công ty Cổ phần Rượu Hapro"
+   },
+   {
+    "t": "VDL",
+    "icb4": "3535",
+    "existing": false,
+    "reason": "ICB rượu, thực phẩm Lâm Đồng (vang) - Công ty Cổ phần Thực phẩm Lâm Đồng"
+   },
+   {
+    "t": "SKN",
+    "icb4": "3537",
+    "existing": false,
+    "reason": "Nước giải khát Sanna - Công ty cổ phần Nước giải khát Sanna Khánh Hòa"
+   },
+   {
+    "t": "VCF",
+    "icb4": "3537",
+    "existing": false,
+    "reason": "Vinacafé, cà phê hòa tan/đồ uống - Công ty Cổ phần Vinacafé Biên Hòa"
+   },
+   {
+    "t": "SCD",
+    "icb4": "3537",
+    "existing": false,
+    "reason": "Nước giải khát Chương Dương - Công ty Cổ phần Nước Giải khát Chương Dương (CDBEC"
+   },
+   {
+    "t": "SKV",
+    "icb4": "3537",
+    "existing": false,
+    "reason": "Nước giải khát Yến sào - Công ty Cổ phần Nước Giải khát Yến sào Khánh Hòa"
+   },
+   {
+    "t": "SKH",
+    "icb4": "3537",
+    "existing": false,
+    "reason": "Nước giải khát Sanest - Công ty Cổ phần Nước giải khát Sanest Khánh Hòa"
+   },
+   {
+    "t": "SMB",
+    "icb4": "3537",
+    "existing": true,
+    "reason": "Bia Sài Gòn Miền Trung - Công ty Cổ phần Bia Sài Gòn - Miền Trung"
+   },
+   {
+    "t": "QHW",
+    "icb4": "3537",
+    "existing": false,
+    "reason": "Nước khoáng Quảng Ninh - Công ty Cổ phần nước khoáng Quảng Ninh"
+   }
+  ],
+  "livestock": [
+   {
+    "t": "DBC",
+    "icb4": "3573",
+    "existing": true,
+    "reason": "Dabaco, heo/thức ăn chăn nuôi - Công ty Cổ phần Tập đoàn Dabaco Việt Nam"
+   },
+   {
+    "t": "BAF",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "BAF, heo - Công ty Cổ phần Nông nghiệp BAF Việt Nam"
+   },
+   {
+    "t": "HPA",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "Hòa Phát nông nghiệp, heo/trứng - CTCP Phát triển Nông nghiệp Hòa Phát"
+   },
+   {
+    "t": "MML",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "Masan MEATLife, thịt - Công ty Cổ phần Masan MEATLife"
+   },
+   {
+    "t": "VLC",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Tổng CT Chăn nuôi VN - Tổng Công ty Chăn nuôi Việt Nam - CTCP"
+   },
+   {
+    "t": "MLS",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Chăn nuôi Mitraco - Công ty Cổ phần Chăn nuôi - Mitraco"
+   },
+   {
+    "t": "PSL",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Chăn nuôi Phú Sơn - Công ty Cổ phần Chăn nuôi Phú Sơn"
+   },
+   {
+    "t": "SJ1",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Nông nghiệp Hùng Hậu, giống/thức ăn chăn nuôi - Công ty Cổ phần Nông nghiệp Hùng Hậu"
+   },
+   {
+    "t": "NSS",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Nông súc sản Đồng Nai - Công ty cổ phần Nông Súc Sản Đồng Nai"
+   },
+   {
+    "t": "HJC",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Hòa Việt, chăn nuôi - Công ty Cổ phần Hòa Việt"
+   },
+   {
+    "t": "VSN",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Vissan, thịt chế biến - Công ty cổ phần Việt Nam Kỹ Nghệ Súc Sản"
+   }
+  ],
+  "agri": [
+   {
+    "t": "NSC",
+    "icb4": "3573",
+    "existing": true,
+    "reason": "Giống cây trồng TW - Công ty Cổ phần Giống cây trồng Trung Ương"
+   },
+   {
+    "t": "SSC",
+    "icb4": "3573",
+    "existing": true,
+    "reason": "Giống cây trồng miền Nam - Công ty Cổ phần Giống cây trồng miền Nam"
+   },
+   {
+    "t": "TAR",
+    "icb4": "3573",
+    "existing": true,
+    "reason": "Trung An, gạo - Công ty cổ phần Nông nghiệp Công nghệ cao Trung An"
+   },
+   {
+    "t": "VSF",
+    "icb4": "3573",
+    "existing": true,
+    "reason": "Lương thực miền Nam - Tổng Công ty Lương thực Miền Nam – Công ty cổ phần"
+   },
+   {
+    "t": "HAG",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "HAGL, trái cây (chuối/sầu riêng); cũng trong livestock cũ nhưng doanh thu chính trồng trọt - Công ty Cổ phần Hoàng Anh Gia Lai"
+   },
+   {
+    "t": "HNG",
+    "icb4": "3573",
+    "existing": true,
+    "reason": "HAGL Agrico - Công ty Cổ phần Nông nghiệp Quốc tế Hoàng Anh Gia "
+   },
+   {
+    "t": "PAN",
+    "icb4": "3577",
+    "existing": true,
+    "reason": "Tập đoàn PAN, nông nghiệp/thực phẩm - Công ty Cổ phần Tập đoàn PAN"
+   },
+   {
+    "t": "CAP",
+    "icb4": "1737",
+    "existing": true,
+    "reason": "Lâm nông sản Yên Bái - Công ty Cổ phần Lâm nông sản thực phẩm Yên Bái"
+   },
+   {
+    "t": "FGL",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Cà phê - Công ty cổ phần Cà phê Gia Lai"
+   },
+   {
+    "t": "CPA",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Cà phê - Công ty Cổ phần Cà phê Phước An"
+   },
+   {
+    "t": "AFX",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "XNK nông sản (gạo) - Công ty Cổ phần Xuất nhập khẩu Nông sản thực phẩm "
+   },
+   {
+    "t": "ANT",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Rau quả - Công ty Cổ phần Rau quả thực phẩm An Giang"
+   },
+   {
+    "t": "AAN",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Lương thực - Công ty Cổ phần Lương thực A An"
+   },
+   {
+    "t": "FCS",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Lương thực - Công ty cổ phần Lương thực thành phố Hồ Chí Minh"
+   },
+   {
+    "t": "BLT",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Lương thực - Công ty Cổ phần Lương thực Bình Định"
+   },
+   {
+    "t": "SAF",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Lương thực - Công ty Cổ phần Lương thực Thực phẩm SAFOCO"
+   },
+   {
+    "t": "BMV",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Bột mỳ - Công ty Cổ phần Bột mỳ Vinafood 1"
+   },
+   {
+    "t": "VHF",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Lương thực - Công ty Cổ phần Xây dựng và chế biến lương thực Vĩ"
+   },
+   {
+    "t": "CFV",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Cà phê - Công ty cổ phần Cà phê Thắng Lợi"
+   },
+   {
+    "t": "PCF",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Cà phê - Công ty Cổ phần Cà Phê PETEC"
+   },
+   {
+    "t": "CNA",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Chè - Công ty Cổ phần Tổng công ty Chè Nghệ An"
+   },
+   {
+    "t": "BHG",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Chè - Công ty Cổ phần Chè Biển Hồ"
+   },
+   {
+    "t": "TSC",
+    "icb4": "3573",
+    "existing": false,
+    "reason": "Vật tư nông nghiệp (giống, BVTV) - Công ty Cổ phần Vật tư kỹ thuật nông nghiệp Cần Th"
+   },
+   {
+    "t": "NAF",
+    "icb4": "3537",
+    "existing": false,
+    "reason": "Nafoods, trái cây/nước ép - Công ty Cổ phần Nafoods Group"
+   },
+   {
+    "t": "MCH",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Masan Consumer, thực phẩm - Công ty cổ phần Hàng Tiêu Dùng Masan"
+   },
+   {
+    "t": "KDC",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Kido, thực phẩm - CÔNG TY CỔ PHẦN TẬP ĐOÀN KIDO"
+   },
+   {
+    "t": "SGC",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Sa Giang, thực phẩm - Công ty Cổ phần Xuất nhập khẩu Sa Giang"
+   },
+   {
+    "t": "CMN",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Colusa-Miliket - Công ty Cổ phần Lương thực thực phẩm Colusa - Mili"
+   },
+   {
+    "t": "CMF",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Cholimex - Công ty cổ phần Thực phẩm Cholimex"
+   },
+   {
+    "t": "AGX",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Nông sản XK Sài Gòn - Công ty Cổ phần Thực phẩm Nông sản Xuất khẩu Sài G"
+   },
+   {
+    "t": "APF",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Nông sản thực phẩm Quảng Ngãi - Công ty Cổ phần Nông sản Thực phẩm Quảng Ngãi"
+   },
+   {
+    "t": "HHC",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Bánh kẹo - Công ty Cổ phần Bánh kẹo Hải Hà"
+   },
+   {
+    "t": "HNF",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Thực phẩm Hữu Nghị - Công ty Cổ phần Thực phẩm Hữu Nghị"
+   },
+   {
+    "t": "BCF",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Bích Chi - Công ty Cổ phần Thực phẩm Bích Chi"
+   },
+   {
+    "t": "CAN",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Đồ hộp Hạ Long - Công ty Cổ phần Đồ hộp Hạ Long"
+   },
+   {
+    "t": "IFS",
+    "icb4": "3577",
+    "existing": false,
+    "reason": "Thực phẩm quốc tế - Công ty Cổ phần Thực phẩm Quốc Tế"
+   },
+   {
+    "t": "VIF",
+    "icb4": "1733",
+    "existing": false,
+    "reason": "Lâm nghiệp VN - Tổng công ty Lâm nghiệp Việt Nam - Công ty cổ phần"
+   },
+   {
+    "t": "FRM",
+    "icb4": "1733",
+    "existing": false,
+    "reason": "Lâm nghiệp Sài Gòn - Công ty Cổ phần Lâm nghiệp Sài Gòn"
+   },
+   {
+    "t": "LNC",
+    "icb4": "1733",
+    "existing": false,
+    "reason": "Lệ Ninh, lâm sản - Công ty cổ phần Lệ Ninh"
+   },
+   {
+    "t": "FRC",
+    "icb4": "1733",
+    "existing": false,
+    "reason": "Lâm đặc sản Quảng Nam - Công ty cổ phần Lâm đặc sản Xuất khẩu Quảng Nam"
+   },
+   {
+    "t": "PIS",
+    "icb4": "1733",
+    "existing": false,
+    "reason": "PISICO, chế biến gỗ - Tổng công ty PISICO Bình Định - CTCP"
+   }
+  ]
+ },
+ "skipped": [
+  {
+   "t": "DRC",
+   "icb4": "3357",
+   "reason": "Săm lốp, không thuộc cao su tự nhiên (có trong rổ cũ rubber, nên bỏ)"
+  },
+  {
+   "t": "CSM",
+   "icb4": "3357",
+   "reason": "Săm lốp, không thuộc cao su tự nhiên (có trong rổ cũ rubber, nên bỏ)"
+  },
+  {
+   "t": "SRC",
+   "icb4": "3357",
+   "reason": "Săm lốp, không thuộc cao su tự nhiên (có trong rổ cũ rubber, nên bỏ)"
+  },
+  {
+   "t": "IRC",
+   "icb4": "3357",
+   "reason": "Săm lốp, không thuộc cao su tự nhiên"
+  },
+  {
+   "t": "LTG",
+   "icb4": null,
+   "reason": "Không có trong ticker_icb4.json (rổ cũ agri)"
+  },
+  {
+   "t": "ASM",
+   "icb4": "8633",
+   "reason": "ICB 8633 BĐS, không phải thủy sản (rổ cũ seafood)"
+  },
+  {
+   "t": "PTB",
+   "icb4": "2353",
+   "reason": "Phú Tài: đá granite/gỗ/ô tô, ICB VLXD (rổ cũ agri)"
+  },
+  {
+   "t": "BRC",
+   "icb4": "1353",
+   "reason": "Cao su Bến Thành, sản phẩm cao su công nghiệp/BĐS, không chắc"
+  },
+  {
+   "t": "BAL",
+   "icb4": "3533",
+   "reason": "Bao bì bia, không phải bia"
+  },
+  {
+   "t": "FCC",
+   "icb4": "3533",
+   "reason": "Liên Hợp Thực phẩm, không rõ"
+  },
+  {
+   "t": "SBB",
+   "icb4": "2727",
+   "reason": "Bia Sài Gòn Bình Tây, ICB đa ngành, không chắc"
+  },
+  {
+   "t": "TCJ",
+   "icb4": "3573",
+   "reason": "Tô Châu, không chắc hoạt động chính"
+  },
+  {
+   "t": "SJF",
+   "icb4": "3573",
+   "reason": "Sao Thái Dương, không rõ"
+  },
+  {
+   "t": "ATA",
+   "icb4": "3573",
+   "reason": "NTACO, không rõ"
+  },
+  {
+   "t": "HSL",
+   "icb4": "3573",
+   "reason": "Hồng Hà, không rõ"
+  },
+  {
+   "t": "CTP",
+   "icb4": "3573",
+   "reason": "CTP Group, không rõ"
+  },
+  {
+   "t": "PIT",
+   "icb4": "3573",
+   "reason": "XNK Petrolimex, thương mại"
+  },
+  {
+   "t": "TT6",
+   "icb4": "3573",
+   "reason": "Tiến Thịnh, không rõ"
+  },
+  {
+   "t": "VTQ",
+   "icb4": "3573",
+   "reason": "Việt Trung Quảng Bình, không rõ"
+  },
+  {
+   "t": "DMN",
+   "icb4": "3573",
+   "reason": "Domenal, không rõ"
+  },
+  {
+   "t": "SEP",
+   "icb4": "3573",
+   "reason": "Thương mại Quảng Trị, không rõ"
+  },
+  {
+   "t": "TH1",
+   "icb4": "3573",
+   "reason": "XNK tổng hợp, không rõ"
+  },
+  {
+   "t": "KGM",
+   "icb4": "3577",
+   "reason": "XNK Kiên Giang, không rõ"
+  },
+  {
+   "t": "AGM",
+   "icb4": "3577",
+   "reason": "XNK An Giang, không rõ"
+  },
+  {
+   "t": "ABS",
+   "icb4": "1357",
+   "reason": "Dịch vụ nông nghiệp Bình Thuận, không rõ"
+  },
+  {
+   "t": "C22",
+   "icb4": "3577",
+   "reason": "Công ty 22, không rõ"
+  },
+  {
+   "t": "TFC",
+   "icb4": "3577",
+   "reason": "Trang, không rõ"
+  },
+  {
+   "t": "MCF",
+   "icb4": "3577",
+   "reason": "Mecofood, xây lắp/lương thực, không rõ"
+  },
+  {
+   "t": "HKB",
+   "icb4": "3577",
+   "reason": "Hà Nội-Kinh Bắc, không rõ"
+  },
+  {
+   "t": "HKT",
+   "icb4": "3577",
+   "reason": "QP Holdings, không rõ"
+  },
+  {
+   "t": "NHV",
+   "icb4": "3577",
+   "reason": "Sức khỏe Hồi sinh VN, không rõ"
+  },
+  {
+   "t": "PNG",
+   "icb4": "3577",
+   "reason": "Thương mại Phú Nhuận, không rõ"
+  },
+  {
+   "t": "ILA",
+   "icb4": "3577",
+   "reason": "ILA, không rõ"
+  },
+  {
+   "t": "LAF",
+   "icb4": "3577",
+   "reason": "Chế biến xuất khẩu Long An, không rõ"
+  },
+  {
+   "t": "MSN",
+   "icb4": "3577",
+   "reason": "Masan Group đa ngành (bán lẻ, ngân hàng)"
+  },
+  {
+   "t": "CHC",
+   "icb4": "1733",
+   "reason": "Cẩm Hà, không rõ"
+  },
+  {
+   "t": "BKG",
+   "icb4": "1733",
+   "reason": "BKG, không rõ"
+  },
+  {
+   "t": "TEG",
+   "icb4": "1733",
+   "reason": "Trường Thành Energy, năng lượng/BĐS"
+  },
+  {
+   "t": "DOC",
+   "icb4": "4573",
+   "reason": "Vật tư NN Đồng Nai, không rõ"
+  },
+  {
+   "t": "VNY",
+   "icb4": "4577",
+   "reason": "Thuốc thú y, dược"
+  },
+  {
+   "t": "VET",
+   "icb4": "4577",
+   "reason": "Thuốc thú y, dược"
+  },
+  {
+   "t": "VXP",
+   "icb4": "4577",
+   "reason": "Thuốc thú y, dược"
+  },
+  {
+   "t": "SCO",
+   "icb4": "2771",
+   "reason": "Logistics thủy sản, vận tải"
+  },
+  {
+   "t": "GDT",
+   "icb4": "3726",
+   "reason": "Nội thất gỗ (ICB 3726)"
+  },
+  {
+   "t": "TTF",
+   "icb4": "3726",
+   "reason": "Nội thất gỗ"
+  },
+  {
+   "t": "ACG",
+   "icb4": "3726",
+   "reason": "Nội thất gỗ"
+  },
+  {
+   "t": "GTA",
+   "icb4": "3726",
+   "reason": "Nội thất gỗ"
+  },
+  {
+   "t": "MDF",
+   "icb4": "3726",
+   "reason": "Ván MDF/nội thất"
+  },
+  {
+   "t": "RBC",
+   "icb4": "3726",
+   "reason": "Gỗ/XNK cao su, ICB nội thất, không chắc"
+  },
+  {
+   "t": "CPC",
+   "icb4": "1357",
+   "reason": "Thuốc sát trùng, hóa chất"
+  },
+  {
+   "t": "VPS",
+   "icb4": "1357",
+   "reason": "Thuốc sát trùng, hóa chất"
+  },
+  {
+   "t": "SPC",
+   "icb4": "1357",
+   "reason": "BVTV, ICB hóa chất đặc biệt (không phải phạm vi rổ)"
+  },
+  {
+   "t": "BT1",
+   "icb4": "1357",
+   "reason": "BVTV, ICB hóa chất đặc biệt"
+  },
+  {
+   "t": "GCF",
+   "icb4": "5337",
+   "reason": "Bán lẻ thực phẩm"
+  },
+  {
+   "t": "FHN",
+   "icb4": "5337",
+   "reason": "Bán lẻ thực phẩm"
+  },
+  {
+   "t": "HAF",
+   "icb4": "5337",
+   "reason": "Bán lẻ thực phẩm"
+  }
+ ]
+}

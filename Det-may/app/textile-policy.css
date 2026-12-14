@@ -92,4 +92,4 @@ html[data-theme="dark"] #textile-policy .sp-chip.t-direct{color:#0A0A0A}
 
 html[data-theme="dark"] #textile-policy .sp-module[data-update-kind]{background:#161616!important;border-color:#2A2A2A!important;border-top-color:#2A2A2A!important}
 html[data-theme="dark"] #textile-policy .sp-module :is(.chart-sub,.sp-src,.sp-legend span,.sp-cchips span){color:#A3A3A3!important}
-html[data-theme="dark"] #textile-policy .sp-module .sp-cchips b{color:#F5F5F5!important}
+html[data-theme="dark"] #textile-policy .sp-module .sp-cchips b{color:#F3F5FF!important}

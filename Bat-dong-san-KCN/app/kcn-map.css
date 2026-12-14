@@ -92,3 +92,26 @@
 .km .km-map .leaflet-control-attribution{max-width:62%;font-size:10px;line-height:1.3;white-space:normal;text-align:right}
 @media (max-width:520px){.km .km-legend{max-width:62%;font-size:11px;padding:6px 8px}}
 .km-pop .km-pplist{margin:6px 0 0;padding-left:16px}.km-pop .km-pplist li{margin:3px 0}.km-pop .km-pp{color:inherit;text-decoration:none}.km-pop .km-pp:hover{text-decoration:underline}
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] .km-bar select,:root[data-theme=dark] .km-bar input{background:var(--card,#161616)}
+:root[data-theme=dark] .km-seg{background:var(--card,#161616)}
+:root[data-theme=dark] .km-tools button{background:var(--card,#161616)}
+:root[data-theme=dark] .km-tools button:hover{border-color:#8997D6}
+:root[data-theme=dark] .km-legend{background:color-mix(in srgb,var(--card,#161616) 94%,transparent)}
+:root[data-theme=dark] .km-sw i.pl{border:1.5px dashed #8997D6}
+:root[data-theme=dark] .km-badge.tk{border-color:#2A2A2A}
+:root[data-theme=dark] .km-label.isl{color:#F3F5FF}
+:root[data-theme=dark] .leaflet-tooltip.km-tip{color:#A9B1D6}
+:root[data-theme=dark] .km-provf button,:root[data-theme=dark] .km-foot button{background:var(--card,#161616);color:#8FB6FF}
+:root[data-theme=dark] .km-kpis dd{color:#F3F5FF}
+:root[data-theme=dark] .km-gap{color:#FFD45D}
+:root[data-theme=dark] .km-sum select{background:var(--card,#161616)}
+:root[data-theme=dark] .km-sum b{color:#F3F5FF}
+:root[data-theme=dark] .km-chip{background:#1F1F1F;color:#F3F5FF}
+:root[data-theme=dark] .km-rel{border:1px solid #2A2A2A}
+:root[data-theme=dark] .km-rel.km-sub{color:#FFD45D}
+:root[data-theme=dark] .km-tkall,:root[data-theme=dark] .km-tkc{background:var(--card,#161616)}
+:root[data-theme=dark] .km-tkc.on{border-color:#8997D6;background:color-mix(in srgb,#2938A8 10%,var(--card,#161616));color:#F3F5FF}
+:root[data-theme=dark] .km-tkall[aria-pressed="true"]{border-color:#8997D6}
+:root[data-theme=dark] .km-tkc:hover,:root[data-theme=dark] .km-tkall:hover{border-color:#8997D6}
+:root[data-theme=dark] .km-ifm{border:1.5px solid #2A2A2A}

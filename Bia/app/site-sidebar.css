@@ -56,8 +56,9 @@
 .fs-sb-i:hover>i.fs-ico,.fs-sb-i.in>i.fs-ico{color:#1D2678}
 .fs-sb-i.on>i.fs-ico{color:#11605f;background:none}
 .fs-sb-i.soon>i.fs-ico{color:#b6bdcd}
-html[data-theme="dark"] .fs-sb-i>i.fs-ico{color:#9aa3bd}
-html[data-theme="dark"] .fs-sb-i:hover>i.fs-ico,html[data-theme="dark"] .fs-sb-i.on>i.fs-ico{color:#8fd8da}
+html[data-theme="dark"] .fs-sb-i>i.fs-ico{color:#A9B1D6}
+html[data-theme="dark"] .fs-sb-i:hover>i.fs-ico{color:#59C5C8}
+html[data-theme="dark"] .fs-sb-i.on>i.fs-ico{color:#0F1624}
 .fs-sb-i.kid{padding-left:28px;min-height:36px;font-size:13px}
 a.fs-sb-i:hover,button.fs-sb-i:hover{background:#f2f4fa;color:#1D2678}
 .fs-sb-i.on{background:#e6f5f5;color:#11605f;font-weight:700}
@@ -116,22 +117,22 @@ a.fs-sb-i:active,button.fs-sb-i:active,.fs-sbchip:active{background:#cfeeee;colo
   html:root.fs-has-sidebar body nav.majortabs.majortabs,html:root.fs-has-sidebar body .majortabs.majortabs{top:calc(var(--fs-strip-h,0px) + 4px)!important}
 }
 
-/* Giao diện tối */
-html[data-theme="dark"] .fs-sb,html[data-theme="dark"] .fs-strip,html[data-theme="dark"] .fs-strip-sub{background:#11162a;border-color:#232a40;color:#c9cfdd}
+/* Giao diện tối (chuẩn Stock, DARK_MODE.md): nền đen/#161616, viền #2A2A2A, mục đang chọn turquoise */
+html[data-theme="dark"] .fs-sb,html[data-theme="dark"] .fs-strip,html[data-theme="dark"] .fs-strip-sub{background:#0A0A0A;border-color:#1F1F1F;color:#A9B1D6}
 html[data-theme="dark"] .fs-sb-logo img{filter:brightness(0) invert(1)}
-html[data-theme="dark"] .fs-sb-fold,html[data-theme="dark"] .fs-sb-collapsed .fs-sb-rail::before{background-color:#161c33;border-color:#2a3150;color:#c9cfdd}
-html[data-theme="dark"] .fs-sb-collapsed .fs-sb-rail{color:#e8ebf5}
-html[data-theme="dark"] .fs-sb-fold:hover,html[data-theme="dark"] .fs-sb-collapsed .fs-sb-rail:hover{background-color:#1c2340}
-html[data-theme="dark"] .fs-sb-h{color:#e8ebf5}
-html[data-theme="dark"] .fs-sb-hlink{background:#222b52;color:#fff}
-html[data-theme="dark"] .fs-sb-hlink:hover{background:#2b3566;color:#fff}
-html[data-theme="dark"] .fs-sb-h.on .fs-sb-hlink{background:#25305f;color:#fff}
-html[data-theme="dark"] .fs-sb-h.sub{border-color:#232a40}
-html[data-theme="dark"] a.fs-sb-i:hover,html[data-theme="dark"] button.fs-sb-i:hover,html[data-theme="dark"] .fs-sb-tog:hover{background:#1c2340;color:#fff}
-html[data-theme="dark"] .fs-sb-i.on{background:#25305f;color:#fff}
+html[data-theme="dark"] .fs-sb-fold,html[data-theme="dark"] .fs-sb-collapsed .fs-sb-rail::before{background-color:#161616;border-color:#2A2A2A;color:#A9B1D6}
+html[data-theme="dark"] .fs-sb-collapsed .fs-sb-rail{color:#F3F5FF}
+html[data-theme="dark"] .fs-sb-fold:hover,html[data-theme="dark"] .fs-sb-collapsed .fs-sb-rail:hover{background-color:#2A2A2A}
+html[data-theme="dark"] .fs-sb-h{color:#F3F5FF}
+html[data-theme="dark"] .fs-sb-hlink{background:#1F1F1F;color:#fff}
+html[data-theme="dark"] .fs-sb-hlink:hover{background:#2A2A2A;color:#fff}
+html[data-theme="dark"] .fs-sb-h.on .fs-sb-hlink{background:#59C5C8;color:#0F1624}
+html[data-theme="dark"] .fs-sb-h.sub{border-color:#1F1F1F}
+html[data-theme="dark"] a.fs-sb-i:hover,html[data-theme="dark"] button.fs-sb-i:hover,html[data-theme="dark"] .fs-sb-tog:hover{background:#2A2A2A;color:#fff}
+html[data-theme="dark"] .fs-sb-i.on{background:#59C5C8;color:#0F1624}
 html[data-theme="dark"] .fs-sb-grp.in{color:#fff}
-html[data-theme="dark"] .fs-sbchip{background:#161c33;border-color:#2a3150;color:#c9cfdd}
-html[data-theme="dark"] .fs-sbchip.on{background:#25305f;border-color:#3a4680;color:#fff}
+html[data-theme="dark"] .fs-sbchip{background:#161616;border-color:#2A2A2A;color:#A9B1D6}
+html[data-theme="dark"] .fs-sbchip.on{background:#59C5C8;border-color:#59C5C8;color:#0F1624}
 html[data-theme="dark"] .fs-navpath [aria-current]{color:#fff}
 @media (prefers-reduced-motion:reduce){.fs-sb,.fs-has-sidebar body{transition:none!important}}
 @media print{.fs-sb,.fs-strip{display:none!important}.fs-has-sidebar body{margin-left:0!important}}

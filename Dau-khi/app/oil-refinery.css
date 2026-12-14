@@ -71,3 +71,25 @@
 @media (max-width:900px){.rf-kpis,.rf-exp-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.rf-as-grid{grid-template-columns:1fr}.rf-gaps ul{columns:1}}
 @media (max-width:480px){.rf-kpis,.rf-exp-sum{grid-template-columns:1fr}.rf-g-wrap{max-height:520px}}
 @media (prefers-reduced-motion:reduce){.rf-seg button,.rf-range button{transition:none}}
+/* Dark mode — theo DARK_MODE.md */
+:root[data-theme=dark] .rf-badge{color:#C9CFEA;background:#232D5E;border-color:#2A3360}
+:root[data-theme=dark] .rf-seg button,:root[data-theme=dark] .rf-range button{background:transparent;color:#B4BBDD;border-color:#2A3360}
+:root[data-theme=dark] .rf-seg button:hover:not(:disabled),:root[data-theme=dark] .rf-range button:hover{border-color:#59C5C8;color:#59C5C8}
+:root[data-theme=dark] .rf-seg button[aria-pressed=true],:root[data-theme=dark] .rf-range button[aria-pressed=true]{background:#2938A8;border-color:#2938A8;color:#fff}
+:root[data-theme=dark] :is(.rf-seg-l,.rf-note,.rf-range span,.rf-range em,.rf-kpi span,.rf-kpi b small,.rf-as-r span,.rf-g-axis span,.rf-g-name small,.rf-exp-sum span,.rf-exp-sum small,.rf-gaps,.rf-tip-s,.rf-card details.dtable caption){color:#A9B1D6}
+:root[data-theme=dark] :is(.rf-kpi,.rf-as,.rf-exp-sum>div,.rf-gaps,.rf-g-wrap,.rf-g-name,.rf-tip){background:#161616;border-color:#2A2A2A;color:#F3F5FF}
+:root[data-theme=dark] .rf-as{border-top-color:var(--ac)}
+:root[data-theme=dark] :is(.rf-g-head,.rf-g-corner){background:#1C2553;border-color:#2A2A2A;color:#A3A3A3}
+:root[data-theme=dark] :is(.rf-kpi b,.rf-exp-sum b,.rf-g-name b,.rf-as-r b,.rf-as-k b,.rf-tip b){color:#fff}
+:root[data-theme=dark] .rf-as h4,:root[data-theme=dark] .rf-gaps b{color:#59C5C8}
+:root[data-theme=dark] :is(.rf-as-k,.rf-leg,.rf-g-lb){color:#F3F5FF}
+:root[data-theme=dark] :is(.rf-as-r,.rf-g-row,.rf-g-grid){border-color:#1F2750}
+:root[data-theme=dark] .rf-gauge{background:#2A2A2A}
+:root[data-theme=dark] .rf-g-ref{border-left-color:#F3F5FF}
+:root[data-theme=dark] .rf-g-t{color:#F3F5FF}
+:root[data-theme=dark] .rf-g-peak{background:#F3F5FF}
+:root[data-theme=dark] .rf-g-zone b{color:#FFD45D}
+:root[data-theme=dark] :is(.lg.unc,.rf-g-ms.unc){background:#161616}
+:root[data-theme=dark] .rf-g-nowh{background:#43172A;color:#FF7A8A}
+:root[data-theme=dark] .rf-tip{box-shadow:0 8px 28px rgba(0,0,0,.6)}
+:root[data-theme=dark] :is(.rf-g-bar,.rf-g-zone,.rf-g-ms):focus-visible{outline-color:#59C5C8}

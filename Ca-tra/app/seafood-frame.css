@@ -24,7 +24,7 @@
 .sf-note{margin:0;padding:9px 12px;border:1px dashed var(--line,#d6dbe8);border-radius:10px;font-size:12.8px;line-height:1.55;color:var(--ink2,#3b4256)}
 .sf-note b{color:var(--ink,#1d2333)}
 .sf-period{display:inline-block;font:600 10.5px/1.7 Inter,sans-serif;border-radius:4px;padding:0 6px;margin-right:6px;background:#e7ebfb;color:#1D2678;vertical-align:1px}
-:root[data-theme=dark] .sf-period{background:#26306b;color:#dfe4ff}
+:root[data-theme=dark] .sf-period{background:#232D5E;color:#C9CFEA}
 .sf-hidden-legacy{display:none!important}
 .sf-rest>summary,.sf-old>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--ink2,#3b4256)}
 
@@ -58,3 +58,21 @@
 .sf-next:hover{border-color:#2938A8}
 .sf-pane .research-roadmap>h2{display:none}
 .pp-main.sf-pair{align-items:stretch}.pp-main.sf-pair>*{margin:0!important}.pp-panel>.pp-main.sf-pair{margin-bottom:12px}
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] .sf-meta{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .sf-note{border:1px dashed var(--line,#2A2A2A);color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .sf-note b{color:var(--ink,#F3F5FF)}
+:root[data-theme=dark] .sf-rest>summary,:root[data-theme=dark] .sf-old>summary{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .db-scope{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .sf-ol{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .sf-ol-num span{color:var(--ink,#F3F5FF)}
+:root[data-theme=dark] .sf-ol-ev{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .sf-ol-next{border-top:1px dashed var(--line,#2A2A2A)}
+:root[data-theme=dark] .sf-link{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .sf-link:hover,:root[data-theme=dark] .sf-link:focus-visible{border-color:#8997D6}
+:root[data-theme=dark] .sf-link small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .sf-link span{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .sf-tl{border-left:2px solid var(--line,#2A2A2A)}
+:root[data-theme=dark] .sf-tl li::before{border:2px solid var(--card,#2A2A2A)}
+:root[data-theme=dark] .sf-next{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616);color:#8FB6FF}
+:root[data-theme=dark] .sf-next:hover{border-color:#8997D6}
