@@ -1,0 +1,442 @@
+{
+ "schema": "indicator-mapping/1",
+ "beer": {
+  "page": "Bia",
+  "cycle_key": "beer",
+  "mode": "momentum",
+  "note": "verdict/lag/p_adj sao chép từ data/cycle/beer.json validation.items (corr, n kèm theo), không tính lại. beer_output là chuỗi điều khiển (op), không nằm trong indicators[] và không có trong validation; chart gốc chBeer/bia-10 (el chBeer, tab mt2/all), khớp 0 chênh.",
+  "control_series": {
+   "id": "beer_output",
+   "source_chart_id": "chBeer",
+   "source_block_id": "bia-10",
+   "tab": "mt2",
+   "sub": "all",
+   "transformation": "tháng, triệu lít -> tổng 3 tháng yoy",
+   "backtest": {
+    "verdict": "insufficient",
+    "note": "không có trong validation; tự tính corr yoy quý với doanh thu SAB+BHN 0,785 (n 27, từ 2020Q1) -> 0,35 (n 15, từ 2023Q1)"
+   }
+  },
+  "cycle_drivers": {
+   "d_econ": "tourists, retail_total",
+   "d_volume": "iip_bev",
+   "d_price": "cpi_bev",
+   "d_cost": "input_*",
+   "d_margin": "input_barley, input_aluminum"
+  },
+  "composite_without_chart": "Composite SAB+BHN (doanh thu/biên/LNST) cycle không có chart gốc tương ứng; chart bia-20/bia-06 là từng mã (nguồn Stock Analysis) khác nguồn beer-financials (F04 CONFLICT).",
+  "added_chart": {
+   "block": "bia-i08",
+   "el": [
+    "chBICompIn",
+    "chBICompGm"
+   ],
+   "sub": "input",
+   "note": "Chỉ số giá đầu vào tổng hợp cạnh biên gộp SAB, BHN theo quý (F13); không phải nguồn của chỉ báo chu kỳ nào."
+  },
+  "indicators": [
+   {
+    "cycle_indicator": "tourists",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chBeerTourist",
+    "source_block_id": "bia-13",
+    "dataset_id": "data/retail-public-data.json#blocks.macro.series.tourists",
+    "transformation": "tháng, đơn vị lượt (chuẩn hóa nghìn->lượt trước 2019-06) -> yoy3m; chart gốc: triệu lượt theo tháng (trang x1000 cho giá trị <10 trước 2019-06, F01)",
+    "freq": "M",
+    "known_lag_days": 35,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "khách quốc tế -> cầu kênh nhà hàng/quán -> sản lượng -> doanh thu (giả thuyết)"
+    },
+    "backtest": {
+     "revenue_yoy": {
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 0.21828,
+      "corr": 0.545,
+      "n": 27,
+      "ref": "validation.items[0]"
+     },
+     "npat_yoy": {
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.4264,
+      "n": 27,
+      "ref": "validation.items[1]"
+     },
+     "gm_chg": {
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.0415,
+      "n": 27,
+      "ref": "validation.items[2]"
+     }
+    },
+    "rationale": "Giả thuyết cầu on-trade; kiểm định weak",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/beer.py"
+     },
+     {
+      "file": "Bia/app/beer-config.js"
+     }
+    ],
+    "limitations": [
+     "Covid chi phối",
+     "n 27 quý"
+    ]
+   },
+   {
+    "cycle_indicator": "retail_total",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "no_chart_reason": "Trang Bia không có chart bán lẻ tổng mức; chuỗi chỉ nằm trong RETAIL_PUBLIC (khớp 106/106 với cycle). Không thêm chart trong đợt này (chuỗi thuộc họ Bán lẻ, dữ liệu dùng chung).",
+    "dataset_id": "data/retail-public-data.json#blocks.macro.series.retail_total",
+    "transformation": "tháng, danh nghĩa -> yoy3m",
+    "freq": "M",
+    "known_lag_days": 35,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "sức mua chung -> doanh thu/LNST"
+    },
+    "backtest": {
+     "revenue_yoy": {
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 0.00144,
+      "corr": 0.705,
+      "n": 27,
+      "ref": "validation.items[3]"
+     },
+     "npat_yoy": {
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.00038,
+      "corr": 0.7291,
+      "n": 27,
+      "ref": "validation.items[4]"
+     },
+     "gm_chg": {
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.4206,
+      "n": 27,
+      "ref": "validation.items[5]"
+     }
+    },
+    "rationale": "Proxy sức mua toàn nền kinh tế, không riêng đồ uống",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/beer.py"
+     }
+    ],
+    "limitations": [
+     "gồm lạm phát",
+     "không riêng ăn uống"
+    ]
+   },
+   {
+    "cycle_indicator": "iip_bev",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chBeerIip",
+    "source_block_id": "bia-11",
+    "dataset_id": "data/retail-public-data.json#blocks.macro.series.iip_bev",
+    "transformation": "level (% so cùng kỳ), không biến đổi; chart gốc cùng chuỗi",
+    "freq": "M",
+    "known_lag_days": 35,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "sản lượng đồ uống -> doanh thu"
+    },
+    "backtest": {
+     "revenue_yoy": {
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.0,
+      "corr": 0.8452,
+      "n": 27,
+      "ref": "validation.items[6]"
+     },
+     "npat_yoy": {
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.0,
+      "corr": 0.7412,
+      "n": 27,
+      "ref": "validation.items[7]"
+     },
+     "gm_chg": {
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 1.0,
+      "corr": 0.323,
+      "n": 27,
+      "ref": "validation.items[8]"
+     }
+    },
+    "rationale": "Đồng pha; supported cho revenue và npat",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/beer.py"
+     }
+    ],
+    "limitations": [
+     "gồm nước ngọt",
+     "đồng pha, không dẫn trước"
+    ]
+   },
+   {
+    "cycle_indicator": "cpi_bev",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chBeerCpi",
+    "source_block_id": "bia-12",
+    "dataset_id": "data/retail-public-data.json#blocks.macro.series.cpi_bev_yoy",
+    "transformation": "level (% so cùng kỳ); chart gốc cùng chuỗi cạnh CPI chung",
+    "freq": "M",
+    "known_lag_days": 35,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá bán proxy -> doanh thu"
+    },
+    "backtest": {
+     "revenue_yoy": {
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 1.0,
+      "corr": 0.4277,
+      "n": 27,
+      "ref": "validation.items[9]"
+     },
+     "npat_yoy": {
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 1.0,
+      "corr": 0.114,
+      "n": 27,
+      "ref": "validation.items[10]"
+     },
+     "gm_chg": {
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 1.0,
+      "corr": -0.1931,
+      "n": 27,
+      "ref": "validation.items[11]"
+     }
+    },
+    "rationale": "Proxy kém cho giá bán bia",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/beer.py"
+     }
+    ],
+    "limitations": [
+     "lẫn thuốc lá",
+     "gm_chg dấu ngược"
+    ]
+   },
+   {
+    "cycle_indicator": "input_barley",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": [
+     "chBIRaw",
+     "chBIMaltPx"
+    ],
+    "source_block_id": [
+     "bia-i01",
+     "bia-i02"
+    ],
+    "dataset_id": "data/beer/input (IMF PBARLUSDM qua FRED)",
+    "transformation": "USD/tấn theo tháng -> yoy3m; chart gốc: chỉ số 2019=100 (bia-i01), bình quân năm USD/tấn (bia-i02)",
+    "freq": "M",
+    "known_lag_days": 38,
+    "expected_sign": -1,
+    "target_directions": {
+     "revenue_yoy": 1,
+     "npat_yoy": -1,
+     "gm_chg": -1
+    },
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "giá lúa mạch -> giá vốn -> biên gộp (giả thuyết)"
+    },
+    "backtest": {
+     "revenue_yoy": {
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.4632,
+      "n": 27,
+      "ref": "validation.items[12]"
+     },
+     "npat_yoy": {
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.039,
+      "n": 27,
+      "ref": "validation.items[13]"
+     },
+     "gm_chg": {
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": -0.2575,
+      "n": 27,
+      "ref": "validation.items[14]"
+     }
+    },
+    "rationale": "Chi phí đầu vào malt; độ dẫn lên biên chưa kiểm chứng",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/beer.py"
+     }
+    ],
+    "limitations": [
+     "feed barley Canada là proxy malt",
+     "weak mọi mục tiêu"
+    ]
+   },
+   {
+    "cycle_indicator": "input_aluminum",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chBIAlu",
+    "source_block_id": "bia-i05",
+    "dataset_id": "data/beer/input (IMF qua FRED)",
+    "transformation": "USD/tấn theo tháng -> yoy3m; chart gốc: chỉ số 2019=100 USD và quy VND",
+    "freq": "M",
+    "known_lag_days": 38,
+    "expected_sign": -1,
+    "target_directions": {
+     "revenue_yoy": 1,
+     "npat_yoy": -1,
+     "gm_chg": -1
+    },
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "giá nhôm -> giá lon -> giá vốn -> biên gộp (giả thuyết)"
+    },
+    "backtest": {
+     "revenue_yoy": {
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.5624,
+      "n": 27,
+      "ref": "validation.items[15]"
+     },
+     "npat_yoy": {
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": -0.0555,
+      "n": 27,
+      "ref": "validation.items[16]"
+     },
+     "gm_chg": {
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": -0.1572,
+      "n": 27,
+      "ref": "validation.items[17]"
+     }
+    },
+    "rationale": "Chi phí bao bì",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/beer.py"
+     }
+    ],
+    "limitations": [
+     "cùng cơ chế với lúa mạch, không độc lập",
+     "giá lon gồm phí gia công"
+    ]
+   },
+   {
+    "cycle_indicator": "usdvnd",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chBIFx",
+    "source_block_id": "bia-i06",
+    "dataset_id": "data/beer/input (NHNN tỷ giá trung tâm)",
+    "transformation": "VND/USD bình quân tháng -> yoy3m; chart gốc cùng mức VND/USD",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": -1,
+    "target_directions": {
+     "revenue_yoy": 1,
+     "npat_yoy": -1,
+     "gm_chg": -1
+    },
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "tỷ giá -> giá vốn nhập khẩu (USD) -> biên gộp"
+    },
+    "backtest": {
+     "revenue_yoy": {
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": -0.217,
+      "n": 27,
+      "ref": "validation.items[18]"
+     },
+     "npat_yoy": {
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": -0.2008,
+      "n": 27,
+      "ref": "validation.items[19]"
+     },
+     "gm_chg": {
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.2467,
+      "n": 27,
+      "ref": "validation.items[20]"
+     }
+    },
+    "rationale": "Tỷ giá cũng tác động giá bán nên chiều lên biên chưa rõ",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/beer.py"
+     }
+    ],
+    "limitations": [
+     "dấu ngược ở nhiều mục"
+    ]
+   }
+  ]
+ }
+}

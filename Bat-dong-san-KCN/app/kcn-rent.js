@@ -312,7 +312,7 @@
       return grp('pm', [['yoy', 'Giá YoY'], ['qoq', 'Giá QoQ'], ['abs', 'Giá tuyệt đối']], RS.pm, 'Trục Y') +
         (m.periods && m.periods.length ? `<label class="kr-sel">Kỳ <select data-kr-sel="pp">${m.periods.map(p => `<option value="${p}"${p === m.pp ? ' selected' : ''}>${H.QL(p)}</option>`).join('')}</select></label>` : '') +
         grp('traj', [['off', 'Không quỹ đạo'], ['on', 'Quỹ đạo 4–8 quý', !tr, reason]], RS.traj && tr ? 'on' : 'off', 'Quỹ đạo'); };
-    const c = H.card({id: 'kcn-re-power', title: 'Ma trận sức mạnh định giá (Pricing Power Matrix)', unit: 'X: lấp đầy (%) · Y: giá thuê · mỗi điểm là một tỉnh, cùng kích thước · bấm điểm để chọn tỉnh', controls: ctl(), legend: '<span></span>', height: 330,
+    const c = H.card({id: 'kcn-re-power', title: 'Ma trận sức mạnh định giá (Pricing Power Matrix)', unit: 'X: lấp đầy (%) · Y: giá thuê · mỗi điểm là một tỉnh, cùng kích thước · bấm điểm để chọn tỉnh · ngưỡng chia ô là quy ước minh họa, chưa kiểm định', controls: ctl(), legend: '<span></span>', height: 330,
       qa: ['PROVINCE_OCCUPANCY_REVISION', 'RENT_CURRENCY_CHANGE'], ...srcOpts(D.province.map(p => p.src), D.province.map(p => p.period).sort((a, b) => K.qk(b) - K.qk(a))[0]),
       table: () => { const m = powerModel(); return {head: ['Tỉnh', 'Vùng', 'Kỳ', 'Lấp đầy', 'Giá YoY', 'Giá QoQ', 'Giá (' + curUnit(m.cur || 'vnd') + ')', 'Source_ID'], rows: (m.pts || []).map(p => [p.rec.name, H.REG[p.rec.region], H.QL(p.rec.period), H.pf(p.rec.occ, 1, false), fin(p.rec.yoy) ? frac(p.rec.yoy) : null, fin(p.rec.qoq) ? frac(p.rec.qoq) : null, m.cur === 'vnd' ? p.rec.vnd : p.rec.usd, p.rec.src])}; },
       draw: (h, c) => { if (!c._krW) { c._krW = 1; wire(c, () => redraw(c)); } redraw(c); }});

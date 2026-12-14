@@ -1,6 +1,6 @@
 /* Điện · tab lớn "Chu kỳ ngành" (#mt15, 09/12/2026, người dùng yêu cầu tab riêng sau Tài chính ngành).
    v2 (09/12/2026, người dùng yêu cầu tái cấu trúc giao diện): 01 Vị trí trong chu kỳ (phase map, bảng trạng thái, KPI) ·
-   02 Động lực chu kỳ (sơ đồ chip) · 03 Chỉ báo dẫn dắt · 04 Chu kỳ lợi nhuận (lưới 2×2 quý + đóng góp theo mã) ·
+   02 Động lực chu kỳ (sơ đồ chip) · 03 Chỉ báo vận hành và động lực · 04 Chu kỳ lợi nhuận (lưới 2×2 quý + đóng góp theo mã) ·
    05 Chu kỳ cổ phiếu (HOOK s5Stock) · 06 Historical Backtest (HOOK s6History) · 07 Dữ liệu và phương pháp (thu gọn).
    Dữ liệu: window.POWER_CYCLE (scripts/build_power_cycle.py, engine scripts/cycle_engine.py) và dữ liệu đã nạp trên trang
    (SECTOR_DAILY: bản tin EVN ngày, ENSO/NOAA, giá LNG JKM; fmpRows trong script cuối Dien/index.html; POWER_FIN).
@@ -10,7 +10,7 @@
    chart giá và chart tổng hợp cũ vẽ trực tiếp bằng Chart.js 4.4.1. Nguồn ghi bằng chữ, không liên kết ra ngoài. */
 (() => {
 'use strict';
-const P = window.POWER_CYCLE, C = window.PowerCycleCore;
+const P = window.POWER_CYCLE, C = window.PowerCycleCore, SCR = document.currentScript;
 if (!P || !C || !P.views) return;
 const {fin, nf, sg, pct, ppt, dmy, mLabel, qLabel} = C;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -28,7 +28,7 @@ const LATEST = C.latest(P);
 const CFG = P.config || {};
 const SRC = {fin: P.meta?.sources?.financials || 'BCTC hợp nhất quý (WiData)', px: P.meta?.sources?.prices || 'Giá điều chỉnh (WiData) · VN-Index'};
 const finSrc = () => SRC.fin.replace(/, \d{4}-\d\d-\d\d$/, '');
-const st = {view: 'all', ev: -1, asof: null, range: '5y', mode: 'level', rev: 'rev', ticker: '', q: null, season: {}};
+const st = {ind: null, view: 'all', ev: -1, asof: null, range: '5y', mode: 'level', rev: 'rev', ticker: '', q: null, season: {}};
 const V = () => P.views[st.view];
 const D = () => st.asof || LATEST;
 const evs = () => V().events || [];
@@ -36,10 +36,12 @@ const tick = p => p ? p.slice(5, 7) + '/' + p.slice(0, 4) : '';
 const charts = {biz: [], px: [], pm: [], ss: [], es: []};
 const dark = () => document.documentElement.dataset.theme === 'dark';
 let root = null, built = false, lastKey = '';
+const skey = () => { const u = new URL(location.href); u.searchParams.delete('chart'); u.searchParams.delete('from'); return u.search; };  // khóa so sánh URL: bỏ tham số chỉ để cuộn tới chart gốc
 
 /* ---------- URL ---------- */
 function readUrl() {
   const u = new URL(location.href), v = u.searchParams.get('cy'), a = u.searchParams.get('asof'), e = u.searchParams.get('ev');
+  st.ind = u.searchParams.get('ind') || null;
   st.view = VIEWS.some(x => x[0] === v) && hasContent(v) ? v : 'all';
   st.asof = /^\d{4}-\d\d-\d\d$/.test(a || '') && a < LATEST ? a : null;
   st.ev = e != null && /^\d+$/.test(e) && +e < evs().length ? +e : -1;
@@ -50,10 +52,11 @@ function writeUrl(push) {
   u.searchParams.set('cy', st.view);
   if (st.ev >= 0) u.searchParams.set('ev', st.ev); else u.searchParams.delete('ev');
   if (st.asof) u.searchParams.set('asof', st.asof); else u.searchParams.delete('asof');
+  ['chart', 'from', 'ind'].forEach(k => u.searchParams.delete(k));  // liên kết chart gốc không dính lại khi đổi phân ngành/ngày
   const url = u.pathname + u.search + '#mt15';
   if (url === location.pathname + location.search + location.hash) return;
   history[push ? 'pushState' : 'replaceState']({cy: st.view}, '', url);
-  lastKey = location.search;
+  lastKey = skey();
 }
 const hasContent = v => !!(P.views[v]?.op?.rows?.length && P.views[v]?.basket?.length);
 function setView(v) { if (!hasContent(v) || v === st.view) return; st.view = v; st.ev = -1; st.q = null; st.ticker = ''; writeUrl(true); render(); }
@@ -70,7 +73,7 @@ const MD = (() => {
     if (!fin(r.output_mkwh)) return;
     const k = r.date.slice(0, 7); let m = g.get(k);
     if (!m) g.set(k, m = {p: k, days: 0, last: '', pmax: null, s: {}, n: {}, mixOut: 0, mixDays: 0, mix: {}});
-    m.days++; if (r.date > m.last) m.last = r.date;
+    m.days++; m.out = (m.out || 0) + r.output_mkwh; if (r.date > m.last) m.last = r.date;
     if (fin(r.pmax_mw) && (m.pmax == null || r.pmax_mw > m.pmax)) m.pmax = r.pmax_mw;
     const solar = fin(r.solar) ? r.solar : fin(r.solar_farm) && fin(r.rooftop_solar) ? r.solar_farm + r.rooftop_solar : null;
     const v = {hydro: r.hydro, coal: r.coal, gas: r.gas, wind: r.wind, solar};
@@ -81,17 +84,17 @@ const MD = (() => {
     const cal = dim(m.p), ok = m.days >= 0.7 * cal, avg = {}, share = {};
     KEYS.forEach(x => { avg[x] = ok && m.n[x] ? m.s[x] / m.n[x] : null; share[x] = ok && m.mixOut ? m.mix[x] / m.mixOut * 100 : null; });
     avg.re = fin(avg.wind) && fin(avg.solar) ? avg.wind + avg.solar : null; share.re = fin(share.wind) && fin(share.solar) ? share.wind + share.solar : null;
-    return [m.p, {p: m.p, ok, days: m.days, cal, known: C.addDays(m.last, 1), avg, share, pmax: m.days >= 0.9 * cal ? m.pmax : null}];
+    return [m.p, {p: m.p, ok, days: m.days, cal, known: C.addDays(m.last, 1), avg, share, pmax: m.days >= 0.9 * cal ? m.pmax : null, evnOut: m.days === cal ? m.out / 1000 : null}];
   }));
 })();
-// FMP (PGV IR) trong script cuối trang; ngày biết theo nhãn nguồn của bảng FMP trên trang: số đến 2024 từ PGV IR T12/2024, từ 2025 từ PGV IR T10/2026.
-const FMP = (glob('fmpRows') || []).filter(r => fin(r.fmp)).map(r => ({p: r.period, v: r.fmp, known: r.year <= 2024 ? '2024-12-31' : '2026-10-31'}));
+// FMP (PGV IR) trong script cuối trang; ngày biết theo nhãn nguồn của bảng FMP trên trang: số đến 2024 từ PGV IR T12/2024 (tệp đăng 10/02/2025), từ 2025 từ PGV IR T10/2026.
+const FMP = (glob('fmpRows') || []).filter(r => fin(r.fmp)).map(r => ({p: r.period, v: r.fmp, known: r.year <= 2024 ? '2025-02-10' : '2026-10-31'}));
 // LNG JKM (Yahoo Finance, không chính thức): bình quân tháng của các phiên, chỉ tháng đã kết thúc.
 const JKM = (() => { const g = new Map(); recs('lng_jkm_history').forEach(r => { if (!fin(r.value)) return; const k = r.date.slice(0, 7), x = g.get(k) || {s: 0, n: 0}; x.s += r.value; x.n++; g.set(k, x); });
   return [...g].sort((a, b) => a[0].localeCompare(b[0])).map(([p, x]) => ({p, v: x.s / x.n, known: C.addDays(C.monthEnd(p), 1)})); })();
 // Niño 3.4 tuần (NOAA CPC, OISST): tuần đặt giữa vào thứ Tư, NOAA công bố thứ Hai kế tiếp → coi là biết sau 5 ngày.
 const NINO = recs('nino34_weekly').filter(r => fin(r.ssta)).map(r => ({d: r.date, v: r.ssta, known: C.addDays(r.date, 5)}));
-const ONI = recs('enso_oni').filter(r => fin(r.oni)).map(r => ({p: r.date.slice(0, 7), v: r.oni, known: C.addDays(r.date, 1), season: r.season}));
+const ONI = recs('enso_oni').filter(r => fin(r.oni)).map(r => ({p: r.date.slice(0, 7), v: r.oni, known: C.addDays(C.monthEnd(C.mAdd(r.date.slice(0, 7), 1)), 7), season: r.season}));  // r.date = tháng GIỮA mùa (DJF -> tháng 1); số công bố sau tháng cuối mùa (xấp xỉ +7 ngày), không lộ sớm hơn lịch NOAA
 // Chuỗi không có ngày công bố riêng: chỉ tháng đã kết thúc trước thời điểm đang chọn.
 const endedBy = (p, Dx) => C.monthEnd(p) < Dx;
 
@@ -192,7 +195,7 @@ function mountLine(c, categories, series, o = {}) {
 }
 
 /* ---------- khung tab ---------- */
-const SECS = [['s1', '01', 'Vị trí trong chu kỳ'], ['s2', '02', 'Động lực chu kỳ'], ['s3', '03', 'Chỉ báo dẫn dắt'], ['s4', '04', 'Chu kỳ lợi nhuận'], ['s5', '05', 'Chu kỳ cổ phiếu'], ['s6', '06', 'Kiểm chứng đầu tư qua các chu kỳ lịch sử (Historical Backtest)']];
+const SECS = [['s1', '01', 'Vị trí trong chu kỳ'], ['s2', '02', 'Động lực chu kỳ'], ['s3', '03', 'Chỉ báo vận hành và động lực'], ['s4', '04', 'Chu kỳ lợi nhuận'], ['s5', '05', 'Chu kỳ cổ phiếu'], ['s6', '06', 'Kiểm chứng đầu tư qua các chu kỳ lịch sử (Historical Backtest)']];
 function skeleton() {
   root = el('section', 'section cy-root'); root.id = 'power-cycle'; root.dataset.noRecap = '1';  // tab có KPI riêng theo "Tại thời điểm": không để tab-recap.js tự sinh dải ô số
   root.innerHTML = `<header class="pp-head cy-head"><div><span class="pp-k">CHU KỲ</span><h2>Chu kỳ ngành điện</h2><p>Sản lượng → lợi nhuận → giá cổ phiếu: mỗi phân ngành đang ở pha nào. Mô tả số liệu, không khuyến nghị.</p></div><span class="pp-asof" data-cy="asof"></span></header>
@@ -225,7 +228,7 @@ function selectEvent(k, which) {
 }
 
 /* ---------- chữ dùng chung ---------- */
-const regText = rg => rg === 'up' ? 'cải thiện' : rg === 'down' ? 'suy yếu' : 'chưa có';
+const regText = (rg, g3) => rg === 'up' ? 'cải thiện' : rg === 'down' ? (fin(g3) && g3 > 0 ? 'giảm tốc (sản lượng vẫn tăng so cùng kỳ, chỉ chậm lại)' : 'suy yếu') : 'chưa có';
 function finShort(r) {
   if (!r) return '—';
   if (r.metric_kind === 'npat' && (r.sign_flip || !(r.npat_base > 0) || Math.abs(r.npat_yoy) > 5)) return `${sg(r.npat_chg, 1)} tỷ đồng so cùng kỳ${r.sign_flip ? ' (chuyển ' + (r.npat > 0 ? 'lỗ sang lãi' : 'lãi sang lỗ') + ')' : ''}`;
@@ -565,7 +568,7 @@ function cycleCluster(Dx) {
       <div class="cy-host" data-cm="heat" data-no-recap></div>
       <div class="cy-legend cy-hm-lg">${hmLegend()}</div>
       ${st.asof ? `<div class="cy-cm-note">Tại ${dmy(st.asof)}: chỉ tô các tháng đã công bố tới ngày đó; các tháng công bố sau không hiện.</div>` : ''}
-      <div class="pw-src">Nguồn: ${src}; ENSO: NOAA CPC – Oceanic Niño Index (ONI, trung bình trượt 3 tháng, đặt ở tháng cuối mùa)</div></div>
+      <div class="pw-src">Nguồn: ${src}; ENSO: NOAA CPC – Oceanic Niño Index (ONI, trung bình trượt 3 tháng, đặt ở tháng giữa mùa)</div></div>
   </div></div>`;
 }
 function drawCluster(host, Dx) {
@@ -617,7 +620,7 @@ function afterBlock() {
     return relTr(`${n} tháng sau`, v, r); }).join('');
   const now = C.summary(P, st.view, null), o = now.op;
   return `<div class="cy-later"><div class="cy-blk-h cy-blk-later">Kết quả nhìn lại sau này <small>không có ở ngày ${dmy(st.asof)}</small></div>
-    <div class="cy-later-g"><div><p class="cy-later-t">Rổ ${V().tickers.length} cổ phiếu và VN-Index sau ngày ${dmy(st.asof)} (từ phiên cuối ≤ ngày chọn)</p><table class="cy-q-t"><thead><tr><th></th><th>Rổ</th><th>VN-Index</th><th>Chênh</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="cy-later-g"><div><p class="cy-later-t">Rổ ${V().tickers.length} cổ phiếu và VN-Index sau ngày ${dmy(st.asof)} (từ phiên cuối ≤ ngày chọn; giá điều chỉnh, chưa trừ phí; VN-Index là chỉ số giá)</p><table class="cy-q-t"><thead><tr><th></th><th>Rổ</th><th>VN-Index</th><th>Chênh</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${o ? `<p class="cy-later-t">Số mới nhất hiện nay: sản lượng ${mLabel(o.row.p)} ${now.noPhase ? '' : `ở pha <b>${esc(o.phaseLabel)}</b> `}(${pct(o.row.g3)} so cùng kỳ, 3 tháng)${now.fin ? `; lợi nhuận ${qLabel(now.fin.row.q)}: ${esc(finShort(now.fin.row))}` : ''}.</p>` : ''}</div></div>`;
 }
 function s1(host) {
@@ -635,23 +638,32 @@ function s1(host) {
 // Mỗi chuỗi là một dòng chip nối mũi tên; chip có `to` thì bấm để cuộn tới chart ở mục 03/04.
 const DRIVERS = {
   all: [[['Nhu cầu điện', 'pmax'], ['Sản xuất công nghiệp', 'iip']], [['Huy động theo nguồn', 'mix']], [['Sản lượng hệ thống', 'output']], [['Giá thị trường (FMP)', 'fmp']], [['Doanh thu, lợi nhuận nhóm DN', 'q-npat']]],
-  hydro: [[['ENSO', 'oni'], ['Lượng mưa', null]], [['Nước về hồ & tích trữ', 'inflow']], [['Sản lượng thủy điện', 'output']], [['Doanh thu', 'q-rev']], [['Lợi nhuận', 'q-npat']]],
+  hydro: [[['ENSO', 'oni'], ['Lượng mưa', null, 'rain']], [['Nước về hồ & tích trữ', 'inflow']], [['Sản lượng thủy điện', 'output']], [['Doanh thu', 'q-rev']], [['Lợi nhuận', 'q-npat']]],
   coal: {rows: [
     [[['Nhu cầu điện', 'growth'], ['Huy động nguồn khác (thủy điện, khí)', 'compete']], [['Sản lượng than', 'output']]],
     [[['Giá than', 'coal_px'], ['Suất hao nhiệt', null], ['Cơ chế chuyển giá nhiên liệu', null]], [['Chi phí & biên gộp', 'q-gm']]]],
     end: [['Lợi nhuận', 'q-npat']]},
   gas: {rows: [
-    [[['Nhu cầu điện', 'growth'], ['Nguồn cung khí', null], ['Cạnh tranh nguồn khác', 'mix'], ['Hợp đồng (Qc)', null]], [['Sản lượng khí', 'output']]],
+    [[['Nhu cầu điện', 'growth'], ['Nguồn cung khí', null, 'gassup'], ['Cạnh tranh nguồn khác', 'mix'], ['Hợp đồng (Qc)', null]], [['Sản lượng khí', 'output']]],
     [[['Giá khí/LNG', 'jkm'], ['Cơ chế thanh toán', null]], [['Doanh thu, chi phí', 'q-rev']]]],
     end: [['Lợi nhuận', 'q-npat']]},
   re: {rows: [
-    [[['Gió', 'wind'], ['Bức xạ (mặt trời)', 'solar'], ['Công suất vận hành', null]], [['Sản lượng khả dụng', 'growth']]],
+    [[['Gió', 'wind'], ['Bức xạ (mặt trời)', null, 'solar'], ['Công suất vận hành', null]], [['Sản lượng khả dụng', 'growth']]],
     [[['Giải tỏa công suất', null], ['Giá', null], ['Hợp đồng PPA', null]], [['Sản lượng thương phẩm, doanh thu', 'q-rev']]]],
     end: [['Lợi nhuận', 'q-npat']]}
 };
+// Chip sang Bức tranh ngành (tab mt2): mưa, bức xạ có thẻ gốc (cycle-link mở tab, cuộn, nháy); nguồn cung khí là sub-tab của Nhiệt điện khí.
+const PIC = {rain: {block: 'dien-hydro-rainfall', tab: 'mt2'}, solar: {block: 'dien-solar-potential', tab: 'mt2'}};
+function gotoPicture(k) {
+  const CL = window.CycleLink;
+  if (PIC[k] && CL) { CL.reveal(PIC[k], {push: true, from: 'cy'}); return; }
+  window.showMajorTab?.('mt2');
+  if (k !== 'gassup') return;
+  let n = 0; const t = setInterval(() => { const pn = document.getElementById('mt2-pp-gas-sub-supply'); if (pn && CL) { clearInterval(t); CL.focusCard(pn, 'fs-flash'); } else if (++n > 20) clearInterval(t); }, 150);
+}
 function s2(host) {
   const d = DRIVERS[st.view] || DRIVERS.all;
-  const chip = ([t, to]) => to ? `<button type="button" class="cy-chip" data-to="${to}">${esc(t)}</button>` : `<span class="cy-chip cy-chip-na" title="Chưa có chuỗi số trên trang">${esc(t)}</span>`;
+  const chip = ([t, to, ext]) => to ? `<button type="button" class="cy-chip" data-to="${to}">${esc(t)}</button>` : ext ? `<button type="button" class="cy-chip" data-ext="${ext}" title="Mở chart tương ứng ở Bức tranh ngành">${esc(t)}</button>` : `<span class="cy-chip cy-chip-na" title="Chưa có chuỗi số trên trang">${esc(t)}</span>`;
   const col = arr => `<div class="cy-dcol">${arr.map(chip).join('')}</div>`;
   const chain = cols => cols.map(col).join('<span class="cy-arrow" aria-hidden="true">→</span>');
   const body = Array.isArray(d) ? `<div class="cy-chain">${chain(d)}</div>`
@@ -663,11 +675,27 @@ function s2(host) {
     const det = c.closest('details'); if (det && !det.open) det.open = true;
     c.scrollIntoView({behavior: 'smooth', block: 'center'}); c.classList.add('cy-flash'); setTimeout(() => c.classList.remove('cy-flash'), 1400);
   }));
+  host.querySelectorAll('[data-ext]').forEach(b => b.addEventListener('click', () => gotoPicture(b.dataset.ext)));
   // Chip không có chart trong phân ngành đang xem (vd. chart nằm ở phân ngành khác) chuyển sang dạng nhạt.
   host.querySelectorAll('[data-to]').forEach(b => { if (!root.querySelector('#cy-c-' + b.dataset.to)) { b.replaceWith(el('span', 'cy-chip cy-chip-na', esc(b.textContent))); } });
 }
 
-/* ---------- 03. Chỉ báo dẫn dắt ---------- */
+/* ---------- 03. Chỉ báo vận hành và động lực ---------- */
+// Kiểm độ trễ ngay trên chuỗi đang hiển thị (Pearson, tính lúc chạy, không hardcode): x đi trước y k tháng.
+function lagNote(xm, ym, xName, yName) {
+  const out = [];
+  [0, 3, 6].forEach(k => {
+    const xs = [], ys = [];
+    ym.forEach((y, p) => { const x = xm.get(C.mAdd(p, -k)); if (fin(x) && fin(y)) { xs.push(x); ys.push(y); } });
+    if (xs.length < 24) return;
+    const mx = xs.reduce((a, b) => a + b, 0) / xs.length, my = ys.reduce((a, b) => a + b, 0) / ys.length;
+    let sxy = 0, sxx = 0, syy = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; syy += (ys[i] - my) ** 2; });
+    if (sxx > 0 && syy > 0) out.push({k, r: sxy / Math.sqrt(sxx * syy), n: xs.length});
+  });
+  if (out.length < 2) return '';
+  const best = out.reduce((a, b) => Math.abs(b.r) > Math.abs(a.r) ? b : a);
+  return `Kiểm độ trễ trên chính hai chuỗi này (tương quan Pearson giữa ${xName} và ${yName}, ${out[0].n} tháng): ${out.map(o => `${o.k ? xName + ' đi trước ' + o.k + ' tháng' : 'cùng tháng'} r = ${nf(o.r, 2)}`).join('; ')}. ${best.k === 0 ? 'Mạnh nhất khi cùng tháng: đi cùng sản lượng thủy điện (đồng thời), chưa thấy dẫn dắt.' : `Mạnh nhất khi ${xName} đi trước ${best.k} tháng.`} Quan sát chồng lấn (3 tháng) nên chỉ mô tả.`;
+}
 const SEASON_IDS = new Set(['output', 'pmax', 'fmp', 'wind', 'solar']);
 const VLAB = {all: 'điện sản xuất toàn quốc', hydro: 'thủy điện', coal: 'nhiệt điện than', gas: 'tua-bin khí (gồm dầu DO)', re: 'gió + mặt trời'};
 const SHARE_KEY = {hydro: ['hydro', 'Thủy điện', '#2938A8'], coal: ['coal', 'Nhiệt điện than', '#3d4653'], gas: ['gas', 'Tua-bin khí', '#c98a00'], re: ['re', 'Gió + mặt trời', '#2a9fa3']};
@@ -712,9 +740,50 @@ function seasonal(card, id, vk, name, color) {
   box.insertAdjacentHTML('afterbegin', key);
   return ch;
 }
+/* ---------- liên kết hai chiều với Bức tranh ngành (cycle-link.js nạp động) ---------- */
+// Chỉ báo vận hành (def id trong indicatorDefs) -> chart gốc trong Dien/index.html (id host + data-block-id của thẻ). Chỉ báo không có chart gốc tương ứng (growth, inflow, wind, solar, compete, iip) để trống.
+const SRC_CHART = {
+  output: {src: {el: 'chMonthly', block: 'dien-08', tab: 'mt2'}, label: 'Điện sản xuất theo tháng'},
+  pmax: {src: {el: 'chPmax', block: 'dien-09', tab: 'mt2'}, label: 'Phụ tải đỉnh Pmax'},
+  mix: {src: {el: 'chMixShare', block: 'dien-07', tab: 'mt2'}, label: 'Cơ cấu nguồn điện'},
+  oni: {src: [{el: 'chEnso', block: 'dien-04', tab: 'mt1'}, {el: 'chNino34', block: 'dien-05', tab: 'mt1'}], label: 'ENSO / ONI'},
+  coal_px: {src: {el: 'chCoalM', block: 'dien-12', tab: 'mt3'}, label: 'Giá than'},
+  jkm: {src: {el: 'chGasM', block: 'dien-13', tab: 'mt3'}, label: 'Giá khí/LNG'},
+  lng_jp: {src: {el: 'chGasM', block: 'dien-13', tab: 'mt3'}, label: 'Giá khí/LNG'},
+  fmp: {src: {el: 'chFmpTrend', block: 'dien-15', tab: 'mt3'}, label: 'Giá thị trường điện FMP'}};
+const viewHas = (vk, id) => { const d = indicatorDefs(vk); return [...d.main, ...d.more].some(x => x.id === id); };
+function pendingInd() {
+  const id = st.ind; if (!id || !window.CycleLink) return;
+  const card = document.getElementById('cy-c-' + id), pane = document.getElementById('pane-mt15');
+  if (!card || !pane || pane.hidden) return;
+  st.ind = null; window.CycleLink.focusCard(card, 'cy-flash');
+}
+function gotoInd(id, push) {
+  if (!SRC_CHART[id]) return;
+  const vk = viewHas(st.view, id) ? st.view : (ORDER.find(v => hasContent(v) && viewHas(v, id)) || st.view);
+  st.view = vk; st.ev = -1; st.q = null; st.ind = id;
+  const u = new URL(location.href); u.searchParams.set('cy', vk); u.searchParams.set('ind', id); ['chart', 'from', 'ev'].forEach(k => u.searchParams.delete(k));
+  const url = u.pathname + u.search + '#mt15';
+  if (url !== location.pathname + location.search + location.hash) history[push ? 'pushState' : 'replaceState']({cy: vk}, '', url);
+  window.showMajorTab?.('mt15'); onShow(); pendingInd();
+}
+function loadLink() {
+  if (!SCR?.src || !(Object.keys(SRC_CHART).length)) return;
+  const items = Object.entries(SRC_CHART).map(([id, m]) => ({id, label: m.label, view: 'all', source_chart: m.src, transform_note: ''}));
+  const done = () => { window.CycleLink.register({key: 'power', tab: 'mt15', items, goto: gotoInd}); pendingInd(); };
+  if (window.CycleLink) { done(); return; }
+  const u = new URL(SCR.src, location.href); u.pathname = u.pathname.replace(/[^/]*$/, 'cycle-link.js');
+  const sc = document.createElement('script'); sc.src = u.href; sc.onload = done; document.head.append(sc);
+}
 function idxCard(grid, def, defer) {
   const c = dcard(def.id, def.q, def.sub, def.src, def.note || '', def.how);
+  if (SRC_CHART[def.id]) c.querySelector('.pw-src')?.insertAdjacentHTML('beforeend', `<a class="cy-chip cy-chip-sm cl-link" data-cl-fwd="${esc(def.id)}" href="#" hidden>Xem chart gốc</a>`);  // liên kết thuận: assets/cycle-link.js hiện khi chart gốc có trong DOM
   grid.append(c);
+  try {  // T12: số cuối của chỉ báo cũ hơn 4 tháng so với tháng đang xem thì ghi rõ kỳ cuối
+    const M = windowMonths(), ser = def.series(M); let last = -1; ser.forEach(s => s.values.forEach((x, i) => { if (fin(x) && i > last) last = i; }));
+    const e = D().slice(0, 7), gap = last >= 0 ? (+e.slice(0, 4) * 12 + +e.slice(5, 7)) - (+M[last].slice(0, 4) * 12 + +M[last].slice(5, 7)) : 0;
+    if (gap > 4) c.querySelector('.chart-sub:not(.cy-howto)')?.insertAdjacentHTML('beforeend', ` <span class="cy-stale">Số cuối ${esc(mLabel(M[last]))}, cũ ${gap} tháng</span>`);
+  } catch (err) { /* chỉ là cờ phụ */ }
   const draw = () => {
     if (def.season && st.season[def.id]) { seasonal(c, def.season.id, st.view, def.season.name, def.season.color || '#1D2678'); return; }
     const M = windowMonths();
@@ -731,6 +800,14 @@ function idxCard(grid, def, defer) {
   if (defer) c.$draw = run; else run();
   return c;
 }
+// Chuỗi "điện sản xuất" của tab này là số Cục Thống kê (GSO), khác tổng bản tin ngày EVN: chênh tính từ dữ liệu đã nạp, chỉ tháng đủ ngày của bản tin; chưa chọn nguồn chuẩn.
+function gsoNote() {
+  const Dx = D(), gso = new Map(C.opRows(P, 'all', Dx).filter(r => fin(r.v) && r.v > 0).map(r => [r.p, r.v]));
+  const rows = [...MD.values()].filter(r => fin(r.evnOut) && gso.has(r.p) && r.known <= Dx).slice(-12).map(r => ({p: r.p, g: gso.get(r.p), e: r.evnOut, d: (gso.get(r.p) / r.evnOut - 1) * 100}));
+  if (rows.length < 3) return '';
+  const ds = rows.map(r => r.d), last = rows[rows.length - 1], lo = Math.min(...ds), hi = Math.max(...ds);
+  return ` Chuỗi này là điện sản xuất của Cục Thống kê (GSO), lệch so với tổng điện sản xuất EVN trong bản tin ngày từ ${sg(lo, 1)}% đến ${sg(hi, 1)}% (${rows.length} tháng đủ ngày gần nhất; ${mLabel(last.p)}: ${nf(last.g, 2)} so với ${nf(last.e, 2)} tỷ kWh). Hai nguồn khác định nghĩa, chưa chọn nguồn chuẩn.`;
+}
 function indicatorDefs(vk) {
   const v = P.views[vk], Dx = D(), latestMode = C.isLatest(P, st.asof);
   const opBy = new Map(C.opRows(P, vk, Dx).map(r => [r.p, r]));
@@ -742,7 +819,7 @@ function indicatorDefs(vk) {
     output: {id: 'output', q: vk === 'all' ? 'Điện sản xuất toàn quốc mỗi tháng đang tăng hay giảm?' : `Sản lượng ${VLAB[vk]} mỗi tháng đang cao hay thấp so với các năm trước?`,
       sub: `${esc(v.op.scope)} · ${esc(v.op.label)}, ${vk === 'all' ? 'tỷ kWh/tháng' : 'triệu kWh/ngày (bình quân tháng)'}`, src: v.op.source, unit: unitOf('output', vk), digits: vk === 'all' ? 1 : 0,
       how: 'đường là mức sản lượng từng tháng; chọn "So cùng tháng các năm" để so mỗi tháng với dải thấp nhất–cao nhất và trung vị cùng tháng các năm trước (loại trừ mùa vụ).',
-      note: vk === 'all' ? esc(v.op.note) : '', season: {id: 'output', name: v.op.label, color: VCOL[vk]},
+      note: vk === 'all' ? esc(v.op.note) + gsoNote() : '', season: {id: 'output', name: v.op.label, color: VCOL[vk]},
       series: M => [{name: v.op.label, color: VCOL[vk], values: M.map(p => fin(opBy.get(p)?.v) ? opBy.get(p).v : null)}]},
     growth: {id: 'growth', q: `Tăng trưởng ${VLAB[vk]} đang nhanh lên hay chậm lại?`,
       sub: `${esc(v.op.scope)} · % so cùng kỳ năm trước: tháng và 3 tháng (cơ sở phân pha)`, src: v.op.source + '; tự tính', unit: '%', digits: 1,
@@ -764,11 +841,13 @@ function indicatorDefs(vk) {
       how: 'FMP là giá thị trường; chỉ phần sản lượng ngoài hợp đồng (Qc) hưởng trực tiếp, không phải giá bán thực nhận của mọi nhà máy.',
       note: 'Ngày biết theo tài liệu nguồn: số đến 2024 từ PGV IR T12/2024, từ 2025 từ PGV IR T10/2026.', season: {id: 'fmp', name: 'FMP', color: '#2938A8'},
       series: M => { const m = seriesOf('fmp', vk, Dx); return [{name: 'FMP', color: '#2938A8', values: M.map(p => m.has(p) ? m.get(p) : null)}]; }},
-    oni: {id: 'oni', q: 'ENSO đang nghiêng về El Niño (khô) hay La Niña (mưa nhiều)?', sub: 'Chỉ số ONI (°C, trung bình trượt 3 tháng, điểm đặt ở tháng cuối mùa)', src: 'NOAA CPC – Oceanic Niño Index', unit: '°C', digits: 2,
-      how: 'trên +0,5 là El Niño (thường ít mưa, nước về hồ kém ở Việt Nam), dưới −0,5 là La Niña; tác động tới thủy điện thường trễ vài tháng.',
+    oni: {id: 'oni', q: 'ENSO đang nghiêng về El Niño (khô) hay La Niña (mưa nhiều)?', sub: 'Chỉ số ONI (°C, trung bình trượt 3 tháng, điểm đặt ở tháng giữa mùa)', src: 'NOAA CPC – Oceanic Niño Index', unit: '°C', digits: 2,
+      how: 'trên +0,5 là El Niño (thường ít mưa, nước về hồ kém ở Việt Nam), dưới −0,5 là La Niña; độ trễ so với sản lượng thủy điện xem kiểm tra ghi dưới chart (tính từ dữ liệu).',
+      note: lagNote(new Map(ONI.filter(r => r.known <= Dx).map(r => [r.p, r.v])), new Map(C.opRows(P, 'hydro', Dx).filter(r => fin(r.g3)).map(r => [r.p, r.g3 * 100])), 'ONI', 'tăng trưởng 3 tháng của thủy điện'),
       series: M => { const m = new Map(ONI.filter(r => r.known <= Dx).map(r => [r.p, r.v])); return [{name: 'ONI', color: '#861C52', values: M.map(p => m.has(p) ? m.get(p) : null)}]; }},
     inflow: {id: 'inflow', q: 'Nước về hồ có cải thiện cùng chiều sản lượng thủy điện?', sub: `Nước về: ${esc(P.drivers.inflow.label)} · sản lượng thủy điện toàn hệ thống · % so cùng kỳ, 3 tháng`, src: `${P.drivers.inflow.source}; ${P.views.hydro.op.source}; tự tính`, unit: '%', digits: 1,
-      how: 'hai đường cùng trên 0 hoặc cùng dưới 0 là nước về và sản lượng thủy điện đi cùng chiều; nước về chỉ là chuỗi đối chứng, không dùng để phân pha.',
+      how: 'hai đường cùng trên 0 hoặc cùng dưới 0 là nước về và sản lượng thủy điện đi cùng chiều; nước về chỉ là chuỗi đối chứng đồng thời, không dùng để phân pha.',
+      note: lagNote(new Map(P.drivers.inflow.rows.filter(r => r.known <= Dx && fin(r.g3)).map(r => [r.p, r.g3 * 100])), new Map(C.opRows(P, 'hydro', Dx).filter(r => fin(r.g3)).map(r => [r.p, r.g3 * 100])), 'nước về', 'sản lượng thủy điện'),
       series: M => { const inf = new Map(P.drivers.inflow.rows.filter(r => r.known <= Dx).map(r => [r.p, r])), hy = new Map(C.opRows(P, 'hydro', Dx).map(r => [r.p, r]));
         return [{name: 'Nước về hồ', color: '#159A9C', values: M.map(p => fin(inf.get(p)?.g3) ? +(inf.get(p).g3 * 100).toFixed(2) : null)}, {name: 'Sản lượng thủy điện', color: '#2938A8', values: M.map(p => fin(hy.get(p)?.g3) ? +(hy.get(p).g3 * 100).toFixed(2) : null)}]; }},
     coal_px: {id: 'coal_px', q: 'Giá than tham chiếu thế giới đang lên hay xuống?', sub: 'Than Úc (Newcastle), bình quân tháng, USD/tấn', src: `${P.drivers.fuel.source}`, unit: 'USD/tấn', digits: 0,
@@ -1086,7 +1165,7 @@ function stockStatus(vk, Dx) {
   const liq = le ? (le[1] < NR ? `<b>N/A</b><small>không đại diện: ${le[1]}/${N} mã đạt chuẩn (cần ≥ ${NR}) tại ${dmy(le[0])}</small>` : `<b>${le[1]}/${N} mã đạt</b><small>tái cân bằng ${dmy(le[0])}</small>`) : '<span class="cy-na">N/A (rổ bắt đầu 2018)</span>';
   const conf = lc ? `<b>${lc.ratio >= 1 ? 'Có' : 'Không'}</b><small>GTGD bình quân 20 phiên ${nf(lc.a, 1)} tỷ = ${nf(lc.ratio, 2)} lần trung vị 120 phiên</small>` : '<b>Chưa đủ dữ liệu</b><small>thiếu GTGD trong 120 phiên</small>';
   const div = w && fin(w.div) ? `<b>${ppt(w.div)}</b><small>total return − price return của rổ</small>` : '<span class="cy-na">—</span>';
-  return {w, t, b, le, lc, html: `<div class="tbl-wrap cy-scroll"><table class="cy-tbl cy-s5t"><thead><tr><th>Xu hướng giá tuyệt đối</th><th>So VN-Index (price return, chưa điều chỉnh)</th><th>Sau điều chỉnh beta (abnormal, theo phương pháp beta)</th><th>Rổ lọc thanh khoản</th><th>Xác nhận thanh khoản</th><th>Cổ tức (total − price)</th></tr></thead>
+  return {w, t, b, le, lc, html: `<div class="tbl-wrap cy-scroll"><table class="cy-tbl cy-s5t"><thead><tr><th>Xu hướng giá tuyệt đối</th><th>So VN-Index (price return, chưa điều chỉnh)</th><th>Sau điều chỉnh beta (abnormal, theo phương pháp beta)</th><th>Rổ lọc thanh khoản <small>(trung vị GTGD 60 phiên ≥ 1 tỷ)</small></th><th>Xác nhận thanh khoản</th><th>Cổ tức (total − price)</th></tr></thead>
     <tbody><tr><td>${trend}</td><td class="${toneCls(t?.tone)}">${rel}</td><td>${b === 'N/A' ? `<b>N/A</b><small>${st.asof ? 'chỉ tính cho 3 tháng mới nhất' : 'chưa tính được'}</small>` : `<b>${esc(b.split(' (')[0])}</b><small>${esc(b.slice(b.indexOf('(') + 1, -1))}</small>`}</td><td>${liq}</td><td>${conf}</td><td>${div}</td></tr></tbody></table></div>`};
 }
 const lc1 = t => String(t || '').charAt(0).toLowerCase() + String(t || '').slice(1);
@@ -1363,6 +1442,16 @@ function s6History(host) {
 }
 
 /* ---------- 07. Dữ liệu và phương pháp ---------- */
+// Công ty liên kết cùng nằm trong mẫu: lợi nhuận liên kết đã nằm trong LNST công ty mẹ, cộng cả hai là đếm hai lần. Ước tính = tỷ lệ sở hữu × LNST mẹ 4 quý gần nhất của công ty con (tỷ lệ hiện tại, xấp xỉ).
+function overlapNote(v) {
+  const PF = window.POWER_FIN, n = PF?.periods?.length; if (!n || !PF.data || !PF.associates) return '';
+  const ttm = t => { const a = PF.data[t]?.npat_parent; if (!a) return null; const w = a.slice(n - 4); return w.length === 4 && w.every(fin) ? w.reduce((s, x) => s + x, 0) : null; };
+  const set = new Set(v.fin_tickers || []), rows = PF.associates.filter(a => set.has(a.parent) && set.has(a.child) && fin(ttm(a.child)) && ttm(a.child) > 0);
+  const tot = [...set].map(ttm).filter(fin).reduce((s, x) => s + x, 0);
+  if (!rows.length || !(tot > 0)) return '';
+  const ov = rows.reduce((s, a) => s + ttm(a.child) * a.ownership / 100, 0);
+  return `Công ty liên kết cùng mẫu bị đếm hai lần (lợi nhuận liên kết đã nằm trong LNST công ty mẹ): ${rows.map(a => `${a.parent} giữ ${a.child} ${nf(a.ownership, 1)}%`).join('; ')}. Ước tính khoảng ${nf(ov, 0)} tỷ đồng trên ${nf(tot, 0)} tỷ LNST cổ đông mẹ 4 quý gần nhất của mẫu (≈${nf(ov / tot * 100, 1)}%), xấp xỉ vì dùng tỷ lệ sở hữu hiện tại.`;
+}
 function s7(host) {
   const v = V(), ops = v.op.rows, conv = P.meta?.conventions || [];
   const li = a => a.map(t => `<li>${esc(t)}</li>`).join('');
@@ -1392,6 +1481,7 @@ function s7(host) {
       ${mixed.length ? `<li>Doanh nghiệp nhiều công nghệ dùng lợi nhuận hợp nhất làm đại diện một phân ngành: ${esc(mixed.map(c => `${c.ticker} (${c.note})`).join('; '))}.</li>` : ''}
       ${outside.length ? `<li>${esc(outside.join(', '))} (đa ngành) không vào phân ngành nào; REE hợp nhất VSH từ Q2/2021 nên không cộng cùng VSH.</li>` : ''}
       <li>Chống đếm trùng: POW ⊃ NT2, PGV ⊃ BTP (cộng gộp bỏ công ty con; rổ giá vẫn gồm cả hai).</li>
+      ${overlapNote(v) ? `<li>${esc(overlapNote(v))}</li>` : ''}
       <li>Rổ hồi cứu theo danh sách mã hiện tại: không có mã đã hủy niêm yết → thiên lệch sống sót.</li>
       <li>Giá cổ phiếu là giá điều chỉnh cổ tức (adClose), VN-Index là chỉ số giá: chênh so thị trường nghiêng có lợi cho rổ khoảng bằng tỷ suất cổ tức; chưa điều chỉnh beta.</li>
       <li>Doanh thu nhóm và sản lượng hệ thống khác phạm vi: không suy giá bán điện từ hai chuỗi này.</li></ul></div>
@@ -1427,6 +1517,7 @@ function render() {
   try { s6History(q('s6')); } catch (e) { console.error('[power-cycle] s6', e); }
   try { s7(q('s7')); } catch (e) { console.error('[power-cycle] s7', e); }
   setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
+  window.CycleLink?.refresh(); pendingInd();
 }
 function build() {
   const pane = document.getElementById('pane-mt15'); if (!pane || built) return;
@@ -1434,7 +1525,7 @@ function build() {
 }
 function onShow() {
   const pane = document.getElementById('pane-mt15'); if (!pane || pane.hidden) return;
-  const key = location.search;
+  const key = skey();
   if (!built) { build(); lastKey = key; return; }
   if (key !== lastKey) { lastKey = key; readUrl(); render(); }
 }
@@ -1445,7 +1536,7 @@ function summaryCard() {
   const o = S.op, f = S.fin, r = S.px.r6 || S.px.r3, n = S.px.r6 ? 6 : 3, rv = C.relView(r), t = C.pxVerdict(r);
   const sec = el('section', 'pp-cycle-sum'); sec.setAttribute('aria-label', 'Chu kỳ ngành – tóm tắt');
   sec.innerHTML = `<div class="cys-k">Chu kỳ ngành · Toàn ngành</div><div class="cys-items">
-    <div><small>Pha vận hành · ${o ? mLabel(o.row.p) : '—'}</small><b>${esc(o?.phaseLabel || '—')}</b><span>${o ? `Điện sản xuất toàn quốc, 3 tháng so cùng kỳ ${pct(o.row.g3)}; chế độ đã xác nhận: ${regText(o.regime)}` : ''}</span></div>
+    <div><small>Pha vận hành · ${o ? mLabel(o.row.p) : '—'}</small><b>${esc(o?.phaseLabel || '—')}</b><span>${o ? `Điện sản xuất toàn quốc, 3 tháng so cùng kỳ ${pct(o.row.g3)}; chế độ đã xác nhận: ${regText(o.regime, o.row.g3)}` : ''}</span></div>
     <div><small>Xác nhận lợi nhuận · ${f ? qLabel(f.row.q) : '—'}</small><b>${esc(f ? (f.row.phase === 'unclear' ? 'Chưa rõ' : f.phaseLabel) : '—')}</b><span>${f ? `${esc(finShort(f.row))}, cùng mẫu ${f.coverage} mã; ${f.regime && o?.regime ? (f.regime === o.regime ? 'cùng chiều vận hành' : 'ngược chiều vận hành') : ''}` : ''}</span></div>
     <div><small>Rổ ${S.tickers.length} mã so VN-Index · ${n} tháng</small><b>${rv ? esc(rv.excess) : '—'}</b><span>${rv ? `${esc(t.text)}: rổ ${esc(rv.ret)}, VN-Index ${esc(rv.bench)} (${dmy(r.start)}–${dmy(r.end)})` : ''}</span></div>
   </div><button type="button" class="cys-go">Xem chu kỳ ngành →</button>`;
@@ -1453,11 +1544,12 @@ function summaryCard() {
   return sec;
 }
 function open(view) {
-  const u = new URL(location.href); u.searchParams.set('cy', view || 'all'); u.searchParams.delete('ev'); u.searchParams.delete('asof');
+  const u = new URL(location.href); u.searchParams.set('cy', view || 'all'); u.searchParams.delete('ev'); u.searchParams.delete('asof'); ['chart', 'from', 'ind'].forEach(k => u.searchParams.delete(k));
   history.pushState({cy: view || 'all'}, '', u.pathname + u.search + '#mt15');
   window.showMajorTab?.('mt15'); window.scrollTo({top: 0, behavior: 'instant'}); onShow();
 }
 
+loadLink();
 window.PowerCycle = {summaryCard, open, csv: () => C.csv(P, st.view), state: st, render: () => render(), select: selectEvent, setAsof: d => setAsof(d, true), setView: v => { if (hasContent(v)) { st.view = v; st.ev = -1; st.q = null; writeUrl(false); render(); } },
   // HOOK cho mục 05/06: engine nghiên cứu có thể gọi lại hai hàm này sau khi nạp dữ liệu mới.
   sections: {s5Stock: host => s5Stock(host), s6History: host => s6History(host)}};

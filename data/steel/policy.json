@@ -13,7 +13,7 @@
       "block": "th-50",
       "short": "Thuế CBPG theo sản phẩm",
       "title": "Thuế chống bán phá giá đẩy giá thép nhập khẩu lên bao nhiêu?",
-      "insight": "HRC Trung Quốc chịu 23,10–27,83%, tôn mạ Trung Quốc tới 37,13%, cán nguội 4,43–25,22%: hàng nhập từ nhà sản xuất không được miễn đắt thêm khoảng một phần tư trị giá, lợi thế giá thuộc về HRC của Hòa Phát và tôn mạ của Hoa Sen, Nam Kim.",
+      "insight": "HRC Trung Quốc chịu 23,10–27,83%, tôn mạ Trung Quốc tới 37,13%, cán nguội 4,43–25,22%: hàng nhập từ nhà sản xuất không được miễn đắt thêm khoảng một phần tư trị giá.",
       "chart": {
         "title": "Thuế chống bán phá giá thép nhập khẩu đang áp dụng",
         "sub": "% trên trị giá nhập khẩu · dải: mức theo từng doanh nghiệp · chấm viền đậm: mức áp cho doanh nghiệp không có tên",
@@ -409,7 +409,7 @@
         {"t": "TLH", "k": "indirect", "n": "Thương mại thép"}
       ],
       "quick": "Vốn đầu tư thực hiện từ ngân sách là tiền đã giải ngân vào công trình (đường, cầu, cảng, công trình công cộng). Thép thanh, thép cuộn và ống thép là vật liệu chính của phần hạ tầng; nhịp giải ngân cuối năm thường mạnh nhất.",
-      "pitfall": "Từ 2025 số liệu theo cơ cấu ngân sách mới (cấp tỉnh, cấp xã, bộ ngành sau sắp xếp), nên so sánh theo tổng, không so từng bộ ngành với giai đoạn trước.",
+      "pitfall": "Từ 2025 số liệu theo cơ cấu ngân sách mới (cấp tỉnh, cấp xã, bộ ngành sau sắp xếp), nên so sánh theo tổng, không so từng bộ ngành với giai đoạn trước. Số 784 nghìn tỷ (+19,8%) là lũy kế NSO công bố; chart Vốn đầu tư từ NSNN ở Bức tranh ngành › 02 cộng 10 tháng ra 781,1 nghìn tỷ so 636,2 nghìn tỷ cùng kỳ (+22,8%), chênh vì NSO điều chỉnh số cùng kỳ.",
       "basis": [
         ["Số liệu", "Lũy kế 10T/2026: 783.907 tỷ đồng; 10T/2025: 654.300 tỷ đồng (+19,8%). Cả năm 2025: 850.687 tỷ đồng; 2024: 672.030 tỷ đồng (+26,6%)."]
       ],
@@ -422,7 +422,7 @@
       "block": "th-cs-09",
       "short": "Chiến lược ngành 2030",
       "title": "Sản lượng thép đã tới đâu so với mục tiêu Chiến lược ngành thép 2030?",
-      "insight": "Thép thô cả năm 2025 đạt 24,7 triệu tấn và 9T/2026 đã 23,2 triệu tấn (+29%), chạm dải mục tiêu 2030 là 25–26 triệu tấn của Chiến lược ngành thép (QĐ 261/QĐ-TTg); phần còn phải làm là tự đáp ứng 80–85% nhu cầu trong nước.",
+      "insight": "Thép thô cả năm 2025 đạt 24,7 triệu tấn và 9T/2026 đã 23,2 triệu tấn (+29%) theo worldsteel, so với dải mục tiêu 2030 là 25–26 triệu tấn của Chiến lược ngành thép (QĐ 261/QĐ-TTg); chiến lược còn đặt mục tiêu tự đáp ứng 80–85% nhu cầu trong nước.",
       "chart": {
         "title": "Sản lượng thép so với mục tiêu năm 2030",
         "sub": "triệu tấn · dải: mục tiêu QĐ 261/QĐ-TTg · chấm: thực tế",
@@ -454,7 +454,7 @@
         {"t": "TVN", "k": "potential", "n": "Các nhà máy luyện thép của VNSTEEL"}
       ],
       "quick": "Chiến lược ngành thép đến 2030 (QĐ 261/QĐ-TTg ngày 9/2/2026) đặt mục tiêu thép thô tăng bình quân 7–8%/năm, khoảng 25–26 triệu tấn/năm; thép thành phẩm tăng 5,5–6,5%/năm, khoảng 32–33 triệu tấn; sản phẩm trong nước đáp ứng khoảng 80–85% nhu cầu.",
-      "pitfall": "Số thép thô 2025 là tổng 12 tháng theo worldsteel; 7T/2026 thép thô 17,92 triệu tấn (+28%) và thép thành phẩm 21,4 triệu tấn (+15,4%) theo bài của VCCI.",
+      "pitfall": "Số thép thô 2025 là tổng 12 tháng theo worldsteel; 7T/2026 thép thô 17,92 triệu tấn (+28%) và thép thành phẩm 21,4 triệu tấn (+15,4%) theo bài của VCCI. Chuỗi thép thô Việt Nam của WiData (#82122) ở chart Toàn ngành ghi 22,61 triệu tấn năm 2025 và 18,22 triệu tấn 9T/2026 (+11,7%): hai nguồn lệch, chưa đối chiếu phạm vi.",
       "basis": [
         ["Văn bản", "QĐ 261/QĐ-TTg ngày 9/2/2026 phê duyệt Chiến lược phát triển ngành thép giai đoạn đến năm 2030, tầm nhìn đến năm 2050."],
         ["Thực tế", "Thép thô 2025: 24,66 triệu tấn; 9T/2026: 23,21 triệu tấn, 9T/2025: 17,98 triệu tấn (worldsteel, cộng theo tháng)."]

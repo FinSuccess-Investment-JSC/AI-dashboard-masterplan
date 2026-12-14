@@ -22,11 +22,12 @@ LIMIT = 400 * 1024
 
 def run(key, boot=5000):
     src = IN / f'{key}.json'
-    inp = json.loads(src.read_text(encoding='utf-8'))
+    inp = vb.apply_coverage_gate(json.loads(src.read_text(encoding='utf-8')))   # vbt-3.1: coverage < 0,70 -> P/E, P/B = null (cả engine lẫn nhãn chu kỳ dùng cùng input đã lọc)
     t0 = time.time()
     out = vb.build_output(inp, B=boot, built_at=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
     try:  # v2 phần C: nhãn chu kỳ PIT + ma trận Valuation x Cycle (tùy chọn; lỗi -> bỏ khóa mới, giữ output cũ)
         vcj.attach(out, inp, key, B=boot)
+        vb.run_models_hook(out, inp)      # vbt-3.1 (Q-03): gắn series.cycle xong mới chạy lại models2/policy để M-RSVC có pha chu kỳ; cập nhật sample_attrition (Q-08)
     except Exception as e:  # noqa: BLE001
         print(f'{key}: bỏ joint5x4 ({type(e).__name__}: {e})', file=sys.stderr)
     s = json.dumps(out, ensure_ascii=False, separators=(',', ':'), allow_nan=False)

@@ -2,7 +2,7 @@
  "id": "re_txn_q",
  "label": "Giao dịch BĐS thành công (cả nước, quý)",
  "unit": "giao dịch",
- "definition": "Tổng giao dịch BĐS thành công theo báo cáo Bộ Xây dựng, số báo cáo quý (2019-2021 phủ tỉnh chưa đủ; Q3/2023 và Q3/2024 đều 121.000 giống hệt, nghi số ước nên loại)",
+ "definition": "Tổng giao dịch BĐS thành công theo báo cáo Bộ Xây dựng, số báo cáo quý (2019-2021 phủ tỉnh chưa đủ). Bản WiData ghi Q3/2023 và Q3/2024 cùng 121.000: Q3/2023 khớp số làm tròn trong bản tin (29.700 + 91.200 = 120.900) nên giữ; Q3/2024 đã bổ sung 141.363 (38.398 + 102.966) và Q3/2026 = 92.004 từ data/realestate-market/moc_quarterly.json; Q2/2024 giữ 150.876 (moc_quarterly ghi 150.785: CONFLICT chưa có căn cứ chọn)",
  "role": "coincident",
  "direction": 1,
  "transform_hint": "yoy",
@@ -88,6 +88,12 @@
    "known": "2023-08-14"
   },
   {
+   "p": "2023Q3",
+   "v": 121000,
+   "known": "2023-10-29",
+   "src": "WiData; khớp moc_quarterly 29.700+91.200=120.900 (số làm tròn)"
+  },
+  {
    "p": "2023Q4",
    "v": 109066,
    "known": "2024-02-14"
@@ -101,6 +107,12 @@
    "p": "2024Q2",
    "v": 150876,
    "known": "2024-08-14"
+  },
+  {
+   "p": "2024Q3",
+   "v": 141363,
+   "known": "2024-11-14",
+   "src": "moc_quarterly.json Q3/2024 (38.398+102.966); WiData ghi 121.000 trùng Q3/2023 nên không dùng"
   },
   {
    "p": "2024Q4",
@@ -136,6 +148,12 @@
    "p": "2026Q2",
    "v": 100005,
    "known": "2026-08-14"
+  },
+  {
+   "p": "2026Q3",
+   "v": 92004,
+   "known": "2026-10-13",
+   "src": "moc_quarterly.json Q3/2026 (họp Ban Chỉ đạo 13/10/2026)"
   }
  ],
  "freq": "Q",

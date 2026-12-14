@@ -1,0 +1,1550 @@
+{
+ "page": "Bia",
+ "audit_date": "2026-12-11",
+ "mode": "read-only",
+ "cycle_key": "beer",
+ "tabs": [
+  "mt1 Tổng quan ngành (map, model, thesis)",
+  "mt2 Bức tranh ngành (all, input, channel, market, share, firm, policy)",
+  "mt14 Tài chính ngành (sector, listed, valuation)",
+  "mt7 Chủ đề nóng",
+  "mt15 Chu kỳ ngành (sector-cycle.js, mode momentum, 1 view, 7 chỉ báo)"
+ ],
+ "charts": [
+  {
+   "id": "chBeerChain",
+   "block_id": "bia-01",
+   "tab": "mt1",
+   "sub_tab": "map",
+   "title": "Chuỗi giá trị ngành bia (HTML/SVG)",
+   "series": "định tính",
+   "unit": "-",
+   "frequency": "rare",
+   "history": "-",
+   "derived": "",
+   "source_files": [
+    "Bia/app/beer-config.js",
+    "data/beer/overview/chain.json"
+   ],
+   "economic_meaning": "Sơ đồ đầu vào-sản xuất-thương hiệu-phân phối-tiêu dùng",
+   "signal_type": "structural",
+   "investment_question": "Bia đi qua những khâu nào trước khi thành lợi nhuận"
+  },
+  {
+   "id": "chBO1",
+   "block_id": "bia-o1",
+   "tab": "mt1",
+   "sub_tab": "model",
+   "title": "Cơ cấu chi phí trên 100 đồng doanh thu từng mã",
+   "series": "giá vốn, bán hàng, QLDN, lãi HĐ cốt lõi, điểm LNST (12 mã)",
+   "unit": "đồng/100 đồng DT",
+   "frequency": "quý (kỳ chốt)",
+   "history": "2019Q1-2026Q3",
+   "derived": "tính tại client từ BEER_FIN",
+   "source_files": [
+    "Bia/app/beer-overview.js",
+    "data/beer-financials.json"
+   ],
+   "economic_meaning": "Cấu trúc chi phí",
+   "signal_type": "structural",
+   "investment_question": "Biến nào quyết định biên: giá vốn hay bán hàng"
+  },
+  {
+   "id": "chBO2",
+   "block_id": "bia-o2",
+   "tab": "mt1",
+   "sub_tab": "model",
+   "title": "Từ doanh thu tới LNST (cầu nối một mã)",
+   "series": "cầu nối DT->LNST",
+   "unit": "đồng/100 đồng DT",
+   "frequency": "quý",
+   "history": "2019Q1-2026Q3",
+   "derived": "",
+   "source_files": [
+    "Bia/app/beer-overview.js",
+    "data/beer-financials.json"
+   ],
+   "economic_meaning": "",
+   "signal_type": "confirmation",
+   "investment_question": "Lợi nhuận mất/được ở khoản nào"
+  },
+  {
+   "id": "chBeerModels",
+   "block_id": "bia-05",
+   "tab": "mt1",
+   "sub_tab": "model",
+   "title": "Mô hình hãng toàn quốc vs nhà máy vùng (bảng chữ, còn trong take rf-q-model)",
+   "series": "bảng chữ",
+   "unit": "-",
+   "frequency": "rare",
+   "history": "-",
+   "derived": "",
+   "source_files": [
+    "Bia/app/beer-config.js"
+   ],
+   "economic_meaning": "Bị bia-o1/o2 thay (beer-overview.js:1) nhưng cấu hình vẫn giữ",
+   "signal_type": "structural",
+   "investment_question": "Hãng lớn và nhà máy vùng kiếm tiền khác nhau thế nào"
+  },
+  {
+   "id": "beerThesis",
+   "block_id": "bia-02",
+   "tab": "mt1",
+   "sub_tab": "thesis",
+   "title": "Luận điểm đầu tư (4 thẻ chữ có số động)",
+   "series": "số lấy từ BEER_MARKET",
+   "unit": "%, triệu lít",
+   "frequency": "năm",
+   "history": "2019-2024",
+   "derived": "",
+   "source_files": [
+    "Bia/app/beer-market.js:304-322",
+    "data/beer/market/*.csv"
+   ],
+   "economic_meaning": "",
+   "signal_type": "structural",
+   "investment_question": "Kênh, thị phần, bao bì, thuế đi vào sản lượng/biên thế nào"
+  },
+  {
+   "id": "assessment",
+   "block_id": "",
+   "tab": "mt1",
+   "sub_tab": "thesis",
+   "title": "Đánh giá ngành / catalyst (sector-assessment.js)",
+   "series": "trống",
+   "unit": "-",
+   "frequency": "-",
+   "history": "-",
+   "derived": "",
+   "source_files": [
+    "data/sector-assessment/beer.json",
+    "Bia/app/sector-assessment.js"
+   ],
+   "economic_meaning": "status illustration, score null, theses [], catalysts []",
+   "signal_type": "structural",
+   "investment_question": "Quan điểm ngành, catalyst quan trọng"
+  },
+  {
+   "id": "spk-beer / chBeer + .fsv-heat",
+   "block_id": "bia-10",
+   "tab": "mt2",
+   "sub_tab": "all",
+   "title": "Sản lượng bia sản xuất (cột tháng) + bảng nhiệt YoY",
+   "series": "beer_output",
+   "unit": "triệu lít",
+   "frequency": "tháng",
+   "history": "2018-01..2026-11 (thiếu 2018-03)",
+   "derived": "YoY tính tại client",
+   "source_files": [
+    "data/retail-public-data.js blocks.macro.series.beer_output",
+    "Bia/app/beer-config.js:131"
+   ],
+   "economic_meaning": "Cầu thực + kéo trước thuế TTĐB",
+   "signal_type": "coincident",
+   "investment_question": "Ngành bán/sản xuất nhiều hay ít hơn"
+  },
+  {
+   "id": "chBeerIip",
+   "block_id": "bia-11",
+   "tab": "mt2",
+   "sub_tab": "all",
+   "title": "IIP sản xuất đồ uống vs IIP chế biến thực phẩm",
+   "series": "iip_bev, iip_food",
+   "unit": "% so cùng kỳ",
+   "frequency": "tháng",
+   "history": "2019-01..2026-11",
+   "derived": "không (đã là YoY)",
+   "source_files": [
+    "data/retail-public-data.js",
+    "Bia/app/beer-config.js:134"
+   ],
+   "economic_meaning": "Gồm cả nước ngọt, rượu",
+   "signal_type": "coincident",
+   "investment_question": "Nhịp chạy máy đồ uống so với thực phẩm"
+  },
+  {
+   "id": "chBeerCpi",
+   "block_id": "bia-12",
+   "tab": "mt2",
+   "sub_tab": "all",
+   "title": "CPI đồ uống & thuốc lá vs CPI chung",
+   "series": "cpi_bev_yoy, cpi_yoy",
+   "unit": "% so cùng kỳ",
+   "frequency": "tháng",
+   "history": "2019-01..2026-11 (thiếu 2019-03, 2020-03)",
+   "derived": "không",
+   "source_files": [
+    "data/retail-public-data.js",
+    "Bia/app/beer-config.js:137"
+   ],
+   "economic_meaning": "Proxy giá bán, lẫn thuốc lá",
+   "signal_type": "coincident",
+   "investment_question": "Giá đồ uống có tăng nhanh hơn giá chung"
+  },
+  {
+   "id": "chBeerTourist",
+   "block_id": "bia-13",
+   "tab": "mt2",
+   "sub_tab": "all",
+   "title": "Khách quốc tế",
+   "series": "tourists",
+   "unit": "triệu lượt (=nghìn/1000)",
+   "frequency": "tháng",
+   "history": "2018-01..2026-11",
+   "derived": "giá trị/1000",
+   "source_files": [
+    "data/retail-public-data.js",
+    "Bia/app/beer-config.js:140"
+   ],
+   "economic_meaning": "Cầu nhà hàng, quán theo du lịch (giả thuyết)",
+   "signal_type": "leading",
+   "investment_question": "Cầu kênh on-trade"
+  },
+  {
+   "id": "chBIRaw",
+   "block_id": "bia-i01",
+   "tab": "mt2",
+   "sub_tab": "input",
+   "title": "Chỉ số giá lúa mạch, gạo, đường (2019=100)",
+   "series": "barley, rice, sugar",
+   "unit": "chỉ số",
+   "frequency": "tháng",
+   "history": "2019-01..2026-10",
+   "derived": "giá tháng / TB 2019 x100",
+   "source_files": [
+    "Bia/app/beer-input.js:drawRaw",
+    "data/beer-input.js"
+   ],
+   "economic_meaning": "Chi phí đầu vào malt/gạo",
+   "signal_type": "leading",
+   "investment_question": "Giá nguyên liệu lên hay xuống"
+  },
+  {
+   "id": "chBIMaltPx",
+   "block_id": "bia-i02",
+   "tab": "mt2",
+   "sub_tab": "input",
+   "title": "Đơn giá malt nhập khẩu vs giá lúa mạch",
+   "series": "malt USD/tấn = CIF/khối lượng; barley TB năm",
+   "unit": "USD/tấn",
+   "frequency": "năm",
+   "history": "2017-2023",
+   "derived": "CIF/net_weight",
+   "source_files": [
+    "Bia/app/beer-input.js",
+    "data/beer/input/malt_imports.json"
+   ],
+   "economic_meaning": "Chuyển giá nguyên liệu vào giá malt",
+   "signal_type": "leading",
+   "investment_question": "Giá malt đi theo lúa mạch thế nào"
+  },
+  {
+   "id": "chBIMalt",
+   "block_id": "bia-i03",
+   "tab": "mt2",
+   "sub_tab": "input",
+   "title": "Nhập khẩu malt theo nước",
+   "series": "Úc, TQ, Pháp, Đức...",
+   "unit": "triệu USD",
+   "frequency": "năm",
+   "history": "2017-2023 (dừng 2023)",
+   "derived": "",
+   "source_files": [
+    "data/beer/input/malt_imports.json"
+   ],
+   "economic_meaning": "Phụ thuộc Úc ~59% giá trị 2023",
+   "signal_type": "structural",
+   "investment_question": "Nhập malt từ đâu"
+  },
+  {
+   "id": "chBIMaltVol",
+   "block_id": "bia-i04",
+   "tab": "mt2",
+   "sub_tab": "input",
+   "title": "Khối lượng malt nhập khẩu",
+   "series": "net_weight",
+   "unit": "nghìn tấn",
+   "frequency": "năm",
+   "history": "2017-2023",
+   "derived": "",
+   "source_files": [
+    "data/beer/input/malt_imports.json"
+   ],
+   "economic_meaning": "",
+   "signal_type": "coincident",
+   "investment_question": "Khối lượng malt đi cùng sản lượng"
+  },
+  {
+   "id": "chBIAlu",
+   "block_id": "bia-i05",
+   "tab": "mt2",
+   "sub_tab": "input",
+   "title": "Nhôm theo USD và quy VND (2019=100)",
+   "series": "aluminum, aluminum x usdvnd",
+   "unit": "chỉ số",
+   "frequency": "tháng",
+   "history": "2019-01..2026-10",
+   "derived": "USD x tỷ giá / TB 2019",
+   "source_files": [
+    "data/beer-input.js"
+   ],
+   "economic_meaning": "Chi phí bao bì lon",
+   "signal_type": "leading",
+   "investment_question": "Nhôm + tỷ giá đẩy chi phí lon bao nhiêu"
+  },
+  {
+   "id": "chBIFx",
+   "block_id": "bia-i06",
+   "tab": "mt2",
+   "sub_tab": "input",
+   "title": "Tỷ giá trung tâm USD/VND",
+   "series": "usdvnd",
+   "unit": "VND",
+   "frequency": "tháng",
+   "history": "2018-01..2026-11",
+   "derived": "",
+   "source_files": [
+    "data/beer-input.js"
+   ],
+   "economic_meaning": "",
+   "signal_type": "leading",
+   "investment_question": "Tỷ giá tác động giá vốn nhập khẩu"
+  },
+  {
+   "id": "chBICost",
+   "block_id": "bia-i07",
+   "tab": "mt2",
+   "sub_tab": "input",
+   "title": "Cơ cấu chi phí theo yếu tố SAB/BHN (chọn hãng)",
+   "series": "materials, labor, depreciation, services, other",
+   "unit": "%",
+   "frequency": "năm",
+   "history": "2019-2025",
+   "derived": "tỷ trọng yếu tố/tổng",
+   "source_files": [
+    "data/beer/input/cost_structure.json",
+    "Bia/app/beer-input.js:drawCost"
+   ],
+   "economic_meaning": "Nhạy giá malt/nhôm; gồm cả chi phí bán hàng, QLDN (không riêng giá vốn)",
+   "signal_type": "structural",
+   "investment_question": "NVL chiếm bao nhiêu trong chi phí"
+  },
+  {
+   "id": "chBIPrice",
+   "block_id": "bia-i11",
+   "tab": "mt2",
+   "sub_tab": "input",
+   "title": "Cơ cấu giá bán gồm thuế (minh họa 100 đồng)",
+   "series": "giá vốn, lãi gộp, TTĐB, VAT",
+   "unit": "đồng",
+   "frequency": "năm 2026-2031",
+   "history": "kịch bản",
+   "derived": "giá chưa thuế=100 cố định, biên gộp SAB 4Q",
+   "source_files": [
+    "data/beer/input/tax_scenario.json"
+   ],
+   "economic_meaning": "Thuế lên 90% buộc chọn giá hoặc biên",
+   "signal_type": "structural",
+   "investment_question": "Thuế chiếm bao nhiêu khi TTĐB 65->90%"
+  },
+  {
+   "id": "chBeerChMix / chBeerChVol",
+   "block_id": "bia-70/71",
+   "tab": "mt2",
+   "sub_tab": "channel",
+   "title": "Cơ cấu và sản lượng tiêu thụ theo kênh (mang về/tại chỗ)",
+   "series": "off_trade,on_trade",
+   "unit": "% và triệu lít",
+   "frequency": "năm",
+   "history": "2019-2024",
+   "derived": "tỷ trọng",
+   "source_files": [
+    "data/beer/market/channel_volume.csv"
+   ],
+   "economic_meaning": "Euromonitor, định nghĩa tiêu thụ",
+   "signal_type": "structural",
+   "investment_question": "Chuyển từ tại chỗ sang mang về tới đâu"
+  },
+  {
+   "id": "beerPackTiles / chBeerPackYoY / chBeerPackMix",
+   "block_id": "bia-74/75/76",
+   "tab": "mt2",
+   "sub_tab": "channel",
+   "title": "Sản xuất theo chủng loại (lon/chai/hơi) 6T",
+   "series": "can,bottle,draft",
+   "unit": "triệu lít",
+   "frequency": "nửa năm",
+   "history": "6T/2025-6T/2026",
+   "derived": "6T/2025 suy ngược từ yoy_pct làm tròn 1 số lẻ",
+   "source_files": [
+    "data/beer/market/pack_production.csv"
+   ],
+   "economic_meaning": "",
+   "signal_type": "coincident",
+   "investment_question": "Lon tăng nhanh hơn chai, hơi bao nhiêu"
+  },
+  {
+   "id": "chBDCons / chBDRank",
+   "block_id": "bia-m01/m02",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "Tổng tiêu thụ bia Kirin; thứ hạng VN",
+   "series": "consumption",
+   "unit": "nghìn kl; hạng",
+   "frequency": "năm",
+   "history": "2014-2024 (thiếu 2019)",
+   "derived": "",
+   "source_files": [
+    "data/beer/demand/consumption.json",
+    "data/beer/demand/rank.json"
+   ],
+   "economic_meaning": "Kirin gồm nhập khẩu",
+   "signal_type": "structural",
+   "investment_question": "Quy mô thị trường"
+  },
+  {
+   "id": "chBDPerCap / chBDAsia",
+   "block_id": "bia-m03/m04",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "Bình quân đầu người và tổng tiêu thụ châu Á 2024",
+   "series": "consumption / WB population",
+   "unit": "lít/người; nghìn kl",
+   "frequency": "năm",
+   "history": "2024",
+   "derived": "tổng/dân số (VN 45,3 lít)",
+   "source_files": [
+    "data/beer/demand/asia_2024.json",
+    "data/beer/demand/population_2024.json"
+   ],
+   "economic_meaning": "",
+   "signal_type": "structural",
+   "investment_question": "VN uống nhiều hay ít so với châu Á"
+  },
+  {
+   "id": "chBDProd / chBDProdYoY",
+   "block_id": "bia-m05/m06",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "Sản lượng sản xuất cả năm và YoY",
+   "series": "NSO annual",
+   "unit": "triệu lít; %",
+   "frequency": "năm",
+   "history": "2013-2025",
+   "derived": "YoY từ số năm",
+   "source_files": [
+    "data/beer/demand/production.json"
+   ],
+   "economic_meaning": "Lệch số cộng tháng (F05)",
+   "signal_type": "coincident",
+   "investment_question": "Sản lượng đã về đỉnh 2019 chưa"
+  },
+  {
+   "id": "chBDTrade / chBDExp / chBDImp",
+   "block_id": "bia-m07/m08/m09",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "XNK bia HS 2203 và đối tác",
+   "series": "X, M",
+   "unit": "triệu USD",
+   "frequency": "năm",
+   "history": "2015-2023",
+   "derived": "",
+   "source_files": [
+    "data/beer/demand/trade.json",
+    "data/beer/demand/trade_partners_2023.json"
+   ],
+   "economic_meaning": "Dừng 2023",
+   "signal_type": "structural",
+   "investment_question": "Xuất khẩu lớn đến đâu so nhập khẩu"
+  },
+  {
+   "id": "chBeerShare / chBeerShareDonut",
+   "block_id": "bia-77/79",
+   "tab": "mt2",
+   "sub_tab": "share",
+   "title": "Thị phần sản lượng theo hãng (Heineken, Sabeco, Carlsberg, Habeco)",
+   "series": "company_share total",
+   "unit": "%",
+   "frequency": "năm",
+   "history": "2020-2024",
+   "derived": "Khác = 100 - 4 hãng",
+   "source_files": [
+    "data/beer/market/company_share.csv"
+   ],
+   "economic_meaning": "Euromonitor qua Shinhan",
+   "signal_type": "structural",
+   "investment_question": "Hãng nào giành/mất thị phần"
+  },
+  {
+   "id": "chBeerSlope",
+   "block_id": "bia-80",
+   "tab": "mt2",
+   "sub_tab": "share",
+   "title": "Thị phần kênh mang về Heineken vs Sabeco (2 mốc)",
+   "series": "off_trade share",
+   "unit": "%",
+   "frequency": "2 điểm",
+   "history": "2020, 2025",
+   "derived": "không nội suy",
+   "source_files": [
+    "data/beer/market/company_share.csv"
+   ],
+   "economic_meaning": "off-trade 2025 vs thị phần tổng chỉ tới 2024",
+   "signal_type": "structural",
+   "investment_question": "Sabeco mất vị thế ở mang về tới đâu"
+  },
+  {
+   "id": "chBeerTreemap / chBeerBrandRank / chBeerBrandChg",
+   "block_id": "bia-82/83/84",
+   "tab": "mt2",
+   "sub_tab": "share",
+   "title": "Thị phần theo thương hiệu; xếp hạng; thay đổi điểm %",
+   "series": "brand_share",
+   "unit": "%, điểm %",
+   "frequency": "năm",
+   "history": "2021-2024",
+   "derived": "",
+   "source_files": [
+    "data/beer/market/brand_share.csv"
+   ],
+   "economic_meaning": "",
+   "signal_type": "structural",
+   "investment_question": "Nhãn nào lên/xuống"
+  },
+  {
+   "id": "chBeerGM",
+   "block_id": "bia-20",
+   "tab": "mt2",
+   "sub_tab": "firm",
+   "title": "Biên gộp và biên ròng theo quý (SAB, BHN, SMB, HAD)",
+   "series": "gross_margin, net_margin",
+   "unit": "%",
+   "frequency": "quý",
+   "history": "12 quý gần nhất (Q4/2023-Q3/2026) dù có 23 quý",
+   "derived": "LNST cổ đông mẹ / DT thuần",
+   "source_files": [
+    "data/company-quarterly.json",
+    "Bia/app/pkg-dashboard.js:81"
+   ],
+   "economic_meaning": "Nguồn Stock Analysis (F04)",
+   "signal_type": "lagging",
+   "investment_question": "Biên từng hãng mở rộng hay thu hẹp"
+  },
+  {
+   "id": "spk-gm-sab / spk-gm-bhn / spk-nm-sab",
+   "block_id": "kpi",
+   "tab": "mt2",
+   "sub_tab": "firm",
+   "title": "3 ô KPI biên",
+   "series": "cq",
+   "unit": "%",
+   "frequency": "quý",
+   "history": "8-12 quý",
+   "derived": "",
+   "source_files": [
+    "data/company-quarterly.json"
+   ],
+   "economic_meaning": "",
+   "signal_type": "lagging",
+   "investment_question": ""
+  },
+  {
+   "id": "policy-monitor #rf-pm-root",
+   "block_id": "policy",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Policy Monitor: cơ chế, thông số, phạm vi, lộ trình (8 chính sách)",
+   "series": "excise-beer, vat-cut, drink-driving, ads, sale, evfta, epr, min-wage",
+   "unit": "%, triệu đồng",
+   "frequency": "sự kiện",
+   "history": "2016-2031",
+   "derived": "",
+   "source_files": [
+    "data/beer/policy/*.json",
+    "Bia/app/policy-monitor.js",
+    "Bia/app/beer-policy.js"
+   ],
+   "economic_meaning": "Thuế TTĐB là biến chính sách chủ đạo",
+   "signal_type": "risk",
+   "investment_question": "Chính sách nào chạm doanh nghiệp nào, từ khi nào"
+  },
+  {
+   "id": "bia-fin-pnl / season / breadth",
+   "block_id": "fin1",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "Doanh thu, LNST theo nhóm; mùa vụ; mức lan rộng",
+   "series": "12 mã (brand/plant/trade)",
+   "unit": "tỷ đồng",
+   "frequency": "quý",
+   "history": "2019Q1-2026Q3",
+   "derived": "cộng gộp, loại mẹ-con (consolidation)",
+   "source_files": [
+    "Bia/app/beer-finance.js:134-161",
+    "data/beer-financials.json"
+   ],
+   "economic_meaning": "",
+   "signal_type": "confirmation",
+   "investment_question": "LN toàn ngành tăng/giảm và tập trung ở đâu"
+  },
+  {
+   "id": "bia-fin-margin / cost",
+   "block_id": "fin2",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "Biên theo thời gian; cơ cấu chi phí/100 đồng DT",
+   "series": "gross, EBITDA, EBIT, NPAT margin",
+   "unit": "%",
+   "frequency": "quý",
+   "history": "2019Q1-2026Q3",
+   "derived": "",
+   "source_files": [
+    "Bia/app/beer-finance.js:188-195"
+   ],
+   "economic_meaning": "",
+   "signal_type": "lagging",
+   "investment_question": "Biên ngành"
+  },
+  {
+   "id": "bia-fin-capex / intensity / cip / funding",
+   "block_id": "fin3",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "CAPEX, cường độ, XDCB dở dang, nguồn tài trợ",
+   "series": "capex, cip, cfo",
+   "unit": "tỷ đồng, lần",
+   "frequency": "quý/năm",
+   "history": "2019-2026",
+   "derived": "",
+   "source_files": [
+    "Bia/app/beer-finance.js:213-235"
+   ],
+   "economic_meaning": "",
+   "signal_type": "structural",
+   "investment_question": "Chu kỳ đầu tư (lon, công suất)"
+  },
+  {
+   "id": "bia-fin-recv / dso / conversion",
+   "block_id": "fin4",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "Phải thu, DSO, chuyển hóa LN thành tiền",
+   "series": "receivables, CFO/EBITDA",
+   "unit": "ngày, lần",
+   "frequency": "quý",
+   "history": "2019-2026",
+   "derived": "",
+   "source_files": [
+    "Bia/app/beer-finance.js:249-260"
+   ],
+   "economic_meaning": "",
+   "signal_type": "confirmation",
+   "investment_question": "Chất lượng lợi nhuận"
+  },
+  {
+   "id": "bia-fin-debt / leverage / interest / fcf / levdist",
+   "block_id": "fin5",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "Nợ vay, đòn bẩy, lãi vay, FCF, phân bố đòn bẩy",
+   "series": "debt, cash",
+   "unit": "tỷ đồng, lần",
+   "frequency": "quý",
+   "history": "2019-2026",
+   "derived": "",
+   "source_files": [
+    "Bia/app/beer-finance.js:273-296"
+   ],
+   "economic_meaning": "",
+   "signal_type": "risk",
+   "investment_question": "Rủi ro bảng cân đối"
+  },
+  {
+   "id": "bia-fin-returns / dupont / roic-cycle / map / pool",
+   "block_id": "fin6",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "ROE/ROA/ROIC, DuPont, bản đồ hiệu quả vốn",
+   "series": "",
+   "unit": "%",
+   "frequency": "TTM",
+   "history": "2019-2026",
+   "derived": "",
+   "source_files": [
+    "Bia/app/beer-finance.js:318-347"
+   ],
+   "economic_meaning": "",
+   "signal_type": "confirmation",
+   "investment_question": "Sinh lời trên vốn"
+  },
+  {
+   "id": "chBeerRev",
+   "block_id": "bia-06",
+   "tab": "mt14",
+   "sub_tab": "listed",
+   "title": "Doanh thu và LNST theo quý từng mã (không cộng)",
+   "series": "revenue, net_income",
+   "unit": "nghìn tỷ đồng",
+   "frequency": "quý",
+   "history": "12 quý gần nhất",
+   "derived": "",
+   "source_files": [
+    "data/company-quarterly.json",
+    "Bia/app/pkg-dashboard.js:91"
+   ],
+   "economic_meaning": "Q4 khác BEER_FIN (F04)",
+   "signal_type": "confirmation",
+   "investment_question": "Doanh thu/LN từng hãng"
+  },
+  {
+   "id": "financial-comparison",
+   "block_id": "compare",
+   "tab": "mt14",
+   "sub_tab": "listed",
+   "title": "Bảng so sánh sinh lời/định giá, bộ chọn kỳ",
+   "series": "",
+   "unit": "đa dạng",
+   "frequency": "quý/năm",
+   "history": "",
+   "derived": "",
+   "source_files": [
+    "Bia/app/financial-comparison.js"
+   ],
+   "economic_meaning": "id nội bộ không đọc sâu",
+   "signal_type": "confirmation",
+   "investment_question": "Doanh nghiệp nào sinh lời tốt hơn, định giá ra sao"
+  },
+  {
+   "id": "chBeerPlan (tiles)",
+   "block_id": "bia-60",
+   "tab": "mt14",
+   "sub_tab": "listed",
+   "title": "Kế hoạch 2026 và kết quả 9T/2026 của SAB (3 ô chữ)",
+   "series": "chữ cứng",
+   "unit": "tỷ đồng",
+   "frequency": "kỳ",
+   "history": "2026",
+   "derived": "hardcode",
+   "source_files": [
+    "Bia/app/beer-config.js:161",
+    "data/beer/overview/plans.json"
+   ],
+   "economic_meaning": "LNST gồm lợi ích CĐ không kiểm soát (F03)",
+   "signal_type": "confirmation",
+   "investment_question": "Đã đi bao nhiêu so kế hoạch"
+  },
+  {
+   "id": "chBeerPE (+spk-pe)",
+   "block_id": "bia-03",
+   "tab": "mt14",
+   "sub_tab": "listed",
+   "title": "P/E rổ bia theo phiên (thực chất SAB)",
+   "series": "pe",
+   "unit": "lần",
+   "frequency": "phiên (mỗi 5)",
+   "history": "2024-01-02..2026-12-09 (726 phiên)",
+   "derived": "Σvốn hóa/Σ(vốn hóa/PE) của 1 mã",
+   "source_files": [
+    "data/retail-public-data.js blocks.sector_ratio.by_sector.120",
+    "Bia/app/beer-config.js:158"
+   ],
+   "economic_meaning": "Trailing 4Q (F10)",
+   "signal_type": "confirmation",
+   "investment_question": "Thị trường định giá bia ở đâu"
+  },
+  {
+   "id": "valuation-history-chart",
+   "block_id": "val1",
+   "tab": "mt14",
+   "sub_tab": "valuation",
+   "title": "P/E, P/B từng mã theo ngày",
+   "series": "pe, pb 12 mã",
+   "unit": "lần",
+   "frequency": "ngày",
+   "history": "2018-01-02..2026-12-01",
+   "derived": "",
+   "source_files": [
+    "data/valuation-daily/beer.js",
+    "Bia/app/valuation-history-chart.js"
+   ],
+   "economic_meaning": "Ngày 01/12 khác 09/12 ở bia-03",
+   "signal_type": "confirmation",
+   "investment_question": "Rẻ/đắt so lịch sử"
+  },
+  {
+   "id": "peer-valuation (4 chart)",
+   "block_id": "val2",
+   "tab": "mt14",
+   "sub_tab": "valuation",
+   "title": "P/B vs ROE, biên gộp vs ROE, lợi suất LN, bội số dòng tiền",
+   "series": "",
+   "unit": "lần, %",
+   "frequency": "TTM",
+   "history": "2026-12",
+   "derived": "TTM từ BCTC hợp nhất",
+   "source_files": [
+    "Bia/app/peer-valuation.js",
+    "data/company-valuation.json"
+   ],
+   "economic_meaning": "id nội bộ không đọc sâu",
+   "signal_type": "confirmation",
+   "investment_question": "Mã nào rẻ/đắt so với sinh lời"
+  },
+  {
+   "id": "valuation-backtest",
+   "block_id": "val3",
+   "tab": "mt14",
+   "sub_tab": "valuation",
+   "title": "Backtest percentile P/E-chuẩn hóa 60T, bucket, kiểm định",
+   "series": "pe_norm",
+   "unit": "%",
+   "frequency": "tháng",
+   "history": "2017-12..2026-12",
+   "derived": "PIT cấp 2",
+   "source_files": [
+    "data/valuation-backtest/beer.js",
+    "Bia/app/valuation-backtest.js"
+   ],
+   "economic_meaning": "Kết luận Insufficient Evidence",
+   "signal_type": "risk",
+   "investment_question": "Vùng rẻ/đắt có lợi thế thống kê không"
+  },
+  {
+   "id": "sector-consensus",
+   "block_id": "val4",
+   "tab": "mt14",
+   "sub_tab": "valuation",
+   "title": "Khuyến nghị CTCK, giá mục tiêu, kế hoạch",
+   "series": "gmt, upside, plan_lnst26",
+   "unit": "nghìn đồng, %",
+   "frequency": "sự kiện",
+   "history": "180 ngày đến 01/12/2026",
+   "derived": "",
+   "source_files": [
+    "data/consensus-beer.js",
+    "Bia/app/sector-consensus.js"
+   ],
+   "economic_meaning": "pe_fwd null, lnst26f null",
+   "signal_type": "confirmation",
+   "investment_question": "Đồng thuận"
+  },
+  {
+   "id": "beer-news (tiêu điểm, tin, chủ đề)",
+   "block_id": "news",
+   "tab": "mt7",
+   "sub_tab": "-",
+   "title": "Chủ đề nóng: 25 bài, 24 sự kiện, 7 chủ đề",
+   "series": "",
+   "unit": "-",
+   "frequency": "tuần",
+   "history": "đến 28/11/2026",
+   "derived": "",
+   "source_files": [
+    "data/beer/news.json",
+    "Bia/app/beer-news.js"
+   ],
+   "economic_meaning": "Chứa lỗi VAT (F02)",
+   "signal_type": "risk",
+   "investment_question": "Tin nào đổi giả định giá/sản lượng/biên"
+  },
+  {
+   "id": "bia-t1 (thẻ cũ, ẩn dưới of-rest)",
+   "block_id": "bia-t1",
+   "tab": "mt7",
+   "sub_tab": "-",
+   "title": "Thuế TTĐB tăng bậc từ 2027 (3 gạch đầu dòng)",
+   "series": "",
+   "unit": "-",
+   "frequency": "tuần",
+   "history": "-",
+   "derived": "",
+   "source_files": [
+    "Bia/index.html:295-302"
+   ],
+   "economic_meaning": "Chứa lỗi VAT (F02)",
+   "signal_type": "risk",
+   "investment_question": ""
+  },
+  {
+   "id": "chSinTax, beerTimeline, chBeerSabSeg (bia-91)",
+   "block_id": "dead",
+   "tab": "-",
+   "sub_tab": "-",
+   "title": "Khai báo trong PKG.charts / index.html nhưng không có host hoặc không được take",
+   "series": "-",
+   "unit": "%",
+   "frequency": "-",
+   "history": "2026-2031",
+   "derived": "",
+   "source_files": [
+    "Bia/app/beer-config.js:123,149,152",
+    "Bia/index.html:281"
+   ],
+   "economic_meaning": "Không render (F12)",
+   "signal_type": "structural",
+   "investment_question": ""
+  },
+  {
+   "id": "sector-cycle #mt15",
+   "block_id": "cycle",
+   "tab": "mt15",
+   "sub_tab": "cycle",
+   "title": "Chu kỳ ngành: động lượng sản lượng, 7 chỉ báo, kiểm định, backtest",
+   "series": "beer_output yoy3m + 7 chỉ báo",
+   "unit": "nhiều",
+   "frequency": "tháng/quý",
+   "history": "2018-01..2026-11",
+   "derived": "yoy3m, MAD deadband",
+   "source_files": [
+    "data/cycle/beer.json",
+    "data/cycle/beer-research.json",
+    "Bia/app/sector-cycle.js",
+    "scripts/cycle_configs/beer.py"
+   ],
+   "economic_meaning": "mode momentum, không gán 4 pha",
+   "signal_type": "coincident",
+   "investment_question": "Ngành đang tăng tốc hay chậm lại; chi phí có dẫn biên không"
+  }
+ ],
+ "tables": [
+  {
+   "id": "tbl-beer",
+   "tab": "mt2/all",
+   "title": "Sản lượng bia theo tháng + YoY",
+   "note": "nguồn bia-10"
+  },
+  {
+   "id": "tbl-beer-iip",
+   "tab": "mt2/all",
+   "title": "IIP đồ uống/thực phẩm"
+  },
+  {
+   "id": "tbl-beer-cpi",
+   "tab": "mt2/all",
+   "title": "CPI đồ uống và CPI chung"
+  },
+  {
+   "id": "tbl-beer-tourist",
+   "tab": "mt2/all",
+   "title": "Khách quốc tế (triệu lượt) + YoY",
+   "note": "2018-01..2019-05 sai đơn vị (F01); YoY 2019-06 ~ +100.000%"
+  },
+  {
+   "id": "tbl-beer-chmix / chvol / pack / packyoy / packmix",
+   "tab": "mt2/channel",
+   "title": "Bảng chi tiết kênh và chủng loại"
+  },
+  {
+   "id": "tbl-beer-share / sharedonut / slope / treemap / brandchg",
+   "tab": "mt2/share",
+   "title": "Bảng thị phần"
+  },
+  {
+   "id": "tbl-beer-gm",
+   "tab": "mt2/firm",
+   "title": "Biên gộp/ròng theo quý"
+  },
+  {
+   "id": "tbl-beer-rev",
+   "tab": "mt14/listed",
+   "title": "DT/LNST theo quý"
+  },
+  {
+   "id": "tbl-beer-pe",
+   "tab": "mt14/listed",
+   "title": "P/E rổ bia"
+  },
+  {
+   "id": "dtable (beer-input)",
+   "tab": "mt2/input",
+   "title": "Chi tiết dữ liệu từng chart đầu vào",
+   "note": "bảng tháng, năm; chBICost đổi theo chế độ SAB/BHN/cả hai"
+  },
+  {
+   "id": "compare-table (financial-comparison)",
+   "tab": "mt14/listed",
+   "title": "So sánh doanh nghiệp"
+  },
+  {
+   "id": "bia-fin consolidation table",
+   "tab": "mt14/sector",
+   "title": "Bảng mã - nhóm - quan hệ mẹ/con (beer-finance.js:394)"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "hero p",
+   "location": "Bia/index.html:~133",
+   "note": "\"Sản lượng và sức mua quyết định doanh thu; thuế tiêu thụ đặc biệt tăng bậc mỗi năm và giá malt, nhôm quyết định biên.\" Khẳng định biên do malt/nhôm, nhưng kiểm định chu kỳ chưa thấy độ dẫn (F08)"
+  },
+  {
+   "id": "insight chBeerCpi",
+   "location": "Bia/app/beer-config.js:138",
+   "note": "\"Khi CPI nhóm đồ uống tăng nhanh hơn CPI chung, doanh nghiệp đang chuyển được thuế và chi phí vào giá bán.\" cpi_bev vs gm_chg: corr -0,19 lag 2, dấu ngược; nhóm lẫn thuốc lá"
+  },
+  {
+   "id": "insight chBeerTourist",
+   "location": "Bia/app/beer-config.js:141",
+   "note": "\"Khách quốc tế đi vào sản lượng bia qua kênh nhà hàng, quán, nơi giá bán cao hơn kênh siêu thị.\" Không có số on-trade của khách quốc tế; tourists->revenue corr 0,545, p_adj 0,218 (weak)"
+  },
+  {
+   "id": "insight chBIMaltPx",
+   "location": "Bia/app/beer-input.js:drawMaltPx",
+   "note": "\"giá malt đi sau giá lúa mạch vì hợp đồng mua thường chốt trước theo vụ\" gắn cứng giải thích trễ, dù 2023 malt +28,7% (662->852 USD/t) khi lúa mạch -25,9% (225->167)"
+  },
+  {
+   "id": "insight chBIMalt",
+   "location": "Bia/app/beer-input.js:drawMalt",
+   "note": "\"nên giá lúa mạch Úc và tỷ giá USD/VND đi thẳng vào chi phí malt\" nhưng chuỗi lúa mạch dùng là Canada (Winnipeg, PBARLUSDM), không phải Úc"
+  },
+  {
+   "id": "hot topic bia-t1",
+   "location": "Bia/index.html:299-302",
+   "note": "3 gạch: \"Giảm VAT 2% hết hiệu lực 31/12/2026\" cho bia (F02); \"SAB đã tăng giá 3 đợt (T4, T5, T7/2026)\" vs news.json sab: \"đợt tăng tháng 10/2026\""
+  },
+  {
+   "id": "news topics (7)",
+   "location": "data/beer/news.json topics",
+   "note": "sintax, sab, foreign, q3, habeco... có next_check cụ thể; topic q3 khớp số (DT +6%, LNST -11% ~ BEER_FIN 12 mã +5,7%/-11,0%) nhưng ghi \"15 hãng\""
+  },
+  {
+   "id": "cycle no_phase_reason",
+   "location": "data/cycle/beer.json views.all.no_phase_reason",
+   "note": "Giải thích vì sao không gán 4 pha; hợp lý, dựa cơ chế riêng ngành (chính sách, không phải chu kỳ kinh doanh)"
+  }
+ ],
+ "driver_map": {
+  "chain": "Thu nhập + du lịch/ăn ngoài (retail_total, tourists) -> sản lượng (beer_output, IIP) -> giá bán (CPI proxy; chưa có giá bia) -> giá vốn (lúa mạch/malt, nhôm lon, tỷ giá) -> biên gộp (bia-20, bia-fin-margin) -> LNST (bia-06, bia-fin-pnl) -> P/E (bia-03, valuation-*) -> cổ phiếu (SAB 85% vốn hóa rổ)",
+  "demand": [
+   "chBeer(bia-10)",
+   "chBeerIip(bia-11)",
+   "chBeerTourist(bia-13)",
+   "chBDProd/ProdYoY",
+   "chBDCons/PerCap",
+   "chBeerChMix/ChVol (kênh)",
+   "cycle: tourists, retail_total, iip_bev"
+  ],
+  "supply": [
+   "beerPackTiles/PackYoY/PackMix (lon/chai/hơi, 6T)",
+   "chBeerChain (nhà máy, công suất SAB 2023)",
+   "bia-fin-capex/cip"
+  ],
+  "pricing": [
+   "chBeerCpi(bia-12, proxy)",
+   "chBIPrice(bia-i11, minh họa thuế)",
+   "chBeerShare/brand (cơ cấu phân khúc)",
+   "KHOẢNG TRỐNG: chưa có giá bán lẻ/ASP từng hãng"
+  ],
+  "cost": [
+   "chBIRaw",
+   "chBIMaltPx",
+   "chBIMalt/MaltVol",
+   "chBIAlu",
+   "chBIFx",
+   "chBICost",
+   "bia-fin-cost",
+   "chBO1"
+  ],
+  "margin": [
+   "chBeerGM(bia-20)",
+   "bia-fin-margin",
+   "chBO2",
+   "cycle: gm_chg là mục tiêu kiểm định, không phải chỉ báo"
+  ],
+  "utilization": [
+   "KHOẢNG TRỐNG: không có chart công suất/tận dụng; chỉ bia-fin-intensity (capex/khấu hao) gián tiếp"
+  ],
+  "inventory": [
+   "KHOẢNG TRỐNG: không có chart tồn kho kênh/nhà phân phối; chỉ tin chữ (DSC kéo hàng Q4) trong news.json e3; bia-fin-recv/dso gián tiếp"
+  ],
+  "capex": [
+   "bia-fin-capex",
+   "bia-fin-intensity",
+   "bia-fin-cip",
+   "bia-fin-funding"
+  ],
+  "earnings": [
+   "chBeerRev(bia-06)",
+   "chBeerPlan(bia-60)",
+   "bia-fin-pnl/season/breadth",
+   "chBO2"
+  ],
+  "valuation": [
+   "chBeerPE(bia-03)",
+   "valuation-history-chart",
+   "peer-valuation",
+   "valuation-backtest",
+   "sector-consensus"
+  ],
+  "policy": [
+   "policy-monitor rf-pm-root",
+   "bia-i11",
+   "news sintax",
+   "chSinTax/beerTimeline (không render)"
+  ],
+  "gaps": [
+   "Giá bán/ASP bia; tồn kho kênh; công suất; chart đặt chỉ số giá đầu vào cạnh biên gộp (compQ/corr trong beer-input.js:60-63 không còn chart; block bia-i08..i10 vắng)",
+   "Sản lượng tiêu thụ SAB/BHN không có (manual.json status not_found)"
+  ]
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "beer_output (op, điều khiển động lượng)",
+   "source_chart_id": "chBeer / bia-10 + .fsv-heat + spk-beer",
+   "tab": "mt2",
+   "sub_tab": "all",
+   "dataset": "data/retail-public-data.js blocks.macro.series.beer_output == data/raw/cycle/beer/series/beer_output.json",
+   "transformation": "yoy3m = tổng 3 tháng / 3 tháng cùng kỳ - 1; deadband 0,5 x MAD expanding",
+   "frequency": "tháng",
+   "known_lag": "35 ngày (known = +6 ngày tháng sau, bảo thủ)",
+   "expected_relationship": "đồng pha với doanh thu",
+   "historical_evidence": "KHỚP: 2019-06=447,3562; 2023-06=422,7991; 2026-06=472,5096; 2026-11=486,8367, 0 chênh trong mọi tháng có số. Tự tính: corr yoy quý vs rev_yoy SAB+BHN 0,785 (n 27) -> 0,67 (n 18 từ 2022Q2) -> 0,35 (n 15 từ 2023Q1). Không nằm trong validation.items",
+   "limitations": "Chart là mức tháng + bảng nhiệt, không vẽ yoy3m cycle dùng; 2018-03 trống; sản xuất không phải tiêu thụ; 0,79 \"theo sơ bộ của scout\" chỉ nằm ở note"
+  },
+  {
+   "indicator": "tourists",
+   "source_chart_id": "chBeerTourist / bia-13",
+   "tab": "mt2",
+   "sub_tab": "all",
+   "dataset": "retail-public-data.js tourists vs raw tourists.json",
+   "transformation": "yoy3m (mùa vụ)",
+   "frequency": "tháng",
+   "known_lag": "35 ngày",
+   "expected_relationship": "+ với doanh thu (giả thuyết on-trade)",
+   "historical_evidence": "LỆCH ĐƠN VỊ: 2018-01 cycle 1.430.242 lượt vs RP 1,4302 (triệu); 2019-06 cycle 1.185.445 vs RP 1185,445 (nghìn); 16 tháng 2018-01..2019-05 sai bậc x1000 trong RP. revenue_yoy corr 0,545 lag 0 n 27 weak (p_adj 0,218)",
+   "limitations": "Cycle đã chuẩn hóa, chart sai; Covid chi phối; lag chạm biên"
+  },
+  {
+   "indicator": "retail_total",
+   "source_chart_id": "KHÔNG CÓ chart gốc trong Bia",
+   "tab": "-",
+   "sub_tab": "-",
+   "dataset": "retail-public-data.js macro.retail_total (đã nạp nhưng Bia không vẽ); cycle khớp 106/106 tháng",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag": "35 ngày",
+   "expected_relationship": "+ với doanh thu",
+   "historical_evidence": "revenue_yoy 0,705 lag 0 weak (p_adj 0,0014 nhưng CI chạm 0); npat_yoy 0,729 \"supported\" nhưng không bền (robust False)",
+   "limitations": "Proxy danh nghĩa toàn nền KT, gồm lạm phát; người đọc không thấy chuỗi gốc"
+  },
+  {
+   "indicator": "iip_bev",
+   "source_chart_id": "chBeerIip / bia-11 (series IIP sản xuất đồ uống)",
+   "tab": "mt2",
+   "sub_tab": "all",
+   "dataset": "retail-public-data.js macro.iip_bev == raw",
+   "transformation": "level (đã là %YoY)",
+   "frequency": "tháng",
+   "known_lag": "35 ngày",
+   "expected_relationship": "+",
+   "historical_evidence": "KHỚP: 2019-06=10,97; 2023-06=2,1; 2026-10=20,93; 2026-11=23,33. revenue_yoy corr 0,845, npat_yoy 0,741, n 27, supported & bền; gm_chg 0,323 weak",
+   "limitations": "Gồm nước ngọt/rượu; mẫu có Covid; chỉ báo duy nhất supported"
+  },
+  {
+   "indicator": "cpi_bev",
+   "source_chart_id": "chBeerCpi / bia-12 (series CPI đồ uống & thuốc lá)",
+   "tab": "mt2",
+   "sub_tab": "all",
+   "dataset": "retail-public-data.js macro.cpi_bev_yoy == raw cpi_bev",
+   "transformation": "level",
+   "frequency": "tháng",
+   "known_lag": "35 ngày",
+   "expected_relationship": "+ (proxy giá bán)",
+   "historical_evidence": "KHỚP: 2019-06=2,1233; 2023-06=3,2289; 2026-11=4,3044 (CPI chung 3,139). revenue_yoy 0,428 lag 1 weak; gm_chg -0,193 lag 2 dấu ngược",
+   "limitations": "Lẫn thuốc lá; thiếu 2019-03, 2020-03"
+  },
+  {
+   "indicator": "input_barley",
+   "source_chart_id": "chBIRaw (bia-i01) + chBIMaltPx (bia-i02)",
+   "tab": "mt2",
+   "sub_tab": "input",
+   "dataset": "data/beer-input.js prices.barley == raw input_barley",
+   "transformation": "yoy3m; chart: chỉ số 2019=100",
+   "frequency": "tháng",
+   "known_lag": "38 ngày",
+   "expected_relationship": "- với LNST/biên; + doanh thu",
+   "historical_evidence": "KHỚP 106/106: 2019-06=125,3735; 2023-06=175,4762; 2026-10=125,7479. gm_chg corr -0,258 lag 0 (chạm biên) weak; npat_yoy +0,039 dấu ngược",
+   "limitations": "Canada Winnipeg feed-barley, không phải lúa mạch nấu malt (Úc ~59% nhập malt); kiểm định không thấy trễ 2-3 quý"
+  },
+  {
+   "indicator": "input_aluminum",
+   "source_chart_id": "chBIAlu (bia-i05) series \"Nhôm theo USD\"",
+   "tab": "mt2",
+   "sub_tab": "input",
+   "dataset": "data/beer-input.js prices.aluminum == raw",
+   "transformation": "yoy3m USD (chart còn chỉ số quy VND)",
+   "frequency": "tháng",
+   "known_lag": "38 ngày",
+   "expected_relationship": "- với biên",
+   "historical_evidence": "KHỚP: 2019-06=1755,95; 2023-06=2184,7536; 2026-10=3060,8809. gm_chg corr -0,157 lag 0 weak",
+   "limitations": "Chart có thêm chuỗi VND, cycle chỉ USD; chi phí lon gồm phí gia công; không coi độc lập với barley/usdvnd"
+  },
+  {
+   "indicator": "usdvnd",
+   "source_chart_id": "chBIFx (bia-i06) + chBIAlu series VND",
+   "tab": "mt2",
+   "sub_tab": "input",
+   "dataset": "data/beer-input.js prices.usdvnd == raw",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag": "1 ngày",
+   "expected_relationship": "- với biên",
+   "historical_evidence": "KHỚP 107/107: 2023-06=23726,68; 2026-10=25634,77. gm_chg +0,247 lag 6 dấu ngược; revenue_yoy -0,217 dấu ngược",
+   "limitations": "Tác động đồng thời lên giá bán và giá vốn"
+  },
+  {
+   "indicator": "rev / gm / npat composite SAB+BHN (mục tiêu)",
+   "source_chart_id": "KHÔNG có chart composite; từng mã: chBeerGM (bia-20), chBeerRev (bia-06)",
+   "tab": "mt2/firm, mt14/listed",
+   "sub_tab": "-",
+   "dataset": "data/beer-financials.json (VNDirect) -> views.all.fin; chart dùng data/company-quarterly.json (Stock Analysis)",
+   "transformation": "Σ mã SAB+BHN; gm = gross/revenue",
+   "frequency": "quý",
+   "known_lag": "30 ngày (ngày báo cáo/hạn luật định)",
+   "expected_relationship": "mục tiêu, không phải chỉ báo",
+   "historical_evidence": "Cycle 2025Q3 DT 8.944,0 = 6.436,578 + 2.507,41 (khớp); GM 34,94% khớp. LNST Q4 khác nguồn: SAB Q4/2025 1062,389 (cycle) vs 931,36 (bia-06/bia-20)",
+   "limitations": "n=2 mã; 31 quý; hai nguồn BCTC khác nhau (F04)"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F01",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/retail-public-data.js macro.series.tourists; scripts/build_sector_public.py:76; Bia/app/beer-config.js:140",
+   "problem": "16 bản ghi 2018-01..2019-05 của chuỗi Khách quốc tế ở đơn vị triệu lượt (1,3-1,5) còn từ 2019-06 là nghìn lượt (1.185,445...); metadata khai \"nghìn lượt\" hệ số 0,001. Chart bia-13 chia thêm 1000 nên 16 tháng đầu hiển thị ~0,00 triệu lượt và YoY bảng 2019-06 so 2018-06 thành ~+100.000%.",
+   "evidence": "tourists 2019-05=1,3267; 2019-06=1185,445; cycle raw tourists.json 2018-01=1.430.242 lượt (đã chuẩn hóa, có ghi chú \"Chuẩn hóa nghìn -> lượt trước 2019-06\")",
+   "fix": "Chuẩn hóa trong build_sector_public.py (x1000 cho giá trị <10 trước 2019-06, hoặc dùng lại bước chuẩn hóa của cycle) rồi dựng lại retail-public-data; chart/UI không đổi. Chuỗi cũng dùng ở các trang họ Bán lẻ khác.",
+   "auto_fixable": true,
+   "files": [
+    "scripts/build_sector_public.py",
+    "data/retail-public-data.js",
+    "data/retail-public-data.json"
+   ]
+  },
+  {
+   "id": "F02",
+   "severity": "P0",
+   "category": "economic_logic",
+   "location": "data/beer/news.json (events e1, topics sintax); Bia/index.html:299-302 (thẻ bia-t1); Bia/app/beer-config.js:155 (beerTimeline, không render)",
+   "problem": "Nhiều chỗ coi \"hết giảm 2% VAT 31/12/2026\" là catalyst cho bia (\"Hai thay đổi thuế cùng rơi vào đầu năm 2027: TTĐB bia +5 điểm % và VAT có thể quay lại 10%\"; \"Giảm 2% VAT hết hiệu lực 31/12/2026\"; timeline \"who: Cả ngành, v: Giá bán cuối cùng\"). Chính repo ghi bia (hàng chịu TTĐB) KHÔNG thuộc diện giảm.",
+   "evidence": "data/beer/policy/exposure.json:63-110: vat-cut mọi phân khúc applicable_scope \"none\", \"Hàng chịu thuế TTĐB không được giảm (NQ 204/2025)\"; data/beer/input/tax_scenario.json vat.rate 10, nguồn \"hàng chịu thuế TTĐB (gồm bia) không thuộc diện giảm 2%\"; chBIPrice dùng VAT 10% cố định 2026-2031",
+   "fix": "Sửa văn bản: hết giảm VAT không phải catalyst của bia (bia đã 10%); chỉ giữ bậc TTĐB 70% từ 1/1/2027. Sửa news.json rồi chạy build_beer_news.py; sửa bia-t1 và dòng timeline.",
+   "auto_fixable": true,
+   "files": [
+    "data/beer/news.json",
+    "data/beer-news.js",
+    "Bia/index.html",
+    "Bia/app/beer-config.js"
+   ]
+  },
+  {
+   "id": "F03",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Bia/app/beer-config.js:161 (chBeerPlan); data/beer/overview/plans.json",
+   "problem": "Ô \"Kết quả 9T/2026 SAB 3.761 tỷ LNST, +8,9%, 76% kế hoạch\" là LNST gồm lợi ích cổ đông không kiểm soát, trong khi biên ròng bia-20/spk-nm-sab, P/E và cycle dùng LNST cổ đông mẹ. Số là chữ cứng dù plans.json ghi \"không nhập tay: trang đọc BEER_FIN\"; chú thích nói \"khớp BCTC\" mà không nói là LNST gộp.",
+   "evidence": "data/beer-financials.json SAB 2026Q1-Q3: npat 1245,444+1243,323+1271,818=3.760,6 (+8,9% so 3.454,0); npat_parent 1184,838+1166,782+1232,263=3.583,9 (+6,6% so 3.361,2; 72,6% của 4.937). Biên ròng 9T 18,8% (gộp) vs 17,9% (mẹ). Cơ sở kế hoạch 4.937 không ghi hợp nhất hay mẹ",
+   "fix": "Ghi rõ \"LNST (gồm CĐ không kiểm soát)\" và thêm số cổ đông mẹ 3.584 tỷ (+6,6%); đọc số từ BEER_FIN thay vì chữ cứng để khỏi lỗi thời khi có Q4/2026 (cuối 01/2027).",
+   "auto_fixable": true,
+   "files": [
+    "Bia/app/beer-config.js"
+   ]
+  },
+  {
+   "id": "F04",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/company-quarterly.json (SAB, BHN, SMB, HAD source \"sa\") vs data/beer-financials.json (VNDirect); Bia/app/pkg-dashboard.js:81-99",
+   "problem": "Hai nguồn BCTC quý cho cùng chỉ tiêu \"LNST cổ đông mẹ\" khác nhau ở mọi quý 4. Nhãn nguồn bia-20/bia-06 ghi \"VNDirect finfo\" nhưng dữ liệu từng mã là Stock Analysis.",
+   "evidence": "SAB Q4/2025 1.062,389 (BEER_FIN, cycle, P/E) vs 931,36 (bia-06/bia-20): -12,3%; Q4/2024 965,459 vs 842,918 (-12,7%); Q4/2021 1.313,7 vs 1.199,4. BHN Q4/2021 +9,7 vs -37,7 (đổi dấu), Q4/2022 +55,9 vs -11,4; BHN doanh thu 7 quý lệch (Q4/2025 2.203,148 vs 2.218,563). Doanh thu/LN gộp SAB trùng 0 lệch",
+   "fix": "Thống nhất một nguồn cho 4 mã (ưu tiên BEER_FIN đã dùng cho P/E, cycle, tab Tài chính) hoặc ghi chú nguồn từng chart; đối soát LNST năm với BCTC kiểm toán.",
+   "auto_fixable": false,
+   "files": [
+    "data/company-quarterly.json",
+    "Bia/app/pkg-shim.js",
+    "scripts/update_company_comparison.py"
+   ]
+  },
+  {
+   "id": "F05",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/beer/demand/production.json; chart bia-m05/m06 (beer-demand.js) vs bia-10",
+   "problem": "Sản lượng bia cả năm (nso_widata) lệch tổng 12 tháng của chuỗi tháng NSO trên cùng trang, lớn nhất năm 2022.",
+   "evidence": "2022: 4.765,45 (năm) vs 5.055,0 (cộng tháng RETAIL_PUBLIC; RESEARCH.md ghi 5,06) = -5,7%; YoY 2023 -4,9% (năm) vs -10,4% (tháng); 2025: 4.601,87 vs 4.625,0; 2019: 5.096,78 vs 5.090,2; 2018: 4.624,79 vs 4.210,7 (thiếu T3). \"Về lại đỉnh 2019?\" cho 93,5% (năm 2022) hay 99,2% (tháng)",
+   "fix": "Đối soát nguồn năm (WiData) với NSO tháng; chọn một cơ sở hoặc ghi chú lệch; không để hai chart cùng chỉ tiêu cho hai con số.",
+   "auto_fixable": false,
+   "files": [
+    "data/beer/demand/production.json",
+    "scripts/build_beer_demand.py"
+   ]
+  },
+  {
+   "id": "F06",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/cycle/beer.json validation; scripts/cycle_configs/beer.py (note beer_output)",
+   "problem": "Kết luận \"sản lượng đồng pha với doanh thu, tương quan 0,79\" và iip_bev \"supported\" bị Covid chi phối, không có cửa sổ ngoài Covid; 0,79 \"theo sơ bộ của scout\" không nằm trong validation.items (beer_output là chuỗi điều khiển nhưng không được kiểm định).",
+   "evidence": "Tự tính từ views.all.op/fin: corr yoy quý beer_output vs rev_yoy SAB+BHN = 0,785 (n 27, từ 2020Q1) -> 0,67 (n 18, từ 2022Q2) -> 0,35 (n 15, từ 2023Q1). Validation n=27 quý, 3 supported / 21 mục, 1 không bền",
+   "fix": "Thêm kiểm định beer_output và báo thêm mẫu ngoài Covid (ghi hạn chế n nhỏ); đổi diễn đạt \"đồng pha mạnh\" thành \"mạnh trong giai đoạn Covid, yếu từ 2023\".",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/beer.py",
+    "scripts/sector_cycle_build.py"
+   ]
+  },
+  {
+   "id": "F07",
+   "severity": "P1",
+   "category": "integration",
+   "location": "data/cycle/beer.json indicators[]; Bia/app/sector-cycle.js",
+   "problem": "Không chỉ báo nào có trường chart gốc/liên kết sang Bức tranh ngành; retail_total không có chart; chuỗi composite SAB+BHN (rev, gm, npat) cycle kiểm định không có chart tương ứng (Bức tranh chỉ có từng mã hoặc 12 mã cộng gộp). Người đọc không đối chiếu được.",
+   "evidence": "Tìm retail_total trong beer-config.js: 0 chart (chỉ nằm trong RETAIL_PUBLIC). 6/7 chỉ báo có chart cùng dữ liệu (khớp số); tourists lệch đơn vị; barley/aluminum khác cách trình bày",
+   "fix": "Thêm source_chart_id/anchor (#rf-q-output, #rf-q-in-raw...) vào config chỉ báo và hiển thị link ở tab Chu kỳ; bổ sung chart retail_total ở sub-tab Toàn ngành (thêm, không bỏ).",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/beer.py",
+    "Bia/app/sector-cycle.js",
+    "Bia/app/beer-config.js"
+   ]
+  },
+  {
+   "id": "F08",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "scripts/cycle_configs/beer.py drivers d_cost/d_margin; data/cycle/beer.json; Bia/index.html hero",
+   "problem": "Chuỗi \"giá vốn trễ 2-3 quý do mua kỳ hạn\" và \"đầu vào quyết định biên\" được khẳng định, nhưng kiểm định không thấy độ dẫn; d_margin gắn input_barley/aluminum dù đều weak.",
+   "evidence": "gm_chg: barley corr -0,258 lag 0 p_adj 1; aluminum -0,157 lag 0; usdvnd +0,247 lag 6 dấu ngược; barley->npat_yoy +0,039 dấu ngược; notes cycle thừa nhận \"chưa kiểm chứng được độ dẫn biên\" nhưng driver text vẫn khẳng định",
+   "fix": "Đổi driver d_cost/d_margin và hero thành giả thuyết cần kiểm; hiển thị verdict bên cạnh. Đặt chỉ số giá đầu vào cạnh biên gộp (F13).",
+   "auto_fixable": true,
+   "files": [
+    "scripts/cycle_configs/beer.py",
+    "data/cycle/beer.json",
+    "Bia/index.html"
+   ]
+  },
+  {
+   "id": "F09",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "Bia/app/beer-input.js drawMaltPx, drawMalt; beer-config.js:138,141",
+   "problem": "Insight nhân quả thiếu bằng chứng: (a) malt trễ vì hợp đồng chốt trước nhưng 2023 malt +28,7% khi lúa mạch -25,9%; (b) \"giá lúa mạch Úc\" trong khi chuỗi là Canada Winnipeg (feed barley); (c) CPI đồ uống > CPI chung => \"chuyển được thuế và chi phí\" dù CPI lẫn thuốc lá và kiểm định sai dấu; (d) khách quốc tế => on-trade giá cao hơn, không có số.",
+   "evidence": "malt unit 2022 662, 2023 852 USD/t; barley TB 2022 225,2, 2023 166,9; nhập malt từ Úc 147,3/249,7 triệu USD 2023; cpi_bev->gm_chg -0,193; tourists->revenue p_adj 0,218",
+   "fix": "Sửa câu thành mô tả thận trọng, nêu chuỗi proxy (Canada, feed barley, malt gồm freight/chế biến); thêm \"chưa kiểm chứng\".",
+   "auto_fixable": true,
+   "files": [
+    "Bia/app/beer-input.js",
+    "Bia/app/beer-config.js"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/retail-public-data.js sector_ratio.by_sector.120; Bia/app/beer-config.js:35,158; index.html:265",
+   "problem": "\"P/E rổ bia\" (KPI spk-pe và bia-03) thực chất là P/E của một mã SAB; chuỗi chỉ từ 2024-01-02 dù data/valuation-daily/beer.js có P/E SAB từ 2018. Không có mốc trung vị 5 năm (SAB 17,5 vs 12,16 hiện tại) cùng chart.",
+   "evidence": "members [\"SAB\"], 726 bản ghi, 12,1596 ngày 2026-12-09; company-valuation SAB pe 12,16 median5 17,5 (n 1239); backtest ghi SAB = 85% vốn hóa; BHN pe 11,27 median5 22,71. TTM LNST mẹ SAB 4.646,3 -> 56.496,9/4.646,3 = 12,16 (khớp)",
+   "fix": "Đổi nhãn thành \"P/E SAB (đại diện ngành)\" và dẫn median5 từ COMPANY_VALUATION; có thể mở rộng chuỗi bằng dữ liệu daily sẵn có.",
+   "auto_fixable": true,
+   "files": [
+    "Bia/app/beer-config.js",
+    "Bia/index.html"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "P1",
+   "category": "viz",
+   "location": "Bia/app/pkg-dashboard.js:82,92 (c.quarters||12) cho chBeerGM, chBeerRev",
+   "problem": "Hai chart quý chỉ vẽ 12 quý gần nhất (Q4/2023-Q3/2026) dù COMPANY_QUARTERLY có 23 quý (từ Q1/2021) và BEER_FIN 31 quý (từ 2019Q1): không thấy Covid, Nghị định 100, đáy biên 2024.",
+   "evidence": "23 quý trong company-quarterly.json; RESEARCH.md: biên gộp SAB+BHN 27,9% Q1/2024 -> 35,8% Q4/2025",
+   "fix": "Đặt quarters: 23 trong cấu hình hai chart (không bỏ series); cần QA hiển thị.",
+   "auto_fixable": false,
+   "files": [
+    "Bia/app/beer-config.js"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "P2",
+   "category": "integration",
+   "location": "Bia/app/beer-config.js:128,166; beer-market.js:319; beer-config.js:18",
+   "problem": "Liên kết #rf-q-sintax không có phần tử đích (chính sách chuyển sang Policy Monitor); chSinTax, beerTimeline có trong PKG.charts nhưng không có host/không được take; \"wide\" liệt kê bia-52/53 không tồn tại; bia-91 (chBeerSabSeg) có thẻ trong index.html nhưng không nằm trong tree.",
+   "evidence": "grep rf-q-sintax: chỉ là href; grep chSinTax/beerTimeline trong index.html: 0",
+   "fix": "Trỏ link tới ?sub=policy#mt2; dọn khai báo chết sau khi chủ trang xác nhận (không xóa nội dung khi chưa xác nhận).",
+   "auto_fixable": false,
+   "files": [
+    "Bia/app/beer-config.js",
+    "Bia/app/beer-market.js"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "P1",
+   "category": "investment_insight",
+   "location": "Bia/app/beer-input.js:57-63 (basketQ, compQ, gmQ, corr)",
+   "problem": "Hàm dựng chỉ số giá đầu vào tổng hợp và tương quan với biên gộp còn trong mã nhưng không có chart (block bia-i08..i10 vắng): mối liên hệ chi phí đầu vào -> biên gộp, trọng tâm luận điểm ngành, chưa được nhìn thấy trực tiếp.",
+   "evidence": "compQ/corr/gmQ không được gọi trong BLOCKS (chỉ bia-i01..i07, i11)",
+   "fix": "Thêm chart/overlay chỉ số giá đầu vào (barley, nhôm VND, gạo) cạnh biên gộp SAB, BHN theo quý, kèm hạn chế n nhỏ (thêm, không đụng chart cũ).",
+   "auto_fixable": false,
+   "files": [
+    "Bia/app/beer-input.js",
+    "Bia/app/beer-config.js"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "P2",
+   "category": "economic_logic",
+   "location": "Bia/index.html:299-302; data/beer/news.json topic sab",
+   "problem": "Thẻ bia-t1 và ô 9T/2026 nêu biên gộp 38% (+2,8 điểm) và LNST 9T +8,9% mà không nêu quý 3/2026 xấu đi: LNST mẹ SAB+BHN -11,1% YoY dù DT +6,3%, biên gộp +0,8 điểm. Hai nguồn mô tả khác nhau số đợt tăng giá (3 đợt T4/T5/T7 vs \"đợt tăng tháng 10/2026\").",
+   "evidence": "cycle fin 2026Q3: rev_yoy 0,0626, npat_yoy -0,1108; SAB Q3: thu nhập khác 132,9 -> 17,6, chi phí bán hàng 981,3 -> 1.077,5 (+9,8% so DT +3,9%), PBT -7,1%",
+   "fix": "Thêm dòng Q3/2026 vào thẻ chủ đề (news.json đã có topic q3); thống nhất số đợt tăng giá.",
+   "auto_fixable": true,
+   "files": [
+    "Bia/index.html",
+    "data/beer/news.json"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "P2",
+   "category": "investment_insight",
+   "location": "data/consensus-beer.js; data/company-valuation.json",
+   "problem": "Chỉ có P/E trailing; không có forward P/E (pe_fwd, lnst26f null). Ngày định giá lệch giữa tab: consensus 01/12 (SAB 44,5; P/E 12,28) vs bia-03/peer 09/12 (44,05; 12,16).",
+   "evidence": "consensus-beer.js SAB: lnst26f null, pe_fwd null, plan_lnst26 4.937; vốn hóa 56.496,9/4.937 = 11,4 lần (tự tính theo kế hoạch)",
+   "fix": "Hiển thị P/E theo kế hoạch ĐHĐCĐ và theo DSC 4.744 (news e3) kèm cờ \"dự phóng\"; ghi ngày định giá ở mỗi khối.",
+   "auto_fixable": false,
+   "files": [
+    "Bia/app/sector-consensus.js"
+   ]
+  },
+  {
+   "id": "F16",
+   "severity": "P2",
+   "category": "investment_insight",
+   "location": "data/sector-assessment/beer.json",
+   "problem": "Khối Đánh giá ngành/Catalyst trống (status illustration, score null, theses [], catalysts []); trang không có catalyst có ngày và điều kiện kiểm chứng ngoài news.json.",
+   "evidence": "beer.json: \"theses\": [], \"catalysts\": []",
+   "fix": "Điền từ các next_check đã có trong news.json (giá bán lẻ T1/2027, sản lượng T1-2/2027, BCTC Q4/2026, bậc TTĐB 70%).",
+   "auto_fixable": false,
+   "files": [
+    "data/sector-assessment/beer.json"
+   ]
+  },
+  {
+   "id": "F17",
+   "severity": "P2",
+   "category": "data_consistency",
+   "location": "data/beer/input/malt_imports.json; data/beer/market/sources.json",
+   "problem": "Số nhập malt và HS 2203 dừng 2023, kênh/thị phần dừng 2024; Euromonitor số lít qua bản scribd, chưa đối chiếu số tuyệt đối. Ba định nghĩa tổng 2022: Euromonitor tiêu thụ 4.809 vs NSO sản xuất 5.055 vs Kirin 5.280.",
+   "evidence": "sources.json euro_2025_t5: \"số lít tuyệt đối chưa đối chiếu được bản đầy đủ\"; channel_volume 2021 3.637,4 so NSO 4.514,2",
+   "fix": "Giữ nhãn giới hạn hiện có; thêm dòng đối chiếu ba định nghĩa ở bia-70/71, bia-m01.",
+   "auto_fixable": false,
+   "files": [
+    "data/beer/market/sources.json"
+   ]
+  },
+  {
+   "id": "F18",
+   "severity": "P2",
+   "category": "quant",
+   "location": "data/cycle/beer.json config; data/valuation-backtest/beer.js",
+   "problem": "Giới hạn đã khai báo nhưng cần nhắc ở chỗ hiển thị: known NSO +6 ngày (look-ahead nhẹ), số hiệu chỉnh mới nhất; rổ SAB 85% vốn hóa, chưa đo survivorship, PIT cấp 2; pe_norm percentile chỉ 46 tháng, Insufficient Evidence, không có OOS.",
+   "evidence": "evidence.class \"Insufficient Evidence\"; sample_attrition split train/validation/test 0; survivorship.rows []",
+   "fix": "Giữ nguyên; bảo đảm tab Chu kỳ và Định giá cùng hiển thị cảnh báo \"không phải bằng chứng dự báo\".",
+   "auto_fixable": false,
+   "files": []
+  }
+ ],
+ "content_candidates": [
+  {
+   "id": "CC1",
+   "target": "insight chBIRaw/chBIAlu/chBIFx (beer-input.js drawRaw, drawAlu, drawFx)",
+   "reason": "Chỉ đọc lại giá trị đã có trong chart và bảng chi tiết (chỉ số, % YoY)"
+  },
+  {
+   "id": "CC2",
+   "target": "beerThesis facts (beer-market.js:304-322)",
+   "reason": "Lặp số của bia-70/77/80/74 ngay trên cùng sub-tab; giữ phần Tác động và Cần kiểm"
+  },
+  {
+   "id": "CC3",
+   "target": "insight chBeerRev, chBeerPE, chBeerGM (beer-config.js:144-159)",
+   "reason": "Câu chung \"Kiểm tiếp quý I/2027...\" lặp ở mọi chart và news next_check"
+  },
+  {
+   "id": "CC4",
+   "target": "bia-t1 3 gạch (index.html:299)",
+   "reason": "Trùng topic sintax trong news.json và policy monitor"
+  },
+  {
+   "id": "CC5",
+   "target": "chBeerPlan 3 ô",
+   "reason": "Số cứng lặp bảng so sánh kế hoạch/kết quả (financial-comparison) và BEER_FIN"
+  },
+  {
+   "id": "CC6",
+   "target": "cycle no_phase_reason + notes (beer.json)",
+   "reason": "Cùng nội dung ở mode_reason, notes, RESEARCH.md"
+  }
+ ],
+ "review_list": [
+  "chBeerChain (bia-01) và chBeerSabSeg (bia-91: 97% trung cấp/3% cao cấp năm 2023, chỉ SAB): số nhà máy/công suất/phân loại thương hiệu \"FinSuccess phân loại sơ bộ\" chưa đối chiếu; bia-91 không nằm trong tree",
+  "beerPackTiles/bia-75: 6T/2025 suy ngược từ yoy_pct làm tròn, sai số nhỏ; chưa kiểm cách ghép",
+  "peer-valuation (4 chart), valuation-history-chart, financial-comparison, bia-fin-* (22 thẻ): chỉ đọc cấu trúc, chưa đọc từng công thức, chưa render",
+  "Policy Monitor 62 thông số, 25 mốc: chỉ kiểm nhất quán VAT/TTĐB; chưa đối chiếu từng văn bản",
+  "Euromonitor qua scribd (sources.json euro_2025_t5): chất lượng nguồn",
+  "Kế hoạch BHN LNST 234,4 tỷ (bài không ghi hợp nhất/mẹ) so thực tế 9T mẹ 475,1 (BEER_FIN): kế hoạch có thể đã lỗi thời",
+  "chBeerSlope: off-trade 2020/2025 trộn với thị phần tổng đến 2024; chưa rõ người đọc có hiểu khác kỳ",
+  "Fin row phase \"contraction\"/regime \"down\" (cycle fin 2026Q3) trong khi view no_phase: chưa xác nhận có hiển thị",
+  "Số liệu \"SAB tăng giá 3 đợt (T4,T5,T7)\" vs \"tháng 10/2026\": chưa xác minh được từ repo"
+ ],
+ "limitations": [
+  "Phân tích tĩnh trên mã nguồn và dữ liệu repo; yêu cầu chạy máy chủ cục bộ để render bị từ chối nên không xác nhận chart thực sự vẽ ra gì, thứ tự hay sub-tab ẩn (of-rest).",
+  "ID chart của peer-valuation, valuation-history, consensus, financial-comparison, bia-fin-* ghi theo nhóm, không phải id DOM đã xác nhận.",
+  "Nhận định VAT dựa vào dữ liệu policy/tax_scenario của chính repo (NQ 204/2025); không tra văn bản gốc.",
+  "Tương quan tự tính (0,785/0,67/0,35) dùng yoy quý của chuỗi trong data/cycle/beer.json, không thay builder kiểm định.",
+  "Không so với BCTC kiểm toán; hai nguồn LNST Q4 lệch chưa biết nguồn nào đúng."
+ ],
+ "scorecard_before": {
+  "data_consistency": {
+   "score": 10,
+   "max": 20,
+   "reason": "Cycle và Bức tranh khớp tuyệt đối ở 7/7 chuỗi tháng và DT/LN gộp; nhưng đơn vị tourists lẫn bậc, sản lượng năm lệch tháng 5,7% (2022), LNST Q4 lệch 9-13% giữa hai nguồn, VAT mâu thuẫn, số cứng 9T"
+  },
+  "economic_logic": {
+   "score": 13,
+   "max": 20,
+   "reason": "Config trung thực (no_phase, hướng chi phí theo từng mục tiêu, ghi thiếu giá bia); nhưng khẳng định trễ 2-3 quý và \"đầu vào quyết định biên\" trái kiểm định; insight nhân quả thiếu bằng chứng"
+  },
+  "investment_insight": {
+   "score": 11,
+   "max": 20,
+   "reason": "Chuỗi kênh/thị phần/chi phí/thuế phong phú; thiếu giá/ASP, tồn kho kênh, công suất, forward P/E, overlay chi phí-biên; catalyst và đánh giá trống; Q3/2026 giảm LN chưa nổi bật"
+  },
+  "integration": {
+   "score": 8,
+   "max": 20,
+   "reason": "Số liệu giống hệt nhưng không có liên kết chỉ báo -> chart, retail_total không chart gốc, composite SAB+BHN không có chart, tourists lệch đơn vị"
+  },
+  "quant": {
+   "score": 6,
+   "max": 10,
+   "reason": "yoy3m, deadband MAD, Holm, bootstrap khối, known date; nhưng n=27 chi phối bởi Covid, beer_output không kiểm định, backtest Insufficient Evidence (đã trung thực)"
+  },
+  "viz": {
+   "score": 3,
+   "max": 5,
+   "reason": "Giữ khung FISC, nhãn đơn vị rõ; hai chart quý cắt 12 quý, nhãn \"rổ\" sai thực chất"
+  },
+  "crosstab": {
+   "score": 3,
+   "max": 5,
+   "reason": "Chính sách, news, tab tài chính liên kết; nhưng link #rf-q-sintax gãy, ngày định giá lệch, hai nguồn LNST"
+  },
+  "total": 54
+ }
+}

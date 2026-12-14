@@ -1,0 +1,1644 @@
+{
+ "page": "Det-may",
+ "cycle_key": "textile",
+ "asof": "2026-12-10",
+ "tabs": [
+  "mt1 Tổng quan ngành (00 Bản đồ, 02 Triển vọng)",
+  "mt2 Bức tranh ngành (01 Toàn ngành, 02 Sợi & xơ, 03 Dệt nhuộm - May, 04 Thị trường & nhãn hàng, 05 Chính sách)",
+  "mt14 Tài chính ngành (01 Tài chính ngành, 02 Doanh nghiệp niêm yết, 03 Định giá)",
+  "mt7 Chủ đề nóng",
+  "mt15 Chu kỳ ngành (01-06)"
+ ],
+ "charts": [
+  {
+   "id": "tovChain (dm-44)",
+   "tab": "mt1",
+   "sub_tab": "00 Bản đồ ngành",
+   "title": "Chuỗi giá trị ngành dệt may",
+   "series": "Sơ đồ khung: nguyên liệu - kéo sợi - dệt nhuộm - may - phân phối, nhập/xuất",
+   "unit": "n/a",
+   "freq": "tĩnh",
+   "history": "n/a",
+   "derived": "không",
+   "source_files": "data/textile/overview.json (chain)",
+   "economic_meaning": "Vị trí từng khâu và dòng nhập/xuất",
+   "investment_question": "Biến nào quyết định biên từng khâu?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "tovTrade (dm-45)",
+   "tab": "mt1",
+   "sub_tab": "00 Bản đồ ngành",
+   "title": "Cấu trúc xuất nhập khẩu",
+   "series": "Chưa đọc dữ liệu chi tiết",
+   "unit": "n/a",
+   "freq": "tháng",
+   "history": "chưa kiểm",
+   "derived": "chưa kiểm",
+   "source_files": "data/textile/trade.json; data/textile-overview.js",
+   "economic_meaning": "Cơ cấu thương mại",
+   "investment_question": "Ngành phụ thuộc thị trường/nguyên liệu nhập nào?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "tovExposure (dm-46)",
+   "tab": "mt1",
+   "sub_tab": "00 Bản đồ ngành",
+   "title": "Vị trí DN niêm yết trong chuỗi giá trị",
+   "series": "Mã niêm yết theo khâu",
+   "unit": "n/a",
+   "freq": "quý",
+   "history": "n/a",
+   "derived": "không",
+   "source_files": "data/textile/overview.json (exposure)",
+   "economic_meaning": "Mã nào đại diện khâu nào",
+   "investment_question": "Mã nào hưởng lợi khi khâu X tốt lên?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "tovModels (dm-47)",
+   "tab": "mt1",
+   "sub_tab": "00 Bản đồ ngành",
+   "title": "Các mô hình kinh doanh may mặc (CMT/FOB/ODM/OBM)",
+   "series": "Ma trận mô hình x công đoạn",
+   "unit": "n/a",
+   "freq": "tĩnh",
+   "history": "n/a",
+   "derived": "không",
+   "source_files": "data/textile/overview.json (models)",
+   "economic_meaning": "Mô hình quyết định biên và rủi ro thuế",
+   "investment_question": "Mã nào có biên bền hơn?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "dm-02 (text)",
+   "tab": "mt1",
+   "sub_tab": "02 Triển vọng",
+   "title": "Vị trí trong chu kỳ (khối chữ AI 28/10/2026)",
+   "series": "3 đoạn: xuất khẩu 9T, thuế Mỹ, chi phí",
+   "unit": "tỷ USD, %",
+   "freq": "tĩnh",
+   "history": "9T/2026",
+   "derived": "không - số gõ tay",
+   "source_files": "Det-may/index.html:172-180",
+   "economic_meaning": "Tóm tắt pha",
+   "investment_question": "Ngành đang ở pha nào?",
+   "signal_type": "risk/structural"
+  },
+  {
+   "id": "chSectorVal (dm-13)",
+   "tab": "mt14",
+   "sub_tab": "02 Doanh nghiệp niêm yết (cuối)",
+   "title": "P/E hai phân ngành dệt may theo phiên",
+   "series": "P/E phân ngành May (TCM,TNG,MSH,GIL) và Sợi (STK,ADS); P/B ở bảng",
+   "unit": "lần",
+   "freq": "phiên (mỗi 5 phiên)",
+   "history": "2024-01-02..2026-12-09 (726 phiên)",
+   "derived": "P/E=Σvốn hóa/Σ(vốn hóa/P/E) VNDirect, trailing",
+   "source_files": "data/textile-public-data.json blocks.sector_ratio.by_sector[204,207]",
+   "economic_meaning": "Mức định giá trailing so với chính nó",
+   "investment_question": "Rổ đang rẻ/đắt so với 3 năm gần nhất?",
+   "signal_type": "coincident (định giá)",
+   "note": "May 5,18 lần ngày 09/12/2026 so 14,2 lần ngày 02/01/2024; rổ May gồm GIL (hỗn hợp BĐS KCN)"
+  },
+  {
+   "id": "chExport (dm-04) [ẩn]",
+   "tab": "mt2",
+   "sub_tab": "01 Toàn ngành (đã gộp vào dm-42; thẻ ở details.of-rest)",
+   "title": "Xuất khẩu hàng dệt may theo tháng",
+   "series": "exp_textile",
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2019-01..2026-11 (95 tháng)",
+   "derived": "không",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity) exp_textile",
+   "economic_meaning": "Doanh thu xuất khẩu danh nghĩa",
+   "investment_question": "Cầu ngoại đang tăng hay giảm?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "txAnnual (dm-42)",
+   "tab": "mt2",
+   "sub_tab": "01 Toàn ngành",
+   "title": "Kim ngạch xuất khẩu hàng dệt, may (tháng/quý/năm/lũy kế)",
+   "series": "Năm 2010-2025 + ytd 10T/2026",
+   "unit": "tỷ USD",
+   "freq": "năm + tháng",
+   "history": "2010-2025; ytd 10T/2026",
+   "derived": "đổi triệu USD sang tỷ; lũy kế",
+   "source_files": "data/textile-export.js (TEXTILE_EXPORT.annual), data/textile-fdi-export.js ytd, textile-public-data exp_textile",
+   "economic_meaning": "Quy mô và tăng trưởng xuất khẩu",
+   "investment_question": "Xuất khẩu tăng bao nhiêu?",
+   "signal_type": "coincident",
+   "note": "Năm 2025 = 39.635,0 khớp tổng 12 tháng exp_textile (39.634,96); ytd 10T/2026 33.735,2 lệch 71 triệu so tổng tháng 33.664,2"
+  },
+  {
+   "id": "txSeason (dm-53)",
+   "tab": "mt2",
+   "sub_tab": "01 Toàn ngành",
+   "title": "Mùa vụ xuất khẩu hàng dệt, may",
+   "series": "kim ngạch theo tháng trong năm",
+   "unit": "tỷ USD",
+   "freq": "tháng",
+   "history": "2019-2026",
+   "derived": "derived (textile-picture.js)",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity) exp_textile",
+   "economic_meaning": "Tính mùa vụ, Tết",
+   "investment_question": "Tháng yếu/mạnh để đọc YoY đúng?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "txFdi (dm-41)",
+   "tab": "mt2",
+   "sub_tab": "01 Toàn ngành",
+   "title": "Cơ cấu xuất khẩu theo loại hình DN (FDI/trong nước)",
+   "series": "fdi, domestic",
+   "unit": "triệu USD",
+   "freq": "năm",
+   "history": "2015-2025",
+   "derived": "không",
+   "source_files": "data/textile-fdi-export.js",
+   "economic_meaning": "Phụ thuộc FDI",
+   "investment_question": "Giá trị nội địa hóa/hưởng lợi cho DN niêm yết?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "txFdiContrib (dm-54)",
+   "tab": "mt2",
+   "sub_tab": "01 Toàn ngành",
+   "title": "Đóng góp FDI vs trong nước vào tăng trưởng xuất khẩu",
+   "series": "điểm % đóng góp",
+   "unit": "điểm %",
+   "freq": "năm",
+   "history": "2016-2025",
+   "derived": "derived",
+   "source_files": "data/textile-fdi-export.js",
+   "economic_meaning": "Ai tạo tăng trưởng",
+   "investment_question": "Tăng trưởng đến từ khối nào?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "txMarkets (dm-43) [ẩn]",
+   "tab": "mt2",
+   "sub_tab": "Cơ cấu thị trường (gộp vào dm-55)",
+   "title": "Cơ cấu thị trường xuất khẩu",
+   "series": "tỷ trọng theo thị trường",
+   "unit": "%",
+   "freq": "năm",
+   "history": "2015-2025",
+   "derived": "tỷ trọng/Tổng cả nước",
+   "source_files": "data/textile-export.js markets",
+   "economic_meaning": "Tập trung thị trường",
+   "investment_question": "Rủi ro tập trung Mỹ?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "txMkt (dm-55)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "title": "Xuất khẩu dệt may theo thị trường",
+   "series": "kim ngạch, tỷ trọng, tăng trưởng, đóng góp: Mỹ,Nhật,Hàn,Trung Quốc,EU...",
+   "unit": "triệu USD / %",
+   "freq": "tháng + năm",
+   "history": "2019-2026",
+   "derived": "derived",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity) exp_textile_us/jp/kr/cn; y_*",
+   "economic_meaning": "Đa dạng hóa thị trường",
+   "investment_question": "Thị trường nào kéo/kìm?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "txEuDemand (dm-58)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "title": "EU nhập khẩu may mặc từ ngoài EU",
+   "series": "eu_app_ext, eu_app_ext_t, đơn giá",
+   "unit": "triệu EUR; tấn; EUR/kg",
+   "freq": "tháng",
+   "history": "2018-01..2026-09 (105 tháng)",
+   "derived": "đơn giá = giá trị/khối lượng; phân rã lượng-giá",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity) eu_app_*",
+   "economic_meaning": "Cầu EU",
+   "investment_question": "EU nhập thêm hay bớt?",
+   "signal_type": "coincident (r~0,75 với XK VN)"
+  },
+  {
+   "id": "txEuShare (dm-59)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "title": "Việt Nam trong nhập khẩu may mặc của EU",
+   "series": "thị phần VN, đơn giá, phân rã",
+   "unit": "% / EUR/kg",
+   "freq": "tháng",
+   "history": "2018-2026",
+   "derived": "derived",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity) eu_app_vn, eu_app_ext",
+   "economic_meaning": "Thị phần",
+   "investment_question": "VN có lấy thêm thị phần EU?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "chExportMkt (dm-05) [ẩn]",
+   "tab": "mt2",
+   "sub_tab": "(gộp vào dm-55)",
+   "title": "Xuất khẩu theo thị trường - theo tháng",
+   "series": "Mỹ,Nhật,Hàn,TQ,phần còn lại",
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2019-2026",
+   "derived": "phần còn lại = tổng - 4 thị trường",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity)",
+   "economic_meaning": "Cơ cấu tháng",
+   "investment_question": "",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chGarment (dm-06)",
+   "tab": "mt2",
+   "sub_tab": "03 Dệt nhuộm - May",
+   "title": "Sản lượng quần áo và IIP trang phục",
+   "series": "garments (triệu cái); IIP trang phục YoY x10 (cùng trục)",
+   "unit": "triệu cái; % x10",
+   "freq": "tháng",
+   "history": "2018-01..2026-11 (106; thiếu 2018-03)",
+   "derived": "IIP nhân 10 để chung trục (textile-dashboard.js:112)",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity) garments, iip_apparel",
+   "economic_meaning": "Khối lượng sản xuất may",
+   "investment_question": "Nhà máy bận hơn?",
+   "signal_type": "coincident",
+   "note": "Trùng chỉ báo vn_garment_vol của Chu kỳ"
+  },
+  {
+   "id": "chImport (dm-07)",
+   "tab": "mt2",
+   "sub_tab": "03 Dệt nhuộm - May",
+   "title": "Giá trị nhập khẩu nguyên liệu dệt may",
+   "series": "Vải, Nguyên phụ liệu dệt may da giày, Bông, Xơ sợi (cột chồng)",
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2015-01..2026-11 (143)",
+   "derived": "tổng 4 nhóm (textile-inputs.js:182)",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity) imp_fabric/materials/cotton/yarn",
+   "economic_meaning": "Nhập đầu vào = đơn hàng sắp giao",
+   "investment_question": "Đơn hàng quý tới mạnh hay yếu?",
+   "signal_type": "leading/coincident (cycle: lag 0)",
+   "note": "Tổng 4 nhóm khác chỉ báo Chu kỳ (3 nhóm)"
+  },
+  {
+   "id": "chImpYoy (dm-48)",
+   "tab": "mt2",
+   "sub_tab": "03 Dệt nhuộm - May",
+   "title": "Tăng trưởng nhập khẩu nguyên liệu dệt may",
+   "series": "YoY tháng hoặc 3 tháng; mặc định Tổng 4 nhóm + Vải",
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2016-2026",
+   "derived": "growthMonthly (textile-inputs-calc.js)",
+   "source_files": "như chImport",
+   "economic_meaning": "Đà đơn hàng",
+   "investment_question": "",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "chMinWage (dm-49)",
+   "tab": "mt2",
+   "sub_tab": "03 Dệt nhuộm - May",
+   "title": "Lương tối thiểu theo vùng",
+   "series": "mức theo ngày hiệu lực",
+   "unit": "triệu đồng/tháng",
+   "freq": "sự kiện",
+   "history": "theo văn bản",
+   "derived": "không",
+   "source_files": "data/textile-inputs.js",
+   "economic_meaning": "Chi phí lao động",
+   "investment_question": "Chi phí lao động tăng bao nhiêu?",
+   "signal_type": "structural (cost)"
+  },
+  {
+   "id": "chIncome (dm-50)",
+   "tab": "mt2",
+   "sub_tab": "03 Dệt nhuộm - May",
+   "title": "Thu nhập bình quân người lao động",
+   "series": "năm",
+   "unit": "triệu đồng/tháng",
+   "freq": "năm",
+   "history": "theo nguồn",
+   "derived": "không",
+   "source_files": "data/textile-inputs.js",
+   "economic_meaning": "Chi phí lao động thực tế",
+   "investment_question": "",
+   "signal_type": "structural (cost)"
+  },
+  {
+   "id": "chPower (dm-51)",
+   "tab": "mt2",
+   "sub_tab": "03 Dệt nhuộm - May",
+   "title": "Biểu giá điện sản xuất",
+   "series": "theo ngày hiệu lực",
+   "unit": "đ/kWh",
+   "freq": "sự kiện",
+   "history": "theo văn bản",
+   "derived": "không",
+   "source_files": "data/textile-inputs.js",
+   "economic_meaning": "Chi phí năng lượng",
+   "investment_question": "",
+   "signal_type": "structural (cost)"
+  },
+  {
+   "id": "chCostIdx (dm-52)",
+   "tab": "mt2",
+   "sub_tab": "03 Dệt nhuộm - May",
+   "title": "Chỉ số chi phí đầu vào (gốc=100)",
+   "series": "lương, điện,...",
+   "unit": "chỉ số",
+   "freq": "năm",
+   "history": "theo nguồn",
+   "derived": "derived",
+   "source_files": "data/textile-inputs.js; textile-inputs-calc.js",
+   "economic_meaning": "Áp lực chi phí",
+   "investment_question": "",
+   "signal_type": "structural (cost)"
+  },
+  {
+   "id": "chFabric (dm-09)",
+   "tab": "mt2",
+   "sub_tab": "03 Dệt nhuộm - May",
+   "title": "Sản lượng vải dệt và IIP ngành dệt",
+   "series": "fabric_natural, fabric_synthetic, iip_textile",
+   "unit": "triệu m2; %",
+   "freq": "tháng",
+   "history": "2018-2026",
+   "derived": "không",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity)",
+   "economic_meaning": "Công suất dệt trong nước",
+   "investment_question": "Khâu dệt nội địa có tăng?",
+   "signal_type": "coincident",
+   "note": "Có file raw vn_fabric_output nhưng không là chỉ báo Chu kỳ"
+  },
+  {
+   "id": "chUsHsVn (dm-37)",
+   "tab": "mt2",
+   "sub_tab": "03 Dệt nhuộm - May",
+   "title": "Mỹ nhập từ Việt Nam theo mã HS 6204, 6110, 6203",
+   "series": "us_6204_vn,us_6110_vn,us_6203_vn (cột chồng)",
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2019-01..2026-09 (93)",
+   "derived": "không",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity) us_62xx",
+   "economic_meaning": "Cơ cấu mặt hàng",
+   "investment_question": "Mặt hàng nào VN tăng ở Mỹ?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chCotton (dm-10)",
+   "tab": "mt2",
+   "sub_tab": "02 Sợi & xơ",
+   "title": "Giá bông Cotlook A (IMF)",
+   "series": "cotton_ice (IMF PCOTTINDUSDM)",
+   "unit": "US cent/lb",
+   "freq": "tháng",
+   "history": "2023-01..2026-10 (46 điểm; dữ liệu cycle có từ 2015)",
+   "derived": "không",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity) commodity.cotton_ice",
+   "economic_meaning": "Chi phí chính của ADS/sợi bông",
+   "investment_question": "Giá bông lên hay xuống?",
+   "signal_type": "leading (cost) - cycle: chỉ đạt với doanh thu lag 3"
+  },
+  {
+   "id": "txFlowIn (dm-56)",
+   "tab": "mt2",
+   "sub_tab": "02 Sợi & xơ",
+   "title": "Nhập khẩu bông, xơ sợi: lượng và đơn giá",
+   "series": "imp_cotton_q, px_imp_cotton, imp_yarn_q, px_imp_yarn",
+   "unit": "nghìn tấn; USD/kg",
+   "freq": "tháng",
+   "history": "2019-2026",
+   "derived": "đơn giá = trị giá/lượng",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity)",
+   "economic_meaning": "Lượng vs giá nhập",
+   "investment_question": "Tăng nhập do giá hay lượng?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chPoly (dm-12)",
+   "tab": "mt2",
+   "sub_tab": "02 Sợi & xơ",
+   "title": "Xơ polyester và PTA, MEG (ZCE/DCE)",
+   "series": "psf, pta, meg",
+   "unit": "CNY/tấn",
+   "freq": "cuối tháng",
+   "history": "2022-01..2026-12-09 (60)",
+   "derived": "không",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity) commodity",
+   "economic_meaning": "Chi phí nguyên liệu STK",
+   "investment_question": "",
+   "signal_type": "leading (cost)"
+  },
+  {
+   "id": "chPsfSpread (dm-17)",
+   "tab": "mt2",
+   "sub_tab": "02 Sợi & xơ",
+   "title": "Chênh lệch PSF - (0,86 PTA + 0,34 MEG)",
+   "series": "spread; sợi cotton - bông",
+   "unit": "CNY/tấn",
+   "freq": "cuối tháng",
+   "history": "24 tháng gần nhất",
+   "derived": "derived (textile-dashboard.js:256 hệ số cố định)",
+   "source_files": "như chPoly",
+   "economic_meaning": "Biên kéo sợi thô",
+   "investment_question": "Spread nới hay hẹp?",
+   "signal_type": "leading (margin)"
+  },
+  {
+   "id": "chYarnSpread (dm-11)",
+   "tab": "mt2",
+   "sub_tab": "02 Sợi & xơ",
+   "title": "Sợi cotton và bông xơ TQ (ZCE)",
+   "series": "yarn_cn, cotton_cn, chênh lệch",
+   "unit": "CNY/tấn",
+   "freq": "cuối tháng",
+   "history": "2022-2026",
+   "derived": "derived",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity)",
+   "economic_meaning": "Biên ADS",
+   "investment_question": "",
+   "signal_type": "leading (margin)"
+  },
+  {
+   "id": "txFlowOut (dm-57)",
+   "tab": "mt2",
+   "sub_tab": "02 Sợi & xơ",
+   "title": "Xuất khẩu xơ sợi: kim ngạch, lượng, đơn giá",
+   "series": "exp_yarn, exp_yarn_q, px_exp_yarn",
+   "unit": "triệu USD; nghìn tấn; USD/kg",
+   "freq": "tháng",
+   "history": "2019-2026",
+   "derived": "đơn giá",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity)",
+   "economic_meaning": "Đầu ra khâu sợi",
+   "investment_question": "Tăng nhờ lượng hay giá?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chYarnExp (dm-08) [ẩn]",
+   "tab": "mt2",
+   "sub_tab": "(of-rest)",
+   "title": "Xuất khẩu xơ sợi theo tháng",
+   "series": "exp_yarn",
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2019-2026",
+   "derived": "không",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity)",
+   "economic_meaning": "",
+   "investment_question": "",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chUsRetail (dm-27)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "title": "Bán lẻ quần áo, phụ kiện Mỹ",
+   "series": "us_apparel_retail (tỷ USD), YoY 1 tháng",
+   "unit": "tỷ USD; %",
+   "freq": "tháng",
+   "history": "2019-01..2026-10 (94; cycle có từ 2015)",
+   "derived": "YoY tháng thô",
+   "source_files": "textile-public-data us_apparel_retail (FRED RSCCAS)",
+   "economic_meaning": "Cầu cuối",
+   "investment_question": "Người Mỹ mua thêm/bớt?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chUsIS (dm-32)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "title": "Tồn kho/doanh số cửa hàng quần áo Mỹ",
+   "series": "us_apparel_is",
+   "unit": "lần",
+   "freq": "tháng",
+   "history": "2019-01..2026-09 (141 từ 2015)",
+   "derived": "không",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity) us_apparel_is",
+   "economic_meaning": "Mức tồn kho bán lẻ",
+   "investment_question": "Kho thừa/thiếu?",
+   "signal_type": "leading hypothesis / cycle: coincident"
+  },
+  {
+   "id": "chLeadLag (dm-35) [ẩn]",
+   "tab": "mt2",
+   "sub_tab": "(of-rest, đã bỏ khỏi giao diện)",
+   "title": "Kho Mỹ dẫn trước đơn hàng VN",
+   "series": "XK sang Mỹ YoY; (2,3 - tồn kho/doanh số)x100 dịch +6 tháng",
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2022+; tương quan từ 2021",
+   "derived": "hằng số 2,3 gõ tay; dịch +6 tháng",
+   "source_files": "textile-public-data exp_textile_us, us_apparel_is",
+   "economic_meaning": "Giả thuyết dẫn trước",
+   "investment_question": "",
+   "signal_type": "leading (đã bác bỏ trong BO-CUC doc)"
+  },
+  {
+   "id": "chBrands (dm-28)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "title": "Tồn kho và doanh thu nhãn hàng - quý gần nhất",
+   "series": "% YoY tồn kho, doanh thu của Nike, Gap, Inditex...",
+   "unit": "%",
+   "freq": "quý",
+   "history": "quý gần nhất",
+   "derived": "không",
+   "source_files": "data/textile/orders.json",
+   "economic_meaning": "Nhãn hàng xả/tích kho",
+   "investment_question": "",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chUsShare (dm-20)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "title": "Thị phần nhập khẩu may mặc của Mỹ theo năm",
+   "series": "VN, TQ, Bangladesh...",
+   "unit": "%",
+   "freq": "năm",
+   "history": "2019-2026 (5T, 8T)",
+   "derived": "OTEXA",
+   "source_files": "data/textile/tariff_shares.json",
+   "economic_meaning": "Vị thế cạnh tranh",
+   "investment_question": "VN lấy thêm thị phần Mỹ?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "chUsHsShare (dm-36)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "title": "Thị phần VN và TQ trong nhập khẩu HS 6204 của Mỹ",
+   "series": "us_6204_vn/cn / us_6204_total",
+   "unit": "%",
+   "freq": "tháng",
+   "history": "36 tháng",
+   "derived": "derived",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity)",
+   "economic_meaning": "Thị phần theo HS",
+   "investment_question": "",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "chOtherShare (dm-34)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "title": "Thị phần VN, TQ tại EU, Nhật, Hàn",
+   "series": "%",
+   "unit": "%",
+   "freq": "quý/năm",
+   "history": "đến 2026",
+   "derived": "không",
+   "source_files": "data/textile/tariff_shares.json",
+   "economic_meaning": "",
+   "investment_question": "",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "chMktYear (dm-22) [ẩn]",
+   "tab": "mt2",
+   "sub_tab": "(of-rest)",
+   "title": "XK theo thị trường theo năm",
+   "series": "8 thị trường",
+   "unit": "triệu USD",
+   "freq": "năm",
+   "history": "2019-2025",
+   "derived": "không",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity) y_*",
+   "economic_meaning": "",
+   "investment_question": "",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chUsYtd (dm-23) [ẩn]",
+   "tab": "mt2",
+   "sub_tab": "(of-rest)",
+   "title": "XK sang Mỹ lũy kế theo năm",
+   "series": "exp_textile_us ytd",
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2019-2026",
+   "derived": "lũy kế",
+   "source_files": "data/textile-public-data.json (blocks.macro/commodity)",
+   "economic_meaning": "",
+   "investment_question": "",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chTariffHist (dm-21)",
+   "tab": "mt2",
+   "sub_tab": "05 Chính sách? (chưa xác minh vị trí hiển thị)",
+   "title": "Thuế bổ sung của Mỹ qua các giai đoạn",
+   "series": "% thuế",
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "2025-2026",
+   "derived": "không",
+   "source_files": "data/textile/policy.json",
+   "economic_meaning": "Cú sốc chính sách",
+   "investment_question": "Thuế Mỹ vào biên thế nào?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "textile-policy modules (dm-15/16/18/24/25/26)",
+   "tab": "mt2",
+   "sub_tab": "05 Chính sách",
+   "title": "Thuế Mỹ vs đối thủ, quy tắc xuất xứ, FTA, ADD sợi polyester, lịch mốc",
+   "series": "bảng/chart module",
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "2025-2027",
+   "derived": "không",
+   "source_files": "data/textile-policy.js <- data/textile/policy-tab.json",
+   "economic_meaning": "Chính sách",
+   "investment_question": "Rủi ro thuế/xuất xứ?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "dm-fin-pnl",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Doanh thu và lợi nhuận theo khâu",
+   "series": "revenue, gross, ebitda, ebit, npat theo group",
+   "unit": "tỷ đồng",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3 (31 quý)",
+   "derived": "TTM, YoY",
+   "source_files": "data/textile-financials.json",
+   "economic_meaning": "Kết quả kinh doanh",
+   "investment_question": "",
+   "signal_type": "confirmation/lagging",
+   "note": "npat = gồm thiểu số (khác npat_parent)"
+  },
+  {
+   "id": "dm-fin-export",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Doanh thu DN niêm yết so với XK cả nước (YoY)",
+   "series": "revenue group vs exp_textile",
+   "unit": "%",
+   "freq": "quý",
+   "history": "2019-2026",
+   "derived": "YoY",
+   "source_files": "data/textile-financials.json + exp_textile",
+   "economic_meaning": "Liên hệ XK-doanh thu",
+   "investment_question": "",
+   "signal_type": "coincident/confirmation"
+  },
+  {
+   "id": "dm-fin-season",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Tính mùa vụ theo quý",
+   "series": "bảng nhiệt năm x quý",
+   "unit": "% tỷ trọng",
+   "freq": "quý",
+   "history": "2019-2026",
+   "derived": "share",
+   "source_files": "data/textile-financials.json",
+   "economic_meaning": "Mùa vụ doanh thu",
+   "investment_question": "",
+   "signal_type": "structural"
+  },
+  {
+   "id": "dm-fin-breadth",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Tăng trưởng LNST lan rộng hay tập trung",
+   "series": "số DN theo thay đổi LNST",
+   "unit": "số DN",
+   "freq": "quý",
+   "history": "2020-2026",
+   "derived": "đếm",
+   "source_files": "data/textile-financials.json",
+   "economic_meaning": "Độ rộng",
+   "investment_question": "",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "dm-fin-margin",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Biên lợi nhuận theo khâu",
+   "series": "gross/EBITDA/EBIT/LNST margin",
+   "unit": "%",
+   "freq": "quý/TTM",
+   "history": "2019-2026",
+   "derived": "tỷ lệ",
+   "source_files": "data/textile-financials.json",
+   "economic_meaning": "Biên",
+   "investment_question": "",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dm-fin-spread",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Chênh lệch giá sợi - nguyên liệu (cùng chu kỳ với chart biên)",
+   "series": "spread PSF, sợi-bông",
+   "unit": "CNY/tấn",
+   "freq": "quý TB",
+   "history": "2022-2026",
+   "derived": "trung bình theo chu kỳ",
+   "source_files": "textile-public-data commodity",
+   "economic_meaning": "Cost vs margin",
+   "investment_question": "",
+   "signal_type": "leading (margin)"
+  },
+  {
+   "id": "dm-fin-cost",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Cơ cấu chi phí trên 100 đồng doanh thu",
+   "series": "giá vốn trừ KH, KH, BH&QLDN, lãi vay, thuế",
+   "unit": "%",
+   "freq": "kỳ chốt",
+   "history": "đến 2026Q3",
+   "derived": "tỷ lệ",
+   "source_files": "data/textile-financials.json",
+   "economic_meaning": "Cấu trúc chi phí",
+   "investment_question": "",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dm-fin-pbtmix",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "LNTT đến từ đâu",
+   "series": "op profit, fin income, fin exp, assoc, other",
+   "unit": "tỷ đồng",
+   "freq": "kỳ",
+   "history": "2019-2026",
+   "derived": "phân rã",
+   "source_files": "data/textile-financials.json",
+   "economic_meaning": "Chất lượng LN",
+   "investment_question": "",
+   "signal_type": "lagging/risk"
+  },
+  {
+   "id": "dm-fin-inv / ccc / wc / conversion",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Tồn kho, phải thu, số ngày vốn lưu động, CFO/EBITDA",
+   "series": "inventory, receivables, ccc, cfo",
+   "unit": "tỷ đồng; ngày; lần",
+   "freq": "quý",
+   "history": "2019-2026",
+   "derived": "tỷ lệ",
+   "source_files": "data/textile-financials.json (cf_annual khi LCTT quý thiếu)",
+   "economic_meaning": "Vốn lưu động, dòng tiền",
+   "investment_question": "",
+   "signal_type": "risk",
+   "note": "26 cặp cf_year_mismatch trong checks"
+  },
+  {
+   "id": "dm-fin-debt / leverage / interest / fininc",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Cơ cấu nợ, đòn bẩy, gánh nặng lãi, DT-CP tài chính (gồm lỗ tỷ giá)",
+   "series": "st_debt, lt_debt, cash, interest",
+   "unit": "tỷ đồng; lần",
+   "freq": "quý",
+   "history": "2019-2026",
+   "derived": "tỷ lệ",
+   "source_files": "data/textile-financials.json",
+   "economic_meaning": "Rủi ro tài chính",
+   "investment_question": "",
+   "signal_type": "risk"
+  },
+  {
+   "id": "dm-fin-returns / dupont / map / pool",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "ROE, ROA, ROIC; DuPont; ROE vs đòn bẩy; vốn đầu tư vs lợi nhuận",
+   "series": "TTM",
+   "unit": "%",
+   "freq": "TTM/năm",
+   "history": "2019-2026",
+   "derived": "DuPont",
+   "source_files": "data/textile-financials.json",
+   "economic_meaning": "Hiệu quả vốn",
+   "investment_question": "",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dm-fin-capex",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "CAPEX theo khâu",
+   "series": "capex",
+   "unit": "tỷ đồng",
+   "freq": "quý/năm",
+   "history": "2019-2026",
+   "derived": "so khấu hao, doanh thu",
+   "source_files": "data/textile-financials.json",
+   "economic_meaning": "Đầu tư",
+   "investment_question": "",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "financial-comparison + company-trend",
+   "tab": "mt14",
+   "sub_tab": "02 Doanh nghiệp niêm yết",
+   "title": "Bảng so sánh và xu hướng quý từng mã",
+   "series": "nhiều chỉ tiêu",
+   "unit": "đa dạng",
+   "freq": "quý",
+   "history": "2019-2026",
+   "derived": "nhiều",
+   "source_files": "data/textile-financials.json; assets/company-trend",
+   "economic_meaning": "So sánh mã",
+   "investment_question": "Mã nào tốt hơn?",
+   "signal_type": "lagging",
+   "note": "Chưa đọc chi tiết"
+  },
+  {
+   "id": "peer-valuation: pb_roe, gm_roe, yield, pe_ev",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "4 chart so sánh mã (P/B vs ROE, biên gộp vs ROE, lợi suất lợi nhuận/cổ tức, P/E và EV/dòng tiền)",
+   "series": "TTM",
+   "unit": "lần/%",
+   "freq": "phiên + quý",
+   "history": "TTM 2026Q3",
+   "derived": "P/E TTM, EV, FCF",
+   "source_files": "assets/peer-valuation.js (cấu hình TEXTILE_FIN), VNDirect",
+   "economic_meaning": "Định giá tương đối",
+   "investment_question": "Mã nào rẻ so ROE?",
+   "signal_type": "coincident (định giá)",
+   "note": "Có xử lý N/M: dòng tiền âm không tính bội số (peer-valuation.js:10)"
+  },
+  {
+   "id": "textile-news (mt7)",
+   "tab": "mt7",
+   "sub_tab": "Chủ đề nóng",
+   "title": "27 sự kiện, 30 bài, 7 chủ đề theo dõi",
+   "series": "events, topics",
+   "unit": "n/a",
+   "freq": "sự kiện",
+   "history": "đến 28/11/2026",
+   "derived": "không",
+   "source_files": "data/textile/news.json",
+   "economic_meaning": "Catalyst/risk",
+   "investment_question": "Mốc nào sắp tới?",
+   "signal_type": "risk/catalyst"
+  },
+  {
+   "id": "cy-s1 phase chart",
+   "tab": "mt15",
+   "sub_tab": "01 Vị trí trong chu kỳ",
+   "title": "Pha chu kỳ xuất khẩu dệt may",
+   "series": "g3, d, phase 4 pha + vùng chết MAD",
+   "unit": "% YoY 3T",
+   "freq": "tháng",
+   "history": "2020-03..2026-11",
+   "derived": "yoy3m, d, deadband expanding-MAD",
+   "source_files": "data/cycle/textile.json views.all.op",
+   "economic_meaning": "Pha vận hành",
+   "investment_question": "Pha nào?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-s2 drivers",
+   "tab": "mt15",
+   "sub_tab": "02 Động lực chu kỳ",
+   "title": "Chuỗi driver: Economic>Volume>Cost>Margin>Earnings",
+   "series": "6 driver",
+   "unit": "n/a",
+   "freq": "n/a",
+   "history": "n/a",
+   "derived": "không",
+   "source_files": "data/cycle/textile.json drivers",
+   "economic_meaning": "Giải thích",
+   "investment_question": "",
+   "signal_type": "structural",
+   "note": "d_margin và d_earn không có chỉ báo"
+  },
+  {
+   "id": "cy-s3 indicator charts (7)",
+   "tab": "mt15",
+   "sub_tab": "03 Chỉ báo dẫn dắt",
+   "title": "7 chỉ báo: input_imports, us_inv_sales, us_retail, eu_imports, us_imp_6204, vn_garment_vol, cotton_price",
+   "series": "level/yoy3m/diff3m, z, percentile",
+   "unit": "đa dạng",
+   "freq": "tháng",
+   "history": "2015/2018/2019 -> 2026",
+   "derived": "yoy3m/diff3m",
+   "source_files": "data/cycle/textile.json indicators",
+   "economic_meaning": "Dẫn dắt/đồng thời",
+   "investment_question": "",
+   "signal_type": "coincident (6), leading (1)"
+  },
+  {
+   "id": "cy-d-validation",
+   "tab": "mt15",
+   "sub_tab": "04 Kiểm định chu kỳ lợi nhuận",
+   "title": "Chỉ báo nào báo trước lợi nhuận (21 cặp, Holm)",
+   "series": "corr, lag, CI, p_adj",
+   "unit": "r",
+   "freq": "quý",
+   "history": "n=27 quý",
+   "derived": "Pearson+HAC+bootstrap+Holm",
+   "source_files": "data/cycle/textile.json validation",
+   "economic_meaning": "Bằng chứng thống kê",
+   "investment_question": "",
+   "signal_type": "n/a",
+   "note": "8/21 supported"
+  },
+  {
+   "id": "q-op/q-rev/q-gm/q-npat + cy-d-contrib",
+   "tab": "mt15",
+   "sub_tab": "04 Kiểm định chu kỳ lợi nhuận",
+   "title": "XK, doanh thu, biên gộp, LNST cổ đông mẹ theo quý; đóng góp theo mã",
+   "series": "7 mã",
+   "unit": "%; tỷ đồng",
+   "freq": "quý",
+   "history": "2019Q1..2026Q3",
+   "derived": "YoY, contrib",
+   "source_files": "data/cycle/textile.json views.all.fin",
+   "economic_meaning": "Kết quả",
+   "investment_question": "",
+   "signal_type": "lagging/confirmation"
+  },
+  {
+   "id": "cy-s5-cum/compare/bt/group",
+   "tab": "mt15",
+   "sub_tab": "05 Chu kỳ cổ phiếu / backtest",
+   "title": "Rổ 7 mã so VN-Index; backtest theo pha; so phân ngành",
+   "series": "price, excess",
+   "unit": "%",
+   "freq": "ngày/tháng",
+   "history": "2016-2026",
+   "derived": "price return, liq-adjusted",
+   "source_files": "data/cycle/textile-research.json",
+   "economic_meaning": "Chu kỳ cổ phiếu",
+   "investment_question": "",
+   "signal_type": "market cycle",
+   "note": "contraction chỉ 8 tháng: insufficient; survivorship chưa đo; no_covid null"
+  },
+  {
+   "id": "valuation-backtest block",
+   "tab": "mt15",
+   "sub_tab": "05 (và cạnh định giá)",
+   "title": "Percentile P/B,P/E 60T và backtest",
+   "series": "pe, pb, pe_norm, buckets",
+   "unit": "lần/%",
+   "freq": "tháng",
+   "history": "2017-12..2026-12 (109 tháng; percentile 49 tháng)",
+   "derived": "percentile PIT 60T",
+   "source_files": "data/valuation-backtest/textile.json",
+   "economic_meaning": "Định giá lịch sử",
+   "investment_question": "Rẻ so lịch sử?",
+   "signal_type": "valuation",
+   "note": "Evidence class: Insufficient Evidence"
+  }
+ ],
+ "tables": [
+  {
+   "id": "dm-03",
+   "tab": "mt14/02",
+   "title": "Doanh nghiệp theo dõi và biến quyết định của từng nhóm",
+   "note": "bảng chữ tĩnh"
+  },
+  {
+   "id": "tbl-* (xem bảng dữ liệu)",
+   "tab": "mt2",
+   "title": "Bảng đi kèm chart: tbl-export, tbl-export-mkt, tbl-garment, tbl-yarn-exp, tbl-fabric, tbl-cotton, tbl-yarn-spread, tbl-poly, tbl-psf-spread, tbl-us-share, tbl-us-h1, tbl-tariff-hist, tbl-mkt-year, tbl-vitas-mkt, tbl-us-ytd, tbl-other-share, tbl-us-hs-share, tbl-us-hs-vn, tbl-us-retail, tbl-brands-chart, tbl-us-is, tbl-lead-lag, tbl-sector-val"
+  },
+  {
+   "id": "dm-33",
+   "tab": "mt2/04",
+   "title": "Doanh nghiệp - khách hàng: mức bằng chứng"
+  },
+  {
+   "id": "dm-40",
+   "tab": "ẩn",
+   "title": "Nguồn dữ liệu và khả năng tự động cập nhật"
+  },
+  {
+   "id": "cy validation table",
+   "tab": "mt15/04",
+   "title": "21 cặp chỉ báo x mục tiêu: r, n, p_adj, verdict"
+  },
+  {
+   "id": "dm-24/25/26",
+   "tab": "mt2/05",
+   "title": "Thuế Mỹ vs đối thủ; quy tắc xuất xứ; FTA"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "hero insight",
+   "loc": "Det-may/index.html:140-141",
+   "desc": "Câu Đọc nhanh sinh lúc nạp; hero p: Sợi đi theo giá bông - xơ và cầu Trung Quốc; may đi theo đơn hàng Mỹ, EU và thuế quan"
+  },
+  {
+   "id": "dm-02",
+   "loc": "Det-may/index.html:172-180",
+   "desc": "3 đoạn AI 28/10/2026 (xuất khẩu 9T, thuế Mỹ 12,5%, chi phí)"
+  },
+  {
+   "id": "TARIFF_ROWS",
+   "loc": "Det-may/app/textile-frame.js:438-470",
+   "desc": "Sơ đồ thuế Mỹ truyền vào từng mã - chưa gắn, giữ dữ liệu"
+  },
+  {
+   "id": "chart insights",
+   "loc": "Det-may/app/textile-dashboard.js (insight())",
+   "desc": "Câu nhận định dưới chart: chGarment, chCotton, chUsRetail, chUsIS, chUsShare, chPsfSpread, chLeadLag"
+  },
+  {
+   "id": "news topics",
+   "loc": "data/textile/news.json",
+   "desc": "7 topic với next_check; 27 events"
+  },
+  {
+   "id": "sector-assessment",
+   "loc": "data/sector-assessment/textile.json",
+   "desc": "Rỗng: status illustration, theses [], catalysts []"
+  },
+  {
+   "id": "BO-CUC-BUC-TRANH-NGANH.md",
+   "loc": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+   "desc": "Tài liệu bố cục + kiểm định dm-35"
+  }
+ ],
+ "driver_map": {
+  "chain": "Tiêu dùng/tồn kho bán lẻ Mỹ-EU -> đơn hàng nhãn hàng -> nhập vải/bông/xơ sợi -> sản lượng + xuất khẩu (volume x ASP) -> doanh thu -> biên gộp (bông/PSF, lương, tỷ giá, thuế Mỹ) -> LNST -> định giá -> cổ phiếu",
+  "demand": [
+   "chUsRetail (dm-27)",
+   "chUsIS (dm-32)",
+   "chBrands (dm-28)",
+   "txEuDemand (dm-58)",
+   "chUsHsVn (dm-37)",
+   "cy: us_retail, us_inv_sales, eu_imports, us_imp_6204"
+  ],
+  "supply": [
+   "chFabric (dm-09)",
+   "chGarment (dm-06)",
+   "chImport (dm-07)",
+   "txFlowIn (dm-56)",
+   "txFlowOut (dm-57)"
+  ],
+  "volume_asp": [
+   "txAnnual (dm-42)",
+   "txMkt (dm-55)",
+   "txSeason (dm-53)",
+   "txEuShare (dm-59) đơn giá EUR/kg",
+   "txFlowIn/Out đơn giá USD/kg"
+  ],
+  "pricing": [
+   "chCotton (dm-10)",
+   "chPoly (dm-12)",
+   "chUsShare (dm-20)"
+  ],
+  "cost": [
+   "chMinWage (dm-49)",
+   "chIncome (dm-50)",
+   "chPower (dm-51)",
+   "chCostIdx (dm-52)",
+   "chPsfSpread (dm-17)",
+   "chYarnSpread (dm-11)",
+   "dm-fin-spread",
+   "cy: cotton_price"
+  ],
+  "margin": [
+   "dm-fin-margin",
+   "dm-fin-cost",
+   "dm-fin-spread"
+  ],
+  "utilization": "KHÔNG có chart/chỉ báo (lấp đầy chuyền là driver biên theo config nhưng không có số liệu) - khoảng trống",
+  "inventory": [
+   "chUsIS (dm-32)",
+   "chBrands (dm-28)",
+   "dm-fin-inv",
+   "dm-fin-ccc"
+  ],
+  "capex": [
+   "dm-fin-capex",
+   "dm-fin-pool"
+  ],
+  "earnings": [
+   "dm-fin-pnl",
+   "dm-fin-export",
+   "dm-fin-breadth",
+   "cy: q-rev,q-gm,q-npat,cy-d-contrib"
+  ],
+  "valuation": [
+   "chSectorVal (dm-13)",
+   "peer-valuation 4 chart",
+   "valuation-backtest block"
+  ],
+  "policy": [
+   "dm-15/16/18/21/24/25/26",
+   "textile-policy modules",
+   "news topics us_tariff, polyester_ad, eu_green"
+  ],
+  "gaps": [
+   "Tỷ giá USD/VND (không có chuỗi tháng; cycle notes xác nhận)",
+   "Lấp đầy chuyền/đơn hàng thật",
+   "Lương tối thiểu theo tháng không vào kiểm định",
+   "Cost indicators ZCE (cm_* raw) chưa là chỉ báo",
+   "Margin và earnings driver trong cycle có indicators []"
+  ]
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "textile_exports (op, điều khiển pha)",
+   "source_chart": "txAnnual (dm-42) + chExport (dm-04, ẩn) + txMkt (dm-55)",
+   "tab": "mt2",
+   "sub_tab": "01 Toàn ngành",
+   "dataset": "data/raw/cycle/textile/series/vn_exp_textile.json = textile-public-data macro.exp_textile (95/95 tháng, 0 lệch); txAnnual còn dùng TEXTILE_EXPORT/FDI_EXPORT",
+   "transformation": "yoy3m, d=thay đổi g3, deadband MAD, 4 pha",
+   "frequency": "M",
+   "known_lag": "known=ngày 6 tháng sau (6 ngày)",
+   "expected_relation": "trùng pha doanh thu",
+   "validation": "Không kiểm riêng; tương quan với input_imports lag 0 = 0,76 (tính lại, n=81)",
+   "limitations": "số sơ bộ không vintage; từ 2019-01",
+   "match_check": "KHỚP chuỗi tháng. LỆCH nhỏ: ytd 10T/2026 33.735,2 (fdi file) vs tổng tháng 33.664,2; YoY 2,2% vs 2,03%. LỆCH LỚN so với dm-02/news: 9T 35,72 tỷ (+3,3%) vs series 30,26 tỷ (+1,71%)"
+  },
+  {
+   "indicator": "input_imports",
+   "source_chart": "chImport (dm-07) + chImpYoy (dm-48)",
+   "tab": "mt2",
+   "sub_tab": "03 Dệt nhuộm - May",
+   "dataset": "imp_fabric+imp_cotton+imp_yarn (143/143 tháng khớp 0 lệch) nhưng chart cộng thêm imp_materials",
+   "transformation": "yoy3m",
+   "frequency": "M",
+   "known_lag": "6 ngày",
+   "expected_relation": "đồng thời (đã đổi từ dẫn trước), chiều +",
+   "validation": "supported: revenue_yoy r=0,67 p_adj 0,006; npat_yoy r=0,82 p_adj 0; gm_chg r=0,65 p_adj 0,18 (weak); lag 0, n=27",
+   "limitations": "chạm biên lag 0; chart tổng 4 nhóm",
+   "match_check": "LỆCH ĐỊNH NGHĨA: 11/2026 cycle 1.895,5 triệu USD (3M YoY +11,61%) vs chart 2.508,8 (3M YoY +7,86%); imp_materials = 24,4% tổng 4 nhóm"
+  },
+  {
+   "indicator": "us_inv_sales",
+   "source_chart": "chUsIS (dm-32); chLeadLag (dm-35 ẩn)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "dataset": "us_apparel_is (141/141 khớp)",
+   "transformation": "diff3m, chiều -",
+   "frequency": "M",
+   "known_lag": "45 ngày",
+   "expected_relation": "giả thuyết dẫn trước 1-2 quý; nhãn đồng thời",
+   "validation": "revenue_yoy lag2 r=-0,38 weak; npat_yoy lag0 r=-0,50 supported; gm_chg lag0 r=-0,41 supported",
+   "limitations": "tương quan với XK tháng đỉnh ở lag +1 (-0,48, tính lại); BO-CUC doc: không ổn định giữa giai đoạn; cờ \"lặp đúng số tháng trước\" ở điểm cuối",
+   "match_check": "KHỚP số. LỆCH LOGIC: dm-35 tiêu đề khẳng định dẫn trước +6 tháng, cycle gán đồng thời lag 0"
+  },
+  {
+   "indicator": "us_retail",
+   "source_chart": "chUsRetail (dm-27)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "dataset": "us_apparel_retail: chart 2019+ (thiếu 48 tháng so với cycle 2015+); giá trị khớp 0 lệch",
+   "transformation": "yoy3m (chart: YoY 1 tháng)",
+   "frequency": "M",
+   "known_lag": "16 ngày",
+   "expected_relation": "đồng thời +",
+   "validation": "chỉ npat_yoy supported nhưng KHÔNG bền (sens_robust false) r=0,53; revenue r=0,43 weak",
+   "limitations": "vintage hiện hành (look-ahead nhẹ)",
+   "match_check": "KHỚP; chart YoY 1 tháng 3,13% vs cycle 3M 4,4% (khác biến đổi, không mâu thuẫn)"
+  },
+  {
+   "indicator": "eu_imports",
+   "source_chart": "txEuDemand (dm-58)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "dataset": "eu_app_ext (105/105 khớp)",
+   "transformation": "yoy3m",
+   "frequency": "M",
+   "known_lag": "45 ngày",
+   "expected_relation": "đồng thời +",
+   "validation": "revenue_yoy r=0,86 supported (mạnh nhất); npat r=0,55 weak",
+   "limitations": "HS 61+62 từ ngoài EU, EUR danh nghĩa",
+   "match_check": "KHỚP"
+  },
+  {
+   "indicator": "us_imp_6204",
+   "source_chart": "chUsHsShare (dm-36) / chUsHsVn (dm-37)",
+   "tab": "mt2",
+   "sub_tab": "04 Thị trường & nhãn hàng",
+   "dataset": "us_6204_total (93/93 khớp)",
+   "transformation": "yoy3m",
+   "frequency": "M",
+   "known_lag": "40 ngày",
+   "expected_relation": "đồng thời +",
+   "validation": "revenue_yoy r=0,80 supported; npat r=0,58 weak",
+   "limitations": "chỉ một nhóm HS (partial)",
+   "match_check": "KHỚP; chart dm-37 hiển thị 6204 VN/6110/6203, chỉ báo là 6204 tổng mọi đối tác"
+  },
+  {
+   "indicator": "vn_garment_vol",
+   "source_chart": "chGarment (dm-06)",
+   "tab": "mt2",
+   "sub_tab": "03 Dệt nhuộm - May",
+   "dataset": "garments (106/106 khớp)",
+   "transformation": "yoy3m",
+   "frequency": "M",
+   "known_lag": "5 ngày",
+   "expected_relation": "đồng thời +",
+   "validation": "CẢ 3 mục tiêu dấu NGƯỢC (r=-0,04, -0,10, -0,28), verdict weak",
+   "limitations": "2023 tăng 28,5% (6.891 vs 5.363 triệu cái) trong khi XK 2023 giảm 11,4%; 2023-06 g3 +36,7%, 2023-09 +39%; outlier chỉ đánh dấu 2019-2022; r với XK yoy3m = -0,12",
+   "match_check": "KHỚP số; chỉ báo KHÔNG hợp lệ như tín hiệu, nghi gãy chuỗi NSO 2023"
+  },
+  {
+   "indicator": "cotton_price",
+   "source_chart": "chCotton (dm-10)",
+   "tab": "mt2",
+   "sub_tab": "02 Sợi & xơ",
+   "dataset": "cotton_ice: chart 2023-01+ (46 điểm) vs cycle 2015+ (142); 42 tháng lệch làm tròn <0,01",
+   "transformation": "yoy3m, chiều -; target_directions revenue +",
+   "frequency": "M",
+   "known_lag": "10 ngày",
+   "expected_relation": "dẫn trước (chi phí); lag 3-6",
+   "validation": "chỉ revenue_yoy lag 3 r=+0,68 supported; npat lag6 r=0,14, gm lag6 r=-0,06: weak",
+   "limitations": "trùng chu kỳ hàng hóa 2020-24; IMF Cotlook A khác ICE No.2",
+   "match_check": "KHỚP số. LỆCH NHÃN: dm-02 và news dùng \"bông ICE\"; chart/cycle là IMF Cotlook A (10/2026 90,8 cent vs ICE tương lai 77-83 cent theo news)"
+  },
+  {
+   "indicator": "(không có chỉ báo) lương tối thiểu / tỷ giá / lấp đầy chuyền",
+   "source_chart": "chMinWage, chCostIdx (dm-49,52)",
+   "tab": "mt2",
+   "sub_tab": "03",
+   "dataset": "-",
+   "transformation": "-",
+   "frequency": "-",
+   "known_lag": "-",
+   "expected_relation": "-",
+   "validation": "-",
+   "limitations": "Config tự nhận chưa có chuỗi tháng",
+   "match_check": "CHART KHÔNG CÓ CHỈ BÁO TƯƠNG ỨNG"
+  },
+  {
+   "indicator": "(không có chỉ báo) giá PSF/PTA/MEG, sợi/bông ZCE",
+   "source_chart": "chPoly, chPsfSpread, chYarnSpread (dm-12,17,11)",
+   "tab": "mt2",
+   "sub_tab": "02",
+   "dataset": "data/raw/cycle/textile/series/cm_*.json (59 tháng, 2022-2026) đã có sẵn nhưng không vào indicators[]",
+   "transformation": "-",
+   "frequency": "-",
+   "known_lag": "0 ngày",
+   "expected_relation": "-",
+   "validation": "chưa kiểm định",
+   "limitations": "~19 quý (>=min_n 16) có thể kiểm với STK/ADS",
+   "match_check": "CHART KHÔNG CÓ CHỈ BÁO"
+  },
+  {
+   "indicator": "(không có chỉ báo) XK sang Mỹ, XK xơ sợi, sản lượng vải, IIP",
+   "source_chart": "dm-55, dm-57, dm-09",
+   "tab": "mt2",
+   "sub_tab": "-",
+   "dataset": "raw có (vn_exp_textile_us, vn_exp_yarn, vn_fabric_output, vn_iip_*) nhưng không là chỉ báo",
+   "transformation": "-",
+   "frequency": "-",
+   "known_lag": "-",
+   "expected_relation": "-",
+   "validation": "-",
+   "limitations": "-",
+   "match_check": "CHART KHÔNG CÓ CHỈ BÁO"
+  }
+ ],
+ "findings": [
+  {
+   "id": "TX-01",
+   "severity": "P0",
+   "category": "data_consistency",
+   "location": "Det-may/index.html:172-180 (dm-02) + data/textile/news.json ev6/ev7 vs data/textile-public-data.json exp_textile",
+   "problem": "Hai phạm vi kim ngạch trộn trên một trang, không ghi nhãn: dm-02 \"9T/2026 35,72 tỷ USD (+3,3%)\", news ev6 \"10T 39,8 tỷ (+3,9%)\" so với chuỗi Hải quan nhóm \"Hàng dệt, may\" 9T 30,26 tỷ (+1,71%), 10T 33,66 tỷ (+2,03%), 11T 36,85 tỷ (+2,39%); file FDI 10T 33,735 (+2,2%). Mục tiêu 48 tỷ và \"Q4 cần 12,3 tỷ\" dựa nền VITAS (cao hơn ~18%), trong khi chart/Chu kỳ/KPI dùng nền 39,6 tỷ (2025). Người đọc thấy tăng +3,3% ở chữ nhưng +2,0% ở chart.",
+   "fix": "Ghi rõ phạm vi cạnh mỗi con số (nguồn VITAS/Thuế-Hải quan vs nhóm Hải quan \"Hàng dệt, may; không cộng xơ sợi, vải, phụ liệu\"), thêm dòng đối chiếu \"chart: 11T 36,85 tỷ +2,4%\"; không trộn mục tiêu 48 tỷ với nền 39,6 tỷ. Cần xác định chính xác phạm vi 35,72 từ nguồn trước khi sửa số.",
+   "auto_fixable": false,
+   "files": [
+    "Det-may/index.html",
+    "data/textile/news.json",
+    "data/textile/overview.json"
+   ]
+  },
+  {
+   "id": "TX-02",
+   "severity": "P0",
+   "category": "integration",
+   "location": "data/cycle/textile.json indicators[vn_garment_vol] + Det-may/app/textile-dashboard.js:112-116 (chGarment)",
+   "problem": "Chỉ báo vn_garment_vol đóng vai coincident nhưng cả 3 kiểm định ngược dấu kỳ vọng (r=-0,04/-0,10/-0,28, verdict weak \"Dấu ngược\"); r với XK yoy3m = -0,12. Chuỗi NSO 2023 tăng 28,5% (6.891 so 5.363 triệu cái năm 2022) trong khi XK 2023 giảm 11,4%; g3 2023-06 +36,7%, 2023-09 +39%; outlier chỉ gắn cờ 2019-2022. Điểm cuối g3 +12,3%, percentile 100% hiển thị như tín hiệu mạnh trong khi insight chart suy ra \"đơn giá gia công giảm\" từ chênh sản lượng vs kim ngạch.",
+   "fix": "Gắn cờ gãy chuỗi 2023 trong data_quality và ghi chú tại chỉ báo \"không dùng làm tín hiệu: dấu ngược, nghi điều chỉnh gốc NSO\"; không dùng percentile 100% làm điểm nhấn. Giữ chart. Cần xác minh biểu NSO 2023.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/textile.py",
+    "data/cycle/textile.json",
+    "Det-may/app/textile-dashboard.js"
+   ]
+  },
+  {
+   "id": "TX-03",
+   "severity": "P0",
+   "category": "data_consistency",
+   "location": "data/cycle/textile.json (input_imports) vs Det-may/app/textile-inputs.js:182-203,230-240",
+   "problem": "Cùng nhãn \"nhập khẩu nguyên liệu\" nhưng khác định nghĩa: chỉ báo Chu kỳ = vải+bông+xơ sợi (3 nhóm); chart chImport/chImpYoy mặc định \"Tổng nhập khẩu (4 nhóm)\" cộng thêm imp_materials (24,4% tổng). 11/2026: Chu kỳ 1.895,5 triệu USD, 3T YoY +11,61%; chart 2.508,8, 3T YoY +7,86%. Chu kỳ nói \"đơn hàng tăng ~12%\", Bức tranh nói ~8%.",
+   "fix": "Thêm series \"Vải+bông+xơ sợi (3 nhóm)\" vào chImpYoy cùng định nghĩa Chu kỳ và đổi nhãn \"Tổng 4 nhóm\" thành \"Gồm nguyên phụ liệu\"; hoặc thêm imp_materials vào chỉ báo. Chưa rõ imp_materials có trùng vải hay không (review).",
+   "auto_fixable": false,
+   "files": [
+    "Det-may/app/textile-inputs.js",
+    "scripts/cycle_configs/textile.py"
+   ]
+  },
+  {
+   "id": "TX-04",
+   "severity": "P1",
+   "category": "integration",
+   "location": "Det-may/app/sector-cycle.js:154 (SECS) + data/cycle/textile.json indicators[].role",
+   "problem": "Khu 03 đặt tên \"Chỉ báo dẫn dắt\" nhưng 6/7 chỉ báo là coincident (kiểm định chọn lag 0) và chỉ cotton_price là leading, lại chỉ đạt với doanh thu (lag 3); không chỉ báo nào dẫn biên/LNST. Tên khu gợi ý khả năng dự báo không có bằng chứng.",
+   "fix": "Đổi tên hiển thị cho trang Dệt may thành \"Chỉ báo vận hành và cầu\" hoặc thêm dòng đầu khu: \"6/7 chỉ báo đồng thời, không dẫn trước\".",
+   "auto_fixable": true,
+   "files": [
+    "assets/sector-cycle.js",
+    "Det-may/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "TX-05",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "data/cycle/textile.json views.all.op.rows 2026-08..2026-11",
+   "problem": "Nhãn pha nhấp nháy: 2026-08 expansion, 09 stable, 10 expansion, 11 stable trong khi g3 tăng đơn điệu 2,5%->2,8%->4,0%->5,1%. Vùng chết chỉ xét d (gia tốc) nên pha tháng mới nhất \"Ổn định\" dù tăng trưởng cao nhất 12 tháng; trường regime vẫn \"down\". Pha là trạng thái mô tả, không dự báo.",
+   "fix": "Hiển thị cạnh pha: \"g3 +5,1% đang tăng 4 tháng liên tiếp\" và giải thích vùng chết; không đổi thuật toán.",
+   "auto_fixable": true,
+   "files": [
+    "assets/sector-cycle.js",
+    "Det-may/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "TX-06",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Det-may/app/textile-dashboard.js:185 (chUsRetail insight), scripts/cycle_configs/textile.py (us_retail note), data/textile/news.json topic us_tariff",
+   "problem": "Tỷ trọng Mỹ trong XK có ba giá trị: \"khoảng một nửa\" (insight chUsRetail, cycle note ~50%), \"khoảng 40%\" (news topic), dữ liệu 45,1% (2025: 17.880/39.635) và 45,6% (10T/2026: 15.359/33.664).",
+   "fix": "Thay chữ bằng số tính từ y_us/y tổng (45%) trong cả ba chỗ.",
+   "auto_fixable": true,
+   "files": [
+    "Det-may/app/textile-dashboard.js",
+    "scripts/cycle_configs/textile.py",
+    "data/textile/news.json"
+   ]
+  },
+  {
+   "id": "TX-07",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Det-may/app/textile-dashboard.js:197-205 (chUsIS)",
+   "problem": "Insight chuỗi cứng: \"Tỷ lệ 2,1 lần là thấp nhất trong chuỗi từ 2019 trừ 2021\" trong khi dữ liệu mới nhất 2,01 (09/2026), 2,02-2,05 từ 02/2026; 2021-06 chạm 1,78. Mảng fallback isr gõ tay (2025: 2,15; T1/26: 2,16) lệch FRED (12/2025 2,06; 01/2026 2,08).",
+   "fix": "Tính câu từ series (giá trị mới nhất, hạng trong chuỗi 2019+); sửa hoặc bỏ mảng fallback.",
+   "auto_fixable": true,
+   "files": [
+    "Det-may/app/textile-dashboard.js"
+   ]
+  },
+  {
+   "id": "TX-08",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "Det-may/index.html:539-541 + textile-dashboard.js:269-284 (dm-35, đã ẩn)",
+   "problem": "Tiêu đề \"Kho Mỹ dẫn trước đơn hàng Việt Nam ... dịch +6 tháng\" giữ lại dù BO-CUC-BUC-TRANH-NGANH.md:47-58 kết luận không dùng làm chỉ báo dẫn trước và Chu kỳ gán lag 0. Hằng số 2,3 gõ tay, tương quan YoY (biến thay đổi) với mức tỷ lệ, cửa sổ từ 2021.",
+   "fix": "Đổi tiêu đề thành \"Tồn kho/doanh số Mỹ (đảo chiều, dịch 6 tháng) và XK sang Mỹ YoY\" bỏ chữ \"dẫn trước\"; ghi chú không ổn định.",
+   "auto_fixable": true,
+   "files": [
+    "Det-may/index.html"
+   ]
+  },
+  {
+   "id": "TX-09",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Det-may/app/textile-finance.js:135-143 vs data/cycle/textile.json fin",
+   "problem": "Tài chính ngành dùng npat (gồm cổ đông thiểu số), Chu kỳ/backtest dùng npat_parent. 2026Q3 tổng 7 mã: 646,2 vs 630,7 tỷ (lệch 2,5%; VGG 143,7 vs 134,3; HTG 111,5 vs 108,2). Nhãn \"LNST\" không phân biệt.",
+   "fix": "Ghi nhãn \"LNST hợp nhất (gồm thiểu số)\" và dòng đối chiếu với \"LNST cổ đông mẹ\" của Chu kỳ, hoặc thêm lựa chọn chỉ tiêu npat_parent.",
+   "auto_fixable": false,
+   "files": [
+    "Det-may/app/textile-finance.js"
+   ]
+  },
+  {
+   "id": "TX-10",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/textile-financials.json groups[].default; Det-may/app/textile-finance.js:22,117",
+   "problem": "Rổ mặc định của Tài chính ngành gồm cả holding (VGT hợp nhất HTG 62%, GIL hỗn hợp BĐS KCN): doanh thu 2026Q3 17.022,7 tỷ so 11.397,6 tỷ ở rổ Chu kỳ (7 mã): VGT 5.295,7 + GIL 329,4 chênh. HTG đếm hai lần (trong VGT và riêng).",
+   "fix": "Hiển thị chú thích trên tile tổng khi rổ có cả VGT+HTG (đã có cảnh báo cons, textile-finance.js:117; kiểm tra có hiển thị ở mọi chart); hoặc để holding mặc định tắt.",
+   "auto_fixable": false,
+   "files": [
+    "data/textile-financials.json",
+    "Det-may/app/textile-finance.js"
+   ]
+  },
+  {
+   "id": "TX-11",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/textile-public-data.json sector_ratio.by_sector[204] vs data/valuation-backtest/textile.json",
+   "problem": "P/E phân ngành May (dm-13) gồm GIL (hỗn hợp), loại HTG, VGG; Chu kỳ/backtest rổ 7 mã không GIL và P/E = ΣMC/ΣLNST TTM cổ đông mẹ. 09/12: 5,18 (May) vs 5,06 (backtest 08/12). P/E May giảm 14,2 (02/01/2024) xuống 5,18 mà không có chú thích LNST TTM bị nâng bởi mảng nào. Lịch sử dm-13 chỉ từ 2024-01 (726 phiên).",
+   "fix": "Ghi nhãn rổ và định nghĩa dưới dm-13 (\"VNDirect trailing, gồm GIL\"), thêm dòng liên kết tới P/E rổ Chu kỳ.",
+   "auto_fixable": true,
+   "files": [
+    "Det-may/index.html",
+    "Det-may/app/textile-listed.js"
+   ]
+  },
+  {
+   "id": "TX-12",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/valuation-backtest/textile.json evidence, snapshot, tests",
+   "problem": "Percentile P/B và P/E đang 0 (\"P0-10\", pe 5,06, pb 0,74) dựa trên 49 tháng hợp lệ, 3 tháng và 1 episode trong bucket; evidence \"Insufficient Evidence\", criteria_locked=false, không OOS, PIT cấp 2 (55% bước mẫu số P/E VNDirect đổi đúng ngày cuối quý: không PIT). Không được đọc \"rẻ nhất lịch sử\" là tín hiệu mua.",
+   "fix": "Hiển thị cạnh percentile nhãn \"Chưa đủ bằng chứng; 1 episode\" (đã có ladder_label_vi - kiểm tra hiển thị trên mọi khối).",
+   "auto_fixable": false,
+   "files": [
+    "data/valuation-backtest/textile.json",
+    "Det-may/app/valuation-backtest.js"
+   ]
+  },
+  {
+   "id": "TX-13",
+   "severity": "P1",
+   "category": "investment_insight",
+   "location": "Det-may/index.html:172-180; data/sector-assessment/textile.json; Det-may/index.html:91 (catalyst-board.css không có script, catalyst-board.js yêu cầu pane mt5)",
+   "problem": "Kết luận \"Vị trí trong chu kỳ\" là snapshot 28/10 (9T) trong khi dữ liệu đến 11/2026 và news 25/11 có đề xuất thuế 35% Mục 301 (VN cao nhất 14 nền kinh tế, quyết định muộn nhất 11/03/2027) không xuất hiện. sector-assessment rỗng (status illustration, theses [], catalysts []) và bảng Catalyst/Risk không được dựng. Trang chưa có luận điểm đầu tư và catalyst có lịch.",
+   "fix": "Cập nhật dm-02 từ số mới (11T +2,4% chuỗi Hải quan; Mục 301 35%); điền catalysts trong data/sector-assessment/textile.json từ topics next_check (điều trần 25/01/2027, quyết định 11/03/2027, kế hoạch 2027). Cần người dùng xác nhận luận điểm.",
+   "auto_fixable": false,
+   "files": [
+    "Det-may/index.html",
+    "data/sector-assessment/textile.json"
+   ]
+  },
+  {
+   "id": "TX-14",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/cycle/textile-research.json sensitivity, survivorship; scripts/cycle_configs/textile.py regime_flags",
+   "problem": "regime_flags rỗng nên sensitivity.no_covid = null, trong khi config cho biết pha 2020-22 \"phản ánh sự kiện hơn chu kỳ\" và gắn cờ Covid 8 tháng; mẫu kiểm định n=27 quý (sát ngưỡng 24) chứa quý Covid; survivorship: delisted [] chưa đo; pha contraction chỉ 8 tháng (insufficient).",
+   "fix": "Khai regime_flags stress cho 2020-04..2021-10 để sinh bản độ nhạy loại Covid; ghi rõ trên khu 04-05.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/textile.py"
+   ]
+  },
+  {
+   "id": "TX-15",
+   "severity": "P1",
+   "category": "integration",
+   "location": "scripts/cycle_configs/textile.py drivers d_margin/d_earn (indicators []); data/raw/cycle/textile/series/cm_*.json, us_apparel_inventory.json, us_cpi_apparel.json",
+   "problem": "Chuỗi driver đứt ở margin/earnings: 7 chỉ báo đều ở khâu cầu/volume, chỉ 1 chi phí (bông IMF, không đạt biên). Raw đã có cm_psf/pta/meg/cotton_cn/yarn_cn (59 tháng) và chart dm-12/17/11 nhưng không vào kiểm định; không có tỷ giá, lương tháng, lấp đầy chuyền. Hệ quả: không có chỉ báo dẫn biên cho STK/ADS dù Bức tranh có chart chênh lệch giá.",
+   "fix": "Thử đưa cm_psf/pta/meg vào validation với STK/ADS (n quý ~19 >= min_n 16, ghi mẫu nhỏ). Cần chạy builder, không tự sửa số.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/textile.py"
+   ]
+  },
+  {
+   "id": "TX-16",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/textile-financials.json checks.cf_year_mismatch (26 cặp), cf_sign_anomaly",
+   "problem": "LCTT quý lệch năm lớn: STK 2024 tổng quý 677,1 vs năm 287,4; TNG 2025Q3 repay 2.385,5 > borrow 1.894,5 với capex âm; chart dùng cf_annual (textile-finance.js:165). Chart LCTT quý của các mã này không tin cậy.",
+   "fix": "Ghi chú tại chart CFO/CAPEX: \"số năm; số quý lệch nguồn\" và liệt kê mã lệch.",
+   "auto_fixable": true,
+   "files": [
+    "Det-may/app/textile-finance.js"
+   ]
+  },
+  {
+   "id": "TX-17",
+   "severity": "P2",
+   "category": "viz",
+   "location": "Det-may/app/textile-dashboard.js:112",
+   "problem": "chGarment vẽ IIP% x10 cùng trục với triệu cái (nhãn legend có \"x10\" nhưng tooltip/tick hiển thị số đã nhân).",
+   "fix": "Đưa IIP sang trục phụ thật hoặc ghi giá trị gốc trong tooltip.",
+   "auto_fixable": false,
+   "files": [
+    "Det-may/app/textile-dashboard.js"
+   ]
+  },
+  {
+   "id": "TX-18",
+   "severity": "P2",
+   "category": "data_consistency",
+   "location": "Det-may/app/textile-dashboard.js:142-146 (chCotton) vs data/cycle/textile.json cotton_price",
+   "problem": "Key dữ liệu \"cotton_ice\" nhưng là IMF Cotlook A; chart chỉ 46 tháng (2023-01+) trong khi cùng chuỗi có 142 tháng từ 2015 ở file Chu kỳ; dm-02 viết \"bông ICE ... cùng tăng\".",
+   "fix": "Đổi chữ \"bông ICE\" thành \"bông Cotlook A (IMF)\" ở dm-02; kéo dài chuỗi từ data/raw/cycle/textile/series/cotton_imf.json (không xóa).",
+   "auto_fixable": true,
+   "files": [
+    "Det-may/index.html",
+    "Det-may/app/textile-dashboard.js"
+   ]
+  },
+  {
+   "id": "TX-19",
+   "severity": "P2",
+   "category": "quant",
+   "location": "data/cycle/textile.json data_quality.indicators.us_inv_sales",
+   "problem": ">20 cờ \"lặp đúng số tháng trước\" và \"lệch > 4 MAD\" trên chuỗi làm tròn 2 chữ số (kể cả điểm cuối 2026-09 = 2026-08 = 2,01); nhiễu làm mờ cờ thật (vn_garment_vol 2023 không bị cờ).",
+   "fix": "Nới quy tắc lặp cho chuỗi tỷ lệ 2 chữ số; kiểm gãy chuỗi theo YoY thay vì MAD 24 tháng.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/sector_cycle_build.py"
+   ]
+  },
+  {
+   "id": "TX-20",
+   "severity": "P2",
+   "category": "quant",
+   "location": "data/raw/cycle/textile/series/us_apparel_retail.json; data/cycle/textile.json meta.conventions",
+   "problem": "us_retail dùng vintage FRED hiện hành (đã điều chỉnh) và XK VN không có vintage (known = ngày 6 bảo thủ nhưng số sơ bộ bị sửa): look-ahead nhẹ trong kiểm định; đã ghi chú nhưng không hiện trên UI chỉ báo.",
+   "fix": "Hiển thị nhãn \"vintage hiện hành\" cạnh us_retail trong khu 03.",
+   "auto_fixable": true,
+   "files": [
+    "Det-may/app/sector-cycle.js"
+   ]
+  }
+ ],
+ "content_candidates": [
+  {
+   "id": "CC-01",
+   "loc": "index.html:172-180 (dm-02) đoạn 1-3",
+   "reason": "Lặp số đã có trong txAnnual (XK), dm-24 (thuế 12,5%), dm-49 (lương +7,2%); chữ lỗi thời (9T) trong khi chart có 11T",
+   "action": "tinh gọn chữ, chỉ giữ nhận định không có trong chart; không đụng chart"
+  },
+  {
+   "id": "CC-02",
+   "loc": "data/textile/news.json ev6/ev7",
+   "reason": "Hai sự kiện lặp số xuất khẩu lũy kế đã nằm ở chart và dm-02; còn khác phạm vi",
+   "action": "gộp một dòng và ghi phạm vi"
+  },
+  {
+   "id": "CC-03",
+   "loc": "index.html hero tags (08/10/2026, 09/11/2026) và fiscbar",
+   "reason": "Nhiều mốc ngày khác nhau (08/10, 09/11, 28/10, 28/11) gây khó biết trang cập nhật đến đâu",
+   "action": "một dòng \"dữ liệu đến\" thống nhất"
+  },
+  {
+   "id": "CC-04",
+   "loc": "Det-may/app/textile-frame.js TARIFF_ROWS (chưa gắn)",
+   "reason": "Khối chữ lớn không hiển thị, giữ dữ liệu",
+   "action": "giữ; không cần thay đổi"
+  }
+ ],
+ "review_list": [
+  "dm-28 chBrands, dm-20 chUsShare, dm-34 chOtherShare, dm-33: chưa đọc dữ liệu nguồn (orders.json, tariff_shares.json), giữ nguyên",
+  "Các chart dm-fin-* và peer-valuation: chỉ rà định nghĩa cấp cao, chưa kiểm từng công thức",
+  "dm-21 chTariffHist: không rõ có hiển thị (không nằm trong PICT; có thể nằm trong textile-policy)",
+  "imp_materials có trùng một phần với imp_fabric/imp_yarn không: chưa kiểm, ảnh hưởng quyết định TX-03",
+  "Phạm vi chính xác của số 35,72 tỷ USD (9T) so với nhóm Hải quan Hàng dệt may: cần nguồn",
+  "Rổ valuation-backtest textile gồm mã nào: không thấy danh sách rổ trong file",
+  "Hiển thị nhãn \"Chưa đủ bằng chứng\" của valuation-backtest.js trên UI: chưa chạy trình duyệt",
+  "textile-policy modules: chưa đọc nội dung"
+ ],
+ "limitations": [
+  "Không chạy trình duyệt (không render, không kiểm trục/tooltip/dual-axis thực tế); phần viz dựa vào đọc code.",
+  "Không đọc hết textile-finance.js, peer-valuation.js, financial-comparison.js, textile-policy.js.",
+  "Không tải dữ liệu mới; không gọi WiData.",
+  "Inventory chart: một số nhóm (dm-fin-*) gộp nhiều chart vào một dòng.",
+  "Không xác minh số trong nguồn bên ngoài (VITAS, OTEXA)."
+ ],
+ "scorecard_before": {
+  "data_consistency": {
+   "score": 10,
+   "max": 20,
+   "reason": "Chuỗi tháng khớp 100% giữa Chu kỳ và Bức tranh (7/7), nhưng 2 phạm vi XK (TX-01), 3 vs 4 nhóm nhập khẩu (TX-03), LNST khác định nghĩa (TX-09), rổ P/E khác (TX-11), số gõ tay lỗi thời (TX-06/07)."
+  },
+  "economic_logic": {
+   "score": 13,
+   "max": 20,
+   "reason": "Config nêu rõ chuỗi và tách hoạt động/lợi nhuận/cổ phiếu, tự hạ nhãn leading xuống coincident theo bằng chứng; nhưng tiêu đề dẫn trước ở dm-35, khu 03 gọi dẫn dắt, thiếu driver biên."
+  },
+  "investment_insight": {
+   "score": 9,
+   "max": 20,
+   "reason": "dm-02 lỗi thời, sector-assessment rỗng, không có Catalyst/Risk board dù có 7 topic theo dõi và mốc 25/01-11/03/2027."
+  },
+  "integration": {
+   "score": 9,
+   "max": 20,
+   "reason": "6/7 chỉ báo truy được về chart cùng chuỗi nhưng 2 lệch định nghĩa/dấu (garment, input_imports), không có link chart-chỉ báo, nhóm chart chi phí không có chỉ báo."
+  },
+  "quant": {
+   "score": 7,
+   "max": 10,
+   "reason": "HAC, bootstrap khối, Holm, known date, deadband adaptive; nhưng n=27 quý, Covid chưa tách, backtest Insufficient Evidence, survivorship chưa đo."
+  },
+  "viz": {
+   "score": 3,
+   "max": 5,
+   "reason": "Chart cùng ChartTypes, nguồn dưới chart; IIP x10, chưa kiểm render."
+  },
+  "cross_tab": {
+   "score": 3,
+   "max": 5,
+   "reason": "Pha/định giá/tài chính đều có nhưng không đối chiếu: P/E dm-13 vs backtest vs Chu kỳ; số XK 2 phạm vi."
+  },
+  "total": 54
+ }
+}

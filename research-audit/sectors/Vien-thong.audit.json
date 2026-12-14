@@ -1,0 +1,1737 @@
+{
+ "page": "Vien-thong",
+ "cycle_key": "telecom",
+ "audited_at": "2026-12-11",
+ "worktree": "wt-research-audit (read-only)",
+ "tabs": [
+  "mt1 Tổng quan ngành (00 Bản đồ, 01 Triển vọng)",
+  "mt2 Bức tranh ngành (01 Toàn thị trường, 02 Di động & 5G, 03 Internet cố định, 04 TowerCo, 05 Chính sách)",
+  "mt14 Tài chính ngành (01 Tài chính, 02 Doanh nghiệp niêm yết, Định giá, Định giá · Consensus)",
+  "mt7 Chủ đề nóng",
+  "mt15 Chu kỳ ngành (momentum)"
+ ],
+ "has_cycle_tab": true,
+ "mode": "momentum",
+ "n_cycle_indicators": 6,
+ "charts": [
+  {
+   "id": "dataBrief (4 thẻ + sparkline)",
+   "tab": "mt1",
+   "sub_tab": "(đầu tab)",
+   "title": "Bản tin dữ liệu: doanh thu NSO, thuê bao FTTH, thuê bao 5G, trạm 5G",
+   "series": [
+    "rev",
+    "fix_bb",
+    "subs_5g (merged)",
+    "bts_5g (merged)"
+   ],
+   "unit": "nghìn tỷ đ / triệu / trạm",
+   "freq": "năm + mốc công bố",
+   "history": "2021-2025 / 2017-2025 / 2025-09..2026-09",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "merged() gộp bts_5g/subs_5g với fiveg[]",
+   "economic_meaning": "Quy mô doanh thu ngành, cầu băng rộng, tiến độ 5G",
+   "investment_question": "Ngành còn tăng ở đâu?",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-ov-map-eco / vt-ov-map-matrix (mount bởi telecom-valuechain.js)",
+   "tab": "mt1",
+   "sub_tab": "map",
+   "title": "0.1 Hệ sinh thái; 0.2 Ma trận mức liên quan (CTR/FOX/VGI x 9 yếu tố)",
+   "series": [
+    "vc.nodes/edges/exposures"
+   ],
+   "unit": "-",
+   "freq": "tĩnh",
+   "history": "-",
+   "source_files": [
+    "data/telecom/value-chain.json"
+   ],
+   "derived": "không",
+   "economic_meaning": "Doanh nghiệp niêm yết nằm khâu nào, nhạy yếu tố nào",
+   "investment_question": "Mã nào hưởng lợi từ 5G/BTS/tenancy/capex nhà mạng?",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-ov-outlook (bảng) + vt-ov-checks (thẻ chữ)",
+   "tab": "mt1",
+   "sub_tab": "outlook",
+   "title": "2.1 Mốc phía trước đã có nguồn; Ba điểm kiểm chứng",
+   "series": [
+    "outlook[]"
+   ],
+   "unit": "-",
+   "freq": "sự kiện",
+   "history": "2026-2030",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "hạn nghĩa vụ = ngày trúng đấu giá + thời hạn giấy phép (tự tính)",
+   "economic_meaning": "Catalyst: nghĩa vụ trạm, 900 MHz, kế hoạch 5G",
+   "investment_question": "Mốc nào đổi CAPEX/doanh thu CTR-FOX-VGI?",
+   "signal_type": "leading",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-gr-index",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "Doanh thu và thuê bao, chỉ số 2021=100",
+   "series": [
+    "rev",
+    "mob_subs",
+    "fix_bb"
+   ],
+   "unit": "điểm",
+   "freq": "năm",
+   "history": "2021-2025",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "index100 từ năm đầu cả 3 chuỗi cùng có số",
+   "economic_meaning": "Doanh thu vs số thuê bao",
+   "investment_question": "Doanh thu tăng nhanh hơn thuê bao (ARPU/giá) hay không?",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-gr-yoy",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "Tăng trưởng so với năm trước (%)",
+   "series": [
+    "rev",
+    "mob_subs",
+    "fix_bb"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2018-2025 (cats thiếu 2020)",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "yoy(): giá trị i / giá trị i-1 theo CHỈ SỐ, không kiểm tra năm liền kề",
+   "economic_meaning": "Tốc độ tăng",
+   "investment_question": "Ngành tăng tốc hay chậm lại?",
+   "signal_type": "coincident",
+   "status": "rendered, có lỗi 2021 = tăng 2 năm (xem F01)"
+  },
+  {
+   "id": "vt-gr-revdef",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "Hai cách đo doanh thu viễn thông (NSO vs Bộ)",
+   "series": [
+    "rev",
+    "rev_mic"
+   ],
+   "unit": "nghìn tỷ đ",
+   "freq": "năm",
+   "history": "2017-2024",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "không",
+   "economic_meaning": "Đối chiếu hai phạm vi doanh thu",
+   "investment_question": "Số doanh thu nào dùng khi nào?",
+   "signal_type": "confirmation",
+   "status": "ẩn: rev_mic điểm cuối 2024 < FRESH=2025 (telecom-dashboard.js:25-27)"
+  },
+  {
+   "id": "vt-gr-netadd",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "Thuê bao tăng thêm ròng trong năm",
+   "series": [
+    "mob_subs",
+    "mob_bb",
+    "fix_bb"
+   ],
+   "unit": "triệu",
+   "freq": "năm",
+   "history": "2016-2025",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "diff() theo chỉ số: 2021 = 2021 trừ 2019",
+   "economic_meaning": "Tăng ròng thuê bao",
+   "investment_question": "Thuê bao mới đang tăng tốc hay giảm tốc?",
+   "signal_type": "coincident",
+   "status": "rendered, có lỗi 2021 = chênh 2 năm (F01)"
+  },
+  {
+   "id": "vt-gr-pen",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "Mức thâm nhập dịch vụ",
+   "series": [
+    "mob_subs/pop",
+    "mob_bb/pop",
+    "fix_bb/hh"
+   ],
+   "unit": "thuê bao/100 dân|hộ",
+   "freq": "năm",
+   "history": "2018-2025",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "tự tính; hh yearly chỉ 2018 và 2025(estimate)",
+   "economic_meaning": "Độ bão hòa",
+   "investment_question": "Còn dư địa phân khúc nào?",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-gr-bench",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "Thuê bao di động/100 dân: VN vs ASEAN",
+   "series": [
+    "mobile_per100 x 6 nước"
+   ],
+   "unit": "thuê bao/100 dân",
+   "freq": "năm",
+   "history": "2015-2024",
+   "source_files": [
+    "data/telecom-benchmarks.js"
+   ],
+   "derived": "không",
+   "economic_meaning": "So sánh quốc tế",
+   "investment_question": "VN còn dư địa so ASEAN?",
+   "signal_type": "structural",
+   "status": "ẩn: benchOk() cần VNM >= 2025, dữ liệu dừng 2024 (telecom-dashboard.js:29)"
+  },
+  {
+   "id": "vt-gr-revmix",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "Doanh thu theo phân khúc (triệu USD)",
+   "series": [
+    "rev_mobile_usd",
+    "rev_fixed_usd"
+   ],
+   "unit": "triệu USD",
+   "freq": "năm",
+   "history": "2015-2018",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "không",
+   "economic_meaning": "Cơ cấu doanh thu",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "status": "ẩn + chưa gắn vào qpanel nào (orphan)"
+  },
+  {
+   "id": "vt-cp-hhi",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "Mức tập trung thị trường (CR3, HHI)",
+   "series": [
+    "shares.mobile",
+    "shares.fixed"
+   ],
+   "unit": "CR3 %, HHI",
+   "freq": "2016, 2018",
+   "history": "2016-2018",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "CR3, HHI tự tính, bỏ nhóm Khác",
+   "economic_meaning": "Cạnh tranh",
+   "investment_question": "Thị trường có tập trung/ổn định?",
+   "signal_type": "structural",
+   "status": "orphan: dựng nhưng không đặt vào qpanel; dữ liệu 8 năm tuổi"
+  },
+  {
+   "id": "vt-cp-rev",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "Doanh thu các tập đoàn viễn thông",
+   "series": [
+    "op_rev_viettel",
+    "op_rev_vnpt",
+    "op_rev_mobifone"
+   ],
+   "unit": "nghìn tỷ đ",
+   "freq": "năm",
+   "history": "2023-2025",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "/1000",
+   "economic_meaning": "Quy mô nhà mạng",
+   "investment_question": "Ai lớn, ai tăng?",
+   "signal_type": "structural",
+   "status": "rendered chỉ Viettel+VNPT: MobiFone bị FRESH loại (điểm cuối 2024), tiêu đề không nêu"
+  },
+  {
+   "id": "vt-cp-profit",
+   "tab": "mt2",
+   "sub_tab": "market",
+   "title": "LNTT các tập đoàn viễn thông",
+   "series": [
+    "op_profit_viettel",
+    "op_profit_vnpt",
+    "op_profit_mobifone"
+   ],
+   "unit": "nghìn tỷ đ",
+   "freq": "năm",
+   "history": "2023-2025",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "/1000",
+   "economic_meaning": "Lợi nhuận nhà mạng",
+   "investment_question": "Ai sinh lời?",
+   "signal_type": "structural",
+   "status": "rendered chỉ Viettel+VNPT"
+  },
+  {
+   "id": "vt-5g-stations",
+   "tab": "mt2",
+   "sub_tab": "mobile",
+   "title": "Trạm 5G: thực hiện và mục tiêu",
+   "series": [
+    "bts_5g (merged)",
+    "Viettel stations",
+    "mục tiêu toàn quốc 68.457",
+    "Viettel +15.000 / 50.000 vị trí"
+   ],
+   "unit": "trạm",
+   "freq": "mốc công bố",
+   "history": "2024-10..2026-12",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "merged(); mục tiêu Viettel = trạm cuối 2025 + trạm xây thêm (tự tính)",
+   "economic_meaning": "Tiến độ đầu tư mạng",
+   "investment_question": "CAPEX/xây lắp 5G đến đâu so mục tiêu?",
+   "signal_type": "leading",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-5g-coverage",
+   "tab": "mt2",
+   "sub_tab": "mobile",
+   "title": "Độ phủ 5G theo dân số: thực hiện và mục tiêu",
+   "series": [
+    "cov_5g",
+    "cov_5g_b",
+    "fiveg % dân số"
+   ],
+   "unit": "%",
+   "freq": "mốc công bố",
+   "history": "2025-07..2030",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "gộp hai series khác định nghĩa (26% 2025-07, 39,52% 2025-10, 91,2% 2025, 91,9% 2026-03, 93,4% 2026-09)",
+   "economic_meaning": "Vùng phủ",
+   "investment_question": "Còn bao xa đến 99% (2030)?",
+   "signal_type": "leading",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-5g-ops (bảng)",
+   "tab": "mt2",
+   "sub_tab": "mobile",
+   "title": "Tiến độ 5G theo nhà mạng",
+   "series": [
+    "fiveg[]"
+   ],
+   "unit": "nhiều đơn vị",
+   "freq": "sự kiện",
+   "history": "2024-2026",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "không",
+   "economic_meaning": "Số thực tế đã công bố",
+   "investment_question": "-",
+   "signal_type": "confirmation",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-5g-subs",
+   "tab": "mt2",
+   "sub_tab": "mobile",
+   "title": "Thuê bao 5G: thực hiện và mục tiêu",
+   "series": [
+    "subs_5g (merged)",
+    "Viettel subscribers",
+    "Viettel target 10 triệu"
+   ],
+   "unit": "triệu",
+   "freq": "mốc",
+   "history": "2025-09..2026-09",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "merged(): dedup 45 ngày",
+   "economic_meaning": "Chuyển đổi 4G->5G",
+   "investment_question": "Thu thêm tiền (ARPU) hay chỉ chuyển gói?",
+   "signal_type": "coincident",
+   "status": "rendered; 27,2 triệu có thể lặp ở 2026-08 và 2026-09 (F10)"
+  },
+  {
+   "id": "vt-data-share, vt-data-users-rev, vt-cp-mob, vt-cp-subrev-mob",
+   "tab": "mt2",
+   "sub_tab": "mobile",
+   "title": "Tỷ lệ dùng data; đối chiếu data vs doanh thu; thị phần di động; thị phần thuê bao vs doanh thu",
+   "series": [
+    "mob_data_users",
+    "mob_traffic_subs",
+    "rev_mobile_usd",
+    "shares"
+   ],
+   "unit": "% / điểm",
+   "freq": "năm",
+   "history": "2015-2023 (shares 2016-2018)",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "tự tính",
+   "economic_meaning": "Chất lượng thuê bao, thị phần",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "status": "ẩn (FRESH) và/hoặc orphan: không đặt vào qpanel"
+  },
+  {
+   "id": "vt-fx-hhpct",
+   "tab": "mt2",
+   "sub_tab": "fixed",
+   "title": "Tỷ lệ hộ gia đình dùng cáp quang",
+   "series": [
+    "ftth_hh_pct"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2021-2025",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "không",
+   "economic_meaning": "Thâm nhập FTTH",
+   "investment_question": "Còn dư địa FTTH?",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-fx-subs",
+   "tab": "mt2",
+   "sub_tab": "fixed",
+   "title": "Thuê bao Internet băng rộng cố định",
+   "series": [
+    "fix_bb (NSO)",
+    "ftth (Bộ, bị ẩn)"
+   ],
+   "unit": "triệu",
+   "freq": "năm",
+   "history": "2017-2025",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "không",
+   "economic_meaning": "Cầu băng rộng",
+   "investment_question": "FTTH còn tăng?",
+   "signal_type": "coincident",
+   "status": "rendered 1 series (FTTH cuối 2023-10 bị FRESH loại)"
+  },
+  {
+   "id": "vt-fx-hh",
+   "tab": "mt2",
+   "sub_tab": "fixed",
+   "title": "Thuê bao cố định/số hộ",
+   "series": [
+    "fix_bb",
+    "hh"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2018, 2025",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "tự tính; hh 2025 estimate 28,14 ≈ hh 2024-04 28,1469",
+   "economic_meaning": "Thâm nhập",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-fx-asean / vt-fx-tech",
+   "tab": "mt2",
+   "sub_tab": "fixed",
+   "title": "Băng rộng cố định/100 dân VN vs ASEAN; thuê bao theo công nghệ",
+   "series": [
+    "fixed_bb_per100",
+    "ftth",
+    "xdsl"
+   ],
+   "unit": "-",
+   "freq": "năm",
+   "history": "2012-2024",
+   "source_files": [
+    "data/telecom-benchmarks.js",
+    "data/telecom-industry.json"
+   ],
+   "derived": "không",
+   "economic_meaning": "So quốc tế; chuyển dịch xDSL->FTTH",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "status": "ẩn (benchOk/FRESH); vt-fx-tech còn orphan"
+  },
+  {
+   "id": "vt-fx-fox-scope",
+   "tab": "mt2",
+   "sub_tab": "fixed",
+   "title": "FOX: doanh thu theo phạm vi báo cáo",
+   "series": [
+    "FOX revenue 4 quý",
+    "fpt_tel_rev",
+    "fpt_bb_rev"
+   ],
+   "unit": "tỷ đ",
+   "freq": "năm",
+   "history": "2018-2025",
+   "source_files": [
+    "data/telecom-financials.json",
+    "data/telecom-industry.json"
+   ],
+   "derived": "finYear(): tổng 4 quý; 2026 chưa đủ -> null",
+   "economic_meaning": "Ba phạm vi doanh thu",
+   "investment_question": "Doanh thu FOX gồm những gì?",
+   "signal_type": "coincident",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-fx-fox",
+   "tab": "mt2",
+   "sub_tab": "fixed",
+   "title": "FOX so với thị trường: tăng trưởng so với năm trước",
+   "series": [
+    "FOX revenue",
+    "fix_bb"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2018-2025 (thiếu 2020)",
+   "source_files": [
+    "data/telecom-financials.json",
+    "data/telecom-industry.json"
+   ],
+   "derived": "yoy() theo chỉ số: 2021 = 2021/2019",
+   "economic_meaning": "FOX giành thị phần?",
+   "investment_question": "FOX tăng nhanh hơn thị trường?",
+   "signal_type": "coincident",
+   "status": "rendered, có lỗi 2021 (F01)"
+  },
+  {
+   "id": "vt-tw-towers",
+   "tab": "mt2",
+   "sub_tab": "tower",
+   "title": "CTR: số trạm sở hữu",
+   "series": [
+    "ctr_towers"
+   ],
+   "unit": "trạm",
+   "freq": "tháng không đều",
+   "history": "2020-09..2026-10",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "không; trục hạng mục không theo thời gian",
+   "economic_meaning": "Tăng trưởng TowerCo",
+   "investment_question": "Có thêm trạm?",
+   "signal_type": "leading",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-tw-cotenant",
+   "tab": "mt2",
+   "sub_tab": "tower",
+   "title": "CTR: trạm có >=2 nhà mạng thuê",
+   "series": [
+    "ctr_cotenant"
+   ],
+   "unit": "trạm",
+   "freq": "tháng không đều",
+   "history": "2021-12..2026-10",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "không",
+   "economic_meaning": "Tenancy",
+   "investment_question": "Có thêm khách thuê?",
+   "signal_type": "leading",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-tw-seg",
+   "tab": "mt2",
+   "sub_tab": "tower",
+   "title": "CTR: doanh thu theo mảng",
+   "series": [
+    "ctr_rev_build/om/infra/solution"
+   ],
+   "unit": "tỷ đ",
+   "freq": "năm",
+   "history": "2023-2025 (mảng khác nhau)",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "tổng 2025 = 13.938 vs doanh thu hợp nhất 13.940 (khớp)",
+   "economic_meaning": "Cơ cấu doanh thu",
+   "investment_question": "Mảng nào tạo tăng trưởng?",
+   "signal_type": "coincident",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-tw-margin",
+   "tab": "mt2",
+   "sub_tab": "tower",
+   "title": "CTR: biên gộp theo mảng",
+   "series": [
+    "ctr_gm_*"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2023-2025",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "không",
+   "economic_meaning": "Chất lượng doanh thu",
+   "investment_question": "Mảng nào tạo biên?",
+   "signal_type": "lagging",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-tw-bridge",
+   "tab": "mt2",
+   "sub_tab": "tower",
+   "title": "CTR: doanh thu hạ tầng cho thuê trên mỗi trạm",
+   "series": [
+    "ctr_rev_infra",
+    "ctr_towers"
+   ],
+   "unit": "triệu đ/trạm",
+   "freq": "năm",
+   "history": "2023-2025",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "doanh thu cả năm / trạm cuối năm (không bình quân)",
+   "economic_meaning": "Hiệu suất cho thuê",
+   "investment_question": "-",
+   "signal_type": "coincident",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-tw-viettel",
+   "tab": "mt2",
+   "sub_tab": "tower",
+   "title": "CTR: tỷ trọng doanh thu từ Viettel",
+   "series": [
+    "ctr_viettel_share"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2018-2024",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "không",
+   "economic_meaning": "Rủi ro tập trung khách hàng",
+   "investment_question": "CTR phụ thuộc Viettel bao nhiêu?",
+   "signal_type": "risk",
+   "status": "ẩn: điểm cuối 2024 < FRESH; panel 4.3 biến mất (F11)"
+  },
+  {
+   "id": "vt-tw-owners-market",
+   "tab": "mt2",
+   "sub_tab": "tower",
+   "title": "Toàn thị trường cuối 2019: ai sở hữu trạm",
+   "series": [
+    "labelled.tower_owner_2019"
+   ],
+   "unit": "trạm",
+   "freq": "2019",
+   "history": "2019",
+   "source_files": [
+    "data/telecom-industry.json"
+   ],
+   "derived": "tự tính tỷ trọng",
+   "economic_meaning": "Thị phần TowerCo",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "status": "orphan (bảng dựng, không gắn vào qpanel)"
+  },
+  {
+   "id": "policy 1.1 viz hbars",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Giá trúng đấu giá từng khối tần số",
+   "series": [
+    "spectrum[]"
+   ],
+   "unit": "tỷ đ",
+   "freq": "sự kiện",
+   "history": "2024-2026",
+   "source_files": [
+    "data/telecom-policy.js",
+    "data/telecom-industry.json"
+   ],
+   "derived": "-",
+   "economic_meaning": "Chi phí tần số",
+   "investment_question": "Chi phí vốn nhà mạng?",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "policy 1.2 viz + viz2",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Số trạm 5G: nghĩa vụ và thực tế; phủ sóng 5G theo dân số",
+   "series": [
+    "fiveg[]"
+   ],
+   "unit": "trạm / %",
+   "freq": "mốc",
+   "history": "2024-2030",
+   "source_files": [
+    "data/telecom-policy.js"
+   ],
+   "derived": "-",
+   "economic_meaning": "Nghĩa vụ giấy phép",
+   "investment_question": "Đã vượt nghĩa vụ chưa?",
+   "signal_type": "leading",
+   "status": "rendered"
+  },
+  {
+   "id": "policy 1.3 viz + viz2",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Thuê bao chỉ dùng 2G; nghĩa vụ phủ xã băng 900 MHz",
+   "series": [
+    "fiveg[] (2G)"
+   ],
+   "unit": "triệu / %",
+   "freq": "mốc",
+   "history": "2024-2026",
+   "source_files": [
+    "data/telecom-policy.js"
+   ],
+   "derived": "-",
+   "economic_meaning": "Dọn đường 4G/5G",
+   "investment_question": "-",
+   "signal_type": "leading",
+   "status": "rendered"
+  },
+  {
+   "id": "policy 2.1 timeline",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Luật Viễn thông 2023 tới đăng ký trung tâm dữ liệu",
+   "series": [
+    "policy[]"
+   ],
+   "unit": "-",
+   "freq": "sự kiện",
+   "history": "2023-2025",
+   "source_files": [
+    "data/telecom-policy.js"
+   ],
+   "derived": "-",
+   "economic_meaning": "Khung pháp lý",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "policy 2.2 viz + viz2",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Chỉ tiêu 2030; ngưỡng hỗ trợ 15% (NQ 193)",
+   "series": [
+    "policy[]"
+   ],
+   "unit": "% / trạm",
+   "freq": "mốc",
+   "history": "2025-2030",
+   "source_files": [
+    "data/telecom-policy.js"
+   ],
+   "derived": "-",
+   "economic_meaning": "Định hướng",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "policy 2.3 gantt + hbars",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Thời hạn thí điểm Starlink; phí tần số",
+   "series": [
+    "policy[]"
+   ],
+   "unit": "nghìn đ",
+   "freq": "mốc",
+   "history": "2025-2031",
+   "source_files": [
+    "data/telecom-policy.js"
+   ],
+   "derived": "-",
+   "economic_meaning": "Cạnh tranh vệ tinh",
+   "investment_question": "Rủi ro Internet cố định vùng xa?",
+   "signal_type": "risk",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-fin-pnl-abs/yoy/share (+season, breadth)",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "1.1 Doanh thu, lợi nhuận theo nhóm; mùa vụ; mức lan rộng",
+   "series": [
+    "revenue|gross|ebitda|ebit|npat theo nhóm fixed/infra/intl"
+   ],
+   "unit": "tỷ đ / %",
+   "freq": "quý/TTM",
+   "history": "2018Q1-2026Q3",
+   "source_files": [
+    "data/telecom-financials.json"
+   ],
+   "derived": "IndustryFin.create: tổng nhóm; TTM",
+   "economic_meaning": "Tăng trưởng và lợi nhuận",
+   "investment_question": "Doanh thu có thành lợi nhuận?",
+   "signal_type": "coincident",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-fin-margin, vt-fin-cost",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "1.2 Biên lợi nhuận; cơ cấu chi phí/100 đồng",
+   "series": [
+    "gross, ebitda, ebit, npat margin"
+   ],
+   "unit": "%",
+   "freq": "quý/TTM",
+   "history": "2018-2026",
+   "source_files": [
+    "data/telecom-financials.json"
+   ],
+   "derived": "tỷ số nhóm = tổng/tổng",
+   "economic_meaning": "Chất lượng biên",
+   "investment_question": "Biên FOX giảm 51,1%->43,4%?",
+   "signal_type": "lagging",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-fin-capex-*, vt-fin-intensity, vt-fin-cip-*, vt-fin-funding",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "1.3 CAPEX, cường độ đầu tư, XDCB dở dang, nguồn tài trợ",
+   "series": [
+    "capex, da, cip, cfo, fcf"
+   ],
+   "unit": "tỷ đ / lần",
+   "freq": "quý/TTM",
+   "history": "2018-2026",
+   "source_files": [
+    "data/telecom-financials.json"
+   ],
+   "derived": "ratio capex/da, capex/revenue",
+   "economic_meaning": "Chu kỳ đầu tư",
+   "investment_question": "CAPEX bao giờ chuyển thành doanh thu/FCF?",
+   "signal_type": "leading",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-fin-recv-*, vt-fin-dso, vt-fin-conversion",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "1.4 Phải thu, DSO, chuyển lợi nhuận thành tiền",
+   "series": [
+    "receivables, revenue, cfo"
+   ],
+   "unit": "tỷ đ / ngày / lần",
+   "freq": "quý/TTM",
+   "history": "2018-2026",
+   "source_files": [
+    "data/telecom-financials.json"
+   ],
+   "derived": "DSO = phải thu bình quân / doanh thu TTM x 365; Biên CFO ÷100 vẽ chung trục \"lần\"",
+   "economic_meaning": "Chất lượng thu tiền (CTR phụ thuộc Viettel)",
+   "investment_question": "-",
+   "signal_type": "risk",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-fin-debt, vt-fin-leverage, vt-fin-interest, vt-fin-fcf, vt-fin-levdist",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "1.5 Nợ, đòn bẩy, lãi vay, FCF, phân bố đòn bẩy",
+   "series": [
+    "st_debt, lt_debt, cash, net_debt, interest"
+   ],
+   "unit": "tỷ đ / lần / %",
+   "freq": "quý",
+   "history": "2018-2026",
+   "source_files": [
+    "data/telecom-financials.json"
+   ],
+   "derived": "net debt/EBITDA TTM",
+   "economic_meaning": "Rủi ro tài chính",
+   "investment_question": "-",
+   "signal_type": "risk",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-fin-returns, vt-fin-dupont, vt-fin-roic-cycle, vt-fin-map, vt-fin-pool",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "1.6 ROE/ROA/ROIC, DuPont, bản đồ hiệu quả vốn",
+   "series": [
+    "npat, equity, ebit, invested capital"
+   ],
+   "unit": "%",
+   "freq": "TTM",
+   "history": "2018-2026",
+   "source_files": [
+    "data/telecom-financials.json"
+   ],
+   "derived": "ROE hợp nhất bình quân",
+   "economic_meaning": "Hiệu quả vốn",
+   "investment_question": "Vốn đầu tư có sinh lời?",
+   "signal_type": "lagging",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-ov-listed (bảng) + hồ sơ doanh nghiệp",
+   "tab": "mt14",
+   "sub_tab": "listed",
+   "title": "2.1 Doanh nghiệp niêm yết (11 mã); 2.2 hồ sơ",
+   "series": [
+    "10 chỉ tiêu TTM/cuối kỳ x 11 mã"
+   ],
+   "unit": "tỷ đ / %",
+   "freq": "TTM",
+   "history": "đến 2026Q3",
+   "source_files": [
+    "data/telecom-financials.json",
+    "data/telecom-industry.json"
+   ],
+   "derived": "ROE công ty mẹ; LNST hợp nhất vs cổ đông mẹ tách riêng",
+   "economic_meaning": "So sánh mã",
+   "investment_question": "Mã nào chất lượng?",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "pv-* (peer-valuation: P/E, P/B, EV/... từng mã) + .ov3 (valuation-history-chart) ",
+   "tab": "mt14",
+   "sub_tab": "valuation",
+   "title": "Định giá so sánh và lịch sử P/E, P/B từng mã",
+   "series": [
+    "P/E, P/B ngày 2018-01..2026-12"
+   ],
+   "unit": "x",
+   "freq": "ngày",
+   "history": "2018-2026",
+   "source_files": [
+    "data/valuation-daily/telecom.json",
+    "data/company-valuation.js"
+   ],
+   "derived": "VNDirect finfo ratios 51006/51012",
+   "economic_meaning": "Định giá",
+   "investment_question": "Mã nào rẻ/đắt?",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "vbt: regime, bucket, heat, scatter, corr, dist, joint, event, oos-*, attr, v2-*",
+   "tab": "mt14",
+   "sub_tab": "valuation",
+   "title": "Định giá và xác suất sinh lời (khoảng 25 chart)",
+   "series": [
+    "rổ ngành P/E, P/B, pe_norm, pb_resid, pe_ex_top1"
+   ],
+   "unit": "percentile / %",
+   "freq": "tháng",
+   "history": "2018-2026 (percentile 60T chỉ 33 tháng)",
+   "source_files": [
+    "data/valuation-backtest/telecom.json"
+   ],
+   "derived": "percentile PIT 60T; lớp bằng chứng \"Descriptive Only\"",
+   "economic_meaning": "Định giá lịch sử và lợi suất",
+   "investment_question": "Mua ở vùng định giá nào thắng?",
+   "signal_type": "confirmation",
+   "status": "rendered; mô tả, không kiểm định (evidence.class=Insufficient Evidence)"
+  },
+  {
+   "id": "consensus (sector-consensus.js)",
+   "tab": "mt14",
+   "sub_tab": "consensus",
+   "title": "Định giá · Consensus: giá, P/E, giá mục tiêu, khuyến nghị",
+   "series": [
+    "11 mã"
+   ],
+   "unit": "x / % / nghìn đ",
+   "freq": "snapshot 2026-12-01",
+   "history": "-",
+   "source_files": [
+    "data/consensus-telecom.js"
+   ],
+   "derived": "upside = gmt/close-1",
+   "economic_meaning": "Kỳ vọng sell-side",
+   "investment_question": "Upside?",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "vt-news (tin ngành, 28 bài, 16 sự kiện, 11 chủ đề)",
+   "tab": "mt7",
+   "sub_tab": "-",
+   "title": "Chủ đề nóng",
+   "series": [
+    "articles/events/topics"
+   ],
+   "unit": "-",
+   "freq": "sự kiện",
+   "history": "đến 2026-11-10",
+   "source_files": [
+    "data/telecom-news.json"
+   ],
+   "derived": "-",
+   "economic_meaning": "Tin catalyst",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "cy-main/cy-monitor/cy-heatmap (động lượng op)",
+   "tab": "mt15",
+   "sub_tab": "01 Vị trí trong chu kỳ",
+   "title": "Động lượng doanh thu quý FOX+CTR (g3 yoy 3 tháng)",
+   "series": [
+    "tel_domestic_rev"
+   ],
+   "unit": "% yoy; nhãn Tăng tốc/Ổn định/Chậm lại",
+   "freq": "tháng (số quý chia đều 3 tháng)",
+   "history": "2018-03..2026-09 (105 dòng tháng)",
+   "source_files": [
+    "data/cycle/telecom.json",
+    "data/telecom-financials.json"
+   ],
+   "derived": "g3 = tổng 3 tháng/cùng kỳ - 1; deadband MAD",
+   "economic_meaning": "Động lượng",
+   "investment_question": "Ngành đang tăng tốc hay chậm lại?",
+   "signal_type": "coincident",
+   "status": "rendered"
+  },
+  {
+   "id": "cy-d-contrib",
+   "tab": "mt15",
+   "sub_tab": "02 Động lực chu kỳ",
+   "title": "Lợi nhuận thay đổi nhờ cả nhóm hay chỉ vài mã",
+   "series": [
+    "fin[].contrib",
+    "top_share"
+   ],
+   "unit": "tỷ đ",
+   "freq": "quý",
+   "history": "2018Q1-2026Q3",
+   "source_files": [
+    "data/cycle/telecom.json"
+   ],
+   "derived": "contrib theo mã",
+   "economic_meaning": "Tập trung lợi nhuận",
+   "investment_question": "LNST rổ do VGI?",
+   "signal_type": "structural",
+   "status": "rendered"
+  },
+  {
+   "id": "chỉ báo (6 ô) + cy-d-validation",
+   "tab": "mt15",
+   "sub_tab": "03 Chỉ báo dẫn dắt / 04 Kiểm định",
+   "title": "6 chỉ báo; ma trận 18 kiểm định",
+   "series": [
+    "fox_rev_yoy",
+    "ctr_rev_yoy",
+    "fox_capex",
+    "fox_gm",
+    "nso_rev_yoy",
+    "mob_bb"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "Q/M",
+   "history": "xem indicator_mapping",
+   "source_files": [
+    "data/cycle/telecom.json"
+   ],
+   "derived": "Newey-West + Holm + bootstrap khối",
+   "economic_meaning": "Chỉ báo báo trước lợi nhuận",
+   "investment_question": "Chỉ báo nào dẫn?",
+   "signal_type": "leading",
+   "status": "rendered"
+  },
+  {
+   "id": "cy-s5-cum, cy-s5-compare, cy-s5-group",
+   "tab": "mt15",
+   "sub_tab": "05 Cổ phiếu và động lượng",
+   "title": "Rổ FOX+CTR+VGI vs VN-Index",
+   "series": [
+    "giá điều chỉnh 3 mã"
+   ],
+   "unit": "% / điểm gốc 100",
+   "freq": "ngày",
+   "history": "2016-2026 (rổ vốn hóa từ 2018)",
+   "source_files": [
+    "data/cycle/telecom-research.json"
+   ],
+   "derived": "price return, rổ tỷ trọng đều; không có mã hủy niêm yết",
+   "economic_meaning": "Chu kỳ cổ phiếu",
+   "investment_question": "Rổ có thắng VN-Index?",
+   "signal_type": "confirmation",
+   "status": "rendered"
+  }
+ ],
+ "tables": [
+  {
+   "id": "vt-ov-outlook",
+   "tab": "mt1/outlook",
+   "content": "13 mốc phía trước (cấp phép, nghĩa vụ phủ sóng, kế hoạch)"
+  },
+  {
+   "id": "0.2 ma trận mức liên quan",
+   "tab": "mt1/map",
+   "content": "CTR/FOX/VGI x 9 yếu tố (g5, ftth, arpu, bts, ten, capex, dc, dig, ent) với mức Trực tiếp/Gián tiếp/Ít liên quan/Chưa đủ cơ sở"
+  },
+  {
+   "id": "vt-5g-ops",
+   "tab": "mt2/mobile",
+   "content": "Số thực tế 5G theo nhà mạng đã công bố"
+  },
+  {
+   "id": "vt-cp-hhi / vt-cp-subrev-mob / vt-tw-owners-market",
+   "tab": "mt2",
+   "content": "CR3-HHI, thị phần thuê bao vs doanh thu, chủ sở hữu trạm 2019 (3 bảng orphan, không hiển thị)"
+  },
+  {
+   "id": "vt-ov-listed",
+   "tab": "mt14/listed",
+   "content": "11 mã x 10 chỉ tiêu TTM (sắp xếp được)"
+  },
+  {
+   "id": "consensus table",
+   "tab": "mt14/consensus",
+   "content": "close, P/E, P/B, vốn hóa, gmt, upside, plan_lnst26"
+  },
+  {
+   "id": "vp-* chip/impact (telecom-policy.js)",
+   "tab": "mt2/policy",
+   "content": "hướng tác động (up/down/flat), kênh tài chính, mã liên quan cho 6 module"
+  }
+ ],
+ "text_blocks": [
+  {
+   "location": "Vien-thong/app/telecom-dashboard.js:274-300 (dataBrief lead + note)",
+   "kind": "lead",
+   "quote": "Thuê bao 5G tăng nhanh: ... chưa có ARPU hoặc doanh thu dịch vụ di động cùng kỳ để kiểm chứng nhà mạng có thu thêm tiền trên mỗi thuê bao.",
+   "note": "Câu kết luận trung thực nhưng \"tăng nhanh\" hard-code; số lặp ô thẻ"
+  },
+  {
+   "location": "Vien-thong/app/telecom-dashboard.js:370 (mobilePane sublead)",
+   "kind": "sublead",
+   "quote": "Hai khả năng cần phân biệt: thuê bao chuyển từ 4G sang 5G với cùng mức chi tiêu, hay nhà mạng thu thêm tiền trên mỗi thuê bao...",
+   "note": "Câu hỏi đầu tư đúng trọng tâm; thiếu dữ liệu ARPU nên không kết luận được"
+  },
+  {
+   "location": "Vien-thong/app/telecom-dashboard.js:446 leadFox()",
+   "kind": "lead",
+   "quote": "Chênh lệch này chưa đủ để kết luận FOX giành thị phần: doanh thu FOX gồm cả mảng ngoài Internet...",
+   "note": "Thận trọng đúng; nhưng dùng doanh thu hợp nhất năm với yoy lỗi 2021"
+  },
+  {
+   "location": "Vien-thong/app/telecom-dashboard.js:483-490 (towerPane sublead)",
+   "kind": "lead",
+   "quote": "(1) CTR có thêm vị trí sở hữu không: 12.080 vị trí ... (2) ... 1,03 lần ... (3) Doanh thu cho thuê và biên gộp ...",
+   "note": "Lặp lại KPI + chart; 1,03 lần lạc hậu so với 653 trạm >=2 khách thuê (F06)"
+  },
+  {
+   "location": "data/telecom/value-chain.json:725",
+   "kind": "exposure CTR/ten",
+   "quote": "Doanh thu tăng mà chi phí trạm gần như giữ nguyên, nên biên lợi nhuận tăng",
+   "note": "Cơ chế đúng lý thuyết nhưng dữ liệu cho thấy biên gộp hạ tầng 31,0% (2023) -> 28,88% (2025) và tenancy phẳng 1,03 (F07)"
+  },
+  {
+   "location": "data/telecom-policy.js module 1.2",
+   "kind": "insight",
+   "quote": "cả nước đã có 60.034 trạm (gấp 20 lần ngưỡng một giấy phép)",
+   "note": "So tổng toàn quốc (3 nhà mạng) với nghĩa vụ MỘT giấy phép: so sánh không cùng phạm vi, dễ hiểu nhầm là \"đã vượt xa\""
+  },
+  {
+   "location": "data/telecom-news.json topics[*].next_check",
+   "kind": "generic",
+   "quote": "Theo dõi: số trạm 5G, thuê bao 5G và tỷ lệ phủ sóng ở đợt công bố tiếp theo.",
+   "note": "Chung chung: không nêu ngưỡng/ngày/tác động lên P&L"
+  },
+  {
+   "location": "Vien-thong/app/telecom-dashboard.js:624",
+   "kind": "filler",
+   "quote": "Mỗi mục đi theo các khâu; mỗi nhóm trả lời một câu hỏi bằng dữ liệu, biểu đồ đặt ngay bên dưới.",
+   "note": "Chữ khung, không có thông tin"
+  },
+  {
+   "location": "scripts/cycle_configs/telecom.py mode_reason",
+   "kind": "cycle",
+   "quote": "Viễn thông là dịch vụ thuê bao thiết yếu: ... không có pha co hẹp doanh thu để gán 4 pha ...",
+   "note": "Lý do chọn momentum có cơ chế riêng ngành (thuê bao định kỳ, capex 5G, TowerCo) - tốt"
+  },
+  {
+   "location": "data/sector-assessment/telecom.json",
+   "kind": "assessment",
+   "quote": "status: illustration; theses: []; catalysts: []; score: null",
+   "note": "Khung Đánh giá ngành và Catalyst trống"
+  }
+ ],
+ "driver_map": {
+  "chuoi": "Chính sách/số hóa (tần số, tắt 2G, NQ57) -> Cung: trạm 5G, FTTH, tenancy -> Cầu: thuê bao + ARPU -> Doanh thu dịch vụ (ổn định, ít nhạy chu kỳ) -> Chi phí cố định (khấu hao, tần số) / Biên -> LNST (FX với VGI) -> Dòng tiền sau CAPEX -> Định giá (re-rating, cổ tức) -> Cổ phiếu FOX/CTR/VGI",
+  "demand": [
+   "vt-gr-index",
+   "vt-gr-yoy",
+   "vt-gr-netadd",
+   "vt-gr-pen",
+   "vt-5g-subs",
+   "vt-fx-hhpct",
+   "vt-fx-subs",
+   "vt-fx-hh",
+   "dataBrief"
+  ],
+  "supply": [
+   "vt-5g-stations",
+   "vt-5g-coverage",
+   "vt-tw-towers",
+   "vt-tw-cotenant",
+   "policy 1.2",
+   "policy 1.3"
+  ],
+  "pricing": [
+   "(thiếu) prices[] có 17 dòng 2024-10..2026-03 nhưng chart giá/ARPU đã bỏ 26/11/2026; ARPU không có nguồn định kỳ"
+  ],
+  "cost": [
+   "vt-fin-cost",
+   "policy 1.1 (chi phí tần số 19.921 tỷ)",
+   "vt-fin-interest"
+  ],
+  "margin": [
+   "vt-fin-margin",
+   "vt-tw-margin",
+   "indicator fox_gm"
+  ],
+  "utilization": [
+   "vt-tw-cotenant",
+   "vt-tw-bridge",
+   "(tenancy ratio chỉ có ở KPI, chart đã bỏ 26/11)"
+  ],
+  "inventory": [
+   "không áp dụng (dịch vụ); thay bằng vt-fin-cip (XDCB dở dang)"
+  ],
+  "capex": [
+   "vt-fin-capex-*",
+   "vt-fin-intensity",
+   "vt-fin-cip-*",
+   "vt-fin-funding",
+   "indicator fox_capex",
+   "vt-ov-outlook"
+  ],
+  "earnings": [
+   "vt-fin-pnl-*",
+   "vt-ov-listed",
+   "cy-d-contrib",
+   "vt-cp-profit"
+  ],
+  "valuation": [
+   "pv-*",
+   ".ov3",
+   "vbt-*",
+   "consensus"
+  ],
+  "policy": [
+   "policy 1.1-2.3",
+   "vt-ov-outlook",
+   "vt-news"
+  ],
+  "stock": [
+   "cy-s5-*"
+  ],
+  "ghi_chu_lien_ket": "Mắt xích Volume/ASP -> Revenue thiếu ARPU và giá; mắt xích Earnings -> Valuation chưa nối: trang Định giá không dùng EPS FOX/CTR/VGI theo kế hoạch (plan_lnst26) dù đã có trong consensus-telecom.js."
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "fox_rev_yoy (coincident)",
+   "source_chart": "Gần nhất: vt-fin-pnl-abs/yoy (mt14/fin, nhóm fixed=FOX, quý) và vt-fx-fox-scope (mt2/fixed, doanh thu FOX năm, cùng finYear); KHÔNG có chart doanh thu quý FOX riêng trong Bức tranh ngành",
+   "dataset": "data/telecom-financials.json FOX.revenue -> data/raw/cycle/telecom/series/fox_rev.json (35 quý, 2018Q1-2026Q3)",
+   "transformation": "yoy quý, đặt tại tháng cuối quý",
+   "frequency": "Q",
+   "known_lag": "known = cuối quý + 45 ngày (Q4 +90); fin[] dùng report_date thật (vd 2026Q3: 2026-10-30 vs chỉ báo 2026-11-14)",
+   "expected_relation": "FOX tăng doanh thu -> doanh thu rổ (+); chỉ cơ học vì FOX là cấu phần rổ",
+   "validation": "revenue_yoy lag0 corr 0,108 n=31 weak; npat_yoy lag3 0,298 n=24 weak; gm_chg 0,173 n=30 weak; p_adj=1,0",
+   "limitations": "Cấu phần của rổ; VGI chiếm 57% doanh thu rổ nên tương quan thấp; target gồm VGI",
+   "match_evidence": "KHỚP: 35/35 điểm bằng financials (sai lệch 0); 2025 tổng 4 quý = 19.507 tỷ (vt-fx-fox-scope); khác phạm vi fpt_tel_rev 2025 = 18.702 (mảng FPT)"
+  },
+  {
+   "indicator": "ctr_rev_yoy (leading, giả thuyết)",
+   "source_chart": "Gần nhất: vt-tw-seg (mt2/tower, năm, tổng mảng 2025 = 13.938) và vt-fin-pnl (nhóm infra); không có chart doanh thu quý CTR",
+   "dataset": "financials CTR.revenue -> series/ctr_rev.json (35 quý)",
+   "transformation": "yoy quý",
+   "frequency": "Q",
+   "known_lag": "cuối quý + 45 ngày",
+   "expected_relation": "Ngân sách capex Viettel -> doanh thu xây lắp CTR -> (giả thuyết) đi trước doanh thu dịch vụ",
+   "validation": "revenue_yoy lag0 corr 0,354 n=31 weak; npat_yoy lag3 0,036; gm_chg 0,095; verdict weak cả 3",
+   "limitations": "Best lag = 0 nên KHÔNG chứng minh vai trò dẫn; yoy Q1-Q3/2026: +38,9%, +28,4%, +6,6% (hiệu ứng nền 2025Q3 = 3.965); nhãn \"leading\" chưa có bằng chứng",
+   "match_evidence": "KHỚP: 2025 tổng quý = 13.940 vs 13.938 theo mảng (chênh 2 tỷ do làm tròn)"
+  },
+  {
+   "indicator": "fox_capex (leading, giả thuyết)",
+   "source_chart": "vt-fin-capex-abs/yoy (mt14/fin) + vt-fin-intensity; không có trong Bức tranh ngành",
+   "dataset": "financials FOX.capex -> series/fox_capex.json (31 quý, thiếu 4 quý đầu mẫu)",
+   "transformation": "yoy quý",
+   "frequency": "Q",
+   "known_lag": "cuối quý + 45 ngày",
+   "expected_relation": "Capex mạng tăng -> doanh thu tăng sau 2-6 quý, nén FCF",
+   "validation": "lag 6: revenue 0,109 (n=21), npat -0,029 (n=16, SAI chiều), gm 0,143 (n=21); weak, small_sample",
+   "limitations": "n 16-21 quý; thiếu 2019Q1-Q2 và hai quý khác",
+   "match_evidence": "KHỚP với telecom-financials (0 sai lệch); 2026Q3 = 584,966 tỷ, yoy +26,8%"
+  },
+  {
+   "indicator": "fox_gm (coincident)",
+   "source_chart": "vt-fin-margin (mt14/fin, nhóm fixed) và hồ sơ FOX (profileLead: biên gộp TTM)",
+   "dataset": "financials FOX.gross / FOX.revenue -> series/fox_gm.json",
+   "transformation": "level (%)",
+   "frequency": "Q",
+   "known_lag": "cuối quý + 45 ngày",
+   "expected_relation": "Biên tăng -> LNST tăng",
+   "validation": "corr 0,112-0,196, weak",
+   "limitations": "Biên gộp quý 51,07% (2025Q3) -> 43,35% (2026Q3) trong khi doanh thu +20% và LNST +13% yoy: chưa có chart giải thích (khấu hao, giá vốn)",
+   "match_evidence": "KHỚP: tính lại gross/revenue = giá trị chỉ báo (0 sai lệch); lưu ý chỉ báo là biên QUÝ còn dashboard hồ sơ là TTM"
+  },
+  {
+   "indicator": "nso_rev_yoy (coincident, đối chiếu)",
+   "source_chart": "KHÔNG có chart gốc: Bức tranh ngành chỉ có doanh thu NSO NĂM (series rev: 2021-2025) trong vt-gr-index/vt-gr-yoy; chuỗi quý (6 điểm) chỉ có ở data/raw/cycle/telecom/series/nso_rev_yoy.json",
+   "dataset": "series/nso_rev_yoy.json (6 quý 2025Q1, 2025Q3-2026Q3; thiếu 2025Q2)",
+   "transformation": "level (% yoy công bố lần đầu)",
+   "frequency": "Q",
+   "known_lag": "6 ngày",
+   "expected_relation": "Cầu viễn thông toàn ngành",
+   "validation": "n=5-6 -> insufficient; không dùng",
+   "limitations": "Chỉ có 6 điểm; mức NSO bị hiệu chỉnh giữa các vintage (Q1/2025 94,7 vs ~96,7); số được lấy qua tổng hợp báo chí, chưa đối chiếu nso.gov.vn",
+   "match_evidence": "LỆCH NHẸ: năm 2025 = 380,0/355,4 = +6,9% trong khi quý đã biết 5,1/6,5/6,7 (Q2 thiếu) -> hàm ý Q2/2025 khoảng 8,9% hoặc lệch vintage; cần đối chiếu"
+  },
+  {
+   "indicator": "mob_bb (leading, hiển thị)",
+   "source_chart": "dataBrief không dùng; mobilePane KPI \"Thuê bao băng rộng di động\" (mt2/mobile) + vt-gr-netadd, vt-gr-pen (năm) dùng series mob_bb khác tập điểm",
+   "dataset": "data/telecom-industry.json series.mob_bb (15 điểm) -> series/mob_bb.json (10 điểm tháng: bỏ 2015-2018 và 2023 cuối năm)",
+   "transformation": "level",
+   "frequency": "M (rải rác)",
+   "known_lag": "30 ngày",
+   "expected_relation": "Thuê bao BB di động tăng -> doanh thu dữ liệu",
+   "validation": "n=4 -> insufficient (corr 0,98 và 0,93 là giả); không kiểm định",
+   "limitations": "Nhảy 110,5 (2026-04) -> 131,7 (2026-07) = +19% trong 3 tháng; 131,7 > tổng thuê bao di động 121,3 (mob_subs 2025): sai/khác định nghĩa",
+   "match_evidence": "LỆCH TẬP ĐIỂM: Bức tranh dùng thêm 2015-2018, 2023; chuỗi chu kỳ bỏ chúng; giá trị chung (2020-06 65,67; 2026-07 131,7) khớp"
+  },
+  {
+   "indicator": "tel_domestic_rev (chuỗi điều khiển momentum, không phải chỉ báo)",
+   "source_chart": "Không có chart gốc: FOX+CTR quý chia 3 tháng chỉ có ở tab Chu kỳ",
+   "dataset": "series/fox_rev.json + ctr_rev.json",
+   "transformation": "tổng 3 tháng yoy (g3)",
+   "frequency": "Q->M giả lập",
+   "known_lag": "cuối quý + 45 ngày",
+   "expected_relation": "Động lượng doanh thu nội địa niêm yết",
+   "validation": "-",
+   "limitations": "Q3/2026 g3 = +14,0% \"Chậm lại\" nhưng FOX +20,0% tăng tốc (12,6%->17,6%->20,0%), CTR +6,6% từ 28,4%: nhãn chung do CTR (hiệu ứng nền); các tháng 1-2 của quý vẫn có nhãn (Tăng tốc/Chậm lại) dù đã gắn cờ \"không dùng để suy luận\"",
+   "match_evidence": "Tính lại g3 2026-09 = (5916,453+4226,947)/(4929,749+3965,176)-1 = 14,04%: KHỚP"
+  }
+ ],
+ "findings": [
+  {
+   "id": "VT-01",
+   "severity": "P0",
+   "category": "data-consistency",
+   "location": "Vien-thong/app/telecom-dashboard.js:134-135, 336, 340, 469",
+   "problem": "yoy()/diff() lấy phần tử liền trước theo CHỈ SỐ mảng, không kiểm tra năm liền kề. Cats của align() thiếu 2020 (fix_bb, mob_subs không có 2020) nên điểm 2021 là thay đổi 2 năm (2019->2021) nhưng hiển thị như YoY/tăng ròng \"trong năm\". vt-fx-fox cũng thiếu 2020 (FOX 2021/2019).",
+   "evidence": "fix_bb 2019=14,8; 2021=19,3 -> chart ghi +30,4% (YoY thật khoảng +14% mỗi năm) và +4,5 triệu tăng ròng (thực ~+2,25/năm); mob_subs 2021 vs 2019 = -1,8%. vt-gr-yoy còn có 2017 vs 2015 cho mob_subs (-5,7%).",
+   "fix": "Truyền cats vào yoy/diff và chỉ tính khi Number(cats[i]) - Number(cats[i-1]) === 1, ngược lại null (không vẽ điểm). Không xóa chart.",
+   "files": [
+    "Vien-thong/app/telecom-dashboard.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "VT-02",
+   "severity": "P0",
+   "category": "quant/valuation",
+   "location": "data/valuation-backtest/telecom.json snapshot; scripts rổ ngành",
+   "problem": "P/E ngành \"P0-10\" (rẻ) bị VGI chi phối: VGI = 214.820/262.919 = 82% vốn hóa rổ; P/E rổ 16,6 là P/E của VGI (18,7) kéo xuống nhờ FOX/CTR (10,8/11,2). Cùng percentile 1,67 nhưng P/E chuẩn hóa 5N = 32,06: hai thước đo cho kết luận ngược nhau (rẻ vs đắt). LNST VGI có yếu tố tỷ giá (fin_exp: -808,9 đến +1.782 tỷ/quý).",
+   "evidence": "snapshot: pe=16.6, pe_pct=1.6667, by_metric.pe_norm.v=32.06; metric_catalog có pe_ex_top1 (bỏ VGI); lớp bằng chứng \"Descriptive Only\", percentile 60T chỉ 33 tháng; win6=1.0 trên n=3.",
+   "fix": "Mặc định hiển thị và đọc P/E bỏ mã lớn nhất (pe_ex_top1) cạnh P/E rổ; thêm dòng cảnh báo \"rổ = 82% VGI, lãi chịu tỷ giá\" ngay trên card định giá; không dùng chữ rẻ/đắt khi reliability=insufficient.",
+   "files": [
+    "Vien-thong/app/valuation-backtest.js",
+    "data/valuation-backtest/telecom.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-03",
+   "severity": "P1",
+   "category": "cycle-logic",
+   "location": "data/cycle/telecom.json views.all.fin, validation; scripts/cycle_configs/telecom.py (tickers, validation.targets)",
+   "problem": "Mục tiêu kiểm định (doanh thu/LNST rổ FOX+CTR+VGI) bị VGI chi phối còn chỉ báo là nội địa (FOX, CTR, NSO): 0/18 kiểm định supported. LNST rổ: top_share VGI = 92,4% (2026Q1), 89,9% (Q2), 119,7% (Q3, VGI -828 tỷ so tổng -692 tỷ) nên nhãn pha fin (expansion -> slowdown -> contraction) là hiệu ứng tỷ giá VGI. Ngoài VGI LNST yoy +16,9%/+13,0%/+12,9% (npat_yoy_ex_top) - ổn định, tức không có suy giảm.",
+   "evidence": "validation.method.summary: n_supported=0, n_small_sample=9; fin[2026Q3].npat_yoy=-0.1479, npat_yoy_ex_top=0.1293, top_share=1.197.",
+   "fix": "Thêm view/target \"nội địa\" (FOX+CTR) cho kiểm định, giữ view hiện tại; hiển thị npat_yoy_ex_top cạnh nhãn pha; ẩn nhãn pha fin trong chế độ momentum.",
+   "files": [
+    "scripts/cycle_configs/telecom.py"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-04",
+   "severity": "P1",
+   "category": "cycle-logic",
+   "location": "data/cycle/telecom.json views.all.op.rows; scripts/cycle_configs/telecom.py op_domestic_rev",
+   "problem": "Nhãn động lượng \"Chậm lại\" (g3 Q3/2026 = +14,0% từ +22,0%) là do CTR (+6,6% từ +28,4% vì nền 2025Q3 nhảy lên 3.965 tỷ) trong khi FOX tăng tốc (+12,6% -> +17,6% -> +20,0%). Gộp FOX+CTR che mất hai tín hiệu ngược chiều. Các tháng 1-2 của quý vẫn có nhãn Tăng tốc/Chậm lại dù đã gắn cờ không dùng suy luận.",
+   "evidence": "rows 2026-04..2026-09: momentum accel,accel,stable,decel,decel,decel; flag MIDQ ở 2026-02/04/05/07/08.",
+   "fix": "Hiển thị g3 từng cấu phần (FOX, CTR) cạnh chuỗi gộp; chỉ gán nhãn tại tháng cuối quý (3/6/9/12).",
+   "files": [
+    "scripts/cycle_configs/telecom.py",
+    "Vien-thong/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-05",
+   "severity": "P1",
+   "category": "traceability",
+   "location": "tab Chu kỳ (mt15) vs Bức tranh ngành (mt2)",
+   "problem": "Không chỉ báo nào của tab Chu kỳ có chart gốc cùng chuỗi và cùng tần suất trong Bức tranh ngành: fox_rev_yoy/ctr_rev_yoy chỉ gần các chart năm (vt-fx-fox-scope, vt-tw-seg) hoặc chart Tài chính ngành (mt14); nso_rev_yoy và chuỗi vận hành FOX+CTR không có chart gốc; không có link từ chỉ báo tới chart. sector-cycle.js không tham chiếu mt2.",
+   "evidence": "grep \"Bức tranh|mt2\" trong Vien-thong/app/sector-cycle.js = 0 kết quả; xem indicator_mapping.",
+   "fix": "Thêm trường chart_ref (id chart + tab + sub-tab) vào cấu hình chỉ báo và nút \"Xem chart gốc\"; thêm một line chart doanh thu quý FOX/CTR vào vt-fx-fox-scope hoặc 4.2 (thêm, không xóa).",
+   "files": [
+    "scripts/cycle_configs/telecom.py",
+    "Vien-thong/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-06",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "data/telecom-industry.json series.mob_bb; scripts/cycle_configs/telecom.py:ind_mob_bb",
+   "problem": "Thuê bao băng rộng di động 2026-07 = 131,7 triệu > tổng thuê bao di động cuối 2025 = 121,3 triệu (mob_subs) và nhảy +19% so 110,5 (2026-04). Tab Chu kỳ gắn cờ, nhưng KPI \"Thuê bao băng rộng di động\" ở mt2/mobile (telecom-dashboard.js:~365 kpiStrip) hiển thị 131,7 không cờ.",
+   "evidence": "mob_bb points ... [2026-04,110.5],[2026-07,131.7]; mob_subs 2025 = 121.3. Thuê bao BB di động là tập con của thuê bao di động nên không thể lớn hơn.",
+   "fix": "Thêm chú thích định nghĩa khác (thuê bao 3G/4G/5G vs SIM) vào sub của KPI hoặc dùng điểm 2026-04 đến khi xác minh nguồn 2026-07.",
+   "files": [
+    "Vien-thong/app/telecom-dashboard.js",
+    "data/telecom-industry.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-07",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "data/telecom-industry.json series ctr_tenancy, plans; data/telecom-news.json ev11; Vien-thong/app/telecom-dashboard.js:478",
+   "problem": "Tenancy CTR có ba giá trị: chuỗi 1,03 (2025-11), plans 1,045 (2025-12), tin 22/08/2026 nêu 1,05. KPI trang hiển thị lastPt = 1,03 (lạc hậu). 653 trạm có >=2 nhà mạng (2026-10) trên 12.080 trạm ngụ ý tenancy tối thiểu (12.080+653)/12.080 = 1,054.",
+   "evidence": "ctr_tenancy last = [2025-11, 1.03]; plans.ctr_tenancy v=1.045; ev11 \"tỷ lệ dùng chung 1,05 lần\"; ctr_cotenant [2026-10, 653].",
+   "fix": "Hợp nhất một chuỗi tenancy (ưu tiên số công bố mới nhất 1,05) và ghi kỳ; KPI hiển thị kỳ quan sát.",
+   "files": [
+    "data/telecom-industry.json",
+    "data/telecom/manual.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-08",
+   "severity": "P1",
+   "category": "economic-logic",
+   "location": "data/telecom/value-chain.json:725 (CTR, yếu tố ten)",
+   "problem": "Kết luận cơ chế \"Doanh thu tăng mà chi phí trạm gần như giữ nguyên, nên biên lợi nhuận tăng\" không được dữ liệu ủng hộ: biên gộp hạ tầng cho thuê 31,0% (2023) -> 28,88% (2025), tenancy 1,032 -> 1,03 (phẳng), số trạm đi ngang 12.000 -> 12.080 (10 tháng).",
+   "evidence": "ctr_gm_infra: 2023=31.0, 2025=28.88; ctr_tenancy 2023-12=1.032; ctr_towers 2025-12=12000, 2026-10=12080.",
+   "fix": "Viết lại thành điều kiện + số thực: \"Nếu tenancy tăng thì biên tăng; 2023-2025 biên gộp hạ tầng giảm 31,0% -> 28,9% khi tenancy phẳng ~1,03\".",
+   "files": [
+    "data/telecom/value-chain.json",
+    "scripts/build_telecom_value_chain.py"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "VT-09",
+   "severity": "P1",
+   "category": "integration/insight",
+   "location": "data/sector-assessment/telecom.json",
+   "problem": "Khung Đánh giá ngành và Catalyst trống: status \"illustration\", score null, theses [], catalysts []. Nhà đầu tư không có kết luận ngành, thesis hay lịch catalyst gắn với P&L (dù có 13 mốc trong vt-ov-outlook và tin 16 sự kiện).",
+   "evidence": "file: {\"status\":\"illustration\",\"score\":null,\"theses\":[],\"catalysts\":[]}",
+   "fix": "Điền theses/catalysts từ vt-ov-outlook (nghĩa vụ 900 MHz 09/2027, kế hoạch +15.000 trạm Viettel, NQ193) với số và mã (CTR/FOX/VGI); cần người viết.",
+   "files": [
+    "data/sector-assessment/telecom.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-10",
+   "severity": "P1",
+   "category": "display",
+   "location": "Vien-thong/app/telecom-dashboard.js:241-250 merged(), IND series subs_5g",
+   "problem": "merged() chỉ gộp điểm cùng giá trị khi cách nhau <= 45 ngày; subs_5g ghi \"2026-08\" (27,2) còn fiveg[] ghi 2026-09-30 (27,2): \"2026-08\" thành 2026-08-15, cách 46 ngày -> không gộp -> 27,2 triệu xuất hiện hai lần (T8 và T9/2026) trong vt-5g-subs và sparkline. Cũng bts_5g: 11.591 (2025-05) rồi 11.000 (2025-07) giảm do hai nguồn khác nhau.",
+   "evidence": "subs_5g points [..., \"2026-08\", 27.2, \"actual\"]; fiveg event 2026-09-30 subscribers 27.2; hàm near() điều kiện <= 45.",
+   "fix": "Nới ngưỡng gộp lên 60 ngày hoặc sửa ngày nguồn subs_5g thành 2026-09; bỏ điểm giảm do khác nguồn (ghi chú).",
+   "files": [
+    "Vien-thong/app/telecom-dashboard.js",
+    "data/telecom-industry.json"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "VT-11",
+   "severity": "P1",
+   "category": "display",
+   "location": "Vien-thong/app/telecom-dashboard.js:25-29 FRESH/benchOk, 350-351, 503",
+   "problem": "Quy tắc \"không vẽ chỉ tiêu không có số từ 2025\" làm biến mất không dấu vết: MobiFone khỏi vt-cp-rev/vt-cp-profit (tiêu đề \"các tập đoàn viễn thông\" nay chỉ Viettel+VNPT); so sánh ASEAN (benchOk cần VN >= 2025, dữ liệu dừng 2024) nên panel 3.3 và vt-gr-bench biến mất; vt-tw-viettel (CTR phụ thuộc Viettel 60% năm 2024) bị ẩn nên panel 4.3 mất - đúng rủi ro tập trung trọng yếu của CTR; vt-gr-revdef, vt-fx-tech, vt-data-* ẩn.",
+   "evidence": "rev_mic last=2024; mob_data_users last=2023-10; ftth last=2023-10; op_rev_mobifone last=2024; ctr_viettel_share last=2024; telecom-benchmarks.js VNM tối đa 2024.",
+   "fix": "Giữ quy tắc người dùng nhưng (a) ghi chú dưới chart \"MobiFone: số mới nhất 2024, không hiển thị\" và (b) chuyển ctr_viettel_share (60%, 2024) thành dòng chữ có nhãn năm trong 4.2; xin người dùng quyết ngoại lệ cho chỉ tiêu rủi ro.",
+   "files": [
+    "Vien-thong/app/telecom-dashboard.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-12",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "Vien-thong/app/telecom-dashboard.js:395-406 vt-5g-coverage; data/telecom-industry.json cov_5g, cov_5g_b",
+   "problem": "Độ phủ 5G toàn quốc gộp hai chuỗi khác định nghĩa trong một chart: 26% (2025-07), 39,52% (2025-10), 91,2% (2025), 91,9% (2026-03), 93,4% (2026-09): +52 điểm % trong 2 tháng (10 -> 12/2025) không có cơ chế kinh tế.",
+   "evidence": "cov_5g_b[2025-07]=26; cov_5g[2025-10]=39.52; cov_5g[2025]=91.2 (\"2025\" -> 2025-12).",
+   "fix": "Tách hai chuỗi (độ phủ ngoài trời vs trong nhà / theo dân số) hoặc ghi nguồn và định nghĩa từng điểm trong tooltip; cần kiểm nguồn gốc 26% và 39,52%.",
+   "files": [
+    "Vien-thong/app/telecom-dashboard.js",
+    "data/telecom-industry.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-13",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/consensus-telecom.js; sector-consensus.js",
+   "problem": "Consensus mỏng: 82% vốn hóa ngành (VGI) và FOX không có CTCK nào (n_ctck=0), pe_fwd = null cho cả 11 mã; CTR chỉ 2 báo cáo (MASC...) nhưng được gắn nhãn consensus với upside +61,06% (gmt 93,9 vs giá 58,3). Chỉ có P/E trailing; chưa có P/E forward dù có plan_lnst26 (VGI 10.620, FOX 4.080, CTR 622 tỷ).",
+   "evidence": "VGI: n_ctck 0; FOX: n_ctck 0, pe_fwd None, plan_lnst26 4080; CTR: n_ctck 2, upside 61.06.",
+   "fix": "Hiển thị P/E forward theo kế hoạch ĐHĐCĐ (vốn hóa / plan_lnst26) kèm nhãn \"kế hoạch, chưa phải dự báo\": VGI 214.819,7/10.620 = 20,2x; FOX 40.629,8/4.080 = 10,0x; CTR 7.468,8/622 = 12,0x; ghi rõ n=2 cho CTR.",
+   "files": [
+    "Vien-thong/app/sector-consensus.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-14",
+   "severity": "P1",
+   "category": "cycle-logic",
+   "location": "scripts/cycle_configs/telecom.py indicators[role]",
+   "problem": "Nhãn vai trò \"leading\" gán cho ctr_rev_yoy, fox_capex, mob_bb nhưng kiểm định không ủng hộ: ctr_rev best lag = 0; fox_capex corr 0,109 (revenue, lag 6), -0,029 (npat, sai chiều); mob_bb corr 0,98 với n=4 là giả. Ghi chú đã nói \"giả thuyết\" nhưng chip hiển thị vẫn là \"dẫn\".",
+   "evidence": "validation.items (xem trên); n_supported=0.",
+   "fix": "Hiển thị vai trò dạng \"giả thuyết dẫn - chưa được kiểm định ủng hộ\" khi verdict=weak/insufficient.",
+   "files": [
+    "Vien-thong/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-15",
+   "severity": "P1",
+   "category": "investment-insight",
+   "location": "mt2 (thiếu chart); data/telecom-industry.json prices[]",
+   "problem": "Mắt xích Price/ARPU -> Revenue không có chart: ARPU không có nguồn định kỳ, bảng gói cước và giá trúng thầu đã bỏ 26/11/2026; prices[] có 17 dòng chỉ ở 5 tháng (2024-10 đến 2026-03). Doanh thu/thuê bao (ARPU thô) tính được từ rev/mob_subs nhưng chưa vẽ: doanh thu NSO 2025 380.000 tỷ / thuê bao di động 121,3 triệu (gộp cả cố định/B2B nên chỉ tham chiếu).",
+   "evidence": "dataBrief note: \"chưa có ARPU hoặc doanh thu dịch vụ di động cùng kỳ\"; ev7 \"Ba nhà mạng tăng giá gói Internet cố định thấp nhất\".",
+   "fix": "Thêm vào panel 1.1 đường \"doanh thu ÷ thuê bao\" gắn nhãn \"ARPU thô tham chiếu\" (dùng sẵn rev, mob_subs, fix_bb); không cần dữ liệu mới.",
+   "files": [
+    "Vien-thong/app/telecom-dashboard.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-16",
+   "severity": "P2",
+   "category": "display",
+   "location": "Vien-thong/app/telecom-dashboard.js:478, 483-495; data/telecom-industry.json ctr_towers",
+   "problem": "vt-tw-towers/vt-tw-cotenant dùng trục hạng mục (mỗi điểm một cột) với khoảng cách thời gian không đều (2020-09, 2021-12, 2022-12, 2023-12, 2024-05, 2024-12, 2025-01..); 12.000 lặp 4 lần (2025-12, 2026-03, 2026-05, 2026-06) là số làm tròn của tin, không phải đo; kế tiếp 12.080 (2026-10).",
+   "evidence": "ctr_towers points như trên.",
+   "fix": "Đổi sang trục thời gian tuyến tính hoặc ghi \"số làm tròn\" trong tooltip các điểm 12.000.",
+   "files": [
+    "Vien-thong/app/telecom-dashboard.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-17",
+   "severity": "P2",
+   "category": "display",
+   "location": "Vien-thong/index.html:82; data/telecom-news.json updated_at",
+   "problem": "Nhãn cứng \"khung nghiên cứu 25/11/2026\" trên fiscbar trong khi dữ liệu 10/12/2026; tin ngành cập nhật 2026-11-10 (31 ngày trước kỳ dữ liệu).",
+   "evidence": "index.html:82; telecom-news.json updated_at=2026-11-10.",
+   "fix": "Bỏ ngày cứng hoặc đọc từ built_at; cập nhật tin.",
+   "files": [
+    "Vien-thong/index.html"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "VT-18",
+   "severity": "P2",
+   "category": "data-consistency",
+   "location": "data/telecom-industry.json series hh; Vien-thong/app/telecom-dashboard.js:459",
+   "problem": "hh 2025 = 28,14 (estimate) gần như bằng hh 2024-04 = 28,1469 nên mẫu số hộ phẳng; chỉ tiêu thuê bao/hộ 2025 = 25,1/28,14 = 89,2% so với tỷ lệ hộ dùng cáp quang 87,4% (hai khái niệm, chart ghi chú đã nêu). vt-fx-hh chỉ có 2 điểm (2018, 2025) nên xu hướng không đọc được.",
+   "evidence": "hh points; fix_bb 2025=25.1.",
+   "fix": "Ghi nhãn \"ước tính\" cho điểm 2025 trên chart.",
+   "files": [
+    "Vien-thong/app/telecom-dashboard.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "VT-19",
+   "severity": "P2",
+   "category": "display",
+   "location": "data/telecom-industry.json fiveg[]; Vien-thong/app/telecom-dashboard.js:376-380",
+   "problem": "Mục tiêu quốc gia 68.457 trạm 5G cuối 2025 vẽ cạnh số thực 35.304 (2025-12): đạt 52%; 60.034 đạt 09/2026, không có chú thích mục tiêu trễ. VNPT mục tiêu 55-60% vẽ ở mức 60% (cận trên). Dữ liệu có event \"target\" mang status \"actual\" (2026-02-18 90% dân số; 2G only 18,2 triệu).",
+   "evidence": "fiveg 2025-12-31 Toàn quốc target 68457; bts_5g 2025-12 35304; fiveg 2026-09-30 60034.",
+   "fix": "Ghi chú tiến độ so mục tiêu và vẽ khoảng 55-60% thay vì cận trên; chuẩn hóa event/status.",
+   "files": [
+    "Vien-thong/app/telecom-dashboard.js",
+    "data/telecom-industry.json"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "VT-20",
+   "severity": "P2",
+   "category": "display",
+   "location": "Vien-thong/app/telecom-finance.js:301",
+   "problem": "vt-fin-conversion vẽ \"Biên CFO (%) ÷ 100\" chung trục đơn vị \"lần\" với CFO/EBITDA và CFO/LNST: trộn tỷ lệ phần trăm đã chia 100 với bội số (dễ đọc nhầm).",
+   "evidence": "series name \"Biên CFO (%) ÷ 100\".",
+   "fix": "Đưa biên CFO sang đơn vị % trên trục phụ hoặc đổi nhãn \"Biên CFO (tỷ lệ)\".",
+   "files": [
+    "Vien-thong/app/telecom-finance.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "VT-21",
+   "severity": "P2",
+   "category": "content",
+   "location": "Vien-thong/app/telecom-dashboard.js:296-300, 483-490, 446; telecom-policy.js insight",
+   "problem": "Hardcode lệch dữ liệu: \"Năm 2018 và 2024–2026 có đợt khóa thuê bao\" (note vt-gr-netadd), \"quý 4/2026 vào cuối tháng 1/2027\", \"Từ 01/01/2026 FPT ghi nhận FOX theo phương pháp vốn chủ sở hữu\" nằm trong JS thay vì dữ liệu có nguồn; \"gấp 20 lần ngưỡng một giấy phép\" so tổng toàn quốc với nghĩa vụ một giấy phép.",
+   "evidence": "xem text_blocks.",
+   "fix": "Chuyển hằng chữ vào data/telecom/*.json có src; viết lại câu 60.034 vs 3.000 thành \"toàn quốc 60.034 trạm; nghĩa vụ mỗi giấy phép tối thiểu 3.000 trạm sau 2 năm\".",
+   "files": [
+    "Vien-thong/app/telecom-dashboard.js",
+    "data/telecom-policy.js"
+   ],
+   "auto_fixable": true
+  }
+ ],
+ "content_candidates": [
+  {
+   "location": "Vien-thong/app/telecom-dashboard.js:279-300 dataBrief lead + note",
+   "reason": "Lặp lại số của 4 thẻ ngay bên trên (thuê bao FTTH, 5G, trạm 5G); chỉ giữ câu \"chưa có ARPU\"",
+   "kind": "text"
+  },
+  {
+   "location": "Vien-thong/app/telecom-dashboard.js:483-490 towerPane sublead (1)(2)(3)",
+   "reason": "Lặp KPI (trạm, tenancy, doanh thu hạ tầng) và chart vt-tw-towers/vt-tw-seg",
+   "kind": "text"
+  },
+  {
+   "location": "Vien-thong/app/telecom-dashboard.js:325-329 leadMarket()",
+   "reason": "Lặp tile KPI \"Thuê bao băng rộng cố định\", \"Thuê bao di động\" của cùng sub-tab",
+   "kind": "text"
+  },
+  {
+   "location": "Vien-thong/app/telecom-dashboard.js:624 head(p2, \"Mỗi mục đi theo các khâu; ...\")",
+   "reason": "Câu khung không thông tin",
+   "kind": "text"
+  },
+  {
+   "location": "data/telecom-policy.js modules[*].insight (1.1, 1.2, 1.3, 2.2)",
+   "reason": "Insight dài lặp số có trong chart ngay cạnh (19.921 tỷ, 60.034 trạm...)",
+   "kind": "text"
+  },
+  {
+   "location": "data/telecom-news.json topics[*].next_check",
+   "reason": "\"Theo dõi: ...\" generic, nhiều chủ đề lặp cấu trúc",
+   "kind": "text"
+  }
+ ],
+ "review_list": [
+  "Ba chuỗi tenancy CTR (1,03 / 1,045 / 1,05): cần chọn nguồn đúng (VT-07).",
+  "Nguồn 26% (2025-07) và 39,52% (2025-10) của độ phủ 5G: định nghĩa là gì? (VT-12).",
+  "mob_bb 131,7 triệu (2026-07): kiểm nguồn Bộ KH&CN; có thể là số thuê bao 3G/4G/5G khác phạm vi (VT-06).",
+  "Chart orphan đã dựng nhưng không đặt vào panel (vt-cp-hhi, vt-cp-mob, vt-cp-subrev-mob, vt-data-share, vt-data-users-rev, vt-fx-tech, vt-gr-revmix, vt-tw-owners-market): chưa quyết giữ/mở lại; KHÔNG đề xuất xóa.",
+  "Giữ nguyên chart vt-tw-viettel (đang ẩn do quy tắc FRESH 2025): cần người dùng quyết ngoại lệ vì là rủi ro tập trung của CTR.",
+  "Nội dung các chart valuation-backtest.js (vbt-*) dùng khung chung: chỉ kiểm tra kết quả telecom (reliability=insufficient, 33 tháng), chưa đánh giá từng chart.",
+  "Chart tab Chu kỳ cy-s5-*: rổ 3 mã, không free-float PIT, không có mã hủy niêm yết (survivorship rows=[]): chưa rõ có nên giữ dạng backtest hay chỉ mô tả.",
+  "Doanh thu NSO năm 2025 = 380,0 (series rev, estimate) so với quý lần đầu 5,1/6,5/6,7: cần đối chiếu vintage.",
+  "sector-overview.js/tab-recap.js/sector-smart.js: lớp chung chép từ khung ngành, không audit nội dung telecom riêng."
+ ],
+ "limitations": [
+  "Không chạy trình duyệt/Chart.js: danh sách chart suy ra từ code (id, điều kiện FRESH/benchOk) và dữ liệu; trạng thái rendered/ẩn dựa trên điều kiện trong code với dữ liệu hiện có, chưa xác nhận bằng ảnh chụp.",
+  "Server local bị từ chối nên không kiểm tra hiển thị thực tế.",
+  "Không tải dữ liệu mới/không gọi WiData: mọi so sánh dùng file có sẵn trong worktree (data/telecom-*.json, data/cycle/telecom*.json, data/raw/cycle/telecom).",
+  "Phần Tài chính ngành (mt14/fin) và valuation-backtest.js dùng khung chung: kiểm số cho FOX/CTR/VGI qua telecom-financials.json, không đánh giá từng chart tab Định giá.",
+  "NSO nso_rev_yoy lấy qua tổng hợp báo chí, chưa đối chiếu nso.gov.vn (theo RESEARCH.md): không tự xác minh được."
+ ],
+ "scorecard_before": {
+  "data_consistency": {
+   "score": 11,
+   "max": 20,
+   "reason": "Khớp tốt giữa cycle raw và financials (0 sai lệch 4/4 chuỗi) nhưng có lỗi YoY 2021 (VT-01), tenancy 3 giá trị, mob_bb > tổng thuê bao, độ phủ 5G trộn định nghĩa, hardcode."
+  },
+  "economic_logic": {
+   "score": 13,
+   "max": 20,
+   "reason": "Cycle momentum có lý do ngành đúng (thuê bao định kỳ, capex 5G, TowerCo); nhưng cơ chế CTR tenancy-biên bị dữ liệu bác (VT-08), vai trò \"leading\" chưa có bằng chứng, nhãn pha LNST do tỷ giá VGI."
+  },
+  "investment_insight": {
+   "score": 10,
+   "max": 20,
+   "reason": "Policy/catalyst có số cụ thể (19.921 tỷ, 60.034 trạm); nhưng Đánh giá ngành/Catalyst trống (VT-09), không ARPU/giá, định giá không có forward P/E, VGI 82% rổ."
+  },
+  "integration": {
+   "score": 5,
+   "max": 20,
+   "reason": "Chu kỳ không tham chiếu chart nào của Bức tranh ngành; nso_rev_yoy và chuỗi op không có chart gốc; chỉ báo nằm ở Tài chính ngành chứ không phải Bức tranh (VT-05)."
+  },
+  "quant": {
+   "score": 5,
+   "max": 10,
+   "reason": "Phương pháp chặt (Newey-West, Holm, bootstrap, PIT) và trung thực: 0/18 supported, đánh dấu mẫu nhỏ; nhưng mục tiêu bị VGI chi phối, rổ 3 mã, percentile 60T chỉ 33 tháng."
+  },
+  "viz": {
+   "score": 3,
+   "max": 5,
+   "reason": "Dùng chung khung nhất quán, có nguồn dưới mọi chart; trừ điểm: nhiều chart ẩn/orphan, trục hạng mục khoảng cách thời gian không đều, trộn đơn vị ở vt-fin-conversion."
+  },
+  "cross_tab": {
+   "score": 3,
+   "max": 5,
+   "reason": "Số trạm 5G, 60.034 và 27,2 triệu thống nhất giữa dataBrief, policy, news; tenancy và độ phủ 5G thì không."
+  },
+  "total": 50
+ }
+}

@@ -1,0 +1,657 @@
+{
+ "schema": "indicator-mapping/1",
+ "fertilizer": {
+  "view_phase_series": [
+   {
+    "view": "all",
+    "series": "price_index = 50 x urê/TB(2015-2019) + 50 x DAP/TB(2015-2019); KHÔNG có chart gốc (gần nhất pb-all-61 WB Fertilizers Index, gốc 2010 = 100)"
+   },
+   {
+    "view": "dam",
+    "series": "urea_wb -> pb-10 / pb-13"
+   },
+   {
+    "view": "lan",
+    "series": "dap_wb -> pb-15 / pb-16"
+   }
+  ],
+  "note_dynamic": "source_chart_id = id host chart dựng động trong JS (Chart.js); block = data-block-id. Đã kiểm DOM bằng Playwright (tab mt2, sub-pane fb-pp-*).",
+  "indicators": [
+   {
+    "cycle_indicator": "urea_wb",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all",
+     "dam"
+    ],
+    "source_chart_id": "pb-10-host",
+    "source_block_id": "pb-10",
+    "source_charts_all": [
+     "pb-10",
+     "pb-13"
+    ],
+    "dynamic": true,
+    "tab": "mt2",
+    "sub": "fb-pp-urea",
+    "dataset_id": "data/raw/cycle/fertilizer/series/urea_wb.json (World Bank Pink Sheet); chart gốc: data/fertilizer-data.json#series.urea",
+    "transformation": "Chart gốc vẽ giá urê bình quân tháng (USD/tấn); chu kỳ dùng cùng chuỗi, đổi sang tăng trưởng 3 tháng so cùng kỳ (yoy3m).",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá urê -> doanh thu và biên đạm (DPM, DCM, DHB); tồn kho làm LNST trễ 1-2 quý"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 2,
+     "p_adj": 0.0,
+     "ref": "validation.items[indicator=urea_wb, view=dam, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.0,
+      "corr": 0.84,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.2443,
+      "n": 23,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 1,
+      "p_adj": 0.00075,
+      "corr": 0.8445,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "view": "dam",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 2,
+      "p_adj": 0.0,
+      "corr": 0.8888,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "view": "dam",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 0.6732,
+      "corr": 0.7594,
+      "n": 21,
+      "direction_ok": true
+     },
+     {
+      "view": "dam",
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 1,
+      "p_adj": 0.00096,
+      "corr": 0.8438,
+      "n": 27,
+      "direction_ok": true
+     }
+    ],
+    "rationale": "Giá bán đạm: doanh thu và biên của DPM, DCM, DHB bám giá urê; tồn kho làm LNST trễ 1-2 quý.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/fertilizer.py",
+      "note": "CONFIG.indicators id=urea_wb"
+     }
+    ],
+    "limitations": [
+     "không có giá bán nội địa theo tháng; WB là đại diện",
+     "kiểm định gồm cả 3 mục tiêu nhưng mẫu hiệu dụng ~2 chu kỳ"
+    ]
+   },
+   {
+    "cycle_indicator": "urea_zce",
+    "industry_driver": "d_demand",
+    "subsector": [
+     "all",
+     "dam"
+    ],
+    "source_chart_id": "pb-11-host",
+    "source_block_id": "pb-11",
+    "source_charts_all": [
+     "pb-11"
+    ],
+    "dynamic": true,
+    "tab": "mt2",
+    "sub": "fb-pp-urea",
+    "dataset_id": "data/raw/cycle/fertilizer/series/urea_zce_m.json (Sina ZCE UR0 cuối tháng); chart gốc: data/fertilizer-data.json#series.urea_zce_daily (1 năm, ngày)",
+    "transformation": "Chart gốc vẽ giá đóng cửa hằng ngày trong 1 năm; chu kỳ dùng giá ngày cuối tháng từ 2019-08, đổi sang yoy3m.",
+    "freq": "M",
+    "known_lag_days": 0,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá kỳ hạn Trung Quốc phản ánh cung biên/chính sách xuất khẩu -> giá urê thế giới -> doanh thu đạm"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 5,
+     "p_adj": 0.00667,
+     "ref": "validation.items[indicator=urea_zce, view=dam, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 5,
+      "p_adj": 0.02163,
+      "corr": 0.6981,
+      "n": 23,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": 0.7246,
+      "n": 20,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 4,
+      "p_adj": 0.11666,
+      "corr": 0.5986,
+      "n": 23,
+      "direction_ok": true
+     },
+     {
+      "view": "dam",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 5,
+      "p_adj": 0.00667,
+      "corr": 0.7728,
+      "n": 23,
+      "direction_ok": true
+     },
+     {
+      "view": "dam",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 5,
+      "p_adj": 1.0,
+      "corr": 0.6327,
+      "n": 19,
+      "direction_ok": true
+     },
+     {
+      "view": "dam",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 4,
+      "p_adj": 0.1076,
+      "corr": 0.6247,
+      "n": 23,
+      "direction_ok": true
+     }
+    ],
+    "rationale": "Giả thuyết dẫn dắt: nhạy với chính sách xuất khẩu Trung Quốc. Chuỗi từ 2019-08, tháng đang chạy bị loại; vai trò dẫn dắt do kiểm định quyết định.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/fertilizer.py",
+      "note": "CONFIG.indicators id=urea_zce"
+     }
+    ],
+    "limitations": [
+     "chuỗi từ 2019-08, tháng đang chạy bị loại",
+     "chart gốc chỉ có 1 năm giá ngày, không phải chuỗi cuối tháng dùng trong chu kỳ",
+     "lag chọn theo r lớn nhất, vai trò dẫn dắt không bền (sens_robust=false ở dam)"
+    ]
+   },
+   {
+    "cycle_indicator": "dap_wb",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all",
+     "lan"
+    ],
+    "source_chart_id": "pb-15-host",
+    "source_block_id": "pb-15",
+    "source_charts_all": [
+     "pb-15",
+     "pb-16"
+    ],
+    "dynamic": true,
+    "tab": "mt2",
+    "sub": "fb-pp-phos",
+    "dataset_id": "data/raw/cycle/fertilizer/series/dap_wb.json; chart gốc: data/fertilizer-data.json#series.dap",
+    "transformation": "Chart gốc vẽ giá DAP bình quân tháng (USD/tấn); chu kỳ dùng cùng chuỗi, đổi sang yoy3m.",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá DAP -> doanh thu lân và NPK"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 4,
+     "p_adj": 0.00026,
+     "ref": "validation.items[indicator=dap_wb, view=all, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 4,
+      "p_adj": 0.00026,
+      "corr": 0.7367,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.0972,
+      "n": 23,
+      "direction_ok": true
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 0.24102,
+      "corr": 0.6923,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "view": "lan",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.0077,
+      "corr": 0.5568,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "view": "lan",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.5118,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "view": "lan",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": -0.1781,
+      "n": 27,
+      "direction_ok": false
+     }
+    ],
+    "rationale": "Giá bán lân/DAP và tham chiếu cho NPK; chuỗi điều khiển pha view Lân & NPK.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/fertilizer.py",
+      "note": "CONFIG.indicators id=dap_wb"
+     }
+    ],
+    "limitations": [
+     "DAP FOB Mỹ là đại diện cho giá lân/NPK nội địa"
+    ]
+   },
+   {
+    "cycle_indicator": "dap_spread",
+    "industry_driver": "d_margin",
+    "subsector": [
+     "lan"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_charts_all": [],
+    "dynamic": false,
+    "tab": null,
+    "sub": null,
+    "dataset_id": "data/raw/cycle/fertilizer/series/dap_wb.json và phosrock_wb.json (tính trong scripts/cycle_configs/fertilizer.py:ind_dap_spread)",
+    "transformation": "Chuỗi tính từ hai chuỗi WB (không có chart gốc); diff3m (chênh 3 tháng)",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "DAP - 1,7 x quặng phốt phát -> biên gộp lân"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "ref": "validation.items[indicator=dap_spread, view=lan, target=gm_chg]"
+    },
+    "backtest_all": [
+     {
+      "view": "lan",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.3511,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "view": "lan",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.3188,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "view": "lan",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.3823,
+      "n": 27,
+      "direction_ok": true
+     }
+    ],
+    "rationale": "Biên tham chiếu cho nhà sản xuất lân; không phải chi phí thực của từng doanh nghiệp. Hệ số 1,7 là giả định kỹ thuật (không phải định mức nhà máy) và chuỗi này không có chart gốc ở Bức tranh ngành. Vai trò dẫn dắt là giả thuyết, xem kiểm định.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/fertilizer.py",
+      "note": "CONFIG.indicators id=dap_spread"
+     }
+    ],
+    "limitations": [
+     "hệ số 1,7 là giả định",
+     "chưa tính amoniac, lưu huỳnh",
+     "không có chart gốc",
+     "không có chart gốc trong Phan-bon/index.html (để trống source_chart)"
+    ]
+   },
+   {
+    "cycle_indicator": "brent_wb",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "dam"
+    ],
+    "source_chart_id": "pb-u-brent-host",
+    "source_block_id": "pb-u-brent",
+    "source_charts_all": [
+     "pb-u-brent"
+    ],
+    "dynamic": true,
+    "tab": "mt2",
+    "sub": "fb-pp-gas",
+    "dataset_id": "data/raw/cycle/fertilizer/series/brent_wb.json; chart gốc: data/fertilizer-data.json#series.brent",
+    "transformation": "Chart gốc vẽ Brent bình quân tháng (USD/thùng); chu kỳ dùng cùng chuỗi, đổi sang yoy3m và chỉ kiểm định với thay đổi biên gộp.",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "Brent (proxy giá khí neo dầu/FO) -> chi phí khí DPM/DCM -> biên gộp"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 6,
+     "p_adj": 1.0,
+     "ref": "validation.items[indicator=brent_wb, view=dam, target=gm_chg]"
+    },
+    "backtest_all": [
+     {
+      "view": "dam",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.3231,
+      "n": 27,
+      "direction_ok": false
+     }
+    ],
+    "rationale": "Chỉ kiểm định với thay đổi biên gộp (chi phí tăng nén biên); doanh thu cùng chiều giá năng lượng nên không gán hướng. Nếu r thực nghiệm ngược hướng kỳ vọng thì Brent chưa phải proxy tốt cho chi phí khí.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/fertilizer.py",
+      "note": "CONFIG.indicators id=brent_wb"
+     }
+    ],
+    "limitations": [
+     "proxy, không phải giá khí thực",
+     "r thực nghiệm có thể ngược hướng kỳ vọng (direction=-1)"
+    ]
+   },
+   {
+    "cycle_indicator": "urea_output",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all",
+     "dam"
+    ],
+    "source_chart_id": "pb-30-host",
+    "source_block_id": "pb-30",
+    "source_charts_all": [
+     "pb-30",
+     "pb-32"
+    ],
+    "dynamic": true,
+    "tab": "mt2",
+    "sub": "fb-pp-urea",
+    "dataset_id": "data/raw/cycle/fertilizer/series/urea_output.json (NSO); chart gốc: data/fertilizer-data.json#series.urea_output",
+    "transformation": "Chart gốc vẽ sản lượng urê tháng (nghìn tấn); chu kỳ dùng cùng chuỗi, đổi sang yoy3m. Số NSO bị điều chỉnh sau công bố, chuỗi dùng là bản hiện hành.",
+    "freq": "M",
+    "known_lag_days": 7,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "sản lượng -> khối lượng bán -> doanh thu"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "ref": "validation.items[indicator=urea_output, view=dam, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.0052,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "view": "dam",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.046,
+      "n": 27,
+      "direction_ok": true
+     }
+    ],
+    "rationale": "Sản lượng xác nhận khối lượng; công suất nhà máy cố định nên thường ổn định, nhưng có năm lệch mạnh khỏi giá. NSO điều chỉnh số sau công bố: chuỗi dùng là bản hiện hành, không phải số lúc công bố.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/fertilizer.py",
+      "note": "CONFIG.indicators id=urea_output"
+     }
+    ],
+    "limitations": [
+     "NSO điều chỉnh số sau công bố (known +7 ngày giả định)",
+     "giá trị lặp tháng trước ở một số tháng (data_quality)"
+    ]
+   },
+   {
+    "cycle_indicator": "npk_output",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all",
+     "lan"
+    ],
+    "source_chart_id": "pb-33-host",
+    "source_block_id": "pb-33",
+    "source_charts_all": [
+     "pb-33",
+     "pb-34"
+    ],
+    "dynamic": true,
+    "tab": "mt2",
+    "sub": "fb-pp-npk",
+    "dataset_id": "data/raw/cycle/fertilizer/series/npk_output.json (NSO); chart gốc: data/fertilizer-data.json#series.npk_output",
+    "transformation": "Chart gốc vẽ sản lượng NPK tháng (nghìn tấn); chu kỳ dùng cùng chuỗi, đổi sang yoy3m. Số NSO bị điều chỉnh sau công bố, chuỗi dùng là bản hiện hành.",
+    "freq": "M",
+    "known_lag_days": 7,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "sản lượng NPK -> khối lượng bán -> doanh thu lân/NPK"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "ref": "validation.items[indicator=npk_output, view=lan, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.0713,
+      "n": 27,
+      "direction_ok": true
+     },
+     {
+      "view": "lan",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.3818,
+      "n": 27,
+      "direction_ok": true
+     }
+    ],
+    "rationale": "Khối lượng NPK toàn quốc, mùa vụ rõ (Đông Xuân, Hè Thu); so cùng kỳ năm trước. NSO điều chỉnh số sau công bố: chuỗi dùng là bản hiện hành, không phải số lúc công bố.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/fertilizer.py",
+      "note": "CONFIG.indicators id=npk_output"
+     }
+    ],
+    "limitations": [
+     "NSO điều chỉnh số sau công bố",
+     "mùa vụ rõ"
+    ]
+   },
+   {
+    "cycle_indicator": "rice5",
+    "industry_driver": "d_demand",
+    "subsector": [
+     "all",
+     "lan"
+    ],
+    "source_chart_id": "pb-all-42",
+    "source_block_id": "pb-all-42",
+    "source_charts_all": [
+     "pb-all-42"
+    ],
+    "dynamic": true,
+    "tab": "mt2",
+    "sub": "fb-pp-all",
+    "dataset_id": "data/raw/cycle/fertilizer/series/rice5_angiang.json (FAO GIEWS); chart gốc: data/fertilizer-data.json#series.fao_rice5_angiang",
+    "transformation": "Chart gốc vẽ gạo An Giang cùng 4 đơn giá xuất khẩu nông sản; chu kỳ chỉ dùng chuỗi gạo 5% tấm An Giang, đổi sang yoy3m.",
+    "freq": "M",
+    "known_lag_days": 30,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá gạo -> thu nhập nông dân -> cầu lân/NPK nội địa"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 6,
+     "p_adj": 1.0,
+     "ref": "validation.items[indicator=rice5, view=lan, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": -0.2189,
+      "n": 23,
+      "direction_ok": false
+     },
+     {
+      "view": "lan",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.2588,
+      "n": 23,
+      "direction_ok": true
+     }
+    ],
+    "rationale": "Đại diện thu nhập nông dân/cầu phân bón; giả thuyết dẫn dắt cầu lân và NPK nội địa (xem kiểm định; nếu r ngược hướng kỳ vọng thì chưa ủng hộ giả thuyết).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/fertilizer.py",
+      "note": "CONFIG.indicators id=rice5"
+     }
+    ],
+    "limitations": [
+     "chỉ một vùng (An Giang)",
+     "known +30 ngày",
+     "r thực nghiệm có thể ngược hướng kỳ vọng"
+    ]
+   }
+  ]
+ }
+}

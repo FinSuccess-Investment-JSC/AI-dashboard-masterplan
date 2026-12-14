@@ -40,11 +40,18 @@ def _flags(p):
     return '; '.join(f) or None
 
 
+# Khách quốc tế: file nguồn (NSO) đổi thang giữa 2019-05 (nghìn lượt) và 2019-06 (lượt). Chuẩn hóa về nghìn lượt theo đúng nhãn `unit`;
+# không đổi file thô. Sau chuẩn hóa chuỗi liên tục (2019-05 = 1.326,7; 2019-06 = 1.185,4 nghìn lượt).
+RESCALE = {'intl_tourists': ('2019-06', 1000.0)}
+
+
 def _series(name, tag=True):
     d = json.loads((SERIES / f'{name}.json').read_text(encoding='utf-8'))
     out = []
+    cut, div = RESCALE.get(name, (None, 1.0))
     for x in d['rows']:
-        row = {'p': x['p'], 'v': x['v'], 'known': x.get('known')}
+        v = x['v'] / div if cut and x['p'] >= cut and x['v'] is not None else x['v']
+        row = {'p': x['p'], 'v': v, 'known': x.get('known')}
         fl = _flags(x['p']) if tag else None
         if fl:
             row['flag'] = fl
@@ -88,28 +95,39 @@ CONFIG = {
     'indicators': [
         {'id': 'retail_goods', 'label': 'Doanh thu bán lẻ hàng hóa (NSO)', 'unit': 'tỷ đồng/tháng', 'freq': 'M', 'role': 'coincident',
          'direction': 1, 'transform': 'yoy3m', 'season': True, 'views': ['all'], 'status': 'actual', 'known_lag_days': 6, 'lag_range': [0, 3],
+         'source_chart': [{'el': 'chRetail', 'block': 'bl-10', 'tab': 'mt2', 'sub': 'rf-mt2-all', 'label': 'Tổng mức bán lẻ hàng hóa và dịch vụ'},
+                          {'el': 'chRetailYoY', 'block': 'bl-16', 'tab': 'mt2', 'sub': 'rf-mt2-all', 'label': 'Tăng trưởng so cùng kỳ: tổng mức và riêng hàng hóa'}],
+         'transform_note': 'Chart gốc vẽ mức tháng và YoY tháng (nghìn tỷ, %); Chu kỳ dùng YoY 3 tháng (tổng 3 tháng so cùng kỳ). Hai nguồn NSO khác vintage nên số tháng cũ có thể lệch nhẹ.',
          'adapter': ind('retail_goods'), 'source': 'Cục Thống kê (NSO) qua WiData (74450)', 'source_url': None,
          'note': 'Cầu tiêu dùng hàng hóa, giá hiện hành; chuỗi điều khiển động lượng. ' + VINTAGE},
         {'id': 'retail_goods_real_yoy', 'label': 'Bán lẻ hàng hóa thực (yoy trừ CPI yoy)', 'unit': 'điểm %', 'freq': 'M', 'role': 'coincident',
          'direction': 1, 'transform': 'level', 'season': False, 'views': ['all'], 'status': 'proxy', 'known_lag_days': 6, 'lag_range': [0, 3],
          'adapter': ind('retail_goods_real_yoy'), 'source': 'Tính từ NSO qua WiData (bán lẻ hàng hóa, CPI)', 'source_url': None,
-         'formula': '(retail_goods[t] / retail_goods[t-12] - 1) x 100 - CPI yoy[t] (điểm %); xấp xỉ tuyến tính, NSO không công bố deflator riêng cho bán lẻ',
+         'formula': '(retail_goods[t] / retail_goods[t-12] - 1) x 100 - CPI yoy[t] (điểm %); xấp xỉ tuyến tính. NSO chỉ công bố mức loại trừ giá cộng dồn (9T/2026: +7,8%), không có chuỗi tháng; cùng kỳ 9T/2026 xấp xỉ này ≈ +7,6% (yoy cộng dồn 12,1% − CPI bình quân 4,5%), gần số NSO',
          'note': 'Tách phần giá khỏi phần lượng; tháng 1-2 nhiễu do Tết.'},
         {'id': 'credit_yoy', 'label': 'Tăng trưởng tín dụng toàn nền kinh tế (so cùng kỳ)', 'unit': '% so cùng kỳ', 'freq': 'M', 'role': 'leading',
          'direction': 1, 'transform': 'level', 'season': False, 'views': ['all'], 'status': 'actual', 'known_lag_days': 20, 'lag_range': [0, 6],
+         'source_chart': {'el': 'chCredit', 'block': 'bl-12', 'tab': 'mt2', 'sub': 'rf-mt2-all', 'label': 'Tiền gửi dân cư và tín dụng'},
+         'transform_note': 'Chart gốc tự tính YoY từ mức tuyệt đối NHNN; Chu kỳ dùng trực tiếp % so cùng kỳ (không biến đổi thêm). Hai nguồn khớp số.',
          'adapter': ind('credit_yoy', False), 'source': 'Ngân hàng Nhà nước qua WiData (75847)', 'source_url': None,
-         'note': 'Gồm cả tín dụng tiêu dùng nhưng không tách riêng; giả thuyết dẫn cầu hàng lâu bền 1-3 tháng. Dữ liệu dừng ở 2026-08 (Wi chưa cập nhật).'},
+         'note': 'Gồm cả tín dụng tiêu dùng nhưng không tách riêng; giả thuyết dẫn cầu hàng lâu bền 1-3 tháng. Dữ liệu dừng ở 2026-08 (Wi chưa cập nhật). Vai trò dẫn là giả thuyết: xem bảng kiểm định để biết độ trễ thực sự chọn và bằng chứng.'},
         {'id': 'household_deposits_yoy', 'label': 'Tăng trưởng tiền gửi dân cư (so cùng kỳ)', 'unit': '% so cùng kỳ', 'freq': 'M', 'role': 'leading',
          'direction': -1, 'transform': 'level', 'season': False, 'views': ['all'], 'status': 'actual', 'known_lag_days': 20, 'lag_range': [0, 6],
+         'source_chart': {'el': 'chCredit', 'block': 'bl-12', 'tab': 'mt2', 'sub': 'rf-mt2-all', 'label': 'Tiền gửi dân cư và tín dụng'},
+         'transform_note': 'Chart gốc dùng cùng chuỗi % so cùng kỳ này (WiData, cùng cơ sở thống kê); không dùng YoY tự tính từ mức tuyệt đối công khai vì NHNN đổi phương pháp từ 10/2025.',
          'adapter': ind('household_deposits_yoy', False), 'source': 'Ngân hàng Nhà nước qua WiData', 'source_url': None,
-         'note': 'Giả thuyết: hộ tích lũy nhanh = chi tiêu chậm (chiều ngược), nhưng cũng nhiễu bởi lãi suất huy động; cần kiểm định. Dừng ở 2026-08.'},
+         'note': 'Giả thuyết: hộ tích lũy nhanh = chi tiêu chậm (chiều ngược), nhưng cũng nhiễu bởi lãi suất huy động; cần kiểm định. Dừng ở 2026-08. Vai trò dẫn là giả thuyết: xem bảng kiểm định. NHNN đổi phương pháp thống kê tiền gửi từ 10/2025; chuỗi này (WiData) cùng cơ sở, khác YoY tự tính từ mức tuyệt đối công khai.'},
         {'id': 'cpi_yoy', 'label': 'CPI (so cùng kỳ)', 'unit': '% so cùng kỳ', 'freq': 'M', 'role': 'coincident',
          'direction': -1, 'target_directions': {'revenue_yoy': 1, 'npat_yoy': -1, 'gm_chg': -1}, 'transform': 'level', 'season': False,
          'views': ['all'], 'status': 'actual', 'known_lag_days': 6, 'lag_range': [0, 3],
+         'source_chart': {'el': 'chCpi', 'block': 'bl-11', 'tab': 'mt2', 'sub': 'rf-mt2-all', 'label': 'Lạm phát: CPI chung và nhóm tiêu dùng'},
+         'transform_note': 'Chart gốc vẽ CPI chung % so cùng kỳ (36 tháng gần nhất); Chu kỳ dùng cùng chuỗi, không biến đổi.',
          'adapter': ind('cpi_yoy', False), 'source': 'Cục Thống kê (NSO) qua WiData', 'source_url': None,
          'note': 'Hai chiều đối nghịch: lạm phát nâng doanh thu danh nghĩa (+) nhưng làm giảm sức mua thực và nén biên (-); chiều doanh thu = +, lợi nhuận/biên = -. Chỉ là nền, không phải chỉ báo dẫn.'},
         {'id': 'intl_tourists', 'label': 'Khách quốc tế đến Việt Nam', 'unit': 'nghìn lượt/tháng', 'freq': 'M', 'role': 'coincident',
          'direction': 1, 'transform': 'yoy3m', 'season': True, 'views': ['all'], 'status': 'partial', 'known_lag_days': 6, 'lag_range': [0, 3],
+         'source_chart': {'el': 'chTourist', 'block': 'bl-33', 'tab': 'mt2', 'sub': 'rf-mt2-all', 'label': 'Khách quốc tế'},
+         'transform_note': 'Chart gốc vẽ mức tháng (triệu lượt, 36 tháng gần nhất); Chu kỳ dùng YoY 3 tháng trên nghìn lượt (đã chuẩn hóa thang từ 2019-06).',
          'adapter': ind('intl_tourists', False), 'source': 'Cục Thống kê (NSO) qua WiData', 'source_url': None,
          'note': 'Chi tiêu mua sắm/trang sức của khách quốc tế (liên quan PNJ); thiếu tháng 3 hằng năm (nguồn chỉ có lũy kế quý) nên yoy 3 tháng bị trống quanh T3-T5.'},
     ],
@@ -131,6 +149,7 @@ CONFIG = {
         'financials': 'BCTC hợp nhất quý (VNDirect finfo, hiển thị là WiData), data/retail-financials.json',
     },
     'notes': [
+        'Chế độ momentum đo động lượng cầu bán lẻ vĩ mô (NSO), không phải chu kỳ lợi nhuận doanh nghiệp: tăng trưởng LNST gộp của rổ có thể do một mã (xem npat_yoy_ex_top trong views.all.fin) và bằng chứng kiểm định giữa chỉ báo vĩ mô với doanh thu, LNST, biên gộp niêm yết chưa đạt mức supported.',
         'Chế độ momentum: không gán pha và không có sự kiện A/B; chỉ động lượng vận hành, chỉ báo và kiểm định.',
         'View gồm 5 mã bán lẻ/phân phối hàng hóa (MWG, FRT, DGW, PET, PNJ). MSN và KDC (nhà sản xuất hàng tiêu dùng; MSN gồm cả nguyên liệu công nghệ cao, thịt) không vào rổ và tổng hợp BCTC; không có nhóm con nào >= 3 mã.',
         'FRT là mã hỗn hợp (FPT Shop và Long Châu nhà thuốc): số hợp nhất, không tách được theo mảng.',

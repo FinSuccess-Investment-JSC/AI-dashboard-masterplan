@@ -39,7 +39,8 @@ function sourceLine(id, parts, period, method) {
 }
 // Khối vẽ bằng HTML không nằm trong bộ chọn chart của chart-source.js → tự ghi dòng "Nguồn:" hiện sẵn.
 function pwSrc(id, parts) { const card = document.getElementById(id)?.closest('.card'); if (!card || card.querySelector(':scope>.pw-src')) return; const n = make('div', 'pw-src'); n.append('Nguồn: '); parts.map(src).filter(Boolean).forEach(([name, url], i) => { if (i) n.append('; '); const a = make('a', '', name); a.href = url || '#'; a.target = '_blank'; a.rel = 'noopener'; n.append(a); }); card.append(n); }
-function insight(id, text) { const card = document.getElementById(id)?.closest('.card'); if (!card || !text) return; const n = make('div', 'chart-insight'); n.dataset.inputOwner = 'ai'; n.innerHTML = '<b>Cách hiểu trong bối cảnh ngành · AI:</b> '; n.append(text); card.append(n); }
+// text có thể là hàm (ctx) => chuỗi: tính lúc vẽ từ dữ liệu đã nạp (Bia, 11/12/2026), lỗi thì bỏ ô, không in số cũ.
+function insight(id, text) { if (typeof text === 'function') { try { text = text({S, yoyAt, ytdYo, nf, signed, mon, short, sec, cq: s => window.COMPANY_QUARTERLY?.companies?.find(c => c.symbol === s), D: window.COMPANY_QUARTERLY, V: window.COMPANY_VALUATION}); } catch (e) { console.warn('insight', id, e); text = ''; } } const card = document.getElementById(id)?.closest('.card'); if (!card || !text) return; const n = make('div', 'chart-insight'); n.dataset.inputOwner = 'ai'; n.innerHTML = '<b>Cách hiểu trong bối cảnh ngành · AI:</b> '; n.append(text); card.append(n); }
 function legend(id, items) { const host = document.getElementById(id); if (!host) return; const l = make('div', 'legend'); items.forEach(([n, c]) => { const s = make('span', 'li'), d = make('span', 'dot'); d.style.background = c; s.append(d, n); l.append(s); }); host.after(l); }
 const finish = (c, period) => { sourceLine(c.id, c.src || [], period, c.method); insight(c.id, c.insight); };
 
@@ -145,7 +146,7 @@ function kpi(k) {
     if (l && k.pct) { const p = rs.find(x => x.date.slice(0, 7) === String(Number(l.date.slice(0, 4)) - 1) + l.date.slice(4, 7)); value = (k.signed ? signed(l.value, 1) : nf(l.value, 1)) + '%'; sub = mon(l.date) + (k.note ? ' · ' + k.note : ''); delta = p ? 'cùng tháng năm trước ' + (k.signed ? signed(p.value, 1) : nf(p.value, 1)) + '%' : ''; spark = rs.slice(-12).map(r => r.value); }
     else if (l) { value = nf(l.value / (k.div || 1), k.digits ?? 0); unit = k.unit || ''; sub = mon(l.date) + (k.note ? ' · ' + k.note : ''); delta = signed(yoyAt(rs, l), 0) + '% so cùng kỳ' + (k.ytd === false ? '' : ' · lũy kế ' + signed(ytdYo(rs), 0) + '%'); spark = rs.slice(-12).map(r => r.value); }
   } else if (k.pe) {
-    const rs = sec[k.pe]?.records || [], l = rs.at(-1); if (l) { value = nf(l[1], 1) + 'x'; sub = 'P/E rổ ' + (k.label || '') + ' · ' + short(l[0]); delta = 'P/B ' + nf(l[2], 2) + 'x'; spark = rs.slice(-30).map(r => r[1]); color = C.grey; }
+    const rs = sec[k.pe]?.records || [], l = rs.at(-1); if (l) { value = nf(l[1], 1) + 'x'; sub = (k.peText || 'P/E rổ ' + (k.label || '')) + ' · ' + short(l[0]); delta = 'P/B ' + nf(l[2], 2) + 'x'; spark = rs.slice(-30).map(r => r[1]); color = C.grey; }
   } else if (k.cq) {
     // 28/11/2026 (khung chuẩn Điện, Bia/Sữa): ô số biên theo quý một mã từ COMPANY_QUARTERLY (cùng nguồn chart biên gộp); so cùng quý năm trước.
     const D = CQ(), r = cqRow(k.cq), a = r?.[k.field] || [], i = a.map((v, j) => Number.isFinite(v) ? j : -1).filter(j => j >= 0).at(-1);

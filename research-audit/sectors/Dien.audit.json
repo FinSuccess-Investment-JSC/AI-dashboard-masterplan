@@ -1,0 +1,1355 @@
+{
+ "page": "Dien (Điện)",
+ "as_of": "2026-12-10",
+ "method": "static code + data audit (read-only)",
+ "charts": [
+  {
+   "id": "chDaily (dien-06)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn hệ thống",
+   "title": "Sản lượng điện toàn hệ thống theo ngày",
+   "series": "output_mkwh, nhập khẩu; MA7",
+   "unit": "triệu kWh",
+   "freq": "ngày",
+   "history": "120 ngày gần nhất",
+   "derived": "MA 7 ngày",
+   "source_file": "data/daily-data.js › vn_power_daily",
+   "meaning": "Nhịp tải ngắn hạn",
+   "question": "Nhu cầu điện tuần này mạnh hay yếu?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chMonthly (dien-08)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn hệ thống",
+   "title": "Sản lượng toàn hệ thống theo tháng (+so mùa vụ)",
+   "series": "tổng output_mkwh theo tháng; nhập khẩu",
+   "unit": "tỷ kWh",
+   "freq": "tháng",
+   "history": "2023-05 → nay (EVN bản tin ngày)",
+   "derived": "cộng ngày; YoY chỉ khi cả hai tháng đủ ngày; * = thiếu ngày",
+   "source_file": "data/daily-data.js › vn_power_daily; sector-runtime.js:359",
+   "meaning": "Nhu cầu điện năng",
+   "question": "Điện năng đang tăng tốc hay giảm tốc?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chPmax (dien-09)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn hệ thống",
+   "title": "Pmax theo tháng",
+   "series": "pmax_mw tối đa trong tháng",
+   "unit": "MW",
+   "freq": "tháng",
+   "history": "2023-05 → nay",
+   "derived": "max theo tháng; cơ sở thương phẩm từ 06/2024",
+   "source_file": "data/daily-data.js",
+   "meaning": "Áp lực công suất giờ cao điểm",
+   "question": "Đỉnh phụ tải có lập mức mới?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "dien-pp-peak / dien-pp-lf",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn hệ thống",
+   "title": "Pmax YoY + hệ số phụ tải",
+   "series": "Pmax, điện năng ÷ (Pmax×24h)",
+   "unit": "% / %",
+   "freq": "tháng",
+   "history": "2023-05 → nay",
+   "derived": "tự tính",
+   "source_file": "data/daily-data.js",
+   "meaning": "Điện năng vs công suất đỉnh",
+   "question": "Tăng trưởng nằm ở điện năng hay công suất đỉnh?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chMixShare (dien-07) + dien-pp-mix-abs/pct",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn hệ thống",
+   "title": "Cơ cấu huy động theo nguồn",
+   "series": "hydro, coal, gas+oil, gió+mặt trời, nhập khẩu, khác",
+   "unit": "% / triệu kWh/ngày",
+   "freq": "tháng",
+   "history": "2023-05 → nay",
+   "derived": "bình quân ngày theo nguồn",
+   "source_file": "data/daily-data.js",
+   "meaning": "Nguồn biên",
+   "question": "Nguồn nào gánh phần tăng?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "dien-pp-subst",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn hệ thống",
+   "title": "Thay thế nguồn (Δ từng nguồn vs cùng kỳ)",
+   "series": "Δ sản lượng theo nguồn",
+   "unit": "triệu kWh",
+   "freq": "tháng",
+   "history": "2024-05 → nay",
+   "derived": "Δ cùng ngày hai năm",
+   "source_file": "data/daily-data.js",
+   "meaning": "Thủy điện yếu được than/khí bù",
+   "question": "Vì sao nguồn đó được huy động?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chCapacity (dien-10)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn hệ thống",
+   "title": "Công suất nguồn cuối 2025",
+   "series": "than 28.100; thủy điện 24.640; NLTT 24.453; còn lại = 87.600 − 3 nhóm (hardcode index.html:991)",
+   "unit": "MW",
+   "freq": "năm",
+   "history": "1 điểm (cuối 2025, ước EVN)",
+   "derived": "phần còn lại là số dư",
+   "source_file": "hardcode trong Dien/index.html",
+   "meaning": "Quy mô công suất",
+   "question": "Cơ cấu công suất hiện tại?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chOutputTarget (dien-11)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn hệ thống",
+   "title": "Sản lượng cần tăng 11,7–14,1%/năm đến 2030",
+   "series": "322,8 / 560,4 / 624,6 tỷ kWh",
+   "unit": "tỷ kWh",
+   "freq": "năm",
+   "history": "2025–2030",
+   "derived": "CAGR = (560,4/322,8)^(1/5)−1 = 11,7%; 624,6 → 14,1% (khớp)",
+   "source_file": "hardcode Dien/index.html:1000",
+   "meaning": "Mục tiêu QHĐ VIII điều chỉnh",
+   "question": "Cầu có đủ cho mục tiêu?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chOutputSources (dien-11-sources)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn hệ thống",
+   "title": "Sản lượng 9T2025 vs 9T2026 theo nguồn",
+   "series": "than 115,24→132,63; khí 14,87→20,48; NK 6,19→10,30; NLTT 29,75→33,60; thủy 75,15→68,48",
+   "unit": "tỷ kWh",
+   "freq": "kỳ 9T",
+   "history": "2 kỳ",
+   "derived": "Δ, YoY; than +17,39 = 72% mức tăng ròng",
+   "source_file": "hardcode Dien/index.html:1001-1007 (số lũy kế EVN)",
+   "meaning": "Nguồn đóng góp tăng",
+   "question": "Than thay thế thủy điện bao nhiêu?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chEnso (dien-04) / chNino34 (dien-05)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn hệ thống (2.1 khí hậu)",
+   "title": "ONI; Niño 3.4 tuần",
+   "series": "oni (SST anomaly 3 tháng), ssta tuần",
+   "unit": "°C",
+   "freq": "tháng / tuần",
+   "history": "ONI 1990 → 2026-10; Niño3.4 2010 → 2026-12-02",
+   "derived": "không",
+   "source_file": "data/daily-data.js › enso_oni, nino34_weekly",
+   "meaning": "Tín hiệu khô/ẩm",
+   "question": "ENSO nghiêng El Niño hay La Niña?",
+   "signal_type": "leading (giả định; kiểm: xem F-11)"
+  },
+  {
+   "id": "chCoalM (dien-12)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "03 Nhiệt điện than (đầu vào)",
+   "title": "Giá than Newcastle/Nam Phi bình quân tháng",
+   "series": "coal_au, coal_za",
+   "unit": "USD/tấn",
+   "freq": "tháng",
+   "history": "36 tháng",
+   "derived": "không",
+   "source_file": "data/daily-data.js › wb_energy_monthly (World Bank)",
+   "meaning": "Chi phí biến đổi tham chiếu",
+   "question": "Chi phí nhiên liệu than đang lên hay xuống?",
+   "signal_type": "leading/cost"
+  },
+  {
+   "id": "chGasM (dien-13)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "04 Nhiệt điện khí (đầu vào)",
+   "title": "Giá LNG Nhật, TTF, Henry Hub",
+   "series": "lng_japan, gas_europe, gas_us",
+   "unit": "USD/MMBtu",
+   "freq": "tháng",
+   "history": "2010 → 2026-11",
+   "derived": "không",
+   "source_file": "data/daily-data.js › wb_energy_monthly",
+   "meaning": "Chi phí LNG/khí",
+   "question": "Chi phí khí/LNG?",
+   "signal_type": "leading/cost"
+  },
+  {
+   "id": "dien-pp-fuel-{month|day}-{base|coal|lng}",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "03/04 (giá nhiên liệu)",
+   "title": "Benchmark nhiên liệu (base 100, than, LNG JKM ICE)",
+   "series": "Newcastle ICE Dec26 (hợp đồng đơn), JKM ICE Feb27 (hợp đồng đơn), HH",
+   "unit": "chỉ số / USD",
+   "freq": "ngày",
+   "history": "2024-12 → nay (516 phiên)",
+   "derived": "base 100",
+   "source_file": "data/daily-data.js › coal_newcastle, lng_jkm",
+   "meaning": "Giá giao ngay tham chiếu",
+   "question": "Nhiên liệu đang đắt lên?",
+   "signal_type": "leading/cost"
+  },
+  {
+   "id": "chTariff (dien-14)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01/07 Giá bán lẻ",
+   "title": "Giá bán lẻ điện bình quân qua các lần điều chỉnh",
+   "series": "1.864,44 → 2.159,90 đ/kWh (6 mốc)",
+   "unit": "đ/kWh",
+   "freq": "sự kiện",
+   "history": "2019-03 → 2026-11",
+   "derived": "mức tăng hardcode; −2% từ 01/11/2026 (khớp 2.204,07→2.159,90 = −2,00%)",
+   "source_file": "hardcode Dien/index.html:1022",
+   "meaning": "Doanh thu EVN; khả năng thanh toán",
+   "question": "EVN có dư địa trả nhà máy?",
+   "signal_type": "structural/risk"
+  },
+  {
+   "id": "chFmpTrend (dien-15)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "04 Giá & kinh tế phát điện",
+   "title": "FMP theo tháng + CAN năm",
+   "series": "FMP 2023-01 → 2026-10 (46 điểm), CAN 2024–26",
+   "unit": "đ/kWh",
+   "freq": "tháng",
+   "history": "46 tháng",
+   "derived": "FMP 10T26 = 1.483,4; +55,2% vs 10T25 (955,6) — kiểm lại KHỚP",
+   "source_file": "hardcode Dien/index.html:1028-1034 (PGV IR)",
+   "meaning": "Giá thị trường phần ngoài Qc",
+   "question": "Giá thị trường điện lên hay xuống?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "dien-pp-hydro-econ / dien-pp-spread-{coal|lng}",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02/03/04 Kinh tế phát điện",
+   "title": "Spread FMP − chi phí nhiên liệu ước (than nhập, LNG); kinh tế thủy điện",
+   "series": "FMP, JKM/Newcastle, tỷ giá, hao nhiệt (FUEL.HR_*)",
+   "unit": "đ/kWh, %",
+   "freq": "tháng",
+   "history": "theo dữ liệu có",
+   "derived": "minh họa, không phải biên thực",
+   "source_file": "Dien/app/power-picture.js:330-345",
+   "meaning": "Biên nhiên liệu minh họa",
+   "question": "Biên biến đổi nhiệt điện?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "dien-hydro-reservoirs (3 hình)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Thủy điện (đầu vào)",
+   "title": "Mực nước so TB 5 năm; vị trí trong dải; nước về so bình thường",
+   "series": "level, inflow, spill, generation theo hồ",
+   "unit": "%",
+   "freq": "ngày→tháng",
+   "history": "2020-01 → 2026-12-09 (39 hồ)",
+   "derived": "TB 5 năm cùng kỳ; n/total hồ đủ ≥80% ngày",
+   "source_file": "data/hydro-reservoirs.js; hydro-reservoirs.js",
+   "meaning": "Nước tích trữ/nước về",
+   "question": "Mùa khô sắp tới thiếu nước?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "dien-hydro-rainfall",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "02 Thủy điện (đầu vào)",
+   "title": "Mưa lưu vực: thực tế IMERG + dự báo GFS",
+   "series": "mưa bất thường theo lưu vực",
+   "unit": "mm/%",
+   "freq": "ngày",
+   "history": "theo file",
+   "derived": "gộp theo lưu vực thượng nguồn",
+   "source_file": "data/hydro-rainfall.js",
+   "meaning": "Nước về tương lai gần",
+   "question": "Mưa có cứu hồ?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "dien-pp-re-share / dien-solar-potential",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "05 Gió & mặt trời",
+   "title": "Tỷ trọng gió+mặt trời; tiềm năng bức xạ",
+   "series": "wind+solar/output; bức xạ",
+   "unit": "%",
+   "freq": "tháng/ngày",
+   "history": "2023-05 → nay",
+   "derived": "mặt trời = số chung đến 03/06/2024, sau đó trang trại + mái nhà ước tính",
+   "source_file": "data/daily-data.js; data/solar-potential.js",
+   "meaning": "Sản lượng NLTT",
+   "question": "NLTT thay nhiệt điện bao nhiêu?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "pco-* (Sản lượng doanh nghiệp)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "06 Sản lượng DN",
+   "title": "Sản lượng & Qc từng nhà máy POW, PGV",
+   "series": "output, qc theo nhà máy",
+   "unit": "triệu kWh",
+   "freq": "tháng",
+   "history": "2024-01 → (34 tháng)",
+   "derived": "PGV 4 tháng ước tính từ lũy kế",
+   "source_file": "data/power-corp-output.json",
+   "meaning": "Doanh thu theo sản lượng hợp đồng",
+   "question": "Sản lượng DN so với hệ thống?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "pp-14-pipe / chPipeline (dien-24) / p8-* (~20 chart QHĐ VIII) / pp-22-* / pp-25-retail",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "07 Chính sách",
+   "title": "Tiến độ dự án nguồn, công suất mục tiêu 2030, trần giá, giá bán lẻ",
+   "series": "pipelineShare [5,9,28,12,45]=99%; QHĐ VIII",
+   "unit": "MW, %",
+   "freq": "sự kiện/năm",
+   "history": "2025–2030",
+   "derived": "không",
+   "source_file": "data/power-policy.json; data/power-plan8*.json; Dien/index.html:984",
+   "meaning": "Nguồn cung dài hạn & cơ chế giá",
+   "question": "Cung có theo kịp cầu 2027–30?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chShortfall (dien-25)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "07 (đã ẩn pp-old 03/12)",
+   "title": "Công suất thiếu hụt nếu chậm tiến độ 2027–30",
+   "series": "4.256/8.309/13.348/13.964",
+   "unit": "MW",
+   "freq": "năm",
+   "history": "4 năm",
+   "derived": "kịch bản Bộ CT",
+   "source_file": "hardcode Dien/index.html:985",
+   "meaning": "Rủi ro cung",
+   "question": "-",
+   "signal_type": "risk"
+  },
+  {
+   "id": "bids (Trúng thầu)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "08 Trúng thầu",
+   "title": "Gói thầu EPC/lưới trúng",
+   "series": "procurement loader",
+   "unit": "tỷ đồng",
+   "freq": "sự kiện",
+   "history": "mẫu thu thập",
+   "derived": "không",
+   "source_file": "data/procurement/",
+   "meaning": "Backlog nhà thầu",
+   "question": "Nhà thầu có hợp đồng?",
+   "signal_type": "leading (backlog)"
+  },
+  {
+   "id": "power-demand-detail (9 chart: sản lượng thương phẩm theo nhóm KH, heatmap, đóng góp, mùa vụ, CN-XD vs IIP...)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "01 Toàn hệ thống (nhu cầu)",
+   "title": "Điện thương phẩm theo nhóm khách hàng",
+   "series": "segments, iip",
+   "unit": "% YoY, GWh",
+   "freq": "tháng",
+   "history": "theo bundle",
+   "derived": "đóng góp, chỉ số gốc 100",
+   "source_file": "data bundle load bởi power-demand-detail.js",
+   "meaning": "Cơ cấu cầu theo ngành",
+   "question": "Ai kéo cầu điện?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "gas-supply (B1–B8, C2–C7, D1–D4, E1–E5, LNG ≈25 chart)",
+   "tab": "mt2 Bức tranh ngành",
+   "subtab": "04 Nhiệt điện khí (đầu vào)",
+   "title": "Cung khí nội địa, mỏ, LNG nhập, kho cảng",
+   "series": "sản lượng khí, LNG hải quan, throughput",
+   "unit": "tỷ m³, tấn, %",
+   "freq": "tháng",
+   "history": "theo gas-tracker",
+   "derived": "TTM, YTD, cầu nối",
+   "source_file": "data/gas-tracker.js; gas-supply.js",
+   "meaning": "Nguồn cung khí cho điện khí",
+   "question": "Khí đủ cho Qc?",
+   "signal_type": "leading/supply"
+  },
+  {
+   "id": "vz-season-*, vz-share-*, vz-coalpx, vz-jkm, vz-oni, vz-inflow, vz-coalnc, vz-fmp, vz-gassup, vz-lngwb, vz-lngst, vz-hycap, vz-wcap",
+   "tab": "mt1 Tổng quan",
+   "subtab": "Công nghệ (than/khí/LNG/thủy điện/gió/mặt trời)",
+   "title": "Chart nhỏ trong sơ đồ quy trình 6 công nghệ",
+   "series": "tái dùng POWER_CORE",
+   "unit": "nhiều",
+   "freq": "nhiều",
+   "history": "nhiều",
+   "derived": "tái dùng",
+   "source_file": "power-overview-visual.js:74-146",
+   "meaning": "Đầu vào-đầu ra từng công nghệ",
+   "question": "Biến lợi nhuận từng công nghệ?",
+   "signal_type": "mixed"
+  },
+  {
+   "id": "dien-ov-genmix + ov-sparks",
+   "tab": "mt1 Tổng quan",
+   "subtab": "Toàn cảnh",
+   "title": "Cơ cấu huy động YTD / spark",
+   "series": "cùng nguồn bản tin ngày",
+   "unit": "%",
+   "freq": "ngày",
+   "history": "2023-05 →",
+   "derived": "YTD",
+   "source_file": "power-overview.js:180-192",
+   "meaning": "Tóm tắt",
+   "question": "-",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "dien-fin-pnl / season / breadth",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành › Lợi nhuận",
+   "title": "Doanh thu & LNST theo nhóm nguồn; mùa vụ; lan rộng",
+   "series": "revenue, npat_parent theo quý",
+   "unit": "tỷ đồng",
+   "freq": "quý",
+   "history": "2019Q1 → 2026Q3",
+   "derived": "nhóm theo ticker_group, TTM, YoY",
+   "source_file": "data/power-financials.json",
+   "meaning": "Chu kỳ lợi nhuận",
+   "question": "Lợi nhuận lan rộng hay tập trung?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dien-fin-margin / cost",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 › Biên",
+   "title": "Biên gộp/EBITDA/EBIT/LNST; cơ cấu chi phí/100đ doanh thu",
+   "series": "gross, da, interest, tax",
+   "unit": "%",
+   "freq": "quý",
+   "history": "như trên",
+   "derived": "tỷ lệ",
+   "source_file": "Dien/app/power-finance.js:181-190",
+   "meaning": "Biên",
+   "question": "Biên mở hay thu hẹp?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dien-fin-capex / intensity / cip / funding",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 › CAPEX",
+   "title": "CAPEX, cường độ, XDCB dở dang, nguồn tài trợ",
+   "series": "capex, cip, cfo",
+   "unit": "tỷ đồng",
+   "freq": "quý/năm",
+   "history": "như trên",
+   "derived": "CAPEX/KH, CAPEX/DT",
+   "source_file": "Dien/app/power-finance.js:218-250",
+   "meaning": "Chu kỳ đầu tư",
+   "question": "Vốn đầu tư tăng so với công suất?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dien-fin-recv / dso / conversion",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 › Phải thu & tiền",
+   "title": "Phải thu, DSO, CFO/EBITDA",
+   "series": "receivables, cfo",
+   "unit": "ngày/lần",
+   "freq": "quý",
+   "history": "như trên",
+   "derived": "DSO = phải thu bq/DT TTM×365",
+   "source_file": "Dien/app/power-finance.js:257-275",
+   "meaning": "Chất lượng thu tiền (rủi ro EVN)",
+   "question": "EVN trả chậm?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "dien-fin-debt / leverage / interest / fcf / levdist",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 › Nợ",
+   "title": "Cơ cấu nợ, đòn bẩy, lãi vay, FCF, phân bố",
+   "series": "debt, cash, interest",
+   "unit": "tỷ đồng/lần",
+   "freq": "quý",
+   "history": "như trên",
+   "derived": "nợ ròng/EBITDA TTM",
+   "source_file": "Dien/app/power-finance.js:281-310",
+   "meaning": "Rủi ro tài chính",
+   "question": "Đòn bẩy an toàn?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "dien-fin-returns / dupont / roic-cycle / map / pool",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 › Hiệu quả vốn",
+   "title": "ROE/ROA/ROIC, DuPont, bản đồ vốn",
+   "series": "npat, equity, assets",
+   "unit": "%",
+   "freq": "TTM/năm",
+   "history": "như trên",
+   "derived": "ROIC TTM",
+   "source_file": "Dien/app/power-finance.js:326-360",
+   "meaning": "Hiệu quả vốn",
+   "question": "Vốn có sinh lời qua chu kỳ?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "FinancialComparison (fc) + dien-ov-companies (VIS.companies)",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "02 Doanh nghiệp niêm yết",
+   "title": "Bảng so sánh chi tiết + định giá/hiệu quả/lợi nhuận 18 DN",
+   "series": "company-valuation, power-financials",
+   "unit": "x, %",
+   "freq": "quý/ngày",
+   "history": "2019 → nay",
+   "derived": "rổ 18 mã (POW…GEX; không có PGV, DTK)",
+   "source_file": "data/company-valuation.js; data/company-comparison.js",
+   "meaning": "So sánh doanh nghiệp",
+   "question": "Mã nào rẻ/hiệu quả?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "dien-cs-pb / upside / pefwd / pbtarget / pbgroup / lnst / rec",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "Định giá · Consensus",
+   "title": "P/B ngành tuần, upside, P/E forward 2026, LNST dự phóng vs kế hoạch, khuyến nghị",
+   "series": "giá mục tiêu CTCK, lnst26f",
+   "unit": "x, %",
+   "freq": "tuần",
+   "history": "2018-01 → 2026-12-09",
+   "derived": "trung vị; ≥2 CTCK",
+   "source_file": "data/power-consensus.js ← scripts/build_power_consensus.py",
+   "meaning": "Kỳ vọng thị trường",
+   "question": "Thị trường kỳ vọng gì?",
+   "signal_type": "confirmation/risk"
+  },
+  {
+   "id": "valuation history + vbt (≈25 chart: percentile, bucket, ma trận định giá×pha, chiến lược)",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "Định giá",
+   "title": "Percentile P/E P/B ngành, forward return, event study, walk-forward",
+   "series": "pe_agg, pb_agg, px, vni",
+   "unit": "x, %",
+   "freq": "tháng",
+   "history": "2017-12 → 2026-12-08 (109 tháng); P/E pct 60T từ 2022-12 (49 tháng)",
+   "derived": "Σ vốn hóa / Σ LNST TTM mẹ; PIT cấp 2",
+   "source_file": "data/valuation-backtest/power.json (VNDirect) và power_wi.json (Wi cấp 3)",
+   "meaning": "Rẻ/đắt lịch sử",
+   "question": "Định giá hiện tại ở đâu?",
+   "signal_type": "structural/valuation"
+  },
+  {
+   "id": "cy-monitor / cy-posmap / cy-heatmap",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "01 Vị trí trong chu kỳ",
+   "title": "Phase map, heatmap pha tháng",
+   "series": "phase theo view",
+   "unit": "pha",
+   "freq": "tháng",
+   "history": "2017-02 →",
+   "derived": "quy tắc g3 & Δg3 ngưỡng ±1%",
+   "source_file": "data/power-cycle.json",
+   "meaning": "Pha chu kỳ vận hành",
+   "question": "Đang ở pha nào?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-c-{output,growth,pmax,mix,fmp,oni,inflow,coal_px,jkm,lng_jp,wind,solar,compete,iip}",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "03 Chỉ báo dẫn dắt",
+   "title": "14 chỉ báo (xem indicator_mapping)",
+   "series": "xem mapping",
+   "unit": "nhiều",
+   "freq": "tháng",
+   "history": "khác nhau",
+   "derived": "xem mapping",
+   "source_file": "data/power-cycle.json; data/daily-data.js",
+   "meaning": "Chỉ báo",
+   "question": "xem mapping",
+   "signal_type": "mixed"
+  },
+  {
+   "id": "cy-c-q-{op,rev,gm,npat,contrib}",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "04 Chu kỳ lợi nhuận",
+   "title": "Sản lượng quý, doanh thu, biên gộp, LNST mẹ, đóng góp từng mã",
+   "series": "fin[] theo view",
+   "unit": "%/tỷ đồng",
+   "freq": "quý",
+   "history": "2019Q1 →",
+   "derived": "cùng mẫu hai kỳ",
+   "source_file": "data/power-cycle.json",
+   "meaning": "Xác nhận lợi nhuận",
+   "question": "Lợi nhuận có xác nhận sản lượng?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "cy-price / cy-backtest / cy-business (cũ)",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "05–06",
+   "title": "Rổ cổ phiếu vs VN-Index, backtest sự kiện A/B",
+   "series": "weekly_prices, basket, events",
+   "unit": "%",
+   "freq": "ngày",
+   "history": "2016 →",
+   "derived": "rổ đều, tái cân bằng 1/4/7/10",
+   "source_file": "data/power-cycle.json",
+   "meaning": "Chu kỳ cổ phiếu",
+   "question": "Mua sớm hay chờ xác nhận?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "Chủ đề nóng: power-news feed (data/power/news.json) + legacy ẩn (dien-18…dien-36)",
+   "tab": "mt7 Chủ đề nóng",
+   "subtab": "Tin ngành",
+   "title": "Tin & chủ đề El Niño/chuyển dịch",
+   "series": "tin",
+   "unit": "-",
+   "freq": "sự kiện",
+   "history": "-",
+   "derived": "không",
+   "source_file": "data/power/news.json",
+   "meaning": "Catalyst",
+   "question": "-",
+   "signal_type": "catalyst"
+  }
+ ],
+ "tables": [
+  {
+   "id": "dien-03",
+   "tab": "mt1 Tổng quan",
+   "title": "18 doanh nghiệp theo dõi: tài sản & biến lợi nhuận",
+   "note": "18 mã (POW, NT2, PPC, QTP, HND, BTP, REE, VSH, CHP, SBA, TMP, SHP, GEG, HDG, TTA, PC1, TV2, GEX); không có PGV, DTK (có trong power-financials, rổ chu kỳ và rổ định giá)",
+   "loc": "Dien/index.html:244-275"
+  },
+  {
+   "id": "tbl-output-sources(-summary)",
+   "tab": "mt2 Bức tranh ngành",
+   "title": "Bảng nguồn 9T",
+   "loc": "Dien/index.html:1010-1020"
+  },
+  {
+   "id": "tbl-capacity / tbl-output-target / tbl-tariff / tbl-fmp-trend / tbl-pipeline / tbl-shortfall / tbl-enso / tbl-nino34 / tbl-daily / tbl-mix / tbl-monthly / tbl-pmax / tbl-coalm / tbl-gasm",
+   "tab": "mt2 Bức tranh ngành",
+   "title": "Bảng dữ liệu đi kèm chart (details.dtable)",
+   "loc": "Dien/index.html"
+  },
+  {
+   "id": "compare-table (dien-11)",
+   "tab": "mt2 Bức tranh ngành",
+   "title": "Mốc 2025 / 9T2026 / 2030",
+   "loc": "Dien/index.html:357-362"
+  },
+  {
+   "id": "ov-companies / financial-comparison table",
+   "tab": "mt14 Tài chính ngành",
+   "title": "Bảng so sánh doanh nghiệp chi tiết",
+   "loc": "Dien/app/financial-comparison.js"
+  },
+  {
+   "id": "dien-cs-detail",
+   "tab": "mt14 Tài chính ngành",
+   "title": "Bảng consensus chi tiết theo mã",
+   "loc": "Dien/app/power-consensus.js"
+  },
+  {
+   "id": "cy-q-t (afterBlock) / cy bảng trạng thái / bảng sự kiện A-B",
+   "tab": "mt15 Chu kỳ ngành",
+   "title": "Bảng trạng thái và sự kiện",
+   "loc": "Dien/app/power-cycle.js"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "dien-01",
+   "tab": "mt1 Tổng quan",
+   "kind": "static",
+   "title": "Chuỗi giá trị",
+   "loc": "Dien/index.html:234-236",
+   "verdict": "mô tả cấu trúc, giữ"
+  },
+  {
+   "id": "dien-02",
+   "tab": "mt1 Tổng quan",
+   "kind": "ai",
+   "title": "Vị trí trong chu kỳ",
+   "loc": "Dien/index.html:238-243",
+   "quote": "\"Cầu tăng nhanh hơn nguồn mới: sản lượng 9T/2026 +9,3%, Pmax kỷ lục 57.537 MW (25/06/2026) ...\" / \"nhiên liệu đắt lên sẽ dồn vào tài chính EVN và tiến độ thanh toán cho nhà máy.\"",
+   "verdict": "số hardcode: ngày Pmax lệch dữ liệu (24/06); câu cuối là suy luận chưa có chuỗi dữ liệu thanh toán EVN→nhà máy làm bằng chứng; vẫn \"than 49,9%\" khớp (132,63/265,79)"
+  },
+  {
+   "id": "caption mt7 (legacy)",
+   "tab": "mt7 Chủ đề nóng",
+   "kind": "ai",
+   "loc": "Dien/index.html:465-466,528",
+   "quote": "\"Phân tích AI ngày 06/10/2026 · nguồn mới chậm là rủi ro thiếu điện 2027–2030 và là nguồn hợp đồng cho POW, PC1, TV2.\"",
+   "verdict": "kết luận chung không có chỉ số/ngưỡng; khối legacy bị ẩn (display:none)"
+  },
+  {
+   "id": "pp-qpanel (1.1–5.2)",
+   "tab": "mt2 Bức tranh ngành",
+   "kind": "rule",
+   "loc": "Dien/app/power-picture.js:520-600",
+   "verdict": "nhận định sinh theo quy tắc từ dữ liệu, có \"không suy ra...\" — chất lượng tốt; giữ"
+  },
+  {
+   "id": "cy-insight / cy-drv-k / cy-howto",
+   "tab": "mt15 Chu kỳ ngành",
+   "kind": "rule",
+   "loc": "Dien/app/power-cycle.js:200-720",
+   "verdict": "có cảnh báo (giá than không phải chi phí thực nhận...)"
+  },
+  {
+   "id": "sector-assessment",
+   "tab": "mt1 Tổng quan",
+   "kind": "config",
+   "loc": "data/sector-assessment/power.json",
+   "verdict": "status \"illustration\", score null, theses [], catalysts [] — chưa có kết luận đầu tư cấp ngành"
+  },
+  {
+   "id": "conf-note/ⓘ (dien-11-sources, dien-15)",
+   "tab": "mt2 Bức tranh ngành",
+   "kind": "disclosure",
+   "loc": "Dien/index.html:368-382,418-425",
+   "verdict": "tốt: nêu rõ hai mức tổng 241,51/265,79 cho 10,1% khác 9,3% EVN (chưa giải thích)"
+  }
+ ],
+ "driver_map": {
+  "chain": "Driver kinh tế (GDP/IIP, thời tiết ENSO, giá nhiên liệu, chính sách) → Cung/Cầu (điện năng, Pmax, nước về hồ, khí/LNG) → Khối lượng huy động & Qc → Giá (FMP, giá hợp đồng PPA, tariff EVN) → Doanh thu → Chi phí (than, khí, khấu hao, lãi vay) & biên → Lợi nhuận → Định giá (P/E, P/B) → Cổ phiếu",
+  "demand": [
+   "chMonthly",
+   "chDaily",
+   "chPmax",
+   "dien-pp-peak",
+   "dien-pp-lf",
+   "power-demand-detail (9)",
+   "cy iip (không có chart gốc cùng chuỗi)"
+  ],
+  "supply": [
+   "dien-pp-mix",
+   "dien-pp-subst",
+   "dien-hydro-reservoirs",
+   "dien-hydro-rainfall",
+   "chCapacity",
+   "gas-supply (≈40)",
+   "dien-pp-pipeline-cod",
+   "chPipeline"
+  ],
+  "pricing": [
+   "chFmpTrend",
+   "chTariff",
+   "pp-22 (trần giá)",
+   "pp-25-retail"
+  ],
+  "cost": [
+   "chCoalM",
+   "chGasM",
+   "dien-pp-fuel-*",
+   "dien-pp-spread-*",
+   "dien-fin-cost"
+  ],
+  "margin": [
+   "dien-fin-margin",
+   "cy q-gm",
+   "dien-pp-hydro-econ"
+  ],
+  "utilization": [
+   "dien-pp-lf (hệ số phụ tải)",
+   "pco-* (sản lượng/Qc)",
+   "LNG throughput (gas-lng)"
+  ],
+  "inventory": [
+   "hydro reservoirs mực nước (tích trữ nước) — không có tồn kho nhiên liệu than/khí"
+  ],
+  "capex": [
+   "dien-fin-capex",
+   "dien-fin-intensity",
+   "dien-fin-cip",
+   "dien-fin-funding"
+  ],
+  "earnings": [
+   "dien-fin-pnl",
+   "cy q-npat",
+   "cy q-contrib",
+   "dien-cs-lnst"
+  ],
+  "valuation": [
+   "vbt percentile P/E-P/B",
+   "dien-cs-pb / pefwd / upside",
+   "fc/ov-companies"
+  ],
+  "policy": [
+   "07 Chính sách (pp-*, p8-*)",
+   "dien-24",
+   "chTariff"
+  ],
+  "gaps": [
+   "không có chuỗi thanh toán EVN→nhà máy (phải thu của nhà máy có trong dien-fin-recv/dso nhưng không nối với tariff)",
+   "không có chuỗi Qc/giá hợp đồng PPA theo nhóm nguồn (chỉ POW, PGV có Qc)",
+   "không có hao nhiệt/chi phí than thực nhận (than TKV/nhập) — chỉ giá tham chiếu quốc tế"
+  ]
+ },
+ "indicator_mapping": [
+  {
+   "cycle_indicator": "output (all) — Điện sản xuất toàn quốc",
+   "view": "all",
+   "picture_chart": "KHÔNG có chart cùng chuỗi. Gần nhất: chMonthly (dien-08, tab mt2 › 01 Toàn hệ thống) dùng EVN bản tin ngày",
+   "cycle_dataset": "data/power-cycle.json › views.all.op (gso_output, Cục Thống kê qua WiData)",
+   "transformation": "g3 = Σ3T/Σ3T cùng kỳ −1; pha theo g3 và Δg3",
+   "freq": "tháng",
+   "known_lag": "known = ngày 6 tháng sau (quy ước)",
+   "expected_relation": "điện cầu ↑ → LNST nhóm ↑ sau 0–2 quý",
+   "validation_evidence": "chỉ có 14 sự kiện chuyển chế độ (view all), cửa sổ A/B; xem F-10",
+   "match_status": "MISMATCH",
+   "limitations": "GSO thấp hơn EVN 6–8% mức tuyệt đối; YoY lệch tới 4 điểm; GSO bị sửa số sau known; tháng 1/2018 và 1/2023 thiếu (null)",
+   "evidence": "2026-10: GSO 29,138 vs tổng EVN bản tin ngày 31,58 tỷ kWh (+8,4%); 2026-09: 27,845 vs 29,96 (+7,6%); YoY 2026-09: GSO +10,8% vs EVN +14,9%; 2026-11: +19,1% vs +15,8%; 9T26 GSO 251,29 (+10,06% vs 228,33) vs EVN hardcode 265,79 (+9,3%)"
+  },
+  {
+   "cycle_indicator": "growth — tăng trưởng 3T/1T",
+   "view": "all/hydro/coal/gas/re",
+   "picture_chart": "power-visuals \"Diễn biến tăng trưởng sản lượng điện theo tháng\" (mt2/01) — chuỗi EVN, không phải g3 GSO",
+   "cycle_dataset": "data/power-cycle.json › views.*.op.rows[g3,g1]",
+   "transformation": "YoY tổng 3 tháng",
+   "freq": "tháng",
+   "known_lag": "cùng output",
+   "expected_relation": "g3↑ & tăng tốc → Mở rộng",
+   "validation_evidence": "xem F-10 (58 chuyển pha / 118 tháng, run median 1)",
+   "match_status": "PARTIAL",
+   "limitations": "phân pha là đạo hàm bậc hai của dữ liệu nhiễu",
+   "evidence": "view all: 58 lần đổi pha, median run 1 tháng; unclear 33/118 (28%); hydro unclear 38/77, coal 40/78, gas 37/75"
+  },
+  {
+   "cycle_indicator": "output (hydro/coal/gas/re)",
+   "view": "hydro/coal/gas/re",
+   "picture_chart": "dien-pp-mix-abs (mt2 › 01, chế độ triệu kWh/ngày) + chMixShare",
+   "cycle_dataset": "data/power-cycle.json › views.{hydro,coal,gas,re}.op.rows.v",
+   "transformation": "bình quân ngày theo tháng từ bản tin EVN (≥70% ngày) hoặc báo cáo tháng EVN trước 2024",
+   "freq": "tháng",
+   "known_lag": "bản tin D+1; known = ngày 1 tháng sau",
+   "expected_relation": "thủy điện↓ → than/khí↑",
+   "validation_evidence": "xem inflow/compete",
+   "match_status": "MATCH",
+   "limitations": "số hardcode chOutputSources (EVN lũy kế) KHÁC bản tin ngày: thủy điện 9T26 68,48 vs 64,98 (−5,1%), 9T25 75,15 vs 73,41; YoY −8,9% vs −11,5%",
+   "evidence": "2026-10 hydro cycle 261,73 = tổng ngày/31 261,73; coal 490,19 = 490,19 (khớp tuyệt đối); 2025-10 hydro 410,85 khớp. 8 ngày thiếu 2025-02-28…2026-03-15"
+  },
+  {
+   "cycle_indicator": "pmax",
+   "view": "all",
+   "picture_chart": "chPmax (dien-09) + dien-pp-peak",
+   "cycle_dataset": "data/power-cycle.json/power-cycle.js MD (từ SECTOR_DAILY)",
+   "transformation": "max tháng, yêu cầu ≥90% ngày",
+   "freq": "tháng",
+   "known_lag": "D+1",
+   "expected_relation": "Pmax lập đỉnh → áp lực công suất",
+   "validation_evidence": "chưa có kiểm định",
+   "match_status": "MATCH",
+   "limitations": "cơ sở thương phẩm từ 06/2024, trước đó không ghi cơ sở",
+   "evidence": "Pmax 2026 = 57.536,7 MW ngày 24/06 (cả hai nơi lấy từ vn_power_daily); HTML hardcode 25/06"
+  },
+  {
+   "cycle_indicator": "mix",
+   "view": "all + từng nhóm",
+   "picture_chart": "chMixShare (dien-07), dien-pp-mix-pct (mt2 › 01)",
+   "cycle_dataset": "data/power-cycle.json › drivers.mix",
+   "transformation": "% sản lượng, bình quân ngày",
+   "freq": "tháng",
+   "known_lag": "D+1",
+   "expected_relation": "than↑ khi thủy↓",
+   "validation_evidence": "compete",
+   "match_status": "MATCH",
+   "limitations": "gas = khí + dầu; chênh nhỏ giữa trung bình tỷ trọng ngày và tỷ số tổng tháng",
+   "evidence": "2026-11 gas cycle 11,39% vs tổng tháng 11,73%; 2026-10: 8,94% vs 9,01%"
+  },
+  {
+   "cycle_indicator": "fmp",
+   "view": "all, hydro, coal, gas",
+   "picture_chart": "chFmpTrend (dien-15, mt2 › 04)",
+   "cycle_dataset": "power-cycle.js:88 (fmpRows trong index.html)",
+   "transformation": "không biến đổi",
+   "freq": "tháng",
+   "known_lag": "known cố định 2024-12-31 (2023–24) và 2026-10-31 (2025–26)",
+   "expected_relation": "FMP↑ → phần ngoài Qc ↑ lợi nhuận",
+   "validation_evidence": "chưa kiểm định",
+   "match_status": "MATCH",
+   "limitations": "known 2024-12-31 sớm hơn ngày đăng PGV IR T12/2024 (10/02/2025 theo URL); 2023-24 + 2025-26 hardcode, không tự cập nhật",
+   "evidence": "FMP 2026-10 = 1.787 cùng nguồn; trung bình 10T26 = 1.483,4 khớp +55,2%"
+  },
+  {
+   "cycle_indicator": "oni",
+   "view": "hydro",
+   "picture_chart": "chEnso (dien-04, mt2 › 01 khí hậu)",
+   "cycle_dataset": "data/power-cycle.json › drivers.oni (NOAA)",
+   "transformation": "không biến đổi, đặt ở tháng cuối mùa",
+   "freq": "tháng",
+   "known_lag": "known = ngày cuối tháng +1 (thực tế NOAA công bố ~ngày 5–8 tháng sau)",
+   "expected_relation": "El Niño → mưa ít → thủy điện↓ trễ vài tháng",
+   "validation_evidence": "corr(ONI trễ k, g3 thủy điện): k=0 −0,56; k=3 −0,49; k=6 +0,05; k=9 +0,32 (n=49–50 cửa sổ chồng lấn)",
+   "match_status": "MATCH",
+   "limitations": "quan hệ đồng thời chứ không dẫn dắt; chưa có độ trễ ONI→lưu lượng",
+   "evidence": "2026-10 SON ONI 2,73 (index.html KPI hardcode +2,16 JAS)"
+  },
+  {
+   "cycle_indicator": "inflow",
+   "view": "hydro",
+   "picture_chart": "dien-hydro-reservoirs hình 3 \"Nước về hồ so với mức bình thường (%)\" + vz-inflow + power-visuals \"Nước về hồ so cùng kỳ\"",
+   "cycle_dataset": "data/power-cycle.json › drivers.inflow (29 hồ)",
+   "transformation": "Σ m³/s bình quân tháng 29 hồ, g3 YoY",
+   "freq": "tháng",
+   "known_lag": "known = ngày 1 tháng sau; tháng 2026-12 chưa đủ (9 ngày, g3 −53,8%) bị lọc bởi known",
+   "expected_relation": "nước về↑ cùng chiều thủy điện",
+   "validation_evidence": "corr(g3 nước về trễ k, g3 thủy điện): k0 0,63; k1 0,48; k2 0,25; k3 0,02 → đồng thời",
+   "match_status": "MISMATCH",
+   "limitations": "Bức tranh dùng trung vị YoY từng hồ trên n/39 hồ đủ ≥80% ngày; chu kỳ dùng tổng 29 hồ — loại Hòa Bình, Sơn La, Lai Châu, Thác Bà, Tuyên Quang, Khe Bố, Sê San 3A, Thác Mơ, Thượng Kon Tum, Quảng Trị",
+   "evidence": "tổng 2026-11 của 29 hồ = 3.608,3 m³/s; 10 hồ bị loại có dữ liệu nhưng thiếu tháng (Hòa Bình 72/84 tháng, Sơn La 80/84) — hồ lớn nhất miền Bắc không có trong chỉ báo"
+  },
+  {
+   "cycle_indicator": "coal_px",
+   "view": "coal",
+   "picture_chart": "chCoalM (dien-12, mt2 › 03/04)",
+   "cycle_dataset": "data/power-cycle.json › drivers.fuel.coal_au",
+   "transformation": "World Bank bình quân tháng",
+   "freq": "tháng",
+   "known_lag": "known = hết tháng",
+   "expected_relation": "than↑ → chi phí nhiên liệu↑ (chuyển giá vào PPA)",
+   "validation_evidence": "chưa kiểm định",
+   "match_status": "MATCH",
+   "limitations": "KPI Newcastle trong Bức tranh là ICE Dec26 (hợp đồng đơn) khác WB",
+   "evidence": "2026-11 WB 146,4 = cycle 146,4; ICE bình quân tháng 146,4; 2026-10 ICE 154,0 vs WB 152,3"
+  },
+  {
+   "cycle_indicator": "jkm",
+   "view": "gas",
+   "picture_chart": "dien-pp-fuel-* / KPI \"LNG JKM\" (mt2 › 04)",
+   "cycle_dataset": "power-cycle.js:90 ← SECTOR_DAILY.lng_jkm_history (Yahoo JKM=F)",
+   "transformation": "bình quân tháng các phiên",
+   "freq": "tháng",
+   "known_lag": "hết tháng",
+   "expected_relation": "JKM↑ → chi phí LNG",
+   "validation_evidence": "chưa",
+   "match_status": "MISMATCH",
+   "limitations": "Bức tranh dùng lng_jkm = ICE JKM Feb27 hợp đồng đơn (516 phiên từ 2024-12); chu kỳ dùng Yahoo JKM=F liên tục 2016-12 →",
+   "evidence": "2026-12-08: ICE 24,774 vs Yahoo 26,765 (−7,4%); trung bình lệch −5,0%, khoảng −24%…+12% trên 501 ngày trùng"
+  },
+  {
+   "cycle_indicator": "lng_jp",
+   "view": "gas",
+   "picture_chart": "chGasM (dien-13)",
+   "cycle_dataset": "data/power-cycle.json › drivers.fuel.lng_japan",
+   "transformation": "WB tháng",
+   "freq": "tháng",
+   "known_lag": "hết tháng",
+   "expected_relation": "cùng JKM nhưng trễ",
+   "validation_evidence": "chưa",
+   "match_status": "MATCH",
+   "limitations": "giá hợp đồng chậm hơn giao ngay",
+   "evidence": "2026-11 16,66 cả hai"
+  },
+  {
+   "cycle_indicator": "wind / solar",
+   "view": "re",
+   "picture_chart": "dien-pp-re-share (tỷ trọng, mt2 › 05) + dien-solar-potential (bức xạ)",
+   "cycle_dataset": "power-cycle.js MD ← vn_power_daily",
+   "transformation": "bình quân ngày theo tháng",
+   "freq": "tháng",
+   "known_lag": "D+1",
+   "expected_relation": "mùa vụ",
+   "validation_evidence": "no_phase=true (ngắn)",
+   "match_status": "PARTIAL",
+   "limitations": "Bức tranh vẽ tỷ trọng %, chu kỳ vẽ triệu kWh/ngày; solar đổi cơ sở 04/06/2024",
+   "evidence": "gió 2026-11 77,24 vs 2026-10 40,34 triệu kWh/ngày; ngày 30/11 96,8 — cần soát chất lượng dữ liệu"
+  },
+  {
+   "cycle_indicator": "compete",
+   "view": "coal",
+   "picture_chart": "dien-pp-subst (đóng góp Δ), mt2 › 01/03",
+   "cycle_dataset": "data/power-cycle.json derived (g3 than vs g3 thủy điện)",
+   "transformation": "hai g3",
+   "freq": "tháng",
+   "known_lag": "-",
+   "expected_relation": "than↑ khi thủy↓",
+   "validation_evidence": "chưa",
+   "match_status": "PARTIAL",
+   "limitations": "khác phép biến đổi với chart gốc (Δ tuyệt đối vs g3)",
+   "evidence": "-"
+  },
+  {
+   "cycle_indicator": "iip",
+   "view": "all",
+   "picture_chart": "KHÔNG có chart IIP trong Bức tranh; power-demand-detail có \"CN-XD vs IIP\" khác chuỗi (điện thương phẩm)",
+   "cycle_dataset": "data/power-cycle.json › drivers.iip_mfg (Cục Thống kê)",
+   "transformation": "YoY tháng",
+   "freq": "tháng",
+   "known_lag": "known = hết tháng",
+   "expected_relation": "IIP↑ → điện↑",
+   "validation_evidence": "chưa; cần soát 2026-11 = +19,31%",
+   "match_status": "NO_SOURCE_CHART",
+   "limitations": "không nối được với chart nào cùng chuỗi",
+   "evidence": "-"
+  },
+  {
+   "cycle_indicator": "q-op / q-rev / q-gm / q-npat / q-contrib",
+   "view": "all + nhóm",
+   "picture_chart": "dien-fin-pnl / dien-fin-margin (mt14 › 01) — cùng power-financials, nhưng rổ khác",
+   "cycle_dataset": "data/power-cycle.json › views.*.fin",
+   "transformation": "tổng nhóm, cùng mẫu hai kỳ; bỏ con khi mẹ cùng mẫu",
+   "freq": "quý",
+   "known_lag": "known = ngày WiData nạp lần đầu (cận trên)",
+   "expected_relation": "sản lượng → doanh thu → LNST",
+   "validation_evidence": "B: 4 quý; ≥70% mã",
+   "match_status": "PARTIAL",
+   "limitations": "rổ chu kỳ 18 (có PGV, DTK; không TV2, GEX) vs rổ Tài chính/Consensus 18 (ngược lại) vs định giá 20; hydro view có PC1/HDG/REE đa ngành",
+   "evidence": "hydro Q1/26 top PC1 chiếm 97,8% thay đổi; Q3/26 HDG 197,9%; LNST hydro −3,8% YoY → \"Suy giảm\" không phản ánh thủy điện thuần"
+  },
+  {
+   "cycle_indicator": "price basket (cy-price)",
+   "view": "all + nhóm",
+   "picture_chart": "không có chart giá nhóm ở Bức tranh; có valuation px index (vbt)",
+   "cycle_dataset": "data/power-cycle.json › basket/weekly_prices",
+   "transformation": "rổ đều; vbt dùng rổ cap-weight 20 mã",
+   "freq": "ngày",
+   "known_lag": "phiên đầu sau tín hiệu",
+   "expected_relation": "xem backtest",
+   "validation_evidence": "14/7/6/6 sự kiện",
+   "match_status": "MISMATCH",
+   "limitations": "hai chỉ số giá ngành khác trọng số và thành phần",
+   "evidence": "n_const=20 trong vbt vs 18 trong chu kỳ"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F-01",
+   "severity": "P0",
+   "category": "data_consistency",
+   "location": "data/power-consensus.js (POW) · Dien/app/power-consensus.js",
+   "problem": "Dự phóng LNST 2026 trung vị của POW 5.988,5 tỷ đồng (n_lnst=14) THẤP HƠN LNST cổ đông mẹ 9T2026 thực tế 6.434,5 (Q1 1.199,6 + Q2 3.375,3 + Q3 1.859,6; tỷ lệ 1,07). P/E forward 6,66x cao hơn P/E TTM 5,69x — vô lý nếu 9T đã vượt cả năm dự phóng. Dự phóng lỗi thời so với kết quả quý 2–3. PPC và GEX chỉ có 1 dự phóng (n_lnst=1) nhưng vẫn tính P/E forward.",
+   "fix": "Trong build_power_consensus.py: loại hoặc gắn cờ \"lỗi thời\" dự phóng ra trước ngày công bố BCTC quý gần nhất hoặc khi LNST lũy kế ≥ dự phóng năm; hiển thị n_lnst cạnh P/E forward; ẩn P/E forward khi n_lnst<2.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/build_power_consensus.py",
+    "Dien/app/power-consensus.js",
+    "data/power-consensus.js"
+   ]
+  },
+  {
+   "id": "F-02",
+   "severity": "P0",
+   "category": "quant",
+   "location": "data/valuation-backtest/input/power.json (n_const=20) · valuation-backtest/power.json",
+   "problem": "Rổ định giá \"ngành Điện\" (P/E tổng hợp 7,11x, percentile 0) gồm 20 mã: cộng cả công ty mẹ lẫn con (POW+NT2, PGV+BTP, REE+VSH) và 2 mã không phải phát điện (GEX vốn hóa 24.730 tỷ = 13,3% rổ, P/E 24,8x; TV2 EPC). Tính lại từ company-valuation.js: 7,20x với 20 mã; 6,43x khi bỏ NT2, BTP, VSH, TV2, GEX (−10,7%). Chu kỳ bỏ con khi mẹ cùng mẫu và không có TV2/GEX nhưng backtest định giá không làm như vậy → hai tab nói về hai rổ khác nhau.",
+   "fix": "Chạy lại backtest với rổ thống nhất với power-cycle (fin_tickers) hoặc hiển thị song song P/E \"rổ phát điện\" và \"rổ đầy đủ\"; ghi rõ vốn hóa GEX/REE đa ngành.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/build_valuation_bt_input.py",
+    "scripts/fetch_power_cycle_market.py",
+    "data/valuation-backtest/power.json"
+   ]
+  },
+  {
+   "id": "F-03",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "valuation-backtest/power.json snapshot (pe 7,111, pe_pct 0,0) · POW 2026Q2",
+   "problem": "P/E ngành ở percentile 0 (thấp nhất 49 tháng PIT) tính trên LNST TTM đang ở đỉnh chu kỳ: nhóm khí LNST YoY +226% Q2/26, POW Q2/26 3.375 tỷ (so 602 tỷ cùng kỳ). \"Rẻ\" trùng pha lợi nhuận cao do El Niño + than/khí huy động; P/E dùng lợi nhuận đỉnh chu kỳ là bẫy kinh điển. Dữ liệu pe_norm đã có trong power.json nhưng chỉ 1 lần xuất hiện trong valuation-backtest.js. Bằng chứng backtest: evidence class \"Insufficient Evidence\", chiến lược val không cải thiện so buy&hold (cagr −2,6% vs +4,0%).",
+   "fix": "Thêm dòng caption cạnh P/E ngành: \"LNST TTM đang ở pha cao; xem P/E chuẩn hóa (pe_norm)\" và hiển thị pe_norm/pb_resid cạnh P/E thô; không đổi chart.",
+   "auto_fixable": false,
+   "files": [
+    "Dien/app/valuation-backtest.js",
+    "data/valuation-backtest/power.json"
+   ]
+  },
+  {
+   "id": "F-04",
+   "severity": "P1",
+   "category": "integration",
+   "location": "data/power-cycle.json views.hydro · Dien/app/power-cycle.js",
+   "problem": "View \"Thủy điện\" dùng sản lượng thủy điện TOÀN HỆ THỐNG (gồm Hòa Bình, Sơn La, Lai Châu của EVN) cho rổ chủ yếu thủy điện nhỏ miền Trung/Tây Nguyên; xác nhận lợi nhuận B bị chi phối bởi doanh nghiệp đa ngành (PC1 chỉ ~14% doanh thu là điện; HDG bất động sản; REE cơ điện): top_share Q1/26 PC1 97,8%, Q2/26 HDG 151,5%, Q3/26 HDG 197,9%. LNST nhóm Q3/26 −3,8% → pha \"Suy giảm\" không nói gì về thủy điện.",
+   "fix": "Thêm đường phụ \"thủy điện thuần\" (VSH, CHP, SBA, TMP, SHP) cạnh nhóm; khi top_share>100% ghi \"do 1 mã\" ở bảng trạng thái (đã có cờ breadth, nhưng chưa dùng cho pha).",
+   "auto_fixable": false,
+   "files": [
+    "Dien/app/power-cycle.js",
+    "scripts/build_power_cycle.py"
+   ]
+  },
+  {
+   "id": "F-05",
+   "severity": "P1",
+   "category": "integration",
+   "location": "data/power-cycle.json drivers.inflow.reservoirs (29 hồ) vs data/hydro-reservoirs.js (39 hồ)",
+   "problem": "Chỉ báo \"nước về\" của chu kỳ cộng 29/39 hồ, loại các hồ lớn nhất miền Bắc: Hòa Bình (72/84 tháng), Sơn La (80), Lai Châu (48), Thác Bà (44 tháng có inflow), Tuyên Quang (76), cùng Khe Bố, Sê San 3A, Thác Mơ, Thượng Kon Tum, Quảng Trị. Chart gốc trong Bức tranh (dien-hydro-reservoirs hình 3) dùng trung vị YoY n/total hồ đủ ≥80% ngày — khác tập hồ, khác phép tổng hợp (tổng m³/s bị hồ lớn chi phối vs trung vị).",
+   "fix": "Ghi danh sách hồ loại và lý do dưới chart \"inflow\" ở chu kỳ; hoặc dùng cùng tập hồ/trọng số công suất với Bức tranh.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/build_power_cycle.py",
+    "Dien/app/power-cycle.js"
+   ]
+  },
+  {
+   "id": "F-06",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/daily-data.js lng_jkm vs lng_jkm_history · power-cycle.js:90 · power-picture.js (jkm3)",
+   "problem": "Hai chuỗi JKM cho cùng chỉ tiêu: Bức tranh dùng ICE JKM Feb27 (một hợp đồng, 516 phiên từ 2024-12), chu kỳ dùng Yahoo JKM=F liên tục. Cùng ngày 08/12/2026: 24,774 vs 26,765 USD/MMBtu (−7,4%); trung bình lệch −5,0%, từ −24% đến +12% trên 501 ngày trùng. KPI Newcastle cũng là một hợp đồng ICE Dec26 sắp đáo hạn, không phải chuỗi liên tục.",
+   "fix": "Ghi nguồn/hợp đồng ngay dưới KPI và chart; chọn một chuỗi JKM cho cả hai tab hoặc nêu độ lệch.",
+   "auto_fixable": false,
+   "files": [
+    "Dien/app/power-picture.js",
+    "Dien/app/power-cycle.js",
+    "data/daily-data.js"
+   ]
+  },
+  {
+   "id": "F-07",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Dien/index.html:368-382, 1000-1007 · data/power-cycle.json gso_output",
+   "problem": "Ba mức tăng trưởng 9T/2026 cho cùng \"điện sản xuất\": EVN công bố +9,3% (265,79 tỷ kWh), Cục Thống kê +10,06% (251,29 vs 228,33; chuỗi chu kỳ), tổng bản tin ngày EVN +11,1% (264,06 vs 237,74; thiếu 8 ngày). Trang đã ghi một phần (241,51/265,79 → 10,1%) nhưng không đối chiếu GSO, và tab Chu kỳ không nói chuỗi \"Điện sản xuất\" là GSO thấp hơn EVN 6–8%.",
+   "fix": "Thêm 1 câu dưới chart output ở tab Chu kỳ: \"Chuỗi này là điện sản xuất của Cục Thống kê, thấp hơn tổng EVN khoảng 6–8% (2026-10: 29,14 vs 31,58 tỷ kWh)\". Không đổi chart.",
+   "auto_fixable": true,
+   "files": [
+    "Dien/app/power-cycle.js"
+   ]
+  },
+  {
+   "id": "F-08",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Dien/index.html:1000-1007 (outputSources hardcode)",
+   "problem": "Số 9T theo nguồn (EVN báo cáo tháng) lệch bản tin ngày dùng ở chart khác và ở Chu kỳ: thủy điện 9T26 68,48 vs 64,98 (−5,1%); 9T25 75,15 vs 73,41 → thủy điện YoY −8,9% vs −11,5%. Than 132,63 vs 131,98; NLTT 33,60 vs 35,32. Cùng \"thủy điện\" nhưng hai chuỗi.",
+   "fix": "Thêm ghi chú dưới chart: \"Bản tin ngày EVN cho thủy điện 9T26 64,98 tỷ kWh (−11,5% YoY), thấp hơn lũy kế tháng EVN 68,48 (−8,9%); hai nguồn khác phạm vi\".",
+   "auto_fixable": true,
+   "files": [
+    "Dien/index.html"
+   ]
+  },
+  {
+   "id": "F-09",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Dien/index.html:207, 239",
+   "problem": "Hardcode \"Pmax kỷ lục 57.537 MW (25/06/2026)\": dữ liệu bản tin ngày cho Pmax cực đại 2026 = 57.536,7 MW ngày 24/06/2026 (25/06 = 57.098,1). Cơ sở thương phẩm; cơ sở đầu cực 58.327,9 (24/06) so 57.655,5 (11/09/2024) — \"kỷ lục\" so sánh hai cơ sở khác nhau nếu không nêu rõ. KPI JS ghi đè bằng ngày đúng nhưng đoạn dien-02 là tĩnh.",
+   "fix": "Sửa dien-02 và fallback KPI thành 24/06/2026 (hoặc ghi \"bản tin đăng 25/06\") và thêm \"(cơ sở thương phẩm)\".",
+   "auto_fixable": true,
+   "files": [
+    "Dien/index.html"
+   ]
+  },
+  {
+   "id": "F-10",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/power-cycle.json views.*.op.rows · valuation-backtest joint5x4",
+   "problem": "Phân pha không ổn định: view Toàn ngành đổi pha 58 lần trong 118 tháng (median run 1 tháng); \"Chưa rõ pha\" chiếm 28% (all), 49% (hydro 38/77), 51% (coal 40/78), 49% (gas 37/75). Mẫu sự kiện nhỏ: 14/7/6/6 sự kiện, cửa sổ chồng lấn. Ma trận định giá × pha của backtest dùng nhãn pha thô power/all (chứ không phải regime xác nhận 2 tháng).",
+   "fix": "Trong ma trận và KPI chu kỳ dùng regime xác nhận (đã có) thay cho pha tháng; ghi tỷ lệ \"chưa rõ pha\" cạnh pha hiện tại; ghi n sự kiện cạnh mọi chênh lệch lợi suất.",
+   "auto_fixable": false,
+   "files": [
+    "Dien/app/power-cycle.js",
+    "scripts/valuation_backtest.py",
+    "scripts/cycle_engine.py"
+   ]
+  },
+  {
+   "id": "F-11",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "Dien/app/power-cycle.js:757-761 (oni, inflow how-to)",
+   "problem": "Chữ \"tác động tới thủy điện thường trễ vài tháng\" và nhãn chỉ báo dẫn dắt không có bằng chứng trong repo: corr(ONI, g3 thủy điện) = −0,56 đồng thời, −0,49 trễ 3 tháng, +0,05 trễ 6, +0,32 trễ 9 (n≈50, chồng lấn nên n hiệu dụng ~16); nước về hồ g3 vs g3 thủy điện: 0,63 (k=0), 0,48 (k=1), 0,25 (k=2), 0,02 (k=3) → hai chỉ báo ĐỒNG THỜI/xác nhận, không dẫn dắt.",
+   "fix": "Đổi nhãn \"Chỉ báo dẫn dắt\" thành \"Chỉ báo/driver\" hoặc thêm dòng kiểm định độ trễ tính bằng script (không hardcode).",
+   "auto_fixable": false,
+   "files": [
+    "Dien/app/power-cycle.js",
+    "scripts/build_power_cycle.py"
+   ]
+  },
+  {
+   "id": "F-12",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Dien/index.html:244 · power-overview.js:217-221 · power-consensus.js:57,173",
+   "problem": "Ba rổ khác nhau cùng gọi là \"18 doanh nghiệp điện\": Tài chính/Consensus 18 mã (có TV2, GEX; thiếu PGV 12,6% và DTK 3,9% vốn hóa); Chu kỳ 18 mã (có PGV, DTK; không TV2, GEX); định giá backtest 20 mã. \"P/B ngành điện (18 mã)\" thiếu PGV (23.418 tỷ) nhưng có GEX (24.730 tỷ, đa ngành).",
+   "fix": "Thống nhất danh sách (ưu tiên đủ 20 mã có trong power-financials) hoặc ghi rõ tên rổ ở mỗi chart; đổi chữ \"18\" khi đếm lại.",
+   "auto_fixable": false,
+   "files": [
+    "Dien/index.html",
+    "Dien/app/power-overview.js",
+    "Dien/app/power-consensus.js",
+    "scripts/build_power_consensus.py"
+   ]
+  },
+  {
+   "id": "F-13",
+   "severity": "P2",
+   "category": "quant",
+   "location": "Dien/app/power-cycle.js:88",
+   "problem": "Ngày biết của FMP 2023–2024 = 2024-12-31 trong khi nguồn PGV IR T12/2024 đăng 10/02/2025 (đường dẫn file genco3 ...20250210) → khi chọn asof giữa hai ngày, hiển thị dữ liệu chưa công bố; ngày biết 2025–26 = 2026-10-31 cho 22 tháng (an toàn nhưng làm mất chuỗi khi lùi asof).",
+   "fix": "Đổi known 2023–24 thành 2025-02-10.",
+   "auto_fixable": true,
+   "files": [
+    "Dien/app/power-cycle.js"
+   ]
+  },
+  {
+   "id": "F-14",
+   "severity": "P2",
+   "category": "display",
+   "location": "Dien/index.html:195-227 (KPI fallback)",
+   "problem": "KPI tĩnh lỗi thời so dữ liệu: ONI \"+2,16 · JAS 2026\" trong HTML, dữ liệu mới nhất SON 2026 = +2,73; \"Lũy kế 9T/2026\" đứng yên dù bản tin ngày đã tới 08/12/2026. Chỉ hiện khi JS ghi đè lỗi.",
+   "fix": "Đồng bộ fallback hoặc để \"—\" thay vì số cũ.",
+   "auto_fixable": true,
+   "files": [
+    "Dien/index.html"
+   ]
+  },
+  {
+   "id": "F-15",
+   "severity": "P2",
+   "category": "economic_logic",
+   "location": "data/power-cycle.json views.gas.fin (Q2–Q3/2026)",
+   "problem": "Nhãn pha \"Giảm tốc\" cho LNST nhóm khí khi LNST tăng +216% YoY (Q3/26) vì pha dựa vào gia tốc của YoY trên nền thấp → người đọc hiểu nhầm. Q3/26 nhóm than: LNST −44,3 tỷ, nền 0,5 → npat_yoy −9.639% (đã có cờ sign_flip, UI ẩn % khi >500%).",
+   "fix": "Giữ nhãn nhưng đổi chú thích \"tăng chậm lại (gia tốc âm) trên nền rất cao\".",
+   "auto_fixable": false,
+   "files": [
+    "Dien/app/power-cycle-core.js"
+   ]
+  },
+  {
+   "id": "F-16",
+   "severity": "P1",
+   "category": "investment_insight",
+   "location": "data/sector-assessment/power.json",
+   "problem": "Trang không có lớp kết luận cấp ngành: status \"illustration\", score null, theses [], catalysts []; Catalyst board (mt5) không trong thanh tab. Các số (than 49,9%, thủy điện −6,67 tỷ kWh, FMP +55,2%, P/E P0) chưa gom thành luận điểm có ngưỡng đổi quan điểm.",
+   "fix": "Điền theses/catalysts từ bằng chứng đã có (cần người duyệt), mỗi luận điểm kèm chart id.",
+   "auto_fixable": false,
+   "files": [
+    "data/sector-assessment/power.json"
+   ]
+  },
+  {
+   "id": "F-17",
+   "severity": "P2",
+   "category": "data_consistency",
+   "location": "data/power-financials.json associates · power-cycle conventions",
+   "problem": "Công ty liên kết ghi vốn chủ không bị loại khỏi tổng nhóm: REE giữ TMP 42,63%, CHP 24,25%, PPC 20,12%; PGV giữ VSH 30,55%. Trong view hydro cùng có REE, TMP, CHP → lợi nhuận TMP/CHP đếm 2 lần (ví dụ TMP 9T26 293,8 tỷ × 42,63% ≈ 125 tỷ nằm trong LNST REE). Đã ghi ở mục phương pháp nhưng chưa định lượng.",
+   "fix": "Thêm dòng định lượng \"đếm chồng ước ~x% LNST nhóm\" ở mục 07.",
+   "auto_fixable": false,
+   "files": [
+    "Dien/app/power-cycle.js"
+   ]
+  },
+  {
+   "id": "F-18",
+   "severity": "P2",
+   "category": "quant",
+   "location": "data/power-consensus.js",
+   "problem": "Consensus mỏng: GEX upside +76,06% (n_ctck 2, n_lnst 1), GEG +60,55% (n_ctck 3), PPC n_lnst=1; trung vị của 1 mẫu. Không hiển thị n cạnh số.",
+   "fix": "Hiển thị n_ctck/n_lnst trong nhãn; mờ ô có n<3.",
+   "auto_fixable": false,
+   "files": [
+    "Dien/app/power-consensus.js"
+   ]
+  },
+  {
+   "id": "F-19",
+   "severity": "P2",
+   "category": "data_quality",
+   "location": "data/daily-data.js vn_power_daily · power-cycle MD",
+   "problem": "Gió 2026-11 bình quân 77,24 triệu kWh/ngày (so 40,34 tháng 10; 96,8 ngày 30/11 ≈ 4,0 GW trung bình) và IIP chế biến 2026-11 +19,31% — cần soát nguồn trước khi dùng làm pha/xác nhận.",
+   "fix": "Đưa vào danh sách rà soát nguồn; thêm cờ khi giá trị vượt P99 lịch sử.",
+   "auto_fixable": false,
+   "files": [
+    "data/daily-data.js"
+   ]
+  },
+  {
+   "id": "F-20",
+   "severity": "P2",
+   "category": "economic_logic",
+   "location": "Dien/index.html:240-241 (dien-02)",
+   "problem": "Câu \"nhiên liệu đắt lên sẽ dồn vào tài chính EVN và tiến độ thanh toán cho nhà máy\" là suy luận không có chuỗi thanh toán/phải thu EVN→nhà máy làm bằng chứng trong cùng đoạn (dien-fin-recv/dso có nhưng không dẫn link).",
+   "fix": "Thêm link tới dien-fin-dso hoặc đổi \"có thể\".",
+   "auto_fixable": true,
+   "files": [
+    "Dien/index.html"
+   ]
+  }
+ ],
+ "content_candidates": [
+  {
+   "loc": "Dien/index.html:1010-1020 (tbl-output-sources-summary)",
+   "kind": "bảng",
+   "note": "lặp số đã có trong chart chOutputSources; có thể thu vào details (không xóa chart)"
+  },
+  {
+   "loc": "Dien/index.html:357-362 (compare-table dien-11)",
+   "kind": "bảng",
+   "note": "lặp 322,8/560,4/624,6 trên chart chOutputTarget"
+  },
+  {
+   "loc": "Dien/app/power-picture.js qpanel \"metrics\" (1.1, 1.2, 2.1…)",
+   "kind": "chữ",
+   "note": "metrics lặp số KPI strip ngay trên (ẩn bằng CSS pp-kpis display:none nhưng vẫn sinh)"
+  },
+  {
+   "loc": "Dien/index.html:246-275 (dien-03)",
+   "kind": "bảng",
+   "note": "bảng dài 18 hàng đã gập thành details; cột \"Sự kiện 2025–26\" lặp số có ở mt14"
+  }
+ ],
+ "review_list": [
+  "Gió 2026-11 (77,24 triệu kWh/ngày) và IIP 2026-11 (+19,31%) — chưa rõ có phải số liệu đúng",
+  "chCapacity phần \"Còn lại 10.407 MW\" ghi khí, dầu, khác — chưa kiểm đủ khí+dầu+nhập khẩu",
+  "Chart ẩn dien-25 (chShortfall) và khối mt7 legacy display:none — còn dữ liệu, chưa rõ có định hiển thị lại",
+  "sector-assessment power.json status illustration — chưa rõ có định dùng",
+  "Nút so sánh vbt Wi (power_wi) vs VNDirect (power): P/E 6,94x vs 7,11x, PIT cấp 3 vs 2 — chưa rõ chart nào là chính trên giao diện",
+  "power-demand-detail (9 chart) và gas-supply (~40 chart): không audit chi tiết từng chart trong lượt này",
+  "Chưa render trang bằng trình duyệt (chặn chạy server cục bộ) — số lượng chart lấy từ code, id có thể thiếu/dư vài chart do JS sinh động"
+ ],
+ "limitations": [
+  "Audit tĩnh: không render trang (không chạy được máy chủ cục bộ trong lượt này); inventory dựa trên Dien/index.html, Dien/app/*.js và data/*.",
+  "Không audit sâu tab Chu kỳ theo yêu cầu (chỉ truy chỉ báo); không kiểm gas-supply/power-demand-detail/p8-* từng chart.",
+  "Không gọi nguồn ngoài; số đối chiếu EVN 9T/2026 lấy từ hardcode trên trang.",
+  "Tương quan trễ tính từ cửa sổ 3 tháng chồng lấn (n hiệu dụng nhỏ) — chỉ là bằng chứng mô tả."
+ ],
+ "scorecard_before": {
+  "data_consistency": {
+   "score": 12,
+   "max": 20,
+   "reason": "Hầu hết số hardcode khớp (FMP +55,2%, CAGR 2030, than 49,9%, tariff −2%) nhưng ba rổ 18/18/20, JKM hai chuỗi, GSO vs EVN, Pmax 24 vs 25/06, consensus lỗi thời"
+  },
+  "economic_logic": {
+   "score": 14,
+   "max": 20,
+   "reason": "Quy tắc sinh nhận định có \"không suy ra\" tốt; thiếu chuỗi thanh toán EVN, Qc/PPA, chi phí than thực nhận; P/E rẻ đỉnh chu kỳ"
+  },
+  "investment_insight": {
+   "score": 11,
+   "max": 20,
+   "reason": "Chưa có kết luận/luận điểm/catalyst ở cấp ngành; nhiều dữ liệu nhưng ít ngưỡng hành động"
+  },
+  "integration": {
+   "score": 9,
+   "max": 20,
+   "reason": "Chu kỳ dùng chuỗi GSO, 29 hồ, JKM Yahoo, rổ khác Bức tranh/Tài chính; chỉ ~9/16 chỉ báo khớp tuyệt đối với chart gốc"
+  },
+  "quant": {
+   "score": 6,
+   "max": 10,
+   "reason": "PIT có chuẩn, evidence \"Insufficient\" công khai; nhưng pha nhiễu, mẫu sự kiện 6–14, rổ sống sót, FMP known sớm"
+  },
+  "viz": {
+   "score": 4,
+   "max": 5,
+   "reason": "Một màu mỗi nguồn nhất quán, ghi nguồn dưới chart; fallback KPI tĩnh cũ"
+  },
+  "cross_tab": {
+   "score": 3,
+   "max": 5,
+   "reason": "Liên kết chip→chart tốt trong Chu kỳ; số đếm doanh nghiệp và chuỗi giữa tab lệch"
+  },
+  "total": 59
+ }
+}

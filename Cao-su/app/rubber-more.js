@@ -14,6 +14,13 @@ const a = (href, t) => `<a href="${href}" target="_blank" rel="noopener">${esc(t
 /* ======================= 05 DOANH NGHIỆP ======================= */
 const DPR = D.dpr_monthly;
 const dprSrc = r => a(r?.source_url || 'https://doruco.com.vn/danh-muc/bao-cao-san-xuat-kinh-doanh/', 'Cao su Đồng Phú · báo cáo SXKD tháng');
+/* Ghi chú cs-52 đọc từ dữ liệu: tháng chênh lớn nhất giữa số công bố và số tự tính; tháng để trống kèm lý do nguồn ghi ở gaps. */
+function aspGapNote(M) {
+  const both = M.filter(r => fin(r.asp_published_mvnd_per_t) && fin(r.asp_computed_mvnd_per_t) && r.asp_published_mvnd_per_t > 0);
+  const w = both.reduce((b, r) => !b || Math.abs(r.asp_computed_mvnd_per_t / r.asp_published_mvnd_per_t - 1) > Math.abs(b.asp_computed_mvnd_per_t / b.asp_published_mvnd_per_t - 1) ? r : b, null);
+  const gaps = M.filter(r => fin(r.sold_t) && !fin(r.asp_published_mvnd_per_t)).map(r => mL(r.period));
+  return (w ? ` Chênh lớn nhất ${mL(w.period)}: ${nf(w.asp_published_mvnd_per_t, 2)} công bố, ${nf(w.asp_computed_mvnd_per_t, 2)} tự tính (${sg((w.asp_computed_mvnd_per_t / w.asp_published_mvnd_per_t - 1) * 100, 0)}%).` : '') + (gaps.length ? ' Số công bố để trống (lý do ở mục gaps của data/rubber/dpr-monthly.json): ' + gaps.join(', ') + '.' : '');
+}
 function company(p) {
   const M = DPR ? [...DPR.months].sort((x, y) => x.period < y.period ? -1 : 1) : [];
   const at = per => M.find(r => r.period === per);
@@ -55,7 +62,7 @@ function company(p) {
     const c2 = card('cs-51', 'DPR giá bán xuất khẩu so với SVR 10 Việt Nam', {sub: 'USD/tấn · theo tháng', source: dprSrc(lr) + '; ' + K.SRC.arbc + '; tự tính',
       info: 'Giá xuất khẩu DPR công bố (USD/tấn) theo tháng ghi nhận bán; SVR 10 là bình quân tháng giá ngày VRA báo ARBC (US cent/kg × 10). Hợp đồng thường ký trước giao hàng, nên chênh theo tháng gồm cả độ trễ.'});
     const c3 = card('cs-52', 'DPR giá bán bình quân (triệu đồng/tấn)', {sub: 'số công bố · số tự tính (doanh thu mủ ÷ tấn tiêu thụ)', source: dprSrc(lr) + '; tự tính',
-      info: 'Giá công bố là số DPR in trong báo cáo. Số tự tính = doanh thu mủ ÷ tấn tiêu thụ cùng tháng; khác số công bố ở một số tháng (vd T4/2026: 52,14 công bố, 71,72 tự tính) do khác phạm vi doanh thu (gồm mủ gia công, điều chỉnh). Chart dùng số công bố làm chuỗi chính. T8/2026 số in 641,47 là lỗi in, để trống.'});
+      info: 'Giá công bố là số DPR in trong báo cáo. Số tự tính = doanh thu mủ ÷ tấn tiêu thụ cùng tháng; khác số công bố ở một số tháng do khác phạm vi doanh thu (gồm mủ gia công, điều chỉnh). Chart dùng số công bố làm chuỗi chính.' + aspGapNote(M)});
     q2.append(two(c2, c3)); p.append(q2);
     chart(c2.host, 'cs-51', L.map(mL), [{name: 'DPR giá xuất khẩu', color: C.gold, values: L.map(m => g(m, 'asp_export_usd_per_t'))}, {name: 'SVR 10 Việt Nam', color: C.navy, values: L.map(m => fin(svr(m)) ? svr(m) * 10 : null)}], {unit: 'USD/tấn', zeroBase: false});
     chart(c3.host, 'cs-52', L.map(mL), [{name: 'Công bố', color: C.navy, values: L.map(m => g(m, 'asp_published_mvnd_per_t'))}, {name: 'Tự tính', color: C.sky, values: L.map(m => g(m, 'asp_computed_mvnd_per_t'))},
@@ -181,8 +188,8 @@ function cashPanel(p) {
   const T = ['GVR', 'PHR', 'DPR', 'TRC', 'DRI', 'TNC', 'HRC', 'BRR', 'DRG', 'RTB'].filter(t => F.data[t]);
   const q = panel('·', 'Biên gộp từng doanh nghiệp đang tăng hay giảm?'), q2 = panel('·', 'Lợi nhuận có chuyển thành tiền không?');
   const c1 = card('cs-59', 'Biên gộp theo quý', {sub: '% · lợi nhuận gộp ÷ doanh thu thuần · BCTC hợp nhất (gồm mảng ngoài mủ)', cadence: 'quarterly', source: K.SRC.vnd + '; tự tính'});
-  const c2 = card('cs-60', 'CFO so với LNST theo năm', {sub: 'tỷ đồng · lưu chuyển tiền thuần từ HĐKD (báo cáo năm) và LNST', cadence: 'annual', source: K.SRC.vnd + '; tự tính',
-    info: 'CFO lấy từ báo cáo lưu chuyển tiền tệ năm (VNDirect); LNST năm = cộng 4 quý. Tiền đền bù đất có thể nằm ở hoạt động đầu tư (thu thanh lý tài sản) thay vì CFO, xem thuyết minh từng doanh nghiệp.'});
+  const c2 = card('cs-60', 'CFO so với LNST theo năm', {sub: 'tỷ đồng · lưu chuyển tiền thuần từ HĐKD (báo cáo năm) và LNST hợp nhất (cộng 4 quý)', cadence: 'annual', source: K.SRC.vnd + '; tự tính',
+    info: 'CFO lấy từ báo cáo lưu chuyển tiền tệ năm (VNDirect); LNST năm = cộng 4 quý, là LNST hợp nhất (gồm lợi ích cổ đông thiểu số), khác LNST cổ đông công ty mẹ ở các chart Doanh nghiệp niêm yết và Chu kỳ. Dòng tiền theo quý có khoảng trống 2019-2023 nên chart này dùng số năm. Tiền đền bù đất có thể nằm ở hoạt động đầu tư (thu thanh lý tài sản) thay vì CFO, xem thuyết minh từng doanh nghiệp.'});
   q.append(c1.el); q2.append(c2.el); p.append(q, q2);  // 28/11/2026: tách hai câu hỏi
   let t1 = ['PHR', 'DPR', 'TRC', 'DRI'];
   const P = F.periods;
@@ -235,7 +242,7 @@ function demand() {
   if (CN && CN.by_hs && CN.by_hs['4001']) {
     const R = CN.by_hs['4001'], pal = [C.navy, C.teal, C.gold, C.plum, C.grey, C.sky];
     const qq = panel('·', 'Trung Quốc nhập cao su tự nhiên từ những nước nào?');
-    const c = card('cs-34', 'Trung Quốc nhập HS 4001 theo nước xuất xứ', {sub: `nghìn tấn · theo tháng · đến ${mL(String(CN.latest).slice(0, 4) + '-' + String(CN.latest).slice(4))} (độ trễ của Comtrade)`, source: K.SRC.comtrade,
+    const c = card('cs-34', 'Trung Quốc nhập HS 4001 theo nước xuất xứ', {sub: `nghìn tấn · theo tháng · đến ${mL(String(CN.latest).slice(0, 4) + '-' + String(CN.latest).slice(4))} (Comtrade chưa có kỳ sau) · phạm vi HS 4001, khác chart GACC (cao su tự nhiên + tổng hợp) ở trên`, source: K.SRC.comtrade,
       info: 'Số Trung Quốc khai báo nhập (CIF, kỳ nhập), không cộng với số xuất khẩu Việt Nam (FOB, kỳ xuất). HS 4001 gồm latex 400110, RSS 400121, TSNR 400122, loại khác 400129. Hỗn hợp cao su tự nhiên và tổng hợp HS 400280 là chuỗi riêng (chọn ở nút). Khối lượng một số kỳ là ước tính của nguồn.'});
     qq.append(c.el); p.append(qq);
     let v = 'p';
@@ -259,10 +266,11 @@ if (Object.keys(DM).some(k => /^cn_/.test(k)) || (D.cn_imports && D.cn_imports.b
 /* ======================= 04 CUNG & TỒN KHO ======================= */
 function supply() {
   const p = $('#cs-pp-supply');
+  const upTo = ks => { const d = ks.flatMap(k => dser(k).map(r => r.date)).sort().at(-1); return d ? ` · đến ${d.length > 7 ? dL(d) : mL(d)}` : ''; };
   const st = (id, keys, title, q1, into) => {
     const ok = keys.filter(([k]) => dser(k).length > 2); if (!ok.length) return;
     const qq = into || panel('·', q1);
-    const c = card(id, title, {sub: `${esc(DM[ok[0][0]].unit || '')} · số dư tại mốc, không cộng các kỳ`, source: ok.map(([k]) => dsrc(k)).join('; '), kind: 'manual', cadence: DM[ok[0][0]].freq || 'weekly',
+    const c = card(id, title, {sub: `${esc(DM[ok[0][0]].unit || '')} · số dư tại mốc, không cộng các kỳ${upTo(ok.map(([k]) => k))}`, source: ok.map(([k]) => dsrc(k)).join('; '), kind: 'manual', cadence: DM[ok[0][0]].freq || 'weekly',
       info: ok.map(([k]) => esc(DM[k].note || DM[k].name || '')).join(' ')});
     qq.append(c.el); p.append(qq);
     const dates = [...new Set(ok.flatMap(([k]) => dser(k).map(r => r.date)))].sort();
@@ -284,7 +292,7 @@ function supply() {
   const FA = DM.fao && DM.fao.records || [];
   if (FA.length) {
     const qq = panel('·', 'Sản lượng cao su các nước trồng chính đang tăng hay giảm?');
-    const c = card('cs-44', 'Sản lượng, diện tích thu hoạch, năng suất theo nước', {sub: 'theo năm · FAOSTAT · chọn chỉ tiêu', source: dsrc('fao') || a('https://www.fao.org/faostat/en/#data/QCL', 'FAOSTAT QCL'), kind: 'manual', cadence: 'annual'});
+    const c = card('cs-44', 'Sản lượng, diện tích thu hoạch, năng suất theo nước', {sub: `theo năm · FAOSTAT · chọn chỉ tiêu · đến ${Math.max(...FA.map(r => r.year).filter(fin))}`, source: dsrc('fao') || a('https://www.fao.org/faostat/en/#data/QCL', 'FAOSTAT QCL'), kind: 'manual', cadence: 'annual'});
     qq.append(c.el); p.append(qq);
     const cs = [...new Set(FA.map(r => r.country))], ys = [...new Set(FA.map(r => r.year))].sort(), pal = [C.navy, C.teal, C.gold, C.plum, C.grey, C.sky, C.bronze, C.green, C.slate];
     let m = 'production_t', sel = cs.filter(x => /Viet|Thai|Indo|Malay|Ivoire|C.te/.test(x)).slice(0, 5);
@@ -297,7 +305,7 @@ function supply() {
   const AW = dser('anrpc_world');
   if (AW.length) {
     const qq = panel('·', 'Thế giới đang thừa hay thiếu cao su tự nhiên?');
-    const c = card('cs-43', 'Cung cầu cao su tự nhiên thế giới', {sub: `${esc(DM.anrpc_world.unit || 'nghìn tấn')} · theo năm · nhãn công bố / ước tính / dự báo theo kỳ phát hành`, source: dsrc('anrpc_world'), kind: 'manual', cadence: 'monthly',
+    const c = card('cs-43', 'Cung cầu cao su tự nhiên thế giới', {sub: `${esc(DM.anrpc_world.unit || 'nghìn tấn')} · theo năm · nhãn công bố / ước tính / dự báo theo kỳ phát hành${(() => { const e = AW.filter(r => r.status && r.status !== 'công bố'); return e.length ? ` · ${e.length === AW.length ? 'cả ' + AW.length + ' năm' : e.length + '/' + AW.length + ' năm'} là ước tính/dự báo${AW.at(-1).vintage ? ', kỳ phát hành ' + esc(AW.at(-1).vintage) : ''}, chưa có số thực` : ''; })()}`, source: dsrc('anrpc_world'), kind: 'manual', cadence: 'monthly',
       info: 'ANRPC báo cáo tháng; số năm hiện tại và năm sau là ước tính/dự báo, ghi kỳ phát hành (vintage). Cột chênh = sản lượng − tiêu thụ, chỉ khi hai vế cùng nguồn, cùng phạm vi.'});
     qq.append(c.el); p.append(qq);
     const lab = AW.map(r => `${r.date}${r.status && r.status !== 'công bố' ? ' (' + r.status + ')' : ''}`);
@@ -307,7 +315,7 @@ function supply() {
   const mon2 = (id, keys, title, q1) => {
     const ok = keys.filter(([k]) => dser(k).length > 2); if (!ok.length) return;
     const qq = panel('·', q1);
-    const c = card(id, title, {sub: `${esc(DM[ok[0][0]].unit || '')} · theo tháng`, source: ok.map(([k]) => dsrc(k)).join('; '), kind: 'manual'});
+    const c = card(id, title, {sub: `${esc(DM[ok[0][0]].unit || '')} · theo tháng${upTo(ok.map(([k]) => k))}`, source: ok.map(([k]) => dsrc(k)).join('; '), kind: 'manual'});
     qq.append(c.el); p.append(qq);
     const dates = [...new Set(ok.flatMap(([k]) => dser(k).map(r => r.date)))].sort();
     const ix = Object.fromEntries(ok.map(([k]) => [k, Object.fromEntries(dser(k).map(r => [r.date, r.value]))]));

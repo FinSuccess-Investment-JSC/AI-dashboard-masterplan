@@ -25,7 +25,7 @@ const ytdYo = rs => { const l = rs.at(-1); if (!l) return null; const y = l.date
 const idx = (rs, base) => { const b = rs.find(r => r.date.slice(0, 7) >= base); return b && b.value ? rs.map(r => ({date: r.date, value: r.value / b.value * 100})) : []; };
 const SRC = {nso: ['Cục Thống kê (NSO)', 'https://www.nso.gov.vn/'], customs: ['Hải quan Việt Nam', 'https://www.customs.gov.vn/'], sbv: ['Ngân hàng Nhà nước', 'https://www.sbv.gov.vn/'],
   fred: ['IMF qua FRED', 'https://fred.stlouisfed.org/'], fao: ['FAO FPMA', 'https://fpma.fao.org/'], ice: ['ICE đường thô No.11 (Yahoo Finance)', 'https://finance.yahoo.com/quote/SB%3DF/'],
-  vnd: ['VNDirect finfo', 'https://dstock.vndirect.com.vn/'], cq: ['BCTC hợp nhất quý (Stock Analysis · data/company-quarterly.js)', 'https://stockanalysis.com/'], wi: ['WiData', 'https://widata.vn/']};
+  vnd: ['VNDirect finfo', 'https://dstock.vndirect.com.vn/'], cq: ['BCTC hợp nhất quý (VNDirect finfo, đối chiếu Stock Analysis · data/company-quarterly.js)', 'https://api-finfo.vndirect.com.vn/v4/financial_statements'], wi: ['WiData', 'https://widata.vn/']};
 for (const v of Object.values(macro)) { if (/nso\.gov\.vn\/wp-content/.test(v.url || '')) SRC.nso = [SRC.nso[0], v.url]; if (/customs/.test(v.url || '')) SRC.customs = [SRC.customs[0], v.url]; }
 const src = s => typeof s === 'string' ? SRC[s] : s;
 

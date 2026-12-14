@@ -6,6 +6,9 @@ const SAB = ['Sabeco qua DN&PL', 'https://doanhnhan.baophapluat.vn/sabeco-sab-th
 // "Dữ liệu mới nhất" từng sub-tab (28/11/2026, khung chuẩn Điện): đọc kỳ cuối của chính dữ liệu đã nạp trên trang, không lấy ngày build.
 // Trả 'yyyy-mm' (tháng), 'yyyy-mm-dd' (ngày) hoặc chuỗi kỳ (Q3/2026, 6T/2026, năm 2025); pkg-frame.js định dạng.
 const RP = () => window.RETAIL_PUBLIC?.blocks || {};
+// 11/12/2026: chuỗi Khách quốc tế trong retail-public-data ghi "nghìn lượt" nhưng 2018-01..2019-05 ở triệu lượt (1,43) còn từ 2019-06 ở nghìn lượt (1.185).
+// Chuẩn hóa tại trang Bia (x1000 cho giá trị < 10 trước 2019-06, khớp bước chuẩn hóa của tab Chu kỳ); file dữ liệu dùng chung giữ nguyên.
+(() => { const r = RP().macro?.series?.tourists?.records; if (Array.isArray(r)) r.forEach(x => { if (x.date < '2019-06' && x.value < 10) x.value = Math.round(x.value * 1e6) / 1e3; }); })();
 const lastMonth = keys => keys.map(k => (RP().macro?.series?.[k] || RP().commodity?.series?.[k])?.records?.at(-1)?.date).filter(Boolean).sort().at(-1)?.slice(0, 7);
 const bmLast = metrics => { const p = (window.BEER_MARKET?.observations || []).filter(o => metrics.includes(o.metric)).map(o => o.period).sort().at(-1); return !p ? '' : /H1$/.test(p) ? '6T/' + p.slice(0, 4) : 'năm ' + p; };
 const finLast = key => { const p = window[key]?.periods?.at(-1); return p ? 'Q' + p.slice(-1) + '/' + p.slice(0, 4) : ''; };
@@ -13,6 +16,21 @@ const lastMilestone = id => { const d = (window.PKG.charts.find(c => c.id === id
 const valDate = () => { const V = window.COMPANY_VALUATION?.companies || {}; return (window.BEER_FIN?.companies || []).map(c => V[c.ticker]?.date).filter(Boolean).sort().at(-1) || ''; };
 // Tài chính ngành › 03 Định giá: app/peer-valuation.js (data-auto) tìm #of-mt14-valuation .of-body rồi vẽ 4 chart vào đó.
 const valHost = () => { const h = document.createElement('div'); h.id = 'of-mt14-valuation'; h.className = 'rf-wide'; h.innerHTML = '<div class="of-body"></div>'; return h; };
+// Ô kế hoạch/kết quả SAB: kế hoạch ĐHĐCĐ (data/beer/overview/plans.json), kết quả lũy kế đọc BEER_FIN; thiếu dữ liệu thì dùng số công bố cũ.
+const planTiles = () => {
+  const plan = ['Kế hoạch 2026 · SAB', '28.959 / 4.937 tỷ', 'doanh thu / LNST (+8%); cổ tức 5.000 đ/cp'];
+  const F = window.BEER_FIN, D = F?.data?.SAB, P = F?.periods || [];
+  const last = P.at(-1), y = last?.slice(0, 4), n = Number(last?.slice(-1));
+  const sum = (k, yy) => { let s = 0; for (let q = 1; q <= n; q++) { const v = D?.[k]?.[P.indexOf(yy + 'Q' + q)]; if (typeof v !== 'number') return null; s += v; } return s; };
+  const f0 = v => v == null ? '—' : v.toLocaleString('vi-VN', {maximumFractionDigits: 0}), f1 = v => v.toLocaleString('vi-VN', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const sg = v => (v > 0 ? '+' : '') + f1(v);
+  const rev = sum('revenue', y), rev0 = sum('revenue', String(y - 1)), gp = sum('gross', y), gp0 = sum('gross', String(y - 1)), np = sum('npat', y), np0 = sum('npat', String(y - 1)), pr = sum('npat_parent', y), pr0 = sum('npat_parent', String(y - 1));
+  if (!D || [rev, rev0, gp, gp0, np, np0, pr, pr0].some(v => v == null || !v)) return [plan, ['Kết quả 9T/2026 · SAB', '3.761 tỷ LNST (gồm CĐ không kiểm soát)', '+8,9% so cùng kỳ; cổ đông mẹ 3.584 tỷ (+6,6%)'], ['Biên gộp 9T/2026 · SAB', '38%', 'cùng kỳ 35,2%; doanh thu thuần 20.029 tỷ (+5,1%)']];
+  const L = n === 4 ? 'năm ' + y : n * 3 + 'T/' + y;
+  return [plan,
+    ['Kết quả ' + L + ' · SAB', f0(np) + ' tỷ LNST (gồm CĐ không kiểm soát)', sg((np / np0 - 1) * 100) + '% so cùng kỳ; cổ đông mẹ ' + f0(pr) + ' tỷ (' + sg((pr / pr0 - 1) * 100) + '%); so kế hoạch 4.937 tỷ: ' + f0(np / 4937 * 100) + '% (LNST gộp) hoặc ' + f0(pr / 4937 * 100) + '% (cổ đông mẹ)'],
+    ['Biên gộp ' + L + ' · SAB', f0(gp / rev * 100) + '%', 'cùng kỳ ' + f1(gp0 / rev0 * 100) + '%; doanh thu thuần ' + f0(rev) + ' tỷ (' + sg((rev / rev0 - 1) * 100) + '%)']];
+};
 window.PKG = {
   key: 'beer', prefix: 'bia', label: 'Bia',
   wide: ['bia-01', 'bia-05', 'bia-52', 'bia-53', 'bia-60', 'bia-02', 'bia-74', 'bia-82', 'bia-77', 'bia-80'],
@@ -20,7 +38,7 @@ window.PKG = {
     {spark: 'spk-beer', series: 'beer_output', unit: 'triệu lít', digits: 0},
     {spark: 'spk-iipb', series: 'iip_bev', pct: true, signed: true, note: 'IIP đồ uống so cùng kỳ', color: '#c29100'},
     {spark: 'spk-cpib', series: 'cpi_bev_yoy', pct: true, signed: true, note: 'CPI đồ uống & thuốc lá', color: '#d1583f'},
-    {spark: 'spk-pe', pe: '120', label: 'Bia'},
+    {spark: 'spk-pe', pe: '120', label: 'Bia', peText: 'P/E SAB (đại diện ngành)'},
     // 28/11/2026: ô số sub-tab Doanh nghiệp (BCTC hợp nhất quý, cùng nguồn chart biên gộp bia-20).
     {spark: 'spk-gm-sab', cq: 'SAB', field: 'gross_margin', note: 'biên gộp SAB', color: '#c29100'},
     {spark: 'spk-gm-bhn', cq: 'BHN', field: 'gross_margin', note: 'biên gộp BHN'},
@@ -125,45 +143,45 @@ window.PKG = {
       render: esc => `<div class="dc-pie-w"><div class="dc-pie" role="img" aria-label="Phân khúc trung cấp 97%, phân khúc cao cấp 3%" style="background:conic-gradient(#C9CDD6 0 3%, #1D2678 3% 100%)"></div>
         <ul class="dc-leg dc-leg-v"><li><i style="background:#1D2678"></i>Phân khúc trung cấp <b>97%</b></li><li><i style="background:#C9CDD6"></i>Phân khúc cao cấp <b>3%</b></li></ul></div>`},
     {id: 'chBeerModels', type: 'models', items: [
-      ['Hãng bia lớn, thương hiệu toàn quốc', 'SAB · BHN', 'Bia Sài Gòn, 333 (SAB); Bia Hà Nội (BHN); bán qua đại lý cấp 1 tới nhà hàng, tạp hóa, siêu thị', 'Giá malt, nhôm; thuế TTĐB; giá bán và sản lượng; chi phí bán hàng, quảng cáo', [['#rf-q-output', 'Sản lượng'], ['#rf-q-sintax', 'Thuế TTĐB'], ['#rf-q-gm', 'Biên gộp']]],
+      ['Hãng bia lớn, thương hiệu toàn quốc', 'SAB · BHN', 'Bia Sài Gòn, 333 (SAB); Bia Hà Nội (BHN); bán qua đại lý cấp 1 tới nhà hàng, tạp hóa, siêu thị', 'Giá malt, nhôm; thuế TTĐB; giá bán và sản lượng; chi phí bán hàng, quảng cáo', [['#rf-q-output', 'Sản lượng'], ['?sub=policy#mt2', 'Thuế TTĐB'], ['#rf-q-gm', 'Biên gộp']]],
       ['Nhà máy bia vùng', 'SMB · HAD', 'Sản xuất bia theo nhãn của hãng lớn (Bia Sài Gòn, Bia Hà Nội) cho thị trường miền Trung, miền Bắc', 'Sản lượng đặt hàng từ hãng, giá gia công, chi phí nguyên liệu', [['#rf-q-gm', 'Biên gộp'], ['#rf-q-rev', 'Doanh thu, lợi nhuận']]]],
       src: [['BCTC và báo cáo thường niên doanh nghiệp', '#rf-q-compare']]},
     {id: 'chBeer', type: 'series', base: 'beer_output', series: [['Bia', 'beer_output', C.gold, 'bar']], unit: 'triệu lít', tableUnit: 'triệu lít', digits: 0, table: 'tbl-beer', src: ['nso'],
       method: 'Sản lượng sản xuất công nghiệp toàn ngành (NSO), không phải sản lượng bán ra của SAB hay BHN.',
-      insight: 'Sản lượng sản xuất toàn ngành phản ánh cầu và mức chạy máy trước các mốc thuế. Kiểm tiếp sản lượng tháng 12–1 quanh mốc thuế TTĐB 70% (1/1/2027) để tách phần sản xuất kéo trước.'},
+      insight: ({S, yoyAt, ytdYo, nf, signed, mon}) => { const rs = S('beer_output'), l = rs.at(-1); return `${mon(l.date)}: ${nf(l.value, 0)} triệu lít, ${signed(yoyAt(rs, l), 1)}% so cùng kỳ (lũy kế ${signed(ytdYo(rs), 1)}%). Đây là sản lượng sản xuất; DSC và Heineken cảnh báo nhà phân phối tích hàng trước mốc thuế TTĐB 1/1/2027, nên sản lượng cuối năm chưa chắc là cầu tiêu dùng.`; }},
     {id: 'chBeerIip', type: 'series', base: 'iip_bev', series: [['IIP sản xuất đồ uống', 'iip_bev', C.gold, 'line', 'raw'], ['IIP chế biến thực phẩm', 'iip_food', C.navy, 'line', 'raw']], unit: '%', digits: 1, zeroBase: false, table: 'tbl-beer-iip', src: ['nso'],
       method: 'Chỉ số sản xuất công nghiệp, % so cùng kỳ (NSO). Đồ uống gồm bia, nước giải khát, rượu.',
-      insight: 'IIP là chỉ số sản xuất, không phải doanh thu; dùng để thấy nhịp chạy máy của nhóm đồ uống so với thực phẩm. Kiểm tiếp IIP đồ uống quý I/2027 sau mốc thuế mới.'},
+      insight: ({S, nf, signed, mon}) => { const b = S('iip_bev').at(-1), f = S('iip_food').at(-1); return b ? `${mon(b.date)}: IIP đồ uống ${signed(b.value, 1)}%${f ? `, thực phẩm ${signed(f.value, 1)}%` : ''} so cùng kỳ. IIP đo sản lượng sản xuất, không phải doanh thu; nhóm đồ uống gồm cả nước giải khát và rượu nên không thuần bia.` : ''; }},
     {id: 'chBeerCpi', type: 'series', base: 'cpi_bev_yoy', series: [['CPI đồ uống & thuốc lá', 'cpi_bev_yoy', C.red, 'line', 'raw'], ['CPI chung', 'cpi_yoy', C.navy, 'line', 'raw']], unit: '%', digits: 1, zeroBase: true, table: 'tbl-beer-cpi', src: ['nso'],
       method: 'CPI so cùng kỳ (NSO). Nhóm đồ uống & thuốc lá là chỉ báo gián tiếp của giá bán bia, gồm cả hàng khác.',
-      insight: 'Khi CPI nhóm đồ uống tăng nhanh hơn CPI chung, doanh nghiệp đang chuyển được thuế và chi phí vào giá bán. Kiểm tiếp nhóm này tháng 1–2/2027 khi bậc thuế 70% áp dụng.'},
+      insight: ({S, nf, signed, mon}) => { const a = S('cpi_bev_yoy').at(-1), g = S('cpi_yoy').at(-1); return a && g ? `${mon(a.date)}: CPI đồ uống và thuốc lá ${signed(a.value, 1)}%, CPI chung ${signed(g.value, 1)}% so cùng kỳ. Nhóm lẫn thuốc lá và chưa có giá bia riêng, nên chênh lệch này chưa chứng minh doanh nghiệp bia chuyển được thuế vào giá.` : ''; }},
     {id: 'chBeerTourist', type: 'series', base: 'tourists', series: [['Khách quốc tế', 'tourists', C.teal, 'bar', 'raw', 1000]], unit: 'triệu lượt', tableUnit: 'triệu lượt', digits: 2, table: 'tbl-beer-tourist', src: ['nso'],
       method: 'Tổng khách quốc tế đến Việt Nam (NSO). Chỉ báo cầu cho kênh nhà hàng, quán (on-trade).',
-      insight: 'Khách quốc tế đi vào sản lượng bia qua kênh nhà hàng, quán, nơi giá bán cao hơn kênh siêu thị. Kiểm tiếp mùa cao điểm quý IV–quý I.'},
-    {id: 'chBeerGM', type: 'margin', syms: [['SAB', C.gold], ['BHN', C.navy], ['SMB', C.teal], ['HAD', C.plum]], table: 'tbl-beer-gm', src: ['cq'],
+      insight: ({S, yoyAt, nf, signed, mon}) => { const rs = S('tourists'), l = rs.at(-1); return l ? `${mon(l.date)}: ${nf(l.value / 1000, 2)} triệu lượt khách quốc tế, ${signed(yoyAt(rs, l), 1)}% so cùng kỳ. Liên hệ với cầu bia qua kênh nhà hàng, quán là giả thuyết; trang chưa có số bán theo kênh để kiểm.` : ''; }},
+    {id: 'chBeerGM', type: 'margin', quarters: 23, syms: [['SAB', C.gold], ['BHN', C.navy], ['SMB', C.teal], ['HAD', C.plum]], table: 'tbl-beer-gm', src: ['cq'],
       method: 'Biên = lãi gộp (lãi ròng) ÷ doanh thu thuần, BCTC hợp nhất quý từng mã. Doanh thu bia thường đã trừ thuế TTĐB.',
-      insight: 'Biên gộp bia phản ánh giá malt, nhôm đã mua và phần thuế TTĐB không chuyển được vào giá. Kiểm tiếp biên gộp quý I/2027 sau mốc thuế 70%.'},
-    {id: 'chBeerRev', type: 'revenue', syms: [['SAB', C.gold], ['BHN', C.navy], ['SMB', C.teal], ['HAD', C.plum]], table: 'tbl-beer-rev', src: ['cq'],
+      insight: ({cq, D, nf, signed}) => { const q = D?.quarters?.length - 1, s = cq('SAB')?.gross_margin, b = cq('BHN')?.gross_margin; if (!s || !(s[q] != null)) return ''; return `${D.quarters[q]}: biên gộp SAB ${nf(s[q], 1)}% (${signed(s[q] - s[q - 4], 1)} điểm % so cùng quý)${b?.[q] != null ? `, BHN ${nf(b[q], 1)}% (${signed(b[q] - b[q - 4], 1)} điểm %)` : ''}. Dữ liệu chưa tách phần do giá bán, giá vốn hay cơ cấu sản phẩm.`; }},
+    {id: 'chBeerRev', type: 'revenue', quarters: 23, syms: [['SAB', C.gold], ['BHN', C.navy], ['SMB', C.teal], ['HAD', C.plum]], table: 'tbl-beer-rev', src: ['cq'],
       method: 'BCTC hợp nhất quý từng mã, đặt cạnh nhau, không cộng (các mã có quan hệ sở hữu, sản xuất theo nhãn của nhau).',
-      insight: 'Doanh thu quý đi theo mùa vụ (cao nhất quanh Tết) và sản lượng; lợi nhuận còn phụ thuộc chi phí bán hàng, quảng cáo. Kiểm tiếp quý IV và quý I/2027.'},
+      insight: ({cq, D, nf, signed}) => { const q = D?.quarters?.length - 1, r = cq('SAB')?.revenue, n = cq('SAB')?.net_income; if (!r || !n || r[q] == null || n[q] == null || !r[q - 4] || !n[q - 4]) return ''; const gr = (r[q] / r[q - 4] - 1) * 100, gn = (n[q] / n[q - 4] - 1) * 100; return `${D.quarters[q]}: doanh thu SAB ${signed(gr, 1)}%, lợi nhuận sau thuế ${signed(gn, 1)}% so cùng quý. Hai tốc độ lệch nhau nghĩa là lợi nhuận không chỉ đi theo doanh thu (chi phí bán hàng, thu nhập khác).`; }},
     {id: 'chSinTax', type: 'bars', categories: ['2026', '2027', '2028', '2029', '2030', '2031'], series: [['Bia', [65, 70, 75, 80, 85, 90], C.gold]], unit: '%', digits: 0, src: [TTDB], period: '2026–2031',
       method: 'Thuế suất theo Luật Thuế TTĐB 2025 (hiệu lực 1/1/2026): bia 65% năm 2026, tăng 5 điểm %/năm đến 90% năm 2031. Thuế TTĐB tính trên giá bán của cơ sở sản xuất, nên giá bán lẻ cuối cùng tăng ít hơn mức tăng thuế suất.',
-      insight: 'Mỗi bậc thuế buộc doanh nghiệp chọn giữa tăng giá (mất sản lượng) và giữ giá (mất biên). Kiểm tiếp giá bán lẻ bia đầu năm 2027 và sản lượng tháng 1–2 so cùng kỳ.'},
+      insight: 'Mỗi bậc thuế buộc chọn giữa tăng giá (rủi ro sản lượng) và giữ giá (rủi ro biên); trang chưa có số sau bậc 70%.'},
     {id: 'beerTimeline', type: 'timeline', items: [
       {d: '2026-01-01', name: 'Luật Thuế TTĐB 2025', st: 'Đã ban hành', what: 'Bia 65% năm 2026, +5 điểm %/năm đến 90% năm 2031', who: 'SAB · BHN · SMB · HAD', v: 'Giá bán, sản lượng, biên gộp', url: TTDB[1]},
       {d: '2026-01-01', name: 'Lương tối thiểu vùng (NĐ 293/2025)', st: 'Đã ban hành', what: '+7,2%; vùng I 5.310.000 đ/tháng', who: 'Cả ngành', v: 'Sức mua · chi phí nhân công', url: 'https://nhadautu.vn/chinh-thuc-tang-luong-toi-thieu-vung-tu-1-1-2026-d100632.html'},
-      {d: '2026-12-31', label: 'hết 31/12/2026', name: 'Hết giảm 2% VAT (NQ Quốc hội 17/6/2025)', st: 'Đã ban hành', what: 'Từ 1/1/2027 nhiều hàng hóa, dịch vụ trở lại 10%', who: 'Cả ngành', v: 'Giá bán cuối cùng', url: 'https://baodauthau.vn/quoc-hoi-thong-qua-giam-2-thue-vat-voi-nhieu-hang-hoa-dich-vu-den-het-nam-2026-post180339.html'},
+      {d: '2026-12-31', label: 'hết 31/12/2026', name: 'Hết giảm 2% VAT (NQ Quốc hội 17/6/2025)', st: 'Đã ban hành', what: 'Từ 1/1/2027 nhiều hàng hóa, dịch vụ trở lại 10%; bia chịu thuế TTĐB không thuộc diện giảm nên VAT bia giữ 10%', who: 'Không áp dụng cho bia', v: 'Không đổi với bia', url: 'https://baodauthau.vn/quoc-hoi-thong-qua-giam-2-thue-vat-voi-nhieu-hang-hoa-dich-vu-den-het-nam-2026-post180339.html'},
       {d: '2027-01-01', name: 'Thuế TTĐB bia bậc 70%', st: 'Đã ban hành', what: 'Bậc thứ hai của lộ trình (65% → 70%)', who: 'SAB · BHN · SMB · HAD', v: 'Giá bán, sản lượng quý I/2027', url: TTDB[1]}],
       method: 'Mốc là ngày hiệu lực; "hết 31/12/2026" là ngày cuối còn hiệu lực.'},
-    {id: 'chBeerPE', type: 'val', ids: [['120', 'Bia (SAB)', C.gold]], table: 'tbl-beer-pe', src: ['vnd'],
-      method: 'Rổ "Bia" của VNDirect (SAB). P/E = vốn hóa ÷ lợi nhuận 4 quý. Vẽ mỗi 5 phiên.',
-      insight: 'P/E bia đọc cùng lộ trình thuế: thị trường thường chiết khấu trước các bậc thuế dù lợi nhuận hiện tại còn tốt. Kiểm tiếp lợi nhuận quý I/2027.'},
-    {id: 'chBeerPlan', type: 'tiles', items: [['Kế hoạch 2026 · SAB', '28.959 / 4.937 tỷ', 'doanh thu / LNST (+8%); cổ tức 5.000 đ/cp'], ['Kết quả 9T/2026 · SAB', '3.761 tỷ LNST', '+8,9% so cùng kỳ · 76% kế hoạch'], ['Biên gộp 9T/2026 · SAB', '38%', 'cùng kỳ 35,2%; doanh thu thuần 20.029 tỷ (+5,1%)']],
-      // 02/12/2026: ô kết quả, biên gộp đổi từ 6T/2026 sang 9T/2026 (CafeF 30/10/2026; khớp BCTC hợp nhất quý SAB trong data/beer-financials.json).
-      src: [SAB, ['CafeF', 'https://cafef.vn/sabeco-lai-3761-ty-dong-sau-9-thang-tam-ung-co-tuc-tien-mat-30-188261030165655227.chn']], method: 'Số doanh nghiệp công bố, kỳ ghi ở từng ô. SAB có hai số kế hoạch 2026 lệch nhau giữa các báo; ô dùng số ĐHĐCĐ. % kế hoạch = LNST 9T/2026 ÷ LNST kế hoạch 2026 (3.761 ÷ 4.937).'},
+    {id: 'chBeerPE', type: 'val', ids: [['120', 'SAB (đại diện ngành)', C.gold]], table: 'tbl-beer-pe', src: ['vnd'],
+      method: 'Rổ "Bia" của VNDirect chỉ gồm SAB (khoảng 85% vốn hóa rổ trong backtest định giá), nên đây là P/E của một mã, không phải trung bình ngành. P/E = vốn hóa ÷ lợi nhuận 4 quý. Vẽ mỗi 5 phiên; chuỗi trong chart từ 2024, lịch sử từ 2018 ở tab Tài chính ngành › Định giá.',
+      insight: ({V, nf, short}) => { const s = V?.companies?.SAB; return s?.pe != null && s?.median5?.pe != null ? `P/E SAB ${nf(s.pe, 1)}x (${short(s.date)}), trung vị 5 năm ${nf(s.median5.pe, 1)}x. Đây là P/E trailing của một mã; giá cổ phiếu và định giá chưa phải bằng chứng về lợi nhuận tương lai, và trang chưa có P/E dự phóng.` : ''; }},
+    {id: 'chBeerPlan', type: 'tiles', get items() { return planTiles(); },
+      // 11/12/2026: ô kết quả đọc BEER_FIN (BCTC hợp nhất quý), không nhập tay; LNST gồm lợi ích cổ đông không kiểm soát, kèm số cổ đông mẹ.
+      src: [SAB, ['CafeF', 'https://cafef.vn/sabeco-lai-3761-ty-dong-sau-9-thang-tam-ung-co-tuc-tien-mat-30-188261030165655227.chn']], method: 'Kế hoạch là số ĐHĐCĐ công bố; SAB có hai số kế hoạch 2026 lệch nhau giữa các báo, và cơ sở của số 4.937 tỷ (hợp nhất hay cổ đông mẹ) không được nêu. Kết quả lũy kế tính từ BCTC hợp nhất quý (WiData); LNST là số gồm lợi ích cổ đông không kiểm soát, cổ đông mẹ ghi riêng.'},
   ],
   sourceManual: [[/^Chuỗi giá trị ngành bia/, 'FinSuccess tổng hợp']],
-  topics: {'bia-t1': ['Giá bán, sản lượng bia; biên gộp SAB, BHN', 'Giá bán lẻ bia tháng 1/2027, sản lượng tháng 1–2, IIP đồ uống', [['#rf-q-sintax', 'Lộ trình thuế suất'], ['#rf-q-output', 'Sản lượng bia'], ['#rf-q-gm', 'Biên gộp']]]},
+  topics: {'bia-t1': ['Giá bán, sản lượng bia; biên gộp SAB, BHN', 'Giá bán lẻ bia tháng 1/2027, sản lượng tháng 1–2, IIP đồ uống', [['?sub=policy#mt2', 'Lộ trình thuế suất'], ['#rf-q-output', 'Sản lượng bia'], ['#rf-q-gm', 'Biên gộp']]]},
   // 28/11/2026 (khung chuẩn Điện, DASHBOARD_WORKFLOW §42): link cũ của bố cục 6 sub-tab (Tác động tới doanh nghiệp, Biên lợi nhuận gộp thành 04 Doanh nghiệp).
   alias: {mt6: ['mt14', 'listed'], mt9: ['mt14', 'sector']},
   section: {tax: ['mt2', 'policy'], demand: ['mt2', 'all'], margin: ['mt2', 'firm', 'rf-q-gm'], impact: ['mt2', 'firm'], valuation: ['mt14', 'valuation'], pe: ['mt14', 'listed', 'rf-q-pe']},

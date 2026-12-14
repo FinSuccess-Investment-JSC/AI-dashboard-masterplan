@@ -121,8 +121,14 @@ const lastYears = (k, n) => [...new Set(recs(k).map(r => r.date.slice(0, 4)))].s
 function mtdYoy(k) {
   const m = last(k + '_m'); if (!m) return {};
   const p = val(k + '_m', ymAdd(m.date, -12));
-  return {m, y: fin(p) && p ? (m.value / p - 1) * 100 : null};
+  if (m.status === 'MTD') {  // tháng chưa đủ: so cùng số ngày đầu tháng của năm trước (không so với cả tháng)
+    const cd = recs(k).filter(r => r.date.startsWith(m.date)), dMax = cd.length ? +cd.at(-1).date.slice(8, 10) : 0, py = ymAdd(m.date, -12);
+    const pv = recs(k).filter(r => r.date.startsWith(py) && +r.date.slice(8, 10) <= dMax && fin(r.value)).map(r => r.value);
+    if (pv.length >= 3) return {m, y: (m.value / (pv.reduce((s, x) => s + x, 0) / pv.length) - 1) * 100, n: m.n, mtd: true};
+  }
+  return {m, y: fin(p) && p ? (m.value / p - 1) * 100 : null, n: m.n, mtd: m.status === 'MTD'};
 }
+const mtdTag = x => x.mtd && x.n ? ` (${x.n} ngày đầu tháng)` : '';
 function flow(p, key, steps) {
   const bar = el('nav', 'pp-flow'); bar.setAttribute('aria-label', 'Các khâu trong sub-tab');
   bar.innerHTML = steps.map(([id, k, t], i) => `${i ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#mt2-pp-${key}-${id}" class="pp-flow-s" data-pp-stage="mt2-pp-${key}-${id}"><small>${k}</small><b>${esc(t)}</b></a>`).join('');
@@ -135,12 +141,12 @@ function renum(p, n) { p.querySelectorAll(':scope>.pp-panel .pp-num').forEach((x
 /* =========================== TỔNG QUAN NGÀNH =========================== */
 function brief() {
   const host = $('#dataBrief'); if (!host) return;
-  const sv = last('vn_svr10'), {m: svm, y: svy} = mtdYoy('vn_svr10'), t = last('wb_tsr20'), q = last('exp_q'), px = last('exp_px');
-  const lead = `SVR 10 Việt Nam ngày ${dL(sv.date)} ${nf(sv.value, 1)} US cent/kg (${nf(sv.value * 10)} USD/tấn), bình quân ${mL(svm.date)} ${sg(svy)}% so cùng kỳ; `
+  const sv = last('vn_svr10'), svx = mtdYoy('vn_svr10'), {m: svm, y: svy} = svx, t = last('wb_tsr20'), q = last('exp_q'), px = last('exp_px');
+  const lead = `SVR 10 Việt Nam ngày ${dL(sv.date)} ${nf(sv.value, 1)} US cent/kg (${nf(sv.value * 10)} USD/tấn), bình quân ${mL(svm.date)}${mtdTag(svx)} ${sg(svy)}% so cùng kỳ; `
     + `TSR 20 thế giới ${mL(t.date)} ${nf(t.value, 2)} USD/kg (${sg(yoy('wb_tsr20', t.date))}%); xuất khẩu cao su ${mL(q.date)} ${nf(q.value, 1)} nghìn tấn (${sg(yoy('exp_q', q.date))}%), `
     + `đơn giá ${nf(px.value)} USD/tấn (${sg(yoy('exp_px', px.date))}%).`;
   const tiles = [
-    ['SVR 10 Việt Nam', nf(sv.value, 1), 'US cent/kg', `${dL(sv.date)} · bình quân ${mL(svm.date)} (đến ngày) ${sg(svy)}% so cùng kỳ`, tail('vn_svr10', 250), C.blue, SRC.arbc],
+    ['SVR 10 Việt Nam', nf(sv.value, 1), 'US cent/kg', `${dL(sv.date)} · bình quân ${mL(svm.date)}${mtdTag(svx) || ' (đến ngày)'} ${sg(svy)}% so cùng kỳ`, tail('vn_svr10', 250), C.blue, SRC.arbc],
     ['TSR 20 thế giới', nf(t.value, 2), 'USD/kg', `${sg(yoy('wb_tsr20', t.date))}% so cùng kỳ · ${mL(t.date)}`, tail('wb_tsr20', 36), C.navy, SRC.wb],
     ['Lượng xuất khẩu Việt Nam', nf(q.value, 1), 'nghìn tấn', `${sg(yoy('exp_q', q.date))}% so cùng kỳ · ${mL(q.date)}${q.status === 'sơ bộ' ? ' (sơ bộ)' : ''}`, tail('exp_q', 36), C.teal, SRC.customs],
     ['Đơn giá xuất khẩu', nf(px.value), 'USD/tấn', `${sg(yoy('exp_px', px.date))}% so cùng kỳ · ${mL(px.date)}`, tail('exp_px', 36), C.gold, SRC.customs + '; tự tính trị giá ÷ lượng'],
@@ -192,11 +198,11 @@ const PIC = {
   },
   price() {
     const p = $('#cs-pp-price'), t = last('wb_tsr20'), sv = last('vn_svr10'), sm = last('my_smr20'), ru = last('shfe_ru');
-    const {y: svy, m: svm} = mtdYoy('vn_svr10'), {y: smy} = mtdYoy('my_smr20');
+    const svx = mtdYoy('vn_svr10'), smx = mtdYoy('my_smr20'), {y: svy, m: svm} = svx, {y: smy} = smx;
     const ruy = (() => { const b = val('shfe_ru_m', ymAdd(last('shfe_ru_m').date, -12)); return fin(b) ? (last('shfe_ru_m').value / b - 1) * 100 : null; })();
     p.append(kpiRow([
-      kpi('SVR 10 Việt Nam · ' + dL(sv.date), nf(sv.value, 1), 'US cent/kg', `bình quân ${mL(svm.date)} ${sg(svy)}% so cùng kỳ`, `= ${nf(sv.value * 10)} USD/tấn · VRA`, tail('vn_svr10', 250), C.navy),
-      kpi('SMR 20 Malaysia · ' + dL(sm.date), nf(sm.value, 1), 'US cent/kg', `bình quân tháng ${sg(smy)}% so cùng kỳ`, `= ${nf(sm.value * 10)} USD/tấn · MRE`, tail('my_smr20', 250), C.gold),
+      kpi('SVR 10 Việt Nam · ' + dL(sv.date), nf(sv.value, 1), 'US cent/kg', `bình quân ${mL(svm.date)}${mtdTag(svx)} ${sg(svy)}% so cùng kỳ`, `= ${nf(sv.value * 10)} USD/tấn · VRA`, tail('vn_svr10', 250), C.navy),
+      kpi('SMR 20 Malaysia · ' + dL(sm.date), nf(sm.value, 1), 'US cent/kg', `bình quân tháng${mtdTag(smx)} ${sg(smy)}% so cùng kỳ`, `= ${nf(sm.value * 10)} USD/tấn · MRE`, tail('my_smr20', 250), C.gold),
       kpi('TSR 20 thế giới · ' + mL(t.date), nf(t.value, 2), 'USD/kg', `${sg(yoy('wb_tsr20', t.date))}% so cùng kỳ`, 'bình quân tháng · World Bank', tail('wb_tsr20', 36), C.blue),
       kpi('SHFE RU · ' + dL(ru.date), nf(ru.value), 'CNY/tấn', `bình quân tháng ${sg(ruy)}% so cùng kỳ`, 'giá thanh toán HĐ liên tục', tail('shfe_ru', 250), C.plum)]));
     flow(p, 'price', [['world', 'Thế giới', 'TSR 20 & RSS 3'], ['region', 'Khu vực', 'Giá ngày theo grade'], ['fut', 'Sàn tương lai', 'SHFE • INE'], ['syn', 'Thay thế', 'Cao su tổng hợp, dầu']]);
@@ -252,7 +258,7 @@ const PIC = {
     // --- Sàn tương lai
     stage(p, 'price', 'fut', 'Sàn tương lai', 'SHFE • INE');
     const q5 = panel('·', 'Giá sàn Trung Quốc đi nhanh hay chậm hơn giá FOB khu vực?');
-    const c7 = card('cs-16', 'SHFE RU, INE NR so với SVR 10 và TSR 20', {sub: 'bình quân tháng · chỉ số 100 hoặc USD/tấn', source: SRC.sina + '; ' + SRC.ecb + '; ' + SRC.arbc + '; tự tính',
+    const c7 = card('cs-16', 'SHFE RU, INE NR so với SVR 10 và TSR 20', {sub: 'bình quân tháng · chỉ số 100 hoặc USD/tấn · RU gồm VAT 13%, SVR 10 và TSR 20 là FOB chưa thuế', source: SRC.sina + '; ' + SRC.ecb + '; ' + SRC.arbc + '; tự tính',
       info: 'RU: cao su tự nhiên SHFE, giao tại kho nội địa Trung Quốc, giá gồm VAT 13%. NR: TSR 20 INE, kho ngoại quan, chưa thuế. Hợp đồng liên tục theo Sina (chuyển sang kỳ hạn có khối lượng lớn nhất); giữ giá thanh toán gốc. Chế độ USD/tấn: bình quân tháng CNY/tấn ÷ bình quân tháng tỷ giá CNY/USD (ECB). SVR 10, TSR 20 Singapore là giá FOB, US cent/kg × 10.'});
     q5.append(c7.el); p.append(q5);
     let v7 = 'idx';

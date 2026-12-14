@@ -9,6 +9,6 @@ window.SECTOR_OUTLOOK = {sub: 'Ba biến quyết định các quý tới', src: 
    imp: 'Doanh nghiệp bán xe máy và phụ tùng đi theo lượng xe bán; nhóm này phụ thuộc sức mua của người thu nhập trung bình và thấp.',
    next: 'số bán VAMM quý tới; xe máy sản xuất tháng tới (NSO)', link: '?sub=moto#mt2', lab: 'Bức tranh ngành › Xe máy'},
   {t: 'Biên lợi nhuận đại lý', nums: [{kpi: 'spk-dgm'}, {kpi: 'spk-dnp'}],
-   imp: 'Đại lý có biên gộp mỏng; khi hãng xe giảm giá cạnh tranh, biên của đại lý co lại dù số xe bán tăng.',
+   imp: 'Đại lý có biên gộp mỏng, chịu chiết khấu từ hãng và cơ cấu xe; đối chiếu với số xe bán ở Bức tranh ngành để tách tác động sản lượng.',
    next: 'biên gộp HAX, SVC, CTF trong BCTC quý tới', link: '?sub=margin#mt2', lab: 'Bức tranh ngành › Biên đại lý'},
 ]};

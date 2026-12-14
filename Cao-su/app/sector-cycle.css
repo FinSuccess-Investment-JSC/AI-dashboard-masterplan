@@ -373,10 +373,11 @@ html[data-theme="dark"] .cy-root .pp-head h2{color:#e8ecf6;-webkit-text-fill-col
 .cy-vd-supported{background:#DDF2F2;color:#0B6466}
 .cy-vd-weak{background:#FBF0D2;color:#6B4E00}
 .cy-vd-contrary{background:#F7E3E5;color:#8A2632}
+.cy-vd-sign_only{background:#E4E8F8;color:#1D2678}
 .cy-vd-insufficient{background:#EEF0F4;color:#475569}
 .cy-v-insufficient td,.cy-v-insufficient th{color:var(--cy-mut)}
 :root[data-theme=dark] .cy-vd-supported{background:#133536;color:#8FE0E1}:root[data-theme=dark] .cy-vd-weak{background:#3A2E10;color:#F3D27D}
-:root[data-theme=dark] .cy-vd-contrary{background:#3D1A1E;color:#F4A6AC}:root[data-theme=dark] .cy-vd-insufficient{background:#262A31;color:#CBD5E1}
+:root[data-theme=dark] .cy-vd-sign_only{background:#1C2347;color:#B9C4FF}:root[data-theme=dark] .cy-vd-contrary{background:#3D1A1E;color:#F4A6AC}:root[data-theme=dark] .cy-vd-insufficient{background:#262A31;color:#CBD5E1}
 :root[data-theme=dark] .cy-ci{color:#B9C4FF}
 /* 05 Backtest */
 .cy-bt-cur{background:rgba(29,38,120,.05)}
@@ -526,3 +527,9 @@ body:has(.majorpane:not([hidden])>#sector-cycle) .pv-fab-toc::before{content:"�
 body:has(.majorpane:not([hidden])>#sector-cycle) .pv-fab-k::before{content:"⌕";font-size:17px}
 body:has(.majorpane:not([hidden])>#sector-cycle) .pv-fab kbd{display:none}
 }
+/* Liên kết hai chiều Chu kỳ ngành <-> Bức tranh ngành (assets/cycle-link.js) */
+.cy-chip.cl-link{margin-left:8px;text-decoration:none;cursor:pointer;vertical-align:middle}
+.cy-chip.cl-link[hidden]{display:none}
+.cl-back{display:inline-flex;align-items:center;text-decoration:none}
+.cl-back-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.card[data-cl-target],.cy-card[data-cl-target]{scroll-margin-top:190px}

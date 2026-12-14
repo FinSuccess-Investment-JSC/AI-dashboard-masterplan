@@ -221,7 +221,7 @@ def main(argv=None) -> int:
     quote_errors = [k for k in errors if not k.endswith(':median5')]
     core = {s: {k: v for k, v in c.items() if k != 'last_good'} for s, c in companies.items()}
     bundle = {'schema': 1, 'checked_at': old.get('checked_at') if median_only and old.get('checked_at') else now.isoformat(timespec='seconds'), 'provider': 'VNDirect finfo',
-              'method': 'P/E, P/B, vốn hóa của VNDirect tại ngày tham chiếu, điều chỉnh theo giá đóng cửa phiên mới nhất; EPS, BVPS, số cổ phiếu giữ nguyên đến kỳ BCTC sau. median5: trung vị P/E, P/B theo ngày 5 năm gần nhất (VNDirect), bỏ giá trị ≤ 0.',
+              'method': 'P/E, P/B, vốn hóa của VNDirect tại ngày tham chiếu, điều chỉnh theo giá đóng cửa phiên mới nhất; EPS, BVPS, số cổ phiếu giữ nguyên đến kỳ BCTC sau. median5: trung vị P/E, P/B theo ngày 5 năm gần nhất (VNDirect), bỏ giá trị ≤ 0; P/E hãng của VNDirect không point-in-time (mẫu số đổi bậc trước ngày công bố) và ngành chu kỳ ở đỉnh lợi nhuận có P/E dưới trung vị chưa chắc là rẻ (bẫy giá trị).',
               'units': {'market_cap': 'tỷ VND', 'pe': 'lần', 'pb': 'lần', 'close': 'nghìn VND'},
               'status': old.get('status', 'ok') if median_only else 'error' if quote_errors and len(quote_errors) == len(symbols) else 'partial' if errors else 'ok',
               'errors': errors, 'data_hash': hashlib.sha256(json.dumps(core, sort_keys=True).encode()).hexdigest(),

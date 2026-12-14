@@ -187,7 +187,7 @@
    "block": "tl-cs-02",
    "short": "5G thực tế so với nghĩa vụ",
    "title": "Số trạm và vùng phủ 5G đang ở đâu so với nghĩa vụ trong giấy phép?",
-   "insight": "Mỗi giấy phép băng 5G chỉ bắt buộc tối thiểu 3.000 trạm sau 2 năm, trong khi cả nước đã có 60.034 trạm (gấp 20 lần ngưỡng một giấy phép) và phủ 93,4% dân số cuối quý 3/2026; còn 5,6 điểm phần trăm để tới mục tiêu 99% vào năm 2030.",
+   "insight": "Mỗi giấy phép băng 5G chỉ bắt buộc tối thiểu 3.000 trạm sau 2 năm, còn toàn quốc hiện có 60.034 trạm (cộng gộp mọi giấy phép, không so trực tiếp với nghĩa vụ một giấy phép) và phủ 93,4% dân số cuối quý 3/2026; còn 5,6 điểm phần trăm để tới mục tiêu 99% vào năm 2030.",
    "viz": {
     "type": "bars",
     "title": "Số trạm 5G: nghĩa vụ một giấy phép và thực tế",

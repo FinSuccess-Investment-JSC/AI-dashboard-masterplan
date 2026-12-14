@@ -52,7 +52,7 @@ const CFG = {
     {id: 'tpa', col: 4, row: 3, kind: 'product', color: C.p4, formula: 'H₃PO₄', label: 'Axit phosphoric nhiệt (TPA)', sub: 'đốt P4 rồi hấp thụ nước', tickers: [T('DGC', 'op', 'Công suất TPA 100.000 t, dùng ~27.000 t P4 (FPTS)')], modes: P4M,
       data: {src: [FPTS], text: 'DGC: công suất TPA 100.000 tấn/năm, dùng khoảng 27.000 tấn P4 (38,7% công suất P4). TPA chiếm 22% doanh thu DGC năm 2023 (FPTS).'}},
     {id: 'p4com', col: 4, row: 4, kind: 'product', color: C.p4, label: 'P4 thương phẩm', sub: 'bán trực tiếp, chủ yếu xuất khẩu', tickers: [T('DGC')], modes: P4M,
-      data: {src: [FPTS], text: '~80% doanh thu DGC từ xuất khẩu; P4, TPA, WPA chủ yếu xuất sang Ấn Độ, Nhật Bản, Hàn Quốc, Đài Loan (FPTS).'}},
+      data: {src: [FPTS], text: 'Xuất khẩu chiếm 72-82% doanh thu DGC giai đoạn 2019-2023 (FPTS) và 68,4% năm 2024 (BCTN DGC); P4, TPA, WPA chủ yếu xuất sang Ấn Độ, Nhật Bản, Hàn Quốc, Đài Loan (FPTS).'}},
     {id: 'fepo4', col: 4, row: 5, kind: 'product', color: C.p4, formula: 'FePO₄', label: 'Tiền chất pin LFP', sub: 'thử nghiệm, gửi mẫu', tickers: [T('DGC', 'test', 'Qua CTCP Ắc quy Tia Sáng; đang thử nghiệm (FPTS 05/2024)')], modes: ['p4'],
       data: {src: [FPTS], text: 'DGC đã sản xuất thử FePO4 và gửi mẫu cho đối tác Hàn Quốc, Đài Loan; sản xuất pin LFP còn nghiên cứu, thử nghiệm (FPTS 05/2024).'}},
     {id: 'mkt_tpa', col: 5, row: 3, kind: 'market', label: 'Thực phẩm, đồ uống (mía đường, nước ngọt), làm sạch bề mặt', modes: P4M},
@@ -150,7 +150,7 @@ const DRIVERS = [
 
 // Doanh nghiệp: công đoạn tham gia + số đã có nguồn.
 const CO = {
-  DGC: {name: 'Hóa chất Đức Giang', lines: ['P4: công suất thiết kế 69,8 nghìn tấn/năm, 56% cả nước (FPTS 05/2024)', 'TPA 100.000 tấn/năm, dùng ~27.000 tấn P4 (FPTS)', 'Cơ cấu doanh thu 2023: P4 38%, TPA 22%, WPA 13%, phân bón 14%, phụ gia TACN 8% (FPTS)', 'Xuất khẩu ~80% doanh thu (FPTS)',
+  DGC: {name: 'Hóa chất Đức Giang', lines: ['P4: công suất thiết kế 69,8 nghìn tấn/năm, 56% cả nước (FPTS 05/2024)', 'TPA 100.000 tấn/năm, dùng ~27.000 tấn P4 (FPTS)', 'Cơ cấu doanh thu 2023: P4 38%, TPA 22%, WPA 13%, phân bón 14%, phụ gia TACN 8% (FPTS)', 'Xuất khẩu 72-82% doanh thu 2019-2023 (FPTS), 68,4% năm 2024 (BCTN DGC)',
     'Đang đầu tư: Nghi Sơn — xút 50.000 tấn/năm quy 100%, tổng 151.000 tấn/năm sản phẩm (Yuanta 10/2026)'], plant: 'dgc_nghison', src: [FPTS, YUANTA]},
   CSV: {name: 'Hóa chất Cơ bản Miền Nam', plant: 'csv_bienhoa', proj: 'csv_nhontrach'},
   HVT: {name: 'Hóa chất Việt Trì', plant: 'hvt'},

@@ -131,8 +131,10 @@ function index100(vals) {
   const n = vals[0]?.length || 0; let b = -1; for (let i = 0; i < n; i++) if (vals.every(v => fin(v[i]) && v[i] !== 0)) { b = i; break; }
   return {base: b, vals: vals.map(v => v.map(x => b >= 0 && fin(x) ? x / v[b] * 100 : null))};
 }
-const yoy = v => v.map((x, i) => i && fin(x) && fin(v[i - 1]) && v[i - 1] > 0 ? (x / v[i - 1] - 1) * 100 : null);
-const diff = v => v.map((x, i) => i && fin(x) && fin(v[i - 1]) ? x - v[i - 1] : null);
+// Chỉ tính khi hai năm liền kề (cats thiếu năm giữa thì điểm đó là null, không phải thay đổi nhiều năm gộp lại).
+const adj = (c, i) => !c || Number(c[i]) - Number(c[i - 1]) === 1;
+const yoy = (v, c) => v.map((x, i) => i && adj(c, i) && fin(x) && fin(v[i - 1]) && v[i - 1] > 0 ? (x / v[i - 1] - 1) * 100 : null);
+const diff = (v, c) => v.map((x, i) => i && adj(c, i) && fin(x) && fin(v[i - 1]) ? x - v[i - 1] : null);
 const r2 = v => v.map(x => fin(x) ? Math.round(x * 100) / 100 : null);
 function trimCats(cats, series) {
   let a = 0; while (a < cats.length && series.every(s => !fin(s.values[a]))) a++;
@@ -239,7 +241,13 @@ const FG = (T.fiveg || []);
 const nat5g = ev => FG.filter(x => x.operator === 'Toàn quốc' && x.event === ev && x.status === 'actual' && fin(x.value)).sort((a, b) => a.date.localeCompare(b.date));
 // Trạm, thuê bao 5G toàn quốc: gộp mốc công bố (policy) và chuỗi industry, mỗi tháng một điểm (ưu tiên mốc công bố của Bộ).
 function merged(key, ev) {
-  const m = new Map(), off = nat5g(ev), near = (d, v) => off.some(x => x.value === v && Math.abs(new Date(x.date) - new Date(d.length === 7 ? d + '-15' : d)) / 864e5 <= 45);
+  const m = new Map(), off = nat5g(ev), near = (d, v) => off.some(x => {
+    if (x.value !== v) return false;
+    const t = new Date(x.date).getTime();
+    // Điểm ghi theo tháng (YYYY-MM) phủ cả tháng: khoảng cách = tới đầu/cuối tháng, không lấy ngày 15 (tránh lặp một số hai lần khi lệch 46 ngày).
+    if (d.length === 7) { const a = new Date(d + '-01').getTime(), b = new Date(+d.slice(0, 4), +d.slice(5, 7), 0).getTime(); return (t < a ? a - t : t > b ? t - b : 0) / 864e5 <= 45; }
+    return Math.abs(t - new Date(d).getTime()) / 864e5 <= 45;
+  });
   (S(key)?.points || []).forEach(([p, v, , src]) => { if (!near(p, v)) m.set(p.slice(0, 7), {date: p, v, src}); });
   off.forEach(x => m.set(x.date.slice(0, 7), {date: x.date, v: x.value, src: x.src}));
   return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([k, x]) => ({k, ...x}));
@@ -333,11 +341,11 @@ function marketPane(p) {
   const K = [['rev', 'Doanh thu hoạt động viễn thông'], ['mob_subs', 'Thuê bao di động'], ['fix_bb', 'Thuê bao băng rộng cố định']].filter(([k]) => has(k));
   const a = align(K.map(x => x[0])), ix = index100(a.vals);
   const c1 = ix.base >= 0 ? chartCard({id: 'vt-gr-index', title: `Doanh thu và thuê bao, chỉ số ${a.cats[ix.base]} = 100`, sub: 'Thuê bao: cuối năm · doanh thu: cả năm', cats: a.cats, series: K.map(([k, n], i) => ({name: n, color: COL[i], values: ix.vals[i]})), unit: 'điểm', digits: 1, zeroBase: false, src: seriesSrc(K.map(x => x[0])), cadence: 'yearly', note: REVN}) : null;
-  const c2 = chartCard({id: 'vt-gr-yoy', title: 'Tăng trưởng so với năm trước (%)', cats: a.cats, series: K.map(([k, n], i) => ({name: n, color: COL[i], values: yoy(a.vals[i])})), unit: '%', digits: 1, zeroBase: false, src: seriesSrc(K.map(x => x[0])), cadence: 'yearly', note: REVN});
+  const c2 = chartCard({id: 'vt-gr-yoy', title: 'Tăng trưởng so với năm trước (%)', cats: a.cats, series: K.map(([k, n], i) => ({name: n, color: COL[i], values: yoy(a.vals[i], a.cats)})), unit: '%', digits: 1, zeroBase: false, src: seriesSrc(K.map(x => x[0])), cadence: 'yearly', note: REVN});
   const rv = align(['rev', 'rev_mic']);
   const c3 = has('rev_mic') ? chartCard({id: 'vt-gr-revdef', title: 'Hai cách đo doanh thu viễn thông (nghìn tỷ đồng)', sub: 'Cục Thống kê: doanh thu hoạt động viễn thông · Bộ TT&TT/Bộ KH&CN: doanh thu dịch vụ viễn thông', cats: rv.cats, series: [{name: 'Doanh thu hoạt động viễn thông (Cục Thống kê)', color: COL[0], values: rv.vals[0], kind: 'bar'}, {name: 'Doanh thu dịch vụ viễn thông (Bộ)', color: COL[2], values: rv.vals[1], kind: 'bar'}], unit: 'nghìn tỷ đ', digits: 1, native: 'bar', src: seriesSrc(['rev', 'rev_mic']), cadence: 'yearly', note: 'Hai phạm vi khác nhau, giữ hai chuỗi riêng, không cộng hay so trực tiếp'}) : null;
   const N = [['mob_subs', 'Di động'], ['mob_bb', 'Băng rộng di động'], ['fix_bb', 'Băng rộng cố định']].filter(([k]) => has(k)), b = align(N.map(x => x[0]));
-  const c4 = chartCard({id: 'vt-gr-netadd', title: 'Thuê bao tăng thêm ròng trong năm (triệu thuê bao)', sub: 'Chênh lệch thuê bao cuối năm, chỉ tính khi có số hai năm liền kề', cats: b.cats, series: N.map(([k, n], i) => ({name: n, color: COL[i], values: diff(b.vals[i]), kind: 'bar'})), unit: 'triệu', digits: 2, native: 'bar', src: seriesSrc(N.map(x => x[0])), cadence: 'yearly', note: 'Năm 2018 và 2024–2026 có đợt khóa thuê bao không chính chủ, dừng 2G'});
+  const c4 = chartCard({id: 'vt-gr-netadd', title: 'Thuê bao tăng thêm ròng trong năm (triệu thuê bao)', sub: 'Chênh lệch thuê bao cuối năm, chỉ tính khi có số hai năm liền kề', cats: b.cats, series: N.map(([k, n], i) => ({name: n, color: COL[i], values: diff(b.vals[i], b.cats), kind: 'bar'})), unit: 'triệu', digits: 2, native: 'bar', src: seriesSrc(N.map(x => x[0])), cadence: 'yearly', note: 'Năm 2018 và 2024–2026 có đợt khóa thuê bao không chính chủ, dừng 2G'});
   const pop = yearly('pop'), hh = yearly('hh');
   const pen = [['mob_subs', 'Thuê bao di động / 100 dân', pop], ['mob_bb', 'Băng rộng di động / 100 dân', pop], ['fix_bb', 'Băng rộng cố định / 100 hộ', hh]].filter(([k, , d]) => has(k) && d.size);
   const cs = [...new Set(pen.flatMap(([k]) => [...yearly(k).keys()]))].sort();
@@ -366,7 +374,7 @@ function mobilePane(p) {
     kpiStrip(p, [lb && kpiT({label: 'Trạm 5G toàn quốc', value: nf(lb.v, 0), unit: 'trạm', delta: '', sub: `ngày quan sát ${dmy(lb.date)} · ${srcA(lb.src)}`, date: lb.date}),
       l5 && kpiT({label: 'Thuê bao 5G', value: nf(l5.v, 1), unit: 'triệu', delta: p5 ? `${sg(ch(l5.v, p5.v))}% so ${dmy(p5.date)}` : '', sub: `ngày quan sát ${dmy(l5.date)} · ${srcA(l5.src)}`, date: l5.date}),
       cv && kpiT({label: 'Độ phủ 5G theo dân số', value: nf(cv[1], 1), unit: '%', delta: '', sub: `${per(cv[0])} · ${stA(cv)}`, date: cv[0]}),
-      mb && kpiT({label: 'Thuê bao băng rộng di động', value: nf(mb[1], 1), unit: 'triệu', delta: '', sub: `${per(mb[0])} · ${stA(mb)}`, date: mb[0]})]); }
+      mb && kpiT({label: 'Thuê bao băng rộng di động', value: nf(mb[1], 1), unit: 'triệu', delta: '', sub: `${per(mb[0])} · ${stA(mb)}${(() => { const sm = lastY('mob_subs'); return sm && mb[1] > sm.v ? ` · lớn hơn thuê bao di động cuối ${sm.y} (${nf(sm.v, 1)} triệu, Cục Thống kê): khác định nghĩa nguồn, chưa đối chiếu` : ''; })()}`, date: mb[0]})]); }
   p.append(el('p', 'vt-sublead', 'Hai khả năng cần phân biệt: thuê bao chuyển từ 4G sang 5G với cùng mức chi tiêu, hay nhà mạng thu thêm tiền trên mỗi thuê bao. Số thuê bao 5G và số trạm chỉ cho biết mức chuyển đổi và độ phủ; chỉ ARPU hoặc doanh thu dịch vụ di động cùng kỳ mới phân biệt được hai khả năng — hiện chưa có nguồn công bố định kỳ.'));
   // Chart giá trúng đấu giá tần số (2.1) bỏ 26/11/2026 theo yêu cầu người dùng; bảng đấu giá đầy đủ ở Chính sách.
   const st = stations5g();
@@ -384,7 +392,7 @@ function mobilePane(p) {
     tAdd && vtEnd && {name: `Viettel · mục tiêu: ${nf(vtEnd.value, 0)} + ${nf(tAdd.value, 0)} trạm xây thêm (tự tính)`, color: '#f0a8b2', values: months.map(m => m === tAdd.date.slice(0, 7) ? vtEnd.value + tAdd.value : null), kind: 'bar'},
     tSite && {name: 'Viettel · mục tiêu vị trí trạm', color: '#e9c46a', values: months.map(m => m === tSite.date.slice(0, 7) ? tSite.value : null), kind: 'bar'}
   ].filter(Boolean), unit: 'trạm', digits: 0, native: 'bar', src: [...st.map(x => x.src), ...vtAct.map(x => x.src), ...[tNat, tAdd, tSite].filter(Boolean).map(x => x.src)], cadence: 'on-data-change',
-    note: `Mục tiêu là số doanh nghiệp/cơ quan công bố.${tAdd && vtEnd ? ` Mục tiêu Viettel ${tAdd.date.slice(0, 4)} = ${nf(vtEnd.value, 0)} trạm cuối ${vtEnd.date.slice(0, 4)} + ${nf(tAdd.value, 0)} trạm xây thêm (tự tính, giả định không giảm trạm).` : ''}${tSite ? ' "Vị trí trạm" khác định nghĩa "trạm".' : ''}`});
+    note: `Mục tiêu là số doanh nghiệp/cơ quan công bố.${tAdd && vtEnd ? ` Mục tiêu Viettel ${tAdd.date.slice(0, 4)} = ${nf(vtEnd.value, 0)} trạm cuối ${vtEnd.date.slice(0, 4)} + ${nf(tAdd.value, 0)} trạm xây thêm (tự tính, giả định không giảm trạm).` : ''}${tSite ? ' "Vị trí trạm" khác định nghĩa "trạm".' : ''}${(() => { if (!tNat) return ''; const a = st.find(x => x.k === tNat.date.slice(0, 7)); return a && tNat.value > 0 ? ` Mốc toàn quốc ${per(tNat.date)}: thực hiện ${nf(a.v, 0)} / mục tiêu ${nf(tNat.value, 0)} = ${nf(a.v / tNat.value * 100, 0)}%.` : ''; })()}`});
   // Độ phủ 5G theo dân số: thực hiện (Bộ KH&CN, các đợt công bố) và mục tiêu
   const cov = new Map(); [...(S('cov_5g')?.points || []), ...(S('cov_5g_b')?.points || [])].forEach(([p, v, , src]) => { if (fin(v)) cov.set((/^\d{4}$/.test(p) ? p + '-12' : p).slice(0, 7), {v, src}); });
   FG.filter(x => x.operator === 'Toàn quốc' && x.status === 'actual' && /% dân số/.test(x.unit) && fin(x.value)).forEach(x => cov.set(x.date.slice(0, 7), {v: x.value, src: x.src}));
@@ -395,7 +403,7 @@ function mobilePane(p) {
   const c2b = cov.size ? chartCard({id: 'vt-5g-coverage', title: 'Độ phủ 5G theo dân số: thực hiện và mục tiêu (%)', sub: 'Cột đậm: thực hiện toàn quốc · cột nhạt: mục tiêu', cats: cm, series: [
     {name: 'Toàn quốc · thực hiện', color: COL[0], values: cm.map(m => cov.get(m)?.v ?? null), kind: 'bar'},
     ...whos.map(w => ({name: `${w} · mục tiêu`, color: TC[w] || '#9AA3BD', values: cm.map(m => ctg.find(x => x.who === w && x.m === m)?.v ?? null), kind: 'bar'}))], unit: '%', digits: 1, native: 'bar',
-    src: [...[...cov.values()].map(x => x.src), ...ctg.map(x => x.src)], cadence: 'on-data-change', note: 'VNPT công bố mục tiêu 55–60%, vẽ mức 60%; các đợt công bố thực hiện có thể khác cách đo giữa nguồn'}) : null;
+    src: [...[...cov.values()].map(x => x.src), ...ctg.map(x => x.src)], cadence: 'on-data-change', note: 'VNPT công bố mục tiêu 55–60%, vẽ mức 60% (cận trên); các điểm thực hiện lấy từ nhiều đợt/chuỗi công bố, chưa xác minh cùng định nghĩa: bước nhảy giữa hai điểm có thể do đổi cách đo, không phải tăng trưởng'}) : null;
   const ops = FG.filter(x => x.operator !== 'Toàn quốc' && ['launch', 'stations', 'subscribers'].includes(x.event) && x.status === 'actual').sort((a, b) => a.date.localeCompare(b.date));
   const tgt = FG.filter(x => x.operator !== 'Toàn quốc' && x.status === 'target').sort((a, b) => a.date.localeCompare(b.date));
   const LBL = {launch: 'Khai trương', stations: 'Số trạm', subscribers: 'Thuê bao', target: 'Mục tiêu'};
@@ -457,7 +465,7 @@ function fixedPane(p) {
   const K = [['fix_bb', 'Băng rộng cố định (Cục Thống kê)'], ['ftth', 'Cáp quang FTTH (Bộ)']].filter(([k]) => has(k)), a = align(K.map(x => x[0]));
   const c3 = chartCard({id: 'vt-fx-subs', title: 'Thuê bao Internet băng rộng cố định (triệu thuê bao)', cats: a.cats, series: K.map(([k, n], i) => ({name: n, color: COL[i], values: a.vals[i], kind: 'bar'})), unit: 'triệu', digits: 2, native: 'bar', src: seriesSrc(K.map(x => x[0])), cadence: 'yearly', note: 'Hai nguồn, hai định nghĩa: không cộng'});
   const hh = yearly('hh'), fx = yearly('fix_bb'), cs = [...fx.keys()].filter(y => hh.has(y)).sort();
-  const c4 = cs.length > 1 ? chartCard({id: 'vt-fx-hh', title: 'Thuê bao băng rộng cố định trên số hộ gia đình (%)', cats: cs, series: [{name: 'Thuê bao / số hộ', color: COL[0], values: cs.map(y => fx.get(y) / hh.get(y) * 100), kind: 'bar'}], unit: '%', digits: 1, native: 'bar', src: seriesSrc(['fix_bb', 'hh']), cadence: 'yearly', note: 'Tự tính; thuê bao gồm cả doanh nghiệp nên tỷ lệ cao hơn tỷ lệ hộ có kết nối'}) : null;
+  const c4 = cs.length > 1 ? chartCard({id: 'vt-fx-hh', title: 'Thuê bao băng rộng cố định trên số hộ gia đình (%)', cats: cs, series: [{name: 'Thuê bao / số hộ', color: COL[0], values: cs.map(y => fx.get(y) / hh.get(y) * 100), kind: 'bar'}], unit: '%', digits: 1, native: 'bar', src: seriesSrc(['fix_bb', 'hh']), cadence: 'yearly', note: 'Tự tính; thuê bao gồm cả doanh nghiệp nên tỷ lệ cao hơn tỷ lệ hộ có kết nối' + ((S('hh')?.points || []).some(x => String(x[0]) === cs.at(-1) && x[2] === 'estimate') ? `; số hộ năm ${cs.at(-1)} là ước tính` : '')}) : null;
   const bm = window.TELECOM_BENCH; let c5 = null, c6 = null;
   if (benchOk(bm?.series?.fixed_bb_per100)) { const s = bm.series.fixed_bb_per100, ys = [...new Set(Object.values(s.data).flatMap(Object.keys))].sort().filter(y => y >= '2012');
     c5 = chartCard({id: 'vt-fx-asean', title: 'Băng rộng cố định trên 100 dân: Việt Nam và ASEAN', cats: ys, series: Object.entries(bm.countries).map(([c, n], i) => ({name: n, color: c === 'VNM' ? '#C8394B' : COL[i], values: ys.map(y => s.data[c]?.[y] ?? null)})), unit: 'thuê bao/100 dân', digits: 1, zeroBase: false, extraSrc: WB('IT.NET.BBND.P2'), cadence: 'yearly', note: 'Tính trên 100 dân, không phải trên số hộ; quy mô hộ khác nhau giữa các nước'});
@@ -466,7 +474,7 @@ function fixedPane(p) {
   const foxRev = finYear('FOX', 'revenue'), ft = yearly('fpt_tel_rev'), fb = yearly('fpt_bb_rev'), fy = [...new Set([...foxRev.keys(), ...ft.keys(), ...fb.keys()])].sort();
   const c11 = fy.length ? chartCard({id: 'vt-fx-fox-scope', title: 'FOX: doanh thu theo phạm vi báo cáo (tỷ đồng)', cats: fy, series: [{name: 'Doanh thu thuần FOX hợp nhất (gồm FPT Online)', color: '#c98a00', values: fy.map(y => foxRev.get(y) ?? null), kind: 'bar'}, {name: 'Mảng Dịch vụ viễn thông (BCTN FPT)', color: COL[0], values: fy.map(y => ft.get(y) ?? null), kind: 'bar'}, {name: 'Doanh thu băng rộng (BCTN FPT)', color: COL[1], values: fy.map(y => fb.get(y) ?? null), kind: 'bar'}], unit: 'tỷ đ', digits: 0, native: 'bar', src: seriesSrc(['fpt_tel_rev', 'fpt_bb_rev']), extraSrc: FIN_SRC, cadence: 'yearly', note: 'Ba phạm vi khác nhau, không cộng; từ 2026 FPT ghi nhận FOX theo phương pháp vốn chủ sở hữu'}) : null;
   const cy = [...foxRev.keys()].filter(y => fx.has(y)).sort();
-  const c12 = cy.length > 2 ? chartCard({id: 'vt-fx-fox', title: 'FOX so với thị trường: tăng trưởng so với năm trước (%)', cats: cy, series: [{name: 'Doanh thu thuần FOX hợp nhất', color: '#c98a00', values: yoy(cy.map(y => foxRev.get(y)))}, {name: 'Thuê bao băng rộng cố định toàn thị trường', color: COL[0], values: yoy(cy.map(y => fx.get(y)))}], unit: '%', digits: 1, zeroBase: false, src: seriesSrc(['fix_bb']), extraSrc: FIN_SRC, cadence: 'yearly', note: 'Doanh thu FOX hợp nhất gồm cả truyền hình, quảng cáo trực tuyến, trung tâm dữ liệu'}) : null;
+  const c12 = cy.length > 2 ? chartCard({id: 'vt-fx-fox', title: 'FOX so với thị trường: tăng trưởng so với năm trước (%)', cats: cy, series: [{name: 'Doanh thu thuần FOX hợp nhất', color: '#c98a00', values: yoy(cy.map(y => foxRev.get(y)), cy)}, {name: 'Thuê bao băng rộng cố định toàn thị trường', color: COL[0], values: yoy(cy.map(y => fx.get(y)), cy)}], unit: '%', digits: 1, zeroBase: false, src: seriesSrc(['fix_bb']), extraSrc: FIN_SRC, cadence: 'yearly', note: 'Doanh thu FOX hợp nhất gồm cả truyền hình, quảng cáo trực tuyến, trung tâm dữ liệu'}) : null;
   stages(p, 'mt2', 'fixed', [
     ['infra', 'Hạ tầng', 'Hạ tầng & mức phủ', [qpanel('3.1', 'Bao nhiêu hộ gia đình đang dùng cáp quang?', [c2], leadFixedDef())]],
     ['subs', 'Khách hàng', 'Thuê bao FTTH & thâm nhập hộ gia đình', [qpanel('3.2', 'Thuê bao Internet cố định còn tăng nhanh không?', [c3, c4]), qpanel('3.3', 'Mức thâm nhập của Việt Nam so với khu vực?', [c5, c6], leadAsean())]],
@@ -490,7 +498,8 @@ function towerPane(p) {
   const LB = T.labelled || {}, own = k => LB[k] ? LB[k].rows : [], tot = k => own(k).reduce((a, r) => a + r[1], 0);
   const c1 = tableCard('vt-tw-owners-market', 'Toàn thị trường cuối 2019: ai sở hữu vị trí trạm?', ['Chủ sở hữu', 'Số vị trí trạm', 'Tỷ trọng toàn thị trường'], own('tower_owner_2019').map(r => [esc(r[0]), nf(r[1]), nf(r[1] / tot('tower_owner_2019') * 100, 1) + '%']), own('tower_owner_2019').map(r => r[3]), 'Đếm theo vị trí trạm (site); tỷ trọng tự tính');
   const tp = (S('ctr_towers')?.points || []).filter(x => fin(x[1]));
-  const c4 = tp.length > 1 ? chartCard({id: 'vt-tw-towers', title: 'CTR: số trạm sở hữu (trạm)', cats: tp.map(x => x[0]), series: [{name: 'Trạm sở hữu', color: COL[0], values: tp.map(x => x[1]), kind: 'bar'}], unit: 'trạm', digits: 0, native: 'bar', src: tp.map(x => x[3]), cadence: 'monthly', note: 'CTR công bố số trạm sở hữu, không công bố riêng số trạm đang khai thác'}) : null;
+  const rep = [...new Set(tp.filter(x => tp.filter(y => y[1] === x[1]).length > 1).map(x => nf(x[1])))];
+  const c4 = tp.length > 1 ? chartCard({id: 'vt-tw-towers', title: 'CTR: số trạm sở hữu (trạm)', cats: tp.map(x => x[0]), series: [{name: 'Trạm sở hữu', color: COL[0], values: tp.map(x => x[1]), kind: 'bar'}], unit: 'trạm', digits: 0, native: 'bar', src: tp.map(x => x[3]), cadence: 'monthly', note: 'CTR công bố số trạm sở hữu, không công bố riêng số trạm đang khai thác. Trục theo mốc công bố nên khoảng cách tháng không đều' + (rep.length ? '; ' + rep.join(', ') + ' là số làm tròn trong tin, không phải đo từng kỳ' : '')}) : null;
   const tn = (S('ctr_tenancy')?.points || []).filter(x => fin(x[1]));
   // Chart tỷ lệ thuê chung CTR bỏ 26/11/2026 theo yêu cầu người dùng (số vẫn nêu trong câu chốt đầu mục).
   const ct = (S('ctr_cotenant')?.points || []).filter(x => fin(x[1]));

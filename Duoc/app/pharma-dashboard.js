@@ -118,21 +118,23 @@ if(quick&&iL){
  quick.innerHTML='';quick.append(make('b','','Đọc nhanh từ dữ liệu công khai: '),`Thuốc nhập ${mon(iL.date)} ${nf(iL.value,0)} triệu USD (lũy kế ${signed(impY,0)}%); nguyên liệu dược lũy kế ${signed(apiY,0)}%. IIP sản xuất thuốc ${signed(pL?.value,0)}%. Tỷ giá ${signed(fxY,1)}% YoY, CPI y tế ${signed(cpiY,1)}%. P/E ngành dược ${vL?nf(vL[1],1):'—'}x.`);
  Object.assign(quick.dataset,{updateKind:'ai',cadence:'on-data-change',refreshStatus:'derived'});
 }
+// Nền so sánh: IIP cùng tháng năm trước của 3 tháng gần nhất; nền âm sâu làm yoy cao hơn thực chất (hiệu ứng nền), nên không chấm 'thuận' chỉ dựa vào TB3 yoy
+const iipBase=iip.slice(-3).map(r=>{const p=iip.find(x=>x.date.slice(0,7)===String(+r.date.slice(0,4)-1)+r.date.slice(4,7));return p?{d:p.date,v:p.value}:null}).filter(x=>x&&Number.isFinite(x.v)),iipLow=iipBase.reduce((m,x)=>!m||x.v<m.v?x:m,null),lowBase=!!iipLow&&iipLow.v<-10;
 const row=(group,name,big,evidence,cond,st,who,chart)=>({group,name,big,chart,st,mid:[evidence,cond],end:[who]});
 const score=[
  row('Dược phẩm','Thuốc ngoại nhập',[signed(impY,0)+'%','thuốc thành phẩm nhập lũy kế'],iL?nf(iL.value,0)+' triệu USD tháng '+Number(iL.date.slice(5,7)):'—','Lũy kế tăng trên +10% (cạnh tranh nhóm 1–2)',impY==null?'na':impY>10?'risk':impY<0?'good':'watch','▼ nhà sản xuất nội · ▲ nhà phân phối, Long Châu','chImports'),
- row('Dược phẩm','Nhà máy chạy',[signed(iipQ,0)+'%','IIP thuốc, TB 3 tháng'],'Tháng gần nhất '+signed(pL?.value,0)+'%','TB 3 tháng về dưới 0%',pL==null?'na':iipQ>5?'good':iipQ<0?'risk':'watch','▲ DHG · IMP · DBD · TRA','chIip'),
+ row('Dược phẩm','Nhà máy chạy',[signed(iipQ,0)+'%','IIP thuốc, TB 3 tháng'],'Tháng gần nhất '+signed(pL?.value,0)+'%'+(lowBase?' · nền thấp: '+mon(iipLow.d)+' '+signed(iipLow.v,1)+'% (hiệu ứng nền)':''),'TB 3 tháng về dưới 0%',pL==null?'na':iipQ>5&&!lowBase?'good':iipQ<0?'risk':'watch','▲ DHG · IMP · DBD · TRA','chIip'),
  row('Dịch vụ y tế','Cầu y tế tăng nhanh',[(D.gdpYoY!=null?signed(D.gdpYoY,0):'—')+'%','GDP y tế 9T'],'Dân số già, BHYT bao phủ rộng','Tăng trưởng về dưới GDP chung',D.gdpYoY==null?'na':D.gdpYoY>8?'good':'watch','▲ FRT (Long Châu) · TNH','chGdpHealth'),
- row('Định giá','Dược định giá thấp',[vL?nf(vL[1],1)+'x':'—','P/E ngành dược'],vL?'P/B '+nf(vL[2],2)+'x · '+short(vL[0]):'—','BCTC quý III (20–30/10)',vL?'info':'na','DHG · IMP · DBD','chSectorVal')
+ row('Định giá','Định giá ngành dược (chưa kết luận rẻ/đắt)',[vL?nf(vL[1],1)+'x':'—','P/E ngành dược'],vL?'P/B '+nf(vL[2],2)+'x · '+short(vL[0])+' · bằng chứng backtest: chưa đủ':'—','BCTC quý IV (từ 20/01)',vL?'info':'na','DHG · IMP · DBD','chSectorVal')
 ];
-const g=gdp.filter(r=>r.date.slice(5,7)==='09');if(g.length>1)score[3].big[0]=signed((g.at(-1).value/g.at(-2).value-1)*100,0)+'%',score[3].st=(g.at(-1).value/g.at(-2).value-1)*100>8?'good':'watch';
+const g=gdp.filter(r=>r.date.slice(5,7)==='09');if(g.length>1)score[2].big[0]=signed((g.at(-1).value/g.at(-2).value-1)*100,0)+'%',score[2].st=(g.at(-1).value/g.at(-2).value-1)*100>8?'good':'watch';
 const nGood=score.filter(r=>r.st==='good').length,nRisk=score.filter(r=>r.st==='risk').length;
 window.PHARMA_BRIEF={
- headline:'Cầu y tế tăng đều, nhà máy chạy cao hơn năm trước; tỷ giá '+signed(fxY,1)+'% YoY là biến chi phí cần theo dõi · '+nGood+' thuận, '+nRisk+' rủi ro',
- segs:[['Dược phẩm','DHG · IMP · DBD · TRA · DMC · DVN',fxY!=null&&fxY>4?'down':'flat','Tỷ giá '+signed(fxY,1)+'%'],['Dịch vụ y tế','FRT · TNH','up',score[3].big[0]+' GDP y tế']],
+ headline:'IIP thuốc TB 3 tháng '+signed(iipQ,1)+'%'+(lowBase?' (có tháng nền thấp: '+mon(iipLow.d)+' '+signed(iipLow.v,1)+'%)':'')+'; tỷ giá '+signed(fxY,1)+'% YoY là biến chi phí cần theo dõi · '+nGood+' thuận, '+nRisk+' rủi ro',
+ segs:[['Dược phẩm','DHG · IMP · DBD · TRA · DMC · DVN',fxY!=null&&fxY>4?'down':'flat','Tỷ giá '+signed(fxY,1)+'%'],['Dịch vụ y tế','FRT · TNH','up',score[2].big[0]+' GDP y tế']],
  headers:['Biến số đang thay đổi','Đang thấy (số mới nhất)','Đổi đánh giá khi','','Hưởng lợi ▲ / chịu thiệt ▼'],
  score,
- events:[['Đầu tháng','NSO: IIP, CPI; Hải quan: nhập khẩu dược'],['20–30/10','BCTC quý III'],['Theo đợt','Cục Quản lý Dược: cấp, gia hạn số đăng ký thuốc'],['Theo kỳ thầu','Kết quả đấu thầu tập trung quốc gia, BHYT']]
+ events:[['Đầu tháng','NSO: IIP, CPI; Hải quan: nhập khẩu dược'],['Từ 20/01','BCTC quý IV'],['Theo đợt','Cục Quản lý Dược: cấp, gia hạn số đăng ký thuốc'],['Theo kỳ thầu','Kết quả đấu thầu tập trung quốc gia, BHYT']]
 };
 const built=document.getElementById('wi-built');if(built&&W.built_at)built.textContent='Dựng từ nguồn công khai lúc '+new Date(W.built_at).toLocaleString('vi-VN')+'; giá hàng hóa: IMF/FRED, EIA, ICE.';
 })();
@@ -155,4 +157,32 @@ if(P.length&&document.getElementById('chPop65')){
  const l=P.at(-1),p10=P.find(r=>r.date.slice(0,4)==String(+l.date.slice(0,4)-10));
  const h=document.getElementById('chPop65');const n=make('div','source-note');n.innerHTML=`<b>${nf(l.value,1)}%</b> năm ${l.date.slice(0,4)}${p10?` (10 năm trước ${nf(p10.value,1)}%)`:''} · Nguồn: <a href="${X.pop65.url}" target="_blank" rel="noopener">World Bank qua FRED (SPPOP65UPTOZSVNM)</a>`;h.after(n);
 }
+})();
+
+/* ---------- Đợt 2 kiểm toán (11/12/2026): số LNST ở bảng Key players và đoạn "Vị trí trong chu kỳ" lấy từ BCTC quý (PHARMA_FIN.npat_parent), không gõ tay ---------- */
+(()=>{
+const nf=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const sg=(v,d=1)=>Number.isFinite(v)?(v>0?'+':'')+nf(v,d):'—';
+const run=()=>{
+ const F=window.PHARMA_FIN;if(!F||!F.data||!F.periods)return;
+ const P=F.periods,pi=p=>P.indexOf(p),lab=p=>'Q'+p.slice(5)+'/'+p.slice(0,4);
+ const val=(t,i)=>{const a=F.data[t]?.npat_parent;return a&&i>=0&&Number.isFinite(a[i])?a[i]:null};
+ const yoy=(c,p)=>Number.isFinite(c)&&Number.isFinite(p)&&p>0?(c/p-1)*100:null;
+ const last=t=>{for(let i=P.length-1;i>=0;i--)if(val(t,i)!=null)return i;return -1};
+ // Lũy kế từ Q1 đến quý i của cùng năm; null nếu thiếu quý nào
+ const ytd=(t,i)=>{const q=+P[i].slice(5),n=[];let s=0,sp=0;for(let k=0;k<q;k++){const c=val(t,i-k),p=val(t,i-k-4);if(c==null||p==null)return null;s+=c;sp+=p}return{cur:s,prev:sp,q}};
+ const text=t=>{const i=last(t);if(i<0)return null;const c=val(t,i),q=lab(P[i]);let s=`${q}: <b>${nf(c)}</b> · ${sg(yoy(c,val(t,i-4)))}%`;const y=ytd(t,i);if(y&&y.q>1)s=`${y.q===4?'Cả năm':y.q+'T'}: <b>${nf(y.cur)}</b> · ${sg(yoy(y.cur,y.prev))}%; `+s;return s};
+ document.querySelectorAll('[data-fin-kq]').forEach(td=>{const t=td.dataset.finKq,s=text(t);if(!s)return;if(td.dataset.finAppend){if(!td.querySelector('.fin-kq'))td.insertAdjacentHTML('beforeend',`<div class="fin-kq" style="margin-top:3px">BCTC (LNST cổ đông mẹ): ${s}</div>`)}else td.innerHTML=s});
+ const mfg=(F.companies||[]).filter(c=>c.group==='mfg').map(c=>c.ticker);
+ let qi=-1;for(let i=P.length-1;i>=0;i--)if(mfg.every(t=>val(t,i)!=null)){qi=i;break}
+ const el=document.querySelector('[data-fin-summary]');if(!el||qi<4)return;
+ const cur=mfg.map(t=>val(t,qi)),prev=mfg.map(t=>val(t,qi-4)),sum=a=>a.reduce((x,y)=>x+y,0);
+ const tot=yoy(sum(cur),sum(prev));if(tot==null)return;
+ const ch=mfg.map((t,k)=>cur[k]-prev[k]),top=ch.reduce((m,v,k)=>Math.abs(v)>Math.abs(ch[m])?k:m,0);
+ const up=ch.filter(v=>v>0).length,exC=sum(cur)-cur[top],exP=sum(prev)-prev[top],ex=yoy(exC,exP);
+ const tg=yoy(cur[top],prev[top]);
+ el.innerHTML=`${lab(P[qi])}: LNST cổ đông mẹ ${mfg.length} mã sản xuất <b>${nf(sum(cur))} tỷ</b> (${sg(tot)}% so cùng kỳ), ${up}/${mfg.length} mã tăng. Tổng bị ${mfg[top]} chi phối (${sg(tg,0)}%); bỏ ${mfg[top]} còn ${sg(ex)}%.`;
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+window.addEventListener('load',run);
 })();

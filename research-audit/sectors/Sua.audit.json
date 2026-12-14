@@ -1,0 +1,2236 @@
+{
+ "page": "Sua",
+ "cycle_key": "dairy",
+ "audit_date": "2026-12-11",
+ "mode": "read-only, không chạy trình duyệt",
+ "tabs": [
+  "mt1 Tổng quan ngành (Bản đồ ngành; Triển vọng; Đánh giá ngành rỗng)",
+  "mt2 Bức tranh ngành (01 Toàn ngành, 02 Nguồn sữa, 03 Giá đầu vào -> biên, 04 Thị trường & tiêu dùng, 05 Chính sách & thuế)",
+  "mt14 Tài chính ngành (Tài chính ngành, Doanh nghiệp niêm yết, Định giá/Consensus/backtest)",
+  "mt7 Chủ đề nóng",
+  "mt15 Chu kỳ (5 khu, chế độ momentum, không gán pha)"
+ ],
+ "charts": [
+  {
+   "id": "chDairyChain",
+   "tab": "mt1 Tổng quan",
+   "sub": "Bản đồ ngành",
+   "title": "Chuỗi giá trị ngành sữa (HTML tĩnh)",
+   "series": [
+    "cơ cấu doanh thu 2023: sữa uống 48, bột 29, chua 15, khác 6, phô mai 2",
+    "nguồn nhập bột: NZ 28%, Mỹ 18%",
+    ">1.700 trại, >28.700 hộ, 30+ nhà máy, 60+ quốc gia"
+   ],
+   "unit": "%/số",
+   "freq": "tĩnh",
+   "history": "2023 (không ghi kỳ cho các số còn lại)",
+   "derived": null,
+   "source_files": [
+    "Sua/app/dairy-config.js:21-58"
+   ],
+   "economic_meaning": "Bản đồ đầu vào -> sản xuất -> đầu ra; chỉ ra sữa bột nhập là nguyên liệu then chốt",
+   "investment_question": "Sữa đi qua những khâu nào trước khi thành lợi nhuận?",
+   "signal_type": "structural",
+   "block_id": "sua-01",
+   "note": "Số hardcode, không có ngày; lệch chart nhập khẩu (xem SUA-13)"
+  },
+  {
+   "id": "chSO1",
+   "tab": "mt1 Tổng quan",
+   "sub": "Bản đồ ngành",
+   "title": "Cơ cấu chi phí trên 100 đồng doanh thu (VNM, MCM, IDP, HNM)",
+   "series": [
+    "giá vốn",
+    "bán hàng",
+    "quản lý",
+    "lãi cốt lõi",
+    "LNST"
+   ],
+   "unit": "đồng/100 đồng DT",
+   "freq": "quý (chip Năm/lũy kế)",
+   "history": "FY2025 hoặc YTD 2026",
+   "derived": "pl() cộng các quý FY/YTD; lãi cốt lõi = gộp - bán hàng - quản lý",
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-overview.js"
+   ],
+   "economic_meaning": "Cấu trúc chi phí từng mô hình; giá vốn là đòn bẩy của giá sữa bột",
+   "investment_question": "Mỗi 100 đồng doanh thu đi vào đâu?",
+   "signal_type": "coincident",
+   "block_id": "sua-o1"
+  },
+  {
+   "id": "chSO2",
+   "tab": "mt1 Tổng quan",
+   "sub": "Bản đồ ngành",
+   "title": "Cầu nối doanh thu -> LNST một mã",
+   "series": [
+    "giá vốn",
+    "bán hàng",
+    "quản lý",
+    "tài chính+liên kết",
+    "khác",
+    "thuế",
+    "LNST"
+   ],
+   "unit": "đồng/100 đồng DT",
+   "freq": "quý",
+   "history": "FY/YTD",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-overview.js"
+   ],
+   "economic_meaning": "Tách lãi cốt lõi khỏi thu nhập tài chính/liên kết (chất lượng lợi nhuận)",
+   "investment_question": "Lợi nhuận đến từ hoạt động cốt lõi hay tài chính?",
+   "signal_type": "confirmation",
+   "block_id": "sua-o2"
+  },
+  {
+   "id": "sector-outlook",
+   "tab": "mt1 Tổng quan",
+   "sub": "Triển vọng",
+   "title": "Triển vọng: 3 biến (sản lượng/sức mua, giá sữa bột, biên gộp)",
+   "series": [
+    "KPI spk-milk,spk-mp,spk-wmp,spk-smp,spk-gm-vnm,spk-gm-mcm"
+   ],
+   "unit": "-",
+   "freq": "tháng/quý",
+   "history": "theo KPI",
+   "derived": null,
+   "source_files": [
+    "Sua/app/outlook-config.js",
+    "Sua/app/sector-overview.js"
+   ],
+   "economic_meaning": "Tóm tắt cơ chế: cầu -> giá vốn -> biên",
+   "investment_question": "Ba biến nào quyết định các quý tới?",
+   "signal_type": "leading",
+   "note": "Nguồn ghi \"Global Dairy Trade\" nhưng dữ liệu là FAO FPMA"
+  },
+  {
+   "id": "sector-assessment",
+   "tab": "mt1 Tổng quan",
+   "sub": "Triển vọng",
+   "title": "Đánh giá ngành + Catalyst quan trọng",
+   "series": [],
+   "unit": "điểm",
+   "freq": "-",
+   "history": "-",
+   "derived": null,
+   "source_files": [
+    "data/sector-assessment/dairy.json"
+   ],
+   "economic_meaning": "Khung điểm/luận điểm/catalyst do analyst điền",
+   "investment_question": "Quan điểm ngành & catalyst",
+   "signal_type": "structural",
+   "note": "RỖNG: score null, theses [], catalysts []"
+  },
+  {
+   "id": "spk-milk/spk-mp/spk-cpif/spk-pe",
+   "tab": "mt2 Bức tranh",
+   "sub": "01 Toàn ngành",
+   "title": "4 ô KPI (sữa tươi, sữa bột, CPI hàng ăn, P/E)",
+   "series": [
+    "milk_output",
+    "milkpowder_output",
+    "cpi_food_yoy",
+    "P/E VNM (id 239)"
+   ],
+   "unit": "triệu lít; nghìn tấn; %; lần",
+   "freq": "tháng/ngày",
+   "history": "2018-01..2026-11; P/E 2024-01..2026-12-09",
+   "derived": null,
+   "source_files": [
+    "data/retail-public-data.js",
+    "Sua/app/dairy-config.js:24-34"
+   ],
+   "economic_meaning": "Dẫn xuất YoY và lũy kế từ chuỗi gốc",
+   "investment_question": "Cầu nội địa & định giá đang ra sao?",
+   "signal_type": "coincident",
+   "note": "\"P/E rổ Sữa\" thực chất = chỉ VNM (members [\"VNM\"])"
+  },
+  {
+   "id": "chMilk",
+   "tab": "mt2 Bức tranh",
+   "sub": "01 Toàn ngành",
+   "title": "Sản lượng sữa tươi sản xuất",
+   "series": [
+    "milk_output"
+   ],
+   "unit": "triệu lít",
+   "freq": "tháng",
+   "history": "2018-01..2026-11 (106 điểm, thiếu 2018-03)",
+   "derived": null,
+   "source_files": [
+    "data/retail-public-data.js (macro.milk_output)",
+    "NSO"
+   ],
+   "economic_meaning": "Mức chạy máy/cầu nội địa; không phải sản lượng bán của doanh nghiệp",
+   "investment_question": "Sản lượng sữa tươi tăng hay giảm?",
+   "signal_type": "coincident",
+   "block_id": "sua-10",
+   "note": "Năm 2023 = 1.999,7 vs 2024 = 1.666,2 (-16,7%): nghi gãy chuỗi NSO"
+  },
+  {
+   "id": "chMilkPowder",
+   "tab": "mt2 Bức tranh",
+   "sub": "01 Toàn ngành",
+   "title": "Sản lượng sữa bột sản xuất",
+   "series": [
+    "milkpowder_output"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "tháng",
+   "history": "2018-01..2026-11",
+   "derived": null,
+   "source_files": [
+    "data/retail-public-data.js"
+   ],
+   "economic_meaning": "Sản lượng sữa bột (NSO)",
+   "investment_question": "Sữa bột có giữ được sản lượng?",
+   "signal_type": "coincident",
+   "block_id": "sua-11"
+  },
+  {
+   "id": "chMilkYoY",
+   "tab": "mt2 Bức tranh",
+   "sub": "01 Toàn ngành",
+   "title": "Sản lượng so cùng kỳ và CPI hàng ăn",
+   "series": [
+    "milk_output YoY",
+    "milkpowder_output YoY",
+    "cpi_food_yoy (raw)"
+   ],
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2019-01..2026-11",
+   "derived": "YoY 1 tháng tự tính (cycle dùng YoY 3 tháng cộng dồn)",
+   "source_files": [
+    "data/retail-public-data.js"
+   ],
+   "economic_meaning": "Cầu thực vs giá thực phẩm",
+   "investment_question": "Sản lượng đi cùng hay ngược giá hàng ăn?",
+   "signal_type": "coincident",
+   "block_id": "sua-12"
+  },
+  {
+   "id": "fsv-heat",
+   "tab": "mt2 Bức tranh",
+   "sub": "01 Toàn ngành",
+   "title": "Heatmap tăng trưởng YoY 24 tháng (SMP, WMP, sữa tươi, sữa bột)",
+   "series": [
+    "smp",
+    "wmp",
+    "milk_output",
+    "milkpowder_output"
+   ],
+   "unit": "%",
+   "freq": "tháng",
+   "history": "24 tháng gần nhất",
+   "derived": "yoyAt()",
+   "source_files": [
+    "Sua/app/sector-visuals.js:88-110",
+    "data/retail-public-data.js"
+   ],
+   "economic_meaning": "Quét nhanh động lượng giá và lượng",
+   "investment_question": "Chuỗi nào đang đổi chiều?",
+   "signal_type": "leading",
+   "note": "Trùng series với sua-10/11/12/20"
+  },
+  {
+   "id": "chDSHerd",
+   "tab": "mt2 Bức tranh",
+   "sub": "02 Nguồn sữa nguyên liệu",
+   "title": "Đàn bò sữa cả nước",
+   "series": [
+    "herd"
+   ],
+   "unit": "nghìn con",
+   "freq": "năm",
+   "history": "2005..2024",
+   "derived": null,
+   "source_files": [
+    "data/dairy-supply.js",
+    "data/dairy/supply/*.json",
+    "Sua/app/dairy-supply.js"
+   ],
+   "economic_meaning": "Đầu vào nội địa",
+   "investment_question": "Đàn bò tăng hay chững lại?",
+   "signal_type": "structural",
+   "block_id": "sua-s01",
+   "note": "FAOSTAT"
+  },
+  {
+   "id": "chDSMilk",
+   "tab": "mt2 Bức tranh",
+   "sub": "02 Nguồn sữa nguyên liệu",
+   "title": "Sản lượng sữa bò tươi nguyên liệu",
+   "series": [
+    "milk"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "năm",
+   "history": "2005..2024",
+   "derived": null,
+   "source_files": [
+    "data/dairy-supply.js",
+    "data/dairy/supply/*.json",
+    "Sua/app/dairy-supply.js"
+   ],
+   "economic_meaning": "Sữa nội địa khai thác",
+   "investment_question": "Sữa nội địa tăng nhờ đâu?",
+   "signal_type": "structural",
+   "block_id": "sua-s02",
+   "note": "FAOSTAT"
+  },
+  {
+   "id": "chDSYield",
+   "tab": "mt2 Bức tranh",
+   "sub": "02 Nguồn sữa nguyên liệu",
+   "title": "Sữa bình quân mỗi con bò",
+   "series": [
+    "milk/herd (tự tính)"
+   ],
+   "unit": "tấn/con/năm",
+   "freq": "năm",
+   "history": "2005..2024",
+   "derived": null,
+   "source_files": [
+    "data/dairy-supply.js",
+    "data/dairy/supply/*.json",
+    "Sua/app/dairy-supply.js"
+   ],
+   "economic_meaning": "Năng suất (chia trên tổng đàn gồm bê/bò cạn)",
+   "investment_question": "Tăng nhờ năng suất?",
+   "signal_type": "structural",
+   "block_id": "sua-s03",
+   "note": "FAOSTAT; tự tính"
+  },
+  {
+   "id": "chDSImpYear",
+   "tab": "mt2 Bức tranh",
+   "sub": "02 Nguồn sữa nguyên liệu",
+   "title": "Nhập khẩu sữa & sản phẩm sữa theo năm",
+   "series": [
+    "import_total (tổng 12 tháng; lũy kế YTD)"
+   ],
+   "unit": "triệu USD",
+   "freq": "năm+YTD",
+   "history": "2017..2026 (T1-10)",
+   "derived": null,
+   "source_files": [
+    "data/dairy-supply.js",
+    "data/dairy/supply/*.json",
+    "Sua/app/dairy-supply.js"
+   ],
+   "economic_meaning": "Phụ thuộc nhập khẩu (kim ngạch, không phải khối lượng)",
+   "investment_question": "Ngành nhập bao nhiêu?",
+   "signal_type": "coincident",
+   "block_id": "sua-s04",
+   "note": "Hải quan qua WiData"
+  },
+  {
+   "id": "chDSImpMonth",
+   "tab": "mt2 Bức tranh",
+   "sub": "02 Nguồn sữa nguyên liệu",
+   "title": "Nhập khẩu theo tháng, 3 năm",
+   "series": [
+    "import_total"
+   ],
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2024-2026",
+   "derived": null,
+   "source_files": [
+    "data/dairy-supply.js",
+    "data/dairy/supply/*.json",
+    "Sua/app/dairy-supply.js"
+   ],
+   "economic_meaning": "Mùa vụ/nhịp nhập",
+   "investment_question": "Nhập tháng này so cùng kỳ?",
+   "signal_type": "coincident",
+   "block_id": "sua-s05",
+   "note": "Hải quan qua WiData"
+  },
+  {
+   "id": "chDSImpMkt",
+   "tab": "mt2 Bức tranh",
+   "sub": "02 Nguồn sữa nguyên liệu",
+   "title": "Cơ cấu nhập khẩu theo thị trường",
+   "series": [
+    "nz,us,au,de,ie,fr,nl,th,sg,my"
+   ],
+   "unit": "%",
+   "freq": "năm+YTD",
+   "history": "2017..2026",
+   "derived": null,
+   "source_files": [
+    "data/dairy-supply.js",
+    "data/dairy/supply/*.json",
+    "Sua/app/dairy-supply.js"
+   ],
+   "economic_meaning": "Phụ thuộc nguồn (NZ)",
+   "investment_question": "Nhập từ đâu?",
+   "signal_type": "structural",
+   "block_id": "sua-s06",
+   "note": "Hải quan qua WiData"
+  },
+  {
+   "id": "chDSImpMkt10",
+   "tab": "mt2 Bức tranh",
+   "sub": "02 Nguồn sữa nguyên liệu",
+   "title": "Nhập khẩu theo nước YTD",
+   "series": [
+    "10 nước"
+   ],
+   "unit": "triệu USD",
+   "freq": "YTD",
+   "history": "T1-T10/2026",
+   "derived": null,
+   "source_files": [
+    "data/dairy-supply.js",
+    "data/dairy/supply/*.json",
+    "Sua/app/dairy-supply.js"
+   ],
+   "economic_meaning": "Nước tăng nhanh",
+   "investment_question": "Nước nào tăng mạnh?",
+   "signal_type": "coincident",
+   "block_id": "sua-s07",
+   "note": "Hải quan qua WiData"
+  },
+  {
+   "id": "chDSSelf",
+   "tab": "mt2 Bức tranh",
+   "sub": "02 Nguồn sữa nguyên liệu",
+   "title": "Mức tự chủ sữa tươi",
+   "series": [
+    "self_sufficiency (40%; mục tiêu 60-65% 2030, 80-85% 2045)"
+   ],
+   "unit": "%",
+   "freq": "điểm",
+   "history": "2024/2030/2045",
+   "derived": null,
+   "source_files": [
+    "data/dairy-supply.js",
+    "data/dairy/supply/*.json",
+    "Sua/app/dairy-supply.js"
+   ],
+   "economic_meaning": "Dư địa thay thế nhập khẩu",
+   "investment_question": "Tự chủ bao nhiêu so mục tiêu?",
+   "signal_type": "structural",
+   "block_id": "sua-s08",
+   "note": "VnEconomy; QĐ 309/QĐ-TTg"
+  },
+  {
+   "id": "chDSFarmCo",
+   "tab": "mt2 Bức tranh",
+   "sub": "02 Nguồn sữa nguyên liệu",
+   "title": "Đàn bò trang trại tập trung 2025",
+   "series": [
+    "farms th_farm, vnm_farm"
+   ],
+   "unit": "con",
+   "freq": "năm",
+   "history": "2025",
+   "derived": null,
+   "source_files": [
+    "data/dairy-supply.js",
+    "data/dairy/supply/*.json",
+    "Sua/app/dairy-supply.js"
+   ],
+   "economic_meaning": "Quy mô trang trại doanh nghiệp",
+   "investment_question": "Ai nắm bao nhiêu bò?",
+   "signal_type": "structural",
+   "block_id": "sua-s09",
+   "note": "VCCI; BCTN VNM"
+  },
+  {
+   "id": "chDSVnmFarm",
+   "tab": "mt2 Bức tranh",
+   "sub": "02 Nguồn sữa nguyên liệu",
+   "title": "Đàn bò trang trại VNM+MCM",
+   "series": [
+    "vnm_farm"
+   ],
+   "unit": "con",
+   "freq": "năm",
+   "history": "2020,2021,2024,2025 (thiếu 2022-23)",
+   "derived": null,
+   "source_files": [
+    "data/dairy-supply.js",
+    "data/dairy/supply/*.json",
+    "Sua/app/dairy-supply.js"
+   ],
+   "economic_meaning": "Mở rộng trang trại",
+   "investment_question": "VNM mở rộng nguồn nội?",
+   "signal_type": "structural",
+   "block_id": "sua-s10",
+   "note": "BCTN VNM"
+  },
+  {
+   "id": "spk-wmp/spk-smp/spk-gm-vnm/spk-gm-mcm",
+   "tab": "mt2 Bức tranh",
+   "sub": "03 Giá đầu vào -> biên",
+   "title": "4 ô KPI (WMP, SMP, biên gộp VNM, MCM)",
+   "series": [
+    "wmp",
+    "smp",
+    "gross_margin VNM/MCM"
+   ],
+   "unit": "USD/tấn; %",
+   "freq": "tháng/quý",
+   "history": "WMP,SMP 2023-01..2026-09; biên Q4/2021..Q3/2026",
+   "derived": null,
+   "source_files": [
+    "data/retail-public-data.js",
+    "data/company-quarterly.js"
+   ],
+   "economic_meaning": "Giá nguyên liệu -> biên",
+   "investment_question": "Giá & biên đang ở đâu?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chDairyInput",
+   "tab": "mt2 Bức tranh",
+   "sub": "03 Giá đầu vào -> biên",
+   "title": "Giá sữa bột, đường, thức ăn chăn nuôi (T1/2024=100)",
+   "series": [
+    "wmp",
+    "smp",
+    "sugar (ICE No.11)",
+    "corn",
+    "soymeal"
+   ],
+   "unit": "chỉ số",
+   "freq": "tháng",
+   "history": "2023-01..2026-09 (WMP,SMP); ngô/khô đậu tới 2026-10; đường tới 2026-12-09",
+   "derived": "chỉ số = giá/giá T1/2024*100",
+   "source_files": [
+    "data/retail-public-data.js (commodity)"
+   ],
+   "economic_meaning": "Chi phí đầu vào chính",
+   "investment_question": "Giá nguyên liệu đi hướng nào?",
+   "signal_type": "leading",
+   "block_id": "sua-20",
+   "note": "Ngày kết thúc 5 chuỗi khác nhau; cycle có SMP/WMP từ 2015-01"
+  },
+  {
+   "id": "chDairyGM",
+   "tab": "mt2 Bức tranh",
+   "sub": "03 Giá đầu vào -> biên",
+   "title": "Biên gộp và biên ròng VNM, MCM",
+   "series": [
+    "gross_margin",
+    "net_margin"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "Q4/2021..Q3/2026",
+   "derived": null,
+   "source_files": [
+    "data/company-quarterly.js (nguồn \"sa\" = Stock Analysis)"
+   ],
+   "economic_meaning": "Kết quả của giá nguyên liệu và giá bán",
+   "investment_question": "Biên mở rộng hay thu hẹp?",
+   "signal_type": "lagging",
+   "block_id": "sua-21",
+   "note": "net_margin lệch VNDirect (xem SUA-01)"
+  },
+  {
+   "id": "chDairyLag",
+   "tab": "mt2 Bức tranh",
+   "sub": "03 Giá đầu vào -> biên",
+   "title": "Giá nguyên liệu dịch 2 quý (giả định)",
+   "series": [
+    "wmp",
+    "smp",
+    "sugar"
+   ],
+   "unit": "chỉ số",
+   "freq": "quý",
+   "history": "2023..2026",
+   "derived": "trung bình quý, dịch 2 quý",
+   "source_files": [
+    "data/retail-public-data.js"
+   ],
+   "economic_meaning": "Minh họa độ trễ tồn kho",
+   "investment_question": "Biên có đi sau giá 2 quý?",
+   "signal_type": "leading",
+   "block_id": "sua-22",
+   "note": "Nói \"không phải quan hệ đã kiểm định\" trong khi cycle đã có kiểm định (SUA-12)"
+  },
+  {
+   "id": "chDMBirth",
+   "tab": "mt2 Bức tranh",
+   "sub": "04 Thị trường & tiêu dùng",
+   "title": "Số trẻ sinh mỗi năm",
+   "series": [
+    "Số trẻ sinh mỗi năm"
+   ],
+   "unit": "nghìn trẻ",
+   "freq": "năm",
+   "history": "theo dữ liệu năm",
+   "derived": null,
+   "source_files": [
+    "data/dairy-market.js",
+    "data/dairy/market/*.json",
+    "Sua/app/dairy-market.js"
+   ],
+   "economic_meaning": "Cầu cấu trúc: nhân khẩu, tiêu dùng, thị phần, xuất khẩu",
+   "investment_question": "Ai mua sữa và thị trường tăng hay giảm?",
+   "signal_type": "structural",
+   "block_id": "sua-m01",
+   "note": "CBR*dân số"
+  },
+  {
+   "id": "chDMTfr",
+   "tab": "mt2 Bức tranh",
+   "sub": "04 Thị trường & tiêu dùng",
+   "title": "Tổng tỷ suất sinh",
+   "series": [
+    "Tổng tỷ suất sinh"
+   ],
+   "unit": "con/phụ nữ",
+   "freq": "năm",
+   "history": "theo dữ liệu năm",
+   "derived": null,
+   "source_files": [
+    "data/dairy-market.js",
+    "data/dairy/market/*.json",
+    "Sua/app/dairy-market.js"
+   ],
+   "economic_meaning": "Cầu cấu trúc: nhân khẩu, tiêu dùng, thị phần, xuất khẩu",
+   "investment_question": "Ai mua sữa và thị trường tăng hay giảm?",
+   "signal_type": "structural",
+   "block_id": "sua-m02",
+   "note": "WB"
+  },
+  {
+   "id": "chDMPc",
+   "tab": "mt2 Bức tranh",
+   "sub": "04 Thị trường & tiêu dùng",
+   "title": "Tiêu thụ sữa tươi bình quân VN",
+   "series": [
+    "Tiêu thụ sữa tươi bình quân VN"
+   ],
+   "unit": "kg/người/năm",
+   "freq": "năm",
+   "history": "theo dữ liệu năm",
+   "derived": null,
+   "source_files": [
+    "data/dairy-market.js",
+    "data/dairy/market/*.json",
+    "Sua/app/dairy-market.js"
+   ],
+   "economic_meaning": "Cầu cấu trúc: nhân khẩu, tiêu dùng, thị phần, xuất khẩu",
+   "investment_question": "Ai mua sữa và thị trường tăng hay giảm?",
+   "signal_type": "structural",
+   "block_id": "sua-m03",
+   "note": "OECD-FAO"
+  },
+  {
+   "id": "chDMIdx",
+   "tab": "mt2 Bức tranh",
+   "sub": "04 Thị trường & tiêu dùng",
+   "title": "Sữa tươi bình quân và GDP/người (2012=100)",
+   "series": [
+    "Sữa tươi bình quân và GDP/người (2012=100)"
+   ],
+   "unit": "chỉ số",
+   "freq": "năm",
+   "history": "theo dữ liệu năm",
+   "derived": null,
+   "source_files": [
+    "data/dairy-market.js",
+    "data/dairy/market/*.json",
+    "Sua/app/dairy-market.js"
+   ],
+   "economic_meaning": "Cầu cấu trúc: nhân khẩu, tiêu dùng, thị phần, xuất khẩu",
+   "investment_question": "Ai mua sữa và thị trường tăng hay giảm?",
+   "signal_type": "structural",
+   "block_id": "sua-m04",
+   "note": "OECD-FAO; WB"
+  },
+  {
+   "id": "chDMCmp",
+   "tab": "mt2 Bức tranh",
+   "sub": "04 Thị trường & tiêu dùng",
+   "title": "Tiêu thụ bình quân 8 nước châu Á",
+   "series": [
+    "Tiêu thụ bình quân 8 nước châu Á"
+   ],
+   "unit": "kg/người/năm",
+   "freq": "năm",
+   "history": "theo dữ liệu năm",
+   "derived": null,
+   "source_files": [
+    "data/dairy-market.js",
+    "data/dairy/market/*.json",
+    "Sua/app/dairy-market.js"
+   ],
+   "economic_meaning": "Cầu cấu trúc: nhân khẩu, tiêu dùng, thị phần, xuất khẩu",
+   "investment_question": "Ai mua sữa và thị trường tăng hay giảm?",
+   "signal_type": "structural",
+   "block_id": "sua-m05",
+   "note": "OECD-FAO"
+  },
+  {
+   "id": "chDMCmpT",
+   "tab": "mt2 Bức tranh",
+   "sub": "04 Thị trường & tiêu dùng",
+   "title": "Tiêu thụ bình quân VN vs TH, CN, JP",
+   "series": [
+    "Tiêu thụ bình quân VN vs TH, CN, JP"
+   ],
+   "unit": "kg/người/năm",
+   "freq": "năm",
+   "history": "theo dữ liệu năm",
+   "derived": null,
+   "source_files": [
+    "data/dairy-market.js",
+    "data/dairy/market/*.json",
+    "Sua/app/dairy-market.js"
+   ],
+   "economic_meaning": "Cầu cấu trúc: nhân khẩu, tiêu dùng, thị phần, xuất khẩu",
+   "investment_question": "Ai mua sữa và thị trường tăng hay giảm?",
+   "signal_type": "structural",
+   "block_id": "sua-m06",
+   "note": "OECD-FAO"
+  },
+  {
+   "id": "chDMMkt",
+   "tab": "mt2 Bức tranh",
+   "sub": "04 Thị trường & tiêu dùng",
+   "title": "Tăng trưởng giá trị ngành sữa vs doanh thu nội địa VNM",
+   "series": [
+    "Tăng trưởng giá trị ngành sữa vs doanh thu nội địa VNM"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "theo dữ liệu năm",
+   "derived": null,
+   "source_files": [
+    "data/dairy-market.js",
+    "data/dairy/market/*.json",
+    "Sua/app/dairy-market.js"
+   ],
+   "economic_meaning": "Cầu cấu trúc: nhân khẩu, tiêu dùng, thị phần, xuất khẩu",
+   "investment_question": "Ai mua sữa và thị trường tăng hay giảm?",
+   "signal_type": "structural",
+   "block_id": "sua-m07",
+   "note": "NielsenIQ qua BCTN VNM"
+  },
+  {
+   "id": "chDMGeo",
+   "tab": "mt2 Bức tranh",
+   "sub": "04 Thị trường & tiêu dùng",
+   "title": "Doanh thu VNM theo thị trường",
+   "series": [
+    "Doanh thu VNM theo thị trường"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "năm",
+   "history": "theo dữ liệu năm",
+   "derived": null,
+   "source_files": [
+    "data/dairy-market.js",
+    "data/dairy/market/*.json",
+    "Sua/app/dairy-market.js"
+   ],
+   "economic_meaning": "Cầu cấu trúc: nhân khẩu, tiêu dùng, thị phần, xuất khẩu",
+   "investment_question": "Ai mua sữa và thị trường tăng hay giảm?",
+   "signal_type": "structural",
+   "block_id": "sua-m08",
+   "note": "BCTC VNM"
+  },
+  {
+   "id": "chDMOvs",
+   "tab": "mt2 Bức tranh",
+   "sub": "04 Thị trường & tiêu dùng",
+   "title": "Tỷ trọng doanh thu nước ngoài VNM",
+   "series": [
+    "Tỷ trọng doanh thu nước ngoài VNM"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "theo dữ liệu năm",
+   "derived": null,
+   "source_files": [
+    "data/dairy-market.js",
+    "data/dairy/market/*.json",
+    "Sua/app/dairy-market.js"
+   ],
+   "economic_meaning": "Cầu cấu trúc: nhân khẩu, tiêu dùng, thị phần, xuất khẩu",
+   "investment_question": "Ai mua sữa và thị trường tăng hay giảm?",
+   "signal_type": "structural",
+   "block_id": "sua-m09",
+   "note": "BCTC VNM"
+  },
+  {
+   "id": "pm-5.1-5.6",
+   "tab": "mt2 Bức tranh",
+   "sub": "05 Chính sách & thuế",
+   "title": "Policy Monitor: bản đồ, thay đổi cơ chế, phạm vi, lộ trình, dữ liệu theo dõi (4 chỉ báo: ind-milk, ind-powder, ind-cpifood...), văn bản",
+   "series": [
+    "9 chính sách, 48 tham số, 25 mốc, 26 văn bản, 54 exposure"
+   ],
+   "unit": "-",
+   "freq": "sự kiện",
+   "history": "2025-2030",
+   "derived": null,
+   "source_files": [
+    "data/dairy-policy.js",
+    "data/dairy/policy/*.json",
+    "Sua/app/dairy-policy.js"
+   ],
+   "economic_meaning": "Thuế TTĐB, VAT, QCVN, QĐ 309, sữa học đường",
+   "investment_question": "Chính sách nào đổi giá/chi phí?",
+   "signal_type": "risk",
+   "note": "5.5 vẽ lại milk_output, milkpowder_output, cpi_food_yoy (trùng chart gốc)"
+  },
+  {
+   "id": "dairyTimeline",
+   "tab": "mt2 Bức tranh",
+   "sub": "05 Chính sách & thuế",
+   "title": "Timeline lương tối thiểu, hết giảm VAT, TTĐB nước giải khát",
+   "series": [
+    "3 mốc"
+   ],
+   "unit": "-",
+   "freq": "sự kiện",
+   "history": "2026-01..2027-01",
+   "derived": null,
+   "source_files": [
+    "Sua/app/dairy-config.js:96-104"
+   ],
+   "economic_meaning": "Mốc chính sách",
+   "investment_question": "-",
+   "signal_type": "risk",
+   "note": "Chưa thấy host render trong index.html: cần kiểm trong trình duyệt (review_list)"
+  },
+  {
+   "id": "sua-fin-pnl",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.1",
+   "title": "Doanh thu và lợi nhuận theo nhóm",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging",
+   "note": "Mặc định gồm cả nhóm plant (QNS)"
+  },
+  {
+   "id": "sua-fin-season",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.1",
+   "title": "Tính mùa vụ LN theo quý (heatmap)",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-breadth",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.1",
+   "title": "Lan rộng hay tập trung của tăng trưởng LN",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-margin",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.2",
+   "title": "Biên lợi nhuận theo thời gian",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-cost",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.2",
+   "title": "Cơ cấu chi phí /100 đồng DT",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-capex",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.3",
+   "title": "CAPEX theo nhóm",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-intensity",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.3",
+   "title": "Cường độ đầu tư",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-cip",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.3",
+   "title": "XDCB dở dang",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-funding",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.3",
+   "title": "CAPEX được tài trợ bằng nguồn nào",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-recv",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.4",
+   "title": "Phải thu khách hàng",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-dso",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.4",
+   "title": "DSO",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-conversion",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.4",
+   "title": "CFO/EBITDA, CFO/LNST",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-debt",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.5",
+   "title": "Cơ cấu nợ vay",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-leverage",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.5",
+   "title": "Đòn bẩy",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-interest",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.5",
+   "title": "Chi phí vay, khả năng trả lãi",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-fcf",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.5",
+   "title": "FCF và phân phối cổ đông",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-levdist",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.5",
+   "title": "Phân bố đòn bẩy",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-returns",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.6",
+   "title": "ROE, ROA, ROIC",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-dupont",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.6",
+   "title": "DuPont",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-roic-cycle",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.6",
+   "title": "ROIC và chu kỳ vốn",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-map",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.6",
+   "title": "Bản đồ hiệu quả vốn",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "sua-fin-pool",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Tài chính ngành 1.6",
+   "title": "Vốn đầu tư so với lợi nhuận",
+   "series": [
+    "BCTC hợp nhất quý cộng gộp theo nhóm (VNM, MCM[trừ trùng], IDP, HNM, QNS)"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": null,
+   "source_files": [
+    "data/dairy-financials.js",
+    "Sua/app/dairy-finance.js",
+    "Sua/app/industry-fin.js"
+   ],
+   "economic_meaning": "Sức khỏe tài chính và hiệu quả vốn",
+   "investment_question": "Lợi nhuận/vốn/dòng tiền ngành ra sao?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "chDairyRev",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Doanh nghiệp niêm yết",
+   "title": "Doanh thu và lợi nhuận theo quý từng mã",
+   "series": [
+    "revenue",
+    "net_income VNM, MCM"
+   ],
+   "unit": "nghìn tỷ đồng",
+   "freq": "quý",
+   "history": "Q4/2021..Q3/2026",
+   "derived": null,
+   "source_files": [
+    "data/company-quarterly.js (nguồn \"sa\")"
+   ],
+   "economic_meaning": "Tăng trưởng và lợi nhuận từng mã",
+   "investment_question": "Doanh thu/lợi nhuận đi thế nào?",
+   "signal_type": "lagging",
+   "block_id": "sua-06",
+   "note": "net_income lệch VNDirect (SUA-01)"
+  },
+  {
+   "id": "financial-comparison",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Doanh nghiệp niêm yết",
+   "title": "So sánh tài chính (bộ chọn kỳ)",
+   "series": [
+    "gross_margin",
+    "net_margin",
+    "ROE",
+    "nợ",
+    "P/E,P/B"
+   ],
+   "unit": "%/lần",
+   "freq": "quý/năm",
+   "history": "FY2025, Q3/2026",
+   "derived": null,
+   "source_files": [
+    "data/company-comparison.js (Stock Analysis)"
+   ],
+   "economic_meaning": "So sánh sinh lời",
+   "investment_question": "Mã nào sinh lời tốt hơn?",
+   "signal_type": "confirmation",
+   "note": "P/E VNM 11,18 (07/12) khác VNDirect 10,12"
+  },
+  {
+   "id": "chDairyPlan",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Doanh nghiệp niêm yết",
+   "title": "Kế hoạch 2026 và kết quả gần nhất (ô chữ)",
+   "series": [
+    "kế hoạch 66.477/9.828",
+    "6T/2026 LNST 5.643",
+    "xuất khẩu 6T 4.990"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "năm/6 tháng",
+   "history": "6T/2026",
+   "derived": null,
+   "source_files": [
+    "Sua/app/dairy-config.js:108"
+   ],
+   "economic_meaning": "Tiến độ so với kế hoạch",
+   "investment_question": "Đã đi được bao nhiêu so với kế hoạch?",
+   "signal_type": "confirmation",
+   "block_id": "sua-60",
+   "note": "Hardcode 6T, đã có 9T (SUA-02)"
+  },
+  {
+   "id": "chDairyPE",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Doanh nghiệp niêm yết",
+   "title": "P/E rổ sữa theo phiên (id 239, chỉ VNM)",
+   "series": [
+    "P/E",
+    "P/B"
+   ],
+   "unit": "lần",
+   "freq": "ngày (mỗi 5 phiên)",
+   "history": "2024-01-02..2026-12-09",
+   "derived": null,
+   "source_files": [
+    "data/retail-public-data.js (sector_ratio.by_sector.239)"
+   ],
+   "economic_meaning": "Định giá trailing",
+   "investment_question": "Thị trường định giá sữa ở mức nào?",
+   "signal_type": "confirmation",
+   "block_id": "sua-03"
+  },
+  {
+   "id": "pv-4-charts",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Định giá",
+   "title": "4 chart định giá so sánh (P/B vs ROE, biên gộp vs ROE, lợi suất LN, bội số dòng tiền)",
+   "series": [
+    "P/E,P/B TTM theo mã"
+   ],
+   "unit": "lần/%",
+   "freq": "TTM",
+   "history": "đến 2026-12-09",
+   "derived": null,
+   "source_files": [
+    "data/company-valuation.js",
+    "data/dairy-financials.js",
+    "Sua/app/peer-valuation.js"
+   ],
+   "economic_meaning": "Rẻ/đắt tương đối giữa các mã",
+   "investment_question": "Mã sữa nào rẻ/đắt so với sinh lời?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "ov3",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Định giá",
+   "title": "P/E, P/B từng mã theo ngày từ 2018",
+   "series": [
+    "P/E,P/B"
+   ],
+   "unit": "lần",
+   "freq": "ngày",
+   "history": "2018-01..2026-12",
+   "derived": null,
+   "source_files": [
+    "data/valuation-daily/dairy.js",
+    "Sua/app/valuation-history-chart.js"
+   ],
+   "economic_meaning": "Lịch sử định giá",
+   "investment_question": "Đang ở đâu so với lịch sử?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "valuation-backtest",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Định giá",
+   "title": "Backtest định giá (percentile 60T, trigger T1-T4, chiến lược)",
+   "series": [
+    "pe",
+    "pb",
+    "pe_norm",
+    "pb_resid"
+   ],
+   "unit": "lần/%",
+   "freq": "tháng",
+   "history": "2017-12..2026-12 (109 tháng; percentile 49 tháng)",
+   "derived": null,
+   "source_files": [
+    "data/valuation-backtest/dairy.js",
+    "Sua/app/valuation-backtest.js"
+   ],
+   "economic_meaning": "Kiểm định vùng rẻ/đắt",
+   "investment_question": "Vùng rẻ có sinh lời vượt trội?",
+   "signal_type": "confirmation",
+   "note": "Kết luận: Chưa đủ bằng chứng"
+  },
+  {
+   "id": "consensus",
+   "tab": "mt14 Tài chính ngành",
+   "sub": "Định giá · Consensus",
+   "title": "Đồng thuận CTCK (VNM 19 CTCK, giá mục tiêu TB 68,5, LNST26F 11.260)",
+   "series": [
+    "gmt",
+    "lnst26f",
+    "rec"
+   ],
+   "unit": "nghìn đồng/tỷ",
+   "freq": "báo cáo",
+   "history": "180 ngày đến 2026-12-09",
+   "derived": null,
+   "source_files": [
+    "data/consensus-dairy.js",
+    "Sua/app/sector-consensus.js"
+   ],
+   "economic_meaning": "Kỳ vọng thị trường",
+   "investment_question": "Consensus kỳ vọng gì?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "sua-news",
+   "tab": "mt7 Chủ đề nóng",
+   "sub": "Tiêu điểm/Tin",
+   "title": "Tin ngành: 28 bài, 29 sự kiện, 6 chủ đề (vnm, gdt, peers, supply, trade, quality)",
+   "series": [
+    "articles",
+    "events",
+    "topics"
+   ],
+   "unit": "-",
+   "freq": "sự kiện",
+   "history": "đến 2026-11-28",
+   "derived": null,
+   "source_files": [
+    "data/dairy-news.js",
+    "data/dairy/news.json",
+    "Sua/app/dairy-news.js"
+   ],
+   "economic_meaning": "Câu chuyện đang dẫn dắt ngành",
+   "investment_question": "Chủ đề nào cần theo dõi (next_check)?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "sua-t1",
+   "tab": "mt7 Chủ đề nóng",
+   "sub": "Thẻ cũ (đã gập)",
+   "title": "VNM: xuất khẩu và nguyên liệu rẻ (3 gạch đầu dòng)",
+   "series": [
+    "xuất khẩu 6T 4.990 (+42%)",
+    "LNST 6T 5.643 (+38%), 55% KH"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "6 tháng",
+   "history": "6T/2026",
+   "derived": null,
+   "source_files": [
+    "Sua/index.html:219-225"
+   ],
+   "economic_meaning": "Tóm tắt thẻ chủ đề",
+   "investment_question": "-",
+   "signal_type": "confirmation",
+   "block_id": "sua-t1",
+   "note": "Hardcode cũ; news.json đã có 9T"
+  },
+  {
+   "id": "cy-s1",
+   "tab": "mt15 Chu kỳ",
+   "sub": "Chu kỳ 1",
+   "title": "Vị trí trong chu kỳ (động lượng cầu)",
+   "series": [
+    "op.dairy_demand"
+   ],
+   "unit": "chỉ số/%",
+   "freq": "tháng/quý/ngày",
+   "history": "2018-01..2026-11; giá 2016-01..2026-12-09",
+   "derived": null,
+   "source_files": [
+    "data/cycle/dairy.js",
+    "data/cycle/dairy-research.js",
+    "Sua/app/sector-cycle.js"
+   ],
+   "economic_meaning": "Chế độ momentum: không gán pha",
+   "investment_question": "Cầu đang tăng tốc hay chậm lại, giá nguyên liệu có dẫn biên?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "cy-s2",
+   "tab": "mt15 Chu kỳ",
+   "sub": "Chu kỳ 2",
+   "title": "Động lực chu kỳ (5 driver)",
+   "series": [
+    "drivers"
+   ],
+   "unit": "chỉ số/%",
+   "freq": "tháng/quý/ngày",
+   "history": "2018-01..2026-11; giá 2016-01..2026-12-09",
+   "derived": null,
+   "source_files": [
+    "data/cycle/dairy.js",
+    "data/cycle/dairy-research.js",
+    "Sua/app/sector-cycle.js"
+   ],
+   "economic_meaning": "Chế độ momentum: không gán pha",
+   "investment_question": "Cầu đang tăng tốc hay chậm lại, giá nguyên liệu có dẫn biên?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-s3",
+   "tab": "mt15 Chu kỳ",
+   "sub": "Chu kỳ 3",
+   "title": "Chỉ báo dẫn dắt (7 chỉ báo)",
+   "series": [
+    "indicators"
+   ],
+   "unit": "chỉ số/%",
+   "freq": "tháng/quý/ngày",
+   "history": "2018-01..2026-11; giá 2016-01..2026-12-09",
+   "derived": null,
+   "source_files": [
+    "data/cycle/dairy.js",
+    "data/cycle/dairy-research.js",
+    "Sua/app/sector-cycle.js"
+   ],
+   "economic_meaning": "Chế độ momentum: không gán pha",
+   "investment_question": "Cầu đang tăng tốc hay chậm lại, giá nguyên liệu có dẫn biên?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "cy-s4",
+   "tab": "mt15 Chu kỳ",
+   "sub": "Chu kỳ 4",
+   "title": "Kiểm định chu kỳ lợi nhuận (21 cặp)",
+   "series": [
+    "validation"
+   ],
+   "unit": "chỉ số/%",
+   "freq": "tháng/quý/ngày",
+   "history": "2018-01..2026-11; giá 2016-01..2026-12-09",
+   "derived": null,
+   "source_files": [
+    "data/cycle/dairy.js",
+    "data/cycle/dairy-research.js",
+    "Sua/app/sector-cycle.js"
+   ],
+   "economic_meaning": "Chế độ momentum: không gán pha",
+   "investment_question": "Cầu đang tăng tốc hay chậm lại, giá nguyên liệu có dẫn biên?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-s5",
+   "tab": "mt15 Chu kỳ",
+   "sub": "Chu kỳ 5",
+   "title": "Cổ phiếu và động lượng (rổ VNM,MCM,IDP,HNM; VN-Index)",
+   "series": [
+    "basket,rebalance,research"
+   ],
+   "unit": "chỉ số/%",
+   "freq": "tháng/quý/ngày",
+   "history": "2018-01..2026-11; giá 2016-01..2026-12-09",
+   "derived": null,
+   "source_files": [
+    "data/cycle/dairy.js",
+    "data/cycle/dairy-research.js",
+    "Sua/app/sector-cycle.js"
+   ],
+   "economic_meaning": "Chế độ momentum: không gán pha",
+   "investment_question": "Cầu đang tăng tốc hay chậm lại, giá nguyên liệu có dẫn biên?",
+   "signal_type": "confirmation"
+  }
+ ],
+ "tables": [
+  {
+   "id": "tbl-milk,tbl-milkpowder,tbl-milk-yoy,tbl-dairy-input,tbl-dairy-gm,tbl-dairy-lag,tbl-dairy-pe,tbl-dairy-rev",
+   "tab": "mt2/mt14",
+   "note": "Chi tiết dữ liệu (details.dtable) dưới từng chart sua-10..22, 03, 06"
+  },
+  {
+   "id": "tbl-ds-*",
+   "tab": "mt2 02",
+   "note": "Bảng herd, milk, impyear, impmkt (dtable)"
+  },
+  {
+   "id": "sua-m* table",
+   "tab": "mt2 04",
+   "note": "Bảng dtable trong dairy-market.js (birth, pc, idx, cmpT, mkt, geo)"
+  },
+  {
+   "id": "sua-fin tables",
+   "tab": "mt14",
+   "note": "Bảng/heatmap trong sua-fin-season; bảng so sánh .financial-comparison"
+  },
+  {
+   "id": "pv-tcard",
+   "tab": "mt14 Định giá",
+   "note": "So sánh theo mô hình kinh doanh"
+  },
+  {
+   "id": "policy 6.x",
+   "tab": "mt2 05",
+   "note": "Bảng tham số, exposure, văn bản pháp luật (Policy Monitor)"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "dc-lead",
+   "loc": "Sua/app/dairy-config.js:27",
+   "text": "Việt Nam chỉ đáp ứng 40–50% nhu cầu sữa trong nước",
+   "note": "Lệch chDSSelf (khoảng 40%)"
+  },
+  {
+   "id": "hero",
+   "loc": "Sua/index.html:128",
+   "text": "Sản lượng và sức mua quyết định doanh thu; giá sữa bột nhập, đường và thức ăn chăn nuôi quyết định biên.",
+   "note": "Phù hợp cơ chế; sản lượng chưa được kiểm định là quyết định doanh thu"
+  },
+  {
+   "id": "outlook-1",
+   "loc": "Sua/app/outlook-config.js:6-8",
+   "text": "Doanh thu của doanh nghiệp sữa đi theo lượng bán; sữa bột là nhóm biên cao nên sản lượng sữa bột tác động mạnh hơn tới lợi nhuận.",
+   "note": "Không có bằng chứng (SUA-10)"
+  },
+  {
+   "id": "sua-t1",
+   "loc": "Sua/index.html:220-222",
+   "text": "LNST 6T/2026 5.643 tỷ (+38%), đạt 55% kế hoạch 9.828 tỷ",
+   "note": "Lỗi thời và tính sai (SUA-02)"
+  },
+  {
+   "id": "insights-AI",
+   "loc": "Sua/app/dairy-config.js:65-91",
+   "text": "Mỗi chart có chart-insight \"Kiểm tiếp ...\"",
+   "note": "Mô tả cơ chế, kết thúc bằng \"kiểm tiếp\" chung chung"
+  },
+  {
+   "id": "news-topics",
+   "loc": "data/dairy/news.json topics",
+   "text": "6 chủ đề có background + next_check",
+   "note": "Là catalyst thực chất nhưng không gắn ngày/ngưỡng"
+  },
+  {
+   "id": "no_phase_reason",
+   "loc": "data/cycle/dairy.json views.all.no_phase_reason",
+   "text": "Sữa là hàng thiết yếu, cầu ổn định cấu trúc ... chỉ theo dõi động lượng vận hành",
+   "note": "Hợp lý về kinh tế"
+  },
+  {
+   "id": "sua-90",
+   "loc": "Sua/index.html:226",
+   "text": "Nguồn dữ liệu và khả năng tự động cập nhật",
+   "note": "Ghi nguồn"
+  }
+ ],
+ "driver_map": {
+  "demand": [
+   "chMilk",
+   "chMilkPowder",
+   "chMilkYoY",
+   "fsv-heat",
+   "chDMBirth",
+   "chDMTfr",
+   "chDMPc",
+   "chDMIdx",
+   "chDMCmp",
+   "chDMCmpT",
+   "chDMMkt",
+   "chDMGeo",
+   "chDMOvs",
+   "policy.ind-milk"
+  ],
+  "supply": [
+   "chDSHerd",
+   "chDSMilk",
+   "chDSYield",
+   "chDSSelf",
+   "chDSFarmCo",
+   "chDSVnmFarm"
+  ],
+  "pricing (đầu ra)": [
+   "chMilkYoY (CPI hàng ăn, proxy)",
+   "THIẾU: giá bán lẻ sữa, giá bán bình quân VNM"
+  ],
+  "cost (đầu vào)": [
+   "chDairyInput (WMP,SMP,đường,ngô,khô đậu)",
+   "chDairyLag",
+   "chDSImpYear",
+   "chDSImpMonth",
+   "chDSImpMkt",
+   "chDSImpMkt10",
+   "chSO1"
+  ],
+  "margin": [
+   "chDairyGM",
+   "spk-gm-vnm",
+   "spk-gm-mcm",
+   "sua-fin-margin",
+   "sua-fin-cost",
+   "chSO1",
+   "chSO2"
+  ],
+  "utilization": [
+   "chMilk (mức chạy máy, proxy)"
+  ],
+  "inventory": [
+   "sua-fin-recv",
+   "sua-fin-dso",
+   "pv inv_gm (nếu bật)"
+  ],
+  "capex": [
+   "sua-fin-capex",
+   "sua-fin-intensity",
+   "sua-fin-cip",
+   "sua-fin-funding",
+   "chDSVnmFarm"
+  ],
+  "earnings": [
+   "chDairyRev",
+   "chSO2",
+   "sua-fin-pnl",
+   "sua-fin-season",
+   "sua-fin-breadth",
+   "chDairyPlan"
+  ],
+  "valuation": [
+   "chDairyPE",
+   "pv-4-charts",
+   "ov3",
+   "valuation-backtest",
+   "consensus",
+   "financial-comparison"
+  ],
+  "policy": [
+   "pm-5.1-5.6",
+   "dairyTimeline"
+  ],
+  "export (thiếu chart riêng)": [
+   "chDMGeo",
+   "chDMOvs",
+   "news d2/d6"
+  ],
+  "chain": "Economic driver (thu nhập, sinh, CPI: chDMBirth, chDMPc, retail_goods[không có chart]) -> Demand/Supply (chMilk, chDSMilk, nhập khẩu) -> Volume/ASP (sản lượng; ASP THIẾU) -> Revenue (chDMGeo, chDairyRev) -> Cost/Margin (chDairyInput -> chDairyLag -> chDairyGM) -> Earnings (chSO2, sua-fin-pnl) -> Valuation (chDairyPE, ov3, valuation-backtest, consensus) -> Stock (cy-s5)",
+  "gaps": [
+   "Giá bán/ASP sữa, giá sữa tươi nguyên liệu thu mua",
+   "Xuất khẩu sữa theo tháng (Hải quan)",
+   "Tồn kho nguyên liệu/ngày tồn kho theo thời gian",
+   "Tỷ giá USD/VND cho chi phí nhập (cycle ghi rõ thiếu)"
+  ]
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "smp_price",
+   "label": "Giá SMP FOB",
+   "role": "leading",
+   "source_chart": "chDairyInput (series smp); heatmap fsv-heat; KPI spk-smp",
+   "tab": "mt2",
+   "sub": "03 Giá đầu vào -> biên",
+   "dataset": "data/retail-public-data.js commodity.smp (FAO FPMA) = data/cycle/dairy.json indicators.smp_price.rows",
+   "transformation": "yoy3m (cycle); chart: chỉ số T1/2024=100",
+   "frequency": "tháng",
+   "known_lag": "45 ngày (known 2015-03-17 cho 2015-01)",
+   "expected_relation": "giá tăng -> biên gộp/LNST giảm sau 1-3 quý (direction -1)",
+   "validation": "gm_chg lag 5T r=-0,84 CI[-0,96;-0,65] p_adj=0 supported, sens_robust; npat_yoy lag 5T r=-0,44 p_adj 0,039 supported; revenue_yoy weak (lag 0 chạm biên)",
+   "limitations": "45/45 điểm 2023-01..2026-09 khớp tuyệt đối; chart chỉ có 2023+ (cycle 2015+); 6 tháng gần nhất bị gắn outlier; USD chưa quy VND; dữ liệu dừng 2026-09",
+   "trace_status": "TRACED_MATCH"
+  },
+  {
+   "indicator": "wmp_price",
+   "label": "Giá WMP FOB",
+   "role": "leading",
+   "source_chart": "chDairyInput (series wmp); fsv-heat; spk-wmp",
+   "tab": "mt2",
+   "sub": "03 Giá đầu vào -> biên",
+   "dataset": "retail-public-data commodity.wmp = cycle wmp_price",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag": "45 ngày",
+   "expected_relation": "như SMP (hai chuỗi tương quan cao, không độc lập)",
+   "validation": "gm_chg lag 5T r=-0,72 p_adj 0,0022 supported; npat lag 2T r=-0,58 weak (p_adj 1); revenue weak",
+   "limitations": "45/45 khớp; YoY WMP -13,2% (09/2026) trái SMP +21,7%, cùng gán direction -1",
+   "trace_status": "TRACED_MATCH"
+  },
+  {
+   "indicator": "imp_milk_value",
+   "label": "Kim ngạch nhập khẩu sữa",
+   "role": "coincident",
+   "source_chart": "chDSImpYear, chDSImpMonth (mt2 02)",
+   "tab": "mt2",
+   "sub": "02 Nguồn sữa nguyên liệu",
+   "dataset": "data/dairy-supply.js imports.total = cycle imp_milk_value (118/118 điểm 2017-01..2026-10)",
+   "transformation": "yoy3m, season",
+   "frequency": "tháng",
+   "known_lag": "15 ngày",
+   "expected_relation": "giá trị nhập tăng -> chi phí tăng (direction -1)",
+   "validation": "3 target đều weak; revenue lag 1 r=0,40 CI qua 0",
+   "limitations": "Giá trị = giá x lượng; lẫn cầu và giá; chart năm/tháng chứ không YoY 3T; không có tách khối lượng",
+   "trace_status": "TRACED_MATCH"
+  },
+  {
+   "indicator": "milk_output",
+   "label": "Sản lượng sữa tươi NSO",
+   "role": "coincident",
+   "source_chart": "chMilk (sua-10), chMilkYoY (sua-12), spk-milk, policy ind-milk",
+   "tab": "mt2",
+   "sub": "01 Toàn ngành",
+   "dataset": "retail-public-data macro.milk_output = cycle (106/106 khớp)",
+   "transformation": "yoy3m; chart: mức và YoY 1 tháng",
+   "frequency": "tháng",
+   "known_lag": "7 ngày (NSO) - dùng số đã hiệu chỉnh",
+   "expected_relation": "tăng -> doanh thu tăng (direction +1)",
+   "validation": "weak mọi target (revenue lag 3 r=0,02; npat 0,22; gm 0,23)",
+   "limitations": "2024 YoY -16% (2023=1.999,7 vs 2024=1.666,2) nghi gãy chuỗi, chưa gắn cờ; look-ahead nhẹ do số hiệu chỉnh",
+   "trace_status": "TRACED_MATCH"
+  },
+  {
+   "indicator": "milkpowder_output",
+   "label": "Sản lượng sữa bột NSO",
+   "role": "coincident",
+   "source_chart": "chMilkPowder (sua-11), chMilkYoY",
+   "tab": "mt2",
+   "sub": "01 Toàn ngành",
+   "dataset": "retail-public-data macro.milkpowder_output = cycle (106/106 khớp)",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag": "7 ngày",
+   "expected_relation": "tăng -> DT tăng",
+   "validation": "weak; dấu ngược kỳ vọng với npat (r=-0,09) và gm (r=-0,26)",
+   "limitations": "Trái với luận điểm \"sữa bột biên cao\" ở Triển vọng",
+   "trace_status": "TRACED_MATCH"
+  },
+  {
+   "indicator": "retail_goods",
+   "label": "Bán lẻ hàng hóa NSO",
+   "role": "coincident",
+   "source_chart": "KHÔNG CÓ chart trong Sua (có trong RETAIL_PUBLIC macro.retail_goods; KEEP list của heatmap loại ra)",
+   "tab": "-",
+   "sub": "-",
+   "dataset": "retail-public-data macro.retail_goods = cycle (106/106 khớp)",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag": "7 ngày",
+   "expected_relation": "tăng -> cầu tăng",
+   "validation": "dấu ngược kỳ vọng 3/3 target (r=-0,08;-0,06;-0,03)",
+   "limitations": "Giá hiện hành (gồm lạm phát), không riêng sữa; nhưng chiếm 50% trọng số chỉ số dairy_demand",
+   "trace_status": "NO_SOURCE_CHART"
+  },
+  {
+   "indicator": "cpi_food_yoy",
+   "label": "CPI lương thực, thực phẩm (so cùng kỳ)",
+   "role": "coincident (proxy)",
+   "source_chart": "chMilkYoY (series cpi_food_yoy), spk-cpif, policy ind-cpifood",
+   "tab": "mt2",
+   "sub": "01 Toàn ngành",
+   "dataset": "retail-public-data macro.cpi_food_yoy = cycle (93/93 khớp)",
+   "transformation": "level (không YoY thêm)",
+   "frequency": "tháng",
+   "known_lag": "7 ngày",
+   "expected_relation": "giá thực phẩm tăng -> giá bán tăng",
+   "validation": "weak (r 0,34-0,35)",
+   "limitations": "NHÃN LỆCH: chart/dataset gọi \"CPI hàng ăn và dịch vụ ăn uống\", cycle gọi \"CPI nhóm lương thực, thực phẩm\"; không phải giá sữa",
+   "trace_status": "TRACED_LABEL_MISMATCH"
+  },
+  {
+   "indicator": "dairy_demand",
+   "label": "Động lượng cầu sữa (composite 0,5 retail_goods + 0,25 milk + 0,25 powder, 2019=100)",
+   "role": "momentum",
+   "source_chart": "KHÔNG CÓ chart gốc (tính trong cycle)",
+   "tab": "-",
+   "sub": "-",
+   "dataset": "data/cycle/dairy.json views.all.op.rows",
+   "transformation": "g3 (tăng trưởng 3 tháng) + deadband MAD",
+   "frequency": "tháng",
+   "known_lag": "7 ngày",
+   "expected_relation": "tăng tốc/chậm lại",
+   "validation": "không được kiểm định riêng; 5 thành phần cầu đều weak",
+   "limitations": "50% là bán lẻ nominal toàn hàng; nhãn \"Tăng tốc\" (g3 +10,3% 11/2026) trong khi tăng trưởng LNST rổ giảm tốc (+59% -> +33%)",
+   "trace_status": "NO_SOURCE_CHART"
+  }
+ ],
+ "findings": [
+  {
+   "id": "SUA-01",
+   "severity": "P0",
+   "category": "data_consistency",
+   "location": "chDairyRev (sua-06), chDairyGM net_margin (sua-21), financial-comparison, spk-gm-*",
+   "problem": "LNST VNM/MCM trong data/company-quarterly.js (nguồn \"sa\" = Stock Analysis) khác BCTC VNDirect trong data/dairy-financials.json; Q3 trùng khớp, các quý khác lệch, đồng thời header file ghi \"LNST cổ đông công ty mẹ (VNDirect finfo)\". Bằng chứng: VNM Q1/2026 1.891,4 vs 2.428,7 (mẹ)/2.458,2 (hợp nhất): -22%; Q2/2026 2.846,4 vs 3.167,0; Q4/2025 2.556,9 vs 2.840,4; Q1/2025 1.120,8 vs 1.568,5; FY2025 8.417 (company-comparison) vs 9.410 (tổng 4 quý VNDirect). 6T/2026: 4.738 (chart) vs 5.643 hợp nhất (khớp tin +38%). Net margin VNM Q1/2026 hiển thị 11,71% vs 15,04% tính từ VNDirect. Q3 mọi năm khớp (2.964,175).",
+   "fix": "Chọn một nguồn: dùng npat_parent từ data/dairy-financials.json (VNDirect) cho sua-06/sua-21 và net_margin; hoặc ghi rõ nhãn nguồn/định nghĩa của \"sa\" và loại net_margin; sửa builder scripts/update_company_comparison.py.",
+   "auto_fixable": false,
+   "files": [
+    "data/company-quarterly.js",
+    "Sua/app/dairy-config.js",
+    "Sua/app/pkg-dashboard.js",
+    "scripts/update_company_comparison.py"
+   ]
+  },
+  {
+   "id": "SUA-02",
+   "severity": "P0",
+   "category": "data_consistency",
+   "location": "chDairyPlan (sua-60), thẻ sua-t1",
+   "problem": "Hardcode kết quả 6T/2026 đã lỗi thời và tính sai: \"LNST 6T 5.643 tỷ ... 55% kế hoạch 9.828 tỷ\"; dữ liệu 9T đã có trong repo (LNST 9T 8.605 tỷ +30,6%, 87,6% kế hoạch). Ngoài ra 5.643/9.828 = 57,4%, không phải 55%; 5.643 là LNST hợp nhất (5.596 là cổ đông mẹ) nhưng không ghi. Bằng chứng: Sua/app/dairy-config.js:108; Sua/index.html:220-221; data/dairy/news.json events d2 (\"LNST 9T: 8.605 tỷ đồng, +30,6%\"; \"87,6% kế hoạch lợi nhuận\"); consensus LNST26F VNM 11.260 (n=16) so với kế hoạch 9.828.",
+   "fix": "Đổi ô \"Kết quả 6T\" thành 9T/2026 (8.605 tỷ, +30,6%, 87,6% KH, hợp nhất) lấy từ news.json/dairy-financials; thêm ô consensus LNST 2026F 11.260 so với kế hoạch; sửa 55% -> tỷ lệ tính được.",
+   "auto_fixable": true,
+   "files": [
+    "Sua/app/dairy-config.js",
+    "Sua/index.html",
+    "data/dairy/news.json"
+   ]
+  },
+  {
+   "id": "SUA-03",
+   "severity": "P1",
+   "category": "integration",
+   "location": "Chu kỳ mt15 s1/s3 vs Bức tranh",
+   "problem": "Chỉ số động lượng cầu (nhãn \"Tăng tốc\") có 50% trọng số bán lẻ hàng hóa danh nghĩa (không riêng sữa, gồm lạm phát, không có chart gốc), 25% sữa tươi, 25% sữa bột; kiểm định cho thấy cả 5 chỉ báo cầu đều weak ở 3 target, retail_goods sai dấu 3/3, sữa bột sai dấu 2/3. Chỉ báo duy nhất supported là giá SMP/WMP (dẫn biên) lại không nằm trong nhãn chính. Bằng chứng: data/cycle/dairy.json op.dairy_demand.note; validation.items (retail_goods corr -0,0774/-0,0599/-0,0268, direction_ok false); summary n_supported=3/21; g3 11/2026 = +10,3% \"Tăng tốc\" so với LNST rổ giảm tốc +59% -> +39,5% -> +33,3% (2026Q1-Q3).",
+   "fix": "Giữ composite nhưng ghi rõ \"động lượng cầu danh nghĩa, chưa kiểm định với doanh thu\"; thêm nhãn thứ hai cho chu kỳ chi phí (SMP YoY +21,7%) ở đầu tab; không đổi trọng số khi chưa có dữ liệu.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/dairy.py",
+    "Sua/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "SUA-04",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "chMilk, chMilkYoY, heatmap, cycle milk_output",
+   "problem": "Chuỗi sản lượng sữa tươi NSO nhảy bất thường: 2023 = 1.999,7 triệu lít (+14% so 2022) rồi 2024 = 1.666,2 (-16,7%); YoY 3 tháng 2024-03..2024-12 từ -16% đến -17% trong khi doanh thu rổ sữa 2024 vẫn tăng (+1,2%..+9,6%/quý). Không được gắn outlier (data_quality chỉ gắn 2019-01/02, 2021-01, 2022-01). Bằng chứng: retail-public-data macro.milk_output: 2023 tháng 147..183, 2024 tháng 119..153; data/cycle/dairy.json indicators milk_output rows 2024-03 g3=-0,1618, 2024-06 -0,1674, 2024-12 -0,1588; views.all.fin 2024Q1..Q4 rev_yoy +1,2%/+9,6%/+1,9%/+1,5%.",
+   "fix": "Gắn cờ nghi gãy chuỗi/hiệu chỉnh NSO 2023-2024 trong data_quality và chú thích dưới sua-12; kiểm tra bản NSO gốc 2023 (chưa làm vì không tải dữ liệu mới). Không loại số liệu.",
+   "auto_fixable": false,
+   "files": [
+    "data/cycle/dairy.json",
+    "scripts/cycle_configs/dairy.py",
+    "Sua/app/dairy-config.js"
+   ]
+  },
+  {
+   "id": "SUA-05",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "mt14 Tài chính ngành (cộng gộp) vs Chu kỳ vs Định giá",
+   "problem": "Ba phạm vi rổ \"toàn ngành\" khác nhau: Tài chính ngành mặc định cộng cả nhóm plant (QNS: đường, bia, bánh kẹo, sữa đậu nành) trong khi mô tả sub-tab chỉ ghi VNM, MCM, IDP, HNM; Chu kỳ loại QNS (4 mã, fin 3 mã không MCM); backtest định giá dùng 5 mã gồm QNS. Bằng chứng: Q3/2026: doanh thu cộng gộp mặc định 23.886,7 (gồm QNS 3.073,2) vs rổ chu kỳ 20.813,4; LNST mẹ 3.641,2 vs 3.191,5. dairy-financials groups[plant].default=true; dairy-config.js:151 mô tả không nhắc QNS; valuation-backtest universe_notes \"Rổ 5 mã ... QNS có trong rổ định giá nhưng không có trong rổ chu kỳ\"; cycle data_quality.notes.",
+   "fix": "Thống nhất mô tả: nêu QNS trong mô tả sub-tab 01 và mặc định tắt nhóm plant (default:false trong builder) hoặc ghi chú ở cả ba nơi.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/build_dairy_financials.py",
+    "Sua/app/dairy-config.js",
+    "scripts/cycle_configs/dairy.py"
+   ]
+  },
+  {
+   "id": "SUA-06",
+   "severity": "P1",
+   "category": "quant",
+   "location": "Chu kỳ s4/s5, Tài chính ngành 1.1",
+   "problem": "Tăng trưởng LNST rổ Q3/2026 +33,3% bị thổi phồng bởi nền thấp của IDP (lỗ -133,7 tỷ Q3/2025 -> lãi 224,0): IDP đóng góp 357,7/796,7 tỷ (45%) mức tăng; VNM thuần +17,3% và trong đó phần lớn từ tài chính + liên doanh, liên kết (379/568 tỷ LNTT tăng thêm), lợi nhuận sau chi phí bán hàng/quản lý chỉ +5,4%. Bằng chứng: cycle views.all.fin 2026Q3: npat_yoy 0,3327, contrib {VNM 437,4; IDP 357,7}, npat_yoy_ex_top null; dairy-financials IDP npat_parent 2025Q3=-133,665; news.json event d1/d3.",
+   "fix": "Hiển thị thêm VNM-thuần và LNST ngoại trừ nền âm; dùng chSO2 (cầu nối) làm chart đối chứng; ghi chú sign_flip.",
+   "auto_fixable": false,
+   "files": [
+    "Sua/app/sector-cycle.js",
+    "Sua/app/dairy-finance.js"
+   ]
+  },
+  {
+   "id": "SUA-07",
+   "severity": "P1",
+   "category": "integration",
+   "location": "Chu kỳ mt15 s3 <-> Bức tranh mt2",
+   "problem": "Chỉ báo Chu kỳ không có liên kết/trường tham chiếu tới chart gốc (indicators[] không có chart_ref; sector-cycle.js không có link ?sub=...#mt2). 6/7 chỉ báo trùng tuyệt đối với chart Bức tranh nhưng người dùng không truy được; retail_goods và dairy_demand không có chart. Bằng chứng: Khóa indicators: id,label,unit,freq,source,role,direction,transform,... không có chart; grep \"?sub=\" trong Sua/app/sector-cycle.js cho kết quả không có.",
+   "fix": "Thêm cột \"Chart gốc\" cho từng chỉ báo (smp/wmp -> #rf-q-input; milk -> #rf-q-output; powder -> #rf-q-powder; cpi -> #rf-q-demand; imp -> #rf-q-ds-import) và thêm chart/ô số bán lẻ hàng hóa ở Toàn ngành.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/dairy.py",
+    "assets/sector-cycle.js",
+    "Sua/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "SUA-08",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "chMilkYoY vs cycle cpi_food_yoy",
+   "problem": "Nhãn CPI không khớp: Bức tranh \"CPI hàng ăn & dịch vụ ăn uống\" (dairy-config.js:30, tên retail-public-data), Chu kỳ \"CPI nhóm lương thực, thực phẩm\". Giá trị trùng 93/93 điểm nên là cùng một chuỗi; một nhãn sai (hai nhóm NSO khác nhau). Bằng chứng: retail-public-data macro.cpi_food_yoy name=\"CPI hàng ăn và dịch vụ ăn uống\"; cycle indicators.cpi_food_yoy label=\"CPI nhóm lương thực, thực phẩm\", formula \"CPI nhóm lương thực - thực phẩm so cùng kỳ (proxy giá bán)\".",
+   "fix": "Đối chiếu bảng NSO gốc rồi thống nhất nhãn ở scripts/cycle_configs/dairy.py hoặc dairy-config.js.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/dairy.py",
+    "Sua/app/dairy-config.js"
+   ]
+  },
+  {
+   "id": "SUA-09",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "spk-pe, chDairyPE, backtest, company-valuation, company-comparison",
+   "problem": "\"P/E rổ Sữa\" của chart/ô KPI chỉ gồm VNM (members [\"VNM\"]) và cùng trang có 4 giá trị P/E khác nhau cho cùng đối tượng không giải thích: 10,12 (VNDirect 09/12, company-valuation + consensus), 10,06 (valuation-daily 08/12), 11,18 (Stock Analysis 07/12, company-comparison.quote), rổ 5 mã cap-weight 10,39 (backtest 08/12), pe_norm 12,30. Bằng chứng: retail-public-data sector_ratio.by_sector[\"239\"] members [\"VNM\"], bản ghi 2026-12-09 P/E 10,1195; company-comparison VNM quote pe 11,18; valuation-backtest snapshot pe 10,39, by_metric.pe_norm.v 12,3.",
+   "fix": "Đổi nhãn \"P/E rổ sữa\" thành \"P/E VNM (VNDirect, trailing 4 quý)\"; thêm chú thích khác biệt nguồn/rổ. Chỉ sửa chữ.",
+   "auto_fixable": true,
+   "files": [
+    "Sua/index.html",
+    "Sua/app/dairy-config.js"
+   ]
+  },
+  {
+   "id": "SUA-10",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "Triển vọng (outlook-config.js), chMilkPowder insight",
+   "problem": "Khẳng định không có bằng chứng: \"sữa bột là nhóm biên cao nên sản lượng sữa bột tác động mạnh hơn tới lợi nhuận\". Repo không có biên theo mảng; kiểm định cycle cho milkpowder_output vs LNST r=-0,09 (sai dấu), vs biên gộp r=-0,26 (sai dấu), mọi p_adj=1. Bằng chứng: Sua/app/outlook-config.js:7-8; Sua/app/dairy-config.js chMilkPowder.insight (\"Sữa bột là mảng biên cao\"); data/cycle/dairy.json validation.items milkpowder_output.",
+   "fix": "Viết lại thành giả thuyết cần kiểm (\"chưa có số biên theo mảng\") hoặc bỏ vế \"tác động mạnh hơn\".",
+   "auto_fixable": true,
+   "files": [
+    "Sua/app/outlook-config.js",
+    "Sua/app/dairy-config.js"
+   ]
+  },
+  {
+   "id": "SUA-11",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Triển vọng src; Chủ đề gdt; chDairyInput",
+   "problem": "Chi phí đầu vào cập nhật chậm và nguồn không đồng nhất: chart/KPI WMP, SMP dừng 2026-09 (FAO FPMA; SMP 3.566,9, WMP 3.816,1, WMP YoY -13,2%) trong khi chủ đề gdt nói SMP GDT +33,5% lên ~4.190 và WMP >4.000 (17/11). Triển vọng ghi nguồn \"Global Dairy Trade\" nhưng số liệu là FAO FPMA; hai nguồn không được đối chiếu. Bằng chứng: retail-public-data commodity.wmp/smp last 2026-09-01; news.json topics[gdt].background; outlook-config.js src.",
+   "fix": "Sửa nhãn nguồn Triển vọng thành FAO FPMA; thêm chú thích \"GDT khác FAO FPMA, FAO trễ ~2 tháng\" cạnh chDairyInput. Cập nhật dữ liệu là việc đợt sau.",
+   "auto_fixable": true,
+   "files": [
+    "Sua/app/outlook-config.js",
+    "Sua/app/dairy-config.js"
+   ]
+  },
+  {
+   "id": "SUA-12",
+   "severity": "P1",
+   "category": "integration",
+   "location": "chDairyLag (sua-22) <-> cycle validation",
+   "problem": "Chart ghi \"Giả định phân tích ... Không phải quan hệ đã kiểm định\" trong khi cycle đã có kiểm định thống kê: SMP -> thay đổi biên gộp lag 5 tháng r=-0,84 (CI -0,96..-0,65; p_adj 0), WMP -> biên lag 5T r=-0,72 (p_adj 0,0022), SMP -> LNST lag 5T r=-0,44 (p_adj 0,039); bền với độ nhạy. Kiểm định trên rổ VNM+IDP+HNM (n=24 quý YoY chồng lấn), không riêng VNM. Bằng chứng: data/cycle/dairy.json validation.items smp_price/gm_chg, wmp_price/gm_chg; Sua/app/dairy-config.js chDairyLag.method.",
+   "fix": "Cập nhật method của sua-22: dẫn kết quả kiểm định cycle kèm hạn chế (rổ, n=24, tương quan không phải nhân quả); lag thực nghiệm 5 tháng ~ 1,7 quý gần với giả định 2 quý.",
+   "auto_fixable": false,
+   "files": [
+    "Sua/app/dairy-config.js"
+   ]
+  },
+  {
+   "id": "SUA-13",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "chDairyChain, chDSSelf, chDSImpMkt, news.json",
+   "problem": "Hardcode không ngày lệch số liệu có nguồn: chuỗi giá trị ghi nhập sữa bột NZ 28%, Mỹ 18% nhưng chart nhập khẩu 2025 cho NZ 30,5%, Mỹ 8,8% (toàn bộ sữa và sản phẩm sữa); \"đáp ứng 40-50% nhu cầu\" vs chDSSelf \"khoảng 40%\"; \"60+ quốc gia\" vs tin \"67 thị trường\"; chủ đề supply nói đàn bò ~350.000 con (+0,4%/năm từ 2020) nhưng FAO 336 nghìn (2021) -> 330 nghìn (2024), tức giảm. Bằng chứng: Sua/app/dairy-config.js:30-56; data/dairy-supply.js imports.markets (tính 2025); data/dairy/news.json topics[supply]; herd series 2021=336,0, 2024=330,0.",
+   "fix": "Thêm năm/nguồn cho các số hardcode; thống nhất 40% hoặc ghi khoảng; kiểm tra lại nguồn đàn bò 350.000.",
+   "auto_fixable": false,
+   "files": [
+    "Sua/app/dairy-config.js",
+    "data/dairy/news.json"
+   ]
+  },
+  {
+   "id": "SUA-14",
+   "severity": "P1",
+   "category": "investment_insight",
+   "location": "Tổng quan > Đánh giá ngành / Catalyst",
+   "problem": "Không có đánh giá ngành và catalyst: data/sector-assessment/dairy.json status \"illustration\", score null, theses [], catalysts []. Chủ đề nóng có next_check nhưng không gắn ngày/ngưỡng; các sự kiện lịch đã biết (GDT mỗi 2 tuần, BCTC Q4, hết giảm VAT 31/12/2026, TTĐB nước giải khát 2027) chưa lên catalyst board. Bằng chứng: data/sector-assessment/dairy.json; dairy-config.js dairyTimeline.",
+   "fix": "Analyst điền theo quy trình §52; có thể gom next_check của news.json và mốc dairyTimeline thành catalyst có ngày.",
+   "auto_fixable": false,
+   "files": [
+    "data/sector-assessment/dairy.json"
+   ]
+  },
+  {
+   "id": "SUA-15",
+   "severity": "P1",
+   "category": "investment_insight",
+   "location": "Chu kỳ / Bức tranh: thiếu động lực xuất khẩu",
+   "problem": "Động lực tăng trưởng chính của VNM là xuất khẩu (nước ngoài 9T +27,9%, 6T +42%) nhưng không có chỉ báo chu kỳ, KPI hay chart xuất khẩu hàng tháng; chỉ có chart doanh thu nước ngoài theo năm (chDMGeo). Ngoài ra thiếu ASP/giá bán và tồn kho nguyên liệu để kiểm cơ chế biên. Bằng chứng: news.json d2; dairy-config.js chDairyPlan; data/cycle/dairy.json indicators (7, không có xuất khẩu).",
+   "fix": "Thêm xuất khẩu sữa (Hải quan) và nước ngoài/tổng doanh thu theo quý vào Toàn ngành/Chu kỳ ở đợt có dữ liệu mới.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/dairy.py",
+    "Sua/app/dairy-market.js"
+   ]
+  },
+  {
+   "id": "SUA-16",
+   "severity": "P2",
+   "category": "quant",
+   "location": "data/valuation-backtest/dairy.js",
+   "problem": "Định giá: VNM chiếm >60% vốn hóa rổ ở 109/109 tháng (hiện 75,5%, tối đa 96,2%) nên P/E \"ngành\" = P/E VNM; percentile P/E 1,67 (vùng rẻ nhất 60T) nhưng độ tin cậy \"insufficient\" (49/109 tháng, T1 3 sự kiện, 2 cửa sổ không chồng lấn), chiến lược không khác buy&hold có ý nghĩa; survivorship chưa dò; note nội bộ mâu thuẫn \"percentile 60T chỉ 74 tháng\" (universe_notes) vs 49 tháng (window_note/evidence). Bằng chứng: valuation-backtest dairy: snapshot.pe_pct 1,6667; evidence.class \"Insufficient Evidence\"; data_quality.concentration; config.universe_notes[2].",
+   "fix": "Giữ hiển thị \"Chưa đủ bằng chứng\"; sửa note 74 -> 49 trong builder; không dùng percentile thấp như tín hiệu mua.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/run_valuation_backtest.py",
+    "data/valuation-backtest/dairy.js"
+   ]
+  },
+  {
+   "id": "SUA-17",
+   "severity": "P2",
+   "category": "quant",
+   "location": "data/cycle/dairy.json validation",
+   "problem": "Kiểm định có tiêu chuẩn nhưng mẫu hạn chế: n=24 quý với YoY chồng lấn 4 quý, HAC lag 2 (floor(24^(1/3))), chọn lag tốt nhất trong 4-7 giá trị (nhiều cặp chạm biên), Holm 21 cặp (3 supported); NSO dùng số hiệu chỉnh (look-ahead nhẹ, ghi rõ); rổ VNM-dominated và hồi cứu theo danh sách hiện tại (thiên lệch sống sót). Bằng chứng: validation.method; items[].hac_lag=2; notes \"Lag tốt nhất chạm biên\".",
+   "fix": "Giữ nguyên, thêm chú thích trong tab: kết quả mô tả rổ ~VNM, chưa tách IDP/HNM.",
+   "auto_fixable": false,
+   "files": [
+    "Sua/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "SUA-18",
+   "severity": "P2",
+   "category": "economic_logic",
+   "location": "Chu kỳ data fin[]",
+   "problem": "View all no_phase=true (đúng về kinh tế: cầu thiết yếu, biến động ở biên), nhưng views.all.fin[] vẫn gán pha (2024Q3-Q4 \"contraction\", 2026Q2-Q3 \"slowdown\") từ tăng trưởng LNST rổ trong khi doanh thu tăng mọi quý (2024Q3 +1,9%, 2024Q4 +1,5%). Chu kỳ cơ bản (biên/chi phí) và chu kỳ giá cổ phiếu (rổ 2016 = 100 -> 221,8) không bị đánh đồng ở UI momentum, nhưng dữ liệu vẫn có nhãn pha. Bằng chứng: data/cycle/dairy.json views.all.fin[].phase; no_phase_reason.",
+   "fix": "Xác nhận UI momentum ẩn nhãn pha (cần trình duyệt); nếu hiển thị ở bảng thì ghi chú \"pha tính từ LNST rổ\".",
+   "auto_fixable": false,
+   "files": [
+    "Sua/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "SUA-19",
+   "severity": "P2",
+   "category": "viz",
+   "location": "chDairyInput (sua-20)",
+   "problem": "Năm chuỗi trên cùng trục thời gian dừng ở ngày khác nhau: WMP, SMP 2026-09; ngô, khô đậu 2026-10; đường 2026-12-09 (điểm giữa tháng, nhãn \"cuối tháng\"); lịch sử chỉ từ 2023-01 trong khi cycle có SMP/WMP từ 2015-01 (141 điểm), nên bối cảnh cú sốc giá 2021 và 2022 bị thiếu. Không rút lịch sử, đề xuất mở rộng. Bằng chứng: retail-public-data commodity: wmp/smp 45 điểm 2023-01..2026-09; corn/soymeal 46 điểm tới 2026-10; sugar 132 điểm tới 2026-12-09; cycle indicators smp_price rows 141.",
+   "fix": "Dùng chuỗi 2015+ từ data/cycle/dairy.json cho chart; ghi ngày kết thúc từng chuỗi dưới chart; điểm đường tháng 12 gắn nhãn \"đến 09/12\".",
+   "auto_fixable": false,
+   "files": [
+    "Sua/app/dairy-config.js",
+    "Sua/app/pkg-dashboard.js"
+   ]
+  },
+  {
+   "id": "SUA-20",
+   "severity": "P2",
+   "category": "viz",
+   "location": "dairy-config.js chDairyModels, dairyTimeline",
+   "problem": "Cấu hình chart mồ côi: chDairyModels (sua-05) đã bị thay bằng sua-o1/o2 và không có host trong index.html; dairyTimeline không thấy host. PKG.wide còn id sua-05, sua-50, sua-52 không tồn tại. Chưa chắc dairyTimeline có render (cần trình duyệt), nên không đề xuất xóa. Bằng chứng: grep chDairyModels/dairyTimeline: chỉ dairy-config.js và comment dairy-overview.js.",
+   "fix": "Kiểm tra trong trình duyệt; nếu không render, gắn dairyTimeline vào 5.4 Lộ trình của Policy Monitor thay vì xóa.",
+   "auto_fixable": false,
+   "files": [
+    "Sua/app/dairy-config.js"
+   ]
+  },
+  {
+   "id": "SUA-21",
+   "severity": "P2",
+   "category": "economic_logic",
+   "location": "chDMMkt insight, các chart-insight",
+   "problem": "Câu kết luận có thể quá mạnh: \"thị trường trong nước không còn tăng về giá trị\" suy từ số năm giảm của NielsenIQ (ít năm) và doanh thu nội địa VNM \"đi ngang\"; trong khi nội địa VNM 9T/2026 +11,1% và 6T +12,6%. Các insight khác kết thúc bằng \"Kiểm tiếp ...\" mà không nêu ngưỡng. Bằng chứng: Sua/app/dairy-market.js drawMkt insight; news.json d2 (nội địa 9T +11,1%); dairy-config.js chDairyPlan (nội địa 6T +12,6%).",
+   "fix": "Điều kiện hóa câu bằng số năm cụ thể và cập nhật nội địa 2026; chỉ sửa chữ.",
+   "auto_fixable": true,
+   "files": [
+    "Sua/app/dairy-market.js"
+   ]
+  }
+ ],
+ "content_candidates": [
+  {
+   "location": "Sua/app/dairy-config.js chart-insight (chMilk, chMilkPowder, chMilkYoY, chDairyRev...)",
+   "candidate": "Câu \"Kiểm tiếp ...\" cuối mỗi insight lặp ý chart và không nêu ngưỡng; có thể gộp thành một dòng \"Theo dõi\" cố định mỗi sub-tab (chỉ chữ)."
+  },
+  {
+   "location": "Sua/app/dairy-supply.js insight chDSHerd/chDSMilk/chDSYield",
+   "candidate": "Insight lặp lại số đã thấy trên chart (2012 -> 2020 -> đi ngang); giữ phần diễn giải \"tăng nhờ sữa mỗi con\"."
+  },
+  {
+   "location": "Policy Monitor 5.5 chỉ báo ind-milk/ind-powder/ind-cpifood",
+   "candidate": "Vẽ lại đúng series của chMilk/chMilkPowder/chMilkYoY; có thể chuyển thành link tới chart gốc (không xóa chart)."
+  },
+  {
+   "location": "Sua/index.html sua-t1",
+   "candidate": "Thẻ cũ lặp lại nội dung topic vnm của news.json (đã gập vào of-rest)."
+  }
+ ],
+ "review_list": [
+  "dairyTimeline: không thấy host render, cần mở trình duyệt xem có hiển thị ở Chính sách & thuế không",
+  "chDairyModels (sua-05): chỉ có cấu hình, không host; giữ nguyên chờ xác nhận",
+  "Peer-valuation: 4 chart cụ thể đang hiển thị cho Sữa (CAT keys) chưa xác định được từ mã",
+  "sua-fin-*: số liệu từng chart chưa đối chiếu hết với dairy-financials; chỉ kiểm tổng Q3/2026",
+  "Sản lượng NSO 2023-2024: cần bản NSO gốc để biết gãy chuỗi hay số thật",
+  "Nguồn đàn bò 350.000 con trong news.json (FAO 330 nghìn năm 2024)",
+  "Backtest/cycle s5: chưa xem hiển thị, chỉ đọc dữ liệu"
+ ],
+ "limitations": [
+  "Không chạy trình duyệt: ẩn/hiện, trục, tooltip, dual-axis chưa kiểm",
+  "Không tải dữ liệu mới (WMP/SMP dừng 2026-09, tin tức 28/11)",
+  "Chưa đọc từng dòng 22 chart sua-fin-* và Policy Monitor",
+  "Đối chiếu NSO gốc không thực hiện"
+ ],
+ "scorecard_before": {
+  "total": 57,
+  "data_consistency": 11,
+  "economic_logic": 14,
+  "investment_insight": 11,
+  "integration": 9,
+  "quant": 6,
+  "viz": 3,
+  "crosstab": 3,
+  "reasons": {
+   "data_consistency": "6/7 chuỗi chu kỳ khớp tuyệt đối với chart nhưng LNST company-quarterly lệch VNDirect (-22% Q1/2026), hardcode 6T lỗi thời, 3 phạm vi rổ, 4 mức P/E, nhãn CPI lệch",
+   "economic_logic": "Chuỗi sữa bột -> giá vốn -> biên -> LNST đúng cơ chế và có kiểm định; trừ điểm vì luận điểm sữa bột biên cao không bằng chứng, thiếu ASP/xuất khẩu",
+   "investment_insight": "Chủ đề nóng có next_check và số cụ thể, nhưng Đánh giá/catalyst rỗng, thiếu xuất khẩu và chất lượng lợi nhuận trong chu kỳ",
+   "integration": "Không có liên kết chỉ báo -> chart; retail_goods và composite không có chart; chDairyLag nói chưa kiểm định dù đã có",
+   "quant": "Kiểm định có HAC/Holm/bootstrap và trung thực (3/21 supported) nhưng n=24 chồng lấn, VNM chi phối; backtest định giá insufficient",
+   "viz": "Không kiểm được trình duyệt; ngày kết thúc chuỗi lệch ở chDairyInput, thẻ mồ côi",
+   "crosstab": "Quy ước VNM/MCM không cộng nhất quán ở chart; QNS, nhãn P/E và LNST chưa thống nhất giữa tab"
+  }
+ }
+}

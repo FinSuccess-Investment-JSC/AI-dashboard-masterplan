@@ -196,8 +196,10 @@ function build() {
   }
   if (prods.length) { brand(); brSpread(); }
 
+  // 11/12/2026 (rà soát): cảnh báo dữ liệu quý cũ, số quý chậm tính từ ngày mở trang (không viết cứng).
+  const STALE_Q = () => { const m = /^(\d{4})Q([1-4])$/.exec(D.as_of.quarterly || ''); if (!m) return ''; const t = new Date(), n = (t.getFullYear() - +m[1]) * 4 + (Math.ceil((t.getMonth() + 1) / 3) - +m[2]); return n >= 2 ? `, chậm ${n} quý so với hiện tại` : ''; };
   /* ---------- gắn vào trang ---------- */
-  const h = el('h3', 'xd-grp', `Diễn biến giá vật liệu xây dựng<small>giá bình quân vùng theo quý (Viện Kinh tế xây dựng, đến ${qL(D.as_of.quarterly)}) · thép theo hãng theo tháng (WiData, đến ${mL(D.as_of.monthly)})</small>`); h.id = 'xd-g-matprice';
+  const h = el('h3', 'xd-grp', `Diễn biến giá vật liệu xây dựng<small>giá bình quân vùng theo quý (Viện Kinh tế xây dựng, <b>mới nhất ${qL(D.as_of.quarterly)}</b>${STALE_Q()}) · thép theo hãng theo tháng (WiData, đến ${mL(D.as_of.monthly)})</small>`); h.id = 'xd-g-matprice';
   const note = el('details', 'note-icon'); note.innerHTML = `<summary>ⓘ Lưu ý dữ liệu</summary><div>${esc(IDX_NOTE)} Chỉ vẽ chuỗi đủ mọi kỳ, không nội suy. Chưa vẽ: gạch xây (mới có từ Q1/2025), nhựa đường Vùng 3 và Vùng 4 (các bản báo cáo ghi số lệch nhau), xi măng theo nhà máy (bảng dừng ở 2023), thép Việt Ý, VAS, Kyoei, Pomina, Tung Ho, VJS (thiếu tháng). Viện Kinh tế xây dựng chưa đăng báo cáo năm 2026.</div>`;
   const panels = [
     panel('mp-index', 'Mặt bằng giá vật liệu đang đi lên hay đi xuống?', [cIdx, cYoy, cMom]),

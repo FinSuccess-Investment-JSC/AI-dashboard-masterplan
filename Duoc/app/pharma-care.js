@@ -143,7 +143,7 @@ function bhytAnnual(kind) {
   const first = L[0], prev = fin(first.delta_vs_prev) ? {period: String(+first.period - 1), value: r2(first.value - first.delta_vs_prev), derived: true} : null;
   const pts = (prev ? [prev] : []).concat(L.map(r => ({period: r.period, value: r.value, est: r.data_status === 'estimate'})));
   const card = mkCard(isV ? 'duoc-c-115' : 'duoc-c-116', isV ? 'Lượt khám chữa bệnh BHYT theo năm' : 'Chi phí KCB BHYT theo năm', {src: srcLinks(L) + ' · ' + SRC.bhxh, cadence: 'annual', note: `Kỳ mới nhất: ${pts.at(-1).period}${pts.at(-1).est ? ' (ước)' : ''}`,
-    info: info(isV ? 'Số lượt khám, không phải số người. Năm 2023 = số 2024 trừ mức tăng BHXH công bố. Năm 2025 là ước của BHXH.' : 'Số tiền đề nghị thanh toán (chưa phải số được duyệt hay đã thanh toán). Năm 2023 = số 2024 trừ mức tăng BHXH công bố; năm 2025 là ước. Đây là chi phí của quỹ BHYT, không phải doanh thu bệnh viện.')});
+    info: info(isV ? 'Số lượt khám, không phải số người. Năm 2023 = số 2024 trừ mức tăng BHXH công bố. Kỳ ghi (ước) là số ước của BHXH, chưa phải số chính thức.' : 'Số tiền đề nghị thanh toán (chưa phải số được duyệt hay đã thanh toán). Năm 2023 = số 2024 trừ mức tăng BHXH công bố; kỳ ghi (ước) là số ước. Đây là chi phí của quỹ BHYT, không phải doanh thu bệnh viện.')});
   mount(card, {key: card.id, categories: pts.map(p => p.period + (p.est ? ' (ước)' : '')), series: [{name: isV ? 'Triệu lượt' : 'Tỷ đồng', color: isV ? NAVY : TEAL, values: pts.map(p => r2(p.value))}], unit: isV ? 'triệu lượt' : 'tỷ đồng', digits: isV ? 1 : 0, native: 'bar', zeroBase: true});
   return card;
 }

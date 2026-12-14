@@ -228,8 +228,8 @@ const customsSrc = srcLink('Hải quan Việt Nam', S('imp_fabric').length ? PUB
 /* ---- chart 2: tăng trưởng nhập khẩu (đường) ---- */
 (function importGrowth() {
   const host = document.getElementById('chImpYoy'); if (!host || IMP_MONTHS.length < 14) return;
-  const SER = [{id: 'total', label: 'Tổng nhập khẩu (4 nhóm)', color: COL.grey, get: m => impTotal(m)}, ...IMP.map(([k, n, c], i) => ({id: k, label: n, color: c, get: m => impVal(i, m)}))];
-  const st = {mode: 'm', on: new Set(['total', 'imp_fabric'])};
+  const SER = [{id: 'total', label: 'Tổng 4 nhóm (gồm nguyên phụ liệu)', color: COL.grey, get: m => impTotal(m)}, {id: 'in3', label: 'Vải + bông + xơ sợi (3 nhóm, như chỉ báo Chu kỳ)', color: COL.orange, get: m => impVal(0, m) + impVal(2, m) + impVal(3, m)}, ...IMP.map(([k, n, c], i) => ({id: k, label: n, color: c, get: m => impVal(i, m)}))];
+  const st = {mode: 'm', on: new Set(['total', 'in3', 'imp_fabric'])};
   const C = window.TXIN_CALC, has = m => IMP_MONTHS.includes(m);
   const growth = (s, m) => C.growthMonthly(s.get, has, m, st.mode);
   const points = s => IMP_MONTHS.map(m => { const g = growth(s, m); return g == null ? null : [T(m + '-01'), g]; }).filter(Boolean);
@@ -238,16 +238,16 @@ const customsSrc = srcLink('Hải quan Việt Nam', S('imp_fabric').length ? PUB
     legend: () => SER.map(s => ({label: s.label, color: s.color, kind: 'line', on: st.on.has(s.id), toggle: () => { st.on.has(s.id) ? st.on.delete(s.id) : st.on.add(s.id); }})),
     controls: redraw => [seg('Cách tính', [['m', 'YoY tháng'], ['3m', '3 tháng so cùng kỳ', '3 tháng gần nhất so với đúng 3 tháng cùng kỳ năm trước']], () => st.mode, k => { st.mode = k; redraw(); })],
     spec: () => {
-      const series = SER.map(s => ({id: s.id, label: s.label, color: s.color, kind: 'line', axis: 'L', visible: st.on.has(s.id), points: points(s), width: s.id === 'total' ? 2.6 : 1.9}));
+      const series = SER.map(s => ({id: s.id, label: s.label, color: s.color, kind: 'line', axis: 'L', visible: st.on.has(s.id), points: points(s), width: s.id === 'total' || s.id === 'in3' ? 2.6 : 1.9}));
       const first = series.find(s => s.points.length)?.points[0][0] ?? T('2016-01-01');
       return {x0: first, x1: T(IMP_MONTHS.at(-1) + '-01'), height: 290, aria: 'Tăng trưởng nhập khẩu nguyên liệu dệt may so với cùng kỳ, %', axisL: {zero: true, fmt: v => `${v > 0 ? '+' : ''}${nf(v, 0)}%`, unit: '% so cùng kỳ'}, series, snap: IMP_MONTHS.map(m => T(m + '-01')),
         endFmt: v => `${sg(v, 1)}%`, tip: t => { const m = new Date(t).toISOString().slice(0, 7), rows = series.filter(s => s.visible).map(s => { const g = (s.points.find(p => p[0] === t) || [])[1]; return {label: s.label, color: s.color, value: g == null ? '—' : `${sg(g, 1)}%`}; });
-          rows.push({label: 'Kim ngạch tổng 4 nhóm', value: `${nf(impTotal(m), 0)} triệu USD`}, {label: 'Cách tính', value: mode()}); return {title: monLab(t), rows}; }};
+          rows.push({label: 'Kim ngạch tổng 4 nhóm', value: `${nf(impTotal(m), 0)} triệu USD`}, {label: 'Kim ngạch 3 nhóm (vải, bông, xơ sợi)', value: `${nf(impVal(0, m) + impVal(2, m) + impVal(3, m), 0)} triệu USD`}, {label: 'Cách tính', value: mode()}); return {title: monLab(t), rows}; }};
     },
     table: () => ({head: ['Tháng', ...SER.map(s => s.label)], rows: IMP_MONTHS.slice().reverse().map(m => [monLab(T(m + '-01')), ...SER.map(s => { const g = growth(s, m); return g == null ? null : `${sg(g, 1)}%`; })])})
   });
   foot(host, `Nguồn: ${customsSrc} · Kỳ cuối: ${monLab(T(IMP_MONTHS.at(-1) + '-01'))}`);
-  note(host, 'Tăng trưởng kim ngạch nhập khẩu (giá × lượng), không phải tăng trưởng khối lượng nguyên liệu. “3 tháng so cùng kỳ”: tổng kim ngạch 3 tháng gần nhất so với đúng 3 tháng năm trước. Nhóm “Nguyên phụ liệu dệt, may, da, giày” có phạm vi rộng hơn riêng ngành dệt may.');
+  note(host, 'Tăng trưởng kim ngạch nhập khẩu (giá × lượng), không phải tăng trưởng khối lượng nguyên liệu. “3 tháng so cùng kỳ”: tổng kim ngạch 3 tháng gần nhất so với đúng 3 tháng năm trước. Nhóm “Nguyên phụ liệu dệt, may, da, giày” có phạm vi rộng hơn riêng ngành dệt may. Đường “3 nhóm” (vải + bông + xơ sợi, không gồm nguyên phụ liệu) cùng định nghĩa với chỉ báo “Nhập khẩu vải, bông, xơ sợi” ở tab Chu kỳ ngành; đường “Tổng 4 nhóm” là số mặc định của chart này nên hai tab có thể cho tăng trưởng khác nhau.');
 })();
 
 

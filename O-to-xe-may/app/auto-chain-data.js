@@ -14,10 +14,10 @@ window.AUTO_CHAIN_SPEC = {
     HAX: 'HAX · đại lý Mercedes-Benz, MG; hợp nhất đại lý VinFast (Tương Lai Việt) từ 3/2026',
     SVC: 'SVC · đại lý đa hãng ô tô: bán xe, dịch vụ, phụ tùng',
     CTF: 'CTF · đại lý ô tô (City Auto): bán xe, dịch vụ, phụ tùng',
-    DRC: 'DRC · lốp ô tô tải, xe khách (OEM, thay thế, xuất khẩu); chỉ một phần doanh thu gắn với xe trong nước',
-    CSM: 'CSM · săm lốp ô tô, xe máy (OEM, thay thế, xuất khẩu); chỉ một phần doanh thu gắn với xe trong nước',
-    SRC: 'SRC · săm lốp xe máy, xe đạp, chủ yếu thị trường thay thế',
-    PAC: 'PAC · ắc quy khởi động ô tô, xe máy (OEM, thay thế) và ắc quy công nghiệp'
+    DRC: 'DRC · lốp ô tô tải, xe khách (OEM, thay thế, xuất khẩu); chỉ một phần doanh thu gắn với xe trong nước · chưa có số tài chính trong rổ theo dõi (rổ gồm HAX, SVC, CTF, TMT, VEA)',
+    CSM: 'CSM · săm lốp ô tô, xe máy (OEM, thay thế, xuất khẩu); chỉ một phần doanh thu gắn với xe trong nước · chưa có số tài chính trong rổ theo dõi (rổ gồm HAX, SVC, CTF, TMT, VEA)',
+    SRC: 'SRC · săm lốp xe máy, xe đạp, chủ yếu thị trường thay thế · chưa có số tài chính trong rổ theo dõi (rổ gồm HAX, SVC, CTF, TMT, VEA)',
+    PAC: 'PAC · ắc quy khởi động ô tô, xe máy (OEM, thay thế) và ắc quy công nghiệp · chưa có số tài chính trong rổ theo dõi (rổ gồm HAX, SVC, CTF, TMT, VEA)'
   },
   rep: ['SRC'],
   heads: [['parts', '01', 'parts', 'Linh kiện'], ['mfg', '02', 'factory', 'Sản xuất & nhập khẩu'], ['dist', '03', 'truck', 'Phân phối'], ['dealer', '04', 'store', 'Đại lý'], ['buyer', '05', 'person', 'Người mua cuối']],

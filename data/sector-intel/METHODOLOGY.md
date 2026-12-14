@@ -5,7 +5,7 @@ Engine: `scripts/build_sector_intel.py` đọc `data/sector-intel/weekly-stocks.
 ## Nguyên tắc
 - Tần suất tuần (thứ Hai-Chủ nhật, theo ngày giao dịch thực). Chỉ dùng thông tin đến tuần t (có test chống look-ahead: cắt dữ liệu sau T thì kết quả tuần <= T không đổi).
 - Tuần chưa hoàn thành (`complete=false`) chỉ có `provisional` (market.vnindex/vnindex_ret của tuần đó = null); không vào hạng chính thức, tín hiệu, backtest.
-- Price-return (adClose) cho cả ngành và benchmark VNINDEX. Ngày thanh khoản dùng GTGD khớp lệnh (`val`), không gồm thỏa thuận.
+- Giá điều chỉnh (adClose của Widata, đã gồm điều chỉnh cổ tức/chia tách) cho ngành; benchmark VNINDEX là chỉ số giá. Không gọi là price return thuần; chưa có benchmark total return. Ngày thanh khoản dùng GTGD khớp lệnh (`val`), không gồm thỏa thuận.
 - Mã thuộc nhiều ngành: chỉ số ngành dùng mọi ngành chứa mã; dòng tiền chỉ tính trên `primary_sector` để không double count.
 
 ## Sector index
@@ -14,7 +14,7 @@ Engine: `scripts/build_sector_intel.py` đọc `data/sector-intel/weekly-stocks.
 - Điều kiện mã tại t: lịch sử >= 26 tuần, median ADTV 13W >= 200 triệu VND/ngày (số liệu thực cho thấy ngưỡng 1 tỷ loại gần hết bia/dược/ô tô), tỷ lệ phiên có GD 13W >= 80%. Ngành có < 5 mã đủ điều kiện gắn `low_coverage`.
 
 ## Relative Strength
-RelRet_k = (S_t/S_{t-k}) / (B_t/B_{t-k}) - 1, k in {1,4,13,26,52}. Điểm số (RS/MF/Breadth/Composite/Fundamental) được làm tròn 2 chữ số thập phân ngay khi tính, hạng (đồng hạng = hạng nhỏ nhất) và điều kiện tín hiệu dùng đúng giá trị hiển thị. RS Score = 0.25 P4 + 0.35 P13 + 0.25 P26 + 0.15 P52 (P = percentile cross-section từng tuần, đồng hạng lấy hạng trung bình). Thiếu bất kỳ k nào (kể cả 52W) thì null, không đổi trọng số. Rank (1 = tốt nhất), RankChange 1/4/13W (dương = lên hạng), momentum 4W (percentile của thay đổi RS Score 4W), risk-adjusted relative performance (trung bình/độ lệch chuẩn của excess weekly return 26W, tối thiểu 20 quan sát), persistence top quartile (13W, tối thiểu 60% số tuần có hạng).
+RelRet_k = (S_t/S_{t-k}) / (B_t/B_{t-k}) - 1 (dạng TỶ SỐ, không phải hiệu điểm % R_ngành − R_benchmark; khác Excess return của Chu kỳ và Backtest; hiển thị đơn vị %), k in {1,4,13,26,52}. Điểm số (RS/MF/Breadth/Composite/Fundamental) được làm tròn 2 chữ số thập phân ngay khi tính, hạng (đồng hạng = hạng nhỏ nhất) và điều kiện tín hiệu dùng đúng giá trị hiển thị. RS Score = 0.25 P4 + 0.35 P13 + 0.25 P26 + 0.15 P52 (P = percentile cross-section từng tuần, đồng hạng lấy hạng trung bình). Thiếu bất kỳ k nào (kể cả 52W) thì null, không đổi trọng số. Rank (1 = tốt nhất), RankChange 1/4/13W (dương = lên hạng), momentum 4W (percentile của thay đổi RS Score 4W), risk-adjusted relative performance (trung bình/độ lệch chuẩn của excess weekly return 26W, tối thiểu 20 quan sát), persistence top quartile (13W, tối thiểu 60% số tuần có hạng).
 
 ## Money Flow (primary sector)
 - LiquidityShare4W = GTGD 4W ngành / tổng các ngành (tổng = 100%/tuần); ShareChg4W (điểm %).

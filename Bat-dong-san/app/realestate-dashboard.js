@@ -9,9 +9,13 @@ const nf=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('vi-VN',{minimumFractionDi
 const short=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'—';
 const mon=d=>'T'+Number(d.slice(5,7))+'/'+d.slice(2,4);
 const quarter=d=>'Q'+Math.ceil(Number(d.slice(5,7))/3)+'/'+d.slice(0,4);
+// Quý IV so quý III cùng năm, đếm trên chuỗi đang hiển thị (không gõ cứng).
+const q4note=rs=>{const by={};rs.forEach(r=>{const y=r.date.slice(0,4),m=Number(r.date.slice(5,7));(by[y]=by[y]||{})[m]=r.value});const ys=Object.keys(by).filter(y=>by[y][9]>0&&by[y][12]>0);if(!ys.length)return'';const up=ys.filter(y=>by[y][12]>by[y][9]).length;return 'Quý IV cao hơn quý III ở '+up+'/'+ys.length+' năm trong chuỗi hiển thị ('+ys[0]+(ys.length>1?'–'+ys.at(-1):'')+').'};
 const CS=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const C={navy:'#2938A8',teal:'#59C5C8',plum:'#861C52',gold:'#c29100',grey:'#6b7686',green:'#27af95',red:'#d1583f'};
-const macro=B.macro?.series||{},com=B.commodity?.series||{},sec=B.sector_ratio?.by_sector||{};
+// 11/12/2026: chuỗi FDI công khai chỉ có 2-4 điểm; nối thêm lịch sử cũ hơn từ WiData (data/realestate-wi-data.js) khi có. Chỉ thêm kỳ TRƯỚC điểm đầu của số công khai, số công khai giữ nguyên ở kỳ trùng. GDP BĐS không nối vì hai bản lệch 1-3% ở cùng quý (khác vintage), nối sẽ tạo bước nhảy giả ở YoY.
+const macro=(()=>{const m=Object.assign({},B.macro?.series||{}),wi=window.REALESTATE_WI?.blocks?.macro?.series||{};
+ Object.keys(m).filter(k=>/^fdi_.*_ytd$|^fdi_re_monthly$/.test(k)).forEach(k=>{const pub=m[k]?.records||[],old=(wi[k]?.records||[]).filter(r=>pub.length&&r.date<pub[0].date);if(old.length)m[k]=Object.assign({},m[k],{records:old.concat(pub)})});return m})(),com=B.commodity?.series||{},sec=B.sector_ratio?.by_sector||{};
 const cash=B.cbond_cashflow?.records||[],iss=B.cbond_issuance?.records||[],mat=B.cbond_maturity?.records||[],topIssuers=B.cbond_maturity?.top_issuers||[];
 const built=W.built_at?new Date(W.built_at).toLocaleDateString('vi-VN'):'—';
 const checked=B.cbond_cashflow?.captured_at||W.built_at||'';
@@ -116,7 +120,7 @@ if(S('credit_total').length&&S('deposits_total').length&&document.getElementById
  barLineChart('chCreditGap',{categories:dates.map(mon),series:[{name:'Tín dụng · YoY',color:C.navy,kind:'line',values:dates.map(d=>y1.find(x=>x.date===d)?.value??null)},{name:'Tiền gửi · YoY',color:C.teal,kind:'line',values:dates.map(d=>y2.find(x=>x.date===d)?.value??null)}],unit:'%',digits:1,height:260,zeroBase:false,rotateLabels:true});
  const last=dates.at(-1);fillTable('tbl-credit-gap',['Tháng','Tín dụng YoY','Tiền gửi YoY','Tín dụng / tiền gửi'],dates.slice().reverse().map(d=>{const a=ct.find(x=>x.date===d),b=dp.find(x=>x.date===d);return [mon(d),nf(y1.find(x=>x.date===d)?.value,1)+'%',nf(y2.find(x=>x.date===d)?.value,1)+'%',a&&b?nf(a.value/b.value,3):'—']}));
  sourceLine('chCreditGap',[SRC.sbv],mon(last),'Tổng dư nợ và tổng tiền gửi của NHNN; tiền gửi thường công bố trễ hơn tín dụng 1–2 tháng. Tiền gửi = tiền gửi của tổ chức kinh tế + dân cư. NHNN đổi phương pháp thống kê từ 10/2025 và không công bố lại số cũ, nên so cùng kỳ quanh mốc này có sai lệch.');
- insight('chCreditGap','Tín dụng tăng nhanh hơn tiền gửi là lý do lãi suất huy động nhích lên dù lãi suất điều hành đứng yên. Với bất động sản, khoảng cách này đi trước lãi suất vay mua nhà vài tháng và đi trước room tín dụng cho chủ đầu tư.');
+ insight('chCreditGap','Tín dụng tăng nhanh hơn tiền gửi là lý do lãi suất huy động nhích lên dù lãi suất điều hành đứng yên. Với bất động sản, khoảng cách này là giả thuyết về áp lực lên lãi suất vay mua nhà và room tín dụng cho chủ đầu tư; dashboard chưa có lãi suất vay mua nhà theo tháng để kiểm.');
 }
 if(S('refi_rate').length&&document.getElementById('chRefiRate')){
  const rs=S('refi_rate'),byM={};rs.forEach(r=>{byM[r.date.slice(0,7)]=r});const ms=Object.keys(byM).sort().map(k=>byM[k]);
@@ -131,7 +135,7 @@ if(S('gdp_re_q').length&&document.getElementById('chGdpRe')){
  barLineChart('chGdpRe',{categories:last.map(r=>quarter(r.date)),series:[{name:'GDP kinh doanh BĐS (nghìn tỷ)',color:C.navy,values:last.map(r=>r.value/1000)}],unit:'nghìn tỷ VND',digits:1,height:260,rotateLabels:false});
  fillTable('tbl-gdp-re',['Quý','GDP BĐS (tỷ VND)','So cùng kỳ'],rs.slice(-16).reverse().map(r=>[quarter(r.date),nf(r.value,0),signed(y.find(x=>x.date===r.date)?.value,1)+'%']));
  sourceLine('chGdpRe',[SRC.nso],quarter(rs.at(-1).date),'GDP hoạt động kinh doanh bất động sản theo quý, giá hiện hành, từ 2024; mỗi quý là số công bố lúc đó (sơ bộ), chưa gồm điều chỉnh năm sau. So cùng kỳ tự tính trên giá hiện hành nên gồm cả yếu tố giá; không phải tăng trưởng thực.');
- insight('chGdpRe','Giá trị gia tăng ngành bất động sản theo quý là thước đo hoạt động rộng nhất có lịch công bố cố định (ngày 6 tháng đầu quý). Quý IV luôn cao vì ghi nhận bàn giao cuối năm; so cùng kỳ, không so quý liền trước.');
+ insight('chGdpRe','Giá trị gia tăng ngành bất động sản theo quý là thước đo hoạt động rộng nhất có lịch công bố cố định (ngày 6 tháng đầu quý). '+q4note(rs)+' So cùng kỳ, không so quý liền trước.');
 }
 if(S('fdi_re_ytd').length&&document.getElementById('chFdiRe')){
  const rs=S('fdi_re_ytd'),years={};rs.forEach(r=>{years[r.date.slice(0,4)]=r});const ys=Object.keys(years).sort().slice(-7).map(k=>years[k]);
@@ -140,7 +144,7 @@ if(S('fdi_re_ytd').length&&document.getElementById('chFdiRe')){
  const sameLast=rs.find(r=>r.date===String(Number(ytd)-1)+latest.date.slice(4));
  fillTable('tbl-fdi-re',['Kỳ','Triệu USD','So cùng kỳ'],ys.slice().reverse().map(r=>{const prev=rs.find(x=>x.date===String(Number(r.date.slice(0,4))-1)+r.date.slice(4));return [r.date.slice(0,4)+(r.date.slice(5,7)!=='12'?' (đến T'+Number(r.date.slice(5,7))+')':''),nf(r.value,0),prev?signed((r.value/prev.value-1)*100,1)+'%':'—']}));
  sourceLine('chFdiRe',[SRC.fia,SRC.nso],mon(latest.date),'Vốn đăng ký (cấp mới + điều chỉnh + góp vốn mua cổ phần) vào hoạt động kinh doanh bất động sản, lũy kế từ đầu năm. Năm chưa kết thúc ghi rõ tháng cuối; so cùng kỳ dùng cùng số tháng.');
- insight('chFdiRe','FDI vào bất động sản chủ yếu chảy vào khu công nghiệp, kho vận và nhà ở cao cấp, nên là tín hiệu cho nhóm KCN và cho thuê hơn là nhà ở đại chúng. Vốn đăng ký có thể dồn vào một thương vụ lớn; cần đối chiếu vốn thực hiện.');
+ insight('chFdiRe','Vốn đăng ký có thể dồn vào một thương vụ lớn; cần đối chiếu vốn thực hiện. Nguồn chưa tách phần chảy vào khu công nghiệp, kho vận hay nhà ở nên chưa quy được cho nhóm niêm yết nào.');
 }
 if(S('fdi_re_monthly').length&&document.getElementById('chFdiReMonthly')){
  const rs=S('fdi_re_monthly').slice(-36);
@@ -166,7 +170,7 @@ if(S('cpi_housing_yoy').length&&document.getElementById('chCpiHousing')){
  barLineChart('chCpiHousing',{categories:rs.map(r=>mon(r.date)),series:[{name:'CPI nhà ở & VLXD · YoY',color:C.plum,kind:'line',values:rs.map(r=>r.value)}],unit:'%',digits:2,height:260,zeroBase:false,rotateLabels:true});
  fillTable('tbl-cpi-housing',['Tháng','YoY (%)','Chỉ số (2024 = 100)'],rs.slice().reverse().map(r=>[mon(r.date),nf(r.value,2),nf(S('cpi_housing_index').find(x=>x.date===r.date)?.value,2)]));
  sourceLine('chCpiHousing',[SRC.nso],mon(rs.at(-1).date),'Nhóm "Nhà ở và vật liệu xây dựng" trong CPI, gồm tiền thuê nhà, điện, nước, chất đốt và vật liệu sửa chữa. Không phải chỉ số giá nhà bán.');
- insight('chCpiHousing','Đây là thước đo chi phí ở, không phải giá mua nhà; tiền thuê nhà tăng kéo chỉ số lên là tín hiệu gián tiếp cho cầu thuê và cho lợi suất cho thuê. Giá căn hộ sơ cấp Hà Nội, TP.HCM nằm ở tab Giá – Chi phí – Margin theo báo cáo quý.');
+ insight('chCpiHousing','Đây là thước đo chi phí ở, không phải giá mua nhà; tiền thuê nhà tăng kéo chỉ số lên là tín hiệu gián tiếp cho cầu thuê và cho lợi suất cho thuê. Giá căn hộ sơ cấp Hà Nội, TP.HCM nằm ở Bức tranh ngành › 04 Giao dịch, giá & tồn kho.');
 }
 // KCN · hai chart FDI cùng một cách đo: lũy kế từ đầu năm đến cùng một tháng M, so giữa các năm.
 // M = tháng mới nhất có ở cả hai chuỗi trong năm hiện tại (FDI đăng ký lũy kế sẵn; FDI thực hiện tự cộng tháng 1..M).
@@ -224,7 +228,7 @@ if(steel.length&&document.getElementById('chSteel')){
  barLineChart('chSteel',{categories:rs.map(r=>mon(r.date)),series:[{name:'Thép CB300 D10 Hòa Phát',color:C.navy,kind:'line',values:rs.map(r=>r.value)}],unit:'nghìn VND/kg',digits:2,height:260,zeroBase:false,rotateLabels:true});
  fillTable('tbl-steel',['Kỳ','nghìn VND/kg'],rs.slice().reverse().map(r=>[mon(r.date),nf(r.value,2)]));
  sourceLine('chSteel',[['Giá niêm yết Hòa Phát',null]],short(steel.at(-1).date),'Chỉ tiêu 74362, chuỗi ngày được Nguồn nén về giá cuối tháng. Một thương hiệu, một chủng loại; không phải giá bình quân thị trường.');
- insight('chSteel','Thép chiếm phần lớn chi phí kết cấu; giá tăng 10% làm chi phí xây dựng căn hộ tăng khoảng 1–2% tùy loại hình. Với chủ đầu tư đã khóa giá bán, thép tăng ăn vào biên; với dự án chưa mở bán, nó đẩy giá sơ cấp.');
+ insight('chSteel','Thép là một phần chi phí kết cấu; dashboard chưa có tỷ trọng thép trong chi phí xây dựng nên không quy đổi ra %. Với chủ đầu tư đã khóa giá bán, thép tăng có thể ăn vào biên; với dự án chưa mở bán, có thể chuyển vào giá sơ cấp.');
 }
 if(cement.length&&document.getElementById('chCement')){
  const rs=cement.slice(-12),ql=r=>r.period?'Q'+r.period.slice(-1)+'/'+r.period.slice(0,4):mon(r.date);

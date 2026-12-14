@@ -85,7 +85,7 @@ def main():
     items = [{k: it[k] for k in ('id', 'name', 'kind', 'model', 'code')} for it in ITEMS if it['id'] != 'cip_old']
     payload = {
         'schema': 1, 'built_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'captured': raw['captured'],
-        'source': 'BCTC hợp nhất theo quý (VNDirect finfo)', 'url': raw['url'], 'unit': 'tỷ đồng',
+        'source': 'BCTC quý (VNDirect finfo; hợp nhất, riêng LHG, NTC, D2D là BCTC riêng)', 'url': raw['url'], 'unit': 'tỷ đồng',
         'periods': periods, 'groups': GROUPS, 'companies': companies, 'consolidation': CONSOLIDATION, 'associates': ASSOCIATES,
         'items': items, 'data': data, 'years': years_all, 'cf_annual': ycf, 'checks': checks, 'stale': raw.get('stale', []),
     }

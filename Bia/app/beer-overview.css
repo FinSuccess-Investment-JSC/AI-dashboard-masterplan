@@ -125,3 +125,13 @@
 :root[data-theme=dark] .bm-offtab td.up{color:#4FD69C}
 :root[data-theme=dark] .bm-offtab td.dn{color:#FF7A8A}
 :root[data-theme=dark] .bm-offtab p{color:var(--muted,#A9B1D6)}
+
+/* Chế độ tối: nhãn mức độ, tiêu đề cột vàng, nhãn kênh */
+html[data-theme="dark"] .bc-imp{background:#3a2b10;color:#f5d9a8}
+html[data-theme="dark"] .bc-dom{background:#173324;color:#a8e6bf}
+html[data-theme="dark"] .bc-h3 b,html[data-theme="dark"] .bc-h4 b{color:#1b1500!important}
+html[data-theme="dark"] .bc-chn h6{color:#A9B1D6}
+html[data-theme="dark"] .bc-chn.bc-on h6{color:#ff8a90}
+html[data-theme="dark"] .bc-chn.bc-off h6{color:#8FB0FF}
+html[data-theme="dark"]{--ink2:#A9B1D6}
+html[data-theme="dark"] .bc-grid .bc-col .bc-h3 b,html[data-theme="dark"] .bc-grid .bc-col .bc-h4 b{color:#1b1500!important}

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-28",
+ "updated_at": "2026-12-11",
  "articles": [
   {
    "id": "a1",
@@ -196,6 +196,41 @@
    "title": "Air Passenger Demand Falls 0.5% in September",
    "url": "https://www.iata.org/en/pressroom/2026-releases/10-30-air-passenger-falls-september/",
    "published_at": "2026-10-30"
+  },
+  {
+   "id": "a31",
+   "source_name": "CafeF (VTC News)",
+   "title": "Vì sao giá vé máy bay chưa giảm dù giá nhiên liệu hạ nhiệt?",
+   "url": "https://cafef.vn/vi-sao-gia-ve-may-bay-chua-giam-du-gia-nhien-lieu-ha-nhiet-188261128181749056.chn",
+   "published_at": "2026-11-28"
+  },
+  {
+   "id": "a32",
+   "source_name": "CafeF (Tiền Phong)",
+   "title": "Khai thác hơn 220 chuyến bay/tuần ở Long Thành 3 tháng đầu",
+   "url": "https://cafef.vn/khai-thac-hon-220-chuyen-bay-tuan-o-long-thanh-3-thang-dau-188261119204142634.chn",
+   "published_at": "2026-11-19"
+  },
+  {
+   "id": "a33",
+   "source_name": "Việt Báo (VnExpress)",
+   "title": "Vietnam Airlines, Vietjet sắp mở đường bay từ Long Thành ra Bắc",
+   "url": "https://vietbao.vn/vietnam-airlines-vietjet-sap-mo-duong-bay-tu-long-thanh-ra-bac-616579.html",
+   "published_at": "2026-11-21"
+  },
+  {
+   "id": "a34",
+   "source_name": "VCCI",
+   "title": "Tăng khai thác chuyến bay tại sân bay Long Thành dịp Tết Nguyên đán 2027",
+   "url": "https://vcci.com.vn/news/tang-khai-thac-chuyen-bay-tai-san-bay-long-thanh-dip-tet-nguyen-dan-2027",
+   "published_at": "2026-11-23"
+  },
+  {
+   "id": "a35",
+   "source_name": "Giáo dục Việt Nam",
+   "title": "Cùng Vietjet du xuân, đón Tết muôn phương với ưu đãi giá vé chỉ từ 0 đồng",
+   "url": "https://giaoduc.net.vn/cung-vietjet-du-xuan-don-tet-muon-phuong-voi-uu-dai-gia-ve-chi-tu-0-dong-post264455.gd",
+   "published_at": "2026-12-02"
   }
  ],
  "events": [
@@ -918,14 +953,139 @@
     "a28"
    ],
    "impact": "Biến số liên quan: hệ số sử dụng ghế và giá vé bình quân mùa cao điểm Tết của HVN, VJC."
+  },
+  {
+   "id": "ev26",
+   "title": "Jet A1 giảm còn 154,76 USD/thùng nhưng vé Tết TP.HCM – Hà Nội vẫn cao hơn cùng kỳ 500.000–800.000 đồng",
+   "summary": "Theo CafeF (28/11/2026), giá Jet A1 bình quân toàn cầu tuần kết thúc 20/11 giảm 8,9% so với tuần trước còn 154,76 USD/thùng (châu Á – TBD 145,10 USD/thùng). Giá vé một chiều TP.HCM – Hà Nội ngày 15/12: Vietjet khoảng 3,53 triệu đồng, Vietnam Airlines khoảng 3,68 triệu đồng, cao hơn cùng kỳ 2025 khoảng 500.000–800.000 đồng và tăng 600.000–1 triệu đồng so với hai tuần trước. Hãng mua nhiên liệu theo lô lớn, có khi trước cả năm, nên giá nhiên liệu giảm vài tuần chưa phản ánh ngay vào chi phí.",
+   "new_information": "Nhiên liệu hạ nhiệt chưa kéo giá vé xuống; cầu Tết và độ trễ mua nhiên liệu giữ giá cao.",
+   "key_figures": [
+    "Jet A1 toàn cầu tuần đến 20/11: 154,76 USD/thùng (−8,9% so tuần trước)",
+    "TP.HCM – Hà Nội 15/12: Vietjet khoảng 3,53 triệu đồng; Vietnam Airlines khoảng 3,68 triệu đồng",
+    "Cao hơn cùng kỳ 2025 khoảng 500.000–800.000 đồng/vé",
+    "Nhóm Vietnam Airlines khoảng 3,7 triệu chỗ nội địa Tết; Vietjet mở bán sớm khoảng 3,1 triệu vé"
+   ],
+   "companies": [
+    "VJC",
+    "HVN"
+   ],
+   "segments": [
+    "Nội địa",
+    "Nhiên liệu",
+    "Hãng bay"
+   ],
+   "category": "fuel",
+   "topic_ids": [
+    "fuel",
+    "tet"
+   ],
+   "importance": 3,
+   "event_date": "2026-11-28",
+   "article_ids": [
+    "a31"
+   ],
+   "impact": "Biến số liên quan: giá vé bình quân quý 4 và quý 1/2027, chênh lệch giữa giá nhiên liệu và giá vé của HVN, VJC."
+  },
+  {
+   "id": "ev27",
+   "title": "Long Thành: tối đa 226 chuyến/tuần đến 27/3/2027, Vietnam Airlines 72 chuyến, Vietjet 154 chuyến",
+   "summary": "Theo ACV (Tiền Phong, 19/11/2026), từ khi mở thương mại ngày 24/12/2026 đến 27/3/2027 Long Thành khai thác tối đa 226 chuyến/tuần, trong đó nội địa tối đa 182 chuyến. Vietnam Airlines: 28 chuyến/tuần đi Hà Nội và tối đa 44 chuyến/tuần quốc tế (Bắc Kinh, Quảng Châu, Hồng Kông, Manila; 8.096 ghế/tuần). Vietjet: tối đa 154 chuyến/tuần trên 5 đường (Hà Nội, Hải Phòng, Vinh, Thanh Hóa, Đà Nẵng). VnExpress (21/11/2026): Vietjet bắt đầu bằng 1 tàu A321 đi Hà Nội ngày 24/12, thêm tàu thứ hai ở tuần thứ hai và tàu thứ ba giữa tháng 1/2027.",
+   "new_information": "Lịch bay giai đoạn đầu Long Thành đã có số chuyến theo hãng; Vietjet chiếm phần lớn nội địa.",
+   "key_figures": [
+    "Tối đa 226 chuyến/tuần đến 27/3/2027; nội địa tối đa 182 chuyến/tuần",
+    "Vietnam Airlines: 28 chuyến/tuần nội địa, 44 chuyến/tuần quốc tế (8.096 ghế/tuần)",
+    "Vietjet: tối đa 154 chuyến/tuần, 5 đường bay nội địa",
+    "Vietjet khởi đầu 1 tàu A321 ngày 24/12, thêm tàu thứ hai và thứ ba trong tháng 1/2027"
+   ],
+   "companies": [
+    "HVN",
+    "VJC",
+    "ACV"
+   ],
+   "segments": [
+    "Cảng hàng không",
+    "Hãng bay",
+    "Nội địa"
+   ],
+   "category": "airport",
+   "topic_ids": [
+    "longthanh"
+   ],
+   "importance": 3,
+   "event_date": "2026-11-19",
+   "article_ids": [
+    "a32",
+    "a33"
+   ],
+   "impact": "Biến số liên quan: sản lượng khách Long Thành giai đoạn đầu, phân bổ chuyến giữa Tân Sơn Nhất và Long Thành của ACV, HVN, VJC."
+  },
+  {
+   "id": "ev28",
+   "title": "Long Thành đón 3 hãng nội địa, cao điểm Tết 2027 dự kiến 30–40 chuyến/ngày",
+   "summary": "VCCI (23/11/2026): giai đoạn 1 từ 24/12/2026 đến hết tháng 3/2027 khai thác khoảng 20–30 chuyến/ngày, tương đương 6–10% công suất thiết kế, tăng lên 30–40 chuyến/ngày vào cao điểm Tết Nguyên đán 2027. Ba hãng nội địa đăng ký khai thác là Vietnam Airlines, Vietjet và Vietravel Airlines; hai đường cất hạ cánh đã đủ điều kiện khai thác.",
+   "new_information": "Vietravel Airlines là hãng thứ ba đăng ký; công suất cao điểm Tết được nêu cụ thể.",
+   "key_figures": [
+    "20–30 chuyến/ngày giai đoạn 1 (6–10% công suất thiết kế)",
+    "30–40 chuyến/ngày dịp Tết 2027",
+    "3 hãng nội địa: Vietnam Airlines, Vietjet, Vietravel Airlines",
+    "2 đường cất hạ cánh đủ điều kiện khai thác"
+   ],
+   "companies": [
+    "HVN",
+    "VJC",
+    "ACV"
+   ],
+   "segments": [
+    "Cảng hàng không",
+    "Nội địa"
+   ],
+   "category": "airport",
+   "topic_ids": [
+    "longthanh",
+    "tet"
+   ],
+   "importance": 2,
+   "event_date": "2026-11-23",
+   "article_ids": [
+    "a34"
+   ],
+   "impact": "Biến số liên quan: tải của Tân Sơn Nhất dịp Tết, doanh thu dịch vụ hàng không của ACV."
+  },
+  {
+   "id": "ev29",
+   "title": "Vietjet bán vé Eco từ 0 đồng đến 28/02/2027, chặng về TP.HCM bay 14/01–06/02",
+   "summary": "Báo Giáo dục Việt Nam (02/12/2026): Vietjet bán vé hạng Eco từ 0 đồng (chưa gồm thuế, phí) đến hết 28/02/2027. Chiều đi từ Hà Nội, Đà Nẵng, Nha Trang, Đà Lạt, Phú Quốc về TP.HCM bay 14/01–06/02/2027; chiều về từ TP.HCM bay 08/02–28/02/2027. Mức ưu đãi áp theo từng đường bay, chiều bay và theo chỗ còn lại, tức tập trung vào chiều ngược hướng cao điểm.",
+   "new_information": "Vietjet kích cầu chiều bay trống bằng vé 0 đồng, trong khi chiều cao điểm vẫn tăng giá.",
+   "key_figures": [
+    "Vé Eco từ 0 đồng, chưa gồm thuế, phí",
+    "Bán đến hết 28/02/2027",
+    "Chiều đi bay 14/01–06/02/2027; chiều về bay 08/02–28/02/2027"
+   ],
+   "companies": [
+    "VJC"
+   ],
+   "segments": [
+    "Nội địa",
+    "Hãng bay"
+   ],
+   "category": "companies",
+   "topic_ids": [
+    "tet"
+   ],
+   "importance": 1,
+   "event_date": "2026-12-02",
+   "article_ids": [
+    "a35"
+   ],
+   "impact": "Biến số liên quan: hệ số sử dụng ghế chiều thấp điểm và doanh thu phụ trợ của VJC."
   }
  ],
  "topics": [
   {
    "id": "fuel",
    "title": "Giá nhiên liệu bay gấp đôi cùng kỳ",
-   "background": "Theo IATA, giá nhiên liệu bay bình quân toàn cầu tuần đến 9/10/2026 là 190,18 USD/thùng, tăng 111,2% so cùng kỳ; khu vực châu Á – Thái Bình Dương 175,44 USD/thùng (+102,1%). Giữa tháng 9, Jet A1 ở mức 184–188 USD/thùng, cao hơn khoảng 90% cùng kỳ; với Vietnam Airlines, mỗi 1 USD/thùng tăng thêm có thể làm chi phí tăng khoảng 300 tỷ đồng/năm. Đến giữa tháng 11, giá giao ngay khoảng 148 USD/thùng, giảm từ gần 180 USD cuối tháng 10, nhưng nhiên liệu vẫn chiếm khoảng 33% chi phí hãng bay châu Á – TBD. Nhà nước gia hạn thuế nhập khẩu 0% và thuế BVMT 0 đồng/lít với nhiên liệu bay đến hết 2026; ngày 19/11 Cục HK yêu cầu các hãng không để giá vé 'tăng nhanh, giảm chậm'.",
-   "next_check": "Theo dõi: bản tin giá nhiên liệu tuần của IATA, mức phụ thu và giá vé nội địa sau chỉ đạo ngày 19/11, quyết định về ưu đãi thuế nhiên liệu bay sau 31/12/2026, chi phí nhiên liệu quý 4 của HVN, VJC.",
+   "background": "Theo IATA, giá nhiên liệu bay bình quân toàn cầu tuần đến 9/10/2026 là 190,18 USD/thùng, tăng 111,2% so cùng kỳ; khu vực châu Á – Thái Bình Dương 175,44 USD/thùng (+102,1%). Giữa tháng 9, Jet A1 ở mức 184–188 USD/thùng, cao hơn khoảng 90% cùng kỳ; với Vietnam Airlines, mỗi 1 USD/thùng tăng thêm có thể làm chi phí tăng khoảng 300 tỷ đồng/năm. Đến giữa tháng 11, giá giao ngay khoảng 148 USD/thùng, giảm từ gần 180 USD cuối tháng 10, nhưng nhiên liệu vẫn chiếm khoảng 33% chi phí hãng bay châu Á – TBD. Nhà nước gia hạn thuế nhập khẩu 0% và thuế BVMT 0 đồng/lít với nhiên liệu bay đến hết 2026; ngày 19/11 Cục HK yêu cầu các hãng không để giá vé 'tăng nhanh, giảm chậm'. Tuần kết thúc 20/11, Jet A1 toàn cầu còn 154,76 USD/thùng (−8,9% so tuần trước; châu Á – TBD 145,10 USD/thùng) nhưng vé TP.HCM – Hà Nội ngày 15/12 vẫn cao hơn cùng kỳ 2025 khoảng 500.000–800.000 đồng (CafeF, 28/11).",
+   "next_check": "Theo dõi: bản tin giá nhiên liệu tuần của IATA, mức phụ thu và giá vé nội địa sau chỉ đạo ngày 19/11, quyết định về ưu đãi thuế nhiên liệu bay sau 31/12/2026, chi phí nhiên liệu quý 4 của HVN, VJC. Cập nhật 11/12/2026: theo dõi giá vé sau khi hãng mua nhiên liệu giá thấp hơn thấm vào chi phí.",
    "related_data": [
     "Bức tranh ngành › Nhiên liệu, tỷ giá",
     "#rf-q-fuel"
@@ -944,8 +1104,8 @@
   {
    "id": "longthanh",
    "title": "Long Thành không kịp hoàn thành trong 2026",
-   "background": "Đầu tháng 10/2026, Dự án thành phần 3 đạt gần 86% giá trị hợp đồng (gần 73.900 tỷ đồng) và ACV lên lịch 3 đợt thử nghiệm đến tháng 12. Ngày 30/10, Cục HK thông báo dự kiến khai thác từ 0h ngày 24/12/2026, tối đa khoảng 366 chuyến/tuần; giá dịch vụ hành khách 90.909 đồng/khách nội địa và 25 USD/khách quốc tế áp dụng cho vé xuất từ 01/10/2026. Ngày 25/11, khối lượng DATP3 đạt 88,63% (76.953,8 tỷ đồng), giải ngân 57%; ACV đánh giá không thể hoàn thành toàn bộ DATP3 trong năm 2026, nhà ga hành khách và nhà ga hàng hóa số 1 dự kiến hoàn thành hoặc chạy thử trong tháng 6/2027. Sân bay chỉ được khai thác khi đáp ứng đầy đủ điều kiện an toàn.",
-   "next_check": "Theo dõi: kết quả các đợt thử nghiệm, việc giữ hay lùi mốc khai thác 24/12/2026, kế hoạch chuyển chuyến từ Tân Sơn Nhất và giải ngân DATP3 của ACV.",
+   "background": "Đầu tháng 10/2026, Dự án thành phần 3 đạt gần 86% giá trị hợp đồng (gần 73.900 tỷ đồng) và ACV lên lịch 3 đợt thử nghiệm đến tháng 12. Ngày 30/10, Cục HK thông báo dự kiến khai thác từ 0h ngày 24/12/2026, tối đa khoảng 366 chuyến/tuần; giá dịch vụ hành khách 90.909 đồng/khách nội địa và 25 USD/khách quốc tế áp dụng cho vé xuất từ 01/10/2026. Ngày 25/11, khối lượng DATP3 đạt 88,63% (76.953,8 tỷ đồng), giải ngân 57%; ACV đánh giá không thể hoàn thành toàn bộ DATP3 trong năm 2026, nhà ga hành khách và nhà ga hàng hóa số 1 dự kiến hoàn thành hoặc chạy thử trong tháng 6/2027. Sân bay chỉ được khai thác khi đáp ứng đầy đủ điều kiện an toàn. Lịch bay giai đoạn đầu (ACV, 19/11): tối đa 226 chuyến/tuần đến 27/3/2027, nội địa tối đa 182 chuyến; Vietnam Airlines 28 chuyến/tuần nội địa và 44 chuyến/tuần quốc tế, Vietjet tối đa 154 chuyến/tuần; Vietravel Airlines cũng đăng ký, cao điểm Tết dự kiến 30–40 chuyến/ngày.",
+   "next_check": "Theo dõi: kết quả các đợt thử nghiệm, việc giữ hay lùi mốc khai thác 24/12/2026, kế hoạch chuyển chuyến từ Tân Sơn Nhất và giải ngân DATP3 của ACV. Cập nhật 11/12/2026: lịch bay chính thức công bố đầu tháng 12 và số chuyến thực tế sau 24/12.",
    "related_data": [
     "Bức tranh ngành › Tiến độ Long Thành",
     "#rf-q-lt"
@@ -974,8 +1134,8 @@
   {
    "id": "tet",
    "title": "Cao điểm Tết 2027: nguồn cung tăng, giá vé vẫn tăng",
-   "background": "Vietnam Airlines Group mở bán gần 3,7 triệu chỗ cho giai đoạn 22/1–20/2/2027, tăng 11% so với Tết 2026; Vietjet mở bán 3,1 triệu vé, tăng 6%. Tổng cộng gần 6,8 triệu vé, chỗ đã mở bán nhưng giá từ TP.HCM đi miền Bắc, miền Trung tăng 10–20% sau hai tháng; vé thấp nhất TP.HCM – Hà Nội ngày 28 Tết của Vietjet khoảng 3,2 triệu đồng, Vietnam Airlines khoảng 3,7 triệu đồng. Lịch bay nội địa mùa Đông 2026 có 4.182 chuyến/tuần, tăng 202 chuyến; ngày 19/11, Cục HK yêu cầu các hãng giữ giá vé phổ thông cơ bản trong mức tối đa và không để giá 'tăng nhanh, giảm chậm'.",
-   "next_check": "Theo dõi: kế hoạch tăng chuyến, tăng tàu bay dịp Tết của Cục HK và các hãng, giá vé chặng trục sau khi giá nhiên liệu giảm.",
+   "background": "Vietnam Airlines Group mở bán gần 3,7 triệu chỗ cho giai đoạn 22/1–20/2/2027, tăng 11% so với Tết 2026; Vietjet mở bán 3,1 triệu vé, tăng 6%. Tổng cộng gần 6,8 triệu vé, chỗ đã mở bán nhưng giá từ TP.HCM đi miền Bắc, miền Trung tăng 10–20% sau hai tháng; vé thấp nhất TP.HCM – Hà Nội ngày 28 Tết của Vietjet khoảng 3,2 triệu đồng, Vietnam Airlines khoảng 3,7 triệu đồng. Lịch bay nội địa mùa Đông 2026 có 4.182 chuyến/tuần, tăng 202 chuyến; ngày 19/11, Cục HK yêu cầu các hãng giữ giá vé phổ thông cơ bản trong mức tối đa và không để giá 'tăng nhanh, giảm chậm'. Từ 02/12/2026 Vietjet bán vé Eco từ 0 đồng (chưa gồm thuế, phí) đến 28/02/2027 cho chiều bay ngược hướng cao điểm; nhóm Vietnam Airlines có khoảng 3,7 triệu chỗ nội địa Tết, Vietjet mở bán sớm khoảng 3,1 triệu vé.",
+   "next_check": "Theo dõi: kế hoạch tăng chuyến, tăng tàu bay dịp Tết của Cục HK và các hãng, giá vé chặng trục sau khi giá nhiên liệu giảm. Cập nhật 11/12/2026: giá vé chặng trục thực tế tuần 4/2–10/2/2027 và hệ số sử dụng ghế quý 1/2027.",
    "related_data": [
     "Bức tranh ngành › Lịch bay",
     "#rf-q-sched"

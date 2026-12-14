@@ -40,7 +40,7 @@
     }
     var keys = pick(D, mode, i, n), cache = {};
     var perWeek = hist === 'Current' ? function () { return keys; } : function (w) { return cache[w] || (cache[w] = pick(D, mode, w, n)); };
-    var note = hist === 'Current' ? 'Current ' + mode + ' History: nhóm ' + mode + ' hiện tại vẽ ngược lịch sử (thiên lệch survivor, chỉ để mô tả).' : 'Historical ' + mode + ': nhóm được chọn lại tại từng tuần theo thông tin đến thời điểm đó.';
+    var note = hist === 'Current' ? 'Lịch sử nhóm ' + mode + ' hiện tại: nhóm ' + mode + ' hiện tại vẽ ngược lịch sử (thiên lệch survivor, chỉ để mô tả).' : 'Historical ' + mode + ': nhóm được chọn lại tại từng tuần theo thông tin đến thời điểm đó.';
     return {keys: keys, weekIdx: i, perWeek: perWeek, history: hist, note: note};
   }
   function currentSelection(D) {
@@ -49,7 +49,7 @@
 
   /* ---- DOM ---- */
   var LAB = {timeRange: 'Khung thời gian', rsWindow: 'Cửa sổ RS', smoothing: 'Làm mượt', metricMode: 'Chuẩn hóa', sectorMode: 'Chọn ngành', rawOverlay: 'Đường raw mờ'};
-  var VN = {Leaders: 'Dẫn đầu', Laggards: 'Tụt hậu', Improving: 'Cải thiện', Deteriorating: 'Xấu đi', Custom: 'Tùy chọn', Historical: 'Lịch sử theo tuần', Current: 'Nhóm hiện tại', Off: 'Tắt', On: 'Bật', Composite: 'Tổng hợp (4/13/26 tuần)', Raw: 'Số gốc', 'Z-score': 'Điểm chuẩn hóa (Z)', Percentile: 'Phân vị', Rank: 'Hạng'};
+  var VN = {Leaders: 'Dẫn đầu', Laggards: 'Tụt hậu', Improving: 'RS cải thiện', Deteriorating: 'RS xấu đi', Custom: 'Tùy chọn', Historical: 'Lịch sử theo tuần', Current: 'Nhóm hiện tại', Off: 'Tắt', On: 'Bật', Composite: 'Tổng hợp (4/13/26 tuần)', Raw: 'Số gốc', 'Z-score': 'Điểm chuẩn hóa (Z)', Percentile: 'Phân vị', Rank: 'Hạng'};
   function seg(id, key, S) {
     return '<div class="f" data-x="' + key + '"><span>' + LAB[key] + '</span><div class="seg" id="' + id + '" role="group" aria-label="' + LAB[key] + '">' + S.OPTIONS[key].map(function (v) { return '<button type="button" data-k="' + key + '" data-v="' + esc(v) + '" aria-pressed="' + (S.get(key) === v) + '">' + esc(VN[v] || v) + '</button>'; }).join('') + '</div></div>';
   }

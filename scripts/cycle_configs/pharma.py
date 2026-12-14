@@ -1,8 +1,8 @@
 """Cấu hình Chu kỳ ngành Dược & y tế (chế độ momentum). Builder: scripts/sector_cycle_build.py pharma. Hợp đồng: data/cycle/SCHEMA.md.
 
 Chuỗi kinh tế: dân số già + thu nhập + độ phủ BHYT (~99 triệu người) -> lượt khám chữa bệnh, đơn thuốc (kênh ETC đấu thầu bệnh viện, OTC nhà thuốc)
--> sản lượng sản xuất thuốc (IIP) và giá bán bị quản lý (thầu, kê khai; CPI y tế chỉ là proxy) -> chi phí đầu vào (API/tá dược nhập ~80-90%,
-phần lớn từ Trung Quốc, Ấn Độ; USD/VND) -> biên gộp -> LNST.
+-> sản lượng sản xuất thuốc (IIP) và giá bán bị quản lý (thầu, kê khai; CPI y tế chỉ là proxy) -> chi phí đầu vào (API/tá dược nhập,
+phần lớn từ Trung Quốc, Ấn Độ; USD/VND; tỷ lệ API trong giá vốn chưa có số trong repo) -> biên gộp -> LNST.
 Dược là nhu cầu thiết yếu, giá bị quản lý: chu kỳ kinh doanh yếu; biến động doanh thu/lợi nhuận đến từ lịch thầu, giá API/tỷ giá, đợt dịch.
 Vì vậy dùng chế độ `momentum` (tăng tốc / ổn định / chậm lại), không ép 4 pha.
 Chuỗi điều khiển (op) = chỉ số liên hoàn IIP sản xuất thuốc, hóa dược và dược liệu (NSO) dựng từ yoy; xem RESEARCH.md phần "Quyết định".
@@ -87,6 +87,15 @@ def op_iip_index():
     return out
 
 
+def ind_cpi_health_yoy():
+    """CPI thuốc và dịch vụ y tế (NSO) giữ nguyên số; gắn cờ bước nhảy 2025-01 (5,32% -> 14,14%) do biểu giá dịch vụ khám chữa bệnh, không phải giá thuốc."""
+    out = _series('cpi_health_yoy')
+    for r in out:
+        if r['p'] == '2025-01':
+            r['flag'] = 'Bước nhảy 5,3% -> 14,1% do điều chỉnh biểu giá dịch vụ y tế (và đổi kỳ gốc), không phải giá thuốc; giữ nguyên số'
+    return out
+
+
 def ind_iip_yoy():
     return _series('iip_pharma_yoy', tag=True)
 
@@ -146,46 +155,58 @@ CONFIG = {
     },
     'view_order': ['all'],
     'indicators': [
-        {'id': 'iip_pharma_yoy', 'label': 'IIP sản xuất thuốc (tháng, so cùng tháng năm trước)', 'unit': '% so cùng kỳ', 'freq': 'M', 'role': 'coincident',
+        {'id': 'iip_pharma_yoy',
+         'source_chart': [{'el': 'pm-duoc-m-131', 'block': 'duoc-m-131', 'tab': 'mt2', 'sub': 'of-mt2-all', 'label': 'IIP sản xuất thuốc (Toàn ngành)'}, {'el': 'duoc-p-iip-host', 'block': 'duoc-p-iip', 'tab': 'mt2', 'sub': 'of-mt2-mfg', 'label': 'IIP sản xuất thuốc (Sản xuất dược)'}],
+         'transform_note': 'Chart gốc vẽ yoy tháng (%); chu kỳ dùng đúng yoy tháng làm chỉ báo (level) và dựng chỉ số liên hoàn từ cùng chuỗi cho chuỗi điều khiển g3. Tháng 2026-10 có hai bản (43,3 ở sub-tab Sản xuất dược, 49,6 ở Toàn ngành); chu kỳ dùng 49,6.', 'label': 'IIP sản xuất thuốc (tháng, so cùng tháng năm trước)', 'unit': '% so cùng kỳ', 'freq': 'M', 'role': 'coincident',
          'direction': 1, 'transform': 'level', 'season': False, 'views': ['all'], 'status': 'actual', 'known_lag_days': 7, 'lag_range': [0, 3],
          'adapter': ser('iip_pharma_yoy', True), 'source': 'Cục Thống kê (NSO) báo cáo kinh tế - xã hội tháng', 'source_url': None,
          'note': 'Đã là yoy nên không chuẩn hóa mùa vụ; tháng đơn nhiễu (Tết, Covid, hiệu ứng nền) - dùng chỉ số liên hoàn và g3 làm chuỗi điều khiển. ' + VINTAGE},
-        {'id': 'import_api_usd', 'label': 'Nhập khẩu nguyên phụ liệu dược phẩm (API/tá dược)', 'unit': 'triệu USD/tháng', 'freq': 'M', 'role': 'leading',
+        {'id': 'import_api_usd',
+         'source_chart': {'el': 'duoc-p-api-host', 'block': 'duoc-p-api', 'dynamic': True, 'tab': 'mt2', 'sub': 'of-mt2-mfg', 'label': 'Kim ngạch nhập nguyên phụ liệu dược'},
+         'transform_note': 'Chart gốc là kim ngạch triệu USD theo tháng (khớp 107/107 tháng với chuỗi chu kỳ); chu kỳ dùng yoy 3 tháng (yoy3m) của cùng kim ngạch. Chart Toàn ngành (pm-duoc-m-142) là vintage Hải quan khác, lệch 27/94 tháng nên không dùng làm chart gốc.', 'label': 'Nhập khẩu nguyên phụ liệu dược phẩm (API/tá dược)', 'unit': 'triệu USD/tháng', 'freq': 'M', 'role': 'leading',
          'direction': 1, 'transform': 'yoy3m', 'season': True, 'views': ['all'], 'status': 'actual', 'known_lag_days': 15, 'lag_range': [0, 6],
-         'adapter': ser('import_api_usd'), 'source': 'Tổng cục Hải quan qua WiData', 'source_url': None,
-         'note': 'Giả thuyết: nhập API tăng = đặt hàng sản xuất tăng, dẫn sản lượng 1-3 tháng; là giá trị tiền nên gồm cả giá API/tỷ giá. Nhãn dẫn dắt chỉ là giả thuyết; kết luận lấy từ kiểm định lag.'},
-        {'id': 'import_api_china_share', 'label': 'Tỷ trọng Trung Quốc trong nhập API', 'unit': '%', 'freq': 'M', 'role': 'leading',
+         'adapter': ser('import_api_usd'), 'source': 'Cục Hải quan (bản công bố hằng tháng; tháng chưa có lấy từ WiData)', 'source_url': None,
+         'note': 'Giả thuyết: nhập API tăng = đặt hàng sản xuất tăng, dẫn sản lượng 1-3 tháng; là giá trị tiền nên gồm cả giá API/tỷ giá. Nhãn dẫn dắt chỉ là giả thuyết chưa được kiểm định ủng hộ (0/17 cặp supported; tương quan với tăng trưởng 3 tháng IIP ở lag 1-3 quanh -0,05 đến -0,07); kết luận lấy từ kiểm định lag.'},
+        {'id': 'import_api_china_share',
+         'source_chart': {'el': 'duoc-p-origin-host', 'block': 'duoc-p-origin', 'dynamic': True, 'tab': 'mt2', 'sub': 'of-mt2-mfg', 'label': 'Cơ cấu nhập nguyên phụ liệu theo nước (chế độ Tỷ trọng)'},
+         'transform_note': 'Chart gốc có chế độ tỷ trọng Trung Quốc/Ấn Độ/khác theo tháng; chu kỳ dùng đúng tỷ trọng Trung Quốc (mức, không biến đổi).', 'label': 'Tỷ trọng Trung Quốc trong nhập API', 'unit': '%', 'freq': 'M', 'role': 'leading',
          'direction': -1, 'targets': ['npat_yoy', 'gm_chg'], 'transform': 'level', 'season': False, 'views': ['all'], 'status': 'proxy', 'known_lag_days': 15,
          'lag_range': [0, 6], 'adapter': ser('import_api_china_share'),
          'formula': 'nhập API từ Trung Quốc / (Trung Quốc + Ấn Độ + khác) x 100; chỉ tính tháng đủ 3 số, loại tháng "khác" <= 1 triệu USD (nghi lỗi trừ)',
          'source': 'Tổng cục Hải quan qua WiData (bảng 63 và 64)', 'source_url': None,
          'note': 'Rủi ro tập trung nguồn cung đầu vào: tỷ trọng cao = dễ tăng giá/đứt chuỗi cung ứng, nén biên. Chỉ kiểm với LNST và biên.'},
-        {'id': 'import_drugs_usd', 'label': 'Nhập khẩu dược phẩm (thành phẩm)', 'unit': 'triệu USD/tháng', 'freq': 'M', 'role': 'coincident',
+        {'id': 'import_drugs_usd',
+         'source_chart': [{'el': 'pm-duoc-m-141', 'block': 'duoc-m-141', 'tab': 'mt2', 'sub': 'of-mt2-all', 'label': 'Nhập khẩu dược phẩm thành phẩm (Toàn ngành)'}, {'el': 'duoc-p-drugs-host', 'block': 'duoc-p-drugs', 'tab': 'mt2', 'sub': 'of-mt2-mfg', 'label': 'Nhập khẩu dược phẩm thành phẩm (Sản xuất dược)'}],
+         'transform_note': 'Chart gốc là kim ngạch triệu USD theo tháng; chu kỳ dùng yoy 3 tháng (yoy3m). Hai chart lệch nhỏ ở 3 tháng.', 'label': 'Nhập khẩu dược phẩm (thành phẩm)', 'unit': 'triệu USD/tháng', 'freq': 'M', 'role': 'coincident',
          'direction': -1, 'transform': 'yoy3m', 'season': True, 'views': ['all'], 'status': 'actual', 'known_lag_days': 15, 'lag_range': [0, 3],
          'adapter': ser('import_drugs_usd'), 'source': 'Tổng cục Hải quan', 'source_url': None,
          'note': 'Giả thuyết: thuốc ngoại (nhóm 1-2, kênh ETC) cạnh tranh thuốc nội nên chiều tác động lên doanh nghiệp nội là âm; chiều chưa chắc (cũng phản ánh nhu cầu thuốc đặc trị) - để kiểm định quyết định.'},
-        {'id': 'cpi_health_yoy', 'label': 'CPI thuốc và dịch vụ y tế (so cùng kỳ)', 'unit': '% so cùng kỳ', 'freq': 'M', 'role': 'coincident',
+        {'id': 'cpi_health_yoy',
+         'source_chart': {'el': 'pm-duoc-m-151', 'block': 'duoc-m-151', 'tab': 'mt2', 'sub': 'of-mt2-all', 'label': 'Động lượng ngành (hàng CPI y tế trong bản đồ nhiệt)'},
+         'transform_note': 'Chart gốc là hàng thứ 4 của bản đồ nhiệt yoy theo tháng (không có chart đường riêng); chu kỳ dùng cùng yoy, không biến đổi. Màu bản đồ nhiệt bão hòa ở 40%.', 'label': 'CPI thuốc và dịch vụ y tế (so cùng kỳ)', 'unit': '% so cùng kỳ', 'freq': 'M', 'role': 'coincident',
          'direction': 1, 'transform': 'level', 'season': False, 'views': ['all'], 'status': 'proxy', 'known_lag_days': 7, 'lag_range': [0, 3],
-         'adapter': ser('cpi_health_yoy'), 'formula': 'CPI nhóm thuốc và dịch vụ y tế so cùng kỳ (NSO) làm proxy giá bán; gồm cả giá dịch vụ khám chữa bệnh, không phải giá xuất xưởng',
+         'adapter': ind_cpi_health_yoy, 'formula': 'CPI nhóm thuốc và dịch vụ y tế so cùng kỳ (NSO) làm proxy giá bán; gồm cả giá dịch vụ khám chữa bệnh, không phải giá xuất xưởng',
          'source': 'Cục Thống kê (NSO) báo cáo kinh tế - xã hội tháng', 'source_url': None,
-         'note': 'Giá thuốc bị quản lý nên ASP ít biến động; đây chỉ là proxy giá bán lẻ nhóm y tế.'},
-        {'id': 'bhyt_kcb_visits_yoy', 'label': 'Lượt KCB BHYT lũy kế so cùng mốc năm trước', 'unit': '% so cùng mốc', 'freq': 'M', 'role': 'coincident',
+         'note': 'Giá thuốc bị quản lý nên ASP ít biến động; đây chỉ là proxy giá bán lẻ nhóm y tế. Bước nhảy 2025-01 (5,3% -> 14,1%) do biểu giá dịch vụ khám chữa bệnh/đổi kỳ gốc, không phải giá thuốc; hướng tác động lên LNST/biên không được kiểm định ủng hộ.'},
+        {'id': 'bhyt_kcb_visits_yoy',
+         'source_chart': {'block': 'duoc-s-504', 'tab': 'mt2', 'sub': 'of-mt2-social', 'label': 'Lượt khám chữa bệnh BHYT'},
+         'transform_note': 'Chart gốc vẽ số lượt (triệu); chu kỳ tính yoy lũy kế cùng mốc từ các cặp mốc có cả hai năm (8 điểm); chart không hiển thị yoy này.', 'label': 'Lượt KCB BHYT lũy kế so cùng mốc năm trước', 'unit': '% so cùng mốc', 'freq': 'M', 'role': 'coincident',
          'direction': 1, 'transform': 'level', 'season': False, 'views': ['all'], 'status': 'partial', 'known_lag_days': 15, 'lag_range': [0, 3],
          'adapter': ind_kcb_visits_yoy,
          'formula': 'lượt KCB BHYT lũy kế từ 1/1 đến cuối tháng p / lượt cùng mốc năm trước - 1 (chỉ khi có cả hai mốc); known = max known hai mốc',
          'source': 'BHXH Việt Nam (giao ban) qua Bộ Tài chính/báo chí', 'source_url': None,
-         'note': 'Mốc thưa, chép tay từ báo chí; một số số "trên/hơn" (cận dưới) và sơ bộ - đánh dấu từng dòng. Chỉ so cùng mốc, không nội suy tháng thiếu. Quá ngắn để kiểm định.'},
+         'note': 'Mốc thưa, chép tay từ báo chí; một số số "trên/hơn" (cận dưới) và sơ bộ - đánh dấu từng dòng. Chỉ so cùng mốc, không nội suy tháng thiếu. Quá ngắn để kiểm định (n = 4-5, insufficient): chỉ để tham khảo; điểm 2026-11 lấy số Bộ Tài chính, khác cơ quan với các điểm BHXH.'},
     ],
     'drivers': [
         {'id': 'd_econ', 'stage': 'economic', 'label': 'Dân số già, thu nhập, độ phủ BHYT', 'text': 'Nhu cầu thuốc và dịch vụ y tế tăng cấu trúc theo dân số già và BHYT phủ ~99 triệu người; quỹ BHYT trả qua bệnh viện (ETC), người dân tự chi (OTC).',
          'indicators': ['bhyt_kcb_visits_yoy']},
-        {'id': 'd_volume', 'stage': 'volume', 'label': 'Sản lượng sản xuất thuốc', 'text': 'Sản lượng generic nội địa (IIP), nhập API đặt hàng trước 1-3 tháng; thầu bệnh viện làm doanh thu dao động theo quý.',
+        {'id': 'd_volume', 'stage': 'volume', 'label': 'Sản lượng sản xuất thuốc', 'text': 'Sản lượng generic nội địa (IIP); nhập API có thể là đặt hàng trước 1-3 tháng (giả thuyết, kiểm định lag chưa ủng hộ); thầu bệnh viện làm doanh thu dao động theo quý.',
          'indicators': ['iip_pharma_yoy', 'import_api_usd']},
         {'id': 'd_price', 'stage': 'price', 'label': 'Giá bán bị quản lý', 'text': 'Giá thầu/kê khai ít biến động; thuốc ngoại nhập khẩu cạnh tranh nhóm 1-2; CPI y tế chỉ là proxy.',
          'indicators': ['cpi_health_yoy', 'import_drugs_usd']},
-        {'id': 'd_cost', 'stage': 'cost', 'label': 'API và tỷ giá', 'text': 'API nhập ~80-90%, chủ yếu từ Trung Quốc và Ấn Độ; tỷ trọng nguồn Trung Quốc cao là rủi ro giá và chuỗi cung ứng.',
-         'indicators': ['import_api_china_share', 'import_api_usd']},
-        {'id': 'd_margin', 'stage': 'margin', 'label': 'Biên gộp', 'text': 'Biên generic 40-50%; ETC thấp hơn OTC; giá API và cơ cấu kênh quyết định biên.', 'indicators': ['import_api_china_share']},
+        {'id': 'd_cost', 'stage': 'cost', 'label': 'API và tỷ giá', 'text': 'Nguyên phụ liệu nhập chủ yếu từ Trung Quốc và Ấn Độ (tỷ lệ API trong giá vốn chưa có số trong repo; kim ngạch nhập không phải đơn giá); tỷ trọng nguồn Trung Quốc cao là rủi ro giá và chuỗi cung ứng.',
+         'indicators': ['import_api_china_share']},
+        {'id': 'd_margin', 'stage': 'margin', 'label': 'Biên gộp', 'text': 'Biên gộp 6 mã sản xuất theo BCTC (xem chart biên gộp ở Tài chính ngành); giá API, tỷ giá và cơ cấu kênh ETC/OTC là yếu tố giả định, chưa có chuỗi đơn giá hay doanh thu theo kênh để kiểm.', 'indicators': ['import_api_china_share']},
         {'id': 'd_earn', 'stage': 'earnings', 'label': 'Doanh thu và LNST', 'text': 'Doanh thu tăng khá đều; LNST nhạy với biên, chi phí bán hàng và lịch thầu.', 'indicators': []},
     ],
     'validation': {'targets': T, 'min_n': 16, 'lag_range': [0, 6], 'seed': 7},

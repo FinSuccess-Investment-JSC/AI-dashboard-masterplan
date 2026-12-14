@@ -23,6 +23,13 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C = D.companies.map(c => ({...c, color: c.n_ctck >= 2 ? GCOL[c.group] || GREY : GREY}));
 const cov = C.filter(c => c.consensus && fin(c.upside));
 const S = D.sector;
+/* LNST cổ đông mẹ lũy kế năm của kỳ BCTC mới nhất (power-financials) để gắn cờ dự phóng cả năm đã bị vượt (không loại số). */
+const FIN = window.POWER_FIN, FQ = FIN?.periods?.at(-1) || '', FYR = FQ.slice(0, 4), FQN = +FQ.slice(-1) || 0;
+const ytd = tk => { const a = FIN?.data?.[tk]?.npat_parent; if (!a || !FIN.periods) return null; let t = 0, n = 0; FIN.periods.forEach((p, i) => { if (p.slice(0, 4) === FYR && fin(a[i])) { t += a[i]; n++; } }); return n === FQN && n > 0 ? t : null; };
+const YT = FQN ? (FQN === 4 ? 'cả năm' : FQN * 3 + 'T') + '/' + FYR : '';
+C.forEach(c => { c.ytd = ytd(c.ticker); c.stale = fin(c.ytd) && fin(c.lnst26f) && c.ytd >= c.lnst26f; });
+const staleN = C.filter(c => c.stale).length;
+const peNote = c => c.stale ? `Dự phóng có thể lỗi thời: LNST mẹ ${YT} thực tế ${nf(c.ytd, 0)} tỷ ≥ dự phóng cả năm` : c.n_lnst < 2 ? 'Chỉ 1 CTCK có LNST dự phóng' : '';
 const SRC = `Nguồn: WiData · báo cáo của CTCK (đến ${dmy(D.as_of)}); giá, P/E, P/B theo phiên ${dmy(D.valuation_date)}; định giá tự tính`;
 const font = {family: 'Inter, system-ui, sans-serif', size: 11};
 const AX = {ticks: {font, color: '#7a8399'}, grid: {color: '#eceff5'}, border: {display: false}};
@@ -49,7 +56,7 @@ function mount(body) {
     <div class="pc-kpis">
       ${kpi('Mã có ≥ 2 CTCK định giá', String(cov.length), `trên ${nTarget} mã có giá mục tiêu · ${C.length} mã theo dõi`)}
       ${kpi('Upside trung vị', sg(upM, 1, '%'), 'mã có ≥ 2 giá mục tiêu', upM > 0 ? 'up' : upM < 0 ? 'dn' : '')}
-      ${kpi('P/E fwd 2026 trung vị', xm(peF, 1), `P/E TTM ngành ${xm(S.pe_ttm, 1)}`)}
+      ${kpi('P/E fwd 2026 trung vị', xm(peF, 1), `P/E TTM ngành ${xm(S.pe_ttm, 1)}${staleN ? ` · ${staleN} mã có LNST ${YT} ≥ dự phóng cả năm (xem bảng)` : ''}`)}
       ${kpi('P/B tại giá mục tiêu trung vị', xm(pbT), `P/B hiện tại trung vị ${xm(pbN)} · ngành ${xm(S.pb_now)}`)}
       ${kpi('Khuyến nghị', `${recAll.mua} MUA`, `${recAll.tl} trung lập · ${recAll.ban} bán (theo CTCK)`)}
     </div>
@@ -77,6 +84,8 @@ function mount(body) {
       <p>Mã "đủ đồng thuận" khi có từ ${D.min_ctck} CTCK cùng có GMT; mã chỉ 1 CTCK vẫn hiện nhưng tô xám và không vào số trung vị. Upside = GMT trung vị ÷ giá đóng cửa − 1. P/B tại GMT = P/B hiện tại × GMT ÷ giá. P/E forward 2026 = vốn hóa ÷ LNST 2026 dự phóng trung vị.</p>
       <p>P/B ngành = P/B gộp 18 doanh nghiệp, quyền số là vốn chủ sở hữu hiện tại suy từ vốn hóa ÷ P/B; tuần nào doanh nghiệp chưa niêm yết thì bỏ khỏi tuần đó. P/E TTM ngành = tổng vốn hóa ÷ tổng lợi nhuận TTM của các mã có lãi. Đầu mút nét đứt ở chart đầu là P/B gộp tại GMT của ${S.covered_n} mã đủ đồng thuận (${nf(S.covered_cap_pct, 0)}% vốn hóa), P/B hiện tại của cùng nhóm là ${xm(S.pb_now_covered)}.</p>
       <p>Kế hoạch LNST 2026 lấy từ tài liệu đại hội cổ đông và báo cáo thường niên do WiData tổng hợp; doanh nghiệp không có số thì để N/A. Phần lớn mã chỉ có 1–3 CTCK nên trung vị nhạy với từng báo cáo.</p>
+      <p>Dấu * ở cột P/E fwd: dự phóng LNST cả năm đã thấp hơn hoặc bằng LNST cổ đông mẹ lũy kế thực tế của kỳ BCTC mới nhất (power-financials), hoặc chỉ có 1 CTCK dự phóng; P/E forward của mã đó chưa phản ánh kết quả mới. Số vẫn được giữ nguyên.</p>
+      <p>Rổ 18 mã ở đây (và ở tab Tài chính) gồm GEX (đa ngành) và TV2 (xây lắp), chưa gồm PGV và DTK; tab Chu kỳ ngành dùng rổ 18 mã khác (có PGV, DTK; không có TV2, GEX) và tab định giá lịch sử dùng một rổ riêng (có cả công ty mẹ lẫn công ty con), nên P/E tổng hợp giữa các tab không so trực tiếp được.</p>
     </div></details>`;
   body.append(root);
   fillTable(root);
@@ -93,7 +102,7 @@ function fillTable(root) {
       <td>${c.n_ctck || '—'}</td><td>${c.rec.mua + c.rec.trung_lap + c.rec.ban ? `${c.rec.mua} / ${c.rec.trung_lap} / ${c.rec.ban}` : '—'}</td>
       <td>${fin(c.gmt) ? nf(c.gmt * 1000, 0) : '—'}</td><td>${fin(c.gmt_low) ? `${nf(c.gmt_low * 1000, 0)} – ${nf(c.gmt_high * 1000, 0)}` : '—'}</td><td>${fin(c.close) ? nf(c.close * 1000, 0) : '—'}</td>
       <td class="${c.upside > 0 ? 'up' : c.upside < 0 ? 'dn' : ''}">${fin(c.upside) ? sg(c.upside, 1, '%') : '—'}</td><td>${fin(c.pb) ? xm(c.pb) : '—'}</td><td>${fin(c.pb_target) ? xm(c.pb_target) : '—'}</td>
-      <td>${fin(c.lnst26f) ? nf(c.lnst26f, 0) : '—'}</td><td>${fin(c.plan_lnst26) ? nf(c.plan_lnst26, 0) : '—'}</td><td>${fin(c.pe_fwd) ? xm(c.pe_fwd, 1) : '—'}</td>
+      <td>${fin(c.lnst26f) ? nf(c.lnst26f, 0) : '—'}</td><td>${fin(c.plan_lnst26) ? nf(c.plan_lnst26, 0) : '—'}</td><td${peNote(c) ? ` title="${esc(peNote(c))}"` : ''}>${fin(c.pe_fwd) ? xm(c.pe_fwd, 1) + (peNote(c) ? ' *' : '') : '—'}</td>
       <td>${r ? `${esc(r.ctck)} · ${dmy(r.date)}` : 'Chưa có'}</td></tr>${sub}`;
   }).join('');
   tb.querySelectorAll('.pc-more').forEach(b => b.addEventListener('click', () => { const row = b.closest('tr').nextElementSibling, on = row.hidden; row.hidden = !on; b.setAttribute('aria-expanded', String(on)); b.textContent = (on ? '▾ ' : '▸ ') + b.textContent.slice(2); }));
@@ -129,7 +138,7 @@ function build(root) {
   // P/E forward
   const pf = C.filter(c => fin(c.pe_fwd)).sort((a, b) => a.pe_fwd - b.pe_fwd);
   hbar(root, 'dien-cs-pefwd', pf.map(c => ({...c, n_ctck: c.n_lnst, color: c.n_lnst >= 2 ? GCOL[c.group] : GREY})), {n: true, value: r => r.pe_fwd, label: i => xm(pf[i].pe_fwd, 1), tick: v => v + 'x', unit: 'lần', min: 0, max: Math.max(...pf.map(r => r.pe_fwd), S.pe_ttm || 0) * 1.12,
-    vlines: [{v: S.pe_ttm, color: REDL, t: `P/E TTM ngành ${xm(S.pe_ttm, 1)}`}], tip: r => [`P/E forward 2026 ${xm(r.pe_fwd, 1)}`, `LNST 2026F trung vị ${nf(r.lnst26f, 0)} tỷ (${r.n_lnst} CTCK)`, `P/E TTM ${xm(r.pe, 1)}`]});
+    vlines: [{v: S.pe_ttm, color: REDL, t: `P/E TTM ngành ${xm(S.pe_ttm, 1)}`}], tip: r => [`P/E forward 2026 ${xm(r.pe_fwd, 1)}`, `LNST 2026F trung vị ${nf(r.lnst26f, 0)} tỷ (${r.n_lnst} CTCK)`, `P/E TTM ${xm(r.pe, 1)}`, ...(peNote(r) ? [peNote(r)] : [])]});
   // P/B hiện tại so với tại GMT
   const pb = C.filter(c => fin(c.pb)).sort((a, b) => (fin(a.pb_target) ? a.pb_target : -1) - (fin(b.pb_target) ? b.pb_target : -1) || a.pb - b.pb).reverse();
   hbar(root, 'dien-cs-pbtarget', pb, {n: false, value: r => r.pb, color: r => r.n_ctck >= 2 ? GCOL[r.group] : GREY, label: i => xm(pb[i].pb), tick: v => v + 'x', unit: 'lần', min: 0, max: Math.max(...pb.map(r => r.pb_target || r.pb)) * 1.15,
@@ -188,7 +197,7 @@ function buildLnst(root) {
   const rows = C.filter(c => fin(c.lnst26f) || fin(c.plan_lnst26)).sort((a, b) => (b.lnst26f ?? b.plan_lnst26) - (a.lnst26f ?? a.plan_lnst26));
   const mx = Math.max(...rows.flatMap(r => [r.lnst26f, r.plan_lnst26]).filter(fin));
   hbar(root, 'dien-cs-lnst', rows.map(r => ({...r, n_ctck: r.n_lnst, color: r.n_lnst >= 2 ? GCOL[r.group] : GREY})), {n: true, value: r => r.lnst26f, label: i => fin(rows[i].lnst26f) ? nf(rows[i].lnst26f, 0) : null, tick: v => nf(v, 0), unit: 'tỷ đồng', min: 0, max: mx * 1.18,
-    marks: [{values: rows.map(r => r.plan_lnst26), color: GOLD}], tip: r => [`LNST 2026F trung vị ${fin(r.lnst26f) ? nf(r.lnst26f, 0) + ' tỷ (' + r.n_lnst + ' CTCK)' : 'N/A'}`, `Kế hoạch ĐHĐCĐ ${fin(r.plan_lnst26) ? nf(r.plan_lnst26, 0) + ' tỷ' : 'N/A'}`]});
+    marks: [{values: rows.map(r => r.plan_lnst26), color: GOLD}], tip: r => [`LNST 2026F trung vị ${fin(r.lnst26f) ? nf(r.lnst26f, 0) + ' tỷ (' + r.n_lnst + ' CTCK)' : 'N/A'}`, `Kế hoạch ĐHĐCĐ ${fin(r.plan_lnst26) ? nf(r.plan_lnst26, 0) + ' tỷ' : 'N/A'}`, ...(fin(r.ytd) ? [`LNST mẹ ${YT} thực tế ${nf(r.ytd, 0)} tỷ`] : []), ...(r.stale ? ['Dự phóng có thể lỗi thời (đã bị lũy kế vượt)'] : [])]});
   const lg = root.querySelector('[data-block-id="dien-cs-lnst"] .pc-lg');
   lg.innerHTML = `<span><i style="background:#8a8fc4"></i>LNST 2026 dự phóng trung vị</span><span><i class="pc-ring" style="border-color:${GOLD}"></i>Kế hoạch ĐHĐCĐ</span>`;
 }

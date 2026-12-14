@@ -191,7 +191,7 @@ const agg = (m, mode, M0) => {  // trả về {cats, v}
 };
 function chart21() {
   const c = mk({id: 'pb-all-21', q: 'Nguồn cung phân bón nội địa đang tăng hay giảm so với nhu cầu biểu kiến?', src: `${SRC.nso} (sản lượng urê, NPK); ${SRC.hq} (nhập, xuất khẩu); tự tính`, span: 12,
-    note: 'Tiêu thụ biểu kiến = sản xuất + nhập khẩu − xuất khẩu, chưa trừ tồn kho. Sản xuất chỉ có urê và NPK, nhập khẩu gồm cả nguyên liệu làm NPK nên đây chỉ là proxy. Hải quan từ 01/2019.' + (MISS.length ? ` Thiếu nhập khẩu ${MISS.map(mL).join(', ')}, nên YTD có tháng này không tính được.` : '')});
+    note: 'Tiêu thụ biểu kiến = sản xuất + nhập khẩu − xuất khẩu, chưa trừ tồn kho. Sản xuất chỉ có urê và NPK, nhập khẩu gồm cả nguyên liệu làm NPK nên đây chỉ là proxy. Urê dùng làm nguyên liệu NPK bị tính hai lần (trong sản xuất urê và trong sản xuất NPK). Hải quan từ 01/2019.' + (MISS.length ? ` Thiếu nhập khẩu ${MISS.map(mL).join(', ')}, nên YTD có tháng này không tính được.` : '')});
   let mode = 'm';
   const draw = () => {
     let cats, P, I, E, Cn, unit = 'nghìn tấn';
@@ -399,7 +399,7 @@ function chart52() {
       cell.querySelector('.fo-leg')?.remove(); rows.push([n, dev, d3, last]);
     });
     const hi = rows.slice().sort((a, b) => b[2] - a[2]), lo = rows.slice().sort((a, b) => a[2] - b[2]);
-    c.ins(`3 tháng gần nhất so với trung bình nhiều năm cùng kỳ: cao nhất ở ${hi[0][0]} (${sg(hi[0][2], 0)}%), thấp nhất ở ${lo[0][0]} (${sg(lo[0][2], 0)}%). Lượng mưa chưa đủ để kết luận về tiến độ canh tác; xem 3.2 để đối chiếu.`);
+    c.ins(`3 tháng gần nhất so với trung bình nhiều năm cùng kỳ: cao nhất ở ${hi[0][0]} (${sg(hi[0][2], 0)}%), thấp nhất ở ${lo[0][0]} (${sg(lo[0][2], 0)}%). Lượng mưa chưa đủ để kết luận về tiến độ canh tác.`);
     c.sub(`mm/tháng · kỳ mới nhất ${mL(rows[0][3])} · cửa sổ ${win / 12} năm`);
   };
   c.seg([[24, '2 năm'], [36, '3 năm'], [60, '5 năm']], '36', v => { win = +v; draw(); }); c.el.querySelector('.fo-tb')?.remove(); draw(); return c;

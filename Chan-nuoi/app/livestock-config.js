@@ -36,14 +36,22 @@ window.PKG = {
   routes: [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']],
   wide: ['cn-01', 'cn-05', 'cn-h1', 'cn-h6', 'cn-h7', 'cn-30', 'cn-21h', 'cn-22h', 'cn-52', 'cn-60', 'cn-d1', 'cn-41', 'cn-f1', 'cn-10', 'cn-h2', 'cn-12', 'cn-11', 'cn-f5', 'cn-h9', 'cn-h10'],
   kpis: [
-    {spark: 'spk-hog', series: 'hog', unit: 'nghìn đ/kg', digits: 1, ytd: false, color: C.red},
+    // 11/12/2026: ghi ngày phiên khi tháng chưa hết (trước đây ghi "T12/26" và so với giá cuối tháng năm trước như số cả tháng).
+    {spark: 'spk-hog', calc: () => { const rs = AP('hog').filter(r => Number.isFinite(r.value)), l = rs.at(-1); if (!l) return null;
+      const ym = l.date.slice(0, 7), partial = ym >= new Date().toISOString().slice(0, 7), p = rs.find(r => r.date.slice(0, 7) === (Number(ym.slice(0, 4)) - 1) + ym.slice(4));
+      return {value: nf1(l.value, 1), unit: 'nghìn đ/kg', sub: partial ? 'phiên ' + l.date.slice(8, 10) + '/' + l.date.slice(5, 7) + '/' + l.date.slice(0, 4) + ' (tháng chưa hết) · WiData' : pLab(ym) + ' · giá cuối tháng · WiData',
+        delta: p ? sgn((l.value / p.value - 1) * 100, 0) + '% so giá cuối ' + pLab(p.date.slice(0, 7)) : '', spark: rs.slice(-12).map(r => r.value), color: C.red}; }},
     {spark: 'spk-feed', series: 'feed', unit: 'nghìn tấn', digits: 0},
-    {spark: 'spk-soy', series: 'soymeal', unit: 'USD/tấn', digits: 0, ytd: false, color: C.green},
+    // 11/12/2026: đổi từ IMF/FRED (AGRI_PUBLIC) sang World Bank Pink Sheet để cùng nguồn với chart cn-h2 và chỉ báo khô đậu ở tab Chu kỳ (hai nguồn lệch: T10/2026 IMF 488 vs Pink Sheet 453).
+    {spark: 'spk-soy', calc: () => { const pts = LD().pinksheet?.series?.soymeal?.points || [], l = pts.at(-1); if (!l) return null;
+      const p = pts.find(x => x[0] === (Number(l[0].slice(0, 4)) - 1) + l[0].slice(4));
+      return {value: nf1(l[1], 0), unit: 'USD/tấn', sub: pLab(l[0]) + ' · World Bank Pink Sheet', delta: p ? sgn((l[1] / p[1] - 1) * 100, 0) + '% so cùng kỳ' : '', spark: pts.slice(-12).map(x => x[1]), color: C.green}; }},
     {spark: 'spk-pe', pe: '240', label: 'Chăn nuôi'},
     // 28/11/2026: hai ô số sub-tab Chăn nuôi heo, cùng số NSO với chart cn-21h, cn-22h (LIVESTOCK_DATA.evidence).
     {spark: 'spk-herd', calc: () => { const rs = LO('herd_pig_yoy').sort((a, b) => a.period < b.period ? -1 : 1), l = rs.at(-1); if (!l) return null;
       const p = rs.find(o => o.period === (Number(l.period.slice(0, 4)) - 1) + l.period.slice(4));
-      return {value: sgn(l.value) + '%', sub: pLab(l.period) + ' · NSO ước tính, số tồn cuối tháng', delta: p ? 'cùng tháng năm trước ' + sgn(p.value) + '%' : '', spark: rs.slice(-12).map(o => o.value), color: C.navy}; }},
+      const have = new Set(rs.map(o => o.period)), miss = []; for (let m = rs[0].period; m <= l.period; m = m.slice(5) === '12' ? (Number(m.slice(0, 4)) + 1) + '-01' : m.slice(0, 5) + String(Number(m.slice(5)) + 1).padStart(2, '0')) if (!have.has(m)) miss.push(pLab(m));
+      return {value: sgn(l.value) + '%', sub: pLab(l.period) + ' · NSO ước tính, số tồn cuối tháng' + (miss.length ? ' · NSO không công bố ' + miss.join(', ') : ''), delta: p ? 'cùng tháng năm trước ' + sgn(p.value) + '%' : '', spark: rs.slice(-12).map(o => o.value), color: C.navy}; }},
     {spark: 'spk-pigout', calc: () => { const cum = LO('pig_output').filter(o => /M$/.test(o.period)).sort((a, b) => a.period.slice(0, 4) !== b.period.slice(0, 4) ? (a.period < b.period ? -1 : 1) : parseInt(a.period.slice(5)) - parseInt(b.period.slice(5))), l = cum.at(-1); if (!l) return null;
       const q = LO('pig_output').filter(o => /Q\d$/.test(o.period)).sort((a, b) => a.period < b.period ? -1 : 1);
       return {value: nf1(l.value, 0), unit: l.unit, sub: pLab(l.period) + ' · NSO ' + (l.status || ''), delta: Number.isFinite(l.yoy_pct) ? sgn(l.yoy_pct) + '% so cùng kỳ (NSO)' : '', spark: q.slice(-8).map(o => o.value), color: C.plum}; }},
@@ -73,9 +81,9 @@ window.PKG = {
       ['Kế hoạch 2026 · DBC', '1.117 tỷ LNST', 'giảm 25% so với 2025'],
       ['Kết quả 6T/2026 · DBC', '8.377 / 663 tỷ', 'doanh thu +13% / LNST −35%'],
       ['Kế hoạch 2026 · BAF', '8.431 / 793 tỷ', 'doanh thu / LNST'],
-      ['Kết quả 6T/2026 · BAF', '3.899 tỷ doanh thu', '+55%; xuất bán heo +61%, đàn khoảng 900 nghìn con'],
-      ['Kết quả 6T/2026 · HAG', '3.707 / 2.299 tỷ', 'doanh thu / LNST; có khoản miễn hơn 1.500 tỷ lãi trái phiếu']],
-      src: [CAFEF_DBC, KH_BAF, TCCT_BAF, MA_HAG], method: 'Số doanh nghiệp công bố, kỳ ghi ở từng ô. Kết quả 9T/2026 xem bảng so sánh tài chính bên trên.'},
+      ['Kết quả 6T/2026 · BAF', '3.899 tỷ doanh thu', '+55%; xuất bán heo +61%, đàn khoảng 900 nghìn con (theo báo chí); BCTC hợp nhất 6T trong dữ liệu trang: 3.889 tỷ'],
+      ['Kết quả 6T/2026 · HAG', '3.707 / 2.299 tỷ', 'doanh thu / LNST theo báo chí, chưa đối chiếu cơ sở; BCTC hợp nhất 6T trong dữ liệu trang: 3.039 / 2.204 tỷ (LNST cổ đông mẹ 2.026); có khoản miễn hơn 1.500 tỷ lãi trái phiếu']],
+      src: [CAFEF_DBC, KH_BAF, TCCT_BAF, MA_HAG], method: 'Số doanh nghiệp công bố qua báo chí, kỳ ghi ở từng ô; ô BAF, HAG ghi thêm số BCTC hợp nhất cùng kỳ (data/livestock-financials.json) vì hai nguồn lệch (chưa chọn nguồn chuẩn). Kết quả 9T/2026 xem bảng so sánh tài chính bên trên.'},
   ],
   sourceManual: [[/^Chuỗi giá trị ngành chăn nuôi/, 'FinSuccess tổng hợp']],
   topics: {'cn-t1': ['Giá bán thực nhận và biên gộp mảng heo của BAF, DBC', 'Giá heo BQ 7 ngày ba miền, độ rộng theo tỉnh, xuất chuồng quý IV', [['#rf-q-hog', 'Giá heo ba miền'], ['#rf-q-breadth', 'Độ rộng theo tỉnh'], ['#rf-q-out', 'Heo xuất chuồng']]]},
@@ -123,7 +131,7 @@ window.PKG = {
           fold: [['cn-h8', 'Kiểm tra dữ liệu: các nguồn báo giá cùng ngày (đối chiếu, không ghép vào chuỗi chính)']]},
         {q: 'Miền nào đang đắt hơn, chênh lệch nới hay thu hẹp?', id: 'rf-q-spread', meta: 'nghìn đ/kg · chênh lệch bình quân miền theo ngày', take: ['cn-h9']},
         {q: 'Giá hồi ở diện rộng hay chỉ một số tỉnh?', id: 'rf-q-breadth', meta: '% tỉnh tăng / đi ngang / giảm so với 7 ngày trước · bản đồ nhiệt tỉnh × tuần bên dưới', take: ['cn-h7', 'cn-h6']},
-        {q: 'Giá hiện tại đứng đâu trong nhiều năm và so với mùa vụ?', id: 'rf-q-long', meta: 'nghìn đ/kg · bình quân tháng, nguồn khác chuỗi ngày · dải P25–P75 các năm trước', take: ['cn-10']},
+        {q: 'Giá hiện tại đứng đâu trong nhiều năm và so với mùa vụ?', id: 'rf-q-long', meta: 'nghìn đ/kg · giá phiên cuối tháng, nguồn khác chuỗi ngày · dải P25–P75 các năm trước', take: ['cn-10']},
         {q: 'Giá heo đi cùng hay ngược giá nguyên liệu thức ăn?', id: 'rf-q-hog-feed', meta: 'chỉ số T1/2023 = 100 · giá heo WiData, đơn giá ngô, đậu tương nhập (Hải quan)', take: ['cn-h10']},
         {q: 'Thịt heo nhập khẩu cạnh tranh bao nhiêu, giá bao nhiêu, từ đâu?', id: 'rf-q-import', meta: 'HS 0203 · tấn và USD/tấn; phụ phẩm, tổng thịt là chuỗi riêng', take: ['cn-30', 'cn-31', 'cn-32']},
         {q: 'Cung protein thay thế (gia cầm) đi thế nào?', id: 'rf-q-poultry', meta: 'NSO · chỉ báo cung, không đo sức mua', take: ['cn-24']}]},
@@ -142,7 +150,7 @@ window.PKG = {
       {k: 'dn', t: 'Doanh nghiệp niêm yết', d: 'Thay đổi giá heo, chi phí đi vào doanh thu, biên của từng doanh nghiệp; bảng so sánh và kế hoạch 2026.', items: [
         {q: 'Doanh thu, biên theo quý từng mã?', id: 'rf-q-rev', meta: 'nghìn tỷ đồng · %, hợp nhất quý từng mã, không cộng', take: ['cn-06', 'cn-22']},
         {q: 'Doanh thu, lợi nhuận và chỉ tiêu vận hành từng doanh nghiệp?', id: 'rf-q-co', meta: 'chọn mã ở nút trên chart · BCTC hợp nhất quý + chỉ tiêu doanh nghiệp công bố', take: ['cn-d1']},
-        {q: 'Biên gộp có đi theo giá heo?', id: 'rf-q-co-gm', meta: '% biên gộp · giá heo tham chiếu bình quân quý, không phải ASP', take: ['cn-d2']},
+        {q: 'Biên gộp có đi theo giá heo?', id: 'rf-q-co-gm', meta: '% biên gộp · giá heo tham chiếu = trung bình 3 giá cuối tháng của quý, không phải ASP', take: ['cn-d2']},
         {q: 'Doanh nghiệp nào sinh lời tốt hơn, định giá ra sao?', id: 'rf-q-compare', meta: 'số quý, lũy kế hoặc cả năm theo bộ chọn kỳ', take: ['.financial-comparison'], after: anchor('rf-q-pe')},
         {q: 'Doanh nghiệp đã đi được bao nhiêu so với kế hoạch 2026?', id: 'rf-q-plan', take: ['cn-60']}]},
         // 08/12/2026 (rà soát): P/E chỉ giữ ở 03 Định giá (từng mã theo ngày, WiData); cn-03 (rổ VNDirect, mỗi 5 phiên) trùng nên bỏ khỏi bố cục.

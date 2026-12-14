@@ -2,7 +2,7 @@
    2.1 Định giá, hiệu quả, lợi nhuận từng mã (lọc nhóm); 2.2 bảng so sánh chi tiết theo quý (chọn kỳ, bấm tiêu đề để sắp xếp);
    2.3 số vận hành doanh nghiệp công bố (thẻ hk-62 có sẵn). Chỉ mô tả số, không câu nhận định.
    Dữ liệu: window.AVIATION_VAL (scripts/build_aviation_valuation.py: P/E, P/B, vốn hóa VNDirect theo phiên, trung vị 5 năm),
-   window.AVIATION_FIN (BCTC hợp nhất quý, tỷ đồng). ROE TTM = LNST 4 quý ÷ VCSH bình quân (cuối kỳ + cùng kỳ năm trước)/2, N/A khi VCSH bình quân ≤ 0. */
+   window.AVIATION_FIN (BCTC hợp nhất quý, tỷ đồng). ROE TTM = LNST cổ đông mẹ 4 quý ÷ VCSH mẹ (VCSH − lợi ích CĐKKS) bình quân (cuối kỳ + cùng kỳ năm trước)/2, N/A khi VCSH bình quân ≤ 0. */
 (() => {
 'use strict';
 const V = window.AVIATION_VAL, F = window.AVIATION_FIN;
@@ -21,7 +21,9 @@ const renders = [];
 
 const val = (t, k, i) => { const v = F.data[t]?.[k]?.[i]; return fin(v) ? v : null; };
 const ttm = (t, k, i) => { if (i < 3) return null; const a = [0, 1, 2, 3].map(j => val(t, k, i - j)); return a.every(fin) ? a.reduce((x, y) => x + y, 0) : null; };
-const roe = (t, i) => { const n = ttm(t, 'npat', i), e0 = val(t, 'equity', i), e1 = i >= 4 ? val(t, 'equity', i - 4) : null; if (!fin(n) || !fin(e0) || !fin(e1)) return null; const avg = (e0 + e1) / 2; return avg > 0 ? n / avg * 100 : null; };
+// 12/2026: ROE cùng cơ sở với P/B VNDirect (cổ đông công ty mẹ): LNST thuộc mẹ ÷ (VCSH − lợi ích CĐKKS) bình quân; thiếu một trong hai thì để trống, không trộn hợp nhất với mẹ.
+const eqParent = (t, i) => { const e = val(t, 'equity', i), n = val(t, 'nci', i); return fin(e) && fin(n) ? e - n : null; };
+const roe = (t, i) => { const n = ttm(t, 'npat_parent', i), e0 = eqParent(t, i), e1 = i >= 4 ? eqParent(t, i - 4) : null; if (!fin(n) || !fin(e0) || !fin(e1)) return null; const avg = (e0 + e1) / 2; return avg > 0 ? n / avg * 100 : null; };
 const yoy = (a, b) => fin(a) && fin(b) && b !== 0 ? (a / Math.abs(b) - (b < 0 ? -1 : 1)) * 100 * (b < 0 ? -1 : 1) : null;
 const netDebt = (t, i) => { const a = ['st_debt', 'lt_debt', 'cash'].map(k => val(t, k, i)); if (!a.every(fin)) return null; return a[0] + a[1] - a[2] - (val(t, 'st_invest', i) ?? 0); };
 const tks = () => F.companies.map(c => c.ticker).filter(t => S.g === 'all' || GOF[t] === S.g);
@@ -66,14 +68,16 @@ function s21() {
   const seg1 = el('div', 'pf-seg pf-box hk-co-seg'); seg1.innerHTML = `<button type="button" data-k="pe" aria-pressed="true">P/E</button><button type="button" data-k="pb" aria-pressed="false">P/B</button>`;
   seg1.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; m1 = b.dataset.k; seg1.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw1(); });
   c1.host.before(seg1);
-  function draw1() { const rs = tks().map(t => row(t)).map(r => ({...r, cur: m1 === 'pe' ? r.pe : r.pb, med: m1 === 'pe' ? r.mpe : r.mpb})).sort((a, b) => (b.cur ?? -1) - (a.cur ?? -1));
+  // 12/2026: P/B trung vị 5 năm bị méo khi VCSH mẹ ≤ 0 trong cửa sổ (mẫu số nhỏ/âm): giữ số ở tooltip, vạch và nhãn ghi N/M.
+  const negEq = t => { const n = P.length; for (let i = Math.max(0, n - 20); i < n; i++) { const e = eqParent(t, i); if (fin(e) && e <= 0) return true; } return false; };
+  function draw1() { const rs = tks().map(t => row(t)).map(r => { const med = m1 === 'pe' ? r.mpe : r.mpb, nm = m1 === 'pb' && fin(med) && negEq(r.t); return {...r, cur: m1 === 'pe' ? r.pe : r.pb, med: nm ? null : med, medRaw: med, nm}; }).sort((a, b) => (b.cur ?? -1) - (a.cur ?? -1));
     const mx = Math.max(...rs.flatMap(r => [r.cur, r.med]).filter(fin), 1) * 1.08;
-    c1.host.innerHTML = `<div class="hk-co-bars">${rs.map(r => `<div class="hk-co-br" title="${esc(r.t)}: ${m1 === 'pe' ? 'P/E' : 'P/B'} ${fin(r.cur) ? nf(r.cur, 2) : 'không tính'} · trung vị 5 năm ${nf(r.med, 2)}"><span class="hk-co-bl"><b>${esc(r.t)}</b></span>
+    c1.host.innerHTML = `<div class="hk-co-bars">${rs.map(r => `<div class="hk-co-br" title="${esc(r.t)}: ${m1 === 'pe' ? 'P/E' : 'P/B'} ${fin(r.cur) ? nf(r.cur, 2) : 'không tính'} · trung vị 5 năm ${nf(r.medRaw, 2)}${r.nm ? ' (không so được: VCSH mẹ ≤ 0 trong 5 năm, mẫu số nhỏ làm méo)' : ''}"><span class="hk-co-bl"><b>${esc(r.t)}</b></span>
       <span class="hk-co-bt">${fin(r.cur) ? `<i style="width:${(r.cur / mx * 100).toFixed(1)}%;background:${G[r.g].color}"></i>` : ''}${fin(r.med) ? `<em style="left:${(r.med / mx * 100).toFixed(1)}%"></em>` : ''}</span>
-      <span class="hk-co-bv">${fin(r.cur) ? nf(r.cur, m1 === 'pe' ? 1 : 2) : '—'} <small>tv ${nf(r.med, m1 === 'pe' ? 1 : 2)}</small></span></div>`).join('')}</div>`; }
+      <span class="hk-co-bv">${fin(r.cur) ? nf(r.cur, m1 === 'pe' ? 1 : 2) : '—'} <small>tv ${r.nm ? 'N/M' : nf(r.med, m1 === 'pe' ? 1 : 2)}</small></span></div>`).join('')}</div>`; }
   renders.push(draw1);
   // ROE và P/B
-  const c2 = card('hk-co-roe-pb', 'Hiệu quả và định giá: ROE TTM và P/B', 'trục ngang ROE TTM (%), trục dọc P/B (lần), kích thước = vốn hóa · mã có VCSH bình quân ≤ 0 không vẽ');
+  const c2 = card('hk-co-roe-pb', 'Hiệu quả và định giá: ROE TTM và P/B', 'trục ngang ROE TTM (%), trục dọc P/B (lần), kích thước = vốn hóa · ROE = LNST cổ đông mẹ ÷ VCSH mẹ bình quân, cùng cơ sở với P/B · mã có VCSH bình quân ≤ 0 không vẽ; HVN có VCSH dương từ 2025Q3 nên ROE chưa so được với lịch sử');
   renders.push(() => { const pts = tks().map(t => row(t)).filter(r => fin(r.roe) && fin(r.pb) && fin(r.cap)); c2.host.innerHTML = bubble(pts); });
   // LNST TTM hai kỳ
   const c3 = card('hk-co-profit', 'LNST 4 quý gần nhất so với cùng kỳ (tỷ đồng)', 'TTM kỳ chốt và TTM cùng kỳ năm trước, từng mã');

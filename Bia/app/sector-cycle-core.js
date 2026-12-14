@@ -153,7 +153,7 @@
       rows.forEach(r => { if (!fin(r.v)) return; const k = r.p.slice(0, 7), x = g.get(k) || {s: 0, n: 0, known: ''}; x.s += r.v; x.n++; if ((r.known || '') > x.known) x.known = r.known || ''; g.set(k, x); });
       return {freq: 'M', pts: [...g].sort((a, b) => a[0].localeCompare(b[0])).map(([p, x]) => ({p, v: x.s / x.n, known: x.known || null}))};
     }
-    return {freq: ind.freq === 'Q' ? 'Q' : 'M', pts: rows.map(r => ({p: ind.freq === 'Q' ? normQ(r.p) : r.p.slice(0, 7), v: fin(r.v) ? r.v : null, known: r.known || null})).sort((a, b) => a.p.localeCompare(b.p))};
+    return {freq: ind.freq === 'Q' ? 'Q' : 'M', pts: rows.map(r => ({p: ind.freq === 'Q' ? normQ(r.p) : r.p.slice(0, 7), v: fin(r.v) ? r.v : null, known: r.known || null, flag: r.flag || null})).sort((a, b) => a.p.localeCompare(b.p))};
   }
   const sAdd = (freq, p, n) => freq === 'Q' ? qAdd(p, n) : mAdd(p, n);
   const perYear = freq => freq === 'Q' ? 4 : 12;
@@ -203,7 +203,7 @@
   const indsFor = (P, vk) => (P.indicators || []).filter(i => !i.views || !i.views.length || i.views.includes(vk));
 
   /* ---------- kiểm định chỉ báo → lợi nhuận ---------- */
-  const VERDICT = {supported: 'Được ủng hộ', weak: 'Yếu', insufficient: 'Chưa đủ bằng chứng'};
+  const VERDICT = {supported: 'Được ủng hộ', weak: 'Yếu', sign_only: 'Dấu dương, chưa kiểm định', insufficient: 'Chưa đủ bằng chứng'};
   const TARGET = {revenue_yoy: 'Doanh thu so cùng kỳ', npat_yoy: 'LNST so cùng kỳ', gm_chg: 'Thay đổi biên gộp'};
   const targetLabel = t => TARGET[t] || t || '—';
   const validationItems = (P, vk) => (Array.isArray(P.validation?.items) ? P.validation.items : []).filter(v => !vk || !v.view || v.view === vk).map(v => ({...v, verdict: VERDICT[v.verdict] ? v.verdict : 'insufficient'}));

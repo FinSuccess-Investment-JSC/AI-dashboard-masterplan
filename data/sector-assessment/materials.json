@@ -17,5 +17,50 @@
     "showCatalysts": true
   },
   "theses": [],
-  "catalysts": []
+  "catalysts": [
+    {
+      "title": "Thuế xuất khẩu clinker hết ưu đãi 5%, trở lại 10% nếu không gia hạn",
+      "when": "2026-12-31",
+      "sign": "negative",
+      "status": "upcoming",
+      "note": "Nghị định 108/2025/NĐ-CP giữ thuế 5% đến hết 31/12/2026; xuất khẩu xi măng, clinker 2025 đạt 37,5 triệu tấn. Mã chịu ảnh hưởng: HT1, BCC.",
+      "source": "Sài Gòn Times: thuế xuất khẩu clinker, xi măng giảm còn 5%",
+      "sourceUrl": "https://thesaigontimes.vn/saigontimes/thue-xuat-khau-clinker-xi-mang-duoc-giam-con-5/",
+      "actionLabel": "",
+      "actionTarget": ""
+    },
+    {
+      "title": "Giá điện bán lẻ bình quân giảm 2%",
+      "when": "2026-11-01",
+      "sign": "positive",
+      "status": "done",
+      "note": "2.204,1 xuống 2.159,9 đồng/kWh (chưa VAT), chỉ bớt khoảng 4 nghìn đồng mỗi tấn xi măng ở mức tiêu hao tối đa 90 kWh/tấn: tác động nhỏ.",
+      "source": "Tạp chí Công Thương",
+      "sourceUrl": "https://tapchicongthuong.vn/gia-ban-le-dien-binh-quan-giam-2--tu-ngay-1-11-2026-562569.htm",
+      "actionLabel": "",
+      "actionTarget": ""
+    },
+    {
+      "title": "CBAM của EU: kỳ nộp báo cáo, chứng chỉ đầu tiên",
+      "when": "2027-09-30",
+      "sign": "negative",
+      "status": "upcoming",
+      "note": "Phần phát thải phải mua chứng chỉ chỉ 2,5% năm 2026, tăng dần (10% năm 2028, 100% năm 2034); xi măng Việt Nam phát thải trung bình khoảng 725-750 kg CO2 mỗi tấn.",
+      "source": "Ủy ban châu Âu: CBAM",
+      "sourceUrl": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en",
+      "actionLabel": "",
+      "actionTarget": ""
+    },
+    {
+      "title": "Đường sắt tốc độ cao Bắc - Nam: mục tiêu khởi công",
+      "when": "2027-12-01",
+      "sign": "positive",
+      "status": "upcoming",
+      "note": "Bộ Xây dựng nhắm khởi công 12/2027 (trước đây 12/2026): cầu đá, xi măng, nhựa đường dời sang sau. Chưa có khối lượng vật liệu trong số liệu.",
+      "source": "Người Quan sát",
+      "sourceUrl": "https://nguoiquansat.vn/chinh-thuc-chot-thoi-gian-khoi-cong-sieu-du-an-duong-sat-toc-do-cao-bac-nam-228320.html",
+      "actionLabel": "",
+      "actionTarget": ""
+    }
+  ]
 }

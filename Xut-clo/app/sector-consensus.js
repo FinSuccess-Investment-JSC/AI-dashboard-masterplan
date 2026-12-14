@@ -75,7 +75,7 @@ function mount(body) {
       <div class="source-note">${esc(SRC)}</div></div>
     <details class="scn-method"><summary>Dữ liệu &amp; phương pháp</summary><div>
       <p>Mỗi CTCK chỉ tính báo cáo mới nhất của từng mã trong ${D.window_days} ngày gần nhất. ${SRCN === 'WiData' ? 'Giá mục tiêu (GMT) dùng bản đã điều chỉnh cổ tức, phát hành thêm nếu có. Nhãn khuyến nghị là nhãn gộp của WiData (MUA, TRUNG LẬP, BÁN); bản không nêu khuyến nghị tính vào "khác" và không đếm.' : 'Khuyến nghị và giá mục tiêu (GMT) lấy từ API công khai finfo (BUY = MUA, HOLD = TRUNG LẬP, SELL = BÁN); nguồn này không có dự phóng LNST nên tab không có chart P/E forward và LNST dự phóng.'}</p>
-      <p>Mã "đủ đồng thuận" khi có từ ${D.min_ctck} CTCK cùng có GMT; mã chỉ 1 CTCK vẫn hiện nhưng tô xám và không vào số trung vị. Upside = GMT trung vị ÷ giá đóng cửa − 1. P/B tại GMT = P/B hiện tại × GMT ÷ giá. P/E forward = vốn hóa ÷ LNST năm báo cáo dự phóng trung vị.</p>
+      <p>Mã "đủ đồng thuận" khi có từ ${D.min_ctck} CTCK cùng có GMT; mã chỉ 1 CTCK vẫn hiện nhưng tô xám và không vào số trung vị (dấu * ở bảng = chỉ 1 CTCK, chưa là đồng thuận). Upside = GMT trung vị ÷ giá đóng cửa − 1. P/B tại GMT = P/B hiện tại × GMT ÷ giá. P/E forward = vốn hóa ÷ LNST năm báo cáo dự phóng trung vị.</p>
       <p>P/B ngành = P/B gộp ${C.length} doanh nghiệp, quyền số là vốn chủ sở hữu hiện tại suy từ vốn hóa ÷ P/B; tuần nào doanh nghiệp chưa niêm yết thì bỏ khỏi tuần đó. P/E TTM ngành = tổng vốn hóa ÷ tổng lợi nhuận TTM của các mã có lãi. Đầu mút nét đứt ở chart đầu là P/B gộp tại GMT của ${S.covered_n} mã đủ đồng thuận (${nf(S.covered_cap_pct, 0)}% vốn hóa), P/B hiện tại của cùng nhóm là ${xm(S.pb_now_covered)}.</p>
       <p>Kế hoạch LNST lấy từ tài liệu đại hội cổ đông và báo cáo thường niên do WiData tổng hợp; doanh nghiệp không có số thì để N/A. Mã chỉ có 1–3 CTCK thì trung vị nhạy với từng báo cáo.</p>
     </div></details>`;
@@ -93,7 +93,7 @@ function fillTable(root) {
     return `<tr><td><b>${esc(c.ticker)}</b>${has ? `<button type="button" class="scn-more" aria-expanded="false">▸ ${c.reports.length} báo cáo</button>` : ''}</td>
       <td>${c.n_ctck || '—'}</td><td>${c.rec.mua + c.rec.trung_lap + c.rec.ban ? `${c.rec.mua} / ${c.rec.trung_lap} / ${c.rec.ban}` : '—'}</td>
       <td>${fin(c.gmt) ? nf(c.gmt * 1000, 0) : '—'}</td><td>${fin(c.gmt_low) ? `${nf(c.gmt_low * 1000, 0)} – ${nf(c.gmt_high * 1000, 0)}` : '—'}</td><td>${fin(c.close) ? nf(c.close * 1000, 0) : '—'}</td>
-      <td class="${c.upside > 0 ? 'up' : c.upside < 0 ? 'dn' : ''}">${fin(c.upside) ? sg(c.upside, 1, '%') : '—'}</td><td>${fin(c.pb) ? xm(c.pb) : '—'}</td><td>${fin(c.pb_target) ? xm(c.pb_target) : '—'}</td>
+      <td class="${c.n_ctck >= 2 ? (c.upside > 0 ? 'up' : c.upside < 0 ? 'dn' : '') : ''}"${c.n_ctck === 1 && fin(c.upside) ? ` title="Chỉ 1 CTCK${r && r.rec ? `, khuyến nghị ${esc(r.rec === 'KHÁC' ? 'không nêu' : r.rec)}` : ''}: chưa là đồng thuận"` : ''}>${fin(c.upside) ? sg(c.upside, 1, '%') + (c.n_ctck === 1 ? '*' : '') : '—'}</td><td>${fin(c.pb) ? xm(c.pb) : '—'}</td><td>${fin(c.pb_target) ? xm(c.pb_target) : '—'}</td>
       <td>${fin(c.lnst26f) ? nf(c.lnst26f, 0) : '—'}</td><td>${fin(c.plan_lnst26) ? nf(c.plan_lnst26, 0) : '—'}</td><td>${fin(c.pe_fwd) ? xm(c.pe_fwd, 1) : '—'}</td>
       <td>${r ? `${esc(r.ctck)} · ${dmy(r.date)}` : 'Chưa có'}</td></tr>${sub}`;
   }).join('');
@@ -128,7 +128,7 @@ function build(root) {
   buildPB(root);
   const up = C.filter(c => fin(c.upside)).sort((a, b) => b.upside - a.upside);
   hbar(root, 'sector-cs-upside', up, {n: true, value: r => r.upside, label: i => sg(up[i].upside, 0, '%'), tick: v => v + '%', unit: '%', min: Math.floor((Math.min(0, ...up.map(r => r.upside)) - 5) / 10) * 10, max: Math.max(0, ...up.map(r => r.upside)) + 14,
-    tip: r => [`Upside ${sg(r.upside, 1, '%')} (${r.n_ctck} CTCK)`, `GMT trung vị ${nf(r.gmt * 1000, 0)} đ · khoảng ${nf(r.gmt_low * 1000, 0)} – ${nf(r.gmt_high * 1000, 0)}`, `Giá ${nf(r.close * 1000, 0)} đ`]});
+    tip: r => [`Upside ${sg(r.upside, 1, '%')} (${r.n_ctck} CTCK${r.n_ctck < 2 ? ', chưa là đồng thuận' : ''})`, `GMT trung vị ${nf(r.gmt * 1000, 0)} đ · khoảng ${nf(r.gmt_low * 1000, 0)} – ${nf(r.gmt_high * 1000, 0)}`, `Giá ${nf(r.close * 1000, 0)} đ`]});
   const pf = C.filter(c => fin(c.pe_fwd)).sort((a, b) => a.pe_fwd - b.pe_fwd);
   hbar(root, 'sector-cs-pefwd', pf.map(c => ({...c, n_ctck: c.n_lnst, color: c.n_lnst >= 2 ? GCOL[c.group] || GREY : GREY})), {n: true, value: r => r.pe_fwd, label: i => xm(pf[i].pe_fwd, 1), tick: v => v + 'x', unit: 'lần', min: 0, max: Math.max(...pf.map(r => r.pe_fwd), S.pe_ttm || 0) * 1.12,
     vlines: fin(S.pe_ttm) ? [{v: S.pe_ttm, color: REDL, t: `P/E TTM ngành ${xm(S.pe_ttm, 1)}`}] : [], tip: r => [`P/E forward ${xm(r.pe_fwd, 1)}`, `LNST dự phóng trung vị ${nf(r.lnst26f, 0)} tỷ (${r.n_lnst} CTCK)`, `P/E TTM ${xm(r.pe, 1)}`]});

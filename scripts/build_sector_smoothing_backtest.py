@@ -606,7 +606,7 @@ LIMITATIONS = [
     "Chỉ ~28 ngành (tối đa), nhiều tuần có ít ngành hơn: mỗi tuần chỉ có ~5-6 ngành mỗi quintile, IC/spread rất nhiễu.",
     "Lợi suất forward 4/13/26 tuần chồng lấn mạnh: dùng t-stat Newey-West (lag max(4,h)) và block bootstrap; số quan sát độc lập hiệu dụng nhỏ hơn nhiều n.",
     "Hiệu chỉnh đa kiểm định (Bonferroni theo số cấu hình) làm ngưỡng t cao; không cấu hình nào được chọn chỉ vì đẹp trong mẫu.",
-    "Chỉ số ngành = rổ cổ phiếu hiện tại (survivorship), giá điều chỉnh price-return, free-float không point-in-time; chi phí 40 bps/chiều là giả định, bỏ qua thanh khoản/biên độ ngành (không giao dịch trực tiếp được 'chỉ số ngành').",
+    "Chỉ số ngành = rổ cổ phiếu hiện tại (survivorship), giá điều chỉnh (adClose, gồm điều chỉnh cổ tức/chia tách của nguồn, không phải price return thuần), free-float không point-in-time; chi phí 40 bps/chiều là giả định, bỏ qua thanh khoản/biên độ ngành (không giao dịch trực tiếp được 'chỉ số ngành').",
     "Spread top-bottom là long-short lý thuyết giữa các chỉ số ngành; nhà đầu tư thực tế khó bán khống ngành.",
     "Độ trễ phát hiện đo so với chính raw (không phải 'đỉnh/đáy thật'): trễ thấp không đồng nghĩa dự báo đúng.",
     "Một chế độ thị trường (2018-2026, vài chu kỳ) — kết quả có thể không bền sang chế độ khác.",
@@ -670,7 +670,7 @@ def main():
     out = run(si, meta)
     out["source"] = {"sector_intel": "data/sector-intel/sector-intel.json", "weekly_stocks": "data/sector-intel/weekly-stocks.json",
                      "weekly_stocks_generated": meta["weekly_stocks_generated"],
-                     "price_source": "Widata (giá điều chỉnh price-return theo tuần), benchmark VN-Index"}
+                     "price_source": "Widata (giá điều chỉnh adClose theo tuần, không phải price return thuần), benchmark VN-Index (chỉ số giá)"}
     if not a.no_write:
         write_outputs(out, a.out_dir)
     print(json.dumps(out["conclusion"], ensure_ascii=False, indent=1))

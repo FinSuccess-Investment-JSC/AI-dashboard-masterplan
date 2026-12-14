@@ -16,47 +16,66 @@ const lastMilestone = id => { const t = new Date().toISOString().slice(0, 10), d
 const dealerTTM = k => { const D = window.AUTO_FIN; if (!D) return []; const ts = D.companies.filter(c => c.group === 'dealer').map(c => c.ticker);
   return D.periods.map((_, i) => { if (i < 3) return null; let a = 0; for (const t of ts) for (let j = i - 3; j <= i; j++) { const v = D.data[t]?.[k]?.[j]; if (!Number.isFinite(v)) return null; a += v; } return a; }); };
 const qName = p => p ? 'Q' + p.slice(-1) + '/' + p.slice(0, 4) : '';
-const dealerKpi = mode => { const D = window.AUTO_FIN; if (!D) return null; const rev = dealerTTM('revenue'), x = dealerTTM(mode === 'gm' ? 'gross' : 'npat');
+const dealerKpi = mode => { const D = window.AUTO_FIN; if (!D) return null; const rev = dealerTTM('revenue'), x = dealerTTM(mode === 'gm' ? 'gross' : 'npat_parent');
   const v = x.map((a, i) => a == null ? null : mode === 'gm' ? (rev[i] > 0 ? a / rev[i] * 100 : null) : a); let i = v.length - 1; while (i >= 0 && v[i] == null) i--; if (i < 0) return null;
-  const sub = qName(D.periods[i]) + ' · HAX, SVC, CTF · BCTC hợp nhất';
+  const sub = qName(D.periods[i]) + ' · HAX, SVC, CTF · ' + (mode === 'gm' ? 'BCTC hợp nhất' : 'LNST cổ đông mẹ, TTM');
   const spark = v.slice(-12).filter(Number.isFinite);
   if (mode === 'gm') return {value: nf(v[i], 1), unit: '%', sub, delta: v[i - 4] != null ? sg(v[i] - v[i - 4], 1) + ' điểm % so cùng kỳ' : '', spark};
   return {value: nf(v[i], 0), unit: 'tỷ đồng', sub, delta: v[i - 4] > 0 ? sg((v[i] / v[i - 4] - 1) * 100, 0) + '% so cùng kỳ' : '', spark}; };
+// Số động cho câu quan sát dưới chart / thẻ Chủ đề nóng: lấy từ window.AUTO_FIN (BCTC quý) và window.AUTO_SALES (VAMA), không gõ tay. Thiếu số thì trả null và câu bị bỏ.
+const finV = (t, k, p) => { const D = window.AUTO_FIN, i = D ? D.periods.indexOf(p) : -1, v = i >= 0 ? D.data[t]?.[k]?.[i] : null; return Number.isFinite(v) ? v : null; };
+const prevQ = p => (Number(p.slice(0, 4)) - 1) + p.slice(4);
+const finYo = (t, k, p) => { const a = finV(t, k, p), b = finV(t, k, prevQ(p)); return a != null && b > 0 ? (a / b - 1) * 100 : null; };
+const salesQ = (d, p) => { const ms = [1, 2, 3].map(i => p.slice(0, 4) + '-' + String((Number(p[5]) - 1) * 3 + i).padStart(2, '0')); return ms.every(m => Number.isFinite(d?.[m])) ? ms.reduce((a, m) => a + d[m], 0) : null; };
+const salesYo = (d, p) => { const a = salesQ(d, p), b = salesQ(d, prevQ(p)); return a && b ? (a / b - 1) * 100 : null; };
+const dealerNow = () => { const D = window.AUTO_FIN; if (!D) return null; const rev = dealerTTM('revenue'), gr = dealerTTM('gross'); let i = rev.length - 1;
+  while (i >= 4 && [rev[i], gr[i], rev[i - 4], gr[i - 4]].some(x => x == null)) i--; if (i < 4) return null;
+  return {p: D.periods[i], gm: gr[i] / rev[i] * 100, gm0: gr[i - 4] / rev[i - 4] * 100, rev: (rev[i] / rev[i - 4] - 1) * 100}; };
+const insGM = () => { const d = dealerNow(); return d ? `Biên gộp TTM ba đại lý (HAX, SVC, CTF) đến ${qName(d.p)}: ${nf(d.gm, 1)}% (${sg(d.gm - d.gm0, 1)} điểm % so cùng kỳ), doanh thu TTM ${sg(d.rev, 0)}% so cùng kỳ. Biên đại lý chịu chiết khấu từ hãng và cơ cấu xe nên đọc cùng chart doanh số, không suy ra từ sản lượng.` : ''; };
+const insRev = () => { const p = window.AUTO_FIN?.periods.at(-1), S = window.AUTO_SALES?.vama; if (!p || !S) return ''; const sv = finYo('SVC', 'revenue', p), ck = salesYo(S.ckd, p), rp = salesYo(S.reported, p);
+  if (sv == null || ck == null || rp == null) return ''; return `${qName(p)}: doanh thu SVC ${sg(sv, 0)}% so cùng kỳ, trong khi doanh số CKD VAMA cùng quý ${sg(ck, 0)}% và VAMA công bố ${sg(rp, 0)}%. Doanh thu HAX từ Q2/2026 gồm đại lý VinFast nên không so cùng phạm vi.`; };
+const insPE = () => { const r = (window.RETAIL_PUBLIC?.blocks?.sector_ratio?.by_sector?.['224']?.records || []).filter(x => x[1] > 0 && x[1] < 80).at(-1); if (!r) return '';
+  return `P/E TTM rổ HAX và SVC ${nf(r[1], 1)}x (phiên ${r[0].slice(8, 10)}/${r[0].slice(5, 7)}/${r[0].slice(0, 4)}), chỉ là P/E quá khứ: chưa có dự phóng của CTCK cho các mã này. P/E rổ ngành ở tab Định giá gồm cả VEA nên khác con số này.`; };
+// Ô số VAMM đọc từ window.MOTO (data/moto.js): quý mới nhất, so cùng quý năm trước, lũy kế các quý của năm đó (chỉ khi đủ cả hai năm).
+const vammKpi = () => { const q = window.MOTO?.vamm?.q; if (!q) return null; const ks = Object.keys(q).filter(k => Number.isFinite(q[k])).sort(), l = ks.at(-1); if (!l) return null;
+  const y = l.slice(0, 4), n = Number(l.slice(6)), pv = (Number(y) - 1) + l.slice(4), spark = ks.slice(-8).map(k => q[k]);
+  const ytd = yy => { let a = 0; for (let i = 1; i <= n; i++) { const v = q[yy + '-Q' + i]; if (!Number.isFinite(v)) return null; a += v; } return a; };
+  const a = ytd(y), b = ytd(String(Number(y) - 1)), yo = Number.isFinite(q[pv]) ? (q[l] / q[pv] - 1) * 100 : null;
+  return {value: nf(q[l], 0), unit: 'xe', sub: 'Q' + n + '/' + y + ' · thành viên VAMM', spark,
+    delta: (yo != null ? sg(yo, 1) + '% so cùng kỳ' : '') + (a != null ? (yo != null ? ' · ' : '') + (3 * n) + 'T/' + y + ': ' + nf(a, 0) + ' xe' + (b ? ' (' + sg((a / b - 1) * 100, 1) + '%)' : '') : '')}; };
+const planHax = () => { const D = window.AUTO_FIN; if (!D) return null; const ps = D.periods.filter(p => p.startsWith('2026')), vs = ps.map(p => finV('HAX', 'pbt', p)); if (!ps.length || vs.some(v => v == null)) return null;
+  const sum = vs.reduce((a, b) => a + b, 0), q2 = finV('HAX', 'revenue', '2026Q2'), g2 = finYo('HAX', 'revenue', '2026Q2'), lastP = ps.at(-1);
+  return ['Kết quả ' + (3 * ps.length) + 'T/2026 · HAX', 'LNTT ' + nf(sum, 1) + ' tỷ', nf(sum / 200 * 100, 0) + '–' + nf(sum / 180 * 100, 0) + '% kế hoạch 180–200 tỷ; ' + qName(lastP) + ' LNTT ' + nf(vs.at(-1), 1) + ' tỷ' + (q2 != null && g2 != null ? '; Q2 doanh thu ' + nf(q2, 0) + ' tỷ (' + sg(g2, 0) + '%, gồm đại lý VinFast)' : '')]; };
 window.PKG = {
   key: 'auto', prefix: 'oto', label: 'Ô tô - Xe máy',
   wide: ['oto-01', 'oto-11', 'oto-52', 'oto-60', 'oto-101', 'oto-104', 'oto-105', 'oto-108', 'oto-113'],
   kpis: [
     {spark: 'spk-car', series: 'car_output', unit: 'nghìn chiếc', digits: 1},
-    {spark: 'spk-carimp', series: 'car_import', unit: 'triệu USD', digits: 0},
+    {spark: 'spk-carimp', series: 'car_import', unit: 'triệu USD', digits: 0, note: 'Hải quan; chart nhập khẩu theo nước dùng chuỗi khác'},
     {spark: 'spk-moto', series: 'moto_output', unit: 'nghìn chiếc', digits: 0},
     {spark: 'spk-pe', pe: '224', label: 'Bán lẻ xe'},
-    {spark: 'spk-vamm', fixed: ['686.661', 'xe', 'Q3/2026 · thành viên VAMM', '+10,4% so cùng kỳ · 9T/2026: 2.054.213 xe']},
+    {spark: 'spk-vamm', calc: vammKpi},
     {spark: 'spk-dgm', calc: () => dealerKpi('gm')},
     {spark: 'spk-dnp', calc: () => dealerKpi('npat')},
   ],
   charts: [
     // chAutoChain (oto-01) dựng ở app/auto-chain.js: sơ đồ chuỗi giá trị tương tác. 30/11/2026 bỏ mục Mô hình kiếm tiền (oto-05) theo yêu cầu.
-    {id: 'carTiles', type: 'tiles', items: [['VAMA · 9T/2026', '282.029 xe', '+12% so cùng kỳ · thành viên VAMA'], ['VAMA · tháng 9/2026', '35.094 xe', '+38% so tháng trước'], ['VinFast · 9T/2026', '177.697 xe', 'bàn giao tại Việt Nam · tháng 9: 23.624 xe']],
-      src: [VAMA, VF], method: 'Hai phạm vi riêng, không cộng: VinFast không là thành viên VAMA; cộng cần loại xe Hyundai Thành Công và xe nhập ngoài hiệp hội. HAX, SVC, CTF không công bố số xe bán ra.',
-      insight: 'Doanh số bán ra của hiệp hội và VinFast là biến trực tiếp của doanh thu đại lý; xe điện tăng nhanh làm đổi cơ cấu hãng mà đại lý phân phối. Kiểm tiếp doanh số VAMA và VinFast tháng 10–11.'},
-    {id: 'chCarMix', type: 'hbar', items: [['Xe hybrid', 64, C.teal], ['Xe nhập khẩu nguyên chiếc', 22, C.navy], ['Toàn bộ VAMA', 12, C.grey], ['Xe lắp ráp trong nước', 2, C.plum]], unit: '%', digits: 0, labelW: 200, src: [VAMA], period: '9T/2026',
-      method: '% so cùng kỳ, cùng phạm vi thành viên VAMA. Hybrid là nhóm theo động cơ, chồng lên nhóm nhập khẩu/lắp ráp, nên không cộng các thanh.',
-      insight: 'Cơ cấu nghiêng về xe nhập khẩu đổi biên đại lý tùy hãng phân phối, nên sản lượng chung tăng chưa đủ để kết luận lợi nhuận đại lý. Kiểm tiếp số xe bán theo hãng và biên gộp đại lý.'},
     {id: 'chAutoGM', type: 'margin', syms: [['HAX', C.navy], ['SVC', C.teal], ['CTF', C.plum], ['TMT', C.gold]], table: 'tbl-auto-gm', src: ['cq'],
       method: 'Biên = lãi gộp (lãi ròng) ÷ doanh thu thuần, BCTC hợp nhất quý. HAX hợp nhất đại lý VinFast (Tương Lai Việt) từ cuối Q1/2026 nên cơ cấu doanh thu đổi từ quý này.',
-      insight: 'Biên gộp đại lý phụ thuộc chiết khấu từ hãng và mức giảm giá cạnh tranh, nên có thể đi ngược sản lượng khi thị trường tăng nhờ khuyến mãi. Kiểm tiếp doanh số theo hãng và tồn kho xe trong BCTC quý.'},
+      get insight() { return insGM(); }},
     {id: 'chAutoRev', type: 'revenue', syms: [['HAX', C.navy], ['SVC', C.teal], ['CTF', C.plum], ['TMT', C.gold]], stackable: true, table: 'tbl-auto-rev', src: ['cq'],
-      method: 'BCTC hợp nhất quý từng mã. Bốn mã không có quan hệ mẹ – con với nhau nên có thể xếp chồng để xem quy mô rổ.',
-      insight: 'Doanh thu đại lý đi sát số xe bán; lợi nhuận mỏng nên nhạy với chi phí lãi vay tồn kho. Kiểm tiếp quý IV, mùa cao điểm.'},
+      method: 'BCTC hợp nhất quý từng mã. Bốn mã không có quan hệ mẹ – con với nhau nên có thể xếp chồng để xem quy mô rổ. HAX hợp nhất đại lý VinFast (Tương Lai Việt) từ Q2/2026: doanh thu HAX từ quý này không cùng phạm vi với các quý trước.',
+      get insight() { return insRev(); }},
     {id: 'autoTimeline', type: 'timeline', items: [
       {d: '2030-12-31', label: 'đến 31/12/2030', name: 'Lệ phí trước bạ ô tô điện 0% (NĐ 51/2025, 202/2026)', st: 'Đã ban hành', what: '0% lần đầu cho ô tô điện chạy pin đến hết 31/12/2030', who: 'HAX (đại lý VinFast) · SVC · CTF', v: 'Cơ cấu xe điện/xe xăng, doanh số', url: LPTB},
+      {d: '2026-01-01', name: 'Thuế TTĐB mới (Luật 66/2025/QH15)', st: 'Đã ban hành', what: 'Xe điện chạy pin 3%; xe xăng 9 chỗ trở xuống 35–150% theo dung tích xi-lanh', who: 'HAX · SVC · CTF · TMT', v: 'Giá bán và cơ cấu xe điện/xe xăng', url: 'https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Luat-thue-tieu-thu-dac-biet-2025-so-66-2025-QH15-621225.aspx'},
       {d: '2026-01-01', name: 'Lương tối thiểu vùng (NĐ 293/2025)', st: 'Đã ban hành', what: '+7,2%; vùng I 5.310.000 đ/tháng', who: 'Cả ngành (xe máy)', v: 'Sức mua nhóm thu nhập trung bình', url: 'https://nhadautu.vn/chinh-thuc-tang-luong-toi-thieu-vung-tu-1-1-2026-d100632.html'},
       {d: '2026-12-31', label: 'hết 31/12/2026', name: 'Hết giảm 2% VAT (NQ Quốc hội 17/6/2025)', st: 'Đã ban hành', what: 'Từ 1/1/2027 nhiều hàng hóa, dịch vụ trở lại 10%', who: 'Cả ngành', v: 'Giá xe lăn bánh', url: 'https://baodauthau.vn/quoc-hoi-thong-qua-giam-2-thue-vat-voi-nhieu-hang-hoa-dich-vu-den-het-nam-2026-post180339.html'}],
-      method: 'Mốc là ngày hiệu lực; với lệ phí trước bạ, mốc ghi là ngày cuối áp dụng. Thuế TTĐB xe điện tăng từ 3/2027 mới thấy trong bài báo, chưa mở được văn bản gốc nên chưa đưa vào.'},
+      method: 'Mốc là ngày hiệu lực; với lệ phí trước bạ, mốc ghi là ngày cuối áp dụng. Thuế TTĐB hiện hành (Luật 66/2025/QH15, hiệu lực 01/01/2026: xe điện chạy pin 3%, xe xăng 35–150%) xem sub-tab Chính sách & thuế. Mức TTĐB xe điện tăng từ 3/2027 mới thấy trong bài báo, chưa mở được văn bản gốc nên chưa đưa vào mốc.'},
     {id: 'chAutoPE', type: 'val', ids: [['224', 'Bán lẻ xe (HAX, SVC)', C.navy]], table: 'tbl-auto-pe', src: ['vnd'],
       method: 'Rổ "Bán lẻ xe" của VNDirect (HAX, SVC). P/E = tổng vốn hóa ÷ tổng lợi nhuận 4 quý. Vẽ mỗi 5 phiên.',
-      insight: 'P/E đại lý dao động mạnh vì lợi nhuận mỏng: một quý lãi tăng làm P/E giảm nhanh. Kiểm tiếp lợi nhuận 4 quý ở chart doanh thu, lợi nhuận.'},
-    {id: 'chAutoPlan', type: 'tiles', items: [['Kế hoạch 2026 · HAX', 'LNTT 180–200 tỷ', 'gấp 4–5 lần, chưa gồm đại lý VinFast'], ['Kết quả 6T/2026 · HAX', 'LNTT 49,8 tỷ', '25% kế hoạch; Q2 doanh thu 1.559 tỷ (+52%)'], ['Kế hoạch 2026 · SVC', '22.094 / ~159 tỷ', 'doanh thu (−21%) / LNST (−68%, nền 2025 có lãi bất thường)'], ['Kết quả 6T/2026 · SVC', '103,5 tỷ lãi ròng', '−30% so cùng kỳ · 65% kế hoạch']],
+      get insight() { return insPE(); }},
+    {id: 'chAutoPlan', type: 'tiles', get items() { return [['Kế hoạch 2026 · HAX', 'LNTT 180–200 tỷ', 'gấp 4–5 lần, chưa gồm đại lý VinFast'], planHax() || ['Kết quả 6T/2026 · HAX', 'LNTT 49,8 tỷ', '25% kế hoạch; Q2 doanh thu 1.559 tỷ (+52%)'], ['Kế hoạch 2026 · SVC', '22.094 / ~159 tỷ', 'doanh thu (−21%) / LNST (−68%, nền 2025 có lãi bất thường)'], ['Kết quả 6T/2026 · SVC', '103,5 tỷ lãi ròng', '−30% so cùng kỳ · 65% kế hoạch']]; },
       src: [['HAX qua DNSE', 'https://www.dnse.com.vn/senses/tin-tuc/haxaco-kinh-doanh-ra-sao-sau-khi-mua-cong-ty-phan-phoi-xe-vinfast-35252657'], ['SVC qua Nhà đầu tư', 'https://nhadautu.vn/thi-truong-o-to-tang-toc-doanh-nghiep-nao-huong-loi-d106829.html']], method: 'Số doanh nghiệp công bố, kỳ ghi ở từng ô. HAX: số Q2 hợp nhất (DNSE) khác số công ty mẹ ở một số bài.'},
   ],
   sourceManual: [],

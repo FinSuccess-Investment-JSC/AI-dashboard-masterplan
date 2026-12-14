@@ -1,0 +1,402 @@
+{
+ "schema": "indicator-mapping/1",
+ "port": {
+  "indicators": [
+   {
+    "cycle_indicator": "customs_trade",
+    "industry_driver": "d_trade",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chTrade",
+    "source_block_id": "cg-10",
+    "dataset_id": "data/port-public-data.json#blocks.macro.series.exports+imports",
+    "transformation": "Cùng tháng X+N (chỉ tháng đủ hai vế) -> yoy3m; chart vẽ X và N rời, không vẽ tổng/YoY",
+    "freq": "M",
+    "known_lag_days": 7,
+    "expected_sign": 1,
+    "role": "coincident",
+    "status": "actual",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "kim ngạch XNK (USD) -> khối lượng hàng qua cảng -> doanh thu bốc xếp"
+    },
+    "backtest": {
+     "target": "revenue_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.8331,
+     "n": 25,
+     "p_adj": 0.0,
+     "ref": "validation.items[0]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "corr": 0.8331,
+      "n": 25,
+      "p_adj": 0.0,
+      "ref": "validation.items[0]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "corr": 0.226,
+      "n": 23,
+      "p_adj": 1.0,
+      "ref": "validation.items[1]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "corr": 0.5328,
+      "n": 23,
+      "p_adj": 0.28509,
+      "ref": "validation.items[2]"
+     }
+    ],
+    "rationale": "Cầu hàng hóa qua cảng; kim ngạch tính USD nên gộp cả giá. Kiểm định lag 0 tháng với doanh thu cảng nên gán đồng pha, không dẫn dắt.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/port.py",
+      "ref": "indicators[id=customs_trade]"
+     },
+     {
+      "file": "data/cycle/port.json",
+      "ref": "validation.items"
+     }
+    ],
+    "limitations": [
+     "Gộp giá hàng (USD), không phải TEU",
+     "Thiếu NK 01/2025 -> g3 null 2025-01..04 và 2026-01..04",
+     "Role đổi từ leading thành coincident theo kiểm định lag 0"
+    ],
+    "dynamic": false,
+    "source_sub_pane": "of-mt2-volume",
+    "source_tab": "mt2"
+   },
+   {
+    "cycle_indicator": "customs_exports",
+    "industry_driver": "d_trade",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chTrade",
+    "source_block_id": "cg-10",
+    "dataset_id": "data/port-public-data.json#blocks.macro.series.exports",
+    "transformation": "Chuỗi Xuất khẩu của chart -> yoy3m",
+    "freq": "M",
+    "known_lag_days": 7,
+    "expected_sign": 1,
+    "role": "coincident",
+    "status": "actual",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "xuất khẩu -> container xuất qua cảng cửa ngõ -> doanh thu"
+    },
+    "backtest": {
+     "target": "revenue_yoy",
+     "verdict": "supported",
+     "lag_m": 1,
+     "corr": 0.8095,
+     "n": 26,
+     "p_adj": 0.0,
+     "ref": "validation.items[3]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 1,
+      "corr": 0.8095,
+      "n": 26,
+      "p_adj": 0.0,
+      "ref": "validation.items[3]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.1764,
+      "n": 27,
+      "p_adj": 1.0,
+      "ref": "validation.items[4]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "corr": 0.384,
+      "n": 25,
+      "p_adj": 0.29808,
+      "ref": "validation.items[5]"
+     }
+    ],
+    "rationale": "Xuất khẩu là hàng container chủ lực qua cảng cửa ngõ; kiểm định cho lag 1 tháng với doanh thu cảng (đồng pha, không dẫn dắt sớm).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/port.py",
+      "ref": "indicators[id=customs_exports]"
+     },
+     {
+      "file": "data/cycle/port.json",
+      "ref": "validation.items"
+     }
+    ],
+    "limitations": [
+     "USD gộp giá",
+     "Lag 1 tháng: đồng pha, không dẫn dắt sớm"
+    ],
+    "dynamic": false,
+    "source_sub_pane": "of-mt2-volume",
+    "source_tab": "mt2"
+   },
+   {
+    "cycle_indicator": "overseas_freight",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chSea",
+    "source_block_id": "cg-14",
+    "dataset_id": "data/port-public-data.json#blocks.macro.series.overseas_freight",
+    "transformation": "Mức (triệu tấn) -> yoy3m; đường tím trên chart chSea",
+    "freq": "M",
+    "known_lag_days": 36,
+    "expected_sign": 1,
+    "role": "coincident",
+    "status": "actual",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "khối lượng vận chuyển ngoài nước -> (gián tiếp) sản lượng cảng"
+    },
+    "backtest": {
+     "target": "revenue_yoy",
+     "verdict": "weak",
+     "lag_m": 0,
+     "corr": 0.0802,
+     "n": 22,
+     "p_adj": 1.0,
+     "ref": "validation.items[6]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.0802,
+      "n": 22,
+      "p_adj": 1.0,
+      "ref": "validation.items[6]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.0816,
+      "n": 22,
+      "p_adj": 1.0,
+      "ref": "validation.items[7]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 1,
+      "corr": 0.2308,
+      "n": 24,
+      "p_adj": 0.30866,
+      "ref": "validation.items[8]"
+     }
+    ],
+    "rationale": "Khối lượng vận chuyển hàng hóa ngoài nước (chủ yếu đội tàu VN); kiểm định cho thấy gần như không tương quan với doanh thu cảng nên không dùng gán pha.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/port.py",
+      "ref": "indicators[id=overseas_freight]"
+     },
+     {
+      "file": "data/cycle/port.json",
+      "ref": "validation.items"
+     }
+    ],
+    "limitations": [
+     "Tên NSO \"Vận chuyển hàng hóa ngoài nước\", chưa tách phương thức: CONFLICT cách mô tả cũ (\"đường biển\" ở cycle, \"mọi phương thức\" ở chart), nay dùng đúng tên NSO",
+     "Đội tàu VN, không phải thông lượng cảng",
+     "Mẫu n < 24 quý"
+    ],
+    "dynamic": false,
+    "source_sub_pane": "of-mt2-freight",
+    "source_tab": "mt2"
+   },
+   {
+    "cycle_indicator": "sea_freight",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chSea",
+    "source_block_id": "cg-14",
+    "dataset_id": "data/port-public-data.json#blocks.macro.series.sea_freight",
+    "transformation": "Mức (triệu tấn) -> yoy3m; cột trên chart chSea, cũng KPI spk-sea",
+    "freq": "M",
+    "known_lag_days": 36,
+    "expected_sign": 1,
+    "role": "coincident",
+    "status": "actual",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "khối lượng đường biển đội tàu VN -> (gián tiếp) sản lượng cảng"
+    },
+    "backtest": {
+     "target": "revenue_yoy",
+     "verdict": "weak",
+     "lag_m": 1,
+     "corr": 0.1202,
+     "n": 24,
+     "p_adj": 1.0,
+     "ref": "validation.items[9]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 1,
+      "corr": 0.1202,
+      "n": 24,
+      "p_adj": 1.0,
+      "ref": "validation.items[9]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.1016,
+      "n": 23,
+      "p_adj": 1.0,
+      "ref": "validation.items[10]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 1,
+      "corr": 0.315,
+      "n": 24,
+      "p_adj": 1.0,
+      "ref": "validation.items[11]"
+     }
+    ],
+    "rationale": "Gồm cả tuyến nội địa và ngoài nước (phần lớn hàng rời); dùng đối chiếu chuỗi ngoài nước.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/port.py",
+      "ref": "indicators[id=sea_freight]"
+     },
+     {
+      "file": "data/cycle/port.json",
+      "ref": "validation.items"
+     }
+    ],
+    "limitations": [
+     "Đội tàu VN, hãng tàu nước ngoài chở phần lớn hàng XNK"
+    ],
+    "dynamic": false,
+    "source_sub_pane": "of-mt2-freight",
+    "source_tab": "mt2"
+   },
+   {
+    "cycle_indicator": "pw_container_total",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chPwMonthly",
+    "source_block_id": "cg-23",
+    "dataset_id": "data/port-public-data.json#blocks.portwatch.series.pw_container_exp+pw_container_imp",
+    "transformation": "Xuất + nhập (triệu tấn) -> yoy3m; chart vẽ xuất và nhập rời",
+    "freq": "M",
+    "known_lag_days": 10,
+    "expected_sign": 1,
+    "role": "coincident",
+    "status": "proxy",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "tấn container qua cảng (AIS) -> sản lượng cảng"
+    },
+    "backtest": {
+     "target": "revenue_yoy",
+     "verdict": "weak",
+     "lag_m": 3,
+     "corr": -0.2091,
+     "n": 26,
+     "p_adj": 1.0,
+     "ref": "validation.items[12]"
+    },
+    "backtest_all_targets": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": -0.2091,
+      "n": 26,
+      "p_adj": 1.0,
+      "ref": "validation.items[12]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": -0.2632,
+      "n": 26,
+      "p_adj": 1.0,
+      "ref": "validation.items[13]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.3787,
+      "n": 27,
+      "p_adj": 0.8987,
+      "ref": "validation.items[14]"
+     }
+    ],
+    "rationale": "Ước tính từ tín hiệu tàu, không phải số liệu cảng; chuỗi quốc gia đến 2026-10. Độ phủ không đầy đủ so với TEU cả nước, chỉ dùng đối chiếu.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/port.py",
+      "ref": "indicators[id=pw_container_total]"
+     },
+     {
+      "file": "data/cycle/port.json",
+      "ref": "validation.items"
+     }
+    ],
+    "limitations": [
+     "Ước tính AIS, phủ một phần (61,4 triệu tấn 2025 vs 34,36 triệu TEU toàn quốc)",
+     "Dấu ngược kỳ vọng trong kiểm định"
+    ],
+    "dynamic": false,
+    "source_sub_pane": "of-mt2-volume",
+    "source_tab": "mt2"
+   }
+  ],
+  "gaps": [
+   {
+    "what": "Chuỗi TEU theo tháng (VPA)",
+    "reason": "Chỉ nằm trong port-news ev1/ev2 (T10/2026 +8,38%, 10T +9,2%, 11T +8%), không có series; thước đo volume đúng nhất cho pha"
+   },
+   {
+    "what": "Chỉ báo giá bốc xếp (d_price)",
+    "reason": "chTariff, chTariffIdx, chPpi là chart có nhưng chưa có chuỗi tháng dài trong Chu kỳ (PPI theo quý, khung giá theo nấc)"
+   },
+   {
+    "what": "Chỉ báo biên / lợi nhuận (d_margin, d_earn)",
+    "reason": "Dùng nhóm cg-fin-* và q-gm, q-npat ở tab Tài chính, không phải chỉ báo Chu kỳ"
+   }
+  ]
+ }
+}

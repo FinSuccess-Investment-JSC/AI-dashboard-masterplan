@@ -41,7 +41,9 @@ function card(id, title, sub) {
 function foot(c, note) {
   c.el.querySelectorAll(':scope > .pw-src, :scope > .pw-src-note').forEach(n => n.remove());
   c.el.append(el('div', 'pw-src', `Nguồn: ${SRC}; tự tính`));
-  c.el.append(el('div', 'pw-src-note', `${note ? esc(note) + ' · ' : ''}cập nhật ${esc(D.captured.split('-').reverse().join('/'))}`));
+  // Rổ đang vẽ: tab Chu kỳ dùng 4 mã (không có QNS, đa ngành) nên số "toàn ngành" hai tab khác nhau khi rổ này gồm QNS.
+  const bk = sel(), basket = bk.length ? `rổ ${bk.join(', ')}${bk.includes('QNS') ? ' (tab Chu kỳ dùng 4 mã, không có QNS)' : ''}` : '';
+  c.el.append(el('div', 'pw-src-note', `${note ? esc(note) + ' · ' : ''}${basket ? esc(basket) + ' · ' : ''}cập nhật ${esc(D.captured.split('-').reverse().join('/'))}`));
 }
 function seg(c, name, opts, get, set) {
   // Nút "Cách xem" / "Đơn vị" tách thành ô riêng, đặt bên phải; nút chọn chỉ tiêu ở bên trái (25/11/2026, theo yêu cầu người dùng).
@@ -182,7 +184,7 @@ function wf(steps, unit) {
 function groupPicker(c, get, set) { const g = el('select', 'pf-sel'); c.ctl.append(g); g.addEventListener('change', () => set(g.value)); return () => { g.innerHTML = `<option value="all">Tất cả nhóm đang chọn</option>` + D.groups.filter(x => S.groups.includes(x.id)).map(x => `<option value="${x.id}"${x.id === get() ? ' selected' : ''}>${esc(x.label)}</option>`).join(''); if (get() !== 'all' && !S.groups.includes(get())) set('all', true); }; }
 const scopeOf = gid => gid === 'all' ? sel() : sel().filter(t => E.groupOf[t] === gid);
 function s72() {
-  const s = section('1.2', 'Biên lợi nhuận', 'Vì sao biên mỗi nhóm khác nhau, và cái gì đang làm biên thay đổi (giá bông, giá xơ, giá gia công, tỷ giá)?');
+  const s = section('1.2', 'Biên lợi nhuận', 'Vì sao biên mỗi nhóm khác nhau, và cái gì đang làm biên thay đổi (giá mía thu mua, giá đường thô/nhập, giá bán nội địa, tồn kho)?');
   // Chart 1: biên theo thời gian
   const c1 = card('sugar-fin-margin', 'Biên lợi nhuận theo thời gian (%)', 'Biên gộp, EBITDA, EBIT, LNST trên doanh thu · chọn nhóm'); let g1 = 'all'; const p1 = groupPicker(c1, () => g1, (v, q) => { g1 = v; if (!q) draw1(); });
   function draw1() { p1(); const x = scopeOf(g1), L = E.labels(S.mode), r = n => E.ratio({m: n}, {m: 'revenue'}, x, S.mode, 100).values;

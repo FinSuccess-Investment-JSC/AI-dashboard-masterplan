@@ -26,6 +26,7 @@ SCHEMA_REV = 2  # 2 = vùng chết robust + pha 'stable' + validation có độ 
 DEADBAND_RATIONALE = ('Vùng chết = k x MAD (chưa chuẩn hóa) của g và d, fit chỉ trên quá khứ đến kỳ đang xét (expanding); k = 0,5 chốt trước khi xem kết quả: '
                       '~0,34 sigma nếu phân phối chuẩn, bỏ nhiễu quanh d = 0 nhưng không nuốt chuyển pha thật. Chưa đủ min_n quan sát thì dùng ngưỡng cố định '
                       'band_g/band_d của config (method = config_fallback). |d| trong vùng chết = Ổn định (stable), đơn vị d = điểm % (0,01 = 1 điểm %).')
+EVENT_COST = ce.EVENT_COST
 DEFAULT_RUN = {'fin_cov': 0.70, 'b_window_q': 4, 'horizon_m': 6, 'cash_rate': 0.0, 'price_start': '2016-01-01'}
 MOMENTUM_LABELS = {'accel': 'Tăng tốc', 'stable': 'Ổn định', 'decel': 'Chậm lại'}
 REQUIRED_TOP = ['schema', 'key', 'page', 'label', 'benchmark', 'mode', 'built_at', 'config', 'phases', 'vn_index', 'views',
@@ -37,8 +38,9 @@ CONVENTIONS = [
     'Tín hiệu chuyển chế độ chỉ ghi khi giữ `confirm` kỳ liên tiếp (kỳ Chưa rõ cắt chuỗi xác nhận; kỳ Ổn định trung tính, không reset chuỗi nhưng không tính vào bộ đếm); ngày tín hiệu = ngày thông tin (known) của kỳ xác nhận; không làm trơn hai phía.',
     'Chuỗi dẫn xuất có known = max known các kỳ cấu thành; giao dịch tại giá đóng cửa phiên đầu tiên SAU ngày tín hiệu.',
     'A = tín hiệu vận hành; B = xác nhận lợi nhuận (quý đầu trong b_window_q quý có LNST cổ đông mẹ cùng chiều, mẫu đủ fin_cov).',
-    'Giá cổ phiếu là giá điều chỉnh cổ tức; VN-Index là chỉ số giá (không gồm cổ tức). Rổ hồi cứu theo danh sách mã hiện tại: có thiên lệch sống sót.',
-    'Kiểm định chỉ báo -> kết quả quý: tương quan Pearson theo lag riêng, p từ hồi quy Newey-West (lag HAC = floor(n^(1/3)) giới hạn [1, 4]), CI bootstrap khối (khối = max(2, ceil(n^(1/3)))), có độ nhạy x0,5 và x2; nhân p với số lag đã thử, hiệu chỉnh Holm; n < min_n -> insufficient; n < 24 quý ghi cảnh báo mẫu nhỏ.',
+    'Rổ dựng từ adClose (giá điều chỉnh cổ tức tiền và cổ phiếu, gần lợi suất tổng) nên KHÔNG phải price return thuần; VN-Index là chỉ số giá (không gồm cổ tức). So rổ với VN-Index lệch có lợi cho rổ phần cổ tức tiền (xấp xỉ vài điểm % mỗi năm, tùy ngành). Rổ hồi cứu theo danh sách mã hiện tại: có thiên lệch sống sót.',
+    'Lợi suất sự kiện A/B: khóa post*/ret/excess_pp là bản GỘP phí (không trừ chi phí giao dịch); khóa *_net trừ phí môi giới 0,15% mỗi chiều, thuế bán 0,1%, nửa spread 0,2% (EVENT_COST, giả định, chưa đo bằng sổ lệnh).',
+    'Kiểm định chỉ báo -> kết quả quý: tương quan Pearson theo lag riêng, p từ hồi quy Newey-West (lag HAC = floor(n^(1/3)) giới hạn [1, 4], hiệu chỉnh mẫu nhỏ n/(n-2), t với bậc tự do hiệu dụng), CI bootstrap khối (khối = max(2, ceil(n^(1/3)))), có độ nhạy x0,5 và x2; nhân p với số lag đã thử, hiệu chỉnh Holm; n < min_n -> insufficient; n < 24 quý ghi cảnh báo mẫu nhỏ.',
     'Giai đoạn stress (Covid) nằm trong kết quả CHÍNH; bản loại tháng có cờ chỉ là độ nhạy (research.sensitivity.no_covid).',
 ]
 
@@ -119,6 +121,9 @@ def build_op(opcfg: dict, view_cfg: dict, phase_cfg: dict, mode: str, as_of=None
             src.update({'phase': row['phase'], 'regime': row['regime'], 'd': r(row['d']), 'signal': row['signal']})
             if row.get('deadband'):
                 src['deadband'] = {'g': r(row['deadband']['g']), 'd': r(row['deadband']['d']), 'method': row['deadband']['method']}
+                gdb = row['deadband']['g']
+                if row['phase'] == 'stable' and gdb is not None and src['g3'] is not None and abs(src['g3']) > gdb:
+                    src['stable_level'] = 'up' if src['g3'] > 0 else 'down'  # 'Ổn định' chỉ theo gia tốc: g3 vẫn vượt vùng chết g (tăng/giảm kéo dài), UI có thể ghi rõ
     else:  # momentum: không ép pha; chỉ g, d và nhãn động lượng (cùng vùng chết robust cho d)
         g_hist, d_hist = [], []
         for src in out_rows:
@@ -135,6 +140,11 @@ def build_op(opcfg: dict, view_cfg: dict, phase_cfg: dict, mode: str, as_of=None
             src['momentum_label'] = MOMENTUM_LABELS.get(m)
             src['deadband'] = {'g': r(dg), 'd': r(bd), 'method': meth}
     meta = {k: opcfg.get(k) for k in ('id', 'label', 'unit', 'scope', 'source', 'freq', 'note', 'phase_note')}
+    if opcfg.get('resolution'):  # chuỗi làm tròn thô (TS-12): bước làm tròn + so với band_g để cảnh báo pha đổi vì độ phân giải
+        last = next((x['v'] for x in reversed(out_rows) if x['v']), None)
+        step = opcfg['resolution'].get('step')
+        meta['resolution'] = {**opcfg['resolution'], 'step_pct_of_last': r(step / last, 4) if step and last else None,
+                              'band_g': phase_cfg.get('band_g')}
     meta['id'] = meta['id'] or opcfg.get('id')
     meta['freq'] = meta['freq'] or 'Tháng'
     meta['rows'] = out_rows
@@ -285,7 +295,11 @@ def build_indicator(spec, as_of=None):
             o['g3'] = o['t']
         out.append(o)
     ind = {k: spec.get(k) for k in ('id', 'label', 'unit', 'freq', 'source', 'source_url', 'role', 'direction', 'transform', 'season',
-                                    'views', 'status', 'known_lag_days', 'formula', 'note', 'lag_range', 'targets', 'target_directions')}
+                                    'views', 'status', 'known_lag_days', 'formula', 'note', 'lag_range', 'targets', 'target_directions',
+                                    'source_chart', 'transform_note')}
+    for k in ('source_chart', 'transform_note'):  # liên kết chart gốc (assets/cycle-link.js): chỉ ghi khi ngành đã gán, ngành chưa gán không đổi JSON
+        if ind.get(k) is None:
+            ind.pop(k, None)
     ind['freq'] = ind['freq'] or 'M'
     ind['transform'] = tf
     ind['season'] = bool(spec.get('season'))
@@ -390,6 +404,21 @@ def hac_t(x, y, lag=2):
     return b, b / math.sqrt(var)
 
 
+def hac_p(x, y, lag):
+    """t-stat và p hai phía của hệ số góc, đã hiệu chỉnh mẫu nhỏ (Q-02/hac_t).
+
+    Bản cũ dùng t(n-2) với phương sai Newey-West chưa hiệu chỉnh nên bác bỏ H0 quá nhiều (mô phỏng iid: 16%/11%/13% tại n=16/24/27 so với 5% danh định).
+    Nay: phương sai nhân n/(n-2) (HC1, 2 tham số) và bậc tự do hiệu dụng = max(2, floor(n/(lag+1)) - 2) (số khối độc lập theo độ rộng cửa sổ Bartlett).
+    Mô phỏng iid (3000 lần, n = 16/24/27/40): bác bỏ 4,1%/6,2%/4,1%/5,9%. Trả (b, t_hc1, p, df)."""
+    b, t = hac_t(x, y, lag)
+    n = len(x)
+    if t is None:
+        return b, None, None, None
+    t1 = t * math.sqrt((n - 2) / n)
+    df = max(2, n // (lag + 1) - 2)
+    return b, t1, t_pvalue(t1, df), df
+
+
 def block_bootstrap_ci(x, y, block=4, reps=1000, seed=7):
     n = len(x)
     if n < 8:
@@ -433,8 +462,10 @@ TARGETS = {
 }
 
 
-def target_series(fq, target):
-    return {row['q']: TARGETS[target](row) for row in fq if row.get('covered') and TARGETS[target](row) is not None}
+def target_series(fq, target, npat_min_base=None):
+    """npat_min_base (tỷ đồng): loại quý có nền LNST cùng kỳ nhỏ hơn mức này khỏi mục tiêu npat_yoy (tăng trưởng từ nền quá nhỏ làm Pearson nhạy outlier)."""
+    return {row['q']: TARGETS[target](row) for row in fq if row.get('covered') and TARGETS[target](row) is not None
+            and not (target == 'npat_yoy' and npat_min_base is not None and (row.get('npat_base') is None or row['npat_base'] < npat_min_base))}
 
 
 def quarter_pairs(tseries, tgt, lag_m):
@@ -450,6 +481,17 @@ def quarter_pairs(tseries, tgt, lag_m):
     return xs, ys, qs
 
 
+def diff_check(xs, ys, qs):
+    """Kiểm tra sai phân quý-quý (VT-08): tương quan của thay đổi x và thay đổi y giữa hai quý LIỀN NHAU. Chỉ mô tả, không p, không đổi verdict;
+    corr = None khi < 8 cặp sai phân."""
+    dx, dy = [], []
+    for i in range(1, len(qs)):
+        if ce.q_add(qs[i - 1], 1) == qs[i]:
+            dx.append(xs[i] - xs[i - 1])
+            dy.append(ys[i] - ys[i - 1])
+    return {'n': len(dx), 'corr': r(pearson(dx, dy)) if len(dx) >= 8 else None}
+
+
 def validate(indicators, tmaps, views, vcfg):
     min_n = vcfg.get('min_n', 16)
     rep_targets = vcfg.get('targets', ['revenue_yoy', 'npat_yoy', 'gm_chg'])
@@ -459,30 +501,29 @@ def validate(indicators, tmaps, views, vcfg):
         for vk in ind.get('views') or ['all']:
             fq = views.get(vk, {}).get('fin') or []
             for tg in ind.get('targets') or rep_targets:
-                tgt = target_series(fq, tg)
+                tgt = target_series(fq, tg, vcfg.get('npat_min_base'))
                 direction = (ind.get('target_directions') or {}).get(tg, ind.get('direction'))
                 best = None
                 tried = 0
                 for lag in range(lo, hi + 1):
-                    xs, ys, _ = quarter_pairs(tmaps[ind['id']], tgt, lag)
+                    xs, ys, qs = quarter_pairs(tmaps[ind['id']], tgt, lag)
                     c = pearson(xs, ys) if len(xs) >= 4 else None
                     if c is None:
                         continue
                     tried += 1
                     score = c * direction if direction else abs(c)
                     if best is None or score > best[0]:
-                        best = (score, lag, c, xs, ys)
+                        best = (score, lag, c, xs, ys, qs)
                 item = {'indicator': ind['id'], 'view': vk, 'target': tg, 'lag_m': None, 'corr': None, 'n': 0, 'ci95': None, 'p': None,
                         'p_adj': None, 'hac_se': None, 'direction_ok': None, 'verdict': 'insufficient', 'note': None}
                 if best is None:
                     item['note'] = 'Không đủ cặp quan sát chung giữa chỉ báo và kết quả kinh doanh'
                     items.append(item)
                     continue
-                _, lag, c, xs, ys = best
+                _, lag, c, xs, ys, qs = best
                 n = len(xs)
                 hl, bb = hac_lag(n), boot_block(n)
-                b, t = hac_t(xs, ys, hl)
-                p = t_pvalue(t, n - 2) if t is not None else None
+                b, t, p, hdf = hac_p(xs, ys, hl)
                 if p is not None:
                     p = min(1.0, p * tried)  # đã thử `tried` lag
                 sd = None
@@ -495,13 +536,14 @@ def validate(indicators, tmaps, views, vcfg):
                     ll = _scaled(hl, f, 1, max(1, min(8, n - 2)))
                     sens['block'][tag], sens['hac_lag'][tag] = bl, ll
                     sens['ci95'][tag] = block_bootstrap_ci(xs, ys, block=bl, seed=vcfg.get('seed', 7))
-                    _, ts = hac_t(xs, ys, ll)
-                    ps = t_pvalue(ts, n - 2) if ts is not None else None
+                    _, ts, ps, _ = hac_p(xs, ys, ll)
                     sens['p'][tag] = None if ps is None else r(min(1.0, ps * tried), 5)
                 item.update({'lag_m': lag, 'corr': r(c), 'n': n, 'ci95': block_bootstrap_ci(xs, ys, block=bb, seed=vcfg.get('seed', 7)),
-                             'p': r(p, 5), 'hac_se': r(sd, 5), 'hac_lag': hl, 'block': bb, 'sens': sens,
+                             'p': r(p, 5), 'hac_se': r(sd, 5), 'hac_lag': hl, 'hac_df': hdf, 'block': bb, 'sens': sens,
                              'small_sample': n < SMALL_N,
                              'direction': direction, 'direction_ok': None if not direction else (c > 0) == (direction > 0)})
+                if vcfg.get('diff_check'):
+                    item['diff'] = diff_check(xs, ys, qs)
                 if hi > lo and lag in (lo, hi):
                     item['note'] = f'Lag tốt nhất chạm biên khoảng thử [{lo}, {hi}] tháng - thận trọng'
                 items.append(item)
@@ -518,6 +560,13 @@ def validate(indicators, tmaps, views, vcfg):
         elif (it['p_adj'] is not None and it['p_adj'] < 0.05 and it['ci95'] and it['ci95'][0] * it['ci95'][1] > 0
               and it['direction_ok'] is not False):
             it['verdict'] = 'supported'
+            dc = it.get('diff')
+            if dc and (dc['corr'] is None or dc['corr'] * it['corr'] <= 0 or abs(dc['corr']) < 0.3):
+                it['note'] = _join(it['note'], 'Sai phân quý-quý không ủng hộ' + ('' if dc['corr'] is None else f" (r = {dc['corr']:.2f}, n = {dc['n']})")
+                                   + ': tương quan mức có thể do xu hướng chung, không phải quan hệ dẫn')
+                it['diff_robust'] = False
+            elif dc:
+                it['diff_robust'] = True
             sn = it['sens']
             ci_ok = all(c is not None and c[0] * c[1] > 0 for c in sn['ci95'].values())
             p_ok = all(v is not None and v < 0.05 for v in sn['p'].values())
@@ -531,6 +580,26 @@ def validate(indicators, tmaps, views, vcfg):
 
 
 # ---------------- build ----------------
+def add_by_ticker(items, tmaps, views, fin, mk, run, as_of, vcfg):
+    """Mô tả (không kiểm định, không p): tương quan chỉ báo -> kết quả TỪNG mã tại lag đã chọn của item, để thấy hiệu ứng triệt tiêu khi gộp rổ
+    (vd cá tra: VHC/ANV hưởng giá cao, IDI chịu). Chỉ bật khi config validation.by_ticker = True; n < 8 quý thì corr = None."""
+    cache = {}
+    for it in items:
+        if it.get('lag_m') is None or it['indicator'] not in tmaps:
+            continue
+        agg = views.get(it['view'], {}).get('fin_tickers') or []
+        if len(agg) < 2:
+            continue
+        out = {}
+        for t in agg:
+            if t not in cache:
+                cache[t] = fin_aggregate(fin, mk, [t], run, as_of)
+            tgt = target_series(cache[t], it['target'], vcfg.get('npat_min_base'))
+            xs, ys, _ = quarter_pairs(tmaps[it['indicator']], tgt, it['lag_m'])
+            out[t] = {'n': len(xs), 'corr': r(pearson(xs, ys)) if len(xs) >= 8 else None}
+        it['by_ticker'] = out
+
+
 def build(cfg: dict, as_of: str | None = None, now: str | None = None) -> dict:
     ph = {**DEFAULT_PHASE, **cfg.get('phase', {})}
     ph['deadband'] = {**ce.DEADBAND_DEFAULT, **ph.get('deadband', {})}
@@ -571,21 +640,23 @@ def build(cfg: dict, as_of: str | None = None, now: str | None = None) -> dict:
             a = ev['signal_known']
             has_px = bool(basket) and a is not None
             ev['A'] = {'date': a, 'pre3': ce.pre_return(bidx, vn, a, 3) if has_px else None,
-                       **{f'post{h}': (ce.path_stats(bidx, vn, a, h) if has_px else None) for h in (1, 3, 6)}}
+                       **{f'post{h}': (ce.path_stats(bidx, vn, a, h, EVENT_COST) if has_px else None) for h in (1, 3, 6)}}
             b = find_b(ev, fq, ev['type'], run)
             ev['B'] = b
             if b.get('date'):
                 bd = b['date']
                 ev['B'].update({'pre3': ce.pre_return(bidx, vn, bd, 3) if basket else None,
-                                **{f'post{h}': (ce.path_stats(bidx, vn, bd, h) if basket else None) for h in (1, 3, 6)}})
+                                **{f'post{h}': (ce.path_stats(bidx, vn, bd, h, EVENT_COST) if basket else None) for h in (1, 3, 6)}})
                 if a:
                     ev['B']['lag_days'] = (dt.date.fromisoformat(bd) - dt.date.fromisoformat(a)).days
             if ev['type'] == 'upturn':
-                ev['early_vs_wait'] = ce.early_vs_wait(bidx, a, b.get('date'), run['horizon_m'], run['cash_rate']) if has_px else None
+                ev['early_vs_wait'] = ce.early_vs_wait(bidx, a, b.get('date'), run['horizon_m'], run['cash_rate'], EVENT_COST) if has_px else None
             else:
-                hold = ce.path_stats(bidx, vn, a, run['horizon_m']) if has_px else None
+                hold = ce.path_stats(bidx, vn, a, run['horizon_m'], EVENT_COST) if has_px else None
                 ev['hold_vs_reduce'] = None if hold is None else {'entry': hold['entry'], 'end': hold['end'], 'hold': hold['ret'],
-                                                                  'reduce': 0.0, 'diff_pp': hold['ret'] * 100, 'bench': hold['bench']}
+                                                                  'reduce': 0.0, 'diff_pp': hold['ret'] * 100, 'bench': hold['bench'],
+                                                                  'hold_net': hold['ret'], 'reduce_net': -EVENT_COST['sell'],
+                                                                  'diff_pp_net': (hold['ret'] + EVENT_COST['sell']) * 100}  # đang nắm giữ: không phát sinh phí; giảm tỷ trọng: trả phí+thuế bán
             kq = [row for row in fq if row.get('known') and a and row['known'] <= a]
             ev['fin_known_at_A'] = ({'q': kq[-1]['q'], 'npat_yoy': kq[-1].get('npat_yoy'), 'metric': kq[-1].get('metric'),
                                      'regime': kq[-1].get('regime')} if kq else None)
@@ -614,8 +685,13 @@ def build(cfg: dict, as_of: str | None = None, now: str | None = None) -> dict:
         tmaps[ind['id']] = tm
         if ind['status'] == 'proxy' and not ind.get('formula'):
             notes.append(f"Chỉ báo {ind['id']} là proxy nhưng thiếu formula")
+        sc = [x for x in (ind['source_chart'] if isinstance(ind.get('source_chart'), list) else [ind.get('source_chart')]) if x is not None]
+        if ind.get('source_chart') is not None and not all(isinstance(x, dict) and (x.get('el') or x.get('block')) for x in sc):
+            notes.append(f"Chỉ báo {ind['id']}: source_chart thiếu cả el lẫn block")
     vcfg = cfg.get('validation', {})
     items = validate([i for i in indicators if i['rows']], tmaps, views, vcfg) if fin['periods'] else []
+    if vcfg.get('by_ticker') and items:
+        add_by_ticker(items, tmaps, views, fin, mk, run, as_of, vcfg)
     sup = [it for it in items if it['verdict'] == 'supported']
     sens_summary = {'n_items': len(items), 'n_supported': len(sup), 'n_supported_not_robust': sum(1 for it in sup if it.get('sens_robust') is False),
                     'n_small_sample': sum(1 for it in items if it.get('small_sample'))}
@@ -645,7 +721,7 @@ def build(cfg: dict, as_of: str | None = None, now: str | None = None) -> dict:
         'vn_index': [[d, r(v, 2)] for d, v in zip(vn.dates, vn.vals) if d >= run['price_start']],
         'views': views, 'view_order': list(cfg['view_order']), 'indicators': indicators, 'drivers': cfg.get('drivers', []),
         'validation': {'method': {'corr': 'Pearson, chuỗi quý (YoY hai phía), lag riêng từng chỉ báo trong lag_range',
-                                  'p': 'Newey-West (Bartlett, lag HAC = floor(n^(1/3)) giới hạn [1, 4]) t-stat, phân phối t, nhân số lag đã thử',
+                                  'p': 'Newey-West (Bartlett, lag HAC = floor(n^(1/3)) giới hạn [1, 4]) t-stat, phương sai nhân n/(n-2), phân phối t với bậc tự do hiệu dụng max(2, floor(n/(lag+1)) - 2), nhân số lag đã thử',
                                   'p_adj': 'Holm trên mọi cặp chỉ báo x mục tiêu x view (phương pháp hiệu chỉnh chính duy nhất)',
                                   'ci95': 'bootstrap khối, độ dài khối = max(2, ceil(n^(1/3))), 1000 lần, seed cố định',
                                   'sensitivity': {'rule': 'khối và lag HAC nhân 0,5 và 2 (làm tròn, lag tối đa 8); item.sens lưu khối/lag/CI/p từng mức; '
@@ -653,6 +729,10 @@ def build(cfg: dict, as_of: str | None = None, now: str | None = None) -> dict:
                                                   'multipliers': [0.5, 1, 2], 'summary': sens_summary},
                                   'small_sample': f'n < {SMALL_N} quý: cảnh báo "mẫu nhỏ, không diễn giải như mẫu lớn" (item.small_sample)',
                                   'min_n': vcfg.get('min_n', 16), 'verdict': 'supported | weak | insufficient',
+                                  **({'npat_min_base': f"Mục tiêu npat_yoy bỏ quý có nền LNST cùng kỳ < {vcfg['npat_min_base']} tỷ đồng (tăng trưởng từ nền quá nhỏ là outlier); giá trị hiển thị ở fin không đổi"}
+                                     if vcfg.get('npat_min_base') is not None else {}),
+                                  **({'diff_check': 'item.diff = tương quan sai phân quý-quý (chỉ mô tả); supported mà sai phân ngược dấu hoặc |r| < 0,3 thì ghi chú, verdict không đổi'} if vcfg.get('diff_check') else {}),
+                                  **({'by_ticker': 'item.by_ticker = tương quan mô tả từng mã tại lag đã chọn (không p, không kiểm định); n < 8 quý -> null'} if vcfg.get('by_ticker') else {}),
                                   'caveat': 'Tương quan mô tả, không phải quan hệ nhân quả; lag > 0 mới có tính dẫn.'},
                        'targets': vcfg.get('targets', ['revenue_yoy', 'npat_yoy', 'gm_chg']), 'items': items},
         'data_quality': {'indicators': dq_ind, 'ops': op_dq, 'notes': notes + cfg.get('notes', [])},

@@ -1,0 +1,468 @@
+{
+ "schema": "indicator-mapping/1",
+ "auto": {
+  "page": "O-to-xe-may",
+  "indicators": [
+   {
+    "cycle_indicator": "auto_vama_ckd",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "asOrigin",
+    "source_block_id": "oto-109",
+    "tab": "mt2",
+    "dataset_id": "data/auto-sales.json#vama.ckd",
+    "transformation": "tổng 3 tháng so cùng kỳ (yoy3m); chart gốc vẽ CKD/CBU theo tháng và tỷ trọng CBU",
+    "freq": "M",
+    "known_lag_days": 20,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg (cả ba được kiểm định)",
+     "channel": "doanh số CKD -> doanh thu nhà lắp ráp/đại lý"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 0,
+     "p_adj": 0.0,
+     "ref": "data/cycle/auto.json validation.items[indicator=auto_vama_ckd, target=revenue_yoy]",
+     "by_target": {
+      "revenue_yoy": {
+       "verdict": "supported",
+       "lag_m": 0,
+       "p_adj": 0.0,
+       "n": 23
+      },
+      "npat_yoy": {
+       "verdict": "weak",
+       "lag_m": 0,
+       "p_adj": 0.05136,
+       "n": 23
+      },
+      "gm_chg": {
+       "verdict": "supported",
+       "lag_m": 0,
+       "p_adj": 0.0063,
+       "n": 23
+      }
+     },
+     "note": "sao chép từ validation hiện có, không tính lại"
+    },
+    "rationale": "Cầu ô tô lắp ráp trong nước của thành viên VAMA, trùng thời điểm với doanh thu (coincident)",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/auto.py"
+     },
+     {
+      "file": "O-to-xe-may/app/auto-sales.js"
+     }
+    ],
+    "limitations": [
+     "không gồm VinFast và Hyundai TC (khoảng 44% khối lượng ở T9/2026)",
+     "8 tháng khuyết 2014-2026",
+     "pha điều khiển bởi CKD trái headline tổng: xem phase_note đối chiếu"
+    ],
+    "role": "coincident"
+   },
+   {
+    "cycle_indicator": "auto_vama_total",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "asHero",
+    "source_block_id": "oto-101",
+    "tab": "mt2",
+    "dataset_id": "data/auto-sales.json#vama.reported",
+    "transformation": "tổng 3 tháng so cùng kỳ; chỉ đoạn VAMA thành viên 2018-01..2025-03; chart gốc vẽ 3 nguồn công bố",
+    "freq": "M",
+    "known_lag_days": 20,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg (cả ba được kiểm định)",
+     "channel": "doanh số -> doanh thu"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 0,
+     "p_adj": 0.0,
+     "ref": "data/cycle/auto.json validation.items[indicator=auto_vama_total, target=revenue_yoy]",
+     "by_target": {
+      "revenue_yoy": {
+       "verdict": "supported",
+       "lag_m": 0,
+       "p_adj": 0.0,
+       "n": 21
+      },
+      "npat_yoy": {
+       "verdict": "supported",
+       "lag_m": 0,
+       "p_adj": 0.0,
+       "n": 21
+      },
+      "gm_chg": {
+       "verdict": "supported",
+       "lag_m": 0,
+       "p_adj": 0.0004,
+       "n": 21
+      }
+     },
+     "note": "sao chép từ validation hiện có, không tính lại"
+    },
+    "rationale": "Khối lượng cầu thành viên VAMA",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/auto.py"
+     }
+    ],
+    "limitations": [
+     "chuỗi dừng 2025-03 (đứt gãy định nghĩa 2025-04)",
+     "n=21 quý, mẫu nhỏ"
+    ],
+    "role": "coincident"
+   },
+   {
+    "cycle_indicator": "auto_car_output",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "asSupply",
+    "source_block_id": "oto-108",
+    "tab": "mt2",
+    "dataset_id": "data/auto-sales.json#production",
+    "transformation": "tổng 3 tháng so cùng kỳ của sản lượng NSO",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg (cả ba được kiểm định)",
+     "channel": "sản lượng lắp ráp -> doanh thu nhà lắp ráp"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 0,
+     "p_adj": 0.00748,
+     "ref": "data/cycle/auto.json validation.items[indicator=auto_car_output, target=npat_yoy]",
+     "by_target": {
+      "revenue_yoy": {
+       "verdict": "weak",
+       "lag_m": 0,
+       "p_adj": 0.06375,
+       "n": 27
+      },
+      "npat_yoy": {
+       "verdict": "supported",
+       "lag_m": 0,
+       "p_adj": 0.00748,
+       "n": 27
+      },
+      "gm_chg": {
+       "verdict": "weak",
+       "lag_m": 0,
+       "p_adj": 1.0,
+       "n": 27
+      }
+     },
+     "note": "sao chép từ validation hiện có, không tính lại"
+    },
+    "rationale": "Nguồn cung nội địa",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/auto.py"
+     }
+    ],
+    "limitations": [
+     "NSO sản xuất khác phạm vi VAMA bán ra",
+     "2026-11 NSO chưa có VAMA tương ứng"
+    ],
+    "role": "coincident"
+   },
+   {
+    "cycle_indicator": "auto_car_import_usd",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "asImport",
+    "source_block_id": "oto-110",
+    "tab": "mt2",
+    "dataset_id": "data/auto-sales.json#imports.usd",
+    "transformation": "tổng 3 tháng so cùng kỳ của kim ngạch NK ô tô nguyên chiếc (tổng tháng, Wi 92797)",
+    "freq": "M",
+    "known_lag_days": 10,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg (cả ba được kiểm định)",
+     "channel": "nhập khẩu CBU -> doanh thu đại lý xe nhập"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 0,
+     "p_adj": 0.00021,
+     "ref": "data/cycle/auto.json validation.items[indicator=auto_car_import_usd, target=npat_yoy]",
+     "by_target": {
+      "revenue_yoy": {
+       "verdict": "weak",
+       "lag_m": 0,
+       "p_adj": 0.5973,
+       "n": 27
+      },
+      "npat_yoy": {
+       "verdict": "supported",
+       "lag_m": 0,
+       "p_adj": 0.00021,
+       "n": 27
+      },
+      "gm_chg": {
+       "verdict": "weak",
+       "lag_m": 0,
+       "p_adj": 1.0,
+       "n": 27
+      }
+     },
+     "note": "sao chép từ validation hiện có, không tính lại; lag_m tối ưu chạm biên 0 nên chưa chứng minh tính dẫn"
+    },
+    "rationale": "Hàng về cảng trước khi đăng ký (giả thuyết dẫn, chưa kiểm chứng: lag tối ưu 0)",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/auto.py"
+     }
+    ],
+    "limitations": [
+     "KPI Tổng quan dùng chuỗi Hải quan khác (lệch 12 tháng)",
+     "theo USD nên gồm giá",
+     "tháng gần nhất sơ bộ"
+    ],
+    "role": "leading"
+   },
+   {
+    "cycle_indicator": "auto_retail_goods",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "no_source_chart_reason": "Chart gốc (bán lẻ hàng hóa) đã bỏ khỏi trang 02/12/2026; không có chart gốc để liên kết.",
+    "dataset_id": "data/retail-public-data.js (NSO)",
+    "transformation": "tổng 3 tháng so cùng kỳ",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg (cả ba được kiểm định)",
+     "channel": "sức mua chung -> doanh thu"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 0,
+     "p_adj": 0.00095,
+     "ref": "data/cycle/auto.json validation.items[indicator=auto_retail_goods, target=gm_chg]",
+     "by_target": {
+      "revenue_yoy": {
+       "verdict": "weak",
+       "lag_m": 0,
+       "p_adj": 0.07696,
+       "n": 27
+      },
+      "npat_yoy": {
+       "verdict": "weak",
+       "lag_m": 0,
+       "p_adj": 0.23309,
+       "n": 27
+      },
+      "gm_chg": {
+       "verdict": "supported",
+       "lag_m": 0,
+       "p_adj": 0.00095,
+       "n": 27
+      }
+     },
+     "note": "sao chép từ validation hiện có, không tính lại"
+    },
+    "rationale": "Sức mua hộ gia đình",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/auto.py"
+     }
+    ],
+    "limitations": [
+     "vĩ mô chung, không riêng ô tô"
+    ],
+    "role": "coincident"
+   },
+   {
+    "cycle_indicator": "auto_moto_output",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "moto"
+    ],
+    "source_chart_id": "mProd",
+    "source_block_id": "oto-128",
+    "tab": "mt2",
+    "dataset_id": "data/moto.json#production (và NSO tháng trong data/retail-public-data.js)",
+    "transformation": "tổng 3 tháng so cùng kỳ của sản lượng xe máy NSO",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg (cả ba được kiểm định)",
+     "channel": "sản lượng xe máy -> lãi liên doanh VEA"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 0,
+     "p_adj": 0.07084,
+     "ref": "data/cycle/auto.json validation.items[indicator=auto_moto_output, target=npat_yoy]",
+     "by_target": {
+      "revenue_yoy": {
+       "verdict": "weak",
+       "lag_m": 0,
+       "p_adj": 0.5973,
+       "n": 27
+      },
+      "npat_yoy": {
+       "verdict": "weak",
+       "lag_m": 0,
+       "p_adj": 0.07084,
+       "n": 27
+      },
+      "gm_chg": {
+       "verdict": "weak",
+       "lag_m": 0,
+       "p_adj": 0.66648,
+       "n": 27
+      }
+     },
+     "note": "sao chép từ validation hiện có, không tính lại"
+    },
+    "rationale": "Cầu xe máy (coincident)",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/auto.py"
+     }
+    ],
+    "limitations": [
+     "mục tiêu nhóm do VEA chi phối",
+     "chart gốc vẽ theo quý, chu kỳ dùng tháng"
+    ],
+    "role": "coincident"
+   },
+   {
+    "cycle_indicator": "auto_credit_total",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "no_source_chart_reason": "Trang không có chart tín dụng; chuỗi vĩ mô NHNN chỉ có trong Chu kỳ.",
+    "dataset_id": "WiData macro_funding_credit_monthly (data/raw/cycle/auto/series)",
+    "transformation": "tổng 3 tháng so cùng kỳ",
+    "freq": "M",
+    "known_lag_days": 30,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg (cả ba được kiểm định)",
+     "channel": "tín dụng -> cầu vay mua xe"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "p_adj": 0.5973,
+     "ref": "data/cycle/auto.json validation.items[indicator=auto_credit_total, target=revenue_yoy]",
+     "by_target": {
+      "revenue_yoy": {
+       "verdict": "insufficient",
+       "lag_m": 0,
+       "p_adj": 0.5973,
+       "n": 9
+      },
+      "npat_yoy": {
+       "verdict": "insufficient",
+       "lag_m": 1,
+       "p_adj": 1.0,
+       "n": 9
+      },
+      "gm_chg": {
+       "verdict": "insufficient",
+       "lag_m": 1,
+       "p_adj": 1.0,
+       "n": 9
+      }
+     },
+     "note": "sao chép từ validation hiện có, không tính lại; lag_m tối ưu chạm biên 0 nên chưa chứng minh tính dẫn"
+    },
+    "rationale": "Giả thuyết dẫn, chưa kiểm chứng",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/auto.py"
+     }
+    ],
+    "limitations": [
+     "n=9 quý (insufficient)",
+     "không phải dư nợ vay mua ô tô"
+    ],
+    "role": "leading"
+   },
+   {
+    "cycle_indicator": "auto_deposit_rate_12m",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "no_source_chart_reason": "Trang không có chart lãi suất; chuỗi chỉ có trong Chu kỳ.",
+    "dataset_id": "WiData bảng 42 (data/raw/cycle/auto/series)",
+    "transformation": "mức (level), trung bình lãi suất huy động 12 tháng; proxy chi phí vốn vay mua xe",
+    "freq": "M",
+    "known_lag_days": 5,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg (cả ba được kiểm định)",
+     "channel": "lãi suất -> cầu vay mua xe"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "p_adj": 0.07696,
+     "ref": "data/cycle/auto.json validation.items[indicator=auto_deposit_rate_12m, target=revenue_yoy]",
+     "by_target": {
+      "revenue_yoy": {
+       "verdict": "insufficient",
+       "lag_m": 0,
+       "p_adj": 0.07696,
+       "n": 10
+      },
+      "npat_yoy": {
+       "verdict": "insufficient",
+       "lag_m": 1,
+       "p_adj": 1.0,
+       "n": 9
+      },
+      "gm_chg": {
+       "verdict": "insufficient",
+       "lag_m": 2,
+       "p_adj": 0.5973,
+       "n": 9
+      }
+     },
+     "note": "sao chép từ validation hiện có, không tính lại; lag_m tối ưu chạm biên 0 nên chưa chứng minh tính dẫn"
+    },
+    "rationale": "Giả thuyết dẫn, chưa kiểm chứng",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/auto.py"
+     }
+    ],
+    "limitations": [
+     "n=9-10 quý (insufficient)",
+     "10 tháng gần nhất bị gắn outlier do thay đổi mức cấu trúc"
+    ],
+    "role": "leading"
+   }
+  ]
+ }
+}

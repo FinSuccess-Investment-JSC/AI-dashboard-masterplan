@@ -78,11 +78,12 @@ def walk_forward(X, y, h, train_min=TRAIN_MIN, refit=REFIT, lam=LAMBDA):
     return p
 
 
-def _boot_ci(diff, h, B, rng):
+def _boot_ci(diff, h, B, rng, overlap=True):
+    """CI bootstrap dừng của trung bình. overlap=True: quan sát là nhãn h tháng chồng lấn -> khối 2h (vbt-3.1); False: chuỗi lợi suất tháng không chồng lấn (chiến lược) -> khối = h như trước."""
     d = diff[np.isfinite(diff)]
     if len(d) < 12:
         return None, None
-    idx = vb.stationary_bootstrap_idx(len(d), B, h, rng)
+    idx = vb.stationary_bootstrap_idx(len(d), B, vb.main_block(h) if overlap else h, rng)
     m = d[idx].mean(1)
     return vb._ci(m), float(d.mean())
 
@@ -223,7 +224,7 @@ def build_strategy(ctx):
     for k in sig:
         if k == 'bh':
             continue
-        m = metrics[k]; ci, md = _boot_ci(mret[k] - mret['bh'], 6, min(ctx['B'], 2000), rng)
+        m = metrics[k]; ci, md = _boot_ci(mret[k] - mret['bh'], 6, min(ctx['B'], 2000), rng, overlap=False)
         m['monthly_excess_vs_bh'] = {'mean': md, 'ci': ci, 'note': 'chênh lợi suất tháng so với buy&hold, bootstrap dừng block 6; quan sát tự tương quan'}
         better = m['cagr'] is not None and bh_m['cagr'] is not None and m['cagr'] > bh_m['cagr'] and (m['sharpe'] or -9) > (bh_m['sharpe'] or -9)
         riskred = m['mdd'] > bh_m['mdd'] + 0.02
@@ -360,22 +361,27 @@ def prep_market(out, inp, cost=None):
             'px_m': np.where(didx >= 0, px[np.clip(didx, 0, None)], np.nan), 'vni_m': np.where(didx >= 0, vni[np.clip(didx, 0, None)], np.nan)}
 
 
-def net_labels(nav, bench, didx, h, cost=None):
-    """Theo tháng t (vào tại đóng cửa ngày cuối tháng): R_net, R_net benchmark, E_net = hiệu (điểm %), MAE theo NAV hằng ngày trong [0,h].
-    NAV có phí mua; phí bán trừ tại h. Đường chưa đủ h tháng = NaN (không gán 0)."""
+def net_labels(nav, bench, didx, h, cost=None, px=None):
+    """Theo tháng t (vào tại đóng cửa ngày cuối tháng): R_net (NAV; tổng lợi suất nếu có), R_net benchmark, E_net, MAE theo NAV hằng ngày trong [0,h].
+    NAV có phí mua; phí bán trừ tại h. Đường chưa đủ h tháng = NaN (không gán 0).
+    vbt-3.1 (Q-01): E_net = R_net của chỉ số GIÁ ngành (px) trừ R_net benchmark (VN-Index chỉ số giá): cùng cơ sở giá hai phía, không cộng cổ tức vào phía ngành.
+    px=None -> dùng nav (giữ hành vi cũ, chỉ đúng khi nav đã là chỉ số giá). r (tuyệt đối) và mae vẫn theo NAV tổng lợi suất; rp = R_net theo giá."""
     c = cost or COST2; cb = c['buy']; cs = c['sell'] + c['sell_tax']
     nav = np.asarray(nav, float); bench = np.asarray(bench, float); T = len(didx)
-    r = np.full(T, np.nan); rb = np.full(T, np.nan); mae = np.full(T, np.nan)
+    pxa = nav if px is None else np.asarray(px, float)
+    r = np.full(T, np.nan); rb = np.full(T, np.nan); mae = np.full(T, np.nan); rp = np.full(T, np.nan)
     for t in range(T - h):
         d0, d1 = int(didx[t]), int(didx[t + h])
-        if d0 < 0 or d1 <= d0 or not (np.isfinite(nav[d0]) and np.isfinite(nav[d1]) and np.isfinite(bench[d0]) and np.isfinite(bench[d1])):
+        if d0 < 0 or d1 <= d0 or not (np.isfinite(nav[d0]) and np.isfinite(nav[d1]) and np.isfinite(bench[d0]) and np.isfinite(bench[d1])
+                                      and np.isfinite(pxa[d0]) and np.isfinite(pxa[d1])):
             continue
         seg = nav[d0:d1 + 1]; seg = seg[np.isfinite(seg)]
         w = (1 - cb) * seg / nav[d0]
         mae[t] = w.min() - 1.0
         r[t] = w[-1] * (1 - cs) - 1.0 if np.isfinite(nav[d1]) else np.nan
         rb[t] = (1 - cb) * bench[d1] / bench[d0] * (1 - cs) - 1.0
-    return {'r': r, 'rb': rb, 'e': r - rb, 'mae': mae}
+        rp[t] = (1 - cb) * pxa[d1] / pxa[d0] * (1 - cs) - 1.0
+    return {'r': r, 'rb': rb, 'rp': rp, 'e': rp - rb, 'mae': mae}
 
 
 def rs_active_12_1(px_m, vni_m):
@@ -564,16 +570,16 @@ def run_target(groups, y, h, seed):
         if mid != 'M0':
             d = b0 - bs; dl = l0 - ll
             rec['brier_m0_same_points'] = _r(b0.mean())
-            ci = block_boot_ci(d, h, seed=seed)
+            ci = block_boot_ci(d, vb.main_block(h), seed=seed)
             rec['delta_brier'] = {'mean': _r(d.mean()), 'ci95': [_r(ci[0]), _r(ci[1])] if ci else None,
-                                  'note': 'd = Brier(M0) - Brier(Mk) trên cùng điểm dự báo; dương = mô hình tốt hơn M0; CI bootstrap khối thời gian dài h tháng'}
-            cl = block_boot_ci(dl, h, seed=seed + 1)
+                                  'note': 'd = Brier(M0) - Brier(Mk) trên cùng điểm dự báo; dương = mô hình tốt hơn M0; CI bootstrap khối thời gian dài 2h tháng'}
+            cl = block_boot_ci(dl, vb.main_block(h), seed=seed + 1)
             rec['delta_logloss'] = {'mean': _r(dl.mean()), 'ci95': [_r(cl[0]), _r(cl[1])] if cl else None}
             rec['vs_m0'] = ('better' if ci and ci[0] > 0 else 'worse' if ci and ci[1] < 0 else 'inconclusive') if ci else 'inconclusive'
             if vol_p is not None and mid != 'M-VOL':
                 pv = pair & np.isfinite(vol_p)
                 if pv.sum() >= MIN_TEST2:
-                    bv, _ = _loss(vol_p[pv], y[pv]); bk, _ = _loss(p[pv], y[pv]); dv = bv - bk; cv = block_boot_ci(dv, h, seed=seed + 2)
+                    bv, _ = _loss(vol_p[pv], y[pv]); bk, _ = _loss(p[pv], y[pv]); dv = bv - bk; cv = block_boot_ci(dv, vb.main_block(h), seed=seed + 2)
                     rec['delta_brier_vs_vol'] = {'mean': _r(dv.mean()), 'ci95': [_r(cv[0]), _r(cv[1])] if cv else None, 'n': int(pv.sum()),
                                                   'note': 'd = Brier(M-VOL) - Brier(Mk): mô hình có tốt hơn khi chỉ biết biến động quá khứ không'}
         models.append(rec)
@@ -583,7 +589,7 @@ def run_target(groups, y, h, seed):
 def build_models2(out, inp):
     """D.models2 (SPEC mục 9 + hợp đồng dữ liệu D). Trả dict thuần JSON."""
     P = prep_market(out, inp); T = P['T']; groups = build_features2(out, P)
-    lab = {h: net_labels(P['nav'], P['vni'], P['didx'], h) for h in (6, 3)}
+    lab = {h: net_labels(P['nav'], P['vni'], P['didx'], h, px=P['px']) for h in (6, 3)}
     mk = lambda cond, a: np.where(np.isfinite(a), cond.astype(float), np.nan)  # noqa: E731
     specs = [('rel', 6, 'E_net > 0 (chênh lợi suất net so VN-Index, h=6T)', mk(lab[6]['e'] > 0, lab[6]['e'])),
              ('rel_h3', 3, 'E_net > 0 (h=3T, phụ)', mk(lab[3]['e'] > 0, lab[3]['e']))]
@@ -601,13 +607,13 @@ def build_models2(out, inp):
         uniq |= {(h, t) for t in used}
     uniq6 = {t for (h, t) in uniq if h == 6}
     return {'horizon': 6, 'status': 'exploratory', 'base_rate_train_only': True, 'targets': targets,
-            'n_forecast_points_unique': len(uniq6), 'nav_basis': P['nav_basis'],
+            'n_forecast_points_unique': len(uniq6), 'nav_basis': P['nav_basis'], 'excess_basis': 'price_vs_price', 'methodology_version': vb.METHODOLOGY,
             'method': {
                 'estimator': f'Logistic ridge, chuẩn hóa trong train, expanding, refit mỗi {REFIT2} tháng; penalty chọn trong lưới {list(LAMBDA_GRID)} bằng train/validation theo thời gian (validation = {int(VAL_FRAC * 100)}% nhãn cuối, purge theo interval nhãn); không winsorize.',
                 'purge': 'tại thời điểm dự báo t chỉ dùng nhãn có s + h <= t (nhãn kết thúc sau t bị loại)',
-                'labels': 'R_net = NAV(h)/NAV(0)-1 với phí mua 0,15%, phí bán 0,15% + thuế 0,1% trừ tại h; NAV = ' + ('tổng lợi suất' if P['nav_basis'] == 'total_return' else 'chỉ số giá') + ' ngành; benchmark VN-Index chỉ số giá (cùng chi phí); E_net = hiệu lợi suất; MAE = min NAV hằng ngày trong [0,h] so với NAV(0) (theo đóng cửa); vào tại đóng cửa ngày cuối tháng t.',
+                'labels': 'R_net = NAV(h)/NAV(0)-1 với phí mua 0,15%, phí bán 0,15% + thuế 0,1% trừ tại h; NAV = ' + ('tổng lợi suất' if P['nav_basis'] == 'total_return' else 'chỉ số giá') + ' ngành (dùng cho R_net tuyệt đối và MAE); E_net = R_net của CHỈ SỐ GIÁ ngành trừ R_net VN-Index (chỉ số giá), cùng cơ sở giá hai phía và cùng chi phí, không cộng cổ tức vào phía ngành; MAE = min NAV hằng ngày trong [0,h] so với NAV(0) (theo đóng cửa); vào tại đóng cửa ngày cuối tháng t.',
                 'features': {'rs': 'active 12-1 = ln(P[t-1]/P[t-12]) - ln(B[t-1]/B[t-12]) trên chỉ số giá ngành và VN-Index', 'val': 'percentile PIT 60T của chỉ số chính do engine dựng (out.series.roll[chính][60].pct, tối thiểu số quan sát do engine quy định)',
                              'cycle': 'pha chu kỳ PIT (out.series.cycle), dummy; pha unclear/thiếu = N/A', 'vol': 'độ lệch chuẩn log-return ngày 63 phiên (quy năm), chỉ dữ liệu đến t'},
                 'sufficiency': f'mỗi lần fit cần >= {MIN_TRAIN} nhãn hoàn tất và >= {MIN_MINORITY} biến cố của lớp ít hơn; mô hình cần >= {MIN_TEST2} điểm dự báo ngoài mẫu ghép cặp với M0, nếu không status=insufficient và không có số',
-                'comparison': 'delta_brier = Brier(M0) - Brier(Mk) trên cùng điểm dự báo ghép cặp (khác mô hình có thể khác tập điểm vì cần feature); CI 95% bootstrap khối thời gian liên tiếp, độ dài = h tháng, B=' + str(BOOT_B) + ', seed cố định; log loss là phụ',
+                'comparison': 'delta_brier = Brier(M0) - Brier(Mk) trên cùng điểm dự báo ghép cặp (khác mô hình có thể khác tập điểm vì cần feature); CI 95% bootstrap khối thời gian liên tiếp, độ dài = 2 x h tháng (vbt-3.1), B=' + str(BOOT_B) + ', seed cố định; log loss là phụ',
                 'caveat': 'Thăm dò hồi cứu: điểm dự báo chồng lấn nên CI chỉ gần đúng, mẫu ngoài mẫu nhỏ; mô hình thua M0 vẫn được lưu và hiển thị; không dùng SPA chuẩn cho mô hình nested.'}}

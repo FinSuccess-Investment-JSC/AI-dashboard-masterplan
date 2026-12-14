@@ -30,6 +30,8 @@ const byMonth=rs=>{const m={};rs.forEach(r=>{m[ym(r.date)]=r});return m};
 const yoyAt=(rs,r)=>{if(!r)return null;const p=rs.find(x=>x.date.slice(0,7)===String(Number(r.date.slice(0,4))-1)+r.date.slice(4,7));return p&&p.value?(r.value/p.value-1)*100:null};
 const ytdYo=rs=>{const l=rs.at(-1);if(!l)return null;const y=l.date.slice(0,4),m=l.date.slice(5,7),sum=yy=>rs.filter(r=>r.date.slice(0,4)===yy&&r.date.slice(5,7)<=m).reduce((a,r)=>a+r.value,0);const p=sum(String(y-1));return p?(sum(y)/p-1)*100:null};
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const ytdLabel=d=>d?Number(d.slice(5,7))+'T/'+d.slice(0,4):'—';
+const maxRow=rs=>rs.reduce((a,r)=>!a||r.value>a.value?r:a,null);
 
 // ---------- 1. Value chain ----------
 const chain=document.querySelector('[data-block-id="vt-01"]');
@@ -55,7 +57,7 @@ if(chain){
  const figure=make('div','value-chain-scroll');figure.tabIndex=0;figure.setAttribute('aria-label','Sơ đồ chuỗi giá trị; có thể cuộn ngang trên màn hình nhỏ');
  figure.innerHTML=`<svg viewBox="0 0 1140 375" role="img" aria-labelledby="chain-title chain-desc"><title id="chain-title">Chuỗi giá trị ngành vận tải biển</title><desc id="chain-desc">Chủ hàng thuê tàu định hạn hoặc theo chuyến; ba đội tàu dầu khí, hàng rời, container nhận cước theo chỉ số thế giới; tuyến đường và cung tàu quyết định cước, chi phí nhiên liệu và lãi vay USD quyết định biên.</desc><defs><marker id="chain-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>${paths}${boxes}</svg>`;
  heading.after(figure);
- chain.append(make('div','chart-insight','AI · cách đọc chuỗi: cước là biến số lớn nhất, nhưng doanh nghiệp chỉ nhận cước thị trường ở phần tàu chạy chuyến (spot); phần cho thuê định hạn (TC) đã khóa giá 1–3 năm nên lợi nhuận đi sau cước 2–4 quý. PVT, GSP có hợp đồng dài với PVN nên ổn định nhất; VOS, VNA chạy spot nhiều nên nhạy với BDI nhất. Cước tăng do eo biển bị chặn (Hormuz, Biển Đỏ) là tăng vì tấn-dặm, không vì cầu hàng — cung tàu quay lại tuyến ngắn thì cước xuống nhanh.'));
+ chain.append(make('div','chart-insight','AI · cách đọc chuỗi: cước là biến số lớn nhất, nhưng doanh nghiệp chỉ nhận cước thị trường ở phần tàu chạy chuyến (spot); phần cho thuê định hạn (TC) đã khóa giá 1–3 năm nên lợi nhuận đi sau cước (độ trễ tùy tỷ trọng TC; kiểm định ở tab Chu kỳ thử lag 0–4 tháng, chưa ủng hộ chắc chắn). PVT, GSP có hợp đồng dài với PVN nên ổn định nhất; VOS, VNA chạy spot nhiều nên nhạy với BDI nhất. Cước tăng do eo biển bị chặn (Hormuz, Biển Đỏ) là tăng vì tấn-dặm, không vì cầu hàng — cung tàu quay lại tuyến ngắn thì cước xuống nhanh.'));
  figure.after(make('div','source-note','Mũi tên liền: dòng hàng và cước · Mũi tên đứt: yếu tố quyết định cước và chi phí. Sơ đồ không biểu thị tỷ trọng.'));
 }
 
@@ -96,8 +98,9 @@ if(bdti.length&&document.getElementById('chTanker')){
  lines('chTanker',bdti,[['BDTI (dầu thô)',C.navy,r=>r.value],['BCTI (dầu sản phẩm)',C.teal,r=>cm[ym(r.date)]?.value??null]],'điểm',0,true);
  legend('chTanker',[['BDTI · dầu thô',C.navy],['BCTI · dầu sản phẩm',C.teal]]);
  fillTable('tbl-tanker',['Kỳ','BDTI','BDTI YoY','BCTI','BCTI YoY'],bdti.slice().reverse().map(r=>{const c=cm[ym(r.date)];return [short(r.date),nf(r.value,0),signed(yoyAt(bdti,r),0)+'%',nf(c?.value,0),signed(yoyAt(bcti,c),0)+'%']}));
- sourceLine('chTanker',[SRC.baltic,['East Money · BDTI','https://data.eastmoney.com/cjsj/hyzs_list_EMI00107668.html'],['East Money · BCTI','https://data.eastmoney.com/cjsj/hyzs_list_EMI00107669.html']],short(bdti.at(-1).date),'Baltic Dirty Tanker Index và Clean Tanker Index, phiên cuối mỗi tháng (tháng này: phiên mới nhất) từ East Money; Wi và Compass Maritime Weekly Report dự phòng, đối chiếu. Chỉ số cước thế giới, không phải cước PVT, VTO ký được.'+CMP_NOTE());
- insight('chTanker','BDTI '+nf(bdti.at(-1).value,0)+' điểm là mức cao nhất của chuỗi, gấp hơn 5 lần một năm trước; BCTI cũng gấp gần 4 lần. Nguyên nhân là Hormuz gần như đóng từ tháng 3/2026 (xem tab Địa chính trị): dầu Trung Đông phải đi vòng, tấn-dặm tăng trong khi cung tàu không đổi. Doanh nghiệp Việt Nam hưởng lợi ở phần tàu chạy spot và khi hợp đồng TC đáo hạn được ký lại; phần đang khóa giá chưa thấy ngay.');
+ sourceLine('chTanker',[SRC.baltic,['East Money · BDTI','https://data.eastmoney.com/cjsj/hyzs_list_EMI00107668.html'],['East Money · BCTI','https://data.eastmoney.com/cjsj/hyzs_list_EMI00107669.html']],short(bdti.at(-1).date),'Baltic Dirty Tanker Index và Clean Tanker Index, phiên cuối mỗi tháng (tháng này: phiên mới nhất) từ East Money; Wi và Compass Maritime Weekly Report dự phòng, đối chiếu. Chỉ số cước thế giới, không phải cước PVT, VTO ký được. Tab Chu kỳ ngành dùng trung bình ngày trong tháng (nguồn East Money) nên số tháng khác chart này.'+CMP_NOTE());
+ {const t=bdti.at(-1),c=bcti.at(-1),mx=maxRow(bdti),ty=yoyAt(bdti,t),cy=yoyAt(bcti,c);
+ insight('chTanker','BDTI '+nf(t.value,0)+' điểm ('+short(t.date)+')'+(ty!=null?', gấp '+nf(1+ty/100,1)+' lần cùng kỳ năm trước':'')+(mx&&mx.date!==t.date?'; đỉnh chuỗi '+nf(mx.value,0)+' ('+short(mx.date)+'), hiện bằng '+nf(t.value/mx.value*100,0)+'% đỉnh':'; đang ở đỉnh chuỗi')+(c&&cy!=null?'. BCTI gấp '+nf(1+cy/100,1)+' lần.':'.')+' Hormuz gián đoạn từ tháng 3/2026 làm hành trình dài hơn (xem chart Hormuz ở tab Địa chính trị), nhưng cước không đi đơn điệu theo lưu lượng nên không quy hết cho một nguyên nhân. Doanh nghiệp Việt Nam hưởng lợi ở phần tàu chạy spot và khi hợp đồng TC đáo hạn được ký lại; phần đang khóa giá chưa thấy ngay.')}
 }
 const fx=byMonth(S('cny_usd')),foUsd=r=>{const f=byMonth(fo)[ym(r.date)],x=fx[ym(r.date)];return f&&x?f.value/x.value:null};
 if(brent.length&&document.getElementById('chFuel')){
@@ -112,8 +115,8 @@ if(brent.length&&document.getElementById('chFuel')){
 if(bdi.length&&document.getElementById('chBdi')){
  lines('chBdi',bdi,[['BDI',C.gold,r=>r.value]],'điểm',0,true);
  fillTable('tbl-bdi',['Kỳ','Điểm','So cùng kỳ'],bdi.slice().reverse().map(r=>[short(r.date),nf(r.value,0),signed(yoyAt(bdi,r),0)+'%']));
- sourceLine('chBdi',[['Baltic Exchange qua CNBC (.BADI)','https://www.cnbc.com/quotes/.BADI']],short(bdi.at(-1).date),'Baltic Dry Index, phiên cuối mỗi tháng (CNBC). VOS, VNA chạy tàu Supramax/Handysize; BDI gồm cả Capesize nên biên độ lớn hơn cước thực của hai mã.');
- insight('chBdi','BDI '+nf(bdi.at(-1).value,0)+' điểm ('+short(bdi.at(-1).date)+'), '+signed(yoyAt(bdi,bdi.at(-1)),0)+'% so cùng kỳ: cầu than, quặng, ngũ cốc tốt trong khi orderbook hàng rời thấp. Đây là cửa sổ để VOS, VNA bán tàu cũ giá cao hoặc ký TC dài.');
+ sourceLine('chBdi',[['Baltic Exchange qua CNBC (.BADI)','https://www.cnbc.com/quotes/.BADI']],short(bdi.at(-1).date),'Baltic Dry Index, phiên cuối mỗi tháng (CNBC). VOS, VNA chạy tàu Supramax/Handysize; BDI gồm cả Capesize nên biên độ lớn hơn cước thực của hai mã. Tab Chu kỳ ngành dùng trung bình ngày trong tháng (East Money) nên số tháng khác chart này.');
+ insight('chBdi','BDI '+nf(bdi.at(-1).value,0)+' điểm ('+short(bdi.at(-1).date)+'), '+signed(yoyAt(bdi,bdi.at(-1)),0)+'% so cùng kỳ: đo cước giao ngay, không đo cầu từng loại hàng. Orderbook hàng rời thấp hơn tanker và container (14% đội tàu, Clarksons giữa 2026) nhưng Breakwave đo 16,1% ngày 30/11/2026, tăng từ 11,0% cùng kỳ 2025: nguồn cung mới đang nhiều dần.');
 }
 const sea=S('sea_freight'),ov=S('overseas_freight');
 if(sea.length&&document.getElementById('chSea')){
@@ -122,7 +125,8 @@ if(sea.length&&document.getElementById('chSea')){
  legend('chSea',[['Đường biển',C.navy],['Ngoài nước',C.plum]]);
  fillTable('tbl-sea',['Tháng','Đường biển (triệu tấn)','YoY','Ngoài nước (triệu tấn)','YoY'],sea.slice().reverse().map(r=>{const o=om[ym(r.date)];return [mon(r.date),nf(r.value/1000,2),signed(yoyAt(sea,r),1)+'%',nf((o?.value??NaN)/1000,2),signed(yoyAt(ov,o),1)+'%']}));
  sourceLine('chSea',[SRC.nso],mon(sea.at(-1).date),'Khối lượng hàng do doanh nghiệp vận tải Việt Nam chở bằng đường biển và vận chuyển ngoài nước. Đo việc làm của đội tàu Việt Nam, không phải hàng qua cảng.');
- insight('chSea','Lũy kế 9T/2026 đường biển '+signed(ytdYo(sea),0)+'%, chuyến ngoài nước '+signed(ytdYo(ov),0)+'%: đội tàu Việt Nam đang chạy nhiều hơn, khớp với cước cao. Luân chuyển (tấn-km) lũy kế '+signed(yoyAt(S('sea_tonkm_ytd'),S('sea_tonkm_ytd').at(-1)),0)+'% — quãng đường dài hơn là dấu hiệu tuyến đi vòng.');
+ {const tk=S('sea_tonkm_ytd'),tl=tk.at(-1),yl=ytdLabel(sea.at(-1).date);
+ insight('chSea','Lũy kế '+yl+' đường biển '+signed(ytdYo(sea),0)+'%, chuyến ngoài nước '+signed(ytdYo(ov),0)+'% so cùng kỳ'+(tl?'; luân chuyển (tấn-km) lũy kế '+ytdLabel(tl.date)+' '+signed(yoyAt(tk,tl),0)+'%':'')+'. Đội tàu Việt Nam chạy nhiều hơn trong cùng giai đoạn cước cao; quãng đường dài hơn tương thích với tuyến đi vòng nhưng NSO không tách nguyên nhân.')}
 }
 const ps=S('ppi_sea'),pw=S('ppi_water');
 if(ps.length&&document.getElementById('chPpi')){
@@ -183,7 +187,8 @@ if(ex.length&&document.getElementById('chTrade')){
  barLineChart('chTrade',{categories:rs.map(r=>mon(r.date)),series:[{name:'XNK (tỷ USD)',color:C.navy,values:rs.map(r=>(r.value+(imm[ym(r.date)]?.value||0))/1000)}],unit:'tỷ USD',digits:1,height:260,rotateLabels:true});
  fillTable('tbl-trade',['Tháng','XNK (tỷ USD)','So cùng kỳ'],ex.slice().reverse().map(r=>{const t=r.value+(imm[ym(r.date)]?.value||0),p=ex.find(x=>x.date.slice(0,7)===String(Number(r.date.slice(0,4))-1)+r.date.slice(4,7)),pt=p?p.value+(imm[ym(p.date)]?.value||0):null;return [mon(r.date),nf(t/1000,1),pt?signed((t/pt-1)*100,1)+'%':'—']}));
  sourceLine('chTrade',[['Hải quan Việt Nam','https://www.customs.gov.vn/'],SRC.wi],mon(ex.at(-1).date),'Xuất khẩu (83479) + nhập khẩu (92728). Cầu của hàng container nội Á mà HAH chở; giá trị USD, không phải TEU.');
- insight('chTrade','XNK tăng trên 25% lũy kế là nền cầu tốt cho tuyến nội Á của HAH. Cước container (SCFI, WCI) không có trong nguồn — xem dashboard Cảng & kho bãi, nơi đã có WCI theo tuần.');
+ {const tot=ex.filter(r=>imm[ym(r.date)]).map(r=>({date:r.date,value:r.value+imm[ym(r.date)].value})),tl=tot.at(-1);
+ insight('chTrade','XNK (giá trị USD) lũy kế '+ytdLabel(tl?.date)+' '+signed(ytdYo(tot),0)+'% so cùng kỳ: nền cầu cho tuyến nội Á của HAH, nhưng là giá trị USD chứ không phải TEU. Cước container (SCFI, WCI) không có trong nguồn — xem dashboard Cảng & kho bãi, nơi đã có WCI theo tuần.')}
 }
 // Định giá
 if(Object.keys(sec).length&&document.getElementById('chSectorVal')){
@@ -193,7 +198,7 @@ if(Object.keys(sec).length&&document.getElementById('chSectorVal')){
  barLineChart('chSectorVal',{categories:weekly.map(d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4)),series:ids.map(([id,name,color])=>({name:'P/E '+name,color,kind:'line',values:weekly.map(d=>at(id,d,1))})),unit:'x',digits:1,height:260,zeroBase:false,rotateLabels:true});
  legend('chSectorVal',ids.map(([,n,c])=>[n,c]));
  fillTable('tbl-sector-val',['Rổ mã','P/B','P/E','Vốn hóa (nghìn tỷ)','Phiên'],ids.map(([id,name])=>{const r=sec[id].records.at(-1);return [name,nf(r[2],2),nf(r[1],1),nf(r[3]/1000,1),short(r[0])]}));
- sourceLine('chSectorVal',[['VNDirect finfo','https://dstock.vndirect.com.vn/']],short(dates.at(-1)),'Rổ mã theo dõi: Vận tải biển (PVT, VTO, VIP, PVP, GSP, VOS, VNA, HAH); Cảng (GMD, PHP, SGP, VSC, CDN, DVP, PDN). P/E = tổng vốn hóa / tổng lợi nhuận (vốn hóa ÷ P/E từng mã, VNDirect); mã lỗ không có P/E chỉ vào P/B và vốn hóa. Không phải toàn ngành. Vẽ mỗi 5 phiên.');
+ sourceLine('chSectorVal',[['VNDirect finfo','https://dstock.vndirect.com.vn/']],short(dates.at(-1)),'Rổ mã theo dõi: Vận tải biển (PVT, VTO, VIP, PVP, GSP, VOS, VNA, HAH); Cảng (GMD, PHP, SGP, VSC, CDN, DVP, PDN). P/E = tổng vốn hóa / tổng lợi nhuận (vốn hóa ÷ P/E từng mã, VNDirect); mã lỗ không có P/E chỉ vào P/B và vốn hóa. Không phải toàn ngành. P/E trailing (lợi nhuận 4 quý gần nhất, đang ở đỉnh chu kỳ) nên thấp hơn P/E chuẩn hóa chu kỳ; rổ Vận tải biển gồm cả PVP (công ty con hợp nhất của PVT) nên lợi nhuận PVP bị tính trùng một phần, trong khi tab Chu kỳ loại PVP. Vẽ mỗi 5 phiên.');
  insight('chSectorVal',(()=>{const L=ids.filter(([id])=>sec[id]?.records?.length);const l0=sec[L[0][0]].records.at(-1);return 'P/E rổ mã theo dõi, phiên '+short(l0[0])+': '+L.map(([id,name])=>{const r=sec[id].records,l=r.at(-1),y=r.find(x=>x[0]>=String(+l[0].slice(0,4)-1)+l[0].slice(4));return name+' '+nf(l[1],(1==2?2:1))+'x'+(y&&y[1]!=null?' (1 năm trước '+nf(y[1],(1==2?2:1))+'x)':'')}).join('; ')+'.'})());
 }
 // Địa chính trị: PortWatch chokepoints (shared daily feed)
@@ -207,7 +212,9 @@ if(hzM.length&&document.getElementById('chChoke')){
  fillTable('tbl-choke',['Tháng','Hormuz (lượt/ngày)','Bab el-Mandeb (lượt/ngày)','Số ngày'],hzM.slice().reverse().slice(0,36).map(r=>[mon(r.date),nf(r.value,0),nf(bmm[ym(r.date)]?.value,0),String(r.n)]));
  sourceLine('chChoke',[SRC.portwatch],short(hz.at(-1).date),'Số lượt tàu hàng qua eo biển mỗi ngày theo AIS (IMF PortWatch), bình quân tháng; tháng hiện tại chưa đủ ngày. Job GitHub kiểm mỗi lượt; dùng chung với dashboard Dầu khí.',false);
  const h0=hzM.at(-1),h23=mean(hz.filter(r=>r.date.startsWith('2023')).map(r=>r.total)),b23=mean(bm.filter(r=>r.date.startsWith('2023')).map(r=>r.total));
- insight('chChoke','Hormuz '+nf(h0.value,0)+' lượt/ngày so với ~'+nf(h23,0)+' của năm 2023: eo biển gần như đóng từ tháng 3/2026, dầu Trung Đông phải đi đường bộ ra Biển Đỏ hoặc không xuất được — đây là lý do BDTI lập đỉnh. Biển Đỏ '+nf(bmM.at(-1).value,0)+' lượt/ngày, bằng khoảng '+nf(bmM.at(-1).value/b23*100,0)+'% mức 2023: tàu container, tàu dầu vẫn đi vòng Mũi Hảo Vọng, giữ tấn-dặm cao cho cả ba phân khúc. Hai eo mở lại là rủi ro giảm cước lớn nhất.');
+ {const bt=byMonth(bdti),bv=k=>bt[(bmM.at(-1).date.slice(0,4))+'-'+k]?.value,pts=['03','06','10'].map(k=>[k,bv(k)]).filter(([,v])=>v!=null),yy=bmM.at(-1).date.slice(2,4),
+  early=mean(bmM.filter(r=>r.date>=bmM.at(-1).date.slice(0,4)+'-01'&&r.date<=bmM.at(-1).date.slice(0,4)+'-07-31').map(r=>r.value)),last=bmM.at(-1).value;
+ insight('chChoke','Hormuz '+nf(h0.value,0)+' lượt/ngày ('+mon(h0.date)+(h0.n<25?', mới '+h0.n+' ngày':'')+') so với ~'+nf(h23,0)+' của năm 2023: gián đoạn từ tháng 3/2026.'+(pts.length>1?' BDTI cuối tháng '+pts.map(([k,v])=>'T'+Number(k)+'/'+yy+' '+nf(v,0)).join(', ')+': cước không đi đơn điệu theo lưu lượng (còn phụ thuộc cung tàu bị kẹt, bảo hiểm).':'')+' Biển Đỏ '+nf(last,0)+' lượt/ngày, bằng khoảng '+nf(last/b23*100,0)+'% mức 2023'+(early!=null?' (trung bình T1–T7/'+yy+': '+nf(early,0)+')':'')+': tàu vẫn đi vòng Mũi Hảo Vọng nên tấn-dặm còn cao. Hai eo mở lại là kịch bản làm tấn-dặm giảm.')}
 }
 if(hz.length&&document.getElementById('chHormuzDaily')){
  const rs=hz.slice(-120);
@@ -254,7 +261,7 @@ if(document.getElementById('chOrderbook')){
  ctBarS('chOrderbook',{categories:['Tanker','Hàng rời','Container'],series:[{name:'Orderbook % đội tàu (Clarksons giữa 2026)',color:C.navy,values:[25,14,40]},{name:'Cung đội tàu 2027 % (BIMCO)',color:C.red,values:[5.5,4,9]}],unit:'%',digits:1,aria:'Cung tàu theo phân khúc'});
  legend('chOrderbook',[['Orderbook % đội tàu',C.navy],['Tăng cung đội tàu 2027',C.red]]);
  sourceLine('chOrderbook',[['Clarksons H1/2026','https://hellenicshippingnews.com/first-half-2026-shipping-market-review-clarksea-index-up-61'],['BIMCO tanker 6/2026','https://www.hellenicshippingnews.com/?p=1136526'],['BIMCO dry bulk 7/2026','https://cyprusshippingnews.com/2026/07/31/bimco-dry-bulk-shipping-market-overview-outlook-2/'],['BIMCO container 9/2026','https://cyprusshippingnews.com/2026/09/28/bimcos-container-shipping-market-overview-outlook-september-2026-is-out/']],'9/2026','Orderbook theo CGT/đội tàu (Clarksons); cung 2027 = điểm giữa khoảng BIMCO (tanker dầu thô +5–6%, hàng rời +3,5–4,5%). Phá dỡ, lịch giao theo năm chưa có nguồn mở được.',false);
- insight('chOrderbook','Container có orderbook 40% và cung 2027 +9% — sóng cước ngắn nhất (▼ HAH 2027). Hàng rời 14% là phân khúc cung chặt nhất, giữ cước VOS, VNA lâu hơn.');
+ insight('chOrderbook','Container có orderbook 40% và cung 2027 +9% — sóng cước ngắn nhất (▼ HAH 2027). Hàng rời 14% (Clarksons giữa 2026) là orderbook thấp nhất ba phân khúc; Breakwave 30/11/2026 đo 16,1% (11,0% cùng kỳ 2025), nên mức này đang tăng.');
 }
 // FBX (data/raw/public/fbx.json do phần Cảng tạo) + HARPEX cho HAH
 const FB=B.fbx||{},fbD=Object.keys(FB.days||{}).sort(),fbv=fbD.length?FB.days[fbD.at(-1)]:{};
@@ -270,12 +277,12 @@ function ctBarS(id,model){const host=document.getElementById(id);if(!host)return
 const tL=bdti.at(-1),cL=bcti.at(-1),dL=bdi.at(-1),bL=brent.at(-1),sL=sea.at(-1),pe=sec['185']?.records||[],peL=pe.at(-1),pe0=pe[0];
 kpi('spk-bdti',tL?nf(tL.value,0):'—',tL?'điểm · '+short(tL.date):'—',tL?signed(yoyAt(bdti,tL),0)+'% so cùng kỳ':'',bdti.slice(-12).map(r=>r.value));
 kpi('spk-bcti',cL?nf(cL.value,0):'—',cL?'điểm · '+short(cL.date):'—',cL?signed(yoyAt(bcti,cL),0)+'% so cùng kỳ':'',bcti.slice(-12).map(r=>r.value),C.teal);
-[['cat-bdti-x',tL,bdti],['cat-bcti-x',cL,bcti]].forEach(([id,r,rs])=>{const e=document.getElementById(id),y=yoyAt(rs,r);if(e&&y!=null)e.textContent='gấp '+nf(1+y/100,1)+' lần ('+short(r.date)+')'});
+[['cat-bdti-x',tL,bdti],['cat-bcti-x',cL,bcti],['vt02-bdti-x',tL,bdti]].forEach(([id,r,rs])=>{const e=document.getElementById(id),y=yoyAt(rs,r);if(e&&y!=null)e.textContent='gấp '+nf(1+y/100,1)+' lần ('+short(r.date)+')'});
 [['spk-bdti',tL],['spk-bcti',cL]].forEach(([id,r])=>{const sub=document.getElementById(id)?.closest('.kpi')?.querySelector('.sub');if(sub&&r?.url){sub.textContent=short(r.date)+' · ';const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener';a.textContent=r.src==='em'?'East Money':'Compass Maritime (PDF)';sub.append(a)}});
 kpi('spk-bdi',dL?nf(dL.value,0):'—',dL?'điểm · '+short(dL.date):'—',dL?signed(yoyAt(bdi,dL),0)+'% so cùng kỳ':'',bdi.slice(-12).map(r=>r.value),C.gold);
 kpi('spk-hormuz',hzM.length?nf(hzM.at(-1).value,0):'—',hz.length?'lượt/ngày · '+short(hz.at(-1).date):'—',hzM.length?'2023: ~'+nf(mean(hz.filter(r=>r.date.startsWith('2023')).map(r=>r.total)),0)+' lượt/ngày':'',hzM.slice(-12).map(r=>r.value),C.red);
 kpi('spk-brent',bL?nf(bL.value,1):'—',bL?'USD/thùng · '+short(bL.date):'—',bL?signed(yoyAt(brent,bL),0)+'% so cùng kỳ':'',brent.slice(-12).map(r=>r.value),C.gold);
-kpi('spk-pe',peL?nf(peL[1],1)+'x':'—',peL?'P/E vận tải đường thủy · '+short(peL[0]):'—',peL?'P/B '+nf(peL[2],2)+'x':'',pe.slice(-30).map(r=>r[1]),C.grey);
+kpi('spk-pe',peL?nf(peL[1],1)+'x':'—',peL?'P/E trailing vận tải đường thủy · '+short(peL[0]):'—',peL?'P/B '+nf(peL[2],2)+'x':'',pe.slice(-30).map(r=>r[1]),C.grey);
 const quick=document.querySelector('.hero .insight');
 if(quick&&tL){
  quick.innerHTML='';quick.append(make('b','','Đọc nhanh từ dữ liệu công khai, PortWatch: '),`BDTI ${nf(tL.value,0)} điểm (${signed(yoyAt(bdti,tL),0)}% YoY), BCTI ${nf(cL?.value,0)}, BDI ${nf(dL?.value,0)} (${signed(yoyAt(bdi,dL),0)}%). Hormuz ${hzM.length?nf(hzM.at(-1).value,0):'—'} lượt/ngày. TC 1 năm Aframax ${nf(feL('tc1y_aframax')?.value,0)} nghìn USD/ngày (Fearnleys). Brent ${nf(bL?.value,0)} USD/thùng. Vận chuyển đường biển của đội tàu VN lũy kế ${signed(ytdYo(sea),0)}%. P/E vận tải đường thủy ${peL?nf(peL[1],1):'—'}x.`);
@@ -284,18 +291,18 @@ if(quick&&tL){
 const tY=yoyAt(bdti,tL),cY=yoyAt(bcti,cL),dY=yoyAt(bdi,dL),bY=yoyAt(brent,bL),hzNow=hzM.length?hzM.at(-1).value:null,hzBase=mean(hz.filter(r=>r.date.startsWith('2023')).map(r=>r.total)),seaY=ytdYo(sea),ppL=ps.at(-1);
 const row=(group,name,big,evidence,cond,st,who,chart)=>({group,name,big,chart,st,mid:[evidence,cond],end:[who]});
 const score=[
- row('Cước','Cước tàu dầu thô lập đỉnh',[tL?nf(tL.value,0):'—','BDTI ('+signed(tY,0)+'% YoY)'],'Cao nhất chuỗi từ 2023; đáy 12 tháng '+nf(Math.min(...bdti.slice(-12).map(r=>r.value)),0),'BDTI về dưới 3.000 (Hormuz mở lại)',tY==null?'na':tY>50?'good':tY<-20?'risk':'watch','▲ PVT · PVP · VTO · VIP','chTanker'),
+ row('Cước','Cước tàu dầu thô ở vùng cao',[tL?nf(tL.value,0):'—','BDTI ('+signed(tY,0)+'% YoY)'],'Đỉnh chuỗi '+(maxRow(bdti)?nf(maxRow(bdti).value,0)+' ('+short(maxRow(bdti).date)+')':'—')+(tL&&maxRow(bdti)?', hiện '+nf(tL.value/maxRow(bdti).value*100,0)+'% đỉnh':'')+'; đáy 12 tháng '+nf(Math.min(...bdti.slice(-12).map(r=>r.value)),0),'BDTI về dưới 3.000 (Hormuz mở lại)',tY==null?'na':tY>50?'good':tY<-20?'risk':'watch','▲ PVT · PVP · VTO · VIP','chTanker'),
  row('Cước','Cước tàu dầu sản phẩm',[cL?nf(cL.value,0):'—','BCTI ('+signed(cY,0)+'% YoY)'],'Đi cùng BDTI; tàu MR/LR của PVT, VTO chở xăng dầu','BCTI về dưới 1.000',cY==null?'na':cY>50?'good':cY<-20?'risk':'watch','▲ PVT · VTO · VIP','chTanker'),
- row('Cước','Cước hàng rời cao',[dL?nf(dL.value,0):'—','BDI ('+signed(dY,0)+'% YoY)'],'Vùng 2.900–3.200 từ T5/2026; đáy đầu 2025 735','BDI về dưới 1.500',dY==null?'na':dY>20?'good':dY<-20?'risk':'watch','▲ VOS · VNA','chBdi'),
+ row('Cước','Cước hàng rời cao',[dL?nf(dL.value,0):'—','BDI ('+signed(dY,0)+'% YoY)'],'Cuối tháng, 12 tháng gần nhất: đáy '+nf(Math.min(...bdi.slice(-12).map(r=>r.value)),0)+', đỉnh '+nf(Math.max(...bdi.slice(-12).map(r=>r.value)),0),'BDI về dưới 1.500',dY==null?'na':dY>20?'good':dY<-20?'risk':'watch','▲ VOS · VNA','chBdi'),
  row('Tuyến','Hormuz gần như đóng',[hzNow!=null?nf(hzNow,0):'—','lượt/ngày (2023: ~'+nf(hzBase,0)+')'],'Từ T3/2026; dầu Trung Đông đi vòng → tấn-dặm tanker tăng','Hormuz > 50 lượt/ngày 2 tuần liền',hzNow==null?'na':hzNow<20?'good':hzNow<60?'watch':'info','▲ tanker · ▼ nếu mở lại đột ngột','chChoke'),
  row('Tuyến','Biển Đỏ chưa hồi',[bmM.length?nf(bmM.at(-1).value,0):'—','lượt/ngày Bab el-Mandeb'],'Bằng ~'+(bmM.length?nf(bmM.at(-1).value/mean(bm.filter(r=>r.date.startsWith('2023')).map(r=>r.total))*100,0):'—')+'% mức 2023; tàu đi vòng Mũi Hảo Vọng','Lượt qua Biển Đỏ > 50/ngày (hãng tàu quay lại Suez)',bmM.length?(bmM.at(-1).value<45?'good':'watch'):'na','▲ HAH (cung tàu bị hút) · tanker','chChoke'),
  row('Chi phí','Nhiên liệu đắt',[signed(bY,0)+'%','Brent YoY'],'Brent '+nf(bL?.value,0)+' USD/thùng; dầu nhiên liệu SHFE '+(fo.length?nf(foUsd(fo.at(-1)),0):'—')+' USD/tấn','Brent về dưới 80 USD/thùng',bY==null?'na':bY>30?'risk':bY<-10?'good':'watch','▼ VOS · VNA (chạy chuyến) · ít ảnh hưởng TC','chFuel'),
  row('Việt Nam','Đội tàu VN chạy nhiều hơn',[signed(seaY,0)+'%','vận chuyển đường biển lũy kế'],'Giá dịch vụ vận tải biển trong nước '+(ppL?qtr(ppL.date)+' '+signed(ppL.value,0)+'% YoY':'—'),'Lũy kế về dưới +3%',seaY==null?'na':seaY>5?'good':seaY<0?'risk':'watch','▲ cả ngành','chSea'),
- row('Cước','TC 1 năm Aframax vượt mức PVT ký',[nf(feL('tc1y_aframax')?.value,0),'nghìn USD/ngày (ký ~55)'],'Fearnleys '+(feL('tc1y_aframax')?mon(feL('tc1y_aframax').date):'—')+'; phần chênh về khi TC đáo hạn','TC 1 năm Aframax về dưới 55',feL('tc1y_aframax')?(feL('tc1y_aframax').value>55?'good':'risk'):'na','▲ PVT · PVP (khi tái ký)','chTc1yTanker'),
- row('Định giá','Thị trường chưa trả cho cước đột biến',[peL?nf(peL[1],1)+'x':'—','P/E vận tải đường thủy'],'P/E '+(peL?nf(peL[1],1)+'x':'—')+(pe0?' (đầu kỳ '+nf(pe0[1],1)+'x, '+short(pe0[0])+')':''),'Hợp đồng TC ký lại ở mức cước mới (BCTC quý IV)',peL?'info':'na','PVT · VOS · HAH','chSectorVal')];
+ row('Cước','TC 1 năm Aframax vượt mức PVT ký',[nf(feL('tc1y_aframax')?.value,0),'nghìn USD/ngày (TC đã ký ~55, ACBS 8/2026)'],'Fearnleys '+(feL('tc1y_aframax')?mon(feL('tc1y_aframax').date):'—')+'; phần chênh về khi TC đáo hạn','TC 1 năm Aframax về dưới mức ký ~55 (ACBS 8/2026)',feL('tc1y_aframax')?(feL('tc1y_aframax').value>55?'good':'risk'):'na','▲ PVT · PVP (khi tái ký)','chTc1yTanker'),
+ row('Định giá','P/E trailing thấp khi lợi nhuận ở đỉnh chu kỳ',[peL?nf(peL[1],1)+'x':'—','P/E vận tải đường thủy'],'P/E '+(peL?nf(peL[1],1)+'x':'—')+(pe0?' (đầu kỳ '+nf(pe0[1],1)+'x, '+short(pe0[0])+')':''),'Hợp đồng TC ký lại ở mức cước mới (BCTC quý IV); P/E trailing tại đỉnh lợi nhuận chưa chuẩn hóa chu kỳ, xem P/E chuẩn hóa ở tab Định giá',peL?'info':'na','PVT · VOS · HAH','chSectorVal')];
 const nGood=score.filter(r=>r.st==='good').length,nRisk=score.filter(r=>r.st==='risk').length;
 window.SHIPPING_BRIEF={
- headline:'Hormuz đóng và Biển Đỏ chưa hồi đẩy cước tanker lên đỉnh, hàng rời cao; nhiên liệu đắt là chi phí; định giá chưa phản ánh · '+nGood+' thuận, '+nRisk+' rủi ro',
+ headline:'Cước tanker cao cùng lúc Hormuz gián đoạn và Biển Đỏ chưa hồi; hàng rời cao; nhiên liệu đắt là chi phí; P/E trailing thấp tại đỉnh lợi nhuận · '+nGood+' thuận, '+nRisk+' rủi ro',
  segs:[['Tàu dầu & khí','PVT · VTO · VIP · PVP · GSP',tY!=null&&tY>50?'up':'flat','BDTI '+signed(tY,0)+'%'],['Hàng rời','VOS · VNA',dY!=null&&dY>20?'up':'flat','BDI '+signed(dY,0)+'%'],['Container','HAH','flat','Biển Đỏ '+(bmM.length?nf(bmM.at(-1).value,0):'—')+' lượt/ngày']],
  headers:['Biến số đang thay đổi','Đang thấy (số mới nhất)','Đổi đánh giá khi','','Hưởng lợi ▲ / chịu thiệt ▼'],
  score,

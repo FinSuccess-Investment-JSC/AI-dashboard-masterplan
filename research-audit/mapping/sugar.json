@@ -1,0 +1,383 @@
+{
+ "schema": "indicator-mapping/1",
+ "sugar": {
+  "page": "Sugar",
+  "cycle_json": "data/cycle/sugar.json",
+  "mode": "momentum",
+  "indicators": [
+   {
+    "cycle_indicator": "ice11_m",
+    "freq": "M",
+    "known_lag_days": 0,
+    "expected_sign": 1,
+    "role": "leading",
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.3568,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/sugar.json#validation.items[0]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 4,
+      "corr": 0.0745,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/sugar.json#validation.items[1]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 2,
+      "corr": 0.2168,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/sugar.json#validation.items[2]"
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/sugar.py",
+      "line": 96
+     }
+    ],
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chFastPrice",
+    "source_block_id": "fast-price",
+    "source_tab": "mt2",
+    "dataset_id": "data/raw/cycle/sugar/series/ice11_m.json + ice11_d.json (chart: data/daily-data.js#sources.sugar_futures)",
+    "transformation": "đóng cửa ngày giao dịch cuối tháng (2015-2021 từ ice11_m, 2022+ từ ice11_d) -> tăng trưởng 3 tháng so cùng kỳ (yoy3m)",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "giá thế giới -> giá bán nội địa (qua thuế/CBPG/đường lậu) -> doanh thu, biên gộp 4 mã"
+    },
+    "rationale": "Giá bán nội địa bám giá thế giới một phần; vai trò leading là giả thuyết, chưa được kiểm định ủng hộ.",
+    "limitations": [
+     "chart gốc chỉ có 90 phiên gần nhất, chuỗi chu kỳ dài từ 2015",
+     "trung bình tháng ice11_m từ 2023-08 không dùng (khác định nghĩa)",
+     "mọi kiểm định weak, p_adj = 1,0, n = 27 quý chồng lấn"
+    ]
+   },
+   {
+    "cycle_indicator": "sugar_wb_m",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": 1,
+    "role": "coincident",
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.3119,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/sugar.json#validation.items[3]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 4,
+      "corr": 0.0574,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/sugar.json#validation.items[4]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 2,
+      "corr": 0.1767,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/sugar.json#validation.items[5]"
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/sugar.py",
+      "line": 102
+     }
+    ],
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "ch-sugar-cycle-price",
+    "source_block_id": "sugar-cycle",
+    "source_tab": "mt2",
+    "alt_source_chart": [
+     {
+      "source_chart_id": "chWorldRecent",
+      "source_block_id": "sugar-04"
+     },
+     {
+      "source_chart_id": "chWorldLong",
+      "source_block_id": "sugar-05"
+     }
+    ],
+    "dataset_id": "data/raw/cycle/sugar/series/sugar_wb_m.json (chart: data/daily-data.js#sources.sugar_monthly)",
+    "transformation": "bình quân tháng World Bank USD/kg -> yoy3m (chart dài quy đổi cent/lb)",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "giá thế giới (đối chiếu độc lập với ICE) -> giá bán -> doanh thu, biên"
+    },
+    "rationale": "Chuỗi độc lập định nghĩa với ICE để đối chiếu; cùng chiều.",
+    "limitations": [
+     "làm tròn 0,01 USD/kg nên thô",
+     "mọi kiểm định weak, p_adj = 1,0"
+    ]
+   },
+   {
+    "cycle_indicator": "brlusd_m",
+    "freq": "M",
+    "known_lag_days": 2,
+    "expected_sign": -1,
+    "role": "leading",
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "corr": -0.3311,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/sugar.json#validation.items[6]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "corr": 0.0502,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "ref": "data/cycle/sugar.json#validation.items[7]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "corr": 0.1795,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "ref": "data/cycle/sugar.json#validation.items[8]"
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/sugar.py",
+      "line": 109
+     }
+    ],
+    "industry_driver": "d_world",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "no_source_chart_reason": "Trang Đường không có chart tỷ giá BRL/USD",
+    "dataset_id": "data/raw/cycle/sugar/series/brlusd_m.json",
+    "transformation": "BRL/USD trung bình tháng -> yoy3m",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "real yếu -> Brazil bán nhiều đường hơn -> giá ICE giảm -> giá bán và biên"
+    },
+    "rationale": "Giả thuyết tác động ngược chiều lên giá đường thế giới.",
+    "limitations": [
+     "không có chart gốc trong Bức tranh",
+     "2 trên 3 kiểm định sai dấu"
+    ]
+   },
+   {
+    "cycle_indicator": "brent_wb",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": 1,
+    "role": "leading",
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "corr": 0.4005,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/sugar.json#validation.items[9]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 5,
+      "corr": -0.0114,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "ref": "data/cycle/sugar.json#validation.items[10]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 1,
+      "corr": -0.1963,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "ref": "data/cycle/sugar.json#validation.items[11]"
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/sugar.py",
+      "line": 113
+     }
+    ],
+    "industry_driver": "d_world",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "no_source_chart_reason": "Trang Đường không có chart giá dầu Brent",
+    "dataset_id": "data/raw/cycle/sugar/series/brent_wb.json",
+    "transformation": "Brent bình quân tháng World Bank -> yoy3m (proxy parity ethanol-đường Brazil)",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "dầu cao -> mía chuyển sang ethanol -> cung đường giảm -> giá ICE tăng; gián tiếp"
+    },
+    "rationale": "Proxy parity ethanol, không phải chi phí nhà máy Việt Nam.",
+    "limitations": [
+     "proxy",
+     "không có chart gốc",
+     "2 trên 3 kiểm định sai dấu"
+    ]
+   },
+   {
+    "cycle_indicator": "vn_sugar_output_ttm",
+    "freq": "M",
+    "known_lag_days": 30,
+    "expected_sign": 1,
+    "role": "coincident",
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.2195,
+      "n": 19,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "ref": "data/cycle/sugar.json#validation.items[12]"
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/sugar.py",
+      "line": 118
+     }
+    ],
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "no_source_chart_reason": "Chart sản lượng trên trang (chSupplyDemand, sugar-08) là USDA PSD theo niên vụ, khác chuỗi NSO theo tháng (NSO 1668,6 vs PSD 25/26 1350)",
+    "related_chart": {
+     "source_chart_id": "chSupplyDemand",
+     "source_block_id": "sugar-08"
+    },
+    "dataset_id": "data/raw/cycle/sugar/series/vn_sugar_output_m.json",
+    "transformation": "tổng 12 tháng NSO \"Đường kính\" từ 2020-01 -> yoy3m",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "sản lượng -> doanh thu (cầu cố định nên ít tín hiệu)"
+    },
+    "rationale": "Sản lượng gần cố định theo diện tích mía.",
+    "limitations": [
+     "chuỗi trước 2020 đổi phạm vi",
+     "có thể gồm đường luyện từ đường thô nhập",
+     "n = 19",
+     "NSO và PSD khác định nghĩa (xem DATA_CONSISTENCY)"
+    ]
+   },
+   {
+    "cycle_indicator": "vn_sugar_import_m",
+    "freq": "M",
+    "known_lag_days": 45,
+    "expected_sign": -1,
+    "role": "coincident",
+    "backtest": [
+     {
+      "target": "gm_chg",
+      "verdict": "insufficient",
+      "lag_m": 3,
+      "corr": 0.7152,
+      "n": 8,
+      "p_adj": 0.07812,
+      "direction_ok": false,
+      "ref": "data/cycle/sugar.json#validation.items[13]"
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/sugar.py",
+      "line": 124
+     }
+    ],
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "no_source_chart_reason": "Chart nhập khẩu trên trang (chImports, sugar-14) là USDA PSD theo niên vụ, khác chuỗi Comtrade theo tháng (Comtrade 2020 1119 vs PSD 19/20 1312)",
+    "related_chart": {
+     "source_chart_id": "chImports",
+     "source_block_id": "sugar-14"
+    },
+    "dataset_id": "data/raw/cycle/sugar/series/vn_sugar_import_m.json",
+    "transformation": "khối lượng nhập HS1701 theo tháng -> yoy3m",
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "nhập khẩu nhiều -> áp lực giá nội địa -> biên gộp"
+    },
+    "rationale": "Chỉ ngữ cảnh: chuỗi dừng 2021-11.",
+    "limitations": [
+     "dừng 2021-11",
+     "n = 8, kiểm định insufficient, sai dấu"
+    ]
+   }
+  ],
+  "drivers_without_indicator": [
+   "d_cost",
+   "d_margin",
+   "d_earn"
+  ],
+  "charts_without_indicator": [
+   "ENSO (chEnso/ch-sugar-cycle-enso)",
+   "tồn kho/tiêu thụ thế giới (ch-sugar-cycle-stu)",
+   "tồn kho VN (chStocks)",
+   "giá mía (chCanePrice)",
+   "HFCS (chHfcs)"
+  ],
+  "note": "verdict/lag/p_adj sao chép từ validation.items, không tính lại."
+ }
+}

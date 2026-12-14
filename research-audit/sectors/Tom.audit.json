@@ -1,0 +1,1337 @@
+{
+ "page": "Tom (Tôm) - khóa chu kỳ seafood, view shrimp",
+ "audit_date": "2026-12-11",
+ "charts": [
+  {
+   "id": "ts-70 (.shm-cv)",
+   "tab": "mt2 Bức tranh ngành > Thị trường thế giới",
+   "subtab": "sf-q-shrimp-imp",
+   "title": "Giá nhập khẩu tôm theo nước xuất xứ",
+   "series": "VN, Ấn Độ, Ecuador tại Mỹ/Nhật/Hàn/EU (giá trị ÷ khối lượng)",
+   "unit": "USD/kg",
+   "freq": "tháng",
+   "history": "2023-01..2026-09",
+   "derived": "đơn giá = value/kg; Mỹ chỉ nhóm HTS 0306 tôm thô (raw)",
+   "data_file": "data/shrimp-market.json blocks.import_price, blocks.us_price (NOAA FOSS)",
+   "economic_meaning": "Sức định giá của tôm VN so đối thủ tại từng thị trường",
+   "investment_question": "Tôm VN bán đắt/rẻ hơn Ấn Độ, Ecuador?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "ts-71 (.shm-cv)",
+   "tab": "mt2 Bức tranh ngành > Thị trường thế giới",
+   "subtab": "sf-q-shrimp-xc",
+   "title": "Xuất khẩu tôm theo nước và sản phẩm",
+   "series": "Kim ngạch/sản lượng/giá bình quân: VN, Ấn Độ (HS0306), Ecuador (CNA)",
+   "unit": "triệu USD | nghìn tấn | USD/kg",
+   "freq": "tháng",
+   "history": "VN 2024-01..2026-11; IN 2023-01..2026-09; EC 2023-01..2026-05",
+   "derived": "giá = kim ngạch/khối lượng; đổi đơn vị theo bộ chọn",
+   "data_file": "data/shrimp-market.json blocks.export_by_country",
+   "economic_meaning": "Cung đối thủ và quy mô VN",
+   "investment_question": "Ai đang chiếm cung toàn cầu?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chUsShare (ts-22)",
+   "tab": "mt2 Bức tranh ngành > Thị trường thế giới + mt2 Bức tranh ngành > Thị trường Việt Nam",
+   "subtab": "sf-q-usshare",
+   "title": "Thị phần trong nhập khẩu thủy sản của Mỹ",
+   "series": "VN HS0306, Ấn Độ HS0306 (và VN HS0304 cho cá)",
+   "unit": "% giá trị, 12 tháng trượt",
+   "freq": "tháng",
+   "history": "2019-01..2026-09 (WiData)",
+   "derived": "Σ12T VN / Σ12T tổng Mỹ NK cùng mã",
+   "data_file": "data/seafood-public-data.json blocks.macro us_imp_0306_*",
+   "economic_meaning": "Thị phần Mỹ = cạnh tranh + thuế",
+   "investment_question": "VN giữ hay mất thị phần ở Mỹ?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "ts-72 (.shm-cv)",
+   "tab": "mt2 Bức tranh ngành > Thị trường Việt Nam",
+   "subtab": "sf-q-shrimp-vnx",
+   "title": "Kim ngạch xuất khẩu tôm VN theo tháng",
+   "series": "Cột theo năm 2024-2026; cột nhạt = đọc biểu đồ/sơ bộ",
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2024-01..2026-11",
+   "derived": "phân biệt reported/chart_digitized/preliminary (đã có)",
+   "data_file": "data/shrimp-market.json blocks.vn_monthly (VASEP)",
+   "economic_meaning": "Volume x ASP tôm (nhu cầu)",
+   "investment_question": "Tôm XK tháng này cao/thấp cùng kỳ?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "ts-73 (.shm-cv)",
+   "tab": "mt2 Bức tranh ngành > Thị trường Việt Nam",
+   "subtab": "sf-q-shrimp-vnp",
+   "title": "Giá xuất khẩu tôm VN theo thị trường",
+   "series": "EU/JP/KR/US: đơn giá nước nhập ghi nhận hàng VN",
+   "unit": "USD/kg",
+   "freq": "tháng",
+   "history": "2023-01..2026-09",
+   "derived": "value/kg",
+   "data_file": "data/shrimp-market.json blocks.import_price, us_price",
+   "economic_meaning": "ASP thực",
+   "investment_question": "ASP có bù được thuế?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chMkt (ts-10) + .fsv-heat",
+   "tab": "mt2 Bức tranh ngành > Thị trường Việt Nam",
+   "subtab": "sf-q-market",
+   "title": "XK thủy sản theo thị trường (cột chồng) + bảng nhiệt YoY",
+   "series": "TQ, Mỹ, Nhật, Hàn, Khác = Tổng (NSO) - 4 nước",
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "24 tháng gần nhất; nguồn 2019-01..2026-11 (tổng) / 2026-10 (theo nước)",
+   "derived": "Khác = exp_seafood - us - cn - jp - kr; YoY heatmap tự tính",
+   "data_file": "data/seafood-public-data.json blocks.macro exp_seafood/us/cn/jp/kr",
+   "economic_meaning": "Dịch chuyển cầu TQ/Mỹ (toàn ngành, không tách tôm)",
+   "investment_question": "Thị trường nào kéo kim ngạch?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chVasep (ts-12)",
+   "tab": "mt2 Bức tranh ngành > Thị trường Việt Nam",
+   "subtab": "sf-q-ytd",
+   "title": "XK tôm, cá tra, cá ngừ 10T/2026 (VASEP)",
+   "series": "tôm 4,2199; cá tra 2,0; cá ngừ 0,8172",
+   "unit": "tỷ USD",
+   "freq": "lũy kế 10T",
+   "history": "1 điểm kỳ",
+   "derived": "hardcode seafood-dashboard.js:175",
+   "data_file": "HARDCODE (VASEP 04/11/2026)",
+   "economic_meaning": "Tỷ trọng tôm/cá tra",
+   "investment_question": "Tôm đóng góp bao nhiêu?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chMkt2T (ts-23)",
+   "tab": "mt2 Bức tranh ngành > Thị trường Việt Nam",
+   "subtab": "sf-q-ytd",
+   "title": "Tôm và cá tra 2T/2026 theo thị trường",
+   "series": "TQ(+HK), Mỹ, EU cho tôm và cá tra",
+   "unit": "triệu USD",
+   "freq": "lũy kế 2T",
+   "history": "2T/2026",
+   "derived": "hardcode seafood-dashboard.js:208",
+   "data_file": "HARDCODE (Trung tâm WTO dẫn VASEP)",
+   "economic_meaning": "Cơ cấu thị trường đầu năm (có Tết)",
+   "investment_question": "Tôm sang đâu?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chMkt2 (ts-21)",
+   "tab": "mt2 Bức tranh ngành > Thị trường Việt Nam",
+   "subtab": "sf-q-ytd",
+   "title": "XK thủy sản 10T/2026 theo thị trường",
+   "series": "TQ+HK 2,62; Mỹ 1,63; ASEAN 0,722",
+   "unit": "tỷ USD",
+   "freq": "lũy kế 10T",
+   "history": "1 điểm kỳ",
+   "derived": "hardcode seafood-dashboard.js:182",
+   "data_file": "HARDCODE VASEP",
+   "economic_meaning": "Dịch chuyển TQ vs Mỹ",
+   "investment_question": "TQ thay Mỹ?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chMktYear (ts-14)",
+   "tab": "mt2 Bức tranh ngành > Thị trường Việt Nam",
+   "subtab": "sf-q-ytd",
+   "title": "XK thủy sản theo thị trường - theo năm",
+   "series": "TQ, Mỹ, Nhật, Hàn",
+   "unit": "triệu USD",
+   "freq": "năm (12T)",
+   "history": "2019..2025 (năm đủ 12T)",
+   "derived": "sumY khi đủ 12 tháng",
+   "data_file": "data/seafood-public-data.json blocks.macro",
+   "economic_meaning": "Quy mô dài hạn theo thị trường",
+   "investment_question": "Mỹ còn là thị trường lớn nhất?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "ts-74 (.shm-cv)",
+   "tab": "mt2 Bức tranh ngành > Thị trường Việt Nam",
+   "subtab": "sf-q-shrimp-feed",
+   "title": "Giá nguyên liệu thức ăn tôm (trục kép)",
+   "series": "Bã đậu nành (USD/tấn, trục trái), ngô (US cent/bushel, trục phải), CBOT",
+   "unit": "USD/tấn | cent/bushel",
+   "freq": "tuần",
+   "history": "2023-12-01..2026-12-01",
+   "derived": "không",
+   "data_file": "data/shrimp-market.json blocks.feed (WiData CBOT)",
+   "economic_meaning": "Chi phí thức ăn",
+   "investment_question": "Chi phí thức ăn đổi hướng?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chShrimp (ts-20)",
+   "tab": "mt2 Bức tranh ngành > Thị trường Việt Nam",
+   "subtab": "sf-q-shrimp-in",
+   "title": "Giá tôm thẻ nguyên liệu Cà Mau 50 con/kg và Đồng Tháp",
+   "series": "2 đường (khác vùng, khác cỡ)",
+   "unit": "nghìn đ/kg",
+   "freq": "tháng (cuối tháng)",
+   "history": "Cà Mau 2023-11..2026-11 (37 điểm); Đồng Tháp 2025-10..2026-12 (15 điểm)",
+   "derived": "chuẩn hóa cuối tháng",
+   "data_file": "data/seafood-public-data.json blocks.commodity shrimp50_camau, shrimp50",
+   "economic_meaning": "Giá nguyên liệu = chi phí đầu vào nhà chế biến",
+   "investment_question": "Giá tôm NL tăng/giảm?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "fmc-sales",
+   "tab": "mt2 Bức tranh ngành > Sản lượng doanh nghiệp",
+   "subtab": "bản tin tháng FMC",
+   "title": "Doanh số theo tháng",
+   "series": "FMC (Sao Ta); chart industry ghép với kim ngạch tôm VN",
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2020-01..2026-11 (33/83 tháng có số)",
+   "derived": "yoy từ bản tin; industry = FMC vs VASEP",
+   "data_file": "data/fmc-monthly.js (rows[].yoy_pct, vn_shrimp_export_yoy_pct)",
+   "economic_meaning": "Chỉ báo sớm cấp doanh nghiệp (FMC)",
+   "investment_question": "Doanh số/sản lượng FMC so với ngành?",
+   "signal_type": "leading/confirmation"
+  },
+  {
+   "id": "fmc-rolling",
+   "tab": "mt2 Bức tranh ngành > Sản lượng doanh nghiệp",
+   "subtab": "bản tin tháng FMC",
+   "title": "Doanh số cuốn chiếu (rolling)",
+   "series": "FMC (Sao Ta); chart industry ghép với kim ngạch tôm VN",
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2020-01..2026-11 (33/83 tháng có số)",
+   "derived": "yoy từ bản tin; industry = FMC vs VASEP",
+   "data_file": "data/fmc-monthly.js (rows[].yoy_pct, vn_shrimp_export_yoy_pct)",
+   "economic_meaning": "Chỉ báo sớm cấp doanh nghiệp (FMC)",
+   "investment_question": "Doanh số/sản lượng FMC so với ngành?",
+   "signal_type": "leading/confirmation"
+  },
+  {
+   "id": "fmc-season",
+   "tab": "mt2 Bức tranh ngành > Sản lượng doanh nghiệp",
+   "subtab": "bản tin tháng FMC",
+   "title": "Mùa vụ doanh số",
+   "series": "FMC (Sao Ta); chart industry ghép với kim ngạch tôm VN",
+   "unit": "triệu USD",
+   "freq": "tháng",
+   "history": "2020-01..2026-11 (33/83 tháng có số)",
+   "derived": "yoy từ bản tin; industry = FMC vs VASEP",
+   "data_file": "data/fmc-monthly.js (rows[].yoy_pct, vn_shrimp_export_yoy_pct)",
+   "economic_meaning": "Chỉ báo sớm cấp doanh nghiệp (FMC)",
+   "investment_question": "Doanh số/sản lượng FMC so với ngành?",
+   "signal_type": "leading/confirmation"
+  },
+  {
+   "id": "fmc-volume",
+   "tab": "mt2 Bức tranh ngành > Sản lượng doanh nghiệp",
+   "subtab": "bản tin tháng FMC",
+   "title": "Tôm thành phẩm sản xuất và tiêu thụ",
+   "series": "FMC (Sao Ta); chart industry ghép với kim ngạch tôm VN",
+   "unit": "tấn",
+   "freq": "tháng",
+   "history": "2020-01..2026-11 (33/83 tháng có số)",
+   "derived": "yoy từ bản tin; industry = FMC vs VASEP",
+   "data_file": "data/fmc-monthly.js (rows[].yoy_pct, vn_shrimp_export_yoy_pct)",
+   "economic_meaning": "Chỉ báo sớm cấp doanh nghiệp (FMC)",
+   "investment_question": "Doanh số/sản lượng FMC so với ngành?",
+   "signal_type": "leading/confirmation"
+  },
+  {
+   "id": "fmc-volume-yoy",
+   "tab": "mt2 Bức tranh ngành > Sản lượng doanh nghiệp",
+   "subtab": "bản tin tháng FMC",
+   "title": "Tăng trưởng sản lượng tôm",
+   "series": "FMC (Sao Ta); chart industry ghép với kim ngạch tôm VN",
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2020-01..2026-11 (33/83 tháng có số)",
+   "derived": "yoy từ bản tin; industry = FMC vs VASEP",
+   "data_file": "data/fmc-monthly.js (rows[].yoy_pct, vn_shrimp_export_yoy_pct)",
+   "economic_meaning": "Chỉ báo sớm cấp doanh nghiệp (FMC)",
+   "investment_question": "Doanh số/sản lượng FMC so với ngành?",
+   "signal_type": "leading/confirmation"
+  },
+  {
+   "id": "fmc-industry",
+   "tab": "mt2 Bức tranh ngành > Sản lượng doanh nghiệp",
+   "subtab": "bản tin tháng FMC",
+   "title": "Tăng trưởng FMC và kim ngạch xuất khẩu tôm",
+   "series": "FMC (Sao Ta); chart industry ghép với kim ngạch tôm VN",
+   "unit": "% YoY",
+   "freq": "tháng",
+   "history": "2020-01..2026-11 (33/83 tháng có số)",
+   "derived": "yoy từ bản tin; industry = FMC vs VASEP",
+   "data_file": "data/fmc-monthly.js (rows[].yoy_pct, vn_shrimp_export_yoy_pct)",
+   "economic_meaning": "Chỉ báo sớm cấp doanh nghiệp (FMC)",
+   "investment_question": "Doanh số/sản lượng FMC so với ngành?",
+   "signal_type": "leading/confirmation"
+  },
+  {
+   "id": "ts-cs-01",
+   "tab": "mt2 Bức tranh ngành > Chính sách",
+   "subtab": "ad/tariff/fta (shrimp-policy.js)",
+   "title": "Mức CBPG tôm VN qua các kỳ rà soát (POR)",
+   "series": "2017-2018..2024-2025 (sep 0; 4,58; 7,59) + wide 25,76",
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "theo văn bản FR",
+   "derived": "không (mức công bố)",
+   "data_file": "data/shrimp/policy.json, data/shrimp-policy.js",
+   "economic_meaning": "Chi phí thuế vào Mỹ = biên ròng",
+   "investment_question": "Tôm VN chịu thuế cao/thấp hơn đối thủ?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "ts-cs-02",
+   "tab": "mt2 Bức tranh ngành > Chính sách",
+   "subtab": "ad/tariff/fta (shrimp-policy.js)",
+   "title": "Kết luận cuối POR19 đổi CBPG từng DN thế nào so POR18",
+   "series": "theo DN",
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "theo văn bản FR",
+   "derived": "không (mức công bố)",
+   "data_file": "data/shrimp/policy.json, data/shrimp-policy.js",
+   "economic_meaning": "Chi phí thuế vào Mỹ = biên ròng",
+   "investment_question": "Tôm VN chịu thuế cao/thấp hơn đối thủ?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "ts-cs-03",
+   "tab": "mt2 Bức tranh ngành > Chính sách",
+   "subtab": "ad/tariff/fta (shrimp-policy.js)",
+   "title": "CVD tôm: VN vs Ecuador, Ấn Độ",
+   "series": "%",
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "theo văn bản FR",
+   "derived": "không (mức công bố)",
+   "data_file": "data/shrimp/policy.json, data/shrimp-policy.js",
+   "economic_meaning": "Chi phí thuế vào Mỹ = biên ròng",
+   "investment_question": "Tôm VN chịu thuế cao/thấp hơn đối thủ?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "ts-cs-04",
+   "tab": "mt2 Bức tranh ngành > Chính sách",
+   "subtab": "ad/tariff/fta (shrimp-policy.js)",
+   "title": "Cộng các lớp thuế hiện hành: VN vs Ấn Độ, Indonesia, Ecuador",
+   "series": "%",
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "theo văn bản FR",
+   "derived": "không (mức công bố)",
+   "data_file": "data/shrimp/policy.json, data/shrimp-policy.js",
+   "economic_meaning": "Chi phí thuế vào Mỹ = biên ròng",
+   "investment_question": "Tôm VN chịu thuế cao/thấp hơn đối thủ?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "ts-cs-05",
+   "tab": "mt2 Bức tranh ngành > Chính sách",
+   "subtab": "ad/tariff/fta (shrimp-policy.js)",
+   "title": "Thuế chung của Mỹ (đối ứng, 122, 301) từ 4/2025",
+   "series": "%, theo ngày hiệu lực",
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "theo văn bản FR",
+   "derived": "không (mức công bố)",
+   "data_file": "data/shrimp/policy.json, data/shrimp-policy.js",
+   "economic_meaning": "Chi phí thuế vào Mỹ = biên ròng",
+   "investment_question": "Tôm VN chịu thuế cao/thấp hơn đối thủ?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "ts-cs-06",
+   "tab": "mt2 Bức tranh ngành > Chính sách",
+   "subtab": "ad/tariff/fta (shrimp-policy.js)",
+   "title": "Lộ trình EVFTA, CPTPP thuế tôm VN vào EU, Nhật, Canada",
+   "series": "%",
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "theo văn bản FR",
+   "derived": "không (mức công bố)",
+   "data_file": "data/shrimp/policy.json, data/shrimp-policy.js",
+   "economic_meaning": "Chi phí thuế vào Mỹ = biên ròng",
+   "investment_question": "Tôm VN chịu thuế cao/thấp hơn đối thủ?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "chShrimpDuty (ts-41), ts-42, ts-43, ts-44, ts-50",
+   "tab": "mt2 Bức tranh ngành > Chính sách",
+   "subtab": "bố cục cũ (có thể nằm details.of-rest sau khi SHP_NEW)",
+   "title": "Thuế tôm VN so Ấn Độ/Ecuador; vụ việc; đếm ngược POR; tổng thuế; IUU/MMPA",
+   "series": "mức % riêng/chung",
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "2017..2026",
+   "derived": "ts-44 cộng thẳng CBPG+CVD+301",
+   "data_file": "HTML tĩnh index.html:321-380, seafood-dashboard.js:221",
+   "economic_meaning": "Thuế + sự kiện",
+   "investment_question": "Kỳ POR nào sắp có kết luận?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "ts-fin-pnl",
+   "tab": "mt14 Tài chính ngành > Tài chính ngành",
+   "subtab": "1.1",
+   "title": "Doanh thu và lợi nhuận theo nhóm (cột chồng; abs/yoy/share)",
+   "series": "revenue, gross, EBITDA, EBIT, LNST (hợp nhất)",
+   "unit": "tỷ đ",
+   "freq": "quý/TTM/năm",
+   "history": "2019Q1..2026Q3",
+   "derived": "TTM = 4 quý; nhóm Tôm = FMC+CMX+MPC (1 nhóm)",
+   "data_file": "data/seafood-financials.json",
+   "economic_meaning": "Kết quả",
+   "investment_question": "Lợi nhuận tôm đi hướng nào?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "ts-fin-season",
+   "tab": "mt14 Tài chính ngành > Tài chính ngành",
+   "subtab": "1.x",
+   "title": "Mùa vụ lợi nhuận (heatmap năm x quý)",
+   "series": "LNST/EBIT",
+   "unit": "tỷ đ | %",
+   "freq": "quý",
+   "history": "2019..2026",
+   "derived": "không",
+   "data_file": "data/seafood-financials.json",
+   "economic_meaning": "Tính mùa vụ (Q3 mạnh)",
+   "investment_question": "Mùa vụ quý?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "ts-fin-breadth",
+   "tab": "mt14 Tài chính ngành > Tài chính ngành",
+   "subtab": "1.x",
+   "title": "Tăng trưởng lợi nhuận lan rộng hay tập trung",
+   "series": "số DN theo thay đổi LNST YoY",
+   "unit": "số DN",
+   "freq": "quý",
+   "history": "2019Q1..2026Q3",
+   "derived": "n=3 mã nên chỉ nhận 0-3",
+   "data_file": "data/seafood-financials.json",
+   "economic_meaning": "Độ rộng",
+   "investment_question": "Một mã kéo cả nhóm?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "ts-fin-margin",
+   "tab": "mt14 Tài chính ngành > Tài chính ngành",
+   "subtab": "1.2",
+   "title": "Biên gộp, EBITDA, EBIT, LNST",
+   "series": "biên %",
+   "unit": "%",
+   "freq": "quý/TTM",
+   "history": "2019Q1..2026Q3",
+   "derived": "Σ tử / Σ mẫu (aggregate)",
+   "data_file": "data/seafood-financials.json",
+   "economic_meaning": "Margin",
+   "investment_question": "Biên mở rộng/thu hẹp?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "ts-fin-cost",
+   "tab": "mt14 Tài chính ngành > Tài chính ngành",
+   "subtab": "1.3",
+   "title": "Cơ cấu chi phí trên 100 đồng doanh thu",
+   "series": "giá vốn, KH, SGA, lãi vay, thuế, lợi nhuận",
+   "unit": "đồng",
+   "freq": "kỳ chốt",
+   "history": "kỳ chốt",
+   "derived": "không",
+   "data_file": "data/seafood-financials.json",
+   "economic_meaning": "Cost structure",
+   "investment_question": "Chi phí nào ăn biên?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "ts-fin-capex / intensity / cip / funding",
+   "tab": "mt14 Tài chính ngành > Tài chính ngành",
+   "subtab": "1.4",
+   "title": "CAPEX, cường độ đầu tư, XDCB dở dang, nguồn tài trợ",
+   "series": "capex, capex/KH, cip, CFO/FCF",
+   "unit": "tỷ đ | lần | %",
+   "freq": "quý/TTM",
+   "history": "2019..2026",
+   "derived": "tỷ số tổng/tổng",
+   "data_file": "data/seafood-financials.json",
+   "economic_meaning": "Capex cycle",
+   "investment_question": "Đang mở rộng công suất?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "ts-fin-recv / dso / conversion",
+   "tab": "mt14 Tài chính ngành > Tài chính ngành",
+   "subtab": "1.5",
+   "title": "Phải thu, DSO, chuyển đổi lợi nhuận thành tiền",
+   "series": "receivables, DSO, CFO/EBITDA",
+   "unit": "tỷ đ | ngày | lần",
+   "freq": "quý",
+   "history": "2019..2026",
+   "derived": "DSO = phải thu bq / DT TTM x 365",
+   "data_file": "data/seafood-financials.json",
+   "economic_meaning": "Chất lượng lợi nhuận",
+   "investment_question": "Lợi nhuận có ra tiền?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "ts-fin-debt / leverage / interest / fcf / levdist",
+   "tab": "mt14 Tài chính ngành > Tài chính ngành",
+   "subtab": "1.6",
+   "title": "Nợ vay, đòn bẩy, lãi vay, FCF, phân bố đòn bẩy",
+   "series": "st/lt debt, net debt/EBITDA, EBIT/lãi",
+   "unit": "tỷ đ | lần",
+   "freq": "quý/TTM",
+   "history": "2019..2026",
+   "derived": "net debt = vay - tiền - ĐT ngắn hạn",
+   "data_file": "data/seafood-financials.json",
+   "economic_meaning": "Rủi ro tài chính",
+   "investment_question": "Bảng cân đối chịu được thuế?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "ts-fin-returns / dupont / roic-cycle / map / pool",
+   "tab": "mt14 Tài chính ngành > Tài chính ngành",
+   "subtab": "1.7",
+   "title": "ROE/ROA/ROIC, DuPont, bản đồ hiệu quả vốn",
+   "series": "ROE, ROIC, vòng quay, đòn bẩy",
+   "unit": "% | lần",
+   "freq": "TTM/năm",
+   "history": "2019..2026",
+   "derived": "ROE dùng LNST hợp nhất / VCSH gồm NCI",
+   "data_file": "data/seafood-financials.json",
+   "economic_meaning": "Hiệu quả vốn",
+   "investment_question": "Vốn có sinh lời qua chu kỳ?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "chGroupGM (ts-06)",
+   "tab": "mt14 Tài chính ngành > Tài chính ngành (sf-q-gm)",
+   "subtab": "sf-q-gm",
+   "title": "Biên gộp theo quý của từng nhóm",
+   "series": "Tôm = FMC+CMX; FMC; CMX (KHÔNG có MPC)",
+   "unit": "%",
+   "freq": "quý",
+   "history": "16 quý Q4/2022..Q3/2026",
+   "derived": "Σ lãi gộp / Σ doanh thu; null nếu thiếu mã",
+   "data_file": "data/company-quarterly.json (COMPANY_QUARTERLY)",
+   "economic_meaning": "Biên gộp nhóm",
+   "investment_question": "Biên tôm mở rộng/thu hẹp?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "financial-comparison",
+   "tab": "mt14 Tài chính ngành > Doanh nghiệp niêm yết",
+   "subtab": "sf-q-compare",
+   "title": "So sánh tài chính DN (kỳ/lũy kế/năm)",
+   "series": "FMC, CMX (MPC thiếu trong bộ so sánh)",
+   "unit": "tỷ đ, %",
+   "freq": "quý/năm",
+   "history": "Q4/2022..Q3/2026",
+   "derived": "bộ chọn kỳ",
+   "data_file": "data/company-comparison.json, company-quarterly.json",
+   "economic_meaning": "So sánh DN",
+   "investment_question": "DN nào sinh lời tốt hơn?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "company-trend",
+   "tab": "mt14 Tài chính ngành > Doanh nghiệp niêm yết",
+   "subtab": "xu hướng theo quý",
+   "title": "Xu hướng theo quý của từng DN",
+   "series": "doanh thu, LNST, biên",
+   "unit": "tỷ đ, %",
+   "freq": "quý",
+   "history": "2022..2026",
+   "derived": "không",
+   "data_file": "data/company-quarterly.json",
+   "economic_meaning": "Xu hướng",
+   "investment_question": "DN nào cải thiện?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "chSectorVal (ts-03)",
+   "tab": "mt14 Tài chính ngành > Doanh nghiệp niêm yết",
+   "subtab": "sf-q-pe",
+   "title": "P/E ngành thủy sản theo phiên",
+   "series": "P/E rổ 7 mã Thủy sản (VHC,ANV,IDI,ASM,FMC,CMX,MPC) + Thức ăn chăn nuôi (DBC)",
+   "unit": "lần",
+   "freq": "phiên (mỗi 5 phiên)",
+   "history": "726 phiên đến 2026-12-09",
+   "derived": "P/E = Σ vốn hóa / Σ (vốn hóa/P/E), mã lỗ loại khỏi P/E",
+   "data_file": "data/seafood-public-data.json blocks.sector_ratio 238, 235",
+   "economic_meaning": "Định giá rổ (cá tra chiếm ~70% vốn hóa)",
+   "investment_question": "Thị trường định giá tôm ở mức nào?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "ts-60 (bảng)",
+   "tab": "mt14 Tài chính ngành > Doanh nghiệp niêm yết",
+   "subtab": "sf-q-plan",
+   "title": "Kế hoạch và kết quả 2026 (FMC, MPC, CMX)",
+   "series": "DT, LNTT/LNST kế hoạch vs 6T",
+   "unit": "tỷ đ",
+   "freq": "6T/2026",
+   "history": "2026",
+   "derived": "hardcode HTML",
+   "data_file": "index.html ts-60 + data/seafood/evidence.json",
+   "economic_meaning": "Tiến độ kế hoạch",
+   "investment_question": "DN đã đi bao nhiêu so kế hoạch?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "peer-valuation (data-auto)",
+   "tab": "mt14 Tài chính ngành > Định giá",
+   "subtab": "P/B vs ROE; biên gộp vs ROE; EY; P/E; EV/CF",
+   "title": "Từng mã so với rổ",
+   "series": "FMC, CMX, MPC",
+   "unit": "lần | %",
+   "freq": "snapshot 2026-12-09",
+   "history": "median5 2021-12-10..2026-12-09",
+   "derived": "median 5 năm",
+   "data_file": "data/company-valuation.json",
+   "economic_meaning": "Định giá tương đối",
+   "investment_question": "Mã nào rẻ so rổ/lịch sử?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "valuation-history-chart + valuation-backtest",
+   "tab": "mt14 Tài chính ngành > Định giá",
+   "subtab": "P/E, P/B, percentile 60T, vùng rẻ/đắt, backtest",
+   "title": "Định giá lịch sử theo thời gian và backtest",
+   "series": "Rổ Thủy sản 7 mã (VHC top1 41,04%)",
+   "unit": "lần, percentile",
+   "freq": "tháng/ngày",
+   "history": "2017-12..2026-12-08 (109 tháng)",
+   "derived": "percentile PIT 60T (49 tháng hợp lệ), Z, tín hiệu T1-T4",
+   "data_file": "data/valuation-backtest/seafood.json, data/valuation-daily/seafood.json",
+   "economic_meaning": "Định giá lịch sử",
+   "investment_question": "Rổ rẻ/đắt so lịch sử?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "sector-consensus",
+   "tab": "mt14 Tài chính ngành > Định giá",
+   "subtab": "đồng thuận CTCK",
+   "title": "Khuyến nghị/giá mục tiêu FMC, CMX, MPC",
+   "series": "n_ctck FMC 1, CMX 0, MPC 0",
+   "unit": "VND, %",
+   "freq": "snapshot 2026-12-01",
+   "history": "180 ngày",
+   "derived": "upside = GMT/giá - 1",
+   "data_file": "data/consensus-seafood.js",
+   "economic_meaning": "Kỳ vọng thị trường",
+   "investment_question": "Sell-side nghĩ gì?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "sf-news + ts-t1/t2/t4",
+   "tab": "mt7 Chủ đề nóng",
+   "subtab": "Chủ đề đang theo dõi",
+   "title": "Tin ngành và 3 thẻ chủ đề cũ",
+   "series": "tin VASEP, Hải quan, FR",
+   "unit": "-",
+   "freq": "sự kiện",
+   "history": "11/2026",
+   "derived": "không",
+   "data_file": "data/seafood/news.json, index.html:321-346",
+   "economic_meaning": "Catalyst/sự kiện",
+   "investment_question": "Điều gì đang xảy ra?",
+   "signal_type": "risk"
+  },
+  {
+   "id": "cy-main",
+   "tab": "mt15 Chu kỳ ngành (gắn động bởi sector-cycle.js, view mặc định Tôm)",
+   "subtab": "01 Vị trí trong chu kỳ",
+   "title": "Kim ngạch XK thủy sản toàn ngành (proxy) 3 tháng so cùng kỳ và pha",
+   "series": "g3, d, pha (recovery/expansion/slowdown/contraction/stable)",
+   "unit": "% YoY 3T",
+   "freq": "tháng",
+   "history": "2019-01..2026-11 (g3 từ 2020)",
+   "derived": "yoy3m, lag 1, xác nhận 3, deadband MAD expanding",
+   "data_file": "data/cycle/seafood.json views.shrimp.op",
+   "economic_meaning": "Pha chu kỳ Tôm",
+   "investment_question": "Ngành đang ở pha nào?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-posmap / cy-monitor / cy-heatmap",
+   "tab": "mt15 Chu kỳ ngành (gắn động bởi sector-cycle.js, view mặc định Tôm) (nhiều phân ngành)",
+   "subtab": "01",
+   "title": "Bản đồ vị trí, màn hình pha, heatmap pha các phân ngành",
+   "series": "pang vs shrimp",
+   "unit": "%/pha",
+   "freq": "tháng",
+   "history": "2020..2026",
+   "derived": "như cy-main",
+   "data_file": "data/cycle/seafood.json",
+   "economic_meaning": "So Cá tra vs Tôm",
+   "investment_question": "Phân ngành nào mạnh?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "ind-<id> (6 chỉ báo view Tôm)",
+   "tab": "mt15 Chu kỳ ngành (gắn động bởi sector-cycle.js, view mặc định Tôm)",
+   "subtab": "03 Chỉ báo dẫn dắt",
+   "title": "seafood_export_total, soymeal_usd, fishmeal_usd, shrimp_export_value, us_shrimp_value_vn, shrimp_price_camau",
+   "series": "yoy3m từng chỉ báo",
+   "unit": "%",
+   "freq": "tháng",
+   "history": "xem indicator_mapping",
+   "derived": "yoy3m",
+   "data_file": "data/cycle/seafood.json indicators",
+   "economic_meaning": "Chỉ báo",
+   "investment_question": "xem indicator_mapping",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "cy-d-contrib",
+   "tab": "mt15 Chu kỳ ngành (gắn động bởi sector-cycle.js, view mặc định Tôm)",
+   "subtab": "02 Động lực",
+   "title": "Lợi nhuận đổi nhờ cả nhóm hay vài mã (đóng góp LNST mẹ)",
+   "series": "FMC, CMX, MPC",
+   "unit": "tỷ đ",
+   "freq": "quý",
+   "history": "2020Q1..2026Q3",
+   "derived": "contrib = Δ npat_parent",
+   "data_file": "data/cycle/seafood.json views.shrimp.fin",
+   "economic_meaning": "Độ tập trung",
+   "investment_question": "MPC có chi phối?",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-d-validation",
+   "tab": "mt15 Chu kỳ ngành (gắn động bởi sector-cycle.js, view mặc định Tôm)",
+   "subtab": "04 Kiểm định",
+   "title": "Hệ số tương quan chỉ báo -> doanh thu/LNST/biên (CI 95%)",
+   "series": "33 mục kiểm định (Tôm 18)",
+   "unit": "r",
+   "freq": "quý",
+   "history": "n=5..27",
+   "derived": "Pearson, Newey-West, Holm, bootstrap khối",
+   "data_file": "data/cycle/seafood.json validation.items",
+   "economic_meaning": "Bằng chứng",
+   "investment_question": "Chỉ báo nào báo trước lợi nhuận?",
+   "signal_type": "validation"
+  },
+  {
+   "id": "q-op / q-rev / q-gm / q-npat",
+   "tab": "mt15 Chu kỳ ngành (gắn động bởi sector-cycle.js, view mặc định Tôm)",
+   "subtab": "04 Kiểm định",
+   "title": "Vận hành, doanh thu, biên gộp, LNST mẹ theo quý YoY",
+   "series": "nhóm Tôm 3 mã",
+   "unit": "% | tỷ đ",
+   "freq": "quý",
+   "history": "2019Q1..2026Q3",
+   "derived": "LNST = npat_parent; YoY None nếu nền <= 0",
+   "data_file": "data/cycle/seafood.json views.shrimp.fin",
+   "economic_meaning": "Earnings cycle",
+   "investment_question": "Lợi nhuận có theo pha?",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "cy-s5-cum / compare / bt / group",
+   "tab": "mt15 Chu kỳ ngành (gắn động bởi sector-cycle.js, view mặc định Tôm)",
+   "subtab": "05 Chu kỳ cổ phiếu / backtest",
+   "title": "Rổ cổ phiếu vs VN-Index; backtest theo pha",
+   "series": "rổ EW 3 mã (FMC, CMX, MPC) price return",
+   "unit": "100 gốc, %",
+   "freq": "ngày",
+   "history": "2016-01..2026-12-09",
+   "derived": "PR/TR; rổ liq cần >=4 mã -> 0 quan sát",
+   "data_file": "data/cycle/seafood.json views.shrimp.basket; data/cycle/seafood-research.json",
+   "economic_meaning": "Market cycle vs fundamental",
+   "investment_question": "Mua rổ khi pha nào thắng VNI?",
+   "signal_type": "validation"
+  }
+ ],
+ "tables": [
+  {
+   "id": "tbl-vasep",
+   "tab": "mt2 Bức tranh ngành > Thị trường Việt Nam",
+   "note": "bảng 10T/2026 VASEP hardcode: tháng 10 ước 1,315 tỷ USD (+13,5%)"
+  },
+  {
+   "id": "tbl-mkt, tbl-mkt-year, tbl-mkt2, tbl-mkt2t, tbl-shrimp, tbl-us-share",
+   "tab": "mt2 Bức tranh ngành > Thị trường Việt Nam / mt2 Bức tranh ngành > Thị trường thế giới",
+   "note": "bảng dữ liệu đi kèm chart"
+  },
+  {
+   "id": "ts-60",
+   "tab": "mt14 Tài chính ngành > Doanh nghiệp niêm yết",
+   "note": "Kế hoạch và kết quả 2026, hardcode (FMC, MPC, CMX)"
+  },
+  {
+   "id": "ts-42 compare-table",
+   "tab": "mt2 Bức tranh ngành > Chính sách",
+   "note": "Vụ việc và mốc kết luận (CBPG POR18/19, CVD, thuế chung)"
+  },
+  {
+   "id": "ts-44 compare-table",
+   "tab": "mt2 Bức tranh ngành > Chính sách",
+   "note": "Landed cost: VN Sao Ta 26,05; VN mức riêng POR18 19,92; Ecuador >=3,78; Ấn Độ >=5,53"
+  },
+  {
+   "id": "ts-50",
+   "tab": "mt2 Bức tranh ngành > Chính sách",
+   "note": "Thẻ vàng IUU và MMPA (áp hải sản khai thác, ít liên quan tôm nuôi)"
+  },
+  {
+   "id": "ts-90",
+   "tab": "cuối trang",
+   "note": "Nguồn dữ liệu và khả năng tự cập nhật"
+  },
+  {
+   "id": "tbl-sector-val, tbl-group-gm",
+   "tab": "mt14 Tài chính ngành > Doanh nghiệp niêm yết / mt14 Tài chính ngành > Tài chính ngành",
+   "note": "bảng dữ liệu P/E, biên gộp nhóm"
+  },
+  {
+   "id": "cy-s6 / bảng validation",
+   "tab": "mt15 Chu kỳ ngành (gắn động bởi sector-cycle.js, view mặc định Tôm)",
+   "note": "Dữ liệu và phương pháp; bảng 18 mục validation view Tôm"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "hero .insight",
+   "tab": "đầu trang",
+   "note": "\"Đọc nhanh\" tự dựng từ SEAFOOD_PUBLIC (seafood-dashboard.js ~dòng 312)"
+  },
+  {
+   "id": "ts-01",
+   "tab": "mt1 Bản đồ ngành",
+   "note": "Nguyên văn: \"3 doanh nghiệp: FMC, MPC, CMX.\" (một dòng)"
+  },
+  {
+   "id": "ts-02 (old)",
+   "tab": "mt1 Triển vọng",
+   "note": "AI 09/10/2026: \"Trung Quốc thay Mỹ làm động lực... Mục 301 thêm 12,5%...\" hardcode"
+  },
+  {
+   "id": "ts-05 Ba biến cần theo dõi",
+   "tab": "mt1 Triển vọng",
+   "note": "3 thẻ market/input/POR; số in đậm lấp bằng data-sf-fill, phần chữ hardcode"
+  },
+  {
+   "id": "chart-insight (seafood-dashboard.js)",
+   "tab": "mt2",
+   "note": "mỗi chart có đoạn \"Cách hiểu trong bối cảnh ngành · AI\" hardcode 1-3 câu"
+  },
+  {
+   "id": "sector-assessment",
+   "tab": "mt1 Triển vọng",
+   "note": "data/sector-assessment/shrimp.json rỗng: score null, theses [], catalysts [], status \"illustration\""
+  },
+  {
+   "id": "cy-verdict / cy-howto / cy-method",
+   "tab": "mt15 Chu kỳ ngành (gắn động bởi sector-cycle.js, view mặc định Tôm)",
+   "note": "kết luận pha, cách đọc, giới hạn (meta.notes)"
+  }
+ ],
+ "driver_map": {
+  "chain": "Economic driver (cầu TQ/Mỹ/EU, thuế Mỹ) -> Supply/Demand (XK, đối thủ Ecuador/Ấn Độ) -> Volume/ASP -> Revenue -> Cost/Margin -> Earnings -> Valuation -> Stock",
+  "demand": [
+   "chMkt (ts-10)",
+   "chMktYear (ts-14)",
+   "chVasep (ts-12)",
+   "chMkt2 (ts-21)",
+   "chMkt2T (ts-23)",
+   "ts-72",
+   "chUsShare (ts-22)",
+   "fmc-sales"
+  ],
+  "supply": [
+   "ts-71 (VN/Ấn Độ/Ecuador XK)",
+   "fmc-volume (sản lượng FMC)",
+   "THIẾU: sản lượng tôm nuôi, thả giống, diện tích (seafood-frame.js ghi \"Chưa có trên trang\")"
+  ],
+  "pricing": [
+   "ts-70 (giá NK)",
+   "ts-73 (giá XK VN)",
+   "chShrimp (ts-20)"
+  ],
+  "cost": [
+   "ts-74 (bã đậu nành, ngô CBOT)",
+   "ts-fin-cost",
+   "THIẾU chart bột cá, giá giống tôm"
+  ],
+  "margin": [
+   "chGroupGM (ts-06, thiếu MPC)",
+   "ts-fin-margin",
+   "q-gm (chu kỳ)"
+  ],
+  "utilization": [
+   "THIẾU: không có chart công suất/sử dụng nhà máy"
+  ],
+  "inventory": [
+   "THIẾU chart tồn kho (data/seafood-financials.json có inventory: MPC 6.218 tỷ Q3/2026); chỉ có ts-fin-recv/dso"
+  ],
+  "capex": [
+   "ts-fin-capex",
+   "ts-fin-intensity",
+   "ts-fin-cip",
+   "ts-fin-funding"
+  ],
+  "earnings": [
+   "ts-fin-pnl",
+   "ts-fin-season",
+   "ts-fin-breadth",
+   "financial-comparison",
+   "company-trend",
+   "q-npat / q-rev (chu kỳ)",
+   "ts-60"
+  ],
+  "valuation": [
+   "chSectorVal (ts-03)",
+   "peer-valuation",
+   "valuation-history-chart",
+   "valuation-backtest",
+   "sector-consensus",
+   "cy-s5-*"
+  ],
+  "policy": [
+   "ts-cs-01..06",
+   "ts-41..44",
+   "ts-50",
+   "ts-43 đếm ngược POR",
+   "sf-news"
+  ],
+  "stock": [
+   "cy-s5-cum",
+   "cy-s5-compare",
+   "cy-s5-bt"
+  ],
+  "gaps": "Không có chart nối Volume x ASP -> Revenue của FMC/MPC/CMX; chỉ FMC có (fmc-industry). Mỹ vs TQ cho riêng tôm chỉ có 2T hardcode (ts-23)."
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "seafood_export_total",
+   "label": "Kim ngạch XK thủy sản cả nước (proxy)",
+   "role": "coincident",
+   "transform": "yoy3m (lag 0-3)",
+   "freq": "M",
+   "known_lag": "7 ngày (known = ngày 7 tháng sau)",
+   "expected": "+ (cầu XK tăng -> doanh thu nhóm)",
+   "source_chart": "chMkt (ts-10) tại mt2 > Thị trường Việt Nam > sf-q-market",
+   "dataset": "data/seafood-public-data.json blocks.macro.series.exp_seafood = data/raw/cycle/seafood/series/seafood_export_total.json (WiData 83499)",
+   "consistency": "KHỚP: 95/95 tháng giống nhau (2019-01 735,8247; 2026-11 1117,6586; chênh 0)",
+   "validation": "revenue_yoy r=0,796 n=27 supported (p_adj 0; lag 0 chạm biên); npat_yoy r=0,435 lag2 weak; gm_chg r=0,512 lag2 weak (p_adj 0,081)",
+   "limits": "Cả ngành, tôm chỉ 37-43% (2024-06 41%; 2026-10 37%); chart gốc cũng toàn ngành; không có chart riêng tôm làm gốc"
+  },
+  {
+   "indicator": "shrimp_export_value",
+   "label": "Kim ngạch XK tôm VN",
+   "role": "coincident",
+   "transform": "yoy3m",
+   "freq": "M",
+   "known_lag": "25 ngày (2026-11 known 2026-12-25 > ngày dựng 2026-12-10)",
+   "expected": "+",
+   "source_chart": "ts-72 (mt2 > Thị trường Việt Nam > sf-q-shrimp-vnx)",
+   "dataset": "data/shrimp-market.json blocks.vn_monthly.total (VASEP) ~ data/shrimp/vn_exports.json",
+   "consistency": "KHỚP GIÁ TRỊ (2025-01 311; 2025-05 415; 2026-06 458; 2026-10 467,7) nhưng LỆCH TRẠNG THÁI: ts-72 vẽ nhạt chart_digitized (2024-12, 2026-04, 2026-05), calculated (2025-03, 2026-03), preliminary (2025-12, 2026-11); cycle coi mọi tháng như số thực",
+   "validation": "insufficient: n=5-6 quý (<16); r(rev)=0,628 p_adj 1",
+   "limits": "Chỉ 2024-01..2026-11 (35 tháng); yoy3m đầu tiên 2025-03"
+  },
+  {
+   "indicator": "us_shrimp_value_vn",
+   "label": "Mỹ nhập tôm từ VN (NOAA, HTS 0306+1605)",
+   "role": "coincident",
+   "transform": "yoy3m",
+   "freq": "M",
+   "known_lag": "60 ngày",
+   "expected": "+",
+   "source_chart": "ts-70 một phần (cùng NOAA nhưng CHỈ nhóm raw) và chUsShare (WiData HS0306)",
+   "dataset": "data/shrimp/us_imports.json ~ data/shrimp-market.json blocks.us_price.VN ~ data/seafood-public-data.json us_imp_0306_vn",
+   "consistency": "LỆCH ĐỊNH NGHĨA 3 CHIỀU: 2023-01 cycle 40,72 tr USD vs ts-70 12,66 vs WiData HS0306 12,87; 2026-09 54,60 vs 18,71 vs 19,23 (cycle gồm thêm HTS 1605 tôm chế biến, ~2/3 giá trị)",
+   "validation": "insufficient: n=9-10 quý; r(rev)=0,329; dấu npat/gm ngược kỳ vọng",
+   "limits": "2023-01..2026-09, trễ 60 ngày; chart gốc không vẽ giá trị này"
+  },
+  {
+   "indicator": "shrimp_price_camau",
+   "label": "Giá tôm thẻ 50 con Cà Mau",
+   "role": "coincident",
+   "transform": "yoy3m",
+   "freq": "M (cuối tháng)",
+   "known_lag": "7 ngày",
+   "expected": "+ (nhưng ts-05 hiểu giá giảm là có lợi: mâu thuẫn dấu kỳ vọng)",
+   "source_chart": "chShrimp (ts-20) mt2 > Thị trường Việt Nam > sf-q-shrimp-in",
+   "dataset": "data/seafood-public-data.json blocks.commodity.series.shrimp50_camau = series/shrimp_price_camau.json (2023-12+)",
+   "consistency": "KHỚP từ 2023-11 (2026-11 115; 2026-10 112,5). Chart có 37 điểm từ 2023-11; chỉ báo 59 điểm từ 2022-01 (22 tháng đầu không hiện ở Bức tranh)",
+   "validation": "insufficient: n=12-15 quý; r(rev)=0,397",
+   "limits": "direction=+1 trong chu kỳ nhưng chi phí đầu vào của nhà chế biến: kỳ vọng dấu không rõ"
+  },
+  {
+   "indicator": "soymeal_usd",
+   "label": "Khô đậu IMF/FRED PSMEAUSDM",
+   "role": "leading (chi phí)",
+   "transform": "yoy3m, direction -1, target npat/gm",
+   "freq": "M",
+   "known_lag": "40 ngày",
+   "expected": "- (chi phí tăng giảm LNST/biên)",
+   "source_chart": "ts-74 (CBOT bã đậu nành tuần) - KHÁC chuỗi",
+   "dataset": "data/raw/cycle/seafood/series/soymeal_usd.json (FRED) vs data/shrimp-market.json blocks.feed.series.soymeal (WiData CBOT 203092)",
+   "consistency": "LỆCH ĐỊNH NGHĨA VÀ SỐ: 2023-12 IMF 454,2 vs CBOT bq 398,2; 2026-08 367,7 vs 316; 2026-09 488,27 vs 355,0; 2026-10 488,26 vs 348,0 (IMF nhảy +33% tháng 9, hai tháng cuối gần bằng nhau 488,266/488,256)",
+   "validation": "weak: npat r=-0,306 lag6 n=25; gm_chg r=+0,027 dấu ngược (direction_ok false)",
+   "limits": "Hai tháng cuối nghi lỗi; ts-74 nhãn USD/tấn nhưng CBOT niêm yết USD/short ton (cần xác minh)"
+  },
+  {
+   "indicator": "fishmeal_usd",
+   "label": "Bột cá Peru IMF/FRED",
+   "role": "leading (chi phí)",
+   "transform": "yoy3m, direction -1",
+   "freq": "M",
+   "known_lag": "40 ngày",
+   "expected": "-",
+   "source_chart": "KHÔNG CÓ chart gốc trên Tom/ (chỉ Ca-tra có chFeedIdx dùng 0,15 bột cá)",
+   "dataset": "data/raw/cycle/seafood/series/fishmeal_usd.json ~ data/seafood-public-data.json blocks.commodity.fishmeal",
+   "consistency": "Khớp public-data IMF; nhưng FAO fpma fishmeal trong cùng file lệch: 2026-10 IMF 2.922,6 vs FAO 2.814; 2023-01 1.440 vs 1.776; 2026-06 2.581,9 vs 2.133",
+   "validation": "weak: npat r=+0,281 lag6 DẤU NGƯỢC (direction_ok false); gm_chg r=-0,023",
+   "limits": "Không truy được chart; kỳ vọng kinh tế bị dữ liệu bác bỏ nhưng vẫn hiển thị là chỉ báo dẫn dắt"
+  },
+  {
+   "indicator": "pang_raw_price / pang_fry_price / pang_export_value / us_pang_fillet_value",
+   "label": "4 chỉ báo view Cá tra",
+   "role": "coincident/leading",
+   "transform": "yoy3m",
+   "freq": "M",
+   "known_lag": "7-60 ngày",
+   "expected": "+",
+   "source_chart": "Chart gốc ở trang Ca-tra (chPang, chFryLead...) - NGOÀI phạm vi Tôm; Tom/ không có chart tương ứng",
+   "dataset": "data/raw/cycle/seafood/series/pang_*.json",
+   "consistency": "chưa đối chiếu (ngoài phạm vi)",
+   "validation": "pang_raw_price supported (r 0,748 n=27); fry/export insufficient",
+   "limits": "Tom/ vẫn hiện nút phân ngành Cá tra (sector-cycle.js:159) nên 4 chỉ báo này xuất hiện mà không có chart gốc ở trang Tôm"
+  }
+ ],
+ "findings": [
+  {
+   "id": "T01",
+   "severity": "P0",
+   "category": "integration/cycle",
+   "location": "data/cycle/seafood.json views.shrimp.op; scripts/cycle_configs/seafood.py:47-50",
+   "problem": "Pha Tôm điều khiển bởi XK thủy sản toàn ngành, trong khi tôm chỉ 37-43% kim ngạch và chậm hơn hẳn: yoy3m 2026-10 tôm +2,0% vs toàn ngành +8,6%; 2026-11 tôm +2,3% vs toàn ngành +10,7% -> pha \"expansion\" (2026-11, g3=0,1071) không phản ánh tôm. VASEP: tôm tháng 10 -6,1% YoY (shrimp-market.json vn_monthly). Không có cờ divergence.",
+   "fix": "Giữ op; thêm trên cy-main đường phụ yoy3m của shrimp_export_value và cảnh báo \"tôm chậm hơn ngành\" khi chênh > 5 đ.p.; ghi rõ trong cy-verdict pha là của cả ngành. Không đổi op khi chưa đủ lịch sử (2024+).",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/seafood.py",
+    "Tom/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "T02",
+   "severity": "P0",
+   "category": "data-consistency",
+   "location": "data/raw/cycle/seafood/series/soymeal_usd.json (2026-09, 2026-10); data/seafood-public-data.json commodity.soymeal",
+   "problem": "Khô đậu IMF 2026-08 367,67 -> 2026-09 488,27 -> 2026-10 488,26 (+33% rồi đứng yên, bằng nhau 4 chữ số) trong khi CBOT tuần (ts-74) bình quân 2026-09 355, 2026-10 348. Hai tháng cuối nghi lỗi/điền sót, đẩy yoy3m chỉ báo chi phí và KPI khô đậu tăng ảo.",
+   "fix": "Kiểm lại FRED PSMEAUSDM 2026-09/10 (cần dữ liệu mới); trước mắt gắn cờ nghi sai cho hai điểm cuối và loại khỏi yoy3m.",
+   "auto_fixable": false,
+   "files": [
+    "data/raw/cycle/seafood/series/soymeal_usd.json",
+    "data/seafood-public-data.json"
+   ]
+  },
+  {
+   "id": "T03",
+   "severity": "P0",
+   "category": "economic-logic",
+   "location": "Tom/app/seafood-frame.js groupMargin (chart chGroupGM, ts-06)",
+   "problem": "Biên gộp \"Tôm\" chỉ gồm FMC+CMX (MPC không có trong COMPANY_QUARTERLY) dù MPC chiếm 57% doanh thu nhóm Q3/2026 (4.742/8.314 tỷ). Q3/2026: FMC+CMX 16,26% (580,8/3.571,9) vs cả nhóm 13,25% (data/cycle fin.gm). Q3/2025: 15,39% vs 15,63%. Chiều ngược nhau: ts-06 báo mở rộng (+0,9 đ.p.), cả nhóm thu hẹp (-2,4 đ.p.). Ghi chú nhỏ có nêu thiếu MPC nhưng kết luận biên sai chiều.",
+   "fix": "Đổi nguồn groupMargin sang SEAFOOD_FIN (đã có MPC, data/seafood-financials.json) hoặc thêm đường \"Tôm (có MPC)\"; tiêu đề nêu rõ rổ.",
+   "auto_fixable": false,
+   "files": [
+    "Tom/app/seafood-frame.js",
+    "data/seafood-financials.json"
+   ]
+  },
+  {
+   "id": "T04",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "data/company-quarterly.json vs data/seafood-financials.json (FMC Q1-Q2/2026)",
+   "problem": "FMC có hai bản số: Q1/2026 doanh thu 1.391,5 (company-quarterly) vs 1.398,5 (financials); Q2 1.674,5 vs 1.667,5; lãi gộp Q1 93,7 vs 100,7; Q2 250,4 vs 243,3. Tổng 6T khớp (3.066,0; 344,05) nên là cách phân kỳ khác. Biên Q1/2026 6,73% (ts-06) vs 7,20% (tab Tài chính).",
+   "fix": "Thống nhất một nguồn quý (ưu tiên SEAFOOD_FIN) hoặc ghi chú phiên bản.",
+   "auto_fixable": false,
+   "files": [
+    "data/company-quarterly.json",
+    "data/seafood-financials.json"
+   ]
+  },
+  {
+   "id": "T05",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "Tom/index.html ts-60; data/consensus-seafood.js",
+   "problem": "Bảng kế hoạch hardcode lệch dữ liệu: MPC LNST 6T \"415\" vs 422,9 (hợp nhất) hoặc 407,9 (cổ đông mẹ) trong seafood-financials.json; kế hoạch MPC LNST 974 vs consensus plan_lnst26=1.104,5; CMX \"-\" vs consensus plan_lnst26=140. FMC LNST 253 là hợp nhất (252,9) khi chu kỳ dùng cổ đông mẹ (210,3).",
+   "fix": "Điền kế hoạch từ consensus-seafood.js (Wi co_plans), ghi nhãn hợp nhất/cổ đông mẹ từng số.",
+   "auto_fixable": true,
+   "files": [
+    "Tom/index.html"
+   ]
+  },
+  {
+   "id": "T06",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "scripts/sector_cycle_build.py:200; Tom/app/seafood-finance.js:108,137",
+   "problem": "LNST nhóm Tôm có 3 định nghĩa: tab Tài chính ngành dùng npat hợp nhất (Q2/2026 = 414,6), tab Chu kỳ dùng cổ đông mẹ (375,0), ts-60 hợp nhất. ROE ở ts-fin-returns chia LNST hợp nhất cho VCSH gồm NCI. Nhãn \"LNST\" ở finance không nêu phạm vi.",
+   "fix": "Gắn nhãn \"hợp nhất\" ở finance tab, \"cổ đông mẹ\" ở chu kỳ; thêm dòng đối chiếu.",
+   "auto_fixable": true,
+   "files": [
+    "Tom/app/seafood-finance.js"
+   ]
+  },
+  {
+   "id": "T07",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "data/seafood-public-data.json commodity.shrimp50 (Đồng Tháp VASEP); Tom/app/seafood-dashboard.js:335",
+   "problem": "Chuỗi Đồng Tháp 107,5 nghìn đ/kg lặp 8 quan sát liên tiếp (2025-12-18..2026-12-04) trong khi Cà Mau 95 (2026-06) -> 115 (2026-11), +21%. Đường Đồng Tháp ở ts-20 là giá niêm yết đứng yên. seafood-dashboard.js:335 trộn \"đỉnh 146\" (Cà Mau 12/2025) với 107,5 (Đồng Tháp).",
+   "fix": "Ghi chú \"chuỗi không cập nhật\" trên ts-20; bỏ so sánh chéo hai vùng ở dòng 335 (SEAFOOD_BRIEF).",
+   "auto_fixable": true,
+   "files": [
+    "Tom/app/seafood-dashboard.js"
+   ]
+  },
+  {
+   "id": "T08",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "Tom/app/seafood-dashboard.js:151-152; Tom/index.html ts-12",
+   "problem": "Nhãn kỳ lỗi thời so dữ liệu: \"Số theo nước có đến tháng 8; tổng có đến tháng 9\" và \"Lũy kế 8T/2026\" (dữ liệu tới 2026-10 theo nước, 2026-11 tổng); câu \"VHC +56% tháng 8\" thuộc cá tra, không thuộc Tôm; ts-12 chart-sub \"9T/2026\" khi tiêu đề 10T; ghi chú ts-12 \"số Mỹ vẫn là 8T\"; bảng ts-12 \"Tháng 10/2026 (ước) 1,315 tỷ +13,5%\" vs Hải quan 1.263,6 triệu USD (+7,7% YoY).",
+   "fix": "Sinh nhãn kỳ từ dữ liệu (mon(us.at(-1).date)), bỏ câu VHC khỏi trang Tôm, sửa chart-sub 10T.",
+   "auto_fixable": true,
+   "files": [
+    "Tom/app/seafood-dashboard.js",
+    "Tom/index.html"
+   ]
+  },
+  {
+   "id": "T09",
+   "severity": "P1",
+   "category": "integration/traceability",
+   "location": "data/cycle/seafood.json us_shrimp_value_vn; data/shrimp-market.json us_price",
+   "problem": "Chỉ báo us_shrimp_value_vn (HTS 0306+1605) gấp ~3 lần chuỗi vẽ ở ts-70 (chỉ HTS 0306 raw): 2023-01 40,72 vs 12,66 tr USD; 2026-09 54,60 vs 18,71; chUsShare dùng WiData HS0306 (12,87; 19,23). Không chart nào hiển thị chuỗi của chỉ báo.",
+   "fix": "Ghi rõ định nghĩa ở thẻ chỉ báo; thêm đường \"tôm chế biến HTS 1605\" vào ts-70 (dữ liệu có sẵn).",
+   "auto_fixable": false,
+   "files": [
+    "data/shrimp-market.json",
+    "Tom/app/shrimp-market.js"
+   ]
+  },
+  {
+   "id": "T10",
+   "severity": "P1",
+   "category": "integration/traceability",
+   "location": "data/cycle/seafood.json shrimp_export_value; Tom/app/shrimp-market.js:117-122",
+   "problem": "Chu kỳ coi mọi tháng shrimp_export_value như số thực, trong khi ts-72 đánh dấu chart_digitized (2024-12, 2026-04, 2026-05), preliminary (2025-12, 2026-11), calculated, reported_rounded. Tháng 2026-11 known=2026-12-25 là ngày tương lai so ngày dựng (2026-12-10).",
+   "fix": "Chuyển data_status vào series và flag trên thẻ chỉ báo; loại preliminary khỏi yoy3m kỳ cuối.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/seafood.py",
+    "data/shrimp/vn_exports.json"
+   ]
+  },
+  {
+   "id": "T11",
+   "severity": "P1",
+   "category": "integration/traceability",
+   "location": "fishmeal_usd; shrimp_price_camau; soymeal_usd",
+   "problem": "Bột cá không có chart gốc trên Tom/; khô đậu chu kỳ (IMF tháng) khác chart ts-74 (CBOT tuần, lệch 10-40%); Cà Mau chart bắt đầu 2023-11 còn chỉ báo từ 2022-01. Hai chuỗi bột cá trong repo lệch (IMF 2.922,6 vs FAO 2.814 tháng 2026-10).",
+   "fix": "Thêm đường bột cá IMF vào ts-74 hoặc thẻ nguồn trong chu kỳ; nối lịch sử Cà Mau 2022-2023 vào ts-20.",
+   "auto_fixable": false,
+   "files": [
+    "Tom/app/shrimp-market.js",
+    "data/seafood-public-data.json"
+   ]
+  },
+  {
+   "id": "T12",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/cycle/seafood.json validation + views.shrimp.fin; data/cycle/seafood-research.json",
+   "problem": "Kiểm định Tôm dựa trên 3 mã, MPC chi phối (91% thay đổi LNST 2025Q4; 49% 2026Q3), tổng hợp aggregate không median; MPC 2026Q2 doanh thu 1.849 so Q1 5.706 chưa đối chiếu. Chỉ một cặp supported (seafood_export_total -> revenue, lag 0 chạm biên); chỉ báo chi phí dấu ngược (soymeal->gm_chg r=+0,027; fishmeal->npat r=+0,281, direction_ok=false) vẫn hiển thị là dẫn dắt. Backtest pha Tôm: contraction 9 tháng/4 episode, mọi ô insufficient; rổ liq 0 quan sát (cần >=4 mã); survivorship chưa đo.",
+   "fix": "Hiển thị cờ \"mẫu 3 mã, MPC chi phối\" cạnh kết luận; ghi \"dấu ngược kỳ vọng\" ở thẻ chỉ báo.",
+   "auto_fixable": false,
+   "files": [
+    "data/cycle/seafood.json",
+    "data/cycle/seafood-research.json"
+   ]
+  },
+  {
+   "id": "T13",
+   "severity": "P1",
+   "category": "economic-logic/cycle",
+   "location": "scripts/cycle_configs/seafood.py:36-38; data/raw/cycle/seafood/RESEARCH.md §3",
+   "problem": "RESEARCH.md đề xuất Tôm nghiêng về momentum (giá tôm từ 2022, XK tôm từ 2024) nhưng config đặt mode=\"cycle\" 4 pha cho Tôm; pha dựa tăng trưởng XK ngành chứ không cơ chế cung (thả giống, giá tôm Ecuador/Ấn Độ). Config nêu driver Ecuador/Ấn Độ nhưng không chỉ báo nào (us_shrimp_value_ec/in/id, ecuador_shrimp_export_kg có trong data/raw/cycle/seafood/series nhưng không dùng). Chu kỳ cơ bản (LNST) và thị trường (rổ giá) chưa có cờ phân kỳ.",
+   "fix": "Gắn chú thích \"chu kỳ cầu XK, không phải chu kỳ cung\" và đưa Ecuador/Ấn Độ vào chỉ báo theo dõi.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/seafood.py",
+    "Tom/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "T14",
+   "severity": "P1",
+   "category": "investment-insight",
+   "location": "data/sector-assessment/shrimp.json; Tom/index.html (catalyst-board.css có, catalyst-board.js không nạp)",
+   "problem": "Đánh giá ngành rỗng (score null, theses [], catalysts [], status \"illustration\"); catalyst-board.js không được nạp nên SEAFOOD_BRIEF (seafood-dashboard.js:339) là mã chết: trang không có luận điểm/catalyst gắn thời điểm. Thiếu chart tồn kho dù MPC tồn kho 6.218 tỷ (48% tổng tài sản theo ts-60).",
+   "fix": "Điền luận điểm/catalyst có số từ chart (POR20 ~05/2027, Mục 301, BCTC Q4).",
+   "auto_fixable": false,
+   "files": [
+    "data/sector-assessment/shrimp.json"
+   ]
+  },
+  {
+   "id": "T15",
+   "severity": "P1",
+   "category": "economic-logic/valuation",
+   "location": "data/valuation-backtest/seafood.json; data/seafood-public-data.json sector_ratio 238",
+   "problem": "KPI P/E, ts-03 và tab Định giá/backtest dùng rổ 7 mã Thủy sản (VHC top1 41,04% vốn hóa; nhóm Tôm chỉ ~30,4% = (5.003+2.158+428)/24.955 tỷ) nhưng nằm trên dashboard Tôm. P/E 6,94x (percentile 11,7) là P/E cả rổ; FMC 3,99x tính trên TTM cao (540 tỷ) nên \"rẻ\" có thể là đỉnh chu kỳ. Chứng cứ: Insufficient Evidence, percentile PIT chỉ 49 tháng, T1-T4 <=1 sự kiện, chiến lược chỉ giảm MDD.",
+   "fix": "Ghi nhãn phạm vi \"rổ 7 mã Thủy sản\" ở KPI/ts-03/tab Định giá; thêm P/E nhóm Tôm từ COMPANY_VALUATION.",
+   "auto_fixable": true,
+   "files": [
+    "Tom/app/seafood-dashboard.js",
+    "Tom/app/seafood-frame.js"
+   ]
+  },
+  {
+   "id": "T16",
+   "severity": "P2",
+   "category": "viz/consistency",
+   "location": "Tom/index.html ts-02, ts-05; Tom/app/seafood-dashboard.js:152",
+   "problem": "Hai số cho cùng chỉ tiêu XK thủy sản 10T/2026: text VASEP +12,1% (ts-02/ts-05) vs KPI/Đọc nhanh Hải quan lũy kế +11,0% (tính từ exp_seafood); Mỹ -1,2% vs -1,5%; TQ +30,3% vs +30,7%.",
+   "fix": "Ghi nhãn nguồn từng số (VASEP vs Hải quan) cạnh số.",
+   "auto_fixable": true,
+   "files": [
+    "Tom/index.html"
+   ]
+  },
+  {
+   "id": "T17",
+   "severity": "P2",
+   "category": "economic-logic",
+   "location": "Tom/index.html ts-05 biến 2; Tom/app/seafood-dashboard.js:203",
+   "problem": "Kết luận chung chung/tĩnh. ts-05: \"giá tôm nguyên liệu giảm là chi phí đầu vào giảm... giá nguyên liệu giảm hỗ trợ biên khi giá bán giữ được\" (hardcode) trong khi Cà Mau tăng 21% từ 6/2026 (95->115) dù -12,9% YoY. chShrimp insight: \"giá nguyên liệu giảm nhanh hơn giá bán XK thì biên mở rộng\" là định nghĩa, không đối chiếu giá XK ts-73. ts-01 chỉ \"3 doanh nghiệp: FMC, MPC, CMX.\"",
+   "fix": "Dẫn số mới nhất vào câu (data-sf-fill) và so với giá XK ts-73.",
+   "auto_fixable": true,
+   "files": [
+    "Tom/index.html",
+    "Tom/app/seafood-dashboard.js"
+   ]
+  },
+  {
+   "id": "T18",
+   "severity": "P2",
+   "category": "viz",
+   "location": "Tom/app/seafood-dashboard.js:143-146 (chMkt)",
+   "problem": "Cột \"Khác (EU, ASEAN...)\" = tổng NSO (exp_seafood) trừ bốn nước theo Hải quan (nhãn nguồn chung \"Cục Hải quan\"): hai nguồn khác nhau (2026-10: 1.263,6 - 741,7 = 521,9 tr USD = 41%).",
+   "fix": "Ghi chú nguồn tổng (NSO) khác nguồn theo nước.",
+   "auto_fixable": true,
+   "files": [
+    "Tom/app/seafood-dashboard.js"
+   ]
+  },
+  {
+   "id": "T19",
+   "severity": "P2",
+   "category": "cross-tab",
+   "location": "Tom/app/sector-cycle.js:159 (nút phân ngành)",
+   "problem": "Tab Chu kỳ trên dashboard Tôm vẫn hiện nút phân ngành Cá tra, bản đồ vị trí cá tra vs tôm và 4 chỉ báo cá tra không có chart gốc trên trang này, trái với việc tách hai dashboard (26/11/2026).",
+   "fix": "Khóa view theo SECTOR_CYCLE_VIEW trên trang Tôm hoặc ghi liên kết sang trang Cá tra.",
+   "auto_fixable": false,
+   "files": [
+    "Tom/app/sector-cycle.js"
+   ]
+  }
+ ],
+ "content_candidates": [
+  {
+   "id": "ts-t1 / ts-t2 / ts-t4",
+   "loc": "mt7 details.research-fold (thẻ chủ đề bố cục cũ)",
+   "note": "Lặp số của ts-05/ts-cs-*/chart (10T +12,1%; POR19 10,71%; Mục 301 12,5%). Ứng viên tinh gọn chữ, đã thu gọn."
+  },
+  {
+   "id": "ts-02 (old AI 09/10/2026)",
+   "loc": "mt1 Triển vọng > details",
+   "note": "Lặp ts-05, giữ để đối chiếu."
+  },
+  {
+   "id": "chart-insight chShrimpDuty / chMkt2 / chMkt2T",
+   "loc": "mt2",
+   "note": "Nhắc lại số có trong chart/bảng ngay phía trên (10,71%, 3,78%, 1,6 lần)."
+  },
+  {
+   "id": "ts-44, ts-42 compare-table",
+   "loc": "mt2 Chính sách (bố cục cũ)",
+   "note": "Bảng lặp số ts-cs-01/02/04; chỉ làm gọn chữ/bảng, không đụng chart."
+  },
+  {
+   "id": "note-icon Lưu ý dữ liệu ts-12",
+   "loc": "mt2",
+   "note": "Mô tả 9T/8T lỗi thời so dữ liệu 10T."
+  }
+ ],
+ "review_list": [
+  "Vị trí hiển thị thực tế của ts-41/42/43/44/50 sau khi shrimp-policy.js dựng ts-cs-01..06 (có thể nằm details.of-rest): chưa mở trình duyệt.",
+  "Bảng nhiệt .fsv-heat (YoY): series lấy từ chart trên trang, chưa kiểm số hiển thị.",
+  "ts-fin-* (22 chart) khi nhóm chỉ còn 3 mã Tôm: breadth/levdist chỉ nhận 0-3; ts-fin-pool/map một nhóm duy nhất: giữ nguyên, người dùng quyết định.",
+  "Nhãn ts-74 \"USD/tấn\" cho CBOT bã đậu nành (niêm yết USD/short ton): chưa xác minh quy đổi.",
+  "Known-date cố định 7 ngày sau tháng cho NSO (kể cả 2019-2020): chưa kiểm lịch phát hành thật (look-ahead nhỏ).",
+  "FMC monthly (fmc-*): 33/83 tháng có số; chưa đối chiếu bản tin gốc."
+ ],
+ "limitations": [
+  "Audit chỉ đọc tĩnh: không chạy trình duyệt (mở máy chủ cục bộ bị từ chối) nên danh sách chart suy ra từ index.html và JS dựng (seafood-frame.js TREE, seafood-finance.js, shrimp-*.js, sector-cycle.js), chưa xác nhận bố cục render.",
+  "Không tải dữ liệu mới; mọi số lấy từ file trong worktree (dữ liệu dựng 2026-12-08..10).",
+  "Chưa đối chiếu BCTC gốc; chỉ so chéo giữa các file trong repo.",
+  "Chỉ 6/10 chỉ báo thuộc view Tôm; 4 chỉ báo cá tra không đối chiếu chart (ngoài phạm vi).",
+  "Không audit catalyst-board (không nạp) và nhãn luật sector-legal."
+ ],
+ "scorecard_before": {
+  "data_consistency": {
+   "score": 11,
+   "max": 20,
+   "reason": "Hai bản số FMC Q1/Q2, MPC loại khỏi ts-06, khô đậu IMF 2 tháng cuối nghi sai, 3 định nghĩa tôm Mỹ, hardcode 8T/9T lỗi thời; bù lại exp_seafood, Cà Mau, vn_monthly khớp nhau giữa chu kỳ và chart"
+  },
+  "economic_logic": {
+   "score": 11,
+   "max": 20,
+   "reason": "Chuỗi cầu-thuế-biên đúng cơ chế; nhưng pha Tôm theo toàn ngành, mode cycle trái khuyến nghị RESEARCH, kết luận tĩnh về giá tôm giảm"
+  },
+  "investment_insight": {
+   "score": 9,
+   "max": 20,
+   "reason": "Thuế CBPG/CVD rất chi tiết; không luận điểm/catalyst (assessment rỗng), thiếu tồn kho, cung tôm; kế hoạch lệch consensus"
+  },
+  "integration": {
+   "score": 9,
+   "max": 20,
+   "reason": "2/6 chỉ báo khớp chart gốc (seafood_export_total, shrimp_price_camau), 2 khớp một phần (shrimp_export_value, us_shrimp_value_vn), 2 không (soymeal, fishmeal)"
+  },
+  "quant": {
+   "score": 6,
+   "max": 10,
+   "reason": "Phương pháp chặt (HAC, Holm, bootstrap, deadband PIT, xử lý nền âm) nhưng mẫu 3 mã/5-27 quý, phần lớn insufficient"
+  },
+  "viz": {
+   "score": 4,
+   "max": 5,
+   "reason": "Phân biệt số thực/sơ bộ ở ts-72, trục kép ts-74 ghi rõ đơn vị; nhãn kỳ lỗi thời"
+  },
+  "cross_tab": {
+   "score": 3,
+   "max": 5,
+   "reason": "Link ts-05 -> Bức tranh/Tài chính tốt; Chu kỳ lộ view Cá tra, không liên kết ngược chart gốc"
+  },
+  "total": 53
+ }
+}

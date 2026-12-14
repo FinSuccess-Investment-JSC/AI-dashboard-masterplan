@@ -178,7 +178,7 @@ class _Ctx:
         N = len(self.ot)
         self.N = N
         self.R, self.X, self.E = ret[self.ot], ex[self.ot], entry[self.ot]
-        self.idx = vb.stationary_bootstrap_idx(N, B, h, rng) if N >= 8 else None
+        self.idx = vb.stationary_bootstrap_idx(N, B, vb.main_block(h), rng) if N >= 8 else None
 
     def stat(self, mask, with_ci=True):
         mask = np.asarray(mask, bool)

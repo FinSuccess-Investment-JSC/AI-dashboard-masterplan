@@ -1,0 +1,9 @@
+{
+ "schema": "indicator-mapping/1",
+ "Chung-khoan": {
+  "indicators": [],
+  "note": "Trang stub: nội dung nằm ở repo ngoài (bank-dashboard Vercel, ck.html/dn.html nhúng iframe). Trong repo không có chart, không có cấu hình chu kỳ (không có data/cycle/securities*), không có validation để sao chép verdict/lag/p_adj. Driver map -> chart: không có chart nội bộ để gắn (source_chart_id = null).",
+  "driver_to_chart": [],
+  "data_in_repo": ["data/sector-intel/sector-intel.json (dùng chung, 43 mã, P/E 16.49, P/B 0.87 tuần W49; không thuộc sở hữu trang)"]
+ }
+}

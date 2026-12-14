@@ -1,0 +1,1660 @@
+{
+ "page": "Nhua",
+ "cycle_key": "plastic",
+ "audited_at": "2026-12-11",
+ "worktree": "D:/Github/Repo-phan-tich-nganh/wt-research-audit",
+ "tab_structure": {
+  "mt1": "Tổng quan: 00 Bản đồ ngành (chuỗi giá trị, cơ cấu chi phí, sản lượng, mô hình KD) + 01 Triển vọng (3 biến, outlook-config.js)",
+  "mt2": "Bức tranh ngành: world (Nhựa thế giới) · vn (Nhựa Việt Nam) · policy (Chính sách)",
+  "mt14": "Tài chính ngành: sector (21 chart nh-fin-*) · listed (so sánh + nh-40..42) · valuation (03 Định giá: đồng thuận, peer 4 chart, lịch sử, backtest)",
+  "mt15": "Chu kỳ ngành: s1 vị trí, s2 động lực, s3 chỉ báo (8), s4 kiểm định (75 cặp), s5 cổ phiếu/backtest; 4 view (all, build, pack, additive)",
+  "mt7": "Chủ đề nóng (3 chủ đề + tin)"
+ },
+ "charts": [
+  {
+   "id": "chNhChain (nh-01)",
+   "tab": "mt1",
+   "sub_tab": "00 Bản đồ ngành",
+   "title": "Chuỗi giá trị ngành nhựa (sơ đồ HTML)",
+   "series": [],
+   "unit": "",
+   "freq": "tĩnh",
+   "history": "-",
+   "derived": null,
+   "file": "Nhua/app/plastic-vc.js",
+   "economic_meaning": "Hạt nhựa -> định hình -> bao bì/xây dựng/gia dụng/kỹ thuật; gắn mã niêm yết",
+   "investment_question": "Mã nào nằm ở khâu nào của chuỗi",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhCostVN (nh-02)",
+   "tab": "mt1",
+   "sub_tab": "00 Bản đồ ngành",
+   "title": "Cơ cấu chi phí doanh nghiệp nhựa VN (donut)",
+   "series": [
+    "NVL 76",
+    "Nhân công 9",
+    "Vận hành 8",
+    "Khấu hao 3",
+    "Khác 5"
+   ],
+   "unit": "%",
+   "freq": "tĩnh",
+   "history": "không ghi năm",
+   "derived": "gõ cứng; tổng 101%",
+   "file": "Nhua/app/plastic-config.js:46",
+   "economic_meaning": "NVL (hạt nhựa) là biến chi phí lớn nhất -> biên nhạy giá hạt",
+   "investment_question": "Chi phí dồn vào đâu",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhMixVN (nh-03)",
+   "tab": "mt1",
+   "sub_tab": "00 Bản đồ ngành",
+   "title": "Cơ cấu sản lượng nhựa VN 2024 (11,65 triệu tấn)",
+   "series": [
+    "Bao bì 35",
+    "Xây dựng 25",
+    "Gia dụng 22",
+    "Kỹ thuật 18"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2024",
+   "derived": "gõ cứng; tổng 100%",
+   "file": "Nhua/app/plastic-config.js:47",
+   "economic_meaning": "Trọng số đầu ra theo mảng",
+   "investment_question": "Sản lượng dồn vào mảng nào",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhModels (nh-05)",
+   "tab": "mt1",
+   "sub_tab": "01 Mô hình kinh doanh",
+   "title": "Bốn nhóm doanh nghiệp: sản phẩm, biến quyết định biên",
+   "series": [],
+   "unit": "",
+   "freq": "tĩnh",
+   "history": "-",
+   "derived": null,
+   "file": "Nhua/app/plastic-config.js:48",
+   "economic_meaning": "Mỗi nhóm gắn một biến giá/cầu riêng (PVC-HDPE, PE-PP, hạt kỹ thuật, giá hạt nguyên sinh)",
+   "investment_question": "Mỗi nhóm kiếm tiền từ đâu",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhPrice (nh-20)",
+   "tab": "mt2",
+   "sub_tab": "world (Nhựa thế giới)",
+   "title": "Giá hạt nhựa (PPI Mỹ), Brent, Henry Hub: % thay đổi so với T1/2007",
+   "series": [
+    "resin_ppi",
+    "brent",
+    "henry_hub"
+   ],
+   "unit": "% so T1/2007 (bảng: giá gốc)",
+   "freq": "tháng",
+   "history": "2007-01..2026-10 (238 tháng)",
+   "derived": "rebase T1/2007",
+   "file": "data/plastic-prices.json",
+   "economic_meaning": "Chi phí đầu vào toàn cầu của hạt PE/PP/PVC (naphtha, khí)",
+   "investment_question": "Giá hạt có đi theo dầu và khí không",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chNhFcst (nh-21)",
+   "tab": "mt2",
+   "sub_tab": "world",
+   "title": "Dự báo giá HDPE, PP, PVC đến 2030 (Bloomberg)",
+   "series": [
+    "HDPE",
+    "PP",
+    "PVC"
+   ],
+   "unit": "USD/tấn",
+   "freq": "năm",
+   "history": "2022-2030F",
+   "derived": "gõ cứng",
+   "file": "Nhua/app/plastic-config.js:60",
+   "economic_meaning": "Mặt bằng giá hạt kỳ vọng; nền chi phí đầu vào trung hạn",
+   "investment_question": "Giá hạt đi đâu đến 2030",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhResinType (nh-22)",
+   "tab": "mt2",
+   "sub_tab": "world",
+   "title": "Cơ cấu hạt nhựa thế giới 2024 (PE, PP, PVC...)",
+   "series": [
+    "PE 29,0",
+    "PP 21,2",
+    "PVC 14,3",
+    "PET 6,9",
+    "PUR 5,9",
+    "PS 5,7",
+    "Khác 17,1"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2024",
+   "derived": "tổng 100,1%",
+   "file": "Nhua/app/plastic-config.js:61",
+   "economic_meaning": "Loại hạt nào là nền giá",
+   "investment_question": "Hạt nào chiếm phần lớn",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhPerCap (nh-23)",
+   "tab": "mt2",
+   "sub_tab": "world",
+   "title": "Tiêu thụ nhựa bình quân đầu người 2023",
+   "series": [
+    "7 khu vực"
+   ],
+   "unit": "kg/người",
+   "freq": "năm",
+   "history": "2023",
+   "derived": "gõ cứng",
+   "file": "Nhua/app/plastic-config.js:62",
+   "economic_meaning": "Dư địa tăng trưởng khối lượng nhựa VN so thế giới",
+   "investment_question": "Khu vực nào tiêu thụ nhiều",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhCagr (nh-24)",
+   "tab": "mt2",
+   "sub_tab": "world",
+   "title": "Tăng trưởng tiêu thụ nhựa dự báo 2022-2030F theo khu vực",
+   "series": [
+    "6 khu vực"
+   ],
+   "unit": "%/năm",
+   "freq": "dự báo",
+   "history": "2022-2030F",
+   "derived": "gõ cứng",
+   "file": "Nhua/app/plastic-config.js:64",
+   "economic_meaning": "Cầu dài hạn",
+   "investment_question": "Khu vực nào tăng nhanh",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhUseWorld (nh-25)",
+   "tab": "mt2",
+   "sub_tab": "world",
+   "title": "Cơ cấu sử dụng nhựa thế giới 2023",
+   "series": [
+    "Bao bì 32",
+    "Xây dựng 17",
+    "Kỹ thuật 14",
+    "Gia dụng 10",
+    "Khác 27"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2023 (~490 triệu tấn)",
+   "derived": "tổng 100%",
+   "file": "Nhua/app/plastic-config.js:66",
+   "economic_meaning": "Mảng cầu cuối",
+   "investment_question": "Nhựa dùng vào đâu",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhPackRegion (nh-26)",
+   "tab": "mt2",
+   "sub_tab": "world",
+   "title": "Bao bì nhựa theo khu vực 2024",
+   "series": [
+    "5 khu vực"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2024",
+   "derived": "tổng 100%",
+   "file": "Nhua/app/plastic-config.js:67",
+   "economic_meaning": "Địa lý cầu bao bì",
+   "investment_question": "Cầu bao bì dồn ở đâu",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhPackUse (nh-27)",
+   "tab": "mt2",
+   "sub_tab": "world",
+   "title": "Bao bì nhựa theo ứng dụng",
+   "series": [
+    "Thực phẩm 51",
+    "Đồ uống 19",
+    "Cá nhân 12",
+    "Y tế 11",
+    "Khác 7"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "không ghi năm",
+   "derived": "tổng 100%",
+   "file": "Nhua/app/plastic-config.js:68",
+   "economic_meaning": "Độ ổn định cầu bao bì (thực phẩm, đồ uống)",
+   "investment_question": "Ứng dụng nào dẫn dắt",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhBuildCagr (nh-29)",
+   "tab": "mt2",
+   "sub_tab": "world",
+   "title": "Tăng trưởng xây dựng 2024-2029F theo khu vực (Oxford Economics)",
+   "series": [
+    "6 khu vực"
+   ],
+   "unit": "%/năm",
+   "freq": "dự báo",
+   "history": "2024-2029F",
+   "derived": "gõ cứng",
+   "file": "Nhua/app/plastic-config.js:69",
+   "economic_meaning": "Cầu ống/vật liệu nhựa xây dựng",
+   "investment_question": "Xây dựng ở đâu tăng nhanh",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhResinVN (nh-30)",
+   "tab": "mt2",
+   "sub_tab": "vn (Nhựa Việt Nam)",
+   "title": "Cơ cấu hạt nhựa VN 2024 (PE, PP, PVC, khác)",
+   "series": [
+    "PE 28,7",
+    "PP 25,6",
+    "PVC 12,6",
+    "Khác 33,1"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2024",
+   "derived": "tổng 100%",
+   "file": "Nhua/app/plastic-config.js:72",
+   "economic_meaning": "Mức phơi nhiễm theo loại hạt",
+   "investment_question": "VN dùng hạt nào",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhImport (nh-31)",
+   "tab": "mt2",
+   "sub_tab": "vn",
+   "title": "Nhập khẩu và xuất khẩu chất dẻo nguyên liệu",
+   "series": [
+    "Nhập khẩu",
+    "Xuất khẩu"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "năm + lũy kế 10T",
+   "history": "2022, 2023, 2024, 2025, 10T/2026",
+   "derived": "gõ cứng (Hải quan); giá nhập BQ trong method",
+   "file": "Nhua/app/plastic-config.js:76",
+   "economic_meaning": "Mức phụ thuộc hạt nhập khẩu; khối lượng = cầu nguyên liệu cộng tích trữ",
+   "investment_question": "VN phụ thuộc hạt nhập khẩu đến đâu",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chNhMachine (nh-33)",
+   "tab": "mt2",
+   "sub_tab": "vn",
+   "title": "Nhập khẩu máy móc ngành nhựa theo nước 2024",
+   "series": [
+    "Trung Quốc 70",
+    "Nhật 9",
+    "Đài Loan 6",
+    "Hàn 6",
+    "Đức 3",
+    "Khác 6"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2024",
+   "derived": "tổng 100%",
+   "file": "Nhua/app/plastic-config.js:80",
+   "economic_meaning": "Capex ngành, nguồn thiết bị",
+   "investment_question": "Máy móc đến từ đâu",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhExport (nh-34)",
+   "tab": "mt2",
+   "sub_tab": "vn",
+   "title": "Xuất nhập khẩu sản phẩm từ chất dẻo",
+   "series": [
+    "Xuất khẩu",
+    "Nhập khẩu"
+   ],
+   "unit": "triệu USD",
+   "freq": "năm + lũy kế 10T",
+   "history": "2022..10T/2026",
+   "derived": "gõ cứng (Hải quan)",
+   "file": "Nhua/app/plastic-config.js:81",
+   "economic_meaning": "Cầu xuất khẩu thành phẩm; ngành thâm hụt thương mại thành phẩm (NK 10,2 tỷ vs XK 6,9 tỷ)",
+   "investment_question": "Xuất khẩu tăng hay giảm",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chNhExportMix (nh-35)",
+   "tab": "mt2",
+   "sub_tab": "vn",
+   "title": "Cơ cấu xuất khẩu sản phẩm nhựa 2024",
+   "series": [
+    "12 nhóm"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2024",
+   "derived": "gõ cứng; tổng 95%",
+   "file": "Nhua/app/plastic-config.js:84",
+   "economic_meaning": "Rủi ro tập trung mặt hàng (sàn nhựa 26%)",
+   "investment_question": "Xuất khẩu gồm gì",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhPipeShare (nh-36)",
+   "tab": "mt2",
+   "sub_tab": "vn",
+   "title": "Thị phần ống nhựa 2024",
+   "series": [
+    "NTP 32",
+    "BMP 23",
+    "HSG 13",
+    "DNP 9,3",
+    "Khác 21,9"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2024",
+   "derived": "gõ cứng; tổng 99,2%",
+   "file": "Nhua/app/plastic-config.js:86",
+   "economic_meaning": "Cấu trúc cạnh tranh ống",
+   "investment_question": "Ai nắm thị trường ống",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhPackVN (nh-38)",
+   "tab": "mt2",
+   "sub_tab": "vn",
+   "title": "Cơ cấu bao bì nhựa VN 2023",
+   "series": [
+    "Màng phức 60",
+    "Chai 25",
+    "Màng đơn 15"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2023",
+   "derived": "tổng 100%",
+   "file": "Nhua/app/plastic-config.js:92",
+   "economic_meaning": "Mix bao bì",
+   "investment_question": "Ai nắm bao bì",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chNhBag (nh-37)",
+   "tab": "mt2",
+   "sub_tab": "vn",
+   "title": "Xuất khẩu túi nhựa 2019-2024",
+   "series": [
+    "Túi nhựa XK"
+   ],
+   "unit": "triệu USD",
+   "freq": "năm",
+   "history": "2019-2024",
+   "derived": "gõ cứng",
+   "file": "Nhua/app/plastic-config.js:93",
+   "economic_meaning": "Cầu túi nhựa xuất khẩu (AAA)",
+   "investment_question": "Túi nhựa dựa vào thị trường nào",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chNhSPC (nh-39)",
+   "tab": "mt2",
+   "sub_tab": "vn",
+   "title": "Thị phần sàn SPC nhập khẩu vào Mỹ 2024",
+   "series": [
+    "VN 49,6",
+    "TQ 28,1",
+    "Khác 22,3"
+   ],
+   "unit": "%",
+   "freq": "năm",
+   "history": "2024",
+   "derived": "tổng 100%",
+   "file": "Nhua/app/plastic-config.js:94",
+   "economic_meaning": "Lợi thế cạnh tranh xuất khẩu sàn nhựa; rủi ro thuế Mỹ",
+   "investment_question": "Sàn nhựa dựa vào thị trường nào",
+   "signal_type": "structural"
+  },
+  {
+   "id": "plastic-policy 1.1 (nh-cs-01)",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Thuế nhập khẩu hạt PE/PP trước và sau NĐ 199/2025",
+   "series": [
+    "theo mã HS"
+   ],
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "08/07/2025",
+   "derived": "gõ cứng (data/plastic-policy.js)",
+   "file": "data/plastic-policy.js",
+   "economic_meaning": "Chi phí nguyên liệu +2% (~29 USD/tấn ở 1.445 USD/tấn)",
+   "investment_question": "Thuế nhập khẩu làm đổi giá vốn bao nhiêu",
+   "signal_type": "structural"
+  },
+  {
+   "id": "plastic-policy 1.2",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Tỷ lệ tái chế bắt buộc theo loại bao bì (NĐ 110/2026)",
+   "series": [
+    "PET 22",
+    "HDPE/LDPE/PP/PS 15",
+    "mềm/EPS/PVC 10"
+   ],
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "áp từ năm trách nhiệm 2026",
+   "derived": "gõ cứng",
+   "file": "data/plastic-policy.js",
+   "economic_meaning": "Chi phí tuân thủ, cầu hạt tái chế",
+   "investment_question": "Bao bì phải tái chế bao nhiêu %",
+   "signal_type": "structural"
+  },
+  {
+   "id": "plastic-policy 2.1",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Lộ trình hạn chế túi ni lông và nhựa dùng một lần",
+   "series": [
+    "mốc"
+   ],
+   "unit": "",
+   "freq": "sự kiện",
+   "history": "2026-2031",
+   "derived": "gõ cứng",
+   "file": "data/plastic-policy.js",
+   "economic_meaning": "Rủi ro cầu túi mỏng",
+   "investment_question": "Lộ trình hạn chế",
+   "signal_type": "risk"
+  },
+  {
+   "id": "plastic-policy 2.2",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Thuế BVMT túi ni lông 50.000 đ/kg và đóng góp xử lý chất thải",
+   "series": [
+    "theo năm"
+   ],
+   "unit": "nghìn đồng/kg",
+   "freq": "năm",
+   "history": "đến 2026",
+   "derived": "gõ cứng",
+   "file": "data/plastic-policy.js",
+   "economic_meaning": "Chi phí chính sách",
+   "investment_question": "Một kg túi ni lông chịu thuế bao nhiêu",
+   "signal_type": "risk"
+  },
+  {
+   "id": "plastic-policy 3.1",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Giải ngân đầu tư công lũy kế 2026",
+   "series": [
+    "2025 vs 2026"
+   ],
+   "unit": "nghìn tỷ đồng",
+   "freq": "ngày",
+   "history": "đến 05/11/2026",
+   "derived": "gõ cứng",
+   "file": "data/plastic-policy.js",
+   "economic_meaning": "Cầu ống HDPE hạ tầng (DNP, BMP)",
+   "investment_question": "Giải ngân đi được bao xa",
+   "signal_type": "leading"
+  },
+  {
+   "id": "plastic-policy 3.2",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Mức thuế phòng vệ thương mại với nhựa VN theo thị trường",
+   "series": [
+    "Mỹ, Anh, Indonesia..."
+   ],
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "đến 12/2026",
+   "derived": "gõ cứng",
+   "file": "data/plastic-policy.js",
+   "economic_meaning": "Rủi ro xuất khẩu bao bì/túi",
+   "investment_question": "Hàng rào thuế nào chắn nhựa VN",
+   "signal_type": "risk"
+  },
+  {
+   "id": "spk-resin / spk-brent / spk-hh",
+   "tab": "mt2",
+   "sub_tab": "world",
+   "title": "Ô KPI: PPI hạt nhựa Mỹ, Brent, Henry Hub (sparkline)",
+   "series": [
+    "resin_ppi",
+    "brent",
+    "henry_hub"
+   ],
+   "unit": "1982=100; USD/thùng; USD/MMBtu",
+   "freq": "tháng",
+   "history": "đến 2026-10",
+   "derived": "từ plastic-prices.json",
+   "file": "data/plastic-prices.json",
+   "economic_meaning": "Như chNhPrice",
+   "investment_question": "Giá đầu vào hiện nay",
+   "signal_type": "leading"
+  },
+  {
+   "id": "spk-ex / spk-bag",
+   "tab": "mt2",
+   "sub_tab": "vn",
+   "title": "Ô KPI: xuất khẩu sản phẩm nhựa 10T/2026 (6,94 tỷ USD, +12,7%); túi nhựa 2024 (1.080 triệu USD, +13,7%)",
+   "series": [
+    "gõ cứng"
+   ],
+   "unit": "tỷ USD; triệu USD",
+   "freq": "lũy kế/năm",
+   "history": "10T/2026; 2024",
+   "derived": "gõ cứng trong plastic-config.js:33,35",
+   "file": "Nhua/app/plastic-config.js:33",
+   "economic_meaning": "Như chNhExport, chNhBag",
+   "investment_question": "Xuất khẩu hiện nay",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "spk-law1 / spk-law2 / spk-law3",
+   "tab": "mt2",
+   "sub_tab": "policy",
+   "title": "Ô KPI luật: tái chế 22%, 15% (nhãn NĐ 05/2025); thuế NK 2% (NĐ 199/2025)",
+   "series": [
+    "chữ"
+   ],
+   "unit": "%",
+   "freq": "sự kiện",
+   "history": "-",
+   "derived": "gõ cứng",
+   "file": "Nhua/app/plastic-config.js:37-39",
+   "economic_meaning": "Chi phí tuân thủ/nguyên liệu",
+   "investment_question": "Luật nào đổi chi phí",
+   "signal_type": "structural"
+  },
+  {
+   "id": "nh-fin-pnl",
+   "tab": "mt14",
+   "sub_tab": "sector (01 Tài chính ngành)",
+   "title": "Doanh thu và lợi nhuận theo nhóm (cột chồng; mode q/TTM/năm; abs/yoy/share)",
+   "series": [
+    "revenue",
+    "gross",
+    "ebitda",
+    "ebit",
+    "npat (HỢP NHẤT)"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "quý",
+   "history": "2019Q1-2026Q3",
+   "derived": "tổng các mã có số kỳ đó (cov)",
+   "file": "data/plastic-financials.json",
+   "economic_meaning": "Doanh thu và lợi nhuận cộng gộp 11 mã",
+   "investment_question": "Lợi nhuận ngành đi thế nào",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "nh-fin-season",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "Tính mùa vụ của lợi nhuận theo quý (bảng nhiệt)",
+   "series": [
+    "npat",
+    "ebit"
+   ],
+   "unit": "tỷ đồng/%",
+   "freq": "quý",
+   "history": "2019-2026",
+   "derived": "năm x quý",
+   "file": "data/plastic-financials.json",
+   "economic_meaning": "Mùa vụ Tết/cuối năm",
+   "investment_question": "Quý nào mạnh",
+   "signal_type": "structural"
+  },
+  {
+   "id": "nh-fin-breadth",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "Tăng trưởng lợi nhuận lan rộng hay tập trung",
+   "series": [
+    "số DN theo thay đổi LNST yoy"
+   ],
+   "unit": "số DN",
+   "freq": "quý",
+   "history": "2020-2026",
+   "derived": "đếm",
+   "file": "data/plastic-financials.json",
+   "economic_meaning": "Độ rộng tăng trưởng (Q3/2026: AAA đóng góp 173% thay đổi)",
+   "investment_question": "Tăng trưởng do cả nhóm hay vài mã",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "nh-fin-margin",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "Biên gộp, EBITDA, EBIT, LNST theo thời gian",
+   "series": [
+    "4 biên"
+   ],
+   "unit": "%",
+   "freq": "quý/TTM",
+   "history": "2019-2026",
+   "derived": "tỷ số",
+   "file": "data/plastic-financials.json",
+   "economic_meaning": "Biên = spread giá bán - giá hạt (proxy duy nhất; không có giá bán công khai)",
+   "investment_question": "Biên mở rộng hay thu hẹp",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "nh-fin-cost",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "Cơ cấu chi phí trên 100 đồng doanh thu",
+   "series": [
+    "giá vốn ex-KH",
+    "KH",
+    "bán hàng+QLDN",
+    "lãi vay",
+    "thuế",
+    "LN còn lại"
+   ],
+   "unit": "%",
+   "freq": "kỳ chốt",
+   "history": "-",
+   "derived": "tỷ số",
+   "file": "data/plastic-financials.json",
+   "economic_meaning": "Đối chiếu chNhCostVN (NVL 76% gõ cứng)",
+   "investment_question": "Chi phí đi đâu",
+   "signal_type": "structural"
+  },
+  {
+   "id": "nh-fin-capex / intensity / cip / funding",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "CAPEX, CAPEX/khấu hao, XDCB dở dang, nguồn tài trợ CAPEX",
+   "series": [
+    "capex",
+    "da",
+    "cip",
+    "cfo",
+    "borrow"
+   ],
+   "unit": "tỷ đồng/lần",
+   "freq": "quý/năm",
+   "history": "2019-2026",
+   "derived": "tỷ số",
+   "file": "data/plastic-financials.json (cf_annual có checks cf_year_mismatch)",
+   "economic_meaning": "Chu kỳ đầu tư công suất",
+   "investment_question": "Ngành đang đầu tư hay thu hoạch",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "nh-fin-recv / dso / conversion",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "Phải thu, DSO, CFO/EBITDA, CFO/LNST",
+   "series": [
+    "receivables",
+    "cfo"
+   ],
+   "unit": "tỷ đồng/ngày/lần",
+   "freq": "quý/TTM",
+   "history": "2019-2026",
+   "derived": "tỷ số",
+   "file": "data/plastic-financials.json",
+   "economic_meaning": "Vốn lưu động, chất lượng lợi nhuận (không có chart tồn kho/DIO riêng)",
+   "investment_question": "Lợi nhuận có thành tiền",
+   "signal_type": "risk"
+  },
+  {
+   "id": "nh-fin-debt / leverage / interest / fcf / levdist",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "Nợ vay, đòn bẩy, lãi vay, dòng tiền tự do, phân bố đòn bẩy",
+   "series": [
+    "st_debt",
+    "lt_debt",
+    "interest"
+   ],
+   "unit": "tỷ đồng/lần",
+   "freq": "quý/TTM",
+   "history": "2019-2026",
+   "derived": "tỷ số",
+   "file": "data/plastic-financials.json",
+   "economic_meaning": "Sức chịu đựng khi giá hạt tăng nhanh",
+   "investment_question": "Bảng cân đối có chịu được cú sốc chi phí",
+   "signal_type": "risk"
+  },
+  {
+   "id": "nh-fin-returns / dupont / roic-cycle / map / pool",
+   "tab": "mt14",
+   "sub_tab": "sector",
+   "title": "ROE, ROA, ROIC, DuPont, bản đồ hiệu quả vốn, vốn so lợi nhuận",
+   "series": [
+    "npat (HỢP NHẤT)",
+    "equity (gồm NCI)"
+   ],
+   "unit": "%",
+   "freq": "TTM/năm",
+   "history": "2019-2026",
+   "derived": "tỷ số",
+   "file": "data/plastic-financials.json",
+   "economic_meaning": "Chất lượng sinh lời theo chu kỳ vốn",
+   "investment_question": "Hiệu quả vốn",
+   "signal_type": "structural"
+  },
+  {
+   "id": "rf-q-compare (financial-comparison)",
+   "tab": "mt14",
+   "sub_tab": "listed",
+   "title": "Bảng so sánh doanh nghiệp (biên, ROE, định giá)",
+   "series": [
+    "9 mã (thiếu HII, PLP)"
+   ],
+   "unit": "tỷ VND, %, lần",
+   "freq": "quý/năm",
+   "history": "FY2025, Q3/2026",
+   "derived": "net_income = cổ đông mẹ",
+   "file": "data/company-comparison.json",
+   "economic_meaning": "So sánh chất lượng giữa mã",
+   "investment_question": "Mã nào sinh lời tốt, định giá",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "chNhRevBuild (nh-40)",
+   "tab": "mt14",
+   "sub_tab": "listed",
+   "title": "Doanh thu và LNST nhựa xây dựng (BMP, NTP, DNP)",
+   "series": [
+    "revenue",
+    "net_income"
+   ],
+   "unit": "nghìn tỷ đồng",
+   "freq": "quý",
+   "history": "23 quý",
+   "derived": "net_income = cổ đông mẹ (Stock Analysis), nhãn \"hợp nhất\"",
+   "file": "data/company-quarterly.json",
+   "economic_meaning": "Kết quả quý theo mã",
+   "investment_question": "Doanh thu, lợi nhuận đi thế nào",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chNhRevPack (nh-41)",
+   "tab": "mt14",
+   "sub_tab": "listed",
+   "title": "Doanh thu và LNST bao bì, kỹ thuật, gia dụng (AAA, TDP, TPP, NHH, VTZ)",
+   "series": [
+    "revenue",
+    "net_income"
+   ],
+   "unit": "nghìn tỷ đồng",
+   "freq": "quý",
+   "history": "23 quý",
+   "derived": "như trên",
+   "file": "data/company-quarterly.json",
+   "economic_meaning": "như trên",
+   "investment_question": "như trên",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chNhGM (nh-42)",
+   "tab": "mt14",
+   "sub_tab": "listed",
+   "title": "Biên gộp và biên ròng theo quý (toggle)",
+   "series": [
+    "BMP",
+    "NTP",
+    "DNP",
+    "AAA",
+    "TDP"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "23 quý",
+   "derived": "biên ròng = LNST cổ đông mẹ / DT",
+   "file": "data/company-quarterly.json",
+   "economic_meaning": "Biên gộp từng mã là bằng chứng trực tiếp độ trễ chuyển giá",
+   "investment_question": "Biên mở rộng hay thu hẹp",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "sector-cs-pb / pbtarget / upside / rec / lnst / pefwd / pbgroup / table",
+   "tab": "mt14",
+   "sub_tab": "valuation (03 Định giá)",
+   "title": "Đồng thuận CTCK: P/B, giá mục tiêu, upside, khuyến nghị, LNST dự phóng vs kế hoạch, P/E forward",
+   "series": [
+    "11 mã"
+   ],
+   "unit": "lần, %, tỷ đồng",
+   "freq": "snapshot 2026-12-01",
+   "history": "pe_fwd, lnst26f = null cả 11 mã (n_lnst = 0)",
+   "derived": "data/consensus-plastic.js",
+   "file": "Kỳ vọng thị trường; chỉ BMP có >=2 CTCK (4); DNP và AAA 1 báo cáo, 8 mã không có",
+   "economic_meaning": "Thị trường kỳ vọng gì",
+   "investment_question": "confirmation"
+  },
+  {
+   "id": "peer-valuation (pb_roe, gm_roe, yield, pe_evcf)",
+   "tab": "mt14",
+   "sub_tab": "valuation",
+   "title": "4 chart định giá chung: P/B vs ROE, biên gộp vs ROE, lợi suất lợi nhuận, P/E TTM và EV/CF",
+   "series": [
+    "11 mã"
+   ],
+   "unit": "lần, %",
+   "freq": "TTM",
+   "history": "hồi quy tuyến tính; ROE = LNST hợp nhất / VCSH gồm NCI",
+   "derived": "data/plastic-financials.json + data/company-valuation.json",
+   "file": "Định giá tương đối; KHÔNG có profile riêng cho Nhựa (peer-valuation.js PROFILES không có khóa nhựa)",
+   "economic_meaning": "Mã nào rẻ so với ROE",
+   "investment_question": "confirmation"
+  },
+  {
+   "id": "valuation-history-chart",
+   "tab": "mt14",
+   "sub_tab": "valuation",
+   "title": "P/E, P/B từng mã theo ngày từ 2018",
+   "series": [
+    "11 mã"
+   ],
+   "unit": "lần",
+   "freq": "ngày",
+   "history": "2018-2026-12",
+   "derived": "VNDirect",
+   "file": "data/valuation-daily/plastic.js",
+   "economic_meaning": "Vị trí định giá lịch sử",
+   "investment_question": "Định giá so với lịch sử",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "valuation-backtest (vbt-3.0)",
+   "tab": "mt14",
+   "sub_tab": "valuation",
+   "title": "Backtest định giá ngành: percentile P/E-P/B 60T, vùng rẻ/đắt, chiến lược, 5x4 pha chu kỳ",
+   "series": [
+    "P/E agg 8,31x",
+    "P/B 1,42x"
+   ],
+   "unit": "lần, %",
+   "freq": "tháng",
+   "history": "2017-12..2026-12 (109 tháng; 49 tháng sau warm-up)",
+   "derived": "P/E = Σ vốn hóa / Σ LNST TTM cổ đông mẹ",
+   "file": "data/valuation-backtest/plastic.json",
+   "economic_meaning": "Rẻ/đắt lịch sử; kết luận nội bộ: Insufficient Evidence",
+   "investment_question": "P/E ngành đang rẻ hay đắt",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-c-posmap / cy-c-main / cy-c-monitor / cy-c-heatmap",
+   "tab": "mt15",
+   "sub_tab": "s1 Vị trí trong chu kỳ",
+   "title": "Tăng trưởng nhập khẩu hạt nhựa (suy ra) 3 tháng theo phân ngành; phase layer; bản đồ vị trí; heatmap",
+   "series": [
+    "resin_import_vol yoy3m"
+   ],
+   "unit": "% yoy 3 tháng",
+   "freq": "tháng",
+   "history": "2015-01..2026-11 (143)",
+   "derived": "kim ngạch/đơn giá; yoy3m; pha có vùng chết MAD",
+   "file": "data/cycle/plastic.json (indicators[0], views.*.op.rows)",
+   "economic_meaning": "Pha khối lượng nhập hạt (đồng thời với cầu + tích trữ)",
+   "investment_question": "Ngành đang ở pha nào",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-d-contrib",
+   "tab": "mt15",
+   "sub_tab": "s2 Động lực",
+   "title": "Lợi nhuận thay đổi nhờ cả nhóm hay vài mã",
+   "series": [
+    "contrib theo mã"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "quý",
+   "history": "2019-2026",
+   "derived": "LNST cổ đông mẹ",
+   "file": "data/cycle/plastic.json views.*.fin",
+   "economic_meaning": "Độ tập trung lợi nhuận (Q3/2026 AAA 173%)",
+   "investment_question": "Tăng trưởng LNST có bền",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "ind-resin_import_vol / iip_rubber_plastic / resin_import_price / pvc_china / pp_china / hdpe_china / brent / us_resin_ppi",
+   "tab": "mt15",
+   "sub_tab": "s3 Chỉ báo",
+   "title": "8 thẻ chỉ báo (một thẻ/chỉ báo)",
+   "series": [
+    "8 chuỗi"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "tháng",
+   "history": "từ 2015 (giá hạt TQ từ 2018/2021)",
+   "derived": "yoy3m",
+   "file": "data/cycle/plastic.json indicators[]",
+   "economic_meaning": "Lớp giải thích chu kỳ chi phí-biên",
+   "investment_question": "Chỉ báo nào dẫn dắt biên và lợi nhuận",
+   "signal_type": "mixed"
+  },
+  {
+   "id": "q-op / q-rev / q-gm / q-npat",
+   "tab": "mt15",
+   "sub_tab": "s3/s4",
+   "title": "Vận hành, doanh thu yoy, biên gộp, LNST cổ đông mẹ theo quý",
+   "series": [
+    "4 chuỗi"
+   ],
+   "unit": "%, tỷ đồng",
+   "freq": "quý",
+   "history": "2019-2026Q3",
+   "derived": "tổng mẫu DN",
+   "file": "data/cycle/plastic.json views.*.fin",
+   "economic_meaning": "Chu kỳ lợi nhuận",
+   "investment_question": "Lợi nhuận quý đi thế nào",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-d-validation",
+   "tab": "mt15",
+   "sub_tab": "s4 Kiểm định",
+   "title": "Chỉ báo nào thực sự báo trước lợi nhuận (r, lag, Holm)",
+   "series": [
+    "75 cặp"
+   ],
+   "unit": "r",
+   "freq": "quý",
+   "history": "n=27 quý (17-18 với giá hạt TQ)",
+   "derived": "Pearson, HAC, Holm, CI bootstrap",
+   "file": "data/cycle/plastic.json validation.items",
+   "economic_meaning": "Kiểm chứng giả thuyết",
+   "investment_question": "Chỉ báo nào dùng được",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-s5-cum / cy-s5-compare / cy-s5-bt / cy-s5-group",
+   "tab": "mt15",
+   "sub_tab": "s5 Cổ phiếu và backtest",
+   "title": "Rổ vs VN-Index, chênh lệch theo kỳ, backtest theo pha, phân ngành so phân ngành",
+   "series": [
+    "rổ 11 mã"
+   ],
+   "unit": "%",
+   "freq": "ngày",
+   "history": "2016/2018-2026-12-09",
+   "derived": "price return, rổ đều, chi phí giao dịch",
+   "file": "data/cycle/plastic-research.json",
+   "economic_meaning": "Giá cổ phiếu theo pha",
+   "investment_question": "Mua rổ ở pha nào thì thắng",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "nh-t1 / nh-t2 / nh-t3 (Chủ đề nóng)",
+   "tab": "mt7",
+   "sub_tab": "-",
+   "title": "Long Sơn; sàn nhựa sang Mỹ và thuế đối ứng; Anh tự vệ PET",
+   "series": [
+    "chữ"
+   ],
+   "unit": "",
+   "freq": "tuần (khai báo)",
+   "history": "snapshot 26/11/2026",
+   "derived": "gõ cứng",
+   "file": "Nhua/index.html:292-311; data/plastic/news.json",
+   "economic_meaning": "Sự kiện chi phối cung hạt, xuất khẩu",
+   "investment_question": "Câu chuyện nào đang dẫn dắt",
+   "signal_type": "leading"
+  }
+ ],
+ "tables": [
+  {
+   "id": "tbl-nh-price/-cost/-mixvn/-fcst/-resintype/-useworld/-packreg/-packuse/-resinvn/-import/-machine/-export/-pipe/-packvn/-bag/-spc",
+   "note": "16 bảng \"Chi tiết dữ liệu\" đi kèm chart tĩnh trong Nhua/index.html (details.dtable); lặp lại đúng số của chart"
+  },
+  {
+   "id": "tbl-nh-rev-build / rev-pack / gm",
+   "note": "bảng quý theo mã từ company-quarterly.json (Stock Analysis); biên ròng và LNST là cổ đông mẹ"
+  },
+  {
+   "id": "sector-cs-table",
+   "note": "đồng thuận CTCK từng mã: khuyến nghị, giá mục tiêu, LNST dự phóng (null), kế hoạch ĐHĐCĐ 2026"
+  },
+  {
+   "id": "financial-comparison",
+   "note": "so sánh 9 mã (company-comparison.json); HII, PLP không có"
+  },
+  {
+   "id": "Tài chính ngành: bảng theo nhóm (nh-fin-*)",
+   "note": "bảng giá trị từ IndustryFin"
+  },
+  {
+   "id": "plastic-policy modules",
+   "note": "6 module (1.1, 1.2, 2.1, 2.2, 3.1, 3.2) mỗi module có insight + viz"
+  },
+  {
+   "id": "cy validation table / indicator tables",
+   "note": "bảng kiểm định (75 cặp) và bảng chỉ báo trong tab Chu kỳ"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "hero",
+   "location": "Nhua/index.html:123",
+   "text": "Giá hạt nhựa theo dầu, khí quyết định biên; xây dựng, tiêu dùng và xuất khẩu quyết định sản lượng.",
+   "note": "Luận điểm cơ chế ngành; nhưng kiểm định tab Chu kỳ: chuỗi sản lượng nhập khẩu không liên hệ có ý nghĩa với biên (0/12 cặp), còn giá hạt có (4 cặp gm_chg); PPI Mỹ không đi theo khí (HH 4,26 -> 2,99, PPI 253,6 -> 283,9)"
+  },
+  {
+   "id": "Triển vọng (3 biến)",
+   "location": "Nhua/app/outlook-config.js:4-13",
+   "text": "Hạt nhựa là chi phí lớn nhất ...; giá hạt nhựa đi theo giá dầu, khí nên khi giá dầu tăng thì giá vốn tăng với độ trễ tồn kho.",
+   "note": "Mô tả cơ chế, không có số; biến 2 trỏ KPI spk-im không tồn tại"
+  },
+  {
+   "id": "Chủ đề nóng nh-t1",
+   "location": "Nhua/index.html:296-298",
+   "text": "Long Sơn (1,4 triệu tấn PE, PP/năm) vận hành thương mại từ T8/2025; ... mức tự chủ sau Long Sơn ~35%; 10T/2026 nhập 8,0 triệu tấn, 11,55 tỷ USD; 1.445 USD/tấn",
+   "note": "số khớp chNhImport và số suy ra trong cycle (8.001 kt; 11.536 triệu USD; 1.442 USD/tấn); không liên kết sang hệ quả với chỉ báo khối lượng nhập của tab Chu kỳ"
+  },
+  {
+   "id": "Chủ đề nóng nh-t2",
+   "location": "Nhua/index.html:302-306",
+   "text": "Thuế Mỹ với hàng Việt Nam 20%; hàng Trung Quốc tổng 55% từ T8/2025, giảm 10% từ T11/2025; XK sản phẩm nhựa 10T/2026 6,94 tỷ USD +12,7%",
+   "note": "lặp số KPI spk-ex và chNhSPC"
+  },
+  {
+   "id": "Chủ đề nóng nh-t3",
+   "location": "Nhua/index.html:309-313",
+   "text": "Anh áp tự vệ tạm thời với PET: hạn ngạch thuế quan từ 01/12/2026; thuế bổ sung 65% với lượng vượt",
+   "note": "không gắn mã/mức phơi nhiễm (không có Mã liên quan)"
+  },
+  {
+   "id": "Policy insight 1.1",
+   "location": "data/plastic-policy.js (module 1.1)",
+   "text": "ở giá nhập bình quân 1.445 USD/tấn (10T/2026), mỗi tấn hạt nhập theo thuế ưu đãi chịu thêm khoảng 29 USD",
+   "note": "tính đúng: 2% x 1.445 = 28,9; nhưng 1.445 là giá BQ mọi chất dẻo, không riêng PE/PP"
+  },
+  {
+   "id": "Policy insight 3.2",
+   "location": "data/plastic-policy.js (module 3.2)",
+   "text": "Túi PE bán lẻ sang Mỹ bị áp thuế chống bán phá giá từ 2010 (52,30-76,11%); Anh đề xuất 65% PET; Mỹ đề xuất Mục 301 tới 35%",
+   "note": "có số, có nguồn; chưa quy về phơi nhiễm doanh thu từng mã (AAA, TDP, NHH)"
+  },
+  {
+   "id": "Cycle verdict / mode_reason",
+   "location": "scripts/cycle_configs/plastic.py:88",
+   "text": "Nhựa là ngành chu kỳ chi phí - biên: khối lượng nhập hạt (tiêu thụ) và giá hạt nhập khẩu (giá vốn) đảo chiều rõ theo dầu/naphtha ...",
+   "note": "lý do kinh tế đúng ngành; nhưng pha gán bằng khối lượng, không bằng spread/biên"
+  },
+  {
+   "id": "Đánh giá ngành",
+   "location": "data/sector-assessment/plastic.json",
+   "text": "status \"illustration\", theses [], catalysts [], score null -> hiển thị \"Chưa chấm điểm\", \"Chưa có luận điểm cho kỳ này\"",
+   "note": "khung rỗng"
+  },
+  {
+   "id": "Footer",
+   "location": "Nhua/index.html:316",
+   "text": "cập nhật 26/11/2026",
+   "note": "dữ liệu giá 02/12, tài chính 10/12, chu kỳ 10/12: footer cũ"
+  }
+ ],
+ "driver_map": {
+  "chuoi": "Economic driver (dầu/naphtha/khí, điện-than cho PVC; xây dựng-đầu tư công, xuất khẩu bao bì) -> Supply/Demand (nhập khẩu hạt, Long Sơn thay thế nhập khẩu từ T8/2025; cầu cuối) -> Volume/ASP (nhập khẩu 8,0 triệu tấn 10T/2026 phẳng +0,5% yoy; giá nhập 1.442 USD/tấn +11%; giá bán không công khai) -> Revenue (BCTC 11 mã) -> Cost/Margin (biên gộp là spread proxy duy nhất; 17,0% Q3/2026 vs 18,2%) -> Earnings (LNST cổ đông mẹ Q3/2026 +2,3% yoy) -> Valuation (P/E TTM 8,31x; P/B 1,42x; Insufficient Evidence) -> Stock (rổ 11 mã)",
+  "demand": [
+   "chNhUseWorld",
+   "chNhPerCap",
+   "chNhCagr",
+   "chNhPackRegion",
+   "chNhPackUse",
+   "chNhBuildCagr",
+   "chNhExport",
+   "chNhBag",
+   "chNhSPC",
+   "plastic-policy 3.1 (giải ngân đầu tư công)",
+   "cy: iip_rubber_plastic (không có chart gốc)"
+  ],
+  "supply": [
+   "chNhImport",
+   "chNhResinVN",
+   "chNhMachine",
+   "chNhResinType",
+   "nh-t1 (Long Sơn)",
+   "cy: resin_import_vol (suy ra)"
+  ],
+  "pricing": [
+   "chNhPrice",
+   "chNhFcst",
+   "spk-resin",
+   "spk-brent",
+   "spk-hh",
+   "cy: pvc_china, pp_china, hdpe_china, us_resin_ppi, brent, resin_import_price (KHÔNG có chart tháng cho giá nhập VN và giá hạt TQ)"
+  ],
+  "cost": [
+   "chNhCostVN",
+   "nh-fin-cost",
+   "plastic-policy 1.1, 1.2"
+  ],
+  "margin": [
+   "chNhGM",
+   "nh-fin-margin",
+   "nh-fin-dupont",
+   "cy: q-gm"
+  ],
+  "utilization": [],
+  "inventory": [
+   "KHÔNG có chart tồn kho/DIO (chỉ có hàng tồn kho trong bảng peer-valuation tùy chọn; PROFILES không có Nhựa)"
+  ],
+  "capex": [
+   "nh-fin-capex",
+   "nh-fin-intensity",
+   "nh-fin-cip",
+   "nh-fin-funding",
+   "chNhMachine"
+  ],
+  "earnings": [
+   "nh-fin-pnl",
+   "nh-fin-season",
+   "nh-fin-breadth",
+   "chNhRevBuild",
+   "chNhRevPack",
+   "cy-d-contrib",
+   "cy: q-npat"
+  ],
+  "valuation": [
+   "peer-valuation (4 chart chung)",
+   "valuation-history-chart",
+   "valuation-backtest",
+   "sector-cs-*"
+  ],
+  "policy": [
+   "plastic-policy 1.1-3.2",
+   "spk-law1..3",
+   "nh-t2, nh-t3"
+  ],
+  "gaps": [
+   "Giá bán ống/bao bì không công khai: spread thật không dựng được (tự khai ở plastic.py:174)",
+   "Không có chart tồn kho/độ trễ chuyển giá",
+   "Không có chart nhập khẩu hạt theo tháng/giá nhập khẩu tháng ở Bức tranh ngành dù cycle đã có chuỗi",
+   "Không có catalyst có ngày (assessment rỗng)",
+   "Chưa có IIP hay xuất khẩu theo tháng ở Bức tranh"
+  ]
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "resin_import_vol",
+   "role": "coincident (điều khiển pha)",
+   "unit": "nghìn tấn/tháng",
+   "freq": "M",
+   "known_lag_days": 12,
+   "transform": "yoy3m (tổng 3T / tổng 3T cùng kỳ - 1); formula = kim ngạch / đơn giá",
+   "source_chart": "chNhImport (nh-31)",
+   "tab": "mt2",
+   "sub_tab": "vn",
+   "dataset": "data/raw/cycle/plastic/series/vn_resin_import_usd.json + vn_resin_import_price.json (WiData 92760, 93000); chart dùng Hải quan PDF gõ cứng (plastic-config.js:76)",
+   "match": "KHỚP GẦN ĐÚNG nhưng KHÁC bản/định nghĩa/tần suất: chart năm + 10T, số Hải quan sơ bộ; cycle tháng, suy ra. 2025: 9.657,5 vs 9.657,6; 2024: 8.433,8 vs 8.426,8; 2023: 6.836,0 vs 6.814,3; 2022: 7.113,0 vs 7.116,9; 10T/2026: 8.001,4 vs 7.996,5. Giá BQ suy ra 1.740/1.428/1.398/1.297/1.442 vs chart 1.741/1.432/1.398/1.298/1.445.",
+   "expected_relation": "+ với doanh thu; không có giả thuyết rõ với biên (cầu hạt + tích trữ)",
+   "validation": "resin_import_vol -> revenue_yoy r=0,017 lag3 n=27 p_adj=1 weak; npat_yoy r=0,227 lag0 weak; gm_chg r=0,188 weak; 0/12 cặp (4 view x 3 mục tiêu) supported",
+   "limitations": "Không có chart tháng; chuỗi gán pha không có kiểm định; Long Sơn thay thế nhập khẩu từ T8/2025; tích trữ trước tăng giá (03/2026 = 1.015 vs 02/2026 = 624; cờ outlier)"
+  },
+  {
+   "indicator": "iip_rubber_plastic",
+   "role": "coincident",
+   "unit": "% yoy",
+   "freq": "M",
+   "known_lag_days": 6,
+   "transform": "level (đã là yoy)",
+   "source_chart": null,
+   "tab": null,
+   "sub_tab": null,
+   "dataset": "data/raw/cycle/plastic/series/vn_iip_rubber_plastic.json (NSO qua WiData 202912)",
+   "match": "KHÔNG có chart gốc trong Bức tranh ngành; không có chart sản xuất công nghiệp nào",
+   "expected_relation": "+ với doanh thu",
+   "validation": "all: revenue r=-0,147 (direction_ok=false), npat r=0,431, gm r=0,481, đều weak; pack gm_chg r=0,587 lag2 p_adj=0,0013 supported (1/12)",
+   "limitations": "Gộp cao su; Tết/Covid gắn cờ; không dùng gán pha; 11/2026 = +29,9% yoy không hiển thị ở đâu ngoài thẻ chỉ báo"
+  },
+  {
+   "indicator": "resin_import_price",
+   "role": "leading (chi phí)",
+   "unit": "USD/kg",
+   "freq": "M",
+   "known_lag_days": 12,
+   "transform": "yoy3m",
+   "source_chart": "chNhImport (chỉ trong chuỗi method: giá BQ năm 1.741/1.432/1.398/1.298/1.445 USD/tấn); policy 1.1; nh-t1",
+   "tab": "mt2",
+   "sub_tab": "vn",
+   "dataset": "data/raw/cycle/plastic/series/vn_resin_import_price.json (WiData 93000)",
+   "match": "KHỚP về giá trị năm (lệch <= 4 USD/tấn) nhưng KHÔNG có chart/đường tháng; chỉ là chữ",
+   "expected_relation": "+ doanh thu (giá bán bám giá hạt), - biên và LNST (người nhận giá)",
+   "validation": "revenue_yoy lag4 r=0,881 supported (all), pack lag1 r=0,858, additive lag1 r=0,822; gm_chg lag3 r=-0,811 (all), build lag1 r=-0,781 supported; npat_yoy r=-0,364 weak (p_adj=1). Cặp mạnh nhất toàn tab",
+   "limitations": "revenue_yoy danh nghĩa nên đồng biến giá là cơ học (pass-through), không phải cầu; n=27 quý chứa hai cú sốc (2021-22 và 2026); gộp mọi loại hạt"
+  },
+  {
+   "indicator": "pvc_china",
+   "role": "leading (chi phí)",
+   "unit": "CNY/tấn",
+   "freq": "M (số cuối tháng)",
+   "known_lag_days": 1,
+   "transform": "yoy3m",
+   "source_chart": null,
+   "tab": null,
+   "sub_tab": null,
+   "dataset": "data/raw/cycle/plastic/series/pvc_china.json (Wi commodity 203192)",
+   "match": "KHÔNG có chart gốc (chNhFcst là USD/tấn năm, dự báo, định nghĩa khác: 2025F PVC 712 USD vs TQ ~4.696 CNY/tấn TB 2025)",
+   "expected_relation": "- biên, - LNST nhựa xây dựng (BMP, NTP)",
+   "validation": "all: revenue lag6 r=0,594 n=17 p_adj=0,221 weak; npat r=-0,236 weak; gm r=-0,278 weak; mẫu nhỏ (n=17, từ 2021)",
+   "limitations": "từ 2021-01, số cuối tháng, giá TQ không phải giá VN; PVC theo điện/than nhiều hơn dầu; chỉ báo PVC nhưng 2026 PVC TQ TB 4.813 vs 4.696 (+2,5%) trong khi PP +25%: PVC không dính cú sốc"
+  },
+  {
+   "indicator": "pp_china",
+   "role": "leading (chi phí)",
+   "unit": "CNY/tấn",
+   "freq": "M (số cuối tháng)",
+   "known_lag_days": 1,
+   "transform": "yoy3m",
+   "source_chart": null,
+   "tab": null,
+   "sub_tab": null,
+   "dataset": "data/raw/cycle/plastic/series/pp_china.json (Wi 203191)",
+   "match": "KHÔNG có chart gốc",
+   "expected_relation": "- biên bao bì (AAA, TDP, TPP)",
+   "validation": "all revenue lag1 r=0,637 p_adj=0,052 weak; npat lag6 r=-0,543 weak; additive revenue lag1 r=0,704 p_adj=0,00066 supported (n=18)",
+   "limitations": "03/2026 và 04/2026 cùng 9.316,67 (cờ nguồn); 14 tháng bị gắn outlier; mẫu nhỏ"
+  },
+  {
+   "indicator": "hdpe_china",
+   "role": "leading (chi phí)",
+   "unit": "CNY/tấn",
+   "freq": "M (số cuối tháng)",
+   "known_lag_days": 1,
+   "transform": "yoy3m",
+   "source_chart": null,
+   "tab": null,
+   "sub_tab": null,
+   "dataset": "data/raw/cycle/plastic/series/hdpe_china.json (Wi 203200)",
+   "match": "KHÔNG có chart gốc (chNhFcst HDPE USD/tấn dự báo là định nghĩa khác)",
+   "expected_relation": "- biên ống HDPE (DNP, BMP), bao bì",
+   "validation": "all revenue lag2 r=0,675 p_adj=0,037 supported nhưng KHÔNG sens_robust; npat, gm weak",
+   "limitations": "chuỗi dài nhất nhóm (từ 2018); n=27"
+  },
+  {
+   "indicator": "brent",
+   "role": "coincident",
+   "unit": "USD/thùng",
+   "freq": "M (TB tháng)",
+   "known_lag_days": 10,
+   "transform": "yoy3m",
+   "source_chart": "chNhPrice (nh-20) + spk-brent",
+   "tab": "mt2",
+   "sub_tab": "world",
+   "dataset": "data/plastic-prices.json series.brent = FRED POILBREUSDM; cycle brent.json cùng nguồn",
+   "match": "KHỚP TUYỆT ĐỐI với chart: 142/142 tháng chung, 0 lệch (2026-10 = 108,413). LỆCH với tab Dầu khí (Pink Sheet): 2026-04 102,8 vs 120,4; 2026-09 102,1 vs 116,8; 2026-10 108,4 vs 125,0; Nhựa thiếu 2026-11 (Pink = 95,3)",
+   "expected_relation": "+ doanh thu (pass-through); - biên",
+   "validation": "all revenue lag0 r=0,871 supported; pack 0,846, additive 0,791 supported; npat lag4 r=-0,322 weak; gm lag0 r=-0,646 p_adj=0,145 weak",
+   "limitations": "Brent -> doanh thu là giá bán danh nghĩa; PVC theo điện/than; bản Brent khác tab Dầu khí 15-17 USD"
+  },
+  {
+   "indicator": "us_resin_ppi",
+   "role": "leading",
+   "unit": "1982=100",
+   "freq": "M",
+   "known_lag_days": 15,
+   "transform": "yoy3m",
+   "source_chart": "chNhPrice (nh-20) + spk-resin",
+   "tab": "mt2",
+   "sub_tab": "world",
+   "dataset": "data/plastic-prices.json series.resin_ppi = FRED WPU066",
+   "match": "KHỚP TUYỆT ĐỐI 142/142 tháng (2026-10 = 283,875)",
+   "expected_relation": "+ doanh thu, - biên",
+   "validation": "all revenue lag1 r=0,866 supported; gm_chg lag1 r=-0,795 supported; npat lag2 r=-0,294 weak",
+   "limitations": "Giá hạt Mỹ, không phản ánh giá nhập VN (PPI +12% T12/2025-T10/2026 trong khi giá nhập VN +25% và PP TQ +72%)"
+  }
+ ],
+ "findings": [
+  {
+   "id": "NH-01",
+   "severity": "P0",
+   "category": "integration",
+   "location": "scripts/cycle_configs/plastic.py:93-110, 157 (op = resin_import_vol); data/cycle/plastic.json validation.items; views.*.op.rows",
+   "problem": "Chuỗi gán pha (khối lượng nhập hạt suy ra) không có bằng chứng liên hệ với doanh thu, biên hay LNST: 0/12 cặp supported ở cả 4 view (all: revenue r=0,017, npat r=0,227, gm r=0,188; p_adj=1; n=27). Pha hiện \"Mở rộng\" (11/2026, g3=+6,8%) kèm tín hiệu upturn@2026-11, trong khi lợi nhuận quý đang \"Giảm tốc\": Q3/2026 LNST cổ đông mẹ +2,3% yoy (loại mã lớn nhất -2%), biên gộp 17,0% vs 18,2% cùng kỳ, doanh thu +25,8%. Cơ chế validated (giá hạt -> biên) lại không dùng để gán pha.",
+   "evidence": "data/cycle/plastic.json views.all.op.rows: 2026-04 slowdown 3,5%; 05 expansion 10,6%; 06-08 contraction; 09-10 recovery; 11 expansion 6,8% (pha đảo 4 lần trong 7 tháng); views.all.fin Q3/2026 npat_yoy 0,0229 gm 0,1701 gm_prev 0,182. Validation: gm_chg supported chỉ với resin_import_price (r=-0,811), us_resin_ppi (-0,795).",
+   "fix": "Giữ nguyên chart và pha. Thêm câu cảnh báo cục bộ ở s1 verdict: \"Pha đo khối lượng nhập hạt; kiểm định không thấy liên hệ có ý nghĩa với doanh thu, biên, LNST (0/12 cặp); biên chịu chi phối bởi giá hạt (r=-0,81 với giá nhập)\". Hiển thị cạnh pha khối lượng pha lợi nhuận quý (views.*.fin[].phase đã có). Quyết định đổi chỉ báo điều khiển pha cần người dùng.",
+   "files": [
+    "scripts/cycle_configs/plastic.py",
+    "data/cycle/plastic.json",
+    "Nhua/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "NH-02",
+   "severity": "P0",
+   "category": "economic_logic",
+   "location": "scripts/cycle_configs/plastic.py:93-110; Nhua/index.html:296-298 (nh-t1 Long Sơn)",
+   "problem": "Khối lượng nhập hạt không còn là proxy sạch của cầu: (1) Long Sơn 1,4 triệu tấn/năm PE-PP vận hành từ T8/2025 thay một phần nhập khẩu (~15% nhập khẩu 2025 9.657 nghìn tấn), tab Chủ đề nóng tự nêu; (2) tích trữ trước đợt tăng giá: 03/2026 nhập 1.015 vs 02/2026 624 nghìn tấn (outlier MAD gắn cờ). 10T/2026 nhập chỉ +0,5% yoy (8.001 vs 7.962) nhưng cú sốc giá làm kim ngạch +11%. Tab Chu kỳ không có cờ gãy cấu trúc Long Sơn trong phase_note/notes.",
+   "evidence": "Nhua/index.html:296-298; plastic.py notes (dòng 170-178) không nhắc Long Sơn; derived vol 2026-02 624, 03 1.015, 04 882, 05 790",
+   "fix": "Thêm vào notes/meta_notes của cấu hình ghi chú \"từ T8/2025 Long Sơn thay thế ~1,4 triệu tấn/năm nhập khẩu; khối lượng nhập thấp hơn cầu thực từ mốc này; 03/2026 có tích trữ\". Không đổi số, không xóa chart.",
+   "files": [
+    "scripts/cycle_configs/plastic.py"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "NH-03",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Nhua/app/plastic-finance.js (items npat hợp nhất) vs data/cycle/plastic.json fin (npat_parent) vs data/company-quarterly.json (nh-40..42) vs data/company-comparison.json",
+   "problem": "Ba định nghĩa LNST cùng một ô: Tài chính ngành/ROE/DuPont dùng \"LNST hợp nhất\" (gồm cổ đông không kiểm soát); tab Chu kỳ, P/E, backtest dùng cổ đông mẹ; chart nh-40..42 và bảng so sánh dùng \"net income to common\" (cổ đông mẹ) nhưng chú thích chart ghi \"BCTC hợp nhất\". Chênh lớn nhất ở DNP: Q3/2026 hợp nhất 102,9 vs mẹ 50,9; TTM 400 vs 241 (+66%). Tổng 11 mã: Q3/2026 994 vs 937 (+6,1%), Q4/2024 633 vs 578 (+9,5%).",
+   "evidence": "data/plastic-financials.json DNP npat[2026Q3]=102,873, npat_parent=50,889; company-quarterly DNP net_income cuối = 50,889; plastic-config.js:97 chart-sub \"BCTC hợp nhất\"; P/E DNP 11,53 = vốn hóa 2.777 / 241 (mẹ)",
+   "fix": "Sửa nhãn: nh-42 chart-sub -> \"BCTC quý; biên ròng theo LNST cổ đông mẹ\"; ở Tài chính ngành ghi rõ \"LNST hợp nhất (gồm lợi ích cổ đông không kiểm soát)\" cạnh KPI LNST TTM và thêm dòng chú giải \"P/E và tab Chu kỳ dùng LNST cổ đông mẹ; DNP chênh 66%\". Không đổi số.",
+   "files": [
+    "Nhua/index.html",
+    "Nhua/app/plastic-config.js",
+    "Nhua/app/plastic-finance.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "NH-04",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Nhua/app/plastic-config.js:33 (chNhPrice) + data/plastic-prices.json vs data/oil/refinery/refinery_crude_benchmarks.json (Dầu khí); cycle brent.json",
+   "problem": "Hai trang cùng gọi \"Brent bình quân tháng\" nhưng khác 15-17 USD: Nhựa (FRED POILBREUSDM) 03/2026 99,4; 04 102,8; 09 102,1; 10 108,4; Dầu khí (Pink Sheet) 103,7; 120,4; 116,8; 125,0. Nhựa dừng ở 10/2026 trong khi Pink Sheet đã có 11/2026 = 95,3 (giảm 24% so tháng trước) nên chỉ báo Brent và cờ \"Brent trên 100\" của Nhựa chậm một tháng.",
+   "evidence": "plastic-prices.json brent 2026-04 102,814; refinery_crude_benchmarks.json 2026-04 brent 120,4; hai file last_updated 02/12/2026",
+   "fix": "Ghi nguồn và định nghĩa (IMF/FRED, dated Brent) ngay dưới chNhPrice/spk-brent và chú giải \"khác bản Pink Sheet ở trang Dầu khí\"; cân nhắc dùng chung một nguồn Brent giữa hai trang (cần quyết định).",
+   "files": [
+    "Nhua/app/plastic-config.js",
+    "data/plastic-prices.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "NH-05",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "scripts/cycle_configs/plastic.py:35 (SHOCK_2026) và 173",
+   "problem": "Cờ \"Cú sốc 2026: giá hạt PP/PE tăng ~50% từ 03/2026 cùng Brent trên 100 USD/thùng\" không khớp dữ liệu trong repo: Brent FRED 03/2026 = 99,4 và 06-08/2026 = 84,5, 83,7, 88,1 (dưới 100); PP TQ Feb->Mar +39,8% (6.663 -> 9.317), Feb->Oct +72%; giá nhập VN Feb->Jun +33,7% (1,224 -> 1,636); PPI hạt Mỹ Feb->May +19,9%; PVC TQ gần như phẳng (4.555 -> 5.085, +11,6%). Cờ này gắn vào mọi tháng 03-11/2026 của 8 chỉ báo, kể cả PVC.",
+   "evidence": "data/plastic-prices.json; data/cycle/plastic.json indicators[].rows[].flag; pp_china.rows",
+   "fix": "Sửa câu cờ theo số thực: \"giá hạt PP TQ +40% T3/2026 (+72% đến T10), giá nhập VN +34%, PPI Mỹ +20%; Brent 84-108 USD/thùng\". Gắn cờ riêng theo từng chỉ báo thay vì một câu chung. Chạy lại builder cycle.",
+   "files": [
+    "scripts/cycle_configs/plastic.py",
+    "data/cycle/plastic.json",
+    "data/cycle/plastic.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "NH-06",
+   "severity": "P1",
+   "category": "quant",
+   "location": "Nhua/app/sector-cycle.js:774 (cy-d-validation: \"Chỉ báo nào thực sự báo trước lợi nhuận?\"); data/cycle/plastic.json validation",
+   "problem": "Tiêu đề hứa \"báo trước lợi nhuận\" nhưng 0/25 cặp npat_yoy supported; 13/75 supported gồm 9 revenue_yoy (doanh thu danh nghĩa đồng biến giá: pass-through cơ học), 4 gm_chg, 0 npat; chỉ báo bền nhất (resin_import_price lag4 r=0,88 với revenue) có n=27 quý với hai cú sốc (2021-22, 2026) nên ít quan sát độc lập; 19/75 mẫu nhỏ, 8/75 sai chiều. hdpe_china/all/revenue supported nhưng không sens_robust. Brent lag 0 (đồng thời, không dẫn) vẫn đứng cạnh \"leading\".",
+   "evidence": "validation.items: revenue 9/25 (8 robust), npat 0/25, gm_chg 4/25 (4 robust); summary sensitivity n_supported 13, small_sample 19",
+   "fix": "Đổi chữ cục bộ (giữ chart): \"Chỉ báo nào đi cùng doanh thu và biên?\" hoặc thêm dòng đọc: \"Không chỉ báo nào dự báo được LNST (0/25); giá hạt dẫn biên (r -0,78 đến -0,81), doanh thu theo giá danh nghĩa\". Hiển thị p_adj < 0,001 thay vì 0.",
+   "files": [
+    "Nhua/app/sector-cycle.js",
+    "assets/sector-cycle.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "NH-07",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Nhua/app/plastic-config.js:76, 81 (chNhImport, chNhExport); spk-ex :33",
+   "problem": "Biểu đồ \"Xuất khẩu sản phẩm nhựa đang tăng hay giảm?\" và nhập khẩu trộn cột năm đủ với cột lũy kế 10T/2026: cột 10T/2026 (6.936,6) thấp hơn 2025 (7.473,2) nên nhìn như giảm trong khi KPI cùng trang ghi +12,7% yoy. Nhập khẩu hạt: 10T/2026 7.996,5 vs cả năm 2025 9.657,6 (nhìn -17%) trong khi yoy thật +0,5% (8.001 vs 7.962 suy ra từ chuỗi tháng).",
+   "evidence": "plastic-config.js:76 series Nhập khẩu [7116.9, 6814.3, 8426.8, 9657.6, 7996.5]; :81 Xuất khẩu [.., 7473.2, 6936.6]; cycle derived 10M/2025 = 7.962,1",
+   "fix": "Ghi nhãn trục \"10T/2026 (lũy kế, không so được với cả năm)\" và thêm hai chữ \"yoy 10T: +12,7%; nhập khẩu hạt +0,5%\" vào chart-sub; thêm cột 10T/2025 khi có dữ liệu (số 10T/2025 có thể suy từ chuỗi tháng trong cycle).",
+   "files": [
+    "Nhua/app/plastic-config.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "NH-08",
+   "severity": "P1",
+   "category": "forecast_actual",
+   "location": "Nhua/app/plastic-config.js:60 (chNhFcst)",
+   "problem": "Dự báo Bloomberg gắn nhãn \"2025F, 2026F\" khi tháng hiện tại là 12/2026 (2025 đã là số thực, 2026 gần trọn), không ghi ngày lập dự báo. 2026F: HDPE 940, PP 940, PVC 715 USD/tấn, trong khi số thực trong repo 2026 cho PP TQ TB 8.950 CNY/tấn (+25% so 2025 7.137), HDPE 9.789 (+23%), giá nhập VN 1.442 vs 1.297 (+11%). Định nghĩa còn khác: Bloomberg PP 2025 975 USD/tấn, nhập khẩu VN BQ mọi chất dẻo 1.298 USD/tấn.",
+   "evidence": "chNhFcst series; data/cycle/plastic.json pp_china/hdpe_china rows 2025-2026; plastic.py nhắc cú sốc 2026",
+   "fix": "Thêm vào chart-sub: ngày lập dự báo và \"dự báo chưa phản ánh cú sốc giá 2026 (PP TQ +25% TB năm)\"; đổi \"2025F\" thành \"2025\" nếu nguồn đã cập nhật. Giữ chart.",
+   "files": [
+    "Nhua/app/plastic-config.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "NH-09",
+   "severity": "P1",
+   "category": "integration",
+   "location": "Nhua/app/outlook-config.js:8; Nhua/index.html:132-139",
+   "problem": "Triển vọng \"Nhập khẩu hạt nhựa\" khai nums: [{kpi: \"spk-im\"}] nhưng không có ô KPI spk-im ở index.html hay plastic-config.js (KPI: spk-resin, spk-brent, spk-ex, spk-hh, spk-bag, spk-law1..3). Thẻ Triển vọng biến thứ 2 không có số; đây lại là biến điều khiển pha ở tab Chu kỳ.",
+   "evidence": "grep spk-im chỉ khớp outlook-config.js:8",
+   "fix": "Thêm ô KPI spk-im (nhập khẩu hạt, nghìn tấn tháng gần nhất + yoy) dùng số đã có trong data/cycle/plastic.json (resin_import_vol 2026-11 = 907, yoy3m +6,8%) hoặc đổi nums sang ô có sẵn.",
+   "files": [
+    "Nhua/app/outlook-config.js",
+    "Nhua/index.html",
+    "Nhua/app/plastic-config.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "NH-10",
+   "severity": "P1",
+   "category": "investment_insight",
+   "location": "data/sector-assessment/plastic.json; Nhua/app/sector-assessment.js:182",
+   "problem": "Đánh giá ngành rỗng: status \"illustration\", score null, theses [], catalysts [] -> hiển thị \"Chưa chấm điểm\" và \"Chưa có luận điểm cho kỳ này\". Trong khi repo đã có sự kiện có ngày: Anh hạn ngạch PET 01/12/2026, Mỹ Mục 301 đề xuất tới 35%, thuế NK PE/PP 2% (08/07/2025), tái chế NĐ 110/2026 (25/05/2026), giải ngân đầu tư công 717,2/858,6 nghìn tỷ, Long Sơn. Không có catalyst nào gắn mã.",
+   "evidence": "data/sector-assessment/plastic.json (420 byte); data/plastic-policy.js insights; Nhua/index.html:309-313",
+   "fix": "Điền catalysts có ngày từ policy.js/news.json (kèm mã AAA, TDP, NHH, BMP, NTP, DNP). Luận điểm/score cần người chốt.",
+   "files": [
+    "data/sector-assessment/plastic.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "NH-11",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/consensus-plastic.js; Nhua/app/sector-consensus.js:192-195",
+   "problem": "Kế hoạch LNST 2026 của ĐHĐCĐ hiển thị cạnh dự phóng đã lỗi thời so với kết quả 9T/2026: HII kế hoạch 72 vs 9T 281 (390%); AAA 347 vs 503 (145%); NTP 720 vs 1.022 (142%); TDP 96 vs 89 (93%). Dự phóng CTCK lnst26f = null và pe_fwd = null cả 11 mã (n_lnst = 0) nên chart P/E forward rỗng, chỉ còn P/E TTM đang dựa trên kỳ lợi nhuận đỉnh (Q2/2026 1.435 tỷ).",
+   "evidence": "consensus-plastic.js plan_lnst26; plastic-financials.json npat_parent 2026Q1-Q3",
+   "fix": "Ghi chú cạnh cột kế hoạch \"kế hoạch lập đầu năm, 9T đã đạt X%\"; ẩn/ghi \"chưa có dự phóng\" cho chart P/E forward thay vì để trống.",
+   "files": [
+    "Nhua/app/sector-consensus.js",
+    "data/consensus-plastic.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "NH-12",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/valuation-backtest/plastic.json snapshot, evidence, data_quality; scripts/cycle_configs/plastic.py rổ 11 mã",
+   "problem": "P/E tổng hợp 8,31x ở percentile 0 (vùng rẻ nhất) nhưng bằng chứng \"Insufficient Evidence\": chỉ 49 tháng sau warm-up (cần >=120), mỗi tín hiệu T1-T4 chỉ 1 sự kiện, 0 điểm OOS, thiên lệch sống sót chưa đo (delisted []), 10/109 tháng rổ thanh khoản <4 mã, top1 (NTP) 32% (max 41%). P/E thấp phát sinh khi LNST TTM đang phình do cú sốc giá hạt/lãi tồn kho (TTM Σ mẹ 4.077 vs 3.138 năm trước, +30%). Chiến lược val/val_cycle đều \"không cải thiện so với buy&hold\" (CAGR 8,2% vs 13,4%).",
+   "evidence": "valuation-backtest plastic.json snapshot.pe 8,3067 pe_pct 0 reliability insufficient; evidence.reasons; sample_attrition.warmup_ok_months 49; strategy.metrics",
+   "fix": "Giữ nguyên; thêm câu đọc cạnh snapshot: \"P/E thấp ở đỉnh LNST chu kỳ chi phí không phải tín hiệu rẻ; dùng P/B (1,42x, P30)\". Số liệu đã có.",
+   "files": [
+    "Nhua/app/valuation-backtest.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "NH-13",
+   "severity": "P1",
+   "category": "integration",
+   "location": "Nhua/app/plastic-config.js:46 (chNhCostVN) vs data/plastic-financials.json",
+   "problem": "Cơ cấu chi phí \"Nguyên vật liệu 76%\" gõ cứng, không ghi năm/mẫu/mẫu số (tổng chi phí hay doanh thu), tổng 101%; không đối chiếu được với BCTC: giá vốn/doanh thu cộng gộp 11 mã ~83% (biên gộp 17,0%), BMP biên gộp 40-47% nghĩa NVL không thể 76% giá vốn ở mọi nhóm. Biến quyết định cho cả chuỗi nhưng không truy được.",
+   "evidence": "plastic-config.js:46 items [76, 9, 8, 3, 5]; plastic-financials.json gross/revenue Q3/2026 BMP 40,3%, NTP 30,4%, AAA 17,4%, TDP 8,2%",
+   "fix": "Ghi năm, mẫu số và nhóm; hoặc thay bằng số suy từ nh-fin-cost. Kiểm tra nguồn.",
+   "files": [
+    "Nhua/app/plastic-config.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "NH-14",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Nhua/app/plastic-config.js:37-39, 33-35; Nhua/index.html:316 (footer)",
+   "problem": "KPI \"Tái chế bắt buộc 22% / 15%\" ghi nguồn \"NĐ 05/2025 từ 06/01/2025\" trong khi module chính sách 1.2 ghi NĐ 110/2026 (hiệu lực 25/05/2026) \"giữ tỷ lệ\"; chNhChain cũng cite NĐ 05/2025. Footer \"cập nhật 26/11/2026\" cũ hơn dữ liệu giá (02/12), tài chính (10/12), chu kỳ (10/12). 10T hải quan: số tháng 11 đã có trong cycle (vol 907 nghìn tấn, 1.435,8 triệu USD, giá 1,582) nhưng các chart/KPI/chủ đề nóng/policy 1.1 vẫn dùng 10T (giá 1.445 vs 1.456 USD/tấn khi gộp 11T).",
+   "evidence": "plastic-policy.js module 1.2 vs plastic-config.js:37; vn_resin_import_usd.json 2026-11 1435,757",
+   "fix": "Đồng bộ nhãn nguồn KPI với module 1.2; cập nhật footer theo ngày dữ liệu; gom số 1.445/10T vào một hằng số dùng chung.",
+   "files": [
+    "Nhua/app/plastic-config.js",
+    "Nhua/index.html",
+    "data/plastic-policy.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "NH-15",
+   "severity": "P2",
+   "category": "viz",
+   "location": "Nhua/app/plastic-config.js:46, 84, 86",
+   "problem": "Tổng cơ cấu không bằng 100%: chNhExportMix 95% (26+18+16+9+6+5+4+4+2+2+2+1), chNhCostVN 101%, chNhPipeShare 99,2%, chNhResinType 100,1%. Người xem thấy thanh/ donut không khớp 100%.",
+   "evidence": "plastic-config.js items",
+   "fix": "Thêm mục \"Khác\"/làm tròn có ghi chú; nếu nguồn rời rạc thì ghi \"tổng không bằng 100% do làm tròn/ nhóm khác\".",
+   "files": [
+    "Nhua/app/plastic-config.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "NH-16",
+   "severity": "P2",
+   "category": "integration",
+   "location": "data/cycle/plastic.json views.build/pack/additive op",
+   "problem": "Ba phân ngành dùng cùng một chuỗi vận hành nên pha trùng nhau từng tháng (g3, pha giống hệt ở cả 4 view); khác biệt giữa view chỉ ở BCTC và rổ giá. Người đọc dễ hiểu \"Xây dựng Mở rộng, Bao bì Mở rộng\" là bằng chứng độc lập. phase_note đã khai nhưng cần hiển thị gần pha.",
+   "evidence": "views.*.op.rows cùng g3 và phase (vd 2026-11 6,8% expansion ở cả 4 view)",
+   "fix": "Hiển thị phase_note cạnh pha các phân ngành; xem xét dùng pha lợi nhuận riêng (fin[].phase) cho phân ngành.",
+   "files": [
+    "Nhua/app/sector-cycle.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "NH-17",
+   "severity": "P2",
+   "category": "quant",
+   "location": "data/cycle/plastic-research.json phase_backtest, survivorship, sensitivity",
+   "problem": "Backtest theo pha: nhiều ô \"insufficient\" (contraction 11 quan sát < 12); survivorship \"chưa có mã hủy niêm yết\"; sensitivity no_covid = null; rổ 11 mã gồm mã vốn hóa rất nhỏ (HCD 276 tỷ, PLP 244 tỷ, HII 558 tỷ); không free-float PIT.",
+   "evidence": "plastic-research.json survivorship.rows []; sensitivity {no_covid: null}; consensus mcap",
+   "fix": "Đã nêu trong ghi chú dữ liệu; thêm cảnh báo hiển thị ở s5.",
+   "files": [
+    "Nhua/app/sector-cycle.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "NH-18",
+   "severity": "P2",
+   "category": "integration",
+   "location": "Nhua/app/peer-valuation.js:31-84 (PROFILES); data/company-comparison.json",
+   "problem": "Peer valuation của Nhựa chạy 4 chart mặc định chung (pb_roe, gm_roe, yield, pe_evcf), PROFILES không có khóa nhựa (đã có Dệt may, Thép, Điện...). Không có chỉ tiêu hàng tồn kho/DIO, vốn lưu động, hay P/E trừ tiền ròng dù độ trễ tồn kho là cơ chế chính. company-comparison chỉ có 9 mã (thiếu HII, PLP) trong khi các tab khác 11 mã.",
+   "evidence": "grep PLASTIC_FIN peer-valuation.js = 0; company-comparison sector plastic 9 mã",
+   "fix": "Thêm PLASTIC_FIN profile (dio, ndebitda, pb_med, pe_ev) dùng số có sẵn; bổ sung HII, PLP.",
+   "files": [
+    "Nhua/app/peer-valuation.js",
+    "data/company-comparison.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "NH-19",
+   "severity": "P2",
+   "category": "viz",
+   "location": "Nhua/app/pkg-frame.js:21 (ROUTES)",
+   "problem": "ROUTES không có mt15 (Chu kỳ ngành thêm bởi sector-cycle.js, không qua ROUTES) và bảng nhãn thanh tab ở index.html chỉ có 3 nút (mt1, mt2, mt7), mt14/mt15 phụ thuộc script thêm: nếu script lỗi tab biến mất không báo.",
+   "evidence": "index.html:114-118; sector-cycle.js:1078-1083",
+   "fix": "Chưa xác minh bằng trình duyệt; kiểm tra thủ công.",
+   "files": [
+    "Nhua/app/pkg-frame.js"
+   ],
+   "auto_fixable": false
+  }
+ ],
+ "content_candidates": [
+  {
+   "location": "Nhua/index.html:296-298 (nh-t1)",
+   "reason": "Lặp số đã có trong chNhImport/method (8,0 triệu tấn, 11,55 tỷ USD, 1.445 USD/tấn) và policy 1.1",
+   "action": "giữ dòng Long Sơn, bỏ lặp số nhập khẩu"
+  },
+  {
+   "location": "Nhua/index.html:302-306 (nh-t2)",
+   "reason": "Lặp KPI spk-ex (6,94 tỷ, +12,7%) và chNhSPC (49,6%, 1,5 tỷ USD)",
+   "action": "chỉ giữ thuế Mỹ/Trung Quốc; bỏ lặp số"
+  },
+  {
+   "location": "data/plastic-policy.js insight 1.1, 3.2",
+   "reason": "Insight dài lặp số đã có trong viz (22%, 15%, 10%; 1.445; 50.000 đ/kg)",
+   "action": "rút gọn chữ, giữ viz"
+  },
+  {
+   "location": "plastic-config.js:33-39 KPI spk-law1..3",
+   "reason": "Ba ô KPI chữ không có chuỗi, trùng nội dung module policy 1.1-1.2",
+   "action": "giữ ô, đổi nhãn nguồn cho khớp (NH-14)"
+  }
+ ],
+ "review_list": [
+  "chNhResinType, chNhPerCap, chNhCagr, chNhUseWorld, chNhPackRegion, chNhPackUse, chNhBuildCagr, chNhMixVN, chNhPackVN: cơ cấu tĩnh từ OECD/Plastics Europe/Precedence/Grand View/Oxford Economics, chưa kiểm nguồn gốc từng số; ghi review, giữ nguyên",
+  "chNhMachine (70% Trung Quốc) và chNhSPC (49,6% sàn SPC): số tĩnh từ ITC/USITC, không có file nguồn trong repo",
+  "chNhBag: tăng bình quân 2016-2024 EU 4,0%, Nhật 5,3%, Mỹ 17,6%/năm trong method không có chuỗi gốc",
+  "nh-t1: \"mức tự chủ sau Long Sơn ~35%\" tính từ 2,7 + 1,4 triệu tấn; không có bảng gốc",
+  "Tài chính ngành nh-fin-*: 21 chart dùng chung IndustryFin; chưa kiểm từng công thức (ROIC, vốn đầu tư) ngoài EBIT/EBITDA định nghĩa ở industry-fin.js:22-23",
+  "plastic-financials.json checks.cf_year_mismatch (BMP 2019: tổng quý 902,5 vs năm 963,8; NTP 2022 -771,9 vs -115,9; DNP 2022 -794,7 vs -313,5): sai khác CFO quý và năm ảnh hưởng nh-fin-funding/conversion, chưa rõ nguyên nhân",
+  "Hệ số p_adj = 0 ở nhiều cặp validation: có thể là làm tròn; chưa kiểm tính toán gốc",
+  "Cách đóng góp DNP (nước sạch), AAA/HII (thương mại hạt), HCD (thép) vào \"toàn ngành\": hỗn hợp, đã khai trong notes, chưa đánh giá mức lệch",
+  "sector-assessment/catalyst-board: không có dữ liệu nên chưa đánh giá thiết kế"
+ ],
+ "limitations": [
+  "Audit tĩnh: không mở trình duyệt, không xác minh trục, dual-axis, tooltip, ngày lệch hay sub-tab Định giá (do script peer-valuation.js thêm lúc chạy).",
+  "Không tải dữ liệu mới, không kiểm chứng số tĩnh gõ cứng với nguồn gốc ngoài repo (Hải quan PDF, OECD, Bloomberg, EY, NĐ).",
+  "Chưa đọc hết toàn bộ plastic-vc.js (sơ đồ chuỗi giá trị), plastic-news.js, catalyst-board.js và các CSS.",
+  "Quy đổi CNY sang USD chỉ dùng để so sánh thô; số liệu so sánh trong NH-08 chỉ dùng CNY/tấn nội bộ.",
+  "Số liệu cross-tab Brent Dầu khí lấy từ data/oil/refinery/refinery_crude_benchmarks.json (Pink Sheet) trong cùng worktree."
+ ],
+ "scorecard_before": {
+  "total": 52,
+  "data_consistency": {
+   "score": 12,
+   "max": 20,
+   "why": "Brent/PPI cycle khớp tuyệt đối với chart (142/142 tháng); nhập khẩu suy ra khớp Hải quan <=0,3%. Trừ điểm: 3 định nghĩa LNST (hợp nhất/mẹ/Stock Analysis) mà DNP chênh 66%; Brent lệch Dầu khí 15-17 USD; cờ cú sốc 2026 sai số; tổng cơ cấu 95-101%; hardcode 10T/footer cũ; KPI spk-im thiếu"
+  },
+  "economic_logic": {
+   "score": 12,
+   "max": 20,
+   "why": "Khung \"người nhận giá, độ trễ tồn kho, spread proxy\" đúng đặc thù và tự khai giới hạn (không có giá bán); validation xác nhận giá hạt -> biên (r -0,78 đến -0,81). Trừ điểm: pha gán bằng khối lượng nhập mà 0/12 cặp có ý nghĩa; Long Sơn/tích trữ chưa tách; cờ cú sốc không khớp số"
+  },
+  "investment_insight": {
+   "score": 10,
+   "max": 20,
+   "why": "Trang mô tả tốt (chuỗi, chính sách, xuất khẩu) nhưng chưa nối sang LNST: Đánh giá ngành rỗng, không catalyst có ngày, không chart tồn kho/độ trễ chuyển giá, forecast không phân biệt thực tế 2026"
+  },
+  "integration": {
+   "score": 8,
+   "max": 20,
+   "why": "Chỉ 2/8 chỉ báo chu kỳ (brent, us_resin_ppi) có chart gốc cùng chuỗi; resin_import_vol/price chỉ có chart năm khác tần suất; 5/8 (iip, pvc, pp, hdpe và giá nhập tháng) không chart gốc; pha khối lượng đối nghịch pha lợi nhuận quý"
+  },
+  "quant": {
+   "score": 5,
+   "max": 10,
+   "why": "Phương pháp tốt (known dates, HAC, Holm, bootstrap khối, độ nhạy x0,5/x2, vùng chết MAD); nhưng 0/25 npat, n=27 quý/2 cú sốc, 19/75 mẫu nhỏ, backtest insufficient, thiên lệch sống sót chưa đo, rổ vốn hóa nhỏ"
+  },
+  "viz": {
+   "score": 3,
+   "max": 5,
+   "why": "Layout đồng nhất, bảng chi tiết, nhãn nguồn; trừ điểm: cột 10T cạnh cột năm, tổng không bằng 100%, KPI trống"
+  },
+  "crosstab": {
+   "score": 2,
+   "max": 5,
+   "why": "Brent khác Dầu khí; PPI/Brent có ở Bức tranh nhưng không nối sang biên gộp trong Tài chính ngành; Long Sơn ở Chủ đề nóng không nối sang chỉ báo nhập khẩu"
+  }
+ }
+}

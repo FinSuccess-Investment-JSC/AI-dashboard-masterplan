@@ -140,8 +140,24 @@ if(sugar&&src.sugar_monthly?.records?.length){
  const cl=v=>v/2.20462*100;const kpi=document.getElementById('spk-world').closest('.kpi');kpi.querySelector('.value').textContent=fmt(cl(rs.at(-1).value),1);kpi.querySelector('.label').textContent='Giá đường thế giới T'+(+rs.at(-1).date.slice(5,7))+'/'+rs.at(-1).date.slice(0,4);kpi.querySelector('.sub').textContent='US cent/lb · '+rs.at(-1).date.slice(0,7)+' · World Bank';kpi.querySelector('.delta').textContent='Bình quân tháng mới nhất';document.getElementById('spk-world').replaceChildren();sparkline('spk-world',rs.slice(-8).map(r=>cl(r.value)),'#2938A8');
  const cycle=document.querySelector('[data-block-id="sugar-02"] p'),all=s.records,L=all.at(-1),ym=r=>'T'+(+r.date.slice(5,7))+'/'+r.date.slice(0,4);
  const pk=all.filter(r=>r.date>='2023').reduce((a,r)=>r.value>a.value?r:a),tr=all.filter(r=>r.date>pk.date).reduce((a,r)=>r.value<a.value?r:a);
- const pct=(a,b)=>Math.round((a/b-1)*100),stockTxt=document.querySelector('#spk-stock')?.closest('.kpi')?.querySelector('.value')?.textContent;
- cycle.innerHTML='Giá thế giới (World Bank) '+ym(L)+' <b>'+fmt(cl(L.value),1)+' cent/lb</b>: '+(L.value>tr.value?'<b>+'+pct(L.value,tr.value)+'%</b> từ đáy '+fmt(cl(tr.value),1)+' ('+ym(tr)+')':'đang ở đáy chu kỳ')+', vẫn thấp hơn đỉnh '+fmt(cl(pk.value),1)+' ('+ym(pk)+') '+Math.abs(pct(L.value,pk.value))+'%. Trong nước dư cung: tồn kho cuối vụ 25/26 '+(stockTxt||'—')+' tấn (USDA), cao nhất 16 vụ. Giá thế giới hồi làm đường nhập đắt lên, đỡ giá trong nước; tồn kho cao giới hạn đà tăng.';
+ const pct=(a,b)=>Math.round((a/b-1)*100);
+ // Cân đối Việt Nam: lấy từ USDA PSD sống (cùng nguồn với chStocks/chImports), không nhập tay. Niên vụ hiển thị = năm dương lịch trước (25/26 trong 2026).
+ const vb=src.sugar_vn_balance?.records||[],VY=vb.find(r=>r.market_year===new Date().getFullYear()-1)||vb.at(-1),VP=VY&&vb.find(r=>r.market_year===VY.market_year-1);
+ const mys=r=>String(r.market_year).slice(2)+'/'+String(r.market_year+1).slice(2),stu=r=>r.end_stock/r.consumption*100;
+ let vnTxt='Chưa có số cân đối Việt Nam từ USDA PSD.';
+ if(VY&&VP&&[VY.end_stock,VY.consumption,VP.end_stock,VP.consumption].every(Number.isFinite)){
+  const kp=(id,sub)=>document.getElementById(id)?.closest('.kpi'),up=(id,label,value,cur,prev,tail,vals,col)=>{const k=kp(id);if(!k||!Number.isFinite(cur)||!Number.isFinite(prev)||!prev)return;
+   if(label)k.querySelector('.label').textContent=label;k.querySelector('.value').textContent=value;const d=(cur/prev-1)*100;k.querySelector('.delta').textContent=(d>=0?'▲ ':'▼ ')+Math.abs(d).toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+'% so vụ trước';
+   const sub=k.querySelector('.sub');if(tail&&sub?.lastChild?.nodeType===3)sub.lastChild.textContent=tail;
+   const sp=document.getElementById(id);if(sp&&window.sparkline){sp.replaceChildren();window.sparkline(id,vals,col)}};
+  const hist=f=>vb.filter(r=>r.market_year<=VY.market_year).slice(-8).map(f);
+  up('spk-stock','Tồn kho cuối vụ '+mys(VY),fmt(VY.end_stock,0)+'k',VY.end_stock,VP.end_stock,', tồn/tiêu thụ '+fmt(stu(VY),1)+'% (vụ trước '+fmt(stu(VP),1)+'%)',hist(r=>r.end_stock),'#2938A8');
+  up('spk-prod','Sản lượng đường '+mys(VY),fmt(VY.production/1000,2)+'tr',VY.production,VP.production,null,hist(r=>r.production),'#2938A8');
+  up('spk-imp','Nhập khẩu đường '+mys(VY),fmt(VY.imports,0)+'k',VY.imports,VP.imports,null,hist(r=>r.imports),'#2938A8');
+  vnTxt='Tồn kho cuối vụ '+mys(VY)+' <b>'+fmt(VY.end_stock,0)+' nghìn tấn</b> ('+fmt(stu(VY),1)+'% tiêu thụ nội địa; '+mys(VP)+': '+fmt(stu(VP),1)+'%) nên áp lực dư cung '+(stu(VY)<stu(VP)?'nhẹ hơn':'nặng hơn')+' vụ trước; chưa có chuỗi giá nội địa liên tục để kiểm truyền dẫn từ giá thế giới.';
+ }
+ cycle.innerHTML='Giá thế giới (World Bank) '+ym(L)+' <b>'+fmt(cl(L.value),1)+' cent/lb</b>'+(L.value>tr.value?', <b>+'+pct(L.value,tr.value)+'%</b> từ đáy '+fmt(cl(tr.value),1)+' ('+ym(tr)+')':' ở đáy chu kỳ')+', '+(L.value<pk.value?'thấp hơn':'cao hơn')+' đỉnh '+fmt(cl(pk.value),1)+' ('+ym(pk)+') '+Math.abs(pct(L.value,pk.value))+'%. '+vnTxt;
+ const note02=cycle.parentElement?.querySelector('.note');if(note02)note02.textContent='Tính tự động từ World Bank và USDA PSD trong dữ liệu trang';
  const old=document.querySelector('.hero .insight');if(old){const details=make('details','summary-archive'),summary=make('summary','','Bản phân tích AI lưu 17/08/2026');details.append(summary);old.before(details);details.append(old);old.classList.remove('insight');const fresh=make('div','insight','Đọc nhanh từ dữ liệu: Giá đường World Bank bình quân '+rs.at(-1).date.slice(0,7)+' là '+fmt(rs.at(-1).value)+' USD/kg. Futures No.11 có chuỗi ngày riêng ở tab Giá–Chi phí–Margin. Cân đối Việt Nam vẫn theo niên vụ USDA; cần đọc kỳ ước tính và tồn kho cùng giá nhập quy đổi trước khi kết luận biên lợi nhuận.');Object.assign(fresh.dataset,{updateKind:"ai",cadence:"on-data-change",inputOwner:"rule-based"});details.before(fresh)}
  const monitor=document.querySelector('.monitor-item');if(monitor){monitor.querySelector('strong').textContent=fmt(cl(rs.at(-1).value),1)+' cent/lb';monitor.querySelector('a').textContent='World Bank · tháng '+rs.at(-1).date.slice(0,7)}
 }
@@ -210,8 +226,8 @@ else{
   if(gap)c.append(make('div','source-note data-gap',gap));
   const row=make('div','source-note');row.append('Nguồn: ');refs.forEach(([t,u],i)=>{if(i)row.append(' · ');const a=make('a','',t);a.href=u;a.target='_blank';a.rel='noopener';row.append(a)});c.append(row)};
  // Cung–cầu thế giới (USDA PSD) các niên vụ trước + dự báo cán cân 2026/27 của các tổ chức, chung một card.
- const FC=[['Czarnikow (11/06)',-0.1],['ISO (01/09)',-0.2],['Covrig (03/08)',-0.3],['StoneX (28/07)',-1.7],['Green Pool (27/08)',-3.2]];
- const FCREF=[['Barchart 02/09/2026','https://www.barchart.com/story/news/4405309/sugar-prices-supported-by-expectations-of-a-global-deficit'],['Barchart 31/08/2026','https://www.barchart.com/story/news/4359559/global-supply-fears-underpin-sugar-prices']];
+ const FC=[['Czarnikow (11/06)',-0.1],['ISO (11/2026)',-1.0],['Covrig (03/08)',-0.3],['StoneX (28/07)',-1.7],['Green Pool (27/11)',-6.9]];
+ const FCREF=[['Barchart 02/09/2026','https://www.barchart.com/story/news/4405309/sugar-prices-supported-by-expectations-of-a-global-deficit'],['ChiniMandi 27/11/2026 (Green Pool)','https://www.chinimandi.com/green-pool-cuts-2026-27-global-sugar-production-forecast-to-187-8-million-mtrv/'],['ChiniMandi 26/11/2026 (ISO)','https://www.chinimandi.com/global-sugar-prices-rise-on-lower-indian-production-outlook-and-weather-concerns/'],['Barchart 31/08/2026','https://www.barchart.com/story/news/4359559/global-supply-fears-underpin-sugar-prices']];
  if(sh?.records?.[0]?.use_total!=null){
   const c=card('sugar-11','Cung – cầu đường thế giới và dự báo niên vụ 2026/27','Triệu tấn, giá trị thô · USDA PSD từ 2010/11; dự báo của các tổ chức đặt ở cuối','periodic','semiannual');world.append(c);c.style.gridColumn='1 / -1';
   const rs=sh.records.filter(r=>r.market_year>=2010),my=r=>r.market_year+'/'+String(r.market_year+1).slice(2)+(r.market_year>=2025?'*':'');

@@ -97,7 +97,9 @@ def test_op_matches_source():
 
 def test_outliers_excluded_and_documented():
     txn = ind('txn')
-    assert '2023-09' not in txn and '2024-09' not in txn and all(p >= '2021-09' for p in txn)
+    assert all(p >= '2021-09' for p in txn)
+    # 11/12/2026: Q3/2023, Q3/2024 (141.363) và Q3/2026 (92.004) bổ sung từ moc_quarterly; Q3/2024 bản WiData 121.000 là số trùng Q3/2023.
+    assert txn['2023-09']['v'] == 121000 and txn['2024-09']['v'] == 141363 and txn['2026-09']['v'] == 92004
     assert max(raw('re_permit_q')) < '2026Q2' if 're_permit_q' else True
     notes = ' '.join(D['data_quality']['notes'])
     assert '121.000' in notes and '103.205' in notes
@@ -137,3 +139,20 @@ def test_fin_matches_financials():
         i = per.index(q)
         assert abs(row['revenue'] - sum(FIN['data'][t]['revenue'][i] for t in TICK)) < 1.0
         assert abs(row['npat'] - sum(FIN['data'][t]['npat_parent'][i] for t in TICK)) < 1.0
+
+
+def test_source_chart_ids_exist_in_page():
+    """Mỗi source_chart.el / block phải có trong index.html, hoặc là chart dựng động (re-finance.js)."""
+    html = (ROOT / 'Bat-dong-san/index.html').read_text(encoding='utf-8')
+    js = (ROOT / 'Bat-dong-san/app/re-finance.js').read_text(encoding='utf-8')
+    cfg = (ROOT / 'scripts/cycle_configs/re.py').read_text(encoding='utf-8')
+    for el in ('chMocTx', 'chBondIssuance', 'chGdpRe', 'chBondLate'):
+        assert f'id="{el}"' in html, el
+        assert f"'el': '{el}'" in cfg, el
+    for card in ('re-fin-advance',):
+        assert f"card('{card}'" in js and f"'block': '{card}'" in cfg
+
+
+def test_fin_exceptions_cover_kdh_tch():
+    cfg = (ROOT / 'scripts/cycle_configs/re.py').read_text(encoding='utf-8')
+    assert "'KDH':" in cfg and "'TCH':" in cfg

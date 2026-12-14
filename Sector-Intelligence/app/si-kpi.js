@@ -20,8 +20,8 @@
     out.push(['Ngành đủ điều kiện', pool + '/' + SI.sectors.length, '', 'theo bộ lọc hiện tại']);
     if (es.length) {
       const top = best(es), low = best(es, -1), up = es.filter(x => x[1] > 0).length;
-      out.push([`Dẫn đầu ${win()}W`, nm(top[0]), sg(top[1]) + ' đ.%', `so với ${esc(SI.benchName())}`]);
-      out.push([`Yếu nhất ${win()}W`, nm(low[0]), sg(low[1]) + ' đ.%', `so với ${esc(SI.benchName())}`]);
+      out.push([`Dẫn đầu ${win()}W`, nm(top[0]), sg(top[1]) + '%', `so với ${esc(SI.benchName())}`, 'Relative return = ' + 'tỷ số (1+lợi suất ngành)/(1+lợi suất benchmark) − 1, không phải hiệu điểm %. Hạng: ' + SI.rankTag('win')]);
+      out.push([`Yếu nhất ${win()}W`, nm(low[0]), sg(low[1]) + '%', `so với ${esc(SI.benchName())}`, 'Relative return = ' + 'tỷ số (1+lợi suất ngành)/(1+lợi suất benchmark) − 1, không phải hiệu điểm %. Hạng: ' + SI.rankTag('win')]);
       out.push([`Vượt ${esc(SI.benchName())} ${win()}W`, nf(up / es.length * 100, 0) + '%', '', `${up}/${es.length} ngành`]);
     }
     const m = SI.weekMeta(T()); out.push(['Tuần mới nhất', weekShort(), '', m && m.start ? esc(m.start) : '']);
@@ -29,12 +29,12 @@
   };
   SI.kpis.rs = () => {
     const out = [], rs = SI.ser('rs_score'), es = rs ? entries(rs) : [];
-    if (es.length) { const top = best(es); out.push(['RS score cao nhất', nm(top[0]), nf(top[1], 0), '0–100, tuần ' + weekShort()]); }
+    if (es.length) { const top = best(es); out.push(['Điểm RS tổ hợp cao nhất', nm(top[0]), nf(top[1], 0), '0–100, tuần ' + weekShort(), 'Điểm RS tổ hợp (rs_score): percentile liên ngành của relative return 4/13/26/52W, trọng số 0,25/0,35/0,25/0,15, cố định so VN-Index; không đổi theo bộ lọc benchmark/cửa sổ nên có thể khác hạng relative return. ' + SI.rankTag('score')]); }
     const mv = (SI.rankMove(13) || []).filter(x => isNum(x.move));
     if (mv.length) { const u = mv.slice().sort((a, b) => b.move - a.move)[0], d = mv.slice().sort((a, b) => a.move - b.move)[0];
       out.push(['Leo hạng mạnh nhất 13W', nm(u.key), (u.move > 0 ? '+' : '') + u.move + ' bậc', `hạng ${u.now}`]);
       out.push(['Tụt hạng mạnh nhất 13W', nm(d.key), (d.move > 0 ? '+' : '') + d.move + ' bậc', `hạng ${d.now}`]); }
-    const r = relPts(), re = r ? entries(r) : []; if (re.length > 1) out.push([`Biên độ ${win()}W`, nf(best(re)[1] - best(re, -1)[1], 1) + ' đ.%', '', 'ngành mạnh nhất trừ yếu nhất']);
+    const r = relPts(), re = r ? entries(r) : []; if (re.length > 1) out.push([`Biên độ ${win()}W`, nf(best(re)[1] - best(re, -1)[1], 1) + ' đ.%', '', 'ngành mạnh nhất trừ yếu nhất', 'Chênh lệch hai relative return (điểm %). Hạng: ' + SI.rankTag('win')]);
     return out;
   };
   SI.kpis.mf = () => {
@@ -58,11 +58,12 @@
     const es = a40 ? entries(a40) : []; if (es.length) { const u = best(es), d = best(es, -1); out.push(['Ngành rộng nhất (MA40)', nm(u[0]), nf(u[1], 0) + '%', '']); out.push(['Ngành hẹp nhất (MA40)', nm(d[0]), nf(d[1], 0) + '%', '']); }
     return out;
   };
+  const PE_NOTE = 'P/E điều hòa EW (mã P/E>0), chưa PIT (P/E vendor, free-float hiện tại); percentile 260 tuần gồm tuần hiện tại. Có thể lệch với tab Định giá của từng ngành (P/E tổng hợp theo vốn hóa, PIT).';
   SI.kpis.fv = () => {
     const out = [], V = D && D.valuation, pe = V && V.pe; if (!pe) return out;
     const es = entries(pe).filter(x => x[1] > 0), srt = es.slice().sort((a, b) => a[1] - b[1]);
-    if (srt.length) { const med = srt[Math.floor(srt.length / 2)][1]; out.push(['P/E trung vị các ngành', nf(med, 1) + ' lần', '', srt.length + ' ngành có P/E']); out.push(['P/E thấp nhất', nm(srt[0][0]), nf(srt[0][1], 1) + ' lần', '']); out.push(['P/E cao nhất', nm(srt[srt.length - 1][0]), nf(srt[srt.length - 1][1], 1) + ' lần', '']); }
-    const pp = V.pct_pe ? SI.pct100Of(V.pct_pe) : null, pe2 = pp ? entries(pp) : []; if (pe2.length) { const d = best(pe2, -1); out.push(['Rẻ nhất so với lịch sử', nm(d[0]), 'P' + nf(d[1], 0), 'phân vị P/E']); }
+    if (srt.length) { const med = srt[Math.floor(srt.length / 2)][1]; out.push(['P/E trung vị các ngành', nf(med, 1) + ' lần', '', srt.length + ' ngành · P/E điều hòa EW, chưa PIT', PE_NOTE]); out.push(['P/E thấp nhất', nm(srt[0][0]), nf(srt[0][1], 1) + ' lần', '']); out.push(['P/E cao nhất', nm(srt[srt.length - 1][0]), nf(srt[srt.length - 1][1], 1) + ' lần', '']); }
+    const pp = V.pct_pe ? SI.pct100Of(V.pct_pe) : null, pe2 = pp ? entries(pp) : []; if (pe2.length) { const d = best(pe2, -1); out.push(['Rẻ nhất so với lịch sử', nm(d[0]), 'P' + nf(d[1], 0), 'phân vị P/E 260 tuần, chưa PIT', PE_NOTE]); }
     return out;
   };
   SI.kpis.bt = () => {
@@ -78,5 +79,5 @@
   const sgn = d => /^\s*\+/.test(d) ? 'up' : /^\s*[-−–]/.test(d) ? 'dn' : '';
   SI.kpiHtml = tab => { let k = []; try { k = (SI.kpis[tab] ? SI.kpis[tab]() : []).slice(0, 5); } catch (e) { console.error('[SI] kpi ' + tab, e); }
     if (!k.length) return '';
-    return `<div class="tr-recap si-kpis" style="grid-template-columns:repeat(${Math.min(k.length, 5)},minmax(0,1fr))" aria-label="Chỉ số nhanh">${k.map(([l, v, d, s]) => `<button type="button" class="tr-tile" tabindex="-1"><span class="tr-k">${l}</span><span class="tr-v">${v}</span><span class="tr-s">${d ? `<span class="${sgn(d)}">${d}</span>` : ''}${d && s ? ' · ' : ''}${s || ''}</span></button>`).join('')}</div>`; };
+    return `<div class="tr-recap si-kpis" style="grid-template-columns:repeat(${Math.min(k.length, 5)},minmax(0,1fr))" aria-label="Chỉ số nhanh">${k.map(([l, v, d, s, ti]) => `<button type="button" class="tr-tile" tabindex="-1"${ti ? ` title="${esc(ti)}"` : ''}><span class="tr-k">${l}</span><span class="tr-v">${v}</span><span class="tr-s">${d ? `<span class="${sgn(d)}">${d}</span>` : ''}${d && s ? ' · ' : ''}${s || ''}</span></button>`).join('')}</div>`; };
 })();

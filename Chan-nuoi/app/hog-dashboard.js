@@ -214,7 +214,7 @@ function poultry() {
   srcLine('chPoultry', obsSrc(rs), pLab(rs.at(-1).period), 'Chỉ báo cung protein thay thế (NSO), không đo sức mua.');
 }
 /* ---------- 4b. Chart vẽ tại chỗ thay thẻ dẫn (30/11/2026, người dùng: "đưa dữ liệu ra chứ đừng nối link") ---------- */
-// Đợt ASF 2025 đi vào ngành: tổng đàn % so cùng kỳ (NSO) và giá heo hơi % so cùng kỳ (WiData, bình quân tháng) trên cùng trục %.
+// Đợt ASF 2025 đi vào ngành: tổng đàn % so cùng kỳ (NSO) và giá heo hơi % so cùng kỳ (WiData, giá phiên cuối tháng) trên cùng trục %.
 function asfImpact() {
   const id = 'chAsf'; if (!$(id)) return;
   const herdM = Object.fromEntries(obs('herd_pig_yoy').map(o => [o.period, o.value]));
@@ -222,10 +222,10 @@ function asfImpact() {
   const months = []; for (let m = '2025-01'; m <= (Object.keys(hp).sort().at(-1) || '2025-12'); m = (+m.slice(5) === 12 ? (+m.slice(0, 4) + 1) + '-01' : m.slice(0, 5) + String(+m.slice(5) + 1).padStart(2, '0'))) months.push(m);
   const asf = OBS.filter(o => o.group === 'asf'), asfAt = m => asf.filter(o => o.period === m).map(o => nf(o.value, o.value % 1 ? 2 : 0) + ' ' + o.unit).join('; ');
   barLineChart(id, {categories: months.map(my), series: [{name: 'Tổng đàn heo, % so cùng kỳ', color: '#2938A8', values: months.map(m => herdM[m] ?? null)}, {name: 'Giá heo hơi, % so cùng kỳ', color: '#d1583f', kind: 'line', values: months.map(m => { const v = hpY(m); return v == null ? null : Math.round(v * 10) / 10; })}], unit: '%', digits: 1, height: 260, zeroBase: false, rotateLabels: true});
-  legend(id, [['Tổng đàn heo cuối tháng (NSO)', '#2938A8'], ['Giá heo hơi bình quân tháng (WiData)', '#d1583f']]);
+  legend(id, [['Tổng đàn heo cuối tháng (NSO)', '#2938A8'], ['Giá heo hơi cuối tháng (WiData)', '#d1583f']]);
   fillTable('tbl-asf', ['Tháng', 'Tổng đàn % so cùng kỳ', 'Giá heo hơi (nghìn đ/kg)', 'Giá heo % so cùng kỳ', 'Số liệu ASF công bố cùng kỳ'], months.slice().reverse().map(m => [my(m), herdM[m] != null ? sg(herdM[m]) + '%' : '', nf(hp[m], 1), hpY(m) == null ? '' : sg(hpY(m)) + '%', asfAt(m)]));
   const q3 = asf.find(o => o.indicator === 'asf_culled' && o.period === '2025-Q3'), fy = asf.find(o => o.indicator === 'asf_culled' && o.period === '2025-FY'), ob = asf.find(o => o.indicator === 'asf_outbreaks' && o.period === '2025-08');
-  srcLine(id, [...obsSrc(obs('herd_pig_yoy').concat(asf)), SRC.wi], my(months.at(-1)), 'Tổng đàn: NSO, % so cùng thời điểm năm trước (T9, T12/2025 NSO không công bố số cả nước → để trống). Giá heo: WiData heo hơi toàn quốc, bình quân tháng, % so cùng tháng năm trước. Số ổ dịch, heo chết/tiêu hủy theo kỳ NSO công bố ở bảng chi tiết.');
+  srcLine(id, [...obsSrc(obs('herd_pig_yoy').concat(asf)), SRC.wi], my(months.at(-1)), 'Tổng đàn: NSO, % so cùng thời điểm năm trước (T9, T12/2025 NSO không công bố số cả nước → để trống). Giá heo: WiData heo hơi toàn quốc, giá phiên cuối tháng (tháng chưa hết = phiên mới nhất đã có), % so cùng tháng năm trước. Số ổ dịch, heo chết/tiêu hủy theo kỳ NSO công bố ở bảng chi tiết.');
   const lo = Object.entries(herdM).filter(([m]) => m >= '2025-07' && m <= '2025-12').sort((a, b) => a[1] - b[1])[0];
   if (lo) insight(id, `<b>Quan sát:</b> ${ob ? 'T8/25 ' + nf(ob.value) + ' ổ dịch ' + ob.unit.replace(/^ổ dịch hiện có /, '') + ', ' : ''}${q3 ? 'quý III/2025 ' + nf(q3.value) + ' nghìn con chết, tiêu hủy' : ''}${fy ? ', cả năm ' + nf(fy.value, 2) + ' triệu con' : ''}. Tổng đàn từ +${nf(herdM['2025-06'], 1)}% (T6/25) xuống +${nf(lo[1], 1)}% (${my(lo[0])}); giá heo hơi bình quân ${nf(hp['2025-06'], 1)} → ${nf(hp['2025-10'], 1)} nghìn đ/kg (T6→T10/25) rồi ${nf(hp['2026-01'], 1)} ở T1/26. `
     + `<b>Hệ quả:</b> ASF đi vào ngành theo hai pha — lúc dịch lan, hộ bán chạy dịch làm giá giảm; vài tháng sau, đàn hụt làm giá bật lên, trại khép kín giữ được đàn (BAF, DBC) hưởng giá cao. <b>Kiểm chứng tiếp:</b> số ổ dịch mới theo tỉnh, tổng đàn và xuất chuồng quý kế tiếp.`);
@@ -270,7 +270,7 @@ function asf() {
 
 /* ---------- 6. Doanh nghiệp BAF / DBC / MML ---------- */
 const CQ = () => window.COMPANY_QUARTERLY, cqRow = s => CQ()?.companies?.find(c => c.symbol === s);
-// Giá heo tham chiếu theo quý: bình quân các tháng WiData (toàn quốc, bình quân tháng) — không phải ASP doanh nghiệp.
+// Giá heo tham chiếu theo quý: trung bình 3 giá cuối tháng WiData (toàn quốc), chỉ quý đủ 3 tháng — không phải ASP doanh nghiệp và khác chuỗi bình quân tháng của tab Chu kỳ.
 function hogQuarterRef() { const a = {}; (D.hog_monthly_wi?.points || []).forEach(([m, v]) => { const k = 'Q' + Math.ceil(+m.slice(5, 7) / 3) + '/' + m.slice(0, 4); (a[k] = a[k] || []).push(v); }); return Object.fromEntries(Object.entries(a).filter(([, v]) => v.length === 3).map(([k, v]) => [k, avg(v)])); }
 function companies() {
   const host = $('chCoView'); if (!host) return;
@@ -281,8 +281,8 @@ function companies() {
     const kpi = OBS.filter(o => o.group === 'company' && o.ticker === sym).sort((a, b) => a.period < b.period ? 1 : -1);
     if (r) {
       barLineChart('chCoView', {categories: Q, series: [{name: 'Doanh thu thuần', color: '#2938A8', values: r.revenue.slice(from).map(v => v == null ? null : v / 1000)}, {name: 'LNST', color: '#27af95', values: r.net_income.slice(from).map(v => v == null ? null : v / 1000)}], unit: 'nghìn tỷ', digits: 2, height: 240, rotateLabels: true});
-      if ($('chCoMargin')) barLineChart('chCoMargin', {categories: Q, series: [{name: sym + ' biên gộp', color: '#861C52', kind: 'line', values: r.gross_margin.slice(from)}, {name: 'Giá heo BQ quý (nghìn đ/kg, trục chung)', color: '#d1583f', kind: 'line', values: Q.map(q => ref[q] ?? null)}], unit: '', digits: 1, height: 240, zeroBase: false, rotateLabels: true});
-      fillTable('tbl-coview', ['Quý', 'Doanh thu (tỷ)', 'LN gộp biên (%)', 'LNST (tỷ)', 'Biên ròng (%)', 'Giá heo BQ quý, WiData (nghìn đ/kg)'], Q.map((q, i) => [q, nf(r.revenue[from + i]), nf(r.gross_margin[from + i], 1), nf(r.net_income[from + i]), nf(r.net_margin[from + i], 1), nf(ref[q], 1)]).reverse());
+      if ($('chCoMargin')) barLineChart('chCoMargin', {categories: Q, series: [{name: sym + ' biên gộp', color: '#861C52', kind: 'line', values: r.gross_margin.slice(from)}, {name: 'Giá heo TB 3 giá cuối tháng của quý (nghìn đ/kg, trục chung)', color: '#d1583f', kind: 'line', values: Q.map(q => ref[q] ?? null)}], unit: '', digits: 1, height: 240, zeroBase: false, rotateLabels: true});
+      fillTable('tbl-coview', ['Quý', 'Doanh thu (tỷ)', 'LN gộp biên (%)', 'LNST (tỷ)', 'Biên ròng (%)', 'Giá heo TB 3 giá cuối tháng của quý, WiData (nghìn đ/kg)'], Q.map((q, i) => [q, nf(r.revenue[from + i]), nf(r.gross_margin[from + i], 1), nf(r.net_income[from + i]), nf(r.net_margin[from + i], 1), nf(ref[q], 1)]).reverse());
     } else {
       // Mã không có trong bộ BCTC quý tự động (MML, UPCoM): vẽ từ số doanh nghiệp công bố theo quý (ưu tiên thông cáo của doanh nghiệp).
       const qOf = ind => { const m = {}; kpi.filter(o => o.indicator === ind && /^\d{4}-Q\d$/.test(o.period)).sort((a, b) => (a.status === 'thực tế công bố') - (b.status === 'thực tế công bố')).forEach(o => { m[o.period] = o; }); return m; };
@@ -292,7 +292,7 @@ function companies() {
         fillTable('tbl-coview', ['Quý', 'Doanh thu (tỷ)', 'LNST (tỷ)', 'Biên EBITDA (%)', 'Trạng thái', 'Nguồn'], qs2.map(p => [lab(p), nf(rv[p]?.value), nf(np[p]?.value), nf(em[p]?.value, 1), (rv[p] || np[p]).status, (rv[p] || np[p]).url]).reverse());
       } else { $('chCoView').innerHTML = ''; fillTable('tbl-coview', ['Quý'], []); }
       const ems = Object.keys(em).sort();
-      if ($('chCoMargin')) { if (ems.length) barLineChart('chCoMargin', {categories: ems.map(lab), series: [{name: sym + ' biên EBITDA', color: '#861C52', kind: 'line', values: ems.map(p => em[p].value)}, {name: 'Giá heo BQ quý (nghìn đ/kg, trục chung)', color: '#d1583f', kind: 'line', values: ems.map(p => ref[lab(p)] ?? null)}], unit: '', digits: 1, height: 240, zeroBase: false, rotateLabels: false}); else $('chCoMargin').innerHTML = ''; }
+      if ($('chCoMargin')) { if (ems.length) barLineChart('chCoMargin', {categories: ems.map(lab), series: [{name: sym + ' biên EBITDA', color: '#861C52', kind: 'line', values: ems.map(p => em[p].value)}, {name: 'Giá heo TB 3 giá cuối tháng của quý (nghìn đ/kg, trục chung)', color: '#d1583f', kind: 'line', values: ems.map(p => ref[lab(p)] ?? null)}], unit: '', digits: 1, height: 240, zeroBase: false, rotateLabels: false}); else $('chCoMargin').innerHTML = ''; }
     }
     // Chỉ tiêu doanh nghiệp công bố: mỗi chỉ tiêu lấy kỳ mới nhất (theo ngày công bố, rồi theo kỳ), dạng ô số; nguồn ở từng ô.
     const k = $('coKpis'); if (k) { const pick = {}; kpi.slice().sort((a, b) => ((a.published || '') + a.period) < ((b.published || '') + b.period) ? -1 : 1).forEach(o => { pick[o.indicator] = o; });
@@ -300,17 +300,46 @@ function companies() {
       const list = order.map(x => pick[x]).filter(Boolean).slice(0, 8);
       k.className = 'rf-tiles hd-cokpis'; k.innerHTML = list.map(o => `<div class="rf-tile"><small>${esc(o.label)} · ${esc(pLab(o.period))}</small><b>${esc(nf(o.value, Math.abs(o.value) < 100 && o.value % 1 ? 1 : 0) + ' ' + o.unit)}</b><span>${Number.isFinite(o.yoy_pct) ? sg(o.yoy_pct) + '% so cùng kỳ · ' : ''}<a href="${o.url}" target="_blank" rel="noopener">${esc(o.status === 'thực tế công bố' ? o.source_name : 'báo chí: ' + o.source_name)}</a></span></div>`).join(''); }
     srcLine('chCoView', r ? ['cq'] : obsSrc(kpi), r ? Q.at(-1) : (kpi[0] ? pLab(kpi[0].period) : ''), r ? 'BCTC hợp nhất quý; LNST là LNST thuộc cổ đông công ty mẹ theo data/company-quarterly.js.' : sym + ' (UPCoM) không có trong bộ BCTC quý tự động; số theo thông cáo Masan Group (LNST là NPAT trước lợi ích cổ đông thiểu số), bổ sung báo chí khi ghi rõ.');
-    if ($('chCoMargin')) srcLine('chCoMargin', r ? ['cq', 'wi'] : [...obsSrc(kpi.filter(o => o.indicator === 'co_EBITDA_margin')), SRC.wi], r ? Q.at(-1) : '', (r ? '' : 'MML: biên EBITDA theo thông cáo Masan (không công bố biên gộp cùng định nghĩa). ') + 'Giá heo tham chiếu = bình quân 3 tháng WiData (toàn quốc, bình quân tháng), không phải giá bán thực nhận của doanh nghiệp. Hai chuỗi khác đơn vị (% và nghìn đ/kg) đặt trên cùng trục số để so hướng đi.');
+    if ($('chCoMargin')) srcLine('chCoMargin', r ? ['cq', 'wi'] : [...obsSrc(kpi.filter(o => o.indicator === 'co_EBITDA_margin')), SRC.wi], r ? Q.at(-1) : '', (r ? '' : 'MML: biên EBITDA theo thông cáo Masan (không công bố biên gộp cùng định nghĩa). ') + 'Giá heo tham chiếu = trung bình 3 giá cuối tháng của quý (WiData, toàn quốc; chỉ quý đủ 3 tháng), không phải giá bán thực nhận của doanh nghiệp. Hai chuỗi khác đơn vị (% và nghìn đ/kg) đặt trên cùng trục số để so hướng đi.');
   };
   seg('chCoView', [['BAF', 'BAF'], ['DBC', 'DBC'], ['MML', 'MML']], v => { sym = v; draw(); }, 'hd-co');
   draw();
   csv('tbl-coview', () => cqRow(sym) ? ({file: 'doanh-nghiep-' + sym, 'Đơn vị': 'tỷ đồng; %', 'Phạm vi': 'BCTC hợp nhất quý', 'Nguồn': SRC.cq.join(' ')}) : ({file: 'doanh-nghiep-' + sym, 'Đơn vị': 'tỷ đồng; %', 'Phạm vi': 'số doanh nghiệp công bố theo quý (thông cáo, báo chí ghi ở cột Trạng thái)', 'Nguồn': 'xem cột Nguồn'}));
 }
 
+/* ---------- Chủ đề nóng (cn-t1): số lấy động từ dữ liệu trên trang (11/12/2026), thay snapshot 23/10 ---------- */
+// Quan sát có số (kèm kỳ) → hàm ý; thiếu dữ liệu thì giữ nguyên snapshot trong HTML. Giá heo = giá phiên cuối tháng (WiData), cùng chuỗi cn-10.
+function hotTopic() {
+  const ul = $('cnHotHog'); if (!ul) return;
+  const rs = (window.AGRI_PUBLIC?.blocks?.commodity?.series?.hog?.records || []).filter(r => Number.isFinite(r.value));
+  if (rs.length < 14) return;
+  const last = rs.at(-1), prev = rs.slice(0, -1).filter(r => r.date.slice(0, 7) < last.date.slice(0, 7)), lastM = prev.at(-1);
+  const ref = rs.slice(-13), low = ref.reduce((a, b) => (b.value < a.value ? b : a));
+  const yo = r => { const p = rs.find(x => x.date.slice(0, 7) === (+r.date.slice(0, 4) - 1) + r.date.slice(4, 7)); return p ? (r.value / p.value - 1) * 100 : null; };
+  const out = [];
+  const hogLine = `Giá heo hơi toàn quốc (WiData): ${my(lastM.date)} <b>${nf(lastM.value, 1)} nghìn đ/kg</b>`
+    + (Number.isFinite(yo(lastM)) ? `, ${sg(yo(lastM))}% so cùng kỳ` : '') + (low.date !== lastM.date ? `; thấp nhất 12 tháng ${nf(low.value, 1)} (${my(low.date)}), giá hiện tại ${sg((lastM.value / low.value - 1) * 100)}% so với đáy` : '')
+    + `; phiên ${dm(last.date)}: ${nf(last.value, 1)}.`;
+  out.push(hogLine);
+  const herd = obs('herd_pig_yoy').slice().sort((a, b) => a.period < b.period ? -1 : 1).at(-1);
+  if (herd) out.push(`Tổng đàn heo cuối ${my(herd.period)}: <b>${sg(herd.value)}%</b> so cùng kỳ (NSO ước tính).`);
+  const soy = (D.pinksheet?.series?.soymeal?.points || []).slice(-1)[0], soyP = soy && (D.pinksheet.series.soymeal.points.find(x => x[0] === (+soy[0].slice(0, 4) - 1) + soy[0].slice(4)));
+  const soyY = soy && soyP ? (soy[1] / soyP[1] - 1) * 100 : null;
+  if (soy) out.push(`Khô đậu tương (Pink Sheet) ${my(soy[0] + '-01')}: <b>${nf(soy[1], 0)} USD/tấn</b>` + (Number.isFinite(soyY) ? `, ${sg(soyY)}% so cùng kỳ` : '') + '.');
+  ul.innerHTML = out.map(x => `<li>${x}</li>`).join('');
+  const imp = $('cnHotHogImp');
+  if (imp) {
+    const up = lastM.value > low.value && low.date !== lastM.date, cost = Number.isFinite(soyY) && soyY > 0, herdUp = herd && herd.value > 0;
+    imp.innerHTML = up && cost ? `<b>Hàm ý:</b> giá bán đã hồi từ đáy nhưng chi phí đạm cao hơn cùng kỳ${herdUp ? ' và đàn lớn hơn cùng kỳ' : ''}, nên biên gộp phụ thuộc mức hồi có giữ được; kết quả từng mã khác nhau theo cơ cấu hoạt động (xem Tài chính ngành).`
+      : up ? '<b>Hàm ý:</b> giá bán đã hồi từ đáy, chi phí đạm không cao hơn cùng kỳ; kết quả từng mã khác nhau theo cơ cấu hoạt động (xem Tài chính ngành).' : '';
+  }
+  const src = $('cnHotHogSrc'); if (src) src.innerHTML = 'Nguồn: <a href="https://widata.vn/" target="_blank" rel="noopener">WiData</a> (giá heo) · <a href="https://www.nso.gov.vn/category/nong-lam-nghiep-va-thuy-san/" target="_blank" rel="noopener">Cục Thống kê (NSO)</a> (tổng đàn) · <a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">World Bank Pink Sheet</a> (khô đậu). Số tự tính từ dữ liệu trên trang, cùng chuỗi các chart ở Bức tranh ngành.';
+}
+
 function run() {
   // 08/12/2026: bỏ cn-h3, cn-h4 (bản trùng cn-21h, cn-22h), cn-f2 (cơ cấu chi phí VCBS 2023), ma trận dịch bệnh cn-42 (nội dung cơ chế);
   // 1.1 (chGrain), 1.9 (chHerdF), độ rộng (chBreadth) vẽ ở livestock-picture-feed.js / livestock-picture-hog.js.
-  [brief, hogMain, heat, crossCheck, asfImpact, herd, output, poultry, imports, asf, companies]
+  [brief, hogMain, heat, crossCheck, asfImpact, herd, output, poultry, imports, asf, companies, hotTopic]
     .forEach(f => { try { f(); } catch (e) { console.warn('hog-dashboard', f.name, e); } });
 }
 if (window.SectorBoot) SectorBoot.add(1100, run); else run();

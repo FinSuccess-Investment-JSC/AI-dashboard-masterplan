@@ -1,0 +1,724 @@
+{
+ "schema": "indicator-mapping/1",
+ "key": "seafood",
+ "page": "Tom",
+ "note": "Đề xuất source_chart (kèm page:Tom) + transform_note cho view Tôm. Điều phối viên gộp vào scripts/cycle_configs/seafood.py (không sửa tại đây). backtest sao chép nguyên từ data/cycle/seafood.json validation.items, không tính lại. Chart ts-70..74 không có id phần tử (.shm-cv) nên dùng block id.",
+ "indicators": [
+  {
+   "cycle_indicator": "seafood_export_total",
+   "industry_driver": "d_volume",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart": [
+    {
+     "el": "chMkt",
+     "block": "ts-10",
+     "tab": "mt2",
+     "sub": "sf-q-market",
+     "label": "Xuất khẩu thủy sản theo thị trường (cả ngành)",
+     "page": "Tom"
+    }
+   ],
+   "source_chart_id": "chMkt",
+   "source_block_id": "ts-10",
+   "dataset_id": "data/seafood-public-data.json#blocks.macro.series.exp_seafood = data/raw/cycle/seafood/series/seafood_export_total.json (WiData 83499)",
+   "transformation": "yoy3m",
+   "transform_note": "KHỚP chart gốc 95/95 tháng. Chart vẽ tổng toàn ngành (cột chồng theo thị trường); chu kỳ dùng YoY 3 tháng của tổng này làm op cho view Tôm. Tôm chỉ 37-43% kim ngạch nên pha là của cả ngành.",
+   "freq": "M",
+   "known_lag_days": null,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "cầu XK tăng -> doanh thu nhóm tôm"
+   },
+   "backtest": [
+    {
+     "view": "shrimp",
+     "target": "revenue_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.7964,
+     "n": 27,
+     "p_adj": 0.0,
+     "direction_ok": true,
+     "ref": "validation.items[15]"
+    },
+    {
+     "view": "shrimp",
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 2,
+     "corr": 0.4354,
+     "n": 24,
+     "p_adj": 1.0,
+     "direction_ok": true,
+     "ref": "validation.items[16]"
+    },
+    {
+     "view": "shrimp",
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 2,
+     "corr": 0.5121,
+     "n": 26,
+     "p_adj": 0.08064,
+     "direction_ok": true,
+     "ref": "validation.items[17]"
+    }
+   ],
+   "rationale": "Proxy cầu xuất khẩu; chỉ cặp supported duy nhất của view Tôm (revenue_yoy r 0,796 lag 0 chạm biên).",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Tom.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "Cả ngành, không tách tôm",
+    "tôm yoy3m 2026-10 +2,0% vs ngành +8,6%; 2026-11 +2,3% vs +10,7% (Tom.audit T01)",
+    "mẫu 3 mã, MPC chi phối"
+   ]
+  },
+  {
+   "cycle_indicator": "shrimp_export_value",
+   "industry_driver": "d_volume",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart": [
+    {
+     "block": "ts-72",
+     "tab": "mt2",
+     "sub": "sf-q-shrimp-vnx",
+     "label": "Kim ngạch xuất khẩu tôm Việt Nam theo tháng",
+     "page": "Tom"
+    }
+   ],
+   "source_chart_id": null,
+   "source_block_id": "ts-72",
+   "dataset_id": "data/shrimp-market.json#blocks.vn_monthly.total (VASEP) ~ data/shrimp/vn_exports.json",
+   "transformation": "yoy3m",
+   "transform_note": "Khớp giá trị chart. Chart phân biệt reported/chart_digitized/calculated/preliminary (cột nhạt); chu kỳ coi mọi tháng như số thực. Tháng 2026-11 là sơ bộ, known 2026-12-25 sau ngày dựng.",
+   "freq": "M",
+   "known_lag_days": null,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "kim ngạch tôm -> doanh thu"
+   },
+   "backtest": [
+    {
+     "view": "shrimp",
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.6279,
+     "n": 6,
+     "p_adj": 1.0,
+     "direction_ok": true,
+     "ref": "validation.items[24]"
+    },
+    {
+     "view": "shrimp",
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.5525,
+     "n": 5,
+     "p_adj": null,
+     "direction_ok": true,
+     "ref": "validation.items[25]"
+    },
+    {
+     "view": "shrimp",
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 2,
+     "corr": -0.0985,
+     "n": 6,
+     "p_adj": 1.0,
+     "direction_ok": false,
+     "ref": "validation.items[26]"
+    }
+   ],
+   "rationale": "Chỉ báo sát tôm nhất nhưng lịch sử chỉ 2024-01..2026-11 nên backtest insufficient.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Tom.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "chart không có id phần tử (.shm-cv), dùng block ts-72",
+    "2024-12, 2026-04, 2026-05 chart_digitized; 2025-12, 2026-11 preliminary",
+    "n=5-6 quý < 16"
+   ]
+  },
+  {
+   "cycle_indicator": "us_shrimp_value_vn",
+   "industry_driver": "d_demand",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart": [
+    {
+     "block": "ts-70",
+     "tab": "mt2",
+     "sub": "sf-q-shrimp-imp",
+     "label": "Giá nhập khẩu tôm theo nước xuất xứ (Mỹ: HTS 0306 thô)",
+     "page": "Tom"
+    },
+    {
+     "el": "chUsShare",
+     "tab": "mt2",
+     "sub": "sf-q-usshare",
+     "label": "Thị phần trong nhập khẩu thủy sản của Mỹ",
+     "page": "Tom"
+    }
+   ],
+   "source_chart_id": "chUsShare",
+   "source_block_id": "ts-70",
+   "dataset_id": "data/shrimp/us_imports.json (NOAA, HTS 0306+1605) ~ data/shrimp-market.json#blocks.us_price.VN (chỉ 0306 thô) ~ data/seafood-public-data.json#us_imp_0306_vn (WiData HS0306)",
+   "transformation": "yoy3m",
+   "transform_note": "LỆCH ĐỊNH NGHĨA: chỉ báo gồm HTS 0306+1605 (tôm chế biến, ~2/3 giá trị): 2023-01 40,72 tr USD vs ts-70 12,66 vs WiData HS0306 12,87; 2026-09 54,60 vs 18,71 vs 19,23. Chart gốc không vẽ giá trị này (ts-70 vẽ đơn giá USD/kg; chUsShare vẽ thị phần). CONFLICT định nghĩa, không tự chọn.",
+   "freq": "M",
+   "known_lag_days": null,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "cầu Mỹ -> doanh thu FMC, MPC"
+   },
+   "backtest": [
+    {
+     "view": "shrimp",
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.3292,
+     "n": 10,
+     "p_adj": 1.0,
+     "direction_ok": true,
+     "ref": "validation.items[27]"
+    },
+    {
+     "view": "shrimp",
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "corr": -0.1791,
+     "n": 9,
+     "p_adj": 1.0,
+     "direction_ok": false,
+     "ref": "validation.items[28]"
+    },
+    {
+     "view": "shrimp",
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "corr": -0.0287,
+     "n": 10,
+     "p_adj": 1.0,
+     "direction_ok": false,
+     "ref": "validation.items[29]"
+    }
+   ],
+   "rationale": "Dấu npat/gm ngược kỳ vọng (direction_ok false); insufficient.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Tom.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "không chart nào vẽ giá trị tháng của chỉ báo",
+    "trễ 60 ngày, 2023-01..2026-09",
+    "chart gốc ts-70 chỉ nhóm HTS 0306 thô"
+   ]
+  },
+  {
+   "cycle_indicator": "shrimp_price_camau",
+   "industry_driver": "d_price",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart": [
+    {
+     "el": "chShrimp",
+     "block": "ts-20",
+     "tab": "mt2",
+     "sub": "sf-q-shrimp-in",
+     "label": "Giá tôm thẻ nguyên liệu Cà Mau 50 con/kg",
+     "page": "Tom"
+    }
+   ],
+   "source_chart_id": "chShrimp",
+   "source_block_id": "ts-20",
+   "dataset_id": "data/seafood-public-data.json#blocks.commodity.series.shrimp50_camau = data/raw/cycle/seafood/series/shrimp_price_camau.json (WiData 74379)",
+   "transformation": "yoy3m",
+   "transform_note": "KHỚP từ 2023-11 (2026-11 115; 2026-10 112,5). Chart 37 điểm từ 2023-11, chỉ báo 59 điểm từ 2022-01 (22 tháng đầu không hiện ở Bức tranh). Dấu kỳ vọng +1 trong chu kỳ nhưng giá nguyên liệu là chi phí đầu vào của nhà chế biến: dấu thực chưa rõ.",
+   "freq": "M",
+   "known_lag_days": null,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "giá tôm nguyên liệu -> doanh thu/biên (hai chiều)"
+   },
+   "backtest": [
+    {
+     "view": "shrimp",
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "corr": 0.397,
+     "n": 15,
+     "p_adj": 1.0,
+     "direction_ok": true,
+     "ref": "validation.items[30]"
+    },
+    {
+     "view": "shrimp",
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "corr": -0.045,
+     "n": 12,
+     "p_adj": 1.0,
+     "direction_ok": false,
+     "ref": "validation.items[31]"
+    },
+    {
+     "view": "shrimp",
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "corr": 0.3908,
+     "n": 14,
+     "p_adj": 1.0,
+     "direction_ok": true,
+     "ref": "validation.items[32]"
+    }
+   ],
+   "rationale": "Dấu kỳ vọng mơ hồ: tăng giá tôm là doanh thu cho hộ nuôi, là chi phí cho nhà chế biến; npat dấu ngược (direction_ok false).",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Tom.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "insufficient n=12-15 quý",
+    "chuỗi Đồng Tháp VASEP không dùng, đứng yên 107,5 qua 12 quan sát"
+   ]
+  },
+  {
+   "cycle_indicator": "soymeal_usd",
+   "industry_driver": "d_cost",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart": [
+    {
+     "block": "ts-74",
+     "tab": "mt2",
+     "sub": "sf-q-shrimp-feed",
+     "label": "Giá nguyên liệu thức ăn tôm (CBOT, tuần)",
+     "page": "Tom"
+    }
+   ],
+   "source_chart_id": null,
+   "source_block_id": "ts-74",
+   "dataset_id": "chu kỳ: data/raw/cycle/seafood/series/soymeal_usd.json (IMF/FRED PSMEAUSDM, tháng) ; chart: data/shrimp-market.json#blocks.feed.series.soymeal (WiData CBOT 203092, tuần)",
+   "transformation": "yoy3m (direction -1)",
+   "transform_note": "KHÁC CHUỖI: IMF tháng vs CBOT tuần: 2023-12 454,2 vs 398,2; 2026-08 367,7 vs 316; 2026-09 488,27 vs 355,0; 2026-10 488,26 vs 348,0. IMF 2026-09/10 nghi lỗi (+33% rồi đứng yên). CONFLICT, không tự chọn; không sửa dữ liệu chu kỳ (dùng chung).",
+   "freq": "M",
+   "known_lag_days": null,
+   "role": "leading",
+   "expected_sign": -1,
+   "earnings_impact": {
+    "target": "npat_yoy",
+    "channel": "chi phí thức ăn tăng -> biên/LNST giảm"
+   },
+   "backtest": [
+    {
+     "view": "shrimp",
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 6,
+     "corr": -0.3055,
+     "n": 25,
+     "p_adj": 1.0,
+     "direction_ok": true,
+     "ref": "validation.items[20]"
+    },
+    {
+     "view": "shrimp",
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 6,
+     "corr": 0.0273,
+     "n": 27,
+     "p_adj": 1.0,
+     "direction_ok": false,
+     "ref": "validation.items[21]"
+    }
+   ],
+   "rationale": "Cả chuỗi chu kỳ lẫn chart đều không trực tiếp là chi phí của chế biến tôm (thức ăn là chi phí hộ nuôi); direction_ok false ở gm_chg.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Tom.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    },
+    {
+     "file": "scripts/cycle_configs/seafood.py"
+    }
+   ],
+   "limitations": [
+    "ts-74 nhãn USD/tấn, CBOT niêm yết USD/short ton: chưa xác minh quy đổi",
+    "IMF 2 tháng cuối nghi sai (Tom.audit T02)"
+   ]
+  },
+  {
+   "cycle_indicator": "fishmeal_usd",
+   "industry_driver": "d_cost",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart": null,
+   "source_chart_id": null,
+   "source_block_id": null,
+   "source_chart_reason": "Không có chart bột cá trên Tom/ (chỉ Ca-tra có chFeedIdx dùng 0,15 bột cá). Không ép gắn.",
+   "dataset_id": "data/raw/cycle/seafood/series/fishmeal_usd.json ~ data/seafood-public-data.json#blocks.commodity.fishmeal (IMF PFISHUSDM)",
+   "transformation": "yoy3m (direction -1)",
+   "transform_note": "Khớp public-data IMF; chuỗi FAO fpma fishmeal trong cùng file lệch (2026-10 IMF 2.922,6 vs FAO 2.814; 2023-01 1.440 vs 1.776; 2026-06 2.581,9 vs 2.133): CONFLICT.",
+   "freq": "M",
+   "known_lag_days": null,
+   "role": "leading",
+   "expected_sign": -1,
+   "earnings_impact": {
+    "target": "npat_yoy",
+    "channel": "chi phí thức ăn -> biên/LNST"
+   },
+   "backtest": [
+    {
+     "view": "shrimp",
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 6,
+     "corr": 0.2806,
+     "n": 25,
+     "p_adj": 1.0,
+     "direction_ok": false,
+     "ref": "validation.items[22]"
+    },
+    {
+     "view": "shrimp",
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 6,
+     "corr": -0.0228,
+     "n": 27,
+     "p_adj": 1.0,
+     "direction_ok": true,
+     "ref": "validation.items[23]"
+    }
+   ],
+   "rationale": "Chi phí thức ăn nuôi tôm.",
+   "evidence": [
+    {
+     "file": "research-audit/sectors/Tom.audit.json",
+     "ref": "indicator_mapping"
+    },
+    {
+     "file": "data/cycle/seafood.json",
+     "ref": "validation.items"
+    }
+   ],
+   "limitations": [
+    "npat r=+0,281 lag6 dấu NGƯỢC kỳ vọng nhưng vẫn hiển thị là dẫn dắt",
+    "chi phí hộ nuôi, không phải của nhà chế biến"
+   ]
+  },
+  {
+   "cycle_indicator": "pang_raw_price",
+   "industry_driver": "d_price",
+   "subsector": [
+    "pang"
+   ],
+   "source_chart": null,
+   "source_chart_id": null,
+   "source_block_id": null,
+   "source_chart_reason": "Chỉ báo của view Cá tra; chart gốc ở trang Ca-tra, không có ở Tom/. Tab Chu kỳ trang Tôm vẫn hiện nút phân ngành Cá tra (Tom.audit T19, sector-cycle.js dùng chung: handoff).",
+   "dataset_id": "data/raw/cycle/seafood/series/pang_raw_price.json",
+   "transformation": "yoy3m",
+   "freq": "M",
+   "known_lag_days": null,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": null,
+   "backtest": [
+    {
+     "view": "pang",
+     "target": "revenue_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.748,
+     "n": 27,
+     "p_adj": 0.00702,
+     "direction_ok": true,
+     "ref": "validation.items[0]"
+    },
+    {
+     "view": "pang",
+     "target": "npat_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.5759,
+     "n": 27,
+     "p_adj": 0.00056,
+     "direction_ok": true,
+     "ref": "validation.items[1]"
+    },
+    {
+     "view": "pang",
+     "target": "gm_chg",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.7626,
+     "n": 27,
+     "p_adj": 0.0,
+     "direction_ok": true,
+     "ref": "validation.items[2]"
+    }
+   ],
+   "evidence": [
+    {
+     "file": "research-audit/mapping/seafood.Thuy-san.json"
+    }
+   ],
+   "limitations": [
+    "ngoài phạm vi trang Tôm"
+   ]
+  },
+  {
+   "cycle_indicator": "pang_fry_price",
+   "industry_driver": "d_price",
+   "subsector": [
+    "pang"
+   ],
+   "source_chart": null,
+   "source_chart_id": null,
+   "source_block_id": null,
+   "source_chart_reason": "Chỉ báo của view Cá tra; chart gốc ở trang Ca-tra, không có ở Tom/. Tab Chu kỳ trang Tôm vẫn hiện nút phân ngành Cá tra (Tom.audit T19, sector-cycle.js dùng chung: handoff).",
+   "dataset_id": "data/raw/cycle/seafood/series/pang_fry_price.json",
+   "transformation": "yoy3m",
+   "freq": "M",
+   "known_lag_days": null,
+   "role": "leading",
+   "expected_sign": 1,
+   "earnings_impact": null,
+   "backtest": [
+    {
+     "view": "pang",
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 5,
+     "corr": 0.6259,
+     "n": 7,
+     "p_adj": 1.0,
+     "direction_ok": true,
+     "ref": "validation.items[3]"
+    },
+    {
+     "view": "pang",
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "corr": -0.0249,
+     "n": 9,
+     "p_adj": 1.0,
+     "direction_ok": false,
+     "ref": "validation.items[4]"
+    },
+    {
+     "view": "pang",
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "corr": 0.1637,
+     "n": 9,
+     "p_adj": 1.0,
+     "direction_ok": true,
+     "ref": "validation.items[5]"
+    }
+   ],
+   "evidence": [
+    {
+     "file": "research-audit/mapping/seafood.Thuy-san.json"
+    }
+   ],
+   "limitations": [
+    "ngoài phạm vi trang Tôm"
+   ]
+  },
+  {
+   "cycle_indicator": "pang_export_value",
+   "industry_driver": "d_volume",
+   "subsector": [
+    "pang"
+   ],
+   "source_chart": null,
+   "source_chart_id": null,
+   "source_block_id": null,
+   "source_chart_reason": "Chỉ báo của view Cá tra; chart gốc ở trang Ca-tra, không có ở Tom/. Tab Chu kỳ trang Tôm vẫn hiện nút phân ngành Cá tra (Tom.audit T19, sector-cycle.js dùng chung: handoff).",
+   "dataset_id": "data/raw/cycle/seafood/series/pang_export_value.json",
+   "transformation": "yoy3m",
+   "freq": "M",
+   "known_lag_days": null,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": null,
+   "backtest": [
+    {
+     "view": "pang",
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.8672,
+     "n": 6,
+     "p_adj": 0.46706,
+     "direction_ok": true,
+     "ref": "validation.items[6]"
+    },
+    {
+     "view": "pang",
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.8164,
+     "n": 6,
+     "p_adj": 1.0,
+     "direction_ok": true,
+     "ref": "validation.items[7]"
+    },
+    {
+     "view": "pang",
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.9388,
+     "n": 6,
+     "p_adj": 0.02375,
+     "direction_ok": true,
+     "ref": "validation.items[8]"
+    }
+   ],
+   "evidence": [
+    {
+     "file": "research-audit/mapping/seafood.Thuy-san.json"
+    }
+   ],
+   "limitations": [
+    "ngoài phạm vi trang Tôm"
+   ]
+  },
+  {
+   "cycle_indicator": "us_pang_fillet_value",
+   "industry_driver": "d_demand",
+   "subsector": [
+    "pang"
+   ],
+   "source_chart": null,
+   "source_chart_id": null,
+   "source_block_id": null,
+   "source_chart_reason": "Chỉ báo của view Cá tra; chart gốc ở trang Ca-tra, không có ở Tom/. Tab Chu kỳ trang Tôm vẫn hiện nút phân ngành Cá tra (Tom.audit T19, sector-cycle.js dùng chung: handoff).",
+   "dataset_id": "data/raw/cycle/seafood/series/us_pang_fillet_value.json",
+   "transformation": "yoy3m",
+   "freq": "M",
+   "known_lag_days": null,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": null,
+   "backtest": [
+    {
+     "view": "pang",
+     "target": "revenue_yoy",
+     "verdict": "weak",
+     "lag_m": 1,
+     "corr": 0.6102,
+     "n": 27,
+     "p_adj": 1.0,
+     "direction_ok": true,
+     "ref": "validation.items[9]"
+    },
+    {
+     "view": "pang",
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 1,
+     "corr": 0.4325,
+     "n": 27,
+     "p_adj": 1.0,
+     "direction_ok": true,
+     "ref": "validation.items[10]"
+    },
+    {
+     "view": "pang",
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 0,
+     "corr": 0.6893,
+     "n": 27,
+     "p_adj": 0.14536,
+     "direction_ok": true,
+     "ref": "validation.items[11]"
+    }
+   ],
+   "evidence": [
+    {
+     "file": "research-audit/mapping/seafood.Thuy-san.json"
+    }
+   ],
+   "limitations": [
+    "ngoài phạm vi trang Tôm"
+   ]
+  }
+ ]
+}

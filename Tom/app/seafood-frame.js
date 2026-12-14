@@ -259,6 +259,13 @@ function groupMargin() {
   const Q = D.quarters || [], from = Math.max(0, Q.length - 16), qs = Q.slice(from);
   const val = (g, i) => { let r = 0, p = 0; for (const s of g.syms) { const a = rows[s].revenue?.[i], b = rows[s].gross_profit?.[i]; if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0) return null; r += a; p += b; } return g.syms.length ? p / r * 100 : null; };
   G.forEach(g => { g.values = qs.map((_, j) => val(g, from + j)); });
+  // Đường bổ sung (không thay đường cũ): Tôm đủ 3 mã, gồm MPC (57% doanh thu nhóm Q3/2026) lấy từ SEAFOOD_FIN (BCTC hợp nhất quý).
+  const F = window.SEAFOOD_FIN;
+  if (!PANG && F?.data?.MPC && F?.data?.FMC && F?.data?.CMX) {
+    const fs = ['FMC', 'CMX', 'MPC'], pidx = q => { const m = /^Q(\d)\/(\d{4})$/.exec(q); return m ? (F.periods || []).indexOf(m[2] + 'Q' + m[1]) : -1; };
+    const values = qs.map(q => { const i = pidx(q); if (i < 0) return null; let r = 0, p = 0; for (const s of fs) { const a = F.data[s].revenue?.[i], b = F.data[s].gross?.[i]; if (!Number.isFinite(a) || !Number.isFinite(b) || a <= 0) return null; r += a; p += b; } return p / r * 100; });
+    G.unshift({name: 'Tôm đủ 3 mã', syms: fs, color: '#d1583f', values, fromFin: true});
+  }
   if (typeof barLineChart !== 'function') return;
   barLineChart('chGroupGM', {categories: qs, series: G.map(g => ({name: g.name, color: g.color, kind: 'line', values: g.values})), unit: '%', digits: 1, height: 260, rotateLabels: true, aria: `Biên gộp theo quý, ${NAME}`});
   const lg = el('div', 'legend'); G.forEach(g => { const s = el('span', 'li'), d = el('span', 'dot'); d.style.background = g.color; s.append(d, g.syms.length > 1 ? `${g.name} (${g.syms.join(', ')})` : g.name); lg.append(s); }); host.after(lg);
@@ -270,7 +277,11 @@ function groupMargin() {
   lg.after(n);
   const want = PANG ? ['VHC', 'ANV', 'IDI', 'ASM'] : ['FMC', 'MPC', 'CMX'];
   const miss = want.filter(s => !rows[s]);
-  if (miss.length) n.after(el('div', 'source-note method-note', `${esc(miss.join(', '))} chưa có BCTC quý trong bộ dữ liệu so sánh doanh nghiệp nên chưa vào rổ của chart này${PANG ? '' : ' (MPC có trong số cộng gộp ở 1.1–1.7)'}.`));
+  if (miss.length && !(!PANG && F?.data?.MPC)) n.after(el('div', 'source-note method-note', `${esc(miss.join(', '))} chưa có BCTC quý trong bộ dữ liệu so sánh doanh nghiệp nên chưa vào rổ của chart này${PANG ? '' : ' (MPC có trong số cộng gộp ở 1.1–1.7)'}.`));
+  {const tg = G.find(g => g.fromFin);
+   if (tg) { const i = F.periods.length - 1, rv = fs3 => fs3.map(t => F.data[t].revenue?.[i]), tot = rv(['FMC', 'CMX', 'MPC']).reduce((x, y) => x + y, 0), sh = F.data.MPC.revenue[i] / tot * 100;
+     const li = tg.values.map((v, k) => [v, k]).filter(x => x[0] != null).pop(), lo = G.find(g => g.name === 'Tôm');
+     n.after(el('div', 'source-note method-note', `Đường “Tôm” (FMC, CMX) không có MPC; đường “Tôm đủ 3 mã” thêm MPC từ BCTC hợp nhất quý (data/seafood-financials.json). MPC chiếm ${nf(sh, 0)}% doanh thu 3 mã quý ${F.periods[i].replace(/^(\d{4})Q(\d)$/, 'Q$2/$1')}; biên hai đường có thể đi ngược chiều${li && lo?.values[li[1]] != null ? ` (quý gần nhất: ${nf(li[0], 1)}% so với ${nf(lo.values[li[1]], 1)}%)` : ''}. FMC Q1–Q2/2026 có hai bản số (company-quarterly và seafood-financials lệch nhau cả doanh thu lẫn lãi gộp, tổng 6T khớp); biên ở đây dùng từng nguồn của nó.`)); } }
 }
 
 function outlookFill() {
@@ -287,6 +298,17 @@ function outlookFill() {
   if (ur) { const c = Object.fromEntries([...ur.children].map((x, i) => [h[i], x.textContent.trim()])); set('usshare', `Thị phần nhập khẩu giáp xác của Mỹ, 12 tháng đến ${c['Tháng']}: Việt Nam ${c['VN 0306 (%)']}%, Ấn Độ ${c['Ấn Độ 0306 (%)']}%`); }
   const p = $('#por-countdown .kpi');
   if (p) set('por', [...p.children].map(x => x.textContent.trim()).filter(Boolean).join(' · '));
+}
+
+function shrimpPe() {
+  // Phạm vi KPI/ts-03 P/E là rổ 7 mã thủy sản; ghi thêm P/E nhóm Tôm (FMC, MPC, CMX) và tỷ trọng vốn hóa, tổng hợp từ SECTOR_CONSENSUS (VNDirect).
+  const C = window.SECTOR_CONSENSUS?.companies, host = document.getElementById('chSectorVal');
+  if (PANG || !C?.length || !host || host.closest('.card')?.querySelector('.sf-pe-scope')) return;
+  const agg = ts => { const r = C.filter(c => ts.includes(c.ticker) && c.pe > 0 && c.market_cap > 0); return r.length ? {pe: r.reduce((a, c) => a + c.market_cap, 0) / r.reduce((a, c) => a + c.market_cap / c.pe, 0), n: r.length, mc: r.reduce((a, c) => a + c.market_cap, 0)} : null; };
+  const t = agg(['FMC', 'MPC', 'CMX']), all = C.filter(c => c.market_cap > 0).reduce((a, c) => a + c.market_cap, 0), d = window.SECTOR_CONSENSUS.valuation_date;
+  if (!t || !all) return;
+  const n = el('div', 'source-note method-note sf-pe-scope'); n.textContent = `Phạm vi: P/E ở KPI và chart này là của rổ 7 mã thủy sản, trong đó nhóm Tôm (FMC, MPC, CMX) chiếm ${nf(t.mc / all * 100, 0)}% vốn hóa. P/E nhóm Tôm riêng (vốn hóa ÷ lợi nhuận TTM từng mã, VNDirect, ${d || 'phiên gần nhất'}): ${nf(t.pe, 1)} lần (${t.n}/3 mã có P/E dương).`;
+  (host.parentElement.querySelector('.method-note') || host.nextElementSibling || host).after(n);
 }
 
 function briefScope() {
@@ -490,7 +512,7 @@ function run() {
   ['mt4', 'mt10'].forEach(k => { const p = $(`.majorpane[data-tab="${k}"]`); if (!p) return; if (SHP_NEW) { p.replaceChildren(); return; } [...p.children].forEach(n => { if (n.querySelector?.('[data-block-id]') || n.matches?.('[data-block-id]')) rest.push(n); }); p.replaceChildren(); });
   parkRest(rest);
   sparks.forEach(f => f());
-  groupMargin(); outlookFill(); briefScope();
+  groupMargin(); outlookFill(); briefScope(); shrimpPe();
   // Link "#<id>" trỏ vào thẻ/câu hỏi đã dời: mở đúng tab lớn + sub-tab rồi cuộn tới.
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;

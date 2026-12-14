@@ -1,0 +1,590 @@
+{
+ "schema": "indicator-mapping/1",
+ "textile": {
+  "indicators": [
+   {
+    "cycle_indicator": "input_imports",
+    "industry_driver": "d_orders",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chImpYoy",
+    "source_block_id": "dm-48",
+    "alt_source_charts": [
+     {
+      "el": "chImport",
+      "block": "dm-07"
+     }
+    ],
+    "dataset_id": "data/raw/cycle/textile/series/vn_textile_input_imports.json (= imp_fabric+imp_cotton+imp_yarn; data/textile-public-data.json#blocks.macro.series.imp_*)",
+    "transformation": "tổng 3 nhóm vải+bông+xơ sợi -> yoy3m; chart gốc mặc định cộng thêm imp_materials (4 nhóm), đã thêm đường 3 nhóm",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy",
+     "channel": "nhập đầu vào -> đơn hàng sắp giao -> doanh thu, LNST"
+    },
+    "rationale": "Nhập vải, bông, xơ sợi là đầu vào của may xuất khẩu; nhãn đồng thời vì kiểm định chọn độ trễ 0.",
+    "limitations": [
+     "chạm biên lag 0",
+     "kim ngạch USD gồm giá và lượng",
+     "gm_chg chỉ weak"
+    ],
+    "backtest": {
+     "verdict": "supported",
+     "target": "npat_yoy",
+     "lag_m": 0,
+     "p_adj": 0.0,
+     "ref": "data/cycle/textile.json validation.items[indicator=input_imports, target=npat_yoy]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "corr": 0.6659,
+      "n": 27,
+      "p_adj": 0.0063,
+      "direction_ok": true,
+      "sens_robust": true
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "corr": 0.8183,
+      "n": 27,
+      "p_adj": 0.0,
+      "direction_ok": true,
+      "sens_robust": true
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.6542,
+      "n": 27,
+      "p_adj": 0.1827,
+      "direction_ok": true,
+      "sens_robust": null
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/textile.py",
+      "line": 95
+     }
+    ]
+   },
+   {
+    "cycle_indicator": "us_inv_sales",
+    "industry_driver": "d_demand",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chUsIS",
+    "source_block_id": "dm-32",
+    "alt_source_charts": [
+     {
+      "el": "chLeadLag",
+      "block": "dm-35",
+      "note": "đã ẩn"
+     }
+    ],
+    "dataset_id": "data/raw/cycle/textile/series/us_apparel_is.json (= data/textile-public-data.json#blocks.macro.series.us_apparel_is)",
+    "transformation": "mức tỷ lệ tồn kho/doanh số -> diff3m (chiều âm)",
+    "freq": "M",
+    "known_lag_days": 45,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "npat_yoy|gm_chg",
+     "channel": "tồn kho Mỹ cao -> nhãn hàng cắt đơn -> lấp đầy chuyền, biên"
+    },
+    "rationale": "Tồn kho/doanh số bán lẻ quần áo Mỹ cao thì nhãn hàng cắt đơn; kiểm định chọn lag 0 với LNST và biên.",
+    "limitations": [
+     "công bố trễ 45 ngày",
+     "revenue_yoy chỉ weak ở lag 2",
+     "cờ lặp số tháng trước do làm tròn 2 chữ số",
+     "quan hệ không ổn định giữa các giai đoạn (BO-CUC-BUC-TRANH-NGANH.md)"
+    ],
+    "backtest": {
+     "verdict": "supported",
+     "target": "npat_yoy",
+     "lag_m": 0,
+     "p_adj": 0.0,
+     "ref": "data/cycle/textile.json validation.items[indicator=us_inv_sales, target=npat_yoy]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 2,
+      "corr": -0.3764,
+      "n": 27,
+      "p_adj": 0.01651,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "corr": -0.5039,
+      "n": 27,
+      "p_adj": 0.0,
+      "direction_ok": true,
+      "sens_robust": true
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 0,
+      "corr": -0.4054,
+      "n": 27,
+      "p_adj": 0.0,
+      "direction_ok": true,
+      "sens_robust": true
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/textile.py",
+      "line": 103
+     }
+    ]
+   },
+   {
+    "cycle_indicator": "us_retail",
+    "industry_driver": "d_demand",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chUsRetail",
+    "source_block_id": "dm-27",
+    "dataset_id": "data/raw/cycle/textile/series/us_apparel_retail.json (= data/textile-public-data.json#blocks.macro.series.us_apparel_retail; chart từ 2019, chỉ báo từ 2015)",
+    "transformation": "doanh thu bán lẻ -> yoy3m (chart: YoY 1 tháng)",
+    "freq": "M",
+    "known_lag_days": 16,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "cầu cuối Mỹ -> đơn hàng -> LNST"
+    },
+    "rationale": "Bán lẻ quần áo Mỹ là cầu cuối của thị trường xuất khẩu lớn nhất (Mỹ ~45% kim ngạch, Hải quan).",
+    "limitations": [
+     "npat_yoy supported nhưng không bền khi đổi tham số (sens_robust=false)",
+     "vintage FRED hiện hành (look-ahead nhẹ)",
+     "giá danh nghĩa"
+    ],
+    "backtest": {
+     "verdict": "supported",
+     "target": "npat_yoy",
+     "lag_m": 0,
+     "p_adj": 0.00336,
+     "ref": "data/cycle/textile.json validation.items[indicator=us_retail, target=npat_yoy]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.4251,
+      "n": 27,
+      "p_adj": 0.50376,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "corr": 0.5252,
+      "n": 27,
+      "p_adj": 0.00336,
+      "direction_ok": true,
+      "sens_robust": false
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.3253,
+      "n": 27,
+      "p_adj": 0.38403,
+      "direction_ok": true,
+      "sens_robust": null
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/textile.py",
+      "line": 109
+     }
+    ]
+   },
+   {
+    "cycle_indicator": "eu_imports",
+    "industry_driver": "d_orders",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "txEuDemand",
+    "source_block_id": "dm-58",
+    "dataset_id": "data/raw/cycle/textile/series/eu_apparel_imp_ext.json (= data/textile-public-data.json#blocks.macro.series.eu_app_ext)",
+    "transformation": "kim ngạch EUR nhập HS 61+62 từ ngoài EU -> yoy3m",
+    "freq": "M",
+    "known_lag_days": 45,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "cầu nhập khẩu EU -> đơn hàng EU -> doanh thu"
+    },
+    "rationale": "EU là thị trường lớn thứ hai của may mặc Việt Nam; cầu nhập khẩu EU đồng pha với doanh thu.",
+    "limitations": [
+     "EUR danh nghĩa",
+     "npat_yoy và gm_chg chỉ weak",
+     "gồm nhà cung cấp ngoài Việt Nam"
+    ],
+    "backtest": {
+     "verdict": "supported",
+     "target": "revenue_yoy",
+     "lag_m": 0,
+     "p_adj": 0.0,
+     "ref": "data/cycle/textile.json validation.items[indicator=eu_imports, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "corr": 0.8551,
+      "n": 27,
+      "p_adj": 0.0,
+      "direction_ok": true,
+      "sens_robust": true
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.5539,
+      "n": 27,
+      "p_adj": 0.16687,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.3824,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/textile.py",
+      "line": 115
+     }
+    ]
+   },
+   {
+    "cycle_indicator": "us_imp_6204",
+    "industry_driver": "d_orders",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chUsHsShare",
+    "source_block_id": "dm-36",
+    "alt_source_charts": [
+     {
+      "el": "chUsHsVn",
+      "block": "dm-37"
+     }
+    ],
+    "dataset_id": "data/raw/cycle/textile/series/us_imp_apparel_6204_total.json (= data/textile-public-data.json#blocks.macro.series.us_6204_total)",
+    "transformation": "nhập khẩu HS 6204 của Mỹ từ mọi đối tác -> yoy3m; chart gốc chỉ hiển thị phần Việt Nam/Trung Quốc",
+    "freq": "M",
+    "known_lag_days": 40,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "cầu nhập may mặc nữ dệt thoi của Mỹ -> đơn hàng -> doanh thu"
+    },
+    "rationale": "Nhập khẩu HS 6204 của Mỹ là đại diện một phần cầu nhập may mặc của thị trường lớn nhất.",
+    "limitations": [
+     "chỉ một nhóm HS (status partial)",
+     "npat_yoy, gm_chg weak",
+     "chart gốc không cùng phạm vi (không hiển thị tổng)"
+    ],
+    "backtest": {
+     "verdict": "supported",
+     "target": "revenue_yoy",
+     "lag_m": 0,
+     "p_adj": 0.0,
+     "ref": "data/cycle/textile.json validation.items[indicator=us_imp_6204, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "corr": 0.7958,
+      "n": 27,
+      "p_adj": 0.0,
+      "direction_ok": true,
+      "sens_robust": true
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.5812,
+      "n": 27,
+      "p_adj": 0.06504,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.3442,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/textile.py",
+      "line": 121
+     }
+    ]
+   },
+   {
+    "cycle_indicator": "vn_garment_vol",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chGarment",
+    "source_block_id": "dm-06",
+    "dataset_id": "data/raw/cycle/textile/series/vn_garment_output.json (= data/textile-public-data.json#blocks.macro.series.garments)",
+    "transformation": "sản lượng quần áo mặc thường -> yoy3m",
+    "freq": "M",
+    "known_lag_days": 5,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "sản lượng giao -> doanh thu (không kiểm chứng được)"
+    },
+    "rationale": "Sản lượng may phản ánh đơn đã giao; nhưng cả ba kiểm định ngược dấu nên không dùng làm tín hiệu.",
+    "limitations": [
+     "dấu ngược ở cả 3 mục tiêu",
+     "nghi gãy chuỗi NSO 2023 (+28,5% so XK -11,4%), đã gắn cờ rows[].flag",
+     "r với XK yoy3m = -0,12 (tính lại ở đợt 1)"
+    ],
+    "backtest": {
+     "verdict": "weak",
+     "target": "revenue_yoy",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "ref": "data/cycle/textile.json validation.items[indicator=vn_garment_vol, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.0366,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "sens_robust": null
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.0965,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "sens_robust": null
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.2825,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "sens_robust": null
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/textile.py",
+      "line": 128
+     }
+    ]
+   },
+   {
+    "cycle_indicator": "cotton_price",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chCotton",
+    "source_block_id": "dm-10",
+    "dataset_id": "data/raw/cycle/textile/series/cotton_imf.json (IMF Cotlook A; chart dùng data/textile-public-data.json#blocks.commodity.series.cotton_ice từ 2023 + phần 2015-2022 lấy từ data/cycle/textile.json)",
+    "transformation": "giá tháng -> yoy3m (chiều âm với biên, dương với doanh thu)",
+    "freq": "M",
+    "known_lag_days": 10,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá bông -> giá vốn sợi/dệt; chỉ đạt với doanh thu (lag 3)"
+    },
+    "rationale": "Bông là chi phí đầu vào chính của sợi; chỉ đạt kiểm định với doanh thu, không đạt với biên, LNST.",
+    "limitations": [
+     "lag 3 với doanh thu có thể do cùng chu kỳ hàng hóa 2020-24",
+     "IMF Cotlook A khác ICE No.2",
+     "npat_yoy, gm_chg weak"
+    ],
+    "backtest": {
+     "verdict": "supported",
+     "target": "revenue_yoy",
+     "lag_m": 3,
+     "p_adj": 0.0084,
+     "ref": "data/cycle/textile.json validation.items[indicator=cotton_price, target=revenue_yoy]"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 3,
+      "corr": 0.6787,
+      "n": 27,
+      "p_adj": 0.0084,
+      "direction_ok": true,
+      "sens_robust": true
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "corr": 0.1416,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "sens_robust": null
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "corr": -0.0646,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/textile.py",
+      "line": 134
+     }
+    ]
+   },
+   {
+    "cycle_indicator": "textile_exports (op, điều khiển pha, không phải chỉ báo trong indicators[])",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "txAnnual",
+    "source_block_id": "dm-42",
+    "alt_source_charts": [
+     {
+      "el": "chExport",
+      "block": "dm-04",
+      "note": "ẩn"
+     },
+     {
+      "el": "txMkt",
+      "block": "dm-55"
+     }
+    ],
+    "dataset_id": "data/raw/cycle/textile/series/vn_exp_textile.json (= data/textile-public-data.json#blocks.macro.series.exp_textile)",
+    "transformation": "kim ngạch tháng -> yoy3m -> d (gia tốc) -> vùng chết MAD -> 4 pha",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "xuất khẩu = doanh thu của doanh nghiệp xuất khẩu (trùng pha)"
+    },
+    "backtest": {
+     "verdict": null,
+     "ref": "không kiểm định riêng; chuỗi điều khiển pha",
+     "note": "tương quan lag 0 với input_imports 0,76 (đợt 1)"
+    },
+    "rationale": "Kim ngạch xuất khẩu dệt may là chuỗi vận hành sớm nhất (ngày 6 tháng sau) và đồng pha doanh thu.",
+    "limitations": [
+     "số sơ bộ không vintage",
+     "phạm vi chuỗi Hải quan (nhóm Hàng dệt, may) khác số VITAS 35,72 tỷ (9T): CONFLICT chưa chọn",
+     "từ 2019-01"
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/textile.py",
+      "line": 49
+     }
+    ]
+   }
+  ],
+  "charts_without_indicator": [
+   {
+    "item": "lương tối thiểu vùng, tỷ giá, lấp đầy chuyền",
+    "source_chart": "chMinWage, chCostIdx (dm-49, dm-52)",
+    "reason": "không có chuỗi tháng trong repo (config tự nhận)"
+   },
+   {
+    "item": "giá PSF/PTA/MEG, chênh lệch sợi-bông ZCE",
+    "source_chart": "chPoly, chPsfSpread, chYarnSpread (dm-12/17/11)",
+    "reason": "raw cm_*.json có 59 tháng nhưng chưa vào indicators[]; nhóm sợi chỉ 2 mã (<3) nên không có phân ngành để kiểm với STK/ADS: chưa làm"
+   },
+   {
+    "item": "XK sang Mỹ, XK xơ sợi, sản lượng vải, IIP",
+    "source_chart": "dm-55, dm-57, dm-09",
+    "reason": "raw có nhưng chưa là chỉ báo"
+   }
+  ],
+  "asof": {
+   "op": {
+    "all": "2026-11"
+   },
+   "fin": "2026Q3",
+   "price": "2026-12-09",
+   "indicators": {
+    "input_imports": "2026-11",
+    "us_inv_sales": "2026-09",
+    "us_retail": "2026-10",
+    "eu_imports": "2026-09",
+    "us_imp_6204": "2026-09",
+    "vn_garment_vol": "2026-11",
+    "cotton_price": "2026-10"
+   }
+  },
+  "validated_with": "data/cycle/textile.json (validation.items, sao chép không tính lại)"
+ }
+}

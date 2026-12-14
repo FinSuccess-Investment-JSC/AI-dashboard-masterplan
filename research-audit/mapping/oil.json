@@ -1,0 +1,667 @@
+{
+ "schema": "indicator-mapping/1",
+ "oil": {
+  "indicators": [
+   {
+    "cycle_indicator": "brent_usd",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all",
+     "upstream",
+     "downstream"
+    ],
+    "source_chart_id": "oc-price",
+    "source_block_id": null,
+    "dynamic": true,
+    "tab": "mt2",
+    "sub_pane": "of-mt2-crude",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/daily-data.js sources.brent (EIA RBRTE, bình quân ngày -> tháng) -> data/raw/cycle/oil/series/brent_usd.json",
+    "transformation": "bình quân tháng EIA -> yoy3m",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá dầu -> doanh thu PLX/BSR/GAS (truyền dẫn giá); lãi/lỗ tồn kho"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.7729,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[0]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.5833,
+      "n": 30,
+      "ref": "data/cycle/oil.json#validation.items[1]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1796,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[2]"
+     },
+     {
+      "view": "upstream",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": -0.0143,
+      "n": 30,
+      "ref": "data/cycle/oil.json#validation.items[3]"
+     },
+     {
+      "view": "upstream",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.3034,
+      "n": 29,
+      "ref": "data/cycle/oil.json#validation.items[4]"
+     },
+     {
+      "view": "upstream",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.323,
+      "n": 30,
+      "ref": "data/cycle/oil.json#validation.items[5]"
+     },
+     {
+      "view": "downstream",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 0.98604,
+      "corr": 0.8079,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[6]"
+     },
+     {
+      "view": "downstream",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1045,
+      "n": 27,
+      "ref": "data/cycle/oil.json#validation.items[7]"
+     },
+     {
+      "view": "downstream",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1159,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[8]"
+     }
+    ],
+    "rationale": "Biến giá gốc của chuỗi; kiểm định chỉ ủng hộ revenue (toàn ngành, hạ nguồn), không ủng hộ npat/gm và không ủng hộ doanh thu thượng nguồn",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/oil.py"
+     },
+     {
+      "file": "data/raw/cycle/oil/extract_series.py"
+     }
+    ],
+    "limitations": [
+     "revenue_yoy gần như truyền dẫn giá cơ học",
+     "lag tốt nhất chạm biên 0",
+     "cú sốc 2020 và 2026 không loại",
+     "chart chênh lệch Brent - Dubai (chRfBrentDubai) dùng Pink Sheet cho cả hai chuẩn, lệch Brent EIA 0-5 USD/thùng; chỉ báo chu kỳ đã chuyển sang EIA (bản thắng theo quy tắc nguồn)"
+    ]
+   },
+   {
+    "cycle_indicator": "us_oil_rigs",
+    "industry_driver": "d_capex",
+    "subsector": [
+     "all",
+     "upstream"
+    ],
+    "source_chart_id": "oc-us",
+    "source_block_id": null,
+    "dynamic": true,
+    "tab": "mt2",
+    "sub_pane": "of-mt2-crude",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/oil-crude.json rigs.records (EIA) -> series/us_oil_rigs.json",
+    "transformation": "trung bình tháng -> yoy3m",
+    "freq": "M",
+    "known_lag_days": 5,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "ngân sách khoan -> doanh thu dịch vụ PVD/PVS/PVB (trễ vài quý)"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 0.2668,
+      "corr": 0.6437,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[9]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1892,
+      "n": 30,
+      "ref": "data/cycle/oil.json#validation.items[10]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 9,
+      "p_adj": 1.0,
+      "corr": -0.2446,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[11]"
+     },
+     {
+      "view": "upstream",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 7,
+      "p_adj": 1.0,
+      "corr": 0.3549,
+      "n": 30,
+      "ref": "data/cycle/oil.json#validation.items[12]"
+     },
+     {
+      "view": "upstream",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 5,
+      "p_adj": 1.0,
+      "corr": 0.3632,
+      "n": 29,
+      "ref": "data/cycle/oil.json#validation.items[13]"
+     },
+     {
+      "view": "upstream",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": 0.3397,
+      "n": 30,
+      "ref": "data/cycle/oil.json#validation.items[14]"
+     }
+    ],
+    "rationale": "Proxy nhịp đầu tư thượng nguồn; mọi kiểm định weak",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/oil.py"
+     },
+     {
+      "file": "data/raw/cycle/oil/extract_series.py"
+     }
+    ],
+    "limitations": [
+     "giàn dầu đá phiến Mỹ, không phải jack-up Đông Nam Á của PVD",
+     "EIA lặp số tháng trước ở 11 điểm",
+     "chuỗi đúng cho PVD (pvd-cover, rig-supply) chưa dùng trong chu kỳ"
+    ]
+   },
+   {
+    "cycle_indicator": "sg_crack",
+    "industry_driver": "d_margin",
+    "subsector": [
+     "all",
+     "downstream"
+    ],
+    "source_chart_id": "chRfCrack",
+    "source_block_id": null,
+    "dynamic": true,
+    "tab": "mt2",
+    "sub_pane": "of-mt2-refining",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/oil/refinery/refinery_crack_spreads.json (KNOC) -> series/sg_crack_usd.json",
+    "transformation": "(RON92 + gasoil 0,05%S)/2 - Dubai KNOC, bình quân ngày -> tháng -> diff3m",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "crack -> biên lọc dầu BSR"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 1,
+      "p_adj": 0.0,
+      "corr": 0.8508,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[15]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.0,
+      "corr": 0.6467,
+      "n": 30,
+      "ref": "data/cycle/oil.json#validation.items[16]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1827,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[17]"
+     },
+     {
+      "view": "downstream",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 1,
+      "p_adj": 0.0,
+      "corr": 0.8575,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[18]"
+     },
+     {
+      "view": "downstream",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.3399,
+      "n": 27,
+      "ref": "data/cycle/oil.json#validation.items[19]"
+     },
+     {
+      "view": "downstream",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1433,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[20]"
+     }
+    ],
+    "rationale": "Khác định nghĩa chart gốc (chart: gasoil 0,001%S, tách từng sản phẩm); CONFLICT chưa chốt chuẩn, giữ nguyên",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/oil.py"
+     },
+     {
+      "file": "data/raw/cycle/oil/extract_series.py"
+     }
+    ],
+    "limitations": [
+     "09/2026: 39,41 (chu kỳ) so với 43,20 (diesel 0,001%S, nửa-nửa)",
+     "04/2026: 48,29 so với 55,97",
+     "Dubai KNOC khác Pink Sheet (03/2026 128,5 vs 91,9)"
+    ]
+   },
+   {
+    "cycle_indicator": "vn_crude_output",
+    "industry_driver": "d_capex",
+    "subsector": [
+     "all",
+     "upstream"
+    ],
+    "source_chart_id": "up-oil",
+    "source_block_id": null,
+    "dynamic": true,
+    "tab": "mt2",
+    "sub_pane": "of-mt2-upstream",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/oil-output.json -> series/vn_crude_output.json",
+    "transformation": "tháng NSO -> yoy3m, mùa vụ",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "sản lượng khai thác -> doanh thu thượng nguồn (khối lượng)"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 3,
+      "p_adj": 0.0,
+      "corr": 0.6269,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[21]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "supported",
+      "lag_m": 2,
+      "p_adj": 0.00068,
+      "corr": 0.6057,
+      "n": 30,
+      "ref": "data/cycle/oil.json#validation.items[22]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 1.0,
+      "corr": 0.1938,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[23]"
+     },
+     {
+      "view": "upstream",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.3027,
+      "n": 30,
+      "ref": "data/cycle/oil.json#validation.items[24]"
+     },
+     {
+      "view": "upstream",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 1.0,
+      "corr": -0.0708,
+      "n": 29,
+      "ref": "data/cycle/oil.json#validation.items[25]"
+     },
+     {
+      "view": "upstream",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1784,
+      "n": 30,
+      "ref": "data/cycle/oil.json#validation.items[26]"
+     }
+    ],
+    "rationale": "Biến khối lượng; supported ở toàn ngành nhưng upstream weak",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/oil.py"
+     },
+     {
+      "file": "data/raw/cycle/oil/extract_series.py"
+     }
+    ],
+    "limitations": [
+     "tổng T1-T11: 14.830 (2016) -> 7.430 (2024) -> 7.468 (2025) -> 8.176 (2026)",
+     "supported toàn ngành có thể là xu hướng chung",
+     "tháng cuối NSO ước tính"
+    ]
+   },
+   {
+    "cycle_indicator": "vn_fuel_output",
+    "industry_driver": "d_margin",
+    "subsector": [
+     "all",
+     "downstream"
+    ],
+    "source_chart_id": "chRfVnOutput",
+    "source_block_id": null,
+    "dynamic": true,
+    "tab": "mt2",
+    "sub_pane": "of-mt2-refining",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/oil/refinery/refinery_vn_output.json -> series/vn_fuel_output.json",
+    "transformation": "tháng NSO -> yoy3m, mùa vụ",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "sản lượng xăng dầu nội địa -> doanh thu BSR"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.2866,
+      "n": 27,
+      "ref": "data/cycle/oil.json#validation.items[27]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 1.0,
+      "corr": -0.0592,
+      "n": 25,
+      "ref": "data/cycle/oil.json#validation.items[28]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": -0.2242,
+      "n": 26,
+      "ref": "data/cycle/oil.json#validation.items[29]"
+     },
+     {
+      "view": "downstream",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.3007,
+      "n": 27,
+      "ref": "data/cycle/oil.json#validation.items[30]"
+     },
+     {
+      "view": "downstream",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 1.0,
+      "corr": -0.0552,
+      "n": 23,
+      "ref": "data/cycle/oil.json#validation.items[31]"
+     },
+     {
+      "view": "downstream",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": -0.2982,
+      "n": 26,
+      "ref": "data/cycle/oil.json#validation.items[32]"
+     }
+    ],
+    "rationale": "Khối lượng hạ nguồn; mọi kiểm định weak",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/oil.py"
+     },
+     {
+      "file": "data/raw/cycle/oil/extract_series.py"
+     }
+    ],
+    "limitations": [
+     "hai nhà máy chạy gần công suất",
+     "tháng cuối ước tính"
+    ]
+   },
+   {
+    "cycle_indicator": "lng_japan",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chGasBench",
+    "source_block_id": null,
+    "dynamic": true,
+    "tab": "mt2",
+    "sub_pane": "of-mt2-gas",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/oil-gas.json (wb, Pink Sheet) -> series/lng_japan_usd.json",
+    "transformation": "tháng Pink Sheet -> yoy3m",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá LNG/dầu -> giá bán khí GAS (công thức, có trễ)"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.00035,
+      "corr": 0.6982,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[33]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1419,
+      "n": 30,
+      "ref": "data/cycle/oil.json#validation.items[34]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": -0.2341,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[35]"
+     }
+    ],
+    "rationale": "Đại diện giá khí quốc tế; supported với revenue toàn ngành, npat weak",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/oil.py"
+     },
+     {
+      "file": "data/raw/cycle/oil/extract_series.py"
+     }
+    ],
+    "limitations": [
+     "giả thuyết trễ chưa kiểm riêng cho GAS"
+    ]
+   },
+   {
+    "cycle_indicator": "pgv_gas_price",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "dynamic": false,
+    "tab": null,
+    "sub_pane": null,
+    "source_chart_missing_reason": "Không có chart giá khí nội địa Phú Mỹ trong Dau-khi/index.html hoặc JS dựng động; cần thêm chart ở mt2/Khí & LNG (handoff/DK-07)",
+    "dataset_id": "data/gas/pgv_gas.json -> series/pgv_domestic_gas_price.json",
+    "transformation": "mức giá (level) USD/MMBtu",
+    "freq": "M",
+    "known_lag_days": 16,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá khí nội địa cấp Phú Mỹ -> doanh thu khí"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 0.1479,
+      "corr": 0.6029,
+      "n": 31,
+      "ref": "data/cycle/oil.json#validation.items[36]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.3963,
+      "n": 29,
+      "ref": "data/cycle/oil.json#validation.items[37]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.0788,
+      "n": 30,
+      "ref": "data/cycle/oil.json#validation.items[38]"
+     }
+    ],
+    "rationale": "Không có chart gốc trong Bức tranh ngành (DK-07); dữ liệu giá khí nội địa nằm trong data/gas-supply.js nhưng chưa có chart",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/oil.py"
+     },
+     {
+      "file": "data/raw/cycle/oil/extract_series.py"
+     }
+    ],
+    "limitations": [
+     "số bản tin EVNGENCO3 cấp Phú Mỹ, không phải giá bán TB của PV GAS",
+     "known đã đổi theo ngày phát hành bản tin chứa số (68/99 tháng sớm hơn trước)",
+     "3 tháng thiếu"
+    ]
+   }
+  ]
+ }
+}
