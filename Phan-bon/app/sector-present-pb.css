@@ -1,0 +1,2 @@
+/* Phân bón · lớp trình bày: ô số/khối ô số chưa có chữ nguồn thì ẩn (thuộc tính hidden bị .sp-kpi{display:flex} đè). Link tới chart vẫn còn ở các slot/khối khác. Không chứa số liệu. */
+.sp-kpi[hidden],.sp-kpis[hidden]{display:none!important}
