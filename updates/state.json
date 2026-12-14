@@ -677,14 +677,14 @@
   },
   "steel.ai.cycle": {},
   "steel.wi.weekly": {
-   "lastAttempt": "2026-12-02T09:17:44+07:00",
-   "lastSuccess": "2026-12-02T09:17:44+07:00",
-   "lastNote": "Wi thép/quặng/than cốc/phế đến 01–02/12/2026; sản lượng thép VN T10/2026"
+   "lastAttempt": "2026-12-14T09:22:41+07:00",
+   "lastSuccess": "2026-12-14T09:22:41+07:00",
+   "lastNote": "Wi 14/12/2026: thép thô VN đến 11/2026 (2.254,9 nghìn tấn), CN đến 10/2026; giá HRC/phế/quặng/than cốc đến 11–13/12; XK thép 11/2026 823 triệu USD"
   },
   "steel.wi.monthly": {
-   "lastAttempt": "2026-11-17T09:23:00+07:00",
-   "lastSuccess": "2026-11-17T09:23:00+07:00",
-   "lastNote": "Wi 17/11: build_steel_wi đủ lời gọi (to_time 17/11)"
+   "lastAttempt": "2026-12-14T09:22:41+07:00",
+   "lastSuccess": "2026-12-14T09:22:41+07:00",
+   "lastNote": "Wi 14/12/2026: thép thô VN đến 11/2026 (2.254,9 nghìn tấn), CN đến 10/2026; giá HRC/phế/quặng/than cốc đến 11–13/12; XK thép 11/2026 823 triệu USD"
   },
   "agri.public.margin": {},
   "agri.public.coffee-psd": {},
@@ -8762,18 +8762,6 @@
    "signals": []
   },
   {
-   "id": "steel.wi.monthly",
-   "tier": "B",
-   "title": "Wi: thép thô Việt Nam, thép thô Trung Quốc",
-   "since": "2026-12-04T10:34:53+07:00",
-   "reasons": [
-    "lịch 04/12 07:00",
-    "lịch 09/12 07:00",
-    "lịch 10/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "realestate.wi.daily",
    "tier": "B",
    "title": "Wi: TPDN BĐS (phát hành, dư nợ, chậm trả), vĩ mô (FDI, GDP, CPI nhà ở, tín dụng, lãi suất), định giá 4 phân ngành",
@@ -9312,16 +9300,6 @@
    "signals": []
   },
   {
-   "id": "steel.wi.weekly",
-   "tier": "B",
-   "title": "Wi: CB300, tôn Hoa Sen, thép phế, than cốc, quặng, mạ kẽm TQ",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "realestate.wi.weekly",
    "tier": "B",
    "title": "Wi: lịch đáo hạn TPDN BĐS 2026–2027, giá thép, xi măng",
@@ -9524,5 +9502,5 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-10T07:43:29+07:00"
+ "updatedAt": "2026-12-14T09:22:41+07:00"
 }
