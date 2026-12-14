@@ -447,6 +447,46 @@ def queue_details(reg: dict, state: dict, tiers: set[str] | None = None) -> list
     return sorted(out, key=lambda q: ('BCD'.find(q['tier']), q['attempts'], first(q), q['since']))
 
 
+# Ngưỡng cảnh báo hàng chờ; ghi đè bằng "queueAlert" trong registry.json.
+QUEUE_ALERT = {'maxItems': {'B': 25, 'C,D': 120}, 'maxAgeDays': 21, 'growthDays': 7, 'growthItems': 15}
+
+
+def queue_health(reg: dict, state: dict, now: datetime) -> tuple[dict, list[str]]:
+    """Đo hàng chờ theo nhóm routine, lưu lịch sử 60 ngày, trả (số đo, cảnh báo). Cảnh báo kèm cách xử lý:
+    thêm giờ chạy cho routine (không sửa quy trình)."""
+    cfg = {**QUEUE_ALERT, **reg.get('queueAlert', {})}
+    q = queue_details(reg, state)
+    groups = {'B': {'B'}, 'C,D': {'C', 'D'}}
+    first = lambda x: all('lần đầu' in r for r in x.get('reasons') or ['lần đầu'])
+    m = {'at': now.isoformat(timespec='seconds')}
+    for g, tiers in groups.items():
+        mine = [x for x in q if x['tier'] in tiers]
+        due = [x for x in mine if not first(x)]  # việc tồn 'lần đầu rà soát' không tính tuổi
+        oldest = min((x['since'] for x in due), default=None)
+        m[g] = {'items': len(mine), 'firstReview': len(mine) - len(due),
+                'oldestDays': (now - datetime.fromisoformat(oldest)).days if oldest else 0,
+                'stuck': sum(1 for x in mine if state['items'].get(x['id'], {}).get('stuck'))}
+    hist = [h for h in state.get('health', []) if h['at'][:10] != m['at'][:10]] + [m]
+    state['health'] = hist[-60:]
+    alerts = []
+    ago = (now - timedelta(days=cfg['growthDays'])).isoformat()
+    base = next((h for h in reversed(hist) if h['at'] <= ago), None)
+    route = {'B': 'routine Wi 09:00', 'C,D': 'routine tài liệu 13:00'}
+    for g in groups:
+        cur, why = m[g], []
+        if cur['items'] > cfg['maxItems'][g]:
+            why.append(f"{cur['items']} mục (ngưỡng {cfg['maxItems'][g]})")
+        if cur['oldestDays'] > cfg['maxAgeDays']:
+            why.append(f"mục tới hạn cũ nhất chờ {cur['oldestDays']} ngày (ngưỡng {cfg['maxAgeDays']})")
+        if base and g in base and cur['items'] - base[g]['items'] >= cfg['growthItems']:
+            why.append(f"tăng {cur['items'] - base[g]['items']} mục trong {cfg['growthDays']} ngày")
+        if cur['stuck']:
+            why.append(f"{cur['stuck']} mục lỗi liên tiếp")
+        if why:
+            alerts.append(f"📈 Hàng chờ {g}: " + '; '.join(why) + f". Cách xử lý: thêm một giờ chạy cho {route[g]} (cùng prompt) hoặc tăng TAKE.")
+    return m, alerts
+
+
 def take_batch(queue: list[dict], n: int) -> list[dict]:
     """Phần việc của một lượt routine: n "đơn vị" đầu hàng chờ. Mục Wi một ngành (<ngành>.wi.*) gộp thành một đơn vị,
     vì một lượt `wi_delta.py plan <ngành>` làm hết các mục đó. Muốn chạy nhiều hơn: thêm giờ chạy routine, không sửa prompt."""
@@ -475,6 +515,7 @@ def main(argv=None) -> int:
     ap.add_argument('--done', metavar='ID', help='close a queue item after a successful update or a check with nothing new')
     ap.add_argument('--fail', metavar='ID', help='record a failed routine attempt; the item stays queued')
     ap.add_argument('--nochange', action='store_true', help='with --done: checked, nothing new → stretch this item\'s schedule next time')
+    ap.add_argument('--health', action='store_true', help='measure the queue per routine and print threshold alerts')
     ap.add_argument('--prune', action='store_true', help='drop queue entries no longer for Claude (removed, parked, "claude": false)')
     ap.add_argument('--note', default='', help='what changed / why it failed (shown in the report)')
     ap.add_argument('--notify-file', type=Path, help='append alerts and new-publication lines for scripts/notify.py')
@@ -513,6 +554,13 @@ def main(argv=None) -> int:
             more, warn = run_watchers(reg, state, now, only)
             lines += more
             alerts += warn
+        if args.run or args.health:
+            m, warn = queue_health(reg, state, now)
+            if state.get('healthAlertedOn') != now.date().isoformat() or args.health:  # mỗi ngày báo một lần
+                alerts += warn
+                if warn:
+                    state['healthAlertedOn'] = now.date().isoformat()
+            lines.append('Hàng chờ: ' + ' · '.join(f"{g} {m[g]['items']} mục (lần đầu {m[g]['firstReview']}, cũ nhất {m[g]['oldestDays']} ngày)" for g in ('B', 'C,D')))
         if args.run:
             more, warn = a_health(reg, state, now, sources)
             lines += more
@@ -538,7 +586,7 @@ def main(argv=None) -> int:
     for a in alerts:
         print(a, file=sys.stderr)
 
-    write = args.run or args.watch or args.done or args.fail or args.prune
+    write = args.run or args.watch or args.done or args.fail or args.prune or args.health
     after = json.dumps({k: v for k, v in state.items() if k != 'updatedAt'}, sort_keys=True)
     if write and after != before:  # avoid empty commits from the twice-daily job
         state['updatedAt'] = now.isoformat(timespec='seconds')

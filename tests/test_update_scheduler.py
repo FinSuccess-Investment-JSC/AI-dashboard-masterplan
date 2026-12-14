@@ -64,6 +64,18 @@ class ScheduleTests(unittest.TestCase):
         self.assertEqual([q['id'] for q in state['queue']], ['x'])
         self.assertEqual(len(lines), 2)
 
+    def test_queue_health_alerts_on_size_age_and_growth(self):
+        reg = {'items': [item({'type': 'weekly'}, tier='C', id=f'c{i}') for i in range(5)], 'queueAlert': {'maxItems': {'B': 9, 'C,D': 3}, 'growthItems': 2}}
+        q = [{'id': f'c{i}', 'tier': 'C', 'since': '2026-10-01T08:00:00+07:00', 'reasons': ['lịch 01/10 07:00']} for i in range(5)]
+        state = {'items': {}, 'queue': q, 'health': [{'at': '2026-10-20T08:00:00+07:00', 'B': {'items': 0}, 'C,D': {'items': 1}}]}
+        m, alerts = us.queue_health(reg, state, vn('2026-10-30T08:00'))
+        self.assertEqual(m['C,D']['items'], 5)
+        self.assertEqual(len(alerts), 1)
+        self.assertIn('5 mục (ngưỡng 3)', alerts[0])
+        self.assertIn('chờ 29 ngày', alerts[0])
+        self.assertIn('tăng 4 mục', alerts[0])
+        self.assertEqual(len(state['health']), 2)
+
     def test_take_groups_wi_items_by_sector(self):
         q = [{'id': 'steel.wi.daily'}, {'id': 'port.policy'}, {'id': 'steel.wi.monthly'}, {'id': 'a.b'}]
         self.assertEqual([x['id'] for x in us.take_batch(q, 2)], ['steel.wi.daily', 'port.policy', 'steel.wi.monthly'])
