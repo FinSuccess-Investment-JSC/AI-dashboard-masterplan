@@ -124,3 +124,56 @@ html body .cl-qgrid:has(#cg-ov-corr){grid-template-columns:repeat(2,minmax(0,1fr
 html body #cg-ov-corr,html body #cg-ov-share,html body #cg-ov-cmp{grid-column:1/-1!important}
 html body #cg-ov-supply[hidden]~#cg-ov-expo,html body #cg-ov-supply:has(+ #cg-ov-expo[hidden]){grid-column:1/-1!important}
 @media (max-width:900px){.cl-qgrid:has(#cg-ov-corr){grid-template-columns:minmax(0,1fr)!important}}
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] .pc-cl button,:root[data-theme=dark] .pc-modes button,:root[data-theme=dark] .pc-sub button{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616);color:var(--ink,#A9B1D6)}
+:root[data-theme=dark] .pc-cl button.on{border-color:var(--navy,#8997D6)}
+:root[data-theme=dark] .pc-modes button.on,:root[data-theme=dark] .pc-sub button.on{background:#1F1F1F;border-color:var(--blue,#8997D6);color:var(--navy,#F3F5FF)}
+:root[data-theme=dark] .pc-filters label{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .pc-filters select{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616);color:var(--ink,#A9B1D6)}
+:root[data-theme=dark] .pc-kpi{border:1px solid var(--line,#2A2A2A);background:var(--bg,#1F1F1F)}
+:root[data-theme=dark] .pc-kpi span{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .pc-kpi b{color:var(--navy,#F3F5FF)}
+:root[data-theme=dark] .pc-kpi small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .pc-sub span{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .pc-ptitle{fill:var(--navy,#F3F5FF)}
+:root[data-theme=dark] .pc-sealbl{fill:#F3F5FF}
+:root[data-theme=dark] .pc-zlbl{fill:#F3F5FF}
+:root[data-theme=dark] .pc-riv.channel{stroke:#2A2A2A}
+:root[data-theme=dark] .pc-riv.canal{stroke:#2A2A2A}
+:root[data-theme=dark] .pc-rlbl{fill:#F3F5FF;stroke:#2A2A2A}
+:root[data-theme=dark] .pc-t .st-approved{stroke:#8997D6}
+:root[data-theme=dark] .pc-t .st-planned{stroke:#8997D6}
+:root[data-theme=dark] .pc-lbl{fill:#A9B1D6}
+:root[data-theme=dark] .pc-lbl.up{fill:#F3F5FF}
+:root[data-theme=dark] .pc-lbl.big{fill:#A9B1D6}
+:root[data-theme=dark] .pc-kcn{fill:#1F1F1F}
+:root[data-theme=dark] .pc-hl{fill:#C9CFEA}
+:root[data-theme=dark] .pc-icd{fill:#FFD45D;stroke:#2A2A2A}
+:root[data-theme=dark] .pc-wh{fill:#FFD45D;stroke:#2A2A2A}
+:root[data-theme=dark] .pc-cold{stroke:#2A2A2A}
+:root[data-theme=dark] .pc-air{fill:#A9B1D6;stroke:#2A2A2A}
+:root[data-theme=dark] .pc-roadlbl{fill:#FFD45D;stroke:#2A2A2A}
+:root[data-theme=dark] .pc-bl{fill:#FFD45D;stroke:#2A2A2A}
+:root[data-theme=dark] .pc-legend{border-top:1px solid var(--line,#2A2A2A);background:var(--card,#161616);color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .pc-legend i.hatch{background:repeating-linear-gradient(45deg,#2938A8 0 2px,#161616 2px 5px)}
+:root[data-theme=dark] .pc-legend i.dash{background:#161616;border:1.3px dashed #8997D6}
+:root[data-theme=dark] .pc-legend i.dot{background:#161616;border:1.5px dotted #8997D6}
+:root[data-theme=dark] .pc-legend i.cap{background:#161616}
+:root[data-theme=dark] .pc-side{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .pc-sh{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .pc-zn{color:#F3F5FF;border-bottom:1px solid var(--line,#2A2A2A)}
+:root[data-theme=dark] .pc-li{color:var(--ink,#A9B1D6)}
+:root[data-theme=dark] .pc-li:hover{background:#1F1F1F}
+:root[data-theme=dark] .pc-li small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .pc-back{color:var(--blue,#8FB6FF)}
+:root[data-theme=dark] .pc-side h4{color:var(--navy,#59C5C8)}
+:root[data-theme=dark] .pc-alias{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .pc-info th{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .pc-info td{color:var(--ink,#A9B1D6)}
+:root[data-theme=dark] .pc-info tr+tr th,:root[data-theme=dark] .pc-info tr+tr td{border-top:1px solid #2A2A2A}
+:root[data-theme=dark] .pc-isrc{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .pc-assume{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .pc-assume input{border:1px solid var(--line,#2A2A2A)}
+:root[data-theme=dark] .pc-cmp th.desc::after{color:var(--blue,#8FB6FF)}
+:root[data-theme=dark] .pc-cmp th.asc::after{color:var(--blue,#8FB6FF)}
+:root[data-theme=dark] .pc-cmp tbody tr.sel td{background:#3A3410}

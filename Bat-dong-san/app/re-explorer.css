@@ -123,3 +123,66 @@ html[data-theme=dark] .rx-thin-card,html.dark .rx-thin-card,html[data-theme=dark
 .rx-prodtbl tr.rx-pold td{color:#8a93a8}.rx-prodtbl th:nth-child(n+2):nth-child(-n+6){text-align:right}
 .rx-det .rx-prodtbl{margin-top:4px}
 @media (max-width:480px){.rx-kpi-prod{grid-column:1/-1}}
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] .rx-grp small{color:#A9B1D6}
+:root[data-theme=dark] .rx-tk:hover{background:#161616}
+:root[data-theme=dark] .rx-tk[aria-selected=true]{border-color:#8997D6}
+:root[data-theme=dark] .rx-head b{color:#F3F5FF}
+:root[data-theme=dark] .rx-tkbig{color:#F3F5FF}
+:root[data-theme=dark] .rx-chip{color:#8FB6FF;background:#1F1F1F}
+:root[data-theme=dark] .rx-note{color:#A9B1D6}
+:root[data-theme=dark] .rx-asof{color:#A9B1D6}
+:root[data-theme=dark] .rx-seg{background:#1F1F1F}
+:root[data-theme=dark] .rx-seg button{color:#A9B1D6}
+:root[data-theme=dark] .rx-seg button[aria-pressed=true]{background:#2938A8;color:#fff}
+:root[data-theme=dark] .rx-kpi span{color:#A9B1D6}
+:root[data-theme=dark] .rx-kpi b{color:#F3F5FF}
+:root[data-theme=dark] .rx-kpi em{color:#A9B1D6}
+:root[data-theme=dark] .rx-h{color:#F3F5FF}
+:root[data-theme=dark] .rx-u{color:#A9B1D6}
+:root[data-theme=dark] .rx-src{color:#A9B1D6}
+:root[data-theme=dark] .rx-src a{color:#8FB6FF}
+:root[data-theme=dark] .rx-foot{color:#A9B1D6}
+:root[data-theme=dark] .rx-mapctl label{color:#A9B1D6}
+:root[data-theme=dark] .rx-mapctl select,:root[data-theme=dark] .rx-tblbar input{border:1px solid #2A2A2A;background:#161616;color:#F3F5FF}
+:root[data-theme=dark] .rx-mapbtn button{border:1px solid #2A2A2A;background:#161616;color:#F3F5FF}
+:root[data-theme=dark] .rx-map{background:#1F1F1F;border:1px solid #2A2A2A}
+:root[data-theme=dark] .rx-mapcard:fullscreen{background:#161616}
+:root[data-theme=dark] .rx-mapmsg{color:#A9B1D6}
+:root[data-theme=dark] .rx-legend{color:#A9B1D6}
+:root[data-theme=dark] .rx-cl span{border:2px solid #2A2A2A}
+:root[data-theme=dark] .rx-isl{color:#A9B1D6}
+:root[data-theme=dark] .rx-pop b{color:#F3F5FF}
+:root[data-theme=dark] .rx-pop-sub{color:#A9B1D6}
+:root[data-theme=dark] .rx-pop th{color:#A9B1D6}
+:root[data-theme=dark] .rx-warn{color:#FF7A8A}
+:root[data-theme=dark] .rx-tblbar{color:#A9B1D6}
+:root[data-theme=dark] .rx-tbl th{color:#A9B1D6;background:#1C2553}
+:root[data-theme=dark] .rx-tbl td{border-top:1px solid #2A2A2A}
+:root[data-theme=dark] .rx-tbl tbody tr[data-rx-pid]:hover,:root[data-theme=dark] .rx-tbl tr.rx-on{background:#1F1F1F}
+:root[data-theme=dark] .rx-tbl tfoot td{border-top:2px solid #2A2A2A}
+:root[data-theme=dark] .rx-tbl.rx-snap th:first-child{color:#A9B1D6}
+:root[data-theme=dark] .rx-exp{color:#8FB6FF}
+:root[data-theme=dark] .rx-detail td{background:#1F1F1F}
+:root[data-theme=dark] .rx-det q{color:#A9B1D6}
+:root[data-theme=dark] .rx-mdot small{color:#A9B1D6}
+:root[data-theme=dark] .rx-m-done{color:#F3F5FF}
+:root[data-theme=dark] .rx-m-in_progress{color:#8FB6FF}
+:root[data-theme=dark] .rx-root .kc-sec-h h3{color:#59C5C8}
+:root[data-theme=dark] .rx-root .kc-sec-h p{color:#A9B1D6}
+:root[data-theme=dark] .rx-root .kc-gap{color:#A9B1D6}
+:root[data-theme=dark] .rx-root .card{background:#161616;border:1px solid var(--fs-line,#2A2A2A)}
+:root[data-theme=dark] .rx-mapseg{background:#1F1F1F}
+:root[data-theme=dark] .rx-mapseg button{color:#A9B1D6}
+:root[data-theme=dark] .rx-mapseg button[aria-pressed=true]{background:#2938A8;color:#fff}
+:root[data-theme=dark] .rx-unplaced{color:#A9B1D6}
+:root[data-theme=dark] .rx-unplaced summary{color:#F3F5FF}
+:root[data-theme=dark] .rx-flag{background:#3A3410;color:#FFD45D}
+:root[data-theme=dark] .rx-flag.rx-f-est{background:#3A3410;color:#FFD45D}
+:root[data-theme=dark] .rx-flag.rx-f-fc{background:#1F1F1F;color:#C9CFEA}
+:root[data-theme=dark] .rx-st-grid div{border:1px solid #2A2A2A}
+:root[data-theme=dark] .rx-st-grid span{color:#A9B1D6}
+:root[data-theme=dark] .rx-st-grid b{color:#F3F5FF}
+:root[data-theme=dark] .rx-st-grid em{color:#A9B1D6}
+:root[data-theme=dark] .rx-m-blocked{color:#FF7A8A}
+:root[data-theme=dark] .rx-pill{background:#1F1F1F;color:#8FB6FF}

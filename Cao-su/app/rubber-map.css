@@ -92,3 +92,21 @@
 /* 04/12/2026: hàng chọn doanh nghiệp nằm trên bản đồ, một hàng riêng */
 .rm-bar .rm-cogrp{flex-basis:100%}
 .rm-bar .rm-cogrp .rm-chips{margin-bottom:0}
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] .rm-seg{background:var(--card,#161616)}
+:root[data-theme=dark] .rm-bar select{background:var(--card,#161616)}
+:root[data-theme=dark] .rm-tools button{background:var(--card,#161616)}
+:root[data-theme=dark] .rm-legend{background:color-mix(in srgb,var(--card,#161616) 94%,transparent)}
+:root[data-theme=dark] .rm-label.cty{color:#A9B1D6}
+:root[data-theme=dark] .rm-label.isl{color:#F3F5FF}
+:root[data-theme=dark] .leaflet-tooltip.rm-tip{color:#A9B1D6}
+:root[data-theme=dark] .rm-tip dt{color:#A9B1D6}
+:root[data-theme=dark] .rm-tip .rm-tsrc{color:#A9B1D6}
+:root[data-theme=dark] .rm-sel h3{color:var(--navy,#59C5C8)}
+:root[data-theme=dark] .rm-kpi .v{color:var(--navy,#F3F5FF)}
+:root[data-theme=dark] .rm-h4{color:var(--navy,#59C5C8)}
+:root[data-theme=dark] .rm-rank button[aria-current="true"] span:first-child{color:var(--navy,#F3F5FF)}
+:root[data-theme=dark] .rm-co b{color:var(--navy,#F3F5FF)}
+:root[data-theme=dark] .rm-st{background:#3A3410;color:#FFD45D}
+:root[data-theme=dark] .rm-st.s6,:root[data-theme=dark] .rm-st.s7{background:#123B33;color:#4FD69C}
+:root[data-theme=dark] .rm-ins h4{color:var(--navy,#59C5C8)}

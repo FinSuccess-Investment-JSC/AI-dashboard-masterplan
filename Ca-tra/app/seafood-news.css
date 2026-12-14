@@ -69,3 +69,12 @@
 #sf-news .pn-related { overflow-wrap: anywhere; }
 /* Thẻ chủ đề bố cục cũ (ts-t1…) trong details.of-rest cuối tab Chủ đề nóng. */
 .majorpane[data-tab="mt7"] > .of-rest { margin-top: 1rem; }
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] #sf-news{--pn-navy:#8997D6;--pn-border:#2A2A2A;--pn-muted:#A9B1D6;color:#A9B1D6}
+:root[data-theme=dark] #sf-news .pn-featured,:root[data-theme=dark] #sf-news .pn-feed,:root[data-theme=dark] #sf-news .pn-sidebar-section{background:#161616}
+:root[data-theme=dark] #sf-news .pn-lead{background:#1F1F1F}
+:root[data-theme=dark] #sf-news button:focus-visible,:root[data-theme=dark] #sf-news summary:focus-visible,:root[data-theme=dark] #sf-news a:focus-visible{outline:2px solid #8997D6}
+:root[data-theme=dark] #sf-news .pn-controls input,:root[data-theme=dark] #sf-news .pn-controls select,:root[data-theme=dark] #sf-news button{background:#161616}
+:root[data-theme=dark] #sf-news .pn-detail{background:#1F1F1F}
+:root[data-theme=dark] #sf-news .pn-dialog{color:#A9B1D6}
+:root[data-theme=dark] #sf-news .pn-widen{background:#161616}

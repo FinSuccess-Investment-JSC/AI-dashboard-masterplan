@@ -669,7 +669,7 @@ const CSS = `
 .vt-sort td.num,.vt-sort th.num{text-align:right;font-variant-numeric:tabular-nums}.vt-sort tbody tr{cursor:pointer}.vt-sort tbody tr:hover td{background:#f4f6fb}
 .vt-profile h3 small{font-weight:500;color:var(--muted,#7a8399);font-size:12px}.vt-profile .pf-ctl{flex-wrap:wrap}
 .pp-tcard td{white-space:normal}
-:root[data-theme=dark] .vt-col,:root[data-theme=dark] .vt-tk{background:var(--card,#141a33)}:root[data-theme=dark] .vt-tk.ls{background:#26306b;color:#dfe4ff!important;border-color:#3a4590}:root[data-theme=dark] .vt-sort tbody tr:hover td{background:#1b2244}
+:root[data-theme=dark] .vt-col,:root[data-theme=dark] .vt-tk{background:var(--card,#161616)}:root[data-theme=dark] .vt-tk.ls{background:#232D5E;color:#C9CFEA!important;border-color:#3a4590}:root[data-theme=dark] .vt-sort tbody tr:hover td{background:rgba(89,197,200,.06)}:root[data-theme=dark] .vt-tk.gov{background:#3A3410;color:#FFD45D;border-color:#4A4220}
 @media (max-width:760px){.vt-chain .vt-flow{flex-direction:column}.vt-arr{transform:rotate(90deg)}.vt-sort{min-width:900px}}
 `;
 if (window.SectorBoot) SectorBoot.add(-1, start); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

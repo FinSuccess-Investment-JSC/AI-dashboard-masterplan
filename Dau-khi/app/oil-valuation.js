@@ -78,7 +78,7 @@ const css = `.ov3-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:cente
 .ov3-legend{gap:6px}.ov3-legend button{border:1px solid #d6dbe8;background:#fff;color:#3b4256;border-radius:999px;padding:3px 9px;font:600 11.5px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .ov3-legend button small{font-weight:500;color:#7a8399}.ov3-legend button[aria-pressed=false]{opacity:.45}.ov3-legend button[aria-pressed=false] i{background:#c9cfdd!important}
 .ov3 .ol2-svg svg{width:100%;height:auto;display:block}.ov3 .ol2-ax{font:11px Inter,sans-serif;fill:#7a8399}
-html[data-theme=dark] .ov3-legend button,html[data-theme=dark] .ov3-ctl .ol2-seg button{background:#131a3d;color:#dfe6f7;border-color:#2c3670}`;
+html[data-theme=dark] .ov3-legend button,html[data-theme=dark] .ov3-ctl .ol2-seg button{background:#18204A;color:#F3F5FF;border-color:#2A3360}`;
 const st = document.createElement('style'); st.textContent = css; document.head.append(st);
 let tries = 0;
 const mount = () => { const body = document.querySelector('#of-mt14-valuation .of-body'); if (body && body.querySelector('.pv-wrap')) { build(body); return true; } return false; };

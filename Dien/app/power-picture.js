@@ -874,8 +874,8 @@ const CSS = `
 .pp-flow-box small{font-weight:400;color:var(--muted,#7a8399)}.pp-arrow{align-self:center;color:#2938A8;font-weight:700}
 .pp-expo tr.pp-hl td{background:#fff4d6!important}.pv-res.pp-hl{stroke:#c98a00;stroke-width:3}
 .pp-part{background:#fff1d6;color:#7a5200;border-radius:4px;padding:0 5px}.pp-moved{opacity:.85}.pp-old{display:none!important}
-:root[data-theme=dark] .pp-panel{background:color-mix(in srgb,var(--card,#141a33) 94%,#6171C5 6%)}:root[data-theme=dark] .pp-expo tr.pp-hl td{background:#3a3214!important}
-:root[data-theme=dark] .pp-lv-A{background:#26306b;color:#dfe4ff}:root[data-theme=dark] .pp-lv-B{background:#4a3b12;color:#ffe3a6}:root[data-theme=dark] .pp-lv-C{background:#4b1d34;color:#ffd0e6}
+:root[data-theme=dark] .pp-panel{background:color-mix(in srgb,var(--card,#161616) 94%,#6171C5 6%)}:root[data-theme=dark] .pp-expo tr.pp-hl td{background:#3A3410!important}
+:root[data-theme=dark] .pp-lv-A{background:#232D5E;color:#C9CFEA}:root[data-theme=dark] .pp-lv-B{background:#3A3410;color:#FFD45D}:root[data-theme=dark] .pp-lv-C{background:#43172A;color:#FF7A8A}
 @media (max-width:760px){.pp-pane>.pp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-div-row{grid-template-columns:96px 1fr 60px}.pp-div-row em{grid-column:2/4}.pp-interp dl{grid-template-columns:1fr}.pp-as-row{grid-template-columns:1fr}.pp-panel{padding:12px 10px}}
 `;
 // CSS cho khung 3 lớp (12/11/2026): kết luận chính, nhãn trạng thái, chỉ tiêu, máy tính kịch bản; màu KPI trung tính.
@@ -904,8 +904,8 @@ const CSS2 = `
 :root[data-theme=dark] .pp-stage{border-color:#8997D6}:root[data-theme=dark] .pp-stage span{background:#2938A8}
 @media (max-width:760px){.pp-flow-ar{display:none}.pp-flow-s{flex-basis:100%}}
 @media (max-width:760px){.pp-tcard table,.pp-expo table{min-width:720px}.pp-twocol{grid-template-columns:1fr}.pp-deep dl{grid-template-columns:1fr}.pp-m{min-width:46%}}
-:root[data-theme=dark] .pp-take{background:color-mix(in srgb,var(--card,#141a33) 90%,#6171C5 10%)}
-:root[data-theme=dark] .pp-st-Verified{background:#173d27;color:#bfe8cc}:root[data-theme=dark] .pp-st-Estimated{background:#4a3b12;color:#ffe3a6}:root[data-theme=dark] .pp-st-Scenario{background:#33245c;color:#ddd0ff}:root[data-theme=dark] .pp-st-Insufficient{background:#262c3d;color:#b4bbdd;border-color:#3a4260}:root[data-theme=dark] .pp-st-Stale{background:#4a1f1b;color:#ffc9c2}
+:root[data-theme=dark] .pp-take{background:color-mix(in srgb,var(--card,#161616) 90%,#6171C5 10%)}
+:root[data-theme=dark] .pp-st-Verified{background:#123B33;color:#4FD69C}:root[data-theme=dark] .pp-st-Estimated{background:#3A3410;color:#FFD45D}:root[data-theme=dark] .pp-st-Scenario{background:#33245c;color:#ddd0ff}:root[data-theme=dark] .pp-st-Insufficient{background:#262c3d;color:#b4bbdd;border-color:#3a4260}:root[data-theme=dark] .pp-st-Stale{background:#43172A;color:#FF7A8A}
 `;
 function start() {
   if (!document.getElementById('pp-style')) { const s = el('style'); s.id = 'pp-style'; s.textContent = CSS + CSS2; document.head.append(s); }

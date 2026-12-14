@@ -48,7 +48,7 @@
 .fb-gm-arrow svg{width:10px;height:10px;display:block}
 .fb-gm-tip{font-size:12px}
 @media (max-width:760px){.fb-gm-map{height:560px}.fb-gm-side{position:static;width:auto;max-height:none;margin-top:8px;box-shadow:none}}
-:root[data-theme=dark] .fb-gm-side{background:#161a24;border-color:#2a2f3d}:root[data-theme=dark] .fb-gm-side dd,:root[data-theme=dark] .fb-gm-sup span{color:#e6e9f5}
+:root[data-theme=dark] .fb-gm-side{background:#161616;border-color:#2A2A2A}:root[data-theme=dark] .fb-gm-side dd,:root[data-theme=dark] .fb-gm-sup span{color:#F3F5FF}
 .fb-gm-sum{margin-top:16px;padding-top:14px;border-top:1px solid var(--line,#e3e7f0)}
 .fb-gm-bars{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .fb-gm-bar{display:grid;grid-template-columns:280px 1fr;gap:12px;align-items:center;font-size:12.5px}
@@ -61,3 +61,20 @@
 @media (max-width:760px){.fb-gm-bar{grid-template-columns:1fr}}
 /* Bỏ viền focus của trình duyệt khi bấm vào bản đồ (viền xanh quanh khung), 30/11/2026 */
 .fb-gm-map.leaflet-container:focus,.fb-gm-map.leaflet-container:focus-visible{outline:none}
+
+/* Dark mode — theo DARK_MODE.md */
+:root[data-theme=dark] .fb-gm-side{background:#161616;border-color:#2A2A2A}
+:root[data-theme=dark] .fb-gm-side h4{color:#59C5C8}
+:root[data-theme=dark] :is(.fb-gm-side dt,.fb-gm-k,.fb-gm-x,.fb-gm-sup em,.fb-gm-bn small,.fb-gm-loading){color:#A9B1D6}
+:root[data-theme=dark] :is(.fb-gm-side dd,.fb-gm-sup span,.fb-gm-note,.fb-gm-legend,.fb-gm-bn b,.fb-gm-bt em,.fb-gm-ins){color:#F3F5FF}
+:root[data-theme=dark] :is(.fb-gm-na,.fb-gm-prec,.fb-gm-tbl td small){color:#A3A3A3}
+:root[data-theme=dark] .fb-gm-warn{color:#FFD45D}
+:root[data-theme=dark] .fb-gm-src a{color:#8FB6FF}
+:root[data-theme=dark] .fb-gm-ctl .fb-gm-seg{background:#18204A;border-color:#2A3360}
+:root[data-theme=dark] .fb-gm-seg button{color:#B4BBDD}
+:root[data-theme=dark] .fb-gm-seg button:hover{background:#2A2A2A;color:#fff}
+:root[data-theme=dark] .fb-gm-seg button[aria-pressed="true"]{background:#2938A8;color:#fff}
+:root[data-theme=dark] .fb-gm-sum{border-top-color:#2A2A2A}
+:root[data-theme=dark] .fb-gm-swb{background:#8997D6}
+:root[data-theme=dark] .fb-gm-ins{background:rgba(89,197,200,.08);border-left-color:#59C5C8}
+:root[data-theme=dark] .fb-gm-map{border-color:#2A2A2A}

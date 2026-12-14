@@ -139,3 +139,8 @@
 .sgc-grid.is-focus :is(.sgc-cell,.sgc-co,.sgc-h,.sgc-lane):not(.is-on):not(.sgc-corner){opacity:.22}
 .sgc-grid.is-focus .sgc-lane.is-on{background:#C9D2F0}
 .sgc-foot{margin-top:8px}
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .sgv-box h4 span{background:#161616}
+
+/* Dark mode — theo DARK_MODE.md */
+html[data-theme="dark"] .sg-next{border-color:#2A3360;color:#8FB6FF}

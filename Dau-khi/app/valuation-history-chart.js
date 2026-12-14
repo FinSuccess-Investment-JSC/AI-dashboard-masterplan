@@ -81,7 +81,7 @@ const css = `.ov3-ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:cente
 .ov3-cv{position:relative;height:420px}
 .ov3-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ov3-legend button{border:1px solid #d6dbe8;background:#fff;color:#3b4256;border-radius:999px;padding:3px 10px;font:600 11.5px Inter,Arial,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .ov3-legend button small{font-weight:500;color:#7a8399}.ov3-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.ov3-legend button[aria-pressed=false]{opacity:.45}.ov3-legend button[aria-pressed=false] i{background:#c9cfdd!important}
-html[data-theme=dark] .ov3-seg button,html[data-theme=dark] .ov3-legend button{background:#131a3d;color:#dfe6f7;border-color:#2c3670}`;
+html[data-theme=dark] .ov3-seg button,html[data-theme=dark] .ov3-legend button{background:#18204A;color:#B4BBDD;border-color:#2A3360}html[data-theme=dark] .ov3-seg button[aria-pressed=true],html[data-theme=dark] .ov3-seg button.on,html[data-theme=dark] .ov3-seg button.active{background:#2938A8;color:#fff;border-color:#2938A8}`;
 const st = document.createElement('style'); st.textContent = css; document.head.append(st);
 const mount = () => { const wrap = document.querySelector('.pv-wrap'); if (!wrap || document.querySelector('.ov3')) return !!document.querySelector('.ov3'); build(wrap.parentElement); return !!document.querySelector('.ov3'); };
 const mo = new MutationObserver(() => { if (mount()) mo.disconnect(); });
