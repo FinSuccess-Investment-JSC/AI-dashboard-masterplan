@@ -52,8 +52,11 @@
     plan: {path: 'Masterplan/', label: 'Master plan'}
   };
   const aliases = {'hang-khong':'aviation', 'hangkhong':'aviation', 'aviation':'aviation', 'san-bay':'aviation', 'chan-nuoi':'livestock', 'channuoi':'livestock', 'heo':'livestock', 'livestock':'livestock', 'nhua':'plastic', 'nganh-nhua':'plastic', 'plastic':'plastic', 'vlxd':'materials', 'vat-lieu':'materials', 'vat-lieu-xay-dung':'materials', 'xi-mang':'materials', 'materials':'materials', 'cao-su':'rubber', 'caosu':'rubber', 'rubber':'rubber', 'thep':'steel', 'steel':'steel', 'dau-khi':'oil', 'duong':'sugar', 'sugar':'sugar', 'ngan-hang':'bank', 'bank':'bank', 'chung-khoan':'securities', 'ck':'securities', 'securities':'securities', 'dien':'power', 'power':'power', 'bat-dong-san':'realestate', 'bds':'realestate', 'realestate':'realestate', 'bat-dong-san-kcn':'industrial', 'kcn':'industrial', 'bds-kcn':'industrial', 'industrial':'industrial', 'det-may':'textile', 'textile':'textile', 'cang-bien':'port', 'cang':'port', 'port':'port', 'nong-nghiep':'agri', 'agri':'agri', 'thuy-san':'seafood', 'seafood':'seafood', 'ca-tra':'pangasius', 'catra':'pangasius', 'pangasius':'pangasius', 'tom':'shrimp', 'shrimp':'shrimp', 'van-tai-bien':'shipping', 'van-tai':'shipping', 'shipping':'shipping', 'xay-dung':'construction', 'vlxd':'construction', 'dau-tu-cong':'construction', 'construction':'construction', 'bao-hiem':'insurance', 'insurance':'insurance', 'ban-le':'retail', 'sua':'dairy', 'dairy':'dairy', 'bia':'beer', 'beer':'beer', 'o-to':'auto', 'oto':'auto', 'o-to-xe-may':'auto', 'auto':'auto', 'tieu-dung':'retail', 'retail':'retail', 'duoc':'pharma', 'y-te':'pharma', 'pharma':'pharma', 'phan-bon':'fertilizer', 'phanbon':'fertilizer', 'fertilizer':'fertilizer', 'xut-clo':'chloralkali', 'hoa-chat':'chloralkali', 'hoachat':'chloralkali', 'p4':'chloralkali', 'p4-xut-clo':'chloralkali', 'phot-pho':'chloralkali', 'photpho':'chloralkali', 'xutclo':'chloralkali', 'xut':'chloralkali', 'chloralkali':'chloralkali', 'chlor-alkali':'chloralkali', 'vien-thong':'telecom', 'telecom':'telecom', 'vienthong':'telecom'};
+  // 14/12/2026: nút trang chủ của trang ngành về trang danh sách ngành mới (repo finsuccess-sector trên GitLab).
+  const SECTOR_LIST = 'https://pages.fisc.vn/finsuccess-sector-6a86e9/';
   function href(key) {
     if (!routes[key]) throw new Error('Unknown dashboard route: '+key);
+    if (key === 'home') return SECTOR_LIST;
     const url = new URL(routes[key].path, root);
     if (version) url.searchParams.set('v', version);
     return url.href;
@@ -538,4 +541,10 @@
   const later = () => setTimeout(run, 350);
   SectorBoot.add(-1, run); SectorBoot.add(2000, run); // sector-boot.js (gói ngành)
   document.addEventListener('click', e => { if (e.target.closest('.majortabbtn, .tabbtn, summary')) later(); });
+})();
+
+(function(){
+  const NEW_HOME = 'https://pages.fisc.vn/finsuccess-sector-6a86e9/';
+  function fix(){ document.querySelectorAll('a[href="../"],a[href="../index.html"],a[href^="../?"]').forEach(function(a){ a.href = NEW_HOME; }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
 })();
