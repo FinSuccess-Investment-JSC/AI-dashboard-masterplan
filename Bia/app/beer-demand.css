@@ -14,3 +14,7 @@
 html[data-theme="dark"] .bd-svg .v{fill:#F5F5F5}
 html[data-theme="dark"] .bd-svg .g{stroke:#333}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .bd-svg .g{stroke:#333}}
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] .bd-svg{fill:#A9B1D6}
+:root[data-theme=dark] .card .dtable>summary{color:#A9B1D6}
+:root[data-theme=dark] .card .dtable th,:root[data-theme=dark] .card .dtable td{border-bottom:1px solid #2A2A2A}

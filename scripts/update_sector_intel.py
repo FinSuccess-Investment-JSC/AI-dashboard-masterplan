@@ -39,6 +39,9 @@ def has_nan(o, path="", out=None):
 
 
 STRENGTH_STEPS = [
+    ("scripts/build_sector_derived.py", "4b/9 derived (làm mượt, Z-score)"),
+    ("scripts/build_sector_flowbreadth.py", "4c/9 dòng tiền & độ rộng"),
+    ("scripts/build_sector_smoothing_backtest.py", "4d/9 backtest làm mượt"),
     ("scripts/build_sector_index_variants.py", "5/9 index variants"),
     ("scripts/build_sector_strength.py", "6/9 strength"),
     ("scripts/build_sector_strength_backtest.py", "7/9 strength backtest"),
@@ -46,6 +49,10 @@ STRENGTH_STEPS = [
     ("scripts/build_sector_baskets.py", "8b/9 danh sách mã theo ngành"),
 ]
 STRENGTH_TESTS = [
+    "tests/si-derived.test.py",
+    "tests/si-derived-series.test.py",
+    "tests/si-flowbreadth.test.py",
+    "tests/si-smoothing-backtest.test.py",
     "tests/si-index-variants.test.py",
     "tests/si-strength.test.py",
     "tests/si-strength-backtest.test.py",
@@ -65,8 +72,9 @@ def strength_sanity(last_ok):
     lcw = last_ok[-1]["id"] if last_ok else None
     for f in ("index-variants.json", "strength.json", "strength-backtest.json", "strength-insights.json"):
         o = load(SI / f)
-        if o.get("last_complete_week") != lcw:
-            errs.append(f"{f}: last_complete_week {o.get('last_complete_week')} != {lcw}")
+        wk = o.get("last_complete_week", o.get("week"))  # strength-insights.json ghi tuần ở khóa "week"
+        if wk != lcw:
+            errs.append(f"{f}: last_complete_week {wk} != {lcw}")
         bad = has_nan(o)
         if bad:
             errs.append(f"{f}: {len(bad)} giá trị NaN/Inf, vd {bad[:2]}")

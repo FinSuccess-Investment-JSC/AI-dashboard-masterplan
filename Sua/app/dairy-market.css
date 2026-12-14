@@ -7,3 +7,6 @@
 .card.sua-m .sua-m-tw table{border-collapse:collapse;width:100%;white-space:nowrap}
 .card.sua-m .sua-m-tw th,.card.sua-m .sua-m-tw td{padding:3px 8px;border-bottom:1px solid #e6e9ef;text-align:right}
 .card.sua-m .sua-m-tw th:first-child,.card.sua-m .sua-m-tw td:first-child{text-align:left}
+
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .card.sua-m .sua-m-tw th,html[data-theme="dark"] .card.sua-m .sua-m-tw td{border-bottom:1px solid #2A2A2A}

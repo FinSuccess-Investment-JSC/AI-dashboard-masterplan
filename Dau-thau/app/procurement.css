@@ -108,3 +108,8 @@ html[data-theme="dark"] .pq-bar{background:#262626}
 html[data-theme="dark"] .pq-bar i{background:#59C5C8}
 html[data-theme="dark"] .pq-root code{background:#1F1F1F!important;color:#F5F5F5!important}
 html[data-theme="dark"] .pq-chip{background:#3A2F0B;color:#FFD45D}
+
+/* ===== Chế độ tối (dark-mode-fix) ===== */
+html[data-theme="dark"] .pq-tabs .tabbtn[aria-selected="true"] small{color:#0A0A0A!important}
+html[data-theme="dark"] .pq-tbl details.table-fold>summary{background:#1F1F1F!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] .pq-tbl details.table-fold>summary :is(.table-fold-label,.table-fold-meta){color:#F3F5FF!important}

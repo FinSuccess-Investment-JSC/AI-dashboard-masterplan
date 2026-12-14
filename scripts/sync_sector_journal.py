@@ -14,7 +14,7 @@ def main(check=False):
     bad = []
     for page in sorted(ROOT.glob('*/index.html')):
         s = page.read_text(encoding='utf-8')
-        if '<nav class="majortabs">' not in s or not (page.parent / 'app').is_dir():
+        if not re.search(r'<nav class="majortabs[ "]', s) or not (page.parent / 'app').is_dir():
             continue
         dst = page.parent / 'app' / 'sector-journal.js'
         tag = f'<script src="app/sector-journal.js?v={ver}"></script>\n'

@@ -1,6 +1,6 @@
 /* Ô tô – Xe máy · Tổng quan: sơ đồ chuỗi giá trị tương tác + 4 mô hình kiếm tiền (auto-chain.js, 28/11/2026). */
 .ac{--ac-goods:#3d4653;--ac-money:#1f9a82;--ac-eq:#861C52;--ac-mfg:#2938A8;--ac-dealer:#23868a;--ac-after:#a87c00;--ac-line:var(--line,#E3E8F0);--ac-card:var(--card,#fff);--ac-ink:var(--ink,#334155);--ac-muted:var(--muted,#64748B);--ac-soft:#f6f8fc;font-size:12.5px;color:var(--ac-ink)}
-:root[data-theme=dark] .ac{--ac-goods:#c3c9d6;--ac-money:#4fd1b5;--ac-eq:#e07fb0;--ac-mfg:#8fa0ff;--ac-dealer:#6fd3d6;--ac-after:#e6bb45;--ac-soft:#1d1f26;--ac-line:#2c3140}
+:root[data-theme=dark] .ac{--ac-goods:#c3c9d6;--ac-money:#4fd1b5;--ac-eq:#e07fb0;--ac-mfg:#8fa0ff;--ac-dealer:#6fd3d6;--ac-after:#e6bb45;--ac-soft:#1F1F1F;--ac-line:#2A2A2A}
 .ac *{box-sizing:border-box}
 .ac-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:2px 0 12px}
 .ac-seg{display:inline-flex;border:1px solid var(--ac-line);border-radius:9px;overflow:hidden;background:var(--ac-card)}
@@ -40,7 +40,7 @@
 .ac-tk.eq{border-color:var(--ac-eq);background:#f7ecf2;color:var(--ac-eq)}
 .ac-tk[aria-pressed=true]{background:#1F2677;color:#fff;border-style:solid;border-color:#1F2677}
 .ac-tk:focus-visible{outline:2px solid #59C5C8;outline-offset:1px}
-:root[data-theme=dark] .ac-tk{background:#20264d;color:#c8d0ff}
+:root[data-theme=dark] .ac-tk{background:#232D5E;color:#C9CFEA}
 :root[data-theme=dark] .ac-tk.eq{background:#3a1a2c;color:#f2b8d4}
 .ac-none{font-size:10.5px;color:var(--ac-muted);font-style:italic;line-height:1.3}
 .ac-map.focus .ac-node:not(.hit),.ac-map.focus .ac-box:not(.hit){opacity:.35}
@@ -169,3 +169,21 @@
   .ac-flow .ar{flex:0 0 18px;transform:rotate(90deg)}
 }
 
+
+/* Dark mode — theo DARK_MODE.md */
+:root[data-theme=dark] .ac{--ac-money:#4FD69C;--ac-eq:#D2559A;--ac-mfg:#8997D6;--ac-dealer:#59C5C8;--ac-after:#FFD45D;--ac-soft:#1F1F1F;--ac-line:#2A2A2A;--ac-card:#161616;--ac-ink:#F3F5FF;--ac-muted:#A9B1D6}
+:root[data-theme=dark] .ac-seg{background:#18204A;border-color:#2A3360}
+:root[data-theme=dark] .ac-seg button{color:#B4BBDD;border-right-color:#2A3360}
+:root[data-theme=dark] .ac-seg button[aria-pressed=true]{background:#2938A8;color:#fff}
+:root[data-theme=dark] .ac-node:hover,:root[data-theme=dark] .ac-node:focus-visible,:root[data-theme=dark] .ac-box:hover,:root[data-theme=dark] .ac-box:focus-visible{border-color:#59C5C8;box-shadow:0 0 0 1px rgba(255,212,93,.25)}
+:root[data-theme=dark] .ac-node.direct{border-color:#6274F0;box-shadow:inset 0 3px 0 #6274F0}
+:root[data-theme=dark] .ac-ic{color:#8997D6}
+:root[data-theme=dark] .ac-vea .ac-ic{color:var(--ac-eq)}:root[data-theme=dark] .ac-after .ac-ic{color:var(--ac-after)}:root[data-theme=dark] .ac-eco .ac-ic{color:#A9B1D6}
+:root[data-theme=dark] .ac-node li::before{background:#6B7392}
+:root[data-theme=dark] .ac-tk{background:transparent;border-color:#6274F0;color:#C9CFEA}
+:root[data-theme=dark] .ac-tk.part{color:#9AA6EE}
+:root[data-theme=dark] .ac-tk.eq{background:#2A1620;border-color:var(--ac-eq);color:#F2B8D4}
+:root[data-theme=dark] .ac-tk[aria-pressed=true]{background:#2938A8;color:#fff;border-color:#2938A8}
+:root[data-theme=dark] .ac-tk.eq[aria-pressed=true]{background:#A3306F;border-color:#A3306F}
+:root[data-theme=dark] .ac-tip{background:#18204A;border:1px solid #2A3360;color:#F3F5FF}
+:root[data-theme=dark] .ac-tip dt{color:#7FE0E2}

@@ -1,0 +1,77 @@
+/* Chế độ tối riêng của trang Dầu khí (chỉ áp dụng khi html[data-theme="dark"]) */
+html[data-theme="dark"] .cl-idsrc{color:#8A8A8A!important}
+/* chuỗi giá trị dầu khí */
+html[data-theme="dark"] :is(.oc-zone-a){background:rgba(41,56,168,.28)!important}
+html[data-theme="dark"] :is(.oc-zone-b){background:rgba(27,154,152,.22)!important}
+html[data-theme="dark"] .oc-ph{background:#1F1F1F!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] .oc-bar-svc{background:#1F1F1F!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] :is(.oc-zone,.oc-ph b,.oc-bar-svc span){color:#F3F5FF!important}
+html[data-theme="dark"] :is(.oc-zone span,.oc-ph ul,.oc-ph li){color:#A3A3A3!important}
+/* bản đồ khí + bảng so sánh đường ống */
+html[data-theme="dark"] :is(.fb-gm-map,.fb-gm-wrap .leaflet-container){background:#1F1F1F!important}
+html[data-theme="dark"] .leaflet-container .leaflet-control-attribution{background:rgba(22,22,22,.85)!important;color:#A3A3A3!important}
+html[data-theme="dark"] .leaflet-control-attribution a{color:#59C5C8!important}
+html[data-theme="dark"] :is(.fb-gm-sum,.fb-gm-sum table){background:#161616!important}
+html[data-theme="dark"] .fb-gm-ins{background:rgba(89,197,200,.1)!important;color:#A9B1D6!important}
+html[data-theme="dark"] :is(.fb-gm-sum th,.fb-gm-sum td,.fb-gm-sum td.fs-bar-cell,.fb-gm-sum small,.fb-gm-sum .chart-sub,.fb-gm-sum .pw-src,.fb-gm-sum a.fs-nolink,.fb-gm-ins){color:#A3A3A3!important}
+html[data-theme="dark"] :is(.fb-gm-sum b,.fb-gm-sum em,.fb-gm-legend span,.fb-gm-sum td b){color:#F3F5FF!important}
+html[data-theme="dark"] .fb-gm-sum .chart-title{color:#F3F5FF!important}
+html[data-theme="dark"] :is(.fb-gm-isl,.fb-gm-cty,.fb-gm-lab,.fb-om-lab){color:#F3F5FF!important;text-shadow:0 0 3px #0A0A0A,0 0 3px #0A0A0A}
+html[data-theme="dark"] .fb-gm-plab span{color:#C4C4C4!important;text-shadow:0 0 3px #0A0A0A}
+html[data-theme="dark"] .ol3-num{background:#1F1F1F!important}
+html[data-theme="dark"] .ol3-num span{color:#9FB0FF!important}
+/* thượng nguồn: Gantt dự án, giàn khoan, thi vai */
+html[data-theme="dark"] :is(.up-seg,.oo-seg,.pg-seg){background:#1F1F1F!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] :is(.up-seg,.oo-seg,.pg-seg) button:not(.on):not([aria-pressed="true"]){color:#A3A3A3!important;background:transparent!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] :is(.up-seg,.oo-seg,.pg-seg) button:hover:not(.on){background:#2A2A2A!important}
+html[data-theme="dark"] :is(.gp,.pg-scroll,.pg-name,div.tv){background:#161616!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] :is(.gp-head,.gp-sec,.pg-hrow,.pg-corner,.pg-hc,.pg-hc.y,.pg-sec,.tv-head,.tv-axis,.tv-kpis>div){background:#1F1F1F!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] .pg-hc.cur{background:rgba(255,212,93,.18)!important}
+html[data-theme="dark"] .pg-track{background-color:#1F1F1F!important}
+html[data-theme="dark"] .pg-bar.c-opt{background:rgba(139,127,208,.35)!important}
+html[data-theme="dark"] .tv-bar.plan{background:rgba(139,127,208,.3)!important;color:#E4DEF7!important}
+html[data-theme="dark"] :is(.gp-head b,.gp-sec,.gp-name b,.gp-lane .gp-lb,.pg-corner,.pg-hc,.pg-sec b,.pg-name b,.pg-name span,.tv-name b,.tv-lb,.tv-axis span,.tv-kpis b,.tv-kpis span,.tv-kpis small,.pg-hc.y){color:#F3F5FF!important}
+html[data-theme="dark"] :is(.gp-name small,.tv-name small,.tv-lb small,.gp-lane .gp-lb.r){color:#A3A3A3!important}
+html[data-theme="dark"] .gp-tag.oil{background:rgba(41,56,168,.4)!important;color:#fff!important}
+html[data-theme="dark"] .gp-tag.gas{background:rgba(27,154,152,.35)!important;color:#fff!important}
+html[data-theme="dark"] .th-link span{color:#59C5C8!important}
+/* lọc dầu */
+html[data-theme="dark"] .rf-gauge{background:#2A2A2A!important}
+html[data-theme="dark"] .rf-badge{background:rgba(41,56,168,.3)!important;border-color:#2A2A2A!important;color:#FFD45D!important}
+/* chính sách */
+html[data-theme="dark"] #oil-policy .op-module{background:#161616!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] #oil-policy .op-badge{background:rgba(255,212,93,.16)!important;color:#FFD45D!important}
+html[data-theme="dark"] :is(.op-legend span,.op-src,.op-viz .chart-sub){color:#A3A3A3!important}
+html[data-theme="dark"] .op-viz,html[data-theme="dark"] .op-viz .chart-title{background:#161616!important}
+html[data-theme="dark"] .op-viz .chart-title{color:#F3F5FF!important}
+/* nút lọc tài chính */
+html[data-theme="dark"] :is(.pf-chips,.pf-seg,.pf-box)>button:not([aria-pressed="true"]):not(.on):not(.active){color:#A3A3A3!important;background:transparent!important}
+/* chủ đề nóng */
+html[data-theme="dark"] :is(.pn-featured,.pn-feed,.pn-sidebar-section,.pn-short,.pn-topic){background:#161616!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] :is(.pn-lead,.pn-detail,.pn-detail>button,.pn-pills>button,.pn-feed>button,.srcrow a.fs-nolink,.fs-arr-card p.note,details.note-icon>summary,details.note-icon>div){background:#1F1F1F!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] :is(.pn-meta,.pn-lead p,.pn-short p,.pn-topic p,.pn-detail p,.pn-controls label,.pn-detail a,.srcrow a.fs-nolink,.fs-arr-card p.note,details.note-icon div,details.note-icon p,.conf-note,.conf-note b,details.note-icon summary,td code,.gap-row td,.gap-row a,.gap-row b){color:#A3A3A3!important}
+html[data-theme="dark"] :is(.pn-header h2,.pn-featured h3,.pn-feed h3,.pn-sidebar-section h3,.gap-row b,.conf-note b){color:#F3F5FF!important}
+html[data-theme="dark"] .pn-pills>button[aria-pressed="true"],html[data-theme="dark"] .pn-pills>button.active{background:#2938A8!important;color:#fff!important}
+html[data-theme="dark"] .tx-row.neg .tx-dir{background:rgba(255,99,115,.14)!important;color:#FF8A94!important}
+html[data-theme="dark"] .tx-row.pos .tx-dir{background:rgba(52,199,130,.14)!important;color:#5FD9A1!important}
+html[data-theme="dark"] .tx-row.mix .tx-dir{background:rgba(139,127,208,.18)!important;color:#B9B0F5!important}
+html[data-theme="dark"] :is(.tx-row .tx-dir b,.tx-row .tx-dir span){color:inherit!important}
+html[data-theme="dark"] tr.gap-row td{background:rgba(255,99,115,.1)!important}
+/* chu kỳ */
+html[data-theme="dark"] :is(details.cy-more-ind,details[id^="cy-s"])>summary{color:#F3F5FF!important}
+/* bổ sung vòng 2 */
+html[data-theme="dark"] :is(.pp-head.cy-head h2,header.pn-header h2,.comparison-heading h2){color:#F3F5FF!important;-webkit-text-fill-color:#F3F5FF!important;background-image:none!important}
+html[data-theme="dark"] :is(.pn-lead,.pn-short,.pn-topic,.pn-detail,.pn-pills,.pn-feed)>button:not([aria-pressed="true"]){color:#9FB0FF!important}
+html[data-theme="dark"] :is(.pn-pills,.pn-detail,.pn-feed)>button:not([aria-pressed="true"]){background:#1F1F1F!important}
+html[data-theme="dark"] :is(.pf-chips>button,.pf-seg>button,.pf-box>button){color:#A3A3A3!important}
+html[data-theme="dark"] :is(.pf-chips,.pf-seg)>button.on,html[data-theme="dark"] :is(.pf-chips,.pf-seg)>button[aria-pressed="true"]{color:#fff!important}
+html[data-theme="dark"] :is(.p8-link,.pp-mh a>span,.pp-link){color:#9FB0FF!important}
+html[data-theme="dark"] .comparison-table :is(th.symbol-col,td.symbol-col){background:#1F1F1F!important}
+html[data-theme="dark"] .pv-subnav>button:not([aria-selected="true"]):not(.active):not(.on){background:#1F1F1F!important;color:#A3A3A3!important}
+html[data-theme="dark"] .pv-co-val>i{color:#9FB0FF!important}
+html[data-theme="dark"] :is(.rsf-lbl,.rsf-static,.rsf-asof,.kpi .delta,.cl-idsrc){color:#A3A3A3!important}
+html[data-theme="dark"] :is(td,p,li) code{background:#2A2A2A!important;color:#A9B1D6!important}
+html[data-theme="dark"] .cm-isl{color:#F3F5FF!important;background:transparent!important}
+html[data-theme="dark"] .rf-g-nowh{background:rgba(255,99,115,.2)!important;color:#FF8A94!important}
+html[data-theme="dark"] .pw-fuel-tl>div{color:#A3A3A3!important}
+html:root[data-theme="dark"] body:not(#fs-x1):not(#fs-x2):not(#fs-x3) :is(.cy-head h2,header.pn-header h2,.comparison-heading h2){color:#F3F5FF!important;-webkit-text-fill-color:#F3F5FF!important;background-image:none!important}

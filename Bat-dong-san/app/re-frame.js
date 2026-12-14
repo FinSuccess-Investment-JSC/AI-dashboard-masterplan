@@ -221,7 +221,7 @@ html body .pp-subnav button{flex:0 0 auto;font:600 12.5px/1.2 Inter,system-ui,sa
 html body .pp-subnav button span{color:var(--muted,#7a8399);margin-right:5px;font-weight:500}
 html body .pp-subnav button[aria-selected=true]{background:#E3F5F5;border-color:#2a9fa3;color:#11393b;font-weight:700}
 :root[data-theme=dark] .pp-subnav{background:#0A0A0A}:root[data-theme=dark] .pp-subnav button{background:#1F1F1F;color:#F5F5F5;border-color:#2A2A2A}
-@media (max-width:900px){.pp-panel.re-q>.re-half{grid-column:1/-1}.re-grid2{grid-template-columns:minmax(0,1fr)}}`;
+@media (max-width:900px){.pp-panel.re-q>.re-half{grid-column:1/-1}.re-grid2{grid-template-columns:minmax(0,1fr)}}/* Dark mode — theo DARK_MODE.md */:root[data-theme=dark] .of-lead{color:#F3F5FF}:root[data-theme=dark] .of-lead b{color:#F3F5FF}:root[data-theme=dark] .of-lead b.neg{color:#FF7A8A}:root[data-theme=dark] .of-lead b.pos{color:#4FD69C}:root[data-theme=dark] .of-gap{border:1px dashed var(--line,#2A2A2A);color:var(--muted,#A9B1D6)}:root[data-theme=dark] .of-next{border:1px solid #2A2A2A;background:#161616;color:#8FB6FF}:root[data-theme=dark] .of-next:hover{border-color:#8997D6}`;
   document.head.append(st);
 }
 
@@ -418,6 +418,7 @@ function financePane() {
   { const n = take('bds-03'); if (n) { n.classList.add('of-wide'); cb.append(n); } }
   { const cr = el('div', 'of-wide re-cmp-root'); cr.id = 're-cmp-root'; cb.append(cr); }
   { const vr = el('div', 'of-wide re-val-root'); vr.id = 're-val-root'; subs[2].body.append(vr); }
+  { const xr = el('div', 'of-wide rx-root'); xr.id = 're-explorer'; subs[3].body.append(xr); }
   // bds-53 (backlog cover cũ) trùng mục 2.5 mới: ẩn, không xóa.
   { const bl = take('bds-53'); if (bl) { bl.hidden = true; bl.classList.add('of-hidden-legacy'); cb.append(bl); } }
   { const d = el('details', 'research-fold of-wide re-cmp-old su-open'); d.hidden = true; d.append(el('summary', '', 'Bảng tổng hợp: chỉ số tài chính và định giá từng mã'));
@@ -620,7 +621,7 @@ function modelTab() {
 .cl-ctl{display:flex;gap:8px;margin:8px 0}.cl-ctl button{padding:6px 14px;border:1px solid #D6DBEA;border-radius:999px;background:#fff;font:600 13px Inter,sans-serif;color:#3D4566;cursor:pointer}.cl-ctl button[aria-pressed=true]{background:#1F2677;border-color:#1F2677;color:#fff}
 .mt-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;min-width:140px;background:#EEF0F6}.mt-bar i{display:block;height:100%}.mt-bar .d{background:#E5484D}.mt-bar .a{background:#2BA5A8}.mt-bar .e{background:#2938A8}
 .mt-table td small{color:#6B7392;font-size:11.5px}
-@media (max-width:900px){.cl-flow{grid-template-columns:1fr}}`; document.head.append(st);
+@media (max-width:900px){.cl-flow{grid-template-columns:1fr}}/* Dark mode — theo DARK_MODE.md */:root[data-theme=dark] .cl-step{border:1px solid #2A2A2A;background:#1F1F1F}:root[data-theme=dark] .cl-step b{color:#F3F5FF}:root[data-theme=dark] .cl-step em{color:#F3F5FF}:root[data-theme=dark] .cl-step.rec{border-top-color:#8997D6}:root[data-theme=dark] .cl-key{color:#F3F5FF}:root[data-theme=dark] .cl-ctl button{border:1px solid #2A2A2A;background:#161616;color:#F3F5FF}:root[data-theme=dark] .cl-ctl button[aria-pressed=true]{border-color:#8997D6}:root[data-theme=dark] .mt-bar{background:#2A2A2A}:root[data-theme=dark] .mt-table td small{color:#A9B1D6}`; document.head.append(st);
 }
 
 function run() {

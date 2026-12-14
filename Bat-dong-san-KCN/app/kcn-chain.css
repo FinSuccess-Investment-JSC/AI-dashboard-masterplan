@@ -72,6 +72,25 @@
 :root[data-theme=dark] .kx-t,:root[data-theme=dark] .kx-step,:root[data-theme=dark] .kx-uc b{color:#F5F5F5}
 :root[data-theme=dark] .kx-s,:root[data-theme=dark] .kx-ls,:root[data-theme=dark] .kx-meta dd,:root[data-theme=dark] .kx-foot{color:#A3A3A3}
 :root[data-theme=dark] .kx-uc span,:root[data-theme=dark] .kx-fil{background:#222}
-:root[data-theme=dark] .kx .kx-tk{background:#1c2244;border-color:#2938A8;color:#dfe4ff}
-:root[data-theme=dark] .kx-h1,:root[data-theme=dark] .kx-h3{color:#8f9bff}
+:root[data-theme=dark] .kx .kx-tk{background:#1F1F1F;border-color:#2938A8;color:#C9CFEA}
+:root[data-theme=dark] .kx-h1,:root[data-theme=dark] .kx-h3{color:#59C5C8}
 @media (prefers-reduced-motion:reduce){.kx-node,.kx-ln,.kx-lp{transition:none}}
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] .kx-host{color:var(--ink,#A9B1D6)}
+:root[data-theme=dark] .kx-fil button{color:#F3F5FF}
+:root[data-theme=dark] .kx-fil button[aria-pressed="true"]{background:#2938A8;color:#fff}
+:root[data-theme=dark] .kx-hint{color:#A9B1D6}
+:root[data-theme=dark] .kx-mlg{color:#F3F5FF}
+:root[data-theme=dark] .kx-lb circle{fill:#59C5C8;stroke:#2A2A2A}
+:root[data-theme=dark] .kx-lb text{fill:#161616}
+:root[data-theme=dark] .kx[data-f="legal"] .kx-lp{background:#3A3410;border-color:#2A2A2A}
+:root[data-theme=dark] .kx-law-k{color:#FFD45D}
+:root[data-theme=dark] .kx-lp:hover,:root[data-theme=dark] .kx-lp:focus-visible{background:#3A3410}
+:root[data-theme=dark] .kx-law-n{color:#FFD45D}
+:root[data-theme=dark] .kx-h{color:#F3F5FF}
+:root[data-theme=dark] .kx-h2{color:#C9CFEA}
+:root[data-theme=dark] .kx-h4{color:#A9B1D6}
+:root[data-theme=dark] .kx-in{--tone:#7F8EEB}
+:root[data-theme=dark] .kx-out{--tone:#7F8EEB}
+:root[data-theme=dark] .kx-cust{--tone:#F3F5FF}
+:root[data-theme=dark] .kx-meta dt{color:#A9B1D6}

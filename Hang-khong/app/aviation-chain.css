@@ -93,3 +93,20 @@
   .hk-leg{margin-bottom:6px}
   [data-block-id="hk-01"] > .pw-src{padding-left:0}
 }
+
+/* Dark mode — theo DARK_MODE.md */
+:root[data-theme=dark] .hk-vc{--hk-navy:#8997D6;--hk-navy2:#2938A8;--hk-light:#1F1F1F;--hk-supbg:#161616;--hk-line:#2A2A2A;--hk-ink:#F3F5FF;--hk-ink2:#A9B1D6;--hk-link:#7FE0E2}
+:root[data-theme=dark] .hk-vn{border-color:#2A2A2A}
+:root[data-theme=dark] .hk-vn:hover{border-color:#6274F0;background:#232323}
+:root[data-theme=dark] .hk-vh h4,:root[data-theme=dark] .hk-vh h5{color:#59C5C8}
+:root[data-theme=dark] .hk-ico{stroke:#59C5C8}
+:root[data-theme=dark] .hk-tk{background:#232D5E;color:#C9CFEA;border-color:#2A3360}
+:root[data-theme=dark] .hk-vs{background:#1F1F1F;border-color:#2A2A2A}
+:root[data-theme=dark] .hk-vs:hover{border-color:#6274F0;background:#242424}
+:root[data-theme=dark] .hk-vn.hk-hero{border-color:#6274F0;background:linear-gradient(160deg,#3B4BC0 0%,#2938A8 55%,#222E8C 100%)}
+:root[data-theme=dark] .hk-vn.hk-hero:hover{border-color:#8997D6;background:linear-gradient(160deg,#4152CC 0%,#2F3FB4 55%,#27339A 100%)}
+:root[data-theme=dark] .hk-hero .hk-vh h4,:root[data-theme=dark] .hk-hero .hk-vh h5{color:#fff}
+:root[data-theme=dark] .hk-hero .hk-ico{stroke:#fff}
+:root[data-theme=dark] .hk-hero .hk-tk{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.35)}
+:root[data-theme=dark] .hk-stem::before,:root[data-theme=dark] .hk-sup::before,:root[data-theme=dark] .hk-drop,:root[data-theme=dark] .hk-sup-g::before{border-color:#6274F0}
+:root[data-theme=dark] .hk-leg-d::before{border-top-color:#6274F0}

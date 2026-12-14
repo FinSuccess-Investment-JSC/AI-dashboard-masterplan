@@ -1,10 +1,416 @@
 {
  "items": [
   {
-   "sector": "Dau-khi",
+   "sector": "Thep",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "worldsteel-sro",
+     "name": "worldsteel Short Range Outlook",
+     "url": "https://worldsteel.org/media/press-releases/"
+    }
+   ],
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Van-tai-bien",
+   "kind": "price",
+   "key": "bcti",
+   "label": "Baltic Clean Tanker Index",
+   "unit": "điểm",
+   "date": "2026-12-09",
+   "value": 2854.0,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 2493.0
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 2364.0
+   },
+   "chg_day_pct": 14.48,
+   "chg_5d_pct": 20.73,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/shipping-public-data.json",
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Det-may",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "usda-wasde",
+     "name": "USDA WASDE (bông)",
+     "url": "https://www.usda.gov/oce/commodity/wasde"
+    }
+   ],
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Ca-tra",
+   "kind": "price",
+   "key": "pangasius",
+   "label": "Cá tra nguyên liệu Đồng Tháp",
+   "unit": "nghìn VND/kg",
+   "date": "2026-12-04",
+   "value": 36.75,
+   "prev": {
+    "date": "2026-11-27",
+    "value": 36.75
+   },
+   "week_ago": {
+    "date": "2026-08-28",
+    "value": 31.0
+   },
+   "chg_day_pct": 0.0,
+   "chg_5d_pct": 18.55,
+   "back": 4,
+   "freq": "m",
+   "source_file": "data/seafood-public-data.json",
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Tom",
+   "kind": "price",
+   "key": "shrimp50_camau",
+   "label": "Tôm thẻ 50 con/kg Cà Mau",
+   "unit": "nghìn VND/kg",
+   "date": "2026-11-25",
+   "value": 115,
+   "prev": {
+    "date": "2026-10-31",
+    "value": 112.5
+   },
+   "week_ago": {
+    "date": "2026-07-31",
+    "value": 98.5
+   },
+   "chg_day_pct": 2.22,
+   "chg_5d_pct": 16.75,
+   "back": 4,
+   "freq": "m",
+   "source_file": "data/seafood-public-data.json",
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Chan-nuoi",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "usda-wasde",
+     "name": "USDA WASDE (ngô, đậu tương)",
+     "url": "https://www.usda.gov/oce/commodity/wasde"
+    }
+   ],
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Sugar",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "iso-sugar",
+     "name": "ISO Quarterly Market Outlook",
+     "url": "https://www.isosugar.org/publications"
+    }
+   ],
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Dien",
+   "kind": "price",
+   "key": "lng_jkm",
+   "label": "LNG JKM",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-09",
+   "value": 23.672,
+   "prev": {
+    "date": "2026-12-08",
+    "value": 24.774
+   },
+   "week_ago": {
+    "date": "2026-12-02",
+    "value": 27.056
+   },
+   "chg_day_pct": -4.45,
+   "chg_5d_pct": -12.51,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/daily-data.js",
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Xay-dung",
+   "kind": "price",
+   "key": "asphalt",
+   "label": "Nhựa đường SHFE",
+   "unit": "CNY/tấn",
+   "date": "2026-12-09",
+   "value": 4200,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 4330
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 5091
+   },
+   "chg_day_pct": -3.0,
+   "chg_5d_pct": -17.5,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/construction-public-data.json",
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Sua",
+   "kind": "price",
+   "key": "smp",
+   "label": "Sữa bột gầy SMP",
+   "unit": "USD/tấn",
+   "date": "2026-09-01",
+   "value": 3566.91,
+   "prev": {
+    "date": "2026-08-01",
+    "value": 3312.42
+   },
+   "week_ago": {
+    "date": "2026-06-01",
+    "value": 3311.99
+   },
+   "chg_day_pct": 7.68,
+   "chg_5d_pct": 7.7,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/retail-public-data.json",
+   "found": "2026-12-11T13:53+07:00"
+  },
+  {
+   "sector": "Cao-su",
+   "kind": "price",
+   "key": "sg_tsr20",
+   "label": "TSR 20 Singapore",
+   "unit": "US cent/kg",
+   "date": "2026-12-09",
+   "value": 257.6,
+   "prev": {
+    "date": "2026-12-08",
+    "value": 255.0
+   },
+   "week_ago": {
+    "date": "2026-12-02",
+    "value": 242.3
+   },
+   "chg_day_pct": 1.02,
+   "chg_5d_pct": 6.31,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/rubber-data.json",
+   "found": "2026-12-11T13:56+07:00"
+  },
+  {
+   "sector": "Cao-su",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "anrpc-mrrt",
+     "name": "ANRPC Monthly Rubber Market Report",
+     "url": "https://www.anrpc.org/"
+    }
+   ],
+   "found": "2026-12-11T13:56+07:00"
+  },
+  {
+   "sector": "Phan-bon",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "wb-pinksheet",
+     "name": "World Bank Commodity Markets (Pink Sheet)",
+     "url": "https://www.worldbank.org/en/research/commodity-markets"
+    }
+   ],
+   "found": "2026-12-11T13:56+07:00"
+  },
+  {
+   "sector": "Nong-nghiep",
+   "kind": "price",
+   "key": "wb_coffee_robusta",
+   "label": "Cà phê Robusta",
+   "unit": "USD/kg",
+   "date": "2026-11",
+   "value": 3.32,
+   "prev": {
+    "date": "2026-10",
+    "value": 3.63
+   },
+   "week_ago": {
+    "date": "2026-08",
+    "value": 3.98
+   },
+   "chg_day_pct": -8.54,
+   "chg_5d_pct": -16.58,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/agri-data.json",
+   "found": "2026-12-11T13:56+07:00"
+  },
+  {
+   "sector": "Nong-nghiep",
+   "kind": "price",
+   "key": "rice5",
+   "label": "Gạo XK 5% tấm ĐBSCL",
+   "unit": "nghìn VND/kg",
+   "date": "2026-11-12",
+   "value": 11.593,
+   "prev": {
+    "date": "2026-10-29",
+    "value": 10.886
+   },
+   "week_ago": {
+    "date": "2026-07-30",
+    "value": 11.193
+   },
+   "chg_day_pct": 6.49,
+   "chg_5d_pct": 3.57,
+   "back": 4,
+   "freq": "m",
+   "source_file": "data/agri-public-data.json",
+   "found": "2026-12-11T13:56+07:00"
+  },
+  {
+   "sector": "Nong-nghiep",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "usda-wasde",
+     "name": "USDA WASDE (gạo, cà phê)",
+     "url": "https://www.usda.gov/oce/commodity/wasde"
+    }
+   ],
+   "found": "2026-12-11T13:56+07:00"
+  },
+  {
+   "sector": "Bia",
+   "kind": "price",
+   "key": "beer_output",
+   "label": "Sản lượng bia",
+   "unit": "triệu lít",
+   "date": "2026-11-01",
+   "value": 486.8367,
+   "prev": {
+    "date": "2025-11-01",
+    "value": 414.9039
+   },
+   "week_ago": {
+    "date": "2025-11-01",
+    "value": 414.9039
+   },
+   "chg_day_pct": 17.34,
+   "chg_5d_pct": 17.34,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/retail-public-data.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Nhua",
+   "kind": "price",
+   "key": "brent_m",
+   "label": "Dầu Brent (bình quân tháng)",
+   "unit": "USD/thùng",
+   "date": "2026-10",
+   "value": 108.413,
+   "prev": {
+    "date": "2026-09",
+    "value": 102.088
+   },
+   "week_ago": {
+    "date": "2026-07",
+    "value": 83.734
+   },
+   "chg_day_pct": 6.2,
+   "chg_5d_pct": 29.47,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/plastic-prices.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "O-to-xe-may",
+   "kind": "price",
+   "key": "vama",
+   "label": "Doanh số ô tô VAMA",
+   "unit": "xe",
+   "date": "2026-10",
+   "value": 28957,
+   "prev": {
+    "date": "2025-10",
+    "value": 37910
+   },
+   "week_ago": {
+    "date": "2025-10",
+    "value": 37910
+   },
+   "chg_day_pct": -23.62,
+   "chg_5d_pct": -23.62,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/auto-sales.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "O-to-xe-may",
+   "kind": "price",
+   "key": "moto_output",
+   "label": "Sản lượng sản xuất xe máy",
+   "unit": "nghìn chiếc",
+   "date": "2026-11-01",
+   "value": 370.255,
+   "prev": {
+    "date": "2025-11-01",
+    "value": 321.677
+   },
+   "week_ago": {
+    "date": "2025-11-01",
+    "value": 321.677
+   },
+   "chg_day_pct": 15.1,
+   "chg_5d_pct": 15.1,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/retail-public-data.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Hang-khong",
+   "kind": "price",
+   "key": "air_pax",
+   "label": "Khách vận chuyển hàng không",
+   "unit": "nghìn lượt",
+   "date": "2026-11-01",
+   "value": 4954.1618,
+   "prev": {
+    "date": "2025-11-01",
+    "value": 4391.166
+   },
+   "week_ago": {
+    "date": "2025-11-01",
+    "value": 4391.166
+   },
+   "chg_day_pct": 12.82,
+   "chg_5d_pct": 12.82,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/aviation-data.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Hang-khong",
    "kind": "price",
    "key": "brent",
-   "label": "Brent giao ngay (EIA)",
+   "label": "Brent (chi phí nhiên liệu bay)",
    "unit": "USD/thùng",
    "date": "2026-12-08",
    "value": 101.36,
@@ -18,27 +424,130 @@
    },
    "chg_day_pct": 6.48,
    "chg_5d_pct": 3.13,
-   "found": "2026-12-11T11:22+07:00"
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/daily-data.js",
+   "found": "2026-12-11T14:19+07:00"
   },
   {
-   "sector": "Dau-khi",
+   "sector": "Ban-le",
    "kind": "price",
-   "key": "henry_hub",
-   "label": "Khí Henry Hub (EIA)",
-   "unit": "USD/MMBtu",
-   "date": "2026-12-08",
-   "value": 3.09,
+   "key": "retail_total",
+   "label": "Tổng mức bán lẻ hàng hóa & dịch vụ",
+   "unit": "tỷ VND",
+   "date": "2026-11-01",
+   "value": 718011.2403,
    "prev": {
-    "date": "2026-12-07",
-    "value": 2.54
+    "date": "2025-11-01",
+    "value": 604509.2735
    },
    "week_ago": {
-    "date": "2026-12-01",
-    "value": 3.14
+    "date": "2025-11-01",
+    "value": 604509.2735
    },
-   "chg_day_pct": 21.65,
-   "chg_5d_pct": -1.59,
-   "found": "2026-12-11T11:22+07:00"
+   "chg_day_pct": 18.78,
+   "chg_5d_pct": 18.78,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/retail-public-data.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Ban-le",
+   "kind": "price",
+   "key": "gold_sjc",
+   "label": "Vàng miếng SJC",
+   "unit": "nghìn VND/lượng",
+   "date": "2026-12-02",
+   "value": 130000,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 131200
+   },
+   "week_ago": {
+    "date": "2026-08-29",
+    "value": 145700
+   },
+   "chg_day_pct": -0.91,
+   "chg_5d_pct": -10.78,
+   "back": 4,
+   "freq": "m",
+   "source_file": "data/retail-public-data.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Duoc",
+   "kind": "price",
+   "key": "import_drugs",
+   "label": "Nhập khẩu dược phẩm",
+   "unit": "triệu USD",
+   "date": "2026-11-01",
+   "value": 438.4008,
+   "prev": {
+    "date": "2025-11-01",
+    "value": 283.8176
+   },
+   "week_ago": {
+    "date": "2025-11-01",
+    "value": 283.8176
+   },
+   "chg_day_pct": 54.47,
+   "chg_5d_pct": 54.47,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/pharma-public-data.json",
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Bat-dong-san",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "cbre-vn",
+     "name": "CBRE Vietnam Market Insights (quý)",
+     "url": "https://www.cbre.com.vn/insights"
+    },
+    {
+     "id": "dkra",
+     "name": "DKRA Group báo cáo thị trường (tháng/quý)",
+     "url": "https://dkra.vn/"
+    }
+   ],
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Bat-dong-san-KCN",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "cw-marketbeat",
+     "name": "Cushman & Wakefield MarketBeat KCN (quý)",
+     "url": "https://www.cushmanwakefield.com/en/vietnam/insights"
+    },
+    {
+     "id": "cbre-vn",
+     "name": "CBRE Vietnam Market Insights (quý)",
+     "url": "https://www.cbre.com.vn/insights"
+    },
+    {
+     "id": "mpi-fdi",
+     "name": "FDI đăng ký/giải ngân hằng tháng (Cục Đầu tư nước ngoài)",
+     "url": "https://fia.mof.gov.vn/"
+    }
+   ],
+   "found": "2026-12-11T14:19+07:00"
+  },
+  {
+   "sector": "Vien-thong",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "mic-telecom",
+     "name": "Số liệu viễn thông của Bộ KH&CN (thuê bao, doanh thu)",
+     "url": "https://mst.gov.vn/"
+    }
+   ],
+   "found": "2026-12-11T14:19+07:00"
   },
   {
    "sector": "Dau-khi",
@@ -65,7 +574,7 @@
      "url": "https://www.opec.org/opec_web/en/press_room/28.htm"
     }
    ],
-   "found": "2026-12-11T11:22+07:00"
+   "found": "2026-12-12T09:10+07:00"
   }
  ]
 }

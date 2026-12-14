@@ -106,7 +106,7 @@ function run() {
   if (land && !$('[data-block-id="bds-p1"]')) { const c = landChart(); if (c) { c.classList.add('of-wide'); land.append(c); } }
   if (home && !$('[data-block-id="bds-p2"]')) { const c = noxhChart(); c.classList.add('of-wide'); put(home, c); }
   if (credit && !$('[data-block-id="bds-p3"]')) put(credit, grid(bondIssueChart(), ontimeChart()));
-  const st = el('style'); st.textContent = '.re-pol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.re-pol-card.of-wide,.re-pol-grid+.re-pol-card{margin-top:0}@media(max-width:900px){.re-pol-grid{grid-template-columns:1fr}}'; document.head.append(st);
+  const st = el('style'); st.textContent = '.re-pol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.re-pol-card.of-wide,.re-pol-grid+.re-pol-card{margin-top:0}@media(max-width:900px){.re-pol-grid{grid-template-columns:1fr}}/* Dark mode — theo DARK_MODE.md */'; document.head.append(st);
 }
 // re-frame.js dựng sub-tab sau khi trang tải ~1,7 giây rồi phát 're:frame'.
 window.addEventListener('re:frame', run);

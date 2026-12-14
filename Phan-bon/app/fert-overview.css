@@ -105,3 +105,34 @@
 
 .fo-kpis3{grid-template-columns:repeat(3,minmax(0,1fr));margin:2px 0 6px}
 .fo-seg button[hidden]{display:none}
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .fo-tb{border:1px solid #2A2A2A;background:#161616;color:#A9B1D6}
+html[data-theme="dark"] .fo-lg{color:#A9B1D6}
+html[data-theme="dark"] .fo-lg:hover{background:#1F1F1F}
+html[data-theme="dark"] .fo-note{color:#A9B1D6}
+html[data-theme="dark"] .fo-note .note-icon{color:#A9B1D6}
+html[data-theme="dark"] .fo-tbl th,html[data-theme="dark"] .fo-tbl td{border-bottom:1px solid #2A2A2A}
+html[data-theme="dark"] .fo-tbl th:first-child{background:#161616}
+html[data-theme="dark"] .fo-tag{color:#A9B1D6;background:#1F1F1F}
+html[data-theme="dark"] .fo-kpi .v small{color:#A9B1D6}
+html[data-theme="dark"] .fo-kp{color:#A9B1D6}
+html[data-theme="dark"] .fo-kd{color:#A9B1D6}
+html[data-theme="dark"] .fo-kd b{color:#F3F5FF}
+html[data-theme="dark"] .fo-gap{background:#1F1F1F}
+html[data-theme="dark"] .fo-gapbox{background:#1F1F1F;color:#FFD45D}
+html[data-theme="dark"] .fo-gapbox b{color:#FFD45D}
+html[data-theme="dark"] .fo-need{color:#FFD45D}
+html[data-theme="dark"] .fo-gf label{color:#A9B1D6}
+html[data-theme="dark"] .fo-gf select{border:1px solid #2A2A2A;background:#161616;color:#F3F5FF}
+html[data-theme="dark"] .fo-chip{border:1px solid #2A2A2A;background:#161616;color:#A9B1D6}
+html[data-theme="dark"] .fo-gm{color:#A9B1D6;border-bottom:1px solid #2A2A2A}
+html[data-theme="dark"] .fo-gm span{border-left:1px solid #2A2A2A}
+html[data-theme="dark"] .fo-gc{background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),#1F1F1F calc(100%/12 - 1px) calc(100%/12))}
+html[data-theme="dark"] .fo-gc em{color:#A9B1D6}
+html[data-theme="dark"] .fo-hr.h span{color:#A9B1D6}
+html[data-theme="dark"] .fo-hr .y{color:#F3F5FF}
+html[data-theme="dark"] .fo-smd{color:#A9B1D6}
+html[data-theme="dark"] .fo-prb .rg{background:#1F1F1F}
+html[data-theme="dark"] .fo-prb .lo,html[data-theme="dark"] .fo-prb .hi{color:#A9B1D6}
+html[data-theme="dark"] .fo-prp{color:#A9B1D6}
+html[data-theme="dark"] .fo-prp b{color:#F3F5FF}
