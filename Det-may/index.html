@@ -78,11 +78,11 @@
 <script src="app/textile-finance.js?v=39354155fa20" defer></script>
 <script src="../data/textile-policy.js?v=bda8ccde93a2" defer></script>
 <script src="app/textile-policy.js?v=b050261c33ea" defer></script>
-<link rel="stylesheet" href="app/textile-policy.css?v=2cd55f7f42aa">
+<link rel="stylesheet" href="app/textile-policy.css?v=d08f6aa4af48">
 <link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
 <script src="../data/rs-flow/textile.js?v=0c31500ed16b" defer></script>
 <script src="app/rs-flow.js?v=805e249aa383" defer></script>
-<script src="app/textile-frame.js?v=9daf943eb1ac" defer></script>
+<script src="app/textile-frame.js?v=39cff6875fc3" defer></script>
 <script src="../data/textile-news.js?v=b9cb139ef754" defer></script>
 <script src="app/textile-news.js?v=e315f77eecee" defer></script>
 <script src="app/legal-config.js?v=b06a7e37b411" defer></script>
@@ -108,7 +108,7 @@
 <link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
 <link rel="stylesheet" href="app/textile-export.css?v=9251018f59de">
 <link rel="stylesheet" href="app/textile-inputs.css?v=36af106ff9ad">
-<link rel="stylesheet" href="app/textile-overview.css?v=d1c990886ad4">
+<link rel="stylesheet" href="app/textile-overview.css?v=042b7f5e850f">
 <script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
 <!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/textile.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
 <script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="textile" defer></script>
@@ -123,7 +123,11 @@
 <script src="app/textile-listed.js?v=220e09a00ee9" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
 <script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<script src="app/sector-present-config.js?v=62ea46c562f9" defer></script>
+<script src="app/sector-present.js?v=e21a56dad8e9" defer></script>
+<script src="app/textile-present-nav.js?v=eae52bb5dacb" defer></script>
 <link rel="stylesheet" href="app/sector-cycle.css?v=9bf138082f4f">
+<link rel="stylesheet" href="app/sector-present.css?v=3f5724d7b2ed">
 </head>
 <body data-sector="textile">
 <nav data-site-navigation="textile"><a data-site-route="home" href="../">Trang tổng</a><a data-site-route="oil" href="../Dau-khi/">Dầu khí</a><a data-site-route="sugar" href="../Sugar/">Đường</a><a data-site-route="bank" href="../Bank/">Ngân hàng</a><a data-site-route="power" href="../Dien/">Điện</a><a data-site-route="realestate" href="../Bat-dong-san/">Bất động sản</a><a data-site-route="textile" href="./" aria-current="page">Dệt may</a><a data-site-route="port" href="../Cang-bien/">Cảng &amp; kho bãi</a><a data-site-route="seafood" href="../Thuy-san/">Thủy sản</a></nav>
@@ -157,17 +161,19 @@
         <div class="chart-title">Chuỗi giá trị ngành dệt may</div>
         <div id="tovChain" class="cl-wide-src"></div>
       </div></div></section>
-    <section class="ov-merge tov-sec" id="tov-02"><header class="ov-merge-h"><span class="ov-merge-n">0.2</span><div><h3>Cấu trúc xuất nhập khẩu</h3></div></header>
+    <section class="ov-merge tov-sec" id="tov-sel"><header class="ov-merge-h"><span class="ov-merge-n">0.2</span><div><h3>Chuỗi giá trị theo phân khúc</h3></div></header>
+      <div class="ov-merge-b"></div></section>
+    <section class="ov-merge tov-sec" id="tov-02"><header class="ov-merge-h"><span class="ov-merge-n">0.3</span><div><h3>Cấu trúc xuất nhập khẩu</h3></div></header>
       <div class="ov-merge-b"><div class="card" data-block-id="dm-45" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Cấu trúc xuất nhập khẩu</div>
         <div id="tovTrade" class="cl-wide-src"></div>
       </div></div></section>
-    <section class="ov-merge tov-sec" id="tov-03"><header class="ov-merge-h"><span class="ov-merge-n">0.3</span><div><h3>Vị trí doanh nghiệp niêm yết trong chuỗi giá trị</h3></div></header>
+    <section class="ov-merge tov-sec" id="tov-03"><header class="ov-merge-h"><span class="ov-merge-n">0.4</span><div><h3>Vị trí doanh nghiệp niêm yết trong chuỗi giá trị</h3></div></header>
       <div class="ov-merge-b"><div class="card" data-block-id="dm-46" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
         <div class="chart-title">Vị trí doanh nghiệp niêm yết trong chuỗi giá trị</div>
         <div id="tovExposure" class="cl-wide-src"></div>
       </div></div></section>
-    <section class="ov-merge tov-sec" id="tov-04"><header class="ov-merge-h"><span class="ov-merge-n">0.4</span><div><h3>Các mô hình kinh doanh trong ngành may mặc</h3></div></header>
+    <section class="ov-merge tov-sec" id="tov-04"><header class="ov-merge-h"><div><h3>Các mô hình kinh doanh trong ngành may mặc</h3></div></header>
       <div class="ov-merge-b"><div class="card" data-block-id="dm-47" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
         <div class="chart-title">Các mô hình kinh doanh trong ngành may mặc</div>
         <div id="tovModels" class="cl-wide-src"></div>

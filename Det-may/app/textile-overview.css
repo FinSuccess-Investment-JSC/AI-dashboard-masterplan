@@ -61,3 +61,7 @@
 /* Tiêu đề mục 0.x đã nêu tên; tiêu đề thẻ (giữ cho chia sẻ ảnh, nguồn) không hiện lặp. */
 .tov-sec .card > .chart-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tov-sec .card{position:relative}
+/* 14/12/2026 · 0.2 chọn phân khúc → chặng (sector-present.js); bảng mô hình kinh doanh (tov-04) nằm trong chặng "Mô hình" của khâu May */
+html body .sp-slot>.ov-merge{margin:0;padding-top:0;border-top:0}
+html body .sp-slot>.ov-merge .ov-merge-h{margin-bottom:8px}
+.tov-stage{cursor:pointer}
