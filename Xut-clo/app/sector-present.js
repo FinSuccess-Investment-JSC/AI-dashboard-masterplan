@@ -162,6 +162,7 @@ function opKpis(o) {
 
 /* ---------- 6 · selector 2 cấp ---------- */
 let seq = 0;
+const twinHosts = new Set(); // id của host bản vẽ lại, để tách Số kỳ riêng (ownCount)
 function slotHTML(sl) {
   if (sl.twin) {
     return `<div class="sp-slot"><section class="sp-twin" data-sp-twin="${esc(sl.twin)}">`
@@ -277,8 +278,23 @@ function twins(root = document) {
       CT.mount(host, m, () => {});
       const src = card && card.querySelector('.pw-src, .chart-source-line');
       if (src) { const c = src.cloneNode(true); c.removeAttribute('id'); $$('[id]', c).forEach(n => n.removeAttribute('id')); box.querySelector('.sp-twin-c').append(c); }
-      box.dataset.spDone = '1'; unresolved.delete(box);
+      box.dataset.spDone = '1'; unresolved.delete(box); twinHosts.add(host.id);
     } catch (e) { unresolved.set(box, 'twin lỗi: ' + (e && e.message)); }
+  });
+  twinHosts.forEach(hid => $$('.ct-switch[data-ct-for="' + hid + '"] select[data-ct-count]').forEach(ownCount));
+}
+/* Số kỳ của bản vẽ lại là riêng của bản đó (14/12/2026). compact-layout.js tìm `.ct-switch select[data-ct-count]` trong tab con đang
+   mở để hiện thanh "Số kỳ" chung và áp lựa chọn chung cho cả trang (sessionStorage): thấy ô của bản vẽ lại ở Tổng quan thì thanh chung
+   hiện ở Tổng quan và lựa chọn ở đó rò sang Bức tranh ngành. Đổi tên thuộc tính để thanh chung không thấy ô này; khi người dùng chọn,
+   gắn lại thuộc tính trong lúc phát lại sự kiện để chart-types.js vẽ lại đúng bản vẽ lại. Chart gốc và dữ liệu không đổi. */
+function ownCount(sel) {
+  sel.removeAttribute('data-ct-count'); sel.setAttribute('data-sp-count', '');
+  if (sel._spCount) return; sel._spCount = 1;
+  sel.addEventListener('change', e => {
+    if (sel._spRelay) return;
+    e.stopPropagation();
+    sel._spRelay = 1; sel.setAttribute('data-ct-count', '');
+    try { sel.dispatchEvent(new Event('change', {bubbles: true})); } finally { sel.removeAttribute('data-ct-count'); sel._spRelay = 0; }
   });
 }
 
