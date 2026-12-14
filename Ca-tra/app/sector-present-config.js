@@ -32,8 +32,8 @@ window.SP_CONFIG = {
   ],
 
   sections: [
-    // 0.4 · các chặng của chuỗi (khớp 4 khâu của sơ đồ 0.1) → chart thật ở Bức tranh ngành. Đặt sau 0.3 để không đổi số 0.2/0.3 của engine.
-    {id: 'sp-ct-04', after: '#pg-q-502', num: '0.4', role: 'Từng chặng của chuỗi',
+    // 0.2 · các chặng của chuỗi (khớp 4 khâu của sơ đồ 0.1) → chart thật ở Bức tranh ngành. Đứng ngay sau 0.1; hai donut cơ cấu (id cũ pg-q-501/502) đổi nhãn thành 0.3/0.4 ở cuối file.
+    {id: 'sp-ct-04', before: '#pg-q-501', num: '0.2', role: 'Từng chặng của chuỗi',
      q: 'Mỗi khâu của chuỗi cá tra được theo dõi bằng chart nào?'},
     // 1.4 · mốc chính sách đã có ở Bức tranh ngành › 05 (chỉ link, không nhân bản)
     {id: 'sp-ct-14', after: '#pg-q-513', num: '1.4', role: 'Lịch rà soát và mốc chính sách',
@@ -92,3 +92,24 @@ window.SP_CONFIG = {
     {id: 'sp-ct-l-exp', after: '#pg-q-exp-firm', href: '?sub=gmi#mt2', target: '#sf-q-gmi', text: 'Xem ở Bức tranh ngành › 03 Thị trường xuất khẩu › từng thị trường nhập khẩu'}
   ]
 };
+
+/* Thứ tự mục 0.x theo blueprint: 0.1 sơ đồ → 0.2 chuỗi chặng → 0.3 cơ cấu thị trường xuất khẩu → 0.4 cơ cấu giá thành nuôi.
+   Chỉ đổi chữ nhãn số của hai thẻ donut (engine đánh số theo thứ tự dựng); node, id, chart, dữ liệu giữ nguyên. */
+(() => {
+  const NUM = {'pg-q-501': '0.3', 'pg-q-502': '0.4'};
+  let busy = false;
+  const fix = () => {
+    if (busy) return; busy = true;
+    Object.keys(NUM).forEach(id => {
+      const n = document.querySelector('#' + id + ' > .pp-ph > .pp-num');
+      if (n && n.textContent !== NUM[id]) n.textContent = NUM[id];
+    });
+    busy = false;
+  };
+  const start = () => {
+    fix();
+    const root = document.getElementById('sf-mt1-map') || document.body;
+    new MutationObserver(fix).observe(root, {childList: true, subtree: true});
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
