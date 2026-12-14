@@ -530,8 +530,10 @@ def enrich_wi():
                      'pb_resid': 'như nguồn VNDirect, ROE = eps/bvps trễ 45 ngày của Wi', 'valid_months': {k: nz(m[k]) for k in ('pe_norm', 'pb_resid', 'pb_just')},
                      'not_available': ['loss_ratio', 'loss_mcap_ratio', 'neg_equity_mcap_ratio', 'pe_rel', 'pb_rel',
                                        'Wi chỉ cho tổng LNST ngành (luôn dương) và không có từng mã nên không có tỷ lệ lỗ / VCSH âm / rổ thị trường']}
-    dq['pit'] = pit_grade(None, wi=True)
-    dq['free_float'] = free_float_flag()
+    # Cờ PIT / free-float / rổ đầu tư của nguồn Wi lấy đúng một chỗ (build_valuation_bt_wi.wi_quality_flags), có pit_lag_days;
+    # trước 14/12/2026 hàm này ghi đè bằng pit_grade(wi=True) thiếu pit_lag_days nên job refresh rơi ở test_valuation_bt_input.
+    from build_valuation_bt_wi import wi_quality_flags
+    dq.update(wi_quality_flags())
     inp['price_basis'] = 'price_return'
     inp.get('daily', {})['price_basis'] = 'price_return'
     inp['methods'] = vf.methods_catalog()
