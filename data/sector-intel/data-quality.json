@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated": "2026-12-11T15:04:33+07:00",
- "last_fetch_date": "2026-12-11",
- "latest_session": "2026-12-11",
- "weeks_total": 463,
- "weeks_complete": 462,
- "last_complete_week": "2026-W49",
- "last_complete_week_end": "2026-12-06",
- "current_week": "2026-W50",
+ "generated": "2026-12-14T17:06:18+07:00",
+ "last_fetch_date": "2026-12-14",
+ "latest_session": "2026-12-14",
+ "weeks_total": 464,
+ "weeks_complete": 463,
+ "last_complete_week": "2026-W50",
+ "last_complete_week_end": "2026-12-13",
+ "current_week": "2026-W51",
  "tickers": 867,
  "sectors": 28,
  "stale_tickers": [
@@ -163,6 +163,6 @@
    "pct_val": 1.0
   }
  },
- "engine_generated": "2026-12-11T08:02:03Z",
+ "engine_generated": "2026-12-14T10:03:45Z",
  "note": "Tuần hiện tại (complete=false) là tạm thời; mọi chỉ số xếp hạng dùng tuần hoàn chỉnh cuối."
 }
