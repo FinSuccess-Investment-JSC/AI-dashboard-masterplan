@@ -23,19 +23,19 @@ Số liệu trong bảng lấy từ lượt chạy cuối của Phase D:
 | Vận tải biển (Van-tai-bien) | 145 | 145 | 11 | 0 | 0 | 0 | 19/19 · 386/386 · 34/34 · 14/14 | 0; strict PASS | Nhãn chặng cước ở "Sản xuất" chờ analyst; chưa có lớp luồng 0.1 | PASS |
 | Hàng không (Hang-khong) | 113 | 113 | 24 | 0 | 0 | 0 | 18/18 · 317/317 · 44/44 · 12/12 | 0; strict PASS | Số kỳ rò giữa tab (`compact-layout.js`, lead); NCS·MAS không có segment | PASS |
 | Nông nghiệp (Nong-nghiep) | 157 | 157 | 0 | 0 | 0 | 0 | 20/20 · 255/255 · 54/54 · 9/9 | 0; strict chỉ cảnh báo minor `2.1`, `2.2` (đổi nhãn số mục thành 1.4/1.3) | Không có twin (thiếu `ChartTypes.model`) | PASS |
-| Cao su (Cao-su) | 146 | 146 | 0 | 0 | 0 | 0 | 18/18 · 173/173 · 27/27 · 7/7 | 0; strict PASS | Chưa có pane 01 Toàn ngành, chưa có selector 0.2 | PARTIAL |
+| Cao su (Cao-su) | 146 | 146 | 0 | 0 | 0 | 0 | route theo khóa còn đủ (`?sub=price` mở 02 Giá cao su) | 0 | Toàn ngành chỉ gồm link (không có `ChartTypes.model`); lớp luồng 0.1 chờ dữ liệu lớp | PASS (Phase C2) |
 | Dệt may (Det-may) | 129 | 129 (8 ánh xạ lại do đổi thứ tự pane 03) | 0 | 0 | 0 | 0 | 19/19 · 324/324 · 6/6 · 11/11 | 0; strict PASS | Pane 02 giữ thứ tự cũ (đổi làm capture báo mất) | PASS |
-| Cá tra (Ca-tra) | 143 | 143 | 0 | 0 | 0 (compare báo 1 hash: Date.now; đã xác minh giống hệt khi khóa giờ, §4 DATA_PRESERVATION) | 0 | 19/19 · 307/307 · 12/12 · 11/11 | 0 | Hash IUU trôi theo đồng hồ (capture); 0.4 đứng sau 0.3 | PARTIAL (compare FAIL kỹ thuật, dữ liệu xác minh không đổi) |
+| Cá tra (Ca-tra) | 143 | 143 | 0 | 0 | 0 | 0 | 19/19 · route cũ kiểm riêng từng URL | 0; strict PASS (capture khóa đồng hồ) | B3 giữ chuỗi Đầu vào → Đầu ra (có lý do) | PASS (Phase C2) |
 | Tôm (Tom) | 104 | 104 | 0 | 0 | 0 | 0 | 14/14 · 225/225 · 10/10 · 9/9 | 0; strict PASS | Ô số dính đơn vị ("1.118triệu USD") ở lớp chung | PASS |
 | Phân bón (Phan-bon) | 149 | 149 | 0 | 0 | 0 | 0 | 16/16 · 179/179 · 16/16 · 7/7 | 0; strict PASS | Deep-link `?ov=outlook` từng rơi về 00 (1/6 lần, lớp chung) | PASS |
-| Hóa chất (Xut-clo) | 114 | 114 | 4 | 0 | 0 | 0 | 16/16 · 165/165 · 17/17 · 5/5 | 0; strict PASS | Chưa có pane 01 Toàn ngành, chưa có 0.4; trạng thái chu kỳ dùng chung giữa twin và gốc | PARTIAL |
+| Hóa chất (Xut-clo) | 114 | 114 | 4 | 0 | 0 | 0 | route theo khóa còn đủ, mặc định vẫn P4 | 0 | Twin dùng chung trạng thái chu kỳ (B2, lớp dùng chung) | PASS (Phase C2) |
 | Đường (Sugar) | 119 | 119 | 16 | 0 | 0 | 0 | 16/16 · 287/287 · 16/16 · 9/9 | 0; strict PASS | Chưa có bộ lớp luồng 0.1 | PASS |
 | Sữa (Sua) | 130 | 130 | 17 | 0 | 0 | 0 | 14/14 · 270/270 · 24/24 · 10/10 | 0; strict PASS | Thứ tự Kết quả → Nguyên nhân chưa đảo (cần sửa engine) | PASS |
 | Bia (Bia) | 138 | 138 | 0 | 0 | 0 | 0 | 15/15 · 322/322 · 35/35 · 13/13 | 0; strict PASS | Đánh số Tổng quan không liền (engine, `beer-config.js`) | PASS |
-| Chăn nuôi (Chan-nuoi) | 105 | 105 | 0 | 0 | 0 | 0 | 15/15 · 252/252 · 29/29 · 9/9 | 1 lỗi mới (Phase D) đã sửa: khối lưu trữ bọc nhầm "Kiểm tiếp"; strict PASS | Chưa có pane 01 Toàn ngành; thứ tự Kết quả → Nguyên nhân | PARTIAL |
+| Chăn nuôi (Chan-nuoi) | 105 | 105 | 0 | 0 | 0 | 0 | route theo khóa còn đủ; `#mt2` không `?sub=` nay mở 01 Toàn ngành | 0 | B3 giữ chuỗi trong pane, thứ tự KQ→NN→TD ở pane 01 | PASS (Phase C2) |
 | Dược & y tế (Duoc) | 183 | 183 | 0 | 0 | 0 | 0 | 21/21 · 298/298 · 13/13 · 12/12 | 0; strict PASS | Pane 04 dựng lười nên 0.2 Nhà thuốc/Tiêm chủng/Bệnh viện chỉ có link | PASS |
 | Viễn thông (Vien-thong) | 88 | 88 | 0 | 0 | 0 | 0 | 16/16 · 155/155 · 7/7 · 1/1 | 0; strict PASS | Số cũ 0.2/2.1 do engine; KPI Bức tranh ẩn nên 1.1 chỉ có link | PASS |
-| **Tổng 16 ngành** | **2.097** | **2.097** | **87** | **0** | **0** | **0** | 100% | 1 lỗi mới đã sửa | xem §4 | 12 PASS · 4 PARTIAL |
+| **Tổng 16 ngành** | **2.097** | **2.097** | **87** | **0** | **0** | **0** | 100% | 1 lỗi mới đã sửa | xem §4 | 16 PASS |
 | Điện (Dien, tham chiếu, chỉ đọc) | 142 | 142 | 0 | 0 | 0 | 0 | 25/25 · 363/363 · 28/28 · 1/1 | `compare --strict` PASS: giống hệt | — | Không đổi |
 
 Bảng (old/after) không đổi ở cả 16 ngành, tổng 486/486. Mọi lượt capture có số lỗi console bằng baseline: 4/4, riêng Ca-tra và Duoc 5/5. Các lỗi này có sẵn từ trước: `journal.json` 404, `e.target.closest is not a function`, cộng `reading 'last'` (Ca-tra) và `price-index.json` (Duoc). `numeric_diff.py`: 16/16 PASS, không literal số nào bị xóa.
@@ -472,3 +472,15 @@ Mỗi ngành tóm tắt việc đã chuyển, nơi giữ chart cũ, ngoại lệ
   - Hàng không: suất ăn NCS·MAS.
   - Cảng: hàng rời/lỏng.
   - Chi tiết từng ngành ở `sectors/<Folder>.md` §Backlog.
+
+
+## 6. Phase C2 (14/12/2026): hoàn thiện 4 ngành PARTIAL
+
+Lead cho phép thêm khóa sub-tab vào file cấu hình/engine riêng của ngành (không phải bản chép file dùng chung) để dựng pane "01 Toàn ngành", với điều kiện pane chỉ gồm chart/KPI đã có và route `?sub=<khóa>` cũ vẫn mở đúng pane.
+
+- Cao su: thêm 01 Toàn ngành (link tới chart gốc), selector 0.2 Chuỗi mủ / Chế biến và tiêu thụ / Giá trị tài sản đất, đóng khung 3 đoạn "Hàm ý" vào Nhận định lưu trữ (30/11/2026). Mặc định Bức tranh mở 01 Toàn ngành.
+- Cá tra: chuỗi chặng lên 0.2 (hai donut thành 0.3/0.4, giữ node); `capture.py` khóa đồng hồ bằng `clock.set_fixed_time` (B5 xong).
+- Hóa chất: thêm 01 Toàn ngành (tab cũ 02–05), 0.4 dạng danh sách DGC/CSV/HVT chép từ chip sơ đồ 0.1 (không có tọa độ nên không dựng bản đồ), click 7 node sơ đồ 0.1 mở chart gốc trùng tên.
+- Chăn nuôi: thêm 01 Toàn ngành đọc theo Kết quả → Nguyên nhân → Truyền dẫn (14 link tới chart gốc).
+
+Kiểm độc lập của lead: capture HEAD 138c2db53 và bản sửa bằng cùng `capture.py`, `compare --strict`: 0 chart_missing, 0 chart_data_changed, 0 table_changed ở cả 4 ngành. Cá tra strict PASS. `numbers_lost` còn lại ở Cao su/Hóa chất/Chăn nuôi chỉ là số thứ tự mục/tab dịch +1 do thêm sub-tab đầu (1.10, 1.11, 2.10…) và dòng ngày của pane Giá cao su không còn hiện ở trạng thái mặc định (vẫn có khi mở `?sub=price`). `route_missing` của Cao su là URL trạng thái mặc định cũ; đã mở lại thủ công và đúng pane 02 Giá cao su.

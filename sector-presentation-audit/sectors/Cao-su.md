@@ -50,3 +50,21 @@ Không có lỗi UI riêng của Cao su cần sửa. Lỗi của lớp chung đ�
 - Capacity/utilization cao su (0.3 theo blueprint): chỉ có diện tích/năng suất/sản lượng.
 - Mốc EUDR/đất dạng timeline `.sp-tl`: các mốc đã nằm trong module chính sách; chưa gom.
 - Lớp luồng thương mại/quy định cho 0.1.
+
+---
+
+# Phase C2 (14/12/2026): hoàn thiện blocker, lên PASS
+
+## Đã làm thêm
+- **01 Toàn ngành** (`?sub=all#mt2`, khóa `all`): sub-tab đầu của Bức tranh ngành, mở mặc định khi không có `?sub=`. Pane chỉ chứa 4 mục 1.1–1.4 (Định giá, Đầu ra, Nhu cầu, Nguồn cung) với link "Xem ở Bức tranh ngành › …" tới chart gốc (`cs-10/13/16`, `cs-20/26`, `cs-33/30`, `cs-43/40`). Không dời, không nhân bản chart; không số mới. Route theo khóa: `?sub=price|export|demand|supply|policy#mt2` mở đúng pane cũ; chỉ nhãn đổi 01-05 thành 02-06 và số câu hỏi 1.x thành 2.x ... 4.x thành 5.x.
+- **0.2 selector** (Tổng quan › Bản đồ ngành): "Chuỗi mủ / Chế biến và tiêu thụ / Giá trị tài sản đất", mỗi chặng chỉ link tới chart có tiêu đề thuộc chặng (sản lượng/diện tích FAO, cung cầu ANRPC; DPR khai thác, thu mua; giá, xuất khẩu; DPR giá bán so SVR 10; cầu Trung Quốc; Chính sách đất; thanh lý/đền bù đất/KCN ở Tài chính ngành › Doanh nghiệp niêm yết). Các mục 0.2–0.5 cũ đổi nhãn thành 0.3–0.6.
+- **Nhận định lưu trữ**: 3 đoạn "Hàm ý" của Triển vọng đóng khung qua `archives` trong `sector-present-config.js` (như Sua/Chăn nuôi), ngày 30/11/2026 (ngày chốt outlook-config.js).
+- File sửa (đều là file riêng của Cao su): `Cao-su/index.html` (nút + pane `all`, nhãn 01-06, `?v=`), `app/rubber.js` (PIC.all rỗng, số câu hỏi, mặc định `all`, vẫn dựng sẵn Giá cao su để Triển vọng đọc số), `app/rubber-more.js` (số câu hỏi), `app/rubber-chain.js`, `app/rubber-map.js` (nhãn 0.x), `app/sector-present-config.js`.
+
+## Kết quả kiểm (cổng 9111-9113, lazy=0)
+- capture pre/post: 146 chart, 225 trạng thái, 12 bảng, 484 dataset, 93 lượt bấm; không chart mất/đổi dữ liệu, không bảng đổi, không lỗi console mới.
+- `compare.py --strict`: FAIL chỉ vì 3 loại artefact, không phải mất dữ liệu: (1) `route_missing` 2 URL do chính capture ghi lại từ trạng thái mặc định cũ (`?sub=price#mt1`, `?ov=outlook&sub=price&policy=land#mt14`); mặc định mới là `sub=all`; (2) `numbers_lost_minor` nhãn số câu hỏi `1.5/1.6/1.7/3.4/3.5` do đánh số lại; (3) `numbers_lost` `2026` 78 thành 76 và `09/11/12` mỗi số thiếu 1: đó là dòng "Dữ liệu mới nhất" (ngày ARBC/World Bank) của pane Giá cao su, nay chỉ hiện khi mở pane đó vì pane mặc định là Toàn ngành. Dòng vẫn có ở `?sub=price`.
+- Playwright: 6 route `?sub=<khóa>#mt2` mở đúng pane; sáng/tối x 1440/390 không tràn ngang (scrollWidth - innerWidth = 0); `SectorPresent.report()` = `[]`; 3 khối archive có; click link ở 01 Toàn ngành mở `?sub=export` / `?sub=supply`; link `?sub=listed#mt14` mở Tài chính ngành và thấy `#cs-57-host`. NOT_VERIFIED: soi mắt ảnh (chụp màn hình Playwright bị timeout), Guest/Analyst.
+
+## Blocker còn lại
+Không còn blocker cấu trúc. Còn: 01 Toàn ngành là trang link (không twin vẽ lại, vì `ChartTypes.model` false cho host Cao su); lớp luồng 0.1, capacity 0.3, timeline mốc đất/EUDR: chưa có dữ liệu/chưa gom.

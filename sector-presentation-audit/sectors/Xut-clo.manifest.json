@@ -1854,6 +1854,60 @@
    "legacy_anchor": "",
    "preservation_status": "new_reference_instance (không có dữ liệu mới)",
    "old_id": "(mới) sp-xc-13"
+  },
+  {
+   "sector": "Xut-clo",
+   "old_route": "",
+   "old_title": "Sub-tab mới 01 Toàn ngành (Bức tranh ngành)",
+   "old_visibility": "new_reference_only",
+   "source_files": [
+    "Xut-clo/app/chloralkali.js"
+   ],
+   "binding": "",
+   "existing_series": "",
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "related_existing_chart_ids": [
+    "xc-59",
+    "xc-52",
+    "xc-53",
+    "xc-21",
+    "xc-15",
+    "xc-11",
+    "xc-33",
+    "xc-34"
+   ],
+   "legacy_anchor": "#xc-pp-all",
+   "preservation_status": "new_reference_only",
+   "new_route": "?sub=all#mt2",
+   "new_section": "01 · Toàn ngành (Bức tranh ngành)",
+   "new_question": "Mỗi dòng sản phẩm có những chart chính nào, và nằm ở sub-tab nào?",
+   "twin_note": "chỉ link (th-link) tới chart gốc, không dời, không nhân bản"
+  },
+  {
+   "sector": "Xut-clo",
+   "old_route": "",
+   "old_title": "Khung trình bày mới 0.4: Doanh nghiệp niêm yết theo chặng",
+   "old_visibility": "new_reference_only",
+   "source_files": [
+    "Xut-clo/app/sector-present-xc.js",
+    "Xut-clo/app/chloralkali-chain.js"
+   ],
+   "binding": "",
+   "existing_series": "",
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "related_existing_chart_ids": [
+    "xc-01"
+   ],
+   "legacy_anchor": "",
+   "preservation_status": "new_reference_only",
+   "new_route": "?ov=map#mt1",
+   "new_section": "0.4",
+   "new_question": "Doanh nghiệp niêm yết nào có mặt ở chặng nào của chuỗi?",
+   "twin_note": "chép chữ (mã, mắt xích, chặng, trạng thái) từ chip sơ đồ 0.1 lúc chạy; không tọa độ, không số"
   }
  ]
 }

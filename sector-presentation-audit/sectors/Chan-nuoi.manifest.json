@@ -1,7 +1,7 @@
 {
  "sector": "Chan-nuoi",
  "generated": "2026-12-14",
- "scope": "Tổng quan ngành (00,01) + Bức tranh ngành (01,02,03); chart instance cả trang: before=105 after=105, missing=0",
+ "scope": "Tổng quan ngành (00,01) + Bức tranh ngành (01 Toàn ngành mới,02,03,04); chart instance cả trang: before=105 after=105, missing=0. Pane và câu hỏi Bức tranh đánh số lại +1 do thêm sub-tab đầu.",
  "items": [
   {
    "sector": "Chan-nuoi",
@@ -1089,6 +1089,30 @@
    "related_existing_chart_ids": "cn-52;cn-03",
    "legacy_anchor": "cn-52; cn-03; .fsv-heat",
    "preservation_status": "preserved_in_place; không bật; ghi nhận trong báo cáo"
+  },
+  {
+   "sector": "Chan-nuoi",
+   "old_id": "(mới) #sp-cn-all",
+   "old_route": "–",
+   "old_title": "–",
+   "old_visibility": "–",
+   "source_files": [
+    "Chan-nuoi/app/livestock-config.js (chỉ thêm khóa tree.mt2.subs 'all')",
+    "Chan-nuoi/app/sector-present-config.js"
+   ],
+   "binding": "không có dữ liệu; chỉ link tới chart gốc",
+   "existing_series": "–",
+   "period_unit": "–",
+   "filters": "–",
+   "method_ref": "–",
+   "new_route": "?sub=all#mt2",
+   "new_section": "Bức tranh ngành › 01 Toàn ngành (Kết quả, Nguyên nhân, Truyền dẫn)",
+   "new_question": "Kết quả của chuỗi đang ở đâu, nguyên nhân nào đứng sau, và truyền dẫn qua những khâu nào?",
+   "value_chain_stage": "toàn chuỗi",
+   "business_driver": "–",
+   "related_existing_chart_ids": "cn-h1;cn-10;cn-22h;cn-11;cn-21h;cn-41;cn-h2;cn-12;cn-f5;cn-h10;cn-f1;cn-30;cn-24",
+   "legacy_anchor": "–",
+   "preservation_status": "new_reference_only; 14 link, không dời, không vẽ lại chart; ?sub=feed|heo|policy và #mt3/#mt4/#mt11 vẫn mở pane cũ"
   }
  ]
-}
+}

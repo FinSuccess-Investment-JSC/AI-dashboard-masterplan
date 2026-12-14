@@ -69,3 +69,13 @@ Giá heo giống, đàn nái/đàn theo vùng, giá cám thành phẩm và tỷ 
 - Số "1.1" trùng của khối Mô hình kinh doanh: do `sector-overview.js` dùng chung, không sửa; ghi nhận là blocker lớp chung.
 - Files mới chưa track, tính vào files_changed: `Chan-nuoi/app/sector-present.js`, `Chan-nuoi/app/sector-present.css` (bản chép nguyên văn từ assets/), `Chan-nuoi/app/sector-present-config.js`.
 - Vẫn NOT_VERIFIED: vai Guest/Analyst, trình duyệt thật, xem mắt đủ ảnh tối 1440 và sáng 390.
+
+## 11. Vòng 4 (14/12/2026): sub-tab "01 Toàn ngành" ở Bức tranh ngành
+- **Đã làm:** `Chan-nuoi/app/livestock-config.js` chỉ thêm khóa `tree.mt2.subs` `{k:'all', t:'Toàn ngành', items:[html div#sp-cn-all]}` đứng đầu (lead cho phép; không đổi số, series, nguồn, binding). `sector-present-config.js` dựng pane: đầu pane 01 · Toàn ngành + 3 mục Kết quả (1), Nguyên nhân (2), Truyền dẫn (3), tổng 14 link "Xem ở …" tới chart gốc (không dời, không vẽ lại). Đánh lại số pane/câu trong nhãn link và head (Thức ăn 02, Heo 03, Chính sách 04).
+- **Route cũ:** `?sub=feed|heo|policy#mt2`, `#mt3 #mt4 #mt11` mở đúng pane cũ. `#mt2` không kèm sub nay mở 01 Toàn ngành (như Điện).
+- **B3 (thứ tự Kết quả → Nguyên nhân → Truyền dẫn):** thứ tự trong pane Thức ăn/Chăn nuôi heo giữ nguyên chuỗi Đầu vào → Sản xuất → Đầu ra, vì chuyển giá heo lên đầu sẽ tách ASF khỏi tổng đàn và giá heo khỏi nguyên liệu, phá `pp-flow`/`pp-stage`. Thứ tự đọc kết quả trước được thực hiện ở pane 01 Toàn ngành.
+- **Twin ở Tổng quan:** không thêm lại (đã chứng minh làm rò trạng thái Số kỳ sang Bức tranh, xem §4.1). Giữ link.
+- **Kiểm:** capture pre/post (cổng 9131/9132); `compare --strict`: charts 105 → 105, tables 34 → 34, datasets 408 → 408, chart_missing 0, chart_data_changed 0, table_changed 0, route/sub mất 0, id mất 0. **FAIL còn lại: numbers_lost** chỉ là số thứ tự pane/câu hỏi (`2.10`, `1.1`…`1.6`, `2.2`, `2.7`–`2.9`, `01`, `02`) do `pkg-frame.js` (bản chép dùng chung, không được sửa) đánh số theo vị trí sub-tab: thêm tab đầu làm 1.x → 2.x, 2.x → 3.x. Không có số liệu nào mất.
+- **Playwright (cổng 9133):** sáng/tối × 1440/390 tràn ngang 0px; `SectorPresent.report()` không còn mục nào của Toàn ngành (các mục Triển vọng chờ đến khi mở Triển vọng như baseline); 14/14 link mới mở đúng chart đích; console không lỗi mới. Đã xem ảnh 1440 sáng. Chưa xem mắt ảnh tối/390.
+- `?v=` cập nhật trong index.html: livestock-config.js `51d022c8541a`, sector-present-config.js `fbf6539f3a5e`.
+- **Blocker còn lại:** chỉ số thứ tự câu hỏi dịch +1 (xem trên). Cách hết cờ: lead chấp nhận đổi số thứ tự là hệ quả của sub-tab mới, hoặc cho `compare` map số theo pane.
