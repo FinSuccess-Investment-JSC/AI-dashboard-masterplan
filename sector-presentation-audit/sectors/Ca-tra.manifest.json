@@ -1,0 +1,2504 @@
+{
+ "sector": "Ca-tra",
+ "generated": "2026-12-14",
+ "baseline": "baseline/before/Ca-tra.json (0f69b37ce)",
+ "items": [
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt1|map|chartjs|#0",
+   "old_route": "?sub=map#mt1",
+   "old_title": "Cơ cấu thị trường xuất khẩu cá tra Việt Nam",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/app/pang-structure.js",
+    "data/pangasius-structure.js",
+    "Ca-tra/app/pang-vc.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-structure.js từ Ca-tra/app/pang-vc.js (không đổi)",
+   "existing_series": [
+    ""
+   ],
+   "period_unit": "triệu USD · lũy kế 10T/2026, 9T/2026 · toàn ngành",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=map#mt1",
+   "new_section": "Tổng quan › 00 Bản đồ ngành › mục 0.2",
+   "new_question": "Cá tra Việt Nam xuất khẩu chủ yếu đi đâu?",
+   "value_chain_stage": "THỊ TRƯỜNG",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "#pg-q-exp-market",
+    "#pg-q-512"
+   ],
+   "legacy_anchor": "#pg-q-501",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt1|map|chartjs|#1",
+   "old_route": "?sub=map#mt1",
+   "old_title": "Cơ cấu giá thành nuôi cá tra thương phẩm",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/app/pang-structure.js",
+    "data/pangasius-structure.js",
+    "Ca-tra/app/pang-vc.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-structure.js từ Ca-tra/app/pang-vc.js (không đổi)",
+   "existing_series": [
+    ""
+   ],
+   "period_unit": "% giá thành nuôi · cơ cấu tham chiếu 05/2026 · VND/kg 21–27/11/2026",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=map#mt1",
+   "new_section": "Tổng quan › 00 Bản đồ ngành › mục 0.3",
+   "new_question": "Chi phí nuôi cá tra tập trung vào đâu?",
+   "value_chain_stage": "NUÔI TRỒNG",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [
+    "#pg-q-301",
+    "#pg-q-302",
+    "#pg-q-304",
+    "#pg-q-312"
+   ],
+   "legacy_anchor": "#pg-q-502",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt1|map|svg|#c3.0",
+   "old_route": "?sub=map#mt1",
+   "old_title": "Chuỗi giá trị và vị trí doanh nghiệp niêm yết",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/app/pang-structure.js",
+    "data/pangasius-structure.js",
+    "Ca-tra/app/pang-vc.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-structure.js từ Ca-tra/app/pang-vc.js (không đổi)",
+   "existing_series": [],
+   "period_unit": "(xem chú thích trên card)",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=map#mt1",
+   "new_section": "Tổng quan › 00 Bản đồ ngành › mục 0.1",
+   "new_question": "Chuỗi cá tra đi từ đâu đến đâu, doanh nghiệp đứng ở khâu nào?",
+   "value_chain_stage": "toàn chuỗi",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "#pg-q-501",
+    "#pg-q-502",
+    "#pg-q-301",
+    "#pg-q-311",
+    "#pg-q-321",
+    "#pg-q-exp-month"
+   ],
+   "legacy_anchor": "#sf-q-map",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt1|outlook|chartjs|#0",
+   "old_route": "?sub=outlook#mt1",
+   "old_title": "Giá cá nguyên liệu so với giá xuất khẩu (% so cùng kỳ)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-overview.js",
+    "data/pangasius/web/overview.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-overview.js từ data/pangasius/web/overview.js (không đổi)",
+   "existing_series": [
+    "Giá cá tra nguyên liệu",
+    "Đơn giá EU nhập từ Việt Nam"
+   ],
+   "period_unit": "% so cùng kỳ · theo tháng · HS 0304 là phi lê cá mọi loài, cá tra là phần lớn hàng Việt Nam",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=outlook#mt1",
+   "new_section": "Tổng quan › 01 Triển vọng › mục 1.1",
+   "new_question": "Giá cá nguyên liệu có tăng nhanh hơn giá bán?",
+   "value_chain_stage": "NUÔI TRỒNG → THỊ TRƯỜNG",
+   "business_driver": "pricing",
+   "related_existing_chart_ids": [
+    "#pg-q-312",
+    "#pg-q-322",
+    "#pg-q-world-eu"
+   ],
+   "legacy_anchor": "#pg-q-511",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt1|outlook|chartjs|#1",
+   "old_route": "?sub=outlook#mt1",
+   "old_title": "Tăng trưởng xuất khẩu cá tra lũy kế 2026 theo thị trường (% so cùng kỳ)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-overview.js",
+    "data/pangasius/web/overview.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-overview.js từ data/pangasius/web/overview.js (không đổi)",
+   "existing_series": [
+    "Toàn ngành",
+    "Trung Quốc",
+    "Mỹ",
+    "Brazil",
+    "EU"
+   ],
+   "period_unit": "% lũy kế so cùng kỳ · 2026 · mỗi thị trường theo kỳ VASEP công bố",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=outlook#mt1",
+   "new_section": "Tổng quan › 01 Triển vọng › mục 1.2",
+   "new_question": "Thị trường nào kéo, thị trường nào ghìm xuất khẩu năm nay?",
+   "value_chain_stage": "THỊ TRƯỜNG",
+   "business_driver": "forward",
+   "related_existing_chart_ids": [
+    "#pg-q-exp-market",
+    "#pg-q-501"
+   ],
+   "legacy_anchor": "#pg-q-512",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt1|outlook|chartjs|#2",
+   "old_route": "?sub=outlook#mt1",
+   "old_title": "Biên gộp doanh nghiệp cá tra và giá cá nguyên liệu theo quý",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-overview.js",
+    "data/pangasius/web/overview.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-overview.js từ data/pangasius/web/overview.js (không đổi)",
+   "existing_series": [
+    "Biên gộp VHC + ANV + IDI (%)",
+    "Giá cá tra nguyên liệu (nghìn đ/kg)"
+   ],
+   "period_unit": "%, nghìn đ/kg · theo quý · BCTC hợp nhất, giá cá bình quân các tuần trong quý",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=outlook#mt1",
+   "new_section": "Tổng quan › 01 Triển vọng › mục 1.3",
+   "new_question": "Biên gộp doanh nghiệp đi theo giá cá nguyên liệu thế nào?",
+   "value_chain_stage": "CHẾ BIẾN",
+   "business_driver": "earnings",
+   "related_existing_chart_ids": [
+    "#pg-q-312",
+    "#pg-q-exp-firm"
+   ],
+   "legacy_anchor": "#pg-q-513",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt1||chartjs|#0",
+   "old_route": "?sub=map#mt1 (thẻ dataBrief, ẩn)",
+   "old_title": "(không tiêu đề)",
+   "old_visibility": "hidden (section#dataBrief hidden, có chủ đích; không bật)",
+   "source_files": [
+    "Ca-tra/app/dashboard-ui.js",
+    "data/daily-data.js"
+   ],
+   "binding": "Chart.js trong thẻ Bản tin dữ liệu",
+   "existing_series": [
+    ""
+   ],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "(giữ nguyên: không hiển thị)",
+   "new_section": "dataBrief (ẩn)",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#dataBrief",
+   "preservation_status": "PRESERVED_HIDDEN_AS_IS"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt1||chartjs|#1",
+   "old_route": "?sub=map#mt1 (thẻ dataBrief, ẩn)",
+   "old_title": "(không tiêu đề)",
+   "old_visibility": "hidden (section#dataBrief hidden, có chủ đích; không bật)",
+   "source_files": [
+    "Ca-tra/app/dashboard-ui.js",
+    "data/daily-data.js"
+   ],
+   "binding": "Chart.js trong thẻ Bản tin dữ liệu",
+   "existing_series": [
+    ""
+   ],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "(giữ nguyên: không hiển thị)",
+   "new_section": "dataBrief (ẩn)",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#dataBrief",
+   "preservation_status": "PRESERVED_HIDDEN_AS_IS"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt1||chartjs|#2",
+   "old_route": "?sub=map#mt1 (thẻ dataBrief, ẩn)",
+   "old_title": "(không tiêu đề)",
+   "old_visibility": "hidden (section#dataBrief hidden, có chủ đích; không bật)",
+   "source_files": [
+    "Ca-tra/app/dashboard-ui.js",
+    "data/daily-data.js"
+   ],
+   "binding": "Chart.js trong thẻ Bản tin dữ liệu",
+   "existing_series": [
+    ""
+   ],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "(giữ nguyên: không hiển thị)",
+   "new_section": "dataBrief (ẩn)",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#dataBrief",
+   "preservation_status": "PRESERVED_HIDDEN_AS_IS"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt1||chartjs|#3",
+   "old_route": "?sub=map#mt1 (thẻ dataBrief, ẩn)",
+   "old_title": "(không tiêu đề)",
+   "old_visibility": "hidden (section#dataBrief hidden, có chủ đích; không bật)",
+   "source_files": [
+    "Ca-tra/app/dashboard-ui.js",
+    "data/daily-data.js"
+   ],
+   "binding": "Chart.js trong thẻ Bản tin dữ liệu",
+   "existing_series": [
+    ""
+   ],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "(giữ nguyên: không hiển thị)",
+   "new_section": "dataBrief (ẩn)",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#dataBrief",
+   "preservation_status": "PRESERVED_HIDDEN_AS_IS"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|chain|chartjs|#0",
+   "old_route": "?sub=chain#mt2",
+   "old_title": "Giá cá tra giống (nghìn đ/kg)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-chain.js",
+    "data/pangasius/web/chain.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-chain.js từ data/pangasius/web/chain.js (không đổi)",
+   "existing_series": [
+    "Cá tra giống",
+    "Cùng tuần năm trước",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "period_unit": "nghìn đ/kg · tuần, đến tuần 30/11/26 · Đồng Tháp",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=chain#mt2",
+   "new_section": "Bức tranh › 04 Chuỗi cá tra › mục 4.1",
+   "new_question": "Giá cá giống đang cao hay thấp so với các năm trước?",
+   "value_chain_stage": "ĐẦU VÀO",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-301",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|chain|chartjs|#1",
+   "old_route": "?sub=chain#mt2",
+   "old_title": "Giá bã đậu nành và ngô CBOT",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-chain.js",
+    "data/pangasius/web/chain.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-chain.js từ data/pangasius/web/chain.js (không đổi)",
+   "existing_series": [
+    "Bã đậu nành (USD/short ton)",
+    "Ngô (US cent/bushel)"
+   ],
+   "period_unit": "USD/short ton · US cent/bushel · tuần, đến tuần 30/11/26 · CBOT",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=chain#mt2",
+   "new_section": "Bức tranh › 04 Chuỗi cá tra › mục 4.2",
+   "new_question": "Nguyên liệu đạm thực vật của thức ăn cá đang rẻ hay đắt?",
+   "value_chain_stage": "ĐẦU VÀO",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-302",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|chain|chartjs|#2",
+   "old_route": "?sub=chain#mt2",
+   "old_title": "Giá bột cá thế giới (USD/tấn)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-chain.js",
+    "data/pangasius/web/chain.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-chain.js từ data/pangasius/web/chain.js (không đổi)",
+   "existing_series": [
+    "Bột cá",
+    "Cùng tháng năm trước"
+   ],
+   "period_unit": "USD/tấn · tháng, đến T10/26 · giá thế giới",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=chain#mt2",
+   "new_section": "Bức tranh › 04 Chuỗi cá tra › mục 4.3",
+   "new_question": "Bột cá, nguồn đạm đắt nhất trong thức ăn, biến động thế nào?",
+   "value_chain_stage": "ĐẦU VÀO",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-303",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|chain|chartjs|#3",
+   "old_route": "?sub=chain#mt2",
+   "old_title": "Sản lượng cá tra lũy kế từ đầu năm (nghìn tấn)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-chain.js",
+    "data/pangasius/web/chain.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-chain.js từ data/pangasius/web/chain.js (không đổi)",
+   "existing_series": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "period_unit": "nghìn tấn · lũy kế, đến 11T/2026 · cả nước",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=chain#mt2",
+   "new_section": "Bức tranh › 04 Chuỗi cá tra › mục 4.4",
+   "new_question": "Sản lượng cá tra nuôi tăng bao nhiêu?",
+   "value_chain_stage": "NUÔI TRỒNG",
+   "business_driver": "supply/capacity",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-311",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|chain|chartjs|#4",
+   "old_route": "?sub=chain#mt2",
+   "old_title": "Giá cá tra nguyên liệu (nghìn đ/kg)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-chain.js",
+    "data/pangasius/web/chain.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-chain.js từ data/pangasius/web/chain.js (không đổi)",
+   "existing_series": [
+    "Cá tra nguyên liệu",
+    "Cùng tuần năm trước"
+   ],
+   "period_unit": "nghìn đ/kg · tuần, đến tuần 30/11/26 · Đồng Tháp",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=chain#mt2",
+   "new_section": "Bức tranh › 04 Chuỗi cá tra › mục 4.5",
+   "new_question": "Giá cá nguyên liệu đang ở đâu so với cùng kỳ?",
+   "value_chain_stage": "NUÔI TRỒNG",
+   "business_driver": "pricing",
+   "related_existing_chart_ids": [
+    "#pg-q-511"
+   ],
+   "legacy_anchor": "#pg-q-312",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|chain|chartjs|#5",
+   "old_route": "?sub=chain#mt2",
+   "old_title": "Giá phi lê cá tra vào Mỹ và giá cá nguyên liệu (USD/kg)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-chain.js",
+    "data/pangasius/web/chain.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-chain.js từ data/pangasius/web/chain.js (không đổi)",
+   "existing_series": [
+    "Phi lê cá tra vào Mỹ",
+    "Cá nguyên liệu (nguyên con)",
+    "Phi lê ÷ cá nguyên liệu (lần)"
+   ],
+   "period_unit": "USD/kg · tháng, đến T9/26 · hàng vào Mỹ",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=chain#mt2",
+   "new_section": "Bức tranh › 04 Chuỗi cá tra › mục 4.6",
+   "new_question": "Giá bán phi lê gấp mấy lần giá cá nguyên liệu?",
+   "value_chain_stage": "CHẾ BIẾN / ĐẦU RA",
+   "business_driver": "pricing",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-321",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|chain|chartjs|#6",
+   "old_route": "?sub=chain#mt2",
+   "old_title": "Giá cá nguyên liệu so với giá nguyên liệu thức ăn (chỉ số)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-chain.js",
+    "data/pangasius/web/chain.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-chain.js từ data/pangasius/web/chain.js (không đổi)",
+   "existing_series": [
+    "Cá tra nguyên liệu",
+    "Bã đậu nành",
+    "Ngô",
+    "Bột cá"
+   ],
+   "period_unit": "chỉ số · tháng, đến T11/26",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=chain#mt2",
+   "new_section": "Bức tranh › 04 Chuỗi cá tra › mục 4.7",
+   "new_question": "Giá cá có theo kịp chi phí thức ăn?",
+   "value_chain_stage": "CHẾ BIẾN / ĐẦU RA",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [
+    "#pg-q-511"
+   ],
+   "legacy_anchor": "#pg-q-322",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|chain|svg|#c7.0",
+   "old_route": "?sub=chain#mt2",
+   "old_title": "Cơ cấu chi phí nuôi cá tra (%)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-chain.js",
+    "data/pangasius/web/chain.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-chain.js từ data/pangasius/web/chain.js (không đổi)",
+   "existing_series": [],
+   "period_unit": "% tổng chi phí nuôi · % chi phí nguyên liệu thức ăn",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=chain#mt2",
+   "new_section": "Bức tranh › 04 Chuỗi cá tra › mục 4.8",
+   "new_question": "Chi phí nuôi và thức ăn gồm những gì?",
+   "value_chain_stage": "NUÔI TRỒNG",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [
+    "#pg-q-502"
+   ],
+   "legacy_anchor": "#pg-q-304",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|chain|svg|#c8.0",
+   "old_route": "?sub=chain#mt2",
+   "old_title": "Cơ cấu chi phí thức ăn nuôi cá tra (%)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-chain.js",
+    "data/pangasius/web/chain.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-chain.js từ data/pangasius/web/chain.js (không đổi)",
+   "existing_series": [],
+   "period_unit": "% tổng chi phí nuôi · % chi phí nguyên liệu thức ăn",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=chain#mt2",
+   "new_section": "Bức tranh › 04 Chuỗi cá tra › mục 4.8",
+   "new_question": "Chi phí nuôi và thức ăn gồm những gì?",
+   "value_chain_stage": "NUÔI TRỒNG",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [
+    "#pg-q-502"
+   ],
+   "legacy_anchor": "#pg-q-304",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|export|chartjs|#0",
+   "old_route": "?sub=export#mt2",
+   "old_title": "Kim ngạch xuất khẩu cá tra theo tháng (triệu USD)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-export.js",
+    "data/pangasius/web/export.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-export.js từ data/pangasius/web/export.js (không đổi)",
+   "existing_series": [
+    "Năm 2024",
+    "Năm 2025",
+    "Năm 2026",
+    "Kim ngạch",
+    "% so cùng kỳ"
+   ],
+   "period_unit": "triệu USD · tháng, đến T11/26 · toàn ngành",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=export#mt2",
+   "new_section": "Bức tranh › 02 Xuất khẩu Việt Nam › mục 2.1",
+   "new_question": "Xuất khẩu cá tra tháng gần nhất ra sao?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-exp-month",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|export|chartjs|#1",
+   "old_route": "?sub=export#mt2",
+   "old_title": "Kim ngạch xuất khẩu cá tra theo thị trường chính (triệu USD)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-export.js",
+    "data/pangasius/web/export.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-export.js từ data/pangasius/web/export.js (không đổi)",
+   "existing_series": [
+    "Trung Quốc & Hồng Kông",
+    "Mỹ",
+    "Khối CPTPP",
+    "Brazil",
+    "EU",
+    "Mexico"
+   ],
+   "period_unit": "tỷ USD, triệu USD · cả năm · toàn ngành và thị trường chính",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=export#mt2",
+   "new_section": "Bức tranh › 02 Xuất khẩu Việt Nam › mục 2.2",
+   "new_question": "Quy mô theo năm và các thị trường lớn thay đổi thế nào?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-exp-year",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|export|chartjs|#2",
+   "old_route": "?sub=export#mt2",
+   "old_title": "Kim ngạch xuất khẩu cá tra theo thị trường, 9T/2026 (triệu USD)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-export.js",
+    "data/pangasius/web/export.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-export.js từ data/pangasius/web/export.js (không đổi)",
+   "existing_series": [
+    "Kim ngạch"
+   ],
+   "period_unit": "triệu USD, % · 9T/2026, Năm 2025 · các nước, khối không chồng lấn",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=export#mt2",
+   "new_section": "Bức tranh › 02 Xuất khẩu Việt Nam › mục 2.3",
+   "new_question": "Thị trường nào đang kéo tăng trưởng?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "#pg-q-501",
+    "#pg-q-512"
+   ],
+   "legacy_anchor": "#pg-q-exp-market",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|export|chartjs|#3",
+   "old_route": "?sub=export#mt2",
+   "old_title": "Tăng trưởng xuất khẩu cá tra theo thị trường, 9T/2026 (%)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-export.js",
+    "data/pangasius/web/export.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-export.js từ data/pangasius/web/export.js (không đổi)",
+   "existing_series": [
+    "% so cùng kỳ"
+   ],
+   "period_unit": "triệu USD, % · 9T/2026, Năm 2025 · các nước, khối không chồng lấn",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=export#mt2",
+   "new_section": "Bức tranh › 02 Xuất khẩu Việt Nam › mục 2.3",
+   "new_question": "Thị trường nào đang kéo tăng trưởng?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "#pg-q-501",
+    "#pg-q-512"
+   ],
+   "legacy_anchor": "#pg-q-exp-market",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|export|chartjs|#4",
+   "old_route": "?sub=export#mt2",
+   "old_title": "Cơ cấu sản phẩm xuất khẩu cá tra (% kim ngạch)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-export.js",
+    "data/pangasius/web/export.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-export.js từ data/pangasius/web/export.js (không đổi)",
+   "existing_series": [
+    "Phi lê đông lạnh (HS 0304)",
+    "Nguyên con, cắt khúc, khô, bong bóng (HS 03 khác)",
+    "Chế biến, giá trị gia tăng (HS 16)"
+   ],
+   "period_unit": "% kim ngạch · USD/kg · 36 tháng gần nhất",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=export#mt2",
+   "new_section": "Bức tranh › 02 Xuất khẩu Việt Nam › mục 2.4",
+   "new_question": "Bán sản phẩm gì, giá bao nhiêu?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "pricing",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-exp-product",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|export|chartjs|#5",
+   "old_route": "?sub=export#mt2",
+   "old_title": "Giá xuất khẩu bình quân cá tra theo thị trường (USD/kg)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-export.js",
+    "data/pangasius/web/export.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-export.js từ data/pangasius/web/export.js (không đổi)",
+   "existing_series": [
+    "Mỹ",
+    "EU"
+   ],
+   "period_unit": "% kim ngạch · USD/kg · 36 tháng gần nhất",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=export#mt2",
+   "new_section": "Bức tranh › 02 Xuất khẩu Việt Nam › mục 2.4",
+   "new_question": "Bán sản phẩm gì, giá bao nhiêu?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "pricing",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-exp-product",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|export|chartjs|#6",
+   "old_route": "?sub=export#mt2",
+   "old_title": "Thị phần doanh nghiệp xuất khẩu cá tra, toàn ngành, 10T/2024 (%)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-export.js",
+    "data/pangasius/web/export.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-export.js từ data/pangasius/web/export.js (không đổi)",
+   "existing_series": [
+    "Thị phần"
+   ],
+   "period_unit": "% thị phần · tỷ đồng · kỳ VASEP và Vĩnh Hoàn công bố",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=export#mt2",
+   "new_section": "Bức tranh › 02 Xuất khẩu Việt Nam › mục 2.5",
+   "new_question": "Doanh nghiệp nào dẫn đầu xuất khẩu?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "competition",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-exp-firm",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#0",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Nguồn cung Việt Nam — sản lượng (nghìn tấn, Rolling 3M)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Mỹ"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#0~1",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Trung Quốc nhập cá da trơn — kim ngạch (triệu USD)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Từ Việt Nam",
+    "Mọi nước"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#0~2",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Mỹ nhập phi lê cá tra — kim ngạch (triệu USD)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Từ Việt Nam",
+    "Mọi nước"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#0~3",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Mỹ Latinh nhập cá da trơn — kim ngạch (triệu USD)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Colombia — từ Việt Nam",
+    "Colombia — mọi nước",
+    "Colombia — từ Trung Quốc"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#0~4",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "ASEAN nhập cá da trơn — kim ngạch (triệu USD)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Singapore — từ Việt Nam",
+    "Singapore — mọi nước",
+    "Singapore — từ Trung Quốc"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#1",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Giá phi lê cá tra Việt Nam — đơn giá (USD/kg)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Mỹ"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#1~1",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Whole Fish vs Fillet Mix",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Phi lê (030462)",
+    "Nguyên con (030324)"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#1~2",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Mỹ nhập cá thịt trắng — sản lượng (nghìn tấn, Rolling 12M)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Cá tra",
+    "Rô phi",
+    "Minh thái Alaska",
+    "Cá tuyết",
+    "Cá nheo Mỹ"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#1~3",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Cá da trơn vs rô phi — sản lượng (nghìn tấn, Rolling 3M)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Cá da trơn",
+    "Rô phi"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#1~4",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Volume & Price by Country",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Sản lượng 12T (tấn)",
+    "Đơn giá (USD/kg)"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#2",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Geographic Mix Evolution",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Mỹ"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#2~1",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Vietnam Supplier Share",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Phi lê (030462)",
+    "Nguyên con (030324)"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#2~2",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Giá nhập cá thịt trắng — đơn giá (USD/kg)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Cá tra",
+    "Rô phi",
+    "Minh thái Alaska",
+    "Cá tuyết",
+    "Cá nheo Mỹ"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#2~3",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Giá nhập cá thịt trắng — đơn giá (USD/kg)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Cá da trơn phi lê",
+    "Rô phi phi lê",
+    "Cá tuyết phi lê",
+    "Hake phi lê",
+    "Minh thái phi lê"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#2~4",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Freshwater Whitefish Import Mix",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Cá da trơn",
+    "Rô phi"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#3",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Market Growth Contribution (điểm %)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Mỹ",
+    "Tổng"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#3~1",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Trung Quốc nhập cá thịt trắng — sản lượng (nghìn tấn, Rolling 12M)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Cá da trơn phi lê",
+    "Rô phi phi lê",
+    "Cá tuyết phi lê",
+    "Minh thái phi lê",
+    "Cá da trơn nguyên con",
+    "Rô phi nguyên con"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#3~2",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Pangasius Price Discount vs Tilapia, Pollock, Cod",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "so với Rô phi",
+    "so với Minh thái Alaska",
+    "so với Cá tuyết"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#3~3",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Vietnam Supplier Share",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Colombia",
+    "Chile"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#3~4",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Whole Fish vs Fillet",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Phi lê",
+    "Nguyên con"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#4",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Volume–Price–Mix Bridge (R12M)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Kim ngạch"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#4~1",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Đơn giá nhập khẩu — đơn giá (USD/kg)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Cá da trơn phi lê",
+    "Rô phi phi lê",
+    "Cá tuyết phi lê",
+    "Minh thái phi lê",
+    "Cá da trơn nguyên con",
+    "Rô phi nguyên con"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#4~2",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Cá tra VN vs rô phi TQ — sản lượng (nghìn tấn, Rolling 12M)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Cá tra Việt Nam",
+    "Rô phi Trung Quốc"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#4~3",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Pangasius Import Penetration",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Colombia",
+    "Chile"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#4~4",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Vietnam Supplier Share",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Singapore",
+    "Indonesia"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#5",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Market Concentration Tracker",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Top 3",
+    "Top 5",
+    "Mỹ",
+    "HHI"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#5~1",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Lunar New Year Seasonality",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "2022 (01/02)",
+    "2023 (22/01)",
+    "2024 (10/02)",
+    "TB 7 năm trước"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#5~2",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Whitefish Import Mix Evolution",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Cá tra",
+    "Rô phi",
+    "Minh thái Alaska",
+    "Cá tuyết",
+    "Cá nheo Mỹ"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#5~3",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Easter Import Seasonality",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "2024 (31/03)",
+    "2025 (20/04)"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#5~4",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Import Seasonality",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Lệch so với TB cùng tháng 5 năm trước"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#6",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Tilapia Supplier Market Share",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Trung Quốc",
+    "Indonesia",
+    "Taiwan",
+    "Honduras",
+    "Mexico",
+    "Nước khác"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#7",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Vietnam Pangasius Supplier Share",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Cá tra từ Việt Nam",
+    "Cá tra từ nước khác",
+    "Cá nheo Mỹ (Ictalurus), mọi nước"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#8",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Pangasius Import Seasonality",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Lệch so với TB cùng tháng 5 năm trước",
+    "Thấp nhất 5 năm",
+    "Cao nhất 5 năm",
+    "Trung bình 5 năm",
+    "Năm 2025",
+    "Năm 2026"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|gmi>gmi-tabpane|chartjs|#9",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Trade Policy Impact Tracker",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-gmi.js",
+    "Ca-tra/app/pang-gmi-p2.js",
+    "data/pangasius/market/gmi-core.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-gmi.js từ data/pangasius/market/gmi-core.js (không đổi)",
+   "existing_series": [
+    "Sản lượng R3M (nghìn tấn)"
+   ],
+   "period_unit": "Global Pangasius Market Intelligence · nhập khẩu do nước nhập báo cáo (Level A/B) · tháng",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "Bức tranh › 03 Thị trường xuất khẩu › mục 3.1",
+   "new_question": "Thị trường nào đang mua cá tra Việt Nam, và Việt Nam đang giành hay mất thị phần?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|policy>sf-mt2-ad|chartjs|#0",
+   "old_route": "?sub=policy&pol=ad#mt2",
+   "old_title": "Mức CBPG cá tra theo doanh nghiệp qua các kỳ rà soát (USD/kg)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-policy.js",
+    "data/pangasius/web/policy.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-policy.js từ data/pangasius/web/policy.js (không đổi)",
+   "existing_series": [
+    "Nam Việt (ANV)",
+    "Vĩnh Hoàn (VHC)",
+    "IDI",
+    "Hùng Vương (HVG)",
+    "Biển Đông",
+    "NTSF",
+    "CASEAMEX",
+    "Mức toàn quốc"
+   ],
+   "period_unit": "USD/kg · POR5 → POR22 · lệnh A-552-801, áp riêng từng doanh nghiệp · Vĩnh Hoàn rút khỏi lệnh 24/01/2025",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=policy&pol=ad#mt2",
+   "new_section": "Bức tranh › 05 Chính sách › mục 5.2",
+   "new_question": "Mỗi doanh nghiệp cá tra chịu mức CBPG bao nhiêu qua các kỳ?",
+   "value_chain_stage": "chính sách / tiếp cận thị trường",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-ad-hist",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|policy>sf-mt2-ad|chartjs|#1",
+   "old_route": "?sub=policy&pol=ad#mt2",
+   "old_title": "Mức CBPG kết luận cuối gần nhất và sơ bộ POR22 (USD/kg)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-policy.js",
+    "data/pangasius/web/policy.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-policy.js từ data/pangasius/web/policy.js (không đổi)",
+   "existing_series": [
+    "Kết luận cuối gần nhất",
+    "Sơ bộ POR22"
+   ],
+   "period_unit": "USD/kg · kết luận cuối gần nhất so với sơ bộ POR22",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=policy&pol=ad#mt2",
+   "new_section": "Bức tranh › 05 Chính sách › mục 5.3",
+   "new_question": "Kết quả sơ bộ POR22 thay đổi mức thuế thế nào?",
+   "value_chain_stage": "chính sách / tiếp cận thị trường",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-ad-now",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|policy>sf-mt2-docs|chartjs|#0",
+   "old_route": "?sub=policy&pol=docs#mt2",
+   "old_title": "Văn bản, mốc chính sách 12 tháng gần nhất (theo ngày)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-policy.js",
+    "data/pangasius/web/policy.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-policy.js từ data/pangasius/web/policy.js (không đổi)",
+   "existing_series": [
+    "MMPA (NOAA)",
+    "CBPG cá tra",
+    "Thuế Mỹ chung",
+    "IUU (EU)",
+    "Rà soát & hoàng hôn"
+   ],
+   "period_unit": "theo ngày đăng hoặc ngày hiệu lực · mới nhất ở bên phải",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=policy&pol=docs#mt2",
+   "new_section": "Bức tranh › 05 Chính sách › mục 5.13",
+   "new_question": "12 tháng qua có văn bản nào mới?",
+   "value_chain_stage": "chính sách / tiếp cận thị trường",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-docs",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|policy>sf-mt2-iuu|chartjs|#0",
+   "old_route": "?sub=policy&pol=iuu#mt2",
+   "old_title": "Thẻ vàng IUU của EC: thời gian chịu thẻ và các đợt thanh tra (năm)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-policy.js",
+    "data/pangasius/web/policy.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-policy.js từ data/pangasius/web/policy.js (không đổi)",
+   "existing_series": [
+    "Thời gian chịu thẻ vàng",
+    "Đợt thanh tra",
+    "Kế hoạch khắc phục"
+   ],
+   "period_unit": "theo mốc · thẻ vàng áp cho sản phẩm thủy sản khai thác · khuyến nghị đến 30/09/2026",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=policy&pol=iuu#mt2",
+   "new_section": "Bức tranh › 05 Chính sách › mục 5.10",
+   "new_question": "Việc gỡ thẻ vàng IUU đang ở đâu?",
+   "value_chain_stage": "chính sách / tiếp cận thị trường",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-iuu",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|policy>sf-mt2-iuu|chartjs|#1",
+   "old_route": "?sub=policy&pol=iuu#mt2",
+   "old_title": "Tiến độ khắc phục 38 khuyến nghị của EC sau thanh tra lần 5 (số khuyến nghị)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-policy.js",
+    "data/pangasius/web/policy.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-policy.js từ data/pangasius/web/policy.js (không đổi)",
+   "existing_series": [
+    "Đã khắc phục, có kiểm chứng",
+    "Đang hoàn thiện",
+    "Đang trao đổi, làm rõ với EC"
+   ],
+   "period_unit": "theo mốc · thẻ vàng áp cho sản phẩm thủy sản khai thác · khuyến nghị đến 30/09/2026",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=policy&pol=iuu#mt2",
+   "new_section": "Bức tranh › 05 Chính sách › mục 5.10",
+   "new_question": "Việc gỡ thẻ vàng IUU đang ở đâu?",
+   "value_chain_stage": "chính sách / tiếp cận thị trường",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-iuu",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|policy>sf-mt2-mmpa|chartjs|#0",
+   "old_route": "?sub=policy&pol=mmpa#mt2",
+   "old_title": "Nghề cá Việt Nam theo kết luận MMPA của NOAA (số nghề cá)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-policy.js",
+    "data/pangasius/web/policy.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-policy.js từ data/pangasius/web/policy.js (không đổi)",
+   "existing_series": [
+    "Số nghề cá"
+   ],
+   "period_unit": "số nghề cá · áp cho cá, sản phẩm cá đánh bắt bằng nghề khai thác thương mại",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=policy&pol=mmpa#mt2",
+   "new_section": "Bức tranh › 05 Chính sách › mục 5.12",
+   "new_question": "MMPA chặn bao nhiêu nghề cá Việt Nam vào Mỹ?",
+   "value_chain_stage": "chính sách / tiếp cận thị trường",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-mmpa",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|policy>sf-mt2-mmpa|chartjs|#1",
+   "old_route": "?sub=policy&pol=mmpa#mt2",
+   "old_title": "Các mốc MMPA với thủy sản Việt Nam (năm)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-policy.js",
+    "data/pangasius/web/policy.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-policy.js từ data/pangasius/web/policy.js (không đổi)",
+   "existing_series": [
+    "Quy định",
+    "Kết luận của NOAA",
+    "Lệnh cấm nhập"
+   ],
+   "period_unit": "số nghề cá · áp cho cá, sản phẩm cá đánh bắt bằng nghề khai thác thương mại",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=policy&pol=mmpa#mt2",
+   "new_section": "Bức tranh › 05 Chính sách › mục 5.12",
+   "new_question": "MMPA chặn bao nhiêu nghề cá Việt Nam vào Mỹ?",
+   "value_chain_stage": "chính sách / tiếp cận thị trường",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-mmpa",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|policy>sf-mt2-por|chartjs|#0",
+   "old_route": "?sub=policy&pol=por#mt2",
+   "old_title": "Lịch rà soát hành chính POR8–POR23 (năm)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-policy.js",
+    "data/pangasius/web/policy.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-policy.js từ data/pangasius/web/policy.js (không đổi)",
+   "existing_series": [
+    "Kỳ rà soát (POR)",
+    "Khởi xướng → sơ bộ",
+    "Sơ bộ → kết luận cuối",
+    "Hạn theo luật",
+    "Gia hạn tối đa"
+   ],
+   "period_unit": "theo ngày đăng Federal Register · hạn theo 19 CFR 351.213(h): sơ bộ 245 ngày sau tháng kỷ niệm (tháng 8), kết luận cuối 120 ngày sau sơ bộ",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=policy&pol=por#mt2",
+   "new_section": "Bức tranh › 05 Chính sách › mục 5.5",
+   "new_question": "Kỳ rà soát nào đang chờ kết luận, hạn khi nào?",
+   "value_chain_stage": "chính sách / tiếp cận thị trường",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-por-gantt",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|policy>sf-mt2-por|chartjs|#1",
+   "old_route": "?sub=policy&pol=por#mt2",
+   "old_title": "Thời gian từ hết kỳ POR đến kết luận cuối (tháng)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-policy.js",
+    "data/pangasius/web/policy.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-policy.js từ data/pangasius/web/policy.js (không đổi)",
+   "existing_series": [
+    "Hết kỳ → sơ bộ",
+    "Sơ bộ → kết luận cuối"
+   ],
+   "period_unit": "tháng · kỳ đã có kết luận cuối · rà soát hoàng hôn 5 năm một lần",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=policy&pol=por#mt2",
+   "new_section": "Bức tranh › 05 Chính sách › mục 5.6",
+   "new_question": "Mỗi kỳ mất bao lâu, lệnh có còn được duy trì?",
+   "value_chain_stage": "chính sách / tiếp cận thị trường",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-por-time",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|policy>sf-mt2-por|chartjs|#2",
+   "old_route": "?sub=policy&pol=por#mt2",
+   "old_title": "Lệnh CBPG cá tra qua các lần rà soát hoàng hôn (năm)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-policy.js",
+    "data/pangasius/web/policy.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-policy.js từ data/pangasius/web/policy.js (không đổi)",
+   "existing_series": [
+    "Khởi xướng → kết luận DOC",
+    "Kết luận DOC → duy trì lệnh"
+   ],
+   "period_unit": "tháng · kỳ đã có kết luận cuối · rà soát hoàng hôn 5 năm một lần",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=policy&pol=por#mt2",
+   "new_section": "Bức tranh › 05 Chính sách › mục 5.6",
+   "new_question": "Mỗi kỳ mất bao lâu, lệnh có còn được duy trì?",
+   "value_chain_stage": "chính sách / tiếp cận thị trường",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-por-time",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|policy>sf-mt2-tariff|chartjs|#0",
+   "old_route": "?sub=policy&pol=tariff#mt2",
+   "old_title": "Thuế nhập khẩu Mỹ chung với cá tra phi lê Việt Nam theo lớp (% giá trị)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-policy.js",
+    "data/pangasius/web/policy.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-policy.js từ data/pangasius/web/policy.js (không đổi)",
+   "existing_series": [
+    "Thuế đối ứng (IEEPA)",
+    "Phụ thu Mục 122",
+    "Mục 301"
+   ],
+   "period_unit": "% giá trị · theo ngày hiệu lực · HTSUS 0304.62 không nằm trong danh mục miễn của Mục 122, Mục 301",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=policy&pol=tariff#mt2",
+   "new_section": "Bức tranh › 05 Chính sách › mục 5.8",
+   "new_question": "Ngoài CBPG, cá tra vào Mỹ chịu thêm những lớp thuế nào?",
+   "value_chain_stage": "chính sách / tiếp cận thị trường",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-tariff",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|world|chartjs|#0",
+   "old_route": "?sub=world#mt2",
+   "old_title": "Mỹ nhập khẩu phi lê cá tra Việt Nam theo tháng (triệu USD)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-world.js",
+    "data/pangasius/web/world.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-world.js từ data/pangasius/web/world.js (không đổi)",
+   "existing_series": [
+    "Kim ngạch",
+    "Cùng tháng năm trước"
+   ],
+   "period_unit": "triệu USD · nghìn tấn · USD/kg · tháng, đến T9/26 · nhập khẩu của Mỹ",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=world#mt2",
+   "new_section": "Bức tranh › 01 Thị trường thế giới › mục 1.1",
+   "new_question": "Mỹ đang mua bao nhiêu cá tra Việt Nam, giá ra sao?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-world-us",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|world|chartjs|#1",
+   "old_route": "?sub=world#mt2",
+   "old_title": "Đơn giá nhập khẩu phi lê đông lạnh tại Mỹ theo loài cá (USD/kg)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-world.js",
+    "data/pangasius/web/world.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-world.js từ data/pangasius/web/world.js (không đổi)",
+   "existing_series": [
+    "Cá tra Việt Nam",
+    "Rô phi Trung Quốc",
+    "Minh thái Alaska",
+    "Cá nheo (Ictalurus)",
+    "Cá tuyết"
+   ],
+   "period_unit": "USD/kg · tháng, đến T9/26 · phi lê đông lạnh nhập khẩu vào Mỹ",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=world#mt2",
+   "new_section": "Bức tranh › 01 Thị trường thế giới › mục 1.2",
+   "new_question": "Cá tra rẻ hơn các loại cá thịt trắng khác bao nhiêu?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "pricing",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-world-whitefish-price",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|world|chartjs|#2",
+   "old_route": "?sub=world#mt2",
+   "old_title": "Sản lượng nhập khẩu phi lê đông lạnh tại Mỹ, 12 tháng trượt (nghìn tấn)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-world.js",
+    "data/pangasius/web/world.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-world.js từ data/pangasius/web/world.js (không đổi)",
+   "existing_series": [
+    "Cá tra Việt Nam",
+    "Rô phi",
+    "Minh thái Alaska",
+    "Cá nheo (Ictalurus)",
+    "Cá tuyết",
+    "Tỷ trọng cá tra (%)"
+   ],
+   "period_unit": "nghìn tấn, 12 tháng trượt · % tỷ trọng · đến T9/26",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=world#mt2",
+   "new_section": "Bức tranh › 01 Thị trường thế giới › mục 1.3",
+   "new_question": "Cá tra đang giành hay mất chỗ trong phi lê nhập khẩu của Mỹ?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "competition",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-world-whitefish-vol",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|world|chartjs|#3",
+   "old_route": "?sub=world#mt2",
+   "old_title": "EU nhập khẩu phi lê cá HS 0304 từ Việt Nam (triệu USD)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-world.js",
+    "data/pangasius/web/world.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-world.js từ data/pangasius/web/world.js (không đổi)",
+   "existing_series": [
+    "Kim ngạch từ Việt Nam",
+    "Thị phần Việt Nam (%)",
+    "Sản lượng từ Việt Nam",
+    "Việt Nam",
+    "Trung Quốc",
+    "Bình quân ngoài EU"
+   ],
+   "period_unit": "triệu USD · nghìn tấn · USD/kg · tháng, đến T9/26 · HS 0304",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=world#mt2",
+   "new_section": "Bức tranh › 01 Thị trường thế giới › mục 1.4",
+   "new_question": "EU mua phi lê cá Việt Nam nhiều hơn hay ít hơn, giá so với Trung Quốc thế nào?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-world-eu",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt2|world|chartjs|#4",
+   "old_route": "?sub=world#mt2",
+   "old_title": "Trung Quốc nhập khẩu phi lê cá HS 0304 theo nước (triệu USD)",
+   "old_visibility": "conditional (sub-tab/lựa chọn)",
+   "source_files": [
+    "Ca-tra/app/pang-world.js",
+    "data/pangasius/web/world.js"
+   ],
+   "binding": "Chart.js canvas dựng bởi pang-world.js từ data/pangasius/web/world.js (không đổi)",
+   "existing_series": [
+    "Việt Nam",
+    "Nga"
+   ],
+   "period_unit": "triệu USD · tháng, đến T10/26 · HS 0304",
+   "filters": "giữ nguyên các nút gốc của card",
+   "method_ref": "nút ⓘ + dòng Nguồn trên card (giữ nguyên)",
+   "new_route": "?sub=world#mt2",
+   "new_section": "Bức tranh › 01 Thị trường thế giới › mục 1.5",
+   "new_question": "Trung Quốc nhập phi lê cá từ Việt Nam đang tăng hay giảm?",
+   "value_chain_stage": "THỊ TRƯỜNG (xuất khẩu / nhập khẩu)",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pg-q-world-cn",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "sf-q-map",
+   "old_route": "?sub=map#mt1",
+   "old_title": "Mục 0.1 Bản đồ ngành: 3 cột chữ (01 Nguyên liệu, 02 Chế biến & XK, 03 Thuế & cạnh tranh) + sơ đồ chuỗi giá trị SVG 4 khâu + hàng biến số + chip VHC/ANV/IDI/ACL",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/app/pang-structure.js",
+    "data/pangasius-structure.js",
+    "Ca-tra/app/pang-vc.js"
+   ],
+   "binding": "DOM hiện có",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=map#mt1",
+   "new_section": "0.1 giữ nguyên; chip mã là nút mở trang mã. Đoạn chữ nhắc tôm giữ nguyên (ghi scope issue).",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [
+    "#pg-q-501",
+    "#pg-q-502",
+    "#pg-q-301",
+    "#pg-q-311",
+    "#pg-q-321",
+    "#pg-q-exp-month"
+   ],
+   "legacy_anchor": "#sf-q-map",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "sf-mt1-map-0.4",
+   "old_route": "(mới)",
+   "old_title": "Mục 0.4 (MỚI, chỉ điều hướng) Từng chặng của chuỗi: 4 chặng khớp 4 khâu sơ đồ → link chart Bức tranh; 3 ô số chép chữ từ thẻ 0.3",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/index.html",
+    "Ca-tra/app/sector-present-config.js"
+   ],
+   "binding": "chép chữ/link từ node sẵn có (không số liệu)",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=map#mt1",
+   "new_section": "mới thêm, không chứa số liệu, không có chart mới",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sp-ct-04",
+   "preservation_status": "NEW_NAVIGATION_ONLY"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "sectorAssessment",
+   "old_route": "?sub=outlook#mt1",
+   "old_title": "Đánh giá ngành · Luận điểm chính (Analyst Input, \"MINH HỌA\", \"Chưa chấm điểm\", \"Chưa có luận điểm cho kỳ này.\")",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/index.html"
+   ],
+   "binding": "DOM hiện có",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=outlook#mt1",
+   "new_section": "giữ nguyên, không điền",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sectorAssessment",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "tr-recap-outlook",
+   "old_route": "?sub=outlook#mt1",
+   "old_title": "Ô số tóm tắt Triển vọng (tab-recap, \"Giá cá nguyên liệu so với giá xuất khẩu\" 9,03% T12/2026)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/index.html"
+   ],
+   "binding": "DOM hiện có",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=outlook#mt1",
+   "new_section": "tự sinh, giữ nguyên",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": ".tr-recap",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "mt1-1.4",
+   "old_route": "?sub=outlook#mt1",
+   "old_title": "Mục 1.4 (MỚI, chỉ điều hướng) Lịch rà soát và mốc chính sách: 6 link tới chart chính sách ở Bức tranh › 05",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/index.html",
+    "Ca-tra/app/sector-present-config.js"
+   ],
+   "binding": "chép chữ/link từ node sẵn có (không số liệu)",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=outlook#mt1",
+   "new_section": "mới thêm, chỉ link",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sp-ct-14",
+   "preservation_status": "NEW_NAVIGATION_ONLY"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "dataBrief",
+   "old_route": "(module)",
+   "old_title": "Bản tin dữ liệu (section#dataBrief, ẩn có chủ đích)",
+   "old_visibility": "hidden",
+   "source_files": [
+    "Ca-tra/index.html"
+   ],
+   "binding": "DOM hiện có",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=…#mt2",
+   "new_section": "giữ ẩn như baseline",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#dataBrief",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "sf-mt2-world-recap",
+   "old_route": "?sub=world#mt2",
+   "old_title": "Dải ô số tóm tắt Bức tranh › 01 (6 ô: Mỹ/EU nhập phi lê, đơn giá, sản lượng)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/index.html"
+   ],
+   "binding": "DOM hiện có",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=world#mt2",
+   "new_section": "tự sinh bởi tab-recap, giữ nguyên",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": ".tr-recap",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "sf-q-gmi-controls",
+   "old_route": "?sub=gmi#mt2",
+   "old_title": "Global Market Monitor: thanh chọn thị trường (9 phạm vi), khung 1Y/3Y/5Y/10Y/All, thẻ tóm tắt, bảng nguồn cung (có \"Cột hiển thị\"), heatmap, các chart drill-down",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/index.html"
+   ],
+   "binding": "DOM hiện có",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=gmi#mt2",
+   "new_section": "giữ nguyên trong 03; bảng #0 và mọi trạng thái giữ",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-q-gmi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "sf-mt2-policy-subnav",
+   "old_route": "?sub=policy#mt2",
+   "old_title": "Chính sách: thanh nhãn con (CBPG cá tra, Lịch rà soát & hoàng hôn, Thuế Mỹ chung, Thẻ vàng IUU, MMPA, Mới duyệt gần đây), các khối 5.1/5.4/5.7/5.9/5.11 (nhãn/giải thích), Gantt POR",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/index.html"
+   ],
+   "binding": "DOM hiện có",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=policy#mt2",
+   "new_section": "giữ nguyên, thứ tự theo cơ chế sẵn có",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sf-mt2-policy",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "pp-grp",
+   "old_route": "(module)",
+   "old_title": "Nhãn nhóm Bức tranh: MỸ, CÁ THỊT TRẮNG CẠNH TRANH TẠI MỸ, EU VÀ TRUNG QUỐC; KIM NGẠCH, THỊ TRƯỜNG, SẢN PHẨM VÀ GIÁ, DOANH NGHIỆP",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/index.html"
+   ],
+   "binding": "DOM hiện có",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=…#mt2",
+   "new_section": "giữ nguyên",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "h3.pp-grp",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "pp-flow-chain",
+   "old_route": "?sub=chain#mt2",
+   "old_title": "Thanh chặng 04 Chuỗi: Đầu vào → Sản xuất → Đầu ra + 3 mốc pp-stage",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/index.html"
+   ],
+   "binding": "DOM hiện có",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=chain#mt2",
+   "new_section": "giữ nguyên",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "nav.pp-flow",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "sp-head",
+   "old_route": "(module)",
+   "old_title": "Đầu pane mới (7 pane): \"NN · vai trò\" + câu hỏi trung tính (+ link ngược Bản đồ ngành)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Ca-tra/index.html",
+    "Ca-tra/app/sector-present-config.js"
+   ],
+   "binding": "DOM hiện có",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=…#mt2",
+   "new_section": "mới thêm, chỉ chữ trình bày",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": ".sp-head",
+   "preservation_status": "NEW_NAVIGATION_ONLY"
+  },
+  {
+   "sector": "Ca-tra",
+   "old_id": "pp-head-hidden",
+   "old_route": "(module)",
+   "old_title": "header.pp-head (tên pane + dòng phụ) của 7 pane: vẫn ẩn theo quyết định 01/12 và 26/11",
+   "old_visibility": "hidden",
+   "source_files": [
+    "Ca-tra/index.html"
+   ],
+   "binding": "DOM hiện có",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": "",
+   "method_ref": "",
+   "new_route": "?sub=…#mt2",
+   "new_section": "giữ nguyên trạng thái ẩn",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "header.pp-head",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  }
+ ]
+}

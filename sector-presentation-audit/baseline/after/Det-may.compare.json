@@ -1,0 +1,20 @@
+{
+ "Det-may": {
+  "chart_remapped": [
+   "mt2|garment|chartjs|#0 -> mt2|garment|chartjs|#2",
+   "mt2|garment|chartjs|#1 -> mt2|garment|chartjs|#0",
+   "mt2|garment|chartjs|#2 -> mt2|garment|chartjs|#1",
+   "mt2|garment|svg|#c1.0 -> mt2|garment|svg|#c3.0",
+   "mt2|garment|svg|#c2.0 -> mt2|garment|svg|#c4.0",
+   "mt2|garment|svg|#c3.0 -> mt2|garment|svg|#c5.0",
+   "mt2|garment|svg|#c4.0 -> mt2|garment|svg|#c6.0",
+   "mt2|garment|svg|#c5.0 -> mt2|garment|svg|#c7.0"
+  ],
+  "chart_added": [],
+  "route_missing": [],
+  "sub_missing": [],
+  "href_missing": [],
+  "id_missing": [],
+  "new_errors": []
+ }
+}

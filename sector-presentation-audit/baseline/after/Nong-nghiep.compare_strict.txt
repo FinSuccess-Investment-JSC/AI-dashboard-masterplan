@@ -1,0 +1,5 @@
+=== Nong-nghiep  BEFORE 0f69b37ce charts=157 tables=25 ds=581  |  AFTER 0f69b37ce charts=157 tables=25 ds=581
+  [FAIL] numbers_lost_minor: 2
+      - mt1 :: '2.1' 1 -> 0
+      - mt1 :: '2.2' 1 -> 0
+  RESULT: FAIL

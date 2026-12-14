@@ -1,0 +1,5 @@
+Chan-nuoi/app/sector-present-config.js (added): so bi xoa=0 them=21 | ordinal xoa=0 them=86
+Chan-nuoi/app/sector-present.css: css (bo qua)
+Chan-nuoi/app/sector-present.js (added): so bi xoa=0 them=56 | ordinal xoa=0 them=0
+Chan-nuoi/index.html (changed): so bi xoa=0 them=3 | ordinal xoa=0 them=3
+RESULT: PASS

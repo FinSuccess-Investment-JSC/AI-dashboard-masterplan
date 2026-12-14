@@ -1,0 +1,2 @@
+=== Vien-thong  BEFORE 0f69b37ce charts=88 tables=20 ds=247  |  AFTER 0f69b37ce charts=88 tables=20 ds=247
+  RESULT: PASS

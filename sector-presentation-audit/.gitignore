@@ -1,0 +1,4 @@
+shots/
+baseline/vendor/
+baseline/*.log
+baseline/qa_cang/

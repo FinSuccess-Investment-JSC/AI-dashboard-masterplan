@@ -1,0 +1,1686 @@
+{
+ "sector": "Sua",
+ "generated": "2026-12-14",
+ "baseline_charts_in_scope": 69,
+ "note": "Mỗi phần tử = một chart/module/bảng/KPI cũ. Trường overview_reference cho biết vị trí tham chiếu mới ở Tổng quan (twin/link). Không có phần tử nào bị xóa/ẩn thêm.",
+ "items": [
+  {
+   "sector": "Sua",
+   "old_id": "chMilk",
+   "old_route": "?sub=all#mt2#rf-q-output",
+   "old_title": "Sản lượng sữa tươi sản xuất (triệu lít)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/retail-public-data.js"
+   ],
+   "binding": "RETAIL_PUBLIC.macro.series.milk_output",
+   "existing_series": [
+    "Sữa tươi"
+   ],
+   "period_unit": "triệu lít · tháng · NSO toàn ngành",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=all#mt2#rf-q-output",
+   "new_section": "Bức tranh › 01 Toàn ngành › 1.1",
+   "new_question": "Sản lượng sữa tươi đang tăng hay giảm?",
+   "value_chain_stage": "SẢN XUẤT",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "chMilk-lt1"
+   ],
+   "legacy_anchor": "rf-q-output / chMilk",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 Chế biến & sản phẩm › Sản lượng; 0.3 Kết quả (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chMilkPowder",
+   "old_route": "?sub=all#mt2#rf-q-powder",
+   "old_title": "Sản lượng sữa bột sản xuất (nghìn tấn)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/retail-public-data.js"
+   ],
+   "binding": "RETAIL_PUBLIC.macro.series.milkpowder_output",
+   "existing_series": [
+    "Sữa bột"
+   ],
+   "period_unit": "nghìn tấn · tháng · NSO",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=all#mt2#rf-q-powder",
+   "new_section": "Bức tranh › 01 Toàn ngành › 1.2",
+   "new_question": "Sữa bột, mảng biên cao, có giữ được sản lượng?",
+   "value_chain_stage": "SẢN XUẤT",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "rf-q-powder / chMilkPowder",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 Chế biến & sản phẩm › Sản lượng; 0.3 Kết quả (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chMilkYoY",
+   "old_route": "?sub=all#mt2#rf-q-demand",
+   "old_title": "Sản lượng so cùng kỳ và giá hàng ăn (% so cùng kỳ)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/retail-public-data.js"
+   ],
+   "binding": "milk_output, milkpowder_output (yoy), cpi_food_yoy",
+   "existing_series": [
+    "Sữa tươi",
+    "Sữa bột",
+    "CPI hàng ăn & dịch vụ ăn uống"
+   ],
+   "period_unit": "% so cùng kỳ · tháng",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=all#mt2#rf-q-demand",
+   "new_section": "Bức tranh › 01 Toàn ngành › 1.3",
+   "new_question": "Sản lượng đi cùng hay ngược giá hàng ăn?",
+   "value_chain_stage": "NHU CẦU",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "rf-q-demand / chMilkYoY",
+   "preservation_status": "PRESERVED_IN_PLACE",
+   "overview_reference": ""
+  },
+  {
+   "sector": "Sua",
+   "old_id": "(heat)",
+   "old_route": "?sub=all#mt2#rf-q-heat",
+   "old_title": "Tăng trưởng so với cùng kỳ theo tháng (%)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-config.js"
+   ],
+   "binding": ".fsv-heat (bảng nhiệt dựng từ series đã có)",
+   "existing_series": [
+    "Sữa bột gầy SMP",
+    "Sữa bột nguyên kem WMP",
+    "Sản lượng sữa tươi",
+    "Sản lượng sữa bột"
+   ],
+   "period_unit": "% so cùng kỳ · tháng T12/24-T11/26",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=all#mt2#rf-q-heat",
+   "new_section": "Bức tranh › 01 Toàn ngành › 1.4",
+   "new_question": "Tăng trưởng theo tháng",
+   "value_chain_stage": "NHU CẦU",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "rf-q-heat / (heat)",
+   "preservation_status": "PRESERVED_IN_PLACE",
+   "overview_reference": ""
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDSHerd",
+   "old_route": "?sub=supply#mt2#rf-q-ds-herd",
+   "old_title": "Đàn bò sữa cả nước (nghìn con)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-supply.js",
+    "data/dairy-supply.js"
+   ],
+   "binding": "DAIRY_SUPPLY herd",
+   "existing_series": [
+    "Đàn bò sữa"
+   ],
+   "period_unit": "nghìn con · năm 2005-2024 · FAOSTAT qua WiData",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=supply#mt2#rf-q-ds-herd",
+   "new_section": "Bức tranh › 02 Nguồn cung › 2.1",
+   "new_question": "Đàn bò sữa cả nước đang tăng hay chững lại?",
+   "value_chain_stage": "ĐẦU VÀO",
+   "business_driver": "supply/capacity",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "rf-q-ds-herd / chDSHerd",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 Sữa tươi trong nước › Đàn bò (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDSMilk",
+   "old_route": "?sub=supply#mt2#rf-q-ds-milk",
+   "old_title": "Sản lượng sữa bò tươi nguyên liệu (nghìn tấn)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-supply.js",
+    "data/dairy-supply.js"
+   ],
+   "binding": "DAIRY_SUPPLY milk",
+   "existing_series": [
+    "Sản lượng sữa bò tươi nguyên liệu"
+   ],
+   "period_unit": "nghìn tấn · năm · FAOSTAT (khác sản lượng chế biến NSO)",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=supply#mt2#rf-q-ds-milk",
+   "new_section": "Bức tranh › 02 Nguồn cung › 2.2",
+   "new_question": "Sữa tươi nguyên liệu trong nước tăng nhờ đâu?",
+   "value_chain_stage": "SẢN XUẤT",
+   "business_driver": "supply/capacity",
+   "related_existing_chart_ids": [
+    "chDSYield"
+   ],
+   "legacy_anchor": "rf-q-ds-milk / chDSMilk",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 Sữa tươi trong nước › Sữa tươi nguyên liệu; 0.3 Nguồn lực (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDSYield",
+   "old_route": "?sub=supply#mt2#rf-q-ds-milk",
+   "old_title": "Sữa bình quân mỗi con bò sữa (tấn/con/năm)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-supply.js",
+    "data/dairy-supply.js"
+   ],
+   "binding": "sản lượng ÷ đàn cùng năm (FinSuccess tự tính, giữ nguyên)",
+   "existing_series": [
+    "Sữa bình quân/con"
+   ],
+   "period_unit": "tấn/con/năm",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=supply#mt2#rf-q-ds-milk",
+   "new_section": "Bức tranh › 02 Nguồn cung › 2.2",
+   "new_question": "Sữa tươi nguyên liệu trong nước tăng nhờ đâu?",
+   "value_chain_stage": "HIỆU QUẢ",
+   "business_driver": "operations",
+   "related_existing_chart_ids": [
+    "chDSMilk"
+   ],
+   "legacy_anchor": "rf-q-ds-milk / chDSYield",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2, 0.3 (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDSImpYear",
+   "old_route": "?sub=supply#mt2#rf-q-ds-import",
+   "old_title": "Nhập khẩu sữa và sản phẩm sữa (triệu USD)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-supply.js",
+    "data/dairy-supply.js"
+   ],
+   "binding": "DAIRY_SUPPLY import năm; ghi \"Chưa có nguồn thay thế Wi\" giữ nguyên ở thẻ gốc",
+   "existing_series": [
+    "Nhập khẩu theo năm",
+    "Lũy kế 10T"
+   ],
+   "period_unit": "triệu USD · năm 2017-2025",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=supply#mt2#rf-q-ds-import",
+   "new_section": "Bức tranh › 02 Nguồn cung › 2.3",
+   "new_question": "Ngành phải nhập bao nhiêu sữa mỗi năm?",
+   "value_chain_stage": "NGUỒN CUNG",
+   "business_driver": "supply/capacity",
+   "related_existing_chart_ids": [
+    "chDSImpMonth"
+   ],
+   "legacy_anchor": "rf-q-ds-import / chDSImpYear",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 Nguyên liệu nhập khẩu › Nhập khẩu (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDSImpMonth",
+   "old_route": "?sub=supply#mt2#rf-q-ds-import",
+   "old_title": "Nhập khẩu sữa theo tháng (triệu USD)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-supply.js",
+    "data/dairy-supply.js"
+   ],
+   "binding": "DAIRY_SUPPLY import tháng",
+   "existing_series": [
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "period_unit": "triệu USD · tháng · mới nhất T10/2026",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=supply#mt2#rf-q-ds-import",
+   "new_section": "Bức tranh › 02 Nguồn cung › 2.3",
+   "new_question": "Ngành phải nhập bao nhiêu sữa mỗi năm?",
+   "value_chain_stage": "NGUỒN CUNG",
+   "business_driver": "supply/capacity",
+   "related_existing_chart_ids": [
+    "chDSImpYear"
+   ],
+   "legacy_anchor": "rf-q-ds-import / chDSImpMonth",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDSImpMkt",
+   "old_route": "?sub=supply#mt2#rf-q-ds-market",
+   "old_title": "Cơ cấu nhập khẩu sữa theo thị trường (%)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-supply.js",
+    "data/dairy-supply.js"
+   ],
+   "binding": "DAIRY_SUPPLY import theo nước (tự tính)",
+   "existing_series": [
+    "New Zealand",
+    "Hoa Kỳ",
+    "Úc",
+    "Đức/Ireland/Pháp/Hà Lan",
+    "Thái Lan/Singapore/Malaysia",
+    "Nước khác"
+   ],
+   "period_unit": "% · 2019-2025, 10T/2026",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=supply#mt2#rf-q-ds-market",
+   "new_section": "Bức tranh › 02 Nguồn cung › 2.4",
+   "new_question": "Sữa nhập khẩu đến từ đâu?",
+   "value_chain_stage": "CẠNH TRANH",
+   "business_driver": "supply/capacity",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "rf-q-ds-market / chDSImpMkt",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 Nước cung cấp; 0.3 Cơ cấu (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "(chDSImpCountry)",
+   "old_route": "?sub=supply#mt2#rf-q-ds-market",
+   "old_title": "Nhập khẩu sữa theo nước 10T/2026 (triệu USD)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-supply.js",
+    "data/dairy-supply.js"
+   ],
+   "binding": "DAIRY_SUPPLY",
+   "existing_series": [
+    "Mười nước có số riêng"
+   ],
+   "period_unit": "triệu USD · 10T/2026",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=supply#mt2#rf-q-ds-market",
+   "new_section": "Bức tranh › 02 Nguồn cung › 2.4",
+   "new_question": "Sữa nhập khẩu đến từ đâu?",
+   "value_chain_stage": "CẠNH TRANH",
+   "business_driver": "supply/capacity",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "rf-q-ds-market / (chDSImpCountry)",
+   "preservation_status": "PRESERVED_IN_PLACE; LINKED_FROM_OVERVIEW",
+   "overview_reference": "0.2 Nước cung cấp (link)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "(chDSSelf)",
+   "old_route": "?sub=supply#mt2#rf-q-ds-self",
+   "old_title": "Mức tự chủ sữa tươi nguyên liệu (%)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-supply.js",
+    "data/dairy-supply.js"
+   ],
+   "binding": "thanh tiến độ: hiện ~40% (ghi chú không phải thống kê chính thức), mục tiêu 2030 60-65%, 2045 80-85%",
+   "existing_series": [
+    "Mức tự chủ"
+   ],
+   "period_unit": "% nhu cầu nguyên liệu · mốc 2030/2045",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=supply#mt2#rf-q-ds-self",
+   "new_section": "Bức tranh › 02 Nguồn cung › 2.5",
+   "new_question": "Sữa tươi trong nước tự chủ được bao nhiêu so với mục tiêu?",
+   "value_chain_stage": "NGUỒN CUNG",
+   "business_driver": "forward",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "rf-q-ds-self / (chDSSelf)",
+   "preservation_status": "PRESERVED_IN_PLACE; LINKED_FROM_OVERVIEW",
+   "overview_reference": "0.1 link; 0.2/0.3 link; Triển vọng 1.2 link"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDSFarm",
+   "old_route": "?sub=supply#mt2#rf-q-ds-farm",
+   "old_title": "Đàn bò tại trang trại tập trung cuối 2025 (con)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-supply.js",
+    "data/dairy-supply.js"
+   ],
+   "binding": "DAIRY_SUPPLY farm",
+   "existing_series": [
+    "TH",
+    "Vinamilk + Mộc Châu Milk"
+   ],
+   "period_unit": "con · cuối 2025 · không gồm nông hộ liên kết",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=supply#mt2#rf-q-ds-farm",
+   "new_section": "Bức tranh › 02 Nguồn cung › 2.6",
+   "new_question": "Doanh nghiệp nắm bao nhiêu bò trong trang trại tập trung?",
+   "value_chain_stage": "SẢN XUẤT",
+   "business_driver": "supply/capacity",
+   "related_existing_chart_ids": [
+    "chDSVnmFarm"
+   ],
+   "legacy_anchor": "rf-q-ds-farm / chDSFarm",
+   "preservation_status": "PRESERVED_IN_PLACE; LINKED_FROM_OVERVIEW",
+   "overview_reference": "0.2 Trang trại (link); 0.4 (link)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDSVnmFarm",
+   "old_route": "?sub=supply#mt2#rf-q-ds-farm",
+   "old_title": "Đàn bò trang trại Vinamilk + Mộc Châu Milk (con)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-supply.js",
+    "data/dairy-supply.js"
+   ],
+   "binding": "DAIRY_SUPPLY farm VNM+MCM",
+   "existing_series": [
+    "Vinamilk + Mộc Châu Milk"
+   ],
+   "period_unit": "con · 2020, 2021, 2024, 2025 (2022-2023 không có)",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=supply#mt2#rf-q-ds-farm",
+   "new_section": "Bức tranh › 02 Nguồn cung › 2.6",
+   "new_question": "Doanh nghiệp nắm bao nhiêu bò trong trang trại tập trung?",
+   "value_chain_stage": "SẢN XUẤT",
+   "business_driver": "supply/capacity",
+   "related_existing_chart_ids": [
+    "chDSFarm"
+   ],
+   "legacy_anchor": "rf-q-ds-farm / chDSVnmFarm",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 Trang trại; 0.4 (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDairyInput",
+   "old_route": "?sub=input#mt2#rf-q-input",
+   "old_title": "Giá sữa bột, đường và thức ăn chăn nuôi",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/retail-public-data.js"
+   ],
+   "binding": "RETAIL_PUBLIC.commodity wmp, smp, sugar, corn, soymeal",
+   "existing_series": [
+    "WMP",
+    "SMP",
+    "Đường thô",
+    "Ngô",
+    "Khô đậu nành"
+   ],
+   "period_unit": "chỉ số T1/2024 = 100 · tháng",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=input#mt2#rf-q-input",
+   "new_section": "Bức tranh › 03 Giá đầu vào → biên › 3.1",
+   "new_question": "Giá sữa bột, đường và thức ăn chăn nuôi đang đi hướng nào?",
+   "value_chain_stage": "ĐẦU VÀO",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "rf-q-input / chDairyInput",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 Nguyên liệu nhập khẩu › Giá (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chMilk-lt1",
+   "old_route": "?sub=input#mt2#(twin link-twin)",
+   "old_title": "Sản lượng sữa tươi sản xuất (triệu lít) · Cùng số với Toàn ngành › 1.1",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-config.js"
+   ],
+   "binding": "cùng binding chMilk",
+   "existing_series": [
+    "Sữa tươi"
+   ],
+   "period_unit": "triệu lít · tháng",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=input#mt2#(twin link-twin)",
+   "new_section": "Bức tranh › 03 Giá đầu vào → biên (giữ)",
+   "new_question": "Sản lượng sữa tươi đang tăng hay giảm?",
+   "value_chain_stage": "SẢN XUẤT",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "chMilk"
+   ],
+   "legacy_anchor": "(twin link-twin) / chMilk-lt1",
+   "preservation_status": "PRESERVED_IN_PLACE",
+   "overview_reference": ""
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDairyGM",
+   "old_route": "?sub=input#mt2#rf-q-gm",
+   "old_title": "Biên gộp và biên ròng (% doanh thu thuần)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/company-quarterly.js"
+   ],
+   "binding": "COMPANY_QUARTERLY gross_margin/net_margin VNM, MCM",
+   "existing_series": [
+    "VNM",
+    "MCM"
+   ],
+   "period_unit": "% doanh thu thuần · quý · BCTC hợp nhất",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=input#mt2#rf-q-gm",
+   "new_section": "Bức tranh › 03 Giá đầu vào → biên › 3.2",
+   "new_question": "Biên gộp doanh nghiệp đang mở rộng hay thu hẹp?",
+   "value_chain_stage": "ĐẦU RA",
+   "business_driver": "earnings",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "rf-q-gm / chDairyGM",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 Chế biến & sản phẩm › Biên (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDairyLag",
+   "old_route": "?sub=input#mt2#rf-q-lag",
+   "old_title": "Giá nguyên liệu 2 quý trước (giả định phân tích)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/retail-public-data.js"
+   ],
+   "binding": "wmp, smp, sugar dịch 2 quý (giả định phân tích, không phải quan hệ đã kiểm định)",
+   "existing_series": [
+    "WMP",
+    "SMP",
+    "Đường thô"
+   ],
+   "period_unit": "chỉ số T1/2024 = 100 · quý",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=input#mt2#rf-q-lag",
+   "new_section": "Bức tranh › 03 Giá đầu vào → biên › 3.3",
+   "new_question": "Nếu giá nguyên liệu đi trước biên gộp 2 quý thì sao? (giả định phân tích)",
+   "value_chain_stage": "KIỂM CƠ CHẾ",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [
+    "chDairyGM"
+   ],
+   "legacy_anchor": "rf-q-lag / chDairyLag",
+   "preservation_status": "PRESERVED_IN_PLACE; LINKED_FROM_OVERVIEW",
+   "overview_reference": "0.2 (link)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDMBirth",
+   "old_route": "?sub=market#mt2#rf-q-mbirth",
+   "old_title": "Số trẻ sinh ra mỗi năm (nghìn trẻ)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-market.js",
+    "data/dairy-market.js"
+   ],
+   "binding": "DAIRY_MARKET (WB WDI; FinSuccess tính)",
+   "existing_series": [
+    "Số trẻ sinh ra"
+   ],
+   "period_unit": "nghìn trẻ · năm",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=market#mt2#rf-q-mbirth",
+   "new_section": "Bức tranh › 04 Thị trường & tiêu dùng › 4.1",
+   "new_question": "Số trẻ sinh ra, khách hàng của sữa bột trẻ em, đang giảm bao nhiêu?",
+   "value_chain_stage": "NHU CẦU",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "chDMTfr"
+   ],
+   "legacy_anchor": "rf-q-mbirth / chDMBirth",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 Phân phối & tiêu dùng › Nhân khẩu (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDMTfr",
+   "old_route": "?sub=market#mt2#rf-q-mbirth",
+   "old_title": "Tổng tỷ suất sinh (con/phụ nữ)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-market.js",
+    "data/dairy-market.js"
+   ],
+   "binding": "DAIRY_MARKET",
+   "existing_series": [
+    "Tổng tỷ suất sinh",
+    "Mức sinh thay thế 2,1"
+   ],
+   "period_unit": "con/phụ nữ · năm",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=market#mt2#rf-q-mbirth",
+   "new_section": "Bức tranh › 04 › 4.1",
+   "new_question": "Số trẻ sinh ra, khách hàng của sữa bột trẻ em, đang giảm bao nhiêu?",
+   "value_chain_stage": "NHU CẦU",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "chDMBirth"
+   ],
+   "legacy_anchor": "rf-q-mbirth / chDMTfr",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDMPc",
+   "old_route": "?sub=market#mt2#rf-q-mpc",
+   "old_title": "Tiêu thụ sữa tươi bình quân (kg/người/năm)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-market.js",
+    "data/dairy-market.js"
+   ],
+   "binding": "DAIRY_MARKET (OECD-FAO; không gồm sữa bột, phô mai, bơ)",
+   "existing_series": [
+    "Việt Nam"
+   ],
+   "period_unit": "kg/người/năm",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=market#mt2#rf-q-mpc",
+   "new_section": "Bức tranh › 04 › 4.2",
+   "new_question": "Mỗi người Việt dùng bao nhiêu sữa tươi một năm?",
+   "value_chain_stage": "NHU CẦU",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "chDMIdx"
+   ],
+   "legacy_anchor": "rf-q-mpc / chDMPc",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 Tiêu dùng (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDMIdx",
+   "old_route": "?sub=market#mt2#rf-q-mpc",
+   "old_title": "Sữa tươi bình quân và GDP đầu người (2012 = 100)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-market.js",
+    "data/dairy-market.js"
+   ],
+   "binding": "DAIRY_MARKET",
+   "existing_series": [
+    "Sữa tươi bình quân",
+    "GDP đầu người"
+   ],
+   "period_unit": "chỉ số 2012=100",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=market#mt2#rf-q-mpc",
+   "new_section": "Bức tranh › 04 › 4.2",
+   "new_question": "Mỗi người Việt dùng bao nhiêu sữa tươi một năm?",
+   "value_chain_stage": "NHU CẦU",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "chDMPc"
+   ],
+   "legacy_anchor": "rf-q-mpc / chDMIdx",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDMCmp",
+   "old_route": "?sub=market#mt2#rf-q-mcmp",
+   "old_title": "Tiêu thụ sữa tươi bình quân 8 nước châu Á (kg/người/năm)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-market.js",
+    "data/dairy-market.js"
+   ],
+   "binding": "DAIRY_MARKET",
+   "existing_series": [
+    "8 nước châu Á"
+   ],
+   "period_unit": "kg/người/năm · 2024",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=market#mt2#rf-q-mcmp",
+   "new_section": "Bức tranh › 04 › 4.3",
+   "new_question": "Mức tiêu thụ đó cao hay thấp so với khu vực?",
+   "value_chain_stage": "NHU CẦU",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "chDMCmpT"
+   ],
+   "legacy_anchor": "rf-q-mcmp / chDMCmp",
+   "preservation_status": "PRESERVED_IN_PLACE",
+   "overview_reference": ""
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDMCmpT",
+   "old_route": "?sub=market#mt2#rf-q-mcmp",
+   "old_title": "Tiêu thụ sữa tươi bình quân theo năm (kg/người/năm)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-market.js",
+    "data/dairy-market.js"
+   ],
+   "binding": "DAIRY_MARKET",
+   "existing_series": [
+    "Việt Nam",
+    "Thái Lan",
+    "Trung Quốc",
+    "Nhật Bản"
+   ],
+   "period_unit": "kg/người/năm",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=market#mt2#rf-q-mcmp",
+   "new_section": "Bức tranh › 04 › 4.3",
+   "new_question": "Mức tiêu thụ đó cao hay thấp so với khu vực?",
+   "value_chain_stage": "NHU CẦU",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "chDMCmp"
+   ],
+   "legacy_anchor": "rf-q-mcmp / chDMCmpT",
+   "preservation_status": "PRESERVED_IN_PLACE",
+   "overview_reference": ""
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDMMkt",
+   "old_route": "?sub=market#mt2#rf-q-mmkt",
+   "old_title": "Tăng trưởng giá trị ngành sữa và doanh thu trong nước Vinamilk (%)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-market.js",
+    "data/dairy-market.js"
+   ],
+   "binding": "DAIRY_MARKET (NielsenIQ qua báo cáo Vinamilk)",
+   "existing_series": [
+    "Giá trị ngành sữa",
+    "Doanh thu trong nước Vinamilk"
+   ],
+   "period_unit": "% so với năm trước",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=market#mt2#rf-q-mmkt",
+   "new_section": "Bức tranh › 04 › 4.4",
+   "new_question": "Giá trị thị trường sữa đang tăng hay giảm?",
+   "value_chain_stage": "NHU CẦU",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "rf-q-mmkt / chDMMkt",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.2 Thị trường (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDMGeo",
+   "old_route": "?sub=market#mt2#rf-q-mgeo",
+   "old_title": "Doanh thu thuần Vinamilk theo thị trường (tỷ đồng)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-market.js",
+    "data/dairy-market.js"
+   ],
+   "binding": "DAIRY_MARKET (BCTC kiểm toán VNM)",
+   "existing_series": [
+    "Trong nước",
+    "Nước ngoài"
+   ],
+   "period_unit": "tỷ đồng · hợp nhất",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=market#mt2#rf-q-mgeo",
+   "new_section": "Bức tranh › 04 › 4.5",
+   "new_question": "Doanh nghiệp đầu ngành tăng trưởng nhờ trong nước hay nước ngoài?",
+   "value_chain_stage": "CẠNH TRANH",
+   "business_driver": "earnings",
+   "related_existing_chart_ids": [
+    "chDMOvs"
+   ],
+   "legacy_anchor": "rf-q-mgeo / chDMGeo",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.3 Cơ cấu (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDMOvs",
+   "old_route": "?sub=market#mt2#rf-q-mgeo",
+   "old_title": "Tỷ trọng doanh thu nước ngoài của Vinamilk (%)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-market.js",
+    "data/dairy-market.js"
+   ],
+   "binding": "DAIRY_MARKET (nước ngoài ÷ DT thuần; FinSuccess tính)",
+   "existing_series": [
+    "Tỷ trọng nước ngoài"
+   ],
+   "period_unit": "%",
+   "filters": [
+    "Chu kỳ/Số kỳ 3·5·8·10·Tất cả (nếu chart hỗ trợ)",
+    "Bảng",
+    "Tùy chỉnh"
+   ],
+   "method_ref": "Sua/app/dairy-config.js (method/insight trong popover ⓘ)",
+   "new_route": "?sub=market#mt2#rf-q-mgeo",
+   "new_section": "Bức tranh › 04 › 4.5",
+   "new_question": "Doanh nghiệp đầu ngành tăng trưởng nhờ trong nước hay nước ngoài?",
+   "value_chain_stage": "CẠNH TRANH",
+   "business_driver": "earnings",
+   "related_existing_chart_ids": [
+    "chDMGeo"
+   ],
+   "legacy_anchor": "rf-q-mgeo / chDMOvs",
+   "preservation_status": "PRESERVED_IN_PLACE; TWIN_IN_OVERVIEW",
+   "overview_reference": "0.3 (twin)"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "spk-milk",
+   "old_route": "?sub=all#mt2",
+   "old_title": "KPI Sữa tươi sản xuất",
+   "old_visibility": "hidden-by-design (dải .pp-kpis ẩn theo fs-compact; tab-recap hiển thị ô tóm tắt)",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/retail-public-data.js"
+   ],
+   "binding": "PKG.kpis spk-milk",
+   "existing_series": [
+    "Sữa tươi sản xuất"
+   ],
+   "period_unit": "kỳ ghi trong ô",
+   "filters": [],
+   "method_ref": "Sua/app/dairy-config.js",
+   "new_route": "?sub=all#mt2",
+   "new_section": "Đầu pane (KPI) / .tr-recap",
+   "new_question": "-",
+   "value_chain_stage": "-",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "spk-milk",
+   "preservation_status": "PRESERVED_HIDDEN_AS_BEFORE; TEXT_MIRRORED_IN_OVERVIEW"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "spk-mp",
+   "old_route": "?sub=all#mt2",
+   "old_title": "KPI Sữa bột sản xuất",
+   "old_visibility": "hidden-by-design (dải .pp-kpis ẩn theo fs-compact; tab-recap hiển thị ô tóm tắt)",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/retail-public-data.js"
+   ],
+   "binding": "PKG.kpis spk-mp",
+   "existing_series": [
+    "Sữa bột sản xuất"
+   ],
+   "period_unit": "kỳ ghi trong ô",
+   "filters": [],
+   "method_ref": "Sua/app/dairy-config.js",
+   "new_route": "?sub=all#mt2",
+   "new_section": "Đầu pane (KPI) / .tr-recap",
+   "new_question": "-",
+   "value_chain_stage": "-",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "spk-mp",
+   "preservation_status": "PRESERVED_HIDDEN_AS_BEFORE; TEXT_MIRRORED_IN_OVERVIEW"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "spk-cpif",
+   "old_route": "?sub=all#mt2",
+   "old_title": "KPI CPI hàng ăn & dịch vụ ăn uống",
+   "old_visibility": "hidden-by-design (dải .pp-kpis ẩn theo fs-compact; tab-recap hiển thị ô tóm tắt)",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/retail-public-data.js"
+   ],
+   "binding": "PKG.kpis spk-cpif",
+   "existing_series": [
+    "CPI hàng ăn & dịch vụ ăn uống"
+   ],
+   "period_unit": "kỳ ghi trong ô",
+   "filters": [],
+   "method_ref": "Sua/app/dairy-config.js",
+   "new_route": "?sub=all#mt2",
+   "new_section": "Đầu pane (KPI) / .tr-recap",
+   "new_question": "-",
+   "value_chain_stage": "-",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "spk-cpif",
+   "preservation_status": "PRESERVED_HIDDEN_AS_BEFORE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "spk-pe",
+   "old_route": "?sub=all#mt2",
+   "old_title": "KPI P/E rổ sữa",
+   "old_visibility": "hidden-by-design (dải .pp-kpis ẩn theo fs-compact; tab-recap hiển thị ô tóm tắt)",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/valuation (PKG pe 239)"
+   ],
+   "binding": "PKG.kpis spk-pe",
+   "existing_series": [
+    "P/E rổ sữa"
+   ],
+   "period_unit": "kỳ ghi trong ô",
+   "filters": [],
+   "method_ref": "Sua/app/dairy-config.js",
+   "new_route": "?sub=all#mt2",
+   "new_section": "Đầu pane (KPI) / .tr-recap",
+   "new_question": "-",
+   "value_chain_stage": "-",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "spk-pe",
+   "preservation_status": "PRESERVED_HIDDEN_AS_BEFORE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "spk-wmp",
+   "old_route": "?sub=input#mt2",
+   "old_title": "KPI Giá sữa bột WMP",
+   "old_visibility": "hidden-by-design (dải .pp-kpis ẩn theo fs-compact; tab-recap hiển thị ô tóm tắt)",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/retail-public-data.js"
+   ],
+   "binding": "PKG.kpis spk-wmp",
+   "existing_series": [
+    "Giá sữa bột WMP"
+   ],
+   "period_unit": "kỳ ghi trong ô",
+   "filters": [],
+   "method_ref": "Sua/app/dairy-config.js",
+   "new_route": "?sub=input#mt2",
+   "new_section": "Đầu pane (KPI) / .tr-recap",
+   "new_question": "-",
+   "value_chain_stage": "-",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "spk-wmp",
+   "preservation_status": "PRESERVED_HIDDEN_AS_BEFORE; TEXT_MIRRORED_IN_OVERVIEW"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "spk-smp",
+   "old_route": "?sub=input#mt2",
+   "old_title": "KPI Giá sữa bột gầy SMP",
+   "old_visibility": "hidden-by-design (dải .pp-kpis ẩn theo fs-compact; tab-recap hiển thị ô tóm tắt)",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/retail-public-data.js"
+   ],
+   "binding": "PKG.kpis spk-smp",
+   "existing_series": [
+    "Giá sữa bột gầy SMP"
+   ],
+   "period_unit": "kỳ ghi trong ô",
+   "filters": [],
+   "method_ref": "Sua/app/dairy-config.js",
+   "new_route": "?sub=input#mt2",
+   "new_section": "Đầu pane (KPI) / .tr-recap",
+   "new_question": "-",
+   "value_chain_stage": "-",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "spk-smp",
+   "preservation_status": "PRESERVED_HIDDEN_AS_BEFORE; TEXT_MIRRORED_IN_OVERVIEW"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "spk-gm-vnm",
+   "old_route": "?sub=input#mt2",
+   "old_title": "KPI Biên gộp VNM",
+   "old_visibility": "hidden-by-design (dải .pp-kpis ẩn theo fs-compact; tab-recap hiển thị ô tóm tắt)",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/company-quarterly.js"
+   ],
+   "binding": "PKG.kpis spk-gm-vnm",
+   "existing_series": [
+    "Biên gộp VNM"
+   ],
+   "period_unit": "kỳ ghi trong ô",
+   "filters": [],
+   "method_ref": "Sua/app/dairy-config.js",
+   "new_route": "?sub=input#mt2",
+   "new_section": "Đầu pane (KPI) / .tr-recap",
+   "new_question": "-",
+   "value_chain_stage": "-",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "spk-gm-vnm",
+   "preservation_status": "PRESERVED_HIDDEN_AS_BEFORE; TEXT_MIRRORED_IN_OVERVIEW"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "spk-gm-mcm",
+   "old_route": "?sub=input#mt2",
+   "old_title": "KPI Biên gộp MCM",
+   "old_visibility": "hidden-by-design (dải .pp-kpis ẩn theo fs-compact; tab-recap hiển thị ô tóm tắt)",
+   "source_files": [
+    "Sua/app/dairy-config.js",
+    "data/company-quarterly.js"
+   ],
+   "binding": "PKG.kpis spk-gm-mcm",
+   "existing_series": [
+    "Biên gộp MCM"
+   ],
+   "period_unit": "kỳ ghi trong ô",
+   "filters": [],
+   "method_ref": "Sua/app/dairy-config.js",
+   "new_route": "?sub=input#mt2",
+   "new_section": "Đầu pane (KPI) / .tr-recap",
+   "new_question": "-",
+   "value_chain_stage": "-",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "spk-gm-mcm",
+   "preservation_status": "PRESERVED_HIDDEN_AS_BEFORE; TEXT_MIRRORED_IN_OVERVIEW"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "chDairyChain",
+   "old_route": "Tổng quan › 00 Bản đồ ngành",
+   "old_title": "Chuỗi giá trị ngành sữa (sơ đồ 5 cột, 3 chế độ xem, ô số, chip mã, thị phần, hiệu quả VNM)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-chain.js",
+    "data/dairy-chain.js",
+    "data/dairy-overview.js"
+   ],
+   "binding": "DAIRY_CHAIN/DAIRY_OVERVIEW/RETAIL_PUBLIC; số ghi kỳ riêng (2024, 12T, Q3/2026, T9/2026)",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [
+    "Luồng vật lý",
+    "Luồng giá trị",
+    "Quan hệ & yếu tố ảnh hưởng",
+    "Đặt lại",
+    "chọn VNM/MCM/IDP/HNM",
+    "chọn loại sản phẩm (Toàn ngành, Sữa nước, Sữa bột, Sữa chua, Sữa đặc)"
+   ],
+   "method_ref": "Sua/app/dairy-chain.js",
+   "new_route": "Tổng quan › 00 Bản đồ ngành",
+   "new_section": "Tổng quan › 0.1 (giữ nguyên) + \"Đọc tiếp từ sơ đồ\" (8 link tới chart)",
+   "new_question": "Sữa đi từ đâu, tiền đi qua ai, ai giữ biên lợi nhuận?",
+   "value_chain_stage": "toàn chuỗi",
+   "business_driver": "earnings",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "rf-q-map",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "sectorAssessment",
+   "old_route": "Tổng quan › 01 Triển vọng",
+   "old_title": "Đánh giá ngành / Luận điểm chính (MINH HỌA, chưa chấm điểm, Trung lập; \"Chưa có luận điểm cho kỳ này.\")",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/sector-assessment.js"
+   ],
+   "binding": "Analyst Input (chưa điền; không điền trong task này)",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [
+    "Gọn/Đầy đủ"
+   ],
+   "method_ref": "Sua/app/sector-assessment.js",
+   "new_route": "Tổng quan › 01 Triển vọng",
+   "new_section": "Tổng quan › 01 Triển vọng (giữ nguyên vị trí đầu)",
+   "new_question": "-",
+   "value_chain_stage": "-",
+   "business_driver": "forward",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "sectorAssessment",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "ov-ol-1",
+   "old_route": "Tổng quan › 01 Triển vọng › 1.1",
+   "old_title": "Biến 1: Sản lượng sữa và sức mua (2 số + Hàm ý + Kiểm tiếp)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/outlook-config.js",
+    "Sua/app/sector-overview.js"
+   ],
+   "binding": "đọc chữ từ ô spk-milk, spk-mp",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [],
+   "method_ref": "Sua/app/outlook-config.js",
+   "new_route": "Tổng quan › 01 Triển vọng › 1.1",
+   "new_section": "1.1 (giữ); \"Hàm ý\" nằm trong khối Nhận định lưu trữ · 30/11/2026; link tới 1.1/1.2 Bức tranh",
+   "new_question": "Ba biến nào sẽ quyết định kết quả các quý tới?",
+   "value_chain_stage": "SẢN XUẤT",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "mt1-ov-outlook",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "ov-ol-2",
+   "old_route": "Tổng quan › 01 Triển vọng › 1.1",
+   "old_title": "Biến 2: Giá sữa bột nguyên liệu (WMP, SMP + Hàm ý + Kiểm tiếp)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/outlook-config.js"
+   ],
+   "binding": "đọc chữ từ ô spk-wmp, spk-smp",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [],
+   "method_ref": "Sua/app/outlook-config.js",
+   "new_route": "Tổng quan › 01 Triển vọng › 1.1",
+   "new_section": "như trên; link tới 3.1",
+   "new_question": "Ba biến nào sẽ quyết định kết quả các quý tới?",
+   "value_chain_stage": "ĐẦU VÀO",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "mt1-ov-outlook",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "ov-ol-3",
+   "old_route": "Tổng quan › 01 Triển vọng › 1.1",
+   "old_title": "Biến 3: Biên gộp doanh nghiệp (VNM, MCM + Hàm ý + Kiểm tiếp)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/outlook-config.js"
+   ],
+   "binding": "đọc chữ từ ô spk-gm-vnm, spk-gm-mcm",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [],
+   "method_ref": "Sua/app/outlook-config.js",
+   "new_route": "Tổng quan › 01 Triển vọng › 1.1",
+   "new_section": "như trên; link tới 3.2",
+   "new_question": "Ba biến nào sẽ quyết định kết quả các quý tới?",
+   "value_chain_stage": "ĐẦU RA",
+   "business_driver": "earnings",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "mt1-ov-outlook",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "dataBrief",
+   "old_route": "Tổng quan › khối gập \"Nội dung khác của bố cục cũ\"",
+   "old_title": "Bản tin dữ liệu (4 thẻ: sữa tươi, sữa bột, WMP, P/E rổ sữa) trong research-fold đang đóng",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/sector-overview.js"
+   ],
+   "binding": "cùng binding các ô spk-*",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [],
+   "method_ref": "Sua/app/sector-overview.js",
+   "new_route": "Tổng quan › khối gập \"Nội dung khác của bố cục cũ\"",
+   "new_section": "giữ nguyên (không đụng)",
+   "new_question": "-",
+   "value_chain_stage": "-",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "dataBrief",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "pm-map",
+   "old_route": "Bức tranh › 05 Chính sách & thuế › 5.1",
+   "old_title": "Bản đồ chính sách (6 thẻ nhóm)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/policy-monitor.js",
+    "data/dairy-policy.js"
+   ],
+   "binding": "DAIRY_POLICY_DB",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [
+    "Chọn nhóm"
+   ],
+   "method_ref": "Sua/app/policy-monitor.js",
+   "new_route": "Bức tranh › 05 Chính sách & thuế › 5.1",
+   "new_section": "giữ nguyên 5.1",
+   "new_question": "Bản đồ chính sách",
+   "value_chain_stage": "TIẾP CẬN THỊ TRƯỜNG",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "pm-map",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "pm-change",
+   "old_route": "Bức tranh › 05 › 5.2",
+   "old_title": "Thay đổi cơ chế (TTĐB, GTGT, nghĩa vụ sản phẩm trẻ nhỏ, chiến lược ngành, tái chế bao bì, lương tối thiểu)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/policy-monitor.js",
+    "data/dairy-policy.js"
+   ],
+   "binding": "DAIRY_POLICY_DB",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [],
+   "method_ref": "Sua/app/policy-monitor.js",
+   "new_route": "Bức tranh › 05 › 5.2",
+   "new_section": "giữ nguyên 5.2; link từ Triển vọng 1.3",
+   "new_question": "Thay đổi cơ chế",
+   "value_chain_stage": "TIẾP CẬN THỊ TRƯỜNG",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "pm-change",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "pm-scope",
+   "old_route": "Bức tranh › 05 › 5.3",
+   "old_title": "Phạm vi áp dụng (ma trận 8 chính sách x 6 phân ngành)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/policy-monitor.js",
+    "data/dairy-policy.js"
+   ],
+   "binding": "DAIRY_POLICY_DB",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [
+    "Doanh nghiệp",
+    "Phân ngành"
+   ],
+   "method_ref": "Sua/app/policy-monitor.js",
+   "new_route": "Bức tranh › 05 › 5.3",
+   "new_section": "giữ nguyên 5.3",
+   "new_question": "Phạm vi áp dụng",
+   "value_chain_stage": "TIẾP CẬN THỊ TRƯỜNG",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "pm-scope",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "pm-road",
+   "old_route": "Bức tranh › 05 › 5.4",
+   "old_title": "Lộ trình hiệu lực (timeline 2025-2027 / 2024-2031)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/policy-monitor.js",
+    "data/dairy-policy.js"
+   ],
+   "binding": "DAIRY_POLICY_DB",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [
+    "Lọc trạng thái",
+    "Khoảng năm"
+   ],
+   "method_ref": "Sua/app/policy-monitor.js",
+   "new_route": "Bức tranh › 05 › 5.4",
+   "new_section": "giữ nguyên 5.4; link từ Triển vọng 1.3",
+   "new_question": "Lộ trình hiệu lực",
+   "value_chain_stage": "TIẾP CẬN THỊ TRƯỜNG",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "pm-road",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "pm-data",
+   "old_route": "Bức tranh › 05 › 5.5",
+   "old_title": "Dữ liệu theo dõi (3 chart + lương tối thiểu có vạch mốc chính sách)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/dairy-policy.js"
+   ],
+   "binding": "RETAIL_PUBLIC (cùng nguồn 1.1-1.3)",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [],
+   "method_ref": "Sua/app/dairy-policy.js",
+   "new_route": "Bức tranh › 05 › 5.5",
+   "new_section": "giữ nguyên 5.5",
+   "new_question": "Dữ liệu theo dõi",
+   "value_chain_stage": "TIẾP CẬN THỊ TRƯỜNG",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "pm-data",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "pm-docs",
+   "old_route": "Bức tranh › 05 › 5.6",
+   "old_title": "Văn bản pháp luật (danh mục 26 văn bản, gập)",
+   "old_visibility": "visible",
+   "source_files": [
+    "data/dairy-policy.js"
+   ],
+   "binding": "DAIRY_POLICY_DB",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [
+    "bấm để mở"
+   ],
+   "method_ref": "data/dairy-policy.js",
+   "new_route": "Bức tranh › 05 › 5.6",
+   "new_section": "giữ nguyên 5.6; link từ Triển vọng 1.3",
+   "new_question": "Văn bản pháp luật",
+   "value_chain_stage": "TIẾP CẬN THỊ TRƯỜNG",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "pm-docs",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "sua-90",
+   "old_route": "Trang › thẻ nguồn dữ liệu cuối trang",
+   "old_title": "Nguồn dữ liệu và khả năng tự động cập nhật",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/index.html"
+   ],
+   "binding": "static",
+   "existing_series": [],
+   "period_unit": "theo từng ô/chart ghi kỳ riêng",
+   "filters": [],
+   "method_ref": "Sua/index.html",
+   "new_route": "Trang › thẻ nguồn dữ liệu cuối trang",
+   "new_section": "giữ nguyên",
+   "new_question": "-",
+   "value_chain_stage": "-",
+   "business_driver": "-",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "(card sua-90)",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "tbl-milk",
+   "old_route": "Bức tranh › details.dtable",
+   "old_title": "Bảng Chi tiết dữ liệu sữa tươi",
+   "old_visibility": "collapsed (details đóng)",
+   "source_files": [
+    "Sua/index.html",
+    "Sua/app/dairy-config.js"
+   ],
+   "binding": "cùng binding chart",
+   "existing_series": [],
+   "period_unit": "theo chart",
+   "filters": [],
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "giữ nguyên trong thẻ chart",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "tbl-milk",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "tbl-milkpowder",
+   "old_route": "Bức tranh › details.dtable",
+   "old_title": "Bảng sữa bột",
+   "old_visibility": "collapsed (details đóng)",
+   "source_files": [
+    "Sua/index.html",
+    "Sua/app/dairy-config.js"
+   ],
+   "binding": "cùng binding chart",
+   "existing_series": [],
+   "period_unit": "theo chart",
+   "filters": [],
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "giữ nguyên trong thẻ chart",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "tbl-milkpowder",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "tbl-milk-yoy",
+   "old_route": "Bức tranh › details.dtable",
+   "old_title": "Bảng sản lượng so cùng kỳ",
+   "old_visibility": "collapsed (details đóng)",
+   "source_files": [
+    "Sua/index.html",
+    "Sua/app/dairy-config.js"
+   ],
+   "binding": "cùng binding chart",
+   "existing_series": [],
+   "period_unit": "theo chart",
+   "filters": [],
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "giữ nguyên trong thẻ chart",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "tbl-milk-yoy",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "tbl-dairy-input",
+   "old_route": "Bức tranh › details.dtable",
+   "old_title": "Bảng giá đầu vào",
+   "old_visibility": "collapsed (details đóng)",
+   "source_files": [
+    "Sua/index.html",
+    "Sua/app/dairy-config.js"
+   ],
+   "binding": "cùng binding chart",
+   "existing_series": [],
+   "period_unit": "theo chart",
+   "filters": [],
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "giữ nguyên trong thẻ chart",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "tbl-dairy-input",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "tbl-dairy-gm",
+   "old_route": "Bức tranh › details.dtable",
+   "old_title": "Bảng biên gộp",
+   "old_visibility": "collapsed (details đóng)",
+   "source_files": [
+    "Sua/index.html",
+    "Sua/app/dairy-config.js"
+   ],
+   "binding": "cùng binding chart",
+   "existing_series": [],
+   "period_unit": "theo chart",
+   "filters": [],
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "giữ nguyên trong thẻ chart",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "tbl-dairy-gm",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "tbl-dairy-lag",
+   "old_route": "Bức tranh › details.dtable",
+   "old_title": "Bảng giá 2 quý trước",
+   "old_visibility": "collapsed (details đóng)",
+   "source_files": [
+    "Sua/index.html",
+    "Sua/app/dairy-config.js"
+   ],
+   "binding": "cùng binding chart",
+   "existing_series": [],
+   "period_unit": "theo chart",
+   "filters": [],
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "giữ nguyên trong thẻ chart",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "tbl-dairy-lag",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "tbl-dairy-pe",
+   "old_route": "Bức tranh › details.dtable",
+   "old_title": "Bảng P/E rổ sữa (Tài chính)",
+   "old_visibility": "collapsed (details đóng)",
+   "source_files": [
+    "Sua/index.html",
+    "Sua/app/dairy-config.js"
+   ],
+   "binding": "cùng binding chart",
+   "existing_series": [],
+   "period_unit": "theo chart",
+   "filters": [],
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "giữ nguyên trong thẻ chart",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "tbl-dairy-pe",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "tbl-dairy-rev",
+   "old_route": "Bức tranh › details.dtable",
+   "old_title": "Bảng doanh thu LN (Tài chính)",
+   "old_visibility": "collapsed (details đóng)",
+   "source_files": [
+    "Sua/index.html",
+    "Sua/app/dairy-config.js"
+   ],
+   "binding": "cùng binding chart",
+   "existing_series": [],
+   "period_unit": "theo chart",
+   "filters": [],
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "giữ nguyên trong thẻ chart",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "tbl-dairy-rev",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "mt1|chartjs|#0..#3; mt2|all|#0..#3; mt2|input|#0..#3",
+   "old_route": "sparkline trong ô KPI",
+   "old_title": "(không tiêu đề) sparkline của 8 ô spk-*",
+   "old_visibility": "hidden-by-design (ever_visible=false ở baseline)",
+   "source_files": [
+    "Sua/app/dairy-config.js"
+   ],
+   "binding": "PKG.kpis",
+   "existing_series": [
+    "milk_output",
+    "milkpowder_output",
+    "cpi_food_yoy",
+    "pe",
+    "wmp",
+    "smp",
+    "gm VNM",
+    "gm MCM"
+   ],
+   "period_unit": "-",
+   "filters": [],
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "-",
+   "new_question": "",
+   "value_chain_stage": "",
+   "business_driver": "",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "spk-*",
+   "preservation_status": "PRESERVED_HIDDEN_AS_BEFORE"
+  },
+  {
+   "sector": "Sua",
+   "old_id": "pm-c*, pm-v-*, svg #c0-#c9 (policy)",
+   "old_route": "?sub=policy#mt2",
+   "old_title": "Chart/timeline/ma trận trong Policy Monitor (11 domviz + 5 svg + 8 svg dữ liệu theo dõi)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Sua/app/policy-monitor.js",
+    "data/dairy-policy.js"
+   ],
+   "binding": "DAIRY_POLICY_DB; RETAIL_PUBLIC",
+   "existing_series": [],
+   "period_unit": "",
+   "filters": [],
+   "method_ref": "",
+   "new_route": "?sub=policy#mt2",
+   "new_section": "5.1-5.6 (giữ)",
+   "new_question": "",
+   "value_chain_stage": "TIẾP CẬN THỊ TRƯỜNG",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "pm-*",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  }
+ ]
+}

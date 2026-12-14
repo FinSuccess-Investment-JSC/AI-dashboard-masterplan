@@ -1,0 +1,22 @@
+=== Cang-bien  BEFORE 0f69b37ce charts=134 tables=42 ds=394  |  AFTER 0f69b37ce charts=151 tables=42 ds=412
+  [info] chart_remapped: 3
+      - mt1|map|chartjs|#0 -> mt1|map|chartjs|#9
+      - mt1|map|chartjs|#1 -> mt1|map|chartjs|#10
+      - mt1|map|chartjs|#2 -> mt1|map|chartjs|#11
+  [info] chart_added: 15
+      - mt1|map>sp-stage|chartjs|#0
+      - mt1|map>sp-stage|chartjs|#0~1
+      - mt1|map>sp-stage|chartjs|#0~2
+      - mt1|map>sp-stage|chartjs|#0~3
+      - mt1|map>sp-stage|chartjs|#0~4
+      - mt1|map>sp-stage|chartjs|#0~5
+      - mt1|map>sp-stage|chartjs|#0~6
+      - mt1|map>sp-stage|chartjs|#1
+      - mt1|map>sp-stage|chartjs|#1~1
+      - mt1|map|chartjs|#3
+      - mt1|map|chartjs|#4
+      - mt1|map|chartjs|#5
+      - mt1|map|chartjs|#6
+      - mt1|map|chartjs|#7
+      - mt1|map|chartjs|#8
+  RESULT: PASS

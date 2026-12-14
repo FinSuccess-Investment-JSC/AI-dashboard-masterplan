@@ -1,0 +1,31 @@
+{
+ "Cang-bien": {
+  "chart_remapped": [
+   "mt1|map|chartjs|#0 -> mt1|map|chartjs|#9",
+   "mt1|map|chartjs|#1 -> mt1|map|chartjs|#10",
+   "mt1|map|chartjs|#2 -> mt1|map|chartjs|#11"
+  ],
+  "chart_added": [
+   "mt1|map>sp-stage|chartjs|#0",
+   "mt1|map>sp-stage|chartjs|#0~1",
+   "mt1|map>sp-stage|chartjs|#0~2",
+   "mt1|map>sp-stage|chartjs|#0~3",
+   "mt1|map>sp-stage|chartjs|#0~4",
+   "mt1|map>sp-stage|chartjs|#0~5",
+   "mt1|map>sp-stage|chartjs|#0~6",
+   "mt1|map>sp-stage|chartjs|#1",
+   "mt1|map>sp-stage|chartjs|#1~1",
+   "mt1|map|chartjs|#3",
+   "mt1|map|chartjs|#4",
+   "mt1|map|chartjs|#5",
+   "mt1|map|chartjs|#6",
+   "mt1|map|chartjs|#7",
+   "mt1|map|chartjs|#8"
+  ],
+  "route_missing": [],
+  "sub_missing": [],
+  "href_missing": [],
+  "id_missing": [],
+  "new_errors": []
+ }
+}

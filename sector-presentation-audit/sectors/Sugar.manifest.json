@@ -1,0 +1,2078 @@
+[
+ {
+  "sector": "Sugar",
+  "old_id": "sgVc (card data-block-id=sugar-vc)",
+  "old_route": "?sub=map#mt1",
+  "old_title": "01. Chuỗi giá trị và cấu trúc cạnh tranh ngành đường Việt Nam",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-chain.js",
+   "data/sugar-value-chain.js"
+  ],
+  "binding": "window.SUGAR_VC (data/sugar-value-chain.js) vẽ bởi sugar-chain.js",
+  "existing_series": [
+   "ô số node theo tuyến (diện tích, mía ép, giá, nhập khẩu, HFCS …)"
+  ],
+  "period_unit": "mỗi số ghi kỳ riêng (vụ, tháng)",
+  "filters": "rê chuột tuyến/nhóm khách hàng để lọc",
+  "method_ref": "thẻ nguồn trong chart (.pw-src)",
+  "new_route": "?sub=map#mt1 (mục 0.1)",
+  "new_section": "0.1 Bản đồ hệ thống",
+  "new_question": "Đường đi qua những tuyến nào từ nguyên liệu đến thị trường?",
+  "value_chain_stage": "toàn chuỗi (nguyên liệu → sản xuất → thành phẩm → thị trường)",
+  "business_driver": "supply/capacity; competition; pricing",
+  "related_existing_chart_ids": [
+   "sp-sel-sg-02 (0.2)",
+   "sg-q-area",
+   "sg-q-caneprice",
+   "sg-q-crush",
+   "sg-q-vnbal",
+   "sg-q-imp",
+   "sg-q-smuggle",
+   "sg-q-price",
+   "sg-q-vnprice",
+   "#sp-pane-tariff",
+   "#sp-pane-trade",
+   "#sp-pane-demand"
+  ],
+  "legacy_anchor": "#sgVc, [data-block-id=sugar-vc], ?sub=map#mt1",
+  "preservation_status": "MOVED_SAME_NODE (dời card, không clone)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "mt1 spark ##0",
+  "old_route": "?sub=map#mt1",
+  "old_title": "(trống) sparkline dải data-brief",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/dashboard-ui.js"
+  ],
+  "binding": "dataBrief (section#dataBrief [hidden])",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi (khối ẩn có chủ đích)",
+  "new_section": "(không đổi)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#dataBrief",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN (không bật)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "mt1 spark ##1",
+  "old_route": "?sub=map#mt1",
+  "old_title": "(trống) sparkline dải data-brief",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/dashboard-ui.js"
+  ],
+  "binding": "dataBrief (section#dataBrief [hidden])",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi (khối ẩn có chủ đích)",
+  "new_section": "(không đổi)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#dataBrief",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN (không bật)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "mt1 spark ##2",
+  "old_route": "?sub=map#mt1",
+  "old_title": "(trống) sparkline dải data-brief",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/dashboard-ui.js"
+  ],
+  "binding": "dataBrief (section#dataBrief [hidden])",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi (khối ẩn có chủ đích)",
+  "new_section": "(không đổi)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#dataBrief",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN (không bật)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "spark ##0 (all)",
+  "old_route": "?sub=all#mt2",
+  "old_title": "(trống) sparkline trong ô số",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/sugar-frame.js"
+  ],
+  "binding": "sparkline KPI",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "type=line; n_states=1",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=all#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 01 Toàn ngành › dải ô số",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": ".pp-kpis .kpi",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "spark ##1 (all)",
+  "old_route": "?sub=all#mt2",
+  "old_title": "(trống) sparkline trong ô số",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/sugar-frame.js"
+  ],
+  "binding": "sparkline KPI",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "type=line; n_states=1",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=all#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 01 Toàn ngành › dải ô số",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": ".pp-kpis .kpi",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chFastPrice",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Giá đường thô thế giới (US cent/lb)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "daily-data.js"
+  ],
+  "binding": "daily-data.js (Yahoo SB=F / World Bank) qua ChartTypes",
+  "existing_series": [
+   "Sugar No.11 Futures",
+   "Đường thô · World Bank"
+  ],
+  "period_unit": "type=bar; n_states=9",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=all#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 01 Toàn ngành › 1.1",
+  "new_question": "Giá đường thế giới đang tăng hay giảm?",
+  "value_chain_stage": "đầu ra",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [
+   "sg-q-price",
+   "twin ở 0.2 Tinh luyện › 01 Đầu vào"
+  ],
+  "legacy_anchor": "#sg-q-price / #chFastPrice",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chVnPrice",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Giá đường Việt Nam (VND/kg)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "SUGAR manual (VnEconomy, VSSA)",
+  "existing_series": [
+   "RE",
+   "RS"
+  ],
+  "period_unit": "type=scatter; n_states=1",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=all#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 01 Toàn ngành › 1.2",
+  "new_question": "Giá đường trong nước có đi theo giá thế giới?",
+  "value_chain_stage": "đầu ra",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [
+   "sg-q-vnprice"
+  ],
+  "legacy_anchor": "#sg-q-vnprice / #chVnPrice",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chRegional",
+  "old_route": "?sub=all#mt2",
+  "old_title": "So sánh khu vực — giá đường bình quân (VND/kg quy đổi)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/sugar-manual.js"
+  ],
+  "binding": "data/sugar-manual.js (VSSA)",
+  "existing_series": [
+   "Indonesia",
+   "Philippines",
+   "Trung Quốc",
+   "Việt Nam"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=all#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 01 Toàn ngành › 1.2",
+  "new_question": "Giá đường trong nước có đi theo giá thế giới?",
+  "value_chain_stage": "đầu ra",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [
+   "sg-q-vnprice",
+   "twin ở 0.3 Cân đối › 02 Giá"
+  ],
+  "legacy_anchor": "#sg-q-vnprice / #chRegional",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ch-sugar-11-sd",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Cung – cầu đường thế giới và dự báo niên vụ 2026/27 (Triệu tấn, giá trị thô)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "Sản xuất",
+   "Tiêu thụ"
+  ],
+  "period_unit": "type=bar; n_states=1",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=all#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 01 Toàn ngành › 1.3",
+  "new_question": "Niên vụ tới thế giới dư hay thiếu đường?",
+  "value_chain_stage": "nguồn cung",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-wbal",
+   "twin ở 1.2 Phía trước: cung – cầu"
+  ],
+  "legacy_anchor": "#sg-q-wbal / #ch-sugar-11-sd",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ch-sugar-11-bal",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Cung – cầu đường thế giới và dự báo niên vụ 2026/27 (Triệu tấn, giá trị thô)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "Dự báo tổ chức 2026/27",
+   "USDA (thực tế/ước tính)"
+  ],
+  "period_unit": "type=bar; n_states=1",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=all#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 01 Toàn ngành › 1.3",
+  "new_question": "Niên vụ tới thế giới dư hay thiếu đường?",
+  "value_chain_stage": "nguồn cung",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-wbal"
+  ],
+  "legacy_anchor": "#sg-q-wbal / #ch-sugar-11-bal",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chSupplyDemand",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Cân đối cung – cầu: sản lượng vs tiêu thụ nội địa (Nghìn tấn, quy đổi giá trị thô)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD sugar_vn_balance",
+  "existing_series": [
+   "Sản lượng đường",
+   "Tiêu thụ nội địa"
+  ],
+  "period_unit": "type=bar; n_states=5",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=all#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 01 Toàn ngành › 1.4",
+  "new_question": "Việt Nam dư cung đến đâu, tồn kho ở mức nào?",
+  "value_chain_stage": "nhu cầu / nguồn cung",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-vnbal",
+   "twin ở 0.3 Cân đối › 01 Việt Nam"
+  ],
+  "legacy_anchor": "#sg-q-vnbal / #chSupplyDemand",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chStocks",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Tồn kho cuối niên vụ (Nghìn tấn)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "Tồn kho cuối vụ"
+  ],
+  "period_unit": "type=bar; n_states=5",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=all#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 01 Toàn ngành › 1.4",
+  "new_question": "Việt Nam dư cung đến đâu, tồn kho ở mức nào?",
+  "value_chain_stage": "nguồn cung",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-vnbal",
+   "twin ở 0.3 Cân đối › 01 Việt Nam"
+  ],
+  "legacy_anchor": "#sg-q-vnbal / #chStocks",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-demand #c0.0",
+  "old_route": "?sub=policy&policy=demand#mt2",
+  "old_title": "Thuế tiêu thụ đặc biệt với nước ngọt từ 2027 đánh vào cầu đường ra sao?",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=demand#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 3. Cầu & chất tạo ngọt thay thế",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-demand",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-demand #c1.0",
+  "old_route": "?sub=policy&policy=demand#mt2",
+  "old_title": "Đường lỏng HFCS nhập khẩu đang chiếm chỗ của đường mía đến đâu?",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=demand#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 3. Cầu & chất tạo ngọt thay thế",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-demand",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-demand #c3.0",
+  "old_route": "?sub=policy&policy=demand#mt2",
+  "old_title": "Nhập khẩu HFCS (siro ngô hàm lượng fructose cao)",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=demand#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 3. Cầu & chất tạo ngọt thay thế",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-demand",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3) ; svg ẩn trong baseline: giữ"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-tariff #c0.0",
+  "old_route": "?sub=policy&policy=tariff#mt2",
+  "old_title": "Hạn ngạch nhập khẩu đường mở bao nhiêu, doanh nghiệp còn đấu giá hết không?",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=tariff#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 2. Thuế nhập khẩu & hạn ngạch",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-tariff",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-tariff #c1.0",
+  "old_route": "?sub=policy&policy=tariff#mt2",
+  "old_title": "Một tấn đường nhập về chịu thuế bao nhiêu tùy nguồn gốc?",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=tariff#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 2. Thuế nhập khẩu & hạn ngạch",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-tariff",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-tariff #c3.0",
+  "old_route": "?sub=policy&policy=tariff#mt2",
+  "old_title": "Tổng thuế suất nhập khẩu đường theo nguồn",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=tariff#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 2. Thuế nhập khẩu & hạn ngạch",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-tariff",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3) ; svg ẩn trong baseline: giữ"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-trade #c0.0",
+  "old_route": "?sub=policy&policy=trade#mt2",
+  "old_title": "Đường Thái Lan đang chịu thêm bao nhiêu thuế phòng vệ, và đến khi nào?",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=trade#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 1. Phòng vệ thương mại",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-trade",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-trade #c1.0",
+  "old_route": "?sub=policy&policy=trade#mt2",
+  "old_title": "Đường Thái Lan đi vòng qua nước ASEAN khác có thoát được thuế không?",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=trade#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 1. Phòng vệ thương mại",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-trade",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-trade #c2.0",
+  "old_route": "?sub=policy&policy=trade#mt2",
+  "old_title": "Lá chắn thuế đã đẩy lùi đường Thái Lan và kéo ngành mía phục hồi đến đâu?",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=trade#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 1. Phòng vệ thương mại",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-trade",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-trade #c2.1",
+  "old_route": "?sub=policy&policy=trade#mt2",
+  "old_title": "Lá chắn thuế đã đẩy lùi đường Thái Lan và kéo ngành mía phục hồi đến đâu?",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=trade#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 1. Phòng vệ thương mại",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-trade",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-trade #c3.0",
+  "old_route": "?sub=policy&policy=trade#mt2",
+  "old_title": "Các mốc biện pháp chống lẩn tránh với đường mía",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=trade#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 1. Phòng vệ thương mại",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-trade",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-trade #c5.0",
+  "old_route": "?sub=policy&policy=trade#mt2",
+  "old_title": "Nhập khẩu đường từ Thái Lan",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=trade#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 1. Phòng vệ thương mại",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-trade",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "#sugar-policy sp-pane-trade #c6.0",
+  "old_route": "?sub=policy&policy=trade#mt2",
+  "old_title": "Ngành mía đường: niên vụ 2024/25 so với 2020/21",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "window.SUGAR_POLICY (data/sugar-policy.js) → SVG dựng bởi sugar-policy.js",
+  "existing_series": [
+   "SVG tĩnh theo sự kiện"
+  ],
+  "period_unit": "theo sự kiện / mốc văn bản",
+  "filters": "tab nhóm chính sách; khối \"Giải thích & căn cứ\"",
+  "method_ref": "khối \"Giải thích & căn cứ\" trong từng mục",
+  "new_route": "?sub=policy&policy=trade#mt2 (không đổi)",
+  "new_section": "04 Chính sách › 1. Phòng vệ thương mại",
+  "new_question": "(giữ câu hỏi gốc của mục chính sách)",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)",
+   "0.1 link 04 Chính sách",
+   "0.2 Nhập khẩu / HFCS (link)"
+  ],
+  "legacy_anchor": "#sp-pane-trade",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link từ 0.1/0.2/1.3)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "of-rest #supply-vietnam #0",
+  "old_route": "(khối cũ ẩn) details.research-fold.of-rest",
+  "old_title": "Biên lợi nhuận gộp SBT (TTC AgriS) theo niên độ (%)",
+  "old_visibility": "hidden (details.research-fold.of-rest [hidden], ẩn có chủ đích; không bật)",
+  "source_files": [
+   "Sugar/app/sector-content.js",
+   "Sugar/index.html"
+  ],
+  "binding": "canvas trong khối research-fold cũ",
+  "existing_series": [
+   "Biên LN gộp"
+  ],
+  "period_unit": "type=bar; n_states=1",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "(không đổi: khối cũ ẩn)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#supply-world / #supply-vietnam",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN (không bật)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "of-rest #supply-vietnam #1",
+  "old_route": "(khối cũ ẩn) details.research-fold.of-rest",
+  "old_title": "Doanh thu & biên lợi nhuận gộp doanh nghiệp đường niêm yết",
+  "old_visibility": "hidden (details.research-fold.of-rest [hidden], ẩn có chủ đích; không bật)",
+  "source_files": [
+   "Sugar/app/sector-content.js",
+   "Sugar/index.html"
+  ],
+  "binding": "canvas trong khối research-fold cũ",
+  "existing_series": [
+   "KTS",
+   "LSS",
+   "SBT",
+   "SLS"
+  ],
+  "period_unit": "type=line; n_states=1",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "(không đổi: khối cũ ẩn)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#supply-world / #supply-vietnam",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN (không bật)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "of-rest #supply-world #0",
+  "old_route": "(khối cũ ẩn) details.research-fold.of-rest",
+  "old_title": "Giá đường thế giới (USD/kg)",
+  "old_visibility": "hidden (details.research-fold.of-rest [hidden], ẩn có chủ đích; không bật)",
+  "source_files": [
+   "Sugar/app/sector-content.js",
+   "Sugar/index.html"
+  ],
+  "binding": "canvas trong khối research-fold cũ",
+  "existing_series": [
+   "Đường thế giới · World Bank"
+  ],
+  "period_unit": "type=bar; n_states=1",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "(không đổi: khối cũ ẩn)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#supply-world / #supply-vietnam",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN (không bật)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "of-rest #supply-world #1",
+  "old_route": "(khối cũ ẩn) details.research-fold.of-rest",
+  "old_title": "Giá đường · bình quân năm (USD/kg)",
+  "old_visibility": "hidden (details.research-fold.of-rest [hidden], ẩn có chủ đích; không bật)",
+  "source_files": [
+   "Sugar/app/sector-content.js",
+   "Sugar/index.html"
+  ],
+  "binding": "canvas trong khối research-fold cũ",
+  "existing_series": [
+   "Đường thế giới"
+  ],
+  "period_unit": "type=bar; n_states=1",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "(không đổi: khối cũ ẩn)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#supply-world / #supply-vietnam",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN (không bật)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "spark ##0 (vn)",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "(trống) sparkline trong ô số",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/sugar-frame.js"
+  ],
+  "binding": "sparkline KPI",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "type=line; n_states=1",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › dải ô số",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": ".pp-kpis .kpi",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "spark ##1 (vn)",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "(trống) sparkline trong ô số",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/sugar-frame.js"
+  ],
+  "binding": "sparkline KPI",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "type=line; n_states=1",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › dải ô số",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": ".pp-kpis .kpi",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chHfcs",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "Nhập khẩu HFCS (siro ngô fructose cao)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/sugar-manual.js"
+  ],
+  "binding": "data/sugar-manual.js (Mekong ASEAN)",
+  "existing_series": [
+   "Nhập khẩu HFCS"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › 3.5",
+  "new_question": "…",
+  "value_chain_stage": "cạnh tranh",
+  "business_driver": "competition",
+  "related_existing_chart_ids": [
+   "sg-q-smuggle",
+   "twin ở 0.2 HFCS"
+  ],
+  "legacy_anchor": "#sg-q-smuggle / #chHfcs",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chVnPrice-lt6 (twin 1.2)",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "Giá đường Việt Nam (VND/kg)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/sugar-manual.js"
+  ],
+  "binding": "data/sugar-manual.js",
+  "existing_series": [
+   "RE",
+   "RS"
+  ],
+  "period_unit": "type=scatter; n_states=1",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › 3.x twin",
+  "new_question": "Giá bán đường trong nước",
+  "value_chain_stage": "đầu ra",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [
+   "sg-q-vnprice"
+  ],
+  "legacy_anchor": "#sg-q-vnprice / #chVnPrice-lt6",
+  "preservation_status": "PRESERVED_IN_PLACE (bản \"Cùng số với\" giữ nguyên)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chRegional-lt6 (twin 1.2)",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "So sánh khu vực — giá đường bình quân (VND/kg quy đổi)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/sugar-manual.js"
+  ],
+  "binding": "data/sugar-manual.js",
+  "existing_series": [
+   "Indonesia",
+   "Philippines",
+   "Trung Quốc",
+   "Việt Nam"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › 3.x twin",
+  "new_question": "Giá bán đường trong nước",
+  "value_chain_stage": "đầu ra",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [
+   "sg-q-vnprice"
+  ],
+  "legacy_anchor": "#sg-q-vnprice / #chRegional-lt6",
+  "preservation_status": "PRESERVED_IN_PLACE (bản \"Cùng số với\" giữ nguyên)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chSgFinMargin",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "Biên lợi nhuận doanh nghiệp đường niêm yết (%)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/sugar-financials.js"
+  ],
+  "binding": "data/sugar-financials.js (cùng số Tài chính ngành › 01)",
+  "existing_series": [
+   "Biên EBITDA",
+   "Biên LNST",
+   "Biên gộp"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › 3.6",
+  "new_question": "Biên lợi nhuận doanh nghiệp đường niêm yết đang đi thế nào?",
+  "value_chain_stage": "hiệu quả",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [
+   "sg-q-finmargin",
+   "twin ở 0.2 Mía trong nước › 03 Đầu ra"
+  ],
+  "legacy_anchor": "#sg-q-finmargin / #chSgFinMargin",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "spark ##2 (vn)",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "(trống) sparkline trong ô số",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/sugar-frame.js"
+  ],
+  "binding": "sparkline KPI",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "type=line; n_states=1",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › dải ô số",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": ".pp-kpis .kpi",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chCaneArea",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "Diện tích vùng mía",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/sugar-manual.js"
+  ],
+  "binding": "data/sugar-manual.js",
+  "existing_series": [
+   "Diện tích"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › 3.1",
+  "new_question": "Vùng mía đang mở rộng hay thu hẹp?",
+  "value_chain_stage": "đầu vào",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-area",
+   "twin ở 0.2 Mía trong nước › 01 Đầu vào"
+  ],
+  "legacy_anchor": "#sg-q-area / #chCaneArea",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chCanePrice",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "Giá mía nguyên liệu bình quân theo niên vụ (Nghìn đồng/tấn tại nhà máy)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/sugar-manual.js"
+  ],
+  "binding": "data/sugar-manual.js",
+  "existing_series": [
+   "Giá mía"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › 3.2",
+  "new_question": "Giá mía nguyên liệu đang tăng hay giảm?",
+  "value_chain_stage": "đầu vào",
+  "business_driver": "input cost",
+  "related_existing_chart_ids": [
+   "sg-q-caneprice",
+   "twin ở 0.2 Mía trong nước › 01 Đầu vào"
+  ],
+  "legacy_anchor": "#sg-q-caneprice / #chCanePrice",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chCaneCrush",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "Sản lượng mía ép tại nhà máy (Triệu tấn)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/sugar-manual.js"
+  ],
+  "binding": "data/sugar-manual.js",
+  "existing_series": [
+   "Mía ép"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › 3.3",
+  "new_question": "Nhà máy ép được bao nhiêu mía mỗi vụ?",
+  "value_chain_stage": "sản xuất",
+  "business_driver": "operations",
+  "related_existing_chart_ids": [
+   "sg-q-crush",
+   "twin ở 0.2 Mía trong nước › 02 Sản xuất"
+  ],
+  "legacy_anchor": "#sg-q-crush / #chCaneCrush",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chSupplyDemand-lt4 (twin 1.4)",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "Cân đối cung – cầu: sản lượng vs tiêu thụ nội địa (Nghìn tấn, quy đổi giá trị thô)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "Sản lượng đường",
+   "Tiêu thụ nội địa"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › 3.x twin",
+  "new_question": "Sản lượng đường so với tiêu thụ nội địa",
+  "value_chain_stage": "sản xuất",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-vnbal"
+  ],
+  "legacy_anchor": "#sg-q-vnbal / #chSupplyDemand-lt4",
+  "preservation_status": "PRESERVED_IN_PLACE (bản \"Cùng số với\" giữ nguyên)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chStocks-lt5 (twin 1.4)",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "Tồn kho cuối niên vụ (Nghìn tấn)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "Tồn kho cuối vụ"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › 3.x twin",
+  "new_question": "Tồn kho cuối niên vụ",
+  "value_chain_stage": "nguồn cung",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-vnbal"
+  ],
+  "legacy_anchor": "#sg-q-vnbal / #chStocks-lt5",
+  "preservation_status": "PRESERVED_IN_PLACE (bản \"Cùng số với\" giữ nguyên)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chImports",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "Nhập khẩu đường chính ngạch (Nghìn tấn)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "Nhập khẩu"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › 3.4",
+  "new_question": "Nhập khẩu chính ngạch còn lấn đường nội không?",
+  "value_chain_stage": "cạnh tranh",
+  "business_driver": "competition",
+  "related_existing_chart_ids": [
+   "sg-q-imp",
+   "twin ở 0.2 Nhập khẩu › 03 Đầu ra"
+  ],
+  "legacy_anchor": "#sg-q-imp / #chImports",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chSmuggled",
+  "old_route": "?sub=vn#mt2",
+  "old_title": "Ước tính đường nhập lậu (Nghìn tấn)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/sugar-manual.js"
+  ],
+  "binding": "data/sugar-manual.js (VCBS, ước tính)",
+  "existing_series": [
+   "Ước tính đường lậu"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=vn#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 03 Việt Nam › 3.5",
+  "new_question": "Đường lậu và siro HFCS đang chiếm chỗ của đường nội đến đâu?",
+  "value_chain_stage": "cạnh tranh",
+  "business_driver": "competition",
+  "related_existing_chart_ids": [
+   "sg-q-smuggle",
+   "twin ở 0.2 Nhập khẩu › 03 Đầu ra"
+  ],
+  "legacy_anchor": "#sg-q-smuggle / #chSmuggled",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "spark ##0 (world)",
+  "old_route": "?sub=world#mt2",
+  "old_title": "(trống) sparkline trong ô số",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/sugar-frame.js"
+  ],
+  "binding": "sparkline KPI",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "type=line; n_states=1",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › dải ô số",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": ".pp-kpis .kpi",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "spark ##1 (world)",
+  "old_route": "?sub=world#mt2",
+  "old_title": "(trống) sparkline trong ô số",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/sugar-frame.js"
+  ],
+  "binding": "sparkline KPI",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "type=line; n_states=1",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › dải ô số",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": ".pp-kpis .kpi",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ch-sugar-world-share-cons",
+  "old_route": "?sub=world#mt2",
+  "old_title": "Tỷ trọng tiêu dùng đường thế giới (% tiêu dùng toàn cầu)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "Brazil",
+   "EU",
+   "Indonesia",
+   "Mỹ",
+   "Nước khác",
+   "Trung Quốc",
+   "Ấn Độ"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › 2.4",
+  "new_question": "…",
+  "value_chain_stage": "nhu cầu",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "sg-q-demand",
+   "twin ở 0.3 Cân đối › 03 Thế giới"
+  ],
+  "legacy_anchor": "#sg-q-demand / #ch-sugar-world-share-cons",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ch-sugar-11-sd-lt1 (bản \"Cùng số với Toàn ngành › 1.3\")",
+  "old_route": "?sub=world#mt2",
+  "old_title": "Cung – cầu đường thế giới và dự báo niên vụ 2026/27 (Triệu tấn, giá trị thô)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "Sản xuất",
+   "Tiêu thụ"
+  ],
+  "period_unit": "type=bar; n_states=1",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › 2.x twin",
+  "new_question": "Cán cân cung cầu đường thế giới",
+  "value_chain_stage": "nguồn cung",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-wbal"
+  ],
+  "legacy_anchor": "#sg-q-wbal / #ch-sugar-11-sd-lt1",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ch-sugar-11-bal-lt2 (twin 1.3)",
+  "old_route": "?sub=world#mt2",
+  "old_title": "Cung – cầu đường thế giới và dự báo niên vụ 2026/27 (Triệu tấn, giá trị thô)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "Dự báo tổ chức 2026/27",
+   "USDA (thực tế/ước tính)"
+  ],
+  "period_unit": "type=bar; n_states=1",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › 2.x twin",
+  "new_question": "Cán cân cung cầu đường thế giới",
+  "value_chain_stage": "nguồn cung",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-wbal"
+  ],
+  "legacy_anchor": "#sg-q-wbal / #ch-sugar-11-bal-lt2",
+  "preservation_status": "PRESERVED_IN_PLACE (bản \"Cùng số với\" giữ nguyên)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chFastPrice-lt3 (twin 1.1)",
+  "old_route": "?sub=world#mt2",
+  "old_title": "Giá đường thô thế giới (US cent/lb)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "daily-data.js"
+  ],
+  "binding": "daily-data.js",
+  "existing_series": [
+   "Sugar No.11 Futures"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › 2.x twin",
+  "new_question": "Giá đường thô Sugar No.11",
+  "value_chain_stage": "đầu ra",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [
+   "sg-q-price"
+  ],
+  "legacy_anchor": "#sg-q-price / #chFastPrice-lt3",
+  "preservation_status": "PRESERVED_IN_PLACE (bản \"Cùng số với\" giữ nguyên)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "spark ##2 (world)",
+  "old_route": "?sub=world#mt2",
+  "old_title": "(trống) sparkline trong ô số",
+  "old_visibility": "hidden/spark/placeholder (không bao giờ hiển thị trong baseline)",
+  "source_files": [
+   "Sugar/app/sugar-frame.js"
+  ],
+  "binding": "sparkline KPI",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "type=line; n_states=1",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › dải ô số",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": ".pp-kpis .kpi",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ch-sugar-cycle-price",
+  "old_route": "?sub=world#mt2",
+  "old_title": "Giá đường, tồn kho thế giới và ENSO, 2010 đến nay",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "World Bank",
+  "existing_series": [
+   "Giá đường"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › 2.1",
+  "new_question": "El Niño và tồn kho thế giới đang đẩy giá đường theo hướng nào?",
+  "value_chain_stage": "đầu vào",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "sg-q-cycle",
+   "twin ở 0.2 Tinh luyện › 01 Đầu vào"
+  ],
+  "legacy_anchor": "#sg-q-cycle / #ch-sugar-cycle-price",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ch-sugar-cycle-stu",
+  "old_route": "?sub=world#mt2",
+  "old_title": "Giá đường, tồn kho thế giới và ENSO, 2010 đến nay",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "Tồn kho/tiêu thụ"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › 2.1",
+  "new_question": "…",
+  "value_chain_stage": "đầu vào",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-cycle"
+  ],
+  "legacy_anchor": "#sg-q-cycle / #ch-sugar-cycle-stu",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ch-sugar-cycle-enso",
+  "old_route": "?sub=world#mt2",
+  "old_title": "Giá đường, tồn kho thế giới và ENSO, 2010 đến nay",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "NOAA ONI",
+  "existing_series": [
+   "El Niño",
+   "La Niña",
+   "Trung tính"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › 2.1",
+  "new_question": "…",
+  "value_chain_stage": "đầu vào",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-cycle"
+  ],
+  "legacy_anchor": "#sg-q-cycle / #ch-sugar-cycle-enso",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "chSugarProducers",
+  "old_route": "?sub=world#mt2",
+  "old_title": "Các trung tâm cung đường thế giới (Triệu tấn, giá trị thô)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "Brazil",
+   "EU",
+   "Thái Lan",
+   "Ấn Độ"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › 2.2",
+  "new_question": "Brazil, Ấn Độ, Thái Lan đang sản xuất nhiều hơn hay ít hơn?",
+  "value_chain_stage": "sản xuất",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-prod"
+  ],
+  "legacy_anchor": "#sg-q-prod / #chSugarProducers",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ch-sugar-world-share-prod",
+  "old_route": "?sub=world#mt2",
+  "old_title": "Tỷ trọng sản xuất đường thế giới (% sản lượng toàn cầu)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "Brazil",
+   "EU",
+   "Mỹ",
+   "Nước khác",
+   "Thái Lan",
+   "Trung Quốc",
+   "Ấn Độ"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › 2.2",
+  "new_question": "…",
+  "value_chain_stage": "sản xuất",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "sg-q-prod",
+   "twin ở 0.3 Cân đối › 03 Thế giới"
+  ],
+  "legacy_anchor": "#sg-q-prod / #ch-sugar-world-share-prod",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ch-sugar-country-yoy",
+  "old_route": "?sub=world#mt2",
+  "old_title": "Dự báo sản lượng đường niên vụ 2026/27 theo nước (Nghìn tấn, giá trị thô)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "2025/26",
+   "2026/27*"
+  ],
+  "period_unit": "type=bar; n_states=1",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › 2.3",
+  "new_question": "Niên vụ 2026/27 nước nào tăng, nước nào giảm sản lượng?",
+  "value_chain_stage": "sản xuất / forward",
+  "business_driver": "forward",
+  "related_existing_chart_ids": [
+   "sg-q-yoy",
+   "twin ở 1.2 Phía trước: cung – cầu"
+  ],
+  "legacy_anchor": "#sg-q-yoy / #ch-sugar-country-yoy",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ch-sugar-world-share-imp",
+  "old_route": "?sub=world#mt2",
+  "old_title": "Tỷ trọng nhập khẩu đường thế giới (% tổng nhập khẩu)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/app/chart-types.js",
+   "data/*"
+  ],
+  "binding": "USDA PSD",
+  "existing_series": [
+   "EU",
+   "Indonesia",
+   "Mỹ",
+   "Nước khác",
+   "Trung Quốc",
+   "UAE",
+   "Ấn Độ"
+  ],
+  "period_unit": "type=bar; n_states=2",
+  "filters": "nút Bảng/Tùy chỉnh/legend/số kỳ chung của ChartTypes (giữ nguyên)",
+  "method_ref": "ⓘ nguồn + dòng .pw-src của chart",
+  "new_route": "?sub=world#mt2 (không đổi)",
+  "new_section": "Bức tranh ngành › 02 Thị trường thế giới › 2.4",
+  "new_question": "Ai đang mua và tiêu thụ đường của thế giới?",
+  "value_chain_stage": "nhu cầu",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "sg-q-demand"
+  ],
+  "legacy_anchor": "#sg-q-demand / #ch-sugar-world-share-imp",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "sgVcCo (card data-block-id=sugar-vc-co)",
+  "old_route": "?sub=map#mt1",
+  "old_title": "02. Bản đồ doanh nghiệp niêm yết theo từng mắt xích",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-chain.js",
+   "data/sugar-value-chain.js"
+  ],
+  "binding": "window.SUGAR_VC.companies × links",
+  "existing_series": [
+   "SBT",
+   "QNS",
+   "SLS",
+   "LSS",
+   "KTS × 7 mắt xích (core/support/none/?)"
+  ],
+  "period_unit": "mỗi số ghi kỳ riêng (vụ 24-25, NĐ 25-26…)",
+  "filters": "rê chuột mã/mắt xích; bấm mã → ?sub=listed#mt14",
+  "method_ref": "ghi chú không so công suất thiết kế với sản lượng; QNS chỉ mảng đường + điện sinh khối (.sgc-foot, giữ nguyên tại chỗ)",
+  "new_route": "?sub=map#mt1 (mục 0.4)",
+  "new_section": "0.4 Doanh nghiệp × mắt xích",
+  "new_question": "Doanh nghiệp niêm yết tham gia ở những mắt xích nào?",
+  "value_chain_stage": "7 mắt xích",
+  "business_driver": "competition",
+  "related_existing_chart_ids": [
+   "?sub=listed#mt14",
+   "sg-q-finmargin"
+  ],
+  "legacy_anchor": "#sgVcCo, [data-block-id=sugar-vc-co]",
+  "preservation_status": "MOVED_SAME_NODE (dời card, không clone)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "sugar-03 (card: 5 doanh nghiệp theo dõi)",
+  "old_route": "?sub=map#mt1 (khối cũ)",
+  "old_title": "5 doanh nghiệp đường niêm yết theo dõi trong dashboard này",
+  "old_visibility": "hidden (nằm trong details.research-fold.of-rest [hidden])",
+  "source_files": [
+   "Sugar/index.html"
+  ],
+  "binding": "HTML tĩnh",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "(không đổi)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=sugar-03]",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN (không bật)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "sugar-02 (card \"Vị trí trong chu kỳ\" – Phân tích AI 18/11/2026)",
+  "old_route": "?sub=map#mt1 (khối cũ)",
+  "old_title": "Vị trí trong chu kỳ",
+  "old_visibility": "hidden (details.research-fold.of-rest [hidden])",
+  "source_files": [
+   "Sugar/index.html"
+  ],
+  "binding": "HTML tĩnh (data-update-kind=ai)",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "(không đổi) – nhận định lưu trữ ẩn có chủ đích; không bật, không gập lại",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=sugar-02]",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN (không bật) ; legacy commentary 18/11/2026"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "hero .insight \"Đọc nhanh\"",
+  "old_route": "trang (hero ẩn)",
+  "old_title": "Đọc nhanh: tồn kho 2025/26 … (Phân tích AI snapshot)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Sugar/index.html"
+  ],
+  "binding": "HTML tĩnh (data-update-kind=ai, snapshot)",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "(không đổi)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": ".hero .insight",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN (không bật) ; legacy commentary"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "dataBrief (4 ô số + sparkline)",
+  "old_route": "?sub=map#mt1",
+  "old_title": "Dải data-brief",
+  "old_visibility": "hidden (section#dataBrief [hidden])",
+  "source_files": [
+   "Sugar/app/dashboard-ui.js"
+  ],
+  "binding": "KPI dựng runtime",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "(không đổi)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#dataBrief",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN (không bật)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "kpis tĩnh mt1 (6 ô: đường trắng, tồn kho, sản lượng, nhập khẩu, giá thế giới, giá mía)",
+  "old_route": "?sub=map#mt1 (khối cũ)",
+  "old_title": "Dải KPI tĩnh của tab 1",
+  "old_visibility": "hidden (trong of-rest / bị engine thay)",
+  "source_files": [
+   "Sugar/index.html"
+  ],
+  "binding": "HTML tĩnh + sparkline spk-*",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "(không đổi); các số này được engine Triển vọng đọc lại (spk-world, spk-prod, spk-imp, spk-cane…)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [
+   "1.1"
+  ],
+  "legacy_anchor": "#spk-stock,#spk-prod,#spk-imp,#spk-world,#spk-cane",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "sectorAssessment (Đánh giá ngành + Luận điểm chính)",
+  "old_route": "?ov=outlook#mt1",
+  "old_title": "Đánh giá ngành (MINH HỌA, Chưa chấm điểm, Trung lập) + Luận điểm chính (Gọn/Đầy đủ)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sector-assessment.js",
+   "data/sector-assessment/sugar.json"
+  ],
+  "binding": "data/sector-assessment/sugar.json",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?ov=outlook#mt1 (không đổi)",
+  "new_section": "01 Triển vọng › khối đầu (Analyst Input)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#sectorAssessment",
+  "preservation_status": "PRESERVED_IN_PLACE (không điền, không chấm điểm)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ov-ol #1 thẻ biến 1",
+  "old_route": "?ov=outlook#mt1",
+  "old_title": "Triển vọng 1.1 thẻ: Giá đường thế giới",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/outlook-config.js",
+   "Sugar/app/sector-overview.js"
+  ],
+  "binding": "đọc chữ từ ô số spk-* khi mở (outlook-config.js: nums/imp/next/link)",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?ov=outlook#mt1 (không đổi)",
+  "new_section": "01 Triển vọng › 1.1 Các biến cần theo dõi",
+  "new_question": "Ba biến nào sẽ quyết định kết quả các quý tới?",
+  "value_chain_stage": "",
+  "business_driver": "forward / pricing",
+  "related_existing_chart_ids": [
+   "chFastPrice / sg-q-price"
+  ],
+  "legacy_anchor": ".ov-ol-grid > .ov-ol:nth-child(1)",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link tới chart thật); \"Hàm ý\" là mô tả cơ chế cũ, giữ nguyên tại chỗ – analyst duyệt có đưa vào Nhận định lưu trữ không"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ov-ol #2 thẻ biến 2",
+  "old_route": "?ov=outlook#mt1",
+  "old_title": "Triển vọng 1.1 thẻ: Cân đối cung cầu thế giới",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/outlook-config.js",
+   "Sugar/app/sector-overview.js"
+  ],
+  "binding": "đọc chữ từ ô số spk-* khi mở (outlook-config.js: nums/imp/next/link)",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?ov=outlook#mt1 (không đổi)",
+  "new_section": "01 Triển vọng › 1.1 Các biến cần theo dõi",
+  "new_question": "Ba biến nào sẽ quyết định kết quả các quý tới?",
+  "value_chain_stage": "",
+  "business_driver": "forward / pricing",
+  "related_existing_chart_ids": [
+   "sg-q-wbal"
+  ],
+  "legacy_anchor": ".ov-ol-grid > .ov-ol:nth-child(2)",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link tới chart thật); \"Hàm ý\" là mô tả cơ chế cũ, giữ nguyên tại chỗ – analyst duyệt có đưa vào Nhận định lưu trữ không"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "ov-ol #3 thẻ biến 3",
+  "old_route": "?ov=outlook#mt1",
+  "old_title": "Triển vọng 1.1 thẻ: Sản lượng, nhập khẩu và giá mía trong nước",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/outlook-config.js",
+   "Sugar/app/sector-overview.js"
+  ],
+  "binding": "đọc chữ từ ô số spk-* khi mở (outlook-config.js: nums/imp/next/link)",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?ov=outlook#mt1 (không đổi)",
+  "new_section": "01 Triển vọng › 1.1 Các biến cần theo dõi",
+  "new_question": "Ba biến nào sẽ quyết định kết quả các quý tới?",
+  "value_chain_stage": "",
+  "business_driver": "forward / pricing",
+  "related_existing_chart_ids": [
+   "sg-q-vnbal; sg-q-imp; sg-q-caneprice"
+  ],
+  "legacy_anchor": ".ov-ol-grid > .ov-ol:nth-child(3)",
+  "preservation_status": "PRESERVED_IN_PLACE (+ link tới chart thật); \"Hàm ý\" là mô tả cơ chế cũ, giữ nguyên tại chỗ – analyst duyệt có đưa vào Nhận định lưu trữ không"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "mt2 kpis (3 ô × 3 sub-tab) .pp-kpis",
+  "old_route": "?sub=all|world|vn#mt2",
+  "old_title": "Dải KPI đầu sub-tab",
+  "old_visibility": "hidden bằng CSS (index.html inline: .majorpane[data-tab=mt2] .pp-kpis {display:none})",
+  "source_files": [
+   "Sugar/app/sugar-frame.js",
+   "Sugar/index.html"
+  ],
+  "binding": "dựng bởi sugar-frame.js từ số trang",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "Bức tranh ngành › đầu mỗi sub-tab (tab-recap hiển thị dải tóm tắt)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [
+   "0.2 KPI (chép chữ qua data-sp-from)"
+  ],
+  "legacy_anchor": ".pp-kpis",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN (ẩn theo quyết định cũ)"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "mt2 pp-flow (nav Đầu vào → Sản xuất → Đầu ra)",
+  "old_route": "?sub=world|vn#mt2",
+  "old_title": "Thanh luồng",
+  "old_visibility": "hidden bằng CSS (index.html inline)",
+  "source_files": [
+   "Sugar/app/sugar-frame.js"
+  ],
+  "binding": "sugar-frame.js",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "Bức tranh ngành",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": ".pp-flow",
+  "preservation_status": "PRESERVED_IN_PLACE_HIDDEN"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "policy sugar-policy khối ngoài chart (câu hỏi, kết luận, thẻ tác động ▲▼←, Giải thích & căn cứ)",
+  "old_route": "?sub=policy#mt2",
+  "old_title": "Khối chữ chính sách",
+  "old_visibility": "visible",
+  "source_files": [
+   "Sugar/app/sugar-policy.js",
+   "data/sugar-policy.js"
+  ],
+  "binding": "data/sugar-policy.js",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "04 Chính sách",
+  "new_question": "Phòng vệ thương mại, hạn ngạch – thuế, thuế TTĐB tác động qua kênh nào?",
+  "value_chain_stage": "tiếp cận thị trường",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [
+   "1.3 Lịch văn bản (link)"
+  ],
+  "legacy_anchor": "#sugar-policy",
+  "preservation_status": "PRESERVED_IN_PLACE ; nhận định tác động có sẵn giữ nguyên"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "tables tbl-* (Bảng dữ liệu của chart mt2)",
+  "old_route": "?sub=vn|all#mt2",
+  "old_title": "Bảng dữ liệu (nút Bảng) tbl-canearea, tbl-canecrush, tbl-caneprice …",
+  "old_visibility": "conditional (mở bằng nút Bảng)",
+  "source_files": [
+   "Sugar/app/chart-types.js"
+  ],
+  "binding": "bảng sinh từ model chart",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "cùng chart gốc",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#tbl-*",
+  "preservation_status": "PRESERVED_IN_PLACE"
+ },
+ {
+  "sector": "Sugar",
+  "old_id": "Tab-cũ ẩn của tab lớn (mt3, mt4, mt6, mt7 trong HTML tĩnh)",
+  "old_route": "",
+  "old_title": "Tab Cung–Cầu, Giá–Chi phí–Margin, Policy/Trade/Tax, Key players, Mùa vụ (khối cũ chỉ còn trong HTML tĩnh)",
+  "old_visibility": "hidden (research-layout.js dựng lại tab lớn)",
+  "source_files": [
+   "Sugar/index.html"
+  ],
+  "binding": "HTML tĩnh",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "không đổi",
+  "new_section": "(không đổi)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": ".majorpane[data-tab=mt3|mt4|mt6|mt7]",
+  "preservation_status": "NOT_TOUCHED (ngoài phạm vi)"
+ }
+]

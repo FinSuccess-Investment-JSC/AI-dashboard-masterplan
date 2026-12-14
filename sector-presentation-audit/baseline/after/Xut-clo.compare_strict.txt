@@ -1,0 +1,7 @@
+=== Xut-clo  BEFORE 0f69b37ce charts=114 tables=16 ds=285  |  AFTER 0f69b37ce charts=118 tables=16 ds=303
+  [info] chart_added: 4
+      - mt1|xc-ov-map>sp-stage|chartjs|#0
+      - mt1|xc-ov-map>sp-stage|chartjs|#0~1
+      - mt1|xc-ov-map>sp-stage|chartjs|#0~2
+      - mt1|xc-ov-map>sp-stage|chartjs|#1
+  RESULT: PASS

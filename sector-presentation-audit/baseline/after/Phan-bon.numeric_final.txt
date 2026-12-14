@@ -1,0 +1,6 @@
+Phan-bon/app/sector-present-config.js (added): so bi xoa=0 them=26 | ordinal xoa=0 them=59
+Phan-bon/app/sector-present-pb.css: css (bo qua)
+Phan-bon/app/sector-present.css: css (bo qua)
+Phan-bon/app/sector-present.js (added): so bi xoa=0 them=56 | ordinal xoa=0 them=0
+Phan-bon/index.html (changed): so bi xoa=0 them=0 | ordinal xoa=0 them=0
+RESULT: PASS

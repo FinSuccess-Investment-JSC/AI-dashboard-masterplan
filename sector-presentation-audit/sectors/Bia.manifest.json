@@ -1,0 +1,1395 @@
+{
+ "sector": "Bia",
+ "generated": "2026-12-14",
+ "note": "Không có chart nào bị dời/xóa/nhân bản; tất cả instance cũ giữ nguyên vị trí DOM, chỉ thêm khung .sp-* và link.",
+ "entries": [
+  {
+   "sector": "Bia",
+   "old_id": "chBeerChain",
+   "old_route": "?sub=map#mt1 (#rf-q-map)",
+   "old_title": "Chuỗi giá trị ngành bia (sơ đồ 5 khâu, tháp phân khúc, dải biến)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-config.js"
+   ],
+   "binding": "HTML tĩnh dựng trong beer-config.js (nhãn sơ đồ, không dữ liệu chuỗi)",
+   "existing_series": "n/a (sơ đồ)",
+   "period_unit": "snapshot, nguồn FinSuccess tự tổng hợp",
+   "filters": "không",
+   "method_ref": "",
+   "new_route": "?sub=map#mt1",
+   "new_section": "00 · Bản đồ ngành › 0.1",
+   "new_question": "Bia đi qua những khâu nào trước khi thành lợi nhuận?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "demand/supply/pricing/policy",
+   "related_existing_chart_ids": [
+    "sp-bia-02 (link)",
+    "#rf-q-in-raw",
+    "#rf-q-pack",
+    "#rf-q-brand",
+    "#rf-q-channel",
+    "#rf-q-in-price"
+   ],
+   "legacy_anchor": "#chBeerChain",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerSabSeg",
+   "old_route": "?sub=map (khối cũ trong research-fold)",
+   "old_title": "Cơ cấu tiêu thụ bia theo phân khúc của SAB (2023)",
+   "old_visibility": "hidden-conditional (khối \"Nội dung khác của bố cục cũ\", đóng mặc định)",
+   "source_files": [
+    "Bia/app/beer-config.js"
+   ],
+   "binding": "beer-config.js",
+   "existing_series": "phân khúc SAB 2023",
+   "period_unit": "năm 2023",
+   "filters": "không",
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "khối gập \"Nội dung khác của bố cục cũ\" (không đổi)",
+   "new_question": "—",
+   "value_chain_stage": "Thương hiệu & sản phẩm",
+   "business_driver": "competition",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBeerSabSeg",
+   "preservation_status": "PRESERVED_HIDDEN_UNCHANGED"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "ov-merge-model",
+   "old_route": "?sub=map#mt1",
+   "old_title": "Mô hình kiếm tiền (01) · Hãng toàn quốc · nhà máy vùng",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-overview.js",
+    "data/beer-overview.js",
+    "data/beer-financials.js"
+   ],
+   "binding": "BEER_OVERVIEW + beer-financials",
+   "existing_series": "khối gộp",
+   "period_unit": "—",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=map#mt1",
+   "new_section": "00 · Bản đồ ngành (khối cũ \"01 Mô hình kiếm tiền\", giữ nhãn gốc)",
+   "new_question": "Mỗi 100 đồng doanh thu của doanh nghiệp bia đi vào đâu?",
+   "value_chain_stage": "Doanh nghiệp",
+   "business_driver": "unit economics",
+   "related_existing_chart_ids": [
+    "chBO1",
+    "chBO2"
+   ],
+   "legacy_anchor": "#ov-merge-model",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBO1",
+   "old_route": "?sub=map#mt1 (#rf-q-model)",
+   "old_title": "Cơ cấu chi phí trên 100 đồng doanh thu (đồng)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-overview.js",
+    "data/beer-overview.js",
+    "data/beer-financials.js"
+   ],
+   "binding": "data/beer-financials.js qua beer-overview.js",
+   "existing_series": "Giá vốn, Bán hàng, Quản lý, Lãi cốt lõi, LNST theo 12 mã",
+   "period_unit": "Năm 2025 / 9T/2026; đồng/100 đồng doanh thu",
+   "filters": "chọn kỳ; Chi tiết dữ liệu; bấm mã chọn mã cho chart cầu nối",
+   "method_ref": "ghi chú \"Chưa có nguồn thay thế Wi\" giữ nguyên",
+   "new_route": "?sub=map#mt1",
+   "new_section": "00 · Bản đồ ngành (giữ vị trí)",
+   "new_question": "Mỗi 100 đồng doanh thu đi vào đâu?",
+   "value_chain_stage": "Doanh nghiệp",
+   "business_driver": "unit economics",
+   "related_existing_chart_ids": [
+    "chBO2",
+    "chBeerGM"
+   ],
+   "legacy_anchor": "#rf-q-model",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBO2",
+   "old_route": "?sub=map#mt1 (#rf-q-model)",
+   "old_title": "Từ doanh thu tới lợi nhuận sau thuế (cầu nối, đồng/100 đồng doanh thu)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-overview.js",
+    "data/beer-overview.js",
+    "data/beer-financials.js"
+   ],
+   "binding": "beer-financials.js",
+   "existing_series": "waterfall 1 mã (12 mã)",
+   "period_unit": "đồng/100 đồng doanh thu",
+   "filters": "chọn mã",
+   "method_ref": "",
+   "new_route": "?sub=map#mt1",
+   "new_section": "00 · Bản đồ ngành (giữ vị trí)",
+   "new_question": "Doanh thu 100 đồng còn lại bao nhiêu sau chi phí và thuế?",
+   "value_chain_stage": "Doanh nghiệp",
+   "business_driver": "unit economics",
+   "related_existing_chart_ids": [
+    "chBO1"
+   ],
+   "legacy_anchor": "#rf-q-model",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "sectorAssessment",
+   "old_route": "?sub=thesis#mt1",
+   "old_title": "Đánh giá ngành (MINH HỌA, chưa chấm điểm)",
+   "old_visibility": "visible (Analyst Input)",
+   "source_files": [
+    "Bia/app/sector-assessment.js",
+    "data/sector-assessment/beer.json"
+   ],
+   "binding": "sector-assessment.js",
+   "existing_series": "—",
+   "period_unit": "—",
+   "filters": "Gọn/Đầy đủ",
+   "method_ref": "",
+   "new_route": "?sub=thesis#mt1",
+   "new_section": "01 · Triển vọng (đầu pane, không đổi)",
+   "new_question": "—",
+   "value_chain_stage": "Toàn ngành",
+   "business_driver": "forward",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#sectorAssessment",
+   "preservation_status": "PRESERVED_IN_PLACE_ANALYST_INPUT"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "rf-q-thesis/beerThesis",
+   "old_route": "?sub=thesis#mt1",
+   "old_title": "Luận điểm đầu tư ngành bia (4 thẻ chữ có số, Tác động, Cần kiểm, Xem chart →)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "beer-market.js thesis() dựng từ OS/PKP/TS (số đọc từ dữ liệu beer-market)",
+   "existing_series": "4 thẻ",
+   "period_unit": "2019–2024, 6T/2026, 2026–2031 theo thẻ",
+   "filters": "Xem chart →",
+   "method_ref": "",
+   "new_route": "?sub=thesis#mt1",
+   "new_section": "01 · Triển vọng › \"Nhận định lưu trữ · 27/11/2026\" (details mở sẵn, nội dung nguyên văn)",
+   "new_question": "Luận điểm chính về ngành bia là gì, cần kiểm gì tiếp?",
+   "value_chain_stage": "Toàn ngành",
+   "business_driver": "forward",
+   "related_existing_chart_ids": [
+    "#rf-q-channel",
+    "#rf-q-offshare",
+    "#rf-q-pack",
+    "#rf-q-sintax"
+   ],
+   "legacy_anchor": "#rf-q-thesis",
+   "preservation_status": "PRESERVED_ARCHIVED_LEGACY_COMMENTARY"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "mt1-sub-0/mt1-sub-1 (research-roadmap, business-models)",
+   "old_route": "?sub=map|thesis#mt1",
+   "old_title": "Khối pane-subtabs cũ",
+   "old_visibility": "hidden (vis=false trong baseline)",
+   "source_files": [
+    "Bia/app/pane-subtabs.js"
+   ],
+   "binding": "engine",
+   "existing_series": "—",
+   "period_unit": "—",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "không đổi",
+   "new_question": "—",
+   "value_chain_stage": "—",
+   "business_driver": "—",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#mt1-sub-0/mt1-sub-1 (research-roadmap, business-models)",
+   "preservation_status": "PRESERVED_HIDDEN_UNCHANGED"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "rf-rest (Tổng quan)",
+   "old_route": "?sub=map|thesis#mt1",
+   "old_title": "Nội dung khác của bố cục cũ (Tổng quan)",
+   "old_visibility": "hidden-conditional (details đóng)",
+   "source_files": [
+    "Bia/app/research-layout.js"
+   ],
+   "binding": "engine",
+   "existing_series": "—",
+   "period_unit": "—",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "không đổi",
+   "new_question": "—",
+   "value_chain_stage": "—",
+   "business_driver": "—",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#rf-rest (Tổng quan)",
+   "preservation_status": "PRESERVED_HIDDEN_UNCHANGED"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeer",
+   "old_route": "?sub=all#mt2",
+   "old_title": "Sản lượng bia sản xuất (triệu lít)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-config.js",
+    "data/daily-data.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "toàn ngành theo tháng",
+   "period_unit": "tháng, triệu lít",
+   "filters": "Bảng",
+   "method_ref": "",
+   "new_route": "?sub=all#mt2",
+   "new_section": "01 Toàn ngành › Sản xuất",
+   "new_question": "Sản lượng bia đang tăng hay giảm?",
+   "value_chain_stage": "Sản xuất",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "chBeerIip",
+    "rf-mt2-all heatmap"
+   ],
+   "legacy_anchor": "#chBeer",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "rf-mt2-all heatmap",
+   "old_route": "?sub=all#mt2",
+   "old_title": "Tăng trưởng so với cùng kỳ theo tháng (bảng nhiệt, ghi chú .fsv-note)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-config.js",
+    "data/daily-data.js"
+   ],
+   "binding": "dựng từ chuỗi gốc trên trang",
+   "existing_series": "Sản lượng bia, 12 tháng",
+   "period_unit": "T12/24–T11/26, %",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=all#mt2",
+   "new_section": "01 Toàn ngành",
+   "new_question": "Sản lượng bia đang tăng hay giảm?",
+   "value_chain_stage": "Sản xuất",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "chBeer"
+   ],
+   "legacy_anchor": ".fsv-note (không id)",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerIip",
+   "old_route": "?sub=all#mt2",
+   "old_title": "Chỉ số sản xuất đồ uống và thực phẩm (% so cùng kỳ)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-config.js",
+    "data/daily-data.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "IIP đồ uống, IIP chế biến thực phẩm",
+   "period_unit": "tháng, %",
+   "filters": "bật/tắt chuỗi",
+   "method_ref": "",
+   "new_route": "?sub=all#mt2",
+   "new_section": "01 Toàn ngành › Sản xuất",
+   "new_question": "Sản lượng bia đang tăng hay giảm?",
+   "value_chain_stage": "Sản xuất",
+   "business_driver": "operations",
+   "related_existing_chart_ids": [
+    "chBeer"
+   ],
+   "legacy_anchor": "#chBeerIip",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerCpi",
+   "old_route": "?sub=all#mt2",
+   "old_title": "Giá đồ uống so với giá chung (CPI % so cùng kỳ)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-config.js",
+    "data/daily-data.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "CPI đồ uống & thuốc lá, CPI chung",
+   "period_unit": "tháng, %",
+   "filters": "bật/tắt chuỗi",
+   "method_ref": "",
+   "new_route": "?sub=all#mt2",
+   "new_section": "01 Toàn ngành › Định giá",
+   "new_question": "Giá đồ uống có tăng nhanh hơn giá chung?",
+   "value_chain_stage": "Đầu ra",
+   "business_driver": "pricing",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBeerCpi",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerTourist",
+   "old_route": "?sub=all#mt2",
+   "old_title": "Khách quốc tế (triệu lượt)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-config.js",
+    "data/daily-data.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "khách quốc tế",
+   "period_unit": "tháng, triệu lượt",
+   "filters": "Bảng",
+   "method_ref": "",
+   "new_route": "?sub=all#mt2",
+   "new_section": "01 Toàn ngành › Nhu cầu",
+   "new_question": "Khách quốc tế đang kéo cầu kênh nhà hàng, quán lên hay xuống?",
+   "value_chain_stage": "Phân phối",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBeerTourist",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "pp-kpis (rf-mt2-all)",
+   "old_route": "?sub=all#mt2",
+   "old_title": "Dải 4 KPI: Sản lượng bia · IIP đồ uống · CPI đồ uống & thuốc lá · P/E rổ bia (+ spark spk-beer/iipb/cpib/pe)",
+   "old_visibility": "hidden-intentional (#pane-mt2 .pp-kpis{display:none} trong index.html)",
+   "source_files": [
+    "Bia/app/beer-config.js",
+    "data/daily-data.js"
+   ],
+   "binding": "tính trong sector-visuals/config",
+   "existing_series": "4 KPI",
+   "period_unit": "T11/26; P/E 11/12/2026",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=all#mt2",
+   "new_section": "01 Toàn ngành (nguồn cho ô số 1.1 Triển vọng; ẩn như cũ)",
+   "new_question": "Sản lượng, IIP, CPI hiện ở đâu?",
+   "value_chain_stage": "Toàn ngành",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "sp-bia-11k"
+   ],
+   "legacy_anchor": "#pp-kpis (rf-mt2-all)",
+   "preservation_status": "PRESERVED_HIDDEN_UNCHANGED_REFERENCED"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBIRaw",
+   "old_route": "?sub=input#mt2",
+   "old_title": "Giá nguyên liệu bia thế giới (chỉ số, bình quân 2019 = 100)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-input.js",
+    "data/beer-input.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Lúa mạch, Gạo, Đường thô",
+   "period_unit": "tháng 01/2019–10/2026",
+   "filters": "bật/tắt chuỗi",
+   "method_ref": "",
+   "new_route": "?sub=input#mt2",
+   "new_section": "02 Đầu vào › Đầu vào",
+   "new_question": "Giá nguyên liệu bia thế giới đang lên hay xuống?",
+   "value_chain_stage": "Đầu vào",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [
+    "chBIMaltPx"
+   ],
+   "legacy_anchor": "#chBIRaw",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBIMaltPx",
+   "old_route": "?sub=input#mt2",
+   "old_title": "Đơn giá malt nhập khẩu và giá lúa mạch (USD/tấn)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-input.js",
+    "data/beer-input.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Đơn giá malt, lúa mạch",
+   "period_unit": "năm 2018–2023 (dữ liệu đến 2023, giữ)",
+   "filters": "bật/tắt chuỗi",
+   "method_ref": "",
+   "new_route": "?sub=input#mt2",
+   "new_section": "02 Đầu vào › Đầu vào",
+   "new_question": "Việt Nam nhập malt từ đâu, bao nhiêu?",
+   "value_chain_stage": "Đầu vào",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [
+    "chBIMalt",
+    "chBIMaltVol"
+   ],
+   "legacy_anchor": "#chBIMaltPx",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBIMalt",
+   "old_route": "?sub=input#mt2",
+   "old_title": "Nhập khẩu malt theo nước (triệu USD)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-input.js",
+    "data/beer-input.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Úc, Pháp, Trung Quốc, Đức, Bỉ, Nước khác",
+   "period_unit": "năm 2017–2023",
+   "filters": "bật/tắt nước",
+   "method_ref": "",
+   "new_route": "?sub=input#mt2",
+   "new_section": "02 Đầu vào › Đầu vào",
+   "new_question": "Việt Nam nhập malt từ đâu, bao nhiêu?",
+   "value_chain_stage": "Đầu vào",
+   "business_driver": "supply/capacity",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBIMalt",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBIMaltVol",
+   "old_route": "?sub=input#mt2",
+   "old_title": "Khối lượng malt nhập khẩu (nghìn tấn)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-input.js",
+    "data/beer-input.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "HS 1107",
+   "period_unit": "năm 2017–2023",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=input#mt2",
+   "new_section": "02 Đầu vào › Đầu vào",
+   "new_question": "Việt Nam nhập malt từ đâu, bao nhiêu?",
+   "value_chain_stage": "Đầu vào",
+   "business_driver": "supply/capacity",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBIMaltVol",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBIAlu",
+   "old_route": "?sub=input#mt2",
+   "old_title": "Giá nhôm theo USD và quy ra VND (chỉ số, 2019 = 100)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-input.js",
+    "data/beer-input.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Nhôm USD, Nhôm VND",
+   "period_unit": "tháng 01/2019–10/2026",
+   "filters": "bật/tắt chuỗi",
+   "method_ref": "",
+   "new_route": "?sub=input#mt2",
+   "new_section": "02 Đầu vào › Bao bì & tỷ giá",
+   "new_question": "Nhôm làm lon và tỷ giá đẩy chi phí bao bì lên bao nhiêu?",
+   "value_chain_stage": "Đầu vào",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [
+    "chBIFx"
+   ],
+   "legacy_anchor": "#chBIAlu",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBIFx",
+   "old_route": "?sub=input#mt2",
+   "old_title": "Tỷ giá trung tâm USD/VND (VND)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-input.js",
+    "data/beer-input.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "tỷ giá trung tâm",
+   "period_unit": "tháng 01/2019–11/2026",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=input#mt2",
+   "new_section": "02 Đầu vào › Bao bì & tỷ giá",
+   "new_question": "Nhôm làm lon và tỷ giá đẩy chi phí bao bì lên bao nhiêu?",
+   "value_chain_stage": "Đầu vào",
+   "business_driver": "input cost",
+   "related_existing_chart_ids": [
+    "chBIAlu"
+   ],
+   "legacy_anchor": "#chBIFx",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBICost",
+   "old_route": "?sub=input#mt2",
+   "old_title": "Cơ cấu chi phí theo yếu tố (%)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-input.js",
+    "data/beer-input.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "5 yếu tố, SAB/BHN",
+   "period_unit": "năm 2019–2025",
+   "filters": "chọn SAB/BHN/Cả hai",
+   "method_ref": "",
+   "new_route": "?sub=input#mt2",
+   "new_section": "02 Đầu vào › Chi phí",
+   "new_question": "Nguyên vật liệu chiếm bao nhiêu trong chi phí của SAB, BHN?",
+   "value_chain_stage": "Sản xuất",
+   "business_driver": "unit economics",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBICost",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBIPrice",
+   "old_route": "?sub=input#mt2",
+   "old_title": "Cơ cấu giá bán của nhà sản xuất gồm thuế (đồng) — minh họa",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-input.js",
+    "data/beer-input.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Giá vốn, Lãi gộp, TTĐB, VAT",
+   "period_unit": "2026–2031 (minh họa)",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=input#mt2",
+   "new_section": "02 Đầu vào › Giá bán",
+   "new_question": "Thuế chiếm bao nhiêu trong giá bia khi thuế TTĐB lên 90%?",
+   "value_chain_stage": "Đầu ra",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [
+    "pm-v-excise"
+   ],
+   "legacy_anchor": "#chBIPrice",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "pp-kpis (rf-mt2-channel/share/firm)",
+   "old_route": "?sub=channel|share|firm#mt2",
+   "old_title": "Dải KPI các pane 03, 05, 06 (+ spk-off/offchg/offcagr/oncagr/cr2/cr4/gap/offsab/gm-sab/gm-bhn/nm-sab)",
+   "old_visibility": "hidden-intentional (display:none)",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "beer-market.js/beer-config.js",
+   "existing_series": "12 KPI",
+   "period_unit": "2019–2024, 2024, Q3/2026",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "giữ",
+   "new_section": "nguồn cho ô số 0.3 và 1.1 (ẩn như cũ)",
+   "new_question": "—",
+   "value_chain_stage": "Toàn ngành",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "sp-bia-03k",
+    "sp-bia-11k"
+   ],
+   "legacy_anchor": "#pp-kpis (rf-mt2-channel/share/firm)",
+   "preservation_status": "PRESERVED_HIDDEN_UNCHANGED_REFERENCED"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "beerPackTiles",
+   "old_route": "?sub=channel#mt2",
+   "old_title": "3 thẻ số: Bia lon, Bia chai, Bia hơi (triệu lít, % tổng, % so cùng kỳ)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "3 thẻ",
+   "period_unit": "6T/2026",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=channel#mt2",
+   "new_section": "03 Kênh tiêu thụ › Sản xuất",
+   "new_question": "Bia lon đang tăng nhanh hơn bia chai và bia hơi bao nhiêu?",
+   "value_chain_stage": "Sản xuất",
+   "business_driver": "operations",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#beerPackTiles",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerPackYoY",
+   "old_route": "?sub=channel#mt2",
+   "old_title": "Sản xuất theo chủng loại, hai kỳ 6 tháng (triệu lít)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "6T/2025 (suy ra), 6T/2026",
+   "period_unit": "6 tháng",
+   "filters": "bật/tắt kỳ",
+   "method_ref": "",
+   "new_route": "?sub=channel#mt2",
+   "new_section": "03 Kênh tiêu thụ › Sản xuất",
+   "new_question": "Bia lon đang tăng nhanh hơn bia chai và bia hơi bao nhiêu?",
+   "value_chain_stage": "Sản xuất",
+   "business_driver": "operations",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBeerPackYoY",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerPackMix",
+   "old_route": "?sub=channel#mt2",
+   "old_title": "Cơ cấu sản xuất theo chủng loại (% sản lượng sản xuất)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Lon, Chai, Hơi, Chưa phân loại",
+   "period_unit": "6T/2026",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=channel#mt2",
+   "new_section": "03 Kênh tiêu thụ › Sản xuất",
+   "new_question": "Bia lon đang tăng nhanh hơn bia chai và bia hơi bao nhiêu?",
+   "value_chain_stage": "Sản xuất",
+   "business_driver": "operations",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBeerPackMix",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerChMix",
+   "old_route": "?sub=channel#mt2",
+   "old_title": "Cơ cấu sản lượng tiêu thụ theo kênh (% sản lượng)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Mua mang về, Uống tại chỗ",
+   "period_unit": "năm",
+   "filters": "bật/tắt kênh",
+   "method_ref": "",
+   "new_route": "?sub=channel#mt2",
+   "new_section": "03 Kênh tiêu thụ › Nhu cầu",
+   "new_question": "Người tiêu dùng chuyển từ uống tại chỗ sang mua mang về tới đâu?",
+   "value_chain_stage": "Phân phối",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "chBeerChVol"
+   ],
+   "legacy_anchor": "#chBeerChMix",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerChVol",
+   "old_route": "?sub=channel#mt2",
+   "old_title": "Sản lượng tiêu thụ theo kênh (triệu lít)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Mua mang về, Uống tại chỗ",
+   "period_unit": "năm",
+   "filters": "bật/tắt kênh",
+   "method_ref": "",
+   "new_route": "?sub=channel#mt2",
+   "new_section": "03 Kênh tiêu thụ › Nhu cầu",
+   "new_question": "Người tiêu dùng chuyển từ uống tại chỗ sang mua mang về tới đâu?",
+   "value_chain_stage": "Phân phối",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [
+    "chBeerChMix"
+   ],
+   "legacy_anchor": "#chBeerChVol",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBDCons",
+   "old_route": "?sub=market#mt2",
+   "old_title": "Tổng tiêu thụ bia Việt Nam (nghìn kl)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-demand.js",
+    "data/beer-demand.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Kirin",
+   "period_unit": "2015–2024",
+   "filters": "Chi tiết dữ liệu",
+   "method_ref": "",
+   "new_route": "?sub=market#mt2",
+   "new_section": "04 Thị trường › Tổng tiêu thụ",
+   "new_question": "Người Việt uống bao nhiêu bia mỗi năm?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBDCons",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBDRank",
+   "old_route": "?sub=market#mt2",
+   "old_title": "Thứ hạng tiêu thụ bia của Việt Nam trên thế giới",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-demand.js",
+    "data/beer-demand.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Kirin",
+   "period_unit": "2014–2024",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=market#mt2",
+   "new_section": "04 Thị trường › Tổng tiêu thụ",
+   "new_question": "Người Việt uống bao nhiêu bia mỗi năm?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "competition",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBDRank",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBDPerCap",
+   "old_route": "?sub=market#mt2",
+   "old_title": "Tiêu thụ bia bình quân đầu người châu Á 2024 (lít/người)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-demand.js",
+    "data/beer-demand.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Kirin ÷ World Bank",
+   "period_unit": "2024",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=market#mt2",
+   "new_section": "04 Thị trường › So khu vực",
+   "new_question": "Mỗi người Việt uống nhiều hay ít so với châu Á?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBDPerCap",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBDAsia",
+   "old_route": "?sub=market#mt2",
+   "old_title": "Tổng tiêu thụ bia một số nước châu Á 2024 (nghìn kl)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-demand.js",
+    "data/beer-demand.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Kirin",
+   "period_unit": "2024",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=market#mt2",
+   "new_section": "04 Thị trường › So khu vực",
+   "new_question": "Mỗi người Việt uống nhiều hay ít so với châu Á?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBDAsia",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBDProd",
+   "old_route": "?sub=market#mt2",
+   "old_title": "Sản lượng sản xuất bia cả năm (triệu lít)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-demand.js",
+    "data/beer-demand.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "NSO",
+   "period_unit": "2013–2025",
+   "filters": "Chi tiết dữ liệu",
+   "method_ref": "",
+   "new_route": "?sub=market#mt2",
+   "new_section": "04 Thị trường › Sản xuất",
+   "new_question": "Sản lượng bia cả năm đã về lại đỉnh 2019 chưa?",
+   "value_chain_stage": "Sản xuất",
+   "business_driver": "operations",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBDProd",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBDProdYoY",
+   "old_route": "?sub=market#mt2",
+   "old_title": "Sản lượng sản xuất bia so với năm trước (%)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-demand.js",
+    "data/beer-demand.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "NSO",
+   "period_unit": "2014–2025",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=market#mt2",
+   "new_section": "04 Thị trường › Sản xuất",
+   "new_question": "Sản lượng bia cả năm đã về lại đỉnh 2019 chưa?",
+   "value_chain_stage": "Sản xuất",
+   "business_driver": "operations",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBDProdYoY",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBDTrade",
+   "old_route": "?sub=market#mt2",
+   "old_title": "Xuất khẩu và nhập khẩu bia HS 2203 (triệu USD)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-demand.js",
+    "data/beer-demand.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "UN Comtrade",
+   "period_unit": "2015–2023 (giữ, không cập nhật)",
+   "filters": "bật/tắt chuỗi",
+   "method_ref": "",
+   "new_route": "?sub=market#mt2",
+   "new_section": "04 Thị trường › Xuất nhập khẩu",
+   "new_question": "Bia xuất khẩu lớn đến đâu so với nhập khẩu?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBDTrade",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBDExp",
+   "old_route": "?sub=market#mt2",
+   "old_title": "Thị trường xuất khẩu bia lớn nhất 2023 (triệu USD)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-demand.js",
+    "data/beer-demand.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "UN Comtrade",
+   "period_unit": "2023",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=market#mt2",
+   "new_section": "04 Thị trường › Xuất nhập khẩu",
+   "new_question": "Bia xuất khẩu lớn đến đâu so với nhập khẩu?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "demand",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBDExp",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBDImp",
+   "old_route": "?sub=market#mt2",
+   "old_title": "Nguồn nhập khẩu bia lớn nhất 2023 (triệu USD)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-demand.js",
+    "data/beer-demand.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "UN Comtrade",
+   "period_unit": "2023",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=market#mt2",
+   "new_section": "04 Thị trường › Xuất nhập khẩu",
+   "new_question": "Bia xuất khẩu lớn đến đâu so với nhập khẩu?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "supply/capacity",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBDImp",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerShare",
+   "old_route": "?sub=share#mt2",
+   "old_title": "Thị phần sản lượng từng hãng (% sản lượng toàn thị trường)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Heineken, Sabeco, Carlsberg, Habeco, Khác",
+   "period_unit": "năm",
+   "filters": "bật/tắt hãng",
+   "method_ref": "",
+   "new_route": "?sub=share#mt2",
+   "new_section": "05 Thị phần › Toàn thị trường",
+   "new_question": "Hãng bia nào đang giành hoặc mất thị phần?",
+   "value_chain_stage": "Thương hiệu & sản phẩm",
+   "business_driver": "competition",
+   "related_existing_chart_ids": [
+    "chBeerShareDonut"
+   ],
+   "legacy_anchor": "#chBeerShare",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerShareDonut",
+   "old_route": "?sub=share#mt2",
+   "old_title": "Cơ cấu thị phần năm gần nhất (donut) + bảng tbl-beer-sharedonut",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "5 hãng 2024",
+   "period_unit": "2024",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=share#mt2",
+   "new_section": "05 Thị phần › Toàn thị trường",
+   "new_question": "Hãng bia nào đang giành hoặc mất thị phần?",
+   "value_chain_stage": "Thương hiệu & sản phẩm",
+   "business_driver": "competition",
+   "related_existing_chart_ids": [
+    "chBeerShare"
+   ],
+   "legacy_anchor": "#chBeerShareDonut",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerSlope",
+   "old_route": "?sub=share#mt2",
+   "old_title": "Thị phần Heineken và Sabeco (% sản lượng) + bmOffTab",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "Heineken, Sabeco, Khác",
+   "period_unit": "2020 và 2025",
+   "filters": "chọn phạm vi Toàn thị trường/Mua mang về/Uống tại chỗ",
+   "method_ref": "",
+   "new_route": "?sub=share#mt2",
+   "new_section": "05 Thị phần › Kênh mang về",
+   "new_question": "Ở kênh mua mang về, Sabeco mất vị thế đến đâu?",
+   "value_chain_stage": "Phân phối",
+   "business_driver": "competition",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBeerSlope",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerBrandChg",
+   "old_route": "?sub=share#mt2",
+   "old_title": "Thay đổi thị phần thương hiệu (điểm %)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "10 thương hiệu",
+   "period_unit": "2021–2024",
+   "filters": "chọn Từ/đến năm",
+   "method_ref": "",
+   "new_route": "?sub=share#mt2",
+   "new_section": "05 Thị phần › Thương hiệu",
+   "new_question": "Thương hiệu nào đang lên, thương hiệu nào đi xuống?",
+   "value_chain_stage": "Thương hiệu & sản phẩm",
+   "business_driver": "competition",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBeerBrandChg",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerTreemap",
+   "old_route": "?sub=share#mt2",
+   "old_title": "Thị phần theo hãng và thương hiệu (% sản lượng toàn thị trường)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "5 hãng, thương hiệu",
+   "period_unit": "2024",
+   "filters": "bấm hãng mở thương hiệu",
+   "method_ref": "",
+   "new_route": "?sub=share#mt2",
+   "new_section": "05 Thị phần › Thương hiệu",
+   "new_question": "Thương hiệu nào đang lên, thương hiệu nào đi xuống?",
+   "value_chain_stage": "Thương hiệu & sản phẩm",
+   "business_driver": "competition",
+   "related_existing_chart_ids": [
+    "sp-bia-04 (link)"
+   ],
+   "legacy_anchor": "#chBeerTreemap",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerBrandRank",
+   "old_route": "?sub=share#mt2",
+   "old_title": "Xếp hạng thương hiệu (% sản lượng toàn thị trường)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-market.js",
+    "data/beer-market.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "thương hiệu theo hãng",
+   "period_unit": "2025",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "?sub=share#mt2",
+   "new_section": "05 Thị phần › Thương hiệu",
+   "new_question": "Thương hiệu nào đang lên, thương hiệu nào đi xuống?",
+   "value_chain_stage": "Thương hiệu & sản phẩm",
+   "business_driver": "competition",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBeerBrandRank",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "chBeerGM",
+   "old_route": "?sub=firm#mt2",
+   "old_title": "Biên gộp và biên ròng (% doanh thu thuần)",
+   "old_visibility": "visible",
+   "source_files": [
+    "Bia/app/beer-config.js",
+    "data/daily-data.js",
+    "data/beer-financials.js"
+   ],
+   "binding": "data tương ứng trong file nguồn (không đổi)",
+   "existing_series": "SAB, BHN, SMB, HAD",
+   "period_unit": "quý đến Q3/2026",
+   "filters": "chọn doanh nghiệp, bật/tắt chuỗi",
+   "method_ref": "",
+   "new_route": "?sub=firm#mt2",
+   "new_section": "06 Doanh nghiệp",
+   "new_question": "Biên gộp từng doanh nghiệp đang mở rộng hay thu hẹp?",
+   "value_chain_stage": "Doanh nghiệp",
+   "business_driver": "earnings",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#chBeerGM",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "pm-map",
+   "old_route": "?sub=policy#mt2",
+   "old_title": "Bản đồ chính sách (6 thẻ nhóm)",
+   "old_visibility": "visible (details đóng với pm-docs)",
+   "source_files": [
+    "Bia/app/beer-policy.js",
+    "data/beer-policy.js",
+    "Bia/app/policy-monitor.js"
+   ],
+   "binding": "beer-policy.js / data/beer-policy.js",
+   "existing_series": "—",
+   "period_unit": "theo văn bản",
+   "filters": "lọc trạng thái, doanh nghiệp, phân ngành",
+   "method_ref": "giải thích & căn cứ trong khối (giữ nguyên)",
+   "new_route": "?sub=policy#mt2",
+   "new_section": "07 Chính sách",
+   "new_question": "Mỗi nhóm chính sách đang ở trạng thái nào?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pm-map",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "pm-change / pm-v-excise, pm-v-dd, pm-v-ads, pm-v-sale, pm-v-epr, pm-v-wage (+ pm-c1..c4)",
+   "old_route": "?sub=policy#mt2",
+   "old_title": "Thay đổi cơ chế (6 khối: TTĐB theo năm, nồng độ cồn, quảng cáo, bán theo kênh, tái chế bao bì, lương tối thiểu)",
+   "old_visibility": "visible (details đóng với pm-docs)",
+   "source_files": [
+    "Bia/app/beer-policy.js",
+    "data/beer-policy.js",
+    "Bia/app/policy-monitor.js"
+   ],
+   "binding": "beer-policy.js / data/beer-policy.js",
+   "existing_series": "—",
+   "period_unit": "theo văn bản",
+   "filters": "lọc trạng thái, doanh nghiệp, phân ngành",
+   "method_ref": "giải thích & căn cứ trong khối (giữ nguyên)",
+   "new_route": "?sub=policy#mt2",
+   "new_section": "07 Chính sách",
+   "new_question": "Mỗi chính sách thay đổi cơ chế nào?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [
+    "pm-v-excise"
+   ],
+   "legacy_anchor": "#pm-change",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "pm-scope",
+   "old_route": "?sub=policy#mt2",
+   "old_title": "Phạm vi áp dụng (ma trận 7 chính sách × 6 phân ngành)",
+   "old_visibility": "visible (details đóng với pm-docs)",
+   "source_files": [
+    "Bia/app/beer-policy.js",
+    "data/beer-policy.js",
+    "Bia/app/policy-monitor.js"
+   ],
+   "binding": "beer-policy.js / data/beer-policy.js",
+   "existing_series": "—",
+   "period_unit": "theo văn bản",
+   "filters": "lọc trạng thái, doanh nghiệp, phân ngành",
+   "method_ref": "giải thích & căn cứ trong khối (giữ nguyên)",
+   "new_route": "?sub=policy#mt2",
+   "new_section": "07 Chính sách",
+   "new_question": "Chính sách áp dụng cho ai?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pm-scope",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "pm-road / pm-c5",
+   "old_route": "?sub=policy#mt2",
+   "old_title": "Lộ trình hiệu lực (Gantt theo quý)",
+   "old_visibility": "visible (details đóng với pm-docs)",
+   "source_files": [
+    "Bia/app/beer-policy.js",
+    "data/beer-policy.js",
+    "Bia/app/policy-monitor.js"
+   ],
+   "binding": "beer-policy.js / data/beer-policy.js",
+   "existing_series": "—",
+   "period_unit": "theo văn bản",
+   "filters": "lọc trạng thái, doanh nghiệp, phân ngành",
+   "method_ref": "giải thích & căn cứ trong khối (giữ nguyên)",
+   "new_route": "?sub=policy#mt2",
+   "new_section": "07 Chính sách",
+   "new_question": "Văn bản có hiệu lực từ khi nào?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pm-road",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "pm-data / pm-c6,c7,c8",
+   "old_route": "?sub=policy#mt2",
+   "old_title": "Dữ liệu theo dõi (sản lượng bia, CPI, lương tối thiểu)",
+   "old_visibility": "visible (details đóng với pm-docs)",
+   "source_files": [
+    "Bia/app/beer-policy.js",
+    "data/beer-policy.js",
+    "Bia/app/policy-monitor.js"
+   ],
+   "binding": "beer-policy.js / data/beer-policy.js",
+   "existing_series": "—",
+   "period_unit": "theo văn bản",
+   "filters": "lọc trạng thái, doanh nghiệp, phân ngành",
+   "method_ref": "giải thích & căn cứ trong khối (giữ nguyên)",
+   "new_route": "?sub=policy#mt2",
+   "new_section": "07 Chính sách",
+   "new_question": "Dữ liệu theo dõi quanh mốc chính sách ra sao?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pm-data",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "pm-docs",
+   "old_route": "?sub=policy#mt2",
+   "old_title": "Văn bản pháp luật (danh mục 18 văn bản)",
+   "old_visibility": "visible (details đóng với pm-docs)",
+   "source_files": [
+    "Bia/app/beer-policy.js",
+    "data/beer-policy.js",
+    "Bia/app/policy-monitor.js"
+   ],
+   "binding": "beer-policy.js / data/beer-policy.js",
+   "existing_series": "—",
+   "period_unit": "theo văn bản",
+   "filters": "lọc trạng thái, doanh nghiệp, phân ngành",
+   "method_ref": "giải thích & căn cứ trong khối (giữ nguyên)",
+   "new_route": "?sub=policy#mt2",
+   "new_section": "07 Chính sách",
+   "new_question": "Căn cứ pháp lý là văn bản nào?",
+   "value_chain_stage": "Toàn chuỗi",
+   "business_driver": "policy",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#pm-docs",
+   "preservation_status": "PRESERVED_IN_PLACE"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "rf-rest (Bức tranh)",
+   "old_route": "?sub=*#mt2",
+   "old_title": "Nội dung khác của bố cục cũ (Bức tranh)",
+   "old_visibility": "hidden-conditional (details đóng)",
+   "source_files": [
+    "Bia/app/research-layout.js"
+   ],
+   "binding": "engine",
+   "existing_series": "—",
+   "period_unit": "—",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "không đổi",
+   "new_question": "—",
+   "value_chain_stage": "—",
+   "business_driver": "—",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#rf-rest (Bức tranh)",
+   "preservation_status": "PRESERVED_HIDDEN_UNCHANGED"
+  },
+  {
+   "sector": "Bia",
+   "old_id": "supply-world / supply-vietnam",
+   "old_route": "?sub=*#mt2",
+   "old_title": "Pane cung cầu cũ (hidden)",
+   "old_visibility": "hidden",
+   "source_files": [
+    "Bia/app/sector-layout.js"
+   ],
+   "binding": "engine",
+   "existing_series": "—",
+   "period_unit": "—",
+   "filters": "—",
+   "method_ref": "",
+   "new_route": "giữ nguyên",
+   "new_section": "không đổi",
+   "new_question": "—",
+   "value_chain_stage": "—",
+   "business_driver": "—",
+   "related_existing_chart_ids": [],
+   "legacy_anchor": "#supply-world / supply-vietnam",
+   "preservation_status": "PRESERVED_HIDDEN_UNCHANGED"
+  }
+ ],
+ "new_presentation_elements": [
+  {
+   "id": "sp-head (9 pane)",
+   "what": "Đầu pane \"NN · vai trò\" + câu hỏi trung tính (00,01 Tổng quan; 01–07 Bức tranh) + link ngược Bản đồ ngành",
+   "creates_data": false
+  },
+  {
+   "id": "sp-bia-02",
+   "what": "0.2 Chuỗi giá trị theo khâu: 5 link sang chart Bức tranh",
+   "creates_data": false
+  },
+  {
+   "id": "sp-bia-03 (+ô số)",
+   "what": "0.3 Cơ cấu thực tế: 3 ô số chép chữ từ KPI ẩn pane 03/05",
+   "creates_data": false
+  },
+  {
+   "id": "sp-bia-04",
+   "what": "0.4 Hãng và thương hiệu: 2 link",
+   "creates_data": false
+  },
+  {
+   "id": "sp-bia-11 (+7 ô số)",
+   "what": "1.1 Các biến cần theo dõi",
+   "creates_data": false
+  },
+  {
+   "id": "sp-bia-12",
+   "what": "1.2 link tới Cơ cấu giá bán 2026–2031 và thuế TTĐB theo năm",
+   "creates_data": false
+  },
+  {
+   "id": "sp-bia-13",
+   "what": "1.3 link tới Lộ trình hiệu lực và danh mục văn bản",
+   "creates_data": false
+  },
+  {
+   "id": "sp-bia-cy",
+   "what": "link Chu kỳ ngành (?cy=all#mt15)",
+   "creates_data": false
+  },
+  {
+   "id": "sp-bia-fin",
+   "what": "link Tài chính ngành (?sub=listed#mt14)",
+   "creates_data": false
+  },
+  {
+   "id": "sp-archive 27/11/2026",
+   "what": "khối lưu trữ bọc #rf-q-thesis",
+   "creates_data": false
+  },
+  {
+   "id": "h3.sp-grp x3",
+   "what": "nhãn nhóm Sản xuất/Định giá/Nhu cầu ở pane 01",
+   "creates_data": false
+  }
+ ]
+}
