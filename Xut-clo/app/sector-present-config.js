@@ -44,7 +44,7 @@
            kpis: [kp('p4', 2, 'Công suất P4 trong nước', true)],
            slots: [tw('xc-59', 'p4', '02 P4 – Phospho'), lk('xc-62', 'p4', '02 P4 – Phospho › Công suất thiết kế hóa chất gốc phospho – Nghi Sơn')]},
           {key: 'out', role: '03 · Đầu ra', label: 'Giá P4, xuất khẩu', q: 'Giá P4 Trung Quốc và xuất khẩu P4 của Việt Nam hiện ra sao?',
-           slots: [lk('xc-52', 'p4', '02 P4 – Phospho › Giá P4 giao ngay Trung Quốc theo tuần'), lk('xc-51', 'p4', '02 P4 – Phospho › Giá P4 giao ngay Trung Quốc, cuối mỗi quý'), lk('xc-53', 'p4', '02 P4 – Phospho › Xuất khẩu P4 (HS 280470) của Việt Nam theo thị trường')]}
+           slots: [tw('xc-52', 'p4', '02 P4 – Phospho'), lk('xc-51', 'p4', '02 P4 – Phospho › Giá P4 giao ngay Trung Quốc, cuối mỗi quý'), lk('xc-53', 'p4', '02 P4 – Phospho › Xuất khẩu P4 (HS 280470) của Việt Nam theo thị trường')]}
         ]},
         {key: 'xut', label: 'Xút (NaOH)', name: 'Xút (NaOH)', tickers: [{t: 'CSV'}, {t: 'HVT'}, {t: 'DGC'}], stages: [
           {key: 'in', role: '01 · Đầu vào', label: 'Điện, muối', q: 'Giá điện và hạn ngạch muối nhập khẩu hiện ra sao?',
@@ -55,7 +55,7 @@
            slots: [lk('xc-21', 'xut', '03 Xút (NaOH) › Công suất thiết kế xút theo nhà máy'), lk('xc-22', 'xut', '03 Xút (NaOH) › HVT: sản lượng xút sản xuất và phần thương phẩm'), lk('xc-32', 'xut', '03 Xút (NaOH) › Nghi Sơn: XDCB dở dang và giải ngân lũy kế')]},
           {key: 'out', role: '03 · Đầu ra', label: 'Giá xút, nhập khẩu', q: 'Giá xút Trung Quốc và lượng xút nhập khẩu hiện ra sao?',
            kpis: [kp('xut', 3, 'Nhu cầu xút (ước tính FPTS)', true)],
-           slots: [lk('xc-15', 'xut', '03 Xút (NaOH) › Giá xút giao ngay Trung Quốc, cuối mỗi quý'), lk('xc-11', 'xut', '03 Xút (NaOH) › Lượng nhập khẩu theo thị trường cung ứng'), lk('xc-12', 'xut', '03 Xút (NaOH) › Đơn giá nhập khẩu bình quân'), lk('xc-13', 'xut', '03 Xút (NaOH) › Lượng nhập khẩu: Việt Nam báo cáo và số liệu đối tác')]}
+           slots: [tw('xc-15', 'xut', '03 Xút (NaOH)'), lk('xc-11', 'xut', '03 Xút (NaOH) › Lượng nhập khẩu theo thị trường cung ứng'), tw('xc-12', 'xut', '03 Xút (NaOH)'), lk('xc-13', 'xut', '03 Xút (NaOH) › Lượng nhập khẩu: Việt Nam báo cáo và số liệu đối tác')]}
         ]},
         {key: 'clo', label: 'Clo & gốc clo', name: 'Clo & sản phẩm gốc clo', tickers: [{t: 'CSV'}, {t: 'HVT'}, {t: 'DGC'}], stages: [
           {key: 'make', role: '01 · Sản xuất', label: 'Sản phẩm gốc clo', q: 'Công suất thiết kế sản phẩm gốc clo của Nghi Sơn gồm những gì?',
