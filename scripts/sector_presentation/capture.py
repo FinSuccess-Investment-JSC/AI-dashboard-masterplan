@@ -495,9 +495,12 @@ def capture_page(br, args, folder, base):
                          timezone_id="Asia/Ho_Chi_Minh")
     if args.fixed_time:
         try:
-            ctx.clock.set_system_time(args.fixed_time)
+            ctx.clock.set_fixed_time(args.fixed_time)  # Date.now/new Date() co dinh han (khong troi theo gio chay)
         except Exception:
-            pass
+            try:
+                ctx.clock.set_system_time(args.fixed_time)
+            except Exception:
+                pass
     ctx.add_init_script(INIT_JS)
     vdir = Path(args.vendor_dir)
 
