@@ -24,19 +24,19 @@
 <link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
 <script src="../data/rs-flow/rubber.js?v=d496d50af10c" defer></script>
 <script src="app/rs-flow.js?v=805e249aa383" defer></script>
-<script src="app/rubber.js?v=512286a992f8" defer></script>
-<script src="app/rubber-more.js?v=8863392f5ffa" defer></script>
+<script src="app/rubber.js?v=1b8490b79f5d" defer></script>
+<script src="app/rubber-more.js?v=2be8da1a1431" defer></script>
 <script src="../data/rubber-news.js?v=8334798842f8" defer></script>
 <link rel="stylesheet" href="app/rubber-policy.css?v=c206dd546238">
 <script src="app/rubber-news.js?v=c3a443487c87" defer></script>
-<script src="app/rubber-chain.js?v=d0d43213dfa4" defer></script>
+<script src="app/rubber-chain.js?v=7bd7d8605187" defer></script>
 <script src="app/value-chain.js?v=f08b07360bab" defer></script>
 <script src="../data/rubber-map.js?v=36b168545a12" defer></script>
-<script src="app/rubber-map.js?v=66d920487a3c" defer></script>
+<script src="app/rubber-map.js?v=661cdb5d26c8" defer></script>
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
 <link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
 <link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
-<script src="app/site-navigation.js?v=f502cb4616e2" data-release="20261214-sector-present-16"></script>
+<script src="app/site-navigation.js?v=f502cb4616e2" data-release="20261214-sector-present-16b"></script>
 <script src="../data/site-nav.js?v=5d24c57ff03e"></script>
 <script src="app/site-sidebar.js?v=772cd97a47f3"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -124,26 +124,30 @@
     <section class="section">
       <div class="sectionhead"><div><h2 class="sec">Bức tranh ngành</h2></div></div>
       <div class="pp-nav" role="tablist" aria-label="Bức tranh ngành cao su">
-        <button class="tabbtn pp-tab active" type="button" role="tab" data-sub="price" aria-selected="true"><span>01</span>Giá cao su</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="export" aria-selected="false"><span>02</span>Xuất khẩu Việt Nam</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="demand" aria-selected="false"><span>03</span>Cầu Trung Quốc</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="supply" aria-selected="false"><span>04</span>Cung & tồn kho</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="policy" aria-selected="false"><span>05</span>Chính sách</button>
+        <button class="tabbtn pp-tab active" type="button" role="tab" data-sub="all" aria-selected="true"><span>01</span>Toàn ngành</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="price" aria-selected="false"><span>02</span>Giá cao su</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="export" aria-selected="false"><span>03</span>Xuất khẩu Việt Nam</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="demand" aria-selected="false"><span>04</span>Cầu Trung Quốc</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="supply" aria-selected="false"><span>05</span>Cung & tồn kho</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="policy" aria-selected="false"><span>06</span>Chính sách</button>
       </div>
-      <div class="pane-subpane pp-pane" id="cs-pp-price" data-sub="price">
-        <header class="pp-head"><div><span class="pp-k">01</span><h2>Giá cao su</h2></div><span class="pp-asof" data-asof="price"></span></header>
+      <div class="pane-subpane pp-pane" id="cs-pp-all" data-sub="all">
+        <header class="pp-head"><div><span class="pp-k">01</span><h2>Toàn ngành</h2></div></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="cs-pp-price" data-sub="price" hidden>
+        <header class="pp-head"><div><span class="pp-k">02</span><h2>Giá cao su</h2></div><span class="pp-asof" data-asof="price"></span></header>
       </div>
       <div class="pane-subpane pp-pane" id="cs-pp-export" data-sub="export" hidden>
-        <header class="pp-head"><div><span class="pp-k">02</span><h2>Xuất khẩu Việt Nam</h2></div><span class="pp-asof" data-asof="export"></span></header>
+        <header class="pp-head"><div><span class="pp-k">03</span><h2>Xuất khẩu Việt Nam</h2></div><span class="pp-asof" data-asof="export"></span></header>
       </div>
       <div class="pane-subpane pp-pane" id="cs-pp-demand" data-sub="demand" hidden>
-        <header class="pp-head"><div><span class="pp-k">03</span><h2>Cầu Trung Quốc</h2><p>Trung Quốc nhập cao su → sản xuất lốp → xuất khẩu lốp, doanh số xe.</p></div><span class="pp-asof" data-asof="demand"></span></header>
+        <header class="pp-head"><div><span class="pp-k">04</span><h2>Cầu Trung Quốc</h2><p>Trung Quốc nhập cao su → sản xuất lốp → xuất khẩu lốp, doanh số xe.</p></div><span class="pp-asof" data-asof="demand"></span></header>
       </div>
       <div class="pane-subpane pp-pane" id="cs-pp-supply" data-sub="supply" hidden>
-        <header class="pp-head"><div><span class="pp-k">04</span><h2>Cung & tồn kho</h2><p>Vườn cây các nước → sản lượng, cân đối cung cầu → tồn kho.</p></div><span class="pp-asof" data-asof="supply"></span></header>
+        <header class="pp-head"><div><span class="pp-k">05</span><h2>Cung & tồn kho</h2><p>Vườn cây các nước → sản lượng, cân đối cung cầu → tồn kho.</p></div><span class="pp-asof" data-asof="supply"></span></header>
       </div>
       <div class="pane-subpane pp-pane" id="cs-pp-policy" data-sub="policy" hidden>
-        <header class="pp-head"><div><span class="pp-k">05</span><h2>Chính sách</h2></div><span class="pp-asof" data-asof="policy"></span></header>
+        <header class="pp-head"><div><span class="pp-k">06</span><h2>Chính sách</h2></div><span class="pp-asof" data-asof="policy"></span></header>
         <div id="rubber-policy"></div>
       </div>
     </section>
@@ -179,7 +183,7 @@
 <script>window.SECTOR_CYCLE_KEY='rubber';window.SECTOR_CYCLE_TAB='mt15';</script>
 <script src="app/sector-cycle.js?v=624f731ce6ba" defer></script>
 <script src="app/sector-journal.js?v=506191d6af8b"></script>
-<script src="app/sector-present-config.js?v=59e7a6ef490a" defer></script>
+<script src="app/sector-present-config.js?v=c20c4005b48a" defer></script>
 <script src="app/sector-present.js?v=e21a56dad8e9" defer></script>
 </body>
 </html>

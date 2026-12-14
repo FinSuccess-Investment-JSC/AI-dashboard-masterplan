@@ -277,8 +277,8 @@ function marketViz() {
 /* ---------- gắn vào trang ---------- */
 function build(pane) {
   const out = [];
-  [['0.1', 'Cao su đi từ vườn cây nào, qua khâu nào, tới ai?', chainViz], ['0.2', 'Vườn cây tạo thêm giá trị từ đâu ngoài mủ?', landViz],
-    ['0.3', 'Những yếu tố nào hình thành giá cao su thế giới?', marketViz]].forEach(([num, q, fn]) => {
+  [['0.1', 'Cao su đi từ vườn cây nào, qua khâu nào, tới ai?', chainViz], ['0.3', 'Vườn cây tạo thêm giá trị từ đâu ngoài mủ?', landViz],
+    ['0.4', 'Những yếu tố nào hình thành giá cao su thế giới?', marketViz]].forEach(([num, q, fn]) => {
     let v; try { v = fn(); } catch (e) { console.error('rubber-chain', num, e); return; }
     const s = el('section', 'ov-sec rc-sec', `<header class="ov-sh"><span class="ov-num">${num}</span><div><h3>${esc(q)}</h3></div></header>`);
     s.dataset.chain = num; s.append(v.card); pane.append(s); out.push(v);
