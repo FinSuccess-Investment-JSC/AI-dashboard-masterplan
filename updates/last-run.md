@@ -1,4 +1,4 @@
-# Lịch cập nhật — 14/12/2026 09:22
+# Lịch cập nhật — 14/12/2026 13:01
 
-- ✅ steel.wi.weekly: Wi 14/12/2026: thép thô VN đến 11/2026 (2.254,9 nghìn tấn), CN đến 10/2026; giá HRC/phế/quặng/than cốc đến 11–13/12; XK thép 11/2026 823 triệu USD
-- Hàng chờ Claude: 195 mục — shipping.policy, construction.disbursement, construction.policy, insurance.market, insurance.policy, retail.market, retail.policy, pharma.market, pharma.policy, power.policy
+- ✅ oil.supply-news: 14/12/2026: tín hiệu chỉ là bài phân tích LNG sinh học/cuộc đua mua LNG, không có mốc mới Dung Quất, Nghi Sơn, FID hay dòng khí đầu; không sửa trang
+- Hàng chờ Claude: 193 mục — shipping.policy, construction.disbursement, construction.policy, insurance.market, insurance.policy, retail.market, retail.policy, pharma.market, pharma.policy, power.policy
