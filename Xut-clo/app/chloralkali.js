@@ -464,6 +464,14 @@ const p4yrs = kind => [...new Set(Object.keys(T[kind] || {}).map(k => k.split('|
 
 /* Ba tab theo sản phẩm; mỗi tab: hàng KPI → thanh luồng → Đầu vào / Sản xuất / Đầu ra (khâu trống tự bỏ). */
 const PIC = {
+  // 14/12/2026: 01 Toàn ngành chỉ dẫn tới chart gốc ở các sub-tab theo sản phẩm (không dời, không nhân bản, không có số mới).
+  all() {
+    const p = $('#xc-pp-all'), G = [
+      ['02', 'p4', 'P4 – Phospho', [['xc-59', 'Công suất phốt pho vàng theo quốc gia', 'Công suất P4 trong nước so với thế giới'], ['xc-52', 'Giá P4 giao ngay Trung Quốc theo tuần', 'Giá P4 tham chiếu'], ['xc-53', 'Xuất khẩu P4 (HS 280470) của Việt Nam theo thị trường', 'Xuất khẩu P4 theo thị trường']]],
+      ['03', 'xut', 'Xút (NaOH)', [['xc-21', 'Công suất thiết kế xút theo nhà máy', 'Công suất xút theo nhà máy'], ['xc-15', 'Giá xút (NaOH) giao ngay Trung Quốc, cuối mỗi quý', 'Giá xút tham chiếu'], ['xc-11', 'Lượng nhập khẩu theo thị trường cung ứng', 'Nhập khẩu xút theo thị trường']]],
+      ['04', 'clo', 'Clo & sản phẩm gốc clo', [['xc-33', 'Công suất thiết kế sản phẩm gốc Clo – Nghi Sơn', 'Công suất thiết kế theo sản phẩm'], ['xc-34', 'Sản lượng sản xuất thực tế theo sản phẩm', 'Sản lượng sản xuất thực tế của HVT']]]];
+    G.forEach(([n, sub, name, items]) => { const h = el('div', 'pp-stage', `<span>${n}</span><h3>${esc(name)}</h3>`); h.id = `mt2-pp-all-${sub}`; p.append(h); items.forEach(([b, t, d]) => xlink(p, sub, `${n} ${name}`, t, d, b)); });
+  },
   policy() { window.XcPolicy?.open(null); },  // 03/12/2026: tab Chính sách do app/xc-policy.js dựng
   p4() {
     const p = $('#xc-pp-p4'), M = D.p4?.monthly || [], lastM = M.at(-1);
@@ -480,7 +488,7 @@ const PIC = {
     stage(p, 'p4', 'in', 'Đầu vào', 'Điện, quặng apatit'); Q.p4Cost(p); Q.tariff(p, true);
     stage(p, 'p4', 'make', 'Sản xuất', 'Lò điện, công suất'); Q.p4Cap(p); Q.nsPhos(p);
     stage(p, 'p4', 'out', 'Đầu ra', 'Giá P4, xuất khẩu, chế biến tiếp'); Q.p4Market(p); Q.p4Export(p); Q.p4Dgc(p);
-    dropEmptyStages(p); finish(p, 1);
+    dropEmptyStages(p); finish(p, 2);
   },
   xut() {
     const p = $('#xc-pp-xut'), ya = years('vn_annual'), y = ya.at(-1), s = rec('vn_annual', y, 'solid'), s0 = rec('vn_annual', String(y - 1), 'solid');
@@ -496,7 +504,7 @@ const PIC = {
     stage(p, 'xut', 'in', 'Đầu vào', 'Điện, muối'); Q.tariff(p); Q.powerIntl(p); Q.salt(p);
     stage(p, 'xut', 'make', 'Sản xuất', 'Nhà máy, sản lượng, Nghi Sơn'); Q.capacity(p); Q.hvtNaoh(p); Q.nghison(p);
     stage(p, 'xut', 'out', 'Đầu ra', 'Giá xút, nhập khẩu cạnh tranh'); Q.naohPrice(p); Q.imports(p);
-    dropEmptyStages(p); finish(p, 2);
+    dropEmptyStages(p); finish(p, 3);
   },
   clo() {
     const p = $('#xc-pp-clo'), tl = (PL.nghison_timeline || []).filter(e => e.date_published && e.planned_date);
@@ -512,7 +520,7 @@ const PIC = {
     stage(p, 'clo', 'in', 'Đầu vào', 'Điện phân muối');
     stage(p, 'clo', 'make', 'Sản xuất', 'Sản phẩm gốc clo'); Q.nsProducts(p);
     stage(p, 'clo', 'out', 'Đầu ra', 'Sản lượng sản xuất thực tế'); Q.cloOutput(p);
-    dropEmptyStages(p); finish(p, 3);
+    dropEmptyStages(p); finish(p, 4);
   }
 };
 const SUB_ALIAS = {'chinh-sach': 'policy', import: 'xut', capacity: 'xut', cost: 'xut', nghison: 'clo'};

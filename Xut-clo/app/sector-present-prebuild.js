@@ -7,7 +7,7 @@
     if (!tabs.length || window.__spPrebuilt) return;
     window.__spPrebuilt = true;
     const href = location.href, cur = tabs.find(b => b.classList.contains('active')) || tabs[0];
-    ['xut', 'clo'].forEach(k => { const b = tabs.find(x => x.dataset.sub === k); if (b && b !== cur) b.click(); });
+    ['p4', 'xut', 'clo'].forEach(k => { const b = tabs.find(x => x.dataset.sub === k); if (b && b !== cur) b.click(); });
     if (cur) cur.click();
     try { history.replaceState(history.state, '', href); } catch (_) {}
   }

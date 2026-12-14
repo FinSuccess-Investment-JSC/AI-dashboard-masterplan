@@ -23,9 +23,9 @@
 <script src="app/chloralkali-news.js?v=19840f2c3e60" defer></script>
 <script src="app/vn-geo.js?v=07f6be6d571b" defer></script>
 <script src="app/chem-flow.js?v=ee65a3ebc0de" defer></script>
-<script src="app/chloralkali-chain.js?v=b118a33aeeb1" defer></script>
+<script src="app/chloralkali-chain.js?v=854a6356b79a" defer></script>
 <script src="app/chloralkali-chains.js?v=bb37f58d42c3" defer></script>
-<script src="app/chloralkali.js?v=19db9c17f2c2" defer></script>
+<script src="app/chloralkali.js?v=7a945acf7f46" defer></script>
 <script src="../data/company-valuation.js?v=428078b912b0" defer></script>
 <script src="app/listed-compare.js?v=b0de580c385a" defer></script>
 <script src="app/sector-companies.js?v=147d8d41e151" defer data-label="hóa chất"></script>
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
 <link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
 <link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
-<script src="app/site-navigation.js?v=f502cb4616e2" data-release="20261214-sector-present-16"></script>
+<script src="app/site-navigation.js?v=f502cb4616e2" data-release="20261214-sector-present-16b"></script>
 <script src="../data/site-nav.js?v=5d24c57ff03e"></script>
 <script src="app/site-sidebar.js?v=772cd97a47f3"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -76,10 +76,12 @@
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
 <link rel="stylesheet" href="app/sector-present.css?v=3f5724d7b2ed">
+<link rel="stylesheet" href="app/sector-present-xc.css?v=ba93d5d71750">
 <script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
-<script src="app/sector-present-prebuild.js?v=7d6b37db25c0" defer></script>
-<script src="app/sector-present-config.js?v=8f5128a0fda5" defer></script>
+<script src="app/sector-present-prebuild.js?v=e026cd49ccd5" defer></script>
+<script src="app/sector-present-config.js?v=d9be9efa8ecd" defer></script>
 <script src="app/sector-present.js?v=e21a56dad8e9" defer></script>
+<script src="app/sector-present-xc.js?v=bcc6230cb43f" defer></script>
 <link rel="stylesheet" href="app/sector-cycle.css?v=9bf138082f4f">
 <link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
 <script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
@@ -118,22 +120,26 @@
     <section class="section">
       <div class="sectionhead"><div><h2 class="sec">Bức tranh ngành</h2></div></div>
       <div class="pp-nav" role="tablist" aria-label="Bức tranh ngành hóa chất">
-        <button class="tabbtn pp-tab active" type="button" role="tab" data-sub="p4" aria-selected="true"><span>01</span>P4 – Phospho</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="xut" aria-selected="false"><span>02</span>Xút (NaOH)</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="clo" aria-selected="false"><span>03</span>Clo & sản phẩm gốc clo</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="policy" aria-selected="false"><span>04</span>Chính sách</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="all" aria-selected="false"><span>01</span>Toàn ngành</button>
+        <button class="tabbtn pp-tab active" type="button" role="tab" data-sub="p4" aria-selected="true"><span>02</span>P4 – Phospho</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="xut" aria-selected="false"><span>03</span>Xút (NaOH)</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="clo" aria-selected="false"><span>04</span>Clo & sản phẩm gốc clo</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="policy" aria-selected="false"><span>05</span>Chính sách</button>
+      </div>
+      <div class="pane-subpane pp-pane" id="xc-pp-all" data-sub="all" hidden>
+        <header class="pp-head"><div><span class="pp-k">01</span><h2>Toàn ngành</h2><p>Lối vào theo dòng sản phẩm: mỗi thẻ dẫn tới chart gốc ở các sub-tab bên cạnh, không nhân bản số liệu.</p></div></header>
       </div>
       <div class="pane-subpane pp-pane" id="xc-pp-p4" data-sub="p4">
-        <header class="pp-head"><div><span class="pp-k">01</span><h2>P4 – Phospho</h2><p>Phốt pho vàng: điện, quặng apatit → lò điện, công suất → giá P4, xuất khẩu, chế biến tiếp.</p></div><span class="pp-asof" data-asof="p4"></span></header>
+        <header class="pp-head"><div><span class="pp-k">02</span><h2>P4 – Phospho</h2><p>Phốt pho vàng: điện, quặng apatit → lò điện, công suất → giá P4, xuất khẩu, chế biến tiếp.</p></div><span class="pp-asof" data-asof="p4"></span></header>
       </div>
       <div class="pane-subpane pp-pane" id="xc-pp-xut" data-sub="xut" hidden>
-        <header class="pp-head"><div><span class="pp-k">02</span><h2>Xút (NaOH)</h2><p>Điện, muối → nhà máy điện phân, sản lượng, dự án Nghi Sơn → nhập khẩu cạnh tranh, giá.</p></div><span class="pp-asof" data-asof="trade"></span></header>
+        <header class="pp-head"><div><span class="pp-k">03</span><h2>Xút (NaOH)</h2><p>Điện, muối → nhà máy điện phân, sản lượng, dự án Nghi Sơn → nhập khẩu cạnh tranh, giá.</p></div><span class="pp-asof" data-asof="trade"></span></header>
       </div>
       <div class="pane-subpane pp-pane" id="xc-pp-clo" data-sub="clo" hidden>
-        <header class="pp-head"><div><span class="pp-k">03</span><h2>Clo & sản phẩm gốc clo</h2><p>Clo sinh cùng xút trong điện phân muối → sản phẩm gốc clo → sản lượng bán ra.</p></div><span class="pp-asof" data-asof="nghison"></span></header>
+        <header class="pp-head"><div><span class="pp-k">04</span><h2>Clo & sản phẩm gốc clo</h2><p>Clo sinh cùng xút trong điện phân muối → sản phẩm gốc clo → sản lượng bán ra.</p></div><span class="pp-asof" data-asof="nghison"></span></header>
       </div>
       <div class="pane-subpane pp-pane" id="xc-pp-policy" data-sub="policy" hidden>
-        <header class="pp-head"><div><span class="pp-k">04</span><h2>Chính sách</h2><p>Điện, muối, quặng apatit, thuế xuất khẩu P4 và Luật Hóa chất: chính sách đánh vào đâu trong chuỗi giá trị.</p></div></header>
+        <header class="pp-head"><div><span class="pp-k">05</span><h2>Chính sách</h2><p>Điện, muối, quặng apatit, thuế xuất khẩu P4 và Luật Hóa chất: chính sách đánh vào đâu trong chuỗi giá trị.</p></div></header>
         <div id="xc-policy" data-policy-layout data-no-fold>
           <nav class="vp-subnav" id="vp-tabs"></nav>
           <div class="vp-tabpane" data-pane="input" id="vp-pane-input"><aside class="vp-toc"></aside><div class="vp-mods">

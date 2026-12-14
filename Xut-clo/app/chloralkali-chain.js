@@ -171,6 +171,9 @@ function build(host) {
   const nodeById = id => CFG.nodes.find(n => n.id === id);
 
   const srcHtml = arr => (arr || []).filter(Boolean).map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>` : esc(s.title)).join(' · ');
+  // 14/12/2026: node có chart gốc trùng tên → thêm link mở chart ở Bức tranh ngành (node khác giữ nguyên).
+  const NODE_CHART = {dien_p4: ['p4', 'xc-56', 'Cơ cấu chi phí sản xuất phốt pho vàng'], p4: ['p4', 'xc-52', 'Giá P4 giao ngay Trung Quốc theo tuần'], p4com: ['p4', 'xc-53', 'Xuất khẩu P4 (HS 280470) của Việt Nam theo thị trường'],
+    muoi: ['xut', 'xc-44', 'Hạn ngạch nhập khẩu muối (toàn nhóm HS 2501)'], dien_ca: ['xut', 'xc-41', 'Giá điện sản xuất theo khung giờ qua các lần điều chỉnh'], dp: ['xut', 'xc-21', 'Công suất thiết kế xút theo nhà máy'], naoh: ['xut', 'xc-15', 'Giá xút (NaOH) giao ngay Trung Quốc, cuối mỗi quý']};
   function showNode(n) {
     if (!n) { detail.hidden = true; return; }
     const ins = CFG.edges.filter(e => e.to === n.id).map(e => nodeById(e.from)).filter(Boolean), outs = CFG.edges.filter(e => e.from === n.id).map(e => nodeById(e.to)).filter(Boolean);
@@ -180,7 +183,7 @@ function build(host) {
       <dl>${ins.length ? `<dt>Đầu vào</dt><dd>${ins.map(x => esc(nm(x))).join(' · ')}</dd>` : ''}${outs.length ? `<dt>Đầu ra</dt><dd>${outs.map(x => esc(nm(x))).join(' · ')}</dd>` : ''}
       ${(n.tickers || []).length ? `<dt>Doanh nghiệp</dt><dd>${n.tickers.map(t => `<b>${t.t}</b> ${t.st === 'proj' ? '(dự án)' : t.st === 'test' ? '(thử nghiệm)' : '(đang vận hành)'}${t.note ? ' — ' + esc(t.note) : ''}`).join('<br>')}</dd>` : ''}
       ${n.kpi ? `<dt>Số liệu</dt><dd>${n.kpi}</dd>` : ''}</dl>
-      ${n.data && n.data.text ? `<p>${esc(n.data.text)}</p>` : ''}${n.data && n.data.src && n.data.src.length ? `<p class="xc-cf-src">Nguồn: ${srcHtml(n.data.src)}</p>` : ''}`;
+      ${NODE_CHART[n.id] ? `<a class="th-link" href="?sub=${NODE_CHART[n.id][0]}#mt2" data-go-sub="${NODE_CHART[n.id][0]}" data-go-block="${NODE_CHART[n.id][1]}"><small>Xem chart ở Bức tranh ngành</small><b>${esc(NODE_CHART[n.id][2])} →</b></a>` : ''}${n.data && n.data.text ? `<p>${esc(n.data.text)}</p>` : ''}${n.data && n.data.src && n.data.src.length ? `<p class="xc-cf-src">Nguồn: ${srcHtml(n.data.src)}</p>` : ''}`;
     detail.hidden = false; detail.querySelector('.xc-cf-x').onclick = () => { api.clear(); detail.hidden = true; };
   }
   function showCo(t) {
