@@ -1,4 +1,4 @@
-Routine Wi 09:00 14/12/2026 — chỉ xử lý được nhóm Thép (steel.wi.monthly, steel.wi.weekly): SLSX thép thô VN 11/2026 = 2.254,9 nghìn tấn; XK sắt thép 11/2026 = 823 triệu USD; giá phế 393 USD/t (11/12), quặng 638,5 CNY/t.
-CHƯA làm (còn trong hàng chờ B, ~38 mục): BĐS, Dệt may, Cảng, Nông nghiệp, Thủy sản, Vận tải biển, Xây dựng, Bảo hiểm, Bán lẻ, Dược, Hóa chất kiềm, Bank, steel.wi.daily — mỗi lượt gọi Wi trả hàng trăm KB nên một phiên không đủ.
-Hook wi_capture ghi vào clone GitHub của phiên (không phải ~/work), đã chép tay vào ~/work.
-Test nền vẫn 10–11 lỗi sẵn có, không do lượt này. Chưa kiểm giao diện bằng trình duyệt.
+Routine tài liệu 14/12/2026 13:00 — chỉ xử lý được 2 mục D/C trong tổng 156 mục chờ.
+Đóng không sửa trang: oil.price-policy, oil.supply-news (watcher báo nhầm, chưa có văn bản/mốc mới).
+Chưa làm: power.calendar, construction.prices, insurance/retail.hot-topics, steel.policy và các mục còn lại (cần mở nguồn web từng mục).
+Chưa kiểm giao diện bằng trình duyệt.
