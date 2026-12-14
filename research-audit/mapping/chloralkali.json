@@ -1,0 +1,435 @@
+{
+ "schema": "indicator-mapping/1",
+ "chloralkali": {
+  "page": "Xut-clo",
+  "cycle_key": "chloralkali",
+  "indicators": [
+   {
+    "cycle_indicator": "naoh_cn_spot",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "xc-15-host",
+    "source_block_id": "xc-15",
+    "tab": "mt2",
+    "sub": "xut",
+    "dynamic": true,
+    "dataset_id": "data/chloralkali/naoh-price.json (XC_DATA.naoh) == data/raw/cycle/chloralkali/series/naoh_cn_spot.json (24 điểm cuối quý 2018-2023 khớp; Q1/2024 lệch 782 vs 852)",
+    "transformation": "giá cuối kỳ -> tháng, tổng 3 tháng yoy (yoy3m), lag 1 tháng; chart phụ xc-16 (tuần)",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": 1,
+    "role": "leading",
+    "status": "actual",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "giá xút TQ kéo giá bán nội địa CSV/HVT -> doanh thu, biên"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.8824,
+      "n": 25,
+      "ci95": [
+       0.3746,
+       0.957
+      ],
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "ref": "validation.items[indicator=naoh_cn_spot,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 1,
+      "corr": 0.935,
+      "n": 25,
+      "ci95": [
+       0.0882,
+       0.9861
+      ],
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "ref": "validation.items[indicator=naoh_cn_spot,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 1,
+      "corr": 0.823,
+      "n": 25,
+      "ci95": [
+       0.0606,
+       0.9732
+      ],
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "ref": "validation.items[indicator=naoh_cn_spot,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "Giá xút khu vực là động lực giá bán xút nội địa; pha chu kỳ lấy từ chuỗi này.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/chloralkali.py",
+      "ref": "CONFIG['indicators'][id=naoh_cn_spot]"
+     }
+    ],
+    "limitations": [
+     "Pha GIÁ, không phải sản lượng",
+     "rổ 3 mã, DGC chi phối LNST (supported chủ yếu do một giai đoạn 2021Q2-2023Q1)",
+     "không có nồng độ",
+     "17/25 điểm quý ghi ngày mùng 1"
+    ]
+   },
+   {
+    "cycle_indicator": "p4_cn_spot",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "xc-51-host",
+    "source_block_id": "xc-51",
+    "tab": "mt2",
+    "sub": "p4",
+    "dynamic": true,
+    "dataset_id": "data/chloralkali/p4-price.json == series/p4_cn_spot.json",
+    "transformation": "giá cuối kỳ -> tháng, yoy3m; kiểm định lag 2-3 tháng (role đã đổi coincident -> leading theo bằng chứng)",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": 1,
+    "role": "leading",
+    "status": "actual",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "giá P4 -> biên và LNST DGC"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 2,
+      "corr": 0.8832,
+      "n": 25,
+      "ci95": [
+       0.372,
+       0.9603
+      ],
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "ref": "validation.items[indicator=p4_cn_spot,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 2,
+      "corr": 0.9235,
+      "n": 25,
+      "ci95": [
+       0.1814,
+       0.9823
+      ],
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "ref": "validation.items[indicator=p4_cn_spot,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 3,
+      "corr": 0.7887,
+      "n": 25,
+      "ci95": [
+       0.1341,
+       0.935
+      ],
+      "p_adj": 0.0,
+      "verdict": "supported",
+      "ref": "validation.items[indicator=p4_cn_spot,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "P4 là sản phẩm chính của DGC; chỉ báo riêng DGC, không điều khiển pha.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/chloralkali.py",
+      "ref": "CONFIG['indicators'][id=p4_cn_spot]"
+     }
+    ],
+    "limitations": [
+     "tương quan yoy3m với xút ~0,71 nên không tách được",
+     "Q1/2024 quý 24.260 vs tháng 22.660"
+    ]
+   },
+   {
+    "cycle_indicator": "iip_mfg",
+    "industry_driver": "d_demand",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "dataset_id": "data/raw/cycle/chloralkali/series/iip_mfg.json (NSO)",
+    "transformation": "level (đã là yoy)",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "role": "coincident",
+    "status": "actual",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "cầu công nghiệp chung -> sản lượng xút"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.2397,
+      "n": 27,
+      "ci95": [
+       0.0345,
+       0.5744
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=iip_mfg,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 0,
+      "corr": 0.1287,
+      "n": 27,
+      "ci95": [
+       -0.1899,
+       0.5176
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=iip_mfg,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": 0.1922,
+      "n": 27,
+      "ci95": [
+       -0.1484,
+       0.6191
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=iip_mfg,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "Cầu công nghiệp chế biến chế tạo.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/chloralkali.py",
+      "ref": "CONFIG['indicators'][id=iip_mfg]"
+     }
+    ],
+    "limitations": [
+     "IIP toàn CBCT, không đặc thù xút",
+     "weak"
+    ],
+    "no_source_chart_reason": "Bức tranh ngành chưa có chart IIP (XC-10); dữ liệu IIP chỉ nạp cho nhánh chu kỳ. Chưa thêm chart vì cần dựng chart mới và dữ liệu gốc ở dạng chuỗi tháng chưa nạp vào XC_DATA."
+   },
+   {
+    "cycle_indicator": "iip_textile",
+    "industry_driver": "d_demand",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "dataset_id": "data/raw/cycle/chloralkali/series/iip_textile.json (NSO)",
+    "transformation": "level (đã là yoy)",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "role": "coincident",
+    "status": "actual",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "dệt nhuộm -> cầu xút"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 3,
+      "corr": 0.0638,
+      "n": 27,
+      "ci95": [
+       -0.3343,
+       0.4628
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=iip_textile,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 3,
+      "corr": 0.0186,
+      "n": 27,
+      "ci95": [
+       -0.3515,
+       0.3768
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=iip_textile,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 3,
+      "corr": 0.0234,
+      "n": 27,
+      "ci95": [
+       -0.3362,
+       0.4385
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=iip_textile,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "Dệt nhuộm là nhóm dùng xút lớn.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/chloralkali.py",
+      "ref": "CONFIG['indicators'][id=iip_textile]"
+     }
+    ],
+    "limitations": [
+     "weak, lag chạm biên",
+     "liên hệ dệt -> xút chưa có bằng chứng"
+    ],
+    "no_source_chart_reason": "Như iip_mfg."
+   },
+   {
+    "cycle_indicator": "naoh_import_vn",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "xc-11-host",
+    "source_block_id": "xc-11",
+    "tab": "mt2",
+    "sub": "xut",
+    "dynamic": true,
+    "dataset_id": "data/chloralkali-data.json#trade.vn_monthly (+ xc-13: trade.vn_annual) == series/naoh_import_vn.json",
+    "transformation": "tổng 281511 + 281512 (chưa quy 100%) -> yoy3m; chart tách hai mã",
+    "freq": "M",
+    "known_lag_days": 90,
+    "expected_sign": 1,
+    "role": "coincident",
+    "status": "partial",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "nhập khẩu = cầu nội địa trừ nguồn trong nước"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.4581,
+      "n": 16,
+      "ci95": [
+       -0.194,
+       0.8192
+      ],
+      "p_adj": 0.95576,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=naoh_import_vn,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 1,
+      "corr": 0.5084,
+      "n": 16,
+      "ci95": [
+       -0.0398,
+       0.8003
+      ],
+      "p_adj": 0.91665,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=naoh_import_vn,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 1,
+      "corr": 0.4967,
+      "n": 16,
+      "ci95": [
+       -0.0199,
+       0.8467
+      ],
+      "p_adj": 0.4797,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=naoh_import_vn,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "Lượng nhập phản ánh cầu nội địa.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/chloralkali.py",
+      "ref": "CONFIG['indicators'][id=naoh_import_vn]"
+     }
+    ],
+    "limitations": [
+     "dừng 2023-12",
+     "xút rắn + dung dịch cộng thẳng",
+     "tổng tháng 2019-2020 lệch số năm +5,7%/+4,9%",
+     "n<24, small_sample"
+    ]
+   },
+   {
+    "cycle_indicator": "evn_tariff",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "xc-41-host",
+    "source_block_id": "xc-41",
+    "tab": "mt2",
+    "sub": "xut",
+    "dynamic": true,
+    "dataset_id": "data/chloralkali/inputs.json#tariffs (7 QĐ gồm QĐ 2892) vs series/evn_avg_tariff.json (6 bước đã xác minh)",
+    "transformation": "bậc thang, forward-fill tháng, yoy",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": -1,
+    "role": "coincident",
+    "status": "proxy",
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "điện ~50% giá thành xút -> biên gộp"
+    },
+    "backtest": [
+     {
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": -0.3603,
+      "n": 27,
+      "ci95": [
+       -0.6617,
+       -0.0187
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=evn_tariff,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "Điện là chi phí lớn nhất của xút (và P4).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/chloralkali.py",
+      "ref": "CONFIG['indicators'][id=evn_tariff]"
+     }
+    ],
+    "limitations": [
+     "giá điện bình quân bán lẻ, không phải 110 kV",
+     "chỉ 6 bước",
+     "QĐ 2892 (2.159,9) chưa vào chu kỳ vs chart 2.204,07 là bậc 2025",
+     "CONFLICT role: series gốc ghi lagging, config coincident (kiểm định tốt nhất lag 0)"
+    ]
+   }
+  ]
+ }
+}

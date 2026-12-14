@@ -8,7 +8,7 @@ window.SECTOR_OUTLOOK = {sub: 'Ba biến quyết định các quý tới', src: 
   {t: 'Giá khí và giá dầu đầu vào', nums: [{lab: 'Dầu Brent'}, {lab: 'Khí châu Âu (TTF)'}],
    imp: 'Khí là nguyên liệu chính để sản xuất urê; giá khí của nhà máy trong nước tính theo công thức gắn với giá dầu, nên dầu tăng làm giá vốn urê tăng.',
    next: 'giá Brent; giá khí bình quân trong BCTC quý tới', link: '?sub=gas#mt2', lab: 'Bức tranh ngành › Nguồn khí'},
-  {t: 'Giá DAP, kali và sản lượng NPK', nums: [{lab: 'DAP'}, {lab: 'Kali clorua'}, {lab: 'Sản lượng NPK 10 tháng'}],
+  {t: 'Giá DAP, kali và sản lượng NPK', nums: [{lab: 'DAP'}, {lab: 'Kali clorua'}, {lab: 'Sản lượng NPK'}],
    imp: 'DAP và kali là nguyên liệu phối trộn NPK; giá nguyên liệu tăng mà giá NPK chưa tăng kịp thì biên của doanh nghiệp NPK thu hẹp.',
    next: 'giá DAP, kali tháng tới; sản lượng NPK (NSO)', link: '?sub=npk#mt2', lab: 'Bức tranh ngành › NPK & kali'},
 ]};

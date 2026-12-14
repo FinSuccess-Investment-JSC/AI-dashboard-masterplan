@@ -1,0 +1,466 @@
+{
+ "schema": "indicator-mapping/1",
+ "livestock": {
+  "page": "Chan-nuoi",
+  "cycle_json": "data/cycle/livestock.json",
+  "mode": "cycle",
+  "indicators": [
+   {
+    "cycle_indicator": "hog_price",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": 1,
+    "role": "coincident",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chHog",
+    "source_block_id": "cn-10",
+    "source_tab": "mt2",
+    "dataset_id": "cycle: data/raw/cycle/livestock/series/hog_price.json (origin data/raw/public/cmd-prices.json items.hog); chart: data/livestock-public-data.json#hog_monthly_wi (origin data/agri-public-data.json blocks.commodity.series.hog)",
+    "transformation": "cycle: bình quân các điểm giá có trong tháng (từ 2023-08; trước đó 1 điểm cuối tháng) -> YoY 3 tháng; chart: giá phiên cuối tháng, vẽ mức + BQ 12 tháng + mùa vụ",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "giá bán heo -> doanh thu mảng heo, biên gộp 4 mã (DBC, BAF, MML, HAG)"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 4,
+      "corr": 0.5804,
+      "n": 27,
+      "p_adj": 0.69146,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[0]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.115,
+      "n": 24,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[1]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.4857,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[2]"
+     }
+    ],
+    "rationale": "Giá heo hơi là giá bán trực tiếp; cầu kém co giãn nên cung quyết định giá. Vai trò điều khiển pha là giả thuyết, chưa được kiểm định ủng hộ.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/livestock.py",
+      "line": 114
+     }
+    ],
+    "limitations": [
+     "CONFLICT định nghĩa: chart (cuối tháng) và chu kỳ (bình quân) lệch từ 2023-08 (kiểm 107 tháng chung: 76 tháng khác giá trị; 2026-10: 50,678 vs 44,5; 2026-11: 49,911 vs 54,333); chưa chọn định nghĩa chuẩn",
+     "cmd-prices: 2-5 điểm/tháng đến 2025, 29 điểm ở 2026-10 nên độ làm mượt khác nhau giữa năm",
+     "mọi kiểm định weak (p_adj 0,69-1,0), n = 24-27 quý; HAG chi phối rổ LNST"
+    ]
+   },
+   {
+    "cycle_indicator": "hog_feed_ratio",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": 1,
+    "role": "coincident",
+    "industry_driver": "d_margin",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_tab": null,
+    "dataset_id": "data/raw/cycle/livestock/series/hog_feed_ratio.json (tính từ hog_price, Pink Sheet ngô + khô đậu, USDVND)",
+    "transformation": "hog_price / [(0,6 ngô + 0,4 khô đậu) x USDVND / 1e6], mức",
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "chênh giá heo / chi phí thức ăn -> biên gộp người nuôi"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": 0.644,
+      "n": 26,
+      "p_adj": 0.43275,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[3]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.0539,
+      "n": 24,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[4]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.4377,
+      "n": 27,
+      "p_adj": 0.3304,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[5]"
+     }
+    ],
+    "rationale": "Proxy biên người nuôi; tỷ trọng 60/40 là giả định quy ước.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/livestock.py",
+      "line": 120
+     }
+    ],
+    "limitations": [
+     "KHÔNG có chart gốc: cn-h10 (chHogFeed) dùng chỉ số T1/2023 = 100 của đơn giá nhập khẩu Hải quan (khác Pink Sheet) nên không truy ra chuỗi",
+     "thừa hưởng lệch định nghĩa giá heo trước/sau 2023-08",
+     "mọi kiểm định weak"
+    ],
+    "no_source_chart_reason": "Chỉ báo tính (proxy 60/40) không có chart gốc cùng định nghĩa trong Chan-nuoi/index.html; không ép gắn chart gần giống."
+   },
+   {
+    "cycle_indicator": "feed_cost_vnd",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": -1,
+    "role": "leading",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_tab": null,
+    "dataset_id": "data/raw/cycle/livestock/series/feed_cost_vnd.json (tính từ Pink Sheet ngô, khô đậu, USDVND)",
+    "transformation": "(0,6 ngô + 0,4 khô đậu) x USDVND / 1e6 -> YoY 3 tháng",
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "chi phí thức ăn (60-70% giá thành) -> biên gộp"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.0606,
+      "n": 23,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "ref": "data/cycle/livestock.json#validation.items[6]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 1,
+      "corr": -0.3484,
+      "n": 20,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[7]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 0,
+      "corr": -0.8474,
+      "n": 23,
+      "p_adj": 0.0,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[8]"
+     }
+    ],
+    "rationale": "Chi phí thức ăn nén biên gộp, trễ 0-1 quý theo kiểm định; ghi vai trò leading là giả thuyết.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/livestock.py",
+      "line": 126
+     }
+    ],
+    "limitations": [
+     "KHÔNG có chart gốc cho chỉ số 60/40 (cn-h2 vẽ ngô và khô đậu USD/tấn riêng, cn-f3 đơn giá nhập khẩu)",
+     "kiểm định supported chỉ ở gm_chg (n = 23 quý, mẫu nhỏ); revenue_yoy dấu ngược kỳ vọng"
+    ],
+    "no_source_chart_reason": "Chỉ báo tính (proxy 60/40) không có chart gốc cùng định nghĩa trong Chan-nuoi/index.html; không ép gắn chart gần giống."
+   },
+   {
+    "cycle_indicator": "maize_usd",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": -1,
+    "role": "leading",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chGrain",
+    "source_block_id": "cn-h2",
+    "source_tab": "mt2",
+    "dataset_id": "data/livestock-public-data.json#pinksheet.series.maize (origin data/raw/public/pinksheet-feed.json)",
+    "transformation": "giá tháng USD/tấn -> YoY 3 tháng",
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "giá ngô nhập -> giá thành thức ăn -> biên gộp"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.0204,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "ref": "data/cycle/livestock.json#validation.items[9]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.3235,
+      "n": 24,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[10]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 1,
+      "corr": -0.7373,
+      "n": 27,
+      "p_adj": 0.0,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[11]"
+     }
+    ],
+    "rationale": "Ngô là nguyên liệu năng lượng chính của thức ăn heo.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/livestock.py",
+      "line": 132
+     }
+    ],
+    "limitations": [
+     "kiểm định supported ở gm_chg (lag 1, corr -0,74, n 27); revenue_yoy dấu ngược kỳ vọng"
+    ]
+   },
+   {
+    "cycle_indicator": "soymeal_usd",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": -1,
+    "role": "leading",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chGrain",
+    "source_block_id": "cn-h2",
+    "source_tab": "mt2",
+    "dataset_id": "data/livestock-public-data.json#pinksheet.series.soymeal (origin data/raw/public/pinksheet-feed.json)",
+    "transformation": "giá tháng USD/tấn -> YoY 3 tháng",
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "giá khô đậu nhập -> giá thành thức ăn -> biên gộp"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": 0.0314,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[12]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.3116,
+      "n": 24,
+      "p_adj": 0.90064,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[13]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 0,
+      "corr": -0.768,
+      "n": 27,
+      "p_adj": 0.00017,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[14]"
+     }
+    ],
+    "rationale": "Khô đậu là nguyên liệu đạm chính của thức ăn heo.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/livestock.py",
+      "line": 138
+     }
+    ],
+    "limitations": [
+     "KPI đầu trang trước đây dùng IMF/FRED (T10/2026 488,26 vs Pink Sheet 453); đã chuyển KPI sang Pink Sheet 11/12/2026, header ticker commodity vẫn dùng AGRI_PUBLIC (handoff)",
+     "kiểm định supported ở gm_chg (corr -0,77, n 27)"
+    ]
+   },
+   {
+    "cycle_indicator": "herd_pig_yoy",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": -1,
+    "role": "leading",
+    "industry_driver": "d_supply",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chHerd",
+    "source_block_id": "cn-21h",
+    "source_tab": "mt2",
+    "dataset_id": "data/livestock-public-data.json#evidence.observations (indicator herd_pig_yoy, NSO)",
+    "transformation": "% so cùng kỳ của tổng đàn (NSO ước tính), mức",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy|gm_chg",
+     "channel": "đàn tăng -> dư cung -> giá heo giảm sau 6-10 tháng -> doanh thu, biên"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "insufficient",
+      "lag_m": 5,
+      "corr": 0.0312,
+      "n": 6,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "ref": "data/cycle/livestock.json#validation.items[15]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "corr": -0.0802,
+      "n": 5,
+      "p_adj": null,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[16]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "corr": 0.154,
+      "n": 5,
+      "p_adj": null,
+      "direction_ok": false,
+      "ref": "data/cycle/livestock.json#validation.items[17]"
+     }
+    ],
+    "rationale": "Tăng đàn báo hiệu dư cung giá heo; chuỗi quá ngắn để kiểm định.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/livestock.py",
+      "line": 144
+     }
+    ],
+    "limitations": [
+     "chỉ 20/22 tháng từ 2025-01, thiếu 2025-09 và 2025-12 (NSO không công bố), không nội suy",
+     "verdict insufficient (n = 5-6 quý)"
+    ]
+   },
+   {
+    "cycle_indicator": "feed_output",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "role": "coincident",
+    "industry_driver": "d_supply",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chFeed",
+    "source_block_id": "cn-11",
+    "source_tab": "mt2",
+    "dataset_id": "data/livestock-public-data.json#feed_output (origin data/agri-public-data.json macro.feed, NSO)",
+    "transformation": "sản lượng tháng nghìn tấn -> YoY 3 tháng (mùa vụ)",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "cầu thức ăn gia súc phản ánh quy mô đàn thực -> doanh thu mảng thức ăn"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.002,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "ref": "data/cycle/livestock.json#validation.items[18]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": 0.3357,
+      "n": 24,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/livestock.json#validation.items[19]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": -0.1002,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "ref": "data/cycle/livestock.json#validation.items[20]"
+     }
+    ],
+    "rationale": "Đồng thời với quy mô đàn; một số tháng NSO gộp (T1-T2) để trống.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/livestock.py",
+      "line": 151
+     }
+    ],
+    "limitations": [
+     "mọi kiểm định weak, dấu ngược kỳ vọng ở revenue_yoy và gm_chg"
+    ]
+   }
+  ],
+  "drivers_without_indicator": [
+   "d_earn"
+  ],
+  "charts_without_indicator": [
+   "cn-22h xuất chuồng (chPigOut)",
+   "cn-30/31/32 nhập khẩu thịt heo HS 0203",
+   "cn-41 ASF (chAsf)",
+   "cn-h7 độ rộng tỉnh (chBreadth)",
+   "cn-h1 giá heo ba miền theo ngày (nguồn Báo Hà Tĩnh, khác Wi)",
+   "cn-24 gia cầm (protein thay thế)",
+   "cn-h10 chHogFeed (chỉ số đơn giá nhập khẩu Hải quan)"
+  ],
+  "note": "verdict/lag/p_adj sao chép từ validation.items, không tính lại. source_chart đã ghi vào scripts/cycle_configs/livestock.py và data/cycle/livestock.json; id kiểm tồn tại trong Chan-nuoi/index.html (data-block-id cn-10, cn-h2, cn-11, cn-21h, cn-f1 và div chHog, chGrain, chFeed, chHerd, chHerdF)."
+ }
+}

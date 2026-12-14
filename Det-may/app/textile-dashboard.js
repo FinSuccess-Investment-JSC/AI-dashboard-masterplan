@@ -20,6 +20,8 @@ const S=k=>macro[k]?.records||[],P=k=>com[k]?.records||[];
 // Month-end key so daily commodity points and month-start macro points share one axis.
 const ym=d=>d.slice(0,7);
 const byMonth=rs=>{const m={};rs.forEach(r=>{m[ym(r.date)]=r});return m};
+// Tỷ trọng Mỹ trong kim ngạch xuất khẩu dệt may: 12 tháng gần nhất có đủ cả hai chuỗi (Hải quan), tính từ dữ liệu.
+const usShare12=()=>{const t=S('exp_textile'),u=byMonth(S('exp_textile_us'));let a=0,b=0,n=0,last=null;for(let i=t.length-1;i>=0&&n<12;i--){const x=u[ym(t[i].date)];if(!x)continue;a+=x.value;b+=t[i].value;n++;if(!last)last=t[i].date}return n===12&&b>0?{pct:a/b*100,to:last}:null};
 const yoyAt=(rs,r)=>{if(!r)return null;const p=rs.find(x=>x.date.slice(0,7)===String(Number(r.date.slice(0,4))-1)+r.date.slice(4,7));return p&&p.value?(r.value/p.value-1)*100:null};
 
 // ---------- 1. Value chain (Tổng quan) ----------
@@ -103,17 +105,18 @@ if(us.length&&exp.length&&document.getElementById('chExportMkt')){
  legend('chExportMkt',[['Mỹ',C.navy],['Nhật Bản',C.gold],['Hàn Quốc',C.teal],['Trung Quốc',C.red],['Khác (EU, Canada, Anh…)',C.grey]]);
  fillTable('tbl-export-mkt',['Tháng','Mỹ','Nhật Bản','Hàn Quốc','Trung Quốc','Khác','Tỷ trọng Mỹ'],us.slice().reverse().map(r=>{const t=em[ym(r.date)],j=v(jm,r),k=v(km,r),c=v(cm,r);return [mon(r.date),nf(r.value,0),nf(j,0),nf(k,0),nf(c,0),t&&j!=null&&k!=null&&c!=null?nf(t.value-r.value-j-k-c,0):'—',t?nf(r.value/t.value*100,1)+'%':'—']}));
  sourceLine('chExportMkt',[SRC.customs],mon(us.at(-1).date),'Hàng dệt, may sang Hoa Kỳ, Nhật Bản, Hàn Quốc, Trung Quốc; "khác" = tổng trừ bốn nước. Nguồn chỉ có số theo tháng cho các nước này; EU, Canada, Anh có số theo năm ở tab XK & thuế quan.');
- insight('chExportMkt','Mỹ chiếm khoảng một nửa kim ngạch nên thuế Mỹ quyết định nhịp ngành. Tỷ trọng Mỹ tăng trước các mốc thuế (giao hàng sớm) rồi giảm sau; theo dõi tỷ trọng Mỹ sau 24/07/2026 khi thuế Mục 301 12,5% có hiệu lực.');
+ {const sh=usShare12();insight('chExportMkt',(sh?'Mỹ chiếm '+nf(sh.pct,0)+'% kim ngạch (12 tháng đến '+mon(sh.to)+'), nên thuế Mỹ tác động lớn nhất tới nhịp ngành. ':'')+'Tỷ trọng Mỹ tăng trước các mốc thuế (giao hàng sớm) rồi giảm sau; theo dõi tỷ trọng Mỹ sau 24/07/2026 khi thuế Mục 301 12,5% có hiệu lực.')}
 }
 // Sản lượng quần áo & IIP
 const gar=S('garments'),iipA=S('iip_apparel');
 if(gar.length&&document.getElementById('chGarment')){
  const rs=gar.slice(-36),im=byMonth(iipA);
- barLineChart('chGarment',{categories:rs.map(r=>mon(r.date)),series:[{name:'Quần áo mặc thường (triệu cái)',color:C.teal,values:rs.map(r=>r.value)},{name:'IIP trang phục YoY (%) ×10',color:C.plum,kind:'line',values:rs.map(r=>im[ym(r.date)]?im[ym(r.date)].value*10:null)}],unit:'',digits:0,height:260,rotateLabels:true});
- legend('chGarment',[['Quần áo (triệu cái)',C.teal],['IIP trang phục YoY ×10',C.plum]]);
+ barLineChart('chGarment',{categories:rs.map(r=>mon(r.date)),series:[{name:'Quần áo mặc thường (triệu cái)',color:C.teal,values:rs.map(r=>r.value)},{name:'IIP trang phục YoY (%) ×10 (số thật: ÷10, xem bảng)',color:C.plum,kind:'line',values:rs.map(r=>im[ym(r.date)]?im[ym(r.date)].value*10:null)}],unit:'',digits:0,height:260,rotateLabels:true});
+ legend('chGarment',[['Quần áo (triệu cái)',C.teal],['IIP trang phục YoY ×10 (số thật: ÷10, xem bảng)',C.plum]]);
  fillTable('tbl-garment',['Tháng','Quần áo (triệu cái)','IIP trang phục YoY (%)'],gar.slice().reverse().map(r=>[mon(r.date),nf(r.value,1),nf(im[ym(r.date)]?.value,2)]));
- sourceLine('chGarment',[SRC.nso],mon(gar.at(-1).date),'Sản lượng quần áo mặc thường và IIP sản xuất trang phục so cùng kỳ. IIP nhân 10 để cùng trục.');
- insight('chGarment','Sản lượng đo việc làm của nhà máy, xuất khẩu đo doanh thu: sản lượng tăng nhanh hơn kim ngạch nghĩa là đơn giá gia công đang giảm hoặc chuyển sang hàng đơn giản.');
+ sourceLine('chGarment',[SRC.nso],mon(gar.at(-1).date),'Sản lượng quần áo mặc thường và IIP sản xuất trang phục so cùng kỳ. IIP nhân 10 để cùng trục: giá trị hiển thị trên trục và tooltip là số đã nhân 10, số thật ở bảng dữ liệu.');
+ {const la=gar.at(-1),ex=S('exp_textile').find(x=>ym(x.date)===ym(la.date)),gy=yoyAt(gar,la),ey=ex?yoyAt(S('exp_textile'),ex):null;
+ insight('chGarment','Sản lượng quần áo '+mon(la.date)+' '+signed(gy,1)+'% so cùng kỳ'+(ey!=null?', kim ngạch xuất khẩu dệt may '+signed(ey,1)+'%':'')+'. Hai chuỗi từng lệch lớn: 2023 sản lượng +28,5% khi kim ngạch −11,4% (nghi gãy chuỗi gốc NSO). Kiểm định ở tab Chu kỳ ngành cho dấu ngược với doanh thu, LNST nên không dùng sản lượng này làm tín hiệu.')}
 }
 // Nhập khẩu nguyên liệu: chart giá trị + tăng trưởng nằm ở app/textile-inputs.js (Đầu vào 3.1, lịch sử từ 2015, lọc 1Y–ALL).
 // Sợi
@@ -138,12 +141,13 @@ if(fn.length&&document.getElementById('chFabric')){
  fillTable('tbl-fabric',['Tháng','Vải tự nhiên','Vải tổng hợp','IIP dệt YoY (%)'],fn.slice().reverse().map(r=>[mon(r.date),nf(r.value,1),nf(sm[ym(r.date)]?.value,1),nf(im[ym(r.date)]?.value,2)]));
 }
 // Giá
-const cot=P('cotton_ice');
+// Chuỗi bông: file công khai chỉ từ 2023-01; phần trước đó lấy từ cùng chuỗi IMF Cotlook A trong dữ liệu Chu kỳ (2015-01+), không thay số từ 2023.
+const cot=(()=>{const base=P('cotton_ice'),cy=window.SECTOR_CYCLE?.textile?.indicators?.find(i=>i.id==='cotton_price')?.rows||[];if(!base.length)return base;const f=ym(base[0].date);return cy.filter(r=>r.p<f&&Number.isFinite(r.v)).map(r=>({date:r.p+'-01',value:r.v})).concat(base)})();
 if(cot.length&&document.getElementById('chCotton')){
  const rs=cot;
  barLineChart('chCotton',{categories:rs.map(r=>mon(r.date)),series:[{name:'Bông Cotlook A',color:C.teal,kind:'line',values:rs.map(r=>r.value)}],unit:'US cent/lb',digits:2,height:260,zeroBase:false,rotateLabels:true});
  fillTable('tbl-cotton',['Kỳ','US cent/lb','So cùng kỳ'],rs.slice().reverse().map(r=>[short(r.date),nf(r.value,2),signed(yoyAt(rs,r),1)+'%']));
- sourceLine('chCotton',[SRC.ice],short(cot.at(-1).date),'Bông Cotlook A Index (IMF Primary Commodity Prices, FRED PCOTTINDUSDM), bình quân tháng, US cent/lb. Khác giá hợp đồng ICE Cotton No.2.');
+ sourceLine('chCotton',[SRC.ice],short(cot.at(-1).date),'Bông Cotlook A Index (IMF Primary Commodity Prices, FRED PCOTTINDUSDM), bình quân tháng, US cent/lb, từ 2015. Khác giá hợp đồng ICE Cotton No.2 (không phải “bông ICE”).');
  insight('chCotton','Bông là chi phí lớn nhất của sợi cotton, nên giá bông là biến số trực tiếp của ADS và các nhà sợi bông. Với nhà may, bông chỉ ảnh hưởng gián tiếp qua giá vải và thường được chuyển sang nhãn hàng ở đơn FOB.');
 }
 const yc=P('yarn_cn'),cc=P('cotton_cn');
@@ -182,7 +186,8 @@ if(ur.length&&document.getElementById('chUsRetail')){
  legend('chUsRetail',[['Bán lẻ quần áo, phụ kiện (tỷ USD)',C.navy],['So cùng kỳ (%)',C.plum]]);
  fillTable('tbl-us-retail',['Tháng','Tỷ USD','So cùng kỳ (%)'],ur.slice().reverse().map(r=>[mon(r.date),nf(r.value,2),nf(ymap[ym(r.date)]?.value,2)]));
  sourceLine('chUsRetail',[SRC.census],mon(ur.at(-1).date),'Doanh thu bán lẻ nhóm quần áo và phụ kiện của Mỹ (chỉ tiêu 652, so cùng kỳ 348). Giá trị danh nghĩa, gồm cả lạm phát giá quần áo.');
- insight('chUsRetail','Bán lẻ quần áo Mỹ là cầu cuối cùng của khoảng một nửa kim ngạch dệt may Việt Nam. Tăng trưởng dương và ổn định giúp nhãn hàng giải phóng tồn kho rồi đặt đơn mới sau 1–2 quý.');
+ {const sh=usShare12(),la=ur.at(-1),yy=ymap[ym(la.date)]?.value;
+ insight('chUsRetail',(sh?'Mỹ chiếm '+nf(sh.pct,0)+'% kim ngạch dệt may Việt Nam (12 tháng đến '+mon(sh.to)+'); ':'')+'bán lẻ quần áo Mỹ '+mon(la.date)+(yy!=null?' '+signed(yy,1)+'% so cùng kỳ':'')+'. Độ liên hệ với doanh thu, LNST doanh nghiệp niêm yết xem ở tab Chu kỳ ngành.')}
 }
 // ---------- Document figures (data/textile/*.json, mirrored in the HTML tables) ----------
 // US apparel import shares 2025 (OTEXA via Apparel Resources)
@@ -196,13 +201,14 @@ if(document.getElementById('chUsShare')){
  sourceLine('chUsShare',[['OTEXA','https://www.trade.gov/otexa-import-data'],['Just-Style 2019–21','https://www.just-style.com/features/analysis-china-market-share-of-us-apparel-imports-rises-after-four-year-lull/'],['Apparel Resources 2025','https://apparelresources.com/business-news/trade-business-news/bangladesh-raises-us-apparel-market-share-10-53-chinas-exports-decline/'],['TBS 07/10/2026 (OTEXA 8T/2026)','https://www.tbsnews.net/economy/bangladesh-outperforms-rivals-us-apparel-imports-fall-scope-gains-remains-1565601'],['Vinatex Q4/2026 (OTEXA 8T/2026)','https://vinatex.com.vn/cap-nhat-thi-truong-det-may-quy-iv-2026-va-mot-so-chi-dau-cho-nam-2027/']],'8T/2026','2019–2021 theo Just-Style (có thể tính theo lượng); 2024 là 10 tháng đầu năm (Bangladesh: cả năm); 2025 cả năm theo giá trị; 5T/2026 theo OTEXA. Thiếu 2022–2023. Các năm khác cơ sở tính nên chỉ đọc xu hướng.');
  insight('chUsShare','Trung Quốc mất khoảng 30 điểm % thị phần từ 2019, phần lớn sang Việt Nam (từ ~15% lên 22%) và một phần sang Bangladesh, Campuchia. Từ 24/07/2026 Việt Nam chịu thuế cao hơn các nước này 2,5 điểm %, nên tốc độ lấy thị phần là biến số cần theo dõi theo tháng.');
 }
-const isr=[['2019',2.30],['2020',2.25],['2021',2.09],['2022',2.37],['2023',2.27],['2024',2.22],['2025',2.15],['T1/26',2.16],['T2/26',2.10],['T3/26',2.11],['T4/26',2.13],['T5/26',2.11],['T6/26',2.14],['T7/26',2.11]];
-if(document.getElementById('chUsIS')){
- const fr=S('us_apparel_is').filter(r=>r.date>='2019-01');if(fr.length){isr.length=0;fr.forEach(r=>isr.push([mon(r.date),r.value]))}
+const isr=[];  // trước 11/12/2026 có mảng dự phòng gõ tay (2025: 2,15; T1/26: 2,16) lệch FRED; nay chỉ vẽ từ chuỗi FRED
+if(document.getElementById('chUsIS')&&S('us_apparel_is').some(r=>r.date>='2019-01')){
+ const fr=S('us_apparel_is').filter(r=>r.date>='2019-01');fr.forEach(r=>isr.push([mon(r.date),r.value]))
  barLineChart('chUsIS',{categories:isr.map(r=>r[0]),series:[{name:'Tồn kho / doanh số',color:C.plum,kind:'line',values:isr.map(r=>r[1])}],unit:'lần',digits:2,height:260,zeroBase:false,rotateLabels:false});
  fillTable('tbl-us-is',['Kỳ','Lần'],isr.slice().reverse().map(r=>[r[0],nf(r[1],2)]));
  sourceLine('chUsIS',[['FRED MRTSIR448USS','https://fred.stlouisfed.org/series/MRTSIR448USS'],SRC.census],isr.at(-1)[0],'Tỷ lệ tồn kho / doanh số của cửa hàng quần áo và phụ kiện Mỹ, điều chỉnh mùa vụ; các năm lấy tháng 12.');
- insight('chUsIS','Tỷ lệ 2,1 lần là thấp nhất trong chuỗi từ 2019 trừ 2021: kênh bán lẻ Mỹ không thừa hàng, nên nhãn hàng có lý do đặt bổ sung khi doanh số giữ được. Đây là điều kiện cần cho đơn hàng quý tới, chưa đủ nếu thuế làm giảm biên nhãn hàng.');
+ {const v=fr.map(r=>r.value),l=v.at(-1),lo=Math.min(...v),loAt=fr[v.indexOf(lo)].date,below=v.filter(x=>x<l).length;
+ insight('chUsIS','Tỷ lệ tồn kho/doanh số '+mon(fr.at(-1).date)+' là '+nf(l,2)+' lần; chỉ '+below+'/'+v.length+' tháng từ 2019 có tỷ lệ thấp hơn (thấp nhất '+nf(lo,2)+' lần, '+mon(loAt)+'). Kênh bán lẻ Mỹ không dư hàng là điều kiện cần cho đơn hàng mới, chưa đủ nếu thuế làm giảm biên nhãn hàng.')}
 }
 const th=[['Việt Nam',C.navy,[20,10,12.5]],['Trung Quốc',C.red,[20,10,12.5]],['Bangladesh',C.teal,[20,10,10]],['Campuchia',C.gold,[19,10,10]],['Indonesia',C.grey,[19,10,10]],['Ấn Độ',C.plum,[50,10,10]]];
 if(document.getElementById('chTariffHist')){
@@ -316,9 +322,14 @@ const ytd=y=>exp.filter(r=>r.date.slice(0,4)===y&&eL&&r.date.slice(5,7)<=eL.date
 const quick=document.querySelector('.hero .insight');
 if(quick&&eL){
  const y=eL.date.slice(0,4),now=ytd(y),prev=ytd(String(Number(y)-1));
- quick.innerHTML='';quick.append(make('b','','Đọc nhanh từ dữ liệu công khai: '),`Xuất khẩu hàng dệt, may ${y} đến T${Number(eL.date.slice(5,7))}: ${nf(now/1000,1)} tỷ USD (${signed((now/prev-1)*100,1)}% so cùng kỳ); riêng T${Number(eL.date.slice(5,7))} ${nf(eL.value/1000,2)} tỷ USD (${signed(yoyAt(exp,eL),1)}%). `+(uL?`Sang Mỹ T${Number(uL.date.slice(5,7))}: ${nf(uL.value/1000,2)} tỷ USD (${signed(yoyAt(us,uL),1)}%). `:'')+(cL?`Bông ICE ${nf(cL.value,1)} cent/lb (${signed(yoyAt(cot,cL),0)}% YoY). `:'')+(mL?`P/E ngành may ${nf(mL[1],1)}x.`:''));
+ quick.innerHTML='';quick.append(make('b','','Đọc nhanh từ dữ liệu công khai: '),`Xuất khẩu hàng dệt, may ${y} đến T${Number(eL.date.slice(5,7))}: ${nf(now/1000,1)} tỷ USD (${signed((now/prev-1)*100,1)}% so cùng kỳ); riêng T${Number(eL.date.slice(5,7))} ${nf(eL.value/1000,2)} tỷ USD (${signed(yoyAt(exp,eL),1)}%). `+(uL?`Sang Mỹ T${Number(uL.date.slice(5,7))}: ${nf(uL.value/1000,2)} tỷ USD (${signed(yoyAt(us,uL),1)}%). `:'')+(cL?`Bông Cotlook A (IMF) ${nf(cL.value,1)} cent/lb (${signed(yoyAt(cot,cL),0)}% YoY). `:'')+(mL?`P/E rổ May (VNDirect, gồm GIL) ${nf(mL[1],1)}x.`:''));
  Object.assign(quick.dataset,{updateKind:'ai',cadence:'on-data-change',refreshStatus:'derived'});
 }
+// dm-02 (Triển vọng): số chuỗi Hải quan và chi phí tính từ dữ liệu, không gõ tay.
+{const live=document.getElementById('dm02-live'),cost=document.getElementById('dm02-cost');
+ if(live&&eL){const y=eL.date.slice(0,4),m=Number(eL.date.slice(5,7)),now=ytd(y),prev=ytd(String(Number(y)-1)),sh=usShare12();
+  live.innerHTML='Chuỗi Hải quan nhóm “Hàng dệt, may” (cùng số với chart xuất khẩu): '+m+'T/'+y+' theo Hải quan <b>'+nf(now/1000,2)+' tỷ USD ('+signed((now/prev-1)*100,1)+'%)</b> so cùng kỳ'+(sh?'; Mỹ chiếm '+nf(sh.pct,0)+'% (12 tháng đến '+mon(sh.to)+')':'')+'.'}
+ if(cost){const bits=[];if(cL)bits.push('bông Cotlook A (IMF) '+signed(yoyAt(cot,cL),0)+'% so cùng kỳ ('+mon(cL.date)+')');if(pL)bits.push('xơ PSF '+signed(yoyAt(psf,pL),0)+'% ('+mon(pL.date)+')');if(bits.length)cost.textContent='; '+bits.join(', ')}}
 window.TEXTILE_DASHBOARD={ytd:eL?{now:ytd(eL.date.slice(0,4)),prev:ytd(String(Number(eL.date.slice(0,4))-1)),month:eL.date}:null};
 const built=document.getElementById('wi-built');if(built&&W.built_at)built.textContent='Dựng từ nguồn công khai lúc '+new Date(W.built_at).toLocaleString('vi-VN')+'; giá hàng hóa: IMF/FRED, EIA, ICE.';
 })();

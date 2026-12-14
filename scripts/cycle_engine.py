@@ -267,11 +267,17 @@ def equal_weight_basket(calendar: list, prices: dict, members: Callable[[str], l
     return out, log
 
 
-def path_stats(idx: Prices, bench: Prices, start_d: str, months: int):
+# Chi phí giao dịch tham chiếu cho lợi suất sự kiện (bản *_net): mua = phí 0,15% + nửa spread 0,2%; bán = thêm thuế bán 0,1%. Giả định, chưa đo bằng sổ lệnh.
+EVENT_COST = {'buy': 0.0015 + 0.002, 'sell': 0.0015 + 0.001 + 0.002,
+              'note': 'phí môi giới 0,15%/chiều, thuế bán 0,1%, nửa spread 0,2% (nhóm GTGD 5-20 tỷ; giả định như cycle_research.default_trade_cost)'}
+
+
+def path_stats(idx: Prices, bench: Prices, start_d: str, months: int, cost: dict | None = None):
     """Lợi suất rổ, benchmark, chênh lệch (đ.p.) và sụt giảm lớn nhất từ phiên vào lệnh.
 
     Vào lệnh tại phiên đầu tiên SAU start_d; kết thúc tại phiên cuối cùng <= start_d + months.
     Chưa đủ thời gian nắm giữ thì trả None (không cắt ngắn).
+    cost = {'buy': .., 'sell': ..} (tỷ lệ mỗi chiều): thêm ret_net / excess_net_pp (mua đầu kỳ, bán cuối kỳ); khóa gộp phí ret / excess_pp giữ nguyên.
     """
     i0 = idx.after(start_d)
     if i0 is None:
@@ -288,8 +294,13 @@ def path_stats(idx: Prices, bench: Prices, start_d: str, months: int):
     for v in idx.vals[i0:i1 + 1]:
         peak = max(peak, v)
         mdd = min(mdd, v / peak - 1)
-    return {'entry': entry_d, 'end': idx.dates[i1], 'ret': r, 'bench': rb,
-            'excess_pp': None if rb is None else (r - rb) * 100, 'mdd': mdd}
+    out = {'entry': entry_d, 'end': idx.dates[i1], 'ret': r, 'bench': rb,
+           'excess_pp': None if rb is None else (r - rb) * 100, 'mdd': mdd}
+    if cost:
+        rn = (1 - cost['buy']) * (1 + r) * (1 - cost['sell']) - 1
+        out['ret_net'] = rn
+        out['excess_net_pp'] = None if rb is None else (rn - rb) * 100
+    return out
 
 
 def pre_return(idx: Prices, bench: Prices, d: str, months: int = 3):
@@ -305,11 +316,13 @@ def pre_return(idx: Prices, bench: Prices, d: str, months: int = 3):
     return {'ret': r, 'bench': rb, 'excess_pp': None if rb is None else (r - rb) * 100}
 
 
-def early_vs_wait(idx: Prices, a_date: str, b_date, horizon=6, cash_rate=0.0):
+def early_vs_wait(idx: Prices, a_date: str, b_date, horizon=6, cash_rate=0.0, cost: dict | None = None):
     """So sánh cùng ngày kết thúc: sớm nắm rổ từ A; chờ giữ tiền tới B rồi nắm tới A+horizon.
 
     Nếu B không có hoặc rơi sau ngày kết thúc: chiến lược chờ giữ tiền cả kỳ.
-    cash_rate: lợi suất năm của tiền chờ (mặc định 0, không phí, cổ tức theo giá điều chỉnh).
+    cash_rate: lợi suất năm của tiền chờ (mặc định 0, cổ tức theo giá điều chỉnh).
+    cost = {'buy', 'sell'} (tỷ lệ mỗi chiều): thêm early_net / wait_net / diff_pp_net / cost; các khóa early / wait / diff_pp là bản GỘP phí (không trừ), giữ nguyên.
+    Phía chờ chỉ chịu phí khi thực sự vào lệnh (wait_entry khác None); giữ tiền cả kỳ không phí.
     """
     i0 = idx.after(a_date)
     if i0 is None:
@@ -332,8 +345,14 @@ def early_vs_wait(idx: Prices, a_date: str, b_date, horizon=6, cash_rate=0.0):
     else:
         days_cash = (dt.date.fromisoformat(idx.dates[i_end]) - dt.date.fromisoformat(entry)).days
         wait = (1 + cash_rate) ** (days_cash / 365) - 1
-    return {'entry': entry, 'end': idx.dates[i_end], 'wait_entry': wait_entry,
-            'early': early, 'wait': wait, 'diff_pp': (early - wait) * 100}
+    out = {'entry': entry, 'end': idx.dates[i_end], 'wait_entry': wait_entry,
+           'early': early, 'wait': wait, 'diff_pp': (early - wait) * 100}
+    if cost:
+        early_n = (1 - cost['buy']) * (1 + early) * (1 - cost['sell']) - 1
+        wait_n = (1 - cost['buy']) * (1 + wait) * (1 - cost['sell']) - 1 if wait_entry else wait
+        out.update({'early_net': early_n, 'wait_net': wait_n, 'diff_pp_net': (early_n - wait_n) * 100,
+                    'cost': {'buy': cost['buy'], 'sell': cost['sell']}})
+    return out
 
 
 def max_drawdown(vals):

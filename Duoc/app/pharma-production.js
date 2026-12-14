@@ -18,8 +18,9 @@ const sg = (v, d = 1) => fin(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.a
 const mLabel = d => 'T' + Number(d.slice(5, 7)) + '/' + d.slice(0, 4);
 const qLabel = p => /Q\d$/.test(p) ? 'Q' + p.slice(-1) + '/' + p.slice(0, 4) : p;
 const SER = id => P.series[id].records;
-const SRC_CUSTOMS = '<a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Hải quan</a> qua WiData';
-const SRC_NSO = '<a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">Cục Thống kê (NSO)</a> qua WiData';
+const SRC_CUSTOMS = '<a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Hải quan</a> (số liệu tháng đã công bố; tháng chưa có lấy từ WiData)';
+const SRC_CUSTOMS_WI = '<a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Hải quan</a> (tổng nhóm: bản công bố; theo nước: WiData bảng 64)';
+const SRC_NSO = '<a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">Cục Thống kê (NSO)</a> (biểu tháng đã công bố; tháng chưa có lấy từ WiData)';
 const SRC_FIN = '<a href="https://api-finfo.vndirect.com.vn/v4/financial_statements" target="_blank" rel="noopener">BCTC hợp nhất theo quý (VNDirect finfo)</a>';
 const NAVY = '#2938A8', TEAL = '#59C5C8', GOLD = '#c29100', PLUM = '#861C52', GREY = '#6b7686', RED = '#d1583f';
 const CO = {DHG: '#59C5C8', IMP: '#c29100', DBD: '#2938A8', TRA: '#27af95', DMC: '#861C52', DVN: '#6b7686'};
@@ -96,7 +97,7 @@ function originCard() {
         if (!ChartTypes.hbar(c.host, {items, digits: 1, unit})) c.host.textContent = ''; }
       else c.host.textContent = '';
     }
-    foot(c, SRC_CUSTOMS, p, ['nước khác = tổng nhóm trừ Trung Quốc và Ấn Độ', modeNote(mode)].filter(Boolean).join(' · '));
+    foot(c, SRC_CUSTOMS_WI, p, ['nước khác = tổng nhóm trừ Trung Quốc và Ấn Độ', modeNote(mode)].filter(Boolean).join(' · '));
   }
   renders.push(draw); return c;
 }
@@ -110,7 +111,9 @@ function iipCard() {
     const ser = view === 'yoy' ? [{name: 'So cùng tháng', color: TEAL, kind: 'bar', values: m.map(r => r[1])}, {name: 'Trung bình 3 tháng', color: NAVY, kind: 'line', values: M.avg3(m).map(r => r[1])}]
       : (() => { const y = fill(SER('iip_ytd')); return [{name: 'Lũy kế từ đầu năm', color: TEAL, kind: 'bar', values: labels.map(l => { const r = y.find(x => mLabel(x[0]) === l); return r ? r[1] : null; })}]; })();
     const p = mount(c, 'duoc-p-iip-' + view, labels, ser, {unit: '%', digits: 1, native: 'bar'});
-    foot(c, SRC_NSO, p, view === 'yoy' ? 'đường: trung bình 3 tháng liền của tốc độ tăng; Wi không có chỉ số mức tuyệt đối' : 'Wi không có chỉ số mức tuyệt đối');
+    // Hai bản số IIP (data/pharma-production vs PHARMA_PUBLIC dùng ở sub-tab Toàn ngành và Chu kỳ): ghi vintage nếu lệch, không tự chọn bản nào
+    const alt = (window.PHARMA_PUBLIC?.blocks?.macro?.series?.iip_pharma?.records || []), diffs = m.slice(-12).map(r => { const a = alt.find(x => x.date.slice(0, 7) === r[0].slice(0, 7)); return a && Number.isFinite(a.value) && Number.isFinite(r[1]) && Math.abs(a.value - r[1]) > 0.5 ? mLabel(r[0]) + ': ' + r[1].toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '% ở đây vs ' + a.value.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '% ở sub-tab Toàn ngành và Chu kỳ' : null; }).filter(Boolean);
+    foot(c, SRC_NSO, p, (view === 'yoy' ? 'đường: trung bình 3 tháng liền của tốc độ tăng; Wi không có chỉ số mức tuyệt đối' : 'Wi không có chỉ số mức tuyệt đối') + (diffs.length ? ' · Lệch hai bản số (chưa đối chiếu biểu NSO): ' + diffs.join('; ') : ''));
   }
   renders.push(draw); return c;
 }

@@ -173,6 +173,12 @@ function drawKpis() {
     const c = el('a', 'nn-kpi card', `<div class="nn-kpi-t">${esc(t)}</div><div class="nn-kpi-v">${v}<small> ${esc(u)}</small></div><div class="nn-kpi-s">${esc(s)}</div><div class="nn-kpi-src">${esc(SEED[src]?.name || src)}${SEED[src]?.published_at ? ' · ' + dL(SEED[src].published_at) : ''}</div>`);
     c.href = href; host.append(c);
   });
+  host.nextElementSibling?.classList.contains('nn-kpi-scope') && host.nextElementSibling.remove();
+  const ts = one({product: 'Thủy sản', metric_id: 'export_value', source_id: 'MAE_OCT26'});
+  const nt = el('p', 'pw-src-note nn-kpi-scope', state.scope === 'broad'
+    ? `Phạm vi: xuất khẩu và giá trị tăng thêm NLTS gồm cả thủy sản${ts ? ` (xuất khẩu thủy sản ${nf(ts.value / 1e9, 2)} tỷ USD, 10T/2026)` : ''}; thủy sản có dashboard riêng (Cá tra, Tôm), không phân tích sâu ở trang này.`
+    : 'Phạm vi Trồng trọt: số xuất khẩu theo rổ nông sản của Bộ NN&MT (không gồm thủy sản, lâm sản, chăn nuôi).');
+  host.after(nt);
   $$('.nn-scope [data-scope]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scope === state.scope)));
   const bt = $('#pane-mt2 .pp-tab[data-sub="broad"]'); if (bt) bt.classList.toggle('nn-dim', state.scope === 'crop');
 }
@@ -202,17 +208,19 @@ function overview() {
 }
 // 02 Triển vọng: giả thuyết cạnh tranh và lịch dữ liệu sắp công bố.
 const HYP = [
-  ['coffee', 'Cà phê: vì sao lượng +18,7% mà kim ngạch −5%?', 'Giá bán giảm trong cùng chủng loại (theo Robusta)', 'Dịch chuyển sang thị trường/chủng loại giá thấp', 'Đơn giá Hải quan so với Robusta cùng tháng; HS 0901 × thị trường', 'Hải quan T10–T11, Pink Sheet tháng 11', 'Đơn giá hồi về sát Robusta trong khi cơ cấu thị trường không đổi → giả thuyết 2 sai'],
-  ['rice', 'Gạo: giá thấp do cung dồi dào hay do cầu nhập khẩu yếu?', 'Cung khu vực dồi dào (Ấn Độ, Thái Lan) kéo giá FOB', 'Nhu cầu của Philippines, Indonesia giảm', 'Chênh VN–Thái, VN–Ấn Độ; lượng nhập của nước mua; tồn kho USDA', 'FAO giá tuần; USDA PSD tháng 12', 'Chênh VN–Thái thu hẹp khi lượng xuất tăng → cầu không phải nút thắt'],
-  ['fruit', 'Rau quả: tăng nhờ hàng đạt chuẩn hay nhờ một thị trường?', 'Thêm vùng trồng/cơ sở đóng gói đạt chuẩn, mix giá cao (sầu riêng)', 'Xuất mạnh vào Trung Quốc, tập trung rủi ro', 'Tỷ trọng Trung Quốc, đơn giá cùng chủng loại, số mã vùng trồng còn hiệu lực', 'Bản tin Bộ tháng 11; danh sách mã vùng trồng', 'Tỷ trọng Trung Quốc giảm mà kim ngạch vẫn tăng → giả thuyết 2 yếu đi'],
+  ['coffee', 'Cà phê: vì sao lượng và kim ngạch đi khác chiều?', 'Giá bán giảm trong cùng chủng loại (theo Robusta)', 'Dịch chuyển sang thị trường/chủng loại giá thấp', 'Đơn giá Hải quan so với Robusta cùng tháng; HS 0901 × thị trường', 'Hải quan và Pink Sheet tháng kế tiếp', 'Đơn giá hồi về sát Robusta trong khi cơ cấu thị trường không đổi → giả thuyết 2 sai'],
+  ['rice', 'Gạo: giá thấp do cung dồi dào hay do cầu nhập khẩu yếu?', 'Cung khu vực dồi dào (Ấn Độ, Thái Lan) kéo giá FOB', 'Nhu cầu của Philippines, Indonesia giảm', 'Chênh VN–Thái, VN–Ấn Độ; lượng nhập của nước mua; tồn kho USDA', 'FAO giá tuần; USDA PSD tháng kế tiếp', 'Chênh VN–Thái thu hẹp khi lượng xuất tăng → cầu không phải nút thắt'],
+  ['fruit', 'Rau quả: tăng nhờ hàng đạt chuẩn hay nhờ một thị trường?', 'Thêm vùng trồng/cơ sở đóng gói đạt chuẩn, mix giá cao (sầu riêng)', 'Xuất mạnh vào Trung Quốc, tập trung rủi ro', 'Tỷ trọng Trung Quốc, đơn giá cùng chủng loại, số mã vùng trồng còn hiệu lực', 'Bản tin Bộ tháng kế tiếp; danh sách mã vùng trồng', 'Tỷ trọng Trung Quốc giảm mà kim ngạch vẫn tăng → giả thuyết 2 yếu đi'],
   ['sugar', 'Mía đường: biên nhà máy theo giá đường hay theo sản lượng mía?', 'Giá đường thế giới/nhập khẩu quyết định giá bán', 'Sản lượng mía, chữ đường và ngày chạy quyết định chi phí đơn vị', 'Giá đường WB, tồn kho cuối vụ, biên gộp nhóm mía đường', 'BCTC quý; Pink Sheet', 'Biên gộp tăng khi giá đường giảm → yếu tố sản lượng chi phối'],
 ];
 function outlook() {
   const p = $('#nn-ov-outlook'); if (!p) return;
+  const cfQ = one({product: 'Cà phê', metric_id: 'export_quantity', source_id: 'MAE_OCT26'}), cfV = one({product: 'Cà phê', metric_id: 'export_value', source_id: 'MAE_OCT26'});
+  const cfTitle = fin(cfQ?.yoy_pct) && fin(cfV?.yoy_pct) ? `Cà phê: vì sao lượng ${sg(cfQ.yoy_pct)}% mà kim ngạch ${sg(cfV.yoy_pct)}% (10T/2026, Bộ NN&MT)?` : null;
   const s1 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">2.1</span><div><h3>Giả thuyết nào giải thích số mới nhất, kiểm bằng gì?</h3></div></header>');
   const c1 = el('div', 'card'); c1.dataset.blockId = 'nn-06'; c1.dataset.updateKind = 'ai'; c1.dataset.cadence = 'monthly';
   c1.innerHTML = '<div class="chart-title">Hai giả thuyết cạnh tranh cho từng mặt hàng</div><div class="chart-sub">Khung theo dõi do AI dựng từ số liệu ngày 30/11/2026 · chưa phải quan điểm analyst</div>'
-    + table(['Mặt hàng', 'Câu hỏi', 'Giả thuyết 1', 'Giả thuyết 2', 'Bằng chứng phân biệt', 'Kỳ xác nhận', 'Dấu hiệu sai'], HYP.map(h => [CROPS.find(c => c[0] === h[0])[1], ...h.slice(1).map(esc)]), 'nn-t-wide')
+    + table(['Mặt hàng', 'Câu hỏi', 'Giả thuyết 1', 'Giả thuyết 2', 'Bằng chứng phân biệt', 'Kỳ xác nhận', 'Dấu hiệu sai'], HYP.map(h => [CROPS.find(c => c[0] === h[0])[1], ...h.slice(1).map((t, i) => esc(h[0] === 'coffee' && i === 0 && cfTitle ? cfTitle : t))]), 'nn-t-wide')
     + `<div class="pw-src">Nguồn số: ${srcOf('MAE_OCT26')}; ${SRC.wb}</div>`;
   s1.append(c1); p.append(s1);
   const s2 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">2.2</span><div><h3>Dữ liệu nào sắp công bố?</h3></div></header>');
@@ -374,7 +382,7 @@ const PIC = {
           {name: py, color: C.gold, values: cats.map((_, i) => val(k1, `${py}-${String(i + 1).padStart(2, '0')}`))}, {name: cy, color: C.navy, values: cats.map((_, i) => val(k1, `${cy}-${String(i + 1).padStart(2, '0')}`))}], {unit, digits: 2, zeroBase: false, time: false});
       } else {
         const L = months(v1 === '10y' ? ymAdd(end, -119) : ymAdd(end, -35), end);
-        chart(c1.host, 'nn-31-' + v1 + k1, L.map(mL), [{name: S[k1].name, color: C.navy, values: L.map(m => val(k1, m))}, {name: 'So cùng kỳ (%)', color: C.gold, kind: 'line', values: L.map(m => null)}].slice(0, 1), {unit, digits: 2, zeroBase: false});
+        chart(c1.host, 'nn-31-' + v1 + k1, L.map(mL), [{name: S[k1].name, color: C.navy, values: L.map(m => val(k1, m))}], {unit, digits: 2, zeroBase: false});
       }
     };
     select(c1, 'Benchmark', BM, k1, k => { k1 = k; d1(); });
@@ -388,7 +396,7 @@ const PIC = {
     stage(p, 'price', 'rice', 'Gạo', 'Xuất xứ cạnh tranh');
     const q3 = panel('·', 'Gạo Việt Nam đắt hay rẻ hơn Thái Lan, Ấn Độ, Pakistan?');
     const c3 = card('nn-33', 'Giá xuất khẩu gạo theo xuất xứ', {sub: 'USD/tấn · bình quân tháng của báo giá tuần · cùng nhóm % tấm khi so', source: SRC.fao,
-      info: 'FAO GIEWS FPMA: Việt Nam 5% và 25% tấm, Thái Lan 5%, Ấn Độ 25%, Pakistan 25%. Giá báo FOB, không phải đơn giá thực hiện. World Bank cũng có gạo Việt Nam 5% (413,9 USD/tấn tháng 10/2026), khác nguồn nên vẽ riêng ở 3.2.'});
+      info: `FAO GIEWS FPMA: Việt Nam 5% và 25% tấm, Thái Lan 5%, Ấn Độ 25%, Pakistan 25%. Giá báo FOB, không phải đơn giá thực hiện. World Bank cũng có gạo Việt Nam 5% (${nf(last('wb_rice_vn5').value, 1)} USD/tấn ${mL(last('wb_rice_vn5').date)}; FAO ${mL(rv.date)}: ${nf(rv.value, 1)} USD/tấn), khác nguồn nên vẽ riêng ở 3.2. Chỉ báo Chu kỳ dùng chuỗi World Bank.`});
     const c3b = card('nn-34', 'Chênh gạo Việt Nam 5% − Thái Lan 5%', {sub: 'USD/tấn · âm = gạo Việt Nam rẻ hơn', source: SRC.fao + '; tự tính'});
     q3.append(c3.el, c3b.el); p.append(q3);
     const L3 = months('2019-01', rv.date);
@@ -436,10 +444,15 @@ const PIC = {
     seg(c1, 'Mặt hàng', Object.entries(CU).map(([k, [, n]]) => [k, n]), k1, k => { k1 = k; if (CROP_KEYS.has(k)) state.crop = k; setParam('crop', k); d1(); d1b(); }); d1();
     dlBtn(c1, 'xuat-khau-thang.csv', () => { const [k, n] = CU[k1]; return [['thang', 'mat_hang', 'luong_nghin_tan', 'don_gia_usd_tan', 'kim_ngach_trieu_usd', 'ban_cong_bo'], recs(k).map(r => [r.date, n, r.qty, r.px, r.value, r.status])]; });
     stage(p, 'trade', 'bridge', 'Cầu nối', 'Lượng vs giá');
-    const q2 = panel('·', 'Cà phê 10 tháng: lượng tăng 18,7% sao kim ngạch giảm 5%?');
+    const cfq = one({product: 'Cà phê', metric_id: 'export_quantity', source_id: 'MAE_OCT26'});
+    const q2 = panel('·', fin(cfq?.yoy_pct) && fin(cf.yoy_pct) ? `Cà phê 10 tháng: lượng ${cfq.yoy_pct >= 0 ? 'tăng' : 'giảm'} ${nf(Math.abs(cfq.yoy_pct), 1)}% sao kim ngạch ${cf.yoy_pct >= 0 ? 'tăng' : 'giảm'} ${nf(Math.abs(cf.yoy_pct), 1)}%?` : 'Cà phê 10 tháng: lượng và kim ngạch đổi khác nhau vì sao?');
     const B = D.bridge_coffee_10m;
+    // Đối chiếu số làm tròn của bản tin Bộ với Hải quan cùng kỳ T1–T10 (hai nguồn lệch nhau, không chọn một: ghi cạnh nhau).
+    const hq10 = (y, f) => { let t = 0; for (let i = 1; i <= 10; i++) { const x = val('hq_x_coffee', `${y}-${String(i).padStart(2, '0')}`, f); if (!fin(x)) return null; t += x; } return t; };
+    const hv1 = hq10(2026, 'value'), hv0 = hq10(2025, 'value'), hq1 = hq10(2026, 'qty'), hq0 = hq10(2025, 'qty');
+    const hqNote = [hv1, hv0, hq1, hq0].every(fin) && hq1 && hq0 ? ` Đối chiếu Hải quan T1–T10 (số cộng tháng): trị giá ${sg((hv1 / hv0 - 1) * 100)}%, lượng ${sg((hq1 / hq0 - 1) * 100)}%, đơn giá ${nf(hv1 / hq1 * 1000, 0)} USD/tấn; đơn giá của cầu nối này là ${nf(B.p1, 0)} USD/tấn do làm tròn lượng. Hai nguồn lệch nhau, cả hai được giữ.` : '';
     const c2 = card('nn-41', 'Cầu nối kim ngạch cà phê 10T/2025 → 10T/2026', {sub: 'tỷ USD · ΔV = ΔQ·P₀ + Q₀·ΔP + ΔQ·ΔP (phần tương tác hiện riêng) · tổng khép kín', source: srcOf('MAE_OCT26') + '; tự tính', cadence: 'monthly',
-      info: `Kỳ gốc 10T/2025 suy từ % so cùng kỳ đã làm tròn của bản tin (lượng +18,7%, trị giá −5%) nên chỉ để giải thích headline. Đơn giá tổng hợp hàm ý ${nf(B.implied_price_pct, 1)}% = (1 − 0,05)/(1 + 0,187) − 1. Tách giá cùng chủng loại với cơ cấu thị trường cần số HS × thị trường (chưa có nguồn).`});
+      info: `Kỳ gốc 10T/2025 suy từ % so cùng kỳ đã làm tròn của bản tin (lượng ${sg(cfq.yoy_pct)}%, trị giá ${sg(cf.yoy_pct)}%) nên chỉ để giải thích headline. Đơn giá tổng hợp hàm ý ${nf(B.implied_price_pct, 1)}% = (1 ${cf.yoy_pct >= 0 ? '+' : '−'} ${nf(Math.abs(cf.yoy_pct) / 100, 2)})/(1 ${cfq.yoy_pct >= 0 ? '+' : '−'} ${nf(Math.abs(cfq.yoy_pct) / 100, 3)}) − 1. Tách giá cùng chủng loại với cơ cấu thị trường cần số HS × thị trường (chưa có nguồn).${hqNote}`});
     const c2b = card('nn-42', 'Cầu nối theo tháng: tháng mới nhất so cùng tháng năm trước', {sub: 'triệu USD · Hải quan · chọn mặt hàng ở 4.1', source: SRC.customs + '; tự tính'});
     q2.append(c2.el, c2b.el); p.append(q2);
     waterfall(c2.host, [{label: '10T/2025 (suy ra)', value: B.v0 / 1e9, total: true}, {label: 'Lượng', value: B.volume / 1e9}, {label: 'Giá', value: B.price / 1e9}, {label: 'Tương tác', value: B.interaction / 1e9}, {label: '10T/2026', value: B.v1 / 1e9, total: true}], {unit: 'tỷ USD', digits: 2, zero: false});
@@ -462,6 +475,13 @@ const PIC = {
     }).filter(r => fin(r.v1)).sort((a, b) => (b.dv ?? -1e9) - (a.dv ?? -1e9));
     c2y.host.innerHTML = table(['Nhóm hàng', `${MM}T/${Y}`, 'Δ so cùng kỳ', 'Trị giá', 'Lượng', 'Đơn giá', 'Do lượng', 'Do giá', 'Tương tác'], XR.map(r => [esc(r.n), nf(r.v1, 1), sg(r.dv, 1), fin(r.yv) ? sg(r.yv) + '%' : '–', fin(r.yq) ? sg(r.yq) + '%' : '<span class="nn-na">không có lượng</span>', fin(r.yp) ? sg(r.yp) + '%' : '–', sg(r.vol, 1), sg(r.pr, 1), sg(r.it, 1)]));
     dlBtn(c2y, 'xuat-khau-luy-ke.csv', () => [['nhom_hang', 'ytd_trieu_usd', 'ytd_nam_truoc', 'luong_nghin_tan', 'luong_nam_truoc', 'do_luong', 'do_gia', 'tuong_tac'], XR.map(r => [r.n, r.v1, r.v0, r.q1, r.q0, r.vol, r.pr, r.it])]);
+    // Tổng 6 nhóm nông sản cốt lõi = chuỗi điều khiển động lượng ở tab Chu kỳ ngành (chỉ tháng đủ cả 6 nhóm, không nội suy).
+    const q2t = panel('·', 'Tổng kim ngạch 6 nhóm nông sản cốt lõi đang tăng hay giảm?');
+    const c2t = card('nn-48', 'Kim ngạch xuất khẩu 6 nhóm nông sản cốt lõi (tổng)', {sub: 'triệu USD · gạo + cà phê + hồ tiêu + hạt điều + chè + rau quả · tháng thiếu một nhóm thì để trống', source: SRC.customs + '; tự tính',
+      info: 'Tổng kim ngạch Hải quan của 6 nhóm, không gồm thủy sản, gỗ, cao su, chăn nuôi. Đây là chuỗi điều khiển động lượng ở tab Chu kỳ ngành (tăng trưởng 3 tháng so cùng kỳ). Tháng cuối là số sơ bộ. Kim ngạch gộp cả lượng và giá nên không tách được hai yếu tố ở mức tổng.'});
+    q2t.append(c2t.el); p.append(q2t);
+    const CORE6 = ['hq_x_rice', 'hq_x_coffee', 'hq_x_pepper', 'hq_x_cashew', 'hq_x_tea', 'hq_x_fruit'], Lt = months('2019-01', last('hq_x_coffee').date);
+    chart(c2t.host, 'nn-48', Lt.map(mL), [{name: 'Tổng 6 nhóm (triệu USD)', color: C.navy, kind: 'bar', values: Lt.map(m => { const v = CORE6.map(k => val(k, m)); return v.every(fin) ? v.reduce((x, y) => x + y, 0) : null; })}], {unit: 'triệu USD', digits: 1, native: 'bar'});
     stage(p, 'trade', 'bm', 'So benchmark', 'Đơn giá vs giá thế giới');
     const q3 = panel('·', 'Đơn giá xuất khẩu đi theo giá thế giới hay lệch đi?');
     const c3 = card('nn-43', 'Đơn giá xuất khẩu Hải quan so với benchmark cùng mặt hàng', {sub: 'USD/tấn · cà phê so Robusta (×1.000), gạo so FAO Việt Nam 5% · benchmark và đơn giá thực hiện là hai chuỗi khác nhau', source: SRC.customs + '; ' + SRC.wb + '; ' + SRC.fao,
@@ -482,7 +502,7 @@ const PIC = {
     stage(p, 'trade', 'tbl', 'Biểu Hải quan', 'Tháng 4/2026');
     const q5 = panel('·', 'Tháng 4/2026: nhóm hàng nào xuất, nhập nhiều nhất và đơn giá ra sao?');
     const c5 = card('nn-45', 'Biểu 2X/2N tháng 4/2026 và 4 tháng (sơ bộ)', {sub: 'tháng và lũy kế lưu riêng · đơn giá = trị giá ÷ lượng cùng dòng · dòng con (Sắn) không cộng vào tổng nhóm', source: srcOf('CUSTOMS_X_0426') + '; ' + srcOf('CUSTOMS_M_0426'),
-      info: 'Rau quả, gỗ không có lượng trong biểu (để trống, không chia). Số sơ bộ có thể được sửa: cà phê tháng 4 bản sơ bộ 189.894 tấn / 822,54 triệu USD; bản Hải quan công bố sau (bot tải) 191.093 tấn / 826,48 triệu USD — hai bản đều được giữ.'});
+      info: `Biểu T4/2026 lưu để đối chiếu; chuỗi Hải quan mới nhất đến ${mL(last('hq_x_coffee').date)} ở 4.1, 4.3 và bảng lũy kế 4.2. Rau quả, gỗ không có lượng trong biểu (để trống, không chia). Số sơ bộ có thể được sửa: cà phê tháng 4 bản sơ bộ 189.894 tấn / 822,54 triệu USD; bản Hải quan công bố sau (bot tải) 191.093 tấn / 826,48 triệu USD — hai bản đều được giữ.`});
     q5.append(c5.el); p.append(q5);
     let f5 = 'export';
     const d5 = () => {
@@ -525,11 +545,11 @@ const PIC = {
     seg(c1, 'Niên vụ', [['2024/25', '2024/25 (ước)'], ['2025/26', '2025/26 (ước)'], ['2026/27', '2026/27 (dự báo)']], y1, k => { y1 = k; d1(); }); d1();
     stage(p, 'balance', 'stu', 'Tồn kho', 'Tồn/sử dụng');
     const q2 = panel('·', 'Tồn kho gạo cuối vụ đang mỏng đi hay dày lên?');
-    const c2 = card('nn-51', 'Tồn cuối và tỷ lệ tồn/sử dụng', {sub: 'triệu tấn (cột) · % (đường) · mẫu số chọn được', source: srcOf('USDA_GRAIN_OCT26') + '; tự tính', cadence: 'quarterly'});
+    const c2 = card('nn-51', 'Tồn cuối và tỷ lệ tồn/sử dụng', {sub: 'tồn cuối: triệu tấn (cột) · tồn/sử dụng: % (đường), cùng một trục nên đọc giá trị ở tooltip · mẫu số chọn được', source: srcOf('USDA_GRAIN_OCT26') + '; tự tính', cadence: 'quarterly'});
     q2.append(c2.el); p.append(q2);
     const YS = ['2024/25', '2025/26', '2026/27'];
     let v2 = 'total';
-    const d2 = () => chart(c2.host, 'nn-51-' + v2, YS.map(y => y + (y === '2026/27' ? ' (DB)' : '')), [{name: 'Tồn cuối (triệu tấn)', color: C.navy, kind: 'bar', values: YS.map(y => U('ending_stocks', y) / 1e6)},
+    const d2 = () => chart(c2.host, 'nn-51-' + v2, YS.map(y => y + (y === '2026/27' ? ' (dự báo)' : '')), [{name: 'Tồn cuối (triệu tấn)', color: C.navy, kind: 'bar', values: YS.map(y => U('ending_stocks', y) / 1e6)},
       {name: v2 === 'total' ? 'Tồn / (tiêu dùng + xuất khẩu), %' : 'Tồn / tiêu dùng nội địa, %', color: C.gold, kind: 'line', values: YS.map(y => U('ending_stocks', y) / (U('consumption_and_residual', y) + (v2 === 'total' ? U('export_quantity', y) : 0)) * 100)}], {unit: '', digits: 1, native: 'bar', time: false});
     seg(c2, 'Mẫu số', [['total', 'Tổng sử dụng'], ['dom', 'Tiêu dùng nội địa']], v2, k => { v2 = k; d2(); }); d2();
     const q3 = panel('·', 'Sản lượng lúa theo Cục Thống kê và USDA khác nhau thế nào?');
@@ -550,6 +570,21 @@ const PIC = {
       info: 'Trang FAO chặn truy cập tự động ngày 30/11/2026 (HTTP 403) nên chưa mở lại được trang gốc; số lấy từ bộ dữ liệu nền.'});
     q5.append(c5.el); p.append(q5);
     hbar(c5.host, find({metric_id: 'price_index'}).map(o => ({label: o.breakdown + (fin(o.yoy_pct) ? ` (${sg(o.yoy_pct)}% so cùng kỳ)` : ''), value: o.value, color: C.navy})), {unit: 'điểm', digits: 1});
+    // Chuỗi tháng dùng cho tab Chu kỳ (data/cycle/agri.js): FFPI ngũ cốc và ONI, để chỉ báo Chu kỳ có chart gốc ở Bức tranh ngành.
+    const cyc = id => (window.SECTOR_CYCLE?.agri?.indicators || []).find(i => i.id === id)?.rows?.filter(r => fin(r.v)) || [];
+    const ff = cyc('ffpi_cereals'), on = cyc('noaa_oni');
+    if (ff.length) {
+      const c55 = card('nn-55', 'Chỉ số giá ngũ cốc FAO theo tháng', {sub: 'điểm, 2014–2016 = 100 · chuỗi tháng', source: a('https://www.fao.org/worldfoodsituation/foodpricesindex/en/', 'FAO · Food Price Index') + '; chuỗi dùng ở tab Chu kỳ ngành',
+        info: 'Chỉ số giá ngũ cốc thế giới (danh nghĩa), thành phần của FAO Food Price Index. Là chỉ báo dẫn dắt giả thuyết ở tab Chu kỳ ngành; kiểm định lag chưa xác nhận quan hệ với doanh thu hay biên của rổ niêm yết.'});
+      q5.append(c55.el);
+      chart(c55.host, 'nn-55', ff.map(r => mL(r.p)), [{name: 'FFPI ngũ cốc', color: C.navy, values: ff.map(r => r.v)}], {unit: 'điểm', digits: 1, zeroBase: false});
+    }
+    if (on.length) {
+      const c56 = card('nn-56', 'Chỉ số ENSO (ONI) theo tháng', {sub: '°C · trung bình trượt 3 tháng · El Niño khi ONI ≥ +0,5; La Niña khi ≤ −0,5', source: a('https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt', 'NOAA CPC · ONI') + '; chuỗi dùng ở tab Chu kỳ ngành',
+        info: 'ONI là anomaly nhiệt độ mặt biển vùng Niño 3.4, trung bình trượt 3 tháng. Chuỗi chép từ bộ Phân bón; quy ước nhãn tháng và ngày biết chưa xác minh được offline. Hạn, xâm nhập mặn tác động tới sản lượng sau nhiều tháng; kiểm định ở tab Chu kỳ chưa xác nhận quan hệ với doanh thu rổ.'});
+      q5.append(c56.el);
+      chart(c56.host, 'nn-56', on.map(r => mL(r.p)), [{name: 'ONI', color: C.plum, values: on.map(r => r.v)}], {unit: '°C', digits: 2, zeroBase: false});
+    }
     finish(p, 5);
   },
   broad() {
@@ -603,6 +638,16 @@ function showPic(key, write = true) {
 }
 
 /* =========================== TÀI CHÍNH NGÀNH › 02 =========================== */
+// P/E trailing của VNDirect: N/M khi LNST mẹ TTM của chính BCTC trên trang <= 0; gắn cờ khi P/E > 100x (LNST nhỏ) hoặc khi một quý trong 4 quý TTM lớn hơn 2 lần trung vị 4 quý (có thể gồm khoản một lần, trang chưa tách được).
+function peCell(c, pe) {
+  if (c.p != null && fin(c.p) && c.p <= 0) return `<span title="LNST cổ đông mẹ TTM ${nf(c.p, 1)} tỷ đồng (từ BCTC trên trang): P/E không có nghĩa">N/M</span>`;
+  if (!fin(pe) || pe <= 0) return '–';
+  const q = (F.data[c.ticker]?.npat_parent || []).slice(-4).filter(fin), md = q.length === 4 ? [...q].sort((a, b) => a - b).slice(1, 3).reduce((x, y) => x + y, 0) / 2 : null;
+  const spike = md > 0 && q.some(v => v > 2 * md), tip = [];
+  if (pe > 100) tip.push('P/E trên 100x: LNST TTM rất nhỏ, ít ý nghĩa');
+  if (spike) tip.push('Một quý trong 4 quý TTM lớn hơn 2 lần trung vị: LNST TTM có thể gồm khoản không thường xuyên (chưa tách được)');
+  return tip.length ? `<span title="${esc(tip.join('. '))}">${nf(pe, 1)}x *</span>` : nf(pe, 1) + 'x';
+}
 function listed() {
   const pane = $('#nn-fin-listed'); if (!pane || !E) return;
   const i = F.periods.length - 1, T = m => E.total(m, E.tickers, 'ttm').per;
@@ -621,7 +666,7 @@ function listed() {
     .sort((x, y) => (F.groups.findIndex(g => g.id === x.group) - F.groups.findIndex(g => g.id === y.group)) || ((y.r ?? 0) - (x.r ?? 0))).forEach(c => {
       const g = gl[c.group], pe = V[c.ticker]?.pe;
       const t = el('div', 'fb-co' + (c.ticker === want ? ' nn-want' : ''), `<div class="fb-co-h"><b>${c.ticker}</b><span class="fb-co-g" style="--c:${g.color}">${esc(g.label)}</span></div><p>${esc(c.note || '')}</p>
-        <dl><div><dt>Doanh thu</dt><dd>${nf(c.r)}</dd></div><div><dt>LNST cổ đông mẹ</dt><dd>${nf(c.p)}</dd></div><div><dt>Biên gộp</dt><dd>${nf(c.m, 1)}%</dd></div><div><dt>CFO</dt><dd>${nf(c.cf)}</dd></div><div><dt>Tồn kho cuối kỳ</dt><dd>${nf(c.iv)}</dd></div><div><dt>P/E</dt><dd>${fin(pe) && pe > 0 ? nf(pe, 1) + 'x' : '–'}</dd></div></dl><div class="fb-spark"></div>`);
+        <dl><div><dt>Doanh thu</dt><dd>${nf(c.r)}</dd></div><div><dt>LNST cổ đông mẹ</dt><dd>${nf(c.p)}</dd></div><div><dt>Biên gộp</dt><dd>${nf(c.m, 1)}%</dd></div><div><dt>CFO</dt><dd>${nf(c.cf)}</dd></div><div><dt>Tồn kho cuối kỳ</dt><dd>${nf(c.iv)}</dd></div><div><dt>P/E (trailing)</dt><dd>${peCell(c, pe)}</dd></div></dl><div class="fb-spark"></div>`);
       t.dataset.code = c.ticker; t.dataset.g = c.group; t.id = 'nn-co-' + c.ticker; grid.append(t);
       if (window.ChartTypes) requestAnimationFrame(() => ChartTypes.spark(t.querySelector('.fb-spark'), F.data[c.ticker].npat_parent.slice(-12), g.color));
     });
@@ -706,7 +751,7 @@ function asof() {
     price: () => `${mL(last('wb_coffee_robusta').date)} (World Bank, ${D.series.wb_coffee_robusta.release?.replace('Updated on ', '') || ''}) · ${mL(last('fao_rice_vn5').date)} (FAO)`,
     trade: () => `${mL(last('hq_x_coffee').date)} (Hải quan) · ${pub('MAE_OCT26')} (Bộ NN&MT)`, balance: () => `${pub('USDA_GRAIN_OCT26')} (USDA GAIN) · PSD cà phê ${dL(D.psd_coffee?.checked)}`,
     broad: () => `${pub('NSO_YB25')} (Niên giám) · 10T/2026 (Cục Thống kê)`, policy: () => 'rà ngày 02/12/2026',
-    fin: () => F ? `BCTC đến ${qL(F.periods.at(-1))} · tải ${dL(F.captured)}` : '', listed: () => { const v = window.COMPANY_VALUATION?.companies?.SBT?.date; return `BCTC ${F ? qL(F.periods.at(-1)) : ''}${v ? ' · P/E ' + dL(v) : ''}`; }};
+    fin: () => F ? `BCTC đến ${qL(F.periods.at(-1))} · tải ${dL(F.captured)}` : '', listed: () => { const v = Object.values(window.COMPANY_VALUATION?.companies || {}).map(c => c && c.date).filter(Boolean).sort().at(-1); return `BCTC ${F ? qL(F.periods.at(-1)) : ''}${v ? ' · P/E ' + dL(v) : ''}`; }};
   $$('[data-asof]').forEach(n => { try { n.textContent = t[n.dataset.asof] ? 'Dữ liệu mới nhất: ' + t[n.dataset.asof]() : ''; } catch (e) { n.textContent = ''; } });
 }
 window.AgriKit = {OBS, find, one, PIC};

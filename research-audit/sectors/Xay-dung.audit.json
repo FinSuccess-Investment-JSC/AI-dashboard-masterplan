@@ -1,0 +1,2518 @@
+{
+ "page": "Xay-dung",
+ "cycle_key": "construction",
+ "audited_at": "2026-12-11",
+ "worktree": "wt-research-audit",
+ "related_pages": [
+  "Dau-tu-cong (chỉ redirect sang Xay-dung/, Dau-tu-cong/index.html:5-6)",
+  "Vat-lieu-xay-dung (cùng khóa valuation `construction`, cycle riêng `construction_materials`)"
+ ],
+ "method": "Đọc code + dữ liệu repo; render Playwright cục bộ (chart_manifest + dump Chart.js datasets) để đếm chart thật và đối chiếu số; không tải dữ liệu mới, không sửa file ứng dụng.",
+ "charts": [
+  {
+   "id": "xd-01 (3 svg: Nhà thầu dân dụng & nhà xưởng / Nhà thầu hạ tầng / Đầu tư & khai thác BOT)",
+   "tab": "mt1",
+   "sub_tab": "00 Bản đồ ngành",
+   "title": "Chuỗi giá trị ngành (3 sơ đồ SVG)",
+   "series": [],
+   "unit": "",
+   "freq": "tĩnh",
+   "history": "hiện trạng (snapshot 11/10/2026)",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-frame.js:251 (block xd-01), app/construction-dashboard.js:23-40",
+   "file": null,
+   "economic_meaning": "Vị trí mã niêm yết trong chuỗi: ký HĐ -> huy động -> thi công -> nghiệm thu; BOT: chuẩn bị -> thu phí -> chuyển giao",
+   "investment_question": "Mã nào ở khâu nào, ai chịu rủi ro giá vật liệu/chậm giải ngân",
+   "signal_type": "structural"
+  },
+  {
+   "id": "sectorAssessment",
+   "tab": "mt1",
+   "sub_tab": "01 Triển vọng",
+   "title": "Đánh giá ngành (thẻ trống: 'Minh họa · Chưa chấm điểm · Chưa có luận điểm cho kỳ này')",
+   "series": [],
+   "unit": "điểm /10",
+   "freq": "tĩnh",
+   "history": "-",
+   "derived": null,
+   "data_source": "Xay-dung/app/sector-assessment.js; data/sector-assessment/construction.json (status=illustration, theses=[], catalysts=[])",
+   "file": "data/sector-assessment/construction.json",
+   "economic_meaning": "Chưa có luận điểm/catalyst có chấm điểm",
+   "investment_question": "Quan điểm tổng thể ngành",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chGdpCons (xd-31)",
+   "tab": "mt2",
+   "sub_tab": "01 Toàn thị trường",
+   "title": "GDP ngành xây dựng (% so cùng kỳ, lũy kế, giá hiện hành)",
+   "series": [
+    "GDP xây dựng lũy kế, giá hiện hành"
+   ],
+   "unit": "% YoY",
+   "freq": "quý",
+   "history": "Q1/25-Q3/26 (7 điểm); dữ liệu Wi có 31 quý từ 2019-03",
+   "derived": "YoY = lũy kế quý / lũy kế quý cùng kỳ - 1 (construction-dashboard.js:143); Q3/26 = 19,35%",
+   "data_source": "data/construction-wi-data.json blocks.macro.series.gdp_construction_nominal (31 điểm) + construction-public-data.json (11 điểm từ 2024-03); app/construction-dashboard.js:142-147",
+   "file": "data/construction-wi-data.json",
+   "economic_meaning": "Giá trị tăng thêm ngành xây dựng danh nghĩa (gồm lạm phát vật liệu)",
+   "investment_question": "Khối lượng xây dựng toàn nền kinh tế tăng/giảm",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "(không id) GDP xây dựng phát sinh từng quý",
+   "tab": "mt2",
+   "sub_tab": "01 Toàn thị trường",
+   "title": "GDP xây dựng phát sinh từng quý (nghìn tỷ, giá hiện hành)",
+   "series": [
+    "GDP xây dựng trong quý"
+   ],
+   "unit": "nghìn tỷ VND",
+   "freq": "quý",
+   "history": "Q1/2024-Q3/2026 (11 điểm)",
+   "derived": "Quý lẻ = lũy kế - lũy kế quý trước cùng năm (xd-frame.js:479-493); Q3/26 = 630,2-374,0 = 256,3",
+   "data_source": "Xay-dung/app/xd-frame.js:479-493 từ gdp_construction_nominal",
+   "file": "data/construction-wi-data.json",
+   "economic_meaning": "Nhịp quý của GDP xây dựng, tách mùa vụ lũy kế",
+   "investment_question": "Quý gần nhất tăng nhanh hay chậm so cùng kỳ (Q3/26 256,3 vs 208,2 = +23,1%)",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chCredit (xd-30)",
+   "tab": "mt2",
+   "sub_tab": "01 Toàn thị trường",
+   "title": "Tín dụng ngành xây dựng (nghìn tỷ, cuối tháng)",
+   "series": [
+    "Dư nợ tín dụng xây dựng"
+   ],
+   "unit": "nghìn tỷ VND",
+   "freq": "tháng",
+   "history": "T1/25-T9/26 (21 điểm); cycle giữ 93 điểm từ 2019-01",
+   "derived": "r.value/1000; trục không từ 0 (zeroBase:false)",
+   "data_source": "data/construction-public-data.json macro.credit_construction (21 điểm) và wi-data (92 điểm); construction-dashboard.js:135-140",
+   "file": "data/construction-public-data.json",
+   "economic_meaning": "Vốn vay cho chủ đầu tư/nhà thầu; tồn kho cuối tháng",
+   "investment_question": "Nguồn vốn tín dụng cho xây dựng/BĐS có nới không",
+   "signal_type": "leading"
+  },
+  {
+   "id": "(không id) Biên gộp theo quý CTD, HBC",
+   "tab": "mt2",
+   "sub_tab": "02 Dân dụng & nhà xưởng",
+   "title": "Biên gộp theo quý (%)",
+   "series": [
+    "CTD",
+    "HBC"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "Q1/2022-Q3/2026 (19 quý)",
+   "derived": "gross/revenue quý riêng (xd-frame.js:246)",
+   "data_source": "Xay-dung/app/xd-frame.js (CIV = CTD+HBC) từ XD_FIN",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Biên mỏng (CTD ~4%, HBC ~8%); nhà thầu gánh rủi ro giá cố định",
+   "investment_question": "Biên có bị vật liệu/nhân công ăn mòn không",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "(không id) Doanh thu thuần CTD, HBC theo quý",
+   "tab": "mt2",
+   "sub_tab": "02 Dân dụng & nhà xưởng",
+   "title": "Doanh thu thuần CTD, HBC theo quý (tỷ đồng)",
+   "series": [
+    "CTD",
+    "HBC"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "Q1/2022-Q3/2026",
+   "derived": "cột chồng, quý riêng",
+   "data_source": "Xay-dung/app/xd-frame.js (CIV = CTD+HBC) từ XD_FIN",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Khối lượng ghi nhận theo tiến độ",
+   "investment_question": "Doanh thu có theo kịp backlog không",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "(không id) Giá thép CB300 và xi măng (chỉ số bình quân 2024 = 100)",
+   "tab": "mt2",
+   "sub_tab": "02 Dân dụng & nhà xưởng",
+   "title": "Giá thép CB300 Hòa Phát + xi măng (Sở Xây dựng)",
+   "series": [
+    "Thép CB300 Hòa Phát",
+    "Xi măng (Sở Xây dựng)"
+   ],
+   "unit": "chỉ số",
+   "freq": "tháng",
+   "history": "T1/2024-T12/2026 (T12 chưa trọn tháng)",
+   "derived": "giá/bình quân 2024 x100; thép gốc là bình quân 6-12/2024 (Wi từ 6/2024); xi măng, đá là chuỗi bậc thang ffill theo quý (Wi cement_price = 1,71759 từ 2026-07 đến 2026-10)",
+   "data_source": "Xay-dung/app/xd-frame.js:426-431; data/construction-wi-data.json commodity.rebar_hpg, cement_price",
+   "file": "data/construction-wi-data.json",
+   "economic_meaning": "Chi phí chính của nhà thầu dân dụng",
+   "investment_question": "Nhà thầu dân dụng chịu áp lực giá thép/xi măng thế nào",
+   "signal_type": "risk"
+  },
+  {
+   "id": "(không id) Doanh thu thuần và CFO từng quý, CTD+HBC",
+   "tab": "mt2",
+   "sub_tab": "02 Dân dụng & nhà xưởng",
+   "title": "Doanh thu thuần và CFO từng quý, CTD + HBC",
+   "series": [
+    "Doanh thu thuần",
+    "CFO"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "Q1/2022-Q3/2026",
+   "derived": "cộng hai mã",
+   "data_source": "Xay-dung/app/xd-frame.js (CIV = CTD+HBC) từ XD_FIN",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chuyển doanh thu thành tiền",
+   "investment_question": "Tiền thu từ chủ đầu tư có theo kịp doanh thu không",
+   "signal_type": "risk"
+  },
+  {
+   "id": "(không id) Phải thu KH ÷ doanh thu TTM, CTD/HBC",
+   "tab": "mt2",
+   "sub_tab": "02 Dân dụng & nhà xưởng",
+   "title": "Phải thu khách hàng ÷ doanh thu TTM (lần)",
+   "series": [
+    "CTD",
+    "HBC"
+   ],
+   "unit": "lần",
+   "freq": "quý",
+   "history": "Q1/2022-Q3/2026",
+   "derived": "phải thu KH ngắn hạn cuối quý / doanh thu 4 quý",
+   "data_source": "Xay-dung/app/xd-frame.js (CIV = CTD+HBC) từ XD_FIN",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng doanh thu, rủi ro chủ đầu tư BĐS",
+   "investment_question": "Phải thu phình lên hay không",
+   "signal_type": "risk"
+  },
+  {
+   "id": "chPubInv (xd-40)",
+   "tab": "mt2",
+   "sub_tab": "03 Thi công hạ tầng",
+   "title": "Vốn NSNN thực hiện theo tháng (Trung ương, Địa phương; xếp chồng)",
+   "series": [
+    "Trung ương",
+    "Địa phương"
+   ],
+   "unit": "nghìn tỷ VND",
+   "freq": "tháng",
+   "history": "T12/23-T11/26 (36 tháng); NSO có 96 tháng từ 2018",
+   "derived": "Trung ương = pub_inv_central; Địa phương = pub_inv_local, thiếu số thì (lm[..]?.value??0) = 0 (construction-dashboard.js:164); tổng bảng = pub_inv",
+   "data_source": "app/construction-dashboard.js:156-171; data/construction-public-data.json macro.pub_inv_central/local",
+   "file": "data/construction-public-data.json",
+   "economic_meaning": "Dòng tiền Nhà nước chi cho hạ tầng - cầu của nhà thầu",
+   "investment_question": "Đầu tư công đang tăng tốc hay chậm",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chPubYtd (xd-41)",
+   "tab": "mt2",
+   "sub_tab": "03 Thi công hạ tầng",
+   "title": "Lũy kế từ đầu năm, so các năm",
+   "series": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "unit": "nghìn tỷ VND",
+   "freq": "tháng (12 điểm/năm)",
+   "history": "2023-2026",
+   "derived": "cộng dồn pub_inv theo tháng; 2026 T12 = null",
+   "data_source": "construction-dashboard.js:172-179",
+   "file": "data/construction-public-data.json",
+   "economic_meaning": "Tiến độ giải ngân so cùng kỳ các năm, loại mùa vụ",
+   "investment_question": "Năm nay vượt các năm trước bao nhiêu",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "(không id) Doanh thu thuần 5 nhà thầu hạ tầng theo quý",
+   "tab": "mt2",
+   "sub_tab": "03 Thi công hạ tầng",
+   "title": "Doanh thu thuần 5 nhà thầu hạ tầng theo quý",
+   "series": [
+    "VCG",
+    "FCN",
+    "DPG",
+    "C4G",
+    "LCG"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "Q1/2022-Q3/2026",
+   "derived": "cột chồng",
+   "data_source": "Xay-dung/app/xd-frame.js (INF = VCG, FCN, DPG, C4G, LCG) từ XD_FIN",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Khối lượng hạ tầng theo tiến độ (VCG, DPG, LCG mixed BĐS/điện)",
+   "investment_question": "Doanh thu nhóm hạ tầng",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "chBasket / xd-72",
+   "tab": "mt2",
+   "sub_tab": "03 Thi công hạ tầng",
+   "title": "Rổ giá vật liệu nhà thầu đường (2024 = 100)",
+   "series": [
+    "Rổ vật liệu",
+    "Đá 1x2",
+    "Nhựa đường",
+    "Xi măng",
+    "Thép"
+   ],
+   "unit": "chỉ số",
+   "freq": "tháng",
+   "history": "T1/24-T12/26 (rổ dừng ở T10/26)",
+   "derived": "Rổ = 37,5% đá + 31,25% nhựa đường + 18,75% xi măng + 12,5% thép (trọng số tự đặt, construction-dashboard.js:210); rổ null nếu thiếu 1 thành phần",
+   "data_source": "app/construction-dashboard.js:205-232; asphalt = public SHFE (trùng cycle), đá/xi măng/thép = Wi",
+   "file": "data/construction-wi-data.json + construction-public-data.json",
+   "economic_meaning": "Chi phí đầu vào nhà thầu đường; nhựa đường là chuỗi SHFE (giá TQ)",
+   "investment_question": "Biên nhà thầu đường (C4G, LCG) bị ép đến đâu",
+   "signal_type": "risk"
+  },
+  {
+   "id": "(không id) Doanh thu thuần và CFO từng quý, 5 nhà thầu hạ tầng",
+   "tab": "mt2",
+   "sub_tab": "03 Thi công hạ tầng",
+   "title": "Doanh thu thuần và CFO từng quý, 5 nhà thầu hạ tầng",
+   "series": [
+    "Doanh thu thuần",
+    "CFO"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "Q1/2022-Q3/2026",
+   "derived": "cộng 5 mã",
+   "data_source": "Xay-dung/app/xd-frame.js (INF = VCG, FCN, DPG, C4G, LCG) từ XD_FIN",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chuyển doanh thu thành tiền",
+   "investment_question": "CFO có theo kịp doanh thu (VCG, LCG CFO âm 6T)",
+   "signal_type": "risk"
+  },
+  {
+   "id": "(không id) Biên gộp theo quý 5 nhà thầu hạ tầng",
+   "tab": "mt2",
+   "sub_tab": "03 Thi công hạ tầng",
+   "title": "Biên gộp theo quý (%)",
+   "series": [
+    "VCG",
+    "FCN",
+    "DPG",
+    "C4G",
+    "LCG"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "Q1/2022-Q3/2026",
+   "derived": "gross/revenue",
+   "data_source": "Xay-dung/app/xd-frame.js (INF = VCG, FCN, DPG, C4G, LCG) từ XD_FIN",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Biên theo tiến độ và giá vật liệu",
+   "investment_question": "Biên hạ tầng thu hẹp hay cải thiện",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "(không id) Phải thu KH ÷ doanh thu TTM, 5 nhà thầu hạ tầng",
+   "tab": "mt2",
+   "sub_tab": "03 Thi công hạ tầng",
+   "title": "Phải thu khách hàng ÷ doanh thu TTM (lần)",
+   "series": [
+    "VCG",
+    "FCN",
+    "DPG",
+    "C4G",
+    "LCG"
+   ],
+   "unit": "lần",
+   "freq": "quý",
+   "history": "Q1/2022-Q3/2026",
+   "derived": "như trên",
+   "data_source": "Xay-dung/app/xd-frame.js (INF = VCG, FCN, DPG, C4G, LCG) từ XD_FIN",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Rủi ro thanh toán chủ đầu tư",
+   "investment_question": "Phải thu nhóm hạ tầng",
+   "signal_type": "risk"
+  },
+  {
+   "id": "(không id) Lưu lượng xe theo dự án",
+   "tab": "mt2",
+   "sub_tab": "04 Đầu tư & khai thác BOT",
+   "title": "Lưu lượng xe theo dự án",
+   "series": [],
+   "unit": "Nghìn lượt xe, tháng",
+   "freq": "tháng",
+   "history": "10/24-09/26 (24 điểm), 8 dự án lớn nhất trong 55",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-bot*.js (xd-bot.js, -map, -ops, -portfolio, -fin); data/bot-data.js",
+   "file": "data/bot-data.js",
+   "economic_meaning": "Doanh thu BOT = lưu lượng x giá vé; nợ vay và thời hạn thu phí quyết định giá trị",
+   "investment_question": "HHV, CII, HUT: dòng thu phí và đòn bẩy",
+   "signal_type": "leading"
+  },
+  {
+   "id": "(không id) Doanh thu thu phí theo thời gian",
+   "tab": "mt2",
+   "sub_tab": "04 Đầu tư & khai thác BOT",
+   "title": "Doanh thu thu phí theo thời gian",
+   "series": [],
+   "unit": "Tỷ đồng (cơ sở VAT chưa rõ)",
+   "freq": "tháng/quý/năm",
+   "history": "theo bộ lọc",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-bot*.js (xd-bot.js, -map, -ops, -portfolio, -fin); data/bot-data.js",
+   "file": "data/bot-data.js",
+   "economic_meaning": "Doanh thu BOT = lưu lượng x giá vé; nợ vay và thời hạn thu phí quyết định giá trị",
+   "investment_question": "HHV, CII, HUT: dòng thu phí và đòn bẩy",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "(không id) Lưu lượng phương tiện qua từng trạm",
+   "tab": "mt2",
+   "sub_tab": "04 Đầu tư & khai thác BOT",
+   "title": "Lưu lượng phương tiện qua từng trạm",
+   "series": [],
+   "unit": "Lượt xe Q3/2026",
+   "freq": "quý",
+   "history": "Q1-Q3/2026",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-bot*.js (xd-bot.js, -map, -ops, -portfolio, -fin); data/bot-data.js",
+   "file": "data/bot-data.js",
+   "economic_meaning": "Doanh thu BOT = lưu lượng x giá vé; nợ vay và thời hạn thu phí quyết định giá trị",
+   "investment_question": "HHV, CII, HUT: dòng thu phí và đòn bẩy",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "(không id) Tăng trưởng lưu lượng so cùng kỳ",
+   "tab": "mt2",
+   "sub_tab": "04 Đầu tư & khai thác BOT",
+   "title": "Tăng trưởng lưu lượng so cùng kỳ",
+   "series": [],
+   "unit": "% YoY",
+   "freq": "tháng/quý",
+   "history": "ô xám = thiếu số",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-bot*.js (xd-bot.js, -map, -ops, -portfolio, -fin); data/bot-data.js",
+   "file": "data/bot-data.js",
+   "economic_meaning": "Doanh thu BOT = lưu lượng x giá vé; nợ vay và thời hạn thu phí quyết định giá trị",
+   "investment_question": "HHV, CII, HUT: dòng thu phí và đòn bẩy",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "(không id) Doanh thu thu phí bình quân trên mỗi lượt xe",
+   "tab": "mt2",
+   "sub_tab": "04 Đầu tư & khai thác BOT",
+   "title": "Doanh thu thu phí bình quân trên mỗi lượt xe",
+   "series": [],
+   "unit": "đồng/lượt xe",
+   "freq": "tháng/quý/năm",
+   "history": "-",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-bot*.js (xd-bot.js, -map, -ops, -portfolio, -fin); data/bot-data.js",
+   "file": "data/bot-data.js",
+   "economic_meaning": "Doanh thu BOT = lưu lượng x giá vé; nợ vay và thời hạn thu phí quyết định giá trị",
+   "investment_question": "HHV, CII, HUT: dòng thu phí và đòn bẩy",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "(không id) Cơ cấu nguồn vốn từng dự án",
+   "tab": "mt2",
+   "sub_tab": "04 Đầu tư & khai thác BOT",
+   "title": "Cơ cấu nguồn vốn từng dự án",
+   "series": [],
+   "unit": "tỷ đồng",
+   "freq": "ngày báo cáo gần nhất",
+   "history": "8/77 dự án có số",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-bot*.js (xd-bot.js, -map, -ops, -portfolio, -fin); data/bot-data.js",
+   "file": "data/bot-data.js",
+   "economic_meaning": "Doanh thu BOT = lưu lượng x giá vé; nợ vay và thời hạn thu phí quyết định giá trị",
+   "investment_question": "HHV, CII, HUT: dòng thu phí và đòn bẩy",
+   "signal_type": "structural"
+  },
+  {
+   "id": "(không id) Dư nợ vay theo từng dự án",
+   "tab": "mt2",
+   "sub_tab": "04 Đầu tư & khai thác BOT",
+   "title": "Dư nợ vay theo từng dự án",
+   "series": [],
+   "unit": "tỷ đồng",
+   "freq": "cuối kỳ",
+   "history": "theo ngày báo cáo",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-bot*.js (xd-bot.js, -map, -ops, -portfolio, -fin); data/bot-data.js",
+   "file": "data/bot-data.js",
+   "economic_meaning": "Doanh thu BOT = lưu lượng x giá vé; nợ vay và thời hạn thu phí quyết định giá trị",
+   "investment_question": "HHV, CII, HUT: dòng thu phí và đòn bẩy",
+   "signal_type": "risk"
+  },
+  {
+   "id": "(không id) Thi công và vòng đời khai thác dự kiến của dự án BOT mới",
+   "tab": "mt2",
+   "sub_tab": "04 Đầu tư & khai thác BOT",
+   "title": "Thi công và vòng đời khai thác dự kiến của dự án BOT mới",
+   "series": [],
+   "unit": "năm",
+   "freq": "tĩnh",
+   "history": "kế hoạch",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-bot*.js (xd-bot.js, -map, -ops, -portfolio, -fin); data/bot-data.js",
+   "file": "data/bot-data.js",
+   "economic_meaning": "Doanh thu BOT = lưu lượng x giá vé; nợ vay và thời hạn thu phí quyết định giá trị",
+   "investment_question": "HHV, CII, HUT: dòng thu phí và đòn bẩy",
+   "signal_type": "structural"
+  },
+  {
+   "id": "(không id) Danh mục dự án BOT theo chỉ tiêu",
+   "tab": "mt2",
+   "sub_tab": "04 Đầu tư & khai thác BOT",
+   "title": "Danh mục dự án BOT theo chỉ tiêu",
+   "series": [],
+   "unit": "tỷ đồng",
+   "freq": "tĩnh",
+   "history": "77 dự án",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-bot*.js (xd-bot.js, -map, -ops, -portfolio, -fin); data/bot-data.js",
+   "file": "data/bot-data.js",
+   "economic_meaning": "Doanh thu BOT = lưu lượng x giá vé; nợ vay và thời hạn thu phí quyết định giá trị",
+   "investment_question": "HHV, CII, HUT: dòng thu phí và đòn bẩy",
+   "signal_type": "structural"
+  },
+  {
+   "id": "(không id) Cơ cấu doanh thu thu phí theo dự án",
+   "tab": "mt2",
+   "sub_tab": "04 Đầu tư & khai thác BOT",
+   "title": "Cơ cấu doanh thu thu phí theo dự án",
+   "series": [],
+   "unit": "tỷ đồng, năm 2024",
+   "freq": "năm",
+   "history": "58/77 dự án có số",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-bot*.js (xd-bot.js, -map, -ops, -portfolio, -fin); data/bot-data.js",
+   "file": "data/bot-data.js",
+   "economic_meaning": "Doanh thu BOT = lưu lượng x giá vé; nợ vay và thời hạn thu phí quyết định giá trị",
+   "investment_question": "HHV, CII, HUT: dòng thu phí và đòn bẩy",
+   "signal_type": "structural"
+  },
+  {
+   "id": "(không id) Bản đồ tài sản BOT theo doanh nghiệp",
+   "tab": "mt2",
+   "sub_tab": "04 Đầu tư & khai thác BOT",
+   "title": "Bản đồ tài sản BOT theo doanh nghiệp",
+   "series": [],
+   "unit": "bản đồ",
+   "freq": "tĩnh",
+   "history": "77 dự án",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-bot*.js (xd-bot.js, -map, -ops, -portfolio, -fin); data/bot-data.js",
+   "file": "data/bot-data.js",
+   "economic_meaning": "Doanh thu BOT = lưu lượng x giá vé; nợ vay và thời hạn thu phí quyết định giá trị",
+   "investment_question": "HHV, CII, HUT: dòng thu phí và đòn bẩy",
+   "signal_type": "structural"
+  },
+  {
+   "id": "(không id) Thời hạn khai thác theo dự án",
+   "tab": "mt2",
+   "sub_tab": "04 Đầu tư & khai thác BOT",
+   "title": "Thời hạn khai thác theo dự án",
+   "series": [],
+   "unit": "năm",
+   "freq": "tĩnh",
+   "history": "theo nguồn chú giải",
+   "derived": null,
+   "data_source": "Xay-dung/app/xd-bot*.js (xd-bot.js, -map, -ops, -portfolio, -fin); data/bot-data.js",
+   "file": "data/bot-data.js",
+   "economic_meaning": "Doanh thu BOT = lưu lượng x giá vé; nợ vay và thời hạn thu phí quyết định giá trị",
+   "investment_question": "HHV, CII, HUT: dòng thu phí và đòn bẩy",
+   "signal_type": "structural"
+  },
+  {
+   "id": "(không id) C4G · Giá trị gói có tham gia và giá trị phân bổ",
+   "tab": "mt2",
+   "sub_tab": "06 Trúng thầu",
+   "title": "C4G · giá trị gói thầu có tham gia và giá trị phân bổ theo năm trúng thầu",
+   "series": [
+    "Giá trị gói có tham gia",
+    "Giá trị phân bổ"
+   ],
+   "unit": "tỷ VND",
+   "freq": "năm",
+   "history": "2023-2026 (2026 chưa trọn năm)",
+   "derived": "phân bổ = phần của doanh nghiệp trong liên danh; KQ chưa rõ năm bị loại khỏi chart",
+   "data_source": "Dau-thau/app/procurement.js; data/procurement/loader.js (e-GP thủ công, lớp nguồn B/C)",
+   "file": "data/procurement/",
+   "economic_meaning": "Hợp đồng mới đã trúng = tiền đề backlog",
+   "investment_question": "Doanh nghiệp có đủ gói mới thay thế backlog đang chạy không",
+   "signal_type": "leading"
+  },
+  {
+   "id": "(không id) FCN · Giá trị gói có tham gia và giá trị phân bổ",
+   "tab": "mt2",
+   "sub_tab": "06 Trúng thầu",
+   "title": "FCN · giá trị gói thầu có tham gia và giá trị phân bổ theo năm trúng thầu",
+   "series": [
+    "Giá trị gói có tham gia",
+    "Giá trị phân bổ"
+   ],
+   "unit": "tỷ VND",
+   "freq": "năm",
+   "history": "2023-2026 (2026 chưa trọn năm)",
+   "derived": "phân bổ = phần của doanh nghiệp trong liên danh; KQ chưa rõ năm bị loại khỏi chart",
+   "data_source": "Dau-thau/app/procurement.js; data/procurement/loader.js (e-GP thủ công, lớp nguồn B/C)",
+   "file": "data/procurement/",
+   "economic_meaning": "Hợp đồng mới đã trúng = tiền đề backlog",
+   "investment_question": "Doanh nghiệp có đủ gói mới thay thế backlog đang chạy không",
+   "signal_type": "leading"
+  },
+  {
+   "id": "(không id) HHV · Giá trị gói có tham gia và giá trị phân bổ",
+   "tab": "mt2",
+   "sub_tab": "06 Trúng thầu",
+   "title": "HHV · giá trị gói thầu có tham gia và giá trị phân bổ theo năm trúng thầu",
+   "series": [
+    "Giá trị gói có tham gia",
+    "Giá trị phân bổ"
+   ],
+   "unit": "tỷ VND",
+   "freq": "năm",
+   "history": "2023-2026 (2026 chưa trọn năm)",
+   "derived": "phân bổ = phần của doanh nghiệp trong liên danh; KQ chưa rõ năm bị loại khỏi chart",
+   "data_source": "Dau-thau/app/procurement.js; data/procurement/loader.js (e-GP thủ công, lớp nguồn B/C)",
+   "file": "data/procurement/",
+   "economic_meaning": "Hợp đồng mới đã trúng = tiền đề backlog",
+   "investment_question": "Doanh nghiệp có đủ gói mới thay thế backlog đang chạy không",
+   "signal_type": "leading"
+  },
+  {
+   "id": "(không id) LCG · Giá trị gói có tham gia và giá trị phân bổ",
+   "tab": "mt2",
+   "sub_tab": "06 Trúng thầu",
+   "title": "LCG · giá trị gói thầu có tham gia và giá trị phân bổ theo năm trúng thầu",
+   "series": [
+    "Giá trị gói có tham gia",
+    "Giá trị phân bổ"
+   ],
+   "unit": "tỷ VND",
+   "freq": "năm",
+   "history": "2023-2026 (2026 chưa trọn năm)",
+   "derived": "phân bổ = phần của doanh nghiệp trong liên danh; KQ chưa rõ năm bị loại khỏi chart",
+   "data_source": "Dau-thau/app/procurement.js; data/procurement/loader.js (e-GP thủ công, lớp nguồn B/C)",
+   "file": "data/procurement/",
+   "economic_meaning": "Hợp đồng mới đã trúng = tiền đề backlog",
+   "investment_question": "Doanh nghiệp có đủ gói mới thay thế backlog đang chạy không",
+   "signal_type": "leading"
+  },
+  {
+   "id": "(không id) VCG · Giá trị gói có tham gia và giá trị phân bổ",
+   "tab": "mt2",
+   "sub_tab": "06 Trúng thầu",
+   "title": "VCG · giá trị gói thầu có tham gia và giá trị phân bổ theo năm trúng thầu",
+   "series": [
+    "Giá trị gói có tham gia",
+    "Giá trị phân bổ"
+   ],
+   "unit": "tỷ VND",
+   "freq": "năm",
+   "history": "2023-2026 (2026 chưa trọn năm)",
+   "derived": "phân bổ = phần của doanh nghiệp trong liên danh; KQ chưa rõ năm bị loại khỏi chart",
+   "data_source": "Dau-thau/app/procurement.js; data/procurement/loader.js (e-GP thủ công, lớp nguồn B/C)",
+   "file": "data/procurement/",
+   "economic_meaning": "Hợp đồng mới đã trúng = tiền đề backlog",
+   "investment_question": "Doanh nghiệp có đủ gói mới thay thế backlog đang chạy không",
+   "signal_type": "leading"
+  },
+  {
+   "id": "(không id) C4G · Tập trung khách hàng",
+   "tab": "mt2",
+   "sub_tab": "06 Trúng thầu",
+   "title": "C4G · tập trung khách hàng (Top-1, Top-3, HHI)",
+   "series": [],
+   "unit": "% giá trị gói",
+   "freq": "mọi năm",
+   "history": "theo mẫu KQ",
+   "derived": "tỷ trọng theo giá trị gói có tham gia; chỉ KQ có giá trị",
+   "data_source": "Dau-thau/app/procurement.js",
+   "file": "data/procurement/",
+   "economic_meaning": "Phụ thuộc chủ đầu tư/ban QLDA",
+   "investment_question": "Rủi ro tập trung khách hàng (HHV Top-1 67,6%, HHI 0,51)",
+   "signal_type": "risk"
+  },
+  {
+   "id": "(không id) FCN · Tập trung khách hàng",
+   "tab": "mt2",
+   "sub_tab": "06 Trúng thầu",
+   "title": "FCN · tập trung khách hàng (Top-1, Top-3, HHI)",
+   "series": [],
+   "unit": "% giá trị gói",
+   "freq": "mọi năm",
+   "history": "theo mẫu KQ",
+   "derived": "tỷ trọng theo giá trị gói có tham gia; chỉ KQ có giá trị",
+   "data_source": "Dau-thau/app/procurement.js",
+   "file": "data/procurement/",
+   "economic_meaning": "Phụ thuộc chủ đầu tư/ban QLDA",
+   "investment_question": "Rủi ro tập trung khách hàng (HHV Top-1 67,6%, HHI 0,51)",
+   "signal_type": "risk"
+  },
+  {
+   "id": "(không id) HHV · Tập trung khách hàng",
+   "tab": "mt2",
+   "sub_tab": "06 Trúng thầu",
+   "title": "HHV · tập trung khách hàng (Top-1, Top-3, HHI)",
+   "series": [],
+   "unit": "% giá trị gói",
+   "freq": "mọi năm",
+   "history": "theo mẫu KQ",
+   "derived": "tỷ trọng theo giá trị gói có tham gia; chỉ KQ có giá trị",
+   "data_source": "Dau-thau/app/procurement.js",
+   "file": "data/procurement/",
+   "economic_meaning": "Phụ thuộc chủ đầu tư/ban QLDA",
+   "investment_question": "Rủi ro tập trung khách hàng (HHV Top-1 67,6%, HHI 0,51)",
+   "signal_type": "risk"
+  },
+  {
+   "id": "(không id) LCG · Tập trung khách hàng",
+   "tab": "mt2",
+   "sub_tab": "06 Trúng thầu",
+   "title": "LCG · tập trung khách hàng (Top-1, Top-3, HHI)",
+   "series": [],
+   "unit": "% giá trị gói",
+   "freq": "mọi năm",
+   "history": "theo mẫu KQ",
+   "derived": "tỷ trọng theo giá trị gói có tham gia; chỉ KQ có giá trị",
+   "data_source": "Dau-thau/app/procurement.js",
+   "file": "data/procurement/",
+   "economic_meaning": "Phụ thuộc chủ đầu tư/ban QLDA",
+   "investment_question": "Rủi ro tập trung khách hàng (HHV Top-1 67,6%, HHI 0,51)",
+   "signal_type": "risk"
+  },
+  {
+   "id": "(không id) VCG · Tập trung khách hàng",
+   "tab": "mt2",
+   "sub_tab": "06 Trúng thầu",
+   "title": "VCG · tập trung khách hàng (Top-1, Top-3, HHI)",
+   "series": [],
+   "unit": "% giá trị gói",
+   "freq": "mọi năm",
+   "history": "theo mẫu KQ",
+   "derived": "tỷ trọng theo giá trị gói có tham gia; chỉ KQ có giá trị",
+   "data_source": "Dau-thau/app/procurement.js",
+   "file": "data/procurement/",
+   "economic_meaning": "Phụ thuộc chủ đầu tư/ban QLDA",
+   "investment_question": "Rủi ro tập trung khách hàng (HHV Top-1 67,6%, HHI 0,51)",
+   "signal_type": "risk"
+  },
+  {
+   "id": "xd-fin-pnl",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Doanh thu và lợi nhuận theo doanh nghiệp",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "chọn chỉ tiêu (doanh thu, LNST...) x quý/TTM/năm; cột chồng",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "xd-fin-gm",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Biên gộp theo doanh nghiệp",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "LN gộp / doanh thu từng mã",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "xd-fin-margin",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Biên lợi nhuận theo tầng",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "biên gộp, EBIT, LNST trên doanh thu",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "xd-fin-balances",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Phải thu, ứng trước, tồn kho",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "số dư cuối kỳ; chọn cả nhóm hoặc một mã (mặc định chỉ nhóm civil = CTD+HBC)",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "risk"
+  },
+  {
+   "id": "xd-fin-dso",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Số ngày thu tiền (DSO)",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "ngày",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "phải thu KH bình quân / doanh thu TTM x 365",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "risk"
+  },
+  {
+   "id": "xd-fin-adv",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Ứng trước / Doanh thu TTM",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "lần",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "(13130+13311) / doanh thu 4 quý",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "leading"
+  },
+  {
+   "id": "xd-fin-dio",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Số ngày tồn kho gồm dở dang",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "ngày",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "tồn kho bình quân / giá vốn TTM x 365",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "risk"
+  },
+  {
+   "id": "xd-fin-cfo",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "CFO theo doanh nghiệp",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "LCTT từ HĐKD",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "risk"
+  },
+  {
+   "id": "xd-fin-conv",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Chuyển đổi lợi nhuận thành tiền",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "lần",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "CFO/LNST, CFO/EBITDA",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "risk"
+  },
+  {
+   "id": "xd-fin-wc",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Tiền giữ lại ở vốn lưu động",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "biến động phải thu, tồn kho, phải trả trong LCTT",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "risk"
+  },
+  {
+   "id": "xd-fin-debt",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Cơ cấu nợ vay",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "nợ vay NH/DH (cột), tiền và đầu tư NH, nợ vay ròng (đường)",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "risk"
+  },
+  {
+   "id": "xd-fin-lev",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Đòn bẩy theo doanh nghiệp",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "lần",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "nợ vay ròng / EBITDA TTM",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "risk"
+  },
+  {
+   "id": "xd-fin-int",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Chi phí lãi vay và khả năng trả lãi",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "% và lần",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "lãi vay/nợ vay bình quân; EBIT/lãi vay",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "risk"
+  },
+  {
+   "id": "xd-fin-fcf",
+   "tab": "mt14",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Dòng tiền tự do theo doanh nghiệp",
+   "series": [
+    "theo mã (CTD, HBC, VCG, FCN, DPG, C4G, LCG, HHV, CII, HUT)"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "Q4/2019-Q3/2026 (28 quý; balances 31 quý từ Q1/2019)",
+   "derived": "FCF = CFO - capex",
+   "data_source": "Xay-dung/app/xd-finance.js (window.XD_FIN); data/construction-financials.json",
+   "file": "data/construction-financials.json",
+   "economic_meaning": "Chất lượng thu nhập, vốn lưu động, đòn bẩy của nhà thầu",
+   "investment_question": "Lãi có chuyển thành tiền; ai có rủi ro thanh khoản",
+   "signal_type": "risk"
+  },
+  {
+   "id": "sector-co-dash",
+   "tab": "mt14",
+   "sub_tab": "02 Doanh nghiệp niêm yết",
+   "title": "Định giá so với hiệu quả sinh lời (scatter SVG, bảng 17 mã)",
+   "series": [
+    "P/E",
+    "P/B",
+    "ROE",
+    "..."
+   ],
+   "unit": "lần",
+   "freq": "ngày (phiên 09/12/2026)",
+   "history": "snapshot",
+   "derived": "lọc nhóm: Tất cả (17), civil (2), infra (5), BOT (3), VLXD (7)",
+   "data_source": "Xay-dung/app/peer-valuation.js, app/company-trend.js; data/company-valuation.js, data/company-comparison.js, data/company-quarterly.js",
+   "file": "data/company-valuation.js",
+   "economic_meaning": "Định giá tương đối theo ROE",
+   "investment_question": "Mã nào rẻ so với hiệu quả sinh lời",
+   "signal_type": "structural"
+  },
+  {
+   "id": "(không id) P/B rổ ngành theo phiên",
+   "tab": "mt14",
+   "sub_tab": "02 Doanh nghiệp niêm yết",
+   "title": "P/B rổ ngành theo phiên (Xây dựng công trình; Hạ tầng, cầu đường)",
+   "series": [
+    "P/B Xây dựng công trình",
+    "P/B Hạ tầng, cầu đường"
+   ],
+   "unit": "lần",
+   "freq": "mỗi 5 phiên",
+   "history": "01/10/2024-09/12/2026 (110 điểm)",
+   "derived": "rổ ngành WiData (5 mã/rổ)",
+   "data_source": "data/daily-data.js (SECTOR_DAILY); Xay-dung/app/sector-smart.js",
+   "file": "data/daily-data.js",
+   "economic_meaning": "Định giá nhóm theo tài sản",
+   "investment_question": "Nhóm nào rẻ",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "(không id) Xu hướng tài chính theo kỳ (CTD / VCG, FCN, DPG, LCG)",
+   "tab": "mt14",
+   "sub_tab": "02 Doanh nghiệp niêm yết",
+   "title": "Xu hướng tài chính theo kỳ (chọn chỉ tiêu, bật/tắt mã)",
+   "series": [
+    "CTD"
+   ],
+   "unit": "đa chỉ tiêu",
+   "freq": "quý",
+   "history": "Q4/2023-Q3/2026 (12 điểm hiển thị; nguồn từ Q1/2021)",
+   "derived": "-",
+   "data_source": "Xay-dung/app/peer-valuation.js, app/company-trend.js; data/company-valuation.js, data/company-comparison.js, data/company-quarterly.js",
+   "file": "data/company-quarterly.js",
+   "economic_meaning": "Xu hướng từng mã",
+   "investment_question": "Mã nào cải thiện",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "vbt-v2-rs",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "Sức mạnh tương đối của ngành so với các ngành khác (RS 0-100)",
+   "series": [
+    "RS (0-100)",
+    "Trung vị 50"
+   ],
+   "unit": "điểm",
+   "freq": "tháng",
+   "history": "2021-12-2026-11 (60 điểm)",
+   "derived": "active 12-1 so VN-Index, xếp hạng giữa các ngành",
+   "data_source": "assets/valuation-backtest.js; data/valuation-backtest/rs.js",
+   "file": "data/valuation-backtest/rs.js",
+   "economic_meaning": "Động lượng giá tương đối",
+   "investment_question": "Ngành đang được thị trường ưa/chê",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "vbt-v2-hero",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "Định giá ngành theo thời gian (P/B, dải P10-P90 cuốn chiếu)",
+   "series": [
+    "P/B",
+    "P10-P90 cuốn chiếu",
+    "Trung vị cuốn chiếu"
+   ],
+   "unit": "lần",
+   "freq": "tháng (cuối tháng)",
+   "history": "2021-12-31-2026-12-08 (61 điểm)",
+   "derived": "P/B tổng hợp = Σ vốn hóa / Σ VCSH cổ đông mẹ, rổ 17 mã trọng số vốn hóa; hiện 0,8892 (phân vị 0%)",
+   "data_source": "data/valuation-backtest/construction.json series.pb; snapshot",
+   "file": "data/valuation-backtest/construction.json",
+   "economic_meaning": "Giá so vốn chủ sở hữu toàn rổ",
+   "investment_question": "Định giá đang ở vùng nào so lịch sử 60T",
+   "signal_type": "structural"
+  },
+  {
+   "id": "vbt-v2-ret",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "Định giá càng cao, lợi suất về sau thay đổi ra sao (scatter percentile P/B vs excess 6T)",
+   "series": [
+    "Tháng quan sát",
+    "CI 95%",
+    "Đường làm trơn"
+   ],
+   "unit": "% excess",
+   "freq": "tháng",
+   "history": "49 tháng có percentile 60T",
+   "derived": "PIT strict; CI bootstrap khối",
+   "data_source": "valuation-backtest/construction.json correction.pb, scatter.pb",
+   "file": "data/valuation-backtest/construction.json",
+   "economic_meaning": "Quan hệ định giá -> lợi suất",
+   "investment_question": "P/B thấp có dẫn tới vượt VN-Index không",
+   "signal_type": "leading"
+  },
+  {
+   "id": "vbt-v2-win",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "Xác suất thắng 6T theo vùng percentile",
+   "series": [
+    "p_rel (hơn VN-Index)",
+    "p_abs (lãi>0)",
+    "Nền p_rel 35%"
+   ],
+   "unit": "%",
+   "freq": "-",
+   "history": "49 tháng; 7 vùng",
+   "derived": "-",
+   "data_source": "valuation-backtest/construction.json buckets.pb",
+   "file": "data/valuation-backtest/construction.json",
+   "economic_meaning": "Win-rate theo vùng định giá",
+   "investment_question": "Vùng rẻ thắng bao nhiêu %",
+   "signal_type": "leading"
+  },
+  {
+   "id": "vbt-v2-dd",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "Xác suất giảm sâu (MAE) và MDD 6T theo vùng",
+   "series": [
+    "Xác suất giảm >15%",
+    "MDD median"
+   ],
+   "unit": "% / %",
+   "freq": "-",
+   "history": "49 tháng",
+   "derived": "dual-axis y (%) và y1 (MDD %)",
+   "data_source": "valuation-backtest/construction.json buckets.pb",
+   "file": "data/valuation-backtest/construction.json",
+   "economic_meaning": "Rủi ro giảm sâu theo vùng",
+   "investment_question": "Mua vùng rẻ có chịu drawdown lớn không",
+   "signal_type": "risk"
+  },
+  {
+   "id": "vbt-v2-models",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "Mô hình xác suất có dự báo tốt hơn mức nền không (ΔBrier)",
+   "series": [
+    "Δ Brier = M0 - mô hình"
+   ],
+   "unit": "Brier",
+   "freq": "-",
+   "history": "n=42-55 tháng",
+   "derived": "-",
+   "data_source": "valuation-backtest/construction.json models",
+   "file": "data/valuation-backtest/construction.json",
+   "economic_meaning": "Kiểm mô hình dự báo",
+   "investment_question": "Có tín hiệu dự báo hay không",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "vbt-v2-policy",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "Thử nghiệm quy tắc RS cao + định giá thấp, giữ 6 tháng (khối chữ)",
+   "series": [],
+   "unit": "-",
+   "freq": "-",
+   "history": "1 episode hoàn tất",
+   "derived": "tiêu chí chưa khóa; Δ -5,4%",
+   "data_source": "valuation-backtest/construction.json policy",
+   "file": "data/valuation-backtest/construction.json",
+   "economic_meaning": "Quy tắc kết hợp",
+   "investment_question": "Có đủ bằng chứng không (chưa)",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "vbt-v2-trig",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "Sau khi trigger kích hoạt, lợi suất tích lũy (event path)",
+   "series": [
+    "P25-P75",
+    "Trung vị",
+    "Ngành"
+   ],
+   "unit": "% tích lũy",
+   "freq": "tháng sau trigger",
+   "history": "25 tháng; T3 3 sự kiện",
+   "derived": "-",
+   "data_source": "valuation-backtest/construction.json triggers.event_paths",
+   "file": "data/valuation-backtest/construction.json",
+   "economic_meaning": "Event study",
+   "investment_question": "Sau trigger đắt/rẻ giá đi đâu",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "vbt-v2-strat",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "Làm theo quy tắc định giá, tài sản ra sao (NAV)",
+   "series": [
+    "Mua và giữ ngành",
+    "Định giá",
+    "+ Chu kỳ",
+    "+ Động lượng"
+   ],
+   "unit": "NAV",
+   "freq": "tháng",
+   "history": "2022-12-30-2026-12-08 (49 điểm; 3,88 năm)",
+   "derived": "CAGR bh 0,62%, val 13,05%, val+cycle 14,45%; chi phí 45-55 bps",
+   "data_source": "valuation-backtest/construction.json strategy",
+   "file": "data/valuation-backtest/construction.json",
+   "economic_meaning": "Giá trị gia tăng quy tắc",
+   "investment_question": "Quy tắc đánh bại mua-giữ không (chênh lệch không có ý nghĩa thống kê)",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "vbt-v2-sdd",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "Mức sụt giảm từ đỉnh",
+   "series": [
+    "Mua và giữ ngành",
+    "Định giá",
+    "+ Chu kỳ",
+    "+ Động lượng"
+   ],
+   "unit": "%",
+   "freq": "tháng",
+   "history": "49 điểm",
+   "derived": "mdd bh -41,2%, val -30,3%",
+   "data_source": "valuation-backtest/construction.json strategy.series",
+   "file": "data/valuation-backtest/construction.json",
+   "economic_meaning": "Rủi ro quy tắc",
+   "investment_question": "Giảm sâu bao nhiêu",
+   "signal_type": "risk"
+  },
+  {
+   "id": "(không id) P/B so với ROE (scatter)",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "P/B so với ROE: CTD gần đường xu hướng ngành",
+   "series": [
+    "ROE TTM",
+    "P/B"
+   ],
+   "unit": "lần",
+   "freq": "phiên",
+   "history": "17 mã",
+   "derived": "hồi quy ngành",
+   "data_source": "Xay-dung/app/peer-valuation.js, app/company-trend.js; data/company-valuation.js, data/company-comparison.js, data/company-quarterly.js",
+   "file": "data/company-valuation.js",
+   "economic_meaning": "Giá so hiệu quả",
+   "investment_question": "Mã rẻ/đắt so ROE",
+   "signal_type": "structural"
+  },
+  {
+   "id": "(không id) P/B so với trung vị 5 năm",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "P/B so với trung vị 5 năm từng mã",
+   "series": [
+    "Trung vị P/B 5 năm",
+    "P/B hiện tại"
+   ],
+   "unit": "lần",
+   "freq": "phiên",
+   "history": "17 mã",
+   "derived": "-",
+   "data_source": "Xay-dung/app/peer-valuation.js, app/company-trend.js; data/company-valuation.js, data/company-comparison.js, data/company-quarterly.js",
+   "file": "data/company-valuation.js",
+   "economic_meaning": "Định giá so lịch sử chính mã",
+   "investment_question": "Mã dưới trung vị (16/17)",
+   "signal_type": "structural"
+  },
+  {
+   "id": "(không id) P/E và EV/EBITDA từng mã",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "P/E TTM và EV/EBITDA TTM",
+   "series": [
+    "P/E TTM",
+    "EV/EBITDA TTM"
+   ],
+   "unit": "lần",
+   "freq": "phiên",
+   "history": "17 mã",
+   "derived": "EBITDA không dương/tiền ròng > vốn hóa thì không có cột EV",
+   "data_source": "Xay-dung/app/peer-valuation.js, app/company-trend.js; data/company-valuation.js, data/company-comparison.js, data/company-quarterly.js",
+   "file": "data/company-valuation.js",
+   "economic_meaning": "Bội số thu nhập",
+   "investment_question": "Mã nào rẻ theo thu nhập",
+   "signal_type": "structural"
+  },
+  {
+   "id": "(không id) Nợ vay đến hạn so với tiền",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "Nợ vay ngắn hạn ÷ tiền và đầu tư ngắn hạn",
+   "series": [
+    "Nợ vay ngắn hạn / tiền"
+   ],
+   "unit": "lần",
+   "freq": "quý",
+   "history": "17 mã",
+   "derived": "7/17 mã > 1 lần",
+   "data_source": "Xay-dung/app/peer-valuation.js, app/company-trend.js; data/company-valuation.js, data/company-comparison.js, data/company-quarterly.js",
+   "file": "data/company-valuation.js",
+   "economic_meaning": "Thanh khoản",
+   "investment_question": "Mã nào rủi ro tái cấp vốn",
+   "signal_type": "risk"
+  },
+  {
+   "id": "valuation-history",
+   "tab": "mt14",
+   "sub_tab": "03 Định giá",
+   "title": "P/E, P/B từng mã theo ngày (tiêu đề ghi 'từ 2018')",
+   "series": [
+    "HHV",
+    "VLB",
+    "KSB",
+    "DHA",
+    "..."
+   ],
+   "unit": "lần",
+   "freq": "ngày",
+   "history": "1250 điểm 2021-11-30 -> 2026-11-30 (dữ liệu daily 2234 ngày, captured 2026-12-01)",
+   "derived": "-",
+   "data_source": "assets/valuation-history-chart.js; data/valuation-daily/construction.js",
+   "file": "data/valuation-daily/construction.json",
+   "economic_meaning": "Quỹ đạo định giá từng mã",
+   "investment_question": "Mã vào vùng rẻ/đắt lịch sử",
+   "signal_type": "structural"
+  },
+  {
+   "id": "sector-cs-pb",
+   "tab": "mt14",
+   "sub_tab": "04 Định giá · Consensus",
+   "title": "P/B ngành xây dựng theo tuần (17 DN, quyền số VCSH) + P/B tại giá mục tiêu",
+   "series": [
+    "P/B ngành xây dựng",
+    "Tới P/B tại giá mục tiêu"
+   ],
+   "unit": "lần",
+   "freq": "tuần",
+   "history": "466 nhãn, trục kéo tới 2026-12-31",
+   "derived": "điểm mục tiêu 1,425 đặt tại 2026-12-31",
+   "data_source": "app/sector-consensus.js; data/consensus-construction.js (as_of 2026-12-01)",
+   "file": "data/consensus-construction.js",
+   "economic_meaning": "Kỳ vọng CTCK so định giá hiện tại",
+   "investment_question": "Upside P/B theo giá mục tiêu",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "sector-cs-upside",
+   "tab": "mt14",
+   "sub_tab": "04 Định giá · Consensus",
+   "title": "Upside theo giá mục tiêu trung vị",
+   "series": [
+    "Upside"
+   ],
+   "unit": "%",
+   "freq": "-",
+   "history": "17 mã (1 CTCK = xám)",
+   "derived": "GMT trung vị / giá - 1",
+   "data_source": "app/sector-consensus.js; data/consensus-construction.js (as_of 2026-12-01)",
+   "file": "data/consensus-construction.js",
+   "economic_meaning": "Kỳ vọng sell-side",
+   "investment_question": "Mã có upside",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "sector-cs-pbtarget",
+   "tab": "mt14",
+   "sub_tab": "04 Định giá · Consensus",
+   "title": "Định giá P/B hiện tại và tại giá mục tiêu",
+   "series": [
+    "P/B hiện tại",
+    "P/B tại GMT"
+   ],
+   "unit": "lần",
+   "freq": "-",
+   "history": "17 mã",
+   "derived": "-",
+   "data_source": "app/sector-consensus.js; data/consensus-construction.js (as_of 2026-12-01)",
+   "file": "data/consensus-construction.js",
+   "economic_meaning": "Kỳ vọng",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "sector-cs-pbgroup",
+   "tab": "mt14",
+   "sub_tab": "04 Định giá · Consensus",
+   "title": "P/B theo nhóm: hiện tại và tại giá mục tiêu",
+   "series": [
+    "P/B hiện tại (trung vị)",
+    "P/B tại GMT (trung vị)"
+   ],
+   "unit": "lần",
+   "freq": "-",
+   "history": "nhóm có >= 2 CTCK",
+   "derived": "trung vị nhóm",
+   "data_source": "app/sector-consensus.js; data/consensus-construction.js (as_of 2026-12-01)",
+   "file": "data/consensus-construction.js",
+   "economic_meaning": "Kỳ vọng",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "sector-cs-rec",
+   "tab": "mt14",
+   "sub_tab": "04 Định giá · Consensus",
+   "title": "Khuyến nghị theo mã (MUA/Trung lập/BÁN)",
+   "series": [
+    "MUA",
+    "Trung lập",
+    "BÁN"
+   ],
+   "unit": "số CTCK",
+   "freq": "-",
+   "history": "17 mã",
+   "derived": "-",
+   "data_source": "app/sector-consensus.js; data/consensus-construction.js (as_of 2026-12-01)",
+   "file": "data/consensus-construction.js",
+   "economic_meaning": "Đồng thuận CTCK",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-c-main",
+   "tab": "mt15",
+   "sub_tab": "s1 Vị trí trong chu kỳ",
+   "title": "Vốn đầu tư thực hiện từ NSNN 3 tháng so cùng kỳ và pha chu kỳ",
+   "series": [
+    "g3 (tổng 3 tháng YoY)",
+    "nền pha"
+   ],
+   "unit": "%",
+   "freq": "tháng",
+   "history": "2020-03-2026-11",
+   "derived": "g3 = Σ3 tháng / Σ3 tháng cùng kỳ - 1; pha theo dấu g và gia tốc d với vùng chết MAD",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction.json views.all.op",
+   "economic_meaning": "Biến điều khiển pha (đầu tư công)",
+   "investment_question": "Ngành đang ở pha nào",
+   "signal_type": "leading"
+  },
+  {
+   "id": "cy-c-q-op",
+   "tab": "mt15",
+   "sub_tab": "s1",
+   "title": "Vốn đầu tư thực hiện từ NSNN theo quý so cùng kỳ",
+   "series": [
+    "Vận hành quý"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "-",
+   "derived": "-",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction.json",
+   "economic_meaning": "Nhịp quý của biến điều khiển",
+   "investment_question": "-",
+   "signal_type": "leading"
+  },
+  {
+   "id": "cy-c-q-rev",
+   "tab": "mt15",
+   "sub_tab": "s1",
+   "title": "Doanh thu so cùng kỳ (10 mã)",
+   "series": [
+    "Doanh thu so cùng kỳ"
+   ],
+   "unit": "% YoY",
+   "freq": "quý",
+   "history": "2019Q1-2026Q3",
+   "derived": "Σ doanh thu cùng mẫu hai kỳ",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction.json views.all.fin",
+   "economic_meaning": "Xác nhận",
+   "investment_question": "Doanh thu theo kịp vốn",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "cy-c-q-gm",
+   "tab": "mt15",
+   "sub_tab": "s1",
+   "title": "Biên lợi nhuận gộp",
+   "series": [
+    "Biên gộp",
+    "Cùng kỳ năm trước"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "-",
+   "derived": "-",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction.json",
+   "economic_meaning": "Xác nhận",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-c-q-npat",
+   "tab": "mt15",
+   "sub_tab": "s1",
+   "title": "LNST cổ đông mẹ quý",
+   "series": [
+    "Quý này",
+    "Cùng kỳ năm trước"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "-",
+   "derived": "Σ npat_parent 10 mã; Q3/26 1.095,1 vs 4.370,2 = -74,9%",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction.json",
+   "economic_meaning": "Xác nhận lợi nhuận",
+   "investment_question": "Lợi nhuận có tăng cùng giải ngân",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "cy-c-q-contrib",
+   "tab": "mt15",
+   "sub_tab": "s1",
+   "title": "Lợi nhuận thay đổi nhờ cả nhóm hay chỉ vài mã (đóng góp)",
+   "series": [
+    "Đóng góp tăng",
+    "Đóng góp giảm"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "-",
+   "derived": "contrib từng mã",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction.json",
+   "economic_meaning": "Tập trung lợi nhuận",
+   "investment_question": "VCG chiếm 90,9% biến động Q3/26",
+   "signal_type": "risk"
+  },
+  {
+   "id": "cy-c-heatmap",
+   "tab": "mt15",
+   "sub_tab": "s1",
+   "title": "Pha từng tháng của các phân ngành (SVG)",
+   "series": [],
+   "unit": "pha",
+   "freq": "tháng",
+   "history": "2025-2026 (36 tháng)",
+   "derived": "-",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction.json",
+   "economic_meaning": "Pha theo phân ngành",
+   "investment_question": "-",
+   "signal_type": "structural"
+  },
+  {
+   "id": "cy-posmap",
+   "tab": "mt15",
+   "sub_tab": "s1",
+   "title": "Vị trí trên bản đồ chu kỳ (quỹ đạo 3/6/12 tháng)",
+   "series": [],
+   "unit": "g, d",
+   "freq": "tháng",
+   "history": "-",
+   "derived": "-",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction.json",
+   "economic_meaning": "Quỹ đạo pha",
+   "investment_question": "-",
+   "signal_type": "structural"
+  },
+  {
+   "id": "cy-c-ind-pub_inv",
+   "tab": "mt15",
+   "sub_tab": "s3 Chỉ báo dẫn dắt",
+   "title": "Vốn đầu tư thực hiện từ NSNN (Mức / YoY / Cùng tháng các năm)",
+   "series": [
+    "pub_inv"
+   ],
+   "unit": "tỷ VND/tháng",
+   "freq": "tháng",
+   "history": "2018-01-2026-11 (96)",
+   "derived": "yoy3m",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/raw/cycle/construction/series/pub_inv.json",
+   "economic_meaning": "Chỉ báo dẫn",
+   "investment_question": "-",
+   "signal_type": "leading"
+  },
+  {
+   "id": "cy-c-ind-credit_construction",
+   "tab": "mt15",
+   "sub_tab": "s3",
+   "title": "Dư nợ tín dụng ngành xây dựng",
+   "series": [
+    "credit_construction"
+   ],
+   "unit": "tỷ VND",
+   "freq": "tháng",
+   "history": "2019-01-2026-09 (93)",
+   "derived": "yoy; cờ 2026-09 (-10,4% m/m)",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/raw/cycle/construction/series/credit_construction.json",
+   "economic_meaning": "Chỉ báo dẫn",
+   "investment_question": "-",
+   "signal_type": "leading"
+  },
+  {
+   "id": "cy-c-ind-contractor_backlog_adv",
+   "tab": "mt15",
+   "sub_tab": "s3",
+   "title": "Người mua trả tiền trước, 7 nhà thầu",
+   "series": [
+    "contractor_backlog_adv"
+   ],
+   "unit": "tỷ VND",
+   "freq": "quý",
+   "history": "2019Q1-2026Q3 (31)",
+   "derived": "Σ(13130+13311) 7 mã",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/raw/cycle/construction/series/contractor_backlog_adv.json",
+   "economic_meaning": "Proxy backlog",
+   "investment_question": "-",
+   "signal_type": "leading"
+  },
+  {
+   "id": "cy-c-ind-cement_output",
+   "tab": "mt15",
+   "sub_tab": "s3",
+   "title": "Sản lượng xi măng",
+   "series": [
+    "cement_output"
+   ],
+   "unit": "triệu tấn/tháng",
+   "freq": "tháng",
+   "history": "2018-01-2026-11 (106)",
+   "derived": "yoy3m",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/raw/cycle/construction/series/cement_output.json",
+   "economic_meaning": "Khối lượng đồng pha",
+   "investment_question": "-",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-c-ind-gdp_construction",
+   "tab": "mt15",
+   "sub_tab": "s3",
+   "title": "GDP xây dựng (giá so sánh, quý lẻ): thẻ mặc định hiện lỗi 'Chưa đủ dữ liệu' (không có canvas)",
+   "series": [
+    "gdp_construction"
+   ],
+   "unit": "tỷ VND/quý",
+   "freq": "quý",
+   "history": "2019Q1-2026Q3 (31)",
+   "derived": "tách lẻ từ lũy kế; yoy 2026 = +57,8%/+63,7%/+58,2%",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/raw/cycle/construction/series/gdp_construction_real.json",
+   "economic_meaning": "Khối lượng đồng pha",
+   "investment_question": "-",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-c-ind-asphalt_shfe",
+   "tab": "mt15",
+   "sub_tab": "s3",
+   "title": "Nhựa đường (SHFE, hợp đồng chính)",
+   "series": [
+    "asphalt_shfe"
+   ],
+   "unit": "CNY/tấn",
+   "freq": "tháng",
+   "history": "2023-10-2026-11 (38)",
+   "derived": "yoy",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/raw/cycle/construction/series/asphalt_shfe.json",
+   "economic_meaning": "Chi phí đầu vào (proxy)",
+   "investment_question": "-",
+   "signal_type": "risk"
+  },
+  {
+   "id": "cy-s2 (chip động lực)",
+   "tab": "mt15",
+   "sub_tab": "s2 Động lực chu kỳ",
+   "title": "Chuỗi động lực: Động lực kinh tế -> Sản lượng/Giá/Chi phí -> Biên -> Lợi nhuận (chip, không chart)",
+   "series": [],
+   "unit": "-",
+   "freq": "-",
+   "history": "-",
+   "derived": "-",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "scripts/cycle_configs/construction.py drivers",
+   "economic_meaning": "Sơ đồ nhân quả",
+   "investment_question": "-",
+   "signal_type": "structural"
+  },
+  {
+   "id": "cy-c-s5-bt",
+   "tab": "mt15",
+   "sub_tab": "s5 Chu kỳ cổ phiếu và backtest",
+   "title": "Mua rổ khi ngành ở pha nào thì thắng VN-Index (phase backtest)",
+   "series": [
+    "Rổ nghiên cứu (tỷ trọng đều)"
+   ],
+   "unit": "% excess",
+   "freq": "-",
+   "history": "2016-2026",
+   "derived": "mọi ô 'weak' hoặc 'insufficient'",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction-research.json",
+   "economic_meaning": "Giá trị của pha với cổ phiếu",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-c-s5-compare",
+   "tab": "mt15",
+   "sub_tab": "s5",
+   "title": "Rổ hơn hay kém VN-Index theo từng kỳ",
+   "series": [
+    "Rổ",
+    "VN-Index"
+   ],
+   "unit": "%",
+   "freq": "3M/1Y/3Y/từ 2018",
+   "history": "-",
+   "derived": "1Y: rổ -40,3% vs VN-Index -4,3%",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction-research.json",
+   "economic_meaning": "Hiệu suất cổ phiếu",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-c-s5-cum",
+   "tab": "mt15",
+   "sub_tab": "s5",
+   "title": "Rổ so VN-Index trước và sau điều chỉnh beta/thanh khoản",
+   "series": [
+    "Tỷ trọng đều",
+    "Trọng số thanh khoản",
+    "VN-Index"
+   ],
+   "unit": "chỉ số",
+   "freq": "ngày",
+   "history": "2022-12 -> 2026-12",
+   "derived": "-",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction-research.json",
+   "economic_meaning": "-",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-c-s5-group",
+   "tab": "mt15",
+   "sub_tab": "s5",
+   "title": "Các phân ngành mạnh hay yếu hơn toàn ngành (10 mã)",
+   "series": [
+    "Toàn ngành",
+    "Nhà thầu xây lắp",
+    "Hạ tầng giao thông",
+    "BOT & thu phí"
+   ],
+   "unit": "chỉ số",
+   "freq": "ngày",
+   "history": "-",
+   "derived": "-",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction-research.json",
+   "economic_meaning": "-",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-s4 (bảng kiểm định, khối bảng)",
+   "tab": "mt15",
+   "sub_tab": "s4 Kiểm định chu kỳ lợi nhuận",
+   "title": "Bảng kiểm định chỉ báo -> doanh thu/LNST/biên (43 cặp, 0 supported)",
+   "series": [],
+   "unit": "r, p_adj",
+   "freq": "-",
+   "history": "n 7-27 quý",
+   "derived": "Pearson, HAC Newey-West, CI bootstrap khối, Holm",
+   "data_source": "assets/sector-cycle.js (+ Xay-dung/app/sector-cycle.js); data/cycle/construction.js, construction-research.js",
+   "file": "data/cycle/construction.json validation",
+   "economic_meaning": "Bằng chứng thống kê",
+   "investment_question": "Chỉ báo dẫn có thực sự dẫn lợi nhuận không",
+   "signal_type": "confirmation"
+  }
+ ],
+ "tables": [
+  {
+   "id": "tbl-pub-inv",
+   "tab": "mt2",
+   "sub_tab": "03 Thi công hạ tầng",
+   "title": "Bảng dữ liệu Vốn NSNN theo tháng (Tổng, YoY, Trung ương, Địa phương, Bộ Xây dựng)",
+   "source": "construction-dashboard.js:166; pub_inv + central/local/moc",
+   "note": "Cột Địa phương thiếu số thì NaN -> '—' (khác chart vẽ 0)"
+  },
+  {
+   "id": "tbl-pub-ytd / tbl-gdp-cons / tbl-credit / tbl-basket",
+   "tab": "mt2",
+   "sub_tab": "01, 03",
+   "title": "Bảng dữ liệu đi kèm chart (lũy kế, GDP lũy kế, tín dụng, rổ giá)",
+   "source": "construction-dashboard.js:145,173,138,230"
+  },
+  {
+   "id": "xd-73",
+   "tab": "mt1",
+   "sub_tab": "01 Triển vọng",
+   "title": "Mốc dự án sắp tới (11 dòng)",
+   "source": "data/construction/hub.json projects[].next; app/xd-flow.js",
+   "note": "Có nguồn và cờ expected/confirmed"
+  },
+  {
+   "id": "xd-60 (bản sao trong XD_SHARE.players) -> 2 bảng ở mt14/02",
+   "tab": "mt14",
+   "sub_tab": "02 Doanh nghiệp niêm yết",
+   "title": "Kế hoạch 2026 / KQ 6T/2026 / Backlog / Rủi ro từng mã; Hợp đồng, gói thầu, giá trị toàn gói, phần của DN, backlog công bố",
+   "source": "Xay-dung/index.html:324-335 (gõ cứng) -> app/xd-frame.js:704-720",
+   "note": "Số 6T/2026 từ báo chí, Q3/2026 đã có trong XD_FIN; cơ sở hợp nhất/mẹ lẫn lộn (finding XD-08)"
+  },
+  {
+   "id": "xd-04 (nội dung tĩnh)",
+   "tab": "mt14",
+   "sub_tab": "02",
+   "title": "Doanh nghiệp theo dõi và biến quyết định của từng nhóm (lần)",
+   "source": "index.html:177-181",
+   "note": "Ghi 'Nội dung tĩnh'; còn đếm 17 DN"
+  },
+  {
+   "id": "peer tables (Doanh thu TTM, LNST hợp nhất TTM, LNST cổ đông mẹ TTM, Ứng trước/DT TTM, Phải thu/DT TTM)",
+   "tab": "mt14",
+   "sub_tab": "02",
+   "title": "Bảng chỉ tiêu theo mã BCTC hợp nhất Q3/2026 (10 mã)",
+   "source": "app/sector-companies.js, data/company-comparison.js",
+   "note": "Có cả LNST hợp nhất và cổ đông mẹ: tốt"
+  },
+  {
+   "id": "sector-cs-table",
+   "tab": "mt14",
+   "sub_tab": "04 Định giá · Consensus",
+   "title": "Chi tiết theo mã: CTCK, MUA/TL/BÁN, GMT, upside, P/B hiện tại và tại GMT, LNST dự phóng, KH LNST 26, P/E fwd (8 bảng)",
+   "source": "data/consensus-construction.js",
+   "note": "P/E fwd và LNST dự phóng nhiều ô null (lnst26f null cho CTD)"
+  },
+  {
+   "id": "procurement tables (Tóm tắt theo mã, Gói chưa có kết quả, Danh sách gói theo DN)",
+   "tab": "mt2",
+   "sub_tab": "06 Trúng thầu",
+   "title": "Xây dựng · Tóm tắt theo mã (6 dòng), Gói thầu chưa có kết quả (3 dòng), Danh sách gói thầu (13 dòng)",
+   "source": "Dau-thau/app/procurement.js, data/procurement/"
+  },
+  {
+   "id": "cy validation table (s4)",
+   "tab": "mt15",
+   "sub_tab": "s4",
+   "title": "43 cặp chỉ báo x phân ngành x mục tiêu: r, n, p_adj, verdict",
+   "source": "data/cycle/construction.json validation.items"
+  },
+  {
+   "id": "xp policy modules (6): 1.1, 1.2, 2.1, 2.2, 3.1, 3.2",
+   "tab": "mt2",
+   "sub_tab": "05 Chính sách (3 tab con: Vốn đầu tư công / Đấu thầu & cơ chế đặc thù / Giá hợp đồng & PPP)",
+   "title": "Mô-đun chính sách có ngày hiệu lực và nguồn",
+   "source": "Xay-dung/app/xd-policy.js, data/xd-policy.js"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "hero",
+   "tab": "all",
+   "location": "Xay-dung/index.html:136-146",
+   "kind": "đoạn mở đầu + 3 tag nguồn",
+   "summary": "Đầu tư công là cầu đi trước: vốn ngân sách đến nhà thầu hạ tầng rồi kéo đá, nhựa đường, xi măng 1-3 quý sau (khung nghiên cứu 11/10/2026, rà 09/11/2026)",
+   "note": "Tag 'Than: ICE · nhựa đường: SHFE · xi măng, đá: Sở XD Hà Nội' thuộc nhóm VLXD, không còn chart tương ứng ở trang này"
+  },
+  {
+   "id": "xd-02",
+   "tab": "mt1",
+   "location": "index.html:163-170",
+   "kind": "3 thẻ 'Vị trí trong chu kỳ' (AI 11/10/2026)",
+   "summary": "Đầu tư công ở pha tăng tốc (643 nghìn tỷ, 62,9% KH); Khối lượng đi trước, biên đi sau; Đợt dự án tiếp theo đã có tên",
+   "note": "Snapshot 2 tháng tuổi, xem XD-09"
+  },
+  {
+   "id": "chart insights (ⓘ 'Cách hiểu trong bối cảnh ngành · AI')",
+   "tab": "mt2",
+   "location": "construction-dashboard.js:140,147,170,179,53,73,230",
+   "kind": "câu diễn giải gắn chart, một phần là chuỗi gõ cứng + số động",
+   "summary": "chCredit, chGdpCons, chPubInv, chPubYtd, chBasket",
+   "note": "Xem XD-10, XD-11"
+  },
+  {
+   "id": "xd-t1 (xd-news)",
+   "tab": "mt7",
+   "location": "app/xd-news.js; data/construction/hub.json (24 bài, 23 sự kiện, 4 chủ đề)",
+   "kind": "luồng tin + chủ đề đang theo dõi (disbursement, rail-airport, contractor-cash, materials)",
+   "summary": "Có ngày đăng, link gốc, 'new_information', 'variable'",
+   "note": "Chất lượng tốt: mỗi sự kiện có số và nguồn"
+  },
+  {
+   "id": "sectorAssessment",
+   "tab": "mt1",
+   "location": "data/sector-assessment/construction.json",
+   "kind": "thẻ đánh giá ngành",
+   "summary": "'Minh họa · Chưa chấm điểm · Chưa có luận điểm cho kỳ này'",
+   "note": "Xem XD-18"
+  },
+  {
+   "id": "xd-90",
+   "tab": "(đáy trang)",
+   "location": "index.html:349-352",
+   "kind": "bảng 'Nguồn dữ liệu và khả năng tự động cập nhật'",
+   "summary": "Nhóm dữ liệu, nguồn, kỳ, cách cập nhật",
+   "note": "Ứng viên tinh gọn: lặp sourceLine từng chart"
+  },
+  {
+   "id": "cycle verdict strip",
+   "tab": "mt15",
+   "location": "assets/sector-cycle.js (verdictStrip)",
+   "kind": "dải kết luận",
+   "summary": "Pha mở rộng · vốn đầu tư +32,0% · LNST Q3/2026 −74,9% · rổ kém VN-Index 2,65 đ.p. · Bằng chứng: yếu",
+   "note": "Mô tả số liệu, không khuyến nghị: đúng tinh thần, nhưng thiếu giải thích VCG (XD-05)"
+  },
+  {
+   "id": "cycle notes/meta_notes",
+   "tab": "mt15",
+   "location": "scripts/cycle_configs/construction.py:118-132",
+   "kind": "ghi chú phương pháp",
+   "summary": "Độ nhạy bỏ CTD: backlog 49,3% -> 31,1%, doanh thu 29,3% -> 11,5%; giải ngân % KH chưa có chuỗi",
+   "note": "Rất tốt về minh bạch"
+  }
+ ],
+ "driver_map": {
+  "chain": "Chính sách/vốn NSNN, tín dụng, FDI/BĐS -> hợp đồng mới + tạm ứng (backlog) -> khối lượng thi công (doanh thu theo tiến độ) -> giá vật liệu/lãi vay -> biên gộp -> LNST + vốn lưu động/CFO -> định giá P/B -> cổ phiếu. Nhà nước là bên trả tiền chính nhóm hạ tầng; thanh toán trễ 2-6 quý (config).",
+  "policy": [
+   "xp policy 6 mô-đun (mt2/05)",
+   "xd-news chủ đề disbursement, rail-airport (mt7)",
+   "xd-73 mốc dự án (mt1/01)"
+  ],
+  "demand": [
+   "chPubInv (xd-40)",
+   "chPubYtd (xd-41)",
+   "chGdpCons (xd-31)",
+   "GDP quý lẻ (xd-frame.js:493)",
+   "chCredit (xd-30)",
+   "Trúng thầu 06 (5 chart theo mã)",
+   "BOT lưu lượng xe (mt2/04)"
+  ],
+  "supply": [
+   "Không có chart công suất nhà thầu; BOT: danh mục 77 dự án, thời hạn khai thác (mt2/04)"
+  ],
+  "pricing": [
+   "Giá hợp đồng cố định: không có chart đơn giá/hiệu chỉnh giá hợp đồng; chỉ mô-đun chính sách 3.1-3.2"
+  ],
+  "cost": [
+   "chBasket (xd-72)",
+   "Giá thép CB300 + xi măng (mt2/02)",
+   "xd-fin-int (lãi vay)",
+   "xd-fin-debt, xd-fin-lev"
+  ],
+  "margin": [
+   "xd-fin-gm, xd-fin-margin",
+   "Biên gộp theo quý (mt2/02, mt2/03)",
+   "cy-c-q-gm"
+  ],
+  "utilization": [
+   "Chưa có (khối lượng thi công thực = tiến độ giải ngân gián tiếp qua xd-41)"
+  ],
+  "inventory": [
+   "xd-fin-dio (tồn kho gồm dở dang)",
+   "xd-fin-balances (hàng tồn kho)"
+  ],
+  "capex": [
+   "xd-fin-fcf, xd-fin-cfo (capex BOT)",
+   "BOT: cơ cấu nguồn vốn, tổng mức đầu tư"
+  ],
+  "backlog": [
+   "xd-fin-adv (ứng trước/DT TTM)",
+   "xd-fin-balances (người mua trả tiền trước)",
+   "cy-c-ind-contractor_backlog_adv",
+   "bảng 'Backlog công bố' (mt14/02, gõ cứng ~65.000 tỷ CTD)",
+   "Trúng thầu 06"
+  ],
+  "working_capital": [
+   "Phải thu/DT TTM (mt2/02, 03)",
+   "xd-fin-dso",
+   "xd-fin-wc",
+   "xd-fin-conv",
+   "Doanh thu + CFO (mt2/02, 03)"
+  ],
+  "earnings": [
+   "xd-fin-pnl",
+   "cy-c-q-npat, cy-c-q-contrib",
+   "Bảng KQ 6T/2026 (gõ cứng)",
+   "Xu hướng tài chính theo kỳ (mt14/02)"
+  ],
+  "valuation": [
+   "vbt-v2-hero, vbt-v2-ret/win/dd/trig/strat/sdd",
+   "P/B rổ ngành theo phiên",
+   "P/B-ROE, P/B vs trung vị, P/E & EV/EBITDA",
+   "sector-cs-* (consensus)",
+   "valuation-history"
+  ],
+  "stock": [
+   "cy-c-s5-* (backtest pha, rổ vs VN-Index)",
+   "vbt-v2-rs (RS)"
+  ],
+  "gaps": [
+   "Giải ngân % kế hoạch (Bộ Tài chính) chỉ vài điểm trong hub.json (62,9% đến 30/9; 74,37% đến 05/11), chưa có chuỗi",
+   "Giá nhựa đường nội địa, thép nội địa dài hạn (rebar_hpg chỉ từ 2024-08)",
+   "Doanh thu BOT theo lưu lượng chuỗi dài (mới 24 tháng)",
+   "Số hợp đồng mới công bố (backlog thật) theo quý"
+  ]
+ },
+ "indicator_mapping": [
+  {
+   "indicator_id": "pub_inv",
+   "label": "Vốn đầu tư thực hiện từ NSNN",
+   "role": "leading (điều khiển pha)",
+   "status": "actual",
+   "source_chart": {
+    "element_id": "chPubInv (xd-40) + chPubYtd (xd-41)",
+    "tab": "mt2",
+    "sub_tab": "03 Thi công hạ tầng",
+    "page": "Xay-dung"
+   },
+   "dataset": "data/construction-public-data.json blocks.macro.series.pub_inv (+ _central, _local); cycle: data/raw/cycle/construction/series/pub_inv.json (96 dòng)",
+   "transformation": "Cycle: tổng 3 tháng YoY (yoy3m). Chart: cột tháng Trung ương + Địa phương (nghìn tỷ), lũy kế theo năm.",
+   "freq": "tháng",
+   "known_lag": "6 ngày (known = ngày 6 tháng sau); số tháng gần nhất bị NSO điều chỉnh",
+   "expected_relation": "+ : giải ngân tăng -> doanh thu nhà thầu hạ tầng tăng 2-6 quý sau",
+   "match": "KHỚP số: T10/26 chart 17,00482+105,178015 = 122,18284 nghìn tỷ = cycle 122.182,835; T11/26 18,4492+110,805357 = 129,254557 = 129.254,557 (0 lệch / 96 tháng vs construction-public-data). Lệch với bản Wi: 40/94 tháng (2019-02: 13.078,8 vs 14.271; 2026-10: 122.183 vs 121.638).",
+   "validation": "0/9 cặp supported. Doanh thu YoY lag 0: r = 0,045 (all, n=27), 0,107 (contractor), 0,134 (infra); LNST: 0,020 (n=21, mẫu nhỏ), 0,215, 0,304; biên gộp lag 8 tháng: r = 0,534 (p_adj 0,378), 0,445 (0,134), 0,532 (0,887). Mọi p_adj >= 0,13.",
+   "limitations": "Chart có bug Địa phương=0 ở T12/23, T12/24 (XD-02); chart chỉ 36/96 tháng; vintage đã điều chỉnh nhưng known là ngày công bố lần đầu (XD-13); giá hiện hành gồm lạm phát xây dựng"
+  },
+  {
+   "indicator_id": "credit_construction",
+   "label": "Dư nợ tín dụng ngành xây dựng",
+   "role": "leading",
+   "status": "partial",
+   "source_chart": {
+    "element_id": "chCredit (xd-30)",
+    "tab": "mt2",
+    "sub_tab": "01 Toàn thị trường",
+    "page": "Xay-dung"
+   },
+   "dataset": "data/construction-public-data.json macro.credit_construction (21 điểm) + construction-wi-data.json (92 điểm 2019-01..2026-08); cycle credit_construction.json 93 dòng",
+   "transformation": "Cycle: YoY dư nợ cuối tháng. Chart: mức nghìn tỷ, trục không từ 0.",
+   "freq": "tháng",
+   "known_lag": "45 ngày (ước lượng bảo thủ)",
+   "expected_relation": "+",
+   "match": "KHỚP số (0 lệch vs Wi và public trên phần giao nhau; 2026-08 1.601.783; 2026-09 1.434.912). Chart chỉ hiển thị 21/93 tháng (từ T1/25).",
+   "validation": "0/9 supported; doanh thu YoY lag 0: r = 0,282 / 0,367 (contractor) / 0,309; LNST r 0,05-0,19; biên gộp lag 8-9 tháng r 0,35-0,53; p_adj = 1,0.",
+   "limitations": "Điểm 2026-09 giảm 10,4% m/m (YoY 24,4% -> 8,4%) chỉ được cờ trong cycle (CREDIT_FLAGS), chart Bức tranh vẽ không cờ; insight gõ cứng 'nhanh hơn tăng trưởng tín dụng chung' (XD-10); 10 điểm 2022-01..10 bị engine đánh outlier"
+  },
+  {
+   "indicator_id": "contractor_backlog_adv",
+   "label": "Người mua trả tiền trước, 7 nhà thầu (proxy backlog)",
+   "role": "leading",
+   "status": "proxy",
+   "source_chart": {
+    "element_id": "xd-fin-balances (dòng 'Người mua trả tiền trước (ngắn + dài hạn)') và xd-fin-adv (tỷ lệ)",
+    "tab": "mt14",
+    "sub_tab": "01 Tài chính ngành",
+    "page": "Xay-dung"
+   },
+   "dataset": "data/construction-financials.json data.<mã>.adv_customers + adv_customers_lt (cùng nguồn data/construction-backlog.js: 150/150 ô khớp)",
+   "transformation": "Cycle: Σ 7 mã cuối quý, YoY. Chart: số dư theo nhóm/mã được chọn; mặc định chỉ nhóm civil (CTD+HBC).",
+   "freq": "quý (cycle đặt ở tháng cuối quý)",
+   "known_lag": "45 ngày (14/11/2026 cho Q3); ngày báo cáo thật 02/11/2026 -> bảo thủ",
+   "expected_relation": "+ : tạm ứng tăng -> hợp đồng mới -> doanh thu 2-6 quý",
+   "match": "KHỚP dữ liệu, LỆCH phạm vi hiển thị: Q3/26 chart mặc định (civil) = 12.725,2; chỉ báo 7 mã = 21.063,8 (= civil 12.725,2 + infra 8.338,6). Không chart nào hiển thị tổng 7 mã/10 mã khi mở trang.",
+   "validation": "0/6 supported; doanh thu YoY lag 6: r = -0,180 (all, n=25), -0,093 (contractor) - ngược chiều kỳ vọng (direction_ok=false); LNST r = 0,085 / -0,048; biên gộp lag 0 r = 0,328 / 0,322.",
+   "limitations": "CTD chiếm 45,4% (9.556,6/21.063,8); bỏ CTD YoY 2026Q3 49,3% -> 31,1%; là tạm ứng chứ không phải backlog hợp đồng (CTD 'backlog ~65.000 tỷ' gõ cứng vs 9.556,6 tạm ứng); gồm tạm ứng BĐS của VCG/LCG/DPG"
+  },
+  {
+   "indicator_id": "cement_output",
+   "label": "Sản lượng xi măng",
+   "role": "coincident",
+   "status": "actual",
+   "source_chart": {
+    "element_id": "KHÔNG CÓ trên Xay-dung; chCement (xd-20) nằm ở Vat-lieu-xay-dung/index.html:210",
+    "tab": "-",
+    "sub_tab": "-",
+    "page": "Vat-lieu-xay-dung"
+   },
+   "dataset": "data/construction-public-data.json macro.cement_output (106 điểm, 0 lệch vs cycle); bản Wi lệch 71/94 tháng (2019-03: 8,677 vs 14,168)",
+   "transformation": "Cycle yoy3m; chart VLXD: cột tháng",
+   "freq": "tháng",
+   "known_lag": "6 ngày",
+   "expected_relation": "+ (khối lượng xây dựng đồng pha)",
+   "match": "Cùng chuỗi nhưng chart gốc ở trang khác (xd-frame.js tách biến thể contractor/materials); người xem trang Xay-dung không thấy chuỗi này ngoài tab Chu kỳ",
+   "validation": "0/9 supported; r(npat) = -0,404 (all, n=25), -0,439 (contractor, n=24), -0,165 (infra): sai chiều ở 5/9 cặp (direction_ok=false); r(revenue) 0,040/-0,091/0,220",
+   "limitations": "Xi măng là đầu vào, không phải khối lượng của nhà thầu; sản lượng nội địa+xuất khẩu lẫn lộn; không liên quan trực tiếp tới BOT"
+  },
+  {
+   "indicator_id": "gdp_construction",
+   "label": "GDP xây dựng (giá so sánh, quý lẻ)",
+   "role": "coincident",
+   "status": "actual (nên là partial)",
+   "source_chart": {
+    "element_id": "chGdpCons (xd-31) và 'GDP xây dựng phát sinh từng quý'",
+    "tab": "mt2",
+    "sub_tab": "01 Toàn thị trường",
+    "page": "Xay-dung"
+   },
+   "dataset": "cycle: construction-wi-data.json gdp_construction_real (31 quý); chart: gdp_construction_nominal (31 quý Wi, 11 quý public)",
+   "transformation": "Cycle: tách lẻ quý từ lũy kế rồi YoY (giá so sánh). Chart: YoY lũy kế giá hiện hành.",
+   "freq": "quý (cycle đặt tại tháng cuối quý)",
+   "known_lag": "6 ngày",
+   "expected_relation": "+",
+   "match": "LỆCH định nghĩa và LỆCH số: Q3/26 lũy kế real 492.048,6 vs 307.549,0 (Q3/25) = +60,0%; Q3 lẻ cycle YoY = 58,2% (187.480,7 vs 118.541,0); nominal 630.188,6 vs 528.021,1 = +19,35% (chart xd-31); xd-02 ghi 'GTTT 9T +12,22%'. Ba số cho cùng chỉ tiêu trên một trang. Chart xd-31 tự ghi: 'Không vẽ chuỗi giá so sánh: năm 2026 nhảy +60% so cùng kỳ, nhiều khả năng đổi năm gốc'.",
+   "validation": "0/6 supported; contractor revenue r = 0,377 (p_adj 0,374) là cặp mạnh nhất; mọi cặp khác p_adj = 1,0.",
+   "limitations": "Gãy năm gốc: 2025Q4 lũy kế 451.150 -> 2026Q1 129.256 (nhịp quý cũ ~ 82.000-143.000); YoY 2026 = 57,8%/63,7%/58,2%, phân vị 100% - chỉ báo hỏng ở 3 quý gần nhất; thẻ mặc định hiển thị 'Chưa đủ dữ liệu' (XD-03); đưa vào kiểm định (XD-01)"
+  },
+  {
+   "indicator_id": "asphalt_shfe",
+   "label": "Nhựa đường SHFE (hợp đồng chính)",
+   "role": "coincident, chiều -1 (chi phí)",
+   "status": "proxy",
+   "source_chart": {
+    "element_id": "chBasket (xd-72) đường 'Nhựa đường'; (chVlxdPrice xd-22 ở Vat-lieu-xay-dung)",
+    "tab": "mt2",
+    "sub_tab": "03 Thi công hạ tầng",
+    "page": "Xay-dung"
+   },
+   "dataset": "data/construction-public-data.json commodity.asphalt (39 điểm); cycle asphalt_shfe.json (38 dòng, bỏ 2026-12 chưa trọn tháng)",
+   "transformation": "Cycle: YoY giá cuối tháng. Chart: chỉ số 2024 = 100 (bình quân 2024 = 3.550 CNY/tấn): 2026-09 143,4, 2026-10 146,6, 2026-11 122,0, 2026-12 118,3 (4.200 ngày 09/12, chưa trọn tháng).",
+   "freq": "tháng (ngày -> cuối tháng)",
+   "known_lag": "0 ngày",
+   "expected_relation": "- (giá đầu vào tăng ép biên)",
+   "match": "KHỚP: 5.091 / 5.204 / 4.330 (2026-09/10/11) = cycle. Bản Wi lệch 1-2%: 5.013 / 5.284 / 4.400. Chart vẽ thêm điểm T12 chưa trọn tháng mà cycle loại.",
+   "validation": "n = 7-8 quý: toàn bộ 'insufficient'; r(gm_chg) = -0,20, r(npat) = -0,23/-0,24 (đúng chiều, không kết luận được).",
+   "limitations": "Giá Thượng Hải, không phải nhựa đường nội địa; 38 tháng; hợp đồng giá cố định nên hấp thụ trễ"
+  }
+ ],
+ "findings": [
+  {
+   "id": "XD-01",
+   "severity": "P0",
+   "category": "data-consistency / quant",
+   "location": "scripts/cycle_configs/construction.py:76-90,157-163; data/raw/cycle/construction/series/gdp_construction_real.json",
+   "problem": "Chỉ báo chu kỳ 'GDP xây dựng (giá so sánh)' dùng chuỗi Wi bị gãy năm gốc năm 2026: YoY 57,8% / 63,7% / 58,2% (Q1-Q3/2026) so 8-11% các quý trước, phân vị 100%, vẫn nằm trong kiểm định và đang là chỉ báo 'actual'. Chính chart Bức tranh ngành đã nhận ra và không vẽ chuỗi này.",
+   "evidence": "Raw: lũy kế Q1/25 81.939 -> Q1/26 129.256 (+57,7%); Q3/25 307.549 -> Q3/26 492.049 (+60,0%). construction.json rows 2025-09 t=0,0925; 2026-03 t=0,5775; 2026-06 0,6374; 2026-09 0,5816. construction-dashboard.js:146 ghi 'Không vẽ chuỗi giá so sánh: năm 2026 nhảy +60% so cùng kỳ, nhiều khả năng đổi năm gốc'. Cùng trang còn hai số khác: xd-02 'GTTT 9T +12,22%', chart xd-31 +19,35% (giá hiện hành, nominal Wi 31 quý từ 2019-03 đã có).",
+   "fix": "Trong config: đổi adapter sang gdp_construction_nominal (đã có trong data/construction-wi-data.json, YoY lũy kế Q3/26 = 19,35%) hoặc giữ real nhưng gắn flag 2026 + status 'partial', loại 2026 khỏi kiểm định; đổi nhãn đơn vị 'giá hiện hành'. Sau đó chạy lại sector_cycle_build.py construction. Không xóa chart/series.",
+   "files": [
+    "scripts/cycle_configs/construction.py",
+    "data/raw/cycle/construction/series/gdp_construction_real.json",
+    "data/cycle/construction.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-02",
+   "severity": "P0",
+   "category": "display / data-consistency",
+   "location": "Xay-dung/app/construction-dashboard.js:164 (barLineChart chPubInv)",
+   "problem": "Chart vốn NSNN theo tháng (chart dẫn đầu chính của ngành) vẽ Địa phương = 0 khi thiếu số (`lm[ym]?.value??0`): T12/23 và T12/24 chỉ còn phần Trung ương nên tổng bar 14,2 và 13,8 nghìn tỷ thay vì 77,3 và 86,4.",
+   "evidence": "construction-public-data.json: pub_inv_central có 2023-12 (14.219) và 2024-12 (13.827) nhưng pub_inv_local thiếu hai tháng này; pub_inv (tổng) = 77.347,5 và 86.378,0. DOM: tw[T12/23]=14,22, dp=0; tw[T12/24]=13,83, dp=0. Bảng cùng thẻ hiển thị '—' còn chart hiển thị 0. T12/25 = 111,5 nên chart đọc ra 'tăng 700%'.",
+   "fix": "Với tháng thiếu Địa phương: dùng null (khoảng trống) hoặc suy Địa phương = tổng - Trung ương và ghi 'suy ra' trong tooltip/nguồn. JS cục bộ, giữ nguyên chart và series.",
+   "files": [
+    "Xay-dung/app/construction-dashboard.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "XD-03",
+   "severity": "P1",
+   "category": "display / integration",
+   "location": "assets/sector-cycle-core.js:18,158-163 (qLabel, sAdd, yoyOf); scripts/cycle_configs/construction.py:46-50 (_q_to_month)",
+   "problem": "Chỉ báo quý (backlog, GDP) được đặt ở 'YYYY-MM' nhưng engine hiển thị yêu cầu nhãn 'YYYYQn': readout 'Q0/2026', chế độ 'Tốc độ thay đổi (YoY)' báo 'Chưa đủ dữ liệu để tính tốc độ thay đổi (cần cùng kỳ năm trước)' dù chuỗi có 31 quý; thẻ GDP có season=true nên mặc định chế độ YoY và hiển thị lỗi ngay khi mở (không có canvas, nên chart_manifest chỉ đếm 5/6 chỉ báo).",
+   "evidence": "Playwright: #cy-c-ind-contractor_backlog_adv readout 'Q0/2026: 21.064 tỷ VND', mode gr -> 'Chưa đủ dữ liệu...'; #cy-c-ind-gdp_construction mặc định hiện thông báo lỗi. qLabel = 'Q' + q[5] với p='2026-09' cho 'Q0'. sAdd(freq 'Q') -> qAdd chỉ hiểu nhãn quý.",
+   "fix": "Hoặc builder xuất p dạng 'YYYYQn' cho chỉ báo freq Q, hoặc sửa qLabel/qAdd/yoyOf xử lý 'YYYY-MM' ở tháng cuối quý; kiểm tra các ngành khác có chỉ báo quý.",
+   "files": [
+    "assets/sector-cycle-core.js",
+    "scripts/cycle_configs/construction.py",
+    "Xay-dung/app/sector-cycle-core.js",
+    "Xay-dung/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-04",
+   "severity": "P1",
+   "category": "economic-logic / cycle",
+   "location": "data/cycle/construction.json views.all.op; scripts/cycle_configs/construction.py:98-115",
+   "problem": "Pha 'Mở rộng' do pub_inv điều khiển nhưng chính kiểm định chu kỳ cho 0/43 cặp supported và pub_inv gần như không giải thích doanh thu/LNST; pha dựa trên tăng trưởng danh nghĩa luôn dương nên nhãn Giảm tốc/Suy giảm xuất hiện khi giải ngân vẫn tăng +9% đến +29% YoY; chu kỳ cơ bản (đầu tư công), lợi nhuận (LNST -74,9%) và chu kỳ giá cổ phiếu (rổ -40,3% 1 năm vs VN-Index -4,3%) cùng hiện trên một dải nhưng không có câu giải thích phân kỳ.",
+   "evidence": "validation.items: corr(pub_inv -> revenue_yoy, lag 0) = 0,045 (n=27, p_adj 1,0), -> npat_yoy 0,020 (n=21); 0 supported / 43. Pha: 2026-04 g3 = +9% nhãn 'slow'; sự kiện downturn tín hiệu 2026-02 khi g = +21,6% (excess -24,8 đ.p.). Verdict strip: 'Pha mở rộng · vốn đầu tư +32,0% · LNST Q3/2026 −74,9% · rổ kém VN-Index 2,65 đ.p. · Bằng chứng: yếu'. construction-research.json compare 1Y: ew_price -40,34% vs VN-Index -4,3%; backtest phase: expansion h6 ew weak p=0,85 (n=21, 5 episodes).",
+   "fix": "Chỉ thêm chú thích cục bộ ở dải pha: 'pha theo tăng trưởng danh nghĩa của vốn NSNN; chưa có bằng chứng dẫn lợi nhuận; lợi nhuận quý và giá cổ phiếu đi ngược' kèm số hiện có; đổi nhãn pha khi g>0 (Giảm tốc) thành 'tăng chậm lại'. Không bỏ pha hay chart.",
+   "files": [
+    "scripts/cycle_configs/construction.py",
+    "assets/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-05",
+   "severity": "P1",
+   "category": "investment-insight",
+   "location": "data/cycle/construction.json views.all.fin[2026Q3]; assets/sector-cycle.js verdictStrip",
+   "problem": "Dải kết luận Chu kỳ hiện 'LNST Q3/2026 −74,9%' mà không nói đó chủ yếu là hiệu ứng nền VCG Q3/2025 (thu nhập tài chính một lần 3.186 tỷ); người đọc dễ hiểu là suy thoái lợi nhuận toàn ngành.",
+   "evidence": "10 mã Σ LNST cổ đông mẹ Q3/26 = 1.095,1 vs Q3/25 = 4.370,2; VCG Q3/25 npat_parent 3.282,1, fin_income 3.186,1 (bình thường ~220), Q3/26 305,9; contrib VCG -2.976,2 (top_share 0,909). Bỏ VCG: 789,2 vs 1.088,1 = -27,5% (đã có trường npat_yoy_ex_top = -0,2747 trong dữ liệu nhưng không lên dải). Doanh thu cùng kỳ +23,9%.",
+   "fix": "Hiển thị bên cạnh con số: 'bỏ VCG: -27,5%' (đọc từ npat_yoy_ex_top); không đổi số gốc.",
+   "files": [
+    "assets/sector-cycle.js",
+    "data/cycle/construction.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-06",
+   "severity": "P1",
+   "category": "traceability",
+   "location": "scripts/cycle_configs/construction.py:147-152; app/xd-finance.js (xd-fin-balances default civil)",
+   "problem": "Chỉ báo 'backlog' thực chất là tạm ứng của người mua (proxy), tập trung 45% vào CTD, kiểm định ngược chiều; chart gốc trong Bức tranh ngành mặc định chỉ hiện nhóm civil (12.725) nên không khớp 21.064 của chỉ báo; trang đồng thời gõ cứng 'backlog kỷ lục CTD ~65.000 tỷ' là khái niệm khác.",
+   "evidence": "Q3/26: civil 12.725,2 + infra 8.338,6 = 21.063,8 (7 mã); CTD 9.556,6 = 45,4%; backlog->revenue lag 6 r = -0,180 (direction_ok=false); xd-60: CTD 'Backlog ~65.000 tỷ'. data/construction-backlog.js khớp 150/150 ô với XD_FIN.",
+   "fix": "Đổi nhãn hiển thị 'Tạm ứng của người mua (proxy backlog)' cả ở driver d_backlog; ghi trong chart xd-fin-balances 'chọn civil + infra để ra tổng 7 mã dùng ở Chu kỳ'; tách 'backlog công bố' (tin) khỏi 'tạm ứng' (BCTC) trong bảng.",
+   "files": [
+    "scripts/cycle_configs/construction.py",
+    "Xay-dung/app/xd-finance.js",
+    "Xay-dung/app/xd-frame.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-07",
+   "severity": "P1",
+   "category": "data-consistency / scope",
+   "location": "Xay-dung/index.html:149,161,321; data/valuation-backtest/construction.json config.universe_notes; data/consensus-construction.js",
+   "problem": "Phạm vi lệch nhau trong cùng trang: banner nói 'tách khỏi VLXD', Tài chính ngành và Chu kỳ dùng 10 mã, nhưng Định giá, Consensus, P/B-ROE, valuation-history và backtest dùng 17 mã gồm 7 mã VLXD (HT1, BCC, VLB, KSB, DHA, PLC, VGC); cùng file valuation-backtest/construction.js được nạp cả ở Vat-lieu-xay-dung. Bốn con số đều gọi là 'P/B ngành' (0,889; 0,897; 0,78; 0,74).",
+   "evidence": "vbt hero P/B 0,8892 (17 mã, trọng số vốn hóa, 08/12); sector-cs-pb 0,897-0,91 (17 DN, trọng số VCSH, as_of 01/12); P/B rổ 'Xây dựng công trình' 0,7814 và 'Hạ tầng, cầu đường' 0,7401 (5 mã, 09/12); universe_notes: 'Rổ 17 mã trộn nhà thầu, BOT, xi măng, đá/VLXD, nhựa đường và Viglacera; rổ chu kỳ chỉ 10 mã'; cycle join 'valuation_cycle_join: construction/all' ghép pha 10 mã với giá trị 17 mã. valuation-daily captured 2026-12-01, vbt 12-08, peer 12-09.",
+   "fix": "Ghi rõ phạm vi (17 mã gồm VLXD / 10 mã nhà thầu+BOT) và ngày as-of ở tiêu đề các chart định giá; cân nhắc lọc rổ 10 mã cho trang Xay-dung (dữ liệu giá sẵn có) hoặc nêu 'chung với trang VLXD'.",
+   "files": [
+    "Xay-dung/app/peer-valuation.js",
+    "assets/valuation-backtest.js",
+    "Xay-dung/index.html"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-08",
+   "severity": "P1",
+   "category": "data-consistency / hardcode",
+   "location": "Xay-dung/index.html:324-335 (xd-60), app/xd-frame.js:704-720",
+   "problem": "Bảng 'KQ 6T/2026 (LNST · YoY)' gõ cứng từ báo chí, cơ sở lẫn lộn (hợp nhất, cổ đông mẹ, số báo), nhiều dòng lệch BCTC trong repo, và đã cũ so với Q3/2026 (XD_FIN có 2026Q3 từ 02/11/2026).",
+   "evidence": "HBC: bảng '40 · −29%' vs XD_FIN 6T hợp nhất 50,0 (-2,6%) / mẹ 49,4 (-12,2%); DPG '227 · +11%' vs 241,5 (+18,1%) / mẹ 190,1 (+38,4%); C4G '18,9 · −24%' vs 22,1 (-11,8%) / mẹ 21,7 (-13,8%); VCG '597 · +25%' vs 644,0 (+34,6%) / mẹ 572,0 (+40,6%); HHV '389 · +20%' = hợp nhất (389,2; +20,0%) trong khi mẹ 324,8; CII ghi riêng '96, mẹ ~33' (đúng: 95,6; 32,7). CTD '788' khớp XD_FIN 4 quý Q3/25-Q2/26 mẹ = 788,4.",
+   "fix": "Thêm cột 'cơ sở' (hợp nhất/mẹ) và 'kỳ' cho mọi dòng; hoặc đọc số 6T từ XD_FIN thay số gõ cứng, giữ số báo chí ở cột 'tin'. Không xóa bảng.",
+   "files": [
+    "Xay-dung/index.html",
+    "Xay-dung/app/xd-frame.js",
+    "data/construction-financials.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-09",
+   "severity": "P1",
+   "category": "economic-logic / stale",
+   "location": "Xay-dung/index.html:163-170 (xd-02)",
+   "problem": "Thẻ 'Vị trí trong chu kỳ' (AI 11/10/2026) là snapshot cũ 2 tháng, có câu sai số: 'nhựa đường, than đắt hơn 40–50% so cùng kỳ' (than chỉ +24% đến +32%), 'Giải ngân 9T 62,9%' trong khi hub.json có 74,37% đến 05/11 và NSO tới T11 = 909,9 nghìn tỷ; 'GTTT +12,22%' (giá so sánh) đặt cạnh chart +19% (hiện hành).",
+   "evidence": "Nhựa đường SHFE YoY 2026-09/10/11: +48,6% / +60,0% / +45,0%; than Newcastle: +24,0% (119,75 -> 148,45) / +29,1% / +32,2%. NSO lũy kế T11/2026 909,9 vs T11/2025 735,0 (+23,8%). hub.json gn-0511: 717.161,3 tỷ, 74,37%.",
+   "fix": "Cập nhật thẻ theo dữ liệu hiện có (số NSO T11, hub 74,37%, than +24-32%) và thêm ngày as-of; tốt hơn là sinh số từ SECTOR_DAILY/hub.",
+   "files": [
+    "Xay-dung/index.html",
+    "data/construction/hub.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-10",
+   "severity": "P1",
+   "category": "economic-logic / hardcode",
+   "location": "Xay-dung/app/construction-dashboard.js:140,170,179",
+   "problem": "Ba câu diễn giải gắn chart là chuỗi gõ cứng không phụ thuộc số: (a) '9T/'+năm gắn với số lũy kế đến tháng 11 -> hiển thị '9T/2026 vốn NSNN thực hiện 910 nghìn tỷ'; (b) 'Tín dụng xây dựng +8% YoY, nhanh hơn tăng trưởng tín dụng chung' khi điểm cuối giảm 10,4% m/m và YoY rơi từ 24,4% xuống 8,4%; (c) 'cả năm 2026 có thể quanh 0,95–1 triệu tỷ' trong khi lũy kế T11 đã 909,9 và Dec các năm trước là 86-112.",
+   "evidence": "DOM: '9T/2026 vốn NSNN thực hiện 910 nghìn tỷ, +24% so cùng kỳ; tháng 11 +29%' (ytdSum đến m=11). credit YoY 2026-08 24,39%, 2026-09 8,38% (1.601.783 -> 1.434.912; cờ CREDIT_FLAGS chỉ ở cycle). pub_inv Dec: 2023 77,3; 2024 86,4; 2025 111,5 -> cả năm 2026 >= 1,02 triệu tỷ.",
+   "fix": "(a) dùng `m` thật ('11T'); (b) bỏ vế so sánh tín dụng chung hoặc kèm số tín dụng chung và cờ điểm 09/2026; (c) tính dự phóng từ tỷ trọng Dec lịch sử và ghi 'ước tính'.",
+   "files": [
+    "Xay-dung/app/construction-dashboard.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "XD-11",
+   "severity": "P1",
+   "category": "economic-logic / data-consistency",
+   "location": "Xay-dung/app/construction-dashboard.js:205-232 (chBasket), data/construction-wi-data.json commodity",
+   "problem": "Rổ giá vật liệu dùng giá đá/xi măng Wi dạng bậc thang forward-fill (cùng một giá nhiều tháng, hiển thị như tháng thật) và giá đá tại mỏ, nên chỉ số đá (110) mâu thuẫn với các bằng chứng khác cùng trang (đá giao dịch tại công trình gấp đôi, Bắc Ninh +31–58%); rổ dừng ở T10/26 vì thiếu đá/xi măng T11-T12 trong khi nhựa đường giảm 17% ở T11; trọng số 37,5/31,25/18,75/12,5 tự đặt.",
+   "evidence": "Wi cement_price = 1,71759 các tháng 2026-07..10; stone_1x2 = 169,2 nghìn đ/tấn 2026-07..10; rebar_hpg = 14,21 từ 2026-09-30 đến 2026-12-02; rổ [108,0; 109,8; 115,3; 118,4; 119,4; null; null]; nhựa đường index T10 146,6 -> T11 122,0 -> T12 118,3 (4.200 ngày 09/12). hub.json: 'Đá 1x2 phía Nam 750.000 đến dưới 1 triệu đ/m³ (đầu năm 350–500 nghìn)'; 'chỉ số đá Bắc Ninh quý III 131–158 (2025 = 100)'. Chỉ số đá 110,2 đi ngang Aug-Oct.",
+   "fix": "Đánh dấu điểm ffill (nét đứt/marker) và ghi 'giá đá tại mỏ, chưa gồm vận chuyển' ở chú thích; thêm đường Bắc Ninh/giá công trình dưới dạng điểm rời (đã có dữ liệu trong hub.json); để rổ tiếp tục đến T11 bằng cách ffill có đánh dấu thay vì null.",
+   "files": [
+    "Xay-dung/app/construction-dashboard.js",
+    "data/construction/hub.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-12",
+   "severity": "P1",
+   "category": "data-consistency / history",
+   "location": "Xay-dung/app/construction-dashboard.js:135-147,156-171",
+   "problem": "Chart Bức tranh ngành rút ngắn lịch sử so với dữ liệu sẵn có: tín dụng 21/93 tháng, GDP YoY 7 quý (Q1/25-Q3/26) so 31 quý, vốn NSNN 36/96 tháng; cycle dùng toàn bộ. Người xem không so được 2022-2023 (giai đoạn giải ngân thấp) khi mở chart.",
+   "evidence": "credit_construction: chart T1/25-T9/26; Wi 92 điểm từ 2019-01 (0 lệch ở phần giao nhau); gdp_construction_nominal Wi 31 quý từ 2019-03; pub_inv 96 tháng từ 2018-01 (`piC.slice(-36)`).",
+   "fix": "Mở rộng khoảng thời gian hiển thị (mặc định 3 năm, tùy chọn tất cả) bằng dữ liệu đã có; giữ nguồn công khai cho vintage mới nhất.",
+   "files": [
+    "Xay-dung/app/construction-dashboard.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-13",
+   "severity": "P1",
+   "category": "quant",
+   "location": "scripts/cycle_configs/construction.py:121-140; data/raw/cycle/construction/series/pub_inv.json",
+   "problem": "Look-ahead qua vintage: pub_inv là bản hiện hành (NSO điều chỉnh các tháng gần nhất) nhưng known = ngày công bố lần đầu (6 ngày sau tháng) và dùng cho tín hiệu pha/ A-B events; điểm tín dụng 09/2026 bất thường (-10,4% m/m) được đưa vào pha/kiểm định với trạng thái 'partial'.",
+   "evidence": "pub_inv.json: 'Vintage: giá trị là bản hiện tại, known = ngày công bố ước tính lần đầu'; Wi vs public lệch 40/94 tháng (2019-02 14.271 vs 13.078,8). credit: CREDIT_FLAGS 2026-09; engine ghi 10 outlier 2022-01..10 trên credit.",
+   "fix": "Ghi rõ 'vintage đã điều chỉnh' trong dải kết luận; dùng số lần đầu nếu có ở sensitivity; đánh dấu điểm tín dụng 2026-09 trên chart Bức tranh như cycle.",
+   "files": [
+    "scripts/cycle_configs/construction.py",
+    "Xay-dung/app/construction-dashboard.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-14",
+   "severity": "P1",
+   "category": "integration",
+   "location": "scripts/cycle_configs/construction.py:153-156; Xay-dung/app/xd-frame.js:30-55",
+   "problem": "Chỉ báo xi măng nằm trong Chu kỳ Xây dựng nhưng chart gốc chỉ có ở trang Vat-lieu-xay-dung; trong 5 mã nhà thầu validation cho kết quả sai chiều.",
+   "evidence": "chCement tại Vat-lieu-xay-dung/index.html:210; Xay-dung không có chart xi măng (manifest). r(cement -> npat) = -0,404 (all), -0,439 (contractor); 5/9 cặp direction_ok=false.",
+   "fix": "Thêm liên kết 'xem chart gốc ở trang VLXD' trên thẻ chỉ báo, hoặc thay bằng khối lượng xây dựng riêng (GDP quý/ vốn NSNN).",
+   "files": [
+    "Xay-dung/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-15",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/valuation-backtest/construction.json (evidence, strategy, snapshot)",
+   "problem": "Định giá: P/B 0,889 ở phân vị 0% nhưng chỉ có 49 tháng percentile 60T, mọi trigger 'Insufficient Evidence', backtest 3,88 năm một quỹ đạo; rổ 17 mã chưa đo survivorship; P/E bị loại làm chỉ số chính vì LNST nhà thầu bất thường (P/E 104,8-118,05 ở 2023-07..09).",
+   "evidence": "snapshot pb_pct=0.0, reliability 'insufficient'; evidence.reasons: T1 1 sự kiện, T2 1, T3 3, T4 0 (cần >= 10); strategy: CAGR bh 0,62% vs val 13,05%, chênh lệch tháng CI [-0,25%; 1,85%]; oos: 'không có số OOS'; survivorship 'CHƯA dò danh sách mã đã hủy niêm yết'; primary_reason Spearman 12T P/B -0,61 n_eff 5.",
+   "fix": "Giữ nguyên, nhưng đưa dòng 'Chưa đủ bằng chứng' lên đầu thẻ P/B hiện tại và ghi n=49 tháng cạnh '0%'.",
+   "files": [
+    "assets/valuation-backtest.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-16",
+   "severity": "P2",
+   "category": "data-consistency",
+   "location": "data/construction-wi-data.json vs construction-public-data.json",
+   "problem": "Hai vintage song song cho cùng chỉ tiêu: pub_inv, xi măng, nhựa đường, giá xi măng/đá; trang dùng public cho chart/cycle nhưng Wi cho credit, GDP, rổ đá/xi măng/thép.",
+   "evidence": "Lệch Wi vs public: pub_inv 40/94 tháng; cement_output 71/94 (2019-03: 8,677 vs 14,168); asphalt 2026-09 5.091 vs 5.013, 2026-10 5.204 vs 5.284, 2026-11 4.330 vs 4.400. Giá xi măng: public Q3/2026 1.450.000 đ/tấn vs Wi 1.717.590 đ/tấn; đá: public 675.000 đ/m³ vs Wi 169.200 đ/tấn.",
+   "fix": "Ghi nguồn/ vintage trên từng chart; thống nhất mỗi chỉ tiêu một nguồn chính.",
+   "files": [
+    "Xay-dung/app/construction-dashboard.js",
+    "data/construction-wi-data.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-17",
+   "severity": "P2",
+   "category": "display",
+   "location": "Xay-dung/app/construction-dashboard.js:210-228; Xay-dung/app/xd-frame.js:426-431",
+   "problem": "Chart giá vẽ điểm 'T12/26' chưa trọn tháng (09/12, 02/12) như tháng thật, trong khi cycle loại tháng chưa trọn.",
+   "evidence": "asphalt 2026-12-09 = 4.200 -> chỉ số 118,3; rebar_hpg 2026-12-02 = 14,21; construction.py: asphalt note '2026-12 chưa trọn tháng nên bỏ'.",
+   "fix": "Đánh dấu 'tháng đang chạy' (marker rỗng) hoặc bỏ điểm cho tới khi đủ tháng.",
+   "files": [
+    "Xay-dung/app/construction-dashboard.js",
+    "Xay-dung/app/xd-frame.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-18",
+   "severity": "P2",
+   "category": "investment-insight",
+   "location": "data/sector-assessment/construction.json; Xay-dung/app/sector-assessment.js",
+   "problem": "Thẻ 'Đánh giá ngành' ở tab đầu hiển thị trạng thái minh họa, chưa có điểm và luận điểm; tab đầu thiếu kết luận tổng hợp dù dữ liệu đã đủ (giải ngân, LNST, định giá, backlog).",
+   "evidence": "status='illustration', theses=[], catalysts=[], score=null; hiển thị 'Minh họa · Chưa chấm điểm · Chưa có luận điểm cho kỳ này' trên cả 4 sub-tab mt1.",
+   "fix": "Điền luận điểm từ số đã có hoặc ẩn thẻ khi status=illustration.",
+   "files": [
+    "data/sector-assessment/construction.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-19",
+   "severity": "P2",
+   "category": "integration",
+   "location": "scripts/cycle_configs/construction.py:98-103; Xay-dung/app/xd-bot.js",
+   "problem": "View BOT 'không gán pha' vì chưa có chuỗi lưu lượng đủ dài, trong khi tab Bức tranh ngành > BOT có lưu lượng xe 24 tháng 8 dự án; hai tab chưa nối với nhau.",
+   "evidence": "BOT view no_phase=True; chart 'Lưu lượng xe theo dự án' 10/24-09/26 (24 điểm, tăng trưởng YoY chỉ tính được 12 tháng).",
+   "fix": "Thêm liên kết từ view BOT tới chart lưu lượng và ghi 'đang tích lũy dữ liệu'.",
+   "files": [
+    "Xay-dung/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "XD-20",
+   "severity": "P2",
+   "category": "display",
+   "location": "data/consensus-construction.js; app/sector-consensus.js (sector-cs-pb)",
+   "problem": "Chart P/B ngành theo tuần có trục kéo tới 2026-12-31 (466 nhãn), điểm 'P/B tại giá mục tiêu' = 1,425 đặt tại cuối năm trong khi giá mục tiêu CTCK thường 12 tháng; nhãn trục dài hơn dữ liệu thực.",
+   "evidence": "labels cuối ['2026-12-08','2026-12-15','2026-12-22','2026-12-31'] với P/B ngành null, điểm mục tiêu 1,425 tại 2026-12-31; as_of 2026-12-01.",
+   "fix": "Ghi 'mục tiêu 12 tháng' hoặc tách marker khỏi trục thời gian.",
+   "files": [
+    "Xay-dung/app/sector-consensus.js"
+   ],
+   "auto_fixable": false
+  }
+ ],
+ "content_candidates": [
+  {
+   "id": "CC-01",
+   "kind": "chữ",
+   "location": "index.html:163-170 (xd-02, 3 thẻ + 'Diễn giải')",
+   "why": "Lặp số giải ngân/nhựa đường đã có ở chPubInv, chPubYtd, chBasket và dải kết luận Chu kỳ; snapshot cũ",
+   "action": "Rút còn 1 dòng/thẻ lấy số động (không xóa chart)"
+  },
+  {
+   "id": "CC-02",
+   "kind": "chữ",
+   "location": "construction-dashboard.js:140,147,170,179 (chart insights ⓘ)",
+   "why": "Nhắc lại số vừa hiển thị trong chart/bảng ngay cạnh (YoY, lũy kế)",
+   "action": "Giữ phần nhân quả, bỏ phần đọc số"
+  },
+  {
+   "id": "CC-03",
+   "kind": "bảng",
+   "location": "index.html:177-181 (xd-04) và bảng nội dung tĩnh ở mt14/02",
+   "why": "Trùng mô tả 'doanh thu đến từ / biến quyết định' đã có ở sơ đồ chuỗi giá trị xd-01 và bảng peer",
+   "action": "Gộp một bảng"
+  },
+  {
+   "id": "CC-04",
+   "kind": "bảng",
+   "location": "index.html:349-352 (xd-90)",
+   "why": "Lặp sourceLine của từng chart",
+   "action": "Giữ gọn dạng chú thích"
+  },
+  {
+   "id": "CC-05",
+   "kind": "chữ",
+   "location": "index.html:136-146 (hero, 3 tag nguồn)",
+   "why": "Tag 'Than: ICE · nhựa đường: SHFE · xi măng, đá: Sở XD Hà Nội' thuộc VLXD, không còn chart tương ứng",
+   "action": "Chỉnh theo phạm vi nhà thầu"
+  },
+  {
+   "id": "CC-06",
+   "kind": "bảng",
+   "location": "xd-60 (bảng KQ 6T/2026, số gõ cứng)",
+   "why": "Lặp xd-fin-pnl và bảng peer Q3/2026, đã lỗi thời",
+   "action": "Chuyển thành cột 'tin báo' có cơ sở"
+  }
+ ],
+ "review_list": [
+  {
+   "item": "Bản sao chPubPlan/chPubRace/xd-42 (kế hoạch so giải ngân) còn trong construction-dashboard.js:183-230 nhưng không xuất hiện ở DOM runtime của Xay-dung",
+   "note": "Có thể đã bị xd-frame gỡ có chủ ý; chưa rõ còn dùng ở trang khác không. Không đề xuất xóa"
+  },
+  {
+   "item": "pub_inv_moc (Bộ Xây dựng): 2024 lũy kế T11 = 369,8 tỷ vs 2025 = 58.956,7 vs 2026 = 37.769,9",
+   "note": "Nghi gãy chuỗi do sáp nhập Bộ GTVT vào Bộ Xây dựng (suy luận); insight 'vốn Trung ương qua Bộ Xây dựng thấp hơn năm ngoái' dựa trên chuỗi này (-36%) trong khi Trung ương tổng +29,2% YTD11"
+  },
+  {
+   "item": "Hai chart GDP xây dựng ở mt2/01 (lũy kế YoY và quý lẻ) cùng một nguồn",
+   "note": "Giá trị khác nhau về cách nhìn (YoY lũy kế vs mức quý); chưa rõ cái nào là chính"
+  },
+  {
+   "item": "xd-fin-pnl 'Doanh thu và lợi nhuận theo doanh nghiệp' hiển thị số TTM (CTD 34.339,6 ở Q2/26) với tiêu đề không nói TTM",
+   "note": "Có thể tùy chọn 'cách xem' đổi quý/TTM; mặc định TTM chưa chắc"
+  },
+  {
+   "item": "sector-cs-pb: điểm 'Tới P/B tại giá mục tiêu' 1,425 tại 2026-12-31",
+   "note": "Nghi ngờ horizon; cần xem nguồn GMT"
+  },
+  {
+   "item": "Bảng 'Mốc dự án sắp tới' (xd-73) và hub.json projects",
+   "note": "Số liệu chưa tự kiểm lại với báo gốc (không tải dữ liệu mới)"
+  },
+  {
+   "item": "valuation-history: tiêu đề 'từ 2018' nhưng chart mặc định 2021-11-30 -> 2026-11-30 (1250/2234 ngày)",
+   "note": "Có thể do cửa sổ mặc định 5 năm; chưa chắc là lỗi"
+  },
+  {
+   "item": "Chart BOT (12 khối) và Trúng thầu (e-GP lớp B/C) không đối chiếu chéo được với dữ liệu khác trong đợt này",
+   "note": "Giữ nguyên"
+  }
+ ],
+ "limitations": [
+  "Audit chỉ đọc; không chạy prepare_release, không tải dữ liệu mới, không gọi WiData/MCP.",
+  "Có chạy Playwright cục bộ (Chromium, lazy=0) trên bản worktree để đếm chart/đọc dataset Chart.js; QA thị giác trên màn hình thật chưa làm (không chụp ảnh).",
+  "Số chart runtime 90 (80 Chart.js + 10 SVG) nhưng bản kiểm kê gộp theo nhóm (BOT 12 khối, tài chính 14 chart, định giá, consensus); các khối BOT/Trúng thầu không kiểm lại số.",
+  "Các bảng gõ cứng từ báo chí (xd-60, xd-73, xp-policy) chỉ đối chiếu với BCTC trong repo, không với bài gốc.",
+  "Mô hình định giá/backtest (vbt, construction-research) chỉ đọc kết quả đã dựng, không dựng lại.",
+  "Dau-tu-cong/ chỉ là redirect sang Xay-dung/ (Dau-tu-cong/index.html), không có nội dung riêng."
+ ],
+ "scorecard_before": {
+  "total": 53,
+  "data_consistency": {
+   "score": 9,
+   "max": 20,
+   "reason": "Chart/cycle khớp số cho 5/6 chỉ báo và BCTC khớp backlog 150/150; trừ điểm: GDP real gãy năm gốc (XD-01), missing->0 (XD-02), ba con số GDP, phạm vi 17/10 mã (XD-07), bảng 6T gõ cứng lệch BCTC (XD-08), nhãn '9T' sai (XD-10)"
+  },
+  "economic_logic": {
+   "score": 11,
+   "max": 20,
+   "reason": "Chuỗi nhân quả đầu tư công -> backlog -> doanh thu -> biên -> CFO rõ và có ghi lag; trừ điểm: pha danh nghĩa luôn dương, 0/43 supported, câu diễn giải gõ cứng (XD-04, XD-09, XD-10), rổ giá đá mâu thuẫn (XD-11)"
+  },
+  "investment_insight": {
+   "score": 12,
+   "max": 20,
+   "reason": "Tab Tài chính ngành rất mạnh về dòng tiền/vốn lưu động/đòn bẩy (14 chart), có tin có nguồn; thiếu đánh giá ngành (XD-18), thiếu liên kết giải ngân -> lợi nhuận -> cổ phiếu, dải kết luận chưa giải thích VCG (XD-05)"
+  },
+  "integration": {
+   "score": 9,
+   "max": 20,
+   "reason": "Truy được 5/6 chỉ báo về chart/dataset (pub_inv, credit, asphalt khớp; backlog khớp dữ liệu nhưng khác phạm vi hiển thị; xi măng chart ở trang khác); GDP lệch định nghĩa; lỗi nhãn Q0/2026 và thẻ YoY quý (XD-03)"
+  },
+  "quant": {
+   "score": 6,
+   "max": 10,
+   "reason": "HAC Newey-West, CI bootstrap khối, Holm, nhạy bỏ CTD, minh bạch 'weak'; trừ: vintage đã điều chỉnh (XD-13), mẫu nhỏ 7-27 quý, survivorship chưa đo, 17 mã vs 10 mã (XD-15)"
+  },
+  "viz": {
+   "score": 3,
+   "max": 5,
+   "reason": "Chart đủ, có nguồn và ⓘ; lỗi bar Dec = 0, điểm tháng chưa trọn, trục kéo tới 12/31 (XD-02, XD-17, XD-20)"
+  },
+  "crosstab": {
+   "score": 3,
+   "max": 5,
+   "reason": "Có dải liên kết sub-tab, Chu kỳ dùng chung dữ liệu với chart; nhưng cùng trang có 3 số GDP, 4 'P/B ngành', phạm vi 17/10 mã"
+  }
+ }
+}

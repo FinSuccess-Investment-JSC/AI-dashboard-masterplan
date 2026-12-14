@@ -1,0 +1,993 @@
+{
+ "page": "Bao-hiem",
+ "cycle_key": "insurance (không tồn tại)",
+ "tabs": [
+  "mt1 Tổng quan",
+  "mt2 Cung-Cầu (3 sub: Phi nhân thọ, Nhân thọ, Đầu tư & lãi suất)",
+  "mt3 Giá-Chi phí-Margin",
+  "mt4 Policy",
+  "mt6 Key players",
+  "mt7 Chủ đề nóng"
+ ],
+ "charts": [
+  {
+   "id": "spk-nlprem (KPI)",
+   "tab": "mt1",
+   "subtab": null,
+   "title": "Phí gốc phi nhân thọ niêm yết",
+   "series": [
+    "phí gốc 5 mã PNT (sector 285)"
+   ],
+   "unit": "nghìn tỷ",
+   "frequency": "quý",
+   "history": "8 quý sparkline",
+   "derived": "r[1]/1000; YoY tự tính cùng quý năm trước",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.fs.by_sector.285"
+   ],
+   "economic_meaning": "Cầu bảo hiểm PNT của 5 mã niêm yết",
+   "investment_question": "PNT còn tăng nhanh không?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "spk-loss (KPI)",
+   "tab": "mt1",
+   "subtab": null,
+   "title": "Tỷ lệ bồi thường PNT",
+   "series": [
+    "tổng chi bồi thường / phí thuần (fs 285)"
+   ],
+   "unit": "%",
+   "frequency": "quý",
+   "history": "8 quý",
+   "derived": "lossR=r[3]/r[2]; tử là chi gộp (22195), mẫu là phí thuần",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.fs.by_sector.285"
+   ],
+   "economic_meaning": "Chi phí rủi ro",
+   "investment_question": "Biên bảo hiểm gốc xấu đi không?",
+   "signal_type": "coincident",
+   "note": "Khác định nghĩa với chClaimQ (Wi net/net)"
+  },
+  {
+   "id": "spk-lifeprem (KPI)",
+   "tab": "mt1",
+   "subtab": null,
+   "title": "Phí gốc Bảo Việt",
+   "series": [
+    "phí gốc BVH hợp nhất (sector 151)"
+   ],
+   "unit": "nghìn tỷ",
+   "frequency": "quý",
+   "history": "8 quý",
+   "derived": "r[1]/1000",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.fs.by_sector.151"
+   ],
+   "economic_meaning": "Cầu nhân thọ (proxy; gồm cả phi nhân thọ Bảo Việt)",
+   "investment_question": "Nhân thọ đã hồi chưa?",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "spk-yield (KPI)",
+   "tab": "mt1",
+   "subtab": null,
+   "title": "TPCP 10 năm",
+   "series": [
+    "par yield HNX"
+   ],
+   "unit": "%",
+   "frequency": "cuối tháng",
+   "history": "từ 01/2024; sparkline lấy i%20",
+   "derived": "delta so cùng kỳ năm trước tính trên điểm cuối tháng",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.gbond"
+   ],
+   "economic_meaning": "Lãi suất dài hạn -> lợi suất tái đầu tư",
+   "investment_question": "Thu nhập đầu tư tăng hay giảm?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "spk-dep (KPI)",
+   "tab": "mt1",
+   "subtab": null,
+   "title": "Lãi huy động 12 tháng",
+   "series": [
+    "Vietcombank (ưu tiên) hoặc NHTM lớn (Wi)"
+   ],
+   "unit": "%",
+   "frequency": "tháng",
+   "history": "VCB chỉ 3 điểm 10-12/2026",
+   "derived": "KPI lấy VCB, delta lấy NHTM lớn: hai chuỗi khác nhau",
+   "source_files": [
+    "data/insurance-public-data.json#macro.series.deposit_12m_vcb",
+    "data/insurance-public-data.json#macro.series.deposit_12m"
+   ],
+   "economic_meaning": "Lãi tiền gửi tái tục",
+   "investment_question": "như trên",
+   "signal_type": "leading"
+  },
+  {
+   "id": "spk-pb (KPI)",
+   "tab": "mt1",
+   "subtab": null,
+   "title": "P/B phi nhân thọ",
+   "series": [
+    "P/B rổ 5 mã gộp theo vốn hóa"
+   ],
+   "unit": "lần",
+   "frequency": "phiên",
+   "history": "từ 02/01/2024",
+   "derived": "Σ vốn hóa/Σ(vốn hóa/PB)",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.sector_ratio.by_sector.285"
+   ],
+   "economic_meaning": "Định giá theo vốn chủ",
+   "investment_question": "Rẻ/đắt so quá khứ?",
+   "signal_type": "valuation"
+  },
+  {
+   "id": "bh-01 value-chain",
+   "tab": "mt1",
+   "subtab": "Chuỗi giá trị",
+   "title": "Chuỗi giá trị và vị trí DN niêm yết (SVG)",
+   "series": [
+    "sơ đồ định tính"
+   ],
+   "unit": "-",
+   "frequency": "tĩnh",
+   "history": "-",
+   "derived": "vẽ bằng JS, snapshot 11/10/2026",
+   "source_files": [
+    "Bao-hiem/app/insurance-dashboard.js:38-56"
+   ],
+   "economic_meaning": "Phí -> dự phòng -> đầu tư -> lợi nhuận",
+   "investment_question": "Lợi nhuận đến từ đâu",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chSectorVal",
+   "tab": "mt1",
+   "subtab": "So sánh tài chính / định giá",
+   "title": "P/B nhân thọ, phi nhân thọ, tái bảo hiểm theo phiên",
+   "series": [
+    "P/B 151 (BVH)",
+    "P/B 285 (5 mã)",
+    "P/B 154 (VNR)"
+   ],
+   "unit": "lần",
+   "frequency": "phiên (vẽ mỗi 5 phiên)",
+   "history": "02/01/2024-09/12/2026, 726 phiên",
+   "derived": "Σ vốn hóa / Σ VCSH; P/E bảng; mã lỗ bị loại khỏi P/E",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.sector_ratio",
+    "data/company-valuation.json"
+   ],
+   "economic_meaning": "Mức định giá nhóm",
+   "investment_question": "Cổ phiếu ngành đắt/rẻ so lịch sử 3 năm",
+   "signal_type": "valuation",
+   "note": "Không có đường median/percentile dù company-valuation có median5 từng mã"
+  },
+  {
+   "id": "chNlPrem",
+   "tab": "mt2",
+   "subtab": "Phi nhân thọ",
+   "title": "Phí bảo hiểm PNT (DN niêm yết)",
+   "series": [
+    "phí gốc",
+    "DT phí thuần"
+   ],
+   "unit": "nghìn tỷ",
+   "frequency": "quý",
+   "history": "16 quý (bảng 2015-Q1..)",
+   "derived": "r[1]/1000, r[2]/1000; YoY cùng quý",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.fs.by_sector.285"
+   ],
+   "economic_meaning": "Cầu PNT",
+   "investment_question": "Tăng trưởng phí",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chNlSD",
+   "tab": "mt2",
+   "subtab": "Phi nhân thọ",
+   "title": "Phí tăng so bồi thường tăng",
+   "series": [
+    "phí gốc YoY",
+    "tổng chi bồi thường YoY"
+   ],
+   "unit": "%",
+   "frequency": "quý",
+   "history": "8 quý",
+   "derived": "YoY cùng quý",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.fs.by_sector.285"
+   ],
+   "economic_meaning": "Phí vs rủi ro",
+   "investment_question": "Biên bảo hiểm gốc",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chNlLoss",
+   "tab": "mt2",
+   "subtab": "Phi nhân thọ",
+   "title": "Tỷ lệ bồi thường",
+   "series": [
+    "PNT 5 mã",
+    "VNR"
+   ],
+   "unit": "%",
+   "frequency": "quý",
+   "history": "16 quý",
+   "derived": "chi gộp/phí thuần",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.fs.by_sector.285",
+    "data/insurance-public-data.json#blocks.fs.by_sector.154"
+   ],
+   "economic_meaning": "Chi phí rủi ro",
+   "investment_question": "Bão/tổn thất lớn",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chNlLines",
+   "tab": "mt2",
+   "subtab": "Phi nhân thọ",
+   "title": "PNT theo nghiệp vụ toàn thị trường 9T/2026",
+   "series": [
+    "sức khỏe",
+    "tài sản-kỹ thuật",
+    "xe cơ giới",
+    "bồi thường gốc"
+   ],
+   "unit": "nghìn tỷ",
+   "frequency": "9T/2026 (1 điểm)",
+   "history": "1 kỳ",
+   "derived": "hardcode trong JS (27.777; 20.928; 16.29; 24.693)",
+   "source_files": [
+    "data/insurance/evidence.json",
+    "Bao-hiem/app/insurance-dashboard.js:175"
+   ],
+   "economic_meaning": "Cơ cấu cầu",
+   "investment_question": "Nghiệp vụ nào dẫn tăng trưởng",
+   "signal_type": "structural",
+   "note": "hbar trộn 'bồi thường gốc' với 3 nghiệp vụ phí cùng trục"
+  },
+  {
+   "id": "chNlDemand",
+   "tab": "mt2",
+   "subtab": "Phi nhân thọ",
+   "title": "Sản lượng ô tô, xe máy",
+   "series": [
+    "ô tô (nghìn)",
+    "xe máy (/10)"
+   ],
+   "unit": "nghìn chiếc",
+   "frequency": "tháng",
+   "history": "36 tháng hiển thị; dữ liệu 2018-2026",
+   "derived": "xe máy chia 10 để chung trục",
+   "source_files": [
+    "data/insurance-public-data.json#macro.series.car_output",
+    "data/insurance-public-data.json#macro.series.moto_output"
+   ],
+   "economic_meaning": "Cầu bảo hiểm xe mới",
+   "investment_question": "Phí xe cơ giới",
+   "signal_type": "leading"
+  },
+  {
+   "id": "bh-15 (bảng)",
+   "tab": "mt2",
+   "subtab": "Phi nhân thọ",
+   "title": "Thị phần PNT 10T/2025",
+   "series": [],
+   "unit": "%",
+   "frequency": "1 kỳ",
+   "history": "-",
+   "derived": "bảng tĩnh HTML",
+   "source_files": [
+    "Bao-hiem/cu.html:151"
+   ],
+   "economic_meaning": "Cấu trúc thị trường",
+   "investment_question": "Ai giữ thị phần",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chLifePrem",
+   "tab": "mt2",
+   "subtab": "Nhân thọ",
+   "title": "Phí gốc và chi trả quyền lợi - Bảo Việt",
+   "series": [
+    "phí gốc BVH",
+    "chi trả"
+   ],
+   "unit": "nghìn tỷ",
+   "frequency": "quý",
+   "history": "16 quý",
+   "derived": "r[1],r[3]",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.fs.by_sector.151"
+   ],
+   "economic_meaning": "Cầu nhân thọ (proxy)",
+   "investment_question": "Nhân thọ hồi?",
+   "signal_type": "coincident",
+   "note": "BVH hợp nhất gồm PNT Bảo Việt (JS:134 tự ghi chú)"
+  },
+  {
+   "id": "chMarket",
+   "tab": "mt2",
+   "subtab": "Nhân thọ",
+   "title": "Cung-cầu toàn thị trường 9T",
+   "series": [
+    "phí PNT",
+    "phí NT",
+    "chi trả"
+   ],
+   "unit": "nghìn tỷ",
+   "frequency": "9T",
+   "history": "2 cột, cột 9T/2025 suy ra",
+   "derived": "hardcode [64.4,74.1],[107.3,101.7],[68.9,77.9]",
+   "source_files": [
+    "data/insurance/evidence.json",
+    "Bao-hiem/app/insurance-dashboard.js:169"
+   ],
+   "economic_meaning": "Hai tốc độ",
+   "investment_question": "Dòng tiền phí-chi trả",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chYield",
+   "tab": "mt2",
+   "subtab": "Đầu tư & lãi suất",
+   "title": "TPCP 10 năm và lãi huy động 12T",
+   "series": [
+    "TPCP 10N (HNX)",
+    "huy động 12T NHTM lớn (Wi)"
+   ],
+   "unit": "%",
+   "frequency": "cuối tháng",
+   "history": "01/2024-16/10/2026 (34 điểm)",
+   "derived": "ghép theo tháng",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.gbond",
+    "data/insurance-public-data.json#macro.series.deposit_12m"
+   ],
+   "economic_meaning": "Lãi suất",
+   "investment_question": "Thu nhập đầu tư",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chFin",
+   "tab": "mt2",
+   "subtab": "Đầu tư & lãi suất",
+   "title": "Lợi nhuận hoạt động tài chính",
+   "series": [
+    "PNT 5 mã",
+    "BVH"
+   ],
+   "unit": "tỷ",
+   "frequency": "quý",
+   "history": "16 quý",
+   "derived": "r[5]",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.fs.by_sector.285",
+    "data/insurance-public-data.json#blocks.fs.by_sector.151"
+   ],
+   "economic_meaning": "Thu nhập đầu tư",
+   "investment_question": "Đầu tư đóng góp lợi nhuận",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "chYieldLag",
+   "tab": "mt2",
+   "subtab": "Đầu tư & lãi suất",
+   "title": "TPCP dịch 2 quý vs LN tài chính",
+   "series": [
+    "LN TC PNT (trăm tỷ)",
+    "LN TC BVH (nghìn tỷ)",
+    "TPCP lag2 (%)"
+   ],
+   "unit": "hỗn hợp, 1 trục",
+   "frequency": "quý",
+   "history": "12 quý",
+   "derived": "bình quân TPCP quý, dịch 2 quý",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.gbond",
+    "data/insurance-public-data.json#blocks.fs.by_sector"
+   ],
+   "economic_meaning": "Truyền dẫn lãi suất",
+   "investment_question": "Lag lãi suất -> LN TC",
+   "signal_type": "leading/lagging",
+   "note": "3 chuỗi khác đơn vị cùng 1 trục"
+  },
+  {
+   "id": "chInvMix",
+   "tab": "mt2",
+   "subtab": "Đầu tư & lãi suất",
+   "title": "Danh mục đầu tư: tiền gửi, TPCP, cổ phiếu",
+   "series": [
+    "tiền gửi",
+    "TPCP",
+    "cổ phiếu"
+   ],
+   "unit": "%",
+   "frequency": "quý",
+   "history": "quý gần nhất có số",
+   "derived": "K=pct_investment_* (KHÔNG có trong dữ liệu)",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.ratio_ins"
+   ],
+   "economic_meaning": "Độ nhạy lãi suất",
+   "investment_question": "Mã nào hưởng lợi lãi suất",
+   "signal_type": "structural",
+   "status": "RỖNG theo code: cột pct_investment_* không tồn tại trong ratio_ins.columns"
+  },
+  {
+   "id": "tbl-sens (bảng)",
+   "tab": "mt2",
+   "subtab": "Đầu tư & lãi suất",
+   "title": "Độ nhạy LN theo +1 điểm % lãi suất",
+   "series": [],
+   "unit": "tỷ",
+   "frequency": "1 kỳ",
+   "history": "-",
+   "derived": "dep×1%; LNTT 2025 hardcode (JS:251-258)",
+   "source_files": [
+    "Bao-hiem/app/insurance-dashboard.js:250-271"
+   ],
+   "economic_meaning": "Độ nhạy",
+   "investment_question": "Cổ phiếu lãi suất",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chClaimQ",
+   "tab": "mt3",
+   "subtab": null,
+   "title": "Tỷ lệ bồi thường thuần từng DN",
+   "series": [
+    "PVI",
+    "BMI",
+    "MIG",
+    "PTI",
+    "BIC",
+    "BVH nhân thọ"
+   ],
+   "unit": "%",
+   "frequency": "quý",
+   "history": "12 quý (2022-Q1..2026-Q3)",
+   "derived": "Wi ratio_ins x100; BVH dùng cột claim_ratio_life_insurance (không có)",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.ratio_ins"
+   ],
+   "economic_meaning": "Chi phí rủi ro từng mã",
+   "investment_question": "Mã nào có biên bảo hiểm tốt",
+   "signal_type": "coincident",
+   "status": "Đường BVH null toàn bộ"
+  },
+  {
+   "id": "chClaimLines",
+   "tab": "mt3",
+   "subtab": null,
+   "title": "Tỷ lệ bồi thường theo nghiệp vụ",
+   "series": [
+    "xe",
+    "sức khỏe",
+    "tài sản",
+    "cháy nổ"
+   ],
+   "unit": "%",
+   "frequency": "quý gần nhất",
+   "history": "1 quý",
+   "derived": "cột claim_ratio_motor/health/... (KHÔNG có trong dữ liệu)",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.ratio_ins"
+   ],
+   "economic_meaning": "Chất lượng nghiệp vụ",
+   "investment_question": "Nghiệp vụ nào xấu",
+   "signal_type": "coincident",
+   "status": "RỖNG theo code"
+  },
+  {
+   "id": "chProfitMix",
+   "tab": "mt3",
+   "subtab": null,
+   "title": "Lợi nhuận từ nghiệp vụ hay tài chính",
+   "series": [
+    "% LNTT nghiệp vụ",
+    "% LNTT tài chính"
+   ],
+   "unit": "%",
+   "frequency": "quý gần nhất",
+   "history": "1 quý",
+   "derived": "bỏ |x|>300%",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.ratio_ins"
+   ],
+   "economic_meaning": "Nguồn lợi nhuận",
+   "investment_question": "Mã nhạy lãi suất hay nhạy underwriting",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chRevMix",
+   "tab": "mt3",
+   "subtab": null,
+   "title": "Cơ cấu phí PNT theo nghiệp vụ",
+   "series": [
+    "xe",
+    "sức khỏe",
+    "tài sản",
+    "cháy nổ",
+    "tàu"
+   ],
+   "unit": "%",
+   "frequency": "quý gần nhất",
+   "history": "BIC,BMI,MIG",
+   "derived": "pct_revenue_*",
+   "source_files": [
+    "data/insurance-public-data.json#blocks.ratio_ins"
+   ],
+   "economic_meaning": "Cơ cấu cầu",
+   "investment_question": "Ai hưởng lợi sức khỏe",
+   "signal_type": "structural"
+  }
+ ],
+ "tables": [
+  {
+   "id": "tbl-sector-val",
+   "tab": "mt1",
+   "title": "P/B,P/E,vốn hóa rổ",
+   "source": "data/insurance-public-data.json"
+  },
+  {
+   "id": "bh-04",
+   "tab": "mt1",
+   "title": "DN theo dõi và biến quyết định (bảng chữ)"
+  },
+  {
+   "id": "bh-21",
+   "tab": "mt2/Nhân thọ",
+   "title": "Thị trường nhân thọ: phí và khai thác mới (hardcode)"
+  },
+  {
+   "id": "bh-32",
+   "tab": "mt2/Đầu tư",
+   "title": "Quy mô quỹ đầu tư toàn ngành (hardcode)"
+  },
+  {
+   "id": "tbl-sens",
+   "tab": "mt2/Đầu tư",
+   "title": "Độ nhạy +1 điểm % lãi suất"
+  },
+  {
+   "id": "bh-50",
+   "tab": "mt4",
+   "title": "Luật, nghị định, thông tư"
+  },
+  {
+   "id": "bh-60",
+   "tab": "mt6",
+   "title": "7 DN: kế hoạch, 6T/2026, bồi thường, đầu tư (hardcode số 6T)"
+  },
+  {
+   "id": "bh-90",
+   "tab": "cuối trang",
+   "title": "Nguồn dữ liệu và tự động cập nhật"
+  },
+  {
+   "id": "tbl-* (14 bảng dữ liệu dưới chart)",
+   "tab": "mt2/mt3",
+   "title": "fillTable từng chart"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "bh-02",
+   "tab": "mt1",
+   "title": "Vị trí trong chu kỳ (3 đoạn)",
+   "note": "Số 9T/2026 hardcode: 175,8; +16,6%; 32,9%; 4,5%; 5,9%"
+  },
+  {
+   "id": "hero + .insight",
+   "tab": "mt1",
+   "title": "Đọc nhanh từ dữ liệu (JS động)"
+  },
+  {
+   "id": "catalyst board (INSURANCE_BRIEF.score 8 hàng)",
+   "tab": "mt1 (catalyst-board.js)",
+   "title": "Biến số đang thay đổi: ngưỡng +8%, 40/45%, 0,3 đcb"
+  },
+  {
+   "id": "bh-t1..t3",
+   "tab": "mt7",
+   "title": "Chủ đề nóng: bancassurance, sức khỏe, lãi suất"
+  },
+  {
+   "id": "insight (16 khối chart-insight)",
+   "tab": "mt2/mt3",
+   "title": "Giải thích sau mỗi chart, nhiều số hardcode trong chuỗi JS"
+  }
+ ],
+ "driver_map": {
+  "demand": [
+   "chNlPrem",
+   "chNlSD",
+   "chNlLines",
+   "chNlDemand",
+   "chLifePrem",
+   "chMarket",
+   "spk-nlprem",
+   "spk-lifeprem"
+  ],
+  "supply/capacity": [
+   "bh-15 (thị phần)",
+   "chRevMix"
+  ],
+  "pricing (phí)": [
+   "chNlPrem (phí thuần/phí gốc)",
+   "KHÔNG có chuỗi giá phí/ROL tái bảo hiểm (chỉ text hardcode APAC ROL -19%)"
+  ],
+  "cost (bồi thường)": [
+   "chNlLoss",
+   "chClaimQ",
+   "chClaimLines(rỗng)",
+   "chNlSD"
+  ],
+  "margin": [
+   "chProfitMix",
+   "KHÔNG có combined ratio (thiếu hoa hồng + chi phí QL, ghi trong cu.html:247)"
+  ],
+  "investment/float": [
+   "chYield",
+   "chFin",
+   "chYieldLag",
+   "chInvMix(rỗng)",
+   "tbl-sens",
+   "bh-32"
+  ],
+  "capex/capital": [
+   "KHÔNG có (vốn điều lệ, CAR/RBC, tăng vốn: chỉ bh-50 text)"
+  ],
+  "earnings": [
+   "chFin",
+   "bh-60 (6T/2026)",
+   "company-quarterly net_income (không dùng trong trang)"
+  ],
+  "valuation": [
+   "chSectorVal",
+   "spk-pb",
+   "bh-04",
+   "financial-comparison.js (so sánh)"
+  ],
+  "policy": [
+   "bh-50",
+   "bh-t1"
+  ],
+  "chain": "Lãi suất/GDP -> phí (cầu) & bồi thường (rủi ro) -> phí giữ lại, tỷ lệ bồi thường -> lãi bảo hiểm + lãi đầu tư quỹ -> LNTT -> P/B -> cổ phiếu. Mắt xích Revenue->Cost/Margin->Earnings chỉ có ở mức quý tổng hợp; thiếu ROE/ROIC float và combined ratio; mắt xích Volume/ASP không áp dụng (phí = giá x khối lượng, không tách được)."
+ },
+ "indicator_mapping": [
+  {
+   "status": "KHÔNG CÓ tab Chu kỳ",
+   "detail": "Không có data/cycle/insurance*.json, scripts/cycle_configs/insurance.py, SECTOR_CYCLE.insurance, majorpane mt5 (cu.html:62-69 chỉ mt1,2,3,4,6,7). assets/sector-cycle.js không có khóa insurance. Không có valuation-backtest/input/insurance.json (assets/valuation-backtest.js:26 chỉ có chuỗi mô tả).",
+   "n_indicators": 0
+  },
+  {
+   "proposed": true,
+   "indicator": "Tỷ lệ bồi thường PNT (net/net)",
+   "origin_chart": "chClaimQ (mt3) / chNlLoss (mt2)",
+   "dataset": "data/insurance-public-data.json#blocks.ratio_ins ; fs.285",
+   "transform": "trung vị 5 mã; hoặc chi gộp/phí thuần",
+   "freq": "quý",
+   "lag": "BCTC +20-30 ngày",
+   "relation": "cao -> biên xấu",
+   "validation": "chưa có",
+   "limit": "2 định nghĩa khác nhau trong cùng trang (36,2% vs trung vị 37,1% Q3/26 nhưng YoY lệch hướng)"
+  },
+  {
+   "proposed": true,
+   "indicator": "Lãi huy động 12T",
+   "origin_chart": "chYield",
+   "dataset": "data/insurance-public-data.json#macro.series.deposit_12m",
+   "transform": "mức/Δ12T",
+   "freq": "tháng",
+   "lag": "tái tục 2-4 quý",
+   "relation": "tăng -> LN tài chính tăng sau lag",
+   "validation": "n<=11 quý, tương quan mức trending",
+   "limit": "KPI dùng VCB khác chuỗi"
+  },
+  {
+   "proposed": true,
+   "indicator": "TPCP 10N",
+   "origin_chart": "chYield/chYieldLag",
+   "dataset": "data/insurance-public-data.json#blocks.gbond (HNX) vs data/insurance-wi-data.json#gbond (Wi 234526)",
+   "transform": "bình quân quý, dịch 2 quý",
+   "freq": "tháng",
+   "lag": "2 quý (chưa kiểm định)",
+   "relation": "tăng -> LN TC",
+   "validation": "NL lag0 0,37, lag1 0,53, lag2 0,34, lag3 0,68 (n=7-11); BVH 0,84-0,95 mọi lag (xu hướng chung)",
+   "limit": "hai nguồn TPCP lệch 11-33 đcb cùng ngày"
+  },
+  {
+   "proposed": true,
+   "indicator": "Tăng trưởng phí PNT YoY",
+   "origin_chart": "chNlPrem/chNlSD",
+   "dataset": "data/insurance-public-data.json#blocks.fs.by_sector.285",
+   "transform": "YoY quý",
+   "freq": "quý",
+   "lag": "trùng",
+   "relation": "coincident",
+   "validation": "chưa có",
+   "limit": "5 mã, thiếu BVH PNT"
+  },
+  {
+   "proposed": true,
+   "indicator": "P/B ngành vs median 5 năm",
+   "origin_chart": "chSectorVal",
+   "dataset": "data/company-valuation.json median5",
+   "transform": "P/B hiện tại/median5",
+   "freq": "ngày",
+   "lag": "0",
+   "relation": "valuation",
+   "validation": "không có backtest bảo hiểm",
+   "limit": "cần ROE để định giá P/B"
+  }
+ ],
+ "findings": [
+  {
+   "id": "BH-01",
+   "severity": "P0",
+   "category": "nhất quán dữ liệu",
+   "location": "insurance-dashboard.js:183,201-210,235-248 vs data/insurance-public-data.json ratio_ins.columns",
+   "problem": "Hợp đồng Wi (data/insurance-wi-contract.json:80) xin 22 cột nhưng dữ liệu chỉ có 11 cột (mọi commit 27/11 và 02/12/2026). Code tra cột không tồn tại: claim_ratio_life_insurance (đường 'BVH (nhân thọ)' chClaimQ luôn null), claim_ratio_motor/health/property/fire (chClaimLines rỗng), pct_investment_* (chInvMix rỗng, window.__insInvShare={}). rg() trả null vì indexOf=-1. Các insight tĩnh vẫn khẳng định số ('xe cơ giới ~40-45%', 'tiền gửi 55-80%', 'BVH ~25% TPCP, ~54% tiền gửi') không có trong dữ liệu.",
+   "fix": "Tách lời gọi Wi ratio_ins thành 2 lần (<=11 cột mỗi lần) và gộp trong build_insurance_wi.py; trước mắt thêm nhãn 'chưa có dữ liệu' khi chart rỗng và ẩn insight chứa số tĩnh. Không xóa chart.",
+   "auto_fixable": false,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js",
+    "scripts/build_insurance_wi.py",
+    "data/insurance-wi-contract.json"
+   ]
+  },
+  {
+   "id": "BH-02",
+   "severity": "P0",
+   "category": "logic kinh tế",
+   "location": "insurance-dashboard.js:250-271 (tbl-sens + insight)",
+   "problem": "Bảng độ nhạy chỉ tính được PVI (9,8% LNTT), PTI (10,1%), BVH (46,9%); BIC, VNR, MIG, BMI hiện '—' (do BH-01). Insight tĩnh vẫn viết 'PVI, BIC, VNR nhạy 10-15% LNTT' và 'BVH +1.670 tỷ, gần nửa LNTT 2025 -> cổ phiếu lãi suất thuần'. Với BVH nhân thọ, lãi tiền gửi phần lớn là quỹ dự phòng chịu lãi suất cam kết với khách (chính note ở dòng 270 thừa nhận) nên 47% là cận trên gộp, chưa trừ thuế và phần trả khách; tiền gửi 166.709 tỷ là 30/6/2026, LNTT 2025.",
+   "fix": "Đổi insight thành dạng động (chỉ nêu mã có số) và ghi rõ 'cận trên, trước chia cho khách'; thêm cột 'LNTT 2025 nguồn/ngày'. Bỏ cụm 'cổ phiếu lãi suất thuần'.",
+   "auto_fixable": true,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  },
+  {
+   "id": "BH-03",
+   "severity": "P0",
+   "category": "logic kinh tế",
+   "location": "cu.html:94-95; insurance-dashboard.js:305-315",
+   "problem": "Kết luận 'Phi nhân thọ đang ở pha tốt' và headline JS ('pha tốt nhất nhiều năm' khi phí gốc >12%) không bám bằng chứng tổng hợp: Q3/2026 phí gốc +15,4% nhưng chi bồi thường +15,5% (fs 285: 8.593->9.918; 1.966->2.270), tỷ lệ chi/phí thuần 36,3%->36,2% đi ngang. Per-mã Wi: trung vị bồi thường thuần 5 mã 30,4% (Q3/25) -> 37,1% (Q3/26), PTI 49,5%->65,3%, PVI 34,2%->40,2%; hàng catalyst vẫn 'good' vì ngưỡng <40% tùy ý. Câu 'Lãi suất đã quay đầu tăng' đúng với TPCP (4,01% 01/2026 -> 4,47% 16/10) nhưng lãi huy động 12T giảm 5 tháng liên tiếp: 6,15% (04/2026) -> 5,64% (11/2026), trong khi insight dùng huy động để suy ra LN tài chính tăng.",
+   "fix": "Viết lại câu kết luận theo dữ liệu hiện có (phí +15%, bồi thường +15%, biên chưa cải thiện, tỷ lệ bồi thường mã yếu đi); tách 'TPCP tăng' và 'tiền gửi giảm'; ghi ngưỡng 40/45%, +8%, 0,3 đcb là quy ước chưa kiểm định.",
+   "auto_fixable": true,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  },
+  {
+   "id": "BH-04",
+   "severity": "P0",
+   "category": "số hardcode lỗi thời",
+   "location": "insurance-dashboard.js:310,312",
+   "problem": "Hàng catalyst 'Định giá' hardcode 'tái bảo hiểm ~1,15x' trong khi P/B VNR hiện 0,83x (sector_ratio 154 ngày 09/12/2026: 0,8338; 1 năm trước 1,0129). Tiêu đề 'PNT rẻ đi, BVH đắt lên': P/B BVH 1,627 (05/12/2025) -> 1,638 (09/12/2026) = đi ngang, không 'đắt lên' (chỉ so với 1,359 đầu 2024); BVH P/E 12,41 thấp hơn trung vị 5 năm 18,83 (company-valuation.json) và giá BVH 76,2 -> 56,6 từ 09/10 đến 09/12/2026 (-25,7%) không được nhắc.",
+   "fix": "Tính '1,15x' từ sec['154'] động; đổi tiêu đề thành mô tả trung tính hoặc tính động theo thay đổi P/B 1 năm; thêm so sánh với median5.",
+   "auto_fixable": true,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  },
+  {
+   "id": "BH-05",
+   "severity": "P1",
+   "category": "nhất quán dữ liệu",
+   "location": "data/insurance-public-data.json gbond vs data/insurance-wi-data.json gbond",
+   "problem": "Hai chuỗi TPCP 10N cùng ngày lệch: 31/03/2026 HNX 4,028 vs Wi 4,362 (+33 đcb); 29/05 4,289 vs 4,458; 31/07 4,422 vs 4,537; 16/10 4,468 vs 4,580. Chart dùng bản public chỉ 34 điểm cuối tháng, dừng 16/10/2026 (điểm giữa tháng, stale ~8 tuần, build 10/12) trong khi Wi có chuỗi ngày đến 02/12/2026 = 4,541. Độ lệch ảnh hưởng 'tăng X đcb YoY' ở KPI/catalyst.",
+   "fix": "Ghi rõ định nghĩa (par yield HNX vs Wi 234526), dùng một nguồn cho cả KPI/chart/catalyst và hiển thị ngày điểm cuối; không dựng so sánh YoY khi điểm cuối là giữa tháng.",
+   "auto_fixable": false,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js",
+    "scripts/build_sector_public.py"
+   ]
+  },
+  {
+   "id": "BH-06",
+   "severity": "P1",
+   "category": "nhất quán dữ liệu",
+   "location": "insurance-dashboard.js:296; cu.html:95",
+   "problem": "KPI 'Lãi huy động 12 tháng' = Vietcombank 5,40% (T12/26; chuỗi 3 điểm) nhưng delta ('NHTM lớn ... điểm % YoY') tính trên chuỗi NHTM lớn 5,64%; quick-read hero dùng 5,64%; text 'Big4 5,9% đầu 10/2026' trái với VCB 5,40% cùng tháng (Wi nhóm lớn 5,97%). Một trang có 3 số cho cùng nhãn.",
+   "fix": "Chỉ dùng một chuỗi (NHTM lớn Wi có lịch sử) cho KPI + delta; VCB chỉ như ghi chú.",
+   "auto_fixable": true,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  },
+  {
+   "id": "BH-07",
+   "severity": "P1",
+   "category": "nhất quán dữ liệu",
+   "location": "insurance-dashboard.js:87,108-115,189-199",
+   "problem": "Hai định nghĩa 'tỷ lệ bồi thường' cùng nhãn: (a) chNlLoss/KPI = tổng chi bồi thường gộp / phí thuần (fs, 36,2% Q3/26); (b) chClaimQ = net/net Wi (PVI 40,2%, PTI 65,3%, MIG 28,4%). Tử gộp / mẫu thuần luôn phóng đại và không so được với (b); note ở JS:112 có thừa nhận nhưng KPI không ghi. BVH ('nhân thọ', sector 151, P/B 'Nhân thọ (BVH)') là số hợp nhất gồm cả PNT Bảo Việt (cu.html bh-15: 12,9% thị phần PNT = 9.292 tỷ/10T) nên 'nhân thọ' và 'PNT 5 mã' không tách sạch.",
+   "fix": "Đổi nhãn KPI thành 'chi bồi thường gộp / phí thuần', và đổi nhãn BVH thành 'BVH hợp nhất (nhân thọ + PNT)' ở KPI, chFin, chSectorVal, fs name.",
+   "auto_fixable": true,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  },
+  {
+   "id": "BH-08",
+   "severity": "P1",
+   "category": "tích hợp / phạm vi",
+   "location": "index.html; assets/site-navigation.js:163-176; Bao-hiem/cu.html",
+   "problem": "Trang sống Bao-hiem/index.html chỉ là iframe tới bank-dashboard-kappa-seven.vercel.app/bh.html (ngoài repo); toàn bộ dashboard trong repo (cu.html, insurance-dashboard.js, data/insurance*) chỉ vào được khi mở cu.html trực tiếp. Không có tab Chu kỳ, không backtest định giá, không khóa insurance trong data/cycle hay scripts/cycle_configs, không mt5.",
+   "fix": "Quyết định nguồn chân lý (embed hay cu.html); nếu giữ cu.html thì thêm tab 'Chu kỳ' (P/B vs ROE, tỷ lệ bồi thường, lãi suất) theo SCHEMA.md. Cần dữ liệu ROE và ngày công bố BCTC.",
+   "auto_fixable": false,
+   "files": [
+    "Bao-hiem/index.html",
+    "assets/site-navigation.js"
+   ]
+  },
+  {
+   "id": "BH-09",
+   "severity": "P1",
+   "category": "nhất quán dữ liệu",
+   "location": "cu.html:141 (bh-13 bảng), cu.html:94",
+   "problem": "Tỷ trọng nghiệp vụ không khớp tổng 75.057: sức khỏe 27.777 = 37,0% (ghi 35,7%), xe cơ giới 16.290 = 21,7% (ghi 23,1%), tài sản & kỹ thuật 20.928 = 27,9% (ghi 27,7%). Ba mẫu số khác nhau (~77,8k; 70,5k; 75,6k). Cầu 'sức khỏe 23,7% bồi thường' cũng không có chuỗi dữ liệu.",
+   "fix": "Đối chiếu evidence.json, thống nhất mẫu số hoặc ghi 'tỷ trọng theo nguồn (mẫu số khác)'.",
+   "auto_fixable": false,
+   "files": [
+    "Bao-hiem/cu.html",
+    "data/insurance/evidence.json"
+   ]
+  },
+  {
+   "id": "BH-10",
+   "severity": "P1",
+   "category": "quant",
+   "location": "insurance-dashboard.js:274-284",
+   "problem": "chYieldLag khẳng định 'LN tài chính đi theo lãi suất 2 quý trước'. Kiểm lại trên dữ liệu: tương quan mức (n=7-11, TPCP từ 2024) NL: lag0 0,37; lag1 0,53; lag2 0,34; lag3 0,68; BVH 0,84-0,95 ở mọi lag (cùng xu hướng tăng, tương quan giả). Lag 2 quý không phải lag tốt nhất cho NL. Cùng 1 trục cho 3 chuỗi khác đơn vị (trăm tỷ/nghìn tỷ/%). Câu 'TPCP chạm đáy ~2,2-2,5% giữa 2024-2025' sai với dữ liệu: các điểm 2025 là 2,86-2,95%, đáy 2,13% (02/2024).",
+   "fix": "Ghi 'chưa kiểm định, n nhỏ' vào chú thích; dùng Δ (YoY) thay mức hoặc dịch lag theo dữ liệu; sửa câu đáy thành '2,1-2,4% đầu 2024'.",
+   "auto_fixable": true,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  },
+  {
+   "id": "BH-11",
+   "severity": "P1",
+   "category": "quant",
+   "location": "insurance-dashboard.js:212-222",
+   "problem": "chProfitMix chỉ lấy 1 quý gần nhất và loại |x|>300% bằng ngưỡng tùy ý: BVH Q3/26 nghiệp vụ -50,72%, tài chính 348,22% (vì LNTT nhỏ), BMI Q4/25 7.835%, PVI Q4/25 -424% vừa bị loại vừa là sự kiện thật (PVI lỗ 55 tỷ quý đó, company-quarterly). Kết luận 'BVH: LN gần như toàn bộ từ tài chính' dựa trên 1 quý nhiễu.",
+   "fix": "Dùng TTM (4 quý) cho cơ cấu; ghi tiêu chuẩn loại giá trị.",
+   "auto_fixable": false,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  },
+  {
+   "id": "BH-12",
+   "severity": "P1",
+   "category": "định giá",
+   "location": "insurance-dashboard.js:156-166; data/company-valuation.json",
+   "problem": "chSectorVal: aggregate theo vốn hóa (PVI chi phối rổ PNT), không có median/percentile dù company-valuation có median5 từng mã (PVI P/E 11,9 vs 13,8; BMI P/B 0,63 vs 1,02; MIG 1,10 vs 1,49; PTI 0,67 vs 1,33). Lịch sử chỉ 2,9 năm (từ 02/01/2024), không dùng P/B-ROE dù assets/valuation-backtest.js:26 viết 'Bảo hiểm định giá theo vốn chủ (P/B so ROE)'. P/E là trailing, rổ 154 thiếu 23 phiên P/E (None), vẽ mỗi 5 phiên.",
+   "fix": "Thêm đường median5 và bảng P/B so median5 theo mã, ghi trailing. Không bỏ series.",
+   "auto_fixable": false,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  },
+  {
+   "id": "BH-13",
+   "severity": "P1",
+   "category": "forecast vs actual",
+   "location": "insurance-dashboard.js:169; cu.html:173-176",
+   "problem": "chMarket: cột '9T/2025 (suy ra)' vẽ cùng kiểu cột actual với 9T/2026; số PNT 74,1 (Cục Thống kê, +15,1%) khác 75,057 (Hiệp hội, +16,6%) dùng ở bh-02/chNlLines/bh-t2 trong cùng tab; tổng 175,8 chỉ cộng được với số CTK nên hai nguồn lẫn nhau. Mẫu 2 điểm.",
+   "fix": "Tô khác (hatched) cột suy ra; ghi nguồn từng cột ngay trên chart.",
+   "auto_fixable": true,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  },
+  {
+   "id": "BH-14",
+   "severity": "P1",
+   "category": "nhất quán dữ liệu",
+   "location": "data/insurance-public-data.json macro car_output vs insurance-wi-data.json",
+   "problem": "car_output public (NSO) và Wi (indicator 82112) khác ở 82/94 tháng chung: 01/2019 27,99 vs 42,18; 02/2019 14,75 vs 15,57; 10/2026 50,5 vs 54,1. Hai định nghĩa khác (sản xuất/lắp ráp?). Chart chNlDemand dùng public, thiếu T03/2018. Insight 'sản lượng xe là chỉ báo dẫn của phí xe cơ giới' không có kiểm định; cu.html bh-13 lại ghi xe cơ giới +9,4% chậm nhất 'dù sản lượng xe tăng mạnh' -> mâu thuẫn với chữ 'dẫn'.",
+   "fix": "Ghi định nghĩa chuỗi và bỏ 'chỉ báo dẫn' hoặc kiểm tương quan YoY với phí xe cơ giới.",
+   "auto_fixable": true,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  },
+  {
+   "id": "BH-15",
+   "severity": "P2",
+   "category": "trình bày",
+   "location": "cu.html:270-282 (bh-60)",
+   "problem": "Bảng Key players giữ số 6T/2026 trong khi company-quarterly đã có Q3/2026 cho cả 7 mã. BIC: ghi 'LNTT 6T 288,8 (+37%)' và '267 (-33%)' chưa đối chiếu; LNST Q1+Q2/2026 trong company-quarterly = 87,2+128,3 = 215,5 tỷ (LNTT ước ~270) khớp 267. Cột 'Rủi ro' lẫn nhận định.",
+   "fix": "Dùng company-quarterly để chốt số BIC; thêm cột Q3/2026.",
+   "auto_fixable": false,
+   "files": [
+    "Bao-hiem/cu.html",
+    "data/company-quarterly.json"
+   ]
+  },
+  {
+   "id": "BH-16",
+   "severity": "P2",
+   "category": "trình bày / quant",
+   "location": "insurance-dashboard.js:114,284; cu.html:94",
+   "problem": "Số hardcode trong chuỗi insight: 'đỉnh Q3/2024 ~49%' (dữ liệu 47,8%), 'APAC ROL -19% 1/7/2026' (không có file dữ liệu), 'hoa hồng+chi phí QL thường 30-40% phí' (không nguồn), 'mã dưới 35% (MIG, BIC)' trong khi PVI cũng 26-27% Q1-Q2/26.",
+   "fix": "Chuyển sang giá trị tính từ dữ liệu hoặc ghi nguồn/ngày.",
+   "auto_fixable": true,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  },
+  {
+   "id": "BH-17",
+   "severity": "P2",
+   "category": "viz",
+   "location": "insurance-dashboard.js:117-124,232",
+   "problem": "chNlDemand dùng xe máy/10 để chung trục 'chục nghìn chiếc'; chYieldLag 3 đơn vị 1 trục; chNlLines hbar trộn bồi thường gốc với nghiệp vụ phí.",
+   "fix": "Dual axis hoặc ghi rõ nhãn trục; tách màu 'bồi thường'.",
+   "auto_fixable": false,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  },
+  {
+   "id": "BH-18",
+   "severity": "P2",
+   "category": "nội dung rườm rà",
+   "location": "cu.html:94-95; JS 16 chart-insight",
+   "problem": "Nhiều insight nhắc lại số đã có trên chart (phí +x%, bồi thường +y%). Ứng viên tinh gọn chỉ chữ.",
+   "fix": "Giữ 1 câu 'so what' mỗi chart.",
+   "auto_fixable": false,
+   "files": [
+    "Bao-hiem/app/insurance-dashboard.js"
+   ]
+  }
+ ],
+ "content_candidates": [
+  "Insight chNlPrem/chNlSD/chFin: lặp YoY đã có trong bảng dưới chart (JS:98,106,153)",
+  "bh-01 chain-insight dài; bh-02 ba đoạn lặp số của chMarket/chNlLines",
+  "Hero quick-read (JS:~300) lặp KPI 6 thẻ"
+ ],
+ "review_list": [
+  "bh-04 / bh-15 / bh-21 / bh-32 (bảng chữ tĩnh) chưa rõ có dùng cho quyết định hay không",
+  "Cột 'bồi thường gốc' trong chNlLines: giữ nguyên",
+  "Có nên đưa BVH PNT vào nhóm PNT: cần số BVH Bảo hiểm Bảo Việt",
+  "insurance-wi-data.js (fs & sector_ratio rỗng) không được cu.html nạp: dữ liệu mồ côi?"
+ ],
+ "limitations": [
+  "Trang sống là iframe ngoài repo (bank-dashboard vercel): không audit được bh.html/dn.html; audit dựa trên Bao-hiem/cu.html + app/insurance-dashboard.js",
+  "Không mở trình duyệt: trạng thái chart rỗng (BH-01) suy ra từ code + dữ liệu, chưa quan sát render",
+  "Không có tab Chu kỳ, không backtest: mapping chỉ báo là đề xuất",
+  "Không truy cập nguồn ngoài (bài báo hardcode không đối chiếu)"
+ ],
+ "scorecard_before": {
+  "data_consistency": 10,
+  "economic_logic": 10,
+  "investment_insight": 9,
+  "integration": 0,
+  "quant": 4,
+  "viz": 3,
+  "crosstab": 2,
+  "total": 38,
+  "reasons": {
+   "data_consistency": "-: 11/22 cột Wi, 3 chart rỗng, hai định nghĩa tỷ lệ bồi thường, 2 chuỗi TPCP lệch 33 đcb, KPI lãi suất 3 số; +: bảng và source-note đầy đủ",
+   "economic_logic": "+: cơ chế float và underwriting đúng; -: kết luận 'pha tốt/lãi suất tăng' không bám dữ liệu",
+   "investment_insight": "+: bảng độ nhạy và nguồn lợi nhuận là ý hay nhưng một nửa rỗng",
+   "integration": "0: không có tab Chu kỳ",
+   "quant": "lag 2 quý không kiểm định, ngưỡng tùy ý, mẫu nhỏ",
+   "viz": "chart rỗng, trục trộn",
+   "crosstab": "trang sống là iframe, cu.html mồ côi"
+  }
+ }
+}

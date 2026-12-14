@@ -137,7 +137,7 @@ function chartBrentDubai() {
   const rec = R.refinery_crude_benchmarks?.records; if (!rec?.length) return;
   const m = R.refinery_crude_benchmarks;
   const card = mkCard('chRfBrentDubai', {title: 'Chênh lệch giá dầu thô Brent – Dubai', h: 330, badge: 'Giá tham chiếu',
-    note: 'Chênh lệch giữa hai giá dầu chuẩn, bình quân tháng trong cùng một file; không phải mức chênh giá mua thực tế của BSR hoặc NSRP. Pink Sheet không có Oman nên chưa thêm.',
+    note: 'Chênh lệch giữa hai giá dầu chuẩn, bình quân tháng trong cùng một file; không phải mức chênh giá mua thực tế của BSR hoặc NSRP. Pink Sheet không có Oman nên chưa thêm. Brent và Dubai cùng lấy từ Pink Sheet để chênh lệch cùng cơ sở nên Brent ở đây lệch vài USD so với Brent EIA ở chart Brent/WTI; Dubai ở chart Crack là giá KNOC Opinet cùng ngày với giá sản phẩm Singapore, khác Dubai Pink Sheet nên hai chart không so trực tiếp.',
     src: link(m.source_url, m.source + ' · Monthly Prices (cập nhật ' + m.last_updated + ')') + ' · chênh lệch tự tính'});
   const ctl = controls(card, [{g: 'v', label: '', def: 'price', opts: [['price', 'Giá tuyệt đối'], ['spread', 'Chênh lệch Brent − Dubai'], ['hist', 'So với lịch sử']]}], () => paint());
   const allSp = rec.map(r => r.brent - r.dubai), mean = allSp.reduce((a, b) => a + b, 0) / allSp.length, sd = Math.sqrt(allSp.reduce((a, b) => a + (b - mean) ** 2, 0) / allSp.length);

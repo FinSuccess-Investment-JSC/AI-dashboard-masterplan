@@ -1711,7 +1711,7 @@ class Engine:
             "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "source_generated": self.wk.get("generated"),
             "methodology": {"version": VERSION, "params": params, "benchmark": self.bench_name,
-                            "return_basis": "price-return (adClose) theo tuần; benchmark VNINDEX cũng là price-return",
+                            "return_basis": "giá điều chỉnh (adClose, gồm điều chỉnh cổ tức/chia tách của nguồn) theo tuần, không phải price return thuần; benchmark VNINDEX là chỉ số giá",
                             "weighting": {"equal_weight": True, "cap_weight": bool(self.idx_cw),
                                           "cap_weight_name": "Free-float market-cap-weighted" if self.idx_cw else None,
                                           "free_float_coverage": {"n_with_ratio": len(self.ff), "n_stocks": len(self.stocks),

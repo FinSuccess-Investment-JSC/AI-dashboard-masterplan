@@ -40,4 +40,9 @@ t('kiểm định: verdict lạ -> insufficient, lọc theo view', () => {
   assert.strictEqual(C.validationItems(Q, 'all').length, 1); assert.strictEqual(C.validationItems(Q, 'x')[0].verdict, 'insufficient');
 });
 t('CSV', () => { const s = C.csv(P, 'all'); assert.ok(s.includes('p,v,sum3') && s.includes('2026-01')); });
+t('indSeries giữ cờ dữ liệu của điểm và verdict sign_only có nhãn', () => {
+  const ind = {freq: 'M', rows: [{p: '2026-01', v: 1, known: '2026-02-01'}, {p: '2026-02', v: 1, known: '2026-03-01', flag: 'lặp đúng số tháng trước'}]};
+  const S = C.indSeries(P, ind, '2026-12-09'); assert.strictEqual(S.pts[0].flag, null); assert.strictEqual(S.pts[1].flag, 'lặp đúng số tháng trước');
+  assert.strictEqual(C.VERDICT.sign_only, 'Dấu dương, chưa kiểm định'); assert.strictEqual(C.validationItems({validation: {items: [{indicator: 'a', verdict: 'sign_only'}]}}, null)[0].verdict, 'sign_only');
+});
 console.log(n + ' test đạt');

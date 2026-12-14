@@ -114,7 +114,7 @@ def test_fin_matches_source():
     fq = {r['q']: r for r in D['views']['all']['fin']}
     for q in ('2019Q1', '2022Q4', '2026Q3'):
         rev = sum(FS['quarter'][t][q]['21001'] for t in ('CSV', 'HVT', 'DGC')) / 1e9
-        npat = sum(FS['quarter'][t][q]['23003'] for t in ('CSV', 'HVT', 'DGC')) / 1e9
+        npat = sum(FS['quarter'][t][q]['23000'] for t in ('CSV', 'HVT', 'DGC')) / 1e9  # 23000 = LNST cổ đông mẹ (nhãn 'npat' của builder)
         assert abs(fq[q]['revenue'] - rev) < 0.5, q
         assert abs(fq[q]['npat'] - npat) < 0.5, q
 

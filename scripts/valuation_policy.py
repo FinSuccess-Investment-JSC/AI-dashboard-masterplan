@@ -27,7 +27,7 @@ POLICY_DEF = {
     'episode': f'một episode mỗi ngành; bắt đầu khi tín hiệu chuyển off->on (tháng trước quan sát được off); giữ {H} tháng; không chồng lấn cùng ngành; còn on khi hết kỳ thì chỉ vào lại sau off xác nhận (1 tháng off) rồi on mới',
     'horizon_months': H,
     'entry': 'đóng cửa ngày cuối tháng quyết định (cùng quy ước nhãn models2)',
-    'outcome': 'R_net = NAV(h)/NAV(0)-1 (phí mua 0,15%, phí bán 0,15% + thuế 0,1%); E_net = R_net ngành - R_net VN-Index (chỉ số giá, cùng chi phí); MAE theo NAV hằng ngày (đóng cửa)',
+    'outcome': 'R_net = NAV(h)/NAV(0)-1 (phí mua 0,15%, phí bán 0,15% + thuế 0,1%); E_net = R_net chỉ số GIÁ ngành - R_net VN-Index (chỉ số giá, cùng chi phí; vbt-3.1: không cộng cổ tức vào phía ngành); R_net tuyệt đối và MAE theo NAV tổng lợi suất nếu có; MAE theo NAV hằng ngày (đóng cửa)',
     'locked_before_results': True,
     'min_episodes': MIN_EPISODES,
 }
@@ -75,11 +75,11 @@ def _stats(r, e, mae):
 def build_policy(out, inp):
     """D.policy (SPEC mục 10). Trả dict thuần JSON."""
     P = vm.prep_market(out, inp); T = P['T']
-    lab = vm.net_labels(P['nav'], P['vni'], P['didx'], H)
+    lab = vm.net_labels(P['nav'], P['vni'], P['didx'], H, px=P['px'])
     active = vm.rs_active_12_1(P['px_m'], P['vni_m']); med = rs_median_pit(active)
     pct, pm = vm.val_percentile(out)
     base = {'definition': dict(POLICY_DEF, valuation_metric=pm), 'criteria_locked': False, 'vs_all_sectors': None,
-            'status': 'exploratory', 'nav_basis': P['nav_basis']}
+            'status': 'exploratory', 'nav_basis': P['nav_basis'], 'excess_basis': 'price_vs_price'}
     if pct is None or len(pct) != T:
         return dict(base, episodes=[], summary={'n': 0}, vs_unconditional=None, vs_vnindex=None, ladder_hint='insufficient',
                     why='thiếu percentile định giá chính')
@@ -125,5 +125,6 @@ def build_policy(out, inp):
         vs_u['diff_ci95'] = [vm._r(ci[0] - unc['mean_net_excess']), vm._r(ci[1] - unc['mean_net_excess'])] if ci else None
         vs_u['diff_ci_note'] = 'CI của trung bình policy trừ hằng số trung bình vô điều kiện; không tính phương sai của phía vô điều kiện'
     vs_v = {'n': n, 'mean_r_net_policy': vm._r(r.mean()), 'mean_r_net_vnindex': vm._r(lab['rb'][done].mean()), 'mean_net_excess': summ['mean_net_excess'],
-            'p_rel': summ['p_rel'], 'benchmark': 'VN-Index chỉ số giá (không cổ tức), cùng chi phí mua/bán'}
+            'p_rel': summ['p_rel'], 'benchmark': 'VN-Index chỉ số giá (không cổ tức), cùng chi phí mua/bán',
+            'note': 'mean_net_excess tính từ chỉ số giá hai phía; mean_r_net_policy theo NAV (tổng lợi suất nếu có) nên hiệu hai số này có thể lệch phần cổ tức'}
     return dict(base, summary=summ, vs_unconditional=vs_u, vs_vnindex=vs_v, ladder_hint='exploratory_retro')

@@ -89,8 +89,8 @@ const PROFILES = {
 const x1f = v => nf(v, 1) + 'x', p0 = v => nf(v, 0) + '%', p1 = v => nf(v, 1) + '%';
 const COLS = {
   pe: ['P/E', x1f, 'P/E TTM theo phiên'], pb: ['P/B', v => nf(v, 2) + 'x', 'P/B theo phiên'],
-  pbgap: ['P/B so trung vị 5N', v => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), 0) + '%', 'P/B hiện tại ÷ trung vị P/B 5 năm − 1'],
-  pegap: ['P/E so trung vị 5N', v => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), 0) + '%', 'P/E hiện tại ÷ trung vị P/E 5 năm − 1'],
+  pbgap: ['P/B so trung vị 5N', v => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), 0) + '%', 'P/B hiện tại ÷ trung vị P/B 5 năm − 1. Trung vị tính từ chuỗi bội số theo ngày dùng LNST/VCSH mới nhất của nguồn, chưa kiểm điểm-thời-gian (PIT);.'],
+  pegap: ['P/E so trung vị 5N', v => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), 0) + '%', 'P/E hiện tại ÷ trung vị P/E 5 năm − 1. Trung vị tính từ chuỗi bội số theo ngày dùng LNST/VCSH mới nhất của nguồn, chưa kiểm điểm-thời-gian (PIT); ngành chu kỳ có P/E thấp ở đỉnh lợi nhuận không phải tín hiệu rẻ.'],
   evebitda: ['EV/EBITDA', x1f, 'EV ÷ EBITDA TTM; trống khi EBITDA không dương hoặc tiền ròng lớn hơn vốn hóa'],
   ncash: ['Tiền ròng ÷ vốn hóa', p0, '(Tiền + đầu tư ngắn hạn − nợ vay) ÷ vốn hóa; âm là nợ ròng'],
   dy: ['Cổ tức tiền ÷ giá', p1, 'Cổ tức tiền đã trả 4 quý gần nhất ÷ vốn hóa'], roe: ['ROE', p1, 'LNST TTM ÷ VCSH bình quân'], gm: ['Biên gộp', p1, 'LN gộp TTM ÷ doanh thu TTM'],
@@ -280,11 +280,11 @@ function mount(host, D, opt = {}) {
       const s = M.filter(m => fin(m.pe)), top = best(M, 'ncash');
       return [fin(H.ncash) ? H.ncash > 0 ? `Tiền ròng: ${hi} có tiền ròng bằng ${nf(H.ncash, 0)}% vốn hóa${fin(H.pex) ? `, P/E trừ tiền còn ${nf(H.pex, 1)}x (từ ${nf(H.pe, 1)}x)` : ''}` : `Tiền ròng: ${hi} đang nợ ròng bằng ${nf(-H.ncash, 0)}% vốn hóa${top && top.ncash > 0 ? `; ${top.t} nhiều tiền ròng nhất (${nf(top.ncash, 0)}% vốn hóa)` : ''}` : 'P/E và P/E trừ tiền ròng',
         bars(c, s, [['P/E TTM', 'pe', cSoft], ['P/E trừ tiền ròng', 'pex', cMain]], 'Bội số (lần)', v => nf(v, 1) + 'x', {tick: v => nf(v, 0) + 'x'})]; }},
-    pb_med: {sub: 'lần · P/B theo phiên và trung vị P/B 5 năm của chính mã đó', draw(c, H) {
+    pb_med: {sub: 'lần · P/B theo phiên và trung vị P/B 5 năm của chính mã đó', note: 'trung vị 5 năm chưa kiểm điểm-thời-gian (PIT)', draw(c, H) {
       const s = M.filter(m => fin(m.pb) && fin(m.pbmed)), below = s.filter(m => m.pbgap < 0).length;
       return [`P/B so với trung vị 5 năm: ${fin(H.pbgap) ? `${hi} ${Math.abs(H.pbgap) < 5 ? 'ngang trung vị' : H.pbgap < 0 ? `thấp hơn ${nf(-H.pbgap, 0)}%` : `cao hơn ${nf(H.pbgap, 0)}%`}; ` : ''}${below}/${s.length} mã dưới trung vị`,
         bars(c, s, [['Trung vị P/B 5 năm', 'pbmed', cSoft], ['P/B hiện tại', 'pb', cMain]], 'P/B (lần)', v => nf(v, 2) + 'x', {tick: v => nf(v, 1) + 'x'})]; }},
-    pe_med: {sub: 'lần · P/E theo phiên và trung vị P/E 5 năm của chính mã đó', draw(c, H) {
+    pe_med: {sub: 'lần · P/E theo phiên và trung vị P/E 5 năm của chính mã đó', note: 'trung vị 5 năm chưa kiểm điểm-thời-gian (PIT); P/E thấp ở đỉnh lợi nhuận của ngành chu kỳ không phải tín hiệu rẻ', draw(c, H) {
       const s = M.filter(m => fin(m.pe) && fin(m.pemed)), below = s.filter(m => m.pegap < 0).length;
       return [`P/E so với trung vị 5 năm: ${fin(H.pegap) ? `${hi} ${Math.abs(H.pegap) < 5 ? 'ngang trung vị' : H.pegap < 0 ? `thấp hơn ${nf(-H.pegap, 0)}%` : `cao hơn ${nf(H.pegap, 0)}%`}; ` : ''}${below}/${s.length} mã dưới trung vị`,
         bars(c, s, [['Trung vị P/E 5 năm', 'pemed', cSoft], ['P/E hiện tại', 'pe', cMain]], 'P/E (lần)', v => nf(v, 1) + 'x', {tick: v => nf(v, 0) + 'x'})]; }},

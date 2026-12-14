@@ -1,0 +1,19 @@
+# Content log Nhua (đợt 2, 11/12/2026)
+
+Không xóa bảng dữ liệu doanh nghiệp, nguồn hay cảnh báo phương pháp. Khôi phục: `git diff HEAD -- <file>` rồi hoàn tác đoạn tương ứng (với data/plastic-policy.js: chạy lại `python -X utf8 scripts/build_plastic_policy.py` sau khi hoàn tác data/plastic/policy.json).
+
+| Vị trí | Nguyên văn cũ | Lý do | Nội dung tương đương còn ở | Khôi phục |
+|---|---|---|---|---|
+| Nhua/index.html hero | "Giá hạt nhựa theo dầu, khí quyết định biên; xây dựng, tiêu dùng và xuất khẩu quyết định sản lượng." | Kiểm định tab Chu kỳ: giá hạt nhập (r -0,81) và PPI hạt Mỹ dẫn biên; Brent lag 0, weak với biên; PPI Mỹ không theo khí (HH 4,26 -> 2,99, PPI 253,6 -> 283,9). Câu cũ gán "theo dầu, khí" không có bằng chứng. Mới: "Giá hạt nhựa nhập khẩu quyết định biên gộp; ..." | Thẻ Triển vọng biến 1, tab Chu kỳ (kiểm định) | git diff Nhua/index.html |
+| Nhua/app/outlook-config.js biến 1 (imp) | "giá hạt nhựa đi theo giá dầu, khí nên khi giá dầu tăng thì giá vốn tăng với độ trễ tồn kho." | Cơ chế không kiểm chứng đủ; thay bằng kết quả kiểm định (giá hạt nghịch biên; Brent chỉ đi cùng doanh thu danh nghĩa) | Tab Chu kỳ, bảng kiểm định | git diff Nhua/app/outlook-config.js |
+| outlook-config.js biến 2 (imp) | "...phản ánh nhu cầu sản xuất trong nước và mặt bằng giá nguyên liệu doanh nghiệp đang trả." | Bổ sung (không bỏ chữ) cảnh báo Long Sơn, tích trữ 03/2026 và 0/12 cặp có ý nghĩa; nums trỏ KPI spk-im không tồn tại nay đọc động từ data/cycle/plastic.js | - | như trên |
+| outlook-config.js nums biến 1 và 3 | `{kpi: 'spk-resin'}, {kpi: 'spk-brent'}, {kpi: 'spk-ex'}` | Các ô .kpi bị pkg-frame.js gỡ rồi dựng thành .nh-tile nên thẻ hiện "Chưa đọc được số mới nhất"; đọc lại từ .nh-tile (cùng số, không nhập tay) | KPI đầu sub-tab Bức tranh ngành | như trên |
+| Nhua/index.html chủ đề nh-t1, bullet 3 | "Nhập khẩu chất dẻo nguyên liệu 10T/2026: 8,0 triệu tấn, 11,55 tỷ USD; giá nhập bình quân 1.445 USD/tấn (cả năm 2025: 1.298)" | Lặp chart chNhImport; thêm tương quan lượng phẳng (+0,5%) / giá tăng. Bỏ "11,55 tỷ USD" | chNhImport (bảng Chi tiết dữ liệu có kim ngạch), chuỗi tháng ở tab Chu kỳ | git diff Nhua/index.html |
+| index.html chủ đề nh-t2, bullet 3 | "Xuất khẩu sản phẩm nhựa 10T/2026: 6,94 tỷ USD, +12,7% so cùng kỳ" | Lặp đúng KPI spk-ex và chart chNhExport | KPI "Xuất khẩu sản phẩm nhựa" (Bức tranh ngành > Nhựa Việt Nam), chNhExport method | như trên |
+| index.html footer | "cập nhật 26/11/2026" | Cũ hơn dữ liệu giá (02/12), tài chính, chu kỳ (10/12) | - | như trên |
+| plastic-config.js KPI spk-law1, spk-law2 | sub "NĐ 05/2025 · từ 06/01/2025", delta "tái chế bắt buộc" | Module chính sách 1.2 ghi NĐ 110/2026 (hiệu lực 25/05/2026) giữ tỷ lệ; đồng bộ nhãn | Module 1.2 | git diff Nhua/app/plastic-config.js |
+| data/plastic/policy.json module 1.1 insight | "ở giá nhập bình quân 1.445 USD/tấn (10T/2026), mỗi tấn hạt nhập theo thuế ưu đãi chịu thêm khoảng 29 USD." | 1.445 là giá bình quân mọi chất dẻo nguyên liệu, không riêng PE/PP; ghi rõ. Số 29 USD không đổi | explain module 1.1 | git diff data/plastic/policy.json |
+| scripts/cycle_configs/plastic.py SHOCK_2026 + notes | "giá hạt PP/PE tăng ~50% từ 03/2026 cùng Brent trên 100 USD/thùng" | Không khớp data: Brent 03/2026 = 99,4; 06-08/2026 = 84,5-88,1; PVC TQ chỉ +12%. Thay bằng số thực theo từng chuỗi (cờ riêng) | data/raw/cycle/plastic/series | git diff scripts/cycle_configs/plastic.py rồi build lại |
+| Cấu trúc trang (không phải chữ): chart chNhCostVN | bảng "Chi tiết dữ liệu" nằm trong thẻ | Thêm `method` cho chart (nguồn năm/mẫu số chưa rõ); chart-source.js chuyển bảng vào cửa sổ Nguồn như các chart có `method` khác. Bảng còn nguyên, 6 dòng | Cửa sổ "Nguồn" của thẻ nh-02 | bỏ `method` của chNhCostVN |
+
+Ứng viên tinh gọn chưa làm: insight policy 3.2 (dài, lặp viz), ba KPI spk-law1..3 trùng module 1.1-1.2 (đã đồng bộ nhãn, giữ ô); lý do: không chắc nội dung không độc nhất.

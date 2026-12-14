@@ -10,7 +10,7 @@
   const RANGES = {'26W': 26, '52W': 52, '2Y': 104, '3Y': 156, '5Y': 260, 'All': 99999, '3M': 13, '6M': 26, '1Y': 52, 'MAX': 99999};
   const RANGE_UI = ['26W', '52W', '2Y', '3Y', '5Y', 'All'], RANGE_LEGACY = {'3M': '26W', '6M': '26W', '1Y': '52W', 'MAX': 'All'};
   const STATE_COLORS = {L: '#15803D', I: '#2938A8', W: '#c98a00', G: '#B42318'};
-  const STATE_NAMES = {L: 'Dẫn dắt (Leading)', I: 'Cải thiện (Improving)', W: 'Suy yếu (Weakening)', G: 'Tụt hậu (Lagging)'};
+  const STATE_NAMES = {L: 'Dẫn dắt (Leading)', I: 'RS cải thiện (Improving)', W: 'RS suy yếu (Weakening)', G: 'Tụt hậu (Lagging)'};
   const MISSING = '#D5D9E2';
   Object.assign(SI, {RANGES, RANGE_UI, STATE_COLORS, STATE_NAMES, MISSING});
 
@@ -206,6 +206,12 @@
     return Object.keys(rr.rank).map(k => { const a = rr.rank[k], now = a[t], was = a[Math.max(0, t - back)]; return {key: k, now, was, move: isNum(now) && isNum(was) ? was - now : null}; }).filter(x => isNum(x.now));
   };
 
+  // Nhãn tham chiếu cạnh bảng xếp hạng: [tần suất, vũ trụ N, trọng số, cửa sổ, benchmark].
+  SI.rankTag = kind => {
+    const n = SI.pool().length, w = SI.state.weight === 'cw' ? 'FF-CW' : 'EW';
+    return kind === 'score' ? `tuần · ${n} ngành · EW · tổ hợp 4/13/26/52W · so VN-Index cố định`
+      : `tuần · ${n} ngành · ${w} · ${SI.state.win}W · so ${SI.benchName()}`;
+  };
   SI.view1 = () => SI.view();
   SI.setHover = (i, from) => {
     if (SI.state.hover === i) return; SI.state.hover = i;

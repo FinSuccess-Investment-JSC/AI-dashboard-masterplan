@@ -162,7 +162,7 @@ function buildPB(root) {
     options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false}, layout: {padding: {top: 6, right: 8}},
       onHover: (e, els) => { const i = els.length ? els[0].index : null; if (i !== hov) { hov = i; ch.draw(); } },
       scales: {x: {...AX, grid: {display: false}, ticks: {...AX.ticks, maxTicksLimit: 9, maxRotation: 0, callback(v) { const d = labels[v]; return d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(2, 4) : ''; }}}, y: {...AX, ticks: {...AX.ticks, callback: v => nf(v, 1) + 'x'}, title: {display: true, text: 'lần', font, color: '#7a8399'}}},
-      plugins: {legend: {display: false}, tooltip: {...TT, filter: it => it.raw != null, callbacks: {title: it => dmy(labels[it[0].dataIndex]) + (it[0].dataIndex >= n ? ' (giá mục tiêu)' : ''), label: it => `${it.dataset.label}: ${xm(it.raw)}`}}}}});
+      plugins: {legend: {display: false}, tooltip: {...TT, filter: it => it.raw != null, callbacks: {title: it => dmy(labels[it[0].dataIndex]) + (it[0].dataIndex >= n ? ' (mốc vẽ giá mục tiêu, không phải ngày đạt)' : ''), label: it => `${it.dataset.label}: ${xm(it.raw)}`}}}}});
   charts.push(ch);
   const fitY = () => { const sl = [...main.slice(lo, Math.min(hi, n - 1) + 1), ...(hi >= n && hasFwd ? [S.pb_target_covered] : []), mu + sd, mu - sd].filter(fin); const a = Math.min(...sl), b = Math.max(...sl), p = (b - a) * 0.08 || 0.1;
     ch.options.scales.y.min = Math.floor((a - p) * 10) / 10; ch.options.scales.y.max = Math.ceil((b + p) * 10) / 10; ch.options.scales.x.min = lo; ch.options.scales.x.max = hi; ch.update('none'); };
@@ -172,7 +172,7 @@ function buildPB(root) {
   root.querySelectorAll('.scn-ranges button').forEach(b => b.addEventListener('click', () => { root.querySelectorAll('.scn-ranges button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); range(b.dataset.r); }));
   range('Tất cả');
   const lg = cv.closest('.card').querySelector('.scn-lg');
-  lg.innerHTML = `<span><i style="background:${LINE}"></i>P/B ngành ${esc(LABEL)} (${C.length} mã)</span>${hasFwd ? `<span><i class="scn-dash" style="border-color:${REDL}"></i>Tới P/B tại giá mục tiêu ${xm(S.pb_target_covered)} (${dmy(S.target_date).slice(0, 5)}) · ${S.covered_n} mã đủ đồng thuận, ${nf(S.covered_cap_pct, 0)}% vốn hóa</span>` : ''}`;
+  lg.innerHTML = `<span><i style="background:${LINE}"></i>P/B ngành ${esc(LABEL)} (${C.length} mã)</span>${hasFwd ? `<span><i class="scn-dash" style="border-color:${REDL}"></i>Tới P/B tại giá mục tiêu ${xm(S.pb_target_covered)} (mốc vẽ ${dmy(S.target_date).slice(0, 5)}, không phải ngày đạt mục tiêu) · ${S.covered_n} mã đủ đồng thuận, ${nf(S.covered_cap_pct, 0)}% vốn hóa</span>` : ''}`;
 }
 
 function buildGroup(root) {

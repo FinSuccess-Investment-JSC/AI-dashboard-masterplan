@@ -1,0 +1,1493 @@
+{
+ "page": "Bat-dong-san-KCN",
+ "cycle_key": "kcn",
+ "audited_at": "2026-12-10",
+ "worktree": "wt-research-audit",
+ "tabs": [
+  "mt1 Tổng quan ngành (00 Bản đồ ngành)",
+  "mt2 Bức tranh ngành (01 Toàn thị trường, 02 Nhu cầu & FDI, 03 Nguồn cung & lấp đầy, 04 Giá thuê & địa phương, 05 Doanh nghiệp & Quỹ đất, 06 Chính sách)",
+  "mt14 Tài chính ngành (01 Tài chính, 02 So sánh định giá, 03 Định giá)",
+  "mt7 Chủ đề nóng",
+  "mt15 Chu kỳ ngành (JS gắn thêm, 5 khu + phương pháp)"
+ ],
+ "charts": [
+  {
+   "id": "kcn-vc (kcn-04)",
+   "tab": "mt1 Tổng quan",
+   "subtab": "00 Bản đồ ngành",
+   "title": "Chuỗi giá trị ngành BĐS KCN (sơ đồ, không phải chart số)",
+   "series": [],
+   "unit": "-",
+   "freq": "tĩnh",
+   "history": "-",
+   "derived": "-",
+   "source_files": [
+    "Bat-dong-san-KCN/app/kcn-chain.js",
+    "Bat-dong-san-KCN/index.html:156"
+   ],
+   "economic_meaning": "Đầu vào (đất, đền bù) → đầu tư dự án → đầu ra (cho thuê, bàn giao)",
+   "investment_question": "Doanh thu KCN đến từ đâu, ai nắm quỹ đất",
+   "signal_type": "structural"
+  },
+  {
+   "id": "kcn-map (Leaflet)",
+   "tab": "mt1 Tổng quan",
+   "subtab": "00 Bản đồ ngành",
+   "title": "Bản đồ KCN của doanh nghiệp niêm yết (lớp tỉnh, KCN, hạ tầng)",
+   "series": [
+    "vị trí KCN",
+    "ranh giới 34 tỉnh",
+    "hạ tầng"
+   ],
+   "unit": "-",
+   "freq": "tĩnh",
+   "history": "-",
+   "derived": "-",
+   "source_files": [
+    "Bat-dong-san-KCN/app/kcn-map.js",
+    "data/kcn-parks-geo.js",
+    "data/kcn-infra-geo.js"
+   ],
+   "economic_meaning": "Vị trí địa lý quỹ đất theo vùng",
+   "investment_question": "Quỹ đất của mã nào nằm ở vùng nào",
+   "signal_type": "structural"
+  },
+  {
+   "id": "kcn-mk-demand",
+   "tab": "mt2",
+   "subtab": "01 Toàn thị trường",
+   "title": "Hấp thụ ròng đất KCN theo quý (CBRE Tier 1, 1 vùng, đường bình quân dài hạn)",
+   "series": [
+    "Hấp thụ ròng Bắc hoặc Nam",
+    "Bình quân dài hạn 146/81 ha"
+   ],
+   "unit": "ha/quý",
+   "freq": "Q",
+   "history": "2022Q1-2026Q3 (19 quý)",
+   "derived": "Số hóa từ Hình 9 báo cáo Vietcap 03/11/2026, sai số ±1 ha; trục y max cứng 300",
+   "source_files": [
+    "data/kcn-cbre-absorption.js",
+    "Bat-dong-san-KCN/app/kcn-workspace.js:452-458"
+   ],
+   "economic_meaning": "Sản lượng thực của thị trường (cầu thuê đất đã ký)",
+   "investment_question": "Cầu đất đang trên hay dưới trung bình dài hạn",
+   "signal_type": "coincident",
+   "note": "Q3/2026 là phần dư/cận dưới nhưng không tô ước tính (F04)"
+  },
+  {
+   "id": "kcn-mk-supply",
+   "tab": "mt2",
+   "subtab": "01 Toàn thị trường",
+   "title": "Nguồn cung và lấp đầy (C&W, vạch đứt đổi phạm vi Q3/2025)",
+   "series": [
+    "Nguồn cung ha (cột)",
+    "Lấp đầy % (đường, trục phải 50-90)"
+   ],
+   "unit": "ha; %",
+   "freq": "Q",
+   "history": "2024Q4-2026Q3 (16 hàng/2 vùng)",
+   "derived": "Không tự nối đường qua mốc đổi phạm vi",
+   "source_files": [
+    "data/kcn-market.json#market",
+    "Bat-dong-san-KCN/app/kcn-workspace.js:469-474"
+   ],
+   "economic_meaning": "Cung tích lũy vs tỷ lệ sử dụng",
+   "investment_question": "Lấp đầy giảm do cung tăng hay do cầu yếu",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "(KPI strip 4 ô)",
+   "tab": "mt2",
+   "subtab": "01 Toàn thị trường",
+   "title": "Hấp thụ / Nguồn cung / Lấp đầy / Giá chào thuê theo vùng và quý chọn",
+   "series": [
+    "abs CBRE",
+    "stock C&W",
+    "occ C&W",
+    "ask C&W"
+   ],
+   "unit": "ha; %; USD hoặc triệu đ/m²/kỳ",
+   "freq": "Q",
+   "history": "theo quý chọn",
+   "derived": "YoY: số C&W công bố, nếu không thì tự tính cùng phạm vi",
+   "source_files": [
+    "data/kcn-market.json"
+   ],
+   "economic_meaning": "Tóm tắt 30 giây",
+   "investment_question": "Vị thế hiện tại của vùng",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "kcn-de-abs (CBRE)",
+   "tab": "mt2",
+   "subtab": "02 Nhu cầu & FDI",
+   "title": "Hấp thụ ròng đất KCN theo quý, CBRE Tier 1, 2 vùng + 2 đường bình quân dài hạn",
+   "series": [
+    "Bắc",
+    "Nam",
+    "146 ha",
+    "81 ha"
+   ],
+   "unit": "ha/quý",
+   "freq": "Q",
+   "history": "2022Q1-2026Q3",
+   "derived": "Số hóa Hình 9; trục max 300",
+   "source_files": [
+    "data/kcn-cbre-absorption.js",
+    "Bat-dong-san-KCN/app/kcn-workspace.js:609-620"
+   ],
+   "economic_meaning": "Cầu thuê đất thực",
+   "investment_question": "Cầu thuê đất tăng nhanh đến đâu",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "kcn-de-abs (C&W, bộ lọc Nguồn=cw)",
+   "tab": "mt2",
+   "subtab": "02 Nhu cầu & FDI",
+   "title": "Hấp thụ ròng đất KCN theo quý, C&W (trước/sau sáp nhập)",
+   "series": [
+    "C&W Bắc/Nam trước-sau sáp nhập"
+   ],
+   "unit": "ha/quý",
+   "freq": "Q",
+   "history": "nhiều quý trống",
+   "derived": "Quý không công bố để trống",
+   "source_files": [
+    "data/kcn-market.json#market.abs_ha"
+   ],
+   "economic_meaning": "Cầu theo khảo sát C&W",
+   "investment_question": "Đối chiếu CBRE",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "kcn-de-cum",
+   "tab": "mt2",
+   "subtab": "02 Nhu cầu & FDI",
+   "title": "Hấp thụ lũy kế 9 tháng, CBRE Tier 1 (ấn phẩm cũ / cộng quý số hóa / công bố 9T/2026)",
+   "series": [
+    "9T/2025 ấn phẩm",
+    "9T/2025 số hóa",
+    "9T/2026 công bố"
+   ],
+   "unit": "ha",
+   "freq": "năm",
+   "history": "9T/2025, 9T/2026",
+   "derived": "Ba nền số chưa hòa giải (ghi trên chart)",
+   "source_files": [
+    "data/kcn-cbre-absorption.js",
+    "data/kcn-market.json#absorption"
+   ],
+   "economic_meaning": "Tăng trưởng cầu cùng kỳ",
+   "investment_question": "Cầu 9T tăng bao nhiêu % YoY",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "kcn-de-roll",
+   "tab": "mt2",
+   "subtab": "02 Nhu cầu & FDI",
+   "title": "Tổng hấp thụ 4 quý trượt, CBRE Tier 1 (từng vùng)",
+   "series": [
+    "Bắc 4Q",
+    "Nam 4Q"
+   ],
+   "unit": "ha/4 quý",
+   "freq": "Q",
+   "history": "2022Q4-2026Q3 (16 điểm)",
+   "derived": "Tổng 4 quý liên tiếp của chuỗi số hóa",
+   "source_files": [
+    "data/kcn-cbre-absorption.js",
+    "Bat-dong-san-KCN/app/kcn-workspace.js:637-640"
+   ],
+   "economic_meaning": "Cầu đã khử mùa vụ/lô",
+   "investment_question": "Xu hướng cầu",
+   "signal_type": "coincident",
+   "note": "Cùng dữ liệu với chỉ báo kcn_absorption_ttm của Chu kỳ (chỉ báo = Bắc+Nam)"
+  },
+  {
+   "id": "kcn-de-fdiprov",
+   "tab": "mt2",
+   "subtab": "02 Nhu cầu & FDI",
+   "title": "FDI đăng ký theo tỉnh, 10T/2026 (HSC Hình 7)",
+   "series": [
+    "Tổng vốn",
+    "Cấp mới"
+   ],
+   "unit": "tỷ USD",
+   "freq": "năm (10T)",
+   "history": "10T/2026",
+   "derived": "Dẫn lại báo cáo HSC 01/12/2026",
+   "source_files": [
+    "data/kcn-market.json#hsc.fdi_province",
+    "Bat-dong-san-KCN/app/kcn-workspace.js:550-558"
+   ],
+   "economic_meaning": "Địa bàn hưởng FDI → vị trí cầu đất",
+   "investment_question": "FDI vào đâu: TP.HCM 20,1 tỷ (36,7%)",
+   "signal_type": "leading"
+  },
+  {
+   "id": "kcn-de-fdiflow",
+   "tab": "mt2",
+   "subtab": "02 Nhu cầu & FDI",
+   "title": "FDI đăng ký và thực hiện 2022–2028F (HSC Hình 11), cột gạch chéo = dự phóng",
+   "series": [
+    "Vốn đăng ký",
+    "Vốn thực hiện",
+    "Thực hiện ÷ đăng ký %"
+   ],
+   "unit": "tỷ USD; %",
+   "freq": "năm",
+   "history": "2022-2028F",
+   "derived": "ratio = implemented/committed",
+   "source_files": [
+    "data/kcn-market.json#hsc.fdi_flow",
+    "Bat-dong-san-KCN/app/kcn-workspace.js:559-568"
+   ],
+   "economic_meaning": "Giải ngân/cam kết",
+   "investment_question": "FDI cam kết có thành nhà máy không",
+   "signal_type": "leading",
+   "note": "2023 đăng ký 39,4 lệch số NSO 36,61 (F08)"
+  },
+  {
+   "id": "kcn-de-tariff",
+   "tab": "mt2",
+   "subtab": "02 Nhu cầu & FDI",
+   "title": "Thuế hiệu dụng Mỹ theo nhóm hàng xuất khẩu của Việt Nam (HSC Hình 14)",
+   "series": [
+    "Thuế hiệu dụng %",
+    "Tỷ trọng xuất sang Mỹ"
+   ],
+   "unit": "%",
+   "freq": "snapshot",
+   "history": "20/11/2026",
+   "derived": "HSC Macro ước tính",
+   "source_files": [
+    "data/kcn-market.json#hsc.tariff"
+   ],
+   "economic_meaning": "Rủi ro chính sách thương mại với khách thuê FDI",
+   "investment_question": "Nhóm hàng nào dễ tổn thương",
+   "signal_type": "risk"
+  },
+  {
+   "id": "kcn-de-efftariff",
+   "tab": "mt2",
+   "subtab": "02 Nhu cầu & FDI",
+   "title": "Thuế hiệu dụng Mỹ theo thuế công suất dư thừa đề xuất, so nước cạnh tranh (HSC Hình 16)",
+   "series": [
+    "Thuế hiệu dụng % theo nền kinh tế"
+   ],
+   "unit": "%",
+   "freq": "snapshot",
+   "history": "27/11/2026",
+   "derived": "Ước tính HSC, không phải số công bố",
+   "source_files": [
+    "data/kcn-market.json#hsc.peers"
+   ],
+   "economic_meaning": "Cạnh tranh FDI giữa các nước",
+   "investment_question": "Việt Nam có bất lợi so với Malaysia/Indonesia/Ấn Độ",
+   "signal_type": "risk"
+  },
+  {
+   "id": "kcn-de-fdi",
+   "tab": "mt2",
+   "subtab": "02 Nhu cầu & FDI (Chỉ báo bổ trợ, gập)",
+   "title": "FDI chế biến chế tạo cấp mới theo năm",
+   "series": [
+    "Vốn cấp mới tỷ USD",
+    "Số dự án cấp mới"
+   ],
+   "unit": "tỷ USD; dự án",
+   "freq": "năm",
+   "history": "2016-2025",
+   "derived": "2016 ô trống do lỗi đơn vị nguồn",
+   "source_files": [
+    "data/kcn-market.json#fdi (Vietnam Briefing MFGHIST)"
+   ],
+   "economic_meaning": "FDI vào sản xuất = khách thuê KCN",
+   "investment_question": "Khách thuê tiềm năng mới",
+   "signal_type": "leading"
+  },
+  {
+   "id": "kcn-de-iip",
+   "tab": "mt2",
+   "subtab": "02 Nhu cầu & FDI (Chỉ báo bổ trợ, gập)",
+   "title": "IIP chế biến chế tạo so cùng kỳ",
+   "series": [
+    "IIP CBCT YoY"
+   ],
+   "unit": "%",
+   "freq": "M",
+   "history": "2019-01..2026-11 (95 điểm)",
+   "derived": "-",
+   "source_files": [
+    "data/realestate-public-data.js#blocks.macro.series.iip_mfg_yoy",
+    "Bat-dong-san-KCN/app/kcn-workspace.js:659-663"
+   ],
+   "economic_meaning": "Sản xuất của khách thuê",
+   "investment_question": "Khách thuê có mở rộng sản xuất không",
+   "signal_type": "coincident",
+   "note": "KHỚP 95/95 điểm với data/raw/cycle/kcn/series/iip_mfg_yoy_m.json"
+  },
+  {
+   "id": "kcn-su-stock",
+   "tab": "mt2",
+   "subtab": "03 Nguồn cung & lấp đầy",
+   "title": "Nguồn cung đất KCN theo quý (2 vùng)",
+   "series": [
+    "Nguồn cung Bắc",
+    "Nguồn cung Nam"
+   ],
+   "unit": "ha",
+   "freq": "Q",
+   "history": "2024Q4-2026Q3",
+   "derived": "Số xấp xỉ, Bắc 2026Q2 từ bản trích thứ cấp",
+   "source_files": [
+    "data/kcn-market.json#market"
+   ],
+   "economic_meaning": "Cung hiện hữu",
+   "investment_question": "Cung có tăng nhanh hơn cầu",
+   "signal_type": "structural"
+  },
+  {
+   "id": "kcn-su-occ (kcn-ov-stock)",
+   "tab": "mt2",
+   "subtab": "03 Nguồn cung & lấp đầy",
+   "title": "Nguồn cung, đã lấp đầy và đất trống (proxy) + lấp đầy % (trục phải 50-90)",
+   "series": [
+    "Đã lấp (proxy)",
+    "Đất trống (proxy)",
+    "Lấp đầy trước/sau sáp nhập"
+   ],
+   "unit": "ha; %",
+   "freq": "Q",
+   "history": "2024Q4-2026Q3",
+   "derived": "proxy = cung × lấp đầy",
+   "source_files": [
+    "data/kcn-market.json#market",
+    "Bat-dong-san-KCN/app/kcn-workspace.js:362-376"
+   ],
+   "economic_meaning": "Tỷ lệ sử dụng",
+   "investment_question": "Dư cung hay thiếu cung",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "kcn-su-rbf",
+   "tab": "mt2",
+   "subtab": "03 Nguồn cung & lấp đầy (bộ lọc Phân khúc)",
+   "title": "Nhà xưởng / nhà kho xây sẵn: nguồn cung và lấp đầy",
+   "series": [
+    "Cung nghìn m²",
+    "Lấp đầy %"
+   ],
+   "unit": "nghìn m²; %",
+   "freq": "Q",
+   "history": "23 hàng",
+   "derived": "Khác thị trường đất",
+   "source_files": [
+    "data/kcn-market.json#rbf"
+   ],
+   "economic_meaning": "Cầu nhà xưởng xây sẵn",
+   "investment_question": "Cầu phân khúc xây sẵn",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "kcn-su-rubber",
+   "tab": "mt2",
+   "subtab": "03 Nguồn cung & lấp đầy (gập)",
+   "title": "Dự án KCN trên đất cao su theo mốc pháp lý",
+   "series": [
+    "Số dự án theo mốc"
+   ],
+   "unit": "dự án",
+   "freq": "snapshot",
+   "history": "-",
+   "derived": "Đếm theo trạng thái",
+   "source_files": [
+    "data/kcn-rubber-land.js"
+   ],
+   "economic_meaning": "Nguồn cung tương lai/đền bù",
+   "investment_question": "Pháp lý đất cao su tiến tới đâu",
+   "signal_type": "leading"
+  },
+  {
+   "id": "kcn-re-trend",
+   "tab": "mt2",
+   "subtab": "04 Giá thuê & địa phương",
+   "title": "Diễn biến giá thuê đất KCN theo quý (USD/m²/kỳ; VND từ Q3/2026)",
+   "series": [
+    "Giá chào Bắc",
+    "Giá chào Nam"
+   ],
+   "unit": "USD/m²/kỳ thuê",
+   "freq": "Q",
+   "history": "7-8 quý",
+   "derived": "Đổi tiền tệ Q3/2026 tách chuỗi",
+   "source_files": [
+    "Bat-dong-san-KCN/app/kcn-rent.js:166",
+    "data/kcn-market.json",
+    "data/kcn-rent-history.js"
+   ],
+   "economic_meaning": "Sức mạnh định giá",
+   "investment_question": "Giá chào đi đâu",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "kcn-re-growth",
+   "tab": "mt2",
+   "subtab": "04 Giá thuê & địa phương",
+   "title": "Tăng trưởng giá thuê theo địa phương",
+   "series": [
+    "Giá YoY theo tỉnh"
+   ],
+   "unit": "%",
+   "freq": "Q",
+   "history": "kỳ mới nhất",
+   "derived": "C&W công bố",
+   "source_files": [
+    "Bat-dong-san-KCN/app/kcn-rent.js:234"
+   ],
+   "economic_meaning": "Phân hóa giá theo tỉnh",
+   "investment_question": "Tỉnh nào tăng giá",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "kcn-re-power",
+   "tab": "mt2",
+   "subtab": "04 Giá thuê & địa phương",
+   "title": "Ma trận sức mạnh định giá (X lấp đầy, Y giá YoY; ngưỡng điều chỉnh bằng thanh trượt)",
+   "series": [
+    "Mỗi điểm một tỉnh"
+   ],
+   "unit": "%",
+   "freq": "Q",
+   "history": "kỳ mới nhất",
+   "derived": "Ngưỡng mặc định lấp đầy 70/80%, giá ±2% (kcn-insights.js:19-20)",
+   "source_files": [
+    "Bat-dong-san-KCN/app/kcn-rent.js:315",
+    "Bat-dong-san-KCN/app/kcn-insights.js:15-21"
+   ],
+   "economic_meaning": "Phân loại tỉnh có sức mạnh giá/dư cung",
+   "investment_question": "Tỉnh nào có pricing power",
+   "signal_type": "coincident",
+   "note": "Ngưỡng tùy ý, chưa kiểm định"
+  },
+  {
+   "id": "kcn-re-supply",
+   "tab": "mt2",
+   "subtab": "04 Giá thuê & địa phương",
+   "title": "Nhu cầu có theo kịp nguồn cung mới không?",
+   "series": [
+    "Hấp thụ tỉnh vs cung dự kiến"
+   ],
+   "unit": "ha",
+   "freq": "Q",
+   "history": "-",
+   "derived": "implied_ha = share × regional_ha",
+   "source_files": [
+    "Bat-dong-san-KCN/app/kcn-rent.js:398",
+    "data/kcn-market.json#pipe_area"
+   ],
+   "economic_meaning": "Cung-cầu từng tỉnh",
+   "investment_question": "Tỉnh nào nguy cơ dư cung",
+   "signal_type": "leading",
+   "note": "Số tỉnh không khớp số vùng (qa PROVINCE_ABSORPTION_NOT_RECONCILED)"
+  },
+  {
+   "id": "kcn-re-expo",
+   "tab": "mt2",
+   "subtab": "04 Giá thuê & địa phương",
+   "title": "Exposure doanh nghiệp niêm yết theo thị trường (ha thương phẩm còn lại theo tỉnh)",
+   "series": [
+    "ha còn lại theo mã × tỉnh"
+   ],
+   "unit": "ha",
+   "freq": "snapshot",
+   "history": "BCTN 2025",
+   "derived": "Ước tính = thương phẩm × (1 − lấp đầy)",
+   "source_files": [
+    "Bat-dong-san-KCN/app/kcn-rent.js:454",
+    "data/kcn-market.json#landbank"
+   ],
+   "economic_meaning": "Nối thị trường với mã cổ phiếu",
+   "investment_question": "Mã nào hưởng lợi",
+   "signal_type": "structural"
+  },
+  {
+   "id": "kcn-re-rbf",
+   "tab": "mt2",
+   "subtab": "04 Giá thuê (phân khúc RBF/RBW)",
+   "title": "Giá chào thuê nhà xưởng/kho xây sẵn",
+   "series": [
+    "USD/m²/tháng Bắc/Nam trước-sau"
+   ],
+   "unit": "USD/m²/tháng",
+   "freq": "Q",
+   "history": "-",
+   "derived": "-",
+   "source_files": [
+    "data/kcn-market.json#rbf"
+   ],
+   "economic_meaning": "Giá nhà xưởng",
+   "investment_question": "Giá xưởng",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "kcn-re-heat",
+   "tab": "mt2",
+   "subtab": "04 (bảng/heatmap)",
+   "title": "Thị trường KCN theo tỉnh (lấp đầy, giá, YoY, cung dự kiến, hấp thụ/cung)",
+   "series": [
+    "9 cột"
+   ],
+   "unit": "-",
+   "freq": "Q",
+   "history": "kỳ mới nhất từng chỉ tiêu",
+   "derived": "-",
+   "source_files": [
+    "data/kcn-market.json#province"
+   ],
+   "economic_meaning": "Tổng hợp tỉnh",
+   "investment_question": "So tỉnh",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "Company Explorer (kx-*) ~15 chart",
+   "tab": "mt2",
+   "subtab": "05 Doanh nghiệp & Quỹ đất",
+   "title": "Quỹ đất theo nhóm dự án; đã thuê/còn lại; pipeline theo năm; chỉ tiêu vận hành; tài chính từng mã (doanh thu-LNST, CFO-CFI-FCF, tồn kho-XDCB, doanh thu chưa thực hiện, tiền khách trả trước, nợ vay ròng, ROE-ROA, P/E-P/B, cổ tức, cơ cấu doanh thu/LN gộp theo mảng, biên); bản đồ dự án",
+   "series": [
+    "xem kcn-explorer.js:154-479"
+   ],
+   "unit": "ha; tỷ đồng; %",
+   "freq": "năm/Q",
+   "history": "BCTC 2019Q1-2026Q3",
+   "derived": "TTM, FCF = CFO − capex",
+   "source_files": [
+    "Bat-dong-san-KCN/app/kcn-explorer.js",
+    "data/kcn-explorer.js",
+    "data/kcn/explorer/*.json"
+   ],
+   "economic_meaning": "Đầu ra: quỹ đất → bàn giao → tiền → vốn",
+   "investment_question": "Mã nào có quỹ đất, ai chuyển cầu ngành thành hợp đồng",
+   "signal_type": "structural",
+   "note": "Chưa đọc từng chart: review_list"
+  },
+  {
+   "id": "policy modules 1.1..3.2 (7 module)",
+   "tab": "mt2",
+   "subtab": "06 Chính sách",
+   "title": "Phê duyệt KCN & NĐ 35 (ngưỡng lấp đầy 60%); thuế đối ứng/301; thuế tối thiểu toàn cầu; ưu đãi TNDN; doanh thu chưa thực hiện; giá đất thuê",
+   "series": [
+    "viz theo module"
+   ],
+   "unit": "-",
+   "freq": "tĩnh/snapshot",
+   "history": "as_of trong policy.json",
+   "derived": "Số điền động {placeholder}",
+   "source_files": [
+    "data/kcn/policy.json",
+    "Bat-dong-san-KCN/app/kcn-policy.js"
+   ],
+   "economic_meaning": "Khung pháp lý, thuế",
+   "investment_question": "Thay đổi chính sách ảnh hưởng ai",
+   "signal_type": "risk"
+  },
+  {
+   "id": "kcn-fin-kpi (6 ô)+kcn-fin-a-wf+kcn-fin-a-seg",
+   "tab": "mt14 Tài chính ngành",
+   "subtab": "01 Tài chính ngành",
+   "title": "Ô số; cầu LNST cổ đông mẹ kỳ so kỳ; doanh thu-giá vốn-LN gộp theo mảng",
+   "series": [
+    "LNST theo mã",
+    "Doanh thu theo mảng"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "Q/năm",
+   "history": "2019Q1-2026Q3",
+   "derived": "TTM tùy chế độ",
+   "source_files": [
+    "data/kcn-financials.js",
+    "data/kcn/segments.js",
+    "Bat-dong-san-KCN/app/kcn-finance-kpi-a.js"
+   ],
+   "economic_meaning": "Lợi nhuận đến từ ai",
+   "investment_question": "Doanh nghiệp nào dẫn lợi nhuận",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "sec 1-5 charts (kcn-finance-charts.js)",
+   "tab": "mt14",
+   "subtab": "01 Tài chính ngành",
+   "title": "Doanh thu-LN-biên; theo nhóm/mảng; chuyển đổi tiền; nơi vốn nằm; nguồn tài trợ",
+   "series": [
+    "xem file"
+   ],
+   "unit": "tỷ đồng; %",
+   "freq": "Q/năm",
+   "history": "2019Q1-2026Q3",
+   "derived": "TTM, EBITDA tự dựng",
+   "source_files": [
+    "Bat-dong-san-KCN/app/kcn-finance-charts.js"
+   ],
+   "economic_meaning": "Chất lượng lợi nhuận, bảng cân đối",
+   "investment_question": "Lợi nhuận lô lớn có thành tiền không",
+   "signal_type": "lagging",
+   "note": "Chưa đọc từng chart: review_list"
+  },
+  {
+   "id": "kcn-fin-b-flow, b-balance, c-capital, d-liq, d-cashbridge",
+   "tab": "mt14",
+   "subtab": "01 Tài chính ngành",
+   "title": "CFO vs LNST; phải thu, tiền khách trả trước, doanh thu chưa thực hiện; vốn ở tồn kho/XDCB/BĐSĐT; thanh khoản và nợ đến hạn; cầu nối tiền",
+   "series": [
+    "theo tab"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "Q",
+   "history": "2019Q1-2026Q3",
+   "derived": "-",
+   "source_files": [
+    "Bat-dong-san-KCN/app/kcn-finance-b-c.js",
+    "Bat-dong-san-KCN/app/kcn-finance-d-compare.js"
+   ],
+   "economic_meaning": "Thu tiền một lần vs ghi nhận doanh thu theo bàn giao",
+   "investment_question": "Có áp lực thanh khoản không",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "kcn-fin-compare, cost-x, intensity-x, dso-x, dupont-x",
+   "tab": "mt14",
+   "subtab": "01 Tài chính ngành (So sánh)",
+   "title": "So sánh theo mã; cơ cấu chi phí; cường độ đầu tư; DSO; DuPont",
+   "series": [
+    "theo mã"
+   ],
+   "unit": "ngày; %; lần",
+   "freq": "Q/TTM",
+   "history": "-",
+   "derived": "DuPont tính từ TTM",
+   "source_files": [
+    "Bat-dong-san-KCN/app/kcn-finance-d-compare.js"
+   ],
+   "economic_meaning": "Hiệu quả vốn",
+   "investment_question": "Mã nào sinh lời trên vốn",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "pv-* 4 chart (KCN_FIN profile)",
+   "tab": "mt14",
+   "subtab": "02 So sánh định giá",
+   "title": "P/B vs ROE (hồi quy), P/B so trung vị 5N, lợi suất lợi nhuận, tiền ròng",
+   "series": [
+    "mỗi mã một điểm"
+   ],
+   "unit": "lần; %",
+   "freq": "snapshot",
+   "history": "TTM đến 2026Q3",
+   "derived": "ROE = LNST TTM ÷ VCSH bq",
+   "source_files": [
+    "Bat-dong-san-KCN/app/peer-valuation.js:66",
+    "data/company-valuation.js"
+   ],
+   "economic_meaning": "Định giá tương đối",
+   "investment_question": "Mã nào rẻ/đắt so ROE",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "valuation-history (ov3) P/E, P/B từng mã theo ngày",
+   "tab": "mt14",
+   "subtab": "03 Định giá",
+   "title": "P/E, P/B 10 mã theo ngày, bộ lọc 1N/3N/5N/Toàn bộ, nhóm",
+   "series": [
+    "10 mã"
+   ],
+   "unit": "lần",
+   "freq": "D",
+   "history": "2018-01-02..2026-11-30 (2.224 ngày)",
+   "derived": "Bỏ P/E>60 và P/B>10 (KBC 178 ngày, D2D 125, BCM 241 ngày P/E>60 không vẽ)",
+   "source_files": [
+    "data/valuation-daily/kcn.js",
+    "Bat-dong-san-KCN/app/valuation-history-chart.js"
+   ],
+   "economic_meaning": "Mức bội số theo thời gian",
+   "investment_question": "Mã đang rẻ/đắt so lịch sử",
+   "signal_type": "confirmation",
+   "note": "File dừng 30/11/2026 trong khi backtest asof 08/12/2026"
+  },
+  {
+   "id": "valuation-backtest (Định giá và xác suất sinh lời)",
+   "tab": "mt14",
+   "subtab": "03 Định giá",
+   "title": "Percentile 60T P/E, P/B rổ; bucket, triggers, event study, chính sách",
+   "series": [
+    "pe 11,08",
+    "pb 1,38",
+    "pct 0"
+   ],
+   "unit": "%",
+   "freq": "M",
+   "history": "2017-12..2026-11 (109 tháng, percentile 60T chỉ 49)",
+   "derived": "vbt-3.0, Holm, bootstrap",
+   "source_files": [
+    "data/valuation-backtest/kcn.js",
+    "Bat-dong-san-KCN/app/valuation-backtest.js"
+   ],
+   "economic_meaning": "Định giá rẻ có kèm lợi suất vượt không",
+   "investment_question": "Có nên mua khi P/B ở vùng thấp lịch sử",
+   "signal_type": "confirmation",
+   "note": "Evidence = Insufficient Evidence"
+  },
+  {
+   "id": "P/B, P/E rổ 7 mã (chIpPb, bds-41)",
+   "tab": "mt3 (pane mồ côi, không có nút tab)",
+   "subtab": "-",
+   "title": "P/B và P/E÷10 rổ KCN theo phiên (mỗi 5 phiên)",
+   "series": [
+    "P/B",
+    "P/E ÷ 10"
+   ],
+   "unit": "lần",
+   "freq": "D/5",
+   "history": "theo data/daily-data.js",
+   "derived": "P/E = Σ vốn hóa / Σ LNST",
+   "source_files": [
+    "Bat-dong-san-KCN/index.html:243",
+    "Bat-dong-san-KCN/app/kcn-charts.js:85-91"
+   ],
+   "economic_meaning": "Bội số rổ",
+   "investment_question": "-",
+   "signal_type": "confirmation",
+   "note": "Pane mt3 không được gắn vào thanh tab: chưa rõ có hiển thị"
+  },
+  {
+   "id": "(bds-09,10,11,44,45,46,47 trong index.html)",
+   "tab": "mt2 (markup tĩnh)",
+   "subtab": "-",
+   "title": "FDI CBCT lũy kế, FDI thực hiện lũy kế, IIP, FDI theo quốc gia, ký mới VDSC, giá thuê KCN mở bán, đất cao su",
+   "series": [],
+   "unit": "-",
+   "freq": "-",
+   "history": "-",
+   "derived": "Bị JS gỡ khỏi DOM (kcn-workspace.js:1360-1363); chỉ còn là dự phòng",
+   "source_files": [
+    "Bat-dong-san-KCN/index.html:180-235",
+    "Bat-dong-san-KCN/app/kcn-charts.js:40-92"
+   ],
+   "economic_meaning": "-",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "note": "Chứa số cứng lỗi thời (F13)"
+  },
+  {
+   "id": "chu kỳ 01 Vị trí",
+   "tab": "mt15 Chu kỳ ngành",
+   "subtab": "01 Vị trí trong chu kỳ",
+   "title": "Pha và tăng trưởng 3T của chuỗi FDI (op), so 2 phân ngành, heatmap pha",
+   "series": [
+    "g3 yoy3m",
+    "pha",
+    "regime"
+   ],
+   "unit": "% ; điểm %",
+   "freq": "M",
+   "history": "2015-01..2026-10",
+   "derived": "sqrt(FDI thực hiện × nhập máy móc FDI)",
+   "source_files": [
+    "data/cycle/kcn.js",
+    "Bat-dong-san-KCN/app/sector-cycle.js"
+   ],
+   "economic_meaning": "Pha hoạt động FDI (cầu thuê đất)",
+   "investment_question": "Ngành ở pha nào",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chu kỳ 02 Động lực",
+   "tab": "mt15",
+   "subtab": "02 Động lực chu kỳ",
+   "title": "6 driver: FDI cam kết, giải ngân-máy móc, hấp thụ, giá thuê, biên gộp, doanh thu-LNST",
+   "series": [
+    "3 driver không có chỉ báo"
+   ],
+   "unit": "-",
+   "freq": "-",
+   "history": "-",
+   "derived": "-",
+   "source_files": [
+    "scripts/cycle_configs/kcn.py:199-208"
+   ],
+   "economic_meaning": "Chuỗi Economic→Earnings",
+   "investment_question": "Mắt xích nào đang hoạt động",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chu kỳ 03 Chỉ báo dẫn dắt (7 tile)",
+   "tab": "mt15",
+   "subtab": "03 Chỉ báo dẫn dắt",
+   "title": "fdi_registered_ttm, fdi_realized, fdi_mach_import, fdi_activity_z, iip_mfg, pmi_mfg, kcn_absorption_ttm",
+   "series": [
+    "7 chỉ báo"
+   ],
+   "unit": "xem indicator_mapping",
+   "freq": "M/Q",
+   "history": "2015-2026",
+   "derived": "yoy / yoy3m / level",
+   "source_files": [
+    "data/cycle/kcn.json"
+   ],
+   "economic_meaning": "Chỉ báo dẫn/đồng pha",
+   "investment_question": "Tín hiệu nào đang bật",
+   "signal_type": "leading/coincident"
+  },
+  {
+   "id": "chu kỳ 04 Kiểm định LN",
+   "tab": "mt15",
+   "subtab": "04 Kiểm định chu kỳ lợi nhuận",
+   "title": "Doanh thu-LNST TTM 8 mã theo quý + pha lợi nhuận; ma trận tương quan chỉ báo × (doanh thu, LNST, biên gộp)",
+   "series": [
+    "revenue_yoy",
+    "npat_yoy",
+    "gm_chg"
+   ],
+   "unit": "%",
+   "freq": "Q",
+   "history": "2019Q1-2026Q3 (31 quý)",
+   "derived": "TTM 4Q; contrib theo mã; top_share",
+   "source_files": [
+    "data/cycle/kcn.json#views.all.fin",
+    "#validation"
+   ],
+   "economic_meaning": "Pha thu nhập có xác nhận pha FDI không",
+   "investment_question": "Cầu FDI có chuyển thành LNST không",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "chu kỳ 05 Cổ phiếu/backtest",
+   "tab": "mt15",
+   "subtab": "05 Chu kỳ cổ phiếu",
+   "title": "Rổ KCN vs VN-Index; hiệu suất theo pha 1/3/6/12T; liquidity-adjusted",
+   "series": [
+    "rổ EW",
+    "rổ liq"
+   ],
+   "unit": "%",
+   "freq": "D",
+   "history": "2016-01..2026-12-09",
+   "derived": "price return, Rf=0",
+   "source_files": [
+    "data/cycle/kcn-research.js"
+   ],
+   "economic_meaning": "Pha có dự báo lợi suất vượt không",
+   "investment_question": "Mua theo pha có lợi thế không",
+   "signal_type": "confirmation",
+   "note": "56 ô kiểm định: 0 supported"
+  },
+  {
+   "id": "kcn-news feed",
+   "tab": "mt7 Chủ đề nóng",
+   "subtab": "-",
+   "title": "Luồng tin, 22 sự kiện, 2 chủ đề (FDI & thuế quan Mỹ; Quỹ đất KCN)",
+   "series": [],
+   "unit": "-",
+   "freq": "sự kiện",
+   "history": "06/2026-11/2026",
+   "derived": "-",
+   "source_files": [
+    "data/kcn/news.json",
+    "Bat-dong-san-KCN/app/kcn-news.js"
+   ],
+   "economic_meaning": "Catalyst/thông tin mới",
+   "investment_question": "Sự kiện nào đổi luận điểm",
+   "signal_type": "structural"
+  }
+ ],
+ "tables": [
+  {
+   "id": "kcn-03",
+   "tab": "mt1",
+   "title": "Doanh nghiệp theo dõi và biến quyết định (nhóm / mã / doanh thu / biến)",
+   "file": "Bat-dong-san-KCN/index.html:160-170",
+   "note": "Văn bản tĩnh; lặp một phần Explorer và bảng nhóm ở Tài chính ngành"
+  },
+  {
+   "id": "kcn-ov-regime",
+   "tab": "mt2 (mã overview, có thể không hiển thị)",
+   "title": "Trạng thái chu kỳ theo cặp quý (C&W)",
+   "file": "Bat-dong-san-KCN/app/kcn-workspace.js:377-382",
+   "note": "renderOverview không nằm trong BAR_TABS; kcn-overview gọi KcnWS.render nên cần xác nhận"
+  },
+  {
+   "id": "kcn-re-heat / kcn-re-compare",
+   "tab": "mt2 04",
+   "title": "Heatmap tỉnh; so sánh hai địa phương",
+   "file": "Bat-dong-san-KCN/app/kcn-workspace.js:780-832",
+   "note": "Số cấp tỉnh không khớp số vùng"
+  },
+  {
+   "id": "kcn-da-*",
+   "tab": "mt2 (Dữ liệu & phương pháp, dựng qua ext)",
+   "title": "Cảnh báo dữ liệu 15 mục, kiểm tra tự động 38, quy tắc, từ điển, danh mục nguồn",
+   "file": "Bat-dong-san-KCN/app/kcn-workspace.js:1078-1148",
+   "note": "Minh bạch tốt"
+  },
+  {
+   "id": "bảng dữ liệu <details> dưới mỗi chart",
+   "tab": "mt2",
+   "title": "Nút Xem bảng dữ liệu, CSV",
+   "file": "kcn-workspace.js:card()",
+   "note": "Có kỳ, nguồn, loại số"
+  },
+  {
+   "id": "pf-gtable, kcn-fin-compare",
+   "tab": "mt14",
+   "title": "Nhóm doanh nghiệp; so sánh theo mã",
+   "file": "Bat-dong-san-KCN/app/kcn-finance*.js",
+   "note": ""
+  },
+  {
+   "id": "consensus (sector-consensus.js)",
+   "tab": "mt14",
+   "title": "Khuyến nghị CTCK, giá mục tiêu, upside 10 mã",
+   "file": "data/consensus-kcn.js",
+   "note": "lnst26f và pe_fwd = null cho cả 10 mã: không có P/E forward"
+  },
+  {
+   "id": "validation items",
+   "tab": "mt15",
+   "title": "42 phép kiểm định chỉ báo × mục tiêu × view",
+   "file": "data/cycle/kcn.json#validation.items",
+   "note": "0 supported, 36 weak, 6 insufficient"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "hero",
+   "file": "Bat-dong-san-KCN/index.html:138-146",
+   "text": "Cầu thuê đất đi theo FDI chế biến chế tạo; lấp đầy và giá thuê đi theo nguồn cung mới từng vùng; lợi nhuận doanh nghiệp đi theo quỹ đất đã đền bù và tiến độ bàn giao.",
+   "note": "Mệnh đề nhân quả chưa kiểm định (R7 kcn-insights.js:389 tự nhận không đủ quan sát)"
+  },
+  {
+   "id": "insight chFdiMfg",
+   "file": "Bat-dong-san-KCN/app/kcn-charts.js:54",
+   "text": "FDI nhóm này là chỉ báo cầu sớm 2–6 quý trước khi doanh nghiệp KCN ghi doanh thu bàn giao đất.",
+   "note": "Không bằng chứng: xem F02; markup bị gỡ khi workspace chạy"
+  },
+  {
+   "id": "insight chKcnRent",
+   "file": "Bat-dong-san-KCN/app/kcn-charts.js:92",
+   "text": "Giá thuê đất miền Nam cao hơn miền Bắc khoảng 35% ... lấp đầy cũng cao hơn (76% so với 64%): cầu miền Nam bị giới hạn bởi quỹ đất, miền Bắc bị giới hạn bởi cung mới.",
+   "note": "Số cứng: dữ liệu mới nhất Nam 75,8%, Bắc 65%, giá Q2 186,4 vs 137,7 (+35,4%); kết luận nhân quả không có bằng chứng"
+  },
+  {
+   "id": "R1 Nhu cầu phục hồi",
+   "file": "Bat-dong-san-KCN/app/kcn-insights.js:304-308",
+   "text": "Nhu cầu hấp thụ đất có dấu hiệu phục hồi ... Thuận cho doanh số ký mới của doanh nghiệp còn đất thương phẩm sẵn sàng.",
+   "note": "Quy tắc YoY ≥ 10% (TH.r1_yoy); chưa gắn với mã cụ thể"
+  },
+  {
+   "id": "cycle driver texts",
+   "file": "scripts/cycle_configs/kcn.py:200-207",
+   "text": "Vốn FDI đăng ký là tín hiệu sớm của cầu thuê đất KCN ... Quỹ đất sạch hạn chế nên giá thuê đi lên",
+   "note": "Giả thuyết đưa như sự thật; chuỗi giá thuê chỉ 7 quý"
+  },
+  {
+   "id": "news topics thesis",
+   "file": "data/kcn/news.json#topics",
+   "text": "FDI đăng ký 10 tháng 2026 đạt 54,85 tỷ USD (+74%), chế biến, chế tạo 24,19 tỷ USD, nhưng vốn thực hiện chỉ tăng 13,1%...",
+   "note": "Có số liệu và nguồn: tốt; số MFG 24,19 khác HSC 25,2"
+  },
+  {
+   "id": "dataline Bắc 9T/2026",
+   "file": "Bat-dong-san-KCN/app/kcn-workspace.js:679",
+   "text": "Miền Bắc 9T/2026: gần 1.500 ha cung mới từ 9 dự án",
+   "note": "Hardcode trong JS, trùng news.json"
+  },
+  {
+   "id": "sector-assessment industrial",
+   "file": "data/sector-assessment/industrial.json",
+   "text": "status illustration, score null, theses [], catalysts []",
+   "note": "Chưa có luận điểm/stance/catalyst nào"
+  },
+  {
+   "id": "footer/fiscbar/tag ngày",
+   "file": "Bat-dong-san-KCN/index.html:128,142,267",
+   "text": "25/11/2026; Workbook 12/11/2026 · rà 25/11/2026",
+   "note": "Ngày dựng workbook thực tế 04/12/2026 (built), HSC 01/12/2026"
+  }
+ ],
+ "driver_map": {
+  "demand": [
+   "kcn-de-abs",
+   "kcn-de-cum",
+   "kcn-de-roll",
+   "kcn-de-fdiprov",
+   "kcn-de-fdiflow",
+   "kcn-de-fdi",
+   "kcn-de-iip",
+   "kcn-mk-demand",
+   "kcn-de-tariff"
+  ],
+  "supply": [
+   "kcn-su-stock",
+   "kcn-su-occ",
+   "kcn-mk-supply",
+   "kcn-su-rbf",
+   "kcn-su-rubber",
+   "kcn-re-supply (pipe_area)"
+  ],
+  "pricing": [
+   "kcn-re-trend",
+   "kcn-re-growth",
+   "kcn-re-power",
+   "kcn-re-rbf",
+   "kcn-re-heat"
+  ],
+  "cost": [
+   "KHÔNG CÓ chart riêng: giá vốn đền bù/san lấp chỉ gián tiếp qua kcn-fin-a-seg và kcn-su-rubber"
+  ],
+  "margin": [
+   "kcn-fin-a-seg",
+   "kcn-fin-compare/cost-x",
+   "kx biên lợi nhuận hợp nhất và từng mảng"
+  ],
+  "utilization": [
+   "kcn-su-occ",
+   "kcn-mk-supply",
+   "kcn-re-power",
+   "kcn-re-heat"
+  ],
+  "inventory": [
+   "Explorer: Đã thuê và còn lại theo dự án",
+   "kcn-fin-c-capital (tồn kho, XDCB)",
+   "kcn-re-expo"
+  ],
+  "capex": [
+   "kcn-fin-c-capital",
+   "kcn-fin-intensity-x",
+   "kx CFO-CFI-FCF"
+  ],
+  "earnings": [
+   "kcn-fin-a-wf",
+   "kcn-fin-kpi",
+   "kx doanh thu và LNST",
+   "mt15 mục 04"
+  ],
+  "valuation": [
+   "valuation-history P/E-P/B ngày",
+   "valuation-backtest",
+   "pv-* 4 chart",
+   "consensus (không có P/E forward)"
+  ],
+  "policy": [
+   "mt2 06 Chính sách (7 module)",
+   "kcn-de-tariff",
+   "kcn-de-efftariff",
+   "kcn-su-rubber",
+   "kcn-news"
+  ],
+  "cycle_chain": "Economic driver (thuế quan Mỹ, FDI đăng ký: kcn-de-fdiflow/fdiprov/tariff) → Demand (FDI thực hiện, IIP kcn-de-iip, PMI) → Supply/Utilization (kcn-su-*, kcn-mk-supply; hấp thụ kcn-de-abs/roll) → Volume/ASP (hấp thụ ha; giá chào kcn-re-trend; KHÔNG có bàn giao ha theo quý) → Revenue (kcn-fin-a-seg; doanh thu chưa thực hiện kcn-fin-b-balance) → Cost/Margin (kcn-fin-a-seg, cost-x) → Earnings (kcn-fin-a-wf, mt15 mục 04) → Valuation (valuation-history, backtest, pv-*) → Stock (mt15 mục 05, consensus). Khoảng trống: bàn giao ha theo quý, giá vốn đền bù/ha, P/E forward."
+ },
+ "indicator_mapping": [
+  {
+   "indicator_id": "fdi_registered_ttm",
+   "role": "leading",
+   "source_chart": null,
+   "chart_trace": "KHÔNG có chart cùng chuỗi tháng. Gần nhất: kcn-de-fdiflow (HSC Hình 11, năm, mt2/02) và kcn-de-fdiprov. Chart FDI đăng ký tháng/lũy kế (bds-09, chFdiMfg) đã bị gỡ",
+   "dataset": "data/raw/cycle/kcn/series/fdi_registered_m.json (WiData 76952, toàn nền kinh tế: cấp mới + tăng vốn + góp vốn)",
+   "transformation": "tổng 12 tháng; yoy",
+   "freq": "M",
+   "known_lag_days": 6,
+   "expected_relation": "+; dẫn doanh thu KCN 5-6 quý (giả thuyết)",
+   "validation": "best lag 17T r=0,41 n=24 p=0,084 p_adj=1,0 weak (doanh thu, view all); LNST lag 15 r=0,15; biên lag 18 chạm biên [0,18]; view ref LNST lag 3 r=0,63 p=0,028 p_adj=1",
+   "match_check": "Cộng tháng 2025: 38,42 tỷ = NSO/HSC 38,4 OK; 2024: 38,226 = 38,2 OK; 2022: 27,718 = 27,7 OK; 2023: 36,608 (NSO 36,61) nhưng HSC Hình 11 ghi 39,4: LỆCH 2,8 tỷ; 10T/2026: 54,85 = news/HSC OK",
+   "differs": true,
+   "limitations": "Gồm TP.HCM 20,1 tỷ/10T (36,7%, ×4,2) và góp vốn cổ phần, không chỉ chế biến chế tạo (25,2 tỷ, +38%; HSC fdi_ip); 3 đỉnh cuối quý 2026 (9,17; 9,84; 9,73 tỷ) làm TTM 62,84 tỷ, +55% YoY, percentile 1,0, z 2,83"
+  },
+  {
+   "indicator_id": "fdi_realized",
+   "role": "coincident (config) / leading (file series)",
+   "source_chart": "gần: kcn-de-fdiflow (năm), tab mt2 02",
+   "chart_trace": "Không có chart tháng. kcn-de-fdiflow năm: implemented 22,4 / 23,2 / 25,4 / 27,6 tỷ (2022-2025) vs cộng tháng 22,396 / 23,183 / 25,351 / 27,620 KHỚP; 9T/2026 21,07 khớp news/HSC (cộng tháng 21.070)",
+   "dataset": "data/raw/cycle/kcn/series/fdi_realized_m.json (WiData 76951)",
+   "transformation": "yoy3m (tổng 3T / 3T cùng kỳ)",
+   "freq": "M",
+   "known_lag_days": 6,
+   "expected_relation": "+; một vế của op",
+   "validation": "all: revenue lag7 r=0,29; LNST lag6 r=0,44 p=0,059; mọi p_adj=1,0; weak",
+   "match_check": "Khớp ở mức năm",
+   "differs": false,
+   "limitations": "2015-2021 làm tròn bội số 50 triệu USD (vd 2015 tháng 1-2 = 650, 650; data_quality gắn cờ lặp); toàn nền kinh tế"
+  },
+  {
+   "indicator_id": "fdi_mach_import",
+   "role": "coincident (config) / leading (file series)",
+   "source_chart": null,
+   "chart_trace": "Không có chart nào trong Bức tranh ngành",
+   "dataset": "data/raw/cycle/kcn/series/fdi_mach_import_fdi_m.json (Hải quan, WiData 282905)",
+   "transformation": "yoy3m",
+   "freq": "M",
+   "known_lag_days": 15,
+   "expected_relation": "+; nhà máy lắp đặt sau/đồng thời thuê đất",
+   "validation": "all: doanh thu lag2 r=0,40 p=0,17; weak",
+   "match_check": "Không có chart để đối chiếu",
+   "differs": null,
+   "limitations": "Tháng 2026-11 chưa có nên op dừng 2026-10; 9 tháng 2025 bị cờ outlier"
+  },
+  {
+   "indicator_id": "fdi_activity_z",
+   "role": "coincident (proxy)",
+   "source_chart": null,
+   "chart_trace": "Không có chart; là bản z-score của fdi_realized + fdi_mach_import",
+   "dataset": "dẫn xuất từ hai chuỗi trên",
+   "transformation": "z cuốn chiếu 36T của yoy3m, trung bình hai vế",
+   "freq": "M",
+   "known_lag_days": 15,
+   "expected_relation": "+",
+   "validation": "all: LNST lag6 r=0,41 p=0,037 p_adj=1,0; weak",
+   "match_check": "Dẫn xuất, không so được",
+   "differs": null,
+   "limitations": "Trùng thông tin với op (cùng hai vế); đếm hai lần trong 7 chỉ báo"
+  },
+  {
+   "indicator_id": "iip_mfg",
+   "role": "coincident",
+   "source_chart": "kcn-de-iip (mt2 › 02 Nhu cầu & FDI › Chỉ báo bổ trợ, gập)",
+   "chart_trace": "Cùng chuỗi: realestate-public-data.js#iip_mfg_yoy 95 điểm 2019-01..2026-11 so với iip_mfg_yoy_m.json 95 điểm: chênh 0 điểm. Giá trị mới nhất 19,31% (11/2026)",
+   "dataset": "data/raw/cycle/kcn/series/iip_mfg_yoy_m.json (NSO nso-monthly)",
+   "transformation": "mức (level)",
+   "freq": "M",
+   "known_lag_days": 6,
+   "expected_relation": "+",
+   "validation": "all: doanh thu lag8 r=0,46 p=0,12; LNST lag8 r=0,38 p=0,080; weak; lag 8 chạm biên",
+   "match_check": "KHỚP HOÀN TOÀN",
+   "differs": false,
+   "limitations": "Tháng Tết nhiễu; 19,31% là điểm cao nhất chuỗi, nên xem số xuất bản đầu tiên có bị điều chỉnh không"
+  },
+  {
+   "indicator_id": "pmi_mfg",
+   "role": "coincident",
+   "source_chart": null,
+   "chart_trace": "Không có chart PMI trong Bức tranh ngành",
+   "dataset": "data/raw/cycle/kcn/series/pmi_mfg_m.json (S&P Global qua WiData)",
+   "transformation": "mức",
+   "freq": "M",
+   "known_lag_days": 1,
+   "expected_relation": "+",
+   "validation": "all: lag7-8 r=0,25-0,30; weak",
+   "match_check": "Không đối chiếu",
+   "differs": null,
+   "limitations": "Đo tâm lý toàn sản xuất, không riêng khối FDI"
+  },
+  {
+   "indicator_id": "kcn_absorption_ttm",
+   "role": "coincident",
+   "source_chart": "kcn-de-roll (mt2 02) và kcn-de-abs; kcn-mk-demand",
+   "chart_trace": "Cùng dataset data/kcn-cbre-absorption.js (Bắc+Nam). Chart vẽ Bắc, Nam riêng, chỉ báo = Bắc+Nam: 2026Q3 Bắc 567,0 + Nam 220,4 = 787,4 ha (khớp v chỉ báo), YoY +15,9% khớp t=0,1588; 9T/2026 Bắc 450,1, Nam 162,9 khớp 450/163 công bố",
+   "dataset": "data/raw/cycle/kcn/series/kcn_absorption_{north,south}_q.json",
+   "transformation": "tổng 4 quý; yoy",
+   "freq": "Q",
+   "known_lag_days": 35,
+   "expected_relation": "+; sản lượng thực",
+   "validation": "n=10-12 quý: insufficient toàn bộ; ref LNST lag6 r=0,73 p_adj=0,025 nhưng n=10 và insufficient",
+   "match_check": "Khớp dữ liệu; lệch nhãn Q3/2026: chart dùng Bắc 99,0/Nam 40,0; kcn-market.cbre ghi Bắc 101 (cận dưới), Nam 39 (derived)",
+   "differs": false,
+   "limitations": "Số hóa từ biểu đồ ±1 ha; Q3/2026 là phần dư; known = quý+35 ngày gán cho cả quá khứ dù số lấy từ báo cáo 03/11/2026 (look-ahead nhẹ); không gồm MOU"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F01",
+   "severity": "P0",
+   "category": "economic-logic/data-scope",
+   "location": "data/cycle/kcn.json › indicators[fdi_registered_ttm]; scripts/cycle_configs/kcn.py:161-167,38-43",
+   "problem": "Chỉ báo dẫn dắt duy nhất của pha vốn FDI dùng FDI đăng ký TOÀN nền kinh tế (cấp mới+tăng vốn+góp vốn): TTM 62.840 triệu USD, +55,0% YoY, percentile 1,0, z=2,83. TP.HCM chiếm 20,1/54,9 tỷ 10T/2026 (36,7%, ×4,2 so cùng kỳ; có AI data center, góp vốn). HSC: ngoài TP.HCM chỉ +30,2%, chế biến chế tạo +38% (25,2 tỷ). Ba đỉnh cuối quý 2026 (T3 9,17; T6 9,84; T9 9,73 tỷ) được gắn cờ nhưng vẫn vào TTM. Nhãn \"FDI đăng ký\" không nói rõ phạm vi, đọc như cầu đất KCN.",
+   "fix": "Ngắn hạn (không cần dữ liệu mới): đổi label/note thành \"FDI đăng ký toàn nền kinh tế, gồm TP.HCM và góp vốn\" và nêu số HSC ngoài TP.HCM +30,2%, CBCT +38% trong note + driver d_fdi_commit; hiển thị cờ outlier cạnh pill chỉ báo. Dài hạn cần dữ liệu: dựng chuỗi tháng FDI CBCT (hoặc ngoài TP.HCM) từ Cục ĐTNN.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/kcn.py",
+    "data/cycle/kcn.json",
+    "data/cycle/kcn.js"
+   ],
+   "evidence": "fdi_registered_m.json: 2026-03=9170, 06=9840, 09=9730; data/kcn-market.json#hsc.fdi_ip; fdi_province"
+  },
+  {
+   "id": "F02",
+   "severity": "P1",
+   "category": "investment-insight/unsupported-claim",
+   "location": "scripts/cycle_configs/kcn.py:12,166,200; Bat-dong-san-KCN/app/kcn-charts.js:54; index.html:139",
+   "problem": "Luận điểm \"FDI đăng ký dẫn doanh thu 5-6 quý / chỉ báo cầu sớm 2-6 quý\" được viết như kết luận, trong khi kiểm định: 0/42 phép supported; tốt nhất lag 17 tháng r=0,41 p=0,084 p_adj=1,0 (n=24), LNST r=0,15, biên lag 18 chạm biên; kcn-insights.js:389 (R7) tự nhận chưa đủ quan sát.",
+   "fix": "Sửa chữ: \"giả thuyết, kiểm định chưa xác nhận (p hiệu chỉnh 1,0)\"; thêm vào driver d_fdi_commit. Không đổi số.",
+   "auto_fixable": true,
+   "files": [
+    "scripts/cycle_configs/kcn.py",
+    "Bat-dong-san-KCN/app/kcn-charts.js",
+    "data/cycle/kcn.json"
+   ]
+  },
+  {
+   "id": "F03",
+   "severity": "P1",
+   "category": "integration",
+   "location": "mt15 Chu kỳ ↔ mt2 Bức tranh ngành",
+   "problem": "Trong 7 chỉ báo Chu kỳ chỉ 2 có chart cùng chuỗi ở Bức tranh (iip_mfg: kcn-de-iip khớp 95/95; kcn_absorption_ttm: kcn-de-roll cùng dataset nhưng chart tách Bắc/Nam). fdi_registered_ttm, fdi_realized, fdi_mach_import, fdi_activity_z, pmi_mfg không có chart tháng nào; chart FDI tháng/lũy kế (bds-09/10) đã gỡ ngày 01-02/12/2026. Người xem không đi từ chỉ báo về chart gốc được.",
+   "fix": "Không xóa chart: thêm mục \"Chart gốc\" (id chart + tab/sub-tab) vào mỗi tile chỉ báo ở mt15 theo bảng indicator_mapping; thêm deep-link ?kcn=demand#mt2. Chart FDI tháng/PMI/nhập máy móc cần dựng thêm khi có chỉ đạo.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/kcn.py",
+    "Bat-dong-san-KCN/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "F04",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "Bat-dong-san-KCN/app/kcn-workspace.js:452-458,589-620; data/kcn-market.json#cbre,cbre_qa; data/kcn-cbre-absorption.js",
+   "problem": "Hấp thụ CBRE Q3/2026: chart mặc định (số hóa) vẽ Bắc 99,0 / Nam 40,0 như số quan sát, không tô ước tính; KPI cạnh đó đọc kcn-market.cbre: Bắc \">101\" (LOWER_BOUND), Nam 39 (DERIVED_EXACT). cbre_qa ghi nguyên văn: \"Q3 values are indicative residuals ... DO NOT publish as directly observed quarterly absorption\". Chỉ báo Chu kỳ dùng 99,0+40,0=139,0, nguồn khác 101+39=140.",
+   "fix": "Tô gạch chéo/nhãn \"ước tính (phần dư 9T−H1)\" cho cột 2026Q3 trong KCN_CBRE_ABS (đã có cơ chế est[]); thống nhất 1 giá trị cho Q3/2026 giữa kcn-cbre-absorption.js và kcn-market.json.",
+   "auto_fixable": true,
+   "files": [
+    "data/kcn-cbre-absorption.js",
+    "Bat-dong-san-KCN/app/kcn-workspace.js",
+    "scripts/build_kcn_cbre_absorption.py"
+   ]
+  },
+  {
+   "id": "F05",
+   "severity": "P1",
+   "category": "quant/earnings-cycle",
+   "location": "data/cycle/kcn.json › views.all.fin[2026Q3]; sector-cycle.js mục 04",
+   "problem": "Pha lợi nhuận 2026Q3 = \"Suy giảm\" (LNST TTM 5.911,7 tỷ, -4,7% YoY) do ĐÚNG MỘT khoản: D2D quý 2/2025 LNST 206,8 tỷ (so 2,6-18,3 tỷ các quý khác) rơi khỏi TTM, đóng góp -305,9 tỷ = top_share 105,2%; bỏ D2D thì +0,26%. 2026Q2 top_share=6,0 (IDC). Pha thu nhập đổi nhãn do một lô, không phản ánh chu kỳ ngành.",
+   "fix": "Hiển thị chip \"do 1 mã chi phối\" khi |top_share|>0,5 cạnh pha lợi nhuận (dữ liệu có sẵn: top, top_share, npat_yoy_ex_top); cân nhắc gán pha theo npat_yoy_ex_top song song.",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san-KCN/app/sector-cycle.js",
+    "scripts/sector_cycle_build.py"
+   ],
+   "evidence": "kcn-financials.json D2D npat_parent 2025Q2=206,8; TTM contrib D2D -305,9; KBC +225,4"
+  },
+  {
+   "id": "F06",
+   "severity": "P1",
+   "category": "data-consistency/consolidation",
+   "location": "data/kcn-financials.json#companies; scripts/cycle_configs/kcn.py:134; kcn-finance.js:148",
+   "problem": "Tổng 8 mã trộn BCTC hợp nhất (KBC, IDC, SZC, SIP, TIP) với BCTC RIÊNG (LHG, NTC, D2D: report=\"separate\"), trong khi nhãn nguồn ghi \"BCTC hợp nhất theo quý\" và export CSV ghi statement_scope \"hợp nhất\"; consolidation[] rỗng. Mã đa ngành (KBC, SIP, D2D, IDC) kèm đô thị, điện, nước: doanh thu KCN không tách được.",
+   "fix": "Ghi chú hiển thị nơi tổng hợp: \"LHG, NTC, D2D là BCTC riêng\"; sửa nhãn scope trong CSV theo c.report. Không đổi số.",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san-KCN/app/kcn-finance.js",
+    "scripts/cycle_configs/kcn.py",
+    "data/kcn-financials.json"
+   ]
+  },
+  {
+   "id": "F07",
+   "severity": "P1",
+   "category": "economic-logic/cycle",
+   "location": "scripts/cycle_configs/kcn.py:196-208; data/cycle/kcn.json › drivers",
+   "problem": "Chu kỳ chỉ đo phía CẦU vĩ mô (FDI, IIP, PMI, hấp thụ). Ba mắt xích quyết định lợi nhuận KCN (giá thuê, biên gộp, doanh thu bàn giao) có driver nhưng indicators=[]. Chuỗi lấp đầy/giá thuê đã có sẵn trong data/raw/cycle/kcn/series (7-8 quý, khớp kcn-market.json) nhưng bị loại. Pha FDI \"Mở rộng\" (op 2026-10, g3 +16,9%) là chu kỳ cầu/market proxy, trong khi pha lợi nhuận 2026Q3 \"Suy giảm\": hai pha mâu thuẫn chưa được diễn giải (fundamental vs lợi nhuận vs giá cổ phiếu). Regime \"down\" từ 2026-05 dù g3 ≥ +10%.",
+   "fix": "Thêm đoạn diễn giải phân kỳ ở mục 01; hiển thị lấp đầy/giá thuê như chỉ báo \"chỉ hiển thị, không kiểm định\" kèm cờ địa giới.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/kcn.py",
+    "Bat-dong-san-KCN/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "F08",
+   "severity": "P1",
+   "category": "data-consistency/cross-source",
+   "location": "Bat-dong-san-KCN/app/kcn-workspace.js:559-568; data/kcn-market.json#hsc.fdi_flow; data/raw/cycle/kcn/series/fdi_registered_m.json",
+   "problem": "FDI đăng ký 2023: HSC Hình 11 (kcn-de-fdiflow) = 39,4 tỷ USD, thực hiện÷đăng ký 58,9%; cộng 12 tháng của chuỗi Chu kỳ (khớp NSO 36,61) = 36,608 tỷ (tỷ lệ 63,3%). Năm 2022/2024/2025 khớp (27,7/38,2/38,4). Cùng chỉ tiêu hai giá trị giữa Bức tranh và Chu kỳ.",
+   "fix": "Ghi chú trên chart: \"2023: HSC 39,4; NSO 36,6\", hoặc đối chiếu lại nguồn HSC. Không sửa số nguồn.",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san-KCN/app/kcn-workspace.js",
+    "data/kcn-market.json"
+   ]
+  },
+  {
+   "id": "F09",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "data/kcn/news.json (fdi-10t-2026); data/kcn-market.json#hsc.fdi_ip",
+   "problem": "FDI chế biến chế tạo 10T/2026: news \"24,19 tỷ USD\" vs HSC \"25,2 tỷ (+38%)\" vs fdi_snap 9T 22,8 tỷ. HSC ghi chú \"cận trên\" nhưng news không có cờ.",
+   "fix": "Thêm chú thích định nghĩa vào event; ghi rõ nguồn từng số.",
+   "auto_fixable": true,
+   "files": [
+    "data/kcn/news.json",
+    "data/kcn-market.json"
+   ]
+  },
+  {
+   "id": "F10",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/cycle/kcn.json › validation; data/valuation-backtest/kcn.json › evidence",
+   "problem": "Bằng chứng thống kê mỏng (đã minh bạch): 42 phép kiểm định chỉ báo → 0 supported; 56 ô phase_backtest → 0 supported (24 weak, 32 insufficient); expansion 6T: median excess -4,8%, win_rel 38,6%, nửa mẫu đầu +9,0% nửa sau -13,9%; valuation: Insufficient Evidence, percentile 60T chỉ 49/109 tháng, P/B pct 0 nhưng 1 sự kiện. Mẫu TTM chồng lấn 3/4 nên HAC lag 2 đánh giá thấp sai số (kcn.py:19-20). Rổ theo danh sách mã hiện tại (survivorship delisted=[]). Rủi ro: người đọc coi pha \"Mở rộng\" hay P/B ở đáy là tín hiệu mua.",
+   "fix": "Giữ nguyên chart. Thêm câu cố định cạnh pha và định giá: \"chưa có bằng chứng thống kê; chỉ mô tả\".",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san-KCN/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "F11",
+   "severity": "P2",
+   "category": "quant/look-ahead",
+   "location": "data/raw/cycle/kcn/series/kcn_absorption_*_q.json; data/cycle/kcn.json",
+   "problem": "Số hấp thụ CBRE 2022Q1-2026Q3 lấy từ một báo cáo ngày 03/11/2026 nhưng gắn known = quý + ~35 ngày (vd 2022Q1 known 2022-05-05) nên backtest dùng như thể sẵn sàng thời điểm đó; CBRE hiệu chỉnh số. n=10-12 nên không ảnh hưởng kết luận (insufficient).",
+   "fix": "Ghi chú vào status partial: \"known giả định, số là bản mới nhất\".",
+   "auto_fixable": true,
+   "files": [
+    "scripts/cycle_configs/kcn.py"
+   ]
+  },
+  {
+   "id": "F12",
+   "severity": "P2",
+   "category": "data-consistency/role",
+   "location": "scripts/cycle_configs/kcn.py:172-179 vs raw series",
+   "problem": "Role không khớp: fdi_realized và fdi_mach_import config = coincident, file series gốc role = leading; note kcn.py nói máy móc có thể trễ so doanh thu bàn giao. Nhãn dẫn/đồng pha chưa thống nhất.",
+   "fix": "Đồng bộ role trong raw series meta (hoặc ghi lý do khác).",
+   "auto_fixable": true,
+   "files": [
+    "data/raw/cycle/kcn/series/fdi_realized_m.json",
+    "data/raw/cycle/kcn/series/fdi_mach_import_fdi_m.json"
+   ]
+  },
+  {
+   "id": "F13",
+   "severity": "P2",
+   "category": "hardcode/stale",
+   "location": "Bat-dong-san-KCN/app/kcn-charts.js:66-92; index.html:128,142,191,267; kcn-workspace.js:679",
+   "problem": "Số cứng trong markup/JS: giá thuê KCN mở bán, FDI theo quốc gia (27/21/10/42), insight \"76% so với 64%\" lấp đầy Nam/Bắc (dữ liệu hiện Nam 75,8%, Bắc 65%; 64% là Q2), \"9T/2026: 21,07 tỷ USD cao nhất 5 năm\" (đúng với series), \"gần 1.500 ha cung mới từ 9 dự án\" hardcode trong JS (trùng news.json). Các thẻ bds-* bị gỡ khỏi DOM khi workspace chạy nhưng còn là fallback. Ngày 25/11/2026 ở fiscbar/footer cũ so với workbook built 04/12/2026 và HSC 01/12/2026.",
+   "fix": "Cập nhật ngày; đưa dataline Bắc 9T/2026 vào dữ liệu thay JS; ghi chú dead markup.",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san-KCN/index.html",
+    "Bat-dong-san-KCN/app/kcn-charts.js",
+    "Bat-dong-san-KCN/app/kcn-workspace.js"
+   ]
+  },
+  {
+   "id": "F14",
+   "severity": "P2",
+   "category": "viz",
+   "location": "Bat-dong-san-KCN/app/kcn-workspace.js:458,616 (y max:300), 375 (y2 50-90), 700 (y2 60-100)",
+   "problem": "Trục cứng: hấp thụ max 300 ha (số lớn nhất hiện 285,7); lấp đầy cố định 50-90% (hiện 63-76,3%). Số vượt ngưỡng sẽ bị cắt im lặng.",
+   "fix": "Tính max động theo dữ liệu, giữ 300 làm sàn.",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san-KCN/app/kcn-workspace.js"
+   ]
+  },
+  {
+   "id": "F15",
+   "severity": "P2",
+   "category": "structure",
+   "location": "Bat-dong-san-KCN/index.html:236-258",
+   "problem": "Pane mt3 (Giá-Chi phí-Margin, chứa chIpPb P/B rổ 7 mã), mt4 (Chính sách rỗng), mt6 (Key players rỗng) có markup nhưng không có nút trong thanh tab chính. chIpPb dùng rổ 7 mã (BCM, VGC, không NTC, D2D, TIP) khác rổ Chu kỳ (8 mã thuần + ref) và rổ định giá 10 mã: ba rổ khác nhau cho cùng ngành.",
+   "fix": "Ghi chú rổ ở từng chart; xác nhận pane mồ côi có hiển thị không (cần trình duyệt).",
+   "auto_fixable": false,
+   "files": [
+    "Bat-dong-san-KCN/index.html"
+   ]
+  },
+  {
+   "id": "F16",
+   "severity": "P2",
+   "category": "investment-insight",
+   "location": "data/sector-assessment/industrial.json; data/consensus-kcn.js",
+   "problem": "Đánh giá ngành rỗng (status illustration, score null, theses [], catalysts []). Consensus: lnst26f và pe_fwd = null cả 10 mã; BCM upside 114,7% (3 CTCK); KBC kế hoạch 3.000 tỷ vs LNST TTM 1.750 tỷ nhưng không có P/E forward. Luận điểm/catalyst chỉ nằm ở tab Chủ đề nóng.",
+   "fix": "Điền sector-assessment từ luận điểm đã có trong news.json topics (không cần dữ liệu mới) nhưng cần chủ sở hữu duyệt.",
+   "auto_fixable": false,
+   "files": [
+    "data/sector-assessment/industrial.json"
+   ]
+  },
+  {
+   "id": "F17",
+   "severity": "P2",
+   "category": "quant/valuation",
+   "location": "data/valuation-daily/kcn.json; data/valuation-backtest/kcn.json",
+   "problem": "Daily P/E dừng 30/11/2026 (captured 01/12), backtest asof 08/12, cycle price 09/12: lệch ngày giữa ba khối. P/E>60 bị ẩn (KBC 178 ngày, D2D 125, BCM 241) và P/E null (SIP 493 ngày) mà chart không ghi số ngày bị ẩn. Không có P/E âm trong file (VNDirect trả null). PIT cấp 2 (35% ngày công bố theo hạn luật).",
+   "fix": "Ghi chú số ngày ẩn và ngày dữ liệu trên chart; không sửa.",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san-KCN/app/valuation-history-chart.js"
+   ]
+  },
+  {
+   "id": "F18",
+   "severity": "P2",
+   "category": "data-consistency",
+   "location": "data/kcn-market.json#qa; kcn-insights.js:15-21",
+   "problem": "Cảnh báo chất lượng hiển thị tốt, nhưng 15 cảnh báo (đổi phạm vi C&W Q3/2025, giá USD→VND Q3/2026, hấp thụ tỉnh 148 vs 175 ha) khiến chuỗi giá thuê chỉ 7 quý; kết luận \"sức mạnh định giá\" (R3/R4) dùng ngưỡng 70/80% và ±2% tùy ý, chưa kiểm định.",
+   "fix": "Ghi rõ \"ngưỡng minh họa\" cạnh ma trận kcn-re-power.",
+   "auto_fixable": true,
+   "files": [
+    "Bat-dong-san-KCN/app/kcn-rent.js",
+    "Bat-dong-san-KCN/app/kcn-insights.js"
+   ]
+  }
+ ],
+ "content_candidates": [
+  {
+   "id": "C1",
+   "type": "text",
+   "loc": "Bat-dong-san-KCN/index.html:160-170 (bảng kcn-03)",
+   "note": "Lặp phân nhóm mã đã có ở Tài chính ngành (pf-gtable) và Explorer; có thể gọn thành 1 dòng"
+  },
+  {
+   "id": "C2",
+   "type": "text",
+   "loc": "kcn-workspace.js:679 dataline Bắc 9T/2026",
+   "note": "Lặp tin C&W trong news.json"
+  },
+  {
+   "id": "C3",
+   "type": "text",
+   "loc": "kcn-charts.js insight chFdiMfg/chFdiRealized/chIipMfg (markup bị gỡ)",
+   "note": "Câu chung chung lặp; có thể bỏ khi xác nhận dead code"
+  },
+  {
+   "id": "C4",
+   "type": "text",
+   "loc": "Mỗi card chart có chart-sub dài + qa chip + take",
+   "note": "Nhiều ghi chú trùng với kcn-da-qa; chỉ rút gọn chữ, giữ chart"
+  }
+ ],
+ "review_list": [
+  "kcn-re-power (ma trận sức mạnh định giá): thanh trượt ngưỡng, chưa rõ giá trị đầu tư",
+  "Company Explorer ~15 chart (kcn-explorer.js): chưa đọc từng chart, chưa kiểm số liệu",
+  "kcn-finance-charts.js mục 1-5: chưa đọc từng series",
+  "kcn-ov-regime / renderOverview: có hiển thị không (overview không trong BAR_TABS)",
+  "mt3 chIpPb, mt4, mt6: pane không gắn tab",
+  "policy.json 7 module: viz không đọc từng cái",
+  "kcn-map: lớp hạ tầng/dự án",
+  "Chu kỳ mục 05 chart rổ vs VN-Index: chưa đọc số"
+ ],
+ "limitations": [
+  "Không chạy trình duyệt (server localhost bị từ chối quyền): inventory dựng từ đọc mã nguồn và dữ liệu, chưa xác nhận hiển thị thật; mt15 do JS gắn thêm.",
+  "Chưa kiểm số của Company Explorer, finance charts, policy, bản đồ từng mục.",
+  "Không đối chiếu số với báo cáo gốc C&W/CBRE/HSC (không tải dữ liệu mới).",
+  "phase_backtest chỉ đọc tổng quan verdict, không đọc từng horizon."
+ ],
+ "scorecard_before": {
+  "data_consistency": 13,
+  "economic_logic": 13,
+  "investment_insight": 9,
+  "integration": 7,
+  "quant": 6,
+  "viz": 4,
+  "crosstab": 3,
+  "reasons": {
+   "data_consistency": "Khớp hoàn toàn IIP 95/95, FDI thực hiện, FDI đăng ký 2022/24/25, hấp thụ 787,4 ha; trừ: Q3 CBRE 99/40 vs 101/39, 2023 FDI 39,4 vs 36,6, MFG 24,19 vs 25,2, nhãn hợp nhất, số cứng/ngày cũ",
+   "economic_logic": "Cơ chế KCN đúng (FDI→thuê đất→bàn giao lô→TTM, biên gộp 50-70%); trừ: chỉ báo FDI toàn nền kinh tế gồm TP.HCM, thiếu giá thuê/biên trong chu kỳ, giả thuyết lag như kết luận",
+   "investment_insight": "Cảnh báo dữ liệu và R-rules tốt nhưng sector-assessment rỗng, không P/E forward, định giá Insufficient Evidence, catalyst chưa nối mã",
+   "integration": "2/7 chỉ báo có chart gốc; chart FDI tháng bị gỡ; không link chỉ báo → chart",
+   "quant": "Minh bạch (Holm, HAC, bootstrap, PIT, known date) nhưng n nhỏ, 0 supported, TTM chồng lấn, one-off D2D chi phối pha LN",
+   "viz": "Chart.js nhất quán, số thiếu để trống, vạch đổi phạm vi; trục cứng, pane mồ côi",
+   "crosstab": "Từng số nhất quán giữa tab nhưng ba rổ cổ phiếu khác nhau"
+  },
+  "total": 55
+ }
+}

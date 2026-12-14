@@ -1,0 +1,1940 @@
+{
+ "page": "Cang-bien",
+ "audit_date": "2026-12-10",
+ "mode": "read-only",
+ "tabs": [
+  "mt1 Tổng quan ngành (map, cluster, outlook)",
+  "mt2 Bức tranh ngành (volume, tariff, freight, logistics, projects, policy)",
+  "mt14 Tài chính ngành (fin, companies, valuation)",
+  "mt7 Chủ đề nóng",
+  "mt15 Chu kỳ ngành"
+ ],
+ "charts": [
+  {
+   "id": "cg-70",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "map",
+   "title": "3 sơ đồ giải phẫu ngành (luồng hàng, mạng tuyến, vận hành bến)",
+   "series": "SVG tĩnh",
+   "unit": "-",
+   "frequency": "tĩnh",
+   "history": "-",
+   "source_files": [
+    "Cang-bien/app/port-anatomy.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Hàng đi qua những khâu nào, ai thu tiền",
+   "notes": ""
+  },
+  {
+   "id": "cg-60",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "cluster",
+   "title": "Sơ đồ hành lang cụm cảng (pan/zoom, chọn cụm)",
+   "series": "SVG: bến, luồng, chủ sở hữu",
+   "unit": "-",
+   "frequency": "sự kiện",
+   "history": "2026-11-30",
+   "source_files": [
+    "data/port-corridors.js",
+    "Cang-bien/app/port-corridor.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Cảng nằm ở đâu, ai sở hữu, cạnh tranh với ai",
+   "notes": ""
+  },
+  {
+   "id": "cg-62",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "cluster",
+   "title": "Công suất so với sản lượng từng bến",
+   "series": "công suất, sản lượng theo bến",
+   "unit": "triệu TEU/năm",
+   "frequency": "năm",
+   "history": "2025-2026",
+   "source_files": [
+    "data/port-corridors.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Bến nào còn dư địa",
+   "notes": ""
+  },
+  {
+   "id": "cg-64",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "cluster",
+   "title": "Công suất mới so với nhu cầu theo cụm",
+   "series": "dự án, công suất mới",
+   "unit": "triệu TEU/năm",
+   "frequency": "năm KT dự kiến",
+   "history": "đến 2030",
+   "source_files": [
+    "data/port-corridors.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Cung mới nào sắp vào",
+   "notes": ""
+  },
+  {
+   "id": "cg-65",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "cluster",
+   "title": "Lợi ích kinh tế của mã niêm yết trong cụm",
+   "series": "tỷ lệ sở hữu theo bến",
+   "unit": "%",
+   "frequency": "tĩnh",
+   "history": "2026-11",
+   "source_files": [
+    "data/port-corridors.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Mã nào hưởng lợi từ bến nào",
+   "notes": ""
+  },
+  {
+   "id": "cg-66",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "cluster",
+   "title": "Bảng so sánh các cảng trong cụm (sort được)",
+   "series": "công suất, sản lượng, chủ sở hữu",
+   "unit": "mixed",
+   "frequency": "tĩnh",
+   "history": "2026-11",
+   "source_files": [
+    "data/port-corridors.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "So sánh bến",
+   "notes": ""
+  },
+  {
+   "id": "cg-09",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "outlook",
+   "title": "Cung - cầu container hai cụm cảng chính (BẢNG hardcode)",
+   "series": "sản lượng, công suất mới, ý nghĩa",
+   "unit": "triệu TEU/năm",
+   "frequency": "năm",
+   "history": "2025-2030",
+   "source_files": [
+    "Cang-bien/index.html:~215"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Cung có vượt cầu không",
+   "notes": ""
+  },
+  {
+   "id": "spk-trade",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "KPI hero",
+   "title": "Ô KPI Xuất nhập khẩu hàng hóa + sparkline 12 tháng",
+   "series": "exports+imports cùng tháng",
+   "unit": "tỷ USD",
+   "frequency": "tháng",
+   "history": "12 tháng",
+   "source_files": [
+    "data/port-public-data.json"
+   ],
+   "signal_type": "leading",
+   "investment_question": "Cầu hàng hóa",
+   "notes": ""
+  },
+  {
+   "id": "spk-sea",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "KPI hero",
+   "title": "Ô KPI Vận chuyển đường biển (NSO)",
+   "series": "sea_freight",
+   "unit": "triệu tấn",
+   "frequency": "tháng",
+   "history": "12 tháng",
+   "source_files": [
+    "data/port-public-data.json"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Khối lượng đội tàu VN",
+   "notes": ""
+  },
+  {
+   "id": "spk-air",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "KPI hero",
+   "title": "Ô KPI Hàng không hãng VN (NSO)",
+   "series": "air_freight",
+   "unit": "nghìn tấn",
+   "frequency": "tháng",
+   "history": "12 tháng",
+   "source_files": [
+    "data/port-public-data.json"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Cầu hàng không",
+   "notes": ""
+  },
+  {
+   "id": "spk-wci",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "KPI hero",
+   "title": "Ô KPI Drewry WCI + sparkline tuần",
+   "series": "WCI tổng hợp",
+   "unit": "USD/FEU",
+   "frequency": "tuần",
+   "history": "từ 2026-08",
+   "source_files": [
+    "data/port-public-data.json",
+    "Cang-bien/index.html:149 (fallback hardcode 4.429)"
+   ],
+   "signal_type": "leading",
+   "investment_question": "Cước container",
+   "notes": ""
+  },
+  {
+   "id": "spk-portcalls",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "KPI hero",
+   "title": "Ô KPI Tàu container cập Hải Phòng + Cái Mép (TB 28 ngày)",
+   "series": "portcalls_container",
+   "unit": "lượt/ngày",
+   "frequency": "ngày",
+   "history": "2023-2026",
+   "source_files": [
+    "data/port-public-data.json"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Nhịp tàu",
+   "notes": ""
+  },
+  {
+   "id": "spk-pe",
+   "tab": "mt1 Tổng quan",
+   "sub_tab": "KPI hero",
+   "title": "Ô KPI P/E cảng (rổ 7 mã VNDirect, sector 309)",
+   "series": "pe, pb, vốn hóa",
+   "unit": "lần",
+   "frequency": "phiên",
+   "history": "2024-01-02..2026-12-09",
+   "source_files": [
+    "data/port-public-data.json"
+   ],
+   "signal_type": "confirmation",
+   "investment_question": "Định giá",
+   "notes": ""
+  },
+  {
+   "id": ".fsv-heat",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "volume",
+   "title": "Heatmap tăng trưởng YoY các chỉ báo (sector-visuals.js)",
+   "series": "nhiều chuỗi macro",
+   "unit": "% YoY",
+   "frequency": "tháng/quý",
+   "history": "nhiều kỳ",
+   "source_files": [
+    "data/port-public-data.json",
+    "Cang-bien/app/sector-visuals.js"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Chỉ báo nào tăng/giảm cùng kỳ",
+   "notes": ""
+  },
+  {
+   "id": "chTrade (cg-10)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "volume",
+   "title": "Xuất nhập khẩu hàng hóa - theo tháng (cột chồng)",
+   "series": "Xuất khẩu; Nhập khẩu",
+   "unit": "tỷ USD",
+   "frequency": "tháng",
+   "history": "36 tháng cuối (T12/2023-T11/2026)",
+   "source_files": [
+    "data/port-public-data.json blocks.macro.series.exports/imports"
+   ],
+   "signal_type": "leading",
+   "investment_question": "XNK, cầu của cảng container, tăng hay chững",
+   "notes": "Tổng/YoY chỉ nằm ở tbl-trade, không vẽ lên chart"
+  },
+  {
+   "id": "chPortCalls (cg-22)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "volume",
+   "title": "Lượt tàu container cập cảng - theo cảng",
+   "series": "Hải Phòng, Cái Mép, Sài Gòn, Đà Nẵng",
+   "unit": "lượt/ngày (TB trượt 28 ngày)",
+   "frequency": "ngày, lấy mẫu mỗi 7 ngày",
+   "history": "104 điểm tuần cuối",
+   "source_files": [
+    "data/port-public-data.json blocks.portwatch_ports"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Tàu cập nhiều hơn hay ít hơn cùng kỳ",
+   "notes": "Dữ liệu AIS ước tính IMF PortWatch"
+  },
+  {
+   "id": "chPwMonthly (cg-23)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "volume",
+   "title": "Hàng container xuất/nhập qua cảng VN - theo tháng",
+   "series": "pw_container_exp; pw_container_imp",
+   "unit": "triệu tấn",
+   "frequency": "tháng",
+   "history": "2019-01..2026-10 (94 điểm)",
+   "source_files": [
+    "data/port-public-data.json blocks.portwatch.series"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Hàng container qua cảng tăng bao nhiêu",
+   "notes": "Cùng chuỗi với chỉ báo pw_container_total (khớp 5,131 triệu tấn 2026-10)"
+  },
+  {
+   "id": "chThroughput (cg-11)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "volume",
+   "title": "Hàng hóa và container qua cảng toàn quốc (% YoY lũy kế)",
+   "series": "Hàng hóa (tấn); Container (TEU)",
+   "unit": "%",
+   "frequency": "kỳ công bố",
+   "history": "2 mốc: 2025, 5T/2026 - HARDCODE port-dashboard.js:95",
+   "source_files": [
+    "Cang-bien/app/port-dashboard.js:93-99"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Sản lượng cả nước tăng bao nhiêu",
+   "notes": "Số cứng 12/15/11/14, không đọc từ data; stale so với port-news ev1/ev2"
+  },
+  {
+   "id": "chPortAuth (cg-79)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "volume",
+   "title": "Giá trị báo cáo theo cảng vụ hàng hải - theo tháng",
+   "series": "14 cảng vụ",
+   "unit": "không rõ (chưa xác minh)",
+   "frequency": "tháng",
+   "history": "2023-12..2026-11",
+   "source_files": [
+    "data/port-authority.js"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Cảng vụ nào có số liệu tháng so sánh được",
+   "notes": "Nhãn \"đơn vị gốc chưa xác minh\""
+  },
+  {
+   "id": "tbl-pa-latest (cg-81)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "volume",
+   "title": "Cảng vụ - tháng mới nhất, MoM/YoY có điều kiện (bảng)",
+   "series": "14 cảng vụ",
+   "unit": "chưa rõ",
+   "frequency": "tháng",
+   "history": "-",
+   "source_files": [
+    "data/port-authority.js"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Tháng mới nhất",
+   "notes": ""
+  },
+  {
+   "id": "cg-80",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "volume",
+   "title": "Độ phủ dữ liệu và điểm đứt gãy cảng vụ (ma trận 14x37)",
+   "series": "có/không có số",
+   "unit": "-",
+   "frequency": "tháng",
+   "history": "37 tháng",
+   "source_files": [
+    "data/port-authority.js"
+   ],
+   "signal_type": "risk",
+   "investment_question": "Chuỗi nào đủ tin",
+   "notes": ""
+  },
+  {
+   "id": "chTariff (cg-06)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "tariff",
+   "title": "Khung giá bốc dỡ container tàu mẹ Cái Mép, Lạch Huyện",
+   "series": "TT39/2023 vs QĐ810 sửa: sàn/trần cont 20 và 40",
+   "unit": "USD/container",
+   "frequency": "sự kiện",
+   "history": "2 mốc 02/2024, 02/2026 - HARDCODE port-dashboard.js:124",
+   "source_files": [
+    "Cang-bien/app/port-dashboard.js:123-126",
+    "Cang-bien/index.html:191"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Giá sàn tàu mẹ nâng bao nhiêu",
+   "notes": ""
+  },
+  {
+   "id": "chTariffIdx (cg-24)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "tariff",
+   "title": "Giá sàn tàu mẹ theo đợt so giá bốc xếp thực tế (2023=100)",
+   "series": "Giá sàn (khung); NSO bốc xếp nối từ YoY",
+   "unit": "2023=100",
+   "frequency": "quý",
+   "history": "Q1/2023..Q3/2026",
+   "source_files": [
+    "data/port-public-data.json ppi_handling",
+    "Cang-bien/app/port-dashboard.js:204-216"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Giá thực tế có theo kịp giá sàn",
+   "notes": "floorIdx hardcode: 2024-2025=110, 2026=121,6; level NSO xây từ YoY với giả định 2023=100"
+  },
+  {
+   "id": "chPpi (cg-07)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "tariff",
+   "title": "Chỉ số giá dịch vụ bốc xếp, kho bãi, vận tải biển (% YoY)",
+   "series": "ppi_handling; ppi_warehouse; ppi_sea",
+   "unit": "% YoY",
+   "frequency": "quý",
+   "history": "2019Q2..2026Q3 (29 điểm)",
+   "source_files": [
+    "data/port-public-data.json"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Giá dịch vụ tăng bao nhiêu",
+   "notes": ""
+  },
+  {
+   "id": "chCaiMep (cg-08)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "tariff",
+   "title": "Cạnh tranh trong cụm Cái Mép - Thị Vải (nghìn TEU tàu mẹ Q1/2026)",
+   "series": "TCIT, TCTT, Gemalink, bến khác",
+   "unit": "nghìn TEU",
+   "frequency": "quý",
+   "history": "1 kỳ Q1/2026 - hardcode",
+   "source_files": [
+    "Cang-bien/app/port-dashboard.js:140-145"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Ai giành thị phần tàu mẹ",
+   "notes": ""
+  },
+  {
+   "id": "chSea (cg-14)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "freight",
+   "title": "Vận chuyển hàng hóa đường biển - theo tháng",
+   "series": "sea_freight; overseas_freight (nhãn \"ngoài nước, mọi phương thức\")",
+   "unit": "triệu tấn",
+   "frequency": "tháng",
+   "history": "95 tháng nguồn",
+   "source_files": [
+    "data/port-public-data.json blocks.macro.series.sea_freight/overseas_freight"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Đội tàu VN chạy đầy hay không",
+   "notes": "Cycle gọi overseas_freight là \"đường biển tuyến ngoài nước\": lệch định nghĩa"
+  },
+  {
+   "id": "chWciWeeks (cg-05)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "freight",
+   "title": "Drewry WCI tổng hợp - các tuần gần nhất",
+   "series": "WCI composite",
+   "unit": "USD/FEU",
+   "frequency": "tuần",
+   "history": "từ 2026-08-20, không liên tục",
+   "source_files": [
+    "data/port-public-data.json blocks.wci",
+    "Cang-bien/app/port-dashboard.js:103 (fallback hardcode)"
+   ],
+   "signal_type": "leading",
+   "investment_question": "Cước tăng hay giảm",
+   "notes": ""
+  },
+  {
+   "id": "chWci (cg-04)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "freight",
+   "title": "Drewry WCI theo tuyến (thanh ngang)",
+   "series": "4 tuyến + tổng hợp",
+   "unit": "USD/FEU",
+   "frequency": "tuần",
+   "history": "1 tuần mới nhất",
+   "source_files": [
+    "data/port-public-data.json"
+   ],
+   "signal_type": "leading",
+   "investment_question": "Tuyến nào đắt nhất",
+   "notes": ""
+  },
+  {
+   "id": "chFbx (cg-15)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "freight",
+   "title": "Cước container FBX theo tuyến (Freightos)",
+   "series": "FBX, FBX01, FBX11...",
+   "unit": "USD/FEU",
+   "frequency": "ngày",
+   "history": "2026-11..12",
+   "source_files": [
+    "data/port-public-data.json blocks.fbx"
+   ],
+   "signal_type": "leading",
+   "investment_question": "Tuyến nào đắt nhất / đổi nhanh",
+   "notes": ""
+  },
+  {
+   "id": "cg-16/76/77/78",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "freight",
+   "title": "HAH: Gantt bàn giao tàu, công suất đội tàu, giá thuê tàu theo cỡ, Gantt hợp đồng cho thuê",
+   "series": "đội tàu, time charter",
+   "unit": "TEU; USD/ngày",
+   "frequency": "năm/sự kiện",
+   "history": "đến 2027",
+   "source_files": [
+    "data/port-hah.js",
+    "Cang-bien/app/port-hah.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "HAH mở rộng đội tàu, giá thuê ra sao",
+   "notes": "Chưa kiểm dữ liệu từng hợp đồng"
+  },
+  {
+   "id": "chAir (cg-17)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "logistics",
+   "title": "Vận chuyển hàng không của hãng VN - theo tháng",
+   "series": "air_freight",
+   "unit": "nghìn tấn",
+   "frequency": "tháng",
+   "history": "95 tháng",
+   "source_files": [
+    "data/port-public-data.json"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Hàng không VN tăng bao nhiêu",
+   "notes": ""
+  },
+  {
+   "id": "chInland (cg-18)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "logistics",
+   "title": "Vận chuyển hàng hóa đường thủy nội địa - theo tháng",
+   "series": "inland_freight",
+   "unit": "triệu tấn",
+   "frequency": "tháng",
+   "history": "95 tháng",
+   "source_files": [
+    "data/port-public-data.json"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Dòng gom hàng sà lan cho cảng",
+   "notes": ""
+  },
+  {
+   "id": "chCapex (cg-41)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "projects",
+   "title": "Vốn đầu tư các dự án lớn",
+   "series": "Cần Giờ 128,9; Cái Mép Hạ 50,2; LH5-6 8,95; Bạch Đằng 4,2; NĐV3 2,8",
+   "unit": "nghìn tỷ đồng",
+   "frequency": "sự kiện",
+   "history": "as-of 09/10/2026 - hardcode port-dashboard.js:262",
+   "source_files": [
+    "Cang-bien/app/port-dashboard.js:261-266"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Bao nhiêu vốn đổ vào cảng mới",
+   "notes": ""
+  },
+  {
+   "id": "chNewCap (cg-40)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "projects",
+   "title": "Công suất container mới theo năm khai thác (cột chồng)",
+   "series": "LH3-4 1,1; NĐV3 0,65; Gemalink2 1,5; Bạch Đằng 0,7; Cần Giờ 4,8",
+   "unit": "triệu TEU/năm",
+   "frequency": "năm",
+   "history": "2025, 2027, 2030 - hardcode port-dashboard.js:252",
+   "source_files": [
+    "Cang-bien/app/port-dashboard.js:252-260"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Công suất mới vào năm nào",
+   "notes": ""
+  },
+  {
+   "id": "tbl-util (cg-43)",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "projects",
+   "title": "Đồng hồ công suất sử dụng theo bến - bước 1 (BẢNG)",
+   "series": "Gemalink GĐ1 139%; LH3-4 64-73% (kế hoạch)",
+   "unit": "%",
+   "frequency": "quý/kế hoạch",
+   "history": "Q1/2026",
+   "source_files": [
+    "Cang-bien/app/port-dashboard.js:217-222"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Bến nào chạy vượt công suất",
+   "notes": ""
+  },
+  {
+   "id": "cg-cs-01..05",
+   "tab": "mt2 Bức tranh",
+   "sub_tab": "policy",
+   "title": "5 module chính sách: 1.1 Quy hoạch 2030, 1.2 Cần Giờ, 1.3 Bộ luật Hàng hải, 2.1 Khung giá bốc dỡ, 2.2 Phí hạ tầng TP.HCM",
+   "series": "nhiều viz SVG",
+   "unit": "đa dạng",
+   "frequency": "sự kiện",
+   "history": "as_of data/port-policy.js",
+   "source_files": [
+    "data/port-policy.js",
+    "Cang-bien/app/port-policy.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Chính sách nào tác động mã nào",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-pnl",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Doanh thu và lợi nhuận theo mảng",
+   "series": "revenue, gross, EBITDA, EBIT, LNST (abs/yoy/share)",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "lagging",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": "Chưa kiểm công thức; LNST dùng hợp nhất hay cổ đông mẹ chưa đối chiếu (cycle dùng cổ đông mẹ)"
+  },
+  {
+   "id": "cg-fin-season",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Tính mùa vụ của lợi nhuận theo quý",
+   "series": "LNST theo quý",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-breadth",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Tăng trưởng lợi nhuận lan rộng hay tập trung",
+   "series": "số mã tăng/giảm",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "lagging",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-margin",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Biên lợi nhuận theo thời gian",
+   "series": "gross, EBITDA, EBIT, LNST margin",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "lagging",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-cost",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Cơ cấu chi phí trên 100 đồng doanh thu",
+   "series": "giá vốn ex-KH, KH, SGA, lãi vay, thuế, LNST",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-capex",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "CAPEX theo mảng",
+   "series": "capex",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-intensity",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Cường độ đầu tư",
+   "series": "CAPEX/KH",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-cip",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "XDCB dở dang theo mảng",
+   "series": "cip",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-funding",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "CAPEX được tài trợ bằng nguồn nào",
+   "series": "CFO, CAPEX, FCF",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "risk",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-recv",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Phải thu khách hàng theo mảng",
+   "series": "receivables",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "risk",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-dso",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "DSO theo mảng",
+   "series": "DSO",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "risk",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-conversion",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Lợi nhuận chuyển thành tiền",
+   "series": "CFO/EBITDA, CFO/LNST",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "confirmation",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-debt",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Cơ cấu nợ vay",
+   "series": "st_debt, lt_debt",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "risk",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-leverage",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Đòn bẩy tài chính",
+   "series": "nợ/VCSH, nợ ròng/EBITDA",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "risk",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-interest",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Chi phí vay và khả năng trả lãi",
+   "series": "lãi/nợ, EBIT/lãi",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "risk",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-fcf",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Dòng tiền tự do và phân phối cho cổ đông",
+   "series": "CFO, CAPEX, FCF, cổ tức, vay ròng",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "confirmation",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-levdist",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Phân bố doanh nghiệp theo mức đòn bẩy",
+   "series": "nợ ròng/EBITDA từng mã",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "risk",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-returns",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "ROE, ROA, ROIC",
+   "series": "ROE, ROA, ROIC",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "lagging",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-dupont",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Phân rã ROE (DuPont)",
+   "series": "ROE, biên LNST, vòng quay, đòn bẩy",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "lagging",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-roic-cycle",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "ROIC và chu kỳ vốn",
+   "series": "ROIC, CAPEX/KH",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-map",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Bản đồ hiệu quả vốn (bubble)",
+   "series": "ROIC, nợ ròng/EBITDA, quy mô",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-fin-pool",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "fin",
+   "title": "Vốn đầu tư so với lợi nhuận tạo ra",
+   "series": "vốn đầu tư, LNST",
+   "unit": "tỷ đồng / % / lần",
+   "frequency": "quý, TTM, năm",
+   "history": "2018Q1..2026Q3 (35 kỳ)",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-finance.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Kết quả kinh doanh, vốn và dòng tiền của 12 mã",
+   "notes": ""
+  },
+  {
+   "id": "financial-comparison",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "companies",
+   "title": "So sánh doanh nghiệp theo quý",
+   "series": "tăng trưởng, biên",
+   "unit": "%",
+   "frequency": "quý",
+   "history": "2018Q1..2026Q3",
+   "source_files": [
+    "data/company-quarterly.js"
+   ],
+   "signal_type": "lagging",
+   "investment_question": "DN nào tăng trưởng và biên tốt nhất",
+   "notes": ""
+  },
+  {
+   "id": "company-trend (ol3-grid)",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "companies",
+   "title": "Xu hướng theo quý, lõi chung + chỉ tiêu riêng từng nhóm",
+   "series": "nhiều chỉ tiêu",
+   "unit": "mixed",
+   "frequency": "quý",
+   "history": "nhiều năm",
+   "source_files": [
+    "data/port-financials.json",
+    "Cang-bien/app/port-listed.js"
+   ],
+   "signal_type": "lagging",
+   "investment_question": "Xu hướng từng mã",
+   "notes": ""
+  },
+  {
+   "id": "cg-30",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "companies",
+   "title": "Kế hoạch và kết quả 2026 (BẢNG hardcode)",
+   "series": "kế hoạch, kết quả 6T",
+   "unit": "tỷ đồng",
+   "frequency": "6T/2026",
+   "history": "1 kỳ",
+   "source_files": [
+    "Cang-bien/index.html:372-376"
+   ],
+   "signal_type": "confirmation",
+   "investment_question": "Kế hoạch 2026 hoàn thành bao nhiêu",
+   "notes": "Dùng 6T trong khi đã có 9T"
+  },
+  {
+   "id": "cg-03",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "companies",
+   "title": "Doanh nghiệp theo dõi và biến quyết định từng nhóm (BẢNG)",
+   "series": "4 nhóm",
+   "unit": "-",
+   "frequency": "tĩnh",
+   "history": "-",
+   "source_files": [
+    "Cang-bien/index.html:~229"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Biến nào quyết định từng nhóm",
+   "notes": ""
+  },
+  {
+   "id": "chSectorVal (cg-13)",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "companies",
+   "title": "P/E nhóm cảng, vận tải biển, logistics theo phiên",
+   "series": "P/E sector 309,186,185,182",
+   "unit": "lần",
+   "frequency": "phiên (mỗi 5 phiên)",
+   "history": "2024-01-02..2026-12-09 (726 phiên)",
+   "source_files": [
+    "data/port-public-data.json blocks.sector_ratio"
+   ],
+   "signal_type": "confirmation",
+   "investment_question": "P/E nhóm so với lịch sử",
+   "notes": "Rổ 7 mã cảng; P/E tổng hợp điều hòa; trailing"
+  },
+  {
+   "id": "peer-valuation (4 chart)",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "valuation",
+   "title": "P/B-ROE + hồi quy; biên gộp-ROE; lợi suất lợi nhuận/cổ tức; P/E TTM và EV/dòng tiền",
+   "series": "12 mã",
+   "unit": "lần",
+   "frequency": "phiên + BCTC TTM",
+   "history": "1 lát cắt",
+   "source_files": [
+    "data/company-valuation.js",
+    "data/port-financials.json",
+    "Cang-bien/app/peer-valuation.js"
+   ],
+   "signal_type": "confirmation",
+   "investment_question": "Mã nào rẻ/đắt so với ROE",
+   "notes": ""
+  },
+  {
+   "id": "valuation-history-chart",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "valuation",
+   "title": "Lịch sử định giá ngành (rổ 12 mã)",
+   "series": "P/E, P/B + percentile 60T",
+   "unit": "lần",
+   "frequency": "tháng/phiên",
+   "history": "2017-12..2026-12-08 (109 tháng)",
+   "source_files": [
+    "data/valuation-history.js",
+    "data/valuation-daily/port.js"
+   ],
+   "signal_type": "confirmation",
+   "investment_question": "Định giá hiện tại so lịch sử",
+   "notes": ""
+  },
+  {
+   "id": "valuation-backtest",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "valuation",
+   "title": "Backtest định giá (vbt-3.0): bucket, event study, strategy, joint5x4",
+   "series": "nhiều",
+   "unit": "% / lần",
+   "frequency": "tháng",
+   "history": "109 tháng, percentile từ 49 tháng",
+   "source_files": [
+    "data/valuation-backtest/port.json",
+    "Cang-bien/app/valuation-backtest.js"
+   ],
+   "signal_type": "confirmation",
+   "investment_question": "Vùng rẻ/đắt có sinh lời",
+   "notes": "evidence.class = Insufficient Evidence"
+  },
+  {
+   "id": "sector-cs-* (6 card)",
+   "tab": "mt14 Tài chính",
+   "sub_tab": "valuation",
+   "title": "Consensus: upside giá mục tiêu, P/E forward, P/B hiện tại vs mục tiêu, P/B theo nhóm, LNST dự phóng vs kế hoạch, khuyến nghị",
+   "series": "12 mã",
+   "unit": "% / lần",
+   "frequency": "snapshot",
+   "history": "as_of 2026-12-01",
+   "source_files": [
+    "data/consensus-port.js",
+    "Cang-bien/app/sector-consensus.js"
+   ],
+   "signal_type": "confirmation",
+   "investment_question": "CTCK nhìn mã nào",
+   "notes": "lnst26f và pe_fwd = null cho cả 12 mã; chỉ GMD, HAH có consensus (n_ctck 5)"
+  },
+  {
+   "id": "cb-news (28 sự kiện, 7 chủ đề)",
+   "tab": "mt7 Chủ đề nóng",
+   "sub_tab": "-",
+   "title": "Luồng tin sự kiện + 7 chủ đề phân tích",
+   "series": "events/topics",
+   "unit": "-",
+   "frequency": "sự kiện",
+   "history": "updated 2026-11-28",
+   "source_files": [
+    "data/port-news.js",
+    "Cang-bien/app/port-news.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Tin gì mới, chủ đề nào theo dõi",
+   "notes": ""
+  },
+  {
+   "id": "cy-01 Vị trí trong chu kỳ",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "-",
+   "title": "Pha ngành theo tăng trưởng 3T của kim ngạch XNK + dải kết luận, cụm, KPI",
+   "series": "op g3, d, phase",
+   "unit": "% / điểm",
+   "frequency": "tháng/quý",
+   "history": "2019-01..2026-11 (op); 2018Q1..2026Q3 (fin)",
+   "source_files": [
+    "data/cycle/port.json",
+    "data/cycle/port-research.json",
+    "Cang-bien/app/sector-cycle.js"
+   ],
+   "signal_type": "coincident",
+   "investment_question": "Ngành đang ở pha nào",
+   "notes": ""
+  },
+  {
+   "id": "cy-02 Động lực chu kỳ",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "-",
+   "title": "Chuỗi driver Economic -> Volume -> Price -> Margin -> Earnings (5 driver, 2 có chỉ báo)",
+   "series": "drivers",
+   "unit": "% / điểm",
+   "frequency": "tháng/quý",
+   "history": "2019-01..2026-11 (op); 2018Q1..2026Q3 (fin)",
+   "source_files": [
+    "data/cycle/port.json",
+    "data/cycle/port-research.json",
+    "Cang-bien/app/sector-cycle.js"
+   ],
+   "signal_type": "structural",
+   "investment_question": "Cơ chế",
+   "notes": ""
+  },
+  {
+   "id": "cy-03 Chỉ báo dẫn dắt (5 thẻ)",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "-",
+   "title": "customs_trade, customs_exports, overseas_freight, sea_freight, pw_container_total",
+   "series": "indicators[].rows g3",
+   "unit": "% / điểm",
+   "frequency": "tháng/quý",
+   "history": "2019-01..2026-11 (op); 2018Q1..2026Q3 (fin)",
+   "source_files": [
+    "data/cycle/port.json",
+    "data/cycle/port-research.json",
+    "Cang-bien/app/sector-cycle.js"
+   ],
+   "signal_type": "leading/coincident",
+   "investment_question": "Chỉ báo nào dẫn dắt",
+   "notes": ""
+  },
+  {
+   "id": "cy-d-contrib",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "-",
+   "title": "Lợi nhuận thay đổi nhờ cả nhóm hay vài mã",
+   "series": "contrib, top_share",
+   "unit": "% / điểm",
+   "frequency": "tháng/quý",
+   "history": "2019-01..2026-11 (op); 2018Q1..2026Q3 (fin)",
+   "source_files": [
+    "data/cycle/port.json",
+    "data/cycle/port-research.json",
+    "Cang-bien/app/sector-cycle.js"
+   ],
+   "signal_type": "lagging",
+   "investment_question": "Độ tập trung",
+   "notes": ""
+  },
+  {
+   "id": "cy-d-validation",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "-",
+   "title": "Chỉ báo nào thực sự báo trước lợi nhuận (15 cặp)",
+   "series": "corr, CI, p_adj",
+   "unit": "% / điểm",
+   "frequency": "tháng/quý",
+   "history": "2019-01..2026-11 (op); 2018Q1..2026Q3 (fin)",
+   "source_files": [
+    "data/cycle/port.json",
+    "data/cycle/port-research.json",
+    "Cang-bien/app/sector-cycle.js"
+   ],
+   "signal_type": "confirmation",
+   "investment_question": "Bằng chứng",
+   "notes": ""
+  },
+  {
+   "id": "q-rev / q-gm / q-npat",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "-",
+   "title": "Doanh thu YoY, biên gộp, LNST cổ đông mẹ quý (7 mã gộp)",
+   "series": "fin rows",
+   "unit": "% / điểm",
+   "frequency": "tháng/quý",
+   "history": "2019-01..2026-11 (op); 2018Q1..2026Q3 (fin)",
+   "source_files": [
+    "data/cycle/port.json",
+    "data/cycle/port-research.json",
+    "Cang-bien/app/sector-cycle.js"
+   ],
+   "signal_type": "lagging",
+   "investment_question": "Kết quả",
+   "notes": ""
+  },
+  {
+   "id": "cy-s5-cum / cy-s5-compare / cy-s5-bt",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "-",
+   "title": "Rổ 7 mã vs VN-Index; hơn/kém theo kỳ; mua rổ theo pha",
+   "series": "basket, phase_backtest",
+   "unit": "% / điểm",
+   "frequency": "tháng/quý",
+   "history": "2019-01..2026-11 (op); 2018Q1..2026Q3 (fin)",
+   "source_files": [
+    "data/cycle/port.json",
+    "data/cycle/port-research.json",
+    "Cang-bien/app/sector-cycle.js"
+   ],
+   "signal_type": "confirmation",
+   "investment_question": "Chu kỳ cổ phiếu",
+   "notes": ""
+  },
+  {
+   "id": "chBdi",
+   "tab": "(không hiển thị)",
+   "sub_tab": "-",
+   "title": "BDI (mã trong port-dashboard.js:158-162 nhưng index.html không có host id=chBdi)",
+   "series": "bdi",
+   "unit": "điểm",
+   "frequency": "thưa",
+   "history": "-",
+   "source_files": [
+    "Cang-bien/app/port-dashboard.js:158"
+   ],
+   "signal_type": "leading",
+   "investment_question": "-",
+   "notes": "Code chết; không có chart"
+  }
+ ],
+ "tables": [
+  {
+   "id": "tbl-trade",
+   "tab": "mt2/volume",
+   "title": "XNK theo tháng + tổng YoY",
+   "note": "ô YoY \"—\" khi thiếu NK cùng kỳ (01/2025)"
+  },
+  {
+   "id": "tbl-portcalls",
+   "tab": "mt2/volume",
+   "title": "Lượt tàu 28 ngày, YoY, tấn container 28 ngày"
+  },
+  {
+   "id": "tbl-pw-monthly",
+   "tab": "mt2/volume",
+   "title": "PortWatch xuất/nhập/tổng + YoY"
+  },
+  {
+   "id": "tbl-throughput",
+   "tab": "mt2/volume",
+   "title": "2 hàng hardcode 5T/2026, 2025"
+  },
+  {
+   "id": "cg-12",
+   "tab": "mt2/volume (of-rest ẩn)",
+   "title": "Sản lượng cụm cảng và doanh nghiệp (phạm vi lẫn: tấn, TEU, tàu mẹ, hợp nhất)"
+  },
+  {
+   "id": "compare-table cg-06",
+   "tab": "mt2/tariff",
+   "title": "TT39/2023 vs QĐ810 sửa theo loại cont"
+  },
+  {
+   "id": "tbl-tariff-idx / tbl-ppi / tbl-caimep",
+   "tab": "mt2/tariff",
+   "title": "Bảng đi kèm chart giá"
+  },
+  {
+   "id": "cg-25",
+   "tab": "mt2/tariff (ẩn)",
+   "title": "Khu vực I so cảng nước sâu"
+  },
+  {
+   "id": "tbl-sea / tbl-fbx / tbl-wci / tbl-wci-weeks",
+   "tab": "mt2/freight",
+   "title": "Bảng đi kèm"
+  },
+  {
+   "id": "cg-19",
+   "tab": "mt2/logistics (ẩn)",
+   "title": "Kho hàng không, kho bãi, Long Thành (SCS Q2/2026 -8%)"
+  },
+  {
+   "id": "tbl-newcap / tbl-util / cg-42",
+   "tab": "mt2/projects",
+   "title": "Công suất mới, sử dụng bến, danh sách dự án (as-of 09/10/2026)"
+  },
+  {
+   "id": "cg-30",
+   "tab": "mt14/companies",
+   "title": "Kế hoạch và kết quả 2026 (6T)"
+  },
+  {
+   "id": "cg-03",
+   "tab": "mt14/companies",
+   "title": "Biến quyết định từng nhóm"
+  },
+  {
+   "id": "tbl-sector-val",
+   "tab": "mt14/companies",
+   "title": "P/B, P/E, vốn hóa 4 rổ"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "hero p",
+   "location": "Cang-bien/index.html:~140",
+   "note": "Giới thiệu 3 lực khác nhau của cảng, tàu biển, kho"
+  },
+  {
+   "id": "hero .insight \"Đọc nhanh từ dữ liệu công khai\"",
+   "location": "Cang-bien/app/port-dashboard.js:281-284",
+   "note": "Sinh động từ data nhưng tradeYtd tính sai (F04)"
+  },
+  {
+   "id": "cg-02 Vị trí trong chu kỳ",
+   "location": "Cang-bien/index.html:157-163",
+   "note": "3 mục: Sản lượng tăng hai chữ số; Giá bốc xếp tăng lần hai; Cung mới đang về. Hardcode 5T/2026, 6T/2026"
+  },
+  {
+   "id": "chart-insight \"AI\" x ~16",
+   "location": "Cang-bien/app/port-dashboard.js (insight())",
+   "note": "Câu hardcode kèm nhiều chart; một số chứa số cứng (chTrade, chThroughput, chNewCap, chCapex)"
+  },
+  {
+   "id": "cg-01 value-chain card",
+   "location": "Cang-bien/app/port-dashboard.js:23-47",
+   "note": "Sơ đồ chuỗi giá trị 8 nút + đoạn AI (nằm trong of-rest ẩn sau 02/12/2026)"
+  },
+  {
+   "id": "PORT_BRIEF (Catalyst brief 9 dòng + headline)",
+   "location": "Cang-bien/app/port-dashboard.js:285-303",
+   "note": "Tính nhưng catalyst-board.js KHÔNG được nạp trong index.html: không hiển thị"
+  },
+  {
+   "id": "data/sector-assessment/port.json",
+   "location": "data/sector-assessment/port.json",
+   "note": "status illustration, theses [], catalysts [], score null: khối Đánh giá ngành trống"
+  },
+  {
+   "id": "cycle mode_reason, meta_notes, notes",
+   "location": "scripts/cycle_configs/port.py:30-125",
+   "note": "Văn bản phương pháp, trung thực về hạn chế"
+  }
+ ],
+ "driver_map": {
+  "chain": "Thương mại/FDI xuất khẩu (customs_trade) -> khối lượng container và hàng rời qua cảng (TEU VPA: CHƯA có series; PortWatch proxy) -> doanh thu = sản lượng x giá bốc xếp (khung VPA, theo nấc) -> biên gộp (khấu hao cố định, công suất mới) -> LNST (cộng lãi liên doanh ~42% Q3/2026, khoản một lần) -> P/E -> cổ phiếu",
+  "demand": [
+   "chTrade",
+   "spk-trade",
+   "chPwMonthly",
+   "chPortCalls",
+   "chThroughput",
+   "chSea",
+   "chAir",
+   "chInland",
+   "chPortAuth",
+   ".fsv-heat",
+   "cycle: customs_trade, customs_exports"
+  ],
+  "supply": [
+   "chNewCap",
+   "chCapex",
+   "cg-62",
+   "cg-64",
+   "cg-09 (bảng)",
+   "cg-60",
+   "chCaiMep",
+   "cg-16/76 (đội tàu HAH)"
+  ],
+  "pricing": [
+   "chTariff",
+   "chTariffIdx",
+   "chPpi",
+   "chWci",
+   "chWciWeeks",
+   "chFbx",
+   "cg-77 (giá thuê tàu HAH)",
+   "cg-cs-04 khung giá"
+  ],
+  "cost": [
+   "cg-fin-cost",
+   "cg-fin-intensity (KH)",
+   "cg-fin-interest (lãi vay)"
+  ],
+  "margin": [
+   "cg-fin-margin",
+   "q-gm (cycle)",
+   "cg-fin-dupont"
+  ],
+  "utilization": [
+   "tbl-util (cg-43)",
+   "cg-62"
+  ],
+  "inventory": [
+   "KHÔNG áp dụng/chưa có (không có tồn kho bãi, tỷ lệ lấp đầy bãi)"
+  ],
+  "capex": [
+   "chCapex",
+   "chNewCap",
+   "cg-fin-capex",
+   "cg-fin-cip",
+   "cg-fin-funding",
+   "cg-fin-pool",
+   "cg-fin-roic-cycle"
+  ],
+  "earnings": [
+   "cg-fin-pnl",
+   "cg-30 (bảng)",
+   "q-npat",
+   "q-rev",
+   "cy-d-contrib",
+   "financial-comparison",
+   "company-trend"
+  ],
+  "valuation": [
+   "chSectorVal",
+   "spk-pe",
+   "peer-valuation",
+   "valuation-history-chart",
+   "valuation-backtest",
+   "sector-cs-*"
+  ],
+  "policy": [
+   "cg-cs-01..05",
+   "chTariff",
+   "cb-news chủ đề tariff_2026, code"
+  ],
+  "gaps": [
+   "Chưa có chuỗi TEU/tấn qua cảng theo tháng (chỉ text trong port-news: VPA T10/2026 2,70 triệu TEU +8,4%)",
+   "Giá thực thu bốc xếp theo cảng không công bố",
+   "Cycle chỉ có 2/5 driver gắn chỉ báo (trade, volume); price, margin, earnings là text"
+  ]
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "customs_trade",
+   "source_chart_id": "chTrade (cg-10) + tbl-trade + spk-trade",
+   "tab": "mt2",
+   "sub_tab": "volume",
+   "dataset": "data/port-public-data.json blocks.macro.series.exports + imports (cycle: data/raw/cycle/port/series/customs_trade_total.json)",
+   "transformation": "tổng X+N cùng tháng (chỉ tháng đủ hai vế) -> tổng 3 tháng / 3 tháng cùng kỳ - 1 (yoy3m)",
+   "frequency": "tháng",
+   "known_lag": "7 ngày (known = cuối tháng+7)",
+   "expected_relationship": "+ với doanh thu cảng; vai trò khai báo leading",
+   "historical_evidence": "revenue_yoy: r 0,833 lag 0, n 25, CI [0,59; 0,93], p_adj 0, supported; npat_yoy r 0,226 (weak); gm_chg r 0,533 lag 6 (weak, p_adj 0,285). Tự tính lại: r 0,846 (n 17, từ 2022), 0,868 (n 13, từ 2023): bền khi bỏ Covid",
+   "limitations": "USD gộp giá (điện tử): g3 T11/2026 +51,1% trong khi TEU VPA T10 +8,4%; thiếu NK 01/2025 -> g3 null 2025-01..04 và 2026-01..04; chart gốc vẽ X và N riêng, không vẽ tổng hay YoY 3T",
+   "match_check": "KHỚP số: 2026-11 chart 65.332,40 + 61.081,65 = 126.414,04 = cycle rows; KHÁC dạng: cycle dùng yoy3m, chart dùng mức tuyệt đối"
+  },
+  {
+   "indicator": "customs_exports",
+   "source_chart_id": "chTrade (cg-10) series Xuất khẩu",
+   "tab": "mt2",
+   "sub_tab": "volume",
+   "dataset": "data/port-public-data.json exports",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag": "7 ngày",
+   "expected_relationship": "+ ; hàng container xuất dẫn bốc xếp",
+   "historical_evidence": "revenue_yoy r 0,8095 lag 1 (n 26, supported); npat r 0,176 weak; gm r 0,384 lag 6 weak",
+   "limitations": "USD gộp giá; g3 T11/2026 +51,9% (xuất khẩu T11 65.332 vs 39.313 cùng kỳ = +66%)",
+   "match_check": "KHỚP: cycle rows 2026-10 = 64.670,4 = chart"
+  },
+  {
+   "indicator": "overseas_freight",
+   "source_chart_id": "chSea (cg-14) series thứ hai \"Ngoài nước (mọi phương thức)\"",
+   "tab": "mt2",
+   "sub_tab": "freight",
+   "dataset": "data/port-public-data.json overseas_freight (NSO)",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag": "36 ngày (NSO thực tế công bố ~2 ngày sau tháng: URL Bieu-T11.2026-02.12)",
+   "expected_relationship": "+ ; coincident",
+   "historical_evidence": "revenue r 0,080 lag 0 (n 22) weak; npat r -0,082 weak; gm r 0,231 lag 1 weak. Tự tính từ 2022: r 0,031",
+   "limitations": "NSO ghi \"ngoài nước\" (mọi phương thức) nhưng cycle scope gọi \"đường biển tuyến ngoài nước\"; đo đội tàu VN không phải thông lượng cảng; config drivers d_volume vẫn gọi nó phản ánh sản lượng bốc xếp",
+   "match_check": "KHỚP số 2026-11 = 5.019,58; LỆCH định nghĩa"
+  },
+  {
+   "indicator": "sea_freight",
+   "source_chart_id": "chSea (cg-14) series đường biển + spk-sea",
+   "tab": "mt2",
+   "sub_tab": "freight",
+   "dataset": "data/port-public-data.json sea_freight (NSO)",
+   "transformation": "yoy3m",
+   "frequency": "tháng",
+   "known_lag": "36 ngày",
+   "expected_relationship": "+ ; coincident",
+   "historical_evidence": "revenue r 0,120 lag 1 (n 24) weak; npat -0,102; gm 0,315 weak. Từ 2023: r 0,335 (n 15)",
+   "limitations": "Đội tàu VN chở đường biển, không phải hàng qua cảng; YoY T11 +18,2% vs VPA TEU ~+8%",
+   "match_check": "KHỚP số 2026-11 = 13.521,06"
+  },
+  {
+   "indicator": "pw_container_total",
+   "source_chart_id": "chPwMonthly (cg-23); gần: chPortCalls (cg-22) khác định nghĩa",
+   "tab": "mt2",
+   "sub_tab": "volume",
+   "dataset": "data/port-public-data.json blocks.portwatch.series pw_container_exp + pw_container_imp",
+   "transformation": "cộng xuất + nhập; yoy3m",
+   "frequency": "tháng",
+   "known_lag": "10 ngày; đến 2026-10 (T11 chưa có)",
+   "expected_relationship": "+ ; proxy AIS, coincident",
+   "historical_evidence": "revenue r -0,209 lag 3; npat -0,263; gm -0,379 lag 0 (đều weak, dấu NGƯỢC). Tự tính lag 0: r -0,39 (n 27), -0,54 từ 2022",
+   "limitations": "Tổng 2025 = 61,4 triệu tấn container vs 34,36 triệu TEU cả nước: PortWatch chỉ phủ ~15-20% nhưng chart ghi \"mọi cảng Việt Nam\"; YoY T10/2026 +3,0% mâu thuẫn customs +48%",
+   "match_check": "KHỚP số 2026-10 = 5,131 (2,476+2,655)"
+  },
+  {
+   "indicator": "(thiếu) Sản lượng TEU/tấn qua cảng theo tháng (VPA, Cục HH&ĐT)",
+   "source_chart_id": "KHÔNG CÓ chart/dataset",
+   "note": "Chỉ dạng text trong data/port-news.js ev1, ev2 (T10/2026 2.703.689 TEU +8,38%; 10T 24,4 triệu +9,2%; 11T 34,03 triệu +8%); là chuỗi đúng nhất cho volume nhưng không đưa vào chỉ báo, không vẽ chart."
+  },
+  {
+   "indicator": "(thiếu) chỉ báo cho driver price, margin, earnings",
+   "source_chart_id": "chTariffIdx / chPpi / cg-fin-margin có thể làm chỉ báo giá và biên",
+   "note": "config drivers d_price, d_margin, d_earn có indicators: [] (scripts/cycle_configs/port.py:94-102); WCI/FBX/BDI/Cảng vụ/PPI bị loại vì ngắn/thưa/chưa xác minh."
+  },
+  {
+   "indicator": "(không có liên kết ngược)",
+   "note": "indicators[] của data/cycle/port.json không có trường source_chart_id; tab Chu kỳ không dẫn link sang chart Bức tranh ngành (sector-cycle.js không tham chiếu cg-*)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F01",
+   "severity": "P0",
+   "category": "data_consistency",
+   "location": "data/port-public-data.json blocks.macro.series.imports; data/cycle/port.json views.all.op.rows",
+   "problem": "Thiếu nhập khẩu tháng 01/2025 làm tổng XNK (chuỗi điều khiển pha) null và g3 null cho 2025-01..04 và 2026-01..04; pha \"Chưa rõ\" 8 tháng, chuỗi xác nhận bị ngắt, regime kẹt \"down\".",
+   "evidence": "exports 2025-01 = 33.259,5 nhưng imports 2025-01 vắng (list 142 bản ghi, có 2025-02); op.rows 2025-01..03 và 2026-01..03 g3 None, 2026-04 g3 0,205 nhưng d None; data_quality.ops.customs_trade.gaps = [\"2025-01\"].",
+   "fix": "Bổ sung NK 01/2025 (Hải quan/NSO) vào port-public-data rồi build lại cycle; trong lúc chờ ghi chú gap trên chart pha và chTrade.",
+   "files": [
+    "data/port-public-data.json",
+    "data/raw/cycle/port/series/customs_trade_total.json",
+    "scripts/cycle_configs/port.py"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F02",
+   "severity": "P0",
+   "category": "economic_logic",
+   "location": "data/cycle/port.json views.all.op; scripts/cycle_configs/port.py:30-33,57-66; Cang-bien/app/sector-cycle.js (01 Vị trí trong chu kỳ)",
+   "problem": "Pha Mở rộng (và sự kiện upturn 2026-07) do kim ngạch USD tăng +51% g3, không do sản lượng cảng; các thước đo khối lượng không xác nhận.",
+   "evidence": "op g3 T11/2026 = 0,511 (126.414 vs 77.493 triệu USD T11/2025); VPA TEU T10/2026 +8,38%, 10T +9,2% (data/port-news.js ev2); 11T TEU +8% (ev1); PortWatch T10 +3,0% (5,131 vs 4,982); NSO ngoài nước g3 +8,5%; doanh thu 7 mã Q3/2026 +24,9%. Config note tự nhận \"gộp giá\" nhưng pha vẫn gán cho cả ngành.",
+   "fix": "Hiển thị cạnh pha: g3 khối lượng (TEU VPA khi có) và cảnh báo \"pha theo giá trị USD\"; chạy lại backtest pha với chuỗi khối lượng khi có dữ liệu.",
+   "files": [
+    "scripts/cycle_configs/port.py",
+    "Cang-bien/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F03",
+   "severity": "P0",
+   "category": "data_consistency",
+   "location": "Cang-bien/app/port-dashboard.js:90 (chTrade insight)",
+   "problem": "Câu hardcode \"Kim ngạch lũy kế 2026 tăng khoảng 30%\" lệch xa dữ liệu hiện có.",
+   "evidence": "Tự tính từ port-public-data: lũy kế 11T cùng tháng đủ hai vế +46,2%; 5T +52,4%; Q3 +35,7% (port-news ev24: 29,6%).",
+   "fix": "Thay bằng giá trị tính động (cùng tháng đủ cả hai vế), bỏ số cứng; giữ lập luận \"không suy thẳng TEU từ USD\".",
+   "files": [
+    "Cang-bien/app/port-dashboard.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "F04",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Cang-bien/app/port-dashboard.js:279 (tradeYtd), 289, 281-284",
+   "problem": "tradeYtd cộng toàn bộ bản ghi exports+imports không ghép cặp tháng: mẫu số 2025 thiếu NK T1 nên YoY lũy kế phình.",
+   "evidence": "Công thức hiện tại cho +40,2% (11T) so với +46,2% ghép cặp đúng; dùng cho dòng \"XNK tăng mạnh\" và headline \"Đọc nhanh\".",
+   "fix": "Chỉ cộng các tháng có đủ cả X và N ở cả hai năm.",
+   "files": [
+    "Cang-bien/app/port-dashboard.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "F05",
+   "severity": "P0",
+   "category": "economic_logic",
+   "location": "Cang-bien/index.html:157-163 (cg-02), :~215 (cg-09), Cang-bien/app/port-dashboard.js:93-99,289 (chThroughput)",
+   "problem": "Mô tả \"Sản lượng tăng hai chữ số: container >15 triệu TEU (+14%)\" dựa mốc 5T/2026 hardcode, đã lỗi thời: tăng trưởng container đã giảm tốc.",
+   "evidence": "port-news ev1: 11T/2026 container 34,03 triệu TEU +8%; ev2: T10 +8,38%, 10T +9,2%; chThroughput values [12,15],[11,14] hardcode; tbl-throughput hai hàng cứng.",
+   "fix": "Cập nhật caption/chart chThroughput và cg-02 theo mốc 10T-11T có trong port-news.js (thêm cột kỳ, giữ mốc cũ); nêu giảm tốc 14% -> 8%.",
+   "files": [
+    "Cang-bien/index.html",
+    "Cang-bien/app/port-dashboard.js",
+    "data/port-news.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "F06",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "data/valuation-backtest/port.json snapshot; data/port-public-data.json sector_ratio 309; data/consensus-port.js sector_stats",
+   "problem": "Cùng nhãn \"Cảng biển\" nhưng ba rổ và ba P/E: rổ 7 mã VNDirect 10,54x; rổ định giá 12 mã 9,22x (08/12); consensus 12 mã pe_ttm 9,26x (01/12). Chu kỳ dùng rổ 7 mã gắn lên chuỗi định giá rổ 12 mã.",
+   "evidence": "snapshot.pe 9,2245 (asof 2026-12-08) vs sector_ratio 309 cùng ngày 10,5432; pb 1,7363 vs 1,8141; config.universe_notes \"Rổ định giá 12 mã khác rổ chu kỳ 7 mã\"; GMD 38,6% vốn hóa rổ 12 mã.",
+   "fix": "Gắn nhãn rổ (7 mã cảng / 12 mã cảng và kho bãi) ở mọi chỗ hiển thị P/E; đổi label backtest thành \"Cảng và kho bãi 12 mã\".",
+   "files": [
+    "data/valuation-backtest/port.json",
+    "scripts/run_valuation_backtest.py",
+    "Cang-bien/app/valuation-backtest.js",
+    "Cang-bien/app/port-dashboard.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F07",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "Cang-bien/app/port-dashboard.js:297 (\"Định giá đã chiết khấu\"); data/valuation-backtest/port.json snapshot.pe_pct",
+   "problem": "P/E 10,5x trailing coi là \"đã chiết khấu\" trong khi LNST TTM chứa khoản một lần; percentile 5% (\"rất rẻ\") không có mẫu lịch sử.",
+   "evidence": "LNST cổ đông mẹ 7 mã Q2/2026 = 2.227,9 (+94%, GMD đóng góp 62,9%); port-news ev19 GMD ~612 tỷ lãi chuyển nhượng đầu tư; cg-30 \"~609 tỷ lãi thoái vốn\"; TTM 6.006,7: loại ~600 tỷ thì P/E ước ~11,7x thay vì 10,6x; bucket P0-10 n = 0, evidence.class = Insufficient Evidence, criteria_locked false.",
+   "fix": "Hiển thị P/E đã loại khoản một lần (hoặc P/E chuẩn hóa 5N 12,87x đã có) cạnh P/E trailing; ghi mẫu bằng 0 ở vùng P0-10.",
+   "files": [
+    "Cang-bien/app/port-dashboard.js",
+    "data/valuation-backtest/port.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F08",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Cang-bien/index.html:372-376 (cg-30) so data/port-financials.json, data/consensus-port.js, data/port-news.js ev25/26",
+   "problem": "Bảng Kế hoạch và kết quả 2026 dùng số 6T cũ, trộn LNTT/LN/LNST, lệch kế hoạch LNST trong consensus và số 9T đã có.",
+   "evidence": "PHP: bảng \"LNTT 6T 1.012, 67% KH\" vs ev25 9T LNTT 1.547 vượt KH 1.520; SGP bảng \"LN 481\" vs consensus plan_lnst26 385,12 và LNST mẹ 9T 410,0; DVP bảng LNTT 460 vs plan LNST 273,6 (LNST/LNTT thực 9T 82%: 251,5/307).",
+   "fix": "Cập nhật theo 9T từ port-financials.json, ghi rõ chỉ tiêu (LNTT hay LNST mẹ) từng dòng.",
+   "files": [
+    "Cang-bien/index.html",
+    "data/consensus-port.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F09",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Cang-bien/app/port-dashboard.js:296; Cang-bien/app/port-dashboard.js:252 (chNewCap); data/port-news.js ev11",
+   "problem": "Hardcode \"Cần Giờ khởi công đúng 10/2026\" mâu thuẫn tin mới (khởi công 2027) và chart công suất vẫn xếp Cần Giờ 4,8 triệu TEU năm 2030.",
+   "evidence": "ev11: \"phấn đấu khởi công trong năm 2027, không còn mốc 10/2026\"; chNewCap cap có [\"2030\",[[\"Cần Giờ\",4.8]]].",
+   "fix": "Sửa điều kiện catalyst và chú thích chNewCap: \"2030 theo kế hoạch cũ, khởi công lùi 2027\".",
+   "files": [
+    "Cang-bien/app/port-dashboard.js",
+    "Cang-bien/index.html"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "F10",
+   "severity": "P1",
+   "category": "integration",
+   "location": "data/cycle/port.json indicators[]; Cang-bien/app/sector-cycle.js",
+   "problem": "Tab Chu kỳ không truy được về chart Bức tranh ngành: indicators[] không có source_chart_id; overseas_freight mô tả khác chart (đường biển tuyến ngoài nước vs mọi phương thức).",
+   "evidence": "PORT_PUBLIC series name \"Vận chuyển hàng hóa ngoài nước\" + chart label \"(mọi phương thức)\" vs port.py:70 scope \"Vận tải đường biển tuyến ngoài nước\"; chTrade vẽ X và N rời, không vẽ tổng/YoY 3T.",
+   "fix": "Thêm source_chart_id/dataset vào indicators[] và link \"Xem chart gốc\"; sửa scope overseas_freight; thêm đường tổng/YoY vào chTrade (đường phụ, không bỏ chart).",
+   "files": [
+    "scripts/cycle_configs/port.py",
+    "Cang-bien/app/sector-cycle.js",
+    "Cang-bien/app/port-dashboard.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F11",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "Cang-bien/app/port-dashboard.js:185-192 (chPwMonthly), scripts/cycle_configs/port.py:80-84,91-93",
+   "problem": "PortWatch mô tả \"mọi cảng Việt Nam\" và d_volume cho rằng container qua cảng phản ánh sản lượng, nhưng độ phủ thấp và tương quan ngược với doanh thu.",
+   "evidence": "PW 2025 = 61,4 triệu tấn container vs 34,36 triệu TEU toàn quốc; revenue r -0,209 (lag 3), r -0,39 (lag 0, tự tính n 27); T10/2026 +3,0% vs VPA +8,4%.",
+   "fix": "Sửa nhãn \"ước tính AIS, một phần cảng\" và d_volume: chỉ báo đối chiếu, không xác nhận volume.",
+   "files": [
+    "Cang-bien/app/port-dashboard.js",
+    "scripts/cycle_configs/port.py"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "F12",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "scripts/cycle_configs/port.py:59-67 role leading; data/cycle/port.json validation.items",
+   "problem": "Nhãn vai trò \"leading\" cho customs_trade/customs_exports nhưng kiểm định cho lag 0-1 (đồng pha).",
+   "evidence": "customs_trade revenue lag 0 r 0,833; customs_exports lag 1 r 0,81; meta_notes tự ghi \"đồng pha (lag 0-1 tháng), không dẫn dắt sớm\" nhưng role vẫn leading trên UI.",
+   "fix": "Đổi role thành coincident hoặc hiển thị \"leading (giả thuyết)\".",
+   "files": [
+    "scripts/cycle_configs/port.py"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "F13",
+   "severity": "P1",
+   "category": "cycle",
+   "location": "data/cycle/port.json views.all.op.rows (2024-11..2026-06); Cang-bien/app/sector-cycle.js",
+   "problem": "Regime \"down\" kéo dài 19 tháng (2024-11..2026-06) khi tăng trưởng 3T vẫn +11% đến +23% và doanh thu cảng +13-26%: pha đo gia tốc nhưng nhãn đọc như suy giảm.",
+   "evidence": "rows: 2024-11 g3 0,110 regime down; 2025-08 g3 0,173 stable down; 2026-06 g3 0,227 expansion down; fin rev_yoy 2025Q1..Q4 = 0,137/0,130/0,168/0,140.",
+   "fix": "Đổi nhãn \"Chậm lại so với kỳ trước\" và thêm dòng \"tăng trưởng vẫn dương +x%\"; giải thích deadband.",
+   "files": [
+    "Cang-bien/app/sector-cycle.js",
+    "scripts/cycle_configs/port.py"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "F14",
+   "severity": "P1",
+   "category": "cycle",
+   "location": "data/cycle/port.json views.all.fin (2026Q3); Cang-bien/app/sector-cycle.js",
+   "problem": "Chu kỳ vận hành (Mở rộng) và chu kỳ lợi nhuận (Giảm tốc) phân kỳ nhưng chưa có kết luận: biên gộp Q3/2026 rơi mạnh trong khi doanh thu tăng nhanh.",
+   "evidence": "2026Q3: doanh thu 5.471 (+24,9%), LNST mẹ 1.308,8 (+16,4%, phase slowdown), biên gộp 38,5% vs 47,5% Q2 và 42,6% Q3/2025; port-news ev19 GMD biên gộp 43% -> ~32%; lãi liên doanh 549,8/1.308,8 = 42% LNST.",
+   "fix": "Thêm dòng divergence trong thẻ Vị trí chu kỳ: khối lượng/giá trị mạnh nhưng biên chịu áp lực công suất mới.",
+   "files": [
+    "Cang-bien/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F15",
+   "severity": "P1",
+   "category": "investment_insight",
+   "location": "data/sector-assessment/port.json; Cang-bien/app/port-dashboard.js:285-303; Cang-bien/index.html:90",
+   "problem": "Khối Đánh giá ngành/Catalyst trống; Catalyst brief tính xong nhưng không hiển thị (catalyst-board.js không nạp).",
+   "evidence": "sector-assessment: status illustration, score null, theses [], catalysts []; index.html chỉ nạp catalyst-board.css, không có script catalyst-board.js; PORT_BRIEF chứa câu \"dẫn trước TEU quý 1-3 tháng\" chưa có kiểm định (PW r -0,21).",
+   "fix": "Điền luận điểm/catalyst có số từ port-news và cycle hoặc ẩn khối trống; nếu hiển thị brief thì bỏ câu \"dẫn trước\" chưa có bằng chứng.",
+   "files": [
+    "data/sector-assessment/port.json",
+    "Cang-bien/index.html"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F16",
+   "severity": "P2",
+   "category": "data_consistency",
+   "location": "data/port-news.js ev24 vs data/port-public-data.json",
+   "problem": "Tin ghi XNK Q3 +29,6% còn tổng X+N trong repo Q3 +35,7% (xuất khẩu riêng +30,0%).",
+   "evidence": "Tự tính Q3/2026 vs Q3/2025 từ exports+imports.",
+   "fix": "Đối chiếu định nghĩa (X hay X+N, số sơ bộ hay chính thức).",
+   "files": [
+    "data/port-news.js",
+    "data/port-public-data.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F17",
+   "severity": "P2",
+   "category": "display",
+   "location": "Cang-bien/index.html:149; Cang-bien/app/port-dashboard.js:103",
+   "problem": "Ô WCI hardcode 4.429/-3%/29/10 và fallback WW tháng 8-10/2026 nằm trong HTML/JS; nếu thiếu B.wci sẽ hiển thị số cũ như dữ liệu thật.",
+   "evidence": "index.html:149 \"4.429\" \"29/10/2026\"; WW fallback {2026-08-20: 4526, 2026-10-08: 4351, 2026-10-15: 4485...}.",
+   "fix": "Xóa fallback hoặc gắn nhãn \"ảnh chụp\".",
+   "files": [
+    "Cang-bien/index.html",
+    "Cang-bien/app/port-dashboard.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F18",
+   "severity": "P2",
+   "category": "quant",
+   "location": "data/cycle/port-research.json phase_backtest; data/cycle/port.json views.all.events",
+   "problem": "Backtest pha dựa mẫu rất nhỏ: Suy giảm 4 tháng, Phục hồi 6 tháng; 8 sự kiện (4 up/4 down); sensitivity.no_covid = null; kết quả LNST/biên đều weak.",
+   "evidence": "phase_backtest dims.phase n_months: contraction 4, recovery 6, expansion 28, slowdown 15, stable 19; validation n_small_sample 5/15.",
+   "fix": "Giữ nhãn \"mẫu nhỏ\"; thêm độ nhạy loại 2020-2021 (tự tính r 0,846 vẫn bền).",
+   "files": [
+    "data/cycle/port-research.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F19",
+   "severity": "P2",
+   "category": "economic_logic",
+   "location": "Cang-bien/app/port-dashboard.js:208,221 (chTariffIdx, tbl-util)",
+   "problem": "Chỉ số giá sàn và ngưỡng \"chật >85%, cạnh tranh giá <60%\" là quy tắc tùy ý; mức sàn 2024 = 110 áp cho cả năm kể cả trước 15/02/2024.",
+   "evidence": "floorIdx: y>=2026 -> 121,6; y>=2024 -> 110; Gemalink GĐ1 523 x 4 / 1.500 = 139%.",
+   "fix": "Ghi rõ giả định, đánh dấu ngưỡng là minh họa.",
+   "files": [
+    "Cang-bien/app/port-dashboard.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "F20",
+   "severity": "P2",
+   "category": "display",
+   "location": "Cang-bien/app/port-dashboard.js:158-162; Cang-bien/index.html:121",
+   "problem": "Mã chBdi không có host (code chết); fiscbar ghi \"rà soát 09/11/2026\" trong khi dữ liệu mới đến 10/12/2026.",
+   "evidence": "Không có id=\"chBdi\" trong index.html.",
+   "fix": "Gỡ mã chết hoặc thêm host; cập nhật ngày rà soát.",
+   "files": [
+    "Cang-bien/app/port-dashboard.js",
+    "Cang-bien/index.html"
+   ],
+   "auto_fixable": false
+  }
+ ],
+ "content_candidates": [
+  {
+   "id": "CC1",
+   "target": "chart-insight chTrade (port-dashboard.js:90)",
+   "reason": "Lặp số và lập luận đã có ở sourceLine chTrade và cg-02; chứa số cứng 30%/14%"
+  },
+  {
+   "id": "CC2",
+   "target": "cg-02 \"Vị trí trong chu kỳ\" (index.html:157-163)",
+   "reason": "Lặp số chThroughput, chTariff, chNewCap; có thể rút thành 1-2 câu dẫn chart"
+  },
+  {
+   "id": "CC3",
+   "target": "cg-09 bảng Cung - cầu (index.html:~215)",
+   "reason": "Cột \"Ý nghĩa\" lặp insight chNewCap; số trùng cg-62/cg-64"
+  },
+  {
+   "id": "CC4",
+   "target": "tbl-throughput + cg-12 (hàng 2025, 5T/2026)",
+   "reason": "Hai bảng cùng số với chThroughput"
+  },
+  {
+   "id": "CC5",
+   "target": "hero \"Đọc nhanh\" (port-dashboard.js:281-284)",
+   "reason": "Lặp số các ô KPI ngay phía trên"
+  },
+  {
+   "id": "CC6",
+   "target": "insight chTariffIdx/chTariff (~21%, 121,6)",
+   "reason": "Lặp bảng cg-06 và tbl-tariff-idx"
+  }
+ ],
+ "review_list": [
+  "cg-60/62/64/65/66 (port-corridor.js, data/port-corridors.js): bản đồ, công suất, lợi ích kinh tế từng bến chưa đối chiếu số liệu",
+  "cg-16/76/77/78 (HAH Gantt, giá thuê tàu, hợp đồng thuê): chưa kiểm data/port-hah.js từng tàu",
+  "cg-79/80/81 (Cảng vụ): đơn vị gốc chưa xác minh; chưa rõ giá trị đầu tư của cả cụm chart này",
+  "cg-cs-01..05 (port-policy.js): đặc biệt 1.1 Quy hoạch 2030 và 2.2 phí hạ tầng TP.HCM, chưa kiểm số",
+  "sector-cs-pefwd, sector-cs-lnst: pe_fwd/lnst26f null cho cả 12 mã, chart có thể rỗng; chưa xem hiển thị thật",
+  "valuation-backtest.js và valuation-history-chart: chưa kiểm hiển thị percentile khi n bằng 0",
+  "cg-fin-* (22 thẻ): chưa kiểm công thức (EBITDA = gross - selling - admin + da, CFO/LNST...); LNST hợp nhất hay cổ đông mẹ",
+  "known_lag customs 7 ngày: chưa xác minh ngày Hải quan công bố; NSO known 36 ngày bảo thủ so với thực tế ~2-6 ngày",
+  "chSectorVal: P/E tổng hợp điều hòa và quy tắc \"cần >= 1/2 số mã\" chưa kiểm"
+ ],
+ "limitations": [
+  "Phân tích tĩnh trên mã nguồn và dữ liệu repo; không mở trình duyệt/không render (chạy máy chủ cục bộ bị từ chối), nên chưa xác nhận chart thực sự vẽ ra gì, thứ tự và sub-tab ẩn (of-rest).",
+  "Inventory chart dựa trên id trong HTML, port-frame.js và các module JS; 22 thẻ cg-fin-* và thẻ consensus/valuation liệt kê theo tiêu đề, chưa mở từng series.",
+  "Không tìm/tải dữ liệu mới: TEU VPA theo tháng chỉ lấy từ text trong port-news.js (không kiểm gốc).",
+  "Các số tự tính (r loại Covid, P/E loại một lần ~11,7x, YTD ghép cặp) là ước tính từ file repo, chưa qua pipeline chính thức.",
+  "Chưa đối chiếu BCTC gốc; số hardcode chỉ được kiểm bằng mâu thuẫn nội bộ giữa các file."
+ ],
+ "scorecard_before": {
+  "data_consistency": {
+   "score": 8,
+   "max": 20,
+   "reason": "Series chart và cycle khớp số (customs, NSO, PW); nhưng gap NK 01/2025, ba số P/E trên ba rổ, số cứng 30%/14%/6T và Cần Giờ 10/2026 lệch dữ liệu hiện tại"
+  },
+  "economic_logic": {
+   "score": 11,
+   "max": 20,
+   "reason": "Chuỗi volume x giá -> biên -> LNST đúng và config trung thực về hạn chế; nhưng pha điều khiển bằng USD, gọi leading dù lag 0, d_volume trái bằng chứng"
+  },
+  "investment_insight": {
+   "score": 9,
+   "max": 20,
+   "reason": "Nhiều chart cầu/giá/cung có câu hỏi rõ; nhưng đánh giá ngành/catalyst rỗng, P/E \"chiết khấu\" không loại một lần, thiếu TEU hằng tháng"
+  },
+  "integration": {
+   "score": 5,
+   "max": 20,
+   "reason": "Có dùng chung dataset, nhưng không liên kết chỉ báo -> chart, một chỉ báo lệch định nghĩa, thiếu driver price/margin/earnings"
+  },
+  "quant": {
+   "score": 6,
+   "max": 10,
+   "reason": "Holm, bootstrap, NW, known-date có; mẫu nhỏ, 15 cặp chỉ 2 supported, không độ nhạy Covid, rổ định giá khác rổ chu kỳ"
+  },
+  "viz": {
+   "score": 4,
+   "max": 5,
+   "reason": "Nhất quán FISC, nguồn và lưu ý dữ liệu rõ; chỉ lỗi nhỏ như chBdi chết, tổng XNK không vẽ"
+  },
+  "cross_tab": {
+   "score": 2,
+   "max": 5,
+   "reason": "Số giữa Tổng quan, Bức tranh, Tài chính, Chu kỳ, Chủ đề nóng lệch nhau (TEU 14% vs 8%, kế hoạch 6T vs 9T)"
+  },
+  "total": 45
+ }
+}

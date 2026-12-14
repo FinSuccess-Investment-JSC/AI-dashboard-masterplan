@@ -46,7 +46,7 @@ Kiểm nhanh (quý, n=27, tương quan Pearson, chưa hiệu chỉnh): TSR20 yoy
 3. Có nên dùng nhiều chỉ báo hợp nhất (z-score TSR20, ONI trễ 4 quý) hay giữ một op đơn giản?
 
 ## 7. Quyết định (agent cấu hình, 10/12/2026) — scripts/cycle_configs/rubber.py
-- Chế độ `cycle`; op view "Trồng & khai thác mủ" = TSR20 World Bank, g = yoy 3 tháng, lag 1, xác nhận 3 tháng, band_g 5%, band_d 3% (xác nhận 2 tháng + band 3% cho 19 sự kiện vì giá dao động ngắn; 3 tháng/5% cho 11 sự kiện). Pha là chu kỳ GIÁ hàng hóa.
+- Chế độ `cycle`; op view "Trồng & khai thác mủ" = TSR20 World Bank, g = yoy 3 tháng, lag 1, xác nhận 3 tháng, band_g 5%, band_d 3% (bản chạy hiện hành confirm=3, band 5%/3% cho 9 sự kiện; phương án thử xác nhận 2 tháng + band 3% cho 19 sự kiện và 3 tháng/5% cho 11 sự kiện là số của bản nghiên cứu ban đầu, không còn là cấu hình chạy). Pha là chu kỳ GIÁ hàng hóa.
 - 2 view: `all` = Trồng & khai thác mủ (nhóm group+upstream, 10 mã giá); `tire` = Lốp xe (DRC, CSM, SRC) `no_phase=true`: NR là chi phí, tương quan yếu, cầu lốp TQ chỉ từ 2022.
 - GVR hợp nhất PHR/DPR/TRC/HRC/BRR/RTB: builder loại công ty con khỏi tổng hợp BCTC (còn GVR + DRI, TNC, DRG); rổ giá gồm mọi mã. GVR chiếm ~98% đóng góp LNST yoy 2026Q3 (top_share), nên đọc kèm biên gộp.
 - 8 chỉ báo: tsr20, export_uv (proxy), export_qty, oni, cn_import (view mủ); tsr20_cost, brent (chiều ngược, target_directions), cn_tire_export (view lốp). Không đưa: SHFE (từ 2023), ARBC, cn_cv_sales, DPR tháng, wb_rss3 (trùng TSR20), cn_tire_output (thiếu T1-T2).

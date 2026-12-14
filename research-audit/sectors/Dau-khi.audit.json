@@ -1,0 +1,2724 @@
+{
+ "page": "Dau-khi",
+ "cycle_key": "oil",
+ "audited_at": "2026-12-10",
+ "worktree": "wt-research-audit",
+ "charts": [
+  {
+   "id": "oc-eco",
+   "tab": "mt1",
+   "sub_tab": "map",
+   "title": "Chuỗi giá trị và hệ sinh thái ngành (sơ đồ)",
+   "series": [],
+   "unit": "",
+   "freq": "tĩnh",
+   "history": "-",
+   "derived": null,
+   "data_source": "app/oil-chain.js, index.html:239",
+   "file": null,
+   "economic_meaning": "Mắt xích dòng dầu/khí/dịch vụ/vận tải gắn mã niêm yết",
+   "investment_question": "Mỗi mã nằm ở khâu nào của chuỗi",
+   "signal_type": "structural"
+  },
+  {
+   "id": "oc-life",
+   "tab": "mt1",
+   "sub_tab": "map",
+   "title": "Vòng đời dự án dầu khí và vị trí doanh nghiệp (sơ đồ)",
+   "series": [],
+   "unit": "",
+   "freq": "tĩnh",
+   "history": "-",
+   "derived": null,
+   "data_source": "app/oil-chain.js, index.html:244",
+   "file": null,
+   "economic_meaning": "Thăm dò -> phát triển -> khai thác -> hủy mỏ, mã nào hưởng ở pha nào",
+   "investment_question": "Giá dầu tác động tới mã nào ở thời điểm nào",
+   "signal_type": "structural"
+  },
+  {
+   "id": "of-mt1-gasmap",
+   "tab": "mt1",
+   "sub_tab": "gasmap",
+   "title": "Bản đồ hệ thống cung cấp khí + so sánh các tuyến ống theo bể",
+   "series": [
+    "mỏ",
+    "ống",
+    "nhà máy xử lý",
+    "kho LNG"
+   ],
+   "unit": "tr. m3/ngày",
+   "freq": "tĩnh",
+   "history": "hiện trạng",
+   "derived": null,
+   "data_source": "app/gas-map.js, data/oil-gas.json?",
+   "file": null,
+   "economic_meaning": "Hạ tầng khí quyết định ai bán được khí cho ai",
+   "investment_question": "Nguồn khí mới đi vào hệ thống nào",
+   "signal_type": "structural"
+  },
+  {
+   "id": "of-mt1-oilmap",
+   "tab": "mt1",
+   "sub_tab": "oilmap",
+   "title": "Bản đồ hệ thống cung cấp dầu (mỏ-FPSO-lọc dầu-kho cảng)",
+   "series": [],
+   "unit": "",
+   "freq": "tĩnh",
+   "history": "hiện trạng",
+   "derived": null,
+   "data_source": "app/oil-map.js, data/oil/oil-system.json",
+   "file": null,
+   "economic_meaning": "Dòng dầu thô VN",
+   "investment_question": "Công suất/nghẽn ở khâu nào",
+   "signal_type": "structural"
+  },
+  {
+   "id": "ol3 (Triển vọng 3 biến)",
+   "tab": "mt1",
+   "sub_tab": "outlook",
+   "title": "Ba biến quyết định các quý tới: giá dầu/cân đối, crack/bán lẻ, đầu tư thượng nguồn/LNG",
+   "series": [
+    "Brent",
+    "WTI kỳ hạn xa",
+    "EIA STEO balance 2026-27",
+    "crack SG",
+    "giá bán lẻ",
+    "JKM"
+   ],
+   "unit": "nhiều",
+   "freq": "ngày/năm",
+   "history": "điểm mới nhất",
+   "derived": null,
+   "data_source": "oil-frame.js:1047 outlook(); SECTOR_DAILY",
+   "file": null,
+   "economic_meaning": "Số động + câu \"Hàm ý\" gõ cứng",
+   "investment_question": "Hàm ý cho BSR/PLX/OIL/PVD/PVS/GAS",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "up-projects",
+   "tab": "mt2",
+   "sub_tab": "upstream",
+   "title": "Tiến độ các dự án dầu khí mới (timeline)",
+   "series": [
+    "dự án",
+    "mốc dòng đầu tiên"
+   ],
+   "unit": "mốc",
+   "freq": "sự kiện",
+   "history": "2024-2030",
+   "derived": null,
+   "data_source": "oil-upstream.js; data/oil-projects.js",
+   "file": "data/oil-projects.json",
+   "economic_meaning": "Nguồn cung nội địa tương lai, backlog PVS/PVD",
+   "investment_question": "Khi nào có dòng dầu/khí mới",
+   "signal_type": "leading"
+  },
+  {
+   "id": "up-oil",
+   "tab": "mt2",
+   "sub_tab": "upstream",
+   "title": "Sản lượng khai thác dầu thô VN (Tháng/Quý/Năm/YTD/TTM/Mùa vụ, YoY)",
+   "series": [
+    "dầu thô"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "tháng",
+   "history": "2015-07 -> 2026-11",
+   "derived": "YoY, TTM, YTD",
+   "data_source": "oil-output.js:212",
+   "file": "data/oil-output.json (monthly[1])",
+   "economic_meaning": "Khối lượng thượng nguồn nội địa",
+   "investment_question": "Sản lượng đang tăng/giảm",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "up-gas",
+   "tab": "mt2",
+   "sub_tab": "upstream",
+   "title": "Sản lượng khai thác khí tự nhiên VN",
+   "series": [
+    "khí"
+   ],
+   "unit": "triệu m3",
+   "freq": "tháng",
+   "history": "2015-07 -> 2026-11",
+   "derived": "YoY, TTM",
+   "data_source": "oil-output.js:212",
+   "file": "data/oil-output.json (monthly[2])",
+   "economic_meaning": "Khí cấp cho GAS/điện",
+   "investment_question": "Nguồn khí nội địa có suy giảm",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "dau-khi-15 / chVnOutputM",
+   "tab": "mt2",
+   "sub_tab": "upstream (of-rest)",
+   "title": "Sản lượng khai thác dầu khí theo năm / theo tháng (thẻ cũ)",
+   "series": [
+    "dầu",
+    "khí"
+   ],
+   "unit": "nghìn tấn / tr. m3",
+   "freq": "năm/tháng",
+   "history": "2020-2026",
+   "derived": null,
+   "data_source": "oil-output.js:88,144; index.html:437",
+   "file": "data/oil-output.json",
+   "economic_meaning": "Như up-oil/up-gas",
+   "investment_question": "Thay bởi up-oil/up-gas",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "pvd-gantt",
+   "tab": "mt2",
+   "sub_tab": "upstream",
+   "title": "Lịch hợp đồng giàn khoan PVD",
+   "series": [
+    "giàn",
+    "khách hàng",
+    "thời hạn"
+   ],
+   "unit": "tháng",
+   "freq": "sự kiện",
+   "history": "hiện hành + 2025",
+   "derived": null,
+   "data_source": "pvd-rigs.js:446; data/pvd-rigs.js",
+   "file": "data/pvd-rigs.json",
+   "economic_meaning": "Backlog/giá thuê giàn PVD",
+   "investment_question": "Giàn PVD có kín hợp đồng không",
+   "signal_type": "leading"
+  },
+  {
+   "id": "pvd-cover",
+   "tab": "mt2",
+   "sub_tab": "upstream",
+   "title": "Tỷ lệ công suất đã có hợp đồng (PVD)",
+   "series": [
+    "cover %"
+   ],
+   "unit": "%",
+   "freq": "tháng",
+   "history": "theo lịch",
+   "derived": null,
+   "data_source": "pvd-rigs.js:446",
+   "file": "data/pvd-rigs.json",
+   "economic_meaning": "Utilization/forward cover",
+   "investment_question": "Doanh thu PVD 4-8 quý tới",
+   "signal_type": "leading"
+  },
+  {
+   "id": "rig-supply",
+   "tab": "mt2",
+   "sub_tab": "upstream",
+   "title": "Thị trường giàn khoan thế giới: cung (committed/marketed/cold-stacked rigs)",
+   "series": [
+    "committed_rigs",
+    "marketed_available_rigs",
+    "cold_stacked_rigs"
+   ],
+   "unit": "giàn",
+   "freq": "tháng",
+   "history": "nhiều năm",
+   "derived": null,
+   "data_source": "pvd-rigs.js:214,394; data/offshore-rigs.js",
+   "file": "data/offshore-rigs.json",
+   "economic_meaning": "Cung giàn offshore",
+   "investment_question": "Thị trường thắt/lỏng",
+   "signal_type": "leading"
+  },
+  {
+   "id": "rig-perf",
+   "tab": "mt2",
+   "sub_tab": "upstream",
+   "title": "Giá thuê & hiệu suất: S&P, Westwood, PVD bình quân 2025 (mkt, sp, fix, pvd25...)",
+   "series": [
+    "day rate"
+   ],
+   "unit": "USD/ngày",
+   "freq": "tháng/năm",
+   "history": "rời rạc",
+   "derived": null,
+   "data_source": "pvd-rigs.js:260-269, 315, 360",
+   "file": "data/pvd-rigs.json, offshore-rigs.json",
+   "economic_meaning": "Giá thuê giàn (đọc từ biểu đồ PSI/Bloomberg - proxy)",
+   "investment_question": "Giá thuê giàn tăng/giảm",
+   "signal_type": "leading"
+  },
+  {
+   "id": "up-export",
+   "tab": "mt2",
+   "sub_tab": "upstream",
+   "title": "Xuất khẩu dầu thô Việt Nam",
+   "series": [
+    "lượng",
+    "đơn giá"
+   ],
+   "unit": "nghìn tấn, USD/tấn",
+   "freq": "tháng",
+   "history": "theo Hải quan",
+   "derived": null,
+   "data_source": "oil-upstream.js:173; data/oil-crude-export.json",
+   "file": "data/oil-crude-export.json",
+   "economic_meaning": "Đầu ra dầu thô PVN",
+   "investment_question": "Giá/lượng bán dầu thô VN",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chTrCrudeExp",
+   "tab": "mt2",
+   "sub_tab": "upstream (sup)",
+   "title": "Xuất khẩu dầu thô theo nước nhập khẩu",
+   "series": [
+    "theo nước"
+   ],
+   "unit": "tấn/USD",
+   "freq": "tháng/năm",
+   "history": "UN Comtrade/Hải quan",
+   "derived": null,
+   "data_source": "oil-trade.js:81; data/oil-trade.json",
+   "file": "data/oil-trade.json",
+   "economic_meaning": "Thị trường đầu ra",
+   "investment_question": "Phụ thuộc thị trường nào",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chGasLanded",
+   "tab": "mt2",
+   "sub_tab": "gas",
+   "title": "Khí ẩm nội địa vào bờ và LNG nhập khẩu của PV GAS",
+   "series": [
+    "khí ẩm vào bờ",
+    "LNG nhập"
+   ],
+   "unit": "tr. m3 / tấn (hai chuỗi không cộng)",
+   "freq": "năm",
+   "history": "2021-2026",
+   "derived": null,
+   "data_source": "gas-lng.js:23",
+   "file": "data/oil-gas.json",
+   "economic_meaning": "Nguồn khí của GAS",
+   "investment_question": "Cơ cấu khí nội địa/LNG",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chGasPm3",
+   "tab": "mt2",
+   "sub_tab": "gas",
+   "title": "PM3 CAA: lưu lượng khí xuất bán theo quý",
+   "series": [
+    "lưu lượng"
+   ],
+   "unit": "tr. m3",
+   "freq": "quý",
+   "history": "-",
+   "derived": null,
+   "data_source": "gas-lng.js:50",
+   "file": "data/oil-gas.json",
+   "economic_meaning": "Nguồn khí Cà Mau/Malaysia",
+   "investment_question": "Nguồn PM3 giữ hay suy giảm",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chGasBench",
+   "tab": "mt2",
+   "sub_tab": "gas",
+   "title": "Giá LNG châu Á và các benchmark khí (JKM, LNG Nhật, TTF, Henry Hub; thêm chênh lệch/YoY, tháng/quý)",
+   "series": [
+    "JKM",
+    "LNG Nhật (WB)",
+    "TTF",
+    "Henry Hub"
+   ],
+   "unit": "USD/MMBtu",
+   "freq": "tháng",
+   "history": "2019->nay",
+   "derived": null,
+   "data_source": "gas-lng.js:84; SECTOR_DAILY.lng_jkm; data/oil-gas.json wb.series",
+   "file": "data/oil-gas.json, data/daily-data.js",
+   "economic_meaning": "Giá khí quốc tế neo giá bán khí GAS (trễ)",
+   "investment_question": "LNG nhập đắt hay rẻ",
+   "signal_type": "leading/lagging"
+  },
+  {
+   "id": "chTrLng",
+   "tab": "mt2",
+   "sub_tab": "gas",
+   "title": "LNG nhập khẩu VN theo nước xuất khẩu (HS 271111)",
+   "series": [
+    "theo nước"
+   ],
+   "unit": "tấn/USD",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-trade.js:137",
+   "file": "data/oil-trade.json",
+   "economic_meaning": "Nguồn LNG",
+   "investment_question": "LNG VN nhập từ đâu",
+   "signal_type": "structural"
+  },
+  {
+   "id": "of-ops-thivai",
+   "tab": "mt2",
+   "sub_tab": "gas",
+   "title": "Kho LNG Thị Vải: công suất mở rộng",
+   "series": [
+    "công suất"
+   ],
+   "unit": "triệu tấn/năm",
+   "freq": "sự kiện",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-frame.js gasTimeline()",
+   "file": null,
+   "economic_meaning": "Hạ tầng LNG",
+   "investment_question": "Kho đang mở rộng đến đâu",
+   "signal_type": "structural"
+  },
+  {
+   "id": "go-kpi-demand / chGoPower",
+   "tab": "mt2",
+   "sub_tab": "gas",
+   "title": "Điện khí theo tháng theo nhà máy (PGV, POW) + hệ số huy động",
+   "series": [
+    "6 nhà máy"
+   ],
+   "unit": "tr. kWh",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "gas-output.js:45; data/power-corp-output.js",
+   "file": "data/power-corp-output.json",
+   "economic_meaning": "Cầu khí cho phát điện",
+   "investment_question": "Nhu cầu khí tăng/giảm",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chLpgImp / chTrGasImp / chTrGasHs",
+   "tab": "mt2",
+   "sub_tab": "gas",
+   "title": "Nhập khẩu LPG, LNG (Hải quan; HS 2711 theo propan/butan/LNG)",
+   "series": [
+    "lượng",
+    "giá trị"
+   ],
+   "unit": "tấn",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "gas-lng.js:118; oil-trade.js:100,109",
+   "file": "data/oil-trade.json, data/oil-gas.json",
+   "economic_meaning": "Cầu LPG",
+   "investment_question": "Nhập khẩu khí hóa lỏng tăng/giảm",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chGoFin",
+   "tab": "mt2",
+   "sub_tab": "gas",
+   "title": "GAS: doanh thu, lợi nhuận gộp, LNST mẹ, biên (một thẻ có bộ lọc)",
+   "series": [
+    "revenue",
+    "gross",
+    "npat_parent",
+    "biên"
+   ],
+   "unit": "tỷ đồng, %",
+   "freq": "quý",
+   "history": "2018Q1->2026Q3",
+   "derived": "margin, TTM",
+   "data_source": "gas-output.js:116-160; data/oil-financials.json",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Hiệu quả khâu khí",
+   "investment_question": "GAS lãi từ đâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "chGoBalance / chGoPrice / chGoMargin / chGoRes / chGoBridge",
+   "tab": "mt2",
+   "sub_tab": "gas (of-rest)",
+   "title": "Thẻ cũ: khí nội địa ĐNB & Phú Mỹ; giá năng lượng tham chiếu; biên GAS; phân rã LNST mẹ so cùng kỳ",
+   "series": [],
+   "unit": "",
+   "freq": "",
+   "history": "2020->nay",
+   "derived": null,
+   "data_source": "gas-output.js:73,88,129,169,184",
+   "file": "data/gas-supply.js, data/oil-financials.json",
+   "economic_meaning": "Cắt khỏi bố cục 07/12/2026, vẫn trong details ẩn",
+   "investment_question": "-",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "dau-khi-16/17",
+   "tab": "mt2",
+   "sub_tab": "gas (of-rest)",
+   "title": "Khí vào bờ + LNG (cột chồng); Vị trí PV GAS trong nền kinh tế",
+   "series": [
+    "chGasVol",
+    "chGasCustomer"
+   ],
+   "unit": "nhiều",
+   "freq": "năm",
+   "history": "2021-2026",
+   "derived": null,
+   "data_source": "index.html:446-469",
+   "file": null,
+   "economic_meaning": "Thẻ cũ",
+   "investment_question": "-",
+   "signal_type": "structural"
+  },
+  {
+   "id": "oc-supply",
+   "tab": "mt2",
+   "sub_tab": "crude",
+   "title": "Sản lượng dầu toàn cầu theo quốc gia (mức/Đóng góp YoY)",
+   "series": [
+    "top producers"
+   ],
+   "unit": "tr. thùng/ngày",
+   "freq": "tháng/năm",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-crude.js:167; SECTOR_DAILY.top_producers",
+   "file": "data/oil-crude.json",
+   "economic_meaning": "Cung",
+   "investment_question": "Nước nào kéo cung",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "dau-khi-12 / chSpare",
+   "tab": "mt2",
+   "sub_tab": "crude",
+   "title": "Dư địa công suất OPEC + gián đoạn ngoài kế hoạch",
+   "series": [
+    "capacity",
+    "outages"
+   ],
+   "unit": "tr. thùng/ngày",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "index.html:396; sector-runtime.js:103; SECTOR_DAILY.opec_capacity (EIA STEO)",
+   "file": "data/daily-data.js",
+   "economic_meaning": "Đệm cung",
+   "investment_question": "Còn bao nhiêu dự phòng",
+   "signal_type": "leading"
+  },
+  {
+   "id": "oc-us",
+   "tab": "mt2",
+   "sub_tab": "crude",
+   "title": "Sản lượng dầu thô Mỹ và số giàn khoan dầu Mỹ",
+   "series": [
+    "production (WCRFPUS2)",
+    "rigs (Baker Hughes)"
+   ],
+   "unit": "tr. thùng/ngày, giàn",
+   "freq": "tuần/tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-crude.js:185; data/oil-crude.json rigs.records",
+   "file": "data/oil-crude.json",
+   "economic_meaning": "Cung đá phiến, capex thượng nguồn",
+   "investment_question": "Mỹ tăng/giảm cung",
+   "signal_type": "leading"
+  },
+  {
+   "id": "oc-demand / chJdDemand",
+   "tab": "mt2",
+   "sub_tab": "crude",
+   "title": "Nhu cầu dầu toàn cầu theo khu vực; nhu cầu sản phẩm theo nước (JODI)",
+   "series": [
+    "khu vực"
+   ],
+   "unit": "tr. thùng/ngày",
+   "freq": "tháng/năm",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-crude.js:176; oil-jodi.js:206",
+   "file": "data/oil-crude.json, data/oil-jodi.json",
+   "economic_meaning": "Cầu",
+   "investment_question": "Cầu tăng giảm ở đâu",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "oc-balance",
+   "tab": "mt2",
+   "sub_tab": "crude",
+   "title": "Cân bằng cung - cầu dầu toàn cầu (tháng/quý/năm, 2022-2027E)",
+   "series": [
+    "supply",
+    "demand",
+    "balance"
+   ],
+   "unit": "tr. thùng/ngày",
+   "freq": "năm",
+   "history": "2022-2027E",
+   "derived": "balance = supply - demand; ước tính gắn estimate",
+   "data_source": "oil-crude.js:224; SECTOR_DAILY.world_balance",
+   "file": "data/daily-data.js",
+   "economic_meaning": "Dư/thiếu cung; 2026E -0.55, 2027E +3.80 (EIA STEO 2026-12)",
+   "investment_question": "Giá dầu hướng tới đâu",
+   "signal_type": "leading"
+  },
+  {
+   "id": "oc-revision",
+   "tab": "mt2",
+   "sub_tab": "crude",
+   "title": "EIA sửa dự báo qua các bản STEO",
+   "series": [
+    "STEO"
+   ],
+   "unit": "tr. thùng/ngày, USD",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-crude.js:245",
+   "file": "data/oil-crude.json",
+   "economic_meaning": "Hướng sửa dự báo",
+   "investment_question": "EIA nâng/hạ kỳ vọng",
+   "signal_type": "leading"
+  },
+  {
+   "id": "oc-stocks",
+   "tab": "mt2",
+   "sub_tab": "crude",
+   "title": "Tồn kho dầu thô thương mại Mỹ",
+   "series": [
+    "crude_stock"
+   ],
+   "unit": "tr. thùng",
+   "freq": "tuần",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-crude.js:266; SECTOR_DAILY.crude_stock",
+   "file": "data/daily-data.js",
+   "economic_meaning": "Inventory",
+   "investment_question": "Tích lũy hay rút",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "oc-spr",
+   "tab": "mt2",
+   "sub_tab": "crude",
+   "title": "SPR và Cushing",
+   "series": [
+    "SPR",
+    "Cushing"
+   ],
+   "unit": "tr. thùng",
+   "freq": "tuần",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-crude.js:299",
+   "file": "data/daily-data.js",
+   "economic_meaning": "Đệm chính sách/đầu mối giao hàng",
+   "investment_question": "Cushing thắt chặt không",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chJdStocks",
+   "tab": "mt2",
+   "sub_tab": "crude",
+   "title": "Tồn kho dầu thô và sản phẩm cuối tháng tại các nước lớn (JODI)",
+   "series": [
+    "Nhật, Hàn, Ấn, châu Âu"
+   ],
+   "unit": "nghìn thùng",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-jodi.js:250",
+   "file": "data/oil-jodi.json",
+   "economic_meaning": "Inventory châu Á",
+   "investment_question": "Tồn kho châu Á",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "oc-price",
+   "tab": "mt2",
+   "sub_tab": "crude",
+   "title": "Giá dầu Brent và WTI (+ so với năm)",
+   "series": [
+    "Brent (EIA ngày)",
+    "WTI"
+   ],
+   "unit": "USD/thùng",
+   "freq": "ngày->tháng/năm",
+   "history": "2010->2026-12-08",
+   "derived": "bình quân tháng/năm",
+   "data_source": "oil-crude.js:326; SECTOR_DAILY.brent",
+   "file": "data/daily-data.js",
+   "economic_meaning": "Giá dầu",
+   "investment_question": "Giá ở đâu",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "dau-khi-11 / oc-spreads",
+   "tab": "mt2",
+   "sub_tab": "crude",
+   "title": "Đường cong WTI kỳ hạn; chênh lệch WTI gần-xa",
+   "series": [
+    "wti_curve"
+   ],
+   "unit": "USD/thùng",
+   "freq": "ngày",
+   "history": "snapshot",
+   "derived": null,
+   "data_source": "oil-crude.js:377; SECTOR_DAILY.wti_curve (Yahoo)",
+   "file": "data/daily-data.js",
+   "economic_meaning": "Kỳ vọng thị trường (2028-06 = 68.9 ngày 08/12/2026)",
+   "investment_question": "Backwardation = tạm thời?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "oc-cot",
+   "tab": "mt2",
+   "sub_tab": "crude",
+   "title": "Vị thế managed money hợp đồng WTI (CFTC)",
+   "series": [
+    "net long"
+   ],
+   "unit": "nghìn hợp đồng",
+   "freq": "tuần",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-crude.js:356",
+   "file": "data/daily-data.js",
+   "economic_meaning": "Đông đúc đầu cơ",
+   "investment_question": "Đầu cơ đông không",
+   "signal_type": "risk"
+  },
+  {
+   "id": "chBrent24 / chBrentYear / chBrentWti",
+   "tab": "mt2",
+   "sub_tab": "crude (of-rest)",
+   "title": "Brent 24 tháng; Brent bình quân năm 2010-2026; Brent so WTI (thẻ cũ; runtime ghi đè từ SECTOR_DAILY)",
+   "series": [
+    "Brent"
+   ],
+   "unit": "USD/thùng",
+   "freq": "tháng/năm",
+   "history": "-",
+   "derived": null,
+   "data_source": "sector-runtime.js:70-87; index.html:1175 (mảng cứng brent24)",
+   "file": null,
+   "economic_meaning": "Giá dầu",
+   "investment_question": "-",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chRfImport",
+   "tab": "mt2",
+   "sub_tab": "refining",
+   "title": "Nhập khẩu dầu thô cho lọc dầu (khối lượng/giá trị/đơn giá/YoY/TTM)",
+   "series": [
+    "vol",
+    "val",
+    "price"
+   ],
+   "unit": "nghìn tấn, tr. USD, USD/tấn",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-refinery.js:111; data/oil-trade.json",
+   "file": "data/oil-trade.json",
+   "economic_meaning": "Nguyên liệu",
+   "investment_question": "Nhập tăng/giảm",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chTrCrudeImp",
+   "tab": "mt2",
+   "sub_tab": "refining",
+   "title": "Nhập khẩu dầu thô theo nước xuất xứ",
+   "series": [
+    "theo nước"
+   ],
+   "unit": "tấn",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-trade.js:86",
+   "file": "data/oil-trade.json",
+   "economic_meaning": "Nguồn dầu thô",
+   "investment_question": "Rủi ro nguồn",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chRfBrentDubai",
+   "tab": "mt2",
+   "sub_tab": "refining",
+   "title": "Chênh lệch giá dầu thô Brent - Dubai (giá/chênh lệch/so lịch sử)",
+   "series": [
+    "Brent (Pink Sheet)",
+    "Dubai (Pink Sheet)"
+   ],
+   "unit": "USD/thùng",
+   "freq": "tháng",
+   "history": "2015->2026-11",
+   "derived": "Brent - Dubai",
+   "data_source": "oil-refinery.js:139; data/oil/refinery/refinery_crude_benchmarks.json",
+   "file": "data/oil/refinery/refinery_crude_benchmarks.json",
+   "economic_meaning": "Chi phí nguyên liệu BSR",
+   "investment_question": "Dầu thô Dubai có đắt lên so Brent",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "rf-assets",
+   "tab": "mt2",
+   "sub_tab": "refining",
+   "title": "Dung Quất và Nghi Sơn: công suất thiết kế và mức vận hành",
+   "series": [
+    "công suất",
+    "vận hành"
+   ],
+   "unit": "nghìn thùng/ngày",
+   "freq": "năm",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-refinery.js:170; refinery_master.json",
+   "file": "data/oil/refinery/refinery_master.json",
+   "economic_meaning": "Utilization",
+   "investment_question": "Lọc dầu chạy bao nhiêu % công suất",
+   "signal_type": "structural"
+  },
+  {
+   "id": "rf-outage",
+   "tab": "mt2",
+   "sub_tab": "refining",
+   "title": "Lịch bảo dưỡng tổng thể: kế hoạch và thực tế",
+   "series": [
+    "outage"
+   ],
+   "unit": "ngày",
+   "freq": "sự kiện",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-refinery.js:260",
+   "file": "data/oil/refinery/refinery_outages.json",
+   "economic_meaning": "Sản lượng bị gián đoạn",
+   "investment_question": "Khi nào dừng nhà máy",
+   "signal_type": "risk"
+  },
+  {
+   "id": "rf-expansion",
+   "tab": "mt2",
+   "sub_tab": "refining",
+   "title": "Dự án nâng cấp mở rộng Dung Quất (timeline)",
+   "series": [
+    "dự án"
+   ],
+   "unit": "",
+   "freq": "sự kiện",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-refinery.js:279",
+   "file": "data/oil/refinery/dung_quat_expansion_timeline.json",
+   "economic_meaning": "Capex BSR",
+   "investment_question": "Công suất tăng khi nào",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chRfVnOutput",
+   "tab": "mt2",
+   "sub_tab": "refining",
+   "title": "Sản lượng xăng dầu sản xuất trong nước (NSO)",
+   "series": [
+    "fuel_output"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "tháng",
+   "history": "2019-01->2026-11",
+   "derived": null,
+   "data_source": "oil-refinery.js:289",
+   "file": "data/oil/refinery/refinery_vn_output.json",
+   "economic_meaning": "Khối lượng hạ nguồn",
+   "investment_question": "Sản xuất tăng/giảm",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chRfStock",
+   "tab": "mt2",
+   "sub_tab": "refining",
+   "title": "Tồn kho sản phẩm lọc dầu Mỹ (xăng, distillate, jet, FO cặn): theo mùa/so TB 5 năm/YoY",
+   "series": [
+    "gasoline_stock",
+    "distillate_stock",
+    "jet",
+    "resid"
+   ],
+   "unit": "tr. thùng",
+   "freq": "tuần",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-refinery.js:377; SECTOR_DAILY + refinery_us_product_stocks.json",
+   "file": "data/daily-data.js, data/oil/refinery/refinery_us_product_stocks.json",
+   "economic_meaning": "Inventory sản phẩm (thắt chặt = crack cao)",
+   "investment_question": "Tồn kho sản phẩm thắt chặt",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chRfCrack",
+   "tab": "mt2",
+   "sub_tab": "refining",
+   "title": "Crack spread Singapore (gasoil 0,001%S, RON 92, RON 95, Jet, FO; Mỹ: ULSD, xăng, 3-2-1; so sánh)",
+   "series": [
+    "gasoil_001 - Dubai",
+    "RON92 - Dubai",
+    "USGC - Brent"
+   ],
+   "unit": "USD/thùng",
+   "freq": "ngày/tháng/quý/năm",
+   "history": "2015->2026-12-03",
+   "derived": "sản phẩm - Dubai cùng ngày, KHÔNG bình quân giữa sản phẩm",
+   "data_source": "oil-refinery.js:326,47-48; refinery_crack_spreads.json",
+   "file": "data/oil/refinery/refinery_crack_spreads.json",
+   "economic_meaning": "Biên lọc dầu tham chiếu (proxy BSR)",
+   "investment_question": "Crack nới/thu",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chRfProduct",
+   "tab": "mt2",
+   "sub_tab": "refining",
+   "title": "Doanh thu và biên gộp theo sản phẩm BSR",
+   "series": [
+    "product segments"
+   ],
+   "unit": "tỷ đồng, %",
+   "freq": "năm/quý",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-refinery.js:494",
+   "file": "data/oil/refinery/bsr_product_segments.json, refinery_product_profitability.json",
+   "economic_meaning": "Cơ cấu sản phẩm BSR",
+   "investment_question": "Sản phẩm nào đóng góp",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "chRfMargin",
+   "tab": "mt2",
+   "sub_tab": "refining",
+   "title": "Biên gộp BSR so crack spread",
+   "series": [
+    "gm BSR",
+    "crack"
+   ],
+   "unit": "%, USD/thùng",
+   "freq": "năm/quý",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-refinery.js:417",
+   "file": "data/oil/refinery/refinery_product_profitability.json",
+   "economic_meaning": "Crack -> biên thực",
+   "investment_question": "Crack chuyển thành biên ra sao",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "chRfInvBsr",
+   "tab": "mt2",
+   "sub_tab": "refining",
+   "title": "Hàng tồn kho BSR và số ngày tồn kho",
+   "series": [
+    "inventory",
+    "DIO"
+   ],
+   "unit": "tỷ đồng, ngày",
+   "freq": "quý",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-refinery.js:452",
+   "file": "data/oil/refinery/bsr_inventory_breakdown.json",
+   "economic_meaning": "Lãi/lỗ tồn kho",
+   "investment_question": "Rủi ro lỗ tồn kho khi giá giảm",
+   "signal_type": "risk"
+  },
+  {
+   "id": "chCrack / chSingaporeCrack / chMoit / dau-khi-18",
+   "tab": "mt2",
+   "sub_tab": "refining (of-rest)",
+   "title": "Thẻ cũ: crack Mỹ 24 tháng (mảng cứng ckD/ckG/ck321), crack SG gasoil 10ppm + RON92, giá sản phẩm proxy, cân đối 70% nhu cầu",
+   "series": [
+    "ckD",
+    "ckG",
+    "ck321"
+   ],
+   "unit": "USD/thùng",
+   "freq": "tháng",
+   "history": "24 tháng",
+   "derived": null,
+   "data_source": "index.html:1188-1192; sector-runtime.js:88-100",
+   "file": null,
+   "economic_meaning": "Bị thay bởi chRfCrack; ghi đè runtime",
+   "investment_question": "-",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "fuel-supply-card",
+   "tab": "mt2",
+   "sub_tab": "retail",
+   "title": "Cân đối nguồn cung xăng dầu VN (sản xuất + nhập - xuất)",
+   "series": [
+    "prod",
+    "imp",
+    "exp",
+    "net"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "tháng",
+   "history": "2019->2026-11",
+   "derived": null,
+   "data_source": "fuel-tracker.js:146; data/fuel-tracker.json",
+   "file": "data/fuel-tracker.json",
+   "economic_meaning": "Nguồn cung ròng (proxy cầu)",
+   "investment_question": "Nguồn cung nội/nhập",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "fuel-impx-card",
+   "tab": "mt2",
+   "sub_tab": "retail",
+   "title": "Nhập khẩu xăng dầu thành phẩm: lượng và đơn giá",
+   "series": [
+    "lượng",
+    "USD/tấn"
+   ],
+   "unit": "nghìn tấn, USD/tấn",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "fuel-tracker.js:93",
+   "file": "data/fuel-tracker.json",
+   "economic_meaning": "Nhập khẩu",
+   "investment_question": "Phụ thuộc nhập",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chTrFuelImp",
+   "tab": "mt2",
+   "sub_tab": "retail",
+   "title": "Xăng dầu nhập khẩu theo nước",
+   "series": [
+    "theo nước"
+   ],
+   "unit": "tấn",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-trade.js:93",
+   "file": "data/oil-trade.json",
+   "economic_meaning": "Nguồn nhập",
+   "investment_question": "-",
+   "signal_type": "structural"
+  },
+  {
+   "id": "fuel-bal-card",
+   "tab": "mt2",
+   "sub_tab": "retail",
+   "title": "Tiêu thụ và tổng nguồn xăng dầu theo Bộ Công Thương",
+   "series": [
+    "consumption",
+    "supply"
+   ],
+   "unit": "tr. m3/tấn",
+   "freq": "năm",
+   "history": "-",
+   "derived": null,
+   "data_source": "fuel-tracker.js:243",
+   "file": "data/fuel-tracker.json",
+   "economic_meaning": "Tiêu thụ thực",
+   "investment_question": "Nhu cầu nội địa",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "fuel-demand-card",
+   "tab": "mt2",
+   "sub_tab": "retail",
+   "title": "Chỉ báo nhu cầu nhiên liệu: vận tải và sản xuất",
+   "series": [
+    "IIP, vận tải"
+   ],
+   "unit": "chỉ số",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "fuel-tracker.js:188",
+   "file": "data/fuel-tracker.json",
+   "economic_meaning": "Cầu phái sinh",
+   "investment_question": "Cầu nhiên liệu tăng?",
+   "signal_type": "leading"
+  },
+  {
+   "id": "fuel-vol-card / fuel-mix-card",
+   "tab": "mt2",
+   "sub_tab": "retail",
+   "title": "Sản lượng bán PLX, OIL; cơ cấu bán lẻ",
+   "series": [
+    "PLX",
+    "OIL"
+   ],
+   "unit": "tr. m3",
+   "freq": "năm",
+   "history": "-",
+   "derived": null,
+   "data_source": "fuel-tracker.js:270,285",
+   "file": "data/fuel-tracker.json",
+   "economic_meaning": "Thị phần/volume",
+   "investment_question": "Volume phân phối",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "fuel-store-card / fuel-net-card",
+   "tab": "mt2",
+   "sub_tab": "retail",
+   "title": "Mạng lưới cửa hàng PVOIL; tăng ròng",
+   "series": [
+    "cửa hàng"
+   ],
+   "unit": "cửa hàng",
+   "freq": "kỳ",
+   "history": "-",
+   "derived": null,
+   "data_source": "fuel-tracker.js:320,340",
+   "file": "data/fuel-tracker.json",
+   "economic_meaning": "Mở rộng mạng lưới",
+   "investment_question": "-",
+   "signal_type": "structural"
+  },
+  {
+   "id": "fuel-world-card",
+   "tab": "mt2",
+   "sub_tab": "retail",
+   "title": "Giá xăng dầu thế giới theo kỳ điều hành (MOIT)",
+   "series": [
+    "giá TG"
+   ],
+   "unit": "USD/thùng",
+   "freq": "kỳ điều hành",
+   "history": "-",
+   "derived": null,
+   "data_source": "fuel-tracker.js:361",
+   "file": "data/fuel-tracker.json",
+   "economic_meaning": "Giá cơ sở",
+   "investment_question": "-",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "fuel-retail-card / chRetailFuel / chRetailFuelMini / chRetailYear",
+   "tab": "mt2+mt4",
+   "sub_tab": "retail / price",
+   "title": "Giá bán lẻ xăng dầu theo kỳ điều hành (E5, RON95, diesel Vùng 1); cuối năm 2016-2026",
+   "series": [
+    "e5",
+    "ron95",
+    "diesel"
+   ],
+   "unit": "đồng/lít",
+   "freq": "kỳ (~tuần)",
+   "history": "2016->2026-12-03",
+   "derived": null,
+   "data_source": "fuel-tracker.js:380; SECTOR_DAILY.retail_fuel; index.html:550-617",
+   "file": "data/daily-data.js, data/fuel-tracker.json",
+   "economic_meaning": "Giá điều hành",
+   "investment_question": "Giá bán lẻ tăng/giảm",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "fuel-margin-card",
+   "tab": "mt2",
+   "sub_tab": "retail",
+   "title": "Biên gộp Petrolimex và PVOIL",
+   "series": [
+    "gm"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "-",
+   "derived": null,
+   "data_source": "fuel-tracker.js:206",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Margin phân phối",
+   "investment_question": "Biên đỡ hay mỏng",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "fuel-bogbal-card / fuel-bog-card",
+   "tab": "mt2",
+   "sub_tab": "retail",
+   "title": "Số dư và trích lập Quỹ bình ổn giá (PLX, OIL); thuế TTĐB",
+   "series": [
+    "BOG"
+   ],
+   "unit": "tỷ đồng, đồng/lít",
+   "freq": "quý",
+   "history": "-",
+   "derived": null,
+   "data_source": "fuel-tracker.js:229,399",
+   "file": "data/fuel-tracker.json",
+   "economic_meaning": "Chính sách giá",
+   "investment_question": "Quỹ BOG dư/âm",
+   "signal_type": "risk"
+  },
+  {
+   "id": "chJdCrudeExp",
+   "tab": "mt2",
+   "sub_tab": "flows",
+   "title": "Xuất khẩu dầu thô các nước xuất khẩu lớn (JODI)",
+   "series": [
+    "nước"
+   ],
+   "unit": "nghìn thùng/ngày",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-jodi.js:129",
+   "file": "data/oil-jodi.json",
+   "economic_meaning": "Cầu vận tải",
+   "investment_question": "Cầu tàu dầu thô",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chJdProdExp",
+   "tab": "mt2",
+   "sub_tab": "flows",
+   "title": "Xuất khẩu sản phẩm lọc dầu: châu Á, Trung Đông, Mỹ",
+   "series": [
+    "vùng"
+   ],
+   "unit": "nghìn thùng/ngày",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-jodi.js:148",
+   "file": "data/oil-jodi.json",
+   "economic_meaning": "Cầu tàu sản phẩm",
+   "investment_question": "-",
+   "signal_type": "leading"
+  },
+  {
+   "id": "chJdGasTrade / chJdLngImp / chJdCrudeImp / chJdShift",
+   "tab": "mt2",
+   "sub_tab": "flows+geo",
+   "title": "Thương mại LNG/LPG; nhập LNG theo thị trường; nhập dầu thô nước lớn; dịch chuyển tỷ trọng xuất khẩu",
+   "series": [
+    "nước"
+   ],
+   "unit": "tỷ trọng, nghìn thùng",
+   "freq": "tháng",
+   "history": "2 giai đoạn",
+   "derived": null,
+   "data_source": "oil-jodi.js:170,283,302,335",
+   "file": "data/oil-jodi.json",
+   "economic_meaning": "Dòng thương mại",
+   "investment_question": "-",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chTrVolume",
+   "tab": "mt2",
+   "sub_tab": "flows",
+   "title": "Khối lượng thương mại dầu khí liên quan VN",
+   "series": [
+    "xuất",
+    "nhập"
+   ],
+   "unit": "tấn",
+   "freq": "tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-trade.js:178",
+   "file": "data/oil-trade.json",
+   "economic_meaning": "Thương mại VN",
+   "investment_question": "-",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chFlFleet / chFlPvtFleet",
+   "tab": "mt2",
+   "sub_tab": "flows",
+   "title": "Đội tàu dầu thế giới (UNCTAD) và đội tàu PVT theo phân khúc",
+   "series": [
+    "DWT",
+    "số tàu",
+    "tuổi"
+   ],
+   "unit": "DWT",
+   "freq": "năm",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-shipping.js:102,141; data/oil-fleet.json, ship-fleet.js",
+   "file": "data/oil-fleet.json",
+   "economic_meaning": "Cung tàu",
+   "investment_question": "Cung tàu tăng nhanh?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "chFlTanker / chFlSegRates",
+   "tab": "mt2",
+   "sub_tab": "flows",
+   "title": "Cước tàu dầu Baltic BDTI/BCTI; cước theo phân khúc (TC 12T, TCE theo tuyến)",
+   "series": [
+    "BDTI",
+    "BCTI"
+   ],
+   "unit": "điểm, USD/ngày",
+   "freq": "ngày/tuần",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-shipping.js:25,69; data/shipping-daily-public-data.js",
+   "file": "data/shipping-daily-public-data.js",
+   "economic_meaning": "Cước = doanh thu PVT",
+   "investment_question": "Cước tăng hay giảm",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "chFlPvt",
+   "tab": "mt2",
+   "sub_tab": "flows",
+   "title": "PVT: KQKD theo quý và cước tàu dầu bình quân quý",
+   "series": [
+    "rev",
+    "gross",
+    "cước"
+   ],
+   "unit": "tỷ đồng, USD/ngày",
+   "freq": "quý",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-shipping.js:153",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Cước -> lợi nhuận PVT",
+   "investment_question": "Cước chuyển thành lãi ra sao",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dau-khi-37/40/41 (chHormuzM, chMiddleEastExports, chBabMandeb)",
+   "tab": "mt2",
+   "sub_tab": "flows (of-rest)",
+   "title": "Tàu dầu qua Hormuz; xuất khẩu dầu thô Trung Đông; Bab el-Mandeb (thẻ cũ)",
+   "series": [
+    "transit calls"
+   ],
+   "unit": "lượt",
+   "freq": "ngày/tháng",
+   "history": "-",
+   "derived": null,
+   "data_source": "index.html:326,756,764; SECTOR_DAILY.hormuz",
+   "file": "data/daily-data.js",
+   "economic_meaning": "Điểm nghẽn",
+   "investment_question": "-",
+   "signal_type": "risk"
+  },
+  {
+   "id": "geo-s1-* (map, cross, index-lines, deviation, shortfall, disrupt, transit, volume, route, tdev, ports-intl, ports-vn)",
+   "tab": "mt2",
+   "sub_tab": "geo",
+   "title": "Geopolitical Energy Monitor §1: điểm nghẽn hàng hải, lệch lưu lượng, đứt gãy, cảng quốc tế và VN",
+   "series": [
+    "transit calls",
+    "baseline"
+   ],
+   "unit": "lượt/ngày, chỉ số",
+   "freq": "ngày",
+   "history": "IMF PortWatch",
+   "derived": null,
+   "data_source": "geo-s1.js; data/geo-chokepoints.js, geo-ports.js, geo-flows.js",
+   "file": "data/geo-chokepoints.json, geo-ports.json",
+   "economic_meaning": "Rủi ro nguồn cung vật chất",
+   "investment_question": "Điểm nghẽn nào đang đứt",
+   "signal_type": "risk"
+  },
+  {
+   "id": "geo-s2-* (daily, season, dev, cum, cap, cappt, comp)",
+   "tab": "mt2",
+   "sub_tab": "geo",
+   "title": "Geo §2: lưu lượng theo ngày/mùa/lệch/tích lũy/công suất",
+   "series": [],
+   "unit": "lượt",
+   "freq": "ngày",
+   "history": "-",
+   "derived": null,
+   "data_source": "geo-s2.js",
+   "file": "data/geo-flows.json",
+   "economic_meaning": "Lưu lượng so mức cơ sở",
+   "investment_question": "-",
+   "signal_type": "risk"
+  },
+  {
+   "id": "geo-3-3 / 3-6 / 3-8",
+   "tab": "mt2",
+   "sub_tab": "geo",
+   "title": "Geo §3: chỉ số dầu thô vs LNG; dòng dầu qua điểm nghẽn; LNG exposure",
+   "series": [],
+   "unit": "chỉ số",
+   "freq": "ngày",
+   "history": "-",
+   "derived": null,
+   "data_source": "geo-s3.js",
+   "file": "data/geo-flows.json",
+   "economic_meaning": "Dầu vs LNG",
+   "investment_question": "-",
+   "signal_type": "risk"
+  },
+  {
+   "id": "geo-4-1 / 4-4 / 4-7 / 4-8",
+   "tab": "mt2",
+   "sub_tab": "geo",
+   "title": "Geo §4: heatmap hoạt động cảng xuất; Gulf vs bypass; Cape/Suez; công suất ống bypass",
+   "series": [],
+   "unit": "chỉ số",
+   "freq": "ngày",
+   "history": "-",
+   "derived": null,
+   "data_source": "geo-s4.js",
+   "file": "data/geo-ports.json",
+   "economic_meaning": "Chuyển tuyến",
+   "investment_question": "-",
+   "signal_type": "risk"
+  },
+  {
+   "id": "geo-s5-* / geo-s6-*",
+   "tab": "mt2",
+   "sub_tab": "geo",
+   "title": "Geo §5 (heatmap, tích lũy, 6a/6b) và §6 (BDTI/BCTI, chỉ số khí, cross, thương mại thực tế)",
+   "series": [],
+   "unit": "chỉ số",
+   "freq": "ngày",
+   "history": "-",
+   "derived": null,
+   "data_source": "geo-s5.js, geo-s6.js; data/geo-market.js, geo-security.js",
+   "file": "data/geo-market.json",
+   "economic_meaning": "Thị trường phản ứng",
+   "investment_question": "-",
+   "signal_type": "risk"
+  },
+  {
+   "id": "chPolicyPremium / chPolicyChange",
+   "tab": "mt4",
+   "sub_tab": "price",
+   "title": "Cơ chế điều hành giá xăng dầu (phụ phí, thay đổi)",
+   "series": [],
+   "unit": "đồng/lít",
+   "freq": "kỳ",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil-policy.js; data/oil-policy.json",
+   "file": "data/oil-policy.json",
+   "economic_meaning": "Cơ chế giá",
+   "investment_question": "Biên PLX/OIL theo chính sách",
+   "signal_type": "structural"
+  },
+  {
+   "id": "oil-legal charts (3)",
+   "tab": "mt4",
+   "sub_tab": "docs",
+   "title": "Mới duyệt/hiệu lực/đang trình 12 tháng; nhiệt điện LNG vs khí nội địa (3 chart oil-legal.js:149,165,181)",
+   "series": [],
+   "unit": "",
+   "freq": "sự kiện",
+   "history": "12 tháng",
+   "derived": null,
+   "data_source": "oil-legal.js",
+   "file": "data/oil-policy.json",
+   "economic_meaning": "Pháp lý",
+   "investment_question": "-",
+   "signal_type": "structural"
+  },
+  {
+   "id": "tx2 / gt timeline (thuế, E10, quy hoạch)",
+   "tab": "mt4",
+   "sub_tab": "tax/e10/plan",
+   "title": "Timeline thuế BVMT/GTGT, E10, Quy hoạch điện VIII",
+   "series": [],
+   "unit": "",
+   "freq": "sự kiện",
+   "history": "2026-2030",
+   "derived": null,
+   "data_source": "oil-frame.js channelDiagram/gasTimeline",
+   "file": null,
+   "economic_meaning": "Thuế bảo vệ môi trường 0 đồng + miễn GTGT hết 31/12/2026",
+   "investment_question": "Gia hạn thuế?",
+   "signal_type": "structural"
+  },
+  {
+   "id": "dk-fin-pnl",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Doanh thu và lợi nhuận theo khâu (Cột chồng; revenue/gross/EBITDA/EBIT/LNST)",
+   "series": [
+    "npat = LNST hợp nhất"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": "tổng theo nhóm, loại trùng mẹ-con",
+   "data_source": "oil-finance.js:149; data/oil-financials.json",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Kết quả KD theo khâu",
+   "investment_question": "Khâu nào tạo lợi nhuận",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-breadth",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Tăng trưởng LNST lan rộng hay tập trung (số DN tăng/giảm)",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-margin",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Biên lợi nhuận theo khâu",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-cost",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Cơ cấu chi phí trên 100 đồng doanh thu",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-capex",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "CAPEX theo khâu",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-intensity",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Cường độ đầu tư (CAPEX/khấu hao, CAPEX/DT)",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-cip",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "XDCB dở dang",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-funding",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "CAPEX tài trợ từ nguồn nào",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-recv",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Phải thu theo khâu",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-dso",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "DSO",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-conversion",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "CFO/EBITDA, CFO/LNST",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-inv",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Hàng tồn kho theo khâu",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-netcash",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Tiền ròng theo khâu",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-cashmix",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Tiền so tài sản, vốn chủ, vốn chiếm dụng",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-fininc",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Thu nhập tài chính vs lãi vay",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-fcf",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "FCF và cổ tức",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-levdist",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Số DN có tiền ròng / nợ vay ròng/EBITDA",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-returns",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "ROE, ROA, ROCE",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-dupont",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "DuPont ROE",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-roic-cycle",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "ROCE và chu kỳ vốn",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-map",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Bản đồ hiệu quả vốn (scatter)",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dk-fin-pool",
+   "tab": "mt14",
+   "sub_tab": "fin",
+   "title": "Vốn sử dụng vs lợi nhuận",
+   "series": [
+    "theo khâu"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "quý/TTM/năm",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-finance.js; data/oil-financials.json; industry-fin.js",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "Sức khỏe tài chính, vốn, tiền",
+   "investment_question": "Bảng cân đối/dòng tiền từng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "oil-listed (so sánh 12 DN theo kỳ)",
+   "tab": "mt14",
+   "sub_tab": "listed",
+   "title": "So sánh 12 doanh nghiệp theo kỳ: lõi chung + chỉ tiêu riêng từng khâu",
+   "series": [
+    "revenue",
+    "gross",
+    "npat_parent"
+   ],
+   "unit": "tỷ đồng, %",
+   "freq": "quý",
+   "history": "2018Q1->2026Q3",
+   "derived": null,
+   "data_source": "oil-listed.js; oil-listed-data.js:21 (npat_parent ưu tiên); company-trend.js (npat)",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "So sánh DN",
+   "investment_question": "DN nào tốt hơn cùng khâu",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "company-trend (ROE, CFO/LNST, cổ tức/LNST...)",
+   "tab": "mt14",
+   "sub_tab": "listed",
+   "title": "Xu hướng chỉ tiêu theo DN",
+   "series": [],
+   "unit": "%",
+   "freq": "quý/TTM",
+   "history": "-",
+   "derived": null,
+   "data_source": "company-trend.js:50-62 (npat hợp nhất)",
+   "file": "data/oil-financials.json",
+   "economic_meaning": "So sánh DN",
+   "investment_question": "-",
+   "signal_type": "lagging"
+  },
+  {
+   "id": "dau-khi-valuation-history",
+   "tab": "mt14",
+   "sub_tab": "valuation",
+   "title": "P/E, P/B từng mã theo tuần từ 2018 (bỏ <=0 và P/E>CAP)",
+   "series": [
+    "P/E",
+    "P/B"
+   ],
+   "unit": "lần",
+   "freq": "tuần",
+   "history": "2018->2026-12",
+   "derived": null,
+   "data_source": "oil-valuation.js:29; data/valuation-history.js",
+   "file": "data/valuation-history.json",
+   "economic_meaning": "Vị trí định giá từng mã vs chính lịch sử",
+   "investment_question": "Mã nào rẻ so với lịch sử của mình",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "peer-valuation charts: pe_ev, netcash, pb_roe, yield + bảng",
+   "tab": "mt14",
+   "sub_tab": "valuation",
+   "title": "P/E vs EV/EBITDA, tiền ròng, P/B vs ROE, lợi suất cổ tức (peer, TTM)",
+   "series": [
+    "P/E TTM",
+    "EV/EBITDA",
+    "P/B",
+    "ROE"
+   ],
+   "unit": "lần, %",
+   "freq": "TTM theo phiên",
+   "history": "-",
+   "derived": null,
+   "data_source": "peer-valuation.js:31; data/company-valuation.js",
+   "file": "data/company-valuation.json, data/oil-financials.json",
+   "economic_meaning": "Định giá tương đối cùng khâu",
+   "investment_question": "Mã nào rẻ/đắt so peer",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "valuation-history-chart / valuation-backtest (regime, buckets, joint, event study, threshold, forest)",
+   "tab": "mt14",
+   "sub_tab": "valuation",
+   "title": "Định giá ngành P/B, P/E vs xác suất sinh lời 1-12T (percentile 60T, bucket)",
+   "series": [
+    "pe",
+    "pb",
+    "pe_norm",
+    "win_rel"
+   ],
+   "unit": "lần, %, xác suất",
+   "freq": "tháng",
+   "history": "2017-12 -> 2026-12-08",
+   "derived": null,
+   "data_source": "valuation-backtest.js; data/valuation-backtest/oil.json (vbt-3.0)",
+   "file": "data/valuation-backtest/oil.json",
+   "economic_meaning": "Định giá ngành so lịch sử",
+   "investment_question": "Định giá hiện ở vùng nào; từng cho lợi suất ra sao",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "oil-news",
+   "tab": "mt7",
+   "sub_tab": "hot",
+   "title": "Chủ đề nóng: dòng tin gần nhất",
+   "series": [],
+   "unit": "",
+   "freq": "sự kiện",
+   "history": "gần nhất",
+   "derived": null,
+   "data_source": "oil-news.js; data/oil-news.json",
+   "file": "data/oil-news.json",
+   "economic_meaning": "Catalyst/tin",
+   "investment_question": "Có sự kiện nào cần theo dõi",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-c-posmap / cy-c-main",
+   "tab": "mt15",
+   "sub_tab": "s1",
+   "title": "Vị trí trong chu kỳ: bản đồ pha và đường pha (g3, d) của giá dầu Brent / LNST nhóm",
+   "series": [
+    "g3 = YoY tổng 3T",
+    "d = gia tốc"
+   ],
+   "unit": "% / điểm %",
+   "freq": "tháng + quý",
+   "history": "2015-01 -> 2026-11; 2018Q1 -> 2026Q3",
+   "derived": "YoY 3T, vùng chết MAD",
+   "data_source": "sector-cycle.js; data/cycle/oil.json views[all|upstream|downstream]",
+   "file": "data/cycle/oil.json",
+   "economic_meaning": "Pha 4 trạng thái theo động lượng giá dầu",
+   "investment_question": "Chu kỳ giá dầu/LNST đang pha nào",
+   "signal_type": "coincident"
+  },
+  {
+   "id": "cy-d-* (drivers)",
+   "tab": "mt15",
+   "sub_tab": "s2",
+   "title": "Động lực chu kỳ (6 driver: econ, capex, price, cost, margin, earn)",
+   "series": [],
+   "unit": "",
+   "freq": "-",
+   "history": "-",
+   "derived": null,
+   "data_source": "oil.json drivers",
+   "file": "data/cycle/oil.json",
+   "economic_meaning": "Chuỗi nhân quả",
+   "investment_question": "-",
+   "signal_type": "structural"
+  },
+  {
+   "id": "cy-c-ind-<id> x 7 + cy-c-heatmap",
+   "tab": "mt15",
+   "sub_tab": "s3",
+   "title": "Chỉ báo dẫn dắt: brent_usd, us_oil_rigs, sg_crack, vn_crude_output, vn_fuel_output, lng_japan, pgv_gas_price",
+   "series": [
+    "7 chỉ báo"
+   ],
+   "unit": "xem indicators[]",
+   "freq": "tháng",
+   "history": "2015 -> 2026-11",
+   "derived": null,
+   "data_source": "oil.json indicators[].rows",
+   "file": "data/cycle/oil.json",
+   "economic_meaning": "Dẫn dắt/đồng pha/trễ",
+   "investment_question": "Chỉ báo nào đang báo gì",
+   "signal_type": "leading/coincident/lagging"
+  },
+  {
+   "id": "cy-forest / cy-d-validation / cy-c-q-contrib",
+   "tab": "mt15",
+   "sub_tab": "s4",
+   "title": "Kiểm định chu kỳ lợi nhuận: forest tương quan, đóng góp theo mã, 39 kiểm định",
+   "series": [
+    "corr, CI95, p_adj Holm"
+   ],
+   "unit": "r",
+   "freq": "quý",
+   "history": "2018Q1 -> 2026Q3 (n 23-31)",
+   "derived": null,
+   "data_source": "oil.json validation.items",
+   "file": "data/cycle/oil.json",
+   "economic_meaning": "Chỉ báo nào dự báo revenue/npat/gm",
+   "investment_question": "Mã bằng chứng",
+   "signal_type": "confirmation"
+  },
+  {
+   "id": "cy-s5-cum / cy-s5-compare / cy-bt",
+   "tab": "mt15",
+   "sub_tab": "s5",
+   "title": "Chu kỳ cổ phiếu và backtest pha: rổ EW/liq vs VN-Index, event study",
+   "series": [
+    "basket",
+    "VNINDEX"
+   ],
+   "unit": "%",
+   "freq": "ngày",
+   "history": "2016-01 -> 2026-12-09",
+   "derived": null,
+   "data_source": "oil-research.json phase_backtest, views[*].chart",
+   "file": "data/cycle/oil-research.json",
+   "economic_meaning": "Pha có cho excess return không (0/84 supported)",
+   "investment_question": "Chu kỳ có giao dịch được không",
+   "signal_type": "confirmation"
+  }
+ ],
+ "tables": [
+  {
+   "id": "dau-khi-03",
+   "tab": "mt1",
+   "title": "Sáu doanh nghiệp theo dõi: biến trung gian và độ trễ so với giá dầu",
+   "note": "Chỉ GAS/BSR/PLX/PVD/PVS/PVT; page theo dõi 12 mã (PVB, CNG, PVP, OIL, PLC, PET không có hàng) - index.html:254-266"
+  },
+  {
+   "id": "dau-khi-04",
+   "tab": "mt1",
+   "title": "Độ tin cậy nguồn dữ liệu (details ẩn)",
+   "note": "index.html:268"
+  },
+  {
+   "id": "tbl-curve / tbl-cot / tbl-crack / tbl-moit / tbl-brent24 / tbl-bw (fillTable)",
+   "tab": "mt2",
+   "title": "Bảng đối chiếu chart (ẩn dưới chart)",
+   "note": "dữ liệu cùng series với chart"
+  },
+  {
+   "id": "dau-khi-19",
+   "tab": "mt2/upstream",
+   "title": "Chuỗi dự án khí - dòng khí đầu tiên",
+   "note": "index.html:486"
+  },
+  {
+   "id": "business-models (12 DN)",
+   "tab": "mt14/listed",
+   "title": "Mô hình kinh doanh 12 doanh nghiệp",
+   "note": "oil-listed.js"
+  },
+  {
+   "id": "peer table",
+   "tab": "mt14/valuation",
+   "title": "Bảng peer: P/E, PEG-gap, EV/EBITDA, P/B, tiền ròng, DY + Số vận hành OIL_MANUAL (rig, rigu, bl, vol, lpg, util)",
+   "note": "peer-valuation.js:31"
+  },
+  {
+   "id": "cy tables",
+   "tab": "mt15",
+   "title": "Bảng chỉ báo, validation items, rebalance, sự kiện chu kỳ",
+   "note": "sector-cycle.js"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "hero .insight (Đọc nhanh)",
+   "tab": "all",
+   "location": "index.html:194",
+   "kind": "AI snapshot 03/09/2026",
+   "note": "Brent 96,02 (01/09/2026); sau archiveSummary() thay bằng \"Đọc nhanh từ dữ liệu\" (sector-runtime.js:62)"
+  },
+  {
+   "id": "dau-khi-02 (Vị trí trong chu kỳ, AI 28/10/2026)",
+   "tab": "mt1 (of-rest ẩn)",
+   "location": "index.html:246-252",
+   "kind": "AI snapshot",
+   "note": "Brent TB 2026 tới 20/10 95,34 (khớp EIA 203 phiên) nhưng đã cũ so với số Sep-Nov"
+  },
+  {
+   "id": "dau-khi-14 (Đọc chế độ thị trường, AI 28/10/2026)",
+   "tab": "mt2 (of-rest)",
+   "location": "index.html:416-428",
+   "kind": "AI snapshot",
+   "note": "Bốn cổng: tồn kho, dư địa OPEC, đường cong, vị thế đầu cơ - số ngày 16-27/10"
+  },
+  {
+   "id": "dau-khi-05..13 captions",
+   "tab": "mt2",
+   "location": "index.html:290-415",
+   "kind": "caption"
+  },
+  {
+   "id": "dau-khi-26 Vì sao biên phân phối không đi theo giá thế giới",
+   "tab": "mt3 cũ (of-rest)",
+   "location": "index.html:593",
+   "kind": "giải thích cơ chế"
+  },
+  {
+   "id": "dau-khi-28 Luật Dầu khí 2026",
+   "tab": "mt4/law",
+   "location": "index.html:637",
+   "kind": "tóm tắt pháp lý"
+  },
+  {
+   "id": "dau-khi-30..35 key players BSR/PLX/PVD/PVS/GAS/PVT",
+   "tab": "mt6 cũ (of-rest)",
+   "location": "index.html:667-735",
+   "kind": "mô hình lợi nhuận từng mã"
+  },
+  {
+   "id": "dau-khi-38 Năm kênh truyền dẫn",
+   "tab": "mt7 cũ (of-rest)",
+   "location": "index.html:772",
+   "kind": "cơ chế"
+  },
+  {
+   "id": "ol3 Hàm ý (3 thẻ)",
+   "tab": "mt1/outlook",
+   "location": "oil-frame.js:1056-1069",
+   "kind": "kết luận gõ cứng + số động"
+  },
+  {
+   "id": "cy-insight / cy-limit",
+   "tab": "mt15",
+   "location": "sector-cycle.js:810",
+   "kind": "tự sinh từ dữ liệu cycle"
+  }
+ ],
+ "tab_structure": {
+  "mt1": "Tổng quan (00 map, 01 gasmap, 02 oilmap, 03 outlook)",
+  "mt2": "Bức tranh ngành (01 upstream, 02 gas, 03 crude, 04 refining, 05 retail, 06 flows, 07 geo)",
+  "mt4": "Chính sách (law, price, tax, e10, plan, docs)",
+  "mt14": "Tài chính ngành (01 fin, 02 listed, 03 valuation)",
+  "mt7": "Chủ đề nóng",
+  "mt15": "Chu kỳ ngành (s1..s5; views all/upstream/downstream)"
+ },
+ "driver_map": {
+  "chuoi": "Economic driver (OPEC+, địa chính trị, vĩ mô) -> Supply/Demand dầu thế giới -> Giá Brent/crack/giá khí -> Volume/ASP từng khâu -> Revenue -> Cost/Margin (crack, lãi/lỗ tồn kho, cước, giá thuê giàn) -> Earnings (BSR chiếm 72-99% LNST toàn ngành) -> Valuation (P/B ưu tiên, P/E ở đỉnh lợi nhuận) -> Stock",
+  "demand": [
+   "oc-demand",
+   "chJdDemand",
+   "fuel-bal-card",
+   "fuel-demand-card",
+   "chGoPower",
+   "chJdCrudeImp"
+  ],
+  "supply": [
+   "oc-supply",
+   "dau-khi-12",
+   "oc-us",
+   "up-oil",
+   "up-gas",
+   "chGasLanded",
+   "chGasPm3",
+   "up-projects",
+   "chJdCrudeExp",
+   "rig-supply"
+  ],
+  "pricing": [
+   "oc-price",
+   "oc-spreads",
+   "chGasBench",
+   "fuel-world-card",
+   "fuel-retail-card",
+   "chPolicyPremium",
+   "rig-perf",
+   "chFlTanker"
+  ],
+  "cost": [
+   "chRfBrentDubai",
+   "chRfImport",
+   "dk-fin-cost",
+   "fuel-world-card"
+  ],
+  "margin": [
+   "chRfCrack",
+   "chRfMargin",
+   "fuel-margin-card",
+   "dk-fin-margin",
+   "chGoFin",
+   "chFlPvt",
+   "chRfProduct"
+  ],
+  "utilization": [
+   "rf-assets",
+   "pvd-cover",
+   "pvd-gantt",
+   "chRfVnOutput",
+   "dau-khi-12 (dư địa OPEC)"
+  ],
+  "inventory": [
+   "oc-stocks",
+   "oc-spr",
+   "chJdStocks",
+   "chRfStock",
+   "chRfInvBsr",
+   "dk-fin-inv",
+   "fuel-bogbal-card"
+  ],
+  "capex": [
+   "up-projects",
+   "oc-us (rigs)",
+   "rig-supply",
+   "rf-expansion",
+   "dk-fin-capex",
+   "dk-fin-intensity",
+   "dk-fin-cip",
+   "dk-fin-funding"
+  ],
+  "earnings": [
+   "dk-fin-pnl",
+   "dk-fin-breadth",
+   "chGoFin",
+   "chFlPvt",
+   "oil-listed",
+   "cy-c-main (LNST nhóm)",
+   "cy-c-q-contrib"
+  ],
+  "valuation": [
+   "dau-khi-valuation-history",
+   "peer-valuation (pe_ev, pb_roe, netcash, yield)",
+   "valuation-backtest (P/B percentile 60T)"
+  ],
+  "policy": [
+   "chPolicyPremium",
+   "chPolicyChange",
+   "oil-legal charts",
+   "tx2 timeline",
+   "fuel-bog-card",
+   "ol3 #2 (thuế hết 31/12/2026)"
+  ],
+  "risk_geo": [
+   "geo-s1..s6",
+   "oc-cot",
+   "dau-khi-12",
+   "chRfStock"
+  ],
+  "khoang_trong": [
+   "Không có chart: giá thuê giàn Đông Nam Á theo thời gian (index.html/oil-frame.js gap tự khai), tiêu thụ xăng dầu thực theo tháng, cấu thành giá bán lẻ lịch sử, free-float PIT"
+  ]
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "brent_usd",
+   "role": "leading",
+   "unit": "USD/thùng",
+   "freq": "M",
+   "known_lag_days": 3,
+   "transform": "yoy3m (tổng 3T / tổng 3T cùng kỳ - 1)",
+   "source_chart": "chRfBrentDubai",
+   "tab": "mt2",
+   "sub_tab": "refining (04 Lọc dầu)",
+   "source_chart_alt": "oc-price (mt2/crude 03 Dầu thô toàn cầu): EIA ngày, KHÁC định nghĩa",
+   "dataset": "data/oil/refinery/refinery_crude_benchmarks.json (World Bank Pink Sheet); build: data/raw/cycle/oil/extract_series.py:#1",
+   "expected_relation": "+ với revenue_yoy; leading tới npat khâu thượng nguồn/khí; ngược chiều biên PLX khi giá tăng nhanh",
+   "validation": "all/revenue_yoy r=0.789 n=31 lag0 p_adj=0.044 supported, sens_robust; all/npat_yoy r=0.577 p_adj=0.055 weak; upstream/revenue r=-0.005 p_adj=1 weak; upstream/npat r=0.325 weak; downstream/revenue r=0.818 p_adj=0.010 supported",
+   "match": "KHỚP chuỗi với #chRfBrentDubai (cùng file); LỆCH #oc-price (EIA ngày): Apr/26 120.4 vs 117.29; Sep 116.8 vs 114.16; Oct 125.0 vs 123.93; Nov 95.3 vs 95.66",
+   "limitation": "revenue_yoy gần như là pass-through giá; lag tốt nhất chạm biên 0 của [0,6] -> không chứng minh được dẫn dắt; 2020 và 2026 là cú sốc không loại"
+  },
+  {
+   "indicator": "us_oil_rigs",
+   "role": "leading",
+   "unit": "giàn",
+   "freq": "M",
+   "known_lag_days": 5,
+   "transform": "yoy3m",
+   "source_chart": "oc-us",
+   "tab": "mt2",
+   "sub_tab": "crude (03 Dầu thô toàn cầu)",
+   "source_chart_alt": "pvd-gantt/pvd-cover/rig-supply (mt2/upstream) là chuỗi đúng cho PVD/PVS nhưng KHÔNG dùng trong chu kỳ",
+   "dataset": "data/oil-crude.json rigs.records (EIA E_ERTRRO_XR0_NUS_Cm); oil-crude.js:185 dùng D.rigs.records",
+   "expected_relation": "+ với doanh thu/LNST PVD, PVS, PVB sau 2-4 quý",
+   "validation": "all/revenue r=0.644 p_adj=0.267 weak; upstream/npat r=0.363 p_adj=1 weak (CI [0.107,0.772]); upstream/gm r=0.340 weak; mọi cặp us_oil_rigs đều weak",
+   "match": "KHỚP (cùng file; 2026-10 = 460, 2026-09 = 452 cờ \"lặp đúng số tháng trước\" vì chuỗi EIA tháng)",
+   "limitation": "Proxy dầu đá phiến Mỹ, PVD/PVS là jack-up Đông Nam Á; view upstream dùng làm operating indicator dù mọi kiểm định weak"
+  },
+  {
+   "indicator": "sg_crack",
+   "role": "coincident",
+   "unit": "USD/thùng",
+   "freq": "M",
+   "known_lag_days": 1,
+   "transform": "diff3m (không YoY vì có thể âm)",
+   "source_chart": "chRfCrack",
+   "tab": "mt2",
+   "sub_tab": "refining (04 Lọc dầu)",
+   "source_chart_alt": "chSingaporeCrack (of-rest)",
+   "dataset": "data/oil/refinery/refinery_crack_spreads.json; extract_series.py:#2 dùng ron92 và gasoil_005 (0,05%S), (RON92+gasoil)/2 - Dubai KNOC",
+   "expected_relation": "+ với gm_chg, npat_yoy BSR/PLX",
+   "validation": "all/revenue r=0.851 p_adj~0 supported; all/npat r=0.647 supported (lag0, chạm biên); downstream/revenue r=0.858 supported; downstream/npat r=0.340 weak; gm_chg weak mọi view",
+   "match": "LỆCH ĐỊNH NGHĨA: chart dùng gasoil_001 (0,001%S) và hai sản phẩm riêng (oil-refinery.js:47-48), cycle dùng gasoil_005 bình quân với RON92. Tháng 09/2026: cycle 39.41 vs (RON92+gasoil 10ppm)/2 = 43.20; 04/2026: 48.29 vs 55.97; 03/2026: 31.75 vs 32.31; 11/2026: 32.30 vs 32.95",
+   "limitation": "Dubai KNOC khác Pink Sheet (03/2026 128.5 vs 91.9; 09/2026 113.7 vs 93.3); trọng số 50/50 xăng-diesel tùy ý (chart ghi rõ không có trọng số công bố)"
+  },
+  {
+   "indicator": "vn_crude_output",
+   "role": "coincident",
+   "unit": "nghìn tấn/tháng",
+   "freq": "M",
+   "known_lag_days": 6,
+   "transform": "yoy3m, mùa vụ",
+   "source_chart": "up-oil",
+   "tab": "mt2",
+   "sub_tab": "upstream (01 Thượng nguồn VN)",
+   "source_chart_alt": "dau-khi-15/chVnOutputM (of-rest)",
+   "dataset": "data/oil-output.json monthly[1]; oil-output.js:25 BY map cùng file",
+   "expected_relation": "khối lượng, không phải chu kỳ",
+   "validation": "all/revenue r=0.627 p_adj=0 supported (lag3 chạm biên); all/npat r=0.606 supported lag2; upstream/revenue 0.303 weak; upstream/npat -0.071 weak",
+   "match": "KHỚP (cùng file; 2026-11=752.13 est cả hai)",
+   "limitation": "note cấu hình \"xu hướng giảm cấu trúc (mỏ già)\" lỗi thời: Σ T1-T11 giảm từ 14.830 (2016) tới 7.430 (2024) rồi 7.468 (2025) và 8.176 (2026, +9,5%); \"supported\" ở view all có thể là tương quan giả (xu hướng chung theo thời gian/ cú sốc 2026)"
+  },
+  {
+   "indicator": "vn_fuel_output",
+   "role": "coincident",
+   "unit": "nghìn tấn/tháng",
+   "freq": "M",
+   "known_lag_days": 6,
+   "transform": "yoy3m, mùa vụ",
+   "source_chart": "chRfVnOutput",
+   "tab": "mt2",
+   "sub_tab": "refining (04 Lọc dầu)",
+   "source_chart_alt": "fuel-supply-card (retail) dùng fuel-tracker.json",
+   "dataset": "data/oil/refinery/refinery_vn_output.json series.fuel_output; extract_series.py:#3b",
+   "expected_relation": "+ với doanh thu BSR; ngược biên nếu sản xuất cao do dự trữ",
+   "validation": "mọi cặp weak (all/revenue r=0.287 p_adj 1; downstream/gm_chg r=-0.298 CI [-0.544,-0.007])",
+   "match": "KHỚP (2026-11=1940.97 est)",
+   "limitation": "n 23-27 quý; hai nhà máy chạy gần công suất nên biến thiên nhỏ, dùng trong driver \"margin\" nhưng không có bằng chứng"
+  },
+  {
+   "indicator": "lng_japan",
+   "role": "lagging",
+   "unit": "USD/triệu BTU",
+   "freq": "M",
+   "known_lag_days": 3,
+   "transform": "yoy3m",
+   "source_chart": "chGasBench",
+   "tab": "mt2",
+   "sub_tab": "gas (02 Khí & LNG)",
+   "source_chart_alt": "-",
+   "dataset": "data/oil-gas.json wb.series.lng_japan (Pink Sheet); gas-lng.js:79 JP = wbMap(wb.lng_japan)",
+   "expected_relation": "giá khí GAS trễ theo dầu/LNG: + với revenue GAS (lag dương)",
+   "validation": "all/revenue r=0.698 lag0 p_adj=0.0004 supported (chạm biên); all/npat 0.142 weak; gm_chg -0.234 weak",
+   "match": "KHỚP (2026-11 = 16.66; 2026-10 = 16.2)",
+   "limitation": "kiểm định giả định chỉ báo đi trước (lag>=0) nên không thể xác nhận vai trò \"lagging\"; supported ở lag 0 với revenue của toàn ngành (chủ yếu BSR/PLX), không phải GAS"
+  },
+  {
+   "indicator": "pgv_gas_price",
+   "role": "lagging",
+   "unit": "USD/triệu BTU",
+   "freq": "M",
+   "known_lag_days": 16,
+   "transform": "level",
+   "source_chart": null,
+   "tab": null,
+   "sub_tab": null,
+   "source_chart_alt": "không có chart; dữ liệu domestic_gas_price_usd_mmbtu có trong data/gas-supply.js (đã nạp ở index.html) nhưng không chart nào vẽ",
+   "dataset": "data/gas/pgv_gas.json -> data/raw/cycle/oil/series/pgv_domestic_gas_price.json",
+   "expected_relation": "+ với giá bán khí/GM GAS (trễ)",
+   "validation": "all/revenue r=0.603 p_adj=0.148 weak; npat 0.396, gm 0.079 weak",
+   "match": "KHÔNG CÓ CHART GỐC",
+   "limitation": "Nhãn \"PV GAS bán cho điện\" khác định nghĩa nguồn: \"giá khí nội địa cấp cho Phú Mỹ (EVNGENCO3), không phải giá bán TB của PV GAS\" (extract_series.py #10); 3 tháng thiếu (2018-06, 2018-09, 2019-12); LOOK-AHEAD: 68 tháng có giá lấy từ bản tin T10/2026 phát hành 2026-11-20 nhưng known = ngày phát hành bản tin của kỳ đó (vd 2026-09 known 2026-10-17); 2026-10 = 11.04 gắn cờ outlier"
+  }
+ ],
+ "findings": [
+  {
+   "id": "DK-01",
+   "severity": "P0",
+   "category": "data_consistency",
+   "location": "Chu kỳ s3 sg_crack vs Bức tranh mt2/refining #chRfCrack",
+   "problem": "Chỉ báo crack của tab Chu kỳ dùng gasoil 0,05%S bình quân 50/50 với RON92 trừ Dubai, còn chart gốc dùng gasoil 0,001%S và hai sản phẩm tách riêng (chart tự ghi \"không cộng hay lấy bình quân crack các sản phẩm\"). Cùng một file refinery_crack_spreads.json nhưng cột khác (gasoil_005 vs gasoil_001).",
+   "evidence": "extract_series.py: acc[...] = (ron92 + gasoil_005)/2 - dubai; oil-refinery.js:48 gasoil_crack = gasoil_001 - dubai. 09/2026: cycle 39,413 vs chart-định nghĩa 43,20; 04/2026: 48,288 vs 55,97; 2026-09-15 file: gasoil_005 186,18 vs gasoil_001 194,22",
+   "fix": "Dựng lại sg_crack từ gasoil_001 (hoặc khai rõ biến thể) và đưa công thức/định nghĩa cùng ngôn ngữ chart; chạy lại validation. Nếu giữ biến thể thì ghi chú trên cả hai nơi; thêm liên kết chart gốc.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/oil.py",
+    "data/raw/cycle/oil/extract_series.py",
+    "Dau-khi/app/oil-refinery.js"
+   ]
+  },
+  {
+   "id": "DK-02",
+   "severity": "P0",
+   "category": "data_consistency",
+   "location": "Dubai: refinery_crude_benchmarks (Pink Sheet) vs refinery_crack_spreads (KNOC)",
+   "problem": "Hai chuỗi Dubai lệch lớn trong 2026 trong cùng trang: chart Brent-Dubai (Pink Sheet) cho chênh 23,5 USD (09/2026) trong khi crack (KNOC Dubai) có Dubai ~ Brent (113,7 vs 114,2). Cờ giải thích của cycle (\"chênh Brent-Dubai nới 12-28 USD (thường dưới 5)\") không khớp số: 06/2026 7,7; 07/2026 6,7; 11/2026 5,1; 03/2026 11,8. Crack 2026 phụ thuộc vào Dubai nào, kết luận \"nghẽn nguồn cung vùng Vịnh\" chỉ đúng với Pink Sheet.",
+   "evidence": "Tháng 03/2026: KNOC Dubai 128,5 vs Pink Sheet 91,9; 04/2026 105,7 vs 92,7; 09/2026 113,7 vs 93,3; 10/2026 110,7 vs 102,7; Pink Sheet Brent-Dubai theo tháng 2026: 2,9; 2,7; 11,8; 27,7; 12,8; 7,7; 6,7; 11,2; 23,5; 22,3; 5,1",
+   "fix": "Chốt một chuẩn Dubai cho crack và cho chart Brent-Dubai, hoặc hiển thị song song hai nguồn kèm chú thích khác biệt; sửa cờ thành \"5,1-27,7 USD, đỉnh 04/2026\" và chỉ nói theo số.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/oil.py",
+    "Dau-khi/app/oil-refinery.js",
+    "data/oil/refinery/refinery_crude_benchmarks.json",
+    "data/oil/refinery/refinery_crack_spreads.json"
+   ]
+  },
+  {
+   "id": "DK-03",
+   "severity": "P0",
+   "category": "economic_logic",
+   "location": "mt1/outlook ol3 #1 \"Hàm ý\" vs Chu kỳ s4",
+   "problem": "Triển vọng viết \"rủi ro giảm giá dầu cho GAS, PVS, PVD\", nhưng kiểm định trong chính tab Chu kỳ cho thấy view upstream không phụ thuộc Brent (r=-0,005, p_adj=1; npat r=0,325 weak) và LNST upstream Q3/2026 -35,8% YoY (pha Suy giảm) trong khi Brent g3 = +71,7% YoY (T11/2026). Kết luận gõ cứng ngược với bằng chứng nội bộ. Ngoài ra câu \"EIA dự báo dư cung\" cố định, trong khi số động có thể hiện \"thiếu\" (2026E -0,55).",
+   "evidence": "oil.json validation: brent_usd/upstream/revenue_yoy corr -0.0046 n=30 p_adj 1.0; upstream fin 2026Q3 npat 403.8 metric -0.358 phase contraction; oil-frame.js:1061 \"rủi ro giảm giá dầu cho GAS, PVS, PVD nếu dư cung thành hiện thực\"",
+   "fix": "Viết lại hàm ý theo cơ chế riêng từng mã (PVD/PVS: backlog + giá thuê giàn, 4-8 quý; GAS: công thức giá + sản lượng) và dẫn kết quả validation; sinh câu dư/thiếu từ cùng số động.",
+   "auto_fixable": false,
+   "files": [
+    "Dau-khi/app/oil-frame.js"
+   ]
+  },
+  {
+   "id": "DK-04",
+   "severity": "P0",
+   "category": "quant",
+   "location": "Chu kỳ s5 backtest pha",
+   "problem": "Không có kết luận thống kê cho pha: trong phase_backtest 84 ô horizon x trạng thái x view, 0 ô \"supported\" (view all 28 weak; downstream 28 weak; upstream 24 insufficient + 4 weak), nhưng tab vẫn trình bày 4 pha và \"tín hiệu\" chuyển chế độ. Rổ giá có 12 mã gồm 3 công ty con (CNG, PLC, PVP) cùng mẹ (GAS, PLX, PVT) -> EW trọng số 1/12 tính trùng 3 mẹ; phía LNST đã loại con (fin_excluded). Không đo survivorship (delisted rỗng), không có sensitivity no_covid dù Covid và 2026 được gắn cờ.",
+   "evidence": "oil-research.json: rebalance_summary.ew_price.last.weights có CNG, PLC, PVP = 0,0833; sensitivity.no_covid=null; survivorship.delisted=[]; oil.json config.views.all.fin_excluded=[CNG,PLC,PVP]",
+   "fix": "Giữ chart; thêm dòng cảnh báo \"chưa có bằng chứng pha dự báo excess return\" ngay trên s1/s5; thống nhất rổ giá với rổ LNST (loại hoặc gộp con) hoặc ghi rõ; khai báo regime_flags stress để sinh no_covid.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/oil.py",
+    "Dau-khi/app/sector-cycle.js",
+    "data/cycle/oil-research.json"
+   ]
+  },
+  {
+   "id": "DK-05",
+   "severity": "P1",
+   "category": "cycle_logic",
+   "location": "Chu kỳ s1 pha Brent 11/2026",
+   "problem": "Pha Brent T11/2026 = \"Mở rộng\" (g3=+71,7%, d=+6,1 điểm %) ngay sau khi giá giảm 24% (125,0 -> 95,3) vì cửa sổ 3 tháng vẫn chứa 09-10/2026; pha tính trên YoY tổng 3T nên trễ ~2 tháng, và \"signal: true\" khi đã qua đỉnh. Cùng lúc Bức tranh cho thấy đường cong WTI 2028-06 chỉ 68,9 và EIA STEO 2027 dư cung +3,80 tr thùng/ngày: dấu hiệu cuối chu kỳ không có trong tab Chu kỳ. Pha là chu kỳ giá/động lượng, chưa phải chu kỳ cơ bản (cân bằng cung-cầu).",
+   "evidence": "oil.json views.all.op.rows[2026-09..11]: v 116,8/125,0/95,3; g3 0,405/0,656/0,717; phase expansion x3; SECTOR_DAILY.world_balance 2027 balance 3,8; wti_curve CLM28 68,9 ngày 2026-12-08",
+   "fix": "Thêm vào s1 phần \"Đối chiếu cơ bản\" lấy số từ world_balance/wti_curve (SECTOR_DAILY) và chú thích độ trễ pha; không đổi thuật toán pha.",
+   "auto_fixable": false,
+   "files": [
+    "Dau-khi/app/sector-cycle.js",
+    "Dau-khi/app/oil-crude.js"
+   ]
+  },
+  {
+   "id": "DK-06",
+   "severity": "P1",
+   "category": "quant",
+   "location": "Chu kỳ s4 validation",
+   "problem": "Kết quả \"supported\" nghiêng về revenue_yoy (6/8) vốn là truyền dẫn giá cơ học (doanh thu = giá x lượng của PLX/BSR); với npat chỉ 2/8 (sg_crack, vn_crude_output) và sg_crack có lag tốt nhất chạm biên. n=23-31 quý, gồm Covid và cú sốc 2026; Toàn ngành LNST do BSR chiếm 72-99%. vn_crude_output \"supported\" với npat toàn ngành (r=0,606) nhưng upstream r=-0,071: tương quan có thể là xu hướng chung.",
+   "evidence": "validation.summary n_items 39, n_supported 8; fin top_share BSR 0,993 (2025Q4), 0,979 (2026Q1), 0,72 (2026Q2, Q3); npat_yoy 2025Q4 +91,4% vs ex_top +0,7%",
+   "fix": "Hiển thị tách mục tiêu revenue và npat, ghi chú pass-through; thêm bản loại BSR (ex_top) cho kiểm định npat.",
+   "auto_fixable": false,
+   "files": [
+    "Dau-khi/app/sector-cycle.js",
+    "scripts/sector_cycle_build.py"
+   ]
+  },
+  {
+   "id": "DK-07",
+   "severity": "P1",
+   "category": "integration",
+   "location": "Chỉ báo pgv_gas_price",
+   "problem": "Không có chart gốc trong Bức tranh ngành; nhãn \"giá khí khô PV GAS bán cho điện\" khác định nghĩa nguồn (giá nội địa cấp cho Phú Mỹ - EVNGENCO3, không phải giá TB PV GAS). 68 tháng có giá lấy từ bản tin T10/2026 (phát hành 2026-11-20) nhưng ngày known bằng ngày phát hành bản tin kỳ đó (vd 2026-09 known 2026-10-17) -> look-ahead tối đa ~34 ngày.",
+   "evidence": "pgv_gas.json record 2026-09: publication_date 2026-10-17, field_source.domestic_gas_price_usd_mmbtu.publication_date 2026-11-20; 68 bản ghi lệch như vậy",
+   "fix": "Thêm chart giá khí nội địa Phú Mỹ trong mt2/gas từ data/gas-supply.js (dữ liệu đã nạp); đổi nhãn; known = field_source.publication_date.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/oil.py",
+    "data/raw/cycle/oil/extract_series.py",
+    "data/gas/pgv_gas.json",
+    "Dau-khi/app/gas-lng.js"
+   ]
+  },
+  {
+   "id": "DK-08",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "Brent hai định nghĩa tháng",
+   "problem": "Cycle và #chRfBrentDubai dùng Pink Sheet (World Bank); #oc-price, chGoPrice, hero KPI và mảng brent24 dùng EIA ngày (bình quân tháng). Chênh 2-3 USD ở các tháng sốc nhưng hai nơi đều gọi \"Brent bình quân tháng\": Apr/26 120,4 vs 117,29; Sep 116,8 vs 114,16; Oct 125,0 vs 123,93.",
+   "evidence": "Tháng 2026-01: 66,8 vs 66,60; 03: 103,7 vs 103,13; 09: 116,8 vs 114,16; 10: 125,0 vs 123,93; 11: 95,3 vs 95,66",
+   "fix": "Ghi nguồn đầy đủ trên nhãn Brent trong tab Chu kỳ và chart; thêm chú thích lệch Pink Sheet vs EIA.",
+   "auto_fixable": true,
+   "files": [
+    "scripts/cycle_configs/oil.py",
+    "Dau-khi/app/oil-crude.js"
+   ]
+  },
+  {
+   "id": "DK-09",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "LNST hợp nhất vs cổ đông mẹ",
+   "problem": "Tab Chu kỳ, định giá backtest và oil-listed-data dùng npat_parent (23000), nhưng Tài chính ngành (dk-fin-*, ROE, DuPont) và company-trend dùng npat (23003, gồm lợi ích cổ đông không kiểm soát) với nhãn \"LNST\" chung. PLX Q3/2026: 1.363,1 vs 1.240,9 (+9,8%). GAS: npat_parent 4.576,5 > npat 4.569,0 (bất thường cần đối chiếu).",
+   "evidence": "oil-financials.json PLX 2026Q3 npat 1363.097, npat_parent 1240.939; GAS 4568.974 vs 4576.462; BSR 8969.001 vs 8968.02",
+   "fix": "Ghi rõ \"LNST hợp nhất\" trên các thẻ dk-fin-*; hoặc chuyển ROE sang npat_parent. Đối chiếu GAS 2026Q3.",
+   "auto_fixable": false,
+   "files": [
+    "Dau-khi/app/oil-finance.js",
+    "Dau-khi/app/company-trend.js",
+    "Dau-khi/app/peer-valuation.js"
+   ]
+  },
+  {
+   "id": "DK-10",
+   "severity": "P1",
+   "category": "valuation",
+   "location": "mt14/valuation snapshot (valuation-backtest oil.json)",
+   "problem": "P/E ngành 7,36 (percentile 60T = 0, bucket P0-10; pe_norm 12,68 cũng P0-10) khi LNST TTM đang ở đỉnh chu kỳ (4 quý gần nhất 52,6 nghìn tỷ, BSR 72%). Bằng chứng nội bộ: khi EPS tăng >10% (n=37) median lợi suất 6T -0,4%, win 48,7%; EPS giảm >10% (n=36) median +8,3%, win 69%. Snapshot độ tin cậy \"insufficient\" (pe_norm n=5, 4 episode) nhưng win6=100% dễ bị đọc như tín hiệu mua. GAS chiếm 44,9% vốn hóa rổ.",
+   "evidence": "oil.json snapshot: pe 7.3624, pe_pct 0.0, pb 1.593, pb_pct 5.0, reliability insufficient; fundamental.cycle.state eps_up n=37 med -0.004116 win 0.4865; eps_down n=36 med 0.0827 win 0.6944; concentration.last_top1 GAS 0.4489",
+   "fix": "Bổ sung dòng cảnh báo \"P/E thấp ở đỉnh lợi nhuận\" (như đã làm cho thép/vận tải biển) và hiển thị trạng thái EPS cạnh bucket; giữ P/B là chỉ số chính.",
+   "auto_fixable": false,
+   "files": [
+    "Dau-khi/app/valuation-backtest.js",
+    "Dau-khi/app/peer-valuation.js",
+    "data/valuation-backtest/oil.json"
+   ]
+  },
+  {
+   "id": "DK-11",
+   "severity": "P1",
+   "category": "economic_logic",
+   "location": "scripts/cycle_configs/oil.py: note vn_crude_output + docstring",
+   "problem": "Cấu hình khẳng định \"xu hướng giảm cấu trúc (mỏ già), KHÔNG điều khiển pha\" nhưng số của chính repo: tổng T1-T11 giảm 14.830 (2016) -> 7.430 (2024), rồi 7.468 (2025) và 8.176 (2026, +9,5%). Đảo chiều 2025-26 chưa được phản ánh (nguyên nhân chưa đối chiếu với up-projects); chỉ báo này vẫn \"supported\" với npat toàn ngành.",
+   "evidence": "data/raw/cycle/oil/series/vn_crude_output.json: Σ T1-T11 = 14830 (2016), 7430 (2024), 7468 (2025), 8176 (2026)",
+   "fix": "Sửa note theo số: giảm 2016-24, hồi phục 2025-26; đặt lại role/ghi chú; đối chiếu với up-projects.",
+   "auto_fixable": true,
+   "files": [
+    "scripts/cycle_configs/oil.py"
+   ]
+  },
+  {
+   "id": "DK-12",
+   "severity": "P1",
+   "category": "integration",
+   "location": "Chu kỳ s3 - khoảng trống chỉ báo so với Bức tranh",
+   "problem": "Bức tranh có sẵn các chuỗi đúng cơ chế từng mã nhưng chu kỳ chưa dùng: tồn kho sản phẩm Mỹ (#chRfStock), PVD cover/giá thuê giàn (#pvd-cover, #rig-supply), BDTI/BCTI cho PVT (#chFlTanker), JKM (#chGasBench), Brent-Dubai, giá bán lẻ/BOG cho PLX/OIL. Driver d_earn không có chỉ báo; d_cost lặp brent_usd. PVT, PVS, PLX/OIL (biến trung gian: cước, backlog, tồn kho) không có chỉ báo riêng; upstream dùng rigs Mỹ dù mọi kiểm định weak.",
+   "evidence": null,
+   "fix": "Thêm chỉ báo ứng viên (dữ liệu sẵn có): chRfStock distillate, BDTI, PVD cover; gắn id chart gốc vào từng indicator (trường source_chart).",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/oil.py",
+    "data/cycle/oil.json"
+   ]
+  },
+  {
+   "id": "DK-13",
+   "severity": "P1",
+   "category": "data_consistency",
+   "location": "oil-frame.js KPI \"Khai thác PVN\" + index.html hardcode",
+   "problem": "Ô KPI \"Khai thác PVN 6T/2026: 8,7tr tấn quy dầu, +11,4%\" gõ cứng (nguồn tin petrotimes) còn data/oil-output.json có tháng tới 11/2026. Các mảng brent24, ckD, ckG, ck321 có điểm cuối là giá spot 01/09 (96,02) gắn nhãn tháng 9 trong khi các điểm trước là bình quân tháng (T8 = 91,08 khớp EIA); EIA bình quân T9 thực là 114,16. Runtime ghi đè khi SECTOR_DAILY có sẵn nên chỉ là fallback/thẻ ẩn, nhưng KPI PVN hiển thị thật.",
+   "evidence": "index.html:1175 brent24[-1]=96.02 = SECTOR_DAILY brent 2026-09-01; EIA bình quân 2026-09 = 114.16; index.html:229 \"8,7tr\", \"11,4%\"",
+   "fix": "Tính KPI khai thác từ data/oil-output.json (YTD/YoY cùng cách up-oil) thay số gõ cứng.",
+   "auto_fixable": true,
+   "files": [
+    "Dau-khi/index.html",
+    "Dau-khi/app/oil-frame.js",
+    "Dau-khi/app/oil-output.js"
+   ]
+  },
+  {
+   "id": "DK-14",
+   "severity": "P1",
+   "category": "quant",
+   "location": "Chu kỳ: ngày công bố (known) của LNST",
+   "problem": "7 trên 35 quý (view all) dùng known_basis = \"deadline\" (hạn luật định) thay vì ngày công bố thực; 2018Q1-Q3 thiếu mã (n 8/9). Backtest dùng known để vào lệnh nên ngày ước lượng có thể sớm hơn thực tế.",
+   "evidence": "oil.json views.all.fin: known_basis report_date 28, deadline 7",
+   "fix": "Ghi rõ số quý dùng deadline trên s4/s5; ưu tiên report_date khi có.",
+   "auto_fixable": true,
+   "files": [
+    "Dau-khi/app/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "DK-15",
+   "severity": "P2",
+   "category": "presentation",
+   "location": "oil-frame.js ROUTES",
+   "problem": "ROUTES của oil-frame không chứa mt15, route() đưa hash lạ về mt1; tab Chu kỳ phải dựa NAV0 trong sector-cycle.js để vào đúng #mt15 (cùng cách khai báo \"router riêng ghi đè\"). Dễ hỏng khi đổi router.",
+   "evidence": null,
+   "fix": "Thêm mt15 vào ROUTES/ALIAS của oil-frame.js.",
+   "auto_fixable": true,
+   "files": [
+    "Dau-khi/app/oil-frame.js"
+   ]
+  },
+  {
+   "id": "DK-16",
+   "severity": "P2",
+   "category": "presentation",
+   "location": "text cũ trong of-rest",
+   "problem": "dau-khi-02, dau-khi-14 và hero insight còn trong details ẩn với số 16-28/10/2026 (Brent 95,34 TB tới 20/10; backwardation 18,84 ngày 27/10) đã cũ so với Brent 08/12/2026 = 101,36. Có nhãn \"Phân tích AI ngày 28/10/2026\" nên minh bạch nhưng người mở \"Nội dung khác\" có thể nhầm số hiện hành.",
+   "evidence": null,
+   "fix": "Giữ nội dung; thêm ngày tuổi (số ngày) cạnh nhãn snapshot.",
+   "auto_fixable": true,
+   "files": [
+    "Dau-khi/index.html"
+   ]
+  },
+  {
+   "id": "DK-17",
+   "severity": "P2",
+   "category": "data_consistency",
+   "location": "index.html:254 bảng sáu doanh nghiệp",
+   "problem": "Tiêu đề \"Sáu doanh nghiệp theo dõi\" trong khi dashboard theo dõi 12 mã (thêm PVB, CNG, PVP, OIL, PLC, PET) - tab Tài chính ngành và Chu kỳ dùng 12 mã.",
+   "evidence": null,
+   "fix": "Đổi tiêu đề thành \"Sáu doanh nghiệp đại diện\" hoặc thêm PVB, OIL.",
+   "auto_fixable": true,
+   "files": [
+    "Dau-khi/index.html"
+   ]
+  },
+  {
+   "id": "DK-18",
+   "severity": "P2",
+   "category": "presentation",
+   "location": "cycle config known_lag",
+   "problem": "known_lag_days cho NSO ghi 6 ngày nhưng ngày known cố định = ngày 6 tháng sau, trong khi bản tin NSO tháng cuối là \"ước tính\" có thể bị điều chỉnh (đã gắn cờ). Rigs ghi lặp đúng số tháng trước 2018-07, 2018-09, 2026-09 do chuỗi EIA - cờ outlier 11 điểm.",
+   "evidence": null,
+   "fix": "Giữ; ghi chú trong s3 rằng 11 điểm rigs lặp là đặc tính nguồn.",
+   "auto_fixable": false,
+   "files": [
+    "data/cycle/oil.json"
+   ]
+  }
+ ],
+ "content_candidates": [
+  {
+   "location": "index.html:246-252 (dau-khi-02) + 416-428 (dau-khi-14)",
+   "reason": "Hai khối AI snapshot (28/10/2026) lặp số tồn kho, dư địa OPEC, backwardation đã có trong oc-stocks, dau-khi-12, oc-spreads; đã ẩn trong of-rest",
+   "action": "tinh gọn chữ, giữ chart"
+  },
+  {
+   "location": "index.html:194 hero insight",
+   "reason": "Đoạn dài lặp Brent, crack, tồn kho, dư địa OPEC (đều có chart)",
+   "action": "rút còn 2-3 câu nhận định, bỏ số lặp"
+  },
+  {
+   "location": "oil-frame.js ol3 (Triển vọng) phần số",
+   "reason": "Brent, crack, retail, JKM lặp KPI và chart (có link tới tab)",
+   "action": "giữ Hàm ý/mốc kiểm tiếp; số thu gọn"
+  },
+  {
+   "location": "tab-recap / chart-sub (nhiều thẻ)",
+   "reason": "Dòng sub lặp số mới nhất ngay trên chart (vd chRfCrack setSub)",
+   "action": "chỉ giữ ngày dữ liệu"
+  }
+ ],
+ "review_list": [
+  "Geo §1-§6 (geo-s1..s6, ~30 chart): chưa kiểm từng series/đơn vị; đã chỉ ghi id và nguồn data/geo-*.js",
+  "Chart oc-revision (EIA sửa dự báo qua STEO): chưa xác minh giá trị dựng từ data/oil-crude.json",
+  "dau-khi-valuation-history: CAP.pe/CAP.pb và cách bỏ giá trị <=0 (oil-valuation.js:29) chưa đối chiếu với data/valuation-history.json",
+  "GAS: npat_parent > npat ở 2026Q3 (4.576,5 vs 4.569,0): chưa rõ lỗi dữ liệu hay lợi ích CĐ không kiểm soát âm",
+  "rig-perf (S&P/Westwood/PVD bình quân 2025 \"đọc từ biểu đồ PSI/Bloomberg\"): số đọc từ ảnh, độ chính xác chưa kiểm",
+  "oil-map / gas-map (bản đồ): chỉ ghi nhận cấu trúc, không kiểm số",
+  "Tab mt7 Chủ đề nóng (oil-news): chưa đọc nội dung catalyst; catalyst-board.js có trong app/ nhưng index.html không nạp",
+  "valuation-backtest: win6=100% của snapshot P/E n=5: chưa kiểm khả năng trùng lấp cửa sổ",
+  "Ảnh chụp/QA trình duyệt: không chạy được trong audit chỉ đọc nên lỗi trục/tooltip/dual-axis chỉ được đọc từ mã (chRfCrack, oc-balance...) chưa nhìn trên trang"
+ ],
+ "limitations": [
+  "Audit chỉ đọc mã và dữ liệu trong worktree; không chạy trình duyệt, không có ảnh chụp, không xác minh hiển thị (trục, tooltip, ngày lệch).",
+  "Danh sách chart là tĩnh từ mã dựng (index.html + app/*.js). Một số id gộp nhóm (geo-*, dk-fin-*, fuel-tracker); các thẻ legacy trong details.of-rest vẫn tính.",
+  "Không tải dữ liệu mới; mọi con số so sánh lấy từ data/daily-data.js, data/oil/refinery/*.json, data/cycle/oil*.json, data/valuation-backtest/oil.json.",
+  "Chưa đọc DASHBOARD_WORKFLOW.md toàn bộ, chỉ grep theo ngành; chưa đối chiếu SPEC_METHODOLOGY_V2.",
+  "Scorecard là đánh giá chủ quan theo thang giao."
+ ],
+ "scorecard_before": {
+  "total": 57,
+  "data_consistency": {
+   "score": 10,
+   "max": 20,
+   "why": "Mỗi chỉ báo cycle truy được về file nhưng 2/7 lệch định nghĩa (crack, Brent), Dubai hai nguồn lệch 20-37 USD, LNST hợp nhất vs mẹ trộn nhãn, một số hardcode lỗi thời"
+  },
+  "economic_logic": {
+   "score": 13,
+   "max": 20,
+   "why": "Khung giá-biên-khâu rất ngành (crack, tồn kho, cước, backlog) và có caveat; trừ điểm: \"Hàm ý\" gõ cứng ngược validation, note sản lượng nội địa lỗi thời, pha chỉ là động lượng giá"
+  },
+  "investment_insight": {
+   "score": 12,
+   "max": 20,
+   "why": "Từng mã có biến trung gian riêng, chart theo câu hỏi; thiếu chuyển sang LNST/định giá: chưa nói BSR 72-99% LNST, P/E đỉnh lợi nhuận, upstream tách khỏi Brent"
+  },
+  "integration": {
+   "score": 9,
+   "max": 20,
+   "why": "5/7 chỉ báo có chart gốc cùng file, nhưng 1 không có chart, 1 lệch định nghĩa; chưa có liên kết ngược chart->chỉ báo; thiếu chỉ báo cho PVT/PVS/PLX"
+  },
+  "quant": {
+   "score": 5,
+   "max": 10,
+   "why": "Holm, HAC, bootstrap khối, PIT, backtest có chi phí - tốt; nhưng 0/84 pha supported, n 23-31, không no_covid, survivorship chưa đo, rổ tính trùng con-mẹ, look-ahead PGV"
+  },
+  "viz": {
+   "score": 4,
+   "max": 5,
+   "why": "Khung FISC thống nhất, nhiều chế độ xem; chưa kiểm trực quan"
+  },
+  "cross_tab": {
+   "score": 4,
+   "max": 5,
+   "why": "Tổng quan-Bức tranh-Chính sách-Tài chính-Chu kỳ nối bằng link; số mới nhất từ cùng chuỗi; lệch Brent/crack giữa tab"
+  }
+ }
+}

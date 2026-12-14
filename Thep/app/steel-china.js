@@ -113,7 +113,7 @@ function barYoy(host, o) {
 /* Nhiều đường, cùng đơn vị. */
 function lines(host, o) {
   const ss = o.keys.map(S).filter(Boolean); if (!ss.length) return null;
-  const unit = o.unit || ss[0].unit, srcs = [...new Set(ss.map(s => s.source))];
+  const units = [...new Set(ss.map(s => s.unit))], unit = o.unit && units.length < 2 ? o.unit : units.join(' · '), srcs = [...new Set(ss.map(s => s.source))];
   const lastD = ss.map(s => s.pts.at(-1)[0]).sort().at(-1);
   const {bar, body} = card(host, {...o, src: srcs.join(' · '), last: longLab(lastD, ss[0].freq, ss[0])});
   let years = o.years ?? 5;
@@ -121,9 +121,9 @@ function lines(host, o) {
     const dates = [...new Set(ss.flatMap(s => cutRange(s.pts, years).map(p => p[0])))].sort();
     const maps = ss.map(s => new Map(s.pts));
     const opt = baseOpts(unit);
-    opt.plugins.tooltip.callbacks = {title: x => longLab(dates[x[0].dataIndex], ss[0].freq, ss[0]), label: x => x.dataset.label + ': ' + nf(x.raw, o.digits ?? 1) + ' ' + unit, ...tipFooter(srcs)};
+    opt.plugins.tooltip.callbacks = {title: x => longLab(dates[x[0].dataIndex], ss[0].freq, ss[0]), label: x => x.dataset.label + ': ' + nf(x.raw, o.digits ?? 1) + ' ' + (ss[x.datasetIndex]?.unit || unit), ...tipFooter(srcs)};
     if (o.ref != null) opt.plugins.annotation = undefined;
-    mk(canvas(body, o.h || 300), {type: 'line', data: {labels: dates.map(d => lab(d, ss[0].freq)), datasets: ss.map((s, i) => ({label: o.labels?.[i] || s.name, data: dates.map(d => maps[i].get(d) ?? null), borderColor: PAL[i], backgroundColor: PAL[i], pointRadius: 0, borderWidth: 2, spanGaps: true}))}, options: opt});
+    mk(canvas(body, o.h || 300), {type: 'line', data: {labels: dates.map(d => lab(d, ss[0].freq)), datasets: ss.map((s, i) => ({label: o.labels?.[i] || s.name, data: dates.map(d => maps[i].get(d) ?? null), borderColor: PAL[i], backgroundColor: PAL[i], pointRadius: 0, borderWidth: 2, spanGaps: o.gaps !== false}))}, options: opt});
   };
   seg(bar, RANGES.map(([t, y]) => [y, t]), years, y => { years = +y; draw(); });
   csvBtn(bar, o.csv || o.keys[0], seriesCsv(o.keys));
@@ -378,7 +378,8 @@ const SPECS = {
      note: 'HS 2701 gồm cả than nhiệt và than luyện cốc. Australia trống 12/2020–02/2023 trong nguồn. Cơ cấu % chỉ tính tháng có đủ số cả năm nước.'},
     {kind: 'barYoy', key: 'cn_ore', title: 'Sản lượng quặng sắt thô nội địa', id: 'th-cn-14'},
     {kind: 'barYoy', key: 'cn_coke', title: 'Sản lượng than cốc', id: 'th-cn-15'},
-    {kind: 'lines', keys: ['px_ore', 'px_coke', 'px_scrap'], title: 'Giá quặng sắt, than cốc, thép phế tại Trung Quốc', unit: 'CNY/tấn', id: 'th-cn-16', years: 3}],
+    {kind: 'lines', keys: ['px_ore', 'px_coke', 'px_scrap'], title: 'Giá quặng sắt, than cốc, thép phế tại Trung Quốc', unit: 'CNY/tấn', id: 'th-cn-16', years: 3, gaps: false,
+      note: 'Quặng và than cốc tính bằng CNY/tấn, thép phế bằng USD/tấn (đơn vị từng đường ở tooltip). Chuỗi "Than cốc" ở đây khác chuỗi "Than luyện cốc" (Wi 203131) ở chart Giá nguyên liệu đầu vào (Bức tranh ngành, Toàn ngành): số lệch khoảng 17-22%, chưa chốt chuỗi.'}],
   prod: [
     {kind: 'barYoy', key: 'cn_crude', title: 'Sản lượng thép thô', id: 'th-cn-20'},
     {kind: 'barYoy', key: 'cn_pig', title: 'Sản lượng gang', id: 'th-cn-21'},

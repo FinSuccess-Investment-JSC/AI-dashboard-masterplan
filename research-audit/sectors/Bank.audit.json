@@ -1,0 +1,1266 @@
+{
+ "page": "Bank",
+ "cycle_key": "bank",
+ "cycle_tab_present": false,
+ "structure": "Tab hiện hành: mt1 Tổng quan, mt2 Bức tranh ngành (sub-tab Việt Nam / Thế giới-vốn offshore), mt4 Policy, mt7 Chủ đề nóng, mt8 Sources, mt9 Methodology; mt3/mt6 được gộp vào mt2 (research-layout.js:16-31,236); mt5 đã bỏ 25/11/2026. KHÔNG có tab Chu kỳ (INDUSTRY_CYCLE_PROGRESS: blocker iframe).",
+ "charts": [
+  {
+   "id": "bank-funding#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Tăng trưởng YoY: tín dụng, tiền gửi, M2",
+   "series": [
+    "Tín dụng YoY",
+    "Tổng tiền gửi YoY",
+    "M2 YoY"
+   ],
+   "unit": "%",
+   "freq": "tháng",
+   "history": "06/2023–08/2026 (39 điểm)",
+   "source_file": "data/bank-wi-data.js blocks.funding (bảng 19, 301/302 đã điều chỉnh)",
+   "formula_derived": "YoY điểm (không phải 3T); chênh lệch tín dụng−tiền gửi do dashboard trừ",
+   "economic_meaning": "Cung vốn so cầu tín dụng, áp lực giá vốn",
+   "investment_question": "Tín dụng có chạy nhanh hơn huy động, bank có phải trả giá cao hơn để huy động?",
+   "signal_type": "leading (với COF/NIM)",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-funding#2",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Tiền gửi theo đối tượng",
+   "series": [
+    "Dân cư",
+    "TCKT"
+   ],
+   "unit": "triệu tỷ VND",
+   "freq": "tháng",
+   "history": "06/2023–08/2026",
+   "source_file": "data/bank-wi-data.js blocks.funding",
+   "formula_derived": "chia 1e6",
+   "economic_meaning": "Cơ cấu nguồn vốn (TCKT thường kỳ hạn ngắn, nhạy lãi)",
+   "investment_question": "Nguồn tiền gửi đang dịch sang nhóm nào?",
+   "signal_type": "structural",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-credit#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Dư nợ tín dụng nền kinh tế",
+   "series": [
+    "Dư nợ"
+   ],
+   "unit": "triệu tỷ VND",
+   "freq": "tháng",
+   "history": "06/2023–08/2026",
+   "source_file": "data/bank-wi-data.js blocks.credit (75931)",
+   "formula_derived": "chia 1e6",
+   "economic_meaning": "Quy mô cho vay = cơ sở NII",
+   "investment_question": "Quy mô tín dụng hệ thống",
+   "signal_type": "coincident",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-credit#2",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Tăng trưởng tín dụng YoY",
+   "series": [
+    "Tín dụng YoY"
+   ],
+   "unit": "%",
+   "freq": "tháng",
+   "history": "06/2023–08/2026",
+   "source_file": "data/bank-wi-data.js blocks.credit",
+   "formula_derived": "Wi yoy",
+   "economic_meaning": "Tốc độ mở rộng bị hạn mức NHNN chi phối",
+   "investment_question": "Dư địa tăng trưởng còn bao nhiêu?",
+   "signal_type": "coincident",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-credit-sectors#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Dư nợ theo ngành kinh tế (bảng) + YoY theo ngành",
+   "series": [
+    "6 ngành SBV"
+   ],
+   "unit": "tỷ VND, % YoY, % tỷ trọng",
+   "freq": "tháng",
+   "history": "từ 06/2023",
+   "source_file": "data/bank-wi-data.js blocks.credit-sectors",
+   "formula_derived": "tỷ trọng = dư nợ ngành/tổng cùng tháng",
+   "economic_meaning": "Cơ cấu cầu tín dụng, rủi ro BĐS-xây dựng",
+   "investment_question": "Tín dụng đang dồn vào ngành nào, rủi ro tập trung?",
+   "signal_type": "leading (rủi ro NPL)",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-credit-sectors#2",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Cơ cấu dư nợ từng bank · proxy BĐS (bảng)",
+   "series": [
+    "% xây dựng & KD BĐS",
+    "% cá nhân",
+    "% ngắn hạn"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "Q2/2026",
+   "source_file": "data/bank-wi-data.js blocks.credit-sectors.data.banks",
+   "formula_derived": "proxy sàn dưới (23/27 bank)",
+   "economic_meaning": "Tập trung BĐS từng bank",
+   "investment_question": "Bank nào nhạy chu kỳ BĐS?",
+   "signal_type": "risk",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-bonds#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "TPDN bank: phát hành và mua lại theo tháng",
+   "series": [
+    "Phát hành thực",
+    "Mua lại trước hạn"
+   ],
+   "unit": "nghìn tỷ VND",
+   "freq": "tháng/sự kiện",
+   "history": "01/2026–11/2026 (chỉ năm 2026)",
+   "source_file": "data/bank-wi-data.js blocks.bonds",
+   "formula_derived": "tổng tháng do dashboard cộng",
+   "economic_meaning": "Nguồn vốn thay thế tiền gửi, giá vốn cao hơn",
+   "investment_question": "Bank đang bù vốn bằng trái phiếu với coupon bao nhiêu?",
+   "signal_type": "leading (COF)",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-other-funding#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Giấy tờ có giá và tiền gửi KBNN toàn ngành",
+   "series": [
+    "GTCG",
+    "Tiền gửi KBNN"
+   ],
+   "unit": "triệu tỷ VND",
+   "freq": "quý",
+   "history": "2024Q1–2026Q2 (10 quý)",
+   "source_file": "data/bank-wi-data.js blocks.other-funding",
+   "formula_derived": "chia 1e6",
+   "economic_meaning": "Cơ cấu nguồn vốn phi tiền gửi dân cư",
+   "investment_question": "Nguồn vốn rẻ (KBNN) có ổn định?",
+   "signal_type": "structural",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-services-demand#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "P/E trailing rổ VNINDEX (daily)",
+   "series": [
+    "VNINDEX P/E"
+   ],
+   "unit": "x",
+   "freq": "ngày",
+   "history": "128 phiên",
+   "source_file": "data/bank-wi-data.js blocks.services-demand.vnindex",
+   "formula_derived": "",
+   "economic_meaning": "Proxy nhu cầu dịch vụ chứng khoán (gián tiếp)",
+   "investment_question": "Bối cảnh thị trường cho thu phí/tự doanh",
+   "signal_type": "confirmation",
+   "rendered": true,
+   "notes": "Nằm trong block nhu cầu dịch vụ nhưng là định giá thị trường, không phải cầu dịch vụ"
+  },
+  {
+   "id": "bank-services-demand#2",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Xuất–nhập khẩu hàng hóa",
+   "series": [
+    "Xuất khẩu",
+    "Nhập khẩu"
+   ],
+   "unit": "tỷ USD/tháng",
+   "freq": "tháng",
+   "history": "đến 2026-10",
+   "source_file": "data/bank-wi-data.js blocks.services-demand",
+   "formula_derived": "chia 1000",
+   "economic_meaning": "Proxy cầu LC/thanh toán quốc tế",
+   "investment_question": "Cầu thu phí thương mại",
+   "signal_type": "coincident",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-deposit-rates#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Lãi suất huy động bình quân tháng theo nhóm",
+   "series": [
+    "SOBs 12T",
+    "Lớn 12T",
+    "Khác 12T",
+    "SOBs 6-9T",
+    "Khác 6-9T"
+   ],
+   "unit": "%/năm",
+   "freq": "ngày→BQ tháng",
+   "history": "06/2024–11/2026 (30 tháng)",
+   "source_file": "data/bank-wi-data.js blocks.deposit-rates.monthly (242557/9/8...)",
+   "formula_derived": "BQ tháng",
+   "economic_meaning": "Giá vốn huy động biên",
+   "investment_question": "Chi phí vốn đang lên hay xuống?",
+   "signal_type": "leading (NIM)",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-deposit-rates#2",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "LS 12 tháng niêm yết từng bank (bảng)",
+   "series": [
+    "rate_12m"
+   ],
+   "unit": "%/năm",
+   "freq": "ngày",
+   "history": "01/12/2026",
+   "source_file": "data/bank-wi-data.js blocks.deposit-rates.banks_12m",
+   "formula_derived": "",
+   "economic_meaning": "Phân tán giá huy động",
+   "investment_question": "Bank nào trả giá cao?",
+   "signal_type": "confirmation",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-money-market#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Liên ngân hàng ON/1T/2T/1th (nút 30/60 phiên/từ 06/2026)",
+   "series": [
+    "ON",
+    "1 tuần",
+    "2 tuần",
+    "1 tháng"
+   ],
+   "unit": "%/năm",
+   "freq": "ngày",
+   "history": "06/2026–01/12/2026 (129 phiên)",
+   "source_file": "data/bank-wi-data.js blocks.money-market",
+   "formula_derived": "",
+   "economic_meaning": "Thanh khoản hệ thống",
+   "investment_question": "Có căng thẳng thanh khoản?",
+   "signal_type": "leading",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-bank-ratios#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "NIM, COF, YEA TTM toàn ngành",
+   "series": [
+    "NIM TTM",
+    "COF TTM",
+    "YEA TTM"
+   ],
+   "unit": "%",
+   "freq": "quý (TTM)",
+   "history": "2024Q2–2026Q2 (9 quý)",
+   "source_file": "data/bank-wi-data.js blocks.bank-ratios.sector_ttm",
+   "formula_derived": "TTM 4 quý, ngành = tổng hợp Wi",
+   "economic_meaning": "Biên lãi = lãi tài sản − chi phí vốn",
+   "investment_question": "Biên có bị nén?",
+   "signal_type": "coincident",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-bank-ratios#2",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "ROE, CIR, CASA TTM toàn ngành",
+   "series": [
+    "ROE",
+    "CIR",
+    "CASA"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "2024Q2–2026Q2",
+   "source_file": "data/bank-wi-data.js blocks.bank-ratios.sector_ttm",
+   "formula_derived": "CASA không TTM",
+   "economic_meaning": "Sinh lời, hiệu quả, chất lượng nguồn vốn",
+   "investment_question": "ROE có bền?",
+   "signal_type": "lagging",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-bank-ratios#3",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Chỉ số từng bank TTM Q2/2026 (bảng 27 bank)",
+   "series": [
+    "NIM",
+    "COF",
+    "CIR",
+    "CASA",
+    "ROE",
+    "ROA",
+    "LDR"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "Q2/2026",
+   "source_file": "data/bank-wi-data.js blocks.bank-ratios.banks",
+   "formula_derived": "",
+   "economic_meaning": "So sánh chéo bank",
+   "investment_question": "Bank nào định giá thấp so chất lượng?",
+   "signal_type": "structural",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-yield-funding#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "YEA−COF từng bank (bar)",
+   "series": [
+    "YEA−COF"
+   ],
+   "unit": "điểm %",
+   "freq": "quý TTM",
+   "history": "Q2/2026",
+   "source_file": "data/bank-wi-data.js blocks.yield-funding",
+   "formula_derived": "YEA−COF (≠NIM; Wi cảnh báo)",
+   "economic_meaning": "Chênh lệch lãi tài sản−vốn",
+   "investment_question": "Bank nào có chênh lệch lớn?",
+   "signal_type": "coincident",
+   "rendered": true,
+   "notes": "Wi ghi: không dùng thay NIM"
+  },
+  {
+   "id": "bank-yield-funding#2",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "COF TTM 6 bank lớn theo quý",
+   "series": [
+    "6 bank"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "từ 2024Q2",
+   "source_file": "data/bank-wi-data.js blocks.yield-funding",
+   "formula_derived": "",
+   "economic_meaning": "Tái định giá giá vốn",
+   "investment_question": "Ai chịu áp lực COF trước?",
+   "signal_type": "leading",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-income#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Cơ cấu TOI Q2/2026 từng bank (stacked bar)",
+   "series": [
+    "lãi thuần",
+    "dịch vụ",
+    "FX/vàng",
+    "đầu tư CK",
+    "khác"
+   ],
+   "unit": "% TOI",
+   "freq": "quý",
+   "history": "Q2/2026 (1 kỳ)",
+   "source_file": "data/bank-wi-data.js blocks.income",
+   "formula_derived": "",
+   "economic_meaning": "Chất lượng thu nhập (lãi vs phí vs thu một lần)",
+   "investment_question": "Thu nhập có bền?",
+   "signal_type": "structural",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-asset-quality#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Chất lượng tài sản toàn ngành theo quý (nhóm 2, 3–5, VAMC, dự phòng)",
+   "series": [
+    "Nhóm 2",
+    "Nhóm 3–5",
+    "Dự phòng quý"
+   ],
+   "unit": "nghìn tỷ VND",
+   "freq": "quý",
+   "history": "2024Q1–2026Q2 (10 quý)",
+   "source_file": "data/bank-wi-data.js blocks.asset-quality.sector_quarters",
+   "formula_derived": "tỷ lệ = nhóm/tổng nợ phân loại 1–5 (rule-based)",
+   "economic_meaning": "Nợ xấu hình thành, chi phí tín dụng",
+   "investment_question": "Rủi ro tín dụng đang tăng?",
+   "signal_type": "lagging",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-asset-quality#2",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Chất lượng tài sản từng bank (bảng)",
+   "series": [
+    "NPL",
+    "nhóm 2",
+    "bao phủ"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "Q2/2026",
+   "source_file": "data/bank-wi-data.js blocks.asset-quality",
+   "formula_derived": "",
+   "economic_meaning": "Đệm dự phòng từng bank",
+   "investment_question": "Bank nào đệm yếu?",
+   "signal_type": "risk",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-repricing#1",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "title": "Khe hở lãi suất / tài sản sinh lãi (bar) + bảng",
+   "series": [
+    "gap/EA"
+   ],
+   "unit": "%",
+   "freq": "quý",
+   "history": "Q2/2026",
+   "source_file": "data/bank-wi-data.js blocks.repricing",
+   "formula_derived": "gap/EA dashboard chia",
+   "economic_meaning": "Nhạy lãi suất",
+   "investment_question": "Ai hưởng lợi nếu lãi suất tăng?",
+   "signal_type": "leading (NIM)",
+   "rendered": true,
+   "notes": "NVB, SHB, SSB không có số"
+  },
+  {
+   "id": "eib-lending",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam (gập \"Ví dụ một ngân hàng\")",
+   "title": "Eximbank lãi suất cho vay bình quân",
+   "series": [
+    "Toàn bộ",
+    "Cá nhân",
+    "Doanh nghiệp"
+   ],
+   "unit": "%/năm",
+   "freq": "tháng",
+   "history": "01/2026–nay",
+   "source_file": "data/bank-public-data.js (eximbank.com.vn)",
+   "formula_derived": "",
+   "economic_meaning": "Giá đầu ra một bank",
+   "investment_question": "Lãi vay đầu ra một bank",
+   "signal_type": "coincident",
+   "rendered": true,
+   "notes": "Phạm vi 1 bank, không đại diện ngành"
+  },
+  {
+   "id": "eib-spread",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam (gập)",
+   "title": "Eximbank chênh lệch lãi suất bình quân",
+   "series": [
+    "spread"
+   ],
+   "unit": "điểm %",
+   "freq": "tháng",
+   "history": "01/2026–nay",
+   "source_file": "data/bank-public-data.js",
+   "formula_derived": "",
+   "economic_meaning": "Chênh lệch công bố (≠ NIM)",
+   "investment_question": "Chênh lệch giá đầu ra",
+   "signal_type": "coincident",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-valuation#1",
+   "tab": "mt1 (di chuyển từ mt7)",
+   "sub_tab": "Tổng quan",
+   "title": "P/B và P/E ngành 107 theo ngày",
+   "series": [
+    "P/B ngành",
+    "P/E ngành"
+   ],
+   "unit": "x",
+   "freq": "ngày",
+   "history": "2025-09-03 → 2026-10-08 (282 phiên), dừng 08/10",
+   "source_file": "data/bank-wi-data.js blocks.valuation.sector_daily",
+   "formula_derived": "trailing (EPS/BVPS trailing Wi)",
+   "economic_meaning": "Định giá ngành",
+   "investment_question": "Ngành đắt/rẻ so lịch sử?",
+   "signal_type": "valuation",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-valuation#2",
+   "tab": "mt1",
+   "sub_tab": "Tổng quan",
+   "title": "P/B từng bank (bar) + bảng P/B, P/E, ROE, BVPS, EPS",
+   "series": [
+    "P/B"
+   ],
+   "unit": "x",
+   "freq": "ngày",
+   "history": "01/12/2026",
+   "source_file": "data/bank-wi-data.js blocks.valuation.banks",
+   "formula_derived": "P/E âm hiển thị nguyên (SGB −146,1x)",
+   "economic_meaning": "P/B so ROE",
+   "investment_question": "Bank nào P/B thấp hơn mức ROE đáng có?",
+   "signal_type": "valuation",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-fx",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam · Tỷ giá & USD",
+   "title": "USD/VND (VCB mua/bán, trung tâm, tự do), DXY, USD/JPY",
+   "series": [
+    "VCB bán",
+    "trung tâm",
+    "tự do",
+    "DXY",
+    "USDJPY"
+   ],
+   "unit": "VND/USD, chỉ số",
+   "freq": "ngày",
+   "history": "06/2026–02/12/2026",
+   "source_file": "data/bank-wi-data.js blocks.fx",
+   "formula_derived": "JPYUSD = 1/USDJPY",
+   "economic_meaning": "Áp lực tỷ giá lên chính sách lãi suất",
+   "investment_question": "Dư địa hạ lãi suất?",
+   "signal_type": "leading",
+   "rendered": true,
+   "notes": ""
+  },
+  {
+   "id": "bank-omo",
+   "tab": "(không render)",
+   "sub_tab": "—",
+   "title": "OMO bơm/hút ròng và lưu hành",
+   "series": [
+    "net",
+    "outstanding",
+    "net_5d"
+   ],
+   "unit": "tỷ VND",
+   "freq": "ngày",
+   "history": "06/2026–01/12/2026",
+   "source_file": "data/bank-wi-data.js blocks.omo",
+   "formula_derived": "tổng 5 phiên dashboard cộng",
+   "economic_meaning": "Thanh khoản NHNN bơm",
+   "investment_question": "NHNN đang bơm hay hút?",
+   "signal_type": "leading",
+   "rendered": false,
+   "notes": "Không có host sau khi bỏ tab 5 (bank-dashboard.js:12); R.omo trả null vì card không tồn tại"
+  },
+  {
+   "id": "bank-bonds-macro",
+   "tab": "(không render)",
+   "sub_tab": "—",
+   "title": "Lợi suất TPCP VN/Mỹ và đấu thầu KBNN",
+   "series": [
+    "vn_1y..20y",
+    "us_10y",
+    "sessions"
+   ],
+   "unit": "%, tỷ VND",
+   "freq": "ngày/phiên",
+   "history": "06/2026–02/12 (đấu thầu đến 21/10)",
+   "source_file": "data/bank-wi-data.js blocks.bonds-macro",
+   "formula_derived": "",
+   "economic_meaning": "Chi phí vốn dài hạn",
+   "investment_question": "Lợi suất trái phiếu đang lên?",
+   "signal_type": "leading",
+   "rendered": false,
+   "notes": "Không render (tab 5 đã bỏ)"
+  },
+  {
+   "id": "bank-macro",
+   "tab": "(không render)",
+   "sub_tab": "—",
+   "title": "GDP, FDI, đầu tư công, ngân sách, XNK, cán cân",
+   "series": [
+    "gdp",
+    "fdi",
+    "public_inv",
+    "budget",
+    "trade"
+   ],
+   "unit": "% / triệu USD / tỷ VND",
+   "freq": "quý/tháng/YTD",
+   "history": "đến 2026-10",
+   "source_file": "data/bank-wi-data.js blocks.macro",
+   "formula_derived": "",
+   "economic_meaning": "Cầu tín dụng vĩ mô",
+   "investment_question": "Cầu vốn có được hỗ trợ?",
+   "signal_type": "leading",
+   "rendered": false,
+   "notes": "Không render"
+  },
+  {
+   "id": "bank-forecast",
+   "tab": "(không render)",
+   "sub_tab": "—",
+   "title": "Dự báo CTCK/IMF/WB/ADB (bảng)",
+   "series": [
+    "by_indicator"
+   ],
+   "unit": "theo dòng",
+   "freq": "sự kiện",
+   "history": "đến 25/11/2026",
+   "source_file": "data/bank-wi-data.js blocks.forecast",
+   "formula_derived": "",
+   "economic_meaning": "Kỳ vọng thị trường",
+   "investment_question": "Đồng thuận dự báo?",
+   "signal_type": "confirmation",
+   "rendered": false,
+   "notes": "Không render; có cờ is_target"
+  },
+  {
+   "id": "bank-news",
+   "tab": "(không render)",
+   "sub_tab": "—",
+   "title": "CBTT HOSE & news alert Wi",
+   "series": [
+    "exchange_news",
+    "ai_news"
+   ],
+   "unit": "sự kiện",
+   "freq": "sự kiện",
+   "history": "đến 01/12/2026",
+   "source_file": "data/bank-wi-data.js blocks.news",
+   "formula_derived": "",
+   "economic_meaning": "Catalyst sự kiện",
+   "investment_question": "Sự kiện nào sắp tới?",
+   "signal_type": "confirmation",
+   "rendered": false,
+   "notes": "research-editorial.js:66 tham chiếu #bank-news nhưng card không tồn tại"
+  }
+ ],
+ "tables": [
+  {
+   "id": "bank-rows",
+   "tab": "mt1/mt7 (Key players)",
+   "title": "Chỉ số so sánh từng bank (lọc nhóm/mã)",
+   "cols": "NIM, CASA, NPL, ROE, P/B",
+   "source": "data/bank-wi-data.js bank-ratios+valuation",
+   "note": "Trùng 4 cột với bank-bank-ratios#3 (cùng nguồn)"
+  },
+  {
+   "id": "bank-valuation (financial-comparison)",
+   "tab": "mt1",
+   "title": "Bảng so sánh 11 bank: LN/tổng thu nhập, ROE kỳ, ROA, CIR, tăng trưởng thu nhập, tiền",
+   "source": "data/company-comparison.json (stockanalysis.com + VNDirect quote), FY2025 + quý",
+   "note": "Nguồn thứ ba, kỳ FY2025/quý khác TTM Q2/2026 của Wi"
+  },
+  {
+   "id": "company-trend",
+   "tab": "mt1",
+   "title": "Xu hướng doanh nghiệp theo quý",
+   "source": "data/company-quarterly.json (VNDirect)",
+   "note": "Chưa xác minh bank có trong danh sách (review_list)"
+  },
+  {
+   "id": "source-rows",
+   "tab": "mt8 Sources",
+   "title": "Danh mục nguồn 25 block",
+   "source": "bank-content.js + bank-wi.js:~380",
+   "note": ""
+  },
+  {
+   "id": "policy-timeline",
+   "tab": "mt4",
+   "title": "Mốc pháp lý TT22/2019, TT14/2025, TT25/2026, TT29/2026",
+   "source": "data/bank/evidence.json (chỉ 1 mục TT29)",
+   "note": "TT14, TT25 không có dòng trong evidence.json"
+  },
+  {
+   "id": "players",
+   "tab": "mt7 -> mt1",
+   "title": "Nhóm bank (SOBs/Tư nhân lớn/vừa/khác)",
+   "source": "bank-content.js groups",
+   "note": "Nhóm theo flow nghiên cứu, khác GROUPS trong cycle config (sob/priv_large/priv_small)"
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "flow-svg",
+   "tab": "mt1",
+   "title": "Luồng vốn & nơi hình thành lợi nhuận (SVG tĩnh)",
+   "note": "Khung cơ chế AI 11/09/2026, không dữ liệu"
+  },
+  {
+   "id": "kpis",
+   "tab": "mt1",
+   "title": "4 KPI: Huy động↔Tín dụng, NIM & giá vốn, NPL & credit cost, Giới hạn",
+   "note": "Ghi đè bởi bank-wi.js:~389-392 (số động, nhãn kỳ \"TTM Q2/2026\" hardcode)"
+  },
+  {
+   "id": "doc-nhanh",
+   "tab": "mt1",
+   "title": "Đọc nhanh",
+   "note": "Sinh bởi bank-wi.js:~394-400, nhãn \"(T7/2026)\", \"(T6/2026)\", \"coupon 8–9,7%\" hardcode"
+  },
+  {
+   "id": "overview-watch",
+   "tab": "mt1",
+   "title": "5 chỉ báo cần theo dõi (rule-based)",
+   "note": "Ngưỡng AI đề xuất (bank-wi.js:~402-411), chưa kiểm định"
+  },
+  {
+   "id": "bank-framework",
+   "tab": "mt1",
+   "title": "Đọc ngân hàng qua ba lớp",
+   "note": "research-layout.js:174"
+  },
+  {
+   "id": "ifc-vpbank",
+   "tab": "mt2",
+   "sub_tab": "Thế giới/vốn offshore",
+   "title": "VPBank · IFC 150 triệu USD",
+   "note": "Sự kiện 2026, cập nhật 04/07/2026"
+  },
+  {
+   "id": "methodology",
+   "tab": "mt9",
+   "title": "Methodology (research-layout.js:178)",
+   "note": "NPL = nhóm 3–5/dư nợ cho vay, khác mẫu số của asset-quality (nợ phân loại 1–5)"
+  },
+  {
+   "id": "insights",
+   "tab": "mt2",
+   "title": "chart-insight từng block (AI 11/09/2026)",
+   "note": "~20 đoạn văn bản động lẫn nhãn hardcode (bank-wi.js)"
+  }
+ ],
+ "driver_map": {
+  "chain": "Economic driver (GDP, FDI, đầu tư công, hạn mức) → Cung–Cầu vốn (tiền gửi, tín dụng) → Volume (dư nợ) / Pricing (lãi suất huy động, YEA) → Revenue (NII, TOI) → Cost/Margin (COF, NIM, CIR, dự phòng) → Earnings (LNST) → Valuation (P/B, P/E) → Stock",
+  "demand": [
+   "bank-credit#1",
+   "bank-credit#2",
+   "bank-credit-sectors#1",
+   "bank-services-demand#2",
+   "bank-macro (không render)"
+  ],
+  "supply": [
+   "bank-funding#1",
+   "bank-funding#2",
+   "bank-bonds#1",
+   "bank-other-funding#1",
+   "bank-omo (không render)"
+  ],
+  "pricing": [
+   "bank-deposit-rates#1",
+   "bank-deposit-rates#2",
+   "bank-money-market#1",
+   "eib-lending",
+   "eib-spread",
+   "bank-bonds-macro (không render)"
+  ],
+  "cost": [
+   "bank-yield-funding#2",
+   "bank-bank-ratios#1 (COF)",
+   "bank-repricing#1"
+  ],
+  "margin": [
+   "bank-bank-ratios#1 (NIM)",
+   "bank-yield-funding#1",
+   "bank-income#1"
+  ],
+  "utilization": [
+   "bank-funding#1 (khoảng cách tín dụng−tiền gửi)",
+   "LDR trong bank-bank-ratios#3 (LDR kế toán)"
+  ],
+  "inventory": [
+   "không áp dụng; tài sản rủi ro: bank-asset-quality"
+  ],
+  "capex": [
+   "không có chart (tăng vốn/cổ tức chỉ có text research-layout.js:174)"
+  ],
+  "earnings": [
+   "bank-bank-ratios#2 (ROE)",
+   "bank-income#1",
+   "bank-asset-quality#1 (dự phòng)",
+   "financial-comparison (11 bank)"
+  ],
+  "valuation": [
+   "bank-valuation#1",
+   "bank-valuation#2"
+  ],
+  "policy": [
+   "policy-timeline mt4",
+   "bank-money-market#1 (lãi suất điều hành)",
+   "bank-fx"
+  ],
+  "gaps": "Không có chart cho: CAR/LCR/LDR pháp lý, room tín dụng, chi phí tín dụng chuỗi dài, tăng trưởng LNST toàn ngành (chỉ có trong data/cycle/bank.json, không hiển thị), hình thành nợ xấu, forward P/E, định giá nhiều năm (sector_daily chỉ 13 tháng)."
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "credit_total",
+   "label": "Tín dụng toàn nền kinh tế",
+   "role": "coincident",
+   "source_chart": "bank-credit#1 (dư nợ), bank-credit#2 (YoY), bank-funding#1 (YoY)",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "dataset": "data/bank-wi-data.js blocks.credit.data.value (macro:19:75931); data/raw/cycle/bank/series/credit_total_level.json",
+   "transform": "cycle: yoy3m (tổng 3 tháng/cùng kỳ−1); page: YoY điểm Wi",
+   "freq": "tháng",
+   "known_lag": "cuối tháng+45 ngày (cycle); Wi trễ 1–3 tháng",
+   "expected": "đồng pha NII; note bank.py: dẫn trước NPL 4–8 quý (không có kiểm định trong repo)",
+   "validation": "n=43; r(revenue_yoy,all)=0,436 p_adj=1,0 weak; npat r=0,261 weak; 8/8 cặp view-target weak; lag chạm biên [0,6]",
+   "match": "KHỚP cấp độ: cùng chuỗi, 08/2026 = 20.489.434 tỷ ở cả hai file",
+   "diff": "LỆCH biến đổi: page YoY T8 = 17,38% vs cycle g3 T8 = 17,50% (3T); cycle có thêm T9/2026 = 20.769.227 (g3 17,29%) mà page chưa có; lịch sử page 06/2023+ (39 điểm) vs cycle 12/2014+ (142)",
+   "limitation": "Pha cycle chỉ dùng chuỗi này; 4 view dùng chung",
+   "trace": "partial"
+  },
+  {
+   "indicator": "deposits_total",
+   "label": "Huy động toàn nền kinh tế",
+   "role": "leading",
+   "source_chart": "bank-funding#1, bank-funding#2",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "dataset": "data/bank-wi-data.js blocks.funding.data.deposits_total (302:265969)",
+   "transform": "yoy3m (cycle) vs YoY điểm (page)",
+   "freq": "tháng",
+   "known_lag": "+45 ngày",
+   "expected": "nguồn vốn dẫn trước tín dụng (giả thuyết)",
+   "validation": "8 cặp: 2 supported (priv_large lag 6: r=0,66 p_adj=0,0018 revenue; r=0,64 p_adj=0,030 npat), còn lại weak; lag 6 = biên khoảng thử",
+   "match": "KHỚP: 08/2026 = 17.771.452 tỷ",
+   "diff": "page YoY 13,65% vs cycle g3 13,21% (T8); cycle có T9 = 18.089.561",
+   "limitation": "Chuỗi hệ thống chung nhưng chỉ có ý nghĩa ở priv_large; kiểm với revenue_yoy chứ không với tín dụng",
+   "trace": "partial"
+  },
+  {
+   "indicator": "deposit_rate_large",
+   "label": "LS huy động 12T nhóm NHTM lớn",
+   "role": "leading (direction −1)",
+   "source_chart": "bank-deposit-rates#1 (series \"Lớn 12T\")",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "dataset": "data/bank-wi-data.js blocks.deposit-rates.monthly.m12_large (242557); series deposit_rate_12m_large_wi",
+   "transform": "diff3m",
+   "freq": "tháng (BQ từ ngày)",
+   "known_lag": "3 ngày",
+   "expected": "LS tăng nén NIM, báo hiệu tín dụng nóng",
+   "validation": "8 cặp weak: r(revenue,all,lag5)=−0,262 p_adj=1,0",
+   "match": "KHỚP 30/30 tháng (06/2024–11/2026), trùng tuyệt đối; 11/2026 = 5,6375",
+   "diff": "Page chỉ vẽ từ 06/2024, cycle từ 05/2015 (139 tháng); data_quality gắn cờ 49 tháng (lặp số/lệch MAD) gồm 2026-05..10; nhóm \"lớn\" Wi = MBB/ACB/TCB/VPB khác priv_large của cycle (8 bank)",
+   "limitation": "Chuỗi dùng chung cho mọi view",
+   "trace": "full (lịch sử bị cắt ở page)"
+  },
+  {
+   "indicator": "interbank_on",
+   "label": "LS liên ngân hàng qua đêm",
+   "role": "leading",
+   "source_chart": "bank-money-market#1 (ON)",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "dataset": "data/bank-wi-data.js blocks.money-market.data.ib_on (129 điểm ngày từ 06/2026)",
+   "transform": "level; BQ tháng",
+   "freq": "ngày→tháng",
+   "known_lag": "1 ngày",
+   "expected": "ON cao = thanh khoản căng",
+   "validation": "insufficient (n=0)",
+   "match": "KHỚP cấp độ: cycle 06–11/2026 = 5,41; 4,05; 4,21; 3,41; 3,63; 5,04 (BQ ngày Wi)",
+   "diff": "cycle tháng 12 = None dù Wi có 01/12 = 4,9",
+   "limitation": "Không kiểm định được (7 tháng); ON dao động 0,48–12,49%",
+   "trace": "full"
+  },
+  {
+   "indicator": "sector_nim",
+   "label": "NIM toàn ngành (quý, chưa annualize)",
+   "role": "coincident",
+   "source_chart": "KHÔNG có chart cùng chuỗi: bank-bank-ratios#1 vẽ NIM TTM (3,006% Q2/2026)",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "dataset": "data/bank-wi-data.js blocks.bank-ratios.data.sector_quarterly.nim",
+   "transform": "level",
+   "freq": "quý",
+   "known_lag": "+45 ngày",
+   "expected": "đồng pha thu nhập",
+   "validation": "insufficient, n=10, r(revenue)=−0,23 (dấu ngược kỳ vọng)",
+   "match": "Giá trị khớp sector_quarterly (0,7675% Q2/2026)",
+   "diff": "KHÁC phiên bản: cycle 0,7675% (quý, chưa annualize) vs page 3,006% (TTM); page chỉ nhắc 0,77% trong chú thích annualization_note",
+   "limitation": "10 quý vs page 9 quý TTM; cần chart hoặc nhãn nối",
+   "trace": "definition mismatch"
+  },
+  {
+   "indicator": "sector_casa",
+   "label": "CASA toàn ngành",
+   "role": "leading",
+   "source_chart": "bank-bank-ratios#2 (series CASA)",
+   "tab": "mt2",
+   "sub_tab": "Việt Nam",
+   "dataset": "data/bank-wi-data.js blocks.bank-ratios.data.sector_ttm.casa_ratio",
+   "transform": "level",
+   "freq": "quý",
+   "known_lag": "+45",
+   "expected": "CASA cao → COF thấp → NIM tốt",
+   "validation": "insufficient n=10",
+   "match": "KHỚP: 20,4309% vs 0,2043086 (2026Q2)",
+   "diff": "cycle 10 quý (từ 2024Q1) vs page 9 điểm",
+   "limitation": "Không kiểm định",
+   "trace": "full"
+  },
+  {
+   "indicator": "sector_npl",
+   "label": "Tỷ lệ nợ xấu nhóm 3–5 toàn ngành",
+   "role": "lagging",
+   "source_chart": "KPI hero (bank-wi.js:~391) và hàng \"Nợ xấu\" trong Đọc nhanh; asset-quality#1 chỉ vẽ số tuyệt đối",
+   "tab": "mt1/mt2",
+   "sub_tab": "Việt Nam",
+   "dataset": "data/bank-wi-data.js blocks.bank-ratios.sector_quarterly/ttm npl_ratio",
+   "transform": "level",
+   "freq": "quý",
+   "known_lag": "+45",
+   "expected": "trễ 4–8 quý sau tín dụng nóng (không kiểm)",
+   "validation": "insufficient n=10; r(revenue)=−0,54 p_adj 0,43",
+   "match": "Khớp npl_ratio Wi 2,0197% (Q2/2026)",
+   "diff": "LỆCH định nghĩa: asset-quality dùng npl_share_of_classified = 2,037% (Q2/2026), cùng trang",
+   "limitation": "Hai tỷ lệ NPL khác nhau hiển thị song song",
+   "trace": "partial"
+  }
+ ],
+ "findings": [
+  {
+   "id": "BANK-01",
+   "severity": "P0",
+   "category": "integration",
+   "location": "Bank/index.html (không có tab Chu kỳ, không nạp assets/sector-cycle.js); INDUSTRY_CYCLE_PROGRESS.json mục bank",
+   "problem": "Dữ liệu chu kỳ có sẵn (data/cycle/bank.json/.js, bank-research.*: 4 view, 7 chỉ báo, 10 sự kiện chuyển pha 2017–2026, backtest) nhưng trang Bank không hiển thị; pha hiện tại (Giảm tốc từ 2026-02, tín hiệu 14/06/2026) và kết luận kiểm định không tới người dùng. Bank nhúng iframe bank-dashboard nên UI ở repo khác.",
+   "fix": "Gắn tab Chu kỳ (assets/sector-cycle.js, data/cycle/bank.js) ở repo bank-dashboard hoặc Bank/index.html khi chốt hướng. Không tạo chart mới ở đây.",
+   "auto_fixable": false,
+   "files": [
+    "Bank/index.html",
+    "data/cycle/bank.js"
+   ]
+  },
+  {
+   "id": "BANK-02",
+   "severity": "P0",
+   "category": "data-consistency",
+   "location": "Bank/app/bank-wi.js:298 và :300 (insight macro)",
+   "problem": "Nhãn kỳ hardcode sai so với số động: \"GDP thực Q2/2026 tăng 9,95%\" nhưng 9,948 là điểm 2026-09-01 (Q3), Q2 = 8,812. \"FDI thực hiện 8T 24,08 tỷ USD\", \"đầu tư công 8T\", \"thu ngân sách 6T\" dùng điểm cuối 2026-10/2026-10/2026-09 (10T/10T/9T). Block macro hiện không render (BANK-05), mở lại sẽ ghi sai kỳ.",
+   "fix": "Sinh nhãn kỳ từ point[0] của chính điểm cuối thay vì chuỗi cố định \"Q2/2026\", \"8T\", \"6T\".",
+   "auto_fixable": true,
+   "files": [
+    "Bank/app/bank-wi.js"
+   ]
+  },
+  {
+   "id": "BANK-03",
+   "severity": "P0",
+   "category": "data-consistency",
+   "location": "Bank/app/bank-wi.js:151, :399, :206",
+   "problem": "Nhãn tháng hardcode lệch dữ liệu: (a) :399 \"tín dụng tăng 17,4% YoY (T7/2026) … tiền gửi 13,6% (T6/2026)\" nhưng cả hai điểm cuối là 2026-08; (b) :151 \"Tín dụng tháng 7/2026\" cũng là T8; (c) :206 \"tăng từ 4,68% (T9/2025) lên 5,40% (T7/2026)\": 5,40% là tháng 11/2026; SOBs 12T đạt đỉnh 5,9% (04–09/2026) rồi hạ 5,70% (T10), 5,40% (T11), nên câu \"tăng… đi thẳng vào COF\" ngược chiều số hiện tại. Đây là câu kết luận hiển thị ở Đọc nhanh và card lãi suất huy động.",
+   "fix": "Dùng mo(p[0]) cho nhãn; viết lại câu :206 theo \"đỉnh 5,9% (T4–T9/2026), hiện 5,40% (T11)\".",
+   "auto_fixable": true,
+   "files": [
+    "Bank/app/bank-wi.js"
+   ]
+  },
+  {
+   "id": "BANK-04",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "Bank/app/bank-wi.js:213, :268, :277, :289, :180",
+   "problem": "Hằng số lỗi thời trong lời giải thích: ON \"0,75%–12,49%\" nhưng min dữ liệu = 0,48; \"1 tháng gần trần cho vay qua đêm NHNN (5%)\" trong khi 1T = 6,8% và ON 30/11 = 7,16%; OMO \"dưới đỉnh ~300 nghìn tỷ hồi tháng 6\" trong khi max lưu hành = 255.227 (09/09); FX \"rủi ro đảo chiều nếu DXY quay lại vùng 101\" trong khi DXY = 104,72 (cao nhất mẫu 98,26–104,72), USD/JPY 160,8; TPCP \"4,43% từ 4,35% (7/2026)\" phiên đấu thầu cuối 21/10; :180 \"tháng 9/2026 snapshot đến 11/09, phát hành 0\" trong khi 09/2026 = 43,8 nghìn tỷ và dữ liệu đến 25/11; policy_rates.date 2026-09-11.",
+   "fix": "Bỏ số hardcode hoặc tính từ dữ liệu (min/max/ngày); cập nhật limitation :180.",
+   "auto_fixable": true,
+   "files": [
+    "Bank/app/bank-wi.js"
+   ]
+  },
+  {
+   "id": "BANK-05",
+   "severity": "P1",
+   "category": "integration",
+   "location": "Bank/app/bank-dashboard.js:10-13; Bank/index.html chỉ có data-blocks=\"2,3,4,6,7\"",
+   "problem": "Block thuộc tab 5 (omo, bonds-macro, macro, forecast, news) không có host sau khi bỏ tab 5 (25/11/2026) nên card không tạo, R.omo/R[\"bonds-macro\"]/R.macro/R.forecast/R.news trả null. Hero/global-gap vẫn ghi \"20/20 nhóm đã nối\" (bank-wi.js:~390) và monitor \"Thanh khoản & tỷ giá\" dựa trên omo/money-market mà người dùng không thấy chart gốc; catalyst-board.js, research-editorial.js:66 tham chiếu card không tồn tại.",
+   "fix": "Thêm host (data-blocks=\"5\" trong sub-tab thế giới) hoặc ghi rõ \"đã nối nhưng chưa hiển thị\". Không xóa chart.",
+   "auto_fixable": false,
+   "files": [
+    "Bank/index.html",
+    "Bank/app/bank-dashboard.js",
+    "Bank/app/research-layout.js"
+   ]
+  },
+  {
+   "id": "BANK-06",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "bank-wi.js:250 (derived_note), :391, research-layout.js:178 (Methodology)",
+   "problem": "Hai tỷ lệ NPL cùng nhãn: asset-quality = nhóm 3–5 / tổng nợ phân loại 1–5 (Q2/2026 = 2,037%); KPI hero, Đọc nhanh và cycle sector_npl = npl_ratio Wi (Q2/2026 = 2,0197%; Q1 = 1,9707% vs 2,008%). Methodology ghi \"NPL = nhóm 3–5/dư nợ cho vay\".",
+   "fix": "Gắn nhãn định nghĩa tại từng chỗ hoặc dùng một chuỗi; ghi chú trong Methodology.",
+   "auto_fixable": true,
+   "files": [
+    "Bank/app/bank-wi.js",
+    "Bank/app/research-layout.js"
+   ]
+  },
+  {
+   "id": "BANK-07",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "bank-wi.js:325-329, :381; data/bank-wi-data.js valuation.sector_daily",
+   "problem": "Định giá lệch ngày: sector_daily kết thúc 2026-10-08 (P/B 1,414, P/E 8,44) trong khi bảng từng bank giá 2026-12-01 và block ghi latest_observation 2026-12-01; insight so sánh mà không nêu P/B ngành cũ 2 tháng. Caption :381 ghi cố định \"P/B giá 10/09/2026\" (thực tế 01/12/2026). SGB P/E −146,1x và NVB 47,9x (ROE 2,5%) hiển thị không cờ n/m.",
+   "fix": "Caption lấy từ price_date; ghi \"chuỗi ngành đến 08/10\"; hiển thị n/m cho P/E ≤0 (chỉ lớp hiển thị).",
+   "auto_fixable": true,
+   "files": [
+    "Bank/app/bank-wi.js"
+   ]
+  },
+  {
+   "id": "BANK-08",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "data/company-comparison.json (11 bank, stockanalysis.com) vs data/bank-wi-data.js vs data/cycle/bank.json",
+   "problem": "Ba nguồn cho cùng bank khác kỳ/định nghĩa: VCB ROE FY2025 = 15,31% (company-comparison) vs ROE TTM Q2/2026 = 18,03% (Wi valuation) cùng tab Tổng quan; TOI/NII quý khớp Wi–VNDirect (VCB Q2: 26.371,6/19.141,8) nhưng bảng so sánh dùng doanh thu FY riêng. Người đọc thấy hai ROE VCB khác nhau không rõ kỳ.",
+   "fix": "Thêm ghi chú kỳ (FY2025 vs TTM Q2/2026) cạnh mỗi bảng; không đổi số.",
+   "auto_fixable": true,
+   "files": [
+    "Bank/app/financial-comparison.js"
+   ]
+  },
+  {
+   "id": "BANK-09",
+   "severity": "P1",
+   "category": "traceability",
+   "location": "data/cycle/bank.json indicators vs data/bank-wi-data.js",
+   "problem": "Cycle và chart Bức tranh ngành cùng nguồn nhưng khác lịch sử và biến đổi: page 06/2023+ (tín dụng/tiền gửi), 06/2024+ (LS huy động) vs cycle 12/2014+/05/2015+; page YoY điểm (T8 17,38%) vs cycle g3 (T8 17,50%); cycle đến T9/2026 (20.769.227 tỷ, known 14/11) còn page dừng T8. sector_nim cycle là NIM quý chưa annualize (0,77%) mà page chỉ vẽ NIM TTM (3,01%).",
+   "fix": "Khi gắn tab Chu kỳ, mỗi chỉ báo liên kết tới #bank-… tương ứng; mở rộng lịch sử chart từ data/cycle (đã có, không dữ liệu mới), giữ chart cũ.",
+   "auto_fixable": false,
+   "files": [
+    "Bank/app/bank-wi.js",
+    "data/cycle/bank.json"
+   ]
+  },
+  {
+   "id": "BANK-10",
+   "severity": "P1",
+   "category": "cycle-logic",
+   "location": "data/cycle/bank.json views.all.op.rows[-1]; scripts/cycle_configs/bank.py CONFIG.phase",
+   "problem": "Pha \"Giảm tốc/regime down\" tại 2026-09 khi g3 = 17,29% (percentile 100%, z = 1,77; max mẫu 20,27% tại 2025-11) vì d = −0,66 điểm % vượt ngưỡng chết 0,44. Nhãn mô tả đạo hàm, không mức: dễ đọc là chu kỳ tín dụng yếu trong khi rủi ro hình thành NPL trễ lại cao nhất. Pha chỉ do một chuỗi tổng tín dụng (chịu hạn mức NHNN); 4 view dùng cùng chuỗi nên op giống hệt (g3 = 0,1729), chỉ khác fin.",
+   "fix": "Hiển thị cạnh nhãn pha: g3 và percentile (đã có trong rows[].pct); ghi \"chu kỳ cung tín dụng theo hạn mức ≠ chu kỳ lợi nhuận\"; cân nhắc gộp 3 view nhóm vì không có tín dụng theo nhóm.",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/bank.py",
+    "assets/sector-cycle.js"
+   ]
+  },
+  {
+   "id": "BANK-11",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/cycle/bank.json validation.items; data/cycle/bank-research.json phase_backtest",
+   "problem": "Bằng chứng yếu: 32 cặp, 2 supported (n_supported_not_robust=0 theo summary), cả hai là deposits_total→priv_large tại lag 6 (biên khoảng thử [0,6]), chuỗi hệ thống chung nhưng chỉ có nghĩa ở một nhóm. credit_total weak cả 8 (r=0,12–0,44, p_adj=1,0). Backtest pha: expansion/slowdown đều weak ở mọi chân trời; \"stable\" 6T mới supported (13 episode); slowdown 12T excess +15,7% > expansion +8,9% (ngược trực giác). Thiên lệch sống sót chưa đo (delisted rỗng), rổ chỉ 24 mã; sự kiện 2026-04: lợi nhuận (B) xác nhận trước tín hiệu vận hành (A) 30 ngày (lag_days −30).",
+   "fix": "Giữ số; khi hiển thị ghi rõ \"chưa đủ bằng chứng\" cho nhãn pha; không dùng pha làm tín hiệu mua/bán.",
+   "auto_fixable": false,
+   "files": [
+    "data/cycle/bank.json",
+    "data/cycle/bank-research.json"
+   ]
+  },
+  {
+   "id": "BANK-12",
+   "severity": "P1",
+   "category": "economic-logic",
+   "location": "scripts/cycle_configs/bank.py indicators[].note, role",
+   "problem": "Ghi chú khẳng định không có bằng chứng trong repo: credit_total \"dẫn trước nợ xấu 4-8 quý\", sector_npl \"tăng sau 4-8 quý tín dụng nóng\": NPL chỉ 10 quý (2024Q1–2026Q2), lag không kiểm định được; deposits_total \"leading\" kiểm với revenue_yoy chứ không với tín dụng; role gán bằng giả thuyết (INDUSTRY_CYCLE_DATA_GAPS.md: nhiều nhãn dẫn dắt thực ra đồng pha).",
+   "fix": "Sửa note thành \"giả thuyết kinh tế, chưa kiểm định trong mẫu\"; build lại bằng sector_cycle_build.py.",
+   "auto_fixable": true,
+   "files": [
+    "scripts/cycle_configs/bank.py",
+    "data/cycle/bank.json",
+    "data/cycle/bank.js"
+   ]
+  },
+  {
+   "id": "BANK-13",
+   "severity": "P1",
+   "category": "integration",
+   "location": "scripts/cycle_configs/bank.py drivers d_earn.indicators=[]; indicators[]",
+   "problem": "Cycle thiếu các chỉ báo bank đã có trong bank-wi-data: COF/YEA TTM, chênh lệch tín dụng−tiền gửi, nhóm 2, bao phủ, chi phí dự phòng, ON/OMO/TPCP, P/B ngành; driver \"Earnings\" rỗng. NIM chỉ có 1 chuỗi 10 quý chưa annualize.",
+   "fix": "Thêm chỉ báo status=partial cho COF/YEA, g2, bao phủ, provision (có sẵn trong bank-wi-data, không dữ liệu mới).",
+   "auto_fixable": false,
+   "files": [
+    "scripts/cycle_configs/bank.py"
+   ]
+  },
+  {
+   "id": "BANK-14",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "data/cycle/bank.json views.all.fin (2026Q2); data_quality.notes[0]",
+   "problem": "VCB 2026Q2 LNST mẹ 14.542 tỷ (Q1 9.457; Q3 9.033) đóng góp +5.710 tỷ = 33,7% mức tăng LNST ngành Q2; npat_yoy ngành 24,3% (ex-top 18,45%), pha fin Q2 = expansion (d +10,9 điểm %) rồi Q3 = slowdown. Cờ chỉ nằm ở notes của cycle; trang Bank không nêu: ROE TTM ngành 17,55% (Q2) và Đọc nhanh chứa đỉnh này.",
+   "fix": "Thêm data-gap ở card bank-ratios: \"VCB Q2/2026 chứa khoản bất thường chưa xác minh (~+5.000 tỷ)\".",
+   "auto_fixable": true,
+   "files": [
+    "Bank/app/bank-wi.js"
+   ]
+  },
+  {
+   "id": "BANK-15",
+   "severity": "P1",
+   "category": "data-consistency",
+   "location": "Bank/app/bank-wi.js:19 (AI_DATE), Bank/index.html hero pill, bank-wi.js:376,381,387,406",
+   "problem": "Dấu thời gian cố định: AI_DATE = 11/09/2026 gắn lên insight tính lại từ dữ liệu 02/12; pill hero \"Bản phân tích 11/09/2026\"; nhãn \"TTM Q2/2026\" hardcode ở nhiều chỗ trong khi cycle fin đã có 2026Q3 cho 24 bank (known 14/11) còn Wi snapshot dừng Q2: page chậm tab Chu kỳ 1 quý; credit/deposit page T8 vs cycle T9.",
+   "fix": "Lấy nhãn từ latest_observation và AI_DATE từ built_at; làm mới Wi bank-ratios Q3 (cần dữ liệu, giao orchestrator).",
+   "auto_fixable": true,
+   "files": [
+    "Bank/app/bank-wi.js",
+    "Bank/index.html"
+   ]
+  },
+  {
+   "id": "BANK-16",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/valuation-backtest/ (không có bank.json); bank-research.json views.all.valuation=null",
+   "problem": "Không có backtest/định giá lịch sử cho Bank: P/B ngành chỉ 282 phiên (09/2025–10/2026), không percentile nhiều năm, không ngưỡng rẻ/đắt hay quy tắc P/E âm; P/E ngành tổng hợp vs trung vị chưa nêu; ROE kỳ FY vs TTM lẫn.",
+   "fix": "Thêm cảnh báo \"không đủ lịch sử định giá\"; khi có chuỗi dài dùng trung vị.",
+   "auto_fixable": false,
+   "files": [
+    "data/valuation-backtest/",
+    "Bank/app/bank-wi.js"
+   ]
+  },
+  {
+   "id": "BANK-17",
+   "severity": "P2",
+   "category": "presentation",
+   "location": "data/bank-wi-data.js deposit-rates.monthly.m12_sobs; bank-wi.js:204-210",
+   "problem": "m12_sobs gần phẳng 16 tháng (4,675 từ 06/2024 đến 09/2025; 4,67525 ở 02/2025) — có thể là giá niêm yết giữ nguyên hoặc điền tiếp, trên chart \"Bình quân tháng\" trông như quan sát liên tục. Cycle gắn cờ 49 tháng lặp/lệch cho chuỗi cùng họ.",
+   "fix": "Ghi chú \"niêm yết giữ nguyên\" nếu xác nhận; marker riêng cho điểm lặp.",
+   "auto_fixable": false,
+   "files": [
+    "Bank/app/bank-wi.js"
+   ]
+  },
+  {
+   "id": "BANK-18",
+   "severity": "P2",
+   "category": "content",
+   "location": "Bank/app/bank-wi.js:~402-411 (monitor), bank-dashboard.js:56-62",
+   "problem": "Ngưỡng cảnh báo tùy ý (khoảng cách tăng 3 tháng, ON BQ5 > BQ20, NIM giảm 2 quý, nhóm 2 tăng 2 quý) chưa backtest (\"ngưỡng do AI đề xuất\"); mốc 5% proxy BĐS cũng \"bộ lọc đề xuất\".",
+   "fix": "Giữ; nêu rõ chưa kiểm định; kiểm tra qua validation khi có chuỗi dài.",
+   "auto_fixable": false,
+   "files": [
+    "Bank/app/bank-wi.js"
+   ]
+  },
+  {
+   "id": "BANK-19",
+   "severity": "P2",
+   "category": "data-consistency",
+   "location": "data/bank/evidence.json (1 mục) vs Bank/index.html mt4",
+   "problem": "Mốc TT14/2025, TT25/2026, TT22 chỉ có link trong HTML; evidence.json chỉ kiểm TT29/2026; link NotebookLM chưa đọc.",
+   "fix": "Thêm bản ghi evidence cho TT14/TT25 (cần mở nguồn, ngoài phạm vi audit này).",
+   "auto_fixable": false,
+   "files": [
+    "data/bank/evidence.json"
+   ]
+  }
+ ],
+ "content_candidates": [
+  {
+   "location": "Bank/app/bank-wi.js insight của các block (~20 đoạn)",
+   "issue": "Lặp lại số đã nằm trong KPI tiles và chart (vd credit: dư nợ, YoY, YTD hiện ở KPI, chart và insight)",
+   "suggestion": "Giữ 1 câu kết luận không lặp số (chỉ chữ, không chart)"
+  },
+  {
+   "location": "bank-bank-ratios#3, bank-rows (mt1), bảng financial-comparison",
+   "issue": "NIM/CASA/NPL/ROE/P/B từng bank lặp ở 3 bảng từ 2 nguồn",
+   "suggestion": "Giữ dữ liệu; thêm nhãn kỳ; có thể gộp bảng, không xóa chỉ tiêu"
+  },
+  {
+   "location": "Bank/index.html .global-gap, hero-aside, bank-framework",
+   "issue": "Ba khối chữ dài về giới hạn dữ liệu cùng ý",
+   "suggestion": "Rút gọn còn một khối, giữ danh sách thiếu dữ liệu"
+  },
+  {
+   "location": "bank-dashboard.js: block cash, refinancing, credit-room, safety, property-proxy",
+   "issue": "5 thẻ trống \"—\" chiếm chỗ trong Bức tranh ngành",
+   "suggestion": "Gập thành một danh sách \"chưa có dữ liệu\" (bảng, không phải chart)"
+  }
+ ],
+ "review_list": [
+  "bank-income#1 (stacked bar cơ cấu TOI chỉ 1 kỳ Q2/2026): giá trị so sánh chéo bank, không có chiều thời gian, giữ",
+  "bank-services-demand#1 (P/E VNINDEX trong block nhu cầu dịch vụ): ý nghĩa gián tiếp, giữ, cần nhãn",
+  "eib-lending / eib-spread: một bank, chỉ năm 2026, giữ trong mục \"Ví dụ\"",
+  "company-trend (xu hướng DN): chưa xác minh bank có trong dữ liệu quarterly",
+  "bank-repricing#1: gap tổng thiếu NVB, SHB, SSB, giá trị giải thích hạn chế",
+  "Tab mt4 Policy: 5 mốc pháp lý mô tả, không có chuỗi số, cần analyst đánh giá"
+ ],
+ "limitations": [
+  "Không chạy trình duyệt (Playwright chặn file://); danh sách chart suy ra từ mã nguồn bank-wi.js, bank-dashboard.js, research-layout.js, chưa xác nhận bằng DOM; số dòng ghi gần đúng (~) cho một số đoạn",
+  "Không audit repo bank-dashboard trên Vercel; chỉ phần trong repo này + data/cycle/bank*",
+  "Chưa kiểm chart-types.js (trục, tooltip, dual-axis) bằng thực thi",
+  "Chưa đọc đầy đủ company-trend/financial-comparison và research-editorial (Chủ đề nóng)",
+  "Không gọi WiData, không tải dữ liệu mới"
+ ],
+ "scorecard_before": {
+  "data_consistency": {
+   "score": 11,
+   "max": 20,
+   "why": "Số cycle–Wi khớp tuyệt đối (tín dụng, huy động, LS 12T, TOI/NII); nhưng nhãn kỳ hardcode sai (BANK-02,03), 2 định nghĩa NPL, định giá lệch ngày, 3 nguồn ROE"
+  },
+  "economic_logic": {
+   "score": 12,
+   "max": 20,
+   "why": "Cơ chế NIM/COF/NPL rõ, ghi giới hạn dữ liệu nhiều; một số kết luận ngược số (SOBs \"tăng\", DXY 101, ON gần trần); pha dựa trên 1 chuỗi hạn mức"
+  },
+  "investment_insight": {
+   "score": 10,
+   "max": 20,
+   "why": "Dữ liệu bank-level phong phú; thiếu định giá lịch sử, CAR/room; chu kỳ không tới người dùng; catalyst bị bỏ"
+  },
+  "integration": {
+   "score": 3,
+   "max": 20,
+   "why": "Chưa có tab Chu kỳ; 5 block Wi không render; cycle chưa nối với chart nào"
+  },
+  "quant": {
+   "score": 6,
+   "max": 10,
+   "why": "Pipeline cycle chặt (known date, HAC, Holm, bootstrap khối), kết luận trung thực weak/insufficient; NIM/NPL 10 quý, survivorship chưa đo"
+  },
+  "viz": {
+   "score": 3,
+   "max": 5,
+   "why": "Chart đa dạng nhưng nhãn kỳ lệch, lịch sử bị cắt ngắn, chưa xác nhận bằng DOM"
+  },
+  "crosstab": {
+   "score": 2,
+   "max": 5,
+   "why": "mt1/mt2/mt4 dùng cùng số từ 2 phiên bản và nhãn kỳ khác; ROE 2 kỳ"
+  },
+  "total": 47
+ }
+}

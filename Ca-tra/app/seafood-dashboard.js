@@ -212,7 +212,7 @@ if(document.getElementById('chPangDuty')){
  legend('chPangDuty',[['POR20',C.teal],['POR21',C.navy]]);
  fillTable('tbl-pangduty',['Doanh nghiệp','POR20','POR21'],pd.map(r=>[r[0],r[1]==null?'—':nf(r[1],2),nf(r[2],2)]).concat([['Mức toàn quốc','2,39','2,39'],['VHC','rút khỏi lệnh từ 24/01/2025',''],['IDI','—','rút khỏi kỳ rà soát']]));
  sourceLine('chPangDuty',[FR('2025-11205'),FR('2026-16553')],'13/08/2026','Biên độ CBPG theo USD/kg cá phi lê, áp từ ngày công bố kết quả cuối kỳ (tiền ký quỹ).',false);
- insight('chPangDuty','Từ 0 lên 0,84 USD/kg là khoản tiền ký quỹ đáng kể trên mỗi kg phi lê bán sang Mỹ, đẩy ANV sang Trung Quốc, Brazil. VHC không còn trong lệnh nên lợi thế cạnh tranh tại Mỹ lớn lên.');
+ insight('chPangDuty','Từ 0 lên 0,84 USD/kg là khoản tiền ký quỹ đáng kể trên mỗi kg phi lê bán sang Mỹ, làm giảm giá bán ròng vào Mỹ của ANV. VHC không còn trong lệnh nên lợi thế cạnh tranh tại Mỹ lớn lên.');
 }
 if(document.getElementById('chShrimpDuty')){
  const items=[['VN · POR19 cuối cùng Sao Ta',10.71],['VN · POR19 mức riêng',7.59],['VN · POR19 STAPIMEX',6.36],['VN · CVD (DN khác)',2.84],['Ấn Độ · CBPG all-others',10.17],['Ấn Độ · CBPG DN không kiểm',5.53],['Ecuador · CVD all-others',3.78]];
@@ -229,7 +229,7 @@ if(Object.keys(sec).length&&document.getElementById('chSectorVal')){
  barLineChart('chSectorVal',{categories:weekly.map(d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4)),series:ids.map(([id,name,color])=>({name:'P/E '+name,color,kind:'line',values:weekly.map(d=>at(id,d,1))})),unit:'x',digits:1,height:260,zeroBase:false,rotateLabels:true});
  legend('chSectorVal',ids.map(([,n,c])=>[n,c]));
  fillTable('tbl-sector-val',['Rổ mã','P/B','P/E','Vốn hóa (nghìn tỷ)','Phiên'],ids.map(([id,name])=>{const r=sec[id].records.at(-1);return [name,nf(r[2],2),nf(r[1],1),nf(r[3]/1000,1),short(r[0])]}));
- sourceLine('chSectorVal',[['VNDirect finfo','https://dstock.vndirect.com.vn/']],short(dates.at(-1)),'Rổ mã theo dõi: Thủy sản (VHC, ANV, IDI, FMC, MPC, CMX, ASM); Thức ăn chăn nuôi (DBC). P/E = tổng vốn hóa / tổng lợi nhuận (vốn hóa ÷ P/E từng mã, VNDirect); mã lỗ không có P/E chỉ vào P/B và vốn hóa. Không phải toàn ngành. Vẽ mỗi 5 phiên.');
+ sourceLine('chSectorVal',[['VNDirect finfo','https://dstock.vndirect.com.vn/']],short(dates.at(-1)),'Rổ mã theo dõi: Thủy sản (VHC, ANV, IDI, FMC, MPC, CMX, ASM); Thức ăn chăn nuôi (DBC). P/E = tổng vốn hóa / tổng lợi nhuận (vốn hóa ÷ P/E từng mã, VNDirect); mã lỗ không có P/E chỉ vào P/B và vốn hóa. IDI hợp nhất trong ASM nên tính trùng; rổ gồm 3 mã tôm nên không phải P/E riêng của cá tra. Không phải toàn ngành. Vẽ mỗi 5 phiên. Phân vị lịch sử còn ngắn, bằng chứng của valuation-backtest chưa đủ: không đọc P/E thấp là rẻ.');
  insight('chSectorVal',(()=>{const L=ids.filter(([id])=>sec[id]?.records?.length);const l0=sec[L[0][0]].records.at(-1);return 'P/E rổ mã theo dõi, phiên '+short(l0[0])+': '+L.map(([id,name])=>{const r=sec[id].records,l=r.at(-1),y=r.find(x=>x[0]>=String(+l[0].slice(0,4)-1)+l[0].slice(4));return name+' '+nf(l[1],(1==2?2:1))+'x'+(y&&y[1]!=null?' (1 năm trước '+nf(y[1],(1==2?2:1))+'x)':'')}).join('; ')+'.'})());
 }
 
@@ -310,9 +310,9 @@ const eL=ex.at(-1),cL=cn.at(-1),uL=us.at(-1),pL=pa.at(-1),sL=sh.at(-1),pe=sec['2
 kpi('spk-exp',eL?nf(eL.value,0):'—',eL?'triệu USD · '+mon(eL.date):'—',eL?signed(yoyAt(ex,eL),1)+'% so cùng kỳ':'',ex.slice(-12).map(r=>r.value));
 kpi('spk-cn',cL?nf(cL.value,0):'—',cL?'triệu USD · '+mon(cL.date):'—',cL?'lũy kế '+signed(ytdYo(cn),1)+'%':'',cn.slice(-12).map(r=>r.value),C.red);
 kpi('spk-us',uL?nf(uL.value,0):'—',uL?'triệu USD · '+mon(uL.date):'—',uL?'lũy kế '+signed(ytdYo(us),1)+'%':'',us.slice(-12).map(r=>r.value));
-kpi('spk-pang',pL?nf(pL.value,1):'—',pL?'nghìn đ/kg · '+short(pL.date):'—',pL?signed(yoyAt(pa,pL),1)+'% so cùng kỳ':'',pa.slice(-12).map(r=>r.value),C.navy);
+kpi('spk-pang',pL?nf(pL.value,1):'—',pL?'nghìn đ/kg · điểm giữa khoảng giá VASEP · '+short(pL.date):'—',pL?signed(yoyAt(pa,pL),1)+'% so cùng kỳ':'',pa.slice(-12).map(r=>r.value),C.navy);
 {const cL=cm50.at(-1);kpi('spk-shrimp',cL?nf(cL.value,1):'—',cL?'nghìn đ/kg · Cà Mau (Wi) · '+short(cL.date):'—',cL?signed(yoyAt(cm50,cL),1)+'% so cùng kỳ':'',cm50.slice(-12).map(r=>r.value),C.plum)}
-kpi('spk-pe',peL?nf(peL[1],1)+'x':'—',peL?'P/E thủy sản · '+short(peL[0]):'—',peL?'P/B '+nf(peL[2],2)+'x':'',pe.slice(-30).map(r=>r[1]),C.grey);
+kpi('spk-pe',peL?nf(peL[1],1)+'x':'—',peL?'P/E rổ 7 mã gồm tôm · '+short(peL[0]):'—',peL?'P/B '+nf(peL[2],2)+'x':'',pe.slice(-30).map(r=>r[1]),C.grey);
 {const set=(k,v)=>document.querySelectorAll('[data-sf="'+k+'"]').forEach(e=>{e.textContent=v});set('pang',pL?nf(pL.value,1):'—');set('pang-date',pL?short(pL.date):'—');set('soy-yoy',signed(yoyAt(sm,sm.at(-1)),0)+'%')}
 const quick=document.querySelector('.hero .insight');
 if(quick&&eL){
@@ -326,11 +326,12 @@ const score=[
  row('Thị trường','Mỹ không tăng',[signed(usY,0)+'%','XK sang Mỹ lũy kế'],'Mục 301 +12,5% từ 24/07/2026; VHC Mỹ tháng 8 −15%','XK sang Mỹ trở lại tăng > 5% YoY',usY==null?'na':usY<3?'risk':'watch','▼ cả ngành','chMkt'),
  row('Thuế Mỹ','CBPG cá tra tăng ở POR21',['0,84','USD/kg ANV (từ 0)'],'Biên Đông 1,00; NTSF 0,38; VHC đã rút khỏi lệnh','Kỳ POR22 về 0','risk','▼ ANV · ▲ VHC (tương đối)','chPangDuty'),
  row('Thuế Mỹ','CBPG tôm POR19 cao hơn',['10,71%','Sao Ta cuối cùng 06/11/2026 (POR18: 4,58%)'],'Ecuador không có CBPG, CVD 3,78%','POR20 sơ bộ (dự kiến ~5/2027) thấp hơn 10,71%','risk','▼ FMC','chShrimpDuty'),
- row('Chi phí','Thức ăn cá tra tăng',[signed(smY,0)+'%','khô đậu YoY'],'Ngô '+signed(yoyAt(co,co.at(-1)),0)+'% YoY; ANV biên gộp Q2 16,1%','Khô đậu, ngô về âm YoY',smY==null?'na':smY>10?'risk':smY<0?'good':'watch','▼ ANV · VHC · IDI','chFeed'),
+ row('Chi phí','Thức ăn cá tra tăng',[signed(smY,0)+'%','khô đậu IMF YoY (CBOT tuần ở chart khác số)'],'Ngô '+signed(yoyAt(co,co.at(-1)),0)+'% YoY; ANV biên gộp Q2 16,1%','Khô đậu, ngô về âm YoY',smY==null?'na':smY>10?'risk':smY<0?'good':'watch','▼ ANV · VHC · IDI','chFeed'),
  row('Chi phí','Tôm nguyên liệu rẻ',[signed(shY,0)+'%','tôm chân trắng Đồng Tháp YoY'],'Từ đỉnh 146 nghìn đ/kg (12/2025) về '+(sL?nf(sL.value,1):'—'),'Giá tôm nguyên liệu tăng lại > 120 nghìn',shY==null?'na':shY<-5?'good':shY>10?'risk':'watch','▲ FMC · MPC','chShrimp'),
  row('Margin','Spread cá tra sau thuế',[spr.length?nf(spr.at(-1).anv,2):'—','USD/kg ANV (EU − cá NL − 0,84)'],spr.length?'VHC '+nf(spr.at(-1).vhc,2)+' USD/kg ('+mon(spr.at(-1).m+'-01')+')':'—','Spread ANV dưới 1,0 USD/kg',spr.length?(spr.at(-1).anv<1?'risk':spr.at(-1).anv<1.5?'watch':'good'):'na','▼ ANV · ▲ VHC (tương đối)','chPangSpread'),
- row('Định giá','Định giá đã hạ',[peL?nf(peL[1],1)+'x':'—','P/E thủy sản'],'P/E '+(peL?nf(peL[1],1)+'x':'—')+(pe0?' (đầu kỳ '+nf(pe0[1],1)+'x, '+short(pe0[0])+')':''),'Lợi nhuận quý III giảm do thuế Mỹ',peL?'info':'na','VHC · ANV · FMC · MPC','chSectorVal')];
+ row('Định giá','Định giá đã hạ',[peL?nf(peL[1],1)+'x':'—','P/E thủy sản'],'P/E '+(peL?nf(peL[1],1)+'x':'—')+(pe0?' (đầu kỳ '+nf(pe0[1],1)+'x, '+short(pe0[0])+')':''),'LNST quý III của rổ VHC, ANV, IDI giảm so cùng kỳ; Mục 301 hiệu lực 24/07/2026 nhưng chưa tách được tác động',peL?'info':'na','VHC · ANV · FMC · MPC','chSectorVal')];
 const nGood=score.filter(r=>r.st==='good').length,nRisk=score.filter(r=>r.st==='risk').length;
+/* Mã chưa hiển thị: index.html không nạp catalyst-board.js. Nếu bật lại, kiểm các câu nhân quả theo số liệu quý. */
 window.SEAFOOD_BRIEF={
  headline:'Trung Quốc kéo tăng trưởng, tôm nguyên liệu rẻ giúp nhà tôm; thuế Mỹ (Mục 301, CBPG) và thức ăn đắt ép cá tra · '+nGood+' thuận, '+nRisk+' rủi ro',
  segs:[['Cá tra','VHC · ANV · IDI',smY!=null&&smY>10?'down':'flat','Thức ăn '+signed(smY,0)+'% · CBPG POR21'],['Tôm','FMC · MPC · CMX',shY!=null&&shY<-5?'up':'flat','Tôm nguyên liệu '+signed(shY,0)+'%'],['Đa ngành','ASM','flat','Lãi vay cao']],

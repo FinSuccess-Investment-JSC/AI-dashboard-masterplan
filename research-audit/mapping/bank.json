@@ -1,0 +1,356 @@
+{
+ "schema": "indicator-mapping/1",
+ "bank": {
+  "page": "Bank",
+  "cycle_tab_present": false,
+  "note": "Trang Bank chưa có tab Chu kỳ (INDUSTRY_CYCLE_PROGRESS: blocker iframe). Mapping dành cho khi gắn tab; data/cycle/bank* chưa trang nào nạp.",
+  "indicators": [
+   {
+    "cycle_indicator": "credit_total",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all",
+     "sob",
+     "priv_large",
+     "priv_small"
+    ],
+    "source_chart_id": "bank-credit",
+    "source_block_id": "credit",
+    "source_chart_alternates": [
+     "bank-funding"
+    ],
+    "dynamic": true,
+    "dataset_id": "data/bank-wi-data.js#blocks.credit.data (75931) | data/raw/cycle/bank/series/credit_total_level.json",
+    "transformation": "cycle: yoy3m | Chart gốc vẽ dư nợ và tăng trưởng YoY theo điểm tháng (từ 06/2023); chu kỳ dùng tăng trưởng 3 tháng so cùng kỳ (yoy3m, trung bình 3 tháng) từ 12/2014 nên số cùng tháng lệch nhẹ.",
+    "freq": "M",
+    "known_lag_days": 45,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy",
+     "channel": "dư nợ -> thu nhập lãi thuần (NII) -> TOI -> LNST"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "corr": 0.4356,
+     "n": 43,
+     "ref": "data/cycle/bank.json validation.items[indicator=credit_total] (best of 8 pairs by p_adj; supported: 0)",
+     "verdicts": [
+      "weak"
+     ]
+    },
+    "rationale": "Quy mô cho vay quyết định thu nhập lãi; giả thuyết đồng pha với NII. Giả thuyết kinh tế (chưa kiểm định trong mẫu): tín dụng tăng nóng dẫn trước nợ xấu vài quý; NPL chỉ có 10 quý nên không kiểm được độ trễ.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/bank.py",
+      "type": "config"
+     },
+     {
+      "file": "data/cycle/bank.json",
+      "type": "validation"
+     }
+    ],
+    "limitations": [
+     "Pha cycle chỉ dùng chuỗi này; 4 view dùng chung (op giống hệt)",
+     "Trang chỉ vẽ từ 06/2023, cycle từ 12/2014",
+     "Cycle có thêm tháng 09/2026 (known 14/11) mà trang chưa có (Wi snapshot dừng 08/2026)"
+    ],
+    "trace": "partial"
+   },
+   {
+    "cycle_indicator": "deposits_total",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all",
+     "sob",
+     "priv_large",
+     "priv_small"
+    ],
+    "source_chart_id": "bank-funding",
+    "source_block_id": "funding",
+    "source_chart_alternates": [],
+    "dynamic": true,
+    "dataset_id": "data/bank-wi-data.js#blocks.funding.data.deposits_total (302:265969) | data/raw/cycle/bank/series/deposits_total_level.json",
+    "transformation": "cycle: yoy3m | Chart gốc vẽ tăng trưởng YoY theo điểm tháng (tổng và theo dân cư/TCKT) từ 06/2023; chu kỳ dùng yoy3m từ 12/2014. Cả hai dùng bảng đã điều chỉnh 302.",
+    "freq": "M",
+    "known_lag_days": 45,
+    "expected_sign": 1,
+    "role": "leading",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy",
+     "channel": "nguồn vốn -> khả năng tăng dư nợ và giá vốn"
+    },
+    "backtest": {
+     "verdict": "supported",
+     "lag_m": 6,
+     "p_adj": 0.0018,
+     "corr": 0.6625,
+     "n": 41,
+     "ref": "data/cycle/bank.json validation.items[indicator=deposits_total] (best of 8 pairs by p_adj; supported: 2)",
+     "verdicts": [
+      "supported",
+      "weak"
+     ]
+    },
+    "rationale": "Nguồn vốn cho tăng tín dụng; giả thuyết dẫn trước tín dụng (chưa kiểm định với tín dụng: kiểm định hiện chỉ so với doanh thu và LNST ngân hàng).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/bank.py",
+      "type": "config"
+     },
+     {
+      "file": "data/cycle/bank.json",
+      "type": "validation"
+     }
+    ],
+    "limitations": [
+     "Supported duy nhất: priv_large (không phải toàn ngành); chuỗi hệ thống chung"
+    ],
+    "trace": "partial"
+   },
+   {
+    "cycle_indicator": "deposit_rate_large",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all",
+     "sob",
+     "priv_large",
+     "priv_small"
+    ],
+    "source_chart_id": "bank-deposit-rates",
+    "source_block_id": "deposit-rates",
+    "source_chart_alternates": [],
+    "dynamic": true,
+    "dataset_id": "data/bank-wi-data.js#blocks[deposit-rates].data.monthly.m12_large | data/raw/cycle/bank/series/deposit_rate_12m_large_wi.json",
+    "transformation": "cycle: diff3m | Chart gốc vẽ bình quân tháng nhóm Lớn 12T (cùng chuỗi Wi) từ 06/2024; chu kỳ dùng thay đổi 3 tháng (diff3m) trên chuỗi 05/2015-11/2026.",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": -1,
+    "role": "leading",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy",
+     "channel": "lãi huy động -> chi phí vốn -> NIM"
+    },
+    "backtest": {
+     "verdict": "weak",
+     "lag_m": 5,
+     "p_adj": 1.0,
+     "corr": -0.2624,
+     "n": 40,
+     "ref": "data/cycle/bank.json validation.items[indicator=deposit_rate_large] (best of 8 pairs by p_adj; supported: 0)",
+     "verdicts": [
+      "weak"
+     ]
+    },
+    "rationale": "Chi phí vốn: lãi huy động tăng nén NIM ngắn hạn (kỳ vọng dấu âm với lợi nhuận); giả thuyết kinh tế, chưa kiểm định trong mẫu.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/bank.py",
+      "type": "config"
+     },
+     {
+      "file": "data/cycle/bank.json",
+      "type": "validation"
+     }
+    ],
+    "limitations": [
+     "Trang chỉ vẽ từ 06/2024; cycle từ 05/2015",
+     "Kiểm định chiều âm (direction -1)"
+    ],
+    "trace": "partial"
+   },
+   {
+    "cycle_indicator": "interbank_on",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "bank-money-market",
+    "source_block_id": "money-market",
+    "source_chart_alternates": [],
+    "dynamic": true,
+    "dataset_id": "data/bank-wi-data.js#blocks[money-market].data.ib_on | data/raw/cycle/bank/series/ib_on.json",
+    "transformation": "cycle: level | Chart gốc vẽ lãi suất qua đêm theo ngày; chu kỳ lấy trung bình tháng (level).",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": -1,
+    "role": "leading",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy",
+     "channel": "thanh khoản -> chi phí vốn ngắn hạn"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": null,
+     "p_adj": null,
+     "corr": null,
+     "n": 0,
+     "ref": "data/cycle/bank.json validation.items[indicator=interbank_on] (best of 2 pairs by p_adj; supported: 0)",
+     "verdicts": [
+      "insufficient"
+     ]
+    },
+    "rationale": "Chỉ có 06/2026-11/2026 trong repo (chưa kéo dài lịch sử): chỉ để theo dõi thanh khoản hiện tại, không kiểm định.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/bank.py",
+      "type": "config"
+     },
+     {
+      "file": "data/cycle/bank.json",
+      "type": "validation"
+     }
+    ],
+    "limitations": [
+     "Chỉ 06/2026-11/2026: không kiểm định (insufficient)"
+    ],
+    "trace": "weak-n"
+   },
+   {
+    "cycle_indicator": "sector_nim",
+    "industry_driver": "d_margin",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "bank-bank-ratios",
+    "source_block_id": "ratios",
+    "source_chart_alternates": [],
+    "dynamic": true,
+    "dataset_id": "data/bank-wi-data.js#blocks[bank-ratios].data.sector_quarterly[].nim | data/raw/cycle/bank/series/sector_nim.json",
+    "transformation": "cycle: level | Chart gốc vẽ NIM TTM (4 quý, đã annualize); chu kỳ dùng NIM của riêng quý, chưa annualize (khoảng một phần tư mức TTM) nên không so số trực tiếp.",
+    "freq": "Q",
+    "known_lag_days": 45,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy",
+     "channel": "NIM -> NII"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "corr": -0.2296,
+     "n": 10,
+     "ref": "data/cycle/bank.json validation.items[indicator=sector_nim] (best of 2 pairs by p_adj; supported: 0)",
+     "verdicts": [
+      "insufficient"
+     ]
+    },
+    "rationale": "Chỉ 10 quý (2024Q1-2026Q2): thiếu chuỗi dài nên chưa kiểm định được.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/bank.py",
+      "type": "config"
+     },
+     {
+      "file": "data/cycle/bank.json",
+      "type": "validation"
+     }
+    ],
+    "limitations": [
+     "10 quý; NIM quý chưa annualize (khác NIM TTM trên trang)",
+     "Không kiểm định (insufficient)"
+    ],
+    "trace": "weak-n"
+   },
+   {
+    "cycle_indicator": "sector_casa",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "bank-bank-ratios",
+    "source_block_id": "ratios",
+    "source_chart_alternates": [],
+    "dynamic": true,
+    "dataset_id": "data/bank-wi-data.js#blocks[bank-ratios].data.sector_ttm[].casa_ratio / sector_quarterly | data/raw/cycle/bank/series/sector_casa_ratio.json",
+    "transformation": "cycle: level | Cùng nguồn Wi ngành 107: chart gốc vẽ CASA theo quý; chu kỳ giữ nguyên mức (level), điểm đặt ở tháng cuối quý.",
+    "freq": "Q",
+    "known_lag_days": 45,
+    "expected_sign": 1,
+    "role": "leading",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy",
+     "channel": "CASA -> chi phí vốn -> NIM"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "corr": 0.2515,
+     "n": 10,
+     "ref": "data/cycle/bank.json validation.items[indicator=sector_casa] (best of 2 pairs by p_adj; supported: 0)",
+     "verdicts": [
+      "insufficient"
+     ]
+    },
+    "rationale": "Giả thuyết: CASA cao -> chi phí vốn thấp -> NIM tốt; chỉ 10 quý nên chưa kiểm định được.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/bank.py",
+      "type": "config"
+     },
+     {
+      "file": "data/cycle/bank.json",
+      "type": "validation"
+     }
+    ],
+    "limitations": [
+     "10 quý; không kiểm định"
+    ],
+    "trace": "weak-n"
+   },
+   {
+    "cycle_indicator": "sector_npl",
+    "industry_driver": "d_margin",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "bank-asset-quality",
+    "source_block_id": "asset-quality",
+    "source_chart_alternates": [],
+    "dynamic": true,
+    "dataset_id": "data/bank-wi-data.js#blocks[bank-ratios].data.sector_quarterly[].npl_ratio | data/raw/cycle/bank/series/sector_npl_ratio.json",
+    "transformation": "cycle: level | Chart gốc vẽ nhóm 3-5 / tổng nợ phân loại 1-5 (cùng mẫu Wi); chu kỳ dùng npl_ratio Wi (hai mẫu số khác nhau, chênh nhỏ). Cùng mức: chart gốc chia nghìn tỷ, chu kỳ giữ mức %.",
+    "freq": "Q",
+    "known_lag_days": 45,
+    "expected_sign": -1,
+    "role": "lagging",
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy",
+     "channel": "nợ xấu -> chi phí dự phòng -> LNST (chỉ báo trễ)"
+    },
+    "backtest": {
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "p_adj": 0.42692,
+     "corr": -0.5413,
+     "n": 10,
+     "ref": "data/cycle/bank.json validation.items[indicator=sector_npl] (best of 2 pairs by p_adj; supported: 0)",
+     "verdicts": [
+      "insufficient"
+     ]
+    },
+    "rationale": "Chỉ báo trễ theo giả thuyết kinh tế (chưa kiểm định trong mẫu): nợ xấu có thể tăng sau vài quý tín dụng nóng rồi nén lợi nhuận qua trích lập; chỉ 10 quý nên không kiểm được độ trễ. Định nghĩa: npl_ratio của Wi ngành 107, khác mẫu số của chart chất lượng tài sản.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/bank.py",
+      "type": "config"
+     },
+     {
+      "file": "data/cycle/bank.json",
+      "type": "validation"
+     }
+    ],
+    "limitations": [
+     "10 quý; không kiểm định",
+     "npl_ratio Wi khác mẫu số chart asset-quality (BANK-06)"
+    ],
+    "trace": "weak-n"
+   }
+  ]
+ }
+}

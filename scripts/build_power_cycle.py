@@ -466,20 +466,21 @@ def main():
             a = ev['signal_known']
             ev['A'] = {'date': a,
                        'pre3': ce.pre_return(bidx, vn, a, 3),
-                       **{f'post{h}': ce.path_stats(bidx, vn, a, h) for h in (1, 3, 6)}}
+                       **{f'post{h}': ce.path_stats(bidx, vn, a, h, ce.EVENT_COST) for h in (1, 3, 6)}}
             b = find_b(ev, fq, ev['type'])
             ev['B'] = b
             if b.get('date'):
                 ev['B'].update({'pre3': ce.pre_return(bidx, vn, b['date'], 3),
-                                **{f'post{h}': ce.path_stats(bidx, vn, b['date'], h) for h in (1, 3, 6)}})
+                                **{f'post{h}': ce.path_stats(bidx, vn, b['date'], h, ce.EVENT_COST) for h in (1, 3, 6)}})
                 ev['B']['lag_days'] = (dt.date.fromisoformat(b['date']) - dt.date.fromisoformat(a)).days
             if ev['type'] == 'upturn':
-                ev['early_vs_wait'] = ce.early_vs_wait(bidx, a, b.get('date'), CONFIG['horizon_m'], CONFIG['cash_rate'])
+                ev['early_vs_wait'] = ce.early_vs_wait(bidx, a, b.get('date'), CONFIG['horizon_m'], CONFIG['cash_rate'], ce.EVENT_COST)
             else:
-                hold = ce.path_stats(bidx, vn, a, CONFIG['horizon_m'])
+                hold = ce.path_stats(bidx, vn, a, CONFIG['horizon_m'], ce.EVENT_COST)
                 ev['hold_vs_reduce'] = None if hold is None else {
                     'entry': hold['entry'], 'end': hold['end'], 'hold': hold['ret'], 'reduce': 0.0,
-                    'diff_pp': hold['ret'] * 100, 'bench': hold['bench']}
+                    'diff_pp': hold['ret'] * 100, 'bench': hold['bench'],
+                    'hold_net': hold['ret'], 'reduce_net': -ce.EVENT_COST['sell'], 'diff_pp_net': (hold['ret'] + ce.EVENT_COST['sell']) * 100}
             # thông tin đã biết tại A: quý tài chính mới nhất đã công bố
             known_q = [row for row in fq if row.get('known') and row['known'] <= a]
             ev['fin_known_at_A'] = ({'q': known_q[-1]['q'], 'npat_yoy': known_q[-1].get('npat_yoy'),
@@ -506,7 +507,8 @@ def main():
     inflow3 = ce.roll_sum(inflow, 3, ce.month_add)
     wb = D['wb_energy_monthly']['records']
     drivers = {
-        'inflow': {'label': f'Nước về {len(full)} hồ EVN đủ số liệu', 'unit': 'm³/s (tổng bình quân tháng)',
+        'inflow': {'label': f'Nước về {len(full)}/{len(names)} hồ EVN đủ số liệu (không gồm {", ".join(n for n in ("Hòa Bình", "Sơn La", "Lai Châu", "Tuyên Quang", "Thác Bà") if n not in full)}…)',
+                   'excluded_reservoirs': sorted(names - set(full)), 'unit': 'm³/s (tổng bình quân tháng)',
                    'source': 'EVN – thông tin hồ thủy điện (mốc 00h hằng ngày)', 'reservoirs': full,
                    'rows': [{'p': m, 'v': r(inflow[m], 1), 'g3': r(ce.growth(inflow3.get(m), inflow3.get(ce.month_add(m, -12)))),
                              'known': next_day(ce.month_end(m))} for m in sorted(inflow)]},

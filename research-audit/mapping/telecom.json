@@ -1,0 +1,395 @@
+{
+ "schema": "indicator-mapping/1",
+ "telecom": {
+  "page": "Vien-thong",
+  "cycle_json": "data/cycle/telecom.json",
+  "mode": "momentum",
+  "indicators": [
+   {
+    "cycle_indicator": "fox_rev_yoy",
+    "freq": "Q",
+    "known_lag_days": 45,
+    "expected_sign": 1,
+    "role": "coincident",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "vt-fin-pnl-host",
+    "source_block_id": "vt-fin-pnl",
+    "source_tab": "mt14",
+    "dynamic": true,
+    "dataset_id": "data/telecom-financials.json (FOX.revenue) -> data/raw/cycle/telecom/series/fox_rev.json",
+    "transformation": "yoy quý, đặt tại tháng cuối quý (chart gốc: doanh thu quý theo nhóm mô hình, tỷ đồng; chart phụ vt-fx-fox-scope theo năm)",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "doanh thu FOX là cấu phần của doanh thu rổ -> tương quan cơ học"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.1084,
+      "n": 31,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[0]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": 0.2984,
+      "n": 24,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[1]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": 0.1734,
+      "n": 30,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[2]"
+     }
+    ],
+    "rationale": "Doanh thu cáp quang/Internet cố định FOX tăng thì doanh thu rổ tăng (cơ học, không chứng minh dẫn dắt).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/telecom.py",
+      "line": 126
+     }
+    ],
+    "limitations": [
+     "cấu phần của rổ; VGI chiếm ~57% doanh thu rổ nên tương quan thấp",
+     "chart gốc phân nhóm theo mô hình, không riêng FOX trừ khi chọn nhóm Internet cố định"
+    ]
+   },
+   {
+    "cycle_indicator": "ctr_rev_yoy",
+    "freq": "Q",
+    "known_lag_days": 45,
+    "expected_sign": 1,
+    "role": "leading",
+    "industry_driver": "d_capex",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "vt-fin-pnl-host",
+    "source_block_id": "vt-fin-pnl",
+    "source_tab": "mt14",
+    "dynamic": true,
+    "dataset_id": "data/telecom-financials.json (CTR.revenue) -> data/raw/cycle/telecom/series/ctr_rev.json",
+    "transformation": "yoy quý tại tháng cuối quý (chart gốc: doanh thu quý theo nhóm hạ tầng & TowerCo; chart phụ vt-tw-seg theo mảng, năm)",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "ngân sách capex nhà mạng (Viettel) -> doanh thu xây lắp CTR -> (giả thuyết) đi trước doanh thu dịch vụ"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.3542,
+      "n": 31,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[3]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": 0.0361,
+      "n": 24,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[4]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.0949,
+      "n": 31,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[5]"
+     }
+    ],
+    "rationale": "Giả thuyết: xây lắp CTR theo ngân sách capex Viettel, có thể đi trước doanh thu dịch vụ; kiểm định chưa ủng hộ (best lag = 0).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/telecom.py",
+      "line": 130
+     }
+    ],
+    "limitations": [
+     "best lag = 0 nên không chứng minh vai trò dẫn",
+     "yoy 2026Q3 +6,6% chịu hiệu ứng nền 2025Q3 = 3.965 tỷ",
+     "cấu phần của rổ"
+    ]
+   },
+   {
+    "cycle_indicator": "fox_capex",
+    "freq": "Q",
+    "known_lag_days": 45,
+    "expected_sign": 1,
+    "role": "leading",
+    "industry_driver": "d_capex",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "vt-fin-capex-host",
+    "source_block_id": "vt-fin-capex",
+    "source_tab": "mt14",
+    "dynamic": true,
+    "dataset_id": "data/telecom-financials.json (FOX.capex) -> data/raw/cycle/telecom/series/fox_capex.json",
+    "transformation": "yoy quý tại tháng cuối quý (chart gốc: CAPEX quý theo nhóm mô hình, có chế độ so cùng kỳ)",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "capex mạng cáp quang tăng -> doanh thu tăng sau 2-6 quý, nén FCF"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "corr": 0.1087,
+      "n": 21,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[6]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "corr": -0.0292,
+      "n": 16,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "ref": "data/cycle/telecom.json#validation.items[7]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "corr": 0.1425,
+      "n": 21,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[8]"
+     }
+    ],
+    "rationale": "Giả thuyết: đầu tư mạng đi trước doanh thu; kiểm định yếu, chiều sai với LNST.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/telecom.py",
+      "line": 134
+     }
+    ],
+    "limitations": [
+     "n 16-21 quý",
+     "thiếu 2019Q1-Q2 và hai quý khác"
+    ]
+   },
+   {
+    "cycle_indicator": "fox_gm",
+    "freq": "Q",
+    "known_lag_days": 45,
+    "expected_sign": 1,
+    "role": "coincident",
+    "industry_driver": "d_margin",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "vt-fin-margin-host",
+    "source_block_id": "vt-fin-margin",
+    "source_tab": "mt14",
+    "dynamic": true,
+    "dataset_id": "data/telecom-financials.json (FOX.gross/FOX.revenue) -> data/raw/cycle/telecom/series/fox_gm.json",
+    "transformation": "mức % theo quý (chart gốc: biên gộp theo năm hoặc TTM)",
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "biên gộp FOX tăng -> LNST tăng (khấu hao mạng, thuê hạ tầng)"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": 0.112,
+      "n": 31,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[9]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.1178,
+      "n": 25,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[10]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.1955,
+      "n": 31,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[11]"
+     }
+    ],
+    "rationale": "Biên gộp phản ánh áp lực khấu hao và giá cước; coincident.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/telecom.py",
+      "line": 138
+     }
+    ],
+    "limitations": [
+     "chỉ báo là biên QUÝ, chart gốc là năm/TTM",
+     "biên gộp 2025Q3 51,07% -> 2026Q3 43,35% chưa có chart giải thích"
+    ]
+   },
+   {
+    "cycle_indicator": "nso_rev_yoy",
+    "freq": "Q",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "role": "coincident",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_tab": null,
+    "source_chart_reason": "không có chart gốc cùng chuỗi/tần suất trong Vien-thong/index.html hoặc JS dựng động",
+    "dataset_id": "data/raw/cycle/telecom/series/nso_rev_yoy.json (6 quý, NSO công bố lần đầu)",
+    "transformation": "level (% yoy công bố)",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "tăng trưởng doanh thu toàn ngành -> doanh thu rổ (đối chiếu)"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "insufficient",
+      "lag_m": 3,
+      "corr": 0.1406,
+      "n": 5,
+      "p_adj": null,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[12]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "corr": -0.0348,
+      "n": 6,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "ref": "data/cycle/telecom.json#validation.items[13]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "insufficient",
+      "lag_m": 3,
+      "corr": -0.01,
+      "n": 5,
+      "p_adj": null,
+      "direction_ok": false,
+      "ref": "data/cycle/telecom.json#validation.items[14]"
+     }
+    ],
+    "rationale": "Đối chiếu doanh thu toàn ngành, không làm chỉ báo chính.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/telecom.py",
+      "line": 142
+     }
+    ],
+    "limitations": [
+     "không có chart gốc quý: Bức tranh ngành chỉ có doanh thu NSO theo NĂM (vt-gr-index/vt-gr-yoy, khác tần suất)",
+     "n=5-6"
+    ]
+   },
+   {
+    "cycle_indicator": "mob_bb",
+    "freq": "M",
+    "known_lag_days": 30,
+    "expected_sign": 1,
+    "role": "leading",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": "vt-gr-netadd",
+    "source_tab": "mt2",
+    "dynamic": true,
+    "dataset_id": "data/telecom-industry.json#series.mob_bb",
+    "transformation": "mức (triệu thuê bao); chart gốc vẽ chênh lệch thuê bao cuối năm hai năm liền kề",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "thuê bao băng rộng di động tăng -> doanh thu dữ liệu"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "insufficient",
+      "lag_m": 6,
+      "corr": 0.9793,
+      "n": 4,
+      "p_adj": null,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[15]"
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "corr": 0.9256,
+      "n": 4,
+      "p_adj": null,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[16]"
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "insufficient",
+      "lag_m": 3,
+      "corr": 0.0885,
+      "n": 4,
+      "p_adj": null,
+      "direction_ok": true,
+      "ref": "data/cycle/telecom.json#validation.items[17]"
+     }
+    ],
+    "rationale": "Giả thuyết cầu dữ liệu; không kiểm định được (n=4).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/telecom.py",
+      "line": 146
+     }
+    ],
+    "limitations": [
+     "10 điểm rải rác; 2026-07 = 131,7 triệu lớn hơn thuê bao di động cuối 2025 = 121,3 triệu (khác định nghĩa)",
+     "tương quan 0,98 trên n=4 là giả"
+    ]
+   }
+  ]
+ }
+}

@@ -120,7 +120,7 @@ function kpis() {
   const cm = mRange('2025-04', LAST).filter(p => fin(combinedAt(p))).at(-1);
   if (cm) {
     const y = fin(combinedAt(mAdd(cm, -12))) && SEG(cm) === SEG(mAdd(cm, -12)) ? (combinedAt(cm) / combinedAt(mAdd(cm, -12)) - 1) * 100 : null;
-    tile('Doanh số công bố tổng hợp', nf(combinedAt(cm)), ' xe', y != null ? sg(y) + '% so cùng kỳ' : 'VAMA + Hyundai + VinFast', `${lab(cm)} · VAMA ${nf(V[cm])} · Hyundai ${nf(HY[cm])} · VinFast ${nf(VF[cm])}`, last12(combinedAt, cm), C.navy);
+    tile('Doanh số công bố tổng hợp', nf(combinedAt(cm)), ' xe', y != null ? sg(y) + '% so cùng kỳ' : 'VAMA + Hyundai + VinFast', `${lab(cm)} · VAMA ${nf(V[cm])} · Hyundai ${nf(HY[cm])} · VinFast ${nf(VF[cm])} · tổng có thể đếm trùng phần nhỏ xe Hyundai nhập nguyên chiếc`, last12(combinedAt, cm), C.navy);
     // 2. Lũy kế năm (cùng phạm vi, đủ tháng từ T1).
     const y0 = cm.slice(0, 4) + '-01', ms = mRange(y0, cm), all = ms.every(p => fin(combinedAt(p)));
     if (all) { const v = ms.reduce((a, p) => a + combinedAt(p), 0), pv = ms.every(p => fin(combinedAt(mAdd(p, -12))) && SEG(p) === SEG(mAdd(p, -12))) ? ms.reduce((a, p) => a + combinedAt(mAdd(p, -12)), 0) : null;
@@ -493,7 +493,7 @@ const qv = (t, k) => FIN?.data?.[t]?.[k] || [];
 const qLab = p => p.slice(4) + '/' + p.slice(0, 4);
 const qMonths = p => { const y = p.slice(0, 4), q = Number(p.slice(5)); return [1, 2, 3].map(i => `${y}-${String((q - 1) * 3 + i).padStart(2, '0')}`); };
 function chCoGrowth() {
-  const f = frame('asCoGrowth', {src: 'BCTC hợp nhất quý (VNDirect finfo); báo chí dẫn VAMA; VinFast qua báo chí; tự tính'}); if (!f || !FIN) return;
+  const f = frame('asCoGrowth', {src: 'BCTC hợp nhất quý (VNDirect finfo); báo chí dẫn VAMA; VinFast qua báo chí; tự tính. HAX hợp nhất đại lý VinFast (Tương Lai Việt) từ Q2/2026: doanh thu HAX từ quý này không cùng phạm vi với các quý trước'}); if (!f || !FIN) return;
   let t = 'HAX', mode = 'g';
   seg(f.ctl, 't', [['HAX', 'HAX'], ['SVC', 'SVC'], ['CTF', 'CTF'], ['TMT', 'TMT']], t, v => { t = v; render(); });
   seg(f.ctl, 'mode', [['g', 'Tăng trưởng so cùng kỳ'], ['ttm', 'Doanh thu 4 quý']], mode, v => { mode = v; render(); });

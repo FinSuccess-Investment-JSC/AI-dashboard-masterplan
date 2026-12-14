@@ -41,8 +41,10 @@ DEFAULTS = {
     'min_episodes': 5,                 # số lượt trạng thái (episode) tối thiểu có cửa sổ tương lai đầy đủ
     'min_obs': 12,                     # số quan sát hàng tháng tối thiểu
     'min_nonoverlap': 3,               # số cửa sổ không chồng lấn tối thiểu để được 'supported'/'contrary'
-    'alpha': 0.10,                     # ngưỡng p đã hiệu chỉnh Holm
+    'alpha': 0.05,                     # ngưỡng p đã hiệu chỉnh Holm (thống nhất 0,05 như engine định giá; trước 0,10)
     'boot_reps': 800,
+    'boot_block_mult': 2,              # khối bootstrap = max(boot_block_mult x horizon, boot_block_min) tháng (Q-04: khối = h quá ngắn cho quan sát chồng lấn)
+    'boot_block_min': 3,
     'boot_ci': 0.95,
     'wf_min_train_obs': 12,
     'wf_min_train_episodes': 3,
@@ -78,9 +80,48 @@ def month_index(d):
     return int(d[:4]) * 12 + int(d[5:7])
 
 
-def hac_mean(x, mi, lag):
+def _betainc(a, b, x):
+    """Hàm beta không đầy đủ chính quy I_x(a, b) (liên phân số Lentz); chỉ dùng stdlib."""
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    lbeta = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b)
+    front = math.exp(lbeta + a * math.log(x) + b * math.log(1.0 - x))
+    if x > (a + 1.0) / (a + b + 2.0):
+        return 1.0 - _betainc(b, a, 1.0 - x)
+    tiny = 1e-300
+    f, c, d = 1.0, 1.0, 0.0
+    for i in range(0, 400):
+        m = i // 2
+        if i == 0:
+            num = 1.0
+        elif i % 2 == 0:
+            num = (m * (b - m) * x) / ((a + 2.0 * m - 1.0) * (a + 2.0 * m))
+        else:
+            num = -((a + m) * (a + b + m) * x) / ((a + 2.0 * m) * (a + 2.0 * m + 1.0))
+        d = 1.0 + num * d
+        d = tiny if abs(d) < tiny else d
+        d = 1.0 / d
+        c = 1.0 + num / c
+        c = tiny if abs(c) < tiny else c
+        cd = c * d
+        f *= cd
+        if abs(1.0 - cd) < 1e-12:
+            break
+    return front * (f - 1.0) / a
+
+
+def t_two_sided_p(t, df):
+    """p hai phía của phân phối Student t với df bậc tự do (df >= 1)."""
+    x = df / (df + t * t)
+    return min(1.0, _betainc(df / 2.0, 0.5, x))
+
+
+def hac_mean(x, mi, lag, df=None):
     """Trung bình mẫu + sai số chuẩn Newey-West (Bartlett) cho quan sát lấy mẫu hàng tháng, chồng lấn tới `lag` tháng.
-    mi = chỉ số tháng của từng quan sát (khoảng cách thời gian thật giữa các quan sát, kể cả không liên tiếp)."""
+    mi = chỉ số tháng của từng quan sát (khoảng cách thời gian thật giữa các quan sát, kể cả không liên tiếp).
+    df=None: p theo phân phối chuẩn (hành vi cũ); df >= 1: p theo Student t(df) (vbt-3.1 Q-04: df = số cửa sổ không chồng lấn - 1, vì n quan sát chồng lấn chỉ có ~n/h thông tin độc lập)."""
     n = len(x)
     if n < 3:
         return None
@@ -96,9 +137,35 @@ def hac_mean(x, mi, lag):
     var = max(s, 0.0) / n / n
     se = math.sqrt(var)
     if se <= 0:
-        return {'mean': m, 'se': None, 't': None, 'p': None, 'lag': lag}
+        return {'mean': m, 'se': None, 't': None, 'p': None, 'lag': lag, 'df': None if df is None else max(1, int(df))}
     t = m / se
-    return {'mean': m, 'se': se, 't': t, 'p': math.erfc(abs(t) / math.sqrt(2)), 'lag': lag}
+    p = math.erfc(abs(t) / math.sqrt(2)) if df is None else t_two_sided_p(t, max(1, int(df)))
+    return {'mean': m, 'se': se, 't': t, 'p': p, 'lag': lag, 'df': None if df is None else max(1, int(df))}
+
+
+def nonoverlap_p(x, mi, h):
+    """p hai phía (Student t, n-1 bậc) của trung bình trên tập quan sát KHÔNG chồng lấn (hai quan sát liên tiếp cách >= h tháng), lấy trung vị p qua
+    các điểm xuất phát (h điểm đầu tiên) để không phụ thuộc điểm bắt đầu. Bảo thủ: mô phỏng H0 cho sai số loại I <= 5% (HAC t(n_eff-1) vẫn 8-12%).
+    Trả None nếu mọi tập con < 3 quan sát hoặc không có phương sai."""
+    ps = []
+    for j in range(min(max(h, 1), len(x))):
+        sel, last = [x[j]], mi[j]
+        for a in range(j + 1, len(x)):
+            if mi[a] - last >= h:
+                sel.append(x[a])
+                last = mi[a]
+        m = len(sel)
+        if m < 3:
+            continue
+        sd = _sd(sel)
+        if not sd or sd <= 0:
+            continue
+        ps.append(t_two_sided_p(_mean(sel) / (sd / math.sqrt(m)), m - 1))
+    if not ps:
+        return None
+    ps.sort()
+    k = len(ps)
+    return ps[k // 2] if k % 2 else (ps[k // 2 - 1] + ps[k // 2]) / 2
 
 
 def block_bootstrap_ci(x, block, reps, ci, seed):
@@ -123,6 +190,11 @@ def block_bootstrap_ci(x, block, reps, ci, seed):
     lo = means[int((1 - ci) / 2 * (reps - 1))]
     hi = means[int((1 + ci) / 2 * (reps - 1))]
     return [lo, hi]
+
+
+def boot_block(h, params):
+    """Độ dài khối bootstrap (tháng): max(boot_block_mult x h, boot_block_min). Quan sát hàng tháng chồng lấn h tháng cần khối >= 2h."""
+    return int(max(params.get('boot_block_mult', 2) * h, params.get('boot_block_min', 3)))
 
 
 def holm(pvals):
@@ -269,8 +341,12 @@ def cell_stats(obs_state, h, params, cut_m, seed):
     order = sorted(range(n), key=lambda k: obs_state[k]['entry_i'])
     xs = [x[k] for k in order]
     mis = [mi[k] for k in order]
-    hac = hac_mean(xs, mis, max(h - 1, 0))
-    ci = block_bootstrap_ci(xs, max(h, 2), params['boot_reps'], params['boot_ci'], seed)
+    hac = hac_mean(xs, mis, max(h - 1, 0), df=max(1, n_no - 1))
+    p_nov = nonoverlap_p(xs, mis, max(h, 1))
+    p_fin = None if (hac is None or hac['p'] is None or p_nov is None) else max(hac['p'], p_nov)   # bảo thủ: lớn hơn của HAC t(n_eff-1) và t trên tập không chồng lấn
+    if hac is not None:
+        hac = {**hac, 'p_hac_t': hac['p'], 'p_nonoverlap': p_nov}
+    ci = block_bootstrap_ci(xs, boot_block(h, params), params['boot_reps'], params['boot_ci'], seed)
     ep_means = [_mean([o['excess'] for o in v]) for v in eps.values()]
     vols = [o['vol'] for o in obs_state if o['vol'] is not None]
     mdds = [o['mdd'] for o in obs_state if o['mdd'] is not None]
@@ -284,7 +360,7 @@ def cell_stats(obs_state, h, params, cut_m, seed):
             'mdd_mean': _mean(mdds), 'mdd_worst': min(mdds) if mdds else None, 'vol_mean': _mean(vols),
             'return_risk': (_mean(rt) / vol_h) if vol_h else None,
             'ep_mean_excess': _mean(ep_means), 'ep_win_rel': sum(1 for v in ep_means if v > 0) / len(ep_means),
-            'ci_excess': ci, 'hac': hac, 'p': hac and hac['p'], 'halves': halves_check(obs_state, cut_m),
+            'ci_excess': ci, 'hac': hac, 'p': p_fin, 'halves': halves_check(obs_state, cut_m),
             'cost_roundtrip': cost, 'net_mean_excess': None if cost is None else mean_x - cost,
             'verdict': None, 'reason': None}
 
@@ -317,9 +393,11 @@ def apply_verdicts(cells, params):
             c['verdict'], c['reason'] = 'weak', 'Bằng chứng yếu: ' + '; '.join(bits or ['dấu hiệu không nhất quán'])
 
 
-def walk_forward(obs_all, params):
+def walk_forward(obs_all, params, h=None):
     """Train mở rộng, test ngoài mẫu: tại mỗi quan sát k, chỉ dùng các quan sát CÙNG trạng thái có cửa sổ đã KẾT THÚC trước ngày vào lệnh k.
-    Train đủ lớn và trung bình excess > 0 -> 'nắm giữ rổ'; ngược lại giữ VN-Index (excess 0)."""
+    Train đủ lớn và trung bình excess > 0 -> 'nắm giữ rổ'; ngược lại giữ VN-Index (excess 0).
+    vbt-3.1 (Q-05): 'supported' chỉ khi excess net (trừ cost_roundtrip từng quan sát) trung bình > 0, > nhóm không nắm giữ VÀ CI bootstrap khối (>= 2h tháng) của excess net loại 0;
+    dấu dương mà không đạt CI/chi phí (hoặc thiếu chi phí) -> 'sign_only' ("Dấu dương, chưa kiểm định")."""
     obs = sorted(obs_all, key=lambda o: o['entry_i'])
     test = []
     for k, o in enumerate(obs):
@@ -347,7 +425,20 @@ def walk_forward(obs_all, params):
         for v in by.values():
             v['mean_excess_long'] = None
     elif out['mean_excess_long'] > 0 and (out['mean_excess_not_long'] is None or out['mean_excess_long'] > out['mean_excess_not_long']):
-        out['verdict'], out['reason'] = 'supported', 'Quy tắc chọn trạng thái từ dữ liệu quá khứ cho excess dương ngoài mẫu'
+        long_obs = [o for o, f in test if f]
+        costs = [o.get('cost') for o in long_obs]
+        net = [o['excess'] - c for o, c in zip(long_obs, costs)] if all(c is not None for c in costs) else None
+        basis = net if net is not None else [o['excess'] for o in long_obs]
+        ci = block_bootstrap_ci(basis, boot_block(h or 6, params), params['boot_reps'], params['boot_ci'], f'wf|{h}|{len(basis)}')
+        out['mean_excess_long_net'] = _mean(net) if net is not None else None
+        out['cost_mean_long'] = _mean(costs) if net is not None else None
+        out['ci_long'] = ci
+        out['ci_basis'] = 'net (trừ cost_roundtrip)' if net is not None else 'gross (thiếu chi phí từng quan sát)'
+        if net is not None and ci is not None and ci[0] > 0 and out['mean_excess_long_net'] > 0:
+            out['verdict'], out['reason'] = 'supported', 'Excess net ngoài mẫu dương, CI bootstrap khối loại 0 và hơn nhóm không nắm giữ'
+        else:
+            out['verdict'] = 'sign_only'
+            out['reason'] = 'Dấu dương, chưa kiểm định: ' + ('thiếu chi phí để tính excess net' if net is None else 'CI khối/excess net không loại được 0')
     else:
         out['verdict'], out['reason'] = 'weak', 'Ngoài mẫu không giữ được lợi thế'
     return out
@@ -429,9 +520,7 @@ def run_phase_backtest(cal, bench, rows_by_dim, baskets, tickers, params, key='x
                 cells[('*', h, bk_name)] = cell_stats(lst, h, params, cut_m, f'{key}|{dim}|*|{h}|{bk_name}')
         # hiệu chỉnh bội riêng từng rổ (họ = mọi trạng thái x horizon của rổ đó)
         for bk_name in navs:
-            fam = {k: c for k, c in cells.items() if k[2] == bk_name and k[0] != '*'}
-            apply_verdicts(fam, params)
-            apply_verdicts({k: c for k, c in cells.items() if k[2] == bk_name and k[0] == '*'}, params)
+            apply_verdicts({k: c for k, c in cells.items() if k[2] == bk_name}, params)   # họ Holm = mọi trạng thái x horizon + ô toàn mẫu của rổ trong góc nhìn/chiều (trước đây tách ô toàn mẫu)
         out_states = {}
         for s in states:
             n_ep = len({x['ep'] for x in srows if x['state'] == s})
@@ -445,7 +534,7 @@ def run_phase_backtest(cal, bench, rows_by_dim, baskets, tickers, params, key='x
         baseline = {str(h): {k: cells[('*', h, k)] for k in navs} for h in params['horizons_m']}
         wf = {}
         for h in params['horizons_m']:
-            wf[str(h)] = {k: walk_forward(tables[h][k], params) for k in navs}
+            wf[str(h)] = {k: walk_forward(tables[h][k], params, h) for k in navs}
         cur = srows[-1]
         out[dim] = {'states': out_states, 'baseline': baseline, 'walk_forward': wf,
                     'episodes': list(eps_all.values()), 'timeline': [[s['known'], s['p'], s['state']] for s in srows],
@@ -723,13 +812,15 @@ def run(cycle, mk, key, out_dir):
                                   f"trần {P['cap_limit']:.0%}/mã, tái cân bằng quý; giới hạn lệnh khi mô phỏng capacity {', '.join(f'{x:.0%}' for x in P['participations'])} GTGD phiên."),
                    'phase_backtest': ('Trạng thái chỉ dùng từ ngày known; vào lệnh phiên đầu tiên sau known; lợi suất tương lai 1/3/6/12 tháng; '
                                       f"episode = chuỗi tháng liên tiếp cùng trạng thái; verdict 'insufficient' nếu < {P['min_obs']} quan sát hoặc < {P['min_episodes']} episode; "
-                                      f"supported cần p Holm < {P['alpha']}, CI bootstrap khối ({P['boot_reps']} lần, {P['boot_ci']:.0%}) loại 0, dấu giống nhau ở hai nửa mẫu, ≥ {P['min_nonoverlap']} cửa sổ không chồng lấn."),
+                                      f"supported cần p Holm < {P['alpha']} (p = max của HAC Student t(n_nonoverlap - 1) và t-test tập không chồng lấn; Holm trong họ trạng thái x horizon + toàn mẫu của từng rổ, không qua góc nhìn/ngành), "
+                                      f"CI bootstrap khối ({P['boot_reps']} lần, {P['boot_ci']:.0%}, khối = max({P['boot_block_mult']} x horizon, {P['boot_block_min']}) tháng) loại 0, dấu giống nhau ở hai nửa mẫu, ≥ {P['min_nonoverlap']} cửa sổ không chồng lấn. "
+                                      "Walk-forward: 'supported' chỉ khi excess net (trừ chi phí) có CI khối loại 0; dấu dương không đạt kiểm định ghi 'sign_only' (dấu dương, chưa kiểm định)."),
                    'params': rr({k: (list(v) if isinstance(v, tuple) else v) for k, v in P.items()})}
     bt = {'params': assumptions['params'], 'horizons_m': list(P['horizons_m']), 'asof': asof, 'views': bt_views,
-          'verdict_values': ['supported', 'weak', 'contrary', 'insufficient'],
+          'verdict_values': ['supported', 'weak', 'contrary', 'insufficient'], 'walk_forward_verdict_values': ['supported', 'sign_only', 'weak', 'insufficient'],
           'investable_values': {'true': 'còn lợi thế trên rổ liquidity-adjusted sau chi phí', 'false': 'lợi thế dồn ở mã kém thanh khoản hoặc bị chi phí xóa',
                                 'null': 'không có lợi thế thống kê hoặc chưa kiểm chứng được'},
-          'notes': ['Quan sát hàng tháng (một dòng trạng thái/tháng) chồng lấn ở horizon > 1 tháng: HAC Newey-West lag = horizon-1; n_episodes và n_nonoverlap là số cửa sổ không chồng lấn hiệu dụng.',
+          'notes': ['Quan sát hàng tháng (một dòng trạng thái/tháng) chồng lấn ở horizon > 1 tháng: HAC Newey-West lag = horizon-1, p = max(p HAC theo Student t với n_nonoverlap - 1 bậc tự do, p của t-test trên tập quan sát không chồng lấn lấy trung vị qua điểm xuất phát) thay cho phân phối chuẩn; n_episodes và n_nonoverlap là số cửa sổ không chồng lấn hiệu dụng. Mô phỏng H0 cho thấy kiểm định trước vbt-3.1 bác bỏ quá 5% danh nghĩa.',
                     'excess = lợi suất rổ - lợi suất VN-Index (chỉ số giá) cùng cửa sổ; rổ price return, không gồm cổ tức.',
                     f"Rổ liq chỉ nhận quan sát khi lần tái cân bằng gần nhất có >= {P['min_names']} mã đạt chuẩn (trần {P['cap_limit']:.0%}/mã cần tối thiểu {P['min_names']} mã để phân bổ đủ 100%); rổ ít mã hơn bị bỏ quan sát (không giữ tiền mặt để tính lợi suất). Rổ ff chỉ nhận quan sát khi có >= 3 mã (không có trần).",
                     'cost_roundtrip = phí + thuế bán + 2 x nửa spread proxy theo GTGD (cr.COSTS) tại phiên vào lệnh; net_mean_excess = mean_excess - cost_roundtrip (một vòng mua-bán mỗi quan sát).',

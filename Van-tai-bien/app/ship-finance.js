@@ -127,7 +127,7 @@ function kpis() {
     // 29/11/2026: bỏ ô Doanh thu (PVT, GSP, VOS có doanh thu thương mại biên mỏng), CAPEX, XDCB dở dang (0,1–0,3% tổng tài sản), Nợ vay ròng/EBITDA cả rổ
     // (4 mã tiền ròng bù cho 4 mã vay). Thêm lợi nhuận hoạt động, phần lợi nhuận khác (lãi bán tàu), mua ròng tài sản, nợ vay ÷ TSCĐ ròng.
     g.innerHTML = [
-      tile('LNST TTM nhóm đã chọn', nf(npat.values[i]), 'tỷ đ', null, `${sg(ch('npat'))}% so cùng kỳ`, npat.cov[i], npat.values, topShare(s, i)),
+      tile('LNST hợp nhất TTM nhóm đã chọn', nf(npat.values[i]), 'tỷ đ', null, `${sg(ch('npat'))}% so cùng kỳ`, npat.cov[i], npat.values, topShare(s, i)),
       tile('Lợi nhuận hoạt động (EBIT) TTM', nf(ebit.values[i]), 'tỷ đ', null, `${sg(ch('ebit'))}% so cùng kỳ`, ebit.cov[i], ebit.values, 'chưa gồm lãi bán tàu, thu nhập tài chính'),
       tile('Lợi nhuận khác ÷ LNTT', nf(oth.values[i], 1), '%', null, `${sg(dAbs(oth.values))} đ.p. so cùng kỳ`, oth.cov[i], oth.values, 'gồm lãi thanh lý tàu'),
       tile('ROE TTM', nf(roe.values[i], 1), '%', null, `${sg(dAbs(roe.values))} đ.p. so cùng kỳ`, roe.cov[i], roe.values, `trung vị các mã ${nf(med(...ROE, s, 'ttm', 100)[i], 1)}%`),
@@ -438,7 +438,7 @@ function methods() {
     <li>ROCE = (LNTT + lãi vay) × (1 − thuế suất hiệu dụng, 0–30%) ÷ (VCSH + nợ vay) bình quân, không trừ tiền. Trung vị các mã vẽ cạnh số cộng gộp vì PVT và HAH chiếm phần lớn lợi nhuận rổ.</li>
     <li>Mức đã khấu hao = hao mòn lũy kế ÷ nguyên giá TSCĐ hữu hình; nợ vay ÷ TSCĐ ròng dùng giá trị sổ sách, không phải giá tàu thị trường. TSCĐ hữu hình gồm cả cảng, kho, FSO, BCTC tóm tắt không tách riêng tàu.</li>
     <li>Chỉ số cước Baltic (BDTI, BCTI, BDI) là cước giao ngay quốc tế; phần lớn đội tàu trong rổ cho thuê định hạn nên biên đi chậm hơn chỉ số.</li>
-    <li>Loại trùng công ty mẹ – con khi cả hai cùng trong rổ: PVT hợp nhất PVP (tỷ lệ sở hữu chưa đối chiếu báo cáo thường niên).</li><li>PVT và HAH có mảng ngoài vận tải biển (FSO/FPSO, cảng); số theo nhóm chỉ mang tính tham khảo. Doanh thu PVT, GSP, VOS gồm mảng thương mại biên mỏng (BCTC quý không tách) nên không dùng tổng doanh thu làm thước đo vận tải.</li></ul>
+    <li>LNST ở tab này là hợp nhất, gồm phần của lợi ích cổ đông không kiểm soát; tab Chu kỳ ngành dùng LNST thuộc cổ đông công ty mẹ nên thấp hơn (ví dụ Q3/2026, 7 mã không gồm PVP: 997,1 so 845,4 tỷ đồng).</li><li>Loại trùng công ty mẹ – con khi cả hai cùng trong rổ: PVT hợp nhất PVP (tỷ lệ sở hữu chưa đối chiếu báo cáo thường niên).</li><li>PVT và HAH có mảng ngoài vận tải biển (FSO/FPSO, cảng); số theo nhóm chỉ mang tính tham khảo. Doanh thu PVT, GSP, VOS gồm mảng thương mại biên mỏng (BCTC quý không tách) nên không dùng tổng doanh thu làm thước đo vận tải.</li></ul>
     <div class="pf-ctl"><span class="pf-lb">Tải CSV</span>${[['raw', 'Số liệu từng doanh nghiệp'], ['group', 'Tổng theo nhóm (chu kỳ đang chọn)'], ['ratio', 'Hệ số theo nhóm'], ['universe', 'Danh mục doanh nghiệp & phương pháp']].map(([k, t]) => `<button type="button" class="pf-dl" data-x="${k}">${t}</button>`).join('')}</div>`;
   d.querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', () => exportCsv(b.dataset.x)));
   const src = el('div', 'pw-src', `Nguồn: ${SRC}`); d.append(src);

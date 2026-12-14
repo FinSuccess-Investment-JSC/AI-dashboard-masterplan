@@ -1,0 +1,674 @@
+{
+ "schema": "indicator-mapping/1",
+ "key": "seafood",
+ "page": "Ca-tra",
+ "note": "Đề xuất source_chart/transform_note cho scripts/cycle_configs/seafood.py (Ca-tra không được sửa file này; điều phối viên gộp với Tom). verdict, lag, p_adj sao chép từ data/cycle/seafood.json validation.items, không tính lại. Block id lấy từ data-block-id sau khi trang dựng xong (chart pg-* dựng động bằng PangKit), kiểm bằng Playwright 11/12/2026.",
+ "indicators": [
+  {
+   "cycle_indicator": "pang_raw_price",
+   "industry_driver": "d_price",
+   "subsector": [
+    "pang"
+   ],
+   "source_chart_id": [
+    "pg-312",
+    "pg-321",
+    "pg-511",
+    "pg-513"
+   ],
+   "source_chart_proposal": [
+    {
+     "block": "pg-312",
+     "tab": "mt2",
+     "label": "Giá cá tra nguyên liệu (tuần)",
+     "page": "Ca-tra"
+    },
+    {
+     "block": "pg-321",
+     "tab": "mt2",
+     "label": "Giá phi lê vào Mỹ và giá cá nguyên liệu",
+     "page": "Ca-tra"
+    },
+    {
+     "block": "pg-511",
+     "tab": "mt1",
+     "label": "Giá cá so với giá xuất khẩu (% so cùng kỳ)",
+     "page": "Ca-tra"
+    },
+    {
+     "block": "pg-513",
+     "tab": "mt1",
+     "label": "Biên gộp doanh nghiệp và giá cá theo quý",
+     "page": "Ca-tra"
+    }
+   ],
+   "transform_note": "Chart: giá tuần Đồng Tháp, giá thấp trong khoảng VASEP (hoặc TB tháng/quý); chu kỳ: giá cuối tháng WiData 74384, YoY 3 tháng. Hai nguồn lệch ở 46/71 tháng chung; KPI trang dùng điểm giữa khoảng VASEP.",
+   "dataset_id": "data/seafood-public-data.js commodity.pangasius_wi | data/pangasius/web/chain.js weekly.raw, monthly.raw_vnd",
+   "transformation": "yoy3m (chu kỳ); chart: xem transform_note",
+   "freq": "M",
+   "known_lag_days": 7,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy|npat_yoy|gm_chg",
+    "channel": "giá bán nguyên liệu -> doanh thu và biên của DN khép kín (VHC, ANV)"
+   },
+   "backtest": [
+    {
+     "target": "revenue_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.748,
+     "n": 27,
+     "p_adj": 0.00702,
+     "ref": "data/cycle/seafood.json validation.items[0]"
+    },
+    {
+     "target": "npat_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.5759,
+     "n": 27,
+     "p_adj": 0.00056,
+     "ref": "data/cycle/seafood.json validation.items[1]"
+    },
+    {
+     "target": "gm_chg",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.7626,
+     "n": 27,
+     "p_adj": 0.0,
+     "ref": "data/cycle/seafood.json validation.items[2]"
+    }
+   ],
+   "rationale": "Giá cá cao -> DN nuôi khép kín hưởng giá; thả giống 6-8 tháng sau kéo cung dư 12-18 tháng sau (đảo chiều).",
+   "limitations": [
+    "44/131 tháng lặp đúng số tháng trước (chuỗi bậc thang)",
+    "g3 2026-11 +13,3% (cycle) vs +10,6% (TB tháng chain)",
+    "giá thấp trong khoảng VASEP, KPI dùng điểm giữa"
+   ]
+  },
+  {
+   "cycle_indicator": "pang_fry_price",
+   "industry_driver": "d_price",
+   "subsector": [
+    "pang"
+   ],
+   "source_chart_id": [
+    "pg-301"
+   ],
+   "source_chart_proposal": [
+    {
+     "block": "pg-301",
+     "tab": "mt2",
+     "label": "Giá cá tra giống (tuần)",
+     "page": "Ca-tra"
+    }
+   ],
+   "transform_note": "Chart: giá tuần Đồng Tháp kèm cùng tuần năm trước; chu kỳ: YoY 3 tháng của giá WiData 264825. Giá giống cao -> thả nhiều -> cung cá thương phẩm 6-8 tháng sau (ngược chiều).",
+   "dataset_id": "data/seafood-public-data.js pangasius_fry_wi | chain.js weekly.fry",
+   "transformation": "yoy3m (chu kỳ); chart: xem transform_note",
+   "freq": "M",
+   "known_lag_days": 7,
+   "role": "leading",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "giá giống -> thả nuôi -> cung 6-8 tháng sau -> giá cá"
+   },
+   "backtest": [
+    {
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 5,
+     "corr": 0.6259,
+     "n": 7,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[3]"
+    },
+    {
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "corr": -0.0249,
+     "n": 9,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[4]"
+    },
+    {
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "corr": 0.1637,
+     "n": 9,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[5]"
+    }
+   ],
+   "rationale": "Chỉ báo dẫn của cung; kiểm định chưa đủ mẫu.",
+   "limitations": [
+    "n=7-9 quý (chuỗi từ 2023-06)"
+   ]
+  },
+  {
+   "cycle_indicator": "pang_export_value",
+   "industry_driver": "d_volume",
+   "subsector": [
+    "pang"
+   ],
+   "source_chart_id": [
+    "pg-201"
+   ],
+   "source_chart_proposal": [
+    {
+     "block": "pg-201",
+     "tab": "mt2",
+     "label": "Kim ngạch xuất khẩu cá tra theo tháng",
+     "page": "Ca-tra"
+    }
+   ],
+   "transform_note": "Chart: triệu USD theo tháng và % so cùng kỳ VASEP (1 tháng); chu kỳ: YoY 3 tháng. Điểm 2026-11 là số ước tính.",
+   "dataset_id": "data/pangasius/export/vasep_export.json -> web/export.js monthly",
+   "transformation": "yoy3m (chu kỳ); chart: xem transform_note",
+   "freq": "M",
+   "known_lag_days": 25,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "kim ngạch xuất khẩu cá tra -> doanh thu"
+   },
+   "backtest": [
+    {
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.8672,
+     "n": 6,
+     "p_adj": 0.46706,
+     "ref": "data/cycle/seafood.json validation.items[6]"
+    },
+    {
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.8164,
+     "n": 6,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[7]"
+    },
+    {
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.9388,
+     "n": 6,
+     "p_adj": 0.02375,
+     "ref": "data/cycle/seafood.json validation.items[8]"
+    }
+   ],
+   "rationale": "XK cá tra (khối lượng x giá) là doanh thu của DN xuất khẩu.",
+   "limitations": [
+    "2026-11 ước tính, known=2026-12-01 không cờ",
+    "thiếu 2023-03/04/07 và 2024-12"
+   ]
+  },
+  {
+   "cycle_indicator": "us_pang_fillet_value",
+   "industry_driver": "d_demand",
+   "subsector": [
+    "pang"
+   ],
+   "source_chart_id": [
+    "pg-101"
+   ],
+   "source_chart_proposal": [
+    {
+     "block": "pg-101",
+     "tab": "mt2",
+     "label": "Mỹ nhập khẩu phi lê cá tra Việt Nam theo tháng",
+     "page": "Ca-tra"
+    }
+   ],
+   "transform_note": "Chart và chu kỳ cùng chuỗi NOAA FOSS HTS 0304620020 xuất xứ Việt Nam (giá trị triệu USD); chu kỳ dùng YoY 3 tháng. Ghi chú config \"từ mọi nước\" sai: dữ liệu là xuất xứ Việt Nam.",
+   "dataset_id": "NOAA FOSS -> data/pangasius/web/world.js us.fillet_by_species.series.pang",
+   "transformation": "yoy3m (chu kỳ); chart: xem transform_note",
+   "freq": "M",
+   "known_lag_days": 60,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy|gm_chg",
+    "channel": "cầu Mỹ + thuế CBPG/301 -> sản lượng và giá bán ròng"
+   },
+   "backtest": [
+    {
+     "target": "revenue_yoy",
+     "verdict": "weak",
+     "lag_m": 1,
+     "corr": 0.6102,
+     "n": 27,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[9]"
+    },
+    {
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 1,
+     "corr": 0.4325,
+     "n": 27,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[10]"
+    },
+    {
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 0,
+     "corr": 0.6893,
+     "n": 27,
+     "p_adj": 0.14536,
+     "ref": "data/cycle/seafood.json validation.items[11]"
+    }
+   ],
+   "rationale": "Mỹ là thị trường lớn; chịu CBPG theo DN và Mục 301.",
+   "limitations": [
+    "2026-09 có thể chưa đủ tháng (-43% m/m)"
+   ]
+  },
+  {
+   "cycle_indicator": "seafood_export_total",
+   "industry_driver": "d_demand",
+   "subsector": [
+    "pang",
+    "shrimp"
+   ],
+   "source_chart_id": null,
+   "source_chart_proposal": null,
+   "transform_note": "Proxy toàn ngành thủy sản (cá tra ~18,9% kim ngạch 10T/2026), không phải chuỗi riêng cá tra: bằng chứng \"supported\" của view Cá tra đến từ proxy này. Thẻ chu kỳ nên ghi rõ.",
+   "dataset_id": "data/seafood-public-data.js macro.exp_seafood (WiData 83499)",
+   "transformation": "yoy3m (chu kỳ); chart: xem transform_note",
+   "freq": "M",
+   "known_lag_days": 7,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy|npat_yoy|gm_chg",
+    "channel": "cầu thủy sản chung (proxy)"
+   },
+   "backtest": [
+    {
+     "target": "revenue_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.8692,
+     "n": 27,
+     "p_adj": 0.0,
+     "ref": "data/cycle/seafood.json validation.items[12]"
+    },
+    {
+     "target": "npat_yoy",
+     "verdict": "supported",
+     "lag_m": 0,
+     "corr": 0.6683,
+     "n": 27,
+     "p_adj": 0.00216,
+     "ref": "data/cycle/seafood.json validation.items[13]"
+    },
+    {
+     "target": "gm_chg",
+     "verdict": "supported",
+     "lag_m": 1,
+     "corr": 0.7819,
+     "n": 26,
+     "p_adj": 0.0,
+     "ref": "data/cycle/seafood.json validation.items[14]"
+    }
+   ],
+   "rationale": "Chỉ báo cầu chung của ngành.",
+   "limitations": [
+    "proxy toàn ngành",
+    "n=26-27 quý YoY chồng lấn"
+   ],
+   "source_chart_id_reason": "Trang Cá tra không còn chart toàn ngành theo tháng (ts-10 bị gỡ khỏi DOM lúc chạy); chỉ có KPI spk-exp (không phải chart). Nếu khôi phục chart chMkt thì gắn block ts-10."
+  },
+  {
+   "cycle_indicator": "soymeal_usd",
+   "industry_driver": "d_cost",
+   "subsector": [
+    "pang",
+    "shrimp"
+   ],
+   "source_chart_id": [
+    "pg-302",
+    "pg-322"
+   ],
+   "source_chart_proposal": [
+    {
+     "block": "pg-302",
+     "tab": "mt2",
+     "label": "Giá bã đậu nành và ngô CBOT (tuần)",
+     "page": "Ca-tra"
+    },
+    {
+     "block": "pg-322",
+     "tab": "mt2",
+     "label": "Giá cá so với giá nguyên liệu thức ăn (chỉ số)",
+     "page": "Ca-tra"
+    }
+   ],
+   "transform_note": "CONFLICT chưa có căn cứ chọn: chu kỳ dùng IMF/FRED PSMEAUSDM (USD/tấn, 2026-10 = 488,26, YoY +64%), chart dùng CBOT (USD/short ton; 2026-10 = 348,04 = 383,6 USD/t, YoY +20%). IMF 2026-09 và 10 gần trùng sau bước nhảy +33% m/m. Chưa đối chiếu FRED.",
+   "dataset_id": "cycle: IMF/FRED PSMEAUSDM | chart: CBOT trong chain.js",
+   "transformation": "yoy3m (chu kỳ); chart: xem transform_note",
+   "freq": "M",
+   "known_lag_days": 40,
+   "role": "leading",
+   "expected_sign": -1,
+   "earnings_impact": {
+    "target": "npat_yoy|gm_chg",
+    "channel": "thức ăn 50-70% giá thành -> biên"
+   },
+   "backtest": [
+    {
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 1,
+     "corr": -0.2457,
+     "n": 27,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[18]"
+    },
+    {
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 5,
+     "corr": -0.1593,
+     "n": 27,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[19]"
+    }
+   ],
+   "rationale": "Khô đậu tăng -> giá thành tăng -> biên giảm, trễ 1-3 tháng.",
+   "limitations": [
+    "hai nguồn khác nhau, pipeline cờ 2026-10 lệch > 4 MAD",
+    "kiểm định weak (r -0,25 / -0,16)"
+   ]
+  },
+  {
+   "cycle_indicator": "fishmeal_usd",
+   "industry_driver": "d_cost",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart_id": [
+    "pg-303"
+   ],
+   "source_chart_proposal": [
+    {
+     "block": "pg-303",
+     "tab": "mt2",
+     "label": "Giá bột cá thế giới (USD/tấn)",
+     "page": "Ca-tra"
+    }
+   ],
+   "transform_note": "Chart và chu kỳ cùng FRED PFISHUSDM (USD/tấn, 95/95 tháng khớp); chu kỳ dùng YoY 3 tháng. Chỉ gắn view Tôm dù chart nằm ở trang Cá tra.",
+   "dataset_id": "FRED PFISHUSDM -> chain.js monthly.fishmeal_usd",
+   "transformation": "yoy3m (chu kỳ); chart: xem transform_note",
+   "freq": "M",
+   "known_lag_days": 40,
+   "role": "leading",
+   "expected_sign": -1,
+   "earnings_impact": {
+    "target": "npat_yoy|gm_chg",
+    "channel": "thức ăn tôm -> biên"
+   },
+   "backtest": [
+    {
+     "target": "npat_yoy",
+     "verdict": "weak",
+     "lag_m": 6,
+     "corr": 0.2806,
+     "n": 25,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[22]"
+    },
+    {
+     "target": "gm_chg",
+     "verdict": "weak",
+     "lag_m": 6,
+     "corr": -0.0228,
+     "n": 27,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[23]"
+    }
+   ],
+   "rationale": "Bột cá là nguồn đạm đắt nhất trong thức ăn.",
+   "limitations": [
+    "weak"
+   ]
+  },
+  {
+   "cycle_indicator": "shrimp_export_value",
+   "industry_driver": "d_volume",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart_id": null,
+   "source_chart_proposal": null,
+   "transform_note": "Chỉ báo Tôm; chart gốc ở trang Tôm, không có trên trang Cá tra.",
+   "dataset_id": "Chuỗi VASEP xuất khẩu tôm",
+   "transformation": "yoy3m (chu kỳ); chart: xem transform_note",
+   "freq": "M",
+   "known_lag_days": 25,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "tôm"
+   },
+   "backtest": [
+    {
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.6279,
+     "n": 6,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[24]"
+    },
+    {
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.5525,
+     "n": 5,
+     "p_adj": null,
+     "ref": "data/cycle/seafood.json validation.items[25]"
+    },
+    {
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 2,
+     "corr": -0.0985,
+     "n": 6,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[26]"
+    }
+   ],
+   "rationale": "Chỉ view Tôm.",
+   "limitations": [
+    "insufficient"
+   ],
+   "source_chart_id_reason": "Chart gốc ở trang Tom/ (điều phối viên gắn page=Tom)."
+  },
+  {
+   "cycle_indicator": "us_shrimp_value_vn",
+   "industry_driver": "d_demand",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart_id": null,
+   "source_chart_proposal": null,
+   "transform_note": "Chỉ báo Tôm; chart gốc ở trang Tôm, không có trên trang Cá tra.",
+   "dataset_id": "NOAA FOSS nhập tôm của Mỹ",
+   "transformation": "yoy3m (chu kỳ); chart: xem transform_note",
+   "freq": "M",
+   "known_lag_days": 60,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "tôm"
+   },
+   "backtest": [
+    {
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 1,
+     "corr": 0.3292,
+     "n": 10,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[27]"
+    },
+    {
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "corr": -0.1791,
+     "n": 9,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[28]"
+    },
+    {
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "corr": -0.0287,
+     "n": 10,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[29]"
+    }
+   ],
+   "rationale": "Chỉ view Tôm.",
+   "limitations": [
+    "insufficient"
+   ],
+   "source_chart_id_reason": "Chart gốc ở trang Tom/ (điều phối viên gắn page=Tom)."
+  },
+  {
+   "cycle_indicator": "shrimp_price_camau",
+   "industry_driver": "d_price",
+   "subsector": [
+    "shrimp"
+   ],
+   "source_chart_id": null,
+   "source_chart_proposal": null,
+   "transform_note": "Chỉ báo Tôm; chart gốc ở trang Tôm, không có trên trang Cá tra.",
+   "dataset_id": "WiData 74379 giá tôm Cà Mau",
+   "transformation": "yoy3m (chu kỳ); chart: xem transform_note",
+   "freq": "M",
+   "known_lag_days": 7,
+   "role": "coincident",
+   "expected_sign": 1,
+   "earnings_impact": {
+    "target": "revenue_yoy",
+    "channel": "tôm"
+   },
+   "backtest": [
+    {
+     "target": "revenue_yoy",
+     "verdict": "insufficient",
+     "lag_m": 0,
+     "corr": 0.397,
+     "n": 15,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[30]"
+    },
+    {
+     "target": "npat_yoy",
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "corr": -0.045,
+     "n": 12,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[31]"
+    },
+    {
+     "target": "gm_chg",
+     "verdict": "insufficient",
+     "lag_m": 3,
+     "corr": 0.3908,
+     "n": 14,
+     "p_adj": 1.0,
+     "ref": "data/cycle/seafood.json validation.items[32]"
+    }
+   ],
+   "rationale": "Chỉ view Tôm.",
+   "limitations": [
+    "insufficient"
+   ],
+   "source_chart_id_reason": "Chart gốc ở trang Tom/ (điều phối viên gắn page=Tom)."
+  }
+ ],
+ "drivers": [
+  {
+   "id": "d_margin",
+   "source_chart": [
+    {
+     "block": "pg-513",
+     "tab": "mt1",
+     "label": "Biên gộp doanh nghiệp cá tra và giá cá theo quý",
+     "page": "Ca-tra"
+    },
+    {
+     "block": "ts-06",
+     "tab": "mt14",
+     "label": "Biên gộp theo quý của từng nhóm",
+     "page": "Ca-tra"
+    }
+   ],
+   "note": "Chip Biên gộp hiện chỉ báo rỗng; gắn chart gốc biên BCTC (không phải chỉ báo kiểm định)."
+  },
+  {
+   "id": "d_earn",
+   "source_chart": [
+    {
+     "block": "ts-fin-pnl",
+     "tab": "mt14",
+     "label": "Doanh thu và lợi nhuận theo nhóm",
+     "page": "Ca-tra"
+    }
+   ],
+   "note": "ts-fin-pnl dựng động bởi seafood-finance.js; tab mt14.",
+   "dynamic": true
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "soymeal_usd",
+   "detail": "IMF vs CBOT, xem transform_note"
+  },
+  {
+   "id": "pang_raw_price",
+   "detail": "4 định nghĩa giá cá (cuối tháng WiData / TB tháng chain / điểm giữa VASEP / news feed_cost 38.000-38.500), không chọn lại"
+  }
+ ],
+ "proposed_fixes_outside_scope": [
+  {
+   "file": "scripts/cycle_configs/seafood.py",
+   "item": "us_pang_fillet_value note: \"từ mọi nước\" -> \"xuất xứ Việt Nam\" (F12)"
+  },
+  {
+   "file": "scripts/cycle_configs/seafood.py",
+   "item": "thêm source_chart, transform_note cho 11 chỉ báo và 2 driver theo mapping này"
+  },
+  {
+   "file": "scripts/cycle_configs/seafood.py",
+   "item": "ghi chú pang_raw_price \"chuỗi bậc thang, 34% tháng lặp\" và seafood_export_total \"supported nhờ proxy toàn ngành\" (F05, F07)"
+  },
+  {
+   "file": "scripts/cycle_configs/seafood.py",
+   "item": "cờ ước tính cho điểm cuối pang_export_value 2026-11 (F13)"
+  }
+ ]
+}

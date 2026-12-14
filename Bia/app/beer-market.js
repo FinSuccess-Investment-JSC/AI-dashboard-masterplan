@@ -316,7 +316,7 @@ function thesis() {
     ['Bia lon dẫn tăng trưởng sản xuất', [`Bia lon ${nf(can / tot * 100, 0)}% sản xuất 6T/${P1.slice(0, 4)}, ${sg(chg(pk(P0, 'can'), can), 1)}% so cùng kỳ`, `Bia chai ${sg(chg(pk(P0, 'bottle'), pk(P1, 'bottle')), 1)}%, bia hơi ${sg(chg(pk(P0, 'draft'), pk(P1, 'draft')), 1)}%`],
       'Cơ cấu nghiêng về lon đẩy chi phí lon nhôm, công suất đóng lon, vốn đầu tư chuyển đổi; giảm chi phí thu hồi vỏ chai. Không mặc định lon có biên cao hơn chai.', 'Giá vốn trên lít, giá nhôm, tỷ lệ dùng công suất dây chuyền lon của SAB, BHN.', '#rf-q-pack'],
     ['Thuế tiêu thụ đặc biệt tăng 5 điểm %/năm tới 2031', ['Bia 65% năm 2026, 70% năm 2027, 90% năm 2031'],
-      'Mỗi bậc thuế buộc chọn giữa tăng giá (mất sản lượng) và giữ giá (mất biên); hãng có thương hiệu cao cấp mạnh dễ chuyển giá hơn.', 'Giá bán lẻ và sản lượng tháng 1–2/2027; biên gộp quý I/2027.', '#rf-q-sintax']];
+      'Mỗi bậc thuế buộc chọn giữa tăng giá (mất sản lượng) và giữ giá (mất biên); hãng có thương hiệu cao cấp mạnh dễ chuyển giá hơn.', 'Giá bán lẻ và sản lượng tháng 1–2/2027; biên gộp quý I/2027.', '?sub=policy#mt2']];
   host.innerHTML = `<div class="bm-thesis">${T.map(([h, facts, imp, chk, a], i) => `<article><header><span>${i + 1}</span><h4>${esc(h)}</h4></header>
     <ul>${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul><p><b>Tác động:</b> ${esc(imp)}</p><p class="bm-chk"><b>Cần kiểm:</b> ${esc(chk)}</p><a href="${a}">Xem chart →</a></article>`).join('')}</div>`;
   pwSrc('beerThesis', [...SRC_CH, ...SRC_TS, ...SRC_OS, ...SRC_PK]);

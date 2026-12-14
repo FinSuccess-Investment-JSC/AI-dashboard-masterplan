@@ -1,0 +1,590 @@
+{
+ "schema": "indicator-mapping/1",
+ "ship": {
+  "indicators": [
+   {
+    "cycle_indicator": "bdti",
+    "industry_driver": "d_price",
+    "subsector": [
+     "tanker"
+    ],
+    "source_chart_id": "chTanker",
+    "source_block_id": "vt-10",
+    "dynamic": false,
+    "tab": "mt2",
+    "sub_pane": "of-mt2-crude",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/shipping-daily-public-data.json + data/shipping-public-data.json (East Money BDTI) -> data/raw/cycle/ship/series/bdti.json",
+    "transformation": "trung bình ngày trong tháng (Chu kỳ) -> yoy3m; chart: phiên cuối tháng",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "cước spot tàu dầu thô -> doanh thu tàu chạy spot (PVT, PVP) và TC tái ký; hợp đồng định hạn làm lợi nhuận trễ"
+    },
+    "backtest": [
+     {
+      "view": "tanker",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.2712,
+      "n": 31,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[0]"
+     },
+     {
+      "view": "tanker",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 0.99358,
+      "corr": 0.4687,
+      "n": 31,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[1]"
+     },
+     {
+      "view": "tanker",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": 0.4286,
+      "n": 31,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[2]"
+     }
+    ],
+    "rationale": "Cước spot tàu dầu thô; vai trò đồng thời, lag do kiểm định. Hormuz 03/2026 gắn cờ regime",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/ship.py"
+     },
+     {
+      "file": "research-audit/sectors/Van-tai-bien.audit.json"
+     }
+    ],
+    "limitations": [
+     "chart và Chu kỳ khác phép gộp tháng (BDTI 2026-10: 7.019 cuối tháng vs 7.341 trung bình ngày)",
+     "mẫu n=31 quý, lag chạm biên [0,4]",
+     "cú sốc Hormuz không loại"
+    ]
+   },
+   {
+    "cycle_indicator": "bcti",
+    "industry_driver": "d_price",
+    "subsector": [
+     "tanker"
+    ],
+    "source_chart_id": [
+     "chTanker",
+     "chBctiDaily"
+    ],
+    "source_block_id": [
+     "vt-10",
+     "vt-70"
+    ],
+    "dynamic": false,
+    "tab": "mt2",
+    "sub_pane": [
+     "of-mt2-crude",
+     "of-mt2-product"
+    ],
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/shipping-daily-public-data.json (East Money BCTI) -> data/raw/cycle/ship/series/bcti.json",
+    "transformation": "trung bình ngày trong tháng -> yoy3m; chart: phiên cuối tháng (chTanker) hoặc theo phiên (chBctiDaily)",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "cước tàu dầu sản phẩm -> doanh thu VTO, VIP, PVT (MR/LR)"
+    },
+    "backtest": [
+     {
+      "view": "tanker",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.2329,
+      "n": 31,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[3]"
+     },
+     {
+      "view": "tanker",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 0.1584,
+      "corr": 0.6654,
+      "n": 31,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[4]"
+     },
+     {
+      "view": "tanker",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 4,
+      "p_adj": 0.84048,
+      "corr": 0.464,
+      "n": 31,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[5]"
+     }
+    ],
+    "rationale": "Cước spot tàu dầu sản phẩm; hợp đồng định hạn làm lợi nhuận trễ 0-1 quý",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/ship.py"
+     },
+     {
+      "file": "research-audit/sectors/Van-tai-bien.audit.json"
+     }
+    ],
+    "limitations": [
+     "BCTI 2026-06: 1.298 (chart) vs 1.110 (trung bình ngày)",
+     "n=31 quý"
+    ]
+   },
+   {
+    "cycle_indicator": "bdi",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": [
+     "chBdi",
+     "chBdiDaily"
+    ],
+    "source_block_id": [
+     "vt-20",
+     "vt-65"
+    ],
+    "dynamic": false,
+    "tab": "mt2",
+    "sub_pane": "of-mt2-bulk",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/shipping-public-data.json (CNBC .BADI cuối tháng) + shipping-daily-public-data.json (East Money) -> data/raw/cycle/ship/series/bdi.json",
+    "transformation": "trung bình ngày trong tháng -> yoy3m; chart: phiên cuối tháng",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "cước hàng rời -> biên gộp VOS, VNA (chi phí tàu gần cố định)"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": 0.236,
+      "n": 31,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[6]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 0.87408,
+      "corr": 0.5684,
+      "n": 31,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[7]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 3,
+      "p_adj": 0.0,
+      "corr": 0.7426,
+      "n": 31,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[8]"
+     }
+    ],
+    "rationale": "Chỉ báo điều khiển pha view Toàn ngành nhưng chỉ VOS, VNA liên quan trực tiếp; LNST ngành chủ yếu do tàu dầu",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/ship.py"
+     },
+     {
+      "file": "research-audit/sectors/Van-tai-bien.audit.json"
+     }
+    ],
+    "limitations": [
+     "gm_chg supported trên biên gộp tổng hợp 8 mã, n=31 quý chồng lấn YoY: có thể là xu hướng chung",
+     "BDI 2026-09: 3.113 (chart) vs 3.408 (trung bình ngày)",
+     "pha vận hành (BDI) và pha lợi nhuận (do tàu dầu) có thể khác nhau"
+    ]
+   },
+   {
+    "cycle_indicator": "bsi",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chBdiSubc",
+    "source_block_id": "vt-65c",
+    "dynamic": false,
+    "tab": "mt2",
+    "sub_pane": "of-mt2-bulk",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/shipping-daily-public-data.json (East Money BSI) -> data/raw/cycle/ship/series/bsi.json",
+    "transformation": "trung bình ngày trong tháng -> yoy3m; chart: theo phiên từ 2026-09",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "cước Supramax -> biên gộp VOS, VNA"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 4,
+      "p_adj": 1.0,
+      "corr": 0.1913,
+      "n": 29,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[9]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "supported",
+      "lag_m": 1,
+      "p_adj": 0.0,
+      "corr": 0.7982,
+      "n": 29,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[10]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 4,
+      "p_adj": 0.00022,
+      "corr": 0.8226,
+      "n": 29,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[11]"
+     }
+    ],
+    "rationale": "Cỡ Supramax sát đội tàu VOS, VNA hơn BDI",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/ship.py"
+     },
+     {
+      "file": "research-audit/sectors/Van-tai-bien.audit.json"
+     }
+    ],
+    "limitations": [
+     "chart BSI chỉ có từ 2026-09, không cùng lịch sử với chuỗi kiểm định (n=29 quý)",
+     "supported trên biên gộp tổng hợp: có thể là xu hướng chung"
+    ]
+   },
+   {
+    "cycle_indicator": "pw_hormuz_tanker",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "tanker"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "dynamic": false,
+    "tab": null,
+    "sub_pane": null,
+    "source_chart_missing_reason": "chChoke (vt-40) và chHormuzDaily (vt-41) vẽ lượt tàu hàng/ngày (PortWatch, SECTOR_DAILY), khác định nghĩa với chuỗi DWT/tháng tàu dầu của Chu kỳ (IMF PortWatch); không phải cùng chuỗi nên không gắn liên kết",
+    "dataset_id": "data/raw/cycle/ship/series/pw_hormuz_tanker_dwt.json (IMF PortWatch, DWT/tháng)",
+    "transformation": "DWT/tháng -> yoy3m (chuỗi có cờ regime từ 2026-03)",
+    "freq": "M",
+    "known_lag_days": 7,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "mất lưu lượng Hormuz -> hành trình dài hơn -> cước và lợi nhuận tàu dầu tăng (hướng âm theo cơ chế)"
+    },
+    "backtest": [
+     {
+      "view": "tanker",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 0.99358,
+      "corr": -0.2683,
+      "n": 27,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[12]"
+     },
+     {
+      "view": "tanker",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 1.0,
+      "corr": -0.1071,
+      "n": 26,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[13]"
+     },
+     {
+      "view": "tanker",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 1.0,
+      "corr": -0.1212,
+      "n": 26,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[14]"
+     }
+    ],
+    "rationale": "Biến regime (khoảng 9 tháng sốc), không phải chỉ báo chu kỳ. Direction đổi từ +1 sang -1 theo cơ chế (VT-12)",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/ship.py"
+     },
+     {
+      "file": "research-audit/sectors/Van-tai-bien.audit.json"
+     }
+    ],
+    "limitations": [
+     "chỉ ~9 tháng có cú sốc",
+     "n=26-27",
+     "chuỗi hiệu chỉnh hồi tố",
+     "cước không đơn điệu theo lưu lượng (BDTI T3 3.084, T6 2.038, T10 7.341 trung bình ngày)"
+    ]
+   },
+   {
+    "cycle_indicator": "vn_overseas_freight",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chSea",
+    "source_block_id": "vt-21",
+    "dynamic": false,
+    "tab": "mt2",
+    "sub_pane": "of-mt2-overview",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/shipping-public-data.json (NSO overseas_freight) -> data/raw/cycle/ship/series/vn_overseas_freight.json",
+    "transformation": "nghìn tấn/tháng -> yoy3m (có mùa vụ); chart: triệu tấn, đường \"Ngoài nước (mọi phương thức)\"",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "khối lượng hàng ngoài nước -> việc làm đội tàu Việt Nam -> doanh thu"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.00893,
+      "corr": 0.4957,
+      "n": 22,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[15]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": 0.0222,
+      "n": 21,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[16]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.1692,
+      "n": 22,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[17]"
+     }
+    ],
+    "rationale": "Cầu nội địa của đội tàu; nhãn thống nhất theo NSO (mọi phương thức), cùng số 5.019,58 với chart",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/ship.py"
+     },
+     {
+      "file": "research-audit/sectors/Van-tai-bien.audit.json"
+     }
+    ],
+    "limitations": [
+     "từ 2018-05, n=21-22",
+     "nhãn cũ \"đường biển ngoài nước\" đã sửa (VT-05)"
+    ]
+   },
+   {
+    "cycle_indicator": "vn_imports",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "dynamic": false,
+    "tab": null,
+    "sub_pane": null,
+    "source_chart_missing_reason": "chTrade (vt-30) vẽ tổng XK+NK (tỷ USD), không vẽ riêng nhập khẩu; chuỗi kiểm định (triệu USD/tháng, NK) không có chart riêng",
+    "dataset_id": "data/raw/cycle/ship/series/vn_imports.json (Cục Hải quan / NSO)",
+    "transformation": "triệu USD/tháng -> yoy3m (có mùa vụ)",
+    "freq": "M",
+    "known_lag_days": 10,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "nhập khẩu tăng -> cầu hàng rời, container -> cước -> biên gộp"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 0.8865,
+      "corr": 0.457,
+      "n": 29,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[18]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 2,
+      "p_adj": 1.0,
+      "corr": 0.3924,
+      "n": 29,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[19]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 3,
+      "p_adj": 0.0066,
+      "corr": 0.7738,
+      "n": 29,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[20]"
+     }
+    ],
+    "rationale": "Nhu cầu thương mại; giá trị USD gộp giá và lượng",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/ship.py"
+     },
+     {
+      "file": "research-audit/sectors/Van-tai-bien.audit.json"
+     }
+    ],
+    "limitations": [
+     "gm_chg supported r 0,77, lag chạm biên, n=29 chồng lấn YoY",
+     "người dùng không kiểm tra được chuỗi trong Bức tranh ngành (cần chart mới: VT-07)"
+    ]
+   },
+   {
+    "cycle_indicator": "gscpi",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "dynamic": false,
+    "tab": null,
+    "sub_pane": null,
+    "source_chart_missing_reason": "không có chart GSCPI trong Van-tai-bien/index.html hay JS dựng động",
+    "dataset_id": "data/raw/cycle/ship/series/gscpi.json (NY Fed)",
+    "transformation": "mức (level), độ lệch chuẩn",
+    "freq": "M",
+    "known_lag_days": 5,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "áp lực chuỗi cung ứng -> cước container, hàng rời -> biên gộp"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 1.0,
+      "corr": 0.1305,
+      "n": 31,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[21]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.3419,
+      "n": 31,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[22]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 1,
+      "p_adj": 0.00063,
+      "corr": 0.7932,
+      "n": 31,
+      "direction_ok": true,
+      "ref": "data/cycle/ship.json#validation.items[23]"
+     }
+    ],
+    "rationale": "Chỉ số mức, đã chuẩn hóa; leading theo giả thuyết",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/ship.py"
+     },
+     {
+      "file": "research-audit/sectors/Van-tai-bien.audit.json"
+     }
+    ],
+    "limitations": [
+     "gm_chg supported r 0,79 trên level, nhiều lag chạm biên: có thể là xu hướng chung",
+     "không có chart gốc (VT-07)"
+    ]
+   }
+  ],
+  "notes": [
+   "source_chart_id/source_block_id là mảng khi có nhiều chart thay thế",
+   "backtest sao chép từ data/cycle/ship.json#validation.items sau khi chạy lại builder (direction pw_hormuz_tanker -1)"
+  ]
+ }
+}

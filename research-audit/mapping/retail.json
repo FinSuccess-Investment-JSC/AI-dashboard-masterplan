@@ -1,0 +1,471 @@
+{
+ "schema": "indicator-mapping/1",
+ "retail": {
+  "indicators": [
+   {
+    "cycle_indicator": "retail_goods",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chRetail",
+    "source_block_id": "bl-10",
+    "alt_source_charts": [
+     {
+      "el": "chRetailYoY",
+      "block": "bl-16"
+     }
+    ],
+    "dataset_id": "data/retail-public-data.json#blocks.macro.series.retail_goods (NSO xlsx T11/2026) vs data/raw/cycle/retail/series/retail_goods.json (Wi 74450)",
+    "transformation": "mức tháng -> yoy3m (tổng 3 tháng / cùng kỳ); chart gốc vẽ mức tháng và YoY tháng",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "cầu hàng hóa -> doanh thu chuỗi bán lẻ niêm yết (yếu: doanh thu còn do mở cửa hàng, thị phần)"
+    },
+    "rationale": "Doanh thu bán lẻ hàng hóa danh nghĩa là chuỗi điều khiển động lượng cầu; gần phạm vi doanh thu chuỗi bán lẻ niêm yết hơn tổng mức bán lẻ + dịch vụ.",
+    "limitations": [
+     "danh nghĩa, gồm cả giá",
+     "Tết nhiễu T1-T2",
+     "CONFLICT vintage: 90/106 tháng khác giữa file public và file Wi cycle (T11/2026 trùng); chưa chọn nguồn",
+     "nguy cơ look-ahead nhẹ do NSO hiệu chỉnh"
+    ],
+    "backtest": {
+     "verdict": "weak",
+     "target": "gm_chg",
+     "lag_m": 3,
+     "p_adj": 0.045,
+     "ref": "data/cycle/retail.json validation.items[indicator=retail_goods, target=gm_chg] (p_adj thấp nhất)"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.2236,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.0687,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": 0.3252,
+      "n": 27,
+      "p_adj": 0.045,
+      "direction_ok": true,
+      "sens_robust": null
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/retail.py",
+      "ref": "CONFIG['indicators'][retail_goods]"
+     }
+    ],
+    "role": "coincident",
+    "source_chart_field_in_config": true
+   },
+   {
+    "cycle_indicator": "retail_goods_real_yoy",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "no_source_chart_reason": "Không có chart gốc; chỉ báo dẫn xuất từ chRetailYoY và chCpi. Không thêm chart (quy tắc: không đổi cấu trúc).",
+    "dataset_id": "derived: yoy retail_goods - cpi_yoy (data/raw/cycle/retail/series/retail_goods_real_yoy.json)",
+    "transformation": "level (điểm %) = yoy tháng danh nghĩa - CPI yoy",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "sức mua thực -> lượng hàng bán"
+    },
+    "rationale": "Tách phần giá khỏi phần lượng; NSO chỉ công bố mức loại trừ giá cộng dồn nên đây là xấp xỉ.",
+    "limitations": [
+     "không có chart gốc: trang chỉ có yoy danh nghĩa (chRetailYoY) và CPI (chCpi) ở hai chart riêng, chưa có đường thực; trang ghi \"chưa có chuỗi tháng loại trừ giá\"",
+     "xấp xỉ tuyến tính; 9T/2026 proxy ≈ +7,6% gần số NSO +7,8% (kiểm lại: audit đợt 1 ghi 9,3% là so tổng mức, không phải hàng hóa)"
+    ],
+    "backtest": {
+     "verdict": "weak",
+     "target": "revenue_yoy",
+     "lag_m": 1,
+     "p_adj": 1.0,
+     "ref": "data/cycle/retail.json validation.items[indicator=retail_goods_real_yoy, target=revenue_yoy] (p_adj thấp nhất)"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 1,
+      "corr": 0.2986,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 1,
+      "corr": 0.0626,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": 0.1848,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/retail.py",
+      "ref": "CONFIG['indicators'][retail_goods_real_yoy]"
+     }
+    ],
+    "role": "coincident",
+    "source_chart_field_in_config": false
+   },
+   {
+    "cycle_indicator": "credit_yoy",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chCredit",
+    "source_block_id": "bl-12",
+    "dataset_id": "data/retail-public-data.json#blocks.macro.series.credit_total (SBV, mức tuyệt đối) vs Wi 75847",
+    "transformation": "chart: tự tính yoy từ mức tuyệt đối; chu kỳ: dùng thẳng % yoy (level). Khớp số (2026-08 17,383 = 17,383)",
+    "freq": "M",
+    "known_lag_days": 20,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy",
+     "channel": "tín dụng -> sức mua hàng trả góp (điện thoại, điện máy, xe)"
+    },
+    "rationale": "Giả thuyết dẫn cầu hàng lâu bền 1-3 tháng.",
+    "limitations": [
+     "tín dụng toàn nền kinh tế, không tách tiêu dùng",
+     "lag tốt nhất = 0 nên vai trò \"dẫn\" chưa có bằng chứng",
+     "dừng 2026-08 trong cycle, chart tới 2026-09"
+    ],
+    "backtest": {
+     "verdict": "weak",
+     "target": "npat_yoy",
+     "lag_m": 0,
+     "p_adj": 0.64345,
+     "ref": "data/cycle/retail.json validation.items[indicator=credit_yoy, target=npat_yoy] (p_adj thấp nhất)"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.5232,
+      "n": 26,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.3268,
+      "n": 26,
+      "p_adj": 0.64345,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": 0.1912,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/retail.py",
+      "ref": "CONFIG['indicators'][credit_yoy]"
+     }
+    ],
+    "role": "leading",
+    "source_chart_field_in_config": true
+   },
+   {
+    "cycle_indicator": "household_deposits_yoy",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chCredit",
+    "source_block_id": "bl-12",
+    "dataset_id": "data/cycle/retail.json indicators[household_deposits_yoy] (WiData, cùng cơ sở); chart chCredit nay đọc chính chuỗi này",
+    "transformation": "level (% yoy). Đã sửa BL-02: chart không còn tự tính yoy từ mức tuyệt đối công khai (NHNN đổi phương pháp 10/2025, nhảy 7.832.400 -> 10.194.762 tỷ).",
+    "freq": "M",
+    "known_lag_days": 20,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "revenue_yoy|npat_yoy",
+     "channel": "tiết kiệm tăng -> chi tiêu chậm (giả thuyết ngược chiều)"
+    },
+    "rationale": "Giả thuyết: hộ tích lũy nhanh = chi tiêu chậm; nhiễu bởi lãi suất huy động.",
+    "limitations": [
+     "đổi phương pháp NHNN 10/2025",
+     "chuỗi dừng 2026-08",
+     "file public chỉ từ 2025-01 và lệch cơ sở so Wi (xem DATA_CONSISTENCY_AUDIT)",
+     "vai trò dẫn là giả thuyết"
+    ],
+    "backtest": {
+     "verdict": "weak",
+     "target": "revenue_yoy",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "ref": "data/cycle/retail.json validation.items[indicator=household_deposits_yoy, target=revenue_yoy] (p_adj thấp nhất)"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.4733,
+      "n": 26,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 2,
+      "corr": -0.2722,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 2,
+      "corr": -0.2933,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/retail.py",
+      "ref": "CONFIG['indicators'][household_deposits_yoy]"
+     }
+    ],
+    "role": "leading",
+    "source_chart_field_in_config": true
+   },
+   {
+    "cycle_indicator": "cpi_yoy",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chCpi",
+    "source_block_id": "bl-11",
+    "dataset_id": "data/retail-public-data.json#blocks.macro.series.cpi_yoy (NSO) vs Wi",
+    "transformation": "level (% yoy), không biến đổi; khớp trong 0,01 điểm",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": -1,
+    "earnings_impact": {
+     "target": "revenue_yoy(+)|npat_yoy(-)|gm_chg(-)",
+     "channel": "lạm phát nâng doanh thu danh nghĩa nhưng nén sức mua thực và biên"
+    },
+    "rationale": "Hai chiều đối nghịch, target_directions tách từng chỉ tiêu.",
+    "limitations": [
+     "cpi->npat_yoy và cpi->gm_chg dấu ngược kỳ vọng ở validation",
+     "chỉ là nền, không phải chỉ báo dẫn"
+    ],
+    "backtest": {
+     "verdict": "weak",
+     "target": "revenue_yoy",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "ref": "data/cycle/retail.json validation.items[indicator=cpi_yoy, target=revenue_yoy] (p_adj thấp nhất)"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.1025,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "corr": 0.0939,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "sens_robust": null
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": 0.2188,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "sens_robust": null
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/retail.py",
+      "ref": "CONFIG['indicators'][cpi_yoy]"
+     }
+    ],
+    "target_directions": {
+     "revenue_yoy": 1,
+     "npat_yoy": -1,
+     "gm_chg": -1
+    },
+    "role": "coincident",
+    "source_chart_field_in_config": true
+   },
+   {
+    "cycle_indicator": "intl_tourists",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "chTourist",
+    "source_block_id": "bl-33",
+    "dataset_id": "data/retail-public-data.json#blocks.macro.series.tourists (NSO; file public còn gãy thang 2019-05/06: handoff) -> data/raw/cycle/retail/series/intl_tourists.json (chuẩn hóa /1000 từ 2019-06 trong scripts/cycle_configs/retail.py)",
+    "transformation": "nghìn lượt -> yoy3m; chart gốc vẽ triệu lượt 36 tháng gần nhất. Đã sửa BL-01: chuẩn hóa thang 2019-06+ về nghìn lượt.",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "chi tiêu mua sắm/trang sức của khách quốc tế (PNJ, bán lẻ khu du lịch)"
+    },
+    "rationale": "Cầu mua sắm của khách quốc tế; liên quan PNJ.",
+    "limitations": [
+     "thiếu T3 hằng năm (nguồn chỉ có lũy kế quý)",
+     "2020Q1-Q2 trong cửa sổ n=27",
+     "sau sửa: gm_chg corr 0,052 p_adj 1,0 (trước 0,361 p_adj 0,0 do ngoại lai thang đo)"
+    ],
+    "backtest": {
+     "verdict": "weak",
+     "target": "revenue_yoy",
+     "lag_m": 0,
+     "p_adj": 1.0,
+     "ref": "data/cycle/retail.json validation.items[indicator=intl_tourists, target=revenue_yoy] (p_adj thấp nhất)"
+    },
+    "backtest_all": [
+     {
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.078,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "sens_robust": null
+     },
+     {
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "corr": -0.1659,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": false,
+      "sens_robust": null
+     },
+     {
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 2,
+      "corr": 0.0521,
+      "n": 27,
+      "p_adj": 1.0,
+      "direction_ok": true,
+      "sens_robust": null
+     }
+    ],
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/retail.py",
+      "ref": "CONFIG['indicators'][intl_tourists]"
+     }
+    ],
+    "role": "coincident",
+    "source_chart_field_in_config": true
+   }
+  ],
+  "charts_without_indicator": [
+   {
+    "item": "giá vàng SJC/nhẫn (d_price)",
+    "source_chart": "chGold (bl-24)",
+    "reason": "gold_ring_price.json có trong data/raw/cycle/retail/series nhưng chưa vào indicators[]; thêm chỉ báo làm đổi họ kiểm định Holm: để điều phối viên quyết (BL-14)"
+   },
+   {
+    "item": "biên gộp Σ rổ (d_margin)",
+    "source_chart": "chMarginQ, chFinMargin (bl-07)",
+    "reason": "fin_core5_gross_margin.json có sẵn; chưa vào indicators[] (BL-14, cần quyết định thiết kế)"
+   },
+   {
+    "item": "LNST/doanh thu Σ rổ (d_earn)",
+    "source_chart": "chFinRev (bl-06)",
+    "reason": "là đích kiểm định (target), không phải chỉ báo dẫn; fin_*_npat.json có sẵn"
+   },
+   {
+    "item": "ASP/mix, SSSG, tồn kho, tín dụng tiêu dùng",
+    "source_chart": "(đã gỡ khỏi trang)",
+    "reason": "không có chuỗi trong repo"
+   }
+  ],
+  "notes": [
+   "source_chart/transform_note đã có trong config và đã được builder chép vào data/cycle/retail.json|js (build ngày 11/12/2026); điều phối viên build lại nếu builder đổi.",
+   "Phân ngành: chỉ view all (5 mã MWG, FRT, DGW, PET, PNJ)."
+  ]
+ }
+}

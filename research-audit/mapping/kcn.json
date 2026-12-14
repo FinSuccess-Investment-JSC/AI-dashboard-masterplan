@@ -1,0 +1,484 @@
+{
+ "schema": "indicator-mapping/1",
+ "kcn": {
+  "indicators": [
+   {
+    "cycle_indicator": "fdi_registered_ttm",
+    "industry_driver": "d_fdi_commit",
+    "subsector": [
+     "all",
+     "ref"
+    ],
+    "source_chart_id": null,
+    "source_block_id": "kcn-de-fdiflow",
+    "source_chart_alt_block_id": "kcn-de-fdiprov",
+    "tab": "mt2",
+    "sub": "mt2-pp-demand",
+    "dataset_id": "data/raw/cycle/kcn/series/fdi_registered_m.json (WiData 76952, toàn nền kinh tế) ; chart: data/kcn-market.json#hsc.fdi_flow, #hsc.fdi_prov (HSC Hình 11, Hình 7)",
+    "transformation": "tổng 12 tháng -> yoy; chart gốc theo năm",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "role": "leading",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "vốn đăng ký -> thuê đất -> bàn giao (giả thuyết dẫn 5-6 quý, chưa xác nhận)"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 17,
+      "corr": 0.4119,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=fdi_registered_ttm,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 15,
+      "corr": 0.1483,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=fdi_registered_ttm,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 18,
+      "corr": 0.1973,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=fdi_registered_ttm,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "FDI cam kết dẫn cầu thuê đất KCN.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/kcn.py"
+     },
+     {
+      "type": "validation",
+      "ref": "data/cycle/kcn.json#validation.items"
+     }
+    ],
+    "limitations": [
+     "toàn nền kinh tế, gồm TP.HCM và góp vốn",
+     "chart gốc là năm, không phải tháng",
+     "2023: chart HSC 39,4 vs chuỗi NSO 36,6 tỷ USD (CONFLICT, giữ nguyên)"
+    ],
+    "dynamic": true,
+    "match_check": "2022/2024/2025 khớp; 2023 lệch; 10T/2026 54,85 khớp"
+   },
+   {
+    "cycle_indicator": "fdi_realized",
+    "industry_driver": "d_fdi_exec",
+    "subsector": [
+     "all",
+     "ref"
+    ],
+    "source_chart_id": null,
+    "source_block_id": "kcn-de-fdiflow",
+    "source_chart_alt_block_id": null,
+    "tab": "mt2",
+    "sub": "mt2-pp-demand",
+    "dataset_id": "data/raw/cycle/kcn/series/fdi_realized_m.json (WiData 76951); chart: data/kcn-market.json#hsc.fdi_flow.implemented",
+    "transformation": "yoy3m; chart gốc theo năm",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giải ngân -> xây nhà máy -> cầu thuê đất"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 7,
+      "corr": 0.2898,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=fdi_realized,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 6,
+      "corr": 0.4437,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=fdi_realized,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 7,
+      "corr": 0.2283,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=fdi_realized,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "Vốn giải ngân thực tế.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/kcn.py"
+     },
+     {
+      "type": "validation",
+      "ref": "data/cycle/kcn.json#validation.items"
+     }
+    ],
+    "limitations": [
+     "chart gốc theo năm, cộng 12 tháng khớp 2022-2025",
+     "toàn nền kinh tế"
+    ],
+    "dynamic": true,
+    "match_check": "khớp mức năm"
+   },
+   {
+    "cycle_indicator": "fdi_mach_import",
+    "industry_driver": "d_fdi_exec",
+    "subsector": [
+     "all",
+     "ref"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_chart_alt_block_id": null,
+    "tab": null,
+    "sub": null,
+    "dataset_id": "data/raw/cycle/kcn/series/fdi_mach_import_fdi_m.json (Hải quan, WiData 282905)",
+    "transformation": "yoy3m",
+    "freq": "M",
+    "known_lag_days": 15,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "máy móc về nhà máy -> cầu thuê đất"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 2,
+      "corr": 0.4013,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=fdi_mach_import,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 7,
+      "corr": 0.2484,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=fdi_mach_import,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 7,
+      "corr": 0.3019,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=fdi_mach_import,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "Nhà máy FDI lắp đặt sau/đồng thời thuê đất.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/kcn.py"
+     },
+     {
+      "type": "validation",
+      "ref": "data/cycle/kcn.json#validation.items"
+     }
+    ],
+    "limitations": [
+     "không có chart gốc"
+    ],
+    "dynamic": false,
+    "match_check": null,
+    "no_source_chart_reason": "Không có chart nhập khẩu máy móc khối FDI trong Bat-dong-san-KCN/index.html hay JS dựng động."
+   },
+   {
+    "cycle_indicator": "fdi_activity_z",
+    "industry_driver": "d_fdi_exec",
+    "subsector": [
+     "all",
+     "ref"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_chart_alt_block_id": null,
+    "tab": null,
+    "sub": null,
+    "dataset_id": "tính từ hai chuỗi fdi_realized, fdi_mach_import",
+    "transformation": "z-score cuốn chiếu 36 tháng của yoy3m, trung bình hai vế",
+    "freq": "M",
+    "known_lag_days": 15,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "hoạt động FDI -> cầu đất"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 7,
+      "corr": 0.4238,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=fdi_activity_z,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 6,
+      "corr": 0.4072,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=fdi_activity_z,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 7,
+      "corr": 0.2791,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=fdi_activity_z,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "Bản tổng hợp hai vế điều khiển pha.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/kcn.py"
+     },
+     {
+      "type": "validation",
+      "ref": "data/cycle/kcn.json#validation.items"
+     }
+    ],
+    "limitations": [
+     "dẫn xuất, không có chart gốc"
+    ],
+    "dynamic": false,
+    "match_check": null,
+    "no_source_chart_reason": "Chỉ báo dẫn xuất (z-score gộp FDI thực hiện và máy móc), không có chart tương ứng."
+   },
+   {
+    "cycle_indicator": "iip_mfg",
+    "industry_driver": "d_fdi_exec",
+    "subsector": [
+     "all",
+     "ref"
+    ],
+    "source_chart_id": null,
+    "source_block_id": "kcn-de-iip",
+    "source_chart_alt_block_id": null,
+    "tab": "mt2",
+    "sub": "mt2-pp-demand",
+    "dataset_id": "data/realestate (window.REALESTATE_PUBLIC.blocks.macro.series.iip_mfg_yoy) = data/raw/cycle/kcn/series/iip_mfg_yoy_m.json",
+    "transformation": "mức (% so cùng kỳ), không biến đổi",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "sản xuất khối FDI -> cầu thuê nhà xưởng, đất"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 8,
+      "corr": 0.4597,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=iip_mfg,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 8,
+      "corr": 0.3846,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=iip_mfg,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 7,
+      "corr": 0.2377,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=iip_mfg,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "IIP chế biến, chế tạo.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/kcn.py"
+     },
+     {
+      "type": "validation",
+      "ref": "data/cycle/kcn.json#validation.items"
+     }
+    ],
+    "limitations": [
+     "chart nằm trong mục Chỉ báo bổ trợ (details đóng mặc định)"
+    ],
+    "dynamic": true,
+    "match_check": "KHỚP 95/95 điểm"
+   },
+   {
+    "cycle_indicator": "pmi_mfg",
+    "industry_driver": "d_fdi_exec",
+    "subsector": [
+     "all",
+     "ref"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "source_chart_alt_block_id": null,
+    "tab": null,
+    "sub": null,
+    "dataset_id": "data/raw/cycle/kcn/series/pmi_mfg_m.json (S&P Global qua WiData)",
+    "transformation": "mức",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "tâm lý sản xuất -> cầu đất"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 8,
+      "corr": 0.2486,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=pmi_mfg,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 7,
+      "corr": 0.301,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=pmi_mfg,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 8,
+      "corr": 0.2868,
+      "n": 24,
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=pmi_mfg,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "PMI sản xuất.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/kcn.py"
+     },
+     {
+      "type": "validation",
+      "ref": "data/cycle/kcn.json#validation.items"
+     }
+    ],
+    "limitations": [
+     "không có chart gốc"
+    ],
+    "dynamic": false,
+    "match_check": null,
+    "no_source_chart_reason": "Không có chart PMI trong Bat-dong-san-KCN."
+   },
+   {
+    "cycle_indicator": "kcn_absorption_ttm",
+    "industry_driver": "d_absorption",
+    "subsector": [
+     "all",
+     "ref"
+    ],
+    "source_chart_id": null,
+    "source_block_id": "kcn-de-roll",
+    "source_chart_alt_block_id": "kcn-de-abs",
+    "tab": "mt2",
+    "sub": "mt2-pp-demand",
+    "dataset_id": "data/kcn-cbre-absorption.js (KCN_CBRE_ABS) = data/raw/cycle/kcn/series/kcn_absorption_{north,south}_q.json",
+    "transformation": "Bắc + Nam -> tổng 4 quý -> yoy",
+    "freq": "Q",
+    "known_lag_days": 35,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "hấp thụ ròng -> bàn giao đất (lệch 2-3 quý)"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 3,
+      "corr": 0.1451,
+      "n": 11,
+      "p_adj": 1.0,
+      "verdict": "insufficient",
+      "ref": "validation.items[indicator=kcn_absorption_ttm,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 3,
+      "corr": -0.3606,
+      "n": 11,
+      "p_adj": 1.0,
+      "verdict": "insufficient",
+      "ref": "validation.items[indicator=kcn_absorption_ttm,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": 0.2925,
+      "n": 12,
+      "p_adj": 1.0,
+      "verdict": "insufficient",
+      "ref": "validation.items[indicator=kcn_absorption_ttm,view=all,target=gm_chg]"
+     }
+    ],
+    "rationale": "Hấp thụ ròng cấp 1 CBRE.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/kcn.py"
+     },
+     {
+      "type": "validation",
+      "ref": "data/cycle/kcn.json#validation.items"
+     }
+    ],
+    "limitations": [
+     "Q3/2026 là phần dư ước tính (99,0+40,0 vs 101+39 ở kcn-market.json: CONFLICT, giữ nguyên)",
+     "chart tách Bắc/Nam",
+     "n nhỏ"
+    ],
+    "dynamic": true,
+    "match_check": "567,0+220,4=787,4 ha; YoY +15,9% khớp"
+   }
+  ]
+ }
+}

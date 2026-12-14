@@ -1,0 +1,5512 @@
+[
+ {
+  "cycle": "data/cycle/agri.json.indicators[1]",
+  "src": "data/agri-data.json.series.hq_x_rice",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Gạo"
+ },
+ {
+  "cycle": "data/cycle/agri.json.indicators[1]",
+  "src": "data/agri-public-data.json.blocks.macro.series.exp_rice",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu gạo"
+ },
+ {
+  "cycle": "data/cycle/agri.json.indicators[1]",
+  "src": "data/agri-wi-data.json.blocks.macro.series.exp_rice",
+  "scale": 1,
+  "n": 94,
+  "eq": 93,
+  "neq": 1,
+  "ex": [
+   [
+    "2022-12",
+    220.261,
+    221.94283
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu gạo"
+ },
+ {
+  "cycle": "data/cycle/agri.json.indicators[1]",
+  "src": "data/fertilizer-data.json.series.exp_rice",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu gạo"
+ },
+ {
+  "cycle": "data/cycle/agri.json.indicators[2]",
+  "src": "data/agri-data.json.series.hq_x_fruit",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Hàng rau quả"
+ },
+ {
+  "cycle": "data/cycle/agri.json.indicators[3]",
+  "src": "data/agri-data.json.series.wb_rice_vn5",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Gạo Việt Nam 5% tấm"
+ },
+ {
+  "cycle": "data/cycle/agri.json.indicators[5]",
+  "src": "data/power-cycle.json.drivers.oni",
+  "scale": 1,
+  "n": 118,
+  "eq": 118,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "độ C",
+  "unit_s": "°C",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/agri.json.indicators[6]",
+  "src": "data/agri-data.json.series.wb_urea",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Urê"
+ },
+ {
+  "cycle": "data/cycle/agri.json.indicators[6]",
+  "src": "data/fertilizer-data.json.series.urea",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Urê (Trung Đông, bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[2]",
+  "src": "data/insurance-public-data.json.blocks.macro.series.car_output",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn chiếc/tháng",
+  "unit_s": "nghìn chiếc",
+  "cname": null,
+  "sname": "Sản lượng sản xuất ô tô"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[2]",
+  "src": "data/retail-public-data.json.blocks.macro.series.car_output",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn chiếc/tháng",
+  "unit_s": "nghìn chiếc",
+  "cname": null,
+  "sname": "Sản lượng sản xuất ô tô"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[3]",
+  "src": "data/retail-public-data.json.blocks.macro.series.car_import",
+  "scale": 1,
+  "n": 93,
+  "eq": 76,
+  "neq": 17,
+  "ex": [
+   [
+    "2019-03",
+    308.9,
+    301.3301
+   ],
+   [
+    "2019-07",
+    258.6,
+    253.7346
+   ],
+   [
+    "2019-08",
+    209.0,
+    210.1764
+   ],
+   [
+    "2019-09",
+    251.7,
+    244.5667
+   ]
+  ],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu ô tô nguyên chiếc"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[3]",
+  "src": "data/retail-wi-data.json.blocks.macro.series.car_import",
+  "scale": 1,
+  "n": 70,
+  "eq": 70,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu ô tô nguyên chiếc"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[4]",
+  "src": "data/agri-public-data.json.blocks.macro.series.retail_goods",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "tỷ đồng/tháng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Bán lẻ hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[4]",
+  "src": "data/retail-public-data.json.blocks.macro.series.retail_goods",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "tỷ đồng/tháng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Bán lẻ hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[5]",
+  "src": "data/insurance-public-data.json.blocks.macro.series.moto_output",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn chiếc/tháng",
+  "unit_s": "nghìn chiếc",
+  "cname": null,
+  "sname": "Sản lượng sản xuất xe máy"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[5]",
+  "src": "data/retail-public-data.json.blocks.macro.series.moto_output",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn chiếc/tháng",
+  "unit_s": "nghìn chiếc",
+  "cname": null,
+  "sname": "Sản lượng sản xuất xe máy"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[5]",
+  "src": "data/retail-wi-data.json.blocks.macro.series.moto_output",
+  "scale": 1,
+  "n": 70,
+  "eq": 31,
+  "neq": 39,
+  "ex": [
+   [
+    "2021-01",
+    294.3818,
+    365.05722
+   ],
+   [
+    "2021-02",
+    193.1309,
+    160.4524
+   ],
+   [
+    "2021-03",
+    289.5,
+    296.982
+   ],
+   [
+    "2021-04",
+    276.5,
+    229.993
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "nghìn chiếc/tháng",
+  "unit_s": "nghìn chiếc",
+  "cname": null,
+  "sname": "Sản lượng sản xuất xe máy"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[6]",
+  "src": "data/bank-wi-data.js.blocks.funding.data.credit_total",
+  "scale": 1,
+  "n": 39,
+  "eq": 39,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ đồng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[6]",
+  "src": "data/bank-wi-data.js.blocks.credit.data.value",
+  "scale": 1,
+  "n": 39,
+  "eq": 39,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ đồng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[6]",
+  "src": "data/realestate-public-data.json.blocks.macro.series.credit_total",
+  "scale": 1,
+  "n": 21,
+  "eq": 21,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "tỷ đồng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Tổng dư nợ tín dụng nền kinh tế"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[6]",
+  "src": "data/realestate-wi-data.json.blocks.macro.series.credit_total",
+  "scale": 1,
+  "n": 39,
+  "eq": 39,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ đồng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Tổng dư nợ tín dụng nền kinh tế"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[6]",
+  "src": "data/retail-public-data.json.blocks.macro.series.credit_total",
+  "scale": 1,
+  "n": 21,
+  "eq": 21,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "tỷ đồng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Tổng dư nợ tín dụng nền kinh tế"
+ },
+ {
+  "cycle": "data/cycle/auto.json.indicators[6]",
+  "src": "data/retail-wi-data.json.blocks.macro.series.credit_total",
+  "scale": 1,
+  "n": 39,
+  "eq": 39,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ đồng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Tổng tín dụng trong nền kinh tế"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[0]",
+  "src": "data/aviation-data.json.blocks.macro.series.air_paxkm",
+  "scale": 1,
+  "n": 104,
+  "eq": 104,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu HK.km/tháng",
+  "unit_s": "triệu HK.km",
+  "cname": null,
+  "sname": "Luân chuyển hành khách đường hàng không"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[1]",
+  "src": "data/aviation-data.json.blocks.macro.series.air_pax",
+  "scale": 1,
+  "n": 101,
+  "eq": 101,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn lượt/tháng",
+  "unit_s": "nghìn lượt khách",
+  "cname": null,
+  "sname": "Khách vận chuyển đường hàng không (doanh nghiệp vận tải trong nước)"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[2]",
+  "src": "data/aviation-data.json.blocks.macro.series.visitors_air",
+  "scale": 1,
+  "n": 106,
+  "eq": 92,
+  "neq": 14,
+  "ex": [
+   [
+    "2018-01",
+    1150969.0,
+    1150.969
+   ],
+   [
+    "2018-02",
+    1145961.0,
+    1145.961
+   ],
+   [
+    "2018-04",
+    1068792.0,
+    1068.792
+   ],
+   [
+    "2018-05",
+    948863.0,
+    948.863
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "lượt/tháng",
+  "unit_s": "lượt",
+  "cname": null,
+  "sname": "Khách quốc tế đến Việt Nam bằng đường không"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[3]",
+  "src": "data/aviation-data.json.blocks.macro.series.air_freight",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Hàng hóa vận chuyển đường hàng không (doanh nghiệp vận tải trong nước)"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[3]",
+  "src": "data/port-public-data.json.blocks.macro.series.air_freight",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Vận chuyển hàng hóa hàng không"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[4]",
+  "src": "data/aviation-data.json.fuel.monthly",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/gallon",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[5]",
+  "src": "data/agri-data.json.series.wb_brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 76,
+  "neq": 67,
+  "ex": [
+   [
+    "2015-01",
+    47.76,
+    48.1
+   ],
+   [
+    "2015-05",
+    64.075,
+    64.6
+   ],
+   [
+    "2015-06",
+    61.478,
+    62.3
+   ],
+   [
+    "2015-07",
+    56.561,
+    55.9
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[5]",
+  "src": "data/fertilizer-data.json.series.brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 76,
+  "neq": 67,
+  "ex": [
+   [
+    "2015-01",
+    47.76,
+    48.1
+   ],
+   [
+    "2015-05",
+    64.075,
+    64.6
+   ],
+   [
+    "2015-06",
+    61.478,
+    62.3
+   ],
+   [
+    "2015-07",
+    56.561,
+    55.9
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[5]",
+  "src": "data/rubber-data.json.series.brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 76,
+  "neq": 67,
+  "ex": [
+   [
+    "2015-01",
+    47.76,
+    48.1
+   ],
+   [
+    "2015-05",
+    64.075,
+    64.6
+   ],
+   [
+    "2015-06",
+    61.478,
+    62.3
+   ],
+   [
+    "2015-07",
+    56.561,
+    55.9
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[6]",
+  "src": "data/agri-data.json.series.pub_usdvnd",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "đồng/USD",
+  "unit_s": "VND/USD",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND, bình quân tháng"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[6]",
+  "src": "data/agri-public-data.json.blocks.macro.series.usdvnd",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "đồng/USD",
+  "unit_s": "VND/USD",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND, bình quân tháng"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[6]",
+  "src": "data/aviation-data.json.fx.monthly",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "đồng/USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[6]",
+  "src": "data/beer-input.js.prices[4]",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "đồng/USD",
+  "unit_s": "VND/USD",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[6]",
+  "src": "data/fertilizer-data.json.series.usdvnd",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "đồng/USD",
+  "unit_s": "đồng/USD",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[6]",
+  "src": "data/livestock-public-data.json.fx",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "đồng/USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[6]",
+  "src": "data/pharma-public-data.json.blocks.macro.series.usdvnd",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "đồng/USD",
+  "unit_s": "VND",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND (bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[6]",
+  "src": "data/pharma-wi-data.json.blocks.macro.series.usdvnd",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "đồng/USD",
+  "unit_s": "VND",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND (bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[6]",
+  "src": "data/seafood-public-data.json.blocks.macro.series.usdvnd",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "đồng/USD",
+  "unit_s": "VND/USD",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND, bình quân tháng"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[6]",
+  "src": "data/steel-public-data.json.blocks.macro.series.usdvnd",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "đồng/USD",
+  "unit_s": "VND",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND (bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/aviation.json.indicators[6]",
+  "src": "data/beer/input/prices.json.series[4]",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "đồng/USD",
+  "unit_s": "VND/USD",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND"
+ },
+ {
+  "cycle": "data/cycle/bank.json.indicators[0]",
+  "src": "data/bank-wi-data.js.blocks.funding.data.credit_total",
+  "scale": 1,
+  "n": 39,
+  "eq": 39,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ đồng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/bank.json.indicators[0]",
+  "src": "data/bank-wi-data.js.blocks.credit.data.value",
+  "scale": 1,
+  "n": 39,
+  "eq": 39,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ đồng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/bank.json.indicators[0]",
+  "src": "data/realestate-public-data.json.blocks.macro.series.credit_total",
+  "scale": 1,
+  "n": 21,
+  "eq": 21,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "tỷ đồng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Tổng dư nợ tín dụng nền kinh tế"
+ },
+ {
+  "cycle": "data/cycle/bank.json.indicators[0]",
+  "src": "data/realestate-wi-data.json.blocks.macro.series.credit_total",
+  "scale": 1,
+  "n": 60,
+  "eq": 60,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ đồng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Tổng dư nợ tín dụng nền kinh tế"
+ },
+ {
+  "cycle": "data/cycle/bank.json.indicators[0]",
+  "src": "data/retail-public-data.json.blocks.macro.series.credit_total",
+  "scale": 1,
+  "n": 21,
+  "eq": 21,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "tỷ đồng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Tổng dư nợ tín dụng nền kinh tế"
+ },
+ {
+  "cycle": "data/cycle/bank.json.indicators[0]",
+  "src": "data/retail-wi-data.json.blocks.macro.series.credit_total",
+  "scale": 1,
+  "n": 92,
+  "eq": 92,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ đồng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Tổng tín dụng trong nền kinh tế"
+ },
+ {
+  "cycle": "data/cycle/bank.json.indicators[1]",
+  "src": "data/bank-wi-data.js.blocks.funding.data.deposits_total",
+  "scale": 1,
+  "n": 39,
+  "eq": 39,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ đồng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/bank.json.indicators[1]",
+  "src": "data/realestate-public-data.json.blocks.macro.series.deposits_total",
+  "scale": 1,
+  "n": 20,
+  "eq": 11,
+  "neq": 9,
+  "ex": [
+   [
+    "2025-01",
+    14326775.0,
+    14621852.2
+   ],
+   [
+    "2025-02",
+    14431146.0,
+    14728372.23
+   ],
+   [
+    "2025-03",
+    14687694.0,
+    14990204.600000001
+   ],
+   [
+    "2025-04",
+    14856774.0,
+    15162766.92
+   ]
+  ],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ đồng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Tiền gửi của TCKT và dân cư"
+ },
+ {
+  "cycle": "data/cycle/bank.json.indicators[2]",
+  "src": "data/bank-wi-data.js.blocks.deposit-rates.data.monthly.m12_large",
+  "scale": 1,
+  "n": 30,
+  "eq": 30,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "%/năm",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/bank.json.indicators[2]",
+  "src": "data/insurance-public-data.json.blocks.macro.series.deposit_12m",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "%/năm",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "Lãi suất huy động 12 tháng nhóm NHTM lớn"
+ },
+ {
+  "cycle": "data/cycle/bank.json.indicators[2]",
+  "src": "data/insurance-wi-data.json.blocks.macro.series.deposit_12m",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "%/năm",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "Lãi suất huy động 12 tháng nhóm NHTM lớn"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[0]",
+  "src": "data/aviation-data.json.blocks.macro.series.tourists",
+  "scale": 1,
+  "n": 106,
+  "eq": 90,
+  "neq": 16,
+  "ex": [
+   [
+    "2018-01",
+    1430242.0,
+    1430.242
+   ],
+   [
+    "2018-02",
+    1431845.0,
+    1431.845
+   ],
+   [
+    "2018-04",
+    1341913.0,
+    1341.913
+   ],
+   [
+    "2018-05",
+    1161114.0,
+    1161.114
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "lượt/tháng",
+  "unit_s": "lượt",
+  "cname": null,
+  "sname": "Khách quốc tế đến Việt Nam"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[0]",
+  "src": "data/retail-public-data.json.blocks.macro.series.tourists",
+  "scale": 0.001,
+  "n": 106,
+  "eq": 90,
+  "neq": 16,
+  "ex": [
+   [
+    "2018-01",
+    1430242.0,
+    1.4302
+   ],
+   [
+    "2018-02",
+    1431845.0,
+    1.4318
+   ],
+   [
+    "2018-04",
+    1341913.0,
+    1.3419
+   ],
+   [
+    "2018-05",
+    1161114.0,
+    1.1611
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "lượt/tháng",
+  "unit_s": "nghìn lượt",
+  "cname": null,
+  "sname": "Khách quốc tế"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[0]",
+  "src": "data/retail-wi-data.json.blocks.macro.series.tourists",
+  "scale": 0.001,
+  "n": 94,
+  "eq": 87,
+  "neq": 7,
+  "ex": [
+   [
+    "2019-08",
+    1512447.0,
+    1527.02159
+   ],
+   [
+    "2019-12",
+    1710168.0,
+    1497.63008
+   ],
+   [
+    "2020-08",
+    16301.0,
+    16.45808
+   ],
+   [
+    "2020-12",
+    16276.0,
+    14.25323
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "lượt/tháng",
+  "unit_s": "nghìn lượt",
+  "cname": null,
+  "sname": "Khách quốc tế"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[1]",
+  "src": "data/retail-public-data.json.blocks.macro.series.retail_total",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "tỷ đồng/tháng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[2]",
+  "src": "data/agri-public-data.json.blocks.macro.series.iip_bev",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "IIP sản xuất đồ uống, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[2]",
+  "src": "data/agri-wi-data.json.blocks.macro.series.iip_bev",
+  "scale": 1,
+  "n": 94,
+  "eq": 90,
+  "neq": 4,
+  "ex": [
+   [
+    "2019-02",
+    11.86,
+    10.97
+   ],
+   [
+    "2020-02",
+    6.8,
+    -2.46
+   ],
+   [
+    "2020-12",
+    -1.17,
+    -1.2
+   ],
+   [
+    "2026-10",
+    20.93,
+    21.42
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "IIP sản xuất đồ uống, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[2]",
+  "src": "data/retail-public-data.json.blocks.macro.series.iip_bev",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "IIP sản xuất đồ uống, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[2]",
+  "src": "data/retail-wi-data.json.blocks.macro.series.iip_bev",
+  "scale": 1,
+  "n": 70,
+  "eq": 69,
+  "neq": 1,
+  "ex": [
+   [
+    "2026-10",
+    20.93,
+    21.42
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "IIP sản xuất đồ uống, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[3]",
+  "src": "data/agri-public-data.json.blocks.macro.series.cpi_bev",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "CPI đồ uống và thuốc lá, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[3]",
+  "src": "data/agri-wi-data.json.blocks.macro.series.cpi_bev",
+  "scale": 1,
+  "n": 92,
+  "eq": 92,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "CPI đồ uống và thuốc lá, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[3]",
+  "src": "data/retail-public-data.json.blocks.macro.series.cpi_bev_yoy",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "CPI đồ uống và thuốc lá, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[3]",
+  "src": "data/retail-wi-data.json.blocks.macro.series.cpi_bev_yoy",
+  "scale": 1,
+  "n": 70,
+  "eq": 70,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "CPI đồ uống và thuốc lá, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[4]",
+  "src": "data/agri-public-data.json.blocks.commodity.series.barley",
+  "scale": 1,
+  "n": 46,
+  "eq": 46,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Lúa mạch (IMF, Canada, bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[4]",
+  "src": "data/beer-input.js.prices[0]",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Lúa mạch (Canada, giá giao Winnipeg)"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[4]",
+  "src": "data/beer/input/prices.json.series[0]",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Lúa mạch (Canada, giá giao Winnipeg)"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[5]",
+  "src": "data/beer-input.js.prices[1]",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Nhôm (LME, giao ngay)"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[5]",
+  "src": "data/beer/input/prices.json.series[1]",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Nhôm (LME, giao ngay)"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[6]",
+  "src": "data/agri-data.json.series.pub_usdvnd",
+  "scale": 1,
+  "n": 47,
+  "eq": 47,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "VND/USD",
+  "unit_s": "VND/USD",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND, bình quân tháng"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[6]",
+  "src": "data/agri-public-data.json.blocks.macro.series.usdvnd",
+  "scale": 1,
+  "n": 47,
+  "eq": 47,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "VND/USD",
+  "unit_s": "VND/USD",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND, bình quân tháng"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[6]",
+  "src": "data/aviation-data.json.fx.monthly",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "VND/USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[6]",
+  "src": "data/beer-input.js.prices[4]",
+  "scale": 1,
+  "n": 107,
+  "eq": 107,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "VND/USD",
+  "unit_s": "VND/USD",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[6]",
+  "src": "data/fertilizer-data.json.series.usdvnd",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "VND/USD",
+  "unit_s": "đồng/USD",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[6]",
+  "src": "data/livestock-public-data.json.fx",
+  "scale": 1,
+  "n": 47,
+  "eq": 47,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "VND/USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[6]",
+  "src": "data/pharma-public-data.json.blocks.macro.series.usdvnd",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "VND/USD",
+  "unit_s": "VND",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND (bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[6]",
+  "src": "data/pharma-wi-data.json.blocks.macro.series.usdvnd",
+  "scale": 1,
+  "n": 47,
+  "eq": 47,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "VND/USD",
+  "unit_s": "VND",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND (bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[6]",
+  "src": "data/seafood-public-data.json.blocks.macro.series.usdvnd",
+  "scale": 1,
+  "n": 47,
+  "eq": 47,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "VND/USD",
+  "unit_s": "VND/USD",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND, bình quân tháng"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[6]",
+  "src": "data/steel-public-data.json.blocks.macro.series.usdvnd",
+  "scale": 1,
+  "n": 23,
+  "eq": 23,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "VND/USD",
+  "unit_s": "VND",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND (bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/beer.json.indicators[6]",
+  "src": "data/beer/input/prices.json.series[4]",
+  "scale": 1,
+  "n": 107,
+  "eq": 107,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "VND/USD",
+  "unit_s": "VND/USD",
+  "cname": null,
+  "sname": "Tỷ giá trung tâm USD/VND"
+ },
+ {
+  "cycle": "data/cycle/chloralkali.json.indicators[2]",
+  "src": "data/power-cycle.json.drivers.iip_mfg",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "% so cùng kỳ",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/chloralkali.json.indicators[2]",
+  "src": "data/realestate-public-data.json.blocks.macro.series.iip_mfg_yoy",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "IIP công nghiệp chế biến, chế tạo, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/chloralkali.json.indicators[2]",
+  "src": "data/realestate-wi-data.json.blocks.macro.series.iip_mfg_yoy",
+  "scale": 1,
+  "n": 60,
+  "eq": 58,
+  "neq": 2,
+  "ex": [
+   [
+    "2022-12",
+    0.56,
+    0.6
+   ],
+   [
+    "2026-10",
+    15.91,
+    15.73
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "IIP công nghiệp chế biến, chế tạo, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/chloralkali.json.indicators[3]",
+  "src": "data/textile-public-data.json.blocks.macro.series.iip_textile",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "IIP ngành dệt, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/chloralkali.json.indicators[3]",
+  "src": "data/textile-wi-data.json.blocks.macro.series.iip_textile",
+  "scale": 1,
+  "n": 94,
+  "eq": 89,
+  "neq": 5,
+  "ex": [
+   [
+    "2019-02",
+    9.64,
+    7.14001
+   ],
+   [
+    "2020-02",
+    28.81,
+    24.6
+   ],
+   [
+    "2020-12",
+    2.38,
+    2.4
+   ],
+   [
+    "2022-12",
+    -1.82,
+    -1.8
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "IIP ngành dệt, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/construction.json.indicators[0]",
+  "src": "data/bank-wi-data.js.blocks.macro.data.public_inv_m",
+  "scale": 1,
+  "n": 22,
+  "eq": 16,
+  "neq": 6,
+  "ex": [
+   [
+    "2025-02",
+    37928.207,
+    37693.2542
+   ],
+   [
+    "2025-05",
+    58060.198,
+    58954.2698638838
+   ],
+   [
+    "2025-07",
+    77569.961,
+    78306.981731533
+   ],
+   [
+    "2025-08",
+    83134.591,
+    85212.8831587429
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "tỷ VND/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/construction.json.indicators[0]",
+  "src": "data/construction-public-data.json.blocks.macro.series.pub_inv",
+  "scale": 1,
+  "n": 96,
+  "eq": 96,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "tỷ VND/tháng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Vốn đầu tư thực hiện từ NSNN trong tháng"
+ },
+ {
+  "cycle": "data/cycle/construction.json.indicators[0]",
+  "src": "data/construction-wi-data.json.blocks.macro.series.pub_inv",
+  "scale": 1,
+  "n": 94,
+  "eq": 62,
+  "neq": 32,
+  "ex": [
+   [
+    "2019-01",
+    17246.869,
+    17141.319
+   ],
+   [
+    "2019-02",
+    13078.821,
+    14271
+   ],
+   [
+    "2020-01",
+    18655.528,
+    18796
+   ],
+   [
+    "2020-02",
+    18124.928,
+    18303.352
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "tỷ VND/tháng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Vốn đầu tư thực hiện từ NSNN trong tháng"
+ },
+ {
+  "cycle": "data/cycle/construction.json.indicators[0]",
+  "src": "data/steel/rebar/rebar-monitor.js.series.pub_inv.pts",
+  "scale": 1,
+  "n": 94,
+  "eq": 62,
+  "neq": 32,
+  "ex": [
+   [
+    "2019-01",
+    17246.869,
+    17141.319
+   ],
+   [
+    "2019-02",
+    13078.821,
+    14271
+   ],
+   [
+    "2020-01",
+    18655.528,
+    18796
+   ],
+   [
+    "2020-02",
+    18124.928,
+    18303.352
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "tỷ VND/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/construction.json.indicators[1]",
+  "src": "data/bank-wi-data.js.blocks.credit-sectors.data.sectors.construction",
+  "scale": 1,
+  "n": 15,
+  "eq": 15,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ VND",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/construction.json.indicators[1]",
+  "src": "data/construction-public-data.json.blocks.macro.series.credit_construction",
+  "scale": 1,
+  "n": 21,
+  "eq": 21,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "tỷ VND",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Dư nợ tín dụng ngành xây dựng"
+ },
+ {
+  "cycle": "data/cycle/construction.json.indicators[1]",
+  "src": "data/construction-wi-data.json.blocks.macro.series.credit_construction",
+  "scale": 1,
+  "n": 92,
+  "eq": 92,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ VND",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Tín dụng ngành xây dựng"
+ },
+ {
+  "cycle": "data/cycle/construction.json.indicators[1]",
+  "src": "data/realestate-public-data.json.blocks.macro.series.credit_construction",
+  "scale": 1,
+  "n": 21,
+  "eq": 21,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "tỷ VND",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Dư nợ tín dụng ngành xây dựng"
+ },
+ {
+  "cycle": "data/cycle/construction.json.indicators[1]",
+  "src": "data/realestate-wi-data.json.blocks.macro.series.credit_construction",
+  "scale": 1,
+  "n": 60,
+  "eq": 60,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ VND",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Dư nợ tín dụng ngành xây dựng"
+ },
+ {
+  "cycle": "data/cycle/construction.json.indicators[3]",
+  "src": "data/construction-public-data.json.blocks.macro.series.cement_output",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu tấn/tháng",
+  "unit_s": "triệu tấn",
+  "cname": null,
+  "sname": "Sản lượng xi măng"
+ },
+ {
+  "cycle": "data/cycle/construction.json.indicators[5]",
+  "src": "data/construction-public-data.json.blocks.commodity.series.asphalt",
+  "scale": 1,
+  "n": 38,
+  "eq": 38,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "CNY/tấn",
+  "unit_s": "CNY/tấn",
+  "cname": null,
+  "sname": "Nhựa đường (SHFE, hợp đồng chính)"
+ },
+ {
+  "cycle": "data/cycle/construction.json.indicators[5]",
+  "src": "data/construction-wi-data.json.blocks.commodity.series.asphalt",
+  "scale": 1,
+  "n": 38,
+  "eq": 30,
+  "neq": 8,
+  "ex": [
+   [
+    "2024-09",
+    3071,
+    3111
+   ],
+   [
+    "2025-01",
+    3714,
+    3739
+   ],
+   [
+    "2025-04",
+    3406,
+    3771
+   ],
+   [
+    "2026-03",
+    4536,
+    4512
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "CNY/tấn",
+  "unit_s": "CNY/tấn",
+  "cname": null,
+  "sname": "Nhựa đường"
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[1]",
+  "src": "data/bank-wi-data.js.blocks.macro.data.public_inv_m",
+  "scale": 1,
+  "n": 22,
+  "eq": 16,
+  "neq": 6,
+  "ex": [
+   [
+    "2025-02",
+    37928.207,
+    37693.2542
+   ],
+   [
+    "2025-05",
+    58060.198,
+    58954.2698638838
+   ],
+   [
+    "2025-07",
+    77569.961,
+    78306.981731533
+   ],
+   [
+    "2025-08",
+    83134.591,
+    85212.8831587429
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "tỷ VND/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[1]",
+  "src": "data/construction-public-data.json.blocks.macro.series.pub_inv",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "tỷ VND/tháng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Vốn đầu tư thực hiện từ NSNN trong tháng"
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[1]",
+  "src": "data/construction-wi-data.json.blocks.macro.series.pub_inv",
+  "scale": 1,
+  "n": 94,
+  "eq": 62,
+  "neq": 32,
+  "ex": [
+   [
+    "2019-01",
+    17246.869,
+    17141.319
+   ],
+   [
+    "2019-02",
+    13078.821,
+    14271
+   ],
+   [
+    "2020-01",
+    18655.528,
+    18796
+   ],
+   [
+    "2020-02",
+    18124.928,
+    18303.352
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "tỷ VND/tháng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Vốn đầu tư thực hiện từ NSNN trong tháng"
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[1]",
+  "src": "data/steel/rebar/rebar-monitor.js.series.pub_inv.pts",
+  "scale": 1,
+  "n": 94,
+  "eq": 62,
+  "neq": 32,
+  "ex": [
+   [
+    "2019-01",
+    17246.869,
+    17141.319
+   ],
+   [
+    "2019-02",
+    13078.821,
+    14271
+   ],
+   [
+    "2020-01",
+    18655.528,
+    18796
+   ],
+   [
+    "2020-02",
+    18124.928,
+    18303.352
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "tỷ VND/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[2]",
+  "src": "data/bank-wi-data.js.blocks.credit-sectors.data.sectors.construction",
+  "scale": 1,
+  "n": 15,
+  "eq": 15,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ VND (cuối tháng)",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[2]",
+  "src": "data/construction-public-data.json.blocks.macro.series.credit_construction",
+  "scale": 1,
+  "n": 21,
+  "eq": 21,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "tỷ VND (cuối tháng)",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Dư nợ tín dụng ngành xây dựng"
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[2]",
+  "src": "data/construction-wi-data.json.blocks.macro.series.credit_construction",
+  "scale": 1,
+  "n": 92,
+  "eq": 92,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ VND (cuối tháng)",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Tín dụng ngành xây dựng"
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[2]",
+  "src": "data/realestate-public-data.json.blocks.macro.series.credit_construction",
+  "scale": 1,
+  "n": 21,
+  "eq": 21,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "tỷ VND (cuối tháng)",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Dư nợ tín dụng ngành xây dựng"
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[2]",
+  "src": "data/realestate-wi-data.json.blocks.macro.series.credit_construction",
+  "scale": 1,
+  "n": 60,
+  "eq": 60,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ VND (cuối tháng)",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Dư nợ tín dụng ngành xây dựng"
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[3]",
+  "src": "data/construction-public-data.json.blocks.macro.series.cement_export",
+  "scale": 1,
+  "n": 95,
+  "eq": 91,
+  "neq": 4,
+  "ex": [
+   [
+    "2022-09",
+    79.6659,
+    80.0685
+   ],
+   [
+    "2022-11",
+    107.9746,
+    107.3083
+   ],
+   [
+    "2022-12",
+    122.1102,
+    123.1862
+   ],
+   [
+    "2023-07",
+    122.4997,
+    121.7919
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu clinker và xi măng"
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[3]",
+  "src": "data/construction-wi-data.json.blocks.macro.series.cement_export",
+  "scale": 1,
+  "n": 94,
+  "eq": 94,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu clinker và xi măng"
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[4]",
+  "src": "data/fertilizer-data.json.series.coal_au",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Than Úc (Newcastle)"
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[5]",
+  "src": "data/fertilizer-data.json.series.lng_jp",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/MMBtu",
+  "unit_s": "USD/MMBtu",
+  "cname": null,
+  "sname": "LNG nhập khẩu Nhật Bản"
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[5]",
+  "src": "data/oil-gas.json.wb.series.lng_japan",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/MMBtu",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/construction_materials.json.indicators[7]",
+  "src": "data/construction-wi-data.json.blocks.macro.series.cement_output",
+  "scale": 1,
+  "n": 76,
+  "eq": 76,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2025-04",
+  "src_last": "2026-10",
+  "unit_c": "triệu tấn/tháng",
+  "unit_s": "triệu tấn",
+  "cname": null,
+  "sname": "Sản lượng xi măng"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[0]",
+  "src": "data/agri-public-data.json.blocks.fao_fpma.series.smp",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Sữa bột gầy SMP (bình quân châu Âu & châu Đại Dương, FOB)"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[0]",
+  "src": "data/retail-public-data.json.blocks.commodity.series.smp",
+  "scale": 1,
+  "n": 45,
+  "eq": 45,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Sữa bột gầy SMP (bình quân châu Âu & châu Đại Dương, FOB)"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[1]",
+  "src": "data/agri-public-data.json.blocks.fao_fpma.series.wmp",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Sữa bột nguyên kem WMP (bình quân châu Âu & châu Đại Dương, FOB)"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[1]",
+  "src": "data/retail-public-data.json.blocks.commodity.series.wmp",
+  "scale": 1,
+  "n": 45,
+  "eq": 45,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Sữa bột nguyên kem WMP (bình quân châu Âu & châu Đại Dương, FOB)"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[2]",
+  "src": "data/agri-data.json.series.hq_m_milk",
+  "scale": 1,
+  "n": 93,
+  "eq": 83,
+  "neq": 10,
+  "ex": [
+   [
+    "2019-01",
+    65.3,
+    68.6851
+   ],
+   [
+    "2019-05",
+    97,
+    97.5826
+   ],
+   [
+    "2019-09",
+    72.5,
+    71.2886
+   ],
+   [
+    "2019-10",
+    102.4,
+    101.6636
+   ]
+  ],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Sữa và sản phẩm sữa"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[2]",
+  "src": "data/agri-public-data.json.blocks.macro.series.imp_milk",
+  "scale": 1,
+  "n": 93,
+  "eq": 84,
+  "neq": 9,
+  "ex": [
+   [
+    "2019-01",
+    65.3,
+    68.6851
+   ],
+   [
+    "2019-05",
+    97,
+    97.5826
+   ],
+   [
+    "2019-09",
+    72.5,
+    71.2886
+   ],
+   [
+    "2019-10",
+    102.4,
+    101.6636
+   ]
+  ],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu sữa và sản phẩm sữa"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[2]",
+  "src": "data/agri-wi-data.json.blocks.macro.series.imp_milk",
+  "scale": 1,
+  "n": 94,
+  "eq": 94,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu sữa và sản phẩm sữa"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[3]",
+  "src": "data/agri-public-data.json.blocks.macro.series.fresh_milk",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu lít/tháng",
+  "unit_s": "triệu lít",
+  "cname": null,
+  "sname": "Sản lượng sữa tươi"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[3]",
+  "src": "data/retail-public-data.json.blocks.macro.series.milk_output",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu lít/tháng",
+  "unit_s": "triệu lít",
+  "cname": null,
+  "sname": "Sản lượng sữa tươi"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[4]",
+  "src": "data/agri-public-data.json.blocks.macro.series.milk_powder",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Sản lượng sữa bột"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[4]",
+  "src": "data/retail-public-data.json.blocks.macro.series.milkpowder_output",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Sản lượng sữa bột"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[5]",
+  "src": "data/agri-public-data.json.blocks.macro.series.retail_goods",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "tỷ đồng/tháng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Bán lẻ hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[5]",
+  "src": "data/retail-public-data.json.blocks.macro.series.retail_goods",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "tỷ đồng/tháng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Bán lẻ hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[6]",
+  "src": "data/agri-data.json.series.pub_cpi_food",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "CPI hàng ăn và dịch vụ ăn uống, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[6]",
+  "src": "data/agri-public-data.json.blocks.macro.series.cpi_food",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "CPI hàng ăn và dịch vụ ăn uống, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[6]",
+  "src": "data/agri-wi-data.json.blocks.macro.series.cpi_food",
+  "scale": 1,
+  "n": 92,
+  "eq": 91,
+  "neq": 1,
+  "ex": [
+   [
+    "2021-11",
+    -0.0822,
+    -0.08657
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "CPI hàng ăn và dịch vụ ăn uống, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[6]",
+  "src": "data/retail-public-data.json.blocks.macro.series.cpi_food_yoy",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "CPI hàng ăn và dịch vụ ăn uống, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/dairy.json.indicators[6]",
+  "src": "data/retail-wi-data.json.blocks.macro.series.cpi_food_yoy",
+  "scale": 1,
+  "n": 70,
+  "eq": 69,
+  "neq": 1,
+  "ex": [
+   [
+    "2021-11",
+    -0.0822,
+    -0.08657
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "CPI hàng ăn và dịch vụ ăn uống, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[0]",
+  "src": "data/agri-data.json.series.wb_urea",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Urê"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[0]",
+  "src": "data/fertilizer-data.json.series.urea",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Urê (Trung Đông, bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[1]",
+  "src": "data/fertilizer-data.json.series.urea_zce",
+  "scale": 1,
+  "n": 88,
+  "eq": 88,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "CNY/tấn",
+  "unit_s": "CNY/tấn",
+  "cname": null,
+  "sname": "Urê tương lai Trịnh Châu (ZCE, HĐ liên tục)"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[2]",
+  "src": "data/agri-data.json.series.wb_dap",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Phân DAP"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[2]",
+  "src": "data/fertilizer-data.json.series.dap",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "DAP (Mỹ vùng Vịnh)"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[4]",
+  "src": "data/agri-data.json.series.wb_brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[4]",
+  "src": "data/fertilizer-data.json.series.brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[4]",
+  "src": "data/rubber-data.json.series.brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[5]",
+  "src": "data/fertilizer-data.json.series.urea_output",
+  "scale": 1,
+  "n": 105,
+  "eq": 105,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Sản lượng phân urê"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[6]",
+  "src": "data/fertilizer-data.json.series.npk_output",
+  "scale": 1,
+  "n": 105,
+  "eq": 105,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Sản lượng phân NPK"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[7]",
+  "src": "data/agri-data.json.series.fao_rice5_angiang",
+  "scale": 1,
+  "n": 94,
+  "eq": 94,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "VND/kg",
+  "unit_s": "VND/kg",
+  "cname": null,
+  "sname": "Gạo 5% tấm bán buôn An Giang"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[7]",
+  "src": "data/agri-public-data.json.blocks.fao_fpma.series.rice5_angiang",
+  "scale": 1,
+  "n": 94,
+  "eq": 94,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "VND/kg",
+  "unit_s": "VND/kg",
+  "cname": null,
+  "sname": "Gạo 5% tấm bán buôn An Giang"
+ },
+ {
+  "cycle": "data/cycle/fertilizer.json.indicators[7]",
+  "src": "data/fertilizer-data.json.series.fao_rice5_angiang",
+  "scale": 1,
+  "n": 94,
+  "eq": 94,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "VND/kg",
+  "unit_s": "VND/kg",
+  "cname": null,
+  "sname": "Gạo 5% tấm bán buôn An Giang"
+ },
+ {
+  "cycle": "data/cycle/kcn.json.indicators[1]",
+  "src": "data/bank-wi-data.js.blocks.macro.data.fdi_realized_m",
+  "scale": 1,
+  "n": 22,
+  "eq": 22,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/kcn.json.indicators[1]",
+  "src": "data/realestate-wi-data.json.blocks.macro.series.fdi_realized",
+  "scale": 1,
+  "n": 60,
+  "eq": 60,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Vốn FDI thực hiện theo tháng (toàn nền kinh tế)"
+ },
+ {
+  "cycle": "data/cycle/kcn.json.indicators[4]",
+  "src": "data/power-cycle.json.drivers.iip_mfg",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "% so cùng kỳ",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/kcn.json.indicators[4]",
+  "src": "data/realestate-public-data.json.blocks.macro.series.iip_mfg_yoy",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "IIP công nghiệp chế biến, chế tạo, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/kcn.json.indicators[4]",
+  "src": "data/realestate-wi-data.json.blocks.macro.series.iip_mfg_yoy",
+  "scale": 1,
+  "n": 60,
+  "eq": 58,
+  "neq": 2,
+  "ex": [
+   [
+    "2022-12",
+    0.56,
+    0.6
+   ],
+   [
+    "2026-10",
+    15.91,
+    15.73
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "IIP công nghiệp chế biến, chế tạo, so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/livestock.json.indicators[0]",
+  "src": "data/agri-public-data.json.blocks.commodity.series.hog",
+  "scale": 1,
+  "n": 107,
+  "eq": 73,
+  "neq": 34,
+  "ex": [
+   [
+    "2023-08",
+    58.022,
+    57.0333
+   ],
+   [
+    "2023-09",
+    56.6,
+    55.6667
+   ],
+   [
+    "2023-11",
+    50.707,
+    49.7333
+   ],
+   [
+    "2023-12",
+    49.153,
+    49.9333
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": "nghìn VND/kg",
+  "cname": null,
+  "sname": "Heo hơi trong nước (toàn quốc)"
+ },
+ {
+  "cycle": "data/cycle/livestock.json.indicators[0]",
+  "src": "data/livestock-public-data.json.hog_monthly_wi",
+  "scale": 1,
+  "n": 107,
+  "eq": 73,
+  "neq": 34,
+  "ex": [
+   [
+    "2023-08",
+    58.022,
+    57.0333
+   ],
+   [
+    "2023-09",
+    56.6,
+    55.6667
+   ],
+   [
+    "2023-11",
+    50.707,
+    49.7333
+   ],
+   [
+    "2023-12",
+    49.153,
+    49.9333
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/livestock.json.indicators[3]",
+  "src": "data/agri-data.json.series.wb_maize",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Ngô"
+ },
+ {
+  "cycle": "data/cycle/livestock.json.indicators[3]",
+  "src": "data/livestock-public-data.json.pinksheet.series.maize",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/livestock.json.indicators[4]",
+  "src": "data/agri-data.json.series.wb_soybean_meal",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Khô đậu tương"
+ },
+ {
+  "cycle": "data/cycle/livestock.json.indicators[4]",
+  "src": "data/livestock-public-data.json.pinksheet.series.soymeal",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/livestock.json.indicators[6]",
+  "src": "data/agri-public-data.json.blocks.macro.series.feed",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Sản lượng thức ăn gia súc"
+ },
+ {
+  "cycle": "data/cycle/livestock.json.indicators[6]",
+  "src": "data/livestock-public-data.json.feed_output",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/oil.json.indicators[0]",
+  "src": "data/agri-data.json.series.wb_brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/oil.json.indicators[0]",
+  "src": "data/fertilizer-data.json.series.brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/oil.json.indicators[0]",
+  "src": "data/rubber-data.json.series.brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/oil.json.indicators[1]",
+  "src": "data/oil-crude.json.rigs",
+  "scale": 1,
+  "n": 142,
+  "eq": 142,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "giàn",
+  "unit_s": "giàn",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/oil.json.indicators[1]",
+  "src": "data/oil-crude.json.rigs",
+  "scale": 1,
+  "n": 142,
+  "eq": 142,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "giàn",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/oil.json.indicators[3]",
+  "src": "data/oil-output.json.monthly",
+  "scale": 1,
+  "n": 137,
+  "eq": 137,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/oil.json.indicators[5]",
+  "src": "data/fertilizer-data.json.series.lng_jp",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/triệu BTU",
+  "unit_s": "USD/MMBtu",
+  "cname": null,
+  "sname": "LNG nhập khẩu Nhật Bản"
+ },
+ {
+  "cycle": "data/cycle/oil.json.indicators[5]",
+  "src": "data/oil-gas.json.wb.series.lng_japan",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/triệu BTU",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[0]",
+  "src": "data/pharma-market.js.nso.iip_pharma",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[0]",
+  "src": "data/pharma-market.js.nso.iip_pharma",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[0]",
+  "src": "data/pharma-production.json.series.iip_yoy",
+  "scale": 1,
+  "n": 95,
+  "eq": 94,
+  "neq": 1,
+  "ex": [
+   [
+    "2026-10",
+    49.63,
+    43.30001
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "IIP sản xuất thuốc, hóa dược và dược liệu: so cùng tháng năm trước"
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[0]",
+  "src": "data/pharma-production.json.series.iip_yoy",
+  "scale": 1,
+  "n": 95,
+  "eq": 94,
+  "neq": 1,
+  "ex": [
+   [
+    "2026-10",
+    49.63,
+    43.30001
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[0]",
+  "src": "data/pharma-public-data.json.blocks.macro.series.iip_pharma",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "% so cùng kỳ",
+  "cname": null,
+  "sname": "IIP sản xuất thuốc, hóa dược và dược liệu"
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[0]",
+  "src": "data/pharma-wi-data.json.blocks.macro.series.iip_pharma",
+  "scale": 1,
+  "n": 70,
+  "eq": 69,
+  "neq": 1,
+  "ex": [
+   [
+    "2026-10",
+    49.63,
+    43.30001
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "% so cùng kỳ",
+  "cname": null,
+  "sname": "IIP sản xuất thuốc, hóa dược và dược liệu"
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[0]",
+  "src": "data/pharma/market/nso.json.iip_pharma",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[0]",
+  "src": "data/pharma/market/nso.json.iip_pharma",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[1]",
+  "src": "data/pharma-market.js.customs.import_api",
+  "scale": 1,
+  "n": 93,
+  "eq": 81,
+  "neq": 12,
+  "ex": [
+   [
+    "2019-02",
+    23.7,
+    23.8412
+   ],
+   [
+    "2019-09",
+    27.5,
+    26.8249
+   ],
+   [
+    "2019-10",
+    25.9,
+    25.6536
+   ],
+   [
+    "2020-01",
+    23.3,
+    25.6929
+   ]
+  ],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[1]",
+  "src": "data/pharma-market.js.customs.import_api",
+  "scale": 1,
+  "n": 93,
+  "eq": 81,
+  "neq": 12,
+  "ex": [
+   [
+    "2019-02",
+    23.7,
+    23.8412
+   ],
+   [
+    "2019-09",
+    27.5,
+    26.8249
+   ],
+   [
+    "2019-10",
+    25.9,
+    25.6536
+   ],
+   [
+    "2020-01",
+    23.3,
+    25.6929
+   ]
+  ],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[1]",
+  "src": "data/pharma-production.json.series.import_api",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu nguyên phụ liệu dược phẩm"
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[1]",
+  "src": "data/pharma-production.json.series.import_api",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[1]",
+  "src": "data/pharma-public-data.json.blocks.macro.series.import_api",
+  "scale": 1,
+  "n": 93,
+  "eq": 81,
+  "neq": 12,
+  "ex": [
+   [
+    "2019-02",
+    23.7,
+    23.8412
+   ],
+   [
+    "2019-09",
+    27.5,
+    26.8249
+   ],
+   [
+    "2019-10",
+    25.9,
+    25.6536
+   ],
+   [
+    "2020-01",
+    23.3,
+    25.6929
+   ]
+  ],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu nguyên phụ liệu dược phẩm"
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[1]",
+  "src": "data/pharma-wi-data.json.blocks.macro.series.import_api",
+  "scale": 1,
+  "n": 70,
+  "eq": 70,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu nguyên phụ liệu dược phẩm"
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[1]",
+  "src": "data/pharma/market/customs-import.json.import_api",
+  "scale": 1,
+  "n": 93,
+  "eq": 81,
+  "neq": 12,
+  "ex": [
+   [
+    "2019-02",
+    23.7,
+    23.8412
+   ],
+   [
+    "2019-09",
+    27.5,
+    26.8249
+   ],
+   [
+    "2019-10",
+    25.9,
+    25.6536
+   ],
+   [
+    "2020-01",
+    23.3,
+    25.6929
+   ]
+  ],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[1]",
+  "src": "data/pharma/market/customs-import.json.import_api",
+  "scale": 1,
+  "n": 93,
+  "eq": 81,
+  "neq": 12,
+  "ex": [
+   [
+    "2019-02",
+    23.7,
+    23.8412
+   ],
+   [
+    "2019-09",
+    27.5,
+    26.8249
+   ],
+   [
+    "2019-10",
+    25.9,
+    25.6536
+   ],
+   [
+    "2020-01",
+    23.3,
+    25.6929
+   ]
+  ],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[3]",
+  "src": "data/pharma-market.js.customs.import_drugs",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[3]",
+  "src": "data/pharma-market.js.customs.import_drugs",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[3]",
+  "src": "data/pharma-production.json.series.import_drugs",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu dược phẩm (thành phẩm)"
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[3]",
+  "src": "data/pharma-production.json.series.import_drugs",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[3]",
+  "src": "data/pharma-public-data.json.blocks.macro.series.import_drugs",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu dược phẩm"
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[3]",
+  "src": "data/pharma-wi-data.json.blocks.macro.series.import_drugs",
+  "scale": 1,
+  "n": 69,
+  "eq": 65,
+  "neq": 4,
+  "ex": [
+   [
+    "2022-11",
+    309.1386,
+    311.20769
+   ],
+   [
+    "2024-08",
+    349.1119,
+    341.86826
+   ],
+   [
+    "2024-10",
+    432.7006,
+    440.38516
+   ],
+   [
+    "2025-10",
+    350.0154,
+    352.64551
+   ]
+  ],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu dược phẩm"
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[3]",
+  "src": "data/pharma/market/customs-import.json.import_drugs",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[3]",
+  "src": "data/pharma/market/customs-import.json.import_drugs",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[4]",
+  "src": "data/pharma-market.js.nso.cpi_health_yoy",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[4]",
+  "src": "data/pharma-market.js.nso.cpi_health_yoy",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[4]",
+  "src": "data/pharma/market/nso.json.cpi_health_yoy",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/pharma.json.indicators[4]",
+  "src": "data/pharma/market/nso.json.cpi_health_yoy",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/plastic.json.indicators[6]",
+  "src": "data/plastic-prices.json.series.brent",
+  "scale": 1,
+  "n": 142,
+  "eq": 142,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/plastic.json.indicators[6]",
+  "src": "data/plastic-prices.json.series.brent",
+  "scale": 1,
+  "n": 142,
+  "eq": 142,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "USD/thùng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/plastic.json.indicators[7]",
+  "src": "data/plastic-prices.json.series.resin_ppi",
+  "scale": 1,
+  "n": 142,
+  "eq": 142,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "1982 = 100",
+  "unit_s": "1982 = 100",
+  "cname": null,
+  "sname": "PPI hạt nhựa và vật liệu nhựa (Mỹ)"
+ },
+ {
+  "cycle": "data/cycle/plastic.json.indicators[7]",
+  "src": "data/plastic-prices.json.series.resin_ppi",
+  "scale": 1,
+  "n": 142,
+  "eq": 142,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "1982 = 100",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/port.json.indicators[1]",
+  "src": "data/bank-wi-data.js.blocks.services-demand.data.exports_m",
+  "scale": 1,
+  "n": 22,
+  "eq": 22,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/port.json.indicators[1]",
+  "src": "data/bank-wi-data.js.blocks.macro.data.exports_m",
+  "scale": 1,
+  "n": 22,
+  "eq": 22,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/port.json.indicators[1]",
+  "src": "data/port-public-data.json.blocks.macro.series.exports",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/port.json.indicators[1]",
+  "src": "data/port-wi-data.json.blocks.macro.series.exports",
+  "scale": 1,
+  "n": 94,
+  "eq": 92,
+  "neq": 2,
+  "ex": [
+   [
+    "2022-11",
+    29119.7259,
+    28934.74558
+   ],
+   [
+    "2022-12",
+    29096.3683,
+    29301.0222
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/port.json.indicators[1]",
+  "src": "data/shipping-public-data.json.blocks.macro.series.exports",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/port.json.indicators[1]",
+  "src": "data/shipping-wi-data.json.blocks.macro.series.exports",
+  "scale": 1,
+  "n": 94,
+  "eq": 92,
+  "neq": 2,
+  "ex": [
+   [
+    "2022-11",
+    29119.7259,
+    28934.74558
+   ],
+   [
+    "2022-12",
+    29096.3683,
+    29301.0222
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/port.json.indicators[2]",
+  "src": "data/port-public-data.json.blocks.macro.series.overseas_freight",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Vận chuyển hàng hóa ngoài nước"
+ },
+ {
+  "cycle": "data/cycle/port.json.indicators[2]",
+  "src": "data/shipping-public-data.json.blocks.macro.series.overseas_freight",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Vận chuyển hàng hóa ngoài nước"
+ },
+ {
+  "cycle": "data/cycle/port.json.indicators[3]",
+  "src": "data/port-public-data.json.blocks.macro.series.sea_freight",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Vận chuyển hàng hóa đường biển"
+ },
+ {
+  "cycle": "data/cycle/port.json.indicators[3]",
+  "src": "data/shipping-public-data.json.blocks.macro.series.sea_freight",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Vận chuyển hàng hóa đường biển"
+ },
+ {
+  "cycle": "data/cycle/re.json.indicators[0]",
+  "src": "data/bank-wi-data.js.blocks.credit-sectors.data.sectors.other_services",
+  "scale": 1,
+  "n": 15,
+  "eq": 15,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-08",
+  "unit_c": "tỷ VND",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/re.json.indicators[1]",
+  "src": "data/insurance-public-data.json.blocks.gbond",
+  "scale": 1,
+  "n": 33,
+  "eq": 33,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-10",
+  "unit_c": "%/năm",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/re.json.indicators[5]",
+  "src": "data/realestate-wi-data.json.blocks.cbond_issuance",
+  "scale": 1,
+  "n": 99,
+  "eq": 99,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-11",
+  "unit_c": "tỷ VND/tháng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/re.json.indicators[6]",
+  "src": "data/realestate-wi-data.json.blocks.macro.series.gdp_re_q",
+  "scale": 1,
+  "n": 60,
+  "eq": 60,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "tỷ VND/quý",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "GDP hoạt động kinh doanh BĐS theo quý (giá hiện hành)"
+ },
+ {
+  "cycle": "data/cycle/retail.json.indicators[0]",
+  "src": "data/agri-wi-data.json.blocks.macro.series.retail_goods",
+  "scale": 1,
+  "n": 94,
+  "eq": 92,
+  "neq": 2,
+  "ex": [
+   [
+    "2025-11",
+    463383.5654,
+    457137.66608
+   ],
+   [
+    "2026-10",
+    524835.7401,
+    519024.08062
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "tỷ đồng/tháng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Bán lẻ hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/retail.json.indicators[0]",
+  "src": "data/retail-wi-data.json.blocks.macro.series.retail_goods",
+  "scale": 1,
+  "n": 94,
+  "eq": 92,
+  "neq": 2,
+  "ex": [
+   [
+    "2025-11",
+    463383.5654,
+    457137.66608
+   ],
+   [
+    "2026-10",
+    524835.7401,
+    519024.08062
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "tỷ đồng/tháng",
+  "unit_s": "tỷ VND",
+  "cname": null,
+  "sname": "Bán lẻ hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/retail.json.indicators[2]",
+  "src": "data/bank-wi-data.js.blocks.funding.data.credit_total_yoy",
+  "scale": 1,
+  "n": 39,
+  "eq": 39,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-08",
+  "src_last": "2026-08",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/retail.json.indicators[2]",
+  "src": "data/bank-wi-data.js.blocks.credit.data.yoy",
+  "scale": 1,
+  "n": 39,
+  "eq": 39,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-08",
+  "src_last": "2026-08",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/retail.json.indicators[3]",
+  "src": "data/bank-wi-data.js.blocks.funding.data.deposits_households_yoy",
+  "scale": 1,
+  "n": 39,
+  "eq": 39,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-08",
+  "src_last": "2026-08",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/retail.json.indicators[4]",
+  "src": "data/retail-public-data.json.blocks.macro.series.cpi_yoy",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "CPI so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/retail.json.indicators[4]",
+  "src": "data/retail-wi-data.json.blocks.macro.series.cpi_yoy",
+  "scale": 1,
+  "n": 94,
+  "eq": 94,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "% so cùng kỳ",
+  "unit_s": "%",
+  "cname": null,
+  "sname": "CPI so cùng kỳ"
+ },
+ {
+  "cycle": "data/cycle/retail.json.indicators[5]",
+  "src": "data/aviation-data.json.blocks.macro.series.tourists",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn lượt/tháng",
+  "unit_s": "lượt",
+  "cname": null,
+  "sname": "Khách quốc tế đến Việt Nam"
+ },
+ {
+  "cycle": "data/cycle/retail.json.indicators[5]",
+  "src": "data/retail-public-data.json.blocks.macro.series.tourists",
+  "scale": 0.001,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn lượt/tháng",
+  "unit_s": "nghìn lượt",
+  "cname": null,
+  "sname": "Khách quốc tế"
+ },
+ {
+  "cycle": "data/cycle/retail.json.indicators[5]",
+  "src": "data/retail-wi-data.json.blocks.macro.series.tourists",
+  "scale": 0.001,
+  "n": 94,
+  "eq": 82,
+  "neq": 12,
+  "ex": [
+   [
+    "2019-01",
+    1501.766,
+    1501.76599
+   ],
+   [
+    "2019-02",
+    1588.1214,
+    1588.16099
+   ],
+   [
+    "2019-03",
+    1410.187,
+    1410.187
+   ],
+   [
+    "2019-04",
+    1468.766,
+    1468.76599
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "nghìn lượt/tháng",
+  "unit_s": "nghìn lượt",
+  "cname": null,
+  "sname": "Khách quốc tế"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[0]",
+  "src": "data/agri-data.json.series.wb_rubber_tsr20",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/kg",
+  "unit_s": "USD/kg",
+  "cname": null,
+  "sname": "Cao su TSR 20"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[0]",
+  "src": "data/rubber-data.json.series.wb_tsr20",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/kg",
+  "unit_s": "USD/kg",
+  "cname": null,
+  "sname": "Cao su TSR 20 (World Bank)"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[0]",
+  "src": "data/rubber-data.json.series.id_sir20_m",
+  "scale": 100,
+  "n": 46,
+  "eq": 38,
+  "neq": 8,
+  "ex": [
+   [
+    "2024-04",
+    1.63,
+    161.82
+   ],
+   [
+    "2024-08",
+    1.74,
+    175.12
+   ],
+   [
+    "2025-04",
+    1.71,
+    165.94
+   ],
+   [
+    "2026-03",
+    1.95,
+    197.12
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "USD/kg",
+  "unit_s": "US cent/kg",
+  "cname": null,
+  "sname": "SIR 20 Indonesia · bình quân tháng"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[0]",
+  "src": "data/rubber-data.json.series.sg_tsr20_m",
+  "scale": 100,
+  "n": 46,
+  "eq": 21,
+  "neq": 25,
+  "ex": [
+   [
+    "2023-01",
+    1.41,
+    138.66
+   ],
+   [
+    "2023-02",
+    1.4,
+    139.27
+   ],
+   [
+    "2023-05",
+    1.35,
+    135.76
+   ],
+   [
+    "2023-08",
+    1.29,
+    129.8
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "USD/kg",
+  "unit_s": "US cent/kg",
+  "cname": null,
+  "sname": "TSR 20 Singapore · bình quân tháng"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[1]",
+  "src": "data/agri-public-data.json.blocks.macro.series.px_rubber",
+  "scale": 0.001,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/kg",
+  "cname": null,
+  "sname": "Giá xuất khẩu cao su bình quân (trị giá / lượng)"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[1]",
+  "src": "data/agri-wi-data.json.blocks.macro.series.px_rubber",
+  "scale": 0.001,
+  "n": 94,
+  "eq": 91,
+  "neq": 3,
+  "ex": [
+   [
+    "2024-10",
+    1907.1,
+    1.89663
+   ],
+   [
+    "2025-03",
+    1998.5,
+    1.92814
+   ],
+   [
+    "2026-10",
+    2370.5,
+    2.43008
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/kg",
+  "cname": null,
+  "sname": "Giá xuất khẩu cao su bình quân"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[1]",
+  "src": "data/rubber-data.json.series.exp_px",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Đơn giá xuất khẩu cao su (trị giá ÷ lượng)"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[2]",
+  "src": "data/rubber-data.json.series.exp_q",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Lượng xuất khẩu cao su"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[3]",
+  "src": "data/power-cycle.json.drivers.oni",
+  "scale": 1,
+  "n": 118,
+  "eq": 118,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "độ C",
+  "unit_s": "°C",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[5]",
+  "src": "data/agri-data.json.series.wb_rubber_tsr20",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/kg",
+  "unit_s": "USD/kg",
+  "cname": null,
+  "sname": "Cao su TSR 20"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[5]",
+  "src": "data/rubber-data.json.series.wb_tsr20",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/kg",
+  "unit_s": "USD/kg",
+  "cname": null,
+  "sname": "Cao su TSR 20 (World Bank)"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[5]",
+  "src": "data/rubber-data.json.series.id_sir20_m",
+  "scale": 100,
+  "n": 46,
+  "eq": 38,
+  "neq": 8,
+  "ex": [
+   [
+    "2024-04",
+    1.63,
+    161.82
+   ],
+   [
+    "2024-08",
+    1.74,
+    175.12
+   ],
+   [
+    "2025-04",
+    1.71,
+    165.94
+   ],
+   [
+    "2026-03",
+    1.95,
+    197.12
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "USD/kg",
+  "unit_s": "US cent/kg",
+  "cname": null,
+  "sname": "SIR 20 Indonesia · bình quân tháng"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[5]",
+  "src": "data/rubber-data.json.series.sg_tsr20_m",
+  "scale": 100,
+  "n": 46,
+  "eq": 21,
+  "neq": 25,
+  "ex": [
+   [
+    "2023-01",
+    1.41,
+    138.66
+   ],
+   [
+    "2023-02",
+    1.4,
+    139.27
+   ],
+   [
+    "2023-05",
+    1.35,
+    135.76
+   ],
+   [
+    "2023-08",
+    1.29,
+    129.8
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "USD/kg",
+  "unit_s": "US cent/kg",
+  "cname": null,
+  "sname": "TSR 20 Singapore · bình quân tháng"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[6]",
+  "src": "data/agri-data.json.series.wb_brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[6]",
+  "src": "data/fertilizer-data.json.series.brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[6]",
+  "src": "data/rubber-data.json.series.brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[7]",
+  "src": "data/rubber-data.json.demand.series.cn_tire_export",
+  "scale": 1,
+  "n": 58,
+  "eq": 58,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "vạn chiếc/tháng",
+  "unit_s": "vạn chiếc",
+  "cname": null,
+  "sname": "Xuất khẩu lốp hơi mới bằng cao su (新的充气橡胶轮胎, ~HS 4011) Trung Quốc; kèm tổng 橡胶轮胎 (vạn tấn)"
+ },
+ {
+  "cycle": "data/cycle/rubber.json.indicators[7]",
+  "src": "data/rubber/demand.json.series.cn_tire_export",
+  "scale": 1,
+  "n": 58,
+  "eq": 58,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "vạn chiếc/tháng",
+  "unit_s": "vạn chiếc (giá trị: nghìn USD)",
+  "cname": null,
+  "sname": "Xuất khẩu lốp hơi mới bằng cao su (新的充气橡胶轮胎, ~HS 4011) Trung Quốc; kèm tổng 橡胶轮胎 (vạn tấn)"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[0]",
+  "src": "data/seafood-public-data.json.blocks.commodity.series.pangasius_wi",
+  "scale": 1,
+  "n": 131,
+  "eq": 131,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": "nghìn VND/kg",
+  "cname": null,
+  "sname": "Cá tra thịt trắng nguyên liệu"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[0]",
+  "src": "data/seafood-wi-data.json.blocks.commodity.series.pangasius_wi",
+  "scale": 1,
+  "n": 38,
+  "eq": 38,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": "nghìn VND/kg",
+  "cname": null,
+  "sname": "Cá tra thịt trắng nguyên liệu"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[0]",
+  "src": "data/pangasius/web/overview.json.fish_m",
+  "scale": 1,
+  "n": 72,
+  "eq": 31,
+  "neq": 41,
+  "ex": [
+   [
+    "2020-12",
+    20.0,
+    20.333
+   ],
+   [
+    "2021-01",
+    19.5,
+    19.7
+   ],
+   [
+    "2021-02",
+    20.5,
+    19.833
+   ],
+   [
+    "2021-05",
+    21.5,
+    21.375
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[1]",
+  "src": "data/seafood-public-data.json.blocks.commodity.series.pangasius_fry_wi",
+  "scale": 1,
+  "n": 42,
+  "eq": 42,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": "nghìn VND/kg",
+  "cname": null,
+  "sname": "Cá tra giống"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[1]",
+  "src": "data/seafood-wi-data.json.blocks.commodity.series.pangasius_fry_wi",
+  "scale": 1,
+  "n": 34,
+  "eq": 33,
+  "neq": 1,
+  "ex": [
+   [
+    "2026-11",
+    45,
+    50
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": "nghìn VND/kg",
+  "cname": null,
+  "sname": "Cá tra giống"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[2]",
+  "src": "data/pangasius/market/gmi-core.js.vasep.monthly",
+  "scale": 1,
+  "n": 43,
+  "eq": 43,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[2]",
+  "src": "data/pangasius/web/export.js.monthly",
+  "scale": 1,
+  "n": 43,
+  "eq": 43,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[2]",
+  "src": "data/pangasius/web/export.js.monthly",
+  "scale": 1,
+  "n": 43,
+  "eq": 43,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[3]",
+  "src": "data/pangasius/export/us_foss_vn_pangasius_fillet.json",
+  "scale": 1,
+  "n": 105,
+  "eq": 105,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[3]",
+  "src": "data/pangasius/export/us_foss_vn_pangasius_fillet.json",
+  "scale": 1,
+  "n": 105,
+  "eq": 105,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[3]",
+  "src": "data/pangasius/web/export.js.price.us",
+  "scale": 1,
+  "n": 105,
+  "eq": 105,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[3]",
+  "src": "data/pangasius/web/world.json.us.fillet_by_species.series.pang",
+  "scale": 1,
+  "n": 69,
+  "eq": 69,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[4]",
+  "src": "data/agri-data.json.series.hq_x_seafood",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Hàng thủy sản"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[4]",
+  "src": "data/seafood-public-data.json.blocks.macro.series.exp_seafood",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu hàng thủy sản"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[4]",
+  "src": "data/seafood-wi-data.json.blocks.macro.series.exp_seafood",
+  "scale": 1,
+  "n": 94,
+  "eq": 90,
+  "neq": 4,
+  "ex": [
+   [
+    "2022-11",
+    789.331,
+    794.68063
+   ],
+   [
+    "2022-12",
+    752.5437,
+    740.60312
+   ],
+   [
+    "2023-12",
+    743.6158,
+    749.93947
+   ],
+   [
+    "2024-12",
+    873.4551,
+    878.62224
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu hàng thủy sản"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[5]",
+  "src": "data/agri-public-data.json.blocks.commodity.series.soymeal",
+  "scale": 1,
+  "n": 46,
+  "eq": 46,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Khô đậu tương (IMF, bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[5]",
+  "src": "data/retail-public-data.json.blocks.commodity.series.soymeal",
+  "scale": 1,
+  "n": 46,
+  "eq": 46,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Khô đậu tương (IMF, bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[5]",
+  "src": "data/seafood-public-data.json.blocks.commodity.series.soymeal",
+  "scale": 1,
+  "n": 46,
+  "eq": 46,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Khô đậu tương (IMF, bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[6]",
+  "src": "data/seafood-public-data.json.blocks.commodity.series.fishmeal",
+  "scale": 1,
+  "n": 46,
+  "eq": 46,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "USD/tấn",
+  "unit_s": "USD/tấn",
+  "cname": null,
+  "sname": "Bột cá (IMF, Peru, bình quân tháng)"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[7]",
+  "src": "data/shrimp-market.json.blocks.vn_monthly.total",
+  "scale": 1000000.0,
+  "n": 35,
+  "eq": 35,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[7]",
+  "src": "data/shrimp-market.json.blocks.export_by_country.VN.parts.total",
+  "scale": 1000000.0,
+  "n": 35,
+  "eq": 35,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[9]",
+  "src": "data/seafood-public-data.json.blocks.commodity.series.shrimp50_camau",
+  "scale": 1,
+  "n": 37,
+  "eq": 37,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": "nghìn VND/kg",
+  "cname": null,
+  "sname": "Tôm thẻ 50 con/kg Cà Mau (Wi)"
+ },
+ {
+  "cycle": "data/cycle/seafood.json.indicators[9]",
+  "src": "data/seafood-wi-data.json.blocks.commodity.series.shrimp50_camau",
+  "scale": 1,
+  "n": 37,
+  "eq": 37,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": "nghìn VND/kg",
+  "cname": null,
+  "sname": "Tôm thẻ 50 con/kg Cà Mau (Wi)"
+ },
+ {
+  "cycle": "data/cycle/ship.json.indicators[5]",
+  "src": "data/port-public-data.json.blocks.macro.series.overseas_freight",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Vận chuyển hàng hóa ngoài nước"
+ },
+ {
+  "cycle": "data/cycle/ship.json.indicators[5]",
+  "src": "data/shipping-public-data.json.blocks.macro.series.overseas_freight",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Vận chuyển hàng hóa ngoài nước"
+ },
+ {
+  "cycle": "data/cycle/ship.json.indicators[6]",
+  "src": "data/bank-wi-data.js.blocks.services-demand.data.imports_m",
+  "scale": 1,
+  "n": 21,
+  "eq": 20,
+  "neq": 1,
+  "ex": [
+   [
+    "2025-10",
+    39445.205,
+    40089.169569
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/ship.json.indicators[6]",
+  "src": "data/bank-wi-data.js.blocks.macro.data.imports_m",
+  "scale": 1,
+  "n": 21,
+  "eq": 20,
+  "neq": 1,
+  "ex": [
+   [
+    "2025-10",
+    39445.205,
+    40089.169569
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/ship.json.indicators[6]",
+  "src": "data/port-public-data.json.blocks.macro.series.imports",
+  "scale": 1,
+  "n": 142,
+  "eq": 142,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/ship.json.indicators[6]",
+  "src": "data/port-wi-data.json.blocks.macro.series.imports",
+  "scale": 1,
+  "n": 93,
+  "eq": 90,
+  "neq": 3,
+  "ex": [
+   [
+    "2022-12",
+    27274.4715,
+    27135.50824
+   ],
+   [
+    "2024-10",
+    33763.5704,
+    33961.61408
+   ],
+   [
+    "2025-10",
+    39445.205,
+    40089.16956
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/ship.json.indicators[6]",
+  "src": "data/shipping-public-data.json.blocks.macro.series.imports",
+  "scale": 1,
+  "n": 142,
+  "eq": 142,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/ship.json.indicators[6]",
+  "src": "data/shipping-wi-data.json.blocks.macro.series.imports",
+  "scale": 1,
+  "n": 93,
+  "eq": 90,
+  "neq": 3,
+  "ex": [
+   [
+    "2022-12",
+    27274.4715,
+    27135.50824
+   ],
+   [
+    "2024-10",
+    33763.5704,
+    33961.61408
+   ],
+   [
+    "2025-10",
+    39445.205,
+    40089.16956
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Nhập khẩu hàng hóa"
+ },
+ {
+  "cycle": "data/cycle/steel.json.indicators[3]",
+  "src": "data/construction-wi-data.json.blocks.commodity.series.rebar_hpg",
+  "scale": 1,
+  "n": 28,
+  "eq": 28,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": "nghìn VND/kg",
+  "cname": null,
+  "sname": "Thép CB300 D10 Hòa Phát"
+ },
+ {
+  "cycle": "data/cycle/steel.json.indicators[3]",
+  "src": "data/realestate-public-data.json.blocks.commodity.series.steel_price",
+  "scale": 1,
+  "n": 38,
+  "eq": 38,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": "nghìn VND/kg",
+  "cname": null,
+  "sname": "Thép CB300 D10 Hòa Phát"
+ },
+ {
+  "cycle": "data/cycle/steel.json.indicators[3]",
+  "src": "data/realestate-wi-data.json.blocks.commodity.series.steel_price",
+  "scale": 1,
+  "n": 38,
+  "eq": 38,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": "nghìn VND/kg",
+  "cname": null,
+  "sname": "Thép CB300 D10 Hòa Phát"
+ },
+ {
+  "cycle": "data/cycle/steel.json.indicators[3]",
+  "src": "data/steel-public-data.json.blocks.commodity.series.rebar_hpg",
+  "scale": 1,
+  "n": 28,
+  "eq": 28,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": "nghìn VND/kg",
+  "cname": null,
+  "sname": "Thép CB300 D10 Hòa Phát"
+ },
+ {
+  "cycle": "data/cycle/steel.json.indicators[3]",
+  "src": "data/steel-wi-data.json.blocks.commodity.series.rebar_hpg",
+  "scale": 1,
+  "n": 28,
+  "eq": 28,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": "nghìn VND/kg",
+  "cname": null,
+  "sname": "Thép CB300 D10 Hòa Phát"
+ },
+ {
+  "cycle": "data/cycle/steel.json.indicators[3]",
+  "src": "data/steel/rebar/rebar-monitor.js.series.cb300_hpg.pts",
+  "scale": 1,
+  "n": 47,
+  "eq": 47,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/steel.json.indicators[3]",
+  "src": "data/steel/rebar/rebar-monitor.js.series.cb300_kyoei.pts",
+  "scale": 1,
+  "n": 46,
+  "eq": 21,
+  "neq": 25,
+  "ex": [
+   [
+    "2023-05",
+    14.89,
+    15.18
+   ],
+   [
+    "2023-07",
+    14.14,
+    13.92
+   ],
+   [
+    "2023-09",
+    13.74,
+    13.81
+   ],
+   [
+    "2023-10",
+    13.74,
+    13.81
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn VND/kg",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/steel.json.indicators[4]",
+  "src": "data/steel-public-data.json.blocks.macro.series.steel_rolled",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "nghìn tấn/tháng",
+  "unit_s": "nghìn tấn",
+  "cname": null,
+  "sname": "Sản lượng thép cán"
+ },
+ {
+  "cycle": "data/cycle/steel.json.indicators[5]",
+  "src": "data/steel-public-data.json.blocks.macro.series.steel_export",
+  "scale": 1,
+  "n": 95,
+  "eq": 95,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu sắt thép các loại"
+ },
+ {
+  "cycle": "data/cycle/steel.json.indicators[5]",
+  "src": "data/steel-public-data.json.blocks.export_markets.series.xk_total_wi",
+  "scale": 1,
+  "n": 95,
+  "eq": 91,
+  "neq": 4,
+  "ex": [
+   [
+    "2022-11",
+    467.5781,
+    464.07047
+   ],
+   [
+    "2022-12",
+    579.7727,
+    584.3479
+   ],
+   [
+    "2024-09",
+    744.8915,
+    749.06685
+   ],
+   [
+    "2024-10",
+    740.4172,
+    735.7885
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu sắt thép các loại"
+ },
+ {
+  "cycle": "data/cycle/steel.json.indicators[5]",
+  "src": "data/steel-wi-data.json.blocks.export_markets.series.xk_total_wi",
+  "scale": 1,
+  "n": 95,
+  "eq": 91,
+  "neq": 4,
+  "ex": [
+   [
+    "2022-11",
+    467.5781,
+    464.07047
+   ],
+   [
+    "2022-12",
+    579.7727,
+    584.3479
+   ],
+   [
+    "2024-09",
+    744.8915,
+    749.06685
+   ],
+   [
+    "2024-10",
+    740.4172,
+    735.7885
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "triệu USD",
+  "cname": null,
+  "sname": "Xuất khẩu sắt thép các loại"
+ },
+ {
+  "cycle": "data/cycle/sugar.json.indicators[0]",
+  "src": "data/retail-public-data.json.blocks.commodity.series.sugar",
+  "scale": 1,
+  "n": 131,
+  "eq": 131,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "US cent/lb",
+  "unit_s": "US cent/pound",
+  "cname": null,
+  "sname": "Đường thô ICE No.11 (hợp đồng gần, cuối tháng)"
+ },
+ {
+  "cycle": "data/cycle/sugar.json.indicators[0]",
+  "src": "data/retail-wi-data.json.blocks.commodity.series.sugar",
+  "scale": 1,
+  "n": 30,
+  "eq": 28,
+  "neq": 2,
+  "ex": [
+   [
+    "2024-09",
+    22.67,
+    22.47
+   ],
+   [
+    "2026-02",
+    14.3,
+    13.89
+   ]
+  ],
+  "cyc_last": "2026-11",
+  "src_last": "2026-12",
+  "unit_c": "US cent/lb",
+  "unit_s": "US cent/pound",
+  "cname": null,
+  "sname": "Đường thô ICE"
+ },
+ {
+  "cycle": "data/cycle/sugar.json.indicators[1]",
+  "src": "data/agri-data.json.series.wb_sugar_world",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/kg",
+  "unit_s": "USD/kg",
+  "cname": null,
+  "sname": "Đường thế giới"
+ },
+ {
+  "cycle": "data/cycle/sugar.json.indicators[1]",
+  "src": "data/daily-data.js.sources.sugar_monthly",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/kg",
+  "unit_s": "USD/kg",
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/sugar.json.indicators[3]",
+  "src": "data/agri-data.json.series.wb_brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/sugar.json.indicators[3]",
+  "src": "data/fertilizer-data.json.series.brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/sugar.json.indicators[3]",
+  "src": "data/rubber-data.json.series.brent",
+  "scale": 1,
+  "n": 143,
+  "eq": 143,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "USD/thùng",
+  "unit_s": "USD/thùng",
+  "cname": null,
+  "sname": "Dầu Brent"
+ },
+ {
+  "cycle": "data/cycle/telecom.json.indicators[5]",
+  "src": "data/telecom-industry.json.series.mob_bb",
+  "scale": 1,
+  "n": 10,
+  "eq": 10,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-07",
+  "src_last": "2026-07",
+  "unit_c": "triệu thuê bao",
+  "unit_s": null,
+  "cname": null,
+  "sname": null
+ },
+ {
+  "cycle": "data/cycle/textile.json.indicators[1]",
+  "src": "data/textile-public-data.json.blocks.macro.series.us_apparel_is",
+  "scale": 1,
+  "n": 141,
+  "eq": 141,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "lần",
+  "unit_s": "lần",
+  "cname": null,
+  "sname": "Tồn kho / doanh số cửa hàng quần áo và phụ kiện Mỹ (điều chỉnh mùa vụ)"
+ },
+ {
+  "cycle": "data/cycle/textile.json.indicators[2]",
+  "src": "data/textile-public-data.json.blocks.macro.series.us_apparel_retail",
+  "scale": 0.001,
+  "n": 94,
+  "eq": 94,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "tỷ USD",
+  "cname": null,
+  "sname": "Bán lẻ quần áo, phụ kiện của Mỹ"
+ },
+ {
+  "cycle": "data/cycle/textile.json.indicators[2]",
+  "src": "data/textile-wi-data.json.blocks.macro.series.us_apparel_retail",
+  "scale": 0.001,
+  "n": 94,
+  "eq": 94,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "triệu USD/tháng",
+  "unit_s": "tỷ USD",
+  "cname": null,
+  "sname": "Bán lẻ quần áo, phụ kiện của Mỹ"
+ },
+ {
+  "cycle": "data/cycle/textile.json.indicators[3]",
+  "src": "data/textile-public-data.json.blocks.macro.series.eu_app_ext",
+  "scale": 1,
+  "n": 105,
+  "eq": 105,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "triệu EUR/tháng",
+  "unit_s": "triệu EUR",
+  "cname": null,
+  "sname": "Nhập khẩu may mặc của EU từ ngoài EU (HS 61 + 62)"
+ },
+ {
+  "cycle": "data/cycle/textile.json.indicators[4]",
+  "src": "data/textile-public-data.json.blocks.macro.series.us_6204_total",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "USD/tháng",
+  "unit_s": "USD",
+  "cname": null,
+  "sname": "Mỹ nhập khẩu HS 6204 từ mọi đối tác"
+ },
+ {
+  "cycle": "data/cycle/textile.json.indicators[4]",
+  "src": "data/textile-wi-data.json.blocks.macro.series.us_6204_total",
+  "scale": 1,
+  "n": 93,
+  "eq": 93,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-09",
+  "src_last": "2026-09",
+  "unit_c": "USD/tháng",
+  "unit_s": "USD",
+  "cname": null,
+  "sname": "Mỹ nhập khẩu HS 6204 từ mọi đối tác"
+ },
+ {
+  "cycle": "data/cycle/textile.json.indicators[5]",
+  "src": "data/textile-public-data.json.blocks.macro.series.garments",
+  "scale": 1,
+  "n": 106,
+  "eq": 106,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-11",
+  "src_last": "2026-11",
+  "unit_c": "triệu cái/tháng",
+  "unit_s": "triệu cái",
+  "cname": null,
+  "sname": "Sản lượng quần áo mặc thường"
+ },
+ {
+  "cycle": "data/cycle/textile.json.indicators[6]",
+  "src": "data/textile-public-data.json.blocks.commodity.series.cotton_ice",
+  "scale": 1,
+  "n": 46,
+  "eq": 46,
+  "neq": 0,
+  "ex": [],
+  "cyc_last": "2026-10",
+  "src_last": "2026-10",
+  "unit_c": "US cent/lb",
+  "unit_s": "US cent/pound",
+  "cname": null,
+  "sname": "Bông Cotlook A (IMF, bình quân tháng)"
+ }
+]

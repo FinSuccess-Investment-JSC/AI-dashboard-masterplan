@@ -49,11 +49,12 @@ for col, id, lab in [(1, 'ffpi', 'FAO Food Price Index'), (4, 'ffpi_cereals', 'F
             y, m = int(r[0][:4]), int(r[0][5:7])
             k = dt.date(y + (m == 12), m % 12 + 1, 4)  # công bố ~ngày 4-5 tháng sau (thứ Sáu đầu tháng)
             out.append({'p': r[0], 'v': float(r[col]), 'known': k.isoformat()})
-    write(id, lab, 'chỉ số 2014-16=100', 'M', 'FAO', 'https://www.fao.org/worldfoodsituation/foodpricesindex/en/', f'{lab}, giá thế giới nominal (2014-2016=100).', 'leading' if id == 'ffpi' else 'coincident', 1, 'yoy3m', 5, 'actual', out, 'data/raw/cycle/agri/ffpi_raw.csv')
+    write(id, lab, 'chỉ số 2014-16=100', 'M', 'FAO', 'https://www.fao.org/worldfoodsituation/foodpricesindex/en/', f'{lab}, giá thế giới nominal (2014-2016=100).', 'leading', 1, 'yoy3m', 5, 'actual', out, 'data/raw/cycle/agri/ffpi_raw.csv')
 # --- ONI
 oni = json.load(open(ROOT / 'data/raw/cycle/fertilizer/series/noaa_oni.json', encoding='utf8'))
 oni['label'] = 'Chỉ số ONI (El Nino/La Nina)'; oni['origin'] = 'data/raw/cycle/fertilizer/series/noaa_oni.json (NOAA CPC)'
 oni['definition'] = 'Anomaly Nino3.4 trượt 3 tháng. El Nino > +0.5: hạn/xâm nhập mặn ĐBSCL/Tây Nguyên, giảm sản lượng lúa-cà phê-hồ tiêu sau 3-9 tháng, nâng giá.'
+oni['note'] = 'Quan hệ với sản lượng/giá nông sản gián tiếp (hạn, xâm nhập mặn sau 3-9 tháng), cần kiểm định. Chuỗi chép từ bộ Phân bón; nhãn tháng ONI là trung bình trượt 3 tháng, quy ước nhãn và ngày known chưa xác minh offline.'
 oni['role'] = 'leading'; oni['direction'] = 1; oni['transform_hint'] = 'level'; oni['fetched'] = TODAY
 json.dump(oni, open(OUT / 'noaa_oni.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1); print('noaa_oni', len(oni['rows']))
 # --- Hải quan: giá trị xuất khẩu

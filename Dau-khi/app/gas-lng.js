@@ -82,7 +82,7 @@ function chartBench() {
   const avg = (recs, f) => { const m = new Map(); recs.forEach(r => { if (r.value == null) return; const k = PKW[f](r.date); const a = m.get(k) || [0, 0]; a[0] += r.value; a[1]++; m.set(k, a); }); return new Map([...m].map(([k, [s, n]]) => [k, s / n])); };
   const qOfMonths = mm => { const out = new Map(), cnt = new Map(); mm.forEach((v, k) => { const q = PK.q(k + '-01'); out.set(q, (out.get(q) || 0) + v); cnt.set(q, (cnt.get(q) || 0) + 1); }); return new Map([...out].filter(([q]) => cnt.get(q) === 3).map(([q, s]) => [q, s / 3])); };
   const card = mkCard('chGasBench', {title: 'Giá LNG châu Á và các benchmark khí', h: 340, badge: 'USD/MMBtu',
-    note: 'JKM là giá LNG giao Nhật – Hàn theo phương pháp Platts (hợp đồng tương lai); Henry Hub là giá khí giao ngay tại Mỹ; TTF là giá khí châu Âu; LNG Nhật Bản (World Bank) là giá LNG nhập khẩu bình quân của Nhật, phần lớn theo hợp đồng dài hạn gắn giá dầu, không phải JKM. Chênh JKM − Henry Hub không phải lợi nhuận xuất khẩu LNG Mỹ vì chưa trừ chi phí hóa lỏng, vận chuyển, tổn thất và tái hóa. Tuần: chỉ JKM và Henry Hub (hai chuỗi ngày); TTF và LNG Nhật có số tháng. Quý chỉ tính khi đủ 3 tháng. JKM dùng dữ liệu biểu đồ công khai của ICE từ 12/2024, đoạn trước là hợp đồng JKM=F liên tục trên Yahoo Finance (không chính thức).',
+    note: 'JKM là giá LNG giao Nhật – Hàn theo phương pháp Platts (hợp đồng tương lai); Henry Hub là giá khí giao ngay tại Mỹ; TTF là giá khí châu Âu; LNG Nhật Bản (World Bank) là giá LNG nhập khẩu bình quân của Nhật, phần lớn theo hợp đồng dài hạn gắn giá dầu, không phải JKM. Chênh JKM − Henry Hub không phải lợi nhuận xuất khẩu LNG Mỹ vì chưa trừ chi phí hóa lỏng, vận chuyển, tổn thất và tái hóa. Tuần: chỉ JKM và Henry Hub (hai chuỗi ngày); TTF và LNG Nhật có số tháng. Quý chỉ tính khi đủ 3 tháng. JKM dùng dữ liệu biểu đồ công khai của ICE từ 12/2024 (một hợp đồng cố định JKM Platts kỳ hạn tháng 2/2027, không phải chuỗi liên tục; ICE là sàn niêm yết nên được ưu tiên khi có số), đoạn trước là hợp đồng JKM=F liên tục trên Yahoo Finance (không chính thức). Hai đoạn khác định nghĩa hợp đồng nên có bước nhảy tại điểm nối; số Yahoo trong giai đoạn trùng vẫn nằm trong dữ liệu để đối chiếu.',
     src: link(SD.lng_jkm?.source_url, 'ICE · JKM Platts') + '; ' + link(SD.lng_jkm_history?.source_url, 'Yahoo Finance · JKM=F, đoạn trước chuỗi ICE') + '; ' + link('https://www.eia.gov/dnav/ng/hist/rngwhhdd.htm', 'EIA · Henry Hub') + '; ' + link(OG.wb?.source_url, 'World Bank Pink Sheet · TTF, LNG Nhật Bản')});
   const ctl = controls(card, [{g: 'f', label: 'Kỳ', def: 'm', opts: [['w', 'Tuần'], ['m', 'Tháng'], ['q', 'Quý']]}, {g: 'v', label: 'Dạng xem', def: 'abs', opts: [['abs', 'Giá'], ['spr', 'Chênh lệch với JKM'], ['yoy', 'Tăng trưởng YoY']]}, {g: 'r', label: 'Từ', def: '2019', opts: [['2016', '2016'], ['2019', '2019'], ['2022', '2022'], ['2024', '2024']]}], () => paint());
   function series(f) {
@@ -107,6 +107,18 @@ function chartBench() {
     setSub(card, `USD/MMBtu · bình quân ${f === 'w' ? 'tuần' : f === 'm' ? 'tháng' : 'quý'} · mới nhất: ${parts.join(', ')}${k && J.get(k) != null && S[1][3].get(k) != null ? ` · JKM − Henry Hub ${nf(J.get(k) - S[1][3].get(k), 2)}` : ''}`);
   }
   paint();
+}
+
+/* Giá khí nội địa cấp cho CTNĐ Phú Mỹ (bản tin PGV/EVNGENCO3, tháng) — chuỗi gốc của chỉ báo pgv_gas_price ở tab Chu kỳ (DK-07). Tháng thiếu để trống. */
+function chartDomPrice() {
+  const GS = window.GAS_SUPPLY, recs = (GS?.records || []).filter(r => r.domestic_gas_price_usd_mmbtu != null); if (!recs.length) return;
+  const by = new Map(recs.map(r => [r.period, r.domestic_gas_price_usd_mmbtu])), ks = recs.map(r => r.period).sort();
+  const all = []; for (let y = +ks[0].slice(0, 4), m = +ks[0].slice(5); y + '-' + String(m).padStart(2, '0') <= ks.at(-1); m++) { if (m > 12) { m = 1; y++; } all.push(y + '-' + String(m).padStart(2, '0')); }
+  const card = mkCard('chGasDomPrice', {title: 'Giá khí nội địa cấp cho Phú Mỹ', h: 300, badge: 'USD/MMBtu',
+    note: 'Giá khí nội địa bình quân tháng theo bản tin PGV (EVNGENCO3). Bản tin 2018–2019 ghi "Giá khí" mà không nêu rõ Phú Mỹ. Tháng không có bản tin để trống, không nội suy. Là chuỗi gốc của chỉ báo giá khí nội địa ở tab Chu kỳ.',
+    src: link(recs.at(-1).source_url, 'PGV · bản tin nhà đầu tư (EVNGENCO3)')});
+  paintNoGap(card, all.map(LB.m), [{label: 'Giá khí nội địa (Phú Mỹ)', data: all.map(k => by.has(k) ? +by.get(k).toFixed(2) : null), color: COL.dom, w: 2.5, pr: 0, unit: 'USD/MMBtu', dig: 2}], {yTitle: 'USD/MMBtu', zero: true, digits: 1});
+  const k = ks.at(-1); setSub(card, `USD/MMBtu · mới nhất ${nf(by.get(k), 2)} (${LB.m(k)})`);
 }
 
 /* ================= C. NHU CẦU ================= */
@@ -149,7 +161,7 @@ function chartLpg() {
 
 function build() {
   const safe = f => { try { f(); } catch (e) { console.error('[gas-lng]', f.name, e); } };
-  [chartLanded, chartPm3, chartBench, chartLpg].forEach(safe);
+  [chartLanded, chartPm3, chartDomPrice, chartBench, chartLpg].forEach(safe);
   window.dispatchEvent(new Event('oil:gas-lng'));
 }
 if (window.SectorBoot) SectorBoot.add(1592, build);

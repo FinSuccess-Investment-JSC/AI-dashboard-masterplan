@@ -240,7 +240,7 @@ function evPairs() {
   }).filter(Boolean);
 }
 function chEv() {
-  const f = frame('mEv', SRC.vamm + '; ' + SRC.vf + ' (giao tại Việt Nam)'); if (!f) return;
+  const f = frame('mEv', SRC.vamm + '; ' + SRC.vf + ' (giao tại Việt Nam). Số điểm VinFast còn ít (mốc năm/quý), đọc như mốc, không phải xu hướng'); if (!f) return;
   const cv = canvas(f, 300);
   tableBtn(f, () => tableHtml(['Kỳ', 'VAMM (thành viên)', 'Honda Việt Nam', 'VinFast giao tại Việt Nam', 'Nguồn VinFast'], evPairs().map(r => [r.l, nf(r.vamm), nf(r.honda), nf(r.vf), link('bài', D.vinfast.src['vn:' + r.k]?.url)])));
   function render() {

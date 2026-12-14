@@ -74,8 +74,9 @@ function brief() {
   const s0 = rec('vn_annual', String(y - 1), 'solid'), l0 = rec('vn_annual', String(y - 1), 'liquid');
   const pct = (a, b) => a && b ? (a / b - 1) * 100 : null;
   const tar = (IN.tariffs || []).at(-1);
+  const nsE = (PL.nghison_timeline || []).filter(e => e.date_published && e.planned_date).sort((a, b) => String(a.date_published).localeCompare(String(b.date_published))).at(-1);
   const lead = `Việt Nam báo cáo nhập ${nf(s.t / 1000, 1)} nghìn tấn xút rắn và ${nf(l.t / 1000, 1)} nghìn tấn xút dung dịch năm ${y}; đơn giá nhập khẩu bình quân ${nf(s.price)} và ${nf(l.price)} USD/tấn. `
-    + `Số liệu đối tác năm ${my}: ${nf(ms.t / 1000, 1)} và ${nf(ml.t / 1000, 1)} nghìn tấn. Dự án xút – clo Nghi Sơn của DGC (50 nghìn tấn NaOH/năm) dự kiến chạy dây chuyền xút Q4/2026.` + (D.p4?.monthly?.length ? ` Giá phốt pho vàng (P4) giao ngay Trung Quốc ${dL(D.p4.monthly.at(-1).date)}: ${nf(D.p4.monthly.at(-1).value)} CNY/tấn.` : '');
+    + `Số liệu đối tác năm ${my}: ${nf(ms.t / 1000, 1)} và ${nf(ml.t / 1000, 1)} nghìn tấn. Dự án xút – clo Nghi Sơn của DGC (50 nghìn tấn NaOH/năm)${nsE ? `: mốc vận hành theo công bố gần nhất ${nsE.planned_date} (${dL(String(nsE.date_published))})` : ''}.` + (D.p4?.monthly?.length ? ` Giá phốt pho vàng (P4) giao ngay Trung Quốc ${dL(D.p4.monthly.at(-1).date)}: ${nf(D.p4.monthly.at(-1).value)} CNY/tấn.` : '');
   const tiles = [
     [`Nhập xút rắn ${y}`, nf(s.t / 1000, 1), 'nghìn tấn', `${sg(pct(s.t, s0?.t))}% so năm trước`, years('vn_annual').map(p => rec('vn_annual', p, 'solid')?.t), C.blue, 'UN Comtrade'],
     [`Nhập xút dung dịch ${y}`, nf(l.t / 1000, 1), 'nghìn tấn', `${sg(pct(l.t, l0?.t))}% so năm trước`, years('vn_annual').map(p => rec('vn_annual', p, 'liquid')?.t), C.teal, 'UN Comtrade'],
@@ -278,7 +279,7 @@ const Q = {
     const SRC_N = `<a href="${esc(X.source_url || '#')}" target="_blank" rel="noopener">Sunsirs</a> (qua WiData), giá xút giao ngay Trung Quốc, giá trị ngày cuối kỳ`;
     const QS = quarterSeries(X), QK = [...QS.keys()].sort((a, b) => qSort(a) < qSort(b) ? -1 : 1);
     const q1 = panel('·', 'Giá xút Trung Quốc đang ở đâu so với các năm trước?');
-    const a = card('xc-15', 'Giá xút (NaOH) giao ngay Trung Quốc, cuối mỗi quý', {sub: 'CNY/tấn · giá ngày cuối quý (quý hiện tại: ngày mới nhất)', cadence: 'daily', kind: 'document', source: SRC_N, info: 'Nguồn Sunsirs ("Caustic soda", nhóm Hóa chất) qua WiData, giá trị ngày cuối kỳ, không phải bình quân. Trang giá Sunsirs không ghi nồng độ. Trước 03/2024 nguồn chỉ còn số theo quý; từ 03/2024 lấy giá cuối tháng 3, 6, 9, 12.'});
+    const a = card('xc-15', 'Giá xút (NaOH) giao ngay Trung Quốc, cuối mỗi quý', {sub: 'CNY/tấn · ngày ghi nhận cuối quý của nguồn (quý hiện tại: ngày mới nhất) · chưa rõ nồng độ, không so được với đơn giá nhập khẩu', cadence: 'daily', kind: 'document', source: SRC_N, info: 'Nguồn Sunsirs ("Caustic soda", nhóm Hóa chất) qua WiData, giá trị ngày cuối kỳ, không phải bình quân. Trang giá Sunsirs không ghi nồng độ. Trước 03/2024 nguồn chỉ còn số theo quý (17/25 điểm mang ngày mùng 1 của tháng cuối quý, vd 01/03/2018); từ 03/2024 lấy giá cuối tháng 3, 6, 9, 12. Quý 1/2024 có hai giá: 782 (quý, 01/03/2024) và 852 (cuối tháng, 31/03/2024); chuỗi nối hai định nghĩa nên tăng trưởng quanh điểm nối chỉ mang tính tham khảo.'});
     q1.append(a.el); p.append(q1);
     chart(a.host, 'xc-15', QK, [{name: 'Giá xút Trung Quốc', color: C.blue, values: QK.map(k => QS.get(k).value)}], {unit: 'CNY/tấn', zeroBase: false});
     const q2 = panel('·', 'Giá xút tăng hay giảm trong năm nay?');
@@ -298,7 +299,7 @@ const Q = {
     const qKey = k => k.slice(3) + k[1];
     const QK = [...QS.keys()].sort((a, b) => qKey(a) < qKey(b) ? -1 : 1);
     const q1 = panel('·', 'Giá P4 Trung Quốc đang ở đâu so với các năm trước?');
-    const a = card('xc-51', 'Giá P4 giao ngay Trung Quốc, cuối mỗi quý', {sub: 'CNY/tấn · giá ngày cuối quý (quý hiện tại: ngày mới nhất)', cadence: 'daily', kind: 'document', source: SRC_P4, info: 'Nguồn Sunsirs qua WiData trả giá trị ngày cuối kỳ, không phải bình quân. Trước 03/2024 nguồn chỉ còn số theo quý (một số quý có ngày quan sát cuối không trùng cuối quý, vd 01/11/2021); từ 03/2024 lấy giá cuối tháng 3, 6, 9, 12.'});
+    const a = card('xc-51', 'Giá P4 giao ngay Trung Quốc, cuối mỗi quý', {sub: 'CNY/tấn · ngày ghi nhận cuối quý của nguồn (quý hiện tại: ngày mới nhất)', cadence: 'daily', kind: 'document', source: SRC_P4, info: 'Nguồn Sunsirs qua WiData trả giá trị ngày cuối kỳ, không phải bình quân. Trước 03/2024 nguồn chỉ còn số theo quý (17/25 điểm mang ngày mùng 1 của tháng cuối quý, vd 01/11/2021); từ 03/2024 lấy giá cuối tháng 3, 6, 9, 12. Quý 1/2024 có hai giá: 24.260 (quý, 01/03/2024) và 22.660 (cuối tháng, 31/03/2024); chuỗi nối hai định nghĩa nên tăng trưởng quanh điểm nối chỉ mang tính tham khảo.'});
     q1.append(a.el); p.append(q1);
     chart(a.host, 'xc-51', QK, [{name: 'Giá P4 Trung Quốc', color: C.plum, values: QK.map(k => QS.get(k).value)}], {unit: 'CNY/tấn', zeroBase: false});
     const q2 = panel('·', 'Giá P4 tăng hay giảm trong năm nay?');
@@ -468,13 +469,16 @@ const PIC = {
   p4() {
     const p = $('#xc-pp-p4'), M = D.p4?.monthly || [], lastM = M.at(-1);
     if (window.XcChains) XcChains.build('p4', p);  // 02/12/2026: sơ đồ chuỗi giá trị sản xuất đầu tab
-    const yAgo = lastM && M.find(r => r.date.slice(0, 7) === `${+lastM.date.slice(0, 4) - 1}-${lastM.date.slice(5, 7)}`);
+    // cùng kỳ = điểm gần ngày (ngày mới nhất − 1 năm) nhất, không ghép theo tháng (điểm đầu tháng/cuối tháng lệch gần 1 tháng)
+    const yTs = lastM && new Date(`${+lastM.date.slice(0, 4) - 1}${lastM.date.slice(4, 10)}`).getTime();
+    const yAgo = lastM && M.filter(r => r !== lastM).reduce((best, r) => { const d = Math.abs(new Date(r.date.slice(0, 10)).getTime() - yTs); return !best || d < best.d ? {r, d} : best; }, null);
+    const yAgoR = yAgo && yAgo.d <= 20 * 864e5 ? yAgo.r : null;
     const my = p4yrs('p4_mirror_annual'), m1 = p4rec('p4_mirror_annual', my.at(-1)), cv = P4F.capacity_vn?.rows || [], cs = P4F.cost_share?.rows || [];
     const tot = cv.reduce((s, r) => s + r[1], 0), dgc = cv.find(r => r[0] === 'DGC');
     p.append(kpiRow([
       cs.length ? kpi('Điện trong chi phí sản xuất P4', nf(cs[0][1]), '%', `quặng apatit ${nf(cs[1]?.[1])}%`, 'ước tính FPTS 2024', null) : null,
       tot ? kpi('Công suất P4 trong nước', nf(tot, 1), 'nghìn tấn/năm', dgc ? `DGC ${nf(dgc[1], 1)} nghìn tấn (${nf(dgc[1] / tot * 100)}%)` : '', '5 doanh nghiệp · FPTS 2024', null) : null,
-      lastM ? kpi('Giá P4 Trung Quốc · ' + dL(lastM.date), nf(lastM.value), 'CNY/tấn', yAgo ? `${sg((lastM.value / yAgo.value - 1) * 100)}% so cùng kỳ` : '', 'giao ngay, Sunsirs', M.map(r => r.value), C.plum) : null,
+      lastM ? kpi('Giá P4 Trung Quốc · ' + dL(lastM.date), nf(lastM.value), 'CNY/tấn', yAgoR ? `${sg((lastM.value / yAgoR.value - 1) * 100)}% so cùng kỳ (${dL(yAgoR.date)})` : '', 'giao ngay, Sunsirs', M.map(r => r.value), C.plum) : null,
       m1 ? kpi(`Xuất khẩu P4 ${my.at(-1)} · số liệu đối tác`, nf(m1.t / 1000, 1), 'nghìn tấn', `đơn giá ${nf(m1.price)} USD/tấn (CIF)`, 'nước nhập khẩu báo cáo', my.map(y => p4rec('p4_mirror_annual', y).t), C.navy) : null].filter(Boolean)));
     flow(p, 'p4', [['in', 'Đầu vào', 'Điện, quặng apatit'], ['make', 'Sản xuất', 'Lò điện, công suất'], ['out', 'Đầu ra', 'Giá P4, xuất khẩu, chế biến tiếp']]);
     stage(p, 'p4', 'in', 'Đầu vào', 'Điện, quặng apatit'); Q.p4Cost(p); Q.tariff(p, true);
@@ -505,7 +509,7 @@ const PIC = {
     const prod = (PL.production || []).filter(x => x.company === 'HVT' && x.metric === 'Sản lượng sản xuất' && !/Xút/.test(x.product) && /^\d{4}$/.test(x.year_or_period));
     const ly = prod.map(x => x.year_or_period).sort().at(-1);
     p.append(kpiRow([
-      kpi('Nghi Sơn: tổng công suất thiết kế', '151', 'nghìn tấn/năm', 'xút + 8 nhóm sản phẩm gốc clo, phốt pho', 'chưa gồm phụ phẩm HCl 75 nghìn tấn', null),
+      kpi('Nghi Sơn: tổng công suất thiết kế', nf((((PL.nghison_products?.latest || []).find(r => /^Tổng công suất/.test(r.product)) || {}).capacity_tpy || 151000) / 1000), 'nghìn tấn/năm', 'xút + 8 nhóm sản phẩm gốc clo, phốt pho', 'chưa gồm phụ phẩm HCl 75 nghìn tấn', null),
       lastE ? kpi('Mốc vận hành theo công bố gần nhất', esc(lastE.planned_date), '', `công bố ${dL(String(lastE.date_published))}`, 'mốc dự kiến', null) : null,
       ly ? kpi(`HVT: sản phẩm gốc clo ${ly}`, String(new Set(prod.filter(x => x.year_or_period === ly).map(x => x.product)).size), 'sản phẩm', 'có số sản lượng công bố', 'BCTN HVT', null) : null].filter(Boolean)));
     flow(p, 'clo', [['in', 'Đầu vào', 'Điện phân muối'], ['make', 'Sản xuất', 'Sản phẩm gốc clo'], ['out', 'Đầu ra', 'Sản lượng sản xuất thực tế']]);

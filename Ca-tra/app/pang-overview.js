@@ -128,7 +128,7 @@ if (hasFin) {
  const rows = FMK.map(r => { const v = {}; r.shares.forEach(([code, , pct]) => { const k = key(code); v[k] = (v[k] || 0) + pct; }); const s = Object.values(v).reduce((a, b) => a + b, 0); if (s < 99.5) v.REST = (v.REST || 0) + (100 - s); return {lab: `${r.ticker} ${r.period}`, t: r.ticker, p: r.period, v}; });
  if (IND && IND.total > 0) rows.unshift({lab: 'Toàn ngành 2025', t: 'ALL', p: '2025', v: {USA: IND.USA / IND.total * 100, CHN: IND.CHN / IND.total * 100, REST: 100 - (IND.USA + IND.CHN) / IND.total * 100}});
  if (rows.filter(r => r.t !== 'ALL').length) {
-  const c = K.card('pg-541', 'Cơ cấu thị trường xuất khẩu cá tra: doanh nghiệp so với toàn ngành (%)', '% kim ngạch xuất khẩu cá tra · năm · Trung Quốc của doanh nghiệp gồm Hồng Kông');
+  const c = K.card('pg-541', 'Cơ cấu thị trường xuất khẩu cá tra: doanh nghiệp so với toàn ngành (%)', '% kim ngạch xuất khẩu cá tra · mỗi thanh ghi năm riêng, doanh nghiệp và toàn ngành không cùng kỳ · Trung Quốc của doanh nghiệp gồm Hồng Kông, toàn ngành theo VASEP chưa nêu có Hồng Kông');
   c.querySelector('.pang-cv').classList.add('tall');
   const G = GRP.filter(([k]) => rows.some(r => fin(r.v[k])));
   K.draw(c, {type: 'bar', data: {labels: rows.map(r => r.lab), datasets: G.map(([k, n, col]) => ({label: n, data: rows.map(r => fin(r.v[k]) ? r.v[k] : null), backgroundColor: col, stack: 's'}))},

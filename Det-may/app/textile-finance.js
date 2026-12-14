@@ -81,7 +81,7 @@ const liveGroups = () => D.groups.filter(g => S.groups.includes(g.id) && sel().s
 const FC = ['#1D2678', '#2a9fa3', '#c98a00', '#861C52', '#3d4653', '#8997D6', '#5a9a5a', '#c0603a', '#7b5ea7'];
 const tkColor = t => FC[D.companies.findIndex(c => c.ticker === t) % FC.length];
 const DA_EST = Object.keys(D.estimates?.da || {}), daNote = DA_EST.length ? `; khấu hao quý của ${DA_EST.join(', ')} ước tính bằng khấu hao năm ÷ 4 (LCTT quý lập trực tiếp)` : '';
-const cfNote = (() => { const t = [...new Set((D.checks?.cf_sign_anomaly || []).filter(c => c.period >= '2024').map(c => c.ticker))]; return t.length ? `; LCTT quý 3–4 của ${t.join(', ')} trên nguồn sai dấu nên bỏ, số TTM của mã này trống` : ''; })();
+const cfNote = (() => { const t = [...new Set((D.checks?.cf_sign_anomaly || []).filter(c => c.period >= '2024').map(c => c.ticker))]; const mm = [...new Set((D.checks?.cf_year_mismatch || []).map(c => c.ticker))]; return (t.length ? `; LCTT quý 3–4 của ${t.join(', ')} trên nguồn sai dấu nên bỏ, số TTM của mã này trống` : '') + (mm.length ? `; tổng LCTT bốn quý lệch số báo cáo năm ở ${mm.join(', ')} (${D.checks.cf_year_mismatch.length} cặp mã-năm): năm lệch không dùng số quý` : ''); })();
 
 /* ---------- Số ngành theo tháng (window.TEXTILE_PUBLIC): giá nguyên liệu, kim ngạch xuất khẩu, gộp về cùng chu kỳ với BCTC ---------- */
 const PUB = window.TEXTILE_PUBLIC?.blocks || {};
@@ -140,7 +140,7 @@ function kpis() {
     // 28/11/2026: bỏ ô CAPEX TTM, XDCB dở dang (dở dang 0–3% tổng tài sản); thêm biên gộp và số ngày tồn kho.
     g.innerHTML = [
       tile('Doanh thu TTM nhóm đã chọn', nf(rev.values[i]), 'tỷ đ', `${sg(ch('revenue'))}% so cùng kỳ`, rev.cov[i], rev.values),
-      tile('LNST TTM', nf(npat.values[i]), 'tỷ đ', `${sg(ch('npat'))}% so cùng kỳ`, npat.cov[i], npat.values),
+      tile('LNST TTM', nf(npat.values[i]), 'tỷ đ', `${sg(ch('npat'))}% so cùng kỳ`, npat.cov[i], npat.values, 'hợp nhất, gồm cổ đông thiểu số'),
       tile('Biên gộp TTM', nf(gm.values[i], 1), '%', `${sg(dAbs(gm.values))} đ.p. so cùng kỳ`, gm.cov[i], gm.values, 'LN gộp ÷ doanh thu'),
       tile('Số ngày tồn kho', nf(dio.values[i]), 'ngày', `${sg(dAbs(dio.values), 0)} ngày so cùng kỳ`, dio.cov[i], dio.values, sx.length < s.length ? 'không gồm VGT, GIL (nhiều mảng)' : 'tồn kho bình quân ÷ giá vốn TTM', sx.length),
       tile('Nợ vay ròng / EBITDA TTM', nf(nd.values[i], 2), 'lần', `${sg(dAbs(nd.values), 2)} lần so cùng kỳ`, nd.cov[i], nd.values),
@@ -435,7 +435,8 @@ function methods() {
     <li>EBITDA = LN gộp − chi phí bán hàng − chi phí QLDN + khấu hao; FCF = CFO − tiền chi mua sắm TSCĐ; vốn đầu tư = VCSH + nợ vay − tiền − đầu tư ngắn hạn.</li>
     <li>LCTT quý trên VNDirect: năm có tổng 4 quý lệch số năm quá 5% thì để trống; quý có dòng tiền gộp sai dấu (TNG mọi quý 3) để trống từ quý đó đến hết năm.${DA_EST.length ? ` ${DA_EST.join(', ')} lập LCTT quý theo phương pháp trực tiếp, không có dòng khấu hao: khấu hao quý ước tính bằng khấu hao năm ÷ 4 (năm chưa có báo cáo năm dùng năm gần nhất).` : ''}</li>
     <li>${cons ? `Loại trùng: ${cons}; khi cả hai cùng trong rổ, công ty mẹ dùng số (mẹ − con).` : 'Không có cặp mẹ – con trong rổ.'} VGG là công ty liên kết của VGT (không hợp nhất, phần lãi nằm trong lãi liên kết của VGT).</li>
-    <li>GIL có mảng bất động sản khu công nghiệp (tồn kho chủ yếu là dự án); VGT là số hợp nhất của tập đoàn. Hai mã xếp nhóm riêng để không làm lệch chỉ số khâu May.</li></ul>
+    <li>GIL có mảng bất động sản khu công nghiệp (tồn kho chủ yếu là dự án); VGT là số hợp nhất của tập đoàn. Hai mã xếp nhóm riêng để không làm lệch chỉ số khâu May.</li>
+    <li>LNST ở tab này là lợi nhuận sau thuế hợp nhất, gồm cổ đông thiểu số, trên rổ mặc định có GIL và VGT. Tab Chu kỳ ngành dùng LNST cổ đông công ty mẹ trên rổ 7 mã (TNG, MSH, TCM, VGG, HTG, STK, ADS) nên tổng hai tab lệch nhau vài %; không phải sai số liệu.</li></ul>
     <div class="pf-ctl"><span class="pf-lb">Tải CSV</span>${[['raw', 'Số liệu từng doanh nghiệp'], ['group', 'Tổng theo nhóm (chu kỳ đang chọn)'], ['ratio', 'Hệ số theo nhóm'], ['universe', 'Danh mục doanh nghiệp & phương pháp']].map(([k, t]) => `<button type="button" class="pf-dl" data-x="${k}">${t}</button>`).join('')}</div>`;
   d.querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', () => exportCsv(b.dataset.x)));
   const src = el('div', 'pw-src', `Nguồn: ${SRC}`); d.append(src);

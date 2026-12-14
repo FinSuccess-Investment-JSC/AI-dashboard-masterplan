@@ -21,11 +21,12 @@
 <script src="app/sector-runtime.js?v=6eb19cde98b2" defer></script>
 <script src="app/sector-content.js?v=649051e35a0c" defer></script>
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
-<script src="../data/retail-public-data.js?v=787f27c3c581" defer></script>
+<script src="../data/retail-public-data.js?v=5202b79d4f2b" defer></script>
 <script src="app/sector-visuals.js?v=0d8667f742c6" defer></script>
 <script src="../data/company-quarterly.js?v=d311d437efa4" defer></script>
 <script src="../data/retail-policy.js?v=12a078160ac5" defer></script>
-<script src="app/retail-dashboard.js?v=c993b79f3fc4" defer></script>
+<script src="../data/cycle/retail.js?v=4f8e2ba576c3" defer></script>
+<script src="app/retail-dashboard.js?v=d3da849b2947" defer></script>
 <script src="app/retail-chain.js?v=e16f8e5f1850" defer></script>
 <script src="../data/retail-fmcg-chain.js?v=717c316b91ae" defer></script>
 <script src="app/retail-fmcg-chain.js?v=65cfd6e2048d" defer></script>
@@ -70,19 +71,19 @@
 <script src="app/sector-companies.js?v=147d8d41e151" defer data-label="bán lẻ"></script>
 <script src="../data/consensus-retail.js?v=8565299e7138" defer></script>
 <script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
-<script src="app/peer-valuation.js?v=02f4680e3d15" defer data-auto></script>
+<script src="app/peer-valuation.js?v=214cd37392cf" defer data-auto></script>
 <script src="../data/valuation-history.js?v=406f532757b1" defer></script>
 <script src="../data/valuation-daily/retail.js?v=adfe0540d4d6" defer></script>
-<script src="../data/valuation-backtest/retail.js?v=6efd2387f8df" defer></script>
+<script src="../data/valuation-backtest/retail.js?v=de80cc11ef59" defer></script>
 <script src="app/valuation-history-chart.js?v=7a82fdf1a53d" defer></script>
 <script src="../data/valuation-backtest/rs.js?v=a0b9893d0cbb" defer></script>
 <script src="../data/valuation-backtest/survivorship.js?v=28fa194466f0" defer></script>
-<script src="app/valuation-backtest.js?v=86505185a545" defer></script>
+<script src="app/valuation-backtest.js?v=0ee9a7b72e8e" defer></script>
 <script src="app/retail-policy.js?v=c7b91f9279f6" defer></script>
 <script src="app/retail-finance.js?v=846ecc5a5c49" defer></script>
 <link rel="stylesheet" href="app/retail-policy.css?v=2a4edcc27f0d">
 <link rel="stylesheet" href="app/retail-frame.css?v=5b2cda738665">
-<script src="app/site-navigation.js?v=f502cb4616e2" data-release="20261214-hot-topics"></script>
+<script src="app/site-navigation.js?v=f502cb4616e2" data-release="20261214-research-audit"></script>
 <script src="../data/site-nav.js?v=5d24c57ff03e"></script>
 <script src="app/site-sidebar.js?v=772cd97a47f3"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -111,7 +112,7 @@
 <link rel="stylesheet" href="app/retail-chain.css?v=1ef64971de4d">
 <link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
 <script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
-<link rel="stylesheet" href="app/sector-cycle.css?v=9bf138082f4f">
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
 <link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
 <script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
 </head>
@@ -133,7 +134,7 @@
     <h1>Bức tranh ngành <em>bán lẻ &amp; tiêu dùng</em> Việt Nam</h1>
     <p>Sức mua là trục chính: thu nhập, tín dụng và khách quốc tế quyết định doanh thu; giá nguyên liệu, thuế và chi phí mặt bằng quyết định biên.</p>
     <div class="tagrow">
-      <span class="tag">Bản nghiên cứu: 11/10/2026 · rà 09/11/2026</span>
+      <span class="tag">Bản nghiên cứu: 11/10/2026 · rà 11/12/2026</span>
       <span class="tag">Bán lẻ, CPI, khách, sản lượng: <a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">NSO</a></span>
       <span class="tag">Giá nguyên liệu: ICE, CBOT</span>
     </div>
@@ -162,7 +163,7 @@
     </div>
     <div class="card sector-valuation" style="margin-top:14px" data-block-id="bl-03" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
         <div class="chart-title">P/E chuỗi bán lẻ, phân phối, xe, sữa, bia — theo phiên</div>
-        <div class="chart-sub">lần · rổ mã theo dõi (VNDirect) · mỗi 5 phiên · P/B ở bảng</div>
+        <div class="chart-sub">lần · P/E TTM · rổ vẽ: MWG+FRT, DGW+PET, PNJ (không phải toàn ngành) · mỗi 5 phiên · P/B ở bảng</div>
         <div id="chSectorVal"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-sector-val"></table></div></details>
     </div>
@@ -182,11 +183,11 @@
     <div class="card" style="margin-top:14px" data-block-id="bl-60" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
       <h3 style="margin-top:0;font-size:13.5px">Bán lẻ hiện đại, phân phối và trang sức</h3>
       <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Kế hoạch 2026 (DT / LN, tỷ)</th><th>KQ gần nhất (LN, tỷ · YoY · %KH)</th><th>Động lực</th><th>Rủi ro</th><th>Nguồn</th></tr></thead><tbody>
-      <tr><td><b>MWG</b></td><td>185.000 / LNST 9.200 (+30%); cổ tức tiền 20%</td><td>6T: <b>6.112 · +82%</b>; 8T DT 129.431 (+29%, 70% KH); ĐMX 9T 99.460 (81% KH)</td><td>Bách Hóa Xanh 8T 40.100 tỷ (+32%), 3.612 cửa hàng; EraBlue +86%; IPO ĐMX 16,3%</td><td>TGDĐ/ĐMX thu hẹp mạng lưới; phụ thuộc Apple, mùa vụ</td><td><a href="https://doanhnhan.baophapluat.vn/quy-mo-tien-cua-the-gioi-di-dong-mwg-vot-len-63-600-ty-dong-loi-nhuan-ban-nien-tang-82.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://thitruongtaichinhtiente.vn/dien-may-xanh-tien-sat-moc-doanh-thu-100-000-ty-dong-sau-9-thang-86085.html" target="_blank" rel="noopener">TTTC-TT</a></td></tr>
+      <tr><td><b>MWG</b></td><td>185.000 / LNST 9.200 (+30%); cổ tức tiền 20%</td><td>6T: <b>6.112 · +82%</b> (LNST hợp nhất); 8T DT 129.431 (+29%, 70% KH); ĐMX 9T 99.460 (81% KH)</td><td>Bách Hóa Xanh 8T 40.100 tỷ (+32%), 3.612 cửa hàng; EraBlue +86%; IPO ĐMX 16,3%</td><td>TGDĐ/ĐMX thu hẹp mạng lưới; phụ thuộc Apple, mùa vụ</td><td><a href="https://doanhnhan.baophapluat.vn/quy-mo-tien-cua-the-gioi-di-dong-mwg-vot-len-63-600-ty-dong-loi-nhuan-ban-nien-tang-82.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://thitruongtaichinhtiente.vn/dien-may-xanh-tien-sat-moc-doanh-thu-100-000-ty-dong-sau-9-thang-86085.html" target="_blank" rel="noopener">TTTC-TT</a></td></tr>
       <tr><td><b>FRT</b></td><td>59.500 / LNTT 1.550 (+27%)</td><td>6T: LNTT <b>1.038 · 67%</b>; DT 30.743 (+33%)</td><td>Long Châu 21.448 tỷ (+33%), 2.639 nhà thuốc, 1,3 tỷ/nhà thuốc/tháng; FPT Shop có lãi, 2,5 tỷ/cửa hàng</td><td>Tồn kho 14.448 tỷ; vay ngắn hạn 12.381 tỷ</td><td><a href="https://cafef.vn/doanh-thu-fpt-retail-dat-30743-ty-dong-trong-nua-dau-nam-2026-nha-thuoc-long-chau-dan-dat-da-tang-truong-188260729174415306.chn" target="_blank" rel="noopener">CafeF</a> · <a href="https://nhadautu.vn/fpt-retail-mo-them-100-nha-thuoc-long-chau-hang-ton-kho-tang-hon-2500-ty-dong-d104649.html" target="_blank" rel="noopener">Nhà đầu tư</a></td></tr>
       <tr><td><b>DGW</b></td><td>31.500 / LNST 660 (+20%)</td><td>6T: <b>511 · +127% · 77%</b>; Q2 309 (+161%)</td><td>Biên gộp 8,5% → 13%; laptop +37% (giá +20% do RAM); thiết bị văn phòng +47%</td><td>Giá RAM, chip tăng đến 2027 (cầu kéo trước); cổ phiếu −39% (2–7/2026)</td><td><a href="https://doanhnhan.baophapluat.vn/digiworld-dgw-bao-lai-quy-ii-cao-ky-luc-co-cau-lai-danh-muc-dau-tu-chung-khoan.html" target="_blank" rel="noopener">DN&amp;PL</a></td></tr>
       <tr><td><b>PET</b></td><td>23.000 / LNST 318 (−9%)</td><td>6T: 202 · +97% · 64%; Q2 101 (+85%)</td><td>Biên gộp 4,3% → 6,2%; tăng vốn lên 1.553 tỷ + chào bán 106,7 triệu cp</td><td>Vay ngắn hạn 6.805 tỷ; phải thu 43% tài sản; góp 2.200 tỷ dự án BT</td><td><a href="https://nhadautu.vn/nua-dau-nam-2026-petrosetco-hoan-thanh-hon-63-ke-hoach-nam-d106688.html" target="_blank" rel="noopener">Nhà đầu tư</a> · <a href="https://mekongasean.vn/chi-phi-leo-thang-petrosetco-van-bao-lai-quy-2-tang-manh-57949.html" target="_blank" rel="noopener">Mekong ASEAN</a></td></tr>
-      <tr><td><b>PNJ</b></td><td>Điều chỉnh (ĐHĐCĐ bất thường 21/10): DT 39.057 / <b>lỗ 6.271</b>; cổ tức 2026 0%</td><td>Q2 lỗ 283 (dự phòng 865); 6T kiểm toán LNST mẹ 729 (−35%); T7–8 lỗ 61</td><td>Lõi 2026 ước ~800 tỷ LNST; vàng 24K +169%; kiểm định 100% kim cương; xin phép sản xuất vàng miếng</td><td>Dự phòng thu đổi kim cương 7.071 tỷ; mua lại 4.997 tỷ, tổn thất 1.446 tỷ; vay 700 tỷ từ gia đình Chủ tịch; huy động 8.000 tỷ</td><td><a href="https://doanhnhan.baophapluat.vn/vang-bac-da-quy-phu-nhuan-pnj-bat-ngo-dieu-chinh-ke-hoach-bao-lo-hon-6-200-ty-dong-khong-chia-co-tuc-tien-mat-nam-2026.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://mekongasean.vn/pnj-se-tai-thiet-nhu-the-nao-sau-cu-soc-kim-cuong-60086.html" target="_blank" rel="noopener">Mekong ASEAN</a> · <a href="https://nguoiquansat.vn/pnj-bao-lo-hai-thang-dau-quy-iii-2026-318915.html" target="_blank" rel="noopener">NQS</a></td></tr>
+      <tr><td><b>PNJ</b></td><td>Điều chỉnh (ĐHĐCĐ bất thường 21/10): DT 39.057 / <b>lỗ 6.271</b>; cổ tức 2026 0%</td><td>Q2 LNST −739 theo BCTC (số ước tính trước đó: lỗ 283; dự phòng ước tính 865); 6T kiểm toán LNST mẹ 729 (−35%); T7–8 lỗ 61</td><td>Lõi 2026 ước ~800 tỷ LNST; vàng 24K +169%; kiểm định 100% kim cương; xin phép sản xuất vàng miếng</td><td>Dự phòng thu đổi kim cương 7.071 tỷ; mua lại 4.997 tỷ, tổn thất 1.446 tỷ; vay 700 tỷ từ gia đình Chủ tịch; huy động 8.000 tỷ</td><td><a href="https://doanhnhan.baophapluat.vn/vang-bac-da-quy-phu-nhuan-pnj-bat-ngo-dieu-chinh-ke-hoach-bao-lo-hon-6-200-ty-dong-khong-chia-co-tuc-tien-mat-nam-2026.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://mekongasean.vn/pnj-se-tai-thiet-nhu-the-nao-sau-cu-soc-kim-cuong-60086.html" target="_blank" rel="noopener">Mekong ASEAN</a> · <a href="https://nguoiquansat.vn/pnj-bao-lo-hai-thang-dau-quy-iii-2026-318915.html" target="_blank" rel="noopener">NQS</a></td></tr>
       </tbody></table></div>
     </div>
     <div class="card" style="margin-top:14px" data-block-id="bl-61" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
@@ -400,8 +401,8 @@
     <div class="sectionhead"><div><h2>7. Chủ đề nóng</h2><p>Bốn câu chuyện đang dẫn dắt ngành.</p></div></div>
     <div data-topic-key="pnj-diamond" data-topic-segment="Hàng lâu bền" data-topic-title="PNJ: cú sốc kim cương">
       <div class="card" data-block-id="bl-t1" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
-        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Q2 lỗ 283 tỷ vì dự phòng 865 tỷ; T7–8 tiếp tục lỗ 61 tỷ, biên gộp ~10%</li><li>Kế hoạch 2026 điều chỉnh: DT 39.057 tỷ, lỗ 6.271 tỷ; dự phòng thu đổi 7.071 tỷ; không chia cổ tức tiền</li><li>Vay 700 tỷ từ gia đình Chủ tịch, dự kiến huy động 8.000 tỷ; đóng 25–30 cửa hàng; lõi vẫn ước lãi ~800 tỷ</li></ul>
-        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▼ PNJ (2026) · ĐHĐCĐ bất thường 21/10 đã thông qua KH lỗ 6.271 tỷ, phát hành riêng lẻ tối đa 550 triệu cp; Q3 lỗ ròng <b>258 tỷ</b> (Q3/2025 lãi 496 tỷ) · <a href="https://vneconomy.vn/pnj-bao-lo-258-ty.htm" target="_blank" rel="noopener">VnEconomy 22/10/2026</a></p>
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Q2 LNST −739 tỷ theo BCTC (số ước tính trước đó lỗ 283 tỷ; dự phòng ước tính 865 tỷ); T7–8 tiếp tục lỗ 61 tỷ, biên gộp ~10%</li><li>Kế hoạch 2026 điều chỉnh: DT 39.057 tỷ, lỗ 6.271 tỷ; dự phòng thu đổi 7.071 tỷ; không chia cổ tức tiền</li><li>Vay 700 tỷ từ gia đình Chủ tịch, dự kiến huy động 8.000 tỷ; đóng 25–30 cửa hàng; lõi vẫn ước lãi ~800 tỷ</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▼ PNJ (2026) · ĐHĐCĐ bất thường 21/10 đã thông qua KH lỗ 6.271 tỷ, phát hành riêng lẻ tối đa 550 triệu cp; Q3 lỗ ròng <b>258 tỷ</b> theo báo chí; BCTC trong bộ dữ liệu −257 tỷ (Q3/2025 lãi 496 tỷ) · <a href="https://vneconomy.vn/pnj-bao-lo-258-ty.htm" target="_blank" rel="noopener">VnEconomy 22/10/2026</a></p>
         <div class="source-note">Nguồn: <a href="https://vneconomy.vn/pnj-bao-lo-quy-2-do-trich-lap-du-phong-uoc-tinh-865-ty-dong.htm" target="_blank" rel="noopener">VnEconomy</a> · <a href="https://mekongasean.vn/pnj-du-kien-lo-hon-6000-ty-dong-ha-ty-le-co-tuc-60015.html" target="_blank" rel="noopener">Mekong ASEAN</a> · <a href="https://nguoiquansat.vn/pnj-bao-lo-hai-thang-dau-quy-iii-2026-318915.html" target="_blank" rel="noopener">NQS</a></div>
       </div>
     </div>
@@ -792,11 +793,10 @@ window.addEventListener("hashchange", () => {
   if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
 });
 </script>
-<script src="../data/cycle/retail.js?v=ff60aa18a5aa" defer></script>
-<script src="../data/cycle/retail-research.js?v=39e87e6cab20" defer></script>
-<script src="app/sector-cycle-core.js?v=29d8f11743cd" defer></script>
+<script src="../data/cycle/retail-research.js?v=7ade4f18c4c1" defer></script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
 <script>window.SECTOR_CYCLE_KEY='retail';window.SECTOR_CYCLE_TAB='mt15';</script>
-<script src="app/sector-cycle.js?v=624f731ce6ba" defer></script>
+<script src="app/sector-cycle.js?v=195195163f59" defer></script>
 <script src="app/sector-journal.js?v=506191d6af8b"></script>
 </body>
 </html>

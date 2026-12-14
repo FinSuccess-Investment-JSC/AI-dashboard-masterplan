@@ -75,10 +75,11 @@ def test_no_lookahead_on_main_series():
 
 def test_shock_flagged_not_removed():
     b = {x['p']: x for x in next(i for i in D['indicators'] if i['id'] == 'brent_usd')['rows']}
-    assert b['2026-10']['v'] == 125.0 and b['2026-11']['v'] == 95.3 and b['2020-04']['v'] == 23.3
+    # Brent = EIA bình quân tháng (bản thắng theo DECISIONS 3); Pink Sheet 125,0/95,3/23,3 (4/2020) giữ làm đối chiếu
+    assert b['2026-10']['v'] == 123.927 and b['2026-11']['v'] == 95.662 and b['2020-04']['v'] == 18.378
     assert b['2026-10']['flag'] and 'Hormuz' in b['2026-10']['flag'] and b['2020-04']['flag']
     ops = {x['p']: x for x in D['views']['all']['op']['rows']}
-    assert ops['2026-10']['v'] == 125.0 and ops['2026-10']['flag']
+    assert ops['2026-10']['v'] == 123.927 and ops['2026-10']['flag']
 
 
 def test_spot_check_against_source_files():

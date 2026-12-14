@@ -1,0 +1,242 @@
+[
+ {
+  "id": "Q-01",
+  "severity": "P1",
+  "kind": "BUG",
+  "location": "scripts/valuation_models.py:355-359 (dòng 608 nhãn)",
+  "problem": "E_net của models2/policy = NAV tổng lợi suất ngành trừ VN-Index chỉ số giá (trộn TR với price), trái SPEC mục 8; engine cũ và RS dùng giá cả hai phía.",
+  "evidence": "24/28 output nav_basis=total_return. Chênh cổ tức CAGR tr-px (daily input, 8,9 năm): auto 6,7 đ.p./năm, fertilizer 4,4, beer 3,0, sugar 2,7, plastic 2,6, textile 2,5; median ~1,5. Bias excess 6T 0,1-3,4 đ.p. về phía ngành.",
+  "fix": "E_net và nhãn rel/p_rel tính bằng NAV giá cả hai phía; TR chỉ cho R_net tuyệt đối/MAE; ghi cơ sở trong method.labels; rebuild 28 output.",
+  "auto_fixable": true
+ },
+ {
+  "id": "Q-02",
+  "severity": "P1",
+  "kind": "BUG",
+  "location": "scripts/sector_cycle_build.py:549; assets/sector-cycle.js:578",
+  "problem": "Rổ chu kỳ (basket, weekly_prices, events A/B, early_vs_wait) dựng từ adClose (đã cộng cổ tức) nhưng so với VN-Index giá; UI ghi \"price return\".",
+  "evidence": "Dòng 549 ưu tiên row[2] (adClose). build_valuation_bt_input.py: RA-RC khớp cổ tức; steel cash_dividend_events_applied=8. sector_cycle_research dùng price-return đúng nên hai khối cùng tab không so được. Bias cùng bậc Q-01.",
+  "fix": "Dựng rổ từ close điều chỉnh tách/thưởng không cổ tức (cr.build_basket basis price) hoặc đổi nhãn và bỏ chữ vượt VN-Index.",
+  "auto_fixable": false
+ },
+ {
+  "id": "Q-03",
+  "severity": "P1",
+  "kind": "BUG",
+  "location": "scripts/valuation_backtest.py:1480-1491; scripts/valuation_cycle_join.py:486; scripts/run_valuation_backtest.py:25-29",
+  "problem": "series.cycle chỉ được gắn sau khi build_output (trong đó build_models2) đã chạy, nên các mô hình có pha chu kỳ không bao giờ được fit.",
+  "evidence": "28/28 M-RSVC insufficient \"thiếu dữ liệu: cycle\". cycle_dummies(steel.json hoàn chỉnh) trả 4 dummy, 89 tháng hợp lệ. Kiểm định chu kỳ có thêm giá trị sau RS+valuation (SPEC 9,13) chưa chạy.",
+  "fix": "Gắn series.cycle (vcj.attach phần nhãn) trước hook models2, hoặc chạy lại build_models2 sau attach.",
+  "auto_fixable": true
+ },
+ {
+  "id": "Q-04",
+  "severity": "P1",
+  "kind": "METHOD_GAP",
+  "location": "scripts/sector_cycle_research.py:81-101,37; scripts/sector_cycle_build.py:371,339; scripts/valuation_backtest.py:469",
+  "problem": "p/CI trên quan sát chồng lấn quá lạc quan: HAC p chuẩn lag h-1, bootstrap khối=h, hac_t n-2 df; Holm chỉ trong họ nhỏ; alpha 0,10.",
+  "evidence": "Mô phỏng H0 (hàm thật repo): hac_mean bác bỏ 27,8/32,8/27,7/20,6/44,4% (n=12h3,18h6,24h6,36h6,24h12); block_bootstrap_ci 36,8/24,8/17,0% (n=18,24,36 h6); stationary_bootstrap block=h N=37,60,100 h6: 27,6/17,6/16,0%, N=37 h12 41,4%; hac_t n=16,24,27: 16/11/13% (best-of-7 x7: 23-35%). Data: phase_backtest EW 6 supported+13 contrary/891 ô; validation chu kỳ 90 supported, 9 có p_adj 0,01-0,05, 6 sens_robust=false.",
+  "fix": "Khối >= 2-3h hoặc hoán vị theo khối/cửa sổ không chồng lấn; t(n_eff-1) hoặc fixed-b; mở rộng họ Holm qua view/dim; alpha thống nhất 0,05; tạm gọi \"gợi ý\" thay \"supported\".",
+  "auto_fixable": false
+ },
+ {
+  "id": "Q-05",
+  "severity": "P1",
+  "kind": "METHOD_GAP",
+  "location": "scripts/sector_cycle_research.py:342-345",
+  "problem": "walk_forward gắn supported chỉ khi mean_excess_long>0 và > not_long (>=12 quan sát), không CI/p/phí.",
+  "evidence": "37/264 ô EW supported (13/264 liq). bank/all/phase h6 n_test 73 +5,1 đ.p.; auto h1 n_test 33 +0,5 đ.p. (not_long -1,1); bank/all/regime h1 +0,4 đ.p.",
+  "fix": "Bắt buộc CI khối và trừ cost_roundtrip, hoặc đổi nhãn \"dấu dương, chưa kiểm định\".",
+  "auto_fixable": false
+ },
+ {
+  "id": "Q-06",
+  "severity": "P1",
+  "kind": "METHOD_GAP",
+  "location": "scripts/valuation_backtest.py:30,39-104 (SECTOR_PROFILES)",
+  "problem": "Hồ sơ chỉ số chính ghi \"KHÔNG chọn theo kết quả backtest\" nhưng primary_reason trích kết quả (Spearman, đảo chiều tín hiệu); hồ sơ đăng ký 10/12 sau output 09/12; họ Holm không gồm việc chọn giữa pe/pb/pe_norm/pb_resid.",
+  "evidence": "sugar (dòng 54) Spearman P/B -0,36 P/E -0,10; construction P/B -0,61; steel Spearman P/E dương; seafood Spearman P/E dương sai chiều; livestock tín hiệu P/E đảo chiều; textile rho 0,023; ship H4 10/10; agri Spearman 0,185.",
+  "fix": "Thêm cờ primary_informed_by_outcomes, ghi họ kiểm định thực (4 chỉ số) hoặc để các ngành đó tối đa descriptive; sửa câu \"không chọn theo kết quả\".",
+  "auto_fixable": false
+ },
+ {
+  "id": "Q-07",
+  "severity": "P1",
+  "kind": "METHOD_GAP",
+  "location": "scripts/valuation_survivorship_audit.py:28 (SYSTEMATIC={power}); data/valuation-backtest/input/*.json",
+  "problem": "Rổ = danh sách mã hiện tại; chỉ Điện rà mã hủy niêm yết có hệ thống; các ngành khác chỉ rà thủ công.",
+  "evidence": "KNOWN_GAPS: FLC, ROS (re/construction), HVG (seafood) OTC không trong rổ. n_const<5: dairy 37/109 tháng, livestock 98/109, chloralkali 109/109 (3 mã). Hướng thiên lệch: nâng lợi suất lịch sử ngành.",
+  "fix": "Hiển thị limitation mọi ngành; bổ sung mã hủy niêm yết khi có nguồn; không nâng hạng bằng chứng.",
+  "auto_fixable": false
+ },
+ {
+  "id": "Q-08",
+  "severity": "P2",
+  "kind": "BUG",
+  "location": "scripts/valuation_backtest.py:1461-1465",
+  "problem": "sample_attrition lấy oos_n/train_n từ oos.model legacy nên mâu thuẫn models2.",
+  "evidence": "steel: sample_attrition.oos_points_unique=0, split 0/0/0; models2.n_forecast_points_unique=58, test_dates 2021-09-30..2026-06-30. Toàn bộ 28 output oos_points_unique=0 trừ _wi.",
+  "fix": "Tính split.test/oos_points_unique/validation từ models2 sau hook.",
+  "auto_fixable": true
+ },
+ {
+  "id": "Q-09",
+  "severity": "P2",
+  "kind": "METHOD_GAP",
+  "location": "scripts/valuation_backtest.py:1582; assets/valuation-backtest.js:320-325",
+  "problem": "Khối legacy oos.model ẩn mô hình thua baseline (show = Brier và logloss tốt hơn), trái SPEC mục 9; khối models M0-M5 vô dụng.",
+  "evidence": "Cùng file: models.M2 \"mẫu test chung 0 < 24\" ở 28/28 output. models2 đã hiển thị đủ (JS:689).",
+  "fix": "Bỏ điều kiện show hoặc hiện số kèm nhãn thua M0; ẩn khối models cũ.",
+  "auto_fixable": true
+ },
+ {
+  "id": "Q-10",
+  "severity": "P2",
+  "kind": "BUG",
+  "location": "assets/valuation-backtest.js:130,168-186 (tooltip dòng 182)",
+  "problem": "Tô màu vùng rẻ/đắt (fav/risk) và nhãn \"đã kiểm chứng\" không gắn evValidated(); trái SPEC mục 3.",
+  "evidence": "Hiện chưa lộ: 0 tháng fav/risk trong series.zone[chính] của 28 output.",
+  "fix": "Khi !evValidated(): tô xám trung tính, đổi tooltip thành \"vùng mô tả\".",
+  "auto_fixable": true
+ },
+ {
+  "id": "Q-11",
+  "severity": "P2",
+  "kind": "METHOD_GAP",
+  "location": "scripts/build_sector_intel.py:1197-1208,1714,963-1008",
+  "problem": "Excess dạng tỷ số (a/b)/(c/d)-1 trái SPEC mục 5; adClose gọi price-return; P/E,P/B điều hòa EW chỉ mã dương khác engine ngành (Σ vốn hóa/Σ LNST gồm mã lỗ); trọng số điểm đặt sau khi xem dữ liệu, OOS chỉ chia mẫu.",
+  "evidence": "n_neg_earn>0 ở agri 98/109 tháng, steel 74, telecom 66 (input). Cùng ngành có hai P/E khác nhau.",
+  "fix": "Dùng hiệu điểm %; đổi nhãn adClose; thống nhất cách tính P/E hoặc ghi rõ khác biệt.",
+  "auto_fixable": false
+ },
+ {
+  "id": "Q-12",
+  "severity": "P2",
+  "kind": "METHOD_GAP",
+  "location": "scripts/cycle_adapters.py:183-192; scripts/valuation_backtest.py:328-352; scripts/valuation_factors.py:lag_sensitivity; scripts/build_sector_intel.py:130",
+  "problem": "4 định nghĩa percentile khác pit_stats (SPEC mục 6): gồm t, đếm <= không mid-rank, expanding/min_obs lỏng.",
+  "evidence": "pit_stats đã chạy thử: đúng (100 khi lớn nhất, N/A khi thiếu 1/60, 50 khi hòa).",
+  "fix": "Dùng pit_stats cho mọi chỉ số ghi \"percentile PIT\"; ghi nhãn các cái còn lại.",
+  "auto_fixable": false
+ },
+ {
+  "id": "Q-13",
+  "severity": "P2",
+  "kind": "METHOD_GAP",
+  "location": "scripts/update_valuation.py:104-115; assets/peer-valuation.js (pegap/pbgap)",
+  "problem": "median5 bỏ giá trị <=0, dùng P/E hãng không PIT; so P/E hiện tại với trung vị này ở ngành chu kỳ gây bẫy giá trị.",
+  "evidence": "pit_check: mẫu số P/E hãng đổi bậc đúng cuối quý 49-60%. Chỉ OIL_FIN/RE_FIN có ghi chú đỉnh lợi nhuận; PORT/SUGAR/DAIRY/BEER có cột pegap không ghi chú.",
+  "fix": "Thêm limitation cho pegap; cạnh đó hiển thị pe_norm ở ngành chu kỳ.",
+  "auto_fixable": false
+ },
+ {
+  "id": "Q-14",
+  "severity": "P2",
+  "kind": "METHOD_GAP",
+  "location": "scripts/build_valuation_bt_input.py:204-251 (aggregate_valuation)",
+  "problem": "Tháng coverage thấp vẫn có P/E,P/B và nuôi cửa sổ percentile 60T.",
+  "evidence": "coverage min: livestock 0,22 (2019-12), rubber 0,24 (17 tháng), kcn 0,36, re 0,48, agri 0,52 (17 tháng). Chu kỳ dùng fin_cov 0,70.",
+  "fix": "P/E,P/B = N/A khi coverage < 0,7.",
+  "auto_fixable": true
+ },
+ {
+  "id": "Q-15",
+  "severity": "P2",
+  "kind": "METHOD_GAP",
+  "location": "scripts/valuation_backtest.py:885-903; scripts/cycle_engine.py:path_stats,early_vs_wait",
+  "problem": "Sharpe/Sortino Rf=0, tiền mặt 0%; event study chu kỳ A/B không trừ phí giao dịch.",
+  "evidence": "phase_backtest có cost_roundtrip, events A/B không. Spread/impact là proxy theo GTGD (cr.COSTS), chưa đo.",
+  "fix": "Ghi nhãn \"gộp phí\" cho event study; thêm Rf (lãi suất tiền gửi) vào Sharpe.",
+  "auto_fixable": false
+ },
+ {
+  "id": "Q-16",
+  "severity": "P2",
+  "kind": "METHOD_GAP",
+  "location": "data/valuation-backtest/rs.json; scripts/valuation_policy.py:5-9; scripts/valuation_rs.py",
+  "problem": "Lệch SPEC: có residual momentum (SPEC 8 cấm đợt này); policy thay tercile liên ngành bằng RS riêng > trung vị lịch sử; RS universe 24 ngành mã trùng, rổ 2-5 mã.",
+  "evidence": "ic_resid 6T mean 0,0054 CI [-0,150, 0,128] n 71. IC 6T mean -0,0457 CI [-0,149, 0,065] n 90 (chồng lấn). Policy episode hoàn tất tối đa 5; 17/28 ngành <=1.",
+  "fix": "Ghi rõ là mở rộng ngoài SPEC; giữ nhãn exploratory_retro; không dùng IC resid làm bằng chứng.",
+  "auto_fixable": false
+ },
+ {
+  "id": "Q-17",
+  "severity": "P2",
+  "kind": "METHOD_GAP",
+  "location": "scripts/valuation_backtest.py:558-566",
+  "problem": "oos_ok chỉ so dấu lift_rel giữa hai nửa mẫu (cùng bucket chọn trên toàn mẫu) nhưng gọi OOS và là điều kiện validated.",
+  "evidence": "0 hàng validated trong 28 output; UI cap() chặn ở indicative.",
+  "fix": "Đổi tên half_consistent; không dùng làm OOS.",
+  "auto_fixable": true
+ },
+ {
+  "id": "Q-18",
+  "severity": "P2",
+  "kind": "METHOD_GAP",
+  "location": "scripts/valuation_factors.py:176-188",
+  "problem": "factors_from_ratios (nguồn Wi) bỏ năm lỗ khi dựng E trung bình pe_norm, khác norm_earnings_agg (gồm số âm): pe_norm thấp giả. PE_NM_MAX=200 tùy ý.",
+  "evidence": "Ảnh hưởng 4 output *_wi (pit_grade 3, descriptive).",
+  "fix": "Gồm E âm hoặc ghi limitation; nêu cơ sở ngưỡng N/M.",
+  "auto_fixable": false
+ },
+ {
+  "id": "Q-19",
+  "severity": "P2",
+  "kind": "METHOD_GAP",
+  "location": "data/valuation-backtest/*.json sample_attrition.labels_done",
+  "problem": "Chỉ số chính chọn theo lý do kinh tế nhưng mẫu nhãn 6T rất nhỏ.",
+  "evidence": "labels_done[6]: agri(pb_resid) 6, fertilizer 10, livestock 18, telecom 23, beer/pharma/retail/chloralkali 34, đa số 37, _wi 78-82; nonoverlap 6T steel 7. Hiển thị xám có n là đúng.",
+  "fix": "Giữ hiển thị; không đề xuất đổi.",
+  "auto_fixable": false
+ },
+ {
+  "id": "OK-1",
+  "severity": "OK",
+  "kind": "OK",
+  "location": "scripts/valuation_backtest.py:298-318",
+  "problem": "Percentile PIT 60 tháng lịch đúng SPEC mục 6.",
+  "evidence": "Chạy thử: 100 khi V_t lớn nhất, N/A khi thiếu 1/60 giá trị, 50 khi toàn hòa.",
+  "fix": "",
+  "auto_fixable": false
+ },
+ {
+  "id": "OK-2",
+  "severity": "OK",
+  "kind": "OK",
+  "location": "data/cycle/*.json; scripts/sector_cycle_build.py",
+  "problem": "known/ngày công bố nhất quán, vào lệnh sau known.",
+  "evidence": "0 dòng op/fin có known trước hết kỳ; ngoại lệ chỉ ngày giao dịch cuối tháng ở 8 chỉ báo hàng hóa.",
+  "fix": "",
+  "auto_fixable": false
+ },
+ {
+  "id": "OK-3",
+  "severity": "OK",
+  "kind": "OK",
+  "location": "scripts/valuation_backtest.py:1472-1476",
+  "problem": "Vai trò đa kiểm định Holm/BH/Reality Check và nhãn chẩn đoán đúng SPEC mục 12.",
+  "evidence": "",
+  "fix": "",
+  "auto_fixable": false
+ },
+ {
+  "id": "OK-4",
+  "severity": "OK",
+  "kind": "OK",
+  "location": "scripts/valuation_backtest.py:1068; scripts/cycle_engine.py:119-155",
+  "problem": "Covid giữ trong kết quả chính; deadband MAD expanding chỉ quá khứ.",
+  "evidence": "sensitivity.no_covid chỉ độ nhạy.",
+  "fix": "",
+  "auto_fixable": false
+ },
+ {
+  "id": "OK-5",
+  "severity": "OK",
+  "kind": "OK",
+  "location": "data/valuation-backtest/*.json",
+  "problem": "Xử lý P/E N/M, tập trung mã và hạng bằng chứng thận trọng.",
+  "evidence": "aviation P/E N/M 38/109 tháng, percentile P/E 0 tháng; steel 9; telecom 5; 28/28 ladder insufficient/descriptive; 0 validated.",
+  "fix": "",
+  "auto_fixable": false
+ }
+]

@@ -1,0 +1,485 @@
+{
+ "schema": "indicator-mapping/1",
+ "pharma": {
+  "page": "Duoc",
+  "indicators": [
+   {
+    "cycle_indicator": "iip_pharma_yoy",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "pm-duoc-m-131",
+    "source_block_id": "duoc-m-131",
+    "tab": "mt2",
+    "sub": "of-mt2-all",
+    "dynamic": true,
+    "alt_source_chart_ids": [
+     "duoc-p-iip-host"
+    ],
+    "dataset_id": "data/pharma/market/nso.json#iip_pharma (duoc-m-131) ; data/pharma-production.json#series.iip_yoy (duoc-p-iip)",
+    "transformation": "level ; chart gốc và chu kỳ cùng dùng yoy tháng (%); chuỗi điều khiển g3 dựng từ chỉ số liên hoàn (2018 = 100) của chính chuỗi này",
+    "freq": "M",
+    "known_lag_days": 7,
+    "expected_sign": 1,
+    "role": "coincident",
+    "status": "actual",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "sản lượng sản xuất thuốc toàn quốc -> doanh thu rổ 6 mã sản xuất (giá bị quản lý nên kênh qua khối lượng)"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 1,
+      "corr": 0.1946,
+      "n": 27,
+      "ci95": [
+       -0.1712,
+       0.5793
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=iip_pharma_yoy,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 1,
+      "corr": 0.1797,
+      "n": 27,
+      "ci95": [
+       -0.0773,
+       0.4901
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=iip_pharma_yoy,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": 0.0963,
+      "n": 27,
+      "ci95": [
+       -0.3176,
+       0.3147
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=iip_pharma_yoy,view=all,target=gm_chg]"
+     }
+    ],
+    "match_status": "Khớp 95/95 tháng với duoc-m-131; duoc-p-iip lệch 2026-10 (43,30 vs 49,63)",
+    "rationale": "Đồng thời với sản lượng; yoy tháng nhiễu Tết, Covid và hiệu ứng nền.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/pharma.py",
+      "note": "CONFIG.indicators[iip_pharma_yoy]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Duoc.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "2026-10: 43,30 (WiData bảng 38, duoc-p-iip) so 49,63 (NSO, duoc-m-131, chu kỳ) - CONFLICT chưa có căn cứ chọn, giữ nguyên cả hai",
+     "2026-10 +49,6% chủ yếu do nền 2025-10 = -19,2% (không phải tăng tốc thật)",
+     "NSO yoy là bản đã hiệu chỉnh, không có vintage"
+    ]
+   },
+   {
+    "cycle_indicator": "import_api_usd",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "duoc-p-api-host",
+    "source_block_id": "duoc-p-api",
+    "tab": "mt2",
+    "sub": "of-mt2-mfg",
+    "dynamic": true,
+    "alt_source_chart_ids": [
+     "pm-duoc-m-142"
+    ],
+    "dataset_id": "data/pharma-production.json#series.import_api (duoc-p-api) ; data/pharma/market/customs-import.json#import_api (duoc-m-142)",
+    "transformation": "yoy3m ; chart gốc là kim ngạch triệu USD theo tháng, chu kỳ tính yoy 3 tháng của cùng kim ngạch",
+    "freq": "M",
+    "known_lag_days": 15,
+    "expected_sign": 1,
+    "role": "leading",
+    "status": "actual",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "đặt hàng nguyên liệu (giả thuyết dẫn 1-3 tháng) -> sản lượng -> doanh thu; là kim ngạch nên gồm cả giá và tỷ giá"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 6,
+      "corr": 0.2178,
+      "n": 27,
+      "ci95": [
+       -0.161,
+       0.5232
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=import_api_usd,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 3,
+      "corr": 0.3617,
+      "n": 27,
+      "ci95": [
+       -0.2021,
+       0.7858
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=import_api_usd,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": 0.2399,
+      "n": 27,
+      "ci95": [
+       -0.1315,
+       0.4651
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=import_api_usd,view=all,target=gm_chg]"
+     }
+    ],
+    "match_status": "Khớp duoc-p-api 106/106; duoc-m-142 lệch 27/94 tháng",
+    "rationale": "Nhãn leading chỉ là giả thuyết, KHÔNG được kiểm định ủng hộ.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/pharma.py",
+      "note": "CONFIG.indicators[import_api_usd]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Duoc.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Nhãn leading không được dữ liệu ủng hộ: 0/17 cặp supported; corr(yoy3m nhập API, g3 IIP) lag 1/2/3 xấp xỉ -0,05/-0,07/-0,07",
+     "Lag tốt nhất của doanh thu = 6 chạm biên khoảng thử [0,6]",
+     "Kim ngạch, không phải đơn giá API",
+     "duoc-m-142 lệch duoc-p-api 27/94 tháng (hai vintage Hải quan) - CONFLICT giữ nguyên"
+    ]
+   },
+   {
+    "cycle_indicator": "import_api_china_share",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "duoc-p-origin-host",
+    "source_block_id": "duoc-p-origin",
+    "tab": "mt2",
+    "sub": "of-mt2-mfg",
+    "dynamic": true,
+    "alt_source_chart_ids": [],
+    "dataset_id": "data/pharma-production.json#series.import_api_by_country (duoc-p-origin, chế độ Tỷ trọng)",
+    "transformation": "level ; cùng chuỗi tỷ trọng Trung Quốc, không biến đổi",
+    "freq": "M",
+    "known_lag_days": 15,
+    "expected_sign": -1,
+    "role": "leading",
+    "status": "proxy",
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "tập trung nguồn cung Trung Quốc cao -> rủi ro giá và chuỗi cung ứng -> nén biên/LNST"
+    },
+    "backtest": [
+     {
+      "target": "npat_yoy",
+      "lag_m": 0,
+      "corr": -0.2057,
+      "n": 27,
+      "ci95": [
+       -0.439,
+       0.0913
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=import_api_china_share,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 6,
+      "corr": -0.0172,
+      "n": 27,
+      "ci95": [
+       -0.2231,
+       0.2664
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=import_api_china_share,view=all,target=gm_chg]"
+     }
+    ],
+    "match_status": "Khớp 105/105",
+    "rationale": "Proxy rủi ro tập trung nguồn cung; không có chuỗi đơn giá API.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/pharma.py",
+      "note": "CONFIG.indicators[import_api_china_share]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Duoc.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Mẫu 27 quý, không cặp nào supported",
+     "Tháng \"khác\" <= 1 triệu USD bị loại (nghi lỗi trừ)"
+    ]
+   },
+   {
+    "cycle_indicator": "import_drugs_usd",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "pm-duoc-m-141",
+    "source_block_id": "duoc-m-141",
+    "tab": "mt2",
+    "sub": "of-mt2-all",
+    "dynamic": true,
+    "alt_source_chart_ids": [
+     "duoc-p-drugs-host"
+    ],
+    "dataset_id": "data/pharma/market/customs-import.json#import_drugs (duoc-m-141) ; data/pharma-production.json#series.import_drugs (duoc-p-drugs)",
+    "transformation": "yoy3m ; chart gốc là kim ngạch triệu USD, chu kỳ tính yoy 3 tháng",
+    "freq": "M",
+    "known_lag_days": 15,
+    "expected_sign": -1,
+    "role": "coincident",
+    "status": "actual",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "thuốc ngoại (nhóm 1-2, kênh ETC) cạnh tranh thuốc nội -> doanh thu nhà sản xuất nội"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 0,
+      "corr": -0.557,
+      "n": 25,
+      "ci95": [
+       -0.7864,
+       -0.1897
+      ],
+      "p_adj": 0.05866,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=import_drugs_usd,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 0,
+      "corr": -0.479,
+      "n": 25,
+      "ci95": [
+       -0.6402,
+       -0.3369
+      ],
+      "p_adj": 0.10257,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=import_drugs_usd,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": -0.0023,
+      "n": 25,
+      "ci95": [
+       -0.3928,
+       0.4002
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=import_drugs_usd,view=all,target=gm_chg]"
+     }
+    ],
+    "match_status": "Khớp duoc-m-141; duoc-p-drugs lệch 3 tháng",
+    "rationale": "Chiều tác động giả thuyết; corr âm nhưng p_adj 0,059 (không qua ngưỡng 0,05).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/pharma.py",
+      "note": "CONFIG.indicators[import_drugs_usd]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Duoc.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "p_adj 0,059 với doanh thu (weak, gần ngưỡng); n = 25",
+     "duoc-p-drugs lệch nhỏ 3 tháng (2026-07 367,98 vs 367,80) - CONFLICT giữ nguyên"
+    ]
+   },
+   {
+    "cycle_indicator": "cpi_health_yoy",
+    "industry_driver": "d_price",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "pm-duoc-m-151",
+    "source_block_id": "duoc-m-151",
+    "tab": "mt2",
+    "sub": "of-mt2-all",
+    "dynamic": true,
+    "alt_source_chart_ids": [],
+    "dataset_id": "data/pharma/market/nso.json#cpi_health_yoy",
+    "transformation": "level ; cùng yoy NSO, không biến đổi (chart gốc là hàng bản đồ nhiệt)",
+    "freq": "M",
+    "known_lag_days": 7,
+    "expected_sign": 1,
+    "role": "coincident",
+    "status": "proxy",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "giá bán lẻ nhóm y tế (proxy) -> doanh thu; thực tế giá thuốc bị quản lý"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 0,
+      "corr": 0.0596,
+      "n": 26,
+      "ci95": [
+       -0.2694,
+       0.5186
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=cpi_health_yoy,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 3,
+      "corr": -0.0111,
+      "n": 26,
+      "ci95": [
+       -0.4875,
+       0.4289
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=cpi_health_yoy,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 3,
+      "corr": -0.008,
+      "n": 26,
+      "ci95": [
+       -0.4672,
+       0.3371
+      ],
+      "p_adj": 1.0,
+      "verdict": "weak",
+      "ref": "validation.items[indicator=cpi_health_yoy,view=all,target=gm_chg]"
+     }
+    ],
+    "match_status": "Khớp 93/93",
+    "rationale": "Proxy yếu của giá bán; gồm cả giá dịch vụ khám chữa bệnh.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/pharma.py",
+      "note": "CONFIG.indicators[cpi_health_yoy]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Duoc.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "Bước nhảy 5,32% (2024-12) -> 14,14% (2025-01) do biểu giá dịch vụ y tế/đổi kỳ gốc, không phải giá thuốc (đã gắn cờ trong chu kỳ)",
+     "Hướng sai ở 2/3 cặp kiểm định (npat -0,011, gm -0,008)",
+     "Không có chart đường riêng; chỉ ô nhiệt, màu bão hòa ở 40%"
+    ]
+   },
+   {
+    "cycle_indicator": "bhyt_kcb_visits_yoy",
+    "industry_driver": "d_econ",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": "duoc-s-504",
+    "tab": "mt2",
+    "sub": "of-mt2-social",
+    "dynamic": true,
+    "alt_source_chart_ids": [
+     "duoc-s-504"
+    ],
+    "dataset_id": "data/pharma/social/*.json (duoc-s-504, BHXH/Bộ Tài chính) ; data/raw/cycle/pharma/series/bhyt_kcb_visits_ytd.json",
+    "transformation": "yoy lũy kế cùng mốc ; chart gốc vẽ số lượt (triệu), chu kỳ tính yoy giữa hai mốc cùng kỳ",
+    "freq": "M",
+    "known_lag_days": 15,
+    "expected_sign": 1,
+    "role": "coincident",
+    "status": "partial",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "lượt khám BHYT -> cầu thuốc kê đơn tại bệnh viện (ETC) -> doanh thu"
+    },
+    "backtest": [
+     {
+      "target": "revenue_yoy",
+      "lag_m": 0,
+      "corr": 0.6199,
+      "n": 5,
+      "ci95": null,
+      "p_adj": null,
+      "verdict": "insufficient",
+      "ref": "validation.items[indicator=bhyt_kcb_visits_yoy,view=all,target=revenue_yoy]"
+     },
+     {
+      "target": "npat_yoy",
+      "lag_m": 3,
+      "corr": 0.1136,
+      "n": 4,
+      "ci95": null,
+      "p_adj": null,
+      "verdict": "insufficient",
+      "ref": "validation.items[indicator=bhyt_kcb_visits_yoy,view=all,target=npat_yoy]"
+     },
+     {
+      "target": "gm_chg",
+      "lag_m": 0,
+      "corr": -0.3742,
+      "n": 5,
+      "ci95": null,
+      "p_adj": null,
+      "verdict": "insufficient",
+      "ref": "validation.items[indicator=bhyt_kcb_visits_yoy,view=all,target=gm_chg]"
+     }
+    ],
+    "match_status": "Số khớp (4,02%, 5,17%); chart không hiển thị yoy",
+    "rationale": "Chỉ để tham khảo: n = 4-5 điểm so sánh, insufficient.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/pharma.py",
+      "note": "CONFIG.indicators[bhyt_kcb_visits_yoy]"
+     },
+     {
+      "type": "audit",
+      "ref": "research-audit/sectors/Duoc.audit.json#indicator_mapping"
+     }
+    ],
+    "limitations": [
+     "8 điểm/30 tháng; một số số \"trên/hơn\" (cận dưới) và sơ bộ",
+     "Điểm 2026-11 lấy số Bộ Tài chính (187,001) khác cơ quan với số BHXH (177,8)",
+     "Chart gốc không hiển thị yoy cùng mốc"
+    ]
+   }
+  ]
+ }
+}

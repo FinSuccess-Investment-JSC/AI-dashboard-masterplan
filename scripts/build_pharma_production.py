@@ -57,6 +57,13 @@ SERIES = {
                     source='Cục Thống kê (NSO), qua WiData (bảng 38)', url='https://www.nso.gov.vn/', pub='2026-12-03', fallback=None,
                     method='Tốc độ tăng chỉ số sản xuất công nghiệp lũy kế từ đầu năm so cùng kỳ năm trước.'),
 }
+# Quy tắc nguồn (DECISIONS mục 3): bản cơ quan phát hành công bố trực tiếp (NSO, Hải quan; data/pharma-public-data.json) thắng bản WiData.
+# Tháng bản public chưa có thì giữ số WiData; bản WiData giữ nguyên trong data/raw/wi làm đối chiếu.
+PUBLIC_WINS = {'import_api': 'import_api', 'import_drugs': 'import_drugs', 'iip_yoy': 'iip_pharma', 'iip_ytd': 'iip_pharma_ytd'}
+PUBLIC_SRC = {'import_api': 'Cục Hải quan (số liệu thống kê xuất nhập khẩu hằng tháng); tháng bản công bố chưa có lấy từ WiData (bảng 63)',
+              'import_drugs': 'Cục Hải quan (số liệu thống kê xuất nhập khẩu hằng tháng); tháng bản công bố chưa có lấy từ WiData (bảng 63)',
+              'iip_yoy': 'Cục Thống kê (NSO), biểu số liệu kinh tế - xã hội hằng tháng; tháng biểu chưa có lấy từ WiData (bảng 38)',
+              'iip_ytd': 'Cục Thống kê (NSO), biểu số liệu kinh tế - xã hội hằng tháng; tháng biểu chưa có lấy từ WiData (bảng 38)'}
 BLOCKS = {92771: 'production_trade', 97234: 'production_trade', 98833: 'production_trade', 202948: 'production_iip_ytd',
           92777: 'production_recent', 202911: 'production_recent'}
 
@@ -87,6 +94,12 @@ def main():
         if s['fallback']:
             for r in public[s['fallback']]['records']:
                 recs.setdefault(r['date'][:10], r['value'])
+        pub_src = None
+        if sid in PUBLIC_WINS:
+            for r in public[PUBLIC_WINS[sid]]['records']:
+                if isinstance(r.get('value'), (int, float)):
+                    recs[r['date'][:10]] = r['value']
+            pub_src = PUBLIC_SRC[sid]
         if not recs:
             print('thiếu dữ liệu:', sid)
             continue
@@ -95,7 +108,7 @@ def main():
         series[sid] = {
             'series_id': sid, 'indicator_id': s['ind'], 'name': s['name'], 'unit': s['unit'], 'frequency': 'monthly',
             'coverage': {'from': dates[0], 'to': dates[-1], 'points': len(dates)},
-            'source': s['source'], 'source_url': s['url'], 'via': WIDATA, 'publication_date': s['pub'],
+            'source': pub_src or s['source'], 'source_url': s['url'], 'via': WIDATA, 'publication_date': s['pub'],
             'last_checked': (captured[:4] + '-' + captured[4:6] + '-' + captured[6:8]) if len(captured) >= 8 else today,
             'methodology': s['method'], 'data_status': 'actual',
             'records': [[d, round(recs[d], 6)] for d in dates]}
@@ -111,9 +124,9 @@ def main():
     origin = {'series_id': 'import_api_by_origin', 'name': 'Nhập khẩu nguyên phụ liệu dược phẩm theo nước xuất xứ', 'unit': 'triệu USD',
               'frequency': 'monthly', 'columns': ['date', 'china', 'india', 'other'],
               'coverage': {'from': rows[0][0], 'to': rows[-1][0], 'points': len(rows)}, 'skipped_months': skipped,
-              'source': 'Cục Hải quan, qua WiData (bảng 63 và 64)', 'source_url': 'https://www.customs.gov.vn/', 'via': WIDATA,
+              'source': 'Cục Hải quan: tổng nhóm theo bản công bố hằng tháng, Trung Quốc và Ấn Độ qua WiData (bảng 64)', 'source_url': 'https://www.customs.gov.vn/', 'via': WIDATA,
               'publication_date': None, 'last_checked': series['import_api']['last_checked'],
-              'methodology': 'Trung Quốc và Ấn Độ lấy từ bảng nhập khẩu theo nước (64); Khác = tổng nhóm (63) trừ hai nước đã liệt kê, '
+              'methodology': 'Trung Quốc và Ấn Độ lấy từ bảng nhập khẩu theo nước (64, WiData); Khác = tổng nhóm (bản Hải quan công bố, tháng chưa có lấy bảng 63) trừ hai nước đã liệt kê, '
                              'chỉ lấy tháng có đủ ba số và tổng hai nước không vượt tổng nhóm. WiData không có mục gộp EU.',
               'data_status': 'derived', 'records': rows}
     # BCTC quý

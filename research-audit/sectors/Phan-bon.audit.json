@@ -1,0 +1,2766 @@
+{
+ "page": "Phan-bon",
+ "audited_at": "2026-12-11",
+ "worktree": "wt-research-audit (audit chỉ đọc)",
+ "cycle_key": "fertilizer",
+ "tabs": [
+  "mt1 Tổng quan ngành (00 Bản đồ ngành, 01 Năng lực sản xuất)",
+  "mt2 Bức tranh ngành (01 Toàn ngành, 02 Phân đạm urê, 03 Nguồn khí, 04 Phân lân & DAP, 05 NPK & kali)",
+  "mt14 Tài chính ngành (01 Tài chính ngành, 02 Doanh nghiệp niêm yết, 03 Định giá)",
+  "mt7 Chủ đề nóng",
+  "mt15 Chu kỳ ngành (01-06)"
+ ],
+ "charts": [
+  {
+   "id": "pb-00",
+   "tab": "mt1 Tổng quan ngành",
+   "sub_tab": "(đầu tab)",
+   "title": "Bản tin dữ liệu: 4 ô số + đường nhỏ 36 tháng",
+   "series": [
+    "Urê WB",
+    "DAP WB",
+    "TTF",
+    "Sản lượng urê YTD"
+   ],
+   "unit": "USD/tấn; USD/MMBtu; nghìn tấn",
+   "freq": "Tháng",
+   "history": "36 tháng cuối",
+   "derived": "YoY 1 tháng; YTD NSO",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.urea/dap/gas_eu/urea_output",
+   "meaning": "Mặt bằng giá đầu ra, chi phí khí EU và khối lượng nội địa",
+   "investment_question": "Giá và khối lượng đang ở đâu?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:brief"
+  },
+  {
+   "id": "pb-01",
+   "tab": "mt1 Tổng quan ngành",
+   "sub_tab": "00 Bản đồ ngành",
+   "title": "Chuỗi giá trị và vị trí doanh nghiệp niêm yết (FertVC, sơ đồ 4 cột)",
+   "series": [
+    "tỷ trọng doanh thu theo khâu"
+   ],
+   "unit": "tỷ đồng/%",
+   "freq": "Quý (TTM)",
+   "history": "kỳ chốt",
+   "derived": "tỷ trọng DT từ F.data",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin + plants",
+   "meaning": "Cấu trúc ngành và ai nằm ở khâu nào",
+   "investment_question": "Doanh nghiệp nào phơi nhiễm khâu nào?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fert-vc.js"
+  },
+  {
+   "id": "pb-05",
+   "tab": "mt1 Tổng quan ngành",
+   "sub_tab": "00 Bản đồ ngành",
+   "title": "Bản đồ nhà máy và vùng nguyên liệu (Leaflet, lọc sản phẩm/vùng/DN)",
+   "series": [
+    "công suất thiết kế từng nhà máy"
+   ],
+   "unit": "nghìn tấn/năm",
+   "freq": "Tĩnh (tài liệu 2012-2026)",
+   "history": "không chuỗi thời gian",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) plants (data/fertilizer/plants.json, nhập tay có nguồn)",
+   "meaning": "Vị trí và quy mô cung",
+   "investment_question": "Cung tập trung ở đâu, gần nguyên liệu nào?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer-map.js"
+  },
+  {
+   "id": "pb-06",
+   "tab": "mt1 Tổng quan ngành",
+   "sub_tab": "01 Năng lực sản xuất",
+   "title": "Công suất thiết kế theo vùng, màu theo công nghệ",
+   "series": [
+    "công suất theo vùng×công nghệ"
+   ],
+   "unit": "nghìn tấn/năm",
+   "freq": "Tĩnh",
+   "history": "không",
+   "derived": "cộng công suất nhà máy",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) plants",
+   "meaning": "Cấu trúc cung theo vùng",
+   "investment_question": "Cung cố định bao nhiêu, ở đâu?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer-map.js:97"
+  },
+  {
+   "id": "pb-08",
+   "tab": "mt1 Tổng quan ngành",
+   "sub_tab": "01 Năng lực sản xuất",
+   "title": "Công suất urê theo nguyên liệu đầu vào (khí/than)",
+   "series": [
+    "% công suất urê"
+   ],
+   "unit": "%",
+   "freq": "Tĩnh",
+   "history": "không",
+   "derived": "tỷ trọng",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) plants",
+   "meaning": "Phần cung urê gắn với khí vs than",
+   "investment_question": "Ai bị ảnh hưởng bởi giá khí/than?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer-map.js:98"
+  },
+  {
+   "id": "pb-all-21",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "01 Toàn ngành › 02 Cân đối cung cầu",
+   "title": "Nguồn cung nội địa so với nhu cầu biểu kiến (cột chồng + đường)",
+   "series": [
+    "Sản xuất urê+NPK",
+    "Nhập khẩu",
+    "Xuất khẩu (âm)",
+    "Tiêu thụ biểu kiến"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "Tháng/Quý/Năm/YTD",
+   "history": "2019-01 -> 2026-10/11",
+   "derived": "Tiêu thụ = SX(urê+NPK) + NK - XK; chưa trừ tồn kho",
+   "data_source": "urea_output, npk_output (NSO), imp_fert/exp_fert qty (Hải quan) trong data/fertilizer-data.json (window.FERT_DATA)",
+   "meaning": "Cân đối cung-cầu biểu kiến",
+   "investment_question": "Nhu cầu nội địa mở rộng hay thu hẹp; phụ thuộc NK tới đâu?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fert-overview.js:chart21"
+  },
+  {
+   "id": "pb-all-31",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "01 Toàn ngành › 03 Mùa vụ",
+   "title": "Gantt: nhu cầu phân bón phát sinh những tháng nào (gieo cấy, bón lót/thúc, thu hoạch)",
+   "series": [
+    "khung tháng theo vùng/cây/vụ"
+   ],
+   "unit": "tháng",
+   "freq": "Năm",
+   "history": "tiến độ NSO 2019+",
+   "derived": "tháng tăng >=8% tổng vụ; lịch bón theo QĐ 4043 và ICM Tây Nguyên",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) crop_progress + tài liệu kỹ thuật",
+   "meaning": "Thời điểm nhu cầu",
+   "investment_question": "Đỉnh nhu cầu rơi vào quý nào?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fert-overview.js:gantt"
+  },
+  {
+   "id": "pb-all-41",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "01 Toàn ngành › 04 Động lực nhu cầu",
+   "title": "Diện tích thu hoạch 12 nhóm cây (tuyệt đối/cơ cấu/YoY/CAGR)",
+   "series": [
+    "12 nhóm cây"
+   ],
+   "unit": "nghìn ha",
+   "freq": "Năm",
+   "history": "2010-2024",
+   "derived": "YoY, CAGR 5/10 năm",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) extra.fao_area (FAOSTAT)",
+   "meaning": "Nền cầu dài hạn",
+   "investment_question": "Diện tích cây dùng phân đang mở rộng hay thu hẹp?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fert-overview.js:chart41"
+  },
+  {
+   "id": "pb-all-42",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "01 Toàn ngành › 04 Động lực nhu cầu",
+   "title": "Giá nông sản chủ lực (đơn giá XK gạo, cà phê, tiêu, cao su; gạo 5% An Giang)",
+   "series": [
+    "đơn giá XK",
+    "gạo 5% An Giang"
+   ],
+   "unit": "USD/tấn; VND/kg",
+   "freq": "Tháng",
+   "history": "2019-01 -> 2026-11",
+   "derived": "trị giá/lượng; chuẩn hóa 2023=100",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.exp_*, fao_rice5_angiang",
+   "meaning": "Sức mua nông dân (proxy)",
+   "investment_question": "Giá nông sản hỗ trợ hay đè lên cầu phân?",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fert-overview.js:chart42"
+  },
+  {
+   "id": "pb-all-44",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "01 Toàn ngành › 04 Động lực nhu cầu",
+   "title": "Cường độ sử dụng phân bón VN so khu vực (kg dinh dưỡng/ha)",
+   "series": [
+    "VN, TH, ID, CN, IN, PH, MY, BD"
+   ],
+   "unit": "kg/ha",
+   "freq": "Năm",
+   "history": "2000-2024",
+   "derived": "WB trên đất canh tác; FAO trên đất trồng trọt (2 mẫu số khác nhau)",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) extra.wb_fert_ha, fao_fert",
+   "meaning": "Dư địa tăng bình quân đầu ha",
+   "investment_question": "Cầu còn dư địa hay bão hòa?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fert-overview.js:chart44"
+  },
+  {
+   "id": "pb-all-51",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "01 Toàn ngành › 05 Thời tiết",
+   "title": "ENSO: Oceanic Niño Index",
+   "series": [
+    "ONI"
+   ],
+   "unit": "°C",
+   "freq": "Tháng (TB 3 tháng)",
+   "history": "2010 -> 2026",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) extra.noaa_oni",
+   "meaning": "Rủi ro thời tiết mùa vụ",
+   "investment_question": "ENSO ở pha nào?",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fert-overview.js:chart51"
+  },
+  {
+   "id": "pb-all-52",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "01 Toàn ngành › 05 Thời tiết",
+   "title": "Mưa 5 vùng so trung bình 1991-năm trước (ERA5)",
+   "series": [
+    "mưa 5 vùng",
+    "TB",
+    "biên độ"
+   ],
+   "unit": "mm/tháng",
+   "freq": "Tháng",
+   "history": "1991 -> 2026-11 (cửa sổ 2/3/5 năm)",
+   "derived": "TB và min-max cùng tháng",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) extra.rain (Open-Meteo)",
+   "meaning": "Điều kiện canh tác",
+   "investment_question": "Mưa cao/thấp hơn bình thường?",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fert-overview.js:chart52"
+  },
+  {
+   "id": "pb-all-61",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "01 Toàn ngành › 06 Chu kỳ giá",
+   "title": "Mặt bằng giá phân bón thế giới trong chu kỳ (WB Fertilizers Index 2010=100; tab phụ urê/DAP/kali)",
+   "series": [
+    "WB fert_index",
+    "urê",
+    "DAP",
+    "kali"
+   ],
+   "unit": "2010=100; USD/tấn",
+   "freq": "Tháng",
+   "history": "2010-01 -> 2026-11",
+   "derived": "trung vị, P25-P75 toàn chuỗi",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) extra.wb_cmo.series",
+   "meaning": "Vị trí giá trong chu kỳ",
+   "investment_question": "Giá cao hay thấp so với lịch sử?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fert-overview.js:chart61"
+  },
+  {
+   "id": "pb-all-62",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "01 Toàn ngành › 06 Chu kỳ giá",
+   "title": "Giá hiện tại ở phân vị nào (5/10 năm/toàn chuỗi)",
+   "series": [
+    "index",
+    "urê",
+    "DAP",
+    "kali"
+   ],
+   "unit": "phân vị",
+   "freq": "Tháng",
+   "history": "5y/10y/2010+",
+   "derived": "phân vị, P25/P75",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) extra.wb_cmo.series",
+   "meaning": "Thước đo cao/thấp",
+   "investment_question": "Giá đang đắt hay rẻ so với lịch sử?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fert-overview.js:chart62"
+  },
+  {
+   "id": "pb-all-63a",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "01 Toàn ngành › 06 Chu kỳ giá",
+   "title": "Xuất khẩu phân bón của Trung Quốc (HS31)",
+   "series": [
+    "trị giá XK"
+   ],
+   "unit": "triệu USD",
+   "freq": "Tháng",
+   "history": "2019-01 -> 2024-12 (Comtrade dừng)",
+   "derived": "MA12, YTD",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) comtrade.series.cn_exp",
+   "meaning": "Cung biên thế giới",
+   "investment_question": "Trung Quốc mở hay siết xuất khẩu?",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fert-overview.js:tradeChart"
+  },
+  {
+   "id": "pb-all-63b",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "01 Toàn ngành › 06 Chu kỳ giá",
+   "title": "Nhập khẩu phân bón của Ấn Độ (HS31)",
+   "series": [
+    "trị giá NK"
+   ],
+   "unit": "triệu USD",
+   "freq": "Tháng",
+   "history": "2019 -> ~2026-08",
+   "derived": "MA12, YTD",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) comtrade.series.in_imp",
+   "meaning": "Cầu biên thế giới",
+   "investment_question": "Cầu nhập lớn nhất mạnh hay yếu?",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fert-overview.js:tradeChart"
+  },
+  {
+   "id": "pb-all-64",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "01 Toàn ngành › 06 Chu kỳ giá",
+   "title": "Dòng thương mại phân bón VN: lượng, kim ngạch, đơn giá",
+   "series": [
+    "NK",
+    "XK"
+   ],
+   "unit": "nghìn tấn; triệu USD; USD/tấn",
+   "freq": "Tháng",
+   "history": "2019-01 -> 2026-11 (tháng cuối sơ bộ)",
+   "derived": "đơn giá = trị giá/lượng",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.imp_fert/exp_fert",
+   "meaning": "Cân bằng thương mại",
+   "investment_question": "Dòng chảy đổi chiều?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fert-overview.js:chart64"
+  },
+  {
+   "id": "pb-u-chain",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê)",
+   "title": "Chuỗi giá trị sản xuất urê (sơ đồ)",
+   "series": [
+    "khí/than -> NH3 -> urê"
+   ],
+   "unit": "-",
+   "freq": "Tĩnh",
+   "history": "-",
+   "derived": "-",
+   "data_source": "tài liệu DN",
+   "meaning": "Cấu trúc công nghệ",
+   "investment_question": "Ai dùng khí/than?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer-chains.js"
+  },
+  {
+   "id": "pb-u-gas-t",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Đầu vào",
+   "title": "Giá khí tự nhiên theo khu vực (bản twin)",
+   "series": [
+    "TTF",
+    "LNG Nhật",
+    "Henry Hub"
+   ],
+   "unit": "USD/MMBtu",
+   "freq": "Tháng",
+   "history": "2019-01 -> 2026-11",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.gas_*",
+   "meaning": "Chi phí khí tham chiếu quốc tế",
+   "investment_question": "Chi phí biên toàn cầu?",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fertilizer.js:urea"
+  },
+  {
+   "id": "pb-u-brent-t",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Đầu vào",
+   "title": "Dầu Brent (bản twin của pb-u-brent)",
+   "series": [
+    "Brent"
+   ],
+   "unit": "USD/thùng",
+   "freq": "Tháng",
+   "history": "2021-01 -> 2026-11",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.brent",
+   "meaning": "Proxy công thức giá khí neo dầu/FO",
+   "investment_question": "Chi phí khí DPM/DCM?",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fertilizer.js:urea"
+  },
+  {
+   "id": "pb-c-coal-px",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Đầu vào",
+   "title": "Giá than Newcastle và giá urê, bình quân quý",
+   "series": [
+    "urê",
+    "than Newcastle (proxy)"
+   ],
+   "unit": "USD/tấn",
+   "freq": "Quý",
+   "history": "2021Q1+",
+   "derived": "TB 3 tháng, chỉ quý đủ 3 tháng",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.coal_au/urea",
+   "meaning": "Chi phí than DHB (proxy)",
+   "investment_question": "Than có đi cùng chiều urê?",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fertilizer-cost.js:coalIn"
+  },
+  {
+   "id": "pb-30",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Sản xuất",
+   "title": "Sản lượng urê - so cùng tháng (4 năm)",
+   "series": [
+    "sản lượng urê"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "Tháng",
+   "history": "2018-01 -> 2026-10",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.urea_output (NSO)",
+   "meaning": "Khối lượng nội địa",
+   "investment_question": "Sản lượng năm nay cao/thấp hơn?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:output"
+  },
+  {
+   "id": "pb-31",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Sản xuất",
+   "title": "Sản lượng urê lũy kế 10 tháng theo năm",
+   "series": [
+    "YTD"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "Năm",
+   "history": "2019-2026",
+   "derived": "YTD, năm thiếu tháng để trống",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.urea_output",
+   "meaning": "Khối lượng tích lũy",
+   "investment_question": "Tăng trưởng khối lượng?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:output"
+  },
+  {
+   "id": "pb-32",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Sản xuất",
+   "title": "Bảng nhiệt sản lượng urê YoY từng tháng",
+   "series": [
+    "YoY"
+   ],
+   "unit": "%",
+   "freq": "Tháng",
+   "history": "3 năm cuối",
+   "derived": "YoY 1 tháng",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.urea_output",
+   "meaning": "Động lượng khối lượng",
+   "investment_question": "Tháng nào tăng/giảm?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:output"
+  },
+  {
+   "id": "pb-u-cap",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Sản xuất",
+   "title": "Công suất thiết kế urê theo nhà máy",
+   "series": [
+    "công suất"
+   ],
+   "unit": "nghìn tấn/năm",
+   "freq": "Tĩnh",
+   "history": "-",
+   "derived": "sắp xếp",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) plants",
+   "meaning": "Cung tối đa",
+   "investment_question": "Cung cố định?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer.js:capacity"
+  },
+  {
+   "id": "pb-10",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Đầu ra",
+   "title": "Giá urê thế giới - so cùng tháng (4 năm)",
+   "series": [
+    "urê FOB Trung Đông"
+   ],
+   "unit": "USD/tấn",
+   "freq": "Tháng",
+   "history": "4 năm cuối",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.urea (WB)",
+   "meaning": "ASP đầu ra (proxy)",
+   "investment_question": "Giá năm nay cao/thấp hơn?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:urea"
+  },
+  {
+   "id": "pb-13",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Đầu ra",
+   "title": "Bảng nhiệt giá urê YoY",
+   "series": [
+    "YoY"
+   ],
+   "unit": "%",
+   "freq": "Tháng",
+   "history": "3 năm cuối",
+   "derived": "YoY 1 tháng",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.urea",
+   "meaning": "Động lượng giá",
+   "investment_question": "Giá tăng/giảm so cùng kỳ?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:heat"
+  },
+  {
+   "id": "pb-11",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Đầu ra",
+   "title": "Urê tương lai Trịnh Châu UR0 - 1 năm",
+   "series": [
+    "UR0 đóng cửa ngày"
+   ],
+   "unit": "CNY/tấn",
+   "freq": "Ngày",
+   "history": "2025-11-14 -> 2026-12-09 (260 phiên)",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.urea_zce_daily",
+   "meaning": "Giá cung biên TQ",
+   "investment_question": "Giá kỳ hạn TQ tăng hay giảm?",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fertilizer.js:urea"
+  },
+  {
+   "id": "pb-c-gas-px",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Đầu ra",
+   "title": "Giá urê thế giới bình quân quý",
+   "series": [
+    "urê"
+   ],
+   "unit": "USD/tấn",
+   "freq": "Quý",
+   "history": "2021Q1+",
+   "derived": "TB 3 tháng",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.urea",
+   "meaning": "ASP quý để so biên gộp",
+   "investment_question": "Giá có truyền vào biên?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer-cost.js:ureaMargin"
+  },
+  {
+   "id": "pb-c-gas-gm",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Đầu ra",
+   "title": "Biên gộp DPM, DCM theo quý",
+   "series": [
+    "DPM",
+    "DCM"
+   ],
+   "unit": "%",
+   "freq": "Quý",
+   "history": "2021Q1 -> 2026Q3",
+   "derived": "LN gộp/DT thuần hợp nhất",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin",
+   "meaning": "Biên thực tế",
+   "investment_question": "Biên phản ứng thế nào với giá?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer-cost.js:ureaMargin"
+  },
+  {
+   "id": "pb-c-coal-gm",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "02 Phân đạm (urê) › Đầu ra",
+   "title": "Biên gộp urê từ than (DHB) vs urê từ khí (DPM+DCM)",
+   "series": [
+    "DHB",
+    "DPM+DCM"
+   ],
+   "unit": "%",
+   "freq": "Quý",
+   "history": "2021Q1+ (DHB 2023Q4 trống)",
+   "derived": "LN gộp/DT",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin",
+   "meaning": "So hiệu quả công nghệ",
+   "investment_question": "Than hay khí lợi thế hơn?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer-cost.js:coalMargin"
+  },
+  {
+   "id": "pb-c-intl-gas",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "03 Nguồn khí",
+   "title": "Giá khí tự nhiên theo khu vực",
+   "series": [
+    "TTF",
+    "LNG JP",
+    "HH"
+   ],
+   "unit": "USD/MMBtu",
+   "freq": "Tháng",
+   "history": "2019-01 -> 2026-11",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.gas_*",
+   "meaning": "Chi phí khí quốc tế",
+   "investment_question": "Khí EU/Á có nén cung urê?",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fertilizer-cost.js:gas"
+  },
+  {
+   "id": "pb-c-intl-heat",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "03 Nguồn khí",
+   "title": "Bảng nhiệt giá khí EU YoY",
+   "series": [
+    "YoY"
+   ],
+   "unit": "%",
+   "freq": "Tháng",
+   "history": "3 năm",
+   "derived": "YoY",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.gas_eu",
+   "meaning": "Động lượng chi phí",
+   "investment_question": "Khí EU tăng/giảm?",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fertilizer-cost.js:gas"
+  },
+  {
+   "id": "pb-u-brent",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "03 Nguồn khí",
+   "title": "Dầu Brent bình quân tháng",
+   "series": [
+    "Brent"
+   ],
+   "unit": "USD/thùng",
+   "freq": "Tháng",
+   "history": "2021-01 -> 2026-11",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.brent",
+   "meaning": "Proxy giá khí neo dầu/FO",
+   "investment_question": "Chi phí khí DPM/DCM?",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fertilizer.js:gas"
+  },
+  {
+   "id": "pb-c-gas-brent",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "03 Nguồn khí",
+   "title": "Dầu Brent bình quân quý",
+   "series": [
+    "Brent"
+   ],
+   "unit": "USD/thùng",
+   "freq": "Quý",
+   "history": "2021Q1+",
+   "derived": "TB 3 tháng",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.brent",
+   "meaning": "như pb-u-brent",
+   "investment_question": "như pb-u-brent",
+   "signal_type": "leading",
+   "code": "Phan-bon/app/fertilizer-cost.js:gas"
+  },
+  {
+   "id": "pb-c-gas-map",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "03 Nguồn khí",
+   "title": "Bản đồ hệ thống khí (mỏ, ống, kho LNG, hộ tiêu thụ)",
+   "series": [
+    "hệ thống khí"
+   ],
+   "unit": "-",
+   "freq": "Tĩnh",
+   "history": "tra cứu 2026-11-26",
+   "derived": "-",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) gas (data/fertilizer/gas-system.json)",
+   "meaning": "Nguồn cung khí DPM/DCM",
+   "investment_question": "Rủi ro nguồn khí?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer-gasmap.js"
+  },
+  {
+   "id": "pb-c-gas-pipes",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "03 Nguồn khí",
+   "title": "Đường ống / hợp đồng khí",
+   "series": [
+    "ống"
+   ],
+   "unit": "-",
+   "freq": "Tĩnh",
+   "history": "-",
+   "derived": "-",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) gas",
+   "meaning": "Cấu trúc hợp đồng khí",
+   "investment_question": "Giá khí neo gì?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer-gasmap.js:236"
+  },
+  {
+   "id": "pb-p-chain",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "04 Phân lân & DAP",
+   "title": "Chuỗi giá trị DAP/lân (sơ đồ)",
+   "series": [
+    "quặng -> axit -> DAP/supe"
+   ],
+   "unit": "-",
+   "freq": "Tĩnh",
+   "history": "-",
+   "derived": "-",
+   "data_source": "tài liệu DN",
+   "meaning": "Cấu trúc",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer-chains.js"
+  },
+  {
+   "id": "pb-c-phos-px",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "04 Phân lân & DAP › Đầu vào",
+   "title": "Giá DAP, TSP và quặng phosphate (proxy)",
+   "series": [
+    "DAP",
+    "TSP",
+    "quặng"
+   ],
+   "unit": "USD/tấn",
+   "freq": "Tháng",
+   "history": "2021-01 -> 2026-11",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.dap/tsp/phosrock",
+   "meaning": "Giá lân và nguyên liệu",
+   "investment_question": "Quặng so DAP?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer-cost.js:phosIn"
+  },
+  {
+   "id": "pb-p-cap",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "04 Phân lân & DAP › Sản xuất",
+   "title": "Năng lực sản xuất DAP/MAP/lân theo dây chuyền (lọc sản phẩm)",
+   "series": [
+    "công suất"
+   ],
+   "unit": "tấn/năm",
+   "freq": "Tĩnh",
+   "history": "-",
+   "derived": "chỉ dòng verified",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) phos_cap",
+   "meaning": "Cung lân",
+   "investment_question": "Ai có công suất?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer-phoscap.js"
+  },
+  {
+   "id": "pb-15",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "04 Phân lân & DAP › Đầu ra",
+   "title": "Giá DAP - so cùng tháng",
+   "series": [
+    "DAP"
+   ],
+   "unit": "USD/tấn",
+   "freq": "Tháng",
+   "history": "4 năm",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.dap",
+   "meaning": "ASP lân",
+   "investment_question": "Giá năm nay?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:phos"
+  },
+  {
+   "id": "pb-16",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "04 Phân lân & DAP › Đầu ra",
+   "title": "Bảng nhiệt giá DAP YoY",
+   "series": [
+    "YoY"
+   ],
+   "unit": "%",
+   "freq": "Tháng",
+   "history": "3 năm",
+   "derived": "YoY",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.dap",
+   "meaning": "Động lượng",
+   "investment_question": "-",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:heat"
+  },
+  {
+   "id": "pb-c-phos-gm",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "04 Phân lân & DAP › Đầu ra",
+   "title": "Biên gộp DDV, LAS, VAF, NFC theo quý",
+   "series": [
+    "DDV",
+    "LAS",
+    "VAF",
+    "NFC"
+   ],
+   "unit": "%",
+   "freq": "Quý",
+   "history": "2021Q1 -> 2026Q3",
+   "derived": "LN gộp/DT",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin",
+   "meaning": "Biên thực tế",
+   "investment_question": "DAP truyền vào biên?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer-cost.js:phosMargin"
+  },
+  {
+   "id": "pb-c-phos-dapq",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "04 Phân lân & DAP › Đầu ra",
+   "title": "Giá DAP bình quân quý",
+   "series": [
+    "DAP"
+   ],
+   "unit": "USD/tấn",
+   "freq": "Quý",
+   "history": "2021Q1+",
+   "derived": "TB 3 tháng",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.dap",
+   "meaning": "Để so biên",
+   "investment_question": "-",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer-cost.js:phosMargin"
+  },
+  {
+   "id": "pb-n-chain",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "05 NPK & kali",
+   "title": "Chuỗi giá trị NPK (sơ đồ)",
+   "series": [
+    "N,P,K -> phối trộn/tạo hạt"
+   ],
+   "unit": "-",
+   "freq": "Tĩnh",
+   "history": "-",
+   "derived": "-",
+   "data_source": "tài liệu DN",
+   "meaning": "Cấu trúc",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer-chains.js"
+  },
+  {
+   "id": "pb-17",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "05 NPK & kali › Đầu vào",
+   "title": "Giá kali clorua - so cùng tháng",
+   "series": [
+    "MOP"
+   ],
+   "unit": "USD/tấn",
+   "freq": "Tháng",
+   "history": "4 năm",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.potash",
+   "meaning": "Chi phí NPK",
+   "investment_question": "-",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:npk"
+  },
+  {
+   "id": "pb-18",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "05 NPK & kali › Đầu vào",
+   "title": "Bảng nhiệt giá kali YoY",
+   "series": [
+    "YoY"
+   ],
+   "unit": "%",
+   "freq": "Tháng",
+   "history": "3 năm",
+   "derived": "YoY",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.potash",
+   "meaning": "-",
+   "investment_question": "-",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:heat"
+  },
+  {
+   "id": "pb-33",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "05 NPK & kali › Sản xuất",
+   "title": "Sản lượng NPK - so cùng tháng",
+   "series": [
+    "NPK"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "Tháng",
+   "history": "2018-01 -> 2026-10",
+   "derived": "không",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.npk_output",
+   "meaning": "Khối lượng NPK",
+   "investment_question": "-",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:output"
+  },
+  {
+   "id": "pb-35",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "05 NPK & kali › Sản xuất",
+   "title": "Sản lượng NPK lũy kế 10 tháng",
+   "series": [
+    "YTD"
+   ],
+   "unit": "nghìn tấn",
+   "freq": "Năm",
+   "history": "2019+",
+   "derived": "YTD",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.npk_output",
+   "meaning": "-",
+   "investment_question": "-",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:output"
+  },
+  {
+   "id": "pb-34",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "05 NPK & kali › Sản xuất",
+   "title": "Bảng nhiệt sản lượng NPK YoY",
+   "series": [
+    "YoY"
+   ],
+   "unit": "%",
+   "freq": "Tháng",
+   "history": "3 năm",
+   "derived": "YoY",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) series.npk_output",
+   "meaning": "-",
+   "investment_question": "-",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:output"
+  },
+  {
+   "id": "pb-n-cap",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "05 NPK & kali › Sản xuất",
+   "title": "Công suất NPK theo doanh nghiệp/nhà máy",
+   "series": [
+    "công suất"
+   ],
+   "unit": "nghìn tấn/năm",
+   "freq": "Tĩnh",
+   "history": "-",
+   "derived": "không cộng trùng mẹ-con",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) plants",
+   "meaning": "Cung NPK",
+   "investment_question": "-",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fert-npkcap.js"
+  },
+  {
+   "id": "pb-c-npk-gm",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "05 NPK & kali › Đầu ra",
+   "title": "Biên gộp BFC, SFG theo quý",
+   "series": [
+    "BFC",
+    "SFG"
+   ],
+   "unit": "%",
+   "freq": "Quý",
+   "history": "2021Q1+",
+   "derived": "LN gộp/DT",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin",
+   "meaning": "Biên NPK",
+   "investment_question": "Nguyên liệu vào biên trễ bao lâu?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer-cost.js:npkMargin"
+  },
+  {
+   "id": "pb-c-npk-dio",
+   "tab": "mt2 Bức tranh ngành",
+   "sub_tab": "05 NPK & kali › Đầu ra",
+   "title": "Số ngày tồn kho BFC, SFG",
+   "series": [
+    "DIO"
+   ],
+   "unit": "ngày",
+   "freq": "Quý (TTM)",
+   "history": "2021Q1+",
+   "derived": "tồn kho bình quân(cuối kỳ,cùng kỳ năm trước)/giá vốn 4 quý x 365",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin",
+   "meaning": "Độ trễ giá vốn",
+   "investment_question": "-",
+   "signal_type": "lagging",
+   "code": "Phan-bon/app/fertilizer-cost.js:npkMargin"
+  },
+  {
+   "id": "pb-04",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "02 Doanh nghiệp niêm yết",
+   "title": "Thẻ doanh nghiệp: DT, LNST mẹ, biên gộp, nợ vay ròng (TTM) + đường nhỏ 12 quý",
+   "series": [
+    "9 mã"
+   ],
+   "unit": "tỷ đồng; %",
+   "freq": "Quý",
+   "history": "TTM 2026Q3",
+   "derived": "TTM; biên = gross/rev",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin",
+   "meaning": "Quy mô và sinh lời từng mã",
+   "investment_question": "Mã nào đóng góp?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer.js:listed"
+  },
+  {
+   "id": "pb-fin-pnl",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Doanh thu và lợi nhuận theo nhóm (abs/YoY/share)",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "tỷ đồng/%",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-season",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Tính mùa vụ lợi nhuận (bảng nhiệt năm x quý)",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-breadth",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Tăng trưởng LNST lan rộng hay tập trung (số DN tăng/giảm)",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "số DN",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-margin",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Biên gộp, EBITDA, EBIT, LNST theo nhóm",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "%",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-cost",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Cơ cấu chi phí trên 100 đồng doanh thu",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "đồng",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-capex",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "CAPEX theo nhóm",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "lagging",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-intensity",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Cường độ đầu tư (CAPEX/KH, /DT, /TS, /CFO)",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "lần",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "lagging",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-cip",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "XDCB dở dang",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "tỷ đồng/%",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "lagging",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-funding",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "CAPEX tài trợ bằng nguồn nào",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "risk",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-recv",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Phải thu khách hàng",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "risk",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-dso",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "DSO",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "ngày",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "risk",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-conversion",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "CFO/EBITDA, CFO/LNST, biên CFO",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "lần",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "confirmation",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-debt",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Cơ cấu nợ vay",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "risk",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-leverage",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Đòn bẩy",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "lần/%",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "risk",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-interest",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Chi phí vay và khả năng trả lãi",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "tỷ đồng/%/lần",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "risk",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-fcf",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "FCF và phân phối cổ đông",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "confirmation",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-levdist",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Phân bố DN theo đòn bẩy",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "số DN",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "risk",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-returns",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "ROE, ROA, ROIC",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "%",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "lagging",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-dupont",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Phân rã ROE (DuPont)",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "%/lần",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "lagging",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-roic-cycle",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "ROIC và chu kỳ vốn",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "%/lần",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "lagging",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-map",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Bản đồ hiệu quả vốn (đòn bẩy x ROIC)",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "lần/%",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "risk",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-pool",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "01 Tài chính ngành",
+   "title": "Vốn đầu tư vs EBIT theo nhóm",
+   "series": [
+    "4 nhóm: đạm khí, đạm than, lân, NPK"
+   ],
+   "unit": "%",
+   "freq": "Quý/TTM",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "IndustryFin: tổng nhóm, TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin (VNDirect finfo, BCTC hợp nhất)",
+   "meaning": "Hiệu quả và rủi ro tài chính của ngành",
+   "investment_question": "Lợi nhuận/ vốn/ nợ ra sao?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/fertilizer-finance.js"
+  },
+  {
+   "id": "pb-fin-dn-*",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "02 Doanh nghiệp niêm yết",
+   "title": "Bộ chart so sánh từng mã (ListedCompare, prefix pb-fin-dn)",
+   "series": [
+    "9 mã"
+   ],
+   "unit": "tỷ đồng/%",
+   "freq": "Quý",
+   "history": "2019Q1+",
+   "derived": "TTM",
+   "data_source": "data/fertilizer-data.json (window.FERT_DATA) fin",
+   "meaning": "So sánh mã",
+   "investment_question": "Mã nào mạnh?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/listed-compare.js"
+  },
+  {
+   "id": "valuation-history",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "P/E, P/B từng mã theo ngày từ 2018",
+   "series": [
+    "9 mã"
+   ],
+   "unit": "x",
+   "freq": "Ngày",
+   "history": "2018-01-02 -> 2026-12-09",
+   "derived": "P/E TTM VNDirect",
+   "data_source": "data/valuation-daily/fertilizer.json",
+   "meaning": "Định giá từng mã",
+   "investment_question": "Đắt/rẻ so lịch sử từng mã?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/valuation-history-chart.js"
+  },
+  {
+   "id": "sector-co-dash",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "Dashboard doanh nghiệp: định giá, hiệu quả, lợi nhuận (lọc nhóm)",
+   "series": [
+    "9 mã"
+   ],
+   "unit": "x; %; tỷ đồng",
+   "freq": "Ngày/Quý",
+   "history": "TTM",
+   "derived": "P/B-ROE, GM-ROE, 1/PE, EV/CF",
+   "data_source": "data/company-valuation.js + data/fertilizer-data.json (window.FERT_DATA) fin",
+   "meaning": "So sánh định giá-chất lượng",
+   "investment_question": "Mã nào định giá thấp so chất lượng?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/sector-companies.js, peer-valuation.js (profile mặc định, không có PROFILES fertilizer)"
+  },
+  {
+   "id": "sector-cs-pb",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "P/B ngành theo tuần (±1σ cả chuỗi)",
+   "series": [
+    "P/B gộp"
+   ],
+   "unit": "x",
+   "freq": "Tuần",
+   "history": "sector_stats.pb_series = [] (rỗng)",
+   "derived": "quyền số VCSH",
+   "data_source": "data/consensus-fertilizer.js",
+   "meaning": "P/B ngành",
+   "investment_question": "Ngành đắt/rẻ theo P/B?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/sector-consensus.js"
+  },
+  {
+   "id": "sector-cs-upside",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "Upside theo giá mục tiêu trung vị",
+   "series": [
+    "GMT"
+   ],
+   "unit": "%",
+   "freq": "Snapshot 2026-12-01",
+   "history": "1-4 CTCK/mã",
+   "derived": "GMT/giá-1",
+   "data_source": "data/consensus-fertilizer.js",
+   "meaning": "Kỳ vọng CTCK",
+   "investment_question": "Upside?",
+   "signal_type": "confirmation",
+   "code": "Phan-bon/app/sector-consensus.js"
+  },
+  {
+   "id": "sector-cs-pefwd",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "P/E forward theo LNST dự phóng trung vị",
+   "series": [
+    "P/E fwd"
+   ],
+   "unit": "x",
+   "freq": "Snapshot",
+   "history": "n_lnst = 0 mọi mã -> trống",
+   "derived": "vốn hóa/LNST dự phóng",
+   "data_source": "data/consensus-fertilizer.js",
+   "meaning": "Định giá forward",
+   "investment_question": "P/E forward?",
+   "signal_type": "confirmation",
+   "code": "Phan-bon/app/sector-consensus.js"
+  },
+  {
+   "id": "sector-cs-pbtarget",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "P/B hiện tại vs tại giá mục tiêu",
+   "series": [
+    "P/B"
+   ],
+   "unit": "x",
+   "freq": "Snapshot",
+   "history": "-",
+   "derived": "-",
+   "data_source": "data/consensus-fertilizer.js",
+   "meaning": "-",
+   "investment_question": "-",
+   "signal_type": "confirmation",
+   "code": "Phan-bon/app/sector-consensus.js"
+  },
+  {
+   "id": "sector-cs-pbgroup",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "P/B theo nhóm: hiện tại và tại GMT",
+   "series": [
+    "4 nhóm"
+   ],
+   "unit": "x",
+   "freq": "Snapshot",
+   "history": "-",
+   "derived": "trung vị mã >=2 CTCK",
+   "data_source": "data/consensus-fertilizer.js",
+   "meaning": "-",
+   "investment_question": "-",
+   "signal_type": "confirmation",
+   "code": "Phan-bon/app/sector-consensus.js"
+  },
+  {
+   "id": "sector-cs-lnst",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "LNST năm nay: dự phóng trung vị và kế hoạch ĐHĐCĐ",
+   "series": [
+    "kế hoạch 2026"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "Snapshot",
+   "history": "plan_lnst26 (không có dự phóng CTCK)",
+   "derived": "-",
+   "data_source": "data/consensus-fertilizer.js",
+   "meaning": "Kỳ vọng LNST",
+   "investment_question": "LNST kỳ vọng vs thực?",
+   "signal_type": "confirmation",
+   "code": "Phan-bon/app/sector-consensus.js"
+  },
+  {
+   "id": "sector-cs-rec",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "Khuyến nghị theo mã",
+   "series": [
+    "MUA/TL/BÁN"
+   ],
+   "unit": "số CTCK",
+   "freq": "Snapshot",
+   "history": "-",
+   "derived": "-",
+   "data_source": "data/consensus-fertilizer.js",
+   "meaning": "-",
+   "investment_question": "-",
+   "signal_type": "confirmation",
+   "code": "Phan-bon/app/sector-consensus.js"
+  },
+  {
+   "id": "vbt-* (regime-pe, bucket, heat, scatter, corr, dist, joint, event, oos-w/dd/ex/m/cal, attr)",
+   "tab": "mt14 Tài chính ngành",
+   "sub_tab": "03 Định giá",
+   "title": "Backtest định giá P/E, P/B ngành (valuation-backtest vbt-3.0)",
+   "series": [
+    "P/E ngành",
+    "P/B ngành"
+   ],
+   "unit": "x; %",
+   "freq": "Tháng",
+   "history": "109 tháng thô; percentile 60T chỉ 18 tháng P/E",
+   "derived": "percentile PIT 60 tháng, bucket, bootstrap",
+   "data_source": "data/valuation-backtest/fertilizer.json (+_wi)",
+   "meaning": "Kiểm chứng ngưỡng định giá",
+   "investment_question": "Mua ở vùng rẻ có thắng?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/valuation-backtest.js"
+  },
+  {
+   "id": "cy-posmap",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "01 Vị trí trong chu kỳ",
+   "title": "Bản đồ vị trí/quỹ đạo các phân ngành (g x d)",
+   "series": [
+    "3 view"
+   ],
+   "unit": "%",
+   "freq": "Tháng",
+   "history": "2015-2026",
+   "derived": "g3, d",
+   "data_source": "data/cycle/fertilizer.json views.*.op.rows",
+   "meaning": "Vị trí chu kỳ",
+   "investment_question": "Ngành ở pha nào?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/sector-cycle.js"
+  },
+  {
+   "id": "cy-main",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "01 Vị trí trong chu kỳ",
+   "title": "Tăng trưởng 3 tháng giá + pha chu kỳ (nền màu)",
+   "series": [
+    "price_index / urea_wb / dap_wb g3"
+   ],
+   "unit": "%",
+   "freq": "Tháng",
+   "history": "2015-12+",
+   "derived": "Σ3m/Σ3m cùng kỳ -1",
+   "data_source": "data/cycle/fertilizer.json",
+   "meaning": "Pha chu kỳ theo giá (ASP)",
+   "investment_question": "Giá đang tăng tốc hay giảm tốc?",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/sector-cycle.js"
+  },
+  {
+   "id": "cy-monitor",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "01 Vị trí trong chu kỳ",
+   "title": "Mỗi phân ngành đang ở pha nào",
+   "series": [
+    "3 view"
+   ],
+   "unit": "pha",
+   "freq": "Tháng",
+   "history": "-",
+   "derived": "-",
+   "data_source": "data/cycle/fertilizer.json",
+   "meaning": "-",
+   "investment_question": "-",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/sector-cycle.js"
+  },
+  {
+   "id": "cy-heatmap",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "01 Vị trí trong chu kỳ",
+   "title": "Pha từng tháng của các phân ngành",
+   "series": [
+    "3 view"
+   ],
+   "unit": "pha",
+   "freq": "Tháng",
+   "history": "-",
+   "derived": "-",
+   "data_source": "data/cycle/fertilizer.json",
+   "meaning": "-",
+   "investment_question": "-",
+   "signal_type": "coincident",
+   "code": "Phan-bon/app/sector-cycle.js"
+  },
+  {
+   "id": "q-op / q-rev / q-gm / q-npat",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "02 Động lực chu kỳ",
+   "title": "Chuỗi vận hành, doanh thu YoY, biên gộp, LNST mẹ theo quý",
+   "series": [
+    "view"
+   ],
+   "unit": "%/tỷ đồng",
+   "freq": "Quý",
+   "history": "2019Q1 -> 2026Q3",
+   "derived": "YoY",
+   "data_source": "data/cycle/fertilizer.json views.*.fin",
+   "meaning": "Truyền dẫn giá -> doanh thu -> biên -> lợi nhuận",
+   "investment_question": "Giá có chuyển thành lợi nhuận?",
+   "signal_type": "confirmation",
+   "code": "Phan-bon/app/sector-cycle.js:819-825"
+  },
+  {
+   "id": "cy-d-contrib",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "04 Kiểm định",
+   "title": "Lợi nhuận thay đổi nhờ cả nhóm hay vài mã (đóng góp theo mã)",
+   "series": [
+    "9 mã"
+   ],
+   "unit": "tỷ đồng",
+   "freq": "Quý",
+   "history": "2019Q1+",
+   "derived": "Δ LNST mẹ từng mã",
+   "data_source": "data/cycle/fertilizer.json fin.contrib",
+   "meaning": "Độ rộng lợi nhuận",
+   "investment_question": "Lợi nhuận tập trung vào mã nào?",
+   "signal_type": "confirmation",
+   "code": "Phan-bon/app/sector-cycle.js:753"
+  },
+  {
+   "id": "cy-d-validation",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "04 Kiểm định",
+   "title": "Chỉ báo nào báo trước lợi nhuận (forest plot + bảng)",
+   "series": [
+    "28 cặp chỉ báo x mục tiêu x view"
+   ],
+   "unit": "r, CI95",
+   "freq": "Quý",
+   "history": "n 19-27 quý",
+   "derived": "Pearson YoY, NW-HAC, Holm, bootstrap khối",
+   "data_source": "data/cycle/fertilizer.json validation.items",
+   "meaning": "Bằng chứng dẫn dắt",
+   "investment_question": "Chỉ báo nào đáng tin?",
+   "signal_type": "structural",
+   "code": "Phan-bon/app/sector-cycle.js:774"
+  },
+  {
+   "id": "ind-<id> x8",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "03 Chỉ báo dẫn dắt",
+   "title": "8 thẻ chỉ báo (mức / YoY / cùng tháng) + dải phân vị",
+   "series": [
+    "urea_wb",
+    "urea_zce",
+    "dap_wb",
+    "dap_spread",
+    "brent_wb",
+    "urea_output",
+    "npk_output",
+    "rice5"
+   ],
+   "unit": "theo chỉ báo",
+   "freq": "Tháng",
+   "history": "2015/2018/2019 -> 2026-10/11",
+   "derived": "yoy3m / diff3m, phân vị",
+   "data_source": "data/cycle/fertilizer.json indicators[].rows",
+   "meaning": "Bản vẽ lại chuỗi dẫn dắt",
+   "investment_question": "Chỉ báo đang ở vùng nào?",
+   "signal_type": "mixed",
+   "code": "Phan-bon/app/sector-cycle.js:indCard"
+  },
+  {
+   "id": "cy-s5-cum / cy-s5-compare / cy-s5-bt",
+   "tab": "mt15 Chu kỳ ngành",
+   "sub_tab": "05 Chu kỳ cổ phiếu và backtest",
+   "title": "Rổ cổ phiếu vs VN-Index trước/sau thanh khoản; kết quả theo pha",
+   "series": [
+    "rổ 9 mã"
+   ],
+   "unit": "%",
+   "freq": "Ngày/Tháng",
+   "history": "2016-01 -> 2026-12",
+   "derived": "event study 1/3/6/12 tháng; Holm",
+   "data_source": "data/cycle/fertilizer-research.json",
+   "meaning": "Giá cổ phiếu theo pha",
+   "investment_question": "Mua rổ ở pha nào thắng?",
+   "signal_type": "mixed",
+   "code": "Phan-bon/app/sector-cycle.js:856-922"
+  },
+  {
+   "id": "fb-news",
+   "tab": "mt7 Chủ đề nóng",
+   "sub_tab": "Chủ đề nóng",
+   "title": "Tiêu điểm, tin mới, sự kiện, chủ đề theo dõi (42 bài, 6 chủ đề)",
+   "series": [
+    "bài/sự kiện/chủ đề"
+   ],
+   "unit": "-",
+   "freq": "Sự kiện",
+   "history": "bài đến 2026-11-19; cập nhật 2026-11-26",
+   "derived": "-",
+   "data_source": "data/fertilizer/news.json -> data/fertilizer-news.js",
+   "meaning": "Catalyst định tính",
+   "investment_question": "Điều gì đang đổi?",
+   "signal_type": "risk",
+   "code": "Phan-bon/app/fertilizer-news.js"
+  }
+ ],
+ "tables": [
+  {
+   "id": "pb-13/16/18/32/34",
+   "where": "mt2 các tab giá/sản lượng",
+   "title": "Bảng nhiệt YoY năm x tháng (urê, DAP, kali, sản lượng urê/NPK, khí EU)",
+   "source": "data/fertilizer-data.json (window.FERT_DATA)",
+   "note": "YoY 1 tháng; thang màu cố định ±5/15/30% giống nhau cho giá và sản lượng"
+  },
+  {
+   "id": "pb-all-62",
+   "where": "mt2 01 Toàn ngành",
+   "title": "Thang phân vị 4 dòng (chỉ số, urê, DAP, kali)",
+   "source": "extra.wb_cmo",
+   "note": "noTable=true"
+  },
+  {
+   "id": "nút Bảng",
+   "where": "mọi chart fo-card/ChartTypes",
+   "title": "Chế độ xem Bảng của từng chart",
+   "source": "cùng chuỗi chart",
+   "note": "-"
+  },
+  {
+   "id": "pb-04",
+   "where": "mt14 02",
+   "title": "Lưới thẻ 9 doanh nghiệp (DT, LNST mẹ, biên gộp, nợ vay ròng)",
+   "source": "data/fertilizer-data.json (window.FERT_DATA) fin",
+   "note": "TTM; LNST cổ đông mẹ"
+  },
+  {
+   "id": "sector-cs-table",
+   "where": "mt14 03",
+   "title": "Chi tiết theo mã: CTCK, GMT, upside, P/B, LNST dự phóng, KH 2026, P/E fwd",
+   "source": "data/consensus-fertilizer.js",
+   "note": "as_of 2026-12-01; n_lnst=0, pe_fwd=null mọi mã"
+  },
+  {
+   "id": "pb-fin-season",
+   "where": "mt14 01",
+   "title": "Bảng nhiệt LN theo năm x quý",
+   "source": "data/fertilizer-data.json (window.FERT_DATA) fin",
+   "note": "-"
+  },
+  {
+   "id": "cy-d-validation (bảng)",
+   "where": "mt15 04",
+   "title": "Bảng kiểm định: r, CI95, n, p hiệu chỉnh, verdict",
+   "source": "data/cycle/fertilizer.json",
+   "note": "28 dòng; 7 supported, 11 mẫu nhỏ"
+  },
+  {
+   "id": "cy-posmap/cy-heatmap",
+   "where": "mt15 01",
+   "title": "Bảng nhiệt pha từng tháng",
+   "source": "data/cycle/fertilizer.json",
+   "note": "-"
+  },
+  {
+   "id": "bảng kiểm định backtest pha",
+   "where": "mt15 05",
+   "title": "Backtest theo pha 1/3/6/12 tháng",
+   "source": "data/cycle/fertilizer-research.json",
+   "note": "mọi ô weak/insufficient"
+  },
+  {
+   "id": "MATRIX (không dựng)",
+   "where": "fertilizer-cost.js:matrix",
+   "title": "Ma trận tác động chi phí 9 mã x 10 biến (cấu trúc/hiện tại/tương quan)",
+   "source": "plants.json + series",
+   "note": "mã chết: không nơi nào gọi FertCost.render(\"matrix\"); bản tác động hiện tại còn chữ \"chờ hạn mức 27/11\""
+  }
+ ],
+ "text_blocks": [
+  {
+   "id": "pb-00 lead",
+   "where": "fertilizer.js:brief",
+   "text": "Giá urê thế giới T11/2026 414 USD/tấn ... DAP 780 ... khí châu Âu 28,4 ... sản lượng urê 10 tháng ... (sinh động từ dữ liệu)",
+   "kind": "tóm tắt số, lặp 4 ô số ngay dưới"
+  },
+  {
+   "id": "fo-pulse x3",
+   "where": "fert-overview.js:section1",
+   "text": "\"Nguồn cung nội địa / Nhu cầu và mùa vụ / Xu hướng mặt bằng giá\": lặp YoY, YTD đã có ở hàng KPI phía trên",
+   "kind": "tóm tắt số"
+  },
+  {
+   "id": "c.ins() dưới mỗi chart fo-card",
+   "where": "fert-overview.js",
+   "text": "Câu mô tả giá trị mới nhất, YoY, phân vị",
+   "kind": "sinh động; lặp số có trong chart/KPI"
+  },
+  {
+   "id": "fb-insight (corrNote)",
+   "where": "fertilizer-cost.js",
+   "text": "\"DPM: hệ số tương quan biên gộp quý với giá urê cùng quý ...\" / \"Hệ số âm nghĩa là giá urê tăng đi kèm biên gộp NPK giảm.\"",
+   "kind": "thống kê mức (level) trên ~20 quý"
+  },
+  {
+   "id": "SECTOR_OUTLOOK x3",
+   "where": "outlook-config.js",
+   "text": "\"Doanh thu nhà sản xuất urê (DPM, DCM) đi theo giá urê; giá xuất khẩu theo giá thế giới, giá trong nước chịu tác động của cả giá thế giới và nguồn cung Trung Quốc.\"; \"dầu tăng làm giá vốn urê tăng\"; \"giá nguyên liệu tăng mà giá NPK chưa tăng kịp thì biên ... thu hẹp\"",
+   "kind": "nhận định cơ chế, không số"
+  },
+  {
+   "id": "drivers x6 (cycle)",
+   "where": "scripts/cycle_configs/fertilizer.py:drivers",
+   "text": "\"Sản lượng urê và NPK trong nước ít biến động; chu kỳ chủ yếu do giá.\"; \"Biên = giá bán - chi phí đầu vào; tồn kho làm biên trễ 1-2 quý so với giá.\"; d_earn không có chỉ báo",
+   "kind": "cơ chế"
+  },
+  {
+   "id": "pp-head x8",
+   "where": "index.html",
+   "text": "Mô tả từng sub-tab",
+   "kind": "mô tả"
+  },
+  {
+   "id": "news topics x6",
+   "where": "data/fertilizer/news.json",
+   "text": "Nền + \"Theo dõi\" từng chủ đề; related_data trỏ nhãn tab cũ",
+   "kind": "catalyst định tính"
+  },
+  {
+   "id": "verdict strip / modeNote",
+   "where": "sector-cycle.js:239",
+   "text": "Dải kết luận pha + \"Mô tả số liệu, không khuyến nghị.\"",
+   "kind": "động"
+  },
+  {
+   "id": "sector-assessment",
+   "where": "data/sector-assessment/fertilizer.json",
+   "text": "theses=[], catalysts=[], status=illustration, score=null",
+   "kind": "trống"
+  }
+ ],
+ "driver_map": {
+  "chain": "Economic driver (cầu nông nghiệp, thời tiết, Trung Quốc/Ấn Độ, khí EU) -> Supply/Demand (cân đối NSO+Hải quan) -> Volume/ASP (sản lượng, giá WB/ZCE) -> Revenue -> Cost/Margin (khí neo dầu, than, quặng, kali) -> Earnings (LNST mẹ) -> Valuation (P/E TTM, P/B) -> Stock (rổ vs VN-Index)",
+  "demand": [
+   "pb-all-31",
+   "pb-all-41",
+   "pb-all-42",
+   "pb-all-44",
+   "pb-all-21",
+   "pb-all-64",
+   "pb-30",
+   "pb-33",
+   "pb-35"
+  ],
+  "supply": [
+   "pb-all-21",
+   "pb-all-63a",
+   "pb-all-63b",
+   "pb-u-cap",
+   "pb-p-cap",
+   "pb-n-cap",
+   "pb-05",
+   "pb-06",
+   "pb-08"
+  ],
+  "pricing": [
+   "pb-all-61",
+   "pb-all-62",
+   "pb-10",
+   "pb-13",
+   "pb-11",
+   "pb-15",
+   "pb-16",
+   "pb-17",
+   "pb-18",
+   "pb-c-gas-px",
+   "pb-c-phos-dapq",
+   "pb-all-64"
+  ],
+  "cost": [
+   "pb-u-gas-t",
+   "pb-u-brent",
+   "pb-u-brent-t",
+   "pb-c-gas-brent",
+   "pb-c-intl-gas",
+   "pb-c-intl-heat",
+   "pb-c-coal-px",
+   "pb-c-phos-px",
+   "pb-17",
+   "pb-c-gas-map",
+   "pb-c-gas-pipes"
+  ],
+  "margin": [
+   "pb-c-gas-gm",
+   "pb-c-coal-gm",
+   "pb-c-phos-gm",
+   "pb-c-npk-gm",
+   "pb-fin-margin",
+   "pb-fin-cost"
+  ],
+  "utilization": [],
+  "inventory": [
+   "pb-c-npk-dio"
+  ],
+  "capex": [
+   "pb-fin-capex",
+   "pb-fin-intensity",
+   "pb-fin-cip",
+   "pb-fin-funding"
+  ],
+  "earnings": [
+   "pb-04",
+   "pb-fin-pnl",
+   "pb-fin-season",
+   "pb-fin-breadth",
+   "pb-fin-returns",
+   "pb-fin-dupont",
+   "q-npat",
+   "cy-d-contrib"
+  ],
+  "valuation": [
+   "valuation-history",
+   "sector-co-dash",
+   "sector-cs-pb",
+   "sector-cs-upside",
+   "sector-cs-pefwd",
+   "sector-cs-lnst",
+   "vbt-*"
+  ],
+  "policy": [
+   "fb-news (vat_policy, trade, thuế XK 5%->0%)"
+  ],
+  "gaps": [
+   "utilization: không có công suất sử dụng/ tồn kho ngành (RESEARCH.md blocker 3)",
+   "giá bán nội địa urê/DAP theo tháng: không có (chỉ WB/ZCE)",
+   "giá khí thực DPM/DCM: không có chuỗi (news có 1 điểm 11,23 USD/mmBTU quý II/2026)",
+   "amoniac, lưu huỳnh, FO: chưa có",
+   "tồn kho ngành, giá apatit Lào Cai: chưa có",
+   "forecast EPS/LNST CTCK: n_lnst=0 mọi mã",
+   "catalyst board: không có (sector-assessment rỗng)"
+  ]
+ },
+ "indicator_mapping": [
+  {
+   "indicator": "urea_wb",
+   "label": "Giá urê thế giới (FOB Trung Đông)",
+   "role": "coincident",
+   "direction": 1,
+   "views": [
+    "all",
+    "dam"
+   ],
+   "source_charts": [
+    {
+     "id": "pb-10",
+     "tab": "mt2",
+     "sub": "urea",
+     "desc": "so cùng tháng 4 năm"
+    },
+    {
+     "id": "pb-13",
+     "tab": "mt2",
+     "sub": "urea",
+     "desc": "YoY 1 tháng"
+    },
+    {
+     "id": "pb-all-61",
+     "tab": "mt2",
+     "sub": "all",
+     "desc": "chế độ Urê, DAP, kali"
+    },
+    {
+     "id": "pb-00",
+     "tab": "mt1",
+     "desc": "ô số + đường nhỏ"
+    },
+    {
+     "id": "pb-c-gas-px",
+     "tab": "mt2",
+     "sub": "urea",
+     "desc": "TB quý"
+    }
+   ],
+   "dataset": "data/cycle/fertilizer.json indicators[urea_wb] <- data/raw/cycle/fertilizer/series/urea_wb.json; Bức tranh: window.FERT_DATA.series.urea <- data/fertilizer-data.json",
+   "transformation": "cycle: yoy3m = Σ3 tháng / Σ3 tháng cùng kỳ - 1; Bức tranh: giá tháng, YoY 1 tháng, TB quý",
+   "freq": "M",
+   "known_lag_days": 3,
+   "expected_relation": "+ doanh thu và biên DPM/DCM/DHB cùng chiều, trễ 0-2 tháng; LNST trễ 1-2 quý do tồn kho",
+   "same_series": true,
+   "evidence_compare": "143/143 tháng 2015-01..2026-11 trùng tuyệt đối (0 lệch); 2026-04 = 856,9 ở cả hai; 2026-11 = 414,4 ở cả hai; pb-all-61 (wb_cmo.urea) 414,4",
+   "validation": "urea_wb x dam x revenue_yoy: lag 2, r 0,889, n 27, p_adj 0,0, supported, bền (sens_robust); x all x revenue lag 0 r 0,84; x gm_chg lag 1 r 0,84; x npat_yoy weak (r 0,76 dam, p_adj 0,67, mẫu nhỏ)",
+   "limitations": "FOB Trung Đông không phải giá bán nội địa; Q3/2026 doanh thu nhóm đạm +52,6% YoY trong khi giá urê TB quý -18,2% (399,2 vs 488,3) và sản lượng +19,6%: giá WB một mình không giải thích (xem PB-F09)"
+  },
+  {
+   "indicator": "urea_zce",
+   "label": "Giá urê kỳ hạn Trung Quốc ZCE UR0",
+   "role": "leading (giả thuyết)",
+   "direction": 1,
+   "views": [
+    "all",
+    "dam"
+   ],
+   "source_charts": [
+    {
+     "id": "pb-11",
+     "tab": "mt2",
+     "sub": "urea",
+     "desc": "1 năm, ngày"
+    }
+   ],
+   "dataset": "cycle: urea_zce (88 tháng 2019-08..2026-11); Bức tranh: series.urea_zce_daily (260 phiên 2025-11-14..2026-12-09) + series.urea_zce (89 tháng, gồm tháng chạy 2026-12 = 1722)",
+   "transformation": "cycle: đóng cửa ngày cuối tháng, yoy3m, bỏ tháng đang chạy; Bức tranh: đóng cửa ngày",
+   "freq": "M (cycle) / D (Bức tranh)",
+   "known_lag_days": 0,
+   "expected_relation": "+; dẫn giá/doanh thu 0-6 tháng",
+   "same_series": true,
+   "evidence_compare": "Cuối tháng khớp: 2026-10 1736, 2026-11 1743 (= phiên 2026-11-30), 2025-12 1749 (= phiên 2025-12-31). Chuỗi 7 năm tháng của cycle không có chart tương ứng trong Bức tranh (chỉ có 1 năm ngày)",
+   "validation": "all x revenue lag 5 r 0,70 n 23 weak (p_adj 0,022, mẫu nhỏ); dam x revenue lag 5 r 0,77 supported nhưng sens_robust=false; npat/gm weak",
+   "limitations": "Cùng lúc urea_wb \"coincident\" (lag 0-2) và ZCE \"leading 5 tháng\" cho cùng hàng hóa: lag chọn theo r lớn nhất trong 0-6 (28 phép thử); đợt 2026: ZCE +12,7% T1->T4 (1790->2017) khi WB +106% (415->857), cùng đỉnh T4: không dẫn"
+  },
+  {
+   "indicator": "dap_wb",
+   "label": "Giá DAP thế giới (FOB Mỹ)",
+   "role": "coincident",
+   "direction": 1,
+   "views": [
+    "all",
+    "lan"
+   ],
+   "source_charts": [
+    {
+     "id": "pb-15",
+     "tab": "mt2",
+     "sub": "phos"
+    },
+    {
+     "id": "pb-16",
+     "tab": "mt2",
+     "sub": "phos"
+    },
+    {
+     "id": "pb-c-phos-px",
+     "tab": "mt2",
+     "sub": "phos"
+    },
+    {
+     "id": "pb-c-phos-dapq",
+     "tab": "mt2",
+     "sub": "phos"
+    },
+    {
+     "id": "pb-all-61",
+     "tab": "mt2",
+     "sub": "all"
+    }
+   ],
+   "dataset": "cycle indicators[dap_wb]; Bức tranh series.dap (data/fertilizer-data.json)",
+   "transformation": "yoy3m (cycle); YoY 1 tháng, TB quý (Bức tranh)",
+   "freq": "M",
+   "known_lag_days": 3,
+   "expected_relation": "+ doanh thu DDV, LAS (nhà sản xuất DAP/lân); với BFC, SFG là chi phí đầu vào (dấu ngược)",
+   "same_series": true,
+   "evidence_compare": "143/143 tháng khớp; 2026-11 = 779,8; 2026-04 725,3",
+   "validation": "all x revenue lag 4 r 0,737 supported bền; lan x revenue lag 0 r 0,557 supported bền; lan x gm_chg r -0,178 weak (dấu âm); npat weak",
+   "limitations": "View Lân & NPK gộp nhà sản xuất DAP (+) với người mua DAP làm NPK (-) nên dấu kỳ vọng không đồng nhất (ma trận E_ trong fertilizer-cost.js ghi BFC, SFG = \"-\")"
+  },
+  {
+   "indicator": "dap_spread",
+   "label": "Chênh lệch DAP - 1,7 x quặng phốt phát",
+   "role": "leading (giả thuyết)",
+   "direction": 1,
+   "views": [
+    "lan"
+   ],
+   "source_charts": [],
+   "dataset": "cycle: tính từ series dap_wb và phosrock_wb; chuỗi thành phần có ở Bức tranh (series.dap, series.phosrock) nhưng spread không có",
+   "transformation": "diff3m; công thức 1,7 = 0,46/0,30/0,9",
+   "freq": "M",
+   "known_lag_days": 3,
+   "expected_relation": "+ biên nhà sản xuất lân dẫn trước",
+   "same_series": false,
+   "evidence_compare": "Tái tạo đúng: 2015-01 237,15; 2026-06 517,07; 2026-11 558,8 (= 779,8 - 1,7 x 130,0). Không có chart nào của Bức tranh vẽ spread; header fertilizer-cost.js nêu nguyên tắc \"Không tự giả định định mức hay trọng số để tạo spread\"",
+   "validation": "lan x revenue r 0,35, npat r 0,32, gm_chg r 0,38; p_adj 1,0 cả ba: weak",
+   "limitations": "Hệ số 1,7 và 0,9 hiệu suất là giả định; thiếu amoniac, lưu huỳnh (chi phí lớn của DAP); không phải chi phí thực DDV/LAS"
+  },
+  {
+   "indicator": "brent_wb",
+   "label": "Dầu Brent (proxy chi phí khí)",
+   "role": "leading (giả thuyết)",
+   "direction": -1,
+   "views": [
+    "dam"
+   ],
+   "source_charts": [
+    {
+     "id": "pb-u-brent",
+     "tab": "mt2",
+     "sub": "gas"
+    },
+    {
+     "id": "pb-u-brent-t",
+     "tab": "mt2",
+     "sub": "urea"
+    },
+    {
+     "id": "pb-c-gas-brent",
+     "tab": "mt2",
+     "sub": "gas",
+     "desc": "TB quý"
+    }
+   ],
+   "dataset": "cycle indicators[brent_wb]; Bức tranh series.brent",
+   "transformation": "yoy3m (cycle, chỉ kiểm định với gm_chg); Bức tranh: mức tháng từ 2021-01",
+   "freq": "M",
+   "known_lag_days": 3,
+   "expected_relation": "- (Brent tăng làm biên đạm khí giảm); giá khí neo FO/dầu theo hợp đồng",
+   "same_series": true,
+   "evidence_compare": "143/143 tháng khớp; 2026-11 = 95,3. Cycle từ 2015, chart từ 2021-01",
+   "validation": "dam x gm_chg: lag 6, r +0,323, p_adj 1,0, weak. Dấu thực nghiệm DƯƠNG ngược với direction = -1 và lag chọn đúng biên của lag_range [0,6]",
+   "limitations": "Brent không phải FO Singapore; hợp đồng khí có độ trễ/giá trần; news.json nêu giá khí DPM quý II/2026 11,23 USD/mmBTU nhưng cycle ghi \"không có số khí thực công khai\""
+  },
+  {
+   "indicator": "urea_output",
+   "label": "Sản lượng urê (NSO)",
+   "role": "coincident",
+   "direction": 1,
+   "views": [
+    "all",
+    "dam"
+   ],
+   "source_charts": [
+    {
+     "id": "pb-30",
+     "tab": "mt2",
+     "sub": "urea"
+    },
+    {
+     "id": "pb-31",
+     "tab": "mt2",
+     "sub": "urea"
+    },
+    {
+     "id": "pb-32",
+     "tab": "mt2",
+     "sub": "urea"
+    },
+    {
+     "id": "pb-all-21",
+     "tab": "mt2",
+     "sub": "all",
+     "desc": "cộng với NPK"
+    }
+   ],
+   "dataset": "cycle indicators[urea_output] (105 tháng 2018-01..2026-10); Bức tranh series.urea_output",
+   "transformation": "yoy3m, season=true (cycle); so cùng tháng/YTD/YoY (Bức tranh)",
+   "freq": "M",
+   "known_lag_days": 7,
+   "expected_relation": "+ khối lượng; công suất cố định nên biến động nhỏ",
+   "same_series": true,
+   "evidence_compare": "105/105 khớp; 2026-10 = 230,21; 2023-10 = 2023-11 = 216,5428 (lặp, đã gắn cờ); thiếu 2018-03",
+   "validation": "all x revenue r 0,005; dam x revenue r 0,046 (n 27, weak)",
+   "limitations": "NSO: tháng gần nhất là số ước tính, tháng trước sơ bộ; cycle gán known = +7 ngày cho số đã điều chỉnh -> look-ahead nhẹ. Q3/2026 sản lượng urê +19,6% YoY (744,6 vs 622,8 nghìn tấn) trái nhận định \"ít biến động\""
+  },
+  {
+   "indicator": "npk_output",
+   "label": "Sản lượng NPK (NSO)",
+   "role": "coincident",
+   "direction": 1,
+   "views": [
+    "all",
+    "lan"
+   ],
+   "source_charts": [
+    {
+     "id": "pb-33",
+     "tab": "mt2",
+     "sub": "npk"
+    },
+    {
+     "id": "pb-35",
+     "tab": "mt2",
+     "sub": "npk"
+    },
+    {
+     "id": "pb-34",
+     "tab": "mt2",
+     "sub": "npk"
+    },
+    {
+     "id": "pb-all-21",
+     "tab": "mt2",
+     "sub": "all"
+    }
+   ],
+   "dataset": "cycle indicators[npk_output]; Bức tranh series.npk_output",
+   "transformation": "yoy3m, season=true",
+   "freq": "M",
+   "known_lag_days": 7,
+   "expected_relation": "+",
+   "same_series": true,
+   "evidence_compare": "105/105 khớp; 2026-10 = 265,309",
+   "validation": "all x revenue r 0,071; lan x revenue r 0,382 (weak)",
+   "limitations": "Như urea_output; NPK dùng urê/DAP làm đầu vào nên cộng với urê trong pb-all-21 là đếm trùng khối lượng dinh dưỡng"
+  },
+  {
+   "indicator": "rice5",
+   "label": "Giá gạo 5% tấm An Giang",
+   "role": "leading (giả thuyết)",
+   "direction": 1,
+   "views": [
+    "all",
+    "lan"
+   ],
+   "source_charts": [
+    {
+     "id": "pb-all-42",
+     "tab": "mt2",
+     "sub": "all",
+     "desc": "ô nhỏ \"Gạo 5% tấm An Giang (nội địa)\", chỉ ở chế độ Từng nông sản"
+    }
+   ],
+   "dataset": "cycle indicators[rice5] (94 tháng 2019-01..2026-11); Bức tranh series.fao_rice5_angiang",
+   "transformation": "yoy3m; Bức tranh: mức, MoM, YoY, TB 12 tháng",
+   "freq": "M",
+   "known_lag_days": 30,
+   "expected_relation": "+ cầu lân/NPK nội địa, trễ 0-6 tháng",
+   "same_series": true,
+   "evidence_compare": "94/94 khớp; 2026-11 = 12.000 VND/kg; thiếu 2020-04",
+   "validation": "all x revenue: lag 6, r -0,219 (dấu ngược), lan x revenue r +0,259; n 23, weak cả hai",
+   "limitations": "Một vùng/một nông sản; chỉ 1 trong 4 giá nông sản ở pb-all-42 có mặt trong cycle; lag chọn ở biên 6"
+  },
+  {
+   "indicator": "price_index (op view all, không nằm trong indicators[])",
+   "label": "Chỉ số giá phân bón 50% urê + 50% DAP (TB 2015-2019 = 100)",
+   "role": "điều khiển pha view Toàn ngành",
+   "direction": 1,
+   "views": [
+    "all"
+   ],
+   "source_charts": [],
+   "dataset": "data/cycle/fertilizer.json views.all.op.rows; Bức tranh không có chuỗi này",
+   "transformation": "50*urê/TB(2015-19) + 50*DAP/TB(2015-19); yoy3m",
+   "freq": "M",
+   "known_lag_days": 3,
+   "expected_relation": "ASP ngành",
+   "same_series": false,
+   "evidence_compare": "Tái tạo đúng 2026-11 = 198,81. pb-all-61 dùng WB Fertilizers Index (2010=100, gồm cả TSP, kali, quặng): 2026-11 YoY 1 tháng -0,43% vs price_index +6,01%; YoY 3 tháng +1,28% vs +2,58%; 2026-10 YoY 3 tháng -0,85% vs -3,42%. Cùng gốc nhưng khác thành phần/gốc/độ lớn",
+   "validation": "(là chuỗi điều khiển pha, không có dòng kiểm định riêng; kiểm định dùng urea_wb, dap_wb)",
+   "limitations": "Trọng số 50/50 và gốc 2015-2019 do cấu hình chọn; không khớp với chart nào của Bức tranh"
+  },
+  {
+   "indicator": "fin_* (views.*.fin: revenue, gross, npat mẹ, gm)",
+   "label": "BCTC hợp nhất theo nhóm (Đạm = DPM+DCM+DHB, Lân & NPK = 6 mã)",
+   "role": "xác nhận lợi nhuận (B)",
+   "direction": 0,
+   "views": [
+    "all",
+    "dam",
+    "lan"
+   ],
+   "source_charts": [
+    {
+     "id": "pb-c-gas-gm / pb-c-coal-gm / pb-c-phos-gm / pb-c-npk-gm",
+     "tab": "mt2"
+    },
+    {
+     "id": "pb-fin-pnl / pb-fin-margin",
+     "tab": "mt14",
+     "sub": "01"
+    },
+    {
+     "id": "pb-04",
+     "tab": "mt14",
+     "sub": "02"
+    }
+   ],
+   "dataset": "data/fertilizer-data.json fin (cùng nguồn)",
+   "transformation": "tổng nhóm; LNST = npat_parent",
+   "freq": "Q",
+   "known_lag_days": null,
+   "expected_relation": "-",
+   "same_series": true,
+   "evidence_compare": "2026Q3: dam doanh thu 11.247,7, LN gộp 1.934,0, LNST mẹ 605,8 (cycle) = tổng fin 11.247,659 / 1.933,997 / 605,831. Q3 lan 5.858,7 / 681,0 / 153,1 khớp. LỆCH: DHB 2023Q4 (DT 65,16, giá vốn trống, LNST +1.649,3 một lần) bị cycle loại (n=2, LNST dam 600,9, all 800,9) nhưng Tài chính ngành cộng vào (all = 2.450,1)",
+   "validation": "-",
+   "limitations": "Hai tab báo hai số LNST ngành cho cùng quý 2023Q4"
+  }
+ ],
+ "findings": [
+  {
+   "id": "PB-F01",
+   "severity": "P0",
+   "category": "data-consistency",
+   "location": "data/fertilizer-data.json fin (DHB 2023Q4) vs data/cycle/fertilizer.json; Phan-bon/app/fertilizer-finance.js, industry-fin.js",
+   "problem": "DHB 2023Q4: doanh thu 65,16, giá vốn trống (gross = doanh thu), LNST mẹ +1.649,258 tỷ (khoản khác 1.802,8) giữa chuỗi lỗ 2023Q1-Q3 (-129,5; -350,3; -308,6). Cycle loại DHB khỏi quý này (LNST đạm 600,9; toàn ngành 800,9) nhưng tab Tài chính ngành và mọi TTM/ROE/biên dùng cả khoản này (toàn ngành 2023Q4 = 2.450,1). Không có cờ/chú thích ở front-end (grep cogs_zero/stale trong Phan-bon/app: 0 kết quả). TTM LNST của DHB bị thổi phồng đến 2024Q3 (1.588 tỷ) và 2024Q4 tụt về 6,8.",
+   "fix": "Thêm chú thích chung ở pb-fin-pnl/pb-fin-returns/pb-04 và ListedCompare: \"2023Q4 DHB gồm khoản ghi nhận một lần ~1,8 nghìn tỷ, giá vốn nguồn = 0\"; ở Chu kỳ ghi rõ loại cả LNST của DHB (đang chỉ ghi \"doanh thu đặt null\"). Quyết định có chuẩn hóa chuỗi hay không cần thuyết minh BCTC (không tự sửa).",
+   "files": [
+    "data/fertilizer-data.json",
+    "scripts/cycle_configs/fertilizer.py",
+    "Phan-bon/app/fertilizer-finance.js",
+    "Phan-bon/app/industry-fin.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F02",
+   "severity": "P0",
+   "category": "quant/valuation",
+   "location": "Tài chính ngành › 03 Định giá (data/valuation-backtest/fertilizer.json snapshot; data/consensus-fertilizer.js sector_stats.pe_ttm)",
+   "problem": "P/E ngành 5,9-6,2x (Σ vốn hóa 40.027 tỷ / Σ LNST TTM 6.496 tỷ = 6,16x, khớp pe_ttm 6,16) là P/E trailing tại đỉnh lợi nhuận. Q2/2026 LNST mẹ ngành 2.866 tỷ (biên gộp 25,8%) nằm trong TTM; Q3/2026 chỉ 759 tỷ (biên 15,3%, giá urê TB quý 399 vs 693 Q2). Quy đổi Q3 x 4 = 3.036 tỷ -> P/E ~13,2x, gấp ~2,1 lần. Nhóm đạm: TTM 5.332 vs Q3 x 4 = 2.424. Không có P/E chuẩn hóa chu kỳ, forward null (n_lnst = 0 mọi mã), peer-valuation dùng 4 chart mẫu mặc định (ROE TTM, 1/PE).",
+   "fix": "Ở khối Định giá (chữ + chú thích, không bỏ chart) ghi rõ \"P/E trailing gồm Q2/2026 đỉnh\"; thêm mốc LNST quý gần nhất x 4 và LNST TB 8-12 quý làm đường tham chiếu ở chart P/E; valuation-backtest gắn cảnh báo \"đỉnh chu kỳ\" khi biên gộp quý > biên TB 5 năm.",
+   "files": [
+    "Phan-bon/app/peer-valuation.js",
+    "Phan-bon/app/sector-consensus.js",
+    "Phan-bon/app/valuation-history-chart.js",
+    "data/valuation-backtest/fertilizer.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F03",
+   "severity": "P0",
+   "category": "cycle-logic",
+   "location": "data/cycle/fertilizer.json views.all.op.rows (2026-10, 2026-11); Phan-bon/app/sector-cycle.js cy-main/cy-verdict",
+   "problem": "Pha giá view Toàn ngành T11/2026 = \"Mở rộng\" với g3 = +2,58% trong khi deadband g = 10,21% (|g| nằm trong vùng chết) và mức chỉ số 198,8 thấp hơn 30,2% so đỉnh T4/2026 (284,7), urê đi ngang 390-420 từ T7, DAP -2,9% MoM. \"Mở rộng\" đến từ hiệu ứng nền (T11/2025 thấp: DAP 708, urê 409) cộng d dương nhỏ. Cùng lúc chế độ xác nhận = \"down\" (downturn 2026-09), pha cơ bản LNST 2026Q3 = \"Suy giảm\" (LNST YoY -8,9%, biên 25,8% -> 15,3%). 31/129 tháng của view all có |g3| trong deadband nhưng vẫn mang pha có hướng (engine chủ ý: db_g chỉ ghi lại, cycle_engine.classify).",
+   "fix": "Hiển thị nhãn pha kèm cờ \"g trong vùng chết (không phân biệt khỏi 0)\" khi |g3| <= deadband.g; hiển thị cạnh pha giá cả pha cơ bản quý và chế độ xác nhận; thêm đường mức giá (index) cạnh g3 để thấy 30% đã mất từ đỉnh. Không đổi thuật toán pha.",
+   "files": [
+    "Phan-bon/app/sector-cycle.js",
+    "assets/sector-cycle.js",
+    "scripts/cycle_engine.py"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F04",
+   "severity": "P1",
+   "category": "traceability",
+   "location": "scripts/cycle_configs/fertilizer.py indicators/ops; Phan-bon/app/sector-cycle.js indCard",
+   "problem": "Thẻ chỉ báo ind-<id> vẽ lại chuỗi từ data/cycle/fertilizer.json, không có liên kết về chart gốc của Bức tranh (grep \"pb-\" trong sector-cycle.js: 0). 6/8 chỉ báo có chart cùng chuỗi (khớp 100% giá trị) nhưng người dùng không lần được; dap_spread và op price_index không có chart gốc.",
+   "fix": "Thêm trường source_blocks vào cấu hình chỉ báo: urea_wb [pb-10,pb-13,pb-all-61], urea_zce [pb-11], dap_wb [pb-15,pb-16], brent_wb [pb-u-brent], urea_output [pb-30], npk_output [pb-33], rice5 [pb-all-42]; render link \"Xem chart gốc\" dùng cơ chế goBlock sẵn có (fertilizer.js:416). Bảng đầy đủ ở indicator_mapping.",
+   "files": [
+    "scripts/cycle_configs/fertilizer.py",
+    "Phan-bon/app/sector-cycle.js",
+    "assets/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F05",
+   "severity": "P1",
+   "category": "traceability",
+   "location": "data/cycle/fertilizer.json views.all.op (price_index) vs Phan-bon/app/fert-overview.js chart61",
+   "problem": "Chuỗi điều khiển pha view Toàn ngành (50% urê + 50% DAP, TB 2015-19 = 100) không có chart nào trong Bức tranh; chart gần nhất pb-all-61 là WB Fertilizers Index (2010 = 100). Lệch số: T11/2026 YoY 1 tháng -0,43% (WB) vs +6,01% (price_index); YoY 3 tháng +1,28% vs +2,58%; T10/2026 -0,85% vs -3,42%. Người đọc thấy chỉ số giảm nhưng pha ghi tăng.",
+   "fix": "Thêm series \"Chỉ số 50/50 urê-DAP\" làm chế độ thứ ba của pb-all-61 (tính từ urea, dap đã có, không cần dữ liệu mới) hoặc chú thích rõ khác biệt dưới chart; cycle ghi trong phase_note \"khác WB Fertilizers Index ở pb-all-61\".",
+   "files": [
+    "Phan-bon/app/fert-overview.js",
+    "scripts/cycle_configs/fertilizer.py"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F06",
+   "severity": "P1",
+   "category": "traceability/economic-logic",
+   "location": "scripts/cycle_configs/fertilizer.py:ind_dap_spread; Phan-bon/app/fertilizer-cost.js (đầu file)",
+   "problem": "dap_spread = DAP - 1,7 x quặng (hệ số 0,46/0,30/0,9 là giả định) không có chart ở Bức tranh, trái nguyên tắc ghi đầu fertilizer-cost.js: \"Không tự giả định định mức hay trọng số để tạo spread\". Kiểm định weak cả 3 mục tiêu (r 0,35 / 0,32 / 0,38, p_adj 1,0) nhưng vẫn nhãn role \"leading\".",
+   "fix": "Đổi role thành \"giả thuyết, chưa kiểm chứng\" hoặc ẩn khỏi danh sách dẫn dắt; nếu giữ, thêm series spread có công thức hiển thị vào pb-c-phos-px (giữ DAP, TSP, quặng) và ghi giả định 1,7 ở chú thích.",
+   "files": [
+    "scripts/cycle_configs/fertilizer.py",
+    "Phan-bon/app/fertilizer-cost.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F07",
+   "severity": "P1",
+   "category": "quant",
+   "location": "data/cycle/fertilizer.json validation.items; sector-cycle.js:774",
+   "problem": "Lag chọn theo r lớn nhất trong 0-6 tháng làm mâu thuẫn: urea_wb \"coincident\" lag 0-2 nhưng urea_zce (cùng hàng hóa, tương quan mức 0,60 với WB, 88 tháng) \"leading\" lag 5; brent lag 6 và rice5 lag 6 đều dính biên lag_range; Brent r = +0,32 ngược direction = -1, rice5 all r = -0,22 ngược direction = +1 nhưng thẻ chỉ báo vẫn in \"Chỉ báo tăng thường đi cùng lợi nhuận tăng\". Chỉ 7/28 cặp supported, 11/28 mẫu nhỏ (n < 24); 1 supported (zce dam) không bền (sens_robust false). Các cặp supported đều thuộc nhóm giá (đồng thời), không chỉ báo dẫn dắt thật nào qua kiểm định.",
+   "fix": "Trong thẻ chỉ báo thay câu tĩnh theo direction bằng câu theo kết quả kiểm định (ví dụ \"r thực nghiệm +0,32, ngược kỳ vọng\"); đổi nhãn role của zce, dap_spread, brent_wb, rice5 thành \"giả thuyết dẫn dắt (chưa được kiểm định xác nhận)\" trong dải phân vị và bảng.",
+   "files": [
+    "Phan-bon/app/sector-cycle.js",
+    "scripts/cycle_configs/fertilizer.py"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F08",
+   "severity": "P1",
+   "category": "quant/look-ahead",
+   "location": "scripts/cycle_configs/fertilizer.py series known; data/cycle/fertilizer.json indicators.known",
+   "problem": "urea_output/npk_output gán known = cuối tháng + 7 ngày cho chuỗi NSO đã điều chỉnh; nguồn ghi \"tháng gần nhất là số ước tính, tháng trước là sơ bộ\" -> giá trị dùng trong kiểm định/backtest không phải số lúc công bố (revision look-ahead). Hải quan (imp/exp) tương tự (cột status chính thức/sơ bộ). BCTC: known = ngày công bố báo cáo (28 quý) và hạn luật (3 quý) - ổn.",
+   "fix": "Ghi giới hạn này vào mục Dữ liệu và phương pháp (cy-s6) và vào thẻ urea_output/npk_output; tách số ước tính ban đầu nếu lưu được vintage.",
+   "files": [
+    "scripts/cycle_configs/fertilizer.py",
+    "Phan-bon/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F09",
+   "severity": "P1",
+   "category": "economic-logic",
+   "location": "scripts/cycle_configs/fertilizer.py drivers[d_volume]; data/cycle/fertilizer.json validation (urea_output r 0,005)",
+   "problem": "Nhận định \"Sản lượng urê và NPK trong nước ít biến động; chu kỳ chủ yếu do giá\" không khớp Q3/2026: sản lượng urê +19,6% YoY (744,6 vs 622,8 nghìn tấn), NPK -7,8% (Q2 -17,1%), xuất khẩu phân bón Q2 +72,8% lượng, nhập khẩu -45,2% lượng Q3. Doanh thu nhóm đạm Q3 +52,6% (11.247,7 vs 7.368,3) khi giá urê TB quý -18,2%: giá x lượng WB/NSO chỉ giải thích ~+0,5%, phần còn lại là giá thực hiện trễ/hợp đồng/hàng thương mại. Pha của Chu kỳ chỉ nhìn giá.",
+   "fix": "Sửa text driver thành mô tả có điều kiện (\"công suất cố định, nhưng 2026 khối lượng xuất khẩu và cơ cấu bán thay đổi mạnh\"); thêm vào cycle chỉ báo xuất/nhập khẩu phân bón (đã có trong Bức tranh pb-all-64, đề xuất trong RESEARCH.md nhưng bị bỏ).",
+   "files": [
+    "scripts/cycle_configs/fertilizer.py",
+    "data/raw/cycle/fertilizer/RESEARCH.md"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F10",
+   "severity": "P1",
+   "category": "integration",
+   "location": "scripts/cycle_configs/fertilizer.py indicators vs Phan-bon/app/fert-overview.js",
+   "problem": "Bức tranh có nhiều chuỗi theo đúng cơ chế driver của cycle nhưng cycle không dùng: Trung Quốc xuất khẩu và Ấn Độ nhập khẩu (pb-all-63a/b), khí TTF (28,4 USD/MMBtu T11/2026 từ 9,5 T12/2025; chi phí biên EU ~740 USD/tấn theo news.json so urê 414), kali, xuất/nhập khẩu phân bón (pb-all-64), ONI. Driver d_demand ghi \"chính sách xuất khẩu Trung Quốc, nhu cầu Ấn Độ, giá khí châu Âu\" nhưng chỉ gắn rice5 và urea_zce; d_earn không có chỉ báo.",
+   "fix": "Thêm vào indicators[] (hoặc ghi rõ \"chưa đưa vào kiểm định\") các chuỗi có sẵn: gas_eu, potash, exp_fert/imp_fert qty, cn_exp (đến 2024-12), in_imp. Không cần dữ liệu mới (đã có trong fertilizer-data.json).",
+   "files": [
+    "scripts/cycle_configs/fertilizer.py",
+    "data/fertilizer-data.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F11",
+   "severity": "P1",
+   "category": "economic-logic",
+   "location": "Phan-bon/app/fertilizer-cost.js corrNote/pearson (pb-c-gas-gm, pb-c-coal-gm, pb-c-phos-gm, pb-c-npk-gm, insight)",
+   "problem": "Tương quan Pearson trên MỨC biên gộp quý vs MỨC giá quý (từ 2021Q1, ~23 quý, không YoY, không sai phân) -> dễ giả hồi quy do cả hai chuỗi có xu hướng/biến cố 2021-22 và 2026. Trái kết quả kiểm định ở tab Chu kỳ (YoY, Newey-West, Holm): ví dụ DAP -> biên lân r = -0,18 (weak) trong cycle. Câu chữ \"Hệ số âm nghĩa là giá urê tăng đi kèm biên gộp NPK giảm\" được in cạnh chart.",
+   "fix": "Đổi câu insight sang YoY/chênh lệch hoặc trỏ kết quả kiểm định cycle; ghi rõ \"tương quan mức, mẫu ~20 quý\".",
+   "files": [
+    "Phan-bon/app/fertilizer-cost.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "PB-F12",
+   "severity": "P1",
+   "category": "data-consistency/stale",
+   "location": "data/consensus-fertilizer.js plan_lnst26 vs data/fertilizer-data.json fin",
+   "problem": "Chart sector-cs-lnst chỉ còn kế hoạch ĐHĐCĐ (n_lnst = 0 mọi mã) và kế hoạch đã lỗi thời: 9T/2026 LNST mẹ DPM 1.348 = 1,98x kế hoạch 680; DCM 2.282 = 1,93x kế hoạch 1.182; DHB 989 = 5,11x kế hoạch 193,6. Cũng khác ngày: consensus as_of 2026-12-01, P/B 1,273; valuation-backtest asof 2026-12-09, P/B 1,216. sector_stats.pb_series rỗng nên chart sector-cs-pb (P/B theo tuần) không có chuỗi. GMT: DPM chỉ 2 CTCK, BFC 1 CTCK (SADIF, BÁN, -38,5%).",
+   "fix": "Gắn nhãn \"kế hoạch lập trước cú sốc giá 2026\" ở sector-cs-lnst và hiển thị 9T thực hiện/kế hoạch; ghi \"chưa có dự phóng\" thay vì vẽ khi n_lnst = 0; thống nhất ngày dữ liệu hiển thị.",
+   "files": [
+    "Phan-bon/app/sector-consensus.js",
+    "data/consensus-fertilizer.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F13",
+   "severity": "P1",
+   "category": "cross-tab/navigation",
+   "location": "data/fertilizer/news.json topics[].related_data; Phan-bon/app/fertilizer-news.js",
+   "problem": "Nhãn điều hướng của chủ đề lỗi thời so với thứ tự tab hiện tại (02 Phân đạm, 03 Nguồn khí, 04 Phân lân & DAP, 05 NPK & kali): news ghi \"01 Phân đạm (urê)\", \"04 Nguồn khí\", \"02 Phân lân & DAP\", \"05 Ma trận tác động\" (?sub=matrix#mt2 hiện rơi về 01 Toàn ngành vì tab đã bỏ ngày 04/12). Link ?sub= vẫn đúng, chỉ nhãn sai.",
+   "fix": "Sửa 4 chuỗi related_data trong news.json (hoặc sinh nhãn từ index.html) rồi chạy scripts/build_fertilizer_news.py.",
+   "files": [
+    "data/fertilizer/news.json",
+    "data/fertilizer-news.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "PB-F14",
+   "severity": "P1",
+   "category": "economic-logic",
+   "location": "Phan-bon/app/fert-overview.js chart21 (pb-all-21)",
+   "problem": "\"Tiêu thụ biểu kiến\" = sản xuất urê + NPK + nhập khẩu - xuất khẩu; NPK dùng urê, DAP, kali làm đầu vào và nhập khẩu \"phân bón các loại\" gồm nguyên liệu NPK: đếm trùng dinh dưỡng; chưa trừ tồn kho. Ghi chú nói proxy nhưng không nêu đếm trùng. Thiếu NK 2025Q1 làm YTD/YoY Q1/2026 không tính được (imp_qty 2025Q1 = None).",
+   "fix": "Thêm câu \"urê dùng làm nguyên liệu NPK được tính hai lần\" vào note của pb-all-21; ưu tiên hiển thị cùng tháng/YoY thay vì mức tuyệt đối.",
+   "files": [
+    "Phan-bon/app/fert-overview.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "PB-F15",
+   "severity": "P1",
+   "category": "quant/backtest",
+   "location": "data/cycle/fertilizer-research.json phase_backtest; data/valuation-backtest/fertilizer.json evidence",
+   "problem": "Backtest pha: mọi ô excess return đều \"weak\" hoặc \"insufficient\" (không pha nào supported; recovery/contraction của view Lân & NPK insufficient; regime up/down view all insufficient). Mẫu nhỏ: 9 mã, 1 ngành, 8 sự kiện chuyển pha view all, survivorship chưa đo (delisted = []). Tín hiệu mới nhất (upturn 2026-06-03, pha Mở rộng): 6 tháng sau -13,1% (VN-Index -9,4%), trước tín hiệu 3 tháng đã -11,8 điểm % so VN-Index -> giá cổ phiếu đã đi trước pha giá hàng hóa (chu kỳ thị trường vs cơ bản). Backtest định giá: P/E percentile 60T chỉ 18/106 tháng, evidence = Insufficient Evidence, criteria_locked = false.",
+   "fix": "Giữ nguyên chart; thêm dòng đầu tab 05: \"Không pha nào đạt mức bằng chứng supported; kết quả chỉ mô tả\" (đọc từ verdict) và đưa chỉ báo giá cổ phiếu (pre3) cạnh pha để thấy độ trễ.",
+   "files": [
+    "Phan-bon/app/sector-cycle.js",
+    "data/cycle/fertilizer-research.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F16",
+   "severity": "P2",
+   "category": "content/stale-ref",
+   "location": "Phan-bon/app/fert-overview.js:402; fertilizer-cost.js:147; outlook-config.js:11",
+   "problem": "Tham chiếu lỗi thời trong chữ: \"xem 3.2 để đối chiếu\" (mục 03 chỉ có 1 chart pb-all-31); \"(2A.2)\" trong info pb-c-gas-brent (không còn mục 2A.2); nhãn ô số cứng \"Sản lượng NPK 10 tháng\" trong SECTOR_OUTLOOK sẽ lệch khi sang tháng 11 (tab NPK dựng nhãn `Sản lượng NPK ${M} tháng`). Dead code: FertCost matrix/npkIn và fertilizer.js sources() không được gọi, còn chữ \"chờ hạn mức 27/11\".",
+   "fix": "Sửa 3 chuỗi chữ; bỏ cứng số tháng trong outlook-config (khớp tiền tố \"Sản lượng NPK \" và lấy số tháng từ KPI).",
+   "files": [
+    "Phan-bon/app/fert-overview.js",
+    "Phan-bon/app/fertilizer-cost.js",
+    "Phan-bon/app/outlook-config.js"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "PB-F17",
+   "severity": "P2",
+   "category": "viz",
+   "location": "Phan-bon/app/fertilizer-finance.js:pb-fin-conversion",
+   "problem": "Chart \"Lợi nhuận chuyển thành tiền\" vẽ \"Biên CFO (%) ÷ 100\" cùng trục \"lần\" với CFO/EBITDA và CFO/LNST: ba đại lượng khác bản chất chung một trục.",
+   "fix": "Đổi nhãn đơn vị/tooltip thành \"tỷ lệ (lần hoặc %/100)\" hoặc tách biên CFO sang trục phụ.",
+   "files": [
+    "Phan-bon/app/fertilizer-finance.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F18",
+   "severity": "P2",
+   "category": "viz/consistency",
+   "location": "fertilizer.js (pb-u-brent-t, pb-c-gas-brent, pb-u-brent); chart khí",
+   "problem": "Cùng chuỗi Brent ở 3 chart với 2 cửa sổ (2021-01 và 2021Q1) trong khi khí TTF từ 2019-01 và cycle từ 2015: không thấy giai đoạn 2015-2020; bảng nhiệt tô màu dùng chung thang ±5/15/30% cho giá và sản lượng (pb-13/16/18/32/34).",
+   "fix": "Đồng bộ cửa sổ lịch sử với chuỗi có sẵn (2015+) hoặc ghi lý do; không đổi dữ liệu.",
+   "files": [
+    "Phan-bon/app/fertilizer.js",
+    "Phan-bon/app/fertilizer-cost.js"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F19",
+   "severity": "P2",
+   "category": "data-quality",
+   "location": "data/fertilizer-data.json urea_output/npk_output",
+   "problem": "Giá trị lặp đúng tháng trước (urea_output 2023-10 = 2023-11 = 216,5428; npk_output 2021-01, 2022-01) và thiếu 2018-03 hiển thị như số thật ở pb-30/33; giá WB lặp đúng tháng trước 2015-02, 2018-03, 2019-04..06, 2020-11..12 (cờ ở data_quality.outliers).",
+   "fix": "Gắn dấu \"lặp số tháng trước\" trên chart khi flag có trong data_quality.",
+   "files": [
+    "Phan-bon/app/fertilizer.js",
+    "data/cycle/fertilizer.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F20",
+   "severity": "P1",
+   "category": "integration",
+   "location": "data/sector-assessment/fertilizer.json; Phan-bon/app/sector-assessment.js",
+   "problem": "Khối Đánh giá ngành/Catalyst rỗng (status \"illustration\", theses = [], catalysts = [], score = null) nên trang không có kết luận có bằng chứng; catalyst định tính chỉ nằm trong tab Chủ đề nóng (mục \"Theo dõi\") không gắn chart/ngày/ngưỡng. Ví dụ thuế xuất khẩu 5% -> 0% (CafeF 19/10), hạn ngạch TQ 2027, TTF mùa đông đã có trong news.json nhưng không nối với chỉ báo.",
+   "fix": "Điền catalysts từ news.json (đã có ngày, nguồn, chủ đề) kèm chỉ báo kiểm chứng (urê WB/ZCE, TTF, thuế); không viết luận điểm khi chưa có bằng chứng.",
+   "files": [
+    "data/sector-assessment/fertilizer.json",
+    "data/fertilizer/news.json"
+   ],
+   "auto_fixable": false
+  },
+  {
+   "id": "PB-F21",
+   "severity": "P2",
+   "category": "economic-logic",
+   "location": "news.json events ev3 vs fin; Phan-bon/app/fertilizer.js listed",
+   "problem": "Aggregate nhóm đạm Q3/2026 LNST +29,4% YoY che phân hóa: DPM LNST mẹ 40,4 tỷ (-82,9%: 236,4 -> 40,4), DCM +31,1% (327,7 -> 429,6), DHB từ -95,9 lên +135,8. Cycle ghi pha nhóm \"Giảm tốc\"; news dùng LNST hợp nhất 44,9 (DPM) còn dashboard dùng LNST mẹ 40,4: hai định nghĩa không nhãn.",
+   "fix": "Ở thẻ pb-04 và news ghi rõ \"LNST cổ đông mẹ\"; cy-d-contrib đã có kiểm tra độ rộng, thêm đường dẫn từ pha nhóm tới thẻ này.",
+   "files": [
+    "Phan-bon/app/fertilizer.js",
+    "data/fertilizer/news.json"
+   ],
+   "auto_fixable": true
+  },
+  {
+   "id": "PB-F22",
+   "severity": "P2",
+   "category": "quant",
+   "location": "data/cycle/fertilizer.json config; scripts/sector_cycle_build.py",
+   "problem": "Giá WB gán known = cuối tháng + 3 ngày nhưng Pink Sheet cập nhật ~ngày làm việc thứ 2-3 và có điều chỉnh nhỏ; gạo FAO +30 ngày. Phase confirm = 3 kỳ, band 5%/3% cố định trước khi đủ 12 quan sát. BCTC từ 2019Q1: 27 quý YoY, chỉ 1 đợt giá lớn (2021-22) và 1 đợt 2026 -> kiểm định dựa gần như 2 chu kỳ.",
+   "fix": "Ghi mẫu hiệu dụng (2 chu kỳ) vào mục phương pháp.",
+   "files": [
+    "Phan-bon/app/sector-cycle.js"
+   ],
+   "auto_fixable": false
+  }
+ ],
+ "content_candidates": [
+  {
+   "location": "Phan-bon/app/fert-overview.js:section1 .fo-pulse (3 đoạn)",
+   "type": "text",
+   "reason": "lặp YoY/YTD/phân vị đã có ở hàng KPI và pb-all-61",
+   "suggestion": "rút còn 1 câu nối cơ chế, giữ số ở KPI"
+  },
+  {
+   "location": "Phan-bon/app/fertilizer.js:brief .db-lead",
+   "type": "text",
+   "reason": "lặp đủ 4 giá trị của 4 ô ngay dưới",
+   "suggestion": "thay bằng 1 câu đổi hướng chính (không lặp số)"
+  },
+  {
+   "location": "c.ins() dưới pb-all-21/41/42/44/51/52/61/62/63/64",
+   "type": "text",
+   "reason": "mỗi câu nhắc lại giá trị mới nhất + YoY có trong chart và nút Bảng",
+   "suggestion": "rút câu, giữ phần không có trong chart (quan hệ giữa các chuỗi)"
+  },
+  {
+   "location": "Phan-bon/app/fertilizer-cost.js corrNote (4 insight)",
+   "type": "text",
+   "reason": "tương quan mức ~20 quý trùng và yếu hơn kết quả kiểm định Chu kỳ",
+   "suggestion": "thay bằng liên kết tới kiểm định tab Chu kỳ"
+  },
+  {
+   "location": "note dài dưới chart (pb-all-21, 41, 42, 44, 52, 61, 62, 63)",
+   "type": "text",
+   "reason": "4-5 dòng phương pháp nên gộp vào nút ⓘ như chart khác",
+   "suggestion": "chuyển sang ⓘ nhất quán"
+  }
+ ],
+ "review_list": [
+  "pb-all-41 (diện tích thu hoạch 12 nhóm cây, FAO đến 2024) và pb-all-44 (cường độ phân bón, 2 mẫu số khác nhau): chưa rõ giá trị ra quyết định ngắn hạn; giữ nguyên",
+  "pb-all-52 mưa 5 vùng ERA5 (2 điểm lưới/vùng) và pb-all-51 ONI: chỉ báo dẫn dắt định tính, chưa có kiểm định với doanh thu; giữ",
+  "pb-all-31 Gantt: khung gieo cấy suy ra từ ngưỡng 8% tiến độ; lịch bón theo QĐ 4043 chỉ đúng với lúa ĐBSCL; vạch \"hôm nay\" theo đồng hồ trình duyệt",
+  "pb-u-brent-t / pb-u-brent / pb-c-gas-brent: cùng chuỗi Brent ở 3 chart (twin được cố ý); giữ",
+  "pb-c-gas-map / pb-c-gas-pipes (Leaflet) và pb-05: chưa mở render; không đánh giá giá trị",
+  "sector-cs-pb: sector_stats.pb_series = [] -> chưa chắc chart có vẽ được; cần xem render",
+  "peer-valuation: không có PROFILES cho phân bón nên dùng 4 chart mẫu mặc định (pb_roe, gm_roe, yield, pe_evcf); chưa mở render để xác nhận chart nào hiện ra",
+  "sector-overview.js / outlook-config.js: thẻ \"Triển vọng\" 3 biến có hiển thị ở tab Tổng quan không (index.html không có pane riêng); chưa xác nhận",
+  "FertCost matrix, npkIn và fertilizer.js sources(): mã không được gọi; giữ cho đến khi người dùng quyết định",
+  "sector-assessment/fertilizer.json status = illustration rỗng: chưa rõ có hiển thị khối trống ở trang không",
+  "Mục fin tab Chu kỳ: known_basis \"deadline\" 3 quý đầu 2019; chưa kiểm tra ngày công bố thực"
+ ],
+ "limitations": [
+  "Chỉ đọc mã và dữ liệu; không chạy trình duyệt (file:// bị chặn, không dựng server) nên danh sách chart suy ra từ mã: heat/seasonal/ListedCompare/vbt-* sinh động theo dữ liệu, id vbt-* và pb-fin-dn-* ghi theo mẫu",
+  "Không kiểm chứng ngoài repo: số liệu WB, NSO, Hải quan, VNDirect lấy nguyên từ file; chỉ đối chiếu chéo giữa các file trong repo",
+  "Không đọc AI_WORKSPACE (không có trong worktree) và không đọc DASHBOARD_WORKFLOW.md đầy đủ",
+  "Không tính lại kiểm định (corr, p_adj) mà đọc từ data/cycle/fertilizer.json; chỉ tái tạo công thức price_index và dap_spread (khớp)",
+  "Các so sánh quý dùng nhóm DPM+DCM+DHB (đạm) và 6 mã còn lại (lân & NPK) đúng cấu hình cycle"
+ ],
+ "scorecard_before": {
+  "data_consistency": {
+   "score": 13,
+   "max": 20,
+   "reason": "Chuỗi cycle khớp 100% với fertilizer-data (urê, DAP, Brent, sản lượng, gạo, ZCE) và fin Q3/2026 khớp; trừ điểm: DHB 2023Q4 hai tab hai số (F01), nhãn LNST mẹ vs hợp nhất, giá trị lặp/thiếu không cờ ở chart, ngày dữ liệu consensus khác backtest (F12), nhãn nav lỗi thời (F13, F16)"
+  },
+  "economic_logic": {
+   "score": 13,
+   "max": 20,
+   "reason": "Chuỗi cơ chế rõ (giá -> biên -> lợi nhuận, trễ tồn kho, khí neo dầu) và ghi proxy trung thực; trừ điểm: nhận định \"sản lượng ít biến động\" sai với 2026 (F09), tương quan mức (F11), bỏ sót TQ/Ấn Độ/TTF trong cycle (F10), spread giả định (F06)"
+  },
+  "investment_insight": {
+   "score": 11,
+   "max": 20,
+   "reason": "Bức tranh cung-cầu-giá phủ rộng, nhưng thiếu giá bán nội địa, giá khí thực, tồn kho, forecast; P/E trailing tại đỉnh không cảnh báo (F02); catalyst/đánh giá ngành rỗng (F20); kết luận pha không gắn lợi nhuận hiện tại (F03)"
+  },
+  "integration": {
+   "score": 8,
+   "max": 20,
+   "reason": "Cycle và Bức tranh dùng chung dữ liệu nhưng không có liên kết chart gốc (F04); price_index và dap_spread không có chart gốc (F05, F06); 6/8 chỉ báo cùng chuỗi; news link nhãn cũ (F13)"
+  },
+  "quant": {
+   "score": 6,
+   "max": 10,
+   "reason": "Thiết kế mạnh (NW-HAC, Holm, bootstrap khối, deadband MAD expanding, known date); trừ điểm: lag chọn tối đa r và mâu thuẫn ZCE/WB, 11/28 mẫu nhỏ, backtest không pha nào supported, revision NSO (F07, F08, F15)"
+  },
+  "viz": {
+   "score": 4,
+   "max": 5,
+   "reason": "Chart thống nhất theme FISC, có nút Bảng, ghi nguồn, đơn vị rõ; lỗi nhỏ: trục khác bản chất ở pb-fin-conversion, cửa sổ Brent/khí khác nhau (F17, F18)"
+  },
+  "crosstab": {
+   "score": 3,
+   "max": 5,
+   "reason": "Số khớp giữa Bức tranh/Chu kỳ/BCTC, nhưng DHB 2023Q4 và nhãn tab; định nghĩa LNST khác nhau giữa news và dashboard (F01, F13, F21)"
+  },
+  "total": 58
+ },
+ "stats": {
+  "n_chart_entries": 97,
+  "n_static_pages_charts": 87,
+  "n_indicators": 8,
+  "n_traced": 7,
+  "n_findings": 22
+ }
+}

@@ -196,7 +196,7 @@ kpi('spk-hrc',hL?nf(hL.value,0):'—',hL?'CNY/tấn · '+short(hL.date):'—',hL
 kpi('spk-ton',tL?nf(tL.value,1):'—',tL?'nghìn đ/m² · '+short(tL.date):'—',tL?signed(tY,0)+'% so cùng kỳ':'',ton.slice(-12).map(r=>r.value),C.grey);
 kpi('spk-ore',oL?nf(oL.value,0):'—',oL?'CNY/tấn · '+short(oL.date):'—',oL?signed(oY,0)+'% so cùng kỳ':'',ore.slice(-12).map(r=>r.value),C.gold);
 kpi('spk-bar',bar.at(-1)?nf(bar.at(-1).value,0):'—',bar.at(-1)?'nghìn tấn · '+mon(bar.at(-1).date):'—',barY!=null?'lũy kế '+signed(barY,0)+'%':'',bar.slice(-12).map(r=>r.value),C.navy);
-kpi('spk-pe',peL?nf(peL[1],1)+'x':'—',peL?'P/E thép XD & HRC · '+short(peL[0]):'—',peL?'P/B '+nf(peL[2],2)+'x':'',pe.slice(-30).map(r=>r[1]),C.grey);
+kpi('spk-pe',peL?nf(peL[1],1)+'x':'—',peL?'P/E thép XD & HRC · '+short(peL[0]):'—',peL?'P/B '+nf(peL[2],2)+'x (nhóm Thép XD & HRC) · P/E theo lợi nhuận đã ghi nhận, ngành chu kỳ nên đọc cùng P/B':'',pe.slice(-30).map(r=>r[1]),C.grey);
 // 28/11/2026 (khung chuẩn Điện: mỗi sub-tab Bức tranh ngành 2–4 ô số): thêm ô từ chuỗi và chỉ số dẫn xuất đã vẽ ở chart cùng sub-tab, không số mới.
 kpi('spk-exp',eL?nf(eL.value,0):'—',eL?'triệu USD · '+mon(eL.date):'—',expY!=null?'lũy kế '+signed(expY,0)+'%':'',exp.slice(-12).map(r=>r.value),C.teal);
 kpi('spk-spread',spUsd!=null?nf(spUsd,0):'—',spL&&spUsd!=null?'USD/tấn · '+short(spL.date):'—',spL?nf(spL.cny,0)+' CNY/t'+(sp3?', 3 tháng trước '+nf(sp3.cny,0):''):'',spread.slice(-12).map(r=>r.usd),C.navy);

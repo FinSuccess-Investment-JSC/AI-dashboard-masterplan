@@ -1,0 +1,319 @@
+BEFORE 8de77263a charts=2993  AFTER 9e92e0d4a charts=3005
+chart_missing: 59
+   - Bat-dong-san-KCN/|mt2|Bức tranh ngành > 02Nhu cầu|FDI đăng ký và thực hiện, 2022–2028F#
+   - Bat-dong-san-KCN/|mt2|Bức tranh ngành > 02Nhu cầu|IIP công nghiệp chế biến, chế tạo so cùng kỳ#
+   - Bat-dong-san-KCN/|mt2|Bức tranh ngành > 02Nhu cầu|Tổng hấp thụ 4 quý trượt · CBRE Tier 1#
+   - Det-may/|mt2|Bức tranh ngành > 03Dệt nhuộm – May|Tăng trưởng nhập khẩu nguyên liệu dệt may#~svg
+   - Det-may/|mt2|Bức tranh ngành > 04Thị trường & nhãn hàng|EU nhập khẩu may mặc từ ngoài EU#~svg
+   - Det-may/|mt2|Bức tranh ngành > Đơn hàng & nhãn hàng|Kho Mỹ dẫn trước đơn hàng Việt Nam: tồn kho/doanh số (đảo chiều, dịch +6 tháng) và XK dệt may sang Mỹ so cùng kỳ (% so cùng kỳ)ⓘ#
+   - Ca-tra/|mt2|Bức tranh ngành > 01Thị trường thế giới|Mỹ nhập khẩu phi lê cá tra Việt Nam theo tháng (triệu USD)i#
+   - Ca-tra/|mt2|Bức tranh ngành > 02Xuất khẩu Việt Nam|Kim ngạch xuất khẩu cá tra theo tháng (triệu USD)i#
+   - Ca-tra/|mt2|Bức tranh ngành > 04Chuỗi cá tra|Giá bã đậu nành và ngô CBOTi#
+   - Ca-tra/|mt2|Bức tranh ngành > 04Chuỗi cá tra|Giá bột cá thế giới (USD/tấn)i#
+   - Ca-tra/|mt2|Bức tranh ngành > 04Chuỗi cá tra|Giá cá tra giống (nghìn đ/kg)i#
+   - Ca-tra/|mt2|Bức tranh ngành > 04Chuỗi cá tra|Giá cá tra nguyên liệu (nghìn đ/kg)i#
+   - Tom/|mt2|Bức tranh ngành > 01Thị trường thế giới|Giá nhập khẩu tôm theo nước xuất xứ#
+   - Tom/|mt2|Bức tranh ngành > 02Thị trường Việt Nam|Giá nguyên liệu thức ăn tôm#
+   - Tom/|mt2|Bức tranh ngành > 02Thị trường Việt Nam|Kim ngạch xuất khẩu tôm Việt Nam theo tháng#
+   - Xay-dung/|mt2|Bức tranh ngành > 03Thi công hạ tầng|Rổ giá vật liệu nhà thầu đường — chỉ số 2024 = 100i#
+   - Chan-nuoi/|mt14|Tài chính ngành > 02Doanh nghiệp niêm yết|Biên gộp so với giá heo bình quân quý#
+   - Chan-nuoi/|mt2|Bức tranh ngành > 01Thức ăn chăn nuôi|Giá ngô, khô đậu tương, đậu tương, lúa mì thế giới#
+   - Chan-nuoi/|mt2|Bức tranh ngành > 01Thức ăn chăn nuôi|Sản lượng thức ăn gia súc#
+   - Chan-nuoi/|mt2|Bức tranh ngành > 02Chăn nuôi heo|Giá heo hơi toàn quốc nhiều năm và mùa vụ#
+   - Chan-nuoi/|mt2|Bức tranh ngành > 02Chăn nuôi heo|Tổng đàn heo cuối kỳ so cùng kỳ#
+   - Sua/|mt14|Tài chính ngành > 02Doanh nghiệp niêm yết|P/E rổ sữa (lần)ⓘ#
+   - Sua/|mt2|Bức tranh ngành > 02Nguồn sữa nguyên liệu|Nhập khẩu sữa theo tháng (triệu USD)#
+   - Bia/|mt2|Bức tranh ngành > 02Đầu vào|Giá nguyên liệu bia thế giới (chỉ số, bình quân 2019 = 100)#
+   - Bia/|mt2|Bức tranh ngành > 02Đầu vào|Giá nhôm theo USD và quy ra VND (chỉ số, bình quân 2019 = 100)#
+   - Bia/|mt2|Bức tranh ngành > 02Đầu vào|Tỷ giá trung tâm USD/VND (VND)#
+   - O-to-xe-may/|mt2|Bức tranh ngành > 01Ô tô|Doanh số xe lắp ráp trong nước và nhập khẩu nguyên chiếc#
+   - O-to-xe-may/|mt2|Bức tranh ngành > 01Ô tô|Doanh số ô tô theo nguồn công bố#
+   - O-to-xe-may/|mt2|Bức tranh ngành > 01Ô tô|Nhập khẩu ô tô nguyên chiếc theo nước xuất xứ#
+   - O-to-xe-may/|mt2|Bức tranh ngành > 01Ô tô|Nhập khẩu ô tô nguyên chiếc theo nước xuất xứ#~svg
+   - O-to-xe-may/|mt2|Bức tranh ngành > 01Ô tô|Sản xuất, nhập khẩu nguyên chiếc và doanh số#
+   - O-to-xe-may/|mt2|Bức tranh ngành > 02Xe máy|Sản xuất xe máy và bán ra của thành viên VAMM#
+   - Duoc/|mt2|Bức tranh ngành > 01Toàn ngành|IIP sản xuất thuốc, hóa dược và dược liệu#
+   - Duoc/|mt2|Bức tranh ngành > 01Toàn ngành|Nhập khẩu dược phẩm thành phẩm#
+   - Duoc/|mt2|Bức tranh ngành > 01Toàn ngành|Nhập khẩu nguyên phụ liệu dược phẩm#
+   - Duoc/|mt2|Bức tranh ngành > 02Sản xuất dược|Cơ cấu nhập khẩu nguyên phụ liệu dược theo nước#
+   - Duoc/|mt2|Bức tranh ngành > 02Sản xuất dược|Kim ngạch nhập khẩu nguyên phụ liệu dược#
+   - Duoc/|mt2|Bức tranh ngành > 05An sinh xã hội|Lượt khám chữa bệnh BHYT#
+   - Phan-bon/|mt2|fb-pp-gas|Dầu Brent, bình quân thángⓘ#
+   - Phan-bon/|mt2|fb-pp-npk|Sản lượng phân NPK — so cùng thángⓘ#
+   - Phan-bon/|mt2|fb-pp-phos|Giá DAP thế giới — so cùng tháng#
+   - Phan-bon/|mt2|fb-pp-urea|Giá urê thế giới — so cùng thángⓘ#
+   - Phan-bon/|mt2|fb-pp-urea|Sản lượng phân urê — so cùng thángⓘ#
+   - Phan-bon/|mt2|fb-pp-urea|Urê tương lai Trịnh Châu — 1 nămⓘ#
+   - Xut-clo/|mt2|xc-pp-p4|Giá P4 giao ngay Trung Quốc, cuối mỗi quýⓘ#
+   - Xut-clo/|mt2|xc-pp-xut|Giá xút (NaOH) giao ngay Trung Quốc, cuối mỗi quýⓘ#
+   - Xut-clo/|mt2|xc-pp-xut|Lượng nhập khẩu theo thị trường cung ứngⓘ#
+   - Vien-thong/|mt14|01Tài chính ngành|Biên lợi nhuận theo thời gian (%)#
+   - Vien-thong/|mt14|01Tài chính ngành|CAPEX theo nhóm mô hình (tỷ đồng)#
+   - Vien-thong/|mt14|01Tài chính ngành|Doanh thu và lợi nhuận theo nhóm mô hình (tỷ đồng)#
+   - Vien-thong/|mt2|01Toàn thị trường|Thuê bao tăng thêm ròng trong năm (triệu thuê bao)#
+   - Cao-su/|mt2|cs-pp-demand|Trung Quốc nhập khẩu cao su tự nhiên & tổng hợpⓘ#
+   - Cao-su/|mt2|cs-pp-demand|Xuất khẩu lốp mới Trung Quốcⓘ#
+   - Cao-su/|mt2|cs-pp-export|Lượng xuất khẩu cao suⓘ#
+   - Cao-su/|mt2|cs-pp-export|Đơn giá xuất khẩu cao su#
+   - Cao-su/|mt2|cs-pp-price|Dầu Brentⓘ#
+   - Cao-su/|mt2|cs-pp-price|TSR 20 và RSS 3 — bình quân thángⓘ#
+   - Bao-hiem/cu.html|mt2|Bức tranh ngành > Nhân thọ|Phí gốc và chi trả quyền lợi — Bảo Việt (nghìn tỷ đồng)ⓘ#
+   - Bao-hiem/cu.html|mt2|Bức tranh ngành > Phi nhân thọ|Tỷ lệ bồi thường (% doanh thu phí thuần)ⓘ#
+chart_added: 71
+   - Bat-dong-san-KCN/|mt2|Bức tranh ngành > 02Nhu cầu|FDI đăng ký và thực hiện, 2022–2028Fⓘ#
+   - Bat-dong-san-KCN/|mt2|Bức tranh ngành > 02Nhu cầu|IIP công nghiệp chế biến, chế tạo so cùng kỳⓘ#
+   - Bat-dong-san-KCN/|mt2|Bức tranh ngành > 02Nhu cầu|Tổng hấp thụ 4 quý trượt · CBRE Tier 1ⓘ#
+   - Det-may/|mt2|Bức tranh ngành > 03Dệt nhuộm – May|Tăng trưởng nhập khẩu nguyên liệu dệt mayⓘ#~svg
+   - Det-may/|mt2|Bức tranh ngành > 04Thị trường & nhãn hàng|EU nhập khẩu may mặc từ ngoài EUⓘ#~svg
+   - Det-may/|mt2|Bức tranh ngành > Đơn hàng & nhãn hàng|Tồn kho/doanh số Mỹ (đảo chiều, dịch 6 tháng) và XK dệt may sang Mỹ so cùng kỳ (% so cùng kỳ)ⓘ#
+   - Nong-nghiep/|mt2|nn-pp-balance|nn-55
+   - Nong-nghiep/|mt2|nn-pp-balance|nn-56
+   - Nong-nghiep/|mt2|nn-pp-trade|nn-48
+   - Ca-tra/|mt2|Bức tranh ngành > 01Thị trường thế giới|Mỹ nhập khẩu phi lê cá tra Việt Nam theo tháng (triệu USD)iⓘ#
+   - Ca-tra/|mt2|Bức tranh ngành > 02Xuất khẩu Việt Nam|Kim ngạch xuất khẩu cá tra theo tháng (triệu USD)iⓘ#
+   - Ca-tra/|mt2|Bức tranh ngành > 04Chuỗi cá tra|Giá bã đậu nành và ngô CBOTiⓘ#
+   - Ca-tra/|mt2|Bức tranh ngành > 04Chuỗi cá tra|Giá bột cá thế giới (USD/tấn)iⓘ#
+   - Ca-tra/|mt2|Bức tranh ngành > 04Chuỗi cá tra|Giá cá tra giống (nghìn đ/kg)iⓘ#
+   - Ca-tra/|mt2|Bức tranh ngành > 04Chuỗi cá tra|Giá cá tra nguyên liệu (nghìn đ/kg)iⓘ#
+   - Tom/|mt2|Bức tranh ngành > 01Thị trường thế giới|Giá nhập khẩu tôm theo nước xuất xứⓘ#
+   - Tom/|mt2|Bức tranh ngành > 02Thị trường Việt Nam|Giá nguyên liệu thức ăn tômⓘ#
+   - Tom/|mt2|Bức tranh ngành > 02Thị trường Việt Nam|Kim ngạch xuất khẩu tôm Việt Namⓘ#
+   - Thep/|mt2|Bức tranh ngành > 01Toàn ngành|Giá nguyên liệu đầu vào ngành thépⓘ#
+   - Thep/|mt2|Bức tranh ngành > 01Toàn ngành|Giá nguyên liệu đầu vào ngành thépⓘ#~dup1
+   - Thep/|mt2|Bức tranh ngành > 01Toàn ngành|Giá nguyên liệu đầu vào ngành thépⓘ#~dup2
+   - Thep/|mt2|Bức tranh ngành > 01Toàn ngành|Giá nguyên liệu đầu vào ngành thépⓘ#~dup3
+   - Thep/|mt2|Bức tranh ngành > 01Toàn ngành|Kim ngạch xuất nhập khẩu sắt thépⓘ#
+   - Thep/|mt2|Bức tranh ngành > 02Thép xây dựng|Giá thép xây dựng theo thương hiệu (nghìn đ/kg)ⓘ#
+   - Thep/|mt2|Bức tranh ngành > 02Thép xây dựng|Sản lượng thép cán, thép thanh và thép góc (nghìn tấn)ⓘ#
+   - Xay-dung/|mt2|Bức tranh ngành > 03Thi công hạ tầng|Rổ giá vật liệu nhà thầu đường — chỉ số 2024 = 100iⓘ#
+   - Chan-nuoi/|mt14|Tài chính ngành > 02Doanh nghiệp niêm yết|Biên gộp so với giá heo (TB 3 giá cuối tháng của quý)#
+   - Chan-nuoi/|mt2|Bức tranh ngành > 01Thức ăn chăn nuôi|Giá ngô, khô đậu tương, đậu tương, lúa mì thế giớiⓘ#
+   - Chan-nuoi/|mt2|Bức tranh ngành > 01Thức ăn chăn nuôi|Sản lượng thức ăn gia súcⓘ#
+   - Chan-nuoi/|mt2|Bức tranh ngành > 02Chăn nuôi heo|Giá heo hơi toàn quốc nhiều năm và mùa vụⓘ#
+   - Chan-nuoi/|mt2|Bức tranh ngành > 02Chăn nuôi heo|Tổng đàn heo cuối kỳ so cùng kỳⓘ#
+   - Sua/|mt14|Tài chính ngành > 02Doanh nghiệp niêm yết|P/E VNM (rổ Sữa WiData)ⓘ#
+   - Sua/|mt2|Bức tranh ngành > 02Nguồn sữa nguyên liệu|Nhập khẩu sữa theo tháng (triệu USD)ⓘ#
+   - Bia/|mt2|Bức tranh ngành > 02Đầu vào|Chỉ số giá đầu vào tổng hợp và biên gộp SAB, BHN theo quý#
+   - Bia/|mt2|Bức tranh ngành > 02Đầu vào|Chỉ số giá đầu vào tổng hợp và biên gộp SAB, BHN theo quý#~dup1
+   - Bia/|mt2|Bức tranh ngành > 02Đầu vào|Giá nguyên liệu bia thế giới (chỉ số, bình quân 2019 = 100)ⓘ#
+   - Bia/|mt2|Bức tranh ngành > 02Đầu vào|Giá nhôm theo USD và quy ra VND (chỉ số, bình quân 2019 = 100)ⓘ#
+   - Bia/|mt2|Bức tranh ngành > 02Đầu vào|Tỷ giá trung tâm USD/VND (VND)ⓘ#
+   - O-to-xe-may/|mt2|Bức tranh ngành > 01Ô tô|Doanh số xe lắp ráp trong nước và nhập khẩu nguyên chiếcⓘ#
+   - O-to-xe-may/|mt2|Bức tranh ngành > 01Ô tô|Doanh số ô tô theo nguồn công bốⓘ#
+   - O-to-xe-may/|mt2|Bức tranh ngành > 01Ô tô|Nhập khẩu ô tô nguyên chiếc theo nước xuất xứⓘ#
+   - O-to-xe-may/|mt2|Bức tranh ngành > 01Ô tô|Nhập khẩu ô tô nguyên chiếc theo nước xuất xứⓘ#~svg
+   - O-to-xe-may/|mt2|Bức tranh ngành > 01Ô tô|Sản xuất, nhập khẩu nguyên chiếc và doanh sốⓘ#
+   - O-to-xe-may/|mt2|Bức tranh ngành > 02Xe máy|Sản xuất xe máy và bán ra của thành viên VAMMⓘ#
+   - Duoc/|mt2|Bức tranh ngành > 01Toàn ngành|IIP sản xuất thuốc, hóa dược và dược liệuⓘ#
+   - Duoc/|mt2|Bức tranh ngành > 01Toàn ngành|Nhập khẩu dược phẩm thành phẩmⓘ#
+   - Duoc/|mt2|Bức tranh ngành > 01Toàn ngành|Nhập khẩu nguyên phụ liệu dược phẩmⓘ#
+   - Duoc/|mt2|Bức tranh ngành > 02Sản xuất dược|Cơ cấu nhập khẩu nguyên phụ liệu dược theo nướcⓘ#
+   - Duoc/|mt2|Bức tranh ngành > 02Sản xuất dược|Kim ngạch nhập khẩu nguyên phụ liệu dượcⓘ#
+   - Duoc/|mt2|Bức tranh ngành > 05An sinh xã hội|Lượt khám chữa bệnh BHYTⓘ#
+   - Phan-bon/|mt2|fb-pp-gas|Dầu Brent, bình quân thángⓘⓘ#
+   - Phan-bon/|mt2|fb-pp-npk|Sản lượng phân NPK — so cùng thángⓘⓘ#
+   - Phan-bon/|mt2|fb-pp-phos|Giá DAP thế giới — so cùng thángⓘ#
+   - Phan-bon/|mt2|fb-pp-urea|Giá urê thế giới — so cùng thángⓘⓘ#
+   - Phan-bon/|mt2|fb-pp-urea|Sản lượng phân urê — so cùng thángⓘⓘ#
+   - Phan-bon/|mt2|fb-pp-urea|Urê tương lai Trịnh Châu — 1 nămⓘⓘ#
+   - Xut-clo/|mt2|xc-pp-p4|Giá P4 giao ngay Trung Quốc, cuối mỗi quýⓘⓘ#
+   - Xut-clo/|mt2|xc-pp-xut|Giá xút (NaOH) giao ngay Trung Quốc, cuối mỗi quýⓘⓘ#
+   - Xut-clo/|mt2|xc-pp-xut|Lượng nhập khẩu theo thị trường cung ứngⓘⓘ#
+   - Vien-thong/|mt14|01Tài chính ngành|Biên lợi nhuận theo thời gian (%)ⓘ#
+   ... +11
+dataset_missing: 36
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Xác suất thắng 6T theo vùng# :: 'Nền p_rel 46%'
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'Vô điều kiện (4,9%)'
+   - Bat-dong-san/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Xác suất thắng 6T theo vùng# :: 'Nền p_rel 11%'
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'Vô điều kiện (-11,0%)'
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Định giá ngành theo thời gian# :: 'T4'
+   - Bat-dong-san-KCN/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Bat-dong-san-KCN/|mt15|Chu kỳ ngành|cy-c-ind-fdi_registered_ttm :: 'FDI đăng ký, tổng 12 tháng'
+   - Det-may/|mt2|Bức tranh ngành > 03Dệt nhuộm – May|Sản lượng quần áo và IIP sản xuất trang phục (triệu cái)ⓘ# :: 'IIP trang phục YoY (%) ×10'
+   - Cang-bien/|mt2|Bức tranh ngành > 03Cước & vận tải biển|Vận chuyển hàng hóa đường biển (triệu tấn)ⓘ# :: 'Vận chuyển ngoài nước (mọi phương thức)'
+   - Nong-nghiep/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Xay-dung/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Vat-lieu-xay-dung/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Nhua/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Ban-le/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Xác suất thắng 6T theo vùng# :: 'Nền p_rel 17%'
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'Vô điều kiện (-9,6%)'
+   - Chan-nuoi/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Hang-khong/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Sua/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Bia/|mt14|Tài chính ngành > 02Doanh nghiệp niêm yết|P/E rổ bia (lần)ⓘ# :: 'P/E Bia (SAB)'
+   - Bia/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - O-to-xe-may/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Phan-bon/|mt14|pane-subpane|Lợi nhuận chuyển thành tiền đến đâu?# :: 'Biên CFO (%) ÷ 100'
+   - Phan-bon/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Xut-clo/|mt14|pane-subpane|CAPEX toàn ngành theo nhóm doanh nghiệp (tỷ đồng)# :: 'Dự án Nghi Sơn (DGC hợp nhất)'
+   - Xut-clo/|mt14|pane-subpane|Doanh thu và lợi nhuận theo nhóm doanh nghiệp (tỷ đồng)# :: 'Dự án Nghi Sơn (DGC hợp nhất)'
+   - Xut-clo/|mt14|pane-subpane|Phải thu khách hàng theo nhóm doanh nghiệp (tỷ đồng)# :: 'Dự án Nghi Sơn (DGC hợp nhất)'
+   - Xut-clo/|mt14|pane-subpane|Số ngày thu tiền bình quân (DSO) theo nhóm doanh nghiệp (ngày)# :: 'Dự án Nghi Sơn (DGC hợp nhất)'
+   - Xut-clo/|mt14|pane-subpane|XDCB dở dang theo nhóm doanh nghiệp# :: 'Dự án Nghi Sơn (DGC hợp nhất)'
+   - Xut-clo/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Vien-thong/|mt14|01Tài chính ngành|Lợi nhuận chuyển thành tiền đến đâu?# :: 'Biên CFO (%) ÷ 100'
+   - Vien-thong/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Cao-su/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index'
+   - Bao-hiem/cu.html|mt1|Tổng quan ngành > So sánh tài chính|P/B nhân thọ, phi nhân thọ, tái bảo hiểm (lần)ⓘ# :: 'P/B Nhân thọ (BVH)'
+   - Bao-hiem/cu.html|mt2|Bức tranh ngành > Đầu tư & lãi suất|Lợi nhuận hoạt động tài chính (tỷ đồng)ⓘ# :: 'Nhân thọ (BVH)'
+points_reduced: 49
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Làm theo quy tắc định giá, tài sản ra sao?# :: 'Mua và giữ ngành' 49 -> 45
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Làm theo quy tắc định giá, tài sản ra sao?# :: 'Định giá' 49 -> 45
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Làm theo quy tắc định giá, tài sản ra sao?# :: '+ Chu kỳ' 49 -> 45
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Làm theo quy tắc định giá, tài sản ra sao?# :: '+ Động lượng' 49 -> 45
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Làm theo quy tắc định giá, tài sản ra sao?# :: 'VN-Index' 49 -> 45
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Mức sụt giảm từ đỉnh# :: 'Mua và giữ ngành' 49 -> 45
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Mức sụt giảm từ đỉnh# :: 'Định giá' 49 -> 45
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Mức sụt giảm từ đỉnh# :: '+ Chu kỳ' 49 -> 45
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Mức sụt giảm từ đỉnh# :: '+ Động lượng' 49 -> 45
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Mức sụt giảm từ đỉnh# :: 'VN-Index' 49 -> 45
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'Tháng quan sát' 37 -> 33
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: '_lo' 20 -> 19
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'CI 95% (xấp xỉ, đã trừ chồng lấn)' 20 -> 19
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'Đường làm trơn' 20 -> 19
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Làm theo quy tắc định giá, tài sản ra sao?# :: 'Mua và giữ ngành' 49 -> 33
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Làm theo quy tắc định giá, tài sản ra sao?# :: 'Định giá' 49 -> 33
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Làm theo quy tắc định giá, tài sản ra sao?# :: '+ Chu kỳ' 49 -> 33
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Làm theo quy tắc định giá, tài sản ra sao?# :: '+ Động lượng' 49 -> 33
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Làm theo quy tắc định giá, tài sản ra sao?# :: 'VN-Index' 49 -> 33
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Mức sụt giảm từ đỉnh# :: 'Mua và giữ ngành' 49 -> 33
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Mức sụt giảm từ đỉnh# :: 'Định giá' 49 -> 33
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Mức sụt giảm từ đỉnh# :: '+ Chu kỳ' 49 -> 33
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Mức sụt giảm từ đỉnh# :: '+ Động lượng' 49 -> 33
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Mức sụt giảm từ đỉnh# :: 'VN-Index' 49 -> 33
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'Tháng quan sát' 37 -> 23
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: '_lo' 29 -> 12
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'CI 95% (xấp xỉ, đã trừ chồng lấn)' 29 -> 12
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'Đường làm trơn' 29 -> 12
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'Trung bình theo nhóm percentile' 3 -> 2
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Làm theo quy tắc định giá, tài sản ra sao?# :: 'Mua và giữ ngành' 26 -> 24
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Làm theo quy tắc định giá, tài sản ra sao?# :: 'Định giá' 26 -> 24
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Làm theo quy tắc định giá, tài sản ra sao?# :: '+ Chu kỳ' 26 -> 24
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Làm theo quy tắc định giá, tài sản ra sao?# :: '+ Động lượng' 26 -> 24
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Làm theo quy tắc định giá, tài sản ra sao?# :: 'VN-Index' 26 -> 24
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Mức sụt giảm từ đỉnh# :: 'Mua và giữ ngành' 26 -> 24
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Mức sụt giảm từ đỉnh# :: 'Định giá' 26 -> 24
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Mức sụt giảm từ đỉnh# :: '+ Chu kỳ' 26 -> 24
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Mức sụt giảm từ đỉnh# :: '+ Động lượng' 26 -> 24
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Mức sụt giảm từ đỉnh# :: 'VN-Index' 26 -> 24
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'Tháng quan sát' 18 -> 16
+   - Vien-thong/|mt2|01Toàn thị trường|Tăng trưởng so với năm trước (%)# :: 'Doanh thu hoạt động viễn thông' 8 -> 7
+   - Vien-thong/|mt2|01Toàn thị trường|Tăng trưởng so với năm trước (%)# :: 'Thuê bao di động' 8 -> 7
+   - Vien-thong/|mt2|01Toàn thị trường|Tăng trưởng so với năm trước (%)# :: 'Thuê bao băng rộng cố định' 8 -> 7
+   - Vien-thong/|mt2|02Di động & 5G|Thuê bao 5G: thực hiện và mục tiêu (triệu)# :: 'Toàn quốc · thực hiện' 9 -> 8
+   - Vien-thong/|mt2|02Di động & 5G|Thuê bao 5G: thực hiện và mục tiêu (triệu)# :: 'Viettel · thực hiện' 9 -> 8
+   - Vien-thong/|mt2|02Di động & 5G|Thuê bao 5G: thực hiện và mục tiêu (triệu)# :: 'Viettel · mục tiêu' 9 -> 8
+   - Cao-su/|mt2|cs-pp-price|Giá cao su khu vực theo ngàyⓘ# :: 'SVR 10 Việt Nam' 258 -> 257
+   - Cao-su/|mt2|cs-pp-price|Giá cao su khu vực theo ngàyⓘ# :: 'STR 20 Thái Lan' 258 -> 257
+   - Cao-su/|mt2|cs-pp-price|Giá cao su khu vực theo ngàyⓘ# :: 'SMR 20 Malaysia' 258 -> 257
+x_first_later: 8
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Làm theo quy tắc định giá, tài sản ra sao?# :: 2022-12-30 -> 2023-04-28
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Mức sụt giảm từ đỉnh# :: 2022-12-30 -> 2023-04-28
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Làm theo quy tắc định giá, tài sản ra sao?# :: 2022-12-30 -> 2024-04-26
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Mức sụt giảm từ đỉnh# :: 2022-12-30 -> 2024-04-26
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Làm theo quy tắc định giá, tài sản ra sao?# :: 2024-11-29 -> 2025-01-24
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Mức sụt giảm từ đỉnh# :: 2024-11-29 -> 2025-01-24
+   - Vien-thong/|mt2|01Toàn thị trường|Tăng trưởng so với năm trước (%)# :: 2017 -> 2018
+   - Cao-su/|mt2|cs-pp-price|Giá cao su khu vực theo ngàyⓘ# :: 10/12/2025 -> 11/12/2025
+x_first_changed: 12
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 0 -> 1.6667
+   - Bat-dong-san/|mt2|Bức tranh ngành > 01Toàn thị trường|FDI đăng ký vào các ngành gắn với bất động sản (triệu USD)ⓘ# :: 2025 (đến T8) -> 2018
+   - Bat-dong-san/|mt2|Bức tranh ngành > 01Toàn thị trường|FDI đăng ký vào kinh doanh bất động sản (triệu USD)ⓘ# :: 2025 (đến T8) -> 2020
+   - Bat-dong-san/|mt2|Bức tranh ngành > 01Toàn thị trường|FDI đăng ký vào kinh doanh bất động sản (triệu USD)ⓘ#~dup1 :: T8/25 -> T10/22
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 60 -> 35
+   - Det-may/|mt2|Bức tranh ngành > 02Sợi & xơ|Giá bông thế giới: Cotlook A (US cent/pound)ⓘ# :: T1/23 -> T1/15
+   - Xay-dung/|mt2|Bức tranh ngành > 01Toàn thị trường|Tín dụng ngành xây dựng (nghìn tỷ đồng)ⓘ# :: T1/25 -> T10/23
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 16.67 -> 10
+   - Hang-khong/|mt2|Bức tranh ngành > 03Nhiên liệu & tỷ giá|Giá nhiên liệu bay và tỷ giá USD/VNDⓘ# :: T1/25 -> T1/18
+   - Bia/|mt14|Tài chính ngành > 02Doanh nghiệp niêm yết|Doanh thu và lợi nhuận (nghìn tỷ đồng)ⓘ# :: Q4/2023 -> Q1/2021
+   - Bia/|mt2|Bức tranh ngành > 06Doanh nghiệp|Biên gộp và biên ròng (% doanh thu thuần)ⓘ# :: Q4/2023 -> Q1/2021
+   - Bao-hiem/cu.html|mt2|Bức tranh ngành > Nhân thọ|Cung – cầu toàn thị trường: phí so chi trả (nghìn tỷ đồng)ⓘ# :: 9T/2025 (suy ra) -> 9T/2025 (suy ra, không phải số công bố)
+dataset_added: 56
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Xác suất thắng 6T theo vùng# :: 'Nền p_rel 42%'
+   - Bat-dong-san/|mt14|Tài chính ngành > 03Định giá|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'Vô điều kiện (4,5%)'
+   - Bat-dong-san/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Xác suất thắng 6T theo vùng# :: 'Nền p_rel 13%'
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'Vô điều kiện (-15,5%)'
+   - Bat-dong-san-KCN/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Bat-dong-san-KCN/|mt15|Chu kỳ ngành|cy-c-ind-fdi_registered_ttm :: 'FDI đăng ký toàn nền kinh tế, tổng 12 tháng'
+   - Det-may/|mt2|Bức tranh ngành > 03Dệt nhuộm – May|Sản lượng quần áo và IIP sản xuất trang phục (triệu cái)ⓘ# :: 'IIP trang phục YoY (%) ×10 (số thật: ÷10, xem bảng)'
+   - Cang-bien/|mt2|Bức tranh ngành > 03Cước & vận tải biển|Vận chuyển hàng hóa đường biển (triệu tấn)ⓘ# :: 'Vận chuyển hàng hóa ngoài nước (NSO)'
+   - Nong-nghiep/|mt14|nn-fin-listed|Biên EBITDA# :: 'VSF'
+   - Nong-nghiep/|mt14|nn-fin-listed|Biên EBITDA# :: 'PAN'
+   - Nong-nghiep/|mt14|nn-fin-listed|Biên gộp# :: 'VSF'
+   - Nong-nghiep/|mt14|nn-fin-listed|Biên gộp# :: 'PAN'
+   - Nong-nghiep/|mt14|nn-fin-listed|Biên ròng# :: 'VSF'
+   - Nong-nghiep/|mt14|nn-fin-listed|Biên ròng# :: 'PAN'
+   - Nong-nghiep/|mt14|nn-fin-listed|CFO/LNST# :: 'VSF'
+   - Nong-nghiep/|mt14|nn-fin-listed|CFO/LNST# :: 'PAN'
+   - Nong-nghiep/|mt14|nn-fin-listed|Cổ tức tiền/LNST# :: 'VSF'
+   - Nong-nghiep/|mt14|nn-fin-listed|Cổ tức tiền/LNST# :: 'PAN'
+   - Nong-nghiep/|mt14|nn-fin-listed|Doanh thu# :: 'VSF'
+   - Nong-nghiep/|mt14|nn-fin-listed|Doanh thu# :: 'PAN'
+   - Nong-nghiep/|mt14|nn-fin-listed|Lãi gộp# :: 'VSF'
+   - Nong-nghiep/|mt14|nn-fin-listed|Lãi gộp# :: 'PAN'
+   - Nong-nghiep/|mt14|nn-fin-listed|Lãi ròng# :: 'VSF'
+   - Nong-nghiep/|mt14|nn-fin-listed|Lãi ròng# :: 'PAN'
+   - Nong-nghiep/|mt14|nn-fin-listed|Nợ vay ròng/VCSH# :: 'VSF'
+   - Nong-nghiep/|mt14|nn-fin-listed|Nợ vay ròng/VCSH# :: 'PAN'
+   - Nong-nghiep/|mt14|nn-fin-listed|ROE (TTM)# :: 'VSF'
+   - Nong-nghiep/|mt14|nn-fin-listed|ROE (TTM)# :: 'PAN'
+   - Nong-nghiep/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Tom/|mt14|Tài chính ngành > 01Tài chính ngành|Biên gộp theo quý của từng nhóm (%)# :: 'Tôm đủ 3 mã'
+   - Xay-dung/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Vat-lieu-xay-dung/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Nhua/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Ban-le/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Xác suất thắng 6T theo vùng# :: 'Nền p_rel 6%'
+   - Chan-nuoi/|mt14|Tài chính ngành > of-mt14-valuation|Định giá càng cao, lợi suất về sau thay đổi ra sao?# :: 'Vô điều kiện (-12,5%)'
+   - Chan-nuoi/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Hang-khong/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Sua/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Bia/|mt14|Tài chính ngành > 02Doanh nghiệp niêm yết|P/E rổ bia (lần)ⓘ# :: 'P/E SAB (đại diện ngành)'
+   - Bia/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - O-to-xe-may/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Phan-bon/|mt14|pane-subpane|Lợi nhuận chuyển thành tiền đến đâu?# :: 'Biên CFO (tỷ lệ)'
+   - Phan-bon/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Xut-clo/|mt14|pane-subpane|CAPEX toàn ngành theo nhóm doanh nghiệp (tỷ đồng)# :: 'DGC (P4, hóa chất phốt pho; xút Nghi Sơn đang xây)'
+   - Xut-clo/|mt14|pane-subpane|Doanh thu và lợi nhuận theo nhóm doanh nghiệp (tỷ đồng)# :: 'DGC (P4, hóa chất phốt pho; xút Nghi Sơn đang xây)'
+   - Xut-clo/|mt14|pane-subpane|Phải thu khách hàng theo nhóm doanh nghiệp (tỷ đồng)# :: 'DGC (P4, hóa chất phốt pho; xút Nghi Sơn đang xây)'
+   - Xut-clo/|mt14|pane-subpane|Số ngày thu tiền bình quân (DSO) theo nhóm doanh nghiệp (ngày)# :: 'DGC (P4, hóa chất phốt pho; xút Nghi Sơn đang xây)'
+   - Xut-clo/|mt14|pane-subpane|XDCB dở dang theo nhóm doanh nghiệp# :: 'DGC (P4, hóa chất phốt pho; xút Nghi Sơn đang xây)'
+   - Xut-clo/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Vien-thong/|mt14|01Tài chính ngành|Lợi nhuận chuyển thành tiền đến đâu?# :: 'Biên CFO (tỷ lệ, 0,2 = 20%)'
+   - Vien-thong/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Cao-su/|mt15|Chu kỳ ngành|cy-c-cy-s5-cum :: 'VN-Index (giá)'
+   - Bao-hiem/cu.html|mt1|Tổng quan ngành > So sánh tài chính|P/B nhân thọ, phi nhân thọ, tái bảo hiểm (lần)ⓘ# :: 'P/B BVH hợp nhất (nhân thọ + PNT)'
+   - Bao-hiem/cu.html|mt2|Bức tranh ngành > Đầu tư & lãi suất|Lợi nhuận hoạt động tài chính (tỷ đồng)ⓘ# :: 'BVH hợp nhất'
+points_increased: 23
+   - Sugar/|mt2|Bức tranh ngành > 03Việt Nam|Nhập khẩu HFCS (siro ngô fructose cao)ⓘ# :: 'Nhập khẩu HFCS' 7 -> 8
+   - Sugar/|mt2|Bức tranh ngành > 03Việt Nam|Ước tính đường nhập lậu (Nghìn tấn)ⓘ# :: 'Ước tính đường lậu' 7 -> 8
+   - Bat-dong-san/|mt15|Chu kỳ ngành|cy-c-ind-txn :: 'Giao dịch BĐS thành công (Bộ Xây dựng)' 16 -> 19
+   - Bat-dong-san/|mt2|Bức tranh ngành > 01Toàn thị trường|FDI đăng ký vào các ngành gắn với bất động sản (triệu USD)ⓘ# :: 'Kinh doanh BĐS' 2 -> 9
+   - Bat-dong-san/|mt2|Bức tranh ngành > 01Toàn thị trường|FDI đăng ký vào các ngành gắn với bất động sản (triệu USD)ⓘ# :: 'Thông tin – truyền thông (gồm data center)' 2 -> 9
+   - Bat-dong-san/|mt2|Bức tranh ngành > 01Toàn thị trường|FDI đăng ký vào các ngành gắn với bất động sản (triệu USD)ⓘ# :: 'Vận tải kho bãi' 2 -> 9
+   - Bat-dong-san/|mt2|Bức tranh ngành > 01Toàn thị trường|FDI đăng ký vào các ngành gắn với bất động sản (triệu USD)ⓘ# :: 'Lưu trú, ăn uống' 2 -> 9
+   - Bat-dong-san/|mt2|Bức tranh ngành > 01Toàn thị trường|FDI đăng ký vào các ngành gắn với bất động sản (triệu USD)ⓘ# :: 'Xây dựng' 2 -> 9
+   - Bat-dong-san/|mt2|Bức tranh ngành > 01Toàn thị trường|FDI đăng ký vào kinh doanh bất động sản (triệu USD)ⓘ# :: 'FDI đăng ký vào kinh doanh BĐS' 2 -> 7
+   - Bat-dong-san/|mt2|Bức tranh ngành > 01Toàn thị trường|FDI đăng ký vào kinh doanh bất động sản (triệu USD)ⓘ#~dup1 :: 'FDI đăng ký vào BĐS' 2 -> 36
+   - Det-may/|mt2|Bức tranh ngành > 02Sợi & xơ|Giá bông thế giới: Cotlook A (US cent/pound)ⓘ# :: 'Bông Cotlook A' 46 -> 142
+   - Cang-bien/|mt2|Bức tranh ngành > 01Toàn ngành|Hàng hóa và container qua cảng — toàn quốc (% so cùng kỳ)ⓘ# :: 'Hàng hóa (tấn)' 2 -> 4
+   - Cang-bien/|mt2|Bức tranh ngành > 01Toàn ngành|Hàng hóa và container qua cảng — toàn quốc (% so cùng kỳ)ⓘ# :: 'Container (TEU)' 2 -> 4
+   - Xay-dung/|mt2|Bức tranh ngành > 01Toàn thị trường|Tín dụng ngành xây dựng (nghìn tỷ đồng)ⓘ# :: 'Dư nợ tín dụng xây dựng' 21 -> 36
+   - Hang-khong/|mt2|Bức tranh ngành > 03Nhiên liệu & tỷ giá|Giá nhiên liệu bay và tỷ giá USD/VNDⓘ# :: 'Jet fuel spot – US Gulf Coast' 24 -> 107
+   - Bia/|mt14|Tài chính ngành > 02Doanh nghiệp niêm yết|Doanh thu và lợi nhuận (nghìn tỷ đồng)ⓘ# :: 'SAB' 12 -> 23
+   - Bia/|mt14|Tài chính ngành > 02Doanh nghiệp niêm yết|Doanh thu và lợi nhuận (nghìn tỷ đồng)ⓘ# :: 'BHN' 12 -> 23
+   - Bia/|mt14|Tài chính ngành > 02Doanh nghiệp niêm yết|Doanh thu và lợi nhuận (nghìn tỷ đồng)ⓘ# :: 'SMB' 12 -> 23
+   - Bia/|mt14|Tài chính ngành > 02Doanh nghiệp niêm yết|Doanh thu và lợi nhuận (nghìn tỷ đồng)ⓘ# :: 'HAD' 12 -> 23
+   - Bia/|mt2|Bức tranh ngành > 06Doanh nghiệp|Biên gộp và biên ròng (% doanh thu thuần)ⓘ# :: 'SAB' 12 -> 23
+   - Bia/|mt2|Bức tranh ngành > 06Doanh nghiệp|Biên gộp và biên ròng (% doanh thu thuần)ⓘ# :: 'BHN' 12 -> 23
+   - Bia/|mt2|Bức tranh ngành > 06Doanh nghiệp|Biên gộp và biên ròng (% doanh thu thuần)ⓘ# :: 'SMB' 12 -> 23
+   - Bia/|mt2|Bức tranh ngành > 06Doanh nghiệp|Biên gộp và biên ròng (% doanh thu thuần)ⓘ# :: 'HAD' 12 -> 23
+page_missing: 0
+new_errors: 2
+   - / :: requestfailed: /assets/site-sidebar.js?v=d76f559a8263
+   - / :: requestfailed: /data/site-nav.js?v=5d24c57ff03e
+controls_reduced: 1
+   - Bat-dong-san-KCN/|mt14|Tài chính ngành > of-mt14-valuation|Sau khi trigger kích hoạt, lợi suất tích lũy diễn ra thế nào?# :: buttons 6 -> 5

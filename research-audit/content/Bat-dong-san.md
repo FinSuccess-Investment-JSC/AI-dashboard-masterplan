@@ -1,0 +1,21 @@
+# Content log: Bat-dong-san (11/12/2026)
+
+Chỉ ghi chữ bị thay hoặc làm nhẹ. Không xóa bảng dữ liệu, chart, nguồn hay cảnh báo phương pháp. Khôi phục: `git diff -- <file>` rồi hoàn tác hunk tương ứng (worktree `wt-research-audit`, chưa commit).
+
+| # | Vị trí | Nguyên văn cũ | Lý do | Nội dung tương đương còn ở đâu | Khôi phục |
+|---|---|---|---|---|---|
+| 1 | `Bat-dong-san/index.html` bds-02, ô tóm tắt | "Đã qua đỉnh khối lượng, giá bắt đầu quay đầu. ... Cả ba bước đã xuất hiện; riêng ..." | Kết luận "giá quay đầu" dựa 1 điểm CBRE nhạy cơ cấu dự án (Q4/2025 đã giảm 13%) | Câu mới nêu giá giảm ở Q3/2026 và "một quý giảm cùng kỳ, nhạy cơ cấu dự án"; số liệu nằm trong bảng ngay dưới | hoàn tác hunk bds-02 |
+| 2 | index.html bds-02, hàng Giá sơ cấp HN | "−9% so quý trước, lần giảm đầu tiên của chu kỳ" | Sai: Q4/2025 giảm 13% (90 → 78, hn_series.json) | "−9% so quý trước, −6% so cùng kỳ (CBRE); Q4/2025 đã giảm 13% (90 → 78), giá nhạy cơ cấu dự án" (−6% lấy từ ghi chú hn_series Q3/2026) | như trên |
+| 3 | index.html bds-02, tiêu đề cột | "Mốc đỉnh" | Mốc không phải đỉnh chu kỳ (giao dịch đỉnh 2022Q2 = 282.097; tồn kho mới nhất mới là cực đại) | "Mốc so sánh"; ô giao dịch ghi "cao nhất trong chuỗi Q1/2023–Q3/2026; WiData ghi đỉnh 2022Q2 là 282.097" | như trên |
+| 4 | index.html bds-02, Hàm ý | (kết thúc ở "VHM đã có quý giảm đầu tiên.") | Tách fundamentals khỏi giá cổ phiếu | Thêm 1 câu: "Đây là nhận định về kết quả kinh doanh, chưa phải về giá cổ phiếu hay định giá." (thêm, không bớt) | bỏ câu thêm |
+| 5 | index.html bds-03, cột "Đọc ở tab" | "Pháp lý dự án · Vốn & Trái phiếu"; "Cung – Cầu (CPI nhà ở, FDI)"; "Cung – Cầu (Nhà ở)" | Tên tab cũ, không còn trong khung hiện tại | "Bức tranh ngành › 06 Chính sách ... · 02 Đất, vốn & chi phí", "› 01 Toàn thị trường", "› 04 Giao dịch, giá & tồn kho" | hoàn tác hunk bds-03 |
+| 6 | index.html bds-35 | "+11,59% YTD, +16,59% YoY" | Lệch dataset (credit_total: 20.769.227 / 18.594.930 = +11,69%; / 17.780.780 = +16,81%) | Số tự tính đứng trước, số báo chí giữ trong câu ("báo chí nêu +11,59% và +16,59%") | hoàn tác hunk |
+| 7 | realestate-dashboard.js insight chFdiRe | "FDI vào bất động sản chủ yếu chảy vào khu công nghiệp, kho vận và nhà ở cao cấp, nên là tín hiệu cho nhóm KCN và cho thuê hơn là nhà ở đại chúng." | Không có số tách phân khúc trong repo | Câu mới: "Nguồn chưa tách phần chảy vào khu công nghiệp, kho vận hay nhà ở nên chưa quy được cho nhóm niêm yết nào." Câu về vốn đăng ký dồn vào thương vụ lớn giữ nguyên | hoàn tác hunk |
+| 8 | insight chSteel | "giá tăng 10% làm chi phí xây dựng căn hộ tăng khoảng 1–2% tùy loại hình" | Số không có nguồn | "dashboard chưa có tỷ trọng thép trong chi phí xây dựng nên không quy đổi ra %"; luận điểm biên/giá sơ cấp giữ, đổi thành "có thể" | hoàn tác hunk |
+| 9 | insight chCreditGap | "khoảng cách này đi trước lãi suất vay mua nhà vài tháng và đi trước room tín dụng" | Khẳng định thời điểm không kiểm được (không có lãi suất vay mua nhà theo tháng) | "là giả thuyết ...; dashboard chưa có lãi suất vay mua nhà theo tháng để kiểm" | hoàn tác hunk |
+| 10 | insight chCpiHousing | "nằm ở tab Giá – Chi phí – Margin" | Tên tab cũ | "Bức tranh ngành › 04 Giao dịch, giá & tồn kho" | hoàn tác hunk |
+| 11 | insight chGdpRe | "Quý IV luôn cao vì ghi nhận bàn giao cuối năm" | Nguyên nhân không có bằng chứng; "luôn" không gắn số | Câu động, đếm trên chuỗi hiển thị: "Quý IV cao hơn quý III ở n/m năm trong chuỗi hiển thị (a–b)." (hàm q4note) | hoàn tác hunk + hàm q4note |
+| 12 | re-finance.js | nhãn "LNST", "LNST TTM nhóm đã chọn", sub-title ROE | Không nói rõ hợp nhất vs cổ đông mẹ (Chu kỳ dùng cổ đông mẹ) | "LNST hợp nhất", ghi chú "tính trên LNST hợp nhất (cả phần cổ đông thiểu số; tab Chu kỳ dùng LNST cổ đông mẹ)" | hoàn tác hunk |
+| 13 | scripts/cycle_configs/re.py, note txn + mode docstring | "Q3/2023 và Q3/2024 bị loại vì trùng 121.000 ... Chỉ 13 quý YoY sạch" | Đã sửa dữ liệu: Q3/2023 giữ, Q3/2024 thay 141.363, thêm Q3/2026 | note mới nêu nguồn và CONFLICT Q2/2024 | hoàn tác re.py + re_txn_q.json |
+
+Không tinh gọn chữ lặp ở bds-02 / ba insight trái phiếu / lớp nguồn-phương pháp: các câu này mang số hoặc cảnh báo riêng, chưa có chỗ details/tooltip an toàn để chuyển mà không đụng cấu trúc, nên giữ nguyên (ứng viên content_candidates: not-done).

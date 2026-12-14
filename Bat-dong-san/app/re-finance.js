@@ -127,7 +127,7 @@ function kpis() {
     const dAbs = v => fin(v[i]) && fin(v[i - 4]) ? v[i] - v[i - 4] : null;
     // 28/11/2026: ô cuối đổi từ Nợ vay ròng/EBITDA sang Nợ vay ròng/VCSH (EBITDA nhảy theo lịch bàn giao: hệ số từng giảm 4,7 → 1,6 lần trong khi nợ vay ròng tăng 51%).
     g.innerHTML = [
-      tile('LNST TTM nhóm đã chọn', nf(npat.values[i]), 'tỷ đ', null, `${sg(ch(0, 'npat'))}% so cùng kỳ`, npat.cov[i], npat.values, topTxt),
+      tile('LNST hợp nhất TTM nhóm đã chọn', nf(npat.values[i]), 'tỷ đ', null, `${sg(ch(0, 'npat'))}% so cùng kỳ`, npat.cov[i], npat.values, topTxt),
       tile('ROE TTM', nf(roe.values[i], 1), '%', null, `${sg(dAbs(roe.values))} đ.p. so cùng kỳ`, roe.cov[i], roe.values, `trung vị các mã ${nf(med(...RE, s, 'ttm', 100)[i], 1)}%`),
       tile('Doanh thu TTM', nf(T('revenue').values[i]), 'tỷ đ', null, `${sg(ch(0, 'revenue'))}% so cùng kỳ`, T('revenue').cov[i], T('revenue').values),
       tile('Hàng tồn kho', nf(inv.values[i]), 'tỷ đ', null, `${sg(ch(0, 'inventory', 'q'))}% so cùng kỳ`, inv.cov[i], inv.values, 'quỹ đất, dự án dở dang, căn chưa bàn giao'),
@@ -147,7 +147,7 @@ function section(num, title, q) {
 const grid2 = (...cards) => { const g = el('div', 'grid two g2 pf-g2'); cards.forEach(c => g.append(c.el)); return g; };
 
 /* ---------- 1.1 Chu kỳ doanh thu và lợi nhuận ---------- */
-const PNL = [['revenue', 'Doanh thu'], ['gross', 'Lợi nhuận gộp'], ['ebitda', 'EBITDA'], ['ebit', 'EBIT'], ['npat', 'LNST']];
+const PNL = [['revenue', 'Doanh thu'], ['gross', 'Lợi nhuận gộp'], ['ebitda', 'EBITDA'], ['ebit', 'EBIT'], ['npat', 'LNST hợp nhất']];
 function s71() {
   const s = section('1.1', 'Kết quả kinh doanh', 'Lợi nhuận ngành đang dồn vào mô hình nào: đại đô thị, nhà ở đô thị lớn hay đất nền tỉnh?');
   // Chart 1: quy mô theo nhóm
@@ -341,7 +341,7 @@ function roce(x, mode) {
 const capital = x => { const eq = E.per('equity', x, 'q'), db = E.per('debt', x, 'q'); return Object.fromEntries(x.map(t => [t, D.periods.map((_, i) => fin(eq[t][i]) && fin(db[t][i]) ? eq[t][i] + db[t][i] : null)])); };
 function s76() {
   const s = section('1.6', 'Hiệu quả vốn', 'Vốn bỏ vào từng nhóm doanh nghiệp đang sinh lời thế nào?');
-  const c1 = card('re-fin-returns', 'ROE, ROA, ROCE (%)', 'TTM hoặc năm · chọn nhóm doanh nghiệp · đường xám là ROE trung vị các mã'); let g1 = 'all'; const p1 = groupPicker(c1, () => g1, (v, q) => { g1 = v; if (!q) draw1(); });
+  const c1 = card('re-fin-returns', 'ROE, ROA, ROCE (%)', 'TTM hoặc năm · tính trên LNST hợp nhất (cả phần cổ đông thiểu số; tab Chu kỳ dùng LNST cổ đông mẹ) · chọn nhóm doanh nghiệp · đường xám là ROE trung vị các mã'); let g1 = 'all'; const p1 = groupPicker(c1, () => g1, (v, q) => { g1 = v; if (!q) draw1(); });
   function draw1() { p1(); const x = scopeOf(g1), mode = S.mode === 'q' ? 'ttm' : S.mode, L = E.labels(mode), roe = ratio({m: 'npat'}, {m: 'equity', avg: true}, x, mode, 100).values, roa = ratio({m: 'npat'}, {m: 'total_assets', avg: true}, x, mode, 100).values, ri = roce(x, mode).values;
     const avg = v => { const a = v.filter(fin); return a.length ? a.reduce((s, z) => s + z, 0) / a.length : null; };
     chart(c1.host, 're-fin-returns', L, [{name: 'ROE', color: LINE[0], values: roe}, {name: 'ROA', color: LINE[1], values: roa}, {name: 'ROCE', color: LINE[2], values: ri}, {name: 'ROE trung vị các mã', color: '#9AA3BD', values: med({m: 'npat'}, {m: 'equity', avg: true}, x, mode, 100)}, {name: 'ROE bình quân lịch sử', color: '#e3c98a', values: L.map(() => avg(roe))}], {unit: '%', digits: 1, zeroBase: false});

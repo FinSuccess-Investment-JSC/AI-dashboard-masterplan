@@ -309,4 +309,15 @@ function clusterCards(host) {
 style();
 window.OilOutput = {monthlyCard, initAnnual, clusterCards, data: D};
 initAnnual();
+// Ô KPI "Khai thác dầu thô" (hero Thượng nguồn): lũy kế T1–Tn của chuỗi tháng NSO, so cùng kỳ năm trước; chỉ ghi đè khi đủ tháng cả hai năm.
+(() => {
+  const tile = $('#kpi-vn-crude'); if (!tile) return;
+  const sum = y => { let o = 0; for (let i = 1; i <= LASTN; i++) { const a = get(`${y}-${String(i).padStart(2, '0')}`, 'oil'); if (a == null) return null; o += a; } return o; };
+  const cur = sum(LASTY), prev = sum(LASTY - 1); if (cur == null) return;
+  const g = prev ? growth(cur, prev) : null, est = BY.get(LASTM)?.st !== 'reported';
+  tile.querySelector('.label').textContent = `Khai thác dầu thô T1–T${LASTN}/${LASTY}`;
+  tile.querySelector('.value').textContent = nf(cur / 1000, 2) + 'tr';
+  const dl = tile.querySelector('.delta'); dl.textContent = g == null ? '—' : `${g >= 0 ? '▲' : '▼'} ${nf(Math.abs(g), 1)}% so cùng kỳ`; dl.className = 'delta ' + (g == null ? '' : g >= 0 ? 'd-good' : 'd-bad');
+  const sub = tile.querySelector('.sub'); if (sub) sub.innerHTML = sub.innerHTML.replace(/, T\d+ ước tính$/, '') + (est ? `, T${LASTN} ước tính` : '');
+})();
 })();

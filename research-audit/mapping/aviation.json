@@ -1,0 +1,475 @@
+{
+ "schema": "indicator-mapping/1",
+ "aviation": {
+  "indicators": [
+   {
+    "cycle_indicator": "air_paxkm",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "hkRpk",
+    "source_block_id": "hk-21",
+    "dynamic": false,
+    "tab": "mt2",
+    "sub_pane": "rf-mt2-supply",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/aviation-data.json > blocks.macro.series.air_paxkm (NSO) -> data/raw/cycle/aviation/series/air_paxkm.json",
+    "transformation": "yoy3m (YoY 3 tháng); chart: giá trị tháng 36T",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "HK.km = lượt khách x quãng bay -> doanh thu vận tải hành khách"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 1,
+      "p_adj": 0.0,
+      "corr": 0.8521,
+      "n": 26,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[0]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 0.0477,
+      "corr": 0.5585,
+      "n": 17,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[1]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.0,
+      "corr": 0.4749,
+      "n": 28,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[2]"
+     }
+    ],
+    "rationale": "Chuỗi điều khiển pha; đồng pha doanh thu vận tải hành khách (lượt khách x quãng bay).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/aviation.py",
+      "line": null
+     },
+     {
+      "file": "data/cycle/aviation.json",
+      "ref": "indicators/validation"
+     }
+    ],
+    "limitations": [
+     "Covid chi phối: ngoài Covid r chỉ 0,23-0,30 (meta_notes)",
+     "NSO tháng mới nhất là ước tính",
+     "3/2018, 3/2019 thiếu; 2/2020 bị loại"
+    ]
+   },
+   {
+    "cycle_indicator": "air_pax",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "hkRpk",
+    "source_block_id": "hk-21",
+    "dynamic": false,
+    "tab": "mt2",
+    "sub_pane": "rf-mt2-supply",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/aviation-data.json > blocks.macro.series.air_pax (NSO)",
+    "transformation": "yoy3m (YoY 3 tháng); chart: giá trị tháng 36T",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "số lượt khách -> doanh thu vận tải"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 1,
+      "p_adj": 0.0,
+      "corr": 0.8552,
+      "n": 26,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[3]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 0.48752,
+      "corr": 0.4046,
+      "n": 16,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[4]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 0.00012,
+      "corr": 0.4785,
+      "n": 26,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[5]"
+     }
+    ],
+    "rationale": "Số lượt khách của hãng bay trong nước; bỏ 4 điểm lỗi nguồn (1/2018, 12/2018, 1/2019, 2/2020). Số 9/2022 và 10/2022 là 4.023,5 và 4.024,3 (khác nhau, không phải điểm lặp).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/aviation.py",
+      "line": null
+     },
+     {
+      "file": "data/cycle/aviation.json",
+      "ref": "indicators/validation"
+     }
+    ],
+    "limitations": [
+     "bỏ 4 điểm lỗi nguồn ở cycle (raw còn)",
+     "Covid chi phối"
+    ]
+   },
+   {
+    "cycle_indicator": "visitors_air",
+    "industry_driver": "d_demand",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "hkVisAir",
+    "source_block_id": "hk-14",
+    "dynamic": false,
+    "tab": "mt2",
+    "sub_pane": "rf-mt2-demand",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/aviation-data.json > blocks.macro.series.visitors_air (NSO)",
+    "transformation": "yoy3m (YoY 3 tháng); chart: giá trị tháng 36T",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "khách quốc tế (yield cao) -> doanh thu quốc tế"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.0,
+      "corr": 0.9012,
+      "n": 30,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[6]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 3,
+      "p_adj": 0.48752,
+      "corr": 0.6049,
+      "n": 17,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[7]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "supported",
+      "lag_m": 0,
+      "p_adj": 0.03553,
+      "corr": 0.4975,
+      "n": 30,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[8]"
+     }
+    ],
+    "rationale": "Cầu quốc tế (yield cao). Kiểm định cho lag tốt nhất 0 tháng với doanh thu (đồng pha), nên gắn nhãn đồng thời, không phải dẫn dắt.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/aviation.py",
+      "line": null
+     },
+     {
+      "file": "data/cycle/aviation.json",
+      "ref": "indicators/validation"
+     }
+    ],
+    "limitations": [
+     "raw trộn nghìn/lượt trước 2019-04 (HK-08)",
+     "lag tốt nhất 0: đồng pha, không dẫn dắt"
+    ]
+   },
+   {
+    "cycle_indicator": "air_freight",
+    "industry_driver": "d_volume",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "hkAirFreight",
+    "source_block_id": "hk-51",
+    "dynamic": false,
+    "tab": "mt2",
+    "sub_pane": "rf-mt2-cargo",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/aviation-data.json > blocks.macro.series.air_freight (NSO)",
+    "transformation": "yoy3m (YoY 3 tháng); chart: giá trị tháng 36T",
+    "freq": "M",
+    "known_lag_days": 6,
+    "expected_sign": 1,
+    "role": "coincident",
+    "earnings_impact": {
+     "target": "revenue_yoy",
+     "channel": "hàng vận chuyển -> doanh thu hàng hóa (tỷ trọng nhỏ), nhà ga hàng hóa SCS/NCT"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "revenue_yoy",
+      "verdict": "weak",
+      "lag_m": 1,
+      "p_adj": 1.0,
+      "corr": 0.1589,
+      "n": 24,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[9]"
+     },
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": 0,
+      "p_adj": 0.0397,
+      "corr": 0.8545,
+      "n": 12,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[10]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 0,
+      "p_adj": 1.0,
+      "corr": 0.4553,
+      "n": 21,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[11]"
+     }
+    ],
+    "rationale": "Chuỗi nhiều lỗ hổng (thiếu 12/2018-4/2019, 12/2019, 2/2020, 1/2021); tỷ trọng nhỏ trong doanh thu hãng bay, liên quan nhà ga hàng hóa (SCS, NCT).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/aviation.py",
+      "line": null
+     },
+     {
+      "file": "data/cycle/aviation.json",
+      "ref": "indicators/validation"
+     }
+    ],
+    "limitations": [
+     "chuỗi nhiều lỗ hổng",
+     "tỷ trọng nhỏ trong doanh thu hãng"
+    ]
+   },
+   {
+    "cycle_indicator": "jetfuel_usgc",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "hkFuel",
+    "source_block_id": "hk-30",
+    "dynamic": false,
+    "tab": "mt2",
+    "sub_pane": "rf-mt2-cost",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/aviation-data.json > fuel.monthly (EIA) -> data/raw/cycle/aviation/series/jetfuel_usgc.json",
+    "transformation": "yoy3m (YoY 3 tháng); chart: giá tháng từ 2025-01",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": -1,
+    "role": "leading",
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "nhiên liệu ~25-35% chi phí -> biên gộp, LNST"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": -0.227,
+      "n": 19,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[12]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": 0.3709,
+      "n": 31,
+      "direction_ok": false,
+      "ref": "data/cycle/aviation.json#validation.items[13]"
+     }
+    ],
+    "rationale": "Nhiên liệu ~25-35% chi phí. Giá dầu tăng nén biên và LNST (nghịch chiều), không ảnh hưởng ngay doanh thu nên chỉ kiểm định LNST và biên gộp. Nhãn dẫn dắt là cơ chế chi phí; kiểm định chính chưa có kết quả supported (xem kiểm tra phụ ngoài Covid).",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/aviation.py",
+      "line": null
+     },
+     {
+      "file": "data/cycle/aviation.json",
+      "ref": "indicators/validation"
+     }
+    ],
+    "limitations": [
+     "proxy US Gulf Coast, không phải giá hãng Việt mua (Singapore, có hedge)",
+     "chart chỉ từ 2025-01 (HK-15)",
+     "kiểm định chính dấu ngược kỳ vọng; ngoài Covid r -0,76"
+    ]
+   },
+   {
+    "cycle_indicator": "brent",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": null,
+    "source_block_id": null,
+    "dynamic": false,
+    "tab": null,
+    "sub_pane": null,
+    "source_chart_missing_reason": "Không có chart Brent ở Bức tranh ngành; IATA Brent trên trang là chuỗi khác (tuần, nguồn IATA). Không thêm chart để tránh đổi bố cục.",
+    "dataset_id": "FRED DCOILBRENTEU -> data/raw/cycle/aviation/series/brent.json",
+    "transformation": "yoy3m (YoY 3 tháng); không có chart",
+    "freq": "M",
+    "known_lag_days": 3,
+    "expected_sign": -1,
+    "role": "leading",
+    "earnings_impact": {
+     "target": "gm_chg",
+     "channel": "giá dầu -> nhiên liệu -> biên"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "weak",
+      "lag_m": 6,
+      "p_adj": 1.0,
+      "corr": -0.1327,
+      "n": 19,
+      "direction_ok": true,
+      "ref": "data/cycle/aviation.json#validation.items[14]"
+     },
+     {
+      "view": "all",
+      "target": "gm_chg",
+      "verdict": "weak",
+      "lag_m": 4,
+      "p_adj": 1.0,
+      "corr": 0.324,
+      "n": 31,
+      "direction_ok": false,
+      "ref": "data/cycle/aviation.json#validation.items[15]"
+     }
+    ],
+    "rationale": "Đối chiếu với nhiên liệu phản lực; cùng cơ chế chi phí, không đếm là bằng chứng độc lập. Không có chart gốc ở Bức tranh ngành (IATA Brent trên trang là chuỗi khác); chỉ hiển thị ở tab này.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/aviation.py",
+      "line": null
+     },
+     {
+      "file": "data/cycle/aviation.json",
+      "ref": "indicators/validation"
+     }
+    ],
+    "limitations": [
+     "cùng cơ chế với jet fuel, không đếm là bằng chứng độc lập",
+     "khác chuỗi IATA Brent 92,48 trên trang (DC-06 trong DATA_CONSISTENCY)"
+    ]
+   },
+   {
+    "cycle_indicator": "usdvnd_sbv",
+    "industry_driver": "d_cost",
+    "subsector": [
+     "all"
+    ],
+    "source_chart_id": "hkFx",
+    "source_block_id": "hk-30",
+    "dynamic": false,
+    "tab": "mt2",
+    "sub_pane": "rf-mt2-cost",
+    "source_chart_missing_reason": null,
+    "dataset_id": "data/aviation-data.json > fx (NHNN tỷ giá trung tâm)",
+    "transformation": "yoy3m (YoY 3 tháng); chart: giá tháng từ 2025-01",
+    "freq": "M",
+    "known_lag_days": 1,
+    "expected_sign": -1,
+    "role": "leading",
+    "earnings_impact": {
+     "target": "npat_yoy",
+     "channel": "nợ/thuê tàu bay USD -> lỗ/lãi chênh lệch tỷ giá -> LNST"
+    },
+    "backtest": [
+     {
+      "view": "all",
+      "target": "npat_yoy",
+      "verdict": "insufficient",
+      "lag_m": null,
+      "p_adj": null,
+      "corr": null,
+      "n": 0,
+      "direction_ok": null,
+      "ref": "data/cycle/aviation.json#validation.items[16]"
+     }
+    ],
+    "rationale": "Chỉ từ 1/2025 (23 tháng): chưa đủ cho kiểm định. Hãng bay vay/thuê tàu bay bằng USD nên VND yếu gây lỗ chênh lệch tỷ giá.",
+    "evidence": [
+     {
+      "file": "scripts/cycle_configs/aviation.py",
+      "line": null
+     },
+     {
+      "file": "data/cycle/aviation.json",
+      "ref": "indicators/validation"
+     }
+    ],
+    "limitations": [
+     "chỉ từ 2025-01 (23 tháng): chưa đủ kiểm định"
+    ]
+   }
+  ]
+ }
+}

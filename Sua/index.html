@@ -21,14 +21,14 @@
 <script src="app/sector-runtime.js?v=6eb19cde98b2" defer></script>
 <script src="app/sector-content.js?v=649051e35a0c" defer></script>
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
-<script src="../data/retail-public-data.js?v=787f27c3c581" defer></script>
+<script src="../data/retail-public-data.js?v=5202b79d4f2b" defer></script>
 <script src="app/sector-visuals.js?v=0d8667f742c6" defer></script>
 <script src="../data/company-quarterly.js?v=d311d437efa4" defer></script>
-<script src="app/dairy-config.js?v=d3e9a344bceb" defer></script>
+<script src="app/dairy-config.js?v=01627ec51494" defer></script>
 <script src="../data/dairy-supply.js?v=24a8cd810f75" defer></script>
 <script src="app/dairy-supply.js?v=c3ab1768b54f" defer></script>
 <script src="../data/dairy-market.js?v=b2c38326e0a8" defer></script>
-<script src="app/dairy-market.js?v=3ae8cff77551" defer></script>
+<script src="app/dairy-market.js?v=b22fcf7304be" defer></script>
 <script src="../data/dairy-overview.js?v=141fa0241cfc" defer></script>
 <script src="../data/dairy-policy.js?v=762be8990bd2" defer></script>
 <script src="app/policy-monitor.js?v=afcf049a0350" defer></script>
@@ -49,14 +49,14 @@
 <script src="../data/consensus-dairy.js?v=3e19a8557335" defer></script>
 <script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
 <script src="app/sector-companies.js?v=147d8d41e151" defer data-label="sữa"></script>
-<script src="app/peer-valuation.js?v=02f4680e3d15" defer data-auto></script>
+<script src="app/peer-valuation.js?v=214cd37392cf" defer data-auto></script>
 <script src="../data/valuation-history.js?v=406f532757b1" defer></script>
 <script src="../data/valuation-daily/dairy.js?v=98481a609970" defer></script>
-<script src="../data/valuation-backtest/dairy.js?v=a71dd2324f21" defer></script>
+<script src="../data/valuation-backtest/dairy.js?v=27ed596c7952" defer></script>
 <script src="app/valuation-history-chart.js?v=7a82fdf1a53d" defer></script>
 <script src="../data/valuation-backtest/rs.js?v=a0b9893d0cbb" defer></script>
 <script src="../data/valuation-backtest/survivorship.js?v=28fa194466f0" defer></script>
-<script src="app/valuation-backtest.js?v=86505185a545" defer></script>
+<script src="app/valuation-backtest.js?v=0ee9a7b72e8e" defer></script>
 <link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
 <script src="../data/rs-flow/dairy.js?v=426b9184e2ed" defer></script>
 <script src="app/rs-flow.js?v=805e249aa383" defer></script>
@@ -85,7 +85,7 @@
 <script src="../data/dairy-news.js?v=11e856c80e5f" defer></script>
 <script src="app/dairy-news.js?v=e6c1f42a8c2c" defer></script>
 <link rel="stylesheet" href="app/dairy-news.css?v=6ec6e5c87aa4">
-<script src="app/site-navigation.js?v=f502cb4616e2" data-release="20261214-hot-topics"></script>
+<script src="app/site-navigation.js?v=f502cb4616e2" data-release="20261214-research-audit"></script>
 <script src="../data/site-nav.js?v=5d24c57ff03e"></script>
 <script src="app/site-sidebar.js?v=772cd97a47f3"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -96,7 +96,7 @@
 <link rel="stylesheet" href="app/brand.css?v=38214be48bac">
 <link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
 <link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
-<script src="app/outlook-config.js?v=d9ff2e6e65a0" defer></script>
+<script src="app/outlook-config.js?v=b6f7e830f056" defer></script>
 <script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
 <!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/dairy.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
 <script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="dairy" defer></script>
@@ -118,7 +118,7 @@
 <link rel="stylesheet" href="app/policy-monitor.css?v=cdec539f93b4">
 <link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
 <script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
-<link rel="stylesheet" href="app/sector-cycle.css?v=9bf138082f4f">
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
 <link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
 <script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
 </head>
@@ -147,7 +147,7 @@
       <div class="kpi"><div class="label">Sữa tươi sản xuất</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-milk"></div></div>
       <div class="kpi"><div class="label">Sữa bột sản xuất</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-mp"></div></div>
       <div class="kpi"><div class="label">Giá sữa bột WMP</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-wmp"></div></div>
-      <div class="kpi"><div class="label">P/E rổ sữa</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-pe"></div></div>
+      <div class="kpi"><div class="label">P/E VNM (rổ Sữa VNDirect)</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-pe"></div></div>
       <div class="kpi"><div class="label">CPI hàng ăn &amp; dịch vụ ăn uống</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-cpif"></div></div>
       <div class="kpi"><div class="label">Giá sữa bột gầy SMP</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-smp"></div></div>
       <div class="kpi"><div class="label">Biên gộp VNM</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-gm-vnm"></div></div>
@@ -197,7 +197,7 @@
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-dairy-lag"></table></div></details>
       </div>
       <div class="card" data-block-id="sua-03" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
-        <div class="chart-title">P/E rổ sữa theo phiên</div>
+        <div class="chart-title">P/E VNM (rổ Sữa VNDirect) theo phiên</div>
         <div class="chart-sub">lần · rổ VNDirect · mỗi 5 phiên</div>
         <div id="chDairyPE"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-dairy-pe"></table></div></details>
@@ -223,7 +223,7 @@
     <div class="sectionhead"><div><h2>Chủ đề nóng</h2><p>Câu chuyện đang dẫn dắt ngành.</p></div></div>
     <div data-topic-key="vnm-export" data-topic-segment="Sữa" data-topic-title="VNM: xuất khẩu và nguyên liệu rẻ">
       <div class="card" data-block-id="sua-t1" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
-        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Xuất khẩu 6T/2026 4.990 tỷ đồng (+42%); doanh thu nội địa +12,6%</li><li>LNST 6T/2026 5.643 tỷ (+38%), đạt 55% kế hoạch 9.828 tỷ</li><li>Chuỗi cửa hàng riêng 800 → 1.000 điểm; ngành sữa Q1/2026 −3,7%</li></ul>
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Doanh thu nước ngoài 9T/2026 12.148 tỷ đồng (+27,9%); nội địa 41.313 tỷ (+11,1%)</li><li>LNST 9T/2026 8.605 tỷ (+30,6%, hợp nhất), đạt 87,6% kế hoạch 9.828 tỷ</li><li>Chuỗi cửa hàng riêng 800 → 1.000 điểm; ngành sữa Q1/2026 −3,7%</li></ul>
         <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▲ VNM · chiều ngược lại: giá sữa bột WMP, SMP tăng lại sẽ thu hẹp biên</p>
         <div class="source-note">Nguồn: <a href="https://doanhnhan.baophapluat.vn/vinamilk-vnm-bao-lai-nua-dau-nam-2026-tang-manh-38-xuat-khau-dong-vai-tro-diem-sang.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://mekongasean.vn/vinamilk-dat-muc-tieu-lai-hon-9800-ty-nam-2026-co-tuc-toi-thieu-50-53451.html" target="_blank" rel="noopener">Mekong ASEAN</a></div>
       </div>
@@ -601,11 +601,11 @@ window.addEventListener("hashchange", () => {
   if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
 });
 </script>
-<script src="../data/cycle/dairy.js?v=d9b50c0b5e46" defer></script>
-<script src="../data/cycle/dairy-research.js?v=eda7a2c590f4" defer></script>
-<script src="app/sector-cycle-core.js?v=29d8f11743cd" defer></script>
+<script src="../data/cycle/dairy.js?v=344f354730d2" defer></script>
+<script src="../data/cycle/dairy-research.js?v=ae47fe5783a4" defer></script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
 <script>window.SECTOR_CYCLE_KEY='dairy';window.SECTOR_CYCLE_TAB='mt15';</script>
-<script src="app/sector-cycle.js?v=624f731ce6ba" defer></script>
+<script src="app/sector-cycle.js?v=195195163f59" defer></script>
 <script src="app/sector-journal.js?v=506191d6af8b"></script>
 </body>
 </html>

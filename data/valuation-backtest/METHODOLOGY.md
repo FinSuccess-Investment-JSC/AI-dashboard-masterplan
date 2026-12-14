@@ -1,4 +1,6 @@
-# Định giá và xác suất sinh lời: phương pháp (vbt-1.0, 09/12/2026)
+# Định giá và xác suất sinh lời: phương pháp (vbt-3.1, 11/12/2026; gốc vbt-1.0 09/12/2026)
+
+Phiên bản vbt-3.1 sửa các lỗi phương pháp đã kiểm toán (Q-01..Q-18): xem mục "vbt-3.1" ở cuối file. Khi mục cũ mâu thuẫn mục vbt-3.1, mục vbt-3.1 là bản hiện hành.
 
 Phạm vi: chỉ số giá ngành (vốn hóa gia quyền) so với VN-Index, theo vùng định giá P/E, P/B tổng hợp của chính ngành. Kết quả là thống kê mô tả lịch sử có kiểm định, không phải dự báo hay khuyến nghị. Mô tả dưới đây bám theo code: `scripts/build_valuation_bt_input.py` (input), `scripts/valuation_backtest.py` (engine), `scripts/run_valuation_backtest.py` (ghi output).
 
@@ -48,8 +50,8 @@ Ghi trong `config` của output, không đổi sau khi xem kết quả (đổi =
 
 - Horizon chính 6 tháng (khảo sát thêm 1, 3, 12, 24). Kết quả chính: thắng tương đối (excess so VN-Index > 0) và median excess. Forward return từ phiên cuối tháng t đến phiên cuối tháng t+h.
 - Cửa sổ percentile chính 60 tháng (độ nhạy 36, 120, expanding); bucket percentile `[0,10,20,40,60,80,90,100]`; ngưỡng ứng viên thấp P5-P30, cao P70-P95.
-- Chỉ số chính: P/B cho `oil, re, textile, steel, sugar, kcn, construction, ship, bank`; còn lại P/E (chọn theo cách đọc ngành ở `assets/peer-valuation.js`, không theo kết quả backtest).
-- Bootstrap dừng Politis-Romano, 5000 lần, CI 95%, block = horizon tháng (độ nhạy x0,5 và x2), lấy mẫu đồng thời chỉ số tháng của valuation, ngành và VN-Index.
+- Chỉ số chính: P/B cho `oil, re, textile, steel, sugar, kcn, construction, ship, bank`; còn lại P/E (ý định: chọn theo cách đọc ngành ở `assets/peer-valuation.js`, không theo kết quả backtest; nhưng hồ sơ đăng ký sau output đầu tiên và một số lý do trích kết quả: xem `primary_informed_by_outcomes` ở mục vbt-3.1).
+- Bootstrap dừng Politis-Romano, 5000 lần, CI 95%, block = 2 x horizon tháng từ vbt-3.1 (trước đó = horizon; độ nhạy x0,5, x1, x2, x4), lấy mẫu đồng thời chỉ số tháng của valuation, ngành và VN-Index.
 - Tối thiểu 30 quan sát và 10 episode mỗi bucket. Episode = lần đầu vào vùng, tái kích hoạt sau khi rời vùng >= 1 tháng.
 - Tiêu chí "thuận lợi" (nghiên cứu): win_rel >= 65%, lift_rel >= 10 đ.p., median ret > 0, median excess > 0, p đã hiệu chỉnh Holm < 0,05, lift cùng dấu ở cả hai nửa mẫu. Vùng cao đối xứng: win_rel <= 35%, lift_rel <= -10 đ.p., median excess < 0.
 - Chi phí mô phỏng: mua 0,15%, bán 0,15% cộng thuế bán 0,1%.
@@ -58,7 +60,7 @@ Ghi trong `config` của output, không đổi sau khi xem kết quả (đổi =
 ## 5. Quy tắc độ tin cậy (`rel`)
 
 - `insufficient`: n < 30, hoặc episode < 10, hoặc không tính được lift.
-- `validated`: thỏa toàn bộ tiêu chí "thuận lợi" (hoặc đối xứng cho vùng cao) kèm p_adj < 0,05 và `oos_ok` (dấu lift_rel giống nhau ở nửa đầu và nửa sau mẫu, mỗi nửa >= 5 quan sát trong bucket).
+- `validated`: từ vbt-3.1 KHÔNG còn được gán từ thống kê trong mẫu (trước đó đòi thêm `oos_ok`, nay đổi tên `half_consistent`: dấu lift_rel giống nhau ở hai nửa mẫu, bucket chọn trên toàn mẫu nên đây là nhất quán trong mẫu, không phải ngoài mẫu). Chỉ kiểm walk-forward thật theo tiêu chí đã khóa mới nâng bậc (hiện `criteria_locked = false`: chưa ngành nào).
 - `indicative`: cùng chiều kỳ vọng, median excess cùng chiều và p bootstrap < 0,05, nhưng chưa đủ tiêu chí validated.
 - `not_supported`: còn lại.
 - Hiệu chỉnh đa kiểm định: Holm và Benjamini-Hochberg trên họ chính = chỉ số chính x cửa sổ 60 x mọi horizon x mọi bucket (universe full); hàng ngoài họ dùng Bonferroni theo kích thước họ. Mọi cấu hình đã thử ghi vào `tests.tried`; kiểm tra Reality Check ở `tests.reality_check`.
@@ -77,7 +79,7 @@ Ghi trong `config` của output, không đổi sau khi xem kết quả (đổi =
 - Expanding (chính) và rolling 120 tháng; chỉ dùng nhãn đã hoàn tất tại ngày train (purge h tháng); train tối thiểu 60 quan sát, kiểm 12 tháng, refit hằng quý.
 - Ngưỡng vùng thấp chọn trong train: ngưỡng trong P5-P30 cho lift_rel lớn nhất với n >= 15; không dùng dữ liệu test.
 - Chiến lược: nắm chỉ số ngành khi percentile 60T của chỉ số chính <= ngưỡng, ngược lại tiền mặt 0%; đánh giá hằng tháng, quyết định cuối tháng, khớp phiên kế tiếp. So sánh với mua-giữ ngành và VN-Index (CAGR, vol, Sharpe, Sortino, MDD, turnover, chi phí).
-- Mô hình logistic (đặc trưng: percentile 60T của P/E và P/B; L2, lambda = 1; mục tiêu: excess 6M > 0) walk-forward; chỉ hiển thị khi Brier và logloss OOS đều tốt hơn baseline (`oos.model.show`). Có AUC, calibration, OOS R2.
+- Mô hình logistic (đặc trưng: percentile 60T của P/E và P/B; L2, lambda = 1; mục tiêu: excess 6M > 0) walk-forward; luôn hiển thị khi đủ >= 12 điểm OOS, kèm cờ `oos.model.beats_baseline` (Brier và logloss OOS đều tốt hơn baseline) và nhãn "kém hơn mức nền" khi không (vbt-3.1; trước đó ẩn mô hình thua). Có AUC, calibration, OOS R2.
 - Nếu không đủ lịch sử, output ghi lý do và không có số OOS.
 
 ## 8. Chạy và cập nhật
@@ -86,6 +88,7 @@ Ghi trong `config` của output, không đổi sau khi xem kết quả (đổi =
 python scripts/build_valuation_bt_input.py [khóa ...] [--no-fetch] [--refresh]
 python scripts/run_valuation_backtest.py [khóa ...] [--boot N]
 python -m unittest tests.test_valuation_backtest tests.test_valuation_bt_input
+python -m pytest -q tests/test_valuation*.py
 ```
 
 Hai lệnh đầu chạy tự động trong `scripts/ci_public_feeds.sh` (lỗi thì giữ file cũ); `scripts/ci_stage_data.sh` stage `data/valuation-backtest`. Registry: `valuation.backtest` trong `updates/registry.json`. Seed bootstrap cố định (20261209) nên kết quả tái lập được với cùng input.
@@ -178,3 +181,29 @@ Module: `scripts/valuation_triggers.py`, `scripts/valuation_models.py`, gọi t�
 - **Residual momentum:** RS 12–1 trừ phần beta với VN-Index (beta OLS rolling 36 tháng kết thúc t−1, ≥30 cặp). IC 6T residual so với RS thô: chênh lệch có CI chứa 0, không có ý nghĩa. Nhãn `exploratory_retro`.
 - **Rủi ro đuôi:** phân vị 5/10/25 và CVaR 5% của excess 6T net, có điều kiện RS_on so với toàn mẫu, block bootstrap theo tháng. Soi nhiều ngành, không hiệu chỉnh nhiều phép thử, nên chỉ tham khảo.
 - **Kiểm survivorship (`scripts/valuation_survivorship_audit.py` → `survivorship.json/.js`):** mọi ngành dùng danh sách mã hiện tại, không có lịch sử thành viên theo thời điểm. Cờ `low|medium|high`; mã đã hủy niêm yết mà rổ thiếu (FLC, ROS, HVG) ghi ở `known_gaps`. Chiều thiên lệch nghiêng làm đẹp kết quả. Chip "Sống sót" hiện ở khối RS và mục chất lượng dữ liệu.
+
+
+## vbt-3.1 (11/12/2026): sửa phương pháp đợt 2 (kiểm toán Q-01..Q-18)
+
+Tái lập: trước khi sửa, `python scripts/run_valuation_backtest.py` trên input đã commit tái tạo y hệt 28 output (chỉ khác `built_at`); `python scripts/sector_cycle_research.py <khóa>` tái tạo y hệt 25 file nghiên cứu chu kỳ (chỉ khác `built_at`). Sau sửa chạy lại cả hai. Không dò tham số để kết quả đẹp; kết quả xấu đi vẫn giữ.
+
+| ID | Sửa | Nơi |
+|---|---|---|
+| Q-01 | Excess (E_net) = R_net của CHỈ SỐ GIÁ ngành trừ R_net VN-Index (chỉ số giá), cùng cơ sở giá hai phía. NAV tổng lợi suất (`daily.tr`) chỉ dùng cho R_net tuyệt đối và MAE. Ghi `models2.excess_basis = price_vs_price`, `policy.excess_basis`, nhãn trong `models2.method.labels`. Hệ quả: `mean_r_net_policy - mean_r_net_vnindex` không còn bằng `mean_net_excess` khi có cổ tức. | `valuation_models.net_labels`, `valuation_policy` |
+| Q-03 | `run_valuation_backtest.run` gắn `series.cycle` (valuation_cycle_join.attach) rồi gọi lại `vb.run_models_hook` (models2, policy) để M-RSVC có dummy pha chu kỳ. Trước đó M-RSVC `insufficient` do thiếu `series.cycle` ở 28/28 output. | `valuation_backtest.run_models_hook`, `run_valuation_backtest.py` |
+| Q-04 | Khối bootstrap dừng = 2 x horizon (`main_block`, trước đó = horizon) cho forward return chồng lấn; chiến lược tháng không chồng lấn giữ khối 6. Độ nhạy khối x0,5, x1, x2, x4 (`tests.block_sensitivity`, `is_main`). Engine chu kỳ: alpha Holm 0,05 (trước 0,10); khối bootstrap max(2h, 3); p = max(HAC Student t(n_nonoverlap - 1), t-test trên tập quan sát không chồng lấn lấy trung vị qua điểm xuất phát); họ Holm gộp ô toàn mẫu vào họ trạng thái x horizon của từng rổ. Mô phỏng H0 (trung bình 0, sd tháng 6%, 400-3000 lần): bác bỏ ở mức 5% của HAC chuẩn trước đây n=12,h=3 / 18,6 / 24,6 / 36,6 / 24,12 là 26,7% / 33,3% / 27,0% / 21,5% / 43,3%; p mới 2,5% / 0,5% / 1,3% / 3,5% / 0,0% (tập không chồng lấn) và HAC t(n_eff-1) riêng lẻ vẫn 8-12% nên không dùng riêng. Công suất giảm tương ứng (trung bình thật 1%/tháng, n=36, h=6: bác bỏ 9,9% với p mới; n=60, h=6: 20,6%). Họ Holm vẫn chỉ trong từng góc nhìn/chiều, không xuyên 4 view x 2 chiều x 26 ngành (hạn chế còn lại). `sector_cycle_build.hac_t` (validation chu kỳ) chưa sửa: ngoài phạm vi, chuyển điều phối viên. | `valuation_backtest.main_block`, `sector_cycle_research.py` |
+| Q-05 | Walk-forward chu kỳ: `supported` chỉ khi excess NET (trừ `cost_roundtrip` từng quan sát) trung bình dương, hơn nhóm không nắm giữ và CI bootstrap khối loại 0. Dấu dương không đạt kiểm định hoặc thiếu chi phí = `sign_only` ("Dấu dương, chưa kiểm định"). Thêm `mean_excess_long_net`, `ci_long`, `ci_basis`. | `sector_cycle_research.walk_forward` |
+| Q-06 | `config.primary_informed_by_outcomes` = true cho ship, sugar, livestock, steel, construction, textile, seafood, agri, plastic (hồ sơ trích Spearman/rho/H4/"tín hiệu đảo chiều"). Hồ sơ đăng ký 10/12/2026 SAU output 09/12/2026 nên câu "không chọn theo kết quả" chỉ còn là ý định cho các ngành còn lại. Các ngành cờ true bị chặn ở bậc bằng chứng `descriptive` (họ Holm chưa gồm việc chọn giữa pe/pb/pe_norm/pb_resid). | `valuation_backtest.OUTCOME_INFORMED`, `apply_ladder` |
+| Q-08 | `sample_attrition.split` và `oos_points_unique` lấy từ `models2` (mục tiêu `rel`, h=6): train + validation = nhãn hoàn tất tại lần fit đầu (validation = 30% cuối, tối thiểu 8, dùng chọn lambda), test = số điểm OOS duy nhất. Trước đó 0/0/0 vì lấy từ logistic legacy. | `valuation_backtest.attrition_from_models2` |
+| Q-09 | `oos.model.show` luôn true khi đủ 12 điểm OOS, thêm `beats_baseline`; UI hiện đường hiệu chỉnh kèm nhãn "kém hơn mức nền". Khối `models` M0-M5 legacy giữ nguyên (đã chết vì mẫu test chung < 24); `models2` hiển thị mọi mô hình. | `valuation_backtest._oos`, `valuation-backtest.js` |
+| Q-10 | Nền vùng rẻ/đắt tô xám (rẻ xám vừa, đắt xám đậm) khi `evidence.ladder` chưa là `oos_criteria`; tooltip "Vùng rẻ (vùng mô tả)"; chú giải tương ứng. Xanh/đỏ chỉ khi đạt tiêu chí đã khóa. | `valuation-backtest.js` |
+| Q-12 | Ghi cảnh báo hiển thị: percentile chính PIT mid-rank 60T không gồm t; robust Z, percentile tab Chu kỳ (`cycle_adapters`, gồm t, đếm <=) và Sector-Intelligence định nghĩa khác, không so trực tiếp. | `engine_warnings` |
+| Q-13 | Giới hạn (chưa sửa tính toán): `median5` của `update_valuation.py` bỏ giá trị <= 0, P/E hãng VNDirect không PIT; ngành chu kỳ ở đỉnh lợi nhuận có P/E dưới trung vị chưa chắc rẻ. Chữ `method` trong `update_valuation.py` đã bổ sung (hiện ở lần cập nhật dữ liệu sau); `assets/peer-valuation.js` (file dùng chung) chuyển điều phối viên. | `update_valuation.py` |
+| Q-14 | Tháng có `monthly.coverage` < 0,70 (tỷ trọng vốn hóa có đủ LNST và VCSH): P/E, P/B và chuỗi dẫn xuất = null (không điền, không nội suy). Ghi `data_quality.coverage_gate`. Percentile 60T đòi đủ 60/60 tháng nên cửa sổ chứa tháng null cũng N/A: rubber (17 tháng), agri (17), kcn (4), re (4), livestock (1) mất phần percentile nhiều năm sau đó. Chuỗi `*_wi` không có coverage nên không đổi. | `valuation_backtest.apply_coverage_gate` |
+| Q-15 | Nhãn: Sharpe/Sortino Rf = 0, tiền mặt lãi 0%; chiến lược đã trừ phí, mua giữ/VN-Index không. Event study chu kỳ `events[*].A/B`, `early_vs_wait` không trừ phí (thuộc `sector_cycle_build`/`cycle_engine`, chưa sửa). | UI, `engine_warnings` |
+| Q-17 | `oos_ok` đổi tên `half_consistent`; không còn điều kiện của `validated` (xem mục 5). Config `favorable.oos_same_sign` -> `half_consistent_same_sign`. | `valuation_backtest.bucket_stats`, `reliability` |
+| Q-18 | Giới hạn: `pe_norm` nguồn Wi (`*_wi`) lấy lợi nhuận = vốn hóa / P/E chỉ khi P/E > 0 (bỏ năm lỗ), nên lợi nhuận bình quân cao hơn và pe_norm thấp hơn chuỗi dashboard; ngưỡng N/M 200 tùy ý. Ghi vào `engine_warnings` các output `*_wi`. | `engine_warnings` |
+
+Chưa sửa (hạn chế còn lại): Q-02 (rổ chu kỳ dùng adClose so VN-Index giá, `sector_cycle_build.py`), Q-07 (survivorship: rà hệ thống chỉ có Điện; rổ đầu mẫu 2-4 mã, `n_const < 5` hiển thị trong cảnh báo), Q-11 (Sector-Intelligence), Q-16 (residual momentum trong rs.json, RS riêng thay tercile liên ngành), Q-19 (cỡ mẫu nhãn 6T theo chỉ số chính, đã hiển thị n). Holm chưa xuyên ngành/góc nhìn. Bootstrap 2h vẫn là xấp xỉ: số quan sát hiệu dụng ~ n/h.
+
+Thay đổi verdict sau chạy lại: xem `research-audit/QUANT_METHODOLOGY_AUDIT.md`.

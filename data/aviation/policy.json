@@ -36,7 +36,7 @@
    "block": "hk-cs-01",
    "short": "Thuế nhiên liệu bay",
    "title": "Thuế nhiên liệu bay đang ở mức nào và ưu đãi hết hạn khi nào?",
-   "insight": "Thuế nhập khẩu nhiên liệu bay về 0% (từ 7%) và thuế bảo vệ môi trường 0 đồng/lít đang được giữ đến hết 31/12/2026 theo Nghị quyết 43/2026/NQ-CP, trong khi giá nhiên liệu bay bình quân toàn cầu của IATA ở 190,18 USD/thùng, cao hơn 111% cùng kỳ (tuần đến 9/10/2026).",
+   "insight": "Thuế nhập khẩu nhiên liệu bay về 0% (từ 7%) và thuế bảo vệ môi trường 0 đồng/lít đang được giữ đến hết 31/12/2026 theo Nghị quyết 43/2026/NQ-CP, trong khi giá nhiên liệu bay bình quân toàn cầu của IATA ở 190,18 USD/thùng, cao hơn 111% cùng kỳ (tuần đến 9/10/2026); tuần đến 20/11/2026 còn 154,76 USD/thùng, cao hơn 71,9% cùng kỳ.",
    "badge": "Hết hạn 31/12/2026",
    "viz": [
     {
@@ -283,7 +283,7 @@
    "block": "hk-cs-03",
    "short": "Lộ trình khai thác Long Thành",
    "title": "Long Thành dự kiến mở cửa 24/12: còn những bước nào, và mở với bao nhiêu chuyến mỗi tuần?",
-   "insight": "Cục Hàng không dự kiến khai thác Long Thành từ 0h ngày 24/12/2026 với tối đa khoảng 366 chuyến/tuần (322 nội địa, 44 quốc tế); dự án thành phần 3 đạt gần 73.900 tỷ đồng, tương đương gần 86% giá trị hợp đồng, 4/16 gói thầu xong.",
+   "insight": "Cục Hàng không dự kiến khai thác Long Thành từ 0h ngày 24/12/2026 với tối đa khoảng 366 chuyến/tuần (322 nội địa, 44 quốc tế); dự án thành phần 3 đạt gần 73.900 tỷ đồng, tương đương gần 86% giá trị hợp đồng, 4/16 gói thầu xong (số ngày 5/10). Cập nhật 25/11/2026: dự án thành phần 3 đạt 88,63% giá trị hợp đồng (76.953,8 tỷ đồng), giải ngân 57%, không thể hoàn thành trong năm 2026; mốc 24/12 là kế hoạch ngày 30/10, chưa có xác nhận ngày khai thác thương mại.",
    "badge": "Dự kiến 24/12/2026",
    "viz": [
     {
@@ -412,6 +412,10 @@
     [
      "Tiến độ xây dựng (5/10/2026)",
      "Dự án thành phần 3: gần 73.900 tỷ đồng, gần 86% giá trị hợp đồng; 4/16 gói thầu hoàn thành"
+    ],
+    [
+     "Tiến độ dự án thành phần 3 (25/11/2026)",
+     "88,63% giá trị hợp đồng theo khối lượng (76.953,8 tỷ đồng), giải ngân 57%; không thể hoàn thành trong năm 2026; nhà ga hành khách và nhà ga hàng hóa số 1 dự kiến hoàn thành hoặc chạy thử T6/2027"
     ]
    ],
    "sources": [
@@ -422,6 +426,10 @@
     {
      "label": "CafeF – 3 đợt thử nghiệm Long Thành (5/10/2026)",
      "url": "https://cafef.vn/3-dot-thu-nghiem-van-hanh-toan-dien-san-bay-long-thanh-188261005110514195.chn"
+    },
+    {
+     "label": "Báo Chính phủ – tiến độ Long Thành (25/11/2026)",
+     "url": "https://baochinhphu.vn/thao-go-vuong-mac-du-an-san-bay-long-thanh-bao-dam-tuyet-doi-an-toan-khi-dua-vao-khai-thac-102261125161921495.htm"
     }
    ]
   },

@@ -1,11 +1,11 @@
 {
  "id": "cpi_food_yoy",
- "label": "CPI nhóm lương thực, thực phẩm (so cùng kỳ)",
+ "label": "CPI hàng ăn và dịch vụ ăn uống (so cùng kỳ)",
  "unit": "%",
  "freq": "M",
  "source": "Cục Thống kê (NSO) báo cáo kinh tế - xã hội tháng",
  "source_url": "https://www.nso.gov.vn/",
- "definition": "CPI nhóm lương thực-thực phẩm yoy (không có CPI riêng sữa trong repo)",
+ "definition": "CPI hàng ăn và dịch vụ ăn uống yoy (không có CPI riêng sữa trong repo)",
  "role": "coincident",
  "direction": 1,
  "transform_hint": "level",

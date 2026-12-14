@@ -99,7 +99,10 @@ def test_indicators_match_source():
         assert len(got) == len(src), ind['id']
         for r in ind['rows'][::11]:
             if r['v'] is not None:
-                assert abs(r['v'] - src[r['p']]['v']) < 1e-3 * max(1, abs(src[r['p']]['v'])), (ind['id'], r['p'])
+                exp = src[r['p']]['v']
+                if ind['id'] == 'intl_tourists' and r['p'] >= '2019-06':
+                    exp /= 1000.0  # file thô đổi thang sang lượt từ 2019-06; builder chuẩn hóa về nghìn lượt (BL-01)
+                assert abs(r['v'] - exp) < 1e-3 * max(1, abs(exp)), (ind['id'], r['p'])
     assert abs(raw('credit_yoy')['2026-08']['v'] - D['indicators'][2]['rows'][-1]['v']) < 1e-3
 
 
@@ -138,3 +141,15 @@ def test_research_momentum():
     pb = R['phase_backtest']
     assert pb['views']['all']['no_phase'] is True
     assert pb['views']['all']['dims'] == {}  # momentum: không backtest theo pha, không win rate
+
+
+def test_intl_tourists_unit_continuous():
+    # BL-01: chuỗi khách quốc tế (nghìn lượt) không gãy thang 1000x tại 2019-06; mọi tháng nằm trong 100-5.000 nghìn lượt (trừ Covid thấp hơn)
+    ind = next(i for i in D['indicators'] if i['id'] == 'intl_tourists')
+    vals = {r['p']: r['v'] for r in ind['rows'] if r['v'] is not None}
+    assert 0.5 < vals['2019-06'] / vals['2019-05'] < 2
+    assert max(vals.values()) < 5000
+    g3 = [r['t'] for r in ind['rows'] if r.get('t') is not None and '2019-06' <= r['p'] <= '2020-05']  # trước đây +32.135%..+132.280% do gãy thang
+    assert g3 and max(abs(x) for x in g3) < 5
+    hac = [v['hac_se'] for v in D['validation']['items'] if v['indicator'] == 'intl_tourists']
+    assert all(h > 0 for h in hac)

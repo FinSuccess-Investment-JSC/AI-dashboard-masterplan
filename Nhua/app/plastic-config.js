@@ -34,8 +34,8 @@ window.PKG = {
     {spark: 'spk-hh', price: 'henry_hub', unit: 'USD/MMBtu', digits: 2, color: C.gold},
     {spark: 'spk-bag', fixed: ['1.080', 'triệu USD', '2024 · túi nhựa xuất khẩu', '+13,7% so với 2023'], spark2: [894.1, 910.0, 944.6, 1085.1, 949.7, 1080.0]},
     // Ô văn bản bắt buộc (tỷ lệ, thuế suất): không có chuỗi thời gian nên không vẽ sparkline.
-    {spark: 'spk-law1', fixed: ['22', '%', 'NĐ 05/2025 · từ 06/01/2025', 'tái chế bắt buộc']},
-    {spark: 'spk-law2', fixed: ['15', '%', 'NĐ 05/2025 · từ 06/01/2025', 'tái chế bắt buộc']},
+    {spark: 'spk-law1', fixed: ['22', '%', 'NĐ 110/2026 · từ 25/05/2026', 'tái chế bắt buộc (giữ tỷ lệ NĐ 05/2025)']},
+    {spark: 'spk-law2', fixed: ['15', '%', 'NĐ 110/2026 · từ 25/05/2026', 'tái chế bắt buộc (giữ tỷ lệ NĐ 05/2025)']},
     {spark: 'spk-law3', fixed: ['2', '%', 'NĐ 199/2025 · từ 08/07/2025', 'trước đó 0%']},
   ],
   charts: [
@@ -44,7 +44,8 @@ window.PKG = {
     {id: 'chNhChain', type: 'html', src: [FS, VPA, CUS_N, CUS, ITC, USITC, ['FiinGroup', 'https://fiingroup.vn/'], ['Vietcap IQ (hồ sơ doanh nghiệp)', 'https://www.vietcap.com.vn/'], ['NĐ 05/2025/NĐ-CP', LAW('05/2025/NĐ-CP')], ['BCTC, báo cáo thường niên doanh nghiệp', '#rf-q-compare']],
       render: () => window.PlasticVC ? window.PlasticVC.render() : ''},
     {id: 'chNhCostVN', type: 'donut', items: [['Nguyên vật liệu', 76, C.ink], ['Nhân công', 9, C.red], ['Chi phí vận hành', 8, C.sky], ['Khấu hao', 3, C.teal], ['Khác', 5, C.grey]], digits: 0, center: ['NVL', '76%'], table: 'tbl-nh-cost',
-      src: [['BCTC doanh nghiệp niêm yết', '#rf-q-compare'], FS]},
+      src: [['BCTC doanh nghiệp niêm yết', '#rf-q-compare'], FS],
+      method: 'Số tổng hợp, chưa ghi năm, mẫu và mẫu số (tổng các phần 101% do làm tròn). Không so trực tiếp với BCTC: biên gộp Q3/2026 khác nhau rất xa giữa các mã (BMP 40,3%, NTP 30,4%, AAA 17,4%, TDP 8,2%), nên tỷ trọng nguyên vật liệu trong giá vốn không đồng đều theo nhóm.'},
     {id: 'chNhMixVN', type: 'donut', items: [['Nhựa bao bì', 35, C.ink], ['Nhựa xây dựng', 25, C.red], ['Nhựa gia dụng', 22, C.sky], ['Nhựa kỹ thuật', 18, C.teal]], digits: 0, total: 'Tổng sản lượng 2024: 11,65 triệu tấn', table: 'tbl-nh-mixvn', src: [VPA, FS]},
     {id: 'chNhModels', type: 'models', items: [
       ['Nhựa xây dựng: ống, phụ kiện', 'BMP · NTP · DNP', 'Ống uPVC, PP-R cho nhà ở qua đại lý; ống HDPE cho cấp thoát nước, hạ tầng qua đấu thầu', 'Giá PVC, HDPE; xây dựng nhà ở và giải ngân đầu tư công; chiết khấu đại lý', [['#rf-q-pipe', 'Thị phần ống'], ['#rf-q-gm', 'Biên gộp']]],
@@ -56,10 +57,10 @@ window.PKG = {
 
     /* ---------- Thế giới ---------- */
     {id: 'chNhPrice', type: 'prices', keys: [['resin_ppi', 'Hạt nhựa (PPI Mỹ)', C.plum], ['brent', 'Dầu Brent', C.navy], ['henry_hub', 'Khí Henry Hub', C.gold]], baseMonth: '2007-01', table: 'tbl-nh-price', src: [FRED],
-      method: '% thay đổi so với T1/2007. Hạt nhựa: chỉ số giá sản xuất Mỹ "hạt nhựa và vật liệu nhựa" (BLS, WPU066); Brent: IMF (POILBREUSDM); khí: Henry Hub (EIA, MHHNGSP). Giá gốc trong Chi tiết dữ liệu.'},
+      method: '% thay đổi so với T1/2007. Hạt nhựa: chỉ số giá sản xuất Mỹ "hạt nhựa và vật liệu nhựa" (BLS, WPU066); Brent: IMF (POILBREUSDM, dated Brent bình quân tháng); khí: Henry Hub (EIA, MHHNGSP). Giá gốc trong Chi tiết dữ liệu. Brent ở đây (IMF) khác Brent EIA bình quân tháng của trang Dầu khí và tab Chu kỳ (04/2026: 102,8 so 117,3 USD/thùng; 10/2026: 108,4 so 123,9; EIA là nguồn được ưu tiên) và dừng ở T10/2026; vẫn vẽ IMF vì EIA chỉ có từ 2010, đổi sang EIA sẽ mất đoạn 2007-2009 của chỉ số gốc T1/2007.'},
     {id: 'chNhFcst', type: 'annual', categories: ['2022', '2023', '2024', '2025F', '2026F', '2027F', '2028F', '2029F', '2030F'],
       series: [['HDPE', [1178, 1032, 1013, 958, 940, 930, 930, 940, 940], C.navy, 'line'], ['PP', [1170, 998, 1001, 975, 940, 930, 940, 940, 940], C.teal, 'line'], ['PVC', [1144, 843, 806, 712, 715, 720, 750, 755, 755], C.red, 'line']],
-      unit: 'USD/tấn', digits: 0, zeroBase: false, catLabel: 'Năm', table: 'tbl-nh-fcst', src: [BBG, FS], period: '2022 – 2030F', method: 'Giá bình quân năm; 2025F – 2030F là dự báo của Bloomberg.'},
+      unit: 'USD/tấn', digits: 0, zeroBase: false, catLabel: 'Năm', table: 'tbl-nh-fcst', src: [BBG, FS], period: '2022 – 2030F', method: 'Giá bình quân năm; 2025F – 2030F là dự báo của Bloomberg, không ghi ngày lập, nhãn F giữ theo nguồn dù 2025 đã qua. Chưa phản ánh cú sốc giá 2026: PP Trung Quốc bình quân 11T/2026 cao hơn 2025 khoảng 25% (CNY/tấn, khác định nghĩa USD/tấn của Bloomberg).'},
     {id: 'chNhResinType', type: 'donut', pie: true, items: [['PE', 29.0, C.ink], ['PP', 21.2, C.teal], ['PVC', 14.3, C.red], ['PET', 6.9, C.sky], ['PUR', 5.9, C.gold], ['PS', 5.7, C.plum], ['Khác', 17.1, C.grey]], center: ['Hạt nhựa', '2024'], table: 'tbl-nh-resintype', src: [PE, FS]},
     {id: 'chNhPerCap', type: 'hbar', items: [['Châu Mỹ', 130, C.navy], ['Châu Âu', 124, C.navy], ['Trung Quốc', 73, C.navy], ['Thế giới', 61, C.gold], ['Châu Á (trừ Trung Quốc)', 37, C.navy], ['Đông Nam Á thu nhập trung bình thấp (gồm Việt Nam)', 34, C.red], ['Trung Đông và châu Phi', 21, C.navy]],
       unit: 'kg/người', digits: 0, labelW: 260, src: [OECD, FS], period: '2023'},
@@ -75,16 +76,16 @@ window.PKG = {
     {id: 'chNhResinVN', type: 'donut', pie: true, items: [['PE', 28.7, C.ink], ['PP', 25.6, C.teal], ['PVC', 12.6, C.red], ['Khác', 33.1, C.grey]], center: ['Hạt nhựa', '2024'], table: 'tbl-nh-resinvn', src: [FS]},
     {id: 'chNhImport', type: 'annual', categories: YRS, series: [['Nhập khẩu', [7116.9, 6814.3, 8426.8, 9657.6, 7996.5], C.ink], ['Xuất khẩu', [1641.7, 1931.5, 2397.1, 2255.2, 2225.8], C.teal]],
       unit: 'nghìn tấn', digits: 0, catLabel: 'Kỳ', table: 'tbl-nh-import', src: [CUS_N, CUS], period: '10T/2026',
-      method: 'Nhóm hàng "Chất dẻo nguyên liệu", Hải quan sơ bộ. Giá nhập bình quân (trị giá ÷ lượng): 1.741 USD/tấn (2022), 1.432 (2023), 1.398 (2024), 1.298 (2025), 1.445 (10T/2026).'},
+      method: 'Nhóm hàng "Chất dẻo nguyên liệu", Hải quan sơ bộ. Giá nhập bình quân (trị giá ÷ lượng): 1.741 USD/tấn (2022), 1.432 (2023), 1.398 (2024), 1.298 (2025), 1.445 (10T/2026). Cột 10T/2026 là lũy kế 10 tháng, không so được với cả năm: cùng kỳ 10T/2025 nhập khẩu 7.962 nghìn tấn nên 10T/2026 (8.001) tăng 0,5% (suy từ chuỗi tháng ở tab Chu kỳ ngành).'},
     {id: 'chNhMachine', type: 'donut', items: [['Trung Quốc', 70, C.red], ['Nhật Bản', 9, C.ink], ['Đài Loan', 6, C.sky], ['Hàn Quốc', 6, C.teal], ['Đức', 3, C.gold], ['Khác', 6, C.grey]], digits: 0, center: ['Máy móc', '2024'], table: 'tbl-nh-machine', src: [ITC, FS],
       method: 'Năm 2024 nhập khẩu máy móc ngành nhựa tăng 39,2% so với 2023, vượt mức 1.078 triệu USD của năm 2019.'},
     {id: 'chNhExport', type: 'annual', categories: YRS, series: [['Xuất khẩu', [5493.7, 5181.9, 6725.3, 7473.2, 6936.6], C.ink], ['Nhập khẩu', [8119.7, 7508.6, 8853.9, 10870.4, 10200.0], C.grey]],
       unit: 'triệu USD', digits: 0, catLabel: 'Kỳ', table: 'tbl-nh-export', src: [CUS, CUS_N], period: '10T/2026',
-      method: 'Nhóm hàng "Sản phẩm từ chất dẻo", Hải quan sơ bộ. Xuất khẩu 2025 +11,1%; 10T/2026 +12,7% so cùng kỳ.'},
+      method: 'Nhóm hàng "Sản phẩm từ chất dẻo", Hải quan sơ bộ. Xuất khẩu 2025 +11,1%; 10T/2026 +12,7% so cùng kỳ. Cột 10T/2026 là lũy kế 10 tháng, không so được với cả năm.'},
     {id: 'chNhExportMix', type: 'hbar', items: [['Đồ vật dùng trong xây lắp (chủ yếu sàn nhựa)', 26, C.red], ['Tấm, phiến, màng nhựa', 18, C.sky], ['Túi nhựa', 16, C.ink], ['Sản phẩm gia dụng', 9, C.teal], ['Vải bạt', 6, C.ink], ['Loại khác', 5, C.grey], ['Linh kiện đồ đạc, xe cộ', 4, C.gold], ['Sản phẩm công nghiệp', 4, C.gold], ['Ống và phụ kiện', 2, C.red], ['Vỏ mỹ phẩm', 2, C.ink], ['Chậu hoa, đồ trang trí', 2, C.teal], ['Nút, nắp, mũ van', 1, C.ink]],
-      unit: '%', digits: 0, labelW: 280, src: [MOIT, ITC, FS], period: '2024', legend: [['Nhựa xây dựng', C.red], ['Nhựa bao bì', C.ink], ['Tấm, phiến, màng', C.sky], ['Gia dụng', C.teal], ['Kỹ thuật và khác', C.gold]]},
+      unit: '%', digits: 0, labelW: 280, src: [MOIT, ITC, FS], period: '2024', method: 'Tổng các nhóm liệt kê là 95%; phần còn lại không có trong nguồn.', legend: [['Nhựa xây dựng', C.red], ['Nhựa bao bì', C.ink], ['Tấm, phiến, màng', C.sky], ['Gia dụng', C.teal], ['Kỹ thuật và khác', C.gold]]},
     {id: 'chNhPipeShare', type: 'donut', items: [['NTP', 32, C.ink], ['BMP', 23, C.red], ['HSG', 13, C.teal], ['DNP', 9.3, C.sky], ['Khác', 21.9, C.grey]], center: ['Ống nhựa', '2024'], table: 'tbl-nh-pipe', src: [['BCTC BMP, NTP, HSG, DNP', '#rf-q-compare'], FS],
-      method: 'Ống dân dụng (uPVC, PP-R) qua đại lý: NTP mạnh miền Bắc, BMP miền Nam; ống hạ tầng HDPE qua đấu thầu: DNP lớn nhất. Ống nhựa ~70% dùng cho nhà ở, ~20% cho hạ tầng.'},
+      method: 'Tổng các phần 99,2% theo số của nguồn. Ống dân dụng (uPVC, PP-R) qua đại lý: NTP mạnh miền Bắc, BMP miền Nam; ống hạ tầng HDPE qua đấu thầu: DNP lớn nhất. Ống nhựa ~70% dùng cho nhà ở, ~20% cho hạ tầng.'},
     {id: 'chNhBag', type: 'annual', categories: ['2019', '2020', '2021', '2022', '2023', '2024'], series: [['Túi nhựa xuất khẩu', [894.1, 910.0, 944.6, 1085.1, 949.7, 1080.0], C.ink]], unit: 'triệu USD', digits: 1, height: 220, catLabel: 'Năm', table: 'tbl-nh-bag', src: [MOIT, ['Báo cáo thường niên 2025 AAA', '#rf-q-compare'], FS], period: '2024',
       method: 'Năm 2024 EU, Nhật Bản, Mỹ chiếm 78% giá trị; tăng bình quân 2016 – 2024: EU 4,0%/năm, Nhật Bản 5,3%/năm, Mỹ 17,6%/năm.'},
     {id: 'chNhPackVN', type: 'donut', items: [['Màng phức', 60, C.ink], ['Chai nhựa', 25, C.teal], ['Màng đơn', 15, C.sky]], digits: 0, center: ['Bao bì', '2023'], table: 'tbl-nh-packvn', src: [['FiinGroup', 'https://fiingroup.vn/'], FS]},
@@ -92,9 +93,9 @@ window.PKG = {
       method: 'Thị phần trong sản lượng sàn SPC Mỹ nhập khẩu năm 2024. Xuất khẩu sàn nhựa Việt Nam sang Mỹ năm 2024: 1,5 tỷ USD; 8T/2025 thị phần sàn nhựa Việt Nam 39,6% (+11,0 điểm % so với cuối 2024).'},
 
     /* ---------- Tài chính ngành ---------- */
-    {id: 'chNhRevBuild', type: 'revenue', syms: [['BMP', C.red], ['NTP', C.ink], ['DNP', C.teal]], table: 'tbl-nh-rev-build', src: ['cq'], method: 'BCTC hợp nhất quý từng mã, không cộng.'},
-    {id: 'chNhRevPack', type: 'revenue', syms: [['AAA', C.ink], ['TDP', C.teal], ['TPP', C.gold], ['NHH', C.plum], ['VTZ', C.sky]], table: 'tbl-nh-rev-pack', src: ['cq'], method: 'BCTC hợp nhất quý từng mã, không cộng.'},
-    {id: 'chNhGM', type: 'margin', syms: [['BMP', C.red], ['NTP', C.ink], ['DNP', C.teal], ['AAA', C.gold], ['TDP', C.sky]], table: 'tbl-nh-gm', src: ['cq'], method: 'Biên = lãi gộp (lãi ròng) ÷ doanh thu thuần, BCTC hợp nhất quý.'},
+    {id: 'chNhRevBuild', type: 'revenue', syms: [['BMP', C.red], ['NTP', C.ink], ['DNP', C.teal]], table: 'tbl-nh-rev-build', src: ['cq'], method: 'BCTC hợp nhất quý từng mã, không cộng. Lợi nhuận là LNST cổ đông mẹ.'},
+    {id: 'chNhRevPack', type: 'revenue', syms: [['AAA', C.ink], ['TDP', C.teal], ['TPP', C.gold], ['NHH', C.plum], ['VTZ', C.sky]], table: 'tbl-nh-rev-pack', src: ['cq'], method: 'BCTC hợp nhất quý từng mã, không cộng. Lợi nhuận là LNST cổ đông mẹ.'},
+    {id: 'chNhGM', type: 'margin', syms: [['BMP', C.red], ['NTP', C.ink], ['DNP', C.teal], ['AAA', C.gold], ['TDP', C.sky]], table: 'tbl-nh-gm', src: ['cq'], method: 'Biên = lãi gộp (lãi ròng) ÷ doanh thu thuần, BCTC hợp nhất quý; lãi ròng là LNST cổ đông mẹ (khác LNST hợp nhất ở mục Tài chính ngành, DNP chênh lớn).'},
   ],
   sourceManual: [[/^Chuỗi giá trị ngành nhựa/, 'Finsuccess tổng hợp']],
   topics: {},
@@ -143,7 +144,7 @@ window.PKG = {
         {q: 'Doanh nghiệp nào sinh lời tốt hơn, định giá ra sao?', id: 'rf-q-compare', meta: 'số quý, lũy kế hoặc cả năm theo bộ chọn kỳ', take: ['.financial-comparison']},
         {q: 'Doanh thu, lợi nhuận nhựa xây dựng đi thế nào?', id: 'rf-q-rev', meta: 'nghìn tỷ đồng · hợp nhất quý từng mã', take: ['nh-40']},
         {q: 'Doanh thu, lợi nhuận nhựa bao bì, kỹ thuật, gia dụng đi thế nào?', id: 'rf-q-rev2', meta: 'nghìn tỷ đồng · hợp nhất quý từng mã', take: ['nh-41']},
-        {q: 'Biên gộp từng mã đang mở rộng hay thu hẹp?', id: 'rf-q-gm', meta: '% · BCTC hợp nhất quý', take: ['nh-42']}]},
+        {q: 'Biên gộp từng mã đang mở rộng hay thu hẹp?', id: 'rf-q-gm', meta: '% · BCTC quý; biên ròng theo LNST cổ đông mẹ', take: ['nh-42']}]},
       {k: 'rsflow', t: 'Sức mạnh giá', d: 'Cổ phiếu nhựa mạnh hay yếu hơn ngành và thị trường.', items: [
         {html: () => { const h = document.createElement('div'); h.className = 'rf-wide'; h.id = 'nh-rsflow-root';
           // dựng khi sub-tab hiện lần đầu; luôn đứng cuối thanh sub-tab (peer-valuation.js gắn thêm "Định giá" sau) và đánh số theo vị trí

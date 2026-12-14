@@ -1,4 +1,4 @@
-/* Nông nghiệp · Tài chính ngành › 02 (02/12/2026, chép từ Dệt may): chuỗi quý COMPANY_QUARTERLY đủ 25 mã từ window.AGRI_FIN. */
+/* Nông nghiệp · Tài chính ngành › 02 (02/12/2026, chép từ Dệt may): chuỗi quý COMPANY_QUARTERLY đủ mã của window.AGRI_FIN (21 mã; 25 mã là rổ định giá data/valuation-daily/agri.js). */
 (() => {
 'use strict';
 const D = window.AGRI_FIN;

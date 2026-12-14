@@ -13,7 +13,7 @@
  "status": "partial",
  "fetched": "2026-12-10",
  "origin": "data/chloralkali/inputs.json tariffs",
- "note": "QĐ 2892/2026 chỉ có từ báo (SGGP/LSVN), giá bình quân 2159,9 thấp hơn 2204,1 của 2025: chưa xác minh định nghĩa; không dùng làm chỉ báo điều khiển.",
+ "note": "QĐ 2892/2026 chỉ có từ báo (SGGP/LSVN), giá bình quân 2159,9 thấp hơn 2204,1 của 2025: chưa xác minh định nghĩa; không dùng làm chỉ báo điều khiển. Trường role ở file này là nhãn lúc nạp (lagging, theo bản chất giá điện điều chỉnh sau chi phí EVN); vai trò hiệu lực của chỉ báo evn_tariff là coincident, đặt ở scripts/cycle_configs/chloralkali.py và có kiểm định lag 0 (xem data/cycle/chloralkali.json). Hai nhãn là phân loại, không phải hai bản số liệu.",
  "rows": [
   {
    "p": "2017-12-01",

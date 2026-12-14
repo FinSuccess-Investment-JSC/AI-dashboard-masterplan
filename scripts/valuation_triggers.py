@@ -309,7 +309,7 @@ def candidate_table(pct, ret, ex, entry, h, B, rng, edges_info=True):
         return rows, N, None
     WR = ex[ot] > 0; base = WR.mean()
     dd = {x: entry[ot] <= -x / 100.0 for x in LOSS_PCTS}; ddb = {x: dd[x].mean() for x in LOSS_PCTS}
-    idx = vb.stationary_bootstrap_idx(N, B, h, rng); WRb = WR[idx]; baseb = WRb.mean(1); half = N // 2
+    idx = vb.stationary_bootstrap_idx(N, B, vb.main_block(h), rng); WRb = WR[idx]; baseb = WRb.mean(1); half = N // 2
     for side, cands in (('low', LOW_CANDS), ('high', HIGH_CANDS)):
         d = 1 if side == 'low' else -1
         for thr in cands:
@@ -371,7 +371,7 @@ def reality_check_family(pcts, fwd_ex, h, B, rng):
     for j, (pc, sd, thr) in enumerate(cols):
         p = pc[ot]; sig = np.isfinite(p) & ((p <= thr) if sd == 'low' else (p >= thr))
         F[:, j] = sig * (ex[ot] if sd == 'low' else -ex[ot])
-    idx = vb.stationary_bootstrap_idx(len(ot), B, h, rng)
+    idx = vb.stationary_bootstrap_idx(len(ot), B, vb.main_block(h), rng)
     rc = vb.reality_check(F, idx)
     return {'p': float(rc['p']), 'best': names[rc['best']], 'n_rules': len(cols), 'n': int(len(ot)), 'h': h}
 
