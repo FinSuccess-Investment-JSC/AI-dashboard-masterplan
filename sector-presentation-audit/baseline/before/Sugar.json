@@ -1,0 +1,8892 @@
+{
+ "page": "Sugar",
+ "root": "D:\\Github\\Repo-phan-tich-nganh\\wt-doc-dien",
+ "commit": "0f69b37ce77545511ac7f045e5134565099f67a1",
+ "generated_at": "2026-12-14T04:05:00+00:00",
+ "fixed_time": "2026-12-14T09:00:00+07:00",
+ "tabs": [
+  {
+   "key": "mt1",
+   "label": "Tổng quan ngành",
+   "target": true
+  },
+  {
+   "key": "mt2",
+   "label": "Bức tranh ngành",
+   "target": true
+  },
+  {
+   "key": "mt14",
+   "label": "Tài chính ngành",
+   "target": false
+  },
+  {
+   "key": "mt15",
+   "label": "Chu kỳ ngành",
+   "target": false
+  },
+  {
+   "key": "mt7",
+   "label": "Chủ đề nóng",
+   "target": false
+  },
+  {
+   "key": "mtj",
+   "label": "Nhật ký chuyên viên",
+   "target": false
+  }
+ ],
+ "charts": {
+  "mt14|fin|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Doanh thu và lợi nhuận theo nhóm (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "2f1f3248590f9739": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Mía đường",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "9d5a3e0c4609ffa6",
+       "hidden": false
+      },
+      {
+       "label": "Mía đường & thương mại",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "0fae65d8fc18d824",
+       "hidden": false
+      },
+      {
+       "label": "Đa ngành",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "3e6f088f64112abd",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu và lợi nhuận theo nhóm (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tăng trưởng lợi nhuận lan rộng hay tập trung?",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "06b9e8dfd9ac348a": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tăng (lãi cả hai kỳ)",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "b774b4eb0c8384d0",
+       "hidden": false
+      },
+      {
+       "label": "Giảm (lãi cả hai kỳ)",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "0e62d65f202aecd0",
+       "hidden": false
+      },
+      {
+       "label": "Lỗ sang lãi",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      },
+      {
+       "label": "Lãi sang lỗ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      },
+      {
+       "label": "Lỗ cả hai kỳ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tăng trưởng lợi nhuận lan rộng hay tập trung?"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#10": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Lợi nhuận chuyển thành tiền đến đâu?",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#10",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "398d254c30c62e8f": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "CFO/EBITDA (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a6419dd07057ec38",
+       "hidden": false
+      },
+      {
+       "label": "CFO/LNST (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "387c257dc2bd9634",
+       "hidden": false
+      },
+      {
+       "label": "Biên CFO (%) ÷ 100",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "b5f0e1be46af71dc",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Lợi nhuận chuyển thành tiền đến đâu?"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#11": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cơ cấu nợ vay (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#11",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "0a9ebee0778c2e3e": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Nợ vay ngắn hạn",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f0b053d7b80158a6",
+       "hidden": false
+      },
+      {
+       "label": "Nợ vay dài hạn",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ab8905a678f965a8",
+       "hidden": false
+      },
+      {
+       "label": "Tiền & đầu tư ngắn hạn",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "7bd56091f04bd6f1",
+       "hidden": false
+      },
+      {
+       "label": "Nợ vay ròng",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a1cf7a6f4867d393",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cơ cấu nợ vay (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#12": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Đòn bẩy tài chính",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#12",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "2e6056d478268bbc": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Nợ vay/VCSH",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "fd14b66b3af3667e",
+       "hidden": false
+      },
+      {
+       "label": "Nợ vay ròng/EBITDA TTM",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8f8059893dbc2ec1",
+       "hidden": false
+      },
+      {
+       "label": "Nợ vay/tổng tài sản",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "14d394011bb15bfa",
+       "hidden": false
+      },
+      {
+       "label": "Nợ ngắn hạn/tổng nợ vay",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8ae0d2c6d5859f94",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Đòn bẩy tài chính"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#13": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Chi phí vay và khả năng trả lãi",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#13",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "21165e15d46e3dae": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Lãi vay/nợ vay bình quân (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f529cfd222d4d5f2",
+       "hidden": false
+      },
+      {
+       "label": "EBIT/lãi vay (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "4a19b1937583e128",
+       "hidden": false
+      },
+      {
+       "label": "EBITDA/lãi vay (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "0c75752d15f60798",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Chi phí vay và khả năng trả lãi"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#14": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Dòng tiền tự do và phân phối cho cổ đông",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#14",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "42ae381f3c57b13e": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "8b2340659ce9da2b",
+     "x_first": "Mía đường",
+     "x_last": "Đa ngành",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "CFO",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "3fce903a2e52f906",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "62df601204a15427",
+       "hidden": false
+      },
+      {
+       "label": "FCF",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "856debe59115a389",
+       "hidden": false
+      },
+      {
+       "label": "Cổ tức đã trả",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "e563d30f003c1fe3",
+       "hidden": false
+      },
+      {
+       "label": "Vay nợ ròng",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "9775486343d14e41",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Dòng tiền tự do và phân phối cho cổ đông"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#15": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Phân bố doanh nghiệp theo mức đòn bẩy",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#15",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c888743b5ef25024": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tiền ròng",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "5c0a5839acf6e37e",
+       "hidden": false
+      },
+      {
+       "label": "0–2 lần",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "881ebf9852808369",
+       "hidden": false
+      },
+      {
+       "label": "2–4 lần",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "29c8dc93a82e5c41",
+       "hidden": false
+      },
+      {
+       "label": "Trên 4 lần",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "7765cee0229b3795",
+       "hidden": false
+      },
+      {
+       "label": "EBITDA không dương",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Phân bố doanh nghiệp theo mức đòn bẩy"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#16": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "ROE, ROA, ROIC (%)",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#16",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "10e866d5712f3162": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "ROE",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "afb197b97ec39784",
+       "hidden": false
+      },
+      {
+       "label": "ROA",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "74ece4a8fa90b69a",
+       "hidden": false
+      },
+      {
+       "label": "ROIC",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "01a8609f42e32048",
+       "hidden": false
+      },
+      {
+       "label": "ROE bình quân",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "217bce73a1a280f3",
+       "hidden": false
+      },
+      {
+       "label": "ROIC bình quân",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d3aefa621abb137d",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "ROE, ROA, ROIC (%)"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#17": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Phân rã ROE (DuPont)",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#17",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "b3c057e6f11ade5b": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "ROE (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "afb197b97ec39784",
+       "hidden": false
+      },
+      {
+       "label": "Biên LNST (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "faf4628e23ea13ec",
+       "hidden": false
+      },
+      {
+       "label": "Vòng quay tài sản (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "6dfe6732d4e58c0d",
+       "hidden": false
+      },
+      {
+       "label": "Đòn bẩy (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a1ed3b341bbd367b",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Phân rã ROE (DuPont)"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#18": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "ROIC và chu kỳ vốn",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#18",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "a290fe7bafc34b0c": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "ROIC (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "01a8609f42e32048",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX/khấu hao (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "75480b94a8c47644",
+       "hidden": false
+      },
+      {
+       "label": "XDCB dở dang/tổng tài sản (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "2180cbc537f20e81",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "ROIC và chu kỳ vốn"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#19": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Vốn đầu tư so với lợi nhuận tạo ra",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#19",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "217c8474200fabc8": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "8b2340659ce9da2b",
+     "x_first": "Mía đường",
+     "x_last": "Đa ngành",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tỷ trọng vốn đầu tư",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "348ff0e07eae1a42",
+       "hidden": false
+      },
+      {
+       "label": "Tỷ trọng EBIT TTM",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "fd6939a93756e61a",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Vốn đầu tư so với lợi nhuận tạo ra"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Biên lợi nhuận theo thời gian (%)",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "d0dcde0496740b97": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Biên gộp",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "1118f9aa2da8503f",
+       "hidden": false
+      },
+      {
+       "label": "Biên EBITDA",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8bc958d57363b0a2",
+       "hidden": false
+      },
+      {
+       "label": "Biên EBIT",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "b2d1893c632d3f46",
+       "hidden": false
+      },
+      {
+       "label": "Biên LNST",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "faf4628e23ea13ec",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Biên lợi nhuận theo thời gian (%)"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cơ cấu chi phí trên 100 đồng doanh thu",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "5470f01f0024c355": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "8b2340659ce9da2b",
+     "x_first": "Mía đường",
+     "x_last": "Đa ngành",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Giá vốn trừ khấu hao",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c5f8ddff5eda226d",
+       "hidden": false
+      },
+      {
+       "label": "Khấu hao",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "9c4daf3b5df311e0",
+       "hidden": false
+      },
+      {
+       "label": "Bán hàng & QLDN",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "5a7cc067eee73769",
+       "hidden": false
+      },
+      {
+       "label": "Lãi vay",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "47ae31abd608e2d7",
+       "hidden": false
+      },
+      {
+       "label": "Thuế TNDN",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "fb15454ec4b19060",
+       "hidden": false
+      },
+      {
+       "label": "LNST",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c459f0739ebcc98c",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cơ cấu chi phí trên 100 đồng doanh thu"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "CAPEX theo nhóm (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c4d50c29466ae01b": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Mía đường",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "2f859bf609a56b17",
+       "hidden": false
+      },
+      {
+       "label": "Mía đường & thương mại",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "43e7f620de3879c7",
+       "hidden": false
+      },
+      {
+       "label": "Đa ngành",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "525e7bdce11cede5",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "CAPEX theo nhóm (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#5": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cường độ đầu tư",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7705f70e0492a7d5": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "CAPEX/khấu hao (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "75480b94a8c47644",
+       "hidden": false
+      },
+      {
+       "label": "Mốc 1 lần",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "29c8dc93a82e5c41",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX/doanh thu (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "49472bdd677d2577",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX/tổng tài sản bình quân (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "9e2c68f929302309",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX/CFO (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "b72488b3e9d92380",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cường độ đầu tư"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#6": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "XDCB dở dang theo nhóm",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#6",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ea493184ad419947": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Mía đường",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "7cfe11c74d672fe7",
+       "hidden": false
+      },
+      {
+       "label": "Mía đường & thương mại",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "9505b2d81fc6ebba",
+       "hidden": false
+      },
+      {
+       "label": "Đa ngành",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "15d437421501a437",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "XDCB dở dang theo nhóm"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#7": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "CAPEX được tài trợ bằng nguồn nào? (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#7",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "5dbad59ef948616d": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "CFO",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "cdb0a3d28f033493",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ed36415fb9c026bb",
+       "hidden": false
+      },
+      {
+       "label": "FCF",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8f869f956107744c",
+       "hidden": false
+      },
+      {
+       "label": "Vay nợ ròng",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "e02cfb04d5ccaab0",
+       "hidden": false
+      },
+      {
+       "label": "Vốn góp bằng tiền",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a77d680234d3cbca",
+       "hidden": false
+      },
+      {
+       "label": "Cổ tức đã trả",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c52b893f0345ef59",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "CAPEX được tài trợ bằng nguồn nào? (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#8": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Phải thu khách hàng theo nhóm (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#8",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "a09d73e8e301963b": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Mía đường",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "3768c2846b78b2a5",
+       "hidden": false
+      },
+      {
+       "label": "Mía đường & thương mại",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a45965a6e9e6d7d6",
+       "hidden": false
+      },
+      {
+       "label": "Đa ngành",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "3edf8ebe892d259d",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Phải thu khách hàng theo nhóm (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|chartjs|#9": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Số ngày thu tiền bình quân (DSO) theo nhóm (ngày)",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#9",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "51992e3182fa8282": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Mía đường",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "9e53fa8c223d1a4e",
+       "hidden": false
+      },
+      {
+       "label": "Mía đường & thương mại",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "282d9fb72fda2753",
+       "hidden": false
+      },
+      {
+       "label": "Đa ngành",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a1ae0acf7aaa0e71",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Số ngày thu tiền bình quân (DSO) theo nhóm (ngày)"
+   ],
+   "n_states": 1
+  },
+  "mt14|fin|svg|#c20.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Bản đồ hiệu quả vốn",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#c20.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "5ec04b98f63bfaaa": {
+     "paths": 0,
+     "rects": 0,
+     "circles": 3,
+     "texts_n": 12,
+     "text_sha": "b41abf4760fc4212",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Bản đồ hiệu quả vốn"
+   ],
+   "n_states": 1
+  },
+  "mt14|listed|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Xu hướng tài chính theo kỳ",
+   "tab": "mt14",
+   "sub": "listed",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "a8693b4ebe76f578": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "SBT",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "730ea1842eb70176",
+       "hidden": false
+      },
+      {
+       "label": "SLS",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "1099d2a5e6d00a29",
+       "hidden": false
+      },
+      {
+       "label": "LSS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "d4d4652d2b0503c8",
+       "hidden": false
+      },
+      {
+       "label": "KTS",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "f7849a9b2b54dd88",
+       "hidden": false
+      }
+     ]
+    },
+    "1cc36601e92ad265": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "SBT",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "0cdc8f2cc17b4b97",
+       "hidden": false
+      },
+      {
+       "label": "SLS",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "8a22751037a7b9be",
+       "hidden": false
+      },
+      {
+       "label": "LSS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "97cc765a6709b091",
+       "hidden": false
+      },
+      {
+       "label": "KTS",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "e3de175ef26f7a65",
+       "hidden": false
+      }
+     ]
+    },
+    "be9392b4f5de2f73": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "SBT",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "8cd1683be1676826",
+       "hidden": false
+      },
+      {
+       "label": "SLS",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "fd559917e1d33137",
+       "hidden": false
+      },
+      {
+       "label": "LSS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "e2e36e489384e0c2",
+       "hidden": false
+      },
+      {
+       "label": "KTS",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "325031a569a9eede",
+       "hidden": false
+      }
+     ]
+    },
+    "d39d656d74f6c222": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "SBT",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "6f8a32b735221900",
+       "hidden": false
+      },
+      {
+       "label": "SLS",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "5c087bc6b98454ed",
+       "hidden": false
+      },
+      {
+       "label": "LSS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "ee83635f84f91644",
+       "hidden": false
+      },
+      {
+       "label": "KTS",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "fca0feb36027ea16",
+       "hidden": false
+      }
+     ]
+    },
+    "70941cdffc0dc37f": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "SBT",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "011c0c31756032f7",
+       "hidden": false
+      },
+      {
+       "label": "SLS",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "b4f1e54f63b748cb",
+       "hidden": false
+      },
+      {
+       "label": "LSS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "985629816b803f7b",
+       "hidden": false
+      },
+      {
+       "label": "KTS",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "cbaff651d7e4f158",
+       "hidden": false
+      }
+     ]
+    },
+    "45dde8848927753c": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "SBT",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "1c16f35f600ad90e",
+       "hidden": false
+      },
+      {
+       "label": "SLS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "08a77471308062b5",
+       "hidden": false
+      },
+      {
+       "label": "LSS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "d781494a9f245c22",
+       "hidden": false
+      },
+      {
+       "label": "KTS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "2aeab09a635c5da6",
+       "hidden": false
+      }
+     ]
+    },
+    "0ed8421afe031ac9": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "SBT",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "8a5455991e6e6526",
+       "hidden": false
+      },
+      {
+       "label": "SLS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "eaf49fcbe07c850d",
+       "hidden": false
+      },
+      {
+       "label": "LSS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "4f8653f54d6edb95",
+       "hidden": false
+      },
+      {
+       "label": "KTS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "a3e2b83f84da2ab2",
+       "hidden": false
+      }
+     ]
+    },
+    "345a305d0cda7c6e": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "SBT",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "5340789fd1f8c3d2",
+       "hidden": false
+      },
+      {
+       "label": "SLS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "cbf82f766c1f68b8",
+       "hidden": false
+      },
+      {
+       "label": "LSS",
+       "type": "line",
+       "n": 12,
+       "nulls": 7,
+       "sha": "0278c18af5a58af1",
+       "hidden": false
+      },
+      {
+       "label": "KTS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "68d9b90557bb64c0",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Xu hướng tài chính theo kỳ"
+   ],
+   "n_states": 8
+  },
+  "mt14|listed|svg|#c0.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Định giá so với hiệu quả sinh lời",
+   "tab": "mt14",
+   "sub": "listed",
+   "base": "#c0.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "77e5974e8f859c4b": {
+     "paths": 0,
+     "rects": 0,
+     "circles": 5,
+     "texts_n": 24,
+     "text_sha": "19a291fedfa48979",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Định giá so với hiệu quả sinh lời"
+   ],
+   "n_states": 1
+  },
+  "mt14|rsflow|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Sức mạnh giá tương đối",
+   "tab": "mt14",
+   "sub": "rsflow",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "5a627a18af76eacb": {
+     "type": "line",
+     "labels_n": 52,
+     "labels_sha": "a2af88047d1dd216",
+     "x_first": "12/12",
+     "x_last": "10/12",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "SLS",
+       "type": "line",
+       "n": 52,
+       "nulls": 0,
+       "sha": "3dbc43e7d3dcbcf8",
+       "hidden": false
+      },
+      {
+       "label": "LSS",
+       "type": "line",
+       "n": 52,
+       "nulls": 0,
+       "sha": "82431778a00c6025",
+       "hidden": false
+      },
+      {
+       "label": "KTS",
+       "type": "line",
+       "n": 52,
+       "nulls": 0,
+       "sha": "8e464ad32cf76f6e",
+       "hidden": false
+      },
+      {
+       "label": "SBT",
+       "type": "line",
+       "n": 52,
+       "nulls": 0,
+       "sha": "7b0870be5db183c5",
+       "hidden": false
+      },
+      {
+       "label": "QNS",
+       "type": "line",
+       "n": 52,
+       "nulls": 0,
+       "sha": "49c155e07a233406",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Sức mạnh giá tương đối"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#14": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "P/B ngành đường theo tuần",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#14",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "P/B ngành đường theo tuần"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#15": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Upside theo giá mục tiêu trung vị",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#15",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Upside theo giá mục tiêu trung vị"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#16": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "P/E forward theo LNST dự phóng trung vị",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#16",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "P/E forward theo LNST dự phóng trung vị"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#17": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Định giá P/B: hiện tại so với tại giá mục tiêu",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#17",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Định giá P/B: hiện tại so với tại giá mục tiêu"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#18": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "P/B theo nhóm: hiện tại và tại giá mục tiêu",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#18",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "P/B theo nhóm: hiện tại và tại giá mục tiêu"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#19": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "LNST năm nay: dự phóng trung vị và kế hoạch ĐHĐCĐ",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#19",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "LNST năm nay: dự phóng trung vị và kế hoạch ĐHĐCĐ"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#20": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Khuyến nghị theo mã",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#20",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Khuyến nghị theo mã"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Sức mạnh tương đối của ngành so với các ngành khác",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "21a12dcea9338bcd": {
+     "type": "line",
+     "labels_n": 60,
+     "labels_sha": "4c93b6f499a96072",
+     "x_first": "2021-12",
+     "x_last": "2026-11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "RS (0–100)",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "5ae5cb770a840120",
+       "hidden": false
+      },
+      {
+       "label": "Trung vị 50",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "830766c08fffc969",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Sức mạnh tương đối của ngành so với các ngành khác"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Định giá ngành theo thời gian",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "66bfaa81349f654a": {
+     "type": "line",
+     "labels_n": 61,
+     "labels_sha": "a9a55ca14e3bcd2a",
+     "x_first": "2021-12-31",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "P/B",
+       "type": "line",
+       "n": 61,
+       "nulls": 0,
+       "sha": "dcb3d43b807add75",
+       "hidden": false
+      },
+      {
+       "label": "_lo",
+       "type": "line",
+       "n": 61,
+       "nulls": 12,
+       "sha": "d76bf37cdff65f72",
+       "hidden": false
+      },
+      {
+       "label": "P10–P90 cuốn chiếu (chỉ dữ liệu đến t)",
+       "type": "line",
+       "n": 61,
+       "nulls": 12,
+       "sha": "eb00f3c348741591",
+       "hidden": false
+      },
+      {
+       "label": "Trung vị cuốn chiếu",
+       "type": "line",
+       "n": 61,
+       "nulls": 12,
+       "sha": "7d597423defaf139",
+       "hidden": false
+      },
+      {
+       "label": "T1",
+       "type": "line",
+       "n": 61,
+       "nulls": 58,
+       "sha": "8469cc7ce2ec6e71",
+       "hidden": false
+      },
+      {
+       "label": "T2",
+       "type": "line",
+       "n": 61,
+       "nulls": 60,
+       "sha": "b3bb02821fa96d71",
+       "hidden": false
+      },
+      {
+       "label": "T4",
+       "type": "line",
+       "n": 61,
+       "nulls": 60,
+       "sha": "f0c511e8e6c2b5be",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Định giá ngành theo thời gian"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#10": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "P/E và EV/EBITDA: SLS P/E 8,6x, EV/EBITDA 8,6x",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#10",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "dd461fb8a9a79070": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "5b6eb53b1763493a",
+     "x_first": "SLS",
+     "x_last": "QNS",
+     "axes": "x:;y:Bội số (lần)",
+     "datasets": [
+      {
+       "label": "P/E TTM",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "fb276f60d5f17d29",
+       "hidden": false
+      },
+      {
+       "label": "EV/EBITDA TTM",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "79688b19451b1f8f",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "P/E và EV/EBITDA: SLS P/E 8,6x, EV/EBITDA 8,6x"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#11": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Lợi suất lợi nhuận (1/PE): mỗi 100 đồng giá SLS mua ~11,6 đồng lợi nhuận, ~11,6 đồng trả về bằng cổ tức tiền",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#11",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "e92a6755eb16fea2": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "5b6eb53b1763493a",
+     "x_first": "SLS",
+     "x_last": "QNS",
+     "axes": "x:;y:% giá cổ phiếu",
+     "datasets": [
+      {
+       "label": "Cổ tức tiền",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "c1257d4e1c74b0c8",
+       "hidden": false
+      },
+      {
+       "label": "Lợi nhuận giữ lại",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "51bf55eef427e10c",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Lợi suất lợi nhuận (1/PE): mỗi 100 đồng giá SLS mua ~11,6 đồng lợi nhuận, ~11,6 đồng trả về bằng cổ tức tiền"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#12": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tồn kho so với biên gộp: SLS 109 ngày tồn kho, biên gộp 12,3%; LSS tồn kho dài nhất (205 ngày)",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#12",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "51c0b82d80b86400": {
+     "type": "scatter",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": "109.41612887454777",
+     "x_last": "77.57200253473131",
+     "axes": "x:Ngày tồn kho;y:Biên gộp",
+     "datasets": [
+      {
+       "label": "",
+       "type": "scatter",
+       "n": 5,
+       "nulls": 0,
+       "sha": "f05792542b0df47b",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tồn kho so với biên gộp: SLS 109 ngày tồn kho, biên gộp 12,3%; LSS tồn kho dài nhất (205 ngày)"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#13": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "P/E, P/B từng mã theo ngày từ 2018",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#13",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "f24fb95377234569": {
+     "type": "line",
+     "labels_n": 1240,
+     "labels_sha": "99c84a0d7f64453f",
+     "x_first": "2021-11-30",
+     "x_last": "2026-11-30",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "SLS",
+       "type": "line",
+       "n": 1240,
+       "nulls": 0,
+       "sha": "8c4e0f1d0b88754b",
+       "hidden": false
+      },
+      {
+       "label": "LSS",
+       "type": "line",
+       "n": 1240,
+       "nulls": 0,
+       "sha": "ef909aff7f66592c",
+       "hidden": false
+      },
+      {
+       "label": "KTS",
+       "type": "line",
+       "n": 1240,
+       "nulls": 18,
+       "sha": "ade36c98832adcf6",
+       "hidden": false
+      },
+      {
+       "label": "SBT",
+       "type": "line",
+       "n": 1240,
+       "nulls": 0,
+       "sha": "ebe2db5a9277e26b",
+       "hidden": false
+      },
+      {
+       "label": "QNS",
+       "type": "line",
+       "n": 1240,
+       "nulls": 0,
+       "sha": "670eeb14dc6281b6",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "P/E, P/B từng mã theo ngày từ 2018"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Định giá càng cao, lợi suất về sau thay đổi ra sao?",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "27d7ba8e1eb75811": {
+     "type": "scatter",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": "11.67",
+     "x_last": "45",
+     "axes": "x:Percentile P/B (5N, PIT);y:Excess 6T (%)",
+     "datasets": [
+      {
+       "label": "Tháng quan sát",
+       "type": "scatter",
+       "n": 37,
+       "nulls": 0,
+       "sha": "5713aba8d1799713",
+       "hidden": false
+      },
+      {
+       "label": "_lo",
+       "type": "line",
+       "n": 30,
+       "nulls": 0,
+       "sha": "093d6cf7f6ab1527",
+       "hidden": false
+      },
+      {
+       "label": "CI 95% (xấp xỉ, đã trừ chồng lấn)",
+       "type": "line",
+       "n": 30,
+       "nulls": 0,
+       "sha": "010a078657d0e6a3",
+       "hidden": false
+      },
+      {
+       "label": "Đường làm trơn",
+       "type": "line",
+       "n": 30,
+       "nulls": 0,
+       "sha": "150487161063e8df",
+       "hidden": false
+      },
+      {
+       "label": "Trung bình theo nhóm percentile",
+       "type": "scatter",
+       "n": 3,
+       "nulls": 0,
+       "sha": "3c43635e4d2aa0b3",
+       "hidden": false
+      },
+      {
+       "label": "Vô điều kiện (-1,3%)",
+       "type": "line",
+       "n": 2,
+       "nulls": 0,
+       "sha": "a0c173efd0ac125d",
+       "hidden": false
+      },
+      {
+       "label": "Hiện tại P55",
+       "type": "line",
+       "n": 2,
+       "nulls": 0,
+       "sha": "1a0b85bd7fdac4f3",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Định giá càng cao, lợi suất về sau thay đổi ra sao?"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Xác suất thắng 6T theo vùng",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "359ec921e1fce9cf": {
+     "type": "bar",
+     "labels_n": 7,
+     "labels_sha": "b76fd8478a10784a",
+     "x_first": "P0-10",
+     "x_last": "P90-100",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "p_rel: hơn VN-Index (%)",
+       "type": "bar",
+       "n": 7,
+       "nulls": 2,
+       "sha": "a913ce6c1bbed665",
+       "hidden": false
+      },
+      {
+       "label": "p_abs: lãi > 0 (%)",
+       "type": "bar",
+       "n": 7,
+       "nulls": 2,
+       "sha": "2072c20d6a088d96",
+       "hidden": false
+      },
+      {
+       "label": "Nền p_rel 46%",
+       "type": "line",
+       "n": 7,
+       "nulls": 0,
+       "sha": "afd3e2806e8dc745",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Xác suất thắng 6T theo vùng"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Xác suất giảm sâu (MAE) và MDD 6T theo vùng",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "3a2ccf3072ced578": {
+     "type": "bar",
+     "labels_n": 7,
+     "labels_sha": "b76fd8478a10784a",
+     "x_first": "P0-10",
+     "x_last": "P90-100",
+     "axes": "x:;y:% xác suất;y1:MDD (%)",
+     "datasets": [
+      {
+       "label": "Xác suất giảm > 15% (MAE, %)",
+       "type": "bar",
+       "n": 7,
+       "nulls": 2,
+       "sha": "d672523e7d99a6fa",
+       "hidden": false
+      },
+      {
+       "label": "Nền N/A",
+       "type": "line",
+       "n": 7,
+       "nulls": 7,
+       "sha": "673f9989450c3027",
+       "hidden": false
+      },
+      {
+       "label": "MDD median (%)",
+       "type": "line",
+       "n": 7,
+       "nulls": 2,
+       "sha": "89013cb67cd35a30",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Xác suất giảm sâu (MAE) và MDD 6T theo vùng"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#5": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Mô hình xác suất có dự báo tốt hơn mức nền không?",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c39c4f16bc6bd9d2": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "b95e5d2218fef212",
+     "x_first": "Sức mạnh tương đối ngành (active 12-1 so VN-Index) (n=42)",
+     "x_last": "Chỉ biến động quá khứ (63 phiên) (n=55)",
+     "axes": "x:Δ Brier = M0 − mô hình (dương = tốt hơn M0);y:",
+     "datasets": [
+      {
+       "label": "Δ Brier = M0 − mô hình",
+       "type": "bar",
+       "n": 5,
+       "nulls": 3,
+       "sha": "a12e0a0a031499c0",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Mô hình xác suất có dự báo tốt hơn mức nền không?"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#6": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Sau khi trigger kích hoạt, lợi suất tích lũy diễn ra thế nào?",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#6",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "20dc69995ef266bc": {
+     "type": "line",
+     "labels_n": 25,
+     "labels_sha": "8d4b255994c982c8",
+     "x_first": "0",
+     "x_last": "24",
+     "axes": "x:Tháng kể từ ngày trigger;y:Lợi suất tích lũy (%)",
+     "datasets": [
+      {
+       "label": "_lo",
+       "type": "line",
+       "n": 25,
+       "nulls": 0,
+       "sha": "eeb50249e607de85",
+       "hidden": false
+      },
+      {
+       "label": "P25–P75 (phân tán)",
+       "type": "line",
+       "n": 25,
+       "nulls": 0,
+       "sha": "43729e7565e5d890",
+       "hidden": false
+      },
+      {
+       "label": "Trung vị",
+       "type": "line",
+       "n": 25,
+       "nulls": 0,
+       "sha": "9514982550f755f9",
+       "hidden": false
+      },
+      {
+       "label": "Ngành",
+       "type": "line",
+       "n": 25,
+       "nulls": 0,
+       "sha": "2b570d150f81cdee",
+       "hidden": false
+      },
+      {
+       "label": "Benchmark",
+       "type": "line",
+       "n": 25,
+       "nulls": 0,
+       "sha": "f9a3e23cc1e30610",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Sau khi trigger kích hoạt, lợi suất tích lũy diễn ra thế nào?"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#7": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Làm theo quy tắc định giá, tài sản ra sao?",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#7",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "3739f059ffa06106": {
+     "type": "line",
+     "labels_n": 49,
+     "labels_sha": "6ddc899b96de383b",
+     "x_first": "2022-12-30",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:Giá trị tài sản",
+     "datasets": [
+      {
+       "label": "Mua và giữ ngành",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "7e0293a20cafbf04",
+       "hidden": false
+      },
+      {
+       "label": "Định giá",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "c6ab660da6958640",
+       "hidden": false
+      },
+      {
+       "label": "+ Chu kỳ",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "1707e385eaed9daa",
+       "hidden": false
+      },
+      {
+       "label": "+ Động lượng",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "0d0821f855ba6a19",
+       "hidden": false
+      },
+      {
+       "label": "VN-Index",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "e61e180288602dd5",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Làm theo quy tắc định giá, tài sản ra sao?"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#8": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Mức sụt giảm từ đỉnh",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#8",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "f1cfaf24e8274f38": {
+     "type": "line",
+     "labels_n": 49,
+     "labels_sha": "6ddc899b96de383b",
+     "x_first": "2022-12-30",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:Sụt giảm (%)",
+     "datasets": [
+      {
+       "label": "Mua và giữ ngành",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "ac4df3e8f5e26ba4",
+       "hidden": false
+      },
+      {
+       "label": "Định giá",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "1c7801372d4e2f25",
+       "hidden": false
+      },
+      {
+       "label": "+ Chu kỳ",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "6dcf9a7bcc7b9ed9",
+       "hidden": false
+      },
+      {
+       "label": "+ Động lượng",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "6a8a338066682168",
+       "hidden": false
+      },
+      {
+       "label": "VN-Index",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "8b308fd745f42f61",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Mức sụt giảm từ đỉnh"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#9": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "P/B so với ROE: SLS rẻ hơn đường xu hướng 30%",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#9",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "21f5a11cfcf49900": {
+     "type": "scatter",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": "7.689360621036911",
+     "x_last": "19.250268115901335",
+     "axes": "x:ROE;y:P/B",
+     "datasets": [
+      {
+       "label": "",
+       "type": "scatter",
+       "n": 5,
+       "nulls": 0,
+       "sha": "0b2a6d84694d5e4d",
+       "hidden": false
+      },
+      {
+       "label": "Xu hướng ngành",
+       "type": "line",
+       "n": 2,
+       "nulls": 0,
+       "sha": "676ff0bf3028bf28",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "P/B so với ROE: SLS rẻ hơn đường xu hướng 30%"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-cy-s5-compare": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-cy-s5-compare",
+   "title": "Rổ hơn hay kém VN-Index theo từng kỳ?i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-cy-s5-compare",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "05d4e2c034eac4b0": {
+     "type": "bar",
+     "labels_n": 4,
+     "labels_sha": "f1367b0696a34507",
+     "x_first": "3T",
+     "x_last": "Từ 2018",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Rổ (tỷ trọng đều)",
+       "type": "bar",
+       "n": 4,
+       "nulls": 0,
+       "sha": "30267481440b5452",
+       "hidden": false
+      },
+      {
+       "label": "VN-Index",
+       "type": "bar",
+       "n": 4,
+       "nulls": 0,
+       "sha": "53ae71bf51d80910",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Rổ hơn hay kém VN-Index theo từng kỳ?i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-cy-s5-cum": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-cy-s5-cum",
+   "title": "Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoảni",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-cy-s5-cum",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "71eacce46a3e44ba": {
+     "type": "line",
+     "labels_n": 60,
+     "labels_sha": "30b998a7b9ca55da",
+     "x_first": "2022-01",
+     "x_last": "2026-12",
+     "axes": "x:;y:chỉ số",
+     "datasets": [
+      {
+       "label": "Tỷ trọng đều",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "e572a00301f80d97",
+       "hidden": false
+      },
+      {
+       "label": "Trọng số thanh khoản",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "a68e8721513577ea",
+       "hidden": false
+      },
+      {
+       "label": "VN-Index",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "fee2251419879c65",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoảni"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-brent_wb": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-brent_wb",
+   "title": "Dầu Brent (proxy parity ethanol)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-brent_wb",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c1a0451396775f45": {
+     "type": "line",
+     "labels_n": 59,
+     "labels_sha": "b8b6b368723eb2b1",
+     "x_first": "2022-01",
+     "x_last": "2026-11",
+     "axes": "x:;y:USD/thùng",
+     "datasets": [
+      {
+       "label": "Dầu Brent (proxy parity ethanol)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "261eadbbc7c2e547",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "bff5fa8568845df4",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "8d15520769447b47",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Dầu Brent (proxy parity ethanol)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-brlusd_m": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-brlusd_m",
+   "title": "Tỷ giá BRL/USDi",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-brlusd_m",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "343f01f916153af3": {
+     "type": "line",
+     "labels_n": 59,
+     "labels_sha": "b8b6b368723eb2b1",
+     "x_first": "2022-01",
+     "x_last": "2026-11",
+     "axes": "x:;y:BRL/USD",
+     "datasets": [
+      {
+       "label": "Tỷ giá BRL/USD",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "02e6b4f25dd5b63a",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "cb74d3b245f8caab",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "fb17c7598adaf5a5",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tỷ giá BRL/USDi"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-ice11_m": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-ice11_m",
+   "title": "Giá đường thô ICE #11 (cuối tháng)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-ice11_m",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "be599e7db77a28a1": {
+     "type": "line",
+     "labels_n": 59,
+     "labels_sha": "b8b6b368723eb2b1",
+     "x_first": "2022-01",
+     "x_last": "2026-11",
+     "axes": "x:;y:US cent/lb",
+     "datasets": [
+      {
+       "label": "Giá đường thô ICE #11 (cuối tháng)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "3a38075e7d8b6b23",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "093cc689dd0ec9ed",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "92478850139b9bd4",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường thô ICE #11 (cuối tháng)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-sugar_wb_m": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-sugar_wb_m",
+   "title": "Giá đường thế giới (World Bank, ISA)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-sugar_wb_m",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c8dfaa5b600152d0": {
+     "type": "line",
+     "labels_n": 59,
+     "labels_sha": "b8b6b368723eb2b1",
+     "x_first": "2022-01",
+     "x_last": "2026-11",
+     "axes": "x:;y:USD/kg",
+     "datasets": [
+      {
+       "label": "Giá đường thế giới (World Bank, ISA)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "50fbe1d462d21f91",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "83e5c819cecafbc0",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "1ddf2a9fbbeb6e65",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường thế giới (World Bank, ISA)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-vn_sugar_import_m": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-vn_sugar_import_m",
+   "title": "Nhập khẩu đường HS1701 (Comtrade)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-vn_sugar_import_m",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "a08a2bf7a155542b": {
+     "type": "line",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": null,
+     "x_last": null,
+     "axes": "x:;y:nghìn tấn",
+     "datasets": [
+      {
+       "label": "Nhập khẩu đường HS1701 (Comtrade)",
+       "type": "line",
+       "n": 0,
+       "nulls": 0,
+       "sha": "97d170e1550eee4a",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 0,
+       "nulls": 0,
+       "sha": "97d170e1550eee4a",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 0,
+       "nulls": 0,
+       "sha": "97d170e1550eee4a",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Nhập khẩu đường HS1701 (Comtrade)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-vn_sugar_output_ttm": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-vn_sugar_output_ttm",
+   "title": "Sản lượng đường VN (NSO, tổng 12 tháng)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-vn_sugar_output_ttm",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "036d9cea9749e891": {
+     "type": "line",
+     "labels_n": 59,
+     "labels_sha": "b8b6b368723eb2b1",
+     "x_first": "2022-01",
+     "x_last": "2026-11",
+     "axes": "x:;y:nghìn tấn",
+     "datasets": [
+      {
+       "label": "Sản lượng đường VN (NSO, tổng 12 tháng)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "575337657d6b76ab",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "569ba3868479dae8",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "c3e13ecb6ce514ea",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Sản lượng đường VN (NSO, tổng 12 tháng)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-main": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-main",
+   "title": "Giá đường thô ICE #11 (đóng cửa cuối tháng) 3 tháng so cùng kỳi",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-main",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "32e54131944d55ec": {
+     "type": "line",
+     "labels_n": 59,
+     "labels_sha": "b8b6b368723eb2b1",
+     "x_first": "2022-01",
+     "x_last": "2026-11",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Giá đường thô ICE #11 (đóng cửa cuối tháng)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "a2dabab67e0ebe15",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường thô ICE #11 (đóng cửa cuối tháng) 3 tháng so cùng kỳi"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-contrib": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-contrib",
+   "title": "Lợi nhuận thay đổi nhờ cả nhóm hay chỉ vài mã?i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-contrib",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "6a7a829f3fdb62e8": {
+     "type": "bar",
+     "labels_n": 4,
+     "labels_sha": "d07c9a5da7bfacd7",
+     "x_first": "KTS",
+     "x_last": "SLS",
+     "axes": "x:;y:tỷ đồng",
+     "datasets": [
+      {
+       "label": "Đóng góp tăng",
+       "type": "bar",
+       "n": 4,
+       "nulls": 4,
+       "sha": "2e5aa337513b879e",
+       "hidden": false
+      },
+      {
+       "label": "Đóng góp giảm",
+       "type": "bar",
+       "n": 4,
+       "nulls": 0,
+       "sha": "f95ac2923576dbd8",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Lợi nhuận thay đổi nhờ cả nhóm hay chỉ vài mã?i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-gm": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-gm",
+   "title": "Biên lợi nhuận gộp",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-gm",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7968f3afe9b55b36": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Biên gộp",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "6f97c20bbdad4546",
+       "hidden": false
+      },
+      {
+       "label": "Cùng kỳ năm trước",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "d969b63c0006f147",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Biên lợi nhuận gộp"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-npat": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-npat",
+   "title": "LNST cổ đông mẹ quý",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-npat",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "6c0e62543d45da1b": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:tỷ đồng",
+     "datasets": [
+      {
+       "label": "Quý này",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "82852733c6e9975f",
+       "hidden": false
+      },
+      {
+       "label": "Cùng kỳ năm trước",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "3b6a88d0735511a7",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "LNST cổ đông mẹ quý"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-op": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-op",
+   "title": "Giá đường thô ICE #11 (đóng cửa cuối tháng) theo quý so cùng kỳ",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-op",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "4819943f484fbf67": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Vận hành quý",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "5e2f772acec65eaf",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường thô ICE #11 (đóng cửa cuối tháng) theo quý so cùng kỳ"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-rev": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-rev",
+   "title": "Doanh thu so cùng kỳ",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-rev",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "deb8eac70a23f42a": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Doanh thu so cùng kỳ",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "a92bb118feddb729",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu so cùng kỳ"
+   ],
+   "n_states": 1
+  },
+  "mt1|map|svg|#c0.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "01. Chuỗi giá trị và cấu trúc cạnh tranh ngành đường Việt Nam",
+   "tab": "mt1",
+   "sub": "map",
+   "base": "#c0.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "6d7c717b137beb6f": {
+     "paths": 18,
+     "rects": 0,
+     "circles": 0,
+     "texts_n": 4,
+     "text_sha": "d24e80c50c5ee784",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "01. Chuỗi giá trị và cấu trúc cạnh tranh ngành đường Việt Nam"
+   ],
+   "n_states": 1
+  },
+  "mt1||chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt1",
+   "sub": "",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "23fd8a68417482f0": {
+     "type": "line",
+     "labels_n": 8,
+     "labels_sha": "48e0dd7d44f8ac6e",
+     "x_first": "0",
+     "x_last": "7",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "e65dfe228c126946",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt1||chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt1",
+   "sub": "",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "0acf9ed8277d3686": {
+     "type": "line",
+     "labels_n": 8,
+     "labels_sha": "48e0dd7d44f8ac6e",
+     "x_first": "0",
+     "x_last": "7",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "88d5774cfff1ce78",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt1||chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt1",
+   "sub": "",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "827fdd90b2290706": {
+     "type": "line",
+     "labels_n": 8,
+     "labels_sha": "48e0dd7d44f8ac6e",
+     "x_first": "0",
+     "x_last": "7",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "e19830a33e2d427c",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|all|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "all",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "004c417a508b9828": {
+     "type": "line",
+     "labels_n": 90,
+     "labels_sha": "434610baf6ea7bd3",
+     "x_first": "0",
+     "x_last": "89",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 90,
+       "nulls": 0,
+       "sha": "00a9ab7d05db67c8",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|all|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "all",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "23fd8a68417482f0": {
+     "type": "line",
+     "labels_n": 8,
+     "labels_sha": "48e0dd7d44f8ac6e",
+     "x_first": "0",
+     "x_last": "7",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "e65dfe228c126946",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|all|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá đường thô thế giới (US cent/lb)",
+   "tab": "mt2",
+   "sub": "all",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "0a749b782d1563b1": {
+     "type": "bar",
+     "labels_n": 64,
+     "labels_sha": "1b8a97275f8303d5",
+     "x_first": "2026-09-09",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sugar No.11 Futures",
+       "type": "line",
+       "n": 64,
+       "nulls": 0,
+       "sha": "f36dc77a51ca250e",
+       "hidden": false
+      }
+     ]
+    },
+    "1703f877e84342c4": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "ec5cbd44c16084d5",
+     "x_first": "2026-12-04",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sugar No.11 Futures",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d7dc007037a79633",
+       "hidden": false
+      }
+     ]
+    },
+    "52acf6c3466f0151": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "5efd501c2bb9dc3d",
+     "x_first": "2026-09",
+     "x_last": "2026-11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Đường thô · World Bank",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d6c1c1c747ff6665",
+       "hidden": false
+      }
+     ]
+    },
+    "e4dd850c3c6aa3b2": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "33633b956a5f386b",
+     "x_first": "2026-11-23",
+     "x_last": "2026-12-07",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sugar No.11 Futures",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d86bc1d4b1ec03d9",
+       "hidden": false
+      }
+     ]
+    },
+    "f8dc5d02c8fe1376": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "7dd11482689177d8",
+     "x_first": "2026-10",
+     "x_last": "2026-12",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sugar No.11 Futures",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ff5fb3c7013674e4",
+       "hidden": false
+      }
+     ]
+    },
+    "dc9be6cbad4dfea3": {
+     "type": "bar",
+     "labels_n": 1,
+     "labels_sha": "cc28684122463c13",
+     "x_first": "2026",
+     "x_last": "2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sugar No.11 Futures",
+       "type": "line",
+       "n": 1,
+       "nulls": 0,
+       "sha": "5a21df6c961925c5",
+       "hidden": false
+      }
+     ]
+    },
+    "53b2e148fbc934bb": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "3d33a41de243025b",
+     "x_first": "2026-12-02",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sugar No.11 Futures",
+       "type": "line",
+       "n": 5,
+       "nulls": 0,
+       "sha": "2d3a490e0295ff5a",
+       "hidden": false
+      }
+     ]
+    },
+    "07866aa4612671f3": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "ef1cddff5e9197ee",
+     "x_first": "2026-11-27",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sugar No.11 Futures",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "1255e387108b8bd9",
+       "hidden": false
+      }
+     ]
+    },
+    "601cacbfbcc09735": {
+     "type": "bar",
+     "labels_n": 10,
+     "labels_sha": "89a8d6bc7a6fac2f",
+     "x_first": "2026-11-24",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sugar No.11 Futures",
+       "type": "line",
+       "n": 10,
+       "nulls": 0,
+       "sha": "11c1ff8fe4f7f71f",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường thô thế giới (US cent/lb)"
+   ],
+   "n_states": 9
+  },
+  "mt2|all|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá đường Việt Nam (VND/kg)",
+   "tab": "mt2",
+   "sub": "all",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "73237704497bb251": {
+     "type": "scatter",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": "1601830800000",
+     "x_last": "1793034000000",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "RS",
+       "type": "scatter",
+       "n": 17,
+       "nulls": 0,
+       "sha": "284924f1458bfdc7",
+       "hidden": false
+      },
+      {
+       "label": "RE",
+       "type": "scatter",
+       "n": 10,
+       "nulls": 0,
+       "sha": "07c7c280e550996b",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường Việt Nam (VND/kg)"
+   ],
+   "n_states": 1
+  },
+  "mt2|all|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "So sánh khu vực — giá đường bình quân (VND/kg quy đổi)",
+   "tab": "mt2",
+   "sub": "all",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ffa8ce5d31cd824a": {
+     "type": "bar",
+     "labels_n": 4,
+     "labels_sha": "9de5c1f63d257157",
+     "x_first": "T7/2026",
+     "x_last": "T10/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Việt Nam",
+       "type": "line",
+       "n": 4,
+       "nulls": 2,
+       "sha": "042c40150225c848",
+       "hidden": false
+      },
+      {
+       "label": "Trung Quốc",
+       "type": "line",
+       "n": 4,
+       "nulls": 2,
+       "sha": "64d84fff321a3172",
+       "hidden": false
+      },
+      {
+       "label": "Indonesia",
+       "type": "line",
+       "n": 4,
+       "nulls": 2,
+       "sha": "451ca12e940b6b2e",
+       "hidden": false
+      },
+      {
+       "label": "Philippines",
+       "type": "line",
+       "n": 4,
+       "nulls": 2,
+       "sha": "e07c0038f86fd797",
+       "hidden": false
+      }
+     ]
+    },
+    "9cc5ae64d50d1654": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "b1847a1dc6001bc4",
+     "x_first": "T8/2026",
+     "x_last": "T10/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Việt Nam",
+       "type": "line",
+       "n": 3,
+       "nulls": 2,
+       "sha": "014c5378ddcbb770",
+       "hidden": false
+      },
+      {
+       "label": "Trung Quốc",
+       "type": "line",
+       "n": 3,
+       "nulls": 2,
+       "sha": "342eda55f960b4eb",
+       "hidden": false
+      },
+      {
+       "label": "Indonesia",
+       "type": "line",
+       "n": 3,
+       "nulls": 2,
+       "sha": "55181d5107bb2874",
+       "hidden": false
+      },
+      {
+       "label": "Philippines",
+       "type": "line",
+       "n": 3,
+       "nulls": 2,
+       "sha": "8f659ba3a4976251",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "So sánh khu vực — giá đường bình quân (VND/kg quy đổi)"
+   ],
+   "n_states": 2
+  },
+  "mt2|all|chartjs|#5": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cung – cầu đường thế giới và dự báo niên vụ 2026/27 (Triệu tấn, giá trị thô)",
+   "tab": "mt2",
+   "sub": "all",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "8b13154997f72158": {
+     "type": "bar",
+     "labels_n": 17,
+     "labels_sha": "798f62c8fb2671dc",
+     "x_first": "2010/11",
+     "x_last": "2026/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sản xuất",
+       "type": "bar",
+       "n": 17,
+       "nulls": 0,
+       "sha": "36a00f7a573ab529",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ",
+       "type": "line",
+       "n": 17,
+       "nulls": 0,
+       "sha": "fc9f59eae253b3e7",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cung – cầu đường thế giới và dự báo niên vụ 2026/27 (Triệu tấn, giá trị thô)"
+   ],
+   "n_states": 1
+  },
+  "mt2|all|chartjs|#6": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cung – cầu đường thế giới và dự báo niên vụ 2026/27 (Triệu tấn, giá trị thô)",
+   "tab": "mt2",
+   "sub": "all",
+   "base": "#6",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "faaeb451fea2c384": {
+     "type": "bar",
+     "labels_n": 22,
+     "labels_sha": "55e00cc4b966627e",
+     "x_first": "2010/11",
+     "x_last": "Green Pool",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "USDA (thực tế/ước tính)",
+       "type": "bar",
+       "n": 22,
+       "nulls": 5,
+       "sha": "7b19c5dca42f83cb",
+       "hidden": false
+      },
+      {
+       "label": "Dự báo tổ chức 2026/27",
+       "type": "bar",
+       "n": 22,
+       "nulls": 17,
+       "sha": "41264df2f22a1088",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cung – cầu đường thế giới và dự báo niên vụ 2026/27 (Triệu tấn, giá trị thô)"
+   ],
+   "n_states": 1
+  },
+  "mt2|all|chartjs|#7": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cân đối cung – cầu: sản lượng vs tiêu thụ nội địa (Nghìn tấn, quy đổi giá trị thô)",
+   "tab": "mt2",
+   "sub": "all",
+   "base": "#7",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "0399a3b8fe1c7e1b": {
+     "type": "bar",
+     "labels_n": 17,
+     "labels_sha": "d42a75e5def4677b",
+     "x_first": "10/11",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sản lượng đường",
+       "type": "bar",
+       "n": 17,
+       "nulls": 0,
+       "sha": "3686e10502fba1ea",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ nội địa",
+       "type": "line",
+       "n": 17,
+       "nulls": 0,
+       "sha": "55b9b0e4eb62d798",
+       "hidden": false
+      }
+     ]
+    },
+    "cb017ba654899dff": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "19eeb1688e8022b7",
+     "x_first": "24/25",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sản lượng đường",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c3bb07a6f988243f",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ nội địa",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "79bf09fa17a142ba",
+       "hidden": false
+      }
+     ]
+    },
+    "a50eec5ac8f33db8": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "55ff81e323808c5b",
+     "x_first": "22/23",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sản lượng đường",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "6caaf02d2a912af0",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ nội địa",
+       "type": "line",
+       "n": 5,
+       "nulls": 0,
+       "sha": "5af65a1a77731b82",
+       "hidden": false
+      }
+     ]
+    },
+    "d0f0b90d5a4c0000": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "90316e0242b55dc3",
+     "x_first": "19/20",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sản lượng đường",
+       "type": "bar",
+       "n": 8,
+       "nulls": 0,
+       "sha": "0facbed27c39b82f",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ nội địa",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "c03b70c5dbb96f42",
+       "hidden": false
+      }
+     ]
+    },
+    "b313ff6febc51110": {
+     "type": "bar",
+     "labels_n": 10,
+     "labels_sha": "341b61f4252a4015",
+     "x_first": "17/18",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sản lượng đường",
+       "type": "bar",
+       "n": 10,
+       "nulls": 0,
+       "sha": "a3cb0353493bf56c",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ nội địa",
+       "type": "line",
+       "n": 10,
+       "nulls": 0,
+       "sha": "4473d2885bc6b75b",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cân đối cung – cầu: sản lượng vs tiêu thụ nội địa (Nghìn tấn, quy đổi giá trị thô)"
+   ],
+   "n_states": 5
+  },
+  "mt2|all|chartjs|#8": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tồn kho cuối niên vụ (Nghìn tấn)",
+   "tab": "mt2",
+   "sub": "all",
+   "base": "#8",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "13505ab6cdb118d5": {
+     "type": "bar",
+     "labels_n": 17,
+     "labels_sha": "d42a75e5def4677b",
+     "x_first": "10/11",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tồn kho cuối vụ",
+       "type": "bar",
+       "n": 17,
+       "nulls": 0,
+       "sha": "761877b93cfb8793",
+       "hidden": false
+      }
+     ]
+    },
+    "283c70ad880fba24": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "19eeb1688e8022b7",
+     "x_first": "24/25",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tồn kho cuối vụ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "36b7303d339663b1",
+       "hidden": false
+      }
+     ]
+    },
+    "00968fc7fce3e97d": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "55ff81e323808c5b",
+     "x_first": "22/23",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tồn kho cuối vụ",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "85590c28044d4b30",
+       "hidden": false
+      }
+     ]
+    },
+    "0dc722718b585a7b": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "90316e0242b55dc3",
+     "x_first": "19/20",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tồn kho cuối vụ",
+       "type": "bar",
+       "n": 8,
+       "nulls": 0,
+       "sha": "a2651e83a63a91ee",
+       "hidden": false
+      }
+     ]
+    },
+    "15403a8c703da12e": {
+     "type": "bar",
+     "labels_n": 10,
+     "labels_sha": "341b61f4252a4015",
+     "x_first": "17/18",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tồn kho cuối vụ",
+       "type": "bar",
+       "n": 10,
+       "nulls": 0,
+       "sha": "342e430c399fa9a9",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tồn kho cuối niên vụ (Nghìn tấn)"
+   ],
+   "n_states": 5
+  },
+  "mt2|policy>sp-pane-demand|svg|#c0.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Thuế tiêu thụ đặc biệt với nước ngọt từ 2027 đánh vào cầu đường ra sao?",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-demand",
+   "base": "#c0.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7720881108c3c890": {
+     "paths": 1,
+     "rects": 0,
+     "circles": 1,
+     "texts_n": 18,
+     "text_sha": "9c53700605273eb4",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Thuế tiêu thụ đặc biệt với nước ngọt từ 2027 đánh vào cầu đường ra sao?"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sp-pane-demand|svg|#c1.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Đường lỏng HFCS nhập khẩu đang chiếm chỗ của đường mía đến đâu?",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-demand",
+   "base": "#c1.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "616e374822fb4e52": {
+     "paths": 0,
+     "rects": 5,
+     "circles": 0,
+     "texts_n": 21,
+     "text_sha": "196f15670bd09efa",
+     "datasets": []
+    },
+    "7720881108c3c890": {
+     "paths": 1,
+     "rects": 0,
+     "circles": 1,
+     "texts_n": 18,
+     "text_sha": "9c53700605273eb4",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Đường lỏng HFCS nhập khẩu đang chiếm chỗ của đường mía đến đâu?",
+    "Lộ trình thuế TTĐB với nước giải khát có đường"
+   ],
+   "n_states": 2
+  },
+  "mt2|policy>sp-pane-demand|svg|#c3.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Nhập khẩu HFCS (siro ngô hàm lượng fructose cao)",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-demand",
+   "base": "#c3.0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "616e374822fb4e52": {
+     "paths": 0,
+     "rects": 5,
+     "circles": 0,
+     "texts_n": 21,
+     "text_sha": "196f15670bd09efa",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Nhập khẩu HFCS (siro ngô hàm lượng fructose cao)"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sp-pane-tariff|svg|#c0.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Hạn ngạch nhập khẩu đường mở bao nhiêu, doanh nghiệp còn đấu giá hết không?",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-tariff",
+   "base": "#c0.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "47d716ff433bf2bc": {
+     "paths": 0,
+     "rects": 15,
+     "circles": 5,
+     "texts_n": 40,
+     "text_sha": "a6d52ca7c77fa8df",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Hạn ngạch nhập khẩu đường mở bao nhiêu, doanh nghiệp còn đấu giá hết không?"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sp-pane-tariff|svg|#c1.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Một tấn đường nhập về chịu thuế bao nhiêu tùy nguồn gốc?",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-tariff",
+   "base": "#c1.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "21b9e42f4ddb0b01": {
+     "paths": 0,
+     "rects": 11,
+     "circles": 0,
+     "texts_n": 38,
+     "text_sha": "2d46a7897a217e90",
+     "datasets": []
+    },
+    "47d716ff433bf2bc": {
+     "paths": 0,
+     "rects": 15,
+     "circles": 5,
+     "texts_n": 40,
+     "text_sha": "a6d52ca7c77fa8df",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Một tấn đường nhập về chịu thuế bao nhiêu tùy nguồn gốc?",
+    "Hạn ngạch thuế quan nhập khẩu đường theo năm"
+   ],
+   "n_states": 2
+  },
+  "mt2|policy>sp-pane-tariff|svg|#c3.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Tổng thuế suất nhập khẩu đường theo nguồn",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-tariff",
+   "base": "#c3.0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "21b9e42f4ddb0b01": {
+     "paths": 0,
+     "rects": 11,
+     "circles": 0,
+     "texts_n": 38,
+     "text_sha": "2d46a7897a217e90",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Tổng thuế suất nhập khẩu đường theo nguồn"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sp-pane-trade|svg|#c0.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Đường Thái Lan đang chịu thêm bao nhiêu thuế phòng vệ, và đến khi nào?",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-trade",
+   "base": "#c0.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "acbb66fac02ada81": {
+     "paths": 3,
+     "rects": 1,
+     "circles": 3,
+     "texts_n": 30,
+     "text_sha": "db9e2144cf6ef55b",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Đường Thái Lan đang chịu thêm bao nhiêu thuế phòng vệ, và đến khi nào?"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sp-pane-trade|svg|#c1.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Đường Thái Lan đi vòng qua nước ASEAN khác có thoát được thuế không?",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-trade",
+   "base": "#c1.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "eb47caf674919775": {
+     "paths": 0,
+     "rects": 0,
+     "circles": 7,
+     "texts_n": 26,
+     "text_sha": "d5901f9b28e1eb77",
+     "datasets": []
+    },
+    "acbb66fac02ada81": {
+     "paths": 3,
+     "rects": 1,
+     "circles": 3,
+     "texts_n": 30,
+     "text_sha": "db9e2144cf6ef55b",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Đường Thái Lan đi vòng qua nước ASEAN khác có thoát được thuế không?",
+    "Thuế CBPG + CTC cộng thêm với đường mía Thái Lan"
+   ],
+   "n_states": 2
+  },
+  "mt2|policy>sp-pane-trade|svg|#c2.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Lá chắn thuế đã đẩy lùi đường Thái Lan và kéo ngành mía phục hồi đến đâu?",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-trade",
+   "base": "#c2.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ac03bdb60be0d3b0": {
+     "paths": 0,
+     "rects": 3,
+     "circles": 0,
+     "texts_n": 9,
+     "text_sha": "436885bbf636c1eb",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Lá chắn thuế đã đẩy lùi đường Thái Lan và kéo ngành mía phục hồi đến đâu?"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sp-pane-trade|svg|#c2.1": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Lá chắn thuế đã đẩy lùi đường Thái Lan và kéo ngành mía phục hồi đến đâu?",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-trade",
+   "base": "#c2.1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "cd79b177973dd45f": {
+     "paths": 0,
+     "rects": 7,
+     "circles": 0,
+     "texts_n": 21,
+     "text_sha": "ea584ac5f7f7d4e5",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Lá chắn thuế đã đẩy lùi đường Thái Lan và kéo ngành mía phục hồi đến đâu?"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sp-pane-trade|svg|#c3.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Các mốc biện pháp chống lẩn tránh với đường mía",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-trade",
+   "base": "#c3.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "eb47caf674919775": {
+     "paths": 0,
+     "rects": 0,
+     "circles": 7,
+     "texts_n": 26,
+     "text_sha": "d5901f9b28e1eb77",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Các mốc biện pháp chống lẩn tránh với đường mía"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sp-pane-trade|svg|#c5.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Nhập khẩu đường từ Thái Lan",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-trade",
+   "base": "#c5.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ac03bdb60be0d3b0": {
+     "paths": 0,
+     "rects": 3,
+     "circles": 0,
+     "texts_n": 9,
+     "text_sha": "436885bbf636c1eb",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Nhập khẩu đường từ Thái Lan"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sp-pane-trade|svg|#c6.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Ngành mía đường: niên vụ 2024/25 so với 2020/21",
+   "tab": "mt2",
+   "sub": "policy>sp-pane-trade",
+   "base": "#c6.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "cd79b177973dd45f": {
+     "paths": 0,
+     "rects": 7,
+     "circles": 0,
+     "texts_n": 21,
+     "text_sha": "ea584ac5f7f7d4e5",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Ngành mía đường: niên vụ 2024/25 so với 2020/21"
+   ],
+   "n_states": 1
+  },
+  "mt2|supply-vietnam|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Biên lợi nhuận gộp SBT (TTC AgriS) theo niên độ (%)",
+   "tab": "mt2",
+   "sub": "supply-vietnam",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "553fe75de01cf382": {
+     "type": "bar",
+     "labels_n": 4,
+     "labels_sha": "ecb74d9747bc22ad",
+     "x_first": "19/20",
+     "x_last": "22/23",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Biên LN gộp",
+       "type": "bar",
+       "n": 4,
+       "nulls": 0,
+       "sha": "912e7007f3041e5c",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Biên lợi nhuận gộp SBT (TTC AgriS) theo niên độ (%)"
+   ],
+   "n_states": 1
+  },
+  "mt2|supply-vietnam|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Doanh thu & biên lợi nhuận gộp doanh nghiệp đường niêm yết",
+   "tab": "mt2",
+   "sub": "supply-vietnam",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "a8693b4ebe76f578": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "SBT",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "730ea1842eb70176",
+       "hidden": false
+      },
+      {
+       "label": "SLS",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "1099d2a5e6d00a29",
+       "hidden": false
+      },
+      {
+       "label": "LSS",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "d4d4652d2b0503c8",
+       "hidden": false
+      },
+      {
+       "label": "KTS",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "f7849a9b2b54dd88",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu & biên lợi nhuận gộp doanh nghiệp đường niêm yết"
+   ],
+   "n_states": 1
+  },
+  "mt2|supply-world|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá đường thế giới (USD/kg)",
+   "tab": "mt2",
+   "sub": "supply-world",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "f5abe9894d8d0cc3": {
+     "type": "bar",
+     "labels_n": 24,
+     "labels_sha": "5639b959fa8bb399",
+     "x_first": "2024-12",
+     "x_last": "2026-11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Đường thế giới · World Bank",
+       "type": "line",
+       "n": 24,
+       "nulls": 0,
+       "sha": "3555e95825c3ae6c",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường thế giới (USD/kg)"
+   ],
+   "n_states": 1
+  },
+  "mt2|supply-world|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá đường · bình quân năm (USD/kg)",
+   "tab": "mt2",
+   "sub": "supply-world",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "7f4f364507bc473d": {
+     "type": "bar",
+     "labels_n": 16,
+     "labels_sha": "016ec853407c4235",
+     "x_first": "2010",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Đường thế giới",
+       "type": "bar",
+       "n": 16,
+       "nulls": 0,
+       "sha": "1eab460a10f0e107",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường · bình quân năm (USD/kg)"
+   ],
+   "n_states": 1
+  },
+  "mt2|vn|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "0acf9ed8277d3686": {
+     "type": "line",
+     "labels_n": 8,
+     "labels_sha": "48e0dd7d44f8ac6e",
+     "x_first": "0",
+     "x_last": "7",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "88d5774cfff1ce78",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|vn|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "827fdd90b2290706": {
+     "type": "line",
+     "labels_n": 8,
+     "labels_sha": "48e0dd7d44f8ac6e",
+     "x_first": "0",
+     "x_last": "7",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "e19830a33e2d427c",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|vn|chartjs|#10": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Nhập khẩu HFCS (siro ngô fructose cao)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#10",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "6792418dfaf53730": {
+     "type": "bar",
+     "labels_n": 7,
+     "labels_sha": "8132077e44394adb",
+     "x_first": "2020",
+     "x_last": "2026 (7T)*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Nhập khẩu HFCS",
+       "type": "bar",
+       "n": 7,
+       "nulls": 0,
+       "sha": "6547bfa5d0121ebe",
+       "hidden": false
+      }
+     ]
+    },
+    "c5abee6bfb4dbae1": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "47c616b365549ed1",
+     "x_first": "2024",
+     "x_last": "2026 (7T)*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Nhập khẩu HFCS",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f2ef9ca8aa52aace",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Nhập khẩu HFCS (siro ngô fructose cao)"
+   ],
+   "n_states": 2
+  },
+  "mt2|vn|chartjs|#11": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá đường Việt Nam (VND/kg)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#11",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "73237704497bb251": {
+     "type": "scatter",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": "1601830800000",
+     "x_last": "1793034000000",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "RS",
+       "type": "scatter",
+       "n": 17,
+       "nulls": 0,
+       "sha": "284924f1458bfdc7",
+       "hidden": false
+      },
+      {
+       "label": "RE",
+       "type": "scatter",
+       "n": 10,
+       "nulls": 0,
+       "sha": "07c7c280e550996b",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường Việt Nam (VND/kg)"
+   ],
+   "n_states": 1
+  },
+  "mt2|vn|chartjs|#12": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "So sánh khu vực — giá đường bình quân (VND/kg quy đổi)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#12",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ffa8ce5d31cd824a": {
+     "type": "bar",
+     "labels_n": 4,
+     "labels_sha": "9de5c1f63d257157",
+     "x_first": "T7/2026",
+     "x_last": "T10/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Việt Nam",
+       "type": "line",
+       "n": 4,
+       "nulls": 2,
+       "sha": "042c40150225c848",
+       "hidden": false
+      },
+      {
+       "label": "Trung Quốc",
+       "type": "line",
+       "n": 4,
+       "nulls": 2,
+       "sha": "64d84fff321a3172",
+       "hidden": false
+      },
+      {
+       "label": "Indonesia",
+       "type": "line",
+       "n": 4,
+       "nulls": 2,
+       "sha": "451ca12e940b6b2e",
+       "hidden": false
+      },
+      {
+       "label": "Philippines",
+       "type": "line",
+       "n": 4,
+       "nulls": 2,
+       "sha": "e07c0038f86fd797",
+       "hidden": false
+      }
+     ]
+    },
+    "9cc5ae64d50d1654": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "b1847a1dc6001bc4",
+     "x_first": "T8/2026",
+     "x_last": "T10/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Việt Nam",
+       "type": "line",
+       "n": 3,
+       "nulls": 2,
+       "sha": "014c5378ddcbb770",
+       "hidden": false
+      },
+      {
+       "label": "Trung Quốc",
+       "type": "line",
+       "n": 3,
+       "nulls": 2,
+       "sha": "342eda55f960b4eb",
+       "hidden": false
+      },
+      {
+       "label": "Indonesia",
+       "type": "line",
+       "n": 3,
+       "nulls": 2,
+       "sha": "55181d5107bb2874",
+       "hidden": false
+      },
+      {
+       "label": "Philippines",
+       "type": "line",
+       "n": 3,
+       "nulls": 2,
+       "sha": "8f659ba3a4976251",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "So sánh khu vực — giá đường bình quân (VND/kg quy đổi)"
+   ],
+   "n_states": 2
+  },
+  "mt2|vn|chartjs|#13": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Biên lợi nhuận doanh nghiệp đường niêm yết (%)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#13",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "328b2dae5ceab692": {
+     "type": "bar",
+     "labels_n": 28,
+     "labels_sha": "dc00076e27eb9e0e",
+     "x_first": "Q4/2019",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Biên gộp",
+       "type": "line",
+       "n": 28,
+       "nulls": 0,
+       "sha": "94a3f0ec7b91c6ed",
+       "hidden": false
+      },
+      {
+       "label": "Biên EBITDA",
+       "type": "line",
+       "n": 28,
+       "nulls": 0,
+       "sha": "5af7bc0a8d578698",
+       "hidden": false
+      },
+      {
+       "label": "Biên LNST",
+       "type": "line",
+       "n": 28,
+       "nulls": 0,
+       "sha": "f0556b9277288245",
+       "hidden": false
+      }
+     ]
+    },
+    "515ba0e33086634f": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Biên gộp",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "1118f9aa2da8503f",
+       "hidden": false
+      },
+      {
+       "label": "Biên EBITDA",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8bc958d57363b0a2",
+       "hidden": false
+      },
+      {
+       "label": "Biên LNST",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "faf4628e23ea13ec",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Biên lợi nhuận doanh nghiệp đường niêm yết (%)"
+   ],
+   "n_states": 2
+  },
+  "mt2|vn|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "e9717446a65cb8e3": {
+     "type": "line",
+     "labels_n": 6,
+     "labels_sha": "6289b962c9d9ac01",
+     "x_first": "0",
+     "x_last": "5",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 6,
+       "nulls": 0,
+       "sha": "751d1ac6b4f504a0",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|vn|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Diện tích vùng mía",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "60e77fec06a23762": {
+     "type": "bar",
+     "labels_n": 7,
+     "labels_sha": "2c73ebb0e6435fa8",
+     "x_first": "18/19",
+     "x_last": "24/25",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Diện tích",
+       "type": "bar",
+       "n": 7,
+       "nulls": 0,
+       "sha": "f6786d4700b14b0e",
+       "hidden": false
+      }
+     ]
+    },
+    "d6800cfc4170f354": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "935ceea2f197797f",
+     "x_first": "22/23",
+     "x_last": "24/25",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Diện tích",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "14069345466acb44",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Diện tích vùng mía"
+   ],
+   "n_states": 2
+  },
+  "mt2|vn|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá mía nguyên liệu bình quân theo niên vụ (Nghìn đồng/tấn tại nhà máy)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "aaea62545fdea07c": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "baf8983b344ffcca",
+     "x_first": "18/19",
+     "x_last": "25/26*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Giá mía",
+       "type": "bar",
+       "n": 8,
+       "nulls": 0,
+       "sha": "612de46c7cfba542",
+       "hidden": false
+      }
+     ]
+    },
+    "e34d7bc89d679e99": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "7ddf6daf82d3a34c",
+     "x_first": "23/24",
+     "x_last": "25/26*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Giá mía",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "2f6c3dfc5d242f0b",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá mía nguyên liệu bình quân theo niên vụ (Nghìn đồng/tấn tại nhà máy)"
+   ],
+   "n_states": 2
+  },
+  "mt2|vn|chartjs|#5": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Sản lượng mía ép tại nhà máy (Triệu tấn)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "456136bf70c09d0e": {
+     "type": "bar",
+     "labels_n": 9,
+     "labels_sha": "ef5035448dfc7208",
+     "x_first": "17/18",
+     "x_last": "25/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Mía ép",
+       "type": "bar",
+       "n": 9,
+       "nulls": 0,
+       "sha": "4897a7b341eca117",
+       "hidden": false
+      }
+     ]
+    },
+    "cce3c3316f2db13e": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "b9bb11071abfd118",
+     "x_first": "23/24",
+     "x_last": "25/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Mía ép",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "1cbadd59763a94f8",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Sản lượng mía ép tại nhà máy (Triệu tấn)"
+   ],
+   "n_states": 2
+  },
+  "mt2|vn|chartjs|#6": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cân đối cung – cầu: sản lượng vs tiêu thụ nội địa (Nghìn tấn, quy đổi giá trị thô)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#6",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "0399a3b8fe1c7e1b": {
+     "type": "bar",
+     "labels_n": 17,
+     "labels_sha": "d42a75e5def4677b",
+     "x_first": "10/11",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sản lượng đường",
+       "type": "bar",
+       "n": 17,
+       "nulls": 0,
+       "sha": "3686e10502fba1ea",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ nội địa",
+       "type": "line",
+       "n": 17,
+       "nulls": 0,
+       "sha": "55b9b0e4eb62d798",
+       "hidden": false
+      }
+     ]
+    },
+    "cb017ba654899dff": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "19eeb1688e8022b7",
+     "x_first": "24/25",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sản lượng đường",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c3bb07a6f988243f",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ nội địa",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "79bf09fa17a142ba",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cân đối cung – cầu: sản lượng vs tiêu thụ nội địa (Nghìn tấn, quy đổi giá trị thô)"
+   ],
+   "n_states": 2
+  },
+  "mt2|vn|chartjs|#7": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tồn kho cuối niên vụ (Nghìn tấn)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#7",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "13505ab6cdb118d5": {
+     "type": "bar",
+     "labels_n": 17,
+     "labels_sha": "d42a75e5def4677b",
+     "x_first": "10/11",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tồn kho cuối vụ",
+       "type": "bar",
+       "n": 17,
+       "nulls": 0,
+       "sha": "761877b93cfb8793",
+       "hidden": false
+      }
+     ]
+    },
+    "283c70ad880fba24": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "19eeb1688e8022b7",
+     "x_first": "24/25",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tồn kho cuối vụ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "36b7303d339663b1",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tồn kho cuối niên vụ (Nghìn tấn)"
+   ],
+   "n_states": 2
+  },
+  "mt2|vn|chartjs|#8": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Nhập khẩu đường chính ngạch (Nghìn tấn)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#8",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "d97d07daabc12030": {
+     "type": "bar",
+     "labels_n": 17,
+     "labels_sha": "d42a75e5def4677b",
+     "x_first": "10/11",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Nhập khẩu",
+       "type": "bar",
+       "n": 17,
+       "nulls": 0,
+       "sha": "8ff22118e326e669",
+       "hidden": false
+      }
+     ]
+    },
+    "b6b52ff08e226e5e": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "19eeb1688e8022b7",
+     "x_first": "24/25",
+     "x_last": "26/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Nhập khẩu",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "0c9cf206bf2f56f2",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Nhập khẩu đường chính ngạch (Nghìn tấn)"
+   ],
+   "n_states": 2
+  },
+  "mt2|vn|chartjs|#9": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Ước tính đường nhập lậu (Nghìn tấn)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#9",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "8c37689adf8d16bb": {
+     "type": "bar",
+     "labels_n": 7,
+     "labels_sha": "8925cb66c2bb92df",
+     "x_first": "2018",
+     "x_last": "2025*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Ước tính đường lậu",
+       "type": "bar",
+       "n": 7,
+       "nulls": 0,
+       "sha": "a6b42c8e83164c59",
+       "hidden": false
+      }
+     ]
+    },
+    "b59035d86c0a36fb": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "8844a7b6d7a395b9",
+     "x_first": "2022",
+     "x_last": "2025*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Ước tính đường lậu",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "83e52774f5d3ac25",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Ước tính đường nhập lậu (Nghìn tấn)"
+   ],
+   "n_states": 2
+  },
+  "mt2|world|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "af0152b268e68e34": {
+     "type": "line",
+     "labels_n": 8,
+     "labels_sha": "48e0dd7d44f8ac6e",
+     "x_first": "0",
+     "x_last": "7",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "dfe677f06cf51e2f",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|world|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "4fd0799d699279d7": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "0a4ea746cff75625",
+     "x_first": "0",
+     "x_last": "11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "02ac730042bb4c0a",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|world|chartjs|#10": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tỷ trọng tiêu dùng đường thế giới (% tiêu dùng toàn cầu)",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#10",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "364da972ca24d99c": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "590deb7a2c32141a",
+     "x_first": "2015",
+     "x_last": "2026*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Ấn Độ",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "c186987d5f8ed07b",
+       "hidden": false
+      },
+      {
+       "label": "Trung Quốc",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "802381b49b192666",
+       "hidden": false
+      },
+      {
+       "label": "EU",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "966422b7800bc07d",
+       "hidden": false
+      },
+      {
+       "label": "Mỹ",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "a300baf4d42b058f",
+       "hidden": false
+      },
+      {
+       "label": "Brazil",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "180efad71d56a618",
+       "hidden": false
+      },
+      {
+       "label": "Indonesia",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "3b83d9cd5903842c",
+       "hidden": false
+      },
+      {
+       "label": "Nước khác",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "e561ffe5f9b36e88",
+       "hidden": false
+      }
+     ]
+    },
+    "a787179fa36e9e89": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "42786fe3dbe56146",
+     "x_first": "2024",
+     "x_last": "2026*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Ấn Độ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a61897c9236020e8",
+       "hidden": false
+      },
+      {
+       "label": "Trung Quốc",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "04316545ce4f0a0c",
+       "hidden": false
+      },
+      {
+       "label": "EU",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "047b266bcbe70975",
+       "hidden": false
+      },
+      {
+       "label": "Mỹ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "dfaa87834338eae0",
+       "hidden": false
+      },
+      {
+       "label": "Brazil",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "338b0160d0ca9c1c",
+       "hidden": false
+      },
+      {
+       "label": "Indonesia",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d07e71e0fba5f989",
+       "hidden": false
+      },
+      {
+       "label": "Nước khác",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "de4a284949f45d2e",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tỷ trọng tiêu dùng đường thế giới (% tiêu dùng toàn cầu)"
+   ],
+   "n_states": 2
+  },
+  "mt2|world|chartjs|#11": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cung – cầu đường thế giới và dự báo niên vụ 2026/27 (Triệu tấn, giá trị thô)",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#11",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "8b13154997f72158": {
+     "type": "bar",
+     "labels_n": 17,
+     "labels_sha": "798f62c8fb2671dc",
+     "x_first": "2010/11",
+     "x_last": "2026/27*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sản xuất",
+       "type": "bar",
+       "n": 17,
+       "nulls": 0,
+       "sha": "36a00f7a573ab529",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ",
+       "type": "line",
+       "n": 17,
+       "nulls": 0,
+       "sha": "fc9f59eae253b3e7",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cung – cầu đường thế giới và dự báo niên vụ 2026/27 (Triệu tấn, giá trị thô)"
+   ],
+   "n_states": 1
+  },
+  "mt2|world|chartjs|#12": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cung – cầu đường thế giới và dự báo niên vụ 2026/27 (Triệu tấn, giá trị thô)",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#12",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "faaeb451fea2c384": {
+     "type": "bar",
+     "labels_n": 22,
+     "labels_sha": "55e00cc4b966627e",
+     "x_first": "2010/11",
+     "x_last": "Green Pool",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "USDA (thực tế/ước tính)",
+       "type": "bar",
+       "n": 22,
+       "nulls": 5,
+       "sha": "7b19c5dca42f83cb",
+       "hidden": false
+      },
+      {
+       "label": "Dự báo tổ chức 2026/27",
+       "type": "bar",
+       "n": 22,
+       "nulls": 17,
+       "sha": "41264df2f22a1088",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cung – cầu đường thế giới và dự báo niên vụ 2026/27 (Triệu tấn, giá trị thô)"
+   ],
+   "n_states": 1
+  },
+  "mt2|world|chartjs|#13": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá đường thô thế giới (US cent/lb)",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#13",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "0a749b782d1563b1": {
+     "type": "bar",
+     "labels_n": 64,
+     "labels_sha": "1b8a97275f8303d5",
+     "x_first": "2026-09-09",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sugar No.11 Futures",
+       "type": "line",
+       "n": 64,
+       "nulls": 0,
+       "sha": "f36dc77a51ca250e",
+       "hidden": false
+      }
+     ]
+    },
+    "1703f877e84342c4": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "ec5cbd44c16084d5",
+     "x_first": "2026-12-04",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Sugar No.11 Futures",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d7dc007037a79633",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường thô thế giới (US cent/lb)"
+   ],
+   "n_states": 2
+  },
+  "mt2|world|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "430ae5cfd81e1583": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "0a4ea746cff75625",
+     "x_first": "0",
+     "x_last": "11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "2a8a8b7f783081bc",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|world|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá đường, tồn kho thế giới và ENSO, 2010 đến nay",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "74ef37f3535d658d": {
+     "type": "bar",
+     "labels_n": 203,
+     "labels_sha": "239544aeeeb19a56",
+     "x_first": "2010",
+     "x_last": "2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Giá đường",
+       "type": "line",
+       "n": 203,
+       "nulls": 0,
+       "sha": "1acd08a6292dd7a3",
+       "hidden": false
+      }
+     ]
+    },
+    "69696133aa345738": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "d0530f913797dc2f",
+     "x_first": "2026",
+     "x_last": "2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Giá đường",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d6c1c1c747ff6665",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường, tồn kho thế giới và ENSO, 2010 đến nay"
+   ],
+   "n_states": 2
+  },
+  "mt2|world|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá đường, tồn kho thế giới và ENSO, 2010 đến nay",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "4d43869376631b50": {
+     "type": "bar",
+     "labels_n": 17,
+     "labels_sha": "5cf7ad6fcfa5685b",
+     "x_first": "2010",
+     "x_last": "2026*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tồn kho/tiêu thụ",
+       "type": "line",
+       "n": 17,
+       "nulls": 0,
+       "sha": "dcc30c8ade11fc46",
+       "hidden": false
+      }
+     ]
+    },
+    "98a3d74d72adf087": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "42786fe3dbe56146",
+     "x_first": "2024",
+     "x_last": "2026*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tồn kho/tiêu thụ",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "cffa648b79c7f947",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường, tồn kho thế giới và ENSO, 2010 đến nay"
+   ],
+   "n_states": 2
+  },
+  "mt2|world|chartjs|#5": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá đường, tồn kho thế giới và ENSO, 2010 đến nay",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "a67a64f84fb0a99e": {
+     "type": "bar",
+     "labels_n": 202,
+     "labels_sha": "6d64f32c545c2794",
+     "x_first": "2010",
+     "x_last": "2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "El Niño",
+       "type": "bar",
+       "n": 202,
+       "nulls": 146,
+       "sha": "a50db1d0cc407b8e",
+       "hidden": false
+      },
+      {
+       "label": "La Niña",
+       "type": "bar",
+       "n": 202,
+       "nulls": 149,
+       "sha": "9147de2718490007",
+       "hidden": false
+      },
+      {
+       "label": "Trung tính",
+       "type": "bar",
+       "n": 202,
+       "nulls": 109,
+       "sha": "ecd950f9c3bd2340",
+       "hidden": false
+      }
+     ]
+    },
+    "b4169443c502e7f0": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "d0530f913797dc2f",
+     "x_first": "2026",
+     "x_last": "2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "El Niño",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "e2e5773ccd2fc145",
+       "hidden": false
+      },
+      {
+       "label": "La Niña",
+       "type": "bar",
+       "n": 3,
+       "nulls": 3,
+       "sha": "b4199f8703c5dc20",
+       "hidden": false
+      },
+      {
+       "label": "Trung tính",
+       "type": "bar",
+       "n": 3,
+       "nulls": 3,
+       "sha": "b4199f8703c5dc20",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá đường, tồn kho thế giới và ENSO, 2010 đến nay"
+   ],
+   "n_states": 2
+  },
+  "mt2|world|chartjs|#6": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Các trung tâm cung đường thế giới (Triệu tấn, giá trị thô)",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#6",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7b800baa2c588611": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "590deb7a2c32141a",
+     "x_first": "2015",
+     "x_last": "2026*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Brazil",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "693037d1af94543d",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "9073f81ce9b32b1f",
+       "hidden": false
+      },
+      {
+       "label": "Thái Lan",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "8cc9185776d5b7c0",
+       "hidden": false
+      },
+      {
+       "label": "EU",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "d385b7bcceccb406",
+       "hidden": false
+      }
+     ]
+    },
+    "18504275c5142ed1": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "42786fe3dbe56146",
+     "x_first": "2024",
+     "x_last": "2026*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Brazil",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d2598507f44619b3",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ab410f7a8c6fb3d9",
+       "hidden": false
+      },
+      {
+       "label": "Thái Lan",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8ddf7f7935bd8c82",
+       "hidden": false
+      },
+      {
+       "label": "EU",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d5148094cb1f4a38",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Các trung tâm cung đường thế giới (Triệu tấn, giá trị thô)"
+   ],
+   "n_states": 2
+  },
+  "mt2|world|chartjs|#7": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tỷ trọng sản xuất đường thế giới (% sản lượng toàn cầu)",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#7",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "be9a640521823ca5": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "590deb7a2c32141a",
+     "x_first": "2015",
+     "x_last": "2026*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Brazil",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "460dada4802b887d",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "214475fcb36db0cb",
+       "hidden": false
+      },
+      {
+       "label": "EU",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "73e93e4f16fdc1a4",
+       "hidden": false
+      },
+      {
+       "label": "Trung Quốc",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "8128ac7217bfc5fc",
+       "hidden": false
+      },
+      {
+       "label": "Thái Lan",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "44f1e0faf2135d5a",
+       "hidden": false
+      },
+      {
+       "label": "Mỹ",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "a84d6e0665c00dd9",
+       "hidden": false
+      },
+      {
+       "label": "Nước khác",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "123de2bc12520e2f",
+       "hidden": false
+      }
+     ]
+    },
+    "15f15cabfabe1faf": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "42786fe3dbe56146",
+     "x_first": "2024",
+     "x_last": "2026*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Brazil",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "0521e8f13878aa7f",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "db68b55c0ac1fe29",
+       "hidden": false
+      },
+      {
+       "label": "EU",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "fa071726354002e1",
+       "hidden": false
+      },
+      {
+       "label": "Trung Quốc",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "0015d1ff9df8d6d2",
+       "hidden": false
+      },
+      {
+       "label": "Thái Lan",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c799310bb989f03a",
+       "hidden": false
+      },
+      {
+       "label": "Mỹ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "9f2ee98701c20a29",
+       "hidden": false
+      },
+      {
+       "label": "Nước khác",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8870a79aa8d155a3",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tỷ trọng sản xuất đường thế giới (% sản lượng toàn cầu)"
+   ],
+   "n_states": 2
+  },
+  "mt2|world|chartjs|#8": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Dự báo sản lượng đường niên vụ 2026/27 theo nước (Nghìn tấn, giá trị thô)",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#8",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7cbaaed9a7725f88": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "cc0f6893f245ad79",
+     "x_first": "Brazil −6,5%",
+     "x_last": "Việt Nam 0%",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "2025/26",
+       "type": "bar",
+       "n": 8,
+       "nulls": 0,
+       "sha": "11c34e5703810862",
+       "hidden": false
+      },
+      {
+       "label": "2026/27*",
+       "type": "bar",
+       "n": 8,
+       "nulls": 0,
+       "sha": "97c033d30e595907",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Dự báo sản lượng đường niên vụ 2026/27 theo nước (Nghìn tấn, giá trị thô)"
+   ],
+   "n_states": 1
+  },
+  "mt2|world|chartjs|#9": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tỷ trọng nhập khẩu đường thế giới (% tổng nhập khẩu)",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#9",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "e64f30ad4c9e6589": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "590deb7a2c32141a",
+     "x_first": "2015",
+     "x_last": "2026*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Trung Quốc",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "e807a2111865b55f",
+       "hidden": false
+      },
+      {
+       "label": "Indonesia",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "e0a9e929a6e7f8a1",
+       "hidden": false
+      },
+      {
+       "label": "Mỹ",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "9907d1a4449c6323",
+       "hidden": false
+      },
+      {
+       "label": "UAE",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "f430b1ac139f50a6",
+       "hidden": false
+      },
+      {
+       "label": "EU",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "4d5fd93eb49274af",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "1b90db5506cc2893",
+       "hidden": false
+      },
+      {
+       "label": "Nước khác",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "d105302c7b331120",
+       "hidden": false
+      }
+     ]
+    },
+    "aaff20e17432abc2": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "42786fe3dbe56146",
+     "x_first": "2024",
+     "x_last": "2026*",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Trung Quốc",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "55dac3f4ab2dc485",
+       "hidden": false
+      },
+      {
+       "label": "Indonesia",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "34c398e6203b7328",
+       "hidden": false
+      },
+      {
+       "label": "Mỹ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ab7b2d3d962cbc43",
+       "hidden": false
+      },
+      {
+       "label": "UAE",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "810de72dbabf38ac",
+       "hidden": false
+      },
+      {
+       "label": "EU",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "5532a87f68db2560",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "9890e71e60e06eb7",
+       "hidden": false
+      },
+      {
+       "label": "Nước khác",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "1175147bbabf6bbe",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tỷ trọng nhập khẩu đường thế giới (% tổng nhập khẩu)"
+   ],
+   "n_states": 2
+  },
+  "mt4||chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Hạn ngạch đường 2024 — mức phân giao thực tế",
+   "tab": "mt4",
+   "sub": "",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "02df7c2dbcb16a6c": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "1a1982f0a48dd536",
+     "x_first": "Hạn ngạch",
+     "x_last": "Chưa phân giao",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Nghìn tấn",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "84faeef41a575f84",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Hạn ngạch đường 2024 — mức phân giao thực tế"
+   ],
+   "n_states": 1
+  },
+  "mt4||chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cấu phần thuế phòng vệ — mốc 2021",
+   "tab": "mt4",
+   "sub": "",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "95fe46f9d396d026": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "504bc78d4a2d6be7",
+     "x_first": "Chống bán phá giá",
+     "x_last": "Tổng hai biện pháp",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Thuế suất lịch sử",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "cd2fdd8f15c63a95",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cấu phần thuế phòng vệ — mốc 2021"
+   ],
+   "n_states": 1
+  }
+ },
+ "tables": {
+  "-||table|tbl-canearea": {
+   "id": "tbl-canearea",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-canearea",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "bef0987920980e39": {
+     "rows": 8,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-canecrush": {
+   "id": "tbl-canecrush",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-canecrush",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "43625b091e7548ea": {
+     "rows": 10,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-caneprice": {
+   "id": "tbl-caneprice",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-caneprice",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "c88ed142a3e26c46": {
+     "rows": 9,
+     "cols": 3
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-hfcs": {
+   "id": "tbl-hfcs",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-hfcs",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "1f1ee93bb88c23a6": {
+     "rows": 8,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-imports": {
+   "id": "tbl-imports",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-imports",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "e877800da517579b": {
+     "rows": 18,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-margin": {
+   "id": "tbl-margin",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-margin",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "36bb83ae8713e409": {
+     "rows": 5,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-regional": {
+   "id": "tbl-regional",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-regional",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "1578c208c5c97e5f": {
+     "rows": 5,
+     "cols": 5
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-smuggled": {
+   "id": "tbl-smuggled",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-smuggled",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "2c47a83c1e822e4f": {
+     "rows": 8,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-stocks": {
+   "id": "tbl-stocks",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-stocks",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "15f9bd06304c3da1": {
+     "rows": 18,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-supdem": {
+   "id": "tbl-supdem",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-supdem",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "effa2087276f7652": {
+     "rows": 18,
+     "cols": 3
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-vn-price": {
+   "id": "tbl-vn-price",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-vn-price",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "d3e95225b4b167c2": {
+     "rows": 28,
+     "cols": 5
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-world-long": {
+   "id": "tbl-world-long",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-world-long",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "d0f71600c495a757": {
+     "rows": 17,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-world-recent": {
+   "id": "tbl-world-recent",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-world-recent",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "bd673dfcef3ac3fd": {
+     "rows": 25,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|fin|table|#0": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "fin",
+   "base": "#0",
+   "title": "",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "2b6a249d4719df7d": {
+     "rows": 4,
+     "cols": 3
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|listed|table|#0": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "listed",
+   "base": "#0",
+   "title": "Định giá so với hiệu quả sinh lời",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "2fabd36ed6db6346": {
+     "rows": 6,
+     "cols": 9
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|listed|table|#1": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "listed",
+   "base": "#1",
+   "title": "",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "5b8a51f47faf4b97": {
+     "rows": 7,
+     "cols": 14
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|rsflow|table|#0": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "rsflow",
+   "base": "#0",
+   "title": "Lịch sử xếp hạng sức mạnh giá",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "71200269a677f926": {
+     "rows": 6,
+     "cols": 53
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|valuation|table|#0": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#0",
+   "title": "Chi tiết theo mã5 mã",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "181c7f3d9b98aafb": {
+     "rows": 7,
+     "cols": 13
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|valuation|table|#1": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#1",
+   "title": "Chi tiết theo mã5 mã",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "cbdbab5394541044": {
+     "rows": 4,
+     "cols": 7
+    }
+   },
+   "n_states": 1
+  },
+  "mt15||table|#0": {
+   "id": "",
+   "tab": "mt15",
+   "sub": "",
+   "base": "#0",
+   "title": "Chỉ báo nào thực sự báo trước lợi nhuận?i",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "88e54f4001b7a4b5": {
+     "rows": 15,
+     "cols": 8
+    }
+   },
+   "n_states": 1
+  },
+  "mt15||table|#1": {
+   "id": "",
+   "tab": "mt15",
+   "sub": "",
+   "base": "#1",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "c8a46b488d69a359": {
+     "rows": 7,
+     "cols": 6
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|all|table|#0": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "all",
+   "base": "#0",
+   "title": "Giá đường thô thế giới (US cent/lb)",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "323c6a7cb6178a93": {
+     "rows": 65,
+     "cols": 3
+    },
+    "4a4ba5f12347e504": {
+     "rows": 204,
+     "cols": 3
+    },
+    "6fda1581ecdc8996": {
+     "rows": 65,
+     "cols": 3
+    },
+    "2160e092bdcba628": {
+     "rows": 15,
+     "cols": 3
+    },
+    "0dd85418fc5b9d40": {
+     "rows": 5,
+     "cols": 3
+    },
+    "f18fb24ad0c6dacc": {
+     "rows": 2,
+     "cols": 3
+    },
+    "4df7491bdade1e21": {
+     "rows": 253,
+     "cols": 3
+    },
+    "5c1720d9ccf2a6ff": {
+     "rows": 754,
+     "cols": 3
+    },
+    "1b31607ff55679ae": {
+     "rows": 1259,
+     "cols": 3
+    },
+    "7250216b5977f691": {
+     "rows": 2516,
+     "cols": 3
+    }
+   },
+   "n_states": 10
+  },
+  "mt2|world|table|#0": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#0",
+   "title": "Giá đường thô thế giới (US cent/lb)",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "323c6a7cb6178a93": {
+     "rows": 65,
+     "cols": 3
+    }
+   },
+   "n_states": 1
+  }
+ },
+ "anchors": {
+  "ids": [
+   "ch-sugar-11-bal",
+   "ch-sugar-11-bal-lt2",
+   "ch-sugar-11-sd",
+   "ch-sugar-11-sd-lt1",
+   "ch-sugar-country-yoy",
+   "ch-sugar-cycle-enso",
+   "ch-sugar-cycle-price",
+   "ch-sugar-cycle-stu",
+   "ch-sugar-world-share-cons",
+   "ch-sugar-world-share-imp",
+   "ch-sugar-world-share-prod",
+   "chCaneArea",
+   "chCaneCrush",
+   "chCanePrice",
+   "chFastPrice",
+   "chFastPrice-lt3",
+   "chHfcs",
+   "chImports",
+   "chMargin",
+   "chPolicyQuota",
+   "chPolicyTax",
+   "chRegional",
+   "chRegional-lt6",
+   "chSgFinMargin",
+   "chSmuggled",
+   "chStocks",
+   "chStocks-lt5",
+   "chSugarProducers",
+   "chSupplyDemand",
+   "chSupplyDemand-lt4",
+   "chVnPrice",
+   "chWorldLong",
+   "chWorldRecent",
+   "chart-info-21",
+   "chart-info-28",
+   "chart-info-8",
+   "chart-info-9",
+   "company-comparison",
+   "comparison-group",
+   "comparison-period",
+   "comparison-search",
+   "cy-c-cy-d-validation",
+   "cy-c-cy-s5-compare",
+   "cy-c-cy-s5-cum",
+   "cy-c-ind-brent_wb",
+   "cy-c-ind-brlusd_m",
+   "cy-c-ind-ice11_m",
+   "cy-c-ind-sugar_wb_m",
+   "cy-c-ind-vn_sugar_import_m",
+   "cy-c-ind-vn_sugar_output_ttm",
+   "cy-c-main",
+   "cy-c-q-contrib",
+   "cy-c-q-gm",
+   "cy-c-q-npat",
+   "cy-c-q-op",
+   "cy-c-q-rev",
+   "cy-d-contrib-host",
+   "cy-d-validation-host",
+   "cy-s1",
+   "cy-s2",
+   "cy-s3",
+   "cy-s4",
+   "cy-s5",
+   "cy-s5-compare-host",
+   "cy-s5-cum-host",
+   "cy-s6",
+   "cyHatch32ny4",
+   "cySwH",
+   "dataBrief",
+   "fs-sb-body",
+   "fs-sb-g-bat-dong-san",
+   "fs-sb-g-hoa-chat",
+   "fs-sb-g-thuc-pham-do-uong",
+   "fs-sb-g-thuy-san",
+   "fs-sb-g-van-tai",
+   "fs-sb-g-xay-dung-au-tu-cong",
+   "fs-sb-root",
+   "fsMessage",
+   "fsOptions",
+   "fsQuery",
+   "fsSearch",
+   "ind-brent_wb-host",
+   "ind-brlusd_m-host",
+   "ind-ice11_m-host",
+   "ind-sugar_wb_m-host",
+   "ind-vn_sugar_import_m-host",
+   "ind-vn_sugar_output_ttm-host",
+   "mt1-ov-outlook",
+   "mt1-ov-outlook-tab",
+   "of-mt14-consensus",
+   "of-mt14-fin",
+   "of-mt14-fin-tab",
+   "of-mt14-listed",
+   "of-mt14-listed-tab",
+   "of-mt14-rsflow",
+   "of-mt14-rsflow-tab",
+   "of-mt14-valuation",
+   "of-mt14-valuation-tab",
+   "pane-mt1",
+   "pane-mt14",
+   "pane-mt15",
+   "pane-mt2",
+   "pane-mt4",
+   "pane-mt7",
+   "pane-mtj",
+   "pf-style",
+   "pn-event-sg10",
+   "pn-event-sg11",
+   "pn-event-sg24",
+   "pn-event-sg7",
+   "pn-event-sg8",
+   "pn-event-sg9",
+   "policy",
+   "price-frequency",
+   "price-from",
+   "price-range",
+   "price-source",
+   "price-to",
+   "pv-style",
+   "pv-subnav-style",
+   "q-gm-host",
+   "q-npat-host",
+   "q-op-host",
+   "q-rev-host",
+   "research-source-0",
+   "research-source-1",
+   "research-source-10",
+   "research-source-11",
+   "research-source-12",
+   "research-source-13",
+   "research-source-14",
+   "research-source-15",
+   "research-source-16",
+   "research-source-17",
+   "research-source-18",
+   "research-source-19",
+   "research-source-2",
+   "research-source-20",
+   "research-source-21",
+   "research-source-22",
+   "research-source-23",
+   "research-source-3",
+   "research-source-4",
+   "research-source-5",
+   "research-source-6",
+   "research-source-7",
+   "research-source-8",
+   "research-source-9",
+   "research-tab-mt1",
+   "research-tab-mt14",
+   "research-tab-mt15",
+   "research-tab-mt2",
+   "research-tab-mt7",
+   "sector-boot-style",
+   "sector-cycle",
+   "sectorAssessment",
+   "sg-mt1-map",
+   "sg-mt1-map-tab",
+   "sg-mt2-all",
+   "sg-mt2-all-tab",
+   "sg-mt2-policy",
+   "sg-mt2-policy-tab",
+   "sg-mt2-vn",
+   "sg-mt2-vn-tab",
+   "sg-mt2-world",
+   "sg-mt2-world-tab",
+   "sg-news",
+   "sg-q-area",
+   "sg-q-caneprice",
+   "sg-q-crush",
+   "sg-q-cycle",
+   "sg-q-demand",
+   "sg-q-finmargin",
+   "sg-q-imp",
+   "sg-q-price",
+   "sg-q-prod",
+   "sg-q-smuggle",
+   "sg-q-vnbal",
+   "sg-q-vnprice",
+   "sg-q-wbal",
+   "sg-q-yoy",
+   "sg-st-vn-in",
+   "sg-st-vn-out",
+   "sg-st-vn-prod",
+   "sg-st-world-in",
+   "sg-st-world-out",
+   "sg-st-world-prod",
+   "sgVc",
+   "sgVcCo",
+   "sgm-byp",
+   "sgm-cane",
+   "sgm-hfcs",
+   "sgm-imp",
+   "sgm-imp-legal",
+   "sgm-imp-smug",
+   "sgm-market",
+   "sgm-mill",
+   "sgm-mk-b2b",
+   "sgm-mk-b2c",
+   "sgm-mk-exp",
+   "sgm-prod",
+   "sgm-raw",
+   "sgm-re",
+   "sgm-refinery",
+   "share",
+   "source-detail-10",
+   "source-detail-11",
+   "source-detail-13",
+   "source-detail-14",
+   "source-detail-15",
+   "source-detail-16",
+   "source-detail-17",
+   "source-detail-18",
+   "source-detail-19",
+   "source-detail-20",
+   "source-detail-21",
+   "source-detail-22",
+   "source-detail-23",
+   "source-detail-24",
+   "source-detail-25",
+   "source-detail-26",
+   "source-detail-27",
+   "source-detail-28",
+   "source-detail-5",
+   "source-detail-6",
+   "source-detail-7",
+   "source-detail-8",
+   "source-detail-9",
+   "sp-pane-demand",
+   "sp-pane-tariff",
+   "sp-pane-trade",
+   "sp-tab-demand",
+   "sp-tab-tariff",
+   "sp-tab-trade",
+   "spk-cane",
+   "spk-imp",
+   "spk-prod",
+   "spk-sg-bal",
+   "spk-sg-fut",
+   "spk-sg-stu",
+   "spk-stock",
+   "spk-world",
+   "sugar-fin-breadth-host",
+   "sugar-fin-capex-host",
+   "sugar-fin-cip-host",
+   "sugar-fin-conversion-host",
+   "sugar-fin-cost-host",
+   "sugar-fin-debt-host",
+   "sugar-fin-dso-host",
+   "sugar-fin-dupont-host",
+   "sugar-fin-fcf-host",
+   "sugar-fin-funding-host",
+   "sugar-fin-intensity-host",
+   "sugar-fin-interest-host",
+   "sugar-fin-levdist-host",
+   "sugar-fin-leverage-host",
+   "sugar-fin-map-host",
+   "sugar-fin-margin-host",
+   "sugar-fin-pnl-host",
+   "sugar-fin-pool-host",
+   "sugar-fin-recv-host",
+   "sugar-fin-returns-host",
+   "sugar-fin-roic-cycle-host",
+   "sugar-fin-season-host",
+   "sugar-frame-style",
+   "sugar-policy",
+   "supply",
+   "supply-tab-0",
+   "supply-tab-1",
+   "supply-vietnam",
+   "supply-world",
+   "tariff",
+   "tbl-canearea",
+   "tbl-canecrush",
+   "tbl-caneprice",
+   "tbl-hfcs",
+   "tbl-imports",
+   "tbl-margin",
+   "tbl-regional",
+   "tbl-smuggled",
+   "tbl-stocks",
+   "tbl-supdem",
+   "tbl-vn-price",
+   "tbl-world-long",
+   "tbl-world-recent",
+   "trade",
+   "trq"
+  ],
+  "subs": [
+   "all",
+   "fin",
+   "listed",
+   "map",
+   "policy",
+   "rsflow",
+   "valuation",
+   "vn",
+   "world"
+  ],
+  "hrefs": [
+   "#sg-st-vn-in",
+   "#sg-st-vn-out",
+   "#sg-st-vn-prod",
+   "#sg-st-world-in",
+   "#sg-st-world-out",
+   "#sg-st-world-prod",
+   "#sp-m-1-1",
+   "#sp-m-1-2",
+   "#sp-m-1-3",
+   "#sp-m-2-1",
+   "#sp-m-2-2",
+   "#sp-m-3-1",
+   "#sp-m-3-2",
+   "?sub=listed#mt14",
+   "?sub=vn#mt2",
+   "?sub=world#mt2"
+  ],
+  "routes": [
+   "?ov=outlook#mt1",
+   "?ov=outlook&policy=trade&cy=all#mt15",
+   "?ov=outlook&policy=trade&cy=all#mt7",
+   "?ov=outlook&policy=trade&cy=all#mtj",
+   "?ov=outlook&sub=all#mt2",
+   "?ov=outlook&sub=fin&policy=trade#mt14",
+   "?ov=outlook&sub=listed&policy=trade#mt14",
+   "?ov=outlook&sub=policy#mt2",
+   "?ov=outlook&sub=policy&policy=demand#mt2",
+   "?ov=outlook&sub=policy&policy=tariff#mt2",
+   "?ov=outlook&sub=policy&policy=trade#mt2",
+   "?ov=outlook&sub=rsflow&policy=trade#mt14",
+   "?ov=outlook&sub=valuation&policy=trade#mt14",
+   "?ov=outlook&sub=vn#mt2",
+   "?ov=outlook&sub=world#mt2",
+   "?sub=map#mt1"
+  ]
+ },
+ "text_numbers": {
+  "mt1": {
+   "+1,0": 1,
+   "+10,0": 1,
+   "+27,4": 1,
+   "+42": 1,
+   "-23": 1,
+   "-24": 1,
+   "-25": 7,
+   "-26": 10,
+   "-27": 1,
+   "0,39": 1,
+   "00": 2,
+   "01": 3,
+   "02": 2,
+   "03": 4,
+   "05": 2,
+   "06": 1,
+   "08": 2,
+   "1": 5,
+   "1,07": 1,
+   "1,2": 2,
+   "1,3": 1,
+   "1,326": 1,
+   "1,35": 2,
+   "1.000": 1,
+   "1.1": 1,
+   "1.350": 1,
+   "1.354.093": 1,
+   "10": 6,
+   "10,19": 1,
+   "100": 1,
+   "11": 8,
+   "12": 3,
+   "124.000": 1,
+   "13,586": 1,
+   "131.416": 1,
+   "139.000": 1,
+   "14": 1,
+   "15": 1,
+   "15.000": 1,
+   "16": 2,
+   "169,7": 1,
+   "17,58": 2,
+   "17,7": 1,
+   "18,0": 1,
+   "18,6%": 1,
+   "18.000": 2,
+   "181,2": 1,
+   "189.360": 1,
+   "19,0": 1,
+   "19,1": 1,
+   "19.000": 1,
+   "19.200": 1,
+   "2": 11,
+   "2,2%": 1,
+   "2,5%": 2,
+   "2.116": 1,
+   "20,7%": 1,
+   "20.000": 1,
+   "2021": 2,
+   "2023": 1,
+   "2024": 4,
+   "2025": 14,
+   "2026": 22,
+   "2031": 1,
+   "22": 1,
+   "22,5%": 1,
+   "23": 1,
+   "24": 9,
+   "242.540": 1,
+   "25": 17,
+   "26": 16,
+   "27": 5,
+   "28,5": 1,
+   "3": 5,
+   "3,0": 1,
+   "31": 2,
+   "31.599": 1,
+   "4": 7,
+   "4,65%": 1,
+   "4.600": 1,
+   "400": 1,
+   "41.000": 1,
+   "42,99%": 1,
+   "426": 1,
+   "46": 1,
+   "5": 7,
+   "50": 1,
+   "500": 2,
+   "522": 1,
+   "538,1": 1,
+   "547,3": 1,
+   "566,5": 1,
+   "6": 4,
+   "60": 1,
+   "600": 1,
+   "68,3": 1,
+   "7": 13,
+   "7,03": 1,
+   "7000": 1,
+   "77.740": 1,
+   "8": 3,
+   "8,0%": 2,
+   "8,68": 1,
+   "8.170": 1,
+   "8000": 1,
+   "820": 2,
+   "875": 1,
+   "88": 1,
+   "88,6": 1,
+   "95": 1
+  },
+  "mt2": {
+   "+0,5": 1,
+   "+1,0": 1,
+   "+10,0": 1,
+   "+149%": 2,
+   "+20,8%": 2,
+   "+26%": 1,
+   "+49%": 2,
+   "+49,7%": 2,
+   "+63%": 2,
+   "+70%": 2,
+   "+84,4%": 2,
+   "-0,5": 1,
+   "-01": 562,
+   "-02": 544,
+   "-03": 604,
+   "-04": 566,
+   "-05": 588,
+   "-06": 590,
+   "-07": 590,
+   "-08": 614,
+   "-09": 581,
+   "-10": 614,
+   "-11": 579,
+   "-12": 593,
+   "-13": 176,
+   "-14": 168,
+   "-15": 162,
+   "-16": 166,
+   "-17": 166,
+   "-18": 162,
+   "-19": 156,
+   "-19%": 1,
+   "-19,1%": 1,
+   "-2,9%": 1,
+   "-20": 166,
+   "-21": 166,
+   "-22": 168,
+   "-23": 170,
+   "-24": 168,
+   "-25": 148,
+   "-26": 162,
+   "-27": 170,
+   "-28": 164,
+   "-29": 152,
+   "-30": 154,
+   "-31": 119,
+   "-55": 1,
+   "-6,5%": 1,
+   "0": 35,
+   "0%": 1,
+   "0,1": 2,
+   "01": 37,
+   "02": 24,
+   "03": 20,
+   "04": 10,
+   "05": 10,
+   "06": 38,
+   "07": 10,
+   "08": 28,
+   "09": 87,
+   "1": 49,
+   "1,07": 1,
+   "1,2": 2,
+   "1,35": 1,
+   "1,63": 3,
+   "1,7": 1,
+   "1.1": 4,
+   "1.2": 4,
+   "1.3": 4,
+   "1.4": 2,
+   "10": 136,
+   "10%": 5,
+   "10,04": 1,
+   "10,05": 2,
+   "10,06": 1,
+   "10,09": 1,
+   "10,12": 2,
+   "10,16": 2,
+   "10,17": 2,
+   "10,18": 2,
+   "10,23": 2,
+   "10,25": 1,
+   "10,26": 1,
+   "10,27": 1,
+   "10,29": 2,
+   "10,3": 2,
+   "10,31": 2,
+   "10,33": 1,
+   "10,34": 1,
+   "10,36": 1,
+   "10,37": 3,
+   "10,38": 3,
+   "10,39": 1,
+   "10,4": 1,
+   "10,42": 2,
+   "10,43": 1,
+   "10,45": 1,
+   "10,46": 1,
+   "10,48": 1,
+   "10,51": 1,
+   "10,52": 1,
+   "10,54": 1,
+   "10,55": 1,
+   "10,57": 1,
+   "10,59": 2,
+   "10,6": 1,
+   "10,63": 1,
+   "10,64": 1,
+   "10,67": 1,
+   "10,73": 1,
+   "10,76": 2,
+   "10,78": 1,
+   "10,8": 5,
+   "10,81": 2,
+   "10,82": 1,
+   "10,84": 2,
+   "10,85": 2,
+   "10,86": 1,
+   "10,88": 3,
+   "10,89": 3,
+   "10,91": 2,
+   "10,92": 1,
+   "10,93": 1,
+   "10,94": 1,
+   "10,96": 1,
+   "10,97": 4,
+   "10,98": 2,
+   "10,99": 1,
+   "100": 9,
+   "100%": 2,
+   "100.000": 1,
+   "102,4": 2,
+   "102.372": 1,
+   "107": 2,
+   "109": 2,
+   "11": 111,
+   "11,01": 2,
+   "11,02": 1,
+   "11,03": 1,
+   "11,04": 1,
+   "11,05": 1,
+   "11,08": 3,
+   "11,09": 3,
+   "11,1": 1,
+   "11,12": 1,
+   "11,13": 1,
+   "11,14": 3,
+   "11,16": 1,
+   "11,18": 1,
+   "11,19": 4,
+   "11,2": 1,
+   "11,21": 2,
+   "11,22": 4,
+   "11,24": 1,
+   "11,26": 1,
+   "11,27": 2,
+   "11,29": 2,
+   "11,32": 2,
+   "11,33": 1,
+   "11,34": 2,
+   "11,37": 1,
+   "11,39": 2,
+   "11,4": 1,
+   "11,41": 2,
+   "11,43": 2,
+   "11,44": 1,
+   "11,47": 2,
+   "11,48": 1,
+   "11,49": 1,
+   "11,5": 1,
+   "11,51": 2,
+   "11,52": 2,
+   "11,53": 1,
+   "11,55": 3,
+   "11,56": 5,
+   "11,57": 1,
+   "11,58": 2,
+   "11,59": 1,
+   "11,61": 3,
+   "11,62": 4,
+   "11,63": 3,
+   "11,64": 2,
+   "11,65": 2,
+   "11,66": 2,
+   "11,67": 2,
+   "11,68": 1,
+   "11,69": 3,
+   "11,7": 1,
+   "11,71": 1,
+   "11,72": 4,
+   "11,73": 4,
+   "11,74": 1,
+   "11,75": 4,
+   "11,76": 3,
+   "11,77": 1,
+   "11,78": 2,
+   "11,79": 4,
+   "11,8": 1,
+   "11,81": 2,
+   "11,82": 2,
+   "11,84": 4,
+   "11,85": 1,
+   "11,86": 3,
+   "11,87": 3,
+   "11,88": 2,
+   "11,89": 2,
+   "11,9": 1,
+   "11,91": 1,
+   "11,92": 3,
+   "11,93": 4,
+   "11,94": 3,
+   "11,95": 1,
+   "11,98": 2,
+   "11,99": 3,
+   "113": 3,
+   "119": 2,
+   "12": 49,
+   "12,01": 3,
+   "12,02": 5,
+   "12,03": 3,
+   "12,04": 2,
+   "12,05": 3,
+   "12,06": 3,
+   "12,07": 3,
+   "12,08": 3,
+   "12,1": 2,
+   "12,11": 2,
+   "12,12": 3,
+   "12,13": 1,
+   "12,14": 1,
+   "12,15": 3,
+   "12,16": 1,
+   "12,17": 1,
+   "12,18": 3,
+   "12,19": 2,
+   "12,2": 1,
+   "12,21": 4,
+   "12,22": 1,
+   "12,23": 4,
+   "12,24": 2,
+   "12,25": 7,
+   "12,26": 2,
+   "12,27": 3,
+   "12,29": 1,
+   "12,3": 3,
+   "12,32": 2,
+   "12,33": 3,
+   "12,34": 4,
+   "12,35": 11,
+   "12,36": 5,
+   "12,38": 2,
+   "12,39": 3,
+   "12,4": 2,
+   "12,41": 5,
+   "12,42": 3,
+   "12,43": 4,
+   "12,44": 3,
+   "12,45": 1,
+   "12,46": 4,
+   "12,47": 3,
+   "12,48": 4,
+   "12,49": 1,
+   "12,5": 4,
+   "12,51": 4,
+   "12,52": 5,
+   "12,53": 4,
+   "12,54": 6,
+   "12,55": 3,
+   "12,56": 2,
+   "12,57": 6,
+   "12,58": 2,
+   "12,59": 5,
+   "12,6": 4,
+   "12,61": 6,
+   "12,62": 4,
+   "12,63": 1,
+   "12,64": 2,
+   "12,65": 6,
+   "12,66": 5,
+   "12,67": 5,
+   "12,68": 2,
+   "12,69": 3,
+   "12,7": 13,
+   "12,71": 4,
+   "12,72": 2,
+   "12,73": 5,
+   "12,74": 5,
+   "12,75": 8,
+   "12,76": 7,
+   "12,77": 4,
+   "12,78": 5,
+   "12,79": 4,
+   "12,8": 1,
+   "12,81": 2,
+   "12,82": 3,
+   "12,83": 3,
+   "12,84": 8,
+   "12,85": 5,
+   "12,86": 1,
+   "12,87": 3,
+   "12,88": 2,
+   "12,89": 5,
+   "12,9": 1,
+   "12,91": 2,
+   "12,92": 1,
+   "12,93": 2,
+   "12,94": 5,
+   "12,96": 1,
+   "12,97": 3,
+   "12,98": 1,
+   "12,99": 1,
+   "121": 4,
+   "125.000": 1,
+   "1258": 2,
+   "126": 2,
+   "128.666": 1,
+   "12828": 1,
+   "13": 11,
+   "13,01": 3,
+   "13,02": 1,
+   "13,03": 1,
+   "13,06": 3,
+   "13,07": 2,
+   "13,08": 3,
+   "13,1": 2,
+   "13,11": 1,
+   "13,13": 2,
+   "13,14": 1,
+   "13,15": 7,
+   "13,16": 2,
+   "13,17": 2,
+   "13,18": 1,
+   "13,19": 3,
+   "13,2": 1,
+   "13,21": 1,
+   "13,23": 2,
+   "13,24": 4,
+   "13,25": 2,
+   "13,27": 1,
+   "13,29": 2,
+   "13,3": 1,
+   "13,31": 2,
+   "13,32": 1,
+   "13,35": 2,
+   "13,36": 2,
+   "13,37": 3,
+   "13,38": 3,
+   "13,4": 1,
+   "13,41": 1,
+   "13,42": 7,
+   "13,43": 3,
+   "13,44": 5,
+   "13,45": 2,
+   "13,46": 2,
+   "13,47": 4,
+   "13,48": 2,
+   "13,49": 1,
+   "13,5": 3,
+   "13,51": 2,
+   "13,52": 2,
+   "13,53": 1,
+   "13,54": 3,
+   "13,55": 3,
+   "13,56": 2,
+   "13,57": 1,
+   "13,58": 2,
+   "13,59": 3,
+   "13,6": 1,
+   "13,61": 3,
+   "13,62": 2,
+   "13,63": 1,
+   "13,64": 1,
+   "13,66": 3,
+   "13,67": 3,
+   "13,68": 4,
+   "13,7": 1,
+   "13,71": 3,
+   "13,72": 3,
+   "13,73": 4,
+   "13,74": 2,
+   "13,75": 3,
+   "13,76": 3,
+   "13,77": 2,
+   "13,78": 2,
+   "13,79": 2,
+   "13,81": 2,
+   "13,82": 3,
+   "13,83": 1,
+   "13,84": 4,
+   "13,85": 2,
+   "13,86": 1,
+   "13,87": 2,
+   "13,88": 3,
+   "13,89": 2,
+   "13,9": 2,
+   "13,91": 2,
+   "13,92": 4,
+   "13,93": 3,
+   "13,95": 1,
+   "13,97": 1,
+   "13,98": 4,
+   "1309": 7,
+   "1310": 6,
+   "133": 4,
+   "133.000": 1,
+   "139": 3,
+   "14": 11,
+   "14,01": 2,
+   "14,02": 3,
+   "14,03": 4,
+   "14,04": 1,
+   "14,05": 2,
+   "14,06": 8,
+   "14,07": 3,
+   "14,08": 2,
+   "14,09": 2,
+   "14,1": 4,
+   "14,11": 4,
+   "14,12": 3,
+   "14,13": 1,
+   "14,14": 6,
+   "14,15": 1,
+   "14,16": 1,
+   "14,17": 3,
+   "14,18": 5,
+   "14,19": 2,
+   "14,2": 2,
+   "14,21": 2,
+   "14,22": 1,
+   "14,23": 5,
+   "14,24": 1,
+   "14,25": 3,
+   "14,26": 1,
+   "14,27": 5,
+   "14,28": 3,
+   "14,29": 3,
+   "14,3": 4,
+   "14,31": 5,
+   "14,32": 1,
+   "14,33": 1,
+   "14,34": 2,
+   "14,35": 1,
+   "14,36": 1,
+   "14,37": 3,
+   "14,38": 4,
+   "14,39": 4,
+   "14,4": 4,
+   "14,41": 4,
+   "14,42": 1,
+   "14,43": 6,
+   "14,44": 5,
+   "14,45": 6,
+   "14,46": 2,
+   "14,48": 2,
+   "14,49": 3,
+   "14,5": 3,
+   "14,51": 13,
+   "14,52": 2,
+   "14,53": 1,
+   "14,54": 5,
+   "14,55": 4,
+   "14,56": 1,
+   "14,57": 3,
+   "14,58": 3,
+   "14,59": 3,
+   "14,6": 3,
+   "14,61": 2,
+   "14,63": 2,
+   "14,65": 3,
+   "14,66": 5,
+   "14,67": 1,
+   "14,68": 4,
+   "14,69": 2,
+   "14,7": 4,
+   "14,71": 4,
+   "14,72": 5,
+   "14,73": 7,
+   "14,74": 4,
+   "14,75": 1,
+   "14,76": 3,
+   "14,77": 5,
+   "14,78": 3,
+   "14,79": 3,
+   "14,8": 4,
+   "14,81": 1,
+   "14,82": 6,
+   "14,83": 4,
+   "14,84": 4,
+   "14,85": 3,
+   "14,87": 1,
+   "14,88": 8,
+   "14,89": 4,
+   "14,9": 3,
+   "14,91": 5,
+   "14,92": 4,
+   "14,93": 2,
+   "14,95": 2,
+   "14,96": 5,
+   "14,97": 5,
+   "14,98": 5,
+   "14,99": 3,
+   "1407": 2,
+   "15": 24,
+   "15,01": 4,
+   "15,02": 1,
+   "15,04": 5,
+   "15,05": 1,
+   "15,06": 2,
+   "15,07": 1,
+   "15,08": 2,
+   "15,09": 2,
+   "15,1": 3,
+   "15,11": 1,
+   "15,12": 1,
+   "15,13": 1,
+   "15,14": 3,
+   "15,15": 3,
+   "15,16": 3,
+   "15,17": 1,
+   "15,18": 2,
+   "15,19": 1,
+   "15,2": 1,
+   "15,21": 2,
+   "15,22": 1,
+   "15,24": 1,
+   "15,25": 2,
+   "15,26": 2,
+   "15,27": 1,
+   "15,28": 4,
+   "15,29": 4,
+   "15,31": 3,
+   "15,33": 1,
+   "15,35": 1,
+   "15,37": 4,
+   "15,38": 4,
+   "15,39": 1,
+   "15,4": 1,
+   "15,41": 1,
+   "15,42": 11,
+   "15,43": 2,
+   "15,44": 1,
+   "15,45": 2,
+   "15,46": 3,
+   "15,47": 1,
+   "15,48": 1,
+   "15,49": 1,
+   "15,5": 1,
+   "15,51": 1,
+   "15,52": 2,
+   "15,53": 1,
+   "15,54": 1,
+   "15,55": 3,
+   "15,57": 1,
+   "15,58": 2,
+   "15,59": 2,
+   "15,6": 2,
+   "15,61": 2,
+   "15,63": 3,
+   "15,64": 1,
+   "15,65": 1,
+   "15,66": 2,
+   "15,67": 2,
+   "15,69": 2,
+   "15,7": 2,
+   "15,72": 1,
+   "15,74": 2,
+   "15,76": 4,
+   "15,77": 2,
+   "15,78": 1,
+   "15,79": 1,
+   "15,8": 2,
+   "15,81": 1,
+   "15,82": 1,
+   "15,83": 1,
+   "15,84": 3,
+   "15,86": 1,
+   "15,87": 4,
+   "15,88": 5,
+   "15,89": 1,
+   "15,9": 2,
+   "15,93": 1,
+   "15,96": 1,
+   "15,98": 1,
+   "15,99": 1,
+   "15.000": 1,
+   "150": 1,
+   "1504": 3,
+   "151": 1,
+   "1514": 5,
+   "1578": 3,
+   "16": 18,
+   "16,01": 2,
+   "16,02": 1,
+   "16,03": 2,
+   "16,04": 3,
+   "16,05": 2,
+   "16,08": 1,
+   "16,09": 1,
+   "16,1": 5,
+   "16,12": 2,
+   "16,13": 4,
+   "16,14": 1,
+   "16,15": 2,
+   "16,16": 1,
+   "16,18": 3,
+   "16,2": 1,
+   "16,21": 1,
+   "16,24": 2,
+   "16,25": 4,
+   "16,26": 3,
+   "16,27": 3,
+   "16,28": 2,
+   "16,29": 4,
+   "16,3": 3,
+   "16,31": 1,
+   "16,33": 6,
+   "16,35": 2,
+   "16,36": 1,
+   "16,37": 2,
+   "16,38": 5,
+   "16,4": 3,
+   "16,41": 2,
+   "16,42": 4,
+   "16,43": 4,
+   "16,44": 2,
+   "16,45": 4,
+   "16,47": 4,
+   "16,48": 3,
+   "16,49": 2,
+   "16,51": 1,
+   "16,52": 1,
+   "16,54": 1,
+   "16,55": 2,
+   "16,56": 3,
+   "16,57": 4,
+   "16,58": 1,
+   "16,59": 1,
+   "16,6": 2,
+   "16,63": 2,
+   "16,67": 3,
+   "16,69": 1,
+   "16,7": 2,
+   "16,71": 1,
+   "16,72": 2,
+   "16,73": 3,
+   "16,74": 1,
+   "16,75": 1,
+   "16,76": 1,
+   "16,77": 2,
+   "16,78": 6,
+   "16,81": 2,
+   "16,82": 2,
+   "16,83": 1,
+   "16,85": 1,
+   "16,87": 1,
+   "16,88": 1,
+   "16,9": 3,
+   "16,91": 1,
+   "16,92": 1,
+   "16,93": 2,
+   "16,94": 2,
+   "16,95": 1,
+   "16,96": 2,
+   "16,99": 2,
+   "1686": 1,
+   "17": 14,
+   "17,03": 2,
+   "17,04": 3,
+   "17,05": 2,
+   "17,07": 1,
+   "17,08": 2,
+   "17,11": 1,
+   "17,12": 3,
+   "17,13": 1,
+   "17,16": 3,
+   "17,17": 1,
+   "17,2": 1,
+   "17,21": 1,
+   "17,22": 1,
+   "17,23": 2,
+   "17,24": 9,
+   "17,27": 1,
+   "17,28": 1,
+   "17,29": 3,
+   "17,3": 2,
+   "17,33": 1,
+   "17,34": 1,
+   "17,36": 3,
+   "17,38": 1,
+   "17,4": 2,
+   "17,41": 1,
+   "17,42": 3,
+   "17,43": 1,
+   "17,44": 2,
+   "17,45": 2,
+   "17,46": 3,
+   "17,47": 4,
+   "17,48": 2,
+   "17,49": 2,
+   "17,5": 3,
+   "17,51": 1,
+   "17,52": 3,
+   "17,53": 2,
+   "17,54": 2,
+   "17,55": 3,
+   "17,56": 2,
+   "17,57": 1,
+   "17,58": 8,
+   "17,59": 3,
+   "17,6": 2,
+   "17,61": 3,
+   "17,62": 4,
+   "17,63": 3,
+   "17,65": 2,
+   "17,66": 3,
+   "17,67": 2,
+   "17,68": 1,
+   "17,69": 13,
+   "17,7": 6,
+   "17,71": 5,
+   "17,72": 1,
+   "17,73": 1,
+   "17,75": 3,
+   "17,77": 2,
+   "17,78": 1,
+   "17,79": 2,
+   "17,8": 1,
+   "17,81": 2,
+   "17,82": 2,
+   "17,83": 1,
+   "17,84": 3,
+   "17,85": 1,
+   "17,86": 2,
+   "17,87": 3,
+   "17,88": 2,
+   "17,89": 3,
+   "17,9": 1,
+   "17,91": 4,
+   "17,92": 1,
+   "17,93": 4,
+   "17,94": 7,
+   "17,95": 2,
+   "17,96": 1,
+   "17,97": 4,
+   "17,98": 3,
+   "17,99": 5,
+   "1701.13": 2,
+   "1701.14": 2,
+   "1701.91": 2,
+   "1701.99": 2,
+   "1702.90.91": 1,
+   "1708": 3,
+   "18": 14,
+   "18,0": 1,
+   "18,01": 1,
+   "18,02": 1,
+   "18,03": 2,
+   "18,04": 3,
+   "18,05": 3,
+   "18,06": 1,
+   "18,07": 5,
+   "18,08": 4,
+   "18,09": 4,
+   "18,1": 7,
+   "18,11": 2,
+   "18,12": 4,
+   "18,13": 3,
+   "18,14": 9,
+   "18,15": 7,
+   "18,16": 7,
+   "18,17": 4,
+   "18,18": 3,
+   "18,19": 5,
+   "18,2": 4,
+   "18,21": 2,
+   "18,22": 10,
+   "18,23": 4,
+   "18,24": 3,
+   "18,25": 2,
+   "18,26": 2,
+   "18,27": 2,
+   "18,28": 3,
+   "18,29": 2,
+   "18,3": 7,
+   "18,31": 3,
+   "18,32": 2,
+   "18,33": 3,
+   "18,34": 5,
+   "18,35": 5,
+   "18,36": 1,
+   "18,37": 1,
+   "18,38": 3,
+   "18,39": 3,
+   "18,4": 4,
+   "18,41": 6,
+   "18,42": 3,
+   "18,43": 1,
+   "18,44": 2,
+   "18,45": 1,
+   "18,46": 2,
+   "18,47": 7,
+   "18,48": 6,
+   "18,49": 3,
+   "18,5": 1,
+   "18,52": 1,
+   "18,53": 2,
+   "18,54": 3,
+   "18,55": 2,
+   "18,56": 5,
+   "18,57": 1,
+   "18,58": 1,
+   "18,59": 1,
+   "18,6": 8,
+   "18,6%": 1,
+   "18,61": 2,
+   "18,62": 4,
+   "18,63": 2,
+   "18,64": 2,
+   "18,65": 2,
+   "18,66": 5,
+   "18,67": 3,
+   "18,68": 8,
+   "18,69": 3,
+   "18,7": 2,
+   "18,71": 2,
+   "18,73": 6,
+   "18,74": 3,
+   "18,75": 2,
+   "18,77": 3,
+   "18,78": 5,
+   "18,79": 2,
+   "18,81": 2,
+   "18,83": 2,
+   "18,84": 3,
+   "18,85": 2,
+   "18,86": 5,
+   "18,87": 3,
+   "18,88": 1,
+   "18,89": 1,
+   "18,9": 2,
+   "18,91": 1,
+   "18,92": 1,
+   "18,93": 3,
+   "18,94": 7,
+   "18,95": 1,
+   "18,96": 4,
+   "18,97": 5,
+   "18,98": 4,
+   "18,99": 2,
+   "185": 2,
+   "19": 12,
+   "19,0": 1,
+   "19,01": 2,
+   "19,02": 3,
+   "19,04": 1,
+   "19,05": 10,
+   "19,06": 2,
+   "19,07": 2,
+   "19,08": 1,
+   "19,09": 2,
+   "19,1": 9,
+   "19,11": 3,
+   "19,12": 1,
+   "19,13": 3,
+   "19,14": 1,
+   "19,15": 2,
+   "19,16": 2,
+   "19,17": 3,
+   "19,18": 2,
+   "19,19": 2,
+   "19,2": 3,
+   "19,21": 1,
+   "19,22": 4,
+   "19,23": 1,
+   "19,24": 9,
+   "19,25": 4,
+   "19,26": 6,
+   "19,27": 2,
+   "19,28": 2,
+   "19,29": 3,
+   "19,3": 1,
+   "19,31": 1,
+   "19,32": 1,
+   "19,33": 3,
+   "19,34": 3,
+   "19,35": 8,
+   "19,36": 4,
+   "19,37": 3,
+   "19,38": 5,
+   "19,39": 2,
+   "19,4": 4,
+   "19,41": 3,
+   "19,42": 1,
+   "19,43": 3,
+   "19,44": 1,
+   "19,45": 2,
+   "19,47": 5,
+   "19,48": 7,
+   "19,49": 6,
+   "19,5": 12,
+   "19,51": 4,
+   "19,52": 2,
+   "19,53": 1,
+   "19,54": 7,
+   "19,55": 2,
+   "19,56": 1,
+   "19,57": 1,
+   "19,58": 4,
+   "19,59": 8,
+   "19,6": 4,
+   "19,61": 3,
+   "19,62": 6,
+   "19,63": 3,
+   "19,64": 3,
+   "19,65": 5,
+   "19,66": 3,
+   "19,67": 1,
+   "19,68": 5,
+   "19,69": 4,
+   "19,7": 3,
+   "19,71": 2,
+   "19,72": 2,
+   "19,73": 5,
+   "19,74": 3,
+   "19,75": 1,
+   "19,76": 5,
+   "19,77": 3,
+   "19,79": 1,
+   "19,8": 3,
+   "19,81": 1,
+   "19,82": 2,
+   "19,83": 3,
+   "19,84": 4,
+   "19,85": 1,
+   "19,86": 2,
+   "19,87": 2,
+   "19,88": 1,
+   "19,89": 1,
+   "19,9": 2,
+   "19,91": 1,
+   "19,92": 1,
+   "19,93": 3,
+   "19,94": 1,
+   "19,95": 3,
+   "19,96": 3,
+   "19,97": 1,
+   "19,98": 2,
+   "19,99": 3,
+   "192.660": 3,
+   "1989": 3,
+   "2": 17,
+   "2,2": 1,
+   "2,2%": 1,
+   "2,49": 4,
+   "2,5%": 1,
+   "2.1": 3,
+   "2.2": 3,
+   "2.3": 1,
+   "2.4": 1,
+   "20": 12,
+   "20%": 4,
+   "20,01": 1,
+   "20,02": 2,
+   "20,03": 1,
+   "20,04": 2,
+   "20,05": 1,
+   "20,06": 2,
+   "20,07": 1,
+   "20,09": 1,
+   "20,1": 1,
+   "20,11": 2,
+   "20,12": 2,
+   "20,13": 3,
+   "20,14": 3,
+   "20,15": 2,
+   "20,16": 2,
+   "20,17": 2,
+   "20,18": 3,
+   "20,2": 1,
+   "20,22": 2,
+   "20,23": 1,
+   "20,24": 3,
+   "20,25": 2,
+   "20,26": 1,
+   "20,27": 1,
+   "20,29": 4,
+   "20,3": 1,
+   "20,31": 4,
+   "20,32": 1,
+   "20,33": 2,
+   "20,34": 1,
+   "20,36": 2,
+   "20,41": 10,
+   "20,42": 4,
+   "20,45": 4,
+   "20,47": 1,
+   "20,48": 3,
+   "20,5": 1,
+   "20,51": 1,
+   "20,52": 4,
+   "20,53": 2,
+   "20,55": 1,
+   "20,56": 1,
+   "20,57": 3,
+   "20,58": 3,
+   "20,6": 2,
+   "20,61": 1,
+   "20,62": 1,
+   "20,64": 2,
+   "20,65": 1,
+   "20,66": 1,
+   "20,67": 1,
+   "20,68": 3,
+   "20,69": 1,
+   "20,7%": 1,
+   "20,71": 1,
+   "20,72": 2,
+   "20,73": 3,
+   "20,75": 2,
+   "20,76": 3,
+   "20,78": 1,
+   "20,8": 3,
+   "20,82": 3,
+   "20,83": 2,
+   "20,84": 4,
+   "20,85": 6,
+   "20,87": 3,
+   "20,88": 1,
+   "20,89": 4,
+   "20,9": 1,
+   "20,92": 2,
+   "20,93": 1,
+   "20,96": 1,
+   "20,98": 2,
+   "20.000": 4,
+   "200": 2,
+   "200.000": 1,
+   "2010": 33,
+   "2011": 24,
+   "2012": 24,
+   "2013": 24,
+   "2014": 24,
+   "2015": 24,
+   "2016": 31,
+   "2017": 504,
+   "2018": 505,
+   "2019": 505,
+   "202": 1,
+   "2020": 513,
+   "2021": 521,
+   "2022": 526,
+   "2023": 516,
+   "2024": 525,
+   "2025": 547,
+   "2026": 681,
+   "2027": 7,
+   "2028": 5,
+   "2029": 3,
+   "203": 3,
+   "2030": 2,
+   "2031": 9,
+   "21": 14,
+   "21,02": 1,
+   "21,04": 1,
+   "21,05": 1,
+   "21,07": 1,
+   "21,08": 2,
+   "21,09": 2,
+   "21,11": 4,
+   "21,13": 2,
+   "21,14": 1,
+   "21,15": 3,
+   "21,16": 2,
+   "21,17": 1,
+   "21,18": 1,
+   "21,2": 3,
+   "21,21": 1,
+   "21,24": 1,
+   "21,25": 1,
+   "21,26": 1,
+   "21,28": 3,
+   "21,29": 1,
+   "21,31": 3,
+   "21,32": 1,
+   "21,33": 1,
+   "21,35": 1,
+   "21,36": 2,
+   "21,37": 2,
+   "21,38": 2,
+   "21,41": 2,
+   "21,43": 1,
+   "21,45": 3,
+   "21,46": 2,
+   "21,49": 1,
+   "21,5": 1,
+   "21,56": 1,
+   "21,57": 2,
+   "21,58": 3,
+   "21,59": 1,
+   "21,61": 1,
+   "21,64": 1,
+   "21,65": 1,
+   "21,66": 1,
+   "21,69": 1,
+   "21,7": 1,
+   "21,73": 1,
+   "21,74": 1,
+   "21,76": 3,
+   "21,77": 4,
+   "21,81": 1,
+   "21,82": 1,
+   "21,83": 1,
+   "21,85": 1,
+   "21,89": 1,
+   "21,9": 1,
+   "21,93": 3,
+   "21,95": 2,
+   "21,96": 2,
+   "21,97": 1,
+   "21,99": 2,
+   "2171": 3,
+   "22": 9,
+   "22,02": 1,
+   "22,03": 1,
+   "22,04": 1,
+   "22,06": 1,
+   "22,07": 2,
+   "22,08": 2,
+   "22,09": 1,
+   "22,12": 1,
+   "22,14": 1,
+   "22,16": 3,
+   "22,18": 2,
+   "22,19": 1,
+   "22,2": 3,
+   "22,22": 2,
+   "22,23": 1,
+   "22,24": 1,
+   "22,25": 1,
+   "22,32": 1,
+   "22,34": 1,
+   "22,35": 1,
+   "22,36": 1,
+   "22,39": 2,
+   "22,4": 1,
+   "22,47": 2,
+   "22,49": 1,
+   "22,5%": 1,
+   "22,52": 2,
+   "22,55": 2,
+   "22,57": 1,
+   "22,58": 1,
+   "22,59": 1,
+   "22,62": 1,
+   "22,66": 1,
+   "22,67": 1,
+   "22,68": 4,
+   "22,72": 1,
+   "22,74": 1,
+   "22,75": 1,
+   "22,77": 1,
+   "22,79": 1,
+   "22,82": 2,
+   "22,83": 1,
+   "22,89": 1,
+   "22,95": 1,
+   "22,97": 1,
+   "225": 4,
+   "229,6": 3,
+   "229.588": 1,
+   "23": 17,
+   "23,01": 1,
+   "23,03": 2,
+   "23,04": 1,
+   "23,08": 1,
+   "23,12": 1,
+   "23,13": 1,
+   "23,15": 1,
+   "23,24": 1,
+   "23,25": 1,
+   "23,3": 1,
+   "23,31": 1,
+   "23,32": 1,
+   "23,36": 1,
+   "23,37": 1,
+   "23,4": 2,
+   "23,42": 1,
+   "23,44": 1,
+   "23,45": 1,
+   "23,5": 1,
+   "23,53": 5,
+   "23,56": 4,
+   "23,57": 1,
+   "23,59": 2,
+   "23,61": 1,
+   "23,69": 1,
+   "23,71": 1,
+   "23,72": 1,
+   "23,74": 1,
+   "23,75": 1,
+   "23,76": 1,
+   "23,77": 2,
+   "23,8": 1,
+   "23,84": 1,
+   "23,85": 1,
+   "23,86": 1,
+   "23,88": 1,
+   "23,89": 1,
+   "23,91": 2,
+   "23,92": 1,
+   "23,95": 1,
+   "23,98": 1,
+   "231,9": 2,
+   "24": 9,
+   "24,01": 2,
+   "24,02": 2,
+   "24,04": 5,
+   "24,05": 2,
+   "24,1": 1,
+   "24,11": 1,
+   "24,13": 1,
+   "24,18": 1,
+   "24,19": 1,
+   "24,2": 1,
+   "24,21": 1,
+   "24,29": 1,
+   "24,32": 1,
+   "24,33": 1,
+   "24,37": 2,
+   "24,39": 2,
+   "24,4": 1,
+   "24,43": 1,
+   "24,44": 1,
+   "24,46": 1,
+   "24,49": 3,
+   "24,5": 1,
+   "24,54": 1,
+   "24,58": 1,
+   "24,67": 1,
+   "24,69": 1,
+   "24,73": 1,
+   "24,83": 3,
+   "24,88": 1,
+   "24,92": 1,
+   "24,93": 1,
+   "24,96": 1,
+   "241,5": 2,
+   "241.504": 1,
+   "25": 25,
+   "25%": 8,
+   "25,01": 1,
+   "25,06": 2,
+   "25,09": 1,
+   "25,14": 1,
+   "25,16": 1,
+   "25,17": 1,
+   "25,25": 1,
+   "25,33": 1,
+   "25,34": 1,
+   "25,37": 1,
+   "25,38": 1,
+   "25,4": 4,
+   "25,45": 1,
+   "25,47": 1,
+   "25,48": 1,
+   "25,49": 1,
+   "25,52": 1,
+   "25,54": 1,
+   "25,57": 1,
+   "25,61": 1,
+   "25,67": 1,
+   "25,73%": 2,
+   "25,78": 1,
+   "25,81": 3,
+   "25,84": 1,
+   "25,85": 2,
+   "25,88": 1,
+   "25,91": 2,
+   "25,93": 1,
+   "25,99": 1,
+   "2515": 2,
+   "252": 2,
+   "26": 24,
+   "26,02": 2,
+   "26,04": 1,
+   "26,07": 1,
+   "26,09": 1,
+   "26,13": 1,
+   "26,16": 1,
+   "26,19": 1,
+   "26,22": 3,
+   "26,27": 1,
+   "26,29": 1,
+   "26,3": 1,
+   "26,31": 4,
+   "26,32": 1,
+   "26,35": 2,
+   "26,4": 2,
+   "26,43": 1,
+   "26,51": 1,
+   "26,54": 1,
+   "26,65": 2,
+   "26,66": 1,
+   "26,68": 1,
+   "26,73": 1,
+   "26,74": 1,
+   "26,75": 1,
+   "26,76": 1,
+   "26,79": 1,
+   "26,83": 1,
+   "26,85": 1,
+   "26,86": 1,
+   "26,91": 1,
+   "26,93": 1,
+   "26,97": 1,
+   "26,98": 2,
+   "26,99": 3,
+   "2679": 1,
+   "27": 25,
+   "27,03": 1,
+   "27,04": 1,
+   "27,05": 2,
+   "27,09": 1,
+   "27,11": 1,
+   "27,15": 1,
+   "27,18": 3,
+   "27,19": 1,
+   "27,2": 1,
+   "27,21": 1,
+   "27,22": 2,
+   "27,29": 2,
+   "27,34": 1,
+   "27,44": 1,
+   "27,48": 3,
+   "27,49": 1,
+   "27,51": 1,
+   "27,53": 1,
+   "27,56": 1,
+   "27,59": 1,
+   "27,63": 1,
+   "27,67": 1,
+   "27,71": 1,
+   "27,75": 1,
+   "27,77": 1,
+   "27,78": 1,
+   "27,95": 1,
+   "274": 4,
+   "28": 10,
+   "28,12": 2,
+   "29": 8,
+   "29,48": 2,
+   "2961": 3,
+   "3": 46,
+   "3,0": 1,
+   "3,2": 2,
+   "3,3": 1,
+   "3.1": 3,
+   "3.2": 3,
+   "3.3": 1,
+   "3.4": 1,
+   "3.5": 1,
+   "3.6": 1,
+   "30": 15,
+   "30,38": 2,
+   "30,38%": 4,
+   "300": 1,
+   "32,75%": 6,
+   "33%": 1,
+   "33,88%": 1,
+   "342": 1,
+   "35,38": 1,
+   "35,38%": 2,
+   "360": 2,
+   "37,75%": 2,
+   "38": 3,
+   "4": 20,
+   "4,65%": 8,
+   "40": 2,
+   "40%": 8,
+   "400": 1,
+   "42,99%": 6,
+   "426": 2,
+   "47,64%": 10,
+   "477": 3,
+   "48,88%": 1,
+   "5": 40,
+   "5%": 19,
+   "50": 1,
+   "50%": 1,
+   "52,64%": 4,
+   "54%": 2,
+   "55%": 1,
+   "6": 1,
+   "6,74": 1,
+   "60": 1,
+   "60,7": 1,
+   "64": 4,
+   "66": 7,
+   "7": 5,
+   "70%": 1,
+   "73,3": 3,
+   "75": 4,
+   "75%": 1,
+   "75,2%": 1,
+   "75.000": 1,
+   "753": 2,
+   "8": 20,
+   "8%": 5,
+   "8,0%": 1,
+   "80": 2,
+   "80%": 7,
+   "82": 3,
+   "820": 1,
+   "83": 1,
+   "84%": 1,
+   "85%": 8,
+   "86": 1,
+   "89,9%": 1,
+   "9": 5,
+   "9,21": 1,
+   "9,34": 1,
+   "9,73": 1,
+   "9,75": 1,
+   "9,76": 1,
+   "9,83": 1,
+   "9,84": 1,
+   "9,9": 1,
+   "924": 3,
+   "96%": 2,
+   "96,5%": 1
+  }
+ },
+ "errors": [
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+  "http 404: /Sugar/journal.json?t=1797213600515",
+  "pageerror: e.target.closest is not a function"
+ ],
+ "subtabs_visited": [
+  "mt1 :: Tổng quan ngành > 00Bản đồ ngànhChuỗi giá trị · doanh nghiệp",
+  "mt1 :: Tổng quan ngành > 01Triển vọngBa biến quyết định các quý tới",
+  "mt2 :: Bức tranh ngành > 01Toàn ngành",
+  "mt2 :: Bức tranh ngành > 02Thị trường thế giới",
+  "mt2 :: Bức tranh ngành > 03Việt Nam",
+  "mt2 :: Bức tranh ngành > 04Chính sách",
+  "mt2 :: Bức tranh ngành > 04Chính sách > 1. Phòng vệ thương mại",
+  "mt2 :: Bức tranh ngành > 04Chính sách > 2. Thuế nhập khẩu & hạn ngạch",
+  "mt2 :: Bức tranh ngành > 04Chính sách > 3. Cầu & chất tạo ngọt thay thế",
+  "mt14 :: Tài chính ngành > 01Tài chính ngành",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Biên gộp",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Biên ròng",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Doanh thu",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Lãi gộp",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Lãi ròng",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > ROE (TTM)",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Ngày tồn kho",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Nợ vay ròng/EBITDA",
+  "mt14 :: Tài chính ngành > 03Định giá",
+  "mt14 :: Tài chính ngành > 04Sức mạnh giá"
+ ],
+ "clicked": [
+  "mt1 :: [tab] Tổng quan ngành > 00Bản đồ ngànhChuỗi giá trị · doanh nghiệp",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhChuỗi giá trị · doanh nghiệp > 1Phát triển vùng nguyên liệu mía",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhChuỗi giá trị · doanh nghiệp > 2Ép mía và sản xuất đường",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhChuỗi giá trị · doanh nghiệp > 3Tinh luyện đường",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhChuỗi giá trị · doanh nghiệp > 4Sản xuất, kinh doanh đường thành phẩm",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhChuỗi giá trị · doanh nghiệp > 5Điện sinh khối và phụ phẩm",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhChuỗi giá trị · doanh nghiệp > 6Thương mại, nhập khẩu, phân phối",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhChuỗi giá trị · doanh nghiệp > 7Xuất khẩu",
+  "mt1 :: [tab] Tổng quan ngành > 01Triển vọngBa biến quyết định các quý tới",
+  "mt1 :: [btn] Tổng quan ngành > 01Triển vọngBa biến quyết định các quý tới > Gọn",
+  "mt1 :: [btn] Tổng quan ngành > 01Triển vọngBa biến quyết định các quý tới > Gọn > Đầy đủ",
+  "mt2 :: [tab] Bức tranh ngành > 01Toàn ngành",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn ngành > 3",
+  "mt2 :: [select] Bức tranh ngành > 01Toàn ngành > 3 > Futures No.11 · ngàyWorld Bank = wb",
+  "mt2 :: [select] Bức tranh ngành > 01Toàn ngành > 3 > NgàyTuầnThángNăm = week",
+  "mt2 :: [select] Bức tranh ngành > 01Toàn ngành > 3 > NgàyTuầnThángNăm = month",
+  "mt2 :: [select] Bức tranh ngành > 01Toàn ngành > 3 > NgàyTuầnThángNăm = year",
+  "mt2 :: [select] Bức tranh ngành > 01Toàn ngành > 3 > 3 tháng1 năm3 năm5 nămToàn bộT = 365",
+  "mt2 :: [select] Bức tranh ngành > 01Toàn ngành > 3 > 3 tháng1 năm3 năm5 nămToàn bộT = 1095",
+  "mt2 :: [select] Bức tranh ngành > 01Toàn ngành > 3 > 3 tháng1 năm3 năm5 nămToàn bộT = 1826",
+  "mt2 :: [select] Bức tranh ngành > 01Toàn ngành > 3 > 3 tháng1 năm3 năm5 nămToàn bộT = all",
+  "mt2 :: [select] Bức tranh ngành > 01Toàn ngành > 3 > 3 tháng1 năm3 năm5 nămToàn bộT = custom",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn ngành > 5",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn ngành > 8",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn ngành > 10",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn ngành > Tất cả",
+  "mt2 :: [tab] Bức tranh ngành > 02Thị trường thế giới",
+  "mt2 :: [select] Bức tranh ngành > 02Thị trường thế giới > Futures No.11 · ngàyWorld Bank = wb",
+  "mt2 :: [select] Bức tranh ngành > 02Thị trường thế giới > NgàyTuầnThángNăm = week",
+  "mt2 :: [select] Bức tranh ngành > 02Thị trường thế giới > NgàyTuầnThángNăm = month",
+  "mt2 :: [select] Bức tranh ngành > 02Thị trường thế giới > NgàyTuầnThángNăm = year",
+  "mt2 :: [select] Bức tranh ngành > 02Thị trường thế giới > 3 tháng1 năm3 năm5 nămToàn bộT = 365",
+  "mt2 :: [select] Bức tranh ngành > 02Thị trường thế giới > 3 tháng1 năm3 năm5 nămToàn bộT = 1095",
+  "mt2 :: [select] Bức tranh ngành > 02Thị trường thế giới > 3 tháng1 năm3 năm5 nămToàn bộT = 1826",
+  "mt2 :: [select] Bức tranh ngành > 02Thị trường thế giới > 3 tháng1 năm3 năm5 nămToàn bộT = all",
+  "mt2 :: [select] Bức tranh ngành > 02Thị trường thế giới > 3 tháng1 năm3 năm5 nămToàn bộT = custom",
+  "mt2 :: [tab] Bức tranh ngành > 03Việt Nam",
+  "mt2 :: [tab] Bức tranh ngành > 04Chính sách",
+  "mt2 :: [tab] Bức tranh ngành > 04Chính sách > 1. Phòng vệ thương mại",
+  "mt2 :: [tab] Bức tranh ngành > 04Chính sách > 2. Thuế nhập khẩu & hạn ngạch",
+  "mt2 :: [tab] Bức tranh ngành > 04Chính sách > 3. Cầu & chất tạo ngọt thay thế",
+  "mt14 :: [tab] Tài chính ngành > 01Tài chính ngành",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Biên gộp",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Biên ròng",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Doanh thu",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Lãi gộp",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Lãi ròng",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > ROE (TTM)",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Ngày tồn kho",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Nợ vay ròng/EBITDA",
+  "mt14 :: [tab] Tài chính ngành > 03Định giá",
+  "mt14 :: [tab] Tài chính ngành > 04Sức mạnh giá"
+ ],
+ "screenshots": [
+  "001_mt1_Tong-quan-nganh-mac-dinh.png",
+  "002_mt1_Tong-quan-nganh-00Ban-do-nganhChuoi-gia-tri-doanh-nghiep.png",
+  "003_mt1_Tong-quan-nganh-01Trien-vongBa-bien-quyet-dinh-cac-quy-toi.png",
+  "004_mt2_Buc-tranh-nganh-mac-dinh.png",
+  "005_mt2_Buc-tranh-nganh-01Toan-nganh.png",
+  "006_mt2_Buc-tranh-nganh-02Thi-truong-the-gioi.png",
+  "007_mt2_Buc-tranh-nganh-03Viet-Nam.png",
+  "008_mt2_Buc-tranh-nganh-04Chinh-sach.png",
+  "009_mt2_Buc-tranh-nganh-04Chinh-sach-1-Phong-ve-thuong-mai.png",
+  "010_mt2_Buc-tranh-nganh-04Chinh-sach-2-Thue-nhap-khau-han-ngach.png",
+  "011_mt2_Buc-tranh-nganh-04Chinh-sach-3-Cau-chat-tao-ngot-thay-the.png",
+  "012_mt14_Tai-chinh-nganh-mac-dinh.png",
+  "013_mt14_Tai-chinh-nganh-01Tai-chinh-nganh.png",
+  "014_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet.png",
+  "015_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-Bien-gop.png",
+  "016_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-Bien-rong.png",
+  "017_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-Doanh-thu.png",
+  "018_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-Lai-gop.png",
+  "019_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-Lai-rong.png",
+  "020_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-ROE-TTM.png",
+  "021_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-Ngay-ton-kho.png",
+  "022_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-No-vay-rong-EBITDA.png",
+  "023_mt14_Tai-chinh-nganh-03Dinh-gia.png",
+  "024_mt14_Tai-chinh-nganh-04Suc-manh-gia.png",
+  "025_mt15_Chu-ky-nganh-mac-dinh.png",
+  "026_mt7_Chu-de-nong-mac-dinh.png",
+  "027_mtj_Nhat-ky-chuyen-vien-mac-dinh.png"
+ ],
+ "stats": {
+  "seconds": 87.7,
+  "clicks": 53,
+  "truncated": false,
+  "charts": 119,
+  "by_kind": {
+   "chartjs": 96,
+   "svg": 16,
+   "canvas": 7
+  },
+  "chart_states": 164,
+  "datasets_unique": 314,
+  "tables": 23,
+  "ids": 287,
+  "subs": 9,
+  "routes": 16,
+  "hrefs": 16,
+  "text_number_tokens": 20111,
+  "errors": 4
+ }
+}

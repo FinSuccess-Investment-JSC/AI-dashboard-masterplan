@@ -1,0 +1,6 @@
+=== Ca-tra  BEFORE 0f69b37ce charts=143 tables=29 ds=458  |  AFTER 0f69b37ce charts=143 tables=29 ds=458
+  [FAIL] chart_data_changed: 1
+      - mt2|policy>sf-mt2-iuu|chartjs|#0 [Thẻ vàng IUU của EC: thời gian chịu thẻ và các đợt thanh tra (năm)i] :: dataset khac: 'Thời gian chịu thẻ vàng' n=2 nulls=0
+  [FAIL] dataset_hash_missing: 1
+      - f1828082a3962207 mt2|policy>sf-mt2-iuu|chartjs|#0 :: 'Thời gian chịu thẻ vàng' n=2
+  RESULT: FAIL

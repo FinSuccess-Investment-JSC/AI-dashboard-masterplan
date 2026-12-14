@@ -1,0 +1,6 @@
+Duoc/app/sector-present-config.js (added): so bi xoa=0 them=61 | ordinal xoa=0 them=85
+Duoc/app/sector-present-duoc.css: css (bo qua)
+Duoc/app/sector-present.css: css (bo qua)
+Duoc/app/sector-present.js (added): so bi xoa=0 them=56 | ordinal xoa=0 them=0
+Duoc/index.html (changed): so bi xoa=0 them=0 | ordinal xoa=0 them=0
+RESULT: PASS

@@ -1,0 +1,5 @@
+/* Dược & y tế: khung .sp-* trải hết bề rộng lưới 2 cột của compact-layout (chỉ bố cục, không màu, không số liệu) */
+.of-pane > .sp-head,.of-pane > .sp-sec,.of-pane > .sp-grp,.of-pane .sp-sec,.pp-pane > .sp-head{grid-column:1/-1}
+#pharma-market .sp-grp,#pharma-tender .sp-grp,#pharma-production .sp-grp,.pp-pane .sp-grp{grid-column:1/-1}
+/* chip mã của module Chính sách dùng lớp trùng tên .sp-chip: giữ kiểu hiển thị gốc (inline) */
+#pharma-policy .sp-chip{display:inline;white-space:normal;gap:0}

@@ -1,0 +1,19 @@
+=== Sugar  BEFORE 0f69b37ce charts=119 tables=23 ds=314  |  AFTER 0f69b37ce charts=135 tables=23 ds=377
+  [info] chart_added: 16
+      - mt1|map>sp-stage|chartjs|#0
+      - mt1|map>sp-stage|chartjs|#0~1
+      - mt1|map>sp-stage|chartjs|#0~2
+      - mt1|map>sp-stage|chartjs|#0~3
+      - mt1|map>sp-stage|chartjs|#0~4
+      - mt1|map>sp-stage|chartjs|#0~5
+      - mt1|map>sp-stage|chartjs|#0~6
+      - mt1|map>sp-stage|chartjs|#0~7
+      - mt1|map>sp-stage|chartjs|#0~8
+      - mt1|map>sp-stage|chartjs|#1
+      - mt1|map>sp-stage|chartjs|#1~1
+      - mt1|map>sp-stage|chartjs|#1~2
+      - mt1|map>sp-stage|chartjs|#1~3
+      - mt1|map>sp-stage|chartjs|#1~4
+      - mt1|mt1-ov-outlook>sp-stage|chartjs|#0
+      - mt1|mt1-ov-outlook>sp-stage|chartjs|#1
+  RESULT: PASS

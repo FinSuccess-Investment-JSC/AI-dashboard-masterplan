@@ -1,0 +1,5 @@
+Sugar/app/sector-present-config.js (added): so bi xoa=0 them=30 | ordinal xoa=0 them=126
+Sugar/app/sector-present.css: css (bo qua)
+Sugar/app/sector-present.js (added): so bi xoa=0 them=56 | ordinal xoa=0 them=0
+Sugar/index.html (changed): so bi xoa=0 them=0 | ordinal xoa=0 them=0
+RESULT: PASS

@@ -1,0 +1,5548 @@
+{
+ "page": "Vien-thong",
+ "root": "D:\\Github\\Repo-phan-tich-nganh\\wt-doc-dien",
+ "commit": "0f69b37ce77545511ac7f045e5134565099f67a1",
+ "generated_at": "2026-12-14T04:05:34+00:00",
+ "fixed_time": "2026-12-14T09:00:00+07:00",
+ "tabs": [
+  {
+   "key": "mt1",
+   "label": "Tổng quan ngành",
+   "target": true
+  },
+  {
+   "key": "mt2",
+   "label": "Bức tranh ngành",
+   "target": true
+  },
+  {
+   "key": "mt14",
+   "label": "Tài chính ngành",
+   "target": false
+  },
+  {
+   "key": "mt15",
+   "label": "Chu kỳ ngành",
+   "target": false
+  },
+  {
+   "key": "mt7",
+   "label": "Chủ đề nóng",
+   "target": false
+  },
+  {
+   "key": "mtj",
+   "label": "Nhật ký chuyên viên",
+   "target": false
+  }
+ ],
+ "charts": {
+  "mt14|mt14-fin|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Doanh thu và lợi nhuận theo nhóm mô hình (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "fc8a8ba5cc086898": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Internet cố định & truyền hình",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f6df57fe5aea9ecb",
+       "hidden": false
+      },
+      {
+       "label": "Hạ tầng, TowerCo & xây lắp",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c1e9a2b0caf6baf6",
+       "hidden": false
+      },
+      {
+       "label": "Viễn thông quốc tế",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "474c1d234aca26bf",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu và lợi nhuận theo nhóm mô hình (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tăng trưởng lợi nhuận lan rộng hay tập trung?",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "72fd007fd1077ef1": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tăng (lãi cả hai kỳ)",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "711b2f82ceaba8c5",
+       "hidden": false
+      },
+      {
+       "label": "Giảm (lãi cả hai kỳ)",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8e330ee68c7eaa7a",
+       "hidden": false
+      },
+      {
+       "label": "Lỗ sang lãi",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      },
+      {
+       "label": "Lãi sang lỗ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      },
+      {
+       "label": "Lỗ cả hai kỳ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tăng trưởng lợi nhuận lan rộng hay tập trung?"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#10": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Lợi nhuận chuyển thành tiền đến đâu?",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#10",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "016c757845833a15": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "CFO/EBITDA (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "cc3438cace3fb70e",
+       "hidden": false
+      },
+      {
+       "label": "CFO/LNST (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d5c84afedacc9f83",
+       "hidden": false
+      },
+      {
+       "label": "Biên CFO (%) ÷ 100",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "2343878e690d2299",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Lợi nhuận chuyển thành tiền đến đâu?"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#11": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cơ cấu nợ vay (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#11",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "2c2b99be7f0003e5": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Nợ vay ngắn hạn",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a116ccaee2e24653",
+       "hidden": false
+      },
+      {
+       "label": "Nợ vay dài hạn",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "29002e53105398c8",
+       "hidden": false
+      },
+      {
+       "label": "Tiền & đầu tư ngắn hạn",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a1e7d552c9e633fe",
+       "hidden": false
+      },
+      {
+       "label": "Nợ vay ròng",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "e89ef0dc4745e7d8",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cơ cấu nợ vay (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#12": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Đòn bẩy tài chính",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#12",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7d51d44e1aee09f7": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Nợ vay/VCSH",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "6605db7d3023184e",
+       "hidden": false
+      },
+      {
+       "label": "Nợ vay ròng/EBITDA TTM",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ec6c48a0c8aef858",
+       "hidden": false
+      },
+      {
+       "label": "Nợ vay/tổng tài sản",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f487ce6c535340f3",
+       "hidden": false
+      },
+      {
+       "label": "Nợ ngắn hạn/tổng nợ vay",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d07c39d0235cf721",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Đòn bẩy tài chính"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#13": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Chi phí vay và khả năng trả lãi",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#13",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "59292b481d99a4ed": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Lãi vay/nợ vay bình quân (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "0cba93e4708500d7",
+       "hidden": false
+      },
+      {
+       "label": "EBIT/lãi vay (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "4849e154f212388a",
+       "hidden": false
+      },
+      {
+       "label": "EBITDA/lãi vay (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "add1eb88e5e03eec",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Chi phí vay và khả năng trả lãi"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#14": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Dòng tiền tự do và phân phối cho cổ đông",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#14",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "37f344c00d4e67e2": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "2f27454be0c0773b",
+     "x_first": "Internet cố định & truyền hình",
+     "x_last": "Viễn thông quốc tế",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "CFO",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "2abf867dba22a659",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "44ffbd4aece3ea9b",
+       "hidden": false
+      },
+      {
+       "label": "FCF",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a32af70a96275a87",
+       "hidden": false
+      },
+      {
+       "label": "Cổ tức đã trả",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "35295162d1ad0ba1",
+       "hidden": false
+      },
+      {
+       "label": "Vay nợ ròng",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ea96e34af61d5a90",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Dòng tiền tự do và phân phối cho cổ đông"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#15": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Phân bố doanh nghiệp theo mức đòn bẩy",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#15",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c16bd354aea6e423": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tiền ròng",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "57a4f9a0277de90b",
+       "hidden": false
+      },
+      {
+       "label": "0–2 lần",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      },
+      {
+       "label": "2–4 lần",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      },
+      {
+       "label": "Trên 4 lần",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      },
+      {
+       "label": "EBITDA không dương",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Phân bố doanh nghiệp theo mức đòn bẩy"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#16": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "ROE, ROA, ROIC (%)",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#16",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "f1dd925faaf02ae2": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "ROE",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a2711ed346723b6a",
+       "hidden": false
+      },
+      {
+       "label": "ROA",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d31ea83969bf21db",
+       "hidden": false
+      },
+      {
+       "label": "ROIC",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "cb1f9ebf6f19014b",
+       "hidden": false
+      },
+      {
+       "label": "ROE bình quân",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "318b7b581a7d37f2",
+       "hidden": false
+      },
+      {
+       "label": "ROIC bình quân",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "60bd7f0fa677d108",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "ROE, ROA, ROIC (%)"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#17": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Phân rã ROE (DuPont)",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#17",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "52a3969c8044b522": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "ROE (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a2711ed346723b6a",
+       "hidden": false
+      },
+      {
+       "label": "Biên LNST (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "74f65b8c770af350",
+       "hidden": false
+      },
+      {
+       "label": "Vòng quay tài sản (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "fef2bb36be41c2f7",
+       "hidden": false
+      },
+      {
+       "label": "Đòn bẩy (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "fbdbd1c82d93d903",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Phân rã ROE (DuPont)"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#18": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "ROIC và chu kỳ vốn",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#18",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "798b344237925136": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "ROIC (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "cb1f9ebf6f19014b",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX/khấu hao (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "80f880330ed6d72c",
+       "hidden": false
+      },
+      {
+       "label": "XDCB dở dang/tổng tài sản (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f8390a493da28ed4",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "ROIC và chu kỳ vốn"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#19": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Vốn đầu tư so với lợi nhuận tạo ra",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#19",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "e5e119b61582f28f": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "2f27454be0c0773b",
+     "x_first": "Internet cố định & truyền hình",
+     "x_last": "Viễn thông quốc tế",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tỷ trọng vốn đầu tư",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a0cef2c8d84f4ed2",
+       "hidden": false
+      },
+      {
+       "label": "Tỷ trọng EBIT TTM",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "b6a5f8e904e9b7f6",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Vốn đầu tư so với lợi nhuận tạo ra"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Biên lợi nhuận theo thời gian (%)",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "b2f5f1cb5a26f73b": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Biên gộp",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "66db501893ee3772",
+       "hidden": false
+      },
+      {
+       "label": "Biên EBITDA",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "e421b3f9ac32756c",
+       "hidden": false
+      },
+      {
+       "label": "Biên EBIT",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c40698030296fa5a",
+       "hidden": false
+      },
+      {
+       "label": "Biên LNST",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "74f65b8c770af350",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Biên lợi nhuận theo thời gian (%)"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cơ cấu chi phí trên 100 đồng doanh thu",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7cdf8ca7b180f9d4": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "2f27454be0c0773b",
+     "x_first": "Internet cố định & truyền hình",
+     "x_last": "Viễn thông quốc tế",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Giá vốn trừ khấu hao",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a05672a117a8ace0",
+       "hidden": false
+      },
+      {
+       "label": "Khấu hao",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "38d762ea0d5fd09e",
+       "hidden": false
+      },
+      {
+       "label": "Bán hàng & QLDN",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d3c0f7bc83915b94",
+       "hidden": false
+      },
+      {
+       "label": "Lãi vay",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c8ba5df9387d842c",
+       "hidden": false
+      },
+      {
+       "label": "Thuế TNDN",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "9f556ab696197760",
+       "hidden": false
+      },
+      {
+       "label": "LNST",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d644d296fd865104",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cơ cấu chi phí trên 100 đồng doanh thu"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "CAPEX theo nhóm mô hình (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7f2b2d207e73387a": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Internet cố định & truyền hình",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "2ced64185f500a5f",
+       "hidden": false
+      },
+      {
+       "label": "Hạ tầng, TowerCo & xây lắp",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "230da76c86155006",
+       "hidden": false
+      },
+      {
+       "label": "Viễn thông quốc tế",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "af8a848e9e79841a",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "CAPEX theo nhóm mô hình (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#5": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cường độ đầu tư",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "5cc6244492aae58d": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "CAPEX/khấu hao (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "80f880330ed6d72c",
+       "hidden": false
+      },
+      {
+       "label": "Mốc 1 lần",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "29c8dc93a82e5c41",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX/doanh thu (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "404d5e449293ca13",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX/tổng tài sản bình quân (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "bfc9d0e67d11e363",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX/CFO (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ef3dff31d627d6da",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cường độ đầu tư"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#6": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "XDCB dở dang theo nhóm mô hình",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#6",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "793ca5f6aedf4a85": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Internet cố định & truyền hình",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d8a85295d90fd809",
+       "hidden": false
+      },
+      {
+       "label": "Hạ tầng, TowerCo & xây lắp",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "3c3aaa0f3ae19cf5",
+       "hidden": false
+      },
+      {
+       "label": "Viễn thông quốc tế",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "3636b154ce42cc59",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "XDCB dở dang theo nhóm mô hình"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#7": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "CAPEX được tài trợ bằng nguồn nào? (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#7",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "d43062500b7a51fd": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "CFO",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "cae00ae3c44b4a84",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "66cda0bced1cd023",
+       "hidden": false
+      },
+      {
+       "label": "FCF",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a01abdde2b649028",
+       "hidden": false
+      },
+      {
+       "label": "Vay nợ ròng",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a69f109cb301ea57",
+       "hidden": false
+      },
+      {
+       "label": "Vốn góp bằng tiền",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "9fc3335c302d1b10",
+       "hidden": false
+      },
+      {
+       "label": "Cổ tức đã trả",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "01b356cc18012776",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "CAPEX được tài trợ bằng nguồn nào? (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#8": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Phải thu khách hàng theo nhóm mô hình (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#8",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "59e74ac11923cdb9": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Internet cố định & truyền hình",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "9dafe9b3fcf0b4a6",
+       "hidden": false
+      },
+      {
+       "label": "Hạ tầng, TowerCo & xây lắp",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "152457cef5f30d1b",
+       "hidden": false
+      },
+      {
+       "label": "Viễn thông quốc tế",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "874f780728ce80e2",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Phải thu khách hàng theo nhóm mô hình (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|chartjs|#9": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Số ngày thu tiền bình quân (DSO) theo nhóm mô hình (ngày)",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#9",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "83a41bfb87b464a7": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Internet cố định & truyền hình",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c9f8244394cb1ba2",
+       "hidden": false
+      },
+      {
+       "label": "Hạ tầng, TowerCo & xây lắp",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "aa7f6f85ded1ce4e",
+       "hidden": false
+      },
+      {
+       "label": "Viễn thông quốc tế",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f31d503c945017f1",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Số ngày thu tiền bình quân (DSO) theo nhóm mô hình (ngày)"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-fin|svg|#c20.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Bản đồ hiệu quả vốn",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#c20.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "356774a2a200ca2f": {
+     "paths": 0,
+     "rects": 0,
+     "circles": 3,
+     "texts_n": 12,
+     "text_sha": "2cd9f93238c82cb2",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Bản đồ hiệu quả vốn"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-listed|svg|#c0.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Định giá so với hiệu quả sinh lời",
+   "tab": "mt14",
+   "sub": "mt14-listed",
+   "base": "#c0.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "d3b75fdb67223084": {
+     "paths": 0,
+     "rects": 0,
+     "circles": 10,
+     "texts_n": 34,
+     "text_sha": "d3138e8a4ab349ca",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Định giá so với hiệu quả sinh lời"
+   ],
+   "n_states": 1
+  },
+  "mt14|mt14-rsflow|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Sức mạnh giá tương đối",
+   "tab": "mt14",
+   "sub": "mt14-rsflow",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "745e8bb0b221a195": {
+     "type": "line",
+     "labels_n": 52,
+     "labels_sha": "a2af88047d1dd216",
+     "x_first": "12/12",
+     "x_last": "10/12",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "TTN",
+       "type": "line",
+       "n": 52,
+       "nulls": 0,
+       "sha": "33726117de642eb9",
+       "hidden": false
+      },
+      {
+       "label": "ELC",
+       "type": "line",
+       "n": 52,
+       "nulls": 0,
+       "sha": "2d87f851097cd2fd",
+       "hidden": false
+      },
+      {
+       "label": "FOX",
+       "type": "line",
+       "n": 52,
+       "nulls": 0,
+       "sha": "a3ae0fd5e7d407a2",
+       "hidden": false
+      },
+      {
+       "label": "MFS",
+       "type": "line",
+       "n": 52,
+       "nulls": 0,
+       "sha": "7faece3902a823a7",
+       "hidden": false
+      },
+      {
+       "label": "VGI",
+       "type": "line",
+       "n": 52,
+       "nulls": 0,
+       "sha": "3595a39a50fea3b2",
+       "hidden": false
+      },
+      {
+       "label": "CTR",
+       "type": "line",
+       "n": 52,
+       "nulls": 0,
+       "sha": "ec3a60bfa2d6057c",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Sức mạnh giá tương đối"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#14": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "P/B ngành viễn thông theo tuần",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#14",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "P/B ngành viễn thông theo tuần"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#15": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Upside theo giá mục tiêu trung vị",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#15",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Upside theo giá mục tiêu trung vị"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#16": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "P/E forward theo LNST dự phóng trung vị",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#16",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "P/E forward theo LNST dự phóng trung vị"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#17": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Định giá P/B: hiện tại so với tại giá mục tiêu",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#17",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Định giá P/B: hiện tại so với tại giá mục tiêu"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#18": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "P/B theo nhóm: hiện tại và tại giá mục tiêu",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#18",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "P/B theo nhóm: hiện tại và tại giá mục tiêu"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#19": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "LNST năm nay: dự phóng trung vị và kế hoạch ĐHĐCĐ",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#19",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "LNST năm nay: dự phóng trung vị và kế hoạch ĐHĐCĐ"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#20": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Khuyến nghị theo mã",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#20",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Khuyến nghị theo mã"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Sức mạnh tương đối của ngành so với các ngành khác",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "b4c5c044ee2d0b97": {
+     "type": "line",
+     "labels_n": 60,
+     "labels_sha": "4c93b6f499a96072",
+     "x_first": "2021-12",
+     "x_last": "2026-11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "RS (0–100)",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "23ab85a8ddac275b",
+       "hidden": false
+      },
+      {
+       "label": "Trung vị 50",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "830766c08fffc969",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Sức mạnh tương đối của ngành so với các ngành khác"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Định giá ngành theo thời gian",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "80e2177409fd9ff9": {
+     "type": "line",
+     "labels_n": 61,
+     "labels_sha": "a9a55ca14e3bcd2a",
+     "x_first": "2021-12-31",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "P/E",
+       "type": "line",
+       "n": 61,
+       "nulls": 0,
+       "sha": "b61b1ef2fb6fa339",
+       "hidden": false
+      },
+      {
+       "label": "_lo",
+       "type": "line",
+       "n": 61,
+       "nulls": 28,
+       "sha": "2aa7c1112fe81b07",
+       "hidden": false
+      },
+      {
+       "label": "P10–P90 cuốn chiếu (chỉ dữ liệu đến t)",
+       "type": "line",
+       "n": 61,
+       "nulls": 28,
+       "sha": "f32c6fd21b8d94f7",
+       "hidden": false
+      },
+      {
+       "label": "Trung vị cuốn chiếu",
+       "type": "line",
+       "n": 61,
+       "nulls": 28,
+       "sha": "53205079ceb399ae",
+       "hidden": false
+      },
+      {
+       "label": "T1",
+       "type": "line",
+       "n": 61,
+       "nulls": 58,
+       "sha": "1d8dff904bae836f",
+       "hidden": false
+      },
+      {
+       "label": "T2",
+       "type": "line",
+       "n": 61,
+       "nulls": 60,
+       "sha": "7113034a824aac92",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Định giá ngành theo thời gian"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#10": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Lợi suất lợi nhuận (1/PE): mỗi 100 đồng giá FOX mua ~9,1 đồng lợi nhuận, ~0,2 đồng trả về bằng cổ tức tiền",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#10",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "400cb114ac3b5f70": {
+     "type": "bar",
+     "labels_n": 10,
+     "labels_sha": "a693e34dd6a3e357",
+     "x_first": "FOX",
+     "x_last": "POT",
+     "axes": "x:;y:% giá cổ phiếu",
+     "datasets": [
+      {
+       "label": "Cổ tức tiền",
+       "type": "bar",
+       "n": 10,
+       "nulls": 0,
+       "sha": "08032c546ac227b7",
+       "hidden": false
+      },
+      {
+       "label": "Lợi nhuận giữ lại",
+       "type": "bar",
+       "n": 10,
+       "nulls": 0,
+       "sha": "569b72dc07e0be96",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Lợi suất lợi nhuận (1/PE): mỗi 100 đồng giá FOX mua ~9,1 đồng lợi nhuận, ~0,2 đồng trả về bằng cổ tức tiền"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#11": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Biên gộp so với ROE: VGI biên gộp cao nhất (52%); FOX biên gộp 46%, ROE 31%",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#11",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "d731f702c3d1fbf7": {
+     "type": "scatter",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": "46.06394951579336",
+     "x_last": "13.025754200209287",
+     "axes": "x:Biên gộp;y:ROE",
+     "datasets": [
+      {
+       "label": "",
+       "type": "scatter",
+       "n": 10,
+       "nulls": 0,
+       "sha": "5d9c5b6cc60b35b6",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Biên gộp so với ROE: VGI biên gộp cao nhất (52%); FOX biên gộp 46%, ROE 31%"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#12": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "P/E so với trung vị 5 năm: FOX thấp hơn 16%; 8/10 mã dưới trung vị",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#12",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "5592605fe370c063": {
+     "type": "bar",
+     "labels_n": 10,
+     "labels_sha": "a693e34dd6a3e357",
+     "x_first": "FOX",
+     "x_last": "POT",
+     "axes": "x:;y:P/E (lần)",
+     "datasets": [
+      {
+       "label": "Trung vị P/E 5 năm",
+       "type": "bar",
+       "n": 10,
+       "nulls": 0,
+       "sha": "eef5ae0f690ed461",
+       "hidden": false
+      },
+      {
+       "label": "P/E hiện tại",
+       "type": "bar",
+       "n": 10,
+       "nulls": 0,
+       "sha": "11918215e599c2cd",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "P/E so với trung vị 5 năm: FOX thấp hơn 16%; 8/10 mã dưới trung vị"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#13": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "P/E, P/B từng mã theo ngày từ 2018",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#13",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "87bf8f35aa433995": {
+     "type": "line",
+     "labels_n": 1240,
+     "labels_sha": "99c84a0d7f64453f",
+     "x_first": "2021-11-30",
+     "x_last": "2026-11-30",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "TTN",
+       "type": "line",
+       "n": 1240,
+       "nulls": 13,
+       "sha": "1eb9c17c9880386f",
+       "hidden": false
+      },
+      {
+       "label": "ABC",
+       "type": "line",
+       "n": 1240,
+       "nulls": 332,
+       "sha": "95871da6d6f60e00",
+       "hidden": false
+      },
+      {
+       "label": "ELC",
+       "type": "line",
+       "n": 1240,
+       "nulls": 53,
+       "sha": "353f15d5de52e0c2",
+       "hidden": false
+      },
+      {
+       "label": "ICT",
+       "type": "line",
+       "n": 1240,
+       "nulls": 166,
+       "sha": "a0efbe3e9e828b5c",
+       "hidden": false
+      },
+      {
+       "label": "POT",
+       "type": "line",
+       "n": 1240,
+       "nulls": 495,
+       "sha": "c6cf56815af4141d",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "P/E, P/B từng mã theo ngày từ 2018"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Định giá càng cao, lợi suất về sau thay đổi ra sao?",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "94d6b4bdf8d023ca": {
+     "type": "scatter",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": "65",
+     "x_last": "13.33",
+     "axes": "x:Percentile P/E (5N, PIT);y:Excess 6T (%)",
+     "datasets": [
+      {
+       "label": "Tháng quan sát",
+       "type": "scatter",
+       "n": 23,
+       "nulls": 0,
+       "sha": "86f15292b77f4a1e",
+       "hidden": false
+      },
+      {
+       "label": "_lo",
+       "type": "line",
+       "n": 9,
+       "nulls": 0,
+       "sha": "6ef95cc503ddffd9",
+       "hidden": false
+      },
+      {
+       "label": "CI 95% (xấp xỉ, đã trừ chồng lấn)",
+       "type": "line",
+       "n": 9,
+       "nulls": 0,
+       "sha": "4cf92079720c8811",
+       "hidden": false
+      },
+      {
+       "label": "Đường làm trơn",
+       "type": "line",
+       "n": 9,
+       "nulls": 0,
+       "sha": "6b3f9539ac9ad9c8",
+       "hidden": false
+      },
+      {
+       "label": "Trung bình theo nhóm percentile",
+       "type": "scatter",
+       "n": 3,
+       "nulls": 0,
+       "sha": "bf196c1e2fe53680",
+       "hidden": false
+      },
+      {
+       "label": "Vô điều kiện (-7,5%)",
+       "type": "line",
+       "n": 2,
+       "nulls": 0,
+       "sha": "57ded4e502200238",
+       "hidden": false
+      },
+      {
+       "label": "Hiện tại P2",
+       "type": "line",
+       "n": 2,
+       "nulls": 0,
+       "sha": "7b8500c3087d5d2e",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Định giá càng cao, lợi suất về sau thay đổi ra sao?"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Xác suất thắng 6T theo vùng",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "11dcf5938b3a05bf": {
+     "type": "bar",
+     "labels_n": 7,
+     "labels_sha": "b76fd8478a10784a",
+     "x_first": "P0-10",
+     "x_last": "P90-100",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "p_rel: hơn VN-Index (%)",
+       "type": "bar",
+       "n": 7,
+       "nulls": 2,
+       "sha": "4e3df9657c1409e2",
+       "hidden": false
+      },
+      {
+       "label": "p_abs: lãi > 0 (%)",
+       "type": "bar",
+       "n": 7,
+       "nulls": 2,
+       "sha": "4eee7f0dc37ba56e",
+       "hidden": false
+      },
+      {
+       "label": "Nền p_rel 39%",
+       "type": "line",
+       "n": 7,
+       "nulls": 0,
+       "sha": "3305f4ee05e7c498",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Xác suất thắng 6T theo vùng"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Xác suất giảm sâu (MAE) và MDD 6T theo vùng",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ed581af6d639b751": {
+     "type": "bar",
+     "labels_n": 7,
+     "labels_sha": "b76fd8478a10784a",
+     "x_first": "P0-10",
+     "x_last": "P90-100",
+     "axes": "x:;y:% xác suất;y1:MDD (%)",
+     "datasets": [
+      {
+       "label": "Xác suất giảm > 15% (MAE, %)",
+       "type": "bar",
+       "n": 7,
+       "nulls": 2,
+       "sha": "f9fb396dee39b89e",
+       "hidden": false
+      },
+      {
+       "label": "Nền N/A",
+       "type": "line",
+       "n": 7,
+       "nulls": 7,
+       "sha": "673f9989450c3027",
+       "hidden": false
+      },
+      {
+       "label": "MDD median (%)",
+       "type": "line",
+       "n": 7,
+       "nulls": 2,
+       "sha": "4c0d4b7b70f5222e",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Xác suất giảm sâu (MAE) và MDD 6T theo vùng"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#5": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Mô hình xác suất có dự báo tốt hơn mức nền không?",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "b89a9e22cf11d516": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "b28e207b7ef1612a",
+     "x_first": "Sức mạnh tương đối ngành (active 12-1 so VN-Index) (n=42)",
+     "x_last": "Chỉ biến động quá khứ (63 phiên) (n=55)",
+     "axes": "x:Δ Brier = M0 − mô hình (dương = tốt hơn M0);y:",
+     "datasets": [
+      {
+       "label": "Δ Brier = M0 − mô hình",
+       "type": "bar",
+       "n": 5,
+       "nulls": 3,
+       "sha": "db474eea7484c258",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Mô hình xác suất có dự báo tốt hơn mức nền không?"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#6": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Sau khi trigger kích hoạt, lợi suất tích lũy diễn ra thế nào?",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#6",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "1d868ce2353d7c4c": {
+     "type": "line",
+     "labels_n": 25,
+     "labels_sha": "8d4b255994c982c8",
+     "x_first": "0",
+     "x_last": "24",
+     "axes": "x:Tháng kể từ ngày trigger;y:Lợi suất tích lũy (%)",
+     "datasets": [
+      {
+       "label": "_lo",
+       "type": "line",
+       "n": 25,
+       "nulls": 4,
+       "sha": "08e5a1bb9b184857",
+       "hidden": false
+      },
+      {
+       "label": "P25–P75 (phân tán)",
+       "type": "line",
+       "n": 25,
+       "nulls": 4,
+       "sha": "bf1526c5876583c2",
+       "hidden": false
+      },
+      {
+       "label": "Trung vị",
+       "type": "line",
+       "n": 25,
+       "nulls": 4,
+       "sha": "faa743bcbd843c87",
+       "hidden": false
+      },
+      {
+       "label": "Ngành",
+       "type": "line",
+       "n": 25,
+       "nulls": 4,
+       "sha": "33dfec9a03ac94c7",
+       "hidden": false
+      },
+      {
+       "label": "Benchmark",
+       "type": "line",
+       "n": 25,
+       "nulls": 4,
+       "sha": "df1daf5db36a41af",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Sau khi trigger kích hoạt, lợi suất tích lũy diễn ra thế nào?"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#7": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Làm theo quy tắc định giá, tài sản ra sao?",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#7",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "06886a783ece2b93": {
+     "type": "line",
+     "labels_n": 33,
+     "labels_sha": "0d45ab7ca0b9a441",
+     "x_first": "2024-04-26",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:Giá trị tài sản",
+     "datasets": [
+      {
+       "label": "Mua và giữ ngành",
+       "type": "line",
+       "n": 33,
+       "nulls": 0,
+       "sha": "d50adc4d02b952fa",
+       "hidden": false
+      },
+      {
+       "label": "Định giá",
+       "type": "line",
+       "n": 33,
+       "nulls": 0,
+       "sha": "e59e003769b40dd3",
+       "hidden": false
+      },
+      {
+       "label": "+ Chu kỳ",
+       "type": "line",
+       "n": 33,
+       "nulls": 0,
+       "sha": "0e0778de5cc4bc40",
+       "hidden": false
+      },
+      {
+       "label": "+ Động lượng",
+       "type": "line",
+       "n": 33,
+       "nulls": 0,
+       "sha": "ed63b33a4002408d",
+       "hidden": false
+      },
+      {
+       "label": "VN-Index",
+       "type": "line",
+       "n": 33,
+       "nulls": 0,
+       "sha": "aa84a4e8d8dd5588",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Làm theo quy tắc định giá, tài sản ra sao?"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#8": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Mức sụt giảm từ đỉnh",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#8",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "9172a908bbdc1022": {
+     "type": "line",
+     "labels_n": 33,
+     "labels_sha": "0d45ab7ca0b9a441",
+     "x_first": "2024-04-26",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:Sụt giảm (%)",
+     "datasets": [
+      {
+       "label": "Mua và giữ ngành",
+       "type": "line",
+       "n": 33,
+       "nulls": 0,
+       "sha": "cc591d5b00f8520e",
+       "hidden": false
+      },
+      {
+       "label": "Định giá",
+       "type": "line",
+       "n": 33,
+       "nulls": 0,
+       "sha": "e390674a751ee1b2",
+       "hidden": false
+      },
+      {
+       "label": "+ Chu kỳ",
+       "type": "line",
+       "n": 33,
+       "nulls": 0,
+       "sha": "a18fc799c0a6ef16",
+       "hidden": false
+      },
+      {
+       "label": "+ Động lượng",
+       "type": "line",
+       "n": 33,
+       "nulls": 0,
+       "sha": "04f7f70a1c2976f6",
+       "hidden": false
+      },
+      {
+       "label": "VN-Index",
+       "type": "line",
+       "n": 33,
+       "nulls": 0,
+       "sha": "51f493ff714a49bf",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Mức sụt giảm từ đỉnh"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#9": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "P/E và EV/EBITDA: FOX P/E 11,0x, EV/EBITDA 6,4x",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#9",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ce4dba631d83a3b3": {
+     "type": "bar",
+     "labels_n": 10,
+     "labels_sha": "a693e34dd6a3e357",
+     "x_first": "FOX",
+     "x_last": "POT",
+     "axes": "x:;y:Bội số (lần)",
+     "datasets": [
+      {
+       "label": "P/E TTM",
+       "type": "bar",
+       "n": 10,
+       "nulls": 0,
+       "sha": "11918215e599c2cd",
+       "hidden": false
+      },
+      {
+       "label": "EV/EBITDA TTM",
+       "type": "bar",
+       "n": 10,
+       "nulls": 1,
+       "sha": "d89a8d191af4e05a",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "P/E và EV/EBITDA: FOX P/E 11,0x, EV/EBITDA 6,4x"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-cy-s5-compare": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-cy-s5-compare",
+   "title": "Rổ hơn hay kém VN-Index theo từng kỳ?i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-cy-s5-compare",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "47e24345a31f6d37": {
+     "type": "bar",
+     "labels_n": 4,
+     "labels_sha": "f1367b0696a34507",
+     "x_first": "3T",
+     "x_last": "Từ 2018",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Rổ (tỷ trọng đều)",
+       "type": "bar",
+       "n": 4,
+       "nulls": 0,
+       "sha": "da87b6676552cb6e",
+       "hidden": false
+      },
+      {
+       "label": "VN-Index",
+       "type": "bar",
+       "n": 4,
+       "nulls": 0,
+       "sha": "53ae71bf51d80910",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Rổ hơn hay kém VN-Index theo từng kỳ?i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-cy-s5-cum": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-cy-s5-cum",
+   "title": "Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoảni",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-cy-s5-cum",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "63670e0517ba4616": {
+     "type": "line",
+     "labels_n": 60,
+     "labels_sha": "30b998a7b9ca55da",
+     "x_first": "2022-01",
+     "x_last": "2026-12",
+     "axes": "x:;y:chỉ số",
+     "datasets": [
+      {
+       "label": "Tỷ trọng đều",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "314d2cfd90484288",
+       "hidden": false
+      },
+      {
+       "label": "Trọng số thanh khoản",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "373240d5befcca73",
+       "hidden": false
+      },
+      {
+       "label": "VN-Index",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "fee2251419879c65",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoảni"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-ctr_rev_yoy": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-ctr_rev_yoy",
+   "title": "Doanh thu quý CTR (xây lắp, TowerCo)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-ctr_rev_yoy",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "1750bccf64755d31": {
+     "type": "line",
+     "labels_n": 19,
+     "labels_sha": "1322f828c47e16a1",
+     "x_first": "2022-03",
+     "x_last": "2026-09",
+     "axes": "x:;y:tỷ đồng/quý",
+     "datasets": [
+      {
+       "label": "Doanh thu quý CTR (xây lắp, TowerCo)",
+       "type": "line",
+       "n": 19,
+       "nulls": 0,
+       "sha": "5b1538f91c8a19aa",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 19,
+       "nulls": 0,
+       "sha": "529f8b82fefe90ed",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 19,
+       "nulls": 0,
+       "sha": "b1e03abb12a681df",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu quý CTR (xây lắp, TowerCo)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-fox_capex": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-fox_capex",
+   "title": "Capex quý FOX (chi mua sắm TSCĐ)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-fox_capex",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "6988fc7781530956": {
+     "type": "line",
+     "labels_n": 19,
+     "labels_sha": "1322f828c47e16a1",
+     "x_first": "2022-03",
+     "x_last": "2026-09",
+     "axes": "x:;y:tỷ đồng/quý",
+     "datasets": [
+      {
+       "label": "Capex quý FOX (chi mua sắm TSCĐ)",
+       "type": "line",
+       "n": 19,
+       "nulls": 0,
+       "sha": "b5ae811cd9e21df8",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 19,
+       "nulls": 0,
+       "sha": "ca588e786aa4ecfd",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 19,
+       "nulls": 0,
+       "sha": "6ea5d0f3adb0a2d8",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Capex quý FOX (chi mua sắm TSCĐ)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-fox_gm": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-fox_gm",
+   "title": "Biên gộp quý FOXi",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-fox_gm",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "80af516f92333632": {
+     "type": "line",
+     "labels_n": 19,
+     "labels_sha": "1322f828c47e16a1",
+     "x_first": "2022-03",
+     "x_last": "2026-09",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Biên gộp quý FOX",
+       "type": "line",
+       "n": 19,
+       "nulls": 0,
+       "sha": "48f6b62f4257b769",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 19,
+       "nulls": 0,
+       "sha": "2e7b2d0e47803998",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 19,
+       "nulls": 0,
+       "sha": "72e4f04163d7314e",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Biên gộp quý FOXi"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-fox_rev_yoy": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-fox_rev_yoy",
+   "title": "Doanh thu quý FOX (FPT Telecom)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-fox_rev_yoy",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c2bc8db7c2df2219": {
+     "type": "line",
+     "labels_n": 19,
+     "labels_sha": "1322f828c47e16a1",
+     "x_first": "2022-03",
+     "x_last": "2026-09",
+     "axes": "x:;y:tỷ đồng/quý",
+     "datasets": [
+      {
+       "label": "Doanh thu quý FOX (FPT Telecom)",
+       "type": "line",
+       "n": 19,
+       "nulls": 0,
+       "sha": "396bf566b6f0f6b7",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 19,
+       "nulls": 0,
+       "sha": "cf0272c5746b17dc",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 19,
+       "nulls": 0,
+       "sha": "0aa5f7d261ad3117",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu quý FOX (FPT Telecom)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-mob_bb": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-mob_bb",
+   "title": "Thuê bao băng rộng di động (Bộ TT&TT / Bộ KH&CN)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-mob_bb",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7e14bd2a66c37045": {
+     "type": "line",
+     "labels_n": 9,
+     "labels_sha": "8578bc0fa3c35e2b",
+     "x_first": "2023-09",
+     "x_last": "2026-07",
+     "axes": "x:;y:triệu thuê bao",
+     "datasets": [
+      {
+       "label": "Thuê bao băng rộng di động (Bộ TT&TT / Bộ KH&CN)",
+       "type": "line",
+       "n": 9,
+       "nulls": 0,
+       "sha": "e5592022e9109dbb",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Thuê bao băng rộng di động (Bộ TT&TT / Bộ KH&CN)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-nso_rev_yoy": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-nso_rev_yoy",
+   "title": "Doanh thu viễn thông toàn ngành, so cùng kỳ (NSO, công bố lần đầu)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-nso_rev_yoy",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "49a78656d47e937b": {
+     "type": "line",
+     "labels_n": 6,
+     "labels_sha": "2213e0cbb8780ea3",
+     "x_first": "2025-03",
+     "x_last": "2026-09",
+     "axes": "x:;y:% so cùng kỳ",
+     "datasets": [
+      {
+       "label": "Doanh thu viễn thông toàn ngành, so cùng kỳ (NSO, công bố lần đầu)",
+       "type": "line",
+       "n": 6,
+       "nulls": 0,
+       "sha": "e726d417fa2fd00c",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu viễn thông toàn ngành, so cùng kỳ (NSO, công bố lần đầu)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-main": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-main",
+   "title": "Doanh thu quý FOX + CTR (nhà mạng cố định và hạ tầng trong nước) 3 tháng so cùng kỳi",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-main",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "45ad21e41ca0e72f": {
+     "type": "line",
+     "labels_n": 57,
+     "labels_sha": "23bf7cda42ae2b82",
+     "x_first": "2022-01",
+     "x_last": "2026-09",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Doanh thu quý FOX + CTR (nhà mạng cố định và hạ tầng trong nước)",
+       "type": "line",
+       "n": 57,
+       "nulls": 0,
+       "sha": "b4d329d5454573e6",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu quý FOX + CTR (nhà mạng cố định và hạ tầng trong nước) 3 tháng so cùng kỳi"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-contrib": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-contrib",
+   "title": "Lợi nhuận thay đổi nhờ cả nhóm hay chỉ vài mã?i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-contrib",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "59cf19e7f3d70dd5": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "2b30b95a37b975a5",
+     "x_first": "FOX",
+     "x_last": "VGI",
+     "axes": "x:;y:tỷ đồng",
+     "datasets": [
+      {
+       "label": "Đóng góp tăng",
+       "type": "bar",
+       "n": 3,
+       "nulls": 1,
+       "sha": "e7805e4f75233767",
+       "hidden": false
+      },
+      {
+       "label": "Đóng góp giảm",
+       "type": "bar",
+       "n": 3,
+       "nulls": 2,
+       "sha": "2e29341a7034c473",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Lợi nhuận thay đổi nhờ cả nhóm hay chỉ vài mã?i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-gm": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-gm",
+   "title": "Biên lợi nhuận gộp",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-gm",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "6d2f8a72e9c6dce1": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Biên gộp",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "3f07a15aad5a28c4",
+       "hidden": false
+      },
+      {
+       "label": "Cùng kỳ năm trước",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "0236ef759ef4e6a8",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Biên lợi nhuận gộp"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-npat": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-npat",
+   "title": "LNST cổ đông mẹ quý",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-npat",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "30b66d0ce273e896": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:tỷ đồng",
+     "datasets": [
+      {
+       "label": "Quý này",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "30624ab5723d5747",
+       "hidden": false
+      },
+      {
+       "label": "Cùng kỳ năm trước",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "9d7cbc487a6da0da",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "LNST cổ đông mẹ quý"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-op": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-op",
+   "title": "Doanh thu quý FOX + CTR (nhà mạng cố định và hạ tầng trong nước) theo quý so cùng kỳ",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-op",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7830218cc3dea216": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Vận hành quý",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "4f94ed165eb94d8e",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu quý FOX + CTR (nhà mạng cố định và hạ tầng trong nước) theo quý so cùng kỳ"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-rev": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-rev",
+   "title": "Doanh thu so cùng kỳ",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-rev",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "f857810ebb8b6b0b": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Doanh thu so cùng kỳ",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "5ee89d7d3b30b92d",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu so cùng kỳ"
+   ],
+   "n_states": 1
+  },
+  "mt1|mt1-map|svg|#c0.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Đọc sơ đồ",
+   "tab": "mt1",
+   "sub": "mt1-map",
+   "base": "#c0.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "1feb6e9c13600dee": {
+     "paths": 24,
+     "rects": 57,
+     "circles": 0,
+     "texts_n": 87,
+     "text_sha": "053e26a3e7f36da2",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Đọc sơ đồ",
+    "CTR Viettel Construction",
+    "FOX FPT Telecom",
+    "VGI Viettel Global",
+    "MFS MobiFone Service",
+    "TTN VNTT",
+    "VTC Viễn thông VTC",
+    "ABC VMG Media"
+   ],
+   "n_states": 1
+  },
+  "mt2|mt2-fixed|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tỷ lệ hộ gia đình sử dụng cáp quang (%)",
+   "tab": "mt2",
+   "sub": "mt2-fixed",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ef13e1f5ceb59dfc": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "5900043de85139fe",
+     "x_first": "2021",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Hộ dùng cáp quang",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "7e3bdb25b428ac95",
+       "hidden": false
+      }
+     ]
+    },
+    "7e762e9f1f53c7ce": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Hộ dùng cáp quang",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "66cb9962e38d5bb4",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tỷ lệ hộ gia đình sử dụng cáp quang (%)"
+   ],
+   "n_states": 2
+  },
+  "mt2|mt2-fixed|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Thuê bao Internet băng rộng cố định (triệu thuê bao)",
+   "tab": "mt2",
+   "sub": "mt2-fixed",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "28fe999b63ea06b2": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "cb64abb320454f6c",
+     "x_first": "2017",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Băng rộng cố định (Cục Thống kê)",
+       "type": "bar",
+       "n": 8,
+       "nulls": 0,
+       "sha": "4c61af3b4262a485",
+       "hidden": false
+      }
+     ]
+    },
+    "ab586b50b67e00d5": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Băng rộng cố định (Cục Thống kê)",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "4912f38fdc7df503",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Thuê bao Internet băng rộng cố định (triệu thuê bao)"
+   ],
+   "n_states": 2
+  },
+  "mt2|mt2-fixed|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Thuê bao băng rộng cố định trên số hộ gia đình (%)",
+   "tab": "mt2",
+   "sub": "mt2-fixed",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "e938eb54ca8e86e4": {
+     "type": "bar",
+     "labels_n": 2,
+     "labels_sha": "18a00c17e197f983",
+     "x_first": "2018",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Thuê bao / số hộ",
+       "type": "bar",
+       "n": 2,
+       "nulls": 0,
+       "sha": "c5eb83e090affceb",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Thuê bao băng rộng cố định trên số hộ gia đình (%)"
+   ],
+   "n_states": 1
+  },
+  "mt2|mt2-fixed|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "FOX: doanh thu theo phạm vi báo cáo (tỷ đồng)",
+   "tab": "mt2",
+   "sub": "mt2-fixed",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ef68fd373154f14b": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "320b0d6610fd1cd4",
+     "x_first": "2018",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Doanh thu thuần FOX hợp nhất (gồm FPT Online)",
+       "type": "bar",
+       "n": 8,
+       "nulls": 0,
+       "sha": "573c71f09debce02",
+       "hidden": false
+      },
+      {
+       "label": "Mảng Dịch vụ viễn thông (BCTN FPT)",
+       "type": "bar",
+       "n": 8,
+       "nulls": 5,
+       "sha": "1fba3776c0e82989",
+       "hidden": false
+      },
+      {
+       "label": "Doanh thu băng rộng (BCTN FPT)",
+       "type": "bar",
+       "n": 8,
+       "nulls": 6,
+       "sha": "5214f4bed07c94d3",
+       "hidden": false
+      }
+     ]
+    },
+    "22eba6c38b3580d5": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Doanh thu thuần FOX hợp nhất (gồm FPT Online)",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ff8c2449e882bd89",
+       "hidden": false
+      },
+      {
+       "label": "Mảng Dịch vụ viễn thông (BCTN FPT)",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "831cfc6ddb19887a",
+       "hidden": false
+      },
+      {
+       "label": "Doanh thu băng rộng (BCTN FPT)",
+       "type": "bar",
+       "n": 3,
+       "nulls": 1,
+       "sha": "f8b2158b4a309fe5",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "FOX: doanh thu theo phạm vi báo cáo (tỷ đồng)"
+   ],
+   "n_states": 2
+  },
+  "mt2|mt2-fixed|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "FOX so với thị trường: tăng trưởng so với năm trước (%)",
+   "tab": "mt2",
+   "sub": "mt2-fixed",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "6b49ceb07e4576cc": {
+     "type": "bar",
+     "labels_n": 6,
+     "labels_sha": "c8cec2e7e4544e10",
+     "x_first": "2019",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Doanh thu thuần FOX hợp nhất",
+       "type": "line",
+       "n": 6,
+       "nulls": 0,
+       "sha": "c047344e986faf9f",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao băng rộng cố định toàn thị trường",
+       "type": "line",
+       "n": 6,
+       "nulls": 0,
+       "sha": "ea568fa6f31fcc5d",
+       "hidden": false
+      }
+     ]
+    },
+    "e5ab10d8572fc30b": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Doanh thu thuần FOX hợp nhất",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "7873195afc999397",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao băng rộng cố định toàn thị trường",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "53763a5e215d6123",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "FOX so với thị trường: tăng trưởng so với năm trước (%)"
+   ],
+   "n_states": 2
+  },
+  "mt2|mt2-market|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Doanh thu và thuê bao, chỉ số 2021 = 100",
+   "tab": "mt2",
+   "sub": "mt2-market",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "39e744380c1f21e4": {
+     "type": "bar",
+     "labels_n": 9,
+     "labels_sha": "a282ea9a476701a1",
+     "x_first": "2015",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Doanh thu hoạt động viễn thông",
+       "type": "line",
+       "n": 9,
+       "nulls": 4,
+       "sha": "a93d4c35b85c4269",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao di động",
+       "type": "line",
+       "n": 9,
+       "nulls": 0,
+       "sha": "29e83fc38da84e23",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao băng rộng cố định",
+       "type": "line",
+       "n": 9,
+       "nulls": 1,
+       "sha": "5037be393c32f01b",
+       "hidden": false
+      }
+     ]
+    },
+    "08774f3fbb3690e9": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Doanh thu hoạt động viễn thông",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "e9409ef7cf80190e",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao di động",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "6090a5a318862199",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao băng rộng cố định",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "188b75e705bdd4ab",
+       "hidden": false
+      }
+     ]
+    },
+    "343c5d2b7f888bc7": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "5900043de85139fe",
+     "x_first": "2021",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Doanh thu hoạt động viễn thông",
+       "type": "line",
+       "n": 5,
+       "nulls": 0,
+       "sha": "3e4f9d76f970fdaa",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao di động",
+       "type": "line",
+       "n": 5,
+       "nulls": 0,
+       "sha": "5059420b1c0e7008",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao băng rộng cố định",
+       "type": "line",
+       "n": 5,
+       "nulls": 0,
+       "sha": "d181e105f85f4f18",
+       "hidden": false
+      }
+     ]
+    },
+    "ef98720323bc2eaa": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "cb64abb320454f6c",
+     "x_first": "2017",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Doanh thu hoạt động viễn thông",
+       "type": "line",
+       "n": 8,
+       "nulls": 3,
+       "sha": "07a553dc7a561795",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao di động",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "ad700a5f0fea571d",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao băng rộng cố định",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "e91471eeb46e9010",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu và thuê bao, chỉ số 2021 = 100"
+   ],
+   "n_states": 4
+  },
+  "mt2|mt2-market|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tăng trưởng so với năm trước (%)",
+   "tab": "mt2",
+   "sub": "mt2-market",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "1612f17e2eaa9d0d": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "cb64abb320454f6c",
+     "x_first": "2017",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Doanh thu hoạt động viễn thông",
+       "type": "line",
+       "n": 8,
+       "nulls": 4,
+       "sha": "6dccd59c07cfb7a5",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao di động",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "6ade4433f9c9c448",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao băng rộng cố định",
+       "type": "line",
+       "n": 8,
+       "nulls": 1,
+       "sha": "d0b0875f4a1ec41f",
+       "hidden": false
+      }
+     ]
+    },
+    "7f68800d5ecf680e": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Doanh thu hoạt động viễn thông",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "328926bbd43dc599",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao di động",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "98fbb1c76d028d79",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao băng rộng cố định",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "53763a5e215d6123",
+       "hidden": false
+      }
+     ]
+    },
+    "b76989cfd05c3093": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "5900043de85139fe",
+     "x_first": "2021",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Doanh thu hoạt động viễn thông",
+       "type": "line",
+       "n": 5,
+       "nulls": 1,
+       "sha": "026946609109654a",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao di động",
+       "type": "line",
+       "n": 5,
+       "nulls": 0,
+       "sha": "4b2119a350dbe061",
+       "hidden": false
+      },
+      {
+       "label": "Thuê bao băng rộng cố định",
+       "type": "line",
+       "n": 5,
+       "nulls": 0,
+       "sha": "5dd0012ab6db1d20",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tăng trưởng so với năm trước (%)"
+   ],
+   "n_states": 3
+  },
+  "mt2|mt2-market|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Thuê bao tăng thêm ròng trong năm (triệu thuê bao)",
+   "tab": "mt2",
+   "sub": "mt2-market",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "443cccdc73812728": {
+     "type": "bar",
+     "labels_n": 9,
+     "labels_sha": "612961b63770b192",
+     "x_first": "2016",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Di động",
+       "type": "bar",
+       "n": 9,
+       "nulls": 2,
+       "sha": "68558e85ce2865e8",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng di động",
+       "type": "bar",
+       "n": 9,
+       "nulls": 6,
+       "sha": "63784d4f419c187c",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng cố định",
+       "type": "bar",
+       "n": 9,
+       "nulls": 2,
+       "sha": "50d196708d67e865",
+       "hidden": false
+      }
+     ]
+    },
+    "35684c1a72091f1e": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Di động",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "904493a1e764de39",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng di động",
+       "type": "bar",
+       "n": 3,
+       "nulls": 3,
+       "sha": "b4199f8703c5dc20",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng cố định",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "355952ff36bc200f",
+       "hidden": false
+      }
+     ]
+    },
+    "84a6c8c088e06040": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "5900043de85139fe",
+     "x_first": "2021",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Di động",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "28befb7273b1d038",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng di động",
+       "type": "bar",
+       "n": 5,
+       "nulls": 5,
+       "sha": "6955bdcfed600fbc",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng cố định",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "e9a4b4f9047aff68",
+       "hidden": false
+      }
+     ]
+    },
+    "4c12ea1341126906": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "cb64abb320454f6c",
+     "x_first": "2017",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Di động",
+       "type": "bar",
+       "n": 8,
+       "nulls": 1,
+       "sha": "3ed57eeb1726fd7f",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng di động",
+       "type": "bar",
+       "n": 8,
+       "nulls": 6,
+       "sha": "a044bf6eb6cb68c9",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng cố định",
+       "type": "bar",
+       "n": 8,
+       "nulls": 1,
+       "sha": "19446c9df8eec56c",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Thuê bao tăng thêm ròng trong năm (triệu thuê bao)"
+   ],
+   "n_states": 4
+  },
+  "mt2|mt2-market|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Mức thâm nhập dịch vụ",
+   "tab": "mt2",
+   "sub": "mt2-market",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "8c920f63df28e7c3": {
+     "type": "bar",
+     "labels_n": 10,
+     "labels_sha": "9f5348ce677ccb16",
+     "x_first": "2015",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Thuê bao di động / 100 dân",
+       "type": "line",
+       "n": 10,
+       "nulls": 1,
+       "sha": "5b33777c49ad281c",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng di động / 100 dân",
+       "type": "line",
+       "n": 10,
+       "nulls": 5,
+       "sha": "bb17231790cdef50",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng cố định / 100 hộ",
+       "type": "line",
+       "n": 10,
+       "nulls": 8,
+       "sha": "b233e8cb2cf8ce95",
+       "hidden": false
+      }
+     ]
+    },
+    "270bc9ed157d8f4b": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Thuê bao di động / 100 dân",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "bcb3e3885e9058d8",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng di động / 100 dân",
+       "type": "line",
+       "n": 3,
+       "nulls": 2,
+       "sha": "552f3ab13d8af359",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng cố định / 100 hộ",
+       "type": "line",
+       "n": 3,
+       "nulls": 2,
+       "sha": "84ef60704c9311bf",
+       "hidden": false
+      }
+     ]
+    },
+    "ec65fea7284feab9": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "5900043de85139fe",
+     "x_first": "2021",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Thuê bao di động / 100 dân",
+       "type": "line",
+       "n": 5,
+       "nulls": 0,
+       "sha": "d3d79def8e24587f",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng di động / 100 dân",
+       "type": "line",
+       "n": 5,
+       "nulls": 4,
+       "sha": "2cf9862ccc71c3c2",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng cố định / 100 hộ",
+       "type": "line",
+       "n": 5,
+       "nulls": 4,
+       "sha": "9a48fa5c623eca19",
+       "hidden": false
+      }
+     ]
+    },
+    "e001ab0eec7f89f8": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "cb64abb320454f6c",
+     "x_first": "2017",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Thuê bao di động / 100 dân",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "2b971c586743e0d5",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng di động / 100 dân",
+       "type": "line",
+       "n": 8,
+       "nulls": 5,
+       "sha": "14e45404212ebac5",
+       "hidden": false
+      },
+      {
+       "label": "Băng rộng cố định / 100 hộ",
+       "type": "line",
+       "n": 8,
+       "nulls": 6,
+       "sha": "7d6efdfbf57c0fad",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Mức thâm nhập dịch vụ"
+   ],
+   "n_states": 4
+  },
+  "mt2|mt2-market|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Doanh thu của các tập đoàn viễn thông (nghìn tỷ đồng)",
+   "tab": "mt2",
+   "sub": "mt2-market",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "748467ac3b650f42": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Viettel",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "3870a694dbc45a25",
+       "hidden": false
+      },
+      {
+       "label": "VNPT",
+       "type": "bar",
+       "n": 3,
+       "nulls": 1,
+       "sha": "ab4beba40b707b08",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu của các tập đoàn viễn thông (nghìn tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt2|mt2-market|chartjs|#5": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Lợi nhuận trước thuế của các tập đoàn viễn thông (nghìn tỷ đồng)",
+   "tab": "mt2",
+   "sub": "mt2-market",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "9b17cdf469c6c439": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Viettel",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ed5a16629f4fb2b0",
+       "hidden": false
+      },
+      {
+       "label": "VNPT",
+       "type": "bar",
+       "n": 3,
+       "nulls": 1,
+       "sha": "8a08119e38506523",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Lợi nhuận trước thuế của các tập đoàn viễn thông (nghìn tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt2|mt2-mobile|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Trạm 5G: số thực hiện và mục tiêu đã công bố (trạm)",
+   "tab": "mt2",
+   "sub": "mt2-mobile",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "818c5ef1b5a0cd99": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "db6ba191076ed178",
+     "x_first": "T10/2024",
+     "x_last": "T12/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Toàn quốc · thực hiện",
+       "type": "bar",
+       "n": 8,
+       "nulls": 2,
+       "sha": "d3724b55594061ba",
+       "hidden": false
+      },
+      {
+       "label": "Viettel · thực hiện",
+       "type": "bar",
+       "n": 8,
+       "nulls": 6,
+       "sha": "cfeeadb07bbd99db",
+       "hidden": false
+      },
+      {
+       "label": "Toàn quốc · mục tiêu",
+       "type": "bar",
+       "n": 8,
+       "nulls": 7,
+       "sha": "e49655569c66b8c4",
+       "hidden": false
+      },
+      {
+       "label": "Viettel · mục tiêu: 30.000 + 15.000 trạm xây thêm (tự tính)",
+       "type": "bar",
+       "n": 8,
+       "nulls": 7,
+       "sha": "c1685bdd8d3ae27f",
+       "hidden": false
+      },
+      {
+       "label": "Viettel · mục tiêu vị trí trạm",
+       "type": "bar",
+       "n": 8,
+       "nulls": 7,
+       "sha": "423c7fb2b5733097",
+       "hidden": false
+      }
+     ]
+    },
+    "504090e183c6ddc9": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "aa2890408fef0732",
+     "x_first": "T3/2026",
+     "x_last": "T12/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Toàn quốc · thực hiện",
+       "type": "bar",
+       "n": 3,
+       "nulls": 1,
+       "sha": "4a0b436665ee8979",
+       "hidden": false
+      },
+      {
+       "label": "Viettel · thực hiện",
+       "type": "bar",
+       "n": 3,
+       "nulls": 3,
+       "sha": "b4199f8703c5dc20",
+       "hidden": false
+      },
+      {
+       "label": "Toàn quốc · mục tiêu",
+       "type": "bar",
+       "n": 3,
+       "nulls": 3,
+       "sha": "b4199f8703c5dc20",
+       "hidden": false
+      },
+      {
+       "label": "Viettel · mục tiêu: 30.000 + 15.000 trạm xây thêm (tự tính)",
+       "type": "bar",
+       "n": 3,
+       "nulls": 2,
+       "sha": "cec100d5b2fec5a3",
+       "hidden": false
+      },
+      {
+       "label": "Viettel · mục tiêu vị trí trạm",
+       "type": "bar",
+       "n": 3,
+       "nulls": 2,
+       "sha": "6d0603364f10d04b",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Trạm 5G: số thực hiện và mục tiêu đã công bố (trạm)"
+   ],
+   "n_states": 2
+  },
+  "mt2|mt2-mobile|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Độ phủ 5G theo dân số: thực hiện và mục tiêu (%)",
+   "tab": "mt2",
+   "sub": "mt2-mobile",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c6da5c3db081bfe7": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "23c44af8706a4b37",
+     "x_first": "T7/2025",
+     "x_last": "T12/2030",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Toàn quốc · thực hiện",
+       "type": "bar",
+       "n": 8,
+       "nulls": 2,
+       "sha": "fcca762dc1719c53",
+       "hidden": false
+      },
+      {
+       "label": "VNPT · mục tiêu",
+       "type": "bar",
+       "n": 8,
+       "nulls": 7,
+       "sha": "74600b73f40dfa50",
+       "hidden": false
+      },
+      {
+       "label": "Toàn quốc · mục tiêu",
+       "type": "bar",
+       "n": 8,
+       "nulls": 6,
+       "sha": "ad320b943653fb98",
+       "hidden": false
+      },
+      {
+       "label": "Viettel · mục tiêu",
+       "type": "bar",
+       "n": 8,
+       "nulls": 7,
+       "sha": "892a577d404b0854",
+       "hidden": false
+      }
+     ]
+    },
+    "643b2c47309f7057": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "0501539c45dac262",
+     "x_first": "T9/2026",
+     "x_last": "T12/2030",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Toàn quốc · thực hiện",
+       "type": "bar",
+       "n": 3,
+       "nulls": 2,
+       "sha": "cd7f9e70c91fa690",
+       "hidden": false
+      },
+      {
+       "label": "VNPT · mục tiêu",
+       "type": "bar",
+       "n": 3,
+       "nulls": 2,
+       "sha": "1991019f0da415ab",
+       "hidden": false
+      },
+      {
+       "label": "Toàn quốc · mục tiêu",
+       "type": "bar",
+       "n": 3,
+       "nulls": 2,
+       "sha": "7e57b84eef50730c",
+       "hidden": false
+      },
+      {
+       "label": "Viettel · mục tiêu",
+       "type": "bar",
+       "n": 3,
+       "nulls": 2,
+       "sha": "30135c1057787b29",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Độ phủ 5G theo dân số: thực hiện và mục tiêu (%)"
+   ],
+   "n_states": 2
+  },
+  "mt2|mt2-mobile|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Thuê bao 5G: thực hiện và mục tiêu (triệu)",
+   "tab": "mt2",
+   "sub": "mt2-mobile",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "f76539132a242241": {
+     "type": "bar",
+     "labels_n": 9,
+     "labels_sha": "cb15d70e50d640e4",
+     "x_first": "T11/2024",
+     "x_last": "T9/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Toàn quốc · thực hiện",
+       "type": "bar",
+       "n": 9,
+       "nulls": 5,
+       "sha": "5bb2b1902603f850",
+       "hidden": false
+      },
+      {
+       "label": "Viettel · thực hiện",
+       "type": "bar",
+       "n": 9,
+       "nulls": 5,
+       "sha": "7d6abd252784b410",
+       "hidden": false
+      },
+      {
+       "label": "Viettel · mục tiêu",
+       "type": "bar",
+       "n": 9,
+       "nulls": 8,
+       "sha": "9fc8c08fe912dfa5",
+       "hidden": false
+      }
+     ]
+    },
+    "ef367234d99a7dad": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "6ccfb3539c532c04",
+     "x_first": "T3/2026",
+     "x_last": "T9/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Toàn quốc · thực hiện",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "77ef9444689e0104",
+       "hidden": false
+      },
+      {
+       "label": "Viettel · thực hiện",
+       "type": "bar",
+       "n": 3,
+       "nulls": 3,
+       "sha": "b4199f8703c5dc20",
+       "hidden": false
+      },
+      {
+       "label": "Viettel · mục tiêu",
+       "type": "bar",
+       "n": 3,
+       "nulls": 3,
+       "sha": "b4199f8703c5dc20",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Thuê bao 5G: thực hiện và mục tiêu (triệu)"
+   ],
+   "n_states": 2
+  },
+  "mt2|mt2-policy>law|svg|#0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>law",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "3b299df3d2bac45a": {
+     "paths": 0,
+     "rects": 0,
+     "circles": 4,
+     "texts_n": 16,
+     "text_sha": "3e3f34a9a885ec87",
+     "datasets": []
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|mt2-policy>law|svg|#1": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>law",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "f01e5250eef4ea97": {
+     "paths": 0,
+     "rects": 4,
+     "circles": 0,
+     "texts_n": 12,
+     "text_sha": "fb5e66ca427eda40",
+     "datasets": []
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|mt2-policy>law|svg|#2": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>law",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "f2fb8bcf382a66ef": {
+     "paths": 0,
+     "rects": 2,
+     "circles": 0,
+     "texts_n": 11,
+     "text_sha": "443e9dc8e0ccfc52",
+     "datasets": []
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|mt2-policy>law|svg|#3": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>law",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "901acfbbb74f067b": {
+     "paths": 1,
+     "rects": 2,
+     "circles": 0,
+     "texts_n": 12,
+     "text_sha": "dce799fe48ffc327",
+     "datasets": []
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|mt2-policy>law|svg|#4": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>law",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "6c267ad2fd476fbb": {
+     "paths": 0,
+     "rects": 3,
+     "circles": 0,
+     "texts_n": 9,
+     "text_sha": "3a2cbcf79394e6bd",
+     "datasets": []
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|mt2-policy>spec|svg|#0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>spec",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "6d95337e58c197bb": {
+     "paths": 0,
+     "rects": 8,
+     "circles": 0,
+     "texts_n": 24,
+     "text_sha": "134965b85955381f",
+     "datasets": []
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|mt2-policy>spec|svg|#1": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>spec",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ef7c80c6e33fcc68": {
+     "paths": 0,
+     "rects": 5,
+     "circles": 0,
+     "texts_n": 20,
+     "text_sha": "e220fe702aeb72ff",
+     "datasets": []
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|mt2-policy>spec|svg|#2": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>spec",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "a9974881f977f6b5": {
+     "paths": 0,
+     "rects": 4,
+     "circles": 0,
+     "texts_n": 17,
+     "text_sha": "05980c766c3db448",
+     "datasets": []
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|mt2-policy>spec|svg|#3": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>spec",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7721513590df3915": {
+     "paths": 0,
+     "rects": 3,
+     "circles": 0,
+     "texts_n": 14,
+     "text_sha": "1f3637c140fdb625",
+     "datasets": []
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|mt2-policy>spec|svg|#4": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>spec",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "d7eb0c502b9e91a3": {
+     "paths": 0,
+     "rects": 3,
+     "circles": 0,
+     "texts_n": 14,
+     "text_sha": "bf303d670ce12695",
+     "datasets": []
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|mt2-tower|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "CTR: số trạm sở hữu (trạm)",
+   "tab": "mt2",
+   "sub": "mt2-tower",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "351d62b597bf5f5f": {
+     "type": "bar",
+     "labels_n": 17,
+     "labels_sha": "360fb32773cfae8d",
+     "x_first": "T9/2020",
+     "x_last": "T10/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Trạm sở hữu",
+       "type": "bar",
+       "n": 17,
+       "nulls": 0,
+       "sha": "c7b9f0eb75aaa6c9",
+       "hidden": false
+      }
+     ]
+    },
+    "f11773842462aed8": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "4c71555007dbfb9d",
+     "x_first": "T5/2026",
+     "x_last": "T10/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Trạm sở hữu",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "959c338e582c8404",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "CTR: số trạm sở hữu (trạm)"
+   ],
+   "n_states": 2
+  },
+  "mt2|mt2-tower|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "CTR: số trạm có từ 2 nhà mạng thuê trở lên (trạm)",
+   "tab": "mt2",
+   "sub": "mt2-tower",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "241991038140b442": {
+     "type": "bar",
+     "labels_n": 13,
+     "labels_sha": "1e8c1f7426e53d1f",
+     "x_first": "T12/2021",
+     "x_last": "T10/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Trạm có ≥2 khách thuê",
+       "type": "bar",
+       "n": 13,
+       "nulls": 0,
+       "sha": "a59734b73e61b457",
+       "hidden": false
+      }
+     ]
+    },
+    "9f8226db4867aab5": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "30d3828d2d607c2c",
+     "x_first": "T11/2025",
+     "x_last": "T10/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Trạm có ≥2 khách thuê",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "b73f7eb8aa6cd6cb",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "CTR: số trạm có từ 2 nhà mạng thuê trở lên (trạm)"
+   ],
+   "n_states": 2
+  },
+  "mt2|mt2-tower|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "CTR: doanh thu theo mảng (tỷ đồng)",
+   "tab": "mt2",
+   "sub": "mt2-tower",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "de882477caa8cfb4": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Xây lắp",
+       "type": "bar",
+       "n": 3,
+       "nulls": 1,
+       "sha": "ae9a61b3c8b2b719",
+       "hidden": false
+      },
+      {
+       "label": "Vận hành khai thác",
+       "type": "bar",
+       "n": 3,
+       "nulls": 1,
+       "sha": "cd218290d1ac58ce",
+       "hidden": false
+      },
+      {
+       "label": "Hạ tầng cho thuê",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "93dcbeed62921b94",
+       "hidden": false
+      },
+      {
+       "label": "Giải pháp tích hợp",
+       "type": "bar",
+       "n": 3,
+       "nulls": 1,
+       "sha": "9c3e1d2b3e7a1241",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "CTR: doanh thu theo mảng (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt2|mt2-tower|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "CTR: biên lợi nhuận gộp theo mảng (%)",
+   "tab": "mt2",
+   "sub": "mt2-tower",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "4bd2f3e415203ea5": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Hạ tầng cho thuê",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "57d17dfd346ef0f2",
+       "hidden": false
+      },
+      {
+       "label": "Vận hành khai thác",
+       "type": "bar",
+       "n": 3,
+       "nulls": 1,
+       "sha": "9f662fca48a90828",
+       "hidden": false
+      },
+      {
+       "label": "Xây lắp",
+       "type": "bar",
+       "n": 3,
+       "nulls": 2,
+       "sha": "e74c37ad5b4a47b6",
+       "hidden": false
+      },
+      {
+       "label": "Giải pháp tích hợp",
+       "type": "bar",
+       "n": 3,
+       "nulls": 1,
+       "sha": "5dacc323fa63f2c2",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "CTR: biên lợi nhuận gộp theo mảng (%)"
+   ],
+   "n_states": 1
+  },
+  "mt2|mt2-tower|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "CTR: doanh thu hạ tầng cho thuê trên mỗi trạm sở hữu · chỉ số tham chiếu (triệu đồng/trạm/năm)",
+   "tab": "mt2",
+   "sub": "mt2-tower",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "5280959183319c14": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Doanh thu hạ tầng cho thuê / trạm sở hữu cuối năm",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "dea283ca17121be9",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "CTR: doanh thu hạ tầng cho thuê trên mỗi trạm sở hữu · chỉ số tham chiếu (triệu đồng/trạm/năm)"
+   ],
+   "n_states": 1
+  }
+ },
+ "tables": {
+  "mt14|mt14-fin|table|#0": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "mt14-fin",
+   "base": "#0",
+   "title": "",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "3439473e5b425b1b": {
+     "rows": 6,
+     "cols": 3
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|mt14-listed|table|#0": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "mt14-listed",
+   "base": "#0",
+   "title": "Định giá so với hiệu quả sinh lời",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "f2a6bad0ec82b025": {
+     "rows": 12,
+     "cols": 9
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|mt14-listed|table|#1": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "mt14-listed",
+   "base": "#1",
+   "title": "Doanh nghiệp niêm yết có hoạt động viễn thông",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "fa9f9fef11dcee08": {
+     "rows": 12,
+     "cols": 13
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|mt14-rsflow|table|#0": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "mt14-rsflow",
+   "base": "#0",
+   "title": "Lịch sử xếp hạng sức mạnh giá",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "b7b1661fd20fef4d": {
+     "rows": 12,
+     "cols": 53
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|valuation|table|#0": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#0",
+   "title": "Chi tiết theo mã11 mã",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "3412add3ab33e5f7": {
+     "rows": 13,
+     "cols": 13
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|valuation|table|#1": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#1",
+   "title": "Chi tiết theo mã11 mã",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "791e8c1ce725f616": {
+     "rows": 3,
+     "cols": 7
+    }
+   },
+   "n_states": 1
+  },
+  "mt15||table|#0": {
+   "id": "",
+   "tab": "mt15",
+   "sub": "",
+   "base": "#0",
+   "title": "Chỉ báo nào thực sự báo trước lợi nhuận?i",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "bf89ad0710005c0b": {
+     "rows": 19,
+     "cols": 8
+    }
+   },
+   "n_states": 1
+  },
+  "mt15||table|#1": {
+   "id": "",
+   "tab": "mt15",
+   "sub": "",
+   "base": "#1",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "08497af8f9ed8744": {
+     "rows": 7,
+     "cols": 6
+    }
+   },
+   "n_states": 1
+  },
+  "mt1|mt1-map|table|#0": {
+   "id": "",
+   "tab": "mt1",
+   "sub": "mt1-map",
+   "base": "#0",
+   "title": "",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7fc32add15b8fa18": {
+     "rows": 12,
+     "cols": 10
+    }
+   },
+   "n_states": 1
+  },
+  "mt1|mt1-outlook|table|#0": {
+   "id": "",
+   "tab": "mt1",
+   "sub": "mt1-outlook",
+   "base": "#0",
+   "title": "Mốc phía trước đã có nguồn",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "b64955c7ad2a96ed": {
+     "rows": 14,
+     "cols": 7
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|mt2-mobile|table|#0": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "mt2-mobile",
+   "base": "#0",
+   "title": "Tiến độ 5G theo nhà mạng: số thực tế đã công bố",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c2c7c74bceef475d": {
+     "rows": 11,
+     "cols": 5
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|mt2-policy>law|table|#0": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>law",
+   "base": "#0",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "4ac5c227b7430e07": {
+     "rows": 4,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|mt2-policy>law|table|#1": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>law",
+   "base": "#1",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "e1051ea0511ed9e5": {
+     "rows": 3,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|mt2-policy>law|table|#2": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>law",
+   "base": "#2",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "75eeb047dbd3297e": {
+     "rows": 3,
+     "cols": 4
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|mt2-policy>law|table|#3": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>law",
+   "base": "#3",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "0f0fb9dfb105df6c": {
+     "rows": 3,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|mt2-policy>spec|table|#0": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>spec",
+   "base": "#0",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "294eaab4fd0a6086": {
+     "rows": 8,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|mt2-policy>spec|table|#1": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>spec",
+   "base": "#1",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "e5c9b6fb825838c0": {
+     "rows": 6,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|mt2-policy>spec|table|#2": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>spec",
+   "base": "#2",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "ad4194dab2e5b7a6": {
+     "rows": 5,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|mt2-policy>spec|table|#3": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>spec",
+   "base": "#3",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "fb2e19ebe5bcf8a3": {
+     "rows": 4,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|mt2-policy>spec|table|#4": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "mt2-policy>spec",
+   "base": "#4",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "79a33f328fe15b42": {
+     "rows": 4,
+     "cols": 2
+    }
+   },
+   "n_states": 1
+  }
+ },
+ "anchors": {
+  "ids": [
+   "cy-c-cy-d-validation",
+   "cy-c-cy-s5-compare",
+   "cy-c-cy-s5-cum",
+   "cy-c-ind-ctr_rev_yoy",
+   "cy-c-ind-fox_capex",
+   "cy-c-ind-fox_gm",
+   "cy-c-ind-fox_rev_yoy",
+   "cy-c-ind-mob_bb",
+   "cy-c-ind-nso_rev_yoy",
+   "cy-c-main",
+   "cy-c-q-contrib",
+   "cy-c-q-gm",
+   "cy-c-q-npat",
+   "cy-c-q-op",
+   "cy-c-q-rev",
+   "cy-d-contrib-host",
+   "cy-d-validation-host",
+   "cy-s1",
+   "cy-s2",
+   "cy-s3",
+   "cy-s4",
+   "cy-s5",
+   "cy-s5-compare-host",
+   "cy-s5-cum-host",
+   "cy-s6",
+   "cyHatch32ny4",
+   "cySwH",
+   "dataBrief",
+   "fs-sb-body",
+   "fs-sb-g-bat-dong-san",
+   "fs-sb-g-hoa-chat",
+   "fs-sb-g-thuc-pham-do-uong",
+   "fs-sb-g-thuy-san",
+   "fs-sb-g-van-tai",
+   "fs-sb-g-xay-dung-au-tu-cong",
+   "fs-sb-root",
+   "fsMessage",
+   "fsOptions",
+   "fsQuery",
+   "fsSearch",
+   "ind-ctr_rev_yoy-host",
+   "ind-fox_capex-host",
+   "ind-fox_gm-host",
+   "ind-fox_rev_yoy-host",
+   "ind-mob_bb-host",
+   "ind-nso_rev_yoy-host",
+   "mt1-map",
+   "mt1-map-tab",
+   "mt1-outlook",
+   "mt1-outlook-tab",
+   "mt14-fin",
+   "mt14-fin-tab",
+   "mt14-listed",
+   "mt14-listed-tab",
+   "mt14-rsflow",
+   "mt14-rsflow-tab",
+   "mt2-fixed",
+   "mt2-fixed-fox",
+   "mt2-fixed-infra",
+   "mt2-fixed-subs",
+   "mt2-fixed-tab",
+   "mt2-market",
+   "mt2-market-compete",
+   "mt2-market-size",
+   "mt2-market-subs",
+   "mt2-market-tab",
+   "mt2-mobile",
+   "mt2-mobile-network",
+   "mt2-mobile-tab",
+   "mt2-mobile-usage",
+   "mt2-policy",
+   "mt2-policy-tab",
+   "mt2-tower",
+   "mt2-tower-ctr",
+   "mt2-tower-rev",
+   "mt2-tower-tab",
+   "of-mt14-consensus",
+   "of-mt14-valuation",
+   "of-mt14-valuation-tab",
+   "pane-mt1",
+   "pane-mt14",
+   "pane-mt15",
+   "pane-mt2",
+   "pane-mt7",
+   "pane-mtj",
+   "pf-style",
+   "pn-event-ev15",
+   "pv-style",
+   "pv-subnav-style",
+   "q-gm-host",
+   "q-npat-host",
+   "q-op-host",
+   "q-rev-host",
+   "research-tab-mt15",
+   "sector-boot-style",
+   "sector-cycle",
+   "sectorAssessment",
+   "tvc-css",
+   "tvc-ma",
+   "tvc-mc",
+   "tvc-mh",
+   "vp-m-1-1",
+   "vp-m-1-2",
+   "vp-m-1-3",
+   "vp-m-2-1",
+   "vp-m-2-2",
+   "vp-m-2-3",
+   "vp-pane-law",
+   "vp-pane-spec",
+   "vp-tabbtn-law",
+   "vp-tabbtn-spec",
+   "vp-tabs",
+   "vt-5g-coverage-host-8",
+   "vt-5g-stations-host-7",
+   "vt-5g-subs-host-9",
+   "vt-cp-profit-host-6",
+   "vt-cp-rev-host-5",
+   "vt-fin-breadth-host",
+   "vt-fin-capex-host",
+   "vt-fin-cip-host",
+   "vt-fin-conversion-host",
+   "vt-fin-cost-host",
+   "vt-fin-debt-host",
+   "vt-fin-dso-host",
+   "vt-fin-dupont-host",
+   "vt-fin-fcf-host",
+   "vt-fin-funding-host",
+   "vt-fin-intensity-host",
+   "vt-fin-interest-host",
+   "vt-fin-levdist-host",
+   "vt-fin-leverage-host",
+   "vt-fin-map-host",
+   "vt-fin-margin-host",
+   "vt-fin-pnl-host",
+   "vt-fin-pool-host",
+   "vt-fin-recv-host",
+   "vt-fin-returns-host",
+   "vt-fin-roic-cycle-host",
+   "vt-fin-season-host",
+   "vt-fx-fox-host-15",
+   "vt-fx-fox-scope-host-14",
+   "vt-fx-hh-host-13",
+   "vt-fx-hhpct-host-11",
+   "vt-fx-subs-host-12",
+   "vt-gr-index-host-1",
+   "vt-gr-netadd-host-3",
+   "vt-gr-pen-host-4",
+   "vt-gr-yoy-host-2",
+   "vt-news",
+   "vt-policy",
+   "vt-tw-bridge-host-20",
+   "vt-tw-cotenant-host-17",
+   "vt-tw-margin-host-19",
+   "vt-tw-seg-host-18",
+   "vt-tw-towers-host-16"
+  ],
+  "subs": [
+   "valuation"
+  ],
+  "hrefs": [
+   "#",
+   "#vp-m-1-1",
+   "#vp-m-1-2",
+   "#vp-m-1-3",
+   "#vp-m-2-1",
+   "#vp-m-2-2",
+   "#vp-m-2-3"
+  ],
+  "routes": [
+   "?ov=map#mt1",
+   "?ov=outlook#mt1",
+   "?policy=spec&cy=all#mt15",
+   "?policy=spec&cy=all#mt7",
+   "?policy=spec&cy=all#mtj",
+   "?policy=spec&fin=fin#mt14",
+   "?policy=spec&fin=listed#mt14",
+   "?policy=spec&fin=listed&sub=valuation#mt14",
+   "?policy=spec&sub=valuation&fin=rsflow#mt14",
+   "?section=fixed#mt2",
+   "?section=market#mt2",
+   "?section=mobile#mt2",
+   "?section=policy#mt2",
+   "?section=policy&policy=law#mt2",
+   "?section=policy&policy=spec#mt2",
+   "?section=tower#mt2"
+  ]
+ },
+ "text_numbers": {
+  "mt1": {
+   "+5,0%": 2,
+   "+94%": 1,
+   "+94,3%": 1,
+   "0.1": 1,
+   "0.2": 1,
+   "00": 2,
+   "01": 2,
+   "04": 1,
+   "09": 22,
+   "1": 3,
+   "1,03": 2,
+   "1.270": 1,
+   "1.534": 1,
+   "1.973": 1,
+   "10": 4,
+   "10,6": 1,
+   "10.007": 1,
+   "100%": 1,
+   "11": 2,
+   "1132": 1,
+   "12": 2,
+   "12.080": 2,
+   "15.000": 2,
+   "15.653": 1,
+   "16": 1,
+   "2": 13,
+   "2.000": 1,
+   "2.052": 1,
+   "2.1": 1,
+   "2.788": 1,
+   "20": 1,
+   "20%": 1,
+   "2024": 2,
+   "2025": 13,
+   "2026": 28,
+   "2027": 2,
+   "2028": 1,
+   "2029": 1,
+   "2030": 3,
+   "22.000": 1,
+   "25,1": 2,
+   "27,2": 2,
+   "29": 1,
+   "3": 6,
+   "30": 6,
+   "30.000": 1,
+   "31": 1,
+   "31,17%": 1,
+   "380,0": 2,
+   "4": 3,
+   "403,5": 1,
+   "46,1": 1,
+   "5": 37,
+   "5.100": 2,
+   "5.500": 1,
+   "50.000": 2,
+   "51.982": 1,
+   "55": 2,
+   "56": 1,
+   "572": 1,
+   "59.810": 1,
+   "60%": 4,
+   "60.034": 3,
+   "64.564": 1,
+   "647": 1,
+   "653": 1,
+   "66.10": 1,
+   "7.255": 1,
+   "8": 1,
+   "85%": 2,
+   "9": 3,
+   "900": 6,
+   "97%": 1,
+   "98%": 1,
+   "99%": 2
+  },
+  "mt2": {
+   "+0,7%": 1,
+   "+1,4%": 1,
+   "+10,8%": 1,
+   "+11,4%": 1,
+   "+13,2%": 1,
+   "+14,0%": 1,
+   "+14,7%": 1,
+   "+16,0%": 2,
+   "+2,4%": 3,
+   "+35,8%": 2,
+   "+4,4": 1,
+   "+5,0%": 5,
+   "+5,3%": 1,
+   "+51,7%": 1,
+   "+6,9%": 2,
+   "+606": 1,
+   "+688": 1,
+   "+80": 1,
+   "+94,3%": 1,
+   "-98,8%": 1,
+   "0": 24,
+   "0,143": 3,
+   "0,2": 1,
+   "0,225": 3,
+   "01": 33,
+   "02": 16,
+   "03": 15,
+   "04": 2,
+   "05": 5,
+   "07": 9,
+   "09": 25,
+   "1": 34,
+   "1,03": 3,
+   "1,6": 1,
+   "1.000": 3,
+   "1.056,9": 2,
+   "1.077": 8,
+   "1.079": 4,
+   "1.1": 3,
+   "1.2": 3,
+   "1.3": 3,
+   "1.4": 1,
+   "1.955": 1,
+   "1.995": 3,
+   "1.996": 3,
+   "10": 26,
+   "10,0": 1,
+   "10.606": 1,
+   "100": 13,
+   "100%": 4,
+   "11": 10,
+   "1132": 9,
+   "118,6": 1,
+   "119": 1,
+   "12": 26,
+   "12.000": 2,
+   "12.080": 3,
+   "120,7": 1,
+   "121,3": 2,
+   "13": 4,
+   "131,7": 1,
+   "143.000": 2,
+   "15": 18,
+   "15%": 4,
+   "15.000": 5,
+   "16": 1,
+   "163": 6,
+   "17": 1,
+   "17.500": 1,
+   "18,2": 4,
+   "18.000": 1,
+   "19.920,8": 1,
+   "19.921": 1,
+   "193": 6,
+   "2": 48,
+   "2%": 1,
+   "2,0": 1,
+   "2.061": 1,
+   "2.1": 3,
+   "2.2": 3,
+   "2.3": 2,
+   "2.500": 7,
+   "2.582": 6,
+   "2.600": 7,
+   "20": 3,
+   "20%": 1,
+   "20.000": 6,
+   "2009": 2,
+   "2015": 2,
+   "2016": 1,
+   "2017": 2,
+   "2018": 4,
+   "2019": 4,
+   "2020": 3,
+   "2021": 7,
+   "2023": 18,
+   "2024": 59,
+   "2025": 96,
+   "2026": 67,
+   "2027": 1,
+   "2028": 1,
+   "2029": 1,
+   "2030": 11,
+   "2031": 6,
+   "21": 1,
+   "21.910": 1,
+   "22": 1,
+   "220,4": 1,
+   "220.400": 1,
+   "225.000": 1,
+   "23.500": 5,
+   "24": 6,
+   "24.000": 1,
+   "240": 3,
+   "25": 2,
+   "25,1": 4,
+   "26": 1,
+   "27,2": 4,
+   "28%": 1,
+   "28,8%": 1,
+   "28,9%": 1,
+   "3": 43,
+   "3%": 1,
+   "3,0": 1,
+   "3.000": 5,
+   "3.1": 1,
+   "3.2": 1,
+   "3.233": 1,
+   "3.3": 1,
+   "3.700": 3,
+   "3.800": 6,
+   "3.900": 3,
+   "3.983": 2,
+   "30": 8,
+   "30%": 3,
+   "30.000": 11,
+   "31": 6,
+   "3168": 4,
+   "34%": 1,
+   "35.000": 1,
+   "36.000": 1,
+   "380,0": 1,
+   "4": 15,
+   "4,0": 1,
+   "4.1": 1,
+   "4.2": 1,
+   "4.763": 1,
+   "40%": 1,
+   "40.000": 6,
+   "41": 2,
+   "45%": 1,
+   "5": 98,
+   "5,5": 2,
+   "5,6": 1,
+   "5.500": 2,
+   "5.656": 1,
+   "50": 2,
+   "50%": 1,
+   "52.500": 1,
+   "53%": 1,
+   "55": 1,
+   "56,8": 1,
+   "57": 9,
+   "6": 1,
+   "6%": 1,
+   "6.000": 1,
+   "6.257": 1,
+   "6.500": 8,
+   "60": 1,
+   "60%": 6,
+   "60.034": 6,
+   "600.000": 7,
+   "63": 2,
+   "63,0": 1,
+   "65": 8,
+   "653": 1,
+   "653,0": 1,
+   "7": 4,
+   "7.533": 4,
+   "70%": 1,
+   "70.000": 1,
+   "700": 15,
+   "71,4": 1,
+   "75": 2,
+   "8": 15,
+   "8,0": 1,
+   "80": 2,
+   "80%": 4,
+   "84,7": 1,
+   "85": 1,
+   "85%": 3,
+   "857": 3,
+   "87,4": 2,
+   "87,4%": 1,
+   "89": 1,
+   "89%": 1,
+   "9": 11,
+   "90": 1,
+   "90%": 3,
+   "900": 29,
+   "91,9": 1,
+   "91,9%": 5,
+   "93,4": 2,
+   "93,4%": 3,
+   "95,4": 1,
+   "99": 2,
+   "99%": 9
+  }
+ },
+ "errors": [
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+  "http 404: /Vien-thong/journal.json?t=1797213600243",
+  "pageerror: e.target.closest is not a function"
+ ],
+ "subtabs_visited": [
+  "mt1 :: Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan",
+  "mt1 :: Tổng quan ngành > 01Triển vọngMốc cấp phép, 5G, kế hoạch",
+  "mt2 :: Bức tranh ngành > 01Toàn thị trường",
+  "mt2 :: Bức tranh ngành > 02Di động & 5G",
+  "mt2 :: Bức tranh ngành > 03Internet cố định",
+  "mt2 :: Bức tranh ngành > 04TowerCo & hạ tầng",
+  "mt2 :: Bức tranh ngành > 05Chính sách",
+  "mt2 :: Bức tranh ngành > 05Chính sách > 1. Tần số và mạng 5GĐầu vào – quyền sử dụng tần số",
+  "mt2 :: Bức tranh ngành > 05Chính sách > 2. Khung pháp lý và hạ tầng sốLuật, định hướng, vệ tinh",
+  "mt14 :: Tài chính ngành > 01Tài chính ngành",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết",
+  "mt14 :: Tài chính ngành > 03Định giá",
+  "mt14 :: Tài chính ngành > 04Sức mạnh giá"
+ ],
+ "clicked": [
+  "mt1 :: [tab] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ > CTR",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ > CTR > Mã",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ > FOX",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ > VGI",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ > MFS",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ > TTN",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ > VTC",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ > ABC",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ > SGT",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ > ELC",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ > ICT",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng dịch vụ > POT",
+  "mt1 :: [btn] Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái · mức liên quan > Dòng tiền",
+  "mt1 :: [tab] Tổng quan ngành > 01Triển vọngMốc cấp phép, 5G, kế hoạch",
+  "mt1 :: [btn] Tổng quan ngành > 01Triển vọngMốc cấp phép, 5G, kế hoạch > Gọn",
+  "mt1 :: [btn] Tổng quan ngành > 01Triển vọngMốc cấp phép, 5G, kế hoạch > Gọn > Đầy đủ",
+  "mt2 :: [tab] Bức tranh ngành > 01Toàn thị trường",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn thị trường > 3",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn thị trường > 3 > Doanh thu và thuê bao, chỉ số 2021 = 100120,72025 · +6,9% so",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn thị trường > 3 > Doanh thu và thuê bao, chỉ số 2021 = 100 · Thuê bao di động9",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn thị trường > 3 > Mức thâm nhập dịch vụ · Thuê bao di động / 100 dân118,62025 ",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn thị trường > 3 > Mức thâm nhập dịch vụ · Băng rộng di động / 100 dân84,72023 ",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn thị trường > 3 > Doanh thu của các tập đoàn viễn thông · Viettel220,4nghìn tỷ",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn thị trường > 3 > Lợi nhuận trước thuế của các tập đoàn viễn thông · Viettel56",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn thị trường > 5",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn thị trường > 8",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn thị trường > 10",
+  "mt2 :: [btn] Bức tranh ngành > 01Toàn thị trường > Tất cả",
+  "mt2 :: [tab] Bức tranh ngành > 02Di động & 5G",
+  "mt2 :: [tab] Bức tranh ngành > 03Internet cố định",
+  "mt2 :: [btn] Bức tranh ngành > 03Internet cố định > Tỷ lệ hộ gia đình sử dụng cáp quang87,4%2025 · +4,4 đ.p. so ",
+  "mt2 :: [btn] Bức tranh ngành > 03Internet cố định > Thuê bao Internet băng rộng cố định25,1triệu thuê bao2025 · ",
+  "mt2 :: [tab] Bức tranh ngành > 04TowerCo & hạ tầng",
+  "mt2 :: [btn] Bức tranh ngành > 04TowerCo & hạ tầng > CTR12.080T10/2026 · +0,7% so kỳ trước",
+  "mt2 :: [btn] Bức tranh ngành > 04TowerCo & hạ tầng > CTR · Trạm có ≥2 khách thuê653,0T10/2026 · +14,0% so kỳ trướ",
+  "mt2 :: [btn] Bức tranh ngành > 04TowerCo & hạ tầng > CTR · Doanh thu hạ tầng cho thuê / trạm sở hữu cuối năm71,4t",
+  "mt2 :: [tab] Bức tranh ngành > 05Chính sách",
+  "mt2 :: [tab] Bức tranh ngành > 05Chính sách > 1. Tần số và mạng 5GĐầu vào – quyền sử dụng tần số",
+  "mt2 :: [tab] Bức tranh ngành > 05Chính sách > 2. Khung pháp lý và hạ tầng sốLuật, định hướng, vệ tinh",
+  "mt14 :: [tab] Tài chính ngành > 01Tài chính ngành",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết",
+  "mt14 :: [tab] Tài chính ngành > 03Định giá",
+  "mt14 :: [tab] Tài chính ngành > 04Sức mạnh giá"
+ ],
+ "screenshots": [
+  "001_mt1_Tong-quan-nganh-mac-dinh.png",
+  "002_mt1_Tong-quan-nganh-00Ban-do-nganhHe-sinh-thai-muc-lien-quan.png",
+  "003_mt1_Tong-quan-nganh-01Trien-vongMoc-cap-phep-5G-ke-hoach.png",
+  "004_mt2_Buc-tranh-nganh-mac-dinh.png",
+  "005_mt2_Buc-tranh-nganh-01Toan-thi-truong.png",
+  "006_mt2_Buc-tranh-nganh-02Di-dong-5G.png",
+  "007_mt2_Buc-tranh-nganh-03Internet-co-dinh.png",
+  "008_mt2_Buc-tranh-nganh-04TowerCo-ha-tang.png",
+  "009_mt2_Buc-tranh-nganh-05Chinh-sach.png",
+  "010_mt2_Buc-tranh-nganh-05Chinh-sach-1-Tan-so-va-mang-5GDau-vao-quyen-su-dung.png",
+  "011_mt2_Buc-tranh-nganh-05Chinh-sach-2-Khung-phap-ly-va-ha-tang-soLuat-dinh-hu.png",
+  "012_mt14_Tai-chinh-nganh-mac-dinh.png",
+  "013_mt14_Tai-chinh-nganh-01Tai-chinh-nganh.png",
+  "014_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet.png",
+  "015_mt14_Tai-chinh-nganh-03Dinh-gia.png",
+  "016_mt14_Tai-chinh-nganh-04Suc-manh-gia.png",
+  "017_mt15_Chu-ky-nganh-mac-dinh.png",
+  "018_mt7_Chu-de-nong-mac-dinh.png",
+  "019_mtj_Nhat-ky-chuyen-vien-mac-dinh.png"
+ ],
+ "stats": {
+  "seconds": 71.8,
+  "clicks": 45,
+  "truncated": false,
+  "charts": 88,
+  "by_kind": {
+   "chartjs": 68,
+   "svg": 13,
+   "canvas": 7
+  },
+  "chart_states": 108,
+  "datasets_unique": 247,
+  "tables": 20,
+  "ids": 155,
+  "subs": 1,
+  "routes": 16,
+  "hrefs": 7,
+  "text_number_tokens": 1462,
+  "errors": 4
+ }
+}

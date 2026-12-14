@@ -41,7 +41,7 @@ const asofText = parts => parts.filter(p => p[1]).map(p => `${p[0]} ${p[1]}`).jo
 const OV = [
   // 02/12/2026: 0.1 chuỗi giá trị · 0.2 xuất nhập khẩu · 0.3 doanh nghiệp niêm yết · 0.4 mô hình may mặc (textile-overview.js);
   // bỏ 3 thẻ mô tả (.research-roadmap), sơ đồ chuỗi cũ dm-01 và sơ đồ "dòng tiền" (.fsv-flow, dựng từ dm-01 nên không còn).
-  {k: 'map', n: '00', t: 'Bản đồ ngành', d: 'Nguyên liệu → sợi → dệt nhuộm → may → phân phối', take: ['#tov-01', '#tov-02', '#tov-03', '#tov-04']},
+  {k: 'map', n: '00', t: 'Bản đồ ngành', d: 'Nguyên liệu → sợi → dệt nhuộm → may → phân phối', take: ['#tov-01', '#tov-sel', '#tov-02', '#tov-03', '#tov-04']},
   {k: 'outlook', n: '02', t: 'Triển vọng', d: 'Vị trí trong chu kỳ', take: ['dm-02']},
 ];
 
@@ -81,13 +81,14 @@ const PICT = [
   ]},
   {k: 'garment', t: 'Dệt nhuộm – May', title: 'Dệt nhuộm – May', goal: 'Vải, phụ liệu nhập và chi phí sản xuất → sản lượng vải, quần áo → mặt hàng may xuất khẩu.',
     asof: () => asofText([['sản lượng', mon(last('garments')?.date)], ['nhập khẩu', mon(last('imp_fabric')?.date)], ['Mỹ nhập', mon(last('us_6204_vn')?.date)]]),
-    flow: [['in', 'Đầu vào', 'Nguyên liệu và chi phí sản xuất'], ['prod', 'Sản xuất', 'Sản lượng vải và quần áo'], ['out', 'Đầu ra', 'Mặt hàng may xuất khẩu']], items: [
-    {stage: 'in'},
-    {q: 'Diễn biến nhập khẩu nguyên liệu dệt may', id: 'tx-q-import', grid: {ids: ['dm-07', 'dm-48'], cols: 'minmax(0, 3fr) minmax(0, 2fr)'}},
-    {q: 'Áp lực chi phí sản xuất ngành dệt may', id: 'tx-q-labor', grid: {ids: ['dm-49', 'dm-50', 'dm-51', 'dm-52'], cols: 'minmax(0, 1fr) minmax(0, 1fr)'}},
+    flow: [['prod', 'Sản xuất', 'Sản lượng vải và quần áo'], ['in', 'Đầu vào', 'Nguyên liệu và chi phí sản xuất'], ['out', 'Đầu ra', 'Mặt hàng may xuất khẩu']], items: [
+    // 14/12/2026: Kết quả (sản lượng) → Nguyên nhân (nguyên liệu, chi phí) → Đầu ra; id và nội dung giữ nguyên
     {stage: 'prod'},
     {q: 'Nhà dệt trong nước có sản xuất thêm vải?', id: 'tx-q-fabric', main: ['dm-09']},
     {q: 'Sản lượng quần áo đang tăng hay giảm?', id: 'tx-q-garment', main: ['dm-06']},
+    {stage: 'in'},
+    {q: 'Diễn biến nhập khẩu nguyên liệu dệt may', id: 'tx-q-import', grid: {ids: ['dm-07', 'dm-48'], cols: 'minmax(0, 3fr) minmax(0, 2fr)'}},
+    {q: 'Áp lực chi phí sản xuất ngành dệt may', id: 'tx-q-labor', grid: {ids: ['dm-49', 'dm-50', 'dm-51', 'dm-52'], cols: 'minmax(0, 1fr) minmax(0, 1fr)'}},
     {stage: 'out'},
     {q: 'Mỹ đang nhập nhiều hơn mặt hàng may nào từ Việt Nam?', id: 'tx-q-hs', main: ['dm-37']},
   ]},

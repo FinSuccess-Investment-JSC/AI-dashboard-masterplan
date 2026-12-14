@@ -1,0 +1,7107 @@
+{
+ "page": "Tom",
+ "root": "D:\\Github\\Repo-phan-tich-nganh\\wt-doc-dien",
+ "commit": "0f69b37ce77545511ac7f045e5134565099f67a1",
+ "generated_at": "2026-12-14T04:00:35+00:00",
+ "fixed_time": "2026-12-14T09:00:00+07:00",
+ "tabs": [
+  {
+   "key": "mt1",
+   "label": "Tổng quan ngành",
+   "target": true
+  },
+  {
+   "key": "mt2",
+   "label": "Bức tranh ngành",
+   "target": true
+  },
+  {
+   "key": "mt14",
+   "label": "Tài chính ngành",
+   "target": false
+  },
+  {
+   "key": "mt15",
+   "label": "Chu kỳ ngành",
+   "target": false
+  },
+  {
+   "key": "mt7",
+   "label": "Chủ đề nóng",
+   "target": false
+  },
+  {
+   "key": "mtj",
+   "label": "Nhật ký chuyên viên",
+   "target": false
+  }
+ ],
+ "charts": {
+  "mt14|listed|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Xu hướng tài chính theo kỳ",
+   "tab": "mt14",
+   "sub": "listed",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "47bbb45ce137568f": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "FMC",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "c3d7bbfc514503b1",
+       "hidden": false
+      },
+      {
+       "label": "CMX",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "a578d9eaef1d7223",
+       "hidden": false
+      }
+     ]
+    },
+    "6efca87853a7d282": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "FMC",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "3b09cb100dc3c5f0",
+       "hidden": false
+      },
+      {
+       "label": "CMX",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "44fd88ee16bb08ac",
+       "hidden": false
+      }
+     ]
+    },
+    "e7c5369bef5a3792": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "FMC",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "3c138452e7b2dfba",
+       "hidden": false
+      },
+      {
+       "label": "CMX",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "aed456d19a2b7a5a",
+       "hidden": false
+      }
+     ]
+    },
+    "01fe2fa0bd370e2a": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "FMC",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "98a820fe13f24c99",
+       "hidden": false
+      },
+      {
+       "label": "CMX",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "b3207e58555cdbd2",
+       "hidden": false
+      }
+     ]
+    },
+    "41589cb322afa987": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "FMC",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "f266635623ae93cf",
+       "hidden": false
+      },
+      {
+       "label": "CMX",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "48f89ef92bed45b8",
+       "hidden": false
+      }
+     ]
+    },
+    "e96c1413fb3fd8e7": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "FMC",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "49c785a218ec5bdc",
+       "hidden": false
+      },
+      {
+       "label": "CMX",
+       "type": "line",
+       "n": 12,
+       "nulls": 8,
+       "sha": "3fc767788f711bb2",
+       "hidden": false
+      }
+     ]
+    },
+    "d77f27dc058389a0": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "FMC",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "4c1e742affd8e2d4",
+       "hidden": false
+      },
+      {
+       "label": "CMX",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "bf5716a931bba19f",
+       "hidden": false
+      }
+     ]
+    },
+    "6c5760f45a291a61": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "FMC",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "0ff8801f135fa158",
+       "hidden": false
+      },
+      {
+       "label": "CMX",
+       "type": "line",
+       "n": 12,
+       "nulls": 8,
+       "sha": "694bb5dff1dbad99",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Xu hướng tài chính theo kỳ"
+   ],
+   "n_states": 8
+  },
+  "mt14|listed|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "P/E ngành thủy sản (lần)",
+   "tab": "mt14",
+   "sub": "listed",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "fc15b56bb5bba580": {
+     "type": "bar",
+     "labels_n": 147,
+     "labels_sha": "35f8cc5c6764042b",
+     "x_first": "02/01/24",
+     "x_last": "11/12/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "P/E Thủy sản",
+       "type": "line",
+       "n": 147,
+       "nulls": 0,
+       "sha": "4caa0be59d6218a0",
+       "hidden": false
+      },
+      {
+       "label": "P/E Thức ăn chăn nuôi",
+       "type": "line",
+       "n": 147,
+       "nulls": 5,
+       "sha": "cbe58c8490f4aa9c",
+       "hidden": false
+      }
+     ]
+    },
+    "dc5f4472f89a518f": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "7dbcf4705579d42c",
+     "x_first": "02/12/26",
+     "x_last": "11/12/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "P/E Thủy sản",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "87c4d6f98edef018",
+       "hidden": false
+      },
+      {
+       "label": "P/E Thức ăn chăn nuôi",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "56339c4462b36e3a",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "P/E ngành thủy sản (lần)"
+   ],
+   "n_states": 2
+  },
+  "mt14|listed|svg|#c0.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Định giá so với hiệu quả sinh lời",
+   "tab": "mt14",
+   "sub": "listed",
+   "base": "#c0.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ef9a1b11a91c07d0": {
+     "paths": 0,
+     "rects": 0,
+     "circles": 3,
+     "texts_n": 20,
+     "text_sha": "b150ece45c067b24",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Định giá so với hiệu quả sinh lời"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Doanh thu và lợi nhuận theo nhóm (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "e4b501119cd9e52b": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tôm",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "493a9d946cb0dd5c",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu và lợi nhuận theo nhóm (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tăng trưởng lợi nhuận lan rộng hay tập trung?",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "184bfb3dc79d056a": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tăng (lãi cả hai kỳ)",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "af5251b13d37c722",
+       "hidden": false
+      },
+      {
+       "label": "Giảm (lãi cả hai kỳ)",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "defb5fed9aa45b6d",
+       "hidden": false
+      },
+      {
+       "label": "Lỗ sang lãi",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      },
+      {
+       "label": "Lãi sang lỗ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      },
+      {
+       "label": "Lỗ cả hai kỳ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tăng trưởng lợi nhuận lan rộng hay tập trung?"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#10": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Lợi nhuận chuyển thành tiền đến đâu?",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#10",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "191ebca91422cd75": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "CFO/EBITDA (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "739b6b11e0ef16a7",
+       "hidden": false
+      },
+      {
+       "label": "CFO/LNST (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d57e94a76b7bcd7f",
+       "hidden": false
+      },
+      {
+       "label": "Biên CFO (%) ÷ 100",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "2a5e77707b174591",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Lợi nhuận chuyển thành tiền đến đâu?"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#11": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cơ cấu nợ vay (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#11",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "edf66909ccf10e80": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Nợ vay ngắn hạn",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a0cd7b9d3e419b14",
+       "hidden": false
+      },
+      {
+       "label": "Nợ vay dài hạn",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "bf3c50e18ce6a3c0",
+       "hidden": false
+      },
+      {
+       "label": "Tiền & đầu tư ngắn hạn",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "bcaee7436301afd5",
+       "hidden": false
+      },
+      {
+       "label": "Nợ vay ròng",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c41337166232b997",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cơ cấu nợ vay (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#12": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Đòn bẩy tài chính",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#12",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "31d0cf16b917ee34": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Nợ vay/VCSH",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "959fafcf8fea7b34",
+       "hidden": false
+      },
+      {
+       "label": "Nợ vay ròng/EBITDA TTM",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "7555d37048f65617",
+       "hidden": false
+      },
+      {
+       "label": "Nợ vay/tổng tài sản",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8946f976de1cd4e1",
+       "hidden": false
+      },
+      {
+       "label": "Nợ ngắn hạn/tổng nợ vay",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f299b60417db2180",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Đòn bẩy tài chính"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#13": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Chi phí vay và khả năng trả lãi",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#13",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c75fed27fbee0e2f": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Lãi vay/nợ vay bình quân (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "3edb4451522b6eed",
+       "hidden": false
+      },
+      {
+       "label": "EBIT/lãi vay (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "5f9c37ee950612bd",
+       "hidden": false
+      },
+      {
+       "label": "EBITDA/lãi vay (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "38975518c82fc345",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Chi phí vay và khả năng trả lãi"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#14": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Dòng tiền tự do và phân phối cho cổ đông",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#14",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "737bcfe0c6769025": {
+     "type": "bar",
+     "labels_n": 1,
+     "labels_sha": "d84117d012918d76",
+     "x_first": "Tôm",
+     "x_last": "Tôm",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "CFO",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "d33569139f3cbf80",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "9599e00c45374efe",
+       "hidden": false
+      },
+      {
+       "label": "FCF",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "2841d2751a526514",
+       "hidden": false
+      },
+      {
+       "label": "Cổ tức đã trả",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "92505e84b23cde9b",
+       "hidden": false
+      },
+      {
+       "label": "Vay nợ ròng",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "e6cf06bb5e94d1ca",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Dòng tiền tự do và phân phối cho cổ đông"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#15": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Phân bố doanh nghiệp theo mức đòn bẩy",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#15",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "3b2311c25ed9e5c9": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tiền ròng",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "29c8dc93a82e5c41",
+       "hidden": false
+      },
+      {
+       "label": "0–2 lần",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      },
+      {
+       "label": "2–4 lần",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "881ebf9852808369",
+       "hidden": false
+      },
+      {
+       "label": "Trên 4 lần",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "5c0a5839acf6e37e",
+       "hidden": false
+      },
+      {
+       "label": "EBITDA không dương",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "f21c6e1324354e85",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Phân bố doanh nghiệp theo mức đòn bẩy"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#16": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "ROE, ROA, ROIC (%)",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#16",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "fb8d0e45760097ab": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "ROE",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ce4869437413e54f",
+       "hidden": false
+      },
+      {
+       "label": "ROA",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "54cac22eac33482b",
+       "hidden": false
+      },
+      {
+       "label": "ROIC",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a7afa4f1b23cdb59",
+       "hidden": false
+      },
+      {
+       "label": "ROE bình quân",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8c3ba92bfc0fc483",
+       "hidden": false
+      },
+      {
+       "label": "ROIC bình quân",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "fbcde8992229d81a",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "ROE, ROA, ROIC (%)"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#17": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Phân rã ROE (DuPont)",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#17",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "63c9690b54b9bf9f": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "ROE (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ce4869437413e54f",
+       "hidden": false
+      },
+      {
+       "label": "Biên LNST (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "5e0554c7dc01ab1b",
+       "hidden": false
+      },
+      {
+       "label": "Vòng quay tài sản (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "1cf3504a0c9f3b2c",
+       "hidden": false
+      },
+      {
+       "label": "Đòn bẩy (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "84720cd2b4489bd2",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Phân rã ROE (DuPont)"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#18": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "ROIC và chu kỳ vốn",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#18",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "27d2318608f4a693": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "ROIC (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a7afa4f1b23cdb59",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX/khấu hao (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "4378b947e9bcc3de",
+       "hidden": false
+      },
+      {
+       "label": "XDCB dở dang/tổng tài sản (%)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8255dda6196ea481",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "ROIC và chu kỳ vốn"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#19": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Vốn đầu tư so với lợi nhuận tạo ra",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#19",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "6818745f2400a14f": {
+     "type": "bar",
+     "labels_n": 1,
+     "labels_sha": "d84117d012918d76",
+     "x_first": "Tôm",
+     "x_last": "Tôm",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tỷ trọng vốn đầu tư",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "023272aac049bf26",
+       "hidden": false
+      },
+      {
+       "label": "Tỷ trọng EBIT TTM",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "023272aac049bf26",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Vốn đầu tư so với lợi nhuận tạo ra"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Biên lợi nhuận theo thời gian (%)",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "64dc35c9b6fcad53": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Biên gộp",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "33e8d5a4da0e87be",
+       "hidden": false
+      },
+      {
+       "label": "Biên EBITDA",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "2bddf5fcb1abcd83",
+       "hidden": false
+      },
+      {
+       "label": "Biên EBIT",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "918e82512b2526e6",
+       "hidden": false
+      },
+      {
+       "label": "Biên LNST",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "5e0554c7dc01ab1b",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Biên lợi nhuận theo thời gian (%)"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#20": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Biên gộp theo quý của từng nhóm (%)",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#20",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "423187b2b093f2e5": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tôm",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "282edd84acee2e9c",
+       "hidden": false
+      },
+      {
+       "label": "FMC",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "4683b04e37afaeef",
+       "hidden": false
+      },
+      {
+       "label": "CMX",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "736abaf18d28aa7b",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Biên gộp theo quý của từng nhóm (%)"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cơ cấu chi phí trên 100 đồng doanh thu",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "504b45556fd7c69a": {
+     "type": "bar",
+     "labels_n": 1,
+     "labels_sha": "d84117d012918d76",
+     "x_first": "Tôm",
+     "x_last": "Tôm",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Giá vốn trừ khấu hao",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "c8b6f80b6f21c159",
+       "hidden": false
+      },
+      {
+       "label": "Khấu hao",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "f9da630e626559c1",
+       "hidden": false
+      },
+      {
+       "label": "Bán hàng & QLDN",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "ed3cdf155b5610bf",
+       "hidden": false
+      },
+      {
+       "label": "Lãi vay",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "a0a88cbf83776c82",
+       "hidden": false
+      },
+      {
+       "label": "Thuế TNDN",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "d1b1c55b076995a2",
+       "hidden": false
+      },
+      {
+       "label": "LNST",
+       "type": "bar",
+       "n": 1,
+       "nulls": 0,
+       "sha": "10ae24979c5028fa",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cơ cấu chi phí trên 100 đồng doanh thu"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "CAPEX theo nhóm (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "b551d003ccd67803": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tôm",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "e23c3c0f735eaefb",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "CAPEX theo nhóm (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#5": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cường độ đầu tư",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "e5e04c2e6ba44972": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "CAPEX/khấu hao (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "4378b947e9bcc3de",
+       "hidden": false
+      },
+      {
+       "label": "Mốc 1 lần",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "29c8dc93a82e5c41",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX/doanh thu (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "91840e5e996f1eba",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX/tổng tài sản bình quân (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c720d65053beaa65",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX/CFO (lần)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "1536437abc40856a",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cường độ đầu tư"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#6": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "XDCB dở dang theo nhóm",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#6",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "9c0fa8dea0274bfd": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tôm",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8e0cbc2c0a62e55f",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "XDCB dở dang theo nhóm"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#7": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "CAPEX được tài trợ bằng nguồn nào? (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#7",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "34552b4c0f8edb06": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "CFO",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "505bf3b0b17327ad",
+       "hidden": false
+      },
+      {
+       "label": "CAPEX",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c70c2a38bf8898b8",
+       "hidden": false
+      },
+      {
+       "label": "FCF",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d40ff36a20715717",
+       "hidden": false
+      },
+      {
+       "label": "Vay nợ ròng",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c22caeea4fb81d50",
+       "hidden": false
+      },
+      {
+       "label": "Vốn góp bằng tiền",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c7582c7c53feab33",
+       "hidden": false
+      },
+      {
+       "label": "Cổ tức đã trả",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "dd2032347a8af7c9",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "CAPEX được tài trợ bằng nguồn nào? (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#8": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Phải thu khách hàng theo nhóm (tỷ đồng)",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#8",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "3bcd72c694773df7": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tôm",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c2dd9a241a4fd6c7",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Phải thu khách hàng theo nhóm (tỷ đồng)"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|chartjs|#9": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Số ngày thu tiền bình quân (DSO) theo nhóm (ngày)",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#9",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "640b0c8fac71d63e": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "04cfc44e33bf706a",
+     "x_first": "Q1/2026",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tôm",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c77d2c7d38eb0fd7",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Số ngày thu tiền bình quân (DSO) theo nhóm (ngày)"
+   ],
+   "n_states": 1
+  },
+  "mt14|sector|svg|#c20.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Bản đồ hiệu quả vốn",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#c20.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "b09d35a65eed7c75": {
+     "paths": 0,
+     "rects": 0,
+     "circles": 1,
+     "texts_n": 8,
+     "text_sha": "132a9e361458c4c7",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Bản đồ hiệu quả vốn"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#14": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "P/B ngành thủy sản theo tuần",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#14",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "P/B ngành thủy sản theo tuần"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#15": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Upside theo giá mục tiêu trung vị",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#15",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Upside theo giá mục tiêu trung vị"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#16": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "P/E forward theo LNST dự phóng trung vị",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#16",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "P/E forward theo LNST dự phóng trung vị"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#17": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Định giá P/B: hiện tại so với tại giá mục tiêu",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#17",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Định giá P/B: hiện tại so với tại giá mục tiêu"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#18": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "P/B theo nhóm: hiện tại và tại giá mục tiêu",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#18",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "P/B theo nhóm: hiện tại và tại giá mục tiêu"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#19": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "LNST năm nay: dự phóng trung vị và kế hoạch ĐHĐCĐ",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#19",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "LNST năm nay: dự phóng trung vị và kế hoạch ĐHĐCĐ"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|canvas|#20": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Khuyến nghị theo mã",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#20",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Khuyến nghị theo mã"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Sức mạnh tương đối của ngành so với các ngành khác",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "be2bc3250dfa1875": {
+     "type": "line",
+     "labels_n": 60,
+     "labels_sha": "4c93b6f499a96072",
+     "x_first": "2021-12",
+     "x_last": "2026-11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "RS (0–100)",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "33da9683bc176ab0",
+       "hidden": false
+      },
+      {
+       "label": "Trung vị 50",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "830766c08fffc969",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Sức mạnh tương đối của ngành so với các ngành khác"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Định giá ngành theo thời gian",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "9c5a6bfa54cb3a41": {
+     "type": "line",
+     "labels_n": 61,
+     "labels_sha": "a9a55ca14e3bcd2a",
+     "x_first": "2021-12-31",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "P/E",
+       "type": "line",
+       "n": 61,
+       "nulls": 0,
+       "sha": "79303270cb0eed25",
+       "hidden": false
+      },
+      {
+       "label": "_lo",
+       "type": "line",
+       "n": 61,
+       "nulls": 12,
+       "sha": "192f417fad4e55dd",
+       "hidden": false
+      },
+      {
+       "label": "P10–P90 cuốn chiếu (chỉ dữ liệu đến t)",
+       "type": "line",
+       "n": 61,
+       "nulls": 12,
+       "sha": "ae4a54fbfdfbd13d",
+       "hidden": false
+      },
+      {
+       "label": "Trung vị cuốn chiếu",
+       "type": "line",
+       "n": 61,
+       "nulls": 12,
+       "sha": "937475cedc081cb2",
+       "hidden": false
+      },
+      {
+       "label": "T1",
+       "type": "line",
+       "n": 61,
+       "nulls": 60,
+       "sha": "2f4c48bb6cb624a3",
+       "hidden": false
+      },
+      {
+       "label": "T3",
+       "type": "line",
+       "n": 61,
+       "nulls": 60,
+       "sha": "bbdfcf8b06cf7a1d",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Định giá ngành theo thời gian"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#10": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Biên gộp so với ROE: CMX biên gộp cao nhất (15%); FMC biên gộp 14%, ROE 22%",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#10",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "add6210ed16c1384": {
+     "type": "scatter",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": "14.378758562647628",
+     "x_last": "13.149762232344298",
+     "axes": "x:Biên gộp;y:ROE",
+     "datasets": [
+      {
+       "label": "",
+       "type": "scatter",
+       "n": 3,
+       "nulls": 0,
+       "sha": "92c13de303c0b15e",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Biên gộp so với ROE: CMX biên gộp cao nhất (15%); FMC biên gộp 14%, ROE 22%"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#11": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Lợi suất lợi nhuận (1/PE): mỗi 100 đồng giá FMC mua ~25,1 đồng lợi nhuận, ~6,8 đồng trả về bằng cổ tức tiền",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#11",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "dd392b667ee2e9c8": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "47bec3b02e9bc60a",
+     "x_first": "FMC",
+     "x_last": "MPC",
+     "axes": "x:;y:% giá cổ phiếu",
+     "datasets": [
+      {
+       "label": "Cổ tức tiền",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8f805891f67766e6",
+       "hidden": false
+      },
+      {
+       "label": "Lợi nhuận giữ lại",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "b5d220b72ca826e6",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Lợi suất lợi nhuận (1/PE): mỗi 100 đồng giá FMC mua ~25,1 đồng lợi nhuận, ~6,8 đồng trả về bằng cổ tức tiền"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#12": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "EV/dòng tiền cho doanh nghiệp so với P/E: FMC P/E 4,0x, EV/dòng tiền 2,7x",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#12",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "cae8039aca81b212": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "01511ac15a1c147f",
+     "x_first": "FMC",
+     "x_last": "MPC (dòng tiền âm)",
+     "axes": "x:;y:Bội số (lần)",
+     "datasets": [
+      {
+       "label": "P/E TTM",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "6d3ac44fc6bad521",
+       "hidden": false
+      },
+      {
+       "label": "EV / dòng tiền cho doanh nghiệp TTM",
+       "type": "bar",
+       "n": 3,
+       "nulls": 2,
+       "sha": "d2ba4c9140dad309",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "EV/dòng tiền cho doanh nghiệp so với P/E: FMC P/E 4,0x, EV/dòng tiền 2,7x"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#13": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "P/E, P/B từng mã theo ngày từ 2018",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#13",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ea19b8c9396d26a5": {
+     "type": "line",
+     "labels_n": 1250,
+     "labels_sha": "44f70face870ce28",
+     "x_first": "2021-11-30",
+     "x_last": "2026-11-30",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "FMC",
+       "type": "line",
+       "n": 1250,
+       "nulls": 10,
+       "sha": "e5a965f5470dd47c",
+       "hidden": false
+      },
+      {
+       "label": "CMX",
+       "type": "line",
+       "n": 1250,
+       "nulls": 10,
+       "sha": "b5c743e6ba2634ba",
+       "hidden": false
+      },
+      {
+       "label": "MPC",
+       "type": "line",
+       "n": 1250,
+       "nulls": 502,
+       "sha": "fa844b7f2088c9b8",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "P/E, P/B từng mã theo ngày từ 2018"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Định giá càng cao, lợi suất về sau thay đổi ra sao?",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "52f663f1d3c1c4b8": {
+     "type": "scatter",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": "33.33",
+     "x_last": "13.33",
+     "axes": "x:Percentile P/E (5N, PIT);y:Excess 6T (%)",
+     "datasets": [
+      {
+       "label": "Tháng quan sát",
+       "type": "scatter",
+       "n": 37,
+       "nulls": 0,
+       "sha": "c696002f6a4d7760",
+       "hidden": false
+      },
+      {
+       "label": "_lo",
+       "type": "line",
+       "n": 27,
+       "nulls": 0,
+       "sha": "54e397cb0ce53b36",
+       "hidden": false
+      },
+      {
+       "label": "CI 95% (xấp xỉ, đã trừ chồng lấn)",
+       "type": "line",
+       "n": 27,
+       "nulls": 0,
+       "sha": "7b8cae7c11440729",
+       "hidden": false
+      },
+      {
+       "label": "Đường làm trơn",
+       "type": "line",
+       "n": 27,
+       "nulls": 0,
+       "sha": "c6a7d8aedeba20cd",
+       "hidden": false
+      },
+      {
+       "label": "Trung bình theo nhóm percentile",
+       "type": "scatter",
+       "n": 3,
+       "nulls": 0,
+       "sha": "ec7ef7161200a650",
+       "hidden": false
+      },
+      {
+       "label": "Vô điều kiện (-8,3%)",
+       "type": "line",
+       "n": 2,
+       "nulls": 0,
+       "sha": "66ec13b1a1318863",
+       "hidden": false
+      },
+      {
+       "label": "Hiện tại P12",
+       "type": "line",
+       "n": 2,
+       "nulls": 0,
+       "sha": "66b0d9f86c911d12",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Định giá càng cao, lợi suất về sau thay đổi ra sao?"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Xác suất thắng 6T theo vùng",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "3c7c02438f6117a1": {
+     "type": "bar",
+     "labels_n": 7,
+     "labels_sha": "b76fd8478a10784a",
+     "x_first": "P0-10",
+     "x_last": "P90-100",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "p_rel: hơn VN-Index (%)",
+       "type": "bar",
+       "n": 7,
+       "nulls": 1,
+       "sha": "c68aa7a7cbc1fdb9",
+       "hidden": false
+      },
+      {
+       "label": "p_abs: lãi > 0 (%)",
+       "type": "bar",
+       "n": 7,
+       "nulls": 1,
+       "sha": "7715a4f7105ae180",
+       "hidden": false
+      },
+      {
+       "label": "Nền p_rel 19%",
+       "type": "line",
+       "n": 7,
+       "nulls": 0,
+       "sha": "006a93a5004b7e8d",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Xác suất thắng 6T theo vùng"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Xác suất giảm sâu (MAE) và MDD 6T theo vùng",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "25f7e8e71ab58de8": {
+     "type": "bar",
+     "labels_n": 7,
+     "labels_sha": "b76fd8478a10784a",
+     "x_first": "P0-10",
+     "x_last": "P90-100",
+     "axes": "x:;y:% xác suất;y1:MDD (%)",
+     "datasets": [
+      {
+       "label": "Xác suất giảm > 15% (MAE, %)",
+       "type": "bar",
+       "n": 7,
+       "nulls": 1,
+       "sha": "7047e327ac15e16e",
+       "hidden": false
+      },
+      {
+       "label": "Nền N/A",
+       "type": "line",
+       "n": 7,
+       "nulls": 7,
+       "sha": "673f9989450c3027",
+       "hidden": false
+      },
+      {
+       "label": "MDD median (%)",
+       "type": "line",
+       "n": 7,
+       "nulls": 1,
+       "sha": "43b5ba9657665359",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Xác suất giảm sâu (MAE) và MDD 6T theo vùng"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#5": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Mô hình xác suất có dự báo tốt hơn mức nền không?",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "1f4e32b2c351139e": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "b95e5d2218fef212",
+     "x_first": "Sức mạnh tương đối ngành (active 12-1 so VN-Index) (n=42)",
+     "x_last": "Chỉ biến động quá khứ (63 phiên) (n=55)",
+     "axes": "x:Δ Brier = M0 − mô hình (dương = tốt hơn M0);y:",
+     "datasets": [
+      {
+       "label": "Δ Brier = M0 − mô hình",
+       "type": "bar",
+       "n": 5,
+       "nulls": 3,
+       "sha": "3df70f56752d50c6",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Mô hình xác suất có dự báo tốt hơn mức nền không?"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#6": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Sau khi trigger kích hoạt, lợi suất tích lũy diễn ra thế nào?",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#6",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "e1c415e7b96f11b8": {
+     "type": "line",
+     "labels_n": 25,
+     "labels_sha": "8d4b255994c982c8",
+     "x_first": "0",
+     "x_last": "24",
+     "axes": "x:Tháng kể từ ngày trigger;y:Lợi suất tích lũy (%)",
+     "datasets": [
+      {
+       "label": "_lo",
+       "type": "line",
+       "n": 25,
+       "nulls": 15,
+       "sha": "4a504188941f49e7",
+       "hidden": false
+      },
+      {
+       "label": "P25–P75 (phân tán)",
+       "type": "line",
+       "n": 25,
+       "nulls": 15,
+       "sha": "4a504188941f49e7",
+       "hidden": false
+      },
+      {
+       "label": "Trung vị",
+       "type": "line",
+       "n": 25,
+       "nulls": 15,
+       "sha": "4a504188941f49e7",
+       "hidden": false
+      },
+      {
+       "label": "Ngành",
+       "type": "line",
+       "n": 25,
+       "nulls": 15,
+       "sha": "e9c02368503341a2",
+       "hidden": false
+      },
+      {
+       "label": "Benchmark",
+       "type": "line",
+       "n": 25,
+       "nulls": 15,
+       "sha": "004c04b13259bad0",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Sau khi trigger kích hoạt, lợi suất tích lũy diễn ra thế nào?"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#7": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Làm theo quy tắc định giá, tài sản ra sao?",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#7",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "30b458afaf41498a": {
+     "type": "line",
+     "labels_n": 49,
+     "labels_sha": "6ddc899b96de383b",
+     "x_first": "2022-12-30",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:Giá trị tài sản",
+     "datasets": [
+      {
+       "label": "Mua và giữ ngành",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "c23c3e948e4906e5",
+       "hidden": false
+      },
+      {
+       "label": "Định giá",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "5747bbc76b4c20eb",
+       "hidden": false
+      },
+      {
+       "label": "+ Chu kỳ",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "e30e9d2f59bd2f87",
+       "hidden": false
+      },
+      {
+       "label": "+ Động lượng",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "9d811acb313b837a",
+       "hidden": false
+      },
+      {
+       "label": "VN-Index",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "e61e180288602dd5",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Làm theo quy tắc định giá, tài sản ra sao?"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#8": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Mức sụt giảm từ đỉnh",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#8",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "02f59c256dc49e70": {
+     "type": "line",
+     "labels_n": 49,
+     "labels_sha": "6ddc899b96de383b",
+     "x_first": "2022-12-30",
+     "x_last": "2026-12-08",
+     "axes": "x:;y:Sụt giảm (%)",
+     "datasets": [
+      {
+       "label": "Mua và giữ ngành",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "9f5f66a50669c070",
+       "hidden": false
+      },
+      {
+       "label": "Định giá",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "62e35e46ba2d73c6",
+       "hidden": false
+      },
+      {
+       "label": "+ Chu kỳ",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "58959da2b563dc65",
+       "hidden": false
+      },
+      {
+       "label": "+ Động lượng",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "239f29a3d3766e8a",
+       "hidden": false
+      },
+      {
+       "label": "VN-Index",
+       "type": "line",
+       "n": 49,
+       "nulls": 0,
+       "sha": "8b308fd745f42f61",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Mức sụt giảm từ đỉnh"
+   ],
+   "n_states": 1
+  },
+  "mt14|valuation|chartjs|#9": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "P/B so với ROE: FMC nằm gần đường xu hướng ngành",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#9",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "4d23a206e7daeccf": {
+     "type": "scatter",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": "21.987247760050113",
+     "x_last": "12.115194482203579",
+     "axes": "x:ROE;y:P/B",
+     "datasets": [
+      {
+       "label": "",
+       "type": "scatter",
+       "n": 3,
+       "nulls": 0,
+       "sha": "1a729fc4e350884a",
+       "hidden": false
+      },
+      {
+       "label": "Xu hướng ngành",
+       "type": "line",
+       "n": 2,
+       "nulls": 0,
+       "sha": "e38d6f13605be9cc",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "P/B so với ROE: FMC nằm gần đường xu hướng ngành"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-cy-s5-bt": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-cy-s5-bt",
+   "title": "Mua rổ khi ngành ở pha nào thì thắng VN-Index?i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-cy-s5-bt",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c72fe8b20275117a": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "32215baed7b70b04",
+     "x_first": "Mở rộng (hiện tại),Yếu",
+     "x_last": "Ổn định,Yếu",
+     "axes": "x:;y:đ.p. so VN-Index",
+     "datasets": [
+      {
+       "label": "Rổ nghiên cứu (tỷ trọng đều)",
+       "type": "bar",
+       "n": 5,
+       "nulls": 2,
+       "sha": "f08c4fbd7d686109",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Mua rổ khi ngành ở pha nào thì thắng VN-Index?i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-cy-s5-compare": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-cy-s5-compare",
+   "title": "Rổ hơn hay kém VN-Index theo từng kỳ?i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-cy-s5-compare",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ea03036ad50becd1": {
+     "type": "bar",
+     "labels_n": 4,
+     "labels_sha": "f1367b0696a34507",
+     "x_first": "3T",
+     "x_last": "Từ 2018",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Rổ (tỷ trọng đều)",
+       "type": "bar",
+       "n": 4,
+       "nulls": 0,
+       "sha": "23134e4f3bcfaa6e",
+       "hidden": false
+      },
+      {
+       "label": "VN-Index",
+       "type": "bar",
+       "n": 4,
+       "nulls": 0,
+       "sha": "53ae71bf51d80910",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Rổ hơn hay kém VN-Index theo từng kỳ?i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-cy-s5-cum": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-cy-s5-cum",
+   "title": "Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoảni",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-cy-s5-cum",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "110be068b2b5e08b": {
+     "type": "line",
+     "labels_n": 60,
+     "labels_sha": "30b998a7b9ca55da",
+     "x_first": "2022-01",
+     "x_last": "2026-12",
+     "axes": "x:;y:chỉ số",
+     "datasets": [
+      {
+       "label": "Tỷ trọng đều",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "5971f29cfb4e4907",
+       "hidden": false
+      },
+      {
+       "label": "Trọng số thanh khoản",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "ccc0e45c27d36e1f",
+       "hidden": false
+      },
+      {
+       "label": "VN-Index",
+       "type": "line",
+       "n": 60,
+       "nulls": 0,
+       "sha": "fee2251419879c65",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Rổ cổ phiếu so với VN-Index: trước và sau điều chỉnh thanh khoảni"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-cy-s5-group": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-cy-s5-group",
+   "title": "Tôm mạnh hay yếu hơn cá tra?i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-cy-s5-group",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "54f12052ad693a6f": {
+     "type": "line",
+     "labels_n": 1226,
+     "labels_sha": "e842da0392fdf65d",
+     "x_first": "2022-01-04",
+     "x_last": "2026-12-09",
+     "axes": "x:;y:chỉ số",
+     "datasets": [
+      {
+       "label": "Cá tra",
+       "type": "line",
+       "n": 1226,
+       "nulls": 0,
+       "sha": "193f8b7d6eb9fea5",
+       "hidden": false
+      },
+      {
+       "label": "Tôm",
+       "type": "line",
+       "n": 1226,
+       "nulls": 0,
+       "sha": "2e5187331c995c7b",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tôm mạnh hay yếu hơn cá tra?i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-cy-s5-group~1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-cy-s5-group",
+   "title": "Tôm mạnh hay yếu hơn cá tra?i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-cy-s5-group",
+   "dup": 1,
+   "ever_visible": true,
+   "states": {
+    "91b8837ce606cf39": {
+     "type": "line",
+     "labels_n": 1226,
+     "labels_sha": "e842da0392fdf65d",
+     "x_first": "2022-01-04",
+     "x_last": "2026-12-09",
+     "axes": "x:;y:chỉ số",
+     "datasets": [
+      {
+       "label": "Tôm",
+       "type": "line",
+       "n": 1226,
+       "nulls": 0,
+       "sha": "247bd81cf93af97e",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tôm mạnh hay yếu hơn cá tra?i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-fishmeal_usd": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-fishmeal_usd",
+   "title": "Bột cá Peru (IMF/FRED)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-fishmeal_usd",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "a1130dfeb5dd5854": {
+     "type": "line",
+     "labels_n": 58,
+     "labels_sha": "e6d0dbebf6ca7b99",
+     "x_first": "2022-01",
+     "x_last": "2026-10",
+     "axes": "x:;y:USD/tấn",
+     "datasets": [
+      {
+       "label": "Bột cá Peru (IMF/FRED)",
+       "type": "line",
+       "n": 58,
+       "nulls": 0,
+       "sha": "35dc7e44de5532cc",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 58,
+       "nulls": 0,
+       "sha": "6433a5d99b2b1e89",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 58,
+       "nulls": 0,
+       "sha": "47a446ad11e58536",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Bột cá Peru (IMF/FRED)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-seafood_export_total": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-seafood_export_total",
+   "title": "Xuất khẩu thủy sản toàn ngành (tháng)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-seafood_export_total",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "d49b37fe77c8bc93": {
+     "type": "bar",
+     "labels_n": 59,
+     "labels_sha": "b8b6b368723eb2b1",
+     "x_first": "2022-01",
+     "x_last": "2026-11",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Xuất khẩu thủy sản toàn ngành (tháng)",
+       "type": "bar",
+       "n": 59,
+       "nulls": 0,
+       "sha": "1d5d2c030272d408",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Xuất khẩu thủy sản toàn ngành (tháng)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-shrimp_export_value": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-shrimp_export_value",
+   "title": "Kim ngạch xuất khẩu tôm Việt Nam (tháng)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-shrimp_export_value",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ccc9adf37dd65b79": {
+     "type": "bar",
+     "labels_n": 35,
+     "labels_sha": "d8bdf8cfbbe648c0",
+     "x_first": "2024-01",
+     "x_last": "2026-11",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Kim ngạch xuất khẩu tôm Việt Nam (tháng)",
+       "type": "bar",
+       "n": 35,
+       "nulls": 14,
+       "sha": "34bf061abaad6f65",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Kim ngạch xuất khẩu tôm Việt Nam (tháng)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-shrimp_price_camau": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-shrimp_price_camau",
+   "title": "Giá tôm thẻ chân trắng 50 con/kg (Cà Mau)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-shrimp_price_camau",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "84269b95168d3bf8": {
+     "type": "line",
+     "labels_n": 59,
+     "labels_sha": "b8b6b368723eb2b1",
+     "x_first": "2022-01",
+     "x_last": "2026-11",
+     "axes": "x:;y:nghìn VND/kg",
+     "datasets": [
+      {
+       "label": "Giá tôm thẻ chân trắng 50 con/kg (Cà Mau)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "c60a0d4bbc606c4b",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "fd605c6da605ed53",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "0d14eb4906d82422",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá tôm thẻ chân trắng 50 con/kg (Cà Mau)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-soymeal_usd": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-soymeal_usd",
+   "title": "Khô đậu tương (IMF/FRED)i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-soymeal_usd",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "bbee096459a68b91": {
+     "type": "line",
+     "labels_n": 58,
+     "labels_sha": "e6d0dbebf6ca7b99",
+     "x_first": "2022-01",
+     "x_last": "2026-10",
+     "axes": "x:;y:USD/tấn",
+     "datasets": [
+      {
+       "label": "Khô đậu tương (IMF/FRED)",
+       "type": "line",
+       "n": 58,
+       "nulls": 0,
+       "sha": "1e47a8a995b35467",
+       "hidden": false
+      },
+      {
+       "label": "Vùng cao (phân vị 80%)",
+       "type": "line",
+       "n": 58,
+       "nulls": 0,
+       "sha": "784b3b3b0076b700",
+       "hidden": false
+      },
+      {
+       "label": "Vùng thấp (phân vị 20%)",
+       "type": "line",
+       "n": 58,
+       "nulls": 0,
+       "sha": "a9b8c935f08c0b26",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Khô đậu tương (IMF/FRED)i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-ind-us_shrimp_value_vn": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-ind-us_shrimp_value_vn",
+   "title": "Mỹ nhập khẩu tôm từ Việt Nam — giá trịi",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-ind-us_shrimp_value_vn",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "1dad773262daca4c": {
+     "type": "bar",
+     "labels_n": 45,
+     "labels_sha": "a8bb4d30f00d35a7",
+     "x_first": "2023-01",
+     "x_last": "2026-09",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Mỹ nhập khẩu tôm từ Việt Nam — giá trị",
+       "type": "bar",
+       "n": 45,
+       "nulls": 14,
+       "sha": "3df86a072b3f098d",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Mỹ nhập khẩu tôm từ Việt Nam — giá trịi"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-main": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-main",
+   "title": "Kim ngạch xuất khẩu thủy sản cả nước 3 tháng so cùng kỳ và pha chu kỳi",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-main",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "b000753d16ef81e3": {
+     "type": "line",
+     "labels_n": 59,
+     "labels_sha": "b8b6b368723eb2b1",
+     "x_first": "2022-01",
+     "x_last": "2026-11",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Kim ngạch xuất khẩu thủy sản cả nước",
+       "type": "line",
+       "n": 59,
+       "nulls": 0,
+       "sha": "1d5d2c030272d408",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Kim ngạch xuất khẩu thủy sản cả nước 3 tháng so cùng kỳ và pha chu kỳi"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-contrib": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-contrib",
+   "title": "Lợi nhuận thay đổi nhờ cả nhóm hay chỉ vài mã?i",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-contrib",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "5bdb9a1b21e9f166": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "342bae9138211615",
+     "x_first": "MPC",
+     "x_last": "CMX",
+     "axes": "x:;y:tỷ đồng",
+     "datasets": [
+      {
+       "label": "Đóng góp tăng",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "567c9179eab1951a",
+       "hidden": false
+      },
+      {
+       "label": "Đóng góp giảm",
+       "type": "bar",
+       "n": 3,
+       "nulls": 3,
+       "sha": "b4199f8703c5dc20",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Lợi nhuận thay đổi nhờ cả nhóm hay chỉ vài mã?i"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-gm": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-gm",
+   "title": "Biên lợi nhuận gộp",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-gm",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "07dddcdcecb48cb8": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Biên gộp",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "7e5fa16d9f9d4695",
+       "hidden": false
+      },
+      {
+       "label": "Cùng kỳ năm trước",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "9e0c6a4959218130",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Biên lợi nhuận gộp"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-npat": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-npat",
+   "title": "LNST cổ đông mẹ quý",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-npat",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "d06f3f1a4369c772": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:tỷ đồng",
+     "datasets": [
+      {
+       "label": "Quý này",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "5668be8fabda0dc9",
+       "hidden": false
+      },
+      {
+       "label": "Cùng kỳ năm trước",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "141f1f9688a9063a",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "LNST cổ đông mẹ quý"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-op": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-op",
+   "title": "Kim ngạch xuất khẩu thủy sản cả nước theo quý so cùng kỳ",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-op",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "ceaef46b85880e8f": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Vận hành quý",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "9c95bb5b4a39af22",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Kim ngạch xuất khẩu thủy sản cả nước theo quý so cùng kỳ"
+   ],
+   "n_states": 1
+  },
+  "mt15||chartjs|cy-c-q-rev": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "cy-c-q-rev",
+   "title": "Doanh thu so cùng kỳ",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-q-rev",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "339f2836d543dc93": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "d166f369d84a5fbf",
+     "x_first": "Q4/2023",
+     "x_last": "Q3/2026",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Doanh thu so cùng kỳ",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "c004701fbe4c684d",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh thu so cùng kỳ"
+   ],
+   "n_states": 1
+  },
+  "mt15||svg|cy-c-heatmap": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "cy-c-heatmap",
+   "title": "Pha từng tháng của các phân ngànhi",
+   "tab": "mt15",
+   "sub": "",
+   "base": "cy-c-heatmap",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "e53cb7f3c0759966": {
+     "paths": 0,
+     "rects": 51,
+     "circles": 0,
+     "texts_n": 12,
+     "text_sha": "a1a4d1a31078f61d",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Pha từng tháng của các phân ngànhi"
+   ],
+   "n_states": 1
+  },
+  "mt1|map|svg|#c3.0": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Chuỗi giá trị ngành tôm Việt Nami",
+   "tab": "mt1",
+   "sub": "map",
+   "base": "#c3.0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "7208b9c3078fdc46": {
+     "paths": 4,
+     "rects": 0,
+     "circles": 0,
+     "texts_n": 8,
+     "text_sha": "9f61aed876d942c6",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Chuỗi giá trị ngành tôm Việt Nami"
+   ],
+   "n_states": 1
+  },
+  "mt1|map|svg|#c3.1": {
+   "kind": "svg",
+   "id": "",
+   "card_id": "",
+   "title": "Chuỗi giá trị ngành tôm Việt Nami",
+   "tab": "mt1",
+   "sub": "map",
+   "base": "#c3.1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "10c01a7508e1181e": {
+     "paths": 6,
+     "rects": 0,
+     "circles": 0,
+     "texts_n": 12,
+     "text_sha": "1369b997e2822e64",
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Chuỗi giá trị ngành tôm Việt Nami"
+   ],
+   "n_states": 1
+  },
+  "mt1||chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt1",
+   "sub": "",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "af52b250bd0763a3": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "0a4ea746cff75625",
+     "x_first": "0",
+     "x_last": "11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "db55b38e1d27c070",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt1||chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt1",
+   "sub": "",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "eefbe2cbdf83f151": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "0a4ea746cff75625",
+     "x_first": "0",
+     "x_last": "11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "e075e78ecf353b55",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt1||chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt1",
+   "sub": "",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "b06392ddafa054f0": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "0a4ea746cff75625",
+     "x_first": "0",
+     "x_last": "11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "dd76c8e42705fb57",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt1||chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt1",
+   "sub": "",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "38a1a481ba62e37d": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "0a4ea746cff75625",
+     "x_first": "0",
+     "x_last": "11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "89a81781c63f874d",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|fmc|canvas|#0": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Doanh số theo tháng",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Doanh số theo tháng"
+   ],
+   "n_states": 1
+  },
+  "mt2|fmc|canvas|#1": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Doanh số 3 và 12 tháng gần nhất",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Doanh số 3 và 12 tháng gần nhất"
+   ],
+   "n_states": 1
+  },
+  "mt2|fmc|canvas|#2": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Mùa vụ doanh số",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Mùa vụ doanh số"
+   ],
+   "n_states": 1
+  },
+  "mt2|fmc|canvas|#3": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Tôm thành phẩm sản xuất và tiêu thụ",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Tôm thành phẩm sản xuất và tiêu thụ"
+   ],
+   "n_states": 1
+  },
+  "mt2|fmc|canvas|#4": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Tăng trưởng sản lượng tôm",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Tăng trưởng sản lượng tôm"
+   ],
+   "n_states": 1
+  },
+  "mt2|fmc|canvas|#5": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Nông sản thành phẩm sản xuất và tiêu thụ",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Nông sản thành phẩm sản xuất và tiêu thụ"
+   ],
+   "n_states": 1
+  },
+  "mt2|fmc|canvas|#6": {
+   "kind": "canvas",
+   "id": "",
+   "card_id": "",
+   "title": "Tăng trưởng FMC và kim ngạch xuất khẩu tôm",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#6",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "71aae9b147ffe4fb": {
+     "w": true,
+     "datasets": []
+    }
+   },
+   "titles": [
+    "Tăng trưởng FMC và kim ngạch xuất khẩu tôm"
+   ],
+   "n_states": 1
+  },
+  "mt2|fmc|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Doanh số theo tháng",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "8b786ad040548111": {
+     "type": "line",
+     "labels_n": 36,
+     "labels_sha": "84dfb332dfe56635",
+     "x_first": "12/2023",
+     "x_last": "11/2026",
+     "axes": "x:;y:triệu USD;y1:% YoY",
+     "datasets": [
+      {
+       "label": "Doanh số tháng",
+       "type": "bar",
+       "n": 36,
+       "nulls": 1,
+       "sha": "d208fd69ac532abf",
+       "hidden": false
+      },
+      {
+       "label": "YoY",
+       "type": "line",
+       "n": 36,
+       "nulls": 3,
+       "sha": "d618bec09de9b28a",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh số theo tháng"
+   ],
+   "n_states": 1
+  },
+  "mt2|fmc|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Doanh số 3 và 12 tháng gần nhất",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "afd977a16a4af4db": {
+     "type": "line",
+     "labels_n": 36,
+     "labels_sha": "84dfb332dfe56635",
+     "x_first": "12/2023",
+     "x_last": "11/2026",
+     "axes": "x:;y:triệu USD",
+     "datasets": [
+      {
+       "label": "Rolling 3M",
+       "type": "line",
+       "n": 36,
+       "nulls": 3,
+       "sha": "17c5c9e0f7a9f9d4",
+       "hidden": false
+      },
+      {
+       "label": "Rolling 12M",
+       "type": "line",
+       "n": 36,
+       "nulls": 12,
+       "sha": "037af4fa73c99143",
+       "hidden": false
+      }
+     ]
+    },
+    "f7fe9538fd5ad37c": {
+     "type": "line",
+     "labels_n": 36,
+     "labels_sha": "84dfb332dfe56635",
+     "x_first": "12/2023",
+     "x_last": "11/2026",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Rolling 3M",
+       "type": "line",
+       "n": 36,
+       "nulls": 9,
+       "sha": "c2736d686bdb3758",
+       "hidden": false
+      },
+      {
+       "label": "Rolling 12M",
+       "type": "line",
+       "n": 36,
+       "nulls": 24,
+       "sha": "ff901fdb148f2dde",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Doanh số 3 và 12 tháng gần nhất"
+   ],
+   "n_states": 2
+  },
+  "mt2|fmc|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Mùa vụ doanh số",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "06875aa6c9bfea00": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "06a13c3da9822a73",
+     "x_first": "T1",
+     "x_last": "T12",
+     "axes": "x:;y:triệu USD",
+     "datasets": [
+      {
+       "label": "2024",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "da9aa1f6cf529e44",
+       "hidden": false
+      },
+      {
+       "label": "2025",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "03dd051fc3533ec4",
+       "hidden": false
+      },
+      {
+       "label": "2026",
+       "type": "line",
+       "n": 12,
+       "nulls": 1,
+       "sha": "86773a6787caad54",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Mùa vụ doanh số"
+   ],
+   "n_states": 1
+  },
+  "mt2|fmc|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tôm thành phẩm sản xuất và tiêu thụ",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "919d0cabfc3ad5f9": {
+     "type": "line",
+     "labels_n": 36,
+     "labels_sha": "84dfb332dfe56635",
+     "x_first": "12/2023",
+     "x_last": "11/2026",
+     "axes": "x:;y:tấn",
+     "datasets": [
+      {
+       "label": "Sản xuất",
+       "type": "bar",
+       "n": 36,
+       "nulls": 0,
+       "sha": "ebf29b71e45c9753",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ",
+       "type": "bar",
+       "n": 36,
+       "nulls": 0,
+       "sha": "ce60fc833125c76f",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tôm thành phẩm sản xuất và tiêu thụ"
+   ],
+   "n_states": 1
+  },
+  "mt2|fmc|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tăng trưởng sản lượng tôm",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "b55d15763d3783c2": {
+     "type": "line",
+     "labels_n": 36,
+     "labels_sha": "84dfb332dfe56635",
+     "x_first": "12/2023",
+     "x_last": "11/2026",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Sản xuất",
+       "type": "line",
+       "n": 36,
+       "nulls": 8,
+       "sha": "0d7c7b6133d07c4c",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ",
+       "type": "line",
+       "n": 36,
+       "nulls": 9,
+       "sha": "3f8867bfd140e9c4",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tăng trưởng sản lượng tôm"
+   ],
+   "n_states": 1
+  },
+  "mt2|fmc|chartjs|#5": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Nông sản thành phẩm sản xuất và tiêu thụ",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "084398cef3861ba8": {
+     "type": "line",
+     "labels_n": 36,
+     "labels_sha": "84dfb332dfe56635",
+     "x_first": "12/2023",
+     "x_last": "11/2026",
+     "axes": "x:;y:tấn;y1:% YoY",
+     "datasets": [
+      {
+       "label": "Sản xuất",
+       "type": "bar",
+       "n": 36,
+       "nulls": 0,
+       "sha": "5ef6ef6230f53040",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ",
+       "type": "bar",
+       "n": 36,
+       "nulls": 0,
+       "sha": "7612f832288b5303",
+       "hidden": false
+      },
+      {
+       "label": "Tiêu thụ YoY",
+       "type": "line",
+       "n": 36,
+       "nulls": 8,
+       "sha": "5aa9947b78bca4d5",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Nông sản thành phẩm sản xuất và tiêu thụ"
+   ],
+   "n_states": 1
+  },
+  "mt2|fmc|chartjs|#6": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tăng trưởng FMC và kim ngạch xuất khẩu tôm",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#6",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c65bd349f9c508ae": {
+     "type": "line",
+     "labels_n": 23,
+     "labels_sha": "62fb2eb020cb8a72",
+     "x_first": "01/2025",
+     "x_last": "11/2026",
+     "axes": "x:;y:% YoY",
+     "datasets": [
+      {
+       "label": "Doanh số FMC",
+       "type": "bar",
+       "n": 23,
+       "nulls": 0,
+       "sha": "9c19a58a6c2e7374",
+       "hidden": false
+      },
+      {
+       "label": "Xuất khẩu tôm Việt Nam",
+       "type": "bar",
+       "n": 23,
+       "nulls": 0,
+       "sha": "6280326511953e4a",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tăng trưởng FMC và kim ngạch xuất khẩu tôm"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sf-mt2-ad|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Mức CBPG tôm Việt Nam qua các kỳ rà soát hành chính (%)",
+   "tab": "mt2",
+   "sub": "policy>sf-mt2-ad",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "de9ee47670bd110e": {
+     "type": null,
+     "labels_n": 6,
+     "labels_sha": "f7a128c304d19105",
+     "x_first": "2017–2018",
+     "x_last": "2024–2025",
+     "axes": "x:;y:% giá trị",
+     "datasets": [
+      {
+       "label": "Nhóm doanh nghiệp có mức riêng",
+       "type": "bar",
+       "n": 6,
+       "nulls": 3,
+       "sha": "963c3a2d08674d96",
+       "hidden": false
+      },
+      {
+       "label": "Mức toàn quốc",
+       "type": "line",
+       "n": 6,
+       "nulls": 0,
+       "sha": "0923a3332369aae7",
+       "hidden": false
+      },
+      {
+       "label": "Fimex / Sao Ta (FMC)",
+       "type": "line",
+       "n": 6,
+       "nulls": 4,
+       "sha": "760caa4c39d37b3b",
+       "hidden": false
+      },
+      {
+       "label": "STAPIMEX",
+       "type": "line",
+       "n": 6,
+       "nulls": 4,
+       "sha": "2017c942d56d0877",
+       "hidden": false
+      },
+      {
+       "label": "Thông Thuận (TTCR)",
+       "type": "line",
+       "n": 6,
+       "nulls": 4,
+       "sha": "5b85e437f3c023a2",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Mức CBPG tôm Việt Nam qua các kỳ rà soát hành chính (%)"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sf-mt2-ad|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Kết luận cuối kỳ 2024–2025 đổi mức CBPG của từng doanh nghiệp thế nào so với kỳ 2023–2024? (%)",
+   "tab": "mt2",
+   "sub": "policy>sf-mt2-ad",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "a0fd4c822df57dea": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "f5e4985c14fd1e60",
+     "x_first": "Toàn quốc",
+     "x_last": "STAPIMEX",
+     "axes": "x:% giá trị;y:",
+     "datasets": [
+      {
+       "label": "Kỳ 2023–2024",
+       "type": "bar",
+       "n": 5,
+       "nulls": 1,
+       "sha": "9ef7bd467a43065e",
+       "hidden": false
+      },
+      {
+       "label": "Kỳ 2024–2025",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "4bf7950504691913",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Kết luận cuối kỳ 2024–2025 đổi mức CBPG của từng doanh nghiệp thế nào so với kỳ 2023–2024? (%)"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sf-mt2-ad|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Thuế chống trợ cấp (CVD) tôm: Việt Nam thấp hay cao hơn Ecuador, Ấn Độ? (% giá trị)",
+   "tab": "mt2",
+   "sub": "policy>sf-mt2-ad",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "3223284d146dc892": {
+     "type": "bar",
+     "labels_n": 7,
+     "labels_sha": "db1ad1a71b4747ee",
+     "x_first": "Việt Nam: STAPIMEX, doanh nghiệp khác",
+     "x_last": "Ấn Độ: Devi",
+     "axes": "x:% giá trị;y:",
+     "datasets": [
+      {
+       "label": "Mức CVD",
+       "type": "bar",
+       "n": 7,
+       "nulls": 0,
+       "sha": "4dd22e5e76f67c73",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Thuế chống trợ cấp (CVD) tôm: Việt Nam thấp hay cao hơn Ecuador, Ấn Độ? (% giá trị)"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sf-mt2-fta|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "EVFTA và CPTPP đưa thuế nhập khẩu tôm Việt Nam vào EU, Nhật Bản, Canada về 0% khi nào? (%)",
+   "tab": "mt2",
+   "sub": "policy>sf-mt2-fta",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "2df7757e47d6b200": {
+     "type": "line",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": "1547424000000",
+     "x_last": "1832976000000",
+     "axes": "x:;y:% thuế nhập khẩu",
+     "datasets": [
+      {
+       "label": "Nhật Bản, Canada (CPTPP)",
+       "type": "line",
+       "n": 2,
+       "nulls": 0,
+       "sha": "2b69b49421fc378a",
+       "hidden": false
+      },
+      {
+       "label": "EU · Tôm đông lạnh, dòng 0306 17 91/92/93/99 (cơ sở 12%)",
+       "type": "line",
+       "n": 4,
+       "nulls": 0,
+       "sha": "b1857e67249d3dbc",
+       "hidden": false
+      },
+      {
+       "label": "EU · Tôm đông lạnh, dòng 0306 17 10 (cơ sở 20%)",
+       "type": "line",
+       "n": 4,
+       "nulls": 0,
+       "sha": "26de0c3fdb51f608",
+       "hidden": false
+      },
+      {
+       "label": "EU · Tôm đông lạnh, dòng 0306 17 94 (cơ sở 18%)",
+       "type": "line",
+       "n": 4,
+       "nulls": 0,
+       "sha": "29539d8b9ea5ef29",
+       "hidden": false
+      },
+      {
+       "label": "EU · Tôm chế biến, nhóm 1605 21 (cơ sở 20%)",
+       "type": "line",
+       "n": 4,
+       "nulls": 0,
+       "sha": "96c9cb9528c80c27",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "EVFTA và CPTPP đưa thuế nhập khẩu tôm Việt Nam vào EU, Nhật Bản, Canada về 0% khi nào? (%)"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sf-mt2-tariff|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Cộng các lớp thuế hiện hành, tôm vào Mỹ chịu bao nhiêu so với Ấn Độ, Indonesia, Ecuador? (% giá trị)",
+   "tab": "mt2",
+   "sub": "policy>sf-mt2-tariff",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "e243158ab91626bf": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "da6781c52e483814",
+     "x_first": "Việt Nam · Fimex/Sao Ta",
+     "x_last": "Ecuador",
+     "axes": "x:% giá trị;y:",
+     "datasets": [
+      {
+       "label": "CBPG",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "313cad63483fa902",
+       "hidden": false
+      },
+      {
+       "label": "CVD",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "ac228079308d851d",
+       "hidden": false
+      },
+      {
+       "label": "Thuế chung theo nước (Mục 301)",
+       "type": "bar",
+       "n": 5,
+       "nulls": 0,
+       "sha": "4632d418518ba051",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Cộng các lớp thuế hiện hành, tôm vào Mỹ chịu bao nhiêu so với Ấn Độ, Indonesia, Ecuador? (% giá trị)"
+   ],
+   "n_states": 1
+  },
+  "mt2|policy>sf-mt2-tariff|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Thuế chung của Mỹ với tôm Việt Nam, Ấn Độ, Indonesia, Ecuador đã đổi thế nào từ 4/2025? (% giá trị)",
+   "tab": "mt2",
+   "sub": "policy>sf-mt2-tariff",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "3808bd070482d010": {
+     "type": "line",
+     "labels_n": 0,
+     "labels_sha": "97d170e1550eee4a",
+     "x_first": "1743811200000",
+     "x_last": "1797206400000",
+     "axes": "x:;y:%",
+     "datasets": [
+      {
+       "label": "Việt Nam",
+       "type": "line",
+       "n": 7,
+       "nulls": 0,
+       "sha": "142a07933569ee75",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ",
+       "type": "line",
+       "n": 7,
+       "nulls": 0,
+       "sha": "880996246d60dee8",
+       "hidden": false
+      },
+      {
+       "label": "Indonesia",
+       "type": "line",
+       "n": 7,
+       "nulls": 0,
+       "sha": "64bbaff216988f2a",
+       "hidden": false
+      },
+      {
+       "label": "Ecuador",
+       "type": "line",
+       "n": 7,
+       "nulls": 0,
+       "sha": "5cd03662b92a2e3e",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Thuế chung của Mỹ với tôm Việt Nam, Ấn Độ, Indonesia, Ecuador đã đổi thế nào từ 4/2025? (% giá trị)"
+   ],
+   "n_states": 1
+  },
+  "mt2|vn|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "af52b250bd0763a3": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "0a4ea746cff75625",
+     "x_first": "0",
+     "x_last": "11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "db55b38e1d27c070",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|vn|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Kim ngạch xuất khẩu tôm Việt Nam theo tháng",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "f86146ce151d7bca": {
+     "type": "bar",
+     "labels_n": 12,
+     "labels_sha": "7434ad2f7d6656ad",
+     "x_first": "T01",
+     "x_last": "T12",
+     "axes": "x:;y:triệu USD",
+     "datasets": [
+      {
+       "label": "2024",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "6b04017c2799a690",
+       "hidden": false
+      },
+      {
+       "label": "2025",
+       "type": "bar",
+       "n": 12,
+       "nulls": 0,
+       "sha": "2ceba3ec7d6b4127",
+       "hidden": false
+      },
+      {
+       "label": "2026",
+       "type": "bar",
+       "n": 12,
+       "nulls": 1,
+       "sha": "d84b221c39efd59b",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Kim ngạch xuất khẩu tôm Việt Nam theo tháng"
+   ],
+   "n_states": 1
+  },
+  "mt2|vn|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá xuất khẩu tôm Việt Nam theo thị trường",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "5be152a2cafc180e": {
+     "type": "line",
+     "labels_n": 36,
+     "labels_sha": "1449f6714db09d95",
+     "x_first": "T11/23",
+     "x_last": "T10/26",
+     "axes": "x:;y:USD/kg",
+     "datasets": [
+      {
+       "label": "Mỹ",
+       "type": "line",
+       "n": 36,
+       "nulls": 1,
+       "sha": "91a59ab39c9c6c84",
+       "hidden": false
+      },
+      {
+       "label": "Hàn Quốc",
+       "type": "line",
+       "n": 36,
+       "nulls": 0,
+       "sha": "e5e576b0c530c4b9",
+       "hidden": false
+      },
+      {
+       "label": "Nhật Bản",
+       "type": "line",
+       "n": 36,
+       "nulls": 1,
+       "sha": "c6ddef6ac14d5ee7",
+       "hidden": false
+      },
+      {
+       "label": "EU",
+       "type": "line",
+       "n": 36,
+       "nulls": 1,
+       "sha": "8e11b9d2d5dc9429",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá xuất khẩu tôm Việt Nam theo thị trường"
+   ],
+   "n_states": 1
+  },
+  "mt2|vn|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Xuất khẩu thủy sản theo thị trường (triệu USD)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "b0c02472851cba87": {
+     "type": "bar",
+     "labels_n": 24,
+     "labels_sha": "0dbeda6c85758230",
+     "x_first": "T11/24",
+     "x_last": "T10/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Trung Quốc",
+       "type": "bar",
+       "n": 24,
+       "nulls": 0,
+       "sha": "5cf7ce39f66a7133",
+       "hidden": false
+      },
+      {
+       "label": "Mỹ",
+       "type": "bar",
+       "n": 24,
+       "nulls": 0,
+       "sha": "0091aecc8cd6c835",
+       "hidden": false
+      },
+      {
+       "label": "Nhật Bản",
+       "type": "bar",
+       "n": 24,
+       "nulls": 0,
+       "sha": "67e0c4ed18b4f6f3",
+       "hidden": false
+      },
+      {
+       "label": "Hàn Quốc",
+       "type": "bar",
+       "n": 24,
+       "nulls": 0,
+       "sha": "19884c14f42a6cca",
+       "hidden": false
+      },
+      {
+       "label": "Khác (EU, ASEAN…)",
+       "type": "bar",
+       "n": 24,
+       "nulls": 0,
+       "sha": "ef4bdf07e0167c3e",
+       "hidden": false
+      }
+     ]
+    },
+    "64b8a2bfb0f18045": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "96473011ad7d5a70",
+     "x_first": "T8/26",
+     "x_last": "T10/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Trung Quốc",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "6bb617ec4a9a9169",
+       "hidden": false
+      },
+      {
+       "label": "Mỹ",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "c29fcc832b69cdc7",
+       "hidden": false
+      },
+      {
+       "label": "Nhật Bản",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "47b6b0f378377255",
+       "hidden": false
+      },
+      {
+       "label": "Hàn Quốc",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "88d880648c81c137",
+       "hidden": false
+      },
+      {
+       "label": "Khác (EU, ASEAN…)",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8d6dcd3f8d6a765e",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Xuất khẩu thủy sản theo thị trường (triệu USD)"
+   ],
+   "n_states": 2
+  },
+  "mt2|vn|chartjs|#4": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "XK tôm, cá tra, cá ngừ 10T/2026 theo VASEP (tỷ USD)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#4",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "68c7658bd07a43b5": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "8722c44424e37f0e",
+     "x_first": "Tôm",
+     "x_last": "Cá ngừ",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "10T/2026",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "888a8f8cb379ab56",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "XK tôm, cá tra, cá ngừ 10T/2026 theo VASEP (tỷ USD)"
+   ],
+   "n_states": 1
+  },
+  "mt2|vn|chartjs|#5": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Tôm và cá tra 2T/2026 theo thị trường (triệu USD)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#5",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "2c0fbe9052053f65": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "1c0b37fe9cdb16a3",
+     "x_first": "Trung Quốc (+HK với tôm)",
+     "x_last": "EU",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Tôm",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "b5740a143c276555",
+       "hidden": false
+      },
+      {
+       "label": "Cá tra",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "47fb768d04e410d1",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Tôm và cá tra 2T/2026 theo thị trường (triệu USD)"
+   ],
+   "n_states": 1
+  },
+  "mt2|vn|chartjs|#6": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "XK thủy sản 10T/2026 theo thị trường (tỷ USD)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#6",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "b91b9479085fb139": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "999660d2707464b8",
+     "x_first": "Trung Quốc + HK",
+     "x_last": "ASEAN",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "10T/2026",
+       "type": "bar",
+       "n": 3,
+       "nulls": 0,
+       "sha": "8f50916f63880c6d",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "XK thủy sản 10T/2026 theo thị trường (tỷ USD)"
+   ],
+   "n_states": 1
+  },
+  "mt2|vn|chartjs|#7": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Xuất khẩu thủy sản theo thị trường (triệu USD)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#7",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "94631c4a48994c28": {
+     "type": "bar",
+     "labels_n": 7,
+     "labels_sha": "0a0fdde5a1bb26bd",
+     "x_first": "2019",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Trung Quốc",
+       "type": "line",
+       "n": 7,
+       "nulls": 0,
+       "sha": "7667e2f1482ec383",
+       "hidden": false
+      },
+      {
+       "label": "Mỹ",
+       "type": "line",
+       "n": 7,
+       "nulls": 0,
+       "sha": "e17f4d0f4da4f88f",
+       "hidden": false
+      },
+      {
+       "label": "Nhật Bản",
+       "type": "line",
+       "n": 7,
+       "nulls": 0,
+       "sha": "bd3532ae3cc6301b",
+       "hidden": false
+      },
+      {
+       "label": "Hàn Quốc",
+       "type": "line",
+       "n": 7,
+       "nulls": 0,
+       "sha": "3ce42e408fb98d00",
+       "hidden": false
+      }
+     ]
+    },
+    "7061668fc9c1a1a7": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "00d5d05c4eea9edb",
+     "x_first": "2023",
+     "x_last": "2025",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Trung Quốc",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "18be8d43bfd1fc0a",
+       "hidden": false
+      },
+      {
+       "label": "Mỹ",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "34d51c7b599f88ba",
+       "hidden": false
+      },
+      {
+       "label": "Nhật Bản",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "59f041618dc8e08a",
+       "hidden": false
+      },
+      {
+       "label": "Hàn Quốc",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "d82f6e31a70a27ec",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Xuất khẩu thủy sản theo thị trường (triệu USD)"
+   ],
+   "n_states": 2
+  },
+  "mt2|vn|chartjs|#8": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá nguyên liệu thức ăn tôm",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#8",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "6f992e8716aa7b3d": {
+     "type": "line",
+     "labels_n": 56,
+     "labels_sha": "ff0309e33ce72994",
+     "x_first": "01/12/25",
+     "x_last": "01/12/26",
+     "axes": "x:;y:USD/tấn;y1:US cent/bushel",
+     "datasets": [
+      {
+       "label": "Bã đậu nành (USD/tấn)",
+       "type": "line",
+       "n": 56,
+       "nulls": 2,
+       "sha": "a277ec57608c9dd4",
+       "hidden": false
+      },
+      {
+       "label": "Ngô (US cent/bushel)",
+       "type": "line",
+       "n": 56,
+       "nulls": 2,
+       "sha": "78f04f1d5d978f2c",
+       "hidden": false
+      }
+     ]
+    },
+    "327befde7dbc4ba0": {
+     "type": "line",
+     "labels_n": 27,
+     "labels_sha": "e5724dad3331690e",
+     "x_first": "06/06/26",
+     "x_last": "01/12/26",
+     "axes": "x:;y:USD/tấn;y1:US cent/bushel",
+     "datasets": [
+      {
+       "label": "Bã đậu nành (USD/tấn)",
+       "type": "line",
+       "n": 27,
+       "nulls": 0,
+       "sha": "38e76618e0c36de7",
+       "hidden": false
+      },
+      {
+       "label": "Ngô (US cent/bushel)",
+       "type": "line",
+       "n": 27,
+       "nulls": 0,
+       "sha": "93794283958d8b98",
+       "hidden": false
+      }
+     ]
+    },
+    "30ac9e97184169fb": {
+     "type": "line",
+     "labels_n": 182,
+     "labels_sha": "552d84b428aaad2c",
+     "x_first": "01/12/23",
+     "x_last": "01/12/26",
+     "axes": "x:;y:USD/tấn;y1:US cent/bushel",
+     "datasets": [
+      {
+       "label": "Bã đậu nành (USD/tấn)",
+       "type": "line",
+       "n": 182,
+       "nulls": 17,
+       "sha": "3d2755ef878e8545",
+       "hidden": false
+      },
+      {
+       "label": "Ngô (US cent/bushel)",
+       "type": "line",
+       "n": 182,
+       "nulls": 23,
+       "sha": "2b361136945b7249",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá nguyên liệu thức ăn tôm"
+   ],
+   "n_states": 3
+  },
+  "mt2|vn|chartjs|#9": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá tôm thẻ nguyên liệu: Cà Mau 50 con/kg và Đồng Tháp (nghìn đ/kg)",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#9",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "3575c34e5376b0dc": {
+     "type": "bar",
+     "labels_n": 36,
+     "labels_sha": "38b566175dc615ef",
+     "x_first": "T1/24",
+     "x_last": "T12/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Cà Mau 50 con/kg (Wi)",
+       "type": "line",
+       "n": 36,
+       "nulls": 1,
+       "sha": "16ea6877ac8c0a5f",
+       "hidden": false
+      },
+      {
+       "label": "Đồng Tháp 50 - 100 con/kg (VASEP)",
+       "type": "line",
+       "n": 36,
+       "nulls": 21,
+       "sha": "c9c4afbf16c58771",
+       "hidden": false
+      }
+     ]
+    },
+    "846f1971cd490358": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "706f883d6e388403",
+     "x_first": "T10/26",
+     "x_last": "T12/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "Cà Mau 50 con/kg (Wi)",
+       "type": "line",
+       "n": 3,
+       "nulls": 1,
+       "sha": "ded0ce4226f551ac",
+       "hidden": false
+      },
+      {
+       "label": "Đồng Tháp 50 - 100 con/kg (VASEP)",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "9f1778b8cfbb11ab",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá tôm thẻ nguyên liệu: Cà Mau 50 con/kg và Đồng Tháp (nghìn đ/kg)"
+   ],
+   "n_states": 2
+  },
+  "mt2|world|chartjs|#0": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#0",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "c05543db4548fbe1": {
+     "type": "line",
+     "labels_n": 12,
+     "labels_sha": "0a4ea746cff75625",
+     "x_first": "0",
+     "x_last": "11",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "",
+       "type": "line",
+       "n": 12,
+       "nulls": 0,
+       "sha": "d8420126eab326fa",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [],
+   "n_states": 1
+  },
+  "mt2|world|chartjs|#1": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Giá nhập khẩu tôm theo nước xuất xứ",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#1",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "e10b2df240f24201": {
+     "type": "line",
+     "labels_n": 36,
+     "labels_sha": "2cf537c9798121aa",
+     "x_first": "T10/23",
+     "x_last": "T9/26",
+     "axes": "x:;y:USD/kg",
+     "datasets": [
+      {
+       "label": "Việt Nam",
+       "type": "line",
+       "n": 36,
+       "nulls": 0,
+       "sha": "8b9ecd75970998bf",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ",
+       "type": "line",
+       "n": 36,
+       "nulls": 0,
+       "sha": "bae3e176e2317716",
+       "hidden": false
+      },
+      {
+       "label": "Ecuador",
+       "type": "line",
+       "n": 36,
+       "nulls": 0,
+       "sha": "f551793860f5f958",
+       "hidden": false
+      }
+     ]
+    },
+    "35e36ae9d026ce38": {
+     "type": "line",
+     "labels_n": 36,
+     "labels_sha": "2cf537c9798121aa",
+     "x_first": "T10/23",
+     "x_last": "T9/26",
+     "axes": "x:;y:USD/kg",
+     "datasets": [
+      {
+       "label": "Việt Nam",
+       "type": "line",
+       "n": 36,
+       "nulls": 0,
+       "sha": "4d204c7a5c6ac42b",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ",
+       "type": "line",
+       "n": 36,
+       "nulls": 0,
+       "sha": "2331525673b05489",
+       "hidden": false
+      },
+      {
+       "label": "Ecuador",
+       "type": "line",
+       "n": 36,
+       "nulls": 0,
+       "sha": "67e14120a0c3f99d",
+       "hidden": false
+      }
+     ]
+    },
+    "c01a875e079d68ea": {
+     "type": "line",
+     "labels_n": 36,
+     "labels_sha": "1449f6714db09d95",
+     "x_first": "T11/23",
+     "x_last": "T10/26",
+     "axes": "x:;y:USD/kg",
+     "datasets": [
+      {
+       "label": "Việt Nam",
+       "type": "line",
+       "n": 36,
+       "nulls": 0,
+       "sha": "e5e576b0c530c4b9",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ",
+       "type": "line",
+       "n": 36,
+       "nulls": 0,
+       "sha": "11502afccd77d80d",
+       "hidden": false
+      }
+     ]
+    },
+    "a0e370e5d2d1f9b6": {
+     "type": "line",
+     "labels_n": 36,
+     "labels_sha": "2cf537c9798121aa",
+     "x_first": "T10/23",
+     "x_last": "T9/26",
+     "axes": "x:;y:USD/kg",
+     "datasets": [
+      {
+       "label": "Việt Nam",
+       "type": "line",
+       "n": 36,
+       "nulls": 0,
+       "sha": "4d76d8822595bd5a",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ",
+       "type": "line",
+       "n": 36,
+       "nulls": 0,
+       "sha": "0bc050aace8b4a51",
+       "hidden": false
+      },
+      {
+       "label": "Ecuador",
+       "type": "line",
+       "n": 36,
+       "nulls": 0,
+       "sha": "072a1a38a735b369",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Giá nhập khẩu tôm theo nước xuất xứ"
+   ],
+   "n_states": 4
+  },
+  "mt2|world|chartjs|#2": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Xuất khẩu tôm theo nước và sản phẩm",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#2",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "2f37dc73a9be5607": {
+     "type": "bar",
+     "labels_n": 35,
+     "labels_sha": "261a868e7eeac06d",
+     "x_first": "T1/24",
+     "x_last": "T11/26",
+     "axes": "x:;y:triệu USD",
+     "datasets": [
+      {
+       "label": "Tôm (mọi sản phẩm)",
+       "type": "bar",
+       "n": 35,
+       "nulls": 0,
+       "sha": "38f89e652e88d7e2",
+       "hidden": false
+      }
+     ]
+    },
+    "b9f5051346e6597c": {
+     "type": "bar",
+     "labels_n": 35,
+     "labels_sha": "261a868e7eeac06d",
+     "x_first": "T1/24",
+     "x_last": "T11/26",
+     "axes": "x:;y:nghìn tấn",
+     "datasets": [
+      {
+       "label": "Tôm (mọi sản phẩm)",
+       "type": "bar",
+       "n": 35,
+       "nulls": 35,
+       "sha": "275c01528fb60ed0",
+       "hidden": false
+      }
+     ]
+    },
+    "38d57f6d1af6a878": {
+     "type": "line",
+     "labels_n": 35,
+     "labels_sha": "261a868e7eeac06d",
+     "x_first": "T1/24",
+     "x_last": "T11/26",
+     "axes": "x:;y:USD/kg",
+     "datasets": []
+    },
+    "6ec207ba76ae12e3": {
+     "type": "bar",
+     "labels_n": 36,
+     "labels_sha": "2cf537c9798121aa",
+     "x_first": "T10/23",
+     "x_last": "T9/26",
+     "axes": "x:;y:triệu USD",
+     "datasets": [
+      {
+       "label": "Giáp xác HS 0306 (tôm là chính)",
+       "type": "bar",
+       "n": 36,
+       "nulls": 0,
+       "sha": "16105a725bc3811b",
+       "hidden": false
+      }
+     ]
+    },
+    "3432ffdc05e6e8c8": {
+     "type": "bar",
+     "labels_n": 36,
+     "labels_sha": "5e02d65aff7d8a40",
+     "x_first": "T6/23",
+     "x_last": "T5/26",
+     "axes": "x:;y:triệu USD",
+     "datasets": [
+      {
+       "label": "Tôm (chủ yếu đông lạnh)",
+       "type": "bar",
+       "n": 36,
+       "nulls": 0,
+       "sha": "4fd3386556ad39e4",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Xuất khẩu tôm theo nước và sản phẩm"
+   ],
+   "n_states": 5
+  },
+  "mt2|world|chartjs|#3": {
+   "kind": "chartjs",
+   "id": "",
+   "card_id": "",
+   "title": "Thị phần trong nhập khẩu thủy sản của Mỹ (% giá trị)",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#3",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "c1f0fb8d9b9bdba9": {
+     "type": "bar",
+     "labels_n": 48,
+     "labels_sha": "0a96240bfc3cc180",
+     "x_first": "T10/22",
+     "x_last": "T9/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "VN · cá phi lê HS 0304",
+       "type": "line",
+       "n": 48,
+       "nulls": 0,
+       "sha": "9d896f69510300a2",
+       "hidden": false
+      },
+      {
+       "label": "VN · giáp xác HS 0306",
+       "type": "line",
+       "n": 48,
+       "nulls": 0,
+       "sha": "a39f8e632aa2465a",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ · HS 0306",
+       "type": "line",
+       "n": 48,
+       "nulls": 0,
+       "sha": "1a92436d3570ea43",
+       "hidden": false
+      }
+     ]
+    },
+    "c75d250dc3343953": {
+     "type": "bar",
+     "labels_n": 3,
+     "labels_sha": "9f1f817cb257022e",
+     "x_first": "T7/26",
+     "x_last": "T9/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "VN · cá phi lê HS 0304",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "04c6c81210ff02ba",
+       "hidden": false
+      },
+      {
+       "label": "VN · giáp xác HS 0306",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "a42d70f7cd477acc",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ · HS 0306",
+       "type": "line",
+       "n": 3,
+       "nulls": 0,
+       "sha": "321aae60d57f9e7e",
+       "hidden": false
+      }
+     ]
+    },
+    "db221b9eb3830d33": {
+     "type": "bar",
+     "labels_n": 5,
+     "labels_sha": "b2b973400dc174bd",
+     "x_first": "T5/26",
+     "x_last": "T9/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "VN · cá phi lê HS 0304",
+       "type": "line",
+       "n": 5,
+       "nulls": 0,
+       "sha": "fd73f28a24ed11c6",
+       "hidden": false
+      },
+      {
+       "label": "VN · giáp xác HS 0306",
+       "type": "line",
+       "n": 5,
+       "nulls": 0,
+       "sha": "3f7a6b32d411ab85",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ · HS 0306",
+       "type": "line",
+       "n": 5,
+       "nulls": 0,
+       "sha": "c8ac2882957ec01d",
+       "hidden": false
+      }
+     ]
+    },
+    "b309b8ba0f7914a2": {
+     "type": "bar",
+     "labels_n": 8,
+     "labels_sha": "1466fb17584a0e8d",
+     "x_first": "T2/26",
+     "x_last": "T9/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "VN · cá phi lê HS 0304",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "b1bdac77d4f37035",
+       "hidden": false
+      },
+      {
+       "label": "VN · giáp xác HS 0306",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "95257f7a04afdd07",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ · HS 0306",
+       "type": "line",
+       "n": 8,
+       "nulls": 0,
+       "sha": "07ab2e70ba94b1b0",
+       "hidden": false
+      }
+     ]
+    },
+    "2e2ef7ae9df5ec83": {
+     "type": "bar",
+     "labels_n": 10,
+     "labels_sha": "9842f0bf22025349",
+     "x_first": "T12/25",
+     "x_last": "T9/26",
+     "axes": "x:;y:",
+     "datasets": [
+      {
+       "label": "VN · cá phi lê HS 0304",
+       "type": "line",
+       "n": 10,
+       "nulls": 0,
+       "sha": "1f1303483baef990",
+       "hidden": false
+      },
+      {
+       "label": "VN · giáp xác HS 0306",
+       "type": "line",
+       "n": 10,
+       "nulls": 0,
+       "sha": "9102266708aebc2d",
+       "hidden": false
+      },
+      {
+       "label": "Ấn Độ · HS 0306",
+       "type": "line",
+       "n": 10,
+       "nulls": 0,
+       "sha": "ce37cf1ed838b444",
+       "hidden": false
+      }
+     ]
+    }
+   },
+   "titles": [
+    "Thị phần trong nhập khẩu thủy sản của Mỹ (% giá trị)"
+   ],
+   "n_states": 5
+  }
+ },
+ "tables": {
+  "-||table|tbl-mkt": {
+   "id": "tbl-mkt",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-mkt",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "4c1a797805fa3958": {
+     "rows": 95,
+     "cols": 8
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-mkt-year": {
+   "id": "tbl-mkt-year",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-mkt-year",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "c9f6bda68e38f9fc": {
+     "rows": 8,
+     "cols": 6
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-mkt2": {
+   "id": "tbl-mkt2",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-mkt2",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "0cadbdbfc96c8aae": {
+     "rows": 6,
+     "cols": 3
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-mkt2t": {
+   "id": "tbl-mkt2t",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-mkt2t",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "26478a457635a8fe": {
+     "rows": 4,
+     "cols": 5
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-sector-val": {
+   "id": "tbl-sector-val",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-sector-val",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "f186daca2b2bdd07": {
+     "rows": 3,
+     "cols": 5
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-shrimp": {
+   "id": "tbl-shrimp",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-shrimp",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "d959dd895ae76d05": {
+     "rows": 37,
+     "cols": 5
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-shrimpduty": {
+   "id": "tbl-shrimpduty",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-shrimpduty",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "ccf8144d027a6dc1": {
+     "rows": 9,
+     "cols": 3
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-us-share": {
+   "id": "tbl-us-share",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-us-share",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "a6a95dbad51b364c": {
+     "rows": 49,
+     "cols": 6
+    }
+   },
+   "n_states": 1
+  },
+  "-||table|tbl-vasep": {
+   "id": "tbl-vasep",
+   "tab": "-",
+   "sub": "",
+   "base": "tbl-vasep",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "5ad4e553f3c31e93": {
+     "rows": 6,
+     "cols": 3
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|listed|table|#0": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "listed",
+   "base": "#0",
+   "title": "Định giá so với hiệu quả sinh lời",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "5eef1219caf0a2f3": {
+     "rows": 4,
+     "cols": 9
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|listed|table|#1": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "listed",
+   "base": "#1",
+   "title": "",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "732f6c5c24be3303": {
+     "rows": 5,
+     "cols": 14
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|listed|table|#2": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "listed",
+   "base": "#2",
+   "title": "Kế hoạch và kết quả 2026",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "de099306786a2918": {
+     "rows": 4,
+     "cols": 5
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|sector|table|#0": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "#0",
+   "title": "",
+   "dup": 0,
+   "ever_visible": true,
+   "states": {
+    "80b2b10159288c4e": {
+     "rows": 2,
+     "cols": 3
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|sector|table|tbl-group-gm": {
+   "id": "tbl-group-gm",
+   "tab": "mt14",
+   "sub": "sector",
+   "base": "tbl-group-gm",
+   "title": "Biên gộp theo quý của từng nhóm (%)",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "73be5d817c230994": {
+     "rows": 17,
+     "cols": 4
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|valuation|table|#0": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#0",
+   "title": "Chi tiết theo mã7 mã",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "0b4260ed668fd383": {
+     "rows": 11,
+     "cols": 13
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|valuation|table|#1": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#1",
+   "title": "Chi tiết theo mã7 mã",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "66b6acdcf41517af": {
+     "rows": 6,
+     "cols": 7
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|valuation|table|#2": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#2",
+   "title": "Chi tiết theo mã7 mã",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "678fce4f1d63d1d4": {
+     "rows": 4,
+     "cols": 7
+    }
+   },
+   "n_states": 1
+  },
+  "mt14|valuation|table|#3": {
+   "id": "",
+   "tab": "mt14",
+   "sub": "valuation",
+   "base": "#3",
+   "title": "Chi tiết theo mã7 mã",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "99293f7176052c1d": {
+     "rows": 2,
+     "cols": 7
+    }
+   },
+   "n_states": 1
+  },
+  "mt15||table|#0": {
+   "id": "",
+   "tab": "mt15",
+   "sub": "",
+   "base": "#0",
+   "title": "Chỉ báo nào thực sự báo trước lợi nhuận?i",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "a6f1c11b3b5a8fe4": {
+     "rows": 17,
+     "cols": 8
+    }
+   },
+   "n_states": 1
+  },
+  "mt15||table|#1": {
+   "id": "",
+   "tab": "mt15",
+   "sub": "",
+   "base": "#1",
+   "title": "Mua rổ khi ngành ở pha nào thì thắng VN-Index?i",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "b9a8056059d97ce8": {
+     "rows": 6,
+     "cols": 7
+    }
+   },
+   "n_states": 1
+  },
+  "mt15||table|#2": {
+   "id": "",
+   "tab": "mt15",
+   "sub": "",
+   "base": "#2",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "c1a5b187fd7be2d4": {
+     "rows": 11,
+     "cols": 6
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|fmc|table|#0": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "fmc",
+   "base": "#0",
+   "title": "",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "4ea77ed7dc6b7c8a": {
+     "rows": 12,
+     "cols": 5
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|vn|table|#0": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#0",
+   "title": "Kim ngạch xuất khẩu tôm Việt Nam theo tháng",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "8630049104bfc655": {
+     "rows": 13,
+     "cols": 4
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|vn|table|#1": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#1",
+   "title": "Giá xuất khẩu tôm Việt Nam theo thị trường",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "bd4563d4f654a048": {
+     "rows": 37,
+     "cols": 5
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|vn|table|#2": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "vn",
+   "base": "#2",
+   "title": "Giá nguyên liệu thức ăn tôm",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "7673546dd8046c93": {
+     "rows": 183,
+     "cols": 3
+    }
+   },
+   "n_states": 1
+  },
+  "mt2|world|table|#0": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#0",
+   "title": "Giá nhập khẩu tôm theo nước xuất xứ",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "5d3222c1aa6bd601": {
+     "rows": 37,
+     "cols": 4
+    },
+    "898ddb27f8d952ce": {
+     "rows": 37,
+     "cols": 4
+    },
+    "9c59c7b61aea7e12": {
+     "rows": 37,
+     "cols": 3
+    },
+    "09254d7e36089ea8": {
+     "rows": 37,
+     "cols": 4
+    }
+   },
+   "n_states": 4
+  },
+  "mt2|world|table|#1": {
+   "id": "",
+   "tab": "mt2",
+   "sub": "world",
+   "base": "#1",
+   "title": "Xuất khẩu tôm theo nước và sản phẩm",
+   "dup": 0,
+   "ever_visible": false,
+   "states": {
+    "0a4cdd355fcaaf81": {
+     "rows": 36,
+     "cols": 2
+    },
+    "25eafd77f648a6ca": {
+     "rows": 37,
+     "cols": 3
+    },
+    "dae3bdb62a4f39f2": {
+     "rows": 37,
+     "cols": 3
+    }
+   },
+   "n_states": 3
+  }
+ },
+ "anchors": {
+  "ids": [
+   "chGroupGM",
+   "chMkt",
+   "chMkt2",
+   "chMkt2T",
+   "chMktYear",
+   "chSectorVal",
+   "chShrimp",
+   "chUsShare",
+   "chVasep",
+   "chart-info-10",
+   "chart-info-11",
+   "chart-info-12",
+   "chart-info-13",
+   "chart-info-19",
+   "chart-info-20",
+   "chart-info-21",
+   "chart-info-25",
+   "chart-info-27",
+   "chart-info-5",
+   "company-comparison",
+   "comparison-group",
+   "comparison-period",
+   "comparison-search",
+   "cy-c-cy-d-validation",
+   "cy-c-cy-s5-bt",
+   "cy-c-cy-s5-compare",
+   "cy-c-cy-s5-cum",
+   "cy-c-cy-s5-group",
+   "cy-c-heatmap",
+   "cy-c-ind-fishmeal_usd",
+   "cy-c-ind-seafood_export_total",
+   "cy-c-ind-shrimp_export_value",
+   "cy-c-ind-shrimp_price_camau",
+   "cy-c-ind-soymeal_usd",
+   "cy-c-ind-us_shrimp_value_vn",
+   "cy-c-main",
+   "cy-c-monitor",
+   "cy-c-posmap",
+   "cy-c-q-contrib",
+   "cy-c-q-gm",
+   "cy-c-q-npat",
+   "cy-c-q-op",
+   "cy-c-q-rev",
+   "cy-d-contrib-host",
+   "cy-d-validation-host",
+   "cy-s1",
+   "cy-s2",
+   "cy-s3",
+   "cy-s4",
+   "cy-s5",
+   "cy-s5-bt-host",
+   "cy-s5-compare-host",
+   "cy-s5-cum-host",
+   "cy-s5-group-host",
+   "cy-s6",
+   "cyHatch32ny4",
+   "cySwH",
+   "dataBrief",
+   "fs-sb-body",
+   "fs-sb-g-bat-dong-san",
+   "fs-sb-g-hoa-chat",
+   "fs-sb-g-thuc-pham-do-uong",
+   "fs-sb-g-thuy-san",
+   "fs-sb-g-van-tai",
+   "fs-sb-g-xay-dung-au-tu-cong",
+   "fs-sb-root",
+   "fsMessage",
+   "fsOptions",
+   "fsQuery",
+   "fsSearch",
+   "ind-fishmeal_usd-host",
+   "ind-seafood_export_total-host",
+   "ind-shrimp_export_value-host",
+   "ind-shrimp_price_camau-host",
+   "ind-soymeal_usd-host",
+   "ind-us_shrimp_value_vn-host",
+   "of-mt14-consensus",
+   "of-mt14-valuation",
+   "pane-mt1",
+   "pane-mt10",
+   "pane-mt14",
+   "pane-mt15",
+   "pane-mt2",
+   "pane-mt4",
+   "pane-mt7",
+   "pane-mtj",
+   "pf-style",
+   "pn-event-ev22",
+   "pn-event-ev26",
+   "pn-event-ev27",
+   "pn-event-ev7",
+   "pn-event-ev8",
+   "pn-event-ev9",
+   "pv-style",
+   "pv-subnav-style",
+   "q-gm-host",
+   "q-npat-host",
+   "q-op-host",
+   "q-rev-host",
+   "research-source-0",
+   "research-source-1",
+   "research-source-10",
+   "research-source-11",
+   "research-source-12",
+   "research-source-13",
+   "research-source-14",
+   "research-source-15",
+   "research-source-2",
+   "research-source-3",
+   "research-source-4",
+   "research-source-5",
+   "research-source-6",
+   "research-source-7",
+   "research-source-8",
+   "research-source-9",
+   "research-tab-mt1",
+   "research-tab-mt14",
+   "research-tab-mt15",
+   "research-tab-mt2",
+   "research-tab-mt7",
+   "sector-boot-style",
+   "sector-cycle",
+   "sectorAssessment",
+   "sf-mt1-map",
+   "sf-mt1-map-tab",
+   "sf-mt1-outlook",
+   "sf-mt1-outlook-tab",
+   "sf-mt14-listed",
+   "sf-mt14-listed-tab",
+   "sf-mt14-sector",
+   "sf-mt14-sector-tab",
+   "sf-mt14-valuation-tab",
+   "sf-mt2-ad",
+   "sf-mt2-ad-tab",
+   "sf-mt2-fmc",
+   "sf-mt2-fmc-tab",
+   "sf-mt2-fta",
+   "sf-mt2-fta-tab",
+   "sf-mt2-policy",
+   "sf-mt2-policy-tab",
+   "sf-mt2-tariff",
+   "sf-mt2-tariff-tab",
+   "sf-mt2-vn",
+   "sf-mt2-vn-tab",
+   "sf-mt2-world",
+   "sf-mt2-world-tab",
+   "sf-news",
+   "sf-outlook",
+   "sf-q-compare",
+   "sf-q-gm",
+   "sf-q-map",
+   "sf-q-market",
+   "sf-q-outlook",
+   "sf-q-pe",
+   "sf-q-plan",
+   "sf-q-shp-ad-hist",
+   "sf-q-shp-ad-now",
+   "sf-q-shp-cvd",
+   "sf-q-shp-fta",
+   "sf-q-shp-general",
+   "sf-q-shp-total",
+   "sf-q-shrimp-feed",
+   "sf-q-shrimp-imp",
+   "sf-q-shrimp-in",
+   "sf-q-shrimp-vnp",
+   "sf-q-shrimp-vnx",
+   "sf-q-shrimp-xc",
+   "sf-q-usshare",
+   "sf-q-ytd",
+   "shrimp-holder",
+   "source-detail-10",
+   "source-detail-11",
+   "source-detail-12",
+   "source-detail-13",
+   "source-detail-19",
+   "source-detail-20",
+   "source-detail-21",
+   "source-detail-22",
+   "source-detail-25",
+   "source-detail-3",
+   "source-detail-4",
+   "source-detail-5",
+   "source-detail-6",
+   "source-detail-7",
+   "source-detail-8",
+   "spk-shrimp",
+   "spk-usshare",
+   "tbl-group-gm",
+   "tbl-mkt",
+   "tbl-mkt-year",
+   "tbl-mkt2",
+   "tbl-mkt2t",
+   "tbl-sector-val",
+   "tbl-shrimp",
+   "tbl-shrimpduty",
+   "tbl-us-share",
+   "tbl-vasep",
+   "ts-fin-breadth-host",
+   "ts-fin-capex-host",
+   "ts-fin-cip-host",
+   "ts-fin-conversion-host",
+   "ts-fin-cost-host",
+   "ts-fin-debt-host",
+   "ts-fin-dso-host",
+   "ts-fin-dupont-host",
+   "ts-fin-fcf-host",
+   "ts-fin-funding-host",
+   "ts-fin-intensity-host",
+   "ts-fin-interest-host",
+   "ts-fin-levdist-host",
+   "ts-fin-leverage-host",
+   "ts-fin-map-host",
+   "ts-fin-margin-host",
+   "ts-fin-pnl-host",
+   "ts-fin-pool-host",
+   "ts-fin-q1-1",
+   "ts-fin-q1-2",
+   "ts-fin-q1-3",
+   "ts-fin-q1-4",
+   "ts-fin-q1-5",
+   "ts-fin-q1-6",
+   "ts-fin-recv-host",
+   "ts-fin-returns-host",
+   "ts-fin-roic-cycle-host",
+   "ts-fin-season-host"
+  ],
+  "subs": [
+   "fmc",
+   "listed",
+   "map",
+   "outlook",
+   "policy",
+   "sector",
+   "valuation",
+   "vn",
+   "world"
+  ],
+  "hrefs": [
+   "#",
+   "#sf-q-gm",
+   "#sf-q-market",
+   "#sf-q-shp-ad-hist",
+   "#sf-q-shp-ad-now",
+   "#sf-q-shp-general",
+   "#sf-q-shp-total",
+   "#sf-q-shrimp-in",
+   "#sf-q-usshare",
+   "#sf-q-ytd"
+  ],
+  "routes": [
+   "?cy=shrimp#mt15",
+   "?cy=shrimp#mt7",
+   "?cy=shrimp#mtj",
+   "?sub=fmc#mt2",
+   "?sub=listed#mt14",
+   "?sub=map#mt1",
+   "?sub=outlook#mt1",
+   "?sub=policy&pol=ad#mt2",
+   "?sub=policy&pol=fta#mt2",
+   "?sub=policy&pol=tariff#mt2",
+   "?sub=sector#mt14",
+   "?sub=valuation#mt14",
+   "?sub=vn#mt2",
+   "?sub=world#mt2"
+  ]
+ },
+ "text_numbers": {
+  "mt1": {
+   "+12,1%": 2,
+   "+12,5%": 1,
+   "+13,0%": 1,
+   "+30,3%": 2,
+   "+30,7%": 1,
+   "+58%": 1,
+   "+64%": 2,
+   "+9,0%": 1,
+   "-1,2%": 1,
+   "-1,5%": 1,
+   "-12,9%": 2,
+   "-22%": 1,
+   "-552": 1,
+   "-802": 1,
+   "0": 1,
+   "0,84": 2,
+   "0.1": 1,
+   "00": 2,
+   "01": 3,
+   "02": 1,
+   "03": 1,
+   "04": 2,
+   "06": 2,
+   "07": 2,
+   "09": 2,
+   "1": 2,
+   "1,5": 1,
+   "1.1": 2,
+   "1.118": 1,
+   "1.2": 1,
+   "1.8": 1,
+   "10": 11,
+   "10%": 6,
+   "10,71%": 2,
+   "11": 6,
+   "115,0": 2,
+   "12": 2,
+   "12,5%": 2,
+   "15": 1,
+   "15%": 9,
+   "16,1%": 1,
+   "18%": 3,
+   "19": 3,
+   "19,5%": 1,
+   "196": 1,
+   "2": 6,
+   "2,84%": 1,
+   "2.200": 2,
+   "20": 1,
+   "20%": 4,
+   "2023": 2,
+   "2024": 1,
+   "2026": 15,
+   "21": 3,
+   "24": 3,
+   "25": 2,
+   "25,76%": 1,
+   "26": 5,
+   "273": 1,
+   "3": 4,
+   "3,0": 1,
+   "3,1%": 1,
+   "3,38": 1,
+   "30%": 3,
+   "301": 5,
+   "309": 1,
+   "36,8": 2,
+   "37,31%": 1,
+   "4": 3,
+   "4,22": 1,
+   "5": 2,
+   "50": 3,
+   "6,36%": 1,
+   "60": 1,
+   "60%": 4,
+   "65%": 1,
+   "7": 1,
+   "7%": 3,
+   "7,59%": 1,
+   "70": 1,
+   "74%": 2,
+   "8": 1,
+   "80%": 3,
+   "85%": 2,
+   "9": 1
+  },
+  "mt2": {
+   "+0,6%": 2,
+   "+1%": 1,
+   "+1,5%": 1,
+   "+18,1%": 1,
+   "+25%": 1,
+   "+25,8%": 1,
+   "+3,01": 1,
+   "+31,9%": 1,
+   "+4,1%": 1,
+   "+5,8%": 1,
+   "-0,5": 1,
+   "-0,94": 1,
+   "-01": 33,
+   "-02": 31,
+   "-03": 32,
+   "-03072": 1,
+   "-03511": 3,
+   "-04": 34,
+   "-05": 28,
+   "-06": 33,
+   "-07": 27,
+   "-08": 27,
+   "-09": 27,
+   "-09509": 1,
+   "-10": 29,
+   "-11": 35,
+   "-12": 29,
+   "-12,9%": 1,
+   "-13%": 1,
+   "-14%": 1,
+   "-15%": 1,
+   "-15010": 1,
+   "-18184": 1,
+   "-18372": 1,
+   "-19,40": 1,
+   "-2,0%": 2,
+   "-2,93": 1,
+   "-20,1%": 1,
+   "-21,2%": 1,
+   "-22660": 4,
+   "-25374": 1,
+   "-30694": 3,
+   "-4,2%": 1,
+   "-44%": 1,
+   "-50,9%": 1,
+   "-552": 5,
+   "-802": 5,
+   "0": 11,
+   "0%": 13,
+   "01": 38,
+   "02": 39,
+   "03": 24,
+   "0304": 3,
+   "0306": 15,
+   "04": 22,
+   "05": 22,
+   "06": 29,
+   "07": 29,
+   "08": 33,
+   "09": 30,
+   "1": 19,
+   "1,63": 1,
+   "1.1": 1,
+   "1.2": 1,
+   "1.3": 1,
+   "1.760": 1,
+   "1.908": 1,
+   "10": 44,
+   "10%": 5,
+   "10,01": 2,
+   "10,09": 3,
+   "10,10": 2,
+   "10,12": 2,
+   "10,20": 2,
+   "10,23": 2,
+   "10,26": 2,
+   "10,27": 2,
+   "10,31": 2,
+   "10,34": 4,
+   "10,37": 2,
+   "10,39": 4,
+   "10,47": 3,
+   "10,50": 2,
+   "10,51": 3,
+   "10,55": 2,
+   "10,57": 2,
+   "10,60": 2,
+   "10,61": 2,
+   "10,63": 2,
+   "10,68": 3,
+   "10,71%": 2,
+   "10,75": 2,
+   "10,76": 2,
+   "10,78": 2,
+   "10,80": 2,
+   "10,84": 2,
+   "10,85": 2,
+   "10,92": 2,
+   "10,98": 2,
+   "100": 2,
+   "100.172": 1,
+   "102.145": 1,
+   "104.201": 1,
+   "104.267": 1,
+   "105.792": 1,
+   "107.291": 1,
+   "107.362": 1,
+   "107.424": 1,
+   "107.430": 1,
+   "109.309": 1,
+   "11": 55,
+   "11,01": 2,
+   "11,02": 2,
+   "11,03": 3,
+   "11,06": 2,
+   "11,15": 2,
+   "11,24": 2,
+   "11,25": 2,
+   "11,31": 2,
+   "11,47": 1,
+   "11,55": 2,
+   "11,76": 2,
+   "11,82": 2,
+   "11,83": 2,
+   "11,90": 2,
+   "11,98": 2,
+   "11,99": 2,
+   "111.028": 1,
+   "111.684": 1,
+   "113.240": 1,
+   "115,0": 1,
+   "115.145": 1,
+   "115.648": 1,
+   "116.109": 1,
+   "117.089": 1,
+   "118.001": 1,
+   "12": 62,
+   "12%": 1,
+   "12,14": 2,
+   "12,16": 2,
+   "12,17": 2,
+   "12,27": 2,
+   "12,3": 2,
+   "12,45": 2,
+   "12,5%": 3,
+   "12,50%": 1,
+   "12,51": 2,
+   "12,52": 2,
+   "12,98": 2,
+   "122": 4,
+   "123.005": 1,
+   "124.896": 1,
+   "125.215": 1,
+   "126.074": 1,
+   "126.858": 1,
+   "13": 7,
+   "13,03": 2,
+   "13,46": 1,
+   "13,78%": 1,
+   "13,90%": 1,
+   "135.504": 1,
+   "14": 8,
+   "14,3": 1,
+   "14,30": 2,
+   "14326": 1,
+   "15": 6,
+   "15%": 2,
+   "15,65": 2,
+   "150": 1,
+   "151.521": 1,
+   "16": 6,
+   "16,16": 1,
+   "1605": 2,
+   "165.538": 1,
+   "17": 5,
+   "173,0": 2,
+   "18": 8,
+   "18%": 2,
+   "19": 5,
+   "19%": 2,
+   "2": 15,
+   "2,50": 1,
+   "2,84%": 1,
+   "2.1": 1,
+   "2.2": 1,
+   "2.280": 1,
+   "2.3": 1,
+   "2.4": 1,
+   "2.5": 1,
+   "2.6": 1,
+   "20": 8,
+   "20%": 7,
+   "20,25": 1,
+   "20,33": 1,
+   "20,4": 1,
+   "2004": 1,
+   "2005": 1,
+   "2016": 1,
+   "2017": 2,
+   "2018": 3,
+   "2019": 5,
+   "2020": 84,
+   "2021": 78,
+   "2022": 80,
+   "2023": 58,
+   "2024": 46,
+   "2025": 58,
+   "2026": 95,
+   "2027": 2,
+   "21": 7,
+   "21,30%": 1,
+   "22": 6,
+   "22,44": 1,
+   "22,93%": 1,
+   "221,82%": 3,
+   "23": 26,
+   "231,4": 2,
+   "24": 118,
+   "242,0": 2,
+   "246,12": 1,
+   "25": 100,
+   "25%": 2,
+   "25,76%": 4,
+   "26": 94,
+   "26,05%": 1,
+   "26,47": 1,
+   "27": 9,
+   "272,0": 2,
+   "273,3": 1,
+   "274,6": 1,
+   "275,0": 1,
+   "275,6": 1,
+   "276,0": 1,
+   "278,6": 1,
+   "28": 4,
+   "280,5": 1,
+   "281,0": 1,
+   "281,6": 1,
+   "283,1": 1,
+   "283,6": 1,
+   "284,0": 2,
+   "284,1": 1,
+   "285,2": 1,
+   "286,2": 1,
+   "287,0": 2,
+   "287,4": 1,
+   "287,6": 1,
+   "288,8": 1,
+   "289,0": 1,
+   "289,3": 1,
+   "29": 6,
+   "29,54": 1,
+   "290,0": 1,
+   "291,3": 1,
+   "291,5": 1,
+   "291,9": 2,
+   "292,0": 1,
+   "292,2": 1,
+   "292,7": 1,
+   "293,5": 2,
+   "293,6": 1,
+   "294,1": 2,
+   "294,5": 1,
+   "295,7": 1,
+   "295,8": 1,
+   "295,9": 1,
+   "296,0": 1,
+   "296,2": 1,
+   "296,3": 1,
+   "296,9": 2,
+   "297,1": 1,
+   "297,2": 1,
+   "298,0": 1,
+   "298,3": 1,
+   "298,5": 1,
+   "298,9": 1,
+   "299,6": 1,
+   "299,9": 1,
+   "3": 20,
+   "3,1": 1,
+   "3,12": 1,
+   "3,78%": 1,
+   "3,90": 2,
+   "3,90%": 1,
+   "3,98": 2,
+   "30": 9,
+   "300,2": 1,
+   "300,3": 1,
+   "301": 6,
+   "301,1": 2,
+   "301,3": 1,
+   "301,4": 2,
+   "301,7": 1,
+   "302,1": 1,
+   "302,5": 2,
+   "303,6": 2,
+   "303,7": 1,
+   "303,9": 1,
+   "304,2": 1,
+   "304,4": 2,
+   "304,9": 1,
+   "305,5": 1,
+   "306,6": 1,
+   "307,4": 1,
+   "307,7": 1,
+   "308,3": 2,
+   "308,6": 1,
+   "308,7": 1,
+   "309,0": 1,
+   "309,2": 1,
+   "309,6": 1,
+   "309,8": 1,
+   "31": 9,
+   "310,0": 2,
+   "310,8": 1,
+   "311,0": 3,
+   "311,8": 1,
+   "312": 2,
+   "312,2": 1,
+   "312,6": 1,
+   "312,9": 1,
+   "313,5": 1,
+   "314,4": 1,
+   "315,1": 2,
+   "315,2": 1,
+   "315,3": 1,
+   "315,6": 1,
+   "315,7": 1,
+   "316,9": 1,
+   "317,1": 1,
+   "317,2": 1,
+   "318,1": 1,
+   "318,7": 1,
+   "318,9": 1,
+   "319,4": 1,
+   "319,5": 1,
+   "319,7": 2,
+   "319,9": 1,
+   "320,5": 1,
+   "320,6": 1,
+   "321,0": 1,
+   "321,6": 1,
+   "322,4": 1,
+   "322,5": 1,
+   "322,7": 1,
+   "323,5": 1,
+   "324,3": 1,
+   "324,7": 1,
+   "325,0": 2,
+   "325,2": 1,
+   "325,3": 1,
+   "325,8": 1,
+   "327,8": 1,
+   "328,0": 2,
+   "329,1": 1,
+   "329,6": 1,
+   "33": 1,
+   "330,1": 1,
+   "330,5": 1,
+   "331,6": 1,
+   "332,0": 1,
+   "332,2": 1,
+   "332,3": 1,
+   "333,5": 1,
+   "334,7": 1,
+   "336,0": 2,
+   "336,2": 1,
+   "337,0": 1,
+   "337,5": 1,
+   "338,7": 2,
+   "339,3": 1,
+   "340,3": 1,
+   "340,5": 1,
+   "341,4": 2,
+   "343,2": 1,
+   "343,8": 1,
+   "344,0": 2,
+   "344,1": 1,
+   "344,7": 1,
+   "345,3": 1,
+   "345,5": 2,
+   "346,1": 1,
+   "347,5": 1,
+   "349,3": 1,
+   "350,0": 2,
+   "350,2": 1,
+   "353,0": 1,
+   "354,7": 1,
+   "355,2": 1,
+   "356,2": 1,
+   "357,1": 1,
+   "358,7": 1,
+   "36": 1,
+   "360,7": 1,
+   "361,0": 2,
+   "362,1": 1,
+   "362,3": 3,
+   "364,3": 1,
+   "364,7": 1,
+   "367,0": 1,
+   "367,1": 1,
+   "368,4": 1,
+   "368,8": 1,
+   "369,4": 3,
+   "370,6": 1,
+   "372,0": 2,
+   "372,2": 1,
+   "374,0": 1,
+   "375,0": 2,
+   "379,0": 2,
+   "379,6": 2,
+   "380,2": 1,
+   "382,8": 2,
+   "386,0": 1,
+   "386,5": 1,
+   "390,75": 1,
+   "391,00": 1,
+   "391,1": 1,
+   "392,50": 1,
+   "392,6": 1,
+   "393,0": 2,
+   "393,25": 1,
+   "394,0": 2,
+   "395,00": 1,
+   "395,4": 4,
+   "396,2": 1,
+   "396,6": 3,
+   "396,7": 1,
+   "399,00": 1,
+   "399,75": 1,
+   "4": 12,
+   "4,04%": 1,
+   "4,23": 2,
+   "4,47": 2,
+   "4,50": 2,
+   "4,58%": 2,
+   "4,59": 2,
+   "4,67": 2,
+   "4,96": 2,
+   "4.1": 1,
+   "4.2": 1,
+   "4.3": 1,
+   "4.4": 1,
+   "4.5": 1,
+   "4.6": 1,
+   "40,16": 1,
+   "400,4": 1,
+   "401,00": 1,
+   "401,75": 1,
+   "404,0": 2,
+   "404,25": 1,
+   "404,7": 1,
+   "404,75": 1,
+   "405,25": 1,
+   "405,50": 1,
+   "406,25": 1,
+   "407,00": 2,
+   "409,88": 1,
+   "41": 1,
+   "410,0": 6,
+   "410,75": 1,
+   "411,50": 2,
+   "412,25": 3,
+   "412,7": 1,
+   "413,00": 1,
+   "414,00": 1,
+   "414,50": 1,
+   "415,0": 2,
+   "415,00": 1,
+   "415,25": 1,
+   "415,75": 1,
+   "416,50": 1,
+   "417,50": 1,
+   "418,00": 3,
+   "418,2": 1,
+   "419,00": 2,
+   "42": 1,
+   "420,0": 2,
+   "420,25": 1,
+   "422,00": 1,
+   "422,50": 1,
+   "423,25": 1,
+   "423,5": 1,
+   "424,0": 1,
+   "424,00": 2,
+   "424,50": 1,
+   "424,75": 2,
+   "426,25": 1,
+   "427,25": 1,
+   "427,75": 1,
+   "428,25": 1,
+   "428,75": 1,
+   "429,00": 1,
+   "43": 2,
+   "43.332": 1,
+   "430,00": 1,
+   "430,25": 2,
+   "430,50": 1,
+   "431,00": 1,
+   "431,50": 2,
+   "431,6": 1,
+   "431,75": 1,
+   "433,00": 1,
+   "434,25": 1,
+   "435,25": 1,
+   "435,4": 1,
+   "435,50": 1,
+   "436,75": 1,
+   "437,00": 1,
+   "437,50": 2,
+   "438,00": 1,
+   "438,75": 1,
+   "439,25": 1,
+   "439,75": 1,
+   "44.689": 1,
+   "440,00": 1,
+   "440,50": 2,
+   "440,9": 1,
+   "441,00": 1,
+   "442,25": 1,
+   "442,50": 1,
+   "442,75": 1,
+   "443,0": 1,
+   "443,00": 1,
+   "443,50": 1,
+   "443,75": 1,
+   "444,00": 1,
+   "444,50": 1,
+   "444,75": 1,
+   "444,8": 1,
+   "445,00": 1,
+   "445,50": 3,
+   "445,75": 1,
+   "446,25": 3,
+   "447,00": 2,
+   "447,75": 2,
+   "448,00": 1,
+   "448,50": 1,
+   "448,75": 2,
+   "449,75": 1,
+   "450,00": 3,
+   "450,75": 1,
+   "451,5": 2,
+   "452,00": 1,
+   "452,50": 2,
+   "453,25": 1,
+   "453,3": 1,
+   "454,00": 1,
+   "454,7": 1,
+   "455,00": 1,
+   "455,25": 1,
+   "455,75": 1,
+   "456,00": 1,
+   "456,75": 1,
+   "457,20": 1,
+   "458,0": 2,
+   "459,25": 1,
+   "459,50": 1,
+   "460,1": 1,
+   "460,25": 3,
+   "460,3": 1,
+   "460,50": 1,
+   "460,75": 1,
+   "461,2": 1,
+   "461,8": 1,
+   "462,00": 1,
+   "463,00": 1,
+   "463,60": 1,
+   "464,25": 1,
+   "464,50": 1,
+   "464,75": 1,
+   "465,25": 1,
+   "465,50": 1,
+   "465,75": 1,
+   "467,60": 1,
+   "467,7": 2,
+   "467,9": 2,
+   "469,00": 1,
+   "469,25": 1,
+   "469,50": 1,
+   "469,6": 1,
+   "47.464": 1,
+   "47.545": 1,
+   "47.704": 1,
+   "47.807": 1,
+   "470,00": 1,
+   "470,50": 1,
+   "471,25": 1,
+   "471,7": 1,
+   "473,00": 1,
+   "473,5": 1,
+   "474,25": 1,
+   "478,5": 2,
+   "479,0": 2,
+   "479,3": 1,
+   "48": 1,
+   "480,5": 1,
+   "480,50": 1,
+   "482,00": 1,
+   "482,50": 1,
+   "483,00": 1,
+   "483,50": 1,
+   "484,0": 1,
+   "484,25": 1,
+   "485,50": 1,
+   "486,50": 1,
+   "487,50": 1,
+   "489,5": 1,
+   "49.235": 1,
+   "49.635": 1,
+   "490,25": 1,
+   "490,7": 1,
+   "493,2": 1,
+   "495,1": 1,
+   "496,25": 1,
+   "497,75": 1,
+   "498,0": 2,
+   "5": 19,
+   "5,07": 2,
+   "5,09": 2,
+   "5,23": 2,
+   "5,27": 1,
+   "5,30": 2,
+   "5,31": 4,
+   "5,33": 2,
+   "5,34": 1,
+   "5,35": 1,
+   "5,37": 2,
+   "5,40": 1,
+   "5,42": 1,
+   "5,43": 1,
+   "5,44": 2,
+   "5,46": 1,
+   "5,52": 2,
+   "5,53%": 1,
+   "5,54": 1,
+   "5,55": 1,
+   "5,56": 1,
+   "5,57": 1,
+   "5,59": 1,
+   "5,61": 1,
+   "5,67": 2,
+   "5,68": 1,
+   "5,72": 1,
+   "5,73": 1,
+   "5,74": 1,
+   "5,77": 1,
+   "5,77%": 1,
+   "5,78": 1,
+   "5,84": 1,
+   "5,86": 1,
+   "5,87": 1,
+   "5,88": 1,
+   "5,89": 3,
+   "5,91": 1,
+   "5,94": 1,
+   "5,95": 2,
+   "5,96": 2,
+   "5,97": 2,
+   "5,98": 2,
+   "50": 7,
+   "50%": 2,
+   "50.811": 1,
+   "502,5": 1,
+   "503,9": 1,
+   "505,00": 1,
+   "509,50": 1,
+   "511,00": 1,
+   "512,00": 1,
+   "513,8": 1,
+   "515,7": 1,
+   "515,8": 1,
+   "523,7": 1,
+   "527,25": 1,
+   "528,75": 1,
+   "539,1": 1,
+   "54.071": 1,
+   "54.202": 1,
+   "54.418": 1,
+   "544,5": 1,
+   "547,9": 1,
+   "56.347": 1,
+   "568,2": 1,
+   "57.452": 1,
+   "57.462": 1,
+   "57.573": 1,
+   "57.902": 1,
+   "570,8": 1,
+   "571,2": 1,
+   "58.666": 1,
+   "58.887": 1,
+   "580,6": 1,
+   "588,8": 1,
+   "6": 15,
+   "6,00": 2,
+   "6,03": 1,
+   "6,04": 1,
+   "6,05": 2,
+   "6,08": 2,
+   "6,10": 1,
+   "6,15": 1,
+   "6,16": 2,
+   "6,17": 1,
+   "6,25": 1,
+   "6,28": 1,
+   "6,30": 1,
+   "6,31": 1,
+   "6,32": 1,
+   "6,34": 2,
+   "6,36": 1,
+   "6,36%": 2,
+   "6,39": 1,
+   "6,46": 1,
+   "6,49": 1,
+   "6,50": 1,
+   "6,55": 2,
+   "6,56": 2,
+   "6,57": 1,
+   "6,58": 1,
+   "6,60": 3,
+   "6,61": 1,
+   "6,62": 2,
+   "6,63": 1,
+   "6,66": 4,
+   "6,69": 1,
+   "6,70": 1,
+   "6,71": 2,
+   "6,72": 1,
+   "6,73": 1,
+   "6,74": 1,
+   "6,76": 1,
+   "6,77": 1,
+   "6,78": 1,
+   "6,80": 2,
+   "6,81": 2,
+   "6,82": 1,
+   "6,83": 1,
+   "6,85": 1,
+   "6,86": 2,
+   "6,87": 1,
+   "6,88": 1,
+   "6,89": 1,
+   "6,90": 1,
+   "6,91": 2,
+   "6,93": 3,
+   "6,94": 1,
+   "6,95": 2,
+   "6,96": 1,
+   "6,98": 1,
+   "6,99": 2,
+   "602,2": 1,
+   "606,2": 1,
+   "61": 2,
+   "61.654": 1,
+   "61.789": 1,
+   "610,0": 1,
+   "619,0": 1,
+   "62.159": 1,
+   "62.557": 1,
+   "630,5": 1,
+   "637,7": 1,
+   "64.559": 1,
+   "64.639": 1,
+   "64.921": 1,
+   "65.327": 1,
+   "65.870": 1,
+   "650,5": 1,
+   "659,3": 1,
+   "662,8": 1,
+   "679,8": 1,
+   "68.684": 1,
+   "68.747": 1,
+   "683,9": 1,
+   "69.260": 1,
+   "69.611": 1,
+   "7": 15,
+   "7,01": 1,
+   "7,01%": 1,
+   "7,02": 1,
+   "7,03": 1,
+   "7,05": 2,
+   "7,06": 1,
+   "7,07": 3,
+   "7,08": 2,
+   "7,09": 1,
+   "7,10": 1,
+   "7,11": 3,
+   "7,12": 1,
+   "7,13": 1,
+   "7,14": 1,
+   "7,15": 1,
+   "7,16": 2,
+   "7,17": 1,
+   "7,18": 1,
+   "7,19": 2,
+   "7,20": 2,
+   "7,21": 2,
+   "7,22": 2,
+   "7,23": 2,
+   "7,24": 1,
+   "7,26": 1,
+   "7,27": 1,
+   "7,28": 2,
+   "7,29": 1,
+   "7,30": 2,
+   "7,31": 2,
+   "7,33": 1,
+   "7,34": 1,
+   "7,35": 2,
+   "7,36": 2,
+   "7,37": 1,
+   "7,38": 1,
+   "7,39": 1,
+   "7,41": 2,
+   "7,42": 2,
+   "7,44": 2,
+   "7,46": 1,
+   "7,47": 1,
+   "7,48": 2,
+   "7,50": 1,
+   "7,51": 1,
+   "7,52": 1,
+   "7,54": 1,
+   "7,55": 1,
+   "7,56": 2,
+   "7,59%": 2,
+   "7,60": 2,
+   "7,61": 1,
+   "7,62": 1,
+   "7,63": 1,
+   "7,65": 1,
+   "7,66": 1,
+   "7,68": 1,
+   "7,69": 2,
+   "7,71": 5,
+   "7,73": 2,
+   "7,74": 1,
+   "7,75": 1,
+   "7,78": 1,
+   "7,80": 2,
+   "7,81": 1,
+   "7,86": 1,
+   "7,88": 1,
+   "7,96": 2,
+   "7,98": 1,
+   "71.081": 1,
+   "711,6": 1,
+   "72.893": 1,
+   "73.233": 1,
+   "74.651": 1,
+   "74379": 1,
+   "785,2": 1,
+   "8": 16,
+   "8,07": 1,
+   "8,09": 1,
+   "8,14": 1,
+   "8,15": 1,
+   "8,23": 1,
+   "8,24": 2,
+   "8,27": 1,
+   "8,31": 2,
+   "8,33": 2,
+   "8,36": 1,
+   "8,49": 4,
+   "8,51": 4,
+   "8,52": 2,
+   "8,54": 1,
+   "8,65": 2,
+   "8,67": 2,
+   "8,71": 4,
+   "8,74": 2,
+   "8,85": 2,
+   "8,87": 4,
+   "8,89": 4,
+   "8,90": 1,
+   "8,93": 2,
+   "8,95": 2,
+   "8,99": 2,
+   "83": 13,
+   "846,6": 1,
+   "86.071": 1,
+   "89.211": 1,
+   "9": 16,
+   "9,01": 2,
+   "9,03": 1,
+   "9,12": 1,
+   "9,13": 2,
+   "9,15": 1,
+   "9,20": 2,
+   "9,25": 2,
+   "9,29": 2,
+   "9,32": 2,
+   "9,35": 2,
+   "9,36": 2,
+   "9,39": 2,
+   "9,47": 2,
+   "9,57": 3,
+   "9,58": 2,
+   "9,62": 4,
+   "9,64": 2,
+   "9,76": 2,
+   "9,85": 2,
+   "9,88": 2,
+   "9,90": 2,
+   "9,92": 2,
+   "9,94": 2,
+   "9,98": 4,
+   "91.381": 1,
+   "91.840": 1,
+   "94": 1,
+   "94.405": 1,
+   "95.213": 1,
+   "97.385": 1,
+   "97.995": 1,
+   "98.106": 1,
+   "98.630": 1
+  }
+ },
+ "errors": [
+  "console: Failed to load resource: net::ERR_FAILED",
+  "console: Failed to load resource: the server responded with a status of 404 (File not found)",
+  "http 404: /Tom/journal.json?t=1797213600375",
+  "pageerror: e.target.closest is not a function"
+ ],
+ "subtabs_visited": [
+  "mt1 :: Tổng quan ngành > 00Bản đồ ngànhThức ăn → tôm nuôi → chế biến → xuất khẩu",
+  "mt1 :: Tổng quan ngành > 01Triển vọngBa biến cần theo dõi",
+  "mt2 :: Bức tranh ngành > 01Thị trường thế giới",
+  "mt2 :: Bức tranh ngành > 02Thị trường Việt Nam",
+  "mt2 :: Bức tranh ngành > 03Sản lượng doanh nghiệp",
+  "mt2 :: Bức tranh ngành > 04Chính sách",
+  "mt2 :: Bức tranh ngành > 04Chính sách > CBPG & CVD",
+  "mt2 :: Bức tranh ngành > 04Chính sách > Thuế chung của Mỹ",
+  "mt2 :: Bức tranh ngành > 04Chính sách > EVFTA, CPTPP",
+  "mt14 :: Tài chính ngành > 01Tài chính ngành",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Biên gộp",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Biên ròng",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Doanh thu",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Lãi gộp",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Lãi ròng",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Biên EBITDA",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > ROE (TTM)",
+  "mt14 :: Tài chính ngành > 02Doanh nghiệp niêm yết > Nợ vay ròng/EBITDA",
+  "mt14 :: Tài chính ngành > 03Định giá"
+ ],
+ "clicked": [
+  "mt1 :: [tab] Tổng quan ngành > 00Bản đồ ngànhThức ăn → tôm nuôi → chế biến → xuất khẩu",
+  "mt1 :: [tab] Tổng quan ngành > 01Triển vọngBa biến cần theo dõi",
+  "mt1 :: [btn] Tổng quan ngành > 01Triển vọngBa biến cần theo dõi > Gọn",
+  "mt1 :: [btn] Tổng quan ngành > 01Triển vọngBa biến cần theo dõi > Gọn > Đầy đủ",
+  "mt2 :: [tab] Bức tranh ngành > 01Thị trường thế giới",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Giá nhập khẩu tôm theo nước xuất xứ · Việt Nam12,3USD/kgT9/2",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Giá nhập khẩu tôm theo nước xuất xứ · Việt Nam12,3USD/kgT9/2 > Mỹ",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Giá nhập khẩu tôm theo nước xuất xứ · Việt Nam12,3USD/kgT9/2 > Mỹ > Việt Nam",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Giá nhập khẩu tôm theo nước xuất xứ · Việt Nam12,3USD/kgT9/2 > Mỹ > Việt Nam > Kim ngạch",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Giá nhập khẩu tôm theo nước xuất xứ · Việt Nam12,3USD/kgT9/2 > Mỹ > Việt Nam > Sản lượng",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Giá nhập khẩu tôm theo nước xuất xứ · Việt Nam12,3USD/kgT9/2 > Mỹ > Việt Nam > Giá bình quân",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Giá nhập khẩu tôm theo nước xuất xứ · Việt Nam12,3USD/kgT9/2 > Mỹ > Ấn Độ",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Giá nhập khẩu tôm theo nước xuất xứ · Việt Nam12,3USD/kgT9/2 > Mỹ > Ecuador",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Giá nhập khẩu tôm theo nước xuất xứ · Việt Nam12,3USD/kgT9/2 > Nhật Bản",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Giá nhập khẩu tôm theo nước xuất xứ · Việt Nam12,3USD/kgT9/2 > Hàn Quốc",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Giá nhập khẩu tôm theo nước xuất xứ · Việt Nam12,3USD/kgT9/2 > EU",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Giá nhập khẩu tôm theo nước xuất xứ · Ấn Độ7,41USD/kgT9/2026",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 3 > Xuất khẩu tôm theo nước và sản phẩm395,4triệu USDT11/2026 · ",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 5",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 8",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > 10",
+  "mt2 :: [btn] Bức tranh ngành > 01Thị trường thế giới > Tất cả",
+  "mt2 :: [tab] Bức tranh ngành > 02Thị trường Việt Nam",
+  "mt2 :: [btn] Bức tranh ngành > 02Thị trường Việt Nam > Kim ngạch xuất khẩu tôm Việt Nam theo tháng395,4triệu USDT11",
+  "mt2 :: [btn] Bức tranh ngành > 02Thị trường Việt Nam > Kim ngạch xuất khẩu tôm Việt Nam theo tháng395,4triệu USDT11 > 6 tháng",
+  "mt2 :: [btn] Bức tranh ngành > 02Thị trường Việt Nam > Kim ngạch xuất khẩu tôm Việt Nam theo tháng395,4triệu USDT11 > 1 năm",
+  "mt2 :: [btn] Bức tranh ngành > 02Thị trường Việt Nam > Kim ngạch xuất khẩu tôm Việt Nam theo tháng395,4triệu USDT11 > 3 năm",
+  "mt2 :: [btn] Bức tranh ngành > 02Thị trường Việt Nam > Kim ngạch xuất khẩu tôm Việt Nam theo tháng395,4triệu USDT11 > Tất cả",
+  "mt2 :: [btn] Bức tranh ngành > 02Thị trường Việt Nam > Giá xuất khẩu tôm Việt Nam theo thị trường · Mỹ12,3USD/kgT9/",
+  "mt2 :: [btn] Bức tranh ngành > 02Thị trường Việt Nam > Giá xuất khẩu tôm Việt Nam theo thị trường · Hàn Quốc6,93USD",
+  "mt2 :: [btn] Bức tranh ngành > 02Thị trường Việt Nam > Xuất khẩu thủy sản theo thị trường · Trung Quốc2.280triệu US",
+  "mt2 :: [btn] Bức tranh ngành > 02Thị trường Việt Nam > Xuất khẩu thủy sản theo thị trường · Mỹ1.908triệu USD2025 · ",
+  "mt2 :: [btn] Bức tranh ngành > 02Thị trường Việt Nam > Giá nguyên liệu thức ăn tôm · Bã đậu nành362,3USD/tấn01/12/2",
+  "mt2 :: [tab] Bức tranh ngành > 03Sản lượng doanh nghiệp",
+  "mt2 :: [btn] Bức tranh ngành > 03Sản lượng doanh nghiệp > Giá trị",
+  "mt2 :: [btn] Bức tranh ngành > 03Sản lượng doanh nghiệp > so cùng kỳ",
+  "mt2 :: [tab] Bức tranh ngành > 04Chính sách",
+  "mt2 :: [tab] Bức tranh ngành > 04Chính sách > CBPG & CVD",
+  "mt2 :: [tab] Bức tranh ngành > 04Chính sách > Thuế chung của Mỹ",
+  "mt2 :: [tab] Bức tranh ngành > 04Chính sách > EVFTA, CPTPP",
+  "mt14 :: [tab] Tài chính ngành > 01Tài chính ngành",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Biên gộp",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Biên ròng",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Doanh thu",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Lãi gộp",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Lãi ròng",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Biên EBITDA",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > ROE (TTM)",
+  "mt14 :: [tab] Tài chính ngành > 02Doanh nghiệp niêm yết > Nợ vay ròng/EBITDA",
+  "mt14 :: [tab] Tài chính ngành > 03Định giá"
+ ],
+ "screenshots": [
+  "001_mt1_Tong-quan-nganh-mac-dinh.png",
+  "002_mt1_Tong-quan-nganh-00Ban-do-nganhThuc-an-tom-nuoi-che-bien-xuat-khau.png",
+  "003_mt1_Tong-quan-nganh-01Trien-vongBa-bien-can-theo-doi.png",
+  "004_mt2_Buc-tranh-nganh-mac-dinh.png",
+  "005_mt2_Buc-tranh-nganh-01Thi-truong-the-gioi.png",
+  "006_mt2_Buc-tranh-nganh-02Thi-truong-Viet-Nam.png",
+  "007_mt2_Buc-tranh-nganh-03San-luong-doanh-nghiep.png",
+  "008_mt2_Buc-tranh-nganh-04Chinh-sach.png",
+  "009_mt2_Buc-tranh-nganh-04Chinh-sach-CBPG-CVD.png",
+  "010_mt2_Buc-tranh-nganh-04Chinh-sach-Thue-chung-cua-My.png",
+  "011_mt2_Buc-tranh-nganh-04Chinh-sach-EVFTA-CPTPP.png",
+  "012_mt14_Tai-chinh-nganh-mac-dinh.png",
+  "013_mt14_Tai-chinh-nganh-01Tai-chinh-nganh.png",
+  "014_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet.png",
+  "015_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-Bien-gop.png",
+  "016_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-Bien-rong.png",
+  "017_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-Doanh-thu.png",
+  "018_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-Lai-gop.png",
+  "019_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-Lai-rong.png",
+  "020_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-Bien-EBITDA.png",
+  "021_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-ROE-TTM.png",
+  "022_mt14_Tai-chinh-nganh-02Doanh-nghiep-niem-yet-No-vay-rong-EBITDA.png",
+  "023_mt14_Tai-chinh-nganh-03Dinh-gia.png",
+  "024_mt15_Chu-ky-nganh-mac-dinh.png",
+  "025_mt7_Chu-de-nong-mac-dinh.png",
+  "026_mtj_Nhat-ky-chuyen-vien-mac-dinh.png"
+ ],
+ "stats": {
+  "seconds": 87.2,
+  "clicks": 52,
+  "truncated": false,
+  "charts": 104,
+  "by_kind": {
+   "chartjs": 85,
+   "svg": 5,
+   "canvas": 14
+  },
+  "chart_states": 129,
+  "datasets_unique": 267,
+  "tables": 27,
+  "ids": 225,
+  "subs": 9,
+  "routes": 14,
+  "hrefs": 10,
+  "text_number_tokens": 3330,
+  "errors": 4
+ }
+}

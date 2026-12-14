@@ -1,0 +1,3992 @@
+[
+ {
+  "sector": "Duoc",
+  "old_id": "mt1|map|chartjs|#0",
+  "old_route": "?sub=map#mt1",
+  "old_title": "Giá trị trúng thầu của doanh nghiệp theo quý",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-eco.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-eco.js (không đổi)",
+  "existing_series": [
+   "DBD",
+   "DHG",
+   "DMC",
+   "DVN",
+   "IMP",
+   "TRA"
+  ],
+  "period_unit": "Q3/2025 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=map#mt1",
+  "new_section": "Tổng quan › 00 Bản đồ ngành › 0.4 Điều kiện tiếp cận thị trường",
+  "new_question": "Nhà máy đạt chuẩn nào và đủ điều kiện dự thầu nhóm nào?",
+  "value_chain_stage": "Kênh tiêu thụ",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt1|map|chartjs|#0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt1|map|chartjs|#1",
+  "old_route": "?sub=map#mt1",
+  "old_title": "Thuốc trong nước và nhập khẩu theo nhóm thầu",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-eco.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-eco.js (không đổi)",
+  "existing_series": [
+   "Thuốc trong nước",
+   "Thuốc nhập khẩu"
+  ],
+  "period_unit": "Nhóm 1 → Nhóm 5",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=map#mt1",
+  "new_section": "Tổng quan › 00 Bản đồ ngành › 0.4 Điều kiện tiếp cận thị trường",
+  "new_question": "Nhà máy đạt chuẩn nào và đủ điều kiện dự thầu nhóm nào?",
+  "value_chain_stage": "Kênh tiêu thụ",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt1|map|chartjs|#1",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt1|map|svg|#0",
+  "old_route": "?sub=map#mt1",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-eco.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-eco.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "None → None",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=map#mt1",
+  "new_section": "Tổng quan › 00 Bản đồ ngành › 0.4 Điều kiện tiếp cận thị trường",
+  "new_question": "Nhà máy đạt chuẩn nào và đủ điều kiện dự thầu nhóm nào?",
+  "value_chain_stage": "Kênh tiêu thụ",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt1|map|svg|#0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "svg"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt1|outlook|chartjs|#0",
+  "old_route": "?sub=outlook#mt1",
+  "old_title": "Vị trí trong chu kỳ (% tổng dân số)",
+  "old_visibility": "conditional",
+  "source_files": [
+   "Duoc/index.html",
+   "data/cycle/pharma.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   "Dân số 65+ (% tổng)"
+  ],
+  "period_unit": "2000 → 2025",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=outlook#mt1",
+  "new_section": "Tổng quan › 01 Triển vọng › Nền cầu dài hạn",
+  "new_question": "Nền cầu dài hạn của ngành đang ở đâu?",
+  "value_chain_stage": "Người sử dụng, chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt1|outlook|chartjs|#0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt1||chartjs|#0",
+  "old_route": "#mt1",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 11",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt1||chartjs|#0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt1||chartjs|#1",
+  "old_route": "#mt1",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 11",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt1||chartjs|#1",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt1||chartjs|#2",
+  "old_route": "#mt1",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 29",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt1||chartjs|#2",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|all|chartjs|#0",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Quy mô thị trường dược Việt Nam",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-market.js",
+   "data/pharma-market.js",
+   "data/pharma-public-data.js",
+   "data/pharma-extra-data.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-market.js (không đổi)",
+  "existing_series": [
+   "Báo chí tổng hợp (dẫn Bộ Y tế), thực tế/ước tính",
+   "VDSC (2023)",
+   "IMARC (2025, ước tính)",
+   "Dự báo (báo chí)"
+  ],
+  "period_unit": "2023 → 2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=all#mt2",
+  "new_section": "Bức tranh › 01 Toàn ngành",
+  "new_question": "Quy mô, nền cầu và nguồn cung thuốc của Việt Nam đang ở đâu?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|all|chartjs|#0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|all|chartjs|#1",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Dân số từ 65 tuổi trở lên",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-market.js",
+   "data/pharma-market.js",
+   "data/pharma-public-data.js",
+   "data/pharma-extra-data.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-market.js (không đổi)",
+  "existing_series": [
+   "Dân số từ 65 tuổi"
+  ],
+  "period_unit": "2023 → 2025",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=all#mt2",
+  "new_section": "Bức tranh › 01 Toàn ngành",
+  "new_question": "Quy mô, nền cầu và nguồn cung thuốc của Việt Nam đang ở đâu?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|all|chartjs|#1",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|all|chartjs|#2",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Chi tiêu y tế",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-market.js",
+   "data/pharma-market.js",
+   "data/pharma-public-data.js",
+   "data/pharma-extra-data.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-market.js (không đổi)",
+  "existing_series": [
+   "USD/người"
+  ],
+  "period_unit": "2021 → 2023",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=all#mt2",
+  "new_section": "Bức tranh › 01 Toàn ngành",
+  "new_question": "Quy mô, nền cầu và nguồn cung thuốc của Việt Nam đang ở đâu?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|all|chartjs|#2",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|all|chartjs|#3",
+  "old_route": "?sub=all#mt2",
+  "old_title": "IIP sản xuất thuốc, hóa dược và dược liệu",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-market.js",
+   "data/pharma-market.js",
+   "data/pharma-public-data.js",
+   "data/pharma-extra-data.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-market.js (không đổi)",
+  "existing_series": [
+   "Tăng trưởng so cùng tháng"
+  ],
+  "period_unit": "T9/26 → T11/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=all#mt2",
+  "new_section": "Bức tranh › 01 Toàn ngành",
+  "new_question": "Quy mô, nền cầu và nguồn cung thuốc của Việt Nam đang ở đâu?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "operations",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|all|chartjs|#3",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|all|chartjs|#4",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Nhập khẩu dược phẩm thành phẩm",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-market.js",
+   "data/pharma-market.js",
+   "data/pharma-public-data.js",
+   "data/pharma-extra-data.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-market.js (không đổi)",
+  "existing_series": [
+   "Kim ngạch nhập khẩu"
+  ],
+  "period_unit": "T9/26 → T11/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=all#mt2",
+  "new_section": "Bức tranh › 01 Toàn ngành",
+  "new_question": "Quy mô, nền cầu và nguồn cung thuốc của Việt Nam đang ở đâu?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|all|chartjs|#4",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|all|chartjs|#5",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Nhập khẩu nguyên phụ liệu dược phẩm",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-market.js",
+   "data/pharma-market.js",
+   "data/pharma-public-data.js",
+   "data/pharma-extra-data.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-market.js (không đổi)",
+  "existing_series": [
+   "Kim ngạch nhập khẩu"
+  ],
+  "period_unit": "T9/26 → T11/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=all#mt2",
+  "new_section": "Bức tranh › 01 Toàn ngành",
+  "new_question": "Quy mô, nền cầu và nguồn cung thuốc của Việt Nam đang ở đâu?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|all|chartjs|#5",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|all|chartjs|#6",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Dịch chuyển cơ cấu nguồn nhập khẩu",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-market.js",
+   "data/pharma-market.js",
+   "data/pharma-public-data.js",
+   "data/pharma-extra-data.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-market.js (không đổi)",
+  "existing_series": [
+   "Pháp",
+   "Ấn Độ",
+   "Đức",
+   "Hàn Quốc",
+   "Ý",
+   "Thụy Sĩ",
+   "Khác"
+  ],
+  "period_unit": "2021 → 2023",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=all#mt2",
+  "new_section": "Bức tranh › 01 Toàn ngành",
+  "new_question": "Quy mô, nền cầu và nguồn cung thuốc của Việt Nam đang ở đâu?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|all|chartjs|#6",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|all|chartjs|#7",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Xuất nhập khẩu thuốc thành phẩm (HS 3004)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-market.js",
+   "data/pharma-market.js",
+   "data/pharma-public-data.js",
+   "data/pharma-extra-data.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-market.js (không đổi)",
+  "existing_series": [
+   "Nhập khẩu",
+   "Xuất khẩu",
+   "Cán cân (xuất − nhập)"
+  ],
+  "period_unit": "2021 → 2023",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=all#mt2",
+  "new_section": "Bức tranh › 01 Toàn ngành",
+  "new_question": "Quy mô, nền cầu và nguồn cung thuốc của Việt Nam đang ở đâu?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|all|chartjs|#7",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#0",
+  "old_route": "?sub=care#mt2",
+  "old_title": "GDP ngành y tế theo quý",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "GDP ngành y tế (giá hiện hành)"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#1",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Chi tiêu y tế bình quân đầu người",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "USD/người"
+  ],
+  "period_unit": "2021 → 2023",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#1",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#10",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Tăng trưởng số nhà thuốc so cùng kỳ",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Long Châu (FRT)",
+   "An Khang (MWG)"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#10",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#11",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Doanh thu bình quân mỗi nhà thuốc mỗi tháng",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Long Châu (FRT)",
+   "An Khang (MWG)"
+  ],
+  "period_unit": "Q1/26 → 9T/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#11",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#12",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Doanh thu chuỗi Long Châu theo quý",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Doanh thu quý"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#12",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#13",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Doanh thu lũy kế Long Châu: 2025, 2026",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "2025",
+   "2026"
+  ],
+  "period_unit": "Q1 → Cả năm",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#13",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#14",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Tăng trưởng doanh thu: Long Châu, An Khang",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Long Châu (FRT)",
+   "An Khang (MWG)"
+  ],
+  "period_unit": "Q1/26 → 9T/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#14",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#15",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Số trung tâm tiêm chủng",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Long Châu (FRT)",
+   "VNVC (gần 260)"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#15",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#16",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Tăng ròng trung tâm tiêm chủng Long Châu",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Long Châu (FRT)"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#16",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#17",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Tăng trưởng trung tâm tiêm chủng Long Châu",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Long Châu (FRT)"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#17",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#18",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Trung tâm tiêm chủng, cuối 2025",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Trung tâm"
+  ],
+  "period_unit": "Long Châu → VNVC (gần)",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#18",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#19",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Giá vaccine tiêm lẻ tại VNVC",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Giá tiêm lẻ"
+  ],
+  "period_unit": "Beyfortus 50mg/0,5ml (Mỹ) → Fluzone High-Dose (Mỹ)",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#19",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#2",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Chi tiêu y tế: % GDP và tự chi trả",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Chi tiêu y tế, % GDP",
+   "Tự chi trả, % chi tiêu y tế"
+  ],
+  "period_unit": "2021 → 2023",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#2",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#20",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Số vaccine trong bảng giá VNVC theo nước sản xuất",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Số vaccine"
+  ],
+  "period_unit": "Việt Nam → Canada",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#20",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#21",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Giường bệnh trên 10.000 dân",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "WHO/World Bank (đến 2017)",
+   "Bộ Y tế (2020, 2024)"
+  ],
+  "period_unit": "2022 → 2024",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#21",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#22",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Bác sĩ trên 10.000 dân",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Bác sĩ/10.000 dân"
+  ],
+  "period_unit": "2019 → 2021",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#22",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#23",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Hiệu suất sử dụng bệnh viện TNH",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Công suất giường (%)"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#23",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#24",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Lượt khám và ca nội trú theo bệnh viện",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Q3/25",
+   "Q3/26"
+  ],
+  "period_unit": "BV Quốc tế Thái Nguyên → TNH Việt Yên",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#24",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#25",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Công suất giường TNH, Q3/2026",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Công suất giường (%)"
+  ],
+  "period_unit": "TNH Việt Yên → BV Quốc tế Thái Nguyên",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#25",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#26",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Doanh thu thuần của TNH theo quý",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Doanh thu thuần"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#26",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#27",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Doanh thu theo đơn vị của TNH",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "BV Quốc tế Thái Nguyên",
+   "TNH Phổ Yên",
+   "TNH Việt Yên",
+   "TNH Lạng Sơn",
+   "Công ty Dược TNH"
+  ],
+  "period_unit": "Q3/26 → 9T/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#27",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#28",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Lợi nhuận gộp và biên gộp của TNH",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Lợi nhuận gộp"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#28",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#29",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Lợi nhuận trước và sau thuế của TNH",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Lợi nhuận trước thuế",
+   "Lợi nhuận sau thuế"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#29",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#3",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Dân số từ 65 tuổi trở lên",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "% tổng dân số"
+  ],
+  "period_unit": "2023 → 2025",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#3",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#30",
+  "old_route": "?sub=care#mt2",
+  "old_title": "EBITDA của TNH do doanh nghiệp công bố",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "EBITDA"
+  ],
+  "period_unit": "Q3/26 → 9T/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#30",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#31",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Chi phí lãi vay và khấu hao của TNH",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Chi phí lãi vay",
+   "Khấu hao TSCĐ"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#31",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#32",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Cầu nối lợi nhuận trước thuế của TNH",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "LNTT Q3/25 → LNTT Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#32",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#33",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Dòng tiền và chi đầu tư của TNH",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Dòng tiền hoạt động",
+   "Chi mua sắm, xây dựng TSCĐ"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#33",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#34",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Nợ vay và nợ vay ròng của TNH",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Nợ vay",
+   "Nợ vay ròng"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#34",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#35",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Hiệu quả sử dụng vốn của TNH",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Vòng quay tài sản"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "unit economics",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#35",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#4",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Lượt khám chữa bệnh BHYT theo năm",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Triệu lượt"
+  ],
+  "period_unit": "2023 → 2025 (ước)",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#4",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#5",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Chi phí KCB BHYT theo năm",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Tỷ đồng"
+  ],
+  "period_unit": "2023 → 2025 (ước)",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#5",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#6",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Tốc độ tăng lượt khám và chi phí BHYT",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Lượt khám chữa bệnh",
+   "Chi phí khám chữa bệnh"
+  ],
+  "period_unit": "Tổng → Nội trú",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#6",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#7",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Chi phí BHYT bình quân mỗi lượt",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Nghìn đồng/lượt"
+  ],
+  "period_unit": "Tổng → Nội trú",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#7",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#8",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Số nhà thuốc theo chuỗi",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Long Châu (FRT)",
+   "An Khang (MWG)",
+   "Pharmacity"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#8",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|care|chartjs|#9",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Tăng ròng số nhà thuốc theo quý",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-care.js",
+   "data/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [
+   "Long Châu (FRT)",
+   "An Khang (MWG)"
+  ],
+  "period_unit": "Q1/26 → Q3/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 Nhà thuốc & dịch vụ y tế",
+  "new_question": "Nhà thuốc, tiêm chủng và bệnh viện đang mở rộng quy mô và hoạt động ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|care|chartjs|#9",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|chartjs|#0",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Giá trị trúng thầu theo kỳ",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [
+   "Giá trị trúng thầu"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|chartjs|#0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|chartjs|#1",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Tăng trưởng giá trị trúng thầu so cùng kỳ",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [
+   "So cùng kỳ"
+  ],
+  "period_unit": "T6/26 → T9/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|chartjs|#1",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|chartjs|#10",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Drug Price Explorer: giá trúng thầu theo hoạt chất",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [
+   "Bình quân gia quyền theo số lượng",
+   "Trung vị",
+   "Thấp nhất",
+   "Cao nhất"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|chartjs|#10",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|chartjs|#11",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Drug Price Explorer: giá trúng thầu theo hoạt chất",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [
+   "PHARMA PLC",
+   "DƯỢC PHẨM KHÁNH HÒA",
+   "NHÀ MÁY STADA VIỆT NAM",
+   "SOPHARMA AD",
+   "DƯỢC VẬT TƯ Y TẾ NGHỆ AN"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|chartjs|#11",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|chartjs|#2",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Thuốc sản xuất trong nước và nhập khẩu",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [
+   "Sản xuất trong nước",
+   "Nhập khẩu"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|chartjs|#2",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|chartjs|#3",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Cơ cấu theo nhóm kỹ thuật 1–5",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [
+   "Nhóm 1",
+   "Nhóm 2",
+   "Nhóm 3",
+   "Nhóm 4",
+   "Nhóm 5"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|chartjs|#3",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|chartjs|#4",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Tỷ trọng thuốc trong nước ở nhóm 1 và nhóm 2",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [
+   "Nhóm 1",
+   "Nhóm 2"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|chartjs|#4",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|chartjs|#5",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Company Tender Explorer: kết quả trúng thầu theo doanh nghiệp",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [
+   "Nhóm 1",
+   "Nhóm 2",
+   "Nhóm 3",
+   "Nhóm 4",
+   "Nhóm 5"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|chartjs|#5",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|chartjs|#6",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Company Tender Explorer: kết quả trúng thầu theo doanh nghiệp",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [
+   "Giá trị trúng thầu"
+  ],
+  "period_unit": "Nhóm 3 → Nhóm 5",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|chartjs|#6",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|chartjs|#7",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Company Tender Explorer: kết quả trúng thầu theo doanh nghiệp",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [
+   "Sản xuất trong nước",
+   "Nhập khẩu"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|chartjs|#7",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|chartjs|#8",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Thị phần trong mẫu theo quý của 7 mã niêm yết",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [
+   "IMP",
+   "DBD",
+   "DHG",
+   "DMC",
+   "TRA",
+   "DP3",
+   "DVN"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "competition",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|chartjs|#8",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|chartjs|#9",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Top 20 hoạt chất theo giá trị trúng thầu",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [
+   "Giá trị trúng thầu"
+  ],
+  "period_unit": "Bevacizumab → Acid amin*",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|chartjs|#9",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|etc|svg|#c9.0",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Drug Price Explorer: giá trúng thầu theo hoạt chất",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js",
+   "data/pharma-tender.js",
+   "data/procurement/"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "None → None",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá trị trúng thầu chảy tới nhóm thuốc, doanh nghiệp và cơ sở mua nào?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|etc|svg|#c9.0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "svg"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|mfg|chartjs|#0",
+  "old_route": "?sub=mfg#mt2",
+  "old_title": "Kim ngạch nhập khẩu nguyên phụ liệu dược",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-production.js",
+   "Duoc/app/pharma-production-math.js",
+   "data/pharma-production.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-production.js (không đổi)",
+  "existing_series": [
+   "Nguyên phụ liệu dược"
+  ],
+  "period_unit": "T8/2026 → T10/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=mfg#mt2",
+  "new_section": "Bức tranh › 02 Sản xuất dược",
+  "new_question": "Nguyên liệu đầu vào, sản lượng và kết quả kinh doanh của nhà sản xuất dược đang ở đâu?",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|mfg|chartjs|#0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|mfg|chartjs|#1",
+  "old_route": "?sub=mfg#mt2",
+  "old_title": "Cơ cấu nhập khẩu nguyên phụ liệu dược theo nước",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-production.js",
+   "Duoc/app/pharma-production-math.js",
+   "data/pharma-production.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-production.js (không đổi)",
+  "existing_series": [
+   "Trung Quốc",
+   "Ấn Độ",
+   "Nước khác"
+  ],
+  "period_unit": "T8/2026 → T10/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=mfg#mt2",
+  "new_section": "Bức tranh › 02 Sản xuất dược",
+  "new_question": "Nguyên liệu đầu vào, sản lượng và kết quả kinh doanh của nhà sản xuất dược đang ở đâu?",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|mfg|chartjs|#1",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|mfg|chartjs|#10",
+  "old_route": "?sub=mfg#mt2",
+  "old_title": "Dòng tiền hoạt động và dòng tiền tự do",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-production.js",
+   "Duoc/app/pharma-production-math.js",
+   "data/pharma-production.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-production.js (không đổi)",
+  "existing_series": [
+   "Dòng tiền hoạt động",
+   "Dòng tiền tự do"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=mfg#mt2",
+  "new_section": "Bức tranh › 02 Sản xuất dược",
+  "new_question": "Nguyên liệu đầu vào, sản lượng và kết quả kinh doanh của nhà sản xuất dược đang ở đâu?",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|mfg|chartjs|#10",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|mfg|chartjs|#2",
+  "old_route": "?sub=mfg#mt2",
+  "old_title": "IIP sản xuất thuốc, hóa dược và dược liệu",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-production.js",
+   "Duoc/app/pharma-production-math.js",
+   "data/pharma-production.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-production.js (không đổi)",
+  "existing_series": [
+   "So cùng tháng",
+   "Trung bình 3 tháng"
+  ],
+  "period_unit": "T9/2026 → T11/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=mfg#mt2",
+  "new_section": "Bức tranh › 02 Sản xuất dược",
+  "new_question": "Nguyên liệu đầu vào, sản lượng và kết quả kinh doanh của nhà sản xuất dược đang ở đâu?",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "operations",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|mfg|chartjs|#2",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|mfg|chartjs|#3",
+  "old_route": "?sub=mfg#mt2",
+  "old_title": "Nhập khẩu dược phẩm thành phẩm",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-production.js",
+   "Duoc/app/pharma-production-math.js",
+   "data/pharma-production.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-production.js (không đổi)",
+  "existing_series": [
+   "Dược phẩm thành phẩm"
+  ],
+  "period_unit": "T9/2026 → T11/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=mfg#mt2",
+  "new_section": "Bức tranh › 02 Sản xuất dược",
+  "new_question": "Nguyên liệu đầu vào, sản lượng và kết quả kinh doanh của nhà sản xuất dược đang ở đâu?",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|mfg|chartjs|#3",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|mfg|chartjs|#4",
+  "old_route": "?sub=mfg#mt2",
+  "old_title": "Doanh thu thuần",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-production.js",
+   "Duoc/app/pharma-production-math.js",
+   "data/pharma-production.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-production.js (không đổi)",
+  "existing_series": [
+   "Tổng mẫu (6 DN)"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=mfg#mt2",
+  "new_section": "Bức tranh › 02 Sản xuất dược",
+  "new_question": "Nguyên liệu đầu vào, sản lượng và kết quả kinh doanh của nhà sản xuất dược đang ở đâu?",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|mfg|chartjs|#4",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|mfg|chartjs|#5",
+  "old_route": "?sub=mfg#mt2",
+  "old_title": "Lợi nhuận gộp và biên gộp",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-production.js",
+   "Duoc/app/pharma-production-math.js",
+   "data/pharma-production.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-production.js (không đổi)",
+  "existing_series": [
+   "Tổng mẫu (6 DN)"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=mfg#mt2",
+  "new_section": "Bức tranh › 02 Sản xuất dược",
+  "new_question": "Nguyên liệu đầu vào, sản lượng và kết quả kinh doanh của nhà sản xuất dược đang ở đâu?",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|mfg|chartjs|#5",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|mfg|chartjs|#6",
+  "old_route": "?sub=mfg#mt2",
+  "old_title": "Cầu nối lợi nhuận gộp: ảnh hưởng doanh thu và ảnh hưởng biên",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-production.js",
+   "Duoc/app/pharma-production-math.js",
+   "data/pharma-production.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-production.js (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "Lợi nhuận gộp Q3/2025 → Lợi nhuận gộp Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=mfg#mt2",
+  "new_section": "Bức tranh › 02 Sản xuất dược",
+  "new_question": "Nguyên liệu đầu vào, sản lượng và kết quả kinh doanh của nhà sản xuất dược đang ở đâu?",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|mfg|chartjs|#6",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|mfg|chartjs|#7",
+  "old_route": "?sub=mfg#mt2",
+  "old_title": "Chi phí bán hàng, quản lý trên doanh thu và biên hoạt động",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-production.js",
+   "Duoc/app/pharma-production-math.js",
+   "data/pharma-production.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-production.js (không đổi)",
+  "existing_series": [
+   "Chi phí bán hàng",
+   "Chi phí quản lý doanh nghiệp",
+   "Biên hoạt động"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=mfg#mt2",
+  "new_section": "Bức tranh › 02 Sản xuất dược",
+  "new_question": "Nguyên liệu đầu vào, sản lượng và kết quả kinh doanh của nhà sản xuất dược đang ở đâu?",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|mfg|chartjs|#7",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|mfg|chartjs|#8",
+  "old_route": "?sub=mfg#mt2",
+  "old_title": "Vốn lưu động: số ngày tồn kho, thu tiền, trả tiền",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-production.js",
+   "Duoc/app/pharma-production-math.js",
+   "data/pharma-production.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-production.js (không đổi)",
+  "existing_series": [
+   "Tổng mẫu (6 DN)"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=mfg#mt2",
+  "new_section": "Bức tranh › 02 Sản xuất dược",
+  "new_question": "Nguyên liệu đầu vào, sản lượng và kết quả kinh doanh của nhà sản xuất dược đang ở đâu?",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "unit economics",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|mfg|chartjs|#8",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|mfg|chartjs|#9",
+  "old_route": "?sub=mfg#mt2",
+  "old_title": "Hiệu quả sử dụng vốn đầu tư (ROIC)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-production.js",
+   "Duoc/app/pharma-production-math.js",
+   "data/pharma-production.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-production.js (không đổi)",
+  "existing_series": [
+   "Tổng mẫu (6 DN)"
+  ],
+  "period_unit": "Q1/2026 → Q3/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=mfg#mt2",
+  "new_section": "Bức tranh › 02 Sản xuất dược",
+  "new_question": "Nguyên liệu đầu vào, sản lượng và kết quả kinh doanh của nhà sản xuất dược đang ở đâu?",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "earnings",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|mfg|chartjs|#9",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|policy>sp-pane-bhyt|svg|#c0.0",
+  "old_route": "?sub=policy#mt2",
+  "old_title": "Quỹ BHYT, người trả chính của kênh bệnh viện, chi bao nhiêu và tăng nhanh cỡ nào?",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-policy.js",
+   "data/pharma-policy.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-policy.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "None → None",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=policy&policy=bhyt#mt2",
+  "new_section": "Bức tranh › 06 Chính sách",
+  "new_question": "Khung pháp lý đi vào ngành qua những kênh nào?",
+  "value_chain_stage": "Hệ thống quản lý",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|policy>sp-pane-bhyt|svg|#c0.0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "svg"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|policy>sp-pane-bhyt|svg|#c1.0",
+  "old_route": "?sub=policy#mt2",
+  "old_title": "Từ 01/07/2026, người bệnh tự đi khám ngoại trú ở bệnh viện tuyến trên được quỹ trả thêm bao nhiêu?",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-policy.js",
+   "data/pharma-policy.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-policy.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "None → None",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=policy&policy=bhyt#mt2",
+  "new_section": "Bức tranh › 06 Chính sách",
+  "new_question": "Khung pháp lý đi vào ngành qua những kênh nào?",
+  "value_chain_stage": "Hệ thống quản lý",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|policy>sp-pane-bhyt|svg|#c1.0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "svg"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|policy>sp-pane-bhyt|svg|#c3.0",
+  "old_route": "?sub=policy#mt2",
+  "old_title": "Mức quỹ BHYT trả khi tự đi khám ngoại trú",
+  "old_visibility": "conditional",
+  "source_files": [
+   "Duoc/app/pharma-policy.js",
+   "data/pharma-policy.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-policy.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "None → None",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=policy&policy=bhyt#mt2",
+  "new_section": "Bức tranh › 06 Chính sách",
+  "new_question": "Khung pháp lý đi vào ngành qua những kênh nào?",
+  "value_chain_stage": "Hệ thống quản lý",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|policy>sp-pane-bhyt|svg|#c3.0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "svg"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|policy>sp-pane-mfg|svg|#c1.0",
+  "old_route": "?sub=policy#mt2",
+  "old_title": "Mốc pháp lý ngành dược 11/2024 – 12/2026",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-policy.js",
+   "data/pharma-policy.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-policy.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "None → None",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=policy&policy=mfg#mt2",
+  "new_section": "Bức tranh › 06 Chính sách",
+  "new_question": "Khung pháp lý đi vào ngành qua những kênh nào?",
+  "value_chain_stage": "Hệ thống quản lý",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|policy>sp-pane-mfg|svg|#c1.0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "svg"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|policy>sp-pane-mfg|svg|#c3.0",
+  "old_route": "?sub=policy#mt2",
+  "old_title": "Ngưỡng ưu đãi đặc biệt so với quy mô nhà sản xuất niêm yết",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-policy.js",
+   "data/pharma-policy.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-policy.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "None → None",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=policy&policy=mfg#mt2",
+  "new_section": "Bức tranh › 06 Chính sách",
+  "new_question": "Khung pháp lý đi vào ngành qua những kênh nào?",
+  "value_chain_stage": "Hệ thống quản lý",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|policy>sp-pane-mfg|svg|#c3.0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "svg"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|policy>sp-pane-tender|svg|#c0.0",
+  "old_route": "?sub=policy#mt2",
+  "old_title": "Thông tư 40/2025 chia thuốc generic thành 5 nhóm: tiền trúng thầu đổ vào nhóm nào, thuốc nội giành được bao nhiêu?",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-policy.js",
+   "data/pharma-policy.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-policy.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "None → None",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=policy&policy=tender#mt2",
+  "new_section": "Bức tranh › 06 Chính sách",
+  "new_question": "Khung pháp lý đi vào ngành qua những kênh nào?",
+  "value_chain_stage": "Hệ thống quản lý",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|policy>sp-pane-tender|svg|#c0.0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "svg"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|policy>sp-pane-tender|svg|#c1.0",
+  "old_route": "?sub=policy#mt2",
+  "old_title": "Bao nhiêu tiền thuốc đang mua qua thầu tập trung quốc gia và đàm phán giá?",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-policy.js",
+   "data/pharma-policy.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-policy.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "None → None",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=policy&policy=tender#mt2",
+  "new_section": "Bức tranh › 06 Chính sách",
+  "new_question": "Khung pháp lý đi vào ngành qua những kênh nào?",
+  "value_chain_stage": "Hệ thống quản lý",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|policy>sp-pane-tender|svg|#c1.0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "svg"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|policy>sp-pane-tender|svg|#c3.0",
+  "old_route": "?sub=policy#mt2",
+  "old_title": "Giá trị các gói mua thuốc tập trung đang chờ kết quả",
+  "old_visibility": "conditional",
+  "source_files": [
+   "Duoc/app/pharma-policy.js",
+   "data/pharma-policy.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-policy.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "None → None",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=policy&policy=tender#mt2",
+  "new_section": "Bức tranh › 06 Chính sách",
+  "new_question": "Khung pháp lý đi vào ngành qua những kênh nào?",
+  "value_chain_stage": "Hệ thống quản lý",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|policy>sp-pane-tender|svg|#c3.0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "svg"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#0",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Số người tham gia bảo hiểm y tế",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "Người tham gia BHYT",
+   "So cùng kỳ"
+  ],
+  "period_unit": "T12/19 → T11/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#1",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Tỷ lệ bao phủ bảo hiểm y tế",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "Tỷ lệ bao phủ",
+   "Mục tiêu",
+   "Trong năm (T6/2026)"
+  ],
+  "period_unit": "2015 → 2030",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#1",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#10",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Tăng trưởng chi phí KCB BHYT theo nhóm chi phí",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "So cùng kỳ"
+  ],
+  "period_unit": "Tiền khám → Thuốc",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#10",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#11",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Chi phí thuốc BHYT theo nhóm điều trị tại Hà Nội",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "Ung thư & điều hòa miễn dịch → Nhóm khác (tổng − nhóm nêu tên)",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#11",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#12",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Số giường bệnh trên 10.000 dân",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "Giường bệnh/vạn dân",
+   "Kế hoạch/mục tiêu"
+  ],
+  "period_unit": "2020 → 2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#12",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#13",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Số bác sĩ trên 10.000 dân",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "Bác sĩ/vạn dân",
+   "Kế hoạch/mục tiêu"
+  ],
+  "period_unit": "2022 → 2027",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#13",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#14",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Người cao tuổi và độ phủ bảo hiểm y tế",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "Có BHYT → Chưa có BHYT",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#14",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#15",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Tiến độ khám sức khỏe định kỳ, sàng lọc toàn dân",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "Số người đã khám",
+   "Tỷ lệ dân số",
+   "Mục tiêu hết 2026"
+  ],
+  "period_unit": "20657 → 20780",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#15",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#2",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Tiến độ sử dụng dự toán chi khám chữa bệnh BHYT",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "Năm 2026",
+   "Năm 2025",
+   "Năm 2024",
+   "100% dự toán"
+  ],
+  "period_unit": "T1 → T12",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#2",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#3",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Tỷ lệ sử dụng dự toán chi KCB BHYT theo địa phương",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "Sử dụng dự toán"
+  ],
+  "period_unit": "Cà Mau → Toàn quốc",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#3",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#4",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Lượt khám chữa bệnh BHYT",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "2024",
+   "2025",
+   "2026",
+   "So cùng kỳ 2026"
+  ],
+  "period_unit": "T1 → T12",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#4",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#5",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Chi phí khám chữa bệnh BHYT",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "2024",
+   "2025",
+   "2026",
+   "So cùng kỳ 2026"
+  ],
+  "period_unit": "T1 → T12",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#5",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#6",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Chi phí bình quân mỗi lượt khám chữa bệnh BHYT",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "2026",
+   "2025",
+   "2024",
+   "So cùng kỳ 2026"
+  ],
+  "period_unit": "T1 → T12",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#6",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#7",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Cơ cấu khám chữa bệnh nội trú và ngoại trú",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "Ngoại trú",
+   "Nội trú"
+  ],
+  "period_unit": "Năm 2016 → 8T/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#7",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#8",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Chi phí thuốc trong khám chữa bệnh BHYT",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   "Chưa nêu phạm vi đồng chi trả",
+   "Gồm đồng chi trả",
+   "So năm trước"
+  ],
+  "period_unit": "2020 → 2025",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#8",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|social|chartjs|#9",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Cơ cấu chi phí khám chữa bệnh BHYT",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js",
+   "data/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "Thuốc → Khác",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu, cho lượt khám và nhóm chi phí nào?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|social|chartjs|#9",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|supply-vietnam|chartjs|#0",
+  "old_route": "?sub=supply-vietnam#mt2",
+  "old_title": "Long Châu: số nhà thuốc và trung tâm tiêm chủng (điểm)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   "Nhà thuốc",
+   "Trung tâm tiêm chủng"
+  ],
+  "period_unit": "2020 → T6/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|supply-vietnam|chartjs|#0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|supply-vietnam|chartjs|#1",
+  "old_route": "?sub=supply-vietnam#mt2",
+  "old_title": "GDP ngành y tế & cứu trợ xã hội (nghìn tỷ đồng)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   "GDP y tế & cứu trợ xã hội 9 tháng"
+  ],
+  "period_unit": "9T/2024 → 9T/2026",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|supply-vietnam|chartjs|#1",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|supply-world|chartjs|#0",
+  "old_route": "?sub=supply-world#mt2",
+  "old_title": "Nhập khẩu thuốc thành phẩm và nguyên liệu dược (triệu USD)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   "Dược phẩm thành phẩm",
+   "Nguyên phụ liệu dược"
+  ],
+  "period_unit": "T11/23 → T11/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|supply-world|chartjs|#0",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|supply-world|chartjs|#1",
+  "old_route": "?sub=supply-world#mt2",
+  "old_title": "IIP sản xuất thuốc, hóa dược, dược liệu (% so cùng kỳ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   "IIP sản xuất thuốc"
+  ],
+  "period_unit": "T12/23 → T11/26",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "operations",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|supply-world|chartjs|#1",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2|supply-world|chartjs|#2",
+  "old_route": "?sub=supply-world#mt2",
+  "old_title": "Quy mô thị trường dược Việt Nam (tỷ USD)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   "Tỷ USD"
+  ],
+  "period_unit": "2015 → 2026 (dự báo)",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2|supply-world|chartjs|#2",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#36",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 11",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#36",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#37",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 11",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#37",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#38",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 29",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#38",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#39",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 2",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#39",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#40",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 6",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#40",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#41",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 11",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#41",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#46",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 11",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#46",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#47",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 11",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#47",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#48",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 11",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#48",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#49",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 29",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#49",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#50",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 2",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#50",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#51",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 6",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#51",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#52",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 11",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#52",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#83",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 11",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#83",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#84",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 11",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#84",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#85",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 29",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#85",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#86",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 2",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#86",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#87",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 6",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#87",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "mt2||chartjs|#88",
+  "old_route": "#mt2",
+  "old_title": "(không tiêu đề, khối gập tab cũ)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/pharma-public-data.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [
+   ""
+  ],
+  "period_unit": "0 → 11",
+  "filters": "bộ lọc có sẵn của chart/pane (giữ nguyên)",
+  "method_ref": "ⓘ Phạm vi và phương pháp / pw-src của card",
+  "new_route": "không đổi (khối gập \"Nội dung khác của tab cũ\", hidden)",
+  "new_section": "Bức tranh › khối gập Nội dung khác của tab cũ",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "mt2||chartjs|#88",
+  "preservation_status": "preserved in place (DOM không đổi, không đổi dữ liệu)",
+  "kind": "chartjs"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "data-block-id=duoc-01",
+  "old_route": "?sub=map#mt1",
+  "old_title": "00 Bản đồ ngành: sơ đồ hệ sinh thái (duoc-01, nút lọc dòng, chip mã, 7 nút tiêu chuẩn)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-eco.js",
+   "data/rs-flow/pharma.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-eco.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=map#mt1",
+  "new_section": "Tổng quan › 00 › 0.1 Bản đồ hệ thống",
+  "new_question": "Thuốc và tiền thanh toán đi qua những mắt xích nào?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "data-block-id=duoc-01",
+  "preservation_status": "preserved in place",
+  "kind": "module"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "data-block-id=duoc-gmp",
+  "old_route": "?sub=map#mt1",
+  "old_title": "00 Bản đồ ngành: chuỗi GMP → đăng ký → nhóm thầu (duoc-gmp: 3 thẻ GMP, 4 hộp)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-eco.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-eco.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=map#mt1",
+  "new_section": "Tổng quan › 00 › 0.4 Điều kiện tiếp cận thị trường",
+  "new_question": "Nhà máy đạt chuẩn nào và đủ điều kiện dự thầu nhóm nào?",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "data-block-id=duoc-gmp",
+  "preservation_status": "preserved in place",
+  "kind": "module"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "#sectorAssessment",
+  "old_route": "?sub=outlook#mt1",
+  "old_title": "01 Triển vọng: khối Đánh giá ngành (sectorAssessment, Analyst Input chưa chấm điểm)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/sector-assessment.js"
+  ],
+  "binding": "render từ Duoc/app/sector-assessment.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=outlook#mt1",
+  "new_section": "Tổng quan › 01 Triển vọng (đầu pane, không đổi)",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "forward",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#sectorAssessment",
+  "preservation_status": "preserved in place",
+  "kind": "module"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "data-block-id=duoc-02",
+  "old_route": "?sub=outlook#mt1",
+  "old_title": "01 Triển vọng: Phân tích AI ngày 12/10/2026 (ba thẻ luận điểm + Diễn giải)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/index.html (duoc-02)"
+  ],
+  "binding": "render từ Duoc/index.html (duoc-02) (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=outlook#mt1",
+  "new_section": "Tổng quan › 01 Triển vọng › Nhận định lưu trữ · 12/10/2026",
+  "new_question": "—",
+  "value_chain_stage": "Người sử dụng, chi trả",
+  "business_driver": "forward",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "data-block-id=duoc-02",
+  "preservation_status": "preserved in place",
+  "kind": "legacy commentary"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "data-block-id=duoc-51",
+  "old_route": "?sub=outlook#mt1",
+  "old_title": "01 Triển vọng: Lịch 12 tháng (bảng + Lưu ý dữ liệu + nguồn)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/index.html (duoc-51)"
+  ],
+  "binding": "render từ Duoc/index.html (duoc-51) (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=outlook#mt1",
+  "new_section": "Tổng quan › 01 › 1.3 Lịch văn bản và sự kiện",
+  "new_question": "Những mốc nào đã tới và mốc nào sắp tới trong 12 tháng?",
+  "value_chain_stage": "Hệ thống quản lý",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "data-block-id=duoc-51",
+  "preservation_status": "preserved in place",
+  "kind": "table"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": ".tr-recap",
+  "old_route": "?sub=outlook#mt1",
+  "old_title": "01 Triển vọng: ô số Vị trí trong chu kỳ (tab-recap, 9,50 % tổng dân số)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/tab-recap.js"
+  ],
+  "binding": "render từ Duoc/app/tab-recap.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=outlook#mt1",
+  "new_section": "Tổng quan › 01 Triển vọng (đầu pane, không đổi)",
+  "new_question": "—",
+  "value_chain_stage": "Người sử dụng, chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": ".tr-recap",
+  "preservation_status": "preserved in place",
+  "kind": "kpi"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "#dataBrief, section.kpis",
+  "old_route": "#mt1",
+  "old_title": "Tổng quan (tab cũ, ẩn): dải KPI 18 ô spk-* và dataBrief",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "#mt1",
+  "new_section": "Không đổi (khối ẩn có chủ đích, không bật)",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#dataBrief, section.kpis",
+  "preservation_status": "preserved (hidden as before, không bật)",
+  "kind": "kpi"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "data-block-id=duoc-05",
+  "old_route": "#mt1",
+  "old_title": "Tổng quan (tab cũ, ẩn): bảng Đấu thầu thuốc & BHYT (duoc-05)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "#mt1",
+  "new_section": "Không đổi (khối gập Nội dung khác của tab cũ)",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "data-block-id=duoc-05",
+  "preservation_status": "preserved (hidden as before, không bật)",
+  "kind": "table"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "data-block-id=duoc-03",
+  "old_route": "#mt1",
+  "old_title": "Tổng quan (tab cũ, ẩn): định giá ngành theo phiên (duoc-03, chSectorVal)",
+  "old_visibility": "hidden",
+  "source_files": [
+   "Duoc/index.html",
+   "data/valuation-daily/pharma.js"
+  ],
+  "binding": "render từ Duoc/index.html (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "#mt1",
+  "new_section": "Không đổi (khối gập Nội dung khác của tab cũ)",
+  "new_question": "—",
+  "value_chain_stage": "—",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "data-block-id=duoc-03",
+  "preservation_status": "preserved (hidden as before, không bật)",
+  "kind": "module"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "#of-mt2-all .pp-kpis",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Bức tranh 01: 6 ô số pp-kpis (Quy mô, Chi tiêu thuốc, IIP, Nhập khẩu dược phẩm, Nhập khẩu NPL, BHYT)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-market.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-market.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=all#mt2",
+  "new_section": "Bức tranh › 01 Toàn ngành; mirror ở 0.2/0.3/1.1",
+  "new_question": "Quy mô, nền cầu và nguồn cung thuốc đang ở đâu?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#of-mt2-all .pp-kpis",
+  "preservation_status": "preserved in place",
+  "kind": "kpi"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "#of-mt2-etc .pp-kpis",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Bức tranh 03: 6 ô số pp-kpis (giá trị trúng thầu, trong nước, tỷ trọng, nhóm 1-2, cơ sở mua, mặt hàng)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03; mirror ở 0.2/0.3/1.1",
+  "new_question": "—",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#of-mt2-etc .pp-kpis",
+  "preservation_status": "preserved in place",
+  "kind": "kpi"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "#of-mt2-mfg .pp-kpis",
+  "old_route": "?sub=mfg#mt2",
+  "old_title": "Bức tranh 02: 4 ô số pp-kpis (NPL, IIP, doanh thu thuần, biên gộp gia quyền)",
+  "old_visibility": "conditional",
+  "source_files": [
+   "Duoc/app/pharma-production.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-production.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=mfg#mt2",
+  "new_section": "Bức tranh › 02 Sản xuất dược (dựng lười khi mở tab)",
+  "new_question": "—",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "operations",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#of-mt2-mfg .pp-kpis",
+  "preservation_status": "preserved in place",
+  "kind": "kpi"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "#pc-s1..#pc-s4",
+  "old_route": "?sub=care#mt2",
+  "old_title": "Bức tranh 04: ô số đầu từng nhóm 4.1-4.4 (BHYT, Long Châu, tiêm chủng, TNH)",
+  "old_visibility": "conditional",
+  "source_files": [
+   "Duoc/app/pharma-care.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-care.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=care#mt2",
+  "new_section": "Bức tranh › 04 (dựng lười khi mở tab)",
+  "new_question": "—",
+  "value_chain_stage": "Kênh tiêu thụ (OTC, dịch vụ)",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#pc-s1..#pc-s4",
+  "preservation_status": "preserved in place",
+  "kind": "kpi"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "#duoc-ps-1..4",
+  "old_route": "?sub=social#mt2",
+  "old_title": "Bức tranh 05: 4 nhóm câu hỏi 5.1-5.4 (duoc-ps-1..4)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-social.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-social.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=social#mt2",
+  "new_section": "Bức tranh › 05 An sinh xã hội",
+  "new_question": "Quỹ BHYT chi trả bao nhiêu?",
+  "value_chain_stage": "Người chi trả",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#duoc-ps-1..4",
+  "preservation_status": "preserved in place",
+  "kind": "module"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "#sp-pane-mfg/#sp-pane-tender/#sp-pane-bhyt",
+  "old_route": "?sub=policy#mt2",
+  "old_title": "Bức tranh 06: module Chính sách (3 pane: sản xuất & lưu hành, đấu thầu bệnh viện, BHYT; sơ đồ, timeline, chip mã, văn bản)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-policy.js",
+   "data/pharma-policy.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-policy.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=policy#mt2",
+  "new_section": "Bức tranh › 06 Chính sách (không đổi)",
+  "new_question": "Khung pháp lý đi vào ngành qua những kênh nào?",
+  "value_chain_stage": "Hệ thống quản lý",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#sp-pane-mfg/#sp-pane-tender/#sp-pane-bhyt",
+  "preservation_status": "preserved in place",
+  "kind": "module"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "#pm-duoc-m-143",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Bức tranh 02: bảng Cơ cấu nhập khẩu theo quốc gia (pm-duoc-m-143) và các bảng trong chart (Bảng/Tùy chỉnh)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-market.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-market.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=all#mt2",
+  "new_section": "Bức tranh › 01 Toàn ngành › 1.4",
+  "new_question": "Nhập khẩu thuốc đến từ đâu?",
+  "value_chain_stage": "Nhập khẩu & phân phối",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#pm-duoc-m-143",
+  "preservation_status": "preserved in place",
+  "kind": "table"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "#pt-duoc-t-321, #pt-duoc-t-351, #pt-duoc-t-361",
+  "old_route": "?sub=etc#mt2",
+  "old_title": "Bức tranh 03: Drug Price Explorer, Company Tender Explorer, Top 20 hoạt chất, bảng cơ sở mua sắm (pt-duoc-t-321/351/361)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-tender.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-tender.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=etc#mt2",
+  "new_section": "Bức tranh › 03 Kênh bệnh viện & đấu thầu",
+  "new_question": "Giá và doanh nghiệp trúng thầu theo hoạt chất ra sao?",
+  "value_chain_stage": "Kênh tiêu thụ (ETC)",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#pt-duoc-t-321, #pt-duoc-t-351, #pt-duoc-t-361",
+  "preservation_status": "preserved in place",
+  "kind": "module"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "#pm-duoc-m-151",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Bức tranh 01: Động lượng ngành (pm-duoc-m-151, heatmap tăng trưởng theo tháng)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-market.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-market.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=all#mt2",
+  "new_section": "Bức tranh › 01 Toàn ngành › 1.5",
+  "new_question": "Động lượng tăng trưởng theo tháng ra sao?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#pm-duoc-m-151",
+  "preservation_status": "preserved in place",
+  "kind": "module"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": "#pm-duoc-m-111",
+  "old_route": "?sub=all#mt2",
+  "old_title": "Bức tranh 01: Cơ cấu thị trường dược theo kênh ETC/OTC (pm-duoc-m-111)",
+  "old_visibility": "visible",
+  "source_files": [
+   "Duoc/app/pharma-market.js"
+  ],
+  "binding": "render từ Duoc/app/pharma-market.js (không đổi)",
+  "existing_series": [],
+  "period_unit": "theo chỉ tiêu trên thẻ",
+  "filters": "giữ nguyên",
+  "method_ref": "ghi chú nguồn/phương pháp trên thẻ",
+  "new_route": "?sub=all#mt2",
+  "new_section": "Bức tranh › 01 Toàn ngành › 1.1",
+  "new_question": "Thị trường chia theo kênh nào?",
+  "value_chain_stage": "Kênh tiêu thụ",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#pm-duoc-m-111",
+  "preservation_status": "preserved in place",
+  "kind": "module"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": null,
+  "old_route": null,
+  "old_title": null,
+  "old_visibility": null,
+  "source_files": [
+   "Duoc/app/sector-present-config.js"
+  ],
+  "binding": "chép chữ lúc chạy từ ô số/chart gốc; không chứa số liệu",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=map#mt1 / ?sub=outlook#mt1",
+  "new_section": "tham chiếu mới: 0.3 ô số tham chiếu (5 ô chép chữ từ pp-kpis Bức tranh 01/03)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "sp-dc-03k",
+  "preservation_status": "new reference (không phải chart mới, không dữ liệu mới)",
+  "kind": "reference"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": null,
+  "old_route": null,
+  "old_title": null,
+  "old_visibility": null,
+  "source_files": [
+   "Duoc/app/sector-present-config.js"
+  ],
+  "binding": "chép chữ lúc chạy từ ô số/chart gốc; không chứa số liệu",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=map#mt1 / ?sub=outlook#mt1",
+  "new_section": "tham chiếu mới: 1.1 ô số tham chiếu (6 ô)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "sp-dc-11k",
+  "preservation_status": "new reference (không phải chart mới, không dữ liệu mới)",
+  "kind": "reference"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": null,
+  "old_route": null,
+  "old_title": null,
+  "old_visibility": null,
+  "source_files": [
+   "Duoc/app/sector-present-config.js"
+  ],
+  "binding": "chép chữ lúc chạy từ ô số/chart gốc; không chứa số liệu",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=map#mt1 / ?sub=outlook#mt1",
+  "new_section": "tham chiếu mới: 0.2 selector 5 phân khúc (ô số chép chữ + link)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "sp-dc-sel",
+  "preservation_status": "new reference (không phải chart mới, không dữ liệu mới)",
+  "kind": "reference"
+ },
+ {
+  "sector": "Duoc",
+  "old_id": null,
+  "old_route": null,
+  "old_title": null,
+  "old_visibility": null,
+  "source_files": [
+   "Duoc/app/sector-present-config.js"
+  ],
+  "binding": "chép chữ lúc chạy từ ô số/chart gốc; không chứa số liệu",
+  "existing_series": [],
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=map#mt1 / ?sub=outlook#mt1",
+  "new_section": "tham chiếu mới: 4 link \"Xem cùng chỉ tiêu ở …\" giữa 01 Toàn ngành và 02/04",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "sp-dc-lx1..4",
+  "preservation_status": "new reference (không phải chart mới, không dữ liệu mới)",
+  "kind": "reference"
+ }
+]

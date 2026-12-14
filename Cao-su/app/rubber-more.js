@@ -259,7 +259,7 @@ function demand() {
   mon('cs-31', 'cn_tire_export', 'Xuất khẩu lốp mới Trung Quốc', C.gold, 'Xuất khẩu lốp của Trung Quốc đang tăng hay giảm?');
   mon('cs-32', 'cn_cv_sales', 'Doanh số xe thương mại Trung Quốc', C.grey, 'Doanh số xe tải, xe khách Trung Quốc tăng hay giảm?');
   dropEmptyStages(p);
-  K.finish(p, 3);
+  K.finish(p, 4);
 }
 if (Object.keys(DM).some(k => /^cn_/.test(k)) || (D.cn_imports && D.cn_imports.by_hs)) PIC.demand = demand;
 
@@ -334,7 +334,7 @@ function supply() {
   }
   st('cs-41', [['my_stock', 'Malaysia', C.gold]], 'Tồn kho cao su tự nhiên Malaysia', 'Tồn kho cao su Malaysia tăng hay giảm?', stockQ);
   dropEmptyStages(p);
-  K.finish(p, 4);
+  K.finish(p, 5);
 }
 if (['shfe_ru_stock', 'ine_nr_stock', 'my_stock', 'my_production', 'anrpc_world', 'fao'].some(k => DM[k] && (DM[k].records || []).length)) PIC.supply = supply;
 })();

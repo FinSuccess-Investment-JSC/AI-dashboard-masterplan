@@ -1,0 +1,5 @@
+/* Hàng không · bổ sung trình bày riêng cho lớp sector-present (14/12/2026). Chỉ CSS, không chứa số liệu.
+   Các chart "Cùng số với …" ở Tổng quan mang theo bộ chọn số kỳ riêng của từng chart (.ct-switch), nên compact-layout.js
+   hiện thêm hàng "Số kỳ" chung trên thanh tab Tổng quan, vốn trước đây không có. Hàng chung đó đổi số kỳ của MỌI chart (kể cả tab
+   Bức tranh ngành, qua sessionStorage) nên giữ ẩn ở Tổng quan như bản gốc; bộ chọn số kỳ của từng chart vẫn dùng được. */
+#pane-mt1 .cl-tools .cl-period { display: none !important; }

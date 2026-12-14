@@ -301,7 +301,7 @@ const PIC = {
       const LO = months('2021-01', last('brent').date);
       chart(c10.host, 'cs-19', LO.map(mL), [{name: 'Brent', color: C.grey, values: LO.map(m => val('brent', m))}], {unit: 'USD/thùng', digits: 1, zeroBase: false});
     }
-    finish(p, 1);
+    finish(p, 2);
   },
   export() {
     const p = $('#cs-pp-export'), q = last('exp_q'), v = last('exp_v'), px = last('exp_px'), M = +q.date.slice(5), y = +q.date.slice(0, 4);
@@ -346,8 +346,9 @@ const PIC = {
       chart(c7.host, 'cs-27-' + v7, YS.map(yy => `${M}T/${yy}`), [{name: o[0], color: o[1], kind: 'bar', values: o[2]}], {unit: o[3], digits: o[4], native: 'bar'});
     };
     seg(c7, 'Chỉ tiêu', [['q', 'Lượng'], ['v', 'Kim ngạch'], ['p', 'Đơn giá bình quân']], v7, k => { v7 = k; d7(); }); d7();
-    finish(p, 2);
+    finish(p, 3);
   },
+  all() {},  // 01 Toàn ngành (khóa all): chỉ link tới chart đã có, nội dung do sector-present-config.js dựng
 };
 // Chuẩn §42 (28/11/2026): mỗi câu hỏi có chart chính .pp-main (thẻ đầu), chart phụ .pp-sup1, phần còn lại .pp-more; điều khiển đặt trước thẻ đầu giữ nguyên chỗ.
 function mainify(root) {
@@ -442,7 +443,8 @@ function init() {
   let sub = new URLSearchParams(location.search).get('sub') || '', hash = TAB_ALIAS[location.hash.slice(1)] || location.hash.slice(1);
   if (sub === 'company') { sub = 'listed'; hash = 'mt14'; }
   const finSub = ['sector', 'listed', 'valuation', 'rsflow'].includes(sub);
-  showPic(finSub ? 'price' : sub || 'price', !finSub);
+  showPic(finSub ? 'price' : sub || 'all', !finSub);
+  if (!BUILT.has('price')) { BUILT.add('price'); try { PIC.price(); } catch (e) { console.error(e); } }  // Triển vọng đọc số từ Giá cao su: dựng sẵn dù mở 01 Toàn ngành
   if (finSub && sub !== 'valuation' && sub !== 'rsflow') showFin(sub);
   // 03 Định giá (app/peer-valuation.js): gắn ngay khi dựng trang thay vì chờ sự kiện load (trang nặng thì load đến muộn);
   // chart dựng lúc sub-tab ẩn nên vẽ lại kích thước khi mở sub-tab.

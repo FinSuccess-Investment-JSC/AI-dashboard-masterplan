@@ -1,0 +1,5 @@
+Ca-tra/app/sector-present-config.js (added): so bi xoa=0 them=11 | ordinal xoa=0 them=45
+Ca-tra/app/sector-present.css: css (bo qua)
+Ca-tra/app/sector-present.js (added): so bi xoa=0 them=56 | ordinal xoa=0 them=0
+Ca-tra/index.html (changed): so bi xoa=0 them=0 | ordinal xoa=0 them=0
+RESULT: PASS

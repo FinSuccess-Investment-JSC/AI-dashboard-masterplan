@@ -1,0 +1,1470 @@
+[
+ {
+  "sector": "Det-may",
+  "old_id": "dm-44",
+  "old_title": "Chuỗi giá trị ngành dệt may",
+  "old_route": "?sub=map#mt1",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-overview.js",
+   "app/textile-overview.js"
+  ],
+  "binding": "window.TEXTILE_OVERVIEW.chain",
+  "existing_series": "SVG 5 khâu + luồng nhập/xuất trung gian",
+  "period_unit": "tĩnh",
+  "filters": "hover/focus khâu; (mới) bấm khâu → 0.2",
+  "method_ref": "Nguồn dưới card",
+  "new_route": "?sub=map#mt1",
+  "new_section": "0.1 Chuỗi giá trị",
+  "new_question": "Chuỗi dệt may vận hành thế nào?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "operations",
+  "related_existing_chart_ids": [
+   "tx-q-export",
+   "tx-q-cotton",
+   "tx-q-fabric",
+   "tx-q-usretail"
+  ],
+  "legacy_anchor": "#tov-01",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-47",
+  "old_title": "Các mô hình kinh doanh trong ngành may mặc",
+  "old_route": "?sub=map#mt1",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-overview.js"
+  ],
+  "binding": "window.TEXTILE_OVERVIEW.models",
+  "existing_series": "Bảng CMT/FOB/ODM/OBM × 5 chức năng",
+  "period_unit": "tĩnh",
+  "filters": "—",
+  "method_ref": "Nguồn dưới card",
+  "new_route": "?sub=map#mt1",
+  "new_section": "0.2 Chuỗi giá trị theo phân khúc › May › Mô hình kinh doanh",
+  "new_question": "Bốn mô hình kinh doanh may mặc khác nhau ở chức năng nào?",
+  "value_chain_stage": "May mặc",
+  "business_driver": "operations",
+  "related_existing_chart_ids": [
+   "tx-q-hs",
+   "tx-q-garment"
+  ],
+  "legacy_anchor": "#tov-04",
+  "preservation_status": "preserved (dời nguyên khối vào chặng Mô hình; số thứ tự UI 0.x đổi)"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-45",
+  "old_title": "Cấu trúc xuất nhập khẩu",
+  "old_route": "?sub=map#mt1",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-overview.js",
+   "data/textile-export.js"
+  ],
+  "binding": "window.TEXTILE_OVERVIEW.trade",
+  "existing_series": "4 nhóm thanh: nhập gì, xuất gì, xuất đi đâu (tỷ USD, % cùng kỳ)",
+  "period_unit": "tháng; kỳ mới nhất 10T/2026",
+  "filters": "Tháng/Lũy kế/Cả năm; chọn kỳ; Giá trị/Tỷ trọng",
+  "method_ref": "Nguồn dưới card",
+  "new_route": "?sub=map#mt1",
+  "new_section": "0.3 Cấu trúc xuất nhập khẩu",
+  "new_question": "Nhập gì, xuất gì, xuất đi đâu?",
+  "value_chain_stage": "Phân phối & thương mại",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-mkt",
+   "tx-q-cottonimp",
+   "tx-q-import",
+   "tx-q-export"
+  ],
+  "legacy_anchor": "#tov-02",
+  "preservation_status": "preserved (dời nguyên khối vào chặng Mô hình; số thứ tự UI 0.x đổi)"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-46",
+  "old_title": "Vị trí doanh nghiệp niêm yết trong chuỗi giá trị",
+  "old_route": "?sub=map#mt1",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-overview.js"
+  ],
+  "binding": "window.TEXTILE_OVERVIEW.exposure",
+  "existing_series": "Ma trận 12 doanh nghiệp × 6 khâu (Trực tiếp/Công ty con/Liên kết)",
+  "period_unit": "document; kiểm 02/12/2026",
+  "filters": "—",
+  "method_ref": "Nguồn dưới card",
+  "new_route": "?sub=map#mt1",
+  "new_section": "0.4 Vị trí doanh nghiệp niêm yết",
+  "new_question": "Doanh nghiệp niêm yết đứng ở khâu nào?",
+  "value_chain_stage": "Toàn chuỗi",
+  "business_driver": "competition",
+  "related_existing_chart_ids": [
+   "tx-q-link"
+  ],
+  "legacy_anchor": "#tov-03",
+  "preservation_status": "preserved (dời nguyên khối vào chặng Mô hình; số thứ tự UI 0.x đổi)"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "sectorAssessment",
+  "old_title": "Đánh giá ngành",
+  "old_route": "?sub=outlook#mt1",
+  "old_visibility": "visible",
+  "source_files": [
+   "app/sector-assessment.js"
+  ],
+  "binding": "data/sector-assessment/textile.json",
+  "existing_series": "Khối đánh giá ngành (Analyst Input, chưa chấm điểm)",
+  "period_unit": "—",
+  "filters": "Gọn/Đầy đủ",
+  "method_ref": "",
+  "new_route": "?sub=outlook#mt1",
+  "new_section": "Đánh giá ngành (đầu pane 01)",
+  "new_question": "",
+  "value_chain_stage": "—",
+  "business_driver": "forward",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "#sectorAssessment",
+  "preservation_status": "preserved (không điền, không chấm điểm)"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-02",
+  "old_title": "Vị trí trong chu kỳ",
+  "old_route": "?sub=outlook#mt1",
+  "old_visibility": "visible",
+  "source_files": [
+   "index.html"
+  ],
+  "binding": "HTML tĩnh index.html",
+  "existing_series": "3 thẻ phân tích AI 08/10/2026 (số trong thẻ giữ nguyên chữ)",
+  "period_unit": "snapshot 08/10/2026",
+  "filters": "Diễn giải",
+  "method_ref": "",
+  "new_route": "?sub=outlook#mt1",
+  "new_section": "Nhận định lưu trữ · 08/10/2026 (details.sp-archive, mở)",
+  "new_question": "",
+  "value_chain_stage": "—",
+  "business_driver": "forward",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-02\"]",
+  "preservation_status": "preserved_verbatim (không sửa chữ; source-note ghi 28/10/2026 giữ nguyên)"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-42",
+  "old_title": "Kim ngạch xuất khẩu hàng dệt, may",
+  "old_route": "?sub=all#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-export.js",
+   "app/textile-picture.js"
+  ],
+  "binding": "TEXTILE_EXPORT / textile-picture",
+  "existing_series": "XK hàng dệt, may (tỷ USD) + tăng trưởng cùng kỳ",
+  "period_unit": "tháng/quý/năm/lũy kế",
+  "filters": "24T/5N/Tất cả",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=all#mt2",
+  "new_section": "01 Toàn ngành · 1.1 tx-q-export",
+  "new_question": "Kim ngạch xuất khẩu hàng dệt, may",
+  "value_chain_stage": "Quy mô",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-export"
+  ],
+  "legacy_anchor": "#tx-q-export",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-53",
+  "old_title": "Mùa vụ xuất khẩu hàng dệt, may",
+  "old_route": "?sub=all#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-export.js"
+  ],
+  "binding": "TEXTILE_EXPORT",
+  "existing_series": "Mùa vụ XK theo tháng 2022–2026",
+  "period_unit": "tháng",
+  "filters": "3N/5N/Tất cả",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=all#mt2",
+  "new_section": "01 Toàn ngành · 1.2 tx-q-season",
+  "new_question": "Mùa vụ xuất khẩu hàng dệt, may",
+  "value_chain_stage": "Quy mô",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-season"
+  ],
+  "legacy_anchor": "#tx-q-season",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-41",
+  "old_title": "Cơ cấu xuất khẩu hàng dệt may theo loại hình doanh nghiệp",
+  "old_route": "?sub=all#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-fdi-export.js",
+   "app/textile-fdi.js"
+  ],
+  "binding": "TEXTILE_FDI_EXPORT",
+  "existing_series": "XK theo loại hình FDI/trong nước 2015–2025 + 10T/2026",
+  "period_unit": "năm",
+  "filters": "5N/10N/Tất cả; Giá trị/Cơ cấu %",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=all#mt2",
+  "new_section": "01 Toàn ngành · 1.3 tx-q-fdi",
+  "new_question": "Cơ cấu xuất khẩu hàng dệt may theo loại hình doanh nghiệp",
+  "value_chain_stage": "Cơ cấu",
+  "business_driver": "supply/capacity",
+  "related_existing_chart_ids": [
+   "tx-q-fdi"
+  ],
+  "legacy_anchor": "#tx-q-fdi",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-54",
+  "old_title": "Đóng góp của khối FDI và khối trong nước vào tăng trưởng xuất khẩu",
+  "old_route": "?sub=all#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-fdi-export.js"
+  ],
+  "binding": "TEXTILE_FDI_EXPORT",
+  "existing_series": "Đóng góp FDI/trong nước vào tăng trưởng 2016–2025",
+  "period_unit": "năm",
+  "filters": "—",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=all#mt2",
+  "new_section": "01 Toàn ngành · 1.4 tx-q-fdicontrib",
+  "new_question": "Đóng góp của khối FDI và khối trong nước vào tăng trưởng xuất khẩu",
+  "value_chain_stage": "Cơ cấu",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-fdicontrib"
+  ],
+  "legacy_anchor": "#tx-q-fdicontrib",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-10",
+  "old_title": "Giá bông thế giới: Cotlook A (US cent/pound)",
+  "old_route": "?sub=yarn#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC.commodity",
+  "existing_series": "Cotlook A (US cent/lb)",
+  "period_unit": "tháng",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=yarn#mt2",
+  "new_section": "02 Sợi & xơ · 2.1 tx-q-cotton",
+  "new_question": "Giá bông thế giới: Cotlook A (US cent/pound)",
+  "value_chain_stage": "Đầu vào",
+  "business_driver": "input cost",
+  "related_existing_chart_ids": [
+   "tx-q-cotton"
+  ],
+  "legacy_anchor": "#tx-q-cotton",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-56",
+  "old_title": "Nhập khẩu bông, xơ sợi: lượng và đơn giá",
+  "old_route": "?sub=yarn#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-inputs.js",
+   "app/textile-inputs-calc.js"
+  ],
+  "binding": "textile-inputs",
+  "existing_series": "Nhập khẩu bông, xơ sợi: lượng + đơn giá",
+  "period_unit": "tháng",
+  "filters": "Tháng/Quý/Năm/Lũy kế; 24T/5N/Tất cả; Lượng&giá/Lượng–giá; Bông/Xơ sợi",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=yarn#mt2",
+  "new_section": "02 Sợi & xơ · 2.2 tx-q-cottonimp",
+  "new_question": "Nhập khẩu bông, xơ sợi: lượng và đơn giá",
+  "value_chain_stage": "Đầu vào",
+  "business_driver": "input cost",
+  "related_existing_chart_ids": [
+   "tx-q-cottonimp"
+  ],
+  "legacy_anchor": "#tx-q-cottonimp",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-12",
+  "old_title": "Xơ polyester và nguyên liệu PTA, MEG (CNY/tấn)",
+  "old_route": "?sub=yarn#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC.commodity",
+  "existing_series": "PSF, PTA, MEG (CNY/tấn)",
+  "period_unit": "ngày/tuần",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=yarn#mt2",
+  "new_section": "02 Sợi & xơ · 2.3 tx-q-poly",
+  "new_question": "Xơ polyester và nguyên liệu PTA, MEG (CNY/tấn)",
+  "value_chain_stage": "Đầu vào",
+  "business_driver": "input cost",
+  "related_existing_chart_ids": [
+   "tx-q-poly"
+  ],
+  "legacy_anchor": "#tx-q-poly",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-17",
+  "old_title": "Chênh lệch giá xơ PSF và nguyên liệu PTA, MEG (CNY/tấn)",
+  "old_route": "?sub=yarn#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC.commodity",
+  "existing_series": "PSF − (0,86 PTA + 0,34 MEG)",
+  "period_unit": "ngày/tuần",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=yarn#mt2",
+  "new_section": "02 Sợi & xơ · 2.4 tx-q-spread",
+  "new_question": "Chênh lệch giá xơ PSF và nguyên liệu PTA, MEG (CNY/tấn)",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [
+   "tx-q-spread"
+  ],
+  "legacy_anchor": "#tx-q-spread",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-11",
+  "old_title": "Giá sợi cotton và bông xơ Trung Quốc (ZCE)",
+  "old_route": "?sub=yarn#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC.commodity",
+  "existing_series": "Sợi cotton − bông xơ (ZCE)",
+  "period_unit": "ngày/tuần",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=yarn#mt2",
+  "new_section": "02 Sợi & xơ · 2.5 tx-q-yarnspread",
+  "new_question": "Giá sợi cotton và bông xơ Trung Quốc (ZCE)",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "pricing",
+  "related_existing_chart_ids": [
+   "tx-q-yarnspread"
+  ],
+  "legacy_anchor": "#tx-q-yarnspread",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-57",
+  "old_title": "Xuất khẩu xơ, sợi dệt: kim ngạch, lượng và đơn giá",
+  "old_route": "?sub=yarn#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-inputs.js"
+  ],
+  "binding": "textile-inputs",
+  "existing_series": "XK xơ, sợi: kim ngạch, lượng, đơn giá",
+  "period_unit": "tháng/quý/năm/lũy kế",
+  "filters": "Kim ngạch/Lượng&giá/Lượng–giá; 24T/5N/Tất cả",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=yarn#mt2",
+  "new_section": "02 Sợi & xơ · 2.6 tx-q-yarnexp",
+  "new_question": "Xuất khẩu xơ, sợi dệt: kim ngạch, lượng và đơn giá",
+  "value_chain_stage": "Đầu ra",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-yarnexp"
+  ],
+  "legacy_anchor": "#tx-q-yarnexp",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-09",
+  "old_title": "Sản lượng vải dệt và IIP ngành dệt (triệu m²)",
+  "old_route": "?sub=garment#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC.macro",
+  "existing_series": "Sản lượng vải (triệu m²) + IIP dệt",
+  "period_unit": "tháng",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=garment#mt2",
+  "new_section": "03 Dệt nhuộm – May · 3.1 tx-q-fabric",
+  "new_question": "Sản lượng vải dệt và IIP ngành dệt (triệu m²)",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "operations",
+  "related_existing_chart_ids": [
+   "tx-q-fabric"
+  ],
+  "legacy_anchor": "#tx-q-fabric",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-06",
+  "old_title": "Sản lượng quần áo và IIP sản xuất trang phục (triệu cái)",
+  "old_route": "?sub=garment#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC.macro",
+  "existing_series": "Sản lượng quần áo + IIP trang phục",
+  "period_unit": "tháng",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=garment#mt2",
+  "new_section": "03 Dệt nhuộm – May · 3.2 tx-q-garment",
+  "new_question": "Sản lượng quần áo và IIP sản xuất trang phục (triệu cái)",
+  "value_chain_stage": "Sản xuất",
+  "business_driver": "operations",
+  "related_existing_chart_ids": [
+   "tx-q-garment"
+  ],
+  "legacy_anchor": "#tx-q-garment",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-07",
+  "old_title": "Giá trị nhập khẩu nguyên liệu dệt may",
+  "old_route": "?sub=garment#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC.macro",
+  "existing_series": "Giá trị nhập khẩu vải, NPL, bông, xơ sợi (triệu USD)",
+  "period_unit": "tháng",
+  "filters": "1Y–ALL",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=garment#mt2",
+  "new_section": "03 Dệt nhuộm – May · 3.3 tx-q-import",
+  "new_question": "Giá trị nhập khẩu nguyên liệu dệt may",
+  "value_chain_stage": "Đầu vào",
+  "business_driver": "input cost",
+  "related_existing_chart_ids": [
+   "tx-q-import"
+  ],
+  "legacy_anchor": "#tx-q-import",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-48",
+  "old_title": "Tăng trưởng nhập khẩu nguyên liệu dệt may",
+  "old_route": "?sub=garment#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC.macro",
+  "existing_series": "Tăng trưởng nhập khẩu NPL (tháng, 3 tháng)",
+  "period_unit": "tháng",
+  "filters": "1Y–ALL",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=garment#mt2",
+  "new_section": "03 Dệt nhuộm – May · 3.3 tx-q-import",
+  "new_question": "Tăng trưởng nhập khẩu nguyên liệu dệt may",
+  "value_chain_stage": "Đầu vào",
+  "business_driver": "input cost",
+  "related_existing_chart_ids": [
+   "tx-q-import"
+  ],
+  "legacy_anchor": "#tx-q-import",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-49",
+  "old_title": "Lương tối thiểu theo vùng",
+  "old_route": "?sub=garment#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-manual.js"
+  ],
+  "binding": "TEXTILE_MANUAL",
+  "existing_series": "Lương tối thiểu vùng I–IV",
+  "period_unit": "theo ngày hiệu lực",
+  "filters": "—",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=garment#mt2",
+  "new_section": "03 Dệt nhuộm – May · 3.4 tx-q-labor",
+  "new_question": "Lương tối thiểu theo vùng",
+  "value_chain_stage": "Đầu vào",
+  "business_driver": "input cost",
+  "related_existing_chart_ids": [
+   "tx-q-labor"
+  ],
+  "legacy_anchor": "#tx-q-labor",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-50",
+  "old_title": "Thu nhập bình quân người lao động",
+  "old_route": "?sub=garment#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-manual.js"
+  ],
+  "binding": "TEXTILE_MANUAL / macro",
+  "existing_series": "Thu nhập BQ người lao động theo DN + ngành C + toàn nền KT",
+  "period_unit": "năm",
+  "filters": "chọn DN / chuẩn",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=garment#mt2",
+  "new_section": "03 Dệt nhuộm – May · 3.4 tx-q-labor",
+  "new_question": "Thu nhập bình quân người lao động",
+  "value_chain_stage": "Đầu vào",
+  "business_driver": "input cost",
+  "related_existing_chart_ids": [
+   "tx-q-labor"
+  ],
+  "legacy_anchor": "#tx-q-labor",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-51",
+  "old_title": "Biểu giá điện ngành sản xuất",
+  "old_route": "?sub=garment#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-manual.js"
+  ],
+  "binding": "TEXTILE_MANUAL",
+  "existing_series": "Biểu giá điện ngành sản xuất",
+  "period_unit": "theo QĐ",
+  "filters": "—",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=garment#mt2",
+  "new_section": "03 Dệt nhuộm – May · 3.4 tx-q-labor",
+  "new_question": "Biểu giá điện ngành sản xuất",
+  "value_chain_stage": "Đầu vào",
+  "business_driver": "input cost",
+  "related_existing_chart_ids": [
+   "tx-q-labor"
+  ],
+  "legacy_anchor": "#tx-q-labor",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-52",
+  "old_title": "Chỉ số chi phí đầu vào",
+  "old_route": "?sub=garment#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-manual.js"
+  ],
+  "binding": "TEXTILE_MANUAL",
+  "existing_series": "Chỉ số chi phí đầu vào (lương vùng, thu nhập TCM, giá điện, CPI)",
+  "period_unit": "năm",
+  "filters": "gốc 2015/2020/2018",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=garment#mt2",
+  "new_section": "03 Dệt nhuộm – May · 3.4 tx-q-labor",
+  "new_question": "Chỉ số chi phí đầu vào",
+  "value_chain_stage": "Đầu vào",
+  "business_driver": "input cost",
+  "related_existing_chart_ids": [
+   "tx-q-labor"
+  ],
+  "legacy_anchor": "#tx-q-labor",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-37",
+  "old_title": "Mỹ nhập khẩu từ Việt Nam theo mã HS: 6204, 6110, 6203 (triệu USD)",
+  "old_route": "?sub=garment#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC (US Census qua WiData)",
+  "existing_series": "Mỹ nhập từ VN theo HS 6204/6110/6203",
+  "period_unit": "tháng",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=garment#mt2",
+  "new_section": "03 Dệt nhuộm – May · 3.5 tx-q-hs",
+  "new_question": "Mỹ nhập khẩu từ Việt Nam theo mã HS: 6204, 6110, 6203 (triệu USD)",
+  "value_chain_stage": "Đầu ra",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-hs"
+  ],
+  "legacy_anchor": "#tx-q-hs",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-27",
+  "old_title": "Bán lẻ quần áo, phụ kiện của Mỹ (tỷ USD/tháng)",
+  "old_route": "?sub=market#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC",
+  "existing_series": "Bán lẻ quần áo Mỹ + % cùng kỳ",
+  "period_unit": "tháng",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=market#mt2",
+  "new_section": "04 Thị trường & nhãn hàng · 4.1 tx-q-usretail",
+  "new_question": "Bán lẻ quần áo, phụ kiện của Mỹ (tỷ USD/tháng)",
+  "value_chain_stage": "Nhu cầu tiêu dùng",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-usretail"
+  ],
+  "legacy_anchor": "#tx-q-usretail",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-32",
+  "old_title": "Tồn kho / doanh số cửa hàng quần áo Mỹ (lần)",
+  "old_route": "?sub=market#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC (FRED)",
+  "existing_series": "Tồn kho/doanh số cửa hàng quần áo Mỹ",
+  "period_unit": "tháng",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=market#mt2",
+  "new_section": "04 Thị trường & nhãn hàng · 4.2 tx-q-usis",
+  "new_question": "Tồn kho / doanh số cửa hàng quần áo Mỹ (lần)",
+  "value_chain_stage": "Tồn kho",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-usis"
+  ],
+  "legacy_anchor": "#tx-q-usis",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-28",
+  "old_title": "Tồn kho và doanh thu nhãn hàng — quý gần nhấti",
+  "old_route": "?sub=market#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-manual.js"
+  ],
+  "binding": "TEXTILE_MANUAL",
+  "existing_series": "Tồn kho và doanh thu nhãn hàng lớn (% cùng kỳ)",
+  "period_unit": "quý",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=market#mt2",
+  "new_section": "04 Thị trường & nhãn hàng · 4.3 tx-q-brands",
+  "new_question": "Tồn kho và doanh thu nhãn hàng — quý gần nhấti",
+  "value_chain_stage": "Tồn kho",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-brands"
+  ],
+  "legacy_anchor": "#tx-q-brands",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-58",
+  "old_title": "EU nhập khẩu may mặc từ ngoài EU",
+  "old_route": "?sub=market#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-export.js",
+   "app/textile-picture.js"
+  ],
+  "binding": "Eurostat Comext (textile-picture)",
+  "existing_series": "EU27 nhập HS 61+62 (triệu EUR)",
+  "period_unit": "tháng",
+  "filters": "Tháng/Quý/Năm/Lũy kế; 24T/5N/Tất cả; Kim ngạch/Khối lượng&giá/Lượng–giá",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=market#mt2",
+  "new_section": "04 Thị trường & nhãn hàng · 4.4 tx-q-eudemand",
+  "new_question": "EU nhập khẩu may mặc từ ngoài EU",
+  "value_chain_stage": "Nhu cầu nhập khẩu",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-eudemand"
+  ],
+  "legacy_anchor": "#tx-q-eudemand",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-55",
+  "old_title": "Xuất khẩu hàng dệt, may theo thị trường",
+  "old_route": "?sub=market#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-export.js"
+  ],
+  "binding": "TEXTILE_EXPORT",
+  "existing_series": "XK dệt may theo thị trường (Mỹ, Nhật, Hàn, TQ, Còn lại)",
+  "period_unit": "tháng",
+  "filters": "tần suất; chọn thị trường; Kim ngạch/Tỷ trọng/So cùng kỳ/Đóng góp; 24T/5N/Tất cả",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=market#mt2",
+  "new_section": "04 Thị trường & nhãn hàng · 4.5 tx-q-mkt",
+  "new_question": "Xuất khẩu hàng dệt, may theo thị trường",
+  "value_chain_stage": "Vị thế Việt Nam",
+  "business_driver": "competition",
+  "related_existing_chart_ids": [
+   "tx-q-mkt"
+  ],
+  "legacy_anchor": "#tx-q-mkt",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-20",
+  "old_title": "Thị phần nhập khẩu may mặc của Mỹ (%)",
+  "old_route": "?sub=market#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC",
+  "existing_series": "Thị phần may mặc của Mỹ theo nước (OTEXA)",
+  "period_unit": "tháng",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=market#mt2",
+  "new_section": "04 Thị trường & nhãn hàng · 4.6 tx-q-usshare",
+  "new_question": "Thị phần nhập khẩu may mặc của Mỹ (%)",
+  "value_chain_stage": "Vị thế Việt Nam",
+  "business_driver": "competition",
+  "related_existing_chart_ids": [
+   "tx-q-usshare"
+  ],
+  "legacy_anchor": "#tx-q-usshare",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-36",
+  "old_title": "Thị phần Việt Nam và Trung Quốc trong nhập khẩu HS 6204 của Mỹ (% giá trị)",
+  "old_route": "?sub=market#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-public-data.js"
+  ],
+  "binding": "TEXTILE_PUBLIC",
+  "existing_series": "Thị phần VN, TQ trong nhập HS 6204 của Mỹ",
+  "period_unit": "tháng",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=market#mt2",
+  "new_section": "04 Thị trường & nhãn hàng · 4.6 tx-q-usshare",
+  "new_question": "Thị phần Việt Nam và Trung Quốc trong nhập khẩu HS 6204 của Mỹ (% giá trị)",
+  "value_chain_stage": "Vị thế Việt Nam",
+  "business_driver": "competition",
+  "related_existing_chart_ids": [
+   "tx-q-usshare"
+  ],
+  "legacy_anchor": "#tx-q-usshare",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-59",
+  "old_title": "Việt Nam trong nhập khẩu may mặc của EU",
+  "old_route": "?sub=market#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-export.js"
+  ],
+  "binding": "Eurostat Comext",
+  "existing_series": "VN trong nhập khẩu may mặc EU27 (%)",
+  "period_unit": "tháng",
+  "filters": "Tháng/Quý/Năm/Lũy kế; Thị phần/Đơn giá/Nhu cầu–thị phần; nhóm nước",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=market#mt2",
+  "new_section": "04 Thị trường & nhãn hàng · 4.7 tx-q-eushare",
+  "new_question": "Việt Nam trong nhập khẩu may mặc của EU",
+  "value_chain_stage": "Vị thế Việt Nam",
+  "business_driver": "competition",
+  "related_existing_chart_ids": [
+   "tx-q-eushare"
+  ],
+  "legacy_anchor": "#tx-q-eushare",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-34",
+  "old_title": "Thị phần của Việt Nam và Trung Quốc tại EU, Nhật, Hàn (% nhập khẩu may mặc)",
+  "old_route": "?sub=market#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-manual.js"
+  ],
+  "binding": "TEXTILE_MANUAL (TBS News)",
+  "existing_series": "Thị phần VN/TQ tại EU, Nhật, Hàn (6 đường)",
+  "period_unit": "tháng",
+  "filters": "Bảng/Tùy chỉnh",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=market#mt2",
+  "new_section": "04 Thị trường & nhãn hàng · 4.8 tx-q-other",
+  "new_question": "Thị phần của Việt Nam và Trung Quốc tại EU, Nhật, Hàn (% nhập khẩu may mặc)",
+  "value_chain_stage": "Vị thế Việt Nam",
+  "business_driver": "competition",
+  "related_existing_chart_ids": [
+   "tx-q-other"
+  ],
+  "legacy_anchor": "#tx-q-other",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-33",
+  "old_title": "Doanh nghiệp ↔ khách hàng: mức bằng chứng",
+  "old_route": "?sub=market#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-manual.js"
+  ],
+  "binding": "TEXTILE_MANUAL",
+  "existing_series": "Bảng doanh nghiệp ↔ khách hàng ↔ mức bằng chứng",
+  "period_unit": "tĩnh",
+  "filters": "link nguồn",
+  "method_ref": "dòng nguồn/ⓘ trên card",
+  "new_route": "?sub=market#mt2",
+  "new_section": "04 Thị trường & nhãn hàng · 4.9 tx-q-link",
+  "new_question": "Doanh nghiệp ↔ khách hàng: mức bằng chứng",
+  "value_chain_stage": "Vị thế Việt Nam",
+  "business_driver": "competition",
+  "related_existing_chart_ids": [
+   "tx-q-link"
+  ],
+  "legacy_anchor": "#tx-q-link",
+  "preservation_status": "preserved (bảng)"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-cs-01",
+  "old_title": "1.1Thuế bổ sung của Mỹ với hàng may Việt Nam đã đổi thế nào từ 8/2025?",
+  "old_route": "?sub=policy&policy=us#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-policy.js",
+   "app/textile-policy.js"
+  ],
+  "binding": "window.TEXTILE_POLICY",
+  "existing_series": "Thuế Mỹ qua 3 giai đoạn",
+  "period_unit": "theo văn bản",
+  "filters": "3 nhóm (nút)",
+  "method_ref": "Giải thích & căn cứ trong module",
+  "new_route": "không đổi",
+  "new_section": "05 Chính sách · module 1.1",
+  "new_question": "Thuế bổ sung của Mỹ với hàng may Việt Nam đã đổi thế nào từ 8/2025?",
+  "value_chain_stage": "Chính sách",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-mod=\"1.1\"]",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-cs-02",
+  "old_title": "1.2Thuế Mỹ làm Việt Nam đắt hơn hay rẻ hơn đối thủ may mặc?",
+  "old_route": "?sub=policy&policy=us#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-policy.js",
+   "app/textile-policy.js"
+  ],
+  "binding": "window.TEXTILE_POLICY",
+  "existing_series": "Việt Nam so với đối thủ",
+  "period_unit": "theo văn bản",
+  "filters": "3 nhóm (nút)",
+  "method_ref": "Giải thích & căn cứ trong module",
+  "new_route": "không đổi",
+  "new_section": "05 Chính sách · module 1.2",
+  "new_question": "Thuế Mỹ làm Việt Nam đắt hơn hay rẻ hơn đối thủ may mặc?",
+  "value_chain_stage": "Chính sách",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-mod=\"1.2\"]",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-cs-03",
+  "old_title": "2.1EVFTA đưa thuế dệt may vào EU về 0% theo lộ trình nào?",
+  "old_route": "?sub=policy&policy=trade#mt2",
+  "old_visibility": "conditional (nhóm chính sách đang đóng)",
+  "source_files": [
+   "data/textile-policy.js",
+   "app/textile-policy.js"
+  ],
+  "binding": "window.TEXTILE_POLICY",
+  "existing_series": "EVFTA về 0%",
+  "period_unit": "theo văn bản",
+  "filters": "3 nhóm (nút)",
+  "method_ref": "Giải thích & căn cứ trong module",
+  "new_route": "không đổi",
+  "new_section": "05 Chính sách · module 2.1",
+  "new_question": "EVFTA đưa thuế dệt may vào EU về 0% theo lộ trình nào?",
+  "value_chain_stage": "Chính sách",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-mod=\"2.1\"]",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-cs-04",
+  "old_title": "2.2Sợi polyester được bảo hộ ở mức nào, và sợi Việt Nam bị điều tra ở đâu?Gia hạn đến 15/10/2031",
+  "old_route": "?sub=policy&policy=trade#mt2",
+  "old_visibility": "conditional (nhóm chính sách đang đóng)",
+  "source_files": [
+   "data/textile-policy.js",
+   "app/textile-policy.js"
+  ],
+  "binding": "window.TEXTILE_POLICY",
+  "existing_series": "Thuế CBPG sợi polyester",
+  "period_unit": "theo văn bản",
+  "filters": "3 nhóm (nút)",
+  "method_ref": "Giải thích & căn cứ trong module",
+  "new_route": "không đổi",
+  "new_section": "05 Chính sách · module 2.2",
+  "new_question": "Sợi polyester được bảo hộ ở mức nào, và sợi Việt Nam bị điều tra ở đâu?Gia hạn đến 15/10/2031",
+  "value_chain_stage": "Chính sách",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-mod=\"2.2\"]",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-cs-05",
+  "old_title": "3.1Chi phí lao động và vốn lưu động của nhà may tăng thêm bao nhiêu?Lương 2027: dự thảo",
+  "old_route": "?sub=policy&policy=cost#mt2",
+  "old_visibility": "conditional (nhóm chính sách đang đóng)",
+  "source_files": [
+   "data/textile-policy.js",
+   "app/textile-policy.js"
+  ],
+  "binding": "window.TEXTILE_POLICY",
+  "existing_series": "Lương, BHXH, hoàn thuế",
+  "period_unit": "theo văn bản",
+  "filters": "3 nhóm (nút)",
+  "method_ref": "Giải thích & căn cứ trong module",
+  "new_route": "không đổi",
+  "new_section": "05 Chính sách · module 3.1",
+  "new_question": "Chi phí lao động và vốn lưu động của nhà may tăng thêm bao nhiêu?Lương 2027: dự thảo",
+  "value_chain_stage": "Chính sách",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-mod=\"3.1\"]",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-cs-06",
+  "old_title": "3.2Những mốc chính sách nào sắp tới sẽ đổi thuế và chi phí của dệt may?Có mốc dự thảo",
+  "old_route": "?sub=policy&policy=cost#mt2",
+  "old_visibility": "conditional (nhóm chính sách đang đóng)",
+  "source_files": [
+   "data/textile-policy.js",
+   "app/textile-policy.js"
+  ],
+  "binding": "window.TEXTILE_POLICY",
+  "existing_series": "Mốc chính sách sắp tới",
+  "period_unit": "theo văn bản",
+  "filters": "3 nhóm (nút)",
+  "method_ref": "Giải thích & căn cứ trong module",
+  "new_route": "không đổi",
+  "new_section": "05 Chính sách · module 3.2",
+  "new_question": "Những mốc chính sách nào sắp tới sẽ đổi thuế và chi phí của dệt may?Có mốc dự thảo",
+  "value_chain_stage": "Chính sách",
+  "business_driver": "policy",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-mod=\"3.2\"]",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "Tăng trưởng so với cùng kỳ the",
+  "old_title": "Tăng trưởng so với cùng kỳ theo tháng (%)",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Tăng trưởng so với cùng kỳ theo tháng (%)",
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"\"]",
+  "preservation_status": "preserved_hidden: Card tiêu đề tăng trưởng so cùng kỳ theo tháng, nằm ngoài pane (ẩn)"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-04",
+  "old_title": "Xuất khẩu hàng dệt, may (triệu USD)",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Xuất khẩu hàng dệt, may (triệu USD)",
+  "period_unit": "triệu USD · số hải quan",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-04\"]",
+  "preservation_status": "preserved_hidden: Gộp vào dm-42 (08/12/2026); card gốc ẩn trong khung dựng"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-43",
+  "old_title": "Cơ cấu thị trường xuất khẩu hàng dệt may",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Cơ cấu thị trường xuất khẩu hàng dệt may",
+  "period_unit": "Việt Nam | 2015–2025 và 10T/2026",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-43\"]",
+  "preservation_status": "preserved_hidden: Gộp vào dm-55"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-05",
+  "old_title": "Xuất khẩu dệt may theo thị trường (triệu USD)",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Xuất khẩu dệt may theo thị trường (triệu USD)",
+  "period_unit": "triệu USD · Mỹ, Nhật Bản, Hàn Quốc, Trung Quốc và phần còn lại",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-05\"]",
+  "preservation_status": "preserved_hidden: Gộp vào dm-55"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-08",
+  "old_title": "Xuất khẩu xơ, sợi dệt (triệu USD)",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Xuất khẩu xơ, sợi dệt (triệu USD)",
+  "period_unit": "triệu USD",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-08\"]",
+  "preservation_status": "preserved_hidden: Gộp vào dm-57"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-21",
+  "old_title": "Thuế bổ sung của Mỹ qua từng giai đoạn (%)",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Thuế bổ sung của Mỹ qua từng giai đoạn (%)",
+  "period_unit": "% · cộng thêm vào thuế MFN",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-21\"]",
+  "preservation_status": "preserved_hidden: Chart tương ứng nằm trong 05 Chính sách (dm-cs-01)"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-22",
+  "old_title": "Xuất khẩu dệt may theo thị trường (triệu USD)",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Xuất khẩu dệt may theo thị trường (triệu USD)",
+  "period_unit": "triệu USD · hải quan · 8 thị trường lớn",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-22\"]",
+  "preservation_status": "preserved_hidden: Gộp vào dm-55"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-23",
+  "old_title": "Xuất khẩu dệt may sang Mỹ — lũy kế (triệu USD)",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Xuất khẩu dệt may sang Mỹ — lũy kế (triệu USD)",
+  "period_unit": "triệu USD · hải quan · năm hiện tại đến tháng gần nhất",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-23\"]",
+  "preservation_status": "preserved_hidden: Gộp vào dm-55"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-24",
+  "old_title": "Thuế Mỹ với hàng may mặc: Việt Nam so với đối thủ",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Thuế Mỹ với hàng may mặc: Việt Nam so với đối thủ",
+  "period_unit": "thuế bổ sung theo từng lớp, cộng thêm vào thuế MFN · hiện hành = Mục 301 từ 24/07/2026",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-24\"]",
+  "preservation_status": "preserved_hidden: Nội dung ở 05 Chính sách (dm-cs-02)"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-25",
+  "old_title": "Quy tắc xuất xứ",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Quy tắc xuất xứ",
+  "period_unit": "điều kiện để được hưởng thuế ưu đãi hoặc tránh thuế chuyển tải",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-25\"]",
+  "preservation_status": "preserved_hidden: Nội dung ở 05 Chính sách"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-26",
+  "old_title": "Hiệp định thương mại tự do",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Hiệp định thương mại tự do",
+  "period_unit": "tình trạng ưu đãi thuế với dệt may năm 2026",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-26\"]",
+  "preservation_status": "preserved_hidden: Nội dung ở 05 Chính sách (dm-cs-03)"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-35",
+  "old_title": "Kho Mỹ dẫn trước đơn hàng Việt Nam: tồn kho/doanh số (đảo chiều, dịch +6 tháng) và XK dệt may sang Mỹ so cùng ",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Kho Mỹ dẫn trước đơn hàng Việt Nam: tồn kho/doanh số (đảo chiều, dịch +6 tháng) và XK dệt may sang Mỹ so cùng ",
+  "period_unit": "% so cùng kỳ · tồn kho/doanh số đảo chiều = (2,3 − tỷ lệ) × 100, vẽ tại t + 6 tháng · hệ số tương quan ở ⓘ Insight",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-35\"]",
+  "preservation_status": "preserved_hidden: Bỏ khỏi bố cục 08/12/2026 (quan hệ không ổn định) — vẫn trong DOM ẩn"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-15",
+  "old_title": "Chính sách trong nước và yêu cầu xanh EU",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Chính sách trong nước và yêu cầu xanh EU",
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-15\"]",
+  "preservation_status": "preserved_hidden: Sink dm-law-sink (ẩn)"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-16",
+  "old_title": "Phòng vệ thương mại với sợi polyester",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Phòng vệ thương mại với sợi polyester",
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-16\"]",
+  "preservation_status": "preserved_hidden: Sink dm-law-sink (ẩn)"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "dm-18",
+  "old_title": "Lịch thuế quan, ưu đãi và chi phí: mốc sắp tới",
+  "old_route": "(không thuộc pane nào — khung dựng của textile-frame.js)",
+  "old_visibility": "hidden_legacy",
+  "source_files": [],
+  "binding": "giữ nguyên trong DOM ẩn",
+  "existing_series": "Lịch thuế quan, ưu đãi và chi phí: mốc sắp tới",
+  "period_unit": "",
+  "filters": "",
+  "method_ref": "Det-may/BO-CUC-BUC-TRANH-NGANH.md",
+  "new_route": "không đổi (ẩn)",
+  "new_section": "(ẩn có chủ đích, không bật)",
+  "new_question": "",
+  "value_chain_stage": "",
+  "business_driver": "",
+  "related_existing_chart_ids": [],
+  "legacy_anchor": "[data-block-id=\"dm-18\"]",
+  "preservation_status": "preserved_hidden: Sink dm-law-sink (ẩn); nội dung chính ở dm-cs-06"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "kpi-all-1",
+  "old_title": "Kim ngạch xuất khẩu · 2025",
+  "old_route": "?sub=all#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-export.js"
+  ],
+  "binding": "tab-recap/pp-kpis",
+  "existing_series": "Kim ngạch xuất khẩu · 2025 = 39,64 tỷ USD",
+  "period_unit": "năm",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=all#mt2",
+  "new_section": "01 Toàn ngành · dải ô số (+ 2 ô tham chiếu ở Triển vọng 1.1)",
+  "new_question": "",
+  "value_chain_stage": "Quy mô",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-export"
+  ],
+  "legacy_anchor": "#of-mt2-all .pp-kpis",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "kpi-all-2",
+  "old_title": "CAGR 2010–2025",
+  "old_route": "?sub=all#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-export.js"
+  ],
+  "binding": "tab-recap/pp-kpis",
+  "existing_series": "CAGR 2010–2025 = 8,8 %/năm",
+  "period_unit": "năm",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=all#mt2",
+  "new_section": "01 Toàn ngành · dải ô số (+ 2 ô tham chiếu ở Triển vọng 1.1)",
+  "new_question": "",
+  "value_chain_stage": "Quy mô",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-export"
+  ],
+  "legacy_anchor": "#of-mt2-all .pp-kpis",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "kpi-all-3",
+  "old_title": "Xuất khẩu FDI · 2025",
+  "old_route": "?sub=all#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-export.js"
+  ],
+  "binding": "tab-recap/pp-kpis",
+  "existing_series": "Xuất khẩu FDI · 2025 = 24,99 tỷ USD",
+  "period_unit": "năm",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=all#mt2",
+  "new_section": "01 Toàn ngành · dải ô số (+ 2 ô tham chiếu ở Triển vọng 1.1)",
+  "new_question": "",
+  "value_chain_stage": "Quy mô",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-export"
+  ],
+  "legacy_anchor": "#of-mt2-all .pp-kpis",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "kpi-all-4",
+  "old_title": "Xuất khẩu trong nước · 2025",
+  "old_route": "?sub=all#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-export.js"
+  ],
+  "binding": "tab-recap/pp-kpis",
+  "existing_series": "Xuất khẩu trong nước · 2025 = 14,65 tỷ USD",
+  "period_unit": "năm",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=all#mt2",
+  "new_section": "01 Toàn ngành · dải ô số (+ 2 ô tham chiếu ở Triển vọng 1.1)",
+  "new_question": "",
+  "value_chain_stage": "Quy mô",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-export"
+  ],
+  "legacy_anchor": "#of-mt2-all .pp-kpis",
+  "preservation_status": "preserved"
+ },
+ {
+  "sector": "Det-may",
+  "old_id": "kpi-all-5",
+  "old_title": "Tỷ trọng FDI · 2025",
+  "old_route": "?sub=all#mt2",
+  "old_visibility": "visible",
+  "source_files": [
+   "data/textile-export.js"
+  ],
+  "binding": "tab-recap/pp-kpis",
+  "existing_series": "Tỷ trọng FDI · 2025 = 63,0 %",
+  "period_unit": "năm",
+  "filters": "",
+  "method_ref": "",
+  "new_route": "?sub=all#mt2",
+  "new_section": "01 Toàn ngành · dải ô số (+ 2 ô tham chiếu ở Triển vọng 1.1)",
+  "new_question": "",
+  "value_chain_stage": "Quy mô",
+  "business_driver": "demand",
+  "related_existing_chart_ids": [
+   "tx-q-export"
+  ],
+  "legacy_anchor": "#of-mt2-all .pp-kpis",
+  "preservation_status": "preserved"
+ }
+]

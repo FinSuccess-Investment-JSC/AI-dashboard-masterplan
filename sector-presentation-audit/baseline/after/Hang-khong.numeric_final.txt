@@ -1,0 +1,6 @@
+Hang-khong/app/sector-present-config.js (added): so bi xoa=0 them=10 | ordinal xoa=0 them=74
+Hang-khong/app/sector-present-hk.css: css (bo qua)
+Hang-khong/app/sector-present.css: css (bo qua)
+Hang-khong/app/sector-present.js (added): so bi xoa=0 them=56 | ordinal xoa=0 them=0
+Hang-khong/index.html (changed): so bi xoa=0 them=0 | ordinal xoa=0 them=0
+RESULT: PASS

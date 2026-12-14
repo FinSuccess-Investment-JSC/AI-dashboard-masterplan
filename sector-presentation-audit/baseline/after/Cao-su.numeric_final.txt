@@ -1,0 +1,5 @@
+Cao-su/app/sector-present-config.js (added): so bi xoa=0 them=15 | ordinal xoa=0 them=14
+Cao-su/app/sector-present.css: css (bo qua)
+Cao-su/app/sector-present.js (added): so bi xoa=0 them=56 | ordinal xoa=0 them=0
+Cao-su/index.html (changed): so bi xoa=0 them=0 | ordinal xoa=0 them=0
+RESULT: PASS

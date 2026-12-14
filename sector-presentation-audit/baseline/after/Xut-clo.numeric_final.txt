@@ -1,0 +1,6 @@
+Xut-clo/app/sector-present-config.js (added): so bi xoa=0 them=26 | ordinal xoa=0 them=60
+Xut-clo/app/sector-present-prebuild.js (added): so bi xoa=0 them=3 | ordinal xoa=0 them=0
+Xut-clo/app/sector-present.css: css (bo qua)
+Xut-clo/app/sector-present.js (added): so bi xoa=0 them=56 | ordinal xoa=0 them=0
+Xut-clo/index.html (changed): so bi xoa=0 them=0 | ordinal xoa=0 them=0
+RESULT: PASS

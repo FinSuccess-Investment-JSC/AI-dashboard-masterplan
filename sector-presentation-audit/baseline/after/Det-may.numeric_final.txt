@@ -1,0 +1,9 @@
+Det-may/app/sector-present-config.js (added): so bi xoa=0 them=11 | ordinal xoa=0 them=82
+Det-may/app/sector-present.css: css (bo qua)
+Det-may/app/sector-present.js (added): so bi xoa=0 them=56 | ordinal xoa=0 them=0
+Det-may/app/textile-frame.js (changed): so bi xoa=0 them=3 | ordinal xoa=0 them=0
+Det-may/app/textile-overview.css: css (bo qua)
+Det-may/app/textile-policy.css: css (bo qua)
+Det-may/app/textile-present-nav.js (added): so bi xoa=0 them=6 | ordinal xoa=0 them=3
+Det-may/index.html (changed): so bi xoa=0 them=0 | ordinal xoa=0 them=0
+RESULT: PASS
