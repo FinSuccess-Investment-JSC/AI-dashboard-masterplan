@@ -195,8 +195,38 @@ def is_due(item: dict, st: dict, state: dict, now: datetime, sources: dict) -> t
         return (True, 'số liệu nền đổi: ' + ', '.join(changed)) if changed else signal
     slot = last_slot(sched, now)
     if slot and (not done or done < slot):
+        gap = quiet_gap(item, st)
+        if gap and done and now - done < gap - timedelta(hours=20):  # lượt trước không có gì mới: giãn lịch (dung sai giờ chạy), tín hiệu mới vẫn vào ngay
+            return signal
         return True, f'lịch {slot:%d/%m %H:%M}'
     return signal
+
+
+PERIOD_DAYS = {'daily': 1, 'weekly': 7, 'monthly': 30, 'quarterly': 91, 'window': 7}
+QUIET_MAX = 3  # tối đa giãn 2**3 = 8 lần chu kỳ gốc
+
+
+def quiet_gap(item: dict, st: dict) -> timedelta | None:
+    """Mục kiểm xong mà không có gì mới (--done --nochange) liên tiếp n lần → chu kỳ x 2**n (tối đa x8).
+    Tín hiệu watcher, số nền đổi, hay một lần --done có thay đổi sẽ đưa về chu kỳ gốc."""
+    n = min(st.get('quiet', 0), QUIET_MAX)
+    base = PERIOD_DAYS.get(item['schedule'].get('every') or item['schedule'].get('type'))
+    return timedelta(days=base * 2 ** n) if n and base else None
+
+
+def claude_item(item: dict) -> bool:
+    """Mục cho routine Claude. "claude": false = máy (GitLab CI) đã tự làm, không đưa vào hàng chờ."""
+    return item['tier'] in ('B', 'C', 'D') and item.get('claude', True) and item.get('status') not in PARKED
+
+
+def prune(reg: dict, state: dict) -> list[str]:
+    """Bỏ khỏi hàng chờ: mục không còn trong registry, mục tạm dừng, mục máy tự làm."""
+    items = {i['id']: i for i in reg['items']}
+    keep, gone = [], []
+    for q in state['queue']:
+        (keep if q['id'] in items and claude_item(items[q['id']]) else gone).append(q)
+    state['queue'] = keep
+    return [f"🧹 bỏ khỏi hàng chờ {q['id']}" for q in gone]
 
 
 # ---------- watchers ----------
@@ -334,6 +364,7 @@ def run_watchers(reg: dict, state: dict, now: datetime, only: set[str] | None, f
         for item in reg['items']:
             if w['id'] in item.get('watch', []):
                 st = state['items'].setdefault(item['id'], {})
+                st.pop('quiet', None)
                 st['signals'] = (st.get('signals', []) + [{'watcher': w['id'], 'seenAt': ws['lastNew'], 'what': v} for v in new.values()])[-MAX_SIGNALS:]
         lines.append(f"🆕 {w['id']}: {len(new)} mục mới — " + '; '.join(list(new.values())[:3]))
     return lines, alerts
@@ -360,7 +391,7 @@ def enqueue(state: dict, item: dict, reason: str, now: datetime) -> None:
     entry['signals'] = (entry['signals'] + signals)[-MAX_SIGNALS:]
 
 
-def close(state: dict, item_id: str, ok: bool, note: str, now: datetime) -> str:
+def close(state: dict, item_id: str, ok: bool, note: str, now: datetime, nochange: bool = False) -> str:
     st = state['items'].setdefault(item_id, {})
     stamp = now.isoformat(timespec='seconds')
     st['lastAttempt'] = stamp
@@ -369,7 +400,8 @@ def close(state: dict, item_id: str, ok: bool, note: str, now: datetime) -> str:
         st.update(lastSuccess=stamp, lastNote=note)
         for key in ('lastError', 'attempts', 'stuck'):
             st.pop(key, None)
-        return f'✅ {item_id}: {note}'
+        st['quiet'] = st.get('quiet', 0) + 1 if nochange else 0
+        return f'✅ {item_id}: {note}' + (f" (không đổi, giãn lịch lần {st['quiet']})" if nochange else '')
     st['lastError'] = note[:600]
     st['attempts'] = st.get('attempts', 0) + 1
     if st['attempts'] >= STUCK_AFTER:
@@ -411,7 +443,8 @@ def queue_details(reg: dict, state: dict, tiers: set[str] | None = None) -> list
         out.append({**q, **{k: item.get(k) for k in ('where', 'source', 'how', 'gates', 'wiBlocks', 'sources') if item.get(k)},
                     'lastSuccess': st.get('lastSuccess'), 'lastError': st.get('lastError'), 'attempts': st.get('attempts', 0)})
     # Routine order: B -> C -> D, untried before failed (a blocked item must not starve the rest), oldest first.
-    return sorted(out, key=lambda q: ('BCD'.find(q['tier']), q['attempts'], q['since']))
+    first = lambda q: all('lần đầu' in r for r in q.get('reasons') or ['lần đầu'])  # rà soát lần đầu: việc tồn, làm sau việc tới hạn
+    return sorted(out, key=lambda q: ('BCD'.find(q['tier']), q['attempts'], first(q), q['since']))
 
 
 def take_batch(queue: list[dict], n: int) -> list[dict]:
@@ -441,6 +474,8 @@ def main(argv=None) -> int:
     ap.add_argument('--take', type=int, help='with --queue: only the first N units for one routine run (Wi items of one sector = 1 unit)')
     ap.add_argument('--done', metavar='ID', help='close a queue item after a successful update or a check with nothing new')
     ap.add_argument('--fail', metavar='ID', help='record a failed routine attempt; the item stays queued')
+    ap.add_argument('--nochange', action='store_true', help='with --done: checked, nothing new → stretch this item\'s schedule next time')
+    ap.add_argument('--prune', action='store_true', help='drop queue entries no longer for Claude (removed, parked, "claude": false)')
     ap.add_argument('--note', default='', help='what changed / why it failed (shown in the report)')
     ap.add_argument('--notify-file', type=Path, help='append alerts and new-publication lines for scripts/notify.py')
     args = ap.parse_args(argv)
@@ -465,7 +500,7 @@ def main(argv=None) -> int:
         if item_id not in {i['id'] for i in reg['items']}:
             print(f'Unknown item: {item_id}', file=sys.stderr)
             return 2
-        line = close(state, item_id, bool(args.done), args.note or ('cập nhật xong' if args.done else 'lỗi'), now)
+        line = close(state, item_id, bool(args.done), args.note or ('cập nhật xong' if args.done else 'lỗi'), now, args.nochange and bool(args.done))
         lines.append(line)
         item = next(i for i in reg['items'] if i['id'] == item_id)
         if args.done and item['schedule'].get('material'):  # baseline for the next "moved enough?" check
@@ -482,11 +517,10 @@ def main(argv=None) -> int:
             more, warn = a_health(reg, state, now, sources)
             lines += more
             alerts += warn
-        parked = {i['id'] for i in reg['items'] if i.get('status') in PARKED}
-        if args.run and any(q['id'] in parked for q in state['queue']):  # registry decision changed: drop stale entries
-            state['queue'] = [q for q in state['queue'] if q['id'] not in parked]
+        if args.run or args.prune:  # registry decision changed: drop stale entries
+            lines += prune(reg, state)
         for item in reg['items']:
-            if item['tier'] not in ('B', 'C', 'D') or item.get('status') in PARKED or (only and item['id'] not in only):
+            if not claude_item(item) or (only and item['id'] not in only):
                 continue
             st = state['items'].setdefault(item['id'], {})
             due, reason = is_due(item, st, state, now, sources)
@@ -504,7 +538,7 @@ def main(argv=None) -> int:
     for a in alerts:
         print(a, file=sys.stderr)
 
-    write = args.run or args.watch or args.done or args.fail
+    write = args.run or args.watch or args.done or args.fail or args.prune
     after = json.dumps({k: v for k, v in state.items() if k != 'updatedAt'}, sort_keys=True)
     if write and after != before:  # avoid empty commits from the twice-daily job
         state['updatedAt'] = now.isoformat(timespec='seconds')

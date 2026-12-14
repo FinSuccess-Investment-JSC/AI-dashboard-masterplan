@@ -29,7 +29,7 @@ Làm **hết** phần việc của lượt theo đúng thứ tự in ra; không 
 
 Mỗi mục có `where` (trang + card), `source`, `how`, `gates`, `signals` (tài liệu mới watcher thấy), `reasons`.
 
-Thứ tự đã sắp sẵn: B → C → D, mục chưa thử trước mục đã lỗi, mục cũ trước. Mục ngoài phần việc của lượt cứ để trong hàng chờ, không `--fail`.
+Thứ tự đã sắp sẵn: B → C → D, mục chưa thử trước mục đã lỗi, mục tới hạn (lịch, tín hiệu) trước mục "lần đầu rà soát", mục cũ trước. Mục có `"claude": false` trong registry do GitLab CI tự làm, không vào hàng chờ. Mục ngoài phần việc của lượt cứ để trong hàng chờ, không `--fail`.
 
 **B · Wi (Bank).** Không chép tay số Wi. Từ 26/10/2026 mọi ngành được dùng WiMCP (bỏ lệnh cấm ngoài Bank 16/10/2026); các mục `*.public.*` vẫn là nhóm A.
 1. `python3 scripts/wi_ingest.py plan <id mục>` in danh sách lệnh WiMCP cần gọi.
@@ -46,9 +46,9 @@ Thứ tự đã sắp sẵn: B → C → D, mục chưa thử trước mục đ�
 5. Sau ngành cuối của lượt: `python3 scripts/build_sector_public.py` **một lần** (chạy ~8 phút, chạy nền rồi chờ), vì nó dựng lại mọi ngành.
 Nguồn gốc luôn ưu tiên; Wi chỉ lấp chuỗi nguồn gốc không có (`wi_filled` trong bundle). Mục Wi không có contract (vd `port.wi.portwatch`) làm theo trường `how`.
 
-**C · Tài liệu.** Mở tài liệu trong `signals` (hoặc `source`), xác nhận kỳ dữ liệu và đơn vị, rồi sửa số trong `where.page`, đúng card `where.blocks`: mảng dữ liệu của chart trong script cuối trang, bảng dữ liệu, link nguồn bấm được kèm ngày công bố, và ngày "Kiểm tra" ở dòng cadence. Watcher báo nhầm hoặc tài liệu không có số mới → `--done` kèm ghi chú, không sửa trang. Link `news.google.com` là link chuyển hướng: tìm bài gốc bằng WebSearch theo đúng tiêu đề rồi đọc bài gốc. `sbv.gov.vn` chặn máy chủ cloud: tìm văn bản NHNN trên `vanban.chinhphu.vn` hoặc `thuvienphapluat.vn`. Vẫn không truy cập được nguồn (403, chặn mạng) → `--fail` ghi rõ tên miền.
+**C · Tài liệu.** Mở tài liệu trong `signals` (hoặc `source`), xác nhận kỳ dữ liệu và đơn vị, rồi sửa số trong `where.page`, đúng card `where.blocks`: mảng dữ liệu của chart trong script cuối trang, bảng dữ liệu, link nguồn bấm được kèm ngày công bố, và ngày "Kiểm tra" ở dòng cadence. Watcher báo nhầm hoặc tài liệu không có số mới → `--done --nochange` kèm ghi chú, không sửa trang (lịch mục đó tự giãn: tuần → 2 tuần → 4 tuần, tối đa x8; tín hiệu mới đưa về lịch gốc). Link `news.google.com` là link chuyển hướng: tìm bài gốc bằng WebSearch theo đúng tiêu đề rồi đọc bài gốc. `sbv.gov.vn` chặn máy chủ cloud: tìm văn bản NHNN trên `vanban.chinhphu.vn` hoặc `thuvienphapluat.vn`. Vẫn không truy cập được nguồn (403, chặn mạng) → `--fail` ghi rõ tên miền.
 
-**D · Lời bình AI (insight).** Mục D chỉ vào hàng chờ khi số nền đổi vượt ngưỡng (`material` trong registry, vd Brent ±5%, cán cân STEO ±0,5 triệu thùng/ngày); `reasons` ghi số cũ → số mới. Khi `--done`, scheduler tự lưu mốc số để lần sau so. Đọc lại số liệu nền đã đổi. Cập nhật con số và nhận định bị thay đổi, đổi dấu "AI viết dd/mm/yyyy". Không bao giờ sửa phần analyst (`.analyst-input`, `data-update-kind="analyst"`). Kết luận không đổi → chỉ cập nhật số; không có gì đổi → `--done` kèm ghi chú.
+**D · Lời bình AI (insight).** Mục D chỉ vào hàng chờ khi số nền đổi vượt ngưỡng (`material` trong registry, vd Brent ±5%, cán cân STEO ±0,5 triệu thùng/ngày); `reasons` ghi số cũ → số mới. Khi `--done`, scheduler tự lưu mốc số để lần sau so. Đọc lại số liệu nền đã đổi. Cập nhật con số và nhận định bị thay đổi, đổi dấu "AI viết dd/mm/yyyy". Không bao giờ sửa phần analyst (`.analyst-input`, `data-update-kind="analyst"`). Kết luận không đổi → chỉ cập nhật số; không có gì đổi → `--done --nochange` kèm ghi chú.
 
 **Luật chung:** không bịa, không nội suy, thiếu thì để trống và ghi hạn chế; phân biệt kỳ quan sát, ngày công bố, ngày kiểm; nguồn phải là link bấm được; ít chữ, số nổi bật. Không chắc số đúng → `--fail` với lý do, để người dùng xem.
 
@@ -58,7 +58,7 @@ Nguồn gốc luôn ưu tiên; Wi chỉ lấp chuỗi nguồn gốc không có (
 
 1. `python3 -m unittest discover -s tests && node tests/data-math.test.cjs && node tests/financial-comparison.test.cjs`. Test lỗi → hoàn tác thay đổi của mục gây lỗi, `--fail` mục đó.
 2. Cuối lượt, có sửa trang hoặc dữ liệu → `python3 scripts/prepare_release.py --version $(date -u +%Y%m%dT%H%M%SZ)`.
-3. Đóng từng mục: `python3 scripts/update_scheduler.py --done ID --note "<số mới + kỳ>"` hoặc `--fail ID --note "<lý do>"`.
+3. Đóng từng mục: `python3 scripts/update_scheduler.py --done ID --note "<số mới + kỳ>"` (thêm `--nochange` nếu kiểm xong mà không có gì mới) hoặc `--fail ID --note "<lý do>"`.
 4. Ghi đè `updates/routine-notify.txt` (tối đa 10 dòng), dòng đầu: `Lượt <TIERS> dd/mm: xong X/Y, hàng chờ còn Z`, sau đó: mục nào cập nhật số gì cho kỳ nào, Wi sửa số đáng chú ý, mục nào lỗi, và câu "Chưa kiểm giao diện bằng trình duyệt" nếu không có trình duyệt. Push file này sẽ gửi Zalo.
 5. `git add` dữ liệu, trang, `updates/`, `data/raw/wi/_archive/` (không add `data/raw/wi/.inbox/`); commit `Routine: cập nhật <ids>` (kèm dòng Co-Authored-By của Claude); `git pull --rebase --autostash origin main`; `git push origin HEAD:main`. GitLab tự dựng Pages và đẩy bản sao sang GitHub.
 

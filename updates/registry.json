@@ -618,6 +618,7 @@
   {
    "id": "oil.vn-production",
    "tier": "C",
+   "claude": false,
    "title": "Sản lượng khai thác dầu thô, khí Việt Nam",
    "schedule": {
     "type": "watch"
@@ -4449,6 +4450,7 @@
   {
    "id": "construction.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Xây dựng · Tài chính ngành (#mt14): BCTC 17 doanh nghiệp theo bốn mô hình (dân dụng, hạ tầng, BOT, vật liệu)",
    "schedule": {
     "type": "window",
@@ -5071,6 +5073,7 @@
   {
    "id": "power.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Bức tranh ngành › 07 Tài chính ngành: tổng hợp BCTC doanh nghiệp phát điện (lợi nhuận, CAPEX, XDCB, phải thu, dòng tiền, đòn bẩy, ROE/ROIC)",
    "schedule": {
     "type": "window",
@@ -5141,6 +5144,7 @@
   {
    "id": "telecom.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Viễn thông · Bức tranh ngành › 07 Tài chính ngành: BCTC 11 doanh nghiệp niêm yết theo mô hình kinh doanh (FOX, CTR, VGI…)",
    "schedule": {
     "type": "window",
@@ -5214,6 +5218,7 @@
   {
    "id": "oil.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Dầu khí · tab Tài chính ngành: BCTC 12 doanh nghiệp niêm yết theo khâu (thượng nguồn, trung nguồn, hạ nguồn)",
    "schedule": {
     "type": "window",
@@ -5285,6 +5290,7 @@
   {
    "id": "sugar.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Đường · tab Tài chính ngành: BCTC 5 doanh nghiệp niêm yết (SLS, LSS, KTS, SBT, QNS) theo nhóm",
    "schedule": {
     "type": "window",
@@ -5356,6 +5362,7 @@
   {
    "id": "steel.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Thép · tab Tài chính ngành: BCTC 8 doanh nghiệp niêm yết (HPG, POM, TVN, HSG, NKG, VGS, TLH, SMC) theo nhóm",
    "schedule": {
     "type": "window",
@@ -5427,6 +5434,7 @@
   {
    "id": "pharma.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Dược & y tế · tab Tài chính ngành: BCTC 8 doanh nghiệp niêm yết theo nhóm (sản xuất dược, bán lẻ dược, bệnh viện)",
    "schedule": {
     "type": "window",
@@ -5498,6 +5506,7 @@
   {
    "id": "livestock.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Chăn nuôi · tab Tài chính ngành: BCTC 5 doanh nghiệp niêm yết theo nhóm (chuỗi khép kín thức ăn – giống – heo, chăn nuôi – chế biến thịt, chăn nuôi & cây ăn trái)",
    "schedule": {
     "type": "window",
@@ -5569,6 +5578,7 @@
   {
    "id": "retail.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Bán lẻ · tab Tài chính ngành: BCTC doanh nghiệp niêm yết theo nhóm (bán lẻ hiện đại MWG, FRT · phân phối thiết bị DGW, PET · trang sức PNJ · hàng tiêu dùng MSN, KDC)",
    "schedule": {
     "type": "window",
@@ -5616,6 +5626,7 @@
   {
    "id": "seafood.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Cá tra, Tôm · tab Tài chính ngành: BCTC doanh nghiệp niêm yết theo nhóm (cá tra VHC, ANV, IDI · đa ngành ASM · tôm FMC, CMX, MPC)",
    "schedule": {
     "type": "window",
@@ -5663,6 +5674,7 @@
   {
    "id": "beer.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Bia · tab Tài chính ngành: BCTC doanh nghiệp niêm yết theo nhóm (SAB, BHN, SMB, HAD và các công ty bia niêm yết)",
    "schedule": {
     "type": "window",
@@ -5710,6 +5722,7 @@
   {
    "id": "dairy.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Sữa · tab Tài chính ngành: BCTC doanh nghiệp niêm yết theo nhóm (VNM, MCM, IDP, HNM)",
    "schedule": {
     "type": "window",
@@ -5757,6 +5770,7 @@
   {
    "id": "realestate.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "BĐS dân cư · tab Tài chính ngành: BCTC 13 doanh nghiệp niêm yết theo nhóm (VHM, chủ đầu tư nhà ở khác, cho thuê & môi giới)",
    "schedule": {
     "type": "window",
@@ -5830,6 +5844,7 @@
   {
    "id": "plastic.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Nhựa · tab Tài chính ngành: BCTC doanh nghiệp niêm yết theo nhóm (nhựa xây dựng BMP, NTP, DNP, HCD · bao bì AAA, TDP, TPP · kỹ thuật, gia dụng NHH, VTZ · phụ gia, hạt nhựa HII, PLP)",
    "schedule": {
     "type": "window",
@@ -5877,6 +5892,7 @@
   {
    "id": "auto.industry-financials",
    "tier": "C",
+   "claude": false,
    "title": "Ô tô – Xe máy · tab Tài chính ngành: BCTC doanh nghiệp niêm yết theo nhóm (đại lý ô tô HAX, SVC, CTF · sản xuất & lắp ráp TMT · sở hữu vốn liên doanh VEA)",
    "schedule": {
     "type": "window",
@@ -8269,6 +8285,7 @@
   {
    "id": "retail.bizmap",
    "tier": "C",
+   "claude": false,
    "title": "Bán lẻ: mạng lưới cửa hàng chuỗi niêm yết và đối thủ (Bizmap.live, 38 chuỗi, 5 nhóm)",
    "schedule": {
     "type": "weekly",

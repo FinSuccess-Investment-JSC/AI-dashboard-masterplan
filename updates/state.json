@@ -6975,52 +6975,6 @@
    "signals": []
   },
   {
-   "id": "oil.vn-production",
-   "tier": "C",
-   "title": "Sản lượng khai thác dầu thô, khí Việt Nam",
-   "since": "2026-11-03T14:13:04+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "nso.rss",
-     "seenAt": "2026-11-03T14:13:04+07:00",
-     "what": "Infographic tình hình kinh tế – xã hội tháng Mười năm 2026 — https://www.nso.gov.vn/tin-tuc-thong-ke/2026/11/infographic-tinh-hinh-kinh-te-xa-hoi-thang-muoi-nam-2026/"
-    },
-    {
-     "watcher": "nso.rss",
-     "seenAt": "2026-11-03T14:13:04+07:00",
-     "what": "Báo cáo tình hình kinh tế – xã hội tháng Mười và 10 tháng năm 2026 — https://www.nso.gov.vn/bai-top/2026/11/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-va-10-thang-nam-2026/"
-    },
-    {
-     "watcher": "nso.rss",
-     "seenAt": "2026-11-04T23:35:36+07:00",
-     "what": "Một số nét chính tình hình kinh tế – xã hội tháng 10 và 10 tháng năm 2026 — https://www.nso.gov.vn/bai-top/2026/11/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-thang-10-va-10-thang-nam-2026/"
-    },
-    {
-     "watcher": "nso.rss",
-     "seenAt": "2026-12-04T10:34:53+07:00",
-     "what": "Infographic tình hình kinh tế – xã hội tháng Mười Một năm 2026 — https://www.nso.gov.vn/tin-tuc-thong-ke/2026/12/infographic-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-nam-2026/"
-    },
-    {
-     "watcher": "nso.rss",
-     "seenAt": "2026-12-04T10:34:53+07:00",
-     "what": "Báo cáo tình hình kinh tế – xã hội tháng Mười Một và 11 tháng năm 2026 — https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"
-    }
-   ]
-  },
-  {
-   "id": "steel.ai.cycle",
-   "tier": "D",
-   "title": "vị trí chu kỳ ngành thép",
-   "since": "2026-11-04T13:58:58+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
    "id": "oil.ai.cycle",
    "tier": "D",
    "title": "Dầu khí: vị trí trong chu kỳ",
@@ -7130,16 +7084,6 @@
     "lịch 09/11 07:00",
     "lịch 16/11 07:00",
     "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "power.calendar",
-   "tier": "C",
-   "title": "Lịch 12 tháng Điện",
-   "since": "2026-11-05T14:20:04+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
    ],
    "signals": []
   },
@@ -7637,156 +7581,6 @@
    "signals": []
   },
   {
-   "id": "construction.industry-financials",
-   "tier": "C",
-   "title": "Xây dựng · Tài chính ngành (#mt14): BCTC 17 doanh nghiệp theo bốn mô hình (dân dụng, hạ tầng, BOT, vật liệu)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "power.industry-financials",
-   "tier": "C",
-   "title": "Bức tranh ngành › 07 Tài chính ngành: tổng hợp BCTC doanh nghiệp phát điện (lợi nhuận, CAPEX, XDCB, phải thu, dòng tiền, đòn bẩy, ROE/ROIC)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "telecom.industry-financials",
-   "tier": "C",
-   "title": "Viễn thông · Bức tranh ngành › 07 Tài chính ngành: BCTC 11 doanh nghiệp niêm yết theo mô hình kinh doanh (FOX, CTR, VGI…)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "oil.industry-financials",
-   "tier": "C",
-   "title": "Dầu khí · tab Tài chính ngành: BCTC 12 doanh nghiệp niêm yết theo khâu (thượng nguồn, trung nguồn, hạ nguồn)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "sugar.industry-financials",
-   "tier": "C",
-   "title": "Đường · tab Tài chính ngành: BCTC 5 doanh nghiệp niêm yết (SLS, LSS, KTS, SBT, QNS) theo nhóm",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "steel.industry-financials",
-   "tier": "C",
-   "title": "Thép · tab Tài chính ngành: BCTC 8 doanh nghiệp niêm yết (HPG, POM, TVN, HSG, NKG, VGS, TLH, SMC) theo nhóm",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "pharma.industry-financials",
-   "tier": "C",
-   "title": "Dược & y tế · tab Tài chính ngành: BCTC 8 doanh nghiệp niêm yết theo nhóm (sản xuất dược, bán lẻ dược, bệnh viện)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "livestock.industry-financials",
-   "tier": "C",
-   "title": "Chăn nuôi · tab Tài chính ngành: BCTC 5 doanh nghiệp niêm yết theo nhóm (chuỗi khép kín thức ăn – giống – heo, chăn nuôi – chế biến thịt, chăn nuôi & cây ăn trái)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "retail.industry-financials",
-   "tier": "C",
-   "title": "Bán lẻ · tab Tài chính ngành: BCTC doanh nghiệp niêm yết theo nhóm (bán lẻ hiện đại MWG, FRT · phân phối thiết bị DGW, PET · trang sức PNJ · hàng tiêu dùng MSN, KDC)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "seafood.industry-financials",
-   "tier": "C",
-   "title": "Cá tra, Tôm · tab Tài chính ngành: BCTC doanh nghiệp niêm yết theo nhóm (cá tra VHC, ANV, IDI · đa ngành ASM · tôm FMC, CMX, MPC)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "beer.industry-financials",
-   "tier": "C",
-   "title": "Bia · tab Tài chính ngành: BCTC doanh nghiệp niêm yết theo nhóm (SAB, BHN, SMB, HAD và các công ty bia niêm yết)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "dairy.industry-financials",
-   "tier": "C",
-   "title": "Sữa · tab Tài chính ngành: BCTC doanh nghiệp niêm yết theo nhóm (VNM, MCM, IDP, HNM)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "realestate.industry-financials",
-   "tier": "C",
-   "title": "BĐS dân cư · tab Tài chính ngành: BCTC 13 doanh nghiệp niêm yết theo nhóm (VHM, chủ đầu tư nhà ở khác, cho thuê & môi giới)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "plastic.industry-financials",
-   "tier": "C",
-   "title": "Nhựa · tab Tài chính ngành: BCTC doanh nghiệp niêm yết theo nhóm (nhựa xây dựng BMP, NTP, DNP, HCD · bao bì AAA, TDP, TPP · kỹ thuật, gia dụng NHH, VTZ · phụ gia, hạt nhựa HII, PLP)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "auto.industry-financials",
-   "tier": "C",
-   "title": "Ô tô – Xe máy · tab Tài chính ngành: BCTC doanh nghiệp niêm yết theo nhóm (đại lý ô tô HAX, SVC, CTF · sản xuất & lắp ráp TMT · sở hữu vốn liên doanh VEA)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
    "id": "telecom.benchmarks",
    "tier": "C",
    "title": "Viễn thông · so sánh ASEAN: thuê bao di động, băng rộng cố định trên 100 dân, GDP bình quân đầu người",
@@ -7875,16 +7669,6 @@
    "reasons": [
     "lịch 07/12 07:00",
     "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "retail.bizmap",
-   "tier": "C",
-   "title": "Bán lẻ: mạng lưới cửa hàng chuỗi niêm yết và đối thủ (Bizmap.live, 38 chuỗi, 5 nhóm)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
    ],
    "signals": []
   },
@@ -8427,16 +8211,6 @@
    "id": "plastic.customs",
    "tier": "C",
    "title": "Nhựa: xuất nhập khẩu chất dẻo nguyên liệu và sản phẩm từ chất dẻo (Hải quan)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "plastic.policy",
-   "tier": "C",
-   "title": "Nhựa: NĐ 08/2022, NĐ 05/2025 tái chế bao bì, NĐ 199/2025 thuế nhập hạt nhựa, tự vệ PET của Anh",
    "since": "2026-12-01T14:31:54+07:00",
    "reasons": [
     "lần đầu: rà soát số đang hiển thị"
@@ -9455,5 +9229,5 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-14T13:01:48+07:00"
+ "updatedAt": "2026-12-14T16:37:09+07:00"
 }

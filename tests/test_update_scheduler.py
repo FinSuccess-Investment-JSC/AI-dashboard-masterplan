@@ -42,6 +42,32 @@ class ScheduleTests(unittest.TestCase):
         self.assertFalse(us.is_due(item(sched), {'lastSuccess': '2026-10-12T08:05:00+07:00'}, {'items': {}}, now, {})[0])
         self.assertTrue(us.is_due(item(sched), {'lastSuccess': '2026-10-05T08:05:00+07:00'}, {'items': {}}, now, {})[0])
 
+    def test_quiet_items_stretch_their_schedule(self):
+        """Kiểm xong không có gì mới (--done --nochange) → tuần sau bỏ qua, chờ đủ 2 tuần; tín hiệu mới vẫn vào ngay."""
+        sched = {'type': 'weekly', 'day': 'mon', 'at': '07:45'}
+        now = vn('2026-10-12T08:00')
+        last = '2026-10-05T08:05:00+07:00'
+        self.assertFalse(us.is_due(item(sched), {'lastSuccess': last, 'quiet': 1}, {'items': {}}, now, {})[0])
+        self.assertTrue(us.is_due(item(sched), {'lastSuccess': last, 'quiet': 1}, {'items': {}}, vn('2026-10-19T08:00'), {})[0])
+        self.assertTrue(us.is_due(item(sched), {'lastSuccess': last, 'quiet': 1, 'signals': [{'what': 'x'}]}, {'items': {}}, now, {})[0])
+        self.assertFalse(us.is_due(item(sched), {'lastSuccess': '2026-09-01T08:05:00+07:00', 'quiet': 9}, {'items': {}}, now, {})[0])  # tối đa x8 = 56 ngày
+        state = {'items': {}, 'queue': [{'id': 'x'}], 'watchers': {}}
+        us.close(state, 'x', True, 'không có gì mới', now, nochange=True)
+        self.assertEqual(state['items']['x']['quiet'], 1)
+        us.close(state, 'x', True, 'số mới', now)
+        self.assertEqual(state['items']['x']['quiet'], 0)
+
+    def test_prune_drops_items_not_for_claude(self):
+        reg = {'items': [item({'type': 'weekly'}), dict(item({'type': 'weekly'}), id='ci', claude=False)]}
+        state = {'queue': [{'id': 'x'}, {'id': 'ci'}, {'id': 'gone'}]}
+        lines = us.prune(reg, state)
+        self.assertEqual([q['id'] for q in state['queue']], ['x'])
+        self.assertEqual(len(lines), 2)
+
+    def test_take_groups_wi_items_by_sector(self):
+        q = [{'id': 'steel.wi.daily'}, {'id': 'port.policy'}, {'id': 'steel.wi.monthly'}, {'id': 'a.b'}]
+        self.assertEqual([x['id'] for x in us.take_batch(q, 2)], ['steel.wi.daily', 'port.policy', 'steel.wi.monthly'])
+
     def test_watch_item_due_only_with_signal(self):
         done = {'lastSuccess': '2026-10-01T08:00:00+07:00'}
         self.assertFalse(us.is_due(item({'type': 'watch'}), done, {'items': {}}, vn('2026-10-12T08:00'), {})[0])
