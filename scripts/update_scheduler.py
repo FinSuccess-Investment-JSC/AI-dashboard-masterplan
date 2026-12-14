@@ -414,6 +414,20 @@ def queue_details(reg: dict, state: dict, tiers: set[str] | None = None) -> list
     return sorted(out, key=lambda q: ('BCD'.find(q['tier']), q['attempts'], q['since']))
 
 
+def take_batch(queue: list[dict], n: int) -> list[dict]:
+    """Phần việc của một lượt routine: n "đơn vị" đầu hàng chờ. Mục Wi một ngành (<ngành>.wi.*) gộp thành một đơn vị,
+    vì một lượt `wi_delta.py plan <ngành>` làm hết các mục đó. Muốn chạy nhiều hơn: thêm giờ chạy routine, không sửa prompt."""
+    units, out = [], []
+    for q in queue:
+        unit = q['id'].split('.wi.')[0] + '.wi' if '.wi.' in q['id'] else q['id']
+        if unit not in units:
+            if len(units) >= n:
+                continue
+            units.append(unit)
+        out.append(q)
+    return out
+
+
 # ---------- main ----------
 
 def main(argv=None) -> int:
@@ -424,6 +438,7 @@ def main(argv=None) -> int:
     ap.add_argument('--now', help='simulate a time (ISO, Vietnam time)')
     ap.add_argument('--queue', action='store_true', help='print the queue with registry details as JSON')
     ap.add_argument('--tiers', help='with --queue: only these tiers, e.g. B (daily Wi routine) or C,D (weekly routine)')
+    ap.add_argument('--take', type=int, help='with --queue: only the first N units for one routine run (Wi items of one sector = 1 unit)')
     ap.add_argument('--done', metavar='ID', help='close a queue item after a successful update or a check with nothing new')
     ap.add_argument('--fail', metavar='ID', help='record a failed routine attempt; the item stays queued')
     ap.add_argument('--note', default='', help='what changed / why it failed (shown in the report)')
@@ -439,7 +454,11 @@ def main(argv=None) -> int:
     alerts: list[str] = []
 
     if args.queue:
-        print(json.dumps(queue_details(reg, state, set(args.tiers.split(',')) if args.tiers else None), ensure_ascii=False, indent=1))
+        q = queue_details(reg, state, set(args.tiers.split(',')) if args.tiers else None)
+        batch = take_batch(q, args.take) if args.take else q
+        print(json.dumps(batch, ensure_ascii=False, indent=1))
+        if args.take:
+            print(f'Lượt này {len(batch)} mục, hàng chờ còn {len(q) - len(batch)} mục sau lượt.', file=sys.stderr)
         return 0
     if args.done or args.fail:
         item_id = args.done or args.fail

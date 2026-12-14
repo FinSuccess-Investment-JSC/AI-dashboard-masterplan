@@ -4157,7 +4157,7 @@
      "th-42"
     ]
    },
-   "how": "Gọi lại đúng lời gọi trong data/steel-wi-contract.json, đặt to_time = hôm nay, lưu vào data/raw/wi/steel/, rồi python3 scripts/build_steel_wi.py và python3 scripts/build_sector_public.py.",
+   "how": "python3 scripts/wi_delta.py plan steel → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge steel → python3 scripts/build_steel_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -4192,7 +4192,7 @@
      "th-32"
     ]
    },
-   "how": "Gọi lại đúng lời gọi trong data/steel-wi-contract.json, đặt to_time = hôm nay, lưu vào data/raw/wi/steel/, rồi python3 scripts/build_steel_wi.py và python3 scripts/build_sector_public.py.",
+   "how": "python3 scripts/wi_delta.py plan steel → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge steel → python3 scripts/build_steel_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -6578,7 +6578,7 @@
      "bds-05d"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/realestate-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_realestate_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/realestate-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan realestate → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge realestate → python3 scripts/build_realestate_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số",
     "Tháng chưa khép sổ không vẽ",
@@ -6615,7 +6615,7 @@
      "bds-32"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/realestate-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_realestate_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/realestate-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan realestate → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge realestate → python3 scripts/build_realestate_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Lọc sector_l1 = Bất động sản khi dựng",
     "Ghi rõ số dòng bị cắt nếu total_count > returned"
@@ -6660,7 +6660,7 @@
      "dm-37"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/textile-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_textile_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/textile-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan textile → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge textile → python3 scripts/build_textile_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Số tháng mới nhất hợp lý so tháng trước",
     "Không chép tay số"
@@ -6694,7 +6694,7 @@
      "dm-12"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/textile-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_textile_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/textile-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan textile → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge textile → python3 scripts/build_textile_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -6731,7 +6731,7 @@
      "cg-18"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/port-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_port_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/port-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan port → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge port → python3 scripts/build_port_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -6761,7 +6761,7 @@
      "cg-15"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/port-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_port_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/port-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan port → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge port → python3 scripts/build_port_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -6793,7 +6793,7 @@
     "blocks": [],
     "note": "Chuỗi dùng chung: Chăn nuôi và dashboard Nông nghiệp (giá gạo FAO/VFA, tỷ giá, PSD cà phê qua build_agri.py)"
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/agri-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_agri_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/agri-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan agri → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge agri → python3 scripts/build_agri_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -6823,7 +6823,7 @@
     "blocks": [],
     "note": "Chuỗi dùng chung: Chăn nuôi và dashboard Nông nghiệp (giá gạo FAO/VFA, tỷ giá, PSD cà phê qua build_agri.py)"
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/agri-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_agri_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/agri-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan agri → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge agri → python3 scripts/build_agri_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -6857,7 +6857,7 @@
      "ts-14"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/seafood-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_seafood_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/seafood-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan seafood → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge seafood → python3 scripts/build_seafood_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -6889,7 +6889,7 @@
      "ts-20"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/seafood-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_seafood_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/seafood-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan seafood → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge seafood → python3 scripts/build_seafood_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -6919,7 +6919,7 @@
      "cg-13"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/port-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_port_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/port-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan port → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge port → python3 scripts/build_port_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -6948,7 +6948,7 @@
     "blocks": [],
     "note": "Chuỗi dùng chung: Chăn nuôi và dashboard Nông nghiệp (giá gạo FAO/VFA, tỷ giá, PSD cà phê qua build_agri.py)"
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/agri-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_agri_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/agri-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan agri → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge agri → python3 scripts/build_agri_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -6978,7 +6978,7 @@
      "ts-03"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/seafood-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_seafood_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/seafood-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan seafood → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge seafood → python3 scripts/build_seafood_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7012,7 +7012,7 @@
      "vt-30"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/shipping-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_shipping_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/shipping-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan shipping → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge shipping → python3 scripts/build_shipping_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7042,7 +7042,7 @@
      "vt-11"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/shipping-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_shipping_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/shipping-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan shipping → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge shipping → python3 scripts/build_shipping_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7072,7 +7072,7 @@
      "vt-03"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/shipping-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_shipping_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/shipping-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan shipping → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge shipping → python3 scripts/build_shipping_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7110,7 +7110,7 @@
      "xd-41"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/construction-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_construction_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/construction-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan construction → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge construction → python3 scripts/build_construction_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7140,7 +7140,7 @@
      "xd-22"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/construction-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_construction_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/construction-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan construction → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge construction → python3 scripts/build_construction_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7336,7 +7336,7 @@
      "xd-03"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/construction-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_construction_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/construction-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan construction → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge construction → python3 scripts/build_construction_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7373,7 +7373,7 @@
      "bh-31"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/insurance-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_insurance_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/insurance-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan insurance → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge insurance → python3 scripts/build_insurance_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7406,7 +7406,7 @@
      "bh-14"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/insurance-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_insurance_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/insurance-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan insurance → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge insurance → python3 scripts/build_insurance_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7436,7 +7436,7 @@
      "bh-30"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/insurance-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_insurance_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/insurance-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan insurance → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge insurance → python3 scripts/build_insurance_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7466,7 +7466,7 @@
      "bh-03"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/insurance-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_insurance_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/insurance-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan insurance → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge insurance → python3 scripts/build_insurance_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7504,7 +7504,7 @@
      "bl-33"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/retail-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_retail_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/retail-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan retail → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge retail → python3 scripts/build_retail_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7534,7 +7534,7 @@
      "bl-32"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/retail-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_retail_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/retail-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan retail → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge retail → python3 scripts/build_retail_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7564,7 +7564,7 @@
      "bl-03"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/retail-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_retail_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/retail-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan retail → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge retail → python3 scripts/build_retail_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -7600,7 +7600,7 @@
      "duoc-21"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/pharma-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_pharma_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/pharma-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan pharma → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge pharma → python3 scripts/build_pharma_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số",
     "CPI y tế đổi gốc từ T1/2025: không tính YoY qua mốc"
@@ -7631,7 +7631,7 @@
      "duoc-03"
     ]
    },
-   "how": "Gọi lại đúng các lời gọi WiMCP trong data/pharma-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_pharma_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/pharma-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
+   "how": "python3 scripts/wi_delta.py plan pharma → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge pharma → python3 scripts/build_pharma_wi.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số"
    ]
@@ -10613,7 +10613,7 @@
      "xc-52"
     ]
    },
-   "how": "Gọi lại đúng lời gọi trong data/chloralkali-wi-contract.json (to_time = hôm nay), ghi đè monthly/weekly trong data/chloralkali/p4-price.json, rồi python3 scripts/build_chloralkali.py.",
+   "how": "python3 scripts/wi_delta.py plan chloralkali → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge chloralkali → python3 scripts/build_chloralkali.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số",
     "Ngày quan sát mới không lùi so với bản cũ",
@@ -10646,7 +10646,7 @@
      "xc-16"
     ]
    },
-   "how": "Gọi lại đúng lời gọi trong data/chloralkali-wi-contract.json (to_time = hôm nay), ghi đè monthly/weekly trong data/chloralkali/naoh-price.json, rồi python3 scripts/build_chloralkali.py.",
+   "how": "python3 scripts/wi_delta.py plan chloralkali → gọi đúng từng lệnh (hook tự lưu) → python3 scripts/wi_delta.py merge chloralkali → python3 scripts/build_chloralkali.py (chi tiết: updates/ROUTINE.md, mục B · Wi các ngành khác)",
    "gates": [
     "Không chép tay số",
     "Ngày quan sát mới không lùi so với bản cũ",
