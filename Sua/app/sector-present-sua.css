@@ -1,0 +1,4 @@
+/* Sữa · bổ sung trình bày riêng cho lớp sector-present (14/12/2026). Chỉ CSS, không chứa số liệu.
+   Chuyển nguyên văn từ bản chép Sua/app/sector-present.css (để bản chép giữ trùng assets/sector-present.css, như Hàng không dùng sector-present-hk.css).
+   Số kỳ chung (compact-layout) không áp cho Tổng quan: chart vẽ lại có Số kỳ riêng; tránh ghi trạng thái dùng chung làm đổi ô tóm tắt ở Bức tranh ngành. */
+.ov-nav + .cl-tools .cl-period { display: none !important; }
