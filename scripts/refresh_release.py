@@ -69,7 +69,7 @@ def source_states():
 
 
 def notice(before: dict, after: dict, adapters: dict) -> str:
-    """Short message for Zalo: only transitions, so one broken feed alerts once, not every run."""
+    """Short notification message: only transitions, so one broken feed alerts once, not every run."""
     broke = [k for k, v in after.items() if v[1] == 'error' and before.get(k, (None, None))[1] != 'error']
     healed = [k for k, v in after.items() if v[1] != 'error' and before.get(k, (None, None))[1] == 'error']
     quiet = {'company_valuation'}  # moves every trading day: only failures are worth a message
