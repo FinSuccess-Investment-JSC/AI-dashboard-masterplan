@@ -30,12 +30,12 @@ const CFG = {
     // 0.2 chuỗi giá trị (vt-01) và thẻ Chuỗi giá trị 1.1 (.business-models); các khối cũ nằm trong details.of-rest ẩn, không xóa.
     {k: 'map', t: 'Bản đồ ngành', s: 'Toàn cảnh ngành', d: 'Chuỗi giá trị, mô hình khai thác tàu, biến số ngành và đội tàu doanh nghiệp niêm yết.', items: [
       {q: 'Chuỗi giá trị ngành vận tải biển', id: 'vt-ov-chain', main: ['vt-80']},
-      {q: 'Mô hình khai thác tàu', id: 'vt-ov-models', main: ['vt-81']},
+      {q: 'Mô hình khai thác tàu', id: 'vt-ov-models', main: ['vt-81'], num: ''},  // num '': số mục 0.2 do khung app/sector-present-config.js (selector theo phân khúc) giữ; thẻ này nằm trong mục đó
       {q: 'Hệ thống biến số vận tải biển', id: 'vt-ov-drivers', main: ['vt-82']},
       {q: 'Bản đồ đội tàu doanh nghiệp niêm yết', id: 'vt-ov-fleet', main: ['vt-83']},
     ], legal: 'Văn bản pháp lý nào quy định từng khâu?'},  // khung pháp lý (.re-legal-map) do app/sector-legal.js thêm; đang ẩn bằng CSS #vt-ov-legal
     {k: 'outlook', t: 'Triển vọng', s: 'Vị trí chu kỳ · cung tàu mới', d: 'Cước đang ở đâu trong chu kỳ, cung tàu mới vào bao nhiêu.', items: [
-      {q: 'Cước đang ở đâu trong chu kỳ?', id: 'vt-ov-cycle', main: ['vt-02']},
+      {q: 'Cước đang ở đâu trong chu kỳ?', id: 'vt-ov-cycle', main: ['vt-02'], num: ''},  // num '': nhận định AI cũ nằm trong khối "Nhận định lưu trữ"; số 1.1 dành cho mục "Các biến cần theo dõi" (app/sector-present-config.js)
       {q: 'Cung tàu mới vào bao nhiêu, phân khúc nào nhiều nhất?', id: 'vt-ov-orderbook', main: ['vt-25']},
       {q: 'Giá thuê tàu container, hàng rời và giá tàu mới nhất ra sao?', id: 'vt-ov-charter', main: ['vt-62']},
     ]},
@@ -267,7 +267,8 @@ function question(num, it) {
   // Đúng một chart trong .pp-main, một chart phụ trong .pp-sup1, phần còn lại .pp-more (≥2 thẻ: lưới hai cột) như Dien/app/power-picture.js.
   const all = [...(it.main || []), ...(it.sup || []), ...(it.more || [])].map(take).filter(Boolean); if (!all.length) return null;
   const panel = el('section', 'pp-panel pp-q'); if (it.id) panel.id = it.id;
-  panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${num}</span><div><h3>${esc(it.q)}</h3></div></header>`;
+  const shownNum = it.num === undefined ? num : it.num;  // it.num khai riêng (kể cả '') thì thay số tự đếm; qn vẫn đếm để các mục sau giữ số cũ
+  panel.innerHTML = `<header class="pp-ph">${shownNum === '' ? '' : `<span class="pp-num">${shownNum}</span>`}<div><h3>${esc(it.q)}</h3></div></header>`;
   panel.append(group('pp-main', all.slice(0, 1)));
   if (all[1]) panel.append(group('pp-sup1', all.slice(1, 2)));
   const more = all.slice(2); if (more.length) panel.append(group(more.length > 1 ? 'grid two g2 pp-sup pp-more' : 'pp-sup1 pp-more', more));
