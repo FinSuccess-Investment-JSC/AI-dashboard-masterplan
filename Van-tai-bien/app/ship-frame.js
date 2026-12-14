@@ -215,7 +215,7 @@ body[data-frame4] .majorpane .card th{font-weight:600!important}
 body[data-frame4] .majorpane :is(.card td b,.card p b){color:var(--of-t1)!important}
 body[data-frame4] .majorpane .card [style*="font-size:12.5px"]{font-size:14px!important;color:var(--of-t2)!important}
 body[data-frame4] .majorpane .comparison-heading h2{color:#fff!important;background:none!important;box-shadow:none!important}
-:root[data-theme=dark] body[data-frame4] .majorpane{--of-t1:#E8EBFA;--of-t2:#C4C9E2;--of-t3:#9AA1BC}
+:root[data-theme=dark] body[data-frame4] .majorpane{--of-t1:#F3F5FF;--of-t2:#C9CFEA;--of-t3:#A9B1D6}
 /* Lưới thẻ: Tổng quan, Tài chính › 02, mục văn bản Chính sách */
 .of-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.of-body>*{min-width:0;margin:0!important}
 .of-body>.pp-panel{grid-column:1/-1;margin:0!important}.of-body>.of-wide,.of-body>.of-gap,.of-body>details,.of-body>.kpis,.of-body>.research-grid,.of-body>table,.of-body>.tablewrap,.of-body>.of-span{grid-column:1/-1}
@@ -234,8 +234,8 @@ body[data-frame4] .majorpane .comparison-heading h2{color:#fff!important;backgro
 html body .pp-subnav button{flex:0 0 auto;white-space:nowrap;font:500 12.5px/1.2 Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);color:var(--ink2,#3b4256);cursor:pointer}
 html body .pp-subnav button span{color:var(--muted,#7a8399);margin-right:5px;font-variant-numeric:tabular-nums}
 html body .pp-subnav button[aria-selected=true]{background:#E8ECFB;border-color:#2938A8;color:#1D2678;font-weight:700}
-:root[data-theme=dark] body .pp-subnav button{background:#161616;border-color:#2A2A2A;color:#C8CCE0}:root[data-theme=dark] body .pp-subnav button[aria-selected=true]{background:#2938A8;color:#fff}
-:root[data-theme=dark] .of-next{background:#161616;border-color:#2A2A2A;color:#C8CCE0}
+:root[data-theme=dark] body .pp-subnav button{background:#161616;border-color:#2A2A2A;color:#C9CFEA}:root[data-theme=dark] body .pp-subnav button[aria-selected=true]{background:#2938A8;color:#fff}
+:root[data-theme=dark] .of-next{background:#161616;border-color:#2A2A2A;color:#C9CFEA}
 @media (max-width:900px){.of-body,.fr-grid{grid-template-columns:minmax(0,1fr)}}`;
   document.head.append(st);
 }

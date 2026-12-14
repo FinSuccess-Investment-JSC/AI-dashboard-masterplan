@@ -53,7 +53,7 @@
 :root[data-theme=dark] .svc-n,:root[data-theme=dark] .svc-ch{background:#161616;border-color:#2A2A2A}
 :root[data-theme=dark] .svc-t,:root[data-theme=dark] .svc-bl b{color:#F5F5F5}
 :root[data-theme=dark] .svc-s,:root[data-theme=dark] .svc-bl span,:root[data-theme=dark] .svc-ls{color:#A3A3A3}
-:root[data-theme=dark] .svc-tk{background:#1c2244;border-color:#2938A8;color:#dfe4ff}
+:root[data-theme=dark] .svc-tk{background:#1c2244;border-color:#2938A8;color:#C9CFEA}
 :root[data-theme=dark] .svc-ct,:root[data-theme=dark] .svc-bt{background:#222}
 :root[data-theme=dark] .svc-el{stroke:#161616;fill:#FFD45D}
 @media (max-width:1200px){.svc-charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -64,3 +64,13 @@
 .ct-switch .hrc-seg button{border:0;min-height:24px;padding:2px 12px}
 .ct-switch .hrc-seg button[aria-pressed="true"]{background:var(--fs-navy,#1D2678);color:#fff}
 #chHrcSales .ct-canvas{min-height:340px!important}
+
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .svc-leg{color:#A9B1D6}
+html[data-theme="dark"] .svc-leg em{color:#A9B1D6}
+html[data-theme="dark"] .svc-imp{background:#1F1F1F}
+html[data-theme="dark"] .svc-ar{color:#A9B1D6}
+html[data-theme="dark"] .svc-sub{color:#A9B1D6}
+html[data-theme="dark"] .svc-tk-x{color:#A9B1D6;border:1px dashed #2A2A2A}
+html[data-theme="dark"] .svc-ax{border-top:1px solid #2A2A2A;color:#A9B1D6}
+html[data-theme="dark"] .ct-switch .hrc-seg{background:#161616}

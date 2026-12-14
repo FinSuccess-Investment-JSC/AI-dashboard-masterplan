@@ -67,3 +67,8 @@
 :root[data-theme=dark] .fv .fv-tk,:root[data-theme=dark] .fv-nutri span{background:#1c2244}
 :root[data-theme=dark] .fv-pol{background:#121212;border-color:#2A2A2A}:root[data-theme=dark] .fv-pol-k{background:#1a1a1a;border-color:#2A2A2A}:root[data-theme=dark] .fv-pi{border-color:#2A2A2A}
 @media (prefers-reduced-motion:reduce){.fv-node,.fv-ln,.fv-bus path{transition:none}.fv.is-focus .fv-e.on .fv-ln{animation:none!important}}
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .fv-bg2{background:#1F1F1F}
+html[data-theme="dark"] .fv-bg4{background:#1F1F1F}
+html[data-theme="dark"] .fv-tag{color:#A9B1D6;background:#1F1F1F}
+html[data-theme="dark"] .fv-tks em{color:#A9B1D6}

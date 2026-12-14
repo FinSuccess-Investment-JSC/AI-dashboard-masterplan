@@ -169,7 +169,7 @@ function drawCost() {
   [['SAB', 'SAB'], ['BHN', 'BHN'], ['both', 'Cả hai']].forEach(([k, t]) => { const b = make('button', 'pill', t); b.type = 'button'; b.dataset.k = k; b.onclick = () => { mode = k; draw(); }; bar.append(b); });
   host.before(bar);
   function draw() {
-    [...bar.children].forEach(b => { const on = b.dataset.k === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.style.cssText = `border:1px solid ${on ? '#1D2678' : '#c9cfdd'};background:${on ? '#1D2678' : '#fff'};color:${on ? '#fff' : '#3b4256'};border-radius:999px;padding:3px 14px;font:600 12px Inter,sans-serif;cursor:pointer`; });
+    [...bar.children].forEach(b => { const on = b.dataset.k === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const dk = document.documentElement.dataset.theme === 'dark'; b.style.cssText = `border:1px solid ${on ? (dk ? '#2938A8' : '#1D2678') : (dk ? '#2A3360' : '#c9cfdd')};background:${on ? (dk ? '#2938A8' : '#1D2678') : (dk ? '#161616' : '#fff')};color:${on ? '#fff' : (dk ? '#B4BBDD' : '#3b4256')};border-radius:999px;padding:3px 14px;font:600 12px Inter,sans-serif;cursor:pointer`; });
     card.querySelectorAll('.pw-src, .bi-method, .chart-insight, details.dtable').forEach(n => n.remove());
     const tks = mode === 'both' ? ['SAB', 'BHN'] : [mode];
     const ys = mode === 'both' ? yAll.filter(y => yS.includes(y) && yB.includes(y)) : costYears(mode);

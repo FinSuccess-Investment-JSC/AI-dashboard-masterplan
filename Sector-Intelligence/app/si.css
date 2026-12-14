@@ -185,3 +185,5 @@ section.grid.kpis.si-kpis .kpi{background-image:none!important;background-color:
 .si-panel .pp-ph{margin-top:4px}
 .si-recap,.tr-recap.si-kpis{margin:0 0 14px}
 .si-card .pw-src{font-size:11px;line-height:1.4;color:var(--si-mute)}
+/* Dark mode — theo DARK_MODE.md */
+html[data-theme=dark] .si-badge{background:#3A3410;color:#FFD45D}

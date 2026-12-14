@@ -36,7 +36,7 @@
 .shc-kpi{padding:7px 8px;border-radius:8px;background:color-mix(in srgb,var(--card,#fff) 90%,#1D2678 7%)}
 .shc-kpi span{display:block;font-size:11.5px;color:var(--muted,#6b7280)}.shc-kpi b{display:block;font-size:16px;color:var(--shc-out)}.shc-kpi small{font-size:11px;color:var(--muted,#6b7280)}
 .shc-sub{margin:10px 0 4px;font-weight:600;font-size:12.5px}
-:root[data-theme=dark] .shc-kpi b{color:#AFC0FF}
+:root[data-theme=dark] .shc-kpi b{color:#8FB6FF}
 @media (max-width:980px){
  .shc-heads{display:none}
  .shc-grid{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -45,3 +45,9 @@
  .shc-col:nth-child(1)::before{content:"Đầu vào";background:var(--shc-in)}.shc-col:nth-child(3)::before{content:"Quá trình sản xuất";background:var(--shc-pr)}.shc-col:nth-child(5)::before{content:"Đầu ra";background:var(--shc-out)}
 }
 @media (max-width:480px){.shc-mid{grid-template-columns:minmax(0,1fr)}.shc-frozen{max-width:none}.shc-frozen>span{transform:rotate(90deg)}}
+
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .shc-arrow{color:#A9B1D6}
+html[data-theme="dark"] .shc-down,html[data-theme="dark"] .shc-up{color:#A9B1D6}
+html[data-theme="dark"] .shc-bar .shc-bar-o{background:#1F1F1F}
+html[data-theme="dark"] .shc-frozen>span{color:#A9B1D6}

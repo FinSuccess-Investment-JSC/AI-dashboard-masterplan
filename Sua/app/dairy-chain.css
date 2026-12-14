@@ -93,3 +93,20 @@
 :root[data-theme=dark] .dvm-n>rect{fill:var(--card,#141a33)}
 :root[data-theme=dark] .dvm-detail{background:#1b2150}
 @media (prefers-reduced-motion:reduce){.dvm-n,.dvm-e,.dvm-lab,.dvm-seg{transition:none}}
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .dvc-h b{background:#161616}
+html[data-theme="dark"] .dvc-pill rect{stroke:#2A2A2A}
+html[data-theme="dark"] .dvc-pill text{fill:#F3F5FF}
+html[data-theme="dark"] .dvc-pill[data-tip] rect{fill:#1F1F1F}
+html[data-theme="dark"] .dvc-na{background:#1F1F1F}
+html[data-theme="dark"] .dvc-mark em{color:#F3F5FF}
+html[data-theme="dark"] .dvc-yoy.up,html[data-theme="dark"] .dvc-tip .up{color:#4FD69C}
+html[data-theme="dark"] .dvc-yoy.dn,html[data-theme="dark"] .dvc-tip .dn{color:#FF7A8A}
+html[data-theme="dark"] .dvc-ctry u{background:#1F1F1F}
+html[data-theme="dark"] .dvc-prod li{border-top:1px solid #2A2A2A}
+html[data-theme="dark"] .dvc-g{background:#1F1F1F}
+html[data-theme="dark"] .dvc-cp{border-top:1px solid #2A2A2A}
+html[data-theme="dark"] .dvc-tabs button,html[data-theme="dark"] .dvc-sel button{background:#161616}
+html[data-theme="dark"] .dvc-tip{background:#161616;border:1px solid #2A2A2A}
+html[data-theme="dark"] .dvc-tip>b{color:#F3F5FF}
+html[data-theme="dark"] .dvc-tip a{color:#8FB6FF}

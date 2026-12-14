@@ -36,8 +36,8 @@
 .pp-flow-box small{font-weight:400;color:var(--muted,#7a8399)}.pp-arrow{align-self:center;color:#2938A8;font-weight:700}
 .pp-expo tr.pp-hl td{background:#fff4d6!important}.pv-res.pp-hl{stroke:#c98a00;stroke-width:3}
 .pp-part{background:#fff1d6;color:#7a5200;border-radius:4px;padding:0 5px}.pp-moved{opacity:.85}.pp-old{display:none!important}
-:root[data-theme=dark] .pp-panel{background:color-mix(in srgb,var(--card,#141a33) 94%,#6171C5 6%)}:root[data-theme=dark] .pp-expo tr.pp-hl td{background:#3a3214!important}
-:root[data-theme=dark] .pp-lv-A{background:#26306b;color:#dfe4ff}:root[data-theme=dark] .pp-lv-B{background:#4a3b12;color:#ffe3a6}:root[data-theme=dark] .pp-lv-C{background:#4b1d34;color:#ffd0e6}
+:root[data-theme=dark] .pp-panel{background:color-mix(in srgb,var(--card,#161616) 94%,#6171C5 6%)}:root[data-theme=dark] .pp-expo tr.pp-hl td{background:#3a3214!important}
+:root[data-theme=dark] .pp-lv-A{background:#232D5E;color:#C9CFEA}:root[data-theme=dark] .pp-lv-B{background:#3A3410;color:#FFD45D}:root[data-theme=dark] .pp-lv-C{background:#4b1d34;color:#ffd0e6}
 @media (max-width:760px){.pp-pane>.pp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-div-row{grid-template-columns:96px 1fr 60px}.pp-div-row em{grid-column:2/4}.pp-interp dl{grid-template-columns:1fr}.pp-as-row{grid-template-columns:1fr}.pp-panel{padding:12px 10px}}
 .pp-main>.card,.pp-panel>.card{margin-bottom:12px}.pp-sup1{margin-bottom:12px}
 .pp-grp{margin:22px 0 10px;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#7a8399)}
@@ -70,8 +70,8 @@
 .fb-step.now{border-color:#2938A8;box-shadow:0 0 0 1px #2938A8 inset;background:color-mix(in srgb,var(--card,#fff) 94%,#2938A8 6%)}
 @media (max-width:700px){.fb-timeline{grid-template-columns:1fr}.fb-arrow{transform:rotate(90deg);justify-self:center}}
 .fb-src-table td{vertical-align:top}.fb-src-table code{font-size:11.5px}
-:root[data-theme=dark] .fb-co,:root[data-theme=dark] .fb-step{background:#161a24;border-color:#2a2f3d}
-:root[data-theme=dark] .fb-info,:root[data-theme=dark] .fb-co-filter{background:#1d2230}
+:root[data-theme=dark] .fb-co,:root[data-theme=dark] .fb-step{background:#161616;border-color:#2A2A2A}
+:root[data-theme=dark] .fb-info,:root[data-theme=dark] .fb-co-filter{background:#1F1F1F}
 :root[data-theme=dark] .fb-co dd,:root[data-theme=dark] .fb-step .fb-big,:root[data-theme=dark] .fb-co-h b{color:#F3F5FF}
 /* ---------- 02 Chi phí đầu vào theo mô hình sản xuất (fertilizer-cost.js) ---------- */
 .fb-seg-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 14px}
@@ -100,8 +100,8 @@
 .fb-mx-tip{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--soft,#f5f7fc);font-size:12.5px;line-height:1.5;color:var(--ink2,#3b4256);min-height:3em}
 .fb-mx-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:11.5px;color:var(--muted,#7a8399)}
 .fb-mx-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid #e3e7f0}
-:root[data-theme=dark] .fb-seg-nav button,:root[data-theme=dark] .fb-mx .pf-seg{background:#161a24;border-color:#2a2f3d}
-:root[data-theme=dark] .fb-na li,:root[data-theme=dark] .fb-mx-tip{background:#1d2230}
+:root[data-theme=dark] .fb-seg-nav button,:root[data-theme=dark] .fb-mx .pf-seg{background:#161616;border-color:#2A2A2A}
+:root[data-theme=dark] .fb-na li,:root[data-theme=dark] .fb-mx-tip{background:#1F1F1F}
 /* ---------- Tổng quan · bản đồ nhà máy, công suất (fertilizer-map.js) ---------- */
 .fb-map-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 10px;font-size:12.5px;color:var(--ink2,#3b4256)}
 .fb-map-ctl label{min-width:0;max-width:100%}.fb-map-ctl select{max-width:100%;min-width:0;font:600 12px Inter,sans-serif;padding:4px 6px;border:1px solid var(--line,#d6dbe8);border-radius:7px;background:var(--card,#fff);color:inherit;margin-left:4px}
@@ -139,8 +139,8 @@
 .fb-mtx-t td,.fb-mtx-t th{font-size:12px;vertical-align:top}.fb-mtx-t .n{text-align:right;font-variant-numeric:tabular-nums}
 .fb-mtx-g td{background:var(--soft,#f5f7fc)}.fb-mtx-g button{border:0;background:none;font:700 12.5px Inter,sans-serif;color:var(--navy,#1D2678);cursor:pointer;padding:0}
 .fb-tdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-:root[data-theme=dark] .fb-sea{fill:#121725}:root[data-theme=dark] .fb-nb{fill:#1a1f2c;stroke:#2a2f3d}:root[data-theme=dark] .fb-vn{fill:#1f2536;stroke:#6171C5}
-:root[data-theme=dark] .fb-map-side{background:#161a24;border-color:#2a2f3d}:root[data-theme=dark] .fb-plant-l{fill:#F3F5FF;stroke:#121725}
+:root[data-theme=dark] .fb-sea{fill:#161616}:root[data-theme=dark] .fb-nb{fill:#1F1F1F;stroke:#2A2A2A}:root[data-theme=dark] .fb-vn{fill:#1F1F1F;stroke:#6171C5}
+:root[data-theme=dark] .fb-map-side{background:#161616;border-color:#2A2A2A}:root[data-theme=dark] .fb-plant-l{fill:#F3F5FF;stroke:#161616}
 .fb-gaps{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.55;color:var(--ink2,#3b4256)}
 /* 4.4 Bản đồ hệ thống cung cấp khí (app/fertilizer-gasmap.js, Leaflet) */
 .fb-gm-ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:10px 0}
@@ -192,7 +192,7 @@
 .fb-gm-arrow svg{width:10px;height:10px;display:block}
 .fb-gm-tip{font-size:12px}
 @media (max-width:760px){.fb-gm-map{height:560px}.fb-gm-side{position:static;width:auto;max-height:none;margin-top:8px;box-shadow:none}}
-:root[data-theme=dark] .fb-gm-side{background:#161a24;border-color:#2a2f3d}:root[data-theme=dark] .fb-gm-side dd,:root[data-theme=dark] .fb-gm-sup span{color:#e6e9f5}
+:root[data-theme=dark] .fb-gm-side{background:#161616;border-color:#2A2A2A}:root[data-theme=dark] .fb-gm-side dd,:root[data-theme=dark] .fb-gm-sup span{color:#F3F5FF}
 /* Luồng Đầu vào → Sản xuất → Đầu ra (chép Dien/app/power-picture.js, 26/11/2026) */
 .pp-flow{display:flex;align-items:stretch;gap:6px;margin:0 0 16px;flex-wrap:wrap}.pp-flow-s{flex:1 1 170px;display:flex;flex-direction:column;gap:3px;padding:10px 14px;border:1px solid var(--line,#d6dbe8);border-radius:12px;background:var(--card,#fff);color:var(--ink,#1d2333);text-decoration:none}
 .pp-flow-s small{font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#7a8399)}.pp-flow-s b{font-size:14px;line-height:1.3}.pp-flow-s:hover,.pp-flow-s:focus-visible{border-color:#2938A8}
@@ -220,3 +220,36 @@
 @media (max-width:760px){.fb-pc-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* 02/12/2026 · sơ đồ chuỗi giá trị urê, DAP, NPK (app/fertilizer-chains.js) */
 .fb-chain .cf-grid{min-width:860px;column-gap:34px;grid-template-columns:repeat(var(--cf-cols),minmax(118px,1fr))}
+
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .pp-div-res .pp-div-l{color:#FF7A8A}
+html[data-theme="dark"] .pp-arrow{color:#8FB6FF}
+html[data-theme="dark"] .pp-part{background:#3A3410;color:#FFD45D}
+html[data-theme="dark"] .fb-mx-legend i{border:1px solid #2A2A2A}
+html[data-theme="dark"] .fb-isl text{fill:#A9B1D6}
+html[data-theme="dark"] .fb-gm-map{background:#1F1F1F}
+html[data-theme="dark"] .fb-gm-loading{color:#A9B1D6}
+html[data-theme="dark"] .fb-gm-map .leaflet-container,html[data-theme="dark"] .fb-gm-map.leaflet-container{background:#1F1F1F}
+html[data-theme="dark"] .fb-gm-k{color:#A9B1D6}
+html[data-theme="dark"] .fb-gm-x{color:#A9B1D6}
+html[data-theme="dark"] .fb-gm-note{color:#F3F5FF}
+html[data-theme="dark"] .fb-gm-prec{color:#A9B1D6}
+html[data-theme="dark"] .fb-gm-warn{color:#FFD45D}
+html[data-theme="dark"] .fb-gm-legend{color:#F3F5FF}
+html[data-theme="dark"] .fb-gm-lab{color:#F3F5FF}
+html[data-theme="dark"] .fb-gm-lab.fert{color:#4FD69C}
+html[data-theme="dark"] .leaflet-tooltip.fb-gm-basin{color:#8FB6FF}
+html[data-theme="dark"] .fb-gm-seg button{color:#F3F5FF}
+html[data-theme="dark"] .fb-gm-seg button:hover{background:#1F1F1F}
+html[data-theme="dark"] .fb-gm-isl{color:#A9B1D6}
+html[data-theme="dark"] .pp-flow-ar{color:#8FB6FF}
+html[data-theme="dark"] .fb-gm-bn b{color:#F3F5FF}
+html[data-theme="dark"] .fb-gm-bn small{color:#A9B1D6}
+html[data-theme="dark"] .fb-gm-bt em{color:#F3F5FF}
+html[data-theme="dark"] .fb-gm-tbl td small{color:#A9B1D6}
+html[data-theme="dark"] .fb-gm-ins{background:#1F1F1F;color:#F3F5FF}
+html[data-theme="dark"] .fb-pc-kpi>div{background:#1F1F1F}
+html[data-theme="dark"] .fb-pc-kpi small{color:#A9B1D6}
+html[data-theme="dark"] .fb-pc-kpi b{color:#F3F5FF}
+html[data-theme="dark"] .fb-pc-kpi span{color:#A9B1D6}
+html[data-theme="dark"] .fb-pc-kpi em{color:#A9B1D6}

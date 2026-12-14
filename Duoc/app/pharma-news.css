@@ -66,3 +66,28 @@
 }
 #duoc-news .pn-impact { color: var(--pn-navy); font-size: .85rem; font-weight: 600; }
 #duoc-news .pn-widen { margin: .3rem 0 .6rem; border: 1px solid var(--pn-navy); background: #fff; color: var(--pn-navy); border-radius: 999px; padding: .35rem .9rem; font-weight: 700; }
+
+/* Dark mode — theo DARK_MODE.md */
+html[data-theme="dark"] #duoc-news{--pn-navy:#59C5C8;--pn-border:#2A2A2A;--pn-muted:#A9B1D6;color:#F3F5FF}
+html[data-theme="dark"] #duoc-news :is(.pn-featured,.pn-feed,.pn-sidebar-section){background:#161616;border-color:#2A2A2A}
+html[data-theme="dark"] #duoc-news :is(.pn-lead,.pn-detail){background:#1F1F1F}
+html[data-theme="dark"] #duoc-news :is(.pn-controls input,.pn-controls select,.pn-pills button,.pn-widen){background:#1F1F1F;color:#F5F5F5;border-color:#3A3A3A}
+html[data-theme="dark"] #duoc-news .pn-pills button[aria-pressed="true"]{background:#2938A8;border-color:#2938A8;color:#fff}
+html[data-theme="dark"] #duoc-news .pn-dialog{background:#161616;color:#F3F5FF;border-color:#2A2A2A}
+html[data-theme="dark"] #duoc-news .pn-dialog::backdrop{background:rgba(0,0,0,.6)}
+
+/* Dark mode — theo DARK_MODE.md (thành phần dựng bởi JS của ngành) */
+html[data-theme="dark"] .pf-spark polyline{stroke:#8997D6}
+html[data-theme="dark"] .pf-bubble text.l{fill:#F3F5FF}
+html[data-theme="dark"] .pf-bubble line.g{stroke:rgba(169,177,214,.12)}
+html[data-theme="dark"] .dv-g{color:#59C5C8}
+html[data-theme="dark"] .dv-bar.neg{background:#FF7A8A}
+html[data-theme="dark"] .of-ops-i,html[data-theme="dark"] .ol3-num{background:#1F1F1F;border-color:#2A2A2A}
+html[data-theme="dark"] .tx2-bar{background:#1C2553;border-left-color:#6274F0}
+html[data-theme="dark"] .tx2-bar small a{color:#8FB6FF}
+html[data-theme="dark"] .tx2-bar.e10{background:#123B33}
+html[data-theme="dark"] .gt-nowh{color:#FF7A8A}
+html[data-theme="dark"] .gt-dot.next{background:#6274F0}
+html[data-theme="dark"] .of-next{background:transparent;border-color:#2A3360;color:#8FB6FF;box-shadow:none}
+html[data-theme="dark"] .of-next:hover{background:#2938A8;color:#fff}
+html[data-theme="dark"] .ol3-sep{background:#2A3360}

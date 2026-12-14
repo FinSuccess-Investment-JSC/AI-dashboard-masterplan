@@ -150,3 +150,33 @@ span.xf-tk{cursor:default}
   .xf-kpi+.xf-kpi{border-left:0;padding-left:0;border-top:1px solid var(--ln)}
 }
 .xf-sec>.xf-q{margin:0 0 10px;font-size:15px;line-height:1.35}
+
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .xf-seg{background:#1F1F1F}
+html[data-theme="dark"] .xf-seg button[aria-checked=true]{background:#161616;color:#F3F5FF}
+html[data-theme="dark"] .xf-lane:hover{background:#1F1F1F}
+html[data-theme="dark"] .xf-node{background:#161616}
+html[data-theme="dark"] .xf-conn[data-dir=off] line{stroke:#2A2A2A}
+html[data-theme="dark"] .xf-sup-h b{color:#FFD45D}
+html[data-theme="dark"] .xf-sup-ar{color:#FFD45D}
+html[data-theme="dark"] .xf-p-grid h4{color:#59C5C8}
+html[data-theme="dark"] .xf-t{color:#59C5C8}
+html[data-theme="dark"] .xf-chev button{background:#1F1F1F;color:#F3F5FF}
+html[data-theme="dark"] .xf-chev small{color:#A9B1D6}
+html[data-theme="dark"] .xf-tr-b{background:#1F1F1F}
+html[data-theme="dark"] .xf-tr-b em{color:#F3F5FF}
+html[data-theme="dark"] .xf-wc .xf-tr-b em{color:#FF7A8A}
+html[data-theme="dark"] .xf-st-panel h5{color:#F3F5FF}
+html[data-theme="dark"] .xf-bl em,html[data-theme="dark"] .xf-tn em{color:#F3F5FF}
+html[data-theme="dark"] .xf-tn{background:#161616}
+html[data-theme="dark"] .xf-key .xf-tn{color:#F3F5FF}
+html[data-theme="dark"] .xf-cost .xf-tn{background:#1F1F1F;border-color:#2A2A2A;color:#FFD45D}
+html[data-theme="dark"] .xf-cost .xf-tn em{color:#FF7A8A}
+html[data-theme="dark"] .xf-kpi b{color:#F3F5FF}
+html[data-theme="dark"] .xf-kpi em{color:#F3F5FF}
+html[data-theme="dark"] .xf-drivers h5{color:#F3F5FF}
+html[data-theme="dark"] .xf-chips button{background:#161616;color:#F3F5FF}
+html[data-theme="dark"] .xf-chain li{background:#1F1F1F}
+html[data-theme="dark"] .xf-who{color:#F3F5FF}
+html[data-theme="dark"] .xf-cmp td.xf-cur,html[data-theme="dark"] .xf-cmp th.xf-cur{background:#1F1F1F}
+html[data-theme="dark"] .xf-lane{background:#1F1F1F}

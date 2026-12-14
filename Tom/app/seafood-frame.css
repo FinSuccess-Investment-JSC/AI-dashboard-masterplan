@@ -24,7 +24,7 @@
 .sf-note{margin:0;padding:9px 12px;border:1px dashed var(--line,#d6dbe8);border-radius:10px;font-size:12.8px;line-height:1.55;color:var(--ink2,#3b4256)}
 .sf-note b{color:var(--ink,#1d2333)}
 .sf-period{display:inline-block;font:600 10.5px/1.7 Inter,sans-serif;border-radius:4px;padding:0 6px;margin-right:6px;background:#e7ebfb;color:#1D2678;vertical-align:1px}
-:root[data-theme=dark] .sf-period{background:#26306b;color:#dfe4ff}
+:root[data-theme=dark] .sf-period{background:#232D5E;color:#C9CFEA}
 .sf-hidden-legacy{display:none!important}
 .sf-rest>summary,.sf-old>summary{cursor:pointer;font-weight:600;font-size:13px;color:var(--ink2,#3b4256)}
 
@@ -51,9 +51,12 @@
 .sf-tl li{position:relative;display:grid;grid-template-columns:92px 1fr;gap:10px;padding:5px 0 5px 14px;font-size:13px;line-height:1.55}
 .sf-tl li::before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:#2938A8;border:2px solid var(--card,#fff)}
 .sf-tl time{font:600 12px Inter,sans-serif;color:#1D2678;font-variant-numeric:tabular-nums}
-:root[data-theme=dark] .sf-tl time{color:#AFC0FF}
+:root[data-theme=dark] .sf-tl time{color:#8FB6FF}
 .sf-hit,.sf-go{margin:6px 0;font-size:13px;line-height:1.55}.sf-who{font-weight:600}
 @media (max-width:600px){.sf-tl li{grid-template-columns:1fr;gap:0}}
 .sf-next{display:block;margin:8px 0 0 auto;border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);color:#2938A8;border-radius:8px;padding:7px 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
 .sf-next:hover{border-color:#2938A8}
 .sf-pane .research-roadmap>h2{display:none}
+
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .sf-next{color:#8FB6FF}

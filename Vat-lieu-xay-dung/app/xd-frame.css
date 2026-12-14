@@ -34,8 +34,8 @@
 .pp-flow-box small{font-weight:400;color:var(--muted,#7a8399)}.pp-arrow{align-self:center;color:#2938A8;font-weight:700}
 .pp-expo tr.pp-hl td{background:#fff4d6!important}.pv-res.pp-hl{stroke:#c98a00;stroke-width:3}
 .pp-part{background:#fff1d6;color:#7a5200;border-radius:4px;padding:0 5px}.pp-moved{opacity:.85}.pp-old{display:none!important}
-:root[data-theme=dark] .pp-panel{background:color-mix(in srgb,var(--card,#141a33) 94%,#6171C5 6%)}:root[data-theme=dark] .pp-expo tr.pp-hl td{background:#3a3214!important}
-:root[data-theme=dark] .pp-lv-A{background:#26306b;color:#dfe4ff}:root[data-theme=dark] .pp-lv-B{background:#4a3b12;color:#ffe3a6}:root[data-theme=dark] .pp-lv-C{background:#4b1d34;color:#ffd0e6}
+:root[data-theme=dark] .pp-panel{background:color-mix(in srgb,var(--card,#161616) 94%,#6171C5 6%)}:root[data-theme=dark] .pp-expo tr.pp-hl td{background:#3a3214!important}
+:root[data-theme=dark] .pp-lv-A{background:#232D5E;color:#C9CFEA}:root[data-theme=dark] .pp-lv-B{background:#3A3410;color:#FFD45D}:root[data-theme=dark] .pp-lv-C{background:#4b1d34;color:#ffd0e6}
 @media (max-width:760px){.pp-pane .pp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-div-row{grid-template-columns:96px 1fr 60px}.pp-div-row em{grid-column:2/4}.pp-interp dl{grid-template-columns:1fr}.pp-as-row{grid-template-columns:1fr}.pp-panel{padding:12px 10px}}
 
 
@@ -56,8 +56,8 @@
 .pp-kpi .delta.pp-neutral,.kpi .delta.pp-neutral{color:var(--ink2,#3b4256)!important}
 .pp-pane .ct-period label:first-child{display:none}
 @media (max-width:760px){.pp-tcard table,.pp-expo table{min-width:720px}.pp-twocol{grid-template-columns:1fr}.pp-deep dl{grid-template-columns:1fr}.pp-m{min-width:46%}}
-:root[data-theme=dark] .pp-take{background:color-mix(in srgb,var(--card,#141a33) 90%,#6171C5 10%)}
-:root[data-theme=dark] .pp-st-Verified{background:#173d27;color:#bfe8cc}:root[data-theme=dark] .pp-st-Estimated{background:#4a3b12;color:#ffe3a6}:root[data-theme=dark] .pp-st-Scenario{background:#33245c;color:#ddd0ff}:root[data-theme=dark] .pp-st-Insufficient{background:#262c3d;color:#b4bbdd;border-color:#3a4260}:root[data-theme=dark] .pp-st-Stale{background:#4a1f1b;color:#ffc9c2}
+:root[data-theme=dark] .pp-take{background:color-mix(in srgb,var(--card,#161616) 90%,#6171C5 10%)}
+:root[data-theme=dark] .pp-st-Verified{background:#123B33;color:#4FD69C}:root[data-theme=dark] .pp-st-Estimated{background:#3A3410;color:#FFD45D}:root[data-theme=dark] .pp-st-Scenario{background:#33245c;color:#ddd0ff}:root[data-theme=dark] .pp-st-Insufficient{background:#262c3d;color:#b4bbdd;border-color:#3a4260}:root[data-theme=dark] .pp-st-Stale{background:#4a1f1b;color:#ffc9c2}
 
 /* ===== 26/11/2026: cấu trúc theo trang Điện ===== */
 /* Bản tin: phạm vi ngay trên thẻ */
@@ -174,7 +174,7 @@
 .xd-src-fold>summary{cursor:pointer;font-weight:700;color:#1D2678;padding:8px 0}
 .xd-src-fold{margin-top:28px;border-top:1px solid var(--line,#e3e7f0);padding-top:6px}
 @media (max-width:700px){.pp-flow-ar{display:none}.pp-flow-s{flex-basis:100%}.xd-t{font-size:12px}.xd-hide-sm{display:none}}
-:root[data-theme=dark] .xd-grp{background:#262c45;color:#dfe4ff}
+:root[data-theme=dark] .xd-grp{background:#232D5E;color:#C9CFEA}
 
 /* Tài chính ngành: 4 tab loại hình doanh nghiệp (26/11/2026) */
 .xd-mtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 14px;padding:5px;border-radius:12px;background:#eef1fb}
@@ -187,9 +187,63 @@
 .xd-mtab:focus-visible{outline:2px solid #2938A8;outline-offset:1px}
 .pf-chips button i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
 @media (max-width:700px){.xd-mtabs{grid-template-columns:repeat(2,minmax(0,1fr))}.xd-mtab{padding:7px 9px;font-size:12px}.xd-mtab small{display:none}}
-:root[data-theme=dark] .xd-mtabs{background:#262c45}
+:root[data-theme=dark] .xd-mtabs{background:#232D5E}
 
 /* 28/11/2026 khung chuẩn Điện: thẻ không còn chỗ trong câu hỏi giữ ở mục ẩn (không xóa khỏi trang). */
 .of-rest{display:none!important}
 /* Ngày dữ liệu nhiều chuỗi: cho xuống dòng ở màn hình hẹp (sector-frame.css đặt nowrap). */
 @media (max-width:760px){html body .pp-head .pp-asof{white-space:normal}}
+
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .pp-div-res .pp-div-l{color:#FF7A8A}
+html[data-theme="dark"] .pp-arrow{color:#8FB6FF}
+html[data-theme="dark"] .pp-part{background:#3A3410;color:#FFD45D}
+html[data-theme="dark"] #pane-mt1 .kpi-note{color:#A9B1D6}
+html[data-theme="dark"] #pane-mt1 .kpi .kpi-scope{color:#A9B1D6;border-top:1px dashed #2A2A2A}
+html[data-theme="dark"] .kf-ctl button{border:1px solid #2A2A2A;background:#161616;color:#F3F5FF}
+html[data-theme="dark"] .kf-hint{color:#A9B1D6}
+html[data-theme="dark"] .kf-n rect{stroke:#2A2A2A}
+html[data-theme="dark"] .kf-n.picked rect{fill:#1F1F1F}
+html[data-theme="dark"] .kf-detail{border:1px solid #2A2A2A;background:#1F1F1F}
+html[data-theme="dark"] .kf-d-h b{color:#59C5C8}
+html[data-theme="dark"] .kf-d-h span{color:#A9B1D6}
+html[data-theme="dark"] .kf-x{color:#A9B1D6}
+html[data-theme="dark"] .kf-d-g h4{color:#8FB6FF}
+html[data-theme="dark"] .kf-legal{color:#FFD45D}
+html[data-theme="dark"] .ov-mt th:first-child{color:#F3F5FF}
+html[data-theme="dark"] .ov-mh small{color:#A9B1D6}
+html[data-theme="dark"] .kc-mk-ctl button{border:1px solid #2A2A2A;background:#161616;color:#F3F5FF}
+html[data-theme="dark"] .kc-mk-num b{color:#F3F5FF}
+html[data-theme="dark"] .kc-mk-num span{color:#F3F5FF}
+html[data-theme="dark"] .kc-mk-verdict{background:#1F1F1F}
+html[data-theme="dark"] .kc-mk-go{color:#A9B1D6}
+html[data-theme="dark"] .kc-mk-go .kc-link{border:1px solid #2A2A2A;background:#161616}
+html[data-theme="dark"] .kc-mk-go .kc-link small{color:#A9B1D6}
+html[data-theme="dark"] .kc-lad-l{color:#F3F5FF}
+html[data-theme="dark"] .kc-lad-t{background:#1F1F1F}
+html[data-theme="dark"] .kc-lad-v small,html[data-theme="dark"] .kc-lad-d{color:#A9B1D6}
+html[data-theme="dark"] .kc-stg{border:1px solid #2A2A2A}
+html[data-theme="dark"] .kc-stg b{color:#F3F5FF}
+html[data-theme="dark"] .kc-stg small{color:#A9B1D6}
+html[data-theme="dark"] .kc-chip.kc-st-decision{background:#1F1F1F;color:#F3F5FF}
+html[data-theme="dark"] .kc-chip.kc-st-infra{background:#3A3410;color:#FFD45D}
+html[data-theme="dark"] .kc-chip.kc-st-launch{background:#1F1F1F;color:#A9B1D6}
+html[data-theme="dark"] .kc-qv-t{border:1px solid #2A2A2A}
+html[data-theme="dark"] .kc-qv-t b{color:#59C5C8}
+html[data-theme="dark"] .kc-qv-t small{color:#A9B1D6}
+html[data-theme="dark"] .pf-scope{background:#1F1F1F}
+html[data-theme="dark"] #dataBrief .db-scope{color:#A9B1D6;border-top:1px dashed #2A2A2A}
+html[data-theme="dark"] #dataBrief .db-note{color:#A9B1D6}
+html[data-theme="dark"] .pp-flow-ar{color:#8FB6FF}
+html[data-theme="dark"] .xd-st-plan{background:#1F1F1F;color:#F3F5FF;border-color:#2A2A2A}
+html[data-theme="dark"] .xd-st-award{background:#3A3410;color:#FFD45D}
+html[data-theme="dark"] .xd-st-signed{background:#1F1F1F;color:#A9B1D6}
+html[data-theme="dark"] .xd-st-construction{background:#1F1F1F;color:#F3F5FF}
+html[data-theme="dark"] .xd-st-operation{background:#123B33;color:#4FD69C}
+html[data-theme="dark"] .xd-ps-effective{background:#123B33;color:#4FD69C}
+html[data-theme="dark"] .xd-ps-draft{background:#3A3410;color:#FFD45D}
+html[data-theme="dark"] .xd-ps-expired{background:#1F1F1F;color:#A9B1D6}
+html[data-theme="dark"] .xd-tk{color:#F3F5FF}
+html[data-theme="dark"] .xd-def b{color:#F3F5FF}
+html[data-theme="dark"] .xd-go{color:#8FB6FF}
+html[data-theme="dark"] .xd-src-fold>summary{color:#F3F5FF}

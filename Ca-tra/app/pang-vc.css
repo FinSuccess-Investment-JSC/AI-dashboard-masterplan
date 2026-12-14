@@ -2,7 +2,7 @@
    Bảng màu: navy #303B70 · teal #55978E · nuôi trồng #EDF5F2 · xuất khẩu #E4EAF6 · nền #F7F9FC · viền #D8E0EB · chữ #314264 / #78869A. */
 .pvc{--nv:#303B70;--tl:#55978E;--gy:#98A3B6;--farm-bg:#EDF5F2;--exp-bg:#E4EAF6;--bg:#F7F9FC;--bd:#D8E0EB;--tx:#314264;--tx2:#78869A;--card:#fff;
   position:relative;font-size:12.5px;color:var(--tx);margin-top:6px}
-:root[data-theme=dark] .pvc,html[data-theme=dark] .pvc{--nv:#9FB0F0;--tl:#6fb8ad;--gy:#7b8699;--farm-bg:#16231f;--exp-bg:#1a2036;--bg:#141414;--bd:#2c3140;--tx:#E6EAF5;--tx2:#9aa5ba;--card:#181a20}
+:root[data-theme=dark] .pvc,html[data-theme=dark] .pvc{--nv:#9FB0F0;--tl:#6fb8ad;--gy:#7b8699;--farm-bg:#16231f;--exp-bg:#1a2036;--bg:#141414;--bd:#2c3140;--tx:#F3F5FF;--tx2:#9aa5ba;--card:#181a20}
 .pvc *{box-sizing:border-box}
 .pvc-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0!important;padding-bottom:2px}
 .pvc-scroll:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
@@ -109,3 +109,8 @@
 .pvc-tip u{text-decoration:none;font-weight:700;color:#A9DCD2;margin-right:3px}
 .pvc-tip small{color:#b9c3e6;font-size:11px}
 @media (max-width:900px){.pvc-leg .hint{display:none}}
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] .pvc-fish .g{stroke:#2A2A2A}
+:root[data-theme=dark] .pvc-fish .e{fill:#161616}
+:root[data-theme=dark] .pvc-tag.main{border-color:#2A2A2A}
+:root[data-theme=dark] .pvc .pvc-tk{border:1px solid #2A2A2A}
