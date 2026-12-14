@@ -1,0 +1,138 @@
+{
+  "sector": "textile",
+  "label": "Dệt may",
+  "dashboard": "Det-may",
+  "universe": [
+    {
+      "t": "STK",
+      "group": "yarn",
+      "name": "CTCP Sợi Thế Kỷ"
+    },
+    {
+      "t": "ADS",
+      "group": "yarn",
+      "name": "CTCP Damsan"
+    },
+    {
+      "t": "TCM",
+      "group": "garment",
+      "name": "CTCP Dệt may - Đầu tư - Thương mại Thành Công"
+    },
+    {
+      "t": "TNG",
+      "group": "garment",
+      "name": "CTCP Đầu tư và Thương mại TNG"
+    },
+    {
+      "t": "MSH",
+      "group": "garment",
+      "name": "CTCP May Sông Hồng"
+    },
+    {
+      "t": "HTG",
+      "group": "garment",
+      "name": "CTCP Tập đoàn Dệt may Hòa Thọ"
+    },
+    {
+      "t": "VGG",
+      "group": "garment",
+      "name": "CTCP Tổng Công ty Cổ phần May Việt Tiến"
+    },
+    {
+      "t": "GIL",
+      "group": "holding",
+      "name": "CTCP Sản xuất Kinh doanh Xuất nhập khẩu Bình Thạnh"
+    },
+    {
+      "t": "VGT",
+      "group": "holding",
+      "name": "Tập đoàn Dệt may Việt Nam"
+    }
+  ],
+  "group_labels_short": {
+    "yarn": "Sợi & xơ",
+    "garment": "Dệt nhuộm – May",
+    "holding": "Tập đoàn & đa ngành"
+  },
+  "filter_groups": [
+    {
+      "id": "yarn",
+      "label": "Sợi & xơ",
+      "members": [
+        "yarn"
+      ]
+    },
+    {
+      "id": "garment",
+      "label": "Dệt nhuộm – May",
+      "members": [
+        "garment"
+      ]
+    },
+    {
+      "id": "holding",
+      "label": "Tập đoàn & đa ngành",
+      "members": [
+        "holding"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "yarn",
+    "garment",
+    "holding"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  }
+}

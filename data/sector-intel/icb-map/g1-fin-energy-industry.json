@@ -1,0 +1,3558 @@
+{
+ "group": "g1",
+ "source": "Widata (industry_classification ICB cấp 4, stocks)",
+ "retrieved": "2026-12-11",
+ "sectors": {
+  "bank": [
+   {
+    "t": "MBB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "BVB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "STB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "ACB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "SSB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "HDB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "BID",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "TPB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "PGB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "ABB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "BAB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "VCB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "MSB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "NAB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "OCB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "EIB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "VAB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "PCB",
+    "icb4": "8355",
+    "existing": false,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "LPB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "TCB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "KLB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "SGB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "CTG",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "VBB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "NVB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "VIB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "VPB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   },
+   {
+    "t": "SHB",
+    "icb4": "8355",
+    "existing": true,
+    "reason": "Ngân hàng thương mại (ICB 8355)"
+   }
+  ],
+  "securities": [
+   {
+    "t": "TVB",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "VND",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "BVS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "TCX",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "CTS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "IVS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "DSE",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "KAI",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "SHS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "ABW",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "HAC",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "TVS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "ART",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "VPX",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "HCM",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "PHS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "ORS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "BSI",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "VFS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "AAS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "WSS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "APG",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "APS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "AGR",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "DSC",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "BMS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "TCI",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "EVS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "VUA",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "VCK",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "SSI",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "VDS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "VCI",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "UPS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "VIX",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "MBS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "FTS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "CSI",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "LPS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "SBS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "HBS",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "PSI",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   },
+   {
+    "t": "VIG",
+    "icb4": "8777",
+    "existing": true,
+    "reason": "Công ty chứng khoán (tên công ty, ICB 8777)"
+   }
+  ],
+  "insurance": [
+   {
+    "t": "PGI",
+    "icb4": "8532",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   },
+   {
+    "t": "AIC",
+    "icb4": "8532",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   },
+   {
+    "t": "BIC",
+    "icb4": "8532",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   },
+   {
+    "t": "PVI",
+    "icb4": "8532",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   },
+   {
+    "t": "ABI",
+    "icb4": "8532",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   },
+   {
+    "t": "BHI",
+    "icb4": "8532",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   },
+   {
+    "t": "BVH",
+    "icb4": "8532",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   },
+   {
+    "t": "BMI",
+    "icb4": "8532",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   },
+   {
+    "t": "PRE",
+    "icb4": "8532",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   },
+   {
+    "t": "PTI",
+    "icb4": "8536",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   },
+   {
+    "t": "MIG",
+    "icb4": "8536",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   },
+   {
+    "t": "BLI",
+    "icb4": "8536",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   },
+   {
+    "t": "VNR",
+    "icb4": "8538",
+    "existing": true,
+    "reason": "Bảo hiểm/tái bảo hiểm (ICB 853x)"
+   }
+  ],
+  "steel": [
+   {
+    "t": "MEL",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "HSV",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "VLS",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "TLH",
+    "icb4": "1757",
+    "existing": true,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "DTL",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "KMT",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "VGL",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "HMC",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "TVN",
+    "icb4": "1757",
+    "existing": true,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "POM",
+    "icb4": "1757",
+    "existing": true,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "SMC",
+    "icb4": "1757",
+    "existing": true,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "NKG",
+    "icb4": "1757",
+    "existing": true,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "ITQ",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "TTS",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "HSG",
+    "icb4": "1757",
+    "existing": true,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "HPG",
+    "icb4": "1757",
+    "existing": true,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "TDS",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "TIS",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "CBI",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "TNB",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "VCA",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "TNS",
+    "icb4": "1757",
+    "existing": false,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "VGS",
+    "icb4": "1757",
+    "existing": true,
+    "reason": "Thép/kim khí/ống thép (ICB 1757)"
+   },
+   {
+    "t": "HMG",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Kim khí Hà Nội-VNSTEEL (thép), ICB 2353"
+   },
+   {
+    "t": "VDT",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Lưới thép Bình Tây, ICB 2353"
+   },
+   {
+    "t": "GDA",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Tôn Đông Á, ICB 2353"
+   },
+   {
+    "t": "KVC",
+    "icb4": "1755",
+    "existing": false,
+    "reason": "Inox Kim Vĩ (inox/thép không gỉ), ICB 1755"
+   }
+  ],
+  "oil": [
+   {
+    "t": "BSR",
+    "icb4": "0537",
+    "existing": true,
+    "reason": "Lọc hóa dầu / kinh doanh xăng dầu (ICB 0537)"
+   },
+   {
+    "t": "OIL",
+    "icb4": "0537",
+    "existing": true,
+    "reason": "Lọc hóa dầu / kinh doanh xăng dầu (ICB 0537)"
+   },
+   {
+    "t": "PLX",
+    "icb4": "0537",
+    "existing": true,
+    "reason": "Lọc hóa dầu / kinh doanh xăng dầu (ICB 0537)"
+   },
+   {
+    "t": "POB",
+    "icb4": "0537",
+    "existing": false,
+    "reason": "Lọc hóa dầu / kinh doanh xăng dầu (ICB 0537)"
+   },
+   {
+    "t": "PVD",
+    "icb4": "0573",
+    "existing": true,
+    "reason": "Dịch vụ & thiết bị dầu khí (ICB 0573)"
+   },
+   {
+    "t": "PVS",
+    "icb4": "0573",
+    "existing": true,
+    "reason": "Dịch vụ & thiết bị dầu khí (ICB 0573)"
+   },
+   {
+    "t": "PVB",
+    "icb4": "0573",
+    "existing": true,
+    "reason": "Dịch vụ & thiết bị dầu khí (ICB 0573)"
+   },
+   {
+    "t": "PVY",
+    "icb4": "0573",
+    "existing": false,
+    "reason": "Dịch vụ & thiết bị dầu khí (ICB 0573)"
+   },
+   {
+    "t": "POS",
+    "icb4": "0573",
+    "existing": false,
+    "reason": "Dịch vụ & thiết bị dầu khí (ICB 0573)"
+   },
+   {
+    "t": "PSN",
+    "icb4": "0573",
+    "existing": false,
+    "reason": "Dịch vụ & thiết bị dầu khí (ICB 0573)"
+   },
+   {
+    "t": "PVC",
+    "icb4": "0573",
+    "existing": false,
+    "reason": "Hóa chất/dầu nhờn/thương mại dầu khí (ICB 0573)"
+   },
+   {
+    "t": "PVO",
+    "icb4": "0573",
+    "existing": false,
+    "reason": "Hóa chất/dầu nhờn/thương mại dầu khí (ICB 0573)"
+   },
+   {
+    "t": "PTV",
+    "icb4": "0573",
+    "existing": false,
+    "reason": "Hóa chất/dầu nhờn/thương mại dầu khí (ICB 0573)"
+   },
+   {
+    "t": "POV",
+    "icb4": "0573",
+    "existing": false,
+    "reason": "Kinh doanh xăng dầu"
+   },
+   {
+    "t": "PND",
+    "icb4": "0573",
+    "existing": false,
+    "reason": "Kinh doanh xăng dầu"
+   },
+   {
+    "t": "PPY",
+    "icb4": "0573",
+    "existing": false,
+    "reason": "Kinh doanh xăng dầu"
+   },
+   {
+    "t": "HFC",
+    "icb4": "7573",
+    "existing": false,
+    "reason": "Kinh doanh xăng dầu"
+   },
+   {
+    "t": "PEQ",
+    "icb4": "0573",
+    "existing": false,
+    "reason": "Thiết bị xăng dầu Petrolimex (ICB 0573)"
+   },
+   {
+    "t": "GAS",
+    "icb4": "7573",
+    "existing": true,
+    "reason": "Phân phối khí / LPG / CNG / vận tải khí"
+   },
+   {
+    "t": "PGS",
+    "icb4": "7573",
+    "existing": false,
+    "reason": "Phân phối khí / LPG / CNG / vận tải khí"
+   },
+   {
+    "t": "PGD",
+    "icb4": "7573",
+    "existing": false,
+    "reason": "Phân phối khí / LPG / CNG / vận tải khí"
+   },
+   {
+    "t": "PVG",
+    "icb4": "7573",
+    "existing": false,
+    "reason": "Phân phối khí / LPG / CNG / vận tải khí"
+   },
+   {
+    "t": "PGC",
+    "icb4": "7573",
+    "existing": false,
+    "reason": "Phân phối khí / LPG / CNG / vận tải khí"
+   },
+   {
+    "t": "CNG",
+    "icb4": "7573",
+    "existing": true,
+    "reason": "Phân phối khí / LPG / CNG / vận tải khí"
+   },
+   {
+    "t": "MTG",
+    "icb4": "7573",
+    "existing": false,
+    "reason": "Phân phối khí / LPG / CNG / vận tải khí"
+   },
+   {
+    "t": "PCG",
+    "icb4": "0573",
+    "existing": false,
+    "reason": "Phân phối khí / LPG / CNG / vận tải khí"
+   },
+   {
+    "t": "ASP",
+    "icb4": "7573",
+    "existing": false,
+    "reason": "Phân phối khí / LPG / CNG / vận tải khí"
+   },
+   {
+    "t": "GSP",
+    "icb4": "7573",
+    "existing": false,
+    "reason": "Phân phối khí / LPG / CNG / vận tải khí"
+   },
+   {
+    "t": "PLC",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Hóa dầu Petrolimex (dầu nhờn, nhựa đường); giữ theo rổ cũ, ICB 1357"
+   },
+   {
+    "t": "PVT",
+    "icb4": "2773",
+    "existing": true,
+    "reason": "Giữ theo rổ cũ (ICB khác)"
+   },
+   {
+    "t": "PVP",
+    "icb4": "2773",
+    "existing": true,
+    "reason": "Giữ theo rổ cũ (ICB khác)"
+   },
+   {
+    "t": "PET",
+    "icb4": "5379",
+    "existing": true,
+    "reason": "Giữ theo rổ cũ (ICB khác)"
+   }
+  ],
+  "power": [
+   {
+    "t": "BSA",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "BGE",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "SBA",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "ISH",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "QTP",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "SBH",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "NT2",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "KHP",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "VPD",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "NTH",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "HND",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "XMP",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "EIC",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "NED",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "VSH",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "HJS",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "TBC",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "TMP",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "QPH",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "DRL",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "SP2",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "PGV",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "SHP",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "SVH",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "HPD",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "TDB",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "GEG",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "CHP",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "PIC",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "BHA",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "DTK",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "VCP",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "TTE",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "POW",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "DNH",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "HNA",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "GSM",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "PPC",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "NBP",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "BTP",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "AVC",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "TTA",
+    "icb4": "7535",
+    "existing": true,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "SJD",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "SEB",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "S4A",
+    "icb4": "7537",
+    "existing": false,
+    "reason": "Sản xuất/phân phối điện (ICB 7535/7537)"
+   },
+   {
+    "t": "GHC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Thủy điện/điện (tên công ty; PC1 giữ theo rổ cũ), ICB 2357"
+   },
+   {
+    "t": "ND2",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Thủy điện/điện (tên công ty; PC1 giữ theo rổ cũ), ICB 2357"
+   },
+   {
+    "t": "PC1",
+    "icb4": "2357",
+    "existing": true,
+    "reason": "Thủy điện/điện (tên công ty; PC1 giữ theo rổ cũ), ICB 2357"
+   },
+   {
+    "t": "REE",
+    "icb4": "7575",
+    "existing": true,
+    "reason": "Giữ theo rổ cũ (ICB khác)"
+   },
+   {
+    "t": "HDG",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "Giữ theo rổ cũ (ICB khác)"
+   },
+   {
+    "t": "TV2",
+    "icb4": "2791",
+    "existing": true,
+    "reason": "Giữ theo rổ cũ (ICB khác)"
+   },
+   {
+    "t": "GEX",
+    "icb4": "2733",
+    "existing": true,
+    "reason": "Giữ theo rổ cũ (ICB khác)"
+   }
+  ],
+  "construction": [
+   {
+    "t": "QCC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "TCK",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "TTL",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CH5",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "ACS",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LLM",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LIC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HTN",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SCG",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "TV3",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "BCE",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VCT",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "PVX",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "DID",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HCI",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SD5",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HBC",
+    "icb4": "2357",
+    "existing": true,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "MEC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "TV4",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VC6",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "C4G",
+    "icb4": "2357",
+    "existing": true,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HEC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SJG",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "TL4",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "ICC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "TA9",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "TA6",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "V21",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "IME",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VE3",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "MCO",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SDT",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VNE",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "QTC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "H11",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SCI",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CDR",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "GH3",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LQN",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "DPG",
+    "icb4": "2357",
+    "existing": true,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "PVH",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HC3",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "GTS",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HEJ",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "PCC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "QNT",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SD4",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "PVV",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LM7",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SD9",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HAS",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "ICG",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VC1",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "G36",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "BOT",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HMS",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "TVH",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "NAC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HFB",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "L12",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "XDH",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LMI",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CC1",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "L35",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CX8",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "DC2",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "S55",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SD7",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SJE",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CID",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SDD",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VE1",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SD8",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CI5",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "L14",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "NDX",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "TCD",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "ICN",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "XLV",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "TS3",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VCC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "PXS",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "UDC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "L18",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LO5",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "DGT",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VC2",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SD6",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SC5",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LCG",
+    "icb4": "2357",
+    "existing": true,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "L61",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VE9",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CT3",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LHC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "PTD",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "C69",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HUB",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VGV",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HAN",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "TSA",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "L43",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "PXT",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CT6",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HU1",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LM3",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VMC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "L62",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CDC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VC9",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "PHC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "V12",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VE4",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HU4",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CIP",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "RCC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CCV",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "DCF",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "S72",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VVN",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LG9",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "PXI",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "PXM",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SD3",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "L10",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LUT",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LGC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "S12",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "HUT",
+    "icb4": "2357",
+    "existing": true,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "C92",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CTD",
+    "icb4": "2357",
+    "existing": true,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "FCN",
+    "icb4": "2357",
+    "existing": true,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "PEN",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "CDO",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "DC1",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "USC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "NO1",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "LIG",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "TVG",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SDC",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "S99",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "SD2",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "S74",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "Xây dựng/xây lắp/lắp máy/tư vấn xây dựng (ICB 2357)"
+   },
+   {
+    "t": "VCG",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "Giữ theo rổ cũ (ICB khác)"
+   },
+   {
+    "t": "HHV",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "Giữ theo rổ cũ (ICB khác)"
+   },
+   {
+    "t": "CII",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "Giữ theo rổ cũ (ICB khác)"
+   }
+  ],
+  "materials": [
+   {
+    "t": "TXM",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "DHA",
+    "icb4": "2353",
+    "existing": true,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "SDN",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "VHL",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "ACE",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "HDA",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "BTS",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "BCC",
+    "icb4": "2353",
+    "existing": true,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "HT1",
+    "icb4": "2353",
+    "existing": true,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "PTE",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "SDY",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "CQT",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "CLH",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "HOM",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "SCJ",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "VCX",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "CCM",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "TMX",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "HSP",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "ADP",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "CGV",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "DSG",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "GND",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "GMX",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "DCR",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "TTC",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "MCC",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "HLY",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "NHC",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "TCR",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "TRT",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "TVA",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "VIT",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "DXV",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "YBC",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "LBM",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "VXB",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "VLB",
+    "icb4": "2353",
+    "existing": true,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "DCT",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "HCC",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "PCM",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "FIC",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "BTD",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "BT6",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "DND",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "BDT",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "MVC",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "QNC",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "VCS",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "HMR",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "NNC",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "DVG",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "KSB",
+    "icb4": "1775",
+    "existing": true,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "FCM",
+    "icb4": "1775",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "DTC",
+    "icb4": "7535",
+    "existing": false,
+    "reason": "Viglacera Đông Triều (gạch), ICB 7535"
+   },
+   {
+    "t": "HPP",
+    "icb4": "1357",
+    "existing": false,
+    "reason": "Xi măng/đá/gạch/kính/sơn/bê tông/VLXD"
+   },
+   {
+    "t": "VGC",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "Viglacera (VLXD), giữ theo rổ cũ, ICB 8633"
+   }
+  ],
+  "plastic": [
+   {
+    "t": "BMP",
+    "icb4": "2353",
+    "existing": true,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "NTP",
+    "icb4": "2353",
+    "existing": true,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "NSG",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "DPC",
+    "icb4": "2353",
+    "existing": false,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "AAA",
+    "icb4": "2723",
+    "existing": true,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "ECO",
+    "icb4": "2723",
+    "existing": false,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "BQP",
+    "icb4": "2723",
+    "existing": false,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "VBC",
+    "icb4": "2723",
+    "existing": false,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "TPC",
+    "icb4": "2723",
+    "existing": false,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "NHH",
+    "icb4": "1353",
+    "existing": true,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "VNP",
+    "icb4": "1353",
+    "existing": false,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "HNP",
+    "icb4": "1353",
+    "existing": false,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "PLP",
+    "icb4": "1775",
+    "existing": true,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "HII",
+    "icb4": "1775",
+    "existing": true,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "TDP",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "TPP",
+    "icb4": "2723",
+    "existing": true,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "DNP",
+    "icb4": "2353",
+    "existing": true,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "HCD",
+    "icb4": "2353",
+    "existing": true,
+    "reason": "Nhựa/ống nhựa/hạt nhựa"
+   },
+   {
+    "t": "VTZ",
+    "icb4": "3767",
+    "existing": true,
+    "reason": "Nhựa Việt Thành, giữ theo rổ cũ, ICB 3767"
+   },
+   {
+    "t": "HBD",
+    "icb4": "2723",
+    "existing": false,
+    "reason": "Bao bì PP (nhựa)"
+   },
+   {
+    "t": "HPB",
+    "icb4": "2723",
+    "existing": false,
+    "reason": "Bao bì PP (nhựa)"
+   }
+  ],
+  "chloralkali": [
+   {
+    "t": "CSV",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Hóa chất cơ bản/hóa chất"
+   },
+   {
+    "t": "HVT",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Hóa chất cơ bản/hóa chất"
+   },
+   {
+    "t": "DGC",
+    "icb4": "1353",
+    "existing": true,
+    "reason": "Hóa chất cơ bản/hóa chất"
+   },
+   {
+    "t": "HPH",
+    "icb4": "1353",
+    "existing": false,
+    "reason": "Hóa chất cơ bản/hóa chất"
+   },
+   {
+    "t": "HMD",
+    "icb4": "1357",
+    "existing": false,
+    "reason": "Hóa chất cơ bản/hóa chất"
+   }
+  ],
+  "fertilizer": [
+   {
+    "t": "DPM",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "DCM",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "DHB",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "DDV",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "LAS",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "VAF",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "NFC",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "BFC",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "SFG",
+    "icb4": "1357",
+    "existing": true,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "AVG",
+    "icb4": "1357",
+    "existing": false,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "PSW",
+    "icb4": "1357",
+    "existing": false,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "PSE",
+    "icb4": "1357",
+    "existing": false,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "PMB",
+    "icb4": "1357",
+    "existing": false,
+    "reason": "Phân bón"
+   },
+   {
+    "t": "PCE",
+    "icb4": "1357",
+    "existing": false,
+    "reason": "Phân bón"
+   }
+  ]
+ },
+ "skipped": [
+  {
+   "t": "BCA",
+   "icb4": "1757",
+   "reason": "Tên công ty không đủ rõ là thép dù ICB 1757"
+  },
+  {
+   "t": "HLA",
+   "icb4": "1757",
+   "reason": "Tên công ty không đủ rõ là thép dù ICB 1757"
+  },
+  {
+   "t": "KKC",
+   "icb4": "1757",
+   "reason": "Tên công ty không đủ rõ là thép dù ICB 1757"
+  },
+  {
+   "t": "CLI",
+   "icb4": "1755",
+   "reason": "ICB 1755/1753 không phải thép/ống thép/tôn (cơ khí, kim loại màu, nhôm...)"
+  },
+  {
+   "t": "CKA",
+   "icb4": "1755",
+   "reason": "ICB 1755/1753 không phải thép/ống thép/tôn (cơ khí, kim loại màu, nhôm...)"
+  },
+  {
+   "t": "CKD",
+   "icb4": "1755",
+   "reason": "ICB 1755/1753 không phải thép/ống thép/tôn (cơ khí, kim loại màu, nhôm...)"
+  },
+  {
+   "t": "TNI",
+   "icb4": "1755",
+   "reason": "ICB 1755/1753 không phải thép/ống thép/tôn (cơ khí, kim loại màu, nhôm...)"
+  },
+  {
+   "t": "KCB",
+   "icb4": "1755",
+   "reason": "ICB 1755/1753 không phải thép/ống thép/tôn (cơ khí, kim loại màu, nhôm...)"
+  },
+  {
+   "t": "TMG",
+   "icb4": "1755",
+   "reason": "ICB 1755/1753 không phải thép/ống thép/tôn (cơ khí, kim loại màu, nhôm...)"
+  },
+  {
+   "t": "TKU",
+   "icb4": "1753",
+   "reason": "ICB 1755/1753 không phải thép/ống thép/tôn (cơ khí, kim loại màu, nhôm...)"
+  },
+  {
+   "t": "NSH",
+   "icb4": "1753",
+   "reason": "ICB 1755/1753 không phải thép/ống thép/tôn (cơ khí, kim loại màu, nhôm...)"
+  },
+  {
+   "t": "QHD",
+   "icb4": "2353",
+   "reason": "Que hàn / kết cấu thép: không rõ thuộc thép, bỏ"
+  },
+  {
+   "t": "SSM",
+   "icb4": "2353",
+   "reason": "Que hàn / kết cấu thép: không rõ thuộc thép, bỏ"
+  },
+  {
+   "t": "PAT",
+   "icb4": "0533",
+   "reason": "ICB 0533 nhưng là phốt pho/apatit, không phải dầu khí; không chắc thuộc phân bón"
+  },
+  {
+   "t": "PTX",
+   "icb4": "0537",
+   "reason": "Xăng dầu (0537) nhưng hoạt động chính vận tải/đầu tư/thương mại tổng hợp, không rõ"
+  },
+  {
+   "t": "TDG",
+   "icb4": "0537",
+   "reason": "Xăng dầu (0537) nhưng hoạt động chính vận tải/đầu tư/thương mại tổng hợp, không rõ"
+  },
+  {
+   "t": "TLP",
+   "icb4": "0537",
+   "reason": "Xăng dầu (0537) nhưng hoạt động chính vận tải/đầu tư/thương mại tổng hợp, không rõ"
+  },
+  {
+   "t": "MTS",
+   "icb4": "0573",
+   "reason": "Vật tư TKV / tư vấn xây dựng Petrolimex, không phải dầu khí"
+  },
+  {
+   "t": "PLE",
+   "icb4": "0573",
+   "reason": "Vật tư TKV / tư vấn xây dựng Petrolimex, không phải dầu khí"
+  },
+  {
+   "t": "PEG",
+   "icb4": "7573",
+   "reason": "ICB 7573 nhưng tên không rõ hoạt động khí/xăng dầu"
+  },
+  {
+   "t": "PMG",
+   "icb4": "7573",
+   "reason": "ICB 7573 nhưng tên không rõ hoạt động khí/xăng dầu"
+  },
+  {
+   "t": "PPT",
+   "icb4": "7573",
+   "reason": "ICB 7573 nhưng tên không rõ hoạt động khí/xăng dầu"
+  },
+  {
+   "t": "VMG",
+   "icb4": "7573",
+   "reason": "ICB 7573 nhưng tên không rõ hoạt động khí/xăng dầu"
+  },
+  {
+   "t": "DVC",
+   "icb4": "7573",
+   "reason": "ICB 7573 nhưng tên không rõ hoạt động khí/xăng dầu"
+  },
+  {
+   "t": "CHS",
+   "icb4": "7535",
+   "reason": "ICB 7535 nhưng không rõ là điện (gạch/chiếu sáng/điện nước/xây điện/khác)"
+  },
+  {
+   "t": "DNA",
+   "icb4": "7535",
+   "reason": "ICB 7535 nhưng không rõ là điện (gạch/chiếu sáng/điện nước/xây điện/khác)"
+  },
+  {
+   "t": "E12",
+   "icb4": "7535",
+   "reason": "ICB 7535 nhưng không rõ là điện (gạch/chiếu sáng/điện nước/xây điện/khác)"
+  },
+  {
+   "t": "VMK",
+   "icb4": "7535",
+   "reason": "ICB 7535 nhưng không rõ là điện (gạch/chiếu sáng/điện nước/xây điện/khác)"
+  },
+  {
+   "t": "SBM",
+   "icb4": "7535",
+   "reason": "ICB 7535 nhưng không rõ là điện (gạch/chiếu sáng/điện nước/xây điện/khác)"
+  },
+  {
+   "t": "HID",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "EME",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "HTE",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "MBG",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "PHH",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "TV6",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "VHD",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "PTC",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "CMC",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "VPC",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "ANI",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "DSH",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "DFF",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "BMK",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "CNT",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "VES",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "HLD",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "MST",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "TGG",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "MCG",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "SDK",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "MDG",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "SHN",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "VRG",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "VIW",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "VWS",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "VSI",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "BTU",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "FSO",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "TDF",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "TBR",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "DTD",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "VHH",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "NHA",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "UIC",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "SVN",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "SJM",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "AAV",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "GDH",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "VC3",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "VC7",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "DC4",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "CVN",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "CTI",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "HTI",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "IJC",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "PSB",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "GMH",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "PQN",
+   "icb4": "2357",
+   "reason": "ICB 2357 nhưng tên là BĐS/cơ khí/tiện ích/khác, không chắc xây dựng"
+  },
+  {
+   "t": "CTX",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "TLD",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "KSF",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "PDB",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "EVG",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "GEL",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "DDB",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "ACC",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "SBV",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "THG",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "PTB",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "HU3",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "KPF",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "L63",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "DAC",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "PXA",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "HC1",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "NXT",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "FBC",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "GMA",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "PCH",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "PTL",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "L40",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "AMS",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "ICI",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "SDP",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "DNC",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "CDG",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "MES",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "XMC",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "HFX",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "BTN",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "MIE",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "THD",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "APL",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "GKM",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "TAB",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "TDC",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "SCL",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "C47",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "UDJ",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "C32",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "VTV",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "NAV",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "CVT",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "KDM",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "VW3",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "L45",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "TTB",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "RYG",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "BVG",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "ALV",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "SCC",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "DIC",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "HAM",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "VTA",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "XMD",
+   "icb4": "2353",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "CMI",
+   "icb4": "1775",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "ACM",
+   "icb4": "1775",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "VIM",
+   "icb4": "1775",
+   "reason": "ICB 2353/1775 nhưng tên không rõ là VLXD (BĐS/xây dựng/cơ khí/khác)"
+  },
+  {
+   "t": "BBH",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "TKA",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "SDG",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "PBT",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "MCP",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "PMP",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "BPC",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "BXH",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "PBP",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "STP",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "BTG",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "BBS",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "SFN",
+   "icb4": "2723",
+   "reason": "Bao bì nhưng tên không nêu rõ nhựa"
+  },
+  {
+   "t": "PGN",
+   "icb4": "1353",
+   "reason": "Phụ gia nhựa/Holdings/khác, không chắc nhựa"
+  },
+  {
+   "t": "APH",
+   "icb4": "1353",
+   "reason": "Phụ gia nhựa/Holdings/khác, không chắc nhựa"
+  },
+  {
+   "t": "DTT",
+   "icb4": "1357",
+   "reason": "Phụ gia nhựa/Holdings/khác, không chắc nhựa"
+  },
+  {
+   "t": "SIV",
+   "icb4": "1357",
+   "reason": "Hóa chất tiêu dùng/khí công nghiệp/phụ gia/khác, không chắc"
+  },
+  {
+   "t": "SVG",
+   "icb4": "1357",
+   "reason": "Hóa chất tiêu dùng/khí công nghiệp/phụ gia/khác, không chắc"
+  },
+  {
+   "t": "APP",
+   "icb4": "1357",
+   "reason": "Hóa chất tiêu dùng/khí công nghiệp/phụ gia/khác, không chắc"
+  },
+  {
+   "t": "XPH",
+   "icb4": "1357",
+   "reason": "Hóa chất tiêu dùng/khí công nghiệp/phụ gia/khác, không chắc"
+  },
+  {
+   "t": "ADS",
+   "icb4": "1353",
+   "reason": "Hóa chất tiêu dùng/khí công nghiệp/phụ gia/khác, không chắc"
+  },
+  {
+   "t": "CET",
+   "icb4": "1357",
+   "reason": "Hóa chất tiêu dùng/khí công nghiệp/phụ gia/khác, không chắc"
+  },
+  {
+   "t": "YBM",
+   "icb4": "1357",
+   "reason": "Hóa chất tiêu dùng/khí công nghiệp/phụ gia/khác, không chắc"
+  },
+  {
+   "t": "ABS",
+   "icb4": "1357",
+   "reason": "Hóa chất tiêu dùng/khí công nghiệp/phụ gia/khác, không chắc"
+  },
+  {
+   "t": "QBS",
+   "icb4": "1357",
+   "reason": "Hóa chất tiêu dùng/khí công nghiệp/phụ gia/khác, không chắc"
+  },
+  {
+   "t": "APC",
+   "icb4": "1357",
+   "reason": "Hóa chất tiêu dùng/khí công nghiệp/phụ gia/khác, không chắc"
+  },
+  {
+   "t": "VFG",
+   "icb4": "1357",
+   "reason": "Hóa chất tiêu dùng/khí công nghiệp/phụ gia/khác, không chắc"
+  },
+  {
+   "t": "CPC",
+   "icb4": "1357",
+   "reason": "Thuốc BVTV/sát trùng, không thuộc phân bón/hóa chất cơ bản"
+  },
+  {
+   "t": "SPC",
+   "icb4": "1357",
+   "reason": "Thuốc BVTV/sát trùng, không thuộc phân bón/hóa chất cơ bản"
+  },
+  {
+   "t": "BT1",
+   "icb4": "1357",
+   "reason": "Thuốc BVTV/sát trùng, không thuộc phân bón/hóa chất cơ bản"
+  },
+  {
+   "t": "VPS",
+   "icb4": "1357",
+   "reason": "Thuốc BVTV/sát trùng, không thuộc phân bón/hóa chất cơ bản"
+  },
+  {
+   "t": "CNC",
+   "icb4": "1353",
+   "reason": "ICB 1353 nhưng là dược/cao su, không phải hóa chất"
+  },
+  {
+   "t": "TRC",
+   "icb4": "1353",
+   "reason": "ICB 1353 nhưng là dược/cao su, không phải hóa chất"
+  },
+  {
+   "t": "SBR",
+   "icb4": "1353",
+   "reason": "ICB 1353 nhưng là dược/cao su, không phải hóa chất"
+  },
+  {
+   "t": "RTB",
+   "icb4": "1353",
+   "reason": "ICB 1353 nhưng là dược/cao su, không phải hóa chất"
+  },
+  {
+   "t": "BRC",
+   "icb4": "1353",
+   "reason": "ICB 1353 nhưng là dược/cao su, không phải hóa chất"
+  },
+  {
+   "t": "BRR",
+   "icb4": "1353",
+   "reason": "ICB 1353 nhưng là dược/cao su, không phải hóa chất"
+  },
+  {
+   "t": "DPR",
+   "icb4": "1353",
+   "reason": "ICB 1353 nhưng là dược/cao su, không phải hóa chất"
+  },
+  {
+   "t": "HRC",
+   "icb4": "1353",
+   "reason": "ICB 1353 nhưng là dược/cao su, không phải hóa chất"
+  },
+  {
+   "t": "PHR",
+   "icb4": "1353",
+   "reason": "ICB 1353 nhưng là dược/cao su, không phải hóa chất"
+  },
+  {
+   "t": "TNC",
+   "icb4": "1353",
+   "reason": "ICB 1353 nhưng là dược/cao su, không phải hóa chất"
+  },
+  {
+   "t": "DRI",
+   "icb4": "1353",
+   "reason": "ICB 1353 nhưng là dược/cao su, không phải hóa chất"
+  },
+  {
+   "t": "GVR",
+   "icb4": "1353",
+   "reason": "ICB 1353 nhưng là dược/cao su, không phải hóa chất"
+  }
+ ]
+}

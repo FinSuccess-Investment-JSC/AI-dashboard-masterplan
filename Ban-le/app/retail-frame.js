@@ -106,6 +106,10 @@ const TREE = {
       {q: 'Doanh nghiệp đã đi được bao nhiêu so với kế hoạch 2026?', id: 'rf-q-plan', meta: 'tỷ đồng · kế hoạch cả năm so với kết quả gần nhất (ghi kỳ ở từng dòng)', take: ['bl-60', 'bl-61']},
       {q: 'Thị trường định giá từng rổ ở mức nào?', id: 'rf-q-pe', meta: 'lần · rổ mã theo dõi (VNDirect) · không phải toàn ngành', take: ['bl-03']},
     ]},
+    // 11/12/2026: Sức mạnh giá (module chung assets/rs-flow.js, data/rs-flow/retail.json) luôn đứng cuối, sau Định giá do peer-valuation.js thêm; dựng khi mở lần đầu.
+    {k: 'rsflow', t: 'Sức mạnh giá', d: 'Cổ phiếu bán lẻ và tiêu dùng mạnh hay yếu hơn ngành và thị trường.', items: [
+      {host: 'rsf-host', id: 'rsf-root'},
+    ]},
   ]},
 };
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
@@ -399,6 +403,13 @@ function run() {
     e.preventDefault(); const u = new URL(a.href, location.href); history.pushState({rf: 1}, '', u.pathname + u.search + u.hash); route(null);
   });
   nav();
+  // Sức mạnh giá: giữ cuối thanh sub-tab Tài chính ngành, đánh số lại theo vị trí, dựng lazy lần đầu hiện.
+  (() => { const rs = TABS.mt14?.find(x => x.s.k === 'rsflow'); if (!rs) return; const bar14 = rs.b.parentElement; let built = false;
+    const renum = () => { if (rs.b !== bar14.lastElementChild) bar14.append(rs.b); [...bar14.children].forEach((x, i) => { const n = String(i + 1).padStart(2, '0'), sp = x.querySelector('span'); if (sp && sp.textContent !== n) sp.textContent = n; });
+      const k = rs.p.querySelector('.pp-k'), n = rs.b.querySelector('span')?.textContent; if (k && n && k.textContent !== n) k.textContent = n; };
+    new MutationObserver(renum).observe(bar14, {childList: true}); renum();
+    const build = () => { if (built || rs.p.hidden) return; built = true; try { window.RSFlow?.build(rs.p.querySelector('#rsf-root'), window.RS_FLOW?.retail); } catch (e) { console.error(e); } };
+    new MutationObserver(build).observe(rs.p, {attributes: true, attributeFilter: ['hidden']}); build(); })();
   const setTop = () => { const t = $('.majortabs'), cs = t && getComputedStyle(t), top = cs && cs.position === 'sticky' ? t.getBoundingClientRect().height + (parseFloat(cs.top) || 0) + 6 : 0; $$('.rf-section>.pp-nav,.rf-section>.ov-nav').forEach(n => { n.style.top = top + 'px'; }); };
   setTop(); addEventListener('resize', setTop);
   document.documentElement.dataset.rfReady = '1';

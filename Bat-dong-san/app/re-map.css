@@ -103,3 +103,30 @@
 .km .km-legend{bottom:40px;max-height:calc(100% - 62px);overflow-y:auto}
 .km .km-map .leaflet-control-attribution{max-width:62%;font-size:10px;line-height:1.3;white-space:normal;text-align:right}
 @media (max-width:520px){.km .km-legend{max-width:62%;font-size:11px;padding:6px 8px;bottom:66px;max-height:calc(100% - 88px)}.km .km-map .leaflet-control-attribution{max-width:100%}}  /* màn hẹp: dòng nguồn trải rộng 2 dòng, chú giải đặt trên nó */
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] .km-bar select,:root[data-theme=dark] .km-bar input{background:var(--card,#161616)}
+:root[data-theme=dark] .km-seg{background:var(--card,#161616)}
+:root[data-theme=dark] .km-tools button{background:var(--card,#161616)}
+:root[data-theme=dark] .km-tools button:hover{border-color:#8997D6}
+:root[data-theme=dark] .km-legend{background:color-mix(in srgb,var(--card,#161616) 94%,transparent)}
+:root[data-theme=dark] .km-sw i.pl{border:1.5px dashed #8997D6}
+:root[data-theme=dark] .km-badge.tk{border-color:#2A2A2A}
+:root[data-theme=dark] .km-label.isl{color:#F3F5FF}
+:root[data-theme=dark] .leaflet-tooltip.km-tip{color:#A9B1D6}
+:root[data-theme=dark] .km-provf button,:root[data-theme=dark] .km-foot button{background:var(--card,#161616);color:#8FB6FF}
+:root[data-theme=dark] .km-kpis dd{color:#F3F5FF}
+:root[data-theme=dark] .km-gap{color:#FFD45D}
+:root[data-theme=dark] .km-sum select{background:var(--card,#161616)}
+:root[data-theme=dark] .km-sum b{color:#F3F5FF}
+:root[data-theme=dark] .km-chip{background:#1F1F1F;color:#F3F5FF}
+:root[data-theme=dark] .km-rel{border:1px solid #2A2A2A}
+:root[data-theme=dark] .km-rel.km-sub{color:#FFD45D}
+:root[data-theme=dark] .rm-sec{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .rm-h p{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .km-clear{background:var(--card,#161616);color:#8FB6FF}
+:root[data-theme=dark] .km-tkall,:root[data-theme=dark] .km-tkc{background:var(--card,#161616)}
+:root[data-theme=dark] .km-tkc.on{background:color-mix(in srgb,#5B4AA8 10%,var(--card,#161616));color:#F3F5FF}
+:root[data-theme=dark] .km-tkall[aria-pressed="true"]{border-color:#8997D6}
+:root[data-theme=dark] .km-crumb{color:#F3F5FF}
+:root[data-theme=dark] .km-chip.km-g{background:#1F1F1F;color:#F3F5FF}
+:root[data-theme=dark] .km-ifm{border:1.5px solid #2A2A2A}

@@ -111,7 +111,7 @@ const PICT = [
 ];
 const POLICY = {k: 'policy', t: 'Chính sách', title: 'Chính sách', goal: 'Thuế Mỹ, FTA và xuất xứ, chi phí trong nước, phòng vệ thương mại sợi, văn bản mới duyệt.'};
 /* ---------- Tài chính ngành: 01 · 02 · 03 ---------- */
-const FIN = [{k: 'sector', t: 'Tài chính ngành'}, {k: 'listed', t: 'Doanh nghiệp niêm yết'}, {k: 'valuation', t: 'Định giá'}];
+const FIN = [{k: 'sector', t: 'Tài chính ngành'}, {k: 'listed', t: 'Doanh nghiệp niêm yết'}, {k: 'valuation', t: 'Định giá'}, {k: 'rsflow', t: 'Sức mạnh giá'}];
 const LISTED = ['.business-models', 'dm-03', '.financial-comparison', 'dm-13'];  // P/E rổ (dm-13) cuối cùng như Thép, Chăn nuôi
 
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
@@ -156,7 +156,7 @@ body[data-tx-frame] .majorpane .card th{font-weight:600!important}
 body[data-tx-frame] .majorpane :is(.card td b,.card p b,.tx-ch,.gt-name b){color:var(--of-t1)!important}
 body[data-tx-frame] .majorpane .card [style*="font-size:12.5px"]{font-size:14px!important;color:var(--of-t2)!important}
 body[data-tx-frame] .majorpane .comparison-heading h2{color:#fff!important;background:none!important;box-shadow:none!important}
-:root[data-theme=dark] body[data-tx-frame] .majorpane{--of-t1:#E8EBFA;--of-t2:#C4C9E2;--of-t3:#9AA1BC}
+:root[data-theme=dark] body[data-tx-frame] .majorpane{--of-t1:#F3F5FF;--of-t2:#C9CFEA;--of-t3:#A9B1D6}
 .gt{margin:12px 0 8px;font-size:13px}
 .gt-head,.gt-row{display:grid;grid-template-columns:200px minmax(0,1fr) 230px;gap:16px;align-items:center}
 .gt-head{height:46px}.gt-axis{position:relative;height:100%;border-bottom:1px solid #DCE1EE}
@@ -177,7 +177,7 @@ body[data-tx-frame] .majorpane .comparison-heading h2{color:#fff!important;backg
 .gt-dot.on{background:#2BB673}.gt-dot.next{background:#2938A8}.gt-dot.tbd{background:#B4BAD0}
 .gt-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:12px;color:#5A6385}.gt-key span{display:inline-flex;align-items:center;gap:6px}.gt-key .gt-dot{width:10px;height:10px}
 @media (max-width:900px){.gt-head,.gt-row{grid-template-columns:110px minmax(0,1fr) 70px;gap:8px}.gt-lab small{display:none}}
-:root[data-theme=dark] .gt-name b,:root[data-theme=dark] .gt-lab b{color:#E8EBFA}:root[data-theme=dark] .gt-row{border-color:#2A2A2A}
+:root[data-theme=dark] .gt-name b,:root[data-theme=dark] .gt-lab b{color:#F3F5FF}:root[data-theme=dark] .gt-row{border-color:#2A2A2A}
 .tx-flow{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 26px;align-items:stretch;margin:10px 0 8px}
 .tx-src{position:relative;align-self:center;display:flex;flex-direction:column;gap:4px;padding:18px 16px;border-radius:16px;color:#fff;background:linear-gradient(150deg,#2938A8,#6C5CE7 60%,#59C5C8);box-shadow:0 10px 26px -10px rgba(41,56,168,.55)}
 .tx-src b{font:700 16px/1.25 Inter,sans-serif}.tx-src small{color:#EEF0FF!important;font-size:12px}.tx-src .tx-k{color:#DDE3FF}
@@ -195,7 +195,7 @@ body[data-tx-frame] .majorpane .comparison-heading h2{color:#fff!important;backg
 .tx-row.pos{border-left:4px solid #2BB673}.tx-row.pos .tx-dir{background:#E7F7EF;color:#17784A}
 .tx-row.mix{border-left:4px solid #A78BFA}.tx-row.mix .tx-dir{background:#F1EDFF;color:#5B4FD6}
 @media (max-width:900px){.tx-flow{grid-template-columns:1fr;gap:12px}.tx-row{grid-template-columns:1fr}.tx-rows{padding-left:14px}.tx-row::before{width:14px;left:-15px}.tx-row::after{left:-20px}}
-:root[data-theme=dark] .tx-row{background:var(--card);border-color:var(--line)}:root[data-theme=dark] .tx-ch,:root[data-theme=dark] .tx-who{color:#E8EBFA}:root[data-theme=dark] .tx-mech{color:#B8BEDA}
+:root[data-theme=dark] .tx-row{background:var(--card);border-color:var(--line)}:root[data-theme=dark] .tx-ch,:root[data-theme=dark] .tx-who{color:#F3F5FF}:root[data-theme=dark] .tx-mech{color:#A9B1D6}
 .of-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;margin:4px 0 12px;padding:10px 0;border-bottom:1px solid var(--line,#e3e7f0)}
 .of-head h2{margin:0;font-size:24px}.of-head .of-k{font:500 13px Inter,sans-serif;color:var(--muted,#7a8399);margin-right:8px}.of-head p{margin:4px 0 0;color:var(--ink2,#3b4256)}
 .of-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.of-body>*{min-width:0;margin:0!important}
@@ -223,7 +223,7 @@ body[data-tx-frame] .majorpane .comparison-heading h2{color:#fff!important;backg
 .pp-subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;margin:2px 0 14px;padding:4px 2px}
 .pp-subnav button{flex:0 0 auto;white-space:nowrap;font:500 12.5px/1.2 Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);color:var(--ink2,#3b4256);cursor:pointer}
 .pp-subnav button:hover{border-color:#2938A8}.pp-subnav button[aria-selected=true]{background:#E8ECFB;border-color:#2938A8;color:#1D2678;font-weight:700}
-:root[data-theme=dark] .pp-subnav button{background:#161616;border-color:#2A2A2A;color:#C8CCE0}:root[data-theme=dark] .pp-subnav button[aria-selected=true]{background:#2938A8;color:#fff}
+:root[data-theme=dark] .pp-subnav button{background:#161616;border-color:#2A2A2A;color:#B4BBDD}:root[data-theme=dark] .pp-subnav button[aria-selected=true]{background:#2938A8;color:#fff}
 @media (max-width:900px){.tx-q.tx-pair{grid-template-columns:minmax(0,1fr)}}`;
   document.head.append(st);
 }
@@ -361,6 +361,7 @@ function financePane() {
   subs[2].body.querySelector('.pv-wrap')?.classList.add('of-wide');
   if (!subs[2].body.children.length) subs[2].body.insertAdjacentHTML('beforeend', GAP('Chưa có dữ liệu định giá.'));
   TABS.mt14 = subs;
+  subs[3].body.dataset.rsflow = '1';  // dựng lười khi mở lần đầu (open)
   return host;
 }
 
@@ -381,6 +382,7 @@ function open(key, sub, push) {
     POLSUBS.forEach(x => { const on = x === ih; x.b.setAttribute('aria-selected', String(on)); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; });
     inner = ih.s.k;
   }
+  if (key === 'mt14' && hit.s.k === 'rsflow' && !hit.built) { hit.built = true; try { window.RSFlow?.build(hit.body, window.RS_FLOW?.textile); } catch (e) { console.error(e); } }
   if (push) { const u = new URL(location.href); u.searchParams.set('sub', inner || hit.s.k); u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
   refit();
 }

@@ -36,8 +36,8 @@
 .pp-flow-box small{font-weight:400;color:var(--muted,#7a8399)}.pp-arrow{align-self:center;color:#2938A8;font-weight:700}
 .pp-expo tr.pp-hl td{background:#fff4d6!important}.pv-res.pp-hl{stroke:#c98a00;stroke-width:3}
 .pp-part{background:#fff1d6;color:#7a5200;border-radius:4px;padding:0 5px}.pp-moved{opacity:.85}.pp-old{display:none!important}
-:root[data-theme=dark] .pp-panel{background:color-mix(in srgb,var(--card,#141a33) 94%,#6171C5 6%)}:root[data-theme=dark] .pp-expo tr.pp-hl td{background:#3a3214!important}
-:root[data-theme=dark] .pp-lv-A{background:#26306b;color:#dfe4ff}:root[data-theme=dark] .pp-lv-B{background:#4a3b12;color:#ffe3a6}:root[data-theme=dark] .pp-lv-C{background:#4b1d34;color:#ffd0e6}
+:root[data-theme=dark] .pp-panel{background:color-mix(in srgb,var(--card,#161616) 94%,#6171C5 6%)}:root[data-theme=dark] .pp-expo tr.pp-hl td{background:#3A3410!important}
+:root[data-theme=dark] .pp-lv-A{background:#232D5E;color:#C9CFEA}:root[data-theme=dark] .pp-lv-B{background:#3A3410;color:#FFD45D}:root[data-theme=dark] .pp-lv-C{background:#43172A;color:#FF7A8A}
 @media (max-width:760px){.pp-pane>.pp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pp-div-row{grid-template-columns:96px 1fr 60px}.pp-div-row em{grid-column:2/4}.pp-interp dl{grid-template-columns:1fr}.pp-as-row{grid-template-columns:1fr}.pp-panel{padding:12px 10px}}
 .pp-main>.card,.pp-panel>.card{margin-bottom:12px}.pp-sup1{margin-bottom:12px}
 .pp-grp{margin:22px 0 10px;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#7a8399)}
@@ -70,8 +70,8 @@
 .fb-step.now{border-color:#2938A8;box-shadow:0 0 0 1px #2938A8 inset;background:color-mix(in srgb,var(--card,#fff) 94%,#2938A8 6%)}
 @media (max-width:700px){.fb-timeline{grid-template-columns:1fr}.fb-arrow{transform:rotate(90deg);justify-self:center}}
 .fb-src-table td{vertical-align:top}.fb-src-table code{font-size:11.5px}
-:root[data-theme=dark] .fb-co,:root[data-theme=dark] .fb-step{background:#161a24;border-color:#2a2f3d}
-:root[data-theme=dark] .fb-info,:root[data-theme=dark] .fb-co-filter{background:#1d2230}
+:root[data-theme=dark] .fb-co,:root[data-theme=dark] .fb-step{background:#161616;border-color:#2A2A2A}
+:root[data-theme=dark] .fb-info,:root[data-theme=dark] .fb-co-filter{background:#1F1F1F}
 :root[data-theme=dark] .fb-co dd,:root[data-theme=dark] .fb-step .fb-big,:root[data-theme=dark] .fb-co-h b{color:#F3F5FF}
 /* ---------- 02 Chi phí đầu vào theo mô hình sản xuất (fertilizer-cost.js) ---------- */
 .fb-seg-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 14px}
@@ -100,8 +100,8 @@
 .fb-mx-tip{margin-top:8px;padding:9px 12px;border-radius:10px;background:var(--soft,#f5f7fc);font-size:12.5px;line-height:1.5;color:var(--ink2,#3b4256);min-height:3em}
 .fb-mx-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:11.5px;color:var(--muted,#7a8399)}
 .fb-mx-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid #e3e7f0}
-:root[data-theme=dark] .fb-seg-nav button,:root[data-theme=dark] .fb-mx .pf-seg{background:#161a24;border-color:#2a2f3d}
-:root[data-theme=dark] .fb-na li,:root[data-theme=dark] .fb-mx-tip{background:#1d2230}
+:root[data-theme=dark] .fb-seg-nav button,:root[data-theme=dark] .fb-mx .pf-seg{background:#161616;border-color:#2A2A2A}
+:root[data-theme=dark] .fb-na li,:root[data-theme=dark] .fb-mx-tip{background:#1F1F1F}
 /* ---------- Tổng quan · bản đồ nhà máy, công suất (fertilizer-map.js) ---------- */
 .fb-map-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 10px;font-size:12.5px;color:var(--ink2,#3b4256)}
 .fb-map-ctl select{font:600 12px Inter,sans-serif;padding:4px 6px;border:1px solid var(--line,#d6dbe8);border-radius:7px;background:var(--card,#fff);color:inherit;margin-left:4px}
@@ -139,8 +139,8 @@
 .fb-mtx-t td,.fb-mtx-t th{font-size:12px;vertical-align:top}.fb-mtx-t .n{text-align:right;font-variant-numeric:tabular-nums}
 .fb-mtx-g td{background:var(--soft,#f5f7fc)}.fb-mtx-g button{border:0;background:none;font:700 12.5px Inter,sans-serif;color:var(--navy,#1D2678);cursor:pointer;padding:0}
 .fb-tdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-:root[data-theme=dark] .fb-sea{fill:#121725}:root[data-theme=dark] .fb-nb{fill:#1a1f2c;stroke:#2a2f3d}:root[data-theme=dark] .fb-vn{fill:#1f2536;stroke:#6171C5}
-:root[data-theme=dark] .fb-map-side{background:#161a24;border-color:#2a2f3d}:root[data-theme=dark] .fb-plant-l{fill:#F3F5FF;stroke:#121725}
+:root[data-theme=dark] .fb-sea{fill:#161616}:root[data-theme=dark] .fb-nb{fill:#1F1F1F;stroke:#2A2A2A}:root[data-theme=dark] .fb-vn{fill:#1f2536;stroke:#6171C5}
+:root[data-theme=dark] .fb-map-side{background:#161616;border-color:#2A2A2A}:root[data-theme=dark] .fb-plant-l{fill:#F3F5FF;stroke:#161616}
 .fb-gaps{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.55;color:var(--ink2,#3b4256)}
 /* 4.4 Bản đồ hệ thống cung cấp khí (app/fertilizer-gasmap.js, Leaflet) */
 .fb-gm-ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:10px 0}
@@ -192,7 +192,7 @@
 .fb-gm-arrow svg{width:10px;height:10px;display:block}
 .fb-gm-tip{font-size:12px}
 @media (max-width:760px){.fb-gm-map{height:560px}.fb-gm-side{position:static;width:auto;max-height:none;margin-top:8px;box-shadow:none}}
-:root[data-theme=dark] .fb-gm-side{background:#161a24;border-color:#2a2f3d}:root[data-theme=dark] .fb-gm-side dd,:root[data-theme=dark] .fb-gm-sup span{color:#e6e9f5}
+:root[data-theme=dark] .fb-gm-side{background:#161616;border-color:#2A2A2A}:root[data-theme=dark] .fb-gm-side dd,:root[data-theme=dark] .fb-gm-sup span{color:#F3F5FF}
 /* Luồng Đầu vào → Sản xuất → Đầu ra (chép Dien/app/power-picture.js, 26/11/2026) */
 .pp-flow{display:flex;align-items:stretch;gap:6px;margin:0 0 16px;flex-wrap:wrap}.pp-flow-s{flex:1 1 170px;display:flex;flex-direction:column;gap:3px;padding:10px 14px;border:1px solid var(--line,#d6dbe8);border-radius:12px;background:var(--card,#fff);color:var(--ink,#1d2333);text-decoration:none}
 .pp-flow-s small{font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#7a8399)}.pp-flow-s b{font-size:14px;line-height:1.3}.pp-flow-s:hover,.pp-flow-s:focus-visible{border-color:#2938A8}
@@ -210,7 +210,7 @@
 .cs-pick{font:600 12px Inter,sans-serif;color:var(--ink2,#3b4256);display:inline-flex;align-items:center;gap:6px}
 .cs-pick select{font:600 12.5px Inter,sans-serif;padding:4px 8px;border:1px solid var(--line,#d6dbe8);border-radius:7px;background:var(--card,#fff);color:var(--ink,#1d2333)}
 
-:root[data-theme=dark] .cs-ctl .pf-seg{background:#161a24;border-color:#2a2f3d}
+:root[data-theme=dark] .cs-ctl .pf-seg{background:#161616;border-color:#2A2A2A}
 
 /* ===== Nông nghiệp (30/11/2026): thành phần riêng, màu theo DESIGN_RULES.md ===== */
 .nn-scope{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
@@ -402,3 +402,114 @@
 @media (max-width:900px){.ac-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.ac-selr{grid-template-columns:repeat(3,minmax(0,1fr))}.ac-cards,.ac-flow2,.ac-brow{grid-template-columns:1fr}.ac-legend{margin-left:0}.ac-kpi{max-width:none}}
 
+/* Dark mode — theo DARK_MODE.md */
+:root[data-theme=dark] .pp-nav{border-color:#2A3360;background:#18204A}
+:root[data-theme=dark] .pp-nav .pp-tab{color:#B4BBDD}:root[data-theme=dark] .pp-nav .pp-tab span{color:#A9B1D6}
+:root[data-theme=dark] .pp-nav .pp-tab[aria-selected=true]{background:#2938A8;color:#fff}
+:root[data-theme=dark] .pp-panel{background:#161616;border-color:#2A2A2A}
+:root[data-theme=dark] .pp-num{background:#2938A8}
+:root[data-theme=dark] .pp-ph h3,:root[data-theme=dark] .pp-head h2{color:#59C5C8}
+:root[data-theme=dark] .pp-stage{border-bottom-color:#59C5C8}
+:root[data-theme=dark] .pp-flow-s,:root[data-theme=dark] .pp-flow-box{background:#161616;border-color:#2A2A2A}
+:root[data-theme=dark] .pp-flow-ar,:root[data-theme=dark] .pp-arrow{color:#8997D6}
+:root[data-theme=dark] .pp-lv-A{background:#232D5E;color:#C9CFEA}
+:root[data-theme=dark] .pp-lv-B,:root[data-theme=dark] .pp-part{background:#3A3410;color:#FFD45D}
+:root[data-theme=dark] .pp-lv-C{background:#43172A;color:#FF7A8A}
+:root[data-theme=dark] .pp-expo tr.pp-hl td{background:#3A3410!important}
+:root[data-theme=dark] .pp-ctl button{background:transparent;border-color:#2A3360;color:#B4BBDD}
+:root[data-theme=dark] .pp-ctl button[aria-pressed=true]{background:#2938A8;border-color:#2938A8;color:#fff}
+:root[data-theme=dark] .pp-div-t{background:linear-gradient(90deg,transparent calc(50% - .5px),#6B7392 calc(50% - .5px),#6B7392 calc(50% + .5px),transparent calc(50% + .5px))}
+:root[data-theme=dark] .pp-div-res .pp-div-l{color:#FF7A8A}
+:root[data-theme=dark] .fb-co,:root[data-theme=dark] .fb-step,:root[data-theme=dark] .fb-map-side,:root[data-theme=dark] .fb-gm-side{background:#161616;border-color:#2A2A2A}
+:root[data-theme=dark] .fb-co-h b,:root[data-theme=dark] .fb-mx-t,:root[data-theme=dark] .fb-side-t,:root[data-theme=dark] .fb-gm-side h4,:root[data-theme=dark] .fb-mtx-g button{color:#59C5C8}
+:root[data-theme=dark] .fb-step .fb-big,:root[data-theme=dark] .fb-side-big{color:#fff}
+:root[data-theme=dark] .fb-step.now{border-color:#6274F0;box-shadow:0 0 0 1px #6274F0 inset;background:#1C2553}
+:root[data-theme=dark] .fb-info,:root[data-theme=dark] .fb-co-filter,:root[data-theme=dark] .fb-na li,:root[data-theme=dark] .fb-mx-tip,:root[data-theme=dark] .fb-mtx-g td,:root[data-theme=dark] .fb-side-list li:hover{background:#1F1F1F}
+:root[data-theme=dark] .fb-co-filter button,:root[data-theme=dark] .fb-side-back,:root[data-theme=dark] .fb-map-tech button,:root[data-theme=dark] .fb-prod-pick button,:root[data-theme=dark] .fb-map-ctl select,:root[data-theme=dark] .cs-pick select{background:#1F1F1F;color:#F5F5F5;border-color:#3A3A3A}
+:root[data-theme=dark] .fb-seg-nav button{background:#161616;border-color:#2A2A2A}
+:root[data-theme=dark] .fb-seg-nav button[aria-selected=true]{background:#1C2553;border-color:#6274F0;box-shadow:inset 0 0 0 1px #6274F0}
+:root[data-theme=dark] .fb-seg-nav button[aria-selected=true] b{color:#59C5C8}
+:root[data-theme=dark] .fb-prod-pick button[aria-pressed=true],:root[data-theme=dark] .fb-mx .pf-seg button[aria-pressed=true],:root[data-theme=dark] .cs-ctl .pf-seg button[aria-pressed=true]{background:#2938A8;color:#fff;border-color:#2938A8}
+:root[data-theme=dark] :is(.fb-mx .pf-seg,.cs-ctl .pf-seg,.fb-gm-ctl .fb-gm-seg){background:#18204A;border-color:#2A3360}
+:root[data-theme=dark] .fb-gm-seg button{color:#B4BBDD}
+:root[data-theme=dark] .fb-gm-seg button:hover{background:#2A2A2A;color:#fff}
+:root[data-theme=dark] .fb-gm-seg button[aria-pressed="true"]{background:#2938A8;color:#fff}
+:root[data-theme=dark] :is(.fb-mx .pf-seg button,.cs-ctl .pf-seg button){color:#B4BBDD}
+:root[data-theme=dark] .fb-mx-c:hover,:root[data-theme=dark] .fb-mx-c:focus{outline-color:#59C5C8}
+:root[data-theme=dark] .fb-mx-legend i{border-color:#2A2A2A}
+:root[data-theme=dark] .fb-insight{border-left-color:#59C5C8}
+:root[data-theme=dark] .fb-gm-side dt,:root[data-theme=dark] .fb-gm-k,:root[data-theme=dark] .fb-gm-x,:root[data-theme=dark] .fb-gm-sup em,:root[data-theme=dark] .fb-gm-loading{color:#A9B1D6}
+:root[data-theme=dark] .fb-gm-note,:root[data-theme=dark] .fb-gm-legend{color:#F3F5FF}
+:root[data-theme=dark] .fb-gm-warn{color:#FFD45D}
+:root[data-theme=dark] .fb-gm-src a,:root[data-theme=dark] .ac-inp a,:root[data-theme=dark] .ac-dgrid a,:root[data-theme=dark] .ac-linked a,:root[data-theme=dark] .ac-co-f a,:root[data-theme=dark] .nn-node-det a{color:#8FB6FF}
+:root[data-theme=dark] .fb-sea{fill:#161616}:root[data-theme=dark] .fb-vn{fill:#1F2536;stroke:#6274F0}
+:root[data-theme=dark] .fb-isl text,:root[data-theme=dark] .fb-raw-l{fill:#A9B1D6}
+:root[data-theme=dark] .fb-link{stroke:#A9B1D6}
+:root[data-theme=dark] .fb-plant:hover circle,:root[data-theme=dark] .fb-plant:focus circle,:root[data-theme=dark] .fb-plant.on circle{stroke:#59C5C8}
+:root[data-theme=dark] .fb-side-list li{border-bottom-color:#2A2A2A}
+/* Nông nghiệp: .nn-* (tổng quan chỉ tiêu, chuỗi giá trị, bảng) */
+:root[data-theme=dark] .nn-scope span,:root[data-theme=dark] .nn-kpi-t,:root[data-theme=dark] .nn-kpi-v small,:root[data-theme=dark] .nn-lab,:root[data-theme=dark] .nn-pg,:root[data-theme=dark] .nn-node-det dt,:root[data-theme=dark] .nn-t td small,:root[data-theme=dark] .nn-t tr.nn-child td:first-child{color:#A9B1D6}
+:root[data-theme=dark] .nn-kpi-src,:root[data-theme=dark] .nn-na{color:#A3A3A3}
+:root[data-theme=dark] .nn-scope button,:root[data-theme=dark] .nn-crops button,:root[data-theme=dark] .nn-grp button,:root[data-theme=dark] .nn-pg button{background:transparent;border-color:#2A3360;color:#B4BBDD}
+:root[data-theme=dark] .nn-scope button[aria-pressed="true"],:root[data-theme=dark] .nn-crops button[aria-pressed="true"]{background:#2938A8;border-color:#2938A8;color:#fff}
+:root[data-theme=dark] .nn-kpi,:root[data-theme=dark] .nn-node-det{background:#161616;border-color:#2A2A2A;color:#F3F5FF}
+:root[data-theme=dark] .nn-kpi:hover,:root[data-theme=dark] .nn-kpi:focus-visible{border-color:rgba(89,197,200,.4);box-shadow:0 0 0 1px rgba(255,212,93,.25)}
+:root[data-theme=dark] .nn-kpi-v{color:#fff}
+:root[data-theme=dark] .nn-kpi-s,:root[data-theme=dark] .nn-asm,:root[data-theme=dark] .nn-base{color:#F3F5FF}
+:root[data-theme=dark] .nn-node{background:#1F1F1F;border-color:#2A2A2A;color:#F3F5FF}
+:root[data-theme=dark] .nn-node b,:root[data-theme=dark] .nn-node-det h4{color:#59C5C8}
+:root[data-theme=dark] .nn-node small,:root[data-theme=dark] .nn-chain-ar{color:#8997D6}
+:root[data-theme=dark] .nn-node em{color:#7FE0E2}
+:root[data-theme=dark] .nn-node.on{background:#2938A8;border-color:#2938A8}
+:root[data-theme=dark] .nn-node.on b,:root[data-theme=dark] .nn-node.on span,:root[data-theme=dark] .nn-node.on small{color:#fff}
+:root[data-theme=dark] .nn-t th{color:#A3A3A3;border-bottom-color:#2A2A2A;background:#1C2553}
+:root[data-theme=dark] .nn-t td{border-bottom-color:#1F2750}
+:root[data-theme=dark] .nn-st,:root[data-theme=dark] .nn-cv-licensed_only{background:#232D5E;color:#C9CFEA}
+:root[data-theme=dark] .nn-st-forecast,:root[data-theme=dark] .nn-st-estimate,:root[data-theme=dark] .nn-cv-manual,:root[data-theme=dark] .nn-tag{background:#3A3410;color:#FFD45D}
+:root[data-theme=dark] .nn-st-preliminary,:root[data-theme=dark] .nn-st-early_release,:root[data-theme=dark] .nn-cv-verified{background:#123B33;color:#4FD69C}
+:root[data-theme=dark] .nn-st-derived,:root[data-theme=dark] .nn-cv-source_pending{background:#43172A;color:#FF7A8A}
+:root[data-theme=dark] .nn-cv-historical{background:#232D5E;color:#C9CFEA}
+:root[data-theme=dark] .nn-ok{color:#4FD69C}:root[data-theme=dark] .nn-bad{color:#FF7A8A}
+:root[data-theme=dark] .nn-prog{background:#2A2A2A}
+:root[data-theme=dark] .nn-q,:root[data-theme=dark] .nn-sel,:root[data-theme=dark] .nn-asm input{background:#1F1F1F;color:#F5F5F5;border-color:#3A3A3A}
+:root[data-theme=dark] .nn-dl{background:transparent;border-color:#6171C5;color:#F3F5FF}
+:root[data-theme=dark] .nn-dl:hover{background:#2938A8;color:#fff}
+/* Nông nghiệp: ma trận chuỗi giá trị .ac-* */
+:root[data-theme=dark] .ac{--ac-line:#2A2A2A;--ac-bg:#1F1F1F;color:#F3F5FF}
+:root[data-theme=dark] .ac-modes{border-color:#2A3360;background:#18204A}
+:root[data-theme=dark] .ac-modes button{background:transparent;color:#B4BBDD}
+:root[data-theme=dark] .ac-modes button+button{border-left-color:#2A3360}
+:root[data-theme=dark] .ac-modes button[aria-selected="true"]{background:#2938A8;color:#fff}
+:root[data-theme=dark] .ac-sel{background:#1F1F1F;color:#F5F5F5;border-color:#3A3A3A}
+:root[data-theme=dark] :is(.ac-legend,.ac-band-h,.ac-inp span,.ac-k,.ac-k em,.ac-imp,.ac-small,.ac-fl,.ac-econ small,.ac-linked span){color:#A9B1D6}
+:root[data-theme=dark] :is(.ac-inp small,.ac-na,.ac-tk i,.ac-st li.more,.ac-st.s-neu .ac-sign){color:#A3A3A3}
+:root[data-theme=dark] .ac-inputs{border-color:#1F3F33;background:#0F1F19}
+:root[data-theme=dark] .ac-inp{background:#161616;border-color:#1F3F33}
+:root[data-theme=dark] .ac-inp b{color:#4FD69C}:root[data-theme=dark] :is(.ac-inp .ac-ic,.ac-name .ac-ic,.ac-down){color:#4FD69C}
+:root[data-theme=dark] .ac-grid,:root[data-theme=dark] .ac-dc{background:#161616}
+:root[data-theme=dark] .ac-hd{background:#3A3410;color:#FFD45D}
+:root[data-theme=dark] .ac-name,:root[data-theme=dark] .ac-k b,:root[data-theme=dark] .ac-co b{color:#59C5C8}
+:root[data-theme=dark] .ac-dgrid h5{color:#59C5C8}
+:root[data-theme=dark] .ac-c0.open,:root[data-theme=dark] .ac-c.hit{background:#1C2553}
+:root[data-theme=dark] .ac-c.hit{box-shadow:inset 0 0 0 2px #6274F0}
+:root[data-theme=dark] .ac-inp.hit{box-shadow:0 0 0 2px #6274F0}
+:root[data-theme=dark] .ac-by{color:#FFD45D;border-top-color:#4A4220}
+:root[data-theme=dark] .ac-drv{background:#241F10}
+:root[data-theme=dark] .ac-tk{background:transparent;border-color:#2A3360;color:#B4BBDD}
+:root[data-theme=dark] .ac-tk.on{background:#2938A8;border-color:#2938A8;color:#fff}
+:root[data-theme=dark] .ac-tk.s-pos{border-color:#4FD69C;color:#4FD69C}:root[data-theme=dark] .ac-tk.s-neg{border-color:#FF7A8A;color:#FF7A8A}:root[data-theme=dark] .ac-tk.s-cond{border-color:#FFD45D;color:#FFD45D}
+:root[data-theme=dark] .ac-st.s-pos{background:#0F2B22}:root[data-theme=dark] .ac-st.s-neg{background:#2A1620}:root[data-theme=dark] .ac-st.s-cond{background:#241F10}
+:root[data-theme=dark] .ac-st.s-pos .ac-sign{color:#4FD69C}:root[data-theme=dark] .ac-st.s-neg .ac-sign{color:#FF7A8A}:root[data-theme=dark] .ac-st.s-cond .ac-sign{color:#FFD45D}
+:root[data-theme=dark] .ac-legend .s-pos i{background:#4FD69C}:root[data-theme=dark] .ac-legend .s-neg i{background:#FF7A8A}:root[data-theme=dark] .ac-legend .s-neu i{background:#6B7392}:root[data-theme=dark] .ac-legend .s-cond i{background:#FFD45D}
+:root[data-theme=dark] .ac-detail{background:#1F1F1F}
+:root[data-theme=dark] .ac-econ{background:#161616}
+:root[data-theme=dark] .ac-note{background:#3A3410;color:#FFD45D}
+:root[data-theme=dark] .ac-support{background:#1F1F1F;border-color:#2A2A2A}
+:root[data-theme=dark] .ac-sup{background:#161616;border-color:#2A2A2A;color:#F3F5FF}
+:root[data-theme=dark] .ac-sup .ac-ic{color:#8997D6}
+:root[data-theme=dark] .ac-co{background:#1C2553;border-color:#6274F0}
+:root[data-theme=dark] .ac-co-w span{background:#161616;border-color:#2A3360}
+:root[data-theme=dark] .ac-tip{background:#18204A;border:1px solid #2A3360;color:#F3F5FF}
+:root[data-theme=dark] .ac-caret,:root[data-theme=dark] .ac-dar{color:#8997D6}
+:root[data-theme=dark] .ac svg rect[fill="#1D2678"]{fill:#2938A8}
+:root[data-theme=dark] .ac svg path[fill="#2938A8"]{fill:#8997D6}

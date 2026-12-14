@@ -1,0 +1,123 @@
+{
+  "sector": "seafood",
+  "label": "Thủy sản (cá tra, tôm)",
+  "dashboard": "Ca-tra",
+  "filter_groups": [
+    {
+      "id": "pang",
+      "label": "Cá tra",
+      "members": [
+        "pang"
+      ]
+    },
+    {
+      "id": "multi",
+      "label": "Đa ngành",
+      "members": [
+        "multi"
+      ]
+    },
+    {
+      "id": "shrimp",
+      "label": "Tôm",
+      "members": [
+        "shrimp"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "pang",
+    "multi",
+    "shrimp"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "VHC",
+      "group": "pang",
+      "name": "CTCP Vĩnh Hoàn"
+    },
+    {
+      "t": "ANV",
+      "group": "pang",
+      "name": "CTCP Nam Việt"
+    },
+    {
+      "t": "IDI",
+      "group": "pang",
+      "name": "CTCP Đa Quốc Gia IDI"
+    },
+    {
+      "t": "ASM",
+      "group": "multi",
+      "name": "CTCP Tập đoàn Sao Mai"
+    },
+    {
+      "t": "FMC",
+      "group": "shrimp",
+      "name": "CTCP Thực phẩm Sao Ta"
+    },
+    {
+      "t": "CMX",
+      "group": "shrimp",
+      "name": "CTCP Camimex Group"
+    },
+    {
+      "t": "MPC",
+      "group": "shrimp",
+      "name": "CTCP Tập đoàn Thủy sản Minh Phú"
+    }
+  ]
+}

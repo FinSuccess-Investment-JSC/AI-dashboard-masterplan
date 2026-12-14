@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-28",
+ "updated_at": "2026-12-11",
  "categories": {
   "sales": "Doanh số ô tô",
   "moto": "Xe máy",
@@ -148,6 +148,41 @@
    "title": "Thị trường ô tô tháng 9/2026: Doanh số khởi sắc mạnh mẽ",
    "url": "https://vov.vn/o-to-xe-may/thi-truong-o-to-thang-92026-doanh-so-khoi-sac-manh-me-post1339924.vov",
    "published_at": "2026-10-11"
+  },
+  {
+   "id": "a21",
+   "source_name": "BNEWS (TTXVN)",
+   "title": "Doanh số ô tô tháng 11/2026 giảm 8%, xe hybrid duy trì đà tăng",
+   "url": "https://bnews.vn/doanh-so-o-to-thang-11-2026-giam-8-xe-hybrid-duy-tri-da-tang/466494.html",
+   "published_at": "2026-12-10"
+  },
+  {
+   "id": "a22",
+   "source_name": "VnEconomy",
+   "title": "Sức mua VAMA hụt hơi tháng 11: Người mua chờ 'đáy giá' cuối năm?",
+   "url": "https://vneconomy.vn/automotive/suc-mua-vama-hut-hoi-thang-11-nguoi-mua-cho-day-gia-cuoi-nam.htm",
+   "published_at": "2026-12-11"
+  },
+  {
+   "id": "a23",
+   "source_name": "VietNamNet",
+   "title": "Vietnam's car production remains high as imports shift toward cheaper models",
+   "url": "https://vietnamnet.vn/en/vietnam-s-car-production-remains-high-as-imports-shift-toward-cheaper-models-2581757.html",
+   "published_at": "2026-12-04"
+  },
+  {
+   "id": "a24",
+   "source_name": "VietNamNet",
+   "title": "Vietnam produces nearly 3.9 million motorcycles in 11 months",
+   "url": "https://vietnamnet.vn/en/vietnam-produces-nearly-3-9-million-motorcycles-in-11-months-2581645.html",
+   "published_at": "2026-12-04"
+  },
+  {
+   "id": "a25",
+   "source_name": "CafeF",
+   "title": "VinFast báo doanh thu quý 3/2026 cao nhất từ đầu năm",
+   "url": "https://cafef.vn/vinfast-bao-doanh-thu-quy-3-2026-cao-nhat-tu-dau-nam-188261202185340353.chn",
+   "published_at": "2026-12-02"
   }
  ],
  "events": [
@@ -616,14 +651,154 @@
     "a5"
    ],
    "impact": "Biến số liên quan: doanh số SUV cỡ C, mức giảm giá cạnh tranh."
+  },
+  {
+   "id": "ev18",
+   "title": "VAMA tháng 11: 26.601 xe, giảm 8% so với tháng 10 và 32% so với cùng kỳ; hybrid 11 tháng +60%",
+   "summary": "Theo VAMA (BNEWS 10/12/2026, VnEconomy 11/12/2026), doanh số tháng 11/2026 đạt 26.601 xe, giảm 8% so với tháng 10 và giảm 32% so với tháng 11/2025; lũy kế 11 tháng 337.587 xe, còn tăng 3% (sau 10 tháng là 7%). Xe lắp ráp 11.549 chiếc (−9%), nhập khẩu nguyên chiếc 15.052 chiếc (−7%). Hybrid tháng 11 đạt 2.107 xe, lũy kế 20.055 xe (+60%). Toyota dẫn đầu 5.068 xe; Mitsubishi 2.860, Thaco Kia 2.730, Thaco Mazda 2.412, Ford 2.204. Số VAMA chưa gồm Hyundai Thành Công và VinFast.",
+   "new_information": "Tháng giảm thứ hai liên tiếp; tăng trưởng lũy kế rút từ 7% còn 3% trong một tháng.",
+   "key_figures": [
+    "Tháng 11: 26.601 xe (−8% so tháng 10; −32% cùng kỳ)",
+    "Lũy kế 11 tháng: 337.587 xe (+3%)",
+    "Lắp ráp 11.549 xe (−9%); nhập khẩu nguyên chiếc 15.052 xe (−7%)",
+    "Hybrid: 2.107 xe tháng 11; 20.055 xe lũy kế (+60%)",
+    "Toyota 5.068 xe; Mitsubishi 2.860; Thaco Kia 2.730"
+   ],
+   "companies": [
+    "Toyota",
+    "Ford",
+    "Mitsubishi",
+    "Thaco"
+   ],
+   "segments": [
+    "Ô tô"
+   ],
+   "category": "sales",
+   "topic_ids": [
+    "market"
+   ],
+   "importance": 3,
+   "event_date": "2026-12-10",
+   "article_ids": [
+    "a21",
+    "a22"
+   ],
+   "impact": "Biến số liên quan: doanh số quý 4, tồn kho và mức chiết khấu của đại lý; số liệu VAMA không gồm VinFast, Hyundai Thành Công."
+  },
+  {
+   "id": "ev19",
+   "title": "Nguồn cung 11 tháng đạt 746.438 xe, người mua chờ giá thấp nhất cuối năm",
+   "summary": "VnEconomy (11/12/2026) cho rằng sức mua tháng 11 yếu do tâm lý chờ ưu đãi và mức giá tốt nhất cuối năm. Nguồn cung 11 tháng đạt 746.438 xe tạo áp lực tồn kho; người mua so sánh hỗ trợ lệ phí trước bạ, giảm giá tiền mặt, lãi suất và tổng chi phí sở hữu khi bước sang 2027.",
+   "new_information": "Giải thích sức mua yếu bằng chờ giá và tồn kho, không phải thiếu cung.",
+   "key_figures": [
+    "Nguồn cung 11 tháng: 746.438 xe",
+    "Doanh số VAMA tháng 11 −32% cùng kỳ"
+   ],
+   "companies": [],
+   "segments": [
+    "Ô tô",
+    "Đại lý"
+   ],
+   "category": "sales",
+   "topic_ids": [
+    "market",
+    "dealers"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-11",
+   "article_ids": [
+    "a22"
+   ],
+   "impact": "Biến số liên quan: chiết khấu cuối năm, tồn kho và biên gộp của đại lý niêm yết (HAX, SVC, HUT)."
+  },
+  {
+   "id": "ev20",
+   "title": "11 tháng: sản xuất ô tô ước 514.900 xe (+21,7%), nhập khẩu nguyên chiếc 231.538 xe (+21,3%)",
+   "summary": "Theo số ước tính nêu trên VietNamNet (04/12/2026), 11 tháng 2026 Việt Nam sản xuất, lắp ráp khoảng 514.900 ô tô (+21,7%) và nhập khẩu 231.538 xe nguyên chiếc (+21,3% về lượng), kim ngạch 5,286 tỷ USD (+22,2%). Bài ghi nhập khẩu đang dịch chuyển sang dòng xe rẻ hơn.",
+   "new_information": "Cả sản xuất và nhập khẩu vẫn tăng hơn 20% trong khi doanh số VAMA tháng 11 giảm.",
+   "key_figures": [
+    "Sản xuất, lắp ráp 11 tháng: khoảng 514.900 xe (+21,7%)",
+    "Nhập khẩu nguyên chiếc: 231.538 xe (+21,3%)",
+    "Kim ngạch nhập khẩu 5,286 tỷ USD (+22,2%)"
+   ],
+   "companies": [],
+   "segments": [
+    "Lắp ráp & nhập khẩu",
+    "Ô tô"
+   ],
+   "category": "supply",
+   "topic_ids": [
+    "assembly",
+    "market"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-04",
+   "article_ids": [
+    "a23"
+   ],
+   "impact": "Biến số liên quan: tồn kho toàn thị trường, áp lực giảm giá và tỷ lệ nội địa hóa."
+  },
+  {
+   "id": "ev21",
+   "title": "11 tháng sản xuất xe máy ước 3,89 triệu chiếc (+26,1%), vượt cả năm 2025",
+   "summary": "VietNamNet (04/12/2026): 11 tháng 2026 sản xuất xe máy ước 3.887.784 chiếc, tăng 26,1% và vượt sản lượng cả năm 2025. Riêng tháng 11 khoảng 370.300 chiếc, giảm 3,5% so với tháng 10 nhưng tăng 15,1% so với cùng kỳ.",
+   "new_information": "Sản lượng xe máy đã vượt cả năm 2025 từ tháng 11.",
+   "key_figures": [
+    "11 tháng: 3.887.784 xe (+26,1%)",
+    "Tháng 11: khoảng 370.300 xe (−3,5% so tháng 10; +15,1% cùng kỳ)"
+   ],
+   "companies": [],
+   "segments": [
+    "Xe máy"
+   ],
+   "category": "moto",
+   "topic_ids": [
+    "emoto"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-04",
+   "article_ids": [
+    "a24"
+   ],
+   "impact": "Biến số liên quan: sản lượng xe máy xăng và xe máy điện của VAMM, VinFast."
+  },
+  {
+   "id": "ev22",
+   "title": "VinFast quý 3/2026: doanh thu 32.103 tỷ đồng (+80,2% cùng kỳ), bàn giao 82.580 ô tô điện",
+   "summary": "CafeF (02/12/2026): VinFast quý 3/2026 doanh thu 32.103,1 tỷ đồng, tăng 5,8% so với quý 2 và 80,2% so với cùng kỳ; doanh thu ô tô 30.159 tỷ đồng. Bàn giao 82.580 ô tô điện (+17,8% so với quý 2, +116,2% cùng kỳ) và 284.831 xe máy, xe đạp điện (+137,3% cùng kỳ).",
+   "new_information": "Quý có doanh thu cao nhất từ đầu năm; bài không nêu lợi nhuận hay lỗ.",
+   "key_figures": [
+    "Doanh thu 32.103,1 tỷ đồng (+5,8% so quý 2; +80,2% cùng kỳ)",
+    "Bàn giao 82.580 ô tô điện (+116,2% cùng kỳ)",
+    "Bàn giao 284.831 xe máy, xe đạp điện (+137,3% cùng kỳ)"
+   ],
+   "companies": [
+    "VinFast"
+   ],
+   "segments": [
+    "Xe điện",
+    "Ô tô",
+    "Xe máy"
+   ],
+   "category": "ev",
+   "topic_ids": [
+    "ev-shift",
+    "emoto"
+   ],
+   "importance": 3,
+   "event_date": "2026-12-02",
+   "article_ids": [
+    "a25"
+   ],
+   "impact": "Biến số liên quan: thị phần xe điện, nhu cầu đại lý VinFast và áp lực lên xe xăng."
   }
  ],
  "topics": [
   {
    "id": "ev-shift",
    "title": "Xe điện và đại lý VinFast",
-   "background": "VinFast bàn giao 200.593 ô tô tại Việt Nam sau 10 tháng 2026 (tháng 9 đạt 23.624 xe, tháng 10 22.896 xe). HAX mua 65% đại lý VinFast (Tương Lai Việt) tháng 3/2026, quý III có lãi trở lại 3,55 tỷ đồng nhưng 9 tháng mới đạt khoảng 28,5% kế hoạch lợi nhuận. Lệ phí trước bạ ô tô điện 0% được nối đến hết 31/12/2030 (Nghị định 202/2026). Cập nhật phân tích 28/11/2026.",
-   "next_check": "Theo dõi: doanh số VinFast và VAMA hằng tháng, biên gộp HAX quý IV, doanh số đại lý chỉ bán xe xăng (SVC, CTF); kết thúc theo dõi khi thị phần VinFast ổn định 2 quý liên tiếp.",
+   "background": "VinFast bàn giao 200.593 ô tô tại Việt Nam sau 10 tháng 2026 (tháng 9 đạt 23.624 xe, tháng 10 22.896 xe). HAX mua 65% đại lý VinFast (Tương Lai Việt) tháng 3/2026, quý III có lãi trở lại 3,55 tỷ đồng nhưng 9 tháng mới đạt khoảng 28,5% kế hoạch lợi nhuận. Lệ phí trước bạ ô tô điện 0% được nối đến hết 31/12/2030 (Nghị định 202/2026). VinFast quý 3/2026: doanh thu 32.103,1 tỷ đồng (+80,2% cùng kỳ), bàn giao 82.580 ô tô điện (+116,2%). Cập nhật 11/12/2026.",
+   "next_check": "Theo dõi: doanh số VinFast và VAMA hằng tháng, biên gộp HAX quý IV, doanh số đại lý chỉ bán xe xăng (SVC, CTF); kết thúc theo dõi khi thị phần VinFast ổn định 2 quý liên tiếp. Theo dõi thêm: kết quả quý 4 và lỗ ròng của VinFast, số bàn giao tháng 11.",
    "related_data": [
     "Doanh số xe",
     "#rf-q-car"
@@ -632,8 +807,8 @@
   {
    "id": "market",
    "title": "Doanh số ô tô sau đỉnh tháng 9",
-   "background": "Thành viên VAMA bán 35.094 xe tháng 9/2026 rồi giảm 17,5% còn 28.957 xe tháng 10; lũy kế 10 tháng chỉ còn tăng 7% (sau 9 tháng là 12%). Tính cả VinFast và Hyundai Thành Công, 9 tháng đạt 495.138 xe (+20,2%), kịch bản cả năm có thể chạm 700.000 xe. Các hãng tăng ưu đãi cuối năm. Cập nhật phân tích 28/11/2026.",
-   "next_check": "Theo dõi: VAMA tháng 11–12, mức chiết khấu cuối năm, nhập khẩu nguyên chiếc; kết thúc theo dõi khi có số cả năm 2026.",
+   "background": "Thành viên VAMA bán 35.094 xe tháng 9/2026 rồi giảm 17,5% còn 28.957 xe tháng 10; lũy kế 10 tháng chỉ còn tăng 7% (sau 9 tháng là 12%). Tính cả VinFast và Hyundai Thành Công, 9 tháng đạt 495.138 xe (+20,2%), kịch bản cả năm có thể chạm 700.000 xe. Các hãng tăng ưu đãi cuối năm. VAMA tháng 11: 26.601 xe (−8% so tháng 10, −32% cùng kỳ), lũy kế 11 tháng 337.587 xe (+3%); hybrid 20.055 xe (+60%); nguồn cung 11 tháng 746.438 xe. Cập nhật 11/12/2026.",
+   "next_check": "Theo dõi: VAMA tháng 11–12, mức chiết khấu cuối năm, nhập khẩu nguyên chiếc; kết thúc theo dõi khi có số cả năm 2026. Theo dõi thêm: VAMA tháng 12 và số cả năm 2026, số liệu Hyundai Thành Công, VinFast tháng 11.",
    "related_data": [
     "Chỉ báo tăng, giảm so với cùng kỳ",
     "#rf-q-heat"
@@ -642,8 +817,8 @@
   {
    "id": "emoto",
    "title": "Xe máy: xăng vẫn chiếm đa số, điện tăng nhanh",
-   "background": "Thành viên VAMM bán 686.661 xe máy quý III/2026 (+10,4%), 9 tháng vượt 2 triệu xe; Honda chiếm khoảng 86% nhóm. Theo MotorcyclesData, xe máy điện chiếm 27,7% doanh số hai bánh 7 tháng (gần 514.000 xe, +97,2%); VinFast giao 286.039 xe máy, xe đạp điện trong quý II. Hà Nội thí điểm vùng phát thải thấp từ 1/7 và lập phương án hỗ trợ đổi xe máy cũ. Cập nhật phân tích 28/11/2026.",
-   "next_check": "Theo dõi: VAMM quý IV, doanh số xe máy điện VinFast, mức hỗ trợ đổi xe của Hà Nội, lộ trình kiểm định khí thải xe máy; kết thúc theo dõi khi tỷ trọng xe máy điện ổn định.",
+   "background": "Thành viên VAMM bán 686.661 xe máy quý III/2026 (+10,4%), 9 tháng vượt 2 triệu xe; Honda chiếm khoảng 86% nhóm. Theo MotorcyclesData, xe máy điện chiếm 27,7% doanh số hai bánh 7 tháng (gần 514.000 xe, +97,2%); VinFast giao 286.039 xe máy, xe đạp điện trong quý II. Hà Nội thí điểm vùng phát thải thấp từ 1/7 và lập phương án hỗ trợ đổi xe máy cũ. Sản xuất xe máy 11 tháng ước 3,89 triệu chiếc (+26,1%), vượt cả năm 2025; tháng 11 khoảng 370.300 chiếc (+15,1% cùng kỳ). Cập nhật 11/12/2026.",
+   "next_check": "Theo dõi: VAMM quý IV, doanh số xe máy điện VinFast, mức hỗ trợ đổi xe của Hà Nội, lộ trình kiểm định khí thải xe máy; kết thúc theo dõi khi tỷ trọng xe máy điện ổn định. Theo dõi thêm: sản lượng xe máy tháng 12 và số cả năm.",
    "related_data": [
     "Xe máy bán ra",
     "#rf-q-vamm"
@@ -652,8 +827,8 @@
   {
    "id": "dealers",
    "title": "Đại lý ô tô niêm yết",
-   "background": "Quý III/2026 Haxaco lãi 3,55 tỷ đồng (cùng kỳ lỗ), Savico lãi 129 tỷ đồng (-62,5%), Tasco lãi gần 138 tỷ đồng (giảm mạnh). Haxaco tồn kho hơn 2.117 tỷ đồng, vay ngắn hạn khoảng 1.640 tỷ đồng và dự chi 45 tỷ đồng mua lại cổ phiếu. Xe nhập khẩu của thành viên VAMA giảm 24% trong tháng 10 so với tháng 9. Cập nhật phân tích 28/11/2026.",
-   "next_check": "Theo dõi: BCTC quý IV (biên gộp, tồn kho, chi phí lãi vay) của HAX, SVC, HUT; kết thúc theo dõi khi biên gộp đại lý hồi phục 2 quý liên tiếp.",
+   "background": "Quý III/2026 Haxaco lãi 3,55 tỷ đồng (cùng kỳ lỗ), Savico lãi 129 tỷ đồng (-62,5%), Tasco lãi gần 138 tỷ đồng (giảm mạnh). Haxaco tồn kho hơn 2.117 tỷ đồng, vay ngắn hạn khoảng 1.640 tỷ đồng và dự chi 45 tỷ đồng mua lại cổ phiếu. Xe nhập khẩu của thành viên VAMA giảm 24% trong tháng 10 so với tháng 9. Doanh số VAMA tháng 11 giảm 32% cùng kỳ, người mua chờ giá thấp cuối năm, tồn kho gia tăng áp lực lên biên gộp đại lý. Cập nhật 11/12/2026.",
+   "next_check": "Theo dõi: BCTC quý IV (biên gộp, tồn kho, chi phí lãi vay) của HAX, SVC, HUT; kết thúc theo dõi khi biên gộp đại lý hồi phục 2 quý liên tiếp. Theo dõi thêm: chiết khấu cuối năm và tồn kho đại lý quý 4.",
    "related_data": [
     "Biên gộp đại lý",
     "#rf-q-gm"
@@ -662,8 +837,8 @@
   {
    "id": "assembly",
    "title": "Xe nhập khẩu và lắp ráp trong nước",
-   "background": "10 tháng 2026 nhập 212.339 ô tô nguyên chiếc (4,90 tỷ USD, +26,6%) và 6,29 tỷ USD linh kiện (+35,1%); tháng 10 xe nhập giảm 24,1%. Bộ Tài chính đề xuất gia hạn ưu đãi thuế sản xuất, lắp ráp ô tô đến 2032; NewCity khởi công nhà máy 150.000 xe/năm tại Đà Nẵng (xe đầu tiên quý 4/2028). Cập nhật phân tích 28/11/2026.",
-   "next_check": "Theo dõi: số nhập khẩu ô tô tháng 11–12 (Hải quan), nghị định sửa Nghị định 26/2023, tiến độ nhà máy mới; kết thúc theo dõi khi nghị định sửa đổi được ban hành.",
+   "background": "10 tháng 2026 nhập 212.339 ô tô nguyên chiếc (4,90 tỷ USD, +26,6%) và 6,29 tỷ USD linh kiện (+35,1%); tháng 10 xe nhập giảm 24,1%. Bộ Tài chính đề xuất gia hạn ưu đãi thuế sản xuất, lắp ráp ô tô đến 2032; NewCity khởi công nhà máy 150.000 xe/năm tại Đà Nẵng (xe đầu tiên quý 4/2028). 11 tháng: sản xuất ô tô ước 514.900 xe (+21,7%), nhập khẩu nguyên chiếc 231.538 xe (+21,3%, 5,286 tỷ USD). Cập nhật 11/12/2026.",
+   "next_check": "Theo dõi: số nhập khẩu ô tô tháng 11–12 (Hải quan), nghị định sửa Nghị định 26/2023, tiến độ nhà máy mới; kết thúc theo dõi khi nghị định sửa đổi được ban hành. Theo dõi thêm: số nhập khẩu và sản xuất cả năm 2026.",
    "related_data": [
     "Nguồn cung ô tô",
     "#rf-q-output"

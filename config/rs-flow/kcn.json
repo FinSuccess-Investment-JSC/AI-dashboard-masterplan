@@ -1,0 +1,138 @@
+{
+  "sector": "kcn",
+  "label": "BĐS khu công nghiệp",
+  "dashboard": "Bat-dong-san-KCN",
+  "filter_groups": [
+    {
+      "id": "north",
+      "label": "KCN miền Bắc",
+      "members": [
+        "north"
+      ]
+    },
+    {
+      "id": "south",
+      "label": "KCN miền Nam",
+      "members": [
+        "south"
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Đa ngành",
+      "members": [
+        "diversified"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "north",
+    "south",
+    "diversified"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "KBC",
+      "group": "north",
+      "name": "Kinh Bắc"
+    },
+    {
+      "t": "IDC",
+      "group": "south",
+      "name": "IDICO"
+    },
+    {
+      "t": "SZC",
+      "group": "south",
+      "name": "Sonadezi Châu Đức"
+    },
+    {
+      "t": "SIP",
+      "group": "south",
+      "name": "Sài Gòn VRG"
+    },
+    {
+      "t": "LHG",
+      "group": "south",
+      "name": "Long Hậu"
+    },
+    {
+      "t": "NTC",
+      "group": "south",
+      "name": "Nam Tân Uyên"
+    },
+    {
+      "t": "D2D",
+      "group": "south",
+      "name": "Đô thị Công nghiệp số 2"
+    },
+    {
+      "t": "TIP",
+      "group": "south",
+      "name": "Tín Nghĩa"
+    },
+    {
+      "t": "BCM",
+      "group": "diversified",
+      "name": "Becamex IDC"
+    },
+    {
+      "t": "VGC",
+      "group": "diversified",
+      "name": "Viglacera"
+    }
+  ]
+}

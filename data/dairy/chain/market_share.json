@@ -1,0 +1,248 @@
+{
+ "note": "Mỗi phân khúc một bộ số cùng nguồn cùng kỳ; không dùng thị phần một phân khúc cho toàn ngành. Phân khúc 'powder' = sữa công thức và thực phẩm trẻ em (baby food/infant formula). Số liệu từ biểu đồ tròn/cột (nhãn số), 'Khác' = phần còn lại theo nhãn nguồn hoặc 100 trừ tổng.",
+ "segments": [
+  {
+   "key": "all",
+   "label": "Toàn ngành (sữa và sữa thực vật)",
+   "period": "2024",
+   "basis": "value",
+   "basis_note": "Mirae mô tả 'chiếm gần 40% tổng giá trị bán lẻ'",
+   "scope": "Toàn ngành sản phẩm sữa và sữa thực vật Việt Nam, năm 2024, chỉ 5 doanh nghiệp lớn nhất theo nguồn",
+   "data_type": "actual",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "quote": "Giai đoạn 2020–2024, Vinamilk tiếp tục giữ vị thế thống lĩnh trong toàn ngành sữa với thị phần giảm từ 43,7% xuống 39,5%, song vẫn chiếm gần 40% tổng giá trị bán lẻ. FrieslandCampina đứng thứ hai với khoảng 10%, trong khi TH True Milk và Nestlé duy trì ở mức 7% – 8%. ... nhóm 5 doanh nghiệp lớn chiếm hơn 70% tổng giá trị. Biểu đồ 'Thị phần tổng thể toàn ngành sản phẩm sữa và sữa thực vật' (Nguồn: Tổng hợp từ Euromonitor), nhãn năm 2024: Vinamilk 39,4; FrieslandCampina 9,3; TH Food Chain 8,1; Nestlé 7,7; Abbott 6,3 (văn bản ghi Vinamilk 39,5%, chênh làm tròn).",
+   "last_verified": "2026-12-11",
+   "brands": [
+    {
+     "brand": "Vinamilk",
+     "ticker": "VNM",
+     "value": 39.4,
+     "unit": "%"
+    },
+    {
+     "brand": "FrieslandCampina",
+     "ticker": null,
+     "value": 9.3,
+     "unit": "%"
+    },
+    {
+     "brand": "TH true MILK",
+     "ticker": null,
+     "value": 8.1,
+     "unit": "%"
+    },
+    {
+     "brand": "Nestlé",
+     "ticker": null,
+     "value": 7.7,
+     "unit": "%"
+    },
+    {
+     "brand": "Abbott",
+     "ticker": null,
+     "value": 6.3,
+     "unit": "%"
+    },
+    {
+     "brand": "Khác",
+     "ticker": null,
+     "value": 29.2,
+     "unit": "%",
+     "calc": true
+    }
+   ],
+   "calc_note": "Khác = 100 trừ 5 hãng; gồm IDP, Nutifood, Yakult, Mead Johnson, hãng nhỏ"
+  },
+  {
+   "key": "liquid",
+   "label": "Sữa nước (sữa uống)",
+   "period": "2025",
+   "basis": "value",
+   "basis_note": "Nguồn không nêu rõ giá trị hay sản lượng; Euromonitor thường đo theo doanh thu bán lẻ (Mirae mô tả 'tổng giá trị bán lẻ')",
+   "scope": "Sữa uống Việt Nam, năm 2025",
+   "data_type": "actual",
+   "source_name": "Shinhan Securities Vietnam, báo cáo VNM 11/08/2026 (số liệu Euromonitor)",
+   "source_url": "https://shinhansec.com.vn/uploads/report/REPORT_VNM_-_EN_-_Q2_20264.pdf",
+   "quote": "Drinking milk's market share in 2025 (%) Source: Euromonitor, Shinhan Securities Vietnam. Nhãn số liệu trên biểu đồ: Vinamilk 37.9; TH Food Chain JSC 15.1; FrieslandCampina VN 9.9; Nestle VN 9.4; IDP 7.7; Others 20. In terms of product categories, Vinamilk holds the leading market share in liquid milk, yogurt, and condensed milk, and ranks second in infant formula (after Abbott).",
+   "last_verified": "2026-12-11",
+   "brands": [
+    {
+     "brand": "Vinamilk",
+     "ticker": "VNM",
+     "value": 37.9,
+     "unit": "%"
+    },
+    {
+     "brand": "TH true MILK",
+     "ticker": null,
+     "value": 15.1,
+     "unit": "%"
+    },
+    {
+     "brand": "FrieslandCampina",
+     "ticker": null,
+     "value": 9.9,
+     "unit": "%"
+    },
+    {
+     "brand": "Nestlé",
+     "ticker": null,
+     "value": 9.4,
+     "unit": "%"
+    },
+    {
+     "brand": "IDP",
+     "ticker": null,
+     "value": 7.7,
+     "unit": "%"
+    },
+    {
+     "brand": "Khác",
+     "ticker": null,
+     "value": 20,
+     "unit": "%",
+     "calc": true
+    }
+   ]
+  },
+  {
+   "key": "powder",
+   "label": "Sữa bột / công thức và thực phẩm trẻ em",
+   "period": "2025",
+   "basis": "value",
+   "basis_note": "Nguồn không nêu rõ giá trị hay sản lượng; Euromonitor thường đo theo doanh thu bán lẻ (Mirae mô tả 'tổng giá trị bán lẻ')",
+   "scope": "Sữa công thức và thực phẩm trẻ em (baby food) Việt Nam, năm 2025",
+   "data_type": "actual",
+   "source_name": "Shinhan Securities Vietnam, báo cáo VNM 11/08/2026 (số liệu Euromonitor)",
+   "source_url": "https://shinhansec.com.vn/uploads/report/REPORT_VNM_-_EN_-_Q2_20264.pdf",
+   "quote": "Baby food's market share in 2025 (%) Source: Euromonitor, Shinhan Securities Vietnam. Nhãn số liệu trên biểu đồ: Abbott VN 25.6; Vinamilk 23.1; Nestle VN 11.9; FrieslandCampina VN 10.2; Mead Johnson Nutrition (VN) 9.3; Others 19.9. In terms of product categories, Vinamilk holds the leading market share in liquid milk, yogurt, and condensed milk, and ranks second in infant formula (after Abbott).",
+   "last_verified": "2026-12-11",
+   "brands": [
+    {
+     "brand": "Abbott",
+     "ticker": null,
+     "value": 25.6,
+     "unit": "%"
+    },
+    {
+     "brand": "Vinamilk",
+     "ticker": "VNM",
+     "value": 23.1,
+     "unit": "%"
+    },
+    {
+     "brand": "Nestlé",
+     "ticker": null,
+     "value": 11.9,
+     "unit": "%"
+    },
+    {
+     "brand": "FrieslandCampina",
+     "ticker": null,
+     "value": 10.2,
+     "unit": "%"
+    },
+    {
+     "brand": "Mead Johnson",
+     "ticker": null,
+     "value": 9.3,
+     "unit": "%"
+    },
+    {
+     "brand": "Khác",
+     "ticker": null,
+     "value": 19.9,
+     "unit": "%",
+     "calc": true
+    }
+   ]
+  },
+  {
+   "key": "yogurt",
+   "label": "Sữa chua và sữa chua uống",
+   "period": "2024",
+   "basis": "value",
+   "basis_note": "Nguồn không nêu rõ giá trị hay sản lượng; Euromonitor thường đo theo doanh thu bán lẻ (Mirae mô tả 'tổng giá trị bán lẻ')",
+   "scope": "Sữa chua và sữa chua uống Việt Nam, năm 2024 (kỳ cũ hơn các phân khúc khác)",
+   "data_type": "actual",
+   "source_name": "Shinhan Securities Vietnam, báo cáo VNM 11/08/2026 (số liệu Euromonitor)",
+   "source_url": "https://shinhansec.com.vn/uploads/report/REPORT_VNM_-_EN_-_Q2_20264.pdf",
+   "quote": "Yoghurt and sour milk's market share in 2024 (%) Source: Euromonitor, Shinhan Securities Vietnam. Nhãn số liệu trên biểu đồ: Vinamilk 58.9; Yakult 9; TH Food Chain JSC 8.2; IDP 8.2; Others 15.7. In terms of product categories, Vinamilk holds the leading market share in liquid milk, yogurt, and condensed milk, and ranks second in infant formula (after Abbott).",
+   "last_verified": "2026-12-11",
+   "brands": [
+    {
+     "brand": "Vinamilk",
+     "ticker": "VNM",
+     "value": 58.9,
+     "unit": "%"
+    },
+    {
+     "brand": "Yakult",
+     "ticker": null,
+     "value": 9,
+     "unit": "%"
+    },
+    {
+     "brand": "TH true MILK",
+     "ticker": null,
+     "value": 8.2,
+     "unit": "%"
+    },
+    {
+     "brand": "IDP",
+     "ticker": null,
+     "value": 8.2,
+     "unit": "%"
+    },
+    {
+     "brand": "Khác",
+     "ticker": null,
+     "value": 15.7,
+     "unit": "%",
+     "calc": true
+    }
+   ]
+  },
+  {
+   "key": "condensed",
+   "label": "Sữa đặc",
+   "period": "2025",
+   "basis": "value",
+   "basis_note": "Nguồn không nêu rõ giá trị hay sản lượng; Euromonitor thường đo theo doanh thu bán lẻ (Mirae mô tả 'tổng giá trị bán lẻ')",
+   "scope": "Sữa đặc Việt Nam, năm 2025 (phân khúc bổ sung)",
+   "data_type": "actual",
+   "source_name": "Shinhan Securities Vietnam, báo cáo VNM 11/08/2026 (số liệu Euromonitor)",
+   "source_url": "https://shinhansec.com.vn/uploads/report/REPORT_VNM_-_EN_-_Q2_20264.pdf",
+   "quote": "Condensed milk's market share in 2025 (%) Source: Euromonitor, Shinhan Securities Vietnam. Nhãn số liệu trên biểu đồ: Vinamilk 83.3; FrieslandCampina VN 12; Nestle VN 1.9; Others 2.8. In terms of product categories, Vinamilk holds the leading market share in liquid milk, yogurt, and condensed milk, and ranks second in infant formula (after Abbott).",
+   "last_verified": "2026-12-11",
+   "brands": [
+    {
+     "brand": "Vinamilk",
+     "ticker": "VNM",
+     "value": 83.3,
+     "unit": "%"
+    },
+    {
+     "brand": "FrieslandCampina",
+     "ticker": null,
+     "value": 12,
+     "unit": "%"
+    },
+    {
+     "brand": "Nestlé",
+     "ticker": null,
+     "value": 1.9,
+     "unit": "%"
+    },
+    {
+     "brand": "Khác",
+     "ticker": null,
+     "value": 2.8,
+     "unit": "%",
+     "calc": true
+    }
+   ]
+  }
+ ]
+}

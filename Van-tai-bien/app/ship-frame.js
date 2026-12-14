@@ -215,7 +215,7 @@ body[data-frame4] .majorpane .card th{font-weight:600!important}
 body[data-frame4] .majorpane :is(.card td b,.card p b){color:var(--of-t1)!important}
 body[data-frame4] .majorpane .card [style*="font-size:12.5px"]{font-size:14px!important;color:var(--of-t2)!important}
 body[data-frame4] .majorpane .comparison-heading h2{color:#fff!important;background:none!important;box-shadow:none!important}
-:root[data-theme=dark] body[data-frame4] .majorpane{--of-t1:#E8EBFA;--of-t2:#C4C9E2;--of-t3:#9AA1BC}
+:root[data-theme=dark] body[data-frame4] .majorpane{--of-t1:#F3F5FF;--of-t2:#C9CFEA;--of-t3:#A9B1D6}
 /* Lưới thẻ: Tổng quan, Tài chính › 02, mục văn bản Chính sách */
 .of-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.of-body>*{min-width:0;margin:0!important}
 .of-body>.pp-panel{grid-column:1/-1;margin:0!important}.of-body>.of-wide,.of-body>.of-gap,.of-body>details,.of-body>.kpis,.of-body>.research-grid,.of-body>table,.of-body>.tablewrap,.of-body>.of-span{grid-column:1/-1}
@@ -234,8 +234,8 @@ body[data-frame4] .majorpane .comparison-heading h2{color:#fff!important;backgro
 html body .pp-subnav button{flex:0 0 auto;white-space:nowrap;font:500 12.5px/1.2 Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);color:var(--ink2,#3b4256);cursor:pointer}
 html body .pp-subnav button span{color:var(--muted,#7a8399);margin-right:5px;font-variant-numeric:tabular-nums}
 html body .pp-subnav button[aria-selected=true]{background:#E8ECFB;border-color:#2938A8;color:#1D2678;font-weight:700}
-:root[data-theme=dark] body .pp-subnav button{background:#161616;border-color:#2A2A2A;color:#C8CCE0}:root[data-theme=dark] body .pp-subnav button[aria-selected=true]{background:#2938A8;color:#fff}
-:root[data-theme=dark] .of-next{background:#161616;border-color:#2A2A2A;color:#C8CCE0}
+:root[data-theme=dark] body .pp-subnav button{background:#161616;border-color:#2A2A2A;color:#C9CFEA}:root[data-theme=dark] body .pp-subnav button[aria-selected=true]{background:#2938A8;color:#fff}
+:root[data-theme=dark] .of-next{background:#161616;border-color:#2A2A2A;color:#C9CFEA}
 @media (max-width:900px){.of-body,.fr-grid{grid-template-columns:minmax(0,1fr)}}`;
   document.head.append(st);
 }
@@ -383,7 +383,7 @@ function financePane() {
   const sec = el('section', 'section');
   sec.append(el('div', 'sectionhead', `<div><h2 class="sec">Tài chính ngành</h2><p>${esc(CFG.finIntro)}</p></div>`));
   const nav = el('div', 'pp-nav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Tài chính ngành'); sec.append(nav);
-  const subs = [['fin', 'Tài chính ngành', CFG.FIN.fin], ['companies', 'Doanh nghiệp niêm yết', CFG.FIN.companies]].map(([k, t, d], i) => {
+  const subs = [['fin', 'Tài chính ngành', CFG.FIN.fin], ['companies', 'Doanh nghiệp niêm yết', CFG.FIN.companies], ['rsflow', 'Sức mạnh giá', 'Cổ phiếu vận tải biển mạnh hay yếu hơn ngành và thị trường.']].map(([k, t, d], i) => {
     const num = String(i + 1).padStart(2, '0');
     const b = tabBtn('tabbtn pp-tab', `<span>${num}</span>${esc(t)}`, `of-mt14-${k}-tab`, k);
     const p = pane('pane-subpane pp-pane of-pane', `of-mt14-${k}`, k, b);
@@ -393,6 +393,9 @@ function financePane() {
     return {k, b, p};
   });
   subs.forEach((x, i) => keys(nav, subs.map(y => y.b), i));
+  // Sức mạnh giá luôn đứng cuối (sau Định giá do peer-valuation.js gắn thêm), số thứ tự theo vị trí.
+  const rsb = subs[2].b, renum = () => { if (rsb !== nav.lastElementChild) nav.append(rsb); [...nav.children].forEach((x, i) => { const sp = x.querySelector('span'), w = String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== w) sp.textContent = w; }); };
+  new MutationObserver(renum).observe(nav, {childList: true}); renum();
   finHost = el('div', 'of-fin'); finHost.id = CFG.finHost; subs[0].p.append(finHost);
   const cb = el('div', 'of-body'); subs[1].p.append(cb);
   const rest = $('.majorpane[data-tab="mt1"] .of-rest');
@@ -420,6 +423,7 @@ function open(tab, sub, push) {
   if (tab === 'mt14' && sub === 'valuation') { const v = $('#of-mt14-valuation-tab'); if (v) { v.click(); return; } }
   const hit = subs.find(x => x.k === sub) || subs[0];
   subs.forEach(x => { const on = x === hit; x.b.setAttribute('aria-selected', String(on)); x.b.classList.toggle('active', on); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; x.p.style.display = ''; });
+  if (hit.k === 'rsflow' && !hit.p.dataset.rsf) { hit.p.dataset.rsf = '1'; try { window.RSFlow?.build(hit.p, window.RS_FLOW?.shipping); } catch (e) { console.error(e); } }
   if (tab === 'mt14') { const v = $('#of-mt14-valuation'); if (v) { v.hidden = true; v.style.display = 'none'; $('#of-mt14-valuation-tab')?.setAttribute('aria-selected', 'false'); $('#of-mt14-valuation-tab')?.classList.remove('active'); } setTimeout(finBuild, 30); }
   if (hit.k === 'policy') openPol(inner || polCur);
   if (push) { const u = new URL(location.href); u.searchParams.set('sub', hit.k === 'policy' ? polCur : hit.k); u.hash = tab; history.replaceState(null, '', u.pathname + u.search + u.hash); }

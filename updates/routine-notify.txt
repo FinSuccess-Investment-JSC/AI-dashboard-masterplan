@@ -1,7 +1,4 @@
-Routine 13:00 02/12/2026 — xử lý 6/10 mục đầu hàng chờ.
-Đường (sugar.trade): thêm TRQ 2026 — hạn ngạch 139.000 t, đấu giá 18/11 phân giao 75.000 t (53,95%), 4 thương nhân; chưa có giá trúng thầu.
-Cảng (port.projects): không có tiến độ mới xác minh được, giữ nguyên.
-Xây dựng (province-index-bot): bản tin HHV Q3/2026 đã có trong trang; chỉ số giá Bắc Ninh chưa kiểm.
-Lỗi: port.throughput (moc.gov.vn 503), sugar.crop (không tìm được bài gốc), power.calendar (không có trong registry).
-Test nền có 12 lỗi sẵn có (test_agri, test_bizmap... và khối bl-08m chưa có lịch); không do lượt này.
+Routine tài liệu 14/12/2026 13:00 — chỉ xử lý được 2 mục D/C trong tổng 156 mục chờ.
+Đóng không sửa trang: oil.price-policy, oil.supply-news (watcher báo nhầm, chưa có văn bản/mốc mới).
+Chưa làm: power.calendar, construction.prices, insurance/retail.hot-topics, steel.policy và các mục còn lại (cần mở nguồn web từng mục).
 Chưa kiểm giao diện bằng trình duyệt.

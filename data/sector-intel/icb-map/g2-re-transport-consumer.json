@@ -1,0 +1,2445 @@
+{
+ "group": "g2",
+ "source": "Widata (industry_classification ICB cấp 4, stocks)",
+ "retrieved": "2026-12-11",
+ "sectors": {
+  "re": [
+   {
+    "t": "VHM",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "VIC",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "NVL",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "KDH",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "NLG",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "DXG",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "PDR",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "DIG",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "CEO",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "AGG",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "TCH",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "NTL",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "DXS",
+    "icb4": "8637",
+    "existing": true,
+    "reason": "phát triển BĐS nhà ở/đô thị"
+   },
+   {
+    "t": "VRE",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "BĐS thương mại (trung tâm thương mại)"
+   },
+   {
+    "t": "HPX",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "HD2",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "NVT",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "NBB",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "KOS",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "LSG",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "MBT",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "PVR",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "LGL",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "FIR",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "RCL",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "HDC",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "D11",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "NDN",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "SSH",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "HU6",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "VPI",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "HD6",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "HD8",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "LDG",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "DRH",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "VRC",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "ITC",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "VNI",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "VPH",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "DLR",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "SCR",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "QCG",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "HQC",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "SDU",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "CCL",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "PVL",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "PWA",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "TDH",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "LEC",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "HAR",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "SGR",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "BVL",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS nhà ở/đô thị theo tên công ty"
+   },
+   {
+    "t": "DTA",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển BĐS (Đệ Tam), ICB 8633"
+   },
+   {
+    "t": "CRE",
+    "icb4": "8637",
+    "existing": false,
+    "reason": "dịch vụ/môi giới/phát triển BĐS (ICB 8637)"
+   },
+   {
+    "t": "CRV",
+    "icb4": "8637",
+    "existing": false,
+    "reason": "dịch vụ/môi giới/phát triển BĐS (ICB 8637)"
+   },
+   {
+    "t": "KHG",
+    "icb4": "8637",
+    "existing": false,
+    "reason": "dịch vụ/môi giới/phát triển BĐS (ICB 8637)"
+   },
+   {
+    "t": "DTR",
+    "icb4": "8637",
+    "existing": false,
+    "reason": "dịch vụ/môi giới/phát triển BĐS (ICB 8637)"
+   },
+   {
+    "t": "DCH",
+    "icb4": "8637",
+    "existing": false,
+    "reason": "dịch vụ/môi giới/phát triển BĐS (ICB 8637)"
+   },
+   {
+    "t": "NRC",
+    "icb4": "8637",
+    "existing": false,
+    "reason": "dịch vụ/môi giới/phát triển BĐS (ICB 8637)"
+   },
+   {
+    "t": "TAL",
+    "icb4": "8637",
+    "existing": false,
+    "reason": "dịch vụ/môi giới/phát triển BĐS (ICB 8637)"
+   }
+  ],
+  "kcn": [
+   {
+    "t": "KBC",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "IDC",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "SZC",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "SIP",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "LHG",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "NTC",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "D2D",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "BCM",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "VGC",
+    "icb4": "8633",
+    "existing": true,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "TIP",
+    "icb4": "8674",
+    "existing": true,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "SZB",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "SZL",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "SZG",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "SNZ",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "MH3",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "HPI",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "PXL",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "IDV",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "ITA",
+    "icb4": "8633",
+    "existing": false,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   },
+   {
+    "t": "VRG",
+    "icb4": "2357",
+    "existing": false,
+    "reason": "phát triển/cho thuê KCN theo tên công ty"
+   }
+  ],
+  "port": [
+   {
+    "t": "GMD",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "khai thác cảng/container"
+   },
+   {
+    "t": "PHP",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "khai thác cảng/container"
+   },
+   {
+    "t": "SGP",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "khai thác cảng/container"
+   },
+   {
+    "t": "VSC",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "khai thác cảng/container"
+   },
+   {
+    "t": "CDN",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "khai thác cảng/container"
+   },
+   {
+    "t": "DVP",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "khai thác cảng/container"
+   },
+   {
+    "t": "PDN",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "khai thác cảng/container"
+   },
+   {
+    "t": "CLL",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "CAG",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "CCT",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "TCL",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "CCR",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "QSP",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "CCP",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "CPI",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "PAP",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "TOS",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "PSP",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "DXP",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "TNP",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "QNP",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "CMP",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "NAP",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "PNP",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "VGR",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "TUG",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "SAC",
+    "icb4": "2771",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "CQN",
+    "icb4": "2771",
+    "existing": false,
+    "reason": "khai thác cảng/bến theo tên công ty"
+   },
+   {
+    "t": "TPS",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "GIC",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "STG",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "ILB",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "PRC",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "VGP",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "VSM",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "IST",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "TCW",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "VSG",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "DNL",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "VIN",
+    "icb4": "2771",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "PLO",
+    "icb4": "2771",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "VXT",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "TMS",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "TOT",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "VFC",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "HMH",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "VLG",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   },
+   {
+    "t": "MVN",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "kho bãi/ICD/logistics cảng/depot container"
+   }
+  ],
+  "ship": [
+   {
+    "t": "PVT",
+    "icb4": "2773",
+    "existing": true,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "VTO",
+    "icb4": "2773",
+    "existing": true,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "VIP",
+    "icb4": "2773",
+    "existing": true,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "PVP",
+    "icb4": "2773",
+    "existing": true,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "GSP",
+    "icb4": "7573",
+    "existing": true,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "VOS",
+    "icb4": "2773",
+    "existing": true,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "VNA",
+    "icb4": "2773",
+    "existing": true,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "HAH",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "VFR",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "VST",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "SSG",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "NOS",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "PCT",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "GTX",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "VPA",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "SGS",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "ISG",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   },
+   {
+    "t": "SKG",
+    "icb4": "2773",
+    "existing": false,
+    "reason": "vận tải biển/tàu dầu/tàu container"
+   }
+  ],
+  "aviation": [
+   {
+    "t": "HVN",
+    "icb4": "5751",
+    "existing": true,
+    "reason": "hãng bay/sân bay/dịch vụ hàng không"
+   },
+   {
+    "t": "VJC",
+    "icb4": "5751",
+    "existing": true,
+    "reason": "hãng bay/sân bay/dịch vụ hàng không"
+   },
+   {
+    "t": "ACV",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "hãng bay/sân bay/dịch vụ hàng không"
+   },
+   {
+    "t": "SCS",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "hãng bay/sân bay/dịch vụ hàng không"
+   },
+   {
+    "t": "NCT",
+    "icb4": "2771",
+    "existing": true,
+    "reason": "hãng bay/sân bay/dịch vụ hàng không"
+   },
+   {
+    "t": "SGN",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "hãng bay/sân bay/dịch vụ hàng không"
+   },
+   {
+    "t": "AST",
+    "icb4": "5377",
+    "existing": true,
+    "reason": "hãng bay/sân bay/dịch vụ hàng không"
+   },
+   {
+    "t": "SAS",
+    "icb4": "2777",
+    "existing": true,
+    "reason": "hãng bay/sân bay/dịch vụ hàng không"
+   },
+   {
+    "t": "NAS",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "hãng bay/sân bay/dịch vụ hàng không"
+   },
+   {
+    "t": "MAS",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "hãng bay/sân bay/dịch vụ hàng không"
+   },
+   {
+    "t": "CIA",
+    "icb4": "2777",
+    "existing": false,
+    "reason": "hãng bay/sân bay/dịch vụ hàng không"
+   }
+  ],
+  "auto": [
+   {
+    "t": "TMT",
+    "icb4": "3353",
+    "existing": true,
+    "reason": "ô tô/phụ tùng/đại lý"
+   },
+   {
+    "t": "VEA",
+    "icb4": "3353",
+    "existing": true,
+    "reason": "ô tô/phụ tùng/đại lý"
+   },
+   {
+    "t": "HHS",
+    "icb4": "3353",
+    "existing": false,
+    "reason": "ô tô/phụ tùng/đại lý"
+   },
+   {
+    "t": "VMA",
+    "icb4": "3353",
+    "existing": false,
+    "reason": "ô tô/phụ tùng/đại lý"
+   },
+   {
+    "t": "GGG",
+    "icb4": "2753",
+    "existing": false,
+    "reason": "ô tô/phụ tùng/đại lý"
+   },
+   {
+    "t": "HTL",
+    "icb4": "2753",
+    "existing": false,
+    "reason": "ô tô/phụ tùng/đại lý"
+   },
+   {
+    "t": "FT1",
+    "icb4": "3355",
+    "existing": false,
+    "reason": "ô tô/phụ tùng/đại lý"
+   },
+   {
+    "t": "HAX",
+    "icb4": "5379",
+    "existing": true,
+    "reason": "ô tô/phụ tùng/đại lý"
+   },
+   {
+    "t": "SVC",
+    "icb4": "5379",
+    "existing": true,
+    "reason": "ô tô/phụ tùng/đại lý"
+   },
+   {
+    "t": "CTF",
+    "icb4": "5379",
+    "existing": true,
+    "reason": "ô tô/phụ tùng/đại lý"
+   },
+   {
+    "t": "SRC",
+    "icb4": "3357",
+    "existing": false,
+    "reason": "săm lốp (phụ tùng ô tô-xe máy)"
+   },
+   {
+    "t": "CSM",
+    "icb4": "3357",
+    "existing": false,
+    "reason": "săm lốp (phụ tùng ô tô-xe máy)"
+   },
+   {
+    "t": "DRC",
+    "icb4": "3357",
+    "existing": false,
+    "reason": "săm lốp (phụ tùng ô tô-xe máy)"
+   }
+  ],
+  "retail": [
+   {
+    "t": "MWG",
+    "icb4": "5373",
+    "existing": true,
+    "reason": "bán lẻ"
+   },
+   {
+    "t": "DMX",
+    "icb4": "5373",
+    "existing": false,
+    "reason": "bán lẻ"
+   },
+   {
+    "t": "DGW",
+    "icb4": "5373",
+    "existing": true,
+    "reason": "bán lẻ"
+   },
+   {
+    "t": "FRT",
+    "icb4": "5379",
+    "existing": true,
+    "reason": "bán lẻ"
+   },
+   {
+    "t": "PNJ",
+    "icb4": "5379",
+    "existing": true,
+    "reason": "bán lẻ"
+   },
+   {
+    "t": "PET",
+    "icb4": "5379",
+    "existing": true,
+    "reason": "bán lẻ"
+   }
+  ],
+  "textile": [
+   {
+    "t": "STK",
+    "icb4": "3763",
+    "existing": true,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "HSM",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "TVT",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "SPB",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "NTT",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "DM7",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "DCG",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "NJC",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "BDG",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "VGT",
+    "icb4": "3763",
+    "existing": true,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "HTG",
+    "icb4": "3763",
+    "existing": true,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "VDN",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "HUG",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "MSH",
+    "icb4": "3763",
+    "existing": true,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "HNI",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "HDM",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "NDT",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "VTI",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "HLT",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "PPH",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "TNG",
+    "icb4": "3763",
+    "existing": true,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "GMC",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "BVN",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "M10",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "MGG",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "VGG",
+    "icb4": "3763",
+    "existing": true,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "PTG",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "MNB",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "BMG",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "GIL",
+    "icb4": "3763",
+    "existing": true,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "TCM",
+    "icb4": "3763",
+    "existing": true,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "KMR",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "AAT",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "FTM",
+    "icb4": "3763",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "GTD",
+    "icb4": "3765",
+    "existing": false,
+    "reason": "dệt/may/sợi/giày dép theo tên công ty"
+   },
+   {
+    "t": "ADS",
+    "icb4": "1353",
+    "existing": true,
+    "reason": "Damsan, sợi/dệt may (ICB 1353 nhưng giữ vì đã có trong rổ)"
+   }
+  ],
+  "telecom": [
+   {
+    "t": "FOX",
+    "icb4": "6535",
+    "existing": true,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "CTR",
+    "icb4": "6535",
+    "existing": true,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "VGI",
+    "icb4": "6535",
+    "existing": true,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "PTO",
+    "icb4": "6535",
+    "existing": false,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "VTC",
+    "icb4": "6535",
+    "existing": true,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "ABC",
+    "icb4": "6575",
+    "existing": true,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "MFS",
+    "icb4": "6575",
+    "existing": true,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "TTN",
+    "icb4": "6575",
+    "existing": true,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "VTK",
+    "icb4": "9578",
+    "existing": false,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "LTC",
+    "icb4": "9578",
+    "existing": false,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "POT",
+    "icb4": "9578",
+    "existing": true,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "VIE",
+    "icb4": "9578",
+    "existing": false,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "SMT",
+    "icb4": "9578",
+    "existing": false,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "PMT",
+    "icb4": "9578",
+    "existing": false,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "TST",
+    "icb4": "9578",
+    "existing": false,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "ICT",
+    "icb4": "9578",
+    "existing": true,
+    "reason": "viễn thông/hạ tầng viễn thông"
+   },
+   {
+    "t": "FPT",
+    "icb4": "9533",
+    "existing": false,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   },
+   {
+    "t": "CMG",
+    "icb4": "9533",
+    "existing": false,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   },
+   {
+    "t": "SBD",
+    "icb4": "9533",
+    "existing": false,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   },
+   {
+    "t": "CMT",
+    "icb4": "9533",
+    "existing": false,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   },
+   {
+    "t": "PAI",
+    "icb4": "9533",
+    "existing": false,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   },
+   {
+    "t": "SGT",
+    "icb4": "9537",
+    "existing": true,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   },
+   {
+    "t": "ONW",
+    "icb4": "9537",
+    "existing": false,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   },
+   {
+    "t": "VNZ",
+    "icb4": "9537",
+    "existing": false,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   },
+   {
+    "t": "ELC",
+    "icb4": "9537",
+    "existing": true,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   },
+   {
+    "t": "PIA",
+    "icb4": "9537",
+    "existing": false,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   },
+   {
+    "t": "VLA",
+    "icb4": "9537",
+    "existing": false,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   },
+   {
+    "t": "SRA",
+    "icb4": "9537",
+    "existing": false,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   },
+   {
+    "t": "ITD",
+    "icb4": "9537",
+    "existing": false,
+    "reason": "CNTT/phần mềm/dịch vụ máy tính"
+   }
+  ],
+  "pharma": [
+   {
+    "t": "DHN",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "GPC",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DHT",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "BIO",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "NHD",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DCL",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "IMP",
+    "icb4": "4577",
+    "existing": true,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "TW3",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "MKP",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "SPM",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "OPC",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DP2",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "VDP",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "NDP",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DP1",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "CDP",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "PMC",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DPP",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "MTP",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DHG",
+    "icb4": "4577",
+    "existing": true,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "PBC",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DTP",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "NTF",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DDN",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DBT",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "YTC",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DTG",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DBD",
+    "icb4": "4577",
+    "existing": true,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DPH",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DP3",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "MED",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DVM",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "LDP",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "TRA",
+    "icb4": "4577",
+    "existing": true,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "PPP",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "UPH",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "HDP",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DVN",
+    "icb4": "4577",
+    "existing": true,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DHD",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "AGP",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "BCP",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "NDC",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "DBM",
+    "icb4": "4577",
+    "existing": false,
+    "reason": "dược phẩm"
+   },
+   {
+    "t": "TTD",
+    "icb4": "4533",
+    "existing": false,
+    "reason": "dịch vụ y tế/bệnh viện"
+   },
+   {
+    "t": "TNH",
+    "icb4": "4533",
+    "existing": true,
+    "reason": "dịch vụ y tế/bệnh viện"
+   },
+   {
+    "t": "JVC",
+    "icb4": "4535",
+    "existing": false,
+    "reason": "thiết bị/vật dụng y tế"
+   },
+   {
+    "t": "AMP",
+    "icb4": "4535",
+    "existing": false,
+    "reason": "thiết bị/vật dụng y tế"
+   },
+   {
+    "t": "DMC",
+    "icb4": "4535",
+    "existing": true,
+    "reason": "thiết bị/vật dụng y tế"
+   },
+   {
+    "t": "MEF",
+    "icb4": "4535",
+    "existing": false,
+    "reason": "thiết bị/vật dụng y tế"
+   },
+   {
+    "t": "AMV",
+    "icb4": "4535",
+    "existing": false,
+    "reason": "thiết bị/vật dụng y tế"
+   },
+   {
+    "t": "DTH",
+    "icb4": "4535",
+    "existing": false,
+    "reason": "thiết bị/vật dụng y tế"
+   },
+   {
+    "t": "DNM",
+    "icb4": "4535",
+    "existing": false,
+    "reason": "thiết bị/vật dụng y tế"
+   },
+   {
+    "t": "MRF",
+    "icb4": "4537",
+    "existing": false,
+    "reason": "thiết bị/vật dụng y tế"
+   },
+   {
+    "t": "VHE",
+    "icb4": "5333",
+    "existing": false,
+    "reason": "bán lẻ dược/dược liệu"
+   },
+   {
+    "t": "VMD",
+    "icb4": "5333",
+    "existing": false,
+    "reason": "bán lẻ dược/dược liệu"
+   }
+  ]
+ },
+ "skipped": [
+  {
+   "t": "CKG",
+   "icb4": "8637",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "VCG",
+   "icb4": "8633",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "HDG",
+   "icb4": "8633",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "ASM",
+   "icb4": "8633",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "CII",
+   "icb4": "8633",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "IJC",
+   "icb4": "2357",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "HTI",
+   "icb4": "2357",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "QCC",
+   "icb4": "2357",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "TID",
+   "icb4": "8633",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "LAI",
+   "icb4": "8633",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "PPI",
+   "icb4": "8633",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "TIX",
+   "icb4": "8633",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "CCS",
+   "icb4": "8671",
+   "reason": "đa ngành/xây dựng/hạ tầng, không rõ BĐS hay KCN là hoạt động chính"
+  },
+  {
+   "t": "SID",
+   "icb4": "8637",
+   "reason": "ICB 8637 nhưng hoạt động chính không rõ qua tên"
+  },
+  {
+   "t": "TN1",
+   "icb4": "8637",
+   "reason": "ICB 8637 nhưng hoạt động chính không rõ qua tên"
+  },
+  {
+   "t": "BIG",
+   "icb4": "8637",
+   "reason": "ICB 8637 nhưng hoạt động chính không rõ qua tên"
+  },
+  {
+   "t": "UNI",
+   "icb4": "8637",
+   "reason": "ICB 8637 nhưng hoạt động chính không rõ qua tên"
+  },
+  {
+   "t": "FTI",
+   "icb4": "8637",
+   "reason": "ICB 8637 nhưng hoạt động chính không rõ qua tên"
+  },
+  {
+   "t": "DOC",
+   "icb4": "4573",
+   "reason": "vật tư nông nghiệp/thú y, không phải dược người"
+  },
+  {
+   "t": "VNY",
+   "icb4": "4577",
+   "reason": "vật tư nông nghiệp/thú y, không phải dược người"
+  },
+  {
+   "t": "VET",
+   "icb4": "4577",
+   "reason": "vật tư nông nghiệp/thú y, không phải dược người"
+  },
+  {
+   "t": "MKV",
+   "icb4": "4577",
+   "reason": "vật tư nông nghiệp/thú y, không phải dược người"
+  },
+  {
+   "t": "VXP",
+   "icb4": "4577",
+   "reason": "vật tư nông nghiệp/thú y, không phải dược người"
+  },
+  {
+   "t": "VNF",
+   "icb4": "2777",
+   "reason": "giao nhận/forwarder thuần, không phải cảng/kho bãi"
+  },
+  {
+   "t": "ULG",
+   "icb4": "2777",
+   "reason": "giao nhận/forwarder thuần, không phải cảng/kho bãi"
+  },
+  {
+   "t": "VNT",
+   "icb4": "2771",
+   "reason": "giao nhận/forwarder thuần, không phải cảng/kho bãi"
+  },
+  {
+   "t": "VTX",
+   "icb4": "2777",
+   "reason": "giao nhận/forwarder thuần, không phải cảng/kho bãi"
+  },
+  {
+   "t": "VNL",
+   "icb4": "2773",
+   "reason": "giao nhận/forwarder thuần, không phải cảng/kho bãi"
+  },
+  {
+   "t": "SHC",
+   "icb4": "2773",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "VSA",
+   "icb4": "2773",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "DDM",
+   "icb4": "2773",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "SAL",
+   "icb4": "2773",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "VMS",
+   "icb4": "2773",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "DOP",
+   "icb4": "2773",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "PJT",
+   "icb4": "2777",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "PTS",
+   "icb4": "2773",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "PTT",
+   "icb4": "2777",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "PTH",
+   "icb4": "2777",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "WTC",
+   "icb4": "2773",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "SWC",
+   "icb4": "2773",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "TRS",
+   "icb4": "2773",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "SFI",
+   "icb4": "2773",
+   "reason": "vận tải thủy nội địa/đại lý hàng hải/dịch vụ hàng hải, không rõ vận tải biển"
+  },
+  {
+   "t": "X20",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "X26",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "A32",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "AG1",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "SVD",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "MPT",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "KSD",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "TTG",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "SGI",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "TDT",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "TET",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "VDG",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "THM",
+   "icb4": "3763",
+   "reason": "ICB 3763 nhưng tên không rõ hoạt động dệt may"
+  },
+  {
+   "t": "VVS",
+   "icb4": "3353",
+   "reason": "máy/cơ khí/cao su công nghiệp, không rõ ô tô"
+  },
+  {
+   "t": "DAS",
+   "icb4": "3355",
+   "reason": "máy/cơ khí/cao su công nghiệp, không rõ ô tô"
+  },
+  {
+   "t": "CK8",
+   "icb4": "2753",
+   "reason": "máy/cơ khí/cao su công nghiệp, không rõ ô tô"
+  },
+  {
+   "t": "MAC",
+   "icb4": "2753",
+   "reason": "máy/cơ khí/cao su công nghiệp, không rõ ô tô"
+  },
+  {
+   "t": "BHC",
+   "icb4": "2753",
+   "reason": "máy/cơ khí/cao su công nghiệp, không rõ ô tô"
+  },
+  {
+   "t": "PMS",
+   "icb4": "2753",
+   "reason": "máy/cơ khí/cao su công nghiệp, không rõ ô tô"
+  },
+  {
+   "t": "IRC",
+   "icb4": "3357",
+   "reason": "máy/cơ khí/cao su công nghiệp, không rõ ô tô"
+  },
+  {
+   "t": "LMH",
+   "icb4": "5373",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "HTM",
+   "icb4": "5373",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "KTC",
+   "icb4": "5373",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "TNA",
+   "icb4": "5373",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "CRC",
+   "icb4": "5375",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "FID",
+   "icb4": "5375",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "TTH",
+   "icb4": "5377",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "TIE",
+   "icb4": "5377",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "SDV",
+   "icb4": "5377",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "CLX",
+   "icb4": "5337",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "BNA",
+   "icb4": "5337",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "GCF",
+   "icb4": "5337",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "FHN",
+   "icb4": "5337",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "HAF",
+   "icb4": "5337",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "HGI",
+   "icb4": "5337",
+   "reason": "bán lẻ tổng hợp/thương mại, không rõ bán lẻ tiêu dùng chính"
+  },
+  {
+   "t": "VNB",
+   "icb4": "5379",
+   "reason": "nhà sách/giáo dục, xếp là xuất bản-giáo dục chứ không phải bán lẻ"
+  },
+  {
+   "t": "SMN",
+   "icb4": "5379",
+   "reason": "nhà sách/giáo dục, xếp là xuất bản-giáo dục chứ không phải bán lẻ"
+  },
+  {
+   "t": "BED",
+   "icb4": "5379",
+   "reason": "nhà sách/giáo dục, xếp là xuất bản-giáo dục chứ không phải bán lẻ"
+  },
+  {
+   "t": "NBE",
+   "icb4": "5379",
+   "reason": "nhà sách/giáo dục, xếp là xuất bản-giáo dục chứ không phải bán lẻ"
+  },
+  {
+   "t": "QST",
+   "icb4": "5379",
+   "reason": "nhà sách/giáo dục, xếp là xuất bản-giáo dục chứ không phải bán lẻ"
+  },
+  {
+   "t": "EBS",
+   "icb4": "5379",
+   "reason": "nhà sách/giáo dục, xếp là xuất bản-giáo dục chứ không phải bán lẻ"
+  },
+  {
+   "t": "PNC",
+   "icb4": "5379",
+   "reason": "nhà sách/giáo dục, xếp là xuất bản-giáo dục chứ không phải bán lẻ"
+  },
+  {
+   "t": "SED",
+   "icb4": "5379",
+   "reason": "nhà sách/giáo dục, xếp là xuất bản-giáo dục chứ không phải bán lẻ"
+  },
+  {
+   "t": "DAD",
+   "icb4": "5379",
+   "reason": "nhà sách/giáo dục, xếp là xuất bản-giáo dục chứ không phải bán lẻ"
+  },
+  {
+   "t": "STH",
+   "icb4": "5379",
+   "reason": "nhà sách/giáo dục, xếp là xuất bản-giáo dục chứ không phải bán lẻ"
+  },
+  {
+   "t": "EFI",
+   "icb4": "5379",
+   "reason": "nhà sách/giáo dục, xếp là xuất bản-giáo dục chứ không phải bán lẻ"
+  },
+  {
+   "t": "GCB",
+   "icb4": "5379",
+   "reason": "thương mại/xăng dầu/dịch vụ địa phương, không rõ bán lẻ"
+  },
+  {
+   "t": "SFC",
+   "icb4": "5379",
+   "reason": "thương mại/xăng dầu/dịch vụ địa phương, không rõ bán lẻ"
+  },
+  {
+   "t": "COM",
+   "icb4": "5379",
+   "reason": "thương mại/xăng dầu/dịch vụ địa phương, không rõ bán lẻ"
+  },
+  {
+   "t": "CMV",
+   "icb4": "5379",
+   "reason": "thương mại/xăng dầu/dịch vụ địa phương, không rõ bán lẻ"
+  },
+  {
+   "t": "TMC",
+   "icb4": "5379",
+   "reason": "thương mại/xăng dầu/dịch vụ địa phương, không rõ bán lẻ"
+  },
+  {
+   "t": "HTC",
+   "icb4": "5379",
+   "reason": "thương mại/xăng dầu/dịch vụ địa phương, không rõ bán lẻ"
+  },
+  {
+   "t": "BMF",
+   "icb4": "5379",
+   "reason": "thương mại/xăng dầu/dịch vụ địa phương, không rõ bán lẻ"
+  },
+  {
+   "t": "CCI",
+   "icb4": "5379",
+   "reason": "thương mại/xăng dầu/dịch vụ địa phương, không rõ bán lẻ"
+  },
+  {
+   "t": "DST",
+   "icb4": "5379",
+   "reason": "thương mại/xăng dầu/dịch vụ địa phương, không rõ bán lẻ"
+  },
+  {
+   "t": "BTT",
+   "icb4": "5379",
+   "reason": "thương mại/xăng dầu/dịch vụ địa phương, không rõ bán lẻ"
+  },
+  {
+   "t": "CEN",
+   "icb4": "5379",
+   "reason": "thương mại/xăng dầu/dịch vụ địa phương, không rõ bán lẻ"
+  },
+  {
+   "t": "CPH",
+   "icb4": "5377",
+   "reason": "thương mại/xăng dầu/dịch vụ địa phương, không rõ bán lẻ"
+  },
+  {
+   "t": "KST",
+   "icb4": "9578",
+   "reason": "ICB 9578 nhưng tên không rõ thiết bị viễn thông"
+  },
+  {
+   "t": "ONE",
+   "icb4": "9578",
+   "reason": "ICB 9578 nhưng tên không rõ thiết bị viễn thông"
+  },
+  {
+   "t": "CKV",
+   "icb4": "9578",
+   "reason": "ICB 9578 nhưng tên không rõ thiết bị viễn thông"
+  },
+  {
+   "t": "VHG",
+   "icb4": "9578",
+   "reason": "ICB 9578 nhưng tên không rõ thiết bị viễn thông"
+  },
+  {
+   "t": "PSD",
+   "icb4": "9578",
+   "reason": "ICB 9578 nhưng tên không rõ thiết bị viễn thông"
+  },
+  {
+   "t": "VTH",
+   "icb4": "9578",
+   "reason": "ICB 9578 nhưng tên không rõ thiết bị viễn thông"
+  },
+  {
+   "t": "VTE",
+   "icb4": "9578",
+   "reason": "ICB 9578 nhưng tên không rõ thiết bị viễn thông"
+  },
+  {
+   "t": "SAM",
+   "icb4": "9578",
+   "reason": "ICB 9578 nhưng tên không rõ thiết bị viễn thông"
+  },
+  {
+   "t": "PMJ",
+   "icb4": "9578",
+   "reason": "ICB 9578 nhưng tên không rõ thiết bị viễn thông"
+  },
+  {
+   "t": "TYA",
+   "icb4": "9578",
+   "reason": "ICB 9578 nhưng tên không rõ thiết bị viễn thông"
+  },
+  {
+   "t": "TGP",
+   "icb4": "9578",
+   "reason": "ICB 9578 nhưng tên không rõ thiết bị viễn thông"
+  },
+  {
+   "t": "VTP",
+   "icb4": "2771",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "EMS",
+   "icb4": "2771",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "SCO",
+   "icb4": "2771",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "ILS",
+   "icb4": "2771",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "HHV",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "DS3",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "DDH",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "HCT",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "HTV",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "TED",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "TR1",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "VSE",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "TRV",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "VBT",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "HHG",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "DL1",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  },
+  {
+   "t": "ASG",
+   "icb4": "2777",
+   "reason": "bưu chính/hạ tầng giao thông/vận tải đường bộ-sắt-thủy, ngoài phạm vi"
+  }
+ ]
+}

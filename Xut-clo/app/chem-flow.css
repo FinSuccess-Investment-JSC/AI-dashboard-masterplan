@@ -37,7 +37,7 @@
 .cf-node.hi,.cf-node.pin{box-shadow:0 0 0 2px color-mix(in srgb,var(--cf-c,#2938A8) 45%,transparent)}
 .cf-node.hi-g{box-shadow:0 0 0 2px #1f9d55}.cf-node.hi-r{box-shadow:0 0 0 2px #dd4b1a}.cf-node.hi-a{box-shadow:0 0 0 2px #c98a00}.cf-node.hi-n{box-shadow:0 0 0 2px #9aa1b2}
 .cf-node[hidden],.cf-lane[hidden]{display:none}
-:root[data-theme=dark] .cf-node{background:#161a24;border-color:#2a2f3d;color:#e6e9f5}
+:root[data-theme=dark] .cf-node{background:#161616;border-color:#2A2A2A;color:#F3F5FF}
 :root[data-theme=dark] .cf-input,:root[data-theme=dark] .cf-aux,:root[data-theme=dark] .cf-market{background:transparent}
 
 /* P4 – Xút – Clo · 0.1 Chuỗi giá trị (app/chloralkali-chain.js) */
@@ -80,3 +80,42 @@ i.sq{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-alig
 /* 02/12/2026 · sơ đồ chuỗi giá trị đầu tab Bức tranh (app/chloralkali-chains.js) */
 .xc-vc .cf-grid{min-width:860px;column-gap:34px;grid-template-columns:repeat(var(--cf-cols),minmax(118px,1fr))}
 .xc-vc-note{font-size:11.5px;color:#5a6682;margin:6px 0 0}
+
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .cf-colh{color:#A9B1D6}
+html[data-theme="dark"] .cf-node .cf-s{color:#A9B1D6}
+html[data-theme="dark"] .cf-tk{background:#1F1F1F;color:#F3F5FF}
+html[data-theme="dark"] .cf-tk.proj{color:#FFD45D}
+html[data-theme="dark"] .cf-tk.test{color:#A9B1D6}
+html[data-theme="dark"] .cf-integ{background:#1F1F1F}
+html[data-theme="dark"] .cf-integ .cf-f{color:#FFD45D}
+html[data-theme="dark"] .xc-cf-tks button{color:#F3F5FF}
+html[data-theme="dark"] .xc-cf-legend{color:#A9B1D6}
+html[data-theme="dark"] .xc-cf-legend b{color:#FFD45D}
+html[data-theme="dark"] .xc-cf-detail{background:#1F1F1F}
+html[data-theme="dark"] .xc-cf-detail h4{color:#59C5C8}
+html[data-theme="dark"] .xc-cf-detail dt{color:#A9B1D6}
+html[data-theme="dark"] .xc-cf-sub{color:#A9B1D6}
+html[data-theme="dark"] .xc-cf-src{color:#A9B1D6}
+html[data-theme="dark"] .xc-cf-src a{color:#8FB6FF}
+html[data-theme="dark"] .xc-cf-x{color:#A9B1D6}
+html[data-theme="dark"] .xc-dr-path{color:#F3F5FF}
+html[data-theme="dark"] .xc-co-k{color:#A9B1D6}
+html[data-theme="dark"] .xc-co-tiles div{background:#1F1F1F}
+html[data-theme="dark"] .xc-co-tiles span{color:#F3F5FF}
+html[data-theme="dark"] .xc-co-tiles small{color:#A9B1D6}
+html[data-theme="dark"] .xc-co-n{color:#A9B1D6}
+html[data-theme="dark"] .xc-co-sim summary{color:#8FB6FF}
+html[data-theme="dark"] .xc-co-out b{color:#F3F5FF}
+html[data-theme="dark"] .xc-co-flow small{color:#A9B1D6}
+html[data-theme="dark"] .xc-co-flow .a{color:#A9B1D6}
+html[data-theme="dark"] .xc-co-flow .b{color:#FFD45D;background:#1F1F1F}
+html[data-theme="dark"] .xc-co-flow i{color:#A9B1D6}
+html[data-theme="dark"] .xc-co-lim ul{color:#F3F5FF}
+html[data-theme="dark"] .xc-dr-g{background:#1F1F1F}
+html[data-theme="dark"] .xc-dr-gh{color:#59C5C8}
+html[data-theme="dark"] .xc-dr-g small{color:#A9B1D6}
+html[data-theme="dark"] .xc-dr-g b{color:#F3F5FF}
+html[data-theme="dark"] .xc-dr-g em{color:#A9B1D6}
+html[data-theme="dark"] .cf-list{color:#F3F5FF}
+html[data-theme="dark"] .xc-vc-note{color:#A9B1D6}

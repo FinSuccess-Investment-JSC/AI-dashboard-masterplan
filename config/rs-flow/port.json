@@ -1,0 +1,156 @@
+{
+  "sector": "port",
+  "label": "Cảng biển",
+  "dashboard": "Cang-bien",
+  "filter_groups": [
+    {
+      "id": "port",
+      "label": "Cảng biển",
+      "members": [
+        "port"
+      ]
+    },
+    {
+      "id": "shipping",
+      "label": "Vận tải container",
+      "members": [
+        "shipping"
+      ]
+    },
+    {
+      "id": "air",
+      "label": "Dịch vụ hàng không",
+      "members": [
+        "air"
+      ]
+    },
+    {
+      "id": "logistics",
+      "label": "Kho bãi & logistics",
+      "members": [
+        "logistics"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "port",
+    "shipping",
+    "air",
+    "logistics"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "GMD",
+      "group": "port",
+      "name": "CTCP Gemadept"
+    },
+    {
+      "t": "PHP",
+      "group": "port",
+      "name": "CTCP Cảng Hải Phòng"
+    },
+    {
+      "t": "SGP",
+      "group": "port",
+      "name": "CTCP Cảng Sài Gòn"
+    },
+    {
+      "t": "VSC",
+      "group": "port",
+      "name": "CTCP Container Việt Nam (Viconship)"
+    },
+    {
+      "t": "CDN",
+      "group": "port",
+      "name": "CTCP Cảng Đà Nẵng"
+    },
+    {
+      "t": "DVP",
+      "group": "port",
+      "name": "CTCP Đầu tư và Phát triển Cảng Đình Vũ"
+    },
+    {
+      "t": "PDN",
+      "group": "port",
+      "name": "CTCP Cảng Đồng Nai"
+    },
+    {
+      "t": "HAH",
+      "group": "shipping",
+      "name": "CTCP Vận tải và Xếp dỡ Hải An"
+    },
+    {
+      "t": "SCS",
+      "group": "air",
+      "name": "CTCP Dịch vụ Hàng hóa Sài Gòn"
+    },
+    {
+      "t": "SGN",
+      "group": "air",
+      "name": "CTCP Phục vụ Mặt đất Sài Gòn"
+    },
+    {
+      "t": "TCL",
+      "group": "logistics",
+      "name": "CTCP Đại lý Giao nhận Vận tải Xếp dỡ Tân Cảng"
+    },
+    {
+      "t": "STG",
+      "group": "logistics",
+      "name": "CTCP Kho vận Miền Nam"
+    }
+  ]
+}

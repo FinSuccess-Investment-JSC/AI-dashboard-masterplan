@@ -49,7 +49,7 @@ refresh:
       - data/raw/valuation-bt-cache/
     when: always
   rules:
-    - if: $JOB == "hydro"
+    - if: $JOB == "hydro" || $JOB == "sector-journal" || $SCHED
       when: never
     - if: $CI_PIPELINE_SOURCE =~ /^(schedule|web|api)$/
   variables:
@@ -193,6 +193,42 @@ sync-github:
 # Đăng bản website ngành song song với GitHub Pages: lấy HEAD mới nhất của main (sau job refresh nếu có),
 # chép các file được git theo dõi, bỏ thư mục/tệp bắt đầu bằng "." hoặc "_" (như Jekyll của GitHub Pages).
 # Chỉ đăng khi commit khác bản đang chạy (deploy-sha.txt); FORCE_PAGES=true để ép.
+# ── Nhật ký chuyên viên ngành: AI soạn nháp (11/12/2026, updates/sector-journal-routine.md) ──
+# Lịch: "30 8,16 * * *" SCHED=journal · "0 8 * * 1" SCHED=weekly (Asia/Ho_Chi_Minh). Cần biến CLAUDE_CODE_OAUTH_TOKEN.
+sector-journal:
+  timeout: 45m
+  resource_group: dashboard-data-refresh
+  before_script: []
+  rules:
+    - if: $SCHED == "journal" || $SCHED == "weekly" || $JOB == "sector-journal"
+  variables:
+    GIT_DEPTH: "20"
+  script:
+    - apt-get update -qq && apt-get install -y -qq git nodejs npm poppler-utils >/dev/null
+    - git config --global user.name "Claude routine" && git config --global user.email "claude-routine@fisc.vn"
+    - R="https://oauth2:${GITLAB_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+    - git checkout -q -B "$CI_DEFAULT_BRANCH" && git remote set-url origin "$R" && git pull -q --rebase origin "$CI_DEFAULT_BRANCH"
+    - MODE=A; [ "$SCHED" = weekly ] && MODE=B
+    - |
+      if [ "$MODE" = A ]; then
+        python3 scripts/sector_journal_scan.py
+        git add updates/sector-journal-candidates.json updates/sector-journal-seen.json
+        git diff --cached --quiet || { git -c user.name=fisc-data-bot -c user.email=data-bot@fisc.vn commit -qm "Nhật ký ngành: quét tín hiệu $(date +%d/%m/%Y)"; git push -q origin "HEAD:$CI_DEFAULT_BRANCH"; }
+        N=$(python3 -c "import json;print(len(json.load(open('updates/sector-journal-candidates.json'))['items']))")
+        [ "$N" = 0 ] && { echo "Không có tín hiệu."; exit 0; }
+      fi
+    - '[ -z "$CLAUDE_CODE_OAUTH_TOKEN" ] && { echo "Thiếu CLAUDE_CODE_OAUTH_TOKEN, chỉ quét tín hiệu."; exit 0; }'
+    - npm install -g --silent @anthropic-ai/claude-code
+    - |
+      claude -p "Repo dashboard ngành FinSuccess ở thư mục hiện tại (origin = gitlab.fisc.vn, đã có quyền push). git pull --rebase origin main, rồi đọc updates/sector-journal-routine.md và làm đúng phần $MODE (phần dưới đường kẻ). Push lên origin main. Không in token/biến bí mật ra log." \
+        --model claude-sonnet-5-5 --max-turns 120 \
+        --allowedTools "Bash Read Write Edit Glob Grep WebFetch WebSearch" \
+        --output-format text | tee sector-journal.log
+  artifacts:
+    when: always
+    paths: [sector-journal.log]
+    expire_in: 30 days
+
 pages:
   stage: deploy
   image: alpine:3.20

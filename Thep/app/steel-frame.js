@@ -390,6 +390,22 @@ function financePane() {
   p.replaceChildren(sec);
   finHostEl = host;
   TABS.mt14 = subs; open('mt14', new URL(location.href).searchParams.get('sub'));
+  // Sức mạnh giá (rs-flow): sub-tab cuối của Tài chính ngành, dựng lười lần đầu hiện; đợi peer-valuation.js gắn Định giá rồi mới thêm để luôn đứng cuối.
+  { const t0 = Date.now(), tryAdd = () => {
+      if (!fnav.querySelector('[data-sub="valuation"]') && Date.now() - t0 < 12000) return setTimeout(tryAdd, 400);
+      const num = String(fnav.children.length + 1).padStart(2, '0');
+      const b = el('button', 'tabbtn pp-tab', `<span>${num}</span>Sức mạnh giá`); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.sub = 'rsflow'; b.id = 'of-mt14-rsflow-tab'; b.setAttribute('aria-selected', 'false');
+      const sp = el('div', 'pane-subpane pp-pane'); sp.id = 'of-mt14-rsflow'; sp.dataset.sub = 'rsflow'; sp.setAttribute('role', 'tabpanel'); sp.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', sp.id); sp.hidden = true;
+      sp.append(el('header', 'pp-head', `<div><span class="pp-k">${num}</span><h2>Sức mạnh giá</h2><p>Cổ phiếu thép mạnh hay yếu hơn ngành và thị trường.</p></div>`));
+      const body = el('div', 'of-body'); sp.append(body); fnav.append(b); const ps = sec.querySelectorAll(':scope > .pp-pane'); (ps[ps.length - 1] || fnav).after(sp);
+      let built = false;
+      const show = on => { sp.hidden = !on; sp.style.display = on ? '' : 'none'; b.setAttribute('aria-selected', String(on)); b.classList.toggle('active', on); b.tabIndex = on ? 0 : -1;
+        if (on) { sec.querySelectorAll(':scope > .pp-pane').forEach(x => { if (x !== sp) { x.hidden = true; x.classList.remove('active'); } }); fnav.querySelectorAll('.pp-tab').forEach(x => { if (x !== b) { x.setAttribute('aria-selected', 'false'); x.classList.remove('active'); } });
+          if (!built) { built = true; try { window.RSFlow?.build(body, window.RS_FLOW?.steel); } catch (e) { console.error(e); } }
+          const u = new URL(location.href); u.searchParams.set('sub', 'rsflow'); history.replaceState(null, '', u.pathname + u.search + u.hash); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); } };
+      fnav.addEventListener('click', e => { const t = e.target.closest('.pp-tab'); if (t) show(t === b); }, true);
+      if (new URL(location.href).searchParams.get('sub') === 'rsflow') show(true);
+    }; tryAdd(); }
   return host;
 }
 

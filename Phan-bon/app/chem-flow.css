@@ -37,5 +37,14 @@
 .cf-node.hi,.cf-node.pin{box-shadow:0 0 0 2px color-mix(in srgb,var(--cf-c,#2938A8) 45%,transparent)}
 .cf-node.hi-g{box-shadow:0 0 0 2px #1f9d55}.cf-node.hi-r{box-shadow:0 0 0 2px #dd4b1a}.cf-node.hi-a{box-shadow:0 0 0 2px #c98a00}.cf-node.hi-n{box-shadow:0 0 0 2px #9aa1b2}
 .cf-node[hidden],.cf-lane[hidden]{display:none}
-:root[data-theme=dark] .cf-node{background:#161a24;border-color:#2a2f3d;color:#e6e9f5}
+:root[data-theme=dark] .cf-node{background:#161616;border-color:#2A2A2A;color:#F3F5FF}
 :root[data-theme=dark] .cf-input,:root[data-theme=dark] .cf-aux,:root[data-theme=dark] .cf-market{background:transparent}
+
+/* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
+html[data-theme="dark"] .cf-colh{color:#A9B1D6}
+html[data-theme="dark"] .cf-node .cf-s{color:#A9B1D6}
+html[data-theme="dark"] .cf-tk{background:#1F1F1F;color:#F3F5FF}
+html[data-theme="dark"] .cf-tk.proj{color:#FFD45D}
+html[data-theme="dark"] .cf-tk.test{color:#A9B1D6}
+html[data-theme="dark"] .cf-integ{background:#1F1F1F}
+html[data-theme="dark"] .cf-integ .cf-f{color:#FFD45D}

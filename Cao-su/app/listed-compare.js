@@ -101,7 +101,7 @@ function style() {
   const st = el('style'); st.id = 'lc-style';
   st.textContent = `.lc-ctl{display:flex;flex-wrap:wrap;gap:8px 12px;margin:6px 0}.lc-wrap{overflow-x:auto}.lc-table{width:100%;border-collapse:collapse;font-size:12.5px}.lc-table th[data-k]{cursor:pointer;white-space:nowrap;user-select:none}
 .lc-table th.on{color:#2938A8}.lc-table td,.lc-table th{padding:6px 8px;border-bottom:1px solid var(--line,#eef0f6);text-align:left}.lc-table .n{text-align:right;font-variant-numeric:tabular-nums}.lc-table tbody th{position:sticky;left:0;background:var(--card,#fff)}
-.lc-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}.lc-foot{margin:6px 2px 0;font-size:11.5px;color:var(--muted,#7a8399)}`;
+.lc-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}.lc-foot{margin:6px 2px 0;font-size:11.5px;color:var(--muted,#7a8399)}/* Dark mode — theo DARK_MODE.md */:root[data-theme=dark] .lc-table th.on{color:#8FB6FF}:root[data-theme=dark] .lc-table td,:root[data-theme=dark] .lc-table th{border-bottom:1px solid var(--line,#2A2A2A)}:root[data-theme=dark] .lc-table tbody th{background:var(--card,#161616)}:root[data-theme=dark] .lc-foot{color:var(--muted,#A9B1D6)}`;
   document.head.append(st);
 }
 window.ListedCompare = {mount, rows};

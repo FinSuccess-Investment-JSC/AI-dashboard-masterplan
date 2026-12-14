@@ -1,0 +1,157 @@
+{
+  "sector": "plastic",
+  "label": "Nhựa",
+  "dashboard": "Nhua",
+  "group_labels_short": {
+    "build": "Nhựa xây dựng",
+    "pack": "Bao bì",
+    "tech": "Kỹ thuật, gia dụng",
+    "additive": "Phụ gia, hạt nhựa"
+  },
+  "filter_groups": [
+    {
+      "id": "build",
+      "label": "Nhựa xây dựng",
+      "members": [
+        "build"
+      ]
+    },
+    {
+      "id": "pack",
+      "label": "Bao bì",
+      "members": [
+        "pack"
+      ]
+    },
+    {
+      "id": "tech",
+      "label": "Kỹ thuật, gia dụng",
+      "members": [
+        "tech"
+      ]
+    },
+    {
+      "id": "additive",
+      "label": "Phụ gia, hạt nhựa",
+      "members": [
+        "additive"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "build",
+    "pack",
+    "tech",
+    "additive"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "BMP",
+      "group": "build",
+      "name": "CTCP Nhựa Bình Minh"
+    },
+    {
+      "t": "NTP",
+      "group": "build",
+      "name": "CTCP Nhựa Thiếu niên Tiền Phong"
+    },
+    {
+      "t": "DNP",
+      "group": "build",
+      "name": "CTCP Nhựa DNP Holding"
+    },
+    {
+      "t": "AAA",
+      "group": "pack",
+      "name": "CTCP Nhựa An Phát Xanh"
+    },
+    {
+      "t": "TDP",
+      "group": "pack",
+      "name": "CTCP Thuận Đức"
+    },
+    {
+      "t": "TPP",
+      "group": "pack",
+      "name": "CTCP Nhựa Tân Phú"
+    },
+    {
+      "t": "NHH",
+      "group": "tech",
+      "name": "CTCP Nhựa Hà Nội"
+    },
+    {
+      "t": "VTZ",
+      "group": "tech",
+      "name": "CTCP Nhựa Việt Thành"
+    },
+    {
+      "t": "HII",
+      "group": "additive",
+      "name": "CTCP An Tiến Industries"
+    },
+    {
+      "t": "PLP",
+      "group": "additive",
+      "name": "CTCP Sản xuất và Công nghệ Nhựa Pha Lê"
+    },
+    {
+      "t": "HCD",
+      "group": "additive",
+      "name": "CTCP Đầu tư Sản xuất và Thương mại HCD"
+    }
+  ]
+}

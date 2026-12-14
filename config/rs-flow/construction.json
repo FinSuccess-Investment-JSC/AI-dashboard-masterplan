@@ -1,0 +1,115 @@
+{
+  "sector": "construction",
+  "label": "Xây dựng",
+  "dashboard": "Xay-dung",
+  "filter_groups": [
+    {
+      "id": "civil",
+      "label": "Dân dụng & nhà xưởng",
+      "members": [
+        "civil"
+      ]
+    },
+    {
+      "id": "infra",
+      "label": "Hạ tầng",
+      "members": [
+        "infra"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "civil",
+    "infra"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "CTD",
+      "group": "civil",
+      "name": "CTCP Xây dựng Coteccons"
+    },
+    {
+      "t": "HBC",
+      "group": "civil",
+      "name": "CTCP Tập đoàn Xây dựng Hòa Bình"
+    },
+    {
+      "t": "VCG",
+      "group": "infra",
+      "name": "Tổng CTCP Xuất nhập khẩu và Xây dựng Việt Nam (Vinaconex)"
+    },
+    {
+      "t": "FCN",
+      "group": "infra",
+      "name": "CTCP FECON"
+    },
+    {
+      "t": "DPG",
+      "group": "infra",
+      "name": "CTCP Tập đoàn Đạt Phương"
+    },
+    {
+      "t": "C4G",
+      "group": "infra",
+      "name": "CTCP Tập đoàn Cienco4"
+    },
+    {
+      "t": "LCG",
+      "group": "infra",
+      "name": "CTCP LICOGI 16"
+    }
+  ]
+}

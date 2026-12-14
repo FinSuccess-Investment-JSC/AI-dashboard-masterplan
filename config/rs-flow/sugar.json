@@ -1,0 +1,113 @@
+{
+  "sector": "sugar",
+  "label": "Đường",
+  "dashboard": "Sugar",
+  "filter_groups": [
+    {
+      "id": "mill",
+      "label": "Mía đường",
+      "members": [
+        "mill"
+      ]
+    },
+    {
+      "id": "trade",
+      "label": "Đường & thương mại",
+      "members": [
+        "trade"
+      ]
+    },
+    {
+      "id": "multi",
+      "label": "Đa ngành",
+      "members": [
+        "multi"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "mill",
+    "trade",
+    "multi"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "SLS",
+      "group": "mill",
+      "name": "CTCP Mía đường Sơn La"
+    },
+    {
+      "t": "LSS",
+      "group": "mill",
+      "name": "CTCP Mía đường Lam Sơn"
+    },
+    {
+      "t": "KTS",
+      "group": "mill",
+      "name": "CTCP Đường Kon Tum"
+    },
+    {
+      "t": "SBT",
+      "group": "trade",
+      "name": "CTCP Thành Thành Công - Biên Hòa"
+    },
+    {
+      "t": "QNS",
+      "group": "multi",
+      "name": "CTCP Đường Quảng Ngãi"
+    }
+  ]
+}

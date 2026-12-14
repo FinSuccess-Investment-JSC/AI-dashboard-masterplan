@@ -78,7 +78,8 @@ function companiesPane(p, pane) {
    URL: ?fin=<fin|companies>#mt14; link cũ ?kcn=finance#mt2 và ?ov=companies#mt1 tự chuyển. */
 const FIN_TABS = [
   ['fin', '01', 'Tài chính ngành', 'Doanh thu, biên lợi nhuận, dòng vốn đầu tư, công nợ và dòng tiền từ BCTC quý toàn doanh nghiệp của 10 doanh nghiệp KCN niêm yết.'],
-  ['companies', '02', 'Doanh nghiệp niêm yết', 'So sánh nhanh định giá → lịch sử theo kỳ và bảng chi tiết → biến cần theo dõi của từng mã.']
+  ['companies', '02', 'Doanh nghiệp niêm yết', 'So sánh nhanh định giá → lịch sử theo kỳ và bảng chi tiết → biến cần theo dõi của từng mã.'],
+  ['rsflow', '03', 'Sức mạnh giá', 'Cổ phiếu KCN mạnh hay yếu hơn ngành và thị trường.']
 ];
 function finTab(pane1) {
   const mp = document.getElementById('pane-mt14'); if (!mp) return null;
@@ -93,10 +94,14 @@ function finTab(pane1) {
     S.append(p); P2[key] = p;
   });
   companiesPane(P2.companies, pane1);
+  // Sức mạnh giá luôn đứng cuối (sau Định giá do peer-valuation.js gắn thêm); đánh số theo vị trí.
+  const renum = () => { const rb = nav.querySelector('[data-fn="rsflow"]'); if (rb && rb !== nav.lastElementChild) nav.append(rb);
+    [...nav.children].forEach((x, i) => { const sp = x.querySelector('span'); const want = String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== want) sp.textContent = want; }); };
+  new MutationObserver(renum).observe(nav, {childList: true}); renum();
   const btns = [...nav.children], keys = FIN_TABS.map(x => x[0]);
   let cur = 'fin';
   const run = key => { if (built.has(key)) return; built.add(key);
-    try { if (key === 'fin') { if (window.KcnFinance) window.KcnFinance.build(P2.fin); else P2.fin.append(gap('không tải được dữ liệu tài chính ngành.')); } }
+    try { if (key === 'fin') { if (window.KcnFinance) window.KcnFinance.build(P2.fin); else P2.fin.append(gap('không tải được dữ liệu tài chính ngành.')); } else if (key === 'rsflow') window.RSFlow?.build(P2.rsflow, window.RS_FLOW?.kcn); }
     catch (e) { document.documentElement.dataset.ovError = (document.documentElement.dataset.ovError || '') + 'fin-' + key + ':' + e.message + ';'; console.error(e); }
     setTimeout(() => dispatchEvent(new Event('pv:toc')), 60); };
   const show = (key, push) => {

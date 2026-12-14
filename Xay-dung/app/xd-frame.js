@@ -844,11 +844,19 @@ function build() {
     const p = T1.P[k]; p.innerHTML = `<header class="ov-head"><div><span class="ov-k">${esc(kk)}</span><h2>${esc(h)}</h2><p>${esc(q)}</p></div>${k !== 'map' ? '<a href="?ov=map#mt1" data-xd-href="?ov=map#mt1" class="ov-back">← Bản đồ ngành</a>' : ''}</header>`; anchor.after(p); anchor = p; });
   // Tài chính ngành (#mt14)
   p14.append(el('div', 'sectionhead', `<div><h2 class="sec">Tài chính ngành</h2><p>BCTC hợp nhất ${CODES().length} doanh nghiệp niêm yết (${CODES().join(', ')}); doanh nghiệp niêm yết, định giá${VAR === 'materials' ? '' : ', hợp đồng'}.</p></div>`));
-  const T14 = tabset(p14, 'mt14', 'fin', [['fin', '01', 'Tài chính ngành'], ['companies', '02', 'Doanh nghiệp niêm yết']], 'pp');
+  const T14 = tabset(p14, 'mt14', 'fin', [['fin', '01', 'Tài chính ngành'], ['companies', '02', 'Doanh nghiệp niêm yết'], ['rsflow', '03', 'Sức mạnh giá']], 'pp');
   p14.append(T14.nav);
   [['fin', '01', 'Tài chính ngành', 'Doanh thu & biên → phải thu, ứng trước & dở dang → CFO & chuyển đổi tiền → nợ, lãi vay & dòng tiền tự do.'], ['companies', '02', 'Doanh nghiệp niêm yết', MODEL_TABS.length > 1 ? 'Định giá → số hợp nhất, thuộc cổ đông mẹ → hợp đồng, backlog → lịch sử theo kỳ, cho từng loại hình doanh nghiệp.' : 'Định giá → số hợp nhất, thuộc cổ đông mẹ → hợp đồng, backlog → lịch sử theo kỳ.']].forEach(([k, n, l, g]) => { T14.P[k].innerHTML = `<header class="pp-head"><div><span class="pp-k">${n}</span><h2>${esc(l)}</h2><p>${esc(g)}</p></div></header>`; if (F && MODEL_TABS.length > 1) T14.P[k].append(modelBar()); p14.append(T14.P[k]); });
+  // Sức mạnh giá (module dùng chung rs-flow.js): sub-tab cuối của Tài chính ngành, dựng khi mở lần đầu; renumFin giữ nó đứng cuối sau Định giá (peer-valuation.js) và đánh số lại.
+  T14.P.rsflow.innerHTML = '<header class="pp-head"><div><span class="pp-k">03</span><h2>Sức mạnh giá</h2><p>Cổ phiếu xây dựng mạnh hay yếu hơn ngành và thị trường.</p></div></header>'; p14.append(T14.P.rsflow);
+  let rsBuilt = false;
+  const renumFin = () => { const rb = T14.nav.querySelector('[data-xd-tab="rsflow"]'); if (rb && rb !== T14.nav.lastElementChild) T14.nav.append(rb); [...T14.nav.children].forEach((x, i) => { const sp = x.querySelector('span'), want = String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== want) sp.textContent = want; }); const kk = T14.P.rsflow.querySelector('.pp-k'); if (kk) kk.textContent = rb0().textContent; };
+  const rb0 = () => T14.nav.querySelector('[data-xd-tab="rsflow"] span') || {textContent: '03'};
+  new MutationObserver(renumFin).observe(T14.nav, {childList: true}); renumFin();
   let finBuilt = false;
-  T14.onShow = k => { if (k === 'fin' && !finBuilt && !p14.hidden) { finBuilt = true; try { if (window.XdFinance) XdFinance.build(T14.P.fin); else T14.P.fin.append(gap('không tải được dữ liệu tài chính ngành.')); } catch (e) { LOG('fin:' + e.message); console.error(e); } setTimeout(() => dispatchEvent(new Event('pv:toc')), 120); } };
+  const onShowRs = k => { if (k === 'rsflow' && !rsBuilt && !p14.hidden) { rsBuilt = true; try { window.RSFlow?.build(T14.P.rsflow, window.RS_FLOW?.construction); } catch (e) { LOG('rsflow:' + e.message); console.error(e); } } };
+  const onShowFin = k => { if (k === 'fin' && !finBuilt && !p14.hidden) { finBuilt = true; try { if (window.XdFinance) XdFinance.build(T14.P.fin); else T14.P.fin.append(gap('không tải được dữ liệu tài chính ngành.')); } catch (e) { LOG('fin:' + e.message); console.error(e); } setTimeout(() => dispatchEvent(new Event('pv:toc')), 120); } };
+  T14.onShow = k => { onShowRs(k); onShowFin(k); };
   new MutationObserver(() => { if (!p14.hidden) { T14.onShow(T14.cur); refit(T14.P[T14.cur]); } }).observe(p14, {attributes: true, attributeFilter: ['hidden', 'class']});
   // Bức tranh ngành (#mt2)
   const head2 = p2.querySelector('.sectionhead'); if (head2) head2.innerHTML = `<div><h2 class="sec">Bức tranh ngành</h2><p>${CFG.mt2.filter(x => x[0] !== 'bids').map(x => x[1]).join(' → ')}. Mỗi tab con chia theo khâu kinh doanh.</p></div>`;

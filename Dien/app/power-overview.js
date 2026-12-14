@@ -195,7 +195,7 @@ function mapPane(p) {
   // 0.4 Bản đồ phân bổ nguồn điện (26/11/2026, theo yêu cầu người dùng): module power-plant-map.js, dữ liệu data/power-plants.js nạp khi mở mục.
   const pm = card('dien-ov-plantmap', 'ov-plantmap', '');
   renders.map.push(() => { if (window.PowerPlantMap) window.PowerPlantMap.mount(pm); else pm.append(gap('không tải được module bản đồ.')); });
-  p.append(sec('plants', '0.4', 'Nhà máy điện phân bổ ở đâu, ai sở hữu?', pm, {method: 'Phạm vi: nhiệt điện than, khí, LNG, dầu và điện gió theo danh sách rà soát từng nhà máy (GEM, EVN, MOIT, QĐ 768/QĐ-TTg, chủ đầu tư); thủy điện, điện mặt trời là nhà máy từ 10 MW có trên OpenStreetMap, cộng tài sản của doanh nghiệp niêm yết. Tổng trên bản đồ vì vậy thấp hơn công suất đặt toàn hệ thống (không gồm điện mặt trời mái nhà, thủy điện nhỏ). Sở hữu: BCTN, BCTC hợp nhất 2025 và Q3/2026 của từng mã; tỷ lệ là sở hữu kinh tế, qua công ty trung gian thì nhân theo chuỗi. Nhiều mã cùng sở hữu một nhà máy thì công suất vật lý chỉ tính một lần. Miền theo vùng phục vụ của 3 tổng công ty điện lực EVN (ranh giới 63 tỉnh trước sáp nhập 2025). Một số tọa độ là tâm xã hoặc vị trí cụm, ghi rõ trong chi tiết nhà máy.'}));
+  p.append(sec('plants', '0.4', 'Nhà máy điện phân bổ ở đâu, ai sở hữu?', pm, {method: 'Phạm vi: nhiệt điện than, khí, LNG, dầu và điện gió theo danh sách rà soát từng nhà máy (GEM, EVN, MOIT, QĐ 768/QĐ-TTg, chủ đầu tư); thủy điện, điện mặt trời là nhà máy có trên OpenStreetMap (từ 10 MW, cộng các nhà máy nhỏ hơn đã rà từng dòng), cộng tài sản của doanh nghiệp niêm yết và lớp dữ liệu đối chiếu nguồn (rà soát 11/12/2026). Tổng MW không cộng: bản ghi cụm đã tách thành phần, công suất chưa xác minh, nguồn tự dùng công nghiệp (ghi riêng) và nhà máy chỉ có công suất DC (MWp). Tổng trên bản đồ vì vậy thấp hơn công suất đặt toàn hệ thống (không gồm điện mặt trời mái nhà, thủy điện nhỏ). Sở hữu: BCTN, BCTC hợp nhất 2025 và Q3/2026 của từng mã; tỷ lệ là sở hữu kinh tế, qua công ty trung gian thì nhân theo chuỗi. Nhiều mã cùng sở hữu một nhà máy thì công suất vật lý chỉ tính một lần. Miền theo vùng phục vụ của 3 tổng công ty điện lực EVN (ranh giới 63 tỉnh trước sáp nhập 2025). Một số tọa độ là tâm xã hoặc vị trí cụm, ghi rõ trong chi tiết nhà máy.'}));
 }
 
 /* ===================== 6. Chuỗi giá trị theo công nghệ: mục 0.3 của Bản đồ ngành ===================== */
@@ -217,7 +217,7 @@ function transmission(p) {
   const dnFold = dn ? el('details', 'research-fold ov-dnfold', '<summary>Bảng 18 doanh nghiệp: tài sản phát điện, biến lợi nhuận, sự kiện 2025–26</summary>') : null;
   if (dnFold) { dnFold.id = 'ov-companies'; dnFold.append(dn); dn.querySelectorAll(':scope .grid.two').forEach(g => { if (!g.children.length) g.remove(); }); }
   // 03/12/2026 theo yêu cầu người dùng: bảng so sánh chi tiết lên trước, khối 18 doanh nghiệp (định giá, hiệu quả, lợi nhuận) xuống cuối tab.
-  p.append(sec('tr-data', '2.1', 'Bảng so sánh chi tiết và xu hướng theo quý', [fc, dnFold].filter(Boolean)),
+  p.append(sec('tr-data', '2.1', 'So sánh doanh nghiệp', [fc, dnFold].filter(Boolean)),
     sec('co-dash', '2.2', '18 doanh nghiệp điện: định giá, hiệu quả, lợi nhuận', host, {sub: 'Bấm nhóm để lọc mọi biểu đồ.'}));
 }
 
@@ -405,7 +405,7 @@ function build() {
 const FIN_TABS = [
   ['fin', '01', 'Tài chính ngành', 'Lợi nhuận, dòng vốn đầu tư, công nợ và dòng tiền của doanh nghiệp phát điện niêm yết, từ BCTC quý.'],
   ['companies', '02', 'Doanh nghiệp niêm yết', 'Định giá, hiệu quả và lợi nhuận của 18 doanh nghiệp điện; so sánh chi tiết theo quý.'],
-  ['rsflow', '05', 'Sức mạnh giá & Dòng tiền', 'Cổ phiếu điện mạnh hay yếu hơn ngành và thị trường, và dòng tiền giao dịch đang đổ vào đâu.']
+  ['rsflow', '04', 'Sức mạnh giá', 'Cổ phiếu điện mạnh hay yếu hơn ngành và thị trường.']
 ];
 function finTab() {
   const mp = document.getElementById('pane-mt14'); if (!mp) return null;
@@ -420,9 +420,9 @@ function finTab() {
     S.append(p); P2[key] = p;
   });
   transmission(P2.companies);
-  // Sức mạnh giá & Dòng tiền luôn đứng cuối (sau Định giá do peer-valuation.js gắn thêm) và giữ số 05 (người dùng chốt 11/12/2026); các sub-tab khác đánh số theo vị trí.
+  // Sức mạnh giá luôn đứng cuối (sau Định giá do peer-valuation.js gắn thêm); mọi sub-tab đánh số theo vị trí (Consensus nằm trong Định giá từ 11/12/2026 nên Sức mạnh giá là 04).
   const renum = () => { const rb = nav.querySelector('[data-fn="rsflow"]'); if (rb && rb !== nav.lastElementChild) nav.append(rb);
-    [...nav.children].forEach((x, i) => { const sp = x.querySelector('span'); const want = x === rb ? '05' : String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== want) sp.textContent = want; }); };
+    [...nav.children].forEach((x, i) => { const sp = x.querySelector('span'); const want = String(i + 1).padStart(2, '0'); if (sp && sp.textContent !== want) sp.textContent = want; }); };
   new MutationObserver(renum).observe(nav, {childList: true}); renum();
   const btns = [...nav.children], keys = FIN_TABS.map(x => x[0]);
   const run = key => { if (built.has(key)) return; built.add(key);

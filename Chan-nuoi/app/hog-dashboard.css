@@ -31,3 +31,29 @@
 .dz-chip.dn{background:#fde8e4;color:#b3262d}.dz-chip.up{background:#e3f4ef;color:#1f7d68}.dz-chip.mix{background:#fff1d6;color:#8a5a00}.dz-chip.na{background:#eef0f5;color:#6b7a90}
 .dz-firm{color:var(--ink2,#3b4256);line-height:1.4}
 @media (max-width:860px){.dz-head{display:none}.dz-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dz-name{grid-column:1/-1}}
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] .hd-kpi{border-left:4px solid var(--hd-c,#8997D6)}
+:root[data-theme=dark] .hd-kpi .value .unit{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .hd-heat th,:root[data-theme=dark] .hd-sens th{color:var(--muted,#A9B1D6);background:var(--card,#161616)}
+:root[data-theme=dark] .hd-heat-scale{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .hd-sens td.sel{outline:2.5px solid #8997D6}
+:root[data-theme=dark] .hd-sens td.hd-be{color:var(--ink,#F3F5FF)}
+:root[data-theme=dark] .hd-sim-top select{border:1px solid var(--line,#2A2A2A)}
+:root[data-theme=dark] .hd-badge{background:#3A3410;color:#FFD45D;border:1px solid #2A2A2A}
+:root[data-theme=dark] .hd-sim-in input{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .hd-sim-in small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .hd-sim-out div{border:1px solid var(--line,#2A2A2A)}
+:root[data-theme=dark] .hd-sim-out small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .hd-sim-out b.up{color:#4FD69C}
+:root[data-theme=dark] .hd-sim-out b.dn{color:#FF7A8A}
+:root[data-theme=dark] .hd-csv{color:#8FB6FF}
+:root[data-theme=dark] .dz-row{border:1px solid var(--line,#2A2A2A);background:var(--card,#161616)}
+:root[data-theme=dark] .dz-head{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .dz-name small{color:var(--muted,#A9B1D6)}
+:root[data-theme=dark] .dz-name em{color:#FF7A8A}
+:root[data-theme=dark] .dz-row small{color:var(--ink2,#F3F5FF)}
+:root[data-theme=dark] .dz-chip.dn{background:#43172A;color:#FF7A8A}
+:root[data-theme=dark] .dz-chip.up{background:#123B33;color:#4FD69C}
+:root[data-theme=dark] .dz-chip.mix{background:#3A3410;color:#FFD45D}
+:root[data-theme=dark] .dz-chip.na{background:#1F1F1F;color:#A9B1D6}
+:root[data-theme=dark] .dz-firm{color:var(--ink2,#F3F5FF)}

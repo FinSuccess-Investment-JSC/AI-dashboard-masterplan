@@ -66,3 +66,12 @@
 }
 #cb-news .pn-impact { color: var(--pn-navy); font-size: .85rem; font-weight: 600; }
 #cb-news .pn-widen { margin: .3rem 0 .6rem; border: 1px solid var(--pn-navy); background: #fff; color: var(--pn-navy); border-radius: 999px; padding: .35rem .9rem; font-weight: 700; }
+/* Dark mode — theo DARK_MODE.md (bản ghi đè cho thành phần riêng của ngành) */
+:root[data-theme=dark] #cb-news{--pn-navy:#8997D6;--pn-border:#2A2A2A;--pn-muted:#A9B1D6;color:#A9B1D6}
+:root[data-theme=dark] #cb-news .pn-featured,:root[data-theme=dark] #cb-news .pn-feed,:root[data-theme=dark] #cb-news .pn-sidebar-section{background:#161616}
+:root[data-theme=dark] #cb-news .pn-lead{background:#1F1F1F}
+:root[data-theme=dark] #cb-news button:focus-visible,:root[data-theme=dark] #cb-news summary:focus-visible,:root[data-theme=dark] #cb-news a:focus-visible{outline:2px solid #8997D6}
+:root[data-theme=dark] #cb-news .pn-controls input,:root[data-theme=dark] #cb-news .pn-controls select,:root[data-theme=dark] #cb-news button{background:#161616}
+:root[data-theme=dark] #cb-news .pn-detail{background:#1F1F1F}
+:root[data-theme=dark] #cb-news .pn-dialog{color:#A9B1D6}
+:root[data-theme=dark] #cb-news .pn-widen{background:#161616}

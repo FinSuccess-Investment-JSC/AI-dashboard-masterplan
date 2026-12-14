@@ -1,0 +1,121 @@
+{
+  "sector": "dairy",
+  "label": "Sữa",
+  "dashboard": "Sua",
+  "filter_groups": [
+    {
+      "id": "multi",
+      "label": "Đa sản phẩm",
+      "members": [
+        "multi"
+      ]
+    },
+    {
+      "id": "farm",
+      "label": "Sữa tươi",
+      "members": [
+        "farm"
+      ]
+    },
+    {
+      "id": "brand",
+      "label": "Sữa nước",
+      "members": [
+        "brand"
+      ]
+    },
+    {
+      "id": "plant",
+      "label": "Đậu nành",
+      "members": [
+        "plant"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "multi",
+    "farm",
+    "brand",
+    "plant"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "VNM",
+      "group": "multi",
+      "name": "CTCP Sữa Việt Nam"
+    },
+    {
+      "t": "MCM",
+      "group": "farm",
+      "name": "CTCP Giống bò sữa Mộc Châu"
+    },
+    {
+      "t": "IDP",
+      "group": "brand",
+      "name": "CTCP Sữa Quốc tế"
+    },
+    {
+      "t": "QNS",
+      "group": "plant",
+      "name": "CTCP Đường Quảng Ngãi"
+    },
+    {
+      "t": "HNM",
+      "group": "brand",
+      "name": "CTCP Sữa Hà Nội"
+    }
+  ]
+}

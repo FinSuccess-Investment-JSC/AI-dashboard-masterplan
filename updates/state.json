@@ -44,14 +44,14 @@
    "attempts": 1
   },
   "oil.supply-news": {
-   "lastAttempt": "2026-11-26T13:02:51+07:00",
-   "lastSuccess": "2026-11-26T13:02:51+07:00",
-   "lastNote": "Mở petrotimes 16/11/2026: chỉ là phát biểu của Zelensky (>55% công suất lọc dầu Nga), không kiểm chứng độc lập, không phải số liệu để đưa lên trang. Không sửa."
+   "lastAttempt": "2026-12-14T13:01:48+07:00",
+   "lastSuccess": "2026-12-14T13:01:48+07:00",
+   "lastNote": "14/12/2026: tín hiệu chỉ là bài phân tích LNG sinh học/cuộc đua mua LNG, không có mốc mới Dung Quất, Nghi Sơn, FID hay dòng khí đầu; không sửa trang"
   },
   "oil.price-policy": {
-   "lastAttempt": "2026-11-16T13:05:03+07:00",
-   "lastSuccess": "2026-11-16T13:05:03+07:00",
-   "lastNote": "Thêm TT 68/2026/TT-BCT (30/10/2026, hiệu lực 1/1/2027, thay TT 43/2015) vào dau-khi-27; đã mở moit.gov.vn"
+   "lastAttempt": "2026-12-14T13:01:48+07:00",
+   "lastSuccess": "2026-12-14T13:01:48+07:00",
+   "lastNote": "14/12/2026: watcher báo nhầm (thông tư vật liệu nổ, danh mục dự trữ, NĐ 384 xuất xứ), không có văn bản mới về cơ chế giá xăng dầu/Luật Dầu khí; không sửa trang"
   },
   "oil.bsr-annual": {},
   "oil.company-quarterly": {},
@@ -677,14 +677,14 @@
   },
   "steel.ai.cycle": {},
   "steel.wi.weekly": {
-   "lastAttempt": "2026-12-02T09:17:44+07:00",
-   "lastSuccess": "2026-12-02T09:17:44+07:00",
-   "lastNote": "Wi thép/quặng/than cốc/phế đến 01–02/12/2026; sản lượng thép VN T10/2026"
+   "lastAttempt": "2026-12-14T09:22:41+07:00",
+   "lastSuccess": "2026-12-14T09:22:41+07:00",
+   "lastNote": "Wi 14/12/2026: thép thô VN đến 11/2026 (2.254,9 nghìn tấn), CN đến 10/2026; giá HRC/phế/quặng/than cốc đến 11–13/12; XK thép 11/2026 823 triệu USD"
   },
   "steel.wi.monthly": {
-   "lastAttempt": "2026-11-17T09:23:00+07:00",
-   "lastSuccess": "2026-11-17T09:23:00+07:00",
-   "lastNote": "Wi 17/11: build_steel_wi đủ lời gọi (to_time 17/11)"
+   "lastAttempt": "2026-12-14T09:22:41+07:00",
+   "lastSuccess": "2026-12-14T09:22:41+07:00",
+   "lastNote": "Wi 14/12/2026: thép thô VN đến 11/2026 (2.254,9 nghìn tấn), CN đến 10/2026; giá HRC/phế/quặng/than cốc đến 11–13/12; XK thép 11/2026 823 triệu USD"
   },
   "agri.public.margin": {},
   "agri.public.coffee-psd": {},
@@ -7419,53 +7419,6 @@
    "signals": []
   },
   {
-   "id": "oil.supply-news",
-   "tier": "C",
-   "title": "Cân đối xăng dầu, chuỗi dự án khí",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": [
-    {
-     "watcher": "pvn.news",
-     "seenAt": "2026-12-01T23:46:55+07:00",
-     "what": "LNG sinh học Hướng đi mới của ngành dầu khí Đông Nam Á — https://petrotimes.vn/lng-sinh-hoc-huong-di-moi-cua-nganh-dau-khi-dong-nam-a-748523.html"
-    },
-    {
-     "watcher": "pvn.news",
-     "seenAt": "2026-12-01T23:46:55+07:00",
-     "what": "Cuộc đua giành mua LNG Lợi thế thuộc về ai — https://petrotimes.vn/cuoc-dua-gianh-mua-lng-loi-the-thuoc-ve-ai-748568.html"
-    }
-   ]
-  },
-  {
-   "id": "oil.price-policy",
-   "tier": "C",
-   "title": "Cơ chế điều hành giá xăng dầu, Luật Dầu khí",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": [
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-01T14:31:54+07:00",
-     "what": "Bộ Công Thương lấy ý kiến dự thảo Thông tư quy định Danh mục chi tiết hàng dự trữ quốc gia — /tin-tuc/bo-cong-thuong-lay-y-kien-du-thao-thong-tu-quy-dinh-danh-muc-chi-tiet-hang-du-tru-quoc-gia-do-bo-cong-thuong-quan-ly.html"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-04T10:34:53+07:00",
-     "what": "Bộ Công Thương ban hành Thông tư Quy chuẩn kỹ thuật quốc gia về an toàn sản phẩm vật liệu nổ công nghiệp - thuốc nổ hỗn hợp của các loại thu — /tin-tuc/bo-cong-thuong-vua-ban-hanh-thong-tu-quy-chuan-ky-thuat-quoc-gia-ve-an-toan-san-pham-vat-lieu-no-cong-nghiep-thuoc-no-ho.html"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-04T10:34:53+07:00",
-     "what": "TS Lê Quốc Phương: Nghị định 384/2026/NĐ-CP là bước chuyển trong quản lý xuất xứ hàng hóa — /tin-tuc/ts-le-quoc-phuong-nghi-dinh-384-la-buoc-chuyen-trong-quan-ly-xuat-xu-hang-hoa.html"
-    }
-   ]
-  },
-  {
    "id": "sugar.domestic",
    "tier": "C",
    "title": "Giá đường trong nước, so sánh khu vực",
@@ -8762,18 +8715,6 @@
    "signals": []
   },
   {
-   "id": "steel.wi.monthly",
-   "tier": "B",
-   "title": "Wi: thép thô Việt Nam, thép thô Trung Quốc",
-   "since": "2026-12-04T10:34:53+07:00",
-   "reasons": [
-    "lịch 04/12 07:00",
-    "lịch 09/12 07:00",
-    "lịch 10/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "realestate.wi.daily",
    "tier": "B",
    "title": "Wi: TPDN BĐS (phát hành, dư nợ, chậm trả), vĩ mô (FDI, GDP, CPI nhà ở, tín dụng, lãi suất), định giá 4 phân ngành",
@@ -9312,16 +9253,6 @@
    "signals": []
   },
   {
-   "id": "steel.wi.weekly",
-   "tier": "B",
-   "title": "Wi: CB300, tôn Hoa Sen, thép phế, than cốc, quặng, mạ kẽm TQ",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "realestate.wi.weekly",
    "tier": "B",
    "title": "Wi: lịch đáo hạn TPDN BĐS 2026–2027, giá thép, xi măng",
@@ -9524,5 +9455,5 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-10T07:43:29+07:00"
+ "updatedAt": "2026-12-14T13:01:48+07:00"
 }

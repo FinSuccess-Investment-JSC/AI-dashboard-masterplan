@@ -198,6 +198,7 @@ const TREE = {
       ...REG('listed'),
     ]},
     {k: 'valuation', t: 'Định giá', d: 'P/B so với ROE, biên gộp so với ROE, lợi suất lợi nhuận, P/E và EV/dòng tiền: từng mã so với rổ.', asof: [['P/E, P/B', '@val'], ['BCTC', '@fin']], valuation: true, items: []},
+    {k: 'rsflow', t: 'Sức mạnh giá', d: 'Cổ phiếu thủy sản mạnh hay yếu hơn ngành và thị trường.', rsflow: true, items: []},
   ]},
 };
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
@@ -359,6 +360,7 @@ function buildTab(key) {
       p.append(bar);
     }
     if (s.fin) p.append(el('div', 'ts-fin-host'));   // app/seafood-finance.js dựng 1.1–1.6 khi chỗ này hiện (1.7 = biên gộp theo rổ mã)
+    if (s.rsflow) p.append(el('div', 'rsf-host'));  // app/rs-flow.js dựng khi sub-tab hiện lần đầu
     if (s.valuation) p.append(el('div', 'of-body'));  // app/peer-valuation.js (data-auto) gắn 4 chart định giá vào đây
     if (s.inner) buildInner(p, s, OV ? i : i + 1);
     let qn = 0;
@@ -403,6 +405,7 @@ function open(key, sub, push) {
   const hit = subs.find(x => x.s.k === sub) || subs[0];
   subs.forEach(x => { const on = x === hit; x.b.setAttribute('aria-selected', String(on)); x.b.classList.toggle('active', on); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; });
   if (push) { const u = new URL(location.href); u.searchParams.set('sub', hit.s.k); if (hit.s.k !== 'policy') u.searchParams.delete('pol'); u.searchParams.delete('section'); u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
+  if (hit.s.k === 'rsflow') { const h = hit.p.querySelector('.rsf-host'); if (h && !h.dataset.rsfBuilt) { try { window.RSFlow?.build(h, window.RS_FLOW?.seafood); h.dataset.rsfBuilt = '1'; } catch (e) { console.error(e); } } }
   if (hit.s.k === 'policy') { const cur = INNERTABS.find(x => !x.p.hidden); openInner(pol || new URL(location.href).searchParams.get('pol') || cur?.k || INNERTABS[0]?.k, push); }
   setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
   window.dispatchEvent(new Event('pv:toc'));

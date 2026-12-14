@@ -1,0 +1,233 @@
+{
+  "sector": "agri",
+  "label": "Nông nghiệp",
+  "dashboard": "Nong-nghiep",
+  "filter_groups": [
+    {
+      "id": "seed",
+      "label": "Giống & vật tư",
+      "members": [
+        "seed"
+      ]
+    },
+    {
+      "id": "rice",
+      "label": "Lúa gạo",
+      "members": [
+        "rice"
+      ]
+    },
+    {
+      "id": "sugar",
+      "label": "Mía đường",
+      "members": [
+        "sugar"
+      ]
+    },
+    {
+      "id": "rubber",
+      "label": "Cao su",
+      "members": [
+        "rubber"
+      ]
+    },
+    {
+      "id": "fruit",
+      "label": "Cây ăn trái",
+      "members": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "food",
+      "label": "Chế biến",
+      "members": [
+        "food"
+      ]
+    },
+    {
+      "id": "livestock",
+      "label": "Chăn nuôi",
+      "members": [
+        "livestock"
+      ]
+    },
+    {
+      "id": "wood",
+      "label": "Gỗ",
+      "members": [
+        "wood"
+      ]
+    }
+  ],
+  "index_member_groups": [
+    "seed",
+    "rice",
+    "sugar",
+    "rubber",
+    "fruit",
+    "food",
+    "livestock",
+    "wood"
+  ],
+  "benchmarks": [
+    "VN100",
+    "VNINDEX"
+  ],
+  "default_benchmark": "VN100",
+  "start_date": "2018-01-01",
+  "weighting": {
+    "method": "capped_mcap",
+    "cap": 0.2,
+    "rebalance": "weekly, mcap of last session of previous week"
+  },
+  "liquidity": {
+    "adtv_window": 60,
+    "min_median_adtv_vnd": 100000000,
+    "min_traded_ratio": 0.8,
+    "max_flat_ratio": 0.6,
+    "min_history_sessions": 252
+  },
+  "residual": {
+    "window": 252,
+    "min_obs": 150,
+    "horizons_weeks": [
+      4,
+      13,
+      26,
+      52
+    ],
+    "weights": [
+      0.2,
+      0.35,
+      0.3,
+      0.15
+    ],
+    "winsor_z": 3.0
+  },
+  "ranking": {
+    "min_n_group_show": 3,
+    "min_n_group_warn": 5
+  },
+  "flow": {
+    "median_weeks": 26,
+    "min_median_obs": 13,
+    "ema_weeks": 3
+  },
+  "pressure": {
+    "windows": [
+      10,
+      20,
+      60
+    ],
+    "default_window": 20,
+    "min_valid_ratio": 0.6
+  },
+  "universe": [
+    {
+      "t": "NSC",
+      "group": "seed",
+      "name": "Giống cây trồng Trung ương"
+    },
+    {
+      "t": "SSC",
+      "group": "seed",
+      "name": "Giống cây trồng Miền Nam"
+    },
+    {
+      "t": "TAR",
+      "group": "rice",
+      "name": "Nông nghiệp CNC Trung An"
+    },
+    {
+      "t": "LTG",
+      "group": "rice",
+      "name": "Tập đoàn Lộc Trời"
+    },
+    {
+      "t": "VSF",
+      "group": "rice",
+      "name": "Tổng công ty Lương thực miền Nam"
+    },
+    {
+      "t": "SBT",
+      "group": "sugar",
+      "name": "Thành Thành Công – Biên Hòa"
+    },
+    {
+      "t": "QNS",
+      "group": "sugar",
+      "name": "Đường Quảng Ngãi"
+    },
+    {
+      "t": "LSS",
+      "group": "sugar",
+      "name": "Mía đường Lam Sơn (Thanh Hóa)"
+    },
+    {
+      "t": "SLS",
+      "group": "sugar",
+      "name": "Mía đường Sơn La"
+    },
+    {
+      "t": "GVR",
+      "group": "rubber",
+      "name": "Tập đoàn Công nghiệp Cao su"
+    },
+    {
+      "t": "PHR",
+      "group": "rubber",
+      "name": "Cao su Phước Hòa"
+    },
+    {
+      "t": "DPR",
+      "group": "rubber",
+      "name": "Cao su Đồng Phú"
+    },
+    {
+      "t": "TRC",
+      "group": "rubber",
+      "name": "Cao su Tây Ninh"
+    },
+    {
+      "t": "HAG",
+      "group": "fruit",
+      "name": "Hoàng Anh Gia Lai"
+    },
+    {
+      "t": "HNG",
+      "group": "fruit",
+      "name": "Nông nghiệp Quốc tế HAGL"
+    },
+    {
+      "t": "PAN",
+      "group": "food",
+      "name": "PAN Group"
+    },
+    {
+      "t": "CAP",
+      "group": "food",
+      "name": "Lâm nông sản Yên Bái"
+    },
+    {
+      "t": "DBC",
+      "group": "livestock",
+      "name": "Dabaco"
+    },
+    {
+      "t": "BAF",
+      "group": "livestock",
+      "name": "BAF"
+    },
+    {
+      "t": "MML",
+      "group": "livestock",
+      "name": "Masan MEATLife"
+    },
+    {
+      "t": "PTB",
+      "group": "wood",
+      "name": "Phú Tài"
+    }
+  ]
+}

@@ -58,3 +58,15 @@
   .mc-app{margin-top:2px}
   .mc-tip{width:auto;left:12px!important;right:12px}
 }
+
+/* ===== Chế độ tối (dark-mode-fix) ===== */
+html[data-theme="dark"] .mc{--ink:#F3F5FF;--mut:#A3A3A3}
+html[data-theme="dark"] .mc-cl{background:color-mix(in srgb,var(--c) 10%,#161616)}
+html[data-theme="dark"] .mc-src{background:#1F1F1F;border-color:color-mix(in srgb,var(--c) 40%,#161616)}
+html[data-theme="dark"] .mc-mat{background:color-mix(in srgb,var(--c) 24%,#161616)}
+html[data-theme="dark"] .mc-mat span{color:#A9B1D6}
+html[data-theme="dark"] .mc-app{background:#1F1F1F;border-color:color-mix(in srgb,var(--c) 40%,#161616)}
+html[data-theme="dark"] .mc-src.mc-hit{background:#262626}
+html[data-theme="dark"] .mc-t{color:color-mix(in srgb,var(--c) 55%,#fff)}
+html[data-theme="dark"] .mc-tip{background:#1F1F1F;border-color:#3a3a3a;color:#F3F5FF}
+html[data-theme="dark"] .mc-tip b{color:#C7CDF5}

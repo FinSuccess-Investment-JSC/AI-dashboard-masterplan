@@ -175,7 +175,7 @@
       const px = (x.getPixelForValue(i) + x.getPixelForValue(i - 1)) / 2;
       const strong = !!(m.left || m.right);
       ctx.save(); ctx.strokeStyle = strong ? '#5a6682' : '#7a8399'; ctx.setLineDash([4, 4]); ctx.lineWidth = strong ? 1.5 : 1; ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
-      ctx.setLineDash([]); ctx.fillStyle = '#5a6682'; ctx.font = '600 10.5px Inter,Arial,sans-serif'; ctx.textBaseline = 'top';
+      ctx.setLineDash([]); ctx.fillStyle = (document.documentElement.dataset.theme === 'dark' ? '#A9B1D6' : '#5a6682'); ctx.font = '600 10.5px Inter,Arial,sans-serif'; ctx.textBaseline = 'top';
       // Chỉ nhãn mốc hai bên (trước/sau sáp nhập), không ghi nhận định lên chart (27/11/2026).
       if (m.left) { ctx.textAlign = 'right'; ctx.fillText(m.left, px - 6, a.top + 2); }
       if (m.right) { ctx.textAlign = 'left'; ctx.fillText(m.right, px + 6, a.top + 2); }
@@ -198,7 +198,7 @@
   }};
   const valueLabels = {id: 'kcLabels', afterDatasetsDraw(ch) {
     const o = ch.data.kcLabels; if (!o || !o.show) return; // trong data: Chart.js không biến fmt thành tùy chọn scriptable
-    const ctx = ch.ctx; ctx.save(); ctx.font = '600 11px Inter,Arial,sans-serif'; ctx.fillStyle = '#303540';
+    const ctx = ch.ctx; ctx.save(); ctx.font = '600 11px Inter,Arial,sans-serif'; ctx.fillStyle = (document.documentElement.dataset.theme === 'dark' ? '#F3F5FF' : '#303540');
     ch.data.datasets.forEach((d, k) => { if (!ch.isDatasetVisible(k) || (o.only && !o.only.includes(k))) return; ch.getDatasetMeta(k).data.forEach((p, i) => { const v = d.data[i]; const val = typeof v === 'object' && v ? v.y : v; if (!fin(val)) return; const t = o.fmt ? o.fmt(val, i, d) : nf(val); if (ch.options.indexAxis === 'y') { ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(t, p.x + 4, p.y); } else { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(t, p.x, p.y - 4); } }); });
     ctx.restore();
   }};
@@ -207,12 +207,12 @@
     const {x, y} = ch.scales, a = ch.chartArea, ctx = ch.ctx, px = x.getPixelForValue(q.x), py = y.getPixelForValue(q.y);
     ctx.save(); ctx.fillStyle = 'rgba(41,56,168,.05)'; ctx.fillRect(px, a.top, a.right - px, py - a.top); ctx.fillStyle = 'rgba(161,53,43,.05)'; ctx.fillRect(a.left, py, px - a.left, a.bottom - py);
     ctx.strokeStyle = '#7a8399'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke();
-    ctx.setLineDash([]); ctx.font = '600 10.5px Inter,Arial,sans-serif'; ctx.fillStyle = '#5a6682';
+    ctx.setLineDash([]); ctx.font = '600 10.5px Inter,Arial,sans-serif'; ctx.fillStyle = (document.documentElement.dataset.theme === 'dark' ? '#A9B1D6' : '#5a6682');
     ctx.textAlign = 'right'; ctx.fillText('Lấp đầy cao · giá tăng', a.right - 4, a.top + 12); ctx.textAlign = 'left'; ctx.fillText('Lấp đầy thấp · giá yếu', a.left + 4, a.bottom - 6);
     ctx.restore();
   }, afterDatasetsDraw(ch) {
     const q = ch.options.plugins.kcQuad; if (!q) return;
-    const ctx = ch.ctx; ctx.save(); ctx.font = '700 11.5px Inter,Arial,sans-serif'; ctx.fillStyle = '#1D2678'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const ctx = ch.ctx; ctx.save(); ctx.font = '700 11.5px Inter,Arial,sans-serif'; ctx.fillStyle = document.documentElement.dataset.theme === 'dark' ? '#F3F5FF' : '#1D2678'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ch.data.datasets.forEach((d, k) => ch.getDatasetMeta(k).data.forEach((p, i) => { const r = d.data[i]; if (r && r.name) ctx.fillText(r.name, p.x + 8, p.y); }));
     ctx.restore();
   }};
@@ -868,7 +868,7 @@
   const lsGap = {id: 'kcLsGap', afterDatasetsDraw(ch) {
     const o = ch.options.plugins.kcLsGap; if (!o || !o.show) return;
     const y = ch.scales.y, ctx = ch.ctx, base = y.getPixelForValue(Math.max(0, y.min));
-    ctx.save(); ctx.font = '600 10.5px Inter,Arial,sans-serif'; ctx.fillStyle = '#7a8399'; ctx.textAlign = 'center';
+    ctx.save(); ctx.font = '600 10.5px Inter,Arial,sans-serif'; ctx.fillStyle = (document.documentElement.dataset.theme === 'dark' ? '#A9B1D6' : '#7a8399'); ctx.textAlign = 'center';
     ch.data.datasets.forEach((d, k) => { if (!ch.isDatasetVisible(k)) return; ch.getDatasetMeta(k).data.forEach((p, i) => { if (d.data[i] == null) ctx.fillText('Chưa có số', p.x, base - 14); }); });
     ctx.restore();
   }};

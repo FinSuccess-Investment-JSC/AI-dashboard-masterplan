@@ -61,10 +61,16 @@ def load_index(sym: str) -> pd.DataFrame:
 
 
 def load_universe(cfg: dict) -> pd.DataFrame:
-    """[{t, group}] từ file nhóm của dashboard (power-financials.json companies[].group). Không tự đổi phân loại."""
+    """[{t, group}] từ file nhóm của dashboard (power-financials.json companies[].group). Không tự đổi phân loại.
+    Ngành khác có thể khai thẳng rổ trong config: "universe": [{"t","group","name"}] (lấy từ rổ sẵn có của trang ngành)."""
+    if cfg.get('universe'):
+        return pd.DataFrame([{'t': x['t'], 'group': x['group'], 'name': x.get('name', '')} for x in cfg['universe']])
     d = json.loads((ROOT / cfg['groups_source']).read_text(encoding='utf-8'))
     comps = d['companies'] if isinstance(d['companies'], list) else [dict(v, ticker=k) for k, v in d['companies'].items()]
     rows = [{'t': c.get('ticker') or c.get('t') or c.get('code'), 'group': c.get('group'), 'name': c.get('name') or c.get('short') or ''} for c in comps]
+    have = {r['t'] for r in rows}
+    # Mã bổ sung ngoài rổ BCTC (config.extra_tickers, mỗi mã ghi căn cứ phân nhóm); không đổi nhóm của mã đã có.
+    rows += [{'t': x['t'], 'group': x['group'], 'name': x.get('name', '')} for x in cfg.get('extra_tickers', []) if x['t'] not in have]
     return pd.DataFrame(rows)
 
 
@@ -73,6 +79,10 @@ def load_daily(tickers: list[str], start: str) -> dict[str, pd.DataFrame]:
     fbuy, fsell, fnet. Lịch phiên = phiên VNINDEX từ start. Không forward-fill."""
     cal = load_index('VNINDEX')
     cal = cal.index[cal.index >= pd.Timestamp(start)]
+    # Phiên hôm nay chỉ dùng sau 15:30 giờ VN (đã đóng cửa); chạy trong phiên thì bỏ số tạm của hôm nay.
+    now_vn = dt.datetime.now(dt.timezone(dt.timedelta(hours=7)))
+    if now_vn.time() < dt.time(15, 30):
+        cal = cal[cal < pd.Timestamp(now_vn.date())]
     out = {f: pd.DataFrame(index=cal, columns=tickers, dtype=float) for f in
            ['open', 'high', 'low', 'close', 'adClose', 'nmVolume', 'nmValue', 'ptValue', 'mcap', 'fbuy', 'fsell', 'fnet']}
     for t in tickers:
@@ -115,3 +125,42 @@ def iso_weeks(cal: pd.DatetimeIndex, today: dt.date | None = None) -> pd.DataFra
         rows.append({'id': wid, 'start': start.isoformat(), 'end': end.isoformat(), 'last': days.iloc[-1].date().isoformat(),
                      'sessions': len(days), 'complete': end < today})
     return pd.DataFrame(rows).sort_values('start').reset_index(drop=True)
+
+
+def refresh_daily_cache(tickers: list[str]) -> dict:
+    """Tải gia tăng giá/khối ngoại/vốn hóa của rổ và chỉ số VNINDEX, VN100 vào data/raw/sector-intel (git-ignored),
+    dùng đúng hàm tải của scripts/build_sector_weekly.py (cùng định dạng cache). Không ghi file nào được commit.
+    Trả {mã: lỗi} cho phần tải hỏng; phần hỏng giữ cache cũ."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('bsw', ROOT / 'scripts' / 'build_sector_weekly.py')
+    bsw = importlib.util.module_from_spec(spec); spec.loader.exec_module(bsw)
+    errors = {}
+    for t in tickers:
+        for fn in (bsw.fetch_prices, bsw.fetch_foreign, bsw.fetch_mcap):
+            try:
+                fn(t)
+            except Exception as e:  # mạng lỗi: giữ cache cũ
+                errors[f'{t}:{fn.__name__}'] = str(e)[:200]
+    for sym in ('VNINDEX', 'VN100'):
+        try:
+            bsw.fetch_index(sym)
+        except Exception as e:
+            errors[f'{sym}:index'] = str(e)[:200]
+    return errors
+
+
+def fetch_missing(tickers: list[str]) -> list[str]:
+    """Mã chưa có cache giá: tải riêng giá/khối ngoại/vốn hóa (không đụng cache chỉ số, an toàn khi nhiều ngành build song song)."""
+    miss = [t for t in tickers if not (CACHE / 'prices' / f'{t}.json').exists()]
+    if not miss:
+        return []
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('bsw', ROOT / 'scripts' / 'build_sector_weekly.py')
+    bsw = importlib.util.module_from_spec(spec); spec.loader.exec_module(bsw)
+    for t in miss:
+        for fn in (bsw.fetch_prices, bsw.fetch_foreign, bsw.fetch_mcap):
+            try:
+                fn(t)
+            except Exception as e:
+                print('Tải lỗi', t, fn.__name__, str(e)[:120])
+    return miss

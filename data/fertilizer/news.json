@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-26",
+ "updated_at": "2026-12-11",
  "articles": [
   {
    "id": "a1",
@@ -294,9 +294,155 @@
    "title": "Yara makes the case for ammonia imports in Q3 results call",
    "url": "https://www.qcintel.com/ammonia/article/yara-makes-the-case-for-ammonia-imports-in-q3-results-call-75830.html",
    "published_at": "2026-10-22"
+  },
+  {
+   "id": "a52",
+   "source_name": "Devdiscourse (Reuters)",
+   "title": "Russia cuts fertilizer export quota to 18.8 mln tons for Dec 2026 to May 2027",
+   "url": "https://www.devdiscourse.com/article/international/4002565-russia-cuts-fertilizer-export-quota-to-188-mln-tons-for-dec-2026-to-may-2027",
+   "published_at": "2026-11-06"
+  },
+  {
+   "id": "a53",
+   "source_name": "UkrAgroConsult",
+   "title": "Global urea and sulfur prices decline, but fertilizer price increase risks persist in 2027",
+   "url": "https://ukragroconsult.com/en/news/global-urea-and-sulfur-prices-decline-but-fertilizer-price-increase-risks-persist-in-2027/",
+   "published_at": "2026-12-08"
+  },
+  {
+   "id": "a54",
+   "source_name": "Thương hiệu & Công luận",
+   "title": "Giá phân bón năm 2027: cơ hội giảm chi phí nhưng chưa hết áp lực đầu vào",
+   "url": "https://thuonghieucongluan.com.vn/gia-phan-bon-nam-2027-co-hoi-giam-chi-phi-nhung-chua-het-ap-luc-dau-vao-a344530.html",
+   "published_at": "2026-12-07"
+  },
+  {
+   "id": "a55",
+   "source_name": "VnBusiness",
+   "title": "PVFCCo – Phú Mỹ nâng kế hoạch lợi nhuận năm 2026 lên hơn gấp đôi",
+   "url": "https://vnbusiness.vn/pvfcco-phu-my-nang-ke-hoach-loi-nhuan-nam-2026-len-hon-gap-doi.html",
+   "published_at": "2026-11-05"
   }
  ],
  "events": [
+  {
+   "id": "ev41",
+   "title": "Nga giảm hạn ngạch xuất khẩu phân bón còn 18,8 triệu tấn cho tháng 12/2026–5/2027",
+   "summary": "Từ 20 triệu tấn của giai đoạn tháng 6–11/2026; trong đó phân đạm 11,3 triệu tấn, phân hỗn hợp 7,5 triệu tấn.",
+   "new_information": "Sắc lệnh công bố ngày 6/11/2026 (theo Reuters qua Devdiscourse), nhằm giữ đủ nguồn cung nội địa.",
+   "key_figures": [
+    "18,8 triệu tấn (từ 20 triệu tấn)",
+    "Đạm 11,3 triệu tấn",
+    "Hỗn hợp 7,5 triệu tấn"
+   ],
+   "companies": [
+    "DPM",
+    "DCM"
+   ],
+   "segments": [
+    "Urê",
+    "Phân phức hợp"
+   ],
+   "category": "trade",
+   "topic_ids": [
+    "urea_world",
+    "trade"
+   ],
+   "importance": 3,
+   "event_date": "2026-11-06",
+   "article_ids": [
+    "a52"
+   ],
+   "impact": "Biến số liên quan: nguồn cung urê/phân phức hợp xuất khẩu của Nga trong mùa vụ đầu 2027, hỗ trợ giá urê thế giới."
+  },
+  {
+   "id": "ev42",
+   "title": "Đầu tháng 12: urê Ai Cập 465–475 USD/tấn, lưu huỳnh Vùng Vịnh giảm 165–190 USD/tấn",
+   "summary": "Giá urê giảm tiếp cuối tháng 11 và đầu tháng 12 do cầu yếu; thầu mua 1,5 triệu tấn urê của Ấn Độ là yếu tố quyết định nhịp giá kế tiếp.",
+   "new_information": "Urê Ai Cập thấp hơn khoảng 60 USD/tấn so với giữa tháng 10; lưu huỳnh Kuwait 530, UAE 550, Qatar 570 USD/tấn FOB cho tháng 12 do cầu Trung Quốc yếu. DAP Ấn Độ 880–890 USD/tấn CFR.",
+   "key_figures": [
+    "Urê Ai Cập 465–475 USD/tấn FOB",
+    "Urê hạt đục Trung Quốc 395–410 USD/tấn FOB",
+    "Lưu huỳnh Kuwait 530 USD/tấn FOB",
+    "DAP Ấn Độ 880–890 USD/tấn CFR"
+   ],
+   "companies": [
+    "DPM",
+    "DCM",
+    "DDV"
+   ],
+   "segments": [
+    "Urê",
+    "Lưu huỳnh",
+    "DAP"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "urea_world",
+    "inputs"
+   ],
+   "importance": 3,
+   "event_date": "2026-12-08",
+   "article_ids": [
+    "a53"
+   ],
+   "impact": "Biến số liên quan: giá urê xuất khẩu của DCM/DPM; giá lưu huỳnh đầu vào của DDV và nhà sản xuất DAP."
+  },
+  {
+   "id": "ev43",
+   "title": "Ngân hàng Thế giới dự báo giá phân bón 2027 giảm 12%, urê giảm 16%",
+   "summary": "Chỉ số giá phân bón toàn cầu tăng khoảng 14% năm 2026, dự báo giảm 12% năm 2027; DAP giảm 18%, kali giảm 9%.",
+   "new_information": "Giá urê trong nước đầu tháng 12: Cà Mau/Phú Mỹ 610.000–660.000 đồng/bao 50 kg ở Đông Nam Bộ – Tây Nguyên; Hà Bắc 560.000–590.000 đồng/bao ở miền Bắc; DAP Hồng Hà 1,25–1,3 triệu đồng/bao.",
+   "key_figures": [
+    "Chỉ số phân bón 2027: -12%",
+    "Urê -16%, DAP -18%, kali -9%",
+    "Urê Cà Mau/Phú Mỹ 610.000–660.000 đồng/bao"
+   ],
+   "companies": [
+    "DPM",
+    "DCM"
+   ],
+   "segments": [
+    "Toàn ngành"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "urea_world"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-07",
+   "article_ids": [
+    "a54"
+   ],
+   "impact": "Biến số liên quan: giá bán trong nước 2027 và biên gộp DPM, DCM nếu giá khí chưa giảm tương ứng."
+  },
+  {
+   "id": "ev44",
+   "title": "DPM nâng kế hoạch 2026: LNST hợp nhất 1.445 tỷ đồng, gấp hơn 2,1 lần kế hoạch cũ",
+   "summary": "HĐQT ngày 4/11/2026 điều chỉnh doanh thu hợp nhất từ 17.600 lên 19.000 tỷ đồng, LNTT từ 850 lên 1.770 tỷ đồng.",
+   "new_information": "Vốn đầu tư 2026 tăng từ hơn 1.163 tỷ lên gần 1.400 tỷ đồng, nguồn vốn chủ sở hữu. Công bố không nêu cụ thể yếu tố giá, sản lượng hay chi phí.",
+   "key_figures": [
+    "Doanh thu 19.000 tỷ đồng (từ 17.600)",
+    "LNTT 1.770 tỷ đồng (từ 850)",
+    "LNST 1.445 tỷ đồng (từ 680)"
+   ],
+   "companies": [
+    "DPM"
+   ],
+   "segments": [
+    "Doanh nghiệp"
+   ],
+   "category": "companies",
+   "topic_ids": [
+    "companies"
+   ],
+   "importance": 2,
+   "event_date": "2026-11-05",
+   "article_ids": [
+    "a55"
+   ],
+   "impact": "Biến số liên quan: LNST 9 tháng của DPM đã 1.371 tỷ đồng, nên kế hoạch mới hàm ý quý IV lãi thấp."
+  },
   {
    "id": "ev1",
    "title": "DCM: xuất khẩu urê tháng 10 tăng 49%, 10 tháng xuất khẩu 440.200 tấn",
@@ -1463,7 +1609,7 @@
    "id": "urea_world",
    "title": "Giá urê thế giới",
    "background": "Năm 2026, gián đoạn vận chuyển qua eo Hormuz đẩy giá urê FOB Trung Đông lên đỉnh 908 USD/tấn cuối tháng 4, sau đó giảm về khoảng 400 USD/tấn khi Trung Quốc cấp hạn ngạch xuất khẩu từ cuối tháng 5. Các phiên thầu của Ấn Độ (IPL, NFL, RCF) là mốc tham chiếu giá; phiên đóng 7/10/2026 có giá chào thấp nhất quanh 352–356 USD/tấn CFR. Giá khí châu Âu (TTF) ở mức cao khiến chi phí sản xuất urê Tây Bắc Âu lên khoảng 740 USD/tấn và Yara cắt giảm sản lượng amoniac.",
-   "next_check": "Theo dõi: phiên thầu urê tiếp theo của Ấn Độ, hạn mức xuất khẩu urê Trung Quốc cho 2027, giá TTF mùa đông, lưu thông qua eo Hormuz.",
+   "next_check": "Kết quả phiên thầu mua 1,5 triệu tấn urê của Ấn Độ; mua vào của châu Âu và Brazil tháng 1/2027; hạn mức xuất khẩu urê Trung Quốc 2027; hạn ngạch xuất khẩu Nga (18,8 triệu tấn, đến hết tháng 5/2027); lưu thông qua eo Hormuz.",
    "related_data": [
     "Bức tranh ngành › 02 Phân đạm (urê)",
     "?sub=urea#mt2"
@@ -1513,7 +1659,7 @@
    "id": "inputs",
    "title": "Nguyên liệu lân, lưu huỳnh, amoniac, kali",
    "background": "Khoảng một nửa thương mại lưu huỳnh đường biển đi qua eo Hormuz; gián đoạn năm 2026 đẩy giá lưu huỳnh lên trên 1.000 USD/tấn. Giá DAP Mỹ quanh 850–950 USD/tấn trong nửa cuối 2026. Hợp đồng kali 2026: Trung Quốc 348 USD/tấn, Ấn Độ 383 USD/tấn CFR.",
-   "next_check": "Theo dõi: giá lưu huỳnh quý IV (QatarEnergy, Trung Quốc), chính sách xuất khẩu DAP/MAP của Trung Quốc, giá amoniac, hợp đồng kali 2027.",
+   "next_check": "Giá lưu huỳnh tháng 12 (Vùng Vịnh giảm 165–190 USD/tấn) và độ trễ sang giá DAP; chính sách xuất khẩu DAP/MAP của Trung Quốc; giá amoniac; hợp đồng kali 2027.",
    "related_data": [
     "Bức tranh ngành › 04 Phân lân & DAP",
     "?sub=phos#mt2"
