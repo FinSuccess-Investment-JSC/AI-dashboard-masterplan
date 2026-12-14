@@ -89,3 +89,8 @@ html[data-theme="dark"] #vlxd-policy .sp-chip.t-direct{color:#0A0A0A}
 #vlxd-policy .sp-pit{margin:8px 0;padding:8px 12px;border-left:3px solid #D9A400;background:var(--sp-soft);border-radius:0 8px 8px 0}
 #vlxd-policy .sp-chip.t-indirect{background:var(--sp-soft);color:var(--sp-navy)}
 #vlxd-policy svg .tip{cursor:help}
+
+/* ===== Chế độ tối (dark-mode-fix) ===== */
+html[data-theme="dark"] #vlxd-policy .sp-module{background:#161616!important;border-color:#2A2A2A;box-shadow:none}
+html[data-theme="dark"] #vlxd-policy .sp-badge{background:#3a3214;color:#FFE3A6}
+html[data-theme="dark"] #vlxd-policy .sp-viz .chart-title{color:#C7CDF5!important}

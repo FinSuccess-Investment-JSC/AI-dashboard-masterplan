@@ -1,0 +1,38 @@
+/* Chế độ tối riêng của trang Phân bón / Xút-clo (chỉ áp dụng khi html[data-theme="dark"]) */
+html[data-theme="dark"] .cl-idsrc{color:#8A8A8A!important}
+html[data-theme="dark"] :is(.pf-chips,.pf-seg,.pf-box,.fb-prod-pick,.fb-map-tech)>button:not([aria-pressed="true"]):not(.on):not(.active){background:#1F1F1F!important;border-color:#2A2A2A!important;color:#A3A3A3!important}
+html[data-theme="dark"] :is(.pf-chips,.pf-seg,.pf-box,.fb-prod-pick)>button[aria-pressed="true"],html[data-theme="dark"] :is(.pf-chips,.pf-seg)>button.on{background:#2938A8!important;color:#fff!important}
+html[data-theme="dark"] .fb-mx .pf-seg,html[data-theme="dark"] .fb-gm-ctl .fb-gm-seg{background:#1F1F1F!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] .fb-gm-seg button:not([aria-pressed="true"]){color:#A3A3A3!important;background:transparent!important}
+html[data-theme="dark"] .fb-gm-seg button:hover:not([aria-pressed="true"]){background:#2A2A2A!important}
+html[data-theme="dark"] .fb-gm-seg button[aria-pressed="true"]{background:#2938A8!important;color:#fff!important}
+html[data-theme="dark"] .kpi .delta{color:#A3A3A3!important}
+/* chip mã trong sơ đồ chuỗi */
+html[data-theme="dark"] .cf-tk{background:rgba(41,56,168,.35)!important;color:#C9D2FF!important}
+html[data-theme="dark"] .cf-tk.proj{background:transparent!important;border-color:#E0A82E!important;color:#FFD45D!important}
+html[data-theme="dark"] .cf-tk.test{background:transparent!important;color:#A3A3A3!important}
+html[data-theme="dark"] .fv-tag{background:#2A2A2A!important;color:#A9B1D6!important}
+html[data-theme="dark"] .fo-kd,html[data-theme="dark"] .fo-kd span{color:#A3A3A3!important}
+html[data-theme="dark"] .fo-kd b{color:#9FB0FF!important}
+html[data-theme="dark"] .fo-prb .rg{background:#2A2A2A!important}
+html[data-theme="dark"] .fo-prb .iq{background:rgba(159,176,255,.45)!important}
+html[data-theme="dark"] .fo-prb .md{background:#8A8A8A!important}
+html[data-theme="dark"] .fo-prb .cu{background:#FFD45D!important}
+html[data-theme="dark"] .fo-prb :is(.lo,.hi){color:#A3A3A3!important}
+/* bản đồ khí + bảng so sánh đường ống */
+html[data-theme="dark"] .fb-gm-map,html[data-theme="dark"] .fb-gm-map .leaflet-container{background:#1F1F1F!important;border-color:#2A2A2A!important}
+html[data-theme="dark"] .leaflet-container .leaflet-control-attribution{background:rgba(22,22,22,.85)!important;color:#A3A3A3!important}
+html[data-theme="dark"] .leaflet-control-attribution a{color:#59C5C8!important}
+html[data-theme="dark"] :is(.fb-gm-lab,.fb-om-lab){color:#F3F5FF!important;text-shadow:0 0 3px #0A0A0A,0 0 3px #0A0A0A}
+html[data-theme="dark"] .fb-gm-lab.fert{color:#5FD9A1!important}
+html[data-theme="dark"] .fb-gm-isl{color:#C4C4C4!important;text-shadow:0 0 3px #0A0A0A}
+html[data-theme="dark"] .fb-gm-cty{color:#8A8A8A!important}
+html[data-theme="dark"] .fb-gm-plab span{color:#C4C4C4!important;text-shadow:0 0 3px #0A0A0A}
+html[data-theme="dark"] :is(.fb-gm-sum,.fb-gm-sum table){background:#161616!important}
+html[data-theme="dark"] .fb-gm-ins{background:rgba(89,197,200,.1)!important;color:#A9B1D6!important}
+html[data-theme="dark"] :is(.fb-gm-sum th,.fb-gm-sum td,.fb-gm-sum small,.fb-gm-sum .chart-sub,.fb-gm-sum a.fs-nolink){color:#A3A3A3!important}
+html[data-theme="dark"] :is(.fb-gm-sum b,.fb-gm-sum em,.fb-gm-legend span,.fb-gm-sum .pw-src,.fb-gm-sum .chart-title){color:#F3F5FF!important}
+/* chu kỳ ngành */
+html[data-theme="dark"] :is(details.cy-more-ind,details[id^="cy-s"])>summary{color:#F3F5FF!important}
+html:root[data-theme="dark"] body:not(#fs-x1):not(#fs-x2):not(#fs-x3) :is(.cy-head h2,.research-roadmap>h2,.pp-head h2,.ov-sh h2){color:#F3F5FF!important;-webkit-text-fill-color:#F3F5FF!important;background-image:none!important}
+html:root[data-theme="dark"] body:not(#fs-x1):not(#fs-x2):not(#fs-x3) .ov-head h2{color:#F3F5FF!important;-webkit-text-fill-color:#F3F5FF!important;background-image:none!important}

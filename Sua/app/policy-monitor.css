@@ -155,3 +155,11 @@
 
 /* Dark mode — theo DARK_MODE.md (tự sinh): đảo màu sáng cứng sang token tối */
 html[data-theme="dark"] .pm-key i.pm-dia{background:#161616}
+
+/* Chế độ tối: --pm-n vừa là màu chữ vừa là nền nhấn → chữ sáng, nền nhấn giữ navy đậm */
+html[data-theme="dark"] .pm-root{--pm-n:#8FB0FF;--pm-n2:#8D96D6;--pm-n4:#3A4170;--pm-line:#2A2A2A;--pm-mut:#A3A3A3}
+html[data-theme="dark"] .pm-root :is(.pm-seg button.on,.pm-filterbar button:hover,.pm-bands b,.pm-chain-s em,.pm-s-direct){background:#2938A8!important;color:#fff!important}
+html[data-theme="dark"] .pm-root :is(.pm-g-in_force,.pm-legend i.solid){background:#8FB0FF}
+html[data-theme="dark"] .pm-root .pm-g-in_force{fill:#8FB0FF}
+html[data-theme="dark"] .pm-root :is(.pm-filterbar,.pm-card-m,.pm-tbl thead th,.pm-cmp td:last-child){background:#1F1F1F}
+html[data-theme="dark"] .pm-root :is(.pm-filterbar button,.pm-seg button,.pm-chain-s){background:#161616}

@@ -71,3 +71,34 @@
 @media (max-width:1080px){.xm-charts{grid-template-columns:minmax(0,1fr)}.xm-cf svg{max-width:520px}}
 @media (max-width:760px){.xm-row{grid-template-columns:150px minmax(0,1fr)}.xm-guides{left:160px}.xm-grid{min-width:680px}}
 @media (prefers-reduced-motion:reduce){.xm-bar,.xm-enter{animation:none}.xm-body .xm-row,.xm-cf{transition:none}}
+
+/* ===== Chế độ tối (dark-mode-fix) ===== */
+html[data-theme="dark"] .xm-root{--ink:#F3F5FF;--mut:#A3A3A3;--ln:#2A2A2A;--navy:#9FA9F0}
+html[data-theme="dark"] .xm-tabs{background:#1F1F1F;border-color:#2A2A2A}
+html[data-theme="dark"] .xm-tabs button{color:#A3A3A3}
+html[data-theme="dark"] .xm-tabs button[aria-selected=true]{background:#2938A8!important;color:#fff!important;box-shadow:none}
+html[data-theme="dark"] .xm-n{background:#2938A8}
+html[data-theme="dark"] .xm-tk{background:#1F2547;color:#C7CDF5}
+html[data-theme="dark"] .xm-lab{color:#A9B1D6}
+html[data-theme="dark"] .xm-ph{background:#1F1F1F;color:#C7CDF5}
+html[data-theme="dark"] .xm-ph small{color:#A3A3A3}
+html[data-theme="dark"] .xm-ph[aria-pressed=true]{background:#2938A8;color:#fff}
+html[data-theme="dark"] .xm-ph[aria-pressed=true] small{color:#dfe3ff}
+html[data-theme="dark"] .xm-guides u{border-left-color:#3a3a3a}
+html[data-theme="dark"] .xm-track{background:#1F1F1F}
+html[data-theme="dark"] .xm-fade{background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 38%,#161616))}
+html[data-theme="dark"] .xm-open{background:linear-gradient(90deg,var(--c) 70%,color-mix(in srgb,var(--c) 45%,#161616))}
+html[data-theme="dark"] .xm-dash{background:color-mix(in srgb,var(--c) 18%,#161616);color:#F0C9A6}
+html[data-theme="dark"] .xm-ln{border-top-color:#9FA9F0}
+html[data-theme="dark"] .xm-ln-d{border-top-color:#9FA9F0}
+html[data-theme="dark"] .xm-cf{background:#1F1F1F;border-color:#2A2A2A}
+html[data-theme="dark"] .xm-cf.xm-on{border-color:#59C5C8;box-shadow:0 0 0 1px #59C5C8}
+html[data-theme="dark"] .xm-cf figcaption{color:#C7CDF5}
+html[data-theme="dark"] .xm-zero{stroke:#5a5a5a}
+html[data-theme="dark"] .xm-zl{fill:#A3A3A3}
+html[data-theme="dark"] .xm-gl{stroke:#3a3a3a}
+html[data-theme="dark"] .xm-line{stroke:#9FA9F0}
+html[data-theme="dark"] .xm-sl{fill:#A9B1D6}
+html[data-theme="dark"] .xm-hit:hover,html[data-theme="dark"] .xm-hit:focus-visible{fill:rgba(159,169,240,.1)}
+html[data-theme="dark"] .xm-tip{background:#2A2A2A;border:1px solid #3a3a3a}
+html[data-theme="dark"][data-theme][data-theme][data-theme] .xm-tabs button[aria-selected=true]{background:#2938A8!important;color:#fff!important;border-color:#2938A8!important}

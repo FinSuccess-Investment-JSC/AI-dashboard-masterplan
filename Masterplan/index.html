@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<script>try{if(localStorage.getItem("fs_theme_v1")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <style>
 :root{
   color-scheme:light;
@@ -142,6 +143,14 @@ table,td,th,.value{font-variant-numeric:tabular-nums}
 a{color:var(--teal)}
 .legend .legItem b{color:var(--ink)}
 
+/* Chế độ tối (theo fs_theme_v1) */
+html[data-theme="dark"]{color-scheme:dark;--page:#0A0A0A;--surface:#161616;--soft:#1F1F1F;--soft2:#1F1F1F;--ink:#F3F5FF;--ink2:#C9C9C9;--muted:#A3A3A3;--line:#2A2A2A;--hair:#2A2A2A;--shadow:none}
+html[data-theme="dark"] .tabbtn.active{background:#2938A8;border-color:#2938A8;color:#fff}
+html[data-theme="dark"] header{background:rgba(10,10,10,.94)}
+html[data-theme="dark"] .tabs{background:rgba(10,10,10,.95)}
+html[data-theme="dark"] .fiscbar{background:#18204A}
+html[data-theme="dark"] .s-discuss{background:#3A2C10;color:#F2C879}
+html[data-theme="dark"] :is(h1,h2,h3,h4,b,strong){color:#F3F5FF}
 </style>
 </head>
 <body>
