@@ -57,7 +57,7 @@ python scripts/fetch_fuel_nso.py --recent 70 || true   # 05 Phân phối: sản 
 python scripts/build_fuel_tracker.py || true       # 05 Phân phối → data/fuel-tracker.js
 python -X utf8 scripts/build_oil_refinery.py || true   # 04 Lọc dầu: NSO sản lượng xăng dầu, EIA tồn kho sản phẩm, Pink Sheet → data/oil-refinery.js
 # 06 Vận tải: JODI Oil/Gas (~75 MB mỗi lần, JODI cập nhật quanh ngày 20) chạy lượt sáng thứ Hai; UNCTAD đội tàu (năm) chạy ngày 1–3 hằng tháng
-if [ "${SLOT:-am}" = am ] && [ "$(date -u +%u)" = 1 ]; then python scripts/build_oil_jodi.py || echo "::warning::build_oil_jodi lỗi, giữ data/oil-jodi.js cũ"; fi
+if [ "${SLOT:-am}" = am ] && [ "$(date -u +%u)" = 1 ]; then timeout 600 python scripts/build_oil_jodi.py || echo "::warning::build_oil_jodi lỗi, giữ data/oil-jodi.js cũ (lỗi hoặc quá 10 phút: 14/12/2026 jodidata.org treo 38 phút làm job refresh quá 2h)"; fi
 if [ "$(date -u +%d)" -le 3 ]; then python scripts/fetch_unctad_fleet.py || true; fi
 # Thị trường giàn khoan ngoài khơi quốc tế (08/12/2026): Westwood RigLogix tháng/tuần tự động; S&P Petrodata, Baker Hughes chỉ probe (403) + nhập tay.
 # update.py tự xếp lịch từng nguồn (Westwood tháng: hằng ngày; tuần: T2–T3; S&P: T6–T7; Baker Hughes: ngày 1–12), nguồn lỗi giữ dữ liệu cũ, kiểm tra lỗi thì không ghi processed
