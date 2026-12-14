@@ -94,6 +94,9 @@ window.PKG = {
         {q: 'Mỗi doanh nghiệp kiếm tiền từ đâu, biến nào quyết định biên?', id: 'rf-q-model', take: ['cn-05']}]},
     ]},
     mt2: {title: 'Bức tranh ngành', subs: [
+      // 14/12/2026 (chuẩn hóa trình bày 16 ngành): 01 Toàn ngành chỉ là điểm vào; nội dung do app/sector-present-config.js dựng, chart gốc ở lại Thức ăn chăn nuôi / Chăn nuôi heo.
+      {k: 'all', t: 'Toàn ngành', d: 'Điểm vào của chuỗi thức ăn, chăn nuôi heo và thịt: kết quả, nguyên nhân và truyền dẫn, mỗi mục trỏ tới chart gốc.', items: [
+        {html: () => { const d = document.createElement('div'); d.id = 'sp-cn-all'; return d; }}]},
       {k: 'feed', t: 'Thức ăn chăn nuôi', d: 'Ngô, khô đậu nhập khẩu → nhà máy thức ăn → cám cho đàn heo, gia cầm.', asof: ASOF.feed, kpis: ['spk-soy', 'spk-feed'],
         flow: [['in', 'Đầu vào', 'Ngô, khô đậu tương nhập khẩu'], ['prod', 'Sản xuất', 'Sản lượng thức ăn gia súc'], ['out', 'Đầu ra', 'Cám cho đàn heo, gia cầm']], items: [
         // 08/12/2026 (rà soát Chăn nuôi): bỏ cn-f2 (cơ cấu chi phí VCBS 2023, đã có ở bản đồ chuỗi giá trị); cn-f1 thành 1.9 (thức ăn và tổng đàn cùng % so cùng kỳ).
