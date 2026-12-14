@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-25",
+  "updated_at": "2026-12-11",
   "articles": [
     {
       "id": "sep",
@@ -49,6 +49,42 @@
       "source_name": "EVN",
       "published_at": "2026-11-21T21:10:00+07:00",
       "url": "https://evn.com.vn/d/vi-VN/news/EVNNPT-duoc-chap-thuan-la-nha-dau-tu-Du-an-Tram-bien-ap-220kV-Duc-Hoa-2-va-dau-noi-60-13-510396"
+    },
+    {
+      "id": "solar-frame",
+      "source_name": "VietnamPlus",
+      "published_at": "2026-11-09T00:00:00+07:00",
+      "url": "https://www.vietnamplus.vn/bo-cong-thuong-phe-duyet-khung-gia-phat-dien-mat-troi-nam-2026-post1147251.vnp"
+    },
+    {
+      "id": "bess-frame",
+      "source_name": "Người Quan Sát",
+      "published_at": "2026-11-11T15:49:00+07:00",
+      "url": "https://nguoiquansat.vn/tu-11-11-gia-phat-dien-tu-he-thong-pin-luu-tru-nang-luong-la-3-209-98-dong-kwh-327500.html"
+    },
+    {
+      "id": "rooftop-target",
+      "source_name": "pv magazine",
+      "published_at": "2026-12-03T00:00:00+07:00",
+      "url": "https://www.pv-magazine.com/2026/12/03/vietnam-targets-5-6-gw-of-new-rooftop-solar-by-end-of-2027/"
+    },
+    {
+      "id": "genco1-11m",
+      "source_name": "Báo Đầu tư",
+      "published_at": "2026-12-01T00:00:00+07:00",
+      "url": "https://baodautu.vn/evngenco1-giu-vung-da-tang-truong-tang-toc-ve-dich-nam-2026-d752256.html"
+    },
+    {
+      "id": "srepok",
+      "source_name": "VietnamPlus",
+      "published_at": "2026-12-07T00:00:00+07:00",
+      "url": "https://www.vietnamplus.vn/dak-lak-dieu-tiet-nguon-nuoc-song-srepok-ung-pho-voi-el-nino-post1152906.vnp"
+    },
+    {
+      "id": "tier-impact",
+      "source_name": "VietnamPlus",
+      "published_at": "2026-11-04T00:00:00+07:00",
+      "url": "https://www.vietnamplus.vn/bieu-gia-dien-moi-khoang-98-ho-gia-dinh-duoc-giam-tien-dien-post1146061.vnp"
     }
   ],
   "events": [
@@ -220,6 +256,154 @@
       "key_figures": [
         "500 MVA công suất thiết kế"
       ]
+    },
+    {
+      "id": "solar-frame-2026",
+      "title": "Khung giá phát điện mặt trời 2026: mặt đất không pin tối đa 1.591 đồng/kWh ở miền Bắc",
+      "summary": "Quyết định 2946/QĐ-BCT ký ngày 5/11/2026 có hiệu lực ngay. Khung giá có pin lưu trữ tính với pin tối thiểu 10% công suất nhà máy, xả 2 giờ.",
+      "category": "policy",
+      "event_date": "2026-11-05",
+      "importance": 3,
+      "topic_ids": [
+        "renewables"
+      ],
+      "segments": [
+        "Điện mặt trời"
+      ],
+      "companies": [],
+      "article_ids": [
+        "solar-frame"
+      ],
+      "new_information": "Điện mặt trời mặt đất có pin tối đa 1.813 đồng/kWh (Bắc), 1.470 (Trung), 1.255 (Nam); điện mặt trời nổi có pin tối đa 2.120 / 1.703 / 1.461 đồng/kWh.",
+      "key_figures": [
+        "Mặt đất không pin: 1.591,02 / 1.293,17 / 1.104,32 đồng/kWh (Bắc/Trung/Nam)",
+        "Nổi không pin: 1.939,74 / 1.560,63 / 1.340,21 đồng/kWh",
+        "Pin tối thiểu 10% công suất, xả 2 giờ"
+      ]
+    },
+    {
+      "id": "bess-frame-2026",
+      "title": "Khung giá phát điện pin lưu trữ 2026: tối đa 3.209,98 đồng/kWh",
+      "summary": "Quyết định 2987/QĐ-BCT ký ngày 11/11/2026, áp dụng từ cùng ngày, chưa gồm VAT.",
+      "category": "policy",
+      "event_date": "2026-11-11",
+      "importance": 3,
+      "topic_ids": [
+        "renewables"
+      ],
+      "segments": [
+        "Lưu trữ năng lượng"
+      ],
+      "companies": [],
+      "article_ids": [
+        "bess-frame"
+      ],
+      "new_information": "Khung giá tính với 2 giờ xả mỗi chu kỳ, tối thiểu 8.000 chu kỳ, hiệu suất 85%, đời sống kinh tế 15 năm và giá điện bán lẻ giờ thấp điểm sản xuất 1.146 đồng/kWh.",
+      "key_figures": [
+        "3.209,98 đồng/kWh trước VAT",
+        "8.000 chu kỳ, hiệu suất 85%, 15 năm"
+      ]
+    },
+    {
+      "id": "rooftop-solar-5630",
+      "title": "Bộ Công Thương đề xuất giao 5.630 MW điện mặt trời mái nhà cho 34 địa phương đến hết 2027",
+      "summary": "Đề xuất gồm 2.630 MW đến hết tháng 3/2027 và 3.000 MW từ tháng 4 đến hết 2027; vốn ước 67.560 tỷ đồng (12 triệu đồng/kW, chưa gồm lưu trữ).",
+      "category": "projects",
+      "event_date": "2026-12-02",
+      "importance": 3,
+      "topic_ids": [
+        "renewables"
+      ],
+      "segments": [
+        "Điện mặt trời mái nhà"
+      ],
+      "companies": [],
+      "article_ids": [
+        "rooftop-target"
+      ],
+      "new_information": "Các địa phương tự báo cáo chỉ đạt khoảng 1.678 MW đến cuối 2027, thấp hơn nhiều mức khoảng 6.000 MW Chính phủ yêu cầu; mới 5/34 địa phương có chính sách hỗ trợ hộ gia đình. TP.HCM 628 MW, Hà Nội 510 MW, Phú Thọ 421 MW.",
+      "key_figures": [
+        "5.630 MW đến hết 2027",
+        "67,6 nghìn tỷ đồng",
+        "Địa phương báo cáo 1.678 MW",
+        "5/34 địa phương có chính sách hỗ trợ hộ"
+      ]
+    },
+    {
+      "id": "genco1-11m-2026",
+      "title": "EVNGENCO1: sản lượng 11 tháng 34,56 tỷ kWh, vượt kế hoạch 1%",
+      "summary": "Tháng 11 đạt khoảng 3 tỷ kWh, gần 118% kế hoạch tháng; ước cả năm 2026 khoảng 37,8 tỷ kWh.",
+      "category": "companies",
+      "event_date": "2026-12-01",
+      "importance": 2,
+      "topic_ids": [
+        "system"
+      ],
+      "segments": [
+        "Phát điện"
+      ],
+      "companies": [
+        "EVNGENCO1"
+      ],
+      "article_ids": [
+        "genco1-11m"
+      ],
+      "new_information": "Lũy kế 11 tháng tăng 11,5% so với cùng kỳ; thủy điện Đồng Nai hoàn thành sản lượng cả năm từ 13/11.",
+      "key_figures": [
+        "34,56 tỷ kWh 11 tháng, +11,5%",
+        "Tháng 12 dự kiến hơn 3,1 tỷ kWh"
+      ]
+    },
+    {
+      "id": "srepok-el-nino-2026",
+      "title": "Đắk Lắk điều tiết hồ Srêpốk ứng phó El Niño: ba nhà máy mới đạt khoảng 76% kế hoạch phát điện",
+      "summary": "Cụm Buôn Kuốp, Buôn Tua Srah, Srêpốk 3 (586 MW) giảm phát từ đầu tháng 11 để tích nước; nước về hồ năm 2026 thấp hơn trung bình nhiều năm 8–15%.",
+      "category": "hydro",
+      "event_date": "2026-12-07",
+      "importance": 2,
+      "topic_ids": [
+        "hydro"
+      ],
+      "segments": [
+        "Thủy điện"
+      ],
+      "companies": [],
+      "article_ids": [
+        "srepok"
+      ],
+      "new_information": "Hồ Buôn Tua Srah đạt cao trình 486,64 m cuối tháng 11, gần 94% dung tích hữu ích (hơn 522 triệu m³); sản lượng ước 2,1 tỷ kWh năm 2026.",
+      "key_figures": [
+        "586 MW ba nhà máy",
+        "Nước về thấp hơn TBNN 8–15%",
+        "~94% dung tích hữu ích",
+        "2,1 tỷ kWh, ~76% kế hoạch"
+      ]
+    },
+    {
+      "id": "tier-impact-nov-2026",
+      "title": "Biểu giá điện 5 bậc: khoảng 98,23% hộ dùng dưới 900 kWh/tháng được giảm tiền điện",
+      "summary": "EVN tính hộ dùng dưới 777 kWh/tháng (khoảng 94% số hộ) được giảm; mức giảm 77.900 đồng ở 700 kWh, tăng 37.300 đồng ở 1.000 kWh.",
+      "category": "policy",
+      "event_date": "2026-11-04",
+      "importance": 2,
+      "topic_ids": [
+        "tariffs"
+      ],
+      "segments": [
+        "Điện sinh hoạt"
+      ],
+      "companies": [
+        "EVN"
+      ],
+      "article_ids": [
+        "tier-impact"
+      ],
+      "new_information": "Hộ dùng 2.000 kWh/tháng tăng 421.300 đồng; ngưỡng đảo chiều quanh 900 kWh/tháng.",
+      "key_figures": [
+        "98,23% hộ (khoảng 28,84 triệu) được giảm",
+        "700 kWh: -77.900 đồng",
+        "2.000 kWh: +421.300 đồng"
+      ]
     }
   ],
   "topics": [
@@ -254,6 +438,22 @@
       "title": "Giá bán lẻ điện",
       "background": "Theo dõi mức giá bán lẻ điện bình quân và biểu giá áp dụng cho từng nhóm khách hàng.",
       "next_check": "Theo dõi giá thực thu theo cơ cấu khách hàng sau khi biểu giá mới được áp dụng."
+    },
+    {
+      "id": "renewables",
+      "title": "Điện mặt trời, lưu trữ và khung giá tái tạo",
+      "background": "Bộ Công Thương công bố khung giá phát điện mặt trời và pin lưu trữ năm 2026, đồng thời đề xuất chỉ tiêu điện mặt trời mái nhà cho địa phương đến hết 2027.",
+      "next_check": "Quyết định chính thức về chỉ tiêu 5.630 MW điện mặt trời mái nhà; chính sách hỗ trợ hộ gia đình của các địa phương còn lại.",
+      "related_data": [
+        "Bức tranh ngành · Cung điện dài hạn",
+        "?section=supply#mt2"
+      ]
+    },
+    {
+      "id": "hydro",
+      "title": "Thủy điện và El Niño mùa khô 2027",
+      "background": "El Niño dự báo kéo dài từ cuối 2026 sang đầu 2027; các hồ miền Trung và Tây Nguyên giảm phát để tích nước trước mùa khô.",
+      "next_check": "Mực nước các hồ lớn (Hòa Bình, Sơn La, Buôn Tua Srah) và huy động thủy điện tháng 12 – tháng 1."
     }
   ]
 }

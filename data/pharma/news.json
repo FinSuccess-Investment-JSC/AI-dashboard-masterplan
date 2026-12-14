@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-28",
+ "updated_at": "2026-12-11",
  "articles": [
   {
    "id": "a1",
@@ -210,6 +210,34 @@
    "title": "Quốc hội thông qua Luật sửa đổi, bổ sung một số điều của Luật Trẻ em, Luật Người khuyết tật, Luật Khám bệnh, chữa bệnh, Luật Dược, Luật Người cao tuổi và Luật Bảo hiểm y tế",
    "url": "https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=169&ItemID=27531",
    "published_at": "2026-11-21"
+  },
+  {
+   "id": "a31",
+   "source_name": "Báo Đại Đoàn Kết",
+   "title": "Siết kiểm soát chất lượng dược phẩm",
+   "url": "https://daidoanket.vn/siet-kiem-soat-chat-luong-duoc-pham.html",
+   "published_at": "2026-12-07"
+  },
+  {
+   "id": "a32",
+   "source_name": "Thương hiệu & Công luận",
+   "title": "Vi phạm trong lĩnh vực dược, 3 doanh nghiệp bị phạt 380 triệu đồng",
+   "url": "https://thuonghieucongluan.com.vn/vi-pham-trong-linh-vuc-duoc-3-doanh-nghiep-bi-phat-380-trieu-dong-a344539.html",
+   "published_at": "2026-12-07"
+  },
+  {
+   "id": "a33",
+   "source_name": "VietTimes",
+   "title": "Thị trường thuốc: Giảm đầu mối bán buôn, chi phí thuốc trong điều trị thay đổi ra sao?",
+   "url": "https://viettimes.vn/thi-truong-thuoc-giam-dau-moi-ban-buon-chi-phi-thuoc-trong-dieu-tri-thay-doi-ra-sao-post209136.html",
+   "published_at": "2026-12-03"
+  },
+  {
+   "id": "a34",
+   "source_name": "VietNamNet Global",
+   "title": "Pharmacy chains expand across Vietnam, intensifying battle for customers",
+   "url": "https://vietnamnet.vn/en/pharmacy-chains-expand-across-vietnam-intensifying-battle-for-customers-2573708.html",
+   "published_at": "2026-11-11"
   }
  ],
  "events": [
@@ -1058,6 +1086,115 @@
     "a30"
    ],
    "impact": "Biến số liên quan: văn bản hướng dẫn về kê khai, công bố giá thuốc và trách nhiệm cơ sở kinh doanh dược."
+  },
+  {
+   "id": "ev32",
+   "title": "Thị trường dược 2026 ước 8,8 tỷ USD; 28.994 thuốc còn hiệu lực đăng ký, hơn 90% nguyên liệu hóa dược phải nhập",
+   "summary": "Báo Đại Đoàn Kết (07/12/2026) dẫn số liệu quản lý: thị trường dược 2026 khoảng 8,8 tỷ USD (2025: 8 tỷ USD), thuốc sản xuất trong nước chiếm khoảng 43% (3,8 tỷ USD), thuốc nhập khẩu khoảng 5 tỷ USD. Đầu tháng 12/2026 có 28.994 thuốc và nguyên liệu làm thuốc còn hiệu lực đăng ký (21.078 trong nước, 7.916 nhập khẩu); cả nước có 278 nhà máy và 886 dây chuyền sản xuất thuốc. Việt Nam vẫn nhập hơn 90% nguyên liệu hóa dược.",
+   "new_information": "Quy mô thị trường và cơ cấu nội/ngoại cập nhật đến đầu tháng 12/2026.",
+   "key_figures": [
+    "Thị trường 2026 khoảng 8,8 tỷ USD (2025: 8 tỷ USD)",
+    "Thuốc trong nước khoảng 43% (3,8 tỷ USD); nhập khẩu khoảng 5 tỷ USD",
+    "28.994 thuốc, nguyên liệu còn hiệu lực đăng ký; 278 nhà máy, 886 dây chuyền",
+    "Nhập hơn 90% nguyên liệu hóa dược"
+   ],
+   "companies": [],
+   "segments": [
+    "Dược phẩm",
+    "Nguyên liệu dược"
+   ],
+   "category": "manufacturing",
+   "topic_ids": [
+    "api-import",
+    "pharma-law"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-07",
+   "article_ids": [
+    "a31"
+   ],
+   "impact": "Biến số liên quan: tỷ trọng thuốc nội, chi phí nguyên liệu nhập khẩu và số đăng ký lưu hành còn hiệu lực."
+  },
+  {
+   "id": "ev33",
+   "title": "Ba doanh nghiệp dược bị phạt tổng 380 triệu đồng vì hồ sơ đăng ký, tiêu chuẩn chất lượng, nhãn thuốc",
+   "summary": "Ngày 07/12/2026 báo chí đưa tin ba đơn vị bị xử phạt tổng 380 triệu đồng: Công ty TNHH Dược phẩm DO HA và Công ty TNHH Thương mại và Dược phẩm HT Việt Nam, mỗi nơi 140 triệu đồng, và Văn phòng đại diện SRS Pharmaceuticals. Lỗi chính là không lưu đủ hồ sơ đăng ký thuốc, không cập nhật tiêu chuẩn chất lượng và không cập nhật nhãn, tờ hướng dẫn theo yêu cầu của Bộ Y tế. Cùng ngày Báo Đại Đoàn Kết ghi nhận 5 lô thuốc bị thu hồi toàn quốc và 56 lô thu hồi tại địa phương vì không đạt chất lượng.",
+   "new_information": "Xử phạt tập trung vào tuân thủ hồ sơ đăng ký lưu hành, không phải chất lượng sản phẩm.",
+   "key_figures": [
+    "Tổng phạt 380 triệu đồng với 3 đơn vị",
+    "DO HA và HT Việt Nam: 140 triệu đồng mỗi đơn vị",
+    "Thu hồi 5 lô toàn quốc, 56 lô tại địa phương vì không đạt chất lượng"
+   ],
+   "companies": [],
+   "segments": [
+    "Dược phẩm"
+   ],
+   "category": "policy",
+   "topic_ids": [
+    "pharma-law"
+   ],
+   "importance": 1,
+   "event_date": "2026-12-07",
+   "article_ids": [
+    "a32",
+    "a31"
+   ],
+   "impact": "Biến số liên quan: chi phí tuân thủ hồ sơ đăng ký, rủi ro thu hồi thuốc của doanh nghiệp phân phối."
+  },
+  {
+   "id": "ev34",
+   "title": "Chi phí thuốc chiếm 28,95% chi khám chữa bệnh 10 tháng 2026; số đầu mối bán buôn giảm",
+   "summary": "VietTimes (03/12/2026): 10 tháng đầu 2026 chi phí thuốc chiếm 28,95% tổng chi khám chữa bệnh, thấp hơn mốc 30%. Chỉ số giá nhóm thuốc và dịch vụ y tế tăng 1,31%, trong khi CPI chung tăng 4,57%. Số cơ sở nhập khẩu, bán buôn, bán lẻ giảm so với 2025; cơ sở dữ liệu Cục Quản lý Dược ghi 2.212 tài khoản bán buôn và 43.027 tài khoản bán lẻ. Chi bình quân thuốc khoảng 85,6 USD/người.",
+   "new_information": "Giá thuốc tăng chậm hơn nhiều so với CPI chung; khâu bán buôn thu hẹp.",
+   "key_figures": [
+    "Chi phí thuốc 28,95% tổng chi KCB (10 tháng 2026)",
+    "Giá thuốc và dịch vụ y tế +1,31% so với CPI chung +4,57%",
+    "2.212 tài khoản bán buôn, 43.027 tài khoản bán lẻ",
+    "Chi thuốc khoảng 85,6 USD/người"
+   ],
+   "companies": [],
+   "segments": [
+    "Dược phẩm",
+    "Nhà thuốc",
+    "Bệnh viện"
+   ],
+   "category": "hospital",
+   "topic_ids": [
+    "bhyt"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-03",
+   "article_ids": [
+    "a33"
+   ],
+   "impact": "Biến số liên quan: dư địa tăng giá thuốc, biên của nhà phân phối khi số đầu mối bán buôn giảm."
+  },
+  {
+   "id": "ev35",
+   "title": "Chuỗi nhà thuốc: Long Châu 2.639 điểm (cuối 6/2026), Pharmacity hơn 1.100, An Khang hơn 400",
+   "summary": "VietNamNet (11/11/2026): Long Châu có 2.639 nhà thuốc theo số công bố cuối tháng 6/2026; Pharmacity thu mạng lưới xuống 898 điểm năm 2024 rồi tăng lên hơn 1.100; An Khang (Thế giới Di động) hơn 400. Nhà thuốc độc lập khoảng 50.000–60.000 điểm, tương đương 80–85% số điểm bán toàn quốc theo dữ liệu 2024 của Chứng khoán Rồng Việt.",
+   "new_information": "Quy mô ba chuỗi lớn so với phần còn lại do nhà thuốc độc lập nắm.",
+   "key_figures": [
+    "Long Châu 2.639 nhà thuốc (cuối 6/2026)",
+    "Pharmacity hơn 1.100; An Khang hơn 400",
+    "Nhà thuốc độc lập 80–85% số điểm bán (số liệu 2024)"
+   ],
+   "companies": [
+    "FRT"
+   ],
+   "segments": [
+    "Nhà thuốc"
+   ],
+   "category": "retail",
+   "topic_ids": [
+    "long-chau"
+   ],
+   "importance": 1,
+   "event_date": "2026-11-11",
+   "article_ids": [
+    "a34"
+   ],
+   "impact": "Biến số liên quan: tốc độ gom thị phần từ nhà thuốc độc lập và mặt bằng cạnh tranh của các chuỗi."
   }
  ],
  "topics": [
@@ -1074,8 +1211,8 @@
   {
    "id": "long-chau",
    "title": "Long Châu mở rộng",
-   "background": "Long Châu có 2.639 nhà thuốc và 236 trung tâm tiêm chủng cuối tháng 6/2026, lên 2.741 nhà thuốc và 244 trung tâm cuối tháng 9 (thêm 324 nhà thuốc từ đầu năm). Doanh thu chuỗi 6 tháng 21.448 tỷ đồng (+33%), 9 tháng 33.408 tỷ đồng (+35%), bình quân 1,3 tỷ đồng/nhà thuốc/tháng; quý I chuỗi đóng góp 96% LNTT của FRT và ước chiếm khoảng 20% thị phần bán lẻ dược. Vietcap (17/11/2026) định giá vốn chủ Long Châu 44.429 tỷ đồng, gấp 18,3 lần FPT Shop. Chủ tịch FRT nói sẽ mở rộng sang tiêm chủng, tầm soát, khám chữa bệnh và tìm vốn dài hạn từ cổ đông nước ngoài.",
-   "next_check": "Theo dõi: số nhà thuốc và trung tâm tiêm chủng cuối năm 2026, doanh thu bình quân/nhà thuốc so với mức 1,3 tỷ đồng/tháng, tiến độ ESOP tại Long Châu, kết quả quý 4/2026 của FRT. Phân tích 28/11/2026.",
+   "background": "Long Châu có 2.639 nhà thuốc và 236 trung tâm tiêm chủng cuối tháng 6/2026, lên 2.741 nhà thuốc và 244 trung tâm cuối tháng 9 (thêm 324 nhà thuốc từ đầu năm). Doanh thu chuỗi 6 tháng 21.448 tỷ đồng (+33%), 9 tháng 33.408 tỷ đồng (+35%), bình quân 1,3 tỷ đồng/nhà thuốc/tháng; quý I chuỗi đóng góp 96% LNTT của FRT và ước chiếm khoảng 20% thị phần bán lẻ dược. Vietcap (17/11/2026) định giá vốn chủ Long Châu 44.429 tỷ đồng, gấp 18,3 lần FPT Shop. Chủ tịch FRT nói sẽ mở rộng sang tiêm chủng, tầm soát, khám chữa bệnh và tìm vốn dài hạn từ cổ đông nước ngoài. VietNamNet (11/11/2026): Pharmacity hơn 1.100 điểm, An Khang hơn 400; nhà thuốc độc lập vẫn chiếm 80–85% số điểm bán (số liệu 2024).",
+   "next_check": "Theo dõi: số nhà thuốc và trung tâm tiêm chủng cuối năm 2026, doanh thu bình quân/nhà thuốc so với mức 1,3 tỷ đồng/tháng, tiến độ ESOP tại Long Châu, kết quả quý 4/2026 của FRT. Cập nhật 11/12/2026.",
    "related_data": [
     "Bức tranh ngành › Nhà thuốc & bệnh viện",
     "?sub=care#mt2"
@@ -1104,8 +1241,8 @@
   {
    "id": "bhyt",
    "title": "Quỹ BHYT & chi khám chữa bệnh",
-   "background": "6 tháng 2026 chi khám chữa bệnh BHYT khoảng 84.765,8 tỷ đồng (+11,1%), bằng 54,42% dự toán; hết tháng 10 đã lên 150.600 tỷ đồng với 168,1 triệu lượt khám, dùng 96,6% dự toán và còn khoảng 5.291 tỷ đồng. Chi thuốc năm 2025 gần 56.000 tỷ đồng (29,18% tổng chi); 710 thuốc được điều chỉnh giảm giá, tiết kiệm khoảng 302,1 tỷ đồng. Bộ Y tế dự thảo thêm 84 thuốc vào danh mục BHYT, trong đó 30 thuốc ung thư được chi trả 30%–70%. Thái Nguyên hỗ trợ đồng chi trả cho hơn 1,34 triệu người từ 01/11/2026.",
-   "next_check": "Theo dõi: tỷ lệ sử dụng dự toán chi KCB BHYT cả năm 2026 và điều chỉnh dự toán giữa các tỉnh, việc ban hành thông tư danh mục thuốc BHYT mới, số địa phương vượt dự toán. Phân tích 28/11/2026.",
+   "background": "6 tháng 2026 chi khám chữa bệnh BHYT khoảng 84.765,8 tỷ đồng (+11,1%), bằng 54,42% dự toán; hết tháng 10 đã lên 150.600 tỷ đồng với 168,1 triệu lượt khám, dùng 96,6% dự toán và còn khoảng 5.291 tỷ đồng. Chi thuốc năm 2025 gần 56.000 tỷ đồng (29,18% tổng chi); 710 thuốc được điều chỉnh giảm giá, tiết kiệm khoảng 302,1 tỷ đồng. Bộ Y tế dự thảo thêm 84 thuốc vào danh mục BHYT, trong đó 30 thuốc ung thư được chi trả 30%–70%. Thái Nguyên hỗ trợ đồng chi trả cho hơn 1,34 triệu người từ 01/11/2026. Tháng 12/2026: chi phí thuốc chiếm 28,95% tổng chi khám chữa bệnh 10 tháng, chỉ số giá thuốc và dịch vụ y tế +1,31% so với CPI chung +4,57%; số đầu mối bán buôn giảm.",
+   "next_check": "Theo dõi: tỷ lệ sử dụng dự toán chi KCB BHYT cả năm 2026 và điều chỉnh dự toán giữa các tỉnh, việc ban hành thông tư danh mục thuốc BHYT mới, số địa phương vượt dự toán. Theo dõi thêm: tỷ trọng chi thuốc cả năm 2026 so với ngưỡng 30%. Cập nhật 11/12/2026.",
    "related_data": [
     "Bức tranh ngành › Kênh bệnh viện & đấu thầu",
     "?sub=etc#mt2"
@@ -1114,8 +1251,8 @@
   {
    "id": "pharma-law",
    "title": "Luật Dược, đăng ký thuốc & giá thuốc",
-   "background": "Ngày 21/11/2026 Quốc hội thông qua luật sửa đổi 6 luật, trong đó Luật Dược điều chỉnh thời điểm công bố giá thuốc, bổ sung phương pháp xác định giá và cơ sở xử lý vi phạm về giá; luật có hiệu lực 01/03/2027 với 473/481 đại biểu tán thành. Thông tư 32/2026/TT-BYT về đăng ký lưu hành có hiệu lực 01/10/2026, bảo hộ dữ liệu thuốc mới 5 năm. Cục Quản lý Dược công bố danh mục thuốc tương đương sinh học đợt 4/2026 ngày 09/11; Bộ Y tế dự thảo danh mục thuốc BHYT mới thêm 84 thuốc.",
-   "next_check": "Theo dõi: nghị định, thông tư hướng dẫn phần giá thuốc của Luật Dược sửa đổi trước 01/03/2027, thông tư danh mục thuốc BHYT chính thức, các đợt công bố thuốc tương đương sinh học tiếp theo. Phân tích 28/11/2026.",
+   "background": "Ngày 21/11/2026 Quốc hội thông qua luật sửa đổi 6 luật, trong đó Luật Dược điều chỉnh thời điểm công bố giá thuốc, bổ sung phương pháp xác định giá và cơ sở xử lý vi phạm về giá; luật có hiệu lực 01/03/2027 với 473/481 đại biểu tán thành. Thông tư 32/2026/TT-BYT về đăng ký lưu hành có hiệu lực 01/10/2026, bảo hộ dữ liệu thuốc mới 5 năm. Cục Quản lý Dược công bố danh mục thuốc tương đương sinh học đợt 4/2026 ngày 09/11; Bộ Y tế dự thảo danh mục thuốc BHYT mới thêm 84 thuốc. Đầu tháng 12/2026 có 28.994 thuốc, nguyên liệu còn hiệu lực đăng ký; ngày 07/12 ba đơn vị bị phạt tổng 380 triệu đồng vì hồ sơ đăng ký, tiêu chuẩn chất lượng và nhãn thuốc.",
+   "next_check": "Theo dõi: nghị định, thông tư hướng dẫn phần giá thuốc của Luật Dược sửa đổi trước 01/03/2027, thông tư danh mục thuốc BHYT chính thức, các đợt công bố thuốc tương đương sinh học tiếp theo. Theo dõi thêm: các đợt xử phạt, thu hồi thuốc theo hồ sơ đăng ký sau khi Thông tư 32/2026/TT-BYT có hiệu lực. Cập nhật 11/12/2026.",
    "related_data": [
     "Bức tranh ngành › Chính sách",
     "?sub=policy#mt2"
@@ -1124,8 +1261,8 @@
   {
    "id": "api-import",
    "title": "Nhập khẩu thuốc & nguyên liệu",
-   "background": "Theo số liệu sơ bộ của Cục Hải quan, nhập khẩu dược phẩm 10 tháng 2026 đạt 3.371.889.806 USD, giảm 5,4% so với cùng kỳ; riêng tháng 10 đạt 352.886.647 USD (−7,3% so với tháng 9). Nguyên phụ liệu dược phẩm 10 tháng đạt 388.901.617 USD (−3,7%). Cục Quản lý Dược cấp, gia hạn đăng ký cho 165 thuốc nhập khẩu đợt 131 (20/11/2026). Vinapharm ký hợp tác với Dr. Reddy's và Hetero về phân phối, chuyển giao công nghệ và sản xuất tại Việt Nam.",
-   "next_check": "Theo dõi: số liệu nhập khẩu dược phẩm, nguyên phụ liệu dược tháng 11 và cả năm 2026 của Cục Hải quan, các đợt cấp số đăng ký thuốc nhập khẩu tiếp theo, tiến độ hợp tác sản xuất của Vinapharm. Phân tích 28/11/2026.",
+   "background": "Theo số liệu sơ bộ của Cục Hải quan, nhập khẩu dược phẩm 10 tháng 2026 đạt 3.371.889.806 USD, giảm 5,4% so với cùng kỳ; riêng tháng 10 đạt 352.886.647 USD (−7,3% so với tháng 9). Nguyên phụ liệu dược phẩm 10 tháng đạt 388.901.617 USD (−3,7%). Cục Quản lý Dược cấp, gia hạn đăng ký cho 165 thuốc nhập khẩu đợt 131 (20/11/2026). Vinapharm ký hợp tác với Dr. Reddy's và Hetero về phân phối, chuyển giao công nghệ và sản xuất tại Việt Nam. Cục Quản lý Dược: Việt Nam vẫn nhập hơn 90% nguyên liệu hóa dược; thuốc trong nước khoảng 43% (3,8 tỷ USD) trong thị trường 8,8 tỷ USD năm 2026.",
+   "next_check": "Theo dõi: số liệu nhập khẩu dược phẩm, nguyên phụ liệu dược tháng 11 và cả năm 2026 của Cục Hải quan, các đợt cấp số đăng ký thuốc nhập khẩu tiếp theo, tiến độ hợp tác sản xuất của Vinapharm. Cập nhật 11/12/2026.",
    "related_data": [
     "Bức tranh ngành › Toàn ngành",
     "?sub=all#mt2"

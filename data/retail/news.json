@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-28",
+ "updated_at": "2026-12-11",
  "categories": {
   "macro": "Sức mua & bán lẻ",
   "grocery": "Bách hóa & siêu thị",
@@ -185,6 +185,34 @@
    "title": "Hộ kinh doanh loay hoay trước bài toán nối chuỗi khấu trừ thuế",
    "url": "https://vneconomy.vn/ho-kinh-doanh-loay-hoay-truoc-bai-toan-noi-chuoi-khau-tru-thue.htm",
    "published_at": "2026-10-26"
+  },
+  {
+   "id": "a26",
+   "source_name": "Thương hiệu & Công luận",
+   "title": "Sức mua nội địa tăng tốc, dịch vụ trở thành động lực mới",
+   "url": "https://thuonghieucongluan.com.vn/suc-mua-noi-dia-tang-toc-dich-vu-tro-thanh-dong-luc-moi-a344429.html",
+   "published_at": "2026-12-06"
+  },
+  {
+   "id": "a27",
+   "source_name": "CafeF",
+   "title": "Điện Máy Xanh vượt kế hoạch doanh thu năm 2026",
+   "url": "https://cafef.vn/dien-may-xanh-vuot-ke-hoach-doanh-thu-nam-2026-188261207110738964.chn",
+   "published_at": "2026-12-07"
+  },
+  {
+   "id": "a28",
+   "source_name": "Báo Pháp luật Việt Nam",
+   "title": "Bách Hóa Xanh của Thế Giới Di Động (MWG) vượt kế hoạch mở mới với 4.613 cửa hàng, doanh thu 10 tháng gần 52.000 tỷ đồng",
+   "url": "https://doanhnhan.baophapluat.vn/bach-hoa-xanh-cua-the-gioi-di-dong-mwg-vuot-ke-hoach-mo-moi-voi-4-613-cua-hang-doanh-thu-10-thang-gan-52-000-ty-dong.html",
+   "published_at": "2026-11-30"
+  },
+  {
+   "id": "a29",
+   "source_name": "Báo Pháp luật Việt Nam",
+   "title": "Thương mại điện tử năm 2026 ước đạt 37,8 tỷ USD, siết chặt tuân thủ thuế, định danh và hải quan",
+   "url": "https://doanhnhan.baophapluat.vn/thuong-mai-dien-tu-nam-2026-uoc-dat-37-8-ty-usd-siet-chat-tuan-thu-thue-dinh-danh-va-hai-quan.html",
+   "published_at": "2026-11-29"
   }
  ],
  "events": [
@@ -831,6 +859,120 @@
     "a25"
    ],
    "impact": "Biến số liên quan: chi phí tuân thủ của kênh truyền thống, chuyển dịch sang chuỗi hiện đại."
+  },
+  {
+   "id": "ev25",
+   "title": "Bán lẻ và dịch vụ tiêu dùng 11 tháng 2026 đạt 7.343 nghìn tỷ đồng, tăng 13,9%",
+   "summary": "Theo Cục Thống kê, tháng 11/2026 tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng khoảng 718 nghìn tỷ đồng (+2,3% so với tháng 10, +16,7% cùng kỳ). Lũy kế 11 tháng 7.343 nghìn tỷ đồng, +13,9%; loại trừ giá tăng 8,4%.",
+   "new_information": "Dịch vụ tăng nhanh hơn hàng hóa: lưu trú, ăn uống +17,3% và du lịch lữ hành +18,5% so với bán lẻ hàng hóa +13,2%; tháng 11 doanh số ô tô chỉ +1,7%.",
+   "key_figures": [
+    "11 tháng: 7.343 nghìn tỷ đồng, +13,9% (tăng thực 8,4%, cùng kỳ 2025 là 6,8%)",
+    "Bán lẻ hàng hóa: 5.522,6 nghìn tỷ đồng, 75,2% tổng mức, +13,2%",
+    "Lưu trú, ăn uống: 938 nghìn tỷ đồng, +17,3%",
+    "Du lịch lữ hành: 97,1 nghìn tỷ đồng, +18,5%",
+    "Tháng 11: 718 nghìn tỷ đồng, +16,7% cùng kỳ"
+   ],
+   "companies": [],
+   "segments": [
+    "Sức mua"
+   ],
+   "category": "macro",
+   "topic_ids": [
+    "demand"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-06",
+   "article_ids": [
+    "a26"
+   ],
+   "impact": "Tăng thực 8,4% vẫn trên ngưỡng 6% của chủ đề; tăng trưởng nghiêng về dịch vụ nên doanh thu hàng hóa của chuỗi bán lẻ tăng chậm hơn tổng mức."
+  },
+  {
+   "id": "ev26",
+   "title": "Điện Máy Xanh 11 tháng đạt 123.785 tỷ đồng, vượt kế hoạch năm 122.500 tỷ",
+   "summary": "Điện Máy Xanh (hợp nhất) lũy kế 11 tháng 2026 doanh thu 123.785 tỷ đồng, +27%, bằng 101% kế hoạch năm; doanh thu tháng 11 khoảng 11.355 tỷ đồng. Doanh thu cửa hàng hiện hữu +28%.",
+   "new_information": "Online đạt 18.436 tỷ đồng (+50%, 15% doanh thu); EraBlue (Indonesia) 5.914 tỷ đồng, +83% tính theo IDR, 404 cửa hàng cuối tháng 11.",
+   "key_figures": [
+    "Doanh thu 11 tháng: 123.785 tỷ đồng, +27%; hiện hữu +28%",
+    "Thế Giới Di Động +27% (921 cửa hàng), TopZone +35% (86 cửa hàng)",
+    "Online: 18.436 tỷ đồng, +50%, 15% doanh thu",
+    "EraBlue: 5.914 tỷ đồng, +83% (theo IDR), 404 cửa hàng",
+    "Thợ Điện Máy Xanh: 3.252 tỷ đồng, +37%"
+   ],
+   "companies": [
+    "MWG"
+   ],
+   "segments": [
+    "Điện máy",
+    "ICT"
+   ],
+   "category": "electronics",
+   "topic_ids": [
+    "electronics"
+   ],
+   "importance": 3,
+   "event_date": "2026-12-07",
+   "article_ids": [
+    "a27"
+   ],
+   "impact": "Biến số liên quan: SSSG quý IV (+28% vẫn xa ngưỡng 10% của chủ đề), tỷ trọng online và đóng góp EraBlue vào lợi nhuận MWG."
+  },
+  {
+   "id": "ev27",
+   "title": "Bách Hóa Xanh có 4.613 cửa hàng, vượt chỉ tiêu mở mới 1.500 cửa hàng của cả năm",
+   "summary": "Tính đến 29/11/2026 Bách Hóa Xanh có 4.613 điểm bán, tăng hơn 2.000 so với đầu năm; tháng 11 mở trung bình khoảng 10 cửa hàng mỗi ngày. Doanh thu 10 tháng gần 52.000 tỷ đồng, +35%; tháng 10 ước 6.100 tỷ đồng.",
+   "new_information": "Kế hoạch 2026 là doanh thu 55.500 tỷ đồng, lợi nhuận 1.800 tỷ đồng; cửa hàng mở trong năm có lợi nhuận hoạt động dương ở cấp cửa hàng.",
+   "key_figures": [
+    "Cửa hàng 29/11/2026: 4.613, tăng hơn 2.000 so với đầu năm",
+    "Doanh thu 10 tháng: gần 52.000 tỷ đồng, +35%",
+    "Doanh thu tháng 10: khoảng 6.100 tỷ đồng, +5% so với tháng 9",
+    "Kế hoạch 2026: doanh thu 55.500 tỷ đồng, lợi nhuận 1.800 tỷ đồng",
+    "Mục tiêu xóa lỗ lũy kế khoảng 7.000 tỷ đồng trong 2–3 năm"
+   ],
+   "companies": [
+    "MWG"
+   ],
+   "segments": [
+    "Bách hóa"
+   ],
+   "category": "grocery",
+   "topic_ids": [
+    "bhx"
+   ],
+   "importance": 2,
+   "event_date": "2026-11-30",
+   "article_ids": [
+    "a28"
+   ],
+   "impact": "Biến số liên quan: doanh thu/cửa hàng khi mạng lưới nở nhanh, thời điểm lợi nhuận bù được lỗ lũy kế trước IPO."
+  },
+  {
+   "id": "ev28",
+   "title": "Thương mại điện tử 2026 ước đạt 37,2–37,8 tỷ USD; sàn khấu trừ thuế, định danh người bán từ 1/1/2027",
+   "summary": "Cục TMĐT ước bán lẻ trực tuyến 2026 khoảng 37,2–37,8 tỷ USD, +20–22%. Quý III bốn sàn Shopee, TikTok Shop, Lazada, Tiki đạt khoảng 150.400 tỷ đồng doanh số theo Metric.vn.",
+   "new_information": "Xác thực điện tử người bán và người livestream bắt buộc từ 1/1/2027; Nghị định 417/2026 về trị giá hải quan hàng xuất khẩu qua sàn có hiệu lực từ 1/3/2027.",
+   "key_figures": [
+    "Quy mô 2026: 37,2–37,8 tỷ USD, +20–22%",
+    "Quý III/2026: bốn sàn khoảng 150.400 tỷ đồng, 1,089 tỷ sản phẩm",
+    "Luật TMĐT và Nghị định 248/2026 hiệu lực từ 1/7/2026",
+    "Nghị định 117/2025: sàn khấu trừ, nộp thuế thay người bán",
+    "Nghị định 417/2026 hiệu lực 1/3/2027"
+   ],
+   "companies": [],
+   "segments": [
+    "TMĐT"
+   ],
+   "category": "ecommerce",
+   "topic_ids": [
+    "ecommerce",
+    "hkd-tax"
+   ],
+   "importance": 2,
+   "event_date": "2026-11-29",
+   "article_ids": [
+    "a29"
+   ],
+   "impact": "Chi phí tuân thủ của người bán nhỏ trên sàn tăng, thu hẹp lợi thế giá của kênh online so với chuỗi bán lẻ có hóa đơn đầy đủ."
   }
  ],
  "topics": [
@@ -868,7 +1010,7 @@
    "id": "demand",
    "title": "Sức mua và tổng mức bán lẻ",
    "background": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng 10 tháng 2026 đạt 6.618,9 nghìn tỷ đồng (+13,5%), tăng thực 7,7%; tháng 10 tăng 14,7%. CPI tháng 10 tăng 5,09% so với cùng kỳ nên tăng thực thấp hơn nhiều so với tăng danh nghĩa. Khách quốc tế 10 tháng 19,5 triệu lượt (+13,8%). Cập nhật phân tích 28/11/2026.",
-   "next_check": "Theo dõi: số liệu tháng 11–12 của Cục Thống kê (tăng thực, CPI), khách quốc tế; kết thúc theo dõi khi tăng thực về dưới 6%.",
+   "next_check": "Theo dõi: số tháng 12 và cả năm 2026 của Cục Thống kê (tăng thực, CPI), khách quốc tế, tỷ trọng dịch vụ; 11 tháng tăng thực 8,4%; kết thúc theo dõi khi tăng thực về dưới 6%.",
    "related_data": [
     "Sức mua thực",
     "#rf-q-real"

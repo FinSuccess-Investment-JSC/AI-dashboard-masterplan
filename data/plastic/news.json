@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-28",
+ "updated_at": "2026-12-11",
  "categories": {
   "price": "Giá dầu & hạt nhựa",
   "supply": "Nguồn cung hạt nhựa",
@@ -121,6 +121,27 @@
    "title": "UNDP đề xuất 4 nhóm giải pháp hoàn thiện chính sách EPR tại Việt Nam",
    "url": "https://vneconomy.vn/undp-de-xuat-4-nhom-giai-phap-hoan-thien-chinh-sach-epr-tai-viet-nam.htm",
    "published_at": "2026-08-12"
+  },
+  {
+   "id": "a17",
+   "source_name": "Tạp chí Kinh tế - Tài chính (Thuế - Hải quan)",
+   "title": "Chín nhóm hàng nhập khẩu đạt 10 tỷ USD trở lên",
+   "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/chin-nhom-hang-nhap-khau-dat-10-ty-usd-tro-len-174764.html",
+   "published_at": "2026-12-07"
+  },
+  {
+   "id": "a18",
+   "source_name": "Bloomberg Businessweek Việt Nam (BBW)",
+   "title": "Giá dầu Brent về dưới mức 93 USD/thùng",
+   "url": "https://bbw.vn/gia-dau-brent-ve-duoi-muc-93-usdthung-61986.html",
+   "published_at": "2026-12-04"
+  },
+  {
+   "id": "a19",
+   "source_name": "Cục Phòng vệ thương mại (Bộ Công Thương)",
+   "title": "Thái Lan quyết định áp thuế tự vệ chính thức đối với sản phẩm nhựa polypropylen nhập khẩu",
+   "url": "https://moit.gov.vn/tin-tuc/thai-lan-quyet-dinh-ap-thue-tu-ve-chinh-thuc-doi-voi-san-pham-nhua-polypropylen-nhap-khau.html",
+   "published_at": "2026-11-17"
   }
  ],
  "events": [
@@ -498,14 +519,91 @@
    ],
    "impact": "Biến số liên quan: giá naphtha, giá hạt PE/PP/PVC, giá vốn doanh nghiệp nhựa.",
    "event_date": "2026-11-10"
+  },
+  {
+   "id": "ev16",
+   "title": "Nhập khẩu chất dẻo nguyên liệu 11 tháng 12,99 tỷ USD (+13,9%); riêng tháng 11 tăng 42,3%",
+   "summary": "Theo số liệu Hải quan đăng 7/12/2026, chất dẻo nguyên liệu nhập 11 tháng đạt 12,99 tỷ USD (+13,9%), xếp hạng 5 (trước đó hạng 4). Riêng tháng 11 đạt 1,44 tỷ USD (+42,3%). Sản phẩm từ chất dẻo nhập khẩu 11 tháng 11,31 tỷ USD (+15,4%).",
+   "new_information": "Trị giá nhập 10 tháng là 11,55 tỷ USD, nên tháng 11 thêm 1,44 tỷ USD, tăng 42,3% so với tháng 11/2025, nhanh hơn mức +13,9% của lũy kế.",
+   "key_figures": [
+    "11 tháng: 12,99 tỷ USD (+13,9%)",
+    "Tháng 11: 1,44 tỷ USD (+42,3%)",
+    "Sản phẩm từ chất dẻo nhập 11 tháng: 11,31 tỷ USD (+15,4%)"
+   ],
+   "companies": [],
+   "segments": [
+    "Nguyên liệu"
+   ],
+   "category": "supply",
+   "topic_ids": [
+    "long-son",
+    "price"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-07",
+   "article_ids": [
+    "a17"
+   ],
+   "impact": "Biến số liên quan: lượng và giá nhập bình quân hạt nhựa tháng 11 (bài chưa tách lượng), phần thay thế nhập khẩu của Long Sơn, giá vốn doanh nghiệp nhựa."
+  },
+  {
+   "id": "ev17",
+   "title": "Brent chốt dưới 93 USD/thùng ngày 4/12, thấp hơn khoảng một phần năm so với đỉnh cuối tháng 10",
+   "summary": "BBW (4/12/2026): Brent chốt phiên dưới 93 USD/thùng, WTI gần 84 USD/thùng sau khi giảm khoảng 3% phiên trước. Giá hợp đồng tương lai thấp hơn khoảng một phần năm so với đỉnh sáu tháng cuối tháng 10; tấn công tàu dầu và bế tắc Mỹ – Iran đỡ giá, thanh khoản mỏng.",
+   "new_information": "Từ vùng dưới 90–91 USD/thùng ngày 10/11, Brent hồi lên khoảng 93 USD/thùng đầu tháng 12; giá vẫn thấp hơn nhiều so với cuối tháng 10.",
+   "key_figures": [
+    "Brent 4/12/2026: dưới 93 USD/thùng",
+    "WTI: gần 84 USD/thùng",
+    "Thấp hơn khoảng 1/5 so với đỉnh cuối tháng 10"
+   ],
+   "companies": [],
+   "segments": [
+    "Nguyên liệu"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "price"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-04",
+   "article_ids": [
+    "a18"
+   ],
+   "impact": "Biến số liên quan: giá naphtha, giá hạt PE/PP/PVC chào bán tháng 12, giá vốn doanh nghiệp nhựa."
+  },
+  {
+   "id": "ev18",
+   "title": "Thái Lan áp thuế tự vệ PP nhập khẩu 7,73% từ 28/12/2026, không miễn trừ Việt Nam",
+   "summary": "Cục Ngoại thương Thái Lan ban hành biện pháp tự vệ chính thức với PP nhập khẩu (11 mã HS, 40 nguồn). Hiệu lực từ 28/9/2026, thu thuế từ 28/12/2026: năm 1 7,73%, năm 2 7,68%, năm 3 7,63% giá CIF. Việt Nam không thuộc danh sách miễn trừ; có miễn cho PP dùng cho nước uống, một số bao bì thực phẩm và hàng nhập để sản xuất xuất khẩu.",
+   "new_information": "Thêm một thị trường ASEAN áp rào cản với PP; vụ việc khởi xướng từ 3/9/2025 theo đơn của 3 nhà sản xuất Thái Lan. Bài không nêu kim ngạch PP Việt Nam sang Thái Lan.",
+   "key_figures": [
+    "Thuế năm 1: 7,73% (từ 28/12/2026)",
+    "Năm 2: 7,68%; năm 3: 7,63%",
+    "11 mã HS, 40 quốc gia/vùng lãnh thổ"
+   ],
+   "companies": [],
+   "segments": [
+    "Nguyên liệu",
+    "Xuất khẩu"
+   ],
+   "category": "defense",
+   "topic_ids": [
+    "remedies"
+   ],
+   "importance": 2,
+   "event_date": "2026-11-12",
+   "article_ids": [
+    "a19"
+   ],
+   "impact": "Biến số liên quan: lượng PP Việt Nam xuất sang Thái Lan quý 1/2027, giá chào sau thuế so với PP Trung Đông, Hàn Quốc."
   }
  ],
  "topics": [
   {
    "id": "long-son",
    "title": "Long Sơn vận hành: nguồn PE, PP trong nước",
-   "background": "Tổ hợp hóa dầu Long Sơn (1,4 triệu tấn PE, PP/năm) vận hành thương mại từ tháng 8/2025; công suất hạt nhựa trong nước cuối 2024 khoảng 2,7 triệu tấn/năm, mức tự chủ sau Long Sơn khoảng 35%. 10 tháng 2026 vẫn nhập gần 8 triệu tấn chất dẻo nguyên liệu (11,55 tỷ USD, lượng +0,4%), trong khi xuất khẩu hạt nhựa tăng 20,9% về lượng; chất dẻo nhập siêu 8,78 tỷ USD. Cập nhật phân tích 28/11/2026.",
-   "next_check": "Theo dõi: số nhập, xuất chất dẻo nguyên liệu tháng 11–12 (Hải quan), giá nhập bình quân, tình trạng vận hành Long Sơn; kết thúc theo dõi khi lượng nhập khẩu hạt nhựa giảm rõ so với cùng kỳ.",
+   "background": "Tổ hợp hóa dầu Long Sơn (1,4 triệu tấn PE, PP/năm) vận hành thương mại từ tháng 8/2025; công suất hạt nhựa trong nước cuối 2024 khoảng 2,7 triệu tấn/năm, mức tự chủ sau Long Sơn khoảng 35%. 10 tháng 2026 vẫn nhập gần 8 triệu tấn chất dẻo nguyên liệu (11,55 tỷ USD, lượng +0,4%), trong khi xuất khẩu hạt nhựa tăng 20,9% về lượng; chất dẻo nhập siêu 8,78 tỷ USD. Cập nhật phân tích 28/11/2026. Cập nhật 7/12: nhập chất dẻo nguyên liệu 11 tháng 12,99 tỷ USD (+13,9%), riêng tháng 11 1,44 tỷ USD (+42,3%).",
+   "next_check": "Theo dõi: lượng nhập hạt nhựa tháng 11 (Hải quan), giá nhập bình quân, số nhập, xuất tháng 12, tình trạng vận hành Long Sơn; kết thúc theo dõi khi lượng nhập khẩu hạt nhựa giảm rõ so với cùng kỳ. Cập nhật 11/12/2026.",
    "related_data": [
     "Việt Nam phụ thuộc hạt nhựa nhập khẩu",
     "#rf-q-resin"
@@ -534,8 +632,8 @@
   {
    "id": "remedies",
    "title": "Phòng vệ thương mại với hạt nhựa Việt Nam",
-   "background": "Indonesia chấm dứt điều tra chống bán phá giá PP homopolymer Việt Nam (biên độ 7,07–17,32% nhưng không áp thuế; kim ngạch hơn 200 triệu USD năm 2024). Hạt PET xuất sang Ấn Độ tăng 148,6% và được cảnh báo nguy cơ điều tra. Xuất khẩu hạt nhựa 10 tháng 2026 tăng 42,7% về trị giá nên rủi ro phòng vệ tăng theo. Cập nhật phân tích 28/11/2026.",
-   "next_check": "Theo dõi: thông báo khởi xướng mới của Ấn Độ, Indonesia, Úc với hạt nhựa, màng nhựa Việt Nam; kết thúc theo dõi khi không có vụ mới trong 6 tháng.",
+   "background": "Indonesia chấm dứt điều tra chống bán phá giá PP homopolymer Việt Nam (biên độ 7,07–17,32% nhưng không áp thuế; kim ngạch hơn 200 triệu USD năm 2024). Hạt PET xuất sang Ấn Độ tăng 148,6% và được cảnh báo nguy cơ điều tra. Xuất khẩu hạt nhựa 10 tháng 2026 tăng 42,7% về trị giá nên rủi ro phòng vệ tăng theo. Cập nhật phân tích 28/11/2026. Thái Lan áp thuế tự vệ PP 7,73% (thu từ 28/12/2026), Việt Nam không được miễn trừ.",
+   "next_check": "Theo dõi: thông báo khởi xướng mới của Ấn Độ, Indonesia, Úc với hạt nhựa, màng nhựa Việt Nam; kết thúc theo dõi khi không có vụ mới trong 6 tháng. Thêm: ảnh hưởng thuế PP Thái Lan từ 28/12/2026. Cập nhật 11/12/2026.",
    "related_data": [
     "Xuất khẩu sản phẩm nhựa",
     "#rf-q-export"
@@ -554,7 +652,7 @@
   {
    "id": "price",
    "title": "Giá dầu và giá hạt nhựa",
-   "background": "Brent giảm khoảng 20% từ cuối tháng 10 xuống quanh 90–91 USD/thùng ngày 10/11/2026 khi nguồn cung vượt tiêu thụ. Trong khi đó, trị giá nhập khẩu chất dẻo nguyên liệu 10 tháng tăng 11,1% với lượng gần đi ngang, cho thấy giá nhập bình quân cao hơn cùng kỳ. Cập nhật phân tích 28/11/2026.",
+   "background": "Brent giảm khoảng 20% từ cuối tháng 10 xuống quanh 90–91 USD/thùng ngày 10/11/2026 khi nguồn cung vượt tiêu thụ. Trong khi đó, trị giá nhập khẩu chất dẻo nguyên liệu 10 tháng tăng 11,1% với lượng gần đi ngang, cho thấy giá nhập bình quân cao hơn cùng kỳ. Cập nhật phân tích 28/11/2026. Brent hồi lên dưới 93 USD/thùng ngày 4/12/2026, vẫn thấp hơn khoảng một phần năm so với đỉnh cuối tháng 10; nhập khẩu chất dẻo tháng 11 tăng 42,3% về trị giá.",
    "next_check": "Theo dõi: Brent, giá naphtha và hạt PE/PP/PVC châu Á, giá nhập bình quân chất dẻo tháng 11–12; kết thúc theo dõi khi giá nhập bình quân quay về mức 2025.",
    "related_data": [
     "Giá hạt nhựa theo dầu, khí",
