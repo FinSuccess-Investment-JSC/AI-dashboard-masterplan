@@ -107,7 +107,7 @@ function skeleton(pane, num) {
       <div class="km-kpis"></div>
       <div class="km-sum"></div>
       <div class="km-list" tabindex="0"></div>
-      <div class="km-foot"><button type="button" class="km-csv">Tải CSV theo bộ lọc</button></div>
+      <!-- 15/12/2026 (người dùng): bỏ nút Tải CSV trên chart -->
     </aside>
   </div>
   <div class="pw-src km-src"></div>`;
@@ -160,9 +160,9 @@ function panel() {
   const pub = one() && K.published_counts.find(c => c.ticker === one()), miss = tks().filter(t => !hasCat(t));
   if (noCat()) {
     $('.km-kpis', root).innerHTML = `<p class="km-gap">Chưa đủ dữ liệu cấp dự án</p><p class="km-note">${esc(tks().map(t => t + ': ' + (K.no_catalogue[t] || '')).join(' '))}</p>`;
-    $('.km-sum', root).innerHTML = ''; $('.km-list', root).innerHTML = ''; $('.km-csv', root).disabled = true; return;
+    $('.km-sum', root).innerHTML = ''; $('.km-list', root).innerHTML = ''; $('.km-csv', root)?.setAttribute('disabled', ''); return;
   }
-  $('.km-csv', root).disabled = !ps.length;
+  { const kb = $('.km-csv', root); if (kb) kb.disabled = !ps.length; }
   $('.km-kpis', root).innerHTML = `<dl><div><dt>KCN đã xác minh trong dữ liệu</dt><dd>${nf(ps.length)}</dd></div><div><dt>Tỉnh/thành có hiện diện</dt><dd>${nf(byProv(ps).size)}</dd></div>` +
     `<div><dt>Đang hoạt động / đang phát triển</dt><dd>${nf(act)} / ${nf(dev)}</dd></div></dl>` +
     (miss.length ? `<p class="km-note">${esc(miss.join(', '))}: Chưa đủ dữ liệu cấp dự án</p>` : '') + (pub ? `<p class="km-note" title="${esc(srcName(pub.src))}">Công bố: "${esc(pub.text)}" · Đã xác minh trong dữ liệu: ${nf(all.length)} KCN</p>` : '');

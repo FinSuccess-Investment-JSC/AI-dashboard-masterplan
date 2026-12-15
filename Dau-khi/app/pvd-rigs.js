@@ -117,7 +117,7 @@ function gantt(card) {
   const countries = [...new Set(contracts.map(c => c.country).filter(Boolean))].sort(), custs = [...new Set(contracts.map(custKey))].sort((a, b) => a.localeCompare(b, 'vi'));
   const zoomSeg = seg([['year', 'Năm'], ['quarter', 'Quý'], ['month', 'Tháng']], S.zoom, v => { S.zoom = v; render(); });
   const sortSeg = seg([['name', 'Theo tên giàn'], ['expiry', 'Theo hạn hợp đồng', 'Hạn của hợp đồng chắc chắn cuối cùng']], S.sort, v => { S.sort = v; render(); });
-  const bToday = el('button', 'pg-btn', 'Hôm nay'), bReset = el('button', 'pg-btn', 'Đặt lại zoom'), bFull = el('button', 'pg-btn', 'Toàn màn hình'), bTbl = el('button', 'pg-btn', 'Bảng');
+  const bToday = el('button', 'pg-btn', 'Hôm nay'), bReset = el('button', 'pg-btn', 'Đặt lại zoom'), bFull = el('button', 'pg-btn', 'Toàn màn hình'), bTbl = el('button', 'pg-btn fs-hide-tool', 'Bảng');
   [bToday, bReset, bFull, bTbl].forEach(b => b.type = 'button'); bTbl.setAttribute('aria-pressed', 'false');
   const sp = el('span', 'pg-sp'); sp.append(bToday, bReset, bFull, bTbl);
   const fC = sel('country', 'Quốc gia', countries.map(x => [x, x])), fK = sel('cust', 'Khách hàng', custs.map(x => [x, x])),

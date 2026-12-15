@@ -96,7 +96,7 @@ function projectsCard(card) {
   };
   const S = {prod: 'all', tbl: false};
   const ctl = el('div', 'up-ctl'), leg = el('div', 'up-leg'), box = el('div', 'gp'), tbl = el('div', 'up-tbl'), note = el('div', 'up-note'), src = el('div', 'pw-src');
-  const bT = el('button', 'up-tb', 'Bảng'); bT.type = 'button'; bT.setAttribute('aria-pressed', 'false'); tbl.hidden = true;
+  const bT = el('button', 'up-tb fs-hide-tool', 'Bảng'); bT.type = 'button'; bT.setAttribute('aria-pressed', 'false'); tbl.hidden = true;
   ctl.append(seg([['all', 'Tất cả'], ['gas', 'Khí'], ['oil', 'Dầu']], S.prod, v => { S.prod = v; filter(); }), bT);
   leg.innerHTML = `<span><i class="dm" style="background:#2E8B6E"></i>Mốc đã thực hiện (có ngày)</span><span><i style="background:#2E8B6E"></i>Đã thực hiện, nguồn chỉ có tháng</span><span><i style="background:#2938A8"></i>Đang triển khai</span>
     <span><i style="background:#E4DEF7;border:1.5px dashed #8B7FD0"></i>Kế hoạch (phủ cả quý/năm nguồn nêu)</span><span><i style="background:#FFF6E0;border:1.5px dashed #C9A64A"></i>Quá hạn, chưa xác nhận</span>

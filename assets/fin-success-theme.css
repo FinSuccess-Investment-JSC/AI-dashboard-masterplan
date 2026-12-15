@@ -795,3 +795,6 @@ html[data-theme="dark"]{--ink2:#A9B1D6;--muted:#A3A3A3;--fs-muted:#A3A3A3}
 
 html[data-theme="dark"] :is(.sectionhead h2, h2.sec, .majorpane h2:not(.card h2):not(.pv-hub h2)):not(#fs-x){color:#F3F5FF!important;-webkit-text-fill-color:#F3F5FF}
 html[data-theme="dark"] .majorpane .comparison-heading h2:not(#fs-x):not(#fs-y){color:#fff!important;-webkit-text-fill-color:#fff}
+
+/* 15/12/2026 (người dùng): không đặt nút Bảng / CSV / Nguồn trên đầu hay trong chart, mọi ngành. Ẩn nút Chart↔Bảng của chart-types và các nút Bảng/CSV riêng từng ngành (đánh dấu fs-hide-tool). */
+.ct-switch [data-ct-table],.km-csv,.fs-hide-tool{display:none!important}
