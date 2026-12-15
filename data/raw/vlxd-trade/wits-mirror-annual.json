@@ -1,0 +1,138 @@
+{
+ "schema": 1,
+ "retrieved_as_of": "2026-12-15",
+ "source": "WITS (World Bank) / UN Comtrade – xuất khẩu HS 271320 (Petroleum bitumen) của từng nước sang Việt Nam, tổng năm, danh mục H0",
+ "urls": {
+  "2024": "https://wits.worldbank.org/trade/comtrade/en/country/All/year/2024/tradeflow/Exports/partner/VNM/product/271320",
+  "2025": "https://wits.worldbank.org/trade/comtrade/en/country/All/year/2025/tradeflow/Exports/partner/VNM/product/271320"
+ },
+ "verification": "html_verified (bảng HTML WITS), nhập theo bản vá dữ liệu 15/12/2026",
+ "rules": [
+  "số xuất khẩu của nước bán (mirror), không phải số Việt Nam báo cáo nhập khẩu; không cộng thành tổng nhập khẩu Việt Nam",
+  "không chia năm ra tháng",
+  "đơn giá = trị giá ÷ khối lượng, cơ sở giá trị chưa xác nhận FOB: gọi là đơn giá xuất khẩu",
+  "chỉ 5 nước bán; nước khác không có trong bảng"
+ ],
+ "records": [
+  {
+   "year": "2024",
+   "reporter_iso3": "SGP",
+   "reporter_code": "702",
+   "partner": "VNM",
+   "hs6": "271320",
+   "flow": "X",
+   "value_1000usd": 138621.02,
+   "quantity_kg": 312181000,
+   "data_type": "actual",
+   "source_id": "T01"
+  },
+  {
+   "year": "2024",
+   "reporter_iso3": "THA",
+   "reporter_code": "764",
+   "partner": "VNM",
+   "hs6": "271320",
+   "flow": "X",
+   "value_1000usd": 43296.98,
+   "quantity_kg": 124842000,
+   "data_type": "actual",
+   "source_id": "T01"
+  },
+  {
+   "year": "2024",
+   "reporter_iso3": "KOR",
+   "reporter_code": "410",
+   "partner": "VNM",
+   "hs6": "271320",
+   "flow": "X",
+   "value_1000usd": 13755.6,
+   "quantity_kg": 31276900,
+   "data_type": "actual",
+   "source_id": "T01"
+  },
+  {
+   "year": "2024",
+   "reporter_iso3": "CHN",
+   "reporter_code": "156",
+   "partner": "VNM",
+   "hs6": "271320",
+   "flow": "X",
+   "value_1000usd": 53308.71,
+   "quantity_kg": 104148000,
+   "data_type": "actual",
+   "source_id": "T01"
+  },
+  {
+   "year": "2024",
+   "reporter_iso3": "MYS",
+   "reporter_code": "458",
+   "partner": "VNM",
+   "hs6": "271320",
+   "flow": "X",
+   "value_1000usd": 8713.12,
+   "quantity_kg": 19956500,
+   "data_type": "actual",
+   "source_id": "T01"
+  },
+  {
+   "year": "2025",
+   "reporter_iso3": "SGP",
+   "reporter_code": "702",
+   "partner": "VNM",
+   "hs6": "271320",
+   "flow": "X",
+   "value_1000usd": 224446.92,
+   "quantity_kg": 530051000,
+   "data_type": "actual",
+   "source_id": "T02"
+  },
+  {
+   "year": "2025",
+   "reporter_iso3": "THA",
+   "reporter_code": "764",
+   "partner": "VNM",
+   "hs6": "271320",
+   "flow": "X",
+   "value_1000usd": 26492.26,
+   "quantity_kg": 70372600,
+   "data_type": "actual",
+   "source_id": "T02"
+  },
+  {
+   "year": "2025",
+   "reporter_iso3": "KOR",
+   "reporter_code": "410",
+   "partner": "VNM",
+   "hs6": "271320",
+   "flow": "X",
+   "value_1000usd": 7851.76,
+   "quantity_kg": 20231800,
+   "data_type": "actual",
+   "source_id": "T02"
+  },
+  {
+   "year": "2025",
+   "reporter_iso3": "CHN",
+   "reporter_code": "156",
+   "partner": "VNM",
+   "hs6": "271320",
+   "flow": "X",
+   "value_1000usd": 93142.45,
+   "quantity_kg": 223850000,
+   "data_type": "actual",
+   "source_id": "T02"
+  },
+  {
+   "year": "2025",
+   "reporter_iso3": "MYS",
+   "reporter_code": "458",
+   "partner": "VNM",
+   "hs6": "271320",
+   "flow": "X",
+   "value_1000usd": 66.78,
+   "quantity_kg": 96670,
+   "data_type": "actual",
+   "source_id": "T02"
+  }
+ ]
+}

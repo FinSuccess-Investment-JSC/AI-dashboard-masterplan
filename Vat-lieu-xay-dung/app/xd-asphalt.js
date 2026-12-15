@@ -69,7 +69,10 @@ function build() {
     ChartTypes.mount(h, model, () => { h.innerHTML = ChartTypes.render(model, model.native); });
     h.addEventListener('ct:render', () => {
       const ch = window.Chart?.getChart(h.querySelector('canvas')); if (!ch) return;
-      ch.data.datasets.forEach(d => { d.spanGaps = false; if (model.signColor && d.type === 'bar') d.backgroundColor = d.data.map(v => fin(v) && v < 0 ? NEG : model.series[0].color); });
+      ch.data.datasets.forEach(d => { d.spanGaps = false;
+        // 15/12/2026: kỳ đứng riêng (hai bên trống) vẫn hiện chấm, nếu không đường không vẽ được điểm đó
+        if (d.type === 'line' && Array.isArray(d.data) && d.data.some((v, i, a) => fin(v) && !fin(a[i - 1]) && !fin(a[i + 1]))) { const r0 = typeof d.pointRadius === 'number' ? d.pointRadius : 0; d.pointRadius = d.data.map((v, i, a) => fin(v) && !fin(a[i - 1]) && !fin(a[i + 1]) ? 3 : r0); }
+        if (model.signColor && d.type === 'bar') d.backgroundColor = d.data.map(v => fin(v) && v < 0 ? NEG : model.series[0].color); });
       if (tip) ch.options.plugins.tooltip.callbacks.afterLabel = x => { const i = model.categories.indexOf(String(ch.data.labels[x.dataIndex])); return i >= 0 ? tip(x.dataset.label, i) || '' : ''; };
       ch.update('none');
     });
@@ -80,13 +83,17 @@ function build() {
 
   /* ---------- nguồn ---------- */
   const SRC_SHFE = ext('SHFE', I.src.shfe.url), SRC_BRENT = ext('IMF qua FRED', I.src.brent.url), SRC_CNY = ext('Fed H.10 qua FRED', I.src.cny.url);
+  const SRC_EIA = I.src.brent_eia ? ext('EIA qua FRED', I.src.brent_eia.url) : '', SRC_DUB = I.src.dubai ? ext('IMF qua FRED', I.src.dubai.url) : '';
+  const BEIA = I.brent_eia || [], DUB = I.dubai || [];
   const SRC_CT = ext('UN Comtrade, Việt Nam báo cáo', T.src.comtrade_vn?.url), SRC_MIR = ext('UN Comtrade, số xuất khẩu của nước bán sang Việt Nam', T.src.comtrade_mirror?.url);
   const SRC_NSO = ext('Cục Thống kê, cổng số liệu xuất nhập khẩu', T.src.nso_annual?.url);
-  const SRC_DOM = ext('công bố giá VLXD của Sở Xây dựng Ninh Bình, Hưng Yên, Hải Phòng', DOM.src.url);
+  const SRC_DOM = ext('công bố giá VLXD của Sở Xây dựng Ninh Bình, Hưng Yên, Hải Phòng', DOM.src.url) + (DOM.cv_depots ? `; ${ext('công văn giá PLC chép trong công bố các Sở XD', DOM.cv_depots.src.url)}` : '');
+  const SRC_CV = DOM.cv_depots ? ext('công văn giá PLC (CV-PLC.NĐ-TTPC) chép trong công bố của Sở XD Thanh Hóa, Gia Lai, Bình Định, Quảng Ngãi', DOM.cv_depots.src.url) : '';
+  const SRC_WITS = T.mirror_annual ? ext('WITS / UN Comtrade, số xuất khẩu năm của nước bán', T.mirror_annual.urls?.[T.mirror_annual.years.at(-1)]) : '';
   const SRC_DEP = ext('công bố giá VLXD của Sở Xây dựng Ninh Bình, Quảng Trị, Khánh Hòa', DOM.src.url);
   const SRC_SEG = ext('PLC, thuyết minh BCTC hợp nhất quý', F.src.segments.url);
   const SRC_CONS = `BCTC hợp nhất quý PLC (${ext('WiData', 'https://widata.vn/')})`;
-  const SRC_VOL = 'Báo cáo thường niên PLC (sản lượng thực hiện)';
+  const SRC_VOL = 'Báo cáo thường niên PLC (sản lượng thực hiện); 2019, 2022: FPTS (làm tròn nghìn tấn)';
   const SEG_NOTE = 'Nhóm hàng trong thuyết minh doanh thu, giá vốn của BCTC quý, không phải báo cáo bộ phận. Đến 2025, dự phòng giảm giá hàng tồn kho nằm trong giá vốn từng nhóm; từ 2026 PLC tách thành dòng riêng không phân bổ, nên biên 2026 không hoàn toàn cùng cơ sở với các năm trước.';
 
   /* ---------- 4.1 Đầu vào ---------- */
@@ -94,13 +101,16 @@ function build() {
   const MC = M.map((_, i) => star(i));
   const base = M.findIndex((_, i) => fin(I.bu[i]) && fin(I.fu[i]) && fin(I.brent[i]));
   const idx = v => v.map(x => fin(x) && fin(v[base]) && v[base] ? x / v[base] * 100 : null);
-  const cIdx = chartCard('Nhựa đường SHFE, dầu nhiên liệu SHFE và Brent (chỉ số)', `${mL(M[base])} = 100 · theo tháng`, `${SRC_SHFE}; Brent: ${SRC_BRENT}`,
-    {note: 'SHFE: giá phiên cuối tháng của hợp đồng chính tại thời điểm chốt, không nối giá khi chuyển hợp đồng; * là tháng chưa kết thúc (giá phiên gần nhất). Brent là bình quân tháng nên đi chậm hơn giá cuối tháng. Chưa có chuỗi giá dầu Dubai, dầu nhiên liệu Singapore (HSFO) hay nhựa đường Singapore, Hàn Quốc theo tháng.'});
+  const cIdx = chartCard('Nhựa đường SHFE, dầu nhiên liệu SHFE, Brent và Dubai (chỉ số)', `${mL(M[base])} = 100 · theo tháng`, `${SRC_SHFE}; Brent: ${SRC_BRENT}${SRC_EIA ? `, ${SRC_EIA}` : ''}${SRC_DUB ? `; Dubai: ${SRC_DUB}` : ''}`,
+    {note: 'SHFE: giá phiên cuối tháng của hợp đồng chính tại thời điểm chốt, không nối giá khi chuyển hợp đồng; * là tháng chưa kết thúc (giá phiên gần nhất). Brent, Dubai là bình quân tháng nên đi chậm hơn giá cuối tháng. Brent có hai chuỗi riêng: IMF (giữ như trước) và giá giao ngay EIA (công bố sớm hơn IMF); không nối, không ghi đè nhau. Tháng chưa kết thúc không có bình quân tháng. Chưa có chuỗi dầu nhiên liệu Singapore (HSFO) hay nhựa đường Singapore, Hàn Quốc theo tháng (giá Platts/Argus mất phí).'});
   draw(cIdx, {key: 'xd-as-idx', categories: MC, series: [
     {name: 'Nhựa đường SHFE (BU)', values: idx(I.bu), color: '#1D2678', kind: 'line'},
     {name: 'Dầu nhiên liệu SHFE (FU)', values: idx(I.fu), color: '#59C5C8', kind: 'line'},
-    {name: 'Brent', values: idx(I.brent), color: '#861C52', kind: 'line'}], unit: 'chỉ số', digits: 1, native: 'line', zeroBase: false},
-  (n, i) => /BU/.test(n) ? `${nf(I.bu[i])} CNY/tấn · ${I.bu_contract[i] || ''} · ${dmy(I.bu_date[i])}` : /FU/.test(n) ? `${nf(I.fu[i])} CNY/tấn` : fin(I.brent[i]) ? `${nf(I.brent[i], 1)} USD/thùng` : '');
+    {name: 'Brent (IMF)', values: idx(I.brent), color: '#861C52', kind: 'line'},
+    ...(BEIA.some(fin) ? [{name: 'Brent (EIA)', values: idx(BEIA), color: '#E0A3C0', kind: 'line'}] : []),
+    ...(DUB.some(fin) ? [{name: 'Dubai (IMF)', values: idx(DUB), color: '#c98a00', kind: 'line'}] : [])], unit: 'chỉ số', digits: 1, native: 'line', zeroBase: false},
+  (n, i) => /BU/.test(n) ? `${nf(I.bu[i])} CNY/tấn · ${I.bu_contract[i] || ''} · ${dmy(I.bu_date[i])}` : /FU/.test(n) ? `${nf(I.fu[i])} CNY/tấn`
+    : /EIA/.test(n) ? (fin(BEIA[i]) ? `${nf(BEIA[i], 2)} USD/thùng · giao ngay FOB` : '') : /Dubai/.test(n) ? (fin(DUB[i]) ? `${nf(DUB[i], 2)} USD/thùng` : '') : fin(I.brent[i]) ? `${nf(I.brent[i], 1)} USD/thùng` : '');
   // SHFE quy USD so với đơn giá FOB các nước bán sang Việt Nam (cùng tháng).
   const MM = T.mirror.months, mIdx = Object.fromEntries(MM.map((m, i) => [m, i]));
   const mirAt = (code, key) => M.map(m => mIdx[m] != null ? T.mirror.reporters[code]?.[key]?.[mIdx[m]] ?? null : null);
@@ -165,11 +175,24 @@ function build() {
   if (cDec) draw(cDec, {key: 'xd-as-dec', categories: decRows.map(r => r.label), series: [{name: 'Do khối lượng', values: decRows.map(r => r.volume_musd), color: '#2938A8'}, {name: 'Do giá', values: decRows.map(r => r.price_musd), color: '#59C5C8'}], unit: 'triệu USD', digits: 1, native: 'stack', stackable: true, zeroBase: true},
     (n, i) => { const r = decRows[i]; return `thay đổi kim ngạch ${sg(r.change_musd, 1)} triệu USD\n${nf(r.q0)} → ${nf(r.q1)} tấn · ${nf(r.p0)} → ${nf(r.p1)} USD/tấn`; });
 
+  // 15/12/2026: WITS tổng năm theo nước bán (lấp Trung Quốc 2025 mà chuỗi tháng chưa có); không cộng thành tổng nhập khẩu Việt Nam.
+  const MA = T.mirror_annual, maReps = MA ? Object.keys(MA.reporters).filter(c => CTY[c]) : [];
+  let cMa = null;
+  if (MA && maReps.length) {
+    const maTxt = maReps.flatMap(c => MA.years.map((y, j) => { const r = MA.reporters[c], a = r.value_musd[j], s = r.monthly_sum_musd[j]; return fin(a) && !fin(s) ? `${CTY[c][0]} ${y} chưa có số tháng` : ''; })).filter(Boolean).join('; ');
+    cMa = chartCard('Đơn giá xuất khẩu bình quân năm của các nước bán sang Việt Nam (USD/tấn)', `tổng năm ${MA.years.join(', ')} · trị giá ÷ khối lượng nước bán báo cáo`, SRC_WITS,
+      {note: `Số xuất khẩu năm của từng nước sang Việt Nam (WITS/UN Comtrade), không phải số Việt Nam báo cáo nhập khẩu; chỉ 5 nước, không cộng thành tổng. Cơ sở trị giá chưa xác nhận FOB nên gọi là đơn giá xuất khẩu. Năm nước bán giao dưới ${nf(T.mirror.low_tonnes)} tấn không vẽ đơn giá (Malaysia 2025: 97 tấn). Với các năm có cả số tháng, tổng tháng khớp số năm (lệch Thái Lan 2024 −1,1%, Malaysia 2024 +4,5% do điều chỉnh số liệu)${maTxt ? `; ${maTxt}` : ''}.`});
+    draw(cMa, {key: 'xd-as-mirann', categories: maReps.map(c => CTY[c][0]), series: MA.years.map((y, j) => ({name: y, values: maReps.map(c => MA.reporters[c].unit_price[j]), color: j === MA.years.length - 1 ? '#1D2678' : '#8997D6'})), unit: 'USD/tấn', digits: 0, native: 'bar', zeroBase: true},
+      (n, i) => { const r = MA.reporters[maReps[i]], j = MA.years.indexOf(n); if (!r || j < 0) return ''; return [fin(r.value_musd[j]) ? `${nf(r.value_musd[j], 1)} triệu USD` : '', fin(r.tonnes[j]) ? `${nf(r.tonnes[j])} tấn` : '', fin(r.monthly_sum_musd[j]) ? `tổng tháng ${nf(r.monthly_sum_musd[j], 1)} triệu USD (${r.monthly_n[j]} tháng có hàng)` : 'chưa có số tháng'].filter(Boolean).join('\n'); });
+  }
+
   /* ---------- 4.5 Giá bán trong nước ---------- */
-  const DS = DOM.series, DN = {plc_xa_thuong_ly: ['PLC 60/70 xá, Thượng Lý', '#1D2678'], plc_phuy_thuong_ly: ['PLC 60/70 phuy, Thượng Lý', '#6171C5'], adco_hy: ['ADCo 60/70 (Sở XD Hưng Yên)', '#861C52'], adco_hp: ['ADCo 60/70 (Sở XD Hải Phòng)', '#c98a00']};
-  const nullTxt = Object.entries(DS).flatMap(([k, s]) => Object.entries(s.null_reasons || {}).map(([m, r]) => `${DN[k][0]} ${mL(m)}: ${r}`)).join(' ');
+  const DS = DOM.series, DN = {plc_xa_thuong_ly: ['PLC 60/70 xá, Thượng Lý', '#1D2678'], plc_phuy_thuong_ly: ['PLC 60/70 phuy, Thượng Lý', '#6171C5'],
+    plc_xa_thuong_ly_cv: ['PLC xá, Thượng Lý (công văn PLC)', '#2a9fa3'], plc_phuy_thuong_ly_cv: ['PLC phuy, Thượng Lý (công văn PLC)', '#8FD3D5'],
+    adco_hy: ['ADCo 60/70 (Sở XD Hưng Yên)', '#861C52'], adco_hp: ['ADCo 60/70 (Sở XD Hải Phòng)', '#c98a00']};
+  const nullTxt = Object.entries(DS).filter(([k]) => !k.endsWith('_cv')).flatMap(([k, s]) => Object.entries(s.null_reasons || {}).map(([m, r]) => `${DN[k][0]} ${mL(m)}: ${r}`)).join(' ');
   const cDom = chartCard('Giá công bố nhựa đường 60/70 (đồng/kg)', `chưa VAT · theo tháng · ${mL(DOM.months[0])}–${mL(DOM.months.at(-1))}`, SRC_DOM,
-    {note: `Giá công bố của Sở Xây dựng, không phải giá giao dịch. PLC: giá bán tại nhà máy Thượng Lý (Hải Phòng) do Sở XD Ninh Bình công bố; ADCo theo công bố của Hưng Yên và Hải Phòng (Hải Phòng không nêu nơi giao). Mỗi đường một nguồn, không nối với nhau. Giá Thượng Lý 2019–2024 đọc từ ảnh trang công bố của Sở XD Ninh Bình; tháng không có công bố để trống (2019–3/2020 chỉ có giá phuy; 6–12/2023 công bố không ghi kho, vẫn nối vào chuỗi Thượng Lý vì cùng công ty và các kỳ trước, sau đều ghi Thượng Lý; từ 6/2024 Sở bỏ dòng nhựa đường). ${esc(nullTxt)} Chưa tính chênh lệch giá trong nước – giá nhập: giá FOB Singapore mới có tới T3/2026, chỉ trùng 3 tháng.`});
+    {note: `Giá công bố của Sở Xây dựng, không phải giá giao dịch. PLC: giá bán tại nhà máy Thượng Lý (Hải Phòng) do Sở XD Ninh Bình công bố; ADCo theo công bố của Hưng Yên và Hải Phòng (Hải Phòng không nêu nơi giao). Mỗi đường một nguồn, không nối với nhau. Giá Thượng Lý 2019–2024 đọc từ ảnh trang công bố của Sở XD Ninh Bình; tháng không có công bố để trống (2019–3/2020 chỉ có giá phuy; 6–12/2023 công bố không ghi kho, vẫn nối vào chuỗi Thượng Lý vì cùng công ty và các kỳ trước, sau đều ghi Thượng Lý; từ 6/2024 Sở bỏ dòng nhựa đường). Hai đường "công văn PLC" là giá theo công văn giá của PLC (ngày áp dụng ghi trên công văn), đọc từ bản chép trong công bố của Sở XD Thanh Hóa, Gia Lai, Bình Định: lấp 9/2024–12/2025; tháng có nhiều công văn lấy công văn muộn nhất; không nối với đường Sở XD Ninh Bình (hai đường trùng giá ở các tháng cùng có số). Phần lớn đọc lớp chữ PDF, chưa kiểm ảnh trang. Thượng Lý 1–3/2024 và 6–8/2024 vẫn chưa có công văn. ${esc(nullTxt)} Chưa tính chênh lệch giá trong nước – giá nhập: giá FOB Singapore mới có tới T3/2026, chỉ trùng 3 tháng.`});
   draw(cDom, {key: 'xd-as-dom', categories: DOM.months.map(mL), series: Object.keys(DN).filter(k => DS[k]).map(k => ({name: DN[k][0], values: DS[k].values, color: DN[k][1], kind: 'line'})), unit: 'đồng/kg', digits: 0, native: 'line', zeroBase: false},
     (n, i) => { const k = Object.keys(DN).find(x => DN[x][0] === n), v = k && DS[k].values; return v && i > 0 ? `so tháng trước ${sg(chg(v[i], v[i - 1]), 1)}%` : ''; });
   const DP = DOM.depots, DPS = DP?.series || {}, DPN = {plc_xa_thuong_ly: ['Thượng Lý (Hải Phòng) · Sở XD Ninh Bình', '#1D2678'], plc_xa_cua_lo_qt: ['Cửa Lò (Nghệ An) · Sở XD Quảng Trị', '#59C5C8'], plc_xa_tho_quang_qt: ['Thọ Quang (Đà Nẵng) · Sở XD Quảng Trị', '#861C52'], plc_xa_cam_ranh_kh: ['Cam Ranh (Khánh Hòa) · Sở XD Khánh Hòa', '#c98a00']};
@@ -177,6 +200,15 @@ function build() {
     {note: 'Giá công bố của từng Sở XD cho kho Petrolimex gần tỉnh mình. Mỗi Sở chép thông báo giá PLC với độ trễ khác nhau, nên chênh lệch giữa các kho trong một tháng có thể do ngày áp dụng khác nhau. Tháng 9 của Quảng Trị lấy kỳ giá 21/9 (thông báo tháng có 4 kỳ giá). Miền Nam chưa có chuỗi tháng: chỉ có điểm rời, không đưa lên chart.'}) : null;
   if (cDep) draw(cDep, {key: 'xd-as-dep', categories: DP.months.map(mL), series: Object.keys(DPN).filter(k => DPS[k]).map(k => ({name: DPN[k][0], values: DPS[k].values, color: DPN[k][1], kind: 'line'})), unit: 'đồng/kg', digits: 0, native: 'line', zeroBase: false},
     (n, i) => { const k = Object.keys(DPN).find(x => DPN[x][0] === n), v = k && DPS[k].values; return v && i > 0 ? `so tháng trước ${sg(chg(v[i], v[i - 1]), 1)}%` : ''; });
+  // 15/12/2026: công văn giá PLC theo 7 kho (bản vá dữ liệu); trục tháng liên tục, tháng không có công văn để trống.
+  const CV = DOM.cv_depots, CVN = {plc_xa_thuong_ly_cv: ['Thượng Lý (Hải Phòng)', '#1D2678'], plc_xa_cua_lo_cv: ['Cửa Lò (Nghệ An)', '#59C5C8'], plc_xa_tho_quang_cv: ['Thọ Quang (Đà Nẵng)', '#861C52'],
+    plc_xa_quy_nhon_cv: ['Quy Nhơn (Gia Lai)', '#8997D6'], plc_xa_cam_ranh_cv: ['Cam Ranh (Khánh Hòa)', '#c98a00'], plc_xa_nha_be_cv: ['Nhà Bè (TP.HCM)', '#3d4653'], plc_xa_tra_noc_cv: ['Trà Nóc (Cần Thơ)', '#E0A3C0']};
+  const cv0 = CV ? Math.max(0, CV.months.indexOf('2024-09')) : 0, CVM = CV ? CV.months.slice(cv0) : [];
+  const cvDates = (k, m) => (CV.series[k].month_detail?.[m] || []).map(d => `${dmy(d.effective_date)}: ${nf(d.value)}`).join(' · ');
+  const cCv = CV && CVM.length ? chartCard('Giá PLC 60/70 xá theo 7 kho, theo công văn PLC (đồng/kg)', `chưa VAT · tại kho · giá cuối tháng theo ngày áp dụng · ${mL(CVM[0])}–${mL(CVM.at(-1))}`, SRC_CV,
+    {note: `Giá niêm yết theo công văn của PLC, đọc từ bản chép trong công bố giá VLXD của nhiều Sở XD; không phải giá thực hiện bình quân. Tháng có nhiều công văn (ví dụ 9/2026: 01/9 và 21/9) lấy công văn muộn nhất. Đủ 7 kho chỉ ở 9/2024, 6–9/2025, 9/2026 (và 4/2022, ngoài khung chart); 10/2026 chỉ có giá xá Cửa Lò, Quy Nhơn, Trà Nóc; 11/2026 chỉ Thượng Lý, Cửa Lò; chưa có công văn tháng 12/2026. Tháng không có công văn để trống, không nội suy. Phần lớn đọc lớp chữ PDF/HTML, chưa kiểm ảnh trang.`}) : null;
+  if (cCv) draw(cCv, {key: 'xd-as-cv', categories: CVM.map(mL), series: Object.keys(CVN).filter(k => CV.series[k]).map(k => ({name: CVN[k][0], values: CV.series[k].values.slice(cv0), color: CVN[k][1], kind: 'line'})), unit: 'đồng/kg', digits: 0, native: 'line', zeroBase: false},
+    (n, i) => { const k = Object.keys(CVN).find(x => CVN[x][0] === n); return k ? cvDates(k, CVM[i]) : ''; });
   const lnk = el('a', 'th-link', `<small>01 Toàn ngành</small><b>Giá nhựa đường theo vùng (Viện Kinh tế xây dựng, theo quý) →</b>`);
   lnk.href = '?section=industry&g=mp-region#mt2'; lnk.dataset.xdHref = lnk.href;
 
@@ -234,13 +266,14 @@ function build() {
   /* ---------- 4.9 Theo tấn (năm) ---------- */
   const A = F.annual, yi = A.years.map((y, i) => i).filter(i => i >= A.tonnes.findIndex(fin));
   const AY = yi.map(i => A.years[i]), pick = k => yi.map(i => A[k][i]);
-  const VOL_NOTE = `Sản lượng chỉ có theo năm (báo cáo thường niên, số thực hiện hợp nhất ngành hàng nhựa đường); ${Object.entries(F.volume_null_reasons || {}).map(([y]) => y).join(', ')} không có số tấn nên để trống. Doanh thu, giá vốn năm = tổng 4 quý thuyết minh nhóm hàng nhựa đường; 2026 chưa đủ năm.`;
+  const volNull = Object.keys(F.volume_null_reasons || {}), volRound = Object.keys(F.volume_precision || {});
+  const VOL_NOTE = `Sản lượng chỉ có theo năm (báo cáo thường niên, số thực hiện hợp nhất ngành hàng nhựa đường)${volRound.length ? `; ${volRound.join(', ')} lấy số FPTS làm tròn tới nghìn tấn (BCTN 2019 ghi 195.804 với đơn vị gốc "tấn, m3"; BCTN 2022 chỉ nêu tỷ lệ), nên số/kg và phân rã các năm này sai số khoảng ±0,3%` : ''}${volNull.length ? `; ${volNull.join(', ')} không có số tấn nên để trống` : ''}. Doanh thu, giá vốn năm = tổng 4 quý thuyết minh nhóm hàng nhựa đường; 2026 chưa đủ năm.`;
   const cKg = chartCard('Doanh thu, giá vốn, lợi nhuận gộp trên mỗi kg nhựa đường PLC (đồng/kg)', 'theo năm · số tính = tổng 4 quý / sản lượng năm', `${SRC_SEG}; ${SRC_VOL}`, {note: VOL_NOTE});
   draw(cKg, {key: 'xd-as-kg', categories: AY, series: [{name: 'Doanh thu/kg', values: pick('rev_per_kg'), color: '#1D2678'}, {name: 'Giá vốn/kg', values: pick('cogs_per_kg'), color: '#8997D6'}, {name: 'Lợi nhuận gộp/kg', values: pick('gp_per_kg'), color: '#59C5C8'}], unit: 'đồng/kg', digits: 0, native: 'bar', zeroBase: true},
     (n, i) => fin(A.tonnes[yi[i]]) ? `sản lượng ${nf(A.tonnes[yi[i]])} tấn` : 'không có số sản lượng');
   const cVol = chartCard('Sản lượng nhựa đường PLC (tấn)', 'theo năm · số thực hiện', SRC_VOL, {note: VOL_NOTE});
   draw(cVol, {key: 'xd-as-vol', categories: AY, series: [{name: 'Sản lượng', values: pick('tonnes'), color: '#1D2678'}], unit: 'tấn', digits: 0, native: 'bar', zeroBase: true},
-    (n, i) => { const t = A.tonnes, j = yi[i]; return [fin(A.revenue[j]) ? `doanh thu ${nf(A.revenue[j])} tỷ đồng` : '', fin(t[j]) && fin(t[j - 1]) ? `so năm trước ${sg(chg(t[j], t[j - 1]), 1)}%` : ''].filter(Boolean).join('\n'); });
+    (n, i) => { const t = A.tonnes, j = yi[i]; return [F.volume_precision?.[A.years[j]] ? 'số FPTS, làm tròn tới nghìn tấn' : '', fin(A.revenue[j]) ? `doanh thu ${nf(A.revenue[j])} tỷ đồng` : '', fin(t[j]) && fin(t[j - 1]) ? `so năm trước ${sg(chg(t[j], t[j - 1]), 1)}%` : ''].filter(Boolean).join('\n'); });
   const DC = F.decomp;
   const cDc = DC.length ? chartCard('', '', `${SRC_SEG}; ${SRC_VOL}`, {controls: [seg([['rev', 'Doanh thu'], ['gp', 'Lợi nhuận gộp']], 'rev', v => decDraw(v))],
     note: 'Phân rã đối xứng giữa hai năm liền kề đều có sản lượng: phần do sản lượng = (Q1 − Q0) × (P0 + P1)/2, phần do giá (hoặc lãi gộp) mỗi kg = (P1 − P0) × (Q0 + Q1)/2; hai phần cộng đúng bằng thay đổi.'}) : null;
@@ -299,7 +332,10 @@ function build() {
   const cov = el('details', 'note-icon xd-asph-cov'); cov.id = 'xd-asph-cov';
   cov.innerHTML = `<summary>ⓘ Độ phủ dữ liệu của tab</summary><div><ul style="margin:0;padding-left:18px">
     <li><b>SHFE BU, FU</b>: ${esc(mL(M[0]))}–${esc(mL(M.at(-1)))} · cuối tháng${I.bu_final.at(-1) ? '' : ` · ${esc(mL(M.at(-1)))} chưa kết thúc`}</li>
-    <li><b>Brent</b>: tới ${esc(mL(M[lastIdx(I.brent)]))} · bình quân tháng</li>
+    <li><b>Brent (IMF)</b>: tới ${esc(mL(M[lastIdx(I.brent)]))} · bình quân tháng</li>
+    ${BEIA.some(fin) ? `<li><b>Brent (EIA)</b>: tới ${esc(mL(M[lastIdx(BEIA)]))} · bình quân tháng</li>` : ''}
+    ${DUB.some(fin) ? `<li><b>Dubai (IMF)</b>: tới ${esc(mL(M[lastIdx(DUB)]))} · bình quân tháng</li>` : ''}
+    ${MA ? `<li><b>WITS năm theo nước bán</b>: ${esc(MA.years.join(', '))} · 5 nước</li>` : ''}
     ${covRow('Nhập khẩu VN, Comtrade (trị giá)', {start: VN.months[0], end: VN.months.at(-1), coverage_pct: 100, tier: 'A'}, 'khối lượng là số UN ước tính, không dùng')}
     ${covRow('Nhập khẩu VN, NSO năm (trị giá)', {start: NS.years[0], end: NS.years.at(-1), tier: 'A'})}
     ${reps.map(c => covRow(`Mirror ${CTY[c][0]}`, TC[`mirror:${c}:271320`], `mới nhất ${mL(T.mirror.reporters[c].latest_month)}`)).join('')}
@@ -307,7 +343,7 @@ function build() {
     ${covRow('PLC doanh thu, giá vốn nhựa đường', FC['plc.segments.asphalt.revenue'])}
     ${covRow('PLC dự phòng không phân bổ', FC['plc.unallocated.cogs'], 'chỉ có từ 2025')}
     ${covRow('PLC vốn lưu động, CFO', FC['plc.wc.cfo'])}
-    ${covRow('PLC sản lượng năm', FC['plc.volume.annual'], 'thiếu 2019, 2022')}
+    ${covRow('PLC sản lượng năm', FC['plc.volume.annual'], [volRound.length ? `${volRound.join(', ')} làm tròn nghìn tấn` : '', volNull.length ? `thiếu ${volNull.join(', ')}` : ''].filter(Boolean).join(' · '))}
   </ul></div>`;
 
   /* ---------- gắn vào trang ---------- */
@@ -320,9 +356,9 @@ function build() {
     stage('asph-imp', 'Nguồn cung', 'Nhập khẩu'),
     panel('asph-imp', 'Việt Nam nhập khẩu nhựa đường nhiều hơn hay ít hơn?', [cVn, cNso]),
     panel('asph-src', 'Nhựa đường nhập từ nước nào?', [cMix]),
-    panel('asph-mir', 'Giá và lượng các nước bán sang Việt Nam đang đổi thế nào?', [cMp, cMq, cDec]),
+    panel('asph-mir', 'Giá và lượng các nước bán sang Việt Nam đang đổi thế nào?', [cMp, cMq, cMa, cDec].filter(Boolean)),
     stage('asph-out', 'Đầu ra', 'Giá trong nước và cầu'),
-    panel('asph-dom', 'Giá bán nhựa đường trong nước đang ở mức nào?', [cDom, cDep, lnk]),
+    panel('asph-dom', 'Giá bán nhựa đường trong nước đang ở mức nào?', [cDom, cDep, cCv, lnk].filter(Boolean)),
     cPi && panel('asph-dem', 'Vốn ngân sách cho hạ tầng đang tăng hay chậm lại?', [cPi]),
     stage('asph-eff', 'Kết quả', 'PLC theo mảng'),
     panel('asph-fin', 'Doanh thu PLC đến từ mảng nào, mảng nhựa đường tăng hay giảm?', [cRev, cAr]),

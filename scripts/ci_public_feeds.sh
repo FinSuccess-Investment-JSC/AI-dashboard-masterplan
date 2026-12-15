@@ -159,6 +159,7 @@ python scripts/fetch_vlxd_trade.py --only comtrade || echo "::warning::fetch_vlx
 python scripts/fetch_vlxd_trade.py --only mirror || echo "::warning::fetch_vlxd_trade mirror lỗi, giữ data/raw/vlxd-trade cũ"
 python scripts/build_vlxd_trade.py || echo "::warning::build_vlxd_trade lỗi, giữ data/vlxd-trade.js cũ"
 python scripts/build_asphalt_fin.py || echo "::warning::build_asphalt_fin lỗi (tổng/checkpoint lệch?), giữ data/asphalt-fin.js cũ"
+python scripts/build_oil_benchmarks.py || echo "::warning::build_oil_benchmarks lỗi, giữ data/oil-benchmarks.json cũ"   # 15/12/2026: Brent EIA, Dubai IMF (FRED) cho chart giá quốc tế
 python scripts/build_vlxd_prices.py || echo "::warning::build_vlxd_prices lỗi, giữ data/vlxd-domestic-prices.js cũ"
 python scripts/build_xd_asphalt_dash.py || echo "::warning::build_xd_asphalt_dash lỗi, giữ data/xd-asphalt-dash.js cũ"
 # VLXD › Kính & gạch (08/12/2026): doanh thu, giá vốn theo nhóm VGC + nhóm so sánh (VNDirect) → data/glass-tile-fin.js; rồi cắt gọn các lát cho tab (data/xd-glass-dash.js) từ vlxd-trade.json, glass-tile-fin.json, oil-gas.json…

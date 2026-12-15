@@ -223,6 +223,9 @@ def main():
     volume = {
         'unit': 'tấn', 'scope': 'Hợp nhất Tổng công ty – ngành hàng nhựa đường (Công ty TNHH Nhựa đường Petrolimex), số thực hiện (TH), không dùng kế hoạch',
         'annual': {y: vol.get(y) for y in vol_years},
+        # 15/12/2026: 2019, 2022 là số FPTS làm tròn tới nghìn tấn (observation_status actual_rounded), các năm khác là số thực hiện BCTN
+        'status': {r['period']: r['observation_status'] for r in vol_rows},
+        'precision': {r['period']: 1000 for r in vol_rows if r['observation_status'] == 'actual_rounded'},
         'null_reasons': {y: vol_reasons.get(y, 'chưa có nguồn') for y in vol_years if vol.get(y) is None},
         'quarter': {}, 'quarter_note': 'PLC không công bố sản lượng nhựa đường theo quý trong BCTC/BCTN; không chia năm ra quý.',
         'sources': [{k: r[k] for k in ('period', 'source_name', 'source_url', 'publication_date', 'source_page', 'source_table')} for r in vol_rows],
@@ -295,7 +298,7 @@ def main():
     # ----- nguồn -----
     reports = {}
     for r in rows:
-        if r['report'] == 'BCTN':
+        if r['report'] == 'BCTN' or r['indicator'] == 'volume':  # sản lượng (BCTN, FPTS) có nguồn riêng ở volume.sources
             continue
         reports.setdefault(r['report'], {'report': r['report'], 'source_name': r['source_name'], 'source_url': r['source_url'],
                                          'publication_date': r['publication_date'] or None})

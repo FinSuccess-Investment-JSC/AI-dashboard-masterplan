@@ -92,7 +92,10 @@ DEPOT_TAG = {'Thượng Lý': 'thuong_ly', 'Cam Ranh': 'cam_ranh', 'Cửa Lò': 
              'Trà Nóc': 'tra_noc', 'Gò Dầu': 'go_dau', 'Dung Quất': 'dung_quat', 'Quy Nhơn': 'quy_nhon'}
 PUB_TAG = {'Sở Xây dựng Ninh Bình': 'nb', 'Sở Xây dựng Hưng Yên': 'hy', 'Sở Xây dựng Hải Phòng': 'hp', 'Sở Xây dựng Khánh Hòa': 'kh',
            'Sở Xây dựng Quảng Trị': 'qt', 'Sở Xây dựng Đắk Lắk': 'dl', 'Sở Xây dựng An Giang': 'ag', 'Sở Xây dựng Gia Lai': 'gl',
-           'Sở Xây dựng Cần Thơ': 'ct', 'Sở Xây dựng Đà Nẵng': 'dn', 'Sở Xây dựng TP. Hồ Chí Minh': 'hcm'}
+           'Sở Xây dựng Cần Thơ': 'ct', 'Sở Xây dựng Đà Nẵng': 'dn', 'Sở Xây dựng TP. Hồ Chí Minh': 'hcm',
+           # 15/12/2026: công văn giá PLC có ngày áp dụng, chép qua công bố nhiều Sở (Thanh Hóa, Gia Lai, Bình Định, Quảng Ngãi...):
+           # một chuỗi theo công văn cho mỗi kho, tách khỏi chuỗi theo Sở công bố (data/raw/vlxd-prices/observations_plc_cv.csv)
+           'Công văn giá PLC (chép trong công bố các Sở XD)': 'cv'}
 BRAND_TAG = {'Petrolimex': 'plc', 'ADCo': 'adco'}
 
 
@@ -228,12 +231,18 @@ def main():
         note = 'Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)'
         if sid in ('plc_xa_thuong_ly', 'plc_phuy_thuong_ly'):
             label = f"Nhựa đường 60/70 {r0['packing']} - Petrolimex (PLC), giá bán tại nhà máy Thượng Lý, chưa VAT"
+        elif sid.endswith('_cv'):
+            label = f"Nhựa đường 60/70 {r0['packing']} - Petrolimex (PLC), kho {r0['depot'].split(' (')[0]}, chưa VAT, tại kho - theo công văn giá PLC"
         elif brand == 'ADCo' and sid in ('adco_hy', 'adco_hp'):
             label = f"Nhựa đường 60/70 ADCo - công bố của {r0['publisher']}, chưa VAT"
         else:
             vat = 'chưa VAT' if r0['vat'] == 'chưa' else 'gồm VAT' if r0['vat'] == 'gồm' else f"VAT {r0['vat']}"
             label = f"Nhựa đường 60/70 {r0['packing']} - {r0['brand']}, kho {r0['depot']}, {vat}, {r0['delivery']} - công bố của {r0['publisher']}"
         extra = {}
+        if sid.endswith('_cv'):
+            extra['note'] = ('Giá niêm yết theo công văn PLC (ngày áp dụng ghi trên công văn), đọc từ bản chép trong công bố của nhiều Sở XD; '
+                             'tháng có nhiều công văn lấy công văn có ngày áp dụng muộn nhất (giá cuối tháng). Không phải giá thực hiện bình quân của PLC. '
+                             'Không nối với chuỗi theo từng Sở công bố. Phần lớn đọc lớp chữ PDF/HTML, một số đã kiểm ảnh trang (xem verification từng bản ghi).')
         if brand == 'ADCo' and rs[0]['publisher'].endswith('Hưng Yên'):
             extra['note'] = 'Sở XD Hưng Yên công bố VND/tấn có lẻ (bình quân theo ngày trong tháng, cách tính không nêu); đã đổi sang VND/kg. Không nối với chuỗi Hải Phòng.'
         if brand == 'ADCo' and rs[0]['publisher'].endswith('Hải Phòng'):
@@ -286,14 +295,19 @@ def main():
              'auto_update': 'có (ivc_material_prices.py, data/material-prices.json)', 'url': 'https://kinhtexaydung.gov.vn/chuyen-muc-thong-tin-cong-bo/cac-bao-cao-nghien-cuu-thi-truong/'},
             {'id': 'ninhbinh_2020_2024', 'name': 'Sở XD Ninh Bình - công bố giá VLXD tháng 2020-2024 (PDF scan ảnh, không có lớp chữ)', 'used_for': ['asphalt'], 'frequency': 'tháng',
              'auto_update': 'không: cần OCR/đọc ảnh; chưa nhập số', 'url': 'https://soxaydung.ninhbinh.gov.vn/cong-bo-don-gia-vlxd'},
+            {'id': 'plc_cv', 'name': 'Công văn giá nhựa đường PLC (CV-PLC.NĐ-TTPC) chép trong công bố giá VLXD của Sở XD Thanh Hóa, Gia Lai, Bình Định, Quảng Ngãi; kho công bố tại kinhtexaydung.gov.vn', 'used_for': ['asphalt'],
+             'frequency': 'theo lần điều chỉnh giá (thường đầu tháng, có tháng nhiều lần)', 'auto_update': 'không: nhập tay theo bản vá 15/12/2026 (observations_plc_cv.csv)',
+             'url': 'https://kinhtexaydung.gov.vn/chuyen-muc-thong-tin-cong-bo/nhua-duong/'},
             {'id': 'plc', 'name': 'Petrolimex / Công ty TNHH Nhựa đường Petrolimex - bảng giá', 'used_for': ['asphalt'], 'frequency': 'không công khai',
              'auto_update': 'không: plc.petrolimex.com.vn không đăng bảng giá nhựa đường; chỉ qua công văn/Sở XD', 'url': 'https://plc.petrolimex.com.vn/linh-vuc-kinh-doanh/nhua-duong/nhua-duong-6070.html'},
             {'id': 'widata', 'name': 'WiData MCP (wi_data_search "nhựa đường")', 'used_for': [], 'frequency': 'ngày',
              'auto_update': 'không dùng: chỉ có nhựa đường Trung Quốc (CNY/tấn) và bê tông nhựa Carboncor; không có 60/70 Việt Nam, kính nổi, gạch ốp lát', 'url': ''}],
         'manifest_docs': {k: {'url': v['url'], 'sha256': v['sha256'], 'pages': v['pages'], 'status': v['status']} for k, v in sorted(manifest['docs'].items())},
         'limitations': [
-            'Chuỗi nhựa đường theo tháng chỉ có từ 2026 (bản sao media.vatlieuxaydung.org.vn chỉ có từ 2026): miền Bắc - PLC Thượng Lý (Sở XD Ninh Bình T1-T9), ADCo (Hưng Yên T3-T9, Hải Phòng T4-T8); miền Trung - PLC Cửa Lò và Thọ Quang (Sở XD Quảng Trị T1-T9), PLC Cam Ranh (Sở XD Khánh Hòa T1-T8). Các nguồn tháng 2019-2025 là PDF ảnh scan (Ninh Bình) hoặc web đã mất (Hà Nội); cần OCR để lấp.',
-            'Miền Nam chưa có chuỗi tháng: Sở XD TP.HCM đăng bảng nhựa đường dạng ảnh scan (chỉ T7/2026 đọc được: ADCo-SRC kho Gò Dầu 18.900, M.T.T 18.000); Cần Thơ để trống nhóm nhựa đường (T1/2026); Đồng Nai, Tây Ninh, Vĩnh Long, Đồng Tháp, Cà Mau, Lâm Đồng chỉ có Excel tháng 10/2026 trên bản sao; An Giang (Trường Thắng) chép giá 15.500 của bảng giá 09/6/2025 suốt T1-T8/2026. Không có giá PLC Nhà Bè/Trà Nóc theo tháng (Tây Ninh 07/2025 chỉ là một điểm).',
+            'Chuỗi theo công văn giá PLC (7 kho, 15/12/2026): Thượng Lý, Cửa Lò liền 9/2024-12/2025; đủ 7 kho chỉ ở 4/2022, 9/2024, 6-9/2025, 9/2026; 10/2026 chỉ có giá xá Cửa Lò, Quy Nhơn, Trà Nóc; 11/2026 chỉ Thượng Lý, Cửa Lò. Còn thiếu Thượng Lý 6-8/2024, 1-3/2024; chưa có công văn tháng 12/2026.',
+            'Chuỗi theo Sở công bố chỉ có từ 2026 (bản sao media.vatlieuxaydung.org.vn chỉ có từ 2026): miền Bắc - PLC Thượng Lý (Sở XD Ninh Bình T1-T9), ADCo (Hưng Yên T3-T9, Hải Phòng T4-T8); miền Trung - PLC Cửa Lò và Thọ Quang (Sở XD Quảng Trị T1-T9), PLC Cam Ranh (Sở XD Khánh Hòa T1-T8). Các nguồn tháng 2019-2025 là PDF ảnh scan (Ninh Bình) hoặc web đã mất (Hà Nội); cần OCR để lấp.',
+            'Miền Nam chưa có chuỗi tháng: Sở XD TP.HCM đăng bảng nhựa đường dạng ảnh scan (chỉ T7/2026 đọc được: ADCo-SRC kho Gò Dầu 18.900, M.T.T 18.000); Cần Thơ để trống nhóm nhựa đường (T1/2026); Đồng Nai, Tây Ninh, Vĩnh Long, Đồng Tháp, Cà Mau, Lâm Đồng chỉ có Excel tháng 10/2026 trên bản sao; An Giang (Trường Thắng) chép giá 15.500 của bảng giá 09/6/2025 suốt T1-T8/2026. Giá PLC Nhà Bè/Trà Nóc chỉ có ở các kỳ công văn PLC đã thu thập (chuỗi *_cv), không liên tục.',
+            'ADCo ngoài Hưng Yên/Hải Phòng (bản vá 15/12/2026): Quảng Ninh 11/2025 (giao Đoạn Xá), Thái Nguyên 2/2026 (chưa rõ VAT), Huế kho Chân Mây 7-9/2026 (chưa rõ VAT) chỉ để điểm rời; chưa có ADCo 10-12/2026.',
             'Đắk Lắk: khối PLC "giao trạm BTN Đắk Lắk" giữ 13.800/15.500 suốt T1-T7/2026 không ghi số/ngày công văn (nghi chép lại giá cũ) - không nhập; khối PLC kho Quy Nhơn chép CV 447 ngày 25/3/2026 trong T4-T8 rồi CV 1409 ngày 01/10/2026 - chỉ để điểm rời. Đà Nẵng và Huế: công bố không có dòng nhựa đường 60/70 (bản sao "sxd_hue t6/2026" thực chất là công bố Quảng Trị T7).',
             'Quảng Trị tháng 9/2026 có 4 kỳ giá (15/8, 01/9, 15/9, 21/9): giá tháng = kỳ 21/9 (24.200 xá); kỳ 15/9 không có dòng 60/70 phuy. Các Sở chép giá PLC theo công văn có độ trễ khác nhau: không so sánh chênh lệch kho giữa các Sở theo từng tháng mà không xem ngày công văn.',
             'Hải Phòng tháng 1-3/2026 không có bảng nhựa đường trong bản công bố; tháng 5 lặp kỳ tháng 4.',

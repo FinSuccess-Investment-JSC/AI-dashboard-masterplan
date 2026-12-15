@@ -8,6 +8,8 @@ Chỉ cắt lát và tính số dẫn xuất từ các tệp đã có trong repo
   data/vlxd-domestic-prices.json  (build_vlxd_prices.py) giá công bố nhựa đường 60/70 của Sở XD (2026)
   data/raw/public/shfe-monthly.json  SHFE BU, FU phiên cuối tháng (hợp đồng chính lúc chốt; tháng chưa kết thúc final=false)
   data/plastic-prices.json        Brent bình quân tháng (IMF qua FRED)
+  data/oil-benchmarks.json        Brent EIA, Dubai IMF bình quân tháng (FRED; build_oil_benchmarks.py) - chuỗi riêng, không nối với Brent IMF
+  data/raw/vlxd-trade/wits-mirror-annual.json  WITS tổng năm 2024-2025 xuất khẩu HS 271320 của 5 nước sang Việt Nam (bản vá 15/12/2026)
   data/shipping-public-data.json  CNY/USD phiên cuối tháng (Fed H.10 qua FRED)
 Quy tắc: không nội suy, không ffill; null giữ null; số năm/TTM chỉ tính khi đủ kỳ; mirror là chuỗi riêng từng nước, không cộng thành tổng.
 """
@@ -59,6 +61,8 @@ def build_inputs():
     months = sorted(bu)
     brent = dict(tuple(x) for x in load('data/plastic-prices.json')['series']['brent']['records'])
     brent_meta = load('data/plastic-prices.json')['series']['brent']
+    ob = load('data/oil-benchmarks.json')['series']
+    beia, dub = dict(tuple(x) for x in ob['brent_eia']['records']), dict(tuple(x) for x in ob['dubai_imf']['records'])
     cny_s = load('data/shipping-public-data.json')['blocks']['commodity']['series']['cny_usd']
     cny = {x['date'][:7]: x for x in cny_s['records']}
     bu_v = [bu[m]['value'] if m in bu else None for m in months]
@@ -72,6 +76,8 @@ def build_inputs():
         'fu': [fu[m]['value'] if m in fu else None for m in months],
         'fu_final': [bool(fu[m].get('final', True)) if m in fu else None for m in months],
         'brent': [brent.get(m) for m in months],
+        'brent_eia': [beia.get(m) for m in months],
+        'dubai': [dub.get(m) for m in months],
         'cny_usd': [cny[m]['value'] if m in cny else None for m in months],
         'cny_date': [cny[m]['date'] if m in cny else None for m in months],
         'bu_usd': bu_usd,
@@ -79,6 +85,8 @@ def build_inputs():
             'shfe': {'name': shfe.get('source', 'SHFE'), 'url': shfe.get('url')},
             'brent': {'name': brent_meta.get('source', 'IMF qua FRED'), 'url': brent_meta.get('url'), 'basis': 'bình quân tháng'},
             'cny': {'name': cny_s.get('source'), 'url': cny_s.get('url')},
+            'brent_eia': {'name': ob['brent_eia']['source'], 'url': ob['brent_eia']['url'], 'page': ob['brent_eia'].get('source_page'), 'basis': 'bình quân tháng'},
+            'dubai': {'name': ob['dubai_imf']['source'], 'url': ob['dubai_imf']['url'], 'basis': 'bình quân tháng'},
         },
     }
 
@@ -133,9 +141,38 @@ def build_trade():
     trade['mirror'] = {'months': mm, 'reporters': reps, 'low_tonnes': LOW_TONNES,
                        'note': T['mirror'][HS].get('note'), 'coverage_vs_vn_world': T['mirror'][HS].get('coverage_vs_vn_world', {}).get('by_year')}
     trade['decomp'] = decomp(mir[DECOMP_REPORTER]) if DECOMP_REPORTER in mir else None
+    trade['mirror_annual'] = mirror_annual(mir)
     trade['src'] = {s['id']: {'name': s['name'], 'url': s.get('url')} for s in T['sources'] if s.get('id') in ('comtrade_vn', 'comtrade_mirror', 'nso_annual')}
     trade['coverage'] = {k: T['coverage'][k] for k in T['coverage'] if HS in k and (k.startswith('comtrade_vn') or k.startswith('nso') or any(f'mirror:{c}:' in k for c in MIRROR_REPORTERS))}
     return trade
+
+
+def mirror_annual(mir):
+    """WITS tổng năm theo nước bán (bản vá 15/12/2026); kèm tổng các tháng mirror đang có để đối chiếu. Đơn giá null khi khối lượng < LOW_TONNES."""
+    W = load('data/raw/vlxd-trade/wits-mirror-annual.json')
+    years = sorted({x['year'] for x in W['records']})
+    reps = {}
+    for c in MIRROR_REPORTERS:
+        rs = {x['year']: x for x in W['records'] if x['reporter_code'] == c}
+        if not rs:
+            continue
+        s = mir.get(c, {})
+        def msum(y, key):
+            v = [x for m, x in zip(s.get('months', []), s.get(key, [])) if m.startswith(y) and fin(x)]
+            return (sum(v), len(v)) if v else (None, 0)
+        row = {'value_musd': [], 'tonnes': [], 'unit_price': [], 'monthly_sum_musd': [], 'monthly_n': []}
+        for y in years:
+            x = rs.get(y)
+            v = x['value_1000usd'] * 1000 if x else None
+            q = x['quantity_kg'] / 1000 if x else None
+            row['value_musd'].append(r(v / 1e6, 3) if fin(v) else None)
+            row['tonnes'].append(r(q, 1) if fin(q) else None)
+            row['unit_price'].append(r(v / q, 2) if fin(v) and fin(q) and q >= LOW_TONNES else None)
+            ms, n = msum(y, 'value_usd')
+            row['monthly_sum_musd'].append(r(ms / 1e6, 3) if fin(ms) else None)
+            row['monthly_n'].append(n)
+        reps[c] = row
+    return {'years': years, 'reporters': reps, 'source': W['source'], 'urls': W['urls'], 'rules': W['rules'], 'retrieved_as_of': W['retrieved_as_of']}
 
 
 def decomp(s):
@@ -176,7 +213,8 @@ def decomp(s):
 
 def build_domestic():
     D = load('data/vlxd-domestic-prices.json')
-    keys = ['plc_xa_thuong_ly', 'plc_phuy_thuong_ly', 'adco_hy', 'adco_hp']
+    keys = ['plc_xa_thuong_ly', 'plc_phuy_thuong_ly', 'plc_xa_thuong_ly_cv', 'plc_phuy_thuong_ly_cv', 'adco_hy', 'adco_hp']
+    keys = [k for k in keys if k in D['asphalt']['series']]
     S = D['asphalt']['series']
     ms = sorted({m for k in keys for m in S[k]['months']})
     ms = months_between(ms[0], ms[-1])
@@ -199,8 +237,20 @@ def build_domestic():
         dep[k] = {'label': s['label'], 'publisher': s['publisher'],
                   'values': [s['values'][idx[m]] if m in idx else None for m in dms],
                   'null_reasons': {m: v for m, v in (s.get('null_reasons') or {}).items() if m in dms}}
+    # 15/12/2026: công văn giá PLC theo 7 kho (chuỗi *_cv, giá cuối tháng theo ngày áp dụng); kèm từng công văn để tooltip ghi ngày.
+    cv = sorted(k for k in S if k.startswith('plc_xa_') and k.endswith('_cv'))
+    cvs = {}
+    if cv:
+        cms = months_between(min(S[k]['months'][0] for k in cv), max(S[k]['months'][-1] for k in cv))
+        for k in cv:
+            s = S[k]
+            idx = {m: i for i, m in enumerate(s['months'])}
+            cvs[k] = {'label': s['label'], 'depot': s['depot'], 'values': [s['values'][idx[m]] if m in idx else None for m in cms],
+                      'verification': s.get('verification'), 'month_detail': {m: d for m, d in (s.get('month_detail') or {}).items()}}
+        pc = next((x for x in D['sources'] if x['id'] == 'plc_cv'), {})
+        cvs = {'months': cms, 'series': cvs, 'src': {'name': pc.get('name'), 'url': pc.get('url')}}
     return {'months': ms, 'unit': D['asphalt']['unit'], 'series': out, 'src': {'name': src.get('name'), 'url': src.get('url')},
-            'depots': {'months': dms, 'series': dep},
+            'depots': {'months': dms, 'series': dep}, 'cv_depots': cvs or None,
             'coverage': {k: D['coverage'][k] for k in keys + dk if k in D['coverage']}, 'limitations': D.get('limitations', [])}
 
 
@@ -276,7 +326,7 @@ def build_fin():
         'consolidated': cons, 'wc': {k: wc[k] for k in ['inventory_gross', 'inventory_net', 'receivables', 'payables', 'st_debt', 'cfo', 'npat']},
         'wc_days': days, 'nwc': nwc, 'roll4': roll, 'cfo_checks': plc['wc_meta'].get('cfo_checks'),
         'annual': ann, 'volume_scope': plc['volume'].get('scope'), 'volume_null_reasons': plc['volume'].get('null_reasons'),
-        'volume_sources': plc['volume'].get('sources'), 'decomp': dec,
+        'volume_sources': plc['volume'].get('sources'), 'volume_status': plc['volume'].get('status'), 'volume_precision': plc['volume'].get('precision'), 'decomp': dec,
         'src': {'segments': {'name': 'PLC, BCTC hợp nhất quý (thuyết minh doanh thu, giá vốn theo nhóm hàng)', 'url': reports[-1]['source_url'] if reports else None, 'last_report': reports[-1]['report'] if reports else None},
                 'consolidated': {'name': 'BCTC hợp nhất quý PLC qua WiData', 'url': 'https://widata.vn/'},
                 'volume': {'name': srcs['volume'].get('name')}},
