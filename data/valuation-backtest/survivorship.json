@@ -2,404 +2,404 @@
  "cycle": {
   "agri": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 6,
-    "n_rebalance_last": 8,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 9,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "auto": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 5,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 5,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "aviation": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 8,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 8,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "bank": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 9,
-    "n_rebalance_last": 24,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 24,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "priv_large": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 8,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 8,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "priv_small": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 13,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 13,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "sob": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "beer": {
    "all": {
-    "basket_first": "2016-11-24",
-    "empty": false,
-    "n_rebalance_first": 1,
-    "n_rebalance_last": 2,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 2,
-    "rebalance_first": "2016-11-24"
+    "rebalance_first": null
    }
   },
   "chloralkali": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "construction": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 8,
-    "n_rebalance_last": 10,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 10,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "bot": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "contractor": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 5,
-    "n_rebalance_last": 7,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 7,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "infra": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 5,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 5,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "construction_materials": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 6,
-    "n_rebalance_last": 7,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 7,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "dairy": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 2,
-    "n_rebalance_last": 4,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 4,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "fertilizer": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 8,
-    "n_rebalance_last": 9,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 9,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "dam": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 2,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "lan": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 6,
-    "n_rebalance_last": 6,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 6,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "kcn": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 8,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 8,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "ref": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 1,
-    "n_rebalance_last": 2,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 2,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "livestock": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 2,
-    "n_rebalance_last": 4,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 4,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "oil": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 8,
-    "n_rebalance_last": 12,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 12,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "downstream": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 2,
-    "n_rebalance_last": 5,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 5,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "upstream": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "pharma": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 4,
-    "n_rebalance_last": 6,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 6,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "plastic": {
    "additive": {
-    "basket_first": "2016-07-29",
-    "empty": false,
-    "n_rebalance_first": 1,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-07-29"
+    "rebalance_first": null
    },
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 5,
-    "n_rebalance_last": 11,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 11,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "build": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "pack": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 2,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "port": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 5,
-    "n_rebalance_last": 7,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 7,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "re": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 7,
-    "n_rebalance_last": 11,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 11,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "retail": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 4,
-    "n_rebalance_last": 5,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 5,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "rubber": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 5,
-    "n_rebalance_last": 10,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 10,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "tire": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "seafood": {
    "pang": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "shrimp": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 2,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "ship": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 7,
-    "n_rebalance_last": 8,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 8,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "tanker": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 4,
-    "n_rebalance_last": 5,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 5,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "steel": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 7,
-    "n_rebalance_last": 8,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 8,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "coat": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    },
    "long": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 2,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "sugar": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 4,
-    "n_rebalance_last": 4,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 4,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   },
   "telecom": {
    "all": {
-    "basket_first": "2017-02-16",
-    "empty": false,
-    "n_rebalance_first": 1,
-    "n_rebalance_last": 3,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 3,
-    "rebalance_first": "2017-02-16"
+    "rebalance_first": null
    }
   },
   "textile": {
    "all": {
-    "basket_first": "2016-01-29",
-    "empty": false,
-    "n_rebalance_first": 3,
-    "n_rebalance_last": 7,
+    "basket_first": null,
+    "empty": true,
+    "n_rebalance_first": null,
+    "n_rebalance_last": null,
     "n_tickers": 7,
-    "rebalance_first": "2016-01-29"
+    "rebalance_first": null
    }
   }
  },

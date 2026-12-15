@@ -5,7 +5,7 @@
 "definition": "Tổ chức phát hành có lĩnh vực hoạt động \"Bất động sản\" trên HNX; VND",
 "issuer_count": 423,
 "outstanding_bonds": 854,
-"outstanding_value": 442125.9,
+"outstanding_value": 442057.9,
 "issuance": [
 {
 "date": "2020-12-01",
@@ -727,8 +727,8 @@
 "maturity": [
 {
 "date": "2026-12-01",
-"due": 12502.8,
-"interest": 3944.7,
+"due": 12434.8,
+"interest": 3944.1,
 "bond_count": 30,
 "issuers": 7
 },
