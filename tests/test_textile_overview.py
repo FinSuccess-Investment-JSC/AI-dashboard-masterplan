@@ -42,7 +42,7 @@ class TextileOverviewTests(unittest.TestCase):
         for b in ('dm-44', 'dm-45', 'dm-46', 'dm-47'):
             self.assertIn(f'data-block-id="{b}"', html)
         frame = (ROOT / 'Det-may' / 'app' / 'textile-frame.js').read_text(encoding='utf-8')
-        self.assertIn("take: ['#tov-01', '#tov-02', '#tov-03', '#tov-04']", frame)
+        self.assertIn("take: ['#tov-01', '#tov-sel', '#tov-02', '#tov-03', '#tov-04']", frame)  # #tov-sel: bộ chọn chặng 0.2 (chuẩn hóa theo Điện, 14/12/2026)
 
 
 if __name__ == '__main__':
