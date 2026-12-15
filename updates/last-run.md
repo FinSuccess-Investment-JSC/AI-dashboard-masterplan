@@ -1,23 +1,7 @@
-# Lịch cập nhật — 14/12/2026 16:37
+# Lịch cập nhật — 15/12/2026 09:17
 
-- 🧹 bỏ khỏi hàng chờ oil.vn-production
-- 🧹 bỏ khỏi hàng chờ construction.industry-financials
-- 🧹 bỏ khỏi hàng chờ power.industry-financials
-- 🧹 bỏ khỏi hàng chờ telecom.industry-financials
-- 🧹 bỏ khỏi hàng chờ oil.industry-financials
-- 🧹 bỏ khỏi hàng chờ sugar.industry-financials
-- 🧹 bỏ khỏi hàng chờ steel.industry-financials
-- 🧹 bỏ khỏi hàng chờ pharma.industry-financials
-- 🧹 bỏ khỏi hàng chờ livestock.industry-financials
-- 🧹 bỏ khỏi hàng chờ retail.industry-financials
-- 🧹 bỏ khỏi hàng chờ seafood.industry-financials
-- 🧹 bỏ khỏi hàng chờ beer.industry-financials
-- 🧹 bỏ khỏi hàng chờ dairy.industry-financials
-- 🧹 bỏ khỏi hàng chờ realestate.industry-financials
-- 🧹 bỏ khỏi hàng chờ plastic.industry-financials
-- 🧹 bỏ khỏi hàng chờ auto.industry-financials
-- 🧹 bỏ khỏi hàng chờ retail.bizmap
-- → hàng chờ [B] bank.wi.daily: lịch 14/12 07:00
+- Hàng chờ: B 28 mục (lần đầu 3, cũ nhất 39 ngày) · C,D 134 mục (lần đầu 69, cũ nhất 47 ngày)
+- → hàng chờ [B] bank.wi.daily: lịch 15/12 07:00
 - → hàng chờ [B] bank.wi.monthly: lịch 14/12 07:00
 - → hàng chờ [C] sugar.domestic: lịch 01/12 07:00
 - → hàng chờ [C] bank.policy: lịch 07/12 07:00
@@ -30,7 +14,7 @@
 - → hàng chờ [C] power.evn-reservoirs: lịch 14/12 07:00
 - → hàng chờ [C] power.overview-content: lịch 14/12 08:30
 - → hàng chờ [C] power.tariff-evn: lịch 01/12 07:00
-- → hàng chờ [C] power.market-fmp: lịch 25/11 07:00
+- → hàng chờ [C] power.market-fmp: lịch 15/12 07:00
 - → hàng chờ [C] power.policy: lịch 14/12 07:00
 - → hàng chờ [C] power.hot-topics: lịch 14/12 07:00
 - → hàng chờ [D] power.ai.cycle: đổi đáng kể: enso_oni.oni: 2.16 → 2.73; wb_energy_monthly.lng_japan: 14.25 → 16.66
@@ -44,13 +28,13 @@
 - → hàng chờ [C] textile.policy-tab: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] textile.hot-topics: lịch 14/12 07:00
 - → hàng chờ [C] port.freight: lịch 14/12 07:00
-- → hàng chờ [C] port.throughput: lịch 14/12 07:00
+- → hàng chờ [C] port.throughput: lịch 15/12 07:00
 - → hàng chờ [C] port.policy: lịch 01/12 07:00
 - → hàng chờ [C] port.projects: lịch 14/12 07:00
 - → hàng chờ [C] port.corridors: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] port.hah: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] port.hot-topics: lịch 14/12 07:00
-- → hàng chờ [C] seafood.trade: lịch 14/12 07:00
+- → hàng chờ [C] seafood.trade: lịch 15/12 07:00
 - → hàng chờ [C] seafood.group-margin: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] seafood.hot-topics: lịch 14/12 07:00
 - → hàng chờ [C] shipping.outlook: lịch 14/12 07:00
@@ -58,47 +42,39 @@
 - → hàng chờ [C] shipping.hot-topics: lịch 14/12 07:00
 - → hàng chờ [D] shipping.ai.cycle: số liệu nền đổi: hormuz, bab_el_mandeb
 - → hàng chờ [C] steel.hot-topics: lịch 14/12 07:00
+- → hàng chờ [B] steel.wi.monthly: lịch 15/12 07:00
 - → hàng chờ [C] construction.disbursement: lịch 10/12 07:00
 - → hàng chờ [C] construction.prices: lịch 14/12 07:00
 - → hàng chờ [C] construction.hot-topics: lịch 14/12 07:00
-- → hàng chờ [C] insurance.market: lịch 14/12 07:00
+- → hàng chờ [C] insurance.market: lịch 15/12 07:00
 - → hàng chờ [C] insurance.hot-topics: lịch 14/12 07:00
-- → hàng chờ [C] retail.market: lịch 14/12 07:00
+- → hàng chờ [C] retail.market: lịch 15/12 07:00
 - → hàng chờ [C] retail.hot-topics: lịch 14/12 07:00
 - → hàng chờ [C] telecom.benchmarks: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] telecom.industry-manual: lần đầu: rà soát số đang hiển thị
+- → hàng chờ [C] realestate.kcn-broker: lịch 15/12 07:00
 - → hàng chờ [C] realestate.infrastructure: lịch 01/12 07:00
 - → hàng chờ [C] pharma.market: lịch 10/12 07:00
 - → hàng chờ [C] pharma.hot-topics: lịch 14/12 07:00
-- → hàng chờ [B] realestate.wi.daily: lịch 14/12 07:00
-- → hàng chờ [B] realestate.wi.weekly: lịch 14/12 07:00
-- → hàng chờ [B] textile.wi.daily: lịch 14/12 07:00
-- → hàng chờ [B] textile.wi.weekly: lịch 14/12 07:00
-- → hàng chờ [B] port.wi.monthly: lịch 14/12 07:00
-- → hàng chờ [B] port.wi.weekly: lịch 14/12 07:00
-- → hàng chờ [B] agri.wi.monthly: lịch 14/12 07:00
-- → hàng chờ [B] agri.wi.weekly: lịch 14/12 07:00
-- → hàng chờ [B] seafood.wi.monthly: lịch 14/12 07:00
+- → hàng chờ [B] seafood.wi.monthly: lịch 15/12 07:00
 - → hàng chờ [B] seafood.wi.weekly: lịch 14/12 07:00
-- → hàng chờ [B] port.wi.valuation: lịch 14/12 07:00
-- → hàng chờ [B] agri.wi.valuation: lịch 14/12 07:00
-- → hàng chờ [B] seafood.wi.valuation: lịch 14/12 07:00
-- → hàng chờ [B] shipping.wi.daily: lịch 14/12 07:00
+- → hàng chờ [B] seafood.wi.valuation: lịch 15/12 07:00
+- → hàng chờ [B] shipping.wi.daily: lịch 15/12 07:00
 - → hàng chờ [B] shipping.wi.weekly: lịch 14/12 07:00
-- → hàng chờ [B] shipping.wi.valuation: lịch 14/12 07:00
-- → hàng chờ [B] construction.wi.monthly: lịch 14/12 07:00
+- → hàng chờ [B] shipping.wi.valuation: lịch 15/12 07:00
+- → hàng chờ [B] construction.wi.monthly: lịch 15/12 07:00
 - → hàng chờ [B] construction.wi.weekly: lịch 14/12 07:00
 - → hàng chờ [B] materials.wi.steel_brand: lần đầu: rà soát số đang hiển thị
-- → hàng chờ [B] construction.wi.valuation: lịch 14/12 07:00
+- → hàng chờ [B] construction.wi.valuation: lịch 15/12 07:00
 - → hàng chờ [B] insurance.wi.quarterly: lịch 10/12 07:00
-- → hàng chờ [B] insurance.wi.monthly: lịch 14/12 07:00
+- → hàng chờ [B] insurance.wi.monthly: lịch 15/12 07:00
 - → hàng chờ [B] insurance.wi.weekly: lịch 14/12 07:00
-- → hàng chờ [B] insurance.wi.valuation: lịch 14/12 07:00
-- → hàng chờ [B] retail.wi.monthly: lịch 14/12 07:00
+- → hàng chờ [B] insurance.wi.valuation: lịch 15/12 07:00
+- → hàng chờ [B] retail.wi.monthly: lịch 15/12 07:00
 - → hàng chờ [B] retail.wi.weekly: lịch 14/12 07:00
-- → hàng chờ [B] retail.wi.valuation: lịch 14/12 07:00
-- → hàng chờ [B] pharma.wi.monthly: lịch 14/12 07:00
-- → hàng chờ [B] pharma.wi.valuation: lịch 14/12 07:00
+- → hàng chờ [B] retail.wi.valuation: lịch 15/12 07:00
+- → hàng chờ [B] pharma.wi.monthly: lịch 15/12 07:00
+- → hàng chờ [B] pharma.wi.valuation: lịch 15/12 07:00
 - → hàng chờ [C] livestock.policy: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] livestock.hot-topics: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] livestock.nso.supply: lần đầu: rà soát số đang hiển thị
@@ -119,7 +95,6 @@
 - → hàng chờ [C] auto.hot-topics: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [B] pharma.production.monthly: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] pharma.calendar: lịch 14/12 08:30
-- → hàng chờ [B] port.wi.portwatch: lịch 14/12 07:00
 - → hàng chờ [C] port.price-margin: lịch 01/12 07:00
 - → hàng chờ [B] shipping.wi.fearnleys: lịch 14/12 07:00
 - → hàng chờ [C] shipping.derived: lịch 14/12 07:00
@@ -179,4 +154,9 @@
 - → hàng chờ [C] telecom.policy: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] aviation.domshare: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [B] steel.wi.daily: lần đầu: rà soát số đang hiển thị
-- Hàng chờ Claude: 173 mục — shipping.policy, construction.disbursement, construction.policy, insurance.market, insurance.policy, retail.market, retail.policy, pharma.market, pharma.policy, power.policy
+- Hàng chờ Claude: 162 mục — shipping.policy, construction.disbursement, construction.policy, insurance.market, insurance.policy, retail.market, retail.policy, pharma.market, pharma.policy, power.policy
+
+## Cảnh báo
+
+- 📈 Hàng chờ B: 28 mục (ngưỡng 25); mục tới hạn cũ nhất chờ 39 ngày (ngưỡng 21); 1 mục lỗi liên tiếp. Cách xử lý: thêm một giờ chạy cho routine Wi 09:00 (cùng prompt) hoặc tăng TAKE.
+- 📈 Hàng chờ C,D: 134 mục (ngưỡng 120); mục tới hạn cũ nhất chờ 47 ngày (ngưỡng 21). Cách xử lý: thêm một giờ chạy cho routine tài liệu 13:00 (cùng prompt) hoặc tăng TAKE.

@@ -1,4 +1,7 @@
-Routine tài liệu 14/12/2026 13:00 — chỉ xử lý được 2 mục D/C trong tổng 156 mục chờ.
-Đóng không sửa trang: oil.price-policy, oil.supply-news (watcher báo nhầm, chưa có văn bản/mốc mới).
-Chưa làm: power.calendar, construction.prices, insurance/retail.hot-topics, steel.policy và các mục còn lại (cần mở nguồn web từng mục).
+Lượt B 15/12: xong 11/11 mục (4 ngành: BĐS, Dệt may, Cảng biển, Nông nghiệp), hàng chờ B còn 28
+📈 Hàng chờ B: 28 mục (ngưỡng 25); mục tới hạn cũ nhất chờ 39 ngày (ngưỡng 21); 1 mục lỗi liên tiếp. Cách xử lý: thêm một giờ chạy cho routine Wi 09:00 (cùng prompt) hoặc tăng TAKE.
+📈 Hàng chờ C,D: 134 mục (ngưỡng 120); mục tới hạn cũ nhất chờ 47 ngày (ngưỡng 21). Cách xử lý: thêm giờ chạy cho routine tài liệu 13:00 hoặc tăng TAKE.
+BĐS: TPDN tới T11/2026, FDI tới 09/2026, CPI nhà ở 11/2026. Dệt may: XK tới 11/2026, giá bông/PTA tới 14/12. Cảng: vận tải biển 11/2026, BDI 14/12, portwatch 10/2026. Nông nghiệp: XK gạo 11/2026, giá heo/gạo/cà phê tới 15/12.
+Lưu ý: định giá ngành qua Wi rỗng (sector_id cũ không còn trong cây v3); port commodity 205629 báo 404.
+Test: 12 lỗi có sẵn từ trước (giống hệt trên main sạch), không do lượt này.
 Chưa kiểm giao diện bằng trình duyệt.
