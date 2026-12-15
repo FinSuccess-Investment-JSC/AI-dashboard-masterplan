@@ -1,7 +1,6 @@
-Lượt B 15/12: xong 11/11 mục (4 ngành: BĐS, Dệt may, Cảng biển, Nông nghiệp), hàng chờ B còn 28
-📈 Hàng chờ B: 28 mục (ngưỡng 25); mục tới hạn cũ nhất chờ 39 ngày (ngưỡng 21); 1 mục lỗi liên tiếp. Cách xử lý: thêm một giờ chạy cho routine Wi 09:00 (cùng prompt) hoặc tăng TAKE.
-📈 Hàng chờ C,D: 134 mục (ngưỡng 120); mục tới hạn cũ nhất chờ 47 ngày (ngưỡng 21). Cách xử lý: thêm giờ chạy cho routine tài liệu 13:00 hoặc tăng TAKE.
-BĐS: TPDN tới T11/2026, FDI tới 09/2026, CPI nhà ở 11/2026. Dệt may: XK tới 11/2026, giá bông/PTA tới 14/12. Cảng: vận tải biển 11/2026, BDI 14/12, portwatch 10/2026. Nông nghiệp: XK gạo 11/2026, giá heo/gạo/cà phê tới 15/12.
-Lưu ý: định giá ngành qua Wi rỗng (sector_id cũ không còn trong cây v3); port commodity 205629 báo 404.
-Test: 12 lỗi có sẵn từ trước (giống hệt trên main sạch), không do lượt này.
-Chưa kiểm giao diện bằng trình duyệt.
+Lượt C,D 15/12: xong 10/10, hàng chờ còn 155
+📈 Hàng chờ B: 29 mục (ngưỡng 25); mục tới hạn cũ nhất chờ 39 ngày; 1 mục lỗi liên tiếp. Thêm một giờ chạy cho routine Wi 09:00 hoặc tăng TAKE.
+📈 Hàng chờ C,D: 126 mục (ngưỡng 120); mục cũ nhất chờ 47 ngày. Thêm một giờ chạy cho routine tài liệu 13:00 hoặc tăng TAKE.
+Cập nhật: Bán lẻ BHX 10T/2026 ~52.000 tỷ (+35%); Điện ENSO NOAA 10/12 (ONI SON +2,73) + hồ thủy điện đến 14/12; Thép thêm vụ Anh CBPG thép mạ (2/12); Bank thêm TT50/2026 (LDR 95%, hiệu lực 1/12).
+Không đổi: xây dựng giá VL, bảo hiểm, đường, FMP, BĐS Q3 (thêm nguồn đối chiếu).
+Test: 11 lỗi + 1 fail có sẵn trước thay đổi (cùng số khi stash). Chưa kiểm giao diện bằng trình duyệt.

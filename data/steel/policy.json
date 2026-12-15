@@ -322,7 +322,7 @@
       "block": "th-cs-07",
       "short": "Vụ việc ở thị trường khác",
       "title": "Thị trường xuất khẩu nào đang mở thêm vụ việc với thép Việt Nam?",
-      "insight": "Năm 2026 thép Việt Nam gặp thêm vụ việc ở Mỹ (lẩn tránh tôn mạ qua Indonesia), Canada (hạn ngạch, vượt chịu 50%) và Ukraine (lẩn tránh dây thép, từ 3/11/2026); Úc chấm dứt điều tra tôn kẽm chỉ sau 4 tuần.",
+      "insight": "Năm 2026 thép Việt Nam gặp thêm vụ việc ở Mỹ (lẩn tránh tôn mạ qua Indonesia), Canada (hạn ngạch, vượt chịu 50%) và Ukraine (lẩn tránh dây thép, từ 3/11/2026) và Anh (CBPG thép mạ, từ 2/12/2026, cùng Ấn Độ, Đài Loan, Thổ Nhĩ Kỳ); Úc chấm dứt điều tra tôn kẽm chỉ sau 4 tuần.",
       "chart": {
         "title": "Vụ việc phòng vệ thương mại với thép Việt Nam ở các thị trường khác",
         "sub": "theo tháng · thanh đậm: biện pháp đang áp · thanh xanh ngọc: điều tra · thanh xám: đã chấm dứt · nét đứt: hạn kết luận ước · đường đỏ: 02/12/2026",
@@ -335,13 +335,15 @@
           {"label": "Canada · hạn ngạch thép", "sub": "vượt hạn ngạch 50%", "start": "2026-06", "end": "2027-06", "kind": "force"},
           {"label": "Canada · CBPG ống dẫn dầu", "sub": "rà soát cuối kỳ: duy trì", "start": "before", "kind": "force", "events": [{"at": "2026-10", "label": "Kết luận duy trì (RR-2025-006, 10/2026)"}]},
           {"label": "Úc · CBPG tôn kẽm", "sub": "chấm dứt 19/6/2026", "start": "2026-05", "end": "2026-06", "kind": "ended"},
-          {"label": "Ukraine · lẩn tránh dây thép", "sub": "silic-mangan", "start": "2026-11", "kind": "probe"}
+          {"label": "Ukraine · lẩn tránh dây thép", "sub": "silic-mangan", "start": "2026-11", "kind": "probe"},
+          {"label": "Anh · CBPG thép mạ", "sub": "67 mã hàng, 4 nước bị điều tra", "start": "2026-12", "kind": "probe"}
         ],
         "sources": [
           {"label": "SteelOrbis", "url": "https://www.steelorbis.com/steel-news/latest-news/us-initiates-circumvention-inquiry-on-core-from-vietnam-1444231.htm"},
           {"label": "EY", "url": "https://taxnews.ey.com/news/2026-1505-canada-extends-steel-tariff-measures-for-an-additional-year"},
           {"label": "Bộ Công Thương", "url": "https://moit.gov.vn/tin-tuc/ukraine-khoi-xuong-dieu-tra-chong-lan-tranh-bien-phap-chong-ban-pha-gia-doi-voi-mat-hang-day-thep-cua-viet-nam.html"},
-          {"label": "SMM", "url": "https://news.metal.com/en/newscontent/103967730-australia-terminates-anti-dumping-probe-on-south-korean-vietnamese-galvanised-steel-sheets"}
+          {"label": "SMM", "url": "https://news.metal.com/en/newscontent/103967730-australia-terminates-anti-dumping-probe-on-south-korean-vietnamese-galvanised-steel-sheets"},
+          {"label": "Trung tâm WTO: Anh điều tra thép mạ (09/12/2026)", "url": "https://trungtamwto.vn/chuyen-de/34159-anh-khoi-xuong-dieu-tra-chong-ban-pha-gia-mot-so-san-pham-thep-ma-tu-viet-nam"}
         ]
       },
       "impacts": [
@@ -362,6 +364,7 @@
         ["Canada · hạn ngạch", "28/6/2026–27/6/2027, chia 4 quý; vượt hạn ngạch chịu phụ thu 50%; nước có FTA: 75% lượng 2024, không có FTA: 20%; Mỹ, Mexico được miễn."],
         ["Canada · ống dẫn dầu", "Rà soát cuối kỳ RR-2025-006: duy trì thuế CBPG (10/2026)."],
         ["Úc · tôn kẽm", "Khởi xướng 22/5/2026 với tôn kẽm Việt Nam, Hàn Quốc; chấm dứt 19/6/2026, không áp thuế."],
+        ["Anh · thép mạ", "Ngày 2/12/2026 Cơ quan Phòng vệ thương mại Anh (TRA) khởi xướng điều tra chống bán phá giá thép mạ từ Ấn Độ, Đài Loan, Thổ Nhĩ Kỳ và Việt Nam (67 mã hàng thuộc nhóm 7210, 7212, 7225, 7226). Hạn đăng ký tham gia 17/12/2026; chưa có biên độ hay mức thuế; chưa nêu hạn kết luận."],
         ["Ukraine · dây thép", "Quyết định AD-615/2026/441-01 ngày 3/11/2026: điều tra lẩn tránh thuế CBPG dây thép silic-mangan Trung Quốc (áp từ 13/7/2023) qua Việt Nam; nhà xuất khẩu Việt Nam phải ký quỹ từ ngày khởi xướng."]
       ],
       "docs": [
@@ -369,7 +372,8 @@
         {"label": "EY: Canada gia hạn hạn ngạch thép", "url": "https://taxnews.ey.com/news/2026-1505-canada-extends-steel-tariff-measures-for-an-additional-year"},
         {"label": "Tạp chí Thuế Hải quan: Canada duy trì thuế ống dẫn dầu", "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/canada-tiep-tuc-ap-thue-chong-ban-pha-gia-voi-ong-thep-dan-dau-viet-nam-170609.html"},
         {"label": "SMM: Úc chấm dứt điều tra tôn kẽm", "url": "https://news.metal.com/en/newscontent/103967730-australia-terminates-anti-dumping-probe-on-south-korean-vietnamese-galvanised-steel-sheets"},
-        {"label": "Bộ Công Thương: Ukraine điều tra lẩn tránh dây thép", "url": "https://moit.gov.vn/tin-tuc/ukraine-khoi-xuong-dieu-tra-chong-lan-tranh-bien-phap-chong-ban-pha-gia-doi-voi-mat-hang-day-thep-cua-viet-nam.html"}
+        {"label": "Bộ Công Thương: Ukraine điều tra lẩn tránh dây thép", "url": "https://moit.gov.vn/tin-tuc/ukraine-khoi-xuong-dieu-tra-chong-lan-tranh-bien-phap-chong-ban-pha-gia-doi-voi-mat-hang-day-thep-cua-viet-nam.html"},
+        {"label": "Trung tâm WTO: Anh khởi xướng điều tra thép mạ từ Việt Nam", "url": "https://trungtamwto.vn/chuyen-de/34159-anh-khoi-xuong-dieu-tra-chong-ban-pha-gia-mot-so-san-pham-thep-ma-tu-viet-nam"}
       ]
     },
     {
