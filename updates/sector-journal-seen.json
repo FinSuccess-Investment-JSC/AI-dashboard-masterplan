@@ -3,14 +3,14 @@
  "Dau-khi:henry_hub": "2026-12-08",
  "Dau-khi:outlooks": "2026-12-15",
  "Thep:outlooks": "2026-12-15",
- "Van-tai-bien:bcti": "2026-12-09",
+ "Van-tai-bien:bcti": "2026-12-14",
  "Det-may:outlooks": "2026-12-15",
  "Ca-tra:pangasius": "2026-12-04",
  "Tom:shrimp50_camau": "2026-11-25",
  "Chan-nuoi:outlooks": "2026-12-15",
  "Sugar:outlooks": "2026-12-15",
- "Dien:lng_jkm": "2026-12-09",
- "Xay-dung:asphalt": "2026-12-09",
+ "Dien:lng_jkm": "2026-12-14",
+ "Xay-dung:asphalt": "2026-12-15",
  "Sua:smp": "2026-09-01",
  "Cao-su:sg_tsr20": "2026-12-09",
  "Cao-su:outlooks": "2026-12-15",
@@ -29,5 +29,7 @@
  "Duoc:import_drugs": "2026-11-01",
  "Bat-dong-san:outlooks": "2026-12-15",
  "Bat-dong-san-KCN:outlooks": "2026-12-15",
- "Vien-thong:outlooks": "2026-12-15"
+ "Vien-thong:outlooks": "2026-12-15",
+ "Det-may:psf": "2026-12-15",
+ "Chan-nuoi:hog": "2026-12-15"
 }

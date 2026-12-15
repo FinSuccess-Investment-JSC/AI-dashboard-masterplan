@@ -575,6 +575,121 @@
     }
    ],
    "found": "2026-12-12T09:10+07:00"
+  },
+  {
+   "sector": "Van-tai-bien",
+   "kind": "price",
+   "key": "bcti",
+   "label": "Baltic Clean Tanker Index",
+   "unit": "điểm",
+   "date": "2026-12-14",
+   "value": 2890.0,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 2493.0
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 2364.0
+   },
+   "chg_day_pct": 15.92,
+   "chg_5d_pct": 22.25,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/shipping-public-data.json",
+   "found": "2026-12-15T17:22+07:00"
+  },
+  {
+   "sector": "Det-may",
+   "kind": "price",
+   "key": "psf",
+   "label": "Xơ polyester PSF",
+   "unit": "CNY/tấn",
+   "date": "2026-12-15",
+   "value": 7418.0,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 7892.0
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 8280.0
+   },
+   "chg_day_pct": -6.01,
+   "chg_5d_pct": -10.41,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/textile-public-data.json",
+   "found": "2026-12-15T17:22+07:00"
+  },
+  {
+   "sector": "Chan-nuoi",
+   "kind": "price",
+   "key": "hog",
+   "label": "Heo hơi toàn quốc",
+   "unit": "nghìn VND/kg",
+   "date": "2026-12-15",
+   "value": 50.33333,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 54.33334
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 56.66666
+   },
+   "chg_day_pct": -7.36,
+   "chg_5d_pct": -11.18,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/agri-public-data.json",
+   "found": "2026-12-15T17:22+07:00"
+  },
+  {
+   "sector": "Dien",
+   "kind": "price",
+   "key": "lng_jkm",
+   "label": "LNG JKM",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-14",
+   "value": 21.398,
+   "prev": {
+    "date": "2026-12-11",
+    "value": 22.881
+   },
+   "week_ago": {
+    "date": "2026-12-07",
+    "value": 23.096
+   },
+   "chg_day_pct": -6.48,
+   "chg_5d_pct": -7.35,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/daily-data.js",
+   "found": "2026-12-15T17:22+07:00"
+  },
+  {
+   "sector": "Xay-dung",
+   "kind": "price",
+   "key": "asphalt",
+   "label": "Nhựa đường SHFE",
+   "unit": "CNY/tấn",
+   "date": "2026-12-15",
+   "value": 3956,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 4330
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 5091
+   },
+   "chg_day_pct": -8.64,
+   "chg_5d_pct": -22.29,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/construction-public-data.json",
+   "found": "2026-12-15T17:22+07:00"
   }
  ]
 }
