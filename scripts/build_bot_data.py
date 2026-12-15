@@ -124,7 +124,10 @@ def build():
     for a in order:
         for src in raw[a].get('sources', []):
             sid = src.get('id')
-            if sid:
+            if sid and a == 'capital':
+                if not src.get('ref_only'):
+                    sources[sid] = {k: src.get(k) for k in ('url', 'title', 'publisher', 'publication_date', 'type', 'access_log')}
+            elif sid:
                 sources[f'{a}:{sid}'] = {k: src.get(k) for k in ('url', 'title', 'publisher', 'publication_date', 'type')}
 
     def src_key(a, rec, field):
@@ -382,10 +385,74 @@ def build():
         if not p.get('name'):
             report['warnings'].append(f'{p["id"]}: thiếu tên dự án')
             p['name'] = p['id']
-    out = {'updated': '2026-12-03', 'companyOrder': order_t, 'companies': companies, 'sources': sources, 'projects': plist,
+
+    # ---- cơ cấu vốn bổ sung (capital.json): lớp D.cap, không thay fin/ops cũ ----
+    cap_raw = raw.get('capital') or {}
+    CAPMAP = [('total', 'total_funding_bn'), ('state', 'state_capital_bn'), ('equity', 'equity_funding_bn'), ('bcc', 'bcc_funding_bn'), ('other', 'other_funding_bn'),
+              ('debtOther', 'debt_and_other_combined_bn'), ('investor', 'investor_funding_total_bn'), ('limit', 'committed_credit_limit_bn'), ('paidEq', 'paid_in_equity_bn'),
+              ('eqTarget', 'equity_target_as_reported_bn'), ('totalRef', 'total_reference_bn'), ('outBank', 'outstanding_bank_debt_bn'), ('outBcc', 'outstanding_bcc_bn'),
+              ('outBonds', 'outstanding_bonds_bn'), ('charter', 'paid_in_charter_capital_spv_bn'), ('est', 'estimated_outstanding_bcc_bn'), ('round', 'rounding_difference_bn')]
+    STACKMAP = {'state_capital_bn': 'state', 'equity_funding_bn': 'equity', 'planned_debt_bn': 'debt', 'debt_funding_bn': 'debt', 'bcc_funding_bn': 'bcc', 'other_funding_bn': 'other',
+                'debt_and_other_combined_bn': 'debtOther', 'investor_funding_total_bn': 'investor'}
+    cap = []
+    for r in cap_raw.get('records', []):
+        pid = s(r.get('project_id'))
+        if pid not in projects:
+            report['warnings'].append(f"cap {r.get('record_id')}: dự án {pid} không có -> bỏ")
+            continue
+        c = {'id': r.get('record_id'), 'p': pid, 'kind': r.get('record_kind'), 'use': r.get('default_use'), 'version': r.get('version_status'), 'period': r.get('period'),
+             'periodLabel': r.get('period_label') or r.get('equity_period_label'), 'planDate': r.get('plan_version_date'), 'disclosed': r.get('disclosure_date'), 'dataType': r.get('data_type'),
+             'basis': r.get('basis'), 'entity': r.get('project_entity'), 'scope': r.get('financing_scope'), 'status': r.get('capital_breakdown_status'), 'state_': None}
+        c.pop('state_')
+        for k, key in CAPMAP:
+            c[k] = r.get(key)
+        pd_ = r.get('planned_debt_bn')
+        c['debt'] = pd_ if pd_ is not None else r.get('debt_funding_bn')
+        c['stack'] = [STACKMAP[x] for x in (r.get('stack_fields') or []) if x in STACKMAP]
+        for x in (r.get('stack_fields') or []):
+            if x not in STACKMAP:
+                report['warnings'].append(f"cap {c['id']}: stack_fields {x!r} không nhận diện -> bỏ")
+        c['totalQual'] = r.get('total_qualifier')
+        c['creditDate'] = r.get('credit_contract_date')
+        c['lenders'] = r.get('lenders')
+        c['stateParts'] = [{'component': x.get('component'), 'value': x.get('value'), 'use': x.get('use')} for x in r['state_components_bn']] if r.get('state_components_bn') else None
+        c['src'] = [x for x in (r.get('source_ids') or []) if x in sources]
+        for x in (r.get('source_ids') or []):
+            if x not in sources:
+                report['warnings'].append(f"cap {c['id']}: nguồn {x} không có trong D.sources (ref_only/thiếu)")
+        c['loc'] = r.get('source_locator')
+        c['verify'] = r.get('verification_status')
+        c['note'] = r.get('notes')
+        cap.append(c)
+    dc = cap_raw.get('deoca_capex')
+    capex = (dict(dc, p=dc.get('project_id')) if isinstance(dc, dict) else dc)
+    updates = [dict(u, p=u.get('project_id')) for u in cap_raw.get('project_updates', [])]
+    for u in updates:
+        p = projects.get(u['p'])
+        if not p:
+            report['warnings'].append(f"cap update {u.get('update_id')}: dự án {u['p']} không có")
+            continue
+        if u.get('update_id') == 'P01':
+            p['status'] = u.get('project_status') or p.get('status')
+            p['m']['status'] = {'src': u.get('source_id') if u.get('source_id') in sources else None, 'doc': 'Trang dự án CII: ' + str(u.get('status_from_source')), 'page': u.get('source_page'), 'date': u.get('construction_start_actual'), 'pub': None, 'def': u.get('notes'), 'status': 'primary_verified'}
+            if p.get('km') is None and u.get('length_km') is not None:
+                p['km'] = u['length_km']
+            if u['p'] in pipe:
+                pipe[u['p']]['status'] = 'under_construction'
+                pipe[u['p']]['note'] = 'Khởi công 29/08/2026 (thực tế); khai thác đầu 2029 là dự kiến, không lấy khởi công làm ngày bắt đầu thu phí.'
+        elif u.get('update_id') == 'P02':
+            if u.get('total') is not None:
+                p['inv'] = u['total']
+            if u.get('length_km') is not None:
+                p['km'] = u['length_km']
+            p['invNote'] = 'Chỉ phần cầu 1,599 km, không gồm đường dẫn NSNN'
+        elif u.get('update_id') == 'P03':
+            p.setdefault('invVersions', []).append({'date': u.get('contract_date') or u.get('data_period'), 'total': u.get('total'), 'src': u.get('source_id'), 'note': u.get('notes')})
+    out = {'updated': '2026-12-15', 'companyOrder': order_t, 'companies': companies, 'sources': sources, 'projects': plist,
            'stations': list(stations.values()), 'stationName': {k: v['name'] for k, v in stations.items()},
            'ops': [{k: v for k, v in r.items() if k != 'agent'} for r in ops.values()], 'fin': [{k: v for k, v in r.items() if k != 'agent'} for r in fin.values()],
-           'sched': sched, 'pipe': list(pipe.values()), 'geo': geo, 'gantt': gantt}
+           'sched': sched, 'pipe': list(pipe.values()), 'geo': geo, 'gantt': gantt,
+           'cap': cap, 'capex': capex, 'capGaps': cap_raw.get('gaps', []), 'charterNote': cap_raw.get('spv_charter_note'), 'updates': updates}
     for p in plist:
         for o in p['owners']:
             o.pop('agent', None)

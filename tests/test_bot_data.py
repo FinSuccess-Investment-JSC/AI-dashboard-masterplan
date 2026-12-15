@@ -96,6 +96,38 @@ class BotDataTest(unittest.TestCase):
                 if m.get('src'):
                     self.assertIn(m['src'], self.d['sources'])
 
+    def test_cap_layer(self):
+        cap = self.d['cap']
+        self.assertEqual(len(cap), 34)
+        by = {c['id']: c for c in cap}
+        self.assertEqual(len(by), 34)
+        self.assertEqual(by['V34']['kind'], 'issuer_estimate')
+        self.assertEqual(by['V01']['stack'], ['state', 'investor'])
+        self.assertIsNone(by['V01']['equity'])
+        valid = {'state', 'equity', 'debt', 'bcc', 'other', 'debtOther', 'investor'}
+        raw = {r['record_id']: r for r in json.loads((ROOT / 'data' / 'bot' / 'sources' / 'capital.json').read_text(encoding='utf-8'))['records']}
+        for c in cap:
+            self.assertIn(c['p'], self.pids, c['id'])
+            self.assertTrue(set(c['stack']) <= valid, c['id'])
+            for s in c['src']:
+                self.assertIn(s, self.d['sources'], c['id'])
+            r = raw[c['id']]
+            for k, key in (('total', 'total_funding_bn'), ('state', 'state_capital_bn'), ('equity', 'equity_funding_bn'), ('investor', 'investor_funding_total_bn'), ('limit', 'committed_credit_limit_bn'), ('est', 'estimated_outstanding_bcc_bn')):
+                self.assertEqual(c[k], r.get(key), f'{c["id"]}.{k}')  # null giữ null, không 0
+        self.assertTrue(self.d['capGaps'] and self.d['charterNote'] and self.d['capex'].get('p') and len(self.d['updates']) == 3)
+
+    def test_cap_project_updates(self):
+        pr = {p['id']: p for p in self.d['projects']}
+        self.assertEqual(pr['bot-quoc-lo-13']['status'], 'under_construction')
+        self.assertEqual(pr['bot-quoc-lo-13']['km'], 5.9)
+        self.assertEqual(pr['cau-co-chien']['inv'], 1207.968)
+        self.assertTrue(pr['cau-co-chien'].get('invNote'))
+        self.assertEqual(pr['mo-rong-hcm-trung-luong-my-thuan']['invVersions'][0]['total'], 36172.41)
+        g = next(x for x in self.d['gantt'] if x['p'] == 'bot-quoc-lo-13')
+        self.assertEqual(g['build']['start'], '2026-08-29')
+        self.assertTrue(g['build']['start_actual'])
+        self.assertEqual(self.d['updated'], '2026-12-15')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -19,20 +19,96 @@ XdBot.register('fin', 30, X => {
   const cDscr = card('DSCR từng dự án'); cDscr.classList.add('xb-half');
   const row6 = el('div', 'xb-two'); row6.append(cDebt, cSched, cDscr);
   s6.append(cCap, row6);
-  let capMode = 'abs';
+  let capMode = 'abs', capLayer = 'cur';
   const SEG = [['state', 'Vốn nhà nước', '#c9902c'], ['equity', 'Vốn chủ sở hữu nhà đầu tư', '#1D2678'], ['debtOther', 'Vốn vay và vốn khác', '#2a9fa3'], ['unclass', 'Vốn BOT chưa tách chi tiết', '#8f7bb5']];
+  const CAPSEG = {state: ['Vốn nhà nước', '#c9902c'], equity: ['Vốn chủ sở hữu (CSH)', '#1D2678'], debt: ['Vay theo phương án / vay', '#2a9fa3'], bcc: ['Vốn BCC', '#d0684a'], other: ['Vốn khác', '#7aa86a'], debtOther: ['Vay/vốn khác gộp', '#5b7f9e'], investor: ['Vốn nhà đầu tư/BOT – chưa xác minh tách CSH/vay theo phương án này', '#8f7bb5']};
+  const LAYERS = [['cur', 'Phương án hiện hành'], ['his', 'Phương án lịch sử'], ['real', 'Vốn đã thực hiện']];
+  const caps = () => D.cap || [];
+  const srcTxt = r => (r.src || []).map(id => id + (D.sources && D.sources[id] && D.sources[id].title ? ' – ' + D.sources[id].title : '')).join('; ');
+  const recRows = r => [['Mã nguồn / tiêu đề', srcTxt(r)], ['Trang/mục', r.loc], ['Ngày công bố', r.disclosed], ['Kỳ', r.periodLabel || r.period || r.planDate], ['Mức kiểm chứng', r.verify], ['Bản ghi', r.id]];
+  const isHis = r => (r.kind === 'financial_plan' || r.kind === 'audit_reported_funding_snapshot') && String(r.use || '').startsWith('historical');
+  function capRows() {
+    const ids = scope().map(p => p.id), pn = id => (P.get(id) || {}).name || id, out = [];
+    if (capLayer === 'cur') {
+      scope().forEach(p => {
+        const r = caps().find(c => c.p === p.id && c.kind === 'financial_plan' && c.use === 'current_disclosed_plan');
+        if (r) out.push({pid: p.id, name: p.name, total: fin(r.total) ? r.total : null, stack: r.stack || [], v: r, rec: r, extra: [['Lớp dữ liệu', 'Phương án hiện hành']]});
+        else { const f = latestFin(p.id); if (f && fin(f.total) && SEG.some(([k]) => fin(f[k]))) out.push({pid: p.id, name: p.name, total: f.total, stack: SEG.filter(([k]) => fin(f[k])).map(([k]) => k), v: f, legacy: true, extra: [['Lớp dữ liệu', 'Dữ liệu nền 03/12/2026'], ['Ngày báo cáo', f.date]]}); }
+      });
+    } else caps().filter(r => ids.includes(r.p) && (capLayer === 'his' ? isHis(r) : r.kind === 'realized_funding_inputs')).forEach(r => {
+      const lab = capLayer === 'his' ? [r.periodLabel || r.period || r.planDate, /pháp nhân cũ|legacy/i.test(r.entity || '') || r.id === 'V08' ? 'pháp nhân cũ' : '', r.id === 'V16' ? 'gồm QL91B' : ''].filter(Boolean).join(' · ') : (r.periodLabel || r.period || '');
+      out.push({pid: r.p, name: pn(r.p) + (lab ? ' (' + lab + ')' : ''), total: fin(r.total) ? r.total : null, stack: r.stack || [], v: r, rec: r, extra: [['Lớp dữ liệu', capLayer === 'his' ? 'Phương án lịch sử' : 'DN mô tả là thực tế, đầu vào dự phóng; không phải BCTC kiểm toán']]});
+    });
+    return out;
+  }
+  const hasCapLayer = k => { const s = capLayer; capLayer = k; const n = capRows().length; capLayer = s; return n; };
   function drawCap() {
-    const L = scope().map(p => ({p, f: latestFin(p.id)})).filter(x => x.f && fin(x.f.total) && SEG.some(([k]) => fin(x.f[k]))), b = body(cCap);
-    if (!L.length) { cCap.hidden = true; return; } cCap.hidden = false;
-    const bar = el('div', 'xb-bar2'); bar.append(segBar([['abs', 'Giá trị tuyệt đối'], ['pct', 'Cơ cấu 100%']], capMode, k => { capMode = k; drawCap(); }, 'Hiển thị')); b.append(bar);
-    setSub(cCap, `Tỷ đồng, theo công bố tại ngày báo cáo gần nhất của từng dự án · ${L.length}/${scope().length} dự án có số`);
-    const max = Math.max(...L.map(x => x.f.total));
-    b.insertAdjacentHTML('beforeend', `<div class="xb-hb xb-stk">${L.sort((a, c) => c.f.total - a.f.total).map(({p, f}) => { const known = SEG.reduce((s, [k]) => s + (fin(f[k]) ? f[k] : 0), 0), rest = f.total - known; const den = capMode === 'pct' ? f.total : max;
-      const seg = SEG.filter(([k]) => fin(f[k])).map(([k, t, c]) => `<i style="width:${(f[k] / den * 100).toFixed(2)}%;background:${c}" data-xbtip="${esc(`<b>${esc(p.name)}</b>${tipRows([[t, nf(f[k], 0) + ' tỷ đồng (' + nf(f[k] / f.total * 100, 1) + '% tổng mức)'], ['Tổng mức đầu tư', nf(f.total, 0) + ' tỷ đồng'], ['Ngày báo cáo', f.date]])}`)}"></i>`).join('') + (rest > 0.5 ? `<i class="xb-rest" style="width:${(rest / den * 100).toFixed(2)}%" data-xbtip="${esc(`<b>${esc(p.name)}</b><span>Phần chưa phân loại chi tiết trong nguồn: ${nf(rest, 0)} tỷ đồng (${nf(rest / f.total * 100, 1)}% tổng mức)</span>`)}"></i>` : '');
-      return `<div class="xb-hb-r" data-pid="${esc(p.id)}" tabindex="0" role="button"><span class="xb-hb-l">${esc(p.name)}</span><span class="xb-hb-t">${seg}</span><span class="xb-hb-v">${nf(f.total, 0)}</span></div>`; }).join('')}</div>
-      <div class="xb-leg">${SEG.map(([, t, c]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}<span><i class="xb-restsw"></i>Chưa phân loại chi tiết trong nguồn</span></div>`);
+    const b = body(cCap), anyL = LAYERS.some(([k]) => hasCapLayer(k));
+    if (!anyL) { cCap.hidden = true; return; } cCap.hidden = false;
+    const bar = el('div', 'xb-bar2'); bar.append(segBar(LAYERS, capLayer, k => { capLayer = k; drawCap(); }, 'Lớp dữ liệu'), segBar([['abs', 'Giá trị tuyệt đối'], ['pct', 'Cơ cấu 100%']], capMode, k => { capMode = k; drawCap(); }, 'Hiển thị')); b.append(bar);
+    let L = capRows();
+    const nullTot = L.filter(r => r.total == null);
+    if (capMode === 'pct') L = L.filter(r => r.total != null);
+    const sumOf = r => r.stack.reduce((s, k) => s + (fin(r.v[k]) ? r.v[k] : 0), 0), wOf = r => r.total != null ? r.total : sumOf(r);
+    setSub(cCap, `Tỷ đồng · ${capLayer === 'cur' ? 'phương án hiện hành của từng dự án; dự án chưa có bản ghi phương án dùng dữ liệu nền 03/12/2026' : capLayer === 'his' ? 'mỗi phiên bản/kỳ công bố một hàng, không cộng chéo với phương án hiện hành' : 'vốn đã thực hiện do doanh nghiệp mô tả; không phải BCTC kiểm toán'} · ${L.length} hàng`);
+    if (!L.length) { b.append(emptyNote(capMode === 'pct' ? 'Các bản ghi trong lớp này không nêu tổng mức, không vẽ cơ cấu 100%.' : 'Chưa có dữ liệu ở lớp này cho bộ lọc hiện tại.')); }
+    else {
+      const max = Math.max(...L.map(wOf)), used = new Set();
+      b.insertAdjacentHTML('beforeend', `<div class="xb-hb xb-stk">${L.sort((a, c) => wOf(c) - wOf(a)).map(r => {
+        const den = capMode === 'pct' ? r.total : max, rest = r.total != null ? r.total - sumOf(r) : 0;
+        const head = `<b>${esc(r.name)}</b>`, tot = r.total != null ? nf(r.total, 0) + ' tỷ đồng' : 'nguồn không nêu tổng';
+        const tail = r.rec ? tipRows(recRows(r.rec)) : tipRows([['Nguồn', 'dữ liệu nền 03/12/2026 (bản ghi fin cũ)']]);
+        const seg = r.stack.filter(k => fin(r.v[k])).map(k => { const m = CAPSEG[k] || (SEG.find(s => s[0] === k) ? SEG.find(s => s[0] === k).slice(1) : [k, '#999']); used.add(k);
+          return `<i style="width:${(r.v[k] / den * 100).toFixed(2)}%;background:${m[1]}" data-xbtip="${esc(head + tipRows([[m[0], nf(r.v[k], 1) + ' tỷ đồng' + (r.total != null ? ' (' + nf(r.v[k] / r.total * 100, 1) + '% tổng)' : '')], ['Tổng mức đầu tư', tot], ...r.extra]) + tail)}"></i>`; }).join('')
+          + (rest > 0.5 ? `<i class="xb-rest" style="width:${(rest / den * 100).toFixed(2)}%" data-xbtip="${esc(head + `<span>Phần chưa phân loại chi tiết trong nguồn: ${nf(rest, 0)} tỷ đồng (${nf(rest / r.total * 100, 1)}% tổng mức)</span>` + tail)}"></i>` : '');
+        const note = r.total != null && rest < -0.005 ? ' title="Tổng các cấu phần vượt tổng mức do làm tròn trong nguồn, không vẽ phần âm"' : '';
+        return `<div class="xb-hb-r" data-pid="${esc(r.pid)}" tabindex="0" role="button"${note}><span class="xb-hb-l">${esc(r.name)}</span><span class="xb-hb-t">${seg}</span><span class="xb-hb-v">${r.total != null ? nf(r.total, 0) : '—'}</span></div>`; }).join('')}</div>
+        <div class="xb-leg">${[...used].map(k => { const m = CAPSEG[k] || (SEG.find(s => s[0] === k) ? SEG.find(s => s[0] === k).slice(1) : [k, '#999']); return `<span><i style="background:${m[1]}"></i>${esc(m[0])}</span>`; }).join('')}<span><i class="xb-restsw"></i>Chưa phân loại chi tiết trong nguồn</span></div>`);
+      b.querySelector('.xb-hb').addEventListener('click', e => { const r = e.target.closest('[data-pid]'); if (r) X.openPanel(r.dataset.pid, 'cap'); });
+    }
+    const extra = [];
+    if (capMode === 'pct' && nullTot.length) extra.push('Không vẽ cơ cấu 100% cho: ' + nullTot.map(r => r.name).join(', ') + ' (nguồn không nêu tổng).');
+    if (capLayer === 'real') extra.push('Doanh nghiệp mô tả là thực tế, là đầu vào dự phóng; không phải BCTC kiểm toán.');
+    caption(b, esc('Dấu "—" trong nguồn là chưa công bố riêng, không phải bằng 0. Các lớp dữ liệu tách riêng, không cộng chéo và không so tỷ trọng khác mẫu số. Phần chưa phân loại là chênh lệch giữa tổng mức và các cấu phần đã công bố; số nguồn không bị điều chỉnh để khớp tổng. ' + extra.join(' ')));
+  }
+
+  /* ===== bảng bổ sung: hạn mức, số dư tài trợ, vốn điều lệ SPV, khoảng trống ===== */
+  const cFac = card('Hạn mức tín dụng và vốn đã góp (không phải dư nợ)'); cFac.classList.add('xb-wide');
+  const cBal = card('Số dư các khoản tài trợ tại 31/12/2025'); cBal.classList.add('xb-wide');
+  const cChr = card('Vốn điều lệ thực góp của doanh nghiệp dự án HHV (30/09/2026)'); cChr.classList.add('xb-wide');
+  const cGap = card('Khoảng trống dữ liệu'); cGap.classList.add('xb-wide');
+  s6.append(cFac, cBal, cChr, cGap);
+  const pname = id => (P.get(id) || {}).name || id;
+  const isNum = c => /^(hơn )?-?[\d.,]+$|^—$/.test(String(c).trim());
+  const tbl = (head, rows) => { const numCol = head.map((_, i) => i > 0 && rows.length && rows.every(r => isNum(r[i]))); return `<div class="xb-cap-wrap"><table class="xb-cap-tbl"><thead><tr>${head.map((h, i) => `<th${numCol[i] ? ' class="num"' : ''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${numCol[i] ? ' class="num"' : ''}>${typeof c === 'string' && c.startsWith('<') ? c : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
+  const bn = v => fin(v) ? nf(v, 1) : '—';
+  const srcCell = r => `<span data-xbtip="${esc(`<b>${esc(pname(r.p))}</b>` + tipRows(recRows(r)))}">${esc((r.src || []).join(', ') || '—')}</span>`;
+  const inScope = kind => { const ids = scope().map(p => p.id); return caps().filter(r => r.kind === kind && ids.includes(r.p)); };
+  function drawFac() {
+    const R = inScope('credit_facility'); if (!R.length) { cFac.hidden = true; return; } cFac.hidden = false; const b = body(cFac);
+    setSub(cFac, 'Tỷ đồng · hạn mức/hợp đồng tín dụng tại ngày công bố; không phải dư nợ');
+    b.insertAdjacentHTML('beforeend', tbl(['Dự án', 'Ngày HĐ/công bố', 'TMĐT tham chiếu cùng nguồn', 'Hạn mức', 'Vốn đã góp', 'Ngân hàng', 'Nguồn'],
+      R.map(r => [pname(r.p), r.creditDate || r.disclosed || '—', fin(r.totalRef) ? (r.totalQual === 'more_than' ? 'hơn ' : '') + nf(r.totalRef, 1) : '—', bn(r.limit), bn(r.paidEq), Array.isArray(r.lenders) ? r.lenders.join(', ') : (r.lenders || '—'), srcCell(r)])));
+    caption(b, esc('Dữ liệu lịch sử theo ngày hợp đồng/công bố, không xác nhận khoản nợ còn đến 2026. Không lấy tổng mức đầu tư trừ hạn mức để suy ra vốn chủ sở hữu hay dư nợ.'));
+  }
+  function drawBal() {
+    const R = inScope('debt_balance'); if (!R.length) { cBal.hidden = true; return; } cBal.hidden = false; const b = body(cBal);
+    setSub(cBal, 'Tỷ đồng · số dư tại 31/12/2025, từng khoản tài trợ một cột, không có cột tổng');
+    b.insertAdjacentHTML('beforeend', tbl(['Dự án', 'Vay ngân hàng', 'BCC', 'Trái phiếu', 'Nguồn'], R.map(r => [pname(r.p), bn(r.outBank), bn(r.outBcc), bn(r.outBonds), srcCell(r)])));
+    const est = caps().find(r => r.kind === 'issuer_estimate' && scope().some(p => p.id === r.p));
+    caption(b, esc('BCC và trái phiếu là tài trợ nội bộ trong nhóm CII. ' + (est && fin(est.est) ? `Ước tính BCC Ninh Thuận ${nf(est.est, 3)} tỷ đồng là ước tính của doanh nghiệp, không thuộc số thực tế ở bảng trên.` : '')));
+  }
+  function drawChr() {
+    const R = inScope('spv_paid_charter_capital').filter(r => fin(r.charter)); if (!R.length) { cChr.hidden = true; return; } cChr.hidden = false; const b = body(cChr);
+    setSub(cChr, 'Tỷ đồng · vốn điều lệ thực góp, không phải vốn chủ sở hữu theo phương án tài chính');
+    const max = Math.max(...R.map(r => r.charter));
+    b.insertAdjacentHTML('beforeend', `<div class="xb-hb">${R.sort((a, c) => c.charter - a.charter).map(r => `<div class="xb-hb-r" data-pid="${esc(r.p)}" tabindex="0" role="button"><span class="xb-hb-l">${esc(pname(r.p))}</span><span class="xb-hb-t"><i style="width:${(r.charter / max * 100).toFixed(2)}%;background:#1D2678" data-xbtip="${esc(`<b>${esc(pname(r.p))}</b>` + tipRows([['Vốn điều lệ thực góp', nf(r.charter, 1) + ' tỷ đồng'], ...recRows(r)]))}"></i></span><span class="xb-hb-v">${nf(r.charter, 1)}</span></div>`).join('')}</div>`);
     b.querySelector('.xb-hb').addEventListener('click', e => { const r = e.target.closest('[data-pid]'); if (r) X.openPanel(r.dataset.pid, 'cap'); });
-    caption(b, 'Dấu "—" trong nguồn là chưa công bố riêng, không phải bằng 0. Phần chưa phân loại là chênh lệch giữa tổng mức đầu tư và các cấu phần đã công bố; số nguồn không bị điều chỉnh để khớp tổng.');
+    caption(b, esc(D.charterNote || 'Vốn điều lệ SPV khác vốn chủ sở hữu theo phương án tài chính của dự án.'));
+  }
+  function drawGap() {
+    const G = D.capGaps || []; if (!G.length) { cGap.hidden = true; return; } cGap.hidden = false; const b = body(cGap);
+    b.insertAdjacentHTML('beforeend', `<details class="xb-note"><summary>${G.length} khoảng trống dữ liệu về cơ cấu vốn</summary><div><ul class="xb-cap-gaps">${G.map(g => typeof g === 'string' ? `<li>${esc(g)}</li>` : `<li><b>${esc(g.scope || '')}</b>: ${esc(g.status || '')}${g.action ? ` · <span class="xb-na">${esc(g.action)}</span>` : ''}</li>`).join('')}</ul></div></details>`);
   }
   function drawDebt() {
     const L = scope(), b = body(cDebt), dates = [...new Set(D.fin.filter(f => L.some(p => p.id === f.p) && fin(f.out)).map(f => f.date))].sort();
@@ -107,7 +183,7 @@ XdBot.register('fin', 30, X => {
     b.querySelector('svg').addEventListener('keydown', e => { if (e.key === 'Enter') { const g = e.target.closest('[data-pid]'); if (g) X.openPanel(g.dataset.pid, 'overview'); } });
     caption(b, 'Mốc ngày theo kế hoạch và công bố của doanh nghiệp, chỉ có năm thì không tự thêm ngày, tháng. Thời hạn khai thác là kế hoạch, không phải doanh thu hay hiệu quả đầu tư dự báo. Nguồn từng dự án ở chú giải khi rê chuột.');
   }
-  const all = () => { drawCap(); drawDebt(); drawSched(); drawDscr(); drawGantt(); s6.hidden = [cCap, cDebt, cSched, cDscr].every(c => c.hidden); s7.hidden = cGantt.hidden; };
+  const all = () => { drawCap(); drawFac(); drawBal(); drawChr(); drawGap(); drawDebt(); drawSched(); drawDscr(); drawGantt(); s6.hidden = [cCap, cFac, cBal, cChr, cGap, cDebt, cSched, cDscr].every(c => c.hidden); s7.hidden = cGantt.hidden; };
   onChange(all); all();
   holder.append(s6, s7);
   return holder;

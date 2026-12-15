@@ -62,15 +62,15 @@
   {
    "p": "bot-quoc-lo-13",
    "build": {
-    "start": null,
+    "start": "2026-08-29",
     "end": "2028",
-    "start_actual": false
+    "start_actual": true
    },
    "op": {
     "start": "2029",
     "end": null
    },
-   "source": "CII: Liên danh CII là nhà đầu tư Quốc lộ 13 (báo chí 08/2026); hoàn thành 2028 và thu phí 2029 là kế hoạch, thời hạn thu phí chưa công bố",
+   "source": "CII: Liên danh CII là nhà đầu tư Quốc lộ 13 (báo chí 08/2026); hoàn thành 2028 và thu phí 2029 là kế hoạch, thời hạn thu phí chưa công bố; khởi công 29/08/2026 theo trang dự án CII (cii:add_ql13_project), khai thác đầu 2029 là dự kiến",
    "status": "management_guidance"
   }
  ]
