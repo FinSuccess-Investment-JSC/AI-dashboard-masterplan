@@ -163,7 +163,19 @@ function panelOps(p) {
 /* ---- Cơ cấu vốn bổ sung 15/12/2026 (D.cap, D.capex, D.updates): hiển thị từng bản ghi, không cộng chéo giữa các lớp ---- */
 const dmy = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s ?? '')); return m ? `${m[3]}/${m[2]}/${m[1]}` : (s ? String(s) : ''); };
 const bn = v => fin(v) ? nf(v, v % 1 ? 2 : 0) + ' tỷ đồng' : '—';
-const VERIFY = {primary_html_verified: 'nguồn sơ cấp, đã đối chiếu trang', verified_government_index_and_pdf_reproduction_visual: 'đã đối chiếu chỉ mục chính phủ và bản PDF'};
+const VERIFY = {
+  primary_html_verified: 'nguồn sơ cấp, đã đối chiếu trang',
+  verified_government_index_and_pdf_reproduction_visual: 'đã đối chiếu chỉ mục chính phủ và bản PDF',
+  verified_original_pdf_visual: 'đã xem bản PDF gốc',
+  primary_pdf_visually_verified: 'nguồn sơ cấp, đã xem bản PDF',
+  'primary_indexed_text_crosschecked_full_secondary; primary_pdf_open_unavailable': 'đối chiếu bản chỉ mục nguồn sơ cấp với nguồn thứ cấp đầy đủ; chưa mở được PDF gốc',
+  'full_text; government_institute_republication_of_transport_press': 'toàn văn; viện nghiên cứu nhà nước đăng lại từ báo ngành giao thông',
+  full_primary_pdf_text: 'toàn văn PDF nguồn sơ cấp',
+  'full_text; government_institute_republication_of_investment_press': 'toàn văn; viện nghiên cứu nhà nước đăng lại từ báo đầu tư',
+  verified_full_text_corroborated_by_official_index: 'toàn văn, khớp chỉ mục chính thức',
+  verified_full_text: 'đã đọc toàn văn',
+  verified_full_html: 'đã đọc toàn văn trang'
+};
 const verifyTxt = v => v ? (VERIFY[v] || String(v).replace(/_/g, ' ')) : '';
 function srcRefs(ids, loc, extra) {
   const links = (ids || []).map(k => { const s = D.sources && D.sources[k]; if (!s) return esc(k); const t = esc(s.title || k); return s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${t}</a>` : t; });
@@ -171,7 +183,7 @@ function srcRefs(ids, loc, extra) {
   const parts = [links.join('; '), loc ? 'trang/mục: ' + esc(loc) : '', ...((extra && extra.parts) || [])];
   if (extra && extra.pub) parts.push('công bố ' + esc(dmy(extra.pub)));
   else if (pubs.length) parts.push('công bố ' + pubs.map(x => esc(dmy(x))).join(', '));
-  if (extra && extra.period) parts.push('kỳ ' + esc(extra.period));
+  if (extra && extra.period) parts.push('kỳ ' + esc(String(extra.period).replace(/^before_/, 'trước ').replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3/$2/$1')));
   if (extra && extra.verify) parts.push('kiểm chứng: ' + esc(verifyTxt(extra.verify)));
   return `<p class="xb-cp-src">Nguồn: ${parts.filter(Boolean).join(' · ')}</p>`;
 }
@@ -203,14 +215,22 @@ function capRecord(r) {
   const show = rows.filter((x, i) => r.kind === 'financial_plan' ? i < 8 : i >= 8 || i === 0 && fin(x[1])).filter(x => fin(x[1]) || (r.kind === 'financial_plan' && x[0].startsWith('Vốn nhà đầu tư')));
   const nullRows = r.kind === 'financial_plan' ? rows.slice(0, 8).filter(x => !fin(x[1]) && /chủ sở hữu|Vốn vay$|Vốn nhà nước/.test(x[0])) : [];
   const dl = [...show, ...nullRows].map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${bn(v)}</dd></div>`).join('');
-  const meta = [r.entity ? 'Pháp nhân: ' + r.entity : '', r.scope ? 'Phạm vi: ' + r.scope : '', r.status ? 'Tình trạng tách vốn: ' + String(r.status).replace(/_/g, ' ') : '', r.lenders ? 'Bên cho vay: ' + (Array.isArray(r.lenders) ? r.lenders.join(', ') : r.lenders) : '', r.creditDate ? 'Ngày hạn mức: ' + dmy(r.creditDate) : '', r.totalQual ? 'Ghi chú tổng: ' + r.totalQual : ''].filter(Boolean);
+  const meta = [r.entity ? 'Pháp nhân: ' + r.entity : '', r.scope ? 'Phạm vi: ' + r.scope : '', r.status ? 'Đối chiếu số: ' + (CAP_STATUS[r.status] || String(r.status).replace(/_/g, ' ')) : '', r.lenders ? 'Bên cho vay: ' + (Array.isArray(r.lenders) ? r.lenders.join(', ') : r.lenders) : '', r.creditDate ? 'Ngày hạn mức: ' + dmy(r.creditDate) : '', r.totalQual ? 'Ghi chú tổng: ' + r.totalQual : ''].filter(Boolean);
   const sp = Array.isArray(r.stateParts) && r.stateParts.length ? `<table class="xb-cp-tb"><caption>Cấu phần vốn nhà nước${fin(r.state) ? ' (tổng ' + nf(r.state, 2) + ' tỷ đồng)' : ''}</caption><tbody>${r.stateParts.map(x => `<tr><td>${esc(x.component)}${x.use ? `<small>${esc(x.use)}</small>` : ''}</td><td>${bn(x.value)}</td></tr>`).join('')}</tbody></table>` : '';
   const rnd = fin(r.round) && r.round !== 0 ? `<p class="xb-cp-note">Chênh làm tròn ${nf(r.round, 2)} tỷ đồng giữa chính văn và phụ lục QĐ397; giữ nguyên số theo nguồn.</p>` : '';
   const stackNote = r.kind === 'financial_plan' && fin(r.investor) && !fin(r.equity) && !fin(r.debt) ? '<p class="xb-cp-note">Vốn nhà đầu tư/BOT: chưa xác minh tách CSH/vay theo phương án này.</p>' : '';
   return `<article class="xb-cp-rec"><header><b>${esc(r.id || '')}</b> ${capBadge(r)}${r.periodLabel || r.period ? `<span class="xb-cp-per">${esc(r.periodLabel || dmy(r.period))}</span>` : ''}</header>${dl ? `<dl class="xb-cp-dl">${dl}</dl>` : ''}${sp}${stackNote}${rnd}${meta.length ? `<p class="xb-cp-meta">${meta.map(esc).join(' · ')}</p>` : ''}${r.note ? `<p class="xb-cp-note">${esc(r.note)}</p>` : ''}${srcRefs(r.src, r.loc, {pub: r.disclosed, period: r.period, verify: r.verify})}</article>`;
 }
+const CAP_STATUS = {
+  investor_funding_not_split: 'vốn nhà đầu tư chưa tách CSH/vay',
+  disclosed_components_reconcile: 'các cấu phần công bố khớp tổng',
+  issuer_inputs_reconcile_not_audited_in_this_document: 'số doanh nghiệp tự công bố khớp nhau, tài liệu này không phải kiểm toán',
+  rounded_components_not_exactly_equal: 'cấu phần làm tròn, không khớp tuyệt đối với tổng',
+  investor_total_contains_equity_do_not_stack_both: 'vốn nhà đầu tư đã gồm CSH, không cộng chồng',
+  reported_total_missing_do_not_normalize_to_100_percent: 'nguồn không công bố tổng, không quy về 100%'
+};
 function capexBlock(p) {
-  const list = (D.capex || []).filter(x => (x.p || x.project_id) === p.id);
+  const list = (Array.isArray(D.capex) ? D.capex : D.capex ? [D.capex] : []).filter(x => (x.p || x.project_id) === p.id);
   return list.map(c => {
     const comps = c.cost_components_bn || c.components || [];
     const tot = c.total_bn ?? c.total;
@@ -351,7 +371,7 @@ function mount(host) {
   panelEl = el('aside', 'xb-panel'); panelEl.hidden = true; panelEl.setAttribute('aria-label', 'Chi tiết dự án');
   panelEl.addEventListener('click', e => { const t = e.target.closest('[data-ptab]'); if (t) { S.tabPanel = t.dataset.ptab; renderPanel(); return; } if (e.target.closest('.xb-x')) closePanel(); });
   selector(root); kpiStrip(root);
-  const ctx = {S, D, P, el, esc, fin, nf, pct, yr, NOW_Y, STATUS, STATUS_ORDER, DTYPE, REGION, PALETTE, colorOf, owners, tickersOf, scope, ownPct, capOf, opsByPeriod, periodsOf, sourceOf,
+  const ctx = {S, D, P, el, esc, fin, nf, pct, yr, NOW_Y, STATUS, STATUS_ORDER, DTYPE, REGION, PALETTE, colorOf, owners, tickersOf, scope, ownPct, capOf, opsByPeriod, periodsOf, sourceOf, verifyTxt,
     sec, card, caption, srcLine, segBar, emptyNote, tipRows, onChange, emit, openPanel, closePanel};
   // Mục có fold=true (danh mục, bản đồ, thời hạn) gom vào một khối gập, đóng mặc định, đặt tại vị trí mục fold đầu tiên.
   let fold = null;

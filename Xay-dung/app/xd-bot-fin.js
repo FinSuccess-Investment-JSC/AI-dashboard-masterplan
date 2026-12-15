@@ -5,7 +5,7 @@
 if (!window.XdBot || !window.XdBot.register || !window.BOT_DATA) return;
 
 XdBot.register('fin', 30, X => {
-  const {S, D, P, el, esc, fin, nf, scope, STATUS, owners, colorOf, PALETTE, sec, card, caption, segBar, emptyNote, tipRows, onChange, sourceOf, NOW_Y} = X;
+  const {S, D, P, el, esc, fin, nf, scope, STATUS, owners, colorOf, PALETTE, sec, card, caption, segBar, emptyNote, tipRows, onChange, sourceOf, NOW_Y, verifyTxt} = X;
   const latestFin = pid => D.fin.filter(x => x.p === pid).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
   const setSub = (c, t) => { c.querySelector('.chart-sub')?.remove(); c.querySelector('.chart-title').after(el('div', 'chart-sub', t)); };
   const body = c => { let b = c.querySelector(':scope > .xb-body'); if (!b) { b = el('div', 'xb-body'); c.append(b); } b.replaceChildren(); return b; };
@@ -24,8 +24,9 @@ XdBot.register('fin', 30, X => {
   const CAPSEG = {state: ['Vốn nhà nước', '#c9902c'], equity: ['Vốn chủ sở hữu (CSH)', '#1D2678'], debt: ['Vay theo phương án / vay', '#2a9fa3'], bcc: ['Vốn BCC', '#d0684a'], other: ['Vốn khác', '#7aa86a'], debtOther: ['Vay/vốn khác gộp', '#5b7f9e'], investor: ['Vốn nhà đầu tư/BOT – chưa xác minh tách CSH/vay theo phương án này', '#8f7bb5']};
   const LAYERS = [['cur', 'Phương án hiện hành'], ['his', 'Phương án lịch sử'], ['real', 'Vốn đã thực hiện']];
   const caps = () => D.cap || [];
-  const srcTxt = r => (r.src || []).map(id => id + (D.sources && D.sources[id] && D.sources[id].title ? ' – ' + D.sources[id].title : '')).join('; ');
-  const recRows = r => [['Mã nguồn / tiêu đề', srcTxt(r)], ['Trang/mục', r.loc], ['Ngày công bố', r.disclosed], ['Kỳ', r.periodLabel || r.period || r.planDate], ['Mức kiểm chứng', r.verify], ['Bản ghi', r.id]];
+  const srcTxt = r => (r.src || []).map(id => (D.sources && D.sources[id] && D.sources[id].title) || id).join('; ');
+  const isoD = v => v == null ? v : String(v).replace(/^before_/, 'trước ').replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3/$2/$1');
+  const recRows = r => [['Nguồn', srcTxt(r)], ['Trang/mục', r.loc], ['Ngày công bố', isoD(r.disclosed)], ['Kỳ', isoD(r.periodLabel || r.period || r.planDate)], ['Mức kiểm chứng', verifyTxt ? verifyTxt(r.verify) : r.verify], ['Bản ghi', r.id]];
   const isHis = r => (r.kind === 'financial_plan' || r.kind === 'audit_reported_funding_snapshot') && String(r.use || '').startsWith('historical');
   function capRows() {
     const ids = scope().map(p => p.id), pn = id => (P.get(id) || {}).name || id, out = [];
@@ -36,7 +37,7 @@ XdBot.register('fin', 30, X => {
         else { const f = latestFin(p.id); if (f && fin(f.total) && SEG.some(([k]) => fin(f[k]))) out.push({pid: p.id, name: p.name, total: f.total, stack: SEG.filter(([k]) => fin(f[k])).map(([k]) => k), v: f, legacy: true, extra: [['Lớp dữ liệu', 'Dữ liệu nền 03/12/2026'], ['Ngày báo cáo', f.date]]}); }
       });
     } else caps().filter(r => ids.includes(r.p) && (capLayer === 'his' ? isHis(r) : r.kind === 'realized_funding_inputs')).forEach(r => {
-      const lab = capLayer === 'his' ? [r.periodLabel || r.period || r.planDate, /pháp nhân cũ|legacy/i.test(r.entity || '') || r.id === 'V08' ? 'pháp nhân cũ' : '', r.id === 'V16' ? 'gồm QL91B' : ''].filter(Boolean).join(' · ') : (r.periodLabel || r.period || '');
+      const lab = capLayer === 'his' ? [/^\d{4}-\d{2}-\d{2}$/.test(r.periodLabel || r.period || r.planDate || '') ? (r.periodLabel || r.period || r.planDate).split('-').reverse().join('/') : (r.periodLabel || r.period || r.planDate), /pháp nhân cũ|legacy/i.test(r.entity || '') || r.id === 'V08' ? 'pháp nhân cũ' : '', r.id === 'V16' ? 'gồm QL91B' : ''].filter(Boolean).join(' · ') : (r.periodLabel || r.period || '');
       out.push({pid: r.p, name: pn(r.p) + (lab ? ' (' + lab + ')' : ''), total: fin(r.total) ? r.total : null, stack: r.stack || [], v: r, rec: r, extra: [['Lớp dữ liệu', capLayer === 'his' ? 'Phương án lịch sử' : 'DN mô tả là thực tế, đầu vào dự phóng; không phải BCTC kiểm toán']]});
     });
     return out;
@@ -80,15 +81,17 @@ XdBot.register('fin', 30, X => {
   s6.append(cFac, cBal, cChr, cGap);
   const pname = id => (P.get(id) || {}).name || id;
   const isNum = c => /^(hơn )?-?[\d.,]+$|^—$/.test(String(c).trim());
-  const tbl = (head, rows) => { const numCol = head.map((_, i) => i > 0 && rows.length && rows.every(r => isNum(r[i]))); return `<div class="xb-cap-wrap"><table class="xb-cap-tbl"><thead><tr>${head.map((h, i) => `<th${numCol[i] ? ' class="num"' : ''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${numCol[i] ? ' class="num"' : ''}>${typeof c === 'string' && c.startsWith('<') ? c : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
+  const tbl = (head, rows) => { const numCol = head.map((_, i) => i > 0 && rows.length && rows.every(r => isNum(r[i]))); return `<div class="xb-cap-wrap"><table class="xb-cap-tbl" data-fs-bars="1" data-fs-tl="1"><thead><tr>${head.map((h, i) => `<th${numCol[i] ? ' class="num"' : ''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${numCol[i] ? ' class="num"' : ''}>${typeof c === 'string' && c.startsWith('<') ? c : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
   const bn = v => fin(v) ? nf(v, 1) : '—';
-  const srcCell = r => `<span data-xbtip="${esc(`<b>${esc(pname(r.p))}</b>` + tipRows(recRows(r)))}">${esc((r.src || []).join(', ') || '—')}</span>`;
+  const vnD = d => { const v = String(d || ''); let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); if (m) return `${m[3]}/${m[2]}/${m[1]}`; m = /^(\d{4})-(\d{2})$/.exec(v); return m ? `${m[2]}/${m[1]}` : v; };
+  const srcA = id => { const s = D.sources && D.sources[id]; if (!s) return esc(id); const pub = String(s.publisher || s.title || id).split(/[;,]/)[0].replace(/^Công ty CP /, '').trim(); const t = esc(pub + (s.publication_date ? ' · ' + vnD(s.publication_date) : '')); return s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.title || '')}">${t}</a>` : t; };
+  const srcCell = r => `<span data-xbtip="${esc(`<b>${esc(pname(r.p))}</b>` + tipRows(recRows(r)))}">${(r.src || []).map(srcA).join('<br>') || '—'}</span>`;
   const inScope = kind => { const ids = scope().map(p => p.id); return caps().filter(r => r.kind === kind && ids.includes(r.p)); };
   function drawFac() {
     const R = inScope('credit_facility'); if (!R.length) { cFac.hidden = true; return; } cFac.hidden = false; const b = body(cFac);
     setSub(cFac, 'Tỷ đồng · hạn mức/hợp đồng tín dụng tại ngày công bố; không phải dư nợ');
     b.insertAdjacentHTML('beforeend', tbl(['Dự án', 'Ngày HĐ/công bố', 'TMĐT tham chiếu cùng nguồn', 'Hạn mức', 'Vốn đã góp', 'Ngân hàng', 'Nguồn'],
-      R.map(r => [pname(r.p), r.creditDate || r.disclosed || '—', fin(r.totalRef) ? (r.totalQual === 'more_than' ? 'hơn ' : '') + nf(r.totalRef, 1) : '—', bn(r.limit), bn(r.paidEq), Array.isArray(r.lenders) ? r.lenders.join(', ') : (r.lenders || '—'), srcCell(r)])));
+      R.map(r => [pname(r.p), vnD(r.creditDate || r.disclosed) || '—', fin(r.totalRef) ? (r.totalQual === 'more_than' ? 'hơn ' : '') + nf(r.totalRef, 1) : '—', bn(r.limit), bn(r.paidEq), Array.isArray(r.lenders) ? r.lenders.join(', ') : (r.lenders || '—'), srcCell(r)])));
     caption(b, esc('Dữ liệu lịch sử theo ngày hợp đồng/công bố, không xác nhận khoản nợ còn đến 2026. Không lấy tổng mức đầu tư trừ hạn mức để suy ra vốn chủ sở hữu hay dư nợ.'));
   }
   function drawBal() {
