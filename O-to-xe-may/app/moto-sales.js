@@ -68,7 +68,7 @@ function seg(ctl, opts, cur, fn) {
   ctl.append(g); return g;
 }
 function tableBtn(f, rowsFn) {
-  const b = make('button', 'as-tbtn', 'Bảng'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  const b = make('button', 'as-tbtn fs-hide-tool', 'Bảng'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
   b.addEventListener('click', () => { const on = f.tbl.hidden; f.tbl.hidden = !on; b.setAttribute('aria-pressed', String(on)); if (on) f.tbl.innerHTML = rowsFn(); });
   f.ctl.append(b); f.refreshTable = () => { if (!f.tbl.hidden) f.tbl.innerHTML = rowsFn(); };
 }

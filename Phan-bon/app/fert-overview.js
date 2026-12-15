@@ -126,7 +126,7 @@ function mk(o) {
     g.onclick = e => { const b = e.target.closest('button'); if (!b) return; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); cb(b.dataset.v); };
     return g; };
   api.chart = s => { api.spec = s; if (body.dataset.view === 'table') { body.innerHTML = tableOf(s); return; } if (!body.querySelector('.fo-svg')) body.innerHTML = ''; plot(body, s); };
-  const tb = el('button', 'fo-tb', 'Bảng'); tb.type = 'button'; tb.setAttribute('aria-pressed', 'false');
+  const tb = el('button', 'fo-tb fs-hide-tool', 'Bảng'); tb.type = 'button'; tb.setAttribute('aria-pressed', 'false');
   tb.onclick = () => { const on = body.dataset.view !== 'table'; body.dataset.view = on ? 'table' : ''; tb.setAttribute('aria-pressed', String(on)); if (on) body.innerHTML = tableOf(api.spec); else { body.innerHTML = ''; plot(body, api.spec); } };
   if (!o.noTable) c.querySelector('.fo-tools').append(tb);
   if (window.ResizeObserver) { let w = 0; new ResizeObserver(() => { const nw = body.clientWidth; if (nw && Math.abs(nw - w) > 8) { w = nw; if (api.spec && body.dataset.view !== 'table' && body.querySelector('.fo-svg')) plot(body, api.spec); } }).observe(body); }

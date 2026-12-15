@@ -305,21 +305,22 @@
   }
   // Đơn vị: o.unit, nếu không có thì phần đầu của dòng phụ cũ (trước dấu ·), bỏ thẻ HTML.
   const unitOf = o => { if (o.unit != null) return o.unit; const t = String(o.sub || '').replace(/<[^>]+>/g, '').split(' · ')[0].trim(); return t.length <= 60 ? esc(t) : ''; };
+  const KC_POPS = new Map();
+  document.addEventListener('click', e => { const b = e.target.closest?.('.kc-lnk[data-kc-pop][data-kc-for]'); if (!b) return; const f = (KC_POPS.get(b.dataset.kcFor) || {})[b.dataset.kcPop]; if (f) pop(b, f()); });
   function card(o) {
     const c = el('div', 'card kc-card' + (o.wide ? ' kc-wide' : ''));
     Object.assign(c.dataset, {blockId: o.id, updateKind: o.kind || 'document', cadence: o.cadence || 'quarterly', refreshStatus: 'snapshot'});
     const qa = (o.qa || []).filter(qaOpen);
-    c.innerHTML = `<div class="kc-ch"><div class="kc-tt"><div class="chart-title">${esc(o.title)}</div></div><div class="kc-tools">` +
-      (qa.length ? `<button type="button" class="kc-tool kc-warn" data-kc-pop="qa" aria-label="Cảnh báo dữ liệu (${qa.length})">⚠ ${qa.length}</button>` : '') +
-      (o.srcs && o.srcs.length ? '<button type="button" class="kc-tool" data-kc-pop="src" aria-label="Nguồn">ⓘ Nguồn</button>' : '') +
-      (o.table ? '<button type="button" class="kc-tool" data-kc-tbl aria-pressed="false">Bảng</button><button type="button" class="kc-tool" data-kc-csv>CSV</button>' : '') + `</div></div>` +
+    c.innerHTML = `<div class="kc-ch"><div class="kc-tt"><div class="chart-title">${esc(o.title)}</div></div></div>` +
+      // 15/12/2026 (người dùng): không đặt nút Nguồn / Bảng / CSV / cảnh báo trên đầu chart. Chi tiết nguồn và lưu ý dữ liệu nằm ở dòng "Nguồn:" dưới chart; bỏ Bảng, CSV.
+
       (o.controls ? `<div class="kc-ctl" role="group">${o.controls}</div>` : '') +
       (o.body ? `<div class="kc-body">${o.body}</div>` : `<div class="kc-plot" style="height:${o.height || 280}px"></div>`) + (o.legend ? `<div class="kc-legend">${o.legend}</div>` : '') +
-      (o.nums && o.take ? `<div class="kc-take kc-nums">${o.take}</div>` : '') + (unitOf(o) ? `<div class="kc-unit">Đơn vị: ${unitOf(o)}</div>` : '') + `<div class="pw-src">Nguồn: ${srcLine(o)}</div>` + '<div class="kc-tblbox" hidden></div>';
-    const qb = c.querySelector('[data-kc-pop="qa"]'); if (qb) qb.onclick = () => pop(qb, `<h4>Cảnh báo dữ liệu</h4><ul>${qa.map(k => `<li><b>${esc(ISSUE_TITLE[k] || k)}</b>: ${esc(issueText(k))}</li>`).join('')}</ul>`);
-    const sb = c.querySelector('[data-kc-pop="src"]'); if (sb) sb.onclick = () => pop(sb, `<h4>Nguồn</h4><ul>${[...new Set(o.srcs)].map(id => `<li>${srcA(id)} · ${esc((D.sources[id] || {}).what || '')}${(D.sources[id] || {}).checked ? ` <span class="kc-na">· kiểm ${esc(D.sources[id].checked.split('-').reverse().join('/'))}</span>` : ''}</li>`).join('')}</ul>${o.method ? `<p>${o.method}</p>` : ''}`);
-    const tb = c.querySelector('[data-kc-tbl]'); if (tb) tb.onclick = () => { const box = c.querySelector('.kc-tblbox'), on = tb.getAttribute('aria-pressed') !== 'true'; tb.setAttribute('aria-pressed', String(on)); box.hidden = !on; if (on) box.innerHTML = tableHtml(o.table()); };
-    const cb = c.querySelector('[data-kc-csv]'); if (cb) cb.onclick = () => download(`kcn-${o.id}.csv`, csvOf(o.table()));
+      (o.nums && o.take ? `<div class="kc-take kc-nums">${o.take}</div>` : '') + (unitOf(o) ? `<div class="kc-unit">Đơn vị: ${unitOf(o)}</div>` : '') + `<div class="pw-src">Nguồn: ${srcLine(o)}` +
+      (o.srcs && o.srcs.length ? ' · <button type="button" class="kc-lnk" data-kc-pop="src" data-kc-for="${esc(o.id)}">chi tiết</button>' : '') +
+      (qa.length ? ` · <button type="button" class="kc-lnk kc-warn" data-kc-pop="qa" data-kc-for="${esc(o.id)}" aria-label="Lưu ý dữ liệu (${qa.length})">⚠ ${qa.length} lưu ý dữ liệu</button>` : '') + `</div>`;
+    // Dòng Nguồn có thể bị code chung viết lại (mất onclick) → link mang data-kc-for, bắt sự kiện chung ở KC_POPS.
+    KC_POPS.set(o.id, {qa: () => `<h4>Cảnh báo dữ liệu</h4><ul>${qa.map(k => `<li><b>${esc(ISSUE_TITLE[k] || k)}</b>: ${esc(issueText(k))}</li>`).join('')}</ul>`, src: () => `<h4>Nguồn</h4><ul>${[...new Set(o.srcs)].map(id => `<li>${srcA(id)} · ${esc((D.sources[id] || {}).what || '')}${(D.sources[id] || {}).checked ? ` <span class="kc-na">· kiểm ${esc(D.sources[id].checked.split('-').reverse().join('/'))}</span>` : ''}</li>`).join('')}</ul>${o.method ? `<p>${o.method}</p>` : ''}`});
     c._draw = o.draw; return c;
   }
   function paint(root) { $$('.kc-card', root).forEach(c => { if (c._draw && !c._drawn) { const h = c.querySelector('.kc-plot'); if (h) { c._drawn = true; try { c._draw(h, c); } catch (e) { h.innerHTML = '<p class="kc-gap">Không vẽ được chart này.</p>'; console.error(e); } } } }); }

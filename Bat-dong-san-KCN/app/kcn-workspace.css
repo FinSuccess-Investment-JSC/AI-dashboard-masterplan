@@ -226,3 +226,7 @@
 :root[data-theme=dark] .kc-lstog{color:#8FB6FF}
 :root[data-theme=dark] [data-block-id="kcn-lb-coverage"] .kc-cap{color:#F3F5FF}
 @media (max-width:760px){:root[data-theme=dark] .kc-lsy tr,:root[data-theme=dark] .kc-lscov tr{border-bottom:1px solid #2A2A2A}:root[data-theme=dark] .kc-lsy td::before,:root[data-theme=dark] .kc-lscov td::before{color:#F3F5FF}:root[data-theme=dark] .kc-lscov tr.kc-lsc{border-left:2px solid #2A2A2A}}
+
+/* 15/12/2026: link "chi tiết" / "⚠ n lưu ý dữ liệu" trong dòng Nguồn dưới chart (thay nút trên đầu chart) */
+.kc-lnk{border:0;background:none;padding:0;font:inherit;color:#2938A8;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.kc-lnk.kc-warn{color:#8a5a00;background:none}
+:root[data-theme=dark] .kc-lnk{color:#8FB0FF}:root[data-theme=dark] .kc-lnk.kc-warn{color:#E0B45A}

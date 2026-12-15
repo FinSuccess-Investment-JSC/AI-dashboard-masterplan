@@ -61,7 +61,7 @@ function seg(bar, items, cur, onPick, cls = '') {
   bar.append(g); return g;
 }
 function csvBtn(bar, name, rowsFn) {
-  const b = el('button', 'cn-csv', 'CSV'); b.type = 'button'; b.title = 'Tải dữ liệu CSV';
+  const b = el('button', 'cn-csv fs-hide-tool', 'CSV'); b.type = 'button'; b.title = 'Tải dữ liệu CSV';
   b.addEventListener('click', () => {
     const rows = rowsFn(); const txt = '﻿' + rows.map(r => r.map(x => { const s = x == null ? '' : String(x); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/csv;charset=utf-8'})); a.download = name + '.csv'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);

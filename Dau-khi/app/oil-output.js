@@ -56,7 +56,7 @@ const seg = (opts, cur, on) => { const g = el('div', 'oo-seg'); g.setAttribute('
 // Nút Bảng (đổi chart ↔ bảng số) và Tùy chỉnh (kiểu, trục) như các chart cũ của trang. tableHTML() trả <table>; panel = [[nhãn, lựa chọn, hiện tại, onChange]]
 function addTools(card, ctl, tableHTML, panel) {
   const canvasBox = $('.ct-canvas', card), tb = el('div', 'oo-tools'), tbl = el('div', 'oo-table'), cus = el('div', 'oo-custom');
-  const bT = el('button', 'oo-tb', 'Bảng'), bC = el('button', 'oo-tb', 'Tùy chỉnh');
+  const bT = el('button', 'oo-tb fs-hide-tool', 'Bảng'), bC = el('button', 'oo-tb', 'Tùy chỉnh');
   bT.type = bC.type = 'button'; bT.setAttribute('aria-pressed', 'false'); bC.setAttribute('aria-expanded', 'false'); tbl.hidden = cus.hidden = true;
   panel.forEach(([name, opts, cur, on]) => { const l = el('label', '', `<span>${name}</span>`); l.append(seg(opts, cur, on)); cus.append(l); });
   const refresh = () => { if (!tbl.hidden) tbl.innerHTML = tableHTML(); };
