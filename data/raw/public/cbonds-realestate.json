@@ -1,11 +1,11 @@
 {
 "source": "HNX · Chuyên trang thông tin trái phiếu doanh nghiệp",
 "url": "https://cbonds.hnx.vn/",
-"captured": "2026-12-10",
+"captured": "2026-12-15",
 "definition": "Tổ chức phát hành có lĩnh vực hoạt động \"Bất động sản\" trên HNX; VND",
-"issuer_count": 422,
-"outstanding_bonds": 863,
-"outstanding_value": 444405.1,
+"issuer_count": 423,
+"outstanding_bonds": 854,
+"outstanding_value": 442125.9,
 "issuance": [
 {
 "date": "2020-12-01",
@@ -727,93 +727,93 @@
 "maturity": [
 {
 "date": "2026-12-01",
-"due": 12768.0,
-"interest": 3970.2,
-"bond_count": 36,
+"due": 12502.8,
+"interest": 3944.7,
+"bond_count": 30,
 "issuers": 7
 },
 {
 "date": "2027-01-01",
-"due": 2210.2,
-"interest": 3870.1,
+"due": 2210.0,
+"interest": 3847.0,
 "bond_count": 42,
 "issuers": 3
 },
 {
 "date": "2027-02-01",
 "due": 2235.1,
-"interest": 3854.5,
+"interest": 3831.5,
 "bond_count": 49,
 "issuers": 2
 },
 {
 "date": "2027-03-01",
 "due": 10511.6,
-"interest": 3834.2,
+"interest": 3811.2,
 "bond_count": 41,
 "issuers": 4
 },
 {
 "date": "2027-04-01",
 "due": 12717.5,
-"interest": 3735.7,
+"interest": 3712.6,
 "bond_count": 28,
 "issuers": 6
 },
 {
 "date": "2027-05-01",
 "due": 14286.8,
-"interest": 3631.3,
+"interest": 3608.3,
 "bond_count": 52,
 "issuers": 6
 },
 {
 "date": "2027-06-01",
 "due": 22322.0,
-"interest": 3488.9,
+"interest": 3465.9,
 "bond_count": 50,
 "issuers": 8
 },
 {
 "date": "2027-07-01",
 "due": 3943.5,
-"interest": 3302.2,
+"interest": 3279.1,
 "bond_count": 61,
 "issuers": 3
 },
 {
 "date": "2027-08-01",
 "due": 13719.2,
-"interest": 3268.9,
+"interest": 3245.9,
 "bond_count": 189,
 "issuers": 8
 },
 {
 "date": "2027-09-01",
 "due": 10428.5,
-"interest": 3150.2,
+"interest": 3127.1,
 "bond_count": 22,
 "issuers": 5
 },
 {
 "date": "2027-10-01",
 "due": 8688.0,
-"interest": 3056.3,
+"interest": 3033.2,
 "bond_count": 5,
 "issuers": 5
 },
 {
 "date": "2027-11-01",
 "due": 10725.7,
-"interest": 2972.1,
+"interest": 2949.1,
 "bond_count": 64,
 "issuers": 5
 },
 {
 "date": "2027-12-01",
-"due": 20073.2,
-"interest": 2869.8,
-"bond_count": 10,
+"due": 19953.4,
+"interest": 2846.7,
+"bond_count": 9,
 "issuers": 8
 }
 ],

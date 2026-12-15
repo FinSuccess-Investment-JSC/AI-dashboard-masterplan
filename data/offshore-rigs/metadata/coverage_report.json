@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T05:03:35Z",
+ "generated_at": "2026-12-15T03:50:07Z",
  "datasets": {
   "global_jackup_monthly": {
    "title": "Global Jack-up Utilisation & fleet (monthly)",
@@ -374,16 +374,16 @@
    "providers": [
     "Westwood Energy (RigLogix)"
    ],
-   "n_obs": 1110,
+   "n_obs": 1114,
    "series": [
     {
      "metric": "rig_count",
      "rig_type": "FLOATER",
-     "n_obs": 305,
+     "n_obs": 306,
      "first": "2021-01-04",
-     "last": "2026-11-30",
-     "expected": 309,
-     "have": 305,
+     "last": "2026-12-07",
+     "expected": 310,
+     "have": 306,
      "coverage_pct": 98.7,
      "missing_periods": [
       "2022-12-26",
@@ -392,21 +392,21 @@
       "2024-05-27"
      ],
      "n_missing": 4,
-     "reported": 305,
+     "reported": 306,
      "derived": 0,
      "flags": {
       "NEEDS_REVIEW": 3,
-      "VERIFIED": 302
+      "VERIFIED": 303
      }
     },
     {
      "metric": "rig_count",
      "rig_type": "JACKUP",
-     "n_obs": 305,
+     "n_obs": 306,
      "first": "2021-01-04",
-     "last": "2026-11-30",
-     "expected": 309,
-     "have": 305,
+     "last": "2026-12-07",
+     "expected": 310,
+     "have": 306,
      "coverage_pct": 98.7,
      "missing_periods": [
       "2022-12-26",
@@ -415,21 +415,21 @@
       "2024-05-27"
      ],
      "n_missing": 4,
-     "reported": 305,
+     "reported": 306,
      "derived": 0,
      "flags": {
       "NEEDS_REVIEW": 3,
-      "VERIFIED": 302
+      "VERIFIED": 303
      }
     },
     {
      "metric": "rig_count_yoy_pct",
      "rig_type": "FLOATER",
-     "n_obs": 250,
+     "n_obs": 251,
      "first": "2022-01-03",
-     "last": "2026-11-30",
-     "expected": 257,
-     "have": 250,
+     "last": "2026-12-07",
+     "expected": 258,
+     "have": 251,
      "coverage_pct": 97.3,
      "missing_periods": [
       "2022-12-26",
@@ -442,20 +442,20 @@
      ],
      "n_missing": 7,
      "reported": 0,
-     "derived": 250,
+     "derived": 251,
      "flags": {
       "NEEDS_REVIEW": 56,
-      "VERIFIED": 194
+      "VERIFIED": 195
      }
     },
     {
      "metric": "rig_count_yoy_pct",
      "rig_type": "JACKUP",
-     "n_obs": 250,
+     "n_obs": 251,
      "first": "2022-01-03",
-     "last": "2026-11-30",
-     "expected": 257,
-     "have": 250,
+     "last": "2026-12-07",
+     "expected": 258,
+     "have": 251,
      "coverage_pct": 97.3,
      "missing_periods": [
       "2022-12-26",
@@ -468,10 +468,10 @@
      ],
      "n_missing": 7,
      "reported": 0,
-     "derived": 250,
+     "derived": 251,
      "flags": {
       "NEEDS_REVIEW": 56,
-      "VERIFIED": 194
+      "VERIFIED": 195
      }
     }
    ]

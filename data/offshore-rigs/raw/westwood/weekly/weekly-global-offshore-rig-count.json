@@ -2,10 +2,22 @@
  "slug": "weekly-global-offshore-rig-count",
  "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-count",
  "kind": "weekly",
- "page_sha256": "93bbd6c6cf66913023370a0eef2430f28670ee738be1146ce3a3e905943e7719",
- "retrieved_at": "2026-12-08T05:00:02Z",
+ "page_sha256": "aa5e6b8e06a5f2e770bbee34b85ebfdf7d10c175b6b6d8bc8e8955ed62aa0162",
+ "retrieved_at": "2026-12-15T03:50:07Z",
  "weekly": {
   "tables": [
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 7th December",
+     "381",
+     "135"
+    ]
+   ],
    [
     [
      "Global Rig Count As of Date",
@@ -331,6 +343,10 @@
   ],
   "asof": [
    {
+    "week": "week 50",
+    "date": "Monday 7th December, 2026"
+   },
+   {
     "week": "week 49",
     "date": "Monday 30th November, 2026"
    },
@@ -524,6 +540,7 @@
    }
   ],
   "commentary": [
+   "November 2026 closed the month at 378 jackups classed as working, which was a two-rig increase when compared with the end of October 2026.",
    "October 2026 closed the month at 376 jackups classed as working, which was a two-rig increase when compared with the end of September 2026.",
    "September 2026 closed the month at 376 jackups classed as working, which was a five-rig increase when compared with the end of August 2026.",
    "August 2026 closed the month at 372 jackups classed as working, which was a three-rig increase when compared with the end of July 2026.",

@@ -2,7 +2,7 @@
 "source": "Drewry World Container Index",
 "url": "https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry",
 "unit": "USD/FEU",
-"checked": "2026-12-10",
+"checked": "2026-12-15",
 "weeks": {
 "2026-08-20": {
 "composite": 4526
@@ -111,6 +111,13 @@
 "genoa": 5577,
 "los_angeles": 6696,
 "new_york": 7405
+},
+"2026-12-10": {
+"composite": 4358,
+"rotterdam": 4244,
+"genoa": 5793,
+"los_angeles": 6523,
+"new_york": 7386
 }
 },
 "quotes": {
@@ -223,6 +230,13 @@
 "genoa": "Shanghai to Genoa rose 16% to $5,577 per 40ft",
 "los_angeles": "Shanghai to Los Angeles increased 4% to $6,696 per 40ft",
 "new_york": "Shanghai to New York fell 3% to $7,405 per 40ft"
+},
+"2026-12-10": {
+"composite": "World Container Index (WCI), the benchmark widely referenced by procurement teams, edged up 1% to $4,358",
+"rotterdam": "Shanghai to Rotterdam rose 6% to $4,244 per 40ft",
+"genoa": "Shanghai to Genoa increased 4% to $5,793 per 40ft",
+"los_angeles": "Shanghai to Los Angeles fell 3% to $6,523 per 40ft",
+"new_york": "Shanghai to New York remained stable at $7,386 per 40ft"
 }
 }
 }

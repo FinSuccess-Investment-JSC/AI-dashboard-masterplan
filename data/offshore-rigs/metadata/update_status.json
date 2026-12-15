@@ -1,8 +1,8 @@
 {
  "sources": {
   "westwood_monthly": {
-   "last_checked": "2026-12-10T01:04:39Z",
-   "last_checked_date": "2026-12-10",
+   "last_checked": "2026-12-15T03:50:07Z",
+   "last_checked_date": "2026-12-15",
    "ok": true,
    "detail": {
     "pages": {
@@ -10,7 +10,7 @@
       "kind": "monthly",
       "url": "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard",
       "http_status": 200,
-      "checked_at": "2026-12-10T01:04:39Z",
+      "checked_at": "2026-12-15T03:50:05Z",
       "ok": true,
       "items": 11,
       "changed": false
@@ -18,11 +18,11 @@
     },
     "full": false
    },
-   "last_success": "2026-12-10T01:04:39Z"
+   "last_success": "2026-12-15T03:50:07Z"
   },
   "westwood_weekly": {
-   "last_checked": "2026-12-08T05:03:15Z",
-   "last_checked_date": "2026-12-08",
+   "last_checked": "2026-12-15T03:50:07Z",
+   "last_checked_date": "2026-12-15",
    "ok": true,
    "detail": {
     "pages": {
@@ -30,69 +30,15 @@
       "kind": "weekly",
       "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-count",
       "http_status": 200,
-      "checked_at": "2026-12-08T05:03:03Z",
-      "ok": true,
-      "items": 11,
-      "changed": true
-     },
-     "weekly-global-offshore-rig-counts-2021": {
-      "kind": "weekly",
-      "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2021",
-      "http_status": 200,
-      "checked_at": "2026-12-08T05:03:05Z",
+      "checked_at": "2026-12-15T03:50:07Z",
       "ok": true,
       "items": 12,
-      "changed": true
-     },
-     "weekly-global-offshore-rig-counts-2022": {
-      "kind": "weekly",
-      "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2022",
-      "http_status": 200,
-      "checked_at": "2026-12-08T05:03:07Z",
-      "ok": true,
-      "items": 12,
-      "changed": true
-     },
-     "weekly-global-offshore-rig-counts-2023": {
-      "kind": "weekly",
-      "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2023",
-      "http_status": 200,
-      "checked_at": "2026-12-08T05:03:10Z",
-      "ok": true,
-      "items": 12,
-      "changed": true
-     },
-     "weekly-global-offshore-rig-counts-2024": {
-      "kind": "weekly",
-      "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2024",
-      "http_status": 200,
-      "checked_at": "2026-12-08T05:03:11Z",
-      "ok": true,
-      "items": 12,
-      "changed": true
-     },
-     "weekly-global-offshore-rig-counts-2025": {
-      "kind": "weekly",
-      "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2025",
-      "http_status": 200,
-      "checked_at": "2026-12-08T05:03:13Z",
-      "ok": true,
-      "items": 12,
-      "changed": true
-     },
-     "weekly-global-offshore-rig-counts": {
-      "kind": "weekly",
-      "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts",
-      "http_status": 200,
-      "checked_at": "2026-12-08T05:03:15Z",
-      "ok": true,
-      "items": 11,
       "changed": true
      }
     },
-    "full": true
+    "full": false
    },
-   "last_success": "2026-12-08T05:03:15Z"
+   "last_success": "2026-12-15T03:50:07Z"
   },
   "sp_global_petrodata": {
    "last_checked": "2026-12-08T05:03:15Z",
@@ -138,9 +84,9 @@
    }
   }
  },
- "last_run": "2026-12-10T01:04:40Z",
- "observations": 3578,
- "new_reported": 0,
+ "last_run": "2026-12-15T03:50:07Z",
+ "observations": 3582,
+ "new_reported": 2,
  "revised": 0,
  "carried_over": 0,
  "conflicts": 0,
@@ -149,8 +95,10 @@
   "warnings": 2
  },
  "review_queue": 7,
- "last_successful_update": "2026-12-10T01:04:40Z",
+ "last_successful_update": "2026-12-15T03:50:07Z",
  "changed_files": [
+  "global_offshore_weekly",
+  "offshore_rigs_long.csv",
   "data/offshore-rigs.js"
  ]
 }

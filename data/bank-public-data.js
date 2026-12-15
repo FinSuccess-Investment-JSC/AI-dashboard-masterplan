@@ -1,7 +1,7 @@
 window.BANK_PUBLIC_DATA = {
   "schema_version": 1,
   "source_url": "https://eximbank.com.vn/tin-tuc/lai-suat-binh-quan-thang-trong-nam-2026",
-  "last_attempt_at": "2026-12-10T00:35:15.047562+00:00",
+  "last_attempt_at": "2026-12-15T03:13:47.146714+00:00",
   "observation_frequency": "monthly",
   "publication_frequency": "irregular",
   "polling_schedule": "daily 06:15 Asia/Ho_Chi_Minh via run_daily.sh",
@@ -11,7 +11,7 @@ window.BANK_PUBLIC_DATA = {
   "limitation": "Chỉ Eximbank; lãi suất công bố, không phải Yield on Loans hoặc NIM. Trang năm 2026; cần nối năm mới riêng.",
   "status": "loaded",
   "error": null,
-  "last_checked_at": "2026-12-10T00:35:15.047562+00:00",
+  "last_checked_at": "2026-12-15T03:13:47.146714+00:00",
   "points": [
     {
       "date": "2026-01-31",
@@ -138,11 +138,25 @@ window.BANK_PUBLIC_DATA = {
       "retail": 9.32,
       "corporate": 8.02,
       "spread": 0.9
+    },
+    {
+      "date": "2026-10-31",
+      "measure": "actual",
+      "raw": {
+        "lending": "8.86",
+        "retail": "9.56",
+        "corporate": "8.21",
+        "spread": "0.92"
+      },
+      "lending": 8.86,
+      "retail": 9.56,
+      "corporate": 8.21,
+      "spread": 0.92
     }
   ],
-  "last_success_at": "2026-12-10T00:35:15.047562+00:00",
-  "latest_observation": "2026-09-30",
-  "raw_archive": "raw/bank-eib-6d0c13ae566af087.html",
-  "raw_hash": "6d0c13ae566af08715b557e35394e468814f9931ef19f774807a77d7b2df2292",
-  "data_hash": "ba3a63a6e296e5656add742852702842ad1bae353be310cbe072bbea7bac54ba"
+  "last_success_at": "2026-12-15T03:13:47.146714+00:00",
+  "latest_observation": "2026-10-31",
+  "raw_archive": "raw/bank-eib-3a558e1d54fa8daf.html",
+  "raw_hash": "3a558e1d54fa8daf8d173834f720d3eb17c317d292dc2fc7a44a5bf84dc8def6",
+  "data_hash": "c0f8ac21f945cd3cb7976ce0f53463f6a916e8868fe1ac625a001fdc21e56e5e"
 };

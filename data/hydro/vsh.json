@@ -4,8 +4,8 @@
  "tickers": [
   "VSH"
  ],
- "retrieved_at": "2026-12-10T08:25:50+07:00",
- "last_data_date": "2026-12-08",
+ "retrieved_at": "2026-12-15T11:17:46+07:00",
+ "last_data_date": "2026-12-14",
  "plants": [
   {
    "plant_id": "vsh-vinh-son",
@@ -149,37 +149,54 @@
   },
   {
    "plant_id": "vsh-song-hinh",
+   "frequency": "day",
+   "period_start": "2026-12-14",
+   "period_end": "2026-12-14",
+   "generation_gwh": 1.75931,
+   "kind": "generated",
+   "status": "actual",
+   "mtd_gwh": 24.653814,
+   "qtd_gwh": 93.297072,
+   "ytd_gwh": 371.193564,
+   "plan_gwh": null,
+   "qc_gwh": null,
+   "orig_value": 1759310,
+   "orig_unit": "kWh",
+   "source_id": "snap-2026-12-14"
+  },
+  {
+   "plant_id": "vsh-song-hinh",
    "frequency": "month",
    "period_start": "2026-12-01",
-   "period_end": "2026-12-08",
-   "generation_gwh": 14.118678,
+   "period_end": "2026-12-14",
+   "generation_gwh": 24.653814,
    "kind": "generated",
    "status": "partial_mtd",
-   "mtd_gwh": 14.118678,
+   "mtd_gwh": 24.653814,
    "qtd_gwh": null,
    "ytd_gwh": null,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 14118678,
+   "orig_value": 24653814,
    "orig_unit": "kWh",
-   "source_id": "snap-2026-12-08"
+   "source_id": "snap-2026-12-14"
   },
   {
    "plant_id": "vsh-song-hinh",
    "frequency": "quarter",
    "period_start": "2026-10-01",
-   "period_end": "2026-12-08",
-   "generation_gwh": 82.761936,
+   "period_end": "2026-12-14",
+   "generation_gwh": 93.297072,
    "kind": "generated",
    "status": "partial_qtd",
    "mtd_gwh": null,
-   "qtd_gwh": 82.761936,
+   "qtd_gwh": 93.297072,
    "ytd_gwh": null,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 82761936,
+   "orig_value": 93297072,
    "orig_unit": "kWh",
-   "source_id": "snap-2026-12-08"
+   "source_id": "snap-2026-12-14"
   },
   {
    "plant_id": "vsh-song-hinh",
@@ -219,18 +236,18 @@
    "plant_id": "vsh-song-hinh",
    "frequency": "year",
    "period_start": "2026-01-01",
-   "period_end": "2026-12-08",
-   "generation_gwh": 360.658428,
+   "period_end": "2026-12-14",
+   "generation_gwh": 371.193564,
    "kind": "generated",
    "status": "partial_ytd",
    "mtd_gwh": null,
    "qtd_gwh": null,
-   "ytd_gwh": 360.658428,
+   "ytd_gwh": 371.193564,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 360658428,
+   "orig_value": 371193564,
    "orig_unit": "kWh",
-   "source_id": "snap-2026-12-08"
+   "source_id": "snap-2026-12-14"
   },
   {
    "plant_id": "vsh-thuong-kon-tum",
@@ -285,37 +302,54 @@
   },
   {
    "plant_id": "vsh-thuong-kon-tum",
+   "frequency": "day",
+   "period_start": "2026-12-14",
+   "period_end": "2026-12-14",
+   "generation_gwh": 5.326458,
+   "kind": "generated",
+   "status": "actual",
+   "mtd_gwh": 74.576987,
+   "qtd_gwh": 317.635832,
+   "ytd_gwh": 1189.493801,
+   "plan_gwh": null,
+   "qc_gwh": null,
+   "orig_value": 5326458,
+   "orig_unit": "kWh",
+   "source_id": "snap-2026-12-14"
+  },
+  {
+   "plant_id": "vsh-thuong-kon-tum",
    "frequency": "month",
    "period_start": "2026-12-01",
-   "period_end": "2026-12-08",
-   "generation_gwh": 42.618061,
+   "period_end": "2026-12-14",
+   "generation_gwh": 74.576987,
    "kind": "generated",
    "status": "partial_mtd",
-   "mtd_gwh": 42.618061,
+   "mtd_gwh": 74.576987,
    "qtd_gwh": null,
    "ytd_gwh": null,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 42618061,
+   "orig_value": 74576987,
    "orig_unit": "kWh",
-   "source_id": "snap-2026-12-08"
+   "source_id": "snap-2026-12-14"
   },
   {
    "plant_id": "vsh-thuong-kon-tum",
    "frequency": "quarter",
    "period_start": "2026-10-01",
-   "period_end": "2026-12-08",
-   "generation_gwh": 285.676906,
+   "period_end": "2026-12-14",
+   "generation_gwh": 317.635832,
    "kind": "generated",
    "status": "partial_qtd",
    "mtd_gwh": null,
-   "qtd_gwh": 285.676906,
+   "qtd_gwh": 317.635832,
    "ytd_gwh": null,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 285676906,
+   "orig_value": 317635832,
    "orig_unit": "kWh",
-   "source_id": "snap-2026-12-08"
+   "source_id": "snap-2026-12-14"
   },
   {
    "plant_id": "vsh-thuong-kon-tum",
@@ -457,18 +491,18 @@
    "plant_id": "vsh-thuong-kon-tum",
    "frequency": "year",
    "period_start": "2026-01-01",
-   "period_end": "2026-12-08",
-   "generation_gwh": 1157.534876,
+   "period_end": "2026-12-14",
+   "generation_gwh": 1189.493801,
    "kind": "generated",
    "status": "partial_ytd",
    "mtd_gwh": null,
    "qtd_gwh": null,
-   "ytd_gwh": 1157.534876,
+   "ytd_gwh": 1189.493801,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 1157534876,
+   "orig_value": 1189493801,
    "orig_unit": "kWh",
-   "source_id": "snap-2026-12-08"
+   "source_id": "snap-2026-12-14"
   },
   {
    "plant_id": "vsh-total",
@@ -1475,37 +1509,54 @@
   },
   {
    "plant_id": "vsh-vinh-son",
+   "frequency": "day",
+   "period_start": "2026-12-14",
+   "period_end": "2026-12-14",
+   "generation_gwh": 1.58811,
+   "kind": "generated",
+   "status": "actual",
+   "mtd_gwh": 22.657962,
+   "qtd_gwh": 50.127119,
+   "ytd_gwh": 313.611704,
+   "plan_gwh": null,
+   "qc_gwh": null,
+   "orig_value": 1588110,
+   "orig_unit": "kWh",
+   "source_id": "snap-2026-12-14"
+  },
+  {
+   "plant_id": "vsh-vinh-son",
    "frequency": "month",
    "period_start": "2026-12-01",
-   "period_end": "2026-12-08",
-   "generation_gwh": 12.976481,
+   "period_end": "2026-12-14",
+   "generation_gwh": 22.657962,
    "kind": "generated",
    "status": "partial_mtd",
-   "mtd_gwh": 12.976481,
+   "mtd_gwh": 22.657962,
    "qtd_gwh": null,
    "ytd_gwh": null,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 12976481,
+   "orig_value": 22657962,
    "orig_unit": "kWh",
-   "source_id": "snap-2026-12-08"
+   "source_id": "snap-2026-12-14"
   },
   {
    "plant_id": "vsh-vinh-son",
    "frequency": "quarter",
    "period_start": "2026-10-01",
-   "period_end": "2026-12-08",
-   "generation_gwh": 40.445638,
+   "period_end": "2026-12-14",
+   "generation_gwh": 50.127119,
    "kind": "generated",
    "status": "partial_qtd",
    "mtd_gwh": null,
-   "qtd_gwh": 40.445638,
+   "qtd_gwh": 50.127119,
    "ytd_gwh": null,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 40445638,
+   "orig_value": 50127119,
    "orig_unit": "kWh",
-   "source_id": "snap-2026-12-08"
+   "source_id": "snap-2026-12-14"
   },
   {
    "plant_id": "vsh-vinh-son",
@@ -1545,18 +1596,18 @@
    "plant_id": "vsh-vinh-son",
    "frequency": "year",
    "period_start": "2026-01-01",
-   "period_end": "2026-12-08",
-   "generation_gwh": 303.930223,
+   "period_end": "2026-12-14",
+   "generation_gwh": 313.611704,
    "kind": "generated",
    "status": "partial_ytd",
    "mtd_gwh": null,
    "qtd_gwh": null,
-   "ytd_gwh": 303.930223,
+   "ytd_gwh": 313.611704,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 303930223,
+   "orig_value": 313611704,
    "orig_unit": "kWh",
-   "source_id": "snap-2026-12-08"
+   "source_id": "snap-2026-12-14"
   },
   {
    "plant_id": "vsh-vs-sh",
@@ -2669,6 +2720,16 @@
    "publication_date": "2026-12-08",
    "retrieved_at": "2026-12-09T13:50:01+07:00",
    "raw_file": "data/hydro/snapshots/vsh/2026-12-08.json"
+  },
+  {
+   "source_id": "snap-2026-12-14",
+   "url": "https://vshpc.evn.com.vn/vi-VN",
+   "document": "Trang chủ - Tình hình sản xuất năm 2026 (snapshot)",
+   "page": null,
+   "extraction_method": "html_parser",
+   "publication_date": "2026-12-14",
+   "retrieved_at": "2026-12-15T11:17:46+07:00",
+   "raw_file": "data/hydro/snapshots/vsh/2026-12-14.json"
   }
  ],
  "coverage": [
@@ -2677,13 +2738,18 @@
    "frequency": "day",
    "kind": "generated",
    "first": "2026-12-02",
-   "last": "2026-12-08",
-   "n_obs": 3,
+   "last": "2026-12-14",
+   "n_obs": 4,
    "missing_periods": [
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
    ]
   },
   {
@@ -2691,7 +2757,7 @@
    "frequency": "month",
    "kind": "generated",
    "first": "2026-12-01",
-   "last": "2026-12-08",
+   "last": "2026-12-14",
    "n_obs": 1,
    "missing_periods": []
   },
@@ -2700,7 +2766,7 @@
    "frequency": "quarter",
    "kind": "generated",
    "first": "2026-10-01",
-   "last": "2026-12-08",
+   "last": "2026-12-14",
    "n_obs": 1,
    "missing_periods": []
   },
@@ -2718,7 +2784,7 @@
    "frequency": "year",
    "kind": "generated",
    "first": "2008-01-01",
-   "last": "2026-12-08",
+   "last": "2026-12-14",
    "n_obs": 2,
    "missing_periods": [
     "2009",
@@ -2745,13 +2811,18 @@
    "frequency": "day",
    "kind": "generated",
    "first": "2026-12-02",
-   "last": "2026-12-08",
-   "n_obs": 3,
+   "last": "2026-12-14",
+   "n_obs": 4,
    "missing_periods": [
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
    ]
   },
   {
@@ -2759,7 +2830,7 @@
    "frequency": "month",
    "kind": "generated",
    "first": "2026-12-01",
-   "last": "2026-12-08",
+   "last": "2026-12-14",
    "n_obs": 1,
    "missing_periods": []
   },
@@ -2768,7 +2839,7 @@
    "frequency": "quarter",
    "kind": "generated",
    "first": "2026-10-01",
-   "last": "2026-12-08",
+   "last": "2026-12-14",
    "n_obs": 1,
    "missing_periods": []
   },
@@ -2786,7 +2857,7 @@
    "frequency": "year",
    "kind": "generated",
    "first": "2022-01-01",
-   "last": "2026-12-08",
+   "last": "2026-12-14",
    "n_obs": 5,
    "missing_periods": []
   },
@@ -2844,13 +2915,18 @@
    "frequency": "day",
    "kind": "generated",
    "first": "2026-12-02",
-   "last": "2026-12-08",
-   "n_obs": 3,
+   "last": "2026-12-14",
+   "n_obs": 4,
    "missing_periods": [
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-07"
+    "2026-12-07",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
    ]
   },
   {
@@ -2858,7 +2934,7 @@
    "frequency": "month",
    "kind": "generated",
    "first": "2026-12-01",
-   "last": "2026-12-08",
+   "last": "2026-12-14",
    "n_obs": 1,
    "missing_periods": []
   },
@@ -2867,7 +2943,7 @@
    "frequency": "quarter",
    "kind": "generated",
    "first": "2026-10-01",
-   "last": "2026-12-08",
+   "last": "2026-12-14",
    "n_obs": 1,
    "missing_periods": []
   },
@@ -2885,7 +2961,7 @@
    "frequency": "year",
    "kind": "generated",
    "first": "2008-01-01",
-   "last": "2026-12-08",
+   "last": "2026-12-14",
    "n_obs": 2,
    "missing_periods": [
     "2009",
@@ -3029,15 +3105,15 @@
   },
   {
    "level": "warn",
-   "text": "[auto] vsh-vinh-son: 2 ngày có sản lượng > công suất lắp đặt 66 MW x 24h; lớn nhất 1.639 GWh ngày 2026-12-08 (103.4% công suất). Giữ số gốc; có thể công suất công bố thấp hơn thực tế/đo đầu cực."
+   "text": "[auto] vsh-vinh-son: 3 ngày có sản lượng > công suất lắp đặt 66 MW x 24h; lớn nhất 1.639 GWh ngày 2026-12-08 (103.4% công suất). Giữ số gốc; có thể công suất công bố thấp hơn thực tế/đo đầu cực."
   },
   {
    "level": "warn",
-   "text": "[auto] vsh-song-hinh: 3 ngày có sản lượng > công suất lắp đặt 70 MW x 24h; lớn nhất 1.779 GWh ngày 2026-12-08 (105.9% công suất). Giữ số gốc; có thể công suất công bố thấp hơn thực tế/đo đầu cực."
+   "text": "[auto] vsh-song-hinh: 4 ngày có sản lượng > công suất lắp đặt 70 MW x 24h; lớn nhất 1.779 GWh ngày 2026-12-08 (105.9% công suất). Giữ số gốc; có thể công suất công bố thấp hơn thực tế/đo đầu cực."
   },
   {
    "level": "warn",
-   "text": "[auto] vsh-thuong-kon-tum: 3 ngày có sản lượng > công suất lắp đặt 220 MW x 24h; lớn nhất 5.336 GWh ngày 2026-12-03 (101.1% công suất). Giữ số gốc; có thể công suất công bố thấp hơn thực tế/đo đầu cực."
+   "text": "[auto] vsh-thuong-kon-tum: 4 ngày có sản lượng > công suất lắp đặt 220 MW x 24h; lớn nhất 5.336 GWh ngày 2026-12-03 (101.1% công suất). Giữ số gốc; có thể công suất công bố thấp hơn thực tế/đo đầu cực."
   },
   {
    "level": "info",
