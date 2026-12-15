@@ -242,7 +242,7 @@ function panelCap(p) {
   const recs = (D.cap || []).filter(r => r.p === p.id);
   const f = D.fin.filter(x => x.p === p.id).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
   const n = (v, lab) => fin(v) ? [lab, nf(v, 0) + ' tỷ đồng'] : [lab, ''];
-  const base = f ? kv([['Thời điểm', esc(f.date)], n(f.total, 'Tổng mức đầu tư'), n(f.state, 'Vốn nhà nước'), n(f.equity, 'Vốn chủ sở hữu'), n(f.debtOther, 'Vốn vay và vốn khác'), n(f.unclass, 'Vốn chưa tách chi tiết'), n(f.out, 'Dư nợ thực tế'), n(f.committed, 'Hạn mức tín dụng cam kết'), n(f.disb, 'Đã giải ngân')]) : '';
+  const base = f ? kv([['Thời điểm', esc(dmy(f.date))], n(f.total, 'Tổng mức đầu tư'), n(f.state, 'Vốn nhà nước'), n(f.equity, 'Vốn chủ sở hữu'), n(f.debtOther, 'Vốn vay và vốn khác'), n(f.unclass, 'Vốn chưa tách chi tiết'), n(f.out, 'Dư nợ thực tế'), n(f.committed, 'Hạn mức tín dụng cam kết'), n(f.disb, 'Đã giải ngân')]) : '';
   if (!recs.length && !f) return '<p class="xb-na">Chưa công bố cơ cấu vốn cho dự án này.</p>';
   let html = '';
   const seen = new Set();
