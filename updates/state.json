@@ -220,9 +220,11 @@
    "attempts": 1
   },
   "realestate.policy": {
-   "lastAttempt": "2026-11-18T13:04:21+07:00",
+   "lastAttempt": "2026-12-16T13:02:12+07:00",
    "lastSuccess": "2026-11-18T13:04:21+07:00",
-   "lastNote": "Mở chinhphu.vn: Thông báo 586/TB-VPCP 15/11/2026 về dự thảo Luật KD BĐS/Nhà ở sửa đổi, ghi mốc; chưa đọc toàn văn; chưa có văn bản mới ban hành"
+   "lastNote": "Mở chinhphu.vn: Thông báo 586/TB-VPCP 15/11/2026 về dự thảo Luật KD BĐS/Nhà ở sửa đổi, ghi mốc; chưa đọc toàn văn; chưa có văn bản mới ban hành",
+   "lastError": "vanban.chinhphu.vn mở được nhưng không đọc được danh sách văn bản; tìm web không thấy văn bản BĐS mới tháng 12/2026 có số hiệu; chưa xác minh được, cần người xem",
+   "attempts": 1
   },
   "realestate.credit-rates": {
    "lastAttempt": "2026-11-18T13:04:21+07:00",
@@ -230,9 +232,11 @@
    "lastNote": "Mở CafeF 15/11/2026: khảo sát lãi vay mua nhà đầu 11/2026 ghi vào ghi chú bds-36 (chưa vẽ chart); chưa có số tín dụng BĐS 9/2026 mới (sbv.gov.vn chặn)"
   },
   "realestate.hot-topics": {
-   "lastAttempt": "2026-11-17T13:03:32+07:00",
+   "lastAttempt": "2026-12-16T13:02:12+07:00",
    "lastSuccess": "2026-11-17T13:03:32+07:00",
-   "lastNote": "Cập nhật bds-22 (751: 3.407/4.685 đến 15/9; TP.HCM 723 dự án 18/10) và bds-26 (FDI 10T: 54,85 tỷ USD). Các card bds-23/24/25/27/39/43 chưa rà lượt này."
+   "lastNote": "Cập nhật bds-22 (751: 3.407/4.685 đến 15/9; TP.HCM 723 dự án 18/10) và bds-26 (FDI 10T: 54,85 tỷ USD). Các card bds-23/24/25/27/39/43 chưa rà lượt này.",
+   "lastError": "Chưa mở được bài gốc có ngày + link cho mốc mới; không sửa trang",
+   "attempts": 1
   },
   "realestate.ai.cycle": {
    "lastAttempt": "2026-10-28T18:13:36+07:00",
@@ -252,9 +256,11 @@
    "quiet": 1
   },
   "realestate.fdi-projects": {
-   "lastAttempt": "2026-11-13T13:02:36+07:00",
+   "lastAttempt": "2026-12-16T13:02:12+07:00",
    "lastSuccess": "2026-11-13T13:02:36+07:00",
-   "lastNote": "Nguồn FIA chặn IP cloud; runner máy người dùng đã cập nhật Cục ĐTNN ngày 11/11/2026 (commit b941e3e). Không sửa trang."
+   "lastNote": "Nguồn FIA chặn IP cloud; runner máy người dùng đã cập nhật Cục ĐTNN ngày 11/11/2026 (commit b941e3e). Không sửa trang.",
+   "lastError": "fia.mpi.gov.vn không truy cập được từ cloud (timeout); tìm kiếm web không ra dự án FDI mới ≥100 triệu USD có bài gốc mở được 12/2026",
+   "attempts": 1
   },
   "textile.wi.daily": {
    "lastAttempt": "2026-12-15T09:12:12+07:00",
@@ -283,9 +289,11 @@
    "attempts": 1
   },
   "textile.policy": {
-   "lastAttempt": "2026-11-03T13:12:04+07:00",
+   "lastAttempt": "2026-12-16T13:02:12+07:00",
    "lastSuccess": "2026-11-03T13:12:04+07:00",
-   "lastNote": "Đã mở vanban.chinhphu.vn (trang 1 danh sách, mới nhất 118/2026/VBHN-TT-NHNN ngày 30/10/2026): không có văn bản mới về chủ đề này; chỉ quét trang 1. Không sửa trang."
+   "lastNote": "Đã mở vanban.chinhphu.vn (trang 1 danh sách, mới nhất 118/2026/VBHN-TT-NHNN ngày 30/10/2026): không có văn bản mới về chủ đề này; chỉ quét trang 1. Không sửa trang.",
+   "lastError": "Chưa xác minh được văn bản/vụ phòng vệ mới có số hiệu từ vanban.chinhphu.vn (trang trả nội dung không đọc được từ cloud)",
+   "attempts": 1
   },
   "textile.hot-topics": {
    "lastAttempt": "2026-12-01T13:02:40+07:00",
@@ -304,9 +312,11 @@
    "quiet": 0
   },
   "port.freight": {
-   "lastAttempt": "2026-11-20T13:02:17+07:00",
+   "lastAttempt": "2026-12-16T13:02:12+07:00",
    "lastSuccess": "2026-11-20T13:02:17+07:00",
-   "lastNote": "Mở bài Drewry WCI 19/11/2026: tổng hợp 4.176 USD/FEU (-3%), NY 8.194, LA 7.026, Genoa 4.436, Rotterdam 3.496; khớp data/port-public-data.json (tuần 2026-11-19), không sửa trang."
+   "lastNote": "Mở bài Drewry WCI 19/11/2026: tổng hợp 4.176 USD/FEU (-3%), NY 8.194, LA 7.026, Genoa 4.436, Rotterdam 3.496; khớp data/port-public-data.json (tuần 2026-11-19), không sửa trang.",
+   "lastError": "drewry.co.uk trả 429 từ IP cloud; data/raw/public/drewry-wci-weekly.json (CI) đã có tuần 10/12/2026 (composite 4358) nhưng chưa mở trang gốc để chép tay vào card",
+   "attempts": 1
   },
   "port.throughput": {
    "lastAttempt": "2026-12-02T13:03:12+07:00",
@@ -316,9 +326,11 @@
    "attempts": 1
   },
   "port.policy": {
-   "lastAttempt": "2026-11-03T13:12:04+07:00",
+   "lastAttempt": "2026-12-16T13:02:12+07:00",
    "lastSuccess": "2026-11-03T13:12:04+07:00",
-   "lastNote": "Đã mở vanban.chinhphu.vn (trang 1 danh sách, mới nhất 118/2026/VBHN-TT-NHNN ngày 30/10/2026): không có văn bản mới về chủ đề này; chỉ quét trang 1. Không sửa trang."
+   "lastNote": "Đã mở vanban.chinhphu.vn (trang 1 danh sách, mới nhất 118/2026/VBHN-TT-NHNN ngày 30/10/2026): không có văn bản mới về chủ đề này; chỉ quét trang 1. Không sửa trang.",
+   "lastError": "Chưa xác minh được văn bản mới có số hiệu (vanban.chinhphu.vn không đọc được từ cloud)",
+   "attempts": 1
   },
   "port.projects": {
    "lastAttempt": "2026-12-02T13:03:12+07:00",
@@ -438,9 +450,11 @@
    "attempts": 1
   },
   "shipping.rates": {
-   "lastAttempt": "2026-11-27T13:02:24+07:00",
+   "lastAttempt": "2026-12-16T13:02:12+07:00",
    "lastSuccess": "2026-11-27T13:02:24+07:00",
-   "lastNote": "Mở harperpetersen.com/harpex: HARPEX 2.585 ngày 20/11/2026, trùng số trang đang hiển thị (2.585, 06/11); nguồn lặp nguyên số 4 tuần liền, nghi chưa cập nhật nên không sửa trang. Các cột BDI/SCFI/TCE chưa kiểm lượt này."
+   "lastNote": "Mở harperpetersen.com/harpex: HARPEX 2.585 ngày 20/11/2026, trùng số trang đang hiển thị (2.585, 06/11); nguồn lặp nguyên số 4 tuần liền, nghi chưa cập nhật nên không sửa trang. Các cột BDI/SCFI/TCE chưa kiểm lượt này.",
+   "lastError": "harperpetersen.com/harpex chuyển hướng/không đọc được; tìm web không ra HARPEX/BDI 12/2026 có PDF gốc mở được",
+   "attempts": 1
   },
   "shipping.companies": {
    "lastAttempt": "2026-10-10T10:47:46+07:00",
@@ -502,9 +516,11 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 11/10/2026"
   },
   "construction.hot-topics": {
-   "lastAttempt": "2026-11-18T13:04:21+07:00",
+   "lastAttempt": "2026-12-16T13:02:12+07:00",
    "lastSuccess": "2026-11-18T13:04:21+07:00",
-   "lastNote": "Mở baodautu.vn 18/11/2026: không có bài mới về đường sắt cao tốc/Long Thành/nhà thầu/vật liệu; không sửa trang"
+   "lastNote": "Mở baodautu.vn 18/11/2026: không có bài mới về đường sắt cao tốc/Long Thành/nhà thầu/vật liệu; không sửa trang",
+   "lastError": "Chưa mở được bài gốc baodautu có ngày đăng cho tin mới; không sửa hub.json",
+   "attempts": 1
   },
   "construction.ai.cycle": {
    "lastAttempt": "2026-10-11T13:59:19+07:00",
@@ -694,9 +710,11 @@
    "lastNote": "Mở vdsc.com.vn 26/11/2026: không có báo cáo ngành BĐS KCN mới (chỉ báo cáo ngành Tiện ích 19/11/2026). Không sửa trang."
   },
   "realestate.infrastructure": {
-   "lastAttempt": "2026-11-06T13:02:42+07:00",
+   "lastAttempt": "2026-12-16T13:02:13+07:00",
    "lastSuccess": "2026-11-06T13:02:42+07:00",
-   "lastNote": "Chưa mở được nguồn hạ tầng mới hơn các mốc trên trang (bài tìm được là 2024-09/2025). Giữ nguyên bds-48/49/50."
+   "lastNote": "Chưa mở được nguồn hạ tầng mới hơn các mốc trên trang (bài tìm được là 2024-09/2025). Giữ nguyên bds-48/49/50.",
+   "lastError": "Chưa mở được nguồn gốc xác nhận trạng thái Long Thành/Vành đai 3/đường sắt tốc độ cao tháng 12/2026",
+   "attempts": 1
   },
   "agri.public.rice": {},
   "seafood.public.farmgate": {},
@@ -710,9 +728,11 @@
   "steel.public.weekly": {},
   "steel.public.valuation": {},
   "steel.hot-topics": {
-   "lastAttempt": "2026-11-18T13:04:21+07:00",
+   "lastAttempt": "2026-12-16T13:02:12+07:00",
    "lastSuccess": "2026-11-18T13:04:21+07:00",
-   "lastNote": "Mở baodautu.vn 18/11/2026: không bài mới về thép/HRC/ray; không sửa trang"
+   "lastNote": "Mở baodautu.vn 18/11/2026: không bài mới về thép/HRC/ray; không sửa trang",
+   "lastError": "Tìm web không ra mốc mới tháng 12/2026 có ngày đăng + link bài gốc mở được",
+   "attempts": 1
   },
   "steel.ai.cycle": {},
   "steel.wi.weekly": {
@@ -9216,7 +9236,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-16T09:24:57+07:00",
+ "updatedAt": "2026-12-16T13:02:13+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -9234,9 +9254,9 @@
    }
   },
   {
-   "at": "2026-12-16T07:43:47+07:00",
+   "at": "2026-12-16T13:02:13+07:00",
    "B": {
-    "items": 29,
+    "items": 25,
     "firstReview": 3,
     "oldestDays": 40,
     "stuck": 1
