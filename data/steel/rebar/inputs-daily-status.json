@@ -1,10 +1,10 @@
 {
- "checked_at": "2026-12-15",
+ "checked_at": "2026-12-16",
  "digest": "5d0d0f6bd0e827e0",
  "series": {
   "ore_dce": {
    "last_obs": "2026-12-04",
-   "age_days": 11,
+   "age_days": 12,
    "stale": true,
    "n_obs": 1667,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
@@ -56,7 +56,7 @@
   },
   "ore_spot": {
    "last_obs": "2026-12-04",
-   "age_days": 11,
+   "age_days": 12,
    "stale": true,
    "n_obs": 1808,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
@@ -75,7 +75,7 @@
   },
   "coal_spot": {
    "last_obs": "2026-12-04",
-   "age_days": 11,
+   "age_days": 12,
    "stale": true,
    "n_obs": 1784,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
@@ -90,7 +90,7 @@
   },
   "scrap_lme": {
    "last_obs": "2026-12-04",
-   "age_days": 11,
+   "age_days": 12,
    "stale": true,
    "n_obs": 1741,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
@@ -130,7 +130,7 @@
   },
   "rebar_spot": {
    "last_obs": "2026-12-04",
-   "age_days": 11,
+   "age_days": 12,
    "stale": true,
    "n_obs": 1808,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
@@ -140,7 +140,7 @@
   },
   "rb_shfe": {
    "last_obs": "2026-12-15",
-   "age_days": 0,
+   "age_days": 1,
    "stale": false,
    "n_obs": 1685,
    "source": "Shanghai Futures Exchange (SHFE), file dữ liệu ngày công khai",

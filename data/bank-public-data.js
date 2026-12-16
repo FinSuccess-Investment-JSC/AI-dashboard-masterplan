@@ -1,7 +1,7 @@
 window.BANK_PUBLIC_DATA = {
   "schema_version": 1,
   "source_url": "https://eximbank.com.vn/tin-tuc/lai-suat-binh-quan-thang-trong-nam-2026",
-  "last_attempt_at": "2026-12-15T03:13:47.146714+00:00",
+  "last_attempt_at": "2026-12-16T00:34:46.250732+00:00",
   "observation_frequency": "monthly",
   "publication_frequency": "irregular",
   "polling_schedule": "daily 06:15 Asia/Ho_Chi_Minh via run_daily.sh",
@@ -9,9 +9,9 @@ window.BANK_PUBLIC_DATA = {
   "unit": "%/năm",
   "owner": "public-source",
   "limitation": "Chỉ Eximbank; lãi suất công bố, không phải Yield on Loans hoặc NIM. Trang năm 2026; cần nối năm mới riêng.",
-  "status": "loaded",
-  "error": null,
-  "last_checked_at": "2026-12-15T03:13:47.146714+00:00",
+  "status": "error",
+  "error": "Command '['curl', '--fail', '--silent', '--show-error', '--location', '--retry', '2', '--max-time', '40', 'https://eximbank.com.vn/tin-tuc/lai-suat-binh-quan-thang-trong-nam-2026']' returned non-zero exit status 22.",
+  "last_checked_at": "2026-12-16T00:34:46.250732+00:00",
   "points": [
     {
       "date": "2026-01-31",

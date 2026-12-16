@@ -1,33 +1,33 @@
 {
-  "run_at": "2026-12-15T03:13:29.699748+00:00",
-  "errors": 1,
+  "run_at": "2026-12-16T00:34:36.766215+00:00",
+  "errors": 0,
   "sources": {
     "wti": {
       "status": "ok",
       "latest_observation": "2026-12-08",
-      "last_success_at": "2026-12-10T00:34:19.012299+00:00",
-      "last_checked_at": "2026-12-10T00:34:19.012299+00:00",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "diesel": {
       "status": "ok",
       "latest_observation": "2026-12-08",
-      "last_success_at": "2026-12-10T00:34:19.012299+00:00",
-      "last_checked_at": "2026-12-10T00:34:19.012299+00:00",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "brent": {
       "status": "ok",
       "latest_observation": "2026-12-08",
-      "last_success_at": "2026-12-10T00:34:19.012299+00:00",
-      "last_checked_at": "2026-12-10T00:34:19.012299+00:00",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "gasoline": {
       "status": "ok",
       "latest_observation": "2026-12-08",
-      "last_success_at": "2026-12-10T00:34:19.012299+00:00",
-      "last_checked_at": "2026-12-10T00:34:19.012299+00:00",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "gasoline_stock": {
@@ -45,17 +45,17 @@
       "error": null
     },
     "hormuz": {
-      "status": "error",
-      "latest_observation": "2026-12-06",
-      "last_success_at": "2026-12-10T00:34:19.012299+00:00",
-      "last_checked_at": "2026-12-15T03:13:29.699748+00:00",
-      "error": "PortWatch: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (8760 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}"
+      "status": "ok",
+      "latest_observation": "2026-12-13",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
+      "error": null
     },
     "bab_el_mandeb": {
       "status": "ok",
-      "latest_observation": "2026-12-06",
-      "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-15T03:13:29.699748+00:00",
+      "latest_observation": "2026-12-13",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "cushing": {
@@ -67,23 +67,23 @@
     },
     "wti_curve": {
       "status": "ok",
-      "latest_observation": "2026-12-11",
-      "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-15T03:13:29.699748+00:00",
+      "latest_observation": "2026-12-14",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "brent_futures": {
       "status": "ok",
-      "latest_observation": "2026-12-11",
-      "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-15T03:13:29.699748+00:00",
+      "latest_observation": "2026-12-14",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "sugar_futures": {
       "status": "ok",
-      "latest_observation": "2026-12-11",
-      "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-15T03:13:29.699748+00:00",
+      "latest_observation": "2026-12-14",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "distillate_stock": {
@@ -138,15 +138,15 @@
     "retail_fuel": {
       "status": "ok",
       "latest_observation": "2026-12-10",
-      "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-15T03:13:29.699748+00:00",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "singapore_cracks": {
       "status": "ok",
-      "latest_observation": "2026-12-14",
-      "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-15T03:13:29.699748+00:00",
+      "latest_observation": "2026-12-15",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "world_balance": {
@@ -172,9 +172,9 @@
     },
     "coal_newcastle": {
       "status": "ok",
-      "latest_observation": "2026-12-14",
-      "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-15T03:13:29.699748+00:00",
+      "latest_observation": "2026-12-15",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "enso_oni": {
@@ -186,30 +186,30 @@
     },
     "lng_jkm": {
       "status": "ok",
-      "latest_observation": "2026-12-14",
-      "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-15T03:13:29.699748+00:00",
+      "latest_observation": "2026-12-15",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "nino34_weekly": {
       "status": "ok",
       "latest_observation": "2026-12-09",
-      "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-15T03:13:29.699748+00:00",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "henry_hub": {
       "status": "ok",
       "latest_observation": "2026-12-08",
-      "last_success_at": "2026-12-10T00:34:19.012299+00:00",
-      "last_checked_at": "2026-12-10T00:34:19.012299+00:00",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "vn_power_daily": {
       "status": "ok",
-      "latest_observation": "2026-12-13",
-      "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-15T03:13:29.699748+00:00",
+      "latest_observation": "2026-12-14",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     },
     "sugar_world_shares": {
@@ -235,9 +235,9 @@
     },
     "lng_jkm_history": {
       "status": "ok",
-      "latest_observation": "2026-12-11",
-      "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-15T03:13:29.699748+00:00",
+      "latest_observation": "2026-12-14",
+      "last_success_at": "2026-12-16T00:34:36.766215+00:00",
+      "last_checked_at": "2026-12-16T00:34:36.766215+00:00",
       "error": null
     }
   }

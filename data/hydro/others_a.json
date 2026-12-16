@@ -8,8 +8,8 @@
   "AVC",
   "CHP"
  ],
- "retrieved_at": "2026-12-15T16:39:09+07:00",
- "last_data_date": "2026-12-14",
+ "retrieved_at": "2026-12-16T08:24:44+07:00",
+ "last_data_date": "2026-12-15",
  "plants": [
   {
    "plant_id": "seb-ea-krong-rou",
@@ -61008,7 +61008,7 @@
    "qc_gwh": null,
    "orig_value": 152040,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "seb-ea-krong-rou",
@@ -61025,7 +61025,7 @@
    "qc_gwh": null,
    "orig_value": 157941,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "seb-ea-krong-rou",
@@ -63122,35 +63122,35 @@
    "plant_id": "seb-ea-krong-rou",
    "frequency": "month",
    "period_start": "2026-12-01",
-   "period_end": "2026-12-14",
-   "generation_gwh": 2.092169,
+   "period_end": "2026-12-15",
+   "generation_gwh": 2.274383,
    "kind": "generated",
    "status": "partial_mtd",
-   "mtd_gwh": 2.092169,
+   "mtd_gwh": 2.274383,
    "qtd_gwh": null,
    "ytd_gwh": null,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 2092169,
+   "orig_value": 2274383,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "seb-ea-krong-rou",
    "frequency": "year",
    "period_start": "2026-01-01",
-   "period_end": "2026-12-14",
-   "generation_gwh": 107.929253,
+   "period_end": "2026-12-15",
+   "generation_gwh": 108.111467,
    "kind": "generated",
    "status": "partial_ytd",
    "mtd_gwh": null,
    "qtd_gwh": null,
-   "ytd_gwh": 107.929253,
+   "ytd_gwh": 108.111467,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 107929253,
+   "orig_value": 108111467,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "tbc-thac-ba",
@@ -63819,52 +63819,52 @@
    "plant_id": "tbc-thac-ba",
    "frequency": "month",
    "period_start": "2026-12-01",
-   "period_end": "2026-12-14",
-   "generation_gwh": 4.6279,
+   "period_end": "2026-12-15",
+   "generation_gwh": 4.9036,
    "kind": "generated",
    "status": "partial_mtd",
-   "mtd_gwh": 4.6279,
+   "mtd_gwh": 4.9036,
    "qtd_gwh": null,
    "ytd_gwh": null,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 4627900,
+   "orig_value": 4903600,
    "orig_unit": "kWh",
-   "source_id": "s218"
+   "source_id": "s221"
   },
   {
    "plant_id": "tbc-thac-ba",
    "frequency": "quarter",
    "period_start": "2026-10-01",
-   "period_end": "2026-12-14",
-   "generation_gwh": 36.2151,
+   "period_end": "2026-12-15",
+   "generation_gwh": 36.4908,
    "kind": "generated",
    "status": "partial_qtd",
    "mtd_gwh": null,
-   "qtd_gwh": 36.2151,
+   "qtd_gwh": 36.4908,
    "ytd_gwh": null,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 36215100,
+   "orig_value": 36490800,
    "orig_unit": "kWh",
-   "source_id": "s218"
+   "source_id": "s221"
   },
   {
    "plant_id": "tbc-thac-ba",
    "frequency": "year",
    "period_start": "2026-01-01",
-   "period_end": "2026-12-14",
-   "generation_gwh": 397.5847,
+   "period_end": "2026-12-15",
+   "generation_gwh": 397.8604,
    "kind": "generated",
    "status": "partial_ytd",
    "mtd_gwh": null,
    "qtd_gwh": null,
-   "ytd_gwh": 397.5847,
+   "ytd_gwh": 397.8604,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 397584700,
+   "orig_value": 397860400,
    "orig_unit": "kWh",
-   "source_id": "s218"
+   "source_id": "s221"
   },
   {
    "plant_id": "vpd-nam-ma",
@@ -64873,35 +64873,35 @@
    "plant_id": "chp-a-luoi",
    "frequency": "month",
    "period_start": "2026-12-01",
-   "period_end": "2026-12-14",
-   "generation_gwh": 48.8594,
+   "period_end": "2026-12-15",
+   "generation_gwh": 52.49784,
    "kind": "generated",
    "status": "partial_mtd",
-   "mtd_gwh": 48.8594,
+   "mtd_gwh": 52.49784,
    "qtd_gwh": null,
    "ytd_gwh": null,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 48859400,
+   "orig_value": 52497840,
    "orig_unit": "kWh",
-   "source_id": "s219"
+   "source_id": "s222"
   },
   {
    "plant_id": "chp-a-luoi",
    "frequency": "year",
    "period_start": "2026-01-01",
-   "period_end": "2026-12-14",
-   "generation_gwh": 593.0333,
+   "period_end": "2026-12-15",
+   "generation_gwh": 596.67174,
    "kind": "generated",
    "status": "partial_ytd",
    "mtd_gwh": null,
    "qtd_gwh": null,
-   "ytd_gwh": 593.0333,
+   "ytd_gwh": 596.67174,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 593033300,
+   "orig_value": 596671740,
    "orig_unit": "kWh",
-   "source_id": "s219"
+   "source_id": "s222"
   },
   {
    "plant_id": "avc-a-vuong",
@@ -65020,7 +65020,7 @@
    "qc_gwh": null,
    "orig_value": 157646,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "tbc-thac-ba",
@@ -65071,7 +65071,7 @@
    "qc_gwh": null,
    "orig_value": 162151,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "seb-ea-krong-rou",
@@ -65088,7 +65088,7 @@
    "qc_gwh": null,
    "orig_value": 168759,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "seb-ea-krong-rou",
@@ -65105,7 +65105,7 @@
    "qc_gwh": null,
    "orig_value": 0,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "seb-ea-krong-rou",
@@ -65122,7 +65122,7 @@
    "qc_gwh": null,
    "orig_value": 169891,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "seb-ea-krong-rou",
@@ -65139,7 +65139,7 @@
    "qc_gwh": null,
    "orig_value": 168911,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "tbc-thac-ba",
@@ -65190,7 +65190,7 @@
    "qc_gwh": null,
    "orig_value": 164677,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "tbc-thac-ba",
@@ -65241,7 +65241,7 @@
    "qc_gwh": null,
    "orig_value": 170500,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "seb-ea-krong-rou",
@@ -65258,7 +65258,7 @@
    "qc_gwh": null,
    "orig_value": 170625,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "seb-ea-krong-rou",
@@ -65275,7 +65275,7 @@
    "qc_gwh": null,
    "orig_value": 169755,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "seb-ea-krong-rou",
@@ -65292,7 +65292,7 @@
    "qc_gwh": null,
    "orig_value": 0,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "seb-ea-krong-rou",
@@ -65309,7 +65309,7 @@
    "qc_gwh": null,
    "orig_value": 279273,
    "orig_unit": "kWh",
-   "source_id": "s217"
+   "source_id": "s220"
   },
   {
    "plant_id": "tbc-thac-ba",
@@ -65344,6 +65344,57 @@
    "orig_value": 789000,
    "orig_unit": "kWh",
    "source_id": "s219"
+  },
+  {
+   "plant_id": "seb-ea-krong-rou",
+   "frequency": "day",
+   "period_start": "2026-12-15",
+   "period_end": "2026-12-15",
+   "generation_gwh": 0.182214,
+   "kind": "generated",
+   "status": "actual",
+   "mtd_gwh": null,
+   "qtd_gwh": null,
+   "ytd_gwh": null,
+   "plan_gwh": null,
+   "qc_gwh": null,
+   "orig_value": 182214,
+   "orig_unit": "kWh",
+   "source_id": "s220"
+  },
+  {
+   "plant_id": "tbc-thac-ba",
+   "frequency": "day",
+   "period_start": "2026-12-15",
+   "period_end": "2026-12-15",
+   "generation_gwh": 0.2757,
+   "kind": "generated",
+   "status": "actual",
+   "mtd_gwh": null,
+   "qtd_gwh": null,
+   "ytd_gwh": null,
+   "plan_gwh": null,
+   "qc_gwh": null,
+   "orig_value": 275700,
+   "orig_unit": "kWh",
+   "source_id": "s221"
+  },
+  {
+   "plant_id": "chp-a-luoi",
+   "frequency": "day",
+   "period_start": "2026-12-15",
+   "period_end": "2026-12-15",
+   "generation_gwh": 3.63844,
+   "kind": "generated",
+   "status": "actual",
+   "mtd_gwh": null,
+   "qtd_gwh": null,
+   "ytd_gwh": null,
+   "plan_gwh": null,
+   "qc_gwh": null,
+   "orig_value": 3638440,
+   "orig_unit": "kWh",
+   "source_id": "s222"
   }
  ],
  "hydrology": [
@@ -65411,6 +65462,19 @@
    "rainfall_mm": 0.0,
    "operating_capacity_mw": null,
    "source_id": "s217"
+  },
+  {
+   "plant_id": "seb-ea-krong-rou",
+   "observation_date": "2026-12-15",
+   "upstream_level_m": null,
+   "downstream_level_m": null,
+   "inflow_m3s": null,
+   "turbine_flow_m3s": null,
+   "spill_flow_m3s": null,
+   "total_discharge_m3s": null,
+   "rainfall_mm": 0.0,
+   "operating_capacity_mw": null,
+   "source_id": "s220"
   }
  ],
  "revenue": [],
@@ -67910,6 +67974,36 @@
    "publication_date": "2026-12-15",
    "retrieved_at": "2026-12-15T11:18:13+07:00",
    "raw_file": "data/raw/hydro/others_a/CHP/snapshots/SanXuat_2026-12-15.html"
+  },
+  {
+   "source_id": "s220",
+   "url": "http://mientrungpid.com.vn/san-luong-thang",
+   "document": "Sản lượng tháng NMTĐ Ea Krông Rou (form POST tháng/năm)",
+   "page": null,
+   "extraction_method": "form_post",
+   "publication_date": null,
+   "retrieved_at": "2026-12-16T08:24:44+07:00",
+   "raw_file": "data/raw/hydro/others_a/SEB/snapshots/san-luong-thang_2026-12-16.html"
+  },
+  {
+   "source_id": "s221",
+   "url": "https://thacba.vn/",
+   "document": "Trang chủ thacba.vn - khối 'Tình hình sản xuất' (snapshot)",
+   "page": null,
+   "extraction_method": "html_parser",
+   "publication_date": "2026-12-16",
+   "retrieved_at": "2026-12-16T08:24:44+07:00",
+   "raw_file": "data/raw/hydro/others_a/TBC/snapshots/home_2026-12-16.html"
+  },
+  {
+   "source_id": "s222",
+   "url": "https://chp.vn/SanXuat.aspx",
+   "document": "chp.vn - Tình hình sản xuất điện (snapshot nhà máy A Lưới)",
+   "page": null,
+   "extraction_method": "html_parser",
+   "publication_date": "2026-12-16",
+   "retrieved_at": "2026-12-16T08:24:44+07:00",
+   "raw_file": "data/raw/hydro/others_a/CHP/snapshots/SanXuat_2026-12-16.html"
   }
  ],
  "coverage": [
@@ -67931,8 +68025,8 @@
    "plant_id": "chp-a-luoi",
    "frequency": "day",
    "first": "2026-12-02",
-   "last": "2026-12-14",
-   "n_obs": 5,
+   "last": "2026-12-15",
+   "n_obs": 6,
    "missing_periods": [
     "2026-12-01",
     "2026-12-04",
@@ -67943,7 +68037,6 @@
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-15",
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
@@ -67969,7 +68062,7 @@
    "plant_id": "chp-a-luoi",
    "frequency": "month",
    "first": "2026-12-01",
-   "last": "2026-12-14",
+   "last": "2026-12-15",
    "n_obs": 1,
    "missing_periods": [],
    "kinds": [
@@ -68027,7 +68120,7 @@
    "plant_id": "chp-a-luoi",
    "frequency": "year",
    "first": "2016-01-01",
-   "last": "2026-12-14",
+   "last": "2026-12-15",
    "n_obs": 10,
    "missing_periods": [
     "2017",
@@ -68056,8 +68149,8 @@
    "plant_id": "seb-ea-krong-rou",
    "frequency": "day",
    "first": "2015-11-01",
-   "last": "2026-12-14",
-   "n_obs": 3592,
+   "last": "2026-12-15",
+   "n_obs": 3593,
    "missing_periods": [
     "2015-11-24",
     "2016-01 (cả tháng, không có số ngày)",
@@ -68089,7 +68182,6 @@
     "2026-09 (cả tháng, không có số ngày)",
     "2026-10 (cả tháng, không có số ngày)",
     "2026-11 (cả tháng, không có số ngày)",
-    "2026-12-15",
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
@@ -68115,7 +68207,7 @@
    "plant_id": "seb-ea-krong-rou",
    "frequency": "month",
    "first": "2015-10-01",
-   "last": "2026-12-14",
+   "last": "2026-12-15",
    "n_obs": 124,
    "missing_periods": [],
    "kinds": [
@@ -68126,7 +68218,7 @@
    "plant_id": "seb-ea-krong-rou",
    "frequency": "year",
    "first": "2026-01-01",
-   "last": "2026-12-14",
+   "last": "2026-12-15",
    "n_obs": 1,
    "missing_periods": [],
    "kinds": [
@@ -68137,8 +68229,8 @@
    "plant_id": "tbc-thac-ba",
    "frequency": "day",
    "first": "2026-12-01",
-   "last": "2026-12-14",
-   "n_obs": 5,
+   "last": "2026-12-15",
+   "n_obs": 6,
    "missing_periods": [
     "2026-12-02",
     "2026-12-04",
@@ -68149,7 +68241,6 @@
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-15",
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
@@ -68175,7 +68266,7 @@
    "plant_id": "tbc-thac-ba",
    "frequency": "month",
    "first": "2026-12-01",
-   "last": "2026-12-14",
+   "last": "2026-12-15",
    "n_obs": 1,
    "missing_periods": [],
    "kinds": [
@@ -68186,7 +68277,7 @@
    "plant_id": "tbc-thac-ba",
    "frequency": "quarter",
    "first": "2026-10-01",
-   "last": "2026-12-14",
+   "last": "2026-12-15",
    "n_obs": 1,
    "missing_periods": [],
    "kinds": [
@@ -68197,7 +68288,7 @@
    "plant_id": "tbc-thac-ba",
    "frequency": "year",
    "first": "2013-01-01",
-   "last": "2026-12-14",
+   "last": "2026-12-15",
    "n_obs": 27,
    "missing_periods": [],
    "kinds": [
