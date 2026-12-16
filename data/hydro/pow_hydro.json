@@ -6,7 +6,7 @@
   "HNA"
  ],
  "retrieved_at": "2026-12-16T08:24:44+07:00",
- "last_data_date": "2026-10-31",
+ "last_data_date": "2026-11-30",
  "plants": [
   {
    "plant_id": "pow-hua-na",
@@ -2556,22 +2556,28 @@
    "frequency": "month",
    "period_start": "2026-11-01",
    "period_end": "2026-11-30",
-   "generation_gwh": null,
+   "generation_gwh": 54.2,
    "kind": "generated",
-   "status": "plan",
+   "status": "provisional",
    "mtd_gwh": null,
    "qtd_gwh": null,
    "ytd_gwh": null,
    "plan_gwh": 79.0,
-   "qc_gwh": null,
-   "orig_value": null,
+   "qc_gwh": 25.6,
+   "orig_value": 54.2,
    "orig_unit": "triệu kWh",
-   "source_id": "s206",
+   "source_id": "x1",
    "field_sources": {
     "plan_gwh": "s206",
-    "plan_revenue_vnd": "s206"
+    "plan_revenue_vnd": "s206",
+    "generation_gwh": "x1",
+    "qc_gwh": "x1"
    },
-   "plan_revenue_vnd": 72900000000.0
+   "plan_revenue_vnd": 72900000000.0,
+   "accuracy": {
+    "generation_gwh": "số từ workbook người dùng (không có PDF tương ứng đã tải)",
+    "qc_gwh": "số từ workbook người dùng (không có PDF tương ứng đã tải)"
+   }
   },
   {
    "plant_id": "pow-dakdrinh",
@@ -5672,22 +5678,28 @@
    "frequency": "month",
    "period_start": "2026-11-01",
    "period_end": "2026-11-30",
-   "generation_gwh": null,
+   "generation_gwh": 42.6,
    "kind": "generated",
-   "status": "plan",
+   "status": "provisional",
    "mtd_gwh": null,
    "qtd_gwh": null,
    "ytd_gwh": null,
    "plan_gwh": 37.3,
-   "qc_gwh": null,
-   "orig_value": null,
+   "qc_gwh": 20.0,
+   "orig_value": 42.6,
    "orig_unit": "triệu kWh",
-   "source_id": "s206",
+   "source_id": "x1",
    "field_sources": {
     "plan_gwh": "s206",
-    "plan_revenue_vnd": "s206"
+    "plan_revenue_vnd": "s206",
+    "generation_gwh": "x1",
+    "qc_gwh": "x1"
    },
-   "plan_revenue_vnd": 53100000000.0
+   "plan_revenue_vnd": 53100000000.0,
+   "accuracy": {
+    "generation_gwh": "số từ workbook người dùng (không có PDF tương ứng đã tải)",
+    "qc_gwh": "số từ workbook người dùng (không có PDF tương ứng đã tải)"
+   }
   },
   {
    "plant_id": "pow-hua-na",
@@ -8650,6 +8662,20 @@
   },
   {
    "plant_id": "pow-dakdrinh",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "frequency": "month",
+   "revenue_vnd": 69100000000,
+   "definition": "doanh thu bán điện tạm tính thị trường điện (chưa VAT, chưa thuế/phí tài nguyên; không gồm sản lượng/doanh thu ngoài thị trường)",
+   "vat_basis": "chưa VAT",
+   "status": "provisional",
+   "orig_value": 69.1,
+   "orig_unit": "tỷ VNĐ",
+   "source_id": "x1",
+   "accuracy": "số từ workbook người dùng"
+  },
+  {
+   "plant_id": "pow-dakdrinh",
    "period_start": "2026-10-01",
    "period_end": "2026-10-31",
    "frequency": "month",
@@ -10744,6 +10770,20 @@
    "orig_value": "104,0",
    "orig_unit": "tỷ VNĐ",
    "source_id": "s203"
+  },
+  {
+   "plant_id": "pow-hua-na",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "frequency": "month",
+   "revenue_vnd": 59700000000,
+   "definition": "doanh thu bán điện tạm tính thị trường điện (chưa VAT, chưa thuế/phí tài nguyên; không gồm sản lượng/doanh thu ngoài thị trường)",
+   "vat_basis": "chưa VAT",
+   "status": "provisional",
+   "orig_value": 59.7,
+   "orig_unit": "tỷ VNĐ",
+   "source_id": "x1",
+   "accuracy": "số từ workbook người dùng"
   },
   {
    "plant_id": "pow-hua-na",
@@ -13346,8 +13386,8 @@
    "plant_id": "pow-dakdrinh",
    "frequency": "month",
    "first": "2018-07-01",
-   "last": "2026-10-31",
-   "n_obs": 91,
+   "last": "2026-11-30",
+   "n_obs": 92,
    "missing_periods": [
     "2018-09",
     "2018-10",
@@ -13398,8 +13438,8 @@
    "plant_id": "pow-hua-na",
    "frequency": "month",
    "first": "2018-07-01",
-   "last": "2026-10-31",
-   "n_obs": 90,
+   "last": "2026-11-30",
+   "n_obs": 91,
    "missing_periods": [
     "2018-09",
     "2018-10",

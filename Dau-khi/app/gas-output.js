@@ -29,8 +29,8 @@ function demandKpis() {
   const tiles = [{k: 'Khí nội địa vào bờ (PV GAS)', v: nf(dom.at(-1) / 1000, 2), u: 'tỷ m³', s: `năm 2025 · ${yoyTxt(dom.at(-1), dom.at(-2))}`, sp: spark(dom, G.dry)},
     {k: 'LNG nhập khẩu qua kho Thị Vải', v: nf(lng.at(-1) / 1000, 2), u: 'tỷ m³', s: `năm 2025 · ${yoyTxt(lng.at(-1), lng.at(-2))}`, sp: spark(lng, G.lng)}];
   const comp = PCO?.companies; if (comp) {
-    const ids = {PGV: ['phumy', 'baria'], POW: ['camau', 'nt1', 'nt2', 'nt34']}, tot = m => { let s = 0, n = 0; Object.entries(ids).forEach(([c, ps]) => ps.forEach(p => { const i = comp[c].months.indexOf(m); const v = i < 0 ? null : comp[c].output[p]?.[i]; if (v != null) { s += v; n++; } })); return n ? s : null; };
-    const ms = comp.POW.months, last = ms.at(-1), prev = ms[ms.indexOf(last) - 12], s12 = ms.slice(-12).map(tot);
+    const ids = {PGV: ['phumy', 'baria'], POW: ['camau', 'nt1', 'nt2', 'nt34']}, tot = m => { if (Object.keys(ids).some(c => !comp[c].months.includes(m))) return null; let s = 0, n = 0; Object.entries(ids).forEach(([c, ps]) => ps.forEach(p => { const i = comp[c].months.indexOf(m); const v = i < 0 ? null : comp[c].output[p]?.[i]; if (v != null) { s += v; n++; } })); return n ? s : null; };
+    const ms = comp.POW.months.filter(m => comp.PGV.months.includes(m)), last = ms.at(-1), prev = ms[ms.indexOf(last) - 12], s12 = ms.slice(-12).map(tot);
     tiles.push({k: 'Điện khí PGV + POW (6 nhà máy)', v: nf(tot(last), 0), u: 'triệu kWh', s: `${LB.m(last)} · ${yoyTxt(tot(last), prev ? tot(prev) : null) || 'chưa đủ kỳ so sánh'}`, sp: spark(s12, G.fo)});
   }
   tiles.push({k: 'Khí khô cấp cho khách hàng điện', v: '~70', u: '% sản lượng', s: 'bình quân 2019–2025 là 76% (FPTS); số tuyệt đối theo nhóm chưa có chuỗi công bố'});
@@ -53,15 +53,15 @@ function chartPower() {
   function paint() {
     const sel = ctl.get('p'), v = ctl.get('v'), ps = sel === 'all' ? PLANTS : sel === 'nt' ? PLANTS.filter(p => p.id.startsWith('nt')) : PLANTS.filter(p => p.id === sel);
     const lb = months.map(m => LB.m(m) + (est.has(m) && ps.some(p => p.c === 'PGV') ? '*' : ''));
-    const tot = m => { let s = 0, n = 0; ps.forEach(p => { const x = val(p, m); if (x != null) { s += x; n++; } }); return n ? s : null; };
+    const tot = m => { if (ps.some(p => !comp[p.c].months.includes(m))) return null;  /* một doanh nghiệp chưa công bố tháng này: không cộng thiếu */ let s = 0, n = 0; ps.forEach(p => { const x = val(p, m); if (x != null) { s += x; n++; } }); return n ? s : null; };
     const yoy = (f, m) => { const i = months.indexOf(m); const a = f(m), b = i >= 12 ? f(months[i - 12]) : null; return a != null && b ? +((a / b - 1) * 100).toFixed(1) : null; };
-    const cf = (list, m) => { let o = 0, c = 0; list.forEach(p => { const x = val(p, m); if (x != null) { o += x; c += p.mw * days(m) * 24 / 1000; } }); return c ? +(o / c * 100).toFixed(1) : null; };
+    const cf = (list, m) => { if (list.some(p => !comp[p.c].months.includes(m))) return null; let o = 0, c = 0; list.forEach(p => { const x = val(p, m); if (x != null) { o += x; c += p.mw * days(m) * 24 / 1000; } }); return c ? +(o / c * 100).toFixed(1) : null; };
     let ds, o;
     if (v === 'out') { ds = ps.map(p => ({label: p.n, data: months.map(m => val(p, m)), type: 'bar', color: p.col, unit: 'triệu kWh', dig: 1})); if (ps.length > 1) ds.push({label: 'Tổng', data: months.map(tot), color: '#1F2A5C', w: 2, pr: 0, unit: 'triệu kWh', dig: 0, hideLegend: false}); o = {stacked: true, zero: true, yTitle: 'triệu kWh', digits: 0}; }
     else if (v === 'yoy') { ds = ps.map(p => ({label: p.n + ' · YoY', data: months.map(m => yoy(mm => val(p, mm), m)), color: p.col, unit: '%', dig: 1, pr: 2})); if (ps.length > 1) ds.push({label: 'Tổng · YoY', data: months.map(m => yoy(tot, m)), color: '#1F2A5C', w: 3, unit: '%', dig: 1, pr: 2}); o = {yTitle: '% so cùng kỳ', digits: 1}; }
     else { ds = ps.map(p => ({label: p.n, data: months.map(m => cf([p], m)), color: p.col, unit: '%', dig: 1, pr: 2})); if (ps.length > 1) ds.push({label: 'Nhóm đang chọn', data: months.map(m => cf(ps, m)), color: '#1F2A5C', w: 3, unit: '%', dig: 1, pr: 2}); o = {yTitle: '% công suất lắp đặt', digits: 1}; }
     render(card, lb, ds, o);
-    const last = months.at(-1), ts = tot(last), tp = months.length > 12 ? tot(months[months.length - 13]) : null;
+    const last = months.filter(m => tot(m) != null).at(-1) || months.at(-1), li = months.indexOf(last), ts = tot(last), tp = li >= 12 ? tot(months[li - 12]) : null;
     setSub(card, `${LB.m(last).slice(1)}: ${nf(ts, 0)} triệu kWh${ts != null && tp ? ` (${ts >= tp ? '+' : ''}${nf((ts / tp - 1) * 100, 1)}% so cùng kỳ)` : ''} · ${sel === 'all' ? '6 nhà máy' : ps.map(p => p.n).join(', ')} · triệu kWh/tháng`);
   }
   paint();
