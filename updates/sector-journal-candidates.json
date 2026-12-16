@@ -690,6 +690,52 @@
    "freq": "m",
    "source_file": "data/construction-public-data.json",
    "found": "2026-12-15T17:22+07:00"
+  },
+  {
+   "sector": "Van-tai-bien",
+   "kind": "price",
+   "key": "bcti",
+   "label": "Baltic Clean Tanker Index",
+   "unit": "điểm",
+   "date": "2026-12-15",
+   "value": 2891.0,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 2493.0
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 2364.0
+   },
+   "chg_day_pct": 15.96,
+   "chg_5d_pct": 22.29,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/shipping-public-data.json",
+   "found": "2026-12-16T09:13+07:00"
+  },
+  {
+   "sector": "Dien",
+   "kind": "price",
+   "key": "lng_jkm",
+   "label": "LNG JKM",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-15",
+   "value": 21.704,
+   "prev": {
+    "date": "2026-12-14",
+    "value": 21.398
+   },
+   "week_ago": {
+    "date": "2026-12-08",
+    "value": 24.774
+   },
+   "chg_day_pct": 1.43,
+   "chg_5d_pct": -12.39,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/daily-data.js",
+   "found": "2026-12-16T09:13+07:00"
   }
  ]
 }
