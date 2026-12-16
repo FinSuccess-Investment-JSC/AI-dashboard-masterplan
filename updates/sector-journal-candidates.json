@@ -736,6 +736,29 @@
    "freq": "d",
    "source_file": "data/daily-data.js",
    "found": "2026-12-16T09:13+07:00"
+  },
+  {
+   "sector": "Tom",
+   "kind": "price",
+   "key": "shrimp50_camau",
+   "label": "Tôm thẻ 50 con/kg Cà Mau",
+   "unit": "nghìn VND/kg",
+   "date": "2026-12-07",
+   "value": 119,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 116
+   },
+   "week_ago": {
+    "date": "2026-08-28",
+    "value": 98
+   },
+   "chg_day_pct": 2.59,
+   "chg_5d_pct": 21.43,
+   "back": 4,
+   "freq": "m",
+   "source_file": "data/seafood-public-data.json",
+   "found": "2026-12-16T17:34+07:00"
   }
  ]
 }
