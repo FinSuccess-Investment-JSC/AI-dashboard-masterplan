@@ -22,9 +22,10 @@ JS_OUT = ROOT / 'data' / 'power-corp-output.js'
 COMPANIES = {
     'POW': {
         'name': 'PV Power (POW)', 'sheet': 'Volume tracking',
-        # nhãn trong file → (mã, tên hiển thị, loại hình, màu); chỉ nhà máy điện khí
+        # nhãn trong file → (mã, tên hiển thị, loại hình, màu); nhà máy điện khí và than (Vũng Áng 1 thêm 16/12/2026)
         'plants': {
             'NMĐ Cà Mau 1&2': ('camau', 'Cà Mau 1&2', 'gas', '#1D2678'),
+            'NMĐ Vũng Áng 1': ('va1', 'Vũng Áng 1', 'coal', '#B8443A'),
             'NMĐ Nhơn Trạch 1': ('nt1', 'Nhơn Trạch 1', 'gas', '#6171C5'),
             'NMĐ Nhơn Trạch 2': ('nt2', 'Nhơn Trạch 2', 'gas', '#C98A00'),
             'NT 3&4': ('nt34', 'Nhơn Trạch 3&4', 'gas', '#861C52'),

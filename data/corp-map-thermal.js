@@ -23,7 +23,7 @@ window.CORP_MAP_DATA.thermal = {
       src: [['Wikipedia', 'https://en.wikipedia.org/wiki/List_of_power_stations_in_Vietnam'], ['Tọa độ: OSM (NT1)', 'https://www.openstreetmap.org/way/400202736'], ['Tọa độ: OSM (NT3)', 'https://www.openstreetmap.org/node/13574238475'], ['NT3&4: VnEconomy', 'https://en.vneconomy.vn/vietnams-first-lng-power-complex-starts-commercial-operation.htm'], ['POW: BCTN 2025', 'https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/POW_Baocaothuongnien_2025.pdf']]},
     {id: 'vungang1', name: 'Vũng Áng 1', company: 'POW', lat: 18.0965, lon: 106.3813, mw: 1200, status: 'op', type: 'Than', prov: 'Hà Tĩnh', cod: '2014',
       units: '—', stake: '100% (PV Power)', fuel: 'Than (nguồn: N/A)',
-      outs: [],
+      outs: [['POW', 'va1', 'Vũng Áng 1']],
       src: [['Wikipedia', 'https://en.wikipedia.org/wiki/List_of_power_stations_in_Vietnam'], ['Tọa độ: OSM', 'https://www.openstreetmap.org/way/983545570'], ['POW: BCTN 2025', 'https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/POW_Baocaothuongnien_2025.pdf']]},
     {id: 'quynhlap', name: 'LNG Quỳnh Lập (đang xây)', company: 'POW', lat: 19.2756, lon: 105.7802, mw: 1500, status: 'con', type: 'LNG', prov: 'Nghệ An', cod: '2028 (dự kiến)', approx: true,
       units: '—', stake: 'Liên danh POW – SK Innovation – NASU (tỷ lệ: N/A)', fuel: 'LNG nhập',
