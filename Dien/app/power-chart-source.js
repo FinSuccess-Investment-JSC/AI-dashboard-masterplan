@@ -17,7 +17,7 @@ const firstPart = t => clean(t).replace(/^Nguồn\s*:\s*/i, '').split(/\.\s+(?=[
 // Chart không có dòng nguồn trong mã gốc: nguồn ghi tay theo tiêu đề (khớp phần đầu tiêu đề).
 const MANUAL = [
   [/^Sản lượng điện từ đầu năm|^Tỷ trọng nhiệt điện than|^Công suất đặt cuối 2025/, 'EVN · bản tin vận hành hệ thống điện ngày'],
-  [/^Giá thị trường điện \(FMP\)/, 'PGV · bản tin nhà đầu tư tháng'],
+  [/^Giá thị trường điện \(FMP\)/, 'PGV · bản tin nhà đầu tư tháng; T11/2026: PV Power'],
   [/^Giá bán lẻ bình quân/, 'EVN · QĐ 1305/QĐ-EVN'],
   [/^Chi phí than\/kWh/, 'World Bank Pink Sheet; QĐ 1692/QĐ-BCT; NHNN; PGV'],
   [/^Chuỗi giá trị/, 'EVN · bản tin vận hành ngày (tỷ trọng sản lượng); báo cáo thường niên doanh nghiệp'],

@@ -325,7 +325,7 @@ function hydroEconCard() {
   const fm = new Map(fmp.map(r => [r.period, r.fmp])), fy = m => { const a = fm.get(m), b = fm.get(back(m + '-01').slice(0, 7)); return fin(a) && fin(b) ? (a / b - 1) * 100 : null; };
   const list = months.filter(m => m.m <= M && monthCmp.get(m.m)?.ok).slice(-24);
   const c = newCard('dien-pp-hydro-econ', 'Thủy điện: sản lượng và giá thị trường điện, so cùng kỳ (%)', '% so cùng tháng năm trước · sản lượng thủy điện (cùng ngày đối chiếu) · FMP bình quân tháng',
-    `Nguồn: ${link(EVN_URL, 'EVN · bản tin vận hành ngày')} · FMP theo bản tin IR PGV. Doanh thu thực nhận phụ thuộc Qc và giá hợp đồng từng nhà máy.`, {kind: 'public', cadence: 'monthly', table: true});
+    `Nguồn: ${link(EVN_URL, 'EVN · bản tin vận hành ngày')} · FMP theo bản tin IR PGV, PV Power. Doanh thu thực nhận phụ thuộc Qc và giá hợp đồng từng nhà máy.`, {kind: 'public', cadence: 'monthly', table: true});
   const hy = m => monthCmp.get(m)?.get('hydro')?.yoy ?? null;
   const model = {key: 'dien-pp-hydro-econ', categories: list.map(m => ms(m.m)), unit: '%', digits: 1, zeroBase: false, time: true,
     series: [{name: 'Sản lượng thủy điện', color: '#2938A8', kind: 'line', values: list.map(m => hy(m.m))}, {name: 'FMP', color: '#c98a00', kind: 'line', values: list.map(m => fy(m.m))}], aria: 'Sản lượng thủy điện và FMP so cùng kỳ'};
@@ -341,7 +341,7 @@ function spreadCard(kind) {
   if (rows.length < 3) return null;
   const name = coal ? 'Chi phí nhiên liệu than nhập (ước tính)' : 'Chi phí nhiên liệu LNG (ước tính)';
   const c = newCard('dien-pp-spread-' + kind, `Giá thị trường điện (FMP) so với chi phí nhiên liệu ${coal ? 'than nhập' : 'LNG'} ước tính (đ/kWh)`, 'đ/kWh · theo tháng · chi phí = giá nhiên liệu tham chiếu × suất hao nhiệt × tỷ giá cùng tháng',
-    `Nguồn: FMP theo bản tin IR PGV · ${link('https://www.worldbank.org/en/research/commodity-markets', 'World Bank Pink Sheet')} (${coal ? 'than Úc' : 'LNG Nhật'}) · tỷ giá bình quân tháng. Suất hao nhiệt theo giả định của trang; chi phí ước tính, không phải chi phí thực tế của từng nhà máy.`, {kind: 'public', cadence: 'monthly', table: true});
+    `Nguồn: FMP theo bản tin IR PGV, PV Power · ${link('https://www.worldbank.org/en/research/commodity-markets', 'World Bank Pink Sheet')} (${coal ? 'than Úc' : 'LNG Nhật'}) · tỷ giá bình quân tháng. Suất hao nhiệt theo giả định của trang; chi phí ước tính, không phải chi phí thực tế của từng nhà máy.`, {kind: 'public', cadence: 'monthly', table: true});
   const model = {key: 'dien-pp-spread-' + kind, categories: rows.map(r => ms(r.m)), unit: 'đ/kWh', digits: 0, zeroBase: false, time: true,
     series: [{name: 'FMP', color: '#2938A8', kind: 'line', values: rows.map(r => r.fmp)}, {name, color: coal ? '#3d4653' : '#c98a00', kind: 'line', values: rows.map(r => r.cost)}], aria: 'FMP so với chi phí nhiên liệu ước tính'};
   renders[kind].push(() => mount(c.querySelector('.pp-host'), model));
@@ -595,7 +595,7 @@ function build() {
     concl: fmpLast ? `FMP ${ml(fmpLast.period)} ${nf(fmpLast.fmp, 0)} đ/kWh, ${pc(F.price.fmpMoM)} so tháng trước, ${pc(F.price.fmpYoY)} so cùng kỳ. FMP là giá thị trường, không phải giá bán thực nhận của mọi nhà máy.` : '',
     metrics: [['FMP', nf(fmpLast?.fmp, 0) + ' đ/kWh', fmpLast ? ml(fmpLast.period) : ''], ['So cùng kỳ', pc(F.price.fmpYoY)], ['Bình quân từ đầu năm', fmpYtd ? pc((fmpYtd.cur / fmpYtd.prev - 1) * 100) : '—', fmpYtd ? fmpYtd.n + ' tháng' : '']],
     impl: 'FMP cao có lợi cho phần điện năng ngoài Qc của nhà máy chào giá trực tiếp; nhà máy Qc cao hoặc gián tiếp tham gia gần như không hưởng.', main: C('dien-15') || H2('chFmpTrend'),
-    deep: {method: 'FMP bình quân tháng từ bản tin IR PGV; CAN là giá năm, không trừ FMP tháng với CAN năm để suy SMP tháng.'}}));
+    deep: {method: 'FMP bình quân tháng từ bản tin IR PGV (T11/2026: PV Power); CAN là giá năm, không trừ FMP tháng với CAN năm để suy SMP tháng.'}}));
   panes.economics.append(qpanel({id: 'econ-fuel', num: '4.2', q: 'Giá nhiên liệu đầu vào đang đi hướng nào?', lv: 'A',
     concl: coal3 || jkm3 ? `So 3 tháng trước: than Newcastle ${pc(coal3?.pct)}, LNG JKM ${pc(jkm3?.pct)}${hh3 ? `, khí Henry Hub ${pc(hh3.pct)}` : ''}. Đây là giá tham chiếu quốc tế, không phải giá nhiên liệu theo hợp đồng của từng nhà máy.` : '',
     impl: 'Than nhập và LNG đắt lên làm chi phí biến đổi của nhiệt điện tăng; phần không được chuyển ngang vào giá bán sẽ bào mòn biên.',

@@ -91,7 +91,7 @@
 <script src="app/power-ree-detail.js?v=371065edd129" defer></script>
 <script src="app/power-hydro-monitor.js?v=cc65e2a450cd" defer></script>
 <script src="app/corp-map.js?v=8696b8013261" defer></script>
-<script src="../data/corp-map-thermal.js?v=b27911805dd9" defer></script>
+<script src="../data/corp-map-thermal.js?v=bee19180b285" defer></script>
 <script src="../data/corp-map-hydro.js?v=d2c0f3668871" defer></script>
 <script src="../data/corp-map-re.js?v=1c8ae6fd86c9" defer></script>
 <script src="app/corp-map-thermal.js?v=0d9382f9907a" defer></script>
@@ -105,14 +105,14 @@
 <script src="../data/procurement/loader.js?v=cc5a45c136df" defer></script>
 <script src="../Dau-thau/app/procurement.js?v=46ec736cb469" defer></script>
 <link rel="stylesheet" href="../Dau-thau/app/procurement.css?v=df50ecfca551">
-<script src="app/power-picture.js?v=d6516825769e" defer></script>
+<script src="app/power-picture.js?v=6d2a2d65ea94" defer></script>
 <script src="../data/power-overview.js?v=b84ece377c7e" defer></script>
 <script src="../data/power-plant-summary.js?v=68bf061cc4d1" defer></script>
-<script src="app/power-overview-visual.js?v=f388a9cb44f3" defer></script>
+<script src="app/power-overview-visual.js?v=409bdd92f549" defer></script>
 <link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
 <script src="../data/rs-flow/power.js?v=ecfa271dde72" defer></script>
 <script src="app/rs-flow.js?v=805e249aa383" defer></script>
-<script src="app/power-overview.js?v=2eb105535f98" defer></script>
+<script src="app/power-overview.js?v=710860e7d836" defer></script>
 <script src="app/power-plant-map.js?v=d6a8c67ed5dc" defer></script>
 <script src="../data/power-backtest-nav.js?v=fcc5a0b756ef" defer></script>
 <script src="../data/power-backtest-evt.js?v=c4c1604eb470" defer></script>
@@ -121,8 +121,8 @@
 <script src="../data/power-cycle.js?v=42c9de6c3c05" defer></script>
 <script src="../data/power-cycle-research.js?v=1bf173b06383" defer></script>
 <script src="app/power-cycle-core.js?v=00af218acf0d" defer></script>
-<script src="app/power-cycle.js?v=9c30b48dcfc3" defer></script>
-<script src="app/power-chart-source.js?v=d5ff98ab4457" defer></script>
+<script src="app/power-cycle.js?v=f922cf669515" defer></script>
+<script src="app/power-chart-source.js?v=19152406946e" defer></script>
 <script src="app/power-labels.js?v=6e633cf95d7c" defer></script>
 <script src="app/site-navigation.js?v=84ca93b7475b" data-release="20261216T022457Z"></script>
 <script src="../data/site-nav.js?v=5d24c57ff03e"></script>
@@ -421,13 +421,13 @@
       </div>
       <div class="card" data-block-id="dien-15" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Giá thị trường điện: FMP theo tháng, CAN theo năm</div>
-        <div class="chart-sub">đ/kWh · FMP = SMP + CAN tại từng chu kỳ giao dịch · FMP bình quân tháng từ IR PGV</div>
+        <div class="chart-sub">đ/kWh · FMP = SMP + CAN tại từng chu kỳ giao dịch · FMP bình quân tháng từ IR PGV; T11/2026 từ thông cáo PV Power</div>
         <div id="chFmpTrend"></div>
-        <div class="legend"><span class="li"><span class="dot" style="background:#2938A8"></span>FMP · PGV</span><span class="li"><span class="dot" style="background:#C29100"></span>CAN bình quân năm · mốc tham chiếu</span></div>
+        <div class="legend"><span class="li"><span class="dot" style="background:#2938A8"></span>FMP bình quân tháng</span><span class="li"><span class="dot" style="background:#C29100"></span>CAN bình quân năm · mốc tham chiếu</span></div>
         <div class="can-year-strip"><span>CAN 2024 <b>330,47</b></span><span>CAN 2025 <b>47,74</b></span><span>CAN 2026 <b>129</b> đ/kWh</span></div>
-        <div class="conf-note">FMP bình quân 10T/2026: <b>1.483 đ/kWh</b>, tăng <b>55,2%</b> so bình quân 10T/2025 (tự tính từ 10 mức tháng PGV, chưa trọng số theo ngày).</div>
+        <div class="conf-note">FMP bình quân 11T/2026: <b>1.509 đ/kWh</b>, tăng <b>68,6%</b> so bình quân 11T/2025 (tự tính từ 11 mức tháng, chưa trọng số theo ngày).</div>
         <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>CAN 2023 để trống vì tài liệu doanh nghiệp ghi hai mức bình quân khác nhau. CAN 2024–2026 là bình quân cả năm theo kế hoạch, không phải CAN từng tháng; không lấy FMP tháng trừ mức này để suy SMP tháng.</div></details>
-        <div class="source-note">FMP chỉ dùng <a href="https://www.genco3.com/data/files/20250210/638747777356047107_0.pdf" target="_blank" rel="noopener">PGV IR tháng 12/2024, tr. 4 (2023–2024)</a> và <a href="https://www.genco3.com/data/files/20261120/639307806800313479_0.pdf" target="_blank" rel="noopener">PGV IR tháng 10/2026 (đăng 20/11/2026, số liệu đến 30/10/2026), tr. 3 (2025–10/2026)</a>; kiểm tra 24/11/2026. CAN bình quân năm 2024: 330,47 đ/kWh; 2025: 47,74 đ/kWh theo <a href="https://pvpower.vn/pow-media/to-ir/POW_BCTN-2025-TV---6-4-26.pdf" target="_blank" rel="noopener">PV Power BCTN 2025, tr. 58</a> và <a href="https://thuvienphapluat.vn/van-ban/Tai-nguyen-Moi-truong/Quyet-dinh-3621-QD-BCT-2024-Ke-hoach-van-hanh-thi-truong-ban-buon-dien-canh-tranh-2025-639438.aspx" target="_blank" rel="noopener">QĐ 3621/QĐ-BCT (2025)</a>. CAN 2026: 129 đ/kWh theo <a href="https://www.reecorp.com/wp-content/uploads/2026/03/20260330-ree-bao-cao-thuong-nien-nam-2025.pdf" target="_blank" rel="noopener">REE BCTN 2025</a>. CAN 2023: PV Power ghi 300,76, còn <a href="https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2025/04/25/File_1_9899_20250425_-_SHP_-_Bien_ban_Nghi_quyet_va_TL_DHDCD_thuong_nien_2025_Signed-da_nen.pdf" target="_blank" rel="noopener">SHP ghi 297,7</a> đ/kWh. Công thức FMP theo <a href="https://vbpl.vn/bocongthuong/Pages/vbpq-toanvan.aspx?ItemID=175369" target="_blank" rel="noopener">Thông tư 16/2025/TT-BCT, Điều 82</a>. SMP phản ánh giá điện năng biên theo huy động; NSMO không công bố dữ liệu giờ.</div>
+        <div class="source-note">FMP: <a href="https://www.genco3.com/data/files/20250210/638747777356047107_0.pdf" target="_blank" rel="noopener">PGV IR tháng 12/2024, tr. 4 (2023–2024)</a> và <a href="https://www.genco3.com/data/files/20261120/639307806800313479_0.pdf" target="_blank" rel="noopener">PGV IR tháng 10/2026 (đăng 20/11/2026, số liệu đến 30/10/2026), tr. 3 (2025–10/2026)</a>, <a href="https://pvpower.vn/vi/post/thong-cao-nha-dau-tu-thang-11-nam-2026-7255.htm" target="_blank" rel="noopener">PV Power, thông cáo nhà đầu tư tháng 11/2026 (T11/2026)</a>; kiểm tra 16/12/2026. CAN bình quân năm 2024: 330,47 đ/kWh; 2025: 47,74 đ/kWh theo <a href="https://pvpower.vn/pow-media/to-ir/POW_BCTN-2025-TV---6-4-26.pdf" target="_blank" rel="noopener">PV Power BCTN 2025, tr. 58</a> và <a href="https://thuvienphapluat.vn/van-ban/Tai-nguyen-Moi-truong/Quyet-dinh-3621-QD-BCT-2024-Ke-hoach-van-hanh-thi-truong-ban-buon-dien-canh-tranh-2025-639438.aspx" target="_blank" rel="noopener">QĐ 3621/QĐ-BCT (2025)</a>. CAN 2026: 129 đ/kWh theo <a href="https://www.reecorp.com/wp-content/uploads/2026/03/20260330-ree-bao-cao-thuong-nien-nam-2025.pdf" target="_blank" rel="noopener">REE BCTN 2025</a>. CAN 2023: PV Power ghi 300,76, còn <a href="https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2025/04/25/File_1_9899_20250425_-_SHP_-_Bien_ban_Nghi_quyet_va_TL_DHDCD_thuong_nien_2025_Signed-da_nen.pdf" target="_blank" rel="noopener">SHP ghi 297,7</a> đ/kWh. Công thức FMP theo <a href="https://vbpl.vn/bocongthuong/Pages/vbpq-toanvan.aspx?ItemID=175369" target="_blank" rel="noopener">Thông tư 16/2025/TT-BCT, Điều 82</a>. SMP phản ánh giá điện năng biên theo huy động; NSMO không công bố dữ liệu giờ.</div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-fmp-trend"></table></div></details>
       </div>
     </div>
@@ -1031,21 +1031,22 @@ const tariffDates=['20/03/2019','04/05/2023','09/11/2023','11/10/2024','10/05/20
 barLineChart('chTariff',{categories:tariffDates,series:[{name:'Giá bán lẻ bình quân',kind:'line',color:S1,values:tariffVals}],unit:'đ/kWh',digits:0,height:250,rotateLabels:false,zeroBase:false});
 fillTable('tbl-tariff',['Áp dụng từ','đ/kWh','Mức tăng','Văn bản'],tariffDates.map((d,i)=>[d,fmt(tariffVals[i],2),tariffChange[i],['QĐ 648/QĐ-BCT','QĐ 377/QĐ-EVN','QĐ 1416/QĐ-EVN','QĐ 1046/QĐ-EVN','QĐ 599/QĐ-EVN','QĐ 1305/QĐ-EVN'][i]]));
 
-/* FMP tháng: chỉ bảng IR PGV T12/2024 (2023–24) và T10/2026 (2025–26).
+/* FMP tháng: bảng IR PGV T12/2024 (2023–24) và T10/2026 (2025–10/2026); tháng PGV chưa đăng lấy thông cáo PV Power (T11/2026), khai ở fmpPow.
    CAN là bình quân năm theo tài liệu, không nội suy thành CAN tháng thực tế. */
 const fmpYears={
   2023:[1456,1915,1697,1964,1943,1626,1464,783,998,829,794,1289],
   2024:[1441,1422,1635,1748,1560,1032,1126,1507,987,1497,1566,1590],
   2025:[978,1355,1408,1404,1230,487,637,849,690,518,290,885],
-  2026:[1142,1191,1538,1754,1650,1734,1280,1203,1555,1787]
+  2026:[1142,1191,1538,1754,1650,1734,1280,1203,1555,1787,1767]
 };
+const fmpPow={'2026-11':'2026-12-16'}; // tháng lấy từ PV Power → ngày biết; bỏ khi đã có bản tin PGV
 const canYear={2024:330.47,2025:47.74,2026:129};
-const fmpRows=Object.entries(fmpYears).flatMap(([year,values])=>values.map((fmp,i)=>({period:year+'-'+String(i+1).padStart(2,'0'),year:+year,fmp,can:canYear[year]??null})));
+const fmpRows=Object.entries(fmpYears).flatMap(([year,values])=>values.map((fmp,i)=>({period:year+'-'+String(i+1).padStart(2,'0'),year:+year,fmp,can:canYear[year]??null})).map(r=>fmpPow[r.period]?{...r,known:fmpPow[r.period],src:'PV Power, thông cáo T'+(+r.period.slice(5))+'/'+r.year}:r));
 barLineChart('chFmpTrend',{categories:fmpRows.map(r=>r.period),tickLabels:fmpRows.map(r=>r.period.slice(5)+'/'+r.period.slice(2,4)),series:[
-  {name:'FMP · PGV',kind:'line',color:S1,values:fmpRows.map(r=>r.fmp),markers:false},
+  {name:'FMP bình quân tháng',kind:'line',color:S1,values:fmpRows.map(r=>r.fmp),markers:false},
   {name:'CAN bình quân năm',kind:'line',color:S4,values:fmpRows.map(r=>r.can),markers:false}
-],unit:'đ/kWh',digits:0,height:260,rotateLabels:false,maxLabels:6,ariaLabel:'Giá FMP bình quân tháng theo PGV và CAN bình quân năm 2023 đến tháng 10 năm 2026'});
-fillTable('tbl-fmp-trend',['Tháng','FMP PGV (đ/kWh)','CAN bình quân năm (đ/kWh)','Nguồn FMP'],fmpRows.map(r=>[r.period,fmt(r.fmp,0),r.can==null?'Chưa đối chiếu':fmt(r.can,2),r.year<=2024?'PGV IR T12/2024':'PGV IR T10/2026']));
+],unit:'đ/kWh',digits:0,height:260,rotateLabels:false,maxLabels:6,ariaLabel:'Giá FMP bình quân tháng theo PGV, PV Power và CAN bình quân năm 2023 đến tháng 11 năm 2026'});
+fillTable('tbl-fmp-trend',['Tháng','FMP (đ/kWh)','CAN bình quân năm (đ/kWh)','Nguồn FMP'],fmpRows.map(r=>[r.period,fmt(r.fmp,0),r.can==null?'Chưa đối chiếu':fmt(r.can,2),r.src||(r.year<=2024?'PGV IR T12/2024':'PGV IR T10/2026')]));
 
 /* Lỗ lũy kế công ty mẹ EVN (tỷ đồng, số âm) — chart bỏ 25/11/2026 theo yêu cầu người dùng; giữ số cho POWER_CORE */
 const lossLabels=['Cuối 2024','Cuối 2025','30/06/2026'],lossVals=[-44792,-5611,0];

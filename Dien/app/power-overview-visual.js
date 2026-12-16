@@ -94,7 +94,7 @@ function charts(ctx, D) {
       ...(fmpYtd ? [{l: `FMP bình quân ${fmpYtd.n} tháng ${fmpLast.year} (tham chiếu DPPA)`, v: fmpYtd.cur, c: '#861C52'}] : [])];
     host.innerHTML = `<figure class="vz-fig"><figcaption><b>Giá hợp đồng ${kind === 'wind' ? 'điện gió' : 'điện mặt trời'} theo cơ chế</b><span>đ/kWh · FIT quy đổi theo tỷ giá ${fxLast ? ms(fxLast[0]) : '—'}</span></figcaption>
       <p class="vz-take">Cùng một kWh, dự án FIT nhận giá cao hơn nhiều so với giá chuyển tiếp hay trần khung giá mới: rà soát FIT là rủi ro giá lớn nhất của nhóm này.</p>${bars(rows, 'đ/kWh (trần khung giá là mức tối đa đàm phán, không phải giá thực nhận)')}
-      <div class="source-note">Nguồn: tab Policy · Tax · Trade (QĐ 13/2020, QĐ 39/2018, QĐ 21/QĐ-BCT, QĐ ${kind === 'wind' ? '2945' : '2946'}/QĐ-BCT); FMP: PGV; tỷ giá: NHNN/WiData.</div></figure>` +
+      <div class="source-note">Nguồn: tab Policy · Tax · Trade (QĐ 13/2020, QĐ 39/2018, QĐ 21/QĐ-BCT, QĐ ${kind === 'wind' ? '2945' : '2946'}/QĐ-BCT); FMP: PGV, PV Power; tỷ giá: NHNN/WiData.</div></figure>` +
       ((POL.dppa?.models || []).length ? `<div class="vz-dppa">${POL.dppa.models.map(m => `<div><b>DPPA ${esc(m.title.toLowerCase())}</b><div class="vz-mini">${m.flow.map((f, i) => `${i ? '<span aria-hidden="true">→</span>' : ''}<em>${esc(f.t)}${f.d ? `<small>${esc(f.d)}</small>` : ''}</em>`).join('')}</div></div>`).join('')}</div>` : '');
   };
   return {
@@ -127,7 +127,7 @@ function charts(ctx, D) {
     coal_nc: host => { const L = rec('coal_newcastle').slice(-260); host.innerHTML = card('Giá than Newcastle', 'USD/tấn · giá đóng cửa phiên, 1 năm', 'Nguồn: ICE (hợp đồng tương lai), cập nhật tự động.', '');
       mount(host.querySelector('.vz-host'), {key: 'vz-coalnc', categories: L.map(r => r.date), tickLabels: L.map(r => r.date.slice(8, 10) + '/' + r.date.slice(5, 7)), unit: 'USD/tấn', digits: 1, zeroBase: false, time: true, height: 230, aria: 'Giá than Newcastle', series: [{name: 'Newcastle', color: PAL.coal, kind: 'line', values: L.map(r => r.value)}]}); },
     coal_out: seasonChart('coal', 'Nhiệt điện than', PAL.coal),
-    fmp_trend: host => { const L = fmp.slice(-36); host.innerHTML = card('Giá thị trường điện (FMP) theo tháng', 'đ/kWh · FMP = SMP + CAN', 'Nguồn: bản tin IR PGV. Chỉ áp dụng cho phần sản lượng thanh toán theo giá thị trường của nhà máy tham gia trực tiếp.', '');
+    fmp_trend: host => { const L = fmp.slice(-36); host.innerHTML = card('Giá thị trường điện (FMP) theo tháng', 'đ/kWh · FMP = SMP + CAN', 'Nguồn: bản tin IR PGV; T11/2026: PV Power. Chỉ áp dụng cho phần sản lượng thanh toán theo giá thị trường của nhà máy tham gia trực tiếp.', '');
       mount(host.querySelector('.vz-host'), {key: 'vz-fmp', categories: L.map(r => r.period), tickLabels: L.map(r => ms(r.period)), unit: 'đ/kWh', digits: 0, zeroBase: false, time: true, height: 230, aria: 'FMP theo tháng', series: [{name: 'FMP', color: PAL.commercial, kind: 'line', values: L.map(r => r.fmp)}]}); },
     gas_supply: host => { const g = ctx.O.gas_supply; if (!g) { host.remove(); return; }
       host.innerHTML = card('Nguồn cung khí: khí ẩm nội địa và LNG nhập khẩu', 'triệu m³ · theo năm', esc(g.source || ''), '');

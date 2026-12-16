@@ -22,7 +22,7 @@ const stockUrl = t => O.stock_dashboards.paths[t] ? O.stock_dashboards.base + O.
 const chip = (t, title) => { const u = stockUrl(t); return u ? `<a class="ov-tk" href="${u}" target="_blank" rel="noopener" title="${esc(title || 'Mở trang phân tích cổ phiếu ' + t)}">${t}<span aria-hidden="true">↗</span></a>` : `<span class="ov-tk" title="${esc(title || 'Chưa có trang phân tích cổ phiếu')}">${t}</span>`; };
 const expo = g => O.companies.flatMap(c => c.exposure.filter(e => e.group === g).map(e => ({t: c.ticker, ...e})));
 const NOAA_URL = 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml';
-const PGV_NOTE = 'FMP: danh mục PGV, tự tính bình quân tháng';
+const PGV_NOTE = 'FMP: PGV, PV Power, tự tính bình quân tháng';
 const ymd = d => d.toISOString().slice(0, 10);
 const TODAY = ymd(new Date());
 
@@ -118,7 +118,7 @@ if (fmpYoY != null) {
   if (opp(cy) || opp(ly)) add({id: 'spread', kind: fmpYoY > 0 ? 'support' : 'risk', seg: ['coal', 'gas'], lv: 'B', title: 'Giá điện so với chi phí',
     obs: `${ml(fmpLast.period)}: FMP ${pc(fmpYoY)}, than Úc ${pc(cy)}, LNG Nhật ${pc(ly)} so cùng kỳ (World Bank).`, cmp: '',
     interp: fmpYoY > 0 ? 'Giá điện thị trường tăng trong khi chi phí nhiên liệu tham chiếu giảm: chênh lệch giá − chi phí mở rộng.' : 'Giá điện thị trường giảm trong khi chi phí nhiên liệu tham chiếu tăng: chênh lệch thu hẹp.',
-    impl: 'Có ý nghĩa với phần bán ngoài Qc của nhà máy nhiệt điện; xem chênh lệch giá điện – chi phí nhiên liệu ước tính ở tab Bức tranh ngành › Giá & biên.', valid: 'Chênh lệch FMP − chi phí nhiên liệu biến đổi.', src: 'PGV · World Bank', asOf: fmpLast.period});
+    impl: 'Có ý nghĩa với phần bán ngoài Qc của nhà máy nhiệt điện; xem chênh lệch giá điện – chi phí nhiên liệu ước tính ở tab Bức tranh ngành › Giá & biên.', valid: 'Chênh lệch FMP − chi phí nhiên liệu biến đổi.', src: 'PGV, PV Power · World Bank', asOf: fmpLast.period});
 }
 if (tChg != null && tChg < 0) add({id: 'retail', kind: 'risk', seg: ['hydro', 'coal', 'gas', 're'], lv: 'C', title: 'Giá bán lẻ & EVN',
   obs: `Giá bán lẻ bình quân ${nf(tLast, 2)} đ/kWh từ ${esc(tariffDates.at(-1))}, <b>${pc(tChg)}</b> so mức trước.`, cmp: '',

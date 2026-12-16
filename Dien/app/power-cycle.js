@@ -87,8 +87,8 @@ const MD = (() => {
     return [m.p, {p: m.p, ok, days: m.days, cal, known: C.addDays(m.last, 1), avg, share, pmax: m.days >= 0.9 * cal ? m.pmax : null, evnOut: m.days === cal ? m.out / 1000 : null}];
   }));
 })();
-// FMP (PGV IR) trong script cuối trang; ngày biết theo nhãn nguồn của bảng FMP trên trang: số đến 2024 từ PGV IR T12/2024 (tệp đăng 10/02/2025), từ 2025 từ PGV IR T10/2026.
-const FMP = (glob('fmpRows') || []).filter(r => fin(r.fmp)).map(r => ({p: r.period, v: r.fmp, known: r.year <= 2024 ? '2025-02-10' : '2026-10-31'}));
+// FMP (PGV IR) trong script cuối trang; ngày biết theo nhãn nguồn của bảng FMP trên trang: số đến 2024 từ PGV IR T12/2024 (tệp đăng 10/02/2025), từ 2025 từ PGV IR T10/2026; tháng lấy từ PV Power có r.known riêng.
+const FMP = (glob('fmpRows') || []).filter(r => fin(r.fmp)).map(r => ({p: r.period, v: r.fmp, known: r.known || (r.year <= 2024 ? '2025-02-10' : '2026-10-31')}));
 // LNG JKM (Yahoo Finance, không chính thức): bình quân tháng của các phiên, chỉ tháng đã kết thúc.
 const JKM = (() => { const g = new Map(); recs('lng_jkm_history').forEach(r => { if (!fin(r.value)) return; const k = r.date.slice(0, 7), x = g.get(k) || {s: 0, n: 0}; x.s += r.value; x.n++; g.set(k, x); });
   return [...g].sort((a, b) => a[0].localeCompare(b[0])).map(([p, x]) => ({p, v: x.s / x.n, known: C.addDays(C.monthEnd(p), 1)})); })();
@@ -837,9 +837,9 @@ function indicatorDefs(vk) {
       : {id: 'mix', q: `${SHARE_KEY[vk][1]} chiếm bao nhiêu trong sản lượng toàn hệ thống?`, sub: `Toàn hệ thống · tỷ trọng ${sh[1].toLowerCase()} (% sản lượng), bình quân tháng`, src: evnSrc + '; tự tính', unit: '%', digits: 1,
         how: 'đường đi lên là nguồn này được huy động nhiều hơn so với các nguồn khác.',
         series: M => { const R = mdBy(M); return [{name: 'Tỷ trọng ' + sh[1].toLowerCase(), color: sh[2], values: R.map(r => r && fin(r.share[sh[0]]) ? +r.share[sh[0]].toFixed(2) : null)}]; }},
-    fmp: {id: 'fmp', q: 'Giá thị trường điện (FMP) đang lên hay xuống?', sub: 'Giá thị trường toàn phần FMP bình quân tháng (đ/kWh)', src: 'PGV – tài liệu nhà đầu tư (bảng FMP trên trang)', unit: 'đ/kWh', digits: 0,
+    fmp: {id: 'fmp', q: 'Giá thị trường điện (FMP) đang lên hay xuống?', sub: 'Giá thị trường toàn phần FMP bình quân tháng (đ/kWh)', src: 'PGV, PV Power – tài liệu nhà đầu tư (bảng FMP trên trang)', unit: 'đ/kWh', digits: 0,
       how: 'FMP là giá thị trường; chỉ phần sản lượng ngoài hợp đồng (Qc) hưởng trực tiếp, không phải giá bán thực nhận của mọi nhà máy.',
-      note: 'Ngày biết theo tài liệu nguồn: số đến 2024 từ PGV IR T12/2024, từ 2025 từ PGV IR T10/2026.', season: {id: 'fmp', name: 'FMP', color: '#2938A8'},
+      note: 'Ngày biết theo tài liệu nguồn: số đến 2024 từ PGV IR T12/2024, từ 2025 từ PGV IR T10/2026, T11/2026 từ thông cáo PV Power.', season: {id: 'fmp', name: 'FMP', color: '#2938A8'},
       series: M => { const m = seriesOf('fmp', vk, Dx); return [{name: 'FMP', color: '#2938A8', values: M.map(p => m.has(p) ? m.get(p) : null)}]; }},
     oni: {id: 'oni', q: 'ENSO đang nghiêng về El Niño (khô) hay La Niña (mưa nhiều)?', sub: 'Chỉ số ONI (°C, trung bình trượt 3 tháng, điểm đặt ở tháng giữa mùa)', src: 'NOAA CPC – Oceanic Niño Index', unit: '°C', digits: 2,
       how: 'trên +0,5 là El Niño (thường ít mưa, nước về hồ kém ở Việt Nam), dưới −0,5 là La Niña; độ trễ so với sản lượng thủy điện xem kiểm tra ghi dưới chart (tính từ dữ liệu).',
@@ -1486,7 +1486,7 @@ function s7(host) {
       <li>Giá cổ phiếu là giá điều chỉnh cổ tức (adClose), VN-Index là chỉ số giá: chênh so thị trường nghiêng có lợi cho rổ khoảng bằng tỷ suất cổ tức; chưa điều chỉnh beta.</li>
       <li>Doanh thu nhóm và sản lượng hệ thống khác phạm vi: không suy giá bán điện từ hai chuỗi này.</li></ul></div>
     <div><h4>Quy ước của engine</h4><ul>${li(conv)}</ul>
-      <h4>Nguồn</h4><ul>${Object.values(P.meta?.sources || {}).map(t => `<li>${esc(t)}</li>`).join('')}<li>Bản tin ngày EVN, ONI (NOAA CPC), LNG JKM (${esc(SD.lng_jkm_history?.source_name || 'Yahoo Finance')}), FMP (PGV IR): dữ liệu đã nạp trên trang Điện.</li></ul>
+      <h4>Nguồn</h4><ul>${Object.values(P.meta?.sources || {}).map(t => `<li>${esc(t)}</li>`).join('')}<li>Bản tin ngày EVN, ONI (NOAA CPC), LNG JKM (${esc(SD.lng_jkm_history?.source_name || 'Yahoo Finance')}), FMP (PGV IR, PV Power): dữ liệu đã nạp trên trang Điện.</li></ul>
       <p>Dữ liệu dựng ${esc(dmy((P.built_at || '').slice(0, 10)))}. Pha và sự kiện tính sẵn bởi build_power_cycle.py; trang chỉ lọc theo ngày, đổi gốc và vẽ.</p>
       <p><button type="button" class="cy-btn" data-cy="csv">Xuất CSV</button> <small>Vận hành, tài chính, giá rổ và VN-Index theo phiên, sự kiện của phân ngành đang chọn.</small></p></div>
   </div>`;
