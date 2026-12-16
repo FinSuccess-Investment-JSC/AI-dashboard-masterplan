@@ -1,6 +1,7 @@
-Lượt C,D 15/12: xong 10/10, hàng chờ còn 155
-📈 Hàng chờ B: 29 mục (ngưỡng 25); mục tới hạn cũ nhất chờ 39 ngày; 1 mục lỗi liên tiếp. Thêm một giờ chạy cho routine Wi 09:00 hoặc tăng TAKE.
-📈 Hàng chờ C,D: 126 mục (ngưỡng 120); mục cũ nhất chờ 47 ngày. Thêm một giờ chạy cho routine tài liệu 13:00 hoặc tăng TAKE.
-Cập nhật: Bán lẻ BHX 10T/2026 ~52.000 tỷ (+35%); Điện ENSO NOAA 10/12 (ONI SON +2,73) + hồ thủy điện đến 14/12; Thép thêm vụ Anh CBPG thép mạ (2/12); Bank thêm TT50/2026 (LDR 95%, hiệu lực 1/12).
-Không đổi: xây dựng giá VL, bảo hiểm, đường, FMP, BĐS Q3 (thêm nguồn đối chiếu).
-Test: 11 lỗi + 1 fail có sẵn trước thay đổi (cùng số khi stash). Chưa kiểm giao diện bằng trình duyệt.
+Lượt B 16/12: xong 10/15 (4 ngành), hàng chờ B còn 21 mục
+📈 Hàng chờ B: mục tới hạn cũ nhất chờ 40 ngày (ngưỡng 21); 1 mục lỗi liên tiếp. Cách xử lý: thêm một giờ chạy cho routine Wi 09:00 (cùng prompt) hoặc tăng TAKE.
+📈 Hàng chờ C,D: 127 mục (ngưỡng 120); cũ nhất chờ 48 ngày. Cách xử lý: thêm giờ chạy routine 13:00 hoặc tăng TAKE.
+Đã cập nhật: thủy sản (XK 11/2026 1.117,7 tr USD), vận tải biển (BDI 3.223 ngày 15/12), xây dựng (vốn NS 11/2026, giá VLXD), bảo hiểm (ratio_ins Q3/2026, TPCP 10Y 4,493%).
+LỖI: 5 mục định giá/BCTC ngành (seafood/shipping/construction/insurance .wi.valuation, insurance.wi.quarterly) vì sector_id trong contract là mã cũ, WiData v3 trả rỗng (vd Thủy sản=577, Vận tải biển=527, Bảo hiểm=406/617). Cần cập nhật contract.
+LỖI: shipping.wi.fearnleys: wi_data_commodity 404 cả 19 chỉ tiêu 1269xxx.
+Chưa kiểm giao diện bằng trình duyệt. Test có sẵn 1 fail + 11 lỗi y hệt trước khi sửa.

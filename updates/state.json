@@ -354,14 +354,16 @@
    "quiet": 0
   },
   "seafood.wi.monthly": {
-   "lastAttempt": "2026-12-02T09:17:44+07:00",
-   "lastSuccess": "2026-12-02T09:17:44+07:00",
-   "lastNote": "Wi thủy sản: XK thủy sản T10/2026 1.263,6 triệu USD; nhập khẩu Mỹ/EU đến T9/2026"
+   "lastAttempt": "2026-12-16T09:24:56+07:00",
+   "lastSuccess": "2026-12-16T09:24:56+07:00",
+   "lastNote": "Wi tháng đến 11/2026 (XK thủy sản 1.117,7 tr USD); giá cá tra/tôm đến 12/2026",
+   "quiet": 0
   },
   "seafood.wi.weekly": {
-   "lastAttempt": "2026-12-02T09:17:44+07:00",
-   "lastSuccess": "2026-12-02T09:17:44+07:00",
-   "lastNote": "Wi cá tra/tôm đến 27/11/2026"
+   "lastAttempt": "2026-12-16T09:24:56+07:00",
+   "lastSuccess": "2026-12-16T09:24:56+07:00",
+   "lastNote": "giá thủy sản/thức ăn đến 16/12/2026",
+   "quiet": 0
   },
   "seafood.duties": {
    "lastAttempt": "2026-10-09T23:21:14+07:00",
@@ -398,24 +400,30 @@
    "quiet": 0
   },
   "seafood.wi.valuation": {
-   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastAttempt": "2026-12-16T09:24:56+07:00",
    "lastSuccess": "2026-12-02T09:17:45+07:00",
-   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ",
+   "lastError": "sector_id 238,235 là mã cũ, WiData v3 trả rỗng (Thủy sản=577, TACN=582); cần đổi contract",
+   "attempts": 1
   },
   "shipping.wi.daily": {
-   "lastAttempt": "2026-12-02T09:17:45+07:00",
-   "lastSuccess": "2026-12-02T09:17:45+07:00",
-   "lastNote": "Wi vận tải biển: BDI 3.049, Brent 94,41 (02/12/2026), BDTI/BCTI đến 01/12"
+   "lastAttempt": "2026-12-16T09:24:56+07:00",
+   "lastSuccess": "2026-12-16T09:24:56+07:00",
+   "lastNote": "Wi macro đến 11/2026; BDI 3.223 (15/12)",
+   "quiet": 0
   },
   "shipping.wi.weekly": {
-   "lastAttempt": "2026-12-02T09:17:45+07:00",
-   "lastSuccess": "2026-12-02T09:17:45+07:00",
-   "lastNote": "Wi vận tải biển cập nhật cùng lượt (ngày 02/12/2026)"
+   "lastAttempt": "2026-12-16T09:24:56+07:00",
+   "lastSuccess": "2026-12-16T09:24:56+07:00",
+   "lastNote": "BDI/BDTI/BCTI đến 15/12/2026",
+   "quiet": 0
   },
   "shipping.wi.valuation": {
-   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastAttempt": "2026-12-16T09:24:56+07:00",
    "lastSuccess": "2026-12-02T09:17:45+07:00",
-   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ",
+   "lastError": "sector_id 185,309 là mã cũ, trả rỗng (Vận tải biển=527, Cảng biển=534)",
+   "attempts": 1
   },
   "shipping.outlook": {
    "lastAttempt": "2026-12-01T13:02:41+07:00",
@@ -450,19 +458,23 @@
    "lastNote": "Hormuz 3,6/ngày, Bab el-Mandeb 27,8/ngày (1–18/10); kết luận không đổi"
   },
   "construction.wi.monthly": {
-   "lastAttempt": "2026-11-27T09:19:55+07:00",
-   "lastSuccess": "2026-11-27T09:19:55+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-16T09:24:56+07:00",
+   "lastSuccess": "2026-12-16T09:24:56+07:00",
+   "lastNote": "Wi tháng đến 11/2026; giá VLXD đến 12/2026",
+   "quiet": 0
   },
   "construction.wi.weekly": {
-   "lastAttempt": "2026-12-02T09:17:45+07:00",
-   "lastSuccess": "2026-12-02T09:17:45+07:00",
-   "lastNote": "Wi xây dựng: nhựa đường/than/thép đến 01/12/2026; xi măng/đá/cát chỉ đến T10"
+   "lastAttempt": "2026-12-16T09:24:56+07:00",
+   "lastSuccess": "2026-12-16T09:24:56+07:00",
+   "lastNote": "giá VLXD đến 12/2026",
+   "quiet": 0
   },
   "construction.wi.valuation": {
-   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastAttempt": "2026-12-16T09:24:56+07:00",
    "lastSuccess": "2026-12-02T09:17:45+07:00",
-   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ",
+   "lastError": "sector_id 281,264,260,170,171 là mã cũ, trả rỗng",
+   "attempts": 1
   },
   "construction.disbursement": {
    "lastAttempt": "2026-10-29T13:12:41+07:00",
@@ -500,24 +512,30 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 11/10/2026"
   },
   "insurance.wi.quarterly": {
-   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastAttempt": "2026-12-16T09:24:57+07:00",
    "lastSuccess": "2026-12-02T09:17:45+07:00",
-   "lastNote": "Wi bảo hiểm: ratio_ins đã gọi lại; sector_fs_ins trả rỗng (cây v3), giữ số cũ"
+   "lastNote": "Wi bảo hiểm: ratio_ins đã gọi lại; sector_fs_ins trả rỗng (cây v3), giữ số cũ",
+   "lastError": "sector_fs_ins sector_id 151,285,154 là mã cũ, trả rỗng",
+   "attempts": 1
   },
   "insurance.wi.monthly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-11-27T09:19:56+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-16T09:24:56+07:00",
+   "lastSuccess": "2026-12-16T09:24:56+07:00",
+   "lastNote": "LS huy động 12T 5,64% (11/2026); TPCP 10Y 4,493% (16/12)",
+   "quiet": 0
   },
   "insurance.wi.weekly": {
-   "lastAttempt": "2026-12-02T09:17:45+07:00",
-   "lastSuccess": "2026-12-02T09:17:45+07:00",
-   "lastNote": "Wi lợi suất TPCP 10Y 4,541% (02/12/2026); huy động 12T nhóm NHTM lớn T11 5,64%"
+   "lastAttempt": "2026-12-16T09:24:56+07:00",
+   "lastSuccess": "2026-12-16T09:24:56+07:00",
+   "lastNote": "TPCP 10Y 4,493% (16/12/2026)",
+   "quiet": 0
   },
   "insurance.wi.valuation": {
-   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastAttempt": "2026-12-16T09:24:57+07:00",
    "lastSuccess": "2026-12-02T09:17:45+07:00",
-   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ",
+   "lastError": "sector_ratio_daily sector_id cũ, trả rỗng",
+   "attempts": 1
   },
   "insurance.market": {
    "lastAttempt": "2026-10-29T13:12:41+07:00",
@@ -737,9 +755,10 @@
    "lastNote": "Mở hhv.com.vn bản tin IR Q3/2026 (30/10/2026, PDF): số 9T2026 đã có trong trang; chỉ số giá Bắc Ninh chưa kiểm"
   },
   "insurance.wi.ratio": {
-   "lastAttempt": "2026-12-02T09:17:46+07:00",
-   "lastSuccess": "2026-12-02T09:17:46+07:00",
-   "lastNote": "ratio_ins gọi lại đến 2026"
+   "lastAttempt": "2026-12-16T09:24:57+07:00",
+   "lastSuccess": "2026-12-16T09:24:57+07:00",
+   "lastNote": "ratio_ins Q3/2026",
+   "quiet": 0
   },
   "insurance.reinsurance": {
    "lastAttempt": "2026-11-18T13:04:21+07:00",
@@ -773,9 +792,9 @@
    "lastNote": "Mở vanban.chinhphu.vn trang 1 (văn bản 15–24/11/2026): không có văn bản khung giá dịch vụ cảng biển mới (chỉ TT 71/2026/TT-BCT về phân hạng trung tâm logistics). Chưa có số công suất bến mới. Không sửa trang."
   },
   "shipping.wi.fearnleys": {
-   "lastAttempt": "2026-12-02T09:17:46+07:00",
-   "lastError": "Wi trả 404 cho cả 19 chỉ tiêu Fearnleys (02/12/2026); giữ số cũ, các khối BDI/Brent/cước dầu đã cập nhật",
-   "attempts": 18,
+   "lastAttempt": "2026-12-16T09:24:56+07:00",
+   "lastError": "wi_data_commodity 404 cho cả 19 indicator 1269xxx",
+   "attempts": 19,
    "stuck": true
   },
   "shipping.derived": {
@@ -8483,37 +8502,9 @@
    "signals": []
   },
   {
-   "id": "seafood.wi.monthly",
-   "tier": "B",
-   "title": "Wi: XK thủy sản tổng và theo Mỹ, Trung Quốc, Nhật, Hàn",
-   "since": "2026-12-04T10:34:53+07:00",
-   "reasons": [
-    "lịch 04/12 07:00",
-    "lịch 09/12 07:00",
-    "lịch 10/12 07:00",
-    "lịch 15/12 07:00",
-    "lịch 16/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "seafood.wi.valuation",
    "tier": "B",
    "title": "Wi: định giá phân ngành (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-04T10:34:53+07:00",
-   "reasons": [
-    "lịch 04/12 07:00",
-    "lịch 09/12 07:00",
-    "lịch 10/12 07:00",
-    "lịch 15/12 07:00",
-    "lịch 16/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.wi.daily",
-   "tier": "B",
-   "title": "Wi: BDTI, BCTI, BDI; vận chuyển đường biển, chỉ số giá vận tải, XNK",
    "since": "2026-12-04T10:34:53+07:00",
    "reasons": [
     "lịch 04/12 07:00",
@@ -8535,19 +8526,6 @@
     "lịch 10/12 07:00",
     "lịch 15/12 07:00",
     "lịch 16/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "construction.wi.monthly",
-   "tier": "B",
-   "title": "Wi: vốn NSNN thực hiện, sản lượng thép, xi măng, IIP, XK thép, clinker, tín dụng, GDP xây dựng",
-   "since": "2026-12-04T10:34:53+07:00",
-   "reasons": [
-    "lịch 04/12 07:00",
-    "lịch 09/12 07:00",
-    "lịch 10/12 07:00",
-    "lịch 15/12 07:00"
    ],
    "signals": []
   },
@@ -8574,19 +8552,6 @@
     "lịch 04/12 07:00",
     "lịch 09/12 07:00",
     "lịch 10/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "insurance.wi.monthly",
-   "tier": "B",
-   "title": "Wi: lãi suất huy động 12 tháng, sản lượng ô tô, xe máy, huy động dân cư",
-   "since": "2026-12-04T10:34:53+07:00",
-   "reasons": [
-    "lịch 04/12 07:00",
-    "lịch 09/12 07:00",
-    "lịch 10/12 07:00",
-    "lịch 15/12 07:00"
    ],
    "signals": []
   },
@@ -8642,18 +8607,6 @@
     "lịch 10/12 07:00",
     "lịch 15/12 07:00",
     "lịch 16/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "insurance.wi.ratio",
-   "tier": "B",
-   "title": "Wi: tỷ lệ bồi thường thuần, cơ cấu lợi nhuận, danh mục đầu tư, cơ cấu phí từng mã (ratio_ins)",
-   "since": "2026-12-04T10:34:53+07:00",
-   "reasons": [
-    "lịch 04/12 07:00",
-    "lịch 09/12 07:00",
-    "lịch 10/12 07:00"
    ],
    "signals": []
   },
@@ -8975,56 +8928,12 @@
    "signals": []
   },
   {
-   "id": "seafood.wi.weekly",
-   "tier": "B",
-   "title": "Wi: giá cá tra nguyên liệu, cá giống, tôm thẻ 50 con; khô đậu, ngô CBOT",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.wi.weekly",
-   "tier": "B",
-   "title": "Wi: Brent, dầu nhiên liệu Trung Quốc",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "construction.wi.weekly",
-   "tier": "B",
-   "title": "Wi: thép CB300 Hòa Phát, HRC, quặng, than cốc, than Newcastle, thép phế, nhựa đường; xi măng, đá (Sở XD)",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "materials.wi.steel_brand",
    "tier": "B",
    "title": "Wi: giá thép CB240 D6 và D10 theo hãng (Hòa Phát, Việt Đức, Việt Sing, …), giá báo cuối tháng",
    "since": "2026-12-09T13:08:32+07:00",
    "reasons": [
     "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "insurance.wi.weekly",
-   "tier": "B",
-   "title": "Wi: lợi suất TPCP 10 năm",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
    ],
    "signals": []
   },
@@ -9307,7 +9216,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-16T07:43:47+07:00",
+ "updatedAt": "2026-12-16T09:24:57+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
