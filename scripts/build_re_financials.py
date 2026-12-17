@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from re_fin_items import ITEMS, TICKERS as TICKERS_ALL, GROUPS, COMPANIES, CONSOLIDATION, ASSOCIATES  # noqa: E402
+from fin_da import da_note, fix_da  # noqa: E402
 
 RAW = ROOT / 'data/raw/public/fs_re_full_vndirect.json'
 OUT = ROOT / 'data/re-financials.json'
@@ -82,12 +83,13 @@ def main():
                 if it['model'] == 3:
                     x = v.get(str(it['code']))
                     ycf[t][it['id']].append(None if x is None else round(x * it.get('sign', 1) / 1e9, 3))
+        fix_da(t, rows, ycf[t], periods, years_all, checks)
     items = [{k: it[k] for k in ('id', 'name', 'kind', 'model', 'code')} for it in ITEMS if it['id'] != 'cip_old']
     payload = {
         'schema': 1, 'built_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'captured': raw['captured'],
         'source': 'BCTC hợp nhất theo quý (VNDirect finfo)', 'url': raw['url'], 'unit': 'tỷ đồng',
         'periods': periods, 'groups': GROUPS, 'companies': companies, 'consolidation': CONSOLIDATION, 'associates': ASSOCIATES,
-        'items': items, 'data': data, 'years': years_all, 'cf_annual': ycf, 'checks': checks, 'stale': raw.get('stale', []),
+        'items': items, 'data': data, 'years': years_all, 'cf_annual': ycf, 'checks': checks, 'da_note': da_note(checks), 'stale': raw.get('stale', []),
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
     OUT_JS.write_text('window.RE_FIN = ' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8', newline='\n')

@@ -13,7 +13,7 @@ const nf = (v, d = 0) => fin(v) ? v.toLocaleString('vi-VN', {minimumFractionDigi
 const sg = (v, d = 1) => fin(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), d) : '—';
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
 const qLabel = p => /Q\d$/.test(p) ? `Q${p.slice(-1)}/${p.slice(0, 4)}` : p;
-const SRC = `<a href="https://api-finfo.vndirect.com.vn/v4/financial_statements" target="_blank" rel="noopener">BCTC quý toàn doanh nghiệp (VNDirect finfo)</a>`;
+const SRC = `<a href="https://api-finfo.vndirect.com.vn/v4/financial_statements" target="_blank" rel="noopener">BCTC quý toàn doanh nghiệp (VNDirect finfo)</a>${D.da_note ? '; ' + D.da_note : ''}`;
 const LINE = ['#1D2678', '#2a9fa3', '#c98a00', '#861C52', '#3d4653', '#8997D6'];
 const GC = Object.fromEntries(D.groups.map(g => [g.id, g.color]));
 const S = {groups: D.groups.map(g => g.id), sample: 'default', custom: [], mode: 'ttm', end: D.periods.length - 1};
