@@ -759,6 +759,190 @@
    "freq": "m",
    "source_file": "data/seafood-public-data.json",
    "found": "2026-12-16T17:34+07:00"
+  },
+  {
+   "sector": "Dau-khi",
+   "kind": "price",
+   "key": "brent",
+   "label": "Brent giao ngay (EIA)",
+   "unit": "USD/thùng",
+   "date": "2026-12-15",
+   "value": 83.33,
+   "prev": {
+    "date": "2026-12-14",
+    "value": 84.28
+   },
+   "week_ago": {
+    "date": "2026-12-08",
+    "value": 101.36
+   },
+   "chg_day_pct": -1.13,
+   "chg_5d_pct": -17.79,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/daily-data.js",
+   "found": "2026-12-17T09:17+07:00"
+  },
+  {
+   "sector": "Van-tai-bien",
+   "kind": "price",
+   "key": "bdti",
+   "label": "Baltic Dirty Tanker Index",
+   "unit": "điểm",
+   "date": "2026-12-16",
+   "value": 4516.0,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 5040.0
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 5499.0
+   },
+   "chg_day_pct": -10.4,
+   "chg_5d_pct": -17.88,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/shipping-public-data.json",
+   "found": "2026-12-17T09:17+07:00"
+  },
+  {
+   "sector": "Van-tai-bien",
+   "kind": "price",
+   "key": "bcti",
+   "label": "Baltic Clean Tanker Index",
+   "unit": "điểm",
+   "date": "2026-12-16",
+   "value": 2870.0,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 2493.0
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 2364.0
+   },
+   "chg_day_pct": 15.12,
+   "chg_5d_pct": 21.4,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/shipping-public-data.json",
+   "found": "2026-12-17T09:17+07:00"
+  },
+  {
+   "sector": "Det-may",
+   "kind": "price",
+   "key": "psf",
+   "label": "Xơ polyester PSF",
+   "unit": "CNY/tấn",
+   "date": "2026-12-16",
+   "value": 7474.0,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 7892.0
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 8280.0
+   },
+   "chg_day_pct": -5.3,
+   "chg_5d_pct": -9.73,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/textile-public-data.json",
+   "found": "2026-12-17T09:17+07:00"
+  },
+  {
+   "sector": "Chan-nuoi",
+   "kind": "price",
+   "key": "hog",
+   "label": "Heo hơi toàn quốc",
+   "unit": "nghìn VND/kg",
+   "date": "2026-12-16",
+   "value": 51,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 54.3333
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 56.6667
+   },
+   "chg_day_pct": -6.13,
+   "chg_5d_pct": -10.0,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/agri-public-data.json",
+   "found": "2026-12-17T09:17+07:00"
+  },
+  {
+   "sector": "Dien",
+   "kind": "price",
+   "key": "lng_jkm",
+   "label": "LNG JKM",
+   "unit": "USD/MMBtu",
+   "date": "2026-12-16",
+   "value": 20.169,
+   "prev": {
+    "date": "2026-12-15",
+    "value": 21.704
+   },
+   "week_ago": {
+    "date": "2026-12-09",
+    "value": 23.672
+   },
+   "chg_day_pct": -7.07,
+   "chg_5d_pct": -14.8,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/daily-data.js",
+   "found": "2026-12-17T09:17+07:00"
+  },
+  {
+   "sector": "Xay-dung",
+   "kind": "price",
+   "key": "asphalt",
+   "label": "Nhựa đường SHFE",
+   "unit": "CNY/tấn",
+   "date": "2026-12-16",
+   "value": 4003,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 4330
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 5091
+   },
+   "chg_day_pct": -7.55,
+   "chg_5d_pct": -21.37,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/construction-public-data.json",
+   "found": "2026-12-17T09:17+07:00"
+  },
+  {
+   "sector": "Hang-khong",
+   "kind": "price",
+   "key": "brent",
+   "label": "Brent (chi phí nhiên liệu bay)",
+   "unit": "USD/thùng",
+   "date": "2026-12-15",
+   "value": 83.33,
+   "prev": {
+    "date": "2026-12-14",
+    "value": 84.28
+   },
+   "week_ago": {
+    "date": "2026-12-08",
+    "value": 101.36
+   },
+   "chg_day_pct": -1.13,
+   "chg_5d_pct": -17.79,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/daily-data.js",
+   "found": "2026-12-17T09:17+07:00"
   }
  ]
 }
