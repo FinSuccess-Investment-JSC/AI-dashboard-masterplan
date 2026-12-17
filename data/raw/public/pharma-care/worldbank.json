@@ -7,7 +7,7 @@
 "url":"https://api.worldbank.org/v2/country/VNM/indicator/SH.MED.BEDS.ZS",
 "lastupdated":"2026-11-11",
 "fetched_at":"2026-12-16T00:56:12Z",
-"status":"ok",
+"status":"lỗi, giữ dữ liệu cũ: Command '['curl', '-sfL', '-m', '45', 'https://api.worldbank.org/v2/country/VNM/indicator/SH.MED.BEDS.ZS?format=json&per",
 "records":{
 "1980":3.49729990959167,
 "1981":3.69609999656677,
@@ -40,7 +40,7 @@
 "url":"https://api.worldbank.org/v2/country/VNM/indicator/SH.MED.PHYS.ZS",
 "lastupdated":"2026-11-11",
 "fetched_at":"2026-12-16T00:56:12Z",
-"status":"ok",
+"status":"lỗi, giữ dữ liệu cũ: Command '['curl', '-sfL', '-m', '45', 'https://api.worldbank.org/v2/country/VNM/indicator/SH.MED.PHYS.ZS?format=json&per",
 "records":{
 "1980":0.241,
 "1981":0.247,

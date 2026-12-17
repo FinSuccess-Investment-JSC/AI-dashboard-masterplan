@@ -3,7 +3,7 @@
 "url": "https://vietfood.org.vn/gia-lua-gao-noi-dia/",
 "definition": "Gạo thành phẩm xuất khẩu 5% tấm, không bao, tại mạn; bình quân các tỉnh ĐBSCL",
 "unit": "VND/kg",
-"checked": "2026-12-16",
+"checked": "2026-12-17",
 "records": {
 "2022-04-07": {
 "value": 9014.0,
@@ -609,6 +609,26 @@
 "value": 11593.0,
 "provinces": 7,
 "url": "https://vietfood.org.vn/gia-lua-gao-noi-dia-ngay-05-11-2026-12-11-2026/"
+},
+"2026-11-19": {
+"value": 11493.0,
+"provinces": 7,
+"url": "https://vietfood.org.vn/gia-lua-gao-noi-dia-ngay-12-11-2026-19-11-2026/"
+},
+"2026-11-26": {
+"value": 11221.0,
+"provinces": 7,
+"url": "https://vietfood.org.vn/gia-lua-gao-noi-dia-ngay-19-11-2026-26-11-2026/"
+},
+"2026-12-03": {
+"value": 11286.0,
+"provinces": 7,
+"url": "https://vietfood.org.vn/gia-lua-gao-noi-dia-ngay-26-11-2026-03-12-2026/"
+},
+"2026-12-10": {
+"value": 11314.0,
+"provinces": 7,
+"url": "https://vietfood.org.vn/gia-lua-gao-noi-dia-ngay-03-12-2026-10-12-2026/"
 }
 },
 "errors": {
