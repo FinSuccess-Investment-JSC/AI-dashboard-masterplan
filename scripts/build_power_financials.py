@@ -10,7 +10,10 @@ Kiểm tra (ghi vào 'checks', không sửa số nguồn):
   - LCTT quý: tổng 4 quý so với số năm của chính VNDirect; năm lệch > 5% thì để trống (null) mọi dòng LCTT của 4 quý năm đó
     (trước 2024 phần lớn số quý trên VNDirect không khớp số năm: không phải quý riêng, cũng không phải lũy kế).
     LCTT theo năm lấy từ báo cáo năm (annual) cho chế độ Năm.
-Không điền số thiếu, không đổi số âm thành 0. Phần tổng hợp ngành (loại trùng công ty mẹ – con, hệ số tính lại từ tổng
+  - Khấu hao bằng 0 giả: doanh nghiệp lập LCTT theo phương pháp trực tiếp (CHP, SBA) không công bố khấu hao, nguồn ghi 0.
+    Thay bằng mức tăng hao mòn lũy kế TSCĐ hữu hình trên bảng cân đối (đối chiếu năm có báo cáo: lệch dưới 1,5%), không suy được
+    thì để trống; liệt kê ở checks.da_derived.
+Ngoài khấu hao nêu trên: không điền số thiếu, không đổi số âm thành 0. Phần tổng hợp ngành (loại trùng công ty mẹ – con, hệ số tính lại từ tổng
 tử số / tổng mẫu số, TTM, bình quân) làm ở Dien/app/industry-fin.js để mọi bộ lọc trên trang dùng cùng một phép tính.
 """
 import datetime as dt, json, sys
@@ -26,12 +29,26 @@ OUT_JS = ROOT / 'data/power-financials.js'
 CF = [it['id'] for it in ITEMS if it['model'] == 3]
 
 
+def derive_da(da, accdep):
+    """Thay khấu hao = 0 bằng mức tăng hao mòn lũy kế so với kỳ liền trước; trả (chuỗi mới, vị trí đã thay).
+
+    Số khác 0 và ô trống giữ nguyên. Không suy được (thiếu số dư, hao mòn giảm do thanh lý) thì để None."""
+    out, idx = list(da), []
+    for i, v in enumerate(da):
+        if v != 0:
+            continue
+        a, b = accdep[i], accdep[i - 1] if i else None
+        out[i] = round(a - b, 3) if a is not None and b is not None and a > b else None
+        idx.append(i)
+    return out, idx
+
+
 def main():
     raw = json.loads(RAW.read_text(encoding='utf-8'))
     periods = sorted({p for t in raw['quarter'].values() for p in t})
     years_all = sorted({p[:4] for p in periods})
     ycf = {}
-    data, checks = {}, {'is_recon': [], 'bs_recon': [], 'cf_year_mismatch': [], 'missing_cf_year': []}
+    data, checks = {}, {'is_recon': [], 'bs_recon': [], 'cf_year_mismatch': [], 'missing_cf_year': [], 'da_derived': []}
     for t in TICKERS:
         q = raw['quarter'].get(t, {})
         rows = {it['id']: [] for it in ITEMS}
@@ -70,6 +87,8 @@ def main():
                 for k in CF:
                     for i in idx:
                         rows[k][i] = None
+        rows['da'], fixed = derive_da(rows['da'], rows['ppe_accdep'])
+        checks['da_derived'] += [{'ticker': t, 'period': periods[i], 'value': rows['da'][i]} for i in fixed]
         data[t] = {k: v for k, v in rows.items()}
         # LCTT theo năm (báo cáo năm)
         ycf[t] = {k: [] for k in CF}
@@ -79,6 +98,10 @@ def main():
                 if it['model'] == 3:
                     x = v.get(str(it['code']))
                     ycf[t][it['id']].append(None if x is None else round(x * it.get('sign', 1) / 1e9, 3))
+        # Năm: hao mòn lũy kế cuối năm = số dư quý 4
+        dep = [rows['ppe_accdep'][periods.index(f'{y}Q4')] if f'{y}Q4' in periods else None for y in years_all]
+        ycf[t]['da'], fixed = derive_da(ycf[t]['da'], dep)
+        checks['da_derived'] += [{'ticker': t, 'period': years_all[i], 'value': ycf[t]['da'][i]} for i in fixed]
     items = [{k: it[k] for k in ('id', 'name', 'kind', 'model', 'code')} for it in ITEMS if it['id'] != 'cip_old']
     payload = {
         'schema': 1, 'built_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'captured': raw['captured'],
