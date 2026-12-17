@@ -5,7 +5,8 @@ Quy tắc dùng chung cho scripts/build_<ngành>_financials.py (ngành Điện c
 - Chỉ điền khi tổng các quý được điền lệch không quá 10% so với phần còn thiếu
   (khấu hao trong báo cáo năm trừ các quý nguồn đã có số).
 - Năm chưa có báo cáo năm: chỉ điền khi mức tăng hao mòn của cả 2 năm liền trước đều khớp báo cáo năm.
-- Không kiểm được hoặc không khớp: để trống (None), không để 0. Khấu hao năm bằng 0 cũng để trống.
+- Báo cáo năm cũng ghi 0: lấy mức tăng hao mòn cả năm, chỉ khi 2 năm gần nhất trước đó có báo cáo đều khớp.
+- Không kiểm được hoặc không khớp: để trống (None), không để 0.
 Kết quả ghi vào checks['da_derived'] và checks['da_blank']; câu ghi chú nguồn lấy bằng da_note(checks).
 """
 TOL = .10
@@ -33,13 +34,24 @@ def fix_da(ticker, rows, cf_annual, periods, years, checks):
         if (ticker, p) in SUSPECT and da[i] is not None:
             da[i] = 0
     derived, blank = checks.setdefault('da_derived', []), checks.setdefault('da_blank', [])
+    fill, reported = {}, set(y for y in years if ann[y])
+    for i, y in enumerate(years):
+        if ann[y] != 0:
+            continue
+        past = [int(x) for x in years[:i] if x in reported][-2:]
+        v = inc(f'{y}Q4', f'{int(y) - 1}Q4') if len(past) == 2 and all(year_ok(x) for x in past) else None
+        fill[i] = ann[y] = v
+        (blank if v is None else derived).append({'ticker': ticker, 'period': y, **({} if v is None else {'value': v})})
+    zero_year = {years[i] for i, v in fill.items() if v is None}
     for y in years:
         qs = [f'{y}Q{k}' for k in range(1, 5)]
         zero = [p for p in qs if p in pos and da[pos[p]] == 0]
         if not zero:
             continue
         new = {p: inc(p, f'{y}Q{int(p[-1]) - 1}' if p[-1] != '1' else f'{int(y) - 1}Q4') for p in zero}
-        if ann.get(y) is None:
+        if y in zero_year:
+            ok = False
+        elif ann.get(y) is None:
             ok = year_ok(int(y) - 1) and year_ok(int(y) - 2)
         else:
             have = [da[pos[p]] if p in pos else None for p in qs]
@@ -48,10 +60,8 @@ def fix_da(ticker, rows, cf_annual, periods, years, checks):
             v = new[p] if ok else None
             da[pos[p]] = v
             (blank if v is None else derived).append({'ticker': ticker, 'period': p, **({} if v is None else {'value': v})})
-    for i, y in enumerate(years):
-        if cf_annual['da'][i] == 0:
-            cf_annual['da'][i] = None
-            blank.append({'ticker': ticker, 'period': y})
+    for i, v in fill.items():
+        cf_annual['da'][i] = v
 
 
 def da_note(checks):

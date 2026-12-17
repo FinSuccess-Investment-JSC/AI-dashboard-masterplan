@@ -40,6 +40,11 @@ class FalseZero(unittest.TestCase):
         self.assertEqual(ann, [None])
         self.assertEqual(checks['da_blank'], [{'ticker': 'X', 'period': '2023'}])
 
+    def test_annual_zero_derived_after_two_matching_years(self):
+        acc = [10 * i for i in range(1, 21)]
+        da, ann, _ = run([None] * 12 + [0] * 4, acc[:16], [40, 40, 41, 0])
+        self.assertEqual((da[12:], ann[3]), ([10] * 4, 40))
+
     def test_suspect_values_are_replaced(self):
         port = json.loads((ROOT / 'data/port-financials.json').read_text(encoding='utf-8'))
         self.assertAlmostEqual(port['data']['DVP']['da'][port['periods'].index('2020Q4')], 13.7, delta=.2)
