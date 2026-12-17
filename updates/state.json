@@ -225,9 +225,10 @@
    "attempts": 1
   },
   "realestate.credit-rates": {
-   "lastAttempt": "2026-11-18T13:04:21+07:00",
-   "lastSuccess": "2026-11-18T13:04:21+07:00",
-   "lastNote": "Mở CafeF 15/11/2026: khảo sát lãi vay mua nhà đầu 11/2026 ghi vào ghi chú bds-36 (chưa vẽ chart); chưa có số tín dụng BĐS 9/2026 mới (sbv.gov.vn chặn)"
+   "lastAttempt": "2026-12-17T13:04:20+07:00",
+   "lastSuccess": "2026-12-17T13:04:20+07:00",
+   "lastNote": "bds-35: thêm dư nợ tín dụng BĐS NHNN 5,146 triệu tỷ (+8,3% so cuối 2025) tại 30/06/2026 (DĐDN 09/09). Chưa có số 9/2026-11/2026 chính thức đã mở gốc; lãi suất vay mua nhà bds-36 giữ khảo sát 15/11",
+   "quiet": 0
   },
   "realestate.hot-topics": {
    "lastAttempt": "2026-12-16T13:02:12+07:00",
@@ -294,9 +295,10 @@
    "attempts": 1
   },
   "textile.hot-topics": {
-   "lastAttempt": "2026-12-01T13:02:40+07:00",
-   "lastSuccess": "2026-12-01T13:02:40+07:00",
-   "lastNote": "Mở vietnamtextile.org.vn; thẻ dm-t1..t7 đã ẩn (of-rest) và thay bằng luồng tin #dm-news (mục textile.hot-news); không sửa trang."
+   "lastAttempt": "2026-12-17T13:02:52+07:00",
+   "lastSuccess": "2026-12-17T13:02:52+07:00",
+   "lastNote": "dm-t1: USTR 25/11 đề xuất Mục 301 tới 35%, ART kết thúc đàm phán; dm-t2: 11T/2026 XK 43,61 tỷ USD +4,3% (VITAS ước). dm-t3..t7 chưa tìm thấy mốc mới",
+   "quiet": 0
   },
   "textile.ai.cycle": {
    "lastAttempt": "2026-10-28T18:13:37+07:00",
@@ -331,14 +333,16 @@
    "attempts": 1
   },
   "port.projects": {
-   "lastAttempt": "2026-12-02T13:03:12+07:00",
-   "lastSuccess": "2026-12-02T13:03:12+07:00",
-   "lastNote": "Mở gemadept.com.vn và baodautu 10/04/2026: không có tiến độ mới xác minh được; Cần Giờ chưa xác nhận khởi công. Bảng cg-42 giữ nguyên"
+   "lastAttempt": "2026-12-17T13:03:30+07:00",
+   "lastSuccess": "2026-12-17T13:03:30+07:00",
+   "lastNote": "cg-42: thêm dòng Cái Mép Hạ hạ lưu (Vingroup) 204.658 tỷ, 23,4 triệu TEU, 7/2031 (Người Quan Sát 15/12). Lưu ý: bài ghi Cái Mép Hạ Geleximco 50.820 tỷ/2 triệu TEU, bảng đang 50.200/~11 triệu — chưa sửa, cần mở nguồn gốc",
+   "quiet": 0
   },
   "port.hot-topics": {
-   "lastAttempt": "2026-12-01T13:02:41+07:00",
-   "lastSuccess": "2026-12-01T13:02:41+07:00",
-   "lastNote": "Thẻ cg-t1..t4 nằm trong details 'Thẻ chủ đề cũ', luồng tin do port.hot-news; mở tapchicongthuong.vn, không sửa trang."
+   "lastAttempt": "2026-12-17T13:04:20+07:00",
+   "lastSuccess": "2026-12-17T13:04:20+07:00",
+   "lastNote": "17/12: không tìm thấy mốc mới có ngày + link đã mở gốc cho cg-t1..t4 (giá bốc xếp, Cần Giờ, Long Thành); Cái Mép Hạ hạ lưu đã đưa vào port.projects",
+   "quiet": 1
   },
   "port.ai.cycle": {
    "lastAttempt": "2026-10-09T23:21:13+07:00",
@@ -388,9 +392,10 @@
    "attempts": 1
   },
   "seafood.hot-topics": {
-   "lastAttempt": "2026-12-01T13:02:41+07:00",
-   "lastSuccess": "2026-12-01T13:02:41+07:00",
-   "lastNote": "Thẻ ts-t1..t4 đã thu gọn, nội dung chuyển sang data/seafood/news.json (seafood.hot-news); mở vasep.com.vn, không sửa trang."
+   "lastAttempt": "2026-12-17T13:02:52+07:00",
+   "lastSuccess": "2026-12-17T13:02:52+07:00",
+   "lastNote": "ts-t1 (Cá tra, Tôm): thêm 11T/2026 XK 11,5 tỷ USD +11,7%, TQ ~2,9 tỷ +28,6%, Mỹ ~1,8 tỷ đi ngang, tôm 4,6 tỷ +8%, cá tra ~2,2 tỷ +10,5% (VASEP 08/12). ts-t2..t4 không có mốc mới đã mở gốc",
+   "quiet": 0
   },
   "seafood.ai.cycle": {
    "lastAttempt": "2026-10-09T23:21:15+07:00",
@@ -436,9 +441,10 @@
    "attempts": 1
   },
   "shipping.outlook": {
-   "lastAttempt": "2026-12-01T13:02:41+07:00",
-   "lastSuccess": "2026-12-01T13:02:41+07:00",
-   "lastNote": "Mở cyprusshippingnews.com/?s=BIMCO: bản mới nhất Dry Bulk 2/11/2026 (đã có trên trang), Tanker 31/8/2026, Container 28/9/2026 (đã có); không có báo cáo mới hơn."
+   "lastAttempt": "2026-12-17T13:04:20+07:00",
+   "lastSuccess": "2026-12-17T13:04:20+07:00",
+   "lastNote": "17/12: BIMCO tanker 11/2026 chỉ thấy qua nguồn thứ cấp, chưa mở được gốc BIMCO; BIMCO container 12/2026 và SCA chưa tìm thấy. Bảng giữ nguyên (dry bulk 11/2026 đã có)",
+   "quiet": 1
   },
   "shipping.policy": {
    "lastAttempt": "2026-10-29T13:12:41+07:00",
@@ -763,9 +769,10 @@
   "seafood.public.margin": {},
   "seafood.public.por": {},
   "construction.disbursement-race": {
-   "lastAttempt": "2026-11-17T13:03:32+07:00",
-   "lastSuccess": "2026-11-17T13:03:32+07:00",
-   "lastNote": "Mở TBTCVN 11/11/2026: thêm mốc 05/11 = 717.161,3 tỷ, 74,37% KH (bảng WEEK + evidence); mốc 31/10 đã có (TBTCVN 03/11)."
+   "lastAttempt": "2026-12-17T13:01:46+07:00",
+   "lastSuccess": "2026-12-17T13:01:46+07:00",
+   "lastNote": "Thêm mốc 12/11 (730.006,4 tỷ, 75,3%) và 30/11 (809.386,1 tỷ, 83,5%, BC 973/BC-BTC); mốc 19/11 chưa mở được bài gốc nên bỏ",
+   "quiet": 0
   },
   "construction.province-index-bot": {
    "lastAttempt": "2026-12-02T13:03:12+07:00",
@@ -789,9 +796,10 @@
    "lastNote": "Vàng SJC 130.000 nghìn/lượng (02/12/2026), vàng nhẫn 129.800"
   },
   "retail.calendar": {
-   "lastAttempt": "2026-11-26T13:02:51+07:00",
-   "lastSuccess": "2026-11-26T13:02:51+07:00",
-   "lastNote": "Mở doanhnhan.baophapluat.vn 26/11/2026: không có bài KQ tháng/quý MWG, FRT, PNJ mới; chỉ tin PNJ về giá vàng nhẫn/thu đổi, không có số doanh thu. Không sửa trang."
+   "lastAttempt": "2026-12-17T13:02:09+07:00",
+   "lastSuccess": "2026-12-17T13:02:09+07:00",
+   "lastNote": "17/12: bl-15 theo quý (Q3/2026); chỉ MWG có số tháng 11 (17.805 tỷ), FRT/PNJ chưa công bố, không có số cửa hàng theo chuỗi để tính lại; bl-42 giá vàng thuộc mục khác",
+   "quiet": 1
   },
   "pharma.calendar": {
    "lastAttempt": "2026-11-26T13:02:51+07:00",
@@ -805,9 +813,10 @@
    "quiet": 0
   },
   "port.price-margin": {
-   "lastAttempt": "2026-11-26T13:02:51+07:00",
-   "lastSuccess": "2026-11-26T13:02:51+07:00",
-   "lastNote": "Mở vanban.chinhphu.vn trang 1 (văn bản 15–24/11/2026): không có văn bản khung giá dịch vụ cảng biển mới (chỉ TT 71/2026/TT-BCT về phân hạng trung tâm logistics). Chưa có số công suất bến mới. Không sửa trang."
+   "lastAttempt": "2026-12-17T13:04:20+07:00",
+   "lastSuccess": "2026-12-17T13:04:20+07:00",
+   "lastNote": "17/12: không có khung giá/biểu giá mới mở được gốc (biểu giá Cảng Hải Phòng 2026 chỉ có link PDF chưa đọc), chưa có sản lượng/công suất bến mới",
+   "quiet": 1
   },
   "shipping.wi.fearnleys": {
    "lastAttempt": "2026-12-16T09:24:56+07:00",
@@ -816,9 +825,10 @@
    "stuck": true
   },
   "shipping.derived": {
-   "lastAttempt": "2026-11-26T13:02:51+07:00",
-   "lastSuccess": "2026-11-26T13:02:51+07:00",
-   "lastNote": "Mở cyprusshippingnews.com tìm BIMCO: bài mới nhất 23/10/2026 order book 203,2m CGT (1/9/2026) đã có trong evidence shipping. Không có tài liệu mới hơn, không sửa trang."
+   "lastAttempt": "2026-12-17T13:04:20+07:00",
+   "lastSuccess": "2026-12-17T13:04:20+07:00",
+   "lastNote": "17/12: không có TC đang ký/orderbook mới có tài liệu gốc; BIMCO container mới nhất tìm được là bài 03/2026 (cũ)",
+   "quiet": 1
   },
   "power.calendar": {},
   "seafood.wi.us-imports": {
@@ -7724,30 +7734,6 @@
    "signals": []
   },
   {
-   "id": "construction.disbursement-race",
-   "tier": "C",
-   "title": "Đường đua giải ngân % KH: mốc tuần Bộ Tài chính (TBTCVN)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00",
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "retail.calendar",
-   "tier": "C",
-   "title": "Lịch mùa vụ, doanh thu/cửa hàng các chuỗi",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00",
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "dairy.policy",
    "tier": "C",
    "title": "Sữa: VAT 2%, thuế TTĐB bia và nước giải khát, luật TMĐT, NĐ 24 vàng, lệ phí trước bạ, lương",
@@ -8222,28 +8208,6 @@
    "signals": []
   },
   {
-   "id": "port.price-margin",
-   "tier": "C",
-   "title": "Giá sàn theo đợt vs chỉ số giá bốc xếp; giá khu vực I vs nước sâu; công suất sử dụng theo bến",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.derived",
-   "tier": "C",
-   "title": "Đồng hồ lợi nhuận theo mã, cung tàu theo phân khúc",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00",
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "steel.docs.vsa-hrc",
    "tier": "C",
    "title": "Sản lượng bán hàng HRC toàn ngành Việt Nam (VSA, quý)",
@@ -8540,17 +8504,6 @@
    "since": "2026-12-01T14:31:54+07:00",
    "reasons": [
     "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "realestate.credit-rates",
-   "tier": "C",
-   "title": "Tín dụng BĐS (NHNN, Bộ Xây dựng), lãi suất vay mua nhà",
-   "since": "2026-12-04T10:34:53+07:00",
-   "reasons": [
-    "lịch 04/12 07:00",
-    "lịch 08/12 07:00"
    ],
    "signals": []
   },
@@ -8931,61 +8884,6 @@
    "signals": []
   },
   {
-   "id": "textile.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng dệt may: thuế Mỹ, dịch chuyển đơn, phòng vệ sợi, bông, lao động, EU xanh, Bangladesh",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "port.projects",
-   "tier": "C",
-   "title": "Dự án cảng mới: Lạch Huyện, Nam Đình Vũ, Gemalink, Cái Mép Hạ, Cần Giờ, Liên Chiểu, Long Thành",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "port.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng cảng: dư cung Hải Phòng, giá bốc xếp, Cần Giờ, Long Thành",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "seafood.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng: Trung Quốc thay Mỹ, thuế Mỹ, thức ăn, MMPA/IUU",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.outlook",
-   "tier": "C",
-   "title": "BIMCO tanker/dry bulk/container, Clarksons, SCA Suez, bảo hiểm chiến tranh",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "shipping.hot-topics",
    "tier": "C",
    "title": "Chủ đề nóng: Hormuz, Suez, cấm vận, orderbook",
@@ -9341,7 +9239,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-17T07:43:02+07:00",
+ "updatedAt": "2026-12-17T13:05:24+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -9374,15 +9272,15 @@
    }
   },
   {
-   "at": "2026-12-17T07:43:02+07:00",
+   "at": "2026-12-17T13:05:24+07:00",
    "B": {
-    "items": 25,
+    "items": 27,
     "firstReview": 3,
     "oldestDays": 41,
     "stuck": 1
    },
    "C,D": {
-    "items": 127,
+    "items": 117,
     "firstReview": 69,
     "oldestDays": 49,
     "stuck": 0

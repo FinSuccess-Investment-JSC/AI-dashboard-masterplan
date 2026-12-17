@@ -1392,5 +1392,16 @@
   "status": "match",
   "correct_value": "",
   "note": "Ô I49 file xlsx trên vpa.org.vn/statistics-2024/. Số 2025 (6.005.844 theo hoatieulogistics.vn trích VPA T12) CHƯA có file gốc VPA nên không nhập."
+ },
+ {
+  "block": "cg-42",
+  "claim": "Cái Mép Hạ hạ lưu (Vingroup): vốn, công suất, tiến độ",
+  "value": "204.658 tỷ đồng (~7,9 tỷ USD); 23,4 triệu TEU/năm; 3 cầu đầu 7/2031",
+  "url": "https://nguoiquansat.vn/lien-danh-vingroup-lam-du-an-gan-8-ty-usd-tai-cai-mep-ha-cuoc-dua-cang-nuoc-sau-phia-nam-them-nong-333494.html",
+  "opened_at": "2026-12-17",
+  "quote": "Dự án có tổng vốn đầu tư hơn 204.658 tỷ đồng, tương đương khoảng 7,9 tỷ USD; Ba cầu cảng đầu tiên đặt mục tiêu vận hành vào tháng 7/2031; công suất 23,4 triệu TEU/năm",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bài đăng 15/12/2026; chủ trương đầu tư TP.HCM giữa 11/2026. Bài cũng ghi Cái Mép Hạ (Geleximco/ITC/SCIC) vốn ~50.820 tỷ, Q4/2028, 2 triệu TEU/năm — khác bảng (50.200 tỷ, ~11 triệu TEU), chưa sửa vì chưa mở nguồn gốc"
  }
 ]

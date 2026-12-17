@@ -1,4 +1,8 @@
-Lượt C,D 16/12: xong 0/10, hàng chờ còn 127 (10 mục lỗi do không xác minh được nguồn)
-📈 Hàng chờ C,D: 127 mục (ngưỡng 120); mục tới hạn cũ nhất chờ 48 ngày (ngưỡng 21). Nên thêm giờ chạy routine 13:00 hoặc tăng TAKE.
-Lỗi: drewry.co.uk 429, fia.mpi.gov.vn timeout, harperpetersen.com chuyển hướng; WebSearch không ra tài liệu gốc mới cho các mục BĐS, dệt may, cảng, thép, xây dựng.
-Không sửa trang/dữ liệu nào. Chưa kiểm giao diện bằng trình duyệt.
+Lượt C,D 17/12: xong 10/10, hàng chờ còn 144 (sau lượt)
+📈 Hàng chờ B: 27 mục (ngưỡng 25); mục tới hạn cũ nhất chờ 41 ngày (ngưỡng 21); 1 mục lỗi liên tiếp. Cách xử lý: thêm một giờ chạy cho routine Wi 09:00 (cùng prompt) hoặc tăng TAKE.
+📈 Hàng chờ C,D: mục tới hạn cũ nhất chờ 49 ngày (ngưỡng 21). Cách xử lý: thêm một giờ chạy cho routine tài liệu 13:00 (cùng prompt) hoặc tăng TAKE.
+Cập nhật: giải ngân ĐTC 12/11 (75,3%) và 30/11 (83,5%); Dệt may 11T 43,61 tỷ USD +4,3% + Mục 301 đề xuất 35%; Thủy sản 11T 11,5 tỷ USD +11,7% (Cá tra, Tôm); Cảng: Cái Mép Hạ hạ lưu 204.658 tỷ; BĐS: dư nợ 30/6 5,146 triệu tỷ.
+Không đổi (không có nguồn gốc mới mở được): Bán lẻ, Cảng giá/chủ đề nóng, Vận tải biển x2.
+Cái Mép Hạ (Geleximco): bài ghi 50.820 tỷ/2 triệu TEU, bảng đang 50.200/~11 triệu TEU, chưa sửa.
+Test: 639 chạy, 11 lỗi nạp module + 1 lệch số rubber, có sẵn từ trước, không liên quan.
+Chưa kiểm giao diện bằng trình duyệt.
