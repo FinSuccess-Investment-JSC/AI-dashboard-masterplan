@@ -40,6 +40,12 @@ class FalseZero(unittest.TestCase):
         self.assertEqual(ann, [None])
         self.assertEqual(checks['da_blank'], [{'ticker': 'X', 'period': '2023'}])
 
+    def test_suspect_values_are_replaced(self):
+        port = json.loads((ROOT / 'data/port-financials.json').read_text(encoding='utf-8'))
+        self.assertAlmostEqual(port['data']['DVP']['da'][port['periods'].index('2020Q4')], 13.7, delta=.2)
+        auto = json.loads((ROOT / 'data/auto-financials.json').read_text(encoding='utf-8'))
+        self.assertIsNone(auto['data']['TMT']['da'][auto['periods'].index('2024Q3')])
+
     def test_data_has_no_zero(self):
         for n in NAMES:
             d = json.loads((ROOT / f'data/{n}-financials.json').read_text(encoding='utf-8'))

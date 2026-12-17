@@ -9,6 +9,8 @@ Quy tắc dùng chung cho scripts/build_<ngành>_financials.py (ngành Điện c
 Kết quả ghi vào checks['da_derived'] và checks['da_blank']; câu ghi chú nguồn lấy bằng da_note(checks).
 """
 TOL = .10
+# Số nguồn âm hoặc gần 0 bất thường (rà 17/12/2026): coi như chưa công bố, xử lý cùng quy tắc với số 0.
+SUSPECT = {('DVP', '2020Q4'), ('TMT', '2024Q3'), ('KTS', '2019Q2'), ('SLS', '2019Q3'), ('SLS', '2020Q3')}
 
 
 def _near(a, b):
@@ -27,6 +29,9 @@ def fix_da(ticker, rows, cf_annual, periods, years, checks):
     def year_ok(y):
         return _near(inc(f'{y}Q4', f'{y - 1}Q4'), ann.get(str(y)))
 
+    for p, i in pos.items():
+        if (ticker, p) in SUSPECT and da[i] is not None:
+            da[i] = 0
     derived, blank = checks.setdefault('da_derived', []), checks.setdefault('da_blank', [])
     for y in years:
         qs = [f'{y}Q{k}' for k in range(1, 5)]
@@ -54,5 +59,5 @@ def da_note(checks):
     d, b = names('da_derived'), names('da_blank')
     out = [f'khấu hao một số quý của {d} suy từ mức tăng hao mòn lũy kế, đã khớp báo cáo năm'] if d else []
     if b:
-        out.append(f'khấu hao một số kỳ của {b} để trống vì nguồn ghi 0 và không đối chiếu được')
+        out.append(f'khấu hao một số kỳ của {b} để trống vì nguồn ghi 0 hoặc số bất thường và không đối chiếu được')
     return '; '.join(out)
