@@ -306,3 +306,20 @@ def test_demo_pipeline_deterministic_and_schema(tmp_path):
     # rank_history khớp với kết quả cuối
     last = view["rank_history"][-1]
     assert last["as_of"] == view["run"]["effective_as_of"] and last["picks"] == {p["pick_id"]: p["rank"] for p in view["picks"] if p["rank"] is not None}
+
+
+def test_demo_final_snapshot_locked_and_idempotent(tmp_path):
+    """Demo thứ hai được chốt: FINALIZED + official, vẫn demo:true; chạy lại cho cùng bytes."""
+    import json
+    from competition_engine.pipeline import run_demo
+    out1, out2 = tmp_path / "a", tmp_path / "b"
+    run_demo(out_dir=out1, db_path=tmp_path / "d1.db")
+    run_demo(out_dir=out2, db_path=tmp_path / "d2.db")
+    v = json.loads((out1 / "demo-final" / "view.json").read_text(encoding="utf-8"))
+    assert v["demo"] is True and v["competition"]["status"] == "FINALIZED" and v["run"]["is_official"] is True
+    assert v["run"]["snapshot_id"] and v["run"]["manifest_hash"]
+    assert any(m["status"] == "OFFICIAL" for m in v["members"])
+    assert not any(p["official"] for p in v["picks"] if p["status"] in ("PENDING", "REVIEW_REQUIRED", "INELIGIBLE"))
+    assert (out1 / "demo-final" / "view.json").read_bytes() == (out2 / "demo-final" / "view.json").read_bytes()
+    idx = json.loads((out1 / "index.json").read_text(encoding="utf-8"))
+    assert {c["id"] for c in idx["competitions"]} == {"demo", "demo-final"}

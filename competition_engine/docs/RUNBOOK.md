@@ -39,7 +39,7 @@
 ## 5. Sao lưu và khôi phục
 - Sao lưu toàn bộ `competition_engine\var` (DB SQLite + cache thô) khi **đóng ứng dụng/không chạy lệnh ghi**: `Copy-Item -Recurse competition_engine\var D:\Backup\competition_var_<ngày>`. Lưu cả file `.db-wal`/`.db-shm` nếu có (hoặc sao lưu sau khi mọi lệnh đã kết thúc).
 - Khôi phục: đóng lệnh đang chạy, chép lại thư mục `var`, chạy `python -m competition_engine status` rồi `verify`.
-- Không commit `var/` (đã gitignore). Chỉ `data/competition/demo/` được commit.
+- Không commit `var/` (đã gitignore). Chỉ `data/competition/demo/` và `demo-final/` được commit.
 
 ## 6. Dữ liệu thật và công khai
 Site là tĩnh và công khai: **không `publish` dữ liệu thật của thành viên lên site công khai** trừ khi chủ ý (cờ `--include-real`) và đã có quyết định về quyền riêng tư. Kết quả thật chỉ ở `var/` và file export.

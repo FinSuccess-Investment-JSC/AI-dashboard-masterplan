@@ -8,6 +8,14 @@
    "status": "PROVISIONAL",
    "demo": true,
    "view": "demo/view.json"
+  },
+  {
+   "id": "demo-final",
+   "name": "Cuộc thi chọn cổ phiếu DEMO 2030 (đã chốt)",
+   "year": 2030,
+   "status": "FINALIZED",
+   "demo": true,
+   "view": "demo-final/view.json"
   }
  ]
 }

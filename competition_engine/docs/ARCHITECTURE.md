@@ -6,7 +6,7 @@ Theo các quyết định đã chốt trong `DESIGN.md` (18/12/2026). Trạng th
 1. **Hợp repo hiện tại**: site tĩnh HTML/JS + script Python. Không FastAPI/React/Alembic. Engine Python thuần + SQLite + CLI; giao diện là trang tĩnh vanilla JS đọc snapshot JSON. Backend là nguồn chân lý của mọi số liệu; giao diện không tự tính lại.
 2. **Mặc định DRAFT**; không công bố OFFICIAL khi chưa có rule_version được duyệt và dữ liệu đủ. Dữ liệu demo gắn nhãn DEMO.
 3. **Nguồn giá**: API VND (nhãn Widata) + CSV provider song song. Ghi rõ giới hạn thật (xem `DATA_SOURCES.md`).
-4. **Dữ liệu thật của thành viên không commit** (site công khai): DB/raw ở `competition_engine/var/` (gitignored). Chỉ `data/competition/demo/` được commit.
+4. **Dữ liệu thật của thành viên không commit** (site công khai): DB/raw ở `competition_engine/var/` (gitignored). Chỉ `data/competition/demo/` và `demo-final/` được commit.
 5. Không sửa module/ngành cũ. Trang cuộc thi độc lập `Cuoc-thi-chon-co-phieu/index.html`; việc gắn vào trang tổng để sau.
 
 ## Các lớp và ranh giới

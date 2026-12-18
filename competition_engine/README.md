@@ -22,7 +22,7 @@ Mọi lệnh bên dưới chạy từ thư mục gốc repo. Xem danh sách lệ
 python -m competition_engine demo
 python -m http.server 8000
 ```
-Mở `http://localhost:8000/Cuoc-thi-chon-co-phieu/index.html` trong trình duyệt. Trang phải hiện nhãn **DEMO** nổi bật và trạng thái DRAFT/PROVISIONAL. `demo` tạo `data/competition/demo/view.json` (tổng hợp, xác định: chạy lại cho cùng kết quả). Tắt server bằng `Ctrl+C`. Kết quả kỳ vọng của từng ca xem [`sample/README.md`](sample/README.md).
+Mở `http://localhost:8000/Cuoc-thi-chon-co-phieu/index.html` trong trình duyệt. Trang phải hiện nhãn **DEMO** nổi bật và trạng thái DRAFT/PROVISIONAL. `demo` tạo hai cuộc thi: `data/competition/demo/view.json` (tạm tính) và `data/competition/demo-final/view.json` (đã chốt, để xem giao diện snapshot khóa; chọn bằng `?c=demo-final`) (tổng hợp, xác định: chạy lại cho cùng kết quả). Tắt server bằng `Ctrl+C`. Kết quả kỳ vọng của từng ca xem [`sample/README.md`](sample/README.md).
 
 ## 3. Quy trình cho cuộc thi thật (từng bước)
 
@@ -79,7 +79,7 @@ python -m pytest competition_engine/tests/test_market_data*.py -q   # riêng l�
 - Lưu trữ SQLite, import preview/commit idempotent, snapshot bất biến, export, publish, CLI (xem `STATUS.md` của Agent B).
 - Trang `Cuoc-thi-chon-co-phieu/` (xem `STATUS.md` của Agent C).
 
-**Chỉ là demo (không phải dữ liệu thật):** toàn bộ `sample/` và `data/competition/demo/`: mã AAA..III, giá giả, chỉ số `DEMOINDEX`, năm 2030, thành viên "A..E (DEMO)".
+**Chỉ là demo (không phải dữ liệu thật):** toàn bộ `sample/`, `data/competition/demo/` và `data/competition/demo-final/`: mã AAA..III, giá giả, chỉ số `DEMOINDEX`, năm 2030, thành viên "A..E (DEMO)".
 
 **Chưa xác nhận / chưa làm:**
 - Thể lệ gốc của cuộc thi, **năm thi thật**, `entry_policy`, chỉ số xếp hạng, ngưỡng stale... (mọi tham số trong RULEBOOK đều là đề xuất, "cần admin xác nhận").
