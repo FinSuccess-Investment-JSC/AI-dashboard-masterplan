@@ -303,7 +303,7 @@ function spread() {
   const model = {categories: rows.map(r => r.period), tickLabels: rows.map(r => r.period.slice(5) + '/' + r.period.slice(2, 4)), unit: 'đ/kWh', digits: 0, zeroBase: true, height: 280,
     series: [{name: 'FMP − than nhập (ước)', color: '#3d4653', kind: 'line', values: rows.map(r => r.sCoal)},
              {name: 'FMP − LNG nhập (ước)', color: '#c98a00', kind: 'line', values: rows.map(r => r.sLng)},
-             {name: 'FMP − than nội, mốc QĐ 1692 (2026)', color: '#2938A8', kind: 'line', values: rows.map(r => r.sDomCoal)},
+             {name: 'FMP − than nội, mốc QĐ 1692 (nhà máy chuẩn DNNN, 2026)', color: '#2938A8', kind: 'line', values: rows.map(r => r.sDomCoal)},
              {name: 'FMP − khí nội, mốc QĐ 1882 (2026)', color: '#861C52', kind: 'line', values: rows.map(r => r.sDomGas)}],
     aria: 'Spread FMP trừ chi phí nhiên liệu biến đổi ước tính theo tháng từ 2023'};
   if (window.ChartTypes) ChartTypes.mount(host, model, () => { host.innerHTML = ChartTypes.render(model, 'line'); });

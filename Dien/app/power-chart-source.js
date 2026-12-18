@@ -19,7 +19,7 @@ const MANUAL = [
   [/^Sản lượng điện từ đầu năm|^Tỷ trọng nhiệt điện than|^Công suất đặt cuối 2025/, 'EVN · bản tin vận hành hệ thống điện ngày'],
   [/^Giá thị trường điện \(FMP\)/, 'PGV · bản tin nhà đầu tư tháng; T11/2026: PV Power'],
   [/^Giá bán lẻ bình quân/, 'EVN · QĐ 1305/QĐ-EVN'],
-  [/^Chi phí than\/kWh/, 'World Bank Pink Sheet; QĐ 1692/QĐ-BCT; NHNN; PGV'],
+  [/^Chi phí than\/kWh/, 'World Bank Pink Sheet; thông số nhà máy chuẩn theo QĐ 1692/QĐ-BCT (nhóm nhà máy DNNN 100% vốn; khung giá chung 2026 là QĐ 3244/QĐ-BCT); NHNN; PGV'],
   [/^Chuỗi giá trị/, 'EVN · bản tin vận hành ngày (tỷ trọng sản lượng); báo cáo thường niên doanh nghiệp'],
   [/^Trần khung giá phát điện/, 'Bộ Công Thương · quyết định khung giá phát điện'],
   [/Công suất nguồn mục tiêu năm 2030/, 'QĐ 768/QĐ-TTg (Quy hoạch điện VIII điều chỉnh); EVN (công suất cuối 2025)']

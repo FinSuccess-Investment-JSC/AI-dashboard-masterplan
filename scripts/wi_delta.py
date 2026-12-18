@@ -119,7 +119,7 @@ def merge_values(base, new):
 
 def merge(sector: str) -> int:
     c = contract(sector)
-    caps = []
+    caps, fulls = [], []
     for f in sorted(INBOX.glob('*.json')):
         try:
             j = json.loads(f.read_text(encoding='utf-8'))
@@ -127,12 +127,24 @@ def merge(sector: str) -> int:
             continue
         if isinstance(j.get('response'), (dict, list)) and not j.get('_wi_delta'):
             caps.append((f, j))
+        elif isinstance(j.get('response'), (dict, list)):
+            fulls.append(j)
     used, report = set(), []
     stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     for call in c['calls']:
         mine = sorted([(f, j) for f, j in caps if same_call(j, call)], key=lambda x: x[1].get('captured_at', ''))
         if not mine:
-            report.append(f"{call['block']}: không có kết quả mới, giữ kho cũ")
+            # 18/12/2026: clone mới (CI, worktree) không có bản "đầy đủ" cũ trong .inbox/ (gitignore) → builder báo
+            # missing/stale dù kho đủ số. Ghi lại bản đầy đủ từ kho, giữ captured_at gốc, chỉ khi .inbox chưa có bản nào khớp.
+            arc = archive_path(sector, call['block'])
+            if arc.exists() and not any(same_call(j, call) for j in fulls):
+                rec = json.loads(arc.read_text(encoding='utf-8'))
+                rec.pop('revisions', None)
+                rec['_wi_delta'] = True
+                (INBOX / f'{stamp}-archive-{sector}-{call["block"]}.json').write_text(json.dumps(rec, ensure_ascii=False), encoding='utf-8')
+                report.append(f"{call['block']}: không có kết quả mới, nạp lại bản đầy đủ từ kho")
+            else:
+                report.append(f"{call['block']}: không có kết quả mới, giữ kho cũ")
             continue
         arc = archive_path(sector, call['block'])
         saved = json.loads(arc.read_text(encoding='utf-8')) if arc.exists() else None

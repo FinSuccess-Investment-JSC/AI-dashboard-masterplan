@@ -116,6 +116,13 @@
 5. Cấu hình `EARTHDATA_TOKEN` + `netCDF4` cho runner; mở PV GAS, IEA/OPEC bằng trình duyệt có phiên người dùng.
 
 
+## 7. Quyết định khi đưa lên main (người dùng giao toàn quyền 18/12/2026)
+
+1. **Định giá v3:** chưa đổi trang. Khối `sector_ratio_v3` có sẵn trong `*-wi-data`; trang vẫn hiển thị định giá công khai như trước. Không nối chuỗi v2 với v3.
+2. **Chi phí than/kWh (tab Tổng quan Điện):** giữ thông số nhà máy chuẩn QĐ 1692, không đổi số. Nhãn nguồn, chú giải chart và KPI ghi rõ đây là nhóm DNNN 100% vốn, và khung giá chung 2026 là QĐ 3244.
+3. **Line 220, 225:** giữ số đang có, ghi chênh lệch; chờ nguồn gốc hoặc analyst quyết.
+4. **Lỗi quy trình Wi:** `scripts/wi_delta.py merge` nay nạp lại bản đầy đủ từ `_archive` cho khối không có kết quả mới khi `.inbox` chưa có bản khớp; giữ `captured_at` gốc. Clone mới (CI, worktree) không còn báo nhầm dữ liệu cũ.
+
 ## Danh sách dữ liệu còn thiếu (sinh từ ledger)
 
 ### Lệch nguồn, cần quyết (2 dòng)

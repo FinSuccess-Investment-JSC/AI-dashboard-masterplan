@@ -348,7 +348,7 @@ function tech(host, ctx, id0, stage0) {
   const S = id => SUM[id] || {};
   const reYtd = k => { const v = k === 'wind' ? D.ytdWind : D.ytdSolar; return v; };
   const CFG = {
-    coal: {in: {sub: 'Than nội (TKV), than nhập', k: [coal3 && K('Than Newcastle', nf(coal3.now, 1), 'USD/tấn', `${dm(coal3.date)} · ${pc(coal3.pct)} 3 tháng`), K('Than Úc (World Bank)', nf(wbLast('coal_au')?.coal_au, 1), 'USD/tấn', wbLast('coal_au') ? ms(wbLast('coal_au').date.slice(0, 7)) : ''), K('Than nội (mốc khung giá)', nf(FP.COAL_DOM, 0), 'đ/tấn', 'tham số 2026'), K('Nhiệt trị than nhập (tham số)', nf(FP.HHV_NC, 0), 'kcal/kg', 'QĐ 1692/QĐ-BCT')], c: ['coal_price', 'coal_nc']},
+    coal: {in: {sub: 'Than nội (TKV), than nhập', k: [coal3 && K('Than Newcastle', nf(coal3.now, 1), 'USD/tấn', `${dm(coal3.date)} · ${pc(coal3.pct)} 3 tháng`), K('Than Úc (World Bank)', nf(wbLast('coal_au')?.coal_au, 1), 'USD/tấn', wbLast('coal_au') ? ms(wbLast('coal_au').date.slice(0, 7)) : ''), K('Than nội (mốc khung giá)', nf(FP.COAL_DOM, 0), 'đ/tấn', 'tham số QĐ 1692 (DNNN) 2026'), K('Nhiệt trị than nhập (tham số)', nf(FP.HHV_NC, 0), 'kcal/kg', 'QĐ 1692/QĐ-BCT')], c: ['coal_price', 'coal_nc']},
       make: null, // bỏ bước Sản xuất điện (11/12/2026, người dùng)
       run: {sub: 'NSMO huy động theo bản chào', k: [share('coal'), out('coal'), yoy3('coal'), cf(Y?.get('coal')?.cur, capOf(0), Y?.n, 'công suất đặt EVN cuối 2025')], c: ['coal_out', 'coal_share']},
       sell: {sub: 'PPA, Qc + thị trường', k: [...fmpK, K('Qc tham chiếu', CFG_QC('coal'), '%', 'tỷ lệ sản lượng hợp đồng')], c: ['fmp_trend']}},
