@@ -68,3 +68,12 @@ DRAFT -> ACTIVE/PROVISIONAL -> REVIEW -> FINALIZED. Chỉ OFFICIAL khi: rule ver
 
 ## 9. Không làm
 Không phải công cụ khuyến nghị mua bán, backtest chiến lược hay hệ thống giao dịch. Điểm theo pick không phải lợi nhuận đầu tư có vốn thực. Các pick vào ở ngày khác nhau có phơi nhiễm rủi ro/thời gian khác nhau; benchmark cùng cửa sổ giảm nhưng không loại bỏ khác biệt này, nên **không quảng cáo là "hoàn toàn công bằng"**.
+
+
+## Tổng lợi suất (TOTAL_RETURN) cho cuộc thi 2026 — người dùng chốt 18/12/2026
+
+- **Lợi suất cổ phiếu** = (giá cuối + cổ tức tiền đã nhận) / giá vào − 1 (`cash_dividend_policy = CASH_HELD`: cổ tức tiền giữ dạng tiền, không tái đầu tư). Cổ tức/thưởng cổ phiếu và quyền mua điều chỉnh số cổ phiếu như trước. Chỉ tính sự kiện có ngày chốt quyền (ex) sau ngày vào, đến hết phiên định giá.
+- **Xác minh tự động (nguồn VND)**: một sự kiện chỉ được dùng khi hệ số giá điều chỉnh của VND (adClose/close) nhảy đúng tại ngày ex: `f = ((P − c) / P) / m`, P = close thô phiên liền trước, c = cổ tức tiền, m = hệ số cổ phiếu (cùng ngày: cộng tỷ lệ thưởng và cổ tức cổ phiếu; chia tách, quyền mua TERP nhân). Dung sai: chỉ cổ tức tiền 0,1%; có cổ phiếu 0,5%; có quyền mua 2%. Không khớp -> pick vào REVIEW_REQUIRED.
+- **Độ phủ sự kiện (`actions_coverage`)**: COMPLETE khi mọi lần adClose/close đổi giữa hai phiên liên tiếp đều có sự kiện đã xác minh giải thích, và mọi sự kiện ảnh hưởng giá sau phiên đầu của dữ liệu đều đã xác minh. Đây là bằng chứng gián tiếp (vendor tự điều chỉnh giá), không phải cam kết của nguồn sự kiện. Còn nhảy không giải thích được -> UNKNOWN -> TOTAL_RETURN bị chặn (REVIEW_REQUIRED).
+- **Benchmark**: VN-Index là chỉ số GIÁ nên lệch basis so với lợi suất tổng; cuộc thi bật `allow_basis_mismatch_excess` vì xếp hạng chỉ theo lợi suất tuyệt đối (RAW_RETURN), benchmark chỉ để so sánh tham khảo. Mỗi pick vẫn mang cờ `BASIS_MISMATCH`.
+- Ví dụ NT2 (cổ tức 1.000đ, ex 29/10/2026, giá vào 22.300, giá cuối 22.750): giá thô +2,02%, tổng lợi suất +6,50%.

@@ -5,7 +5,7 @@ Quy ước đã kiểm chứng trên phản hồi thật:
   * Giá trả về là NGHÌN ĐỒNG (20.05 = 20.050 VND/cp) => nhân 1000 sang VND/cp ở đây, một lần duy nhất.
   * `close` = giá đóng cửa RAW (chưa điều chỉnh); `adClose` = giá điều chỉnh của nhà cung cấp, CHỈ để đối chiếu.
   * Dòng của NGÀY HÔM NAY có thể là ảnh chụp giữa phiên (trường `time` < 15:00): chỉ nhận phiên hôm nay khi đã quá `eod_after` (mặc định 15:30 giờ VN).
-  * `events` (type DIVIDEND/STOCKDIV/KINDDIV/ISSUE) là dữ liệu bán công khai, độ phủ không được cam kết => actions_coverage luôn "UNKNOWN".
+  * `events` (type DIVIDEND/STOCKDIV/KINDDIV/ISSUE) là dữ liệu bán công khai, độ phủ không được cam kết => actions_coverage chỉ "COMPLETE" khi đối chiếu adClose chứng minh được (mọi lần nhảy đều có sự kiện verified), còn lại "UNKNOWN".
   * API không có cờ tạm ngừng giao dịch: phiên thị trường thiếu dòng giá được báo MISSING_SESSION, KHÔNG suy ra "tạm ngừng".
 Không bịa corporate action; không vượt rào đăng nhập/chặn IP: bị chặn (403/429 kéo dài) thì ném ProviderError rõ ràng.
 """
@@ -69,22 +69,29 @@ def _default_fetch(url: str, timeout: float) -> tuple[int, bytes]:
         return e.code, b""
 
 
-def _auto_verify_stock_actions(actions: list, bars: dict, tol: Decimal = Decimal("0.005"), rights_tol: Decimal = Decimal("0.02")) -> list:
-    """Đánh dấu verified cho cổ tức/thưởng cổ phiếu và quyền mua khi hệ số adClose/close nhảy đúng tại ngày ex (đối chiếu độc lập với sổ sự kiện).
+PRICE_EFFECT_TYPES = (ActionType.CASH_DIVIDEND, ActionType.BONUS_SHARES, ActionType.STOCK_DIVIDEND, ActionType.STOCK_SPLIT, ActionType.RIGHTS)
 
-    Hệ số kỳ vọng cùng ngày ex: (1 + tổng tỷ lệ thưởng/cổ tức cổ phiếu) * tích hệ số chia/gộp * hệ số TERP của quyền mua. Quá khứ được vendor
-    điều chỉnh theo 1/hệ số đó. Sai số tol (0,5%; quyền mua 2% vì vendor làm tròn TERP khác). Không khớp -> giữ nguyên chưa xác minh.
+
+def _auto_verify_stock_actions(actions: list, bars: dict, tol: Decimal = Decimal("0.005"), rights_tol: Decimal = Decimal("0.02"),
+                               cash_tol: Decimal = Decimal("0.001")) -> list:
+    """Đánh dấu verified cho cổ tức tiền, cổ tức/thưởng cổ phiếu, chia tách và quyền mua khi hệ số adClose/close nhảy đúng tại ngày ex.
+
+    Đối chiếu độc lập với sổ sự kiện. Hệ số điều chỉnh của quá khứ vendor áp dụng cho một ngày ex: f = ((P - c) / P) / m, với P = close thô phiên
+    liền trước, c = tổng cổ tức tiền (đ/cp), m = (1 + tổng tỷ lệ thưởng/cổ tức cổ phiếu) * tích hệ số chia/gộp * hệ số TERP quyền mua.
+    Dung sai: chỉ cổ tức tiền 0,1% (vendor trừ đúng c nên khớp gần tuyệt đối), cổ phiếu 0,5%, có quyền mua 2% (TERP làm tròn khác).
+    Không khớp -> giữ nguyên chưa xác minh.
     """
     from dataclasses import replace
     from competition_engine.domain import SecurityData
     from competition_engine.engine.corp_actions import ADDITIVE_TYPES, rights_multiplier
-    stock_types = ADDITIVE_TYPES + (ActionType.STOCK_SPLIT, ActionType.RIGHTS)
     parts: dict = {}
     for a in actions:
-        if a.action_type not in stock_types:
+        if a.action_type not in PRICE_EFFECT_TYPES:
             continue
         if a.action_type == ActionType.RIGHTS:      # kỳ vọng = hệ số TERP từ close liền trước ex (cùng công thức engine)
             m = rights_multiplier(a, SecurityData(a.security_id, a.security_id, "", bars=bars), a.ex_date)
+        elif a.action_type == ActionType.CASH_DIVIDEND:
+            m = a.terms.get("cash_per_share")
         else:
             m = a.terms.get("share_multiplier")
         if m:
@@ -100,14 +107,45 @@ def _auto_verify_stock_actions(actions: list, bars: dict, tol: Decimal = Decimal
         if not (b0.adjusted_close and b1.adjusted_close and b0.close > 0 and b1.close > 0):
             continue
         r0, r1 = b0.adjusted_close / b0.close, b1.adjusted_close / b1.close
-        expected = 1 + sum((m - 1 for t, m in items if t in ADDITIVE_TYPES), Decimal(0))
+        cash = sum((m for t, m in items if t == ActionType.CASH_DIVIDEND), Decimal(0))
+        mult = 1 + sum((m - 1 for t, m in items if t in ADDITIVE_TYPES), Decimal(0))
         for t, m in items:
-            if t not in ADDITIVE_TYPES:
-                expected *= m
-        limit = rights_tol if any(t == ActionType.RIGHTS for t, _ in items) else tol
-        if abs((r0 / r1) * expected - 1) <= limit:
+            if t in (ActionType.STOCK_SPLIT, ActionType.RIGHTS):
+                mult *= m
+        expected = ((b0.close - cash) / b0.close) / mult
+        has_rights = any(t == ActionType.RIGHTS for t, _ in items)
+        has_stock = any(t != ActionType.CASH_DIVIDEND for t, _ in items)
+        limit = rights_tol if has_rights else (tol if has_stock else cash_tol)
+        if expected > 0 and abs((r0 / r1) / expected - 1) <= limit:
             ok_days.add(ex)
-    return [replace(a, verified=True, terms=dict(a.terms, verified_by="adClose/close nhảy đúng hệ số tại ngày ex")) if (a.action_type in stock_types and a.ex_date in ok_days) else a for a in actions]
+    return [replace(a, verified=True, terms=dict(a.terms, verified_by="adClose/close nhảy đúng hệ số tại ngày ex")) if (a.action_type in PRICE_EFFECT_TYPES and a.ex_date in ok_days) else a for a in actions]
+
+
+def _actions_coverage(actions: list, bars: dict, jump: Decimal = Decimal("0.0005")) -> str:
+    """"COMPLETE" khi sổ sự kiện giải thích được MỌI lần giá điều chỉnh (adClose/close) của vendor đổi, và mọi sự kiện ảnh hưởng giá đều đã verified.
+
+    Mỗi lần nhảy giữa hai phiên liên tiếp phải có sự kiện verified với ngày ex trong (phiên trước, phiên sau]. Thiếu adClose hoặc còn nhảy không giải
+    thích được -> "UNKNOWN" (không khẳng định đủ). Đây là bằng chứng gián tiếp (vendor tự điều chỉnh giá), không phải cam kết của nguồn sự kiện.
+    """
+    days = sorted(bars)
+    first = days[0] if days else None
+    # Sự kiện có ex_date không muộn hơn phiên đầu của dữ liệu: không có phiên trước để đối chiếu và nằm ngoài mọi kỳ nắm giữ (chỉ nhìn sau ngày vào) -> bỏ qua.
+    relevant = [a for a in actions if a.action_type in PRICE_EFFECT_TYPES and (first is None or a.ex_date > first)]
+    if any(not a.verified for a in relevant):
+        return "UNKNOWN"
+    verified_ex = sorted(a.ex_date for a in relevant)
+    prev_ratio = None
+    prev_day = None
+    for d in days:
+        bar = bars[d]
+        if not bar.adjusted_close or bar.close <= 0 or bar.adjusted_close <= 0:
+            return "UNKNOWN"
+        ratio = bar.adjusted_close / bar.close
+        if prev_ratio is not None and abs(ratio / prev_ratio - 1) > jump:
+            if not any(prev_day < ex <= d for ex in verified_ex):
+                return "UNKNOWN"
+        prev_ratio, prev_day = ratio, d
+    return "COMPLETE" if days else "UNKNOWN"
 
 
 class VndProvider:
@@ -293,7 +331,7 @@ class VndProvider:
                     delisted = dd if (dd <= end and not stale) else None
         sec = SecurityData(
             security_id=tk, ticker=tk, exchange=exchange, bars=bars, actions=actions,
-            actions_coverage="UNKNOWN",   # events không cam kết phủ đủ: không khẳng định COMPLETE
+            actions_coverage=_actions_coverage(actions, bars) if self.fetch_events else "UNKNOWN",   # COMPLETE chỉ khi mọi lần giá điều chỉnh đều được sự kiện verified giải thích
             suspended_sessions=susp, delisted_on=delisted, source_id="widata:finfo/stock_prices",
         )
         return sec, issues
