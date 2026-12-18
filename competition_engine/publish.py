@@ -18,6 +18,7 @@ from .snapshots import list_snapshots, resolve_run
 SCHEMA = 1
 DEFAULT_OUT = "data/competition"
 PUBLIC_DATA_DIR = PACKAGE_DIR.parent / "data"      # thư mục dữ liệu được commit lên site công khai: cuộc thi thật không được ghi vào đây
+LOCAL_REAL_DIR = PUBLIC_DATA_DIR / "competition" / "_real"   # ngoại lệ duy nhất: thư mục xem cục bộ đã được .gitignore (không bao giờ được git theo dõi)
 
 
 def num(value: Any) -> Optional[float]:
@@ -237,9 +238,9 @@ def publish(conn: sqlite3.Connection, out_dir: str | Path = DEFAULT_OUT, competi
             include_real: bool = False) -> dict:
     """Ghi <out>/<id>/view.json + <out>/index.json. Cuộc thi thật (demo=0) chỉ publish khi include_real=True."""
     out_dir = Path(out_dir)
-    if include_real and _is_within(out_dir, PUBLIC_DATA_DIR):
+    if include_real and _is_within(out_dir, PUBLIC_DATA_DIR) and not _is_within(out_dir, LOCAL_REAL_DIR):
         raise StoreError(f"Không publish cuộc thi THẬT vào {out_dir} (nằm trong {PUBLIC_DATA_DIR}, thư mục được commit lên site công khai): "
-                         "dùng --out ngoài git (vd competition_engine/var/publish).")
+                         "dùng --out ngoài git (vd competition_engine/var/publish) hoặc data/competition/_real (đã gitignore).")
     comps = all_rows(conn, "SELECT * FROM competitions ORDER BY created_at, rowid")
     if competition_ids:
         comps = [c for c in comps if c["id"] in competition_ids]

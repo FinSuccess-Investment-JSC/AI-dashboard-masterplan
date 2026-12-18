@@ -176,3 +176,19 @@ def test_total_return_needs_complete_action_coverage():
     # PRICE_RETURN với coverage UNKNOWN: vẫn tính, chỉ có cờ info
     p = one(run(sec, make_rules(return_basis=ReturnBasis.PRICE_RETURN)))
     assert p.status == PickStatus.VALID and any(f.code == "ACTIONS_COVERAGE_UNKNOWN" and f.severity == "info" for f in p.flags)
+
+
+def test_unverified_cash_dividend_ignored_in_price_return_but_blocks_total_return():
+    """Dữ liệu thật 18/12/2026: cổ tức tiền (nguồn VND chưa xác minh) không được chặn pick PRICE_RETURN; TOTAL_RETURN vẫn cần xác minh."""
+    prices = {"2026-07-01": 100, "2026-08-03": 95, "2026-09-30": 95}
+    div = CorporateAction("c1", "AAA", ActionType.CASH_DIVIDEND, d("2026-08-03"), terms={"cash_per_share": 5}, verified=False)
+    sec = make_security("AAA", prices, actions=[div])
+    price = one(run(sec, make_rules(return_basis=ReturnBasis.PRICE_RETURN)))
+    assert price.status == PickStatus.VALID and price.stock_return == D("-0.05")
+    total = one(run(sec, make_rules(return_basis=ReturnBasis.TOTAL_RETURN)))
+    assert total.status == PickStatus.REVIEW_REQUIRED
+
+
+def test_unverified_stock_split_still_needs_review_in_price_return():
+    sec = make_security("AAA", PRICES_SPLIT, actions=[CorporateAction("s9", "AAA", ActionType.STOCK_SPLIT, d("2026-08-03"), terms={"share_multiplier": 2}, verified=False)])
+    assert one(run(sec, make_rules(return_basis=ReturnBasis.PRICE_RETURN))).status == PickStatus.REVIEW_REQUIRED
