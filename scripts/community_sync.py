@@ -112,7 +112,7 @@ def desired(authors):
                 name = (e.get('author') or '').strip()
                 # Chỉ bài không ghi người viết / ghi 'FinSuccess' mới dùng _default;
                 # tên có mà chưa map email thì bỏ qua, không gán nhầm sang người khác.
-                email = authors.get(name) if name and name != 'FinSuccess' else authors.get('_default')
+                email = authors.get(name) if name else authors.get('_default')
                 if not email:
                     skipped.append(f'{ext} (chưa có email cho "{name or "trống"}")')
                     continue

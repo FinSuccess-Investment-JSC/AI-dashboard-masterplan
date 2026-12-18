@@ -1,7 +1,17 @@
 {
- "_note": "Tên người viết trong Nhật ký/Catalyst → email tài khoản fisc.vn (phải có trong COMMUNITY_API_AUTHORS phía fisc.vn). _default dùng cho bài ghi 'FinSuccess' hoặc để trống. Email null = chưa đăng bài của người đó.",
- "_default": "nhan.ntt@fisc.vn",
- "Lê Đức Anh": "anh.ld@fisc.vn",
+ "_note": "Tên ở ô Người viết (danh sách chọn trong analyst-journal.js / sector-journal.js) → email tài khoản fisc.vn (phải có trong COMMUNITY_API_AUTHORS phía fisc.vn). _default cho bài để trống. Thêm người: thêm tên vào danh sách chọn ở JS và dòng ở đây, ở cả hai repo.",
+ "_default": "mar@fisc.vn",
+ "FinSuccess": "mar@fisc.vn",
+ "FinSuccess Research": "mar@fisc.vn",
+ "AI FinSuccess": "mar@fisc.vn",
  "Thanh Nhàn": "nhan.ntt@fisc.vn",
- "Đức Nguyên": "nguyen.nd@fisc.vn"
+ "Thảo Nguyên": "nguyen.ntt@fisc.vn",
+ "Đức Nguyên": "nguyen.nd@fisc.vn",
+ "Lê Đức Anh": "anh.ld@fisc.vn",
+ "Trạng Nguyễn": "trang.nc@fisc.vn",
+ "Trung Nguyễn": "trung.nt@fisc.vn",
+ "Huy Vũ": "huy.vt@fisc.vn",
+ "Khoa Nguyễn": "khoa.n@fisc.vn",
+ "Minh Đức": "duc.nm@fisc.vn",
+ "Dự Lê": "du.ld@fisc.vn"
 }
