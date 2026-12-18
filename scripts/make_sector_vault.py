@@ -7,7 +7,7 @@ key sau mật khẩu đó không ghi được repo finsuccess/AI-dashboard-maste
   python3 scripts/make_sector_vault.py               # dán token có sẵn
 Rồi nhập mật khẩu analyst (giống Stock); script mã hóa, commit và push. Token không in ra, không lưu dạng rõ. Cùng định dạng với vault của Stock (PBKDF2-SHA256 600000 vòng + AES-GCM).
 """
-import base64, datetime, getpass, json, os, subprocess, sys, urllib.request
+import base64, datetime, getpass, json, os, subprocess, sys
 from pathlib import Path
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -26,12 +26,21 @@ def main():
                             'projects/finsuccess%2FAI-dashboard-masterplan/access_tokens'], input=body, capture_output=True, text=True)
         if r.returncode or '"token"' not in r.stdout:
             raise SystemExit('Không tạo được token. GitLab trả lời: ' + ((r.stderr or '') + (r.stdout if '"token"' not in r.stdout else '')).strip()[:500])
-        token = json.loads(r.stdout)['token']
+        new = json.loads(r.stdout); token = new['token']
+        # Lần chạy trước hỏng giữa chừng có thể đã tạo token cùng tên: thu hồi các bản cũ, chỉ giữ bản vừa tạo.
+        old = subprocess.run(['glab', 'api', '--hostname', 'gitlab.fisc.vn', 'projects/finsuccess%2FAI-dashboard-masterplan/access_tokens'], capture_output=True, text=True)
+        for t in (json.loads(old.stdout) if old.returncode == 0 else []):
+            if t.get('name') == 'nhat-ky-nganh-analyst' and t.get('active') and t.get('id') != new.get('id'):
+                subprocess.run(['glab', 'api', '--hostname', 'gitlab.fisc.vn', '-X', 'DELETE', 'projects/finsuccess%2FAI-dashboard-masterplan/access_tokens/%d' % t['id']], capture_output=True)
+                print('Thu hồi token thừa của lần chạy trước (id %d)' % t['id'])
         print('Đã tạo token "nhat-ky-nganh-analyst" (Maintainer, api), hết hạn', exp)
     else:
         token = getpass.getpass('Token GitLab (quyền api, Maintainer trên AI-dashboard-masterplan): ').strip()
-    req = urllib.request.Request(API, headers={'PRIVATE-TOKEN': token})
-    p = json.load(urllib.request.urlopen(req, timeout=20))
+    # curl của máy (Python python.org trên macOS hay thiếu chứng chỉ SSL); token đi qua stdin, không nằm trên dòng lệnh.
+    r = subprocess.run(['curl', '-sS', '-f', '-m', '20', '-K', '-', API], input='header = "PRIVATE-TOKEN: %s"\n' % token, capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit('Token không mở được repo ngành: ' + r.stderr.strip()[:300])
+    p = json.loads(r.stdout)
     perm = p.get('permissions') or {}
     lv = max((perm.get('project_access') or {}).get('access_level') or 0, (perm.get('group_access') or {}).get('access_level') or 0)
     if lv and lv < 40:
