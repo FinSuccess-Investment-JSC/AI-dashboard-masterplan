@@ -15,16 +15,18 @@
   "bank.eximbank": {},
   "comparison.financials": {},
   "bank.wi.daily": {
-   "lastAttempt": "2026-12-02T09:17:46+07:00",
+   "lastAttempt": "2026-12-18T09:21:58+07:00",
    "lastSuccess": "2026-11-30T09:14:09+07:00",
    "lastNote": "9/11 file Wi cập nhật tới 27-30/11 (TPCP, tỷ giá 30/11, lãi suất huy động 30/11, P/E ngân hàng 27/11); gbond_primary_auctions vẫn lỗi (Wi bỏ cột winning_yield khi null); sector_ratio_daily_107 rỗng giữ số cũ",
-   "lastError": "gbond_primary_auctions: ingest báo thiếu cột winning_yield (phiên không trúng thầu không có lãi suất), gọi lại 1 lần vẫn lỗi, giữ số cũ (đến 21/10); 9 file còn lại đã merge đến 01–02/12/2026, tin tức CBTT/ai_news đã thay",
-   "attempts": 1
+   "lastError": "gbond_primary_auctions: Wi bỏ cột winning_yield khi null nên ingest báo thiếu cột (đã gọi lại 1 lần); số cũ giữ nguyên. Các file khác đã ghép đến 17-18/12",
+   "attempts": 2
   },
   "bank.wi.monthly": {
-   "lastAttempt": "2026-11-30T09:14:09+07:00",
+   "lastAttempt": "2026-12-18T09:21:58+07:00",
    "lastSuccess": "2026-11-30T09:14:09+07:00",
-   "lastNote": "5/6 file: forecast gdp/fx, cbond buyback +5 dòng tới 25/11; macro_forecast_rates_credit vẫn lỗi (Wi bỏ cột scenario ở OCBC)"
+   "lastNote": "5/6 file: forecast gdp/fx, cbond buyback +5 dòng tới 25/11; macro_forecast_rates_credit vẫn lỗi (Wi bỏ cột scenario ở OCBC)",
+   "lastError": "macro_forecast_rates_credit: Wi bỏ cột scenario khi null (OCBC) nên ingest báo thiếu cột; số cũ giữ nguyên. Các file khác đã ghép; tin tức đã thay",
+   "attempts": 1
   },
   "bank.wi.quarterly": {
    "lastAttempt": "2026-10-06T14:22:41+07:00",
@@ -587,19 +589,23 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 11/10/2026"
   },
   "retail.wi.monthly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-11-27T09:19:56+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-18T09:21:58+07:00",
+   "lastSuccess": "2026-12-18T09:21:58+07:00",
+   "lastNote": "Wi bán lẻ: tổng mức bán lẻ, CPI... đến 11/2026; tín dụng 09/2026",
+   "quiet": 0
   },
   "retail.wi.weekly": {
-   "lastAttempt": "2026-12-02T09:17:45+07:00",
-   "lastSuccess": "2026-12-02T09:17:45+07:00",
-   "lastNote": "Wi bán lẻ: tổng mức bán lẻ T10/2026 695.472 tỷ; CPI T10 5,09% YoY"
+   "lastAttempt": "2026-12-18T09:21:58+07:00",
+   "lastSuccess": "2026-12-18T09:21:58+07:00",
+   "lastNote": "ghép cùng lượt retail (T11/2026)",
+   "quiet": 0
   },
   "retail.wi.valuation": {
-   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastAttempt": "2026-12-18T09:21:58+07:00",
    "lastSuccess": "2026-12-02T09:17:45+07:00",
-   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ",
+   "lastError": "sector_ratio_daily: sector_id 220,215,224,239,120 không còn trong cây ngành v3 (trả rỗng); cần tra lại sector_id trong plan",
+   "attempts": 1
   },
   "retail.market": {
    "lastAttempt": "2026-10-29T13:12:41+07:00",
@@ -639,14 +645,17 @@
    "attempts": 1
   },
   "pharma.wi.monthly": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-11-27T09:19:57+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-18T09:21:58+07:00",
+   "lastSuccess": "2026-12-18T09:21:58+07:00",
+   "lastNote": "IIP dược 11/2026 +10,64% yoy; NK dược phẩm 11/2026 438,4 triệu USD; Wi sửa 6 số",
+   "quiet": 0
   },
   "pharma.wi.valuation": {
-   "lastAttempt": "2026-12-02T09:17:46+07:00",
+   "lastAttempt": "2026-12-18T09:21:58+07:00",
    "lastSuccess": "2026-12-02T09:17:46+07:00",
-   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ",
+   "lastError": "sector_ratio_daily: sector_id 222 không còn trong cây ngành v3 (trả rỗng); cần tra lại sector_id",
+   "attempts": 1
   },
   "pharma.market": {
    "lastAttempt": "2026-10-29T13:12:41+07:00",
@@ -790,9 +799,10 @@
    "lastNote": "Mở guycarp.com: chỉ có index 1/1/2026; chưa có index 1/1/2027, trang giữ 1/7/2026 -16% toàn cầu"
   },
   "retail.wi.gold": {
-   "lastAttempt": "2026-12-02T09:17:46+07:00",
-   "lastSuccess": "2026-12-02T09:17:46+07:00",
-   "lastNote": "Vàng SJC 130.000 nghìn/lượng (02/12/2026), vàng nhẫn 129.800"
+   "lastAttempt": "2026-12-18T09:21:58+07:00",
+   "lastSuccess": "2026-12-18T09:21:58+07:00",
+   "lastNote": "Vàng SJC đến 18/12/2026",
+   "quiet": 0
   },
   "retail.calendar": {
    "lastAttempt": "2026-12-17T13:02:09+07:00",
@@ -957,14 +967,16 @@
   "aviation.documents": {},
   "beer.market": {},
   "chloralkali.wi.p4": {
-   "lastAttempt": "2026-12-02T09:17:46+07:00",
-   "lastSuccess": "2026-12-02T09:17:46+07:00",
-   "lastNote": "P4 28.329,67 CNY/tấn (01/12/2026), ghi đè monthly/weekly"
+   "lastAttempt": "2026-12-18T09:21:58+07:00",
+   "lastSuccess": "2026-12-18T09:21:58+07:00",
+   "lastNote": "Phốt pho vàng đến 17/12/2026: 28.193 CNY/tấn",
+   "quiet": 0
   },
   "chloralkali.wi.naoh": {
-   "lastAttempt": "2026-12-02T09:17:46+07:00",
-   "lastSuccess": "2026-12-02T09:17:46+07:00",
-   "lastNote": "NaOH 560 CNY/tấn (01/12/2026), ghi đè monthly/weekly"
+   "lastAttempt": "2026-12-18T09:21:58+07:00",
+   "lastSuccess": "2026-12-18T09:21:58+07:00",
+   "lastNote": "Xút NaOH đến 17/12/2026: 600 CNY/tấn",
+   "quiet": 0
   },
   "oil.hot-news": {},
   "shipping.hot-news": {},
@@ -8670,19 +8682,6 @@
    "signals": []
   },
   {
-   "id": "retail.wi.monthly",
-   "tier": "B",
-   "title": "Wi: tổng mức bán lẻ, CPI, khách quốc tế, tiền gửi, tín dụng, sản lượng xe, bia, sữa, IIP",
-   "since": "2026-12-04T10:34:53+07:00",
-   "reasons": [
-    "lịch 04/12 07:00",
-    "lịch 09/12 07:00",
-    "lịch 10/12 07:00",
-    "lịch 15/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "retail.wi.valuation",
    "tier": "B",
    "title": "Wi: định giá phân ngành bán lẻ, phân phối, xe, sữa, bia theo phiên",
@@ -8987,29 +8986,6 @@
    "signals": []
   },
   {
-   "id": "retail.wi.weekly",
-   "tier": "B",
-   "title": "Wi: đường thô, dầu cọ, khô đậu nành, ngô",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "pharma.wi.monthly",
-   "tier": "B",
-   "title": "Wi: nhập khẩu thuốc, nguyên liệu dược, IIP thuốc, GDP y tế, CPI y tế, tỷ giá",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 09/12 07:00",
-    "lịch 10/12 07:00",
-    "lịch 15/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "construction.province-index-bot",
    "tier": "C",
    "title": "Chỉ số giá XD Bắc Ninh; BOT HHV theo quý",
@@ -9024,17 +9000,6 @@
    "signals": []
   },
   {
-   "id": "retail.wi.gold",
-   "tier": "B",
-   "title": "Wi: vàng SJC, vàng nhẫn",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "steel.docs.hpg-volume",
    "tier": "C",
    "title": "Sản lượng bán hàng Hòa Phát theo sản phẩm (quý)",
@@ -9043,28 +9008,6 @@
     "lịch 09/12 13:00",
     "lịch 14/12 13:00",
     "lịch 15/12 13:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "chloralkali.wi.p4",
-   "tier": "B",
-   "title": "Wi: giá phốt pho vàng (P4) giao ngay Trung Quốc (Sunsirs, chỉ tiêu 73965)",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "chloralkali.wi.naoh",
-   "tier": "B",
-   "title": "Wi: giá xút (NaOH) giao ngay Trung Quốc (Sunsirs, chỉ tiêu 73964)",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
    ],
    "signals": []
   },
@@ -9361,7 +9304,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-18T07:43:04+07:00",
+ "updatedAt": "2026-12-18T09:21:59+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -9409,15 +9352,15 @@
    }
   },
   {
-   "at": "2026-12-18T07:43:04+07:00",
+   "at": "2026-12-18T09:21:59+07:00",
    "B": {
-    "items": 27,
+    "items": 21,
     "firstReview": 3,
     "oldestDays": 42,
     "stuck": 1
    },
    "C,D": {
-    "items": 117,
+    "items": 119,
     "firstReview": 69,
     "oldestDays": 50,
     "stuck": 0

@@ -1,18 +1,8 @@
-# Lịch cập nhật — 18/12/2026 07:43
+# Lịch cập nhật — 18/12/2026 09:21
 
-- ⚠️ watcher nso.rss: URLError: <urlopen error [Errno -5] No address associated with hostname>
-- ⚠️ watcher pvn.news: HTTP 200
-- 🆕 moit.notices: 1 mục mới — Bộ Công Thương ban hành quyết định về áp dụng biện pháp sử dụng Quỹ bình ổn giá xăng dầu — /tin-tuc/bo-cong-thuong-ban-hanh-quyet-dinh-ve-ap-dung-bien-phap-su-dung-quy-binh-on-gia-xang-dau.html
-- ⚠️ watcher fr.vn-seafood: không thấy mục nào trên trang
-- 🆕 news.vasep: 2 mục mới — Mặt hàng thủy sản chủ lực của Việt Nam chiếm hơn 95% thị phần toàn cầu: Thu về 2,2 tỷ USD sau 11 tháng - Người Quan Sát — https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYW8yZk5WWUlHbWQ0SU5kS19TaHMtZlltNlJrZmVRMmswSGJ3bWJlaHdvYXgzR0g2S216ZnNLdXowOGJoSThDTDNoYUFPeDV1cEx4cDJ0RjB3U1BFdVlfUFNvenRzZ1BzdjZDWWcybTM1MFpyMDJlbVFvU0h4UFp4OFotWHUybEhEbU5BdUR4SWE3YW83bUt0WFVycEs0dzJlQ3gwdFZyR05kRWxQLUhfUUo2azN0c2w4VDFKZFlydkVwWTgwNmlON0F3OUxsRDJLbXc?oc=5; Infographic: Xuất khẩu Thuỷ sản của Việt Nam 2 tháng đầu năm 2026 - Vasep — https://news.google.com/rss/articles/CBMixgFBVV95cUxPXzROR3hCcXdRclh2ejg3YS0zQUk2UjdfSHQ5WklPdjUtLVhLNnRQc0dYTWRUSF9VUFNFTW1vSndXTzIyZmNvZzFEYXBPUkw2TFZZWEhjaTJsZXVnRFl6SjNkbnpXWkRRUmViVzlBaFFrOGJjVElsbWdpdmN2SFozcE9lSEktYmlrb3V3UE5ZS0tHUW5IbnoxeXlKOTdqSWFCTG5leW90eEt0R21ZeEU4MnRNdlA4eVh4TEw0ZWNNV2paM1dBMGfSAaIBQVVfeXFMTmc3Y0pUeGhYMW9tZXZiVEFMempCRGQ1VU9jM2owc3pxZFNDaFFtY1U3d2lIX0RZTHJ5N2twbUMycmhzU0VSZlJ4OXc3TTBFNFJNWWd4N2ZiYUpaNzExZEU1VFF1cWZxS1Q1RlZNVkxLMzJqSF9RSUpGVkVGS053R3h1MWIyRC1UV1V0UkZoSDF6Qi1WT1ZSa2lEYnVmVWgyZzBB?oc=5
-- 🆕 news.public-investment: 39 mục mới — Áp lực giải ngân hơn 126.000 tỷ đồng vốn đầu tư công trong 2 tuần cuối năm 2026 - VnEconomy — https://news.google.com/rss/articles/CBMipgFBVV95cUxOM1NVcjZMRHNDQ1pnZ2h4VlF6dzEzZ2hycEtzcHdvYUZqNXFORkp4QjAxWXB3NmxxTDVDOUFHS1lQdEJMaW9jVDAwOHFvYWlnbWtLOUluNUhiM2QwRlRkeVpTTllzUkVhNGNsTWhkVHA4ZTlNd1c3UGlSZ1R1YWlSb2JHYVpDaDl4VU96VXRCc2otYWZ1WUx1OFRfWTdvT1VwYXlicVZR?oc=5; Cà Mau nghiệm thu cuốn chiếu, thúc đẩy giải ngân vốn đầu tư công - BÁO SÀI GÒN GIẢI PHÓNG — https://news.google.com/rss/articles/CBMipgFBVV95cUxPVFltaTFYSTNfS3VwSWNHNlhxQS0zMXFBcXF4QkZodk93YWt0M1hpZkp2dXlrQk5oWV80cU5CYUdNV3l6RTR6ZFI5Vk5iY3pVZTJOLUFOYXJVWkxYMzNONUVoWlFIaEl1X2VNYUgyTFdVMVBZTGppU2ZXdG9FNmVXckR4bmRqYTRRaVNXSWdlR2p0eUZaREFxSy1tZTZNVVBIZkM3SVJR?oc=5; Nghệ An đạt giải ngân đầu tư công 93,4% - Báo Nghệ An — https://news.google.com/rss/articles/CBMifkFVX3lxTE9GYm5ZbklENU9hNWFick9yYV8zZklEaWt1R21fSEFNdG1PZGxXZHh3OFFMdm9mNUd1TUFrb08yWC1OcWdBMmRhU2Y4MWEtUVlhV0o3R19faTdzYVNSRjlsRXkwaXhKellUdEpmd244SWZHel9BUDJjUHNZZ0pIQQ?oc=5
-- 🆕 news.retail: 2 mục mới — Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ ước đạt 230.000 tỷ đồng - Báo và Phát thanh, Truyền hình Bắc Ninh — https://news.google.com/rss/articles/CBMinAFBVV95cUxOakU0V0FPYkZBSkp1TGNqdmJEUnl1TzY0eVJDTVdBWjRmY2FsSlJ4SDlyYWstLWZZdzBQYzlvM0Y3c3NHYVVMX21TcFF2Q3l5STVaODNlZDJ4aXFfdWZLX08tWVRWRUxiY0lFU1o5ODJKRXo5WFFGWWY1eXpTQzItNmVEV24wNkFCTEpFZjgwNk9ObUtYLUExaUJnSWc?oc=5; Nền kinh tế lớn thứ 2 Đông Nam Á sắp đánh thuế tiêu thụ đặc biệt 30% với xe điện nhập khẩu nguyên chiếc - Người Quan Sát — https://news.google.com/rss/articles/CBMi1AFBVV95cUxPRkJLZC1YQXhoTDVOeGM0NXIxVkZ3bHdCdEFHS1JQRHUwbUxnQ040YlI0aHZVeUxScm44dlZhcDJxbWNod1VyRFI5a3lDTGl5Wk9PTXFxbkxCTkxxTkhVRnRzTXBiZkhWRVMwU2pCSUh4dS01RjJqWDJrMm43YzFRcnh0b2tubGRsU2tnYjR3MXpJZzF2dXY0V21UUVZtSjlTWUpxSmRCcG1vTjI5Q29PWXNWTV9kNVdOSjFfVm1RWHRqOGVwUnZONzFvV0pVYmdWd0E4dg?oc=5
-- 🆕 news.power-prices: 2 mục mới — Nghệ An trước bước ngoặt điều chỉnh quy hoạch điện VIII: Mở đường cho tăng trưởng, siết chặt hàng rào môi trường - kinhtemoitruong.vn — https://news.google.com/rss/articles/CBMi4wFBVV95cUxPb19JbktXYnBpV01iNFhMaHgyeVMwcDc0bGxpbmJTdkpiem03WHhabkpobEdXdGlwdmZGRFJnLWtTMy1rdUE1Yl9hYmRpLUEya1R5cTdIMkpBY0RrS2RYZjhtR1FKYnozS0dlTDNUaGpfZHBSVXN5N0FpNjFUYkplWkViSXV2c3Y3cHpzUDR3RE5tNF9kcXRhTXcwaUEzUVB6WVE4cDc0Q0xHN1ROUDl4QllPUDNMNW0tcy1sSUVPR3VRLTgzVUVQZWtBTF9yaWlNbExkckQwVGFodUN6X0hEaldyOA?oc=5; Điều chỉnh Quy hoạch điện VIII phải đáp ứng yêu cầu phát triển mới - Cổng thông tin điện tử tỉnh Hà Tĩnh — https://news.google.com/rss/articles/CBMiswFBVV95cUxPQ3ZHMk5NY1VxNG10YzNObHEyZl9pQlhEUXhaZEMxWjIwbzhmZG5sQ0lSdkYzQy1uVWpGNlNLZ3NZT251SE5ISW1paWRtLUlnV0xZcDhVU1U0U0FwWDhxc2lBZXh5X3Yyd0ljR05FQzlQVzcxQWYydHZZNTYyZGQxaVpiUVJhRWhNbnJxT0NfX2lNZ2xuUm9CRWNqS0M2WTJMNm0yUnIyR1dCS1J4cndWUUJnYw?oc=5
-- 🆕 news.pharma: 11 mục mới — Long Châu liên tục thắng lớn tại các giải thưởng ESG uy tín hàng đầu - Báo Dân trí — https://news.google.com/rss/articles/CBMivgFBVV95cUxNeWJxR2Ria19VdjJUcnRkTFdSSHlyZGVsdEZwdXo1cnpEOXpqMk9BS2c0MlRuZENHZ2czZEpUeXlkUU43RG1hTzQ1WUN0UktWQWlNdy12M0R0TEJnNXpUTlZmdGRrVDU1LVdXNnk3aTdwM0VvUkhhNS1VaFJJelBwY3lzRVdFLUhKVzZ1c2xZdUt6TEdqcUtCUlBFOW5xVTAyYWc3cVN1V05hYll2VG52RU1tNzlBQXFnSzg1SDhn?oc=5; Long Châu - Đại diện duy nhất của ngành bán lẻ dược phẩm nhận giải ESG Toàn diện tại Vietnam ESG awards - Báo Tuổi Trẻ — https://news.google.com/rss/articles/CBMi2wFBVV95cUxQblJFRnUxc1F6bjF6RmxkQ014WVQ2R01VR3VhbjBBeXAyamMycm5TaUpzYnhrdVJOano5TUtKQXZLYVNqeVpRSmxjM01va3BvM2pEb0lYaHFaak56WFBFWHRfTVluSGR5bVQ2T3BxOEZDQXpkUS13WUtsY0tlclRoaVB2djh3YlkyM1dPS0pPb0hEdjJfbGhCbi0tYUZYR2lWYWhPeGdrdEFnYlI3WURJdmNQZEFjQThoNVRiaWRneHJKWHUyLXpnOXQ0Y3pzZVJGLTlITzNIdTYwNTg?oc=5; Long Châu - Đại diện duy nhất của ngành bán lẻ dược phẩm nhận giải ESG Toàn diện tại Vietnam ESG Awards - VnEconomy — https://news.google.com/rss/articles/CBMixAFBVV95cUxOeWVfX0JSbV9PelpqZHV4ZmY0TVdiLUdVa3dLWmtuaERXckJyX0F3LVBzZENLVW9NS015M1NMSHU2X0NMWGRmY3Baekp0M0w0d0ZrRVM5ZE1tQXdwclJnbmJaQkJmdnlkX2t6ZjdUM0dNczNFVm5scVpjME02bkpXVlYxZnp0UUZ2VlBFUGMtXzUtTFFqckFxa2FwX3hqLVFuM3lIbmZxak45NzY0RktjMFFyaEpKZWpGSW1FOXlXR1QzZU9z?oc=5
-- Hàng chờ: B 27 mục (lần đầu 3, cũ nhất 42 ngày) · C,D 117 mục (lần đầu 69, cũ nhất 50 ngày)
+- Hàng chờ: B 21 mục (lần đầu 3, cũ nhất 42 ngày) · C,D 119 mục (lần đầu 69, cũ nhất 50 ngày)
 - → hàng chờ [B] bank.wi.daily: lịch 18/12 07:00
 - → hàng chờ [B] bank.wi.monthly: lịch 14/12 07:00
-- → hàng chờ [C] oil.price-policy: watcher báo có công bố mới
 - → hàng chờ [D] oil.ai.cycle: đổi đáng kể: brent.value: 115.22 → 83.33
 - → hàng chờ [D] oil.ai.balance: đổi đáng kể: world_balance.balance@2023-12-31: 1.03 → 0.2; world_balance.balance@2024-12-31: 0.05 → -0.71; world_balance.balance@2026-12-31: -1.3 → -0.55; world_balance.balance@2027-12-31: 4.89 → 3.8
 - → hàng chờ [D] oil.ai.regime: đổi đáng kể: brent.value: 115.22 → 83.33; wti_cot.net_thousands: 36.187 → -5.92; singapore_cracks.gasoil_crack: 64.69 → 41.52
@@ -22,7 +12,6 @@
 - → hàng chờ [C] power.overview-content: lịch 14/12 08:30
 - → hàng chờ [C] power.tariff-evn: lịch 01/12 07:00
 - → hàng chờ [C] power.policy: lịch 14/12 07:00
-- → hàng chờ [C] power.hot-topics: watcher báo có công bố mới
 - → hàng chờ [D] power.ai.cycle: đổi đáng kể: enso_oni.oni: 2.16 → 2.73; wb_energy_monthly.lng_japan: 14.25 → 16.66
 - → hàng chờ [C] realestate.fdi-projects: lịch 08/12 07:00
 - → hàng chờ [C] realestate.policy: lịch 01/12 07:00
@@ -41,21 +30,17 @@
 - → hàng chờ [C] shipping.rates: lịch 14/12 07:00
 - → hàng chờ [C] shipping.hot-topics: lịch 14/12 07:00
 - → hàng chờ [D] shipping.ai.cycle: số liệu nền đổi: hormuz, bab_el_mandeb
-- → hàng chờ [C] steel.policy: watcher báo có công bố mới
 - → hàng chờ [C] steel.hot-topics: lịch 14/12 07:00
 - → hàng chờ [B] steel.wi.monthly: lịch 15/12 07:00
 - → hàng chờ [C] construction.disbursement: lịch 10/12 07:00
-- → hàng chờ [C] construction.policy: watcher báo có công bố mới
 - → hàng chờ [C] construction.hot-topics: lịch 14/12 07:00
 - → hàng chờ [C] insurance.market: lịch 18/12 07:00
 - → hàng chờ [C] retail.market: lịch 18/12 07:00
-- → hàng chờ [C] retail.policy: watcher báo có công bố mới
 - → hàng chờ [C] telecom.benchmarks: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] telecom.industry-manual: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] realestate.kcn-broker: lịch 15/12 07:00
 - → hàng chờ [C] realestate.infrastructure: lịch 01/12 07:00
 - → hàng chờ [C] pharma.market: lịch 10/12 07:00
-- → hàng chờ [C] pharma.policy: watcher báo có công bố mới
 - → hàng chờ [C] pharma.hot-topics: lịch 14/12 07:00
 - → hàng chờ [B] realestate.wi.daily: lịch 18/12 07:00
 - → hàng chờ [B] textile.wi.daily: lịch 18/12 07:00
@@ -69,17 +54,13 @@
 - → hàng chờ [B] construction.wi.valuation: lịch 18/12 07:00
 - → hàng chờ [B] insurance.wi.quarterly: lịch 10/12 07:00
 - → hàng chờ [B] insurance.wi.valuation: lịch 18/12 07:00
-- → hàng chờ [B] retail.wi.monthly: lịch 15/12 07:00
-- → hàng chờ [B] retail.wi.weekly: lịch 14/12 07:00
 - → hàng chờ [B] retail.wi.valuation: lịch 18/12 07:00
-- → hàng chờ [B] pharma.wi.monthly: lịch 15/12 07:00
 - → hàng chờ [B] pharma.wi.valuation: lịch 18/12 07:00
 - → hàng chờ [C] livestock.policy: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] livestock.hot-topics: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] livestock.nso.supply: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] livestock.moit.import: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] construction.province-index-bot: lịch 17/12 13:00
-- → hàng chờ [B] retail.wi.gold: lịch 14/12 07:00
 - → hàng chờ [C] dairy.policy: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] dairy.hot-topics: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] beer.policy: lần đầu: rà soát số đang hiển thị
@@ -110,8 +91,6 @@
 - → hàng chờ [C] aviation.caa: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] aviation.documents: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] beer.market: lần đầu: rà soát số đang hiển thị
-- → hàng chờ [B] chloralkali.wi.p4: lịch 14/12 07:00
-- → hàng chờ [B] chloralkali.wi.naoh: lịch 14/12 07:00
 - → hàng chờ [C] chloralkali.policy: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] oil.hot-news: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] shipping.hot-news: lần đầu: rà soát số đang hiển thị
@@ -149,27 +128,9 @@
 - → hàng chờ [C] telecom.policy: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] aviation.domshare: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [B] steel.wi.daily: lần đầu: rà soát số đang hiển thị
-- Hàng chờ Claude: 146 mục — shipping.policy, construction.disbursement, construction.policy, insurance.market, insurance.policy, retail.market, retail.policy, pharma.market, pharma.policy, power.policy
+- Hàng chờ Claude: 140 mục — shipping.policy, construction.disbursement, construction.policy, insurance.market, insurance.policy, retail.market, retail.policy, pharma.market, pharma.policy, power.policy
 
 ## Cảnh báo
 
-- ⚠️ Watcher nso.rss không đọc được trang (URLError: <urlopen error [Errno -5] No address associated with hostname>)
-- ⚠️ Watcher pvn.news không đọc được trang (HTTP 200)
-- ⚠️ Watcher fr.vn-seafood: trang không còn mục nào khớp, kiểm lại cấu hình
-- 📈 Hàng chờ B: 27 mục (ngưỡng 25); mục tới hạn cũ nhất chờ 42 ngày (ngưỡng 21); 1 mục lỗi liên tiếp. Cách xử lý: thêm một giờ chạy cho routine Wi 09:00 (cùng prompt) hoặc tăng TAKE.
+- 📈 Hàng chờ B: mục tới hạn cũ nhất chờ 42 ngày (ngưỡng 21); 1 mục lỗi liên tiếp. Cách xử lý: thêm một giờ chạy cho routine Wi 09:00 (cùng prompt) hoặc tăng TAKE.
 - 📈 Hàng chờ C,D: mục tới hạn cũ nhất chờ 50 ngày (ngưỡng 21). Cách xử lý: thêm một giờ chạy cho routine tài liệu 13:00 (cùng prompt) hoặc tăng TAKE.
-
-## Thông báo CI 18/12 09:10
-
-- Đã cập nhật và publish: wti_curve (2026-12-16), brent_futures (2026-12-16), sugar_futures (2026-12-16), retail_fuel (2026-12-17), singapore_cracks (2026-12-17), coal_newcastle (2026-12-17), lng_jkm (2026-12-17), vn_power_daily (2026-12-15), lng_jkm_history (2026-12-16)
-- ⚠️ Watcher nso.rss không đọc được trang (URLError: <urlopen error [Errno -5] No address associated with hostname>)
-- ⚠️ Watcher pvn.news không đọc được trang (HTTP 200)
-- ⚠️ Watcher fr.vn-seafood: trang không còn mục nào khớp, kiểm lại cấu hình
-- 📈 Hàng chờ B: 27 mục (ngưỡng 25); mục tới hạn cũ nhất chờ 42 ngày (ngưỡng 21); 1 mục lỗi liên tiếp. Cách xử lý: thêm một giờ chạy cho routine Wi 09:00 (cùng prompt) hoặc tăng TAKE.
-- 📈 Hàng chờ C,D: mục tới hạn cũ nhất chờ 50 ngày (ngưỡng 21). Cách xử lý: thêm một giờ chạy cho routine tài liệu 13:00 (cùng prompt) hoặc tăng TAKE.
-- 🆕 moit.notices: 1 mục mới — Bộ Công Thương ban hành quyết định về áp dụng biện pháp sử dụng Quỹ bình ổn giá xăng dầu — /tin-tuc/bo-cong-thuong-ban-hanh-quyet-dinh-ve-ap-dung-bien-phap-su-dung-quy-binh-on-gia-xang-dau.html
-- 🆕 news.vasep: 2 mục mới — Mặt hàng thủy sản chủ lực của Việt Nam chiếm hơn 95% thị phần toàn cầu: Thu về 2,2 tỷ USD sau 11 tháng - Người Quan Sát — https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYW8yZk5WWUlHbWQ0SU5kS19TaHMtZlltNlJrZmVRMmswSGJ3bWJlaHdvYXgzR0g2S216ZnNLdXowOGJoSThDTDNoYUFPeDV1cEx4cDJ0RjB3U1BFdVlfUFNvenRzZ1BzdjZDWWcybTM1MFpyMDJlbVFvU0h4UFp4OFotWHUybEhEbU5BdUR4SWE3YW83bUt0WFVycEs0dzJlQ3gwdFZyR05kRWxQLUhfUUo2azN0c2w4VDFKZFlydkVwWTgwNmlON0F3OUxsRDJLbXc?oc=5; Infographic: Xuất khẩu Thuỷ sản của Việt Nam 2 tháng đầu năm 2026 - Vasep — https://news.google.com/rss/articles/CBMixgFBVV95cUxPXzROR3hCcXdRclh2ejg3YS0zQUk2UjdfSHQ5WklPdjUtLVhLNnRQc0dYTWRUSF9VUFNFTW1vSndXTzIyZmNvZzFEYXBPUkw2TFZZWEhjaTJsZXVnRFl6SjNkbnpXWkRRUmViVzlBaFFrOGJjVElsbWdpdmN2SFozcE9lSEktYmlrb3V3UE5ZS0tHUW5IbnoxeXlKOTdqSWFCTG5leW90eEt0R21ZeEU4MnRNdlA4eVh4TEw0ZWNNV2paM1dBMGfSAaIBQVVfeXFMTmc3Y0pUeGhYMW9tZXZiVEFMempCRGQ1VU9jM2owc3pxZFNDaFFtY1U3d2lIX0RZTHJ5N2twbUMycmhzU0VSZlJ4OXc3TTBFNFJNWWd4N2ZiYUpaNzExZEU1VFF1cWZxS1Q1RlZNVkxLMzJqSF9RSUpGVkVGS053R3h1MWIyRC1UV1V0UkZoSDF6Qi1WT1ZSa2lEYnVmVWgyZzBB?oc=5
-- 🆕 news.public-investment: 39 mục mới — Áp lực giải ngân hơn 126.000 tỷ đồng vốn đầu tư công trong 2 tuần cuối năm 2026 - VnEconomy — https://news.google.com/rss/articles/CBMipgFBVV95cUxOM1NVcjZMRHNDQ1pnZ2h4VlF6dzEzZ2hycEtzcHdvYUZqNXFORkp4QjAxWXB3NmxxTDVDOUFHS1lQdEJMaW9jVDAwOHFvYWlnbWtLOUluNUhiM2QwRlRkeVpTTllzUkVhNGNsTWhkVHA4ZTlNd1c3UGlSZ1R1YWlSb2JHYVpDaDl4VU96VXRCc2otYWZ1WUx1OFRfWTdvT1VwYXlicVZR?oc=5; Cà Mau nghiệm thu cuốn chiếu, thúc đẩy giải ngân vốn đầu tư công - BÁO SÀI GÒN GIẢI PHÓNG — https://news.google.com/rss/articles/CBMipgFBVV95cUxPVFltaTFYSTNfS3VwSWNHNlhxQS0zMXFBcXF4QkZodk93YWt0M1hpZkp2dXlrQk5oWV80cU5CYUdNV3l6RTR6ZFI5Vk5iY3pVZTJOLUFOYXJVWkxYMzNONUVoWlFIaEl1X2VNYUgyTFdVMVBZTGppU2ZXdG9FNmVXckR4bmRqYTRRaVNXSWdlR2p0eUZaREFxSy1tZTZNVVBIZkM3SVJR?oc=5; Nghệ An đạt giải ngân đầu tư công 93,4% - Báo Nghệ An — https://news.google.com/rss/articles/CBMifkFVX3lxTE9GYm5ZbklENU9hNWFick9yYV8zZklEaWt1R21fSEFNdG1PZGxXZHh3OFFMdm9mNUd1TUFrb08yWC1OcWdBMmRhU2Y4MWEtUVlhV0o3R19faTdzYVNSRjlsRXkwaXhKellUdEpmd244SWZHel9BUDJjUHNZZ0pIQQ?oc=5
-- 🆕 news.retail: 2 mục mới — Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ ước đạt 230.000 tỷ đồng - Báo và Phát thanh, Truyền hình Bắc Ninh — https://news.google.com/rss/articles/CBMinAFBVV95cUxOakU0V0FPYkZBSkp1TGNqdmJEUnl1TzY0eVJDTVdBWjRmY2FsSlJ4SDlyYWstLWZZdzBQYzlvM0Y3c3NHYVVMX21TcFF2Q3l5STVaODNlZDJ4aXFfdWZLX08tWVRWRUxiY0lFU1o5ODJKRXo5WFFGWWY1eXpTQzItNmVEV24wNkFCTEpFZjgwNk9ObUtYLUExaUJnSWc?oc=5; Nền kinh tế lớn thứ 2 Đông Nam Á sắp đánh thuế tiêu thụ đặc biệt 30% với xe điện nhập khẩu nguyên chiếc - Người Quan Sát — https://news.google.com/rss/articles/CBMi1AFBVV95cUxPRkJLZC1YQXhoTDVOeGM0NXIxVkZ3bHdCdEFHS1JQRHUwbUxnQ040YlI0aHZVeUxScm44dlZhcDJxbWNod1VyRFI5a3lDTGl5Wk9PTXFxbkxCTkxxTkhVRnRzTXBiZkhWRVMwU2pCSUh4dS01RjJqWDJrMm43YzFRcnh0b2tubGRsU2tnYjR3MXpJZzF2dXY0V21UUVZtSjlTWUpxSmRCcG1vTjI5Q29PWXNWTV9kNVdOSjFfVm1RWHRqOGVwUnZONzFvV0pVYmdWd0E4dg?oc=5
-- 🆕 news.power-prices: 2 mục mới — Nghệ An trước bước ngoặt điều chỉnh quy hoạch điện VIII: Mở đường cho tăng trưởng, siết chặt hàng rào môi trường - kinhtemoitruong.vn — https://news.google.com/rss/articles/CBMi4wFBVV95cUxPb19JbktXYnBpV01iNFhMaHgyeVMwcDc0bGxpbmJTdkpiem03WHhabkpobEdXdGlwdmZGRFJnLWtTMy1rdUE1Yl9hYmRpLUEya1R5cTdIMkpBY0RrS2RYZjhtR1FKYnozS0dlTDNUaGpfZHBSVXN5N0FpNjFUYkplWkViSXV2c3Y3cHpzUDR3RE5tNF9kcXRhTXcwaUEzUVB6WVE4cDc0Q0xHN1ROUDl4QllPUDNMNW0tcy1sSUVPR3VRLTgzVUVQZWtBTF9yaWlNbExkckQwVGFodUN6X0hEaldyOA?oc=5; Điều chỉnh Quy hoạch điện VIII phải đáp ứng yêu cầu phát triển mới - Cổng thông tin điện tử tỉnh Hà Tĩnh — https://news.google.com/rss/articles/CBMiswFBVV95cUxPQ3ZHMk5NY1VxNG10YzNObHEyZl9pQlhEUXhaZEMxWjIwbzhmZG5sQ0lSdkYzQy1uVWpGNlNLZ3NZT251SE5ISW1paWRtLUlnV0xZcDhVU1U0U0FwWDhxc2lBZXh5X3Yyd0ljR05FQzlQVzcxQWYydHZZNTYyZGQxaVpiUVJhRWhNbnJxT0NfX2lNZ2xuUm9CRWNqS0M2WTJMNm0yUnIyR1dCS1J4cndWUUJnYw?oc=5
-- 🆕 news.pharma: 11 mục mới — Long Châu liên tục thắng lớn tại các giải thưởng ESG uy tín hàng đầu - Báo Dân trí — https://news.google.com/rss/articles/CBMivgFBVV95cUxNeWJxR2Ria19VdjJUcnRkTFdSSHlyZGVsdEZwdXo1cnpEOXpqMk9BS2c0MlRuZENHZ2czZEpUeXlkUU43RG1hTzQ1WUN0UktWQWlNdy12M0R0TEJnNXpUTlZmdGRrVDU1LVdXNnk3aTdwM0VvUkhhNS1VaFJJelBwY3lzRVdFLUhKVzZ1c2xZdUt6TEdqcUtCUlBFOW5xVTAyYWc3cVN1V05hYll2VG52RU1tNzlBQXFnSzg1SDhn?oc=5; Long Châu - Đại diện duy nhất của ngành bán lẻ dược phẩm nhận giải ESG Toàn diện tại Vietnam ESG awards - Báo Tuổi Trẻ — https://news.google.com/rss/articles/CBMi2wFBVV95cUxQblJFRnUxc1F6bjF6RmxkQ014WVQ2R01VR3VhbjBBeXAyamMycm5TaUpzYnhrdVJOano5TUtKQXZLYVNqeVpRSmxjM01va3BvM2pEb0lYaHFaak56WFBFWHRfTVluSGR5bVQ2T3BxOEZDQXpkUS13WUtsY0tlclRoaVB2djh3YlkyM1dPS0pPb0hEdjJfbGhCbi0tYUZYR2lWYWhPeGdrdEFnYlI3WURJdmNQZEFjQThoNVRiaWRneHJKWHUyLXpnOXQ0Y3pzZVJGLTlITzNIdTYwNTg?oc=5; Long Châu - Đại diện duy nhất của ngành bán lẻ dược phẩm nhận giải ESG Toàn diện tại Vietnam ESG Awards - VnEconomy — https://news.google.com/rss/articles/CBMixAFBVV95cUxOeWVfX0JSbV9PelpqZHV4ZmY0TVdiLUdVa3dLWmtuaERXckJyX0F3LVBzZENLVW9NS015M1NMSHU2X0NMWGRmY3Baekp0M0w0d0ZrRVM5ZE1tQXdwclJnbmJaQkJmdnlkX2t6ZjdUM0dNczNFVm5scVpjME02bkpXVlYxZnp0UUZ2VlBFUGMtXzUtTFFqckFxa2FwX3hqLVFuM3lIbmZxak45NzY0RktjMFFyaEpKZWpGSW1FOXlXR1QzZU9z?oc=5
