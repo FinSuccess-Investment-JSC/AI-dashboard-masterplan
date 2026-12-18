@@ -1,0 +1,9 @@
+{
+ "v": 1,
+ "kdf": "PBKDF2-SHA256",
+ "iter": 600000,
+ "salt": "Rf+FmTFG/lEfB41SVfGuRg==",
+ "iv": "bg7DSnfNaguT9eyX",
+ "ct": "K8jKiZW5iE6PZZqZQIZu9OjrrOxxMzTZOEctNpcX36RUvfAbCn0SD4mbaKr8Aes82PQT8Byv2dM30AwuQuqQQOySow==",
+ "updated": "2026-12-02T08:34:38.760Z"
+}

@@ -3,7 +3,7 @@
 // {sector, entries:[{id,date,type,title,bodyHtml,body,author,status,src,ts}]}.
 // AI (job GitLab sector-journal, updates/sector-journal-routine.md) soạn nháp status:"draft" khi giá biến động mạnh,
 // khi EIA/OPEC/IEA… ra báo cáo hoặc đổi dự báo, và bản tổng hợp tuần. Nháp chỉ analyst thấy; bấm Duyệt mới đăng.
-// Analyst mở khóa bằng token GitLab (quyền api trên repo AI-dashboard-masterplan), ghi qua GitLab Files API;
+// Analyst mở khóa bằng mật khẩu analyst (như Stock: token GitLab mã hóa trong assets/analyst-vault*.json), ghi qua GitLab Files API;
 // pipeline pages tự phát hành sau vài phút.
 // 18/12/2026: giao diện và trình soạn thảo theo Nhật ký của Stock dashboard (định dạng như Word, khung ảnh đơn/đôi,
 // bảng, phóng ảnh, mũi tên đóng/mở, nút analyst ẩn với khách, tự thử lại khi gửi hỏng + nút Gửi lại).
@@ -347,25 +347,80 @@
         var auth = e.status === 401 || e.status === 403;
         if (!auth && attempt < 4) { setTimeout(function () { save(x, attempt + 1); }, 1500 * (attempt + 1)); return; }
         delete sending[x.id]; if (auth) dropToken(); refresh();
-        toast(auth ? 'Token không có quyền ghi repo dashboard ngành nên đã được gỡ. Ghi chú vẫn lưu trên trình duyệt này: bấm ＋ Viết ghi chú để nhập token đúng, rồi bấm Gửi lại. ' + NEED : 'Chưa đăng được (lỗi mạng). Ghi chú vẫn lưu trên trình duyệt này, bấm Gửi lại ở ghi chú để thử tiếp.', false);
+        toast(auth ? 'Key analyst hết hiệu lực trên trình duyệt này. Ghi chú vẫn được giữ: bấm ＋ Viết ghi chú để nhập lại mật khẩu, rồi bấm Gửi lại.' : 'Chưa đăng được (lỗi mạng). Ghi chú vẫn lưu trên trình duyệt này, bấm Gửi lại ở ghi chú để thử tiếp.', false);
       });
   }
-  // Token phải ghi được repo dashboard ngành (AI-dashboard-masterplan), khác key Stock (FinSuccess-dashboard-source).
-  // Kiểm ngay lúc nhập để báo rõ, không để tới lúc bấm Đăng mới hỏng; token hỏng thì xóa để nhập lại.
-  var NEED = 'Token GitLab có quyền api trên repo finsuccess/AI-dashboard-masterplan, vai trò Developer trở lên (key của Stock dashboard không dùng được ở đây).';
+  // Mở khóa bằng mật khẩu analyst như Stock dashboard: token GitLab được mã hóa bằng mật khẩu (PBKDF2 + AES-GCM).
+  // assets/analyst-vault-sector.json (nếu có, tạo bằng scripts/make_sector_vault.py) được thử trước, sau đó
+  // assets/analyst-vault.json (bản sao vault của Stock, cùng mật khẩu). Token giải mã phải ghi được repo dashboard ngành.
+  var NEED = 'Key sau mật khẩu analyst chưa có quyền ghi repo dashboard ngành (finsuccess/AI-dashboard-masterplan). Nhờ IT chạy scripts/make_sector_vault.py với token Developer của repo này.';
   function dropToken() { try { localStorage.removeItem(TKEY); } catch (e) {} }
+  var vaults = null;
+  function getVaults() {
+    return vaults || (vaults = Promise.all(['analyst-vault-sector.json', 'analyst-vault.json'].map(function (n) {
+      return fetch('../assets/' + n + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    })).then(function (l) { return l.filter(function (v) { return v && v.ct; }); }));
+  }
+  function b64bytes(x) { var b = atob(x), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function openVault(v, pass) {
+    var c = window.crypto.subtle;
+    return c.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+      return c.deriveKey({ name: 'PBKDF2', salt: b64bytes(v.salt), iterations: v.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    }).then(function (k) { return c.decrypt({ name: 'AES-GCM', iv: b64bytes(v.iv) }, k, b64bytes(v.ct)); }).then(function (buf) { return new TextDecoder().decode(buf); });
+  }
+  // 'ok' | 'ro' (chỉ đọc) | 'no' (không mở được repo) | 'net'
+  function canWrite(t) {
+    return fetch(API, { headers: { 'PRIVATE-TOKEN': t } }).then(function (r) { return r.ok ? r.json().then(function (p) {
+      var pa = p.permissions || {}, lv = Math.max((pa.project_access || {}).access_level || 0, (pa.group_access || {}).access_level || 0);
+      return lv && lv < 30 ? 'ro' : 'ok';
+    }) : r.status === 401 || r.status === 403 || r.status === 404 ? 'no' : 'net'; }, function () { return 'net'; });
+  }
+  // Thử lần lượt các vault: vault nào giải mã được và ghi được repo thì dùng. Trả về '' khi xong, hoặc câu báo lỗi.
+  function tryPass(pass) {
+    return getVaults().then(function (vs) {
+      if (!vs.length) return 'Trang chưa có khóa analyst, tải lại trang sau vài phút.';
+      var opened = false, why = '';
+      return vs.reduce(function (p, v) {
+        return p.then(function (done) {
+          if (done) return true;
+          return openVault(v, pass).then(function (t) {
+            opened = true;
+            return canWrite(t).then(function (st) { if (st === 'ok') { try { localStorage.setItem(TKEY, t); } catch (e) {} return true; } why = st; return false; });
+          }, function () { return false; });
+        });
+      }, Promise.resolve(false)).then(function (ok) {
+        return ok ? '' : !opened ? 'Mật khẩu không đúng.' : why === 'net' ? 'Chưa kiểm được key (lỗi mạng), thử lại.' : NEED;
+      });
+    });
+  }
   function unlock() {
     if (token()) return Promise.resolve(true);
-    var t = (window.prompt('Token analyst cho dashboard ngành.\n' + NEED) || '').trim();
-    if (!t) return Promise.resolve(false);
-    return fetch(API, { headers: { 'PRIVATE-TOKEN': t } }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (p) {
-      var pa = p.permissions || {}, lv = Math.max((pa.project_access || {}).access_level || 0, (pa.group_access || {}).access_level || 0);
-      if (lv && lv < 30) { toast('Token này chỉ có quyền đọc repo dashboard ngành. ' + NEED, false); return false; }
-      try { localStorage.setItem(TKEY, t); } catch (e) {}
-      render(); return true;
-    }, function (st) {
-      toast(st === 401 ? 'Token không đúng hoặc đã hết hạn. ' + NEED : st === 403 || st === 404 ? 'Token không mở được repo dashboard ngành. ' + NEED : 'Chưa kiểm được token (lỗi mạng), thử lại.', false);
-      return false;
+    return new Promise(function (resolve) {
+      var m = document.createElement('div');
+      m.style.cssText = 'position:fixed;inset:0;z-index:10002;background:rgba(15,20,60,.45);display:flex;align-items:center;justify-content:center;padding:16px';
+      m.innerHTML = '<form style="background:#fff;color:#1b1f3a;border-radius:12px;padding:20px 22px;width:min(400px,100%);box-shadow:0 12px 40px rgba(0,0,0,.25);font-size:14px;line-height:1.5">'
+        + '<div style="font-weight:700;color:#1D2678;font-size:16px;margin-bottom:6px">Mở khóa chức năng analyst</div>'
+        + '<label style="display:block;margin:8px 0 4px">Mật khẩu analyst<input type="password" autocomplete="current-password" style="display:block;margin-top:4px;width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #c9cfe8;border-radius:8px;font:inherit"></label>'
+        + '<div role="alert" style="color:#a33a48;font-size:13px;min-height:18px;margin-top:6px"></div>'
+        + '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button type="button" style="border:0;border-radius:8px;padding:8px 14px;background:#e8ebf7;color:#1D2678;font-weight:600;cursor:pointer">Hủy</button>'
+        + '<button type="submit" style="border:0;border-radius:8px;padding:8px 14px;background:#1D2678;color:#fff;font-weight:600;cursor:pointer">Mở khóa</button></div></form>';
+      document.body.appendChild(m);
+      var input = m.querySelector('input'), err = m.querySelector('[role=alert]'), ok = m.querySelector('[type=submit]');
+      var done = function (v) { m.remove(); document.removeEventListener('keydown', onKey); if (v) render(); resolve(v); };
+      var onKey = function (e) { if (e.key === 'Escape') done(false); };
+      document.addEventListener('keydown', onKey);
+      m.querySelector('[type=button]').onclick = function () { done(false); };
+      m.addEventListener('click', function (e) { if (e.target === m) done(false); });
+      m.querySelector('form').onsubmit = function (e) {
+        e.preventDefault();
+        if (!input.value) { err.textContent = 'Nhập mật khẩu.'; return; }
+        ok.disabled = true; ok.textContent = 'Đang kiểm tra…'; err.textContent = '';
+        tryPass(input.value).then(function (msg) {
+          if (!msg) return done(true);
+          ok.disabled = false; ok.textContent = 'Mở khóa'; err.textContent = msg; input.select();
+        });
+      };
+      getVaults(); setTimeout(function () { input.focus(); }, 0);
     });
   }
   var FILE_EXT = ['pdf', 'docx', 'pptx', 'xlsx', 'txt', 'png', 'jpg', 'jpeg', 'webp'], MAX_FILES = 5, MAX_FILE = 40 * 1024 * 1024;
@@ -630,7 +685,7 @@
       });
       }).catch(function (er) {
         send.disabled = false; upState();
-        if (er && (er.status === 401 || er.status === 403)) { dropToken(); toast('Token không có quyền ghi repo dashboard ngành nên đã được gỡ. Nội dung vẫn còn trong khung: bấm gửi lại sẽ hỏi token mới. ' + NEED, false); return; }
+        if (er && (er.status === 401 || er.status === 403)) { dropToken(); toast('Key analyst hết hiệu lực trên trình duyệt này. Nội dung vẫn còn trong khung: bấm gửi lại sẽ hỏi lại mật khẩu.', false); return; }
         toast((ai ? 'Chưa gửi được cho AI (' : 'Chưa tải được tài liệu (') + '' + ( er && er.status === 413 ? 'file quá lớn' : 'lỗi mạng') + '). Nội dung vẫn còn trong khung, bấm gửi lại.', false);
       });
     };
