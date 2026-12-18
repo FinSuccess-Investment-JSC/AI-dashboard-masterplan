@@ -287,3 +287,30 @@ pages:
   artifacts:
     paths: [public]
     expire_in: 2 days
+
+# ── Nhật ký ngành → Cộng đồng / Premier fisc.vn (18/12/2026) ──
+# Chỉ mục analyst tick Cộng đồng/Premier (mặc định không tick). Cần biến CI COMMUNITY_API_ENDPOINT,
+# COMMUNITY_API_PUBLISH_KEY (cùng giá trị repo cổ phiếu); thiếu thì script bỏ qua.
+community-sync:
+  timeout: 5m
+  resource_group: community
+  before_script: []
+  rules:
+    - if: $SCHED || $JOB
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes:
+        - "*/journal.json"
+        - updates/community-authors.json
+  script:
+    - git config --global user.name "Community sync" && git config --global user.email "claude-routine@fisc.vn"
+    - R="https://oauth2:${GITLAB_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+    - git checkout -q -B "$CI_DEFAULT_BRANCH" && git remote set-url origin "$R"
+    - pip install --quiet certifi pillow || true
+    - python3 scripts/community_sync.py
+    - |
+      git add updates/community-posted.json 2>/dev/null || true
+      if ! git diff --cached --quiet; then
+        git commit -qm "Cộng đồng: cập nhật bài ngành đã đăng $(date +'%d/%m/%Y %H:%M')"
+        for i in 1 2 3; do git pull -q --rebase -X theirs origin "$CI_DEFAULT_BRANCH" && git push -q origin HEAD:"$CI_DEFAULT_BRANCH" && break; sleep 5; done
+      fi

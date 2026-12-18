@@ -305,6 +305,8 @@
           + '<span class="fsj-car" style="color:#243878;display:inline-block;width:12px;font-size:14px;line-height:1;transition:transform .15s">▸</span><b style="color:#243878">' + fmtD(e.date) + '</b>'
           + '<span style="border-radius:6px;padding:1px 8px;font-weight:600;' + (e.type === 'rumor' ? 'background:#FFF4D6;color:#8A6100' : 'background:#E6F6F6;color:#1D6F72') + '">' + esc(tname(e.type)) + '</span>'
           + (e.author ? '<span>' + esc(e.author) + '</span>' : '')
+          + (e.community ? '<span style="border-radius:6px;padding:1px 8px;background:#E8EBF7;color:#1D2678;font-weight:600">Cộng đồng</span>' : '')
+          + (e.premier ? '<span style="border-radius:6px;padding:1px 8px;background:#FFF4D6;color:#7A5A00;font-weight:600">Premier</span>' : '')
           + (draft || e.unsent ? '<span title="Bản nháp do AI soạn, chỉ analyst thấy. Bấm Duyệt để đăng cho khách." style="border-radius:6px;padding:1px 8px;background:#FDE8EE;color:#861C52;font-weight:600">' + (e.unsent ? (sending[e.id] ? 'Đang gửi…' : 'Chưa gửi được') : e.needsSummary ? 'Chờ AI tóm tắt' : 'Nháp AI — chờ duyệt') + '</span>' : '')
           + (e.summaryError && an ? '<span style="color:#a33a48">AI chưa tóm tắt được: ' + esc(e.summaryError) + '</span>' : '')
           + (an ? '<span style="margin-left:auto;display:inline-flex;gap:10px">' + (e.unsent && !sending[e.id] ? '<a href="#" data-send="' + esc(e.id) + '" style="font-weight:700;color:#861C52">Gửi lại</a>' : '') + (draft && !e.needsSummary ? '<a href="#" data-ok="' + esc(e.id) + '" style="font-weight:700;color:#1D6F72">Duyệt</a>' : '') + (draft && !e.needsSummary && e.files && e.files.length ? '<a href="#" data-redo="' + esc(e.id) + '" title="Hướng dẫn AI cách viết rồi tóm tắt lại">Tóm tắt lại</a>' : '') + '<a href="#" data-edit="' + esc(e.id) + '">Sửa</a><a href="#" data-del="' + esc(e.id) + '" style="color:#a33a48">Xóa</a></span>' : '')
@@ -436,6 +438,8 @@
       + '<label>Ngày<input name="date" type="date" required value="' + esc(e.date) + '" style="' + inp + '"></label>'
       + '<label>Loại<select name="type" style="' + inp + '">' + TYPES.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === e.type ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></label>'
       + '<label>Người viết<input name="author" value="' + esc(e.author) + '" placeholder="Tên analyst" style="' + inp + '"></label></div>'
+      + '<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#243878"><input type="checkbox" name="community"' + (e.community ? ' checked' : '') + '> Đăng lên Cộng đồng fisc.vn <em>(mặc định không đăng; bỏ tick hoặc xóa ghi chú thì bài bị gỡ)</em></label>'
+      + '<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#243878"><input type="checkbox" name="premier"' + (e.premier ? ' checked' : '') + '> Đăng lên Premier fisc.vn <em>(mặc định không đăng; bỏ tick hoặc xóa ghi chú thì bài bị gỡ)</em></label>'
       + '<label>Tiêu đề<input name="title" value="' + esc(e.title) + '" placeholder="vd. Short note ngành ' + fmtD(today()) + '" style="' + inp + '"></label>'
       + '<div class="fsj-ai"><label class="fsj-up">Tài liệu cho AI đọc<input name="files" type="file" multiple accept="' + FILE_EXT.map(function (x) { return '.' + x; }).join(',') + '" style="' + inp + ';background:#fff"><span class="fsj-upn fsj-hint">' + FILE_HINT + '</span></label>'
       + '<label>Bạn muốn AI viết thế nào? <em>không bắt buộc</em><textarea name="guide" rows="3" placeholder="vd. Cung – cầu → giá → tác động lên biên các DN trong ngành → rủi ro. Gạch đầu dòng." style="' + inp + ';resize:vertical"></textarea><span class="fsj-hint">' + GUIDE_HINT + '</span></label></div>'
@@ -656,6 +660,9 @@
       if (ai && !files.length && !(e.files && e.files.length)) { upn.textContent = 'Chọn ít nhất một tài liệu để AI đọc, hoặc chuyển sang “Tự viết”.'; upn.style.color = '#a33a48'; up.focus(); return; }
       var x = Object.assign({}, e, { id: e.id || ('m' + Date.now().toString(36)), date: f.date.value, type: f.type.value, title: f.title.value.trim(),
         bodyHtml: clean(edHtml()), body: ed.innerText.trim(), author: f.author.value.trim(), ts: new Date().toISOString() });
+      // Cộng đồng / Premier fisc.vn: chỉ đăng khi tick (18/12/2026), mặc định không tick.
+      if (f.community.checked) x.community = true; else delete x.community;
+      if (f.premier.checked) x.premier = true; else delete x.premier;
       delete x.unsent;
       if (!ai && !x.body && !ed.querySelector('img') && !(att && att.count())) { ed.focus(); return; }
       try { localStorage.setItem('fs_journal_author', x.author); } catch (er) {}
