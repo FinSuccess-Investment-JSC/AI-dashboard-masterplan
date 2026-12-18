@@ -186,6 +186,9 @@ def main():
         print('Community sync: chưa có COMMUNITY_API_ENDPOINT/KEY, bỏ qua.')
         return 0
     base = endpoint + '/api/integrations/community/posts'
+    if not dry:   # kiểm key: gỡ một bài không tồn tại → 404 = key đúng, 401/403 = key/endpoint sai
+        code, _ = call('DELETE', f'{base}/sector-ping-check', key)
+        print(f'Kiểm key {endpoint}: HTTP {code}' + (' (key đúng)' if code == 404 else ' (key hoặc endpoint sai)' if code in (401, 403) else ''))
     authors = json.loads(AUTHORS.read_text(encoding='utf-8'))
     state_all = json.loads(STATE.read_text(encoding='utf-8')) if STATE.exists() else {}
     state = state_all.setdefault(endpoint or 'dry-run', {})

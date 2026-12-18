@@ -302,6 +302,7 @@ community-sync:
       changes:
         - "*/journal.json"
         - updates/community-authors.json
+        - scripts/community_sync.py
   script:
     - git config --global user.name "Community sync" && git config --global user.email "claude-routine@fisc.vn"
     - R="https://oauth2:${GITLAB_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
