@@ -115,15 +115,7 @@
    ]
   },
   "sector_ratio_daily_107.json": {
-   "parts": [
-    {
-     "kind": "table",
-     "key": [
-      "trading_date"
-     ],
-     "date": "trading_date"
-    }
-   ]
+   "manual": "Cây ngành Wi cũ: sector 107 trả rỗng từ cây v3 (sau 2026-10-08). Giữ làm lịch sử, không nạp nữa; chuỗi mới ở sector_ratio_daily_616.json (v3, rổ khác, không nối). 18/12/2026."
   },
   "gbond_primary_auctions.json": {
    "parts": [
@@ -133,9 +125,13 @@
       "auction_date",
       "bond_ticker"
      ],
-     "date": "auction_date"
+     "date": "auction_date",
+     "optional_columns": [
+      "winning_yield"
+     ]
     }
-   ]
+   ],
+   "note_optional": "18/12/2026: phiên không trúng thầu Wi bỏ hẳn khóa winning_yield (trước trả null) -> coi là null."
   },
   "cbond_bank_issuances_2026.json": {
    "parts": [
@@ -173,10 +169,14 @@
      "key": [
       "id"
      ],
-     "date": "release_date"
+     "date": "release_date",
+     "optional_columns": [
+      "scenario"
+     ]
     }
    ],
-   "overlap_days": 30
+   "overlap_days": 30,
+   "note_optional": "18/12/2026: dòng OCBC/IMF không có khóa scenario -> null (như file cũ)."
   },
   "macro_forecast_gdp_fx.json": {
    "parts": [
@@ -185,7 +185,10 @@
      "key": [
       "id"
      ],
-     "date": "release_date"
+     "date": "release_date",
+     "optional_columns": [
+      "scenario"
+     ]
     }
    ],
    "overlap_days": 30
@@ -234,6 +237,17 @@
   },
   "sector_ratio_bank_107.json": {
    "quarterly": true
+  },
+  "sector_ratio_daily_616.json": {
+   "parts": [
+    {
+     "kind": "table",
+     "key": [
+      "trading_date"
+     ],
+     "date": "trading_date"
+    }
+   ]
   }
  },
  "limit_max": {

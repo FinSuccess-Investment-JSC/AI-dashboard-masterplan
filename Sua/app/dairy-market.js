@@ -19,6 +19,9 @@ const map = s => Object.fromEntries((s?.observations || []).map(o => [o.period, 
 
 /* ---------- số gốc + dẫn xuất ---------- */
 const CBR = map(ser('demography', 'cbr')), TFR = map(ser('demography', 'tfr')), POP = map(ser('demography', 'pop')), GDP = map(ser('demography', 'gdppc'));
+// Số Cục Thống kê (điều tra biến động dân số 01/4) để chuỗi riêng, không nối vào WDI; chỉ ghi ở dòng nguồn.
+const NSO_CBR = map(ser('demography', 'cbr_nso')), NSO_TFR = map(ser('demography', 'tfr_nso'));
+const nsoTxt = (m, unit, d) => { const y = Object.keys(m).sort().at(-1); return y ? `; Cục Thống kê (chuỗi riêng, không nối WDI): năm ${y} ${nf(m[y], d)}${unit}` : ''; };
 const DY = Object.keys(CBR).filter(y => POP[y]).sort();
 const BIRTH = Object.fromEntries(DY.map(y => [y, CBR[y] * POP[y] / 1000 / 1000])); // nghìn trẻ
 const FR = M.consumption.series, FY = [...new Set(FR.flatMap(s => s.observations.map(o => o.period)))].sort();
@@ -69,7 +72,7 @@ card('sua-m09', 'chDMOvs', 'Tỷ trọng doanh thu nước ngoài của Vinamilk
 const WB = 'World Bank (WDI)', OF = 'OECD-FAO Agricultural Outlook 2026–2035', VNMS = 'Vinamilk, BCTC kiểm toán và báo cáo thường niên';
 function drawBirth() {
   mount('chDMBirth', {categories: DY, series: [{name: 'Số trẻ sinh', color: C.navy, kind: 'bar', values: DY.map(y => BIRTH[y])}], unit: 'nghìn trẻ', digits: 0, aria: 'Số trẻ sinh mỗi năm'});
-  src('chDMBirth', WB + '; FinSuccess tính');
+  src('chDMBirth', WB + '; FinSuccess tính' + nsoTxt(NSO_CBR, '‰ (tỷ suất sinh thô)', 1));
   table('chDMBirth', ['Năm', 'Tỷ suất sinh thô (‰)', 'Dân số (triệu)', 'Số trẻ sinh (nghìn)'], DY.map(y => [y, nf(CBR[y], 2), nf(POP[y] / 1e6, 2), nf(BIRTH[y], 0)]));
   const a = DY[0], b = DY.at(-1), pk = DY.reduce((x, y) => BIRTH[y] > BIRTH[x] ? y : x, a);
   insight('chDMBirth', `Số trẻ sinh đạt đỉnh ${nf(BIRTH[pk], 0)} nghìn năm ${pk}, còn ${nf(BIRTH[b], 0)} nghìn năm ${b} (${sg((BIRTH[b] / BIRTH[pk] - 1) * 100, 0)}%): nhóm khách hàng của sữa bột trẻ em thu hẹp dần dù dân số vẫn tăng.`);
@@ -77,7 +80,7 @@ function drawBirth() {
 function drawTfr() {
   const ys = Object.keys(TFR).sort();
   mount('chDMTfr', {categories: ys, series: [{name: 'Tổng tỷ suất sinh', color: C.plum, kind: 'line', values: ys.map(y => TFR[y])}, {name: 'Mức sinh thay thế', color: C.g2, kind: 'line', values: ys.map(() => 2.1)}], unit: 'con/phụ nữ', digits: 2, zeroBase: false, aria: 'Tổng tỷ suất sinh'});
-  src('chDMTfr', WB);
+  src('chDMTfr', WB + nsoTxt(NSO_TFR, ' con/phụ nữ', 2));
 }
 function drawPc() {
   mount('chDMPc', {categories: FY, series: [{name: 'Việt Nam', color: C.navy, kind: 'bar', values: FY.map(y => VN[y] ?? null)}], unit: 'kg/người/năm', digits: 1, aria: 'Tiêu thụ sữa tươi bình quân Việt Nam'});

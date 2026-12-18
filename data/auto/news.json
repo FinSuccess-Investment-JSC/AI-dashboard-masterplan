@@ -197,6 +197,13 @@
    "title": "Lần đầu tiên xe điện VF 2 dẫn đầu doanh số tháng của VinFast",
    "url": "https://www.vnreview.vn/threads/lan-dau-tien-xe-dien-vf-2-dan-dau-doanh-so-thang-cua-vinfast.95358/",
    "published_at": "2026-12-11"
+  },
+  {
+   "id": "a28",
+   "source_name": "Vingroup (thông cáo VinFast)",
+   "title": "VinFast bán ra 19.435 xe ô tô điện tại Việt Nam trong tháng 11/2026",
+   "url": "https://vingroup.net/vi/tin-tuc-su-kien/bai-viet/11141/vinfast-ban-ra-19435-xe-o-to-dien-tai-viet-nam-trong-thang-112026",
+   "published_at": "2026-12-10"
   }
  ],
  "events": [
@@ -837,7 +844,7 @@
   {
    "id": "ev24",
    "title": "VinFast tháng 11/2026 bàn giao 19.435 ô tô điện, lũy kế 11 tháng 220.028 xe",
-   "summary": "Theo công bố của VinFast (VnReview 11/12/2026), tháng 11/2026 hãng bàn giao 19.435 ô tô điện tại Việt Nam, thấp hơn tháng 10 (22.896 xe); lũy kế 11 tháng 220.028 xe. VF 2/Minio Green lần đầu dẫn đầu với 5.330 xe; VF 6 3.512, VF 8 2.233, Limo Green 2.190, VF 5/Herio Green 2.172, VF 7 1.139, VF 3 907.",
+   "summary": "Theo thông cáo VinFast đăng trên vingroup.net ngày 10/12/2026 (VnReview đăng lại 11/12/2026), tháng 11/2026 hãng bàn giao 19.435 ô tô điện tại Việt Nam, thấp hơn tháng 10 (22.896 xe); lũy kế 11 tháng 220.028 xe. VF 2/Minio Green lần đầu dẫn đầu với 5.330 xe; VF 6 3.512, VF 8 2.233, Limo Green 2.190, VF 5/Herio Green 2.172, VF 7 1.139, VF 3 907.",
    "new_information": "Tháng thứ hai giảm liên tiếp sau đỉnh tháng 9 (23.624 xe); cơ cấu dịch sang xe nhỏ VF 2.",
    "key_figures": [
     "Tháng 11: 19.435 ô tô điện",
@@ -860,6 +867,7 @@
    "importance": 2,
    "event_date": "2026-12-11",
    "article_ids": [
+    "a28",
     "a27"
    ],
    "impact": "Biến số liên quan: doanh thu đại lý VinFast của HAX quý IV; nguồn là bài VnReview dẫn công bố VinFast, chưa đối chiếu thông cáo gốc."
@@ -869,7 +877,7 @@
   {
    "id": "ev-shift",
    "title": "Xe điện và đại lý VinFast",
-   "background": "VinFast bàn giao 200.593 ô tô tại Việt Nam sau 10 tháng 2026 (tháng 9 đạt 23.624 xe, tháng 10 22.896 xe). HAX mua 65% đại lý VinFast (Tương Lai Việt) tháng 3/2026, quý III có lãi trở lại 3,55 tỷ đồng nhưng 9 tháng mới đạt khoảng 28,5% kế hoạch lợi nhuận. Lệ phí trước bạ ô tô điện 0% được nối đến hết 31/12/2030 (Nghị định 202/2026). VinFast quý 3/2026: doanh thu 32.103,1 tỷ đồng (+80,2% cùng kỳ), bàn giao 82.580 ô tô điện (+116,2%). Tháng 11/2026 bàn giao 19.435 xe, lũy kế 11 tháng 220.028 xe (VnReview dẫn VinFast). Cập nhật 18/12/2026.",
+   "background": "VinFast bàn giao 200.593 ô tô tại Việt Nam sau 10 tháng 2026 (tháng 9 đạt 23.624 xe, tháng 10 22.896 xe). HAX mua 65% đại lý VinFast (Tương Lai Việt) tháng 3/2026, quý III có lãi trở lại 3,55 tỷ đồng nhưng 9 tháng mới đạt khoảng 28,5% kế hoạch lợi nhuận. Lệ phí trước bạ ô tô điện 0% được nối đến hết 31/12/2030 (Nghị định 202/2026). VinFast quý 3/2026: doanh thu 32.103,1 tỷ đồng (+80,2% cùng kỳ), bàn giao 82.580 ô tô điện (+116,2%). Tháng 11/2026 bàn giao 19.435 xe, lũy kế 11 tháng 220.028 xe (thông cáo VinFast 10/12, VnReview đăng lại). Cập nhật 18/12/2026.",
    "next_check": "Theo dõi: doanh số VinFast và VAMA hằng tháng, biên gộp HAX quý IV, doanh số đại lý chỉ bán xe xăng (SVC, CTF); kết thúc theo dõi khi thị phần VinFast ổn định 2 quý liên tiếp. Theo dõi thêm: số bàn giao tháng 12 và cả năm 2026 (~10/1/2027), kết quả quý 4 của VinFast.",
    "related_data": [
     "Doanh số xe",

@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-18T11:20:00+07:00",
+  "checked_at": "2026-12-18T07:52:15.957955+00:00",
   "blocks": {
     "funding": {
       "status": "loaded",
@@ -79,7 +79,7 @@
     "bonds-macro": {
       "status": "loaded",
       "latest_observation": "2026-12-18",
-      "data_hash": "cda5e9b89984351b1ad646681af88bff038d1c7a714e0912c2bcc83c0d6db8da"
+      "data_hash": "b00fa0e5bbf99d55b7e0e3bc8de717cb132442ecce1d0a89647e10545047031b"
     },
     "macro": {
       "status": "loaded",
@@ -89,7 +89,7 @@
     "forecast": {
       "status": "loaded",
       "latest_observation": "2026-12-16",
-      "data_hash": "9a7bbdb1a3b5a139e8dee889aea6f58badc092dcbaf18cb71c9a6cbf5b01dbd4"
+      "data_hash": "0c01e9f4d13f5a0343da105ae95bc3743aa5c6e704513e5eef8a944d660a9b95"
     },
     "news": {
       "status": "loaded",
@@ -99,7 +99,7 @@
     "valuation": {
       "status": "loaded",
       "latest_observation": "2026-12-17",
-      "data_hash": "1c1a3c4c121841e45739daee2b2c3a227a9b54ec07b0ce4b9fb07ede945605f3"
+      "data_hash": "0356952ddb0cf49c5104dd9c4a5d44c3adb58c2e0ff63dd29294117e83f81ad3"
     }
   }
 }

@@ -147,6 +147,14 @@
      [
       "Hiệu lực",
       "19/05/2025 đến 31/12/2026"
+     ],
+     [
+      "Mốc 2027",
+      "Phụ lục NĐ 108/2025: mã 2523.10.10 và 2523.10.90 chịu 5%, \"từ ngày 01/01/2027 áp dụng mức thuế suất 10%\""
+     ],
+     [
+      "Kiểm 18/12/2026",
+      "Chưa thấy nghị định hay dự thảo gia hạn mức 5%. NĐ 201/2026/NĐ-CP (ký 08/6/2026, hiệu lực 23/7/2026) sửa Biểu thuế xuất khẩu nhưng chỉ nhóm 25.29 và 81.06, không sửa clinker"
      ]
     ]
    },
@@ -162,6 +170,14 @@
     {
      "label": "Báo Đầu tư: triển vọng xuất khẩu xi măng, clinker năm 2026",
      "url": "https://baodautu.vn/trien-vong-xuat-khau-xi-mang-clinker-nam-2026-d498511.html"
+    },
+    {
+     "label": "LuatVietnam: toàn văn Nghị định 108/2025/NĐ-CP",
+     "url": "https://luatvietnam.vn/thue/nghi-dinh-108-2025-nd-cp-sua-doi-bieu-thue-xuat-nhap-khau-va-muc-thue-uu-dai-400611-d1.html"
+    },
+    {
+     "label": "Chính phủ: Nghị định 201/2026/NĐ-CP (văn bản gốc, phụ lục 25.29, 81.06)",
+     "url": "https://vanban.chinhphu.vn/?docid=218369&pageid=27160"
     }
    ],
    "badge": {

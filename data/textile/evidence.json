@@ -387,13 +387,13 @@
  {
   "block": "dm-28",
   "claim": "Inditex 9T FY2026 tồn kho",
-  "value": "5.102 triệu EUR, +13,4%; doanh thu 30.525 triệu EUR +8,4%",
-  "url": "https://www.modaes.com/global/companies/inditex-increases-its-cash-balance-by-22-and-boosts-its-financial-investments-to-more-than-66-billion",
+  "value": "5.102 triệu EUR tại 31/10/2026 so với 4.499 triệu EUR tại 31/10/2025",
+  "url": "https://www.inditex.com/itxcomweb/api/media/dc5a36e7-f7c3-49df-bde8-251c98e0ab74/INDITEX9M2026Results.pdf",
   "opened_at": "2026-12-18",
-  "quote": "Inventory grew by 13.4%, reaching 5,102 million euros.",
+  "quote": "Consolidated Balance Sheet as of 31 October 2026 (€m) ... Inventories 5,102 4,499",
   "status": "match",
   "correct_value": "",
-  "note": "Modaes 02/12/2026; chưa mở báo cáo gốc Inditex/CNMV."
+  "note": "Báo cáo gốc Inditex 9M2026 Results (PDF 8 trang, sha256 ba0b8bcc…3318036), trang 6 Bảng cân đối hợp nhất; trang 3 bảng vốn lưu động cùng số. Tồn kho thời điểm (không cộng quý): 5.102/4.499 − 1 = +13,4%. Doanh thu 9T trang 5: 30.525 so với 28.171 triệu EUR (+8,4%). Trùng số Modaes 02/12/2026 (nguồn thứ cấp cũ)."
  },
  {
   "block": "dm-28",
@@ -442,13 +442,24 @@
  {
   "block": "dm-18",
   "claim": "Lương tối thiểu vùng 2027",
-  "value": "NĐ 399/2026/NĐ-CP, vùng I 5.700.000 đ, hiệu lực 1/1/2027",
-  "url": "https://nhandan.vn/tang-muc-luong-toi-thieu-vung-tu-ngay-112027-post999945.html",
+  "value": "NĐ 399/2026/NĐ-CP, vùng I 5.700.000 đ, hiệu lực 01/01/2027",
+  "url": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/11/3/399-2026-nd-cp-02112026-6-signed-17936943233711295080721.pdf",
   "opened_at": "2026-12-18",
-  "quote": "Ngày 2/11, Phó Thủ tướng Chính phủ Phạm Thị Thanh Trà ký ban hành Nghị định số 399/2026/NĐ-CP ... Vùng I 5.700.000 27.400",
+  "quote": "Nghị định số 399/2026/NĐ-CP ngày 02 tháng 11 năm 2026 ... Vùng I 5.700.000 27.400 ... Nghị định này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2027",
   "status": "match",
   "correct_value": "",
-  "note": "Nhân Dân 03/11/2026; chưa mở văn bản gốc trên vanban.chinhphu.vn."
+  "note": "Văn bản gốc PDF ký số trên CDN cổng Chính phủ (4 trang, sha256 d7a29512…3686df): tr.2 Điều 3 bảng mức vùng I–IV 5.700.000/5.080.000/4.450.000/4.040.000 đ/tháng; tr.3 Điều 5 hiệu lực 01/01/2027, NĐ 293/2025 hết hiệu lực. Lớp chữ PDF để trống số hiệu; số 399/2026/NĐ-CP ngày 02/11/2026 đọc ở Phụ lục (PDF thứ hai cùng thư mục, 10 trang, sha256 21725e63…a18205). Trùng số Nhân Dân 03/11/2026."
+ },
+ {
+  "block": "dm-cs-05",
+  "claim": "Luật sửa đổi, bổ sung một số điều của Luật BHXH",
+  "value": "Luật số 53/2026/QH16, thông qua 21/11/2026, hiệu lực 01/3/2027",
+  "url": "https://baohiemxahoidientu.vn/van-ban/chi-tiet/luat-so-53-2026-qh16-cua-quoc-hoi-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi",
+  "opened_at": "2026-12-18",
+  "quote": "Luật số: 53/2026/QH16 ... Luật này có hiệu lực thi hành từ ngày 01 tháng 3 năm 2027 ... Kỳ họp thứ 2 thông qua ngày 21 tháng 11 năm 2026",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bản quét văn bản gốc có chữ ký Chủ tịch Quốc hội (PDF ảnh 10 trang, tải qua nút tải văn bản của trang, sha256 f3f8ade8…d8b2fb): tr.1 số hiệu, tr.9 Điều 2 khoản 1, tr.10 ngày thông qua. Chưa thấy bản trên vanban.chinhphu.vn/datafiles ngày 18/12/2026. Nội dung đọc được (tr.1, 9, 10) là đối tượng tham gia, thủ tục hồ sơ, mức hưu tối thiểu; không thấy đổi tỷ lệ đóng ở các trang đã đọc."
  },
  {
   "block": "dm-18",

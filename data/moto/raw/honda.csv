@@ -64,6 +64,8 @@ period,metric,value,source_url,published_date,quote
 2024-06,honda_auto_retail,1381,https://vamm.vn/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-06-2024/,10/07/2024,DOANH SỐ BÁN Ô TÔ: 1.381 xe
 2024-06,honda_moto_retail,152132,https://vamm.vn/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-06-2024/,10/07/2024,DOANH SỐ BÁN XE MÁY: 152.132 xe
 2024-10,honda_auto_retail,3606,https://vamm.vn/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-10-2024/,12/11/2024,DOANH SỐ BÁN Ô TÔ: 3.606 xe
+2024-11,honda_auto_retail,4633,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-112024,11/12/2024,DOANH SỐ BÁN Ô TÔ: 4.633 xe
+2024-11,honda_moto_retail,220945,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-112024,11/12/2024,DOANH SỐ BÁN XE MÁY: 220.945 xe
 2024-12,honda_moto_export,28023,https://vamm.vn/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-12-2024-va-ca-nam-2024/,10/01/2025,"12/2024 | 230.509 | +4,3 | +0,5 | 1.664.770 | +6,1 | 2.147.025 | +2,8 | 28.023"
 2024-12,honda_moto_fy_cum,1664770,https://vamm.vn/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-12-2024-va-ca-nam-2024/,10/01/2025,"12/2024 | 230.509 | +4,3 | +0,5 | 1.664.770 | +6,1 | 2.147.025 | +2,8 | 28.023"
 2024-12,honda_moto_retail,230509,https://vamm.vn/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-12-2024-va-ca-nam-2024/,10/01/2025,"12/2024 | 230.509 | +4,3 | +0,5 | 1.664.770 | +6,1 | 2.147.025 | +2,8 | 28.023"
@@ -85,6 +87,42 @@ period,metric,value,source_url,published_date,quote
 2025-06,honda_moto_export,19538,https://vamm.vn/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-6-2025/,,"6/2025 | 164.584 | +8,2 | 512.448 | +7,7 | 19.538"
 2025-06,honda_moto_fy_cum,512448,https://vamm.vn/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-6-2025/,,"6/2025 | 164.584 | +8,2 | 512.448 | +7,7 | 19.538"
 2025-06,honda_moto_retail,164584,https://vamm.vn/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-6-2025/,,"6/2025 | 164.584 | +8,2 | 512.448 | +7,7 | 19.538"
+2025-07,honda_auto_retail,2617,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-72025,,DOANH SỐ BÁN Ô TÔ: 2.617 xe
+2025-07,honda_moto_export,17004,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-72025,,"7 /2025 | 197.349 | +3,1 | 709.797 | +6,4 | 17.004"
+2025-07,honda_moto_fy_cum,709797,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-72025,,"7 /2025 | 197.349 | +3,1 | 709.797 | +6,4 | 17.004"
+2025-07,honda_moto_retail,197349,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-72025,,"7 /2025 | 197.349 | +3,1 | 709.797 | +6,4 | 17.004"
+2025-08,honda_auto_retail,2275,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-82025,,DOANH SỐ BÁN Ô TÔ: 2.275 xe
+2025-08,honda_moto_export,19533,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-82025,,"8 /2025 | 154.599 | -13,4 | 864.396 | +2,2 | 19.533"
+2025-08,honda_moto_fy_cum,864396,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-82025,,"8 /2025 | 154.599 | -13,4 | 864.396 | +2,2 | 19.533"
+2025-08,honda_moto_retail,154599,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-82025,,"8 /2025 | 154.599 | -13,4 | 864.396 | +2,2 | 19.533"
+2025-09,honda_auto_retail,1704,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-92025,,DOANH SỐ BÁN Ô TÔ: 1.704 xe
+2025-09,honda_moto_export,17066,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-92025,,"9 /2025 | 163.787 | -11,4 | 1.028.183 | -0,2 | 17.066"
+2025-09,honda_moto_fy_cum,1028183,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-92025,,"9 /2025 | 163.787 | -11,4 | 1.028.183 | -0,2 | 17.066"
+2025-09,honda_moto_retail,163787,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-92025,,"9 /2025 | 163.787 | -11,4 | 1.028.183 | -0,2 | 17.066"
+2025-10,honda_auto_retail,3314,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-102025,,DOANH SỐ BÁN Ô TÔ: 3.314 xe
+2025-10,honda_moto_export,19854,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-102025,,"10 /2025 | 188.036 | +2,8 | 1.216.219 | +0,2 | 19.854"
+2025-10,honda_moto_fy_cum,1216219,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-102025,,"10 /2025 | 188.036 | +2,8 | 1.216.219 | +0,2 | 19.854"
+2025-10,honda_moto_retail,188036,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-102025,,"10 /2025 | 188.036 | +2,8 | 1.216.219 | +0,2 | 19.854"
+2025-11,honda_auto_retail,3986,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-112025,,DOANH SỐ BÁN Ô TÔ: 3.986 xe
+2025-11,honda_moto_export,16005,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-112025,,"11 /2025 | 208.521 | -5,6 | 1.424.740 | -0,7 | 16.005"
+2025-11,honda_moto_fy_cum,1424740,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-112025,,"11 /2025 | 208.521 | -5,6 | 1.424.740 | -0,7 | 16.005"
+2025-11,honda_moto_retail,208521,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-112025,,"11 /2025 | 208.521 | -5,6 | 1.424.740 | -0,7 | 16.005"
+2026-01,honda_auto_retail,2712,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-12026,,DOANH SỐ BÁN Ô TÔ: 2.712 xe
+2026-01,honda_moto_export,25509,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-12026,,"1 /2026 | 214.892 | +8,0 | 1.864.109 | +0,02 | 25.509"
+2026-01,honda_moto_fy_cum,1864109,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-12026,,"1 /2026 | 214.892 | +8,0 | 1.864.109 | +0,02 | 25.509"
+2026-01,honda_moto_retail,214892,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-12026,,"1 /2026 | 214.892 | +8,0 | 1.864.109 | +0,02 | 25.509"
+2026-02,honda_auto_retail,1052,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-22026,11/03/2026,DOANH SỐ BÁN Ô TÔ: 1.052 xe
+2026-02,honda_moto_export,19968,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-22026,11/03/2026,"2/2026 | 156.779 | -19,6 | 2.020.888 | -1,8 | 19.968"
+2026-02,honda_moto_fy_cum,2020888,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-22026,11/03/2026,"2/2026 | 156.779 | -19,6 | 2.020.888 | -1,8 | 19.968"
+2026-02,honda_moto_retail,156779,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-22026,11/03/2026,"2/2026 | 156.779 | -19,6 | 2.020.888 | -1,8 | 19.968"
+2026-03,honda_auto_retail,1839,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-32026,10/04/2026,DOANH SỐ BÁN Ô TÔ: 1.839 xe
+2026-03,honda_moto_export,30449,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-32026,10/04/2026,"3 /2026 | 241.252 | +19,1 | 2.262.140 | +0,05 | 30.449"
+2026-03,honda_moto_fy_cum,2262140,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-32026,10/04/2026,"3 /2026 | 241.252 | +19,1 | 2.262.140 | +0,05 | 30.449"
+2026-03,honda_moto_retail,241252,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-32026,10/04/2026,"3 /2026 | 241.252 | +19,1 | 2.262.140 | +0,05 | 30.449"
+2026-04,honda_auto_retail,1830,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-42026,,DOANH SỐ BÁN Ô TÔ: 1.830 xe
+2026-04,honda_moto_retail,173468,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-42026,,DOANH SỐ BÁN XE MÁY: 173.468 xe
+2026-05,honda_auto_retail,1870,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-52026,10/06/2026,DOANH SỐ BÁN Ô TÔ: 1.870 xe
+2026-05,honda_moto_retail,169976,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-52026,10/06/2026,DOANH SỐ BÁN XE MÁY: 169.976 xe
 2026-06,honda_auto_retail,2002,https://www.honda.com.vn/tin-tuc/ve-honda/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-6-2026,10/07/2026,DOANH SỐ BÁN Ô TÔ: 2.002 xe
 2026-06,honda_moto_retail,172299,https://www.honda.com.vn/tin-tuc/ve-honda/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-6-2026,10/07/2026,DOANH SỐ BÁN XE MÁY: 172.299 xe
 2026-07,honda_auto_retail,2129,https://www.honda.com.vn/tin-tuc/ve-honda/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-7-2026,10/08/2026,DOANH SỐ BÁN Ô TÔ: 2.129 xe
@@ -101,3 +139,7 @@ period,metric,value,source_url,published_date,quote
 2026-10,honda_moto_export,20468,https://www.honda.com.vn/tin-tuc/ve-honda/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-10-2026,04/11/2026,"10 /2026 | 198.366 | +5,5 | 1.271.454 | +4,5 | 20.468"
 2026-10,honda_moto_fy_cum,1271454,https://www.honda.com.vn/tin-tuc/ve-honda/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-10-2026,04/11/2026,"10 /2026 | 198.366 | +5,5 | 1.271.454 | +4,5 | 20.468"
 2026-10,honda_moto_retail,198366,https://www.honda.com.vn/tin-tuc/ve-honda/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-10-2026,04/11/2026,"10 /2026 | 198.366 | +5,5 | 1.271.454 | +4,5 | 20.468"
+2026-11,honda_auto_retail,1500,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-112026,09/12/2026,DOANH SỐ BÁN Ô TÔ: 1.500 xe
+2026-11,honda_moto_export,19484,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-112026,09/12/2026,"11 /2026 | 201.544 | -3,3 | 1.472.998 | +3,4 | 19.484"
+2026-11,honda_moto_fy_cum,1472998,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-112026,09/12/2026,"11 /2026 | 201.544 | -3,3 | 1.472.998 | +3,4 | 19.484"
+2026-11,honda_moto_retail,201544,https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-112026,09/12/2026,"11 /2026 | 201.544 | -3,3 | 1.472.998 | +3,4 | 19.484"

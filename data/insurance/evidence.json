@@ -1052,12 +1052,12 @@
  {
   "block": "bh-50",
   "claim": "Nghị định 97/2026/NĐ-CP: vốn điều lệ tối thiểu",
-  "value": "400 tỷ (PNT, sức khỏe, tử kỳ ≤1 năm); tái bảo hiểm tổng hợp 1.400 tỷ",
+  "value": "400 tỷ (PNT, sức khỏe, tử kỳ ≤1 năm); tái bảo hiểm phi nhân thọ 500 tỷ; tái bảo hiểm nhân thọ 900 tỷ; tái bảo hiểm tổng hợp 1.400 tỷ",
   "url": "https://lsvn.vn/doanh-nghiep-bao-hiem-phai-co-von-toi-thieu-400-ti-dong-a171286.html",
   "opened_at": "2026-12-18",
-  "quote": "Nghị định bổ sung quy định doanh nghiệp kinh doanh bảo hiểm phi nhân thọ (trừ bảo hiểm hàng không, bảo hiểm vệ tinh), bảo hiểm sức khỏe, bảo hiểm tử kỳ có thời hạn từ một năm trở xuống phải có vốn điều lệ tối thiểu là 400 tỉ đồng. … Kinh doanh tái bảo hiểm, nhượng tái bảo hiểm cả bảo hiểm nhân thọ, bảo hiểm phi nhân thọ và bảo hiểm sức khỏe: 1.400 tỉ đồng.",
+  "quote": "Nghị định bổ sung quy định doanh nghiệp kinh doanh bảo hiểm phi nhân thọ (trừ bảo hiểm hàng không, bảo hiểm vệ tinh), bảo hiểm sức khỏe, bảo hiểm tử kỳ có thời hạn từ một năm trở xuống phải có vốn điều lệ tối thiểu là 400 tỉ đồng. … Kinh doanh tái bảo hiểm, nhượng tái bảo hiểm phi nhân thọ hoặc cả bảo hiểm phi nhân thọ và bảo hiểm sức khỏe, bảo hiểm tử kỳ có thời hạn từ một năm trở xuống: 500 tỉ đồng; Kinh doanh tái bảo hiểm, nhượng tái bảo hiểm nhân thọ hoặc cả bảo hiểm nhân thọ và bảo hiểm sức khỏe: 900 tỉ đồng; Kinh doanh tái bảo hiểm, nhượng tái bảo hiểm cả bảo hiểm nhân thọ, bảo hiểm phi nhân thọ và bảo hiểm sức khỏe: 1.400 tỉ đồng.",
   "status": "match",
-  "note": "Hiệu lực: 'This Decree takes effect from the date of signing … Article 25, Article 26 and Clause 4 Article 31 of this Decree take effect from July 01, 2026' (english.luatvietnam.vn). Ký 31/03/2026."
+  "note": "Hiệu lực: 'This Decree takes effect from the date of signing … Article 25, Article 26 and Clause 4 Article 31 of this Decree take effect from July 01, 2026' (english.luatvietnam.vn). Ký 31/03/2026. Kiểm lại 18/12/2026: bản dịch LuatVietnam Điều 35 khoản 4 sửa đổi: a) non-life reinsurance 500 tỷ, b) life 900 tỷ, c) cả hai và sức khỏe 1.400 tỷ — khớp LSVN; 400 tỷ là khoản 2 điểm a."
  },
  {
   "block": "bh-50",
@@ -1068,5 +1068,25 @@
   "quote": "Dự thảo Nghị định gồm 3 chương, 24 điều, dự kiến được trình Chính phủ trong tháng 12/2026.",
   "status": "match",
   "note": "VCCI 09/11/2026."
+ },
+ {
+  "block": "bh-15",
+  "claim": "Thị phần phi nhân thọ quý I/2026 (doanh thu phí bảo hiểm gốc)",
+  "value": "PVI 4.698 tỷ (+5,99%, 19,18%); Bảo Việt 3.270 tỷ (+18,7%, 13,35%); Bảo Minh 1.822 tỷ (−0,8%); DBV 1.475 tỷ (+96,35%, 6,02%); MIC 1.445 tỷ (+13,83%, 5,9%); top 5 12.710 tỷ, gần 52%",
+  "url": "https://www.vcci.com.vn/tin-tuc/doanh-nghiep-bao-hiem-phi-nhan-tho-nong-cuoc-dua-canh-tranh-thi-phan",
+  "opened_at": "2026-12-18",
+  "quote": "PVI giữ vững vị trí số 1 với doanh thu 4.698 tỷ đồng, tăng 5,99% so với cùng kỳ năm trước và chiếm 19,18% thị phần. Bảo Việt tiếp tục đứng thứ hai với 3.270 tỷ đồng, tăng 18,7%, nâng thị phần lên 13,35%.",
+  "status": "match",
+  "note": "VCCI 16/06/2026 dẫn Thời báo Tài chính; số Cục Quản lý, giám sát bảo hiểm. Chưa tìm thấy bảng thị phần 6T/9T/2026 công khai (tìm 18/12/2026)."
+ },
+ {
+  "block": "bh-21",
+  "claim": "Phí khai thác mới nhân thọ 9T/2026 (IAV)",
+  "value": "15.894 tỷ, −10,6%; 1,14 triệu hợp đồng mới (+4,3%); 11,25 triệu hợp đồng hiệu lực (−2,4%)",
+  "url": "https://doanhnhan.baophapluat.vn/bao-hiem-nhan-tho-hon-11-2-trieu-hop-dong-con-hieu-luc-doanh-thu-khai-thac-moi-giam-10-6.html",
+  "opened_at": "2026-12-18",
+  "quote": "Trong 9 tháng đầu năm 2026, doanh thu phí bảo hiểm khai thác mới của lĩnh vực bảo hiểm nhân thọ ước đạt 15.894 tỷ đồng, giảm 10,6% so với cùng kỳ năm trước.",
+  "status": "match",
+  "note": "DN&PL 29/10/2026, số IAV. Chưa có số 10T/11T khai thác mới."
  }
 ]

@@ -75,8 +75,8 @@
    "mgmt_comment": "Sales EUR 30,525m +8.4%; inventory grew 5pp faster than sales, company says 'in line with strong operating performance' and 'of high quality'; 1-28 Nov sales +8% constant currency (results 02/12/2026)",
    "sources": [
     {
-     "label": "Modaes 02/12/2026 – Inditex 9M balance sheet",
-     "url": "https://www.modaes.com/global/companies/inditex-increases-its-cash-balance-by-22-and-boosts-its-financial-investments-to-more-than-66-billion"
+     "label": "Inditex 9M2026 Results PDF (02/12/2026) – Consolidated Balance Sheet p.6: Inventories 5,102 (31/10/2026) vs 4,499 (31/10/2025)",
+     "url": "https://www.inditex.com/itxcomweb/api/media/dc5a36e7-f7c3-49df-bde8-251c98e0ab74/INDITEX9M2026Results.pdf"
     },
     {
      "label": "FashionUnited 02/12/2026 – Inditex 9M sales",
@@ -157,6 +157,18 @@
      "revenue_bn_vnd": 4866,
      "profit_bn_vnd": 204,
      "yoy": "DT +21%, LNST +27%"
+    },
+    {
+     "period": "Q3/2026",
+     "revenue_bn_vnd": 3229.01,
+     "profit_bn_vnd": 151.53,
+     "yoy": "DT +22,6%, LNST +29,5%; tự tính từ BCTC hợp nhất"
+    },
+    {
+     "period": "9T/2026",
+     "revenue_bn_vnd": 8095.18,
+     "profit_bn_vnd": 361.64,
+     "yoy": "DT +21,3%, LNST +29,0%; tự tính từ BCTC hợp nhất (cộng Q1–Q3)"
     }
    ],
    "sources": [
@@ -171,6 +183,10 @@
     {
      "label": "Nhà Đầu Tư 13/07/2026",
      "url": "https://nhadautu.vn/vinatex-tng-tang-truong-tich-cuc-doanh-nghiep-det-may-van-doi-mat-ap-luc-d106264.html"
+    },
+    {
+     "label": "VNDirect finfo – BCTC hợp nhất theo quý (Q3/2025, Q1–Q3/2026; tải 18/12/2026, data/raw/public/fs_textile_full_vndirect.json)",
+     "url": "https://api-finfo.vndirect.com.vn/v4/financial_statements"
     }
    ]
   },
@@ -208,6 +224,18 @@
      "revenue_bn_vnd": 2698.19,
      "profit_bn_vnd": 284.71,
      "yoy": "DT +7,8%, LNST +6,6%; tồn kho +83% so đầu năm"
+    },
+    {
+     "period": "Q3/2026",
+     "revenue_bn_vnd": 1630.44,
+     "profit_bn_vnd": 196.27,
+     "yoy": "DT −1,0%, LNST −2,2%; tự tính từ BCTC hợp nhất"
+    },
+    {
+     "period": "9T/2026",
+     "revenue_bn_vnd": 4328.63,
+     "profit_bn_vnd": 480.98,
+     "yoy": "DT +4,3%, LNST +2,8%; tự tính từ BCTC hợp nhất (cộng Q1–Q3)"
     }
    ],
    "sources": [
@@ -222,6 +250,10 @@
     {
      "label": "Elibook – TNG & MSH 2026",
      "url": "https://elibook.vn/2026/05/21/nganh-det-may-viet-nam-truoc-con-gio-nguoc-vi-mo-2026-dinh-hinh-co-hoi-phan-hoa-tu-tng-va-msh/"
+    },
+    {
+     "label": "VNDirect finfo – BCTC hợp nhất theo quý (Q3/2025, Q1–Q3/2026; tải 18/12/2026, data/raw/public/fs_textile_full_vndirect.json)",
+     "url": "https://api-finfo.vndirect.com.vn/v4/financial_statements"
     }
    ]
   },
@@ -248,6 +280,18 @@
      "revenue_bn_vnd": 1978,
      "profit_bn_vnd": 111.7,
      "yoy": "DT +5%, LNST -30% (LNTT 139,1 tỷ)"
+    },
+    {
+     "period": "Q3/2026",
+     "revenue_bn_vnd": 990.79,
+     "profit_bn_vnd": 48.9,
+     "yoy": "DT +9,8%, LNST −23,6%; tự tính từ BCTC hợp nhất"
+    },
+    {
+     "period": "9T/2026",
+     "revenue_bn_vnd": 2968.95,
+     "profit_bn_vnd": 160.63,
+     "yoy": "DT +6,6%, LNST −28,5%; tự tính từ BCTC hợp nhất (cộng Q1–Q3)"
     }
    ],
    "sources": [
@@ -258,6 +302,10 @@
     {
      "label": "VnBusiness – TCM 6T/2026",
      "url": "https://vnbusiness.vn/det-may-thanh-cong-loi-nhuan-hut-hoi-co-phieu-roi-ve-day-gan-6-nam.html"
+    },
+    {
+     "label": "VNDirect finfo – BCTC hợp nhất theo quý (Q3/2025, Q1–Q3/2026; tải 18/12/2026, data/raw/public/fs_textile_full_vndirect.json)",
+     "url": "https://api-finfo.vndirect.com.vn/v4/financial_statements"
     }
    ]
   },
@@ -284,12 +332,28 @@
      "revenue_bn_vnd": 447.27,
      "profit_bn_vnd": 23.23,
      "yoy": "DT +75,4%; CFO -680 tỷ"
+    },
+    {
+     "period": "Q3/2026",
+     "revenue_bn_vnd": 329.43,
+     "profit_bn_vnd": 30.68,
+     "yoy": "DT +66,3%, LNST lãi (cùng kỳ lỗ 33,0 tỷ); tự tính từ BCTC hợp nhất"
+    },
+    {
+     "period": "9T/2026",
+     "revenue_bn_vnd": 776.53,
+     "profit_bn_vnd": 51.63,
+     "yoy": "DT +71,4%, LNST lãi (cùng kỳ lỗ 102,6 tỷ); tự tính từ BCTC hợp nhất (cộng Q1–Q3)"
     }
    ],
    "sources": [
     {
      "label": "Doanh nhân – GIL Q2/2026",
      "url": "https://doanhnhan.baophapluat.vn/gilimex-gil-lai-tro-lai-trong-quy-ii-2026-nhung-dong-tien-kinh-doanh-am-ky-luc-hon-680-ty-dong.html"
+    },
+    {
+     "label": "VNDirect finfo – BCTC hợp nhất theo quý (Q3/2025, Q1–Q3/2026; tải 18/12/2026, data/raw/public/fs_textile_full_vndirect.json)",
+     "url": "https://api-finfo.vndirect.com.vn/v4/financial_statements"
     }
    ]
   },
@@ -316,12 +380,28 @@
      "revenue_bn_vnd": 663,
      "profit_bn_vnd": -72,
      "yoy": "DT -6,6%; cùng kỳ lãi 29 tỷ"
+    },
+    {
+     "period": "Q3/2026",
+     "revenue_bn_vnd": 404.01,
+     "profit_bn_vnd": -34.44,
+     "yoy": "DT +26,7%, LNST lỗ (cùng kỳ lãi 10,4 tỷ); tự tính từ BCTC hợp nhất"
+    },
+    {
+     "period": "9T/2026",
+     "revenue_bn_vnd": 1067.1,
+     "profit_bn_vnd": -110.01,
+     "yoy": "DT +3,7%, LNST lỗ (cùng kỳ lãi 39,4 tỷ); tự tính từ BCTC hợp nhất (cộng Q1–Q3)"
     }
    ],
    "sources": [
     {
      "label": "MekongAsean – STK lỗ Q2/2026",
      "url": "https://mekongasean.vn/soi-the-ky-lo-quy-22026-gan-34-ty-dong-tien-mat-giam-hon-90-57857.html"
+    },
+    {
+     "label": "VNDirect finfo – BCTC hợp nhất theo quý (Q3/2025, Q1–Q3/2026; tải 18/12/2026, data/raw/public/fs_textile_full_vndirect.json)",
+     "url": "https://api-finfo.vndirect.com.vn/v4/financial_statements"
     }
    ]
   },
@@ -336,11 +416,28 @@
     "profit_bn_vnd": 145,
     "profit_type": "LNTT"
    },
-   "results_2026": [],
+   "results_2026": [
+    {
+     "period": "Q3/2026",
+     "revenue_bn_vnd": 536.18,
+     "profit_bn_vnd": 28.71,
+     "yoy": "DT +24,6%, LNST +8,6%; tự tính từ BCTC hợp nhất"
+    },
+    {
+     "period": "9T/2026",
+     "revenue_bn_vnd": 1561.45,
+     "profit_bn_vnd": 69.22,
+     "yoy": "DT +26,7%, LNST −2,7%; tự tính từ BCTC hợp nhất (cộng Q1–Q3)"
+    }
+   ],
    "sources": [
     {
      "label": "Doanh nhân – ADS KH 2026",
      "url": "https://doanhnhan.baophapluat.vn/cong-ty-damsan-ads-dat-ke-hoach-lai-145-ty-dong-cho-nam-2026-tang-truong-gan-20-so-voi-nam-truoc.html"
+    },
+    {
+     "label": "VNDirect finfo – BCTC hợp nhất theo quý (Q3/2025, Q1–Q3/2026; tải 18/12/2026, data/raw/public/fs_textile_full_vndirect.json)",
+     "url": "https://api-finfo.vndirect.com.vn/v4/financial_statements"
     }
    ]
   },
@@ -367,6 +464,12 @@
      "revenue_bn_vnd": 15501,
      "profit_bn_vnd": 1470,
      "yoy": "DT +7%, LNTT +41%, vượt KH năm; mảng sợi lãi 381,8 tỷ (+168%)"
+    },
+    {
+     "period": "Q3/2026",
+     "revenue_bn_vnd": 5295.7,
+     "profit_bn_vnd": 540.15,
+     "yoy": "DT +4,8%, LNTT +43,0%; tự tính từ BCTC hợp nhất"
     }
    ],
    "sources": [
@@ -381,6 +484,10 @@
     {
      "label": "VCCI 15/06/2026",
      "url": "https://www.vcci.com.vn/tin-tuc/don-hang-det-may-quy-iv-khan-hiem-khach-hang-than-trong-voi-thue-quan-my"
+    },
+    {
+     "label": "VNDirect finfo – BCTC hợp nhất theo quý (Q3/2025, Q1–Q3/2026; tải 18/12/2026, data/raw/public/fs_textile_full_vndirect.json)",
+     "url": "https://api-finfo.vndirect.com.vn/v4/financial_statements"
     }
    ]
   }

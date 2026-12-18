@@ -1,0 +1,1997 @@
+{
+ "about": "Đối chiếu sector_id cây phân ngành Wi cũ (v2) → cây v3 (wi_data_sector endpoint sectors, cấp 3/4/5; số liệu chỉ có ở cấp 3 và 5). Tạo 18/12/2026 bởi audit 1812 (agent wi). Thành phần = mã niêm yết HOSE/HNX/UPCOM trong wi_data_companies có industry_l5_id khớp sector_code V3_N5_<id> (capture data/raw/wi/.inbox/*-wi_data_companies.json ngày 18/12/2026); đây là danh sách phân loại, không phải rổ có trọng số Wi dùng để tính bội số.",
+ "effective": {
+  "old_ids_last_session": "2026-10-09 (ngân hàng 107: 2026-10-08; BĐS, dệt may: 2026-10-08; dược 222: 2026-10-12)",
+  "old_ids_status": "trả rỗng sau ngày trên; cây v3 có số từ trước đó (2023-2025 tùy ngành)",
+  "v3_adopted_in_repo": "2026-12-18 (khối sector_ratio_v3 trong data/<ngành>-wi-data.json; ngân hàng: data/raw/wi/sector_ratio_daily_616.json)"
+ },
+ "splice_decision": "KHÔNG nối chuỗi cũ với v3 ở bất kỳ ngành nào: tại phiên giao nhau cuối, vốn hóa lệch từ vài % tới hàng chục lần và P/E lệch (rổ/phương pháp khác). Chuỗi cũ lưu ở data/raw/wi/_archive/<ngành>/sector_ratio_v2_legacy.json; khối sector_ratio cũ trong *-wi-data.json rỗng từ commit bddedef2a (27/11/2026).",
+ "v3_internal_breaks": [
+  "544 Xây dựng cầu đường: vốn hóa 34,9 → 48,9 nghìn tỷ ngày 2026-12-16 (đổi rổ trong chuỗi v3)",
+  "562 Bán lẻ ICT: vốn hóa ~122 → ~224 nghìn tỷ ngày 2026-08-06",
+  "507 BĐS dân cư: vốn hóa ~1.605 → ~987 nghìn tỷ ngày 2026-08-06",
+  "543 Xây dựng thương mại, công nghiệp: P/E âm khoảng −700 trong 10–11/2025",
+  "Nhiều chuỗi nhảy P/E tại phiên cuối quý/đầu quý (cuộn TTM), vd 511 P/E 104,8 → 53,8 ngày 2025-03-31, 509 15,6→11,6 ngày 2025-12-31"
+ ],
+ "page_note": "Các trang ngành vẫn gắn cứng sector_id cũ; định giá hiển thị lấy từ rổ công khai VNDirect theo id cũ (scripts/sector_valuation_public.py). Khối sector_ratio_v3 hiện CHƯA được trang hiển thị — cần quyết định giao diện trước khi chuyển.",
+ "sectors": {
+  "port": [
+   {
+    "old_id": 309,
+    "old_name": "Cảng và dịch vụ hàng hải",
+    "v3": [
+     {
+      "sector_id": 534,
+      "sector_code": "V3_N5_28",
+      "level": 5,
+      "name": "Cảng biển",
+      "constituents": [
+       "CAG",
+       "CCP",
+       "CCR",
+       "CCT",
+       "CDN",
+       "CLL",
+       "CMP",
+       "CQN",
+       "DVP",
+       "DXP",
+       "GMD",
+       "MVN",
+       "NAP",
+       "PAP",
+       "PDN",
+       "PHP",
+       "PNP",
+       "PSN",
+       "PSP",
+       "QNP",
+       "QSP",
+       "SGP",
+       "STS",
+       "TNP",
+       "VGP",
+       "VGR",
+       "VSC"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 421,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 12.0496,
+        "pb": 2.1297,
+        "market_cap_bn": 102061.97745175
+       },
+       "v3": {
+        "pe": 18.43389,
+        "pb": 3.06966,
+        "market_cap_bn": 179492.905
+       },
+       "market_cap_diff_pct": 75.9
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 186,
+    "old_name": "Hỗ trợ vận tải đường thủy",
+    "v3": [
+     {
+      "sector_id": 528,
+      "sector_code": "V3_N5_22",
+      "level": 5,
+      "name": "Hỗ trợ vận tải biển",
+      "constituents": [
+       "CPI",
+       "DDH",
+       "DS3",
+       "FSO",
+       "MAC",
+       "MHC",
+       "SAC",
+       "SAL",
+       "TCL",
+       "TRS",
+       "TUG",
+       "VSA"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 23.8591,
+        "pb": 4.5533,
+        "market_cap_bn": 89386.2609143
+       },
+       "v3": {
+        "pe": 8.45646,
+        "pb": 0.94126,
+        "market_cap_bn": 2561.184
+       },
+       "market_cap_diff_pct": -97.1
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 185,
+    "old_name": "Vận tải hàng hóa đường thủy",
+    "v3": [
+     {
+      "sector_id": 527,
+      "sector_code": "V3_N5_21",
+      "level": 5,
+      "name": "Vận tải biển",
+      "constituents": [
+       "ALC",
+       "DDM",
+       "DOP",
+       "GSP",
+       "GTX",
+       "HAH",
+       "HTV",
+       "ISG",
+       "NOS",
+       "PCT",
+       "PDV",
+       "PJT",
+       "PSC",
+       "PTS",
+       "PTT",
+       "PVP",
+       "PVT",
+       "SHC",
+       "SKG",
+       "SSG",
+       "SWC",
+       "TJC",
+       "VFC",
+       "VIP",
+       "VNA",
+       "VOS",
+       "VPA",
+       "VST",
+       "VTO",
+       "WTC"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 421,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 11.3798,
+        "pb": 1.6674,
+        "market_cap_bn": 33596.43242432
+       },
+       "v3": {
+        "pe": 7.38826,
+        "pb": 1.44341,
+        "market_cap_bn": 37684.592
+       },
+       "market_cap_diff_pct": 12.2
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 183,
+    "old_name": "Hỗ trợ vận tải hàng không",
+    "v3": [
+     {
+      "sector_id": 536,
+      "sector_code": "V3_N5_30",
+      "level": 5,
+      "name": "Dịch vụ sân bay",
+      "constituents": [
+       "ASG",
+       "AST",
+       "CIA",
+       "MAS",
+       "NAS",
+       "NCS",
+       "NCT",
+       "SAS",
+       "SCS",
+       "SGN"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 8.9658,
+        "pb": 2.6246,
+        "market_cap_bn": 977.6926761
+       },
+       "v3": {
+        "pe": 6.46405,
+        "pb": 2.16438,
+        "market_cap_bn": 18834.22
+       },
+       "market_cap_diff_pct": 1826.4
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 182,
+    "old_name": "Sắp xếp vận tải hàng hóa (logistics)",
+    "v3": [
+     {
+      "sector_id": 537,
+      "sector_code": "V3_N5_31",
+      "level": 5,
+      "name": "Dịch vụ Kho bãi",
+      "constituents": [
+       "DNL",
+       "GIC",
+       "HHN",
+       "HMH",
+       "ILB",
+       "ILS",
+       "IST",
+       "PLO",
+       "SFI",
+       "SGS",
+       "STG",
+       "TCW",
+       "TMS",
+       "TR1",
+       "ULG",
+       "VIN",
+       "VLG",
+       "VMS",
+       "VMT",
+       "VSG",
+       "VSM"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 10.1947,
+        "pb": 1.1314,
+        "market_cap_bn": 3943.5915562
+       },
+       "v3": {
+        "pe": 9.70061,
+        "pb": 1.31734,
+        "market_cap_bn": 15756.977
+       },
+       "market_cap_diff_pct": 299.6
+      }
+     }
+    ]
+   }
+  ],
+  "shipping": [
+   {
+    "old_id": 185,
+    "old_name": "Vận tải hàng hóa đường thủy",
+    "v3": [
+     {
+      "sector_id": 527,
+      "sector_code": "V3_N5_21",
+      "level": 5,
+      "name": "Vận tải biển",
+      "constituents": [
+       "ALC",
+       "DDM",
+       "DOP",
+       "GSP",
+       "GTX",
+       "HAH",
+       "HTV",
+       "ISG",
+       "NOS",
+       "PCT",
+       "PDV",
+       "PJT",
+       "PSC",
+       "PTS",
+       "PTT",
+       "PVP",
+       "PVT",
+       "SHC",
+       "SKG",
+       "SSG",
+       "SWC",
+       "TJC",
+       "VFC",
+       "VIP",
+       "VNA",
+       "VOS",
+       "VPA",
+       "VST",
+       "VTO",
+       "WTC"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 421,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 11.3798,
+        "pb": 1.6674,
+        "market_cap_bn": 33596.43242432
+       },
+       "v3": {
+        "pe": 7.38826,
+        "pb": 1.44341,
+        "market_cap_bn": 37684.592
+       },
+       "market_cap_diff_pct": 12.2
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 309,
+    "old_name": "Cảng và dịch vụ hàng hải",
+    "v3": [
+     {
+      "sector_id": 534,
+      "sector_code": "V3_N5_28",
+      "level": 5,
+      "name": "Cảng biển",
+      "constituents": [
+       "CAG",
+       "CCP",
+       "CCR",
+       "CCT",
+       "CDN",
+       "CLL",
+       "CMP",
+       "CQN",
+       "DVP",
+       "DXP",
+       "GMD",
+       "MVN",
+       "NAP",
+       "PAP",
+       "PDN",
+       "PHP",
+       "PNP",
+       "PSN",
+       "PSP",
+       "QNP",
+       "QSP",
+       "SGP",
+       "STS",
+       "TNP",
+       "VGP",
+       "VGR",
+       "VSC"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 421,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 12.0496,
+        "pb": 2.1297,
+        "market_cap_bn": 102061.97745175
+       },
+       "v3": {
+        "pe": 18.43389,
+        "pb": 3.06966,
+        "market_cap_bn": 179492.905
+       },
+       "market_cap_diff_pct": 75.9
+      }
+     }
+    ]
+   }
+  ],
+  "agri": [
+   {
+    "old_id": 282,
+    "old_name": "Cao su",
+    "v3": [
+     {
+      "sector_id": 622,
+      "sector_code": "V3_N5_90",
+      "level": 5,
+      "name": "Cao su",
+      "constituents": [
+       "BRC",
+       "BRR",
+       "DPR",
+       "DRG",
+       "DRI",
+       "GER",
+       "GVR",
+       "HRC",
+       "IRC",
+       "LNC",
+       "PHR",
+       "RBC",
+       "RTB",
+       "SBR",
+       "TNC",
+       "TRC",
+       "VTQ"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 166,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 15.6526,
+        "pb": 1.9654,
+        "market_cap_bn": 154762.144605
+       },
+       "v3": {
+        "pe": 13.56148,
+        "pb": 1.92713,
+        "market_cap_bn": 157891.594
+       },
+       "market_cap_diff_pct": 2.0
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 239,
+    "old_name": "Sữa và sản phẩm sữa",
+    "v3": [
+     {
+      "sector_id": 579,
+      "sector_code": "V3_N5_73",
+      "level": 5,
+      "name": "Sữa",
+      "constituents": [
+       "HNM",
+       "IDP",
+       "MCM",
+       "QNS",
+       "VLC",
+       "VNM"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 11.492,
+        "pb": 3.1398,
+        "market_cap_bn": 158351.6288872
+       },
+       "v3": {
+        "pe": 10.80703,
+        "pb": 2.96447,
+        "market_cap_bn": 158490.918
+       },
+       "market_cap_diff_pct": 0.1
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 240,
+    "old_name": "Chăn nuôi, chế biến thịt",
+    "v3": [
+     {
+      "sector_id": 580,
+      "sector_code": "V3_N5_74",
+      "level": 5,
+      "name": "Chăn nuôi",
+      "constituents": [
+       "BAF",
+       "HPA",
+       "MLS",
+       "MML",
+       "MTA",
+       "NSS",
+       "PSL",
+       "VSN"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 167,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 11.3015,
+        "pb": 1.5079,
+        "market_cap_bn": 35763.15117825
+       },
+       "v3": {
+        "pe": 16.09066,
+        "pb": 1.86476,
+        "market_cap_bn": 31739.559
+       },
+       "market_cap_diff_pct": -11.3
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 235,
+    "old_name": "Thức ăn chăn nuôi",
+    "v3": [
+     {
+      "sector_id": 582,
+      "sector_code": "V3_N5_76",
+      "level": 5,
+      "name": "Thức ăn chăn nuôi",
+      "constituents": [
+       "DBC",
+       "DMN",
+       "NCG"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 421,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 8.5786,
+        "pb": 0.6189,
+        "market_cap_bn": 1293.67071
+       },
+       "v3": {
+        "pe": 6.89959,
+        "pb": 0.74858,
+        "market_cap_bn": 8136.444
+       },
+       "market_cap_diff_pct": 528.9
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 120,
+    "old_name": "Sản xuất bia",
+    "v3": [
+     {
+      "sector_id": 574,
+      "sector_code": "V3_N5_68",
+      "level": 5,
+      "name": "Bia",
+      "constituents": [
+       "BBM",
+       "BHH",
+       "BHK",
+       "BHN",
+       "BHP",
+       "BQB",
+       "BSD",
+       "BSH",
+       "BSL",
+       "BSP",
+       "BSQ",
+       "BTB",
+       "FCC",
+       "HAD",
+       "HBH",
+       "HHB",
+       "HLB",
+       "SAB",
+       "SB1",
+       "SBB",
+       "SBL",
+       "SMB",
+       "STD",
+       "THB",
+       "WSB"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 10.7757,
+        "pb": 2.3215,
+        "market_cap_bn": 70178.5891382
+       },
+       "v3": {
+        "pe": 11.09803,
+        "pb": 2.2544,
+        "market_cap_bn": 69830.757
+       },
+       "market_cap_diff_pct": -0.5
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 241,
+    "old_name": "Thực phẩm đóng gói",
+    "v3": [
+     {
+      "sector_id": 585,
+      "sector_code": "V3_N5_79",
+      "level": 5,
+      "name": "Thực phẩm, nông sản chế biến",
+      "constituents": [
+       "AAN",
+       "AGX",
+       "AIG",
+       "ANT",
+       "APF",
+       "BCF",
+       "BLF",
+       "CAN",
+       "CMN",
+       "GCF",
+       "HKB",
+       "KGM",
+       "LAF",
+       "PAN",
+       "SAF",
+       "SEP",
+       "SGC",
+       "TSC",
+       "TT6"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 166,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 5.7452,
+        "pb": 1.595,
+        "market_cap_bn": 4726.81445
+       },
+       "v3": {
+        "pe": 6.72126,
+        "pb": 1.21902,
+        "market_cap_bn": 23903.265
+       },
+       "market_cap_diff_pct": 405.7
+      }
+     }
+    ]
+   }
+  ],
+  "seafood": [
+   {
+    "old_id": 238,
+    "old_name": "Nuôi trồng và chế biến thủy sản",
+    "v3": [
+     {
+      "sector_id": 577,
+      "sector_code": "V3_N5_71",
+      "level": 5,
+      "name": "Thuỷ sản",
+      "constituents": [
+       "AAM",
+       "ABT",
+       "ACL",
+       "AGF",
+       "ANV",
+       "APT",
+       "ASM",
+       "ATA",
+       "CAD",
+       "CAT",
+       "CCA",
+       "CMM",
+       "CMX",
+       "DAT",
+       "FMC",
+       "ICF",
+       "IDI",
+       "JOS",
+       "KHS",
+       "MPC",
+       "PRO",
+       "SEA",
+       "SJ1",
+       "SNC",
+       "SPD",
+       "SPH",
+       "SPV",
+       "TCJ",
+       "TFC",
+       "THP",
+       "UXC",
+       "VHC",
+       "VNH",
+       "VUG"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 421,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 11.4198,
+        "pb": 1.2603,
+        "market_cap_bn": 40301.91252416
+       },
+       "v3": {
+        "pe": 12.38542,
+        "pb": 1.2366,
+        "market_cap_bn": 41117.988
+       },
+       "market_cap_diff_pct": 2.0
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 235,
+    "old_name": "Thức ăn chăn nuôi",
+    "v3": [
+     {
+      "sector_id": 582,
+      "sector_code": "V3_N5_76",
+      "level": 5,
+      "name": "Thức ăn chăn nuôi",
+      "constituents": [
+       "DBC",
+       "DMN",
+       "NCG"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 421,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 8.5786,
+        "pb": 0.6189,
+        "market_cap_bn": 1293.67071
+       },
+       "v3": {
+        "pe": 6.89959,
+        "pb": 0.74858,
+        "market_cap_bn": 8136.444
+       },
+       "market_cap_diff_pct": 528.9
+      }
+     }
+    ]
+   }
+  ],
+  "construction": [
+   {
+    "old_id": 281,
+    "old_name": "Sản xuất và chế biến thép",
+    "v3": [
+     {
+      "sector_id": 607,
+      "sector_code": "V3_N5_102",
+      "level": 5,
+      "name": "Thép",
+      "constituents": [
+       "BCA",
+       "BVG",
+       "CBI",
+       "DTL",
+       "GDA",
+       "HLA",
+       "HPG",
+       "HSG",
+       "ITQ",
+       "KKC",
+       "KVC",
+       "NKG",
+       "POM",
+       "SHE",
+       "SSM",
+       "TDS",
+       "TIS",
+       "TNB",
+       "TNS",
+       "TTS",
+       "TVN",
+       "VCA",
+       "VDT",
+       "VGL",
+       "VGS",
+       "VLS"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 8.0619,
+        "pb": 1.1085,
+        "market_cap_bn": 196805.16525481
+       },
+       "v3": {
+        "pe": 6.60099,
+        "pb": 1.05222,
+        "market_cap_bn": 196798.99
+       },
+       "market_cap_diff_pct": -0.0
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 264,
+    "old_name": "Sản xuất xi măng",
+    "v3": [
+     {
+      "sector_id": 608,
+      "sector_code": "V3_N5_103",
+      "level": 5,
+      "name": "Xi măng",
+      "constituents": [
+       "BCC",
+       "BTS",
+       "CCM",
+       "CLH",
+       "CQT",
+       "DCT",
+       "FIC",
+       "HOM",
+       "HT1",
+       "HVX",
+       "PTE",
+       "QNC",
+       "SCJ",
+       "SDY",
+       "VCX",
+       "X77",
+       "YBC"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 12.9329,
+        "pb": 0.7427,
+        "market_cap_bn": 9974.08885235
+       },
+       "v3": {
+        "pe": 11.9835,
+        "pb": 0.78823,
+        "market_cap_bn": 9484.209
+       },
+       "market_cap_diff_pct": -4.9
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 260,
+    "old_name": "Khai thác đá",
+    "v3": [
+     {
+      "sector_id": 609,
+      "sector_code": "V3_N5_104",
+      "level": 5,
+      "name": "Đá xây dựng",
+      "constituents": [
+       "BMJ",
+       "CMI",
+       "DHA",
+       "DND",
+       "HMR",
+       "KSB",
+       "LQN",
+       "MDG",
+       "NNC",
+       "TTZ",
+       "VLB"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 4.9643,
+        "pb": 1.0443,
+        "market_cap_bn": 7265.954681
+       },
+       "v3": {
+        "pe": 4.97477,
+        "pb": 1.0556,
+        "market_cap_bn": 7313.406
+       },
+       "market_cap_diff_pct": 0.7
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 170,
+    "old_name": "Xây dựng cầu đường",
+    "v3": [
+     {
+      "sector_id": 544,
+      "sector_code": "V3_N5_38",
+      "level": 5,
+      "name": "Xây dựng cầu đường",
+      "constituents": [
+       "BOT",
+       "C32",
+       "C4G",
+       "C92",
+       "CII",
+       "CT3",
+       "CT6",
+       "CTI",
+       "DGT",
+       "DLG",
+       "DSH",
+       "GTS",
+       "HFB",
+       "HHV",
+       "HTI",
+       "LCG",
+       "LGC",
+       "LUT",
+       "MCO",
+       "QTC",
+       "RCC",
+       "S74",
+       "SCG",
+       "SD8",
+       "TA9",
+       "TTL",
+       "VCG"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 18.3333,
+        "pb": 4.5827,
+        "market_cap_bn": 40846.36198078
+       },
+       "v3": {
+        "pe": 11.15646,
+        "pb": 1.14454,
+        "market_cap_bn": 36396.014
+       },
+       "market_cap_diff_pct": -10.9
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 171,
+    "old_name": "Xây dựng công trình khác",
+    "v3": [
+     {
+      "sector_id": 543,
+      "sector_code": "V3_N5_37",
+      "level": 5,
+      "name": "Xây dựng thương mại, công nghiệp",
+      "constituents": [
+       "ACS",
+       "ALV",
+       "BCE",
+       "C69",
+       "CC1",
+       "CCC",
+       "CDC",
+       "CDO",
+       "CDR",
+       "CH5",
+       "CI5",
+       "CID",
+       "CIG",
+       "CIP",
+       "CSC",
+       "CX8",
+       "DC1",
+       "DC2",
+       "DC4",
+       "DCF",
+       "DFF",
+       "DIH",
+       "E29",
+       "FCN",
+       "G36",
+       "GH3",
+       "HAN",
+       "HAS",
+       "HBC",
+       "HC1",
+       "HCI",
+       "HMS",
+       "HTN",
+       "HU3",
+       "HU4",
+       "HUB",
+       "HVH",
+       "ICC",
+       "ICG",
+       "ICI",
+       "ICN",
+       "L10",
+       "L12",
+       "L18",
+       "L40",
+       "LEC",
+       "LG9",
+       "LIC",
+       "LM8",
+       "MST",
+       "PCC",
+       "PFL",
+       "PHC",
+       "PHH",
+       "PNT",
+       "PTD",
+       "PVV",
+       "PVX",
+       "PXI",
+       "SBG",
+       "SC5",
+       "SJM",
+       "SRF",
+       "SVN",
+       "TA6",
+       "TCD",
+       "TGG",
+       "TS3",
+       "UDC",
+       "V12",
+       "VC1",
+       "VC2",
+       "VC6",
+       "VC7",
+       "VC9",
+       "VCC",
+       "VMC",
+       "VVN",
+       "XMC"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 41.1261,
+        "pb": 1.6173,
+        "market_cap_bn": 45289.2532685
+       },
+       "v3": {
+        "pe": 33.4833,
+        "pb": 1.285,
+        "market_cap_bn": 43987.498
+       },
+       "market_cap_diff_pct": -2.9
+      }
+     },
+     {
+      "sector_id": 545,
+      "sector_code": "V3_N5_39",
+      "level": 5,
+      "name": "Xây dựng hệ thống tiện ích",
+      "constituents": [
+       "BMK",
+       "C47",
+       "CHS",
+       "CMS",
+       "CTR",
+       "DVW",
+       "E12",
+       "H11",
+       "KTT",
+       "L45",
+       "L61",
+       "L62",
+       "LCD",
+       "LHC",
+       "LIG",
+       "LLM",
+       "LM3",
+       "LM7",
+       "LMI",
+       "LO5",
+       "MEC",
+       "MES",
+       "PEN",
+       "PPS",
+       "PTO",
+       "PVH",
+       "PXM",
+       "PXT",
+       "QCC",
+       "S12",
+       "S55",
+       "S99",
+       "SCI",
+       "SD2",
+       "SD4",
+       "SD5",
+       "SD6",
+       "SD7",
+       "SD9",
+       "SDD",
+       "SDT",
+       "SJE",
+       "SJG",
+       "TL4",
+       "TSA",
+       "TSG",
+       "VCE",
+       "VE1",
+       "VE3",
+       "VE4",
+       "VE9",
+       "VIW",
+       "VNE",
+       "VPC",
+       "VSI",
+       "VW3",
+       "XLV"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 41.1261,
+        "pb": 1.6173,
+        "market_cap_bn": 45289.2532685
+       },
+       "v3": {
+        "pe": 6.26776,
+        "pb": 1.22571,
+        "market_cap_bn": 28584.734
+       },
+       "market_cap_diff_pct": -36.9
+      }
+     }
+    ]
+   }
+  ],
+  "insurance": [
+   {
+    "old_id": 151,
+    "old_name": "Bảo hiểm nhân thọ và sức khỏe",
+    "v3": [
+     {
+      "sector_id": 617,
+      "sector_code": "V3_N5_112",
+      "level": 5,
+      "name": "Bảo hiểm",
+      "constituents": [
+       "ABI",
+       "AIC",
+       "BHI",
+       "BIC",
+       "BLI",
+       "BMI",
+       "BVH",
+       "MIG",
+       "PGI",
+       "PRE",
+       "PTI",
+       "PVI",
+       "VNR"
+      ],
+      "v3_first": "2023-02-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 334,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 17.0392,
+        "pb": 2.2808,
+        "market_cap_bn": 56564.9946168
+       },
+       "v3": {
+        "pe": 13.28906,
+        "pb": 1.66174,
+        "market_cap_bn": 97973.357
+       },
+       "market_cap_diff_pct": 73.2
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 285,
+    "old_name": "Bảo hiểm phi nhân thọ",
+    "v3": [
+     {
+      "sector_id": 617,
+      "sector_code": "V3_N5_112",
+      "level": 5,
+      "name": "Bảo hiểm",
+      "constituents": [
+       "ABI",
+       "AIC",
+       "BHI",
+       "BIC",
+       "BLI",
+       "BMI",
+       "BVH",
+       "MIG",
+       "PGI",
+       "PRE",
+       "PTI",
+       "PVI",
+       "VNR"
+      ],
+      "v3_first": "2023-02-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 333,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 10.4846,
+        "pb": 1.249,
+        "market_cap_bn": 34318.48813015
+       },
+       "v3": {
+        "pe": 13.28906,
+        "pb": 1.66174,
+        "market_cap_bn": 97973.357
+       },
+       "market_cap_diff_pct": 185.5
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 154,
+    "old_name": "Tái bảo hiểm",
+    "v3": [
+     {
+      "sector_id": 617,
+      "sector_code": "V3_N5_112",
+      "level": 5,
+      "name": "Bảo hiểm",
+      "constituents": [
+       "ABI",
+       "AIC",
+       "BHI",
+       "BIC",
+       "BLI",
+       "BMI",
+       "BVH",
+       "MIG",
+       "PGI",
+       "PRE",
+       "PTI",
+       "PVI",
+       "VNR"
+      ],
+      "v3_first": "2023-02-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 333,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 9.2565,
+        "pb": 1.1512,
+        "market_cap_bn": 6882.142932
+       },
+       "v3": {
+        "pe": 13.28906,
+        "pb": 1.66174,
+        "market_cap_bn": 97973.357
+       },
+       "market_cap_diff_pct": 1323.6
+      }
+     }
+    ]
+   }
+  ],
+  "retail": [
+   {
+    "old_id": 220,
+    "old_name": "Chuỗi cửa hàng bán hàng tổng hợp",
+    "v3": [
+     {
+      "sector_id": 562,
+      "sector_code": "V3_N5_56",
+      "level": 5,
+      "name": "Bán lẻ ICT",
+      "constituents": [
+       "DGW",
+       "DMX",
+       "MWG",
+       "PET",
+       "PSD"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 14.173,
+        "pb": 3.6591,
+        "market_cap_bn": 237929.7439092
+       },
+       "v3": {
+        "pe": 12.3801,
+        "pb": 3.18688,
+        "market_cap_bn": 228077.019
+       },
+       "market_cap_diff_pct": -4.1
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 215,
+    "old_name": "Phân phối điện, điện tử",
+    "v3": [
+     {
+      "sector_id": 562,
+      "sector_code": "V3_N5_56",
+      "level": 5,
+      "name": "Bán lẻ ICT",
+      "constituents": [
+       "DGW",
+       "DMX",
+       "MWG",
+       "PET",
+       "PSD"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 14.9076,
+        "pb": 2.6458,
+        "market_cap_bn": 19859.1314633
+       },
+       "v3": {
+        "pe": 12.3801,
+        "pb": 3.18688,
+        "market_cap_bn": 228077.019
+       },
+       "market_cap_diff_pct": 1048.5
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 224,
+    "old_name": "Bán lẻ xe cơ giới",
+    "v3": [
+     {
+      "sector_id": 563,
+      "sector_code": "V3_N5_57",
+      "level": 5,
+      "name": "Bán lẻ Xe & Phụ tùng",
+      "constituents": [
+       "CTF",
+       "DAS",
+       "GMA",
+       "HAX",
+       "HHS",
+       "HTL",
+       "HUT",
+       "NO1",
+       "PTM",
+       "SVC",
+       "VCM",
+       "VVS"
+      ],
+      "v3_first": "2025-10-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 8.0104,
+        "pb": 1.4724,
+        "market_cap_bn": 73210.80256998
+       },
+       "v3": {
+        "pe": 17.69952,
+        "pb": 0.9896,
+        "market_cap_bn": 25757.643
+       },
+       "market_cap_diff_pct": -64.8
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 239,
+    "old_name": "Sữa và sản phẩm sữa",
+    "v3": [
+     {
+      "sector_id": 579,
+      "sector_code": "V3_N5_73",
+      "level": 5,
+      "name": "Sữa",
+      "constituents": [
+       "HNM",
+       "IDP",
+       "MCM",
+       "QNS",
+       "VLC",
+       "VNM"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 11.492,
+        "pb": 3.1398,
+        "market_cap_bn": 158351.6288872
+       },
+       "v3": {
+        "pe": 10.80703,
+        "pb": 2.96447,
+        "market_cap_bn": 158490.918
+       },
+       "market_cap_diff_pct": 0.1
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 120,
+    "old_name": "Sản xuất bia",
+    "v3": [
+     {
+      "sector_id": 574,
+      "sector_code": "V3_N5_68",
+      "level": 5,
+      "name": "Bia",
+      "constituents": [
+       "BBM",
+       "BHH",
+       "BHK",
+       "BHN",
+       "BHP",
+       "BQB",
+       "BSD",
+       "BSH",
+       "BSL",
+       "BSP",
+       "BSQ",
+       "BTB",
+       "FCC",
+       "HAD",
+       "HBH",
+       "HHB",
+       "HLB",
+       "SAB",
+       "SB1",
+       "SBB",
+       "SBL",
+       "SMB",
+       "STD",
+       "THB",
+       "WSB"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 200,
+       "compare_date": "2026-10-09",
+       "old": {
+        "pe": 10.7757,
+        "pb": 2.3215,
+        "market_cap_bn": 70178.5891382
+       },
+       "v3": {
+        "pe": 11.09803,
+        "pb": 2.2544,
+        "market_cap_bn": 69830.757
+       },
+       "market_cap_diff_pct": -0.5
+      }
+     }
+    ]
+   }
+  ],
+  "pharma": [
+   {
+    "old_id": 222,
+    "old_name": "Dược phẩm",
+    "v3": [
+     {
+      "sector_id": 514,
+      "sector_code": "V3_N5_8",
+      "level": 5,
+      "name": "Dược phẩm",
+      "constituents": [
+       "AGP",
+       "BCP",
+       "CNC",
+       "DBD",
+       "DCL",
+       "DHD",
+       "DHG",
+       "DHN",
+       "DHT",
+       "DP2",
+       "DP3",
+       "DPH",
+       "DPP",
+       "DTG",
+       "DTH",
+       "DTP",
+       "DVM",
+       "HDP",
+       "IMP",
+       "LDP",
+       "MED",
+       "MKP",
+       "MKV",
+       "NDC",
+       "NDP",
+       "NHD",
+       "NTF",
+       "OPC",
+       "PBC",
+       "PMC",
+       "PPP",
+       "SPM",
+       "TRA",
+       "TW3",
+       "UPH",
+       "VDP",
+       "VET",
+       "VHE",
+       "VNY",
+       "VXP"
+      ],
+      "v3_first": "2023-02-01",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 133,
+       "compare_date": "2026-10-12",
+       "old": {
+        "pe": 12.647,
+        "pb": 1.8143,
+        "market_cap_bn": 0.0
+       },
+       "v3": {
+        "pe": 15.27273,
+        "pb": 2.03866,
+        "market_cap_bn": 47815.779
+       },
+       "market_cap_diff_pct": null
+      }
+     }
+    ]
+   }
+  ],
+  "realestate": [
+   {
+    "old_id": 157,
+    "old_name": "Bất động sản công nghiệp",
+    "v3": [
+     {
+      "sector_id": 508,
+      "sector_code": "V3_N5_2",
+      "level": 5,
+      "name": "Bất động sản công nghiệp",
+      "constituents": [
+       "BAX",
+       "BCM",
+       "CLI",
+       "D2D",
+       "DTD",
+       "HPI",
+       "IDC",
+       "IDV",
+       "ITA",
+       "KBC",
+       "LHG",
+       "MH3",
+       "NTC",
+       "PXL",
+       "SIP",
+       "SNZ",
+       "SZB",
+       "SZC",
+       "SZG",
+       "SZL",
+       "TID",
+       "TIP",
+       "TIX",
+       "VGC",
+       "VRG"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 420,
+       "compare_date": "2026-10-08",
+       "old": {
+        "pe": 12.8016,
+        "pb": 1.4183,
+        "market_cap_bn": 125176.12149344
+       },
+       "v3": {
+        "pe": 12.12931,
+        "pb": 1.48414,
+        "market_cap_bn": 147391.622
+       },
+       "market_cap_diff_pct": 17.7
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 159,
+    "old_name": "Cho thuê bất động sản",
+    "v3": [
+     {
+      "sector_id": 509,
+      "sector_code": "V3_N5_3",
+      "level": 5,
+      "name": "Bất động sản thương mại",
+      "constituents": [
+       "BTT",
+       "CCS",
+       "CK8",
+       "CTX",
+       "D11",
+       "DKC",
+       "DTI",
+       "EFI",
+       "FDC",
+       "HAR",
+       "HRB",
+       "HTT",
+       "HU6",
+       "MA1",
+       "MBT",
+       "SID",
+       "TDH",
+       "TET",
+       "TSJ",
+       "VRE"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 420,
+       "compare_date": "2026-10-08",
+       "old": {
+        "pe": 7.1302,
+        "pb": 1.0207,
+        "market_cap_bn": 56980.2839411
+       },
+       "v3": {
+        "pe": 7.4922,
+        "pb": 1.01673,
+        "market_cap_bn": 61346.768
+       },
+       "market_cap_diff_pct": 7.7
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 160,
+    "old_name": "Bất động sản dân cư",
+    "v3": [
+     {
+      "sector_id": 507,
+      "sector_code": "V3_N5_1",
+      "level": 5,
+      "name": "Bất động sản dân cư",
+      "constituents": [
+       "AAV",
+       "AGG",
+       "API",
+       "BVL",
+       "CCL",
+       "CEO",
+       "CKG",
+       "CNT",
+       "CRV",
+       "DIG",
+       "DLR",
+       "DRH",
+       "DTA",
+       "DXG",
+       "EVG",
+       "FIR",
+       "HD2",
+       "HD6",
+       "HD8",
+       "HDC",
+       "HKT",
+       "HLD",
+       "HPX",
+       "HQC",
+       "IDJ",
+       "IJC",
+       "ITC",
+       "KDH",
+       "KHG",
+       "KOS",
+       "KSF",
+       "L14",
+       "LAI",
+       "LDG",
+       "LGL",
+       "LMH",
+       "LSG",
+       "NBB",
+       "NDN",
+       "NLG",
+       "NTL",
+       "NVL",
+       "PDR",
+       "PPI",
+       "PVL",
+       "PVR",
+       "PWA",
+       "PXA",
+       "QCG",
+       "RCL",
+       "RGG",
+       "SCR",
+       "SDU",
+       "SGR",
+       "SJS",
+       "SSH",
+       "TAL",
+       "TBR",
+       "TCH",
+       "TDC",
+       "TIG",
+       "TTB",
+       "UDJ",
+       "UNI",
+       "V21",
+       "VC3",
+       "VCR",
+       "VEF",
+       "VHD",
+       "VHM",
+       "VNI",
+       "VPH",
+       "VPI",
+       "VRC"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 420,
+       "compare_date": "2026-10-08",
+       "old": {
+        "pe": 8.3504,
+        "pb": 1.7963,
+        "market_cap_bn": 900711.36700585
+       },
+       "v3": {
+        "pe": 6.88049,
+        "pb": 1.58466,
+        "market_cap_bn": 891844.577
+       },
+       "market_cap_diff_pct": -1.0
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 161,
+    "old_name": "Đại lý và môi giới bất động sản",
+    "v3": [
+     {
+      "sector_id": 511,
+      "sector_code": "V3_N5_5",
+      "level": 5,
+      "name": "Dịch vụ Bất động sản",
+      "constituents": [
+       "CRE",
+       "DCH",
+       "DTR",
+       "DXS",
+       "MGR",
+       "NRC",
+       "TN1",
+       "TV6"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 420,
+       "compare_date": "2026-10-08",
+       "old": {
+        "pe": 15.1742,
+        "pb": 0.529,
+        "market_cap_bn": 13503.72589586
+       },
+       "v3": {
+        "pe": 15.10711,
+        "pb": 0.5155,
+        "market_cap_bn": 7880.61
+       },
+       "market_cap_diff_pct": -41.6
+      }
+     }
+    ]
+   }
+  ],
+  "textile": [
+   {
+    "old_id": 204,
+    "old_name": "Sản xuất sản phẩm may mặc công nghiệp",
+    "v3": [
+     {
+      "sector_id": 587,
+      "sector_code": "V3_N5_81",
+      "level": 5,
+      "name": "May mặc",
+      "constituents": [
+       "AAT",
+       "AG1",
+       "BDG",
+       "BMG",
+       "DCG",
+       "DM7",
+       "EVE",
+       "G20",
+       "GIL",
+       "GMC",
+       "HDM",
+       "HNI",
+       "HTG",
+       "HUG",
+       "KMR",
+       "M10",
+       "MGG",
+       "MNB",
+       "MPT",
+       "MSH",
+       "NDT",
+       "NJC",
+       "NTT",
+       "PTG",
+       "TCM",
+       "TDT",
+       "THM",
+       "TNG",
+       "TTG",
+       "TVT",
+       "V68",
+       "VDN",
+       "VGG",
+       "VGT",
+       "X20",
+       "X26"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 379,
+       "compare_date": "2026-10-08",
+       "old": {
+        "pe": 6.8108,
+        "pb": 0.932,
+        "market_cap_bn": 26794.88855953
+       },
+       "v3": {
+        "pe": 5.36441,
+        "pb": 0.83955,
+        "market_cap_bn": 24875.846
+       },
+       "market_cap_diff_pct": -7.2
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 207,
+    "old_name": "Sản xuất sợi và vải thành phẩm",
+    "v3": [
+     {
+      "sector_id": 588,
+      "sector_code": "V3_N5_82",
+      "level": 5,
+      "name": "Sợi",
+      "constituents": [
+       "ADS",
+       "BVN",
+       "FTM",
+       "HLT",
+       "HSM",
+       "PPH",
+       "SPB",
+       "STK",
+       "SVD",
+       "VTI"
+      ],
+      "v3_first": "2025-02-03",
+      "v3_last": "2026-12-18",
+      "overlap": {
+       "common_days": 379,
+       "compare_date": "2026-10-08",
+       "old": {
+        "pe": 6.8621,
+        "pb": 1.0037,
+        "market_cap_bn": 6369.08683253
+       },
+       "v3": {
+        "pe": 8.94856,
+        "pb": 0.91278,
+        "market_cap_bn": 4219.335
+       },
+       "market_cap_diff_pct": -33.8
+      }
+     }
+    ]
+   },
+   {
+    "old_id": 252,
+    "old_name": "Sợi tổng hợp",
+    "v3": [],
+    "note": "Không có ngành v3 tương ứng; chuỗi cũ rỗng từ trước."
+   }
+  ]
+ },
+ "bank": {
+  "old_id": 107,
+  "v3": {
+   "sector_id": 616,
+   "name": "Ngân hàng",
+   "constituents": [
+    "ABB",
+    "ACB",
+    "BAB",
+    "BID",
+    "BVB",
+    "CTG",
+    "EIB",
+    "HDB",
+    "KLB",
+    "LPB",
+    "MBB",
+    "MSB",
+    "NAB",
+    "NVB",
+    "OCB",
+    "PCB",
+    "PGB",
+    "SGB",
+    "SHB",
+    "SSB",
+    "STB",
+    "TCB",
+    "TPB",
+    "VAB",
+    "VBB",
+    "VCB",
+    "VIB",
+    "VPB"
+   ]
+  },
+  "overlap": "2026-10-08: vốn hóa 2.859.332 tỷ (v3) vs 2.613.026 tỷ (107) (+9,4%), P/E 8,82 vs 8,44 → không nối",
+  "files": [
+   "data/raw/wi/sector_ratio_daily_616.json (mới)",
+   "data/raw/wi/sector_ratio_daily_107.json (cũ, dừng 2026-10-08)"
+  ]
+ },
+ "notes": [
+  "Dược 222 (cũ): cột market_cap của chuỗi cũ = 0 nên không so được vốn hóa; P/E 2026-10-12: 12,65 (cũ) vs 15,27 (514) → không nối.",
+  "Thép 281 → 607 (vốn hóa khớp −0,0% nhưng P/E 8,06 vs 6,60): nằm trong contract construction; ngành Thép (steel-wi-contract) không có khối định giá ngành Wi.",
+  "Dệt may 252 Sợi tổng hợp: chuỗi cũ rỗng, không có ngành v3 tương ứng riêng (gộp trong 588 Sợi).",
+  "Bảo hiểm: 3 ngành cũ (151 nhân thọ, 285 phi nhân thọ, 154 tái BH) gộp thành 617; BCTC ngành bảo hiểm v3 = sector_fs_ins sector_id 617 (khối fs_v3 trong insurance-wi-data)."
+ ]
+}

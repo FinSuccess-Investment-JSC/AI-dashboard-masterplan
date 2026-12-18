@@ -33,16 +33,16 @@
    "note": "Wi nén chuỗi ngày về cuối tháng. to_time = hôm nay khi gọi lại. Xi măng, đá (bảng 296) là giá tháng của Sở Xây dựng."
   },
   {
-   "block": "sector_ratio_recent",
+   "block": "sector_ratio_v3",
    "tool": "wi_data_sector",
    "input": {
     "action": "get_data",
     "endpoint_name": "sector_ratio_daily",
-    "filters": "{\"sector_id\":\"281,264,260,170,171\"}",
+    "filters": "{\"sector_id\":\"607,608,609\"}",
     "columns": "sector_id,trading_date,pe,pb,market_cap",
     "by_time": "trading_date",
-    "from_time": "2025-01-01",
-    "to_time": "2026-10-10",
+    "from_time": "2025-10-01",
+    "to_time": "2026-12-18",
     "limit": 1000
    },
    "cadence": "daily",
@@ -53,7 +53,30 @@
     "from_time"
    ],
    "pick": "max_to_time",
-   "note": "5 phân ngành × 1000 dòng ≈ 10 tháng gần nhất."
+   "note": "Định giá ngành theo cây v3 (cấp 5): 607 Thép, 608 Xi măng, 609 Đá xây dựng."
+  },
+  {
+   "block": "sector_ratio_v3_b",
+   "tool": "wi_data_sector",
+   "input": {
+    "action": "get_data",
+    "endpoint_name": "sector_ratio_daily",
+    "filters": "{\"sector_id\":\"544,543,545\"}",
+    "columns": "sector_id,trading_date,pe,pb,market_cap",
+    "by_time": "trading_date",
+    "from_time": "2025-10-01",
+    "to_time": "2026-12-18",
+    "limit": 1000
+   },
+   "cadence": "daily",
+   "match_keys": [
+    "action",
+    "endpoint_name",
+    "filters",
+    "from_time"
+   ],
+   "pick": "max_to_time",
+   "note": "Định giá ngành theo cây v3 (cấp 5): 544 Xây dựng cầu đường, 543 Xây dựng thương mại, công nghiệp, 545 Xây dựng hệ thống tiện ích."
   }
  ],
  "indicators": {
@@ -214,5 +237,40 @@
   "260": "Khai thác đá",
   "170": "Xây dựng cầu đường",
   "171": "Xây dựng công trình khác"
- }
+ },
+ "sectors_v3": {
+  "607": "Thép",
+  "608": "Xi măng",
+  "609": "Đá xây dựng",
+  "544": "Xây dựng cầu đường",
+  "543": "Xây dựng thương mại, công nghiệp",
+  "545": "Xây dựng hệ thống tiện ích"
+ },
+ "sector_v3_note": "18/12/2026: Wi chuyển sang cây phân ngành v3 (wi_data_sector endpoint sectors, cấp 3/4/5); sector_id cũ (170,171,260,264,281) trả rỗng từ sau phiên 2026-10-09. Thay bằng sector_id v3 cấp 5 (607,608,609,544,543,545); đối chiếu mã cũ → mới, thành phần và kỳ giao nhau ở data/raw/wi/_sector_v3_map.json. Rổ v3 khác rổ cũ (vốn hóa và P/E cùng phiên lệch, xem map) nên KHÔNG nối hai chuỗi: khối mới tên sector_ratio_v3, khối sector_ratio cũ giữ nguyên (stale); lịch sử v2 đã dựng trước đây lưu ở data/raw/wi/_archive/<ngành>/sector_ratio_v2_legacy.json. Cửa sổ from_time chọn để số mã × số phiên ≤ 1000 dòng (không bị cắt).",
+ "retired_calls": [
+  {
+   "block": "sector_ratio_recent",
+   "tool": "wi_data_sector",
+   "input": {
+    "action": "get_data",
+    "endpoint_name": "sector_ratio_daily",
+    "filters": "{\"sector_id\":\"281,264,260,170,171\"}",
+    "columns": "sector_id,trading_date,pe,pb,market_cap",
+    "by_time": "trading_date",
+    "from_time": "2025-01-01",
+    "to_time": "2026-10-10",
+    "limit": 1000
+   },
+   "cadence": "daily",
+   "match_keys": [
+    "action",
+    "endpoint_name",
+    "filters",
+    "from_time"
+   ],
+   "pick": "max_to_time",
+   "note": "5 phân ngành × 1000 dòng ≈ 10 tháng gần nhất.",
+   "retired": "2026-12-18: sector_id cây cũ, Wi v3 trả rỗng"
+  }
+ ]
 }

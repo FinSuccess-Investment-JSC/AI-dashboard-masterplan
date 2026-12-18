@@ -105,15 +105,17 @@
   {
    "ticker": "PLX",
    "item": "stations",
-   "period": null,
-   "value": null,
+   "period": "01/2026",
+   "value": 2800,
    "unit": "cửa hàng",
-   "extra": {},
-   "url": null,
-   "opened_at": "2026-11-28",
-   "quote": null,
-   "status": "not_found",
-   "note": "Hết ngân sách"
+   "extra": {
+    "qualifier": ">"
+   },
+   "url": "https://nhandan.vn/petrolimex-hanh-trinh-70-nam-cua-mot-thuong-hieu-quoc-gia-post935321.html",
+   "opened_at": "2026-12-18",
+   "quote": "Hiện tại, Petrolimex sở hữu hệ thống hơn 2.800 cửa hàng xăng dầu trên 34 tỉnh, thành phố",
+   "status": "match",
+   "note": "Nhân Dân 06/01/2026; 'hơn 2.800' là mức tối thiểu, chỉ cửa hàng (không gồm đại lý); số 4.790 cửa hàng và đại lý trên Stockbiz không ghi ngày nên không dùng"
   },
   {
    "ticker": "PLC",

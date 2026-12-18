@@ -511,12 +511,12 @@
   },
   {
    "expiration_date": "",
-   "last_verified_at": "2026-11-11",
+   "last_verified_at": "2026-12-18",
    "data_confidence": "High",
    "impact_from": "",
    "policy_id": "coal-ceiling-2026",
-   "short_name": "Khung giá nhiệt điện than 2026",
-   "policy_name": "Khung giá phát điện nhà máy nhiệt điện than năm 2026",
+   "short_name": "Khung giá than DNNN 100% vốn 2026",
+   "policy_name": "Khung giá phát điện năm 2026 đối với nhà máy nhiệt điện than do doanh nghiệp nhà nước nắm giữ 100% vốn điều lệ và sử dụng 100% vốn chủ sở hữu để đầu tư",
    "issuing_authority": "Bộ Công Thương",
    "document_number": "1692/QĐ-BCT",
    "issue_date": "2026-07-07",
@@ -526,10 +526,10 @@
    "applicable_technologies": [
     "coal"
    ],
-   "applicable_assets": "Nhà máy than đàm phán PPA mới",
+   "applicable_assets": "Chỉ nhà máy than do DNNN nắm giữ 100% vốn điều lệ và đầu tư bằng 100% vốn chủ sở hữu (không phải khung chung; khung chung 2026 là QĐ 3244/QĐ-BCT)",
    "previous_regulation": "Khung than 2025: chưa đối chiếu được số trong nguồn đã mở.",
-   "regulatory_change": "Trần 2026: 2.218,95 đ/kWh; suất tiêu hao nhiệt tinh nhà máy chuẩn 2.411,6 kcal/kWh ở mức tải 85%.",
-   "impact_mechanism": "Là trần đàm phán cho nhà máy than mới (Quảng Trạch I, Long Phú 1…). Nhà máy than niêm yết (PPC, QTP, HND) bán điện theo PPA hiện hữu và thị trường.",
+   "regulatory_change": "Trần 2026 cho nhóm nhà máy than DNNN 100% vốn điều lệ, 100% vốn chủ sở hữu: 2.218,95 đ/kWh, chưa VAT; thông số: công suất tinh 1.071,6 MW, suất tiêu hao nhiệt tinh 2.411,6 kcal/kWh ở mức tải 85%, HHV 5.012,61 kcal/kg, giá than 1.962.004 đ/tấn, tỷ giá 26.378 đ/USD. Hiệu lực từ ngày ký.",
+   "impact_mechanism": "Là trần đàm phán cho nhà máy than mới do DNNN đầu tư bằng 100% vốn chủ sở hữu. Nhà máy than niêm yết (PPC, QTP, HND) bán điện theo PPA hiện hữu và thị trường.",
    "channel": "Trần khung giá → giá PPA nhà máy than mới",
    "financial_drivers": [
     "revenue"
@@ -567,9 +567,135 @@
      "kind": "cơ quan nhà nước"
     },
     {
+     "label": "QĐ 1692/QĐ-BCT · PDF scan (đọc 18/12/2026)",
+     "url": "https://moit.gov.vn/upload/2005517/20260708/1_QD-BCT_2026_1692_8e19f.pdf",
+     "kind": "văn bản gốc"
+    },
+    {
      "label": "Tạp chí Công Thương",
      "url": "https://tapchicongthuong.vn/gia-phat-dien-toi-da-cho-nhiet-dien-than-nam-2026-la-2-218-95-dong-kwh-532494.htm",
      "kind": "báo ngành"
+    }
+   ],
+   "radar_change": "Khung riêng cho nhà máy than DNNN 100% vốn, 100% vốn chủ sở hữu: trần 2.218,95 đ/kWh (khác khung chung QĐ 3244: 1.655,19)."
+  },
+  {
+   "policy_id": "coal-general-ceiling-2026",
+   "short_name": "Khung giá than 2026 (chung)",
+   "policy_name": "Khung giá phát điện năm 2026 đối với loại hình nhà máy nhiệt điện than",
+   "issuing_authority": "Bộ Công Thương",
+   "document_number": "3244/QĐ-BCT",
+   "issue_date": "2026-12-04",
+   "effective_date": "2026-12-04",
+   "expiration_date": "",
+   "policy_status": "Effective",
+   "policy_category": "price",
+   "applicable_technologies": [
+    "coal"
+   ],
+   "applicable_assets": "Nhà máy nhiệt điện than đàm phán PPA mới (khung chung; nhóm DNNN 100% vốn áp dụng QĐ 1692, nhà máy dưới 200 MW áp dụng QĐ 2887)",
+   "previous_regulation": "Khung than 2025: chưa đối chiếu được số trong nguồn đã mở.",
+   "regulatory_change": "Khung 2026: 0 – 1.655,19 đ/kWh, chưa VAT. Thông số: công suất tinh 1.309,4 MW; vốn chủ sở hữu/vốn vay 30%/70%; vốn vay ngoại tệ/nội tệ 80%/20%; suất tiêu hao nhiệt tinh 2.214,4 kcal/kWh ở mức tải 85%; HHV 5.012,61 kcal/kg; giá than 1.962.004 đ/tấn; tỷ giá 26.378 đ/USD. Hiệu lực từ ngày ký 04/12/2026.",
+   "radar_change": "Khung than chung 2026: trần 1.655,19 đ/kWh (QĐ 3244, 04/12/2026).",
+   "impact_mechanism": "Là trần đàm phán PPA cho nhà máy than mới nói chung. Nhà máy than niêm yết (PPC, QTP, HND) bán điện theo PPA hiện hữu và thị trường.",
+   "channel": "Trần khung giá → giá PPA nhà máy than mới",
+   "financial_drivers": [
+    "revenue"
+   ],
+   "impact_horizon": "medium",
+   "direction": "Uncertain",
+   "impact_level": "Low",
+   "impact_basis": "Low: không có nhà máy than niêm yết nào được xác nhận đang đàm phán PPA mới theo khung 2026.",
+   "exposed_companies": [
+    {
+     "ticker": "PPC",
+     "type": "none",
+     "note": "PPA hiện hữu"
+    },
+    {
+     "ticker": "QTP",
+     "type": "none",
+     "note": ""
+    },
+    {
+     "ticker": "HND",
+     "type": "none",
+     "note": ""
+    }
+   ],
+   "implementation": "EVN và đơn vị phát điện ký hợp đồng mua bán điện trên cơ sở khung giá này (Điều 2).",
+   "monitoring_indicators": [
+    "Khung than 2027",
+    "Giá than nhập về nhà máy"
+   ],
+   "primary_source_url": "https://www.evn.com.vn/userfile/User/giangtcdl/files/2026/12/QD3244-20261207101629530.pdf",
+   "last_verified_at": "2026-12-18",
+   "data_confidence": "High",
+   "impact_from": "khi dự án ký hợp đồng",
+   "sources": [
+    {
+     "label": "QĐ 3244/QĐ-BCT (PDF EVN đăng 07/12/2026)",
+     "url": "https://www.evn.com.vn/userfile/User/giangtcdl/files/2026/12/QD3244-20261207101629530.pdf",
+     "kind": "văn bản gốc"
+    },
+    {
+     "label": "EVN 07/12/2026 · số, ngày quyết định",
+     "url": "https://www.evn.com.vn/d/vi-VN/news/Phe-duyet-khung-gia-phat-dien-nam-2026-doi-voi-loai-hinh-nha-may-nhiet-dien-than-60-2025-510568",
+     "kind": "doanh nghiệp nhà nước"
+    }
+   ]
+  },
+  {
+   "policy_id": "coal-small-ceiling-2026",
+   "short_name": "Khung giá than <200 MW 2026",
+   "policy_name": "Khung giá phát điện loại hình nhà máy nhiệt điện than công suất dưới 200 MW năm 2026",
+   "issuing_authority": "Bộ Công Thương",
+   "document_number": "2887/QĐ-BCT",
+   "issue_date": "2026-10-30",
+   "effective_date": "2026-10-30",
+   "expiration_date": "",
+   "policy_status": "Effective",
+   "policy_category": "price",
+   "applicable_technologies": [
+    "coal"
+   ],
+   "applicable_assets": "Nhà máy nhiệt điện than công suất dưới 200 MW đàm phán hợp đồng mua bán điện với EVN",
+   "previous_regulation": "Chưa có khung giá riêng cho nhà máy than dưới 200 MW trong dữ liệu trang; phương pháp theo Thông tư 09/2025/TT-BCT (sửa bởi Thông tư 54/2025/TT-BCT).",
+   "regulatory_change": "Khung 2026: 0 – 2.230,51 đ/kWh, chưa VAT. Thông số nhà máy chuẩn: công suất tinh 98.441 kW; suất tiêu hao nhiệt tinh ở mức tải 85% 2.705,41 kCal/kWh; nhiệt trị than (HHV) 3.784 kCal/kg; giá than (gồm vận chuyển, hao hụt, điều hành, giao than) 1.726.715 đ/tấn. Hiệu lực từ ngày ký.",
+   "radar_change": "Khung riêng cho than dưới 200 MW năm 2026: trần 2.230,51 đ/kWh.",
+   "impact_mechanism": "Là trần để EVN và chủ nhà máy than nhỏ (dưới 200 MW) ký hợp đồng mua bán điện. Không áp dụng cho các nhà máy than lớn niêm yết đang theo dõi.",
+   "channel": "Trần khung giá → giá PPA nhà máy than dưới 200 MW",
+   "financial_drivers": [
+    "revenue"
+   ],
+   "impact_horizon": "medium",
+   "direction": "Uncertain",
+   "impact_level": "nq",
+   "impact_basis": "Chưa định lượng được tác động: 18 mã theo dõi không có nhà máy than dưới 200 MW đang đàm phán PPA theo khung này.",
+   "exposed_companies": [],
+   "implementation": "EVN và đơn vị phát điện ký hợp đồng mua bán điện trên cơ sở khung giá này (Điều 2).",
+   "monitoring_indicators": [
+    "Hợp đồng PPA nhà máy than dưới 200 MW ký theo khung 2026"
+   ],
+   "primary_source_url": "https://www.evn.com.vn/userfile/User/giangtcdl/files/2026/11/QD2887-20261103153721583.pdf",
+   "last_verified_at": "2026-12-18",
+   "data_confidence": "High",
+   "impact_from": "khi dự án ký hợp đồng",
+   "sources": [
+    {
+     "label": "QĐ 2887/QĐ-BCT (bản PDF EVN đăng 03/11/2026)",
+     "url": "https://www.evn.com.vn/userfile/User/giangtcdl/files/2026/11/QD2887-20261103153721583.pdf",
+     "kind": "văn bản gốc"
+    },
+    {
+     "label": "EVN 03/11/2026 · số và ngày quyết định",
+     "url": "https://www.evn.com.vn/d/vi-VN/news/Bo-Cong-Thuong-phe-duyet-khung-gia-phat-dien-loai-hinh-nha-may-nhiet-dien-than-cong-suat-duoi-200MW-60-2025-510189",
+     "kind": "doanh nghiệp nhà nước"
+    },
+    {
+     "label": "Vietnamplus 03/11/2026",
+     "url": "https://www.vietnamplus.vn/bo-cong-thuong-phe-duyet-khung-gia-phat-dien-nhiet-dien-than-duoi-200-mw-post1145795.vnp",
+     "kind": "báo chí"
     }
    ]
   },
@@ -1355,8 +1481,8 @@
    ],
    "applicable_assets": "Danh mục nguồn 2029–2030",
    "previous_regulation": "QĐ 768/QĐ-TTg: không thêm nhiệt điện than mới ngoài danh mục đang xây.",
-   "regulatory_change": "Báo cáo hỏa tốc 760/BC-BCT (10/09/2026) đề xuất điều chỉnh theo hai bước, bổ sung khoảng 5.300 MW nhiệt điện than cho 2029–2030; cảnh báo có thể thiếu 13.964 MW công suất cực đại và 61,18 tỷ kWh năm 2030. Thông báo 531/TB-VPCP (17/10/2026) kết luận định hướng. Ngày 01/11/2026 Đảng ủy Chính phủ (Văn bản 1647-CV/VPĐU) đồng ý điều chỉnh theo thủ tục rút gọn (Điều 54 Luật Quy hoạch); ngày 24/11/2026 Bộ Công Thương gửi lấy ý kiến Đề án (Văn bản 10013/BCT-ĐL, hạn 27/11/2026). Dự thảo lần 4 (KB2A): vốn 2026–2030 khoảng 134,9 tỷ USD (nguồn 114,5, lưới truyền tải 20,4). Chưa có quyết định phê duyệt (kiểm 18/12/2026).",
-   "radar_change": "Đã lấy ý kiến Đề án điều chỉnh (10013/BCT-ĐL, 24/11/2026), thủ tục rút gọn; vốn 2026–2030 khoảng 134,9 tỷ USD; chưa phê duyệt.",
+   "regulatory_change": "Báo cáo hỏa tốc 760/BC-BCT (10/09/2026) đề xuất điều chỉnh theo hai bước, bổ sung khoảng 5.300 MW nhiệt điện than cho 2029–2030; cảnh báo có thể thiếu 13.964 MW công suất cực đại và 61,18 tỷ kWh năm 2030. Thông báo 531/TB-VPCP (17/10/2026) kết luận định hướng. Ngày 01/11/2026 Đảng ủy Chính phủ (Văn bản 1647-CV/VPĐU) đồng ý điều chỉnh theo thủ tục rút gọn (Điều 54 Luật Quy hoạch); ngày 24/11/2026 Bộ Công Thương gửi lấy ý kiến Đề án (Văn bản 10013/BCT-ĐL, hạn 27/11/2026). Ngày 28/11/2026 Bộ trưởng Bộ Công Thương ký QĐ 3170/QĐ-BCT thành lập Hội đồng thẩm định điều chỉnh Quy hoạch điện VIII (26 thành viên, Thứ trưởng Trương Thanh Hoài làm Chủ tịch) — bước thẩm định, chưa phải phê duyệt. Dự thảo lần 4 (KB2A): vốn 2026–2030 khoảng 134,9 tỷ USD (nguồn 114,5, lưới truyền tải 20,4). Chưa có quyết định phê duyệt (kiểm 18/12/2026).",
+   "radar_change": "Đã lấy ý kiến Đề án (10013/BCT-ĐL, 24/11/2026) và lập Hội đồng thẩm định (QĐ 3170/QĐ-BCT, 28/11/2026); vốn 2026–2030 khoảng 134,9 tỷ USD; chưa phê duyệt.",
    "impact_mechanism": "Nếu được duyệt, mở lại danh mục nhiệt điện than mới và bổ sung nguồn tái tạo ngắn hạn — tăng nhu cầu EPC, tư vấn; với nhà máy hiện hữu, nguồn mới làm tăng cạnh tranh huy động sau 2029.",
    "channel": "Danh mục dự án → vốn đầu tư → hợp đồng xây lắp; nguồn mới → cạnh tranh huy động",
    "financial_drivers": [
@@ -1389,6 +1515,11 @@
      "label": "Bộ Công Thương 24/11/2026 · Văn bản 10013/BCT-ĐL",
      "url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-lay-y-kien-dieu-chinh-quy-hoach-dien-viii.html",
      "kind": "cơ quan nhà nước"
+    },
+    {
+     "label": "EVN 01/12/2026 · QĐ 3170/QĐ-BCT lập Hội đồng thẩm định",
+     "url": "https://www.evn.com.vn/d/vi-VN/news/Thanh-lap-Hoi-dong-tham-dinh-dieu-chinh-Quy-hoach-dien-VIII-60-2025-510497",
+     "kind": "doanh nghiệp nhà nước"
     },
     {
      "label": "Báo Đấu thầu 02/12/2026 · vốn 134,9 tỷ USD",
@@ -1606,6 +1737,69 @@
      "label": "Hệ thống pháp luật · Điều 53",
      "url": "https://hethongphapluat.com/luat-dien-luc-2024/dieu-53",
      "kind": "văn bản"
+    }
+   ]
+  },
+  {
+   "policy_id": "luat-dien-luc-sua-doi-2026",
+   "short_name": "Luật Điện lực sửa đổi 2026",
+   "policy_name": "Luật sửa đổi, bổ sung một số điều của Luật Điện lực số 44/2026/QH16",
+   "issuing_authority": "Quốc hội",
+   "document_number": "44/2026/QH16",
+   "issue_date": "2026-11-21",
+   "effective_date": "2027-06-01",
+   "expiration_date": "",
+   "policy_status": "Issued",
+   "policy_category": "market",
+   "applicable_technologies": [
+    "coal",
+    "gas",
+    "lng",
+    "hydro",
+    "wind",
+    "solar",
+    "storage",
+    "grid"
+   ],
+   "applicable_assets": "Toàn ngành",
+   "previous_regulation": "Luật Điện lực số 61/2024/QH15 (hiệu lực 01/02/2025), đã sửa bởi Luật 94/2025/QH15, 116/2025/QH15 và 135/2025/QH15; đây là lần sửa thứ tư.",
+   "regulatory_change": "Quốc hội khóa XVI thông qua sáng 21/11/2026 (488/489 đại biểu, 97,8%). Luật gồm 3 điều: Điều 1 có 35 khoản sửa đổi; Điều 3 có 12 khoản chuyển tiếp. Hiệu lực 01/06/2027; riêng khoản 13 và điểm b khoản 35 Điều 1 hiệu lực 01/07/2027. Điểm chính: một số dự án điện thực hiện quy hoạch không phải chấp thuận chủ trương đầu tư mà chuyển sang chấp thuận nhà đầu tư; bên mua điện phải ký hợp đồng theo giá điện và thời hạn trong hồ sơ trúng thầu, không đàm phán lại; định nghĩa giá công suất; mở lưới truyền tải cho phương thức đối tác công tư.",
+   "radar_change": "Thông qua 21/11/2026, hiệu lực 01/06/2027 (một phần từ 01/07/2027).",
+   "impact_mechanism": "Rút ngắn thủ tục đầu tư nguồn, lưới; bảo vệ giá trúng thầu khỏi đàm phán lại; giá công suất làm cơ sở thu hồi chi phí cố định của nhà máy, lưới và lưu trữ. Tác động tài chính đi qua nghị định, thông tư hướng dẫn chưa ban hành.",
+   "channel": "Luật → nghị định, thông tư hướng dẫn → PPA, giá công suất",
+   "financial_drivers": [
+    "revenue",
+    "capex"
+   ],
+   "impact_horizon": "long",
+   "direction": "Uncertain",
+   "impact_level": "nq",
+   "impact_basis": "Chưa định lượng được tác động: chưa có văn bản hướng dẫn và mức giá công suất.",
+   "exposed_companies": [],
+   "implementation": "Chờ nghị định, thông tư hướng dẫn trước 01/06/2027.",
+   "monitoring_indicators": [
+    "Nghị định hướng dẫn giá công suất",
+    "Văn bản hướng dẫn lựa chọn nhà đầu tư dự án điện"
+   ],
+   "primary_source_url": "https://luatvietnam.vn/dien-luc/luat-dien-luc-sua-doi-2026-so-44-2026-qh16-459896-d1.html",
+   "last_verified_at": "2026-12-18",
+   "data_confidence": "High",
+   "impact_from": "01/06/2027",
+   "sources": [
+    {
+     "label": "Luật 44/2026/QH16 · LuatVietnam (bản PDF scan, 10/12/2026)",
+     "url": "https://luatvietnam.vn/dien-luc/luat-dien-luc-sua-doi-2026-so-44-2026-qh16-459896-d1.html",
+     "kind": "văn bản gốc"
+    },
+    {
+     "label": "EVN 21/11/2026 · thông qua, hiệu lực, 7 nhóm thay đổi",
+     "url": "https://www.evn.com.vn/d/vi-VN/news/Luat-Dien-luc-sua-doi-Bay-nhom-thay-doi-lon-tu-quy-hoach-toi-gia-dien-60-12-510392",
+     "kind": "doanh nghiệp nhà nước"
+    },
+    {
+     "label": "Báo Công Thương 11/12/2026 · công bố Lệnh Chủ tịch nước",
+     "url": "https://congthuong.vn/cong-bo-lenh-cua-chu-tich-nuoc-ve-luat-dien-luc-sua-doi-484793.html",
+     "kind": "báo ngành"
     }
    ]
   },
@@ -2344,10 +2538,33 @@
    "label": "Than",
    "region": "Toàn quốc",
    "year": 2026,
+   "ceiling": 1655.19,
+   "decision": "QĐ 3244/QĐ-BCT",
+   "decision_date": "2026-12-04",
+   "url": "https://www.evn.com.vn/userfile/User/giangtcdl/files/2026/12/QD3244-20261207101629530.pdf",
+   "nature": "Trần khung giá phát điện"
+  },
+  {
+   "family": "Nhiệt điện",
+   "label": "Than (DNNN 100% vốn điều lệ, 100% vốn chủ sở hữu)",
+   "region": "Toàn quốc",
+   "year": 2026,
    "ceiling": 2218.95,
    "decision": "QĐ 1692/QĐ-BCT",
    "decision_date": "2026-07-07",
    "url": "https://moit.gov.vn/van-ban-phap-luat/quyet-dinh-phe-duyet-khung-gia-phat-dien-nam-2026-doi-voi-loai-hinh-nha-may-nhiet-dien-than-do-doanh-nghiep-nha-nuoc-nam.html",
+   "nature": "Trần khung giá phát điện",
+   "scope_note": "Khung riêng, không cùng chuỗi với khung than chung"
+  },
+  {
+   "family": "Nhiệt điện",
+   "label": "Than dưới 200 MW",
+   "region": "Toàn quốc",
+   "year": 2026,
+   "ceiling": 2230.51,
+   "decision": "QĐ 2887/QĐ-BCT",
+   "decision_date": "2026-10-30",
+   "url": "https://www.evn.com.vn/userfile/User/giangtcdl/files/2026/11/QD2887-20261103153721583.pdf",
    "nature": "Trần khung giá phát điện"
   },
   {
@@ -2697,7 +2914,7 @@
    "type": "Trần khung giá năm",
    "nature": "Trần đàm phán PPA cho nhà máy mới, ban hành theo năm và loại hình",
    "unit": "đ/kWh, chưa VAT",
-   "latest": "Gió đất liền 2026: 2.187,83 (Bắc); khí 2026: 3.410,64; than 2026: 2.218,95",
+   "latest": "Gió đất liền 2026: 2.187,83 (Bắc); khí 2026: 3.410,64; than 2026 (khung chung, QĐ 3244): 1.655,19 — riêng than DNNN 100% vốn (QĐ 1692): 2.218,95; than dưới 200 MW (QĐ 2887): 2.230,51",
    "applies": "Dự án mới đàm phán PPA",
    "where": "Module 1A",
    "short": "trần, không phải giá giao dịch"
@@ -3184,7 +3401,7 @@
     "item": "Thủ tục",
     "current": "QĐ 768/QĐ-TTg",
     "proposal": "Điều chỉnh rút gọn theo NQ 253, hai bước",
-    "status": "Thông báo 531/TB-VPCP (17/10/2026); chưa phê duyệt"
+    "status": "Thông báo 531/TB-VPCP (17/10/2026); lấy ý kiến 10013/BCT-ĐL (24/11/2026); lập Hội đồng thẩm định QĐ 3170/QĐ-BCT (28/11/2026); chưa phê duyệt"
    }
   ],
   "headline": [

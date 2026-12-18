@@ -125,9 +125,11 @@ def honda_urls():
         for m in range(1, 13):
             if (y, m) >= (today.year, today.month):
                 break
-            if any(re.search(rf'thang-{m}-{y}\b', u) for u in found):
+            if any(re.search(rf'thang-{m}-?{y}\b', u) for u in found):
                 continue
+            # Từ 11/2026 Honda đăng ở mục xe-may, slug dính tháng-năm ("thang-112026").
             for u in (f'https://www.honda.com.vn/tin-tuc/ve-honda/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-{m}-{y}',
+                      f'https://www.honda.com.vn/tin-tuc/xe-may/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-{m}{y}',
                       f'https://vamm.vn/honda-viet-nam-cong-bo-ket-qua-kinh-doanh-thang-{m}-{y}/',
                       f'https://vamm.vn/honda-viet-nam-cong-bo-ket-qua-hoat-dong-kinh-doanh-thang-{m}-{y}/'):
                 try:
@@ -175,11 +177,11 @@ def fetch_honda():
                 rows.append(dict(base, period=per[:4], metric='honda_moto_year', value=num(ns[2]), quote=q))
         else:
             m2 = re.search(r'(DOANH SỐ BÁN XE MÁY\s*:?\s*([\d.]+)\s*xe)', t)
-            mp = re.search(r'thang-(\d{1,2})-(20\d\d)', u)
+            mp = re.search(r'thang-(\d{1,2})-?(20\d\d)', u)
             if m2 and mp:
                 rows.append(dict(base, period=f'{mp.group(2)}-{int(mp.group(1)):02d}', metric='honda_moto_retail', value=num(m2.group(2)), quote=m2.group(1)))
         c = re.search(r'(DOANH SỐ BÁN Ô\s?TÔ\s*:?\s*([\d.]+)\s*xe)', t)
-        mp = re.search(r'thang-(\d{1,2})-(20\d\d)', u)
+        mp = re.search(r'thang-(\d{1,2})-?(20\d\d)', u)
         if c and mp:
             rows.append(dict(base, period=f'{mp.group(2)}-{int(mp.group(1)):02d}', metric='honda_auto_retail', value=num(c.group(2)), quote=c.group(1)))
         time.sleep(0.4)

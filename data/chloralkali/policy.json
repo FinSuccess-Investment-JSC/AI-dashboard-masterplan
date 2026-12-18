@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-02",
+ "as_of": "2026-12-18",
  "note": "Nguồn duy nhất cho Xút – Clo › Bức tranh ngành › 04 Chính sách (Xut-clo/app/xc-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_chloralkali_policy.py",
  "groups": [
   {
@@ -304,6 +304,10 @@
    "explain": "Hạn ngạch thuế quan là lượng nhập khẩu được hưởng thuế suất thấp; phần vượt chịu thuế suất ngoài hạn ngạch. Lượng hằng năm do thông tư của Bộ Công Thương công bố.",
    "legal": [
     [
+     "2027",
+     "Chưa ban hành. Bộ Công Thương lấy ý kiến dự thảo thông tư hạn ngạch năm 2027 (CV 10635/BCT-XNK, 08/12/2026) chỉ cho trứng gia cầm, không nêu muối; chưa thấy dự thảo riêng cho muối (kiểm 18/12/2026)"
+    ],
+    [
      "2026",
      "Thông tư 03/2026/TT-BCT (26/01/2026), hiệu lực 15/3–31/12/2026"
     ],
@@ -325,6 +329,11 @@
      "label": "Thông tư 03/2026/TT-BCT, LuatVietnam",
      "url": "https://english.luatvietnam.vn/circular-no-03-2026-tt-bct-dated-january-26-2026-of-the-ministry-of-industry-and-trade-providing-the-import-tariff-rate-quotas-for-salt-and-birds-e-425073-doc1.html",
      "date": "2026-11-26"
+    },
+    {
+     "label": "Bộ Công Thương: dự thảo thông tư hạn ngạch thuế quan trứng gia cầm năm 2027 (09/12/2026)",
+     "url": "https://moit.gov.vn/du-thao-van-ban/du-thao-thong-tu-quy-dinh-ve-han-ngach-thue-quan-nhap-khau-mat-hang-trung-gia-cam-nam-2027.html",
+     "date": "2026-12-18"
     }
    ]
   },
@@ -527,6 +536,10 @@
     [
      "Mốc thuế",
      "5% đến hết 2025; 10% từ 01/01/2026; 15% từ 01/01/2027"
+    ],
+    [
+     "Kiểm 18/12/2026",
+     "NĐ 201/2026/NĐ-CP (ký 08/6/2026, hiệu lực 23/7/2026) chỉ sửa nhóm 25.29 và 81.06, không sửa phốt pho vàng; mốc 15% từ 01/01/2027 giữ nguyên theo NĐ 199/2025"
     ]
    ],
    "sources": [
@@ -539,6 +552,11 @@
      "label": "DGC: Báo cáo thường niên 2024, 2025 (qua WiData)",
      "url": "https://mcp.widata.vn/nguon/AcTaBZcvFvoJdjEg7ml0SQ",
      "date": "2026-12-02"
+    },
+    {
+     "label": "Chính phủ: Nghị định 201/2026/NĐ-CP (văn bản gốc)",
+     "url": "https://vanban.chinhphu.vn/?docid=218369&pageid=27160",
+     "date": "2026-12-18"
     }
    ]
   },

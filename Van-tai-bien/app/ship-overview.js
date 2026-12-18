@@ -139,7 +139,7 @@ function drivers() {
       {n: 'VLSFO'},
       {n: 'HSFO', get: () => ser(COM().fuel_oil_cn, 24, 'd', 0, 'SHFE')(), go: '#vt-q-fuel'},
       {n: 'Giá tàu mới', get: () => ser(FE().nb_vlcc, 30, 'd', 0, 'VLCC · Fearnleys')(), go: '#vt-q-shipprice'},
-      {n: 'Giá tàu cũ', get: () => ser(FE().sh5_mr, 30, 'd', 0, 'MR 5 tuổi · Fearnleys')(), go: '#vt-q-mrprice'},
+      {n: 'Giá tàu cũ', get: () => ser(FE().sh5_mr, 30, 'd', 0, 'MR 5 tuổi · Fearnleys · chuỗi dừng 23/10/2026 (PDF không có giá MR cũ)')(), go: '#vt-q-mrprice'},
       {n: 'Lãi suất, USD'}]},
   ];
   const row = (it, c) => {

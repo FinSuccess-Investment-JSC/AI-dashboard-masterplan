@@ -184,6 +184,23 @@ def main():
         d = load(MAN / f'{name}.json')
         if d:
             out[name.replace('-', '_')] = d
+    # Xuất khẩu theo thị trường (bảng Bộ Công Thương, số Hải quan). Tách khỏi chuỗi exp_q/exp_v; dòng Tổng không cộng vào cơ cấu.
+    em = load(MAN / 'export-markets.json')
+    if em:
+        tot = next(r for r in em['rows'] if r['kind'] == 'total')
+        parts = [r for r in em['rows'] if r['kind'] != 'total']
+        gap = {k: tot[k] - sum(r[k] for r in parts) for k in ('m_q_t', 'm_v_kusd', 'ytd_q_t', 'ytd_v_kusd')}
+        chk['export_markets_sum_gap'] = gap  # chênh làm tròn của nguồn, giữ nguyên, không gán cho thị trường nào
+        cm = (load(RAW / 'customs-monthly.json') or {}).get('series', {})
+        cq, cv = cm.get('exp_rubber_q', {}), cm.get('exp_rubber', {})  # tấn; triệu USD (bot Hải quan)
+        p, y = em['period'], em['period'][:4]
+        ytd = [m for m in cq if m[:4] == y and m <= p]
+        chk['export_markets_vs_customs'] = {'period': p, 'month_q_t': [tot['m_q_t'], cq.get(p)],
+                                            'month_v_kusd': [tot['m_v_kusd'], round(cv[p] * 1000) if p in cv else None],
+                                            'ytd_q_t': [tot['ytd_q_t'], round(sum(cq[m] for m in ytd))],
+                                            'ytd_v_kusd': [tot['ytd_v_kusd'], round(sum(cv.get(m, 0) for m in ytd) * 1000)],
+                                            'note': 'bảng BCT 11T dùng số Hải quan cộng dồn bản mới; tổng các tháng của bot (lẫn sơ bộ/chính thức) lệch nhẹ, giữ cả hai'}
+        out['export_markets'] = {k: em[k] for k in ('source', 'period', 'ytd_period', 'units', 'rows')}
     # Bản cho trang: bỏ ghi chú dài (giữ đầy đủ trong data/rubber/*.json); giữ source_url từng số.
     def slim(x):
         if isinstance(x, dict):

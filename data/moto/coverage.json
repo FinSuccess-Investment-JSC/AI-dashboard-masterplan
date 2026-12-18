@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-18T08:03:40",
+ "built_at": "2026-12-18T13:55:32",
  "checks": [
   {
    "k": "2021",
@@ -108,10 +108,10 @@
  ],
  "counts": {
   "vamm_q": 36,
-  "honda_m": 102,
+  "honda_m": 103,
   "honda_m_from_cum": 6,
-  "honda_exp": 37,
-  "honda_auto": 34,
+  "honda_exp": 44,
+  "honda_auto": 46,
   "vinfast_global_q": 13,
   "vinfast_vn": 2,
   "prod_m": 106,

@@ -273,6 +273,13 @@
    "title": "Anh khởi xướng điều tra chống bán phá giá một số sản phẩm thép mạ từ Việt Nam",
    "url": "https://www.vietnamplus.vn/anh-khoi-xuong-dieu-tra-chong-ban-pha-gia-mot-so-san-pham-thep-ma-tu-viet-nam-post1153023.vnp",
    "published_at": "2026-12-07"
+  },
+  {
+   "id": "a40",
+   "source_name": "Cục Phòng vệ thương mại (Bộ Công Thương)",
+   "title": "Thái Lan khởi xướng rà soát cuối kỳ thuế chống bán phá giá (CBPG) đối với sản phẩm thép cán nóng dạng cuộn và không cuộn có xuất xứ từ Việt Nam và Ai Cập",
+   "url": "https://trav.gov.vn/default.aspx?page=news-detail&do=detail&id=fe6b5b95-12ce-40d9-b95e-45d2e99921c3",
+   "published_at": "2026-12-14"
   }
  ],
  "events": [
@@ -1464,6 +1471,36 @@
     "a39"
    ],
    "impact": "Biến số liên quan: lượng tôn mạ xuất sang Anh và kết luận sơ bộ của TRA."
+  },
+  {
+   "id": "ev42",
+   "title": "Thái Lan rà soát cuối kỳ thuế chống bán phá giá thép cán nóng Việt Nam (AD1046)",
+   "summary": "Cục Ngoại thương Thái Lan (DFT) khởi xướng rà soát cuối kỳ (thông báo ngày 30/11/2026) lệnh thuế chống bán phá giá thép cán nóng dạng cuộn và không cuộn xuất xứ Việt Nam và Ai Cập, 21 mã HS (7208, 7211, 7225, 7226). Lệnh áp từ 01/12/2021, hết hạn 30/11/2026; mức thuế với Việt Nam 24,38–42,34%. Trong thời gian rà soát DFT thu tiền bảo đảm theo mức thuế hiện hành từ 01/12/2026, tối đa 1 năm hoặc đến khi có kết quả; hạn nộp bản trả lời câu hỏi 16:30 ngày 08/01/2027 (giờ Bangkok).",
+   "new_information": "Thuế 24,38–42,34% với HRC Việt Nam vào Thái Lan không hết hạn ngày 30/11/2026 mà tiếp tục thu (dưới dạng bảo đảm) trong lúc rà soát.",
+   "key_figures": [
+    "Vụ AD1046",
+    "Thuế 24,38–42,34%",
+    "21 mã HS",
+    "Hạn trả lời 08/01/2027"
+   ],
+   "companies": [
+    "HPG"
+   ],
+   "segments": [
+    "HRC",
+    "Thương mại thép"
+   ],
+   "category": "defense",
+   "topic_ids": [
+    "rao-can-xuat-khau",
+    "hrc-dung-quat"
+   ],
+   "importance": 2,
+   "event_date": "2026-11-30",
+   "article_ids": [
+    "a40"
+   ],
+   "impact": "Biến số liên quan: lượng HRC Việt Nam xuất sang Thái Lan và kết luận rà soát cuối kỳ (gia hạn thêm 5 năm hay chấm dứt)."
   }
  ],
  "topics": [
@@ -1491,7 +1528,7 @@
    "id": "rao-can-xuat-khau",
    "title": "Rào cản EU, Mỹ, Canada",
    "background": "EU áp hạn ngạch khoảng 18,35 triệu tấn/năm từ 1/7/2026, vượt hạn ngạch chịu thuế 50%; phần của Việt Nam khoảng 1,6 triệu tấn, trong đó thép mạ khoảng 470.000 tấn. Từ 17/11/2026 EU còn áp thuế chống bán phá giá 16% với thép cán nguội Việt Nam. Xuất khẩu sang EU 6 tháng giảm 14,2% trong khi sang Mỹ tăng 35,1%; 9 tháng tổng xuất khẩu đạt 8,89 triệu tấn (+12,6%). Tin tích cực: Australia chấm dứt điều tra tôn mạ kẽm (19/6/2026) và Mỹ kết luận sơ bộ (24/11/2026) không có lẩn tránh thuế với thép chống ăn mòn gia công tại Indonesia từ thép cán nguội Việt Nam. Mexico chốt thuế chống bán phá giá tôn mạ Việt Nam từ 28/11/2026: 97–224 USD/tấn (Hòa Phát 0,1576, Hoa Sen 0,2241, Nam Kim 0,1694, Tôn Đông Á 0,0972 USD/kg), cao hơn mức 6,4–10,84% năm 2023. Anh khởi xướng điều tra chống bán phá giá thép mạ Việt Nam ngày 2/12/2026 (AD0098, 67 mã hàng).",
-   "next_check": "Theo dõi: kết luận cuối cùng của Mỹ về vụ chống lẩn tránh qua Indonesia, tốc độ dùng hạn ngạch EU của Việt Nam, lượng xuất khẩu sang EU tháng 11–12 sau thuế 16%; chưa tìm được bài có ngày đăng về biện pháp hạn ngạch thép của Canada để cập nhật. Phân tích 28/11/2026. Thêm: tác động thuế Mexico lên xuất khẩu tôn mạ quý 4–quý 1/2027 của Hoa Sen, Nam Kim, Hòa Phát. Cập nhật 11/12/2026. Thêm (18/12): kết luận sơ bộ vụ Anh AD0098.",
+   "next_check": "Theo dõi: kết luận cuối cùng của Mỹ về vụ chống lẩn tránh qua Indonesia, tốc độ dùng hạn ngạch EU của Việt Nam, lượng xuất khẩu sang EU tháng 11–12 sau thuế 16%; chưa tìm được bài có ngày đăng về biện pháp hạn ngạch thép của Canada để cập nhật. Phân tích 28/11/2026. Thêm: tác động thuế Mexico lên xuất khẩu tôn mạ quý 4–quý 1/2027 của Hoa Sen, Nam Kim, Hòa Phát. Cập nhật 11/12/2026. Thêm (18/12): kết luận sơ bộ vụ Anh AD0098. Thêm (18/12): kết quả rà soát cuối kỳ thuế CBPG HRC của Thái Lan (AD1046, hạn trả lời câu hỏi 08/01/2027).",
    "related_data": [
     "Bức tranh ngành › Tôn mạ & ống",
     "?sub=coat#mt2"

@@ -266,6 +266,13 @@
    "title": "ANRPC releases Monthly NR Statistical Report, October 2026",
    "url": "https://www.anrpc.org/newsla/anrpc-releases-monthly-nr-statistical-report-october-2026",
    "published_at": "2026-11-27"
+  },
+  {
+   "id": "a39",
+   "source_name": "Bộ Công Thương",
+   "title": "Bản tin thị trường nông, lâm, thủy sản số ra ngày 11/12/2026 (Thị trường cao su, tr. 8–10)",
+   "url": "https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_11_12_2026_cf199.pdf",
+   "published_at": "2026-12-11"
   }
  ],
  "events": [
@@ -1582,6 +1589,34 @@
     "a38"
    ],
    "impact": "Biến số liên quan: cân đối cung – cầu toàn cầu và mặt bằng giá 2027."
+  },
+  {
+   "id": "ev50",
+   "title": "Xuất khẩu cao su 11 tháng 2026: 1,384 triệu tấn (-17,1%), 2,906 tỷ USD (-0,6%); tháng 11 lượng -20,9%, trị giá +11,6%; Trung Quốc còn 57,5% lượng",
+   "summary": "Bảng 15 thị trường của Bộ Công Thương (bản tin NLTS 11/12/2026, tính từ số liệu Cục Hải quan, tháng 11 sơ bộ): tháng 11/2026 xuất 149.763 tấn, 359,53 triệu USD (+1,9% và +3,2% so tháng 10; -20,9% và +11,6% so cùng kỳ). 11 tháng 1.384.094 tấn, 2.906,24 triệu USD. Trung Quốc tháng 11 81.217 tấn (-46,5%), 11 tháng 796.447 tấn (-35%), 1.682,99 triệu USD (-20,9%). Ấn Độ 11 tháng 107.355 tấn (+51,7%), In-đô-nê-xi-a 97.410 tấn (+123%), Ma-lai-xi-a 74.868 tấn (+63,1%).",
+   "new_information": "Lần đầu có số 11 tháng theo thị trường (trước đó chỉ có 10 tháng qua bài báo). Giá bình quân tháng 11 (tự tính = trị giá ÷ lượng) 2.401 USD/tấn; tháng 11 là tháng thứ 9 liên tiếp lượng sang Trung Quốc giảm so cùng kỳ. Pa-ki-xtan (686 tấn) là thị trường thứ 15 ở trang 10; thị trường khác 7.674 tấn.",
+   "key_figures": [
+    "11T/2026: 1.384.094 tấn (-17,1%), 2.906,24 triệu USD (-0,6%)",
+    "T11/2026: 149.763 tấn (-20,9%), 359,53 triệu USD (+11,6%)",
+    "Trung Quốc 11T: 796.447 tấn (-35%), 1.682,99 triệu USD (-20,9%)",
+    "Ấn Độ 11T: 107.355 tấn (+51,7%); In-đô-nê-xi-a 97.410 tấn (+123%)"
+   ],
+   "companies": [],
+   "segments": [
+    "Xuất khẩu",
+    "Trung Quốc",
+    "Ấn Độ"
+   ],
+   "category": "trade",
+   "topic_ids": [
+    "export"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-11",
+   "article_ids": [
+    "a39"
+   ],
+   "impact": "Biến số liên quan: lượng và giá xuất khẩu bình quân (chuỗi Hải quan exp_q/exp_v tháng 11 trùng số, chỉ bổ sung xuất xứ), tỷ trọng Trung Quốc, dịch chuyển sang Ấn Độ, In-đô-nê-xi-a, Ma-lai-xi-a. Bảng đầy đủ: data/rubber/export-markets.json."
   }
  ],
  "topics": [
@@ -1608,8 +1643,8 @@
   {
    "id": "export",
    "title": "Xuất khẩu cao su Việt Nam",
-   "background": "9 tháng 2026 xuất 1,08 triệu tấn (-15,8%), 2,19 tỷ USD (-3,7%), giá bình quân 2.022 USD/tấn (+14,4%). Kim ngạch 10 tháng đạt 2,54 tỷ USD (-2,5%). Xuất sang Trung Quốc 9 tháng giảm 31,3% còn 635,77 nghìn tấn, trong khi Ấn Độ, Malaysia, Indonesia tăng mạnh. Tháng 9 là tháng thứ sáu liên tiếp lượng xuất khẩu giảm so cùng kỳ. Forest Trends: 10 tháng xuất 1,2 triệu tấn (-16,6%), giá bình quân 2.063 USD/tấn (+17,3%); Trung Quốc 715,2 nghìn tấn (-33,4%), 58,3% kim ngạch; Ấn Độ +43,3%, Indonesia +119,3%.",
-   "next_check": "Theo dõi: số liệu Hải quan tháng 10–11/2026 (lượng, giá, thị trường), tỷ trọng Trung Quốc, xuất sang EU trước mốc EUDR.",
+   "background": "9 tháng 2026 xuất 1,08 triệu tấn (-15,8%), 2,19 tỷ USD (-3,7%), giá bình quân 2.022 USD/tấn (+14,4%). Kim ngạch 10 tháng đạt 2,54 tỷ USD (-2,5%). Xuất sang Trung Quốc 9 tháng giảm 31,3% còn 635,77 nghìn tấn, trong khi Ấn Độ, Malaysia, Indonesia tăng mạnh. Tháng 9 là tháng thứ sáu liên tiếp lượng xuất khẩu giảm so cùng kỳ. Forest Trends: 10 tháng xuất 1,2 triệu tấn (-16,6%), giá bình quân 2.063 USD/tấn (+17,3%); Trung Quốc 715,2 nghìn tấn (-33,4%), 58,3% kim ngạch; Ấn Độ +43,3%, Indonesia +119,3%. Bộ Công Thương (bản tin NLTS 11/12/2026, số Hải quan): 11 tháng 2026 xuất 1.384.094 tấn (-17,1%), 2.906,24 triệu USD (-0,6%); tháng 11 149.763 tấn (-20,9%), 359,53 triệu USD (+11,6%). Trung Quốc 11 tháng 796.447 tấn (-35%), chiếm 57,5% lượng và 57,9% trị giá; Ấn Độ 107.355 tấn (+51,7%), In-đô-nê-xi-a 97.410 tấn (+123%), Ma-lai-xi-a 74.868 tấn (+63,1%).",
+   "next_check": "Theo dõi: số Hải quan tháng 12 và cả năm 2026 (sơ bộ đầu tháng 1/2027), bản tin NLTS tiếp theo của Bộ Công Thương, tỷ trọng Trung Quốc, xuất sang EU trước mốc EUDR 30/12/2026. Cập nhật 18/12/2026.",
    "related_data": [
     "Bức tranh ngành › 02 Xuất khẩu Việt Nam",
     "?sub=export#mt2"

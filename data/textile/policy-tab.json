@@ -443,7 +443,7 @@
      "sub": "% biên độ phá giá",
      "rows": [
       {
-       "label": "Brazil – xơ staple (cáo buộc)",
+       "label": "Brazil – xơ staple (biên độ cáo buộc khi khởi xướng 2024)",
        "value": 39.3,
        "text": "39,3%",
        "color": "plum"
@@ -455,7 +455,7 @@
        "color": "plum"
       }
      ],
-     "source": "Trench Rossi (Brazil, khởi xướng 21/3/2024); Bộ Công Thương 29/10/2021 (Mỹ, kết luận cuối DOC)"
+     "source": "Trench Rossi (Brazil, khởi xướng 21/3/2024; thuế chính thức theo Nghị quyết GECEX 778/2025 tính bằng USD/tấn nên không vẽ trên trục %); Bộ Công Thương 29/10/2021 (Mỹ, kết luận cuối DOC)"
     }
    ],
    "impacts": [
@@ -472,7 +472,7 @@
     {
      "dir": "down",
      "who": "Xuất khẩu sợi Việt Nam",
-     "text": "Bị điều tra tại Mỹ (sợi dún) và Brazil (xơ staple); Ấn Độ đã có kết luận cuối vụ sợi đàn hồi."
+     "text": "Chịu thuế CBPG tại Mỹ (sợi dún, từ 2021) và Brazil (xơ staple, 297,95 USD/tấn từ 9/2025); Ấn Độ đã có kết luận cuối vụ sợi đàn hồi."
     }
    ],
    "channels": [
@@ -506,7 +506,7 @@
     ],
     [
      "Brazil – xơ staple polyester",
-     "Khởi xướng 21/3/2024; biên độ cáo buộc 385,25 USD/tấn (39,3%)"
+     "Khởi xướng 21/3/2024 (biên độ cáo buộc 385,25 USD/tấn, 39,3%); Nghị quyết GECEX 778 ngày 28/8/2025 (DOU 1/9/2025) áp thuế chính thức tối đa 5 năm, Việt Nam 297,95 USD/tấn (tạm thời trước đó 308,58 USD/tấn), Vietnam New Century Polyester Fibre được loại trừ; HS NCM 5503.20.90"
     ]
    ],
    "sources": [
@@ -521,6 +521,10 @@
     {
      "label": "Haiphong News – Mỹ kết luận sơ bộ PTY",
      "url": "https://haiphongnews.gov.vn/foreign-activities/us-gives-preliminary-conclusions-on-anti-dumping-of-local-pty-products-ct290.html"
+    },
+    {
+     "label": "Nghị quyết GECEX 778/2025 – Brazil thuế CBPG chính thức xơ staple polyester",
+     "url": "https://www.normasbrasil.com.br/norma/resolucao-778-2025_482865.html"
     },
     {
      "label": "Trench Rossi – Brazil PSF",
@@ -656,6 +660,10 @@
      "Hiệu lực 1/7/2025; phạt chậm đóng 0,03%/ngày"
     ],
     [
+     "Luật 53/2026/QH16 sửa đổi Luật BHXH",
+     "Quốc hội thông qua 21/11/2026, hiệu lực 1/3/2027 (Điều 2 khoản 1); sửa đối tượng tham gia, thủ tục hồ sơ hưởng chế độ, sổ BHXH điện tử"
+    ],
+    [
      "Luật Thuế TNDN 67/2025/QH15",
      "Hiệu lực 1/10/2025; thuế suất phổ thông 20%"
     ]
@@ -684,6 +692,14 @@
     {
      "label": "Nhân Dân 03/11/2026 – NĐ 399/2026/NĐ-CP lương tối thiểu từ 1/1/2027",
      "url": "https://nhandan.vn/tang-muc-luong-toi-thieu-vung-tu-ngay-112027-post999945.html"
+    },
+    {
+     "label": "Văn bản gốc NĐ 399/2026/NĐ-CP (PDF ký số, cổng Chính phủ, 4 trang; Điều 3 mức vùng, Điều 5 hiệu lực 01/01/2027)",
+     "url": "https://xdcs.cdnchinhphu.vn/446259493575335936/2026/11/3/399-2026-nd-cp-02112026-6-signed-17936943233711295080721.pdf"
+    },
+    {
+     "label": "Văn bản gốc Luật 53/2026/QH16 (bản quét có chữ ký, 10 trang; tr.9 Điều 2 hiệu lực 01/3/2027, tr.10 thông qua 21/11/2026)",
+     "url": "https://baohiemxahoidientu.vn/van-ban/chi-tiet/luat-so-53-2026-qh16-cua-quoc-hoi-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-bao-hiem-xa-hoi"
     }
    ]
   },

@@ -33,16 +33,16 @@
    "note": "Wi nén chuỗi ngày về cuối tháng. to_time = hôm nay khi gọi lại. Wi không có SCFI, TCE, giá thuê tàu."
   },
   {
-   "block": "sector_ratio_recent",
+   "block": "sector_ratio_v3",
    "tool": "wi_data_sector",
    "input": {
     "action": "get_data",
     "endpoint_name": "sector_ratio_daily",
-    "filters": "{\"sector_id\":\"185,309\"}",
+    "filters": "{\"sector_id\":\"527,534\"}",
     "columns": "sector_id,trading_date,pe,pb,market_cap",
     "by_time": "trading_date",
-    "from_time": "2025-01-01",
-    "to_time": "2026-10-10",
+    "from_time": "2025-02-01",
+    "to_time": "2026-12-18",
     "limit": 1000
    },
    "cadence": "daily",
@@ -52,7 +52,8 @@
     "filters",
     "from_time"
    ],
-   "pick": "max_to_time"
+   "pick": "max_to_time",
+   "note": "Định giá ngành theo cây v3 (cấp 5): 527 Vận tải biển, 534 Cảng biển."
   },
   {
    "block": "commodity_fearnleys",
@@ -71,7 +72,7 @@
     "from_time"
    ],
    "pick": "max_to_time",
-   "note": "Fearnleys (Wi bảng 362): TC 1 năm tanker VLCC/Suezmax/Aframax và hàng rời Capesize/Panamax/Supramax/Handysize; giá tàu cũ 5/10 tuổi VLCC/Suezmax/Aframax/MR; giá đóng mới VLCC, product tanker; VLCC sẵn sàng MEG 30 ngày; VLCC fixtures tuần trước. Chuỗi tuần, Wi nén về tháng khi gọi từ 2024 (limit 200). to_time = hôm nay khi gọi lại. Thêm 05/11/2026."
+   "note": "Fearnleys (Wi bảng 362): TC 1 năm tanker VLCC/Suezmax/Aframax và hàng rời Capesize/Panamax/Supramax/Handysize; giá tàu cũ 5/10 tuổi VLCC/Suezmax/Aframax/MR; giá đóng mới VLCC, product tanker; VLCC sẵn sàng MEG 30 ngày; VLCC fixtures tuần trước. Chuỗi tuần, Wi nén về tháng khi gọi từ 2024 (limit 200). to_time = hôm nay khi gọi lại. Thêm 05/11/2026. 18/12/2026: Wi đã gỡ bảng 362 (404), chuỗi Wi dừng 23/10/2026; giữ call và khối archive trong shipping-wi-data.json (stale). 17/19 chuỗi nối bằng Fearnleys Weekly Report PDF (fetch_shipping_daily.py → build_sector_public.fearnleys_pdf; tuần 43 khớp Wi đủ 17 chuỗi); sh5_mr, sh10_mr không có trong PDF nên dừng 23/10."
   }
  ],
  "indicators": {
@@ -265,5 +266,35 @@
  "sectors": {
   "185": "Vận tải hàng hóa đường thủy",
   "309": "Cảng và dịch vụ hàng hải"
- }
+ },
+ "sectors_v3": {
+  "527": "Vận tải biển",
+  "534": "Cảng biển"
+ },
+ "sector_v3_note": "18/12/2026: Wi chuyển sang cây phân ngành v3 (wi_data_sector endpoint sectors, cấp 3/4/5); sector_id cũ (185,309) trả rỗng từ sau phiên 2026-10-09. Thay bằng sector_id v3 cấp 5 (527,534); đối chiếu mã cũ → mới, thành phần và kỳ giao nhau ở data/raw/wi/_sector_v3_map.json. Rổ v3 khác rổ cũ (vốn hóa và P/E cùng phiên lệch, xem map) nên KHÔNG nối hai chuỗi: khối mới tên sector_ratio_v3, khối sector_ratio cũ giữ nguyên (stale); lịch sử v2 đã dựng trước đây lưu ở data/raw/wi/_archive/<ngành>/sector_ratio_v2_legacy.json. Cửa sổ from_time chọn để số mã × số phiên ≤ 1000 dòng (không bị cắt).",
+ "retired_calls": [
+  {
+   "block": "sector_ratio_recent",
+   "tool": "wi_data_sector",
+   "input": {
+    "action": "get_data",
+    "endpoint_name": "sector_ratio_daily",
+    "filters": "{\"sector_id\":\"185,309\"}",
+    "columns": "sector_id,trading_date,pe,pb,market_cap",
+    "by_time": "trading_date",
+    "from_time": "2025-01-01",
+    "to_time": "2026-10-10",
+    "limit": 1000
+   },
+   "cadence": "daily",
+   "match_keys": [
+    "action",
+    "endpoint_name",
+    "filters",
+    "from_time"
+   ],
+   "pick": "max_to_time",
+   "retired": "2026-12-18: sector_id cây cũ, Wi v3 trả rỗng"
+  }
+ ]
 }

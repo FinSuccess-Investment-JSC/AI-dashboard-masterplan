@@ -34,16 +34,16 @@
    "note": "264644, 264638 (tôm không phân cỡ) đứng yên nhiều tháng, không vẽ; dùng 74379. to_time = hôm nay khi gọi lại."
   },
   {
-   "block": "sector_ratio_recent",
+   "block": "sector_ratio_v3",
    "tool": "wi_data_sector",
    "input": {
     "action": "get_data",
     "endpoint_name": "sector_ratio_daily",
-    "filters": "{\"sector_id\":\"238,235\"}",
+    "filters": "{\"sector_id\":\"577,582\"}",
     "columns": "sector_id,trading_date,pe,pb,market_cap",
     "by_time": "trading_date",
-    "from_time": "2025-01-01",
-    "to_time": "2026-10-09",
+    "from_time": "2025-02-01",
+    "to_time": "2026-12-18",
     "limit": 1000
    },
    "cadence": "daily",
@@ -53,7 +53,8 @@
     "filters",
     "from_time"
    ],
-   "pick": "max_to_time"
+   "pick": "max_to_time",
+   "note": "Định giá ngành theo cây v3 (cấp 5): 577 Thuỷ sản, 582 Thức ăn chăn nuôi."
   },
   {
    "block": "us_eu_imports_vn",
@@ -193,5 +194,35 @@
  "sectors": {
   "238": "Nuôi trồng và chế biến thủy sản",
   "235": "Thức ăn chăn nuôi"
- }
+ },
+ "sectors_v3": {
+  "577": "Thuỷ sản",
+  "582": "Thức ăn chăn nuôi"
+ },
+ "sector_v3_note": "18/12/2026: Wi chuyển sang cây phân ngành v3 (wi_data_sector endpoint sectors, cấp 3/4/5); sector_id cũ (235,238) trả rỗng từ sau phiên 2026-10-09. Thay bằng sector_id v3 cấp 5 (577,582); đối chiếu mã cũ → mới, thành phần và kỳ giao nhau ở data/raw/wi/_sector_v3_map.json. Rổ v3 khác rổ cũ (vốn hóa và P/E cùng phiên lệch, xem map) nên KHÔNG nối hai chuỗi: khối mới tên sector_ratio_v3, khối sector_ratio cũ giữ nguyên (stale); lịch sử v2 đã dựng trước đây lưu ở data/raw/wi/_archive/<ngành>/sector_ratio_v2_legacy.json. Cửa sổ from_time chọn để số mã × số phiên ≤ 1000 dòng (không bị cắt).",
+ "retired_calls": [
+  {
+   "block": "sector_ratio_recent",
+   "tool": "wi_data_sector",
+   "input": {
+    "action": "get_data",
+    "endpoint_name": "sector_ratio_daily",
+    "filters": "{\"sector_id\":\"238,235\"}",
+    "columns": "sector_id,trading_date,pe,pb,market_cap",
+    "by_time": "trading_date",
+    "from_time": "2025-01-01",
+    "to_time": "2026-10-09",
+    "limit": 1000
+   },
+   "cadence": "daily",
+   "match_keys": [
+    "action",
+    "endpoint_name",
+    "filters",
+    "from_time"
+   ],
+   "pick": "max_to_time",
+   "retired": "2026-12-18: sector_id cây cũ, Wi v3 trả rỗng"
+  }
+ ]
 }

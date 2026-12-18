@@ -14,17 +14,17 @@
    "cadence": "monthly"
   },
   {
-   "block": "sector_fs_recent",
+   "block": "sector_fs_v3",
    "tool": "wi_data_sector",
    "input": {
     "action": "get_data",
     "endpoint_name": "sector_fs_ins",
-    "filters": "{\"sector_id\":\"151,285,154\",\"period_type\":\"q\"}",
+    "filters": "{\"sector_id\":\"617\",\"period_type\":\"q\"}",
     "columns": "sector_id,period_year,period_quarter,is01_1,is03,is15,is23,is25",
     "limit": 200
    },
    "cadence": "quarterly",
-   "note": "BCTC tổng hợp toàn ngành theo phân ngành GICS (chỉ doanh nghiệp niêm yết). is01_1 phí BH gốc, is03 DT phí thuần, is15 tổng chi bồi thường và trả tiền BH (số âm), is23 DT tài chính, is25 LN hoạt động tài chính."
+   "note": "Cây v3: BCTC tổng hợp toàn ngành Bảo hiểm (617, V3_N5_112, cấp 5) theo quý, gộp nhân thọ + phi nhân thọ + tái BH (cây v3 không tách). Cùng mã cột như khối cũ: is01_1 phí BH gốc, is03 DT phí thuần, is15 chi bồi thường (âm), is23 DT tài chính, is25 LN hoạt động tài chính. Không nối với khối fs cũ (151/285/154)."
   },
   {
    "block": "gbond_10y",
@@ -49,16 +49,16 @@
    "pick": "max_to_time"
   },
   {
-   "block": "sector_ratio_recent",
+   "block": "sector_ratio_v3",
    "tool": "wi_data_sector",
    "input": {
     "action": "get_data",
     "endpoint_name": "sector_ratio_daily",
-    "filters": "{\"sector_id\":\"151,285,154\"}",
+    "filters": "{\"sector_id\":\"617\"}",
     "columns": "sector_id,trading_date,pe,pb,market_cap",
     "by_time": "trading_date",
-    "from_time": "2025-01-01",
-    "to_time": "2026-10-11",
+    "from_time": "2023-02-01",
+    "to_time": "2026-12-18",
     "limit": 1000
    },
    "cadence": "daily",
@@ -68,7 +68,8 @@
     "filters",
     "from_time"
    ],
-   "pick": "max_to_time"
+   "pick": "max_to_time",
+   "note": "Định giá ngành theo cây v3 (cấp 5): 617 Bảo hiểm."
   },
   {
    "block": "ratio_ins",
@@ -119,5 +120,51 @@
   "151": "Bảo hiểm nhân thọ và sức khỏe",
   "285": "Bảo hiểm phi nhân thọ",
   "154": "Tái bảo hiểm"
+ },
+ "sectors_v3": {
+  "617": "Bảo hiểm"
+ },
+ "sector_v3_note": "18/12/2026: Wi chuyển sang cây phân ngành v3 (wi_data_sector endpoint sectors, cấp 3/4/5); sector_id cũ (151,154,285) trả rỗng từ sau phiên 2026-10-09. Thay bằng sector_id v3 cấp 5 (617); đối chiếu mã cũ → mới, thành phần và kỳ giao nhau ở data/raw/wi/_sector_v3_map.json. Rổ v3 khác rổ cũ (vốn hóa và P/E cùng phiên lệch, xem map) nên KHÔNG nối hai chuỗi: khối mới tên sector_ratio_v3, khối sector_ratio cũ giữ nguyên (stale); lịch sử v2 đã dựng trước đây lưu ở data/raw/wi/_archive/<ngành>/sector_ratio_v2_legacy.json. Cửa sổ from_time chọn để số mã × số phiên ≤ 1000 dòng (không bị cắt).",
+ "retired_calls": [
+  {
+   "block": "sector_ratio_recent",
+   "tool": "wi_data_sector",
+   "input": {
+    "action": "get_data",
+    "endpoint_name": "sector_ratio_daily",
+    "filters": "{\"sector_id\":\"151,285,154\"}",
+    "columns": "sector_id,trading_date,pe,pb,market_cap",
+    "by_time": "trading_date",
+    "from_time": "2025-01-01",
+    "to_time": "2026-10-11",
+    "limit": 1000
+   },
+   "cadence": "daily",
+   "match_keys": [
+    "action",
+    "endpoint_name",
+    "filters",
+    "from_time"
+   ],
+   "pick": "max_to_time",
+   "retired": "2026-12-18: sector_id cây cũ, Wi v3 trả rỗng"
+  },
+  {
+   "block": "sector_fs_recent",
+   "tool": "wi_data_sector",
+   "input": {
+    "action": "get_data",
+    "endpoint_name": "sector_fs_ins",
+    "filters": "{\"sector_id\":\"151,285,154\",\"period_type\":\"q\"}",
+    "columns": "sector_id,period_year,period_quarter,is01_1,is03,is15,is23,is25",
+    "limit": 200
+   },
+   "cadence": "quarterly",
+   "note": "BCTC tổng hợp toàn ngành theo phân ngành GICS (chỉ doanh nghiệp niêm yết). is01_1 phí BH gốc, is03 DT phí thuần, is15 tổng chi bồi thường và trả tiền BH (số âm), is23 DT tài chính, is25 LN hoạt động tài chính.",
+   "retired": "2026-12-18: sector_id cây cũ, Wi v3 trả rỗng"
+  }
+ ],
+ "sectors_fs_v3": {
+  "617": "Bảo hiểm (toàn ngành, v3)"
  }
 }

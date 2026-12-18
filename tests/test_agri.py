@@ -27,8 +27,10 @@ class SeedImport(unittest.TestCase):
         cls.checks = {c['id']: c for c in B.checks(cls.F, cls.pink, B.load(B.RAW / 'customs-monthly.json'))}
 
     def test_rows_and_sources(self):
-        self.assertEqual(len(self.F), 621)
-        self.assertEqual(len({o['source_id'] for o in self.F}), 16)
+        # 18/12/2026: +130 dòng biểu 2X/2N T11/2026 và kỳ gốc cà phê 11T/2025 (Hải quan), +48 dòng bảng thị trường cà phê
+        # Bộ Công Thương 11/12/2026, +3 dòng FAO (FFPI T11, T10 điều chỉnh, FARPI T11) → 802 dòng, 22 nguồn.
+        self.assertEqual(len(self.F), 802)
+        self.assertEqual(len({o['source_id'] for o in self.F}), 22)
 
     def test_all_fixtures_pass(self):
         bad = [k for k, c in self.checks.items() if not c['ok']]
@@ -73,6 +75,30 @@ class SeedImport(unittest.TestCase):
         br = B.bridge(self.F)
         self.assertAlmostEqual(br['volume'] + br['price'] + br['interaction'], br['dV'], places=3)
         self.assertAlmostEqual(br['implied_price_pct'], (0.95 / 1.187 - 1) * 100, places=6)
+
+    def test_bridge_latest_same_source(self):
+        br = B.bridge_latest(self.F)
+        self.assertEqual((br['period0'], br['period1'], br['source0'], br['source1']), ('2025-01/2025-11', '2026-01/2026-11', 'CUSTOMS_X_1125', 'CUSTOMS_X_1126'))
+        self.assertEqual((br['q0'], br['v0'], br['q1'], br['v1']), (1409220, 7976494234, 1669337, 7551457216))
+        self.assertAlmostEqual(br['volume'], (br['q1'] - br['q0']) * br['v0'] / br['q0'], places=3)
+        self.assertAlmostEqual(br['price'], br['q1'] * (br['p1'] - br['p0']), places=3)
+        self.assertAlmostEqual(br['volume'] + br['price'], br['dV'], places=3)
+
+    def test_moit_coffee_markets(self):
+        mo = B.find(self.F, source_id='MOIT_NLTS_1112')
+        self.assertEqual(len(mo), 48)
+        det = lambda per, m: sum(o['value'] for o in mo if o['period'] == per and o['metric_id'] == m and o['breakdown'])
+        tot = lambda per, m: B.one(self.F, source_id='MOIT_NLTS_1112', period=per, metric_id=m, breakdown='')
+        self.assertEqual(tot('2026-11', 'export_value') - det('2026-11', 'export_value'), 1000)  # bảng gốc lệch 1 nghìn USD, giữ nguyên
+        self.assertEqual(tot('2026-01/2026-11', 'export_quantity'), det('2026-01/2026-11', 'export_quantity'))
+        self.assertEqual(len({o['breakdown'] for o in mo if o['breakdown']}), 11)
+
+    def test_ffpi_vintages_and_calc(self):
+        f10 = sorted(o['value'] for o in B.find(self.F, breakdown='FAO FFPI', period='2026-10'))
+        self.assertEqual(f10, [133.7, 133.9])
+        c = B.calc_layer(self.F)['rice_thu_dong_sown_yoy_20261120']
+        self.assertAlmostEqual(c['value'], -55.1 / (709.2 + 55.1) * 100, places=6)
+        self.assertIsNone(B.find(self.F, source_id='NSO_NOV26', breakdown='Vụ thu đông', metric_id='sown_area')[0]['yoy_pct'])
 
     def test_usda_balances(self):
         self.assertTrue(self.checks['usda_rice_balances_close']['ok'])
@@ -160,7 +186,7 @@ class Published(unittest.TestCase):
     def test_published_file_consistent(self):
         d = json.loads((ROOT / 'data/agri-data.json').read_text(encoding='utf-8'))
         self.assertTrue(all(c['ok'] for c in d['checks']))
-        self.assertEqual(len(d["obs"]["rows"]), 621)
+        self.assertEqual(len(d["obs"]["rows"]), 802)
         self.assertGreaterEqual(len(d['series']['wb_coffee_robusta']['records']), 190)
         self.assertEqual(d['series']['wb_coffee_robusta']['records'][0]['date'], '2010-01')
         js = (ROOT / 'data/agri-data.js').read_text(encoding='utf-8')

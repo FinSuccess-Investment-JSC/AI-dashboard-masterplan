@@ -189,6 +189,8 @@ def coerce(value, kind):
         except ValueError:
             return value
         return int(number) if kind is int and number.is_integer() else number
+    if kind is str and isinstance(value, (int, float)) and not isinstance(value, bool):
+        return str(value)  # id lưu dạng chuỗi ('118110'), Wi nay trả số (145865): giữ một kiểu trong file
     return value
 
 
@@ -208,13 +210,16 @@ def merge_table(raw: dict, part: dict, responses: list, revisable: int, log: lis
         for c, v in r.items():
             if v is not None and not isinstance(v, bool):
                 kinds.setdefault(c, type(v))
+    # Wi bỏ hẳn khóa của ô trống (vd winning_yield ở phiên thất bại, scenario ở dòng OCBC/IMF) thay vì trả null.
+    # Cột khai trong `optional_columns` vắng mặt = null; cột khác vắng mặt vẫn là lỗi (response bị cắt/sai columns).
+    optional = set(part.get('optional_columns') or [])
     fresh = []
     for row in response_rows(responses):
         if not records:
-            absent = [c for c in cols if c not in row]
+            absent = [c for c in cols if c not in row and c not in optional]
             if absent:
                 raise IngestError(f'Kết quả MCP thiếu cột {absent}; gọi lại đúng columns của file')
-            row = {c: row[c] for c in cols}
+            row = {c: row.get(c) for c in cols}
         fresh.append({c: coerce(v, kinds.get(c)) for c, v in row.items()})
     if not fresh:
         return 0

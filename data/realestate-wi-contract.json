@@ -153,16 +153,16 @@
    ]
   },
   {
-   "block": "sector_ratio_recent",
+   "block": "sector_ratio_v3",
    "tool": "wi_data_sector",
    "input": {
     "action": "get_data",
     "endpoint_name": "sector_ratio_daily",
-    "filters": "{\"sector_id\":\"157,159,160,161\"}",
+    "filters": "{\"sector_id\":\"507,508\"}",
     "columns": "sector_id,trading_date,pe,pb,market_cap",
     "by_time": "trading_date",
-    "from_time": "2024-10-01",
-    "to_time": "2026-10-08",
+    "from_time": "2025-02-01",
+    "to_time": "2026-12-18",
     "limit": 1000
    },
    "cadence": "daily",
@@ -172,31 +172,31 @@
     "filters",
     "from_time"
    ],
-   "note": "to_time = hôm nay khi gọi lại; chỉ cần cửa sổ ~1 năm gần nhất (1000 dòng = 250 phiên × 4 phân ngành). Nhiều capture cùng khóa: chọn capture có to_time mới nhất.",
-   "pick": "max_to_time"
+   "pick": "max_to_time",
+   "note": "Định giá ngành theo cây v3 (cấp 5): 507 Bất động sản dân cư, 508 Bất động sản công nghiệp."
   },
   {
-   "block": "sector_ratio_older",
+   "block": "sector_ratio_v3_b",
    "tool": "wi_data_sector",
    "input": {
     "action": "get_data",
     "endpoint_name": "sector_ratio_daily",
-    "filters": "{\"sector_id\":\"157,159,160,161\"}",
+    "filters": "{\"sector_id\":\"509,511\"}",
     "columns": "sector_id,trading_date,pe,pb,market_cap",
     "by_time": "trading_date",
-    "from_time": "2024-10-01",
-    "to_time": "2025-10-06",
+    "from_time": "2025-02-01",
+    "to_time": "2026-12-18",
     "limit": 1000
    },
-   "cadence": "none",
+   "cadence": "daily",
    "match_keys": [
     "action",
     "endpoint_name",
     "filters",
-    "from_time",
-    "to_time"
+    "from_time"
    ],
-   "note": "Lịch sử cố định, không cần gọi lại."
+   "pick": "max_to_time",
+   "note": "Định giá ngành theo cây v3 (cấp 5): 509 Bất động sản thương mại, 511 Dịch vụ Bất động sản."
   }
  ],
  "indicators": {
@@ -332,5 +332,62 @@
   "159": "Cho thuê bất động sản",
   "160": "Bất động sản dân cư",
   "161": "Đại lý và môi giới bất động sản"
- }
+ },
+ "sectors_v3": {
+  "507": "Bất động sản dân cư",
+  "508": "Bất động sản công nghiệp",
+  "509": "Bất động sản thương mại",
+  "511": "Dịch vụ Bất động sản"
+ },
+ "sector_v3_note": "18/12/2026: Wi chuyển sang cây phân ngành v3 (wi_data_sector endpoint sectors, cấp 3/4/5); sector_id cũ (157,159,160,161) trả rỗng từ sau phiên 2026-10-09. Thay bằng sector_id v3 cấp 5 (507,508,509,511); đối chiếu mã cũ → mới, thành phần và kỳ giao nhau ở data/raw/wi/_sector_v3_map.json. Rổ v3 khác rổ cũ (vốn hóa và P/E cùng phiên lệch, xem map) nên KHÔNG nối hai chuỗi: khối mới tên sector_ratio_v3, khối sector_ratio cũ giữ nguyên (stale); lịch sử v2 đã dựng trước đây lưu ở data/raw/wi/_archive/<ngành>/sector_ratio_v2_legacy.json. Cửa sổ from_time chọn để số mã × số phiên ≤ 1000 dòng (không bị cắt).",
+ "retired_calls": [
+  {
+   "block": "sector_ratio_recent",
+   "tool": "wi_data_sector",
+   "input": {
+    "action": "get_data",
+    "endpoint_name": "sector_ratio_daily",
+    "filters": "{\"sector_id\":\"157,159,160,161\"}",
+    "columns": "sector_id,trading_date,pe,pb,market_cap",
+    "by_time": "trading_date",
+    "from_time": "2024-10-01",
+    "to_time": "2026-10-08",
+    "limit": 1000
+   },
+   "cadence": "daily",
+   "match_keys": [
+    "action",
+    "endpoint_name",
+    "filters",
+    "from_time"
+   ],
+   "note": "to_time = hôm nay khi gọi lại; chỉ cần cửa sổ ~1 năm gần nhất (1000 dòng = 250 phiên × 4 phân ngành). Nhiều capture cùng khóa: chọn capture có to_time mới nhất.",
+   "pick": "max_to_time",
+   "retired": "2026-12-18: sector_id cây cũ, Wi v3 trả rỗng"
+  },
+  {
+   "block": "sector_ratio_older",
+   "tool": "wi_data_sector",
+   "input": {
+    "action": "get_data",
+    "endpoint_name": "sector_ratio_daily",
+    "filters": "{\"sector_id\":\"157,159,160,161\"}",
+    "columns": "sector_id,trading_date,pe,pb,market_cap",
+    "by_time": "trading_date",
+    "from_time": "2024-10-01",
+    "to_time": "2025-10-06",
+    "limit": 1000
+   },
+   "cadence": "none",
+   "match_keys": [
+    "action",
+    "endpoint_name",
+    "filters",
+    "from_time",
+    "to_time"
+   ],
+   "note": "Lịch sử cố định, không cần gọi lại.",
+   "retired": "2026-12-18: sector_id cây cũ, Wi v3 trả rỗng"
+  }
+ ]
 }

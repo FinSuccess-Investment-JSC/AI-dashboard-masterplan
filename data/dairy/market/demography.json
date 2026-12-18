@@ -1,5 +1,5 @@
 {
- "note": "Nhân khẩu học và thu nhập kéo cầu sữa, World Bank WDI (dân số và sinh lấy từ UN World Population Prospects). Số trẻ sinh = tỷ suất sinh thô × dân số ÷ 1.000, tính ở trang.",
+ "note": "Nhân khẩu học và thu nhập kéo cầu sữa, World Bank WDI (dân số và sinh lấy từ UN World Population Prospects). Số trẻ sinh = tỷ suất sinh thô × dân số ÷ 1.000, tính ở trang. Chuỗi cbr_nso/tfr_nso là số Cục Thống kê (điều tra 01/4), để riêng, không nối với WDI.",
  "series": [
   {
    "key": "cbr",
@@ -144,6 +144,42 @@
     {
      "period": "2024",
      "value": 1.895
+    }
+   ]
+  },
+  {
+   "key": "cbr_nso",
+   "title": "Tỷ suất sinh thô (Cục Thống kê)",
+   "unit": "‰",
+   "scope": "Việt Nam, số trẻ sinh sống trên 1.000 dân (phần nghìn), theo Điều tra Biến động dân số và KHHGĐ thời điểm 01/4; chuỗi NSO riêng, không nối vào chuỗi WDI/UN WPP",
+   "source_name": "Cục Thống kê (NSO), Thông cáo báo chí tình hình dân số, lao động, việc làm quý IV và năm 2025",
+   "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-ve-tinh-hinh-dan-so-lao-dong-viec-lam-quy-iv-va-nam-2025/",
+   "published": "2026-01-05",
+   "last_verified": "2026-12-18",
+   "source_table": "Thông cáo NSO 05/01/2026 (kỳ tham chiếu năm 2025)",
+   "quote": "tỷ suất sinh thô là 13,7‰",
+   "observations": [
+    {
+     "period": "2025",
+     "value": 13.7
+    }
+   ]
+  },
+  {
+   "key": "tfr_nso",
+   "title": "Tổng tỷ suất sinh (Cục Thống kê)",
+   "unit": "con/phụ nữ",
+   "scope": "Việt Nam, số con bình quân một phụ nữ, theo Điều tra Biến động dân số và KHHGĐ thời điểm 01/4; chuỗi NSO riêng, không nối vào chuỗi WDI/UN WPP",
+   "source_name": "Cục Thống kê (NSO), Thông cáo báo chí tình hình dân số, lao động, việc làm quý IV và năm 2025",
+   "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-ve-tinh-hinh-dan-so-lao-dong-viec-lam-quy-iv-va-nam-2025/",
+   "published": "2026-01-05",
+   "last_verified": "2026-12-18",
+   "source_table": "Thông cáo NSO 05/01/2026 (kỳ tham chiếu năm 2025)",
+   "quote": "tổng tỷ suất sinh năm 2025 đạt 1,93 con/phụ nữ",
+   "observations": [
+    {
+     "period": "2025",
+     "value": 1.93
     }
    ]
   },

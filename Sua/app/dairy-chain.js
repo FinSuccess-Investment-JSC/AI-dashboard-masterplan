@@ -55,7 +55,9 @@ const sum12 = k => { const s = series(k); if (!s || s.pts.length < 12) return nu
 function imports12() {
   const {S} = W(), T = S.imports?.total, ok = a => (a || []).filter(o => fin(o.value)), t = ok(T?.observations).slice(-12); if (t.length < 12) return null;
   const sum = t.reduce((x, o) => x + o.value, 0), pv = ok(T.observations).slice(-24, -12), pvs = pv.length === 12 ? pv.reduce((x, o) => x + o.value, 0) : null;
-  const top = (S.imports.markets || []).map(m => { const a = ok(m.observations).slice(-12); return {m, v: a.length === 12 ? a.reduce((x, o) => x + o.value, 0) : null}; }).filter(r => fin(r.v)).sort((a, b) => b.v - a.v).slice(0, 3).map(r => ({name: r.m.name, pc: r.v / sum * 100}));
+  // Tỷ trọng nước tính trên tổng của đúng 12 tháng nước đó có số (số theo nước có thể chậm hơn tổng một kỳ).
+  const TM = Object.fromEntries(ok(T.observations).map(o => [o.period, o.value])), tOver = a => a.every(o => fin(TM[o.period])) ? a.reduce((x, o) => x + TM[o.period], 0) : null;
+  const top = (S.imports.markets || []).map(m => { const a = ok(m.observations).slice(-12); return {m, v: a.length === 12 ? a.reduce((x, o) => x + o.value, 0) : null, t: a.length === 12 ? tOver(a) : null}; }).filter(r => fin(r.v) && fin(r.t)).sort((a, b) => b.v - a.v).slice(0, 3).map(r => ({name: r.m.name, pc: r.v / r.t * 100}));
   return {sum, g: pvs ? (sum / pvs - 1) * 100 : null, from: t[0].period, to: t.at(-1).period, top, T};
 }
 function capOf(t) {

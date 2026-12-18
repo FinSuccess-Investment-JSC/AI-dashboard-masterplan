@@ -1760,6 +1760,16 @@
   "note": "DN&PL 09/12/2026, dẫn báo cáo KQKD 11T DMX"
  },
  {
+  "block": "bl-15",
+  "claim": "WinCommerce Q3/2026: doanh thu quý, LNST trước lợi ích thiểu số, số cửa hàng",
+  "value": "Doanh thu Q3 12.775 tỷ (+21,2%); LNST trước lợi ích thiểu số 325 tỷ (+86%); 5.486 cửa hàng cuối Q3 (+345 thuần trong quý)",
+  "url": "https://www.masangroup.com/news/press-releases/masan-groups-earnings-more-than-double-in-3q2026-9-month-profit-beats-full-year-base-case-guidance/",
+  "opened_at": "2026-12-18",
+  "quote": "In modern trade, WCM grew 3Q revenue by 21.2% YoY to VND12,775 billion and NPAT Pre-MI by 86% to VND325 billion, driven by LFL growth, profitable expansion and operating leverage. Profitable expansion: WCM added 345 net stores in 3Q, bringing its network to 5,486 and 9M net additions to 894",
+  "status": "match",
+  "note": "MSN. Thông cáo Masan 22/10/2026 (số quản trị chưa kiểm toán). Doanh thu/cửa hàng/tháng tự tính 12.775 ÷ 5.486 ÷ 3 ≈ 0,78 tỷ (chStoreRev)"
+ },
+ {
   "block": "bl-14",
   "claim": "Số cửa hàng WinCommerce cuối Q3/2026",
   "value": "5.486 điểm bán; +345 thuần trong quý III",

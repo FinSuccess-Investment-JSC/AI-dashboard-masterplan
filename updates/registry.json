@@ -6557,7 +6557,8 @@
     "cbond_issuance",
     "macro_core",
     "macro_kcn",
-    "sector_ratio_recent",
+    "sector_ratio_v3",
+    "sector_ratio_v3_b",
     "fdi_sector",
     "refi_recent"
    ],
@@ -6643,7 +6644,7 @@
    "title": "Wi: xuất nhập khẩu dệt may theo tháng và thị trường, sản lượng, IIP, bán lẻ quần áo Mỹ, định giá hai phân ngành",
    "wiBlocks": [
     "macro_trade",
-    "sector_ratio_recent",
+    "sector_ratio_v3",
     "mkt_monthly",
     "mkt_yearly",
     "us_hs_apparel"
@@ -6915,7 +6916,8 @@
    "tier": "B",
    "title": "Wi: định giá phân ngành (P/E, P/B, vốn hóa) theo phiên",
    "wiBlocks": [
-    "sector_ratio_recent"
+    "sector_ratio_v3",
+    "sector_ratio_v3_b"
    ],
    "wiContract": "data/port-wi-contract.json",
    "schedule": {
@@ -6945,7 +6947,8 @@
    "tier": "B",
    "title": "Wi: định giá phân ngành (P/E, P/B, vốn hóa) theo phiên",
    "wiBlocks": [
-    "sector_ratio_recent"
+    "sector_ratio_v3",
+    "sector_ratio_v3_b"
    ],
    "wiContract": "data/agri-wi-contract.json",
    "schedule": {
@@ -6974,7 +6977,7 @@
    "tier": "B",
    "title": "Wi: định giá phân ngành (P/E, P/B, vốn hóa) theo phiên",
    "wiBlocks": [
-    "sector_ratio_recent"
+    "sector_ratio_v3"
    ],
    "wiContract": "data/seafood-wi-contract.json",
    "schedule": {
@@ -7068,7 +7071,7 @@
    "tier": "B",
    "title": "Wi: định giá phân ngành vận tải đường thủy, cảng (P/E, P/B, vốn hóa) theo phiên",
    "wiBlocks": [
-    "sector_ratio_recent"
+    "sector_ratio_v3"
    ],
    "wiContract": "data/shipping-wi-contract.json",
    "schedule": {
@@ -7332,7 +7335,8 @@
    "tier": "B",
    "title": "Wi: định giá phân ngành thép, xi măng, đá, xây dựng (P/E, P/B, vốn hóa) theo phiên",
    "wiBlocks": [
-    "sector_ratio_recent"
+    "sector_ratio_v3",
+    "sector_ratio_v3_b"
    ],
    "wiContract": "data/construction-wi-contract.json",
    "schedule": {
@@ -7362,7 +7366,7 @@
    "tier": "B",
    "title": "Wi: phí, bồi thường, lãi tài chính tổng hợp ngành bảo hiểm niêm yết",
    "wiBlocks": [
-    "sector_fs_recent"
+    "sector_fs_v3"
    ],
    "wiContract": "data/insurance-wi-contract.json",
    "schedule": {
@@ -7462,7 +7466,7 @@
    "tier": "B",
    "title": "Wi: định giá phân ngành bảo hiểm (P/E, P/B, vốn hóa) theo phiên",
    "wiBlocks": [
-    "sector_ratio_recent"
+    "sector_ratio_v3"
    ],
    "wiContract": "data/insurance-wi-contract.json",
    "schedule": {
@@ -7560,7 +7564,8 @@
    "tier": "B",
    "title": "Wi: định giá phân ngành bán lẻ, phân phối, xe, sữa, bia theo phiên",
    "wiBlocks": [
-    "sector_ratio_recent"
+    "sector_ratio_v3",
+    "sector_ratio_v3_b"
    ],
    "wiContract": "data/retail-wi-contract.json",
    "schedule": {
@@ -7627,7 +7632,7 @@
    "tier": "B",
    "title": "Wi: P/E, P/B ngành dược theo phiên",
    "wiBlocks": [
-    "sector_ratio_pharma"
+    "sector_ratio_v3"
    ],
    "wiContract": "data/pharma-wi-contract.json",
    "schedule": {
@@ -9209,6 +9214,8 @@
   },
   {
    "id": "shipping.wi.fearnleys",
+   "status": "blocked",
+   "blockedReason": "18/12/2026: Wi đã gỡ chuỗi Fearnleys (404 từ 23/10/2026). 17/19 chuỗi đã có thay thế cùng định nghĩa từ PDF Fearnleys công khai (build_sector_public.fearnleys_pdf, tự cập nhật); sh5_mr, sh10_mr không còn trong PDF nên dừng 23/10/2026. Archive Wi giữ nguyên.",
    "tier": "B",
    "title": "Wi: Fearnleys TC 1 năm, giá tàu cũ/đóng mới, VLCC MEG",
    "wiBlocks": [

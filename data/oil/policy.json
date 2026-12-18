@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-02",
+ "as_of": "2026-12-18",
  "about": "Tab Chính sách ngành Dầu khí (khuôn tab Chính sách ngành Điện): 2 nhóm theo khâu chuỗi giá trị, mỗi mục một câu hỏi, một dòng nhận định có số, một hình, chip tác động và phần gập căn cứ. Sửa file này rồi chạy scripts/build_oil_policy.py để ghi data/oil-policy.js. Mục 2.1, 2.2 tính nhận định từ chuỗi giá bán lẻ Petrolimex (data/daily-data.js, retail_fuel) và giá Singapore (singapore_cracks); câu trong JSON là bản dự phòng.",
  "groups": [
   {
@@ -120,8 +120,8 @@
      "Thông qua 23/08/2026, hiệu lực 01/03/2027, thay Luật 12/2022/QH15"
     ],
     [
-     "Còn chờ",
-     "Nghị định hướng dẫn Luật Dầu khí 2026"
+     "Dự thảo",
+     "Nghị định quy định chi tiết Luật Dầu khí 10/2026/QH16 (13 chương, 89 điều; Bộ Công Thương lấy ý kiến theo CV 7884/BCT-NLDK ngày 30/09/2026), dự kiến hiệu lực 01/03/2027, thay NĐ 45/2023/NĐ-CP; chưa ban hành tới 18/12/2026"
     ]
    ],
    "sources": [
@@ -140,6 +140,14 @@
     {
      "label": "Báo Quốc tế 10/09/2026",
      "url": "https://baoquocte.vn/cong-bo-lenh-cua-chu-tich-nuoc-ve-luat-dau-khi-nam-2026-442209.html"
+    },
+    {
+     "label": "Petrotimes 01/10/2026 · dự thảo nghị định hướng dẫn",
+     "url": "https://petrotimes.vn/bo-cong-thuong-lay-y-kien-voi-ho-so-du-thao-nghi-dinh-huong-dan-thi-hanh-luat-dau-khi-nam-2026-746195.html"
+    },
+    {
+     "label": "Cổng Chính phủ · hồ sơ dự thảo (hết hạn góp ý)",
+     "url": "https://chinhphu.vn/du-thao-vbqppl/ho-so-du-thao-nghi-dinh-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-de-to-chuc-huong-dan-thi-hanh-7935"
     }
    ]
   },
@@ -377,7 +385,7 @@
    "block": "dk-cs-04",
    "short": "Điều hành giá xăng dầu",
    "title": "Giá xăng trong nước bám giá Singapore sát đến đâu?",
-   "insight": "Từ đỉnh 28.250 đ/lít ngày 08/10/2026, giá RON95 giảm 32,6% về 19.050 đ/lít ngày 26/11; giá xăng 92 Singapore bình quân kỳ giảm 38,1% (147,7 → 91,4 USD/thùng).",
+   "insight": "Từ đỉnh 28.250 đ/lít ngày 08/10/2026, giá RON95 giảm 36,1% về 18.040 đ/lít ngày 17/12/2026; giá xăng 92 Singapore bình quân kỳ giảm 37,1% (147,7 → 92,9 USD/thùng).",
    "auto": "retail",
    "chart": {
     "type": "retail",
@@ -436,7 +444,7 @@
     ],
     [
      "Dự thảo",
-     "Nghị định thay NĐ 83/2014 (VB 10747/VPCP-CN ngày 21/10/2026: trình trước 10/11/2026)"
+     "Nghị định thay NĐ 83/2014 (VB 10747/VPCP-CN ngày 21/10/2026: trình trước 10/11/2026); họp hoàn thiện 15/12/2026, Bộ Công Thương báo cáo Chính phủ ban hành trong tháng 12; chưa ban hành tới 16/12/2026 theo danh mục văn bản Chính phủ"
     ],
     [
      "Hao hụt",
@@ -457,6 +465,10 @@
      "url": "https://lsvn.vn/truoc-10-11-phai-trinh-quy-dinh-moi-ve-kinh-doanh-xang-dau-a181317.html"
     },
     {
+     "label": "Dân trí 15/12/2026 · họp hoàn thiện dự thảo",
+     "url": "https://dantri.com.vn/kinh-doanh/chinh-phu-xem-xet-ban-hanh-nghi-dinh-ve-kinh-doanh-xang-dau-trong-thang-12-20261215221514548.htm"
+    },
+    {
      "label": "Bộ Công Thương · văn bản điều hành",
      "url": "https://moit.gov.vn/van-ban-phap-luat/van-ban-phap-quy/thong-bao-dieu-hanh-gia-ban-xang-dau.html"
     }
@@ -467,7 +479,7 @@
    "block": "dk-cs-05",
    "short": "Xăng sinh học E10",
    "title": "Từ khi E10 bắt buộc, xăng E10 đắt hơn E5 bao nhiêu?",
-   "insight": "Trong 22 kỳ điều hành 16/07–26/11/2026, xăng E10 RON95 đắt hơn E5 RON92 bình quân 455 đ/lít, có 3 kỳ còn rẻ hơn; E5 RON92 chỉ được bán tới 31/12/2030.",
+   "insight": "Trong 25 kỳ điều hành 16/07–17/12/2026, xăng E10 RON95 đắt hơn E5 RON92 bình quân 490 đ/lít, có 3 kỳ còn rẻ hơn; E5 RON92 chỉ được bán tới 31/12/2030.",
    "auto": "e10",
    "chart": {
     "type": "e10",
@@ -657,6 +669,10 @@
     [
      "NQ 45/2026/NQ-CP",
      "TTĐB xăng 0% từ 01/11/2026 đến 31/03/2027"
+    ],
+    [
+     "Từ 01/01/2027",
+     "NQ 109/2025/UBTVQH15: thuế BVMT xăng, dầu, mỡ nhờn thực hiện theo Biểu thuế NQ 579/2018/UBTVQH14 (xăng trừ etanol 4.000 đ/lít; diesel, mazut, dầu nhờn 2.000 đ/lít). Tới 18/12/2026 chưa có văn bản gia hạn ưu đãi BVMT, GTGT, nhập khẩu sau 31/12/2026"
     ]
    ],
    "sources": [
@@ -671,6 +687,14 @@
     {
      "label": "NQ 45/2026/NQ-CP",
      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/45_2026_nq-cp_31102026-signed.signed.pdf"
+    },
+    {
+     "label": "LSVN 14/11/2025 · NQ 109/2025/UBTVQH15",
+     "url": "https://lsvn.vn/nghi-quyet-ve-muc-thue-bao-ve-moi-truong-doi-voi-xang-dau-mo-nhon-a165700.html"
+    },
+    {
+     "label": "VnExpress 17/10/2025 · mức thuế BVMT từ 2027",
+     "url": "https://vnexpress.net/thue-moi-truong-voi-xang-dau-tiep-tuc-giam-het-2026-4952559.html"
     },
     {
      "label": "Petrolimex · thông cáo giá",

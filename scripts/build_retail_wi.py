@@ -49,7 +49,9 @@ def main():
     put('macro', ['macro_retail_a', 'macro_retail_b'], lambda r: build_macro(r, ind))
     put('commodity', ['commodity_retail'], lambda r: build_macro(r, ind))
     put('gold', ['gold_sjc'], lambda r: build_macro(r, ind))  # 05/11/2026: vàng SJC/nhẫn, nén tháng khi gọi khoảng dài
-    put('sector_ratio', ['sector_ratio_recent'], lambda r: build_sector(r, contract['sectors']))
+    # 18/12/2026: Wi cây phân ngành v3. Khối mới sector_ratio_v3 (sector_id v3 trong contract['sectors_v3']); khối sector_ratio cũ
+    # (sector_id cây cũ, Wi trả rỗng) giữ nguyên từ bản trước, không nối hai chuỗi. Đối chiếu: data/raw/wi/_sector_v3_map.json.
+    put('sector_ratio_v3', ['sector_ratio_v3', 'sector_ratio_v3_b'], lambda r: build_sector(r, contract['sectors_v3']))
     bundle = {'schema': 1, 'built_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'provider': 'WiMCP (Widata)',
               'contract': str(CONTRACT.relative_to(ROOT)), 'calls': status, 'blocks': blocks}
     text = json.dumps(bundle, ensure_ascii=False, separators=(',', ':'))

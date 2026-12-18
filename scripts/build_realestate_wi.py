@@ -239,8 +239,10 @@ def main(argv=None):
     macro_resps = [resp(b) for b in macro_blocks if resp(b)]
     put('macro', build_macro(macro_resps, contract['indicators']) if macro_resps else None, [b for b in macro_blocks if resp(b)])
     put('commodity', build_macro([resp('commodity')], contract['indicators']) if resp('commodity') else None, ['commodity'])
-    sector_resps = [resp(b) for b in ('sector_ratio_recent', 'sector_ratio_older') if resp(b)]
-    put('sector_ratio', build_sector(sector_resps, contract['sectors']) if sector_resps else None, [b for b in ('sector_ratio_recent', 'sector_ratio_older') if resp(b)])
+    # 18/12/2026: Wi cây phân ngành v3. Khối mới sector_ratio_v3 (contract['sectors_v3']); khối sector_ratio cũ (sector_id cây cũ,
+    # Wi trả rỗng) giữ nguyên từ bản trước, không nối hai chuỗi. Đối chiếu: data/raw/wi/_sector_v3_map.json.
+    sector_resps = [resp(b) for b in ('sector_ratio_v3', 'sector_ratio_v3_b') if resp(b)]
+    put('sector_ratio_v3', build_sector(sector_resps, contract['sectors_v3']) if sector_resps else None, [b for b in ('sector_ratio_v3', 'sector_ratio_v3_b') if resp(b)])
 
     bundle = {'schema': 1, 'built_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'provider': 'WiMCP (Widata)',
               'contract': str(CONTRACT.relative_to(ROOT)), 'calls': status, 'blocks': blocks}

@@ -33,12 +33,15 @@ const IYRS = [...new Set(IMP.observations.map(o => o.period.slice(0, 4)))].filte
 const MK = D.imports.markets.map(s => ({key: s.key, name: s.name, m: Object.fromEntries(s.observations.map(o => [o.period, o.value]))}));
 const MYRS = IYRS.filter(y => MK.every(k => fin(yearSum(k.m, y))));
 const ytdLab = `${LMn}T/${LY}`, ytdPrev = `${LMn}T/${Number(LY) - 1}`;
+// Mười nước có thể chậm hơn tổng một kỳ (18/12/2026: tổng T11 đọc thẳng biểu Hải quan, số theo nước còn đến T10): phần thị trường dùng kỳ chung mới nhất.
+const MLAST = MK.map(k => Object.keys(k.m).sort().at(-1)).filter(Boolean).reduce((a, b) => b < a ? b : a, LAST), MLY = MLAST.slice(0, 4), MLM = MLAST.slice(5, 7), MLMn = Number(MLM);
+const mYtdLab = `${MLMn}T/${MLY}`;
 // Nhóm thị trường cho chart tỷ trọng: nước lớn giữ riêng, EU và ASEAN gộp, phần còn lại = tổng − các nước có số.
 const GROUPS = [['New Zealand', ['nz'], C.navy], ['Hoa Kỳ', ['us'], C.plum], ['Úc', ['au'], C.gold], ['Đức, Ireland, Pháp, Hà Lan', ['de', 'ie', 'fr', 'nl'], C.teal],
   ['Thái Lan, Singapore, Malaysia', ['th', 'sg', 'my'], C.sea]];
 const MKC = {nz: C.navy, us: C.plum, au: C.gold, de: C.teal, ie: C.teal, fr: C.teal, nl: C.teal, th: C.sea, sg: C.sea, my: C.sea};
-const periodSum = (m, p) => p.includes('T/') ? yearSum(m, p.split('/')[1], LM) : yearSum(m, p);
-const MPER = [...MYRS, ytdLab];
+const periodSum = (m, p) => p.includes('T/') ? yearSum(m, p.split('/')[1], MLM) : yearSum(m, p);
+const MPER = [...MYRS, mYtdLab];
 
 const SELF = D.self_sufficiency.observations;
 const FARM = D.farms.observations;
@@ -52,8 +55,8 @@ const CARDS = [
   ['sua-s03', 'chDSYield', 'Sữa bình quân mỗi con bò sữa (tấn/con/năm)', 'tự tính: sản lượng sữa ÷ đàn bò sữa cùng năm', null],
   ['sua-s04', 'chDSImpYear', 'Nhập khẩu sữa và sản phẩm sữa (triệu USD)', `cả năm ${IYRS[0]}–${IYRS.at(-1)}, lũy kế ${ytdPrev} và ${ytdLab}`, 'tbl-ds-impyear'],
   ['sua-s05', 'chDSImpMonth', 'Nhập khẩu sữa theo tháng (triệu USD)', `cùng tháng ${Number(LY) - 2}, ${Number(LY) - 1}, ${LY}`, null],
-  ['sua-s06', 'chDSImpMkt', 'Cơ cấu nhập khẩu sữa theo thị trường (%)', `tỷ trọng kim ngạch · ${MYRS[0]}–${MYRS.at(-1)} và ${ytdLab}`, 'tbl-ds-impmkt'],
-  ['sua-s07', 'chDSImpMkt10', `Nhập khẩu sữa theo nước ${ytdLab} (triệu USD)`, `lũy kế ${LMn} tháng · mười nước có số liệu riêng`, null],
+  ['sua-s06', 'chDSImpMkt', 'Cơ cấu nhập khẩu sữa theo thị trường (%)', `tỷ trọng kim ngạch · ${MYRS[0]}–${MYRS.at(-1)} và ${mYtdLab}`, 'tbl-ds-impmkt'],
+  ['sua-s07', 'chDSImpMkt10', `Nhập khẩu sữa theo nước ${mYtdLab} (triệu USD)`, `lũy kế ${MLMn} tháng · mười nước có số liệu riêng`, null],
   ['sua-s08', 'chDSSelf', 'Mức tự chủ sữa tươi nguyên liệu (%)', 'sữa tươi trong nước so với nhu cầu nguyên liệu của ngành chế biến', null],
   ['sua-s09', 'chDSFarmCo', 'Đàn bò tại trang trại tập trung cuối 2025 (con)', 'đàn bò trong trang trại doanh nghiệp, không gồm nông hộ liên kết', null],
   ['sua-s10', 'chDSVnmFarm', 'Đàn bò trang trại Vinamilk + Mộc Châu Milk (con)', 'năm có số công bố cùng phạm vi trong báo cáo thường niên', null],
@@ -93,6 +96,7 @@ function live(id, draw) {
 }
 const FAO_SRC = 'FAOSTAT (FAO), qua WiData';
 const CUS_SRC = 'Hải quan Việt Nam, qua WiData';
+const CUS_SRC_T = CUS_SRC + (IMP.observations.at(-1).source_url ? `; T${LMn}/${LY} đọc thẳng biểu sơ bộ Hải quan` : '');
 
 /* ================= 1. Đàn bò ================= */
 function herd() {
@@ -121,14 +125,14 @@ function imports() {
   const cats = [...IYRS, ytdPrev, ytdLab], vals = [...IYRS.map(y => yearSum(IT, y)), ytdP, ytdC];
   barLineChart('chDSImpYear', {categories: cats, series: [{name: 'Nhập khẩu sữa và sản phẩm sữa', color: C.navy, values: vals}], unit: 'triệu USD', digits: 0, height: 260, rotateLabels: false, ariaLabel: 'Nhập khẩu sữa theo năm'});
   table('tbl-ds-impyear', ['Kỳ', 'Triệu USD', 'So cùng kỳ (%)'], cats.map((p, i) => [p, nf(vals[i], 1), i && i < IYRS.length ? sg(chg(vals[i - 1], vals[i]), 1) : i === cats.length - 1 ? sg(chg(ytdP, ytdC), 1) : '—']));
-  foot('chDSImpYear', CUS_SRC, `Cả năm và lũy kế ${LMn} tháng tự cộng từ số tháng; kim ngạch, không phải khối lượng.`);
+  foot('chDSImpYear', CUS_SRC_T, `Cả năm và lũy kế ${LMn} tháng tự cộng từ số tháng; kim ngạch, không phải khối lượng.`);
   const yA = IYRS.at(-1), yB = IYRS.at(-2);
   insight('chDSImpYear', `Nhập khẩu năm ${yA} đạt ${nf(yearSum(IT, yA), 0)} triệu USD (${sg(chg(yearSum(IT, yB), yearSum(IT, yA)), 0)}% so với ${yB}); ${ytdLab} thêm ${sg(chg(ytdP, ytdC), 0)}% so cùng kỳ.`);
 
   const ys = [String(Number(LY) - 2), String(Number(LY) - 1), LY], cols = [C.grey3, C.grey2, C.navy];
   barLineChart('chDSImpMonth', {categories: Array.from({length: 12}, (_, i) => 'T' + (i + 1)), series: ys.map((y, j) => ({name: y, color: cols[j], kind: 'line', strokeWidth: j === 2 ? 3 : 2, values: Array.from({length: 12}, (_, i) => IT[`${y}-${String(i + 1).padStart(2, '0')}`] ?? null)})), unit: 'triệu USD', digits: 0, height: 240, zeroBase: false, rotateLabels: false, ariaLabel: 'Nhập khẩu sữa theo tháng'});
   legend('chDSImpMonth', ys.map((y, j) => [y, cols[j]]));
-  foot('chDSImpMonth', CUS_SRC, `Số tháng mới nhất: T${LMn}/${LY}.`);
+  foot('chDSImpMonth', CUS_SRC_T, `Số tháng mới nhất: T${LMn}/${LY}.`);
   const avg = y => { const v = Array.from({length: LMn}, (_, i) => IT[`${y}-${String(i + 1).padStart(2, '0')}`]).filter(fin); return v.reduce((a, x) => a + x, 0) / v.length; };
   insight('chDSImpMonth', `Bình quân ${LMn} tháng đầu năm: ${ys.map(y => `${y} ${nf(avg(y), 0)}`).join(', ')} triệu USD/tháng.`);
 }
@@ -146,9 +150,9 @@ function markets() {
   const nz = g[0], eu = g[3], i0 = 0, i1 = MPER.length - 1;
   insight('chDSImpMkt', `New Zealand vẫn là nguồn lớn nhất (${nf(nz.abs[i1] / tot[i1] * 100, 0)}% ${MPER[i1]}, ${MPER[i0]}: ${nf(nz.abs[i0] / tot[i0] * 100, 0)}%); nhóm Đức, Ireland, Pháp, Hà Lan đi từ ${nf(eu.abs[i0] / tot[i0] * 100, 0)}% lên ${nf(eu.abs[i1] / tot[i1] * 100, 0)}%.`);
 
-  const items = MK.map(k => ({label: k.name, value: periodSum(k.m, ytdLab), prev: yearSum(k.m, String(Number(LY) - 1), LM), color: MKC[k.key]})).filter(x => fin(x.value)).sort((a, b) => b.value - a.value);
-  hbarCompare('chDSImpMkt10', {items: items.map(x => ({label: x.label, value: x.value, color: x.color})), unit: 'triệu USD', digits: 0, labelW: 104, ariaLabel: `Nhập khẩu sữa theo nước ${ytdLab}`});
-  foot('chDSImpMkt10', CUS_SRC, `Lũy kế T1–T${LMn}/${LY}, tự cộng từ số tháng.`);
+  const items = MK.map(k => ({label: k.name, value: periodSum(k.m, mYtdLab), prev: yearSum(k.m, String(Number(MLY) - 1), MLM), color: MKC[k.key]})).filter(x => fin(x.value)).sort((a, b) => b.value - a.value);
+  hbarCompare('chDSImpMkt10', {items: items.map(x => ({label: x.label, value: x.value, color: x.color})), unit: 'triệu USD', digits: 0, labelW: 104, ariaLabel: `Nhập khẩu sữa theo nước ${mYtdLab}`});
+  foot('chDSImpMkt10', CUS_SRC, `Lũy kế T1–T${MLMn}/${MLY}, tự cộng từ số tháng.`);
   const up = items.filter(x => fin(chg(x.prev, x.value))).sort((a, b) => chg(b.prev, b.value) - chg(a.prev, a.value))[0];
   insight('chDSImpMkt10', `${items[0].label} dẫn đầu với ${nf(items[0].value, 0)} triệu USD; tăng mạnh nhất so cùng kỳ là ${up.label} (${sg(chg(up.prev, up.value), 0)}%).`);
 }

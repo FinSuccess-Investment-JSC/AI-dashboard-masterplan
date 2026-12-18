@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-18",
   "about": "BĐS dân dụng · Bức tranh ngành › 05 Chính sách (khung Điện, 02/12/2026). Nhóm theo khâu chuỗi giá trị: đất (đầu vào) → pháp lý dự án (sản xuất) → bán hàng, NOXH (đầu ra) → vốn. Sửa file này rồi chạy python scripts/build_realestate_policy.py để ghi data/realestate-policy.js.",
   "tickers": ["VHM", "NVL", "KDH", "NLG", "DXG", "AGG", "PDR", "DIG", "CEO", "TCH", "NTL"],
   "legacy_keys": {"land": "1.1", "housing": "3.3", "kdbds": "3.1", "nq171": "2.1", "law": "2.2", "credit": "4.1", "docs": "2.2"},
@@ -108,19 +108,26 @@
       "framework": [
         ["Đến 31/12/2025", "Bảng giá 5 năm của tỉnh (giai đoạn 2020–2024, kéo dài)"],
         ["01/01/2026 – 31/12/2027", "Bảng giá hằng năm (Luật 146/2025/QH15); NQ 254/2025/QH15 áp tới 31/12/2027"],
-        ["Từ 01/01/2028", "Bảng giá và hệ số điều chỉnh do HĐND tỉnh quyết định 3 năm/lần (Luật Đất đai sửa đổi)"],
+        ["Từ 01/01/2028", "Bảng giá và hệ số điều chỉnh do HĐND tỉnh quyết định 3 năm/lần (Luật Đất đai 47/2026/QH16, hiệu lực 01/07/2027)"],
+        ["Năm 2027", "TP.HCM: QĐ 7823/QĐ-UBND duyệt dự án hệ số điều chỉnh giá đất 2027 (áp dụng 01/01/2027 theo Điều 8 NQ 254/2025/QH15) và dự án sửa bảng giá (sửa NQ 87/2025/NQ-HĐND, khảo sát 7.505 tuyến đường), HĐND chưa thông qua; Hà Nội: HĐND chốt ngưỡng hệ số 0,85–1,5 làm căn cứ sửa bảng giá (08/12/2026), bảng giá NQ 52/2025/NQ-HĐND vẫn áp dụng"],
         ["Còn chờ", "Hệ số điều chỉnh của từng tỉnh; nghị định hướng dẫn"]
       ],
       "src": [
         {"label": "Mekong ASEAN 21/11/2026", "url": "https://mekongasean.vn/quoc-hoi-thong-qua-cac-chinh-sach-moi-ve-dat-dai-62091.html"},
-        {"label": "Thị trường Tài chính Tiền tệ", "url": "https://thitruongtaichinhtiente.vn/quoc-hoi-chinh-thuc-thong-qua-3-luat-lon-ve-nha-o-dat-dai-va-bat-dong-san-87227.html"}
+        {"label": "Thị trường Tài chính Tiền tệ", "url": "https://thitruongtaichinhtiente.vn/quoc-hoi-chinh-thuc-thong-qua-3-luat-lon-ve-nha-o-dat-dai-va-bat-dong-san-87227.html"},
+        {"label": "Xây dựng chính sách 25/11/2026 · TP.HCM", "url": "https://xaydungchinhsach.chinhphu.vn/tp-hcm-xay-he-so-dieu-chinh-gia-dat-nam-2027-119261125112339081.htm"},
+        {"label": "Hà Nội mới 08/12/2026", "url": "https://hanoimoi.vn/ha-noi-quy-dinh-hai-nguong-he-so-lam-can-cu-sua-doi-bang-gia-dat-1769599.html"}
       ],
       "sources": [
         {"label": "Mekong ASEAN · Luật Đất đai sửa đổi (21/11/2026)", "url": "https://mekongasean.vn/quoc-hoi-thong-qua-cac-chinh-sach-moi-ve-dat-dai-62091.html"},
         {"label": "Thị trường Tài chính Tiền tệ · 3 luật thông qua 21/11/2026", "url": "https://thitruongtaichinhtiente.vn/quoc-hoi-chinh-thuc-thong-qua-3-luat-lon-ve-nha-o-dat-dai-va-bat-dong-san-87227.html"},
         {"label": "Tin nhanh chứng khoán · bỏ giá đất cụ thể", "url": "https://www.tinnhanhchungkhoan.vn/bo-gia-dat-cu-the-nha-nuoc-quyet-dinh-gia-dat-dua-tren-bang-gia-dat-va-he-so-k-post401828.html"},
         {"label": "Mekong ASEAN · Luật 146/2025/QH15", "url": "https://mekongasean.vn/loat-thay-doi-trong-chinh-sach-dat-dai-co-hieu-luc-tu-112026-50150.html"},
-        {"label": "Luật Việt Nam · NQ 254/2025/QH15", "url": "https://luatvietnam.vn/tin-van-ban-moi/da-co-nghi-quyet-254-2025-qh15-ve-co-che-thao-go-kho-khan-vuong-mac-trong-thi-hanh-luat-dat-dai-186-105881-article.html"}
+        {"label": "Luật Việt Nam · NQ 254/2025/QH15", "url": "https://luatvietnam.vn/tin-van-ban-moi/da-co-nghi-quyet-254-2025-qh15-ve-co-che-thao-go-kho-khan-vuong-mac-trong-thi-hanh-luat-dat-dai-186-105881-article.html"},
+        {"label": "Xây dựng chính sách · Luật Đất đai 47/2026/QH16 (15/12/2026)", "url": "https://xaydungchinhsach.chinhphu.vn/nhung-diem-moi-cua-luat-dat-dai-so-47-2026-qh16-119261212052619807.htm"},
+        {"label": "Xây dựng chính sách · TP.HCM hệ số điều chỉnh giá đất 2027 (25/11/2026)", "url": "https://xaydungchinhsach.chinhphu.vn/tp-hcm-xay-he-so-dieu-chinh-gia-dat-nam-2027-119261125112339081.htm"},
+        {"label": "CafeF · TP.HCM duyệt dự án sửa bảng giá đất từ 01/01/2027 (07/12/2026)", "url": "https://cafef.vn/tphcm-phe-duyet-du-an-sua-doi-bo-sung-bang-gia-dat-ap-dung-tu-ngay-1-1-2027-188261207135237432.chn"},
+        {"label": "Hà Nội mới · ngưỡng hệ số 0,85–1,5 (08/12/2026)", "url": "https://hanoimoi.vn/ha-noi-quy-dinh-hai-nguong-he-so-lam-can-cu-sua-doi-bang-gia-dat-1769599.html"}
       ]
     },
     {
@@ -157,7 +164,7 @@
       "explain": "Quốc hội thông qua luật sửa 3 luật thuế ngày 20/11/2026 (475/477 phiếu): đất bỏ hoang chịu 0,2% và không được hưởng mức thấp hơn cho phần trong hạn mức; đất dùng sai mục đích giữ 0,15%. Luật có hiệu lực 01/01/2027, riêng quy định đất bỏ hoang từ 01/07/2027. Việc xác định đất bỏ hoang theo pháp luật đất đai. Thuế đánh vào nhà, đất thứ hai không có trong luật đã thông qua; thuế thu nhập cá nhân khi bán bất động sản giữ 2% giá chuyển nhượng theo Luật Thuế TNCN 109/2025/QH15 (hiệu lực 01/07/2026).",
       "pitfall": "0,2% là thuế đất hằng năm; khoản nặng hơn với dự án chậm là tiền sử dụng đất tăng thêm theo Luật Đất đai sửa đổi, mức thu chờ nghị định.",
       "framework": [
-        ["Văn bản", "Luật sửa đổi Luật Thuế TNDN, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế TNCN (thông qua 20/11/2026)"],
+        ["Văn bản", "Luật 33/2026/QH16 sửa đổi Luật Thuế TNDN, Luật Thuế sử dụng đất phi nông nghiệp, Luật Thuế TNCN (thông qua 20/11/2026)"],
         ["Hiệu lực", "01/01/2027; quy định đất bỏ hoang, sai mục đích từ 01/07/2027"],
         ["Thuế suất hiện hành", "Luật 48/2010/QH12 Điều 7: đất ở 0,03% / 0,07% / 0,15% theo bậc hạn mức; đất sai mục đích, chưa sử dụng đúng quy định 0,15%"],
         ["Nhà, đất thứ hai", "Chưa có thuế riêng trong luật đã thông qua"],
@@ -172,7 +179,8 @@
         {"label": "Luật Việt Nam · Luật Thuế sử dụng đất phi nông nghiệp 48/2010/QH12", "url": "https://luatvietnam.vn/dat-dai/luat-thue-dat-phi-nong-nghiep-2010-53467-d1.html"},
         {"label": "LSVN · tờ trình sửa 3 luật thuế (23/10/2026)", "url": "https://lsvn.vn/quoc-hoi-nghe-to-trinh-va-bao-cao-tham-tra-luat-sua-doi-bo-sung-mot-so-dieu-cua-3-luat-ve-thue-a181417.html"},
         {"label": "Thư viện pháp luật · thuế TNCN chuyển nhượng BĐS theo Luật 109/2025/QH15", "url": "https://thuvienphapluat.vn/phap-luat-nha-dat/cach-tinh-thue-chuyen-nhuong-dat-moi-nhat-2026-theo-luat-thue-tncn-2025-14086.html"},
-        {"label": "VnExpress · tiền đất tăng thêm khi chậm sử dụng", "url": "https://vnexpress.net/thong-qua-luat-dat-dai-sua-doi-bo-sung-quyen-loi-nguoi-bi-thu-hoi-dat-5147331.html"}
+        {"label": "VnExpress · tiền đất tăng thêm khi chậm sử dụng", "url": "https://vnexpress.net/thong-qua-luat-dat-dai-sua-doi-bo-sung-quyen-loi-nguoi-bi-thu-hoi-dat-5147331.html"},
+        {"label": "Cổng Pháp luật quốc gia · công bố Luật 33/2026/QH16 (12/12/2026)", "url": "https://phapluat.gov.vn/tin-tuc/chinh-sach-moi/cong-bo-lenh-cua-chu-tich-nuoc-ve-10-luat-linh-vuc-kinh-te-tai-chinh-dau-tu"}
       ]
     },
     {
@@ -281,8 +289,9 @@
       "explain": "Quốc hội thông qua Luật Nhà ở (sửa đổi) 467/485 phiếu, Luật Đất đai (sửa đổi) 466/479 phiếu, Luật Kinh doanh BĐS (sửa đổi) 471/479 phiếu ngày 21/11/2026; cả ba hiệu lực 01/07/2027. Đánh giá lợi, thiệt theo mã là nhận định của FinSuccess từ dữ kiện dự án thật của từng doanh nghiệp; mức tiền đất tăng thêm, hệ số điều chỉnh và nghị định hướng dẫn chưa có.",
       "pitfall": "Luật đã thông qua nhưng chưa có hiệu lực; nửa cuối 2027 luật mới đã chạy mà giá đất vẫn tính theo cách cũ tới 31/12/2027.",
       "framework": [
-        ["Thông qua", "21/11/2026, kỳ họp thứ 2 Quốc hội khóa XVI"],
-        ["Hiệu lực", "01/07/2027 (Luật Đất đai trừ một số khoản có hiệu lực riêng)"],
+        ["Thông qua", "21/11/2026, kỳ họp thứ 2 Quốc hội khóa XVI: Luật Đất đai 47/2026/QH16, Luật KD BĐS 48/2026/QH16, Luật Nhà ở 56/2026/QH16 (công bố lệnh Chủ tịch nước 11/12/2026)"],
+        ["Hiệu lực", "01/07/2027 (Luật Đất đai trừ một số khoản có hiệu lực riêng; Luật KD BĐS: khoản 1 Điều 64 từ 15/01/2027)"],
+        ["Hết hiệu lực từ 01/07/2027", "Luật KD BĐS 29/2023/QH15, Luật Nhà ở 27/2023/QH15 và NQ 201/2025/QH15 (trừ điều khoản chuyển tiếp)"],
         ["Chờ nghị định", "Tỷ lệ bồi thường từng tỉnh; danh mục thủ tục phân cấp; hệ số điều chỉnh; tỷ lệ đất nhà cho thuê + NOXH; mức tiền đất tăng thêm; tiêu chí “trở ngại khách quan”"]
       ],
       "src": [
@@ -296,7 +305,10 @@
         {"label": "VOV · cơ chế định giá, thu hồi đất", "url": "https://vov.vn/xa-hoi/quoc-hoi-thong-qua-luat-dat-dai-voi-nhieu-co-che-moi-ve-dinh-gia-thu-hoi-dat-post1351872.vov"},
         {"label": "Công lý · Luật KD BĐS sửa đổi", "url": "https://congly.vn/quoc-hoi-thong-qua-luat-kinh-doanh-bat-dong-san-sua-doi-siet-chat-dieu-kien-kinh-doanh-bao-ve-nguoi-mua-nha-548611.html"},
         {"label": "Vietnam+ · Luật Nhà ở sửa đổi, chương nhà cho thuê", "url": "https://www.vietnamplus.vn/luat-nha-o-sua-doi-them-chuong-ve-nha-cho-thue-cat-34-dieu-kien-kinh-doanh-post1143529.vnp"},
-        {"label": "CafeF · thuế 0,2% đất bỏ hoang", "url": "https://cafef.vn/quoc-hoi-chot-ap-thue-02-voi-dat-bo-hoang-188261120185354019.chn"}
+        {"label": "CafeF · thuế 0,2% đất bỏ hoang", "url": "https://cafef.vn/quoc-hoi-chot-ap-thue-02-voi-dat-bo-hoang-188261120185354019.chn"},
+        {"label": "Cổng Pháp luật quốc gia · Luật Đất đai 47/2026/QH16 (12/12/2026)", "url": "https://phapluat.gov.vn/tin-tuc/chinh-sach-moi/cong-bo-lenh-cua-chu-tich-nuoc-ve-10-luat-linh-vuc-kinh-te-tai-chinh-dau-tu"},
+        {"label": "Dân chủ & Pháp luật · Luật KD BĐS 48/2026/QH16 (15/12/2026)", "url": "https://danchuphapluat.vn/nhieu-quy-dinh-moi-huong-toi-minh-bach-hoa-thi-truong-bat-dong-san-10942.html"},
+        {"label": "Luật Việt Nam · Luật Nhà ở 56/2026/QH16", "url": "https://luatvietnam.vn/dat-dai/luat-nha-o-2026-so-56-2026-qh16-459284-d1.html"}
       ]
     },
     {
@@ -338,7 +350,7 @@
       "explain": "Các trần thu tiền (cọc ≤5% khi dự án đủ điều kiện kinh doanh, lần đầu ≤30% gồm cọc, trước bàn giao ≤70% hoặc 50% với bên bán có vốn nước ngoài, chưa cấp sổ ≤95%) đã có từ Luật KD BĐS 29/2023/QH15 và được giữ trong luật sửa đổi. Điểm mới: cấm thu tiền dưới mọi hình thức trước khi dự án đủ điều kiện, vốn chủ sở hữu tối thiểu 20% (dự án dưới 20 ha) / 15% (từ 20 ha) đưa vào luật, hạn nộp hồ sơ cấp sổ 50 ngày sau bàn giao hoặc thanh toán đủ.",
       "pitfall": "Trần 70% là tổng tiền khách trả trước bàn giao, không phải phần chi phí dự án; phần còn lại chủ đầu tư phải lo bằng vốn chủ và vốn vay.",
       "framework": [
-        ["Văn bản", "Luật KD BĐS (sửa đổi), thông qua 21/11/2026 (471/479 phiếu), hiệu lực 01/07/2027"],
+        ["Văn bản", "Luật KD BĐS 48/2026/QH16, thông qua 21/11/2026 (471/479 phiếu), hiệu lực 01/07/2027, thay Luật 29/2023/QH15"],
         ["Giữ từ luật 2023", "Cọc ≤5%; lần đầu ≤30%; trước bàn giao ≤70% (50% bên bán có vốn nước ngoài); chưa cấp sổ ≤95%"],
         ["Mới", "Cấm thu tiền trước khi đủ điều kiện; vốn chủ ≥20%/15% trong luật; hạn 50 ngày nộp hồ sơ cấp sổ"]
       ],
@@ -350,7 +362,8 @@
         {"label": "Thị trường Tài chính Tiền tệ · 3 luật thông qua", "url": "https://thitruongtaichinhtiente.vn/quoc-hoi-chinh-thuc-thong-qua-3-luat-lon-ve-nha-o-dat-dai-va-bat-dong-san-87227.html"},
         {"label": "Công lý · Luật KD BĐS sửa đổi siết điều kiện", "url": "https://congly.vn/quoc-hoi-thong-qua-luat-kinh-doanh-bat-dong-san-sua-doi-siet-chat-dieu-kien-kinh-doanh-bao-ve-nguoi-mua-nha-548611.html"},
         {"label": "Tiền Phong · không thu quá 95% khi chưa cấp sổ", "url": "https://tienphong.vn/chu-dau-tu-khong-duoc-thu-qua-95-gia-tri-hop-dong-neu-chua-duoc-cap-so-post1590901.tpo"},
-        {"label": "VnEconomy · đặt cọc không quá 5% giá bán", "url": "https://vneconomy.vn/chu-dau-tu-du-an-bat-dong-san-chi-duoc-thu-tien-dat-coc-khong-qua-5-gia-ban.htm"}
+        {"label": "VnEconomy · đặt cọc không quá 5% giá bán", "url": "https://vneconomy.vn/chu-dau-tu-du-an-bat-dong-san-chi-duoc-thu-tien-dat-coc-khong-qua-5-gia-ban.htm"},
+        {"label": "Dân chủ & Pháp luật · Luật KD BĐS 48/2026/QH16 (15/12/2026)", "url": "https://danchuphapluat.vn/nhieu-quy-dinh-moi-huong-toi-minh-bach-hoa-thi-truong-bat-dong-san-10942.html"}
       ]
     },
     {
@@ -447,7 +460,7 @@
       "explain": "Nhà ở xã hội có biên lợi nhuận định mức thấp nhưng được miễn tiền sử dụng đất, vay ưu đãi và nay không tính phần dư nợ tăng thêm vào giới hạn tín dụng BĐS. NQ 201/2025/QH15 rút ít nhất 350 ngày thủ tục; NĐ 261/2025 (hiệu lực 10/10/2025) nâng trần thu nhập người mua và cố định lãi vay Ngân hàng Chính sách xã hội 5,4%/năm. Theo NHNN, giải ngân chậm chủ yếu vì thiếu dự án NOXH đủ điều kiện; chương trình cho người dưới 35 tuổi vay mua NOXH mới giải ngân khoảng 383 tỷ đồng sau một năm.",
       "pitfall": "Số căn “hoàn thành” là số Bộ Xây dựng tổng hợp từ địa phương; kế hoạch năm 2026 khác nhau giữa các văn bản giao chỉ tiêu.",
       "framework": [
-        ["NQ 201/2025/QH15", "Cơ chế đặc thù NOXH, rút ≥350 ngày thủ tục"],
+        ["NQ 201/2025/QH15", "Cơ chế đặc thù NOXH, rút ≥350 ngày thủ tục; hết hiệu lực 01/07/2027 khi Luật Nhà ở 56/2026/QH16 có hiệu lực (trừ quy định chuyển tiếp Điều 129)"],
         ["NĐ 261/2025/NĐ-CP", "Trần thu nhập 20 / 30 / 40 triệu đồng/tháng; lãi vay NHCSXH 5,4%/năm; hiệu lực 10/10/2025"],
         ["NĐ 302/2025/NĐ-CP", "Quỹ nhà ở quốc gia hai cấp"],
         ["Tín dụng", "Dư nợ NOXH tăng thêm không tính vào giới hạn tín dụng BĐS; dư nợ NOXH hơn 51 nghìn tỷ đồng (31/8/2026)"]
@@ -468,7 +481,8 @@
         {"label": "Luật Việt Nam · 6 điểm mới NĐ 261/2025", "url": "https://luatvietnam.vn/dat-dai-nha-o/6-diem-moi-cua-nghi-dinh-261-2025-nd-cp-ve-chinh-sach-nha-o-xa-hoi-567-104667-article.html"},
         {"label": "Thư viện pháp luật · NQ 201/2025/QH15", "url": "https://thuvienphapluat.vn/van-ban/EN/Xay-dung-Do-thi/Resolution-201-2025-QH15-piloting-certain-special-mechanisms-and-policies-for-social-housing-development/659586/tieng-anh.aspx"},
         {"label": "VietnamFinance · Quỹ nhà ở quốc gia hai cấp", "url": "https://vietnamfinance.vn/chinh-phu-ra-quy-dinh-ve-quy-nha-o-quoc-gia-hai-cap-d136004.html"},
-        {"label": "VnBusiness · tín dụng BĐS vượt 5,2 triệu tỷ (15/10/2026)", "url": "https://vnbusiness.vn/tin-dung-bat-dong-san-vuot-52-trieu-ty-dong-ap-luc-thanh-khoan-gia-tang.html"}
+        {"label": "VnBusiness · tín dụng BĐS vượt 5,2 triệu tỷ (15/10/2026)", "url": "https://vnbusiness.vn/tin-dung-bat-dong-san-vuot-52-trieu-ty-dong-ap-luc-thanh-khoan-gia-tang.html"},
+        {"label": "Luật Việt Nam · Luật Nhà ở 56/2026/QH16", "url": "https://luatvietnam.vn/dat-dai/luat-nha-o-2026-so-56-2026-qh16-459284-d1.html"}
       ]
     },
     {

@@ -267,6 +267,20 @@
    "title": "Xuất khẩu tôm Việt Nam 11 tháng đạt 4,6 tỷ USD và thách thức từ các thị trường lớn",
    "url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-viet-nam-11-thang-dat-4-6-ty-usd-va-thach-thuc-tu-cac-thi-truong-lon-40014.html",
    "published_at": "2026-12-17"
+  },
+  {
+   "id": "a39",
+   "source_name": "Doanh nhân – Báo Pháp luật Việt Nam",
+   "title": "Doanh thu tháng 11 của Vĩnh Hoàn (VHC) tăng tốc, thị trường Trung Quốc và Mỹ cùng bứt phá",
+   "url": "https://doanhnhan.baophapluat.vn/doanh-thu-thang-11-cua-vinh-hoan-vhc-tang-toc-thi-truong-trung-quoc-va-my-cung-but-pha.html",
+   "published_at": "2026-12-16"
+  },
+  {
+   "id": "a40",
+   "source_name": "Doanh nhân – Báo Pháp luật Việt Nam",
+   "title": "Thực phẩm Sao Ta (FMC): Doanh số tháng 11 tăng gần 26%, sản lượng tôm tiêu thụ tăng 18%",
+   "url": "https://doanhnhan.baophapluat.vn/thuc-pham-sao-ta-fmc-doanh-so-thang-11-tang-gan-26-san-luong-tom-tieu-thu-tang-18.html",
+   "published_at": "2026-12-02"
   }
  ],
  "events": [
@@ -1306,6 +1320,64 @@
     "a38"
    ],
    "impact": "Biến số liên quan: tốc độ tăng xuất khẩu tôm, tỷ trọng Mỹ của FMC, MPC."
+  },
+  {
+   "id": "ev40",
+   "title": "Vĩnh Hoàn tháng 11: doanh thu 1.407 tỷ đồng (+46%), Mỹ +87%, Trung Quốc +97%",
+   "summary": "Doanh thu tháng 11/2026 của VHC đạt 1.407 tỷ đồng, tăng 46% so với cùng kỳ. Mỹ 505 tỷ đồng (+87%), EU 222 tỷ đồng (+37%), Trung Quốc 153 tỷ đồng (+97%), nội địa khoảng 335 tỷ đồng (+21%), thị trường khác 192 tỷ đồng (+9%). Theo sản phẩm: cá tra 705 tỷ đồng (khoảng +50%), sản phẩm hỗn hợp 286 tỷ đồng (+73%), phụ phẩm 255 tỷ đồng (+37%).",
+   "new_information": "Tháng 11 tăng tốc so với tháng 10 (+17%), chủ yếu nhờ Mỹ và Trung Quốc. Bài nêu lũy kế 11 tháng khoảng 10.900 tỷ đồng (+11%), trùng con số 10 tháng đã ghi ở ev17 nên chưa dùng số lũy kế này.",
+   "key_figures": [
+    "Doanh thu T11: 1.407 tỷ đồng, +46% YoY",
+    "Mỹ: 505 tỷ đồng, +87%",
+    "EU: 222 tỷ đồng, +37%",
+    "Trung Quốc: 153 tỷ đồng, +97%",
+    "Cá tra: 705 tỷ đồng, khoảng +50%"
+   ],
+   "companies": [
+    "VHC"
+   ],
+   "segments": [
+    "Cá tra"
+   ],
+   "category": "companies",
+   "topic_ids": [
+    "earnings_pang",
+    "china_shift_pang"
+   ],
+   "importance": 3,
+   "event_date": "",
+   "article_ids": [
+    "a39"
+   ],
+   "impact": "Biến số liên quan: doanh thu theo thị trường của VHC."
+  },
+  {
+   "id": "ev41",
+   "title": "Sao Ta tháng 11: doanh số 20,33 triệu USD (+26%), tôm tiêu thụ +18%",
+   "summary": "Doanh số tháng 11/2026 của FMC đạt 20,33 triệu USD, tăng gần 26% so với cùng kỳ nhưng giảm 25,8% so với tháng 10 (27,38 triệu USD). Sản xuất 1.986 tấn tôm thành phẩm (tương đương cùng kỳ), tiêu thụ 1.760 tấn (+18%); đã hoàn tất thả giống ở cả hai khu nuôi.",
+   "new_information": "Tháng thứ hai liên tiếp tăng so với cùng kỳ sau 4 tháng giảm; số là doanh số tháng theo công bố của công ty, không phải doanh thu thuần BCTC.",
+   "key_figures": [
+    "Doanh số T11: 20,33 triệu USD, +gần 26% YoY",
+    "So với T10: −25,8%",
+    "Tôm thành phẩm sản xuất: 1.986 tấn",
+    "Tôm tiêu thụ: 1.760 tấn, +18%"
+   ],
+   "companies": [
+    "FMC"
+   ],
+   "segments": [
+    "Tôm"
+   ],
+   "category": "companies",
+   "topic_ids": [
+    "earnings_shrimp"
+   ],
+   "importance": 2,
+   "event_date": "",
+   "article_ids": [
+    "a40"
+   ],
+   "impact": "Biến số liên quan: doanh thu FMC, sản lượng tôm chế biến."
   }
  ],
  "topics": [
@@ -1439,7 +1511,7 @@
    "analyzed": "2026-11-28",
    "background": "Quý III/2026: VHC doanh thu 3.316 tỷ đồng (−4,4%), lãi sau thuế giảm gần một nửa; ANV doanh thu +4% nhưng lãi −27%. Tháng 10, doanh thu VHC tăng lại 17%. 9 tháng, ANV mới đạt 50% kế hoạch lợi nhuận.",
    "impact": "Doanh thu, biên gộp, lợi nhuận theo quý · VHC · ANV",
-   "next_check": "Doanh thu tháng 11 của VHC (giữa tháng 12), BCTC quý IV/2026 (cuối tháng 1/2027).",
+   "next_check": "Doanh thu tháng 12 và cả năm 2026 của VHC (giữa tháng 1/2027), BCTC quý IV/2026 (cuối tháng 1/2027).",
    "related_data": [
     [
      "So sánh doanh nghiệp",
@@ -1460,7 +1532,7 @@
    "analyzed": "2026-11-28",
    "background": "FMC 9 tháng: doanh thu thuần 5.599,5 tỷ đồng (−15,9%) nhưng lãi sau thuế 452,4 tỷ đồng (+80,1%); doanh số tháng 10 tăng lại sau 4 tháng giảm. MPC 9 tháng xuất khẩu 440,7 triệu USD (+16,9%), Mỹ +16%.",
    "impact": "Doanh thu, lợi nhuận theo quý · FMC · MPC",
-   "next_check": "Doanh số tháng 11 của FMC (đầu tháng 12), BCTC quý IV/2026 (cuối tháng 1/2027).",
+   "next_check": "Doanh số tháng 12 của FMC (đầu tháng 1/2027), BCTC quý IV/2026 (cuối tháng 1/2027).",
    "related_data": [
     [
      "So sánh doanh nghiệp",

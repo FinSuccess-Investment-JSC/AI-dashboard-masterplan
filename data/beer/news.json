@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-18",
   "categories": {"tax": "Thuế TTĐB & VAT", "law": "Nồng độ cồn", "earnings": "Kết quả kinh doanh", "pricing": "Giá bán & chi phí", "competition": "Thị phần & cạnh tranh", "investment": "Đầu tư nhà máy", "capital": "Cổ tức & cổ đông", "market": "Tiêu thụ & kênh"},
   "articles": [
     {"id": "a1", "source_name": "CafeF", "title": "SABECO lãi 3.761 tỷ đồng sau 9 tháng, tạm ứng cổ tức tiền mặt 30%", "url": "https://cafef.vn/sabeco-lai-3761-ty-dong-sau-9-thang-tam-ung-co-tuc-tien-mat-30-188261030165655227.chn", "published_at": "2026-10-30"},
@@ -26,7 +26,8 @@
     {"id": "a22", "source_name": "Doanh nhân (Báo Pháp luật VN)", "title": "Thương mại Bia Hà Nội (HAT) giảm 64% lợi nhuận quý 3, doanh nghiệp hoàn toàn sạch nợ vay", "url": "https://doanhnhan.baophapluat.vn/thuong-mai-bia-ha-noi-hat-giam-64-loi-nhuan-quy-3-doanh-nghiep-hoan-toan-sach-no-vay.md", "published_at": "2026-10-23"},
     {"id": "a23", "source_name": "Doanh nhân (Báo Pháp luật VN)", "title": "Bia Hà Nội - Thanh Hóa (THB) báo lãi 5,56 tỷ đồng sau 9 tháng, nợ phải trả tăng cao", "url": "https://doanhnhan.baophapluat.vn/bia-ha-noi-thanh-hoa-thb-bao-lai-5-56-ty-dong-sau-9-thang-no-phai-tra-tang-cao.md", "published_at": "2026-10-21"},
     {"id": "a24", "source_name": "MoneyF (theo Kinh tế Chứng khoán)", "title": "Sabeco (SAB) sắp chi gần 4.000 tỷ đồng tạm ứng cổ tức, hơn 90% về tay 2 cổ đông", "url": "https://moneyf.vn/sabeco-sab-sap-chi-gan-4000-ty-dong-tam-ung-co-tuc-qifk077a", "published_at": "2026-11-17"},
-    {"id": "a25", "source_name": "Mekong ASEAN", "title": "ĐHĐCĐ Habeco 2026: Chỉ tiêu lợi nhuận giảm sâu, tham vọng mở rộng thị phần phía Nam", "url": "https://mekongasean.vn/dhdcd-habeco-2026-chi-tieu-loi-nhuan-giam-sau-tham-vong-mo-rong-thi-phan-phia-nam-54350.html", "published_at": "2026-04-22"}
+    {"id": "a25", "source_name": "Mekong ASEAN", "title": "ĐHĐCĐ Habeco 2026: Chỉ tiêu lợi nhuận giảm sâu, tham vọng mở rộng thị phần phía Nam", "url": "https://mekongasean.vn/dhdcd-habeco-2026-chi-tieu-loi-nhuan-giam-sau-tham-vong-mo-rong-thi-phan-phia-nam-54350.html", "published_at": "2026-04-22"},
+    {"id": "a26", "source_name": "Báo Đầu tư", "title": "Khai xuân thịnh vượng, đón lộc vàng may mắn cùng Bia Hà Nội Tết 2027", "url": "https://baodautu.vn/khai-xuan-thinh-vuong-don-loc-vang-may-man-cung-bia-ha-noi-tet-2027-d751935.html", "published_at": "2026-12-01"}
   ],
   "events": [
     {"id": "e1", "title": "Thuế TTĐB bia lên 70% từ 1/1/2027",
@@ -172,7 +173,13 @@
      "new_information": "Nghị định 100 – mốc khiến kênh uống tại quán giảm từ 2020 – hết hiệu lực; quy định thay thế còn nặng hơn.",
      "key_figures": ["Nghị định 81/2026 hiệu lực 15/5/2026, bãi bỏ NĐ 100/2019 và NĐ 123/2021", "Phạt nồng độ cồn (NĐ 168, theo bài): xe máy 12–14 triệu đồng, ô tô 34–40 triệu đồng"],
      "companies": [], "segments": ["Nồng độ cồn"], "category": "law", "topic_ids": ["law"], "importance": 2, "event_date": "2026-05-15", "article_ids": ["a18", "a19"],
-     "impact": "Kênh uống tại chỗ tiếp tục yếu; dịch chuyển sang mua mang về – nơi Heineken mạnh hơn Sabeco."}
+     "impact": "Kênh uống tại chỗ tiếp tục yếu; dịch chuyển sang mua mang về – nơi Heineken mạnh hơn Sabeco."},
+    {"id": "e25", "title": "Habeco chạy khuyến mại Tết 2027 kéo dài qua mốc thuế 70%",
+     "summary": "Bia Hà Nội (Habeco) chạy chương trình khuyến mại \"Thấy Bia Hà Nội là thấy Tết\" từ 01/11/2026 đến hết 31/3/2027: mua 1 thùng có thẻ cào, giải Nhất 150 triệu đồng (10 giải), giải Nhì 20 triệu đồng (100 giải), giải Ba 1 triệu đồng, giải Tư và Năm 20.000 và 10.000 đồng. Bài đăng dạng giới thiệu chương trình của doanh nghiệp, không nêu giá bán.",
+     "new_information": "Thời gian khuyến mại phủ qua 1/1/2027 (thuế TTĐB bia lên 70%): Habeco hỗ trợ sức mua bằng quà theo thùng thay vì giảm giá niêm yết. Chưa thấy thông cáo tăng/giữ giá Tết 2027 của Sabeco, Habeco, Heineken (rà 18/12/2026).",
+     "key_figures": ["Khuyến mại 01/11/2026–31/3/2027, áp dụng theo thùng", "10 giải Nhất × 150 triệu đồng; 100 giải Nhì × 20 triệu đồng"],
+     "companies": ["BHN"], "segments": ["Khuyến mại Tết"], "category": "pricing", "topic_ids": ["habeco", "sintax"], "importance": 1, "event_date": "2026-11-01", "article_ids": ["a26"],
+     "impact": "Chi phí bán hàng quý IV/2026–quý I/2027 của BHN tăng; đỡ sản lượng kênh mua mang về quanh Tết khi giá sau thuế 70% có thể tăng."}
   ],
   "topics": [
     {"id": "sintax", "title": "Thuế TTĐB bia tăng bậc từ 2027",

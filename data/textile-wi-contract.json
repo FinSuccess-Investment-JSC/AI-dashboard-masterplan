@@ -77,16 +77,16 @@
    "note": "Cửa sổ 2 năm để Wi trả theo tháng. to_time = hôm nay khi gọi lại."
   },
   {
-   "block": "sector_ratio_recent",
+   "block": "sector_ratio_v3",
    "tool": "wi_data_sector",
    "input": {
     "action": "get_data",
     "endpoint_name": "sector_ratio_daily",
-    "filters": "{\"sector_id\":\"204,207,252\"}",
+    "filters": "{\"sector_id\":\"587,588\"}",
     "columns": "sector_id,trading_date,pe,pb,market_cap",
     "by_time": "trading_date",
-    "from_time": "2025-04-01",
-    "to_time": "2026-10-08",
+    "from_time": "2025-02-01",
+    "to_time": "2026-12-18",
     "limit": 1000
    },
    "cadence": "daily",
@@ -97,7 +97,7 @@
     "from_time"
    ],
    "pick": "max_to_time",
-   "note": "252 (sợi tổng hợp) hiện không có số trên Wi."
+   "note": "Định giá ngành theo cây v3 (cấp 5): 587 May mặc, 588 Sợi."
   },
   {
    "block": "us_hs_apparel",
@@ -351,5 +351,36 @@
   "204": "Sản xuất sản phẩm may mặc công nghiệp",
   "207": "Sản xuất sợi và vải thành phẩm",
   "252": "Sợi tổng hợp"
- }
+ },
+ "sectors_v3": {
+  "587": "May mặc",
+  "588": "Sợi"
+ },
+ "sector_v3_note": "18/12/2026: Wi chuyển sang cây phân ngành v3 (wi_data_sector endpoint sectors, cấp 3/4/5); sector_id cũ (204,207,252) trả rỗng từ sau phiên 2026-10-09. Thay bằng sector_id v3 cấp 5 (587,588); đối chiếu mã cũ → mới, thành phần và kỳ giao nhau ở data/raw/wi/_sector_v3_map.json. Rổ v3 khác rổ cũ (vốn hóa và P/E cùng phiên lệch, xem map) nên KHÔNG nối hai chuỗi: khối mới tên sector_ratio_v3, khối sector_ratio cũ giữ nguyên (stale); lịch sử v2 đã dựng trước đây lưu ở data/raw/wi/_archive/<ngành>/sector_ratio_v2_legacy.json. Cửa sổ from_time chọn để số mã × số phiên ≤ 1000 dòng (không bị cắt).",
+ "retired_calls": [
+  {
+   "block": "sector_ratio_recent",
+   "tool": "wi_data_sector",
+   "input": {
+    "action": "get_data",
+    "endpoint_name": "sector_ratio_daily",
+    "filters": "{\"sector_id\":\"204,207,252\"}",
+    "columns": "sector_id,trading_date,pe,pb,market_cap",
+    "by_time": "trading_date",
+    "from_time": "2025-04-01",
+    "to_time": "2026-10-08",
+    "limit": 1000
+   },
+   "cadence": "daily",
+   "match_keys": [
+    "action",
+    "endpoint_name",
+    "filters",
+    "from_time"
+   ],
+   "pick": "max_to_time",
+   "note": "252 (sợi tổng hợp) hiện không có số trên Wi.",
+   "retired": "2026-12-18: sector_id cây cũ, Wi v3 trả rỗng"
+  }
+ ]
 }

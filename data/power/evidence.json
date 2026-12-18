@@ -51,13 +51,13 @@
  },
  {
   "block": "dien-17",
-  "claim": "Trần khung giá nhiệt điện than 2026 (QĐ 1692/QĐ-BCT)",
+  "claim": "Trần khung giá 2026 nhà máy nhiệt điện than do DNNN nắm 100% vốn điều lệ, dùng 100% vốn chủ sở hữu (QĐ 1692/QĐ-BCT) — không phải khung chung",
   "value": "2.218,95 đ/kWh",
   "url": "https://tapchicongthuong.vn/gia-phat-dien-toi-da-cho-nhiet-dien-than-nam-2026-la-2-218-95-dong-kwh-532494.htm",
   "opened_at": "2026-10-12",
   "quote": "Trong đó, mức giá tối đa là 2.218,95 đồng/kWh.",
   "status": "match",
-  "note": ""
+  "note": "Phạm vi đối chiếu tiêu đề QĐ trên PDF MOIT 18/12/2026; khung chung 2026 là QĐ 3244/QĐ-BCT (1.655,19)."
  },
  {
   "block": "dien-17",
@@ -2010,66 +2010,6 @@
   "note": "Bản tin Nhà đầu tư tháng 10/2026 (thời điểm 30/10/2026, đăng 20/11/2026), trang 3; T1–T9/2026 và 2025 khớp số cũ"
  },
  {
-  "block": "power-manual",
-  "claim": "VSH · capacity_mw · 2025",
-  "value": "356 MW",
-  "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VSH_Baocaothuongnien_2025.pdf",
-  "opened_at": "2026-11-28",
-  "quote": "Công ty quản lý ba nhà máy thủy điện với tổng công suất lắp đặt đạt 356 MW",
-  "status": "match",
-  "note": ""
- },
- {
-  "block": "power-manual",
-  "claim": "VSH · output · FY2025",
-  "value": "2.378,8 triệu kWh",
-  "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VSH_Baocaothuongnien_2025.pdf",
-  "opened_at": "2026-11-28",
-  "quote": "Tổng sản lượng điện thương phẩm Đạt 2.378,80 triệu kWh, đạt 124,15% so với kế hoạch năm 2025",
-  "status": "match",
-  "note": "Thương phẩm; BCTN cũng ghi 'Sản lượng điện: 2.616,15 triệu kWh' (định nghĩa khác, có thể gồm Thượng Kon Tum/sản xuất)"
- },
- {
-  "block": "power-manual",
-  "claim": "VSH · cgm_share · FY2025",
-  "value": "14,82 %",
-  "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VSH_Baocaothuongnien_2025.pdf",
-  "opened_at": "2026-11-28",
-  "quote": "tỷ lệ điện năng tham gia thị trường năm 2025 đạt 14,82%",
-  "status": "match",
-  "note": ""
- },
- {
-  "block": "power-manual",
-  "claim": "REE · output · FY2025",
-  "value": "11.352 triệu kWh",
-  "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/REE_Baocaothuongnien_2025.pdf",
-  "opened_at": "2026-11-28",
-  "quote": "tổng sản lượng điện thương phẩm đạt khoảng 11.352 triệu kWh, tăng 6,5% so với năm 2024",
-  "status": "match",
-  "note": "trên cơ sở 100% sản lượng các nhà máy (chú thích *)"
- },
- {
-  "block": "power-manual",
-  "claim": "HDG · capacity_mw · 2025",
-  "value": "462 MW",
-  "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/HDG_Baocaothuongnien_2025.pdf",
-  "opened_at": "2026-11-28",
-  "quote": "vận hành hiệu quả hệ thống nhà máy năng lượng với tổng công suất 462MW",
-  "status": "match",
-  "note": "Sau M&A La Trọng 22MW: 'nâng tổng công suất sở hữu lên trên 500MW'"
- },
- {
-  "block": "power-manual",
-  "claim": "PPC · output · FY2025",
-  "value": "3.651,3 triệu kWh",
-  "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/PPC_Baocaothuongnien_2025.pdf",
-  "opened_at": "2026-11-28",
-  "quote": "Sản lượng điện thương phẩm: 3.651,30 triệu kWh, đạt 81,17% so với kế hoạch",
-  "status": "match",
-  "note": "Sản xuất 4.035,24 triệu kWh"
- },
- {
   "block": "dien-18",
   "claim": "Điện thương phẩm 2030 KB cao, KB trung bình (dự thảo)",
   "value": "543,5 / 493,8 tỷ kWh",
@@ -2308,5 +2248,85 @@
   "quote": "Lũy kế 10 tháng năm 2025, sản lượng toàn hệ thống đạt 268,82 tỷ kWh ... Thủy điện: 87,58 tỷ kWh ... Nhiệt điện than: đạt 124,26 tỷ kWh ... Tua bin khí: 16,64 tỷ kWh ... Năng lượng tái tạo: 32,59 tỷ kWh ... Điện nhập khẩu: 7,38 tỷ kWh",
   "status": "match",
   "note": "EVN đăng 05/11/2025"
+ },
+ {
+  "block": "dien-17",
+  "claim": "Trần khung giá phát điện năm 2026 loại hình nhà máy nhiệt điện than — khung chung (QĐ 3244/QĐ-BCT, 04/12/2026)",
+  "value": "1.655,19 đ/kWh",
+  "url": "https://www.evn.com.vn/userfile/User/giangtcdl/files/2026/12/QD3244-20261207101629530.pdf",
+  "opened_at": "2026-12-18",
+  "quote": "1. Khung giá phát điện năm 2026 từ: 0 - 1.655,19 đồng/kWh (chưa bao gồm thuế giá trị gia tăng). Trong đó, mức giá tối đa là 1.655,19 đồng/kWh.",
+  "status": "match",
+  "note": "PDF EVN đăng 07/12/2026, 2 trang, sha256 09be7d5d97d7eddbae24c8e3a2291b9b46eaca9b714314acda4616262e0746ca; số/ngày QĐ theo bài EVN 07/12/2026."
+ },
+ {
+  "block": "dien-17",
+  "claim": "Trần khung giá 2026 nhà máy nhiệt điện than công suất dưới 200 MW (QĐ 2887/QĐ-BCT, 30/10/2026)",
+  "value": "2.230,51 đ/kWh",
+  "url": "https://www.evn.com.vn/userfile/User/giangtcdl/files/2026/11/QD2887-20261103153721583.pdf",
+  "opened_at": "2026-12-18",
+  "quote": "1. Khung giá phát điện năm 2026 là: 0 - 2.230,51 đồng/kWh (chưa bao gồm thuế giá trị gia tăng). Mức giá tối đa là 2.230,51 đồng/kWh.",
+  "status": "match",
+  "note": "PDF EVN đăng 03/11/2026, 2 trang, sha256 8a174552f866b5531c716e862d481a9e2f622a62f43290c0c8420e2601c11286."
+ },
+ {
+  "block": "power-manual",
+  "claim": "VSH · capacity_mw · 2025",
+  "value": "356 MW",
+  "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VSH_Baocaothuongnien_2025.pdf",
+  "opened_at": "2026-11-28",
+  "quote": "Công ty quản lý ba nhà máy thủy điện với tổng công suất lắp đặt đạt 356 MW",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "power-manual",
+  "claim": "VSH · output · FY2025",
+  "value": "2.378,8 triệu kWh",
+  "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VSH_Baocaothuongnien_2025.pdf",
+  "opened_at": "2026-11-28",
+  "quote": "Tổng sản lượng điện thương phẩm Đạt 2.378,80 triệu kWh, đạt 124,15% so với kế hoạch năm 2025",
+  "status": "match",
+  "note": "Thương phẩm; BCTN cũng ghi 'Sản lượng điện: 2.616,15 triệu kWh' (định nghĩa khác, có thể gồm Thượng Kon Tum/sản xuất)"
+ },
+ {
+  "block": "power-manual",
+  "claim": "VSH · cgm_share · FY2025",
+  "value": "14,82 %",
+  "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VSH_Baocaothuongnien_2025.pdf",
+  "opened_at": "2026-11-28",
+  "quote": "tỷ lệ điện năng tham gia thị trường năm 2025 đạt 14,82%",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "power-manual",
+  "claim": "REE · output · FY2025",
+  "value": "11.352 triệu kWh",
+  "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/REE_Baocaothuongnien_2025.pdf",
+  "opened_at": "2026-11-28",
+  "quote": "tổng sản lượng điện thương phẩm đạt khoảng 11.352 triệu kWh, tăng 6,5% so với năm 2024",
+  "status": "match",
+  "note": "trên cơ sở 100% sản lượng các nhà máy (chú thích *)"
+ },
+ {
+  "block": "power-manual",
+  "claim": "HDG · capacity_mw · 2025",
+  "value": "462 MW",
+  "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/HDG_Baocaothuongnien_2025.pdf",
+  "opened_at": "2026-11-28",
+  "quote": "vận hành hiệu quả hệ thống nhà máy năng lượng với tổng công suất 462MW",
+  "status": "match",
+  "note": "Sau M&A La Trọng 22MW: 'nâng tổng công suất sở hữu lên trên 500MW'"
+ },
+ {
+  "block": "power-manual",
+  "claim": "PPC · output · FY2025",
+  "value": "3.651,3 triệu kWh",
+  "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/PPC_Baocaothuongnien_2025.pdf",
+  "opened_at": "2026-11-28",
+  "quote": "Sản lượng điện thương phẩm: 3.651,30 triệu kWh, đạt 81,17% so với kế hoạch",
+  "status": "match",
+  "note": "Sản xuất 4.035,24 triệu kWh"
  }
 ]

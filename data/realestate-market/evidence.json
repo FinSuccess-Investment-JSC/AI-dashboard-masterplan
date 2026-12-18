@@ -698,5 +698,15 @@
   "quote": "trong quý 3/2026, toàn thị trường TP HCM chỉ ghi nhận 3.267 căn hộ và 30 căn bất động sản gắn liền với đất",
   "status": "match",
   "note": "Việt Báo 25/10/2026; chỉ 1 nguồn báo chí xác nhận trực tiếp số 3.267 (Realtique cũng nêu, không có URL báo cáo CBRE). Báo cáo gốc CBRE chưa mở được."
+ },
+ {
+  "block": "bds-44",
+  "claim": "SIP diện tích đất KCN cho thuê năm 2025 — thực tế (đối chiếu VDSC 2025F 45 ha)",
+  "value": "28,6 ha (kế hoạch 45 ha)",
+  "url": "https://vietnambiz.vn/dhdcd-sip-lai-quy-i-khoang-352-ty-co-dong-hoi-ve-chien-luoc-thu-hut-dau-tu-khi-dong-nai-trong-lo-trinh-len-thanh-pho-truc-thuoc-trung-uong-2026421123944831.htm",
+  "opened_at": "2026-12-18",
+  "quote": "Năm 2025, SIP đặt kế hoạch cho thuê 45 ha đất công nghiệp nhưng kết quả chỉ đạt 28,6 ha.",
+  "status": "match",
+  "note": "VietnamBiz đăng 21/04/2026, tường thuật ĐHĐCĐ SIP 2026 (sự kiện ~21/04/2026). Số thực tế công ty báo cáo, khái niệm 'cho thuê' (có thể khác 'ký mới' của VDSC). Chưa vẽ đè vào cột 2025F của chart (giữ khung VDSC), ghi ở chú thích nguồn. Cùng bài: kế hoạch 2026 khoảng 60 ha. KBC, LHG, NTC: chưa tìm được số thực tế cả năm 2025 có nguồn gốc (18/12/2026)."
  }
 ]

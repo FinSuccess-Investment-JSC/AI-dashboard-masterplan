@@ -244,8 +244,8 @@
   },
   "import_units": {
    "start": "2021-11",
-   "end": "2026-10",
-   "months": 47,
+   "end": "2026-11",
+   "months": 48,
    "missing": [
     "2021-12",
     "2022-01",
@@ -261,7 +261,7 @@
     "2024-10",
     "2025-12"
    ],
-   "coverage_pct": 78.3
+   "coverage_pct": 78.7
   },
   "import_usd": {
    "start": "2018-01",
@@ -1709,6 +1709,16 @@
     21640
    ],
    "chosen": 21640,
+   "rule": "ưu tiên bảng Hải quan"
+  },
+  {
+   "dataset": "import_units",
+   "period": "2026-11",
+   "values": [
+    16377,
+    19256
+   ],
+   "chosen": 16377,
    "rule": "ưu tiên bảng Hải quan"
   }
  ],

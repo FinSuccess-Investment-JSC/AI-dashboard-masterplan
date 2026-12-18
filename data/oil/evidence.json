@@ -325,96 +325,6 @@
   "note": "CafeF 29/12/2025; phần còn lại ~10.400 MW tự tính, không tách được điện khí"
  },
  {
-  "block": "oil-manual",
-  "claim": "PVD · Giá thuê giàn khoan · không ghi kỳ",
-  "value": "88.000 USD/ngày",
-  "url": "https://24hmoney.vn/posts/-c55a2853301.html",
-  "opened_at": "2026-11-28",
-  "quote": "Đáng chú ý, giá thuê ngày bình quân vẫn đạt khoảng 88.000 USD/ngày.",
-  "status": "match",
-  "note": "Bài đăng 02/11/2026; câu trước nói về quý III, đầu bài dùng số 9 tháng 2026; câu chứa số không ghi kỳ"
- },
- {
-  "block": "oil-manual",
-  "claim": "PVD · Hiệu suất giàn · Q3/2026",
-  "value": "91 %",
-  "url": "https://doanhnhan.baophapluat.vn/pv-drilling-pvd-loi-nhuan-quy-iii-lao-doc-70-vi-ganh-nang-lai-vay.html",
-  "opened_at": "2026-11-28",
-  "quote": "Hiệu suất sử dụng giàn khoan đạt 91% so với mức 87% của cùng kỳ năm trước.",
-  "status": "match",
-  "note": "Bài 03/11/2026 về BCTC hợp nhất quý III/2026; câu không tự ghi kỳ. Vietcap 6T (>99%) chưa mở được"
- },
- {
-  "block": "oil-manual",
-  "claim": "PVS · Hợp đồng tồn đọng · đến 2027 (báo cáo 06/07/2026) · TCBS",
-  "value": "100.000 tỷ đồng",
-  "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/07/20260706_PVS_Bao_cao_phan_tich_chi_tiet.pdf",
-  "opened_at": "2026-11-28",
-  "quote": "Backlog kỷ lục ~100.000 tỷ đồng đến 2027 cùng bảng cân đối tiền mặt ròng (~77% vốn hóa)",
-  "status": "match",
-  "note": "Số xấp xỉ (~) theo TCBS; trước hợp đồng Qatar 22/10/2026"
- },
- {
-  "block": "oil-manual",
-  "claim": "BSR · Sản lượng · 9T/2026",
-  "value": "6,08 triệu tấn",
-  "url": "https://vcci.com.vn/news/bsr-cung-co-noi-luc-mo-rong-khong-gian-tang-truong",
-  "opened_at": "2026-11-28",
-  "quote": "sản lượng sản xuất của BSR đạt khoảng 6,15 triệu tấn, sản lượng tiêu thụ đạt khoảng 6,08 triệu tấn.",
-  "status": "match",
-  "note": "value = tiêu thụ; sản xuất 6,15"
- },
- {
-  "block": "oil-manual",
-  "claim": "BSR · Công suất vận hành · 9T/2026",
-  "value": "123 %",
-  "url": "https://daibieunhandan.vn/bsr-giu-vung-nhip-van-hanh-an-toan-hieu-qua-va-hat-nhan-tien-phong-ve-loc-hoa-dau-10442026.html",
-  "opened_at": "2026-12-18",
-  "quote": "Trong 9 tháng đầu năm 2026, Nhà máy duy trì công suất vận hành bình quân đạt khoảng 123% công suất thiết kế",
-  "status": "match",
-  "note": "Đại biểu Nhân dân 04/11/2026; công suất vận hành bình quân so với công suất thiết kế Nhà máy lọc dầu Dung Quất"
- },
- {
-  "block": "oil-manual",
-  "claim": "OIL · Sản lượng · FY2025",
-  "value": "6,06 triệu m³ xăng dầu",
-  "url": "https://www.abs.vn/wp-content/uploads/2026/04/OIL_260428_DHCD.pdf",
-  "opened_at": "2026-11-28",
-  "quote": "Sản lượng kinh doanh xăng dầu (KDXD) đạt 6,06 triệu m3/tấn, hoàn thành 112% kế hoạch năm, tăng trưởng 8% svck",
-  "status": "match",
-  "note": "ABS AGM note 28/04/2026; unit as written 'triệu m3/tấn'."
- },
- {
-  "block": "oil-manual",
-  "claim": "OIL · Số cửa hàng xăng dầu · 31/12/2025",
-  "value": "950 cửa hàng",
-  "url": "https://www.abs.vn/wp-content/uploads/2026/04/OIL_260428_DHCD.pdf",
-  "opened_at": "2026-11-28",
-  "quote": "nâng tổng số CHXD của PVOIL đến 31/12/2025 là 950 CHXD",
-  "status": "match",
-  "note": ""
- },
- {
-  "block": "oil-manual",
-  "claim": "PLX · Sản lượng · FY2025",
-  "value": "11,4 triệu m³ xăng dầu",
-  "url": "https://acbs.com.vn/acbsmedia/2026/04/PLX_Cap-nhat-Q4.2025.pdf",
-  "opened_at": "2026-11-28",
-  "quote": "sản lượng tiêu thụ trong nước tăng trưởng 8% đạt gần 11,4 triệu m3.",
-  "status": "match",
-  "note": "Domestic only, 'gần'. 9T/2026 9,84 triệu m³ seen only in search snippet (Vietcap via press), not opened -> not used."
- },
- {
-  "block": "oil-manual",
-  "claim": "PLC · Sản lượng · FY2025 (ước)",
-  "value": "32.000 tấn",
-  "url": "https://tapchicongthuong.vn/plc-giu-da-tang-truong-san-luong--doanh-thu-vuot-ke-hoach-nam-2025-399312.htm",
-  "opened_at": "2026-11-28",
-  "quote": "dầu mỡ nhờn đạt gần 32.000 tấn",
-  "status": "match",
-  "note": "Estimate ('ước', 'gần'); unit tấn (not in allowed list). Total consolidated 436.501 tấn incl. asphalt 274.600 tấn, chemicals >130.000 tấn."
- },
- {
   "block": "dau-khi-27",
   "claim": "Kỳ điều hành 17/12/2026: QĐ 3415/QĐ-BCT trích lập Quỹ bình ổn diesel 200 đ/lít, không chi Quỹ",
   "value": "200 đồng/lít",
@@ -483,5 +393,105 @@
   "quote": "mỏ Lạc Đà Vàng, thuộc Lô 15-1/05 ngoài khơi Việt Nam đã chính thức đón dòng dầu đầu tiên vào ngày 27/9/2026",
   "status": "match",
   "note": "Dân trí 13/10/2026; gốc Murphy Oil 8-K Ex.99.1 ngày 12/10/2026 (sec.gov)"
+ },
+ {
+  "block": "oil-manual",
+  "claim": "PVD · Giá thuê giàn khoan · không ghi kỳ",
+  "value": "88.000 USD/ngày",
+  "url": "https://24hmoney.vn/posts/-c55a2853301.html",
+  "opened_at": "2026-11-28",
+  "quote": "Đáng chú ý, giá thuê ngày bình quân vẫn đạt khoảng 88.000 USD/ngày.",
+  "status": "match",
+  "note": "Bài đăng 02/11/2026; câu trước nói về quý III, đầu bài dùng số 9 tháng 2026; câu chứa số không ghi kỳ"
+ },
+ {
+  "block": "oil-manual",
+  "claim": "PVD · Hiệu suất giàn · Q3/2026",
+  "value": "91 %",
+  "url": "https://doanhnhan.baophapluat.vn/pv-drilling-pvd-loi-nhuan-quy-iii-lao-doc-70-vi-ganh-nang-lai-vay.html",
+  "opened_at": "2026-11-28",
+  "quote": "Hiệu suất sử dụng giàn khoan đạt 91% so với mức 87% của cùng kỳ năm trước.",
+  "status": "match",
+  "note": "Bài 03/11/2026 về BCTC hợp nhất quý III/2026; câu không tự ghi kỳ. Vietcap 6T (>99%) chưa mở được"
+ },
+ {
+  "block": "oil-manual",
+  "claim": "PVS · Hợp đồng tồn đọng · đến 2027 (báo cáo 06/07/2026) · TCBS",
+  "value": "100.000 tỷ đồng",
+  "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/07/20260706_PVS_Bao_cao_phan_tich_chi_tiet.pdf",
+  "opened_at": "2026-11-28",
+  "quote": "Backlog kỷ lục ~100.000 tỷ đồng đến 2027 cùng bảng cân đối tiền mặt ròng (~77% vốn hóa)",
+  "status": "match",
+  "note": "Số xấp xỉ (~) theo TCBS; trước hợp đồng Qatar 22/10/2026"
+ },
+ {
+  "block": "oil-manual",
+  "claim": "BSR · Sản lượng · 9T/2026",
+  "value": "6,08 triệu tấn",
+  "url": "https://vcci.com.vn/news/bsr-cung-co-noi-luc-mo-rong-khong-gian-tang-truong",
+  "opened_at": "2026-11-28",
+  "quote": "sản lượng sản xuất của BSR đạt khoảng 6,15 triệu tấn, sản lượng tiêu thụ đạt khoảng 6,08 triệu tấn.",
+  "status": "match",
+  "note": "value = tiêu thụ; sản xuất 6,15"
+ },
+ {
+  "block": "oil-manual",
+  "claim": "BSR · Công suất vận hành · 9T/2026",
+  "value": "123 %",
+  "url": "https://daibieunhandan.vn/bsr-giu-vung-nhip-van-hanh-an-toan-hieu-qua-va-hat-nhan-tien-phong-ve-loc-hoa-dau-10442026.html",
+  "opened_at": "2026-12-18",
+  "quote": "Trong 9 tháng đầu năm 2026, Nhà máy duy trì công suất vận hành bình quân đạt khoảng 123% công suất thiết kế",
+  "status": "match",
+  "note": "Đại biểu Nhân dân 04/11/2026; công suất vận hành bình quân so với công suất thiết kế Nhà máy lọc dầu Dung Quất"
+ },
+ {
+  "block": "oil-manual",
+  "claim": "PLX · Số cửa hàng xăng dầu · 01/2026",
+  "value": "2.800 cửa hàng",
+  "url": "https://nhandan.vn/petrolimex-hanh-trinh-70-nam-cua-mot-thuong-hieu-quoc-gia-post935321.html",
+  "opened_at": "2026-12-18",
+  "quote": "Hiện tại, Petrolimex sở hữu hệ thống hơn 2.800 cửa hàng xăng dầu trên 34 tỉnh, thành phố",
+  "status": "match",
+  "note": "Nhân Dân 06/01/2026; 'hơn 2.800' là mức tối thiểu, chỉ cửa hàng (không gồm đại lý); số 4.790 cửa hàng và đại lý trên Stockbiz không ghi ngày nên không dùng"
+ },
+ {
+  "block": "oil-manual",
+  "claim": "OIL · Sản lượng · FY2025",
+  "value": "6,06 triệu m³ xăng dầu",
+  "url": "https://www.abs.vn/wp-content/uploads/2026/04/OIL_260428_DHCD.pdf",
+  "opened_at": "2026-11-28",
+  "quote": "Sản lượng kinh doanh xăng dầu (KDXD) đạt 6,06 triệu m3/tấn, hoàn thành 112% kế hoạch năm, tăng trưởng 8% svck",
+  "status": "match",
+  "note": "ABS AGM note 28/04/2026; unit as written 'triệu m3/tấn'."
+ },
+ {
+  "block": "oil-manual",
+  "claim": "OIL · Số cửa hàng xăng dầu · 31/12/2025",
+  "value": "950 cửa hàng",
+  "url": "https://www.abs.vn/wp-content/uploads/2026/04/OIL_260428_DHCD.pdf",
+  "opened_at": "2026-11-28",
+  "quote": "nâng tổng số CHXD của PVOIL đến 31/12/2025 là 950 CHXD",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "oil-manual",
+  "claim": "PLX · Sản lượng · FY2025",
+  "value": "11,4 triệu m³ xăng dầu",
+  "url": "https://acbs.com.vn/acbsmedia/2026/04/PLX_Cap-nhat-Q4.2025.pdf",
+  "opened_at": "2026-11-28",
+  "quote": "sản lượng tiêu thụ trong nước tăng trưởng 8% đạt gần 11,4 triệu m3.",
+  "status": "match",
+  "note": "Domestic only, 'gần'. 9T/2026 9,84 triệu m³ seen only in search snippet (Vietcap via press), not opened -> not used."
+ },
+ {
+  "block": "oil-manual",
+  "claim": "PLC · Sản lượng · FY2025 (ước)",
+  "value": "32.000 tấn",
+  "url": "https://tapchicongthuong.vn/plc-giu-da-tang-truong-san-luong--doanh-thu-vuot-ke-hoach-nam-2025-399312.htm",
+  "opened_at": "2026-11-28",
+  "quote": "dầu mỡ nhờn đạt gần 32.000 tấn",
+  "status": "match",
+  "note": "Estimate ('ước', 'gần'); unit tấn (not in allowed list). Total consolidated 436.501 tấn incl. asphalt 274.600 tấn, chemicals >130.000 tấn."
  }
 ]

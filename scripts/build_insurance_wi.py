@@ -90,9 +90,12 @@ def main():
 
     ind = contract['indicators']
     put('macro', ['macro_insurance'], lambda r: build_macro(r, ind))
-    put('fs', ['sector_fs_recent'], lambda r: build_fs(r, contract['sectors']))
+    # 18/12/2026: sector_fs cây v3 (617 = toàn ngành Bảo hiểm, không tách nhân thọ/phi nhân thọ/tái BH); khối fs cũ giữ nguyên, không nối.
+    put('fs_v3', ['sector_fs_v3'], lambda r: build_fs(r, contract['sectors_fs_v3']))
     put('gbond', ['gbond_10y'], build_gbond)
-    put('sector_ratio', ['sector_ratio_recent'], lambda r: build_sector(r, contract['sectors']))
+    # 18/12/2026: Wi cây phân ngành v3. Khối mới sector_ratio_v3 (sector_id v3 trong contract['sectors_v3']); khối sector_ratio cũ
+    # (sector_id cây cũ, Wi trả rỗng) giữ nguyên từ bản trước, không nối hai chuỗi. Đối chiếu: data/raw/wi/_sector_v3_map.json.
+    put('sector_ratio_v3', ['sector_ratio_v3', 'sector_ratio_v3_b'], lambda r: build_sector(r, contract['sectors_v3']))
     put('ratio_ins', ['ratio_ins'], build_ratio_ins)
     bundle = {'schema': 1, 'built_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'provider': 'WiMCP (Widata)',
               'contract': str(CONTRACT.relative_to(ROOT)), 'calls': status, 'blocks': blocks}

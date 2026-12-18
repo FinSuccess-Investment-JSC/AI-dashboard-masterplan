@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11",
+ "updated_at": "2026-12-18",
  "articles": [
   {
    "id": "a1",
@@ -322,6 +322,20 @@
    "title": "PVFCCo – Phú Mỹ nâng kế hoạch lợi nhuận năm 2026 lên hơn gấp đôi",
    "url": "https://vnbusiness.vn/pvfcco-phu-my-nang-ke-hoach-loi-nhuan-nam-2026-len-hon-gap-doi.html",
    "published_at": "2026-11-05"
+  },
+  {
+   "id": "a56",
+   "source_name": "Tiền Phong",
+   "title": "Giá phân urê 'nhảy múa', doanh nghiệp gặp vướng mắc thủ tục xuất khẩu",
+   "url": "https://tienphong.vn/gia-phan-ure-nhay-mua-doanh-nghiep-gap-vuong-mac-thu-tuc-xuat-khau-post1900610.tpo",
+   "published_at": "2026-12-06"
+  },
+  {
+   "id": "a57",
+   "source_name": "UkrAgroConsult",
+   "title": "Global fertilizer market faces weak demand and limited supply",
+   "url": "https://ukragroconsult.com/en/news/global-fertilizer-market-faces-weak-demand-and-limited-supply/",
+   "published_at": "2026-12-15"
   }
  ],
  "events": [
@@ -1602,6 +1616,65 @@
     "a48"
    ],
    "impact": "Biến số liên quan: thuế GTGT 5%, giá urê trong nước, biên lợi nhuận gộp"
+  },
+  {
+   "id": "ev45",
+   "title": "Hải quan: 100% tờ khai xuất khẩu urê bị cảnh báo do giá tham chiếu 550 USD/tấn; 11 tháng xuất khoảng 2,5 triệu tấn phân bón",
+   "summary": "Giá tham chiếu trị giá hải quan cho urê vẫn 550 USD/tấn trong khi giá thị trường khoảng 400 USD/tấn từ tháng 8, nên toàn bộ tờ khai xuất khẩu urê tại Hải quan khu vực XIX (Cần Thơ) bị hệ thống cảnh báo rủi ro trị giá. Theo số sơ bộ của Cục Hải quan nêu trong bài, 11 tháng 2026 xuất khẩu khoảng 2,5 triệu tấn phân bón các loại, hơn 1,3 tỷ USD.",
+   "new_information": "Cục Hải quan cho biết giá tham chiếu không phải giá tối thiểu; sẽ nghiên cứu đưa urê ra khỏi danh mục rủi ro trị giá nếu nghị định sửa Nghị định 26/2023 (giảm thuế xuất khẩu urê 5% → 0%) được thông qua. Nghị định này vẫn là dự thảo.",
+   "key_figures": [
+    "Giá tham chiếu hải quan urê: 550 USD/tấn",
+    "Giá urê từ tháng 8: khoảng 400 USD/tấn",
+    "11T/2026: khoảng 2,5 triệu tấn, hơn 1,3 tỷ USD (sơ bộ, số tròn theo bài)"
+   ],
+   "companies": [
+    "DPM",
+    "DCM"
+   ],
+   "segments": [
+    "Urê",
+    "Xuất khẩu"
+   ],
+   "category": "trade",
+   "topic_ids": [
+    "trade",
+    "vat_policy"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-06",
+   "article_ids": [
+    "a56"
+   ],
+   "impact": "Biến số liên quan: thời gian thông quan và chi phí thủ tục xuất khẩu urê của DPM, DCM; thuế xuất khẩu urê (dự thảo 0%, chưa ban hành đến 18/12/2026)."
+  },
+  {
+   "id": "ev46",
+   "title": "Giữa tháng 12: urê Ai Cập hồi lên 460–475 USD/tấn FOB, Trung Đông 375–395 USD/tấn; thầu NFL Ấn Độ lùi đến 15/12",
+   "summary": "Theo UkrAgroConsult (15/12/2026, dẫn Infoindustry): urê hạt Ai Cập giao ngay 460–475 USD/tấn FOB, Mopco bán giao tháng 1 ở 475 USD/tấn; Trung Đông tháng 12 375–395 USD/tấn FOB, chào tháng 1 370–395 USD/tấn; Trung Quốc urê hạt trong 385–400, prilled 330–340 USD/tấn FOB; Đông Nam Á 395–400 USD/tấn FOB; sà lan New Orleans 395 USD/tấn ngắn FOB.",
+   "new_information": "Thầu nhập khẩu urê của NFL (Ấn Độ) lùi đến 15/12/2026; người mua hoãn mua chờ giá giảm, người bán giảm sản lượng để giữ giá. Kết quả thầu chưa được kiểm đến 18/12/2026.",
+   "key_figures": [
+    "Ai Cập: 460–475 USD/tấn FOB",
+    "Trung Đông: 375–395 USD/tấn FOB",
+    "Đông Nam Á: 395–400 USD/tấn FOB"
+   ],
+   "companies": [
+    "DPM",
+    "DCM"
+   ],
+   "segments": [
+    "Urê",
+    "Thế giới"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "urea_world"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-15",
+   "article_ids": [
+    "a57"
+   ],
+   "impact": "Biến số liên quan: giá urê xuất khẩu Đông Nam Á (mặt bằng tham chiếu của DPM, DCM), kết quả thầu NFL."
   }
  ],
  "topics": [

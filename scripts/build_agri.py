@@ -21,6 +21,9 @@ Quy tắc (mục 5 đề bài):
   * Đơn giá = tổng USD ÷ tổng tấn cùng kỳ/nhóm/chiều. Dòng thiếu lượng giữ trị giá, lượng = null. Dòng con (Sắn trong
     "Sắn và sản phẩm sắn") gắn parent_row, không cộng vào tổng.
   * Cầu nối kim ngạch ΔV = ΔQ·P0 + Q0·ΔP + ΔQ·ΔP khép kín; YoY chỉ khi có kỳ gốc.
+  * bridge_coffee (18/12/2026): kỳ lũy kế chung mới nhất có cả lượng và trị giá hai năm cùng nguồn Hải quan; lượng = (Q1−Q0)·P0,
+    giá = Q1·(P1−P0). bridge_coffee_10m (MAE, kỳ gốc suy từ % làm tròn) giữ riêng như lớp ước tính.
+  * calc: %YoY tự tính khi nguồn chỉ ghi mức tăng/giảm tuyệt đối (ghi rõ là số tính).
   * Giá benchmark Pink Sheet tách khỏi đơn giá thực hiện của Hải quan.
 """
 import csv
@@ -75,6 +78,18 @@ SOURCES = {
     'FAO_FFPI_OCT26': ('FAO · Food Price Index tháng 10/2026', 'S14'),
     'FAO_FARPI_OCT26': ('FAO · All Rice Price Index tháng 10/2026', 'S13'),
     'NSO_DAKLAK_2025': ('Thống kê Đắk Lắk · Tình hình KTXH năm 2025', 'S03'),
+    'CUSTOMS_X_1126': ('Cục Hải quan · Biểu 2X xuất khẩu tháng 11/2026 (sơ bộ)', 'S05'),
+    'CUSTOMS_M_1126': ('Cục Hải quan · Biểu 2N nhập khẩu tháng 11/2026 (sơ bộ)', 'S05'),
+    'CUSTOMS_X_1125': ('Cục Hải quan · Biểu 2X xuất khẩu tháng 11/2025 (chính thức)', 'S05'),
+    'MOIT_NLTS_1112': ('Bộ Công Thương · Bản tin thị trường NLTS số ra ngày 11/12/2026 (bảng thị trường cà phê, số Hải quan)', 'S05'),
+    'FAO_FFPI_NOV26': ('FAO · Food Price Index tháng 11/2026 (thông cáo 04/12/2026)', 'S14'),
+    'FAO_FARPI_NOV26': ('FAO · All Rice Price Index tháng 11/2026', 'S13'),
+}
+# Lớp tính toán (không phải số nguồn công bố): mỗi mục ghi đầu vào gốc, công thức, kết quả.
+CALC_INPUTS = {
+    # NSO T11/2026 mục 1a chỉ ghi "xuống giống được 709,2 nghìn ha lúa thu đông, giảm 55,1 nghìn ha so với cùng kỳ năm trước".
+    'rice_thu_dong_sown_yoy_20261120': {'level': dict(source_id='NSO_NOV26', product='Lúa', metric_id='sown_area', breakdown='Vụ thu đông', period='2026-11-20'),
+                                        'delta': -55100, 'delta_quote': 'giảm 55,1 nghìn ha so với cùng kỳ năm trước'},
 }
 GEO = {'VN': ('Việt Nam', 'national'), 'WLD': ('Thế giới', 'world'), 'VN-66': ('Đắk Lắk', 'vn34-2025'), 'MYS': ('Malaysia', 'country'),
        'USA': ('Hoa Kỳ', 'country'), 'THA': ('Thái Lan', 'country'), 'EU': ('EU', 'region'), 'SEA': ('Đông Nam Á', 'region'), 'BRA': ('Brazil', 'country')}
@@ -234,6 +249,19 @@ def checks(F, pink, customs, agc=None):
     add('coffee_bridge_closes', br and abs(br['volume'] + br['price'] + br['interaction'] - br['dV']) < 1e-6,
         {k: round(v, 1) for k, v in (br or {}).items() if isinstance(v, float)})
     add('coffee_implied_price_change', br and abs(br['implied_price_pct'] - (-19.97)) < 0.05, f"{br['implied_price_pct']:.2f}% = (1−0,05)/(1+0,187)−1")
+    bl = bridge_latest(F)
+    add('coffee_bridge_latest_closes', bl and abs(bl['volume'] + bl['price'] - bl['dV']) < 1e-3 and bl['source0'] != 'MAE_OCT26',
+        bl and {k: (round(v, 1) if isinstance(v, float) else v) for k, v in bl.items() if k in ('period1', 'period0', 'q0', 'q1', 'v0', 'v1', 'volume', 'price', 'dV')})
+    # bảng thị trường Bộ Công Thương: 10 thị trường + phần còn lại so với tổng (giữ nguyên chênh lệch của bảng, chỉ kiểm ≤ 1 đơn vị gốc nghìn USD/tấn)
+    mo = find(F, source_id='MOIT_NLTS_1112')
+    if mo:
+        gap = []
+        for per in {o['period'] for o in mo}:
+            for m in ('export_value', 'export_quantity'):
+                tot = [o['value'] for o in mo if o['period'] == per and o['metric_id'] == m and not o['breakdown']]
+                det = sum(o['value'] for o in mo if o['period'] == per and o['metric_id'] == m and o['breakdown'])
+                gap.append((per, m, tot[0] - det if tot else None))
+        add('moit_coffee_markets_sum', len(mo) == 48 and all(g is not None and abs(g) <= 1000 for _, _, g in gap), sorted(gap))
     bal = []
     for y in ('2024/25', '2025/26', '2026/27'):
         g = {m: one(F, source_id='USDA_GRAIN_OCT26', product='Gạo xay xát', metric_id=m, period=y)
@@ -272,6 +300,51 @@ def checks(F, pink, customs, agc=None):
                     bad.append((hk, m, round(a['v'] / 1e6, 4), bv))
         add('customs_reader_matches_bot', n > 200 and len(bad) <= n * 0.01, f'{n} tháng × mặt hàng cùng file; lệch: {len(bad)} {bad[:4]}')
     return C
+
+
+def calc_layer(F):
+    """%YoY tự tính khi nguồn chỉ ghi mức tăng/giảm tuyệt đối: Δ / (mức − Δ) × 100. Không ghi vào quan sát nguồn."""
+    out = {}
+    for k, c in CALC_INPUTS.items():
+        x = find(F, **c['level'])
+        if len(x) != 1:
+            continue
+        lv, dl = x[0]['value'], c['delta']
+        out[k] = {'value': dl / (lv - dl) * 100, 'unit': 'pct', 'status': 'derived', 'level': lv, 'delta': dl, 'base': lv - dl,
+                  'formula': 'delta / (level - delta) * 100', 'source_id': x[0]['source_id'], 'source_url': x[0]['source_url'], 'quote': c['delta_quote'],
+                  'note': 'Số tự tính, không phải số Cục Thống kê công bố.'}
+    return out
+
+
+def bridge_latest(F, product='Cà phê'):
+    """Cầu nối kim ngạch theo kỳ lũy kế chung mới nhất có CẢ lượng và trị giá của hai năm, cùng nguồn Hải quan (S05, không lấy ước tính).
+    P = trị giá ÷ lượng (USD/tấn); đóng góp lượng = (Q1 − Q0)·P0, đóng góp giá = Q1·(P1 − P0); hai phần cộng đúng ΔV. Không suy kỳ gốc từ %."""
+    # chỉ biểu 2X của Hải quan (CUSTOMS_X_*): bảng Bộ Công Thương làm tròn nghìn USD, không trộn với kỳ gốc của Hải quan
+    rows = [o for o in F if o['product'] == product and o['source_id'].startswith('CUSTOMS_X_') and o['status'] not in ('estimate', 'forecast', 'derived')
+            and o['period_kind'] == 'ytd' and not o['breakdown'] and o['metric_id'] in ('export_value', 'export_quantity')]
+    by = {}
+    for o in rows:
+        by.setdefault(o['period'], {}).setdefault(o['metric_id'], []).append(o)
+    pick = lambda per, m: max(by.get(per, {}).get(m, []), key=lambda o: (o['published_at'] or '', o['source_id']), default=None)
+    best = None
+    for per in sorted(by, key=lambda p: (p.split('/')[1], p)):
+        a, b = per.split('/')
+        if a[5:] != '01':
+            continue
+        p0 = f'{int(a[:4]) - 1}{a[4:]}/{int(b[:4]) - 1}{b[4:]}'
+        q1, v1, q0, v0 = pick(per, 'export_quantity'), pick(per, 'export_value'), pick(p0, 'export_quantity'), pick(p0, 'export_value')
+        if all((q1, v1, q0, v0)) and q1['source_id'] == v1['source_id'] and q0['source_id'] == v0['source_id']:
+            best = (per, p0, q1, v1, q0, v0)
+    if not best:
+        return None
+    per, p0, q1, v1, q0, v0 = best
+    Q1, V1, Q0, V0 = q1['value'], v1['value'], q0['value'], v0['value']
+    P1, P0 = V1 / Q1, V0 / Q0
+    return {'product': product, 'period1': per, 'period0': p0, 'q0': Q0, 'q1': Q1, 'v0': V0, 'v1': V1, 'p0': P0, 'p1': P1, 'dV': V1 - V0,
+            'volume': (Q1 - Q0) * P0, 'price': Q1 * (P1 - P0), 'yoy_q': (Q1 / Q0 - 1) * 100, 'yoy_v': (V1 / V0 - 1) * 100, 'yoy_p': (P1 / P0 - 1) * 100,
+            'unit': 'USD', 'source1': v1['source_id'], 'source0': v0['source_id'], 'status1': v1['status'], 'status0': v0['status'],
+            'formula': 'P = V/Q (USD/tấn); lượng = (Q1−Q0)·P0; giá = Q1·(P1−P0)',
+            'note': 'Cùng nguồn Cục Hải quan (biểu 2X, cột lũy kế); kỳ chọn tự động là kỳ lũy kế chung mới nhất có đủ lượng và trị giá hai năm. Đơn giá tổng hợp gồm cả cơ cấu chủng loại và thị trường.'}
 
 
 def bridge(F):
@@ -407,7 +480,7 @@ def main():
                                  'sources': {k: {'name': v[0], 'scheme': v[1], 'url': next((o['source_url'] for o in F if o['source_id'] == k), ''),
                                                  'published_at': next((o['published_at'] for o in F if o['source_id'] == k and o['published_at']), None),
                                                  'rows': sum(o['source_id'] == k for o in F)} for k, v in SOURCES.items()}},
-           'obs': slim_obs(F), 'series': S, 'bridge_coffee_10m': bridge(F), 'checks': C, 'coverage': coverage(F, S, manifest),
+           'obs': slim_obs(F), 'series': S, 'bridge_coffee_10m': bridge(F), 'bridge_coffee': bridge_latest(F), 'calc': calc_layer(F), 'checks': C, 'coverage': coverage(F, S, manifest),
            'manifest_reviewed': manifest.get('reviewed'), 'sources_scheme': manifest.get('sources', {})}
     if pub and pub['blocks'].get('psd_coffee'):
         p = pub['blocks']['psd_coffee']

@@ -481,6 +481,16 @@
    {
     "period": "2026-10",
     "value": 119.343
+   },
+   {
+    "period": "2026-11",
+    "value": 132.835,
+    "source_name": "Hải quan Việt Nam, Biểu 016.T Nhập khẩu hàng hóa theo tháng (sơ bộ), đọc trực tiếp",
+    "source_url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/12/4/2026-t11-2n(vn-sb).pdf",
+    "published": "2026-12-04",
+    "last_verified": "2026-12-18",
+    "quote": "3 Sữa và sản phẩm sữa | USD | 132.834.629 | +11,3% so tháng trước | lũy kế 1.415.710.472 | +11,3% so cùng kỳ",
+    "note": "Kỳ chưa có trên WiData (không dùng WiData lượt 18/12/2026); cùng biểu Hải quan tháng 10 cho 119.342.550 USD, khớp số WiData 119,343"
    }
   ]
  },
