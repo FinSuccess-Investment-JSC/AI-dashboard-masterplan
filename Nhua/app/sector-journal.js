@@ -346,14 +346,27 @@
       .catch(function (e) {
         var auth = e.status === 401 || e.status === 403;
         if (!auth && attempt < 4) { setTimeout(function () { save(x, attempt + 1); }, 1500 * (attempt + 1)); return; }
-        delete sending[x.id]; refresh();
-        toast('Chưa đăng được (' + (auth ? 'token không hợp lệ' : 'lỗi mạng') + '). Ghi chú vẫn lưu trên trình duyệt này, bấm Gửi lại ở ghi chú để thử tiếp.', false);
+        delete sending[x.id]; if (auth) dropToken(); refresh();
+        toast(auth ? 'Token không có quyền ghi repo dashboard ngành nên đã được gỡ. Ghi chú vẫn lưu trên trình duyệt này: bấm ＋ Viết ghi chú để nhập token đúng, rồi bấm Gửi lại. ' + NEED : 'Chưa đăng được (lỗi mạng). Ghi chú vẫn lưu trên trình duyệt này, bấm Gửi lại ở ghi chú để thử tiếp.', false);
       });
   }
+  // Token phải ghi được repo dashboard ngành (AI-dashboard-masterplan), khác key Stock (FinSuccess-dashboard-source).
+  // Kiểm ngay lúc nhập để báo rõ, không để tới lúc bấm Đăng mới hỏng; token hỏng thì xóa để nhập lại.
+  var NEED = 'Token GitLab có quyền api trên repo finsuccess/AI-dashboard-masterplan, vai trò Developer trở lên (key của Stock dashboard không dùng được ở đây).';
+  function dropToken() { try { localStorage.removeItem(TKEY); } catch (e) {} }
   function unlock() {
-    if (token()) return true;
-    var t = window.prompt('Token analyst (GitLab, quyền api trên repo dashboard ngành):');
-    if (!t) return false; try { localStorage.setItem(TKEY, t.trim()); } catch (e) {} render(); return true;
+    if (token()) return Promise.resolve(true);
+    var t = (window.prompt('Token analyst cho dashboard ngành.\n' + NEED) || '').trim();
+    if (!t) return Promise.resolve(false);
+    return fetch(API, { headers: { 'PRIVATE-TOKEN': t } }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (p) {
+      var pa = p.permissions || {}, lv = Math.max((pa.project_access || {}).access_level || 0, (pa.group_access || {}).access_level || 0);
+      if (lv && lv < 30) { toast('Token này chỉ có quyền đọc repo dashboard ngành. ' + NEED, false); return false; }
+      try { localStorage.setItem(TKEY, t); } catch (e) {}
+      render(); return true;
+    }, function (st) {
+      toast(st === 401 ? 'Token không đúng hoặc đã hết hạn. ' + NEED : st === 403 || st === 404 ? 'Token không mở được repo dashboard ngành. ' + NEED : 'Chưa kiểm được token (lỗi mạng), thử lại.', false);
+      return false;
+    });
   }
   var FILE_EXT = ['pdf', 'docx', 'pptx', 'xlsx', 'txt', 'png', 'jpg', 'jpeg', 'webp'], MAX_FILES = 5, MAX_FILE = 40 * 1024 * 1024;
   var FILE_HINT = 'PDF, Word, PowerPoint, Excel hoặc ảnh; tối đa 5 file, mỗi file 40 MB. Khách không thấy file này.';
@@ -581,6 +594,7 @@
     f.onsubmit = function (ev) {
       ev.preventDefault();
       if (send.disabled) return;
+      if (!token()) { unlock().then(function (ok) { if (ok) f.requestSubmit(); }); return; }
       var ai = mode === 'ai', files = picked(), gtxt = guide.value.trim();
       if (files.length && badFiles()) { up.focus(); return; }
       if (att && !att.ok()) { ah.scrollIntoView({ block: 'center' }); return; }
@@ -616,7 +630,8 @@
       });
       }).catch(function (er) {
         send.disabled = false; upState();
-        toast((ai ? 'Chưa gửi được cho AI (' : 'Chưa tải được tài liệu (') + '' + (er && (er.status === 401 || er.status === 403) ? 'token không hợp lệ' : er && er.status === 413 ? 'file quá lớn' : 'lỗi mạng') + '). Nội dung vẫn còn trong khung, bấm gửi lại.', false);
+        if (er && (er.status === 401 || er.status === 403)) { dropToken(); toast('Token không có quyền ghi repo dashboard ngành nên đã được gỡ. Nội dung vẫn còn trong khung: bấm gửi lại sẽ hỏi token mới. ' + NEED, false); return; }
+        toast((ai ? 'Chưa gửi được cho AI (' : 'Chưa tải được tài liệu (') + '' + ( er && er.status === 413 ? 'file quá lớn' : 'lỗi mạng') + '). Nội dung vẫn còn trong khung, bấm gửi lại.', false);
       });
     };
     if (redo) guide.focus(); else
@@ -627,7 +642,7 @@
     var zi = t.closest && t.closest('.fsj-body img');
     if (zi) { var z = document.createElement('div'); z.className = 'fsj-zoom'; z.innerHTML = '<img alt="">'; z.firstChild.src = zi.src; var close = function () { z.remove(); document.removeEventListener('keydown', esc1); }; var esc1 = function (k) { if (k.key === 'Escape') close(); }; z.onclick = close; document.addEventListener('keydown', esc1); document.body.appendChild(z); return; }
     if (f) { filter = f.dataset.f; render(); return; }
-    if (t.closest('.fsj-new')) { if (unlock()) form(); return; }
+    if (t.closest('.fsj-new')) { unlock().then(function (ok) { if (ok) form(); }); return; }
     var id = t.getAttribute && (t.getAttribute('data-ok') || t.getAttribute('data-edit') || t.getAttribute('data-del') || t.getAttribute('data-send') || t.getAttribute('data-redo'));
     if (!id) return; ev.preventDefault();
     var e = entries().filter(function (x) { return x.id === id; })[0]; if (!e) return;
