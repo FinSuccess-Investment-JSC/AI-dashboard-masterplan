@@ -153,7 +153,7 @@ def evaluate_pick(pick: PickInput, ctx: RunContext) -> tuple[PickResult, list[Se
     res.price_session = S
 
     # 5) corporate action
-    ledger, aflags, review = window_ledger(sec, cal, E, S)
+    ledger, aflags, review = window_ledger(sec, cal, E, S, rules.return_basis)
     all_sessions = window_action_sessions(sec, cal, E, S)
     aflags = list(aflags)
     window = cal.between(E, S)

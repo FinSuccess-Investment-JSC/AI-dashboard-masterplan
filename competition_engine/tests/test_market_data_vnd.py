@@ -280,3 +280,18 @@ def test_parallel_fetch_keeps_each_ticker_separate():
     p = mk(fake, max_workers=3, fetch_events=False, fetch_stock_info=False)
     out = p.get_securities(["AAA", "BBB"], D("2030-07-01"), D("2030-07-31"))
     assert set(out) == {"AAA", "BBB"} and out["BBB"].ticker == "BBB"
+
+
+def test_auto_verify_stock_dividend_by_adclose_jump():
+    """adClose/close nhảy đúng 1/hệ số tại ngày ex thì xác minh; lệch thì giữ chưa xác minh (cổ tức tiền không bị đụng)."""
+    from decimal import Decimal
+    from competition_engine.domain import ActionType, CorporateAction, PriceBar
+    from competition_engine.market_data.vnd_provider import _auto_verify_stock_actions
+    ex = D("2030-07-03")
+    ev = CorporateAction("a", "AAA", ActionType.STOCK_DIVIDEND, ex, terms={"share_multiplier": Decimal("1.25")}, verified=False)
+    cash = CorporateAction("b", "AAA", ActionType.CASH_DIVIDEND, ex, terms={"cash_per_share": Decimal("1000")}, verified=False)
+    good = {D("2030-07-02"): PriceBar(D("2030-07-02"), Decimal("100"), adjusted_close=Decimal("80")), D("2030-07-03"): PriceBar(D("2030-07-03"), Decimal("80"), adjusted_close=Decimal("80"))}
+    out = _auto_verify_stock_actions([ev, cash], good)
+    assert out[0].verified is True and out[1].verified is False
+    bad = {D("2030-07-02"): PriceBar(D("2030-07-02"), Decimal("100"), adjusted_close=Decimal("100")), D("2030-07-03"): PriceBar(D("2030-07-03"), Decimal("80"), adjusted_close=Decimal("80"))}
+    assert _auto_verify_stock_actions([ev], bad)[0].verified is False

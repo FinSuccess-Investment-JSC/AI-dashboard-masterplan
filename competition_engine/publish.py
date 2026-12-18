@@ -18,6 +18,7 @@ from .snapshots import list_snapshots, resolve_run
 SCHEMA = 1
 DEFAULT_OUT = "data/competition"
 PUBLIC_DATA_DIR = PACKAGE_DIR.parent / "data"      # thư mục dữ liệu được commit lên site công khai: cuộc thi thật không được ghi vào đây
+LOCAL_REAL_DIR = PUBLIC_DATA_DIR / "competition" / "_real"   # ngoại lệ duy nhất: thư mục xem cục bộ đã được .gitignore (không bao giờ được git theo dõi)
 
 
 def num(value: Any) -> Optional[float]:
@@ -115,6 +116,52 @@ def _data_quality(conn: sqlite3.Connection, ctx: dict, picks_json: list[dict]) -
                             "retrieved_at": s["retrieved_at"], "content_hash": s["content_hash"]})
     return {"coverage": {"requested": len(tickers), "available": len([t for t in tickers if t in available]), "missing": missing},
             "stale": stale, "sources": sources, "issues": issues, "last_sync": rev["created_at"] if rev else None}
+
+
+def mask_name(name: str) -> str:
+    """Tên rút gọn để đưa lên site công khai: họ giữ nguyên, các tên đệm/tên chỉ còn chữ cái đầu ("Trần Minh Anh" -> "Trần M. A.")."""
+    parts = str(name or "").split()
+    if not parts:
+        return "Ẩn danh"
+    if len(parts) == 1:
+        return parts[0][0] + "."
+    return " ".join([parts[0]] + [w[0].upper() + "." for w in parts[1:]])
+
+
+def anonymize_view(view: dict) -> dict:
+    """Che danh tính thành viên trong view.json: tên rút gọn, Guest User -> "Khách ẩn danh N", member_id (có chứa slug tên) -> "TV-NN".
+
+    Thay trên chuỗi JSON để phủ mọi chỗ (pick, member, rank_history, cờ...). Có rà lại: còn sót tên/slug gốc thì báo lỗi, không ghi.
+    """
+    people = {}
+    for src in (view.get("members", []), view.get("picks", [])):
+        for x in src:
+            people.setdefault(x["member_id"], x["member_name"])
+    ids = sorted(people)
+    id_map = {mid: f"TV-{i + 1:02d}" for i, mid in enumerate(ids)}
+    name_map: dict[str, str] = {}
+    used: dict[str, int] = {}
+    guests = 0
+    for mid in ids:
+        name = people[mid]
+        if name.strip().lower().startswith("guest user"):
+            guests += 1
+            masked = f"Khách ẩn danh {guests}"
+        else:
+            masked = mask_name(name)
+        used[masked] = used.get(masked, 0) + 1
+        if used[masked] > 1:
+            masked = f"{masked} ({used[masked]})"
+        name_map[name] = masked
+    text = json.dumps(view, ensure_ascii=False)
+    for old in sorted(name_map, key=len, reverse=True):
+        text = text.replace(json.dumps(old, ensure_ascii=False)[1:-1], name_map[old])
+    for old in sorted(id_map, key=len, reverse=True):
+        text = text.replace(old, id_map[old])
+    leaks = [x for x in list(name_map) + ids if x and x in text]
+    if leaks:
+        raise StoreError("Che danh tính chưa sạch, còn sót: " + ", ".join(sorted(set(leaks))[:5]))
+    return json.loads(text)
 
 
 def build_view(conn: sqlite3.Connection, competition_id: str, run_id: Optional[str] = None) -> dict:
@@ -234,12 +281,12 @@ def _is_within(path: Path, parent: Path) -> bool:
 
 
 def publish(conn: sqlite3.Connection, out_dir: str | Path = DEFAULT_OUT, competition_ids: Optional[list[str]] = None, *,
-            include_real: bool = False) -> dict:
+            include_real: bool = False, anonymize: bool = False) -> dict:
     """Ghi <out>/<id>/view.json + <out>/index.json. Cuộc thi thật (demo=0) chỉ publish khi include_real=True."""
     out_dir = Path(out_dir)
-    if include_real and _is_within(out_dir, PUBLIC_DATA_DIR):
-        raise StoreError(f"Không publish cuộc thi THẬT vào {out_dir} (nằm trong {PUBLIC_DATA_DIR}, thư mục được commit lên site công khai): "
-                         "dùng --out ngoài git (vd competition_engine/var/publish).")
+    if include_real and not anonymize and _is_within(out_dir, PUBLIC_DATA_DIR) and not _is_within(out_dir, LOCAL_REAL_DIR):
+        raise StoreError(f"Không publish cuộc thi THẬT vào {out_dir} (nằm trong {PUBLIC_DATA_DIR}, thư mục được commit lên site công khai) khi chưa che danh tính: "
+                         "thêm --anonymize-names (tên rút gọn), hoặc dùng --out ngoài git (vd competition_engine/var/publish) / data/competition/_real (đã gitignore).")
     comps = all_rows(conn, "SELECT * FROM competitions ORDER BY created_at, rowid")
     if competition_ids:
         comps = [c for c in comps if c["id"] in competition_ids]
@@ -257,6 +304,8 @@ def publish(conn: sqlite3.Connection, out_dir: str | Path = DEFAULT_OUT, competi
             continue
         try:
             view = build_view(conn, c["id"])
+            if anonymize and not c["demo"]:
+                view = anonymize_view(view)
         except StoreError as exc:
             skipped.append({"id": c["id"], "reason": str(exc)})
             continue

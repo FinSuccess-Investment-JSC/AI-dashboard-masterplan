@@ -43,6 +43,7 @@ class ValuePoint:
 
 def window_ledger(
     sec: SecurityData, calendar: TradingCalendar, entry: date, last_session: date,
+    basis: Optional[ReturnBasis] = None,
 ) -> tuple[list[LedgerEntry], list[Flag], bool]:
     """Action có hiệu lực trong (entry, last_session]. Trả (ledger, flags, needs_review)."""
     ledger: list[LedgerEntry] = []
@@ -57,6 +58,10 @@ def window_ledger(
             code = f"{a.action_type.value}_UNVERIFIED"
             flags.append(flag(code, f"{label}: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.", "error"))
             review = True
+            continue
+        if not a.verified and a.action_type == ActionType.CASH_DIVIDEND and basis == ReturnBasis.PRICE_RETURN:
+            # Cổ tức tiền mặt không đổi PRICE_RETURN: sự kiện chưa xác minh không ảnh hưởng kết quả, chỉ ghi chú.
+            flags.append(flag("CASH_DIVIDEND_IGNORED_PRICE_RETURN", f"{label}: cổ tức tiền mặt không tính trong PRICE_RETURN (chưa cần xác minh).", "info"))
             continue
         if not a.verified:
             flags.append(flag("ACTION_UNVERIFIED", f"{label}: dữ liệu sự kiện chưa được xác minh.", "error"))

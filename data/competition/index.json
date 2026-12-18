@@ -2,6 +2,14 @@
  "schema": 1,
  "competitions": [
   {
+   "id": "cuoc-thi-2026",
+   "name": "Cuộc thi chọn cổ phiếu 2026",
+   "year": 2026,
+   "status": "PROVISIONAL",
+   "demo": false,
+   "view": "cuoc-thi-2026/view.json"
+  },
+  {
    "id": "demo",
    "name": "Cuộc thi chọn cổ phiếu DEMO 2030",
    "year": 2030,

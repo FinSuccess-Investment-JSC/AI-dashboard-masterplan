@@ -69,6 +69,38 @@ def _default_fetch(url: str, timeout: float) -> tuple[int, bytes]:
         return e.code, b""
 
 
+def _auto_verify_stock_actions(actions: list, bars: dict, tol: Decimal = Decimal("0.02")) -> list:
+    """Đánh dấu verified cho cổ tức/thưởng bằng cổ phiếu khi tỷ lệ adClose/close nhảy đúng hệ số vào ngày ex (đối chiếu độc lập với sổ sự kiện).
+
+    Hệ số điều chỉnh của quá khứ so với ngày ex = 1/multiplier. Nhiều sự kiện cùng ngày ex: so sánh tích hệ số. Không khớp -> giữ nguyên chưa xác minh.
+    """
+    from dataclasses import replace
+    stock_types = (ActionType.BONUS_SHARES, ActionType.STOCK_DIVIDEND, ActionType.STOCK_SPLIT)
+    by_ex: dict = {}
+    for a in actions:
+        if a.action_type in stock_types:
+            m = a.terms.get("share_multiplier")
+            if m:
+                by_ex.setdefault(a.ex_date, []).append(Decimal(str(m)))
+    ok_days = set()
+    days = sorted(bars)
+    for ex, ms in by_ex.items():
+        prev = [d for d in days if d < ex]
+        cur = ex if ex in bars else next((d for d in days if d > ex), None)
+        if not prev or cur is None:
+            continue
+        b0, b1 = bars[prev[-1]], bars[cur]
+        if not (b0.adjusted_close and b1.adjusted_close and b0.close > 0 and b1.close > 0):
+            continue
+        r0, r1 = b0.adjusted_close / b0.close, b1.adjusted_close / b1.close
+        prod = Decimal(1)
+        for m in ms:
+            prod *= m
+        if abs((r0 / r1) * prod - 1) <= tol:
+            ok_days.add(ex)
+    return [replace(a, verified=True, terms=dict(a.terms, verified_by="adClose/close nhảy đúng hệ số tại ngày ex")) if (a.action_type in stock_types and a.ex_date in ok_days) else a for a in actions]
+
+
 class VndProvider:
     """Cache thô: cache_mode = off (mặc định) | write (luôn tải mới, ghi cache) | prefer (đọc cache nếu có, không thì tải + ghi) | offline (chỉ đọc cache).
     Cache nằm trong competition_engine/var/ (gitignored); mỗi phản hồi một file kèm url, retrieved_at, sha256."""
@@ -237,7 +269,7 @@ class VndProvider:
         actions: list[CorporateAction] = []
         delisted: Optional[date] = None
         if self.fetch_events:
-            actions = self._actions(tk, start, end)
+            actions = _auto_verify_stock_actions(self._actions(tk, start, end), bars)
         if self.fetch_stock_info:
             info = self._finfo_all("stocks", f"code:{tk}", "code")
             if info:
