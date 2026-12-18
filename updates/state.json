@@ -467,9 +467,10 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 10/10/2026 (evidence.json, Wi build 10:00)"
   },
   "shipping.hot-topics": {
-   "lastAttempt": "2026-12-01T13:02:41+07:00",
-   "lastSuccess": "2026-12-01T13:02:41+07:00",
-   "lastNote": "Thẻ vt-t1..t4 nằm trong 'Thẻ chủ đề cũ', luồng tin do shipping.hot-news; mở gcaptain.com, không sửa trang."
+   "lastAttempt": "2026-12-18T13:02:12+07:00",
+   "lastSuccess": "2026-12-18T13:02:12+07:00",
+   "lastNote": "Thêm 3 sự kiện gCaptain 16–17/12/2026 (Hormuz 8 tàu dầu, Lilac Djibouti, EU gói 22/Gemini)",
+   "quiet": 0
   },
   "shipping.ai.cycle": {
    "lastAttempt": "2026-10-28T18:13:37+07:00",
@@ -8965,17 +8966,6 @@
    "signals": []
   },
   {
-   "id": "shipping.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng: Hormuz, Suez, cấm vận, orderbook",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 07:00",
-    "lịch 14/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "materials.wi.steel_brand",
    "tier": "B",
    "title": "Wi: giá thép CB240 D6 và D10 theo hãng (Hòa Phát, Việt Đức, Việt Sing, …), giá báo cuối tháng",
@@ -9304,7 +9294,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-18T09:21:59+07:00",
+ "updatedAt": "2026-12-18T13:02:12+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
