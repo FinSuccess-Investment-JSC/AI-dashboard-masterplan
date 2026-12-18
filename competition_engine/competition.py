@@ -149,6 +149,34 @@ def create_competition(conn: sqlite3.Connection, *, name: str, year: int, end_da
     return cid
 
 
+def update_competition_dates(conn: sqlite3.Connection, competition_id: str, *, start_date: Any = None, submission_deadline: Any = None,
+                             end_date: Any = None, actor: str = "cli", reason: str = "") -> dict:
+    """Sửa ngày bắt đầu / hạn nộp / ngày kết thúc (chỉ trường được truyền). Có audit; không sửa khi đã FINALIZED.
+
+    Thể lệ đã duyệt chứa các ngày này nên bị khóa: sau khi sửa phải `rules-draft` + `rules-approve` để có version mới.
+    """
+    comp = get_competition(conn, competition_id)
+    if comp["status"] == "FINALIZED":
+        raise StoreError("Cuộc thi đã FINALIZED: không sửa ngày.")
+    new = {"start_date": comp["start_date"], "submission_deadline": comp["submission_deadline"], "end_date": comp["end_date"]}
+    given = {"start_date": start_date, "submission_deadline": submission_deadline, "end_date": end_date}
+    for k, v in given.items():
+        if v is not None:
+            new[k] = _iso(v, k, required=(k == "end_date"))
+    if new["start_date"] and new["start_date"] > new["end_date"]:
+        raise StoreError("start_date sau end_date.")
+    if new["start_date"] and new["submission_deadline"] and new["submission_deadline"] < new["start_date"]:
+        raise StoreError("Hạn nộp trước ngày bắt đầu.")
+    old = {k: comp[k] for k in new}
+    if new == old:
+        return {"changed": False, **new}
+    with tx(conn):
+        conn.execute("UPDATE competitions SET start_date = ?, submission_deadline = ?, end_date = ?, updated_at = ? WHERE id = ?",
+                     (new["start_date"], new["submission_deadline"], new["end_date"], utc_now(), competition_id))
+        record(conn, actor, "competition", competition_id, "UPDATE_DATES", old, new, reason or "Sửa ngày cuộc thi")
+    return {"changed": True, **new}
+
+
 def default_config(comp: sqlite3.Row) -> dict:
     return rules_to_config(Rules(
         competition_year=comp["year"], start_date=s2date(comp["start_date"]), submission_deadline=s2date(comp["submission_deadline"]),

@@ -295,3 +295,31 @@ def test_auto_verify_stock_dividend_by_adclose_jump():
     assert out[0].verified is True and out[1].verified is False
     bad = {D("2030-07-02"): PriceBar(D("2030-07-02"), Decimal("100"), adjusted_close=Decimal("100")), D("2030-07-03"): PriceBar(D("2030-07-03"), Decimal("80"), adjusted_close=Decimal("80"))}
     assert _auto_verify_stock_actions([ev], bad)[0].verified is False
+
+
+def test_auto_verify_rights_by_adclose_jump_matches_terp():
+    from decimal import Decimal
+    from competition_engine.domain import ActionType, CorporateAction, PriceBar
+    from competition_engine.market_data.vnd_provider import _auto_verify_stock_actions
+    ex = D("2030-07-03")
+    ev = CorporateAction("r", "AAA", ActionType.RIGHTS, ex, terms={"ratio_pct": Decimal("20"), "subscription_price": Decimal("50")}, verified=False)
+    f = Decimal("110") / Decimal("120")                                       # 1/m, m = 100*1,2/(100+0,2*50)
+    good = {D("2030-07-02"): PriceBar(D("2030-07-02"), Decimal("100"), adjusted_close=Decimal("100") * f), D("2030-07-03"): PriceBar(D("2030-07-03"), Decimal("92"), adjusted_close=Decimal("92"))}
+    assert _auto_verify_stock_actions([ev], good)[0].verified is True
+    flat = {D("2030-07-02"): PriceBar(D("2030-07-02"), Decimal("100"), adjusted_close=Decimal("100")), D("2030-07-03"): PriceBar(D("2030-07-03"), Decimal("92"), adjusted_close=Decimal("92"))}
+    assert _auto_verify_stock_actions([ev], flat)[0].verified is False
+
+
+def test_auto_verify_same_day_stock_actions_use_additive_factor():
+    from decimal import Decimal
+    from competition_engine.domain import ActionType, CorporateAction, PriceBar
+    from competition_engine.market_data.vnd_provider import _auto_verify_stock_actions
+    ex = D("2030-07-03")
+    acts = [CorporateAction("b", "AAA", ActionType.BONUS_SHARES, ex, terms={"share_multiplier": Decimal("1.05")}, verified=False),
+            CorporateAction("s", "AAA", ActionType.STOCK_DIVIDEND, ex, terms={"share_multiplier": Decimal("1.25")}, verified=False)]
+    f = Decimal(1) / Decimal("1.30")                                          # vendor điều chỉnh đúng 1/1,30
+    bars = {D("2030-07-02"): PriceBar(D("2030-07-02"), Decimal("130"), adjusted_close=Decimal("130") * f), D("2030-07-03"): PriceBar(D("2030-07-03"), Decimal("100"), adjusted_close=Decimal("100"))}
+    assert all(a.verified for a in _auto_verify_stock_actions(acts, bars))
+    wrong = Decimal(1) / Decimal("1.3125")                                    # nếu nhân chồng thì lệch ~1%: không được qua dung sai 0,5%
+    bars2 = {D("2030-07-02"): PriceBar(D("2030-07-02"), Decimal("130"), adjusted_close=Decimal("130") * wrong), D("2030-07-03"): PriceBar(D("2030-07-03"), Decimal("100"), adjusted_close=Decimal("100"))}
+    assert not any(a.verified for a in _auto_verify_stock_actions(acts, bars2))

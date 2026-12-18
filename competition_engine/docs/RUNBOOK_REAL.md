@@ -174,3 +174,13 @@ python -m competition_engine publish --include-real --anonymize-names --out data
 ```
 
 `--anonymize-names` rút gọn tên ("Trần Minh Anh" → "Trần M. A."), thay "Guest User NNNNN" bằng "Khách ẩn danh N" và đổi `member_id` (vốn chứa tên) thành `TV-NN`; lệnh tự dừng nếu còn sót tên gốc. Không có cờ này, `publish --include-real` vào thư mục `data/` bị từ chối. Sau đó commit `data/competition/cuoc-thi-2026/view.json` và `index.json` rồi push như thường. Mỗi lần cập nhật số liệu (`daily_update`), chạy lại lệnh này nếu muốn bản công khai cập nhật.
+
+## Sửa ngày bắt đầu / hạn nộp / ngày kết thúc sau khi đã tạo cuộc thi
+
+```powershell
+python -m competition_engine update-competition -c cuoc-thi-2026 --deadline 2026-10-06 --reason "Lý do"
+python -m competition_engine rules-draft -c cuoc-thi-2026 --set entry_policy=PRIOR_FRIDAY_CLOSE --set ranking_metric=RAW_RETURN --set return_basis=PRICE_RETURN --set benchmark_basis=PRICE
+python -m competition_engine rules-approve -c cuoc-thi-2026 --version <số version mới> --by "Admin" --reason "..."
+```
+
+Lệnh ghi audit `UPDATE_DATES`, không dùng được khi cuộc thi đã FINALIZED. Thể lệ đã duyệt chứa các ngày này nên bị khóa: phải `rules-draft` (nhớ truyền lại các `--set` cũ) rồi `rules-approve` version mới rồi `calculate` lại. Hạn nộp tính cả ngày đó: pick nộp sau hạn bị INELIGIBLE.

@@ -4,7 +4,10 @@ Quy ước: units khởi đầu = 1 tại phiên vào. Tại ex_date (phiên > p
   - cash dividend (chỉ TOTAL_RETURN): tiền = units_trước_sự_kiện * cash_per_share;
       CASH_HELD cộng vào cash, REINVEST mua thêm units tại close ex_date.
   - split/bonus/stock dividend: units *= share_multiplier (áp dụng cả hai basis).
-  - RIGHTS/SPINOFF/DELISTING/MERGER, action chưa verified, terms hỏng -> cần REVIEW.
+  - RIGHTS đã verified có ratio_pct + subscription_price: điều chỉnh theo giá lý thuyết sau phát hành (TERP) -> units *= m,
+      m = P_cum*(1+r)/(P_cum+r*K), P_cum = close phiên liền trước ex, r = ratio_pct/100, K = giá phát hành. Không giả định cổ đông
+      mua thêm (không thêm tiền). Cùng cách điều chỉnh giá của vendor/sàn; chưa verified hoặc thiếu terms -> REVIEW.
+  - SPINOFF/DELISTING/MERGER, action chưa verified, terms hỏng -> cần REVIEW.
 Giá trị tại t = units*close(t) + cash. Chỉ nhìn action có hiệu lực trong (entry, last_session].
 """
 from __future__ import annotations
@@ -20,6 +23,7 @@ from competition_engine.domain import (
 from ._util import flag, fmt_date, to_decimal
 
 MULT_TYPES = (ActionType.STOCK_SPLIT, ActionType.BONUS_SHARES, ActionType.STOCK_DIVIDEND)
+ADDITIVE_TYPES = (ActionType.BONUS_SHARES, ActionType.STOCK_DIVIDEND)   # cùng ngày ex: cộng tỷ lệ
 REVIEW_TYPES = (ActionType.RIGHTS, ActionType.SPINOFF, ActionType.DELISTING, ActionType.MERGER)
 ADJ_TOLERANCE = Decimal("0.0005")                 # sai số tương đối cho phép khi so adj/raw
 SUSPECT_MOVE_BAND = (Decimal("0.84"), Decimal("1.16"))  # close/close_trước ngoài dải này mà không có action => nghi thiếu action
@@ -41,6 +45,22 @@ class ValuePoint:
     cash: Decimal
 
 
+def rights_multiplier(a: CorporateAction, sec: SecurityData, eff: date) -> Optional[Decimal]:
+    """Hệ số units tương đương điều chỉnh TERP cho quyền mua; None nếu thiếu/sai terms hoặc giá phát hành không thấp hơn giá cum."""
+    r = to_decimal(a.terms.get("ratio_pct"))
+    k = to_decimal(a.terms.get("subscription_price"))
+    if r is None or k is None or r <= 0 or k <= 0:
+        return None
+    prior = [t for t in sec.bars if t < eff and t not in sec.suspended_sessions and sec.bars[t].close > 0]
+    if not prior:
+        return None
+    p = sec.bars[max(prior)].close
+    if k >= p:
+        return None
+    r = r / Decimal(100)
+    return p * (1 + r) / (p + r * k)
+
+
 def window_ledger(
     sec: SecurityData, calendar: TradingCalendar, entry: date, last_session: date,
     basis: Optional[ReturnBasis] = None,
@@ -54,6 +74,14 @@ def window_ledger(
         if eff is None or not (entry < eff <= last_session):
             continue
         label = f"{a.action_type.value} ex {fmt_date(a.ex_date)}"
+        if a.action_type == ActionType.RIGHTS and a.verified:
+            m = rights_multiplier(a, sec, eff)
+            if m is None:
+                flags.append(flag("RIGHTS_UNVERIFIED", f"{label}: thiếu/sai ratio_pct, subscription_price hoặc không có giá cum để điều chỉnh TERP; cần admin duyệt, engine không đoán.", "error"))
+                review = True
+            else:
+                ledger.append(LedgerEntry(eff, a, multiplier=m))
+            continue
         if a.action_type in REVIEW_TYPES:
             code = f"{a.action_type.value}_UNVERIFIED"
             flags.append(flag(code, f"{label}: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.", "error"))
@@ -114,8 +142,13 @@ def build_values(
                 cash_amt = Decimal(0)
                 if basis == ReturnBasis.TOTAL_RETURN:
                     cash_amt = sum((e.cash_per_share for e in evs), Decimal(0)) * pre_units
+                # Thưởng/cổ tức bằng cổ phiếu cùng ngày ex cùng tính trên số cổ phiếu hiện hữu => CỘNG tỷ lệ (100:5 + 100:25 = 100:30, hệ số 1,30,
+                # không phải 1,05*1,25). Chia/gộp cổ phiếu và quyền mua (TERP) vẫn nhân.
+                stock_like = [e for e in evs if e.action.action_type in ADDITIVE_TYPES]
+                units *= 1 + sum((e.multiplier - 1 for e in stock_like), Decimal(0))
                 for e in evs:
-                    units *= e.multiplier
+                    if e.action.action_type not in ADDITIVE_TYPES:
+                        units *= e.multiplier
                 if cash_amt:
                     if policy == CashDividendPolicy.REINVEST:
                         if bar is None or bar.close <= 0:

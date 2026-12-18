@@ -50,7 +50,8 @@ VALID, STALE_PROVISIONAL (giá cũ trong ngưỡng, chỉ tạm tính), PENDING 
 
 ## 5. Corporate action
 - Tự xử lý: chia tách, cổ phiếu thưởng, cổ tức cổ phiếu (nhân đơn vị cổ phần tại ex_date); cổ tức tiền (PRICE_RETURN bỏ qua; TOTAL_RETURN CASH_HELD cộng tiền mặt, REINVEST tái đầu tư tại close ngày ex).
-- **Không đoán**: RIGHTS/SPINOFF/DELISTING/MERGER, sự kiện chưa verified hoặc terms hỏng -> REVIEW_REQUIRED với lý do. TOTAL_RETURN mà độ phủ sự kiện không phải COMPLETE -> REVIEW_REQUIRED (không gọi là total return).
+- **Quyền mua (RIGHTS)**: chỉ tính khi sự kiện đã verified và có `ratio_pct` + `subscription_price` (giá phát hành thấp hơn giá cum). Điều chỉnh theo giá lý thuyết sau phát hành (TERP): `units *= P_cum*(1+r)/(P_cum+r*K)`, P_cum = close phiên liền trước ngày ex, không giả định cổ đông mua thêm (không thêm tiền), cùng cách điều chỉnh giá của sàn/vendor. Nguồn VND chỉ được tự verified khi hệ số adjusted_close/close nhảy đúng ±2% so với hệ số TERP tại ngày ex. Ví dụ SCL (ex 09/11/2026, 15,45% ở giá 12.500): giá thô −10,9% nhưng sau điều chỉnh −3,45%.
+- **Không đoán**: SPINOFF/DELISTING/MERGER, RIGHTS thiếu terms/chưa verified, sự kiện chưa verified hoặc terms hỏng -> REVIEW_REQUIRED với lý do. TOTAL_RETURN mà độ phủ sự kiện không phải COMPLETE -> REVIEW_REQUIRED (không gọi là total return).
 - Quy trình review: admin xem lý do, quyết định (loại/giữ/nhập tay có tài liệu), lưu có lý do; mọi sửa đổi tạo audit event.
 
 ## 6. Tạm ngừng, hủy niêm yết, thiếu giá

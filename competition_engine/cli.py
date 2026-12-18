@@ -53,6 +53,10 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--deadline", type=_date); sp.add_argument("--benchmark", default="VNINDEX")
     sp.add_argument("--timezone", default="Asia/Ho_Chi_Minh"); sp.add_argument("--id"); sp.add_argument("--demo", action="store_true")
 
+    sp = sub.add_parser("update-competition", help="Sửa ngày bắt đầu/hạn nộp/ngày kết thúc (sau đó rules-draft + rules-approve lại)."); comp(sp)
+    sp.add_argument("--start-date", type=_date); sp.add_argument("--deadline", type=_date); sp.add_argument("--end-date", type=_date)
+    sp.add_argument("--reason", default="")
+
     sp = sub.add_parser("rules-draft", help="Tạo rule version nháp."); comp(sp)
     sp.add_argument("--set", action="append", default=[], metavar="khóa=giá_trị", help="Ghi đè luật, vd ranking_metric=EXCESS_RETURN_PPT.")
     sp.add_argument("--file", help="JSON luật.")
@@ -257,6 +261,12 @@ def main(argv: Optional[list[str]] = None) -> int:
                                                      submission_deadline=a.deadline, benchmark_id=a.benchmark, timezone=a.timezone,
                                                      competition_id=a.id, demo=a.demo, actor=a.actor)
                 print(f"Cuộc thi '{cid}' sẵn sàng (DRAFT). Bước tiếp: rules-draft, rules-approve, import-preview.")
+            elif a.cmd == "update-competition":
+                cid = resolve_competition_id(conn, a.competition)
+                res = competition.update_competition_dates(conn, cid, start_date=a.start_date, submission_deadline=a.deadline,
+                                                           end_date=a.end_date, actor=a.actor, reason=a.reason)
+                print((f"Đã sửa ngày của '{cid}': bắt đầu={res['start_date']}, hạn nộp={res['submission_deadline']}, kết thúc={res['end_date']}. "
+                       "Thể lệ đã duyệt không tự đổi: chạy rules-draft (--set ... giữ các luật cũ) rồi rules-approve." if res["changed"] else "Không có thay đổi."))
             elif a.cmd == "rules-draft":
                 cid = resolve_competition_id(conn, a.competition)
                 over = competition.parse_overrides(a.set)
