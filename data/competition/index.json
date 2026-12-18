@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "competitions": [
+  {
+   "id": "demo",
+   "name": "Cuộc thi chọn cổ phiếu DEMO 2030",
+   "year": 2030,
+   "status": "PROVISIONAL",
+   "demo": true,
+   "view": "demo/view.json"
+  }
+ ]
+}

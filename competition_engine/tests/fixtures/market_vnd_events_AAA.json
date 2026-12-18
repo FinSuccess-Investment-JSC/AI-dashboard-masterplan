@@ -1,0 +1,85 @@
+{
+ "currentPage": 1,
+ "size": 3000,
+ "totalElements": 7,
+ "totalPages": 1,
+ "data": [
+  {
+   "code": "AAA",
+   "type": "DIVIDEND",
+   "locale": "VN",
+   "effectiveDate": "2030-07-03",
+   "dividend": 500.0,
+   "ratio": 5.0,
+   "price": null,
+   "status": null,
+   "note": "Trả cổ tức (500 đ/cp)"
+  },
+  {
+   "code": "AAA",
+   "type": "DIVIDEND",
+   "locale": "EN_GB",
+   "effectiveDate": "2030-07-03",
+   "dividend": 500.0,
+   "ratio": 5.0,
+   "price": null,
+   "status": null,
+   "note": "Dividend (500 VND/share)"
+  },
+  {
+   "code": "AAA",
+   "type": "STOCKDIV",
+   "locale": "VN",
+   "effectiveDate": "2030-07-04",
+   "dividend": null,
+   "ratio": 10.0,
+   "price": null,
+   "status": null,
+   "note": "tỷ lệ 100:10"
+  },
+  {
+   "code": "AAA",
+   "type": "ISSUE",
+   "locale": "VN",
+   "effectiveDate": "2030-07-05",
+   "dividend": null,
+   "ratio": 50.0,
+   "price": 10000.0,
+   "status": null,
+   "note": "Phát hành cho CĐHH, giá 10000 đ/cp"
+  },
+  {
+   "code": "AAA",
+   "type": "LISTED",
+   "locale": "VN",
+   "effectiveDate": "2030-07-02",
+   "dividend": null,
+   "ratio": null,
+   "price": null,
+   "status": null,
+   "note": "Số lượng 1,000,000 CP"
+  },
+  {
+   "code": "AAA",
+   "type": "MEETING",
+   "locale": "VN",
+   "effectiveDate": "2030-07-01",
+   "dividend": null,
+   "ratio": null,
+   "price": null,
+   "status": null,
+   "note": "ĐHĐCĐ"
+  },
+  {
+   "code": "AAA",
+   "type": "DIVIDEND",
+   "locale": "VN",
+   "effectiveDate": "2030-01-10",
+   "dividend": 300.0,
+   "ratio": null,
+   "price": null,
+   "status": null,
+   "note": "ngoài cửa sổ"
+  }
+ ]
+}
