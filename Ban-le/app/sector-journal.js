@@ -6,7 +6,9 @@
 // Analyst mở khóa bằng token GitLab (quyền api trên repo AI-dashboard-masterplan), ghi qua GitLab Files API;
 // pipeline pages tự phát hành sau vài phút.
 // 18/12/2026: giao diện và trình soạn thảo theo Nhật ký của Stock dashboard (định dạng như Word, khung ảnh đơn/đôi,
-// bảng, phóng ảnh, mũi tên đóng/mở, nút analyst ẩn với khách, tự thử lại khi gửi hỏng + nút Gửi lại). Nguồn duy nhất: assets/sector-journal.js → scripts/sync_sector_journal.py.
+// bảng, phóng ảnh, mũi tên đóng/mở, nút analyst ẩn với khách, tự thử lại khi gửi hỏng + nút Gửi lại).
+// 18/12/2026: chế độ "AI tóm tắt tài liệu" như Stock: file tải lên inbox/_nhatky/<Ngành>/<id>/ (pages bỏ qua thư mục _),
+// kèm huong-dan.txt; mục needsSummary + files, job GitLab sector-journal-summary viết tóm tắt (routine phần C), analyst duyệt. Nguồn duy nhất: assets/sector-journal.js → scripts/sync_sector_journal.py.
 (function () {
   'use strict';
   var nav = document.querySelector('nav.majortabs');
@@ -117,8 +119,9 @@
           + '<span class="fsj-car" style="color:#243878;display:inline-block;width:12px;font-size:14px;line-height:1;transition:transform .15s">▸</span><b style="color:#243878">' + fmtD(e.date) + '</b>'
           + '<span style="border-radius:6px;padding:1px 8px;font-weight:600;' + (e.type === 'rumor' ? 'background:#FFF4D6;color:#8A6100' : 'background:#E6F6F6;color:#1D6F72') + '">' + esc(tname(e.type)) + '</span>'
           + (e.author ? '<span>' + esc(e.author) + '</span>' : '')
-          + (draft || e.unsent ? '<span title="Bản nháp do AI soạn, chỉ analyst thấy. Bấm Duyệt để đăng cho khách." style="border-radius:6px;padding:1px 8px;background:#FDE8EE;color:#861C52;font-weight:600">' + (e.unsent ? (sending[e.id] ? 'Đang gửi…' : 'Chưa gửi được') : 'Nháp AI — chờ duyệt') + '</span>' : '')
-          + (an ? '<span style="margin-left:auto;display:inline-flex;gap:10px">' + (e.unsent && !sending[e.id] ? '<a href="#" data-send="' + esc(e.id) + '" style="font-weight:700;color:#861C52">Gửi lại</a>' : '') + (draft ? '<a href="#" data-ok="' + esc(e.id) + '" style="font-weight:700;color:#1D6F72">Duyệt</a>' : '') + '<a href="#" data-edit="' + esc(e.id) + '">Sửa</a><a href="#" data-del="' + esc(e.id) + '" style="color:#a33a48">Xóa</a></span>' : '')
+          + (draft || e.unsent ? '<span title="Bản nháp do AI soạn, chỉ analyst thấy. Bấm Duyệt để đăng cho khách." style="border-radius:6px;padding:1px 8px;background:#FDE8EE;color:#861C52;font-weight:600">' + (e.unsent ? (sending[e.id] ? 'Đang gửi…' : 'Chưa gửi được') : e.needsSummary ? 'Chờ AI tóm tắt' : 'Nháp AI — chờ duyệt') + '</span>' : '')
+          + (e.summaryError && an ? '<span style="color:#a33a48">AI chưa tóm tắt được: ' + esc(e.summaryError) + '</span>' : '')
+          + (an ? '<span style="margin-left:auto;display:inline-flex;gap:10px">' + (e.unsent && !sending[e.id] ? '<a href="#" data-send="' + esc(e.id) + '" style="font-weight:700;color:#861C52">Gửi lại</a>' : '') + (draft && !e.needsSummary ? '<a href="#" data-ok="' + esc(e.id) + '" style="font-weight:700;color:#1D6F72">Duyệt</a>' : '') + (draft && !e.needsSummary && e.files && e.files.length ? '<a href="#" data-redo="' + esc(e.id) + '" title="Hướng dẫn AI cách viết rồi tóm tắt lại">Tóm tắt lại</a>' : '') + '<a href="#" data-edit="' + esc(e.id) + '">Sửa</a><a href="#" data-del="' + esc(e.id) + '" style="color:#a33a48">Xóa</a></span>' : '')
           + '</div><div style="font-weight:650;font-size:16px;color:#243878;margin:6px 0 0 20px">' + esc(e.title || (e.body || '').split('\n')[0].slice(0, 90)) + '</div></summary>'
           + '<div class="fsj-body" style="font-size:14.5px;line-height:1.6;color:#334155;padding:10px 14px 14px 34px;border-top:1px solid #EEF2F7;overflow-wrap:anywhere">' + bodyOf(e) + '</div></details>';
       }).join('') : '<p style="color:#64748B;margin:8px 0">' + (all.length ? 'Không có ghi chú khớp bộ lọc.' : 'Chưa có ghi chú nào.') + '</p>')
@@ -152,7 +155,7 @@
       doc.entries.sort(function (a, b) { return ((b.date || '') + (b.ts || '')).localeCompare((a.date || '') + (a.ts || '')); });
       return api(cur ? 'PUT' : 'POST', '/repository/files/' + FPATH, { branch: 'main', content: b64e(JSON.stringify(doc, null, 1) + '\n'), encoding: 'base64',
         commit_message: 'Nhật ký ngành ' + SECTOR + ': ' + (x.deleted ? 'xóa ' : x.status === 'draft' ? 'sửa nháp ' : '') + (x.title || x.date), last_commit_id: cur ? cur.last_commit_id : undefined });
-    }).then(function () { delete sending[x.id]; keepLocal(x); refresh(); toast(x.deleted ? 'Đã xóa. Trang công khai cập nhật sau vài phút.' : 'Đã đăng. Mọi người thấy sau khoảng 5–10 phút.'); })
+    }).then(function () { delete sending[x.id]; keepLocal(x); refresh(); toast(x.deleted ? 'Đã xóa. Trang công khai cập nhật sau vài phút.' : x.needsSummary ? 'Đã gửi. AI đọc và tóm tắt, bản nháp hiện sau khoảng 10–20 phút để bạn duyệt.' : x.status === 'draft' ? 'Đã lưu nháp.' : 'Đã đăng. Mọi người thấy sau khoảng 5–10 phút.'); })
       .catch(function (e) {
         var auth = e.status === 401 || e.status === 403;
         if (!auth && attempt < 4) { setTimeout(function () { save(x, attempt + 1); }, 1500 * (attempt + 1)); return; }
@@ -165,16 +168,22 @@
     var t = window.prompt('Token analyst (GitLab, quyền api trên repo dashboard ngành):');
     if (!t) return false; try { localStorage.setItem(TKEY, t.trim()); } catch (e) {} render(); return true;
   }
-  function form(e) {
+  var FILE_EXT = ['pdf', 'docx', 'pptx', 'xlsx', 'txt', 'png', 'jpg', 'jpeg', 'webp'], MAX_FILES = 5, MAX_FILE = 40 * 1024 * 1024;
+  var FILE_HINT = 'PDF, Word, PowerPoint, Excel hoặc ảnh; tối đa 5 file, mỗi file 40 MB. Khách không thấy file này.';
+  var GUIDE_HINT = 'Để trống thì AI viết một đoạn 4–6 câu.';
+  function form(e, redo) {
     e = e || { id: '', date: today(), type: TYPES.some(function (t) { return t[0] === filter; }) ? filter : 'note', title: '', body: '', author: (localStorage.getItem('fs_journal_author') || '') };
     var inp = 'width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #D6DDE8;border-radius:8px;font:inherit;font-size:14px';
     var box = pane.querySelector('.fsj-form'), draft = e.status === 'draft';
     box.innerHTML = '<form class="fsj-fm" style="background:#F8FAFC;border:1px solid #E1E6EE;border-radius:10px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px">'
+      + '<div class="fsj-mode" role="group" aria-label="Cách soạn ghi chú"><button type="button" data-m="self"><b>Tự viết</b><span>Bấm đăng là lên trang</span></button><button type="button" data-m="ai"><b>AI tóm tắt tài liệu</b><span>AI soạn nháp, bạn duyệt rồi mới đăng</span></button></div>'
       + '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">'
       + '<label>Ngày<input name="date" type="date" required value="' + esc(e.date) + '" style="' + inp + '"></label>'
       + '<label>Loại<select name="type" style="' + inp + '">' + TYPES.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === e.type ? ' selected' : '') + '>' + t[1] + '</option>'; }).join('') + '</select></label>'
       + '<label>Người viết<input name="author" value="' + esc(e.author) + '" placeholder="Tên analyst" style="' + inp + '"></label></div>'
       + '<label>Tiêu đề<input name="title" value="' + esc(e.title) + '" placeholder="vd. Short note ngành ' + fmtD(today()) + '" style="' + inp + '"></label>'
+      + '<div class="fsj-ai"><label class="fsj-up">Tài liệu cho AI đọc<input name="files" type="file" multiple accept="' + FILE_EXT.map(function (x) { return '.' + x; }).join(',') + '" style="' + inp + ';background:#fff"><span class="fsj-upn fsj-hint">' + FILE_HINT + '</span></label>'
+      + '<label>Bạn muốn AI viết thế nào? <em>không bắt buộc</em><textarea name="guide" rows="3" placeholder="vd. Cung – cầu → giá → tác động lên biên các DN trong ngành → rủi ro. Gạch đầu dòng." style="' + inp + ';resize:vertical"></textarea><span class="fsj-hint">' + GUIDE_HINT + '</span></label></div>'
       + '<div><span class="fsj-lb">Nội dung</span><div class="fsj-tb" style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0 0;padding:6px;border:1px solid #D6DDE8;border-bottom:0;border-radius:8px 8px 0 0;background:#fff">'
       + [['undo','↶','Hoàn tác (Ctrl+Z)'],['redo','↷','Làm lại'],['|'],['bold','<b>B</b>','In đậm (Ctrl+B)'],['italic','<i>I</i>','In nghiêng (Ctrl+I)'],['underline','<u>U</u>','Gạch chân (Ctrl+U)'],['strikeThrough','<s>S</s>','Gạch ngang'],['upper','AA','IN HOA vùng chọn'],['lower','aa','chữ thường vùng chọn'],['|']].concat([['fr1','▭ Khung đơn','Chèn khung một ảnh dài hết bề ngang, rồi Ctrl/⌘+V để dán ảnh'],['fr2','▯▯ Khung đôi','Chèn khung hai ảnh cạnh nhau, rồi Ctrl/⌘+V lần lượt từng ảnh']]).concat([['|'],['h3','H1','Tiêu đề lớn'],['h4','H2','Tiêu đề nhỏ'],['p','¶','Đoạn thường'],['big','A+','Chữ to hơn'],['small','A−','Chữ nhỏ hơn'],['|'],['insertUnorderedList','•','Danh sách chấm'],['insertOrderedList','1.','Danh sách số'],['outdent','⇤','Giảm thụt lề'],['indent','⇥','Tăng thụt lề'],['blockquote','❝','Trích dẫn'],['|'],['justifyLeft','<svg width="14" height="12" viewBox="0 0 14 12" stroke="currentColor" stroke-width="1.6"><line x1="0" y1="1" x2="14" y2="1"/><line x1="0" y1="4" x2="9" y2="4"/><line x1="0" y1="8" x2="14" y2="8"/><line x1="0" y1="11" x2="9" y2="11"/></svg>','Căn trái'],['justifyCenter','<svg width="14" height="12" viewBox="0 0 14 12" stroke="currentColor" stroke-width="1.6"><line x1="0" y1="1" x2="14" y2="1"/><line x1="2" y1="4" x2="11" y2="4"/><line x1="0" y1="8" x2="14" y2="8"/><line x1="2" y1="11" x2="11" y2="11"/></svg>','Căn giữa'],['justifyRight','<svg width="14" height="12" viewBox="0 0 14 12" stroke="currentColor" stroke-width="1.6"><line x1="0" y1="1" x2="14" y2="1"/><line x1="5" y1="4" x2="14" y2="4"/><line x1="0" y1="8" x2="14" y2="8"/><line x1="5" y1="11" x2="14" y2="11"/></svg>','Căn phải'],['|'],['link','🔗','Chèn link'],['removeFormat','⌫','Xóa định dạng']]).map(function (b) {
           return b[0] === '|' ? '<span style="width:1px;height:20px;background:#E3E8F0;margin:0 3px"></span>' : '<button type="button" data-cmd="' + b[0] + '" title="' + b[2] + '" style="min-width:30px;height:30px;padding:0 7px;white-space:nowrap;border:1px solid transparent;border-radius:6px;background:#F8FAFC;color:#243878;font:inherit;font-size:13px;cursor:pointer">' + b[1] + '</button>';
@@ -183,9 +192,9 @@
       + '<label title="Tô nền chữ" style="display:inline-flex;align-items:center;gap:2px;font-size:13px;color:#243878">🖍<input type="color" data-color="hiliteColor" value="#FFD45D" style="width:26px;height:26px;border:0;padding:0;background:none;cursor:pointer"></label>'
       + ['#1D2678','#2938A8','#27AF95','#861C52','#C0392B','#334155'].map(function (c) { return '<button type="button" data-swatch="' + c + '" title="Màu chữ ' + c + '" style="width:18px;height:18px;border-radius:50%;border:1px solid #fff;box-shadow:0 0 0 1px #D6DDE8;background:' + c + ';cursor:pointer;padding:0"></button>'; }).join('')
       + '</div><div class="fsj-ed" contenteditable="true" style="' + inp + ';border-radius:0 0 8px 8px;min-height:180px;max-height:520px;overflow-y:auto;overflow-x:hidden;background:#fff;line-height:1.6">' + bodyOf(e) + '</div></div>'
-      + '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end"><span class="fsj-hint" style="flex:1 1 220px;margin:0">' + (draft ? 'Vẫn là nháp, bấm Duyệt ở ghi chú để đăng.' : 'Khách thấy sau khoảng 5–10 phút.') + '</span>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end"><span class="fsj-next fsj-hint" style="flex:1 1 220px;margin:0"></span>'
       + '<button type="button" class="fsj-cancel" style="border:0;border-radius:8px;padding:8px 14px;background:#e8ebf7;color:#1D2678;font-weight:600;cursor:pointer">Hủy</button>'
-      + '<button type="submit" style="border:0;border-radius:8px;padding:8px 14px;background:#1D2678;color:#fff;font-weight:600;cursor:pointer">' + (draft ? 'Lưu nháp' : 'Đăng cho mọi người') + '</button></div></form>';
+      + '<button type="submit" style="border:0;border-radius:8px;padding:8px 14px;background:#1D2678;color:#fff;font-weight:600;cursor:pointer"></button></div></form>';
     var f = box.querySelector('form');
     box.querySelector('.fsj-cancel').onclick = function () { box.innerHTML = ''; };
     var ed = box.querySelector('.fsj-ed'), saved = null;
@@ -350,16 +359,74 @@
     });
     tb.addEventListener('input', function (ev) { var k = ev.target.dataset.color; if (!k) return; restore(); if (!document.execCommand(k, false, ev.target.value) && k === 'hiliteColor') document.execCommand('backColor', false, ev.target.value); keepSel(); });
 
+    var up = f.files, upn = box.querySelector('.fsj-upn'), send = f.querySelector('[type=submit]'), guide = f.guide;
+    var mode = redo ? 'ai' : 'self', oldGuide = '', guideSha = null;
+    var DIR = 'inbox/_nhatky/' + SECTOR + '/';
+    var picked = function () { return mode === 'ai' ? [].slice.call(up.files) : []; };
+    var ext = function (n) { return (/\.([a-z0-9]+)$/i.exec(n) || ['', ''])[1].toLowerCase(); };
+    var badFiles = function () {
+      var fs = picked(), bad;
+      if (fs.length > MAX_FILES) return 'Chọn tối đa ' + MAX_FILES + ' file mỗi ghi chú.';
+      if ((bad = fs.filter(function (x) { return FILE_EXT.indexOf(ext(x.name)) < 0; })[0])) return 'Chưa đọc được định dạng của “' + bad.name + '”. Lưu lại thành PDF, DOCX, PPTX hoặc XLSX.';
+      if ((bad = fs.filter(function (x) { return x.size > MAX_FILE; })[0])) return '“' + bad.name + '” lớn hơn 40 MB.';
+      if (fs.some(function (x) { return !x.size; })) return 'Có file rỗng, chọn lại file.';
+      return '';
+    };
+    var upState = function () {
+      var ai = mode === 'ai', err = badFiles();
+      upn.textContent = err || FILE_HINT; upn.style.color = err ? '#a33a48' : '';
+      box.querySelector('.fsj-ai').style.display = ai ? '' : 'none';
+      box.querySelectorAll('.fsj-mode button').forEach(function (b) { var on = b.dataset.m === mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      box.querySelector('.fsj-lb').innerHTML = ai ? 'Ghi chú thêm của bạn <em>không bắt buộc, nằm dưới phần AI viết</em>' : 'Nội dung';
+      send.textContent = ai ? 'Gửi AI tóm tắt' : draft ? 'Lưu nháp' : 'Đăng cho mọi người';
+      box.querySelector('.fsj-next').textContent = ai ? 'Bản nháp hiện sau khoảng 10–20 phút, chỉ analyst thấy cho tới khi bấm Duyệt.' : draft ? 'Vẫn là nháp, bấm Duyệt ở ghi chú để đăng.' : 'Khách thấy sau khoảng 5–10 phút.';
+    };
+    box.querySelectorAll('.fsj-mode button').forEach(function (b) { b.onclick = function () { mode = b.dataset.m; upState(); }; });
+    up.addEventListener('change', upState);
+    var gfile = function (id) { return encodeURIComponent(DIR + id + '/huong-dan.txt'); };
+    var guideReady = Promise.resolve();
+    if (e.id && e.files && e.files.length) guideReady = api('GET', '/repository/files/' + gfile(e.id) + '?ref=main').then(function (r) {
+      if (!r) return; guideSha = true; oldGuide = b64d(r.content).trim(); if (!guide.value) guide.value = oldGuide;
+    }).catch(function () {});
+    upState();
     f.onsubmit = function (ev) {
       ev.preventDefault();
+      if (send.disabled) return;
+      var ai = mode === 'ai', files = picked(), gtxt = guide.value.trim();
+      if (files.length && badFiles()) { up.focus(); return; }
+      if (ai && !files.length && !(e.files && e.files.length)) { upn.textContent = 'Chọn ít nhất một tài liệu để AI đọc, hoặc chuyển sang “Tự viết”.'; upn.style.color = '#a33a48'; up.focus(); return; }
       var x = Object.assign({}, e, { id: e.id || ('m' + Date.now().toString(36)), date: f.date.value, type: f.type.value, title: f.title.value.trim(),
         bodyHtml: clean(edHtml()), body: ed.innerText.trim(), author: f.author.value.trim(), ts: new Date().toISOString() });
       delete x.unsent;
-      if (!x.body && !ed.querySelector('img')) { ed.focus(); return; }
+      if (!ai && !x.body && !ed.querySelector('img')) { ed.focus(); return; }
       try { localStorage.setItem('fs_journal_author', x.author); } catch (er) {}
-      document.removeEventListener('paste', onPaste, true);
-      box.innerHTML = ''; save(x);
+      var done = function () { document.removeEventListener('paste', onPaste, true); box.innerHTML = ''; save(x); };
+      if (!ai) { done(); return; }
+      // Tên file trong repo là số thứ tự: không để lộ tên file gốc trong journal.json (trang công khai đọc file này).
+      var run = Date.now().toString(36), paths = [];
+      send.disabled = true;
+      files.reduce(function (p, file, i) {
+        return p.then(function () {
+          send.textContent = 'Đang tải file ' + (i + 1) + '/' + files.length + '…';
+          return new Promise(function (ok, fail) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1]); }; r.onerror = fail; r.readAsDataURL(file); });
+        }).then(function (b64) {
+          var fp = DIR + x.id + '/' + run + '-' + (i + 1) + '.' + ext(file.name);
+          return api('POST', '/repository/files/' + encodeURIComponent(fp), { branch: 'main', encoding: 'base64', content: b64, commit_message: 'Nhật ký ngành ' + SECTOR + ': file chờ tóm tắt' }).then(function () { paths.push(fp); });
+        });
+      }, guideReady).then(function () {
+        if (gtxt === oldGuide) return;
+        send.textContent = 'Đang gửi hướng dẫn…';
+        return api(guideSha ? 'PUT' : 'POST', '/repository/files/' + gfile(x.id), { branch: 'main', encoding: 'base64', content: b64e(gtxt + '\n'), commit_message: 'Nhật ký ngành ' + SECTOR + ': hướng dẫn AI tóm tắt' });
+      }).then(function () {
+        if (paths.length) x.files = (x.files || []).concat(paths);
+        x.needsSummary = true; x.status = 'draft'; delete x.summaryError; x.ts = new Date().toISOString();
+        done();
+      }).catch(function (er) {
+        send.disabled = false; upState();
+        toast('Chưa gửi được cho AI (' + (er && (er.status === 401 || er.status === 403) ? 'token không hợp lệ' : er && er.status === 413 ? 'file quá lớn' : 'lỗi mạng') + '). Nội dung vẫn còn trong khung, bấm gửi lại.', false);
+      });
     };
+    if (redo) guide.focus(); else
     ed.focus();
   }
   pane.addEventListener('click', function (ev) {
@@ -368,12 +435,12 @@
     if (zi) { var z = document.createElement('div'); z.className = 'fsj-zoom'; z.innerHTML = '<img alt="">'; z.firstChild.src = zi.src; var close = function () { z.remove(); document.removeEventListener('keydown', esc1); }; var esc1 = function (k) { if (k.key === 'Escape') close(); }; z.onclick = close; document.addEventListener('keydown', esc1); document.body.appendChild(z); return; }
     if (f) { filter = f.dataset.f; render(); return; }
     if (t.closest('.fsj-new')) { if (unlock()) form(); return; }
-    var id = t.getAttribute && (t.getAttribute('data-ok') || t.getAttribute('data-edit') || t.getAttribute('data-del') || t.getAttribute('data-send'));
+    var id = t.getAttribute && (t.getAttribute('data-ok') || t.getAttribute('data-edit') || t.getAttribute('data-del') || t.getAttribute('data-send') || t.getAttribute('data-redo'));
     if (!id) return; ev.preventDefault();
     var e = entries().filter(function (x) { return x.id === id; })[0]; if (!e) return;
     if (t.hasAttribute('data-send')) save(Object.assign({}, e, { ts: new Date().toISOString() }));
-    else if (t.hasAttribute('data-ok')) { var a = Object.assign({}, e, { ts: new Date().toISOString(), approvedAt: today() }); delete a.status; save(a); }
-    else if (t.hasAttribute('data-edit')) { form(e); pane.scrollIntoView({ behavior: 'smooth' }); }
+    else if (t.hasAttribute('data-ok')) { var a = Object.assign({}, e, { ts: new Date().toISOString(), approvedAt: today() }); delete a.status; delete a.files; save(a); }
+    else if (t.hasAttribute('data-edit') || t.hasAttribute('data-redo')) { form(e, t.hasAttribute('data-redo')); pane.scrollIntoView({ behavior: 'smooth' }); }
     else if (window.confirm('Xóa ghi chú này cho mọi người?')) save(Object.assign({}, e, { deleted: true, ts: new Date().toISOString() }));
   });
   pane.addEventListener('toggle', function (ev) { var d = ev.target; if (d.classList && d.classList.contains('fsj-item') && !q) openIds[d.dataset.id] = d.open; }, true);

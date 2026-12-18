@@ -217,6 +217,44 @@ sector-journal:
     paths: [sector-journal.log]
     expire_in: 30 days
 
+# ── Nhật ký ngành: tóm tắt file analyst vừa gửi (18/12/2026, phần C của updates/sector-journal-routine.md) ──
+# Chạy ngay khi <Ngành>/journal.json đổi; không có mục needsSummary thì chỉ dọn file đã duyệt rồi thoát.
+sector-journal-summary:
+  timeout: 30m
+  resource_group: sector-journal-summary
+  before_script: []
+  rules:
+    - if: $SCHED || $JOB
+      when: never
+    - if: $CLAUDE_CODE_OAUTH_TOKEN == null || $CLAUDE_CODE_OAUTH_TOKEN == ""
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes: ["*/journal.json"]
+  variables:
+    GIT_DEPTH: "50"
+  script:
+    - git config --global user.name "Claude routine" && git config --global user.email "claude-routine@fisc.vn"
+    - R="https://oauth2:${GITLAB_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+    - git checkout -q -B "$CI_DEFAULT_BRANCH" && git remote set-url origin "$R" && git pull -q --rebase origin "$CI_DEFAULT_BRANCH"
+    - |
+      python3 scripts/sector_journal_files_clean.py
+      git add -A inbox/_nhatky 2>/dev/null || true
+      git diff --cached --quiet || { git -c user.name=fisc-data-bot -c user.email=data-bot@fisc.vn commit -qm "Nhật ký ngành: dọn file đã duyệt"; git push -q origin "HEAD:$CI_DEFAULT_BRANCH"; }
+    - |
+      N=$(python3 -c "import json,glob;print(sum(1 for p in glob.glob('*/journal.json') for e in json.load(open(p)).get('entries',[]) if e.get('needsSummary')))")
+      [ "$N" = 0 ] && { echo "Không có mục chờ tóm tắt."; exit 0; }
+      apt-get update -qq && apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-vie nodejs npm >/dev/null
+      pip install --quiet pypdf python-docx python-pptx openpyxl
+      npm install -g --silent @anthropic-ai/claude-code
+      claude -p "Repo dashboard ngành FinSuccess ở thư mục hiện tại (origin = gitlab.fisc.vn, đã có quyền push). Đọc updates/sector-journal-routine.md và chỉ làm phần C. Push lên origin main. Không in token/biến bí mật ra log." \
+        --model claude-sonnet-5-5 --max-turns 80 \
+        --allowedTools "Bash Read Write Edit Glob Grep WebFetch" \
+        --output-format text | tee sector-journal-summary.log
+  artifacts:
+    when: always
+    paths: [sector-journal-summary.log]
+    expire_in: 30 days
+
 pages:
   stage: deploy
   image: alpine:3.20
