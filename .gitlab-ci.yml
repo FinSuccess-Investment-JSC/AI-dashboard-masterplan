@@ -245,7 +245,7 @@ sector-journal-summary:
       N=$(python3 -c "import json,glob;print(sum(1 for p in glob.glob('*/journal.json') for e in json.load(open(p)).get('entries',[]) if e.get('needsSummary')))")
       [ "$N" = 0 ] && { echo "Không có mục chờ tóm tắt."; exit 0; }
       apt-get update -qq && apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-vie nodejs npm >/dev/null
-      pip install --quiet pypdf python-docx python-pptx openpyxl
+      pip install --quiet pypdf python-docx python-pptx openpyxl pillow
       npm install -g --silent @anthropic-ai/claude-code
       claude -p "Repo dashboard ngành FinSuccess ở thư mục hiện tại (origin = gitlab.fisc.vn, đã có quyền push). Đọc updates/sector-journal-routine.md và chỉ làm phần C. Push lên origin main. Không in token/biến bí mật ra log." \
         --model claude-sonnet-5-5 --max-turns 80 \
