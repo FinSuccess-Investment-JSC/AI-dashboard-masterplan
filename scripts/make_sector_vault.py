@@ -21,11 +21,11 @@ ITER = 600000
 def main():
     if '--tao-token' in sys.argv:
         exp = (datetime.date.today() + datetime.timedelta(days=364)).isoformat()
-        r = subprocess.run(['glab', 'api', '-X', 'POST', 'projects/finsuccess%2FAI-dashboard-masterplan/access_tokens',
-                            '-f', 'name=nhat-ky-nganh-analyst', '-f', 'access_level=40', '-f', 'scopes[]=api', '-f', 'expires_at=' + exp],
-                           capture_output=True, text=True)
-        if r.returncode:
-            raise SystemExit('Không tạo được token (cần quyền Maintainer/Owner và glab đã đăng nhập gitlab.fisc.vn).')
+        body = json.dumps({'name': 'nhat-ky-nganh-analyst', 'access_level': 40, 'scopes': ['api'], 'expires_at': exp})
+        r = subprocess.run(['glab', 'api', '--hostname', 'gitlab.fisc.vn', '-X', 'POST', '-H', 'Content-Type: application/json', '--input', '-',
+                            'projects/finsuccess%2FAI-dashboard-masterplan/access_tokens'], input=body, capture_output=True, text=True)
+        if r.returncode or '"token"' not in r.stdout:
+            raise SystemExit('Không tạo được token. GitLab trả lời: ' + ((r.stderr or '') + (r.stdout if '"token"' not in r.stdout else '')).strip()[:500])
         token = json.loads(r.stdout)['token']
         print('Đã tạo token "nhat-ky-nganh-analyst" (Maintainer, api), hết hạn', exp)
     else:
