@@ -50,7 +50,7 @@
   };
   const BASIS_LABEL = {PRICE_RETURN: 'Lợi suất giá (không cộng cổ tức tiền mặt)', TOTAL_RETURN: 'Tổng lợi suất (gồm cổ tức)'};
   const BENCH_BASIS = {PRICE: 'Chỉ số giá', TOTAL_RETURN: 'Chỉ số tổng lợi suất'};
-  const ENTRY_LABEL = {SAME_DAY_CLOSE: 'Giá đóng cửa cùng ngày nộp', NEXT_SESSION_CLOSE: 'Giá đóng cửa phiên kế tiếp sau ngày nộp', PRIOR_FRIDAY_CLOSE: 'Giá đóng cửa thứ Sáu gần nhất không muộn hơn ngày submit (nộp T6 → chính T6; T7/CN → T6 vừa qua; T2–T5 → T6 tuần trước)'};
+  const ENTRY_LABEL = {SAME_DAY_CLOSE: 'Giá đóng cửa đúng ngày submit (ngày nghỉ → phiên kế tiếp)', NEXT_SESSION_CLOSE: 'Giá đóng cửa phiên kế tiếp sau ngày nộp', PRIOR_FRIDAY_CLOSE: 'Giá đóng cửa thứ Sáu gần nhất không muộn hơn ngày submit (nộp T6 → chính T6; T7/CN → T6 vừa qua; T2–T5 → T6 tuần trước)'};
   const AGG_LABEL = {EQUAL_WEIGHT_PER_PICK: 'Trung bình đều theo pick', ONE_PICK_PER_MEMBER: 'Mỗi thành viên một pick'};
   const DIV_LABEL = {CASH_HELD: 'Giữ cổ tức tiền mặt', REINVEST: 'Tái đầu tư cổ tức'};
   const ACTION_LABEL = {

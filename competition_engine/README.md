@@ -36,7 +36,7 @@ python -m competition_engine init-db
 python -m competition_engine create-competition --name "Ten cuoc thi" --year <NAM> --start-date <YYYY-MM-DD> --end-date <YYYY-MM-DD> --deadline <YYYY-MM-DD> --benchmark VNINDEX --id cuoc-thi-<NAM>
 
 # 3) Luật: tạo bản nháp, xem lại RULEBOOK, ghi đè tham số cần, rồi DUYỆT (chỉ sau khi admin xác nhận thể lệ gốc)
-python -m competition_engine rules-draft -c cuoc-thi-<NAM> --set entry_policy=PRIOR_FRIDAY_CLOSE --set ranking_metric=RAW_RETURN
+python -m competition_engine rules-draft -c cuoc-thi-<NAM> --set entry_policy=SAME_DAY_CLOSE --set ranking_metric=RAW_RETURN
 python -m competition_engine rules-approve -c cuoc-thi-<NAM> --version 1 --by "Ten admin" --reason "Theo the le ngay ..."
 
 # 4) Import danh sách pick (CSV hoặc XLSX): xem trước, xử lý dòng cần review, rồi commit
@@ -105,7 +105,7 @@ competition_engine\scripts\finalize_real.ps1                    # CHỈ kiểm �
 ## 5. Việc người dùng cần làm tiếp
 1. **Xác nhận thể lệ gốc** (ghi quyết định vào rule version): tên, năm thi, ngày bắt đầu/hạn nộp/kết thúc, sàn được phép, chỉ số xếp hạng, cách tính thành viên.
 2. **Chốt năm thi thật** (không mặc định năm hiện tại; demo dùng 2030 để không nhầm).
-3. **Chốt `entry_policy`**: thể lệ thật là `PRIOR_FRIDAY_CLOSE` (giá đóng cửa T6 gần nhất không muộn hơn ngày nộp (nộp T6 → chính T6; T7 trở đi → T6 vừa qua), người dùng chốt 18/12/2026; demo vẫn dùng `NEXT_SESSION_CLOSE`) và `return_basis` (đề xuất `PRICE_RETURN`).
+3. **Chốt `entry_policy`**: thể lệ thật là `SAME_DAY_CLOSE` (giá vào = đóng cửa đúng ngày submit; ngày nghỉ → phiên kế tiếp; người dùng chốt 18/12/2026, đã bỏ quy tắc T6 tuần trước; demo vẫn dùng `NEXT_SESSION_CLOSE`) và `return_basis` (đề xuất `PRICE_RETURN`).
 4. **Chốt nguồn giá**: chấp nhận Widata/VND hay dùng CSV do admin cấp; nếu OFFICIAL thì ai xác nhận độ phủ corporate action. Xem `docs/DATA_SOURCES.md`.
 5. Cung cấp danh sách pick thật (CSV/XLSX, cột như `docs/DATA_DICTIONARY.md`; ngày ISO hoặc dd/mm/yyyy), và ánh xạ `member_id` ổn định.
 6. Chạy quy trình ở mục 3 trên bản sao dữ liệu thật, xử lý mọi pick PENDING/REVIEW (có lý do), rà `data_quality`, sao lưu, rồi mới finalize.

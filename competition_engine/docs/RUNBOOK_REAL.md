@@ -1,6 +1,6 @@
 # Hướng dẫn chạy cuộc thi THẬT trên máy Windows (cho người không rành kỹ thuật)
 
-Thể lệ đã chốt (18/12/2026): kỳ thi kết thúc **31/12/2026**; **giá vào = giá đóng cửa thứ Sáu gần nhất TRƯỚC ngày nộp**; xếp hạng theo **lợi suất tuyệt đối**; so sánh với **VNINDEX** (chỉ để tham khảo, không dùng xếp hạng); giá lấy từ nguồn **Widata**. Dữ liệu nhập là **file XLSX/CSV xuất từ form khảo sát**.
+Thể lệ đã chốt (18/12/2026): kỳ thi kết thúc **31/12/2026**; **giá vào = giá đóng cửa đúng ngày submit** (ngày nghỉ → phiên kế tiếp); xếp hạng theo **lợi suất tuyệt đối**; so sánh với **VNINDEX** (chỉ để tham khảo, không dùng xếp hạng); giá lấy từ nguồn **Widata**. Dữ liệu nhập là **file XLSX/CSV xuất từ form khảo sát**.
 
 Tài liệu kỹ thuật chi tiết: [RUNBOOK.md](RUNBOOK.md) (xử lý sự cố), [RULEBOOK.md](RULEBOOK.md) (tham số luật). File này chỉ nói cách chạy từng bước.
 
@@ -50,7 +50,7 @@ Mọi lệnh bên dưới gõ tại thư mục gốc repo. Các script `setup_re
 competition_engine\scripts\setup_real.ps1
 ```
 
-Script tạo DB, tạo cuộc thi từ `sample\rules_2026_draft.json` (đến 31/12/2026, benchmark VNINDEX, giá vào T6 trước) và **luật NHÁP**. Nó **không** tự duyệt luật. Bạn làm tiếp:
+Script tạo DB, tạo cuộc thi từ `sample\rules_2026_draft.json` (đến 31/12/2026, benchmark VNINDEX, giá vào = đóng cửa ngày submit) và **luật NHÁP**. Nó **không** tự duyệt luật. Bạn làm tiếp:
 
 1. Đọc lại tham số thể lệ (`docs\RULEBOOK.md`). Còn để trống: ngày bắt đầu và hạn nộp. Để trống vẫn chạy; nhưng **chốt ngày trước khi nhập pick thật** (công cụ chưa có lệnh sửa ngày sau khi tạo). Điền bằng `-StartDate 2026-xx-xx -SubmissionDeadline 2026-xx-xx` ở lần chạy đầu.
 2. Khi chắc chắn thể lệ đúng, **tự gõ** lệnh duyệt (script in sẵn):
@@ -77,7 +77,7 @@ Script **chỉ xem trước**, chưa ghi pick nào. Nó liệt kê:
 Khi đã hài lòng, **tự gõ** lệnh script in ra:
 `python -m competition_engine import-commit IMP-xxxxxxxx --date-format dmy --create-members-by-name`
 
-Chạy lại script với cùng file không sinh bản trùng. Giá khai trong form **không dùng**: giá vào luôn lấy từ giá đóng cửa T6 trước ngày nộp.
+Chạy lại script với cùng file không sinh bản trùng. Giá khai trong form **không dùng**: giá vào luôn lấy từ giá đóng cửa đúng ngày submit.
 
 ## 5. Lần cập nhật đầu tiên (tải giá, tính, xuất)
 
@@ -179,7 +179,7 @@ python -m competition_engine publish --include-real --anonymize-names --out data
 
 ```powershell
 python -m competition_engine update-competition -c cuoc-thi-2026 --deadline 2026-10-06 --reason "Lý do"
-python -m competition_engine rules-draft -c cuoc-thi-2026 --set entry_policy=PRIOR_FRIDAY_CLOSE --set ranking_metric=RAW_RETURN --set return_basis=PRICE_RETURN --set benchmark_basis=PRICE
+python -m competition_engine rules-draft -c cuoc-thi-2026 --set entry_policy=SAME_DAY_CLOSE --set ranking_metric=RAW_RETURN --set return_basis=PRICE_RETURN --set benchmark_basis=PRICE
 python -m competition_engine rules-approve -c cuoc-thi-2026 --version <số version mới> --by "Admin" --reason "..."
 ```
 
