@@ -1,10 +1,10 @@
 {
-  "_ghi_chu": "NHÁP thể lệ cuộc thi thật 2026 - chưa duyệt (rules-approve). Người dùng đã chốt 18/12/2026: end_date = 2026-12-31; entry_policy = PRIOR_FRIDAY_CLOSE (đóng cửa T6 gần nhất không muộn hơn ngày submit (nộp T6 → chính T6)); ranking_metric = RAW_RETURN (lợi suất tuyệt đối); benchmark_id = VNINDEX (chỉ để so sánh). Còn chờ xác nhận: start_date, submission_deadline, tên cuộc thi, các tham số mặc định khác. Không chứa dữ liệu thành viên.",
+  "_ghi_chu": "NHÁP thể lệ cuộc thi thật 2026 - chưa duyệt (rules-approve). Người dùng đã chốt 18/12/2026: end_date = 2026-12-31; entry_policy = PRIOR_FRIDAY_CLOSE (đóng cửa T6 gần nhất không muộn hơn ngày submit (nộp T6 → chính T6)); ranking_metric = RAW_RETURN (lợi suất tuyệt đối); benchmark_id = VNINDEX (chỉ để so sánh). Hạn nộp (submission_deadline) = 2026-10-06 (người dùng chốt 18/12/2026, tính cả ngày đó). Còn chờ xác nhận: start_date, tên cuộc thi, các tham số mặc định khác. Không chứa dữ liệu thành viên.",
   "demo": false,
   "competition_name": "Cuộc thi chọn cổ phiếu 2026 (nháp)",
   "competition_year": 2026,
   "start_date": null,
-  "submission_deadline": null,
+  "submission_deadline": "2026-10-06",
   "end_date": "2026-12-31",
   "timezone": "Asia/Ho_Chi_Minh",
   "permitted_exchanges": ["HOSE", "HNX", "UPCOM"],

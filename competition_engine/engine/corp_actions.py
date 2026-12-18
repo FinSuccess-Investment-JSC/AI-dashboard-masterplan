@@ -23,6 +23,7 @@ from competition_engine.domain import (
 from ._util import flag, fmt_date, to_decimal
 
 MULT_TYPES = (ActionType.STOCK_SPLIT, ActionType.BONUS_SHARES, ActionType.STOCK_DIVIDEND)
+ADDITIVE_TYPES = (ActionType.BONUS_SHARES, ActionType.STOCK_DIVIDEND)   # cùng ngày ex: cộng tỷ lệ
 REVIEW_TYPES = (ActionType.RIGHTS, ActionType.SPINOFF, ActionType.DELISTING, ActionType.MERGER)
 ADJ_TOLERANCE = Decimal("0.0005")                 # sai số tương đối cho phép khi so adj/raw
 SUSPECT_MOVE_BAND = (Decimal("0.84"), Decimal("1.16"))  # close/close_trước ngoài dải này mà không có action => nghi thiếu action
@@ -141,8 +142,13 @@ def build_values(
                 cash_amt = Decimal(0)
                 if basis == ReturnBasis.TOTAL_RETURN:
                     cash_amt = sum((e.cash_per_share for e in evs), Decimal(0)) * pre_units
+                # Thưởng/cổ tức bằng cổ phiếu cùng ngày ex cùng tính trên số cổ phiếu hiện hữu => CỘNG tỷ lệ (100:5 + 100:25 = 100:30, hệ số 1,30,
+                # không phải 1,05*1,25). Chia/gộp cổ phiếu và quyền mua (TERP) vẫn nhân.
+                stock_like = [e for e in evs if e.action.action_type in ADDITIVE_TYPES]
+                units *= 1 + sum((e.multiplier - 1 for e in stock_like), Decimal(0))
                 for e in evs:
-                    units *= e.multiplier
+                    if e.action.action_type not in ADDITIVE_TYPES:
+                        units *= e.multiplier
                 if cash_amt:
                     if policy == CashDividendPolicy.REINVEST:
                         if bar is None or bar.close <= 0:

@@ -311,3 +311,24 @@ def test_anonymize_view_masks_names_ids_and_guests_everywhere():
         assert leak not in text, leak
     assert [m["member_name"] for m in out["members"]] == ["Nguyễn V. A.", "Khách ẩn danh 1"]
     assert set(out["rank_history"][0]["members"]) == {m["member_id"] for m in out["members"]}
+
+
+def test_update_competition_dates_audited_and_needs_new_rule_version(tmp_path):
+    """Sửa hạn nộp có audit; thể lệ đã duyệt không tự đổi (phải rules-draft/approve version mới); ngày bất hợp lý bị chặn."""
+    import pytest
+    from competition_engine import competition
+    from competition_engine.db import StoreError, connect, one
+    conn = connect(str(tmp_path / "t.db"))
+    cid = competition.create_competition(conn, name="Thi thử", year=2030, end_date="2030-12-31", competition_id="thi-thu")
+    v1 = competition.draft_rules(conn, cid)
+    competition.approve_rules(conn, cid, v1, "Admin", "test duyệt thể lệ đầu tiên")
+    assert competition.update_competition_dates(conn, cid, submission_deadline="2030-10-06", actor="admin")["changed"] is True
+    assert competition.update_competition_dates(conn, cid, submission_deadline="2030-10-06")["changed"] is False
+    assert one(conn, "SELECT submission_deadline FROM competitions WHERE id = ?", (cid,))["submission_deadline"] == "2030-10-06"
+    assert one(conn, "SELECT COUNT(*) AS n FROM audit_events WHERE action = 'UPDATE_DATES'")["n"] == 1
+    v2 = competition.draft_rules(conn, cid)
+    assert v2 == v1 + 1                                          # deadline đổi => config_hash khác => version mới
+    with pytest.raises(StoreError):
+        competition.update_competition_dates(conn, cid, start_date="2031-01-01")          # start sau end
+    with pytest.raises(StoreError):
+        competition.update_competition_dates(conn, cid, start_date="2030-10-10", submission_deadline="2030-10-06")

@@ -211,3 +211,12 @@ def test_rights_issue_unverified_or_bad_terms_needs_review():
     for terms, verified in ((good, False), ({"ratio_pct": D("20")}, True), ({"ratio_pct": D("20"), "subscription_price": D("100")}, True)):
         ev = CorporateAction("r1", "AAA", ActionType.RIGHTS, d("2026-08-03"), terms=terms, verified=verified)
         assert one(run(make_security("AAA", prices, actions=[ev]))).status == PickStatus.REVIEW_REQUIRED, (terms, verified)
+
+
+def test_same_day_bonus_and_stock_dividend_add_not_compound():
+    """HDB thật 09/10/2026: thưởng 100:5 + cổ tức 100:25 cùng ngày ex = 100:30 (hệ số 1,30), không phải 1,05*1,25 = 1,3125."""
+    prices = {"2026-07-01": 130, "2026-08-03": 100, "2026-09-30": 100}
+    acts = [CorporateAction("b", "AAA", ActionType.BONUS_SHARES, d("2026-08-03"), terms={"share_multiplier": D("1.05")}),
+            CorporateAction("s", "AAA", ActionType.STOCK_DIVIDEND, d("2026-08-03"), terms={"share_multiplier": D("1.25")})]
+    p = one(run(make_security("AAA", prices, actions=acts), make_rules(return_basis=ReturnBasis.PRICE_RETURN)))
+    assert p.status == PickStatus.VALID and p.stock_return == 0          # 1,30 * 100 / 130 - 1 = 0
