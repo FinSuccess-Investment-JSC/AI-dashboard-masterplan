@@ -895,9 +895,10 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 30/11/2026 (build_agri.py fixture, evidence.json)"
   },
   "agri.hot-news": {
-   "lastAttempt": "2026-11-30T10:04:06+07:00",
-   "lastSuccess": "2026-11-30T10:04:06+07:00",
-   "lastNote": "Đã dựng và kiểm chứng ngày 30/11/2026 (build_agri.py fixture, evidence.json)"
+   "lastAttempt": "2026-12-18T13:05:16+07:00",
+   "lastSuccess": "2026-12-18T13:05:16+07:00",
+   "lastNote": "Thêm bài NSO T11/2026 (đăng 03/12) và sự kiện ev18",
+   "quiet": 0
   },
   "dairy.policy": {},
   "beer.policy": {},
@@ -8979,17 +8980,6 @@
    "signals": []
   },
   {
-   "id": "agri.hot-news",
-   "tier": "C",
-   "title": "Nông nghiệp · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 07/12 08:30",
-    "lịch 14/12 08:30"
-   ],
-   "signals": []
-  },
-  {
    "id": "steel.wi.daily",
    "tier": "B",
    "title": "Wi: giá ngày quặng sắt DCE/spot, than luyện cốc spot, thép phế LME SC, thép thanh spot TQ",
@@ -9261,7 +9251,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-18T13:05:02+07:00",
+ "updatedAt": "2026-12-18T13:05:16+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
