@@ -29,8 +29,9 @@
   const DOW_S = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], DOW_L = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
   const parseISO = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; };
   const dowOf = s => { const d = parseISO(s); return d ? d.getUTCDay() : null; };
-  const fmtDateDow = s => { const f = fmtDate(s), w = dowOf(s); return f ? `${f} (${DOW_S[w]})` : null; };
-  const fmtDateDowLong = s => { const f = fmtDate(s), w = dowOf(s); return f ? `${DOW_L[w]} ${f}` : null; };
+  // Bỏ thứ trong tuần (người dùng yêu cầu 18/12/2026): chỉ hiện ngày dd/mm/yyyy.
+  const fmtDateDow = s => fmtDate(s) || null;
+  const fmtDateDowLong = s => fmtDate(s) || null;
   const daysBetween = (a, b) => Math.round((parseISO(b) - parseISO(a)) / 86400000);
   const trunc = (s, n = 10) => { s = String(s || ''); return s.length > n ? s.slice(0, n) + '…' : s; };
 
@@ -536,8 +537,8 @@
       {k: 'member', h: 'Thành viên', wrap: 1, v: p => p.member_name, c: p => `${esc(p.member_name)}${keyChips(pickFlags(p).filter(f => f.code !== 'EXCHANGE_UNRESOLVED')) ? '<div class="cc-chips">' + keyChips(pickFlags(p).filter(f => f.code !== 'EXCHANGE_UNRESOLVED')) + '</div>' : ''}`},
       {k: 'ticker', h: 'Mã', v: p => p.ticker, c: p => `<button type="button" class="cc-link" data-act="openpick" data-id="${esc(p.pick_id)}">${esc(p.ticker)}</button>`},
       {k: 'exchange', h: 'Sàn', np: 1, v: p => p.exchange, c: p => (p.exchange ? esc(p.exchange) : `<span class="cc-chip cc-chip-warn" title="${esc(FLAG_VI.EXCHANGE_UNRESOLVED[2])}">Chưa rõ sàn</span>`)},
-      {k: 'submission_date', h: 'Ngày submit (thứ)', v: p => p.submission_date, c: p => ddcell(p, 'submission_date')},
-      {k: 'entry_session', h: 'Phiên giá vào (thứ)', v: p => p.entry_session, c: p => ddcell(p, 'entry_session')},
+      {k: 'submission_date', h: 'Ngày submit', v: p => p.submission_date, c: p => ddcell(p, 'submission_date')},
+      {k: 'entry_session', h: 'Phiên giá vào', v: p => p.entry_session, c: p => ddcell(p, 'entry_session')},
       {k: 'entry_price', h: 'Giá vào', num: 1, v: p => p.entry_price, c: p => pcell(p, 'entry_price', fmtPrice)},
       {k: 'end_price', h: 'Giá cuối / hiện tại', num: 1, v: p => p.end_price, c: p => pcell(p, 'end_price', fmtPrice)},
       {k: 'holding_sessions', h: 'Số phiên giữ', num: 1, np: 1, v: p => p.holding_sessions, c: p => pcell(p, 'holding_sessions', fmtInt)},
@@ -931,8 +932,8 @@
           ${kv('Thành viên', `<button type="button" class="cc-link" data-act="openmember" data-id="${esc(p.member_id)}">${esc(p.member_name)}</button>`)}
           ${kv('Hạng', rankCell(p, ties))}
           ${kv('Metric xếp hạng', numCell(p.metric_value, fmtMetric, why(p, 'metric_value')))}
-          ${kv('Ngày submit (thứ)', ddcell(p, 'submission_date'))}
-          ${kv('Phiên giá vào (thứ)', ddcell(p, 'entry_session'))}
+          ${kv('Ngày submit', ddcell(p, 'submission_date'))}
+          ${kv('Phiên giá vào', ddcell(p, 'entry_session'))}
           ${kv('Giá vào', pcell(p, 'entry_price', fmtPrice))}
           ${kv('Phiên giá cuối', ddcell(p, 'price_session'))}
           ${kv('Phiên định giá', ddcell(p, 'valuation_session'))}
