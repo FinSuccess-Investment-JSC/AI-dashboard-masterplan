@@ -139,8 +139,14 @@ def desired(authors):
                     skipped.append(f'{ext} (nội dung {len(content)} ký tự > 16.000)')
                     continue
                 item = {'external_id': ext, 'author_email': email, 'title': title[:255], 'content': content}
-                # Nơi đăng: Cộng đồng và/hoặc Premier. Tên trường `channels` chờ bên fisc.vn xác nhận.
-                item['channels'] = [c for c in ('community', 'premier') if e.get(c)]
+                # Premier: chờ slug kênh từ fisc.vn (docs/COMMUNITY_API.md). Chưa có thì bài Premier không gửi;
+                # bài Cộng đồng gửi như cũ, không kèm `channels` (gửi slug sai → 422 cả bài, lỗi 18/12/2026).
+                PREMIER_SLUG = None
+                if e.get('premier') and PREMIER_SLUG:
+                    item['channels'] = [PREMIER_SLUG]
+                elif not e.get('community'):
+                    skipped.append(f'{ext} (Premier: chờ slug kênh từ fisc.vn)')
+                    continue
                 h = hashlib.sha256(json.dumps(item, ensure_ascii=False).encode()
                                    + (image[1] if image else b'')).hexdigest()[:16]
                 out[ext] = (item, image, h)
