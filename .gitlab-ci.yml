@@ -238,7 +238,7 @@ sector-journal-summary:
     - git checkout -q -B "$CI_DEFAULT_BRANCH" && git remote set-url origin "$R" && git pull -q --rebase origin "$CI_DEFAULT_BRANCH"
     - |
       python3 scripts/sector_journal_files_clean.py
-      git add -A inbox/_nhatky 2>/dev/null || true
+      git add -A inbox/_nhatky '*/note-files' 2>/dev/null || true
       git diff --cached --quiet || { git -c user.name=fisc-data-bot -c user.email=data-bot@fisc.vn commit -qm "Nhật ký ngành: dọn file đã duyệt"; git push -q origin "HEAD:$CI_DEFAULT_BRANCH"; }
     - |
       N=$(python3 -c "import json,glob;print(sum(1 for p in glob.glob('*/journal.json') for e in json.load(open(p)).get('entries',[]) if e.get('needsSummary')))")
