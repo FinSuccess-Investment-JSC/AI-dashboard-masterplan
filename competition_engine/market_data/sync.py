@@ -8,10 +8,15 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta, timezone
 from typing import Callable, Iterable, Optional
 
-from competition_engine.domain import BenchmarkSeries, PickInput, Rules, SecurityData, TradingCalendar
+from competition_engine.domain import BenchmarkSeries, EntryPolicy, PickInput, Rules, SecurityData, TradingCalendar
+from competition_engine.engine.entry import prior_friday
 from .calendar import DayKind, classify_day, stale_sessions
 from .contracts import MarketBundle, MarketDataProvider, QualityIssue, QualityReport, stable_hash
 from .validation import validate_benchmark, validate_security
+
+
+# PRIOR_FRIDAY_CLOSE: giá vào là T6 trước ngày nộp (tối đa 7 ngày lịch, lùi thêm nếu T6 nghỉ lễ) -> tải lùi đủ buffer.
+PRIOR_FRIDAY_LOOKBACK_DAYS = 14
 
 
 def effective_cutoff(rules: Rules, as_of: Optional[date]) -> date:
@@ -38,6 +43,8 @@ def sync_market(
     for p in picks:
         tk = p.ticker.strip().upper()
         first_sub[tk] = min(first_sub.get(tk, p.submission_date), p.submission_date)
+    if rules.entry_policy == EntryPolicy.PRIOR_FRIDAY_CLOSE:
+        first_sub = {tk: d - timedelta(days=PRIOR_FRIDAY_LOOKBACK_DAYS) for tk, d in first_sub.items()}
     report.requested = sorted(first_sub)
     if not picks:
         report.add(QualityIssue("warning", "NO_PICKS", "Không có pick nào để đồng bộ dữ liệu.", ""))
@@ -85,6 +92,7 @@ def sync_market(
     report.extend(validate_benchmark(benchmark, calendar, g_start, cutoff))
     report.extend(getattr(provider, "issues", []) or [])
     report.extend(_entry_data_issues(picks, rules, calendar, securities, cutoff))
+    report.extend(_exchange_issues(picks, securities))
 
     seen: set = set()
     report.issues = [i for i in report.issues if (i.code, i.entity, i.message) not in seen and not seen.add((i.code, i.entity, i.message))]
@@ -118,13 +126,38 @@ def sync_market(
     return bundle, report
 
 
+def _exchange_issues(picks: Iterable[PickInput], securities: dict[str, SecurityData]) -> list[QualityIssue]:
+    """File khảo sát không có cột sàn: sàn lấy từ nguồn giá (vd VND `floor`). Mã nào cả pick lẫn nguồn đều không biết sàn thì cảnh báo
+    (engine sẽ đặt REVIEW_REQUIRED/EXCHANGE_UNKNOWN khi luật giới hạn sàn); không đoán sàn."""
+    out: list[QualityIssue] = []
+    seen: set[str] = set()
+    for p in picks:
+        tk = p.ticker.strip().upper()
+        if tk in seen or (p.exchange or "").strip():
+            continue
+        sec = securities.get(tk)
+        if sec is not None and (sec.exchange or "").strip():
+            continue
+        seen.add(tk)
+        out.append(QualityIssue("warning", "EXCHANGE_UNRESOLVED",
+                                f"{tk}: pick không ghi sàn và nguồn giá cũng không có thông tin sàn; admin cần xác nhận sàn (HOSE/HNX/UPCOM).", tk))
+    return out
+
+
 def _entry_data_issues(picks, rules: Rules, calendar: TradingCalendar, securities: dict[str, SecurityData], cutoff: date) -> list[QualityIssue]:
     """Cảnh báo sớm: pick có phiên vào (theo entry_policy) nhưng nguồn không có giá ngày đó. Việc quyết định trạng thái là của engine."""
     out: list[QualityIssue] = []
     for p in picks:
         if p.official_entry_price is not None:
             continue
-        cand = calendar.after(p.submission_date) if rules.entry_policy.value == "NEXT_SESSION_CLOSE" else calendar.on_or_after(p.submission_date)
+        if rules.entry_policy == EntryPolicy.PRIOR_FRIDAY_CLOSE:
+            if p.submission_date > rules.end_date:
+                continue   # nộp sau ngày kết thúc: engine đặt INELIGIBLE, không cần giá
+            cand = calendar.on_or_before(prior_friday(p.submission_date))
+        elif rules.entry_policy.value == "NEXT_SESSION_CLOSE":
+            cand = calendar.after(p.submission_date)
+        else:
+            cand = calendar.on_or_after(p.submission_date)
         if cand is None:
             out.append(QualityIssue("info", "ENTRY_SESSION_UNKNOWN", f"Pick {p.pick_id}: lịch không có phiên vào sau {p.submission_date} (lịch chỉ tới {calendar.sessions[-1] if calendar.sessions else 'n/a'}).", p.pick_id))
             continue

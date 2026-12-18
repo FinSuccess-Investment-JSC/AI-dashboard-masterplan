@@ -1,7 +1,7 @@
 """Xác định phiên vào và giá vào của một pick (master prompt §1 'Quy tắc event date / entry session')."""
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import Optional
 
@@ -18,6 +18,15 @@ def _valid_bar(sec: Optional[SecurityData], session: date):
     return bar
 
 
+_WEEKDAYS_VI = ("Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ nhật")
+
+
+def prior_friday(sub: date) -> date:
+    """Thứ Sáu gần nhất không muộn hơn `sub` (nộp T6 -> chính T6 đó; nộp T7/CN -> T6 vừa qua cùng tuần; nộp T2..T5 -> T6 tuần trước)."""
+    back = (sub.weekday() - 4) % 7
+    return sub - timedelta(days=back)
+
+
 def resolve_entry(
     pick: PickInput,
     rules: Rules,
@@ -30,6 +39,8 @@ def resolve_entry(
 
     - SAME_DAY_CLOSE: close ngày đề xuất; ngày nghỉ -> phiên hợp lệ kế tiếp.
     - NEXT_SESSION_CLOSE: close phiên kế tiếp SAU ngày đề xuất (kể cả khi ngày đề xuất là phiên).
+    - PRIOR_FRIDAY_CLOSE: close phiên cuối cùng <= thứ Sáu gần nhất KHÔNG MUỘN HƠN ngày nộp (nộp T6 -> chính T6) (T6 nghỉ lễ -> lùi phiên
+      trước); giá khai trong form luôn bị bỏ qua; ngày nộp sau ngày kết thúc -> INELIGIBLE.
     - Phiên vào sau ngày kết thúc -> INELIGIBLE. Phiên vào sau as_of/phiên cuối có dữ liệu -> PENDING.
     - Không có giá vào -> MISSING_ENTRY (không backfill từ ngày trước).
     - Giá thủ công chỉ khi rules.allow_manual_entry_price; quy đổi về RAW tại phiên vào nếu khai ADJUSTED.
@@ -39,7 +50,29 @@ def resolve_entry(
     limits = [x for x in (as_of, last_available) if x is not None]
     limit = min(limits) if limits else None
 
-    if rules.entry_policy == EntryPolicy.SAME_DAY_CLOSE:
+    prior = rules.entry_policy == EntryPolicy.PRIOR_FRIDAY_CLOSE
+    if prior:
+        fri = prior_friday(sub)
+        wd = _WEEKDAYS_VI[sub.weekday()]
+        cand = calendar.on_or_before(fri)
+        reason = f"Nộp {wd} {fmt_date(sub)} → T6 {fmt_date(fri)}"
+        if cand is not None and cand != fri:
+            reason += f" (không có phiên → lùi về phiên {fmt_date(cand)})"
+        reason += " (PRIOR_FRIDAY_CLOSE)."
+        if sub > rules.end_date:
+            msg = f"Ngày nộp {fmt_date(sub)} sau ngày kết thúc {fmt_date(rules.end_date)}."
+            flags.append(flag("ENTRY_AFTER_END", msg, "error"))
+            return EntryStatus.INELIGIBLE, cand, None, f"{reason} {msg}", flags
+        if limit is not None and fri > limit:
+            # T6 chưa chốt trong dữ liệu/as-of (vd nộp T7/CN trước khi có close T6, hoặc chính hôm nay là T6): KHÔNG lùi về T5 như ngày nghỉ lễ.
+            msg = f"T6 {fmt_date(fri)} chưa có giá đóng cửa chốt (dữ liệu/as-of đến {fmt_date(limit)}): chờ."
+            flags.append(flag("ENTRY_NOT_REACHED", msg, "info"))
+            return EntryStatus.PENDING, cand, None, f"{reason} {msg}", flags
+        if cand is None:
+            msg = f"Lịch giao dịch chưa có phiên nào không muộn hơn T6 {fmt_date(fri)}."
+            flags.append(flag("ENTRY_SESSION_UNKNOWN", msg, "warning"))
+            return EntryStatus.PENDING, None, None, f"{reason} {msg}", flags
+    elif rules.entry_policy == EntryPolicy.SAME_DAY_CLOSE:
         cand = calendar.on_or_after(sub)
         if cand is None or cand == sub:
             reason = "SAME_DAY_CLOSE: dùng close đúng ngày đề xuất."
@@ -77,7 +110,11 @@ def resolve_entry(
     bar = _valid_bar(sec, cand)
     manual = to_decimal(pick.official_entry_price)
 
-    if manual is not None and not rules.allow_manual_entry_price:
+    if prior and manual is not None:
+        flags.append(flag("MANUAL_PRICE_IGNORED",
+                          "Giá do thành viên khai trong form không được dùng; giá vào là close phiên T6 theo thể lệ.", "info"))
+        manual = None
+    elif manual is not None and not rules.allow_manual_entry_price:
         flags.append(flag("MANUAL_PRICE_IGNORED",
                           "Có giá vào thủ công nhưng thể lệ không cho phép; dùng close phiên vào.", "info"))
         manual = None

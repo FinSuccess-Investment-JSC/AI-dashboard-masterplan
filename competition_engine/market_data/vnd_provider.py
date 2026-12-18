@@ -39,6 +39,15 @@ PAGE_SIZE = 3000
 UA = "Mozilla/5.0"                     # như các script sẵn có trong repo; không giả danh đăng nhập
 
 
+_FLOOR_ALIASES = {"HOSE": "HOSE", "HSX": "HOSE", "HOSTC": "HOSE", "HNX": "HNX", "HASTC": "HNX", "UPCOM": "UPCOM", "UPCoM": "UPCOM"}
+
+
+def _floor(raw) -> str:
+    """Nhãn sàn từ trường `floor` của VND -> HOSE/HNX/UPCOM; nhãn lạ giữ nguyên chữ hoa (engine sẽ báo sàn không thuộc danh sách, không đoán)."""
+    text = re.sub(r"\s+", "", str(raw or "")).upper()
+    return _FLOOR_ALIASES.get(text, text)
+
+
 def _vnd(x) -> Optional[Decimal]:
     """Nghìn đồng (số JSON) -> Decimal VND/cp, không qua float nhị phân."""
     if x is None:
@@ -214,7 +223,7 @@ class VndProvider:
             if not self._session_final(d):
                 dropped.append(d)
                 continue
-            exchange = exchange or str(r.get("floor") or "").upper()
+            exchange = exchange or _floor(r.get("floor"))
             vol = None
             if r.get("nmVolume") is not None or r.get("ptVolume") is not None:
                 vol = int((r.get("nmVolume") or 0) + (r.get("ptVolume") or 0))
@@ -232,10 +241,15 @@ class VndProvider:
         if self.fetch_stock_info:
             info = self._finfo_all("stocks", f"code:{tk}", "code")
             if info:
-                exchange = exchange or str(info[0].get("floor") or "").upper()
+                exchange = exchange or _floor(info[0].get("floor"))
                 if info[0].get("delistedDate"):
                     dd = date.fromisoformat(str(info[0]["delistedDate"])[:10])
-                    delisted = dd if dd <= end else None
+                    ld = str(info[0].get("listedDate") or "")[:10]
+                    listed_date = date.fromisoformat(ld) if ld else None
+                    status = str(info[0].get("status") or "").lower()
+                    # Nguồn có mã đang niêm yết nhưng còn delistedDate cũ (vd SSI: delisted 2007 < listed): bỏ qua, không đánh dấu hủy niêm yết.
+                    stale = status == "listed" or (listed_date is not None and dd <= listed_date)
+                    delisted = dd if (dd <= end and not stale) else None
         sec = SecurityData(
             security_id=tk, ticker=tk, exchange=exchange, bars=bars, actions=actions,
             actions_coverage="UNKNOWN",   # events không cam kết phủ đủ: không khẳng định COMPLETE

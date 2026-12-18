@@ -89,6 +89,9 @@
     }
    ],
    "unavailable": {},
+   "external_pick_id": "DEMO-005",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": [
     {
      "type": "STOCK_SPLIT",
@@ -130,6 +133,9 @@
    "thesis": "DEMO: cơ bản, vào phiên kế tiếp 02/07",
    "flags": [],
    "unavailable": {},
+   "external_pick_id": "DEMO-001",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": []
   },
   {
@@ -162,6 +168,9 @@
    "thesis": "DEMO: đồng hạng với DEMO-001 (cùng +15%)",
    "flags": [],
    "unavailable": {},
+   "external_pick_id": "DEMO-013",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": []
   },
   {
@@ -200,6 +209,9 @@
     }
    ],
    "unavailable": {},
+   "external_pick_id": "DEMO-006",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": [
     {
      "type": "CASH_DIVIDEND",
@@ -240,6 +252,9 @@
    "thesis": "DEMO: cơ bản, sàn HNX",
    "flags": [],
    "unavailable": {},
+   "external_pick_id": "DEMO-003",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": []
   },
   {
@@ -272,6 +287,9 @@
    "thesis": "DEMO: cùng mã AAA với DEMO-001 nhưng người khác, ngày khác",
    "flags": [],
    "unavailable": {},
+   "external_pick_id": "DEMO-002",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": []
   },
   {
@@ -304,6 +322,9 @@
    "thesis": "DEMO: ngày chọn là ngày nghỉ lễ",
    "flags": [],
    "unavailable": {},
+   "external_pick_id": "DEMO-012",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": []
   },
   {
@@ -336,6 +357,9 @@
    "thesis": "DEMO: ngày chọn là thứ Bảy",
    "flags": [],
    "unavailable": {},
+   "external_pick_id": "DEMO-004",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": []
   },
   {
@@ -382,6 +406,9 @@
     "stock_return": "NEXT_SESSION_CLOSE: ngày đề xuất 30/09/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Phiên vào 01/10/2030 sau ngày kết thúc 30/09/2030.",
     "volatility": "NEXT_SESSION_CLOSE: ngày đề xuất 30/09/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Phiên vào 01/10/2030 sau ngày kết thúc 30/09/2030."
    },
+   "external_pick_id": "DEMO-011",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": []
   },
   {
@@ -428,6 +455,9 @@
     "stock_return": "Ngày đề xuất 02/10/2030 sau hạn nộp 30/09/2030.",
     "volatility": "Ngày đề xuất 02/10/2030 sau hạn nộp 30/09/2030."
    },
+   "external_pick_id": "DEMO-010",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": []
   },
   {
@@ -474,6 +504,9 @@
     "stock_return": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 28/08/2030: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
     "volatility": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 28/08/2030: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán."
    },
+   "external_pick_id": "DEMO-007",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": [
     {
      "type": "RIGHTS",
@@ -529,6 +562,9 @@
     "stock_return": "Giá cuối cùng ngày 09/09/2030, 15 phiên stale (tạm ngừng giao dịch) vượt ngưỡng 0; không dùng giá cũ, không dùng giá sau mốc as-of.",
     "volatility": "Giá cuối cùng ngày 09/09/2030, 15 phiên stale (tạm ngừng giao dịch) vượt ngưỡng 0; không dùng giá cũ, không dùng giá sau mốc as-of."
    },
+   "external_pick_id": "DEMO-008",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": []
   },
   {
@@ -575,6 +611,9 @@
     "stock_return": "NEXT_SESSION_CLOSE: ngày đề xuất 09/08/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Không có giá close phiên vào 12/08/2030 (thiếu dữ liệu giá); không backfill từ ngày trước.",
     "volatility": "NEXT_SESSION_CLOSE: ngày đề xuất 09/08/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Không có giá close phiên vào 12/08/2030 (thiếu dữ liệu giá); không backfill từ ngày trước."
    },
+   "external_pick_id": "DEMO-009",
+   "submission_id": null,
+   "stated_price_text": null,
    "corporate_actions": []
   }
  ],

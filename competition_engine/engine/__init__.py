@@ -1,7 +1,7 @@
 """Engine tính performance cuộc thi chọn cổ phiếu. Hàm thuần: không mạng/DB/file/date.today()."""
 from __future__ import annotations
 
-from decimal import Decimal, localcontext
+from decimal import Context, Decimal, ROUND_HALF_EVEN, localcontext
 from typing import Optional
 
 from competition_engine.domain import (
@@ -97,6 +97,6 @@ def _compute(inp: EngineInput) -> EngineOutput:
 
 def compute(inp: EngineInput) -> EngineOutput:
     """Tính toàn bộ kết quả từ EngineInput. Thuần và tái lập: cùng input -> cùng output."""
-    with localcontext() as ctx:
-        ctx.prec = 50
+    # Context tường minh (không thừa kế rounding/traps của luồng gọi) để cùng input -> cùng output bất kể cấu hình decimal bên ngoài.
+    with localcontext(Context(prec=50, rounding=ROUND_HALF_EVEN)):
         return _compute(inp)

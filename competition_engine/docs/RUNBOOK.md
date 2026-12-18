@@ -12,6 +12,14 @@
 ## 2. Nhập pick
 `import-preview` (không ghi pick) -> xem lỗi/dòng gần trùng -> `import-review ... --approve/--reject --reason "..."` -> `import-commit`. Import lại cùng file không sinh bản trùng. Ngày mơ hồ: truyền `--date-format dmy|mdy|ymd`. Hai người trùng tên: dùng `member_id`, không tự gộp. Pick rút/loại: `pick-status <pick_id> --status WITHDRAWN|DISQUALIFIED --reason "..."` (có audit, không xóa).
 
+### 2b. Import file kết quả form khảo sát
+File xuất từ form (cột `SN`, `Submitted on`, `Respondents`, "Bạn muốn chọn cổ phiếu…", "Bạn muốn chốt giá cổ phiếu…") nhập thẳng, không cần sửa tiêu đề: `python -m competition_engine import-preview -c <id> duong\dan\ket_qua_form.xlsx --create-members-by-name`.
+- Một dòng nguồn có thể ra nhiều pick (ô nhiều mã tách theo dấu cách, phẩy, `;`, `&`, `/`, "và", xuống dòng). Preview in: số dòng nguồn, số pick sinh ra, số mã lạ và cảnh báo theo loại.
+- Ngày vào lấy từ **ngày submit** (`Submitted on`), theo luật entry (vd PRIOR_FRIDAY_CLOSE: giá đóng cửa thứ Sáu gần nhất không muộn hơn ngày submit). Cột "chốt giá" chỉ lưu tham khảo trong ghi chú pick.
+- Cảnh báo cần admin xem: `GUEST_MEMBER` (Guest User: ánh xạ bằng `--map "Guest User 12345=<member_id>"` nếu biết người), `MULTIPLE_SUBMISSIONS` (cùng tên gửi nhiều lần: giữ cả hai, admin quyết định rồi mới `pick-status` nếu cần), `EXCHANGE_UNRESOLVED` (form không có cột sàn; sàn điền từ `sync`, mã nào nguồn không biết sàn thì pick ở REVIEW_REQUIRED cho tới khi admin xác nhận).
+- Mã lạ nằm trong dòng lỗi: sửa file nguồn rồi chạy lại (file mới = import mới; pick cũ báo DUPLICATE_EXISTING nhờ `external_pick_id` = `<SN>-<MÃ>`), hoặc `import-commit --allow-partial` để nhận phần hợp lệ trước.
+- Dữ liệu thật của thành viên ở `competition_engine\var` (gitignored), không commit.
+
 ## 3. Quy trình kết thúc cuộc thi
 1. Xác nhận ngày kết thúc, năm, rule version đã duyệt (`rules-approve`).
 2. `sync` lần cuối; đảm bảo `data_quality` không còn lỗi chưa giải thích.

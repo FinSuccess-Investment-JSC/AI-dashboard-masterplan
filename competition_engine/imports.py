@@ -6,6 +6,8 @@ Quy tắc chính (spec §2):
 - Idempotent: cùng file (hash) -> cùng một import; cùng external_pick_id hoặc fingerprint dòng -> bỏ qua (DUPLICATE).
 - Gần giống (cùng thành viên + mã, lệch <= 3 ngày) -> NEEDS_REVIEW, không tự xóa. Trùng tên khác ID không bị gộp.
 - Dòng thiếu member_id chỉ vào được khi admin ánh xạ tên -> thành viên (alias) hoặc bật tạo thành viên theo tên.
+- File kết quả form khảo sát (SN / Submitted on / Respondents / "Bạn muốn chọn cổ phiếu..." / "Bạn muốn chốt giá..."): một dòng nguồn có thể
+  chứa NHIỀU mã -> mỗi mã là một dòng import (một pick), external_pick_id = "<SN>-<MÃ>"; chế độ này tự nhận qua tiêu đề (`is_survey_layout`).
 """
 from __future__ import annotations
 
@@ -27,7 +29,7 @@ from .db import (StoreError, all_rows, canon_dec, canonical_json, d2s, date2s, d
 NEAR_DUP_DAYS = 3
 
 CANONICAL_COLUMNS = ["member_id", "member_name", "ticker", "exchange", "submission_date", "submission_timestamp",
-                     "official_entry_price", "entry_price_source", "thesis", "external_pick_id"]
+                     "official_entry_price", "entry_price_source", "thesis", "external_pick_id", "source_sn", "stated_price_date"]
 
 # alias đã chuẩn hóa (không dấu, chữ thường, '_' thay mọi ký tự khác)
 HEADER_ALIASES = {
@@ -41,7 +43,19 @@ HEADER_ALIASES = {
     "entry_price_source": ["entry_price_source", "nguon_gia"],
     "thesis": ["thesis", "ghi_chu", "ly_do", "luan_diem", "note", "notes"],
     "external_pick_id": ["external_pick_id", "ma_de_xuat", "pick_id", "ma_pick"],
+    "source_sn": ["sn", "stt", "so_thu_tu"],                           # mã dòng của form khảo sát
+    "stated_price_date": ["stated_price_date", "ngay_chot_gia"],       # chỉ tham khảo, KHÔNG dùng làm ngày/giá vào
 }
+# Tiêu đề form khảo sát (đã chuẩn hóa) khớp theo TIỀN TỐ vì câu hỏi dài, có thể bị cắt hoặc kèm dấu "…".
+HEADER_PREFIXES = [
+    ("ban_muon_chon_co_phieu", "ticker"),
+    ("ban_muon_chot_gia", "stated_price_date"),
+    ("submitted_on", "submission_date"),
+    ("respondent", "member_name"),
+]
+SURVEY_TICKER_RE = re.compile(r"^[A-Z0-9]{2,6}$")
+SURVEY_STOPWORDS = {"VA", "VÀ", "AND", "VOI", "VỚI", "CUNG", "CÙNG", "HOAC", "HOẶC"}      # từ nối, bị bỏ khi tách ô nhiều mã
+GUEST_RE = re.compile(r"^guest\s*user\b")
 REQUIRED = ["ticker", "submission_date"]
 
 
@@ -134,18 +148,68 @@ def read_table(data: bytes, filename: str) -> tuple[list[str], list[tuple[int, d
     return headers, rows, meta
 
 
+def _canon_of_header(h: str, lookup: dict[str, str]) -> Optional[str]:
+    n = norm_header(h.split("__")[0])
+    canon = lookup.get(n)
+    if canon:
+        return canon
+    for prefix, c in HEADER_PREFIXES:
+        if n.startswith(prefix):
+            return c
+    return None
+
+
 def map_headers(headers: list[str]) -> tuple[dict[str, str], list[str]]:
-    """-> ({cột chuẩn: header gốc}, [header bị bỏ qua]). Header trùng nghĩa: lấy cột đầu tiên."""
+    """-> ({cột chuẩn: header gốc}, [header bị bỏ qua]). Header trùng nghĩa: lấy cột đầu tiên.
+    Khớp alias đúng nghĩa trước, rồi khớp tiền tố (cho tiêu đề câu hỏi dài của form khảo sát), không phân biệt hoa/thường/dấu."""
     mapping: dict[str, str] = {}
     lookup = {a: canon for canon, aliases in HEADER_ALIASES.items() for a in aliases}
     ignored = []
     for h in headers:
-        canon = lookup.get(norm_header(h.split("__")[0]))
+        canon = _canon_of_header(h, lookup)
         if canon and canon not in mapping:
             mapping[canon] = h
         else:
             ignored.append(h)
     return mapping, ignored
+
+
+def is_survey_layout(colmap: dict[str, str]) -> bool:
+    """File dạng form khảo sát: cột mã cổ phiếu là câu hỏi 'Bạn muốn chọn cổ phiếu...' hoặc có cột SN/Submitted on/Respondents."""
+    t = norm_header(colmap.get("ticker", "").split("__")[0])
+    return t.startswith("ban_muon_chon_co_phieu") or ("source_sn" in colmap and "ticker" in colmap)
+
+
+def _ticker_tokens(text: str) -> list[str]:
+    toks = (t.strip(".:()[]{}\"'").upper() for t in re.split(r"[\s,;&/|+]+", text or ""))
+    return [t for t in toks if t and t not in SURVEY_STOPWORDS]
+
+
+def split_ticker_cell(text: str) -> list[str]:
+    """Tách ô nhiều mã (dấu cách, phẩy, chấm phẩy, &, /, |, +, xuống dòng, từ nối 'và') -> list mã VIẾT HOA, giữ thứ tự, bỏ lặp trong ô."""
+    out: list[str] = []
+    for tok in _ticker_tokens(text):
+        if tok not in out:
+            out.append(tok)
+    return out
+
+
+def expand_survey_rows(table_rows: list[tuple[int, dict]], colmap: dict[str, str]) -> list[tuple[int, dict]]:
+    """Một dòng nguồn -> N dòng import (mỗi mã một dòng). row_no là số thứ tự dòng import (1..M, duy nhất); dòng nguồn nằm ở raw['_src_line'].
+    Ô không có mã vẫn giữ một dòng (lỗi MISSING_TICKER), không mất dòng."""
+    h = colmap["ticker"]
+    out: list[tuple[int, dict]] = []
+    for line_no, raw in table_rows:
+        every = _ticker_tokens(raw.get(h, ""))
+        tokens = split_ticker_cell(raw.get(h, ""))
+        base = {"_src_line": line_no}
+        if not tokens:
+            out.append((len(out) + 1, {**raw, **base, "_pick_token": "", "_pick_index": 0, "_pick_count": 0}))
+            continue
+        for k, tok in enumerate(tokens, start=1):
+            out.append((len(out) + 1, {**raw, **base, "_pick_token": tok, "_pick_index": k, "_pick_count": len(tokens),
+                                       "_dup_in_cell": every.count(tok)}))
+    return out
 
 
 # ---------------------------------------------------------------- phân tích giá trị
@@ -206,6 +270,29 @@ def parse_date(text: str, date_format: Optional[str]) -> tuple[Optional[date], O
         return date(year, parts["m"], parts["d"]), None, ""
     except ValueError:
         return None, "INVALID_DATE", f"Ngày không tồn tại: {text!r}."
+
+
+_TIME_IN_DATE = re.compile(r"^\d{1,4}[/\-.]\d{1,2}[/\-.]\d{1,4}(?:[T ]+|\s*,\s*)(\d{1,2}):(\d{2})(?::(\d{2}))?")
+
+
+def time_of_date_cell(text: str) -> Optional[str]:
+    """Giờ đi kèm trong ô ngày (vd '2030/10/05 08:30:15') -> 'HH:MM[:SS]'; không có -> None."""
+    m = _TIME_IN_DATE.match((text or "").strip())
+    if not m:
+        return None
+    hh, mm, ss = int(m.group(1)), int(m.group(2)), m.group(3)
+    if hh > 23 or mm > 59 or (ss is not None and int(ss) > 59):
+        return None
+    return f"{hh:02d}:{mm:02d}" + (f":{int(ss):02d}" if ss is not None else "")
+
+
+def parse_stated_price_date(text: str, date_format: Optional[str]) -> Optional[date]:
+    """Ngày 'chốt giá' khai trong form, vd 'Thứ hai - 05/10/2026'. Chỉ để tham khảo. Không đọc được -> None."""
+    m = re.search(r"\d{1,4}[/\-.]\d{1,2}[/\-.]\d{1,4}", text or "")
+    if not m:
+        return None
+    d, code, _ = parse_date(m.group(0), date_format or "dmy")
+    return d if not code else None
 
 
 def parse_price(text: str) -> tuple[Optional[Decimal], Optional[str], str]:
@@ -343,6 +430,17 @@ def evaluate_rows(conn: sqlite3.Connection, comp: sqlite3.Row, import_id: str, r
         h = colmap.get(canon)
         return (raw.get(h, "") if h else "").strip()
 
+    # form khảo sát: đếm số dòng nguồn (SN) của từng tên, tính cả dòng đã commit, để cảnh báo MULTIPLE_SUBMISSIONS
+    name_sources: dict[str, dict] = {}
+    for r in rows:
+        raw0 = loads(r["raw_json"], {})
+        if "_src_line" not in raw0:
+            continue
+        nm = norm_name(cell(raw0, "member_name") or cell(raw0, "member_id"))
+        if nm:
+            name_sources.setdefault(nm, {})[raw0["_src_line"]] = cell(raw0, "source_sn") or f"dòng {raw0['_src_line']}"
+    seen_fp_ext: dict[str, str] = {}
+
     for r in rows:
         raw = loads(r["raw_json"], {})
         frozen = r["pick_id"] is not None
@@ -357,13 +455,21 @@ def evaluate_rows(conn: sqlite3.Connection, comp: sqlite3.Row, import_id: str, r
         issues: list[Issue] = []
         norm: dict[str, Any] = {}
         # ---- ticker
-        ticker = norm_ticker(cell(raw, "ticker"))
+        survey_row = "_pick_token" in raw                  # một mã tách ra từ ô nhiều mã của form khảo sát
+        ticker = norm_ticker(raw["_pick_token"] if survey_row else cell(raw, "ticker"))
         norm["ticker"] = ticker
+        if survey_row:
+            norm["source_line"], norm["pick_index"], norm["pick_count"] = raw.get("_src_line"), raw.get("_pick_index"), raw.get("_pick_count")
         if not ticker:
             issues.append(Issue("error", "MISSING_TICKER", "Thiếu mã cổ phiếu.", "ticker"))
-        elif not is_valid_ticker(ticker):
+        elif survey_row and not (SURVEY_TICKER_RE.match(ticker) and re.search(r"[A-Z]", ticker)):
+            issues.append(Issue("error", "INVALID_TICKER",
+                                f"Mã lạ trong ô chọn cổ phiếu: {ticker!r} (cần 2-6 ký tự chữ/số, có ít nhất một chữ). Ô gốc: {cell(raw, 'ticker')!r}.", "ticker"))
+        elif not survey_row and not is_valid_ticker(ticker):
             issues.append(Issue("error", "INVALID_TICKER", f"Mã cổ phiếu không hợp lệ: {cell(raw, 'ticker')!r}.", "ticker"))
-        # ---- sàn
+        if survey_row and (raw.get("_dup_in_cell") or 1) > 1:
+            issues.append(Issue("warning", "DUPLICATE_TICKER_IN_CELL", f"Mã {ticker} được ghi {raw['_dup_in_cell']} lần trong cùng một ô: chỉ tạo một pick.", "ticker"))
+        # ---- sàn (form khảo sát không có cột sàn: để trống, điền từ dữ liệu thị trường khi sync)
         try:
             norm["exchange"] = norm_exchange(cell(raw, "exchange"))
         except ValueError:
@@ -383,8 +489,8 @@ def evaluate_rows(conn: sqlite3.Connection, comp: sqlite3.Row, import_id: str, r
                 issues.append(Issue("review", "AFTER_CUTOFF", f"Ngày chọn {d.isoformat()} sau ngày kết thúc {end.isoformat()}.", "submission_date"))
         # ---- timestamp
         ts = cell(raw, "submission_timestamp")
-        if not ts and re.match(r"^\d{4}-\d{2}-\d{2} \d{2}:", cell(raw, "submission_date")):
-            ts = cell(raw, "submission_date")
+        if not ts and d is not None and (clock := time_of_date_cell(cell(raw, "submission_date"))):
+            ts = f"{d.isoformat()} {clock}"                  # giờ đi kèm trong ô ngày (vd '2030/10/05 08:30:15')
         if ts:
             try:
                 datetime.fromisoformat(ts)
@@ -398,12 +504,35 @@ def evaluate_rows(conn: sqlite3.Connection, comp: sqlite3.Row, import_id: str, r
             issues.append(Issue("error", code, msg, "official_entry_price"))
         norm["entry_price_source"] = cell(raw, "entry_price_source") or ("IMPORT_FILE" if price is not None else "")
         norm["thesis"] = cell(raw, "thesis")
+        # ---- ngày chốt giá khai trong form: chỉ tham khảo (không dùng làm ngày/giá vào), ghi vào ghi chú pick
+        stated = cell(raw, "stated_price_date")
+        norm["stated_price_text"] = stated or None
+        sd = parse_stated_price_date(stated, opts.date_format) if stated else None
+        norm["stated_price_date"] = sd.isoformat() if sd else None
+        if stated and sd is None:
+            issues.append(Issue("warning", "STATED_PRICE_DATE_UNPARSED", f"Không đọc được ngày chốt giá khai báo: {stated!r} (chỉ để tham khảo, giữ nguyên chữ gốc).", "stated_price_date"))
+        if stated:
+            note = f"[Form] Ngày chốt giá khai báo: {stated} (tham khảo, không dùng để tính giá vào)"
+            norm["thesis"] = f"{norm['thesis']}\n{note}" if norm["thesis"] else note
         ext = cell(raw, "external_pick_id") or None
+        if survey_row and ticker and not ext and cell(raw, "source_sn"):
+            ext = f"{cell(raw, 'source_sn')}-{ticker}"        # idempotent theo dòng form + mã
         norm["external_pick_id"] = ext
         # ---- thành viên
         member_key, display, from_name, member_id = _row_member(conn, cell(raw, "member_id"), cell(raw, "member_name"), opts, ctx, issues)
         norm.update({"member_key": member_key, "member_id": member_id or None, "member_name": display, "alias_from_name": from_name,
                      "source_name": cell(raw, "member_name")})
+        src_name = cell(raw, "member_name")
+        if src_name and GUEST_RE.match(norm_name(src_name)):
+            issues.append(Issue("warning", "GUEST_MEMBER",
+                                f"'{src_name}' là khách vãng lai: tên không ổn định danh tính, mỗi tên là một thành viên riêng; admin cần ánh xạ (--map) nếu biết là ai.", "member_name"))
+        multi = name_sources.get(norm_name(src_name or cell(raw, "member_id")), {})
+        if len(multi) > 1:
+            issues.append(Issue("warning", "MULTIPLE_SUBMISSIONS",
+                                f"'{src_name}' gửi {len(multi)} lần trong file (SN {', '.join(str(v) for v in multi.values())}): giữ mọi pick, admin quyết định (không tự bỏ/gộp).", "member_name"))
+        if norm["exchange"] is None and ticker and not one(conn, "SELECT 1 FROM securities WHERE id = ? AND exchange IS NOT NULL AND exchange <> ''", (ticker,)):
+            issues.append(Issue("warning", "EXCHANGE_UNRESOLVED",
+                                f"Chưa biết sàn của {ticker}: để trống, sẽ điền từ dữ liệu thị trường khi sync; nếu nguồn không có thì pick vào REVIEW_REQUIRED (EXCHANGE_UNKNOWN).", "exchange"))
         # ---- trùng lặp
         has_core = bool(ticker) and d is not None and member_key
         fp = fingerprint(member_key, ticker, norm["submission_date"] or "", price) if has_core else None
@@ -419,6 +548,11 @@ def evaluate_rows(conn: sqlite3.Connection, comp: sqlite3.Row, import_id: str, r
                     else:
                         issues.append(Issue("error", "EXTERNAL_ID_CONFLICT", f"external_pick_id {ext} lặp trong file với nội dung khác.", "external_pick_id"))
                 seen_ext.setdefault(ext, fp)
+                if survey_row and not status_override:      # cùng người, cùng mã, cùng ngày nhưng từ hai dòng form khác nhau: admin xem
+                    if fp in seen_fp_ext and seen_fp_ext[fp] != ext:
+                        issues.append(Issue("review", "NEAR_DUPLICATE",
+                                            f"Giống hệt pick {seen_fp_ext[fp]} (cùng thành viên, mã, ngày) nhưng từ dòng form khác: admin duyệt giữ hay loại, không tự xóa.", ""))
+                    seen_fp_ext.setdefault(fp, ext)
                 existing = db_keys.get(row_key)
                 if existing and not status_override:
                     db_fp = fingerprint(existing["member_id"], existing["ticker"], existing["submission_date"], Decimal(existing["official_entry_price"]) if existing["official_entry_price"] else None)
@@ -471,6 +605,31 @@ def _summary(conn: sqlite3.Connection, import_id: str) -> dict:
     return s
 
 
+def import_stats(conn: sqlite3.Connection, import_id: str) -> dict:
+    """Thống kê cho preview: số dòng nguồn, số pick sinh ra, mã lạ, cảnh báo theo loại (số dòng import / số tên thành viên khác nhau)."""
+    sources: set = set()
+    picks = bad = 0
+    warn: dict[str, int] = {}
+    warn_names: dict[str, set] = {}
+    for r in all_rows(conn, "SELECT row_no, raw_json, normalized_json, validation_json FROM import_rows WHERE import_id = ?", (import_id,)):
+        raw = loads(r["raw_json"], {})
+        sources.add(raw["_src_line"] if "_src_line" in raw else ("row", r["row_no"]))
+        issues = loads(r["validation_json"], [])
+        codes = {i["code"] for i in issues}
+        if codes & {"MISSING_TICKER", "INVALID_TICKER"}:
+            bad += 1
+        else:
+            picks += 1
+        who = norm_name(loads(r["normalized_json"], {}).get("source_name") or "")
+        for i in issues:
+            if i["severity"] == "warning":
+                warn[i["code"]] = warn.get(i["code"], 0) + 1
+                warn_names.setdefault(i["code"], set()).add(who)
+    return {"source_rows": len(sources), "picks_generated": picks, "unknown_ticker_rows": bad,
+            "warnings": dict(sorted(warn.items())),
+            "warning_members": {k: len(v - {""}) for k, v in sorted(warn_names.items()) if k in ("GUEST_MEMBER", "MULTIPLE_SUBMISSIONS")}}
+
+
 def preview_import(conn: sqlite3.Connection, competition_id: str, source: str | Path | bytes, *, filename: Optional[str] = None,
                    date_format: Optional[str] = None, member_map: Optional[dict] = None,
                    create_members_by_name: bool = False, actor: str = "cli") -> dict:
@@ -492,7 +651,11 @@ def preview_import(conn: sqlite3.Connection, competition_id: str, source: str | 
     if missing:
         raise ImportFileError(
             "Sai header: thiếu cột " + ", ".join(missing) + ". Header nhận được: " + ", ".join(headers) +
-            ". Chấp nhận: " + "; ".join(f"{c} ({'/'.join(HEADER_ALIASES[c][:3])})" for c in CANONICAL_COLUMNS[:5]) + ".")
+            ". Chấp nhận: " + "; ".join(f"{c} ({'/'.join(HEADER_ALIASES[c][:3])})" for c in CANONICAL_COLUMNS[:5]) +
+            ". Form khảo sát: SN, Submitted on, Respondents, 'Bạn muốn chọn cổ phiếu...' (tiêu đề khớp theo tiền tố).")
+    survey = is_survey_layout(colmap)
+    if survey:
+        table_rows = expand_survey_rows(table_rows, colmap)      # 1 dòng nguồn -> N dòng import (mỗi mã một pick)
     new_opts = ImportOptions.from_dict({"date_format": date_format, "member_map": member_map or {},
                                         "create_members_by_name": create_members_by_name})
     with tx(conn):
@@ -521,6 +684,8 @@ def preview_import(conn: sqlite3.Connection, competition_id: str, source: str | 
                          (dumps(ev["normalized"]), dumps(ev["issues"]), ev["row_status"], ev["id"]))
         summary = _summary(conn, import_id)
         summary.update({"ignored_columns": ignored, "mapped_columns": colmap, "blank_rows": meta.get("blank_rows", 0)})
+        if survey:
+            summary["layout"] = "survey"
         conn.execute("UPDATE imports SET options_json = ?, summary_json = ? WHERE id = ?", (dumps(opts.as_dict()), dumps(summary), import_id))
         if not created and new_opts.as_dict() != ImportOptions().as_dict():
             record(conn, actor, "import", import_id, "REVALIDATE", None, opts.as_dict(), "Đánh giá lại với tùy chọn mới")
@@ -535,7 +700,8 @@ def get_import(conn: sqlite3.Connection, import_id: str, include_rows: bool = Tr
         raise StoreError(f"Không có import '{import_id}'.")
     res = {"import_id": imp["id"], "competition_id": imp["competition_id"], "filename": imp["filename"], "file_hash": imp["file_hash"],
            "status": imp["status"], "options": loads(imp["options_json"], {}), "summary": _summary(conn, imp["id"])}
-    res["summary"].update({k: v for k, v in loads(imp["summary_json"], {}).items() if k in ("ignored_columns", "mapped_columns", "blank_rows")})
+    res["summary"].update({k: v for k, v in loads(imp["summary_json"], {}).items() if k in ("ignored_columns", "mapped_columns", "blank_rows", "layout")})
+    res["summary"].update(import_stats(conn, imp["id"]))
     if include_rows:
         res["rows"] = [{"row_no": r["row_no"], "row_status": r["row_status"], "decision": r["decision"], "pick_id": r["pick_id"],
                         "raw": loads(r["raw_json"], {}), "normalized": loads(r["normalized_json"], {}), "issues": loads(r["validation_json"], [])}

@@ -163,6 +163,7 @@ def connect(path: Optional[str | os.PathLike] = None, *, migrate_db: bool = True
     conn = sqlite3.connect(target, isolation_level=None)  # tự quản transaction bằng SAVEPOINT
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA recursive_triggers = ON")  # để INSERT OR REPLACE cũng kích hoạt trigger chặn DELETE (append-only)
     if target != ":memory:":
         conn.execute("PRAGMA journal_mode = WAL")
     conn.execute("PRAGMA busy_timeout = 5000")

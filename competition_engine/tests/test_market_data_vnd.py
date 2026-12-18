@@ -215,6 +215,17 @@ def test_delisted_date_from_stocks_endpoint():
     assert s["AAA"].delisted_on == D("2030-07-04")
 
 
+@pytest.mark.parametrize("row", [
+    {"status": "listed", "listedDate": "2007-01-01", "delistedDate": "2030-07-04"},      # còn niêm yết nhưng sót delistedDate
+    {"status": "delisted", "listedDate": "2030-01-01", "delistedDate": "2007-10-15"},     # delistedDate trước listedDate: rác
+])
+def test_stale_delisted_date_is_ignored(row):
+    """Lỗi B2 (smoke VND 18/12/2026): SSI status=listed nhưng delistedDate=2007 bị coi là hủy niêm yết."""
+    body = json.dumps({"totalPages": 1, "data": [dict({"code": "AAA", "floor": "HOSE"}, **row)]}).encode()
+    s, _ = sec(mk(Fake({"/stocks": (200, body)})))
+    assert s["AAA"].delisted_on is None
+
+
 def test_cache_write_then_offline_replay_is_identical(tmp_path):
     cache = tmp_path / "var" / "vnd"
     online = VndProvider(fetcher=Fake(), cache_dir=cache, cache_mode="write", now=LATE, sleep=lambda s: None)

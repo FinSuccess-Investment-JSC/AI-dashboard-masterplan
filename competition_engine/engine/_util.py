@@ -26,7 +26,8 @@ def to_decimal(x) -> Optional[Decimal]:
 
 def quantize(x: Decimal, precision: int) -> Decimal:
     """Làm tròn ROUND_HALF_EVEN tới `precision` chữ số thập phân (chỉ dùng cho metric xếp hạng)."""
-    return x.quantize(Decimal(1).scaleb(-precision), rounding=ROUND_HALF_EVEN)
+    q = x.quantize(Decimal(1).scaleb(-precision), rounding=ROUND_HALF_EVEN)
+    return q.copy_abs() if q.is_zero() else q     # tránh -0.0000 (số âm rất nhỏ làm tròn về 0) lọt ra JSON/CSV
 
 
 def flag(code: str, message: str, severity: str = "warning") -> Flag:

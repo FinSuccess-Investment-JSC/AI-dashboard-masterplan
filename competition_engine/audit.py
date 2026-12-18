@@ -83,6 +83,12 @@ def update_pick(conn: sqlite3.Connection, pick_id: str, changes: dict, actor: st
         before = pick_snapshot(row)
         new = dict(before)
         updates: dict[str, Any] = {}
+        sec_exchange = row["exchange"]
+        if changes.get("exchange"):
+            try:
+                sec_exchange = norm_exchange(changes["exchange"])
+            except ValueError as exc:
+                raise StoreError(f"Sàn không hợp lệ: {changes['exchange']!r}") from exc
         for key, value in changes.items():
             if key == "submission_date":
                 try:
@@ -104,7 +110,7 @@ def update_pick(conn: sqlite3.Connection, pick_id: str, changes: dict, actor: st
                 value = norm_ticker(value)
                 if not is_valid_ticker(value):
                     raise StoreError(f"Mã cổ phiếu không hợp lệ: {value!r}")
-                updates["security_id"] = ensure_security(conn, value, changes.get("exchange") or row["exchange"])
+                updates["security_id"] = ensure_security(conn, value, sec_exchange)
             elif key == "exchange":
                 try:
                     value = norm_exchange(value)

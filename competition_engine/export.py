@@ -158,6 +158,14 @@ def _csv_text(headers: list[str], rows: list[list[Any]]) -> str:
     return buf.getvalue()
 
 
+def _xlsx_text(value: Any) -> Any:
+    """Ký tự điều khiển (vd \x0b dán từ Word/PDF) làm openpyxl ném IllegalCharacterError và hỏng cả file xuất: thay bằng U+FFFD."""
+    if isinstance(value, str):
+        from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
+        return ILLEGAL_CHARACTERS_RE.sub("\ufffd", value)
+    return value
+
+
 def _write_xlsx(path: Path, tables) -> None:
     from openpyxl import Workbook
     from openpyxl.styles import Font
@@ -166,7 +174,7 @@ def _write_xlsx(path: Path, tables) -> None:
     wb.remove(wb.active)
     for name, (headers, rows) in tables.items():
         ws = wb.create_sheet(name[:31])
-        ws.append([sanitize_cell(_cell(h)) for h in headers])
+        ws.append([sanitize_cell(_xlsx_text(_cell(h))) for h in headers])
         for c in ws[1]:
             c.font = Font(bold=True)
         for row in rows:
@@ -175,7 +183,7 @@ def _write_xlsx(path: Path, tables) -> None:
                 v = _cell(v)
                 if isinstance(v, Decimal):
                     v = float(v)
-                out.append(sanitize_cell(v))
+                out.append(sanitize_cell(_xlsx_text(v)))
             ws.append(out)
         for cell_row in ws.iter_rows(min_row=1):
             for c in cell_row:

@@ -10,6 +10,29 @@ Quy ước chung: ngày ISO `YYYY-MM-DD` (file nhập chấp nhận thêm `dd/mm
 - `official_entry_price` (VND/cp) chỉ dùng khi `allow_manual_entry_price` bật. `external_pick_id` dùng chống trùng; không có thì dòng được nhận diện bằng vân tay chuẩn hóa. Không tự gộp hai người trùng tên.
 - Phần xem trước/duyệt/idempotent do lớp import (`imports.py`); `market_data.csv_provider.load_picks` chỉ là bộ đọc nhẹ cho demo/test.
 
+### 1.1b File kết quả form khảo sát (CSV/XLSX, `imports.py`)
+Importer tự nhận file xuất từ form khảo sát khi tiêu đề cột mã cổ phiếu là câu hỏi "Bạn muốn chọn cổ phiếu…" (hoặc có cột `SN`). Giữ nguyên tiêu đề; khớp **theo tiền tố**, không phân biệt hoa/thường/dấu, chịu được câu hỏi dài hoặc bị cắt ("…" hay "...").
+
+| Tiêu đề (tiền tố) | Cột chuẩn | Ghi chú |
+|---|---|---|
+| `SN` | `source_sn` | Mã dòng form. `external_pick_id` = `<SN>-<MÃ>` (vd `12-AAA`) để import lại không sinh trùng |
+| `Submitted on` | `submission_date` | `YYYY/MM/DD` hoặc `YYYY-MM-DD` = năm-trước, không mơ hồ; có giờ (`2030/10/05 08:30:15`) thì lưu `submission_timestamp`. Dạng `dd/mm/yyyy` vẫn cần `--date-format`. **Đây là ngày dùng để tính giá vào** |
+| `Respondents` | `member_name` | Tên hiển thị; "Guest User NNNNN" mỗi tên là một thành viên riêng, kèm cảnh báo `GUEST_MEMBER` |
+| `Bạn muốn chọn cổ phiếu…` | `ticker` | Một ô có thể có NHIỀU mã (dấu cách, phẩy, `;`, `&`, `/`, `+`, "và", xuống dòng). Mỗi mã là một pick (một dòng import); viết hoa; mã hợp lệ `^[A-Z0-9]{2,6}$` và có ít nhất một chữ |
+| `Bạn muốn chốt giá cổ phiếu…` | `stated_price_date` | Chỉ **tham khảo** (vd "Thứ hai - 07/10/2030"): ghi vào ghi chú (`thesis`) của pick, KHÔNG dùng làm giá/ngày vào. Có thể trống |
+
+Không có cột sàn: `exchange` để trống (không lỗi), điền từ nguồn giá khi `sync` (VND trường `floor`; CSV cột `exchange`). `row_no` của file khảo sát là số thứ tự dòng import (1..M, mỗi mã một dòng); dòng nguồn nằm ở `raw._src_line`, thứ tự mã trong ô ở `raw._pick_index`/`_pick_count`. Dòng gốc nguyên vẹn nằm trong `import_rows.raw_json`.
+
+Cảnh báo (`severity=warning`, không chặn import, hiện ở preview và `summary.warnings`):
+| Mã | Ý nghĩa |
+|---|---|
+| `GUEST_MEMBER` | Tên "Guest User NNNNN": danh tính không ổn định; admin ánh xạ (`--map "Tên=member_id"`) nếu biết là ai |
+| `MULTIPLE_SUBMISSIONS` | Cùng một tên gửi từ 2 dòng nguồn trở lên: giữ mọi pick, admin quyết định (không tự bỏ/gộp). Cùng thành viên + mã + ngày từ hai dòng form khác nhau còn vào `NEEDS_REVIEW` (`NEAR_DUPLICATE`) |
+| `EXCHANGE_UNRESOLVED` | Chưa biết sàn của mã. Ở preview: chưa có sàn trong bảng `securities`. Ở `sync`: cả pick lẫn nguồn giá đều không có sàn; nếu luật giới hạn sàn thì engine đặt `REVIEW_REQUIRED` (`EXCHANGE_UNKNOWN`) |
+| `DUPLICATE_TICKER_IN_CELL` | Một mã ghi nhiều lần trong cùng ô: chỉ tạo một pick |
+| `STATED_PRICE_DATE_UNPARSED` | Không đọc được ngày chốt giá khai báo (giữ chữ gốc trong ghi chú) |
+Mã lạ (không đạt regex, vd `@@@`, `E1VFVN30` dài hơn 6) và ô trống là **dòng lỗi** `INVALID_TICKER`/`MISSING_TICKER` trong preview, không bị mất; sửa nguồn rồi import lại. Tên khác nhau là thành viên khác nhau; hai người thật trùng tên không thể tách trong file này (admin xử lý theo `MULTIPLE_SUBMISSIONS`).
+
 ### 1.2 `market` (`market_demo.csv` hoặc `market.csv`)
 | Cột | Bắt buộc | Mô tả |
 |---|---|---|
