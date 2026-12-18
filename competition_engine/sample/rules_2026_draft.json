@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "NHÁP thể lệ cuộc thi thật 2026 - chưa duyệt (rules-approve). Người dùng đã chốt 18/12/2026: end_date = 2026-12-31; entry_policy = PRIOR_FRIDAY_CLOSE (đóng cửa T6 gần nhất không muộn hơn ngày submit (nộp T6 → chính T6)); ranking_metric = RAW_RETURN (lợi suất tuyệt đối); benchmark_id = VNINDEX (chỉ để so sánh). Hạn nộp (submission_deadline) = 2026-10-06 (người dùng chốt 18/12/2026, tính cả ngày đó). Còn chờ xác nhận: start_date, tên cuộc thi, các tham số mặc định khác. Không chứa dữ liệu thành viên.",
+  "_ghi_chu": "NHÁP thể lệ cuộc thi thật 2026 - chưa duyệt (rules-approve). Người dùng đã chốt 18/12/2026: end_date = 2026-12-31; entry_policy = PRIOR_FRIDAY_CLOSE (đóng cửa T6 gần nhất không muộn hơn ngày submit (nộp T6 → chính T6)); ranking_metric = RAW_RETURN (lợi suất tuyệt đối); benchmark_id = VNINDEX (chỉ để so sánh). Hạn nộp (submission_deadline) = 2026-10-06 (người dùng chốt 18/12/2026, tính cả ngày đó). Còn chờ xác nhận: start_date, tên cuộc thi, các tham số mặc định khác. Không chứa dữ liệu thành viên. Người dùng chốt 18/12/2026: tính cả cổ tức tiền mặt (return_basis = TOTAL_RETURN, cổ tức tiền giữ dạng tiền, cộng vào giá cuối); VN-Index (chỉ số giá) chỉ để so sánh tham khảo nên allow_basis_mismatch_excess = true.",
   "demo": false,
   "competition_name": "Cuộc thi chọn cổ phiếu 2026 (nháp)",
   "competition_year": 2026,
@@ -7,9 +7,13 @@
   "submission_deadline": "2026-10-06",
   "end_date": "2026-12-31",
   "timezone": "Asia/Ho_Chi_Minh",
-  "permitted_exchanges": ["HOSE", "HNX", "UPCOM"],
+  "permitted_exchanges": [
+    "HOSE",
+    "HNX",
+    "UPCOM"
+  ],
   "entry_policy": "PRIOR_FRIDAY_CLOSE",
-  "return_basis": "PRICE_RETURN",
+  "return_basis": "TOTAL_RETURN",
   "benchmark_id": "VNINDEX",
   "benchmark_basis": "PRICE",
   "ranking_metric": "RAW_RETURN",
@@ -20,5 +24,6 @@
   "transaction_costs": "0",
   "cash_dividend_policy": "CASH_HELD",
   "allow_manual_entry_price": false,
-  "min_picks_per_member": null
+  "min_picks_per_member": null,
+  "allow_basis_mismatch_excess": true
 }

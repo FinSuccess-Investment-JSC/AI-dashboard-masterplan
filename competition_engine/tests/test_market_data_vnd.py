@@ -289,7 +289,7 @@ def test_auto_verify_stock_dividend_by_adclose_jump():
     from competition_engine.market_data.vnd_provider import _auto_verify_stock_actions
     ex = D("2030-07-03")
     ev = CorporateAction("a", "AAA", ActionType.STOCK_DIVIDEND, ex, terms={"share_multiplier": Decimal("1.25")}, verified=False)
-    cash = CorporateAction("b", "AAA", ActionType.CASH_DIVIDEND, ex, terms={"cash_per_share": Decimal("1000")}, verified=False)
+    cash = CorporateAction("b", "AAA", ActionType.CASH_DIVIDEND, D("2030-07-20"), terms={"cash_per_share": Decimal("5")}, verified=False)   # ngày khác, giá không nhảy: không xác minh được
     good = {D("2030-07-02"): PriceBar(D("2030-07-02"), Decimal("100"), adjusted_close=Decimal("80")), D("2030-07-03"): PriceBar(D("2030-07-03"), Decimal("80"), adjusted_close=Decimal("80"))}
     out = _auto_verify_stock_actions([ev, cash], good)
     assert out[0].verified is True and out[1].verified is False
@@ -323,3 +323,44 @@ def test_auto_verify_same_day_stock_actions_use_additive_factor():
     wrong = Decimal(1) / Decimal("1.3125")                                    # nếu nhân chồng thì lệch ~1%: không được qua dung sai 0,5%
     bars2 = {D("2030-07-02"): PriceBar(D("2030-07-02"), Decimal("130"), adjusted_close=Decimal("130") * wrong), D("2030-07-03"): PriceBar(D("2030-07-03"), Decimal("100"), adjusted_close=Decimal("100"))}
     assert not any(a.verified for a in _auto_verify_stock_actions(acts, bars2))
+
+
+def _bars(rows):
+    from decimal import Decimal
+    from competition_engine.domain import PriceBar
+    return {D(d): PriceBar(D(d), Decimal(str(c)), adjusted_close=Decimal(str(a))) for d, c, a in rows}
+
+
+def test_auto_verify_cash_dividend_and_coverage_complete():
+    """Cổ tức tiền: vendor trừ đúng c khỏi giá quá khứ (NT2 thật: adj 23.050 / close 24.050 với c=1.000). Khớp -> verified và độ phủ COMPLETE."""
+    from decimal import Decimal
+    from competition_engine.domain import ActionType, CorporateAction
+    from competition_engine.market_data.vnd_provider import _actions_coverage, _auto_verify_stock_actions
+    ev = CorporateAction("c", "AAA", ActionType.CASH_DIVIDEND, D("2030-07-03"), terms={"cash_per_share": Decimal("1000")}, verified=False)
+    bars = _bars([("2030-07-01", 24050, 23050), ("2030-07-02", 24050, 23050), ("2030-07-03", 22900, 22900), ("2030-07-04", 22800, 22800)])
+    out = _auto_verify_stock_actions([ev], bars)
+    assert out[0].verified is True and _actions_coverage(out, bars) == "COMPLETE"
+    wrong = CorporateAction("c", "AAA", ActionType.CASH_DIVIDEND, D("2030-07-03"), terms={"cash_per_share": Decimal("500")}, verified=False)
+    assert _auto_verify_stock_actions([wrong], bars)[0].verified is False                # nửa mức cổ tức: lệch >0,1%
+    assert _actions_coverage(_auto_verify_stock_actions([wrong], bars), bars) == "UNKNOWN"
+
+
+def test_coverage_unknown_when_adclose_jump_has_no_event():
+    from competition_engine.market_data.vnd_provider import _actions_coverage
+    bars = _bars([("2030-07-01", 100, 95), ("2030-07-02", 100, 95), ("2030-07-03", 90, 90)])   # nhảy adClose không có sự kiện nào giải thích
+    assert _actions_coverage([], bars) == "UNKNOWN"
+    flat = _bars([("2030-07-01", 100, 100), ("2030-07-02", 101, 101)])
+    assert _actions_coverage([], flat) == "COMPLETE"                                      # không có điều chỉnh nào cũng là đầy đủ
+    assert _actions_coverage([], {}) == "UNKNOWN"
+
+
+def test_coverage_ignores_unverifiable_action_on_first_bar_date():
+    """DRI thật: cổ tức ex 22/09 trùng phiên đầu của dữ liệu (không có phiên trước để đối chiếu), nằm trước mọi ngày vào => không chặn độ phủ."""
+    from decimal import Decimal
+    from competition_engine.domain import ActionType, CorporateAction
+    from competition_engine.market_data.vnd_provider import _actions_coverage
+    early = CorporateAction("e", "AAA", ActionType.CASH_DIVIDEND, D("2030-07-01"), terms={"cash_per_share": Decimal("1000")}, verified=False)
+    bars = _bars([("2030-07-01", 14000, 14000), ("2030-07-02", 14500, 14500)])
+    assert _actions_coverage([early], bars) == "COMPLETE"
+    later = CorporateAction("l", "AAA", ActionType.CASH_DIVIDEND, D("2030-07-02"), terms={"cash_per_share": Decimal("1000")}, verified=False)
+    assert _actions_coverage([later], bars) == "UNKNOWN"            # sau phiên đầu mà chưa xác minh thì vẫn chặn

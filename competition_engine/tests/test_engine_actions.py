@@ -2,7 +2,7 @@
 from decimal import Decimal
 
 from competition_engine.domain import (
-    ActionType, BenchmarkBasis, CashDividendPolicy, CorporateAction, PickStatus, ReturnBasis,
+    ActionType, BenchmarkBasis, CashDividendPolicy, CorporateAction, EntryPolicy, PickStatus, ReturnBasis,
 )
 from competition_engine.engine import compute
 from competition_engine.tests.fixtures.engine_builders import (
@@ -220,3 +220,19 @@ def test_same_day_bonus_and_stock_dividend_add_not_compound():
             CorporateAction("s", "AAA", ActionType.STOCK_DIVIDEND, d("2026-08-03"), terms={"share_multiplier": D("1.25")})]
     p = one(run(make_security("AAA", prices, actions=acts), make_rules(return_basis=ReturnBasis.PRICE_RETURN)))
     assert p.status == PickStatus.VALID and p.stock_return == 0          # 1,30 * 100 / 130 - 1 = 0
+
+
+def test_total_return_includes_verified_cash_dividend_nt2_like():
+    """NT2 thật: giá vào 22.300, cổ tức 1.000đ ngày ex, giá cuối 22.750 => (giá cuối + 1.000)/22.300 - 1 (CASH_HELD): chênh so với giá thô đúng bằng 1.000/22.300."""
+    from datetime import date as _d, timedelta as _td
+    prices, day = {}, _d(2026, 10, 2)
+    while day <= _d(2026, 12, 17):
+        if day.weekday() < 5:
+            prices[day.isoformat()] = 22300 if day < _d(2026, 10, 29) else (22750 if day == _d(2026, 12, 17) else 22900)
+        day += _td(days=1)
+    div = CorporateAction("c", "NT2", ActionType.CASH_DIVIDEND, d("2026-10-29"), terms={"cash_per_share": D(1000)}, verified=True)
+    sec = make_security("NT2", prices, actions=[div], coverage="COMPLETE")
+    total = one(run(sec, make_rules(return_basis=ReturnBasis.TOTAL_RETURN, entry_policy=EntryPolicy.PRIOR_FRIDAY_CLOSE, end_date=d("2026-12-31")), pick=make_pick("p", "m", "NT2", sub="2026-10-06"), as_of="2026-12-17"))
+    assert total.status == PickStatus.VALID and abs(total.stock_return - ((total.end_price + 1000) / D(22300) - 1)) < D("1e-12") and total.end_price in (D(22750), D(22900))
+    price = one(run(sec, make_rules(return_basis=ReturnBasis.PRICE_RETURN, entry_policy=EntryPolicy.PRIOR_FRIDAY_CLOSE, end_date=d("2026-12-31")), pick=make_pick("p", "m", "NT2", sub="2026-10-06"), as_of="2026-12-17"))
+    assert abs(price.stock_return - (price.end_price / D(22300) - 1)) < D("1e-12") and total.stock_return - price.stock_return == D(1000) / D(22300)   # chênh đúng cổ tức/giá vào
