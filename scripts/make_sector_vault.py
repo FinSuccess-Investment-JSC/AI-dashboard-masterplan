@@ -45,9 +45,16 @@ def main():
     lv = max((perm.get('project_access') or {}).get('access_level') or 0, (perm.get('group_access') or {}).get('access_level') or 0)
     if lv and lv < 40:
         raise SystemExit('Token chưa đủ quyền: nhánh main chỉ cho Maintainer ghi.')
-    pw = getpass.getpass('Mật khẩu analyst: ')
-    if pw != getpass.getpass('Nhập lại mật khẩu: '):
-        raise SystemExit('Hai lần nhập mật khẩu khác nhau.')
+    # Màn hình không hiện ký tự khi gõ: gõ xong mỗi lần bấm Enter. Sai thì cho nhập lại (tối đa 5 lượt), không dừng script.
+    for _ in range(5):
+        pw = getpass.getpass('Mật khẩu analyst (gõ không hiện chữ, xong bấm Enter): ')
+        if not pw:
+            print('Chưa nhập mật khẩu, nhập lại.'); continue
+        if pw == getpass.getpass('Nhập lại mật khẩu, xong bấm Enter: '):
+            break
+        print('Hai lần nhập khác nhau, nhập lại từ đầu.')
+    else:
+        raise SystemExit('Nhập sai quá 5 lần, chạy lại lệnh.')
     salt, iv = os.urandom(16), os.urandom(12)
     key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(pw.encode())
     ct = AESGCM(key).encrypt(iv, token.encode(), None)
