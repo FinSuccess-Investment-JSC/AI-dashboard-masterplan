@@ -391,7 +391,7 @@ html[data-theme=dark] .fs-share-host.fs-zoomed{background:#161616!important}
     redo:sv('<path d="M21 10H10a5 5 0 0 0 0 10h6M21 10l-4-4M21 10l-4 4"/>'),eraser:sv('<path d="M4 16l9-9 7 7-5 5H8zM10 19h10"/>'),
     dup:sv('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'),
     grow:sv('<path d="M4 20v-6M10 20v-9M16 20v-12"/><path d="M4 8l5-4 3 2.5 6-4.5M14 2h4.5v4.5"/>'),pen:sv('<path d="M4 20l1-5L16 4l4 4L9 19z"/>'),zoom:sv('<path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/>'),
-    share:sv('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>')
+    share:sv('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),csv:sv('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>')
   };
   const TOOLS=[['select','Chọn / di chuyển'],['arrow','Mũi tên'],['line','Đường thẳng'],['hl','Tô sáng'],['rect','Khung'],['ellipse','Khoanh tròn'],['text','Chữ'],['curve','Mũi tên cong'],['grow','Mũi tên tăng trưởng: kéo từ cột này sang cột kia để hiện % thay đổi']];
   function drawShape(ctx,sh,W,H){
@@ -1172,18 +1172,109 @@ html[data-theme=dark] .fs-share-host.fs-zoomed{background:#161616!important}
   function mkBtn(act,title,icon,label){const b=el('button');b.type='button';b.dataset.act=act;b.title=title;b.setAttribute('aria-label',title);b.innerHTML=icon+'<span>'+label+'</span>';return b}
   const ro=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>{const t=e.target.querySelector(':scope > .fs-tools');if(!t)return;
     const w=e.target.offsetWidth;if(!w)return;t.classList.toggle('compact',w<(t.dataset.full||620));e.target.style.setProperty('--fs-tools-w',(t.offsetWidth+26)+'px')})):null;
+
+  // Xuất CSV (18/12/2026): lấy đúng dữ liệu chart đang vẽ (Chart.js: nhãn + từng chuỗi); không có chart thì lấy bảng trong card.
+  // Số giữ nguyên giá trị gốc (dấu chấm thập phân), tệp UTF-8 có BOM để Excel đọc đúng tiếng Việt.
+  function csvCell(v){
+    if(v==null)return '';
+    let s;
+    if(typeof v==='number')s=isFinite(v)?String(Math.round(v*1e6)/1e6):'';
+    else if(v instanceof Date)s=isNaN(v)?'':v.toISOString().slice(0,10);
+    else s=String(Array.isArray(v)?v.join(' '):v).replace(/\s+/g,' ').trim();
+    return /[",;\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+  }
+  function csvVal(p,h){
+    if(p==null)return null;
+    if(typeof p==='number')return isFinite(p)?p:null;
+    if(Array.isArray(p))return p.length===2?csvCell(p[0])+' – '+csvCell(p[1]):p.join(' ');
+    if(typeof p==='object'){const k=h?'x':'y';return p[k]!=null?(Array.isArray(p[k])?p[k].join(' – '):p[k]):(p.v!=null?p.v:(p.value!=null?p.value:null))}
+    return p;
+  }
+  function xKey(p,i,labels){
+    if(p&&typeof p==='object'&&!Array.isArray(p)){const x=p.x!=null?p.x:(p.t!=null?p.t:p.date);if(x!=null)return x instanceof Date?x.toISOString().slice(0,10):x}
+    return labels[i]!=null?labels[i]:i+1;
+  }
+  function chartRows(ch){
+    const d=ch.data||{},labels=(d.labels||[]).map(l=>Array.isArray(l)?l.join(' '):l);
+    const sets=(d.datasets||[]).filter(s=>s&&Array.isArray(s.data)&&s.data.length);
+    if(!sets.length)return null;
+    const name=(s,i)=>clean(s.label)||(sets.length===1?'Giá trị':'Chuỗi '+(i+1));
+    const type=String(ch.config&&ch.config.type||''),h=ch.options&&ch.options.indexAxis==='y';
+    const pts=sets.some(s=>s.data.some(p=>p&&typeof p==='object'&&!Array.isArray(p)&&('x' in p||'r' in p)));
+    if(type==='scatter'||type==='bubble'||(pts&&sets.some(s=>s.data.some(p=>p&&typeof p==='object'&&'r' in p)))){
+      // Điểm rời: mỗi điểm một dòng.
+      const rows=[['Chuỗi','Tên điểm','X','Y','Kích thước']];
+      sets.forEach((s,i)=>s.data.forEach((p,j)=>{if(!p||typeof p!=='object')return;
+        rows.push([name(s,i),p.label||p.name||p.ticker||p.code||labels[j]||'',p.x,p.y,p.r!=null?p.r:(p.size!=null?p.size:'')])}));
+      return rows;
+    }
+    if(type==='pie'||type==='doughnut'||type==='polarArea'){
+      const rows=[['Nhãn',...sets.map(name)]];
+      labels.forEach((l,i)=>rows.push([l,...sets.map(s=>csvVal(s.data[i]))]));return rows;
+    }
+    // Chuỗi theo trục: gộp theo nhãn trục (nhãn chung hoặc x của từng điểm).
+    const keys=[],at=new Map();
+    sets.forEach(s=>s.data.forEach((p,i)=>{const k=String(xKey(p,i,labels));if(!at.has(k)){at.set(k,keys.length);keys.push(k)}}));
+    labels.forEach(l=>{const k=String(l);if(!at.has(k)){at.set(k,keys.length);keys.push(k)}});
+    const grid=keys.map(k=>[k,...sets.map(()=>null)]);
+    sets.forEach((s,c)=>s.data.forEach((p,i)=>{const r=at.get(String(xKey(p,i,labels)));const v=csvVal(p,h);if(v!=null&&grid[r][c+1]==null)grid[r][c+1]=v}));
+    const xs=(ch.scales&&(h?ch.scales.y:ch.scales.x))||{},head=clean(xs.options&&xs.options.title&&xs.options.title.display&&xs.options.title.text)||(h?'Danh mục':'Kỳ / nhãn');
+    return [[head,...sets.map(name)],...grid.filter(r=>r.slice(1).some(v=>v!=null))];
+  }
+  function tableRows(t){
+    return [...t.rows].filter(r=>!r.closest('details:not([open])')||r.closest('details')===t.closest('details')).map(r=>[...r.cells].map(c=>clean(c.innerText||c.textContent)));
+  }
+  function csvOf(card){
+    // Trang tự vẽ chart (SVG/HTML) có thể gắn card.fsCsv = () => [[tiêu đề cột…], [dòng…]] để trả dữ liệu gốc.
+    const own=[card,...card.querySelectorAll('*')].find(n=>typeof n.fsCsv==='function');
+    if(own){try{const r=own.fsCsv();if(r&&r.length>1)return [{label:'',rows:r}]}catch(e){}}
+    const blocks=[],charts=liveCharts(card);
+    charts.forEach((ch,i)=>{const rows=chartRows(ch);if(!rows)return;
+      const lab=clean(ch.canvas.getAttribute('aria-label'))||clean(ch.options&&ch.options.plugins&&ch.options.plugins.title&&ch.options.plugins.title.text);
+      blocks.push({label:charts.length>1?('Chart '+(i+1)+(lab?': '+lab:'')):'',rows})});
+    if(!blocks.length)[...card.querySelectorAll('table')].filter(t=>(t.offsetParent||t.closest('details'))&&!t.closest('.fs-tools')).forEach((t,i,a)=>{const rows=tableRows(t);if(rows.length<2)return;
+      const sm=t.closest('details')&&t.closest('details').querySelector('summary');blocks.push({label:sm?clean(sm.textContent):(a.length>1?'Bảng '+(i+1):''),rows})});
+    // Chart SVG tự vẽ có <title> cho từng phần tử ("Nhãn: giá trị").
+    if(!blocks.length){const ts=[...card.querySelectorAll('svg title')].filter(x=>!x.closest('button,.fs-tools')).map(x=>clean(x.textContent)).filter(Boolean);
+      const seen=new Set(),rows=[['Mục','Giá trị']];ts.forEach(t=>{if(seen.has(t))return;seen.add(t);const k=t.indexOf(': ');rows.push(k>0?[t.slice(0,k),t.slice(k+2)]:[t,''])});
+      if(rows.length>1)blocks.push({label:'',rows})}
+    return blocks;
+  }
+  function csvToast(text){
+    let t=document.querySelector('.fs-csv-toast');
+    if(!t){t=el('div','fs-csv-toast');t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10000;padding:10px 16px;border-radius:10px;background:'+NAVY+';color:#fff;font:600 13px Inter,Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:min(560px,92vw)';document.body.append(t)}
+    t.textContent=text;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>{t.hidden=true},3200);
+  }
+  function downloadCsv(card){
+    const blocks=csvOf(card);
+    if(!blocks.length){csvToast('Chart này là sơ đồ minh họa, không có bảng số để xuất CSV.');return}
+    const p=pageInfo(),c=cardInfo(card);
+    if(c.title==='Biểu đồ'){const b=card.querySelector('.vt-head b,b,strong');c.title=clean(b&&b.textContent)||clean((liveCharts(card)[0]||{canvas:card}).canvas.getAttribute('aria-label'))||c.title}
+    const src=cardSource(card).replace(/^Nguồn\s*:\s*/i,'')||c.source;
+    const now=new Date(),pad=n=>String(n).padStart(2,'0'),stamp=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+    const meta=[['Biểu đồ',c.title],['Dashboard',p.name]];
+    if(c.period)meta.push(['Kỳ dữ liệu',c.period]);
+    if(src)meta.push(['Nguồn',src]);
+    meta.push(['Link',pageUrl()],['Ngày xuất',pad(now.getDate())+'/'+pad(now.getMonth()+1)+'/'+now.getFullYear()],['Ghi chú','Số liệu đúng như chart đang hiển thị (theo kỳ, chuỗi và kiểu xem đang chọn), giữ giá trị gốc (tối đa 6 chữ số thập phân), không làm tròn theo nhãn trên chart.']);
+    const lines=meta.map(r=>r.map(csvCell).join(','));
+    blocks.forEach(b=>{lines.push('');if(b.label)lines.push(csvCell(b.label));b.rows.forEach(r=>lines.push(r.map(csvCell).join(',')))});
+    const blob=new Blob(['\uFEFF'+lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+    const a=el('a');a.href=URL.createObjectURL(blob);a.download=fileName(p,c).replace(/\.png$/,'-'+stamp+'.csv');
+    document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);
+  }
   function scan(root){
     (root||document).querySelectorAll('.card,.viz-block').forEach(card=>{
       if(card.dataset.fsShare||!hasChart(card)||card.closest('.fs-share-modal'))return;
       // Card lồng nhau: gắn nút ở card trong cùng chứa chart.
       if([...card.querySelectorAll('.card,.viz-block')].some(hasChart))return;
       card.dataset.fsShare='1';card.classList.add('fs-share-host');
-      const tools=el('div','fs-tools'),bz=mkBtn('zoom','Phóng to chart',ICON.zoom,'Phóng to'),bm=mkBtn('merge','Ghép nhiều chart thành một ảnh',ICON.plus,'Ghép'),bs=mkBtn('share','Chia sẻ ảnh chart — vẽ, ghi chú, chép (Ctrl/⌘+C) hoặc tải PNG',ICON.share,'Chia sẻ ảnh');
+      const tools=el('div','fs-tools'),bz=mkBtn('zoom','Phóng to chart',ICON.zoom,'Phóng to'),bm=mkBtn('merge','Ghép nhiều chart thành một ảnh',ICON.plus,'Ghép'),bs=mkBtn('share','Chia sẻ ảnh chart — vẽ, ghi chú, chép (Ctrl/⌘+C) hoặc tải PNG',ICON.share,'Chia sẻ ảnh'),bc=mkBtn('csv','Tải dữ liệu chart (CSV, mở bằng Excel)',ICON.csv,'CSV');
       bs.classList.add('fs-share-btn');bm.setAttribute('aria-pressed','false');
       bz.onclick=e=>{e.stopPropagation();zoomCard(card)};
+      bc.onclick=e=>{e.stopPropagation();downloadCsv(card)};
       bm.onclick=e=>{e.stopPropagation();togglePick(card)};
       bs.onclick=e=>{e.stopPropagation();const v=visPicks();open(picks.has(card)&&v.length>1?v:[card],bs)};
-      tools.append(bz,bm,bs);card.prepend(tools);tools.dataset.full='620';if(ro)ro.observe(card);
+      tools.append(bz,bm,bc,bs);card.prepend(tools);tools.dataset.full='700';if(ro)ro.observe(card);
     });
   }
   function init(){
@@ -1193,6 +1284,6 @@ html[data-theme=dark] .fs-share-host.fs-zoomed{background:#161616!important}
     if(window.MutationObserver){let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,700)}).observe(document.body,{childList:true,subtree:true})}
     document.addEventListener('click',()=>setTimeout(()=>{if(picks.size)syncBar()},400));
   }
-  window.FinShareImage={scan,open};
+  window.FinShareImage={scan,open,csvOf,downloadCsv};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

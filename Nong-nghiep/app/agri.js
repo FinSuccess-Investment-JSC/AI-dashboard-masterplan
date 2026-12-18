@@ -507,6 +507,7 @@ const PIC = {
     q4.append(c4.el); p.append(q4);
     const cn = ov({product: 'Rau quả', metric_id: 'export_destination_share', source_id: 'MAE_NOV26'});
     c4.host.innerHTML = `<div class="nn-tree"><div class="nn-tree-b" style="flex:${cn};background:${C.navy}"><b>Trung Quốc</b><span>${nf(cn, 1)}% · ≈ ${nf(rq.value * cn / 100 / 1e9, 2)} tỷ USD</span></div><div class="nn-tree-b" style="flex:${100 - cn};background:#B8BFD6;color:#1D2678"><b>Thị trường khác</b><span>${nf(100 - cn, 1)}% · chưa tách</span></div></div>`;
+    c4.el.fsCsv = () => [['Thị trường', 'Tỷ trọng kim ngạch (%)', 'Trị giá ước tính (tỷ USD, tự tính)'], ['Trung Quốc', cn, rq.value * cn / 100 / 1e9], ['Thị trường khác (chưa tách)', 100 - cn, null]];
     const MK = find({source_id: 'MOIT_NLTS_1112', product: 'Cà phê', period: '2026-01/2026-11'});
     if (MK.length) {
       const c4b = card('nn-49', 'Cơ cấu thị trường xuất khẩu cà phê 11T/2026', {sub: '10 thị trường lớn nhất và phần còn lại · % trị giá = trị giá thị trường ÷ tổng các dòng chi tiết (không tính dòng tổng) · nghìn tấn, triệu USD', source: srcOf('MOIT_NLTS_1112') + ' (số Cục Hải quan, trang 16); tự tính tỷ trọng',

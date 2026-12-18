@@ -61,6 +61,7 @@ function niceTicks(lo, hi, n = 5) {
 }
 /* spec: {cats, bars:[{n,c,v,st}], lines:[{n,c,v,dash,w}], bands:[{n,c,lo,hi,op}], zones:[{x0,x1,c}], unit, d, zero, h, every, refs:[{y,t}], hlines, ymin, ymax, fmt} */
 function plot(host, s) {
+  host.__spec = s;  // nút CSV đọc lại spec của từng chart nhỏ
   const hidden = host._hid || (host._hid = new Set());
   const W = Math.max(320, host.clientWidth || 760), H = s.h || 280, m = {l: 50, r: 12, t: 8, b: 26};
   const n = s.cats.length, iw = W - m.l - m.r, ih = H - m.t - m.b, d = s.d ?? 0, f = s.fmt || (v => nf(v, d));
@@ -129,6 +130,15 @@ function mk(o) {
   const tb = el('button', 'fo-tb fs-hide-tool', 'Bảng'); tb.type = 'button'; tb.setAttribute('aria-pressed', 'false');
   tb.onclick = () => { const on = body.dataset.view !== 'table'; body.dataset.view = on ? 'table' : ''; tb.setAttribute('aria-pressed', String(on)); if (on) body.innerHTML = tableOf(api.spec); else { body.innerHTML = ''; plot(body, api.spec); } };
   if (!o.noTable) c.querySelector('.fo-tools').append(tb);
+  // Nút CSV chung (assets/share-image.js) đọc dữ liệu gốc của chart SVG này.
+  const specRows = sp => { const bd = sp.bands || [], cols = [...(sp.bars || []), ...(sp.lines || [])];
+    return [[sp.unit ? `Kỳ / nhãn (đơn vị: ${sp.unit})` : 'Kỳ / nhãn', ...cols.map(x => x.n), ...bd.flatMap(x => [x.n + ' (thấp)', x.n + ' (cao)'])], ...sp.cats.map((k, i) => [k, ...cols.map(x => (fin(x.v[i]) ? x.v[i] : null)), ...bd.flatMap(x => [fin(x.lo[i]) ? x.lo[i] : null, fin(x.hi[i]) ? x.hi[i] : null])])]; };
+  c.fsCsv = () => { if (api.csv) return api.csv();
+    const sm = [...body.querySelectorAll('.fo-smp')].filter(x => x.__spec);
+    if (sm.length) { const keys = [], at = new Map(), head = ['Kỳ / nhãn'], cols = [];
+      sm.forEach(x => { const t = specRows(x.__spec), nm = x.__spec.aria || ''; t[0].slice(1).forEach(h => head.push(sm.length > 1 && nm && h !== nm ? `${nm} · ${h}` : h + (x.__spec.unit && h === nm ? ` (${x.__spec.unit})` : ''))); cols.push(t); t.slice(1).forEach(r => { if (!at.has(r[0])) { at.set(r[0], keys.length); keys.push(r[0]); } }); });
+      return [head, ...keys.map(k => [k, ...cols.flatMap(t => { const r = t.find(z => z[0] === k); return r ? r.slice(1) : t[0].slice(1).map(() => null); })])]; }
+    const sp = api.spec; if (!sp || !sp.cats) return null; return specRows(sp); };
   if (window.ResizeObserver) { let w = 0; new ResizeObserver(() => { const nw = body.clientWidth; if (nw && Math.abs(nw - w) > 8) { w = nw; if (api.spec && body.dataset.view !== 'table' && body.querySelector('.fo-svg')) plot(body, api.spec); } }).observe(body); }
   return api;
 }
@@ -258,6 +268,8 @@ function gantt() {
   const state = {reg: 'all', crop: 'all', on: new Set(LAY.map(x => x[0]))};
   const regs = [...new Set(rows.filter(r => !r.noDoc).map(r => r.reg))], crops = [...new Set(rows.filter(r => !r.noDoc).map(r => r.crop))];
   const body = c.body; body.classList.add('fo-gantt');
+  const dd = x => { const d = new Date(2026, 0, 1 + Math.round(x)); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`; };
+  c.csv = () => [['Vùng', 'Cây trồng', 'Vụ', 'Hoạt động', 'Từ (ngày/tháng)', 'Đến (ngày/tháng)', 'Căn cứ'], ...rows.filter(r => !r.noDoc && (state.reg === 'all' || r.reg === state.reg) && (state.crop === 'all' || r.crop === state.crop)).flatMap(r => r.bars.filter(b => state.on.has(b[0])).map(([k, a, b2, t, tt]) => [r.reg, r.crop, r.ss, t, dd(a), dd(b2 - 1), tt || '']))];
   const today = new Date(), doy = (today - new Date(today.getFullYear(), 0, 0)) / 864e5;
   const draw = () => {
     const rs = rows.filter(r => !r.noDoc && (state.reg === 'all' || r.reg === state.reg) && (state.crop === 'all' || r.crop === state.crop));
@@ -428,6 +440,7 @@ function chart62() {
   const W = X.wb_cmo?.series || {}, c = mk({id: 'pb-all-62', q: 'Giá hiện tại cao hay thấp so với các giai đoạn lịch sử?', span: 12, src: SRC.wb, noTable: true, note: 'Mỗi dòng có thang riêng (thấp nhất đến cao nhất trong khoảng chọn). Đổi khoảng để thấy ảnh hưởng của giai đoạn giá đột biến 2021–2022.'});
   let hz = 120;
   const rows = [['Chỉ số giá phân bón', W.fert_index, '2010=100', 0], ['Urê', W.urea, 'USD/tấn', 0], ['DAP', W.dap, 'USD/tấn', 0], ['Kali clorua (MOP)', W.potash, 'USD/tấn', 0]];
+  c.csv = () => { const l = lastKey(W.fert_index); return [['Chỉ tiêu', 'Đơn vị', 'Kỳ', 'Hiện tại', 'Thấp nhất', 'P25', 'Trung vị', 'P75', 'Cao nhất', 'Phân vị hiện tại', 'Khoảng so sánh (tháng)'], ...rows.map(([n, m, u]) => { const ks = months(ymAdd(l, -(Math.min(hz, 203) - 1)), l).filter(k => fin(m[k])), v = ks.map(k => m[k]); return [n, u, mL(l), m[l], Math.min(...v), q(v, .25), q(v, .5), q(v, .75), Math.max(...v), pctRank(v, m[l]), ks.length]; })]; };
   const draw = () => {
     const l = lastKey(W.fert_index); c.body.innerHTML = '<div class="fo-pr"></div>'; const box = c.body.firstChild;
     rows.forEach(([n, m, u]) => { const ks = months(ymAdd(l, -(Math.min(hz, 203) - 1)), l).filter(k => fin(m[k])), v = ks.map(k => m[k]), cur = m[l], mn = Math.min(...v), mx = Math.max(...v), p25 = q(v, .25), p75 = q(v, .75), md = q(v, .5), pos = x => ((x - mn) / ((mx - mn) || 1) * 100).toFixed(2);

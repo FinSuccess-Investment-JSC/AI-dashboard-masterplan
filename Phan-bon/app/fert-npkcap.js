@@ -48,6 +48,7 @@ function build(p, o) {
   const wire = (n, x, ctot) => { n.addEventListener('mousemove', e => { tipEl.innerHTML = tipOf(x, ctot); tipEl.hidden = false; place(e); }); n.addEventListener('mouseleave', () => { tipEl.hidden = true; }); };
   const axis = `<div class="nc-axis"><span></span><div class="nc-ax"><svg class="chart" width="100%" height="14" role="img" aria-label="Trục công suất, nghìn tấn mỗi năm">${ticks.map(v => `<text x="${v / top * 100}%" y="11" text-anchor="middle">${v}</text>`).join('')}</svg></div><span></span><span></span></div>`;
   const grid = `<div class="nc-grid">${ticks.map(v => `<i style="left:${v / top * 100}%"></i>`).join('')}</div>`;
+  c.el.fsCsv = () => [['Doanh nghiệp', 'Nhà máy', 'Chủ sở hữu', 'Địa điểm', 'Công suất thiết kế NPK (nghìn tấn/năm)', '% tập dữ liệu', 'Kỳ số liệu', 'Ghi chú', 'Nguồn'], ...cos.flatMap(co2 => co2.items.map(x => [x.tk, x.name, x.owner || '', x.loc, x.cap, x.cap / total * 100, x.period, x.note, x.src || ''])), ...missing.map(x => [x.tk, x.name, '', x.loc || '', null, null, '', 'Chưa công bố công suất' + (x.note ? ' · ' + x.note : ''), ''])];
   function draw() {
     const items = mode === 'co' ? cos : flat; chart.dataset.m = mode;
     chart.innerHTML = `<div class="nc-head"><span></span><span></span><span>Tổng</span><span>% tập dữ liệu</span></div>` + items.map((it, r) => {

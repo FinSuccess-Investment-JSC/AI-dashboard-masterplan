@@ -52,6 +52,7 @@ function tceChart(hostId,group){if(!tce||!$(hostId))return;
   if(c){const xs=[a,b,c].filter(Boolean).map(X),right=X(c)>=Math.max(...xs);s+=`<circle cx="${X(c)}" cy="${cy}" r="6" fill="${C.navy}"/><text x="${right?X(c)+10:Math.min(...xs)-10}" text-anchor="${right?'start':'end'}" y="${cy+4}" fill="${C.navy}" font-weight="600">${lab(c)}</text>`}});
  host.innerHTML=s+'</svg>';
  };
+ host.fsCsv=()=>[['Nhóm','Tuyến','Mô tả',...dates.map(dmy)],...rows.map(r=>[r.group,r.code,r.name,...r.v])];  // nút CSV chung (assets/share-image.js)
  draw();let lastW=host.clientWidth;if(window.ResizeObserver)new ResizeObserver(()=>{const w=host.clientWidth;if(w&&Math.abs(w-lastW)>8){lastW=w;draw()}}).observe(host);
  src(host,[[tce.source,tce.url]],dmy(dates[2]),'Mỗi mốc là thứ Sáu của bản Affinity Tanker Weekly; vạch nối hai tuần gần nhất (xanh tăng, đỏ giảm). Spot Vịnh (TD3C, TC5, TC17) rất cao vì ít tàu chịu vào; tàu VN chủ yếu nhận TC nên hưởng một phần.'+(tce.missing?' '+tce.missing:''));
 }
