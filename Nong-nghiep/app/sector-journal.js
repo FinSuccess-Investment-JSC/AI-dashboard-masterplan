@@ -353,7 +353,7 @@
   // Mở khóa bằng mật khẩu analyst như Stock dashboard: token GitLab được mã hóa bằng mật khẩu (PBKDF2 + AES-GCM).
   // assets/analyst-vault-sector.json (nếu có, tạo bằng scripts/make_sector_vault.py) được thử trước, sau đó
   // assets/analyst-vault.json (bản sao vault của Stock, cùng mật khẩu). Token giải mã phải ghi được repo dashboard ngành.
-  var NEED = 'Key sau mật khẩu analyst chưa có quyền ghi repo dashboard ngành (finsuccess/AI-dashboard-masterplan). Nhờ IT chạy scripts/make_sector_vault.py với token Developer của repo này.';
+  var NEED = 'Key sau mật khẩu analyst chưa có quyền ghi repo dashboard ngành (finsuccess/AI-dashboard-masterplan). Cần chạy scripts/make_sector_vault.py --tao-token trong repo ngành (một lần).';
   function dropToken() { try { localStorage.removeItem(TKEY); } catch (e) {} }
   var vaults = null;
   function getVaults() {
@@ -372,7 +372,7 @@
   function canWrite(t) {
     return fetch(API, { headers: { 'PRIVATE-TOKEN': t } }).then(function (r) { return r.ok ? r.json().then(function (p) {
       var pa = p.permissions || {}, lv = Math.max((pa.project_access || {}).access_level || 0, (pa.group_access || {}).access_level || 0);
-      return lv && lv < 30 ? 'ro' : 'ok';
+      return lv && lv < 40 ? 'ro' : 'ok';
     }) : r.status === 401 || r.status === 403 || r.status === 404 ? 'no' : 'net'; }, function () { return 'net'; });
   }
   // Thử lần lượt các vault: vault nào giải mã được và ghi được repo thì dùng. Trả về '' khi xong, hoặc câu báo lỗi.

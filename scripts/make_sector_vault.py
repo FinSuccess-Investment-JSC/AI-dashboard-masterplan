@@ -2,10 +2,12 @@
 """Tạo assets/analyst-vault-sector.json: token GitLab mã hóa bằng mật khẩu analyst cho Nhật ký dashboard ngành.
 
 Mặc định trang ngành dùng assets/analyst-vault.json (chép từ Stock dashboard, cùng mật khẩu). Chỉ cần chạy script này khi
-key sau mật khẩu đó không ghi được repo finsuccess/AI-dashboard-masterplan. Token và mật khẩu nhập trong terminal,
-không in ra, không lưu dạng rõ. Cùng định dạng với vault của Stock (PBKDF2-SHA256 600000 vòng + AES-GCM).
+key sau mật khẩu đó không ghi được repo finsuccess/AI-dashboard-masterplan (key Stock chỉ cấp cho repo Stock).
+  python3 scripts/make_sector_vault.py --tao-token   # tạo project access token Maintainer (api, 1 năm) bằng glab đang đăng nhập
+  python3 scripts/make_sector_vault.py               # dán token có sẵn
+Rồi nhập mật khẩu analyst (giống Stock); script mã hóa, commit và push. Token không in ra, không lưu dạng rõ. Cùng định dạng với vault của Stock (PBKDF2-SHA256 600000 vòng + AES-GCM).
 """
-import base64, datetime, getpass, json, os, urllib.request
+import base64, datetime, getpass, json, os, subprocess, sys, urllib.request
 from pathlib import Path
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -17,13 +19,23 @@ ITER = 600000
 
 
 def main():
-    token = getpass.getpass('Token GitLab (quyền api, Developer+ trên AI-dashboard-masterplan): ').strip()
+    if '--tao-token' in sys.argv:
+        exp = (datetime.date.today() + datetime.timedelta(days=364)).isoformat()
+        r = subprocess.run(['glab', 'api', '-X', 'POST', 'projects/finsuccess%2FAI-dashboard-masterplan/access_tokens',
+                            '-f', 'name=nhat-ky-nganh-analyst', '-f', 'access_level=40', '-f', 'scopes[]=api', '-f', 'expires_at=' + exp],
+                           capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit('Không tạo được token (cần quyền Maintainer/Owner và glab đã đăng nhập gitlab.fisc.vn).')
+        token = json.loads(r.stdout)['token']
+        print('Đã tạo token "nhat-ky-nganh-analyst" (Maintainer, api), hết hạn', exp)
+    else:
+        token = getpass.getpass('Token GitLab (quyền api, Maintainer trên AI-dashboard-masterplan): ').strip()
     req = urllib.request.Request(API, headers={'PRIVATE-TOKEN': token})
     p = json.load(urllib.request.urlopen(req, timeout=20))
     perm = p.get('permissions') or {}
     lv = max((perm.get('project_access') or {}).get('access_level') or 0, (perm.get('group_access') or {}).get('access_level') or 0)
-    if lv and lv < 30:
-        raise SystemExit('Token chỉ có quyền đọc repo, cần Developer trở lên.')
+    if lv and lv < 40:
+        raise SystemExit('Token chưa đủ quyền: nhánh main chỉ cho Maintainer ghi.')
     pw = getpass.getpass('Mật khẩu analyst: ')
     if pw != getpass.getpass('Nhập lại mật khẩu: '):
         raise SystemExit('Hai lần nhập mật khẩu khác nhau.')
@@ -33,7 +45,13 @@ def main():
     b = lambda x: base64.b64encode(x).decode()
     OUT.write_text(json.dumps({'v': 1, 'kdf': 'PBKDF2-SHA256', 'iter': ITER, 'salt': b(salt), 'iv': b(iv), 'ct': b(ct),
                                'updated': datetime.datetime.utcnow().isoformat(timespec='milliseconds') + 'Z'}, indent=1) + '\n')
-    print('Đã ghi', OUT.relative_to(OUT.parents[1]), '— commit và push để trang dùng.')
+    root = OUT.parents[1]
+    git = lambda *a: subprocess.run(['git', *a], cwd=root, check=True)
+    git('pull', '-q', '--rebase', 'origin', 'main')
+    git('add', str(OUT.relative_to(root)))
+    git('commit', '-qm', 'Nhật ký ngành: vault mật khẩu analyst riêng cho repo ngành')
+    git('push', '-q', 'origin', 'HEAD:main')
+    print('Xong. Trang ngành nhận mật khẩu analyst sau khoảng 5 phút (pipeline pages).')
 
 
 if __name__ == '__main__':
