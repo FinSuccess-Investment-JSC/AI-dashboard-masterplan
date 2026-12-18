@@ -31,8 +31,8 @@ def main():
         old = subprocess.run(['glab', 'api', '--hostname', 'gitlab.fisc.vn', 'projects/finsuccess%2FAI-dashboard-masterplan/access_tokens'], capture_output=True, text=True)
         for t in (json.loads(old.stdout) if old.returncode == 0 else []):
             if t.get('name') == 'nhat-ky-nganh-analyst' and t.get('active') and t.get('id') != new.get('id'):
-                subprocess.run(['glab', 'api', '--hostname', 'gitlab.fisc.vn', '-X', 'DELETE', 'projects/finsuccess%2FAI-dashboard-masterplan/access_tokens/%d' % t['id']], capture_output=True)
-                print('Thu hồi token thừa của lần chạy trước (id %d)' % t['id'])
+                subprocess.run(['glab', 'api', '--hostname', 'gitlab.fisc.vn', '-X', 'DELETE', 'projects/finsuccess%2FAI-dashboard-masterplan/access_tokens/' + str(t['id'])], capture_output=True)
+                print('Thu hồi token thừa của lần chạy trước (id ' + str(t['id']) + ')')
         print('Đã tạo token "nhat-ky-nganh-analyst" (Maintainer, api), hết hạn', exp)
     else:
         token = getpass.getpass('Token GitLab (quyền api, Maintainer trên AI-dashboard-masterplan): ').strip()
@@ -56,9 +56,9 @@ def main():
                                'updated': datetime.datetime.utcnow().isoformat(timespec='milliseconds') + 'Z'}, indent=1) + '\n')
     root = OUT.parents[1]
     git = lambda *a: subprocess.run(['git', *a], cwd=root, check=True)
-    git('pull', '-q', '--rebase', 'origin', 'main')
     git('add', str(OUT.relative_to(root)))
-    git('commit', '-qm', 'Nhật ký ngành: vault mật khẩu analyst riêng cho repo ngành')
+    git('commit', '-qm', 'Nhật ký ngành: vault mật khẩu analyst riêng cho repo ngành', '--', str(OUT.relative_to(root)))
+    git('pull', '-q', '--rebase', '--autostash', 'origin', 'main')
     git('push', '-q', 'origin', 'HEAD:main')
     print('Xong. Trang ngành nhận mật khẩu analyst sau khoảng 5 phút (pipeline pages).')
 
