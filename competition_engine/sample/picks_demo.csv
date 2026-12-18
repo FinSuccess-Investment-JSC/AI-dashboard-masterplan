@@ -1,0 +1,14 @@
+member_id,member_name,ticker,exchange,submission_date,submission_timestamp,official_entry_price,entry_price_source,thesis,external_pick_id
+M001,Thành viên A (DEMO),AAA,HOSE,2030-07-01,,,,"DEMO: cơ bản, vào phiên kế tiếp 02/07",DEMO-001
+M002,Thành viên B (DEMO),AAA,HOSE,2030-07-15,,,,"DEMO: cùng mã AAA với DEMO-001 nhưng người khác, ngày khác",DEMO-002
+M002,Thành viên B (DEMO),BBB,HNX,2030-07-03,,,,"DEMO: cơ bản, sàn HNX",DEMO-003
+M003,Thành viên C (DEMO),CCC,HOSE,2030-07-20,,,,DEMO: ngày chọn là thứ Bảy,DEMO-004
+M003,Thành viên C (DEMO),DDD,HOSE,2030-08-05,,,,DEMO: có chia tách 2:1 ngày 20/08,DEMO-005
+M004,Thành viên D (DEMO),EEE,HOSE,2030-07-10,,,,DEMO: có cổ tức tiền mặt 500đ ngày 14/08,DEMO-006
+M004,Thành viên D (DEMO),FFF,UPCOM,2030-07-25,,,,DEMO: có quyền mua (rights) ngày 28/08 => rà soát,DEMO-007
+M005,Thành viên E (DEMO),GGG,HNX,2030-07-05,,,,DEMO: mã bị tạm ngừng giao dịch từ 10/09,DEMO-008
+M005,Thành viên E (DEMO),HHH,HOSE,2030-08-09,,,,DEMO: thiếu giá vào (nguồn thiếu 09-14/08),DEMO-009
+M001,Thành viên A (DEMO),CCC,HOSE,2030-10-02,,,,DEMO: nộp sau ngày kết thúc kỳ => không đủ điều kiện,DEMO-010
+M002,Thành viên B (DEMO),BBB,HNX,2030-09-30,,,,DEMO: chọn đúng ngày cuối kỳ (phụ thuộc entry_policy),DEMO-011
+M003,Thành viên C (DEMO),III,HOSE,2030-09-02,,,,DEMO: ngày chọn là ngày nghỉ lễ,DEMO-012
+M005,Thành viên E (DEMO),III,HOSE,2030-07-01,,,,DEMO: đồng hạng với DEMO-001 (cùng +15%),DEMO-013

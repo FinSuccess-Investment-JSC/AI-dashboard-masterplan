@@ -1,0 +1,4821 @@
+{
+ "schema": 1,
+ "demo": true,
+ "competition": {
+  "id": "demo-final",
+  "name": "Cuộc thi chọn cổ phiếu DEMO 2030 (đã chốt)",
+  "year": 2030,
+  "status": "FINALIZED",
+  "start_date": "2030-07-01",
+  "end_date": "2030-09-30",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "benchmark_id": "DEMOINDEX"
+ },
+ "rules": {
+  "version": "v1",
+  "hash": "39a63af6fd16877ebdd60acc6268a5a7153a8ef7db1dd0afa2e6dfb51d3942d2",
+  "status": "APPROVED",
+  "entry_policy": "NEXT_SESSION_CLOSE",
+  "return_basis": "PRICE_RETURN",
+  "benchmark_basis": "PRICE",
+  "ranking_metric": "RAW_RETURN",
+  "member_aggregation": "EQUAL_WEIGHT_PER_PICK",
+  "tie_policy": "DENSE_RANK",
+  "official_precision": 4,
+  "max_stale_sessions": 0,
+  "cash_dividend_policy": "CASH_HELD"
+ },
+ "run": {
+  "run_id": "RUN-58afcb62d1a2",
+  "requested_as_of": "2030-09-30",
+  "effective_as_of": "2030-09-30",
+  "price_session": "2030-09-30",
+  "end_session": "2030-09-30",
+  "data_revision": "708fc3e8d088eb60",
+  "engine_version": "0.1.0",
+  "generated_at": "2030-10-03T00:00:00Z",
+  "is_official": true,
+  "snapshot_id": "SNAP-5f7880761a53",
+  "manifest_hash": "c5324c3175a499f86c8db22ec0218b568e58e31348e5c19fc2c98f75a5c9e1a2"
+ },
+ "summary": {
+  "coverage": 0.7272727272727273,
+  "excluded": 0,
+  "ineligible": 2,
+  "mean_return": 0.08065867003367003,
+  "median_return": 0.09,
+  "members": 5,
+  "pct_beating_benchmark": 0.625,
+  "pending": 1,
+  "picks": 13,
+  "review_required": 2,
+  "stale_provisional": 0,
+  "valid": 8
+ },
+ "picks": [
+  {
+   "pick_id": "PK-fe1813bf6c37",
+   "rank": 1,
+   "metric_value": 0.155,
+   "member_id": "M003",
+   "member_name": "Thành viên C (DEMO)",
+   "ticker": "DDD",
+   "exchange": "HOSE",
+   "submission_date": "2030-08-05",
+   "entry_session": "2030-08-06",
+   "entry_price": 40000.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "NEXT_SESSION_CLOSE: ngày đề xuất 05/08/2030 là phiên giao dịch -> dùng close phiên kế tiếp.",
+   "valuation_session": "2030-09-30",
+   "price_session": "2030-09-30",
+   "end_price": 23100.0,
+   "holding_sessions": 38,
+   "holding_days": 55,
+   "stock_return": 0.155,
+   "benchmark_return": 0.06280193236714976,
+   "excess_pp": 9.219806763285025,
+   "relative_return": 0.08675,
+   "max_drawdown": -0.006741573033707865,
+   "volatility": 0.006144387432399592,
+   "status": "VALID",
+   "entry_status": "RESOLVED",
+   "official": true,
+   "thesis": "DEMO: có chia tách 2:1 ngày 20/08",
+   "flags": [
+    {
+     "code": "CORPORATE_ACTION_APPLIED",
+     "message": "STOCK_SPLIT ex 20/08/2030 được tính trong sổ corporate action.",
+     "severity": "info"
+    }
+   ],
+   "unavailable": {},
+   "corporate_actions": [
+    {
+     "type": "STOCK_SPLIT",
+     "ex_date": "2030-08-20",
+     "terms": {
+      "ratio": "2:1",
+      "share_multiplier": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "pick_id": "PK-213f1ad3c2ee",
+   "rank": 2,
+   "metric_value": 0.15,
+   "member_id": "M001",
+   "member_name": "Thành viên A (DEMO)",
+   "ticker": "AAA",
+   "exchange": "HOSE",
+   "submission_date": "2030-07-01",
+   "entry_session": "2030-07-02",
+   "entry_price": 50000.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "NEXT_SESSION_CLOSE: ngày đề xuất 01/07/2030 là phiên giao dịch -> dùng close phiên kế tiếp.",
+   "valuation_session": "2030-09-30",
+   "price_session": "2030-09-30",
+   "end_price": 57500.0,
+   "holding_sessions": 63,
+   "holding_days": 90,
+   "stock_return": 0.15,
+   "benchmark_return": 0.1,
+   "excess_pp": 5.0,
+   "relative_return": 0.045454545454545456,
+   "max_drawdown": -0.008787346221441126,
+   "volatility": 0.005509127096853854,
+   "status": "VALID",
+   "entry_status": "RESOLVED",
+   "official": true,
+   "thesis": "DEMO: cơ bản, vào phiên kế tiếp 02/07",
+   "flags": [],
+   "unavailable": {},
+   "corporate_actions": []
+  },
+  {
+   "pick_id": "PK-3f0baf19c652",
+   "rank": 2,
+   "metric_value": 0.15,
+   "member_id": "M005",
+   "member_name": "Thành viên E (DEMO)",
+   "ticker": "III",
+   "exchange": "HOSE",
+   "submission_date": "2030-07-01",
+   "entry_session": "2030-07-02",
+   "entry_price": 20000.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "NEXT_SESSION_CLOSE: ngày đề xuất 01/07/2030 là phiên giao dịch -> dùng close phiên kế tiếp.",
+   "valuation_session": "2030-09-30",
+   "price_session": "2030-09-30",
+   "end_price": 23000.0,
+   "holding_sessions": 63,
+   "holding_days": 90,
+   "stock_return": 0.15,
+   "benchmark_return": 0.1,
+   "excess_pp": 5.0,
+   "relative_return": 0.045454545454545456,
+   "max_drawdown": -0.006928406466512702,
+   "volatility": 0.004089310468802909,
+   "status": "VALID",
+   "entry_status": "RESOLVED",
+   "official": true,
+   "thesis": "DEMO: đồng hạng với DEMO-001 (cùng +15%)",
+   "flags": [],
+   "unavailable": {},
+   "corporate_actions": []
+  },
+  {
+   "pick_id": "PK-10e71a352c06",
+   "rank": 3,
+   "metric_value": 0.1,
+   "member_id": "M004",
+   "member_name": "Thành viên D (DEMO)",
+   "ticker": "EEE",
+   "exchange": "HOSE",
+   "submission_date": "2030-07-10",
+   "entry_session": "2030-07-11",
+   "entry_price": 30000.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "NEXT_SESSION_CLOSE: ngày đề xuất 10/07/2030 là phiên giao dịch -> dùng close phiên kế tiếp.",
+   "valuation_session": "2030-09-30",
+   "price_session": "2030-09-30",
+   "end_price": 33000.0,
+   "holding_sessions": 56,
+   "holding_days": 81,
+   "stock_return": 0.1,
+   "benchmark_return": 0.0784313725490196,
+   "excess_pp": 2.156862745098039,
+   "relative_return": 0.02,
+   "max_drawdown": -0.015873015873015872,
+   "volatility": 0.005263678716247936,
+   "status": "VALID",
+   "entry_status": "RESOLVED",
+   "official": true,
+   "thesis": "DEMO: có cổ tức tiền mặt 500đ ngày 14/08",
+   "flags": [
+    {
+     "code": "CORPORATE_ACTION_APPLIED",
+     "message": "CASH_DIVIDEND ex 14/08/2030 được tính trong sổ corporate action.",
+     "severity": "info"
+    }
+   ],
+   "unavailable": {},
+   "corporate_actions": [
+    {
+     "type": "CASH_DIVIDEND",
+     "ex_date": "2030-08-14",
+     "terms": {
+      "cash_per_share": 500.0
+     }
+    }
+   ]
+  },
+  {
+   "pick_id": "PK-a68372c7b0b6",
+   "rank": 4,
+   "metric_value": 0.08,
+   "member_id": "M002",
+   "member_name": "Thành viên B (DEMO)",
+   "ticker": "BBB",
+   "exchange": "HNX",
+   "submission_date": "2030-07-03",
+   "entry_session": "2030-07-04",
+   "entry_price": 10000.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "NEXT_SESSION_CLOSE: ngày đề xuất 03/07/2030 là phiên giao dịch -> dùng close phiên kế tiếp.",
+   "valuation_session": "2030-09-30",
+   "price_session": "2030-09-30",
+   "end_price": 10800.0,
+   "holding_sessions": 61,
+   "holding_days": 88,
+   "stock_return": 0.08,
+   "benchmark_return": 0.0891089108910891,
+   "excess_pp": -0.9108910891089109,
+   "relative_return": -0.008363636363636363,
+   "max_drawdown": -0.00975609756097561,
+   "volatility": 0.005078420474864773,
+   "status": "VALID",
+   "entry_status": "RESOLVED",
+   "official": true,
+   "thesis": "DEMO: cơ bản, sàn HNX",
+   "flags": [],
+   "unavailable": {},
+   "corporate_actions": []
+  },
+  {
+   "pick_id": "PK-d80e8b9f4603",
+   "rank": 5,
+   "metric_value": 0.0648,
+   "member_id": "M002",
+   "member_name": "Thành viên B (DEMO)",
+   "ticker": "AAA",
+   "exchange": "HOSE",
+   "submission_date": "2030-07-15",
+   "entry_session": "2030-07-16",
+   "entry_price": 54000.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "NEXT_SESSION_CLOSE: ngày đề xuất 15/07/2030 là phiên giao dịch -> dùng close phiên kế tiếp.",
+   "valuation_session": "2030-09-30",
+   "price_session": "2030-09-30",
+   "end_price": 57500.0,
+   "holding_sessions": 53,
+   "holding_days": 76,
+   "stock_return": 0.06481481481481481,
+   "benchmark_return": 0.07317073170731707,
+   "excess_pp": -0.8355916892502259,
+   "relative_return": -0.007786195286195286,
+   "max_drawdown": -0.008787346221441126,
+   "volatility": 0.005092480245618903,
+   "status": "VALID",
+   "entry_status": "RESOLVED",
+   "official": true,
+   "thesis": "DEMO: cùng mã AAA với DEMO-001 nhưng người khác, ngày khác",
+   "flags": [],
+   "unavailable": {},
+   "corporate_actions": []
+  },
+  {
+   "pick_id": "PK-9b85b4462133",
+   "rank": 6,
+   "metric_value": 0.0455,
+   "member_id": "M003",
+   "member_name": "Thành viên C (DEMO)",
+   "ticker": "III",
+   "exchange": "HOSE",
+   "submission_date": "2030-09-02",
+   "entry_session": "2030-09-03",
+   "entry_price": 22000.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "Ngày đề xuất 02/09/2030 không phải phiên giao dịch -> dùng phiên đầu tiên sau đó (NEXT_SESSION_CLOSE).",
+   "valuation_session": "2030-09-30",
+   "price_session": "2030-09-30",
+   "end_price": 23000.0,
+   "holding_sessions": 19,
+   "holding_days": 27,
+   "stock_return": 0.045454545454545456,
+   "benchmark_return": 0.03773584905660377,
+   "excess_pp": 0.7718696397941681,
+   "relative_return": 0.00743801652892562,
+   "max_drawdown": -0.00663716814159292,
+   "volatility": 0.004425597808048488,
+   "status": "VALID",
+   "entry_status": "RESOLVED",
+   "official": true,
+   "thesis": "DEMO: ngày chọn là ngày nghỉ lễ",
+   "flags": [],
+   "unavailable": {},
+   "corporate_actions": []
+  },
+  {
+   "pick_id": "PK-08df7d1676d8",
+   "rank": 7,
+   "metric_value": -0.1,
+   "member_id": "M003",
+   "member_name": "Thành viên C (DEMO)",
+   "ticker": "CCC",
+   "exchange": "HOSE",
+   "submission_date": "2030-07-20",
+   "entry_session": "2030-07-22",
+   "entry_price": 25000.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "Ngày đề xuất 20/07/2030 không phải phiên giao dịch -> dùng phiên đầu tiên sau đó (NEXT_SESSION_CLOSE).",
+   "valuation_session": "2030-09-30",
+   "price_session": "2030-09-30",
+   "end_price": 22500.0,
+   "holding_sessions": 49,
+   "holding_days": 70,
+   "stock_return": -0.1,
+   "benchmark_return": 0.06796116504854369,
+   "excess_pp": -16.796116504854368,
+   "relative_return": -0.1572727272727273,
+   "max_drawdown": -0.10179640718562874,
+   "volatility": 0.003913206925924229,
+   "status": "VALID",
+   "entry_status": "RESOLVED",
+   "official": true,
+   "thesis": "DEMO: ngày chọn là thứ Bảy",
+   "flags": [],
+   "unavailable": {},
+   "corporate_actions": []
+  },
+  {
+   "pick_id": "PK-5ee2bd798666",
+   "rank": null,
+   "metric_value": null,
+   "member_id": "M002",
+   "member_name": "Thành viên B (DEMO)",
+   "ticker": "BBB",
+   "exchange": "HNX",
+   "submission_date": "2030-09-30",
+   "entry_session": "2030-10-01",
+   "entry_price": null,
+   "entry_price_source": "",
+   "entry_reason": "NEXT_SESSION_CLOSE: ngày đề xuất 30/09/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Phiên vào 01/10/2030 sau ngày kết thúc 30/09/2030.",
+   "valuation_session": "2030-09-30",
+   "price_session": null,
+   "end_price": null,
+   "holding_sessions": null,
+   "holding_days": null,
+   "stock_return": null,
+   "benchmark_return": null,
+   "excess_pp": null,
+   "relative_return": null,
+   "max_drawdown": null,
+   "volatility": null,
+   "status": "INELIGIBLE",
+   "entry_status": "INELIGIBLE",
+   "official": false,
+   "thesis": "DEMO: chọn đúng ngày cuối kỳ (phụ thuộc entry_policy)",
+   "flags": [
+    {
+     "code": "ENTRY_AFTER_END",
+     "message": "Phiên vào 01/10/2030 sau ngày kết thúc 30/09/2030.",
+     "severity": "error"
+    }
+   ],
+   "unavailable": {
+    "benchmark_return": "NEXT_SESSION_CLOSE: ngày đề xuất 30/09/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Phiên vào 01/10/2030 sau ngày kết thúc 30/09/2030.",
+    "excess_pp": "NEXT_SESSION_CLOSE: ngày đề xuất 30/09/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Phiên vào 01/10/2030 sau ngày kết thúc 30/09/2030.",
+    "max_drawdown": "NEXT_SESSION_CLOSE: ngày đề xuất 30/09/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Phiên vào 01/10/2030 sau ngày kết thúc 30/09/2030.",
+    "metric_value": "NEXT_SESSION_CLOSE: ngày đề xuất 30/09/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Phiên vào 01/10/2030 sau ngày kết thúc 30/09/2030.",
+    "relative_return": "NEXT_SESSION_CLOSE: ngày đề xuất 30/09/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Phiên vào 01/10/2030 sau ngày kết thúc 30/09/2030.",
+    "stock_return": "NEXT_SESSION_CLOSE: ngày đề xuất 30/09/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Phiên vào 01/10/2030 sau ngày kết thúc 30/09/2030.",
+    "volatility": "NEXT_SESSION_CLOSE: ngày đề xuất 30/09/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Phiên vào 01/10/2030 sau ngày kết thúc 30/09/2030."
+   },
+   "corporate_actions": []
+  },
+  {
+   "pick_id": "PK-502590aa648e",
+   "rank": null,
+   "metric_value": null,
+   "member_id": "M001",
+   "member_name": "Thành viên A (DEMO)",
+   "ticker": "CCC",
+   "exchange": "HOSE",
+   "submission_date": "2030-10-02",
+   "entry_session": null,
+   "entry_price": null,
+   "entry_price_source": "",
+   "entry_reason": "",
+   "valuation_session": null,
+   "price_session": null,
+   "end_price": null,
+   "holding_sessions": null,
+   "holding_days": null,
+   "stock_return": null,
+   "benchmark_return": null,
+   "excess_pp": null,
+   "relative_return": null,
+   "max_drawdown": null,
+   "volatility": null,
+   "status": "INELIGIBLE",
+   "entry_status": "INELIGIBLE",
+   "official": false,
+   "thesis": "DEMO: nộp sau ngày kết thúc kỳ => không đủ điều kiện",
+   "flags": [
+    {
+     "code": "SUBMITTED_AFTER_DEADLINE",
+     "message": "Ngày đề xuất 02/10/2030 sau hạn nộp 30/09/2030.",
+     "severity": "error"
+    }
+   ],
+   "unavailable": {
+    "benchmark_return": "Ngày đề xuất 02/10/2030 sau hạn nộp 30/09/2030.",
+    "excess_pp": "Ngày đề xuất 02/10/2030 sau hạn nộp 30/09/2030.",
+    "max_drawdown": "Ngày đề xuất 02/10/2030 sau hạn nộp 30/09/2030.",
+    "metric_value": "Ngày đề xuất 02/10/2030 sau hạn nộp 30/09/2030.",
+    "relative_return": "Ngày đề xuất 02/10/2030 sau hạn nộp 30/09/2030.",
+    "stock_return": "Ngày đề xuất 02/10/2030 sau hạn nộp 30/09/2030.",
+    "volatility": "Ngày đề xuất 02/10/2030 sau hạn nộp 30/09/2030."
+   },
+   "corporate_actions": []
+  },
+  {
+   "pick_id": "PK-550fd935ac7f",
+   "rank": null,
+   "metric_value": null,
+   "member_id": "M004",
+   "member_name": "Thành viên D (DEMO)",
+   "ticker": "FFF",
+   "exchange": "UPCOM",
+   "submission_date": "2030-07-25",
+   "entry_session": "2030-07-26",
+   "entry_price": 15000.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "NEXT_SESSION_CLOSE: ngày đề xuất 25/07/2030 là phiên giao dịch -> dùng close phiên kế tiếp.",
+   "valuation_session": "2030-09-30",
+   "price_session": "2030-09-30",
+   "end_price": null,
+   "holding_sessions": null,
+   "holding_days": null,
+   "stock_return": null,
+   "benchmark_return": null,
+   "excess_pp": null,
+   "relative_return": null,
+   "max_drawdown": null,
+   "volatility": null,
+   "status": "REVIEW_REQUIRED",
+   "entry_status": "RESOLVED",
+   "official": false,
+   "thesis": "DEMO: có quyền mua (rights) ngày 28/08 => rà soát",
+   "flags": [
+    {
+     "code": "RIGHTS_UNVERIFIED",
+     "message": "RIGHTS ex 28/08/2030: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
+     "severity": "error"
+    }
+   ],
+   "unavailable": {
+    "benchmark_return": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 28/08/2030: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
+    "excess_pp": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 28/08/2030: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
+    "max_drawdown": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 28/08/2030: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
+    "metric_value": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 28/08/2030: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
+    "relative_return": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 28/08/2030: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
+    "stock_return": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 28/08/2030: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
+    "volatility": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 28/08/2030: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán."
+   },
+   "corporate_actions": [
+    {
+     "type": "RIGHTS",
+     "ex_date": "2030-08-28",
+     "terms": {
+      "ratio": "5:1",
+      "subscription_price": "10000"
+     }
+    }
+   ]
+  },
+  {
+   "pick_id": "PK-55cae441748f",
+   "rank": null,
+   "metric_value": null,
+   "member_id": "M005",
+   "member_name": "Thành viên E (DEMO)",
+   "ticker": "GGG",
+   "exchange": "HNX",
+   "submission_date": "2030-07-05",
+   "entry_session": "2030-07-08",
+   "entry_price": 12000.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "NEXT_SESSION_CLOSE: ngày đề xuất 05/07/2030 là phiên giao dịch -> dùng close phiên kế tiếp.",
+   "valuation_session": "2030-09-30",
+   "price_session": null,
+   "end_price": null,
+   "holding_sessions": null,
+   "holding_days": null,
+   "stock_return": null,
+   "benchmark_return": null,
+   "excess_pp": null,
+   "relative_return": null,
+   "max_drawdown": null,
+   "volatility": null,
+   "status": "REVIEW_REQUIRED",
+   "entry_status": "RESOLVED",
+   "official": false,
+   "thesis": "DEMO: mã bị tạm ngừng giao dịch từ 10/09",
+   "flags": [
+    {
+     "code": "STALE_EXCEEDED",
+     "message": "Giá cuối cùng ngày 09/09/2030, 15 phiên stale (tạm ngừng giao dịch) vượt ngưỡng 0; không dùng giá cũ, không dùng giá sau mốc as-of.",
+     "severity": "error"
+    }
+   ],
+   "unavailable": {
+    "benchmark_return": "Giá cuối cùng ngày 09/09/2030, 15 phiên stale (tạm ngừng giao dịch) vượt ngưỡng 0; không dùng giá cũ, không dùng giá sau mốc as-of.",
+    "excess_pp": "Giá cuối cùng ngày 09/09/2030, 15 phiên stale (tạm ngừng giao dịch) vượt ngưỡng 0; không dùng giá cũ, không dùng giá sau mốc as-of.",
+    "max_drawdown": "Giá cuối cùng ngày 09/09/2030, 15 phiên stale (tạm ngừng giao dịch) vượt ngưỡng 0; không dùng giá cũ, không dùng giá sau mốc as-of.",
+    "metric_value": "Giá cuối cùng ngày 09/09/2030, 15 phiên stale (tạm ngừng giao dịch) vượt ngưỡng 0; không dùng giá cũ, không dùng giá sau mốc as-of.",
+    "relative_return": "Giá cuối cùng ngày 09/09/2030, 15 phiên stale (tạm ngừng giao dịch) vượt ngưỡng 0; không dùng giá cũ, không dùng giá sau mốc as-of.",
+    "stock_return": "Giá cuối cùng ngày 09/09/2030, 15 phiên stale (tạm ngừng giao dịch) vượt ngưỡng 0; không dùng giá cũ, không dùng giá sau mốc as-of.",
+    "volatility": "Giá cuối cùng ngày 09/09/2030, 15 phiên stale (tạm ngừng giao dịch) vượt ngưỡng 0; không dùng giá cũ, không dùng giá sau mốc as-of."
+   },
+   "corporate_actions": []
+  },
+  {
+   "pick_id": "PK-41050e3525e1",
+   "rank": null,
+   "metric_value": null,
+   "member_id": "M005",
+   "member_name": "Thành viên E (DEMO)",
+   "ticker": "HHH",
+   "exchange": "HOSE",
+   "submission_date": "2030-08-09",
+   "entry_session": "2030-08-12",
+   "entry_price": null,
+   "entry_price_source": "",
+   "entry_reason": "NEXT_SESSION_CLOSE: ngày đề xuất 09/08/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Không có giá close phiên vào 12/08/2030 (thiếu dữ liệu giá); không backfill từ ngày trước.",
+   "valuation_session": "2030-09-30",
+   "price_session": null,
+   "end_price": null,
+   "holding_sessions": null,
+   "holding_days": null,
+   "stock_return": null,
+   "benchmark_return": null,
+   "excess_pp": null,
+   "relative_return": null,
+   "max_drawdown": null,
+   "volatility": null,
+   "status": "PENDING",
+   "entry_status": "MISSING_ENTRY",
+   "official": false,
+   "thesis": "DEMO: thiếu giá vào (nguồn thiếu 09-14/08)",
+   "flags": [
+    {
+     "code": "MISSING_ENTRY_PRICE",
+     "message": "Không có giá close phiên vào 12/08/2030 (thiếu dữ liệu giá); không backfill từ ngày trước.",
+     "severity": "warning"
+    }
+   ],
+   "unavailable": {
+    "benchmark_return": "NEXT_SESSION_CLOSE: ngày đề xuất 09/08/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Không có giá close phiên vào 12/08/2030 (thiếu dữ liệu giá); không backfill từ ngày trước.",
+    "excess_pp": "NEXT_SESSION_CLOSE: ngày đề xuất 09/08/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Không có giá close phiên vào 12/08/2030 (thiếu dữ liệu giá); không backfill từ ngày trước.",
+    "max_drawdown": "NEXT_SESSION_CLOSE: ngày đề xuất 09/08/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Không có giá close phiên vào 12/08/2030 (thiếu dữ liệu giá); không backfill từ ngày trước.",
+    "metric_value": "NEXT_SESSION_CLOSE: ngày đề xuất 09/08/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Không có giá close phiên vào 12/08/2030 (thiếu dữ liệu giá); không backfill từ ngày trước.",
+    "relative_return": "NEXT_SESSION_CLOSE: ngày đề xuất 09/08/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Không có giá close phiên vào 12/08/2030 (thiếu dữ liệu giá); không backfill từ ngày trước.",
+    "stock_return": "NEXT_SESSION_CLOSE: ngày đề xuất 09/08/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Không có giá close phiên vào 12/08/2030 (thiếu dữ liệu giá); không backfill từ ngày trước.",
+    "volatility": "NEXT_SESSION_CLOSE: ngày đề xuất 09/08/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Không có giá close phiên vào 12/08/2030 (thiếu dữ liệu giá); không backfill từ ngày trước."
+   },
+   "corporate_actions": []
+  }
+ ],
+ "members": [
+  {
+   "member_id": "M001",
+   "member_name": "Thành viên A (DEMO)",
+   "rank": 1,
+   "metric_value": 0.15,
+   "count_total": 2,
+   "count_valid": 1,
+   "count_pending": 0,
+   "count_excluded": 1,
+   "raw_mean": 0.15,
+   "excess_mean_pp": 5.0,
+   "win_rate_vs_benchmark": 1.0,
+   "best_pick_id": "PK-213f1ad3c2ee",
+   "worst_pick_id": "PK-213f1ad3c2ee",
+   "mean_holding_sessions": 63.0,
+   "status": "OFFICIAL",
+   "flags": [
+    {
+     "code": "MEMBER_PICKS_EXCLUDED",
+     "message": "1 pick bị loại/rút theo luật hoặc admin (xem lý do từng pick).",
+     "severity": "info"
+    }
+   ]
+  },
+  {
+   "member_id": "M002",
+   "member_name": "Thành viên B (DEMO)",
+   "rank": 2,
+   "metric_value": 0.0724,
+   "count_total": 3,
+   "count_valid": 2,
+   "count_pending": 0,
+   "count_excluded": 1,
+   "raw_mean": 0.0724074074074074,
+   "excess_mean_pp": -0.8732413891795684,
+   "win_rate_vs_benchmark": 0.0,
+   "best_pick_id": "PK-a68372c7b0b6",
+   "worst_pick_id": "PK-d80e8b9f4603",
+   "mean_holding_sessions": 57.0,
+   "status": "OFFICIAL",
+   "flags": [
+    {
+     "code": "MEMBER_PICKS_EXCLUDED",
+     "message": "1 pick bị loại/rút theo luật hoặc admin (xem lý do từng pick).",
+     "severity": "info"
+    }
+   ]
+  },
+  {
+   "member_id": "M003",
+   "member_name": "Thành viên C (DEMO)",
+   "rank": 3,
+   "metric_value": 0.0335,
+   "count_total": 3,
+   "count_valid": 3,
+   "count_pending": 0,
+   "count_excluded": 0,
+   "raw_mean": 0.033484848484848485,
+   "excess_mean_pp": -2.2681467005917257,
+   "win_rate_vs_benchmark": 0.6666666666666666,
+   "best_pick_id": "PK-fe1813bf6c37",
+   "worst_pick_id": "PK-08df7d1676d8",
+   "mean_holding_sessions": 35.333333333333336,
+   "status": "OFFICIAL",
+   "flags": []
+  },
+  {
+   "member_id": "M004",
+   "member_name": "Thành viên D (DEMO)",
+   "rank": null,
+   "metric_value": 0.1,
+   "count_total": 2,
+   "count_valid": 1,
+   "count_pending": 0,
+   "count_excluded": 1,
+   "raw_mean": 0.1,
+   "excess_mean_pp": 2.156862745098039,
+   "win_rate_vs_benchmark": 1.0,
+   "best_pick_id": "PK-10e71a352c06",
+   "worst_pick_id": "PK-10e71a352c06",
+   "mean_holding_sessions": 56.0,
+   "status": "PROVISIONAL",
+   "flags": [
+    {
+     "code": "MEMBER_INCOMPLETE",
+     "message": "1/2 pick chưa đủ điều kiện official (pending/stale/cần xem xét); điểm chỉ tính trên pick đã có, không loại pick lỗi để làm đẹp.",
+     "severity": "warning"
+    }
+   ]
+  },
+  {
+   "member_id": "M005",
+   "member_name": "Thành viên E (DEMO)",
+   "rank": null,
+   "metric_value": 0.15,
+   "count_total": 3,
+   "count_valid": 1,
+   "count_pending": 1,
+   "count_excluded": 1,
+   "raw_mean": 0.15,
+   "excess_mean_pp": 5.0,
+   "win_rate_vs_benchmark": 1.0,
+   "best_pick_id": "PK-3f0baf19c652",
+   "worst_pick_id": "PK-3f0baf19c652",
+   "mean_holding_sessions": 63.0,
+   "status": "PROVISIONAL",
+   "flags": [
+    {
+     "code": "MEMBER_INCOMPLETE",
+     "message": "2/3 pick chưa đủ điều kiện official (pending/stale/cần xem xét); điểm chỉ tính trên pick đã có, không loại pick lỗi để làm đẹp.",
+     "severity": "warning"
+    }
+   ]
+  }
+ ],
+ "series": {
+  "PK-08df7d1676d8": [
+   {
+    "d": "2030-07-22",
+    "h": 0,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.0,
+    "excess_pp": 0.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-23",
+    "h": 1,
+    "stock_wealth": 100.2,
+    "benchmark_wealth": 100.41844660194175,
+    "raw_return": 0.002,
+    "excess_pp": -0.21844660194174756,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-24",
+    "h": 2,
+    "stock_wealth": 99.8,
+    "benchmark_wealth": 100.48155339805825,
+    "raw_return": -0.002,
+    "excess_pp": -0.6815533980582524,
+    "drawdown": -0.003992015968063872
+   },
+   {
+    "d": "2030-07-25",
+    "h": 3,
+    "stock_wealth": 99.0,
+    "benchmark_wealth": 100.69611650485437,
+    "raw_return": -0.01,
+    "excess_pp": -1.696116504854369,
+    "drawdown": -0.011976047904191617
+   },
+   {
+    "d": "2030-07-26",
+    "h": 4,
+    "stock_wealth": 99.2,
+    "benchmark_wealth": 100.97087378640776,
+    "raw_return": -0.008,
+    "excess_pp": -1.770873786407767,
+    "drawdown": -0.00998003992015968
+   },
+   {
+    "d": "2030-07-29",
+    "h": 5,
+    "stock_wealth": 98.6,
+    "benchmark_wealth": 100.88446601941747,
+    "raw_return": -0.014,
+    "excess_pp": -2.2844660194174757,
+    "drawdown": -0.015968063872255488
+   },
+   {
+    "d": "2030-07-30",
+    "h": 6,
+    "stock_wealth": 99.2,
+    "benchmark_wealth": 100.68058252427184,
+    "raw_return": -0.008,
+    "excess_pp": -1.4805825242718447,
+    "drawdown": -0.00998003992015968
+   },
+   {
+    "d": "2030-07-31",
+    "h": 7,
+    "stock_wealth": 99.0,
+    "benchmark_wealth": 100.9126213592233,
+    "raw_return": -0.01,
+    "excess_pp": -1.912621359223301,
+    "drawdown": -0.011976047904191617
+   },
+   {
+    "d": "2030-08-01",
+    "h": 8,
+    "stock_wealth": 99.0,
+    "benchmark_wealth": 100.65533980582525,
+    "raw_return": -0.01,
+    "excess_pp": -1.6553398058252426,
+    "drawdown": -0.011976047904191617
+   },
+   {
+    "d": "2030-08-02",
+    "h": 9,
+    "stock_wealth": 98.8,
+    "benchmark_wealth": 100.61650485436893,
+    "raw_return": -0.012,
+    "excess_pp": -1.816504854368932,
+    "drawdown": -0.013972055888223553
+   },
+   {
+    "d": "2030-08-05",
+    "h": 10,
+    "stock_wealth": 98.2,
+    "benchmark_wealth": 100.60291262135922,
+    "raw_return": -0.018,
+    "excess_pp": -2.4029126213592233,
+    "drawdown": -0.01996007984031936
+   },
+   {
+    "d": "2030-08-06",
+    "h": 11,
+    "stock_wealth": 98.4,
+    "benchmark_wealth": 100.48543689320388,
+    "raw_return": -0.016,
+    "excess_pp": -2.0854368932038834,
+    "drawdown": -0.017964071856287425
+   },
+   {
+    "d": "2030-08-07",
+    "h": 12,
+    "stock_wealth": 98.0,
+    "benchmark_wealth": 99.45728155339806,
+    "raw_return": -0.02,
+    "excess_pp": -1.4572815533980583,
+    "drawdown": -0.021956087824351298
+   },
+   {
+    "d": "2030-08-08",
+    "h": 13,
+    "stock_wealth": 97.2,
+    "benchmark_wealth": 98.76893203883495,
+    "raw_return": -0.028,
+    "excess_pp": -1.5689320388349515,
+    "drawdown": -0.029940119760479042
+   },
+   {
+    "d": "2030-08-09",
+    "h": 14,
+    "stock_wealth": 97.8,
+    "benchmark_wealth": 97.95242718446602,
+    "raw_return": -0.022,
+    "excess_pp": -0.1524271844660194,
+    "drawdown": -0.023952095808383235
+   },
+   {
+    "d": "2030-08-12",
+    "h": 15,
+    "stock_wealth": 97.0,
+    "benchmark_wealth": 95.14563106796116,
+    "raw_return": -0.03,
+    "excess_pp": 1.854368932038835,
+    "drawdown": -0.031936127744510975
+   },
+   {
+    "d": "2030-08-13",
+    "h": 16,
+    "stock_wealth": 97.2,
+    "benchmark_wealth": 95.32718446601942,
+    "raw_return": -0.028,
+    "excess_pp": 1.8728155339805825,
+    "drawdown": -0.029940119760479042
+   },
+   {
+    "d": "2030-08-14",
+    "h": 17,
+    "stock_wealth": 96.8,
+    "benchmark_wealth": 95.80194174757281,
+    "raw_return": -0.032,
+    "excess_pp": 0.9980582524271845,
+    "drawdown": -0.033932135728542916
+   },
+   {
+    "d": "2030-08-15",
+    "h": 18,
+    "stock_wealth": 96.4,
+    "benchmark_wealth": 95.88446601941747,
+    "raw_return": -0.036,
+    "excess_pp": 0.5155339805825243,
+    "drawdown": -0.03792415169660679
+   },
+   {
+    "d": "2030-08-16",
+    "h": 19,
+    "stock_wealth": 96.2,
+    "benchmark_wealth": 96.22233009708738,
+    "raw_return": -0.038,
+    "excess_pp": -0.02233009708737864,
+    "drawdown": -0.03992015968063872
+   },
+   {
+    "d": "2030-08-19",
+    "h": 20,
+    "stock_wealth": 96.0,
+    "benchmark_wealth": 96.83300970873786,
+    "raw_return": -0.04,
+    "excess_pp": -0.8330097087378641,
+    "drawdown": -0.041916167664670656
+   },
+   {
+    "d": "2030-08-20",
+    "h": 21,
+    "stock_wealth": 95.6,
+    "benchmark_wealth": 97.0873786407767,
+    "raw_return": -0.044,
+    "excess_pp": -1.4873786407766991,
+    "drawdown": -0.04590818363273453
+   },
+   {
+    "d": "2030-08-21",
+    "h": 22,
+    "stock_wealth": 95.2,
+    "benchmark_wealth": 97.46504854368932,
+    "raw_return": -0.048,
+    "excess_pp": -2.2650485436893204,
+    "drawdown": -0.0499001996007984
+   },
+   {
+    "d": "2030-08-22",
+    "h": 23,
+    "stock_wealth": 96.0,
+    "benchmark_wealth": 97.82912621359223,
+    "raw_return": -0.04,
+    "excess_pp": -1.829126213592233,
+    "drawdown": -0.041916167664670656
+   },
+   {
+    "d": "2030-08-23",
+    "h": 24,
+    "stock_wealth": 95.8,
+    "benchmark_wealth": 98.14174757281553,
+    "raw_return": -0.042,
+    "excess_pp": -2.341747572815534,
+    "drawdown": -0.043912175648702596
+   },
+   {
+    "d": "2030-08-26",
+    "h": 25,
+    "stock_wealth": 95.6,
+    "benchmark_wealth": 99.46601941747574,
+    "raw_return": -0.044,
+    "excess_pp": -3.8660194174757283,
+    "drawdown": -0.04590818363273453
+   },
+   {
+    "d": "2030-08-27",
+    "h": 26,
+    "stock_wealth": 95.0,
+    "benchmark_wealth": 100.19611650485437,
+    "raw_return": -0.05,
+    "excess_pp": -5.196116504854369,
+    "drawdown": -0.05189620758483034
+   },
+   {
+    "d": "2030-08-28",
+    "h": 27,
+    "stock_wealth": 94.8,
+    "benchmark_wealth": 100.43009708737864,
+    "raw_return": -0.052,
+    "excess_pp": -5.6300970873786405,
+    "drawdown": -0.05389221556886228
+   },
+   {
+    "d": "2030-08-29",
+    "h": 28,
+    "stock_wealth": 94.8,
+    "benchmark_wealth": 100.81650485436893,
+    "raw_return": -0.052,
+    "excess_pp": -6.016504854368932,
+    "drawdown": -0.05389221556886228
+   },
+   {
+    "d": "2030-08-30",
+    "h": 29,
+    "stock_wealth": 94.0,
+    "benchmark_wealth": 101.41067961165048,
+    "raw_return": -0.06,
+    "excess_pp": -7.410679611650486,
+    "drawdown": -0.06187624750499002
+   },
+   {
+    "d": "2030-09-03",
+    "h": 30,
+    "stock_wealth": 94.0,
+    "benchmark_wealth": 102.9126213592233,
+    "raw_return": -0.06,
+    "excess_pp": -8.912621359223301,
+    "drawdown": -0.06187624750499002
+   },
+   {
+    "d": "2030-09-04",
+    "h": 31,
+    "stock_wealth": 93.6,
+    "benchmark_wealth": 103.1,
+    "raw_return": -0.064,
+    "excess_pp": -9.5,
+    "drawdown": -0.0658682634730539
+   },
+   {
+    "d": "2030-09-05",
+    "h": 32,
+    "stock_wealth": 93.2,
+    "benchmark_wealth": 103.39708737864078,
+    "raw_return": -0.068,
+    "excess_pp": -10.197087378640777,
+    "drawdown": -0.06986027944111776
+   },
+   {
+    "d": "2030-09-06",
+    "h": 33,
+    "stock_wealth": 93.0,
+    "benchmark_wealth": 103.28543689320388,
+    "raw_return": -0.07,
+    "excess_pp": -10.285436893203883,
+    "drawdown": -0.0718562874251497
+   },
+   {
+    "d": "2030-09-09",
+    "h": 34,
+    "stock_wealth": 93.0,
+    "benchmark_wealth": 103.65728155339806,
+    "raw_return": -0.07,
+    "excess_pp": -10.657281553398057,
+    "drawdown": -0.0718562874251497
+   },
+   {
+    "d": "2030-09-10",
+    "h": 35,
+    "stock_wealth": 92.6,
+    "benchmark_wealth": 104.09417475728155,
+    "raw_return": -0.074,
+    "excess_pp": -11.494174757281554,
+    "drawdown": -0.07584830339321358
+   },
+   {
+    "d": "2030-09-11",
+    "h": 36,
+    "stock_wealth": 92.6,
+    "benchmark_wealth": 103.92233009708738,
+    "raw_return": -0.074,
+    "excess_pp": -11.322330097087379,
+    "drawdown": -0.07584830339321358
+   },
+   {
+    "d": "2030-09-12",
+    "h": 37,
+    "stock_wealth": 92.6,
+    "benchmark_wealth": 104.32912621359223,
+    "raw_return": -0.074,
+    "excess_pp": -11.729126213592233,
+    "drawdown": -0.07584830339321358
+   },
+   {
+    "d": "2030-09-13",
+    "h": 38,
+    "stock_wealth": 92.4,
+    "benchmark_wealth": 104.39126213592233,
+    "raw_return": -0.076,
+    "excess_pp": -11.99126213592233,
+    "drawdown": -0.07784431137724551
+   },
+   {
+    "d": "2030-09-16",
+    "h": 39,
+    "stock_wealth": 91.6,
+    "benchmark_wealth": 104.98446601941748,
+    "raw_return": -0.084,
+    "excess_pp": -13.384466019417475,
+    "drawdown": -0.08582834331337326
+   },
+   {
+    "d": "2030-09-17",
+    "h": 40,
+    "stock_wealth": 91.8,
+    "benchmark_wealth": 105.1126213592233,
+    "raw_return": -0.082,
+    "excess_pp": -13.312621359223302,
+    "drawdown": -0.08383233532934131
+   },
+   {
+    "d": "2030-09-18",
+    "h": 41,
+    "stock_wealth": 91.4,
+    "benchmark_wealth": 105.1378640776699,
+    "raw_return": -0.086,
+    "excess_pp": -13.737864077669903,
+    "drawdown": -0.08782435129740519
+   },
+   {
+    "d": "2030-09-19",
+    "h": 42,
+    "stock_wealth": 91.2,
+    "benchmark_wealth": 105.01941747572816,
+    "raw_return": -0.088,
+    "excess_pp": -13.819417475728155,
+    "drawdown": -0.08982035928143713
+   },
+   {
+    "d": "2030-09-20",
+    "h": 43,
+    "stock_wealth": 91.0,
+    "benchmark_wealth": 105.15728155339806,
+    "raw_return": -0.09,
+    "excess_pp": -14.157281553398057,
+    "drawdown": -0.09181636726546906
+   },
+   {
+    "d": "2030-09-23",
+    "h": 44,
+    "stock_wealth": 90.8,
+    "benchmark_wealth": 105.77864077669904,
+    "raw_return": -0.092,
+    "excess_pp": -14.978640776699029,
+    "drawdown": -0.09381237524950099
+   },
+   {
+    "d": "2030-09-24",
+    "h": 45,
+    "stock_wealth": 90.4,
+    "benchmark_wealth": 106.06893203883494,
+    "raw_return": -0.096,
+    "excess_pp": -15.668932038834951,
+    "drawdown": -0.09780439121756487
+   },
+   {
+    "d": "2030-09-25",
+    "h": 46,
+    "stock_wealth": 90.8,
+    "benchmark_wealth": 105.89902912621359,
+    "raw_return": -0.092,
+    "excess_pp": -15.099029126213592,
+    "drawdown": -0.09381237524950099
+   },
+   {
+    "d": "2030-09-26",
+    "h": 47,
+    "stock_wealth": 91.0,
+    "benchmark_wealth": 106.18932038834951,
+    "raw_return": -0.09,
+    "excess_pp": -15.189320388349515,
+    "drawdown": -0.09181636726546906
+   },
+   {
+    "d": "2030-09-27",
+    "h": 48,
+    "stock_wealth": 90.4,
+    "benchmark_wealth": 106.1883495145631,
+    "raw_return": -0.096,
+    "excess_pp": -15.788349514563107,
+    "drawdown": -0.09780439121756487
+   },
+   {
+    "d": "2030-09-30",
+    "h": 49,
+    "stock_wealth": 90.0,
+    "benchmark_wealth": 106.79611650485437,
+    "raw_return": -0.1,
+    "excess_pp": -16.796116504854368,
+    "drawdown": -0.10179640718562874
+   }
+  ],
+  "PK-10e71a352c06": [
+   {
+    "d": "2030-07-11",
+    "h": 0,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.0,
+    "excess_pp": 0.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-12",
+    "h": 1,
+    "stock_wealth": 100.33333333333333,
+    "benchmark_wealth": 100.20196078431373,
+    "raw_return": 0.0033333333333333335,
+    "excess_pp": 0.13137254901960785,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-15",
+    "h": 2,
+    "stock_wealth": 101.0,
+    "benchmark_wealth": 100.2921568627451,
+    "raw_return": 0.01,
+    "excess_pp": 0.707843137254902,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-16",
+    "h": 3,
+    "stock_wealth": 101.33333333333333,
+    "benchmark_wealth": 100.49019607843137,
+    "raw_return": 0.013333333333333334,
+    "excess_pp": 0.8431372549019608,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-17",
+    "h": 4,
+    "stock_wealth": 100.66666666666667,
+    "benchmark_wealth": 100.52450980392157,
+    "raw_return": 0.006666666666666667,
+    "excess_pp": 0.14215686274509803,
+    "drawdown": -0.006578947368421052
+   },
+   {
+    "d": "2030-07-18",
+    "h": 5,
+    "stock_wealth": 100.83333333333333,
+    "benchmark_wealth": 100.72745098039216,
+    "raw_return": 0.008333333333333333,
+    "excess_pp": 0.10588235294117647,
+    "drawdown": -0.004934210526315789
+   },
+   {
+    "d": "2030-07-19",
+    "h": 6,
+    "stock_wealth": 101.5,
+    "benchmark_wealth": 100.75098039215686,
+    "raw_return": 0.015,
+    "excess_pp": 0.7490196078431373,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-22",
+    "h": 7,
+    "stock_wealth": 101.33333333333333,
+    "benchmark_wealth": 100.98039215686275,
+    "raw_return": 0.013333333333333334,
+    "excess_pp": 0.35294117647058826,
+    "drawdown": -0.0016420361247947454
+   },
+   {
+    "d": "2030-07-23",
+    "h": 8,
+    "stock_wealth": 101.5,
+    "benchmark_wealth": 101.40294117647059,
+    "raw_return": 0.015,
+    "excess_pp": 0.09705882352941177,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-24",
+    "h": 9,
+    "stock_wealth": 101.66666666666667,
+    "benchmark_wealth": 101.46666666666667,
+    "raw_return": 0.016666666666666666,
+    "excess_pp": 0.2,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-25",
+    "h": 10,
+    "stock_wealth": 102.5,
+    "benchmark_wealth": 101.68333333333334,
+    "raw_return": 0.025,
+    "excess_pp": 0.8166666666666667,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-26",
+    "h": 11,
+    "stock_wealth": 102.66666666666667,
+    "benchmark_wealth": 101.96078431372548,
+    "raw_return": 0.02666666666666667,
+    "excess_pp": 0.7058823529411765,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-29",
+    "h": 12,
+    "stock_wealth": 103.16666666666667,
+    "benchmark_wealth": 101.87352941176471,
+    "raw_return": 0.03166666666666667,
+    "excess_pp": 1.2931372549019609,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-30",
+    "h": 13,
+    "stock_wealth": 102.5,
+    "benchmark_wealth": 101.66764705882353,
+    "raw_return": 0.025,
+    "excess_pp": 0.8323529411764706,
+    "drawdown": -0.006462035541195477
+   },
+   {
+    "d": "2030-07-31",
+    "h": 14,
+    "stock_wealth": 103.5,
+    "benchmark_wealth": 101.90196078431373,
+    "raw_return": 0.035,
+    "excess_pp": 1.5980392156862746,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-01",
+    "h": 15,
+    "stock_wealth": 103.16666666666667,
+    "benchmark_wealth": 101.6421568627451,
+    "raw_return": 0.03166666666666667,
+    "excess_pp": 1.5245098039215685,
+    "drawdown": -0.00322061191626409
+   },
+   {
+    "d": "2030-08-02",
+    "h": 16,
+    "stock_wealth": 103.0,
+    "benchmark_wealth": 101.6029411764706,
+    "raw_return": 0.03,
+    "excess_pp": 1.3970588235294117,
+    "drawdown": -0.004830917874396135
+   },
+   {
+    "d": "2030-08-05",
+    "h": 17,
+    "stock_wealth": 103.66666666666667,
+    "benchmark_wealth": 101.58921568627451,
+    "raw_return": 0.03666666666666667,
+    "excess_pp": 2.077450980392157,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-06",
+    "h": 18,
+    "stock_wealth": 103.83333333333333,
+    "benchmark_wealth": 101.47058823529412,
+    "raw_return": 0.03833333333333333,
+    "excess_pp": 2.3627450980392157,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-07",
+    "h": 19,
+    "stock_wealth": 103.5,
+    "benchmark_wealth": 100.43235294117648,
+    "raw_return": 0.035,
+    "excess_pp": 3.0676470588235296,
+    "drawdown": -0.0032102728731942215
+   },
+   {
+    "d": "2030-08-08",
+    "h": 20,
+    "stock_wealth": 104.33333333333333,
+    "benchmark_wealth": 99.73725490196078,
+    "raw_return": 0.043333333333333335,
+    "excess_pp": 4.596078431372549,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-09",
+    "h": 21,
+    "stock_wealth": 104.16666666666667,
+    "benchmark_wealth": 98.91274509803921,
+    "raw_return": 0.041666666666666664,
+    "excess_pp": 5.253921568627451,
+    "drawdown": -0.001597444089456869
+   },
+   {
+    "d": "2030-08-12",
+    "h": 22,
+    "stock_wealth": 105.0,
+    "benchmark_wealth": 96.07843137254902,
+    "raw_return": 0.05,
+    "excess_pp": 8.92156862745098,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-13",
+    "h": 23,
+    "stock_wealth": 105.0,
+    "benchmark_wealth": 96.26176470588236,
+    "raw_return": 0.05,
+    "excess_pp": 8.738235294117647,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-14",
+    "h": 24,
+    "stock_wealth": 103.33333333333333,
+    "benchmark_wealth": 96.74117647058823,
+    "raw_return": 0.03333333333333333,
+    "excess_pp": 6.592156862745098,
+    "drawdown": -0.015873015873015872
+   },
+   {
+    "d": "2030-08-15",
+    "h": 25,
+    "stock_wealth": 104.0,
+    "benchmark_wealth": 96.82450980392157,
+    "raw_return": 0.04,
+    "excess_pp": 7.175490196078432,
+    "drawdown": -0.009523809523809525
+   },
+   {
+    "d": "2030-08-16",
+    "h": 26,
+    "stock_wealth": 103.83333333333333,
+    "benchmark_wealth": 97.16568627450981,
+    "raw_return": 0.03833333333333333,
+    "excess_pp": 6.66764705882353,
+    "drawdown": -0.011111111111111112
+   },
+   {
+    "d": "2030-08-19",
+    "h": 27,
+    "stock_wealth": 104.0,
+    "benchmark_wealth": 97.78235294117647,
+    "raw_return": 0.04,
+    "excess_pp": 6.2176470588235295,
+    "drawdown": -0.009523809523809525
+   },
+   {
+    "d": "2030-08-20",
+    "h": 28,
+    "stock_wealth": 104.66666666666667,
+    "benchmark_wealth": 98.03921568627452,
+    "raw_return": 0.04666666666666667,
+    "excess_pp": 6.627450980392157,
+    "drawdown": -0.0031746031746031746
+   },
+   {
+    "d": "2030-08-21",
+    "h": 29,
+    "stock_wealth": 105.0,
+    "benchmark_wealth": 98.42058823529412,
+    "raw_return": 0.05,
+    "excess_pp": 6.579411764705882,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-22",
+    "h": 30,
+    "stock_wealth": 104.5,
+    "benchmark_wealth": 98.78823529411764,
+    "raw_return": 0.045,
+    "excess_pp": 5.711764705882353,
+    "drawdown": -0.004761904761904762
+   },
+   {
+    "d": "2030-08-23",
+    "h": 31,
+    "stock_wealth": 105.16666666666667,
+    "benchmark_wealth": 99.10392156862746,
+    "raw_return": 0.051666666666666666,
+    "excess_pp": 6.0627450980392155,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-26",
+    "h": 32,
+    "stock_wealth": 104.5,
+    "benchmark_wealth": 100.44117647058823,
+    "raw_return": 0.045,
+    "excess_pp": 4.0588235294117645,
+    "drawdown": -0.006339144215530904
+   },
+   {
+    "d": "2030-08-27",
+    "h": 33,
+    "stock_wealth": 104.66666666666667,
+    "benchmark_wealth": 101.17843137254901,
+    "raw_return": 0.04666666666666667,
+    "excess_pp": 3.488235294117647,
+    "drawdown": -0.004754358161648178
+   },
+   {
+    "d": "2030-08-28",
+    "h": 34,
+    "stock_wealth": 104.83333333333333,
+    "benchmark_wealth": 101.41470588235295,
+    "raw_return": 0.04833333333333333,
+    "excess_pp": 3.418627450980392,
+    "drawdown": -0.003169572107765452
+   },
+   {
+    "d": "2030-08-29",
+    "h": 35,
+    "stock_wealth": 106.0,
+    "benchmark_wealth": 101.80490196078432,
+    "raw_return": 0.06,
+    "excess_pp": 4.1950980392156865,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-30",
+    "h": 36,
+    "stock_wealth": 105.83333333333333,
+    "benchmark_wealth": 102.40490196078431,
+    "raw_return": 0.058333333333333334,
+    "excess_pp": 3.4284313725490194,
+    "drawdown": -0.0015723270440251573
+   },
+   {
+    "d": "2030-09-03",
+    "h": 37,
+    "stock_wealth": 106.5,
+    "benchmark_wealth": 103.92156862745098,
+    "raw_return": 0.065,
+    "excess_pp": 2.5784313725490198,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-04",
+    "h": 38,
+    "stock_wealth": 106.0,
+    "benchmark_wealth": 104.11078431372549,
+    "raw_return": 0.06,
+    "excess_pp": 1.8892156862745098,
+    "drawdown": -0.004694835680751174
+   },
+   {
+    "d": "2030-09-05",
+    "h": 39,
+    "stock_wealth": 106.5,
+    "benchmark_wealth": 104.41078431372549,
+    "raw_return": 0.065,
+    "excess_pp": 2.08921568627451,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-06",
+    "h": 40,
+    "stock_wealth": 107.16666666666667,
+    "benchmark_wealth": 104.29803921568627,
+    "raw_return": 0.07166666666666667,
+    "excess_pp": 2.868627450980392,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-09",
+    "h": 41,
+    "stock_wealth": 106.5,
+    "benchmark_wealth": 104.6735294117647,
+    "raw_return": 0.065,
+    "excess_pp": 1.826470588235294,
+    "drawdown": -0.006220839813374806
+   },
+   {
+    "d": "2030-09-10",
+    "h": 42,
+    "stock_wealth": 106.66666666666667,
+    "benchmark_wealth": 105.11470588235294,
+    "raw_return": 0.06666666666666667,
+    "excess_pp": 1.5519607843137255,
+    "drawdown": -0.004665629860031105
+   },
+   {
+    "d": "2030-09-11",
+    "h": 43,
+    "stock_wealth": 106.66666666666667,
+    "benchmark_wealth": 104.94117647058823,
+    "raw_return": 0.06666666666666667,
+    "excess_pp": 1.7254901960784315,
+    "drawdown": -0.004665629860031105
+   },
+   {
+    "d": "2030-09-12",
+    "h": 44,
+    "stock_wealth": 107.33333333333333,
+    "benchmark_wealth": 105.35196078431373,
+    "raw_return": 0.07333333333333333,
+    "excess_pp": 1.981372549019608,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-13",
+    "h": 45,
+    "stock_wealth": 108.0,
+    "benchmark_wealth": 105.41470588235295,
+    "raw_return": 0.08,
+    "excess_pp": 2.585294117647059,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-16",
+    "h": 46,
+    "stock_wealth": 108.16666666666667,
+    "benchmark_wealth": 106.01372549019608,
+    "raw_return": 0.08166666666666667,
+    "excess_pp": 2.152941176470588,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-17",
+    "h": 47,
+    "stock_wealth": 108.0,
+    "benchmark_wealth": 106.14313725490196,
+    "raw_return": 0.08,
+    "excess_pp": 1.8568627450980393,
+    "drawdown": -0.0015408320493066256
+   },
+   {
+    "d": "2030-09-18",
+    "h": 48,
+    "stock_wealth": 108.33333333333333,
+    "benchmark_wealth": 106.1686274509804,
+    "raw_return": 0.08333333333333333,
+    "excess_pp": 2.164705882352941,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-19",
+    "h": 49,
+    "stock_wealth": 108.0,
+    "benchmark_wealth": 106.04901960784314,
+    "raw_return": 0.08,
+    "excess_pp": 1.9509803921568627,
+    "drawdown": -0.003076923076923077
+   },
+   {
+    "d": "2030-09-20",
+    "h": 50,
+    "stock_wealth": 109.16666666666667,
+    "benchmark_wealth": 106.18823529411765,
+    "raw_return": 0.09166666666666666,
+    "excess_pp": 2.9784313725490197,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-23",
+    "h": 51,
+    "stock_wealth": 108.83333333333333,
+    "benchmark_wealth": 106.8156862745098,
+    "raw_return": 0.08833333333333333,
+    "excess_pp": 2.0176470588235293,
+    "drawdown": -0.0030534351145038168
+   },
+   {
+    "d": "2030-09-24",
+    "h": 52,
+    "stock_wealth": 108.83333333333333,
+    "benchmark_wealth": 107.10882352941177,
+    "raw_return": 0.08833333333333333,
+    "excess_pp": 1.7245098039215687,
+    "drawdown": -0.0030534351145038168
+   },
+   {
+    "d": "2030-09-25",
+    "h": 53,
+    "stock_wealth": 109.0,
+    "benchmark_wealth": 106.93725490196078,
+    "raw_return": 0.09,
+    "excess_pp": 2.062745098039216,
+    "drawdown": -0.0015267175572519084
+   },
+   {
+    "d": "2030-09-26",
+    "h": 54,
+    "stock_wealth": 109.83333333333333,
+    "benchmark_wealth": 107.23039215686275,
+    "raw_return": 0.09833333333333333,
+    "excess_pp": 2.6029411764705883,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-27",
+    "h": 55,
+    "stock_wealth": 109.33333333333333,
+    "benchmark_wealth": 107.22941176470589,
+    "raw_return": 0.09333333333333334,
+    "excess_pp": 2.103921568627451,
+    "drawdown": -0.004552352048558422
+   },
+   {
+    "d": "2030-09-30",
+    "h": 56,
+    "stock_wealth": 110.0,
+    "benchmark_wealth": 107.84313725490196,
+    "raw_return": 0.1,
+    "excess_pp": 2.156862745098039,
+    "drawdown": 0.0
+   }
+  ],
+  "PK-213f1ad3c2ee": [
+   {
+    "d": "2030-07-02",
+    "h": 0,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.0,
+    "excess_pp": 0.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-03",
+    "h": 1,
+    "stock_wealth": 100.6,
+    "benchmark_wealth": 100.461,
+    "raw_return": 0.006,
+    "excess_pp": 0.139,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-04",
+    "h": 2,
+    "stock_wealth": 101.2,
+    "benchmark_wealth": 101.0,
+    "raw_return": 0.012,
+    "excess_pp": 0.2,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-05",
+    "h": 3,
+    "stock_wealth": 102.2,
+    "benchmark_wealth": 101.004,
+    "raw_return": 0.022,
+    "excess_pp": 1.196,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-08",
+    "h": 4,
+    "stock_wealth": 103.4,
+    "benchmark_wealth": 101.5,
+    "raw_return": 0.034,
+    "excess_pp": 1.9,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-09",
+    "h": 5,
+    "stock_wealth": 104.0,
+    "benchmark_wealth": 101.536,
+    "raw_return": 0.04,
+    "excess_pp": 2.464,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-10",
+    "h": 6,
+    "stock_wealth": 104.6,
+    "benchmark_wealth": 101.731,
+    "raw_return": 0.046,
+    "excess_pp": 2.869,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-11",
+    "h": 7,
+    "stock_wealth": 104.8,
+    "benchmark_wealth": 102.0,
+    "raw_return": 0.048,
+    "excess_pp": 2.8,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-12",
+    "h": 8,
+    "stock_wealth": 105.8,
+    "benchmark_wealth": 102.206,
+    "raw_return": 0.058,
+    "excess_pp": 3.594,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-15",
+    "h": 9,
+    "stock_wealth": 107.6,
+    "benchmark_wealth": 102.298,
+    "raw_return": 0.076,
+    "excess_pp": 5.302,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-16",
+    "h": 10,
+    "stock_wealth": 108.0,
+    "benchmark_wealth": 102.5,
+    "raw_return": 0.08,
+    "excess_pp": 5.5,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-17",
+    "h": 11,
+    "stock_wealth": 108.4,
+    "benchmark_wealth": 102.535,
+    "raw_return": 0.084,
+    "excess_pp": 5.865,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-18",
+    "h": 12,
+    "stock_wealth": 107.6,
+    "benchmark_wealth": 102.742,
+    "raw_return": 0.076,
+    "excess_pp": 4.858,
+    "drawdown": -0.007380073800738007
+   },
+   {
+    "d": "2030-07-19",
+    "h": 13,
+    "stock_wealth": 108.0,
+    "benchmark_wealth": 102.766,
+    "raw_return": 0.08,
+    "excess_pp": 5.234,
+    "drawdown": -0.0036900369003690036
+   },
+   {
+    "d": "2030-07-22",
+    "h": 14,
+    "stock_wealth": 108.0,
+    "benchmark_wealth": 103.0,
+    "raw_return": 0.08,
+    "excess_pp": 5.0,
+    "drawdown": -0.0036900369003690036
+   },
+   {
+    "d": "2030-07-23",
+    "h": 15,
+    "stock_wealth": 109.0,
+    "benchmark_wealth": 103.431,
+    "raw_return": 0.09,
+    "excess_pp": 5.569,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-24",
+    "h": 16,
+    "stock_wealth": 109.0,
+    "benchmark_wealth": 103.496,
+    "raw_return": 0.09,
+    "excess_pp": 5.504,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-25",
+    "h": 17,
+    "stock_wealth": 108.2,
+    "benchmark_wealth": 103.717,
+    "raw_return": 0.082,
+    "excess_pp": 4.483,
+    "drawdown": -0.007339449541284404
+   },
+   {
+    "d": "2030-07-26",
+    "h": 18,
+    "stock_wealth": 109.6,
+    "benchmark_wealth": 104.0,
+    "raw_return": 0.096,
+    "excess_pp": 5.6,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-29",
+    "h": 19,
+    "stock_wealth": 109.8,
+    "benchmark_wealth": 103.911,
+    "raw_return": 0.098,
+    "excess_pp": 5.889,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-30",
+    "h": 20,
+    "stock_wealth": 109.4,
+    "benchmark_wealth": 103.701,
+    "raw_return": 0.094,
+    "excess_pp": 5.699,
+    "drawdown": -0.0036429872495446266
+   },
+   {
+    "d": "2030-07-31",
+    "h": 21,
+    "stock_wealth": 109.6,
+    "benchmark_wealth": 103.94,
+    "raw_return": 0.096,
+    "excess_pp": 5.66,
+    "drawdown": -0.0018214936247723133
+   },
+   {
+    "d": "2030-08-01",
+    "h": 22,
+    "stock_wealth": 109.0,
+    "benchmark_wealth": 103.675,
+    "raw_return": 0.09,
+    "excess_pp": 5.325,
+    "drawdown": -0.007285974499089253
+   },
+   {
+    "d": "2030-08-02",
+    "h": 23,
+    "stock_wealth": 109.0,
+    "benchmark_wealth": 103.635,
+    "raw_return": 0.09,
+    "excess_pp": 5.365,
+    "drawdown": -0.007285974499089253
+   },
+   {
+    "d": "2030-08-05",
+    "h": 24,
+    "stock_wealth": 109.8,
+    "benchmark_wealth": 103.621,
+    "raw_return": 0.098,
+    "excess_pp": 6.179,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-06",
+    "h": 25,
+    "stock_wealth": 109.4,
+    "benchmark_wealth": 103.5,
+    "raw_return": 0.094,
+    "excess_pp": 5.9,
+    "drawdown": -0.0036429872495446266
+   },
+   {
+    "d": "2030-08-07",
+    "h": 26,
+    "stock_wealth": 109.6,
+    "benchmark_wealth": 102.441,
+    "raw_return": 0.096,
+    "excess_pp": 7.159,
+    "drawdown": -0.0018214936247723133
+   },
+   {
+    "d": "2030-08-08",
+    "h": 27,
+    "stock_wealth": 109.8,
+    "benchmark_wealth": 101.732,
+    "raw_return": 0.098,
+    "excess_pp": 8.068,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-09",
+    "h": 28,
+    "stock_wealth": 109.6,
+    "benchmark_wealth": 100.891,
+    "raw_return": 0.096,
+    "excess_pp": 8.709,
+    "drawdown": -0.0018214936247723133
+   },
+   {
+    "d": "2030-08-12",
+    "h": 29,
+    "stock_wealth": 110.4,
+    "benchmark_wealth": 98.0,
+    "raw_return": 0.104,
+    "excess_pp": 12.4,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-13",
+    "h": 30,
+    "stock_wealth": 110.6,
+    "benchmark_wealth": 98.187,
+    "raw_return": 0.106,
+    "excess_pp": 12.413,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-14",
+    "h": 31,
+    "stock_wealth": 111.2,
+    "benchmark_wealth": 98.676,
+    "raw_return": 0.112,
+    "excess_pp": 12.524,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-15",
+    "h": 32,
+    "stock_wealth": 110.8,
+    "benchmark_wealth": 98.761,
+    "raw_return": 0.108,
+    "excess_pp": 12.039,
+    "drawdown": -0.0035971223021582736
+   },
+   {
+    "d": "2030-08-16",
+    "h": 33,
+    "stock_wealth": 111.0,
+    "benchmark_wealth": 99.109,
+    "raw_return": 0.11,
+    "excess_pp": 11.891,
+    "drawdown": -0.0017985611510791368
+   },
+   {
+    "d": "2030-08-19",
+    "h": 34,
+    "stock_wealth": 111.2,
+    "benchmark_wealth": 99.738,
+    "raw_return": 0.112,
+    "excess_pp": 11.462,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-20",
+    "h": 35,
+    "stock_wealth": 111.4,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.114,
+    "excess_pp": 11.4,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-21",
+    "h": 36,
+    "stock_wealth": 111.2,
+    "benchmark_wealth": 100.389,
+    "raw_return": 0.112,
+    "excess_pp": 10.811,
+    "drawdown": -0.0017953321364452424
+   },
+   {
+    "d": "2030-08-22",
+    "h": 37,
+    "stock_wealth": 111.2,
+    "benchmark_wealth": 100.764,
+    "raw_return": 0.112,
+    "excess_pp": 10.436,
+    "drawdown": -0.0017953321364452424
+   },
+   {
+    "d": "2030-08-23",
+    "h": 38,
+    "stock_wealth": 112.2,
+    "benchmark_wealth": 101.086,
+    "raw_return": 0.122,
+    "excess_pp": 11.114,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-26",
+    "h": 39,
+    "stock_wealth": 112.4,
+    "benchmark_wealth": 102.45,
+    "raw_return": 0.124,
+    "excess_pp": 9.95,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-27",
+    "h": 40,
+    "stock_wealth": 112.4,
+    "benchmark_wealth": 103.202,
+    "raw_return": 0.124,
+    "excess_pp": 9.198,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-28",
+    "h": 41,
+    "stock_wealth": 112.2,
+    "benchmark_wealth": 103.443,
+    "raw_return": 0.122,
+    "excess_pp": 8.757,
+    "drawdown": -0.0017793594306049821
+   },
+   {
+    "d": "2030-08-29",
+    "h": 42,
+    "stock_wealth": 111.8,
+    "benchmark_wealth": 103.841,
+    "raw_return": 0.118,
+    "excess_pp": 7.959,
+    "drawdown": -0.005338078291814947
+   },
+   {
+    "d": "2030-08-30",
+    "h": 43,
+    "stock_wealth": 111.8,
+    "benchmark_wealth": 104.453,
+    "raw_return": 0.118,
+    "excess_pp": 7.347,
+    "drawdown": -0.005338078291814947
+   },
+   {
+    "d": "2030-09-03",
+    "h": 44,
+    "stock_wealth": 112.2,
+    "benchmark_wealth": 106.0,
+    "raw_return": 0.122,
+    "excess_pp": 6.2,
+    "drawdown": -0.0017793594306049821
+   },
+   {
+    "d": "2030-09-04",
+    "h": 45,
+    "stock_wealth": 112.0,
+    "benchmark_wealth": 106.193,
+    "raw_return": 0.12,
+    "excess_pp": 5.807,
+    "drawdown": -0.0035587188612099642
+   },
+   {
+    "d": "2030-09-05",
+    "h": 46,
+    "stock_wealth": 113.0,
+    "benchmark_wealth": 106.499,
+    "raw_return": 0.13,
+    "excess_pp": 6.501,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-06",
+    "h": 47,
+    "stock_wealth": 112.6,
+    "benchmark_wealth": 106.384,
+    "raw_return": 0.126,
+    "excess_pp": 6.216,
+    "drawdown": -0.0035398230088495575
+   },
+   {
+    "d": "2030-09-09",
+    "h": 48,
+    "stock_wealth": 113.6,
+    "benchmark_wealth": 106.767,
+    "raw_return": 0.136,
+    "excess_pp": 6.833,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-10",
+    "h": 49,
+    "stock_wealth": 113.0,
+    "benchmark_wealth": 107.217,
+    "raw_return": 0.13,
+    "excess_pp": 5.783,
+    "drawdown": -0.00528169014084507
+   },
+   {
+    "d": "2030-09-11",
+    "h": 50,
+    "stock_wealth": 113.8,
+    "benchmark_wealth": 107.04,
+    "raw_return": 0.138,
+    "excess_pp": 6.76,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-12",
+    "h": 51,
+    "stock_wealth": 113.8,
+    "benchmark_wealth": 107.459,
+    "raw_return": 0.138,
+    "excess_pp": 6.341,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-13",
+    "h": 52,
+    "stock_wealth": 112.8,
+    "benchmark_wealth": 107.523,
+    "raw_return": 0.128,
+    "excess_pp": 5.277,
+    "drawdown": -0.008787346221441126
+   },
+   {
+    "d": "2030-09-16",
+    "h": 53,
+    "stock_wealth": 113.4,
+    "benchmark_wealth": 108.134,
+    "raw_return": 0.134,
+    "excess_pp": 5.266,
+    "drawdown": -0.0035149384885764497
+   },
+   {
+    "d": "2030-09-17",
+    "h": 54,
+    "stock_wealth": 114.4,
+    "benchmark_wealth": 108.266,
+    "raw_return": 0.144,
+    "excess_pp": 6.134,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-18",
+    "h": 55,
+    "stock_wealth": 113.8,
+    "benchmark_wealth": 108.292,
+    "raw_return": 0.138,
+    "excess_pp": 5.508,
+    "drawdown": -0.005244755244755245
+   },
+   {
+    "d": "2030-09-19",
+    "h": 56,
+    "stock_wealth": 114.6,
+    "benchmark_wealth": 108.17,
+    "raw_return": 0.146,
+    "excess_pp": 6.43,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-20",
+    "h": 57,
+    "stock_wealth": 114.0,
+    "benchmark_wealth": 108.312,
+    "raw_return": 0.14,
+    "excess_pp": 5.688,
+    "drawdown": -0.005235602094240838
+   },
+   {
+    "d": "2030-09-23",
+    "h": 58,
+    "stock_wealth": 113.8,
+    "benchmark_wealth": 108.952,
+    "raw_return": 0.138,
+    "excess_pp": 4.848,
+    "drawdown": -0.006980802792321117
+   },
+   {
+    "d": "2030-09-24",
+    "h": 59,
+    "stock_wealth": 114.6,
+    "benchmark_wealth": 109.251,
+    "raw_return": 0.146,
+    "excess_pp": 5.349,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-25",
+    "h": 60,
+    "stock_wealth": 115.0,
+    "benchmark_wealth": 109.076,
+    "raw_return": 0.15,
+    "excess_pp": 5.924,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-26",
+    "h": 61,
+    "stock_wealth": 114.4,
+    "benchmark_wealth": 109.375,
+    "raw_return": 0.144,
+    "excess_pp": 5.025,
+    "drawdown": -0.0052173913043478265
+   },
+   {
+    "d": "2030-09-27",
+    "h": 62,
+    "stock_wealth": 114.2,
+    "benchmark_wealth": 109.374,
+    "raw_return": 0.142,
+    "excess_pp": 4.826,
+    "drawdown": -0.006956521739130435
+   },
+   {
+    "d": "2030-09-30",
+    "h": 63,
+    "stock_wealth": 115.0,
+    "benchmark_wealth": 110.0,
+    "raw_return": 0.15,
+    "excess_pp": 5.0,
+    "drawdown": 0.0
+   }
+  ],
+  "PK-3f0baf19c652": [
+   {
+    "d": "2030-07-02",
+    "h": 0,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.0,
+    "excess_pp": 0.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-03",
+    "h": 1,
+    "stock_wealth": 100.25,
+    "benchmark_wealth": 100.461,
+    "raw_return": 0.0025,
+    "excess_pp": -0.211,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-04",
+    "h": 2,
+    "stock_wealth": 100.75,
+    "benchmark_wealth": 101.0,
+    "raw_return": 0.0075,
+    "excess_pp": -0.25,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-05",
+    "h": 3,
+    "stock_wealth": 100.5,
+    "benchmark_wealth": 101.004,
+    "raw_return": 0.005,
+    "excess_pp": -0.504,
+    "drawdown": -0.0024813895781637717
+   },
+   {
+    "d": "2030-07-08",
+    "h": 4,
+    "stock_wealth": 101.0,
+    "benchmark_wealth": 101.5,
+    "raw_return": 0.01,
+    "excess_pp": -0.5,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-09",
+    "h": 5,
+    "stock_wealth": 101.0,
+    "benchmark_wealth": 101.536,
+    "raw_return": 0.01,
+    "excess_pp": -0.536,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-10",
+    "h": 6,
+    "stock_wealth": 101.75,
+    "benchmark_wealth": 101.731,
+    "raw_return": 0.0175,
+    "excess_pp": 0.019,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-11",
+    "h": 7,
+    "stock_wealth": 101.25,
+    "benchmark_wealth": 102.0,
+    "raw_return": 0.0125,
+    "excess_pp": -0.75,
+    "drawdown": -0.004914004914004914
+   },
+   {
+    "d": "2030-07-12",
+    "h": 8,
+    "stock_wealth": 101.25,
+    "benchmark_wealth": 102.206,
+    "raw_return": 0.0125,
+    "excess_pp": -0.956,
+    "drawdown": -0.004914004914004914
+   },
+   {
+    "d": "2030-07-15",
+    "h": 9,
+    "stock_wealth": 101.75,
+    "benchmark_wealth": 102.298,
+    "raw_return": 0.0175,
+    "excess_pp": -0.548,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-16",
+    "h": 10,
+    "stock_wealth": 102.0,
+    "benchmark_wealth": 102.5,
+    "raw_return": 0.02,
+    "excess_pp": -0.5,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-17",
+    "h": 11,
+    "stock_wealth": 102.25,
+    "benchmark_wealth": 102.535,
+    "raw_return": 0.0225,
+    "excess_pp": -0.285,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-18",
+    "h": 12,
+    "stock_wealth": 102.25,
+    "benchmark_wealth": 102.742,
+    "raw_return": 0.0225,
+    "excess_pp": -0.492,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-19",
+    "h": 13,
+    "stock_wealth": 102.25,
+    "benchmark_wealth": 102.766,
+    "raw_return": 0.0225,
+    "excess_pp": -0.516,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-22",
+    "h": 14,
+    "stock_wealth": 103.0,
+    "benchmark_wealth": 103.0,
+    "raw_return": 0.03,
+    "excess_pp": 0.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-23",
+    "h": 15,
+    "stock_wealth": 103.0,
+    "benchmark_wealth": 103.431,
+    "raw_return": 0.03,
+    "excess_pp": -0.431,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-24",
+    "h": 16,
+    "stock_wealth": 103.5,
+    "benchmark_wealth": 103.496,
+    "raw_return": 0.035,
+    "excess_pp": 0.004,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-25",
+    "h": 17,
+    "stock_wealth": 103.25,
+    "benchmark_wealth": 103.717,
+    "raw_return": 0.0325,
+    "excess_pp": -0.467,
+    "drawdown": -0.0024154589371980675
+   },
+   {
+    "d": "2030-07-26",
+    "h": 18,
+    "stock_wealth": 103.25,
+    "benchmark_wealth": 104.0,
+    "raw_return": 0.0325,
+    "excess_pp": -0.75,
+    "drawdown": -0.0024154589371980675
+   },
+   {
+    "d": "2030-07-29",
+    "h": 19,
+    "stock_wealth": 104.0,
+    "benchmark_wealth": 103.911,
+    "raw_return": 0.04,
+    "excess_pp": 0.089,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-30",
+    "h": 20,
+    "stock_wealth": 104.5,
+    "benchmark_wealth": 103.701,
+    "raw_return": 0.045,
+    "excess_pp": 0.799,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-31",
+    "h": 21,
+    "stock_wealth": 104.5,
+    "benchmark_wealth": 103.94,
+    "raw_return": 0.045,
+    "excess_pp": 0.56,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-01",
+    "h": 22,
+    "stock_wealth": 105.0,
+    "benchmark_wealth": 103.675,
+    "raw_return": 0.05,
+    "excess_pp": 1.325,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-02",
+    "h": 23,
+    "stock_wealth": 105.25,
+    "benchmark_wealth": 103.635,
+    "raw_return": 0.0525,
+    "excess_pp": 1.615,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-05",
+    "h": 24,
+    "stock_wealth": 105.25,
+    "benchmark_wealth": 103.621,
+    "raw_return": 0.0525,
+    "excess_pp": 1.629,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-06",
+    "h": 25,
+    "stock_wealth": 105.0,
+    "benchmark_wealth": 103.5,
+    "raw_return": 0.05,
+    "excess_pp": 1.5,
+    "drawdown": -0.0023752969121140144
+   },
+   {
+    "d": "2030-08-07",
+    "h": 26,
+    "stock_wealth": 106.0,
+    "benchmark_wealth": 102.441,
+    "raw_return": 0.06,
+    "excess_pp": 3.559,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-08",
+    "h": 27,
+    "stock_wealth": 106.25,
+    "benchmark_wealth": 101.732,
+    "raw_return": 0.0625,
+    "excess_pp": 4.518,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-09",
+    "h": 28,
+    "stock_wealth": 106.0,
+    "benchmark_wealth": 100.891,
+    "raw_return": 0.06,
+    "excess_pp": 5.109,
+    "drawdown": -0.002352941176470588
+   },
+   {
+    "d": "2030-08-12",
+    "h": 29,
+    "stock_wealth": 106.75,
+    "benchmark_wealth": 98.0,
+    "raw_return": 0.0675,
+    "excess_pp": 8.75,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-13",
+    "h": 30,
+    "stock_wealth": 106.5,
+    "benchmark_wealth": 98.187,
+    "raw_return": 0.065,
+    "excess_pp": 8.313,
+    "drawdown": -0.00234192037470726
+   },
+   {
+    "d": "2030-08-14",
+    "h": 31,
+    "stock_wealth": 107.25,
+    "benchmark_wealth": 98.676,
+    "raw_return": 0.0725,
+    "excess_pp": 8.574,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-15",
+    "h": 32,
+    "stock_wealth": 107.5,
+    "benchmark_wealth": 98.761,
+    "raw_return": 0.075,
+    "excess_pp": 8.739,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-16",
+    "h": 33,
+    "stock_wealth": 107.5,
+    "benchmark_wealth": 99.109,
+    "raw_return": 0.075,
+    "excess_pp": 8.391,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-19",
+    "h": 34,
+    "stock_wealth": 108.25,
+    "benchmark_wealth": 99.738,
+    "raw_return": 0.0825,
+    "excess_pp": 8.512,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-20",
+    "h": 35,
+    "stock_wealth": 107.5,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.075,
+    "excess_pp": 7.5,
+    "drawdown": -0.006928406466512702
+   },
+   {
+    "d": "2030-08-21",
+    "h": 36,
+    "stock_wealth": 108.0,
+    "benchmark_wealth": 100.389,
+    "raw_return": 0.08,
+    "excess_pp": 7.611,
+    "drawdown": -0.0023094688221709007
+   },
+   {
+    "d": "2030-08-22",
+    "h": 37,
+    "stock_wealth": 108.5,
+    "benchmark_wealth": 100.764,
+    "raw_return": 0.085,
+    "excess_pp": 7.736,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-23",
+    "h": 38,
+    "stock_wealth": 108.75,
+    "benchmark_wealth": 101.086,
+    "raw_return": 0.0875,
+    "excess_pp": 7.664,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-26",
+    "h": 39,
+    "stock_wealth": 108.5,
+    "benchmark_wealth": 102.45,
+    "raw_return": 0.085,
+    "excess_pp": 6.05,
+    "drawdown": -0.0022988505747126436
+   },
+   {
+    "d": "2030-08-27",
+    "h": 40,
+    "stock_wealth": 108.5,
+    "benchmark_wealth": 103.202,
+    "raw_return": 0.085,
+    "excess_pp": 5.298,
+    "drawdown": -0.0022988505747126436
+   },
+   {
+    "d": "2030-08-28",
+    "h": 41,
+    "stock_wealth": 109.25,
+    "benchmark_wealth": 103.443,
+    "raw_return": 0.0925,
+    "excess_pp": 5.807,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-29",
+    "h": 42,
+    "stock_wealth": 108.75,
+    "benchmark_wealth": 103.841,
+    "raw_return": 0.0875,
+    "excess_pp": 4.909,
+    "drawdown": -0.004576659038901602
+   },
+   {
+    "d": "2030-08-30",
+    "h": 43,
+    "stock_wealth": 109.75,
+    "benchmark_wealth": 104.453,
+    "raw_return": 0.0975,
+    "excess_pp": 5.297,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-03",
+    "h": 44,
+    "stock_wealth": 110.0,
+    "benchmark_wealth": 106.0,
+    "raw_return": 0.1,
+    "excess_pp": 4.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-04",
+    "h": 45,
+    "stock_wealth": 109.5,
+    "benchmark_wealth": 106.193,
+    "raw_return": 0.095,
+    "excess_pp": 3.307,
+    "drawdown": -0.004545454545454545
+   },
+   {
+    "d": "2030-09-05",
+    "h": 46,
+    "stock_wealth": 110.25,
+    "benchmark_wealth": 106.499,
+    "raw_return": 0.1025,
+    "excess_pp": 3.751,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-06",
+    "h": 47,
+    "stock_wealth": 110.5,
+    "benchmark_wealth": 106.384,
+    "raw_return": 0.105,
+    "excess_pp": 4.116,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-09",
+    "h": 48,
+    "stock_wealth": 110.5,
+    "benchmark_wealth": 106.767,
+    "raw_return": 0.105,
+    "excess_pp": 3.733,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-10",
+    "h": 49,
+    "stock_wealth": 111.25,
+    "benchmark_wealth": 107.217,
+    "raw_return": 0.1125,
+    "excess_pp": 4.033,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-11",
+    "h": 50,
+    "stock_wealth": 111.5,
+    "benchmark_wealth": 107.04,
+    "raw_return": 0.115,
+    "excess_pp": 4.46,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-12",
+    "h": 51,
+    "stock_wealth": 111.5,
+    "benchmark_wealth": 107.459,
+    "raw_return": 0.115,
+    "excess_pp": 4.041,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-13",
+    "h": 52,
+    "stock_wealth": 112.5,
+    "benchmark_wealth": 107.523,
+    "raw_return": 0.125,
+    "excess_pp": 4.977,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-16",
+    "h": 53,
+    "stock_wealth": 113.0,
+    "benchmark_wealth": 108.134,
+    "raw_return": 0.13,
+    "excess_pp": 4.866,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-17",
+    "h": 54,
+    "stock_wealth": 113.0,
+    "benchmark_wealth": 108.266,
+    "raw_return": 0.13,
+    "excess_pp": 4.734,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-18",
+    "h": 55,
+    "stock_wealth": 112.5,
+    "benchmark_wealth": 108.292,
+    "raw_return": 0.125,
+    "excess_pp": 4.208,
+    "drawdown": -0.004424778761061947
+   },
+   {
+    "d": "2030-09-19",
+    "h": 56,
+    "stock_wealth": 112.25,
+    "benchmark_wealth": 108.17,
+    "raw_return": 0.1225,
+    "excess_pp": 4.08,
+    "drawdown": -0.00663716814159292
+   },
+   {
+    "d": "2030-09-20",
+    "h": 57,
+    "stock_wealth": 113.0,
+    "benchmark_wealth": 108.312,
+    "raw_return": 0.13,
+    "excess_pp": 4.688,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-23",
+    "h": 58,
+    "stock_wealth": 113.25,
+    "benchmark_wealth": 108.952,
+    "raw_return": 0.1325,
+    "excess_pp": 4.298,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-24",
+    "h": 59,
+    "stock_wealth": 114.25,
+    "benchmark_wealth": 109.251,
+    "raw_return": 0.1425,
+    "excess_pp": 4.999,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-25",
+    "h": 60,
+    "stock_wealth": 113.75,
+    "benchmark_wealth": 109.076,
+    "raw_return": 0.1375,
+    "excess_pp": 4.674,
+    "drawdown": -0.00437636761487965
+   },
+   {
+    "d": "2030-09-26",
+    "h": 61,
+    "stock_wealth": 113.75,
+    "benchmark_wealth": 109.375,
+    "raw_return": 0.1375,
+    "excess_pp": 4.375,
+    "drawdown": -0.00437636761487965
+   },
+   {
+    "d": "2030-09-27",
+    "h": 62,
+    "stock_wealth": 114.25,
+    "benchmark_wealth": 109.374,
+    "raw_return": 0.1425,
+    "excess_pp": 4.876,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-30",
+    "h": 63,
+    "stock_wealth": 115.0,
+    "benchmark_wealth": 110.0,
+    "raw_return": 0.15,
+    "excess_pp": 5.0,
+    "drawdown": 0.0
+   }
+  ],
+  "PK-9b85b4462133": [
+   {
+    "d": "2030-09-03",
+    "h": 0,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.0,
+    "excess_pp": 0.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-04",
+    "h": 1,
+    "stock_wealth": 99.54545454545455,
+    "benchmark_wealth": 100.18207547169811,
+    "raw_return": -0.004545454545454545,
+    "excess_pp": -0.6366209262435678,
+    "drawdown": -0.004545454545454545
+   },
+   {
+    "d": "2030-09-05",
+    "h": 2,
+    "stock_wealth": 100.22727272727273,
+    "benchmark_wealth": 100.47075471698113,
+    "raw_return": 0.0022727272727272726,
+    "excess_pp": -0.2434819897084048,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-06",
+    "h": 3,
+    "stock_wealth": 100.45454545454545,
+    "benchmark_wealth": 100.3622641509434,
+    "raw_return": 0.004545454545454545,
+    "excess_pp": 0.09228130360205831,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-09",
+    "h": 4,
+    "stock_wealth": 100.45454545454545,
+    "benchmark_wealth": 100.72358490566037,
+    "raw_return": 0.004545454545454545,
+    "excess_pp": -0.26903945111492283,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-10",
+    "h": 5,
+    "stock_wealth": 101.13636363636364,
+    "benchmark_wealth": 101.14811320754717,
+    "raw_return": 0.011363636363636364,
+    "excess_pp": -0.011749571183533447,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-11",
+    "h": 6,
+    "stock_wealth": 101.36363636363636,
+    "benchmark_wealth": 100.98113207547169,
+    "raw_return": 0.013636363636363636,
+    "excess_pp": 0.38250428816466553,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-12",
+    "h": 7,
+    "stock_wealth": 101.36363636363636,
+    "benchmark_wealth": 101.37641509433962,
+    "raw_return": 0.013636363636363636,
+    "excess_pp": -0.012778730703259005,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-13",
+    "h": 8,
+    "stock_wealth": 102.27272727272727,
+    "benchmark_wealth": 101.43679245283019,
+    "raw_return": 0.022727272727272728,
+    "excess_pp": 0.8359348198970841,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-16",
+    "h": 9,
+    "stock_wealth": 102.72727272727273,
+    "benchmark_wealth": 102.01320754716981,
+    "raw_return": 0.02727272727272727,
+    "excess_pp": 0.714065180102916,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-17",
+    "h": 10,
+    "stock_wealth": 102.72727272727273,
+    "benchmark_wealth": 102.1377358490566,
+    "raw_return": 0.02727272727272727,
+    "excess_pp": 0.5895368782161235,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-18",
+    "h": 11,
+    "stock_wealth": 102.27272727272727,
+    "benchmark_wealth": 102.1622641509434,
+    "raw_return": 0.022727272727272728,
+    "excess_pp": 0.1104631217838765,
+    "drawdown": -0.004424778761061947
+   },
+   {
+    "d": "2030-09-19",
+    "h": 12,
+    "stock_wealth": 102.04545454545455,
+    "benchmark_wealth": 102.04716981132076,
+    "raw_return": 0.020454545454545454,
+    "excess_pp": -0.0017152658662092624,
+    "drawdown": -0.00663716814159292
+   },
+   {
+    "d": "2030-09-20",
+    "h": 13,
+    "stock_wealth": 102.72727272727273,
+    "benchmark_wealth": 102.1811320754717,
+    "raw_return": 0.02727272727272727,
+    "excess_pp": 0.5461406518010291,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-23",
+    "h": 14,
+    "stock_wealth": 102.95454545454545,
+    "benchmark_wealth": 102.78490566037736,
+    "raw_return": 0.029545454545454545,
+    "excess_pp": 0.16963979416809605,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-24",
+    "h": 15,
+    "stock_wealth": 103.86363636363636,
+    "benchmark_wealth": 103.06698113207547,
+    "raw_return": 0.038636363636363635,
+    "excess_pp": 0.7966552315608919,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-25",
+    "h": 16,
+    "stock_wealth": 103.4090909090909,
+    "benchmark_wealth": 102.90188679245283,
+    "raw_return": 0.03409090909090909,
+    "excess_pp": 0.5072041166380789,
+    "drawdown": -0.00437636761487965
+   },
+   {
+    "d": "2030-09-26",
+    "h": 17,
+    "stock_wealth": 103.4090909090909,
+    "benchmark_wealth": 103.18396226415095,
+    "raw_return": 0.03409090909090909,
+    "excess_pp": 0.2251286449399657,
+    "drawdown": -0.00437636761487965
+   },
+   {
+    "d": "2030-09-27",
+    "h": 18,
+    "stock_wealth": 103.86363636363636,
+    "benchmark_wealth": 103.18301886792453,
+    "raw_return": 0.038636363636363635,
+    "excess_pp": 0.6806174957118354,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-30",
+    "h": 19,
+    "stock_wealth": 104.54545454545455,
+    "benchmark_wealth": 103.77358490566037,
+    "raw_return": 0.045454545454545456,
+    "excess_pp": 0.7718696397941681,
+    "drawdown": 0.0
+   }
+  ],
+  "PK-a68372c7b0b6": [
+   {
+    "d": "2030-07-04",
+    "h": 0,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.0,
+    "excess_pp": 0.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-05",
+    "h": 1,
+    "stock_wealth": 100.5,
+    "benchmark_wealth": 100.0039603960396,
+    "raw_return": 0.005,
+    "excess_pp": 0.49603960396039604,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-08",
+    "h": 2,
+    "stock_wealth": 99.9,
+    "benchmark_wealth": 100.4950495049505,
+    "raw_return": -0.001,
+    "excess_pp": -0.595049504950495,
+    "drawdown": -0.005970149253731343
+   },
+   {
+    "d": "2030-07-09",
+    "h": 3,
+    "stock_wealth": 99.9,
+    "benchmark_wealth": 100.53069306930693,
+    "raw_return": -0.001,
+    "excess_pp": -0.6306930693069307,
+    "drawdown": -0.005970149253731343
+   },
+   {
+    "d": "2030-07-10",
+    "h": 4,
+    "stock_wealth": 100.5,
+    "benchmark_wealth": 100.72376237623763,
+    "raw_return": 0.005,
+    "excess_pp": -0.22376237623762377,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-11",
+    "h": 5,
+    "stock_wealth": 100.5,
+    "benchmark_wealth": 100.99009900990099,
+    "raw_return": 0.005,
+    "excess_pp": -0.4900990099009901,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-12",
+    "h": 6,
+    "stock_wealth": 101.0,
+    "benchmark_wealth": 101.19405940594059,
+    "raw_return": 0.01,
+    "excess_pp": -0.19405940594059407,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-15",
+    "h": 7,
+    "stock_wealth": 101.0,
+    "benchmark_wealth": 101.28514851485149,
+    "raw_return": 0.01,
+    "excess_pp": -0.2851485148514851,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-16",
+    "h": 8,
+    "stock_wealth": 101.0,
+    "benchmark_wealth": 101.48514851485149,
+    "raw_return": 0.01,
+    "excess_pp": -0.48514851485148514,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-17",
+    "h": 9,
+    "stock_wealth": 101.5,
+    "benchmark_wealth": 101.51980198019803,
+    "raw_return": 0.015,
+    "excess_pp": -0.019801980198019802,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-18",
+    "h": 10,
+    "stock_wealth": 101.5,
+    "benchmark_wealth": 101.72475247524753,
+    "raw_return": 0.015,
+    "excess_pp": -0.22475247524752476,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-19",
+    "h": 11,
+    "stock_wealth": 101.0,
+    "benchmark_wealth": 101.74851485148515,
+    "raw_return": 0.01,
+    "excess_pp": -0.7485148514851485,
+    "drawdown": -0.0049261083743842365
+   },
+   {
+    "d": "2030-07-22",
+    "h": 12,
+    "stock_wealth": 101.5,
+    "benchmark_wealth": 101.98019801980197,
+    "raw_return": 0.015,
+    "excess_pp": -0.4801980198019802,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-23",
+    "h": 13,
+    "stock_wealth": 101.5,
+    "benchmark_wealth": 102.40693069306931,
+    "raw_return": 0.015,
+    "excess_pp": -0.906930693069307,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-24",
+    "h": 14,
+    "stock_wealth": 102.5,
+    "benchmark_wealth": 102.47128712871287,
+    "raw_return": 0.025,
+    "excess_pp": 0.028712871287128714,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-25",
+    "h": 15,
+    "stock_wealth": 101.5,
+    "benchmark_wealth": 102.69009900990099,
+    "raw_return": 0.015,
+    "excess_pp": -1.19009900990099,
+    "drawdown": -0.00975609756097561
+   },
+   {
+    "d": "2030-07-26",
+    "h": 16,
+    "stock_wealth": 102.5,
+    "benchmark_wealth": 102.97029702970298,
+    "raw_return": 0.025,
+    "excess_pp": -0.47029702970297027,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-29",
+    "h": 17,
+    "stock_wealth": 102.0,
+    "benchmark_wealth": 102.88217821782179,
+    "raw_return": 0.02,
+    "excess_pp": -0.8821782178217822,
+    "drawdown": -0.004878048780487805
+   },
+   {
+    "d": "2030-07-30",
+    "h": 18,
+    "stock_wealth": 102.5,
+    "benchmark_wealth": 102.67425742574257,
+    "raw_return": 0.025,
+    "excess_pp": -0.17425742574257425,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-31",
+    "h": 19,
+    "stock_wealth": 102.5,
+    "benchmark_wealth": 102.91089108910892,
+    "raw_return": 0.025,
+    "excess_pp": -0.41089108910891087,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-01",
+    "h": 20,
+    "stock_wealth": 102.5,
+    "benchmark_wealth": 102.64851485148515,
+    "raw_return": 0.025,
+    "excess_pp": -0.1485148514851485,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-02",
+    "h": 21,
+    "stock_wealth": 103.0,
+    "benchmark_wealth": 102.60891089108911,
+    "raw_return": 0.03,
+    "excess_pp": 0.3910891089108911,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-05",
+    "h": 22,
+    "stock_wealth": 102.5,
+    "benchmark_wealth": 102.5950495049505,
+    "raw_return": 0.025,
+    "excess_pp": -0.09504950495049505,
+    "drawdown": -0.0048543689320388345
+   },
+   {
+    "d": "2030-08-06",
+    "h": 23,
+    "stock_wealth": 102.5,
+    "benchmark_wealth": 102.47524752475248,
+    "raw_return": 0.025,
+    "excess_pp": 0.024752475247524754,
+    "drawdown": -0.0048543689320388345
+   },
+   {
+    "d": "2030-08-07",
+    "h": 24,
+    "stock_wealth": 103.5,
+    "benchmark_wealth": 101.42673267326732,
+    "raw_return": 0.035,
+    "excess_pp": 2.0732673267326733,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-08",
+    "h": 25,
+    "stock_wealth": 103.0,
+    "benchmark_wealth": 100.72475247524753,
+    "raw_return": 0.03,
+    "excess_pp": 2.275247524752475,
+    "drawdown": -0.004830917874396135
+   },
+   {
+    "d": "2030-08-09",
+    "h": 26,
+    "stock_wealth": 103.0,
+    "benchmark_wealth": 99.89207920792079,
+    "raw_return": 0.03,
+    "excess_pp": 3.107920792079208,
+    "drawdown": -0.004830917874396135
+   },
+   {
+    "d": "2030-08-12",
+    "h": 27,
+    "stock_wealth": 104.0,
+    "benchmark_wealth": 97.02970297029702,
+    "raw_return": 0.04,
+    "excess_pp": 6.97029702970297,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-13",
+    "h": 28,
+    "stock_wealth": 104.0,
+    "benchmark_wealth": 97.21485148514851,
+    "raw_return": 0.04,
+    "excess_pp": 6.785148514851485,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-14",
+    "h": 29,
+    "stock_wealth": 103.0,
+    "benchmark_wealth": 97.6990099009901,
+    "raw_return": 0.03,
+    "excess_pp": 5.300990099009901,
+    "drawdown": -0.009615384615384616
+   },
+   {
+    "d": "2030-08-15",
+    "h": 30,
+    "stock_wealth": 103.5,
+    "benchmark_wealth": 97.78316831683168,
+    "raw_return": 0.035,
+    "excess_pp": 5.716831683168317,
+    "drawdown": -0.004807692307692308
+   },
+   {
+    "d": "2030-08-16",
+    "h": 31,
+    "stock_wealth": 103.5,
+    "benchmark_wealth": 98.12772277227722,
+    "raw_return": 0.035,
+    "excess_pp": 5.372277227722773,
+    "drawdown": -0.004807692307692308
+   },
+   {
+    "d": "2030-08-19",
+    "h": 32,
+    "stock_wealth": 104.0,
+    "benchmark_wealth": 98.75049504950495,
+    "raw_return": 0.04,
+    "excess_pp": 5.24950495049505,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-20",
+    "h": 33,
+    "stock_wealth": 104.5,
+    "benchmark_wealth": 99.00990099009901,
+    "raw_return": 0.045,
+    "excess_pp": 5.49009900990099,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-21",
+    "h": 34,
+    "stock_wealth": 104.0,
+    "benchmark_wealth": 99.39504950495049,
+    "raw_return": 0.04,
+    "excess_pp": 4.604950495049505,
+    "drawdown": -0.004784688995215311
+   },
+   {
+    "d": "2030-08-22",
+    "h": 35,
+    "stock_wealth": 104.5,
+    "benchmark_wealth": 99.76633663366337,
+    "raw_return": 0.045,
+    "excess_pp": 4.733663366336634,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-23",
+    "h": 36,
+    "stock_wealth": 104.0,
+    "benchmark_wealth": 100.08514851485148,
+    "raw_return": 0.04,
+    "excess_pp": 3.9148514851485148,
+    "drawdown": -0.004784688995215311
+   },
+   {
+    "d": "2030-08-26",
+    "h": 37,
+    "stock_wealth": 104.5,
+    "benchmark_wealth": 101.43564356435644,
+    "raw_return": 0.045,
+    "excess_pp": 3.0643564356435644,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-27",
+    "h": 38,
+    "stock_wealth": 105.5,
+    "benchmark_wealth": 102.18019801980198,
+    "raw_return": 0.055,
+    "excess_pp": 3.3198019801980196,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-28",
+    "h": 39,
+    "stock_wealth": 105.0,
+    "benchmark_wealth": 102.41881188118812,
+    "raw_return": 0.05,
+    "excess_pp": 2.5811881188118813,
+    "drawdown": -0.004739336492890996
+   },
+   {
+    "d": "2030-08-29",
+    "h": 40,
+    "stock_wealth": 105.0,
+    "benchmark_wealth": 102.81287128712871,
+    "raw_return": 0.05,
+    "excess_pp": 2.1871287128712873,
+    "drawdown": -0.004739336492890996
+   },
+   {
+    "d": "2030-08-30",
+    "h": 41,
+    "stock_wealth": 105.5,
+    "benchmark_wealth": 103.41881188118812,
+    "raw_return": 0.055,
+    "excess_pp": 2.0811881188118813,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-03",
+    "h": 42,
+    "stock_wealth": 105.5,
+    "benchmark_wealth": 104.95049504950495,
+    "raw_return": 0.055,
+    "excess_pp": 0.5495049504950495,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-04",
+    "h": 43,
+    "stock_wealth": 105.5,
+    "benchmark_wealth": 105.14158415841584,
+    "raw_return": 0.055,
+    "excess_pp": 0.3584158415841584,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-05",
+    "h": 44,
+    "stock_wealth": 105.0,
+    "benchmark_wealth": 105.44455445544554,
+    "raw_return": 0.05,
+    "excess_pp": -0.44455445544554456,
+    "drawdown": -0.004739336492890996
+   },
+   {
+    "d": "2030-09-06",
+    "h": 45,
+    "stock_wealth": 106.0,
+    "benchmark_wealth": 105.33069306930693,
+    "raw_return": 0.06,
+    "excess_pp": 0.6693069306930693,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-09",
+    "h": 46,
+    "stock_wealth": 106.5,
+    "benchmark_wealth": 105.70990099009902,
+    "raw_return": 0.065,
+    "excess_pp": 0.7900990099009901,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-10",
+    "h": 47,
+    "stock_wealth": 107.0,
+    "benchmark_wealth": 106.15544554455445,
+    "raw_return": 0.07,
+    "excess_pp": 0.8445544554455445,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-11",
+    "h": 48,
+    "stock_wealth": 106.5,
+    "benchmark_wealth": 105.98019801980197,
+    "raw_return": 0.065,
+    "excess_pp": 0.5198019801980198,
+    "drawdown": -0.004672897196261682
+   },
+   {
+    "d": "2030-09-12",
+    "h": 49,
+    "stock_wealth": 106.0,
+    "benchmark_wealth": 106.39504950495049,
+    "raw_return": 0.06,
+    "excess_pp": -0.39504950495049507,
+    "drawdown": -0.009345794392523364
+   },
+   {
+    "d": "2030-09-13",
+    "h": 50,
+    "stock_wealth": 106.5,
+    "benchmark_wealth": 106.45841584158416,
+    "raw_return": 0.065,
+    "excess_pp": 0.041584158415841586,
+    "drawdown": -0.004672897196261682
+   },
+   {
+    "d": "2030-09-16",
+    "h": 51,
+    "stock_wealth": 107.0,
+    "benchmark_wealth": 107.06336633663366,
+    "raw_return": 0.07,
+    "excess_pp": -0.06336633663366337,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-17",
+    "h": 52,
+    "stock_wealth": 107.0,
+    "benchmark_wealth": 107.19405940594059,
+    "raw_return": 0.07,
+    "excess_pp": -0.19405940594059407,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-18",
+    "h": 53,
+    "stock_wealth": 106.5,
+    "benchmark_wealth": 107.21980198019801,
+    "raw_return": 0.065,
+    "excess_pp": -0.7198019801980198,
+    "drawdown": -0.004672897196261682
+   },
+   {
+    "d": "2030-09-19",
+    "h": 54,
+    "stock_wealth": 106.5,
+    "benchmark_wealth": 107.0990099009901,
+    "raw_return": 0.065,
+    "excess_pp": -0.599009900990099,
+    "drawdown": -0.004672897196261682
+   },
+   {
+    "d": "2030-09-20",
+    "h": 55,
+    "stock_wealth": 107.0,
+    "benchmark_wealth": 107.23960396039604,
+    "raw_return": 0.07,
+    "excess_pp": -0.2396039603960396,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-23",
+    "h": 56,
+    "stock_wealth": 107.5,
+    "benchmark_wealth": 107.87326732673267,
+    "raw_return": 0.075,
+    "excess_pp": -0.37326732673267327,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-24",
+    "h": 57,
+    "stock_wealth": 108.0,
+    "benchmark_wealth": 108.16930693069307,
+    "raw_return": 0.08,
+    "excess_pp": -0.16930693069306932,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-25",
+    "h": 58,
+    "stock_wealth": 107.5,
+    "benchmark_wealth": 107.9960396039604,
+    "raw_return": 0.075,
+    "excess_pp": -0.49603960396039604,
+    "drawdown": -0.004629629629629629
+   },
+   {
+    "d": "2030-09-26",
+    "h": 59,
+    "stock_wealth": 107.0,
+    "benchmark_wealth": 108.29207920792079,
+    "raw_return": 0.07,
+    "excess_pp": -1.2920792079207921,
+    "drawdown": -0.009259259259259259
+   },
+   {
+    "d": "2030-09-27",
+    "h": 60,
+    "stock_wealth": 108.0,
+    "benchmark_wealth": 108.2910891089109,
+    "raw_return": 0.08,
+    "excess_pp": -0.29108910891089107,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-30",
+    "h": 61,
+    "stock_wealth": 108.0,
+    "benchmark_wealth": 108.91089108910892,
+    "raw_return": 0.08,
+    "excess_pp": -0.9108910891089109,
+    "drawdown": 0.0
+   }
+  ],
+  "PK-d80e8b9f4603": [
+   {
+    "d": "2030-07-16",
+    "h": 0,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.0,
+    "excess_pp": 0.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-17",
+    "h": 1,
+    "stock_wealth": 100.37037037037037,
+    "benchmark_wealth": 100.03414634146341,
+    "raw_return": 0.003703703703703704,
+    "excess_pp": 0.33622402890695574,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-18",
+    "h": 2,
+    "stock_wealth": 99.62962962962963,
+    "benchmark_wealth": 100.23609756097561,
+    "raw_return": -0.003703703703703704,
+    "excess_pp": -0.6064679313459801,
+    "drawdown": -0.007380073800738007
+   },
+   {
+    "d": "2030-07-19",
+    "h": 3,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.25951219512196,
+    "raw_return": 0.0,
+    "excess_pp": -0.25951219512195123,
+    "drawdown": -0.0036900369003690036
+   },
+   {
+    "d": "2030-07-22",
+    "h": 4,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.48780487804878,
+    "raw_return": 0.0,
+    "excess_pp": -0.4878048780487805,
+    "drawdown": -0.0036900369003690036
+   },
+   {
+    "d": "2030-07-23",
+    "h": 5,
+    "stock_wealth": 100.92592592592592,
+    "benchmark_wealth": 100.90829268292683,
+    "raw_return": 0.009259259259259259,
+    "excess_pp": 0.017633242999096656,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-24",
+    "h": 6,
+    "stock_wealth": 100.92592592592592,
+    "benchmark_wealth": 100.97170731707317,
+    "raw_return": 0.009259259259259259,
+    "excess_pp": -0.045781391147244804,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-25",
+    "h": 7,
+    "stock_wealth": 100.18518518518519,
+    "benchmark_wealth": 101.18731707317073,
+    "raw_return": 0.001851851851851852,
+    "excess_pp": -1.0021318879855465,
+    "drawdown": -0.007339449541284404
+   },
+   {
+    "d": "2030-07-26",
+    "h": 8,
+    "stock_wealth": 101.48148148148148,
+    "benchmark_wealth": 101.46341463414635,
+    "raw_return": 0.014814814814814815,
+    "excess_pp": 0.018066847335140017,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-29",
+    "h": 9,
+    "stock_wealth": 101.66666666666667,
+    "benchmark_wealth": 101.37658536585366,
+    "raw_return": 0.016666666666666666,
+    "excess_pp": 0.29008130081300815,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-07-30",
+    "h": 10,
+    "stock_wealth": 101.29629629629629,
+    "benchmark_wealth": 101.17170731707317,
+    "raw_return": 0.012962962962962963,
+    "excess_pp": 0.12458897922312556,
+    "drawdown": -0.0036429872495446266
+   },
+   {
+    "d": "2030-07-31",
+    "h": 11,
+    "stock_wealth": 101.48148148148148,
+    "benchmark_wealth": 101.40487804878049,
+    "raw_return": 0.014814814814814815,
+    "excess_pp": 0.07660343270099368,
+    "drawdown": -0.0018214936247723133
+   },
+   {
+    "d": "2030-08-01",
+    "h": 12,
+    "stock_wealth": 100.92592592592592,
+    "benchmark_wealth": 101.14634146341463,
+    "raw_return": 0.009259259259259259,
+    "excess_pp": -0.2204155374887082,
+    "drawdown": -0.007285974499089253
+   },
+   {
+    "d": "2030-08-02",
+    "h": 13,
+    "stock_wealth": 100.92592592592592,
+    "benchmark_wealth": 101.10731707317073,
+    "raw_return": 0.009259259259259259,
+    "excess_pp": -0.1813911472448058,
+    "drawdown": -0.007285974499089253
+   },
+   {
+    "d": "2030-08-05",
+    "h": 14,
+    "stock_wealth": 101.66666666666667,
+    "benchmark_wealth": 101.09365853658537,
+    "raw_return": 0.016666666666666666,
+    "excess_pp": 0.5730081300813008,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-06",
+    "h": 15,
+    "stock_wealth": 101.29629629629629,
+    "benchmark_wealth": 100.97560975609755,
+    "raw_return": 0.012962962962962963,
+    "excess_pp": 0.3206865401987353,
+    "drawdown": -0.0036429872495446266
+   },
+   {
+    "d": "2030-08-07",
+    "h": 16,
+    "stock_wealth": 101.48148148148148,
+    "benchmark_wealth": 99.94243902439024,
+    "raw_return": 0.014814814814814815,
+    "excess_pp": 1.5390424570912375,
+    "drawdown": -0.0018214936247723133
+   },
+   {
+    "d": "2030-08-08",
+    "h": 17,
+    "stock_wealth": 101.66666666666667,
+    "benchmark_wealth": 99.25073170731707,
+    "raw_return": 0.016666666666666666,
+    "excess_pp": 2.4159349593495936,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-09",
+    "h": 18,
+    "stock_wealth": 101.48148148148148,
+    "benchmark_wealth": 98.43024390243903,
+    "raw_return": 0.014814814814814815,
+    "excess_pp": 3.051237579042457,
+    "drawdown": -0.0018214936247723133
+   },
+   {
+    "d": "2030-08-12",
+    "h": 19,
+    "stock_wealth": 102.22222222222223,
+    "benchmark_wealth": 95.60975609756098,
+    "raw_return": 0.022222222222222223,
+    "excess_pp": 6.612466124661246,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-13",
+    "h": 20,
+    "stock_wealth": 102.4074074074074,
+    "benchmark_wealth": 95.79219512195122,
+    "raw_return": 0.024074074074074074,
+    "excess_pp": 6.615212285456188,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-14",
+    "h": 21,
+    "stock_wealth": 102.96296296296296,
+    "benchmark_wealth": 96.26926829268292,
+    "raw_return": 0.02962962962962963,
+    "excess_pp": 6.693694670280036,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-15",
+    "h": 22,
+    "stock_wealth": 102.5925925925926,
+    "benchmark_wealth": 96.35219512195123,
+    "raw_return": 0.025925925925925925,
+    "excess_pp": 6.240397470641373,
+    "drawdown": -0.0035971223021582736
+   },
+   {
+    "d": "2030-08-16",
+    "h": 23,
+    "stock_wealth": 102.77777777777777,
+    "benchmark_wealth": 96.69170731707317,
+    "raw_return": 0.027777777777777776,
+    "excess_pp": 6.086070460704607,
+    "drawdown": -0.0017985611510791368
+   },
+   {
+    "d": "2030-08-19",
+    "h": 24,
+    "stock_wealth": 102.96296296296296,
+    "benchmark_wealth": 97.30536585365854,
+    "raw_return": 0.02962962962962963,
+    "excess_pp": 5.657597109304426,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-20",
+    "h": 25,
+    "stock_wealth": 103.14814814814815,
+    "benchmark_wealth": 97.5609756097561,
+    "raw_return": 0.03148148148148148,
+    "excess_pp": 5.587172538392051,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-21",
+    "h": 26,
+    "stock_wealth": 102.96296296296296,
+    "benchmark_wealth": 97.94048780487805,
+    "raw_return": 0.02962962962962963,
+    "excess_pp": 5.022475158084914,
+    "drawdown": -0.0017953321364452424
+   },
+   {
+    "d": "2030-08-22",
+    "h": 27,
+    "stock_wealth": 102.96296296296296,
+    "benchmark_wealth": 98.30634146341464,
+    "raw_return": 0.02962962962962963,
+    "excess_pp": 4.656621499548328,
+    "drawdown": -0.0017953321364452424
+   },
+   {
+    "d": "2030-08-23",
+    "h": 28,
+    "stock_wealth": 103.88888888888889,
+    "benchmark_wealth": 98.62048780487805,
+    "raw_return": 0.03888888888888889,
+    "excess_pp": 5.26840108401084,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-26",
+    "h": 29,
+    "stock_wealth": 104.07407407407408,
+    "benchmark_wealth": 99.95121951219512,
+    "raw_return": 0.040740740740740744,
+    "excess_pp": 4.1228545618789525,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-27",
+    "h": 30,
+    "stock_wealth": 104.07407407407408,
+    "benchmark_wealth": 100.68487804878049,
+    "raw_return": 0.040740740740740744,
+    "excess_pp": 3.3891960252935864,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-28",
+    "h": 31,
+    "stock_wealth": 103.88888888888889,
+    "benchmark_wealth": 100.92,
+    "raw_return": 0.03888888888888889,
+    "excess_pp": 2.968888888888889,
+    "drawdown": -0.0017793594306049821
+   },
+   {
+    "d": "2030-08-29",
+    "h": 32,
+    "stock_wealth": 103.51851851851852,
+    "benchmark_wealth": 101.30829268292683,
+    "raw_return": 0.03518518518518519,
+    "excess_pp": 2.210225835591689,
+    "drawdown": -0.005338078291814947
+   },
+   {
+    "d": "2030-08-30",
+    "h": 33,
+    "stock_wealth": 103.51851851851852,
+    "benchmark_wealth": 101.90536585365854,
+    "raw_return": 0.03518518518518519,
+    "excess_pp": 1.6131526648599819,
+    "drawdown": -0.005338078291814947
+   },
+   {
+    "d": "2030-09-03",
+    "h": 34,
+    "stock_wealth": 103.88888888888889,
+    "benchmark_wealth": 103.41463414634147,
+    "raw_return": 0.03888888888888889,
+    "excess_pp": 0.4742547425474255,
+    "drawdown": -0.0017793594306049821
+   },
+   {
+    "d": "2030-09-04",
+    "h": 35,
+    "stock_wealth": 103.70370370370371,
+    "benchmark_wealth": 103.6029268292683,
+    "raw_return": 0.037037037037037035,
+    "excess_pp": 0.10077687443541102,
+    "drawdown": -0.0035587188612099642
+   },
+   {
+    "d": "2030-09-05",
+    "h": 36,
+    "stock_wealth": 104.62962962962963,
+    "benchmark_wealth": 103.90146341463415,
+    "raw_return": 0.046296296296296294,
+    "excess_pp": 0.7281662149954833,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-06",
+    "h": 37,
+    "stock_wealth": 104.25925925925925,
+    "benchmark_wealth": 103.78926829268293,
+    "raw_return": 0.04259259259259259,
+    "excess_pp": 0.46999096657633244,
+    "drawdown": -0.0035398230088495575
+   },
+   {
+    "d": "2030-09-09",
+    "h": 38,
+    "stock_wealth": 105.18518518518519,
+    "benchmark_wealth": 104.16292682926829,
+    "raw_return": 0.05185185185185185,
+    "excess_pp": 1.0222583559168925,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-10",
+    "h": 39,
+    "stock_wealth": 104.62962962962963,
+    "benchmark_wealth": 104.6019512195122,
+    "raw_return": 0.046296296296296294,
+    "excess_pp": 0.027678410117434507,
+    "drawdown": -0.00528169014084507
+   },
+   {
+    "d": "2030-09-11",
+    "h": 40,
+    "stock_wealth": 105.37037037037037,
+    "benchmark_wealth": 104.42926829268292,
+    "raw_return": 0.053703703703703705,
+    "excess_pp": 0.9411020776874436,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-12",
+    "h": 41,
+    "stock_wealth": 105.37037037037037,
+    "benchmark_wealth": 104.83804878048781,
+    "raw_return": 0.053703703703703705,
+    "excess_pp": 0.5323215898825655,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-13",
+    "h": 42,
+    "stock_wealth": 104.44444444444444,
+    "benchmark_wealth": 104.90048780487805,
+    "raw_return": 0.044444444444444446,
+    "excess_pp": -0.45604336043360433,
+    "drawdown": -0.008787346221441126
+   },
+   {
+    "d": "2030-09-16",
+    "h": 43,
+    "stock_wealth": 105.0,
+    "benchmark_wealth": 105.49658536585366,
+    "raw_return": 0.05,
+    "excess_pp": -0.49658536585365853,
+    "drawdown": -0.0035149384885764497
+   },
+   {
+    "d": "2030-09-17",
+    "h": 44,
+    "stock_wealth": 105.92592592592592,
+    "benchmark_wealth": 105.62536585365854,
+    "raw_return": 0.05925925925925926,
+    "excess_pp": 0.30056007226738934,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-18",
+    "h": 45,
+    "stock_wealth": 105.37037037037037,
+    "benchmark_wealth": 105.65073170731708,
+    "raw_return": 0.053703703703703705,
+    "excess_pp": -0.2803613369467028,
+    "drawdown": -0.005244755244755245
+   },
+   {
+    "d": "2030-09-19",
+    "h": 46,
+    "stock_wealth": 106.11111111111111,
+    "benchmark_wealth": 105.53170731707317,
+    "raw_return": 0.06111111111111111,
+    "excess_pp": 0.5794037940379404,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-20",
+    "h": 47,
+    "stock_wealth": 105.55555555555556,
+    "benchmark_wealth": 105.67024390243903,
+    "raw_return": 0.05555555555555555,
+    "excess_pp": -0.11468834688346884,
+    "drawdown": -0.005235602094240838
+   },
+   {
+    "d": "2030-09-23",
+    "h": 48,
+    "stock_wealth": 105.37037037037037,
+    "benchmark_wealth": 106.29463414634147,
+    "raw_return": 0.053703703703703705,
+    "excess_pp": -0.924263775971093,
+    "drawdown": -0.006980802792321117
+   },
+   {
+    "d": "2030-09-24",
+    "h": 49,
+    "stock_wealth": 106.11111111111111,
+    "benchmark_wealth": 106.58634146341464,
+    "raw_return": 0.06111111111111111,
+    "excess_pp": -0.47523035230352306,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-25",
+    "h": 50,
+    "stock_wealth": 106.48148148148148,
+    "benchmark_wealth": 106.41560975609757,
+    "raw_return": 0.06481481481481481,
+    "excess_pp": 0.06587172538392051,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-26",
+    "h": 51,
+    "stock_wealth": 105.92592592592592,
+    "benchmark_wealth": 106.70731707317073,
+    "raw_return": 0.05925925925925926,
+    "excess_pp": -0.7813911472448057,
+    "drawdown": -0.0052173913043478265
+   },
+   {
+    "d": "2030-09-27",
+    "h": 52,
+    "stock_wealth": 105.74074074074075,
+    "benchmark_wealth": 106.70634146341463,
+    "raw_return": 0.05740740740740741,
+    "excess_pp": -0.9656007226738934,
+    "drawdown": -0.006956521739130435
+   },
+   {
+    "d": "2030-09-30",
+    "h": 53,
+    "stock_wealth": 106.48148148148148,
+    "benchmark_wealth": 107.3170731707317,
+    "raw_return": 0.06481481481481481,
+    "excess_pp": -0.8355916892502259,
+    "drawdown": 0.0
+   }
+  ],
+  "PK-fe1813bf6c37": [
+   {
+    "d": "2030-08-06",
+    "h": 0,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.0,
+    "excess_pp": 0.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-07",
+    "h": 1,
+    "stock_wealth": 100.25,
+    "benchmark_wealth": 98.9768115942029,
+    "raw_return": 0.0025,
+    "excess_pp": 1.2731884057971015,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-08",
+    "h": 2,
+    "stock_wealth": 100.25,
+    "benchmark_wealth": 98.29178743961353,
+    "raw_return": 0.0025,
+    "excess_pp": 1.9582125603864735,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-09",
+    "h": 3,
+    "stock_wealth": 100.75,
+    "benchmark_wealth": 97.4792270531401,
+    "raw_return": 0.0075,
+    "excess_pp": 3.2707729468599034,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-12",
+    "h": 4,
+    "stock_wealth": 102.875,
+    "benchmark_wealth": 94.68599033816425,
+    "raw_return": 0.02875,
+    "excess_pp": 8.18900966183575,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-13",
+    "h": 5,
+    "stock_wealth": 102.625,
+    "benchmark_wealth": 94.86666666666666,
+    "raw_return": 0.02625,
+    "excess_pp": 7.758333333333334,
+    "drawdown": -0.002430133657351154
+   },
+   {
+    "d": "2030-08-14",
+    "h": 6,
+    "stock_wealth": 103.625,
+    "benchmark_wealth": 95.3391304347826,
+    "raw_return": 0.03625,
+    "excess_pp": 8.285869565217391,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-15",
+    "h": 7,
+    "stock_wealth": 103.375,
+    "benchmark_wealth": 95.42125603864734,
+    "raw_return": 0.03375,
+    "excess_pp": 7.953743961352657,
+    "drawdown": -0.0024125452352231603
+   },
+   {
+    "d": "2030-08-16",
+    "h": 8,
+    "stock_wealth": 104.0,
+    "benchmark_wealth": 95.75748792270531,
+    "raw_return": 0.04,
+    "excess_pp": 8.242512077294686,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-19",
+    "h": 9,
+    "stock_wealth": 105.0,
+    "benchmark_wealth": 96.36521739130434,
+    "raw_return": 0.05,
+    "excess_pp": 8.634782608695652,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-20",
+    "h": 10,
+    "stock_wealth": 105.0,
+    "benchmark_wealth": 96.61835748792271,
+    "raw_return": 0.05,
+    "excess_pp": 8.381642512077295,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-21",
+    "h": 11,
+    "stock_wealth": 105.75,
+    "benchmark_wealth": 96.99420289855072,
+    "raw_return": 0.0575,
+    "excess_pp": 8.755797101449275,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-22",
+    "h": 12,
+    "stock_wealth": 105.75,
+    "benchmark_wealth": 97.35652173913043,
+    "raw_return": 0.0575,
+    "excess_pp": 8.393478260869566,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-23",
+    "h": 13,
+    "stock_wealth": 105.25,
+    "benchmark_wealth": 97.66763285024155,
+    "raw_return": 0.0525,
+    "excess_pp": 7.582367149758454,
+    "drawdown": -0.004728132387706856
+   },
+   {
+    "d": "2030-08-26",
+    "h": 14,
+    "stock_wealth": 106.75,
+    "benchmark_wealth": 98.98550724637681,
+    "raw_return": 0.0675,
+    "excess_pp": 7.7644927536231885,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-27",
+    "h": 15,
+    "stock_wealth": 107.0,
+    "benchmark_wealth": 99.712077294686,
+    "raw_return": 0.07,
+    "excess_pp": 7.28792270531401,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-08-28",
+    "h": 16,
+    "stock_wealth": 106.75,
+    "benchmark_wealth": 99.94492753623189,
+    "raw_return": 0.0675,
+    "excess_pp": 6.805072463768116,
+    "drawdown": -0.002336448598130841
+   },
+   {
+    "d": "2030-08-29",
+    "h": 17,
+    "stock_wealth": 106.75,
+    "benchmark_wealth": 100.32946859903382,
+    "raw_return": 0.0675,
+    "excess_pp": 6.420531400966183,
+    "drawdown": -0.002336448598130841
+   },
+   {
+    "d": "2030-08-30",
+    "h": 18,
+    "stock_wealth": 108.0,
+    "benchmark_wealth": 100.9207729468599,
+    "raw_return": 0.08,
+    "excess_pp": 7.079227053140096,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-03",
+    "h": 19,
+    "stock_wealth": 108.5,
+    "benchmark_wealth": 102.41545893719807,
+    "raw_return": 0.085,
+    "excess_pp": 6.084541062801932,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-04",
+    "h": 20,
+    "stock_wealth": 108.5,
+    "benchmark_wealth": 102.60193236714976,
+    "raw_return": 0.085,
+    "excess_pp": 5.898067632850242,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-05",
+    "h": 21,
+    "stock_wealth": 109.0,
+    "benchmark_wealth": 102.8975845410628,
+    "raw_return": 0.09,
+    "excess_pp": 6.102415458937198,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-06",
+    "h": 22,
+    "stock_wealth": 109.0,
+    "benchmark_wealth": 102.78647342995168,
+    "raw_return": 0.09,
+    "excess_pp": 6.213526570048309,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-09",
+    "h": 23,
+    "stock_wealth": 110.5,
+    "benchmark_wealth": 103.15652173913044,
+    "raw_return": 0.105,
+    "excess_pp": 7.343478260869565,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-10",
+    "h": 24,
+    "stock_wealth": 110.5,
+    "benchmark_wealth": 103.59130434782608,
+    "raw_return": 0.105,
+    "excess_pp": 6.908695652173913,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-11",
+    "h": 25,
+    "stock_wealth": 110.0,
+    "benchmark_wealth": 103.42028985507247,
+    "raw_return": 0.1,
+    "excess_pp": 6.579710144927536,
+    "drawdown": -0.004524886877828055
+   },
+   {
+    "d": "2030-09-12",
+    "h": 26,
+    "stock_wealth": 111.25,
+    "benchmark_wealth": 103.82512077294686,
+    "raw_return": 0.1125,
+    "excess_pp": 7.4248792270531405,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-13",
+    "h": 27,
+    "stock_wealth": 110.5,
+    "benchmark_wealth": 103.88695652173914,
+    "raw_return": 0.105,
+    "excess_pp": 6.613043478260869,
+    "drawdown": -0.006741573033707865
+   },
+   {
+    "d": "2030-09-16",
+    "h": 28,
+    "stock_wealth": 111.5,
+    "benchmark_wealth": 104.47729468599034,
+    "raw_return": 0.115,
+    "excess_pp": 7.022705314009662,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-17",
+    "h": 29,
+    "stock_wealth": 111.5,
+    "benchmark_wealth": 104.6048309178744,
+    "raw_return": 0.115,
+    "excess_pp": 6.895169082125604,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-18",
+    "h": 30,
+    "stock_wealth": 112.75,
+    "benchmark_wealth": 104.62995169082126,
+    "raw_return": 0.1275,
+    "excess_pp": 8.120048309178744,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-19",
+    "h": 31,
+    "stock_wealth": 112.25,
+    "benchmark_wealth": 104.512077294686,
+    "raw_return": 0.1225,
+    "excess_pp": 7.73792270531401,
+    "drawdown": -0.004434589800443459
+   },
+   {
+    "d": "2030-09-20",
+    "h": 32,
+    "stock_wealth": 113.0,
+    "benchmark_wealth": 104.64927536231885,
+    "raw_return": 0.13,
+    "excess_pp": 8.350724637681159,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-23",
+    "h": 33,
+    "stock_wealth": 113.25,
+    "benchmark_wealth": 105.26763285024154,
+    "raw_return": 0.1325,
+    "excess_pp": 7.9823671497584545,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-24",
+    "h": 34,
+    "stock_wealth": 114.0,
+    "benchmark_wealth": 105.55652173913043,
+    "raw_return": 0.14,
+    "excess_pp": 8.443478260869565,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-25",
+    "h": 35,
+    "stock_wealth": 114.5,
+    "benchmark_wealth": 105.38743961352657,
+    "raw_return": 0.145,
+    "excess_pp": 9.11256038647343,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-26",
+    "h": 36,
+    "stock_wealth": 114.5,
+    "benchmark_wealth": 105.67632850241546,
+    "raw_return": 0.145,
+    "excess_pp": 8.823671497584542,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-27",
+    "h": 37,
+    "stock_wealth": 114.75,
+    "benchmark_wealth": 105.67536231884058,
+    "raw_return": 0.1475,
+    "excess_pp": 9.07463768115942,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2030-09-30",
+    "h": 38,
+    "stock_wealth": 115.5,
+    "benchmark_wealth": 106.28019323671498,
+    "raw_return": 0.155,
+    "excess_pp": 9.219806763285025,
+    "drawdown": 0.0
+   }
+  ]
+ },
+ "benchmark_series": [
+  {
+   "d": "2030-07-02",
+   "close": 1000.0
+  },
+  {
+   "d": "2030-07-03",
+   "close": 1004.61
+  },
+  {
+   "d": "2030-07-04",
+   "close": 1010.0
+  },
+  {
+   "d": "2030-07-05",
+   "close": 1010.04
+  },
+  {
+   "d": "2030-07-08",
+   "close": 1015.0
+  },
+  {
+   "d": "2030-07-09",
+   "close": 1015.36
+  },
+  {
+   "d": "2030-07-10",
+   "close": 1017.31
+  },
+  {
+   "d": "2030-07-11",
+   "close": 1020.0
+  },
+  {
+   "d": "2030-07-12",
+   "close": 1022.06
+  },
+  {
+   "d": "2030-07-15",
+   "close": 1022.98
+  },
+  {
+   "d": "2030-07-16",
+   "close": 1025.0
+  },
+  {
+   "d": "2030-07-17",
+   "close": 1025.35
+  },
+  {
+   "d": "2030-07-18",
+   "close": 1027.42
+  },
+  {
+   "d": "2030-07-19",
+   "close": 1027.66
+  },
+  {
+   "d": "2030-07-22",
+   "close": 1030.0
+  },
+  {
+   "d": "2030-07-23",
+   "close": 1034.31
+  },
+  {
+   "d": "2030-07-24",
+   "close": 1034.96
+  },
+  {
+   "d": "2030-07-25",
+   "close": 1037.17
+  },
+  {
+   "d": "2030-07-26",
+   "close": 1040.0
+  },
+  {
+   "d": "2030-07-29",
+   "close": 1039.11
+  },
+  {
+   "d": "2030-07-30",
+   "close": 1037.01
+  },
+  {
+   "d": "2030-07-31",
+   "close": 1039.4
+  },
+  {
+   "d": "2030-08-01",
+   "close": 1036.75
+  },
+  {
+   "d": "2030-08-02",
+   "close": 1036.35
+  },
+  {
+   "d": "2030-08-05",
+   "close": 1036.21
+  },
+  {
+   "d": "2030-08-06",
+   "close": 1035.0
+  },
+  {
+   "d": "2030-08-07",
+   "close": 1024.41
+  },
+  {
+   "d": "2030-08-08",
+   "close": 1017.32
+  },
+  {
+   "d": "2030-08-09",
+   "close": 1008.91
+  },
+  {
+   "d": "2030-08-12",
+   "close": 980.0
+  },
+  {
+   "d": "2030-08-13",
+   "close": 981.87
+  },
+  {
+   "d": "2030-08-14",
+   "close": 986.76
+  },
+  {
+   "d": "2030-08-15",
+   "close": 987.61
+  },
+  {
+   "d": "2030-08-16",
+   "close": 991.09
+  },
+  {
+   "d": "2030-08-19",
+   "close": 997.38
+  },
+  {
+   "d": "2030-08-20",
+   "close": 1000.0
+  },
+  {
+   "d": "2030-08-21",
+   "close": 1003.89
+  },
+  {
+   "d": "2030-08-22",
+   "close": 1007.64
+  },
+  {
+   "d": "2030-08-23",
+   "close": 1010.86
+  },
+  {
+   "d": "2030-08-26",
+   "close": 1024.5
+  },
+  {
+   "d": "2030-08-27",
+   "close": 1032.02
+  },
+  {
+   "d": "2030-08-28",
+   "close": 1034.43
+  },
+  {
+   "d": "2030-08-29",
+   "close": 1038.41
+  },
+  {
+   "d": "2030-08-30",
+   "close": 1044.53
+  },
+  {
+   "d": "2030-09-03",
+   "close": 1060.0
+  },
+  {
+   "d": "2030-09-04",
+   "close": 1061.93
+  },
+  {
+   "d": "2030-09-05",
+   "close": 1064.99
+  },
+  {
+   "d": "2030-09-06",
+   "close": 1063.84
+  },
+  {
+   "d": "2030-09-09",
+   "close": 1067.67
+  },
+  {
+   "d": "2030-09-10",
+   "close": 1072.17
+  },
+  {
+   "d": "2030-09-11",
+   "close": 1070.4
+  },
+  {
+   "d": "2030-09-12",
+   "close": 1074.59
+  },
+  {
+   "d": "2030-09-13",
+   "close": 1075.23
+  },
+  {
+   "d": "2030-09-16",
+   "close": 1081.34
+  },
+  {
+   "d": "2030-09-17",
+   "close": 1082.66
+  },
+  {
+   "d": "2030-09-18",
+   "close": 1082.92
+  },
+  {
+   "d": "2030-09-19",
+   "close": 1081.7
+  },
+  {
+   "d": "2030-09-20",
+   "close": 1083.12
+  },
+  {
+   "d": "2030-09-23",
+   "close": 1089.52
+  },
+  {
+   "d": "2030-09-24",
+   "close": 1092.51
+  },
+  {
+   "d": "2030-09-25",
+   "close": 1090.76
+  },
+  {
+   "d": "2030-09-26",
+   "close": 1093.75
+  },
+  {
+   "d": "2030-09-27",
+   "close": 1093.74
+  },
+  {
+   "d": "2030-09-30",
+   "close": 1100.0
+  }
+ ],
+ "rank_history": [
+  {
+   "as_of": "2030-08-16",
+   "picks": {
+    "PK-08df7d1676d8": 8,
+    "PK-10e71a352c06": 5,
+    "PK-213f1ad3c2ee": 1,
+    "PK-3f0baf19c652": 2,
+    "PK-550fd935ac7f": 4,
+    "PK-55cae441748f": 3,
+    "PK-a68372c7b0b6": 6,
+    "PK-d80e8b9f4603": 7,
+    "PK-fe1813bf6c37": 4
+   },
+   "members": {
+    "M001": 1,
+    "M002": 3,
+    "M004": 2
+   }
+  },
+  {
+   "as_of": "2030-09-06",
+   "picks": {
+    "PK-08df7d1676d8": 9,
+    "PK-10e71a352c06": 5,
+    "PK-213f1ad3c2ee": 1,
+    "PK-3f0baf19c652": 2,
+    "PK-55cae441748f": 4,
+    "PK-9b85b4462133": 8,
+    "PK-a68372c7b0b6": 6,
+    "PK-d80e8b9f4603": 7,
+    "PK-fe1813bf6c37": 3
+   },
+   "members": {
+    "M001": 1,
+    "M002": 2,
+    "M003": 3
+   }
+  },
+  {
+   "as_of": "2030-09-20",
+   "picks": {
+    "PK-08df7d1676d8": 7,
+    "PK-10e71a352c06": 3,
+    "PK-213f1ad3c2ee": 1,
+    "PK-3f0baf19c652": 2,
+    "PK-9b85b4462133": 6,
+    "PK-a68372c7b0b6": 4,
+    "PK-d80e8b9f4603": 5,
+    "PK-fe1813bf6c37": 2
+   },
+   "members": {
+    "M001": 1,
+    "M002": 2,
+    "M003": 3
+   }
+  },
+  {
+   "as_of": "2030-09-30",
+   "picks": {
+    "PK-08df7d1676d8": 7,
+    "PK-10e71a352c06": 3,
+    "PK-213f1ad3c2ee": 2,
+    "PK-3f0baf19c652": 2,
+    "PK-9b85b4462133": 6,
+    "PK-a68372c7b0b6": 4,
+    "PK-d80e8b9f4603": 5,
+    "PK-fe1813bf6c37": 1
+   },
+   "members": {
+    "M001": 1,
+    "M002": 2,
+    "M003": 3
+   }
+  }
+ ],
+ "snapshots": [
+  {
+   "id": "SNAP-5f7880761a53",
+   "generated_at": "2030-10-03T00:00:00Z",
+   "status": "FINALIZED",
+   "manifest_hash": "c5324c3175a499f86c8db22ec0218b568e58e31348e5c19fc2c98f75a5c9e1a2",
+   "supersedes_id": null,
+   "reason": "DEMO: chốt kết quả minh họa",
+   "run_id": "RUN-58afcb62d1a2",
+   "current": true
+  }
+ ],
+ "data_quality": {
+  "coverage": {
+   "requested": 9,
+   "available": 9,
+   "missing": []
+  },
+  "stale": [
+   {
+    "last_session": "2030-09-09",
+    "reason": "SUSPENDED",
+    "stale_sessions": 15,
+    "ticker": "GGG"
+   }
+  ],
+  "sources": [
+   {
+    "id": "SRC-f6d847d3706a",
+    "label": "DEMO (dữ liệu tổng hợp)",
+    "provider": "csv",
+    "methodology": "CSV do dự án/người dùng cung cấp. close = giá đóng cửa RAW (VND/cp); adjusted_close của nguồn chỉ để đối chiếu; không forward-fill; phiên thiếu dòng = thiếu dữ liệu, status=SUSPENDED = tạm ngừng giao dịch.",
+    "retrieved_at": "2030-10-02T12:00:00+00:00",
+    "content_hash": "d6497dee11487521bf2a09cd901b71e7783d3503ffdff9135c403e1687095162"
+   }
+  ],
+  "issues": [
+   {
+    "code": "ACTION_NEEDS_REVIEW",
+    "entity": "FFF@2030-08-28",
+    "message": "FFF: RIGHTS ex 2030-08-28 chưa có quy tắc tính tự động -> engine sẽ đặt REVIEW_REQUIRED.",
+    "severity": "info"
+   },
+   {
+    "code": "SUSPENDED_SESSIONS",
+    "entity": "GGG",
+    "message": "GGG tạm ngừng giao dịch 15 phiên (2030-09-10, 2030-09-11, 2030-09-12, 2030-09-13, 2030-09-16, 2030-09-17 ... (+9)); không điền giá.",
+    "severity": "info"
+   },
+   {
+    "code": "NO_DATA_BEFORE_FIRST_BAR",
+    "entity": "HHH",
+    "message": "HHH chưa có giá 4 phiên đầu cửa sổ (2030-08-09, 2030-08-12, 2030-08-13, 2030-08-14): chưa niêm yết hoặc nguồn thiếu.",
+    "severity": "warning"
+   },
+   {
+    "code": "ENTRY_PRICE_MISSING",
+    "entity": "PK-41050e3525e1",
+    "message": "Pick PK-41050e3525e1 (HHH): phiên vào 2030-08-12 không có giá (BEFORE_FIRST_DATA); không điền bằng giá ngày khác.",
+    "severity": "warning"
+   },
+   {
+    "severity": "warning",
+    "code": "PICK_REVIEW_REQUIRED",
+    "entity": "PK-550fd935ac7f",
+    "message": "Pick PK-550fd935ac7f (FFF, Thành viên D (DEMO)) đang REVIEW_REQUIRED: NEXT_SESSION_CLOSE: ngày đề xuất 25/07/2030 là phiên giao dịch -> dùng close phiên kế tiếp."
+   },
+   {
+    "severity": "warning",
+    "code": "PICK_REVIEW_REQUIRED",
+    "entity": "PK-55cae441748f",
+    "message": "Pick PK-55cae441748f (GGG, Thành viên E (DEMO)) đang REVIEW_REQUIRED: NEXT_SESSION_CLOSE: ngày đề xuất 05/07/2030 là phiên giao dịch -> dùng close phiên kế tiếp."
+   },
+   {
+    "severity": "warning",
+    "code": "PICK_PENDING",
+    "entity": "PK-41050e3525e1",
+    "message": "Pick PK-41050e3525e1 (HHH, Thành viên E (DEMO)) đang PENDING: NEXT_SESSION_CLOSE: ngày đề xuất 09/08/2030 là phiên giao dịch -> dùng close phiên kế tiếp. Không có giá close phiên vào 12/08/2030 (thiếu dữ liệu giá); không backfill từ ngày trước."
+   }
+  ],
+  "last_sync": "2030-10-03T00:00:00Z"
+ }
+}

@@ -1,0 +1,4 @@
+action_id,ticker,action_type,ex_date,record_date,cash_per_share,share_multiplier,terms_json,verified,source_id
+DEMO-CA-01,DDD,STOCK_SPLIT,2030-08-20,2030-08-21,,2,"{""ratio"":""2:1""}",true,DEMO-CA-SOURCE
+DEMO-CA-02,EEE,CASH_DIVIDEND,2030-08-14,2030-08-15,500,,{},true,DEMO-CA-SOURCE
+DEMO-CA-03,FFF,RIGHTS,2030-08-28,2030-08-29,,,"{""ratio"":""5:1"",""subscription_price"":""10000""}",true,DEMO-CA-SOURCE
