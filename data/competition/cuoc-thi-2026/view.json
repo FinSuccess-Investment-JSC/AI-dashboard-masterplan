@@ -26,14 +26,14 @@
   "cash_dividend_policy": "CASH_HELD"
  },
  "run": {
-  "run_id": "RUN-0d4cacecc68f",
+  "run_id": "RUN-250dfc766a4c",
   "requested_as_of": "2026-12-18",
   "effective_as_of": "2026-12-17",
   "price_session": "2026-12-17",
   "end_session": "2026-12-17",
   "data_revision": "8dec12bd611385c9",
   "engine_version": "0.1.0",
-  "generated_at": "2026-12-18T04:04:16Z",
+  "generated_at": "2026-12-18T04:20:02Z",
   "is_official": false,
   "snapshot_id": null,
   "manifest_hash": null
@@ -103,8 +103,8 @@
    "pick_id": "PK-e07596cfa31b",
    "rank": 2,
    "metric_value": 0.0202,
-   "member_id": "TV-05",
-   "member_name": "Khách ẩn danh 3",
+   "member_id": "TV-03",
+   "member_name": "Đức N.",
    "ticker": "NT2",
    "exchange": "HOSE",
    "submission_date": "2026-10-06",
@@ -132,11 +132,6 @@
      "code": "ACTIONS_COVERAGE_UNKNOWN",
      "message": "Chưa xác nhận đủ dữ liệu corporate action của mã.",
      "severity": "info"
-    },
-    {
-     "code": "GUEST_MEMBER",
-     "message": "Tài khoản Guest User: danh tính không ổn định, admin cần ánh xạ thành viên thật.",
-     "severity": "warning"
     }
    ],
    "unavailable": {},
@@ -159,7 +154,7 @@
    "pick_id": "PK-3223e45b626d",
    "rank": 3,
    "metric_value": 0.0118,
-   "member_id": "TV-07",
+   "member_id": "TV-06",
    "member_name": "Ngô T. N.",
    "ticker": "POW",
    "exchange": "HOSE",
@@ -200,7 +195,7 @@
    "pick_id": "PK-bae3971bfa7c",
    "rank": 4,
    "metric_value": -0.0143,
-   "member_id": "TV-06",
+   "member_id": "TV-05",
    "member_name": "Minh D. N.",
    "ticker": "TCX",
    "exchange": "HOSE",
@@ -241,8 +236,8 @@
    "pick_id": "PK-a4bb4eb02090",
    "rank": 5,
    "metric_value": -0.0432,
-   "member_id": "TV-03",
-   "member_name": "Khách ẩn danh 1",
+   "member_id": "TV-07",
+   "member_name": "Nhàn N.",
    "ticker": "REE",
    "exchange": "HOSE",
    "submission_date": "2026-10-06",
@@ -270,11 +265,6 @@
      "code": "ACTIONS_COVERAGE_UNKNOWN",
      "message": "Chưa xác nhận đủ dữ liệu corporate action của mã.",
      "severity": "info"
-    },
-    {
-     "code": "GUEST_MEMBER",
-     "message": "Tài khoản Guest User: danh tính không ổn định, admin cần ánh xạ thành viên thật.",
-     "severity": "warning"
     }
    ],
    "unavailable": {},
@@ -472,7 +462,7 @@
    "pick_id": "PK-9511214732f7",
    "rank": 9,
    "metric_value": -0.0643,
-   "member_id": "TV-06",
+   "member_id": "TV-05",
    "member_name": "Minh D. N.",
    "ticker": "VCI",
    "exchange": "HOSE",
@@ -513,7 +503,7 @@
    "pick_id": "PK-6cb6c7cb008a",
    "rank": 10,
    "metric_value": -0.096,
-   "member_id": "TV-07",
+   "member_id": "TV-06",
    "member_name": "Ngô T. N.",
    "ticker": "VNM",
    "exchange": "HOSE",
@@ -573,8 +563,8 @@
    "pick_id": "PK-a40995f4924d",
    "rank": 11,
    "metric_value": -0.1049,
-   "member_id": "TV-05",
-   "member_name": "Khách ẩn danh 3",
+   "member_id": "TV-03",
+   "member_name": "Đức N.",
    "ticker": "VGC",
    "exchange": "HOSE",
    "submission_date": "2026-10-06",
@@ -602,11 +592,6 @@
      "code": "ACTIONS_COVERAGE_UNKNOWN",
      "message": "Chưa xác nhận đủ dữ liệu corporate action của mã.",
      "severity": "info"
-    },
-    {
-     "code": "GUEST_MEMBER",
-     "message": "Tài khoản Guest User: danh tính không ổn định, admin cần ánh xạ thành viên thật.",
-     "severity": "warning"
     }
    ],
    "unavailable": {},
@@ -620,7 +605,7 @@
    "rank": 12,
    "metric_value": -0.1179,
    "member_id": "TV-04",
-   "member_name": "Khách ẩn danh 2",
+   "member_name": "Khoa N.",
    "ticker": "DHC",
    "exchange": "HOSE",
    "submission_date": "2026-10-05",
@@ -648,11 +633,6 @@
      "code": "ACTIONS_COVERAGE_UNKNOWN",
      "message": "Chưa xác nhận đủ dữ liệu corporate action của mã.",
      "severity": "info"
-    },
-    {
-     "code": "GUEST_MEMBER",
-     "message": "Tài khoản Guest User: danh tính không ổn định, admin cần ánh xạ thành viên thật.",
-     "severity": "warning"
     }
    ],
    "unavailable": {},
@@ -726,8 +706,8 @@
    "pick_id": "PK-d3d4f6534ae4",
    "rank": 14,
    "metric_value": -0.209,
-   "member_id": "TV-03",
-   "member_name": "Khách ẩn danh 1",
+   "member_id": "TV-07",
+   "member_name": "Nhàn N.",
    "ticker": "PVS",
    "exchange": "HNX",
    "submission_date": "2026-10-06",
@@ -755,11 +735,6 @@
      "code": "ACTIONS_COVERAGE_UNKNOWN",
      "message": "Chưa xác nhận đủ dữ liệu corporate action của mã.",
      "severity": "info"
-    },
-    {
-     "code": "GUEST_MEMBER",
-     "message": "Tài khoản Guest User: danh tính không ổn định, admin cần ánh xạ thành viên thật.",
-     "severity": "warning"
     }
    ],
    "unavailable": {},
@@ -814,7 +789,7 @@
    "rank": 16,
    "metric_value": -0.2762,
    "member_id": "TV-04",
-   "member_name": "Khách ẩn danh 2",
+   "member_name": "Khoa N.",
    "ticker": "TVS",
    "exchange": "HOSE",
    "submission_date": "2026-10-05",
@@ -842,11 +817,6 @@
      "code": "ACTIONS_COVERAGE_UNKNOWN",
      "message": "Chưa xác nhận đủ dữ liệu corporate action của mã.",
      "severity": "info"
-    },
-    {
-     "code": "GUEST_MEMBER",
-     "message": "Tài khoản Guest User: danh tính không ổn định, admin cần ánh xạ thành viên thật.",
-     "severity": "warning"
     }
    ],
    "unavailable": {},
@@ -982,7 +952,7 @@
    "flags": []
   },
   {
-   "member_id": "TV-06",
+   "member_id": "TV-05",
    "member_name": "Minh D. N.",
    "rank": 2,
    "metric_value": -0.0393,
@@ -1000,7 +970,7 @@
    "flags": []
   },
   {
-   "member_id": "TV-07",
+   "member_id": "TV-06",
    "member_name": "Ngô T. N.",
    "rank": 3,
    "metric_value": -0.0421,
@@ -1018,8 +988,8 @@
    "flags": []
   },
   {
-   "member_id": "TV-05",
-   "member_name": "Khách ẩn danh 3",
+   "member_id": "TV-03",
+   "member_name": "Đức N.",
    "rank": 4,
    "metric_value": -0.0424,
    "count_total": 2,
@@ -1054,8 +1024,8 @@
    "flags": []
   },
   {
-   "member_id": "TV-03",
-   "member_name": "Khách ẩn danh 1",
+   "member_id": "TV-07",
+   "member_name": "Nhàn N.",
    "rank": 6,
    "metric_value": -0.1261,
    "count_total": 2,
@@ -1091,7 +1061,7 @@
   },
   {
    "member_id": "TV-04",
-   "member_name": "Khách ẩn danh 2",
+   "member_name": "Khoa N.",
    "rank": 8,
    "metric_value": -0.1971,
    "count_total": 2,
@@ -9659,12 +9629,12 @@
   "stale": [],
   "sources": [
    {
-    "id": "SRC-3b886ce06ecb",
+    "id": "SRC-85036826f956",
     "label": "Widata",
     "provider": "vnd",
     "methodology": "API VND (hiển thị là Widata): finfo v4/stock_prices (close = RAW, adClose = điều chỉnh của nguồn chỉ để đối chiếu; giá nghìn đồng đã đổi sang VND/cp), v4/events (cổ tức tiền/cổ phiếu/quyền mua; độ phủ không cam kết), v4/stocks (ngày hủy niêm yết), dchart/history (VNINDEX, giá điểm). Phiên hôm nay chỉ nhận sau 15:30 giờ VN. Không có cờ tạm ngừng giao dịch.",
-    "retrieved_at": "2026-12-18T04:04:14+00:00",
-    "content_hash": "8fe6f62fcc61b7b735b44b8ec79b0e8c16468011f7c1a34b32499eeddfa07569"
+    "retrieved_at": "2026-12-18T04:20:01+00:00",
+    "content_hash": "d461f800b4a091b569100b6a270899665298ded817cf0de00bffb57c69333851"
    }
   ],
   "issues": [
@@ -9909,6 +9879,6 @@
     "entity": ""
    }
   ],
-  "last_sync": "2026-12-18T04:04:15Z"
+  "last_sync": "2026-12-18T04:20:01Z"
  }
 }
