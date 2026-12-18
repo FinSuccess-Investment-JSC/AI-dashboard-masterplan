@@ -784,9 +784,10 @@
    "quiet": 0
   },
   "construction.province-index-bot": {
-   "lastAttempt": "2026-12-02T13:03:12+07:00",
-   "lastSuccess": "2026-12-02T13:03:12+07:00",
-   "lastNote": "Mở hhv.com.vn bản tin IR Q3/2026 (30/10/2026, PDF): số 9T2026 đã có trong trang; chỉ số giá Bắc Ninh chưa kiểm"
+   "lastAttempt": "2026-12-18T13:02:37+07:00",
+   "lastSuccess": "2026-12-18T13:02:37+07:00",
+   "lastNote": "HHV IR Q3/2026 và chỉ số giá XD Bắc Ninh Q3/2026 vẫn là kỳ mới nhất; Q4 chưa công bố",
+   "quiet": 1
   },
   "insurance.wi.ratio": {
    "lastAttempt": "2026-12-16T09:24:57+07:00",
@@ -852,9 +853,10 @@
    "lastNote": "Kết luận cuối CBPG tôm POR19 (FR 2026-22660, đăng 06/11/2026): Fimex 10,71%, STAPIMEX 6,36%, mức riêng 7,59%, toàn quốc 25,76%; đã mở PDF public-inspection, ghi evidence; sửa Thuy-san tab thuế + Catalyst"
   },
   "steel.docs.hpg-volume": {
-   "lastAttempt": "2026-11-19T13:02:07+07:00",
-   "lastSuccess": "2026-11-19T13:02:07+07:00",
-   "lastNote": "Mở hoaphat.com.vn/tin-tuc/tin-tuc-tap-doan: kỳ mới nhất có số sản lượng vẫn là 9T/2026 (đã hiển thị), chưa có tin sản lượng mới; không sửa trang"
+   "lastAttempt": "2026-12-18T13:02:46+07:00",
+   "lastSuccess": "2026-12-18T13:02:46+07:00",
+   "lastNote": "Chưa có tin sản lượng Q4/2026 của Hòa Phát; chart giữ Q1–Q3/2026",
+   "quiet": 1
   },
   "power.picture-derived": {},
   "power.overview-derived": {},
@@ -867,9 +869,10 @@
   "shipping.public.daily_series": {},
   "shipping.document.chemical": {},
   "agri.seed": {
-   "lastAttempt": "2026-11-30T10:04:02+07:00",
-   "lastSuccess": "2026-11-30T10:04:02+07:00",
-   "lastNote": "Đã dựng và kiểm chứng ngày 30/11/2026 (build_agri.py fixture, evidence.json)"
+   "lastAttempt": "2026-12-18T13:05:02+07:00",
+   "lastSuccess": "2026-12-18T13:05:02+07:00",
+   "lastNote": "NSO báo cáo KTXH T11 & 11T/2026 (đăng 03/12/2026): lúa mùa thu hoạch 93,9% đến 20/11, thu đông 709,2 nghìn ha, gỗ 11T 24,4 triệu m³ +6,0%, thủy sản 11T 9,73 triệu tấn +4,0%",
+   "quiet": 0
   },
   "agri.pinksheet": {
    "lastAttempt": "2026-11-30T10:04:03+07:00",
@@ -8976,42 +8979,6 @@
    "signals": []
   },
   {
-   "id": "construction.province-index-bot",
-   "tier": "C",
-   "title": "Chỉ số giá XD Bắc Ninh; BOT HHV theo quý",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 09/12 13:00",
-    "lịch 14/12 13:00",
-    "lịch 15/12 13:00",
-    "lịch 16/12 13:00",
-    "lịch 17/12 13:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "steel.docs.hpg-volume",
-   "tier": "C",
-   "title": "Sản lượng bán hàng Hòa Phát theo sản phẩm (quý)",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 09/12 13:00",
-    "lịch 14/12 13:00",
-    "lịch 15/12 13:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "agri.seed",
-   "tier": "C",
-   "title": "Nông nghiệp · bộ dữ liệu nền (NSO, Niên giám, Tổng điều tra, Bộ NN&MT, Hải quan T4/2026, USDA GAIN, FAO, Đắk Lắk)",
-   "since": "2026-12-09T13:08:32+07:00",
-   "reasons": [
-    "lịch 06/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "agri.hot-news",
    "tier": "C",
    "title": "Nông nghiệp · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
@@ -9294,7 +9261,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-18T13:02:12+07:00",
+ "updatedAt": "2026-12-18T13:05:02+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",

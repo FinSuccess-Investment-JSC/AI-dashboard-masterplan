@@ -923,5 +923,35 @@
   "quote": "",
   "status": "unreachable",
   "note": "HTTP 403 khi mở ngày 30/11/2026; số lấy từ bộ dữ liệu nền."
+ },
+ {
+  "block": "nn-24",
+  "claim": "NSO 11T/2026: lúa mùa đã thu hoạch đến 20/11 (nghìn ha)",
+  "value": "1354,9",
+  "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+  "opened_at": "2026-12-18",
+  "quote": "Tính đến ngày 20/11/2026, cả nước thu hoạch được 1.354,9 nghìn ha lúa mùa, chiếm 93,9% diện tích gieo cấy và bằng 97,0% cùng kỳ năm trước",
+  "status": "match",
+  "note": "Ngày đăng trên trang: 03/12/2026."
+ },
+ {
+  "block": "nn-62",
+  "claim": "NSO 11T/2026: gỗ khai thác (nghìn m³)",
+  "value": "24.414,6",
+  "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+  "opened_at": "2026-12-18",
+  "quote": "sản lượng gỗ khai thác đạt 24.414,6 nghìn m 3 , tăng 6,0%",
+  "status": "match",
+  "note": "Ngày đăng trên trang: 03/12/2026."
+ },
+ {
+  "block": "nn-62",
+  "claim": "NSO 11T/2026: sản lượng thủy sản (nghìn tấn)",
+  "value": "9.725,9",
+  "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+  "opened_at": "2026-12-18",
+  "quote": "Tính chung mười một tháng năm 2026, sản lượng thủy sản ước đạt 9.725,9 nghìn tấn, tăng 4,0% so với cùng kỳ năm trước",
+  "status": "match",
+  "note": "Ngày đăng trên trang: 03/12/2026."
  }
 ]

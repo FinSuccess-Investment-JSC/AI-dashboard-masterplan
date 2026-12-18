@@ -157,13 +157,13 @@ const KPI = {
   broad: () => {
     const g = one({product: 'Nông lâm thủy sản', metric_id: 'real_value_added_growth'}), x = one({product: 'Nông lâm thủy sản', metric_id: 'export_value', source_id: 'MAE_OCT26'});
     const tb = one({product: 'Nông lâm thủy sản', metric_id: 'trade_balance', source_id: 'MAE_OCT26'});
-    const pk = one({product: 'Thịt lợn hơi', metric_id: 'liveweight_output', geo_id: 'VN'}), wd = one({product: 'Gỗ', metric_id: 'harvested_wood', period: '2026-01/2026-10'});
+    const pk = one({product: 'Thịt lợn hơi', metric_id: 'liveweight_output', geo_id: 'VN'}), wd = one({product: 'Gỗ', metric_id: 'harvested_wood', period: '2026-01/2026-11'});
     return [
       ['GTTT nông lâm thủy sản 2025', sg(g.value, 2), '%', `tỷ trọng GDP ${nf(ov({metric_id: 'share_of_gdp'}), 2)}% · giá so sánh`, 'NSO_JAN26', '?sub=all#mt2'],
       ['Xuất khẩu NLTS 10T/2026', nf(x.value / 1e9, 2), 'tỷ USD', `${sg(x.yoy_pct)}% so cùng kỳ · ước tính`, 'MAE_OCT26', '?sub=all#mt2'],
       ['Thặng dư thương mại NLTS', nf(tb.value / 1e9, 2), 'tỷ USD', `${sg(tb.yoy_pct)}% · 10T/2026`, 'MAE_OCT26', '?sub=all#mt2'],
       ['Thịt lợn hơi 2025', nf(pk.value / 1e6, 3), 'triệu tấn', `${sg(pk.yoy_pct)}% · thịt hơi, không phải thịt xẻ`, 'NSO_YB25', '?sub=broad#mt2'],
-      ['Gỗ khai thác 10T/2026', nf(wd.value / 1e6, 2), 'triệu m³', `${sg(wd.yoy_pct)}% so cùng kỳ`, 'NSO_OCT26', '?sub=broad#mt2']];
+      ['Gỗ khai thác 11T/2026', nf(wd.value / 1e6, 2), 'triệu m³', `${sg(wd.yoy_pct)}% so cùng kỳ`, 'NSO_NOV26', '?sub=broad#mt2']];
   }
 };
 function drawKpis() {
@@ -317,13 +317,13 @@ const PIC = {
     stage(p, 'prod', 'season', 'Mùa vụ', 'Vụ và tiến độ');
     const q4 = panel('·', 'Vụ nào đóng góp nhiều nhất cho sản lượng lúa?');
     const c4 = card('nn-23', 'Sản lượng lúa 2025 theo vụ', {sub: 'triệu tấn · thông cáo 05/01/2026 · tổng các vụ có thể lệch tổng năm do làm tròn', source: srcOf('NSO_JAN26'), cadence: 'annual'});
-    const c5 = card('nn-24', 'Tiến độ vụ mùa và thu đông 2026 đến 20/10/2026', {sub: 'nghìn ha · số đến ngày chốt, không so với cả vụ', source: srcOf('NSO_OCT26'), cadence: 'monthly'});
+    const c5 = card('nn-24', 'Tiến độ vụ mùa và thu đông 2026 đến 20/11/2026', {sub: 'nghìn ha · số đến ngày chốt, không so với cả vụ', source: srcOf('NSO_NOV26'), cadence: 'monthly'});
     q4.append(c4.el, c5.el); p.append(q4);
     const SE = find({period_kind: 'crop_season', product: 'Lúa'});
     hbar(c4.host, SE.map(o => ({label: o.breakdown, value: o.value / 1e6, color: C.gold})), {unit: 'triệu tấn', digits: 2});
     const sum = SE.reduce((s, o) => s + o.value, 0);
     c4.el.querySelector('.pw-src').insertAdjacentHTML('beforebegin', `<div class="pw-src-note">Tổng bốn vụ ${nf(sum / 1e6, 2)} triệu tấn so với tổng năm ${nf(er.value / 1e6, 2)} triệu tấn (chênh ${nf((sum - er.value) / 1e3, 0)} nghìn tấn, số làm tròn của nguồn)</div>`);
-    const AS = find({period_kind: 'as_of'});
+    const AS = find({period_kind: 'as_of', source_id: 'NSO_NOV26'});
     const g = (b, m) => AS.find(o => o.breakdown === b && o.metric_id === m);
     c5.host.innerHTML = table(['Vụ', 'Chỉ tiêu', 'Giá trị', 'So cùng kỳ', 'Tiến độ'], [
       ['Vụ mùa', 'Diện tích gieo cấy', nf(g('Vụ mùa', 'sown_area').value / 1e3, 1), '', ''],
@@ -589,9 +589,9 @@ const PIC = {
   },
   broad() {
     const p = $('#nn-pp-broad'), pk = one({product: 'Thịt lợn hơi', metric_id: 'liveweight_output', geo_id: 'VN'});
-    const wd = one({product: 'Gỗ', metric_id: 'harvested_wood', period: '2026-01/2026-10'}), fo = one({product: 'Rừng trồng', metric_id: 'new_concentrated_forest_area', period: '2026-01/2026-10'});
+    const wd = one({product: 'Gỗ', metric_id: 'harvested_wood', period: '2026-01/2026-11'}), fo = one({product: 'Rừng trồng', metric_id: 'new_concentrated_forest_area', period: '2026-01/2026-11'});
     p.append(kpiRow([kpi('Thịt lợn hơi 2025', nf(pk.value / 1e6, 3), 'triệu tấn', `${sg(pk.yoy_pct)}%`, 'Niên giám; thịt hơi'),
-      kpi('Gỗ khai thác 10T/2026', nf(wd.value / 1e6, 2), 'triệu m³', `${sg(wd.yoy_pct)}%`, 'sơ bộ'), kpi('Rừng trồng mới 10T/2026', nf(fo.value / 1e3, 1), 'nghìn ha', `${sg(fo.yoy_pct)}%`, 'rừng tập trung')]));
+      kpi('Gỗ khai thác 11T/2026', nf(wd.value / 1e6, 2), 'triệu m³', `${sg(wd.yoy_pct)}%`, 'sơ bộ'), kpi('Rừng trồng mới 11T/2026', nf(fo.value / 1e3, 1), 'nghìn ha', `${sg(fo.yoy_pct)}%`, 'rừng tập trung')]));
     flow(p, 'broad', [['live', 'Chăn nuôi', 'Thịt hơi'], ['forest', 'Lâm nghiệp', 'Rừng, gỗ']]);
     stage(p, 'broad', 'live', 'Chăn nuôi', 'Thịt hơi');
     const q1 = panel('·', 'Thịt hơi xuất chuồng 2025 tăng ở loài nào?');
@@ -601,7 +601,7 @@ const PIC = {
     xlink(q1, '../Chan-nuoi/', 'Dashboard ngành', 'Chăn nuôi', 'Giá heo hơi, thức ăn, tổng đàn, doanh nghiệp');
     stage(p, 'broad', 'forest', 'Lâm nghiệp', 'Rừng, gỗ');
     const q3 = panel('·', 'Khai thác gỗ và trồng rừng mới đang đi thế nào?');
-    const c3 = card('nn-62', 'Rừng trồng mới tập trung và gỗ khai thác', {sub: 'nghìn ha · nghìn m³ · năm 2025 và 10T/2026', source: srcOf('NSO_JAN26') + '; ' + srcOf('NSO_YB25') + '; ' + srcOf('NSO_OCT26'), cadence: 'monthly'});
+    const c3 = card('nn-62', 'Rừng trồng mới tập trung và gỗ khai thác', {sub: 'nghìn ha · nghìn m³ · năm 2025, 10T và 11T/2026', source: srcOf('NSO_JAN26') + '; ' + srcOf('NSO_YB25') + '; ' + srcOf('NSO_OCT26') + '; ' + srcOf('NSO_NOV26'), cadence: 'monthly'});
     q3.append(c3.el); p.append(q3);
     c3.host.innerHTML = table(['Chỉ tiêu', 'Kỳ', 'Giá trị', 'So cùng kỳ', 'Nguồn'], find({metric_id: 'new_concentrated_forest_area'}).concat(find({metric_id: 'harvested_wood', geo_id: 'VN'})).map(o =>
       [o.metric_id === 'harvested_wood' ? 'Gỗ khai thác' : 'Rừng trồng mới tập trung', esc(o.period), o.unit === 'm3' ? nf(o.value / 1e3, 1) + ' nghìn m³' : nf(o.value / 1e3, 1) + ' nghìn ha', fin(o.yoy_pct) ? sg(o.yoy_pct) + '%' : '', `${esc(SEED[o.source_id].name)} ${badge(o.status)}`]));
@@ -747,10 +747,10 @@ function showTab(key) {
 function asof() {
   const pub = id => SEED[id]?.published_at ? dL(SEED[id].published_at) : '';
   const t = {all: () => `${pub('MAE_OCT26')} (Bộ NN&MT, 10T/2026) · ${pub('NSO_PRICE_Q326')} (giá NNVL)`,
-    prod: () => `20/10/2026 (tiến độ vụ, ${pub('NSO_OCT26') || 'NSO'}) · ${pub('NSO_YB25')} (Niên giám 2025)`,
+    prod: () => `20/11/2026 (tiến độ vụ, ${pub('NSO_NOV26') || 'NSO'}) · ${pub('NSO_YB25')} (Niên giám 2025)`,
     price: () => `${mL(last('wb_coffee_robusta').date)} (World Bank, ${D.series.wb_coffee_robusta.release?.replace('Updated on ', '') || ''}) · ${mL(last('fao_rice_vn5').date)} (FAO)`,
     trade: () => `${mL(last('hq_x_coffee').date)} (Hải quan) · ${pub('MAE_OCT26')} (Bộ NN&MT)`, balance: () => `${pub('USDA_GRAIN_OCT26')} (USDA GAIN) · PSD cà phê ${dL(D.psd_coffee?.checked)}`,
-    broad: () => `${pub('NSO_YB25')} (Niên giám) · 10T/2026 (Cục Thống kê)`, policy: () => 'rà ngày 02/12/2026',
+    broad: () => `${pub('NSO_YB25')} (Niên giám) · 11T/2026 (Cục Thống kê)`, policy: () => 'rà ngày 02/12/2026',
     fin: () => F ? `BCTC đến ${qL(F.periods.at(-1))} · tải ${dL(F.captured)}` : '', listed: () => { const v = Object.values(window.COMPANY_VALUATION?.companies || {}).map(c => c && c.date).filter(Boolean).sort().at(-1); return `BCTC ${F ? qL(F.periods.at(-1)) : ''}${v ? ' · P/E ' + dL(v) : ''}`; }};
   $$('[data-asof]').forEach(n => { try { n.textContent = t[n.dataset.asof] ? 'Dữ liệu mới nhất: ' + t[n.dataset.asof]() : ''; } catch (e) { n.textContent = ''; } });
 }

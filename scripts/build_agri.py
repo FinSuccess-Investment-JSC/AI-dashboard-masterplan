@@ -62,6 +62,7 @@ SOURCES = {
     'NSO_JAN26': ('Cục Thống kê · Thông cáo KTXH quý IV và năm 2025', 'S02'),
     'NSO_YB25': ('Cục Thống kê · Niên giám thống kê 2025', 'S01'),
     'NSO_OCT26': ('Cục Thống kê · Báo cáo KTXH tháng 10 và 10 tháng 2026', 'S02'),
+    'NSO_NOV26': ('Cục Thống kê · Báo cáo KTXH tháng 11 và 11 tháng 2026', 'S02'),
     'NSO_CENSUS25': ('Cục Thống kê · Tổng điều tra nông thôn, nông nghiệp 2025 (kết quả chính thức)', 'S04'),
     'NSO_PRICE_Q326': ('Cục Thống kê · Thông cáo giá tháng 9, quý III và 9 tháng 2026', 'S06'),
     'MAE_2025': ('Bộ NN&MT · Tổng kết xuất khẩu 2025 (Báo Chính phủ 31/12/2025)', 'S08'),
