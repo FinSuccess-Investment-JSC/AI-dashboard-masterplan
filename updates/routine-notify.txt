@@ -1,6 +1,7 @@
-Lượt B 18/12: xong 6/10 mục (3/4 ngành: Bán lẻ, Dược, Clo-kiềm), 4 mục lỗi, hàng chờ còn 140
-📈 Hàng chờ B: mục tới hạn cũ nhất chờ 42 ngày (ngưỡng 21); 1 mục lỗi liên tiếp. Cách xử lý: thêm một giờ chạy cho routine Wi 09:00 (cùng prompt) hoặc tăng TAKE.
-📈 Hàng chờ C,D: mục tới hạn cũ nhất chờ 50 ngày (ngưỡng 21). Cách xử lý: thêm một giờ chạy cho routine tài liệu 13:00 (cùng prompt) hoặc tăng TAKE.
-Cập nhật: Bán lẻ (vĩ mô T11/2026, vàng 18/12), Dược (IIP 11/2026 +10,64%; Wi sửa 6 số), Clo-kiềm (P4 28.193, NaOH 600 CNY/t đến 17/12), Ngân hàng (lãi suất, tỷ giá, TPCP, định giá, tin tức đến 17-18/12).
-Lỗi: retail.wi.valuation, pharma.wi.valuation (sector_id cũ không còn trong cây ngành v3 → rỗng); bank.wi.daily (gbond_primary thiếu cột winning_yield), bank.wi.monthly (forecast thiếu cột scenario) — số cũ giữ nguyên.
-Test: 12 lỗi sẵn có (solar, valuation…) giống trước khi đổi. Chưa kiểm giao diện bằng trình duyệt.
+Lượt C,D 18/12: xong 10/10, hàng chờ C,D còn 109
+📈 Hàng chờ B: mục tới hạn cũ nhất chờ 42 ngày (ngưỡng 21); 1 mục lỗi liên tiếp. Cách xử lý: thêm giờ chạy cho routine Wi 09:00 hoặc tăng TAKE.
+📈 Hàng chờ C,D: mục tới hạn cũ nhất chờ 50 ngày (ngưỡng 21). Cách xử lý: thêm giờ chạy cho routine tài liệu 13:00 hoặc tăng TAKE.
+Cập nhật số: shipping.hot-topics (3 sự kiện gCaptain 16–17/12), agri.seed + agri.hot-news (NSO T11/2026: thủy sản 11T 9,73 triệu tấn +4,0%, gỗ +6,0%, lúa mùa thu hoạch 93,9%), oil.price-policy (QĐ 3228 quỹ bình ổn 03/12).
+Không có số mới: construction.province-index-bot, steel.docs.hpg-volume, steel.policy, power.hot-topics, realestate.kcn-broker, sugar.trade.
+Chuyển sang sugar.policy: MOIT 10/12 đấu giá bổ sung 64.000 tấn TRQ đường 2026 (hồ sơ 11–19/12).
+Test: tests/ còn 1 failure + 11 errors có sẵn từ trước lượt (không do thay đổi này). Chưa kiểm giao diện bằng trình duyệt.
