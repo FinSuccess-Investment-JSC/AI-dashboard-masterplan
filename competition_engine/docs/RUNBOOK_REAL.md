@@ -166,3 +166,11 @@ Không đưa `data\competition\_real` hoặc `var` lên GitLab/GitHub, website f
 | sync thất bại / nguồn từ chối truy cập | Đợi rồi chạy lại. Nếu cần tính lại bằng dữ liệu đã tải: `daily_update.ps1 -Force -SkipSync`. Chi tiết `docs\RUNBOOK.md` mục 4 |
 | "Thư mục xuất KHÔNG nằm trong .gitignore" | Đừng dùng `-Out` trỏ vào thư mục khác trong repo; dùng mặc định hoặc thư mục ngoài repo |
 | "Đang có một lần daily_update khác chạy" | Đợi vài phút; nếu máy từng tắt đột ngột, xóa `competition_engine\var\logs\daily_update.lock` |
+
+## Đưa kết quả thật lên site công khai (đã được người dùng đồng ý 18/12/2026, với tên rút gọn)
+
+```powershell
+python -m competition_engine publish --include-real --anonymize-names --out data/competition -c cuoc-thi-2026
+```
+
+`--anonymize-names` rút gọn tên ("Trần Minh Anh" → "Trần M. A."), thay "Guest User NNNNN" bằng "Khách ẩn danh N" và đổi `member_id` (vốn chứa tên) thành `TV-NN`; lệnh tự dừng nếu còn sót tên gốc. Không có cờ này, `publish --include-real` vào thư mục `data/` bị từ chối. Sau đó commit `data/competition/cuoc-thi-2026/view.json` và `index.json` rồi push như thường. Mỗi lần cập nhật số liệu (`daily_update`), chạy lại lệnh này nếu muốn bản công khai cập nhật.

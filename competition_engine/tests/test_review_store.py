@@ -295,3 +295,19 @@ def test_publish_view_has_import_flags_and_submission_fields(tmp_path):
     assert by["AAA"]["submission_id"] == "1" and by["BBB"]["submission_id"] == "1" and by["CCC"]["submission_id"] == "2"
     assert "07/2030" not in (by["AAA"]["stated_price_text"] or "") and "12/08/2030" in (by["AAA"]["stated_price_text"] or "")
     assert by["CCC"]["stated_price_text"] is None
+
+
+def test_anonymize_view_masks_names_ids_and_guests_everywhere():
+    """Publish công khai: không còn tên/slug gốc ở bất kỳ chỗ nào (pick, member, rank_history), Guest User ẩn số."""
+    import json
+    from competition_engine.publish import anonymize_view, mask_name
+    assert mask_name("Trần Minh Anh") == "Trần M. A." and mask_name("Mai Lê") == "Mai L."
+    view = {"members": [{"member_id": "N-nguyen-van-a-1234", "member_name": "Nguyễn Văn A"}, {"member_id": "N-guest-user-10001-ab12", "member_name": "Guest User 10001"}],
+            "picks": [{"member_id": "N-nguyen-van-a-1234", "member_name": "Nguyễn Văn A", "ticker": "AAA"}, {"member_id": "N-guest-user-10001-ab12", "member_name": "Guest User 10001", "ticker": "BBB"}],
+            "rank_history": [{"as_of": "2026-12-17", "members": {"N-nguyen-van-a-1234": 1, "N-guest-user-10001-ab12": 2}}]}
+    out = anonymize_view(view)
+    text = json.dumps(out, ensure_ascii=False)
+    for leak in ("Nguyễn Văn A", "nguyen-van-a", "10001", "Guest User"):
+        assert leak not in text, leak
+    assert [m["member_name"] for m in out["members"]] == ["Nguyễn V. A.", "Khách ẩn danh 1"]
+    assert set(out["rank_history"][0]["members"]) == {m["member_id"] for m in out["members"]}

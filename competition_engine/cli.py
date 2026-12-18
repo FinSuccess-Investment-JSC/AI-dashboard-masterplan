@@ -100,6 +100,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("publish", help="Ghi view.json + index.json."); comp(sp)
     sp.add_argument("--out", default=str(pipeline.REPO_ROOT / "data" / "competition"))
     sp.add_argument("--all", action="store_true", help="Mọi cuộc thi (mặc định chỉ cuộc thi được chọn)."); sp.add_argument("--include-real", action="store_true")
+    sp.add_argument("--anonymize-names", action="store_true", help="Che danh tính (tên rút gọn, Guest User ẩn, member_id đổi) để publish cuộc thi thật lên site công khai.")
 
     sub.add_parser("status", help="Tổng quan DB.").add_argument("-c", "--competition")
     sp = sub.add_parser("audit-log", help="Xem audit."); sp.add_argument("--entity-type"); sp.add_argument("--entity-id"); sp.add_argument("--limit", type=int, default=30)
@@ -322,7 +323,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                     print("  " + p)
             elif a.cmd == "publish":
                 ids = None if a.all else [resolve_competition_id(conn, a.competition)]
-                res = publish.publish(conn, a.out, ids, include_real=a.include_real)
+                res = publish.publish(conn, a.out, ids, include_real=a.include_real, anonymize=a.anonymize_names)
                 for w in res["written"]:
                     print(f"Đã ghi {w['path']}" + ("" if w["changed"] else " (không đổi)"))
                 for s in res["skipped"]:
