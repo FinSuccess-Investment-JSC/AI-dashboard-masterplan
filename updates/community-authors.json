@@ -2,6 +2,6 @@
  "_note": "Tên người viết trong Nhật ký/Catalyst → email tài khoản fisc.vn (phải có trong COMMUNITY_API_AUTHORS phía fisc.vn). _default dùng cho bài ghi 'FinSuccess' hoặc để trống. Email null = chưa đăng bài của người đó.",
  "_default": "nhan.ntt@fisc.vn",
  "Lê Đức Anh": null,
- "Thanh Nhàn": null,
+ "Thanh Nhàn": "nhan.ntt@fisc.vn",
  "Đức Nguyên": null
 }
