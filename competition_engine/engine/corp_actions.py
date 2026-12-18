@@ -4,7 +4,10 @@ Quy ước: units khởi đầu = 1 tại phiên vào. Tại ex_date (phiên > p
   - cash dividend (chỉ TOTAL_RETURN): tiền = units_trước_sự_kiện * cash_per_share;
       CASH_HELD cộng vào cash, REINVEST mua thêm units tại close ex_date.
   - split/bonus/stock dividend: units *= share_multiplier (áp dụng cả hai basis).
-  - RIGHTS/SPINOFF/DELISTING/MERGER, action chưa verified, terms hỏng -> cần REVIEW.
+  - RIGHTS đã verified có ratio_pct + subscription_price: điều chỉnh theo giá lý thuyết sau phát hành (TERP) -> units *= m,
+      m = P_cum*(1+r)/(P_cum+r*K), P_cum = close phiên liền trước ex, r = ratio_pct/100, K = giá phát hành. Không giả định cổ đông
+      mua thêm (không thêm tiền). Cùng cách điều chỉnh giá của vendor/sàn; chưa verified hoặc thiếu terms -> REVIEW.
+  - SPINOFF/DELISTING/MERGER, action chưa verified, terms hỏng -> cần REVIEW.
 Giá trị tại t = units*close(t) + cash. Chỉ nhìn action có hiệu lực trong (entry, last_session].
 """
 from __future__ import annotations
@@ -41,6 +44,22 @@ class ValuePoint:
     cash: Decimal
 
 
+def rights_multiplier(a: CorporateAction, sec: SecurityData, eff: date) -> Optional[Decimal]:
+    """Hệ số units tương đương điều chỉnh TERP cho quyền mua; None nếu thiếu/sai terms hoặc giá phát hành không thấp hơn giá cum."""
+    r = to_decimal(a.terms.get("ratio_pct"))
+    k = to_decimal(a.terms.get("subscription_price"))
+    if r is None or k is None or r <= 0 or k <= 0:
+        return None
+    prior = [t for t in sec.bars if t < eff and t not in sec.suspended_sessions and sec.bars[t].close > 0]
+    if not prior:
+        return None
+    p = sec.bars[max(prior)].close
+    if k >= p:
+        return None
+    r = r / Decimal(100)
+    return p * (1 + r) / (p + r * k)
+
+
 def window_ledger(
     sec: SecurityData, calendar: TradingCalendar, entry: date, last_session: date,
     basis: Optional[ReturnBasis] = None,
@@ -54,6 +73,14 @@ def window_ledger(
         if eff is None or not (entry < eff <= last_session):
             continue
         label = f"{a.action_type.value} ex {fmt_date(a.ex_date)}"
+        if a.action_type == ActionType.RIGHTS and a.verified:
+            m = rights_multiplier(a, sec, eff)
+            if m is None:
+                flags.append(flag("RIGHTS_UNVERIFIED", f"{label}: thiếu/sai ratio_pct, subscription_price hoặc không có giá cum để điều chỉnh TERP; cần admin duyệt, engine không đoán.", "error"))
+                review = True
+            else:
+                ledger.append(LedgerEntry(eff, a, multiplier=m))
+            continue
         if a.action_type in REVIEW_TYPES:
             code = f"{a.action_type.value}_UNVERIFIED"
             flags.append(flag(code, f"{label}: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.", "error"))

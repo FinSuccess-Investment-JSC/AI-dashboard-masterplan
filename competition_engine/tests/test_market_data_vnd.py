@@ -295,3 +295,16 @@ def test_auto_verify_stock_dividend_by_adclose_jump():
     assert out[0].verified is True and out[1].verified is False
     bad = {D("2030-07-02"): PriceBar(D("2030-07-02"), Decimal("100"), adjusted_close=Decimal("100")), D("2030-07-03"): PriceBar(D("2030-07-03"), Decimal("80"), adjusted_close=Decimal("80"))}
     assert _auto_verify_stock_actions([ev], bad)[0].verified is False
+
+
+def test_auto_verify_rights_by_adclose_jump_matches_terp():
+    from decimal import Decimal
+    from competition_engine.domain import ActionType, CorporateAction, PriceBar
+    from competition_engine.market_data.vnd_provider import _auto_verify_stock_actions
+    ex = D("2030-07-03")
+    ev = CorporateAction("r", "AAA", ActionType.RIGHTS, ex, terms={"ratio_pct": Decimal("20"), "subscription_price": Decimal("50")}, verified=False)
+    f = Decimal("110") / Decimal("120")                                       # 1/m, m = 100*1,2/(100+0,2*50)
+    good = {D("2030-07-02"): PriceBar(D("2030-07-02"), Decimal("100"), adjusted_close=Decimal("100") * f), D("2030-07-03"): PriceBar(D("2030-07-03"), Decimal("92"), adjusted_close=Decimal("92"))}
+    assert _auto_verify_stock_actions([ev], good)[0].verified is True
+    flat = {D("2030-07-02"): PriceBar(D("2030-07-02"), Decimal("100"), adjusted_close=Decimal("100")), D("2030-07-03"): PriceBar(D("2030-07-03"), Decimal("92"), adjusted_close=Decimal("92"))}
+    assert _auto_verify_stock_actions([ev], flat)[0].verified is False

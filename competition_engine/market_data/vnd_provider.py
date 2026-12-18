@@ -75,13 +75,19 @@ def _auto_verify_stock_actions(actions: list, bars: dict, tol: Decimal = Decimal
     Hệ số điều chỉnh của quá khứ so với ngày ex = 1/multiplier. Nhiều sự kiện cùng ngày ex: so sánh tích hệ số. Không khớp -> giữ nguyên chưa xác minh.
     """
     from dataclasses import replace
-    stock_types = (ActionType.BONUS_SHARES, ActionType.STOCK_DIVIDEND, ActionType.STOCK_SPLIT)
+    stock_types = (ActionType.BONUS_SHARES, ActionType.STOCK_DIVIDEND, ActionType.STOCK_SPLIT, ActionType.RIGHTS)
     by_ex: dict = {}
     for a in actions:
-        if a.action_type in stock_types:
+        if a.action_type not in stock_types:
+            continue
+        if a.action_type == ActionType.RIGHTS:      # kỳ vọng = hệ số TERP từ close liền trước ex (cùng công thức engine)
+            from competition_engine.domain import SecurityData
+            from competition_engine.engine.corp_actions import rights_multiplier
+            m = rights_multiplier(a, SecurityData(a.security_id, a.security_id, "", bars=bars), a.ex_date)
+        else:
             m = a.terms.get("share_multiplier")
-            if m:
-                by_ex.setdefault(a.ex_date, []).append(Decimal(str(m)))
+        if m:
+            by_ex.setdefault(a.ex_date, []).append(Decimal(str(m)))
     ok_days = set()
     days = sorted(bars)
     for ex, ms in by_ex.items():

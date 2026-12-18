@@ -26,31 +26,31 @@
   "cash_dividend_policy": "CASH_HELD"
  },
  "run": {
-  "run_id": "RUN-250dfc766a4c",
+  "run_id": "RUN-f7e1982460e7",
   "requested_as_of": "2026-12-18",
   "effective_as_of": "2026-12-17",
   "price_session": "2026-12-17",
   "end_session": "2026-12-17",
-  "data_revision": "8dec12bd611385c9",
+  "data_revision": "32c6043d83751b02",
   "engine_version": "0.1.0",
-  "generated_at": "2026-12-18T04:20:02Z",
+  "generated_at": "2026-12-18T04:24:01Z",
   "is_official": false,
   "snapshot_id": null,
   "manifest_hash": null
  },
  "summary": {
-  "coverage": 0.9444444444444444,
+  "coverage": 1.0,
   "excluded": 0,
   "ineligible": 0,
-  "mean_return": -0.09185153351674691,
-  "median_return": -0.064343163538874,
+  "mean_return": -0.08866532187002861,
+  "median_return": -0.06391586999439305,
   "members": 9,
-  "pct_beating_benchmark": 0.4117647058823529,
+  "pct_beating_benchmark": 0.4444444444444444,
   "pending": 0,
   "picks": 18,
-  "review_required": 1,
+  "review_required": 0,
   "stale_provisional": 0,
-  "valid": 17
+  "valid": 18
  },
  "picks": [
   {
@@ -233,8 +233,66 @@
    "corporate_actions": []
   },
   {
-   "pick_id": "PK-a4bb4eb02090",
+   "pick_id": "PK-b75a3698e775",
    "rank": 5,
+   "metric_value": -0.0345,
+   "member_id": "TV-01",
+   "member_name": "Anh L. Đ.",
+   "ticker": "SCL",
+   "exchange": "UPCOM",
+   "submission_date": "2026-10-06",
+   "entry_session": "2026-10-02",
+   "entry_price": 28500.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "Nộp Thứ Ba 06/10/2026 → T6 02/10/2026 (PRIOR_FRIDAY_CLOSE).",
+   "valuation_session": "2026-12-17",
+   "price_session": "2026-12-17",
+   "end_price": 25400.0,
+   "holding_sessions": 53,
+   "holding_days": 76,
+   "stock_return": -0.03449972387581761,
+   "benchmark_return": -0.051262868948213455,
+   "excess_pp": 1.6763145072395842,
+   "relative_return": 0.017668903770860035,
+   "max_drawdown": -0.23873621556924968,
+   "volatility": 0.0266764894667722,
+   "status": "VALID",
+   "entry_status": "RESOLVED",
+   "official": true,
+   "thesis": "[Form] Ngày chốt giá khai báo: Thứ năm - 01/10/2026 (tham khảo, không dùng để tính giá vào)",
+   "flags": [
+    {
+     "code": "ACTIONS_COVERAGE_UNKNOWN",
+     "message": "Chưa xác nhận đủ dữ liệu corporate action của mã.",
+     "severity": "info"
+    },
+    {
+     "code": "CORPORATE_ACTION_APPLIED",
+     "message": "RIGHTS ex 09/11/2026 được tính trong sổ corporate action.",
+     "severity": "info"
+    }
+   ],
+   "unavailable": {},
+   "external_pick_id": "8-SCL",
+   "submission_id": "8",
+   "stated_price_text": "Thứ năm - 01/10/2026",
+   "corporate_actions": [
+    {
+     "type": "RIGHTS",
+     "ex_date": "2026-11-09",
+     "terms": {
+      "note": "Phát hành 6,000,000 cp cho CĐHH, giá 12500 đ/cp",
+      "ratio_pct": 15.45,
+      "source_type": "ISSUE",
+      "subscription_price": 12500.0,
+      "verified_by": "adClose/close nhảy đúng hệ số tại ngày ex"
+     }
+    }
+   ]
+  },
+  {
+   "pick_id": "PK-a4bb4eb02090",
+   "rank": 6,
    "metric_value": -0.0432,
    "member_id": "TV-07",
    "member_name": "Nhàn N.",
@@ -275,7 +333,7 @@
   },
   {
    "pick_id": "PK-18880efaab35",
-   "rank": 6,
+   "rank": 7,
    "metric_value": -0.0492,
    "member_id": "TV-02",
    "member_name": "Dự L.",
@@ -326,7 +384,7 @@
   },
   {
    "pick_id": "PK-b88ea13446f6",
-   "rank": 7,
+   "rank": 8,
    "metric_value": -0.0512,
    "member_id": "TV-09",
    "member_name": "Vũ T. H.",
@@ -388,7 +446,7 @@
   },
   {
    "pick_id": "PK-62f1690af00d",
-   "rank": 8,
+   "rank": 9,
    "metric_value": -0.0635,
    "member_id": "TV-08",
    "member_name": "Trang N. C.",
@@ -460,7 +518,7 @@
   },
   {
    "pick_id": "PK-9511214732f7",
-   "rank": 9,
+   "rank": 10,
    "metric_value": -0.0643,
    "member_id": "TV-05",
    "member_name": "Minh D. N.",
@@ -501,7 +559,7 @@
   },
   {
    "pick_id": "PK-6cb6c7cb008a",
-   "rank": 10,
+   "rank": 11,
    "metric_value": -0.096,
    "member_id": "TV-06",
    "member_name": "Ngô T. N.",
@@ -561,7 +619,7 @@
   },
   {
    "pick_id": "PK-a40995f4924d",
-   "rank": 11,
+   "rank": 12,
    "metric_value": -0.1049,
    "member_id": "TV-03",
    "member_name": "Đức N.",
@@ -602,7 +660,7 @@
   },
   {
    "pick_id": "PK-e6375b722982",
-   "rank": 12,
+   "rank": 13,
    "metric_value": -0.1179,
    "member_id": "TV-04",
    "member_name": "Khoa N.",
@@ -653,7 +711,7 @@
   },
   {
    "pick_id": "PK-227f4bec4aec",
-   "rank": 13,
+   "rank": 14,
    "metric_value": -0.1481,
    "member_id": "TV-02",
    "member_name": "Dự L.",
@@ -704,7 +762,7 @@
   },
   {
    "pick_id": "PK-d3d4f6534ae4",
-   "rank": 14,
+   "rank": 15,
    "metric_value": -0.209,
    "member_id": "TV-07",
    "member_name": "Nhàn N.",
@@ -745,7 +803,7 @@
   },
   {
    "pick_id": "PK-9a99747f908f",
-   "rank": 15,
+   "rank": 16,
    "metric_value": -0.2099,
    "member_id": "TV-01",
    "member_name": "Anh L. Đ.",
@@ -786,7 +844,7 @@
   },
   {
    "pick_id": "PK-633d6ddd9696",
-   "rank": 16,
+   "rank": 17,
    "metric_value": -0.2762,
    "member_id": "TV-04",
    "member_name": "Khoa N.",
@@ -827,7 +885,7 @@
   },
   {
    "pick_id": "PK-6cc08f549492",
-   "rank": 17,
+   "rank": 18,
    "metric_value": -0.3153,
    "member_id": "TV-08",
    "member_name": "Trang N. C.",
@@ -865,71 +923,6 @@
    "submission_id": "5",
    "stated_price_text": "Thứ hai - 05/10/2026",
    "corporate_actions": []
-  },
-  {
-   "pick_id": "PK-b75a3698e775",
-   "rank": null,
-   "metric_value": null,
-   "member_id": "TV-01",
-   "member_name": "Anh L. Đ.",
-   "ticker": "SCL",
-   "exchange": "UPCOM",
-   "submission_date": "2026-10-06",
-   "entry_session": "2026-10-02",
-   "entry_price": 28500.0,
-   "entry_price_source": "CLOSE",
-   "entry_reason": "Nộp Thứ Ba 06/10/2026 → T6 02/10/2026 (PRIOR_FRIDAY_CLOSE).",
-   "valuation_session": "2026-12-17",
-   "price_session": "2026-12-17",
-   "end_price": null,
-   "holding_sessions": null,
-   "holding_days": null,
-   "stock_return": null,
-   "benchmark_return": null,
-   "excess_pp": null,
-   "relative_return": null,
-   "max_drawdown": null,
-   "volatility": null,
-   "status": "REVIEW_REQUIRED",
-   "entry_status": "RESOLVED",
-   "official": false,
-   "thesis": "[Form] Ngày chốt giá khai báo: Thứ năm - 01/10/2026 (tham khảo, không dùng để tính giá vào)",
-   "flags": [
-    {
-     "code": "ACTIONS_COVERAGE_UNKNOWN",
-     "message": "Chưa xác nhận đủ dữ liệu corporate action của mã.",
-     "severity": "info"
-    },
-    {
-     "code": "RIGHTS_UNVERIFIED",
-     "message": "RIGHTS ex 09/11/2026: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
-     "severity": "error"
-    }
-   ],
-   "unavailable": {
-    "benchmark_return": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 09/11/2026: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
-    "excess_pp": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 09/11/2026: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
-    "max_drawdown": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 09/11/2026: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
-    "metric_value": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 09/11/2026: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
-    "relative_return": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 09/11/2026: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
-    "stock_return": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 09/11/2026: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán.",
-    "volatility": "Cần xem xét corporate action/điều chỉnh giá trước khi tính kết quả: RIGHTS ex 09/11/2026: chưa có quy tắc xử lý đã xác minh; cần admin duyệt, engine không đoán."
-   },
-   "external_pick_id": "8-SCL",
-   "submission_id": "8",
-   "stated_price_text": "Thứ năm - 01/10/2026",
-   "corporate_actions": [
-    {
-     "type": "RIGHTS",
-     "ex_date": "2026-11-09",
-     "terms": {
-      "note": "Phát hành 6,000,000 cp cho CĐHH, giá 12500 đ/cp",
-      "ratio_pct": 15.45,
-      "source_type": "ISSUE",
-      "subscription_price": 12500.0
-     }
-    }
-   ]
   }
  ],
  "members": [
@@ -1024,9 +1017,27 @@
    "flags": []
   },
   {
+   "member_id": "TV-01",
+   "member_name": "Anh L. Đ.",
+   "rank": 6,
+   "metric_value": -0.1222,
+   "count_total": 2,
+   "count_valid": 2,
+   "count_pending": 0,
+   "count_excluded": 0,
+   "raw_mean": -0.12218813354284708,
+   "excess_mean_pp": -7.092526459463363,
+   "win_rate_vs_benchmark": 0.5,
+   "best_pick_id": "PK-b75a3698e775",
+   "worst_pick_id": "PK-9a99747f908f",
+   "mean_holding_sessions": 53.0,
+   "status": "OFFICIAL",
+   "flags": []
+  },
+  {
    "member_id": "TV-07",
    "member_name": "Nhàn N.",
-   "rank": 6,
+   "rank": 7,
    "metric_value": -0.1261,
    "count_total": 2,
    "count_valid": 2,
@@ -1044,7 +1055,7 @@
   {
    "member_id": "TV-08",
    "member_name": "Trang N. C.",
-   "rank": 7,
+   "rank": 8,
    "metric_value": -0.1894,
    "count_total": 2,
    "count_valid": 2,
@@ -1062,7 +1073,7 @@
   {
    "member_id": "TV-04",
    "member_name": "Khoa N.",
-   "rank": 8,
+   "rank": 9,
    "metric_value": -0.1971,
    "count_total": 2,
    "count_valid": 2,
@@ -1076,30 +1087,6 @@
    "mean_holding_sessions": 53.0,
    "status": "OFFICIAL",
    "flags": []
-  },
-  {
-   "member_id": "TV-01",
-   "member_name": "Anh L. Đ.",
-   "rank": null,
-   "metric_value": -0.2099,
-   "count_total": 2,
-   "count_valid": 1,
-   "count_pending": 0,
-   "count_excluded": 1,
-   "raw_mean": -0.20987654320987653,
-   "excess_mean_pp": -15.861367426166309,
-   "win_rate_vs_benchmark": 0.0,
-   "best_pick_id": "PK-9a99747f908f",
-   "worst_pick_id": "PK-9a99747f908f",
-   "mean_holding_sessions": 53.0,
-   "status": "PROVISIONAL",
-   "flags": [
-    {
-     "code": "MEMBER_INCOMPLETE",
-     "message": "1/2 pick chưa đủ điều kiện official (pending/stale/cần xem xét); điểm chỉ tính trên pick đã có, không loại pick lỗi để làm đẹp.",
-     "severity": "warning"
-    }
-   ]
   }
  ],
  "series": {
@@ -6959,6 +6946,494 @@
     "drawdown": -0.09118236472945891
    }
   ],
+  "PK-b75a3698e775": [
+   {
+    "d": "2026-10-02",
+    "h": 0,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.0,
+    "excess_pp": 0.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-05",
+    "h": 1,
+    "stock_wealth": 96.49122807017544,
+    "benchmark_wealth": 100.8914030534439,
+    "raw_return": -0.03508771929824561,
+    "excess_pp": -4.400174983268462,
+    "drawdown": -0.03508771929824561
+   },
+   {
+    "d": "2026-10-06",
+    "h": 2,
+    "stock_wealth": 97.89473684210526,
+    "benchmark_wealth": 101.2297794223432,
+    "raw_return": -0.021052631578947368,
+    "excess_pp": -3.3350425802379355,
+    "drawdown": -0.021052631578947368
+   },
+   {
+    "d": "2026-10-07",
+    "h": 3,
+    "stock_wealth": 101.05263157894737,
+    "benchmark_wealth": 100.90233698373146,
+    "raw_return": 0.010526315789473684,
+    "excess_pp": 0.15029459521590574,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-08",
+    "h": 4,
+    "stock_wealth": 101.05263157894737,
+    "benchmark_wealth": 100.072509221907,
+    "raw_return": 0.010526315789473684,
+    "excess_pp": 0.9801223570403759,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-09",
+    "h": 5,
+    "stock_wealth": 101.75438596491227,
+    "benchmark_wealth": 99.84922685603466,
+    "raw_return": 0.017543859649122806,
+    "excess_pp": 1.9051591088776143,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-12",
+    "h": 6,
+    "stock_wealth": 101.05263157894737,
+    "benchmark_wealth": 99.03723866467938,
+    "raw_return": 0.010526315789473684,
+    "excess_pp": 2.0153929142679914,
+    "drawdown": -0.006896551724137931
+   },
+   {
+    "d": "2026-10-13",
+    "h": 7,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 98.94746534231834,
+    "raw_return": 0.0,
+    "excess_pp": 1.0525346576816614,
+    "drawdown": -0.017241379310344827
+   },
+   {
+    "d": "2026-10-14",
+    "h": 8,
+    "stock_wealth": 99.29824561403508,
+    "benchmark_wealth": 98.11015647029711,
+    "raw_return": -0.007017543859649123,
+    "excess_pp": 1.1880891437379726,
+    "drawdown": -0.02413793103448276
+   },
+   {
+    "d": "2026-10-15",
+    "h": 9,
+    "stock_wealth": 98.59649122807018,
+    "benchmark_wealth": 97.73495002042918,
+    "raw_return": -0.014035087719298246,
+    "excess_pp": 0.8615412076409898,
+    "drawdown": -0.03103448275862069
+   },
+   {
+    "d": "2026-10-16",
+    "h": 10,
+    "stock_wealth": 104.21052631578948,
+    "benchmark_wealth": 98.17000535187114,
+    "raw_return": 0.042105263157894736,
+    "excess_pp": 6.040520963918333,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-19",
+    "h": 11,
+    "stock_wealth": 106.3157894736842,
+    "benchmark_wealth": 97.24522503754942,
+    "raw_return": 0.06315789473684211,
+    "excess_pp": 9.070564436134791,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-20",
+    "h": 12,
+    "stock_wealth": 108.0701754385965,
+    "benchmark_wealth": 97.36780015077315,
+    "raw_return": 0.08070175438596491,
+    "excess_pp": 10.702375287823347,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-21",
+    "h": 13,
+    "stock_wealth": 108.7719298245614,
+    "benchmark_wealth": 100.05524512145294,
+    "raw_return": 0.08771929824561403,
+    "excess_pp": 8.716684703108458,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-22",
+    "h": 14,
+    "stock_wealth": 108.7719298245614,
+    "benchmark_wealth": 101.3189772746891,
+    "raw_return": 0.08771929824561403,
+    "excess_pp": 7.452952549872301,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-23",
+    "h": 15,
+    "stock_wealth": 109.12280701754386,
+    "benchmark_wealth": 102.09701273515144,
+    "raw_return": 0.0912280701754386,
+    "excess_pp": 7.025794282392424,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-26",
+    "h": 16,
+    "stock_wealth": 114.73684210526316,
+    "benchmark_wealth": 101.48701451910848,
+    "raw_return": 0.14736842105263157,
+    "excess_pp": 13.249827586154677,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-27",
+    "h": 17,
+    "stock_wealth": 116.84210526315789,
+    "benchmark_wealth": 101.39033555656583,
+    "raw_return": 0.16842105263157894,
+    "excess_pp": 15.451769706592069,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-28",
+    "h": 18,
+    "stock_wealth": 109.12280701754386,
+    "benchmark_wealth": 101.6654102238003,
+    "raw_return": 0.0912280701754386,
+    "excess_pp": 7.457396793743571,
+    "drawdown": -0.06606606606606606
+   },
+   {
+    "d": "2026-10-29",
+    "h": 19,
+    "stock_wealth": 105.26315789473684,
+    "benchmark_wealth": 101.0300913270914,
+    "raw_return": 0.05263157894736842,
+    "excess_pp": 4.23306656764544,
+    "drawdown": -0.0990990990990991
+   },
+   {
+    "d": "2026-10-30",
+    "h": 20,
+    "stock_wealth": 103.50877192982456,
+    "benchmark_wealth": 100.22500877591773,
+    "raw_return": 0.03508771929824561,
+    "excess_pp": 3.2837631539068304,
+    "drawdown": -0.11411411411411411
+   },
+   {
+    "d": "2026-11-02",
+    "h": 21,
+    "stock_wealth": 99.29824561403508,
+    "benchmark_wealth": 98.44680642915101,
+    "raw_return": -0.007017543859649123,
+    "excess_pp": 0.8514391848840787,
+    "drawdown": -0.15015015015015015
+   },
+   {
+    "d": "2026-11-03",
+    "h": 22,
+    "stock_wealth": 105.26315789473684,
+    "benchmark_wealth": 97.80803471235131,
+    "raw_return": 0.05263157894736842,
+    "excess_pp": 7.455123182385529,
+    "drawdown": -0.0990990990990991
+   },
+   {
+    "d": "2026-11-04",
+    "h": 23,
+    "stock_wealth": 105.26315789473684,
+    "benchmark_wealth": 99.73010456290174,
+    "raw_return": 0.05263157894736842,
+    "excess_pp": 5.5330533318350925,
+    "drawdown": -0.0990990990990991
+   },
+   {
+    "d": "2026-11-05",
+    "h": 24,
+    "stock_wealth": 104.56140350877193,
+    "benchmark_wealth": 100.17379194457072,
+    "raw_return": 0.0456140350877193,
+    "excess_pp": 4.387611564201202,
+    "drawdown": -0.10510510510510511
+   },
+   {
+    "d": "2026-11-06",
+    "h": 25,
+    "stock_wealth": 103.15789473684211,
+    "benchmark_wealth": 99.28929453130844,
+    "raw_return": 0.031578947368421054,
+    "excess_pp": 3.8686002055336592,
+    "drawdown": -0.11711711711711711
+   },
+   {
+    "d": "2026-11-09",
+    "h": 26,
+    "stock_wealth": 106.43310130502798,
+    "benchmark_wealth": 98.65397563459956,
+    "raw_return": 0.0643310130502798,
+    "excess_pp": 7.779125670428421,
+    "drawdown": -0.0890860699119227
+   },
+   {
+    "d": "2026-11-10",
+    "h": 27,
+    "stock_wealth": 107.19333774292103,
+    "benchmark_wealth": 100.30845192811229,
+    "raw_return": 0.07193337742921037,
+    "excess_pp": 6.884885814808751,
+    "drawdown": -0.082579541839865
+   },
+   {
+    "d": "2026-11-11",
+    "h": 28,
+    "stock_wealth": 106.81321952397451,
+    "benchmark_wealth": 100.52885694390893,
+    "raw_return": 0.06813219523974508,
+    "excess_pp": 6.2843625800655705,
+    "drawdown": -0.08583280587589384
+   },
+   {
+    "d": "2026-11-12",
+    "h": 29,
+    "stock_wealth": 106.43310130502798,
+    "benchmark_wealth": 99.82966087552008,
+    "raw_return": 0.0643310130502798,
+    "excess_pp": 6.603440429507899,
+    "drawdown": -0.0890860699119227
+   },
+   {
+    "d": "2026-11-13",
+    "h": 30,
+    "stock_wealth": 107.57345596186757,
+    "benchmark_wealth": 99.8400193357925,
+    "raw_return": 0.07573455961867566,
+    "excess_pp": 7.733436626075057,
+    "drawdown": -0.07932627780383615
+   },
+   {
+    "d": "2026-11-16",
+    "h": 31,
+    "stock_wealth": 106.81321952397451,
+    "benchmark_wealth": 99.95281145875894,
+    "raw_return": 0.06813219523974508,
+    "excess_pp": 6.860408065215567,
+    "drawdown": -0.08583280587589384
+   },
+   {
+    "d": "2026-11-17",
+    "h": 32,
+    "stock_wealth": 103.39215555345575,
+    "benchmark_wealth": 99.36755845336678,
+    "raw_return": 0.03392155553455752,
+    "excess_pp": 4.024597100088965,
+    "drawdown": -0.11511218220015347
+   },
+   {
+    "d": "2026-11-18",
+    "h": 33,
+    "stock_wealth": 95.02955473663212,
+    "benchmark_wealth": 98.00311904748203,
+    "raw_return": -0.04970445263367875,
+    "excess_pp": -2.973564310849906,
+    "drawdown": -0.18668399099278812
+   },
+   {
+    "d": "2026-11-19",
+    "h": 34,
+    "stock_wealth": 96.93014583136477,
+    "benchmark_wealth": 97.23256469721645,
+    "raw_return": -0.030698541686352325,
+    "excess_pp": -0.30241886585168415,
+    "drawdown": -0.1704176708126439
+   },
+   {
+    "d": "2026-11-20",
+    "h": 35,
+    "stock_wealth": 95.40967295557866,
+    "benchmark_wealth": 97.18480068596025,
+    "raw_return": -0.04590327044421347,
+    "excess_pp": -1.7751277303816047,
+    "drawdown": -0.18343072695675927
+   },
+   {
+    "d": "2026-11-23",
+    "h": 36,
+    "stock_wealth": 93.12896364189949,
+    "benchmark_wealth": 97.66531814859786,
+    "raw_return": -0.06871036358100517,
+    "excess_pp": -4.536354506698385,
+    "drawdown": -0.20295031117293236
+   },
+   {
+    "d": "2026-11-25",
+    "h": 37,
+    "stock_wealth": 95.02955473663212,
+    "benchmark_wealth": 97.10768770393219,
+    "raw_return": -0.04970445263367875,
+    "excess_pp": -2.078132967300062,
+    "drawdown": -0.18668399099278812
+   },
+   {
+    "d": "2026-11-26",
+    "h": 38,
+    "stock_wealth": 94.26931829873907,
+    "benchmark_wealth": 93.78319742649809,
+    "raw_return": -0.05730681701260932,
+    "excess_pp": 0.48612087224097555,
+    "drawdown": -0.19319051906484583
+   },
+   {
+    "d": "2026-11-27",
+    "h": 39,
+    "stock_wealth": 95.02955473663212,
+    "benchmark_wealth": 95.17698580315472,
+    "raw_return": -0.04970445263367875,
+    "excess_pp": -0.14743106652260174,
+    "drawdown": -0.18668399099278812
+   },
+   {
+    "d": "2026-11-30",
+    "h": 40,
+    "stock_wealth": 95.02955473663212,
+    "benchmark_wealth": 95.10447658124774,
+    "raw_return": -0.04970445263367875,
+    "excess_pp": -0.07492184461560919,
+    "drawdown": -0.18668399099278812
+   },
+   {
+    "d": "2026-12-01",
+    "h": 41,
+    "stock_wealth": 94.6494365176856,
+    "benchmark_wealth": 96.45280282670872,
+    "raw_return": -0.053505634823144035,
+    "excess_pp": -1.803366309023118,
+    "drawdown": -0.18993725502881698
+   },
+   {
+    "d": "2026-12-02",
+    "h": 42,
+    "stock_wealth": 93.88920007979254,
+    "benchmark_wealth": 96.08853030712835,
+    "raw_return": -0.0611079992020746,
+    "excess_pp": -2.1993302273358077,
+    "drawdown": -0.19644378310087465
+   },
+   {
+    "d": "2026-12-03",
+    "h": 43,
+    "stock_wealth": 91.22837254716684,
+    "benchmark_wealth": 94.93759027685863,
+    "raw_return": -0.0877162745283316,
+    "excess_pp": -3.7092177296917845,
+    "drawdown": -0.2192166313530766
+   },
+   {
+    "d": "2026-12-04",
+    "h": 44,
+    "stock_wealth": 91.60849076611336,
+    "benchmark_wealth": 95.50212636170592,
+    "raw_return": -0.08391509233886632,
+    "excess_pp": -3.893635595592555,
+    "drawdown": -0.21596336731704774
+   },
+   {
+    "d": "2026-12-07",
+    "h": 45,
+    "stock_wealth": 88.94766323348767,
+    "benchmark_wealth": 95.40141910905733,
+    "raw_return": -0.11052336766512331,
+    "excess_pp": -6.453755875569653,
+    "drawdown": -0.23873621556924968
+   },
+   {
+    "d": "2026-12-08",
+    "h": 46,
+    "stock_wealth": 88.94766323348767,
+    "benchmark_wealth": 94.54742160659718,
+    "raw_return": -0.11052336766512331,
+    "excess_pp": -5.59975837310952,
+    "drawdown": -0.23873621556924968
+   },
+   {
+    "d": "2026-12-09",
+    "h": 47,
+    "stock_wealth": 90.8482543282203,
+    "benchmark_wealth": 96.21743559051856,
+    "raw_return": -0.09151745671779689,
+    "excess_pp": -5.369181262298245,
+    "drawdown": -0.22246989538910544
+   },
+   {
+    "d": "2026-12-10",
+    "h": 48,
+    "stock_wealth": 90.08801789032725,
+    "benchmark_wealth": 96.22031294059423,
+    "raw_return": -0.09911982109672746,
+    "excess_pp": -6.1322950502669755,
+    "drawdown": -0.22897642346116315
+   },
+   {
+    "d": "2026-12-11",
+    "h": 49,
+    "stock_wealth": 89.3277814524342,
+    "benchmark_wealth": 95.53377721253834,
+    "raw_return": -0.10672218547565802,
+    "excess_pp": -6.205995760104143,
+    "drawdown": -0.23548295153322082
+   },
+   {
+    "d": "2026-12-14",
+    "h": 50,
+    "stock_wealth": 90.46813610927379,
+    "benchmark_wealth": 95.64426745544424,
+    "raw_return": -0.09531863890726217,
+    "excess_pp": -5.176131346170451,
+    "drawdown": -0.2257231594251343
+   },
+   {
+    "d": "2026-12-15",
+    "h": 51,
+    "stock_wealth": 95.02955473663212,
+    "benchmark_wealth": 95.48083397114593,
+    "raw_return": -0.04970445263367875,
+    "excess_pp": -0.4512792345138085,
+    "drawdown": -0.18668399099278812
+   },
+   {
+    "d": "2026-12-16",
+    "h": 52,
+    "stock_wealth": 96.55002761241823,
+    "benchmark_wealth": 95.38990970875463,
+    "raw_return": -0.03449972387581761,
+    "excess_pp": 1.1601179036636136,
+    "drawdown": -0.17367093484867274
+   },
+   {
+    "d": "2026-12-17",
+    "h": 53,
+    "stock_wealth": 96.55002761241823,
+    "benchmark_wealth": 94.87371310517865,
+    "raw_return": -0.03449972387581761,
+    "excess_pp": 1.6763145072395842,
+    "drawdown": -0.17367093484867274
+   }
+  ],
   "PK-b88ea13446f6": [
    {
     "d": "2026-10-02",
@@ -9629,12 +10104,12 @@
   "stale": [],
   "sources": [
    {
-    "id": "SRC-85036826f956",
+    "id": "SRC-540cd6c2fbfd",
     "label": "Widata",
     "provider": "vnd",
     "methodology": "API VND (hiển thị là Widata): finfo v4/stock_prices (close = RAW, adClose = điều chỉnh của nguồn chỉ để đối chiếu; giá nghìn đồng đã đổi sang VND/cp), v4/events (cổ tức tiền/cổ phiếu/quyền mua; độ phủ không cam kết), v4/stocks (ngày hủy niêm yết), dchart/history (VNINDEX, giá điểm). Phiên hôm nay chỉ nhận sau 15:30 giờ VN. Không có cờ tạm ngừng giao dịch.",
-    "retrieved_at": "2026-12-18T04:20:01+00:00",
-    "content_hash": "d461f800b4a091b569100b6a270899665298ded817cf0de00bffb57c69333851"
+    "retrieved_at": "2026-12-18T04:24:00+00:00",
+    "content_hash": "0733e5084fb1fb14ec4a324ec0ec83caa5fbcb024b3099a8801a1d252caf1c76"
    }
   ],
   "issues": [
@@ -9867,18 +10342,12 @@
     "severity": "info"
    },
    {
-    "severity": "warning",
-    "code": "PICK_REVIEW_REQUIRED",
-    "entity": "PK-b75a3698e775",
-    "message": "Pick PK-b75a3698e775 (SCL, Anh L. Đ.) đang REVIEW_REQUIRED: Nộp Thứ Ba 06/10/2026 → T6 02/10/2026 (PRIOR_FRIDAY_CLOSE)."
-   },
-   {
     "severity": "info",
     "code": "AS_OF_ADJUSTED",
     "message": "As-of hiệu lực 17/12/2026 thay vì 18/12/2026 (phiên cuối có dữ liệu).",
     "entity": ""
    }
   ],
-  "last_sync": "2026-12-18T04:20:01Z"
+  "last_sync": "2026-12-18T04:24:01Z"
  }
 }

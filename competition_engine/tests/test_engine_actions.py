@@ -192,3 +192,22 @@ def test_unverified_cash_dividend_ignored_in_price_return_but_blocks_total_retur
 def test_unverified_stock_split_still_needs_review_in_price_return():
     sec = make_security("AAA", PRICES_SPLIT, actions=[CorporateAction("s9", "AAA", ActionType.STOCK_SPLIT, d("2026-08-03"), terms={"share_multiplier": 2}, verified=False)])
     assert one(run(sec, make_rules(return_basis=ReturnBasis.PRICE_RETURN))).status == PickStatus.REVIEW_REQUIRED
+
+
+def test_rights_issue_terp_adjustment_when_verified():
+    """Quyền mua đã xác minh: điều chỉnh TERP (không giả định mua thêm). SCL thật: giá thô -10,9% nhưng sau điều chỉnh ~ -3,4%."""
+    prices = {"2026-07-01": 100, "2026-08-03": 94, "2026-09-30": 94}      # ex 3/8: cum 100 -> TERP 92,5 (r=20%, K=50)
+    ev = CorporateAction("r1", "AAA", ActionType.RIGHTS, d("2026-08-03"), terms={"ratio_pct": D("20"), "subscription_price": D("50")}, verified=True)
+    p = one(run(make_security("AAA", prices, actions=[ev]), make_rules(return_basis=ReturnBasis.PRICE_RETURN)))
+    m = D(100) * D("1.2") / (D(100) + D("0.2") * D(50))                        # 120/110
+    assert p.status == PickStatus.VALID
+    assert abs(p.stock_return - (D(94) * m / D(100) - 1)) < D("1e-12")
+    assert p.stock_return > D("0.025")                                         # đổi chiều so với giá thô -6%
+
+
+def test_rights_issue_unverified_or_bad_terms_needs_review():
+    prices = {"2026-07-01": 100, "2026-08-03": 94, "2026-09-30": 94}
+    good = {"ratio_pct": D("20"), "subscription_price": D("50")}
+    for terms, verified in ((good, False), ({"ratio_pct": D("20")}, True), ({"ratio_pct": D("20"), "subscription_price": D("100")}, True)):
+        ev = CorporateAction("r1", "AAA", ActionType.RIGHTS, d("2026-08-03"), terms=terms, verified=verified)
+        assert one(run(make_security("AAA", prices, actions=[ev]))).status == PickStatus.REVIEW_REQUIRED, (terms, verified)
