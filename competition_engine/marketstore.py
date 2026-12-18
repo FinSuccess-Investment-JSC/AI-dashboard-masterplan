@@ -123,6 +123,12 @@ def store_bundle(conn: sqlite3.Connection, competition_id: str, bundle: Any, qua
 
 # ---------------------------------------------------------------- đọc
 def latest_revision(conn: sqlite3.Connection, competition_id: str) -> Optional[sqlite3.Row]:
+    """Revision của lần sync gần nhất. Sync lại ra nội dung cũ (A -> B -> A) vẫn phải coi A là mới nhất: xét theo
+    audit SYNC/SYNC_UNCHANGED (rowid tăng đơn điệu, append-only); chưa có audit thì rơi về thứ tự tạo revision."""
+    row = one(conn, "SELECT r.* FROM data_revisions r JOIN audit_events a ON a.entity_type = 'data_revision' AND a.entity_id = r.id "
+                    "AND a.action IN ('SYNC', 'SYNC_UNCHANGED') WHERE r.competition_id = ? ORDER BY a.rowid DESC LIMIT 1", (competition_id,))
+    if row is not None:
+        return row
     return one(conn, "SELECT * FROM data_revisions WHERE competition_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1", (competition_id,))
 
 

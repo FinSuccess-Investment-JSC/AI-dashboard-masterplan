@@ -22,6 +22,8 @@ class CompetitionStatus(str, Enum):
 
 class EntryPolicy(str, Enum):
     SAME_DAY_CLOSE = "SAME_DAY_CLOSE"; NEXT_SESSION_CLOSE = "NEXT_SESSION_CLOSE"
+    # Thể lệ thật (người dùng chốt 18/12/2026): giá vào = close phiên cuối cùng <= thứ Sáu gần nhất KHÔNG MUỘN HƠN ngày nộp (nộp T6 -> chính T6)
+    PRIOR_FRIDAY_CLOSE = "PRIOR_FRIDAY_CLOSE"
 
 
 class ReturnBasis(str, Enum):

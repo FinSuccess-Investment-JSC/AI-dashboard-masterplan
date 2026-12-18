@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 import sqlite3
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Any, Optional
 
@@ -35,8 +35,23 @@ def _compute(inp: EngineInput) -> EngineOutput:
 
 
 # ---------------------------------------------------------------- dựng đầu vào engine
-def default_as_of(comp: sqlite3.Row, today: Optional[date] = None) -> date:
-    today = today or date.today()
+_TZ_FALLBACK_HOURS = {"Asia/Ho_Chi_Minh": 7, "Asia/Saigon": 7}
+
+
+def _competition_tz(name: Optional[str]):
+    """Múi giờ của cuộc thi (zoneinfo; Windows thiếu tzdata thì dùng độ lệch cố định cho giờ Việt Nam, còn lại UTC)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo(name or "Asia/Ho_Chi_Minh")
+    except Exception:  # noqa: BLE001 - thiếu tzdata / tên lạ
+        return timezone(timedelta(hours=_TZ_FALLBACK_HOURS.get(name or "Asia/Ho_Chi_Minh", 0)))
+
+
+def default_as_of(comp: sqlite3.Row, today: Optional[date] = None, *, now: Optional[datetime] = None) -> date:
+    """As-of mặc định = min(hôm nay theo múi giờ CỦA CUỘC THI, end_date). `now` (có tzinfo) cho test; không phụ thuộc múi giờ máy."""
+    if today is None:
+        now = now or datetime.now(timezone.utc)
+        today = now.astimezone(_competition_tz(comp["timezone"])).date()
     end = s2date(comp["end_date"])
     return min(today, end)
 
@@ -305,6 +320,19 @@ def check_finalize(conn: sqlite3.Connection, competition_id: str, run_id: str, *
         if (admin and p.status.value != admin) or (not admin and p.status.value in ("WITHDRAWN", "DISQUALIFIED")) \
                 or p.ticker != r["ticker"] or p.submission_date.isoformat() != r["submission_date"] or p.member_id != r["member_id"]:
             block("PICK_CHANGED_AFTER_RUN", f"Pick {r['id']} đã đổi sau run: calculate lại.", r["id"])
+    # sửa pick (giá vào, mã, ngày nộp, thành viên...) SAU khi run này chạy -> kết quả run đã cũ so với dữ liệu pick hiện tại
+    run_ev = one(conn, "SELECT MAX(rowid) AS r FROM audit_events WHERE entity_type = 'calculation_run' AND entity_id = ? AND action = 'SUCCEEDED'", (run_id,))
+    if run_ev is not None and run_ev["r"] is not None:
+        edited: set[str] = set()
+        for ev in all_rows(conn, "SELECT a.entity_id, a.before_json, a.after_json FROM audit_events a JOIN picks p ON p.id = a.entity_id "
+                                 "WHERE a.entity_type = 'pick' AND a.action IN ('UPDATE','SET_STATUS','REINSTATE') AND a.rowid > ? AND p.competition_id = ?",
+                           (run_ev["r"], competition_id)):
+            before, after = loads(ev["before_json"], {}) or {}, loads(ev["after_json"], {}) or {}
+            if any(k != "thesis" and after.get(k) != before.get(k) for k in after):
+                edited.add(ev["entity_id"])
+        already = {b["entity"] for b in blockers if b["code"] == "PICK_CHANGED_AFTER_RUN"}
+        for pid in sorted(edited - already):
+            block("PICK_CHANGED_AFTER_RUN", f"Pick {pid} đã được sửa sau khi run này chạy: calculate lại.", pid)
     for p in out.picks:
         if p.status.value in BLOCKING_PICK_STATUSES:
             res = _latest_resolution(conn, p.pick_id)
@@ -445,6 +473,10 @@ def correct(conn: sqlite3.Connection, competition_id: str, run_id: str, *, actor
     old = snapshot_row(conn, comp["official_snapshot_id"])
     if old["run_id"] == run_id:
         raise StoreError("Cần một run mới (calculate lại sau khi có dữ liệu hiệu chỉnh), không phải run của snapshot hiện tại.")
+    new_run, old_run = get_run(conn, run_id), get_run(conn, old["run_id"])
+    if s2date(new_run["requested_as_of"]) < s2date(old_run["requested_as_of"]):
+        raise StoreError(f"Run hiệu chỉnh tính đến {new_run['requested_as_of']}, sớm hơn run của snapshot hiện tại ({old_run['requested_as_of']}): "
+                         "correct không được thay kết quả chốt bằng số liệu của một mốc sớm hơn.")
     with tx(conn):
         blockers, ack = check_finalize(conn, competition_id, run_id, allow_early=True, correction=True)
         if blockers:

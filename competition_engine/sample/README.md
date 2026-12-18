@@ -16,7 +16,7 @@ Kỳ thi demo: 01/07/2030 - 30/09/2030, **65 phiên** (nghỉ lễ 02/09). Bẫy
 
 ## Các ca và kết quả kỳ vọng
 
-Giả định thể lệ mặc định của `rules_demo.json`: `NEXT_SESSION_CLOSE`, `PRICE_RETURN`, benchmark `DEMOINDEX` PRICE, xếp hạng `RAW_RETURN`, dense rank, `official_precision=4`, `max_stale_sessions=0`. Số dưới đây tính độc lập từ CSV (đã đối chiếu bằng script ngoài engine); nguồn xác nhận cuối cùng là test của engine/CLI.
+(Thể lệ thật của cuộc thi là `PRIOR_FRIDAY_CLOSE`, xem docs/RULEBOOK.md; sample demo giữ `NEXT_SESSION_CLOSE` để các số kỳ vọng bên dưới không đổi.) Giả định thể lệ mặc định của `rules_demo.json`: `NEXT_SESSION_CLOSE`, `PRICE_RETURN`, benchmark `DEMOINDEX` PRICE, xếp hạng `RAW_RETURN`, dense rank, `official_precision=4`, `max_stale_sessions=0`. Số dưới đây tính độc lập từ CSV (đã đối chiếu bằng script ngoài engine); nguồn xác nhận cuối cùng là test của engine/CLI.
 
 | Pick | Ca kiểm | Phiên vào | Kỳ vọng |
 |---|---|---|---|

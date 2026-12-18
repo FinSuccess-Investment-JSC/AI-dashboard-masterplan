@@ -10,25 +10,29 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any, Optional
 
-from .db import StoreError, all_rows, get_competition, loads, loads_tagged, one, s2date
+from .competition import COMPETITION_ID_RE
+from .db import PACKAGE_DIR, StoreError, all_rows, get_competition, loads, loads_tagged, one, s2date
 from .domain import PickStatus
 from .snapshots import list_snapshots, resolve_run
 
 SCHEMA = 1
 DEFAULT_OUT = "data/competition"
+PUBLIC_DATA_DIR = PACKAGE_DIR.parent / "data"      # thư mục dữ liệu được commit lên site công khai: cuộc thi thật không được ghi vào đây
 
 
 def num(value: Any) -> Optional[float]:
     if value is None:
         return None
     if isinstance(value, Decimal):
-        return float(value)
-    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else value
+        value = float(value)
+    elif isinstance(value, bool) or not isinstance(value, (int, float)):
+        return value
+    return 0.0 if value == 0 and isinstance(value, float) else value      # -0.0 -> 0.0 (JSON không nên có "-0.0")
 
 
 def _json_safe(obj: Any) -> Any:
     if isinstance(obj, Decimal):
-        return float(obj)
+        return num(obj)
     if isinstance(obj, date):
         return obj.isoformat()
     if isinstance(obj, dict):
@@ -54,6 +58,8 @@ def _rank_history(conn: sqlite3.Connection, competition_id: str, run) -> list[di
     latest: dict[str, str] = {}
     for r in rows:
         latest[r["effective_as_of"]] = r["id"]
+    if run["effective_as_of"]:
+        latest[run["effective_as_of"]] = run["id"]      # mốc của chính run đang xem phải dùng đúng run đó (không phải run tạo sau cùng ngày)
     if len(latest) < 2:
         return []
     out = []
@@ -117,6 +123,38 @@ def build_view(conn: sqlite3.Connection, competition_id: str, run_id: Optional[s
     cfg = loads(rv["config_json"], {})
     thesis = {r["id"]: r["thesis"] for r in all_rows(conn, "SELECT id, thesis FROM picks WHERE competition_id = ?", (competition_id,))}
     sec_of = {r["id"]: r["security_id"] for r in all_rows(conn, "SELECT id, security_id FROM picks WHERE competition_id = ?", (competition_id,))}
+    ext_of = {r["id"]: r["external_pick_id"] for r in all_rows(conn, "SELECT id, external_pick_id FROM picks WHERE competition_id = ?", (competition_id,))}
+
+    def submission_id(pid: str, ticker: str) -> Optional[str]:
+        ext = ext_of.get(pid) or ""
+        suffix = "-" + ticker
+        # Chỉ file form khảo sát có external_pick_id dạng "<SN>-<MÃ>"; file chuẩn (mỗi dòng một pick) thì không có khái niệm "lần nộp".
+        return ext[:-len(suffix)] if ext.endswith(suffix) and len(ext) > len(suffix) else None
+
+    subs_by_member: dict[str, set] = {}
+    for p in out.picks:
+        sid = submission_id(p.pick_id, p.ticker)
+        if sid:
+            subs_by_member.setdefault(p.member_id, set()).add(sid)
+
+    def import_flags(p) -> list[dict]:
+        extra = []
+        if (p.member_name or "").strip().lower().startswith("guest user"):
+            extra.append({"code": "GUEST_MEMBER", "message": "Tài khoản Guest User: danh tính không ổn định, admin cần ánh xạ thành viên thật.", "severity": "warning"})
+        if len(subs_by_member.get(p.member_id, ())) > 1:
+            extra.append({"code": "MULTIPLE_SUBMISSIONS", "message": "Thành viên nộp nhiều lần (nhiều dòng form); mọi pick đều được giữ, admin quyết định cách tính.", "severity": "info"})
+        if not (p.exchange or "").strip():
+            extra.append({"code": "EXCHANGE_UNRESOLVED", "message": "Chưa xác định sàn giao dịch của mã.", "severity": "warning"})
+        have = {f.code for f in p.flags}
+        return [f for f in extra if f["code"] not in have]
+
+    def stated_price(text: str) -> Optional[str]:
+        marker = "[Form] Ngày chốt giá khai báo:"
+        if marker not in (text or ""):
+            return None
+        tail = text.split(marker, 1)[1].split("(tham khảo", 1)[0].strip()
+        return tail or None
+
     picks = []
     for p in out.picks:
         picks.append({
@@ -127,7 +165,8 @@ def build_view(conn: sqlite3.Connection, competition_id: str, run_id: Optional[s
             "holding_sessions": p.holding_sessions, "holding_days": p.holding_days, "stock_return": num(p.stock_return),
             "benchmark_return": num(p.benchmark_return), "excess_pp": num(p.excess_pp), "relative_return": num(p.relative_return),
             "max_drawdown": num(p.max_drawdown), "volatility": num(p.volatility), "status": p.status.value, "entry_status": p.entry_status.value,
-            "official": p.official, "thesis": thesis.get(p.pick_id, ""), "flags": _flags(p.flags), "unavailable": dict(p.unavailable),
+            "official": p.official, "thesis": thesis.get(p.pick_id, ""), "flags": _flags(p.flags) + import_flags(p), "unavailable": dict(p.unavailable),
+            "external_pick_id": ext_of.get(p.pick_id), "submission_id": submission_id(p.pick_id, p.ticker), "stated_price_text": stated_price(thesis.get(p.pick_id, "")),
             "corporate_actions": _corporate_actions(conn, run["data_revision_id"], sec_of.get(p.pick_id, p.ticker), p.entry_session, p.price_session)})
     members = [{
         "member_id": m.member_id, "member_name": m.member_name, "rank": m.rank, "metric_value": num(m.metric_value),
@@ -186,10 +225,21 @@ def _atomic_write(path: Path, text: str) -> bool:
     return True
 
 
+def _is_within(path: Path, parent: Path) -> bool:
+    try:
+        Path(os.path.abspath(path)).relative_to(os.path.abspath(parent))
+        return True
+    except ValueError:
+        return False
+
+
 def publish(conn: sqlite3.Connection, out_dir: str | Path = DEFAULT_OUT, competition_ids: Optional[list[str]] = None, *,
             include_real: bool = False) -> dict:
     """Ghi <out>/<id>/view.json + <out>/index.json. Cuộc thi thật (demo=0) chỉ publish khi include_real=True."""
     out_dir = Path(out_dir)
+    if include_real and _is_within(out_dir, PUBLIC_DATA_DIR):
+        raise StoreError(f"Không publish cuộc thi THẬT vào {out_dir} (nằm trong {PUBLIC_DATA_DIR}, thư mục được commit lên site công khai): "
+                         "dùng --out ngoài git (vd competition_engine/var/publish).")
     comps = all_rows(conn, "SELECT * FROM competitions ORDER BY created_at, rowid")
     if competition_ids:
         comps = [c for c in comps if c["id"] in competition_ids]
@@ -199,6 +249,9 @@ def publish(conn: sqlite3.Connection, out_dir: str | Path = DEFAULT_OUT, competi
     written, skipped = [], []
     entries = []
     for c in comps:
+        if not COMPETITION_ID_RE.match(str(c["id"])):
+            skipped.append({"id": c["id"], "reason": "id cuộc thi không hợp lệ (chỉ chữ/số/_/-): không dùng làm tên thư mục được."})
+            continue
         if not c["demo"] and not include_real:
             skipped.append({"id": c["id"], "reason": "Cuộc thi thật: không publish ra site công khai (dùng --include-real và thư mục ngoài git)."})
             continue

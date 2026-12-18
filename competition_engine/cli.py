@@ -113,12 +113,22 @@ def _print_import(res: dict, show_rows: bool) -> None:
     s = res["summary"]
     print(f"Import {res['import_id']} ({res['filename']}) - trạng thái {res['status']}")
     print(f"  Tổng {s['total']} dòng: OK {s['OK']}, cần review {s['NEEDS_REVIEW']} (chưa quyết {s['undecided_review']}), lỗi {s['ERROR']}, trùng {s['DUPLICATE']}, đã commit {s['committed']}")
+    if s.get("layout") == "survey":
+        print(f"  Form khảo sát: {s['source_rows']} dòng nguồn -> {s['picks_generated']} pick sinh ra"
+              + (f", {s['unknown_ticker_rows']} mã lạ/thiếu mã (dòng lỗi)" if s["unknown_ticker_rows"] else "") + ".")
+    elif s.get("warnings"):
+        print(f"  {s['source_rows']} dòng nguồn, {s['picks_generated']} pick.")
+    if s.get("warnings"):
+        wm = s.get("warning_members", {})
+        print("  Cảnh báo (số dòng): " + ", ".join(f"{k} {v}" + (f" ({wm[k]} tên)" if k in wm else "") for k, v in s["warnings"].items()))
     if s.get("ignored_columns"):
         print("  Cột bỏ qua: " + ", ".join(s["ignored_columns"]))
-    bad = [r for r in res.get("rows", []) if r["row_status"] != "OK" or show_rows]
+    # dòng không OK, hoặc OK nhưng có cảnh báo riêng (trừ EXCHANGE_UNRESOLVED: dòng nào cũng có khi file không có cột sàn)
+    bad = [r for r in res.get("rows", []) if r["row_status"] != "OK" or show_rows or any(i["code"] != "EXCHANGE_UNRESOLVED" for i in r["issues"])]
     for r in bad:
         n = r["normalized"]
-        print(f"  Dòng {r['row_no']:>3} [{r['row_status']}{'/' + r['decision'] if r['decision'] else ''}] {n.get('member_name') or ''} {n.get('ticker') or ''} {n.get('submission_date') or ''}")
+        src = f" (nguồn dòng {r['raw']['_src_line']}{', ' + n['external_pick_id'] if n.get('external_pick_id') else ''})" if "_src_line" in r.get("raw", {}) else ""
+        print(f"  Dòng {r['row_no']:>3}{src} [{r['row_status']}{'/' + r['decision'] if r['decision'] else ''}] {n.get('member_name') or ''} {n.get('ticker') or ''} {n.get('submission_date') or ''}")
         for i in r["issues"]:
             print(f"        - {i['severity']} {i['code']}: {i['message']}")
 

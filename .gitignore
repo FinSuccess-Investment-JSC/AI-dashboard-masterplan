@@ -63,3 +63,23 @@ data/raw/valuation-bt-cache/
 
 # Cuoc thi chon co phieu: DB/raw that khong commit
 competition_engine/var/
+
+# Cuoc thi chon co phieu: DU LIEU THAT cua thanh vien KHONG BAO GIO commit / dua len site cong khai
+# (thu muc publish rieng cho ban that, mo bang Cuoc-thi-chon-co-phieu/index.html?base=_real)
+data/competition/_real/
+# DB, raw, export, input form khao sat... nam trong competition_engine/var/ (da ignore o tren); them lop bao ve neu file roi ra ngoai var/
+competition_engine/**/*.db
+competition_engine/**/*.db-wal
+competition_engine/**/*.db-shm
+competition_engine/**/*.sqlite
+competition_engine/**/*.sqlite3
+competition_engine/**/*.xlsx
+competition_engine/**/*.xls
+competition_engine/**/*.log
+competition_engine/**/*.bak
+# CSV input that ngoai sample/ va tests/fixtures (CSV mau cua demo van duoc commit)
+competition_engine/**/*.csv
+!competition_engine/sample/*.csv
+!competition_engine/tests/fixtures/*.csv
+!competition_engine/tests/fixtures/survey_demo.xlsx
+# (export zip da duoc chan boi *.zip)

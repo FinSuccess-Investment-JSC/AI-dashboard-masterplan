@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import sqlite3
 from dataclasses import fields
+import re
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Any, Optional
@@ -93,6 +94,16 @@ def parse_overrides(pairs: list[str]) -> dict:
 
 
 # ---------------------------------------------------------------- cuộc thi
+COMPETITION_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
+
+
+def validate_competition_id(cid: str) -> str:
+    """id cuộc thi dùng làm tên thư mục/tệp (publish, export): chỉ chữ-số, `_`, `-` (chặn path traversal như `../x`)."""
+    if not isinstance(cid, str) or not COMPETITION_ID_RE.match(cid):
+        raise StoreError(f"id cuộc thi không hợp lệ (chỉ chữ/số/_/-, tối đa 64 ký tự): {cid!r}")
+    return cid
+
+
 def _iso(value: Any, label: str, required: bool = False) -> Optional[str]:
     if value in (None, ""):
         if required:
@@ -119,7 +130,7 @@ def create_competition(conn: sqlite3.Connection, *, name: str, year: int, end_da
     deadline = _iso(submission_deadline, "submission_deadline")
     if start and start > end:
         raise StoreError("start_date sau end_date.")
-    cid = competition_id or f"{slug(name)}-{int(year)}"
+    cid = validate_competition_id(competition_id or f"{slug(name)}-{int(year)}")
     with tx(conn):
         existing = one(conn, "SELECT * FROM competitions WHERE id = ?", (cid,))
         if existing:
@@ -155,8 +166,9 @@ def draft_rules(conn: sqlite3.Connection, competition_id: str, overrides: Option
     cfg = rules_to_config(rules)
     h = sha256_hex(canonical_json(cfg))
     with tx(conn):
-        dup = one(conn, "SELECT version FROM rule_versions WHERE competition_id = ? AND config_hash = ? ORDER BY version DESC LIMIT 1",
-                  (competition_id, h))
+        # chỉ gộp với bản còn hiệu lực (DRAFT/APPROVED); bản SUPERSEDED không duyệt lại được nên cần version mới để quay về luật cũ
+        dup = one(conn, "SELECT version FROM rule_versions WHERE competition_id = ? AND config_hash = ? AND status IN ('DRAFT','APPROVED') "
+                        "ORDER BY version DESC LIMIT 1", (competition_id, h))
         if dup:
             return dup["version"]
         version = (one(conn, "SELECT COALESCE(MAX(version),0) AS v FROM rule_versions WHERE competition_id = ?", (competition_id,))["v"]) + 1

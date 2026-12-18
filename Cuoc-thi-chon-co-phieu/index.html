@@ -26,8 +26,10 @@
 </header>
 <main class="cc-wrap">
   <!-- contest.js dựng toàn bộ nội dung vào #cc-root: đọc ../data/competition/index.json và <id>/view.json (chỉ đọc, không tính lại số liệu). -->
-  <div id="cc-root" class="cc-root"><div class="cc-loading" role="status">Đang tải dữ liệu cuộc thi…</div></div>
-  <noscript><p class="cc-gap">Trang cần JavaScript để đọc dữ liệu cuộc thi.</p></noscript>
+  <div id="cc-root" class="cc-root" aria-busy="true"><div class="cc-skel" role="status" aria-label="Đang tải dữ liệu cuộc thi"><span class="cc-sr">Đang tải dữ liệu cuộc thi…</span>
+    <i class="cc-sk cc-sk-h"></i><i class="cc-sk cc-sk-b"></i><i class="cc-sk cc-sk-t"></i>
+    <div class="cc-sk-row"><i class="cc-sk cc-sk-k"></i><i class="cc-sk cc-sk-k"></i><i class="cc-sk cc-sk-k"></i></div><i class="cc-sk cc-sk-c"></i></div></div>
+  <noscript><p class="cc-gap" role="alert">Trang cần JavaScript để đọc dữ liệu cuộc thi.</p></noscript>
 </main>
 <script>
 document.querySelector('.cc-theme').addEventListener('click',function(){var d=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=d?'dark':'light';try{localStorage.setItem('fs_theme_v1',d?'dark':'light')}catch(e){}});

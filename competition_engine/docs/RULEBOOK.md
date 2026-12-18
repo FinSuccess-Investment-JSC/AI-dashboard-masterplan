@@ -14,6 +14,7 @@
 | `timezone` | `Asia/Ho_Chi_Minh` | | mặc định hợp lý |
 | `permitted_exchanges` | HOSE, HNX, UPCOM | Sàn được phép | [CẦN ADMIN XÁC NHẬN] theo thể lệ thật |
 | `entry_policy` | `NEXT_SESSION_CLOSE` | Giá vào = đóng cửa **phiên kế tiếp** sau ngày đề xuất (kể cả khi ngày đề xuất là ngày giao dịch; ngày nghỉ -> phiên đầu tiên sau đó). Bảo thủ vì chỉ biết ngày, không biết giờ khóa đề xuất, tránh dùng giá đã biết lúc gửi | [CẦN ADMIN XÁC NHẬN] bắt buộc trước OFFICIAL |
+| | `PRIOR_FRIDAY_CLOSE` (**thể lệ thật của cuộc thi, người dùng chốt 18/12/2026**) | Căn cứ **ngày nộp (submission_date) trong form khảo sát**: giá vào = đóng cửa phiên giao dịch cuối cùng ≤ **thứ Sáu gần nhất không muộn hơn ngày nộp** (nộp T6 -> giá đóng cửa chính T6 đó; nộp T7/CN -> T6 vừa qua cùng tuần; nộp T2 đến T5 -> T6 tuần trước). T6 nghỉ lễ/không có phiên -> lùi về phiên trước, ghi trong `entry_reason` (vd "Nộp Thứ Hai 05/10/2026 → T6 02/10/2026"). Giá thành viên tự khai trong form ("chốt giá") **không được dùng** (kể cả khi `allow_manual_entry_price=true`). Ngày nộp sau `end_date` -> INELIGIBLE; thiếu giá phiên đó -> MISSING_ENTRY/PENDING (không backfill) | Đã chốt (thể lệ thật) |
 | | `SAME_DAY_CLOSE` (lựa chọn) | Đóng cửa ngày đề xuất nếu đủ điều kiện trước cutoff và thị trường giao dịch; ngày nghỉ -> phiên kế tiếp. Chỉ dùng nếu thể lệ cũ quy định | |
 | `exit_policy` | Đóng cửa phiên cuối kỳ (hoặc phiên cuối ≤ as_of) | Giá cuối được phép trong kỳ | [CẦN ADMIN XÁC NHẬN] |
 | `return_basis` | `PRICE_RETURN` | Loại cổ tức tiền; vẫn trung hòa chia tách/cổ phiếu thưởng. `TOTAL_RETURN` chỉ khi nguồn xác minh được sổ corporate action đủ | [CẦN ADMIN XÁC NHẬN] |
@@ -34,6 +35,7 @@
 - Có giá mua tham chiếu đã thống nhất lúc phát động: dùng giá đó kèm tài liệu (chỉ khi bật `allow_manual_entry_price`).
 - Phiên vào sau `end_date` -> INELIGIBLE. Không có giá vào chính xác -> MISSING_ENTRY/PENDING, **không backfill** bằng giá ngày trước.
 - Cùng mã do nhiều người chọn ở các ngày khác nhau = các pick độc lập, cùng dữ liệu giá nhưng phiên vào riêng.
+- `PRIOR_FRIDAY_CLOSE`: phiên vào = phiên cuối cùng ≤ T6 gần nhất không muộn hơn `submission_date`; nhiều thành viên chọn cùng mã trong cùng một tuần (khác ngày nộp) có chung phiên/giá vào. `sync` tải giá lùi 14 ngày lịch trước ngày nộp sớm nhất để có giá T6 (và các phiên lùi do nghỉ lễ).
 - `NEXT_SESSION_OPEN` chưa triển khai.
 
 ## 3. Phương pháp tính
