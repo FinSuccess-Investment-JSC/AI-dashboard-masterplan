@@ -1072,6 +1072,29 @@
    "freq": "m",
    "source_file": "data/realestate-public-data.json",
    "found": "2026-12-18T09:12+07:00"
+  },
+  {
+   "sector": "O-to-xe-may",
+   "kind": "price",
+   "key": "vama",
+   "label": "Doanh số ô tô VAMA",
+   "unit": "xe",
+   "date": "2026-11",
+   "value": 26601,
+   "prev": {
+    "date": "2025-11",
+    "value": 39338
+   },
+   "week_ago": {
+    "date": "2025-11",
+    "value": 39338
+   },
+   "chg_day_pct": -32.38,
+   "chg_5d_pct": -32.38,
+   "back": "yoy",
+   "freq": "m",
+   "source_file": "data/auto-sales.json",
+   "found": "2026-12-18T17:34+07:00"
   }
  ]
 }
