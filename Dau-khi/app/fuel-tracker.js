@@ -233,14 +233,18 @@
   }
 
   /* ---------- nhóm 02: cung – cầu 2025 ---------- */
-  const BAL = [['consumption', 'Tiêu thụ nội địa', 'Tiêu thụ xăng dầu cả nước (ước thực hiện)', C.ink], ['supply_traders', 'Tổng nguồn · thương nhân đầu mối', 'Nhập khẩu và mua trong nước theo báo cáo thương nhân đầu mối', C.teal],
-    ['supply_production_trade', 'Tổng nguồn · sản xuất + nhập khẩu − xuất khẩu', 'Phương pháp vật chất, khác phạm vi với số thương nhân đầu mối', C.teal], ['refinery_output', 'Sản xuất hai nhà máy lọc dầu', 'Sản lượng sản xuất Dung Quất và Nghi Sơn', C.plx],
-    ['refinery_domestic_sales', 'Hai nhà máy xuất bán nội địa', 'Phần sản lượng hai nhà máy bán trong nước', C.plx], ['imports', 'Nhập khẩu', 'Nhập khẩu thành phẩm cả nước', C.oil], ['inventory', 'Tồn kho', 'Tồn kho cuối kỳ; không cộng vào nguồn cung khi chưa rõ định nghĩa', C.mazut]];
+  // 18/12/2026: gọn lại — 3 nhóm màu (cầu / tổng nguồn / nguồn từ đâu), nhãn ngắn, số và % so tiêu thụ ghi ngay đầu thanh; sản lượng sản xuất của hai nhà máy đưa vào tooltip (gần bằng số bán nội địa).
+  const G = {dem: C.ink, sup: C.teal, src: C.plx, imp: C.oil, inv: C.mazut};
+  const BAL = [['consumption', 'Tiêu thụ nội địa', 'Tiêu thụ xăng dầu cả nước (ước thực hiện)', G.dem], ['supply_traders', 'Tổng nguồn (thương nhân đầu mối)', 'Nhập khẩu và mua trong nước theo báo cáo thương nhân đầu mối', G.sup],
+    ['supply_production_trade', 'Tổng nguồn (SX + NK − XK)', 'Phương pháp vật chất, khác phạm vi với số thương nhân đầu mối', G.sup],
+    ['refinery_domestic_sales', 'Lọc dầu trong nước bán ra', 'Dung Quất và Nghi Sơn bán nội địa', G.src], ['imports', 'Nhập khẩu', 'Nhập khẩu thành phẩm cả nước', G.imp], ['inventory', 'Tồn kho', 'Tồn kho cuối kỳ; không cộng vào nguồn cung khi chưa rõ định nghĩa', G.inv]];
   function balCard() {
     const rs = rows('market').filter(r => r.period === '2025' && r.unit === 'triệu m³/tấn');
     const pick = m => rs.find(r => r.metric === m), data = BAL.map(b => ({b, r: pick(b[0])})).filter(x => x.r);
     if (!data.length) return null;
-    const c = card('fuel-bal', 'Tiêu thụ và tổng nguồn xăng dầu theo Bộ Công Thương', '', A(data[0].r.source_url, 'Bộ Công Thương · làm việc với doanh nghiệp xăng dầu'), 330), bar = c.querySelector('.pw-fuel-bar');
+    const cons = pick('consumption'), ref = pick('refinery_domestic_sales'), out = pick('refinery_output');
+    const ttl = cons && ref ? `Lọc dầu trong nước đáp ứng ~${nf(ref.value / cons.value * 100)}% tiêu thụ xăng dầu 2025` : 'Tiêu thụ và tổng nguồn xăng dầu theo Bộ Công Thương';
+    const c = card('fuel-bal', ttl, '', A(data[0].r.source_url, 'Bộ Công Thương · làm việc với doanh nghiệp xăng dầu'), 330), bar = c.querySelector('.pw-fuel-bar');
     // 08/12/2026 (5.5): thêm chế độ "Các kỳ" — mỗi loại chỉ tiêu một màu riêng, không thay thế cho nhau; lũy kế và cả năm tách nhóm.
     const H = rows('market').filter(r => r.unit === 'triệu m³/tấn' && ['consumption', 'supply_traders', 'supply_production_trade'].includes(r.metric));
     const PER = [['2023-H1', '6T/2023'], ['2024-H1', '6T/2024'], ['2023-8M', '8T/2023'], ['2024-8M', '8T/2024'], ['2023', 'Năm 2023'], ['2024', 'Năm 2024'], ['2025', 'Năm 2025']].filter(([p]) => H.some(r => r.period === p));
@@ -249,17 +253,24 @@
     const draw = () => {
       if (ch) ch.destroy();
       if (mode === 'y25') {
-        c.querySelector('.chart-sub').textContent = 'triệu m³/tấn · số ước thực hiện năm 2025 của Bộ Công Thương (họp 26/12/2025); các chỉ tiêu khác phạm vi nên không cộng với nhau';
-        ch = new Chart(c.querySelector('canvas'), {type: 'bar', data: {labels: data.map(x => x.b[1]), datasets: [{label: 'triệu m³/tấn', data: data.map(x => x.r.value), backgroundColor: data.map(x => x.b[3]), borderWidth: 0}]},
-          options: Object.assign(opts({legend: false, d: 2, u: 'triệu m³/tấn', t: 'triệu m³/tấn', cb: {label: ctx => ` ${nf(ctx.parsed.x, 2)} triệu m³/tấn · ${data[ctx.dataIndex].b[2]}${T(data[ctx.dataIndex].r)}`}}), {indexAxis: 'y', scales: {x: {beginAtZero: true, grid: {color: '#EEF0F6'}, ticks: {color: '#6B7392'}}, y: {grid: {display: false}, ticks: {color: '#3B4256'}}}})});
+        c.querySelector('.chart-title').textContent = ttl;
+        c.querySelector('.chart-sub').textContent = 'triệu m³/tấn · ước thực hiện 2025, Bộ Công Thương họp 26/12/2025 · % là so với tiêu thụ nội địa';
+        const pct = x => cons && x.b[0] !== 'consumption' && x.b[0] !== 'inventory' ? ` · ${nf(x.r.value / cons.value * 100)}%` : '';
+        const vl = {id: 'fuelBalVal', afterDatasetsDraw(chart) { const g = chart.ctx, m = chart.getDatasetMeta(0); g.save(); g.font = '600 12.5px Inter, sans-serif'; g.fillStyle = '#3B4256'; g.textBaseline = 'middle';
+          m.data.forEach((e, i) => g.fillText(nf(data[i].r.value, 1) + pct(data[i]), e.x + 6, e.y)); g.restore(); }};
+        ch = new Chart(c.querySelector('canvas'), {type: 'bar', data: {labels: data.map(x => x.b[1]), datasets: [{label: 'triệu m³/tấn', data: data.map(x => x.r.value), backgroundColor: data.map(x => x.b[3]), borderWidth: 0, borderRadius: 3, barPercentage: 0.7}]}, plugins: [vl],
+          options: Object.assign(opts({legend: false, d: 2, u: 'triệu m³/tấn', cb: {label: ctx => { const x = data[ctx.dataIndex]; return ` ${nf(ctx.parsed.x, 2)} triệu m³/tấn · ${x.b[2]}${x.b[0] === 'refinery_domestic_sales' && out ? ` (sản xuất ${nf(out.value, 2)})` : ''}${T(x.r)}`; }}}), {indexAxis: 'y', layout: {padding: {right: 90}}, scales: {x: {beginAtZero: true, grid: {display: false}, ticks: {display: false}, border: {display: false}}, y: {grid: {display: false}, ticks: {color: '#3B4256'}}}})});
       } else {
+        c.querySelector('.chart-title').textContent = 'Tiêu thụ và tổng nguồn xăng dầu theo các kỳ';
         c.querySelector('.chart-sub').textContent = 'triệu m³/tấn · các kỳ Bộ Công Thương công bố; lũy kế 6 và 8 tháng không so với cả năm; kỳ không có số để trống';
         const ds = KIND.map(([m, n, col]) => { const rr = PER.map(([p]) => H.find(r => r.period === p && r.metric === m) || null); return {label: n, data: rr.map(r => r?.value ?? null), backgroundColor: col, borderWidth: 0, _r: rr}; });
         ch = new Chart(c.querySelector('canvas'), {type: 'bar', data: {labels: PER.map(x => x[1]), datasets: ds}, options: opts({d: 2, u: 'triệu m³/tấn', t: 'triệu m³/tấn', zero: true, cb: {label: x => { const r = x.dataset._r[x.dataIndex]; return r ? ` ${x.dataset.label}: ${nf(r.value, 2)}${T(r)}` : ''; }}})});
       }
-      bar.innerHTML = ''; seg(bar, [['y25', 'Năm 2025 chi tiết'], ['hist', 'Các kỳ']], mode, k => { mode = k; draw(); }, C.ink); csvBtn(bar, 'fuel_market', 'market');
+      bar.innerHTML = ''; seg(bar, [['y25', 'Năm 2025 chi tiết'], ['hist', 'Các kỳ']], mode, k => { mode = k; draw(); }, C.ink);
+      if (mode === 'y25') [['Cầu', G.dem], ['Tổng nguồn', G.sup], ['Lọc dầu trong nước', G.src], ['Nhập khẩu', G.imp], ['Tồn kho', G.inv]].forEach(([t, col]) => bar.append(el('span', '', `<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${col};margin:0 4px 0 6px"></i>${t}`)));
+      csvBtn(bar, 'fuel_market', 'market');
     };
-    pgNote(c, 'Ba chỉ tiêu khác phạm vi (tiêu thụ nội địa là ước thực hiện), không cộng với nhau; chưa có số kế hoạch phân giao và tồn kho.');
+    pgNote(c, 'Các thanh khác phạm vi, không cộng với nhau. Chưa có số kế hoạch phân giao.');
     if (window.Chart) draw(); return c;
   }
 
