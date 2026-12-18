@@ -2,6 +2,21 @@
  "sector": "Van-tai-bien",
  "entries": [
   {
+   "id": "mmxsnlvun",
+   "date": "2026-12-18",
+   "type": "note",
+   "title": "",
+   "body": "",
+   "author": "Thanh Nhàn",
+   "bodyHtml": "",
+   "ts": "2026-12-18T07:15:35.563Z",
+   "files": [
+    "inbox/_nhatky/Van-tai-bien/mmxsnlvun/mxsnlvuu-1.pdf"
+   ],
+   "needsSummary": true,
+   "status": "draft"
+  },
+  {
    "id": "mmxshbgjt",
    "date": "2026-12-18",
    "type": "note",
