@@ -30,6 +30,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,176,179660,Key steel enterprises: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,189.9,179660,Key steel enterprises: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,189,179660,Key steel enterprises: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,182.8,179660,Key steel enterprises: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,179.4,179661,Key steel enterprises: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,174.09,179661,Key steel enterprises: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,177.2,179661,Key steel enterprises: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -61,6 +62,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,161.82,179661,Key steel enterprises: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,173.4,179661,Key steel enterprises: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,171.9,179661,Key steel enterprises: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,165.7,179661,Key steel enterprises: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,187.7,179662,Key steel enterprises: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,193.64,179662,Key steel enterprises: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,175,179662,Key steel enterprises: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -92,6 +94,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,189.18,179662,Key steel enterprises: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,176.1,179662,Key steel enterprises: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,182.6,179662,Key steel enterprises: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,195.5,179662,Key steel enterprises: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,1613,179663,Key steel enterprises: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-31,1471,179663,Key steel enterprises: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-02-10,1511,179663,Key steel enterprises: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
@@ -123,6 +126,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,1490,179663,Key steel enterprises: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-10,1657,179663,Key steel enterprises: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-20,1723,179663,Key steel enterprises: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
+2026-11-30,1569,179663,Key steel enterprises: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-20,244,179665,National estimate: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,239,179665,National estimate: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,240,179665,National estimate: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -154,6 +158,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,226,179665,National estimate: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,243,179665,National estimate: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,233,179665,National estimate: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,225,179665,National estimate: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,216,179666,National estimate: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,210,179666,National estimate: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,213,179666,National estimate: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -185,6 +190,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,199,179666,National estimate: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,213,179666,National estimate: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,207,179666,National estimate: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,198,179666,National estimate: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,393,179667,National estimate: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,398,179667,National estimate: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,381,179667,National estimate: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -216,6 +222,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,376,179667,National estimate: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,368,179667,National estimate: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,357,179667,National estimate: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,369,179667,National estimate: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,20.4,179669,Northeast: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,20.6,179669,Northeast: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,20.2,179669,Northeast: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -247,6 +254,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,19.8,179669,Northeast: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,19.8,179669,Northeast: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,20.5,179669,Northeast: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,19.6,179669,Northeast: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,19.7,179670,Northeast: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,19.6,179670,Northeast: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,19.8,179670,Northeast: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -278,6 +286,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,18.5,179670,Northeast: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,18.6,179670,Northeast: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,19.5,179670,Northeast: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,18.4,179670,Northeast: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,16.9,179671,Northeast: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,18.7,179671,Northeast: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,15.2,179671,Northeast: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -309,6 +318,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,18.3,179671,Northeast: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,14.5,179671,Northeast: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,16.6,179671,Northeast: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,18.6,179671,Northeast: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,204,179672,Northeast: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-31,163,179672,Northeast: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-02-10,198,179672,Northeast: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
@@ -340,6 +350,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,191,179672,Northeast: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-10,215,179672,Northeast: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-20,246,179672,Northeast: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
+2026-11-30,203,179672,Northeast: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-20,65.9,179674,North China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,62.5,179674,North China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,62.8,179674,North China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -371,6 +382,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,56.7,179674,North China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,61,179674,North China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,59.4,179674,North China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,58.4,179674,North China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,60.5,179675,North China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,57.5,179675,North China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,58,179675,North China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -402,6 +414,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,52.4,179675,North China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,56.9,179675,North China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,55.1,179675,North China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,53.1,179675,North China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,64.2,179676,North China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,66.5,179676,North China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,59.9,179676,North China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -433,6 +446,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,66.3,179676,North China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,61.5,179676,North China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,61.3,179676,North China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,67.8,179676,North China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,464,179677,North China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-31,439,179677,North China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-02-10,424,179677,North China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
@@ -464,6 +478,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,412,179677,North China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-10,425,179677,North China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-20,429,179677,North China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
+2026-11-30,410,179677,North China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-20,59.7,179679,East China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,60,179679,East China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,59.2,179679,East China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -495,6 +510,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,51.8,179679,East China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,56.8,179679,East China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,56,179679,East China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,55.1,179679,East China: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,53.4,179680,East China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,51.2,179680,East China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,52.8,179680,East China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -526,6 +542,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,47.9,179680,East China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,51.2,179680,East China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,51.1,179680,East China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,50.9,179680,East China: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,56.9,179681,East China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,58.8,179681,East China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,53.9,179681,East China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -557,6 +574,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,55.6,179681,East China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,53.6,179681,East China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,54.8,179681,East China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,60,179681,East China: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,545,179682,East China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-31,505,179682,East China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-02-10,493,179682,East China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
@@ -588,6 +606,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,499,179682,East China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-10,567,179682,East China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-20,565,179682,East China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
+2026-11-30,522,179682,East China: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-20,7.8,179684,Northwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,7.9,179684,Northwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,8.5,179684,Northwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -619,6 +638,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,8.6,179684,Northwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,8.8,179684,Northwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,9.3,179684,Northwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,8.9,179684,Northwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,6.9,179685,Northwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,7.4,179685,Northwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,8,179685,Northwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -650,6 +670,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,6.9,179685,Northwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,7.5,179685,Northwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,7.9,179685,Northwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,7.2,179685,Northwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,7.1,179686,Northwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,6.6,179686,Northwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,7.8,179686,Northwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -681,6 +702,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,7.8,179686,Northwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,7.2,179686,Northwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,8.4,179686,Northwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,7.3,179686,Northwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,63,179687,Northwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-31,63,179687,Northwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-02-10,68,179687,Northwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
@@ -712,6 +734,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,73,179687,Northwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-10,71,179687,Northwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-20,79,179687,Northwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
+2026-11-30,82,179687,Northwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-20,11.6,179689,Southwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,11.2,179689,Southwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,11.2,179689,Southwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -743,6 +766,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,10.6,179689,Southwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,11.2,179689,Southwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,11.3,179689,Southwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,10.7,179689,Southwest: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,9.7,179690,Southwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,9.7,179690,Southwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,9.3,179690,Southwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -774,6 +798,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,9.1,179690,Southwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,9.9,179690,Southwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,9.8,179690,Southwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,9,179690,Southwest: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,11.3,179691,Southwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,11.1,179691,Southwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,10.2,179691,Southwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -805,6 +830,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,10.8,179691,Southwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,10.5,179691,Southwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,10.7,179691,Southwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,9.9,179691,Southwest: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,86,179692,Southwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-31,80,179692,Southwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-02-10,84,179692,Southwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
@@ -836,6 +862,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,73,179692,Southwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-10,80,179692,Southwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-20,91,179692,Southwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
+2026-11-30,76,179692,Southwest: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-20,32.5,179694,Central-South: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,31.3,179694,Central-South: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,32.8,179694,Central-South: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -867,6 +894,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,28.5,179694,Central-South: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,32.3,179694,Central-South: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,32.6,179694,Central-South: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,30.1,179694,Central-South: average daily output of crude steel,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,29.2,179695,Central-South: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,28.7,179695,Central-South: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,29.2,179695,Central-South: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -898,6 +926,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,27,179695,Central-South: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,29.3,179695,Central-South: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,28.5,179695,Central-South: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,27,179695,Central-South: average daily output of pig iron,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,31.3,179696,Central-South: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-31,31.9,179696,Central-South: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-02-10,28.1,179696,Central-South: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
@@ -929,6 +958,7 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,30.3,179696,Central-South: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-10,28.9,179696,Central-South: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-11-20,30.7,179696,Central-South: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
+2026-11-30,31.9,179696,Central-South: average daily output of finished steel products,"10,000 tonnes per day",china-steel-output-inventory-cisa-2648
 2026-01-20,251,179697,Central-South: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-01-31,221,179697,Central-South: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-02-10,245,179697,Central-South: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
@@ -960,3 +990,4 @@ date,value,series_id,series_name,unit,source_table
 2026-10-31,241,179697,Central-South: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-10,299,179697,Central-South: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
 2026-11-20,312,179697,Central-South: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648
+2026-11-30,276,179697,Central-South: inventory of finished steel products,"10,000 tonnes",china-steel-output-inventory-cisa-2648

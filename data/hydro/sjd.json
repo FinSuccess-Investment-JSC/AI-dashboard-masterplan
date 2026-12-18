@@ -4,7 +4,7 @@
  "tickers": [
   "SJD"
  ],
- "retrieved_at": "2026-12-17T08:27:09",
+ "retrieved_at": "2026-12-18T08:24:22",
  "last_data_date": "2025-12-31",
  "plants": [
   {
@@ -16137,7 +16137,7 @@
    "page": null,
    "extraction_method": "google_sheet_csv",
    "publication_date": "2025-11-11",
-   "retrieved_at": "2026-12-17T08:27:02",
+   "retrieved_at": "2026-12-18T08:24:15",
    "raw_file": null
   },
   {
@@ -16147,7 +16147,7 @@
    "page": null,
    "extraction_method": "google_sheet_csv",
    "publication_date": "2025-11-11",
-   "retrieved_at": "2026-12-17T08:27:04",
+   "retrieved_at": "2026-12-18T08:24:17",
    "raw_file": null
   },
   {
@@ -16157,7 +16157,7 @@
    "page": null,
    "extraction_method": "google_sheet_csv",
    "publication_date": "2025-11-11",
-   "retrieved_at": "2026-12-17T08:27:07",
+   "retrieved_at": "2026-12-18T08:24:20",
    "raw_file": null
   },
   {
@@ -16167,7 +16167,7 @@
    "page": null,
    "extraction_method": "google_sheet_csv",
    "publication_date": "2025-11-11",
-   "retrieved_at": "2026-12-17T08:27:09",
+   "retrieved_at": "2026-12-18T08:24:22",
    "raw_file": null
   },
   {
