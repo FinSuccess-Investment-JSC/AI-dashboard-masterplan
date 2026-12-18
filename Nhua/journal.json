@@ -1,0 +1,17 @@
+{
+ "sector": "Nhua",
+ "entries": [
+  {
+   "id": "ai-px-Nhua-brent_m-2026-10",
+   "date": "2026-10-01",
+   "type": "data",
+   "title": "Dầu Brent (bình quân tháng) +6,2% so với 09/2026: 108,41 USD/thùng",
+   "bodyHtml": "<p>Dầu Brent (bình quân tháng) ở mức 108,41 USD/thùng (điểm dữ liệu 10/2026), +6,2% so với điểm trước (09/2026: 102,09) và +29,47% so với 3 điểm trước (07/2026: 83,73). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/plastic-prices.json\">số liệu dashboard</a>, ngày 10/2026.</i></p>",
+   "body": "Dầu Brent (bình quân tháng) ở mức 108,41 USD/thùng (điểm dữ liệu 10/2026), +6,2% so với điểm trước (09/2026: 102,09) và +29,47% so với 3 điểm trước (07/2026: 83,73). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 10/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  }
+ ]
+}

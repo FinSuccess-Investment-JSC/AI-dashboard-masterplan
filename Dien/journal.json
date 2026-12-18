@@ -1,0 +1,17 @@
+{
+ "sector": "Dien",
+ "entries": [
+  {
+   "id": "ai-px-Dien-lng_jkm-2026-12-17",
+   "date": "2026-12-17",
+   "type": "data",
+   "title": "LNG JKM +4,04% so với 16/12/2026: 20,98 USD/MMBtu",
+   "bodyHtml": "<p>LNG JKM đóng cửa 20,98 USD/MMBtu ngày 17/12/2026, +4,04% so với phiên 16/12/2026 (20,17) và −13,22% so với 10/12/2026 (24,18, 5 phiên trước).</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/daily-data.js\">số liệu dashboard</a>, ngày 17/12/2026.</i></p>",
+   "body": "LNG JKM đóng cửa 20,98 USD/MMBtu ngày 17/12/2026, +4,04% so với phiên 16/12/2026 (20,17) và −13,22% so với 10/12/2026 (24,18, 5 phiên trước). Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 17/12/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  }
+ ]
+}

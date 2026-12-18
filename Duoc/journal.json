@@ -1,0 +1,17 @@
+{
+ "sector": "Duoc",
+ "entries": [
+  {
+   "id": "ai-px-Duoc-import_drugs-2026-11-01",
+   "date": "2026-11-01",
+   "type": "data",
+   "title": "Nhập khẩu dược phẩm T11/2026 +54,47% so với cùng kỳ: 438,4 triệu USD",
+   "bodyHtml": "<p>Nhập khẩu dược phẩm đạt 438,4 triệu USD (kỳ 01/11/2026), +54,47% so với cùng tháng năm trước (283,82 triệu USD, kỳ 01/11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/pharma-public-data.json\">số liệu dashboard</a>, ngày 01/11/2026.</i></p>",
+   "body": "Nhập khẩu dược phẩm đạt 438,4 triệu USD (kỳ 01/11/2026), +54,47% so với cùng tháng năm trước (283,82 triệu USD, kỳ 01/11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 01/11/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  }
+ ]
+}

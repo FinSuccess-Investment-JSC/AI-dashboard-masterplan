@@ -1,0 +1,17 @@
+{
+ "sector": "Sua",
+ "entries": [
+  {
+   "id": "ai-px-Sua-smp-2026-09-01",
+   "date": "2026-09-01",
+   "type": "data",
+   "title": "Sữa bột gầy SMP +7,68% so với 01/08/2026: 3.566,91 USD/tấn",
+   "bodyHtml": "<p>Sữa bột gầy SMP ở mức 3.566,91 USD/tấn (điểm dữ liệu 01/09/2026), +7,68% so với điểm trước (01/08/2026: 3.312,42) và +7,7% so với 3 điểm trước (01/06/2026: 3.311,99). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/retail-public-data.json\">số liệu dashboard</a>, ngày 01/09/2026.</i></p>",
+   "body": "Sữa bột gầy SMP ở mức 3.566,91 USD/tấn (điểm dữ liệu 01/09/2026), +7,68% so với điểm trước (01/08/2026: 3.312,42) và +7,7% so với 3 điểm trước (01/06/2026: 3.311,99). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 01/09/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  }
+ ]
+}

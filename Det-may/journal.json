@@ -1,0 +1,17 @@
+{
+ "sector": "Det-may",
+ "entries": [
+  {
+   "id": "ai-px-Det-may-psf-2026-12-16",
+   "date": "2026-12-16",
+   "type": "data",
+   "title": "Xơ polyester PSF −5,3% so với 30/11/2026: 7.474 CNY/tấn",
+   "bodyHtml": "<p>Xơ polyester PSF ở mức 7.474 CNY/tấn (điểm dữ liệu 16/12/2026), −5,3% so với điểm trước (30/11/2026: 7.892) và −9,73% so với 3 điểm trước (30/09/2026: 8.280). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/textile-public-data.json\">số liệu dashboard</a>, ngày 16/12/2026.</i></p>",
+   "body": "Xơ polyester PSF ở mức 7.474 CNY/tấn (điểm dữ liệu 16/12/2026), −5,3% so với điểm trước (30/11/2026: 7.892) và −9,73% so với 3 điểm trước (30/09/2026: 8.280). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 16/12/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  }
+ ]
+}

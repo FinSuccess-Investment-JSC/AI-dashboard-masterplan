@@ -1,0 +1,17 @@
+{
+ "sector": "Bat-dong-san",
+ "entries": [
+  {
+   "id": "ai-px-Bat-dong-san-cbond-2026-12-01",
+   "date": "2026-12-01",
+   "type": "data",
+   "title": "Phát hành TPDN 01/12/2026 −89,83% so với cùng kỳ: 1.900 tỷ VND",
+   "bodyHtml": "<p>Phát hành TPDN đạt 1.900 tỷ VND (kỳ 01/12/2026), −89,83% so với cùng tháng năm trước (18.690 tỷ VND, kỳ 01/12/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/realestate-public-data.json\">số liệu dashboard</a>, ngày 01/12/2026.</i></p>",
+   "body": "Phát hành TPDN đạt 1.900 tỷ VND (kỳ 01/12/2026), −89,83% so với cùng tháng năm trước (18.690 tỷ VND, kỳ 01/12/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 01/12/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  }
+ ]
+}

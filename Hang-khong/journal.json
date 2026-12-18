@@ -1,0 +1,29 @@
+{
+ "sector": "Hang-khong",
+ "entries": [
+  {
+   "id": "ai-px-Hang-khong-air_pax-2026-11-01",
+   "date": "2026-11-01",
+   "type": "data",
+   "title": "Khách vận chuyển hàng không T11/2026 +12,82% so với cùng kỳ: 4.954,16 nghìn lượt",
+   "bodyHtml": "<p>Khách vận chuyển hàng không đạt 4.954,16 nghìn lượt (kỳ 01/11/2026), +12,82% so với cùng tháng năm trước (4.391,17 nghìn lượt, kỳ 01/11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/aviation-data.json\">số liệu dashboard</a>, ngày 01/11/2026.</i></p>",
+   "body": "Khách vận chuyển hàng không đạt 4.954,16 nghìn lượt (kỳ 01/11/2026), +12,82% so với cùng tháng năm trước (4.391,17 nghìn lượt, kỳ 01/11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 01/11/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  },
+  {
+   "id": "ai-px-Hang-khong-brent-2026-12-15",
+   "date": "2026-12-15",
+   "type": "data",
+   "title": "Brent (chi phí nhiên liệu bay) −1,13% so với 14/12/2026: 83,33 USD/thùng",
+   "bodyHtml": "<p>Brent (chi phí nhiên liệu bay) đóng cửa 83,33 USD/thùng ngày 15/12/2026, −1,13% so với phiên 14/12/2026 (84,28) và −17,79% so với 08/12/2026 (101,36, 5 phiên trước).</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p>Brent là đầu vào chi phí nhiên liệu bay của các hãng hàng không.</p><p><i>Nguồn: <a href=\"data/daily-data.js\">số liệu dashboard</a>, ngày 15/12/2026.</i></p>",
+   "body": "Brent (chi phí nhiên liệu bay) đóng cửa 83,33 USD/thùng ngày 15/12/2026, −1,13% so với phiên 14/12/2026 (84,28) và −17,79% so với 08/12/2026 (101,36, 5 phiên trước). Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Brent là đầu vào chi phí nhiên liệu bay của các hãng hàng không. Nguồn: số liệu dashboard, ngày 15/12/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  }
+ ]
+}

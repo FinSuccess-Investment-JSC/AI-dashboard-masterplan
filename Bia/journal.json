@@ -1,0 +1,17 @@
+{
+ "sector": "Bia",
+ "entries": [
+  {
+   "id": "ai-px-Bia-beer_output-2026-11-01",
+   "date": "2026-11-01",
+   "type": "data",
+   "title": "Sản lượng bia T11/2026 +17,34% so với cùng kỳ: 486,84 triệu lít",
+   "bodyHtml": "<p>Sản lượng bia đạt 486,84 triệu lít (kỳ 01/11/2026), +17,34% so với cùng tháng năm trước (414,9 triệu lít, kỳ 01/11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/retail-public-data.json\">số liệu dashboard</a>, ngày 01/11/2026.</i></p>",
+   "body": "Sản lượng bia đạt 486,84 triệu lít (kỳ 01/11/2026), +17,34% so với cùng tháng năm trước (414,9 triệu lít, kỳ 01/11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 01/11/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  }
+ ]
+}

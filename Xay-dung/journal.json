@@ -1,0 +1,17 @@
+{
+ "sector": "Xay-dung",
+ "entries": [
+  {
+   "id": "ai-px-Xay-dung-asphalt-2026-12-17",
+   "date": "2026-12-17",
+   "type": "data",
+   "title": "Nhựa đường SHFE −4,06% so với 30/11/2026: 4.154 CNY/tấn",
+   "bodyHtml": "<p>Nhựa đường SHFE ở mức 4.154 CNY/tấn (điểm dữ liệu 17/12/2026), −4,06% so với điểm trước (30/11/2026: 4.330) và −18,41% so với 3 điểm trước (30/09/2026: 5.091). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/construction-public-data.json\">số liệu dashboard</a>, ngày 17/12/2026.</i></p>",
+   "body": "Nhựa đường SHFE ở mức 4.154 CNY/tấn (điểm dữ liệu 17/12/2026), −4,06% so với điểm trước (30/11/2026: 4.330) và −18,41% so với 3 điểm trước (30/09/2026: 5.091). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 17/12/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  }
+ ]
+}

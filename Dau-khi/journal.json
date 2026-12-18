@@ -36,6 +36,18 @@
    "status": "draft",
    "src": "EIA STEO",
    "ts": 1796968955121
+  },
+  {
+   "id": "ai-px-Dau-khi-brent-2026-12-15",
+   "date": "2026-12-15",
+   "type": "data",
+   "title": "Brent giao ngay (EIA) −1,13% so với 14/12/2026: 83,33 USD/thùng",
+   "bodyHtml": "<p>Brent giao ngay (EIA) đóng cửa 83,33 USD/thùng ngày 15/12/2026, −1,13% so với phiên 14/12/2026 (84,28) và −17,79% so với 08/12/2026 (101,36, 5 phiên trước).</p><p>Brent giảm hơn 6% trong tuần kết thúc 12/12/2026 và xuống dưới 85 USD/thùng; nguồn nêu nguyên nhân là diễn biến chính trị Mỹ – Israel làm giảm phần bù rủi ro địa chính trị liên quan xung đột với Iran, trong khi các vụ tấn công tàu thương mại ở Trung Đông vẫn gây bất định.</p><p><i>Nguồn: <a href=\"https://en.protothema.gr/2026/12/12/oil-brent-crude-falls-below-85-as-prices-post-weekly-losses-of-more-than-6-amid-iran-developments/\">Protothema</a>, ngày 15/12/2026.</i></p>",
+   "body": "Brent giao ngay (EIA) đóng cửa 83,33 USD/thùng ngày 15/12/2026, −1,13% so với phiên 14/12/2026 (84,28) và −17,79% so với 08/12/2026 (101,36, 5 phiên trước). Brent giảm hơn 6% trong tuần kết thúc 12/12/2026 và xuống dưới 85 USD/thùng; nguồn nêu nguyên nhân là diễn biến chính trị Mỹ – Israel làm giảm phần bù rủi ro địa chính trị liên quan xung đột với Iran, trong khi các vụ tấn công tàu thương mại ở Trung Đông vẫn gây bất định. Nguồn: Protothema, ngày 15/12/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "Protothema",
+   "ts": 1797590117437
   }
  ]
 }

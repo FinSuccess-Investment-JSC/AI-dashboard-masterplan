@@ -1,0 +1,29 @@
+{
+ "sector": "O-to-xe-may",
+ "entries": [
+  {
+   "id": "ai-px-O-to-xe-may-vama-2026-11",
+   "date": "2026-11-01",
+   "type": "data",
+   "title": "Doanh số ô tô VAMA T11/2026 −32,38% so với cùng kỳ: 26.601 xe",
+   "bodyHtml": "<p>Doanh số ô tô VAMA đạt 26.601 xe (kỳ 2026-11), −32,38% so với cùng tháng năm trước (39.338 xe, kỳ 11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/auto-sales.json\">số liệu dashboard</a>, ngày 11/2026.</i></p>",
+   "body": "Doanh số ô tô VAMA đạt 26.601 xe (kỳ 2026-11), −32,38% so với cùng tháng năm trước (39.338 xe, kỳ 11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 11/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  },
+  {
+   "id": "ai-px-O-to-xe-may-moto_output-2026-11-01",
+   "date": "2026-11-01",
+   "type": "data",
+   "title": "Sản lượng sản xuất xe máy T11/2026 +15,1% so với cùng kỳ: 370,25 nghìn chiếc",
+   "bodyHtml": "<p>Sản lượng sản xuất xe máy đạt 370,25 nghìn chiếc (kỳ 01/11/2026), +15,1% so với cùng tháng năm trước (321,68 nghìn chiếc, kỳ 01/11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/retail-public-data.json\">số liệu dashboard</a>, ngày 01/11/2026.</i></p>",
+   "body": "Sản lượng sản xuất xe máy đạt 370,25 nghìn chiếc (kỳ 01/11/2026), +15,1% so với cùng tháng năm trước (321,68 nghìn chiếc, kỳ 01/11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 01/11/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  }
+ ]
+}

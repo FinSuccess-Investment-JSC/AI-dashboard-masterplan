@@ -1,0 +1,29 @@
+{
+ "sector": "Nong-nghiep",
+ "entries": [
+  {
+   "id": "ai-px-Nong-nghiep-wb_coffee_robusta-2026-11",
+   "date": "2026-11-01",
+   "type": "data",
+   "title": "Cà phê Robusta −8,54% so với 10/2026: 3,32 USD/kg",
+   "bodyHtml": "<p>Cà phê Robusta ở mức 3,32 USD/kg (điểm dữ liệu 11/2026), −8,54% so với điểm trước (10/2026: 3,63) và −16,58% so với 3 điểm trước (08/2026: 3,98). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/agri-data.json\">số liệu dashboard</a>, ngày 11/2026.</i></p>",
+   "body": "Cà phê Robusta ở mức 3,32 USD/kg (điểm dữ liệu 11/2026), −8,54% so với điểm trước (10/2026: 3,63) và −16,58% so với 3 điểm trước (08/2026: 3,98). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 11/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  },
+  {
+   "id": "ai-px-Nong-nghiep-rice5-2026-11-12",
+   "date": "2026-11-12",
+   "type": "data",
+   "title": "Gạo XK 5% tấm ĐBSCL +6,49% so với 29/10/2026: 11,59 nghìn VND/kg",
+   "bodyHtml": "<p>Gạo XK 5% tấm ĐBSCL ở mức 11,59 nghìn VND/kg (điểm dữ liệu 12/11/2026), +6,49% so với điểm trước (29/10/2026: 10,89) và +3,57% so với 4 điểm trước (30/07/2026: 11,19). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/agri-public-data.json\">số liệu dashboard</a>, ngày 12/11/2026.</i></p>",
+   "body": "Gạo XK 5% tấm ĐBSCL ở mức 11,59 nghìn VND/kg (điểm dữ liệu 12/11/2026), +6,49% so với điểm trước (29/10/2026: 10,89) và +3,57% so với 4 điểm trước (30/07/2026: 11,19). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 12/11/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  }
+ ]
+}
