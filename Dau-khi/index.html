@@ -57,7 +57,7 @@
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
 <script src="../data/valuation-history.js?v=406f532757b1" defer></script>
-<script src="../data/oil-manual.js?v=ab67b88de5f3" defer></script>
+<script src="../data/oil-manual.js?v=f7446642e4ac" defer></script>
 <script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
 <script src="app/sector-companies.js?v=147d8d41e151" defer data-label="dầu khí"></script>
 <script src="../data/consensus-oil.js?v=9575276a9dd2" defer></script>
@@ -82,7 +82,7 @@
 <script src="../data/oil-crude-export.js?v=7a8044e9eecd" defer></script>
 <script src="app/oil-upstream.js?v=002fdd4ad7a9" defer></script>
 <script src="../data/fuel-tracker.js?v=8996447e316a" defer></script>
-<script src="app/fuel-tracker.js?v=bd4968832a0f" defer></script>
+<script src="app/fuel-tracker.js?v=451c024a40b9" defer></script>
 <script src="../data/oil-refinery.js?v=ecf16f479896" defer></script>
 <script src="app/oil-refinery.js?v=57accc2b7098" defer></script>
 <script src="../data/power-corp-output.js?v=8f2530bd9536" defer></script>
@@ -118,9 +118,9 @@
 <script src="app/gas-map.js?v=4f173c9ebb51" defer></script>
 <script src="app/oil-map.js?v=e3b059add2d1" defer></script>
 <script src="app/oil-chain.js?v=1d930aebbef5" defer></script>
-<script src="../data/oil-news.js?v=b3b8784d8f3e" defer></script>
+<script src="../data/oil-news.js?v=5507e8f166f6" defer></script>
 <script src="app/oil-news.js?v=957cac387916" defer></script>
-<script src="app/site-navigation.js?v=e693bd5365c6" data-release="20261218T060804Z"></script>
+<script src="app/site-navigation.js?v=e693bd5365c6" data-release="20261218T044654Z"></script>
 <script src="../data/site-nav.js?v=5d24c57ff03e"></script>
 <script src="app/site-sidebar.js?v=772cd97a47f3"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -250,9 +250,19 @@
       </div>
       <div class="card" data-block-id="dau-khi-02" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
         <h3 style="margin-top:0;font-size:13.5px">Vị trí trong chu kỳ</h3>
-        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:0 0 10px">Brent bình quân 2026 tới 20/10 ở <b>95,34 USD/thùng</b> (EIA, 203 phiên), so với 69,14 của cả năm 2025. Cấu trúc khác 2022: tồn kho dầu thô Mỹ <b>412,5 triệu thùng</b> (16/10, giảm từ 427,3 ngày 25/09) vẫn cao hơn hẳn tồn kho sản phẩm; distillate <b>104,3</b>, sát đáy 6 năm 100,8 (22/05/2026).</p>
-        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:0">Nói cách khác, đây là <b>khủng hoảng khâu lọc và vận chuyển sản phẩm trên nền một hệ thống đã hết dư địa công suất</b> — không phải khủng hoảng cạn dầu thô, nhưng cũng không còn là thị trường có đệm. Phân biệt được hai chế độ này là điều kiện cần trước khi kết luận bất cứ điều gì về cổ phiếu — chi tiết ở tab <b>2</b> và <b>3</b>.</p>
-        <p class="note" style="margin:6px 0 0">Phân tích AI ngày 28/10/2026 (số liệu tới 20/10/2026, chưa cập nhật)</p>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:0 0 10px">Brent bình quân 2026 tới 15/12 ở <b>96,18 USD/thùng</b> (EIA, 243 phiên), so với 69,14 của cả năm 2025, nhưng giá đã rời đỉnh: bình quân tháng 10 <b>123,9</b>, tháng 11 <b>95,7</b>, phiên 15/12 còn <b>83,33</b>.</p>
+        <div class="tablewrap"><table class="compare-table">
+          <thead><tr><th>Chỉ tiêu</th><th>Trước (28/10)</th><th>Sau (18/12)</th></tr></thead>
+          <tbody>
+            <tr><td>Brent, phiên gần nhất</td><td class="before">115,22 (20/10)</td><td class="after"><b>83,33</b> (15/12)</td></tr>
+            <tr><td>Chênh WTI kỳ gần − T12/2027</td><td class="before">18,84 (27/10)</td><td class="after"><b>8,10</b> (78,34 − 70,24; 16/12)</td></tr>
+            <tr><td>Tồn kho distillate Mỹ</td><td class="before">104,3 triệu thùng (16/10)</td><td class="after"><b>113,3</b> (11/12), hồi từ đáy 99,3 (30/10)</td></tr>
+            <tr><td>Tồn kho dầu thô Mỹ</td><td class="before">412,5 (16/10)</td><td class="after">422,5 (11/12)</td></tr>
+            <tr><td>Dư địa công suất OPEC</td><td class="before">0,02 triệu thùng/ngày (T9)</td><td class="after"><b>0,02</b> (T11)</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:10px 0 0">Thị trường đã <b>chuyển từ pha khủng hoảng sang pha bình thường hóa</b>: đường cong thoải dần, tồn kho sản phẩm hồi, EIA STEO dự báo <b>dư cung 3,8 triệu thùng/ngày năm 2027</b>. Nhưng hệ thống <b>vẫn hết đệm</b>: dư địa OPEC gần bằng 0, tàu dầu qua Hormuz chỉ <b>0–6 lượt/ngày</b> (30/11–13/12, IMF PortWatch). Rủi ro hai chiều: gián đoạn tái diễn đẩy giá lên lại, hoặc dư cung 2027 kéo giá xuống tiếp. Chi tiết ở tab <b>2</b> và <b>3</b>.</p>
+        <p class="note" style="margin:6px 0 0">Phân tích AI ngày 18/12/2026 (số liệu tới 16/12/2026)</p>
       </div>
     </div>
     <div class="card" style="margin-top:14px" data-block-id="dau-khi-03" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
@@ -294,7 +304,16 @@
     <h3 class="subhead">Tầng 1 — Cân bằng thế giới</h3>
     <div class="card focus-card" style="margin-bottom:14px" data-block-id="dau-khi-05" data-update-kind="ai" data-cadence="monthly" data-refresh-status="snapshot">
       <h3 style="margin-top:0;font-size:13.5px">Cân bằng cung-cầu toàn cầu và các biến giải thích chính</h3>
-      <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:0 0 10px">Dữ liệu Mỹ có lợi thế là cập nhật theo tuần, nhưng chỉ phản ánh một thị trường được che chắn bởi sản lượng nội địa cao và hạ tầng tồn kho sâu. Outlook cung-cầu thế giới phải được đọc thêm qua bốn lớp (Phân tích AI ngày 28/10/2026): <b>nguồn cung OPEC+</b>, <b>tăng trưởng ngoài OPEC</b>, <b>cầu theo vùng tiêu thụ</b>, và <b>nút thắt lọc dầu/sản phẩm</b>. Đây là lớp bổ sung quan trọng nhất cho bản dashboard này.</p>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:0 0 10px">Dữ liệu Mỹ có lợi thế là cập nhật theo tuần, nhưng chỉ phản ánh một thị trường được che chắn bởi sản lượng nội địa cao và hạ tầng tồn kho sâu. Outlook cung-cầu thế giới phải được đọc thêm qua bốn lớp: <b>nguồn cung OPEC+</b>, <b>tăng trưởng ngoài OPEC</b>, <b>cầu theo vùng tiêu thụ</b>, và <b>nút thắt lọc dầu/sản phẩm</b>.</p>
+      <div class="tablewrap"><table class="compare-table">
+        <thead><tr><th>Cân bằng cung − cầu (EIA STEO, triệu thùng/ngày)</th><th>Trước (STEO 10/2026)</th><th>Sau (STEO 12/2026)</th></tr></thead>
+        <tbody>
+          <tr><td>2026 (ước tính)</td><td class="before">−1,30</td><td class="after"><b>−0,55</b> (cung 101,92; cầu 102,47)</td></tr>
+          <tr><td>2027 (dự báo)</td><td class="before">+4,89</td><td class="after"><b>+3,80</b> (cung 108,16; cầu 104,37)</td></tr>
+          <tr><td>2023 / 2024 (EIA sửa số lịch sử)</td><td class="before">+1,03 / +0,05</td><td class="after">+0,20 / −0,71</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:10px 0 10px">EIA <b>thu hẹp cả hai đầu</b>: thiếu cung 2026 nhỏ hơn một nửa, dư cung 2027 bớt <b>1,1 triệu thùng/ngày</b> nhưng vẫn rất lớn — hướng giảm giá trung hạn giữ nguyên, mức độ nhẹ hơn. Đây là số <b>ước tính/dự báo</b> của EIA, không phải số đo. Dư địa công suất OPEC vẫn <b>0,02 triệu thùng/ngày</b> (T11/2026), nên dư cung 2027 phụ thuộc vào việc nguồn cung vùng Vịnh phục hồi đúng kế hoạch. (Phân tích AI ngày 18/12/2026)</p>
       <div class="viz-grid">
         <div class="viz-block">
           <div class="chart-title">Cung – cầu dầu và nhiên liệu lỏng toàn cầu — 2022–2027E</div>
@@ -315,14 +334,14 @@
       <div class="tablewrap"><table class="global-balance-table">
         <thead><tr><th>Lớp phân tích</th><th>Biến cần theo dõi</th><th>Tín hiệu hiện tại</th><th>Hàm ý cho Việt Nam</th></tr></thead>
         <tbody>
-          <tr><td><b>OPEC / OPEC+</b></td><td>Saudi, Iraq, UAE, Kuwait, Iran, Russia; quota, compliance, spare capacity</td><td>IEA ước tính OPEC+ tháng 7/2026 vẫn thấp hơn target khoảng 6,0 mb/d; EIA cho thấy spare capacity OPEC gần như bằng không từ tháng 3/2026</td><td>Giá và nguồn nguyên liệu của Nghi Sơn nhạy hơn với từng thay đổi của Hormuz/Kuwait</td></tr>
+          <tr><td><b>OPEC / OPEC+</b></td><td>Saudi, Iraq, UAE, Kuwait, Iran, Russia; quota, compliance, spare capacity</td><td>IEA ước tính OPEC+ tháng 7/2026 vẫn thấp hơn target khoảng 6,0 mb/d; EIA STEO 12/2026: spare capacity OPEC <b>0,02 triệu thùng/ngày</b> (T11/2026), gần như bằng không từ tháng 3/2026; JODI: xuất khẩu dầu thô Saudi <b>5,38 triệu thùng/ngày</b> (T9/2026, từ 4,45 T8)</td><td>Giá và nguồn nguyên liệu của Nghi Sơn nhạy hơn với từng thay đổi của Hormuz/Kuwait</td></tr>
           <tr><td><b>Non-OPEC supply</b></td><td>Mỹ, Brazil, Canada, Guyana, Argentina, Norway</td><td>IEA nhìn tăng trưởng từ châu Mỹ chỉ bù được một phần thiệt hại Middle East/Russia; OPEC vẫn xem Mỹ, Brazil, Canada, Argentina là driver tăng cung chính</td><td>Không đủ để kết luận dầu thô toàn cầu dư dả nếu route và product trade bị tắc</td></tr>
           <tr><td><b>Disrupted supply</b></td><td>Middle East/Hormuz, Nga, Caspian, Libya/Nigeria</td><td>IEA tháng 8/2026 nêu Gulf output còn thấp hơn pre-war 8,3 mb/d và global supply 2026 dự kiến giảm 4,3 mb/d</td><td>Rủi ro không chỉ nằm ở giá Brent, mà nằm ở khả năng mua được crude/product đúng chuẩn</td></tr>
           <tr><td><b>Demand by bloc</b></td><td>OECD, China, India, Other Asia, Europe, Middle East, Africa</td><td>IEA dự báo nhu cầu dầu thế giới 2026 giảm 1,6 mb/d; OPEC vẫn dự báo tăng nhưng đã hạ còn khoảng 580 kb/d</td><td>Cần trình bày range/độ lệch quan điểm, không dùng một forecast duy nhất</td></tr>
           <tr><td><b>Product balance</b></td><td>Refinery runs, diesel/jet/gasoline cracks, product exports, oil-on-water</td><td>IEA ghi nhận refinery throughput tháng 7/2026 vẫn thấp hơn gần 5 mb/d YoY và seaborne product trade giảm mạnh</td><td>BSR/PLX chịu tác động trực tiếp hơn từ crack và nguồn hàng sản phẩm so với từ Brent</td></tr>
         </tbody>
       </table></div>
-      <div class="srcrow"><a href="https://www.iea.org/topics/oil-market-report" target="_blank" rel="noopener">IEA · Oil Market Report (bản mới nhất)</a><a href="https://www.eia.gov/outlooks/steo/report/" target="_blank" rel="noopener">EIA · STEO Aug 2026</a><a href="https://www.opec.org/pr-detail/611-2-august-2026.html" target="_blank" rel="noopener">OPEC+ · quyết định sản lượng 02/08/2026</a><a href="https://publications.opec.org/momr/" target="_blank" rel="noopener">OPEC · Monthly Oil Market Report</a></div>
+      <div class="srcrow"><a href="https://www.iea.org/topics/oil-market-report" target="_blank" rel="noopener">IEA · Oil Market Report (bản mới nhất)</a><a href="https://www.eia.gov/outlooks/steo/report/" target="_blank" rel="noopener">EIA · STEO 12/2026</a><a href="https://www.opec.org/pr-detail/611-2-august-2026.html" target="_blank" rel="noopener">OPEC+ · quyết định sản lượng 02/08/2026</a><a href="https://publications.opec.org/momr/" target="_blank" rel="noopener">OPEC · Monthly Oil Market Report</a></div>
     </div>
 
     <div class="card" style="margin-bottom:14px" data-block-id="dau-khi-40" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
@@ -418,19 +437,19 @@
         <details class="dtable"><summary>Xem bảng dữ liệu (86 tuần)</summary><div class="tablewrap"><table id="tbl-cot"></table></div></details>
       </div>
       <div class="card" style="border-left:4px solid var(--accent)" data-block-id="dau-khi-14" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
-        <h3 style="margin-top:0;font-size:13.5px">Đọc chế độ thị trường · Phân tích AI ngày 28/10/2026 (snapshot, số liệu tới 28/10/2026)</h3>
+        <h3 style="margin-top:0;font-size:13.5px">Đọc chế độ thị trường · Phân tích AI ngày 18/12/2026 (snapshot, số liệu tới 16/12/2026)</h3>
         <div class="source-note">Các số và nhận định trong bảng dưới là bản phân tích lưu tại ngày ghi trên tiêu đề; đọc tín hiệu từ dữ liệu mới dưới từng chart để đánh giá hiện tại.</div>
-        <div class="tablewrap"><table>
-          <thead><tr><th>Cổng</th><th>Số hiện tại</th><th>Nói lên điều gì</th></tr></thead>
+        <div class="tablewrap"><table class="compare-table">
+          <thead><tr><th>Cổng</th><th>Trước (28/10)</th><th>Sau (18/12)</th><th>Nói lên điều gì</th></tr></thead>
           <tbody>
-            <tr><td><b>Tồn kho</b></td><td>Dầu thô Mỹ 412,5 triệu thùng (16/10), giảm 3 tuần liền; distillate 104,3 — sát đáy 6 năm (100,8)</td><td>Dầu thô còn tương đối dồi dào, nhưng lớp sản phẩm thì cạn</td></tr>
-            <tr><td><b>Dư địa công suất</b></td><td><b>0,02</b> triệu thùng/ngày (T9/2026), từ 2,96 hồi tháng 1</td><td>Hệ thống <b>không còn bộ giảm xóc</b> — cú sốc mới nào cũng đi thẳng vào giá</td></tr>
-            <tr><td><b>Cấu trúc đường cong</b></td><td>Backwardation dốc: WTI T12/2026 99,90 so với T12/2027 81,06, chênh <b>18,84 USD/thùng</b> (giá đóng cửa 27/10, chưa phải giá thanh toán)</td><td>Thị trường định giá đây là tình trạng <b>tạm thời</b>, không phải thiếu hụt lâu dài</td></tr>
-            <tr><td><b>Vị thế đầu cơ</b></td><td>36,2 nghìn hợp đồng ròng (20/10), nửa dưới dải hai năm (−38,2 đến 253,9)</td><td>Chưa đông đúc — giá đang được dẫn bởi vật chất chứ không phải dòng tiền</td></tr>
+            <tr><td><b>Tồn kho</b></td><td class="before">Dầu thô Mỹ 412,5 triệu thùng (16/10); distillate 104,3</td><td class="after">Dầu thô <b>422,5</b> (11/12); distillate <b>113,3</b>, hồi từ đáy 99,3 (30/10) — thấp nhất chuỗi từ 2020</td><td>Lớp sản phẩm <b>đã bớt cạn</b>; dầu thô dồi dào hơn</td></tr>
+            <tr><td><b>Dư địa công suất</b></td><td class="before">0,02 triệu thùng/ngày (T9/2026)</td><td class="after"><b>0,02</b> (T11/2026); gián đoạn ngoài kế hoạch OPEC 5,50</td><td>Vẫn <b>không có bộ giảm xóc</b> — cú sốc mới đi thẳng vào giá</td></tr>
+            <tr><td><b>Cấu trúc đường cong</b></td><td class="before">WTI T12/2026 99,90 so với T12/2027 81,06, chênh 18,84 (27/10)</td><td class="after">WTI T1/2027 78,34 so với T12/2027 70,24, chênh <b>8,10 USD/thùng</b> (đóng cửa 16/12, chưa phải giá thanh toán)</td><td>Backwardation còn nhưng <b>thoải hơn một nửa</b> — thị trường bớt định giá thiếu hụt tức thời</td></tr>
+            <tr><td><b>Vị thế đầu cơ</b></td><td class="before">+36,2 nghìn hợp đồng ròng (20/10)</td><td class="after"><b>−5,9 nghìn</b> (08/12), lần đầu âm kể từ 02/12/2025; dải hai năm −38,2 đến 253,9</td><td>Quỹ <b>nghiêng bán</b>: không còn dòng tiền đỡ giá; nếu có cú sốc cung, mua bù vị thế bán có thể khuếch đại nhịp tăng</td></tr>
           </tbody>
         </table></div>
-        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:10px 0 0">Bốn cổng gộp lại cho một kết luận khác hẳn cách đọc chỉ nhìn tồn kho Mỹ: <b>không phải "dầu thô dư dả"</b>, mà là <b>một hệ thống đã hết đệm, đang bị gián đoạn nặng, nhưng thị trường tin rằng gián đoạn sẽ được gỡ.</b> Rủi ro lớn nhất của luận điểm này nằm ở chữ "tin rằng" — nếu gián đoạn kéo dài quá kỳ vọng, đường cong sẽ phải định giá lại.</p>
-        <div class="source-note">Dùng WTI làm đại diện; chưa có đường cong và vị thế đầu cơ của Brent (ICE).</div>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:10px 0 0">Bốn cổng gộp lại: luận điểm 28/10 — <b>"hệ thống hết đệm nhưng thị trường tin gián đoạn sẽ được gỡ"</b> — đã diễn ra theo vế sau: giá, đường cong và vị thế đầu cơ cùng hạ nhiệt. Phần còn lại của rủi ro là vế đầu: dư địa công suất vẫn <b>0,02 triệu thùng/ngày</b>, nên chế độ hiện tại là <b>bình thường hóa nhưng mong manh</b>, không phải dư thừa.</p>
+        <div class="source-note">Dùng WTI làm đại diện; chưa có đường cong và vị thế đầu cơ của Brent (ICE). Nguồn: EIA WPSR, EIA STEO tháng 12/2026, CFTC COT, Yahoo Finance (đường cong WTI).</div>
       </div>
     </div>
 
@@ -476,14 +495,14 @@
         <div class="tablewrap"><table>
           <thead><tr><th>Nhà máy</th><th>Công suất thiết kế</th><th>Ghi chú vận hành 2026</th></tr></thead>
           <tbody>
-            <tr><td><b>Dung Quất</b> (BSR)</td><td>~6,5 triệu tấn dầu thô/năm</td><td>Vận hành ở mức khoảng 118% công suất; nguồn dầu thô cơ bản không bị ảnh hưởng trực tiếp bởi gián đoạn Trung Đông</td></tr>
-            <tr><td><b>Nghi Sơn</b> (chưa niêm yết)</td><td>~10 triệu tấn dầu thô/năm</td><td><b>Phụ thuộc nguồn dầu Kuwait</b> — điểm chịu rủi ro trực tiếp nhất của cả hệ thống khi eo Hormuz gián đoạn</td></tr>
+            <tr><td><b>Dung Quất</b> (BSR)</td><td>~6,5 triệu tấn dầu thô/năm</td><td>Năm 2026 vận hành ở mức <b>123%</b> công suất thiết kế (Petrovietnam, 16/12/2026); nguồn dầu thô cơ bản không bị ảnh hưởng trực tiếp bởi gián đoạn Trung Đông</td></tr>
+            <tr><td><b>Nghi Sơn</b> (chưa niêm yết)</td><td>~10 triệu tấn dầu thô/năm</td><td><b>Phụ thuộc nguồn dầu Kuwait</b> — điểm chịu rủi ro trực tiếp nhất của cả hệ thống khi eo Hormuz gián đoạn; năm 2026 vẫn chạy <b>125%</b> công suất thiết kế nhờ Petrovietnam mua dầu thô bù (khoảng <b>63.000 tỷ đồng</b> doanh thu cung cấp dầu thô)</td></tr>
           </tbody>
         </table></div>
         <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:10px 0 0">Tổng công suất khoảng <b>16,5 triệu tấn/năm</b>, đáp ứng khoảng <b>70%</b> nhu cầu tiêu thụ trong nước; khoảng <b>30%</b> còn lại phải nhập khẩu. Trong khi đó sản lượng dầu thô nội địa giai đoạn 2026–2030 được dự báo chỉ còn <b>5,8–8 triệu tấn/năm</b>, thấp hơn mức bình quân 8,6 triệu tấn của 5 năm gần nhất — nghĩa là ngay cả phần nguyên liệu đầu vào cũng ngày càng phụ thuộc nhập khẩu.</p>
-        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:8px 0 0"><b>16/10/2026</b> · Bộ Chính trị đồng ý cơ chế ưu đãi cao nhất cho Trung tâm lọc hóa dầu và năng lượng quốc gia tại KKT Dung Quất; dự thảo Nghị quyết Quốc hội (16 điều) đặt mục tiêu 2030 đáp ứng <b>tối thiểu 30%</b> nhu cầu xăng dầu cả nước, dự trữ dầu thô 20 ngày sản xuất, xăng dầu 20 ngày tiêu thụ. <b>05/11/2026</b> Quốc hội bổ sung nội dung này vào chương trình kỳ họp thứ 2 (444/444 đại biểu tán thành); nghị quyết vẫn ở dạng dự thảo, chưa thông qua, kỳ họp dự kiến bế mạc 21/11/2026 (<a href="https://petrotimes.vn/quoc-hoi-se-xem-xet-co-che-chinh-sach-phat-trien-trung-tam-loc-hoa-dau-va-nang-luong-quoc-gia-tai-kkt-dung-quat-747564.html" target="_blank" rel="noopener">Petrotimes 05/11/2026</a>). Còn chờ Quốc hội thông qua tại kỳ họp thứ 2 (<a href="https://petrotimes.vn/bo-chinh-tri-dong-y-co-che-uu-dai-cao-nhat-cho-phat-trien-trung-tam-loc-hoa-dau-va-nang-luong-quoc-gia-tai-kkt-dung-quat-746857.html" target="_blank" rel="noopener">Petrotimes 16/10/2026</a>).</p>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:8px 0 0"><b>16/10/2026</b> · Bộ Chính trị đồng ý cơ chế ưu đãi cao nhất cho Trung tâm lọc hóa dầu và năng lượng quốc gia tại KKT Dung Quất; dự thảo Nghị quyết Quốc hội (16 điều) đặt mục tiêu 2030 đáp ứng <b>tối thiểu 30%</b> nhu cầu xăng dầu cả nước, dự trữ dầu thô 20 ngày sản xuất, xăng dầu 20 ngày tiêu thụ. <b>05/11/2026</b> Quốc hội bổ sung nội dung này vào chương trình kỳ họp thứ 2 (444/444 đại biểu tán thành) (<a href="https://petrotimes.vn/quoc-hoi-se-xem-xet-co-che-chinh-sach-phat-trien-trung-tam-loc-hoa-dau-va-nang-luong-quoc-gia-tai-kkt-dung-quat-747564.html" target="_blank" rel="noopener">Petrotimes 05/11/2026</a>; <a href="https://petrotimes.vn/bo-chinh-tri-dong-y-co-che-uu-dai-cao-nhat-cho-phat-trien-trung-tam-loc-hoa-dau-va-nang-luong-quoc-gia-tai-kkt-dung-quat-746857.html" target="_blank" rel="noopener">Petrotimes 16/10/2026</a>). <b>21/11/2026</b> · Quốc hội thông qua <mark class="key-phrase">Nghị quyết 64/2026/QH16</mark> về Kỳ họp thứ 2: KKT Dung Quất được áp dụng cơ chế, chính sách đang dành cho khu thương mại tự do Hải Phòng, Đà Nẵng và ưu đãi cao nhất theo Luật Phát triển đô thị, <b>hiệu lực 01/01/2027</b>; Chính phủ được giao quyết định cơ chế cụ thể (nằm trong nghị quyết chung của kỳ họp, không phải nghị quyết riêng) (<a href="https://luatnguyen.vn/van-ban-moi/nghi-quyet-64-2026-qh16-ve-ky-hop-thu-2-quoc-hoi-khoa-xvi-4860.html" target="_blank" rel="noopener">Văn bản NQ 64/2026/QH16</a>; <a href="https://baochinhphu.vn/dung-quat-truoc-van-hoi-moi-102261215113650052.htm" target="_blank" rel="noopener">Báo Chính phủ 15/12/2026</a>; kiểm tra 18/12/2026).</p>
         <div class="source-note">Các con số công suất và tỷ lệ đáp ứng là số tròn được dẫn lại từ báo chí trong nước, chưa phải số liệu vận hành theo tháng.</div>
-        <div class="srcrow"><a href="https://vietnambiz.vn/vi-sao-viet-nam-van-phai-nhap-khau-xang-dau-du-da-co-hai-nha-may-loc-dau-lon-2026391598846.htm" target="_blank" rel="noopener">VietnamBiz · vì sao vẫn phải nhập khẩu xăng dầu</a><a href="https://tuoitre.vn/bo-cong-thuong-thong-tin-moi-nhat-ve-nguon-cung-xang-dau-chi-dao-dau-moi-tim-nguon-nhap-khau-20260309113839283.htm" target="_blank" rel="noopener">Tuổi Trẻ · Bộ Công Thương về nguồn cung xăng dầu</a></div>
+        <div class="srcrow"><a href="https://vietnambiz.vn/vi-sao-viet-nam-van-phai-nhap-khau-xang-dau-du-da-co-hai-nha-may-loc-dau-lon-2026391598846.htm" target="_blank" rel="noopener">VietnamBiz · vì sao vẫn phải nhập khẩu xăng dầu</a><a href="https://tuoitre.vn/bo-cong-thuong-thong-tin-moi-nhat-ve-nguon-cung-xang-dau-chi-dao-dau-moi-tim-nguon-nhap-khau-20260309113839283.htm" target="_blank" rel="noopener">Tuổi Trẻ · Bộ Công Thương về nguồn cung xăng dầu</a><a href="https://dantri.com.vn/kinh-doanh/petrovietnam-ung-pho-bien-dong-gia-dau-doanh-thu-vuot-1-trieu-ty-dong-20261216134040383.htm" target="_blank" rel="noopener">Dân trí 16/12/2026 · công suất Dung Quất, Nghi Sơn năm 2026</a></div>
       </div>
     </div>
 
@@ -494,15 +513,15 @@
         <tbody>
           <tr><td><b>Lô B</b></td><td>48/95 &amp; 52/97 (Malay – Thổ Chu)</td><td>107</td><td>5,06</td><td>Mục tiêu quý 3/2027</td><td>12.000</td></tr>
           <tr><td><b>Sư Tử Trắng</b> giai đoạn 2B</td><td>15-1 (Cửu Long)</td><td>17,05</td><td>1,29</td><td>29/06/2026 (dòng khí sớm)</td><td>1.300</td></tr>
-          <tr><td><b>Thiên Nga – Hải Âu</b></td><td>12/11 (Nam Côn Sơn)</td><td>7,43</td><td>0,62</td><td>Kế hoạch quý 4/2026</td><td>348</td></tr>
-          <tr><td><b>Lạc Đà Vàng</b> GĐ 1A</td><td>15/1-05 (Cửu Long)</td><td>—</td><td>—</td><td>Quý 4/2026</td><td>693</td></tr>
+          <tr><td><b>Thiên Nga – Hải Âu</b></td><td>12/11 (Nam Côn Sơn)</td><td>7,43</td><td>0,62</td><td>Kế hoạch quý 4/2026; giàn BK-TNHA, CPP Rồng Đôi, ống 16 inch đã có vùng an toàn hàng hải (02/12/2026), chưa có tin dòng khí đầu tiên (kiểm 18/12/2026)</td><td>348</td></tr>
+          <tr><td><b>Lạc Đà Vàng</b> GĐ 1A</td><td>15/1-05 (Cửu Long)</td><td>—</td><td>—</td><td><b>27/09/2026</b> dòng dầu đầu tiên (mỏ dầu; đỉnh ròng Murphy 10–15 nghìn thùng quy đổi/ngày 2028–2029)</td><td>693</td></tr>
           <tr><td><b>Khánh Mỹ – Đầm Dơi</b></td><td>46/13 (Malay – Thổ Chu)</td><td>4,03</td><td>0,20</td><td>Quý 4/2027</td><td>—</td></tr>
           <tr><td><b>Nam Du – U Minh</b></td><td>46/07 &amp; 51 (Malay – Thổ Chu)</td><td>4,44</td><td>0,70</td><td>Cuối 2028</td><td>750</td></tr>
-          <tr><td><b>Cá Voi Xanh</b></td><td>117–119 (Sông Hồng)</td><td>150</td><td>8,00</td><td>2030–2031, giữ ở diện theo dõi</td><td>4.600</td></tr>
+          <tr><td><b>Cá Voi Xanh</b></td><td>117–119 (Sông Hồng)</td><td>150</td><td>8,00</td><td>Quý IV/2030; Petronas thay ExxonMobil điều hành từ 30/11/2026</td><td>4.600</td></tr>
           <tr><td><b>Kèn Bầu</b></td><td>114 (Sông Hồng)</td><td>225 (giá trị giữa dải ước tính)</td><td>—</td><td>Chưa có kế hoạch phát triển mỏ</td><td>—</td></tr>
         </tbody>
       </table></div>
-      <div class="source-note"><b>Nguồn công khai:</b> <a href="https://petrovietnam.petrotimes.vn/" target="_blank" rel="noopener">Petrovietnam</a>, công bố của từng chủ đầu tư và báo cáo thường niên/ĐHĐCĐ của doanh nghiệp liên quan. Các mốc thời gian là kế hoạch tại thời điểm cập nhật gần nhất.</div>
+      <div class="source-note"><b>Nguồn công khai:</b> <a href="https://petrovietnam.petrotimes.vn/" target="_blank" rel="noopener">Petrovietnam</a>, công bố của từng chủ đầu tư và báo cáo thường niên/ĐHĐCĐ của doanh nghiệp liên quan. Các mốc thời gian là kế hoạch tại thời điểm cập nhật gần nhất. Cập nhật 18/12/2026: <a href="https://www.sec.gov/Archives/edgar/data/0000717423/000162828026065580/mur-20261012xexhibit991.htm" target="_blank" rel="noopener">Murphy Oil 12/10/2026 · Lạc Đà Vàng</a> · <a href="https://baoxaydung.vn/thiet-lap-vung-an-toan-hang-hai-quanh-cac-cong-trinh-dau-khi-mo-thien-nga-hai-au-192261202160458531.htm" target="_blank" rel="noopener">Báo Xây dựng 02/12/2026 · Thiên Nga – Hải Âu</a> · <a href="https://cafef.vn/mo-dau-khi-khong-lo-cua-viet-nam-du-kien-mang-ve-hon-520000-ty-tap-doan-200-ty-usd-cua-malaysia-chinh-thuc-thay-cong-ty-my-dieu-hanh-188261201110421143.chn" target="_blank" rel="noopener">CafeF 01/12/2026 · Cá Voi Xanh</a>.</div>
       <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>trữ lượng, capex và sản lượng/năm của từng dự án thường nằm rải rác trong PDF/bài công bố, không có API công khai ổn định. Giữ bảng này vì rất quan trọng cho outlook khí, nhưng pipeline tự động cần bước bóc tách tài liệu hoặc vendor dữ liệu dự án.</div></details>
     </div>
   </section>
@@ -626,14 +645,16 @@
         <thead><tr><th>Cấu phần</th><th>Cách vận hành</th><th>Ảnh hưởng tới doanh nghiệp</th></tr></thead>
         <tbody>
           <tr><td><b>Chu kỳ điều hành</b></td><td>Liên Bộ Công Thương – Tài chính công bố giá trần bán lẻ theo kỳ, dựa trên bình quân giá thành phẩm thế giới giữa hai kỳ</td><td>Tạo độ trễ giữa giá vốn nhập và giá bán được phép áp dụng — nguồn gốc của lãi/lỗ hàng tồn kho</td></tr>
-          <tr><td><b>Quỹ bình ổn giá</b></td><td>Kiểm mức trích/chi trong văn bản Bộ Công Thương đúng từng kỳ; bảng giá Petrolimex không tách khoản này. Mốc đã đọc: <a href="https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-quyet-dinh-ve-ap-dung-bien-phap-su-dung-quy-binh-on-gia-xang-dau.html" target="_blank" rel="noopener">QĐ 3228/QĐ-BCT ngày 03/12/2026</a> (đăng 17/12): <mark class="key-phrase">trích xăng sinh học 600 đồng/lít</mark>, dầu diesel và madút 0, không chi quỹ; E5RON92 không cao hơn 17.844 đồng/lít; thay QĐ 3144 (26/11). Kỳ sau (10/12 trở đi) có quyết định thay thế, chưa đọc</td><td>Trích lập hoặc chi quỹ làm thay đổi phần giá được chuyển vào giá bán</td></tr>
+          <tr><td><b>Quỹ bình ổn giá</b></td><td>Quỹ tạm ứng từ ngân sách (TT 19/2026, sửa bởi TT 67/2026; phương án trích/chi QĐ 2958/QĐ-BCT 06/11/2026). Kỳ <b>17/12/2026</b> (QĐ 3415/QĐ-BCT): trích <mark class="key-phrase">diesel 200 đ/lít</mark>, xăng 0, chi 0; kỳ 10/12 (QĐ 3301/QĐ-BCT): trích/chi 0; kỳ 03/12 (QĐ 3228/QĐ-BCT): trích xăng 600 đ/lít</td><td>Trích lập hoặc chi quỹ làm thay đổi phần giá được chuyển vào giá bán; kỳ 17/12 giá trần E5 RON92 <b>17.342</b>, E10 RON95 <b>18.044</b>, diesel <b>22.188</b> đ/lít</td></tr>
+          <tr><td><b>Nghị định kinh doanh xăng dầu</b> (thay NĐ 83/2014)</td><td>Dự thảo (16 lần lấy ý kiến): hai khâu tạo nguồn – phân phối, tinh gọn trung gian; <mark class="key-phrase">chấm dứt trích/chi Quỹ bình ổn khi nghị định có hiệu lực</mark>. 15/12/2026 Phó Thủ tướng Thường trực yêu cầu trình ban hành trong tháng 12; đến 18/12 chưa ban hành</td><td>Doanh nghiệp đầu mối (PLX, OIL) phải quyết toán các khoản Quỹ tồn đọng; khâu trung gian giữa các thương nhân phân phối bị cắt giảm theo lộ trình</td></tr>
+          <tr><td><b>Ưu đãi thuế xăng dầu</b></td><td>Thuế BVMT 0 đ/lít, không nộp GTGT, thuế nhập khẩu ưu đãi hết hạn <b>31/12/2026</b> (NQ 43/2026/NQ-CP); thuế TTĐB xăng 0% tới 31/03/2027 (NQ 45/2026/NQ-CP). Đến 18/12/2026 chưa thấy văn bản gia hạn</td><td>Không gia hạn thì giá bán lẻ từ kỳ đầu 2027 phải cộng lại thuế BVMT và GTGT</td></tr>
           <tr><td><b>Giá thành phẩm tham chiếu</b></td><td>Văn bản Bộ Công Thương có PDF từng kỳ; HTML chỉ expose metadata nên pipeline cần OCR/PDF parser</td><td>Đây là đầu vào sát nhất cho PLX/nhà phân phối, nhưng chưa có API public sạch</td></tr>
           <tr><td><b>Hao hụt xăng dầu</b></td><td>Thông tư 68/2026/TT-BCT (30/10/2026) quy định tỷ lệ hao hụt tối đa, <mark class="key-phrase">hiệu lực 01/01/2027</mark>, thay Thông tư 43/2015/TT-BCT</td><td>Khung hao hụt mới áp cho nhập khẩu, pha chế, phân phối, bảo quản, vận chuyển; mức tỷ lệ cụ thể chưa đọc trong bài tổng hợp</td></tr>
         </tbody>
       </table></div>
       <div class="source-note">Mốc cuối năm từ CostFlow/Petrolimex; điểm 2026 và chart 10 kỳ lấy từ thông cáo Petrolimex. Điểm 2026 là một mốc giá, không phải bình quân năm.</div>
       <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>giá thành phẩm thế giới trong công thức điều hành nằm trong PDF Bộ Công Thương từng kỳ; file PDF tải được nhưng không extract text sạch bằng <code>pdftotext</code>. Pipeline tự động cần OCR/PDF parser hoặc nguồn vendor.</div></details>
-      <div class="srcrow"><a href="https://costflow.vn/du-lieu/gia-xang-dau-lap-du-toan" target="_blank" rel="noopener">CostFlow · mốc cuối năm 2016–2025</a><a href="https://home.petrolimex.com.vn/ndi/thong-cao-bao-chi.html" target="_blank" rel="noopener">Petrolimex · giá theo kỳ 2026</a><a href="https://moit.gov.vn/van-ban-phap-luat/van-ban-phap-quy/thong-bao-dieu-hanh-gia-ban-xang-dau.html" target="_blank" rel="noopener">Bộ Công Thương · văn bản điều hành</a><a href="https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-thong-tu-quy-dinh-ty-le-hao-hut-xang-dau-trong-hoat-dong-kinh-doanh-xang-dau.html" target="_blank" rel="noopener">Bộ Công Thương · TT 68/2026/TT-BCT (30/10/2026, kiểm tra 16/11/2026)</a></div>
+      <div class="srcrow"><a href="https://costflow.vn/du-lieu/gia-xang-dau-lap-du-toan" target="_blank" rel="noopener">CostFlow · mốc cuối năm 2016–2025</a><a href="https://home.petrolimex.com.vn/ndi/thong-cao-bao-chi.html" target="_blank" rel="noopener">Petrolimex · giá theo kỳ 2026</a><a href="https://moit.gov.vn/van-ban-phap-luat/van-ban-phap-quy/thong-bao-dieu-hanh-gia-ban-xang-dau.html" target="_blank" rel="noopener">Bộ Công Thương · văn bản điều hành</a><a href="https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-thong-tu-quy-dinh-ty-le-hao-hut-xang-dau-trong-hoat-dong-kinh-doanh-xang-dau.html" target="_blank" rel="noopener">Bộ Công Thương · TT 68/2026/TT-BCT (30/10/2026, kiểm tra 16/11/2026)</a><a href="https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html" target="_blank" rel="noopener">Bộ Công Thương · điều hành giá 17/12/2026 (QĐ 3415/QĐ-BCT)</a><a href="https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html" target="_blank" rel="noopener">Bộ Công Thương · điều hành giá 10/12/2026 (QĐ 3301/QĐ-BCT)</a><a href="https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-quyet-dinh-ve-ap-dung-bien-phap-su-dung-quy-binh-on-gia-xang-dau.html" target="_blank" rel="noopener">Bộ Công Thương · QĐ 3228/QĐ-BCT (đăng 17/12/2026)</a><a href="https://dantri.com.vn/kinh-doanh/chinh-phu-xem-xet-ban-hanh-nghi-dinh-ve-kinh-doanh-xang-dau-trong-thang-12-20261215221514548.htm" target="_blank" rel="noopener">Dân trí 15/12/2026 · nghị định kinh doanh xăng dầu (kiểm tra 18/12/2026)</a></div>
       <details class="dtable"><summary>Xem bảng dữ liệu theo năm</summary><div class="tablewrap"><table id="tbl-retailyear"></table></div></details>
       <details class="dtable"><summary>Xem bảng dữ liệu 10 kỳ gần nhất</summary><div class="tablewrap"><table id="tbl-retailfuel"></table></div></details>
     </div>
@@ -669,10 +690,10 @@
 
     <div class="grid two">
       <div class="card" data-block-id="dau-khi-30" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
-        <div class="chart-title">BSR — biên lợi nhuận gộp theo năm, 2015–2024</div>
+        <div class="chart-title">BSR — biên lợi nhuận gộp theo năm, 2015–2025</div>
         <div class="chart-sub">% · biên gộp của nhà máy lọc dầu dao động theo crack, không theo giá dầu</div>
         <div id="chBsrMargin"></div>
-        <div class="source-note"><b>Nguồn công khai để tự động hóa:</b> <a href="https://finance.vietstock.vn/BSR/tai-chinh.htm" target="_blank" rel="noopener">Vietstock · BCTC BSR</a> hoặc báo cáo tài chính công bố bởi BSR. Biên gộp tự tính = (doanh thu − giá vốn) / doanh thu, chưa đối chiếu BCTC kiểm toán.</div>
+        <div class="source-note"><b>Nguồn công khai để tự động hóa:</b> <a href="https://finance.vietstock.vn/BSR/tai-chinh.htm" target="_blank" rel="noopener">Vietstock · BCTC BSR</a> hoặc báo cáo tài chính công bố bởi BSR. Biên gộp tự tính = (doanh thu − giá vốn) / doanh thu, chưa đối chiếu BCTC kiểm toán. Năm 2025: LN gộp 6.113,9 / DT thuần 141.582,1 tỷ đ = 4,32% (BCTC năm 2025 công bố 27/03/2026, qua Vietcap IQ; kiểm tra 18/12/2026).</div>
         <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>chuỗi biên gộp BSR là dữ liệu quan trọng nhưng chưa có API public miễn phí ổn định trong repo. Khi publish, cần nối nguồn BCTC public hoặc vendor và đối chiếu với báo cáo kiểm toán.</div></details>
         <div class="srcrow"><a href="https://www.bsr.com.vn/" target="_blank" rel="noopener">BSR · công bố thông tin</a></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-bsr"></table></div></details>
@@ -681,8 +702,8 @@
         <div class="chart-title">PLX — hàng tồn kho cuối quý</div>
         <div class="chart-sub">tỷ đồng · đọc kèm giá Brent cuối quý, lợi nhuận và dự phòng trong bảng dữ liệu bên dưới</div>
         <div id="chPlx"></div>
-        <div class="source-note">Nguồn công khai: báo cáo tài chính quý 1/2026 và văn bản giải trình của Petrolimex, được các đầu báo tài chính dẫn lại. Chuỗi Brent cuối quý tự tính từ chuỗi ngày của EIA.</div>
-        <div class="srcrow"><a href="https://vietstock.vn/2026/05/petrolimex-lo-bao-nhieu-trong-quy-1-737-1437802.htm" target="_blank" rel="noopener">Vietstock · PLX lỗ quý 1/2026</a><a href="https://cafef.vn/petrolimex-chinh-thuc-cong-bo-so-lo-quy-1-2026-188260504215537198.chn" target="_blank" rel="noopener">CafeF · công bố số lỗ</a><a href="https://www.dnse.com.vn/senses/tin-tuc/petrolimex-ton-kho-ky-luc-gan-30000-ty-ong-bat-ngo-gia-tri-hang-mua-ang-i-uong-35223668" target="_blank" rel="noopener">DNSE · tồn kho kỷ lục</a><a href="https://finance.vietstock.vn/PLX/tai-chinh.htm" target="_blank" rel="noopener">Vietstock · BCTC PLX</a></div>
+        <div class="source-note">Nguồn công khai: BCTC hợp nhất quý của Petrolimex đến quý 3/2026 (công bố 02/11/2026), số lấy qua Vietcap IQ và đối chiếu báo chí. Tồn kho là giá gốc trước dự phòng (dòng "Hàng tồn kho"); LNST là LNST hợp nhất. Chuỗi Brent cuối quý là giá Brent giao ngay EIA ngày giao dịch cuối quý (qua FRED DCOILBRENTEU). Kiểm tra 18/12/2026.</div>
+        <div class="srcrow"><a href="https://vietstock.vn/2026/05/petrolimex-lo-bao-nhieu-trong-quy-1-737-1437802.htm" target="_blank" rel="noopener">Vietstock · PLX lỗ quý 1/2026</a><a href="https://cafef.vn/petrolimex-chinh-thuc-cong-bo-so-lo-quy-1-2026-188260504215537198.chn" target="_blank" rel="noopener">CafeF · công bố số lỗ</a><a href="https://www.dnse.com.vn/senses/tin-tuc/petrolimex-ton-kho-ky-luc-gan-30000-ty-ong-bat-ngo-gia-tri-hang-mua-ang-i-uong-35223668" target="_blank" rel="noopener">DNSE · tồn kho kỷ lục</a><a href="https://finance.vietstock.vn/PLX/tai-chinh.htm" target="_blank" rel="noopener">Vietstock · BCTC PLX</a><a href="https://vneconomy.vn/plx-bao-lai-quy-32026-tang-93.htm" target="_blank" rel="noopener">VnEconomy · PLX lãi quý 3/2026 (04/11/2026)</a><a href="https://fred.stlouisfed.org/series/DCOILBRENTEU" target="_blank" rel="noopener">FRED · Brent giao ngay EIA</a></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-plx"></table></div></details>
       </div>
     </div>
@@ -778,15 +799,15 @@
       <div class="tablewrap"><table>
         <thead><tr><th>Kênh</th><th>Cơ chế</th><th>Ai chịu tác động</th><th>Chiều tác động</th></tr></thead>
         <tbody>
-          <tr><td><b>Nguyên liệu đầu vào</b></td><td>Nghi Sơn phụ thuộc nguồn dầu thô Kuwait — đi qua đúng tuyến bị gián đoạn</td><td>Nguồn cung xăng dầu nội địa nói chung</td><td>Tiêu cực, và là rủi ro cụ thể nhất</td></tr>
-          <tr><td><b>Crack spread</b></td><td>Vùng Vịnh là trung tâm xuất khẩu diesel và nhiên liệu bay; mất dòng chảy làm crack sản phẩm giãn mạnh; crack gasoil Singapore <b>64,69 USD/thùng</b> (27/10)</td><td>Doanh nghiệp lọc dầu còn đủ nguyên liệu để chạy</td><td>Tích cực, mức độ hiếm gặp</td></tr>
-          <tr><td><b>Giá bán lẻ trong nước</b></td><td>Giá vốn nhập tăng nhanh hơn chu kỳ điều hành cho phép điều chỉnh</td><td>Khâu phân phối</td><td>Phụ thuộc hướng đi của giá trong quý, không phụ thuộc mức giá</td></tr>
+          <tr><td><b>Nguyên liệu đầu vào</b></td><td>Nghi Sơn phụ thuộc nguồn dầu thô Kuwait — đi qua đúng tuyến bị gián đoạn; năm 2026 vẫn chạy <b>125%</b> công suất nhờ Petrovietnam mua dầu thô bù (Dân trí 16/12)</td><td>Nguồn cung xăng dầu nội địa nói chung</td><td>Tiêu cực nhưng <b>đã được bù</b>; rủi ro còn nếu Hormuz tắc lại</td></tr>
+          <tr><td><b>Crack spread</b></td><td>Vùng Vịnh là trung tâm xuất khẩu diesel và nhiên liệu bay; mất dòng chảy làm crack sản phẩm giãn mạnh; crack gasoil Singapore <b>41,52 USD/thùng</b> (17/12), từ 64,69 (27/10); crack xăng <b>12,68</b> từ 27,49 — vẫn trên bình quân 2025 (18,37 và 9,44)</td><td>Doanh nghiệp lọc dầu còn đủ nguyên liệu để chạy</td><td>Tích cực, nhưng <b>thu hẹp khoảng một phần ba</b> so với 27/10</td></tr>
+          <tr><td><b>Giá bán lẻ trong nước</b></td><td>Giá vốn biến động nhanh hơn chu kỳ điều hành; RON95 Vùng 1 <b>18.040 đ/lít</b> (17/12) từ 24.910 (22/10), diesel <b>22.180</b> từ 29.250; RON95 giảm ở 8/9 kỳ điều chỉnh sau 29/10</td><td>Khâu phân phối</td><td>Giá giảm liên tục là chiều <b>bất lợi cho tồn kho</b> khâu phân phối trong quý 4; phụ thuộc hướng đi của giá, không phụ thuộc mức giá</td></tr>
           <tr><td><b>Cước vận tải</b></td><td>Tuyến chạy dài hơn khi phải vòng tránh; đồng thời chi phí nhiên liệu chạy tàu tăng</td><td>Vận tải biển dầu khí</td><td>Không xác định dấu — cần xem cơ cấu spot và hợp đồng</td></tr>
           <tr><td><b>Nhu cầu toàn cầu</b></td><td>IEA dự báo nhu cầu 2026 giảm, OPEC vẫn dự báo tăng nhưng đã hạ outlook — dấu hiệu demand đang chịu áp lực từ giá nhiên liệu và gián đoạn logistics</td><td>Toàn ngành, độ trễ dài</td><td>Tiêu cực về dài hạn</td></tr>
         </tbody>
       </table></div>
       <div class="srcrow"><a href="https://www.iea.org/topics/oil-market-report" target="_blank" rel="noopener">IEA · Oil Market Report (bản mới nhất)</a><a href="https://publications.opec.org/momr/" target="_blank" rel="noopener">OPEC · Monthly Oil Market Report</a><a href="https://tuoitre.vn/bo-cong-thuong-thong-tin-moi-nhat-ve-nguon-cung-xang-dau-chi-dao-dau-moi-tim-nguon-nhap-khau-20260309113839283.htm" target="_blank" rel="noopener">Tuổi Trẻ · chỉ đạo tìm nguồn nhập khẩu</a><a href="https://www.eia.gov/outlooks/steo/report/global_oil.php" target="_blank" rel="noopener">EIA STEO · tác động tới tồn kho toàn cầu</a><a href="https://www.opinet.co.kr/glopopdSelect.do" target="_blank" rel="noopener">Opinet · giá Singapore</a></div>
-      <p class="note" style="margin:6px 0 0">Phân tích AI ngày 28/10/2026</p>
+      <p class="note" style="margin:6px 0 0">Phân tích AI ngày 18/12/2026 (số liệu tới 17/12/2026)</p>
     </div>
   
     <div class="card" style="margin-top:14px;border-left:4px solid var(--accent)">
@@ -1265,18 +1286,18 @@ hbarCompare("chGasCustomer",{items:gasCust,unit:"%",digits:1});
 fillTable("tbl-gascust",["Chỉ tiêu","Tỷ trọng (%)","Nguồn công bố"],[["Thị phần khí khô trong nước","100,0","Năng lượng Việt Nam"],["Thị phần LPG bán buôn","70,0","Năng lượng Việt Nam"],["Đóng góp sản lượng đạm cả nước","70,0","ĐHĐCĐ PV GAS 2026"],["Đóng góp sản lượng điện quốc gia","6,3","ĐHĐCĐ PV GAS 2026"]]);
 
 /* BSR biên lợi nhuận gộp */
-const bsrYears=["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024"];
-const bsrMarginRaw=[10.32,8.59,11.18,1.69,2.79,-3.84,7.62,9.63,6.62,0.40];
+const bsrYears=["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"];
+const bsrMarginRaw=[10.32,8.59,11.18,1.69,2.79,-3.84,7.62,9.63,6.62,0.40,4.32];
 const bsrMargin=bsrMarginRaw.map(v=>v<0?null:v);
 barLineChart("chBsrMargin",{categories:bsrYears,series:[{name:"Biên lợi nhuận gộp",color:S8,values:bsrMargin}],unit:"%",digits:2,height:250});
 fillTable("tbl-bsr",["Năm","Biên lợi nhuận gộp (%)"],bsrYears.map((l,i)=>[l,fmt(bsrMarginRaw[i],2)]));
 
 /* PLX tồn kho cuối quý */
-const plxQ=["Q2/25","Q3/25","Q4/25","Q1/26"];
-const plxStock=[17005.2,16852.5,14032.3,29753.9];
-const plxBrentEnd=[68,72,75,104];
-const plxNpat=[1424.4,706,685.6,-662];
-const plxProv=[-215.8,-235.2,-170.5,-6512.3];
+const plxQ=["Q2/25","Q3/25","Q4/25","Q1/26","Q2/26","Q3/26"];
+const plxStock=[17005.2,16852.5,14032.3,36266.2,20512.2,29664.3];
+const plxBrentEnd=[68,69,61,127,70,116];
+const plxNpat=[1424.4,706,685.6,-662.5,3052.2,1363.1];
+const plxProv=[-215.8,-235.2,-170.5,-6512.3,-436.8,-368.6];
 barLineChart("chPlx",{categories:plxQ,series:[{name:"Hàng tồn kho cuối quý",color:S3,values:plxStock}],unit:"tỷ đồng",digits:0,height:250});
 fillTable("tbl-plx",["Quý","Tồn kho cuối quý (tỷ đ)","Brent cuối quý (USD/thùng)","Lợi nhuận sau thuế (tỷ đ)","Dự phòng giảm giá tồn kho (tỷ đ)"],plxQ.map((l,i)=>[l,fmt(plxStock[i],0),fmt(plxBrentEnd[i],0),fmt(plxNpat[i],1),fmt(plxProv[i],1)]));
 

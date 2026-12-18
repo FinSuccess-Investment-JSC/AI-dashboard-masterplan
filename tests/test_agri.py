@@ -27,8 +27,8 @@ class SeedImport(unittest.TestCase):
         cls.checks = {c['id']: c for c in B.checks(cls.F, cls.pink, B.load(B.RAW / 'customs-monthly.json'))}
 
     def test_rows_and_sources(self):
-        self.assertEqual(len(self.F), 602)
-        self.assertEqual(len({o['source_id'] for o in self.F}), 15)
+        self.assertEqual(len(self.F), 621)
+        self.assertEqual(len({o['source_id'] for o in self.F}), 16)
 
     def test_all_fixtures_pass(self):
         bad = [k for k, c in self.checks.items() if not c['ok']]
@@ -160,7 +160,7 @@ class Published(unittest.TestCase):
     def test_published_file_consistent(self):
         d = json.loads((ROOT / 'data/agri-data.json').read_text(encoding='utf-8'))
         self.assertTrue(all(c['ok'] for c in d['checks']))
-        self.assertEqual(len(d['obs']['rows']), 602)
+        self.assertEqual(len(d["obs"]["rows"]), 621)
         self.assertGreaterEqual(len(d['series']['wb_coffee_robusta']['records']), 190)
         self.assertEqual(d['series']['wb_coffee_robusta']['records'][0]['date'], '2010-01')
         js = (ROOT / 'data/agri-data.js').read_text(encoding='utf-8')

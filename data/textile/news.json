@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-18",
   "articles": [
     {
       "id": "a1",
@@ -224,6 +224,62 @@
       "title": "RMG resilience keeps exports near $4b in November despite unrest",
       "url": "https://unb.com.bd/category/Special/rmg-resilience-keeps-exports-near-4b-in-november-despite-unrest/201990",
       "published_at": "2026-12-04"
+    },
+    {
+      "id": "a33",
+      "source_name": "Nhà Trắng",
+      "title": "Joint Statement on an Agreement Between the United States of America and the Socialist Republic of Viet Nam on Reciprocal, Fair, and Balanced Trade",
+      "url": "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-an-agreement-between-the-united-states-of-america-and-the-socialist-republic-of-viet-nam-on-reciprocal-fair-and-balanced-trade/",
+      "published_at": "2026-12-14"
+    },
+    {
+      "id": "a34",
+      "source_name": "Trung tâm WTO và Hội nhập (VCCI), theo Bộ Công Thương",
+      "title": "Việt Nam, Hoa Kỳ ký tuyên bố kết thúc đàm phán Hiệp định Thương mại đối ứng, công bằng và cân bằng",
+      "url": "https://trungtamwto.vn/tin-tuc/34198-viet-nam-hoa-ky-ky-tuyen-bo-ket-thuc-dam-phan-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang",
+      "published_at": "2026-12-16"
+    },
+    {
+      "id": "a35",
+      "source_name": "Người Quan Sát",
+      "title": "Việt Nam kết thúc đàm phán thương mại với Hoa Kỳ: Chủ tịch Vinatex dự báo mặt hàng dệt may chỉ chịu thuế 20%",
+      "url": "https://nguoiquansat.vn/viet-nam-ket-thuc-dam-phan-thuong-mai-voi-hoa-ky-chu-tich-vinatex-du-bao-mat-hang-det-may-chi-chiu-thue-20-333871.html",
+      "published_at": "2026-12-17"
+    },
+    {
+      "id": "a36",
+      "source_name": "Vinanet (VITIC – Bộ Công Thương)",
+      "title": "Ngành dệt may giữ nhịp tăng trưởng 4,17% trong 11 tháng năm 2026",
+      "url": "https://vinanet.vn/thuong-mai-cha/nganh-det-may-giu-nhip-tang-truong-417-trong-11-thang-nam-2026-818930.html",
+      "published_at": "2026-12-06"
+    },
+    {
+      "id": "a37",
+      "source_name": "Vietnam.vn (theo Báo Đầu tư)",
+      "title": "Xuất khẩu dệt may 2027 và tác động từ kết thúc đàm phán Hiệp định ART",
+      "url": "https://www.vietnam.vn/xuat-khau-det-may-2027-va-tac-dong-tu-ket-thuc-dam-phan-hiep-dinh-art",
+      "published_at": "2026-12-16"
+    },
+    {
+      "id": "a38",
+      "source_name": "The Business Standard (Bangladesh)",
+      "title": "Bangladesh gains US apparel market share as imports from China, India decline",
+      "url": "https://www.tbsnews.net/economy/rmg/bangladesh-gains-us-apparel-market-share-imports-china-india-decline-1628521",
+      "published_at": "2026-12-09"
+    },
+    {
+      "id": "a39",
+      "source_name": "NIKE, Inc.",
+      "title": "NIKE, Inc. Reports Fiscal 2027 Second Quarter Results",
+      "url": "https://about.nike.com/newsroom/releases/nike-inc-reports-fiscal-2027-second-quarter-results",
+      "published_at": "2026-12-17"
+    },
+    {
+      "id": "a40",
+      "source_name": "Modaes",
+      "title": "Inditex Cash Rises 2.2%, Pushing Financial Investments Above €6.6 Billion",
+      "url": "https://www.modaes.com/global/companies/inditex-increases-its-cash-balance-by-22-and-boosts-its-financial-investments-to-more-than-66-billion",
+      "published_at": "2026-12-02"
     }
   ],
   "events": [
@@ -1019,14 +1075,134 @@
         "a32"
       ],
       "impact": "Biến số liên quan: đơn hàng dịch chuyển sang Việt Nam trong quý I/2027; chi phí lương Bangladesh tăng thu hẹp chênh lệch giá."
+    },
+    {
+      "id": "ev30",
+      "title": "Việt Nam – Mỹ ký Tuyên bố chung kết thúc đàm phán Hiệp định thương mại đối ứng (ART)",
+      "summary": "Ngày 14/12/2026 (giờ Mỹ; rạng sáng 15/12 giờ Việt Nam) tại Doral, Florida, Tổng Bí thư, Chủ tịch nước Tô Lâm và Tổng thống Donald Trump ký Tuyên bố chung xác nhận hai bên cơ bản kết thúc đàm phán Hiệp định ART. Hai nước bắt đầu thủ tục nội bộ để ký và đưa hiệp định vào hiệu lực.",
+      "new_information": "Tuyên bố chung không nêu mức thuế áp cho hàng Việt Nam. Chủ tịch Vinatex Lê Tiến Trường dự báo thuế với hàng dệt may được duy trì khoảng 20%, thấp hơn mức tối đa 35% USTR đề xuất ngày 25/11 (Mục 301 dư thừa công suất). Đây là dự báo, chưa phải mức thuế đã công bố.",
+      "key_figures": [
+        "Ký Tuyên bố chung: 14/12/2026 (giờ Mỹ)",
+        "Thuế dệt may dự báo khoảng 20% (Chủ tịch Vinatex), so với mức đề xuất tối đa 35%",
+        "11T/2026 XK dệt may 45,5 tỷ USD, sang Mỹ 17,5 tỷ USD (gần 40%) theo Chủ tịch Vinatex",
+        "11T/2026 nhập gần 1,6 tỷ USD bông Mỹ (+hơn 10%), trên 50% lượng bông nhập"
+      ],
+      "companies": [
+        "TNG",
+        "MSH",
+        "TCM",
+        "GIL",
+        "VGT"
+      ],
+      "segments": [
+        "May",
+        "Toàn ngành"
+      ],
+      "category": "tariff",
+      "topic_ids": [
+        "us_tariff"
+      ],
+      "importance": 3,
+      "event_date": "2026-12-14",
+      "article_ids": [
+        "a33",
+        "a34",
+        "a35"
+      ],
+      "impact": "Biến số liên quan: ngày ký và hiệu lực ART, mức thuế cuối cùng với hàng may Việt Nam (so với 12,5% Mục 301 đang áp và đề xuất 35%), đơn hàng Mỹ quý I/2027."
+    },
+    {
+      "id": "ev31",
+      "title": "Xuất khẩu dệt may 11 tháng: 43,6–45,5 tỷ USD tùy nguồn, tăng khoảng 4%",
+      "summary": "VITIC (Bộ Công Thương) tính từ số Cục Thống kê: tháng 11/2026 xuất khẩu hàng dệt và may mặc ước 3,87 tỷ USD, giảm 6,64% so với tháng 10 nhưng tăng 8,02% so với tháng 11/2025; 11 tháng ước 44,54 tỷ USD, tăng 4,17%. VITAS ước 11 tháng 43,61 tỷ USD, tăng 4,3%, cả năm khoảng 48 tỷ USD.",
+      "new_information": "Ba con số 11 tháng khác nhau theo nguồn: 44,54 tỷ USD (VITIC), 43,61 tỷ USD (VITAS, Báo Đầu tư 16/12), 45,5 tỷ USD (Chủ tịch Vinatex, 17/12). May mặc chiếm gần 83% kim ngạch nhưng chỉ tăng 2,62% trong 11 tháng (VITIC).",
+      "key_figures": [
+        "Tháng 11/2026: 3,87 tỷ USD, −6,64% MoM, +8,02% YoY (VITIC)",
+        "11T/2026: 44,54 tỷ USD, +4,17% (VITIC)",
+        "11T/2026: 43,61 tỷ USD, +4,3% (VITAS)",
+        "May mặc 11T: +2,62%, gần 83% kim ngạch (VITIC)",
+        "VITAS mục tiêu 2027: 51–52 tỷ USD"
+      ],
+      "companies": [],
+      "segments": [
+        "Sợi",
+        "May"
+      ],
+      "category": "export",
+      "topic_ids": [
+        "orders"
+      ],
+      "importance": 2,
+      "event_date": "2026-11-30",
+      "article_ids": [
+        "a36",
+        "a37"
+      ],
+      "impact": "Biến số liên quan: tháng 12 cần khoảng 3,5–4,4 tỷ USD để đạt 48 tỷ USD tùy nguồn nền; tăng trưởng may mặc thấp hơn toàn ngành."
+    },
+    {
+      "id": "ev32",
+      "title": "OTEXA 10 tháng: Mỹ nhập may mặc −4,59%, từ Việt Nam +0,62% lên 14,26 tỷ USD",
+      "summary": "Theo OTEXA (Bangladesh Apparel Voice tổng hợp), 10 tháng 2026 nhập khẩu may mặc của Mỹ giảm 4,59% còn 63,61 tỷ USD. Việt Nam tăng 0,62% lên 14,26 tỷ USD; Trung Quốc giảm 18,08% còn 7,78 tỷ USD, Ấn Độ giảm 23,12% còn 3,38 tỷ USD, Bangladesh giảm 2,29% còn 6,92 tỷ USD.",
+      "new_information": "Thị phần Bangladesh lên 10,88% (cùng kỳ 10,62%). Campuchia +5,49%, Indonesia +4,87%. Đơn giá bình quân Việt Nam 3,60 USD/m² quy đổi, cao hơn Bangladesh 3,06 và bình quân Mỹ 3,19.",
+      "key_figures": [
+        "Tổng NK may mặc Mỹ 10T/2026: 63,61 tỷ USD, −4,59%",
+        "Việt Nam: 14,26 tỷ USD, +0,62% (khoảng 22,4% thị phần, tự tính)",
+        "Trung Quốc: 7,78 tỷ USD, −18,08%",
+        "Bangladesh: 6,92 tỷ USD, −2,29%, thị phần 10,88%",
+        "Đơn giá Việt Nam 3,60 USD/SME; bình quân Mỹ 3,19 (+1,87%)"
+      ],
+      "companies": [],
+      "segments": [
+        "May"
+      ],
+      "category": "competitor",
+      "topic_ids": [
+        "us_tariff",
+        "bangladesh"
+      ],
+      "importance": 2,
+      "event_date": "2026-12-08",
+      "article_ids": [
+        "a38"
+      ],
+      "impact": "Biến số liên quan: thị phần Việt Nam tại Mỹ khi chịu Mục 301 12,5% so với 10% của Bangladesh, Campuchia, Indonesia."
+    },
+    {
+      "id": "ev33",
+      "title": "Nhãn hàng: Nike quý II FY27 doanh thu −11%, tồn kho −3%; Inditex 9 tháng tồn kho +13,4%",
+      "summary": "Nike quý II tài khóa 2027 (đến 30/11/2026) doanh thu 11,0 tỷ USD, giảm 11%; tồn kho 7,5 tỷ USD, giảm 3%; biên gộp +20 điểm cơ bản lên 40,8% nhờ thuế Bắc Mỹ thấp hơn. Inditex 9 tháng (đến 31/10/2026) doanh thu 30.525 triệu EUR (+8,4%), tồn kho 5.102 triệu EUR (+13,4%).",
+      "new_information": "Nike giảm doanh thu ở cả Trung Quốc, Bắc Mỹ và EMEA, tồn kho giảm chậm hơn doanh thu. Inditex tồn kho tăng nhanh hơn doanh thu 5 điểm %, hãng nói tồn kho chất lượng cao.",
+      "key_figures": [
+        "Nike Q2 FY27: doanh thu 11,0 tỷ USD (−11%), tồn kho 7,5 tỷ USD (−3%)",
+        "Inditex 9T FY2026: doanh thu +8,4%, tồn kho 5.102 triệu EUR (+13,4%)"
+      ],
+      "companies": [
+        "TNG",
+        "MSH"
+      ],
+      "segments": [
+        "May"
+      ],
+      "category": "export",
+      "topic_ids": [
+        "orders"
+      ],
+      "importance": 2,
+      "event_date": "2026-12-17",
+      "article_ids": [
+        "a39",
+        "a40"
+      ],
+      "impact": "Biến số liên quan: đơn hàng quý I–II/2027 của nhà may khách Nike (TNG, MSH); tồn kho nhãn hàng tăng nhanh hơn doanh thu thường kéo dài thời gian chốt đơn mới."
     }
   ],
   "topics": [
     {
       "id": "us_tariff",
       "title": "Thuế Mỹ & chuyển tải",
-      "background": "Mỹ chiếm khoảng 40% xuất khẩu dệt may Việt Nam (2025: 17,8–18,6 tỷ USD tùy nguồn). Khung 7/2025: 20% với hàng Việt Nam, 40% với hàng chuyển tải; 24/2/2026 thuế IEEPA dừng, thay bằng Mục 122 10% trong 150 ngày; từ 24/7/2026 thêm 12,5% theo Mục 301 (lao động cưỡng bức), hiệu lực 4 năm, cao hơn đối thủ 2,5 điểm %. Ngày 25/11/2026 USTR đề xuất thêm tối đa 35% (Mục 301 dư thừa công suất), 20% nếu ký hiệp định đối ứng. Mã chịu tác động: TCM, TNG, MSH, GIL, ADS, VGT.",
-      "next_check": "Theo dõi (phân tích 28/11/2026): ngày ký hiệp định thương mại đối ứng, điều trần 25/1/2027, quyết định cuối Mục 301 dư thừa công suất (muộn nhất 11/3/2027), kết luận điều tra sở hữu trí tuệ (28/2/2027). Kết thúc khi mức thuế cuối cùng với hàng may Việt Nam được công bố và áp dụng.",
+      "background": "Mỹ chiếm khoảng 40% xuất khẩu dệt may Việt Nam (2025: 17,8–18,6 tỷ USD tùy nguồn). Khung 7/2025: 20% với hàng Việt Nam, 40% với hàng chuyển tải; 24/2/2026 thuế IEEPA dừng, thay bằng Mục 122 10% trong 150 ngày; từ 24/7/2026 thêm 12,5% theo Mục 301 (lao động cưỡng bức), hiệu lực 4 năm, cao hơn đối thủ 2,5 điểm %. Ngày 25/11/2026 USTR đề xuất thêm tối đa 35% (Mục 301 dư thừa công suất), 20% nếu ký hiệp định đối ứng. Mã chịu tác động: TCM, TNG, MSH, GIL, ADS, VGT. Ngày 14/12/2026 hai nước ký Tuyên bố chung kết thúc đàm phán Hiệp định thương mại đối ứng (ART), chưa công bố mức thuế.",
+      "next_check": "Theo dõi (cập nhật 18/12/2026): ngày ký và hiệu lực Hiệp định ART, mức thuế cụ thể với hàng may Việt Nam, điều trần Mục 301 dư thừa công suất từ 25/1/2027, quyết định cuối muộn nhất 11/3/2027, kết luận điều tra sở hữu trí tuệ (28/2/2027). Kết thúc khi mức thuế cuối cùng với hàng may Việt Nam được công bố và áp dụng.",
       "related_data": [
         "Bức tranh ngành › Chính sách › Thuế Mỹ · Mục 301",
         "?sub=us301#mt2"
@@ -1036,7 +1212,7 @@
       "id": "orders",
       "title": "Đơn hàng dịch chuyển / tăng trưởng phân hóa",
       "background": "Xuất khẩu 9 tháng 2026 đạt 35,72 tỷ USD (+3,3%, VITAS), 10 tháng 39,84 tỷ USD (+3,9%). Tăng trưởng lệch về khâu sợi: xơ sợi +13,08% so với may mặc +2,2%. Đơn hàng phân hóa theo doanh nghiệp: Vinatex, May 10, VSC, Nhà Bè có đơn đến cuối năm, Hanosimex tháng 11–12 mới khoảng 30%. Đơn nhỏ hơn, nhiều mẫu hơn, thời gian giao ngắn hơn; biên ngành 3–5%. Lợi nhuận quý III phân hóa: VGT, TNG tăng mạnh, MSH giảm. Mã chịu tác động: TNG, MSH, TCM.",
-      "next_check": "Theo dõi (cập nhật 11/12/2026): số xuất khẩu tháng 11–12 (VITAS dự kiến cả năm 48 tỷ USD), đơn hàng quý I/2027 chốt trong tháng 12, kết quả quý IV, mục tiêu 2027 của VITAS 50–52 tỷ USD.",
+      "next_check": "Theo dõi (cập nhật 18/12/2026): số xuất khẩu tháng 12 và cả năm (VITAS ước 48 tỷ USD; 11 tháng 43,6–45,5 tỷ USD tùy nguồn), đơn hàng quý I/2027, kết quả quý IV, mục tiêu 2027 của VITAS 51–52 tỷ USD.",
       "related_data": [
         "Bức tranh ngành › Toàn ngành (xuất khẩu, đơn hàng)",
         "?sub=all#mt2"

@@ -2798,5 +2798,65 @@
   "quote": "lũy kế giải ngân đến hết ngày 30/11/2026 là 809,386.1 tỷ đồng",
   "status": "match",
   "note": "Báo cáo 973/BC-BTC ngày 01/12/2026; đăng 02/12; kế hoạch 968.789,4 tỷ"
+ },
+ {
+  "block": "xd-42",
+  "claim": "Giải ngân ĐTC 11T/2026 và kế hoạch Thủ tướng giao",
+  "value": "809.386,1 tỷ · 83,5% của 968.789,4 tỷ; +22,9 điểm % và +256.135,7 tỷ so cùng kỳ",
+  "url": "https://baodauthau.vn/ket-qua-cham-diem-giai-ngan-von-dau-tu-cong-den-het-thang-112026-post214330.html",
+  "opened_at": "2026-12-18",
+  "quote": "lũy kế giải ngân đến hết ngày 30/11/2026 là 809.386,1 tỷ đồng, đạt 83,5% kế hoạch Thủ tướng Chính phủ giao (968.789,4 tỷ đồng). Trong đó: vốn NSTW là 213.283,8 tỷ đồng, đạt 66,8%, vốn NSĐP là 596.102,4 tỷ đồng, đạt 91,8%. So với cùng kỳ năm 2025, kết quả giải ngân cao hơn 22,9% về tỷ lệ và 256.135,7 tỷ đồng về số tuyệt đối.",
+  "status": "match",
+  "note": "Báo cáo 973/BC-BTC ngày 01/12/2026; Báo Đấu thầu đăng 02/12/2026. Kế hoạch Quốc hội quyết định 1.105.017,4 tỷ"
+ },
+ {
+  "block": "xd-42",
+  "claim": "Giải ngân ĐTC 11T/2025 (cùng kỳ)",
+  "value": "553.250 tỷ đồng",
+  "url": "https://thoibaotaichinhvietnam.vn/infographics-giai-ngan-von-dau-tu-cong-11-thang-dat-553250-ty-dong-188412.html",
+  "opened_at": "2026-12-18",
+  "quote": "Infographics: Giải ngân vốn đầu tư công 11 tháng đạt 553.250 tỷ đồng",
+  "status": "match",
+  "note": "Tiêu đề bài TBTCVN; khớp 809.386,1 − 256.135,7 = 553.250,4 tỷ"
+ },
+ {
+  "block": "xd-43",
+  "claim": "Giải ngân ĐTC lũy kế 03/12/2026",
+  "value": "823.016,8 tỷ đồng · 85% KH",
+  "url": "https://baodauthau.vn/den-312-giai-ngan-dau-tu-cong-dat-85-ke-hoach-thu-tuong-giao-post215277.html",
+  "opened_at": "2026-12-18",
+  "quote": "số vốn đầu tư công nguồn ngân sách nhà nước giải ngân từ đầu năm đến hết ngày 3/12/2026 là 823.016,8 tỷ đồng, đạt 85% kế hoạch Thủ tướng giao",
+  "status": "match",
+  "note": "Đăng 11/12/2026"
+ },
+ {
+  "block": "xd-43",
+  "claim": "Giải ngân ĐTC lũy kế 10/12/2026",
+  "value": "841.959,5 tỷ đồng · 86,9% KH",
+  "url": "https://thoibaotaichinhvietnam.vn/infographics-giai-ngan-von-dau-tu-cong-ca-nuoc-dat-86-9-ke-hoach-nam-208649.html",
+  "opened_at": "2026-12-18",
+  "quote": "lũy kế đến hết ngày 10/12/2026, cả nước đã giải ngân 841.959,5 tỷ đồng vốn đầu tư công nguồn ngân sách nhà nước, đạt 86,9% kế hoạch Thủ tướng Chính phủ giao",
+  "status": "match",
+  "note": "TBTCVN đăng 17/12/2026"
+ },
+ {
+  "block": "xd-32",
+  "claim": "Sân bay Long Thành: mốc khai thác thương mại",
+  "value": "0h 24/12/2026 (dự kiến)",
+  "url": "https://www.vietnamplus.vn/san-bay-long-thanh-du-kien-dua-vao-khai-thac-thuong-mai-tu-ngay-2412-post1145203.vnp",
+  "opened_at": "2026-12-18",
+  "quote": "Tổng công ty Cảng Hàng không Việt Nam (ACV) vừa có văn bản gửi Ủy ban Nhân dân thành phố Đồng Nai về thông báo thời gian đưa Cảng Hàng không quốc tế Long Thành vào khai thác lúc 0h ngày 24/12/2026.",
+  "status": "match",
+  "note": "VietnamPlus đăng 30/10/2026"
+ },
+ {
+  "block": "xd-cs-04",
+  "claim": "Luật Đấu thầu 60/2026/QH16",
+  "value": "Thông qua 21/11/2026; hiệu lực 01/03/2027",
+  "url": "https://baodauthau.vn/cong-bo-luat-dau-thau-2026-voi-nhieu-diem-moi-noi-bat-post215412.html",
+  "opened_at": "2026-12-18",
+  "quote": "Trước đó, ngày 21/11/2026, tại Kỳ họp thứ 2, Quốc hội khóa XVI đã thông qua Luật Đấu thầu số 60/2026/QH16, có hiệu lực thi hành kể từ ngày 01/3/2027, thay thế Luật Đấu thầu số 22/2023/QH15.",
+  "status": "match",
+  "note": "Báo Đấu thầu đăng 11/12/2026"
  }
 ]

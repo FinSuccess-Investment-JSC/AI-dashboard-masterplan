@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-18",
   "about": "Nguồn duy nhất của sub-tab Bức tranh ngành › 05 Chính sách trang Thép (Thep/app/steel-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_steel_policy.py → data/steel-policy.js. Số trên chart phải lấy từ văn bản/nguồn ghi ở sources của module.",
   "tickers": ["HPG", "POM", "TVN", "HSG", "NKG", "VGS", "TLH", "SMC"],
   "groups": [
@@ -381,7 +381,7 @@
       "block": "th-cs-08",
       "short": "Giải ngân đầu tư công",
       "title": "Đầu tư công năm nay giải ngân nhanh hơn năm trước bao nhiêu?",
-      "insight": "Vốn đầu tư từ ngân sách thực hiện 10T/2026 đạt 784 nghìn tỷ đồng, tăng 19,8% so với cùng kỳ, sau khi cả năm 2025 đạt 851 nghìn tỷ (+26,6%): cầu thép xây dựng, ống thép cho hạ tầng có nền cao hơn năm trước.",
+      "insight": "Vốn đầu tư từ ngân sách thực hiện 11T/2026 đạt 913,7 nghìn tỷ đồng, tăng 20,1% so với cùng kỳ, bằng 77,4% kế hoạch năm (riêng tháng 11: 129,3 nghìn tỷ, +21,3%), sau khi cả năm 2025 đạt 851 nghìn tỷ (+26,6%): cầu thép xây dựng, ống thép cho hạ tầng có nền cao hơn năm trước.",
       "chart": {
         "title": "Vốn đầu tư thực hiện từ ngân sách nhà nước, lũy kế từ đầu năm",
         "sub": "nghìn tỷ đồng · theo tháng",
@@ -392,10 +392,11 @@
         "series": [
           {"name": "2024", "color": "light", "values": [32.3, 60.1, 97.6, 140.7, 188.7, 242.9, 301.7, 364.9, 430.2, 500.7, 581.0, 672.0]},
           {"name": "2025", "color": "teal", "values": [36.2, 74.9, 118.9, 169.5, 228.5, 297.9, 378.3, 461.4, 556.0, 654.3, 736.4, 850.7]},
-          {"name": "2026", "color": "navy", "values": [43.1, 83.5, 133.2, 187.1, 254.1, 335.6, 445.5, 546.8, 661.8, 783.9, null, null]}
+          {"name": "2026", "color": "navy", "values": [43.1, 83.5, 133.2, 187.1, 254.1, 335.6, 445.5, 546.8, 661.8, 783.9, 913.7, null]}
         ],
         "sources": [
-          {"label": "Cục Thống kê (Bộ Tài chính), WiData", "url": "https://www.nso.gov.vn/"}
+          {"label": "Cục Thống kê (Bộ Tài chính), WiData", "url": "https://www.nso.gov.vn/"},
+          {"label": "NSO · Báo cáo KT-XH tháng 11/2026 (03/12/2026)", "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/"}
         ]
       },
       "impacts": [
@@ -413,9 +414,9 @@
         {"t": "TLH", "k": "indirect", "n": "Thương mại thép"}
       ],
       "quick": "Vốn đầu tư thực hiện từ ngân sách là tiền đã giải ngân vào công trình (đường, cầu, cảng, công trình công cộng). Thép thanh, thép cuộn và ống thép là vật liệu chính của phần hạ tầng; nhịp giải ngân cuối năm thường mạnh nhất.",
-      "pitfall": "Từ 2025 số liệu theo cơ cấu ngân sách mới (cấp tỉnh, cấp xã, bộ ngành sau sắp xếp), nên so sánh theo tổng, không so từng bộ ngành với giai đoạn trước. Số 784 nghìn tỷ (+19,8%) là lũy kế NSO công bố; chart Vốn đầu tư từ NSNN ở Bức tranh ngành › 02 cộng 10 tháng ra 781,1 nghìn tỷ so 636,2 nghìn tỷ cùng kỳ (+22,8%), chênh vì NSO điều chỉnh số cùng kỳ.",
+      "pitfall": "Từ 2025 số liệu theo cơ cấu ngân sách mới (cấp tỉnh, cấp xã, bộ ngành sau sắp xếp), nên so sánh theo tổng, không so từng bộ ngành với giai đoạn trước. Số 913,7 nghìn tỷ (11T, +20,1%) và 784 nghìn tỷ (10T, +19,8%) là lũy kế NSO công bố (10T + tháng 11 = 913,2, lệch 0,5 do NSO điều chỉnh số tháng trước); chart Vốn đầu tư từ NSNN ở Bức tranh ngành › 02 cộng 10 tháng ra 781,1 nghìn tỷ so 636,2 nghìn tỷ cùng kỳ (+22,8%), chênh vì NSO điều chỉnh số cùng kỳ.",
       "basis": [
-        ["Số liệu", "Lũy kế 10T/2026: 783.907 tỷ đồng; 10T/2025: 654.300 tỷ đồng (+19,8%). Cả năm 2025: 850.687 tỷ đồng; 2024: 672.030 tỷ đồng (+26,6%)."]
+        ["Số liệu", "Lũy kế 11T/2026: 913,7 nghìn tỷ đồng, +20,1%, bằng 77,4% kế hoạch năm; tháng 11/2026: 129,3 nghìn tỷ (+21,3%) (NSO, báo cáo KT-XH tháng 11, đăng 03/12/2026). Lũy kế 10T/2026: 783.907 tỷ đồng; 10T/2025: 654.300 tỷ đồng (+19,8%). Cả năm 2025: 850.687 tỷ đồng; 2024: 672.030 tỷ đồng (+26,6%)."]
       ],
       "docs": [
         {"label": "Cục Thống kê: số liệu thống kê hằng tháng", "url": "https://www.nso.gov.vn/"}

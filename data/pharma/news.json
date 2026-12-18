@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11",
+ "updated_at": "2026-12-18",
  "articles": [
   {
    "id": "a1",
@@ -238,6 +238,27 @@
    "title": "Pharmacy chains expand across Vietnam, intensifying battle for customers",
    "url": "https://vietnamnet.vn/en/pharmacy-chains-expand-across-vietnam-intensifying-battle-for-customers-2573708.html",
    "published_at": "2026-11-11"
+  },
+  {
+   "id": "a35",
+   "source_name": "Thị trường Tài chính Tiền tệ",
+   "title": "Gần 23 triệu người tham gia BHXH, hơn 99 triệu người tham gia BHYT",
+   "url": "https://thitruongtaichinhtiente.vn/gan-23-trieu-nguoi-tham-gia-bhxh-hon-99-trieu-nguoi-tham-gia-bhyt-87522.html",
+   "published_at": "2026-12-04"
+  },
+  {
+   "id": "a36",
+   "source_name": "VietTimes",
+   "title": "Xác định giá bán thuốc bằng phương pháp mới",
+   "url": "https://viettimes.vn/xac-dinh-gia-ban-thuoc-bang-phuong-phap-moi-post209387.html",
+   "published_at": "2026-12-09"
+  },
+  {
+   "id": "a37",
+   "source_name": "VietTimes",
+   "title": "Giá thuốc phải công khai, người dân có thể tra cứu và so sánh",
+   "url": "https://viettimes.vn/gia-thuoc-phai-cong-khai-nguoi-dan-co-the-tra-cuu-va-so-sanh-post209492.html",
+   "published_at": "2026-12-11"
   }
  ],
  "events": [
@@ -1195,6 +1216,59 @@
     "a34"
    ],
    "impact": "Biến số liên quan: tốc độ gom thị phần từ nhà thuốc độc lập và mặt bằng cạnh tranh của các chuỗi."
+  },
+  {
+   "id": "ev36",
+   "title": "11 tháng 2026: khoảng 187 triệu lượt KCB BHYT (+5,27%), chi phí khoảng 166.814 tỷ đồng",
+   "summary": "Theo Báo cáo tình hình kinh tế - xã hội tháng 11 và 11 tháng năm 2026 của Bộ Tài chính, cả nước ghi nhận khoảng 187 triệu lượt khám, chữa bệnh BHYT trong 11 tháng, tăng 5,27% so với cùng kỳ; chi phí khám, chữa bệnh BHYT đạt khoảng 166.814 tỷ đồng. Số người tham gia BHYT hơn 99 triệu người (+2,92%).",
+   "new_information": "Chi KCB BHYT 11 tháng 2026 đã xấp xỉ mức cả năm 2025 (hơn 166.000 tỷ đồng).",
+   "key_figures": [
+    "Khoảng 187 triệu lượt KCB BHYT 11 tháng, +5,27%",
+    "Chi phí KCB BHYT khoảng 166.814 tỷ đồng",
+    "Hơn 99 triệu người tham gia BHYT, +2,92%"
+   ],
+   "companies": [],
+   "segments": [
+    "Bệnh viện",
+    "Đấu thầu ETC"
+   ],
+   "category": "tender",
+   "topic_ids": [
+    "bhyt"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-04",
+   "article_ids": [
+    "a35"
+   ],
+   "impact": "Biến số liên quan: dư địa dự toán chi KCB BHYT tháng 12 và tốc độ thanh toán cho bệnh viện, nhà thầu thuốc ETC."
+  },
+  {
+   "id": "ev37",
+   "title": "Bộ Y tế: thông tư phương pháp xác định giá bán buôn thuốc phải trình trước 10/01/2027; giá dự kiến công bố trước khi bán lô đầu tiên",
+   "summary": "Họp báo Bộ Y tế 09/12/2026: luật sửa đổi (gồm Luật Dược, Luật BHYT) có hiệu lực 01/03/2027; Bộ Y tế ban hành thông tư quy định phương pháp để cơ sở sản xuất, nhập khẩu làm căn cứ xác định giá bán buôn thuốc, hạn trình trước 10/01/2027. Họp báo 11/12/2026: cơ sở sản xuất, nhập khẩu phải công bố giá bán buôn dự kiến ngay sau khi thuốc được sản xuất hoặc nhập khẩu và trước khi bán buôn lô thuốc đầu tiên; giá được công khai để người dân tra cứu, so sánh; dữ liệu liên thông với hải quan, đấu thầu và BHYT.",
+   "new_information": "Lộ trình văn bản hướng dẫn phần giá thuốc: thông tư phương pháp xác định giá bán buôn trình trước 10/01/2027.",
+   "key_figures": [
+    "Thông tư phương pháp xác định giá bán buôn: trình trước 10/01/2027",
+    "Luật sửa đổi có hiệu lực 01/03/2027",
+    "Công bố giá bán buôn dự kiến trước khi bán buôn lô thuốc đầu tiên"
+   ],
+   "companies": [],
+   "segments": [
+    "Dược phẩm",
+    "Nhà thuốc"
+   ],
+   "category": "policy",
+   "topic_ids": [
+    "pharma-law"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-11",
+   "article_ids": [
+    "a36",
+    "a37"
+   ],
+   "impact": "Biến số liên quan: chi phí tuân thủ kê khai giá và khả năng tăng giá bán buôn của nhà sản xuất, nhập khẩu (DHG, IMP, DBD, TRA)."
   }
  ],
  "topics": [
@@ -1241,8 +1315,8 @@
   {
    "id": "bhyt",
    "title": "Quỹ BHYT & chi khám chữa bệnh",
-   "background": "6 tháng 2026 chi khám chữa bệnh BHYT khoảng 84.765,8 tỷ đồng (+11,1%), bằng 54,42% dự toán; hết tháng 10 đã lên 150.600 tỷ đồng với 168,1 triệu lượt khám, dùng 96,6% dự toán và còn khoảng 5.291 tỷ đồng. Chi thuốc năm 2025 gần 56.000 tỷ đồng (29,18% tổng chi); 710 thuốc được điều chỉnh giảm giá, tiết kiệm khoảng 302,1 tỷ đồng. Bộ Y tế dự thảo thêm 84 thuốc vào danh mục BHYT, trong đó 30 thuốc ung thư được chi trả 30%–70%. Thái Nguyên hỗ trợ đồng chi trả cho hơn 1,34 triệu người từ 01/11/2026. Tháng 12/2026: chi phí thuốc chiếm 28,95% tổng chi khám chữa bệnh 10 tháng, chỉ số giá thuốc và dịch vụ y tế +1,31% so với CPI chung +4,57%; số đầu mối bán buôn giảm.",
-   "next_check": "Theo dõi: tỷ lệ sử dụng dự toán chi KCB BHYT cả năm 2026 và điều chỉnh dự toán giữa các tỉnh, việc ban hành thông tư danh mục thuốc BHYT mới, số địa phương vượt dự toán. Theo dõi thêm: tỷ trọng chi thuốc cả năm 2026 so với ngưỡng 30%. Cập nhật 11/12/2026.",
+   "background": "6 tháng 2026 chi khám chữa bệnh BHYT khoảng 84.765,8 tỷ đồng (+11,1%), bằng 54,42% dự toán; hết tháng 10 đã lên 150.600 tỷ đồng với 168,1 triệu lượt khám, dùng 96,6% dự toán và còn khoảng 5.291 tỷ đồng. Báo cáo 11 tháng của Bộ Tài chính: khoảng 187 triệu lượt (+5,27%), chi phí khoảng 166.814 tỷ đồng, xấp xỉ mức cả năm 2025. Chi thuốc năm 2025 gần 56.000 tỷ đồng (29,18% tổng chi); 710 thuốc được điều chỉnh giảm giá, tiết kiệm khoảng 302,1 tỷ đồng. Bộ Y tế dự thảo thêm 84 thuốc vào danh mục BHYT, trong đó 30 thuốc ung thư được chi trả 30%–70%. Thái Nguyên hỗ trợ đồng chi trả cho hơn 1,34 triệu người từ 01/11/2026. Tháng 12/2026: chi phí thuốc chiếm 28,95% tổng chi khám chữa bệnh 10 tháng, chỉ số giá thuốc và dịch vụ y tế +1,31% so với CPI chung +4,57%; số đầu mối bán buôn giảm.",
+   "next_check": "Theo dõi: tỷ lệ sử dụng dự toán chi KCB BHYT cả năm 2026 và điều chỉnh dự toán giữa các tỉnh, việc ban hành thông tư danh mục thuốc BHYT mới, số địa phương vượt dự toán. Theo dõi thêm: tỷ trọng chi thuốc cả năm 2026 so với ngưỡng 30%. Cập nhật 18/12/2026.",
    "related_data": [
     "Bức tranh ngành › Kênh bệnh viện & đấu thầu",
     "?sub=etc#mt2"
@@ -1251,8 +1325,8 @@
   {
    "id": "pharma-law",
    "title": "Luật Dược, đăng ký thuốc & giá thuốc",
-   "background": "Ngày 21/11/2026 Quốc hội thông qua luật sửa đổi 6 luật, trong đó Luật Dược điều chỉnh thời điểm công bố giá thuốc, bổ sung phương pháp xác định giá và cơ sở xử lý vi phạm về giá; luật có hiệu lực 01/03/2027 với 473/481 đại biểu tán thành. Thông tư 32/2026/TT-BYT về đăng ký lưu hành có hiệu lực 01/10/2026, bảo hộ dữ liệu thuốc mới 5 năm. Cục Quản lý Dược công bố danh mục thuốc tương đương sinh học đợt 4/2026 ngày 09/11; Bộ Y tế dự thảo danh mục thuốc BHYT mới thêm 84 thuốc. Đầu tháng 12/2026 có 28.994 thuốc, nguyên liệu còn hiệu lực đăng ký; ngày 07/12 ba đơn vị bị phạt tổng 380 triệu đồng vì hồ sơ đăng ký, tiêu chuẩn chất lượng và nhãn thuốc.",
-   "next_check": "Theo dõi: nghị định, thông tư hướng dẫn phần giá thuốc của Luật Dược sửa đổi trước 01/03/2027, thông tư danh mục thuốc BHYT chính thức, các đợt công bố thuốc tương đương sinh học tiếp theo. Theo dõi thêm: các đợt xử phạt, thu hồi thuốc theo hồ sơ đăng ký sau khi Thông tư 32/2026/TT-BYT có hiệu lực. Cập nhật 11/12/2026.",
+   "background": "Ngày 21/11/2026 Quốc hội thông qua luật sửa đổi 6 luật, trong đó Luật Dược điều chỉnh thời điểm công bố giá thuốc, bổ sung phương pháp xác định giá và cơ sở xử lý vi phạm về giá; luật có hiệu lực 01/03/2027 với 473/481 đại biểu tán thành. Thông tư 32/2026/TT-BYT về đăng ký lưu hành có hiệu lực 01/10/2026, bảo hộ dữ liệu thuốc mới 5 năm. Cục Quản lý Dược công bố danh mục thuốc tương đương sinh học đợt 4/2026 ngày 09/11; Bộ Y tế dự thảo danh mục thuốc BHYT mới thêm 84 thuốc. Đầu tháng 12/2026 có 28.994 thuốc, nguyên liệu còn hiệu lực đăng ký; ngày 07/12 ba đơn vị bị phạt tổng 380 triệu đồng vì hồ sơ đăng ký, tiêu chuẩn chất lượng và nhãn thuốc. Bộ Y tế (họp báo 09 và 11/12/2026): thông tư quy định phương pháp xác định giá bán buôn thuốc phải trình trước 10/01/2027; giá bán buôn dự kiến công bố trước khi bán buôn lô thuốc đầu tiên và được công khai để tra cứu.",
+   "next_check": "Theo dõi: nghị định, thông tư hướng dẫn phần giá thuốc của Luật Dược sửa đổi trước 01/03/2027, thông tư danh mục thuốc BHYT chính thức, các đợt công bố thuốc tương đương sinh học tiếp theo. Theo dõi thêm: các đợt xử phạt, thu hồi thuốc theo hồ sơ đăng ký sau khi Thông tư 32/2026/TT-BYT có hiệu lực. Cập nhật 18/12/2026.",
    "related_data": [
     "Bức tranh ngành › Chính sách",
     "?sub=policy#mt2"

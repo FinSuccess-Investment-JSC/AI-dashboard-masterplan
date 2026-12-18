@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-18",
   "about": "Tab Chính sách ngành Cảng & kho bãi (Bức tranh ngành › 06). Sửa file này rồi chạy scripts/build_port_policy.py để ghi data/port-policy.js. Mỗi số phải có nguồn mở được; đoạn trích ở data/port/evidence.json (block cg-cs-*).",
   "groups": [
     {"id": "plan", "n": 1, "label": "Quy hoạch & đầu tư cảng", "stage": "Đầu vào: công suất, vốn, nhà đầu tư", "modules": ["1.1", "1.2", "1.3"]},
@@ -43,7 +43,7 @@
     {
       "id": "1.2", "block": "cg-cs-02", "short": "Cảng trung chuyển Cần Giờ",
       "title": "Cảng trung chuyển Cần Giờ thêm bao nhiêu công suất, ai góp vốn?",
-      "insight": "Vốn 128.873 tỷ đồng, TIL (MSC) 49% – VIMC 36% – SGP 15%; công suất 4,8 triệu TEU năm 2030 lên khoảng 16,9 triệu TEU năm 2047, gấp hơn 2 lần sản lượng Cái Mép hiện nay (~7,6 triệu TEU) và nằm ngoài mục tiêu container nội địa của quy hoạch vì là hàng trung chuyển.",
+      "insight": "Vốn 128.873 tỷ đồng, TIL (MSC) 49% – VIMC 36% – SGP 15%; công suất 4,8 triệu TEU năm 2030 lên khoảng 16,9 triệu TEU năm 2047, gấp hơn 2 lần sản lượng Cái Mép hiện nay (~7,6 triệu TEU) và nằm ngoài mục tiêu container nội địa của quy hoạch vì là hàng trung chuyển. Khởi công lùi sang năm 2027 (yêu cầu cũ: tháng 10/2026); MSC đòi luồng Cái Mép – Thị Vải sâu −18,5 m (hiện −15,5 m) để tàu 24.000 TEU chạy hai chiều 24/7.",
       "status": "Issued", "badge": "Đã duyệt nhà đầu tư",
       "viz": "cangio",
       "data": {
@@ -62,6 +62,7 @@
         "milestones": [
           ["29/04/2026", "TP.HCM trao quyết định chấp thuận nhà đầu tư"],
           ["12/09/2026", "UBND TP.HCM yêu cầu khởi công trong tháng 10/2026"],
+          ["23/11/2026", "Nhà đầu tư phấn đấu khởi công trong năm 2027; đề nghị luồng Cái Mép – Thị Vải −18,5 m"],
           ["2030", "4,8 triệu TEU"],
           ["2047", "~16,9 triệu TEU · khoảng 13 bến"]
         ]
@@ -74,11 +75,12 @@
       "channels": ["Vốn đầu tư", "Sản lượng"],
       "tickers": ["SGP", "MVN", "GMD"],
       "explain": "Dự án ở cù lao Con Chó (Cần Giờ), 571 ha, cầu cảng chính khoảng 7,5 km. Nhà đầu tư dự kiến góp khoảng 5.786 tỷ đồng vốn chủ đến 2030. Công suất 2030 và 2047 là kế hoạch của dự án; sản lượng Cái Mép ~7,6 triệu TEU là ước của Tân Cảng Sài Gòn dùng để so độ lớn.",
-      "legal": [["Chấp thuận nhà đầu tư", "UBND TP.HCM, 29/04/2026"], ["Tổng vốn", "128.873 tỷ đồng (~4,99 tỷ USD)"], ["Khởi công", "TP.HCM yêu cầu trong tháng 10/2026 (kết luận họp 12/09/2026)"]],
+      "legal": [["Chấp thuận nhà đầu tư", "UBND TP.HCM, 29/04/2026"], ["Tổng vốn", "128.873 tỷ đồng (~4,99 tỷ USD)"], ["Khởi công", "Phấn đấu trong năm 2027 (TP.HCM từng yêu cầu tháng 10/2026, kết luận họp 12/09/2026)"]],
       "sources": [
         {"label": "Báo Đầu tư 13/09/2026", "url": "https://baodautu.vn/tphcm-thuc-nha-dau-tu-du-an-cang-quoc-te-can-gio-khoi-cong-trong-thang-10-d700629.html"},
         {"label": "MekongAsean – SGP góp vốn Cần Giờ", "url": "https://mekongasean.vn/cang-sai-gon-tri-nh-co-dong-phuong-an-gop-von-lam-sieu-cang-can-gio-53938.html"},
-        {"label": "Vietstock – Cái Mép, Lạch Huyện", "url": "https://vietstock.vn/2026/05/vi-sao-gemadept-chua-lo-mat-loi-the-truoc-cuoc-dua-cang-bien-o-cai-mep-va-lach-huyen-737-1438822.htm"}
+        {"label": "Vietstock – Cái Mép, Lạch Huyện", "url": "https://vietstock.vn/2026/05/vi-sao-gemadept-chua-lo-mat-loi-the-truoc-cuoc-dua-cang-bien-o-cai-mep-va-lach-huyen-737-1438822.htm"},
+        {"label": "Thanh Niên 23/11/2026", "url": "https://thanhnien.vn/kien-nghi-nang-cap-luong-cai-mep-thi-vai-de-sieu-tau-container-cap-cang-can-gio-185261123175003079.htm", "date": "2026-12-18"}
       ],
       "source_line": "Báo Đầu tư 13/09/2026 · SGP (ĐHĐCĐ) · Vietstock 05/2026"
     },
@@ -114,11 +116,12 @@
       "channels": ["Vốn đầu tư", "Thủ tục"],
       "tickers": ["GMD", "PHP", "SGP", "HAH"],
       "explain": "Dự án hợp nhất Bộ luật Hàng hải 2015 (341 điều) và Luật Giao thông đường thủy nội địa (111 điều). Bản Ủy ban Thường vụ Quốc hội xem tháng 8/2026 có 19 chương, 156 điều; bản Chính phủ trình 11/11/2026 có 21 chương, 318 điều. Điểm liên quan cảng: cơ chế chọn nhà đầu tư chiến lược cho bến cảng lớn; tầm nhìn quy hoạch 100 năm cho hạ tầng hàng hải, đường thủy nội địa, cảng cạn; doanh nghiệp khai thác tuyến container cố định ra nước ngoài phải đăng ký tuyến.",
-      "legal": [["Cơ quan soạn thảo", "Bộ Xây dựng"], ["Trình Quốc hội", "11/11/2026, kỳ họp thứ Hai, Quốc hội khóa XVI"], ["Dự kiến thông qua", "Kỳ họp thứ Ba, tháng 5/2027"]],
+      "legal": [["Cơ quan soạn thảo", "Bộ Xây dựng"], ["Trình Quốc hội", "11/11/2026, kỳ họp thứ Hai, Quốc hội khóa XVI"], ["Dự kiến thông qua", "Kỳ họp thứ Ba, tháng 5/2027 (Nghị quyết Kỳ họp thứ 2 thông qua 21/11/2026 đã chốt)"]],
       "sources": [
         {"label": "Báo Lào Cai 11/11/2026", "url": "https://baolaocai.vn/quoc-hoi-xem-xet-du-an-bo-luat-hang-hai-va-duong-thuy-viet-nam-sua-doi-post914192.html"},
         {"label": "Thanh tra 27/08/2026", "url": "https://thanhtra.com.vn/doi-noi-52FA82FBF/hop-nhat-2-luat-kho-thuong-vu-quoc-hoi-yeu-cau-khong-de-tao-khoang-trong-phap-ly-90d442baf.html"},
-        {"label": "Cục Hàng hải và Đường thủy 24/12/2025", "url": "https://vmrcc.gov.vn/tin-tuc/cuc-hang-hai-va-duong-thuy-viet-nam-to-chuc-hoi-nghi-tong-ket-cong-tac-nam-2025-va-trien-khai-ke-hoach-nam-2026-1907.html"}
+        {"label": "Cục Hàng hải và Đường thủy 24/12/2025", "url": "https://vmrcc.gov.vn/tin-tuc/cuc-hang-hai-va-duong-thuy-viet-nam-to-chuc-hoi-nghi-tong-ket-cong-tac-nam-2025-va-trien-khai-ke-hoach-nam-2026-1907.html"},
+        {"label": "Nghị quyết Kỳ họp thứ 2 (LSVN 08/12/2026)", "url": "https://lsvn.vn/nghi-quyet-ky-hop-thu-2-quoc-hoi-khoa-xvi-a183519.html", "date": "2026-12-18"}
       ],
       "source_line": "Báo Lào Cai 11/11/2026 · Thanh tra 27/08/2026 · Cục Hàng hải và Đường thủy"
     },

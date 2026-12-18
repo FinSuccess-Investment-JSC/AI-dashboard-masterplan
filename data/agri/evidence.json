@@ -925,33 +925,113 @@
   "note": "HTTP 403 khi mở ngày 30/11/2026; số lấy từ bộ dữ liệu nền."
  },
  {
-  "block": "nn-24",
-  "claim": "NSO 11T/2026: lúa mùa đã thu hoạch đến 20/11 (nghìn ha)",
-  "value": "1354,9",
+  "block": "nn-season",
+  "claim": "Lúa vụ mùa 2026 đến 20/11/2026",
+  "value": "1442.9 / 1354.9 / 93.9%",
   "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
   "opened_at": "2026-12-18",
-  "quote": "Tính đến ngày 20/11/2026, cả nước thu hoạch được 1.354,9 nghìn ha lúa mùa, chiếm 93,9% diện tích gieo cấy và bằng 97,0% cùng kỳ năm trước",
+  "quote": "Vụ mùa năm 2026 cả nước gieo cấy được 1.442,9 nghìn ha, giảm 45,2 nghìn ha so với vụ mùa năm trước. ... Tính đến ngày 20/11/2026, cả nước thu hoạch được 1.354,9 nghìn ha lúa mùa, chiếm 93,9% diện tích gieo cấy và bằng 97,0% cùng kỳ năm trước ... năng suất ước đạt 53,8 tạ/ha, tăng 1,8 tạ/ha so với vụ mùa năm trước; sản lượng lúa đạt hơn 7,7 triệu tấn",
   "status": "match",
-  "note": "Ngày đăng trên trang: 03/12/2026."
+  "note": "Báo cáo KTXH tháng 11/2026, ngày đăng 03/12/2026"
  },
  {
-  "block": "nn-62",
-  "claim": "NSO 11T/2026: gỗ khai thác (nghìn m³)",
-  "value": "24.414,6",
+  "block": "nn-season",
+  "claim": "Lúa thu đông xuống giống đến 20/11/2026",
+  "value": "709.2",
   "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
   "opened_at": "2026-12-18",
-  "quote": "sản lượng gỗ khai thác đạt 24.414,6 nghìn m 3 , tăng 6,0%",
+  "quote": "Tính đến ngày 20/11/2026, các địa phương xuống giống được 709,2 nghìn ha lúa thu đông, giảm 55,1 nghìn ha so với cùng kỳ năm trước.",
   "status": "match",
-  "note": "Ngày đăng trên trang: 03/12/2026."
+  "note": ""
  },
  {
-  "block": "nn-62",
-  "claim": "NSO 11T/2026: sản lượng thủy sản (nghìn tấn)",
-  "value": "9.725,9",
+  "block": "nn-prod",
+  "claim": "Rừng trồng mới, gỗ khai thác 11T/2026",
+  "value": "280.3 / 24414.6",
   "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
   "opened_at": "2026-12-18",
-  "quote": "Tính chung mười một tháng năm 2026, sản lượng thủy sản ước đạt 9.725,9 nghìn tấn, tăng 4,0% so với cùng kỳ năm trước",
+  "quote": "Tính chung mười một tháng năm 2026, diện tích rừng trồng mới của cả nước ước đạt 280,3 nghìn ha, giảm 1,9% ... sản lượng gỗ khai thác đạt 24.414,6 nghìn m3, tăng 6,0%",
   "status": "match",
-  "note": "Ngày đăng trên trang: 03/12/2026."
+  "note": ""
+ },
+ {
+  "block": "nn-fish",
+  "claim": "Sản lượng thủy sản 11T/2026",
+  "value": "9725.9 / 6105.6 / 3620.3; T11 875.4",
+  "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+  "opened_at": "2026-12-18",
+  "quote": "Sản lượng thủy sản tháng Mười Một ước đạt 875,4 nghìn tấn, tăng 4,7% ... mười một tháng năm 2026, sản lượng thủy sản ước đạt 9.725,9 nghìn tấn, tăng 4,0% ... nuôi trồng đạt 6.105,6 nghìn tấn, tăng 5,9%; ... khai thác đạt 3.620,3 nghìn tấn, tăng 1,0%.",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-x-total",
+  "claim": "Xuất khẩu NLTS 11T/2026",
+  "value": "70.1",
+  "url": "https://thoibaotaichinhvietnam.vn/xuat-khau-nong-lam-thuy-san-lap-ky-luc-70-1-ty-usd-sau-11-thang-207852.html",
+  "opened_at": "2026-12-18",
+  "quote": "Lũy kế 11 tháng, tổng kim ngạch xuất khẩu toàn ngành đạt khoảng 70,1 tỷ USD, tăng 9,5% so với cùng kỳ năm 2025.",
+  "status": "match",
+  "note": "Thời báo Tài chính VN 02/12/2026 dẫn Bộ NN&MT; khớp (119,03 + 21,17)/2 của Báo Chính phủ"
+ },
+ {
+  "block": "nn-x-total",
+  "claim": "Thặng dư thương mại NLTS 11T/2026",
+  "value": "21.17",
+  "url": "https://baochinhphu.vn/xuat-khau-nong-lam-thuy-san-tang-truong-an-tuong-dat-hon-70-ty-usd-102261204083258023.htm",
+  "opened_at": "2026-12-18",
+  "quote": "tổng kim ngạch xuất nhập khẩu nông lâm thủy sản 11 tháng năm 2026 đạt khoảng 119,03 tỷ USD. Xuất siêu đạt khoảng 21,17 tỷ USD.",
+  "status": "match",
+  "note": "Báo Chính phủ 04/12/2026; nguồn không ghi % so cùng kỳ"
+ },
+ {
+  "block": "nn-x-total",
+  "claim": "Xuất khẩu theo nhóm 11T/2026",
+  "value": "36.31 / 18.07 / 11.46 / 0.7298",
+  "url": "https://baochinhphu.vn/xuat-khau-nong-lam-thuy-san-tang-truong-an-tuong-dat-hon-70-ty-usd-102261204083258023.htm",
+  "opened_at": "2026-12-18",
+  "quote": "xuất khẩu nông sản đạt 36,31 tỷ USD, tăng 5,9%; lâm sản đạt 18,07 tỷ USD, tăng 8,7%; thủy sản đạt 11,46 tỷ USD, tăng 11%. Đáng chú ý, sản phẩm chăn nuôi đạt 729,8 triệu USD, tăng 27,1%",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-x-fruit",
+  "claim": "Rau quả 11T/2026",
+  "value": "9.32; TQ 65.4%",
+  "url": "https://baochinhphu.vn/xuat-khau-nong-lam-thuy-san-tang-truong-an-tuong-dat-hon-70-ty-usd-102261204083258023.htm",
+  "opened_at": "2026-12-18",
+  "quote": "rau quả tiếp tục là điểm sáng. Kim ngạch xuất khẩu 11 tháng đạt 9,32 tỷ USD, tăng 20% so với cùng kỳ. Trung Quốc chiếm 65,4% thị phần",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-x-coffee",
+  "claim": "Cà phê 11T/2026",
+  "value": "7.54 / 1.7 triệu tấn / 4524",
+  "url": "https://baochinhphu.vn/xuat-khau-nong-lam-thuy-san-tang-truong-an-tuong-dat-hon-70-ty-usd-102261204083258023.htm",
+  "opened_at": "2026-12-18",
+  "quote": "Xuất khẩu cà phê đạt 1,7 triệu tấn, tăng 18,3% về lượng nhưng kim ngạch giảm 5,4%, còn 7,54 tỷ USD do giá xuất khẩu bình quân giảm 20,1%.",
+  "status": "match",
+  "note": "Đơn giá 4.524 USD/tấn theo Thời báo Tài chính VN 02/12/2026"
+ },
+ {
+  "block": "nn-x-rice",
+  "claim": "Gạo 11T/2026",
+  "value": "3.68 / 7.6 triệu tấn / 486.1",
+  "url": "https://baochinhphu.vn/xuat-khau-nong-lam-thuy-san-tang-truong-an-tuong-dat-hon-70-ty-usd-102261204083258023.htm",
+  "opened_at": "2026-12-18",
+  "quote": "xuất khẩu gạo đạt 7,6 triệu tấn, tăng 0,4% về lượng nhưng giá trị giảm 4,6%, còn 3,68 tỷ USD.",
+  "status": "match",
+  "note": "Đơn giá 486,1 USD/tấn (−4,9%) theo Thời báo Tài chính VN 02/12/2026"
+ },
+ {
+  "block": "nn-x-total",
+  "claim": "Hồ tiêu, điều, cao su 11T/2026",
+  "value": "1.71 / 4.77 / 2.91",
+  "url": "https://baochinhphu.vn/xuat-khau-nong-lam-thuy-san-tang-truong-an-tuong-dat-hon-70-ty-usd-102261204083258023.htm",
+  "opened_at": "2026-12-18",
+  "quote": "Xuất khẩu hạt tiêu đạt 1,71 tỷ USD, tăng 12,9% ... Xuất khẩu cao su đạt 1,4 triệu tấn, giảm 16,9% về lượng, trong khi kim ngạch chỉ giảm 0,4%, đạt 2,91 tỷ USD ... Với hạt điều, lượng xuất khẩu giảm 4,1% nhưng giá trị tăng nhẹ 0,2%, đạt 4,77 tỷ USD.",
+  "status": "match",
+  "note": ""
  }
 ]

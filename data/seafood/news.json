@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11",
+ "updated_at": "2026-12-18",
  "note": "Nguồn tin chung cho Cá tra (Ca-tra/) và Tôm (Tom/). Chủ đề có lines (pang | shrimp): mỗi trang chỉ hiện chủ đề của ngành mình và sự kiện gắn với các chủ đề đó.",
  "articles": [
   {
@@ -253,6 +253,20 @@
    "title": "Mỹ đề xuất mức thuế tối đa 35% với hàng Việt: Bộ Công thương lên tiếng",
    "url": "https://vcci.com.vn/tin-tuc/my-de-xuat-muc-thue-toi-da-35-voi-hang-viet-bo-cong-thuong-len-tieng",
    "published_at": "2026-11-27"
+  },
+  {
+   "id": "a37",
+   "source_name": "VASEP",
+   "title": "Xuất khẩu cá tra đạt 2,2 tỷ USD, hướng tới nâng cao giá trị sản phẩm",
+   "url": "https://vasep.com.vn/san-pham-xuat-khau/ca-tra/xuat-nhap-khau/xuat-khau-ca-tra-dat-2-2-ty-usd-huong-toi-nang-cao-gia-tri-san-pham-40036.html",
+   "published_at": "2026-12-15"
+  },
+  {
+   "id": "a38",
+   "source_name": "VASEP",
+   "title": "Xuất khẩu tôm Việt Nam 11 tháng đạt 4,6 tỷ USD và thách thức từ các thị trường lớn",
+   "url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-viet-nam-11-thang-dat-4-6-ty-usd-va-thach-thuc-tu-cac-thi-truong-lon-40014.html",
+   "published_at": "2026-12-17"
   }
  ],
  "events": [
@@ -1241,6 +1255,57 @@
     "a35"
    ],
    "impact": "Biến số liên quan: biên gộp quý IV/2026 của các doanh nghiệp cá tra."
+  },
+  {
+   "id": "ev38",
+   "title": "Cá tra 11T/2026 đạt 2,2 tỷ USD (+10%); Mỹ tăng lại 33% trong tháng 11",
+   "summary": "Xuất khẩu cá tra 11 tháng đạt 2,2 tỷ USD (+10%), riêng tháng 11 đạt 221 triệu USD (+13%, giảm 5% so với tháng 10). Trung Quốc 601 triệu USD (+20%, 28% tổng), Mỹ 277 triệu USD (−10%), Brazil 190 triệu USD (+22%). Tháng 11, sang Trung Quốc tăng lại 2% sau khi giảm 9% trong tháng 10; sang Mỹ đạt 27 triệu USD, tăng 33% sau sáu tháng giảm liên tiếp (5–10).",
+   "new_information": "Tháng 11 là tháng đầu tiên Mỹ tăng lại so với cùng kỳ kể từ tháng 4; Trung Quốc chỉ còn +2%.",
+   "key_figures": [
+    "11T/2026: 2,2 tỷ USD (+10%)",
+    "Tháng 11: 221 triệu USD (+13%)",
+    "Trung Quốc 601 triệu USD (+20%); Mỹ 277 triệu USD (−10%); Brazil 190 triệu USD (+22%)",
+    "Mỹ tháng 11: 27 triệu USD (+33%)"
+   ],
+   "companies": [],
+   "segments": [
+    "Cá tra"
+   ],
+   "category": "export",
+   "topic_ids": [
+    "china_shift_pang",
+    "outlook"
+   ],
+   "importance": 3,
+   "event_date": "2026-12-15",
+   "article_ids": [
+    "a37"
+   ],
+   "impact": "Biến số liên quan: tỷ trọng Trung Quốc so với Mỹ trong xuất khẩu cá tra; điều kiện đóng chủ đề (Mỹ tăng lại hai tháng liền)."
+  },
+  {
+   "id": "ev39",
+   "title": "Tôm 11T/2026 đạt 4,6 tỷ USD (+8,1%); Mỹ và Hàn Quốc khó khăn",
+   "summary": "Xuất khẩu tôm 11 tháng đạt 4,6 tỷ USD, tăng 8,1% so với cùng kỳ, hướng tới mốc 5 tỷ USD cả năm. Trung Quốc và Hồng Kông tiếp tục là động lực chính, Nhật Bản tích cực; xuất khẩu sang Mỹ và Hàn Quốc gặp khó khăn về cạnh tranh và thuế quan.",
+   "new_information": "Tăng trưởng lũy kế tiếp tục thu hẹp: +11% sau 9 tháng, +8,8% sau 10 tháng, +8,1% sau 11 tháng.",
+   "key_figures": [
+    "11T/2026: 4,6 tỷ USD (+8,1%)"
+   ],
+   "companies": [],
+   "segments": [
+    "Tôm"
+   ],
+   "category": "export",
+   "topic_ids": [
+    "china_shift_shrimp",
+    "outlook"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-17",
+   "article_ids": [
+    "a38"
+   ],
+   "impact": "Biến số liên quan: tốc độ tăng xuất khẩu tôm, tỷ trọng Mỹ của FMC, MPC."
   }
  ],
  "topics": [
@@ -1251,9 +1316,9 @@
    ],
    "title": "Trung Quốc thay Mỹ",
    "analyzed": "2026-11-28",
-   "background": "Cá tra 10T/2026 đạt 1,98 tỷ USD (+11%). 9 tháng sang Trung Quốc tăng 28%, trong khi sang Mỹ quý III giảm tới 30%. Toàn ngành thủy sản 10 tháng: Trung Quốc – Hồng Kông 2,62 tỷ USD (+30,3%), Mỹ 1,63 tỷ USD (−1,2%). Riêng tháng 10, doanh thu Mỹ của Vĩnh Hoàn tăng lại 16% và giá xuất sang Mỹ đầu tháng 11 lên 3,98 USD/kg.",
+   "background": "Cá tra 10T/2026 đạt 1,98 tỷ USD (+11%). 9 tháng sang Trung Quốc tăng 28%, trong khi sang Mỹ quý III giảm tới 30%. Toàn ngành thủy sản 10 tháng: Trung Quốc – Hồng Kông 2,62 tỷ USD (+30,3%), Mỹ 1,63 tỷ USD (−1,2%). Riêng tháng 10, doanh thu Mỹ của Vĩnh Hoàn tăng lại 16% và giá xuất sang Mỹ đầu tháng 11 lên 3,98 USD/kg. Cập nhật 18/12: cá tra 11T đạt 2,2 tỷ USD (+10%); Trung Quốc 601 triệu USD (+20%), Mỹ 277 triệu USD (−10%); riêng tháng 11 Mỹ tăng lại 33%, Trung Quốc +2% (VASEP 15/12).",
    "impact": "Kim ngạch xuất khẩu theo thị trường, tỷ trọng Trung Quốc so với Mỹ · ▲ VHC · ANV",
-   "next_check": "Theo dõi số VASEP 11T/2026 (đầu tháng 12): tỷ trọng Trung Quốc so với Mỹ trong xuất khẩu cá tra và giá xuất sang Mỹ. Đóng chủ đề khi Mỹ tăng lại hai tháng liền hoặc Trung Quốc chững lại.",
+   "next_check": "Số cá tra tháng 12 và cả năm 2026 (VASEP, giữa tháng 1/2027): Mỹ có tăng lại tháng thứ hai liền không (điều kiện đóng chủ đề), Trung Quốc có chững tiếp không.",
    "related_data": [
     [
      "Thị trường theo tháng",
@@ -1276,9 +1341,9 @@
    ],
    "title": "Trung Quốc thay Mỹ",
    "analyzed": "2026-11-28",
-   "background": "Tôm 9T/2026 sang Trung Quốc gần 1,23 tỷ USD (+37%), chiếm 32,8% tổng; sang Mỹ khoảng 498,4 triệu USD (−14,8%), riêng tháng 9 giảm 31,6%. Toàn ngành thủy sản 10 tháng: Trung Quốc – Hồng Kông 2,62 tỷ USD (+30,3%), Mỹ −1,2%. Ecuador cũng tăng mạnh vào Trung Quốc (+27% về lượng 9 tháng).",
+   "background": "Tôm 9T/2026 sang Trung Quốc gần 1,23 tỷ USD (+37%), chiếm 32,8% tổng; sang Mỹ khoảng 498,4 triệu USD (−14,8%), riêng tháng 9 giảm 31,6%. Toàn ngành thủy sản 10 tháng: Trung Quốc – Hồng Kông 2,62 tỷ USD (+30,3%), Mỹ −1,2%. Ecuador cũng tăng mạnh vào Trung Quốc (+27% về lượng 9 tháng). Cập nhật 18/12: tôm 11T đạt 4,6 tỷ USD (+8,1%), Trung Quốc – Hồng Kông vẫn là động lực, Mỹ và Hàn Quốc khó khăn (VASEP 17/12).",
    "impact": "Kim ngạch xuất khẩu theo thị trường, tỷ trọng Trung Quốc so với Mỹ · ▲ MPC · FMC",
-   "next_check": "Theo dõi số VASEP 11T/2026 và nhập khẩu tôm của Trung Quốc, Mỹ; đóng chủ đề khi xuất khẩu tôm sang Mỹ tăng lại hai tháng liền.",
+   "next_check": "Số tôm tháng 12 và cả năm 2026 (VASEP, đầu–giữa tháng 1/2027) theo thị trường và nhập khẩu tôm của Mỹ tháng 10–11 (NOAA); đóng chủ đề khi xuất khẩu tôm sang Mỹ tăng lại hai tháng liền.",
    "related_data": [
     [
      "Thị trường theo tháng",

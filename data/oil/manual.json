@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-18",
  "note": "",
  "how": "Sửa file này rồi chạy python scripts/build_oil_manual.py (DASHBOARD_WORKFLOW §44).",
  "rows": [
@@ -90,15 +90,17 @@
   {
    "ticker": "BSR",
    "item": "util",
-   "period": null,
-   "value": null,
+   "period": "9T/2026",
+   "value": 123,
    "unit": "%",
-   "extra": {},
-   "url": "https://vcci.com.vn/news/bsr-cung-co-noi-luc-mo-rong-khong-gian-tang-truong",
-   "opened_at": "2026-11-28",
-   "quote": null,
-   "status": "not_found",
-   "note": "Bài không nêu công suất vận hành %"
+   "extra": {
+    "qualifier": "~"
+   },
+   "url": "https://daibieunhandan.vn/bsr-giu-vung-nhip-van-hanh-an-toan-hieu-qua-va-hat-nhan-tien-phong-ve-loc-hoa-dau-10442026.html",
+   "opened_at": "2026-12-18",
+   "quote": "Trong 9 tháng đầu năm 2026, Nhà máy duy trì công suất vận hành bình quân đạt khoảng 123% công suất thiết kế",
+   "status": "match",
+   "note": "Đại biểu Nhân dân 04/11/2026; công suất vận hành bình quân so với công suất thiết kế Nhà máy lọc dầu Dung Quất"
   },
   {
    "ticker": "PLX",
@@ -402,7 +404,7 @@
    "opened_at": "2026-11-28",
    "quote": null,
    "status": "not_found",
-   "note": "Search snippet showed ~123% for 9T/2026 but opened pages (giaoduc, thuonghieucongluan, vcci) did not contain the figure; only 'vận hành tối ưu ở mức công suất khả dụng'."
+   "note": "Search snippet showed ~123% for 9T/2026 but opened pages (giaoduc, thuonghieucongluan, vcci) did not contain the figure; only 'vận hành tối ưu ở mức công suất khả dụng'. | 18/12/2026: đã có nguồn mở được, xem dòng util 9T/2026 (Đại biểu Nhân dân 04/11/2026)."
   },
   {
    "ticker": "GAS",

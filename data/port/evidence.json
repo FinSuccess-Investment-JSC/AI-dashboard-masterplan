@@ -1403,5 +1403,93 @@
   "status": "match",
   "correct_value": "",
   "note": "Bài đăng 15/12/2026; chủ trương đầu tư TP.HCM giữa 11/2026. Bài cũng ghi Cái Mép Hạ (Geleximco/ITC/SCIC) vốn ~50.820 tỷ, Q4/2028, 2 triệu TEU/năm — khác bảng (50.200 tỷ, ~11 triệu TEU), chưa sửa vì chưa mở nguồn gốc"
+ },
+ {
+  "block": "cg-12",
+  "claim": "Toàn quốc 11T/2026 hàng qua cảng (ước)",
+  "value": ">1,14 tỷ tấn (+15%); 34,03 triệu TEU (+8%)",
+  "url": "https://baoxaydung.vn/hang-qua-cang-vuot-114-ty-tan-tang-truong-hai-con-so-192261126221424241.htm",
+  "opened_at": "2026-12-18",
+  "quote": "trong 11 tháng đầu năm 2026 ước đạt hơn 1,14 tỷ tấn, tăng 15% so với cùng kỳ năm 2025. Trong đó, hàng hóa container thông qua cảng ước đạt 34,03 triệu TEU, tăng 8%",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bài 27/11/2026, số ước trước khi hết tháng; gồm cảng thủy nội địa. vimawa.gov.vn/vi/thong-ke mới có biểu tới tháng 9/2026."
+ },
+ {
+  "block": "cg-12",
+  "claim": "Khu vực cảng biển Hải Phòng 9T/2026 (Cảng vụ)",
+  "value": "90 triệu tấn, 74% KH, +6,7%",
+  "url": "https://baohaiphong.vn/cang-bien-hai-phong-but-pha-558025.html",
+  "opened_at": "2026-12-18",
+  "quote": "sản lượng hàng hóa thông qua khu vực cảng biển Hải Phòng đạt 90 triệu tấn, tương đương 74% kế hoạch năm và tăng 6,7% so với cùng kỳ năm 2025",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bài 09/11/2026; phạm vi Cảng vụ, khác số 8T 134,34 triệu tấn (toàn thành phố, Bnews)."
+ },
+ {
+  "block": "cg-12",
+  "claim": "Lạch Huyện 01/01–11/12/2026",
+  "value": ">24,2 triệu tấn; >3,4 triệu TEU (+47%)",
+  "url": "https://baoxaydung.vn/cang-bien-lach-huyen-tang-truong-47-don-lan-song-dau-tu-hang-chuc-nghin-ty-dong-192261215142419684.htm",
+  "opened_at": "2026-12-18",
+  "quote": "tính đến ngày 11/12, tổng sản lượng hàng hóa thông qua khu vực Lạch Huyện đạt hơn 24,2 triệu tấn ... sản lượng hàng hóa tính theo TEU đạt hơn 3,4 triệu TEU, tăng tới 47% so với cùng kỳ năm trước",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bài 15/12/2026."
+ },
+ {
+  "block": "cg-04",
+  "claim": "Drewry WCI 17/12/2026",
+  "value": "4.609 USD/FEU (+6%); Rotterdam 4.869, Genoa 6.670, LA 6.316, NY 7.660",
+  "url": "https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry",
+  "opened_at": "2026-12-18",
+  "quote": "rose 6% to $4,609 per 40ft container this week ... spot rates from Shanghai to Rotterdam and Shanghai to Genoa increased 15% to $4,869 and $6,670 per 40ft container, respectively",
+  "status": "match",
+  "correct_value": "",
+  "note": "Trang mở bằng curl từ máy VN 18/12/2026. fetch_drewry_wci.py bỏ sót câu gộp Rotterdam/Genoa; đã thêm tay vào data/raw/public/drewry-wci-weekly.json."
+ },
+ {
+  "block": "cg-cs-02",
+  "claim": "Cần Giờ: mốc khởi công",
+  "value": "Phấn đấu khởi công trong năm 2027",
+  "url": "https://thanhnien.vn/kien-nghi-nang-cap-luong-cai-mep-thi-vai-de-sieu-tau-container-cap-cang-can-gio-185261123175003079.htm",
+  "opened_at": "2026-12-18",
+  "quote": "Hiện liên danh nhà đầu tư đang tập trung chuẩn bị các thủ tục để phấn đấu khởi công dự án trong năm 2027.",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bài 23/11/2026."
+ },
+ {
+  "block": "cg-62",
+  "claim": "Lạch Huyện bến 9–12 khởi công",
+  "value": "23/11/2026; CTCP Đầu tư Cảng Lạch Huyện (Xuân Cầu – PSA); 24.845 tỷ đồng; 4,5 triệu TEU/năm",
+  "url": "https://lsvn.vn/thu-tuong-le-minh-hung-du-le-khoi-cong-2-du-an-hon-26-400-ti-dong-tai-hai-phong-a183062.html",
+  "opened_at": "2026-12-18",
+  "quote": "Chiều 23/11 ... Lễ khởi công Dự án đầu tư xây dựng bến cảng số 9, 10, 11 và 12 ... tổng vốn 24.845 tỉ đồng ... công suất thiết kế 4,5 triệu TEU/năm",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bài 25/11/2026. Sửa data/port/corridors/haiphong.json (lh_9_10 → construction)."
+ },
+ {
+  "block": "cg-77",
+  "claim": "HARPEX 11/12/2026 và giá thuê 1.700/2.500 TEU",
+  "value": "2.589 điểm; 36.000 và 47.000 USD/ngày",
+  "url": "https://www.harperpetersen.com/harpex/",
+  "opened_at": "2026-12-18",
+  "quote": "11-Dec-2026 2,589 10,000 18,500 36,000 40,500 47,000 49,000 52,000 61,000 76,000 83,000",
+  "status": "match",
+  "correct_value": "",
+  "note": ""
+ },
+ {
+  "block": "cg-77",
+  "claim": "New ConTex 17/12/2026",
+  "value": "1.714 điểm; 1.800 TEU 6 tháng 39.621; 2.500 TEU 12 tháng 41.202 USD/ngày",
+  "url": "https://www.vhbs.de/index.php?id=28&L=1",
+  "opened_at": "2026-12-18",
+  "quote": "17.12.2026 18.686 39.621 41.202 44.014 48.490 60.490 1714",
+  "status": "match",
+  "correct_value": "",
+  "note": ""
  }
 ]

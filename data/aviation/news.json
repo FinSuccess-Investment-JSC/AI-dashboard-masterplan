@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11",
+ "updated_at": "2026-12-18",
  "articles": [
   {
    "id": "a1",
@@ -231,6 +231,55 @@
    "title": "Cùng Vietjet du xuân, đón Tết muôn phương với ưu đãi giá vé chỉ từ 0 đồng",
    "url": "https://giaoduc.net.vn/cung-vietjet-du-xuan-don-tet-muon-phuong-voi-uu-dai-gia-ve-chi-tu-0-dong-post264455.gd",
    "published_at": "2026-12-02"
+  },
+  {
+   "id": "a36",
+   "source_name": "Cục Hàng không Việt Nam",
+   "title": "Hàng không tăng hơn 41.000 chuyến bay, bổ sung gần 5.000 chuyến bay đêm dịp Tết",
+   "url": "https://caa.gov.vn/hoat-dong-nganh/hang-khong-tang-hon-41000-chuyen-bay-bo-sung-gan-5000-chuyen-bay-dem-dip-tet-20261204145442226.htm",
+   "published_at": "2026-12-04"
+  },
+  {
+   "id": "a37",
+   "source_name": "Báo Xây dựng",
+   "title": "Cú bắt tay chiến lược của hai ông lớn hàng không: Tối ưu đường bay, giảm nhiên liệu",
+   "url": "https://baoxaydung.vn/cu-bat-tay-chien-luoc-cua-hai-ong-lon-hang-khong-toi-uu-duong-bay-giam-nhien-lieu-192261215152647025.htm",
+   "published_at": "2026-12-15"
+  },
+  {
+   "id": "a38",
+   "source_name": "Thanh Niên",
+   "title": "Kinh tế tầm cao trước cơ hội bứt tốc",
+   "url": "https://thanhnien.vn/kinh-te-tam-cao-truoc-co-hoi-but-toc-185261213215531556.htm",
+   "published_at": "2026-12-14"
+  },
+  {
+   "id": "a39",
+   "source_name": "Vietnam Airlines (VNA Spirit)",
+   "title": "Chào cờ tháng 12/2026: Tăng tốc về đích, tạo thế chủ động cho năm 2027",
+   "url": "https://spirit.vietnamairlines.com/bay-cao-khat-vong-cong-hien/chuyen-dong-24-7/chao-co-thang-12-2026-tang-toc-ve-dich-tao-the-chu-dong-cho-nam-2027.html",
+   "published_at": "2026-12-07"
+  },
+  {
+   "id": "a40",
+   "source_name": "Cục Hàng không Việt Nam",
+   "title": "Công bố điều chỉnh tham số điều phối slot Cảng HKQT Nội Bài giai đoạn cao điểm Tết Nguyên đán năm 2027",
+   "url": "https://caa.gov.vn/hoat-dong-nganh/cong-bo-dieu-chinh-tham-so-dieu-phoi-slot-cang-hkqt-noi-bai-giai-doan-cao-diem-tet-nguyen-dan-nam-2027-20261216153349080.htm",
+   "published_at": "2026-12-16"
+  },
+  {
+   "id": "a41",
+   "source_name": "Cục Hàng không Việt Nam",
+   "title": "Bộ Chính trị đồng ý chủ trương thành lập Khu kinh tế đặc biệt Long Thành",
+   "url": "https://caa.gov.vn/hoat-dong-nganh/bo-chinh-tri-dong-y-chu-truong-thanh-lap-khu-kinh-te-dac-biet-long-thanh-20261209075726588.htm",
+   "published_at": "2026-12-09"
+  },
+  {
+   "id": "a42",
+   "source_name": "Cục Hàng không Việt Nam",
+   "title": "Sun PhuQuoc Airways lên kế hoạch tăng gần gấp đôi số tàu bay trong năm 2027",
+   "url": "https://caa.gov.vn/theo-canh-bay/sun-phuquoc-airways-len-ke-hoach-tang-gan-gap-doi-so-tau-bay-trong-nam-2027-20261216090601301.htm",
+   "published_at": "2026-12-17"
   }
  ],
  "events": [
@@ -1078,6 +1127,160 @@
     "a35"
    ],
    "impact": "Biến số liên quan: hệ số sử dụng ghế chiều thấp điểm và doanh thu phụ trợ của VJC."
+  },
+  {
+   "id": "ev30",
+   "title": "Tết Đinh Mùi 2027: hãng Việt dự kiến hơn 41.000 chuyến (+21%), Tân Sơn Nhất thiếu hơn 1.744 slot",
+   "summary": "Cục HK (04/12/2026): giai đoạn cao điểm 21/1–20/2/2027 các hãng Việt dự kiến khai thác hơn 41.000 chuyến, tăng 21% so thực tế Tết Bính Ngọ 2026; nội địa hơn 29.000 chuyến (+19%), quốc tế gần 12.000 chuyến (+24%). Tải cung ứng gần 9 triệu ghế (+21%), gần 4.900 chuyến bay đêm (11,8% tổng chuyến). Nội địa: Vietnam Airlines 12.600 chuyến (42,6%), Vietjet hơn 11.000 chuyến (37,5%). Tại Tân Sơn Nhất, Vietnam Airlines và VASCO còn thiếu hơn 1.744 slot (khoảng 56 chuyến/ngày).",
+   "new_information": "Nguồn cung ghế Tết 2027 tăng 21%, nhanh hơn số chỗ hai hãng mở bán từ tháng 9 (+11% và +6%); nút thắt là slot Tân Sơn Nhất.",
+   "key_figures": [
+    "Hơn 41.000 chuyến, +21%",
+    "Gần 9 triệu ghế, +21%",
+    "Nội địa: VNA 42,6%, Vietjet 37,5% số chuyến",
+    "Tân Sơn Nhất thiếu hơn 1.744 slot"
+   ],
+   "companies": [
+    "HVN",
+    "VJC",
+    "ACV"
+   ],
+   "segments": [
+    "Nội địa",
+    "Quốc tế",
+    "Hãng bay"
+   ],
+   "category": "traffic",
+   "topic_ids": [
+    "tet"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-04",
+   "article_ids": [
+    "a36"
+   ],
+   "impact": "Biến số liên quan: sản lượng khách quý 1/2027 của HVN, VJC và lượt khách qua cảng ACV."
+  },
+  {
+   "id": "ev31",
+   "title": "Nội Bài nâng tham số slot đêm từ 37 lên 40 chuyến/giờ dịp Tết 2027",
+   "summary": "Cục HK (16/12/2026) điều chỉnh tham số điều phối slot Nội Bài lần 2: khung 00h00–05h55 tăng từ 37 lên 40 chuyến/giờ, khung 06h00–23h55 là 46 chuyến/giờ; nhà ga nội địa đi 19 chuyến/giờ, quốc tế đi và đến mỗi chiều 15 chuyến/giờ. Áp dụng 07h00 ngày 29/01/2027 đến 23h55 ngày 15/02/2027.",
+   "new_information": "Cục HK mở thêm năng lực ban đêm ở Nội Bài để hấp thụ kế hoạch tăng chuyến Tết.",
+   "key_figures": [
+    "Khung 00h00–05h55: 37 → 40 chuyến/giờ",
+    "Khung 06h00–23h55: 46 chuyến/giờ",
+    "Áp dụng 29/01–15/02/2027"
+   ],
+   "companies": [
+    "ACV",
+    "HVN",
+    "VJC"
+   ],
+   "segments": [
+    "Sân bay",
+    "Nội địa"
+   ],
+   "category": "airport",
+   "topic_ids": [
+    "tet"
+   ],
+   "importance": 1,
+   "event_date": "2026-12-16",
+   "article_ids": [
+    "a40"
+   ],
+   "impact": "Biến số liên quan: số chuyến bay đêm thực hiện dịp Tết và lượt khách qua Nội Bài quý 1/2027."
+  },
+  {
+   "id": "ev32",
+   "title": "11 tháng 2026: 121,5 triệu lượt khách qua cảng (+10,8%), riêng tháng 11 tăng 17%",
+   "summary": "Báo Xây dựng (15/12/2026) dẫn Cục HK: tháng 11/2026 có 11,1 triệu lượt khách qua các cảng, tăng 17%; 11 tháng ước 121,5 triệu lượt, tăng 10,8%. Thanh Niên (14/12/2026) ghi 121,6 triệu lượt (+10,8%), khách quốc tế 47,4 triệu (+11,6%), hàng hóa 1,8 triệu tấn (+10,5%). Vietnam Airlines (07/12/2026): 11 tháng ước 147 nghìn chuyến (+gần 3%), gần 25 triệu khách (+5%), riêng tháng 11 khách tăng gần 10%.",
+   "new_information": "Tăng trưởng khách qua cảng tăng tốc trong tháng 11 (+17%), trong khi Vietnam Airlines chỉ tăng 5% lũy kế: phần tăng tiếp tục chảy về hãng khác và hãng nước ngoài.",
+   "key_figures": [
+    "T11/2026: 11,1 triệu lượt qua cảng, +17% (Báo Xây dựng dẫn Cục HK)",
+    "11T: 121,5 triệu lượt, +10,8% (Báo Xây dựng); Thanh Niên ghi 121,6 triệu",
+    "Khách quốc tế 11T: 47,4 triệu, +11,6% (Thanh Niên)",
+    "VNA 11T: gần 25 triệu khách, +5%"
+   ],
+   "companies": [
+    "ACV",
+    "HVN"
+   ],
+   "segments": [
+    "Nội địa",
+    "Quốc tế",
+    "Sân bay"
+   ],
+   "category": "traffic",
+   "topic_ids": [
+    "share"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-15",
+   "article_ids": [
+    "a37",
+    "a38",
+    "a39"
+   ],
+   "impact": "Biến số liên quan: sản lượng khách quý 4 của ACV (phí hành khách) và thị phần khách của HVN."
+  },
+  {
+   "id": "ev33",
+   "title": "Bộ Chính trị đồng ý lập Khu kinh tế đặc biệt Long Thành gắn với sân bay",
+   "summary": "Kết luận 138-KL/TW ngày 5/12/2026 (Cục HK đăng 09/12/2026): đồng ý chủ trương thành lập Khu kinh tế đặc biệt Long Thành, TP Đồng Nai, gắn với Cảng HKQT Long Thành, áp dụng cơ chế đặc thù, ưu đãi cao nhất; Cảng HKQT Long Thành là hạt nhân, ưu tiên kinh tế hàng không gắn logistics, trung tâm tài chính hàng không, khu mua sắm miễn thuế.",
+   "new_information": "Long Thành có thêm khung chính sách vùng; chưa có số vốn, ưu đãi cụ thể.",
+   "key_figures": [
+    "Kết luận 138-KL/TW ngày 5/12/2026"
+   ],
+   "companies": [
+    "ACV",
+    "SCS",
+    "SGN",
+    "AST"
+   ],
+   "segments": [
+    "Sân bay",
+    "Chính sách"
+   ],
+   "category": "policy",
+   "topic_ids": [
+    "longthanh"
+   ],
+   "importance": 1,
+   "event_date": "2026-12-05",
+   "article_ids": [
+    "a41"
+   ],
+   "impact": "Biến số liên quan: dịch vụ phi hàng không, logistics hàng hóa quanh Long Thành; cần văn bản thi hành mới định lượng được."
+  },
+  {
+   "id": "ev34",
+   "title": "Sun PhuQuoc Airways đặt mục tiêu 58 tàu bay, 62 đường bay quốc tế năm 2027",
+   "summary": "Cục HK (17/12/2026): năm 2027 SPA đặt mục tiêu nâng đội bay gần gấp đôi lên 58 tàu (8 tàu thân rộng A330), khai thác 62 đường bay quốc tế và 22 đường bay nội địa; dự kiến chở 5,1 triệu lượt khách năm 2026.",
+   "new_information": "Mục tiêu đội bay 2027 của SPA (58 tàu) thấp hơn nhẹ mức 60 tàu nêu trước đó; vẫn là nguồn cung mới lớn nhất trên thị trường.",
+   "key_figures": [
+    "58 tàu năm 2027, gồm 8 A330",
+    "62 đường bay quốc tế, 22 nội địa",
+    "5,1 triệu khách năm 2026 (dự kiến)"
+   ],
+   "companies": [
+    "HVN",
+    "VJC",
+    "ACV"
+   ],
+   "segments": [
+    "Hãng bay",
+    "Quốc tế"
+   ],
+   "category": "fleet",
+   "topic_ids": [
+    "fleet"
+   ],
+   "importance": 1,
+   "event_date": "2026-12-17",
+   "article_ids": [
+    "a42"
+   ],
+   "impact": "Biến số liên quan: cạnh tranh giá vé nội địa và thị phần quốc tế của HVN, VJC; sản lượng khách qua Phú Quốc (ACV)."
   }
  ],
  "topics": [
@@ -1094,8 +1297,8 @@
   {
    "id": "share",
    "title": "Hãng Việt chở ít hơn phần tăng của thị trường quốc tế",
-   "background": "10 tháng 2026, khách quốc tế qua các cảng đạt 42,8 triệu, tăng 11,3%, trong khi khách quốc tế do hãng Việt vận chuyển đạt 16,3 triệu, chỉ tăng 2% (tổng khách hãng Việt 50,2 triệu, +7%). Lịch bay mùa Đông 2026 có 3.523 chuyến khứ hồi quốc tế/tuần, tăng 271 chuyến (khoảng 8,3%), với 79 hãng nước ngoài khai thác 159 đường bay (+16). Sun PhuQuoc Airways có 18 đường bay quốc tế, 126 chuyến khứ hồi/tuần, số chuyến quốc tế tháng 9 tăng từ 414 lên 570. Bamboo Airways thu hẹp từ 725 chuyến trong tháng 6/2026 xuống còn 1 tàu bay khai thác cuối tháng 8.",
-   "next_check": "Theo dõi: số liệu 11 tháng và cả năm 2026 của Cục HK (khách quốc tế của hãng Việt so với khách quốc tế qua cảng), tần suất quốc tế thực tế mùa Đông 2026.",
+   "background": "10 tháng 2026, khách quốc tế qua các cảng đạt 42,8 triệu, tăng 11,3%, trong khi khách quốc tế do hãng Việt vận chuyển đạt 16,3 triệu, chỉ tăng 2% (tổng khách hãng Việt 50,2 triệu, +7%). Lịch bay mùa Đông 2026 có 3.523 chuyến khứ hồi quốc tế/tuần, tăng 271 chuyến (khoảng 8,3%), với 79 hãng nước ngoài khai thác 159 đường bay (+16). Sun PhuQuoc Airways có 18 đường bay quốc tế, 126 chuyến khứ hồi/tuần, số chuyến quốc tế tháng 9 tăng từ 414 lên 570. Bamboo Airways thu hẹp từ 725 chuyến trong tháng 6/2026 xuống còn 1 tàu bay khai thác cuối tháng 8. 11 tháng 2026: khách qua cảng ước 121,5 triệu lượt (+10,8%), riêng tháng 11 tăng 17% (Báo Xây dựng dẫn Cục HK); khách quốc tế 47,4 triệu (+11,6%, Thanh Niên). Vietnam Airlines 11 tháng chở gần 25 triệu khách, tăng 5%.",
+   "next_check": "Theo dõi: bài 11 tháng/cả năm 2026 trên caa.gov.vn (khách hãng Việt chở so với khách quốc tế qua cảng), tần suất quốc tế thực tế mùa Đông 2026. Cập nhật 18/12/2026.",
    "related_data": [
     "Bức tranh ngành › Thị phần quốc tế",
     "#rf-q-share"
@@ -1104,8 +1307,8 @@
   {
    "id": "longthanh",
    "title": "Long Thành không kịp hoàn thành trong 2026",
-   "background": "Đầu tháng 10/2026, Dự án thành phần 3 đạt gần 86% giá trị hợp đồng (gần 73.900 tỷ đồng) và ACV lên lịch 3 đợt thử nghiệm đến tháng 12. Ngày 30/10, Cục HK thông báo dự kiến khai thác từ 0h ngày 24/12/2026, tối đa khoảng 366 chuyến/tuần; giá dịch vụ hành khách 90.909 đồng/khách nội địa và 25 USD/khách quốc tế áp dụng cho vé xuất từ 01/10/2026. Ngày 25/11, khối lượng DATP3 đạt 88,63% (76.953,8 tỷ đồng), giải ngân 57%; ACV đánh giá không thể hoàn thành toàn bộ DATP3 trong năm 2026, nhà ga hành khách và nhà ga hàng hóa số 1 dự kiến hoàn thành hoặc chạy thử trong tháng 6/2027. Sân bay chỉ được khai thác khi đáp ứng đầy đủ điều kiện an toàn. Lịch bay giai đoạn đầu (ACV, 19/11): tối đa 226 chuyến/tuần đến 27/3/2027, nội địa tối đa 182 chuyến; Vietnam Airlines 28 chuyến/tuần nội địa và 44 chuyến/tuần quốc tế, Vietjet tối đa 154 chuyến/tuần; Vietravel Airlines cũng đăng ký, cao điểm Tết dự kiến 30–40 chuyến/ngày.",
-   "next_check": "Theo dõi: kết quả các đợt thử nghiệm, việc giữ hay lùi mốc khai thác 24/12/2026, kế hoạch chuyển chuyến từ Tân Sơn Nhất và giải ngân DATP3 của ACV. Cập nhật 11/12/2026: lịch bay chính thức công bố đầu tháng 12 và số chuyến thực tế sau 24/12.",
+   "background": "Đầu tháng 10/2026, Dự án thành phần 3 đạt gần 86% giá trị hợp đồng (gần 73.900 tỷ đồng) và ACV lên lịch 3 đợt thử nghiệm đến tháng 12. Ngày 30/10, Cục HK thông báo dự kiến khai thác từ 0h ngày 24/12/2026, tối đa khoảng 366 chuyến/tuần; giá dịch vụ hành khách 90.909 đồng/khách nội địa và 25 USD/khách quốc tế áp dụng cho vé xuất từ 01/10/2026. Ngày 25/11, khối lượng DATP3 đạt 88,63% (76.953,8 tỷ đồng), giải ngân 57%; ACV đánh giá không thể hoàn thành toàn bộ DATP3 trong năm 2026, nhà ga hành khách và nhà ga hàng hóa số 1 dự kiến hoàn thành hoặc chạy thử trong tháng 6/2027. Sân bay chỉ được khai thác khi đáp ứng đầy đủ điều kiện an toàn. Lịch bay giai đoạn đầu (ACV, 19/11): tối đa 226 chuyến/tuần đến 27/3/2027, nội địa tối đa 182 chuyến; Vietnam Airlines 28 chuyến/tuần nội địa và 44 chuyến/tuần quốc tế, Vietjet tối đa 154 chuyến/tuần; Vietravel Airlines cũng đăng ký, cao điểm Tết dự kiến 30–40 chuyến/ngày. Ngày 5/12/2026 Bộ Chính trị đồng ý chủ trương lập Khu kinh tế đặc biệt Long Thành gắn với sân bay (Kết luận 138-KL/TW). Đến 18/12/2026 chưa thấy thông báo lùi mốc 24/12 trên caa.gov.vn.",
+   "next_check": "Theo dõi: chuyến bay thương mại đầu tiên từ 24/12/2026, số chuyến thực tế tuần đầu, kế hoạch chuyển chuyến từ Tân Sơn Nhất và giải ngân DATP3 của ACV. Cập nhật 18/12/2026.",
    "related_data": [
     "Bức tranh ngành › Tiến độ Long Thành",
     "#rf-q-lt"
@@ -1124,7 +1327,7 @@
   {
    "id": "fleet",
    "title": "Đội tàu bay: hãng mới mở rộng, Bamboo co lại",
-   "background": "Tính đến 15/10/2026, cả nước có 261 máy bay đăng ký quốc tịch Việt Nam, tăng 26 chiếc so với năm 2025; Vietjet có 107 chiếc, Vietnam Airlines 94 chiếc. Sun PhuQuoc Airways nhận A330 đầu tiên ngày 22/9 trong kế hoạch 8 chiếc đến tháng 4/2027, mục tiêu 33 tàu cuối 2026 và 60 tàu cuối 2027. Bamboo Airways giảm từ 8 tàu đầu năm xuống 1 tàu A321 khai thác cuối tháng 8. Airbus cho biết có 230 máy bay Airbus đang hoạt động tại Việt Nam và dự kiến thêm 220 chiếc; Cục HK yêu cầu các hãng báo cáo kế hoạch khôi phục đường bay nội địa trước 10/11/2026.",
+   "background": "Tính đến 15/10/2026, cả nước có 261 máy bay đăng ký quốc tịch Việt Nam, tăng 26 chiếc so với năm 2025; Vietjet có 107 chiếc, Vietnam Airlines 94 chiếc. Sun PhuQuoc Airways nhận A330 đầu tiên ngày 22/9 trong kế hoạch 8 chiếc đến tháng 4/2027, mục tiêu 33 tàu cuối 2026 và 60 tàu cuối 2027. Bamboo Airways giảm từ 8 tàu đầu năm xuống 1 tàu A321 khai thác cuối tháng 8. Airbus cho biết có 230 máy bay Airbus đang hoạt động tại Việt Nam và dự kiến thêm 220 chiếc; Cục HK yêu cầu các hãng báo cáo kế hoạch khôi phục đường bay nội địa trước 10/11/2026. Ngày 17/12/2026 Cục HK đưa tin SPA đặt mục tiêu 58 tàu (8 A330), 62 đường bay quốc tế và 22 nội địa trong năm 2027.",
    "next_check": "Theo dõi: số tàu bay đăng ký mới của Cục HK, tiến độ nhận tàu của Sun PhuQuoc Airways, kế hoạch khôi phục đường bay nội địa của các hãng.",
    "related_data": [
     "Bức tranh ngành › Đội tàu bay",
@@ -1134,8 +1337,8 @@
   {
    "id": "tet",
    "title": "Cao điểm Tết 2027: nguồn cung tăng, giá vé vẫn tăng",
-   "background": "Vietnam Airlines Group mở bán gần 3,7 triệu chỗ cho giai đoạn 22/1–20/2/2027, tăng 11% so với Tết 2026; Vietjet mở bán 3,1 triệu vé, tăng 6%. Tổng cộng gần 6,8 triệu vé, chỗ đã mở bán nhưng giá từ TP.HCM đi miền Bắc, miền Trung tăng 10–20% sau hai tháng; vé thấp nhất TP.HCM – Hà Nội ngày 28 Tết của Vietjet khoảng 3,2 triệu đồng, Vietnam Airlines khoảng 3,7 triệu đồng. Lịch bay nội địa mùa Đông 2026 có 4.182 chuyến/tuần, tăng 202 chuyến; ngày 19/11, Cục HK yêu cầu các hãng giữ giá vé phổ thông cơ bản trong mức tối đa và không để giá 'tăng nhanh, giảm chậm'. Từ 02/12/2026 Vietjet bán vé Eco từ 0 đồng (chưa gồm thuế, phí) đến 28/02/2027 cho chiều bay ngược hướng cao điểm; nhóm Vietnam Airlines có khoảng 3,7 triệu chỗ nội địa Tết, Vietjet mở bán sớm khoảng 3,1 triệu vé.",
-   "next_check": "Theo dõi: kế hoạch tăng chuyến, tăng tàu bay dịp Tết của Cục HK và các hãng, giá vé chặng trục sau khi giá nhiên liệu giảm. Cập nhật 11/12/2026: giá vé chặng trục thực tế tuần 4/2–10/2/2027 và hệ số sử dụng ghế quý 1/2027.",
+   "background": "Vietnam Airlines Group mở bán gần 3,7 triệu chỗ cho giai đoạn 22/1–20/2/2027, tăng 11% so với Tết 2026; Vietjet mở bán 3,1 triệu vé, tăng 6%. Tổng cộng gần 6,8 triệu vé, chỗ đã mở bán nhưng giá từ TP.HCM đi miền Bắc, miền Trung tăng 10–20% sau hai tháng; vé thấp nhất TP.HCM – Hà Nội ngày 28 Tết của Vietjet khoảng 3,2 triệu đồng, Vietnam Airlines khoảng 3,7 triệu đồng. Lịch bay nội địa mùa Đông 2026 có 4.182 chuyến/tuần, tăng 202 chuyến; ngày 19/11, Cục HK yêu cầu các hãng giữ giá vé phổ thông cơ bản trong mức tối đa và không để giá 'tăng nhanh, giảm chậm'. Từ 02/12/2026 Vietjet bán vé Eco từ 0 đồng (chưa gồm thuế, phí) đến 28/02/2027 cho chiều bay ngược hướng cao điểm; nhóm Vietnam Airlines có khoảng 3,7 triệu chỗ nội địa Tết, Vietjet mở bán sớm khoảng 3,1 triệu vé. Cục HK (04/12/2026): các hãng dự kiến hơn 41.000 chuyến dịp Tết (+21%), gần 9 triệu ghế (+21%), gần 4.900 chuyến bay đêm; Tân Sơn Nhất thiếu hơn 1.744 slot. Ngày 16/12, Nội Bài nâng slot khung 00h00–05h55 từ 37 lên 40 chuyến/giờ (29/01–15/02/2027).",
+   "next_check": "Theo dõi: giá vé chặng trục thực tế tuần 4/2–10/2/2027, số chuyến bay đêm thực hiện, việc cấp thêm slot Tân Sơn Nhất và hệ số sử dụng ghế quý 1/2027. Cập nhật 18/12/2026.",
    "related_data": [
     "Bức tranh ngành › Lịch bay",
     "#rf-q-sched"
@@ -1262,6 +1465,34 @@
   {
    "article_id": "a30",
    "quote": "Total demand, measured in revenue passenger kilometers (RPK), was down 0.5% compared to September 2025. (30 October 2026)"
+  },
+  {
+   "article_id": "a36",
+   "quote": "tổng số chuyến bay dự kiến đạt hơn 41.000 chuyến, tăng 21% so với thực tế khai thác dịp Tết Bính Ngọ 2026 (Thứ Sáu, 04/12/2026 - 14:51)"
+  },
+  {
+   "article_id": "a37",
+   "quote": "Theo Cục Hàng không Việt Nam, trong tháng 11/2026, lượng hành khách thông qua các cảng hàng không trên cả nước đạt 11,1 triệu lượt, tăng 17% so với cùng kỳ năm trước. Tính chung 11 tháng đầu năm, con số này ước đạt 121,5 triệu lượt, tăng 10,8%. (15/12/2026, 15:30)"
+  },
+  {
+   "article_id": "a38",
+   "quote": "Tính riêng 11 tháng năm 2026, tổng sản lượng hành khách thông qua các cảng hàng không trên cả nước đã đạt 121,6 triệu lượt - tăng 10,8% so với cùng kỳ năm 2025; trong đó khách quốc tế đạt 47,4 triệu lượt, tăng 11,6% và sản lượng hàng hóa đạt 1,8 triệu tấn - tăng 10,5%. (14/12/2026 05:52)"
+  },
+  {
+   "article_id": "a39",
+   "quote": "Trong 11 tháng, Vietnam Airlines ước thực hiện 147 nghìn chuyến bay, tăng gần 3% so với cùng kỳ. Sản lượng vận chuyển đạt gần 25 triệu lượt khách, tăng 5%. (datePublished 2026-12-07)"
+  },
+  {
+   "article_id": "a40",
+   "quote": "trong khung giờ từ 00h00 đến 05h55 từ 37 chuyến/giờ lên 40 chuyến/giờ; Khung giờ từ 06h00 đến 23h55 là 46 chuyến/giờ (Thứ Tư, 16/12/2026 - 16:22)"
+  },
+  {
+   "article_id": "a41",
+   "quote": "Kết luận số 138-KL/TW, ngày 5/12/2026 ... Đồng ý chủ trương thành lập Khu kinh tế đặc biệt Long Thành (Thứ Tư, 09/12/2026 - 07:53)"
+  },
+  {
+   "article_id": "a42",
+   "quote": "nâng đội bay gần gấp đôi lên 58 tàu, trong đó có 8 tàu thân rộng Airbus A330 (Thứ Năm, 17/12/2026 - 13:45)"
   }
  ]
 }

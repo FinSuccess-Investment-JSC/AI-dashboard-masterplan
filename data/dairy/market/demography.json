@@ -9,8 +9,8 @@
    "indicator": "SP.DYN.CBRT.IN",
    "source_name": "World Bank, World Development Indicators",
    "source_url": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN?locations=VN",
-   "source_table": "WDI SP.DYN.CBRT.IN, cập nhật 11/11/2026",
-   "last_verified": "2026-12-02",
+   "source_table": "WDI SP.DYN.CBRT.IN, cập nhật 16/12/2026 (chưa có 2025)",
+   "last_verified": "2026-12-18",
    "observations": [
     {
      "period": "2010",
@@ -155,8 +155,8 @@
    "indicator": "SP.POP.TOTL",
    "source_name": "World Bank, World Development Indicators",
    "source_url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=VN",
-   "source_table": "WDI SP.POP.TOTL, cập nhật 11/11/2026",
-   "last_verified": "2026-12-02",
+   "source_table": "WDI SP.POP.TOTL, cập nhật 16/12/2026",
+   "last_verified": "2026-12-18",
    "observations": [
     {
      "period": "2010",
@@ -217,6 +217,10 @@
     {
      "period": "2024",
      "value": 100987686
+    },
+    {
+     "period": "2025",
+     "value": 101598527
     }
    ]
   },
@@ -228,8 +232,8 @@
    "indicator": "NY.GDP.PCAP.CD",
    "source_name": "World Bank, World Development Indicators",
    "source_url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=VN",
-   "source_table": "WDI NY.GDP.PCAP.CD, cập nhật 11/11/2026",
-   "last_verified": "2026-12-02",
+   "source_table": "WDI NY.GDP.PCAP.CD, cập nhật 16/12/2026",
+   "last_verified": "2026-12-18",
    "observations": [
     {
      "period": "2012",
@@ -282,6 +286,10 @@
     {
      "period": "2024",
      "value": 4716.7
+    },
+    {
+     "period": "2025",
+     "value": 5066.0
     }
    ]
   }

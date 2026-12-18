@@ -366,6 +366,16 @@
  },
  {
   "block": "oil-manual",
+  "claim": "BSR · Công suất vận hành · 9T/2026",
+  "value": "123 %",
+  "url": "https://daibieunhandan.vn/bsr-giu-vung-nhip-van-hanh-an-toan-hieu-qua-va-hat-nhan-tien-phong-ve-loc-hoa-dau-10442026.html",
+  "opened_at": "2026-12-18",
+  "quote": "Trong 9 tháng đầu năm 2026, Nhà máy duy trì công suất vận hành bình quân đạt khoảng 123% công suất thiết kế",
+  "status": "match",
+  "note": "Đại biểu Nhân dân 04/11/2026; công suất vận hành bình quân so với công suất thiết kế Nhà máy lọc dầu Dung Quất"
+ },
+ {
+  "block": "oil-manual",
   "claim": "OIL · Sản lượng · FY2025",
   "value": "6,06 triệu m³ xăng dầu",
   "url": "https://www.abs.vn/wp-content/uploads/2026/04/OIL_260428_DHCD.pdf",
@@ -403,5 +413,75 @@
   "quote": "dầu mỡ nhờn đạt gần 32.000 tấn",
   "status": "match",
   "note": "Estimate ('ước', 'gần'); unit tấn (not in allowed list). Total consolidated 436.501 tấn incl. asphalt 274.600 tấn, chemicals >130.000 tấn."
+ },
+ {
+  "block": "dau-khi-27",
+  "claim": "Kỳ điều hành 17/12/2026: QĐ 3415/QĐ-BCT trích lập Quỹ bình ổn diesel 200 đ/lít, không chi Quỹ",
+  "value": "200 đồng/lít",
+  "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+  "opened_at": "2026-12-18",
+  "quote": "Trích lập Quỹ bình ổn giá xăng dầu (nguồn tạm ứng từ ngân sách nhà nước) - Xăng sinh học: 0 đồng/lít; - Dầu điêzen: 200 đồng/lít; - Dầu madút: 0 đồng/kg.",
+  "status": "match",
+  "note": "Bộ Công Thương 17/12/2026; giá trần E5 17.342, E10 18.044, diesel 22.188 đ/lít cùng bài"
+ },
+ {
+  "block": "dau-khi-27",
+  "claim": "Kỳ điều hành 10/12/2026 theo QĐ 3301/QĐ-BCT: trích/chi Quỹ bình ổn 0",
+  "value": "QĐ 3301/QĐ-BCT",
+  "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+  "opened_at": "2026-12-18",
+  "quote": "thực hiện trích lập, chi sử dụng Quỹ bình ổn giá xăng dầu theo Quyết định số 3301/QĐ-BCT ngày 10/12/2026",
+  "status": "match",
+  "note": "Bộ Công Thương 10/12/2026; mục 3.1 cùng bài: trích 0, chi 0 mọi mặt hàng"
+ },
+ {
+  "block": "dau-khi-27",
+  "claim": "QĐ 3228/QĐ-BCT (kỳ 03/12/2026) trích Quỹ bình ổn xăng sinh học 600 đ/lít",
+  "value": "600 đồng/lít",
+  "url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-quyet-dinh-ve-ap-dung-bien-phap-su-dung-quy-binh-on-gia-xang-dau.html",
+  "opened_at": "2026-12-18",
+  "quote": "Trích lập Quỹ bình ổn giá xăng dầu - Xăng sinh học: 600 đồng/lít;",
+  "status": "match",
+  "note": "Bài đăng 17/12/2026: QĐ 3228/QĐ-BCT ngày 3/12, hiệu lực 15h00 3/12/2026, thay QĐ 3144/QĐ-BCT"
+ },
+ {
+  "block": "dau-khi-27",
+  "claim": "Họp hoàn thiện dự thảo nghị định thay NĐ 83/2014 ngày 15/12/2026; dự thảo chấm dứt Quỹ bình ổn khi có hiệu lực, yêu cầu ban hành trong tháng 12",
+  "value": "15/12",
+  "url": "https://dantri.com.vn/kinh-doanh/chinh-phu-xem-xet-ban-hanh-nghi-dinh-ve-kinh-doanh-xang-dau-trong-thang-12-20261215221514548.htm",
+  "opened_at": "2026-12-18",
+  "quote": "Chiều 15/12, Phó Thủ tướng Thường trực Chính phủ Phạm Gia Túc chủ trì cuộc họp hoàn thiện dự thảo Nghị định thay thế Nghị định 83/2014/NĐ-CP về kinh doanh xăng dầu",
+  "status": "match",
+  "note": "Dân trí 15/12/2026; cùng bài: trích lập, chi Quỹ bình ổn chấm dứt khi nghị định có hiệu lực; chưa ban hành tới 18/12/2026"
+ },
+ {
+  "block": "dau-khi-18",
+  "claim": "Dung Quất và Nghi Sơn vận hành 123% và 125% công suất thiết kế năm 2026",
+  "value": "123% · 125%",
+  "url": "https://dantri.com.vn/kinh-doanh/petrovietnam-ung-pho-bien-dong-gia-dau-doanh-thu-vuot-1-trieu-ty-dong-20261216134040383.htm",
+  "opened_at": "2026-12-18",
+  "quote": "Hai nhà máy lọc dầu Dung Quất và Nghi Sơn được duy trì vận hành ở mức công suất cao, lần lượt bằng 123% và 125% công suất thiết kế.",
+  "status": "match",
+  "note": "Dân trí 16/12/2026, tham luận lãnh đạo Petrovietnam; 63.000 tỷ đồng doanh thu cung cấp dầu thô cho Nghi Sơn cùng bài"
+ },
+ {
+  "block": "dau-khi-18",
+  "claim": "Quốc hội thông qua cơ chế đặc thù KKT Dung Quất 21/11/2026, hiệu lực 01/01/2027 (NQ 64/2026/QH16)",
+  "value": "01/01/2027",
+  "url": "https://thethaovanhoa.vn/khu-kinh-te-dung-quat-suc-bat-tu-co-che-dac-thu-chien-luoc-lien-ket-20261217114505163.htm",
+  "opened_at": "2026-12-18",
+  "quote": "Nghị quyết có hiệu lực từ ngày 1/1/2027",
+  "status": "match",
+  "note": "Thể thao & Văn hóa 17/12/2026; số hiệu 64/2026/QH16 theo Báo Chính phủ 15/12/2026 (baochinhphu.vn/dung-quat-truoc-van-hoi-moi-102261215113650052.htm) và văn bản trên luatnguyen.vn"
+ },
+ {
+  "block": "dau-khi-19",
+  "claim": "Lạc Đà Vàng (Lô 15-1/05) có dòng dầu đầu tiên 27/09/2026",
+  "value": "27/09/2026",
+  "url": "https://dantri.com.vn/kinh-doanh/tap-doan-my-lien-tiep-don-tin-vui-tai-hai-mo-dau-ngoai-khoi-viet-nam-20261013203155958.htm",
+  "opened_at": "2026-12-18",
+  "quote": "mỏ Lạc Đà Vàng, thuộc Lô 15-1/05 ngoài khơi Việt Nam đã chính thức đón dòng dầu đầu tiên vào ngày 27/9/2026",
+  "status": "match",
+  "note": "Dân trí 13/10/2026; gốc Murphy Oil 8-K Ex.99.1 ngày 12/10/2026 (sec.gov)"
  }
 ]

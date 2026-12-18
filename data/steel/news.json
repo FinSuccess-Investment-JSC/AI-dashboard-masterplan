@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11",
+ "updated_at": "2026-12-18",
  "articles": [
   {
    "id": "a1",
@@ -244,6 +244,34 @@
    "source_name": "Thương hiệu và Công luận",
    "title": "Giá thép hôm nay 7/12: Than luyện cốc ghi nhận diễn biến mới",
    "url": "https://thuonghieucongluan.com.vn/gia-thep-hom-nay-7-12-than-luyen-coc-ghi-nhan-dien-bien-moi-a344531.html",
+   "published_at": "2026-12-07"
+  },
+  {
+   "id": "a36",
+   "source_name": "Cục Thống kê Trung Quốc (NBS)",
+   "title": "Industrial Production Operation in November 2026",
+   "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261217_1966113.html",
+   "published_at": "2026-12-17"
+  },
+  {
+   "id": "a37",
+   "source_name": "Tập đoàn Hòa Phát",
+   "title": "Hòa Phát dự kiến cung cấp 660.000 tấn thép cuộn cán nóng cho POSCO Việt Nam",
+   "url": "https://www.hoaphat.com.vn/tin-tuc/hoa-phat-du-kien-cung-cap-660-000-tan-thep-cuon-can-nong-cho-posco-viet-nam.html",
+   "published_at": "2026-11-30"
+  },
+  {
+   "id": "a38",
+   "source_name": "Tập đoàn Hòa Phát",
+   "title": "Tôn Hòa Phát mở rộng Nhà máy, nâng công suất tôn mạ lên 650.000 tấn/năm",
+   "url": "https://www.hoaphat.com.vn/tin-tuc/ton-hoa-phat-mo-rong-nha-may--nang-cong-suat-ton-ma-len-650-000-tan-nam.html",
+   "published_at": "2026-12-17"
+  },
+  {
+   "id": "a39",
+   "source_name": "VietnamPlus",
+   "title": "Anh khởi xướng điều tra chống bán phá giá một số sản phẩm thép mạ từ Việt Nam",
+   "url": "https://www.vietnamplus.vn/anh-khoi-xuong-dieu-tra-chong-ban-pha-gia-mot-so-san-pham-thep-ma-tu-viet-nam-post1153023.vnp",
    "published_at": "2026-12-07"
   }
  ],
@@ -1325,14 +1353,125 @@
     "a35"
    ],
    "impact": "Biến số liên quan: chênh lệch giữa giá thép xây dựng trong nước và giá quặng sắt, than cốc."
+  },
+  {
+   "id": "ev38",
+   "title": "Thép thô Trung Quốc tháng 11/2026 còn 67,88 triệu tấn (-2,9%); 11 tháng 864,01 triệu tấn (-3,1%)",
+   "summary": "NBS: tháng 11/2026 thép thô 6.788 vạn tấn (-2,9% so cùng kỳ), gang 6.129 vạn tấn (-2,0%), thép cán 11.165 vạn tấn (-2,8%), than cốc 3.818 vạn tấn (-8,5%), xi măng 13.424 vạn tấn (-11,9%). Lũy kế 11 tháng thép thô 86.401 vạn tấn (-3,1%).",
+   "new_information": "Thép thô tháng 11 thấp hơn tháng 10 (70,83 triệu tấn) khoảng 4,2%; xi măng giảm 11,9% cho thấy cầu xây dựng Trung Quốc vẫn yếu.",
+   "key_figures": [
+    "Thép thô T11: 6.788 vạn tấn (-2,9%)",
+    "Thép thô 11T: 86.401 vạn tấn (-3,1%)",
+    "Gang T11: 6.129 vạn tấn (-2,0%)",
+    "Xi măng T11: 13.424 vạn tấn (-11,9%)"
+   ],
+   "companies": [],
+   "segments": [
+    "Nguyên liệu",
+    "Thương mại thép"
+   ],
+   "category": "trade",
+   "topic_ids": [
+    "trung-quoc"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-17",
+   "article_ids": [
+    "a36"
+   ],
+   "impact": "Biến số liên quan: sản lượng giảm nhưng xuất khẩu Trung Quốc tháng 11 vẫn 10,72 triệu tấn; theo dõi lượng HRC Trung Quốc vào Việt Nam."
+  },
+  {
+   "id": "ev39",
+   "title": "Hòa Phát ký MOU cung cấp 660.000 tấn HRC cho POSCO Việt Nam giai đoạn 2027–2029",
+   "summary": "Tập đoàn Hòa Phát ký biên bản ghi nhớ với POSCO Việt Nam về cung ứng 660.000 tấn thép cuộn cán nóng (HRC) trong giai đoạn 2027–2029, kèm hợp tác kỹ thuật phát triển các mác HRC mới.",
+   "new_information": "Khách hàng cán nguội lớn có vốn Hàn Quốc chuyển một phần nguồn HRC sang Hòa Phát Dung Quất; đây là biên bản ghi nhớ, chưa phải hợp đồng.",
+   "key_figures": [
+    "660.000 tấn HRC",
+    "Giai đoạn 2027–2029"
+   ],
+   "companies": [
+    "HPG"
+   ],
+   "segments": [
+    "HRC"
+   ],
+   "category": "companies",
+   "topic_ids": [
+    "hrc-dung-quat"
+   ],
+   "importance": 2,
+   "event_date": "2026-11-30",
+   "article_ids": [
+    "a37"
+   ],
+   "impact": "Biến số liên quan: tỷ trọng HRC Hòa Phát bán trong nước so với xuất khẩu và nhập khẩu HRC."
+  },
+  {
+   "id": "ev40",
+   "title": "Tôn Hòa Phát mở rộng giai đoạn 2 gần 2.400 tỷ đồng, nâng công suất tôn mạ lên 650.000 tấn/năm",
+   "summary": "Từ tháng 8/2026 Tôn Hòa Phát (Hưng Yên) mở rộng giai đoạn 2, vốn gần 2.400 tỷ đồng: dây chuyền sơn 2, mạ 3, cán 3. Tẩy gỉ nâng từ 600.000 lên 700.000 tấn/năm; tôn mạ đạt 650.000 tấn/năm khi hoàn thành; hạng mục giai đoạn đầu dự kiến xong tháng 4/2027.",
+   "new_information": "Hòa Phát tăng công suất tôn mạ khi phân khúc này đang yếu và chịu thêm vụ kiện ở Mexico, Anh.",
+   "key_figures": [
+    "Vốn gần 2.400 tỷ đồng",
+    "Tôn mạ 650.000 tấn/năm",
+    "Tẩy gỉ 600.000 → 700.000 tấn/năm",
+    "Giai đoạn đầu xong 4/2027"
+   ],
+   "companies": [
+    "HPG"
+   ],
+   "segments": [
+    "Tôn mạ & ống"
+   ],
+   "category": "projects",
+   "topic_ids": [
+    "ton-ma-phan-hoa"
+   ],
+   "importance": 1,
+   "event_date": "2026-12-17",
+   "article_ids": [
+    "a38"
+   ],
+   "impact": "Biến số liên quan: cung tôn mạ trong nước và cạnh tranh với HSG, NKG."
+  },
+  {
+   "id": "ev41",
+   "title": "Anh khởi xướng điều tra chống bán phá giá thép mạ từ Việt Nam (AD0098)",
+   "summary": "Ngày 2/12/2026 Cơ quan Phòng vệ thương mại Anh (TRA) khởi xướng điều tra chống bán phá giá thép mạ từ Ấn Độ, Đài Loan (Trung Quốc), Thổ Nhĩ Kỳ và Việt Nam, 67 mã hàng 10 số; nguyên đơn Tata Steel UK. Thời kỳ điều tra bán phá giá 1/10/2025–30/9/2026; hạn đăng ký 6 giờ 59 ngày 18/12/2026 giờ Việt Nam.",
+   "new_information": "Thêm một thị trường mở vụ việc với tôn mạ Việt Nam sau Mỹ và Mexico.",
+   "key_figures": [
+    "Vụ AD0098",
+    "67 mã hàng",
+    "Khởi xướng 2/12/2026"
+   ],
+   "companies": [
+    "HSG",
+    "NKG",
+    "HPG"
+   ],
+   "segments": [
+    "Tôn mạ & ống"
+   ],
+   "category": "defense",
+   "topic_ids": [
+    "rao-can-xuat-khau",
+    "ton-ma-phan-hoa"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-02",
+   "article_ids": [
+    "a39"
+   ],
+   "impact": "Biến số liên quan: lượng tôn mạ xuất sang Anh và kết luận sơ bộ của TRA."
   }
  ],
  "topics": [
   {
    "id": "hrc-dung-quat",
    "title": "HRC Hòa Phát thay hàng nhập",
-   "background": "Hòa Phát bán 5,47 triệu tấn HRC trong 9 tháng 2026 (+59%), riêng quý 3 hơn 2 triệu tấn, trong đó 24,6% xuất khẩu; lợi nhuận 9 tháng 23.746 tỷ đồng, vượt 8% kế hoạch năm. Theo VSA, bán HRC toàn ngành 9 tháng tăng 42,9%. Dù vậy nhập khẩu thép 9 tháng vẫn tăng 3,5% lên 11,58 triệu tấn; nguồn Trung Quốc giảm 8,8% nhưng Ấn Độ, Indonesia tăng, và HRC Trung Quốc 10 tháng rẻ hơn Việt Nam khoảng 6,34%. Bộ Công Thương đã mở rà soát lần đầu thuế chống bán phá giá HRC Trung Quốc (AR01.AD20) từ 27/7/2026; Hòa Phát đặt mốc 18 triệu tấn công suất năm 2028. Nhập khẩu thép 10 tháng 12,85 triệu tấn (+0,71%), thu hẹp từ +3,5% sau 9 tháng.",
-   "next_check": "Theo dõi: sản lượng bán HRC tháng 10–11 của Hòa Phát (chưa tìm thấy công bố tháng), số nhập khẩu HRC tháng 10–11 theo nguồn gốc, kết quả rà soát AR01.AD20, tiến độ nhà máy ray 700.000 tấn (mốc quý 2/2027). Phân tích 28/11/2026.",
+   "background": "Hòa Phát bán 5,47 triệu tấn HRC trong 9 tháng 2026 (+59%), riêng quý 3 hơn 2 triệu tấn, trong đó 24,6% xuất khẩu; lợi nhuận 9 tháng 23.746 tỷ đồng, vượt 8% kế hoạch năm. Theo VSA, bán HRC toàn ngành 9 tháng tăng 42,9%. Dù vậy nhập khẩu thép 9 tháng vẫn tăng 3,5% lên 11,58 triệu tấn; nguồn Trung Quốc giảm 8,8% nhưng Ấn Độ, Indonesia tăng, và HRC Trung Quốc 10 tháng rẻ hơn Việt Nam khoảng 6,34%. Bộ Công Thương đã mở rà soát lần đầu thuế chống bán phá giá HRC Trung Quốc (AR01.AD20) từ 27/7/2026; Hòa Phát đặt mốc 18 triệu tấn công suất năm 2028. Nhập khẩu thép 10 tháng 12,85 triệu tấn (+0,71%), thu hẹp từ +3,5% sau 9 tháng. Ngày 30/11/2026 Hòa Phát ký biên bản ghi nhớ cung cấp 660.000 tấn HRC cho POSCO Việt Nam giai đoạn 2027–2029.",
+   "next_check": "Theo dõi: sản lượng bán HRC tháng 10–11 của Hòa Phát (chưa tìm thấy công bố tháng), số nhập khẩu HRC tháng 10–11 theo nguồn gốc, kết quả rà soát AR01.AD20, tiến độ nhà máy ray 700.000 tấn (mốc quý 2/2027). Phân tích 28/11/2026; thêm (18/12): hợp đồng chính thức với POSCO Việt Nam sau MOU.",
    "related_data": [
     "Bức tranh ngành › HRC (thép cán nóng)",
     "?sub=hrc#mt2"
@@ -1341,7 +1480,7 @@
   {
    "id": "ton-ma-phan-hoa",
    "title": "Tôn mạ yếu, thép xây dựng mạnh",
-   "background": "Sau 7 tháng sản xuất tôn mạ giảm 13,5% trong khi thép thành phẩm toàn ngành tăng 15,4%; đến 9 tháng, VSA ghi nhận bán thép xây dựng +19,6% còn tôn mạ -1,8%. Nam Kim xuất khẩu 6 tháng giảm 33% nhưng lợi nhuận quý 3 hồi lên khoảng 126 tỷ đồng (+155%); Tôn Đông Á lãi 75 tỷ (-11%) do chi phí bán hàng tăng 220%. Hoa Sen quý cuối niên độ có doanh thu 10.384 tỷ (+24%) nhưng lãi chỉ khoảng 56 tỷ (-36%), và dồn 1.980 tỷ đồng vào Hoa Sen Home. Nam Kim vừa khánh thành nhà máy Phú Mỹ 1,2 triệu tấn/năm, nâng tổng công suất lên hơn 2,2 triệu tấn.",
+   "background": "Sau 7 tháng sản xuất tôn mạ giảm 13,5% trong khi thép thành phẩm toàn ngành tăng 15,4%; đến 9 tháng, VSA ghi nhận bán thép xây dựng +19,6% còn tôn mạ -1,8%. Nam Kim xuất khẩu 6 tháng giảm 33% nhưng lợi nhuận quý 3 hồi lên khoảng 126 tỷ đồng (+155%); Tôn Đông Á lãi 75 tỷ (-11%) do chi phí bán hàng tăng 220%. Hoa Sen quý cuối niên độ có doanh thu 10.384 tỷ (+24%) nhưng lãi chỉ khoảng 56 tỷ (-36%), và dồn 1.980 tỷ đồng vào Hoa Sen Home. Nam Kim vừa khánh thành nhà máy Phú Mỹ 1,2 triệu tấn/năm, nâng tổng công suất lên hơn 2,2 triệu tấn. Tháng 12/2026: Anh khởi xướng điều tra CBPG thép mạ Việt Nam (AD0098, 2/12); Tôn Hòa Phát mở rộng lên 650.000 tấn/năm (giai đoạn đầu xong 4/2027).",
    "next_check": "Theo dõi: số VSA 10–11 tháng cho tôn mạ và thép xây dựng, công suất sử dụng nhà máy Nam Kim Phú Mỹ, kết quả quý 1 niên độ 2026–2027 của Hoa Sen, ĐHCĐ bất thường Nam Kim 12/12/2026 về góp thêm 1.500 tỷ vào Tôn Nam Kim Phú Mỹ. Phân tích 28/11/2026. Thêm (11/12): sản lượng tôn mạ xuất sang Mexico sau thuế mới.",
    "related_data": [
     "Bức tranh ngành › Tôn mạ & ống",
@@ -1351,8 +1490,8 @@
   {
    "id": "rao-can-xuat-khau",
    "title": "Rào cản EU, Mỹ, Canada",
-   "background": "EU áp hạn ngạch khoảng 18,35 triệu tấn/năm từ 1/7/2026, vượt hạn ngạch chịu thuế 50%; phần của Việt Nam khoảng 1,6 triệu tấn, trong đó thép mạ khoảng 470.000 tấn. Từ 17/11/2026 EU còn áp thuế chống bán phá giá 16% với thép cán nguội Việt Nam. Xuất khẩu sang EU 6 tháng giảm 14,2% trong khi sang Mỹ tăng 35,1%; 9 tháng tổng xuất khẩu đạt 8,89 triệu tấn (+12,6%). Tin tích cực: Australia chấm dứt điều tra tôn mạ kẽm (19/6/2026) và Mỹ kết luận sơ bộ (24/11/2026) không có lẩn tránh thuế với thép chống ăn mòn gia công tại Indonesia từ thép cán nguội Việt Nam. Mexico chốt thuế chống bán phá giá tôn mạ Việt Nam từ 28/11/2026: 97–224 USD/tấn (Hòa Phát 0,1576, Hoa Sen 0,2241, Nam Kim 0,1694, Tôn Đông Á 0,0972 USD/kg), cao hơn mức 6,4–10,84% năm 2023.",
-   "next_check": "Theo dõi: kết luận cuối cùng của Mỹ về vụ chống lẩn tránh qua Indonesia, tốc độ dùng hạn ngạch EU của Việt Nam, lượng xuất khẩu sang EU tháng 11–12 sau thuế 16%; chưa tìm được bài có ngày đăng về biện pháp hạn ngạch thép của Canada để cập nhật. Phân tích 28/11/2026. Thêm: tác động thuế Mexico lên xuất khẩu tôn mạ quý 4–quý 1/2027 của Hoa Sen, Nam Kim, Hòa Phát. Cập nhật 11/12/2026.",
+   "background": "EU áp hạn ngạch khoảng 18,35 triệu tấn/năm từ 1/7/2026, vượt hạn ngạch chịu thuế 50%; phần của Việt Nam khoảng 1,6 triệu tấn, trong đó thép mạ khoảng 470.000 tấn. Từ 17/11/2026 EU còn áp thuế chống bán phá giá 16% với thép cán nguội Việt Nam. Xuất khẩu sang EU 6 tháng giảm 14,2% trong khi sang Mỹ tăng 35,1%; 9 tháng tổng xuất khẩu đạt 8,89 triệu tấn (+12,6%). Tin tích cực: Australia chấm dứt điều tra tôn mạ kẽm (19/6/2026) và Mỹ kết luận sơ bộ (24/11/2026) không có lẩn tránh thuế với thép chống ăn mòn gia công tại Indonesia từ thép cán nguội Việt Nam. Mexico chốt thuế chống bán phá giá tôn mạ Việt Nam từ 28/11/2026: 97–224 USD/tấn (Hòa Phát 0,1576, Hoa Sen 0,2241, Nam Kim 0,1694, Tôn Đông Á 0,0972 USD/kg), cao hơn mức 6,4–10,84% năm 2023. Anh khởi xướng điều tra chống bán phá giá thép mạ Việt Nam ngày 2/12/2026 (AD0098, 67 mã hàng).",
+   "next_check": "Theo dõi: kết luận cuối cùng của Mỹ về vụ chống lẩn tránh qua Indonesia, tốc độ dùng hạn ngạch EU của Việt Nam, lượng xuất khẩu sang EU tháng 11–12 sau thuế 16%; chưa tìm được bài có ngày đăng về biện pháp hạn ngạch thép của Canada để cập nhật. Phân tích 28/11/2026. Thêm: tác động thuế Mexico lên xuất khẩu tôn mạ quý 4–quý 1/2027 của Hoa Sen, Nam Kim, Hòa Phát. Cập nhật 11/12/2026. Thêm (18/12): kết luận sơ bộ vụ Anh AD0098.",
    "related_data": [
     "Bức tranh ngành › Tôn mạ & ống",
     "?sub=coat#mt2"
@@ -1391,8 +1530,8 @@
   {
    "id": "trung-quoc",
    "title": "Trung Quốc cắt sản lượng & xuất khẩu",
-   "background": "Thép thô Trung Quốc tháng 10/2026 đạt 70,83 triệu tấn, giảm 6,9% theo ngày so với tháng 9; chỉ khoảng 10% nhà máy có lãi (năm trước 38%). Xuất khẩu thép Trung Quốc 10 tháng vẫn đạt 95,5 triệu tấn (-2,3%), riêng tháng 10 là 9,85 triệu tấn. Tại Việt Nam, nhập khẩu thép từ Trung Quốc 9 tháng giảm 8,8% còn 5,9 triệu tấn, nhưng HRC Trung Quốc rẻ hơn khoảng 6,34% và kết cấu thép nhập khẩu dự báo đạt 250.000 tấn năm 2026. Bộ Công Thương mở thêm vụ chống bán phá giá thép không gỉ cán nguội AD25 (6/11/2026). Cập nhật 8/12: xuất khẩu thép Trung Quốc tháng 11 đạt 10,72 triệu tấn (+7,4% cùng kỳ), 11 tháng 106,2 triệu tấn (-1,4%). Nhập khẩu thép Việt Nam 10 tháng 12,85 triệu tấn (+0,71%), từ Trung Quốc 6,41 triệu tấn (-14,73%), tỷ trọng còn 49,91%.",
-   "next_check": "Theo dõi: sản lượng thép thô Trung Quốc tháng 11 (NBS), xuất khẩu thép Trung Quốc tháng 12 và chính sách cấp phép 2027, lượng nhập vào Việt Nam tháng 11, tiến độ vụ AD25. Cập nhật 11/12/2026.",
+   "background": "Thép thô Trung Quốc tháng 10/2026 đạt 70,83 triệu tấn, giảm 6,9% theo ngày so với tháng 9; chỉ khoảng 10% nhà máy có lãi (năm trước 38%). Xuất khẩu thép Trung Quốc 10 tháng vẫn đạt 95,5 triệu tấn (-2,3%), riêng tháng 10 là 9,85 triệu tấn. Tại Việt Nam, nhập khẩu thép từ Trung Quốc 9 tháng giảm 8,8% còn 5,9 triệu tấn, nhưng HRC Trung Quốc rẻ hơn khoảng 6,34% và kết cấu thép nhập khẩu dự báo đạt 250.000 tấn năm 2026. Bộ Công Thương mở thêm vụ chống bán phá giá thép không gỉ cán nguội AD25 (6/11/2026). Cập nhật 8/12: xuất khẩu thép Trung Quốc tháng 11 đạt 10,72 triệu tấn (+7,4% cùng kỳ), 11 tháng 106,2 triệu tấn (-1,4%). Nhập khẩu thép Việt Nam 10 tháng 12,85 triệu tấn (+0,71%), từ Trung Quốc 6,41 triệu tấn (-14,73%), tỷ trọng còn 49,91%. Cập nhật 18/12: NBS công bố thép thô tháng 11/2026 6.788 vạn tấn (-2,9%), 11 tháng 86.401 vạn tấn (-3,1%).",
+   "next_check": "Theo dõi: xuất khẩu thép Trung Quốc tháng 12 và chính sách cấp phép 2027, nhập khẩu thép Trung Quốc theo mặt hàng tháng 11 (hải quan, ~20/12), lượng nhập vào Việt Nam tháng 11, tiến độ vụ AD25, thép thô tháng 12 (NBS giữa tháng 1/2027). Cập nhật 18/12/2026.",
    "related_data": [
     "Bức tranh ngành › Toàn ngành",
     "?sub=all#mt2"

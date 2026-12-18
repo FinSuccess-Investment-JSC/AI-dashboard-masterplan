@@ -67,6 +67,7 @@ SOURCES = {
     'NSO_PRICE_Q326': ('Cục Thống kê · Thông cáo giá tháng 9, quý III và 9 tháng 2026', 'S06'),
     'MAE_2025': ('Bộ NN&MT · Tổng kết xuất khẩu 2025 (Báo Chính phủ 31/12/2025)', 'S08'),
     'MAE_OCT26': ('Bộ NN&MT · Bản tin thương mại NLTS 10 tháng 2026', 'S08'),
+    'MAE_NOV26': ('Bộ NN&MT · Ước xuất nhập khẩu NLTS 11 tháng 2026 (Báo Chính phủ 04/12/2026; đơn giá, tổng theo Thời báo Tài chính 02/12/2026)', 'S08'),
     'CUSTOMS_X_0426': ('Cục Hải quan · Biểu 2X xuất khẩu tháng 4/2026 (sơ bộ)', 'S05'),
     'CUSTOMS_M_0426': ('Cục Hải quan · Biểu 2N nhập khẩu tháng 4/2026 (sơ bộ)', 'S05'),
     'WB_PINK_NOV26': ('World Bank · Pink Sheet tháng 11/2026', 'S10'),

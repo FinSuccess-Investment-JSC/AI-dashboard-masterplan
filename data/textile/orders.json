@@ -2,6 +2,22 @@
  "brands": [
   {
    "brand": "Nike",
+   "fiscal_quarter": "Q2 FY27",
+   "period_end": "2026-11-30",
+   "currency": "USD",
+   "inventory_m": 7500,
+   "inventory_yoy_pct": -3,
+   "revenue_yoy_pct": -11,
+   "mgmt_comment": "Revenue $11.0bn down 11% (reported and currency-neutral), declines in Greater China, North America and EMEA; GM +20bp to 40.8% on lower North America tariffs and supply-chain initiatives; inventory down 3% on product mix, partly offset by unit growth (released 17/12/2026)",
+   "sources": [
+    {
+     "label": "Nike Q2 FY27 press release (17/12/2026)",
+     "url": "https://about.nike.com/newsroom/releases/nike-inc-reports-fiscal-2027-second-quarter-results"
+    }
+   ]
+  },
+  {
+   "brand": "Nike",
    "fiscal_quarter": "Q1 FY27",
    "period_end": "2026-08-31",
    "currency": "USD",
@@ -17,34 +33,18 @@
    ]
   },
   {
-   "brand": "Nike",
-   "fiscal_quarter": "Q4 FY26",
-   "period_end": "2026-05-31",
-   "currency": "USD",
-   "inventory_m": 7500,
-   "inventory_yoy_pct": 0,
-   "revenue_yoy_pct": -1,
-   "mgmt_comment": "Inventory flat: higher units offset by mix; $986m expected IEEPA tariff recovery added ~900bp to GM",
-   "sources": [
-    {
-     "label": "Nike Q4 FY26 press release",
-     "url": "https://about.nike.com/newsroom/releases/nike-inc-reports-fiscal-2026-fourth-quarter-and-full-year-results"
-    }
-   ]
-  },
-  {
    "brand": "Adidas",
-   "fiscal_quarter": "Q2 2026",
-   "period_end": "2026-06-30",
+   "fiscal_quarter": "Q3 2026",
+   "period_end": "2026-09-30",
    "currency": "EUR",
-   "inventory_m": 5969,
-   "inventory_yoy_pct": 13,
-   "revenue_yoy_pct": 13,
-   "mgmt_comment": "Prioritised availability (World Cup) over inventory optimisation; first small US tariff refund received, US$250-300m potential refunds not in guidance",
+   "inventory_m": 5739,
+   "inventory_yoy_pct": 5,
+   "revenue_yoy_pct": 9,
+   "mgmt_comment": "Revenue EUR 7.25bn +9% (+7% currency-neutral); inventories -4% vs Q2 as World Cup stock converted, YoY +5% in euro (+2% c-n) vs EUR 5,471m; ~EUR 200m US tariff refund lifted GM to 54.3% (released 29/10/2026)",
    "sources": [
     {
-     "label": "adidas Q2 2026 ad-hoc release (Deutsche Boerse)",
-     "url": "https://live.deutsche-boerse.com/news/EQS-Adhoc-adidas-grows-top-line-14-and-achieves-record-sales-in-Q2-increases-full-year-top-line-guidance-32ebe0ea-82c7-4bfa-8076-f52718607d4b"
+     "label": "adidas Q3 2026 press release (29/10/2026)",
+     "url": "https://www.adidas-group.com/en/media/press-releases/adidas-achieves-record-results-in-the-third-quarter-of-2026-and-increases-full-year-profit-outlook"
     }
    ]
   },
@@ -66,53 +66,57 @@
   },
   {
    "brand": "Inditex",
-   "fiscal_quarter": "H1 FY2026 (Feb-Jul)",
-   "period_end": "2026-07-31",
+   "fiscal_quarter": "9M FY2026 (Feb-Oct)",
+   "period_end": "2026-10-31",
    "currency": "EUR",
-   "inventory_m": 3790,
-   "inventory_yoy_pct": 9.3,
-   "revenue_yoy_pct": 7.6,
-   "mgmt_comment": "Inventory grew faster than sales; higher freight/input costs from Middle East disruption; Aug-early Sep sales +9%",
+   "inventory_m": 5102,
+   "inventory_yoy_pct": 13.4,
+   "revenue_yoy_pct": 8.4,
+   "mgmt_comment": "Sales EUR 30,525m +8.4%; inventory grew 5pp faster than sales, company says 'in line with strong operating performance' and 'of high quality'; 1-28 Nov sales +8% constant currency (results 02/12/2026)",
    "sources": [
     {
-     "label": "Textalks on Inditex H1 2026",
-     "url": "https://textalks.com/?p=85402"
+     "label": "Modaes 02/12/2026 – Inditex 9M balance sheet",
+     "url": "https://www.modaes.com/global/companies/inditex-increases-its-cash-balance-by-22-and-boosts-its-financial-investments-to-more-than-66-billion"
     },
     {
-     "label": "FashionUnited on Inditex H1 2026",
-     "url": "https://fashionunited.uk/news/business/inditex-hits-new-high-reports-profit-of-2-98-billion-euros-with-7-6-percent-growth-through-july/2026090990227"
+     "label": "FashionUnited 02/12/2026 – Inditex 9M sales",
+     "url": "https://fashionunited.uk/news/business/inditex-surpasses-30-billion-euros-in-sales-as-profit-rises-7-8-percent-through-october/2026120291665"
     }
    ]
   },
   {
    "brand": "Gap",
-   "fiscal_quarter": "Q2 FY2026",
-   "period_end": "2026-08-01",
+   "fiscal_quarter": "Q3 FY2026",
+   "period_end": "2026-10-31",
    "currency": "USD",
-   "inventory_m": 2297,
-   "inventory_yoy_pct": 0.1,
-   "revenue_yoy_pct": -2,
-   "mgmt_comment": "$417m net IEEPA tariff recovery in COGS; now assumes ~10% incremental tariff rate vs high-teens before",
+   "inventory_m": 2305,
+   "inventory_yoy_pct": -6,
+   "revenue_yoy_pct": 2,
+   "mgmt_comment": "Net sales $4.0bn +2%, comps flat; inventory $2,305m vs $2,459m (-6%); YTD $420m net IEEPA tariff recovery in COGS; FY2026 sales guidance cut to roughly flat (released 19/11/2026)",
    "sources": [
     {
-     "label": "Gap Q2 FY2026 8-K Ex.99.1",
-     "url": "https://www.sec.gov/Archives/edgar/data/0000039911/000162828026059262/q22026eprexhibit991.htm"
+     "label": "Gap Q3 FY2026 8-K Ex.99.1 (19/11/2026)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000039911/000162828026075088/q32026eprexhibit991.htm"
     }
    ]
   },
   {
    "brand": "Fast Retailing",
-   "fiscal_quarter": "Q3 FY2026 (9M Sep-May)",
-   "period_end": "2026-05-31",
+   "fiscal_quarter": "FY2026 (Sep 2025-Aug 2026)",
+   "period_end": "2026-08-31",
    "currency": "JPY",
-   "inventory_m": 497659,
-   "inventory_yoy_pct": null,
-   "revenue_yoy_pct": 17.1,
-   "mgmt_comment": "Inventory down JPY13.2bn vs Aug-2025 year-end (YoY not stated); revenue YoY is 9-month cumulative",
+   "inventory_m": 617243,
+   "inventory_yoy_pct": 20.8,
+   "revenue_yoy_pct": 16.6,
+   "mgmt_comment": "Revenue JPY 3,963.4bn +16.6%; inventories JPY 617,243m vs 510,958m at 31/8/2025 (+JPY 106.3bn, +20.8%) (announced 08/10/2026)",
    "sources": [
     {
-     "label": "Fast Retailing Q3 FY2026 results (HKEX)",
-     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0709/2026070900203.pdf"
+     "label": "Fast Retailing FY2026 consolidated results (tanshin, EN)",
+     "url": "https://www.fastretailing.com/eng/ir/library/pdf/tanshin202608_4q_eng.pdf"
+    },
+    {
+     "label": "Fast Retailing FY2026 results (HKEX)",
+     "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100800271.pdf"
     }
    ]
   }
@@ -445,6 +449,28 @@
     {
      "label": "MekongAsean",
      "url": "https://mekongasean.vn/vinatex-vuot-ke-hoach-loi-nhuan-nam-2026-sau-9-thang-60241.html"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "source_org": "VITAS",
+   "signal": "11T/2026 XK ước 43,61 tỷ USD (+4,3%), cả năm khoảng 48 tỷ USD; kết thúc đàm phán Hiệp định ART giảm rủi ro thuế, củng cố niềm tin nhà mua hàng; mục tiêu 2027: 51–52 tỷ USD.",
+   "sources": [
+    {
+     "label": "Vietnam.vn (theo Báo Đầu tư) 16/12/2026",
+     "url": "https://www.vietnam.vn/xuat-khau-det-may-2027-va-tac-dong-tu-ket-thuc-dam-phan-hiep-dinh-art"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "source_org": "Vinatex",
+   "signal": "Chủ tịch Lê Tiến Trường dự báo thuế Mỹ với dệt may khoảng 20% sau Tuyên bố chung ART (14/12), thay vì tối đa 35%; ổn định thuế giúp người mua Mỹ và nhà may chốt giá. Vinatex ước 2026 doanh thu hợp nhất 20.800 tỷ đồng (+7%), LNTT 1.940 tỷ đồng (+32%).",
+   "sources": [
+    {
+     "label": "Người Quan Sát 17/12/2026",
+     "url": "https://nguoiquansat.vn/viet-nam-ket-thuc-dam-phan-thuong-mai-voi-hoa-ky-chu-tich-vinatex-du-bao-mat-hang-det-may-chi-chiu-thue-20-333871.html"
     }
    ]
   }

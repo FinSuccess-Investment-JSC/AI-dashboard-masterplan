@@ -170,19 +170,22 @@ if(pa.length&&document.getElementById('chPang')){
  sourceLine('chPang',[SRC.vasep],short(pa.at(-1).date),'VASEP, giá tại Đồng Tháp theo tuần, điểm giữa khoảng giá: cá tra thịt trắng 0,7–1 kg/con và cá tra giống. Hai mắt xích khác nhau, không thay thế nhau.');
  insight('chPang','Cá nguyên liệu đi trong vùng 25–33 nghìn đ/kg từ 2023, trên giá thành nuôi 24–26 nghìn đ/kg (DN Hội nhập): hộ nuôi có lãi nên cung ổn định. Cá giống biến động mạnh theo mùa (cao đầu năm, thấp giữa năm); giá giống cao đầu 2026 báo hiệu thả nuôi nhiều, có thể làm cá nguyên liệu dồi dào hơn cuối năm.');
 }
-const VA=['VASEP – XK thủy sản 10 tháng (04/11/2026)','https://vasep.com.vn/san-pham-xuat-khau/tin-tong-hop/xuat-nhap-khau/xuat-khau-thuy-san-10-thang-vuot-10-4-ty-usd-tang-truong-kha-nhung-tom-va-thi-truong-my-chung-lai-38645.html'];
+const VA=['TTXVN/Sức khỏe & Đời sống dẫn VASEP – XK thủy sản 11 tháng (08/12/2026)','https://suckhoedoisong.vn/xuat-khau-thuy-san-huong-toi-moc-125-ty-usd-trong-nam-2026-169261208065038322.htm'];
+const VA_TOM=['VASEP – XK tôm 11 tháng (17/12/2026)','https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-viet-nam-11-thang-dat-4-6-ty-usd-va-thach-thuc-tu-cac-thi-truong-lon-40014.html'];
+const VA_CT=['VASEP – XK cá tra 11 tháng (15/12/2026)','https://vasep.com.vn/san-pham-xuat-khau/ca-tra/xuat-nhap-khau/xuat-khau-ca-tra-dat-2-2-ty-usd-huong-toi-nang-cao-gia-tri-san-pham-40036.html'];
+const VA_CN=['VASEP – XK cá ngừ 11 tháng (16/12/2026)','https://vasep.com.vn/san-pham-xuat-khau/ca-ngu/xuat-nhap-khau/xuat-khau-ca-ngu-2026-ban-do-thi-truong-dang-dinh-hinh-lai-dong-luc-tang-truong-40072.html'];
 if(document.getElementById('chVasep')){
- ctBar('chVasep',{categories:['Tôm','Cá tra','Cá ngừ'],series:[{name:'10T/2026',color:C.navy,values:[4.2199,2.0,0.8172]}],unit:'tỷ USD',digits:2,aria:'XK tôm, cá tra, cá ngừ 10T/2026'});
- fillTable('tbl-vasep',['Chỉ tiêu','10T/2026','So cùng kỳ'],[['XK thủy sản','10,459 tỷ USD','+12,1%'],['Tháng 10/2026 (VASEP ước)','1,315 tỷ USD','+13,5%'],['Tôm các loại','4,22 tỷ USD','+9,0%'],['Cá tra','tiến sát 2 tỷ USD','+11%'],['Cá ngừ','817 triệu USD','+5,1%']]);
- sourceLine('chVasep',[VA],'10T/2026','Số VASEP (theo mã HS của hiệp hội, khác chút số hải quan tổng). Cá tra VASEP ghi "tiến sát 2 tỷ USD", vẽ 2,0.'+(()=>{const o=ex.find(r=>ym(r.date)==='2026-10');return o?' Tháng 10 theo Hải quan (chart XK theo tháng): '+nf(o.value,1)+' triệu USD ('+signed(yoyAt(ex,o),1)+'% YoY), khác số ước VASEP; hai nguồn không cộng lẫn.':''})(),false);
- insight('chVasep','Tôm 4,22 tỷ USD (+9,0%) lớn gấp hơn hai lần cá tra nhưng tăng chậm hơn tổng ngành (+12,1%) và cá tra (+11%); tháng 10 XK tôm giảm 6,1% so cùng kỳ (VASEP).');
+ ctBar('chVasep',{categories:['Tôm','Cá tra','Cá ngừ'],series:[{name:'11T/2026',color:C.navy,values:[4.6,2.2,0.902]}],unit:'tỷ USD',digits:2,aria:'XK tôm, cá tra, cá ngừ 11T/2026'});
+ fillTable('tbl-vasep',['Chỉ tiêu','11T/2026','So cùng kỳ'],[['XK thủy sản','11,5 tỷ USD','+11,7%'],['Tháng 11/2026 (VASEP ước)','1,1 tỷ USD','+13,2%'],['Tôm các loại','4,6 tỷ USD','+8,1% (T11 +0,5%)'],['Cá tra','2,2 tỷ USD','+10% (T11 221 triệu USD, +13%)'],['Cá ngừ','gần 902 triệu USD','+7% (T11 86 triệu USD, +32%)']]);
+ sourceLine('chVasep',[VA_TOM,VA_CT,VA_CN,VA],'11T/2026','Tôm, cá tra, cá ngừ lấy từ bản tin VASEP từng mặt hàng (cá ngừ theo số Hải quan VASEP dẫn); tổng ngành và tháng 11 (ước) theo VASEP qua TTXVN 08/12/2026. Bài TTXVN ghi tôm trên 4,6 tỷ USD +8%, cá tra gần 2,2 tỷ USD +10,5% (số ước sớm), lệch nhẹ với bản tin VASEP mặt hàng.'+(()=>{const o=ex.find(r=>ym(r.date)==='2026-11');return o?' Tháng 11 theo Hải quan (chart XK theo tháng): '+nf(o.value,1)+' triệu USD ('+signed(yoyAt(ex,o),1)+'% YoY), khác số ước VASEP; hai nguồn không cộng lẫn.':''})(),false);
+ insight('chVasep','Tôm 4,6 tỷ USD (+8,1%) lớn gấp đôi cá tra nhưng tăng chậm hơn tổng ngành (+11,7%) và cá tra (+10%); riêng tháng 11 XK tôm chỉ +0,5% so cùng kỳ (VASEP).');
 }
 if(document.getElementById('chMkt2')){
- const cats=['Trung Quốc + HK','Mỹ','ASEAN'];
- ctBar('chMkt2',{categories:cats,series:[{name:'10T/2026',color:C.navy,values:[2.62,1.63,0.722]}],unit:'tỷ USD',digits:2,aria:'XK thủy sản 10T/2026 theo thị trường'});
- fillTable('tbl-mkt2',['Thị trường','10T/2026','So cùng kỳ'],[['Trung Quốc + Hồng Kông','2,62 tỷ USD','+30,3%'],['Mỹ','1,63 tỷ USD','−1,2% (tháng 10 −11,8%)'],['ASEAN','722 triệu USD','+22,9%'],['EU','—','+1,1%'],['Nhật Bản','—','+2,8%']]);
- sourceLine('chMkt2',[VA],'10T/2026','VASEP không nêu kim ngạch EU, Nhật trong bài (chỉ %), nên không vẽ hai thị trường này.',false);
- insight('chMkt2','Trung Quốc – Hồng Kông lớn hơn Mỹ 1,6 lần và tăng 30%, Mỹ chuyển sang giảm (tháng 10 −11,8%): dịch chuyển cơ cấu tiếp diễn sau Mục 301.');
+ const cats=['Trung Quốc','Mỹ','ASEAN'];
+ ctBar('chMkt2',{categories:cats,series:[{name:'11T/2026',color:C.navy,values:[2.9,1.8,0.805]}],unit:'tỷ USD',digits:2,aria:'XK thủy sản 11T/2026 theo thị trường'});
+ fillTable('tbl-mkt2',['Thị trường','11T/2026','So cùng kỳ'],[['Trung Quốc','gần 2,9 tỷ USD','+28,6%'],['Mỹ','gần 1,8 tỷ USD','tương đương cùng kỳ'],['ASEAN','gần 805 triệu USD','+21,3%']]);
+ sourceLine('chMkt2',[VA],'11T/2026','Số tròn "gần" theo VASEP qua TTXVN (08/12/2026), vẽ 2,9 / 1,8 / 0,805. Bài ghi "Trung Quốc"; kỳ 10T VASEP ghi Trung Quốc + Hồng Kông 2,62 tỷ USD (+30,3%), Mỹ 1,63 tỷ USD (−1,2%). Không nêu EU, Nhật nên không vẽ.',false);
+ insight('chMkt2','Trung Quốc gần 2,9 tỷ USD (+28,6%), lớn hơn Mỹ khoảng 1,6 lần; Mỹ đi ngang (gần 1,8 tỷ USD) sau Mục 301 và POR20 tôm: tăng trưởng 11 tháng đến từ Trung Quốc và ASEAN (+21,3%).');
 }
 const sm=S('soymeal'),co=S('corn');
 if(sm.length&&document.getElementById('chFeed')){
@@ -344,7 +347,7 @@ window.SEAFOOD_BRIEF={
  segs:[['Cá tra','VHC · ANV · IDI',smY!=null&&smY>10?'down':'flat','Thức ăn '+signed(smY,0)+'% · CBPG POR21'],['Tôm','FMC · MPC · CMX',shY!=null&&shY<-5?'up':'flat','Tôm nguyên liệu '+signed(shY,0)+'%'],['Đa ngành','ASM','flat','Lãi vay cao']],
  headers:['Biến số đang thay đổi','Đang thấy (số mới nhất)','Đổi đánh giá khi','','Hưởng lợi ▲ / chịu thiệt ▼'],
  score,
- events:[['Đầu tháng','Hải quan, VASEP: XK tháng trước'],['Hằng tháng','VHC, FMC công bố doanh số tháng'],['20–30/10','BCTC quý III'],['~05/2027','Sơ bộ POR20 tôm; đã có cuối POR19 (06/11/2026) (đếm ngược ở tab Thuế); sơ bộ POR22 cá tra'],['Pending đợt 2','CNA Ecuador: XK tôm theo nước (xlsx tháng)']]
+ events:[['Đầu tháng','Hải quan, VASEP: XK tháng trước'],['Hằng tháng','VHC, FMC công bố doanh số tháng'],['20–30/10','BCTC quý III'],['~05/2027','Sơ bộ POR20 tôm; đã có cuối POR19 (06/11/2026) (đếm ngược ở tab Thuế); kết luận cuối POR22 cá tra (sơ bộ 16/11/2026: ANV 2,61 USD/kg)'],['Pending đợt 2','CNA Ecuador: XK tôm theo nước (xlsx tháng)']]
 };
 // Tôm: số mới nhất cho Triển vọng (ts-02, ts-05 biến 2), lấy động từ dữ liệu trên trang.
 {const L=cm50.at(-1),M=window.SHRIMP_MARKET?.blocks||{},vn=(M.vn_monthly?.total||[]).filter(r=>r[3]==='reported').at(-1),usv=M.us_price?.VN||[],ul=usv.at(-1),up=ul?usv.find(r=>r[0]===String(+ul[0].slice(0,4)-1)+ul[0].slice(4)):null;

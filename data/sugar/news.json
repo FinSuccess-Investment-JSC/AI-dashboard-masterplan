@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-18",
   "articles": [
     {
       "id": "s1",
@@ -182,6 +182,20 @@
       "title": "New York sugar gives back part of its gains in november",
       "url": "https://safras.com.br/eng/new-york-sugar-gives-back-part-of-its-gains-in-november/",
       "published_at": "2026-12-04"
+    },
+    {
+      "id": "s28",
+      "source_name": "Bộ Công Thương (Cục Xuất nhập khẩu)",
+      "title": "Bộ Công Thương tổ chức phân giao hạn ngạch thuế quan nhập khẩu đường bổ sung năm 2026 theo phương thức đấu giá",
+      "url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-to-chuc-phan-giao-han-ngach-thue-quan-nhap-khau-duong-bo-sung-nam-2026-theo-phuong-thuc-dau-gia.html",
+      "published_at": "2026-12-10"
+    },
+    {
+      "id": "s29",
+      "source_name": "Tiền Phong",
+      "title": "Đường trong nước dư thừa, vì sao vẫn nhập thêm trước Tết?",
+      "url": "https://tienphong.vn/duong-trong-nuoc-du-thua-vi-sao-van-nhap-them-truoc-tet-post1902649.tpo",
+      "published_at": "2026-12-13"
     }
   ],
   "events": [
@@ -829,6 +843,59 @@
         "s27"
       ],
       "impact": "Biến số liên quan: cân đối cung cầu 2026/27 và hướng đi của giá đường thô."
+    },
+    {
+      "id": "sg27",
+      "title": "Bộ Công Thương đấu giá bổ sung 64.000 tấn hạn ngạch nhập khẩu đường 2026, phiên 31/12",
+      "summary": "Hội đồng phân giao (thông báo 10/12/2026) đưa ra đấu giá 64.000 tấn hạn ngạch thuế quan nhập khẩu đường (HS 17.01) bổ sung năm 2026, tối đa 20.000 tấn mỗi thương nhân, giá khởi điểm 2,3 triệu đồng/tấn, bước giá 50.000 đồng/tấn. Nhận hồ sơ 11/12–19/12/2026; phiên đấu giá dự kiến 8h30 ngày 31/12/2026.",
+      "new_information": "Phần còn lại sau phiên 18/11 (139.000 tấn, mới phân giao 75.000 tấn) được đem đấu giá lại; hạn ngạch hiệu lực đến 31/3/2027, trùng cao điểm vụ ép.",
+      "key_figures": [
+        "Hạn ngạch bổ sung: 64.000 tấn",
+        "Giá khởi điểm: 2,3 triệu đồng/tấn",
+        "Tối đa 20.000 tấn/thương nhân"
+      ],
+      "companies": [],
+      "segments": [
+        "Việt Nam"
+      ],
+      "category": "policy",
+      "topic_ids": [
+        "phong-ve",
+        "gia-trong-nuoc"
+      ],
+      "importance": 2,
+      "event_date": "2026-12-10",
+      "article_ids": [
+        "s28",
+        "s29"
+      ],
+      "impact": "Biến số liên quan: nguồn cung đường quý I/2027 và giá đường nội địa đầu vụ 2026/27."
+    },
+    {
+      "id": "sg28",
+      "title": "VSSA kiến nghị không nhập thêm đường; ước 0,8–1 triệu tấn đường lậu trên thị trường",
+      "summary": "Chủ tịch VSSA Nguyễn Văn Lộc: nhu cầu khoảng 2,5 triệu tấn/năm, sản xuất trong nước và nhập chính ngạch 1,6–1,7 triệu tấn, thị trường còn khoảng 800.000–1 triệu tấn đường nhập lậu, không rõ nguồn gốc. Hiệp hội ước gần 2,7 triệu tấn đường bất hợp pháp lưu thông 2023–2025. Giá đường niên vụ 2025/26 chỉ bằng 68% bình quân khu vực, có lúc 16.500 đồng/kg.",
+      "new_information": "VSSA đã gửi văn bản tới Bộ Công Thương, Bộ NN&MT kiến nghị không nhập thêm, nhưng Bộ Công Thương vẫn đấu giá phần hạn ngạch còn lại; giá thu mua mía giảm niên vụ thứ hai liên tiếp.",
+      "key_figures": [
+        "Đường lậu: 800.000–1 triệu tấn",
+        "2023–2025: gần 2,7 triệu tấn đường bất hợp pháp",
+        "Giá đường 25/26: 68% bình quân khu vực"
+      ],
+      "companies": [],
+      "segments": [
+        "Việt Nam"
+      ],
+      "category": "domestic",
+      "topic_ids": [
+        "gia-trong-nuoc",
+        "phong-ve"
+      ],
+      "importance": 2,
+      "event_date": "2026-12-13",
+      "article_ids": [
+        "s29"
+      ],
+      "impact": "Biến số liên quan: giá đường bán buôn dịp Tết và giá mía vụ 2026/27."
     }
   ],
   "topics": [
@@ -865,8 +932,8 @@
     {
       "id": "gia-trong-nuoc",
       "title": "Giá đường trong nước, HFCS và đường lậu",
-      "background": "Niên vụ 2025/26 sản xuất 1,326 triệu tấn đường, giá bình quân giảm hơn 3.000 đồng/kg. Giá trong nước hồi lên 18.000–19.400 đồng/kg đầu tháng 10 rồi giảm nhẹ, vẫn thấp nhất khu vực. HFCS nhập 10 tháng 2026 đạt 205.885 tấn (111% cùng kỳ); doanh nghiệp nhỏ như SLS lãi giảm mạnh. Cập nhật phân tích 28/11/2026.",
-      "next_check": "Theo dõi: VSSA khai mạc vụ ép 2026/27 và giá mía, giá đường bán buôn tháng 12, đề xuất thuế tiêu thụ đặc biệt với HFCS.",
+      "background": "Niên vụ 2025/26 sản xuất 1,326 triệu tấn đường, giá bình quân giảm hơn 3.000 đồng/kg. Giá trong nước hồi lên 18.000–19.400 đồng/kg đầu tháng 10 rồi giảm nhẹ, vẫn thấp nhất khu vực. HFCS nhập 10 tháng 2026 đạt 205.885 tấn (111% cùng kỳ); doanh nghiệp nhỏ như SLS lãi giảm mạnh. Cập nhật phân tích 28/11/2026. Cập nhật 18/12: VSSA (Tiền Phong 13/12) ước 800.000–1 triệu tấn đường lậu trên thị trường, giá đường 2025/26 chỉ bằng 68% bình quân khu vực; giá thu mua mía giảm niên vụ thứ hai liên tiếp.",
+      "next_check": "Theo dõi: kết quả đấu giá hạn ngạch bổ sung 31/12/2026, giá đường bán buôn dịp Tết, giá mía vụ 2026/27, HFCS 11–12 tháng 2026, đề xuất thuế tiêu thụ đặc biệt với HFCS.",
       "related_data": [
         "Bức tranh ngành › 03 Việt Nam",
         "?sub=vn#mt2"
@@ -875,8 +942,8 @@
     {
       "id": "phong-ve",
       "title": "Phòng vệ thương mại với đường Thái Lan",
-      "background": "Bộ Công Thương gia hạn thuế chống bán phá giá, chống trợ cấp đường mía Thái Lan thêm 5 năm đến 15/6/2031 (QĐ 1309/QĐ-BCT) và áp dụng chống lẩn tránh (QĐ 1310/QĐ-BCT). Ngành đề nghị thêm thuế tiêu thụ đặc biệt 20% với đồ uống dùng HFCS. Cập nhật phân tích 28/11/2026.",
-      "next_check": "Theo dõi: hạn ngạch thuế quan nhập khẩu đường 2027 và các vụ điều tra lẩn tránh mới (chưa có bài đã kiểm).",
+      "background": "Bộ Công Thương gia hạn thuế chống bán phá giá, chống trợ cấp đường mía Thái Lan thêm 5 năm đến 15/6/2031 (QĐ 1309/QĐ-BCT) và áp dụng chống lẩn tránh (QĐ 1310/QĐ-BCT). Ngành đề nghị thêm thuế tiêu thụ đặc biệt 20% với đồ uống dùng HFCS. Cập nhật phân tích 28/11/2026. Cập nhật 18/12: Bộ Công Thương đấu giá bổ sung 64.000 tấn hạn ngạch 2026 (giá khởi điểm 2,3 triệu đồng/tấn, phiên 31/12/2026, hiệu lực đến 31/3/2027) dù VSSA kiến nghị không nhập thêm.",
+      "next_check": "Theo dõi: kết quả phiên đấu giá 31/12/2026, hạn ngạch thuế quan nhập khẩu đường 2027 và các vụ điều tra lẩn tránh mới.",
       "related_data": [
         "Bức tranh ngành › 04 Chính sách",
         "?sub=policy#mt2"

@@ -1,6 +1,6 @@
 {
  "cluster_id": "caimep",
- "as_of": "2026-11-30",
+ "as_of": "2026-12-18",
  "channels": [
   {
    "id": "vt_thivai_0_cmit",
@@ -1290,7 +1290,7 @@
    "routes": null,
    "services": null,
    "cod": "2030 (GĐ1)",
-   "note": "Khu vực riêng, không nằm trên sông Thị Vải. QĐ 2155/QĐ-UBND 11/4/2026; vốn 128.872 tỷ đồng (~4,9 tỷ USD). GĐ1 tối đa 4 bến, 4,8 triệu TEU đến 2030; 16,9 triệu TEU, 13 bến, 7,5 km cầu cảng đến 2047 (berth_length là quy mô cuối). VIMC đề xuất luồng tối thiểu -18,5 m.",
+   "note": "Khu vực riêng, không nằm trên sông Thị Vải. QĐ 2155/QĐ-UBND 11/4/2026; vốn 128.872 tỷ đồng (~4,9 tỷ USD). GĐ1 tối đa 4 bến, 4,8 triệu TEU đến 2030; 16,9 triệu TEU, 13 bến, 7,5 km cầu cảng đến 2047 (berth_length là quy mô cuối). VIMC đề xuất luồng tối thiểu -18,5 m. Nhà đầu tư phấn đấu khởi công trong năm 2027 (Thanh Niên 23/11/2026; TP.HCM từng yêu cầu tháng 10/2026).",
    "src": [
     {
      "url": "https://maritime-executive.com/article/ho-chi-minh-city-approves-5b-msc-container-terminal",
@@ -1306,6 +1306,11 @@
      "url": "https://vcci.com.vn/news/vimc-kien-nghi-dung-von-ngan-sach-nang-cap-luong-hang-hai-phuc-vu-sieu-cang-can-gio",
      "what": "luồng -18,5 m",
      "date": "2026-11-06"
+    },
+    {
+     "url": "https://thanhnien.vn/kien-nghi-nang-cap-luong-cai-mep-thi-vai-de-sieu-tau-container-cap-cang-can-gio-185261123175003079.htm",
+     "what": "mốc khởi công 2027, đề xuất luồng -18,5 m",
+     "date": "2026-11-23"
     }
    ]
   }

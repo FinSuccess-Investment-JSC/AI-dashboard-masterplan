@@ -8,7 +8,7 @@
    "scope": "Global price of Barley, bình quân tháng; IMF Primary Commodity Prices",
    "source_name": "IMF Primary Commodity Prices qua FRED (PBARLUSDM)",
    "source_url": "https://fred.stlouisfed.org/series/PBARLUSDM",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-18",
    "records": [
     {
      "period": "2018-01",
@@ -433,6 +433,10 @@
     {
      "period": "2026-10",
      "value": 125.7479
+    },
+    {
+     "period": "2026-11",
+     "value": 124.2883
     }
    ]
   },
@@ -444,7 +448,7 @@
    "scope": "Global price of Aluminum, bình quân tháng; IMF Primary Commodity Prices",
    "source_name": "IMF Primary Commodity Prices qua FRED (PALUMUSDM)",
    "source_url": "https://fred.stlouisfed.org/series/PALUMUSDM",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-18",
    "records": [
     {
      "period": "2018-01",
@@ -869,6 +873,10 @@
     {
      "period": "2026-10",
      "value": 3060.8809
+    },
+    {
+     "period": "2026-11",
+     "value": 3091.6438
     }
    ]
   },
@@ -880,7 +888,7 @@
    "scope": "Global price of Rice, Thailand, bình quân tháng; IMF Primary Commodity Prices",
    "source_name": "IMF Primary Commodity Prices qua FRED (PRICENPQUSDM)",
    "source_url": "https://fred.stlouisfed.org/series/PRICENPQUSDM",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-18",
    "records": [
     {
      "period": "2018-01",
@@ -1300,11 +1308,15 @@
     },
     {
      "period": "2026-09",
-     "value": 466.4545
+     "value": 464.0
     },
     {
      "period": "2026-10",
-     "value": 467.0
+     "value": 460.1364
+    },
+    {
+     "period": "2026-11",
+     "value": 438.5238
     }
    ]
   },
@@ -1316,7 +1328,7 @@
    "scope": "Global price of Sugar, No. 11, World, bình quân tháng; IMF Primary Commodity Prices",
    "source_name": "IMF Primary Commodity Prices qua FRED (PSUGAISAUSDM)",
    "source_url": "https://fred.stlouisfed.org/series/PSUGAISAUSDM",
-   "last_verified": "2026-12-02",
+   "last_verified": "2026-12-18",
    "records": [
     {
      "period": "2018-01",
@@ -1741,6 +1753,10 @@
     {
      "period": "2026-10",
      "value": 20.2186
+    },
+    {
+     "period": "2026-11",
+     "value": 18.189
     }
    ]
   },

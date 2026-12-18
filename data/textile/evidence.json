@@ -361,5 +361,104 @@
   "quote": "Tổng số người lao động 6.720 6.625 5.552 5.798 5.489 [Năm 2021..Năm 2025]",
   "status": "match",
   "note": ""
+ },
+ {
+  "block": "dm-28",
+  "claim": "Nike Q2 FY27 tồn kho, doanh thu",
+  "value": "Tồn kho 7,5 tỷ USD −3%; doanh thu 11,0 tỷ USD −11%",
+  "url": "https://about.nike.com/newsroom/releases/nike-inc-reports-fiscal-2027-second-quarter-results",
+  "opened_at": "2026-12-18",
+  "quote": "Second quarter revenues were $11.0 billion, down 11 percent on a reported and currency-neutral basis ... Inventories for NIKE, Inc. were $7.5 billion, down 3 percent, primarily reflecting shifts in product mix, partially offset by unit growth.",
+  "status": "match",
+  "correct_value": "",
+  "note": "Công bố 17/12/2026; kỳ kết thúc 30/11/2026."
+ },
+ {
+  "block": "dm-28",
+  "claim": "adidas Q3 2026 tồn kho, doanh thu",
+  "value": "Tồn kho 5.739 triệu EUR (+5% EUR, +2% c-n YoY); doanh thu +9%",
+  "url": "https://www.adidas-group.com/en/media/press-releases/adidas-achieves-record-results-in-the-third-quarter-of-2026-and-increases-full-year-profit-outlook",
+  "opened_at": "2026-12-18",
+  "quote": "inventories declined 4% currency-neutral and in Euro terms to € 5,739 million at September 30, 2026 ... Year-on-year, inventories grew 2% currency-neutral and increased 5% in Euro terms (2025: € 5,471 million).",
+  "status": "match",
+  "correct_value": "",
+  "note": "Công bố 29/10/2026."
+ },
+ {
+  "block": "dm-28",
+  "claim": "Inditex 9T FY2026 tồn kho",
+  "value": "5.102 triệu EUR, +13,4%; doanh thu 30.525 triệu EUR +8,4%",
+  "url": "https://www.modaes.com/global/companies/inditex-increases-its-cash-balance-by-22-and-boosts-its-financial-investments-to-more-than-66-billion",
+  "opened_at": "2026-12-18",
+  "quote": "Inventory grew by 13.4%, reaching 5,102 million euros.",
+  "status": "match",
+  "correct_value": "",
+  "note": "Modaes 02/12/2026; chưa mở báo cáo gốc Inditex/CNMV."
+ },
+ {
+  "block": "dm-28",
+  "claim": "Gap Q3 FY2026 tồn kho",
+  "value": "2,3 tỷ USD, −6% YoY (bảng: 2.305 vs 2.459 triệu USD); doanh thu +2%",
+  "url": "https://www.sec.gov/Archives/edgar/data/0000039911/000162828026075088/q32026eprexhibit991.htm",
+  "opened_at": "2026-12-18",
+  "quote": "Ending inventory of $2.3 billion was down 6% compared to last year.",
+  "status": "match",
+  "correct_value": "",
+  "note": "8-K 19/11/2026; quý kết thúc 31/10/2026."
+ },
+ {
+  "block": "dm-28",
+  "claim": "Fast Retailing FY2026 tồn kho",
+  "value": "tồn kho tăng 106,2 tỷ JPY: 617.243 triệu JPY (31/8/2026) vs 510.958 (+20,8%); doanh thu +16,6%",
+  "url": "https://www.fastretailing.com/eng/ir/library/pdf/tanshin202608_4q_eng.pdf",
+  "opened_at": "2026-12-18",
+  "quote": "an increase of 106.2 billion yen in inventories",
+  "status": "match",
+  "correct_value": "",
+  "note": "Số dư đọc từ bảng cân đối (cột 2025: 510,958; 2026: 617,243); công bố 08/10/2026."
+ },
+ {
+  "block": "dm-20",
+  "claim": "OTEXA 10T/2026 nhập khẩu may mặc Mỹ",
+  "value": "Tổng 63,61 tỷ USD −4,59%; Việt Nam 14,26 tỷ +0,62%; Trung Quốc 7,78 tỷ −18,08%; Bangladesh 6,92 tỷ −2,29% (10,88%)",
+  "url": "https://www.tbsnews.net/economy/rmg/bangladesh-gains-us-apparel-market-share-imports-china-india-decline-1628521",
+  "opened_at": "2026-12-18",
+  "quote": "overall US apparel imports fell 4.59% year-on-year to $63.61 billion in the first 10 months of 2026 ... Vietnam's shipments increased 0.62% to $14.26 billion",
+  "status": "match",
+  "correct_value": "",
+  "note": "TBS 09/12/2026, OTEXA qua Bangladesh Apparel Voice; thị phần VN 22,4% tự tính."
+ },
+ {
+  "block": "mt7-news",
+  "claim": "XK dệt may 11T/2026 (VITIC)",
+  "value": "T11 3,87 tỷ USD (+8,02% YoY); 11T 44,54 tỷ USD (+4,17%)",
+  "url": "https://vinanet.vn/thuong-mai-cha/nganh-det-may-giu-nhip-tang-truong-417-trong-11-thang-nam-2026-818930.html",
+  "opened_at": "2026-12-18",
+  "quote": "Lũy kế 11 tháng năm 2026, xuất khẩu mặt hàng này của cả nước ước đạt trên 44,54 tỷ USD, tăng 4,17% so với cùng kỳ năm 2025",
+  "status": "match",
+  "correct_value": "",
+  "note": "Vinanet 06/12/2026, VITIC tính từ số Cục Thống kê; VITAS ước 43,61 tỷ (+4,3%), Chủ tịch Vinatex nêu 45,5 tỷ."
+ },
+ {
+  "block": "dm-18",
+  "claim": "Lương tối thiểu vùng 2027",
+  "value": "NĐ 399/2026/NĐ-CP, vùng I 5.700.000 đ, hiệu lực 1/1/2027",
+  "url": "https://nhandan.vn/tang-muc-luong-toi-thieu-vung-tu-ngay-112027-post999945.html",
+  "opened_at": "2026-12-18",
+  "quote": "Ngày 2/11, Phó Thủ tướng Chính phủ Phạm Thị Thanh Trà ký ban hành Nghị định số 399/2026/NĐ-CP ... Vùng I 5.700.000 27.400",
+  "status": "match",
+  "correct_value": "",
+  "note": "Nhân Dân 03/11/2026; chưa mở văn bản gốc trên vanban.chinhphu.vn."
+ },
+ {
+  "block": "dm-18",
+  "claim": "Tuyên bố chung ART Việt Nam – Hoa Kỳ",
+  "value": "Tuyên bố chung 14/12/2026: cơ bản kết thúc đàm phán, ART chưa ký (chuẩn bị ký và hiệu lực); chưa có mức thuế",
+  "url": "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-an-agreement-between-the-united-states-of-america-and-the-socialist-republic-of-viet-nam-on-reciprocal-fair-and-balanced-trade/",
+  "opened_at": "2026-12-18",
+  "quote": "have reached substantial conclusion in their negotiations for an Agreement ... The United States and Viet Nam will now begin their respective necessary internal processes to prepare the ART for signature and entry into force. ... Signed in duplicate, in English, on this 14th day of December, 2026.",
+  "status": "match",
+  "correct_value": "",
+  "note": "Mức ~20% cho dệt may là dự báo của Chủ tịch Vinatex (Người Quan Sát 17/12/2026)."
  }
 ]

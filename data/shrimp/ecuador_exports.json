@@ -294,7 +294,7 @@
  ],
  "bce_value_series": {
   "source_name": "Banco Central del Ecuador, Informacion Estadistica Mensual, cuadro 3.1.1 Exportaciones FOB por producto principal, column Camaron (miles USD, converted x1000)",
-  "source_url": "https://contenido.bce.fin.ec/documentos/PublicacionesNotas/Catalogo/IEMensual/m2096/IEM-311-e.xlsx",
+  "source_url": "https://contenido.bce.fin.ec/documentos/PublicacionesNotas/Catalogo/IEMensual/m2097/IEM-311-e.xlsx",
   "note": "Value only (no volume). Provisional figures, include re-exports (BCE note 1). Scope/level differs from CNA (BCE is higher); do not splice with CNA.",
   "records": [
    {
@@ -521,11 +521,16 @@
     "month": "2026-09",
     "value_usd": 871419856,
     "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2026-10",
+    "value_usd": 809271168,
+    "edition": "IEM m2097 (opened 2026-12-18)"
    }
   ]
  },
  "notes": [
   "Ecuador CNA: 2023-01 to 2026-05 (41 months). CNA had not posted Jun-Oct 2026 files at retrieval (latest upload 2026-07-01 = May 2026). Values taken from the RESUMEN year x month tables; the side column series in the May-2026 and Dec-2025 files has a copy error for 2023-01 (shows another month's figure), while the year x month table matches the Dec-2024 file (209,188,250 lbs / $518,157,909.93), so the table was used.",
-  "Ecuador BCE (value only): 2023-01 to 2026-09. BCE 'Camaron' FOB is consistently ~8-13% above CNA dollars (different source/scope: BCE = SENAE customs, provisional, includes re-exports). Use it only as a separate value series to extend past May 2026; do not mix with CNA kg to compute prices."
+  "Ecuador BCE (value only): 2023-01 to 2026-10 (2026-10 from IEM m2097, opened 2026-12-18; 2024-01..2026-09 unchanged vs m2096). BCE 'Camaron' FOB is consistently ~8-13% above CNA dollars (different source/scope: BCE = SENAE customs, provisional, includes re-exports). Use it only as a separate value series to extend past May 2026; do not mix with CNA kg to compute prices."
  ]
 }

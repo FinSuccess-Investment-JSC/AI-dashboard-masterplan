@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-18",
   "about": "Tab Chính sách ngành Nông nghiệp (Bức tranh ngành › 07). Một nhóm = một chỗ chính sách đánh vào chuỗi giá trị; mỗi module: câu hỏi, 1 dòng nhận định có số, 1 hình, chip tác động, phần gập Giải thích & căn cứ. Sửa file này rồi chạy scripts/build_agri_policy.py.",
   "groups": [
     {"id": "input", "n": 1, "label": "Đất, vốn & vùng lúa", "modules": ["1.1", "1.2", "1.3"]},
@@ -18,7 +18,7 @@
         "title": "Các đợt miễn thuế sử dụng đất nông nghiệp",
         "sub": "theo năm áp dụng · vạch đỏ: 12/2026",
         "axis": [2003, 2031],
-        "now": 2026.92,
+        "now": 2026.96,
         "rows": [
           {"label": "NQ 15/2003/QH11", "from": 2003, "to": 2010, "state": "past", "note": "miễn, giảm 2003–2010"},
           {"label": "NQ 55/2010/QH12", "from": 2011, "to": 2020, "state": "past", "note": "miễn 2011–2020"},
@@ -163,7 +163,7 @@
         "unit": "%",
         "from": 2024.0,
         "to": 2027.0,
-        "now": 2026.92,
+        "now": 2026.96,
         "steps": [
           {"from": 2024.0, "to": 2024.5, "v": 35},
           {"from": 2024.5, "to": 2027.0, "v": 15}
@@ -199,7 +199,7 @@
         "legal": [
           ["Thuế nhập khẩu", "15% từ 7/2024 (EO 62); mức 20% đã được nêu cho 2026 nhưng tới 09/01/2026 chưa được chính thức hóa"],
           ["Dừng nhập", "01/9/2025 – 31/12/2025, gạo thường và gạo xát kỹ"],
-          ["2026", "Bộ Nông nghiệp Philippines cho biết không đình chỉ nhập khẩu trong năm 2026; đến 03/8/2026 đã nhập 3,3 triệu tấn"],
+          ["2026", "Bộ Nông nghiệp Philippines cho biết không đình chỉ nhập khẩu trong năm 2026; đến 03/8/2026 đã nhập 3,3 triệu tấn; đến 10/12/2026 đã nhập 5,36 triệu tấn (số BPI), Bộ ước cả năm tối đa 5,6–5,7 triệu tấn"],
           ["Đang diễn ra", "Ủy ban Thuế quan Philippines điều tra tự vệ gạo nhập khẩu, dự kiến điều trần công khai 9/2026; đoàn liên ngành Việt Nam làm việc tại Manila 19–21/8/2026"]
         ],
         "sources": [
@@ -207,7 +207,8 @@
           {"label": "Báo Đầu tư, 15/01/2026", "url": "https://baodautu.vn/philippines-duy-tri-ke-hoach-nhap-khau-gao-viet-nam-d490934.html"},
           {"label": "The Star, 17/11/2025", "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/11/17/vietnam-exporters-wary-as-philippines-extends-rice-import-ban"},
           {"label": "Bộ Công Thương, 8/2026", "url": "https://moit.gov.vn/tin-tuc/hoat-dong/doan-cong-tac-lien-nganh-viet-nam-lam-viec-tai-philippines-ve-thuong-mai-gao.html"},
-          {"label": "Báo Nông nghiệp và Môi trường, 06/8/2026", "url": "https://nongnghiepmoitruong.vn/co-hoi-cho-gao-viet-khi-philippines-tiep-tuc-mo-cua-nhap-khau-d824738.html"}
+          {"label": "Báo Nông nghiệp và Môi trường, 06/8/2026", "url": "https://nongnghiepmoitruong.vn/co-hoi-cho-gao-viet-khi-philippines-tiep-tuc-mo-cua-nhap-khau-d824738.html"},
+          {"label": "GMA News, 15/12/2026", "url": "https://www.gmanetwork.com/news/money/economy/1012723/ph-rice-imports-hit-5-36-mt-as-of-dec-10-says-da/story/"}
         ]
       }
     },
@@ -258,16 +259,16 @@
       "block": "nn-cs-31",
       "short": "Lộ trình EUDR",
       "title": "EUDR áp dụng từ khi nào, bao nhiêu cà phê Việt phải chứng minh không phá rừng?",
-      "insight": "Sau hai lần lùi, EUDR áp dụng từ 30/12/2026 với doanh nghiệp lớn và vừa, 30/6/2027 với doanh nghiệp siêu nhỏ; EU chiếm 40,7% kim ngạch cà phê xuất khẩu 2025 của Việt Nam, khoảng 3,63 tỷ USD.",
+      "insight": "Sau hai lần lùi, EUDR áp dụng từ 30/12/2026 với doanh nghiệp lớn và vừa (Ủy ban châu Âu xác nhận ngày 15/12/2026), 30/6/2027 với doanh nghiệp siêu nhỏ; EU chiếm 40,7% kim ngạch cà phê xuất khẩu 2025 của Việt Nam, khoảng 3,63 tỷ USD.",
       "status": "Issued",
       "badge": "Sắp hiệu lực",
       "viz": {
         "type": "milestones",
         "title": "Ngày áp dụng EUDR qua các lần sửa đổi",
-        "sub": "◆ doanh nghiệp lớn, vừa · ○ doanh nghiệp nhỏ, siêu nhỏ · vạch đỏ: 02/12/2026",
+        "sub": "◆ doanh nghiệp lớn, vừa · ○ doanh nghiệp nhỏ, siêu nhỏ · vạch đỏ: 18/12/2026",
         "from": 2024.5,
         "to": 2027.75,
-        "now": 2026.92,
+        "now": 2026.96,
         "rows": [
           {"label": "Bản gốc 2023/1115", "state": "past", "points": [{"at": 2024.997, "kind": "large", "label": "30/12/2024"}, {"at": 2025.495, "kind": "small", "label": "30/6/2025"}]},
           {"label": "Lùi lần 1 · 2024/3234", "state": "past", "points": [{"at": 2025.997, "kind": "large", "label": "30/12/2025"}, {"at": 2026.495, "kind": "small", "label": "30/6/2026"}]},
@@ -291,12 +292,14 @@
           ["Văn bản gốc", "Quy định (EU) 2023/1115"],
           ["Sửa đổi", "Quy định (EU) 2024/3234 (lùi 12 tháng); Quy định (EU) 2025/2650 (lùi thêm 12 tháng, đơn giản hóa)"],
           ["Đơn giản hóa", "Chỉ doanh nghiệp đưa hàng vào thị trường đầu tiên nộp tuyên bố; doanh nghiệp nhỏ, siêu nhỏ ở nước rủi ro thấp nộp một tờ khai đơn giản; lưu hồ sơ 5 năm"],
-          ["Mốc cắt phá rừng", "31/12/2020"]
+          ["Mốc cắt phá rừng", "31/12/2020"],
+          ["Tình trạng 12/2026", "Ủy ban châu Âu ngày 15/12/2026: EUDR bắt đầu áp dụng từ 30/12/2026, Hệ thống thông tin EUDR đã vận hành; sản phẩm bổ sung vào Phụ lục I (Đạo luật ủy quyền 17/9/2026) áp dụng từ 30/12/2027"]
         ],
         "sources": [
           {"label": "Ủy ban châu Âu, Access2Markets", "url": "https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation"},
           {"label": "EUR-Lex, Quy định (EU) 2025/2650", "url": "https://eur-lex.europa.eu/eli/reg/2025/2650/oj"},
-          {"label": "VnEconomy, 12/4/2026", "url": "https://en.vneconomy.vn/higher-requirements-on-agro-exports-to-the-eu.htm"}
+          {"label": "VnEconomy, 12/4/2026", "url": "https://en.vneconomy.vn/higher-requirements-on-agro-exports-to-the-eu.htm"},
+          {"label": "Ủy ban châu Âu (DG ENV), 15/12/2026", "url": "https://environment.ec.europa.eu/news/groundbreaking-eu-deforestation-law-apply-end-year-2026-12-15_en"}
         ]
       }
     },

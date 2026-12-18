@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11",
+ "updated_at": "2026-12-18",
  "articles": [
   {
    "id": "a1",
@@ -231,6 +231,62 @@
    "title": "Hormuz tanker traffic rises this month even as attacks increase",
    "url": "https://gcaptain.com/hormuz-tanker-traffic-rises-this-month-even-as-attacks-increase/",
    "published_at": "2026-11-26"
+  },
+  {
+   "id": "a34",
+   "source_name": "Bộ Công Thương",
+   "title": "Thông tin về việc điều hành giá xăng dầu ngày 10/12/2026",
+   "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+   "published_at": "2026-12-10"
+  },
+  {
+   "id": "a35",
+   "source_name": "Bộ Công Thương",
+   "title": "Một số thông tin về việc điều hành giá xăng dầu (kỳ 17/12/2026)",
+   "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+   "published_at": "2026-12-17"
+  },
+  {
+   "id": "a36",
+   "source_name": "Bộ Công Thương",
+   "title": "Bộ Công Thương ban hành quyết định về áp dụng biện pháp sử dụng Quỹ bình ổn giá xăng dầu",
+   "url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-quyet-dinh-ve-ap-dung-bien-phap-su-dung-quy-binh-on-gia-xang-dau.html",
+   "published_at": "2026-12-17"
+  },
+  {
+   "id": "a37",
+   "source_name": "Dân trí",
+   "title": "Chính phủ xem xét, ban hành nghị định về kinh doanh xăng dầu trong tháng 12",
+   "url": "https://dantri.com.vn/kinh-doanh/chinh-phu-xem-xet-ban-hanh-nghi-dinh-ve-kinh-doanh-xang-dau-trong-thang-12-20261215221514548.htm",
+   "published_at": "2026-12-15"
+  },
+  {
+   "id": "a38",
+   "source_name": "Báo Chính phủ",
+   "title": "Dung Quất trước vận hội mới",
+   "url": "https://baochinhphu.vn/dung-quat-truoc-van-hoi-moi-102261215113650052.htm",
+   "published_at": "2026-12-15"
+  },
+  {
+   "id": "a39",
+   "source_name": "Dân trí",
+   "title": "Petrovietnam ứng phó biến động giá dầu, doanh thu vượt 1 triệu tỷ đồng",
+   "url": "https://dantri.com.vn/kinh-doanh/petrovietnam-ung-pho-bien-dong-gia-dau-doanh-thu-vuot-1-trieu-ty-dong-20261216134040383.htm",
+   "published_at": "2026-12-16"
+  },
+  {
+   "id": "a40",
+   "source_name": "Reuters (Yahoo Finance)",
+   "title": "World oil market to see smaller surplus in 2027, IEA says",
+   "url": "https://finance.yahoo.com/energy/articles/world-oil-market-see-smaller-124241567.html",
+   "published_at": "2026-12-11"
+  },
+  {
+   "id": "a41",
+   "source_name": "Dân trí",
+   "title": "Giá dầu tăng mạnh sau loạt vụ tấn công tàu chở dầu ở Trung Đông",
+   "url": "https://dantri.com.vn/kinh-doanh/gia-dau-tang-manh-sau-loat-vu-tan-cong-tau-cho-dau-o-trung-dong-20261217221551042.htm",
+   "published_at": "2026-12-17"
   }
  ],
  "events": [
@@ -950,7 +1006,8 @@
     "E5 RON 92: 17.844 đồng/lít (-547)",
     "E10: 18.582 đồng/lít (-474)",
     "Diesel 0,05S: 24.787 đồng/lít (-178)",
-    "Brent ~94,7 USD/thùng ngày 3/12"
+    "Brent ~94,7 USD/thùng ngày 3/12",
+    "Trích Quỹ bình ổn xăng sinh học 600 đồng/lít (QĐ 3228/QĐ-BCT)"
    ],
    "companies": [
     "PLX",
@@ -966,7 +1023,8 @@
    "importance": 3,
    "event_date": "2026-12-03",
    "article_ids": [
-    "a30"
+    "a30",
+    "a36"
    ],
    "impact": "Biến số liên quan: biên bán lẻ của đầu mối khi giá cơ sở giảm liên tiếp; diesel vẫn cao hơn xăng khoảng 6.900 đồng/lít."
   },
@@ -1072,6 +1130,205 @@
     "a33"
    ],
    "impact": "Biến số liên quan: mức lưu lượng so với ngưỡng 30–50 lượt/ngày của chủ đề; số liệu Vortexa có thể bị hiệu chỉnh do tàu tắt AIS."
+  },
+  {
+   "id": "e33",
+   "title": "Kỳ 10/12: xăng nhích nhẹ, diesel giảm 982 đồng/lít; không trích, không chi Quỹ bình ổn",
+   "summary": "Từ 15h ngày 10/12, E5 RON 92 không cao hơn 17.928 đồng/lít (+84), E10 RON 95-III 18.733 (+151), diesel 0,05S 23.805 (-982), mazut 18.363 đồng/kg (+776).",
+   "new_information": "Theo QĐ 3301/QĐ-BCT ngày 10/12/2026, trích lập và chi Quỹ bình ổn đều 0 với mọi mặt hàng. Giá thành phẩm bình quân kỳ: RON92 96,502 USD/thùng (+4,20%), diesel 131,818 USD/thùng (-4,41%).",
+   "key_figures": [
+    "E5 RON 92: 17.928 đồng/lít (+84)",
+    "E10 RON 95-III: 18.733 đồng/lít (+151)",
+    "Diesel 0,05S: 23.805 đồng/lít (-982)",
+    "Quỹ bình ổn: trích 0, chi 0"
+   ],
+   "companies": [
+    "PLX",
+    "OIL"
+   ],
+   "segments": [
+    "Bán lẻ"
+   ],
+   "category": "retail",
+   "topic_ids": [
+    "retail"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-10",
+   "article_ids": [
+    "a34"
+   ],
+   "impact": "Biến số liên quan: chênh lệch diesel – xăng thu hẹp khi giá diesel Singapore giảm."
+  },
+  {
+   "id": "e34",
+   "title": "Kỳ 17/12: giảm toàn bộ mặt hàng, diesel giảm 1.617 đồng/lít về 22.188; trích Quỹ 200 đồng/lít diesel",
+   "summary": "Từ 15h ngày 17/12, E5 RON 92 không cao hơn 17.342 đồng/lít (-586), E10 RON 95-III 18.044 (-689), diesel 0,05S 22.188 (-1.617), mazut 17.408 đồng/kg (-955).",
+   "new_information": "QĐ 3415/QĐ-BCT ngày 17/12/2026: trích lập Quỹ bình ổn diesel 200 đồng/lít, xăng 0, không chi Quỹ. Giá thành phẩm bình quân kỳ: RON92 92,898 USD/thùng (-3,73%), RON95 96,180 (-4,48%), diesel 120,940 (-8,25%).",
+   "key_figures": [
+    "E5 RON 92: 17.342 đồng/lít (-586)",
+    "E10 RON 95-III: 18.044 đồng/lít (-689)",
+    "Diesel 0,05S: 22.188 đồng/lít (-1.617)",
+    "Trích Quỹ diesel 200 đồng/lít",
+    "Diesel Singapore bình quân kỳ 120,940 USD/thùng (-8,25%)"
+   ],
+   "companies": [
+    "PLX",
+    "OIL"
+   ],
+   "segments": [
+    "Bán lẻ"
+   ],
+   "category": "retail",
+   "topic_ids": [
+    "retail"
+   ],
+   "importance": 3,
+   "event_date": "2026-12-17",
+   "article_ids": [
+    "a35"
+   ],
+   "impact": "Biến số liên quan: Quỹ bình ổn quay lại trích lập với diesel trước mốc 31/12/2026 hết ưu đãi thuế BVMT, GTGT."
+  },
+  {
+   "id": "e35",
+   "title": "Chính phủ yêu cầu ban hành nghị định kinh doanh xăng dầu (thay NĐ 83/2014) trong tháng 12",
+   "summary": "Chiều 15/12, Phó Thủ tướng Thường trực Phạm Gia Túc chủ trì họp hoàn thiện dự thảo, giao Bộ Công Thương báo cáo Chính phủ ban hành trong tháng này.",
+   "new_information": "Dự thảo qua 16 lần lấy ý kiến; tổ chức hệ thống hai khâu tạo nguồn – phân phối; trích lập, chi Quỹ bình ổn chấm dứt khi nghị định có hiệu lực, doanh nghiệp quyết toán khoản tồn đọng. Đến 18/12 chưa ban hành.",
+   "key_figures": [
+    "16 lần lấy ý kiến dự thảo",
+    "Hạn ban hành: tháng 12/2026"
+   ],
+   "companies": [
+    "PLX",
+    "OIL"
+   ],
+   "segments": [
+    "Bán lẻ",
+    "Chính sách"
+   ],
+   "category": "policy",
+   "topic_ids": [
+    "retail"
+   ],
+   "importance": 3,
+   "event_date": "2026-12-15",
+   "article_ids": [
+    "a37"
+   ],
+   "impact": "Biến số liên quan: thời điểm bỏ Quỹ bình ổn và quyền mua bán giữa thương nhân phân phối."
+  },
+  {
+   "id": "e36",
+   "title": "Nghị quyết 64/2026/QH16: KKT Dung Quất được áp dụng cơ chế khu thương mại tự do từ 01/01/2027",
+   "summary": "Ngày 21/11/2026 Quốc hội thông qua Nghị quyết về Kỳ họp thứ 2, trong đó cho phép KKT Dung Quất áp dụng cơ chế, chính sách đang dành cho khu thương mại tự do Hải Phòng, Đà Nẵng và ưu đãi cao nhất theo Luật Phát triển đô thị.",
+   "new_information": "Nội dung nằm trong nghị quyết chung của kỳ họp (không phải nghị quyết riêng); Chính phủ quyết định cơ chế cụ thể, hiệu lực từ 01/01/2027.",
+   "key_figures": [
+    "Thông qua 21/11/2026",
+    "Hiệu lực 01/01/2027"
+   ],
+   "companies": [
+    "BSR"
+   ],
+   "segments": [
+    "Lọc dầu"
+   ],
+   "category": "policy",
+   "topic_ids": [
+    "refining"
+   ],
+   "importance": 2,
+   "event_date": "2026-11-21",
+   "article_ids": [
+    "a38"
+   ],
+   "impact": "Biến số liên quan: nghị định/quyết định của Chính phủ về cơ chế cụ thể cho Trung tâm lọc hóa dầu Dung Quất và tiến độ mở rộng BSR."
+  },
+  {
+   "id": "e37",
+   "title": "Petrovietnam 2026: doanh thu hợp nhất trên 1 triệu tỷ, lãi trước thuế gần 120.000 tỷ; Dung Quất 123%, Nghi Sơn 125% công suất",
+   "summary": "Tại Diễn đàn ESG Việt Nam 2026 ngày 16/12, lãnh đạo Petrovietnam cho biết doanh thu hợp nhất tăng 51%, lợi nhuận trước thuế hợp nhất tăng 80% so với 2025.",
+   "new_information": "Sản lượng dầu thô 2026 dự kiến 11,01 triệu tấn (+10,3%), khí 6,39 tỷ m³ (+7,5%); Petrovietnam mua dầu thô cho Nghi Sơn mang về khoảng 63.000 tỷ đồng doanh thu; đầu tư 91.500 tỷ đồng (+78%).",
+   "key_figures": [
+    "Doanh thu hợp nhất >1 triệu tỷ đồng (+51%)",
+    "LNTT hợp nhất gần 120.000 tỷ đồng (+80%)",
+    "Dầu thô 11,01 triệu tấn (+10,3%)",
+    "Khí 6,39 tỷ m³ (+7,5%)",
+    "Dung Quất 123%, Nghi Sơn 125% công suất thiết kế"
+   ],
+   "companies": [
+    "BSR",
+    "GAS",
+    "PVS",
+    "PVD"
+   ],
+   "segments": [
+    "Lọc dầu",
+    "Thượng nguồn"
+   ],
+   "category": "companies",
+   "topic_ids": [
+    "refining",
+    "earnings"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-16",
+   "article_ids": [
+    "a39"
+   ],
+   "impact": "Biến số liên quan: sản lượng lọc dầu 2026 vượt công suất thiết kế là nền cao cho so sánh 2027 (BSR bảo dưỡng tổng thể 2027)."
+  },
+  {
+   "id": "e38",
+   "title": "IEA tháng 12: dư cung 2027 thu hẹp còn 2,5 triệu thùng/ngày (trước 3,8)",
+   "summary": "Báo cáo thị trường dầu IEA ngày 11/12 hạ dự báo cung 2027 1,3 triệu thùng/ngày xuống 106,9 triệu, nâng tăng cầu 2027 lên 2,18 triệu thùng/ngày.",
+   "new_information": "Cầu 2026 dự báo giảm 2,7 triệu thùng/ngày; cung tháng 11 giảm gần 9% so với tháng 10. Brent ngày 11/12 giảm hơn 5% xuống dưới 85 USD/thùng.",
+   "key_figures": [
+    "Dư cung 2027: 2,5 triệu thùng/ngày (trước 3,8)",
+    "Cung 2027: 106,9 triệu thùng/ngày (-1,3)",
+    "Brent <85 USD/thùng ngày 11/12"
+   ],
+   "companies": [],
+   "segments": [
+    "Dầu thô"
+   ],
+   "category": "crude",
+   "topic_ids": [
+    "opec"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-11",
+   "article_ids": [
+    "a40"
+   ],
+   "impact": "Biến số liên quan: vắng hạn ngạch OPEC+ 2027 làm IEA thận trọng với cung; đối chiếu với STEO, MOMR tháng 12."
+  },
+  {
+   "id": "e39",
+   "title": "Tấn công tàu chở dầu gần Fujairah và Basra, Brent hồi lên gần 89 USD/thùng ngày 17/12",
+   "summary": "Brent 88,77 USD/thùng lúc 22h ngày 17/12 (giờ VN), so với 86,18 USD chốt phiên 16/12, sau khi giá xuống thấp nhất 4 tháng đầu tuần.",
+   "new_information": "Ngày 16/12 UAV tấn công 3 tàu gần Fujairah, 2 tàu gần Basra; tồn kho dầu thô thương mại Mỹ tuần đến 11/12 giảm 2,1 triệu thùng xuống 422,5 triệu. DBS: xuất khẩu vùng Vịnh khoảng 80–90% mức trước xung đột.",
+   "key_figures": [
+    "Brent 88,77 USD/thùng (22h 17/12)",
+    "Tồn kho dầu thô Mỹ -2,1 triệu thùng, còn 422,5 triệu",
+    "Xuất khẩu vùng Vịnh 80–90% mức trước xung đột"
+   ],
+   "companies": [],
+   "segments": [
+    "Dầu thô",
+    "Vận tải dầu"
+   ],
+   "category": "crude",
+   "topic_ids": [
+    "hormuz",
+    "retail"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-17",
+   "article_ids": [
+    "a41"
+   ],
+   "impact": "Biến số liên quan: giá cơ sở kỳ điều hành 24/12 có thể đảo chiều tăng nếu Brent giữ quanh 89 USD."
   }
  ],
  "topics": [
@@ -1099,7 +1356,7 @@
    "id": "retail",
    "title": "Giá xăng dầu trong nước & thuế",
    "background": "Giá bán lẻ đổi theo từng kỳ điều hành của liên Bộ Công Thương – Tài chính, đi trễ giá thế giới. Cuối tháng 10 E10 ở 25.734 đồng/lít; từ 01/11 thuế tiêu thụ đặc biệt xăng về 0% và giá thế giới giảm làm giá xăng giảm liên tiếp xuống quanh 19.000 đồng/lít.",
-   "next_check": "Kỳ điều hành 10/12 và các kỳ sau; dự thảo nghị định kinh doanh xăng dầu (giá theo công thức, dự trữ 20 ngày, quỹ bình ổn); mốc 31/12/2026 hết ưu đãi thuế nhập khẩu, bảo vệ môi trường, VAT (NQ 43/2026) và 31/3/2027 hết thuế TTĐB 0% (NQ 45/2026).",
+   "next_check": "Kỳ điều hành 24/12 và 31/12/2026; nghị định kinh doanh xăng dầu thay NĐ 83/2014 (Chính phủ yêu cầu ban hành trong tháng 12/2026, bỏ Quỹ bình ổn khi hiệu lực); 31/12/2026 hết ưu đãi thuế nhập khẩu, bảo vệ môi trường, VAT (NQ 43/2026) — đến 18/12 chưa có văn bản gia hạn; 31/3/2027 hết thuế TTĐB 0% (NQ 45/2026).",
    "related_data": [
     "Bức tranh ngành › 05 Phân phối xăng dầu",
     "?sub=retail#mt2"
@@ -1109,7 +1366,7 @@
    "id": "refining",
    "title": "Lọc dầu · BSR & Nghi Sơn",
    "background": "Hai nhà máy lọc dầu chạy trên công suất thiết kế, hướng tới sản lượng kỷ lục năm 2026, trong khi crack spread giãn rộng vì mất dòng sản phẩm từ vùng Vịnh. Nghi Sơn phụ thuộc dầu Kuwait đi qua Hormuz; Dung Quất đa dạng giỏ dầu.",
-   "next_check": "Nguồn dầu tháng 12 của Nghi Sơn; crack spread Singapore; BCTC quý 4/2026 của BSR (cuối tháng 1/2027).",
+   "next_check": "Chính phủ quyết định cơ chế cụ thể cho KKT Dung Quất theo NQ 64/2026/QH16 (hiệu lực 01/01/2027); nguồn dầu thô của Nghi Sơn; crack spread Singapore; BCTC quý 4/2026 của BSR (cuối tháng 1/2027).",
    "related_data": [
     "Bức tranh ngành › 04 Lọc dầu",
     "?sub=refining#mt2"

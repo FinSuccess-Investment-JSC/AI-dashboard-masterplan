@@ -2278,5 +2278,35 @@
   "quote": "Vốn đầu tư nguồn điện (tỷ USD) 114,5 ... Vốn đầu tư lưới điện truyền tải (tỷ USD) 20,4 ... Tổng vốn đầu tư (tỷ USD) 134,9",
   "status": "user_pdf",
   "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 9.1, tr. 404; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Khung giá BESS 2026 (QĐ 2987/QĐ-BCT, 11/11/2026)",
+  "value": "3.209,98 đ/kWh",
+  "url": "https://baodauthau.vn/khung-gia-phat-dien-bess-nam-2026-toi-da-320998-dongkwh-post212487.html",
+  "opened_at": "2026-12-18",
+  "quote": "mức giá tối đa (chưa bao gồm thuế giá trị gia tăng) của khung giá phát điện năm 2026 áp dụng cho loại hình BESS là 3.209,98 đồng/kWh",
+  "status": "match",
+  "note": "Số QĐ 2987/QĐ-BCT theo Mekong ASEAN 11/11/2026"
+ },
+ {
+  "block": "dien-11-sources",
+  "claim": "Sản lượng 10T/2026 theo nguồn",
+  "value": "297,4 tỷ kWh (+9,8%)",
+  "url": "https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-10-nam-2026-muc-tieu-nhiem-vu-cong-tac-thang-11-nam-2026-60-142-510184",
+  "opened_at": "2026-12-18",
+  "quote": "Lũy kế 10 tháng năm 2026, sản lượng toàn hệ thống đạt 297,4 tỷ kWh, tăng 9,8% so với cùng kỳ năm 2025 ... Thủy điện: 73,39 tỷ kWh ... Nhiệt điện than: 147,78 tỷ kWh ... Tua bin khí: 23,28 tỷ kWh ... Năng lượng tái tạo: 40,72 tỷ kWh ... Điện nhập khẩu: 11,77 tỷ kWh",
+  "status": "match",
+  "note": "EVN đăng 03/11/2026"
+ },
+ {
+  "block": "dien-11-sources",
+  "claim": "Sản lượng 10T/2025 theo nguồn",
+  "value": "268,82 tỷ kWh",
+  "url": "https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-10-nam-2025-Muc-tieu-nhiem-vu-cong-tac-thang-11-nam-2025-60-142-505475",
+  "opened_at": "2026-12-18",
+  "quote": "Lũy kế 10 tháng năm 2025, sản lượng toàn hệ thống đạt 268,82 tỷ kWh ... Thủy điện: 87,58 tỷ kWh ... Nhiệt điện than: đạt 124,26 tỷ kWh ... Tua bin khí: 16,64 tỷ kWh ... Năng lượng tái tạo: 32,59 tỷ kWh ... Điện nhập khẩu: 7,38 tỷ kWh",
+  "status": "match",
+  "note": "EVN đăng 05/11/2025"
  }
 ]

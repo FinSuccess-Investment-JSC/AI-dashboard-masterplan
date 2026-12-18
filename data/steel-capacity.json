@@ -22,7 +22,7 @@
    "Nhà máy cán, tôn mạ, ống chưa có tọa độ đã xác minh (không đặt theo tâm tỉnh) nên chưa vẽ trên bản đồ; vẫn tính trong ô số và biểu đồ ở chế độ Sản phẩm thép.",
    "Một số nguồn công suất sản phẩm là báo chí dẫn doanh nghiệp hoặc đã cũ (POSCO Việt Nam, CSVC 2009; Hoa Sen Yên Bái 2018)."
   ],
-  "built_at": "2026-11-28"
+  "built_at": "2026-12-18"
  },
  "sources": {
   "gem_dq": {
@@ -163,6 +163,11 @@
    "url": "https://en.baochinhphu.vn/new-large-scale-steel-project-licensed-1111549.htm",
    "date": "2009-05-26",
    "publisher": "Báo Chính phủ"
+  },
+  "hpg_ton_pn2_2026": {
+   "label": "Hòa Phát – Tôn Hòa Phát mở rộng Nhà máy, nâng công suất tôn mạ lên 650.000 tấn/năm (17/12/2026)",
+   "url": "https://www.hoaphat.com.vn/tin-tuc/ton-hoa-phat-mo-rong-nha-may--nang-cong-suat-ton-ma-len-650-000-tan-nam.html",
+   "publisher": "Tập đoàn Hòa Phát"
   }
  },
  "plants": [
@@ -1975,6 +1980,38 @@
     "gda"
    ],
    "notes": "Trạng thái xây dựng chưa xác minh. Chưa có tọa độ đã xác minh nên chưa vẽ trên bản đồ."
+  },
+  {
+   "project_id": "P_HPG_PN2",
+   "name": "Tôn Hòa Phát Hưng Yên – mở rộng giai đoạn 2",
+   "plant_id": "HPG_PN",
+   "parent_company": "Tập đoàn Hòa Phát",
+   "company_group": "HPG",
+   "ownership_group": "listed",
+   "location": "KCN Phố Nối A, Văn Lâm, Hưng Yên",
+   "province": "Hưng Yên",
+   "province_current": "Hưng Yên",
+   "region": "N",
+   "latitude": null,
+   "longitude": null,
+   "coordinate_accuracy": null,
+   "status": "construction",
+   "status_source": "doanh nghiệp",
+   "technology": [],
+   "added_crude_mtpa": null,
+   "capacity_definition": "Doanh nghiệp công bố công suất tôn mạ sau mở rộng đạt 650.000 tấn thành phẩm/năm (tổng, không phải phần tăng thêm); tẩy gỉ 600.000 → 700.000 tấn/năm. Không suy phần tăng thêm từ số 0,4 triệu tấn khi thành lập.",
+   "added_product": null,
+   "products_group": [
+    "coated"
+   ],
+   "cod_year": null,
+   "cod_source": null,
+   "investment": "gần 2.400 tỷ đồng",
+   "last_update": "2026-12-18",
+   "sources": [
+    "hpg_ton_pn2_2026"
+   ],
+   "notes": "Triển khai từ tháng 8/2026: dây chuyền sơn 2, mạ 3, cán 3; mục tiêu hoàn thành các hạng mục giai đoạn đầu tháng 4/2027 (theo tin Hòa Phát 17/12/2026). Chưa có tọa độ đã xác minh."
   }
  ]
 }

@@ -1708,5 +1708,75 @@
   "quote": "Hơn 300 cửa hàng miniBAO.",
   "status": "match",
   "note": ""
+ },
+ {
+  "block": "bl-13",
+  "claim": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng 11T/2026",
+  "value": "7.343,0 nghìn tỷ đồng; +13,9% YoY danh nghĩa; +8,4% loại trừ giá; T11 718,0 nghìn tỷ (+16,7%)",
+  "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+  "opened_at": "2026-12-18",
+  "quote": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng theo giá hiện hành tháng Mười Một năm 2026 ước đạt 718,0 nghìn tỷ đồng, tăng 2,3% so với tháng trước và tăng 16,7% so với cùng kỳ năm trước. Tính chung mười một tháng năm 2026, tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng theo giá hiện hành ước đạt 7.343,0 nghìn tỷ đồng, tăng 13,9% so với cùng kỳ năm trước, nếu loại trừ yếu tố giá tăng 8,4% (cùng kỳ năm 2025 tăng 6,8%).",
+  "status": "match",
+  "note": "Cục Thống kê (NSO), Báo cáo KT-XH tháng 11 và 11 tháng 2026"
+ },
+ {
+  "block": "bl-13",
+  "claim": "Tăng trưởng bốn cấu phần 11T/2026",
+  "value": "Hàng hóa +13,2%; lưu trú, ăn uống +17,3%; lữ hành +18,5%; dịch vụ khác +14,2%",
+  "url": "https://www.vietnamplus.vn/tong-muc-ban-le-hang-hoa-va-doanh-thu-dich-vu-tieu-dung-tang-139-post1152721.vnp",
+  "opened_at": "2026-12-18",
+  "quote": "Doanh thu bán lẻ hàng hóa tăng 13,2%, doanh thu dịch vụ lưu trú, ăn uống tăng 17,3%, doanh thu du lịch lữ hành tăng 18,5% và doanh thu dịch vụ khác tăng 14,2%.",
+  "status": "match",
+  "note": "Cục Thống kê qua VietnamPlus, 06/12/2026"
+ },
+ {
+  "block": "bl-13",
+  "claim": "Giá trị bốn cấu phần 11T/2026 (nghìn tỷ đồng)",
+  "value": "Hàng hóa 5.522,6; lưu trú, ăn uống 938; lữ hành 97,1; dịch vụ khác 785,3 (tổng 7.343,0)",
+  "url": "https://thuonghieucongluan.com.vn/suc-mua-noi-dia-tang-toc-dich-vu-tro-thanh-dong-luc-moi-a344429.html",
+  "opened_at": "2026-12-18",
+  "quote": "Bán lẻ hàng hóa vẫn chiếm tỷ trọng lớn nhất với doanh thu 5.522,6 nghìn tỷ đồng, tương đương 75,2% tổng mức, tăng 13,2%. Tuy nhiên, các lĩnh vực dịch vụ lại ghi nhận tốc độ tăng cao hơn. Cụ thể, doanh thu lưu trú, ăn uống đạt 938 nghìn tỷ đồng, tăng 17,3%; du lịch lữ hành đạt 97,1 nghìn tỷ đồng, tăng 18,5%; các dịch vụ khác đạt 785,3 nghìn tỷ đồng, tăng 14,2%.",
+  "status": "match",
+  "note": "Thương hiệu & Công luận 06/12/2026, dẫn NSO; tốc độ khớp VietnamPlus/NSO; tổng bốn cấu phần = 7.343,0 (đã cộng)"
+ },
+ {
+  "block": "bl-14",
+  "claim": "Số cửa hàng MWG cuối T11/2026",
+  "value": "Tổng 8.588; ĐMX khối (gồm EraBlue) 3.411; Bách Hóa Xanh 4.626; An Khang 457; AVAKids 94",
+  "url": "https://doanhnhan.baophapluat.vn/dau-tu-the-gioi-di-dong-mwg-dat-185-000-ty-dong-doanh-thu-sau-11-thang.html",
+  "opened_at": "2026-12-18",
+  "quote": "Tính đến cuối tháng 11/2026, MWG có tổng cộng 8.588 cửa hàng trên toàn hệ thống. Trong đó, Điện Máy Xanh, bao gồm EraBlue, có 3.411 cửa hàng; Bách Hóa Xanh có 4.626 cửa hàng; An Khang có 457 nhà thuốc và AVAKids có 94 cửa hàng.",
+  "status": "match",
+  "note": "DN&PL 14/12/2026, dẫn báo cáo KQKD 11T MWG"
+ },
+ {
+  "block": "bl-14",
+  "claim": "Số cửa hàng khối DMX cuối T11/2026",
+  "value": "EraBlue 404 (+223 YTD); ĐMX 2.000 (−8); TGDĐ 921 (−6); TopZone 86 (+1)",
+  "url": "https://doanhnhan.baophapluat.vn/dien-may-xanh-dmx-vuot-ke-hoach-doanh-thu-sau-11-thang-erablue-tiep-tuc-tang-toc-tai-indonesia.html",
+  "opened_at": "2026-12-18",
+  "quote": "Đến cuối tháng 11, EraBlue có 404 cửa hàng, tăng thêm 223 điểm bán so với đầu năm. ... Trong khi đó, tại Việt Nam, Điện Máy Xanh hiện vận hành 2.000 cửa hàng, giảm 8 điểm bán so với đầu năm. Thegioididong.com còn 921 cửa hàng, giảm 6 điểm bán, trong khi TopZone tăng thêm một cửa hàng, lên 86 điểm bán.",
+  "status": "match",
+  "note": "DN&PL 09/12/2026, dẫn báo cáo KQKD 11T DMX"
+ },
+ {
+  "block": "bl-14",
+  "claim": "Số cửa hàng WinCommerce cuối Q3/2026",
+  "value": "5.486 điểm bán; +345 thuần trong quý III",
+  "url": "https://cafef.vn/wincommerce-lai-670-ty-dong-sau-9-thang-mo-rong-quy-mo-cung-loi-nhuan-1882610280812025.chn",
+  "opened_at": "2026-12-18",
+  "quote": "Trong quý III/2026, WinCommerce mở mới ròng 345 cửa hàng, nâng tổng mạng lưới lên 5.486 điểm bán.",
+  "status": "match",
+  "note": "CafeF 28/10/2026"
+ },
+ {
+  "block": "bl-21",
+  "claim": "Doanh số ô tô toàn thị trường VAMA T11 và 11T/2026",
+  "value": "T11 26.601 xe (−8% MoM, −32% YoY); lũy kế 11T +3% YoY",
+  "url": "http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20November%202026%20(VIE).pdf",
+  "opened_at": "2026-12-18",
+  "quote": "Trong Tháng 11/2026, doanh số bán hàng của toàn thị trường đạt 26.601 xe, giảm 8% so với Tháng 10/2026, giảm 32% so với Tháng 11/2025 ... Tổng doanh số bán hàng của toàn thị trường tính đến hết Tháng 11/2026 tăng 3% so với cùng kỳ năm 2025.",
+  "status": "match",
+  "note": "VAMA, công văn 121001/2026/VAMA ngày 10/12/2026"
  }
 ]

@@ -143,7 +143,7 @@ function sameMonthYoY(rs) { const l = rs.at(-1); if (!l) return null; const p = 
 function monthly(rs) { const m = new Map(); rs.forEach(r => m.set(ym(r.date), r.value)); return [...m.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1); }
 const SRCN = (k, fallback) => { const v = PUB.commodity?.series?.[k] || PUB.macro?.series?.[k]; return v?.url ? ext(v.source || v.name || fallback, v.url) : esc(fallback); };
 const NSO = () => ext('Cục Thống kê', X.SRC?.nso?.[1] || 'https://www.nso.gov.vn/');
-const MOF_SRC = ext('Bộ Tài chính qua Thời báo Tài chính Việt Nam 11/11/2026', 'https://thoibaotaichinhvietnam.vn/giai-ngan-dau-tu-cong-tang-toc-trong-tuan-dau-thang-11-206777.html');
+const MOF_SRC = ext('Bộ Tài chính qua Thời báo Tài chính Việt Nam 17/12/2026', 'https://thoibaotaichinhvietnam.vn/infographics-giai-ngan-von-dau-tu-cong-ca-nuoc-dat-86-9-ke-hoach-nam-208649.html');
 const BASKET_W = 'Trọng số rổ: đá 1x2 37,5% · nhựa đường 31,25% · xi măng 18,75% · thép 12,5% (chưa có cát vì chưa có chuỗi tháng). Phạm vi: đá 1x2, xi măng theo công bố giá Sở Xây dựng (qua WiData); thép CB300 Hòa Phát; nhựa đường SHFE (giá tham chiếu quốc tế, CNY/tấn). Bình quân 2024 = 100; tháng thiếu một thành phần thì không tính basket.';
 const BASKET_SRC = `Sở Xây dựng qua ${ext('WiData', 'https://widata.vn/')} (đá, xi măng) · Hòa Phát (thép CB300) · ${ext('SHFE', 'https://www.shfe.com.cn/eng/Market/Futures/')} (nhựa đường); tự tính rổ`;
 
@@ -158,7 +158,7 @@ function dataBrief() {
       add({label: 'Vốn NSNN thực hiện lũy kế', value: nf(a.cur / 1000, 0), unit: 'nghìn tỷ đồng', yoy: fin(a.yoy) ? up(a.yoy) : '', period: `${a.m}T/${a.y}`, scope: 'Vốn đầu tư thực hiện từ NSNN (Trung ương + địa phương); số tháng cuối là ước tính', spark: cum, src: NSO(), go: '?section=public&g=nso#mt2'});
       lead.push(`vốn NSNN thực hiện ${a.m}T/${a.y} đạt <b>${nf(a.cur / 1000, 0)} nghìn tỷ đồng</b>${fin(a.yoy) ? ` (${sg(a.yoy, 1)}% so cùng kỳ)` : ''}`); },
     disb() { const W = X.WEEK || []; if (!W.length) return; const l = W.at(-1);
-      add({label: 'Giải ngân / kế hoạch Thủ tướng giao', value: nf(l[2], 1), unit: '% kế hoạch', yoy: 'chưa có số cùng mốc 2025', period: `lũy kế đến ${l[0]}/2026`, scope: `${nf(l[1], 0)} tỷ đồng ÷ kế hoạch ${nf(X.PLAN?.['2026'], 0)} tỷ đồng`, spark: W.map(w => w[2]), src: MOF_SRC, go: VAR === 'contractor' ? '?section=infra&g=infra-pub#mt2' : '?section=public&g=mof#mt2'});
+      add({label: 'Giải ngân / kế hoạch Thủ tướng giao', value: nf(l[2], 1), unit: '% kế hoạch', yoy: 'chưa có số cùng mốc 2025', period: `lũy kế đến ${l[0]}/2026`, scope: `${nf(l[1], 0)} tỷ đồng ÷ kế hoạch ${nf(X.PLAN_TTG?.['2026'] ?? X.PLAN?.['2026'], 0)} tỷ đồng`, spark: W.map(w => w[2]), src: MOF_SRC, go: VAR === 'contractor' ? '?section=infra&g=infra-pub#mt2' : '?section=public&g=mof#mt2'});
       lead.push(`giải ngân theo kế hoạch đạt <b>${nf(l[2], 1)}%</b> đến ${l[0]}`); },
     cem() { const cem = S.cem || []; if (!cem.length) return; const l = cem.at(-1), y = sameMonthYoY(cem), t = ytd(cem);
       add({label: 'Sản lượng xi măng', value: nf(l.value, 1), unit: 'triệu tấn', yoy: fin(y) ? up(y) + (t && fin(t.yoy) ? ` · lũy kế ${sg(t.yoy, 1)}%` : '') : '', period: 'T' + (+l.date.slice(5, 7)) + '/' + l.date.slice(0, 4), scope: 'Sản lượng sản xuất toàn ngành (gồm phần xuất khẩu), số tháng cuối ước tính', spark: cem.slice(-18).map(r => r.value), src: NSO(), go: '?section=cement&g=cement-output#mt2'});

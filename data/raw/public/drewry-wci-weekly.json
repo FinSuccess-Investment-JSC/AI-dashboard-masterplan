@@ -121,6 +121,8 @@
 },
 "2026-12-17": {
 "composite": 4609,
+"rotterdam": 4869,
+"genoa": 6670,
 "los_angeles": 6316,
 "new_york": 7660
 }
@@ -245,6 +247,8 @@
 },
 "2026-12-17": {
 "composite": "World Container Index (WCI), the benchmark widely referenced by procurement teams, rose 6% to $4,609",
+"rotterdam": "spot rates from Shanghai to Rotterdam and Shanghai to Genoa increased 15% to $4,869 and $6,670 per 40ft container, respectively",
+"genoa": "spot rates from Shanghai to Rotterdam and Shanghai to Genoa increased 15% to $4,869 and $6,670 per 40ft container, respectively",
 "los_angeles": "Shanghai to Los Angeles fell 3% to $6,316 per 40ft",
 "new_york": "Shanghai to New York increased 4% to $7,660 per 40ft"
 }

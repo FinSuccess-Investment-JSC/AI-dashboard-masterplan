@@ -707,5 +707,35 @@
   "quote": "Bán hàng và cung cấp dịch vụ: Công ty Cổ phần Xuất nhập khẩu Ngũ cốc ... 303.425.925.927 ... Cộng – Xem thêm Mục 5.1 | 566.522.901.939",
   "status": "match",
   "note": "Trong đó CTCP Xuất nhập khẩu Ngũ cốc 303,4 tỷ đồng. Không thấy KTS tự nhập khẩu."
+ },
+ {
+  "block": "sugar-17",
+  "claim": "Hạn ngạch thuế quan nhập khẩu đường bổ sung năm 2026",
+  "value": "64.000 tấn; giá khởi điểm 2,3 triệu đồng/tấn",
+  "url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-to-chuc-phan-giao-han-ngach-thue-quan-nhap-khau-duong-bo-sung-nam-2026-theo-phuong-thuc-dau-gia.html",
+  "opened_at": "2026-12-18",
+  "quote": "Lượng hạn ngạch thuế quan nhập khẩu đường bổ sung (mã HS 17.01) được phân giao trong năm 2026 là 64.000 tấn. Mỗi thương nhân đăng ký tham gia đấu giá được đề nghị phân giao tối đa 20.000 tấn. Về mức giá, Hội đồng phân giao quy định giá khởi điểm là 2,3 triệu đồng/tấn, bước giá 50.000 đồng/tấn.",
+  "status": "match",
+  "note": "Thông báo ngày 10/12/2026 của Hội đồng phân giao; nhận hồ sơ 11/12–19/12/2026."
+ },
+ {
+  "block": "sugar-17",
+  "claim": "Phiên đấu giá bổ sung và hiệu lực hạn ngạch",
+  "value": "31/12/2026; hiệu lực đến 31/3/2027",
+  "url": "https://thoibaotaichinhvietnam.vn/dau-gia-64-000-tan-duong-nhap-khau-bo-sung-nam-2026-gia-khoi-diem-2-3-trieu-dong-tan-208348.html",
+  "opened_at": "2026-12-18",
+  "quote": "Phiên phân giao hạn ngạch thuế quan nhập khẩu đường bổ sung năm 2026 theo phương thức đấu giá dự kiến tổ chức lúc 8 giờ 30 ngày 31/12/2026 ... văn bản phân giao hạn ngạch thuế quan nhập khẩu đường bổ sung năm 2026 có thời hạn hiệu lực đến hết ngày 31/3/2027.",
+  "status": "match",
+  "note": "Thời báo Tài chính Việt Nam 10/12/2026."
+ },
+ {
+  "block": "sugar-15",
+  "claim": "Ước tính đường nhập lậu 2026* (VSSA)",
+  "value": "800.000–1 triệu tấn (điểm giữa 900 nghìn tấn)",
+  "url": "https://tienphong.vn/duong-trong-nuoc-du-thua-vi-sao-van-nhap-them-truoc-tet-post1902649.tpo",
+  "opened_at": "2026-12-18",
+  "quote": "nhu cầu tiêu thụ đường của Việt Nam khoảng 2,5 triệu tấn/năm, trong khi nguồn cung từ sản xuất trong nước và nhập khẩu chính ngạch khoảng 1,6-1,7 triệu tấn. Tuy nhiên, thị trường còn có khoảng 800.000 - 1 triệu tấn đường nhập lậu, đường không rõ nguồn gốc xuất xứ.",
+  "status": "match",
+  "note": "Tiền Phong 13/12/2026, Chủ tịch VSSA Nguyễn Văn Lộc. Cùng bài: gần 2,7 triệu tấn đường bất hợp pháp 2023–2025."
  }
 ]

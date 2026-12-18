@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11",
+ "updated_at": "2026-12-18",
  "categories": {
   "sales": "Doanh số ô tô",
   "moto": "Xe máy",
@@ -183,6 +183,20 @@
    "title": "VinFast báo doanh thu quý 3/2026 cao nhất từ đầu năm",
    "url": "https://cafef.vn/vinfast-bao-doanh-thu-quy-3-2026-cao-nhat-tu-dau-nam-188261202185340353.chn",
    "published_at": "2026-12-02"
+  },
+  {
+   "id": "a26",
+   "source_name": "Thị trường Tài chính Tiền tệ",
+   "title": "TC GROUP bán ra 3.837 xe ô tô trong tháng 11/2026",
+   "url": "https://thitruongtaichinhtiente.vn/tc-group-ban-ra-3-837-xe-o-to-trong-thang-11-2026-87714.html",
+   "published_at": "2026-12-11"
+  },
+  {
+   "id": "a27",
+   "source_name": "VnReview",
+   "title": "Lần đầu tiên xe điện VF 2 dẫn đầu doanh số tháng của VinFast",
+   "url": "https://www.vnreview.vn/threads/lan-dau-tien-xe-dien-vf-2-dan-dau-doanh-so-thang-cua-vinfast.95358/",
+   "published_at": "2026-12-11"
   }
  ],
  "events": [
@@ -791,14 +805,72 @@
     "a25"
    ],
    "impact": "Biến số liên quan: thị phần xe điện, nhu cầu đại lý VinFast và áp lực lên xe xăng."
+  },
+  {
+   "id": "ev23",
+   "title": "Hyundai Thành Công tháng 11/2026: 3.837 xe (+12,1% so tháng 10), lũy kế 42.671 xe",
+   "summary": "TC Group công bố (11/12/2026) doanh số Hyundai tháng 11/2026 đạt 3.837 xe, tăng 12,1% so với tháng 10; lũy kế 11 tháng 42.671 xe. Tucson dẫn đầu 801 xe, Creta 784 xe, Palisade 685 xe (589 xe hybrid); xe thương mại 958 xe.",
+   "new_information": "Trái chiều với VAMA (−8% so tháng 10): Hyundai tăng lại trong tháng 11. Bài không nêu so sánh cùng kỳ.",
+   "key_figures": [
+    "Tháng 11: 3.837 xe (+12,1% so tháng 10)",
+    "Lũy kế 11 tháng: 42.671 xe",
+    "Tucson 801; Creta 784; Palisade 685 (589 hybrid)",
+    "Xe thương mại: 958 xe"
+   ],
+   "companies": [
+    "Hyundai Thành Công"
+   ],
+   "segments": [
+    "Ô tô"
+   ],
+   "category": "sales",
+   "topic_ids": [
+    "market"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-11",
+   "article_ids": [
+    "a26"
+   ],
+   "impact": "Biến số liên quan: tổng doanh số toàn thị trường tháng 11 khi cộng VAMA, VinFast và Hyundai."
+  },
+  {
+   "id": "ev24",
+   "title": "VinFast tháng 11/2026 bàn giao 19.435 ô tô điện, lũy kế 11 tháng 220.028 xe",
+   "summary": "Theo công bố của VinFast (VnReview 11/12/2026), tháng 11/2026 hãng bàn giao 19.435 ô tô điện tại Việt Nam, thấp hơn tháng 10 (22.896 xe); lũy kế 11 tháng 220.028 xe. VF 2/Minio Green lần đầu dẫn đầu với 5.330 xe; VF 6 3.512, VF 8 2.233, Limo Green 2.190, VF 5/Herio Green 2.172, VF 7 1.139, VF 3 907.",
+   "new_information": "Tháng thứ hai giảm liên tiếp sau đỉnh tháng 9 (23.624 xe); cơ cấu dịch sang xe nhỏ VF 2.",
+   "key_figures": [
+    "Tháng 11: 19.435 ô tô điện",
+    "Lũy kế 11 tháng: 220.028 xe",
+    "VF 2/Minio Green 5.330; VF 6 3.512; VF 8 2.233",
+    "Limo Green 2.190; VF 5/Herio Green 2.172; VF 7 1.139; VF 3 907"
+   ],
+   "companies": [
+    "VinFast",
+    "HAX"
+   ],
+   "segments": [
+    "Xe điện"
+   ],
+   "category": "ev",
+   "topic_ids": [
+    "ev-shift",
+    "market"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-11",
+   "article_ids": [
+    "a27"
+   ],
+   "impact": "Biến số liên quan: doanh thu đại lý VinFast của HAX quý IV; nguồn là bài VnReview dẫn công bố VinFast, chưa đối chiếu thông cáo gốc."
   }
  ],
  "topics": [
   {
    "id": "ev-shift",
    "title": "Xe điện và đại lý VinFast",
-   "background": "VinFast bàn giao 200.593 ô tô tại Việt Nam sau 10 tháng 2026 (tháng 9 đạt 23.624 xe, tháng 10 22.896 xe). HAX mua 65% đại lý VinFast (Tương Lai Việt) tháng 3/2026, quý III có lãi trở lại 3,55 tỷ đồng nhưng 9 tháng mới đạt khoảng 28,5% kế hoạch lợi nhuận. Lệ phí trước bạ ô tô điện 0% được nối đến hết 31/12/2030 (Nghị định 202/2026). VinFast quý 3/2026: doanh thu 32.103,1 tỷ đồng (+80,2% cùng kỳ), bàn giao 82.580 ô tô điện (+116,2%). Cập nhật 11/12/2026.",
-   "next_check": "Theo dõi: doanh số VinFast và VAMA hằng tháng, biên gộp HAX quý IV, doanh số đại lý chỉ bán xe xăng (SVC, CTF); kết thúc theo dõi khi thị phần VinFast ổn định 2 quý liên tiếp. Theo dõi thêm: kết quả quý 4 và lỗ ròng của VinFast, số bàn giao tháng 11.",
+   "background": "VinFast bàn giao 200.593 ô tô tại Việt Nam sau 10 tháng 2026 (tháng 9 đạt 23.624 xe, tháng 10 22.896 xe). HAX mua 65% đại lý VinFast (Tương Lai Việt) tháng 3/2026, quý III có lãi trở lại 3,55 tỷ đồng nhưng 9 tháng mới đạt khoảng 28,5% kế hoạch lợi nhuận. Lệ phí trước bạ ô tô điện 0% được nối đến hết 31/12/2030 (Nghị định 202/2026). VinFast quý 3/2026: doanh thu 32.103,1 tỷ đồng (+80,2% cùng kỳ), bàn giao 82.580 ô tô điện (+116,2%). Tháng 11/2026 bàn giao 19.435 xe, lũy kế 11 tháng 220.028 xe (VnReview dẫn VinFast). Cập nhật 18/12/2026.",
+   "next_check": "Theo dõi: doanh số VinFast và VAMA hằng tháng, biên gộp HAX quý IV, doanh số đại lý chỉ bán xe xăng (SVC, CTF); kết thúc theo dõi khi thị phần VinFast ổn định 2 quý liên tiếp. Theo dõi thêm: số bàn giao tháng 12 và cả năm 2026 (~10/1/2027), kết quả quý 4 của VinFast.",
    "related_data": [
     "Doanh số xe",
     "#rf-q-car"
@@ -807,8 +879,8 @@
   {
    "id": "market",
    "title": "Doanh số ô tô sau đỉnh tháng 9",
-   "background": "Thành viên VAMA bán 35.094 xe tháng 9/2026 rồi giảm 17,5% còn 28.957 xe tháng 10; lũy kế 10 tháng chỉ còn tăng 7% (sau 9 tháng là 12%). Tính cả VinFast và Hyundai Thành Công, 9 tháng đạt 495.138 xe (+20,2%), kịch bản cả năm có thể chạm 700.000 xe. Các hãng tăng ưu đãi cuối năm. VAMA tháng 11: 26.601 xe (−8% so tháng 10, −32% cùng kỳ), lũy kế 11 tháng 337.587 xe (+3%); hybrid 20.055 xe (+60%); nguồn cung 11 tháng 746.438 xe. Cập nhật 11/12/2026.",
-   "next_check": "Theo dõi: VAMA tháng 11–12, mức chiết khấu cuối năm, nhập khẩu nguyên chiếc; kết thúc theo dõi khi có số cả năm 2026. Theo dõi thêm: VAMA tháng 12 và số cả năm 2026, số liệu Hyundai Thành Công, VinFast tháng 11.",
+   "background": "Thành viên VAMA bán 35.094 xe tháng 9/2026 rồi giảm 17,5% còn 28.957 xe tháng 10; lũy kế 10 tháng chỉ còn tăng 7% (sau 9 tháng là 12%). Tính cả VinFast và Hyundai Thành Công, 9 tháng đạt 495.138 xe (+20,2%), kịch bản cả năm có thể chạm 700.000 xe. Các hãng tăng ưu đãi cuối năm. VAMA tháng 11: 26.601 xe (−8% so tháng 10, −32% cùng kỳ), lũy kế 11 tháng 337.587 xe (+3%); hybrid 20.055 xe (+60%); nguồn cung 11 tháng 746.438 xe. Hyundai Thành Công tháng 11: 3.837 xe (+12,1% so tháng 10), lũy kế 42.671 xe; VinFast tháng 11: 19.435 xe. Cập nhật 18/12/2026.",
+   "next_check": "Theo dõi: VAMA tháng 12 và số cả năm 2026 (~10/1/2027), Hyundai Thành Công, VinFast tháng 12, mức chiết khấu cuối năm, nhập khẩu nguyên chiếc; kết thúc theo dõi khi có số cả năm 2026.",
    "related_data": [
     "Chỉ báo tăng, giảm so với cùng kỳ",
     "#rf-q-heat"

@@ -28,5 +28,45 @@
   "quote": "Tổng sản lượng Tấn 267.369 278.843 104,3 98,5",
   "status": "match",
   "note": "cột 2024 / 2025"
+ },
+ {
+  "block": "hk-d5",
+  "claim": "Khách qua cảng · total · 11T/2026",
+  "value": "121,5 triệu lượt (+10,8%)",
+  "url": "https://baoxaydung.vn/cu-bat-tay-chien-luoc-cua-hai-ong-lon-hang-khong-toi-uu-duong-bay-giam-nhien-lieu-192261215152647025.htm",
+  "opened_at": "2026-12-18",
+  "quote": "Tính chung 11 tháng đầu năm, con số này ước đạt 121,5 triệu lượt, tăng 10,8%.",
+  "status": "match",
+  "note": "Báo Xây dựng 15/12/2026 dẫn Cục HK; Thanh Niên 14/12 ghi 121,6"
+ },
+ {
+  "block": "hk-d5",
+  "claim": "Khách qua cảng · intl · 11T/2026",
+  "value": "47,4 triệu lượt (+11,6%)",
+  "url": "https://thanhnien.vn/kinh-te-tam-cao-truoc-co-hoi-but-toc-185261213215531556.htm",
+  "opened_at": "2026-12-18",
+  "quote": "trong đó khách quốc tế đạt 47,4 triệu lượt, tăng 11,6%",
+  "status": "match",
+  "note": "Thanh Niên 14/12/2026, bài không ghi nguồn số"
+ },
+ {
+  "block": "hk-50",
+  "claim": "Hàng hóa qua cảng · total · 11T/2026",
+  "value": "1,8 triệu tấn (+10,5%)",
+  "url": "https://thanhnien.vn/kinh-te-tam-cao-truoc-co-hoi-but-toc-185261213215531556.htm",
+  "opened_at": "2026-12-18",
+  "quote": "sản lượng hàng hóa đạt 1,8 triệu tấn - tăng 10,5%",
+  "status": "match",
+  "note": "Thanh Niên 14/12/2026, bài không ghi nguồn số"
+ },
+ {
+  "block": "hk-t1",
+  "claim": "IATA jet fuel toàn cầu · tuần đến 11/12/2026",
+  "value": "130,86 USD/thùng (-9,5% w/w, +45,4% so bình quân năm trước)",
+  "url": "https://www.iata.org/en/publications/economics/fuel-monitor/",
+  "opened_at": "2026-12-18",
+  "quote": "The global average jet fuel price last week fell 9.5% compared to the week before to $130.86/bbl.",
+  "status": "match",
+  "note": "châu Á 127,14; Brent 97,77; crack 33,09 đọc từ bảng ảnh fuel_price_analysis.jpg"
  }
 ]

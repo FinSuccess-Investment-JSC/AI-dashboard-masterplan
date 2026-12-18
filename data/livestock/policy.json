@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-18",
   "note": "Nguồn duy nhất của Chăn nuôi › Bức tranh ngành › 03 Chính sách (Chan-nuoi/app/livestock-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_livestock_policy.py",
   "groups": [
     {"id": "input", "n": 1, "label": "Thức ăn & đầu vào", "modules": ["1.1", "1.2"]},
@@ -176,17 +176,17 @@
       "block": "cn-cs-06",
       "short": "Thịt nhập theo xuất xứ",
       "title": "Thịt heo nhập khẩu đến từ đâu, và thuế có chặn được không?",
-      "insight": "8 tháng 2026 nhập 124.100 tấn thịt heo (+18,8%). Phần từ EU (Tây Ban Nha, Đức) tăng từ 6,6% năm 2025 lên 24,5% lượng khi thuế EVFTA còn 1,8%; Brazil chịu MFN 10% vẫn chiếm 45,1% nhờ giá rẻ: giá nhập bình quân 7 tháng ~43.000 đ/kg, thấp hơn heo hơi trong nước khoảng 28%.",
+      "insight": "10 tháng 2026 nhập 130.600 tấn thịt heo, giá bình quân 2.207 USD/tấn (−17,6% so cùng kỳ). Phần từ EU (Tây Ban Nha, Đức) tăng từ 6,6% năm 2025 lên 28,4% lượng khi thuế EVFTA còn 1,8%; Brazil chịu MFN 10% vẫn đứng đầu với 34,1% nhờ giá rẻ.",
       "badge": "",
       "viz": [
         {"kind": "share100", "title": "Cơ cấu lượng thịt heo nhập khẩu theo xuất xứ", "sub": "% lượng · HS 0203 · màu theo mức thuế năm 2026", "unit": "%",
-          "categories": ["Năm 2025 · 183.400 tấn", "8T/2026 · 124.100 tấn"],
+          "categories": ["Năm 2025 · 183.400 tấn", "10T/2026 · 130.600 tấn"],
           "series": [
-            {"name": "Brazil · MFN 10%", "color": "plum", "values": [30.91, 45.1]},
-            {"name": "Nga · VN–EAEU 0%", "color": "gold", "values": [48.44, 21.24]},
-            {"name": "EU (Tây Ban Nha, Đức, Hà Lan) · EVFTA 1,8%", "color": "navy", "values": [6.61, 24.45]},
+            {"name": "Brazil · MFN 10%", "color": "plum", "values": [30.91, 34.12]},
+            {"name": "Nga · VN–EAEU 0%", "color": "gold", "values": [48.44, 26.27]},
+            {"name": "EU (Tây Ban Nha, Đức, Hà Lan) · EVFTA 1,8%", "color": "navy", "values": [6.61, 28.37]},
             {"name": "Canada · CPTPP 0%", "color": "teal", "values": [4.0, null]},
-            {"name": "Khác", "color": "grey", "values": [10.04, 9.21]}
+            {"name": "Khác", "color": "grey", "values": [10.04, 11.24]}
           ],
           "source": "Bộ Công Thương (bản tin thị trường nông, lâm, thủy sản); Cục Hải quan"}
       ],
@@ -197,14 +197,15 @@
       ],
       "channels": ["Giá bán", "Sản lượng"],
       "tickers": [{"t": "DBC", "k": "direct"}, {"t": "BAF", "k": "direct"}, {"t": "HPA", "k": "direct"}, {"t": "MML", "k": "indirect"}],
-      "explain": "Năm 2025 nhập 183.400 tấn thịt heo (HS 0203), trị giá 418,5 triệu USD; Nga 48,4%, Brazil 30,9%, Đức 4,0%, Canada 4,0%, Hà Lan 2,6% lượng. 8 tháng 2026: Brazil 45,1%, Nga 21,2%, Tây Ban Nha 19,9%, Đức 4,6%. 7 tháng 2026 giá nhập bình quân khoảng 1.638 USD/tấn (~43.000 đ/kg) so với heo hơi trong nước khoảng 59.000 đ/kg. So sánh thịt nhập với heo hơi chỉ là tham chiếu vì khác dạng hàng.",
-      "pitfall": "Canada năm 2026 nằm trong nhóm Khác vì bản tin chỉ nêu bốn nước lớn nhất.",
+      "explain": "Năm 2025 nhập 183.400 tấn thịt heo (HS 0203), trị giá 418,5 triệu USD; Nga 48,4%, Brazil 30,9%, Đức 4,0%, Canada 4,0%, Hà Lan 2,6% lượng. 10 tháng 2026 (bản tin 30/11/2026): 130.600 tấn, 288,46 triệu USD; Brazil 34,1%, Nga 26,3%, Tây Ban Nha 22,9%, Đức 5,5%. Bản tin ghi lượng giảm 3,5% so cùng kỳ, nhưng bản tin tháng 11/2025 ghi 10T/2025 là 159.400 tấn (tính ra −18,1%), và 8T/2026 (bản tin 30/9) là 124.100 tấn (+18,8%): số sơ bộ giữa các kỳ chưa khớp. 7 tháng 2026 giá nhập bình quân khoảng 1.638 USD/tấn (~43.000 đ/kg) so với heo hơi trong nước khoảng 59.000 đ/kg. So sánh thịt nhập với heo hơi chỉ là tham chiếu vì khác dạng hàng.",
+      "pitfall": "Canada, Hà Lan năm 2026 nằm trong nhóm Khác vì bản tin chỉ nêu bốn nước lớn nhất. Số lũy kế sơ bộ giữa các bản tin chưa khớp nhau (xem phần giải thích).",
       "legal": [
         ["Thuế áp dụng", "Mục 3.1: MFN 10%; EVFTA 1,8% (2026); CPTPP, VN–EAEU 0%"]
       ],
       "sources": [
         {"label": "Bộ Công Thương: Bản tin thị trường nông, lâm, thủy sản 30/01/2026 (cả năm 2025)", "url": "https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_01_2026_e76ce.pdf", "date": "2026-01-30"},
         {"label": "Bộ Công Thương: Bản tin thị trường nông, lâm, thủy sản 30/9/2026 (8 tháng 2026)", "url": "https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_9_2026_47bae.pdf", "date": "2026-09-30"},
+        {"label": "Bộ Công Thương: Bản tin thị trường nông, lâm, thủy sản 30/11/2026 (10 tháng 2026)", "url": "https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_11_2026_a7f04.pdf", "date": "2026-11-30"},
         {"label": "VnBusiness: Việt Nam nhập hơn 124 nghìn tấn thịt heo", "url": "https://vnbusiness.vn/viet-nam-nhap-hon-124-nghin-tan-thit-heo-gia-heo-hoi-trong-nuoc-giam-sau.html", "date": "2026-10-06"},
         {"label": "Vietstock: Cheap imported pork adds pressure on domestic farmers", "url": "https://en.vietstock.vn/2026/09/cheap-imported-pork-adds-pressure-on-domestic-farmers-970-642953.htm", "date": "2026-09-10"},
         {"label": "VOV: Người chăn nuôi ứng phó áp lực chi phí, cạnh tranh hàng ngoại", "url": "https://vov.vn/kinh-te/nguoi-chan-nuoi-ung-pho-ap-luc-chi-phi-canh-tranh-hang-ngoai-post1343366.vov", "date": "2026-10-21"}

@@ -72,7 +72,7 @@ function upstream() {
 
 /* ---------- Nguồn cung hạt nhựa cho Việt Nam ---------- */
 function supply() {
-  const IMP = [['2022', 7.12], ['2023', 6.81], ['2024', 8.43], ['2025', 9.66], ['10T/26', 8.00]]; // chNhImport, triệu tấn
+  const IMP = [['2022', 7.12], ['2023', 6.81], ['2024', 8.43], ['2025', 9.66], ['11T/26', 8.91]]; // chNhImport, triệu tấn
   const cols = IMP.map(([y, v], i) => `<span class="pvn-col${i === IMP.length - 1 ? ' last' : ''}" title="${y}: ${nf(v.toFixed(2))} triệu tấn"><span class="pvn-cb"><small>${nf(v.toFixed(1))}</small><b style="height:${v / 10 * 100}%"></b></span><em>${y}</em></span>`).join('');
   return `<div class="pvn-sup" role="group" aria-label="Nguồn cung hạt nhựa cho Việt Nam: sản xuất trong nước và nhập khẩu">
     <div class="pvn-n pvn-sbox">
@@ -83,7 +83,7 @@ function supply() {
     <div class="pvn-n pvn-sbox">
       <div class="pvn-st">Nhập khẩu <small>chất dẻo nguyên liệu, triệu tấn</small></div>
       <div class="pvn-imp"><span class="pvn-cols" role="img" aria-label="${IMP.map(([y, v]) => y + ' ' + nf(v.toFixed(2))).join(', ')} triệu tấn">${cols}</span>
-        <span class="pvn-kpi"><b>8,00</b> triệu tấn<small>11,55 tỷ USD · 10T/2026</small></span></div>
+        <span class="pvn-kpi"><b>8,91</b> triệu tấn<small>12,99 tỷ USD · 11T/2026</small></span></div>
       <div class="pvn-who"><span>Phân phối</span>${tk('HCD', COL.up)}${tk('HII', COL.up)}</div>
     </div>
     <div class="pvn-n pvn-sbox pvn-sbox-s">
@@ -158,7 +158,7 @@ const sec = (n, t) => `<div class="pvn-sec"><b>${n}</b>${t}</div>`;
 function render() {
   return `<div class="pvn" role="group" aria-label="Chuỗi giá trị ngành nhựa Việt Nam: thượng nguồn hóa dầu, nguồn cung hạt nhựa, bốn nhóm sản phẩm và vòng tái chế">
   <div class="pvn-top">
-    <span class="pvn-scale">Toàn ngành 2024 <b>11,65</b> triệu tấn · <b>31,5</b> tỷ USD doanh thu · XK sản phẩm 10T/2026 <b>6,94</b> tỷ USD, +12,7%</span>
+    <span class="pvn-scale">Toàn ngành 2024 <b>11,65</b> triệu tấn · <b>31,5</b> tỷ USD doanh thu · XK sản phẩm 11T/2026 <b>7,68</b> tỷ USD, +13,4%</span>
     <span class="pvn-leg">${LANES.map(L => `<i style="--c:${COL[L.k]}" data-hl="${L.k}" tabindex="0">${L.name.replace('Nhựa ', '').replace(/^./, c => c.toUpperCase())}</i>`).join('')}<i class="pvn-leg-loop">Tái chế</i></span>
   </div>
   <div class="pvn-scroll" tabindex="0" aria-label="Sơ đồ chuỗi giá trị; cuộn ngang trên màn hình nhỏ"><div class="pvn-wrap">
@@ -167,7 +167,7 @@ function render() {
     ${sec('2–5', 'Gia công và tiêu thụ theo nhóm sản phẩm')}${lanes()}
     ${loop()}
   </div></div>
-  <p class="pvn-foot">Kỳ số liệu: cơ cấu hạt nhựa, sản lượng, chi phí, nội địa/xuất khẩu, thị phần ống, cơ cấu kim ngạch XK: 2024 · bao bì nội địa: 2023 · nhập khẩu hạt nhựa, XK sản phẩm: 10T/2026 (Hải quan sơ bộ) · công suất: cuối 2024 và T8/2025. Mã cổ phiếu xếp theo mảng chính (Vietcap IQ, báo cáo thường niên).</p>
+  <p class="pvn-foot">Kỳ số liệu: cơ cấu hạt nhựa, sản lượng, chi phí, nội địa/xuất khẩu, thị phần ống, cơ cấu kim ngạch XK: 2024 · bao bì nội địa: 2023 · nhập khẩu hạt nhựa, XK sản phẩm: 11T/2026 (Hải quan sơ bộ) · công suất: cuối 2024 và T8/2025. Mã cổ phiếu xếp theo mảng chính (Vietcap IQ, báo cáo thường niên).</p>
   <div class="pvn-tip" role="tooltip" hidden></div>
 </div>`;
 }

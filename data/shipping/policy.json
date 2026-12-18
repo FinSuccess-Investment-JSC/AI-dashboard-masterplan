@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-18",
   "note": "Nguồn duy nhất cho Vận tải biển › Bức tranh ngành › 08 Chính sách (Van-tai-bien/app/vtb-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_shipping_policy.py",
   "groups": [
     {
@@ -41,7 +41,7 @@
       "block": "vt-cs-01",
       "short": "Phí carbon IMO",
       "title": "Phí carbon toàn cầu của IMO có thể thu bao nhiêu mỗi tấn CO₂?",
-      "insight": "Tàu trên 5.000 GT không giảm đủ cường độ phát thải phải mua đơn vị bù 100 USD/tấn CO₂ tương đương (phần thiếu giữa hai ngưỡng) và 380 USD/tấn (phần vượt ngưỡng cơ sở) trong 2028–2030; ngưỡng giảm bắt buộc tăng từ 17% (2028) lên 43% (2035). Khung vẫn chưa được thông qua: MEPC 85 kéo dài tới 04/12/2026 mà chưa nối lại phiên biểu quyết.",
+      "insight": "Tàu trên 5.000 GT không giảm đủ cường độ phát thải phải mua đơn vị bù 100 USD/tấn CO₂ tương đương (phần thiếu giữa hai ngưỡng) và 380 USD/tấn (phần vượt ngưỡng cơ sở) theo dự thảo MEPC 83. MEPC 85 (04/12/2026) lần thứ hai không thông qua: chỉ có dàn ý 3 trang của chủ tịch, kỳ tuân thủ đầu tiên lùi về 01/01/2030; phiên bất thường sớm nhất nối lại 15/10/2027.",
       "badge": "Dự thảo",
       "viz": {
         "type": "steps",
@@ -117,11 +117,19 @@
         ],
         [
           "04/12/2026",
-          "MEPC 85 kéo dài tới ngày này, chưa nối lại phiên biểu quyết"
+          "MEPC 85 hoãn lần 2, chỉ thống nhất dàn ý; chưa có văn bản pháp lý"
         ],
         [
-          "2028",
-          "Kỳ báo cáo đầu tiên theo dự thảo"
+          "31/03–08/04/2027",
+          "Nhóm công tác liên kỳ và MEPC 86 (1 ngày)"
+        ],
+        [
+          "15/10/2027",
+          "Có thể nối lại phiên bất thường (tùy MEPC 87)"
+        ],
+        [
+          "01/01/2030",
+          "Kỳ tuân thủ đầu tiên theo dàn ý mới"
         ]
       ],
       "impacts": [
@@ -195,10 +203,20 @@
         ],
         [
           "Trạng thái",
-          "Chưa thông qua; phiên bất thường hoãn từ 17/10/2025"
+          "Chưa thông qua; MEPC 85 (04/12/2026) hoãn lần 2, sớm nhất 15/10/2027"
         ]
       ],
       "sources": [
+        {
+          "label": "Riviera 04/12/2026",
+          "url": "https://www.rivieramm.com/news-content-hub/real-progress-and-increased-risk-imo-postpones-net-zero-climate-framework-for-a-second-time-90789",
+          "date": "2026-12-18"
+        },
+        {
+          "label": "Marine Insight 08/12/2026",
+          "url": "https://www.marineinsight.com/imo-net-zero-framework-delayed-2027/",
+          "date": "2026-12-18"
+        },
         {
           "label": "DNV · cường độ khí nhà kính nhiên liệu",
           "url": "https://www.dnv.com/maritime/insights/topics/net-zero-framework/ghg-fuel-intensity/",
@@ -703,7 +721,7 @@
       "block": "vt-cs-06",
       "short": "Thuế, phí với chủ tàu",
       "title": "Ưu đãi thuế, phí nào cho chủ tàu còn hiệu lực, cái nào sắp hết?",
-      "insight": "Không áp GTGT khi nhập khẩu tàu biển cho chủ tàu Việt Nam hết hạn 31/12/2026, còn chưa đầy 1 tháng; miễn phí hàng hải của Thông tư 40/2026 đã hết từ 30/06/2026. Chỉ GTGT 0% cho vận tải quốc tế (từ 01/07/2025) còn áp dài hạn, với điều kiện hợp đồng chặng quốc tế và thanh toán không dùng tiền mặt.",
+      "insight": "Không áp GTGT khi nhập khẩu tàu biển cho chủ tàu Việt Nam hết hạn 31/12/2026, còn chưa đầy 2 tuần; miễn phí hàng hải của Thông tư 40/2026 đã hết từ 30/06/2026. Chỉ GTGT 0% cho vận tải quốc tế (từ 01/07/2025) còn áp dài hạn, với điều kiện hợp đồng chặng quốc tế và thanh toán không dùng tiền mặt.",
       "badge": "Sắp hết hạn",
       "viz": {
         "type": "gantt",

@@ -1,6 +1,6 @@
 {
  "cluster_id": "haiphong",
- "as_of": "2026-11-30",
+ "as_of": "2026-12-18",
  "channels": [
   {
    "id": "lach_huyen",
@@ -1337,7 +1337,7 @@
    "cargo": [
     "container"
    ],
-   "status": "approved",
+   "status": "construction",
    "commercial": true,
    "operator": null,
    "owners": [],
@@ -1356,12 +1356,17 @@
    "routes": null,
    "services": null,
    "cod": "2026–2030 (GĐ1 của dự án bến 9–12)",
-   "note": "Chủ trương đầu tư QĐ 1497/QĐ-TTg hiệu lực 8/7/2025 cho bến 9–12 (tổng 24.846 tỷ đồng, 4 bến × 450 m, tàu 12.000–18.000 TEU). UBND TP Hải Phòng lựa chọn nhà đầu tư sau — chưa có nguồn xác nhận nhà đầu tư (không có bằng chứng Gemadept/PHP tham gia).",
+   "note": "Dự án bến 9–12 khởi công 23/11/2026; chủ đầu tư CTCP Đầu tư Cảng Lạch Huyện (liên doanh Xuân Cầu – PSA International); tổng vốn 24.845 tỷ đồng; 4 bến container 1.800 m + 400 m bến sà lan, tàu 12.000–18.000 TEU, công suất thiết kế 4,5 triệu TEU/năm cho cả 4 bến (nguồn không tách theo bến). Chủ trương đầu tư QĐ 1497/QĐ-TTg (8/7/2025).",
    "src": [
     {
      "url": "https://vneconomy.vn/chap-thuan-chu-truong-dau-tu-4-ben-cang-container-tai-khu-ben-lach-huyen-hon-24-800-ty-dong.htm",
      "what": "chủ trương, quy mô, phân kỳ, vốn",
      "date": "2025-07-10"
+    },
+    {
+     "url": "https://lsvn.vn/thu-tuong-le-minh-hung-du-le-khoi-cong-2-du-an-hon-26-400-ti-dong-tai-hai-phong-a183062.html",
+     "what": "khởi công 23/11/2026, chủ đầu tư, vốn, công suất 4,5 triệu TEU/năm cả bến 9–12",
+     "date": "2026-11-25"
     }
    ]
   },
@@ -1379,7 +1384,7 @@
    "cargo": [
     "container"
    ],
-   "status": "planned",
+   "status": "approved",
    "commercial": true,
    "operator": null,
    "owners": [],
@@ -1398,12 +1403,17 @@
    "routes": null,
    "services": null,
    "cod": "2031–2035 (GĐ2)",
-   "note": "Nằm trong QĐ 1497/QĐ-TTg (bến 9–12); giai đoạn 2 xây dựng 2031–2035; một nguồn khác ghi thi công 2028–2031. Nhà đầu tư chưa chọn.",
+   "note": "Thuộc dự án bến 9–12 (QĐ 1497/QĐ-TTg) đã khởi công 23/11/2026, chủ đầu tư CTCP Đầu tư Cảng Lạch Huyện (Xuân Cầu – PSA); phân kỳ theo chủ trương: giai đoạn 2 xây dựng 2031–2035, nguồn khởi công không nêu tiến độ từng giai đoạn.",
    "src": [
     {
      "url": "https://vneconomy.vn/chap-thuan-chu-truong-dau-tu-4-ben-cang-container-tai-khu-ben-lach-huyen-hon-24-800-ty-dong.htm",
      "what": "phân kỳ giai đoạn 2",
      "date": "2025-07-10"
+    },
+    {
+     "url": "https://lsvn.vn/thu-tuong-le-minh-hung-du-le-khoi-cong-2-du-an-hon-26-400-ti-dong-tai-hai-phong-a183062.html",
+     "what": "khởi công 23/11/2026, chủ đầu tư, vốn, công suất 4,5 triệu TEU/năm cả bến 9–12",
+     "date": "2026-11-25"
     }
    ]
   }

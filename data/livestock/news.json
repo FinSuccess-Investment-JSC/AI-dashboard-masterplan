@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11",
+ "updated_at": "2026-12-18",
  "articles": [
   {
    "id": "a1",
@@ -224,6 +224,34 @@
    "title": "Ngành thức ăn chăn nuôi Việt và bài toán nguồn cung trong giai đoạn mới",
    "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/nganh-thuc-an-chan-nuoi-viet-va-bai-toan-nguon-cung-trong-giai-doan-moi-174755.html",
    "published_at": "2026-12-07"
+  },
+  {
+   "id": "a33",
+   "source_name": "Bộ Công Thương – Bản tin thị trường NLTS",
+   "title": "Bản tin thị trường nông, lâm, thủy sản số ra ngày 30/11/2026",
+   "url": "https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_11_2026_a7f04.pdf",
+   "published_at": "2026-11-30"
+  },
+  {
+   "id": "a34",
+   "source_name": "Báo Đại Đoàn Kết",
+   "title": "Chăn nuôi, thủy sản tăng trưởng, bảo đảm nguồn cung dịp cuối năm",
+   "url": "https://daidoanket.vn/chan-nuoi-thuy-san-tang-truong-bao-dam-nguon-cung-dip-cuoi-nam.html",
+   "published_at": "2026-12-04"
+  },
+  {
+   "id": "a35",
+   "source_name": "Báo Văn hóa",
+   "title": "Giá heo hơi hôm nay 14.12.2026: Miền Bắc dưới ngưỡng 51.000 đồng/kg",
+   "url": "https://baovanhoa.vn/gia-heo-hoi-hom-nay-14-12-2026-mien-bac-duoi-nguong-51-000-dong-kg.html",
+   "published_at": "2026-12-14"
+  },
+  {
+   "id": "a36",
+   "source_name": "Tạp chí Chăn nuôi Việt Nam",
+   "title": "Giá heo hơi ngày 18/12: Miền Bắc tăng lên 53.000 đồng/kg, ba miền phân hóa",
+   "url": "https://nhachannuoi.vn/gia-heo-hoi-ngay-18-12-mien-bac-tang-len-53-000-dong-kg-ba-mien-phan-hoa/",
+   "published_at": "2026-12-18"
   }
  ],
  "events": [
@@ -1067,14 +1095,130 @@
     "a32"
    ],
    "impact": "Biến số liên quan: giá vốn thức ăn của các mã chăn nuôi quý IV/2026 và quý I/2027."
+  },
+  {
+   "id": "ev31",
+   "title": "Cuối tháng 11, heo hơi ba miền 53.000–56.000 đ/kg, cao hơn cuối tháng 10 khoảng 6.000 đ/kg",
+   "summary": "Theo bản tin Bộ Công Thương 30/11/2026, giá lợn hơi tháng 11 giảm đầu tháng rồi phục hồi, dao động 45.000–57.000 đ/kg. Cuối tháng: miền Bắc 53.000, miền Trung – Tây Nguyên 55.000, miền Nam 56.000 đ/kg, đều tăng 6.000 đ/kg so với cuối tháng 10.",
+   "new_information": "Xác nhận nhịp hồi giá tháng 11 bằng số của cơ quan quản lý, sau đáy đầu tháng.",
+   "key_figures": [
+    "Tháng 11/2026: 45.000–57.000 đ/kg",
+    "Cuối tháng: Bắc 53.000, Trung 55.000, Nam 56.000 đ/kg",
+    "+6.000 đ/kg so với cuối tháng 10/2026"
+   ],
+   "companies": [
+    "DBC",
+    "BAF",
+    "HPA"
+   ],
+   "segments": [
+    "Heo hơi"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "hog_cycle"
+   ],
+   "importance": 2,
+   "event_date": "2026-11-30",
+   "article_ids": [
+    "a33"
+   ],
+   "impact": "Biến số liên quan: giá bán heo bình quân quý 4/2026 của các mã chăn nuôi."
+  },
+  {
+   "id": "ev32",
+   "title": "Tổng đàn heo cuối tháng 11/2026 +5,4% so cùng kỳ; gia cầm +3,6%",
+   "summary": "Theo số ước tính của Cục Thống kê được Báo Đại Đoàn Kết dẫn ngày 4/12/2026, đến cuối tháng 11/2026 tổng đàn lợn cả nước tăng 5,4% so với cùng kỳ, đàn gia cầm tăng 3,6%, đàn bò giảm 0,6%, đàn trâu giảm 5%.",
+   "new_information": "Tốc độ tăng đàn heo nhích lên từ 5,1% (cuối tháng 10) lên 5,4%: nguồn cung cuối năm vẫn dồi dào.",
+   "key_figures": [
+    "Đàn lợn cuối T11/2026: +5,4%",
+    "Gia cầm +3,6%; bò −0,6%; trâu −5%"
+   ],
+   "companies": [
+    "DBC",
+    "BAF",
+    "HPA"
+   ],
+   "segments": [
+    "Heo hơi"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "hog_cycle"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-04",
+   "article_ids": [
+    "a34"
+   ],
+   "impact": "Biến số liên quan: áp lực nguồn cung lên giá heo hơi dịp Tết Đinh Mùi 2027."
+  },
+  {
+   "id": "ev33",
+   "title": "Giữa tháng 12 heo hơi lùi về 48.000–54.000 đ/kg, miền Bắc dưới 51.000",
+   "summary": "Bảng giá tham chiếu ngày 13/12/2026 (Báo Văn hóa đăng 14/12): miền Bắc 48.000–50.000, miền Trung – Tây Nguyên 48.000–52.000, miền Nam 50.000–54.000 đ/kg; khoảng giá cả nước 48.000–54.000 đ/kg sau một tuần giảm rộng.",
+   "new_information": "Nhịp hồi cuối tháng 11 không giữ được sang tuần 2 tháng 12.",
+   "key_figures": [
+    "13/12/2026: cả nước 48.000–54.000 đ/kg",
+    "Miền Bắc 48.000–50.000 đ/kg",
+    "Đồng Nai 54.000 đ/kg cao nhất"
+   ],
+   "companies": [
+    "DBC",
+    "BAF",
+    "HPA"
+   ],
+   "segments": [
+    "Heo hơi"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "hog_cycle"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-13",
+   "article_ids": [
+    "a35"
+   ],
+   "impact": "Biến số liên quan: giá bán heo bình quân quý 4/2026."
+  },
+  {
+   "id": "ev34",
+   "title": "18/12 heo hơi hồi lên 50.000–53.000 đ/kg; năm 2026 ổ dịch ASF giảm 40%",
+   "summary": "Ngày 18/12/2026 giá heo hơi miền Bắc tăng lên 51.000–53.000 đ/kg (Hà Nội, Hưng Yên, Bắc Ninh 53.000); miền Trung – Tây Nguyên 50.000–52.000, miền Nam 50.000–53.000 đ/kg. Theo Phó Chủ tịch Thường trực Hội Chăn nuôi Việt Nam, số ổ dịch tả heo châu Phi năm 2026 giảm 40%, số heo tiêu hủy giảm 83%; lở mồm long móng tăng 70%, viêm da nổi cục tăng 34%.",
+   "new_information": "Giá hồi trở lại tuần 3 tháng 12; ASF năm 2026 nhẹ hơn rõ so với năm 2025.",
+   "key_figures": [
+    "18/12/2026: cả nước 50.000–53.000 đ/kg",
+    "Ổ dịch ASF 2026: −40%; heo tiêu hủy −83%",
+    "Lở mồm long móng +70%; viêm da nổi cục +34%"
+   ],
+   "companies": [
+    "DBC",
+    "BAF",
+    "HPA"
+   ],
+   "segments": [
+    "Heo hơi"
+   ],
+   "category": "disease",
+   "topic_ids": [
+    "hog_cycle",
+    "asf"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-18",
+   "article_ids": [
+    "a36"
+   ],
+   "impact": "Biến số liên quan: giá heo dịp Tết và rủi ro dịch bệnh khi tái đàn."
   }
  ],
  "topics": [
   {
    "id": "hog_cycle",
    "title": "Giá heo giảm, thức ăn tăng",
-   "background": "Heo hơi giữ 57.000–60.000 đ/kg ngày 11/9/2026, rồi giảm về bình quân 48.000 đ/kg ngày 23/10 (thấp nhất từ đầu năm) và chạm vùng 43.000–46.000 đ/kg ngày 1/11; từ giữa tháng 11 giá hồi lên 52.000–57.000 đ/kg (28/11). Chi phí đi ngược chiều: giá thức ăn chăn nuôi tăng khoảng 20% từ đầu năm, thức ăn chiếm 60–70% giá thành. Nguồn cung dồi dào: 9 tháng tổng đàn lợn tăng 5,4%, thịt lợn hơi xuất chuồng khoảng 4,28 triệu tấn (+4,4%). VCBS ước giá heo quý 3 bình quân 56.100 đ/kg, tháng 10 về 46.000–49.000 đ/kg, sát ngưỡng hòa vốn. Cập nhật 11/12: đầu tháng 12 giá đi ngang 51.000–56.000 đ/kg (8–9/12), đỉnh cả nước lùi từ 57.000 về 56.000 đ/kg.",
-   "next_check": "Theo dõi: giá heo hơi tuần 2–3 tháng 12 và nhu cầu trước Tết Đinh Mùi 2027; giá thức ăn chăn nuôi; tổng đàn cuối năm của Cục Thống kê; giá bán bình quân quý 4 của DBC, BAF, HAG, HPA.",
+   "background": "Heo hơi giữ 57.000–60.000 đ/kg ngày 11/9/2026, rồi giảm về bình quân 48.000 đ/kg ngày 23/10 (thấp nhất từ đầu năm) và chạm vùng 43.000–46.000 đ/kg ngày 1/11; từ giữa tháng 11 giá hồi lên 52.000–57.000 đ/kg (28/11). Chi phí đi ngược chiều: giá thức ăn chăn nuôi tăng khoảng 20% từ đầu năm, thức ăn chiếm 60–70% giá thành. Nguồn cung dồi dào: 9 tháng tổng đàn lợn tăng 5,4%, thịt lợn hơi xuất chuồng khoảng 4,28 triệu tấn (+4,4%). VCBS ước giá heo quý 3 bình quân 56.100 đ/kg, tháng 10 về 46.000–49.000 đ/kg, sát ngưỡng hòa vốn. Cập nhật 11/12: đầu tháng 12 giá đi ngang 51.000–56.000 đ/kg (8–9/12), đỉnh cả nước lùi từ 57.000 về 56.000 đ/kg. Cập nhật 18/12: cuối tháng 11 giá lên 53.000–56.000 đ/kg (Bộ Công Thương, +6.000 so cuối tháng 10), giữa tháng 12 lùi về 48.000–54.000 (13/12) rồi hồi lên 50.000–53.000 đ/kg (18/12). Tổng đàn heo cuối tháng 11 +5,4% so cùng kỳ (từ +5,1% cuối tháng 10).",
+   "next_check": "Theo dõi: giá heo hơi tuần 4 tháng 12 và nhu cầu trước Tết Đinh Mùi 2027; tổng đàn cuối tháng 12 và sản lượng heo xuất chuồng cả năm (báo cáo KT-XH quý IV của Cục Thống kê, đầu tháng 1/2027); giá thức ăn chăn nuôi; giá bán bình quân quý 4 của DBC, BAF, HAG, HPA.",
    "related_data": [
     "Bức tranh ngành › Giá heo ba miền",
     "#rf-q-hog"
@@ -1083,7 +1227,7 @@
   {
    "id": "asf",
    "title": "Dịch tả heo châu Phi",
-   "background": "Đến 26/10/2026 dịch tả lợn châu Phi còn ở 26 địa phương chưa qua 21 ngày. Đồng Nai có 78 ổ dịch từ đầu năm với 27.742 con heo chết hoặc tiêu hủy; Cần Thơ ghi 6 ổ dịch, 284 con tiêu hủy chỉ trong nửa đầu tháng 10. Sang tháng 11 dịch xuất hiện tại 12 xã, phường ở Ninh Bình, một nửa là tái phát. AVAC đã xuất khoảng 1,3 triệu liều vaccine ASF sang Philippines.",
+   "background": "Đến 26/10/2026 dịch tả lợn châu Phi còn ở 26 địa phương chưa qua 21 ngày. Đồng Nai có 78 ổ dịch từ đầu năm với 27.742 con heo chết hoặc tiêu hủy; Cần Thơ ghi 6 ổ dịch, 284 con tiêu hủy chỉ trong nửa đầu tháng 10. Sang tháng 11 dịch xuất hiện tại 12 xã, phường ở Ninh Bình, một nửa là tái phát. AVAC đã xuất khoảng 1,3 triệu liều vaccine ASF sang Philippines. Cập nhật 18/12: theo Hội Chăn nuôi Việt Nam, số ổ dịch ASF năm 2026 giảm 40%, số heo tiêu hủy giảm 83%; ngược lại lở mồm long móng tăng 70%, viêm da nổi cục tăng 34%.",
    "next_check": "Theo dõi: số địa phương có dịch chưa qua 21 ngày; ổ dịch mới ở vùng nuôi tập trung (Đồng Nai, ĐBSCL, miền Bắc); độ phủ vaccine ASF trong nước.",
    "related_data": [
     "Bức tranh ngành › Dịch tả heo châu Phi",
@@ -1114,7 +1258,7 @@
    "id": "meat_import",
    "title": "Thịt heo nhập khẩu",
    "background": "7 tháng 2026 Việt Nam nhập khoảng 112.090 tấn thịt heo (+27% lượng, −21% trị giá), giá bình quân khoảng 1.638 USD/tấn (~43.000 đ/kg); Brazil chiếm 44,5%. Đến 8 tháng lượng nhập đạt 124.100 tấn (+18,8%), giá nhập bình quân khoảng 45.000 đ/kg (−36%). 10 tháng nhập thịt và phụ phẩm ăn được đạt 1,8 tỷ USD (+12,6%). Cục Chăn nuôi và Thú y cho rằng chưa có cơ sở khẳng định thịt nhập là nguyên nhân khiến giá thịt trong nước giảm. Cập nhật 11/12: 10T nhập thịt và phụ phẩm (cả thịt trâu, bò, gia cầm) đạt 793.500 tấn, 2,44 tỷ USD (+25,4%); thịt lợn 130.600 tấn (−3,5%), giá 2.207 USD/tấn (−17,6%).",
-   "next_check": "Theo dõi: số liệu hải quan nhập khẩu thịt heo 10–11 tháng; giá thịt nhập từ Brazil, Nga; các đề xuất hạn chế hay kiểm soát thịt nhập.",
+   "next_check": "Theo dõi: số hải quan nhập khẩu thịt heo 11 tháng (bản tin Bộ Công Thương cuối tháng 12); giá thịt nhập từ Brazil, Nga; các đề xuất hạn chế hay kiểm soát thịt nhập.",
    "related_data": [
     "Bức tranh ngành › Thịt heo nhập khẩu",
     "#rf-q-import"
@@ -1247,6 +1391,22 @@
   {
    "article_id": "a30",
    "quote": "chưa phải biến động mới của ngày 9/12"
+  },
+  {
+   "article_id": "a33",
+   "quote": "Giá lợn hơi tại khu vực miền Nam dao động trong khoảng 46.000 - 57.000 đồng/kg, đến cuối tháng giá ở mức 56.000 đồng/kg, tăng 6.000 đồng/kg so với cuối tháng 10/2026."
+  },
+  {
+   "article_id": "a34",
+   "quote": "Ước tính đến cuối tháng 11/2026, tổng đàn lợn cả nước tăng 5,4% so với cùng kỳ năm trước, đàn gia cầm tăng 3,6%."
+  },
+  {
+   "article_id": "a35",
+   "quote": "Khoảng giá cả nước là 48.000–54.000 đồng/kg."
+  },
+  {
+   "article_id": "a36",
+   "quote": "số ổ dịch tả heo châu Phi trong năm 2026 giảm 40%, số heo bị tiêu hủy giảm 83%."
   }
  ]
 }

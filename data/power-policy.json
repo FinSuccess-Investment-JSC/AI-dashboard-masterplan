@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-23",
+ "as_of": "2026-12-18",
  "about": "Dữ liệu tab Policy / Tax / Trade ngành Điện. Mỗi số có nguồn đã mở; số trích từ tài liệu có dòng tương ứng trong data/power/evidence.json. Sửa file này rồi chạy python scripts/build_power_policy.py.",
  "groups": [
   {
@@ -292,8 +292,69 @@
    ]
   },
   {
+   "policy_id": "bess-ceiling-2026",
+   "short_name": "Khung giá BESS 2026",
+   "policy_name": "Khung giá phát điện loại hình hệ thống pin lưu trữ năng lượng (BESS) năm 2026",
+   "issuing_authority": "Bộ Công Thương",
+   "document_number": "2987/QĐ-BCT",
+   "issue_date": "2026-11-11",
+   "effective_date": "",
    "expiration_date": "",
-   "last_verified_at": "2026-11-11",
+   "policy_status": "Issued",
+   "policy_category": "price",
+   "applicable_technologies": [
+    "storage"
+   ],
+   "applicable_assets": "Hệ thống pin lưu trữ năng lượng (BESS) đàm phán giá dịch vụ phát điện",
+   "previous_regulation": "Chưa có khung giá BESS cho năm trước; phương pháp theo Thông tư 62/2025/TT-BCT.",
+   "regulatory_change": "Trần 2026: 3.209,98 đ/kWh, chưa VAT; thông số: xả 2 giờ/chu kỳ, tối thiểu 8.000 chu kỳ sạc - xả, suy hao dung lượng bình quân 2%/năm, hiệu suất chu kỳ 85%; giá sạc tính theo giá bán lẻ giờ thấp điểm ngành sản xuất 1.146 đ/kWh.",
+   "radar_change": "Lần đầu có trần khung giá BESS: 3.209,98 đ/kWh (2026).",
+   "impact_mechanism": "Trần khung giá là cơ sở đàm phán giá dịch vụ BESS với EVN; mở đường cho dự án pin lưu trữ theo Quy hoạch điện VIII (10.000–16.300 MW năm 2030).",
+   "channel": "Trần khung giá → giá dịch vụ BESS → đầu tư pin lưu trữ",
+   "financial_drivers": [
+    "revenue",
+    "capex"
+   ],
+   "impact_horizon": "medium",
+   "direction": "Uncertain",
+   "impact_level": "nq",
+   "impact_basis": "Chưa định lượng được tác động: chưa có dự án BESS của mã theo dõi ký giá theo khung này.",
+   "exposed_companies": [
+    {
+     "ticker": "PC1",
+     "type": "potential",
+     "note": "EPC lưới, NLTT"
+    },
+    {
+     "ticker": "TV2",
+     "type": "potential",
+     "note": "Tư vấn, EPC"
+    }
+   ],
+   "implementation": "",
+   "monitoring_indicators": [
+    "Hợp đồng BESS ký với EVN theo khung 2026"
+   ],
+   "primary_source_url": "https://mekongasean.vn/gia-phat-dien-tu-he-thong-pin-luu-tru-nang-luong-la-320998-dongkwh-61718.html",
+   "last_verified_at": "2026-12-18",
+   "data_confidence": "High",
+   "impact_from": "khi dự án ký hợp đồng",
+   "sources": [
+    {
+     "label": "Mekong ASEAN 11/11/2026 · QĐ 2987/QĐ-BCT",
+     "url": "https://mekongasean.vn/gia-phat-dien-tu-he-thong-pin-luu-tru-nang-luong-la-320998-dongkwh-61718.html",
+     "kind": "báo chí"
+    },
+    {
+     "label": "Báo Đấu thầu 12/11/2026 · thông số",
+     "url": "https://baodauthau.vn/khung-gia-phat-dien-bess-nam-2026-toi-da-320998-dongkwh-post212487.html",
+     "kind": "báo ngành"
+    }
+   ]
+  },
+  {
+   "expiration_date": "",
+   "last_verified_at": "2026-12-18",
    "data_confidence": "High",
    "impact_from": "",
    "policy_id": "retail-cut-2026",
@@ -1275,7 +1336,7 @@
   },
   {
    "expiration_date": "",
-   "last_verified_at": "2026-11-11",
+   "last_verified_at": "2026-12-18",
    "data_confidence": "Medium",
    "impact_from": "",
    "policy_id": "pdp8-adjust-2",
@@ -1294,8 +1355,8 @@
    ],
    "applicable_assets": "Danh mục nguồn 2029–2030",
    "previous_regulation": "QĐ 768/QĐ-TTg: không thêm nhiệt điện than mới ngoài danh mục đang xây.",
-   "regulatory_change": "Báo cáo hỏa tốc 760/BC-BCT (10/09/2026) đề xuất điều chỉnh theo hai bước, bổ sung khoảng 5.300 MW nhiệt điện than cho 2029–2030; cảnh báo có thể thiếu 13.964 MW công suất cực đại và 61,18 tỷ kWh năm 2030. Thông báo 531/TB-VPCP (17/10/2026) kết luận định hướng; chưa có quyết định phê duyệt.",
-   "radar_change": "Đề xuất thêm khoảng 5.300 MW than cho 2029–2030; Bộ cảnh báo thiếu 13.964 MW năm 2030; chưa phê duyệt.",
+   "regulatory_change": "Báo cáo hỏa tốc 760/BC-BCT (10/09/2026) đề xuất điều chỉnh theo hai bước, bổ sung khoảng 5.300 MW nhiệt điện than cho 2029–2030; cảnh báo có thể thiếu 13.964 MW công suất cực đại và 61,18 tỷ kWh năm 2030. Thông báo 531/TB-VPCP (17/10/2026) kết luận định hướng. Ngày 01/11/2026 Đảng ủy Chính phủ (Văn bản 1647-CV/VPĐU) đồng ý điều chỉnh theo thủ tục rút gọn (Điều 54 Luật Quy hoạch); ngày 24/11/2026 Bộ Công Thương gửi lấy ý kiến Đề án (Văn bản 10013/BCT-ĐL, hạn 27/11/2026). Dự thảo lần 4 (KB2A): vốn 2026–2030 khoảng 134,9 tỷ USD (nguồn 114,5, lưới truyền tải 20,4). Chưa có quyết định phê duyệt (kiểm 18/12/2026).",
+   "radar_change": "Đã lấy ý kiến Đề án điều chỉnh (10013/BCT-ĐL, 24/11/2026), thủ tục rút gọn; vốn 2026–2030 khoảng 134,9 tỷ USD; chưa phê duyệt.",
    "impact_mechanism": "Nếu được duyệt, mở lại danh mục nhiệt điện than mới và bổ sung nguồn tái tạo ngắn hạn — tăng nhu cầu EPC, tư vấn; với nhà máy hiện hữu, nguồn mới làm tăng cạnh tranh huy động sau 2029.",
    "channel": "Danh mục dự án → vốn đầu tư → hợp đồng xây lắp; nguồn mới → cạnh tranh huy động",
    "financial_drivers": [
@@ -1322,8 +1383,18 @@
    "monitoring_indicators": [
     "Quyết định phê duyệt và danh mục dự án kèm theo"
    ],
-   "primary_source_url": "https://doanhnghiephoinhap.vn/thieu-dien-tang-dan-den-nam-2030-bo-cong-thuong-muon-sua-quy-hoach-dien-viii-148852.html",
+   "primary_source_url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-lay-y-kien-dieu-chinh-quy-hoach-dien-viii.html",
    "sources": [
+    {
+     "label": "Bộ Công Thương 24/11/2026 · Văn bản 10013/BCT-ĐL",
+     "url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-lay-y-kien-dieu-chinh-quy-hoach-dien-viii.html",
+     "kind": "cơ quan nhà nước"
+    },
+    {
+     "label": "Báo Đấu thầu 02/12/2026 · vốn 134,9 tỷ USD",
+     "url": "https://baodauthau.vn/quy-hoach-dien-viii-dieu-chinh-can-hon-134-ty-usd-trong-5-nam-toi-post214277.html",
+     "kind": "báo ngành"
+    },
     {
      "label": "Doanh nghiệp Hội nhập · Báo cáo 760/BC-BCT",
      "url": "https://doanhnghiephoinhap.vn/thieu-dien-tang-dan-den-nam-2030-bo-cong-thuong-muon-sua-quy-hoach-dien-viii-148852.html",
@@ -2045,6 +2116,50 @@
      "kind": "báo chí"
     }
    ]
+  },
+  {
+   "policy_id": "tt60-amend-draft",
+   "short_name": "Sửa Thông tư 60 về giá bán điện",
+   "policy_name": "Dự thảo Thông tư sửa đổi, bổ sung Thông tư 60/2025/TT-BCT quy định về thực hiện giá bán điện",
+   "issuing_authority": "Bộ Công Thương (dự thảo)",
+   "document_number": "Dự thảo",
+   "issue_date": "",
+   "effective_date": "",
+   "expiration_date": "",
+   "policy_status": "Draft",
+   "policy_category": "price",
+   "applicable_technologies": [
+    "grid"
+   ],
+   "applicable_assets": "Biểu giá bán lẻ điện theo nhóm khách hàng",
+   "previous_regulation": "Thông tư 60/2025/TT-BCT (02/12/2025).",
+   "regulatory_change": "Lấy ý kiến theo Công văn 9838/BCT-ĐL (19/11/2026, hạn 25/11/2026); ngày 08/12/2026 Bộ Công Thương công bố bản tổng hợp, giải trình ý kiến góp ý. Chưa ban hành (kiểm 18/12/2026).",
+   "radar_change": "Dự thảo sửa Thông tư 60 về thực hiện giá bán điện: đã tổng hợp góp ý 08/12/2026, chưa ban hành.",
+   "impact_mechanism": "Thay đổi cách áp giá bán lẻ theo nhóm khách hàng ảnh hưởng doanh thu bán lẻ của EVN; tác động gián tiếp tới khả năng thanh toán cho nhà máy.",
+   "channel": "Cách áp biểu giá → doanh thu EVN → thanh toán cho nhà máy",
+   "financial_drivers": [
+    "receivables"
+   ],
+   "impact_horizon": "short",
+   "direction": "Uncertain",
+   "impact_level": "nq",
+   "impact_basis": "Chưa định lượng được tác động: chưa có nội dung bản ban hành.",
+   "exposed_companies": [],
+   "implementation": "",
+   "monitoring_indicators": [
+    "Thông tư sửa đổi được ký ban hành"
+   ],
+   "primary_source_url": "https://moit.gov.vn/tin-tuc/phat-trien-nang-luong/bo-cong-thuong-cong-bo-ban-tong-hop-giai-trinh-tiep-thu-y-kien-gop-y-ve-du-thao-thong-tu-sua-doi-bo-sung-thong-tu-so-60-.html",
+   "last_verified_at": "2026-12-18",
+   "data_confidence": "Medium",
+   "impact_from": "",
+   "sources": [
+    {
+     "label": "Bộ Công Thương 09/12/2026",
+     "url": "https://moit.gov.vn/tin-tuc/phat-trien-nang-luong/bo-cong-thuong-cong-bo-ban-tong-hop-giai-trinh-tiep-thu-y-kien-gop-y-ve-du-thao-thong-tu-sua-doi-bo-sung-thong-tu-so-60-.html",
+     "kind": "cơ quan nhà nước"
+    }
+   ]
   }
  ],
  "price_frameworks": [
@@ -2498,11 +2613,22 @@
    "decision_date": "2026-11-05",
    "url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-phe-duyet-khung-gia-phat-dien-loai-hinh-nha-may-dien-mat-troi-nam-2026.html",
    "nature": "Trần khung giá phát điện"
+  },
+  {
+   "family": "Thủy điện & tích năng",
+   "label": "Pin lưu trữ độc lập (BESS)",
+   "region": "Toàn quốc",
+   "year": 2026,
+   "ceiling": 3209.98,
+   "decision": "QĐ 2987/QĐ-BCT",
+   "decision_date": "2026-11-11",
+   "url": "https://mekongasean.vn/gia-phat-dien-tu-he-thong-pin-luu-tru-nang-luong-la-320998-dongkwh-61718.html",
+   "nature": "Trần khung giá phát điện"
   }
  ],
  "pending_frameworks": [
   "Gió ngoài khơi 2026: QĐ 2945/QĐ-BCT chỉ gồm gió trên đất liền và gần bờ.",
-  "Pin lưu trữ độc lập, sinh khối, điện rác, thủy điện tích năng 2026: chưa thấy quyết định trên danh mục văn bản Bộ Công Thương (kiểm 11/11/2026)."
+  "Sinh khối, điện rác, thủy điện tích năng 2026: chưa thấy quyết định trên danh mục văn bản Bộ Công Thương (kiểm 18/12/2026). Pin lưu trữ độc lập (BESS) 2026 đã có QĐ 2987/QĐ-BCT (11/11/2026)."
  ],
  "retail_tariff": [
   {

@@ -842,10 +842,17 @@ period,metric,value,check,source_url,quote
 2026-09,market_special,632,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20September%202026%20(VIE).pdf,bao gồm 24.655 xe du lịch; 9.807 xe thương mại và 632 xe chuyên dụng
 2026-09,market_total,35094,,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20September%202026%20(VIE).pdf,toàn thị trường đạt 35.094 xe
 2026-09,members_total,220107,,http://vama.org.vn/Data/upload/files/2026/BCBH/VAMA%20sales%20report%20September%202026%20-%20%20Summary.pdf,"Total* 220,107"
-2026-10,market_cbu,16204,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,nhập khẩu nguyên chiếc là 16.204
-2026-10,market_ckd,12753,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,lắp ráp trong nước đạt 12.753 xe
-2026-10,market_commercial,9698,fail,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,bao gồm 20.715 xe du lịch; 9.698 xe thương mại và 544 xe chuyên dụng
-2026-10,market_passenger,20715,fail,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,bao gồm 20.715 xe du lịch; 9.698 xe thương mại và 544 xe chuyên dụng
-2026-10,market_special,544,fail,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,bao gồm 20.715 xe du lịch; 9.698 xe thương mại và 544 xe chuyên dụng
-2026-10,market_total,28957,,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,toàn thị trường đạt 28.957 xe
+2026-10,market_cbu,16204,ok,http://vama.org.vn/Data/upload/files/2026/CBU/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,nhập khẩu nguyên chiếc là 16.204
+2026-10,market_ckd,12753,ok,http://vama.org.vn/Data/upload/files/2026/CBU/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,lắp ráp trong nước đạt 12.753 xe
+2026-10,market_commercial,7698,ok,http://vama.org.vn/Data/upload/files/2026/CBU/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,bao gồm 20.715 xe du lịch; 7.698 xe thương mại và 544 xe chuyên dụng
+2026-10,market_passenger,20715,ok,http://vama.org.vn/Data/upload/files/2026/CBU/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,bao gồm 20.715 xe du lịch; 7.698 xe thương mại và 544 xe chuyên dụng
+2026-10,market_special,544,ok,http://vama.org.vn/Data/upload/files/2026/CBU/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,bao gồm 20.715 xe du lịch; 7.698 xe thương mại và 544 xe chuyên dụng
+2026-10,market_total,28957,,http://vama.org.vn/Data/upload/files/2026/CBU/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,toàn thị trường đạt 28.957 xe
 2026-10,members_total,242913,,http://vama.org.vn/Data/upload/files/2026/BCBH/VAMA%20sales%20report%20October%202026%20-%20%20Summary.pdf,"Total* 242,913"
+2026-11,market_cbu,15052,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20November%202026%20(VIE).pdf,nhập khẩu nguyên chiếc là 15.052
+2026-11,market_ckd,11549,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20November%202026%20(VIE).pdf,lắp ráp trong nước đạt 11.549 xe
+2026-11,market_commercial,6563,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20November%202026%20(VIE).pdf,bao gồm 19.621 xe du lịch; 6.563 xe thương mại và 417 xe chuyên dụng
+2026-11,market_passenger,19621,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20November%202026%20(VIE).pdf,bao gồm 19.621 xe du lịch; 6.563 xe thương mại và 417 xe chuyên dụng
+2026-11,market_special,417,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20November%202026%20(VIE).pdf,bao gồm 19.621 xe du lịch; 6.563 xe thương mại và 417 xe chuyên dụng
+2026-11,market_total,26601,,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20November%202026%20(VIE).pdf,toàn thị trường đạt 26.601 xe
+2026-11,members_total,263684,,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/VAMA%20sales%20report%20November%202026%20-%20%20Summary.pdf,"Total* 263,684"

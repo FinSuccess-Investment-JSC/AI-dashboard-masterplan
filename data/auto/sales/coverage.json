@@ -1,21 +1,21 @@
 {
- "built_at": "2026-12-08",
+ "built_at": "2026-12-18",
  "datasets": {
   "vama_reported": {
    "start": "2014-02",
-   "end": "2026-10",
-   "months": 150,
+   "end": "2026-11",
+   "months": 151,
    "missing": [
     "2014-03",
     "2014-04",
     "2018-08"
    ],
-   "coverage_pct": 98.0
+   "coverage_pct": 98.1
   },
   "vama_members": {
    "start": "2014-01",
-   "end": "2026-10",
-   "months": 35,
+   "end": "2026-11",
+   "months": 36,
    "missing": [
     "2015-01",
     "2015-05",
@@ -137,12 +137,12 @@
     "2025-12",
     "2026-02"
    ],
-   "coverage_pct": 22.7
+   "coverage_pct": 23.2
   },
   "vama_ckd_cbu": {
    "start": "2014-02",
-   "end": "2026-10",
-   "months": 145,
+   "end": "2026-11",
+   "months": 146,
    "missing": [
     "2014-03",
     "2014-04",
@@ -157,8 +157,8 @@
   },
   "hyundai": {
    "start": "2018-10",
-   "end": "2026-09",
-   "months": 76,
+   "end": "2026-11",
+   "months": 77,
    "missing": [
     "2018-11",
     "2018-12",
@@ -179,14 +179,15 @@
     "2020-10",
     "2020-11",
     "2021-04",
-    "2021-05"
+    "2021-05",
+    "2026-10"
    ],
-   "coverage_pct": 79.2
+   "coverage_pct": 78.6
   },
   "vinfast": {
    "start": "2021-02",
-   "end": "2026-10",
-   "months": 41,
+   "end": "2026-11",
+   "months": 42,
    "missing": [
     "2021-04",
     "2021-05",
@@ -217,29 +218,29 @@
     "2025-01",
     "2025-03"
    ],
-   "coverage_pct": 59.4
+   "coverage_pct": 60.0
   },
   "brands_toyota": {
    "start": "2024-01",
-   "end": "2026-10",
-   "months": 31,
+   "end": "2026-11",
+   "months": 32,
    "missing": [
     "2025-05",
     "2026-01",
     "2026-02"
    ],
-   "coverage_pct": 91.2
+   "coverage_pct": 91.4
   },
   "hybrid_models": {
    "start": "2024-01",
-   "end": "2026-10",
-   "months": 31,
+   "end": "2026-11",
+   "months": 32,
    "missing": [
     "2025-05",
     "2026-01",
     "2026-02"
    ],
-   "coverage_pct": 91.2
+   "coverage_pct": 91.4
   },
   "import_units": {
    "start": "2021-11",
@@ -519,33 +520,6 @@
    ],
    "chosen": 31750,
    "rule": "ưu tiên thư bìa báo cáo VAMA"
-  },
-  {
-   "dataset": "vama_official_passenger",
-   "period": "2026-10",
-   "values": [
-    20715
-   ],
-   "chosen": null,
-   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
-  },
-  {
-   "dataset": "vama_official_commercial",
-   "period": "2026-10",
-   "values": [
-    9698
-   ],
-   "chosen": null,
-   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
-  },
-  {
-   "dataset": "vama_official_special",
-   "period": "2026-10",
-   "values": [
-    544
-   ],
-   "chosen": null,
-   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
   },
   {
    "dataset": "vama_members",
@@ -1693,6 +1667,16 @@
    "values": [
     242913,
     28957
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2026-11",
+   "values": [
+    263684,
+    26601
    ],
    "chosen": null,
    "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"

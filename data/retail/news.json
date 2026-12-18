@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11",
+ "updated_at": "2026-12-18",
  "categories": {
   "macro": "Sức mua & bán lẻ",
   "grocery": "Bách hóa & siêu thị",
@@ -213,6 +213,13 @@
    "title": "Thương mại điện tử năm 2026 ước đạt 37,8 tỷ USD, siết chặt tuân thủ thuế, định danh và hải quan",
    "url": "https://doanhnhan.baophapluat.vn/thuong-mai-dien-tu-nam-2026-uoc-dat-37-8-ty-usd-siet-chat-tuan-thu-thue-dinh-danh-va-hai-quan.html",
    "published_at": "2026-11-29"
+  },
+  {
+   "id": "a30",
+   "source_name": "Báo Pháp luật Việt Nam",
+   "title": "Đầu tư Thế Giới Di Động (MWG) đạt 185.000 tỷ đồng doanh thu sau 11 tháng",
+   "url": "https://doanhnhan.baophapluat.vn/dau-tu-the-gioi-di-dong-mwg-dat-185-000-ty-dong-doanh-thu-sau-11-thang.html",
+   "published_at": "2026-12-14"
   }
  ],
  "events": [
@@ -973,6 +980,37 @@
     "a29"
    ],
    "impact": "Chi phí tuân thủ của người bán nhỏ trên sàn tăng, thu hẹp lợi thế giá của kênh online so với chuỗi bán lẻ có hóa đơn đầy đủ."
+  },
+  {
+   "id": "ev29",
+   "title": "MWG 11 tháng doanh thu 185.040 tỷ đồng (+30%), cán đích kế hoạch năm; 8.588 cửa hàng",
+   "summary": "MWG lũy kế 11 tháng 2026 doanh thu thuần 185.040 tỷ đồng, +30%, đã đạt mục tiêu năm 185.000 tỷ đồng. Bách Hóa Xanh vượt 58.000 tỷ đồng (+36%), chiếm 31,4% doanh thu.",
+   "new_information": "Cuối tháng 11/2026: tổng 8.588 cửa hàng; Bách Hóa Xanh 4.626, khối Điện Máy Xanh (gồm EraBlue) 3.411, An Khang 457 nhà thuốc (doanh thu 11 tháng +21%), AVAKids 94.",
+   "key_figures": [
+    "Doanh thu 11 tháng: 185.040 tỷ đồng, +30%; kế hoạch năm 185.000 tỷ đồng",
+    "Bách Hóa Xanh: hơn 58.000 tỷ đồng, +36%; 4.626 cửa hàng",
+    "Cửa hàng toàn hệ thống cuối T11: 8.588",
+    "An Khang: 457 nhà thuốc, doanh thu +21%"
+   ],
+   "companies": [
+    "MWG"
+   ],
+   "segments": [
+    "Bách hóa",
+    "Điện máy",
+    "Nhà thuốc"
+   ],
+   "category": "companies",
+   "topic_ids": [
+    "bhx",
+    "electronics"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-14",
+   "article_ids": [
+    "a30"
+   ],
+   "impact": "Doanh thu năm gần như chắc vượt kế hoạch; điểm cần xem là biên lợi nhuận quý IV khi Bách Hóa Xanh mở mới hơn 2.000 cửa hàng trong năm."
   }
  ],
  "topics": [

@@ -865,5 +865,55 @@
   "quote": "Xuất khẩu thủy sản 10 tháng năm 2026 đạt 10,459 tỷ USD, tăng 12,1% so với cùng kỳ ... Trung Quốc–Hồng Kông và ASEAN đóng góp khoảng hai phần ba mức tăng kim ngạch ... thị trường Mỹ giảm 1,2%.",
   "status": "match",
   "note": "Bài VASEP đăng 05/11/2026 08:46; mở trang gốc"
+ },
+ {
+  "block": "ts-12",
+  "claim": "XK tôm 11T/2026 (VASEP)",
+  "value": "4,6 tỷ USD, +8,1%",
+  "url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-viet-nam-11-thang-dat-4-6-ty-usd-va-thach-thuc-tu-cac-thi-truong-lon-40014.html",
+  "opened_at": "2026-12-18",
+  "quote": "Xuất khẩu tôm Việt Nam trong 11 tháng đầu năm 2026 đạt 4,6 tỷ USD, tăng 8,1% so với cùng kỳ năm 2025",
+  "status": "match",
+  "note": "VASEP đăng 17/12/2026"
+ },
+ {
+  "block": "ts-12",
+  "claim": "XK cá tra 11T/2026 và theo thị trường (VASEP)",
+  "value": "2,2 tỷ USD, +10%; TQ 601, Mỹ 277, Brazil 190 triệu USD",
+  "url": "https://vasep.com.vn/san-pham-xuat-khau/ca-tra/xuat-nhap-khau/xuat-khau-ca-tra-dat-2-2-ty-usd-huong-toi-nang-cao-gia-tri-san-pham-40036.html",
+  "opened_at": "2026-12-18",
+  "quote": "Xuất khẩu cá tra 11 tháng năm 2026 đạt 2,2 tỷ USD, tăng 10% so với cùng kỳ năm 2025. Riêng tháng 11, kim ngạch đạt 221 triệu USD, tăng 13% ... Trung Quốc là thị trường lớn nhất với 601 triệu USD trong 11 tháng ... tăng 20% ... Mỹ đứng thứ hai với kim ngạch 11 tháng đạt 277 triệu USD, giảm 10% ... Brazil ... đạt 190 triệu USD, tăng 22%",
+  "status": "match",
+  "note": "VASEP đăng 15/12/2026"
+ },
+ {
+  "block": "ts-12",
+  "claim": "XK cá ngừ 11T/2026 (Hải quan, VASEP dẫn)",
+  "value": "gần 902 triệu USD, +7%",
+  "url": "https://vasep.com.vn/san-pham-xuat-khau/ca-ngu/xuat-nhap-khau/xuat-khau-ca-ngu-2026-ban-do-thi-truong-dang-dinh-hinh-lai-dong-luc-tang-truong-40072.html",
+  "opened_at": "2026-12-18",
+  "quote": "trong 11 tháng đầu năm 2026, xuất khẩu cá ngừ đạt gần 902 triệu USD, tăng 7% so với cùng kỳ năm 2025. Riêng tháng 11, kim ngạch đạt 86 triệu USD, tăng 32%",
+  "status": "match",
+  "note": "VASEP đăng 16/12/2026"
+ },
+ {
+  "block": "ts-21",
+  "claim": "XK thủy sản 11T/2026 tổng và theo thị trường (VASEP qua TTXVN)",
+  "value": "11,5 tỷ USD +11,7%; TQ gần 2,9 tỷ +28,6%; Mỹ gần 1,8 tỷ đi ngang; ASEAN gần 805 triệu +21,3%",
+  "url": "https://suckhoedoisong.vn/xuat-khau-thuy-san-huong-toi-moc-125-ty-usd-trong-nam-2026-169261208065038322.htm",
+  "opened_at": "2026-12-18",
+  "quote": "kim ngạch 11 tháng đạt 11,5 tỷ USD, tăng 11,7% ... tháng 11/2026, kim ngạch xuất khẩu thủy sản ước đạt 1,1 tỷ USD, tăng 13,2% ... Trung Quốc tiếp tục dẫn đầu với kim ngạch gần 2,9 tỷ USD, tăng 28,6%; Hoa Kỳ đứng thứ hai với gần 1,8 tỷ USD, tương đương cùng kỳ; Asean đạt gần 805 triệu USD, tăng 21,3%",
+  "status": "match",
+  "note": "Sức khỏe & Đời sống/TTXVN 08/12/2026 dẫn VASEP; chưa thấy bản tin tổng 11T trên vasep.com.vn"
+ },
+ {
+  "block": "ts-42",
+  "claim": "Cá tra CBPG POR22 (8/2024–7/2025) sơ bộ, FR 16/11/2026",
+  "value": "NAVICO $2.61/kg; Bien Dong $0.89/kg; separate rate (gồm IDI, NTSF) $1.28/kg",
+  "url": "https://www.federalregister.gov/d/2026-23257",
+  "opened_at": "2026-12-18",
+  "quote": "Bien Dong Seafood Co., Ltd. 0.89 ... Nam Viet Corporation 2.61 ... I.D.I International Development and Investment Corporation 1.28 ... NTSF Seafoods Joint Stock Company 1.28; we are rescinding the review with respect to 117 companies",
+  "status": "match",
+  "note": "Đọc bản govinfo https://www.govinfo.gov/content/pkg/FR-2026-11-16/html/2026-23257.htm (federalregister.gov chặn); sơ bộ, chưa áp"
  }
 ]

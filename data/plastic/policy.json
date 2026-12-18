@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-18",
   "note": "Tab Chính sách ngành Nhựa (Bức tranh ngành › 03 Chính sách). Sửa file này rồi chạy: python scripts/build_plastic_policy.py → data/plastic-policy.js (window.PLASTIC_POLICY). Mỗi module: câu hỏi, 1 dòng nhận định có số, 1 chart, chip hướng tác động, kênh tài chính, mã niêm yết, phần gập Giải thích & căn cứ, nguồn.",
   "groups": [
     {"id": "input", "n": 1, "label": "Nguyên liệu & tái chế", "modules": ["1.1", "1.2"]},
@@ -12,7 +12,7 @@
       "block": "nh-cs-01",
       "short": "Thuế nhập khẩu hạt PE",
       "title": "Thuế nhập khẩu hạt nhựa PE tăng bao nhiêu từ 08/07/2025?",
-      "insight": "NĐ 199/2025 nâng thuế nhập khẩu ưu đãi của 4 dòng hạt polyme etylen, propylen từ 0% lên 2%: với giá nhập bình quân chất dẻo nguyên liệu (mọi loại hạt) 1.445 USD/tấn (10T/2026), mỗi tấn nhập theo thuế ưu đãi chịu thêm khoảng 29 USD.",
+      "insight": "NĐ 199/2025 nâng thuế nhập khẩu ưu đãi của 4 dòng hạt polyme etylen, propylen từ 0% lên 2%: với giá nhập bình quân chất dẻo nguyên liệu (mọi loại hạt) 1.458 USD/tấn (11T/2026), mỗi tấn nhập theo thuế ưu đãi chịu thêm khoảng 29 USD.",
       "chart": {
         "type": "bars",
         "title": "Thuế nhập khẩu ưu đãi trước và sau Nghị định 199/2025",
@@ -41,13 +41,13 @@
       ],
       "explain": {
         "quick": "Nghị định 199/2025/NĐ-CP ngày 08/07/2025 sửa Biểu thuế nhập khẩu ưu đãi tại Nghị định 26/2023/NĐ-CP, có hiệu lực từ ngày ký. Bốn mã 3901.10.92, 3901.20.00, 3901.40.00 và 3902.90.90 tăng từ 0% lên 2%.",
-        "mechanism": "Thuế suất ưu đãi (MFN) áp cho hạt nhập từ nước không có FTA với Việt Nam hoặc lô hàng không đủ chứng nhận xuất xứ; 2% cộng thẳng vào giá vốn hạt. Ví dụ: 2% × 1.445 USD/tấn (giá nhập bình quân chất dẻo nguyên liệu 10T/2026) ≈ 29 USD/tấn.",
-        "legal": [["Văn bản", "Nghị định 199/2025/NĐ-CP sửa Nghị định 26/2023/NĐ-CP"], ["Hiệu lực", "08/07/2025"], ["Phạm vi", "HS 3901.10.92, 3901.20.00, 3901.40.00, 3902.90.90"], ["Nhập khẩu chất dẻo nguyên liệu 10T/2026", "8,0 triệu tấn, 11,55 tỷ USD"]]
+        "mechanism": "Thuế suất ưu đãi (MFN) áp cho hạt nhập từ nước không có FTA với Việt Nam hoặc lô hàng không đủ chứng nhận xuất xứ; 2% cộng thẳng vào giá vốn hạt. Ví dụ: 2% × 1.458 USD/tấn (giá nhập bình quân chất dẻo nguyên liệu 11T/2026) ≈ 29 USD/tấn.",
+        "legal": [["Văn bản", "Nghị định 199/2025/NĐ-CP sửa Nghị định 26/2023/NĐ-CP"], ["Hiệu lực", "08/07/2025"], ["Phạm vi", "HS 3901.10.92, 3901.20.00, 3901.40.00, 3902.90.90"], ["Nhập khẩu chất dẻo nguyên liệu 11T/2026", "8,91 triệu tấn, 12,99 tỷ USD"]]
       },
       "sources": [
         {"label": "EY Việt Nam: Cập nhật thuế hải quan tháng 7/2025", "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/customs-global-trade-update-july-2025-vn.pdf"},
         {"label": "Nghị định 199/2025/NĐ-CP", "url": "https://thuvienphapluat.vn/van-ban/EN/Xuat-nhap-khau/Decree-199-2025-ND-CP-amendments-to-Decree-26-2023-ND-CP-schedule-of-export-tariffs/664759/tieng-anh.aspx"},
-        {"label": "Hải quan Việt Nam: nhập khẩu 10T/2026", "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/11/5/2026-t10-2n(vn-sb).pdf"}
+        {"label": "Hải quan Việt Nam: nhập khẩu 11T/2026", "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/12/4/2026-t11-2n(vn-sb).pdf"}
       ]
     },
     {
@@ -195,18 +195,18 @@
       "block": "nh-cs-05",
       "short": "Đầu tư công và ống nhựa",
       "title": "Giải ngân đầu tư công 2026 đã đi được bao xa so với cả năm 2025?",
-      "insight": "Kế hoạch vốn đầu tư công 2026 là 1.022,6 nghìn tỷ đồng (+12,9% so với 2025); đến 05/11/2026 đã giải ngân 717,2 nghìn tỷ, còn khoảng 141 nghìn tỷ nữa mới bằng số giải ngân cả năm 2025 (858,6 nghìn tỷ).",
+      "insight": "Đến 03/12/2026 đã giải ngân 823,0 nghìn tỷ đồng, bằng 85% kế hoạch Thủ tướng giao (968,8 nghìn tỷ theo báo cáo Bộ Tài chính kỳ này; kế hoạch giao đầu năm 1.022,6 nghìn tỷ), còn khoảng 35,6 nghìn tỷ nữa mới bằng số giải ngân cả năm 2025 (858,6 nghìn tỷ).",
       "chart": {
         "type": "cum",
         "title": "Giải ngân vốn đầu tư công lũy kế năm 2026",
         "sub": "nghìn tỷ đồng · lũy kế đến ngày · đường: kế hoạch 2026 và giải ngân cả năm 2025",
         "unit": "nghìn tỷ đồng",
         "digits": 1,
-        "categories": ["03/09", "10/09", "24/09", "01/10", "08/10", "15/10", "22/10", "05/11"],
+        "categories": ["03/09", "10/09", "24/09", "01/10", "08/10", "15/10", "22/10", "05/11", "26/11", "03/12"],
         "series": [
-          {"name": "Giải ngân lũy kế 2026", "color": "#2938A8", "values": [513.3, 523.8, 567.8, 644.0, 652.1, 660.7, 674.0, 717.2]},
-          {"name": "Kế hoạch 2026", "color": "#861C52", "kind": "line", "values": [1022.6, 1022.6, 1022.6, 1022.6, 1022.6, 1022.6, 1022.6, 1022.6]},
-          {"name": "Giải ngân cả năm 2025", "color": "#59C5C8", "kind": "line", "values": [858.6, 858.6, 858.6, 858.6, 858.6, 858.6, 858.6, 858.6]}
+          {"name": "Giải ngân lũy kế 2026", "color": "#2938A8", "values": [513.3, 523.8, 567.8, 644.0, 652.1, 660.7, 674.0, 717.2, 775.4, 823.0]},
+          {"name": "Kế hoạch 2026", "color": "#861C52", "kind": "line", "values": [1022.6, 1022.6, 1022.6, 1022.6, 1022.6, 1022.6, 1022.6, 1022.6, 1022.6, 1022.6]},
+          {"name": "Giải ngân cả năm 2025", "color": "#59C5C8", "kind": "line", "values": [858.6, 858.6, 858.6, 858.6, 858.6, 858.6, 858.6, 858.6, 858.6, 858.6]}
         ],
         "source": "Bộ Tài chính qua Thời báo Tài chính Việt Nam, Thanh tra"
       },
@@ -224,10 +224,11 @@
       "explain": {
         "quick": "Kế hoạch vốn đầu tư công nguồn ngân sách nhà nước Thủ tướng giao năm 2026 là 1.022.607 tỷ đồng (2025: 905.481,7 tỷ đồng). Năm 2025 giải ngân 858.621,8 tỷ đồng, bằng 94,8% kế hoạch (tính đến 31/01/2026). Đến 30/09/2026 giải ngân đạt 62,9% kế hoạch, cao hơn cùng kỳ 2025 12,9 điểm %.",
         "mechanism": "Ống nhựa khoảng 70% dùng cho nhà ở, khoảng 20% cho hạ tầng; phần hạ tầng (cấp thoát nước, thủy lợi, khu đô thị) đi theo tiến độ giải ngân và đấu thầu dự án, nên giải ngân dồn cuối năm thường đẩy sản lượng ống hạ tầng vào quý IV và quý I năm sau.",
-        "legal": [["Căn cứ", "Luật Đầu tư công 58/2024/QH15"], ["Kế hoạch 2026", "1.022.607 tỷ đồng"], ["Giải ngân đến 05/11/2026", "717.161,3 tỷ đồng"], ["Giải ngân cả năm 2025", "858.621,8 tỷ đồng (94,8%)"]]
+        "legal": [["Căn cứ", "Luật Đầu tư công 58/2024/QH15"], ["Kế hoạch 2026", "1.022.607 tỷ đồng"], ["Giải ngân đến 05/11/2026", "717.161,3 tỷ đồng"], ["Giải ngân đến 03/12/2026", "823.016,8 tỷ đồng (85% kế hoạch Thủ tướng giao 968.789,4 tỷ đồng)"], ["Giải ngân cả năm 2025", "858.621,8 tỷ đồng (94,8%)"]]
       },
       "sources": [
         {"label": "Thời báo Tài chính Việt Nam: kế hoạch 2026, giải ngân 2025", "url": "https://thoibaotaichinhvietnam.vn/dau-an-dieu-hanh-quyet-liet-va-nen-tang-cho-but-pha-nam-2026-191834.html"},
+        {"label": "Thời báo Tài chính Việt Nam (10/12/2026): giải ngân đến 26/11 và 03/12/2026", "url": "https://thoibaotaichinhvietnam.vn/giai-ngan-von-dau-tu-cong-tang-gan-47-600-ty-dong-trong-mot-tuan-208283.html"},
         {"label": "Thời báo Tài chính Việt Nam: giải ngân đến 05/11/2026", "url": "https://thoibaotaichinhvietnam.vn/giai-ngan-dau-tu-cong-tang-toc-trong-tuan-dau-thang-11-206777.html"},
         {"label": "Thời báo Tài chính Việt Nam: giải ngân đến 15/10/2026", "url": "https://thoibaotaichinhvietnam.vn/giai-ngan-von-dau-tu-cong-dat-64-6-ke-hoach-205662-205662.html"},
         {"label": "Thời báo Tài chính Việt Nam: giải ngân đến 08/10/2026", "url": "https://thoibaotaichinhvietnam.vn/giai-ngan-dau-tu-cong-dat-63-8-ke-hoach-sau-hon-9-thang-205408.html"},

@@ -1,25 +1,25 @@
 {
-  "checked_at": "2026-12-18T09:40:00+07:00",
+  "checked_at": "2026-12-18T11:20:00+07:00",
   "blocks": {
     "funding": {
       "status": "loaded",
       "latest_observation": "2026-09-01",
-      "data_hash": "2d0687c60d410a9d5a7f6a26084c56f5800305045fa78452b200a7ef2df1a4b3"
+      "data_hash": "d0ba62996f91be1e5e81bddbff679661c54b16a4e0eae4d961c1921eb1a9e103"
     },
     "credit": {
       "status": "loaded",
       "latest_observation": "2026-09-01",
-      "data_hash": "47995318db53821dcd157c6b686fe20ebe34cd47340e10c48f8dc0d89dfab7e9"
+      "data_hash": "0cadadeefb71b728c6ac4a35b2edde110c4e2011ad083c643835032b3d67d200"
     },
     "credit-sectors": {
       "status": "loaded",
       "latest_observation": "2026-09-01",
-      "data_hash": "a629b9819219c1a6da2e101294aedeacb3900eda3301279f0122b2efd457cd8d"
+      "data_hash": "de53e02002e31e802b92c9a288e608168dcb0a55a1df658b2c471411b77fa136"
     },
     "bonds": {
       "status": "loaded",
       "latest_observation": "2026-12-16",
-      "data_hash": "942c5513114313a6b84aaa3353347e610d249954655326a2dba447be85371fa4"
+      "data_hash": "2d9184b3fd566775beaf9e3047a12ed9fb8fa620b74483685a57861fd2140366"
     },
     "other-funding": {
       "status": "loaded",
@@ -28,13 +28,13 @@
     },
     "services-demand": {
       "status": "loaded",
-      "latest_observation": "2026-12-17",
-      "data_hash": "acc4cbfb1716fe96e5153f57498a93953f19eff5fad0a39b1876055f2fdf792d"
+      "latest_observation": "2026-12-18",
+      "data_hash": "8a78c7ea307b69daa976d28712371f4d9e4b897485b5f19fb61e59ca9e496ac5"
     },
     "deposit-rates": {
       "status": "loaded",
       "latest_observation": "2026-12-18",
-      "data_hash": "4b84fcfede3b94cd9ce91b101b73040352c564451728e9f50a6b3571168f7cd8"
+      "data_hash": "ef16d31415773368e49a53305b68f9ce23e0234af8ebfb55c047d00b1f979482"
     },
     "money-market": {
       "status": "loaded",
@@ -74,17 +74,17 @@
     "fx": {
       "status": "loaded",
       "latest_observation": "2026-12-18",
-      "data_hash": "8c5f4f49a6405404a02dc3d48a1451cbbd2a5a9a1051e7750978dac738cf51c0"
+      "data_hash": "712dcff91ef0f7062193229fad7b2bf7ff1927f2d22ba25d4553f6586fef1a9d"
     },
     "bonds-macro": {
       "status": "loaded",
       "latest_observation": "2026-12-18",
-      "data_hash": "d0d058ff327d952fbf6058ed733ddff57f73bb10328e533d6bd7de4c084576aa"
+      "data_hash": "cda5e9b89984351b1ad646681af88bff038d1c7a714e0912c2bcc83c0d6db8da"
     },
     "macro": {
       "status": "loaded",
       "latest_observation": "2026-11-01",
-      "data_hash": "d42c67fd1ab42115a098bc2e0bff5d8fb966a842feed987810b559f4183e8057"
+      "data_hash": "2194ce068703b44fc706a3be63967ea76b80f218eee24df54ee84a1c269d7c6e"
     },
     "forecast": {
       "status": "loaded",
@@ -99,7 +99,7 @@
     "valuation": {
       "status": "loaded",
       "latest_observation": "2026-12-17",
-      "data_hash": "b1cb48b3e24df18c48b013bc0d214cce44b0d3627e9768c03b02203c13e212ee"
+      "data_hash": "1c1a3c4c121841e45739daee2b2c3a227a9b54ec07b0ce4b9fb07ede945605f3"
     }
   }
 }

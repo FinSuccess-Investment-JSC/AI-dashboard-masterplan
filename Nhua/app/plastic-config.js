@@ -1,6 +1,6 @@
 /* Nhựa · cấu hình dashboard (26/11/2026, nhóm Xây dựng - Đầu tư công).
    Số thế giới và cơ cấu Việt Nam: Finsuccess tổng hợp từ nguồn gốc ghi ở từng chart (OECD, Plastics Europe, Bloomberg, VPA…).
-   Số cập nhật: Hải quan (xuất nhập khẩu 2022 – 10T/2026, biểu 2X/2N), FRED (giá tháng, scripts/build_plastic_prices.py),
+   Số cập nhật: Hải quan (xuất nhập khẩu 2022 – 11T/2026, biểu 2X/2N), FRED (giá tháng, scripts/build_plastic_prices.py),
    BCTC quý 9 mã (scripts/update_company_comparison.py rổ 'plastic'); Tài chính ngành › 01: 11 mã cộng gộp
    (scripts/fetch_plastic_financials.py → scripts/build_plastic_financials.py → data/plastic-financials.js, window.PLASTIC_FIN; 28/11/2026). */
 (() => {
@@ -14,10 +14,10 @@ const ITC = ['ITC Trade Map', 'https://www.trademap.org/'];
 const USITC = ['U.S. ITC DataWeb', 'https://dataweb.usitc.gov/'];
 const BBG = ['Bloomberg', 'https://www.bloomberg.com/'];
 const FRED = ['FRED: BLS, IMF, EIA', 'https://fred.stlouisfed.org/series/WPU066'];
-const CUS = ['Hải quan Việt Nam (biểu xuất khẩu)', 'https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/11/5/2026-t10-2x(vn-sb).pdf'];
-const CUS_N = ['Hải quan Việt Nam (biểu nhập khẩu)', 'https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/11/5/2026-t10-2n(vn-sb).pdf'];
+const CUS = ['Hải quan Việt Nam (biểu xuất khẩu)', 'https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/12/4/2026-t11-2x(vn-sb).pdf'];
+const CUS_N = ['Hải quan Việt Nam (biểu nhập khẩu)', 'https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/12/4/2026-t11-2n(vn-sb).pdf'];
 const LAW = k => 'https://thuvienphapluat.vn/page/tim-van-ban.aspx?keyword=' + encodeURIComponent(k);
-const YRS = ['2022', '2023', '2024', '2025', '10T/2026'];
+const YRS = ['2022', '2023', '2024', '2025', '11T/2026'];
 // "Dữ liệu mới nhất" đầu sub-tab Bức tranh ngành (28/11/2026): đọc quan sát mới nhất của chính dữ liệu trên trang.
 const mlabel = m => 'T' + Number(m.slice(5, 7)) + '/' + m.slice(0, 4);
 const lastPrice = keys => { const S = window.PLASTIC_PRICES?.series || {}, m = keys.map(k => S[k]?.records?.at(-1)?.[0]).filter(Boolean).sort().at(-1); return m ? mlabel(m) : ''; };
@@ -30,7 +30,7 @@ window.PKG = {
   kpis: [
     {spark: 'spk-resin', price: 'resin_ppi', unit: '1982 = 100', digits: 1, color: C.plum, note: 'PPI hạt nhựa Mỹ'},
     {spark: 'spk-brent', price: 'brent', unit: 'USD/thùng', digits: 1, color: C.navy},
-    {spark: 'spk-ex', fixed: ['6,94', 'tỷ USD', '10T/2026 · sản phẩm từ chất dẻo', '+12,7% so cùng kỳ'], spark2: [5.49, 5.18, 6.73, 7.47]},
+    {spark: 'spk-ex', fixed: ['7,68', 'tỷ USD', '11T/2026 · sản phẩm từ chất dẻo', '+13,4% so cùng kỳ'], spark2: [5.49, 5.18, 6.73, 7.47]},
     {spark: 'spk-hh', price: 'henry_hub', unit: 'USD/MMBtu', digits: 2, color: C.gold},
     {spark: 'spk-bag', fixed: ['1.080', 'triệu USD', '2024 · túi nhựa xuất khẩu', '+13,7% so với 2023'], spark2: [894.1, 910.0, 944.6, 1085.1, 949.7, 1080.0]},
     // Ô văn bản bắt buộc (tỷ lệ, thuế suất): không có chuỗi thời gian nên không vẽ sparkline.
@@ -74,14 +74,14 @@ window.PKG = {
 
     /* ---------- Việt Nam ---------- */
     {id: 'chNhResinVN', type: 'donut', pie: true, items: [['PE', 28.7, C.ink], ['PP', 25.6, C.teal], ['PVC', 12.6, C.red], ['Khác', 33.1, C.grey]], center: ['Hạt nhựa', '2024'], table: 'tbl-nh-resinvn', src: [FS]},
-    {id: 'chNhImport', type: 'annual', categories: YRS, series: [['Nhập khẩu', [7116.9, 6814.3, 8426.8, 9657.6, 7996.5], C.ink], ['Xuất khẩu', [1641.7, 1931.5, 2397.1, 2255.2, 2225.8], C.teal]],
-      unit: 'nghìn tấn', digits: 0, catLabel: 'Kỳ', table: 'tbl-nh-import', src: [CUS_N, CUS], period: '10T/2026',
-      method: 'Nhóm hàng "Chất dẻo nguyên liệu", Hải quan sơ bộ. Giá nhập bình quân (trị giá ÷ lượng): 1.741 USD/tấn (2022), 1.432 (2023), 1.398 (2024), 1.298 (2025), 1.445 (10T/2026). Cột 10T/2026 là lũy kế 10 tháng, không so được với cả năm: cùng kỳ 10T/2025 nhập khẩu 7.962 nghìn tấn nên 10T/2026 (8.001) tăng 0,5% (suy từ chuỗi tháng ở tab Chu kỳ ngành).'},
+    {id: 'chNhImport', type: 'annual', categories: YRS, series: [['Nhập khẩu', [7116.9, 6814.3, 8426.8, 9657.6, 8907.5], C.ink], ['Xuất khẩu', [1641.7, 1931.5, 2397.1, 2255.2, 2367.9], C.teal]],
+      unit: 'nghìn tấn', digits: 0, catLabel: 'Kỳ', table: 'tbl-nh-import', src: [CUS_N, CUS], period: '11T/2026',
+      method: 'Nhóm hàng "Chất dẻo nguyên liệu", Hải quan sơ bộ. Giá nhập bình quân (trị giá ÷ lượng): 1.741 USD/tấn (2022), 1.432 (2023), 1.398 (2024), 1.298 (2025), 1.458 (11T/2026). Cột 11T/2026 là lũy kế 11 tháng, không so được với cả năm: theo biểu sơ bộ T11/2026, nhập khẩu 11T/2026 (8.908 nghìn tấn, 12,99 tỷ USD) tăng 1,7% về lượng và 13,9% về trị giá so cùng kỳ.'},
     {id: 'chNhMachine', type: 'donut', items: [['Trung Quốc', 70, C.red], ['Nhật Bản', 9, C.ink], ['Đài Loan', 6, C.sky], ['Hàn Quốc', 6, C.teal], ['Đức', 3, C.gold], ['Khác', 6, C.grey]], digits: 0, center: ['Máy móc', '2024'], table: 'tbl-nh-machine', src: [ITC, FS],
       method: 'Năm 2024 nhập khẩu máy móc ngành nhựa tăng 39,2% so với 2023, vượt mức 1.078 triệu USD của năm 2019.'},
-    {id: 'chNhExport', type: 'annual', categories: YRS, series: [['Xuất khẩu', [5493.7, 5181.9, 6725.3, 7473.2, 6936.6], C.ink], ['Nhập khẩu', [8119.7, 7508.6, 8853.9, 10870.4, 10200.0], C.grey]],
-      unit: 'triệu USD', digits: 0, catLabel: 'Kỳ', table: 'tbl-nh-export', src: [CUS, CUS_N], period: '10T/2026',
-      method: 'Nhóm hàng "Sản phẩm từ chất dẻo", Hải quan sơ bộ. Xuất khẩu 2025 +11,1%; 10T/2026 +12,7% so cùng kỳ. Cột 10T/2026 là lũy kế 10 tháng, không so được với cả năm.'},
+    {id: 'chNhExport', type: 'annual', categories: YRS, series: [['Xuất khẩu', [5493.7, 5181.9, 6725.3, 7473.2, 7675.7], C.ink], ['Nhập khẩu', [8119.7, 7508.6, 8853.9, 10870.4, 11312.4], C.grey]],
+      unit: 'triệu USD', digits: 0, catLabel: 'Kỳ', table: 'tbl-nh-export', src: [CUS, CUS_N], period: '11T/2026',
+      method: 'Nhóm hàng "Sản phẩm từ chất dẻo", Hải quan sơ bộ. Xuất khẩu 2025 +11,1%; 11T/2026 +13,4% so cùng kỳ (riêng T11/2026: 736,0 triệu USD, −2,2% so T10); nhập khẩu 11T/2026 +15,4%. Cột 11T/2026 là lũy kế 11 tháng, không so được với cả năm.'},
     {id: 'chNhExportMix', type: 'hbar', items: [['Đồ vật dùng trong xây lắp (chủ yếu sàn nhựa)', 26, C.red], ['Tấm, phiến, màng nhựa', 18, C.sky], ['Túi nhựa', 16, C.ink], ['Sản phẩm gia dụng', 9, C.teal], ['Vải bạt', 6, C.ink], ['Loại khác', 5, C.grey], ['Linh kiện đồ đạc, xe cộ', 4, C.gold], ['Sản phẩm công nghiệp', 4, C.gold], ['Ống và phụ kiện', 2, C.red], ['Vỏ mỹ phẩm', 2, C.ink], ['Chậu hoa, đồ trang trí', 2, C.teal], ['Nút, nắp, mũ van', 1, C.ink]],
       unit: '%', digits: 0, labelW: 280, src: [MOIT, ITC, FS], period: '2024', method: 'Tổng các nhóm liệt kê là 95%; phần còn lại không có trong nguồn.', legend: [['Nhựa xây dựng', C.red], ['Nhựa bao bì', C.ink], ['Tấm, phiến, màng', C.sky], ['Gia dụng', C.teal], ['Kỹ thuật và khác', C.gold]]},
     {id: 'chNhPipeShare', type: 'donut', items: [['NTP', 32, C.ink], ['BMP', 23, C.red], ['HSG', 13, C.teal], ['DNP', 9.3, C.sky], ['Khác', 21.9, C.grey]], center: ['Ống nhựa', '2024'], table: 'tbl-nh-pipe', src: [['BCTC BMP, NTP, HSG, DNP', '#rf-q-compare'], FS],

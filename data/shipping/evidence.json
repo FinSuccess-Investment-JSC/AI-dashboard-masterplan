@@ -3359,5 +3359,75 @@
   "quote": "TD3C ME Gulf / China 270,000 1,387,683 ... TD15 WAF / China 260,000 711,081 ... TD22 USG / China 270,000 551,352 ... TD20 WAF / Cont 130,000 511,221 ... TD7 UKC / UKC 80,000 474,585 ... TD19 Med / Med 80,000 329,935 ... TD25 USG / Cont 70,000 198,525 ... TC20 ME Gulf / UKC 90,000 333,985 ... TC1 ME Gulf / Japan 75,000 284,616 ... TC8 ME Gulf / UKC 65,000 243,945 ... TC5 ME Gulf / Japan 55,000 202,500 ... TC14 USG / UKC 38,000 52,836 ... TC17 ME Gulf / EAFR 35,000 113,357 ... TC7 Sing. / ECA 30,000 70,656 ... TC2 Cont / USAC 37,000 11,053",
   "status": "match",
   "note": "Affinity Tanker Weekly 16 OCT 2026 (trang bìa ghi '16 OCTOBER 2026'), pdftotext -layout; bổ sung tuần bị thiếu. TD34/TC15 không có trong Affinity."
+ },
+ {
+  "block": "vt-61",
+  "claim": "TCE VLCC TD3C 11/12/2026",
+  "value": "849751 USD/ngày",
+  "url": "https://www.hellenicshippingnews.com/wp-content/uploads/2026/12/Affinity-Tanker-Weekly-11.12.2026-HSN.pdf",
+  "opened_at": "2026-12-18",
+  "quote": "TD3C ME Gulf / China 270,000 849,751 Softer",
+  "status": "match",
+  "note": "Affinity Tanker Weekly 11/12/2026 (PDF, pdftotext -raw). Cột 20/11, 27/11, 04/12 lấy từ bản PDF cùng tên của từng tuần."
+ },
+ {
+  "block": "vt-61",
+  "claim": "TCE Aframax TD7 11/12/2026",
+  "value": "304098 USD/ngày",
+  "url": "https://www.hellenicshippingnews.com/wp-content/uploads/2026/12/Affinity-Tanker-Weekly-11.12.2026-HSN.pdf",
+  "opened_at": "2026-12-18",
+  "quote": "TD7 UKC / UKC 80,000 304,098 Firmer",
+  "status": "match",
+  "note": "Affinity Tanker Weekly 11/12/2026 (PDF, pdftotext -raw). Cột 20/11, 27/11, 04/12 lấy từ bản PDF cùng tên của từng tuần."
+ },
+ {
+  "block": "vt-61",
+  "claim": "TCE LR1 TC5 11/12/2026",
+  "value": "211744 USD/ngày",
+  "url": "https://www.hellenicshippingnews.com/wp-content/uploads/2026/12/Affinity-Tanker-Weekly-11.12.2026-HSN.pdf",
+  "opened_at": "2026-12-18",
+  "quote": "TC5 ME Gulf / Japan 55,000 211,744 Firmer",
+  "status": "match",
+  "note": "Affinity Tanker Weekly 11/12/2026 (PDF, pdftotext -raw). Cột 20/11, 27/11, 04/12 lấy từ bản PDF cùng tên của từng tuần."
+ },
+ {
+  "block": "vt-61",
+  "claim": "TCE MR TC17 11/12/2026",
+  "value": "116350 USD/ngày",
+  "url": "https://www.hellenicshippingnews.com/wp-content/uploads/2026/12/Affinity-Tanker-Weekly-11.12.2026-HSN.pdf",
+  "opened_at": "2026-12-18",
+  "quote": "TC17 ME Gulf / EAFR 35,000 116,350 Softer",
+  "status": "match",
+  "note": "Affinity Tanker Weekly 11/12/2026 (PDF, pdftotext -raw). Cột 20/11, 27/11, 04/12 lấy từ bản PDF cùng tên của từng tuần."
+ },
+ {
+  "block": "vt-61",
+  "claim": "TCE MR TC2 11/12/2026",
+  "value": "28185 USD/ngày",
+  "url": "https://www.hellenicshippingnews.com/wp-content/uploads/2026/12/Affinity-Tanker-Weekly-11.12.2026-HSN.pdf",
+  "opened_at": "2026-12-18",
+  "quote": "TC2 Cont / USAC 37,000 28,185 Firmer",
+  "status": "match",
+  "note": "Affinity Tanker Weekly 11/12/2026 (PDF, pdftotext -raw). Cột 20/11, 27/11, 04/12 lấy từ bản PDF cùng tên của từng tuần."
+ },
+ {
+  "block": "vt-62",
+  "claim": "HARPEX 11/12/2026; 1.700 TEU, 2.500 TEU",
+  "value": "2589 điểm; 36.000 và 47.000 USD/ngày",
+  "url": "https://www.harperpetersen.com/harpex/",
+  "opened_at": "2026-12-18",
+  "quote": "11-Dec-2026 2,589 10,000 18,500 36,000 40,500 47,000 49,000 52,000",
+  "status": "match",
+  "note": "Cột: chỉ số, 700, 1100, 1700, 1800, 2500, 2700, 3500 TEU."
+ },
+ {
+  "block": "vt-62",
+  "claim": "Supramax TCE (BSI 63 TC trung bình) 11/12/2026",
+  "value": "24650 USD/ngày (04/12: 23486)",
+  "url": "https://www.hellenicshippingnews.com/wp-content/uploads/2026/12/Bancosta-Weekly-2026-50.pdf",
+  "opened_at": "2026-12-18",
+  "quote": "BSI 63 TC Avg. (S11TC) usd/day 24,650 23,486 +5.0% +40.6%",
+  "status": "match",
+  "note": "Banchero Costa Weekly tuần 50/2026."
  }
 ]

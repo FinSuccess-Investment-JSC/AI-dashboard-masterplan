@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-02",
+ "as_of": "2026-12-18",
  "note": "Nguồn duy nhất cho Xây dựng › Chính sách (Xay-dung/app/xd-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_construction_policy.py. Chart có trường derive thì số lấy từ data/construction-public-data.json (NSO).",
  "groups": [
   {"id": "capital", "n": 1, "label": "Vốn đầu tư công", "stage": "Cầu – vốn ngân sách đến nhà thầu", "modules": ["1.1", "1.2"]},
@@ -132,7 +132,7 @@
    "block": "xd-cs-04",
    "short": "Luật mới & cơ chế tháo vướng",
    "title": "Các luật và cơ chế tháo vướng cho dự án hạ tầng còn hiệu lực đến khi nào?",
-   "insight": "Nghị quyết 206/2025/QH15 xử lý vướng mắc do luật chỉ có hiệu lực 20 tháng (24/06/2025 – 28/02/2027), tính đến 02/12/2026 còn {nq_days} ngày; Luật Đầu tư công 58/2024, Luật 90/2025 và Nghị định 214/2025 không đặt ngày hết hạn.",
+   "insight": "Nghị quyết 206/2025/QH15 xử lý vướng mắc do luật chỉ có hiệu lực 20 tháng (24/06/2025 – 28/02/2027), tính đến 18/12/2026 còn {nq_days} ngày; Luật Đầu tư công 58/2024, Luật 90/2025 và Nghị định 214/2025 không đặt ngày hết hạn. Luật Đấu thầu 60/2026/QH16 (thông qua 21/11/2026) thay Luật 22/2023 từ 01/03/2027, mở rộng chỉ định thầu và thêm đàm phán cạnh tranh.",
    "badge": "Sắp hết hạn",
    "viz": {
     "type": "gantt",
@@ -143,7 +143,8 @@
      {"label": "Luật Đầu tư công 58/2024", "start": "2025-01-01", "end": null, "color": "#2938A8", "note": "khung giao, điều chuyển, giải ngân vốn"},
      {"label": "Nghị quyết 206/2025 tháo vướng", "start": "2025-06-24", "end": "2027-02-28", "color": "#861C52", "note": "cơ chế đặc biệt xử lý khó khăn do quy định của luật, Điều 7"},
      {"label": "Luật 90/2025 sửa Đấu thầu, PPP", "start": "2025-07-01", "end": null, "color": "#59C5C8", "note": "chỉ định thầu theo hạn mức Chính phủ"},
-     {"label": "Nghị định 214/2025 đấu thầu", "start": "2025-08-04", "end": null, "color": "#8997D6", "note": "thay Nghị định 24/2024"}
+     {"label": "Nghị định 214/2025 đấu thầu", "start": "2025-08-04", "end": null, "color": "#8997D6", "note": "thay Nghị định 24/2024"},
+     {"label": "Luật Đấu thầu 60/2026", "start": "2027-03-01", "end": null, "color": "#2938A8", "note": "thay Luật 22/2023; mở rộng chỉ định thầu, thêm đàm phán cạnh tranh"}
     ],
     "src": [0, 1]
    },
@@ -158,11 +159,13 @@
     ["NQ 206/2025/QH15", "Ban hành, hiệu lực 24/06/2025; hết hiệu lực 28/02/2027 (Điều 7)"],
     ["Luật Đầu tư công 58/2024/QH15", "Hiệu lực 01/01/2025"],
     ["Luật 90/2025/QH15", "Hiệu lực 01/07/2025"],
-    ["NĐ 214/2025/NĐ-CP", "Hiệu lực 04/08/2025"]
+    ["NĐ 214/2025/NĐ-CP", "Hiệu lực 04/08/2025"],
+    ["Luật Đấu thầu 60/2026/QH16", "Thông qua 21/11/2026; hiệu lực 01/03/2027, thay Luật 22/2023/QH15"]
    ],
    "sources": [
     {"label": "Luatvietnam: Nghị quyết 206/2025/QH15", "url": "https://luatvietnam.vn/chinh-sach/nghi-quyet-206-2025-qh15-co-che-dac-biet-xu-ly-kho-khan-phap-luat-403699-d1.html", "date": "2026-12-02"},
-    {"label": "Caselaw: Luật Đầu tư công 58/2024/QH15", "url": "https://caselaw.vn/van-ban-phap-luat/411499-luat-dau-tu-cong-so-58-2024-qh15-ngay-29-11-2024-cua-quoc-hoi", "date": "2026-12-02"}
+    {"label": "Caselaw: Luật Đầu tư công 58/2024/QH15", "url": "https://caselaw.vn/van-ban-phap-luat/411499-luat-dau-tu-cong-so-58-2024-qh15-ngay-29-11-2024-cua-quoc-hoi", "date": "2026-12-02"},
+    {"label": "Báo Đấu thầu: Công bố Luật Đấu thầu 2026 (11/12/2026)", "url": "https://baodauthau.vn/cong-bo-luat-dau-thau-2026-voi-nhieu-diem-moi-noi-bat-post215412.html", "date": "2026-12-18"}
    ]
   },
   {

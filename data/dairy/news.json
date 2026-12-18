@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-18",
   "categories": {
     "results": "Kết quả kinh doanh",
     "input": "Giá sữa nguyên liệu",
@@ -226,6 +226,13 @@
       "title": "Vinamilk thông báo tạm ứng cổ tức đợt 2 năm 2026 và kế hoạch tổ chức Đại hội đồng cổ đông bất thường",
       "url": "https://baophapluat.vn/vinamilk-thong-bao-tam-ung-co-tuc-dot-2-nam-2026-va-ke-hoach-to-chuc-dai-hoi-dong-co-dong-bat-thuong.html",
       "published_at": "2026-11-27"
+    },
+    {
+      "id": "a32",
+      "source_name": "Newswire (NZ)",
+      "title": "Global dairy prices fall 3% at last auction of 2026",
+      "url": "https://newswire.co.nz/2026/12/global-dairy-trade-prices-fall-final-auction-2026/",
+      "published_at": "2026-12-16"
     }
   ],
   "events": [
@@ -1071,6 +1078,37 @@
         "a31"
       ],
       "impact": "Dòng tiền cổ tức ổn định nâng đệm cho giá cổ phiếu VNM sau khi chạm đáy 13 tháng; thay đổi HĐQT là điểm cần theo dõi."
+    },
+    {
+      "id": "d32",
+      "title": "GDT phiên cuối 2026 giảm tiếp 3%: WMP 3.743 USD/tấn, SMP 3.981 USD/tấn",
+      "summary": "Phiên GDT số 418 (16/12/2026 giờ NZ) giảm 3%, lần giảm thứ hai liên tiếp; giá bình quân 3.902 USD/tấn. Sữa bột nguyên kem (WMP) giảm 3,3% còn 3.743 USD/tấn, sữa bột tách béo (SMP) giảm 4,3% còn 3.981 USD/tấn, bơ giảm 2,6% còn 3.843 USD/tấn (thấp nhất từ tháng 11/2020).",
+      "new_information": "Chỉ số GDT 1163, giảm khoảng 6,4% so với 1243 giữa tháng 11 nhưng vẫn cao hơn khoảng 15% so với một năm trước (1008). Bán 34.439 tấn cho 116 nhà thầu. Phiên chính kế tiếp (số 419) ngày 5/1/2027.",
+      "key_figures": [
+        "Chỉ số GDT: -3% (phiên 418, 16/12/2026), mức 1163",
+        "Giá bình quân: 3.902 USD/tấn",
+        "WMP: 3.743 USD/tấn, -3,3%",
+        "SMP: 3.981 USD/tấn, -4,3%",
+        "Bơ: 3.843 USD/tấn, -2,6%"
+      ],
+      "companies": [
+        "VNM",
+        "MCM",
+        "IDP"
+      ],
+      "segments": [
+        "Giá nguyên liệu"
+      ],
+      "category": "input",
+      "topic_ids": [
+        "gdt"
+      ],
+      "importance": 2,
+      "event_date": "2026-12-16",
+      "article_ids": [
+        "a32"
+      ],
+      "impact": "Giá sữa bột giảm hai phiên liền làm dịu chi phí nguyên liệu nửa đầu 2027 cho VNM, MCM, IDP; tác động lên biên gộp có độ trễ theo hợp đồng mua."
     }
   ],
   "topics": [
@@ -1087,8 +1125,8 @@
     {
       "id": "gdt",
       "title": "Giá sữa bột thế giới tăng lại",
-      "background": "Từ đầu tháng 7/2026 SMP trên GDT tăng 33,5% lên khoảng 4.190 USD/tấn, WMP vượt 4.000 USD/tấn (17/11), trong khi bơ, chất béo giảm. Fonterra nâng dự báo giá sữa ba lần (9,25 → 10,10 NZD/kgMS). Sữa bột nhập chiếm 50–65% giá thành sản phẩm sữa.",
-      "next_check": "Theo dõi: phiên GDT 15/12/2026 (sau lần giảm 3,6% ngày 1/12, WMP 3.855 USD/tấn), giá WMP/SMP bình quân quý IV, biên gộp quý IV của VNM, MCM.",
+      "background": "Từ đầu tháng 7/2026 SMP trên GDT tăng 33,5% lên khoảng 4.190 USD/tấn, WMP vượt 4.000 USD/tấn (17/11), trong khi bơ, chất béo giảm. Fonterra nâng dự báo giá sữa ba lần (9,25 → 10,10 NZD/kgMS). Sữa bột nhập chiếm 50–65% giá thành sản phẩm sữa. Tháng 12/2026 giá quay đầu giảm: chỉ số GDT -3,6% (1/12) và -3% (16/12), WMP còn 3.743 USD/tấn, SMP 3.981 USD/tấn.",
+      "next_check": "Theo dõi: phiên GDT 5/1/2027 (sau hai lần giảm 3,6% ngày 1/12 và 3% ngày 16/12; WMP 3.743, SMP 3.981 USD/tấn), giá WMP/SMP bình quân quý IV, biên gộp quý IV của VNM, MCM.",
       "related_data": [
         "Bức tranh ngành › Giá sữa bột, đường, thức ăn",
         "?sub=input#mt2"

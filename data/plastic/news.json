@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11",
+ "updated_at": "2026-12-18",
  "categories": {
   "price": "Giá dầu & hạt nhựa",
   "supply": "Nguồn cung hạt nhựa",
@@ -142,6 +142,20 @@
    "title": "Thái Lan quyết định áp thuế tự vệ chính thức đối với sản phẩm nhựa polypropylen nhập khẩu",
    "url": "https://moit.gov.vn/tin-tuc/thai-lan-quyet-dinh-ap-thue-tu-ve-chinh-thuc-doi-voi-san-pham-nhua-polypropylen-nhap-khau.html",
    "published_at": "2026-11-17"
+  },
+  {
+   "id": "a20",
+   "source_name": "Cục Hải quan",
+   "title": "Xuất khẩu hàng hóa theo tháng – Tháng 11 năm 2026 (sơ bộ, biểu 015.T/BCB-TC)",
+   "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/12/4/2026-t11-2x(vn-sb).pdf",
+   "published_at": "2026-12-04"
+  },
+  {
+   "id": "a21",
+   "source_name": "Cục Hải quan",
+   "title": "Nhập khẩu hàng hóa theo tháng – Tháng 11 năm 2026 (sơ bộ, biểu 016.T/BCB-TC)",
+   "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/12/4/2026-t11-2n(vn-sb).pdf",
+   "published_at": "2026-12-04"
   }
  ],
  "events": [
@@ -596,14 +610,92 @@
     "a19"
    ],
    "impact": "Biến số liên quan: lượng PP Việt Nam xuất sang Thái Lan quý 1/2027, giá chào sau thuế so với PP Trung Đông, Hàn Quốc."
+  },
+  {
+   "id": "ev19",
+   "title": "Nhập khẩu chất dẻo nguyên liệu 11 tháng 8,91 triệu tấn: lượng chỉ +1,7%, trị giá +13,9%",
+   "summary": "Biểu sơ bộ tháng 11 của Cục Hải quan: 11 tháng 2026 nhập 8.907.529 tấn chất dẻo nguyên liệu, trị giá 12,99 tỷ USD; lượng +1,7%, trị giá +13,9% so với cùng kỳ. Riêng tháng 11 nhập 910.393 tấn, 1,44 tỷ USD, lượng +5,1% và trị giá +9,7% so với tháng 10.",
+   "new_information": "Tách được lượng tháng 11 mà bài 7/12 chưa có: trị giá tăng nhanh hơn lượng nên giá nhập bình quân (trị giá ÷ lượng, Finsuccess tính) lên khoảng 1.577 USD/tấn trong tháng 11 và 1.458 USD/tấn lũy kế 11 tháng (10 tháng: 1.445).",
+   "key_figures": [
+    "11 tháng 2026: 8.907.529 tấn, 12.991.425.506 USD",
+    "So với cùng kỳ: lượng +1,7%, trị giá +13,9%",
+    "Tháng 11/2026: 910.393 tấn, 1.435.757.275 USD (lượng +5,1%, trị giá +9,7% so với tháng 10)"
+   ],
+   "companies": [],
+   "segments": [
+    "Nguyên liệu"
+   ],
+   "category": "supply",
+   "topic_ids": [
+    "long-son",
+    "price"
+   ],
+   "importance": 3,
+   "event_date": "2026-12-04",
+   "article_ids": [
+    "a21"
+   ],
+   "impact": "Biến số liên quan: giá vốn hạt nhựa quý IV của doanh nghiệp ống nhựa, bao bì; mức thay thế nhập khẩu của Long Sơn."
+  },
+  {
+   "id": "ev20",
+   "title": "Xuất khẩu sản phẩm nhựa 11 tháng đạt 7,68 tỷ USD, tăng 13,4%; tháng 11 giảm 2,2%",
+   "summary": "Cục Hải quan ghi nhận xuất khẩu sản phẩm từ chất dẻo 11 tháng 2026 đạt 7,68 tỷ USD, tăng 13,4% so với cùng kỳ. Riêng tháng 11 đạt 736,0 triệu USD, giảm 2,2% so với tháng 10.",
+   "new_information": "Tốc độ lũy kế nhích từ +12,7% (10 tháng) lên +13,4% (11 tháng) dù kim ngạch tháng 11 giảm nhẹ so với tháng trước.",
+   "key_figures": [
+    "11 tháng 2026: 7.675.748.259 USD, +13,4%",
+    "Tháng 11/2026: 735.957.773 USD, −2,2% so với tháng trước",
+    "Nhập khẩu sản phẩm từ chất dẻo 11 tháng: 11.312.414.141 USD, +15,4%"
+   ],
+   "companies": [],
+   "segments": [
+    "Xuất khẩu"
+   ],
+   "category": "trade",
+   "topic_ids": [
+    "spc-us"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-04",
+   "article_ids": [
+    "a20",
+    "a21"
+   ],
+   "impact": "Biến số liên quan: doanh thu xuất khẩu của doanh nghiệp bao bì, sàn nhựa trước đề xuất thuế Mục 301."
+  },
+  {
+   "id": "ev21",
+   "title": "Xuất khẩu chất dẻo nguyên liệu 11 tháng 2,37 triệu tấn, trị giá 2,97 tỷ USD (+38,3%)",
+   "summary": "Cục Hải quan ghi nhận 11 tháng 2026 xuất 2.367.902 tấn chất dẻo nguyên liệu, trị giá 2,97 tỷ USD; lượng +15,7%, trị giá +38,3% so với cùng kỳ. Tháng 11 xuất 139.562 tấn, giảm 9,9% về lượng so với tháng 10.",
+   "new_information": "Lượng xuất giảm tháng thứ hai liên tiếp (tháng 10 −9,5%, tháng 11 −9,9% so với tháng trước); tốc độ lũy kế về lượng chậm từ +20,9% (10 tháng) xuống +15,7%.",
+   "key_figures": [
+    "11 tháng 2026: 2.367.902 tấn, 2.965.832.892 USD",
+    "So với cùng kỳ: lượng +15,7%, trị giá +38,3%",
+    "Tháng 11/2026: 139.562 tấn, 190.742.834 USD (lượng −9,9%, trị giá −6,9% so với tháng 10)"
+   ],
+   "companies": [],
+   "segments": [
+    "Nguyên liệu",
+    "Xuất khẩu"
+   ],
+   "category": "trade",
+   "topic_ids": [
+    "long-son"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-04",
+   "article_ids": [
+    "a20"
+   ],
+   "impact": "Biến số liên quan: nguồn cung hạt nhựa trong nước, cán cân thương mại chất dẻo."
   }
  ],
  "topics": [
   {
    "id": "long-son",
    "title": "Long Sơn vận hành: nguồn PE, PP trong nước",
-   "background": "Tổ hợp hóa dầu Long Sơn (1,4 triệu tấn PE, PP/năm) vận hành thương mại từ tháng 8/2025; công suất hạt nhựa trong nước cuối 2024 khoảng 2,7 triệu tấn/năm, mức tự chủ sau Long Sơn khoảng 35%. 10 tháng 2026 vẫn nhập gần 8 triệu tấn chất dẻo nguyên liệu (11,55 tỷ USD, lượng +0,4%), trong khi xuất khẩu hạt nhựa tăng 20,9% về lượng; chất dẻo nhập siêu 8,78 tỷ USD. Cập nhật phân tích 28/11/2026. Cập nhật 7/12: nhập chất dẻo nguyên liệu 11 tháng 12,99 tỷ USD (+13,9%), riêng tháng 11 1,44 tỷ USD (+42,3%).",
-   "next_check": "Theo dõi: lượng nhập hạt nhựa tháng 11 (Hải quan), giá nhập bình quân, số nhập, xuất tháng 12, tình trạng vận hành Long Sơn; kết thúc theo dõi khi lượng nhập khẩu hạt nhựa giảm rõ so với cùng kỳ. Cập nhật 11/12/2026.",
+   "background": "Tổ hợp hóa dầu Long Sơn (1,4 triệu tấn PE, PP/năm) vận hành thương mại từ tháng 8/2025; công suất hạt nhựa trong nước cuối 2024 khoảng 2,7 triệu tấn/năm, mức tự chủ sau Long Sơn khoảng 35%. 10 tháng 2026 vẫn nhập gần 8 triệu tấn chất dẻo nguyên liệu (11,55 tỷ USD, lượng +0,4%), trong khi xuất khẩu hạt nhựa tăng 20,9% về lượng; chất dẻo nhập siêu 8,78 tỷ USD. Cập nhật phân tích 28/11/2026. Cập nhật 7/12: nhập chất dẻo nguyên liệu 11 tháng 12,99 tỷ USD (+13,9%), riêng tháng 11 1,44 tỷ USD (+42,3%). Cập nhật 18/12 (Hải quan sơ bộ T11): 11 tháng nhập 8,91 triệu tấn (lượng +1,7%, trị giá +13,9%), giá nhập bình quân 1.458 USD/tấn; xuất 2,37 triệu tấn (lượng +15,7%).",
+   "next_check": "Theo dõi: số nhập, xuất chất dẻo tháng 12 và cả năm 2026 (Hải quan, đầu tháng 1/2027), giá nhập bình quân, tình trạng vận hành Long Sơn; kết thúc theo dõi khi lượng nhập khẩu hạt nhựa giảm rõ so với cùng kỳ. Cập nhật 18/12/2026.",
    "related_data": [
     "Việt Nam phụ thuộc hạt nhựa nhập khẩu",
     "#rf-q-resin"
@@ -612,7 +704,7 @@
   {
    "id": "spc-us",
    "title": "Sàn nhựa sang Mỹ và thuế đối ứng",
-   "background": "Việt Nam chiếm 49,6% sản lượng sàn SPC Mỹ nhập khẩu năm 2024 (U.S. ITC), xuất khẩu sàn nhựa sang Mỹ khoảng 1,5 tỷ USD; thuế đối ứng của Mỹ với hàng Việt Nam 20%. Xuất khẩu sản phẩm nhựa 10 tháng 2026 đạt 6,94 tỷ USD (+12,7%). Ngày 25/11/2026 USTR đề xuất thuế bổ sung tối đa 35% theo Mục 301, có thể còn 20% nếu có hiệp định; chưa có hiệu lực. Cập nhật phân tích 28/11/2026.",
+   "background": "Việt Nam chiếm 49,6% sản lượng sàn SPC Mỹ nhập khẩu năm 2024 (U.S. ITC), xuất khẩu sàn nhựa sang Mỹ khoảng 1,5 tỷ USD; thuế đối ứng của Mỹ với hàng Việt Nam 20%. Xuất khẩu sản phẩm nhựa 11 tháng 2026 đạt 7,68 tỷ USD (+13,4%, Hải quan sơ bộ). Ngày 25/11/2026 USTR đề xuất thuế bổ sung tối đa 35% theo Mục 301, có thể còn 20% nếu có hiệp định; chưa có hiệu lực. Cập nhật phân tích 28/11/2026.",
    "next_check": "Theo dõi: hạn góp ý 5/1/2027, điều trần USTR từ 25/1/2027, đàm phán hiệp định thương mại đối ứng, xuất khẩu sản phẩm nhựa sang Mỹ hằng tháng; kết thúc theo dõi khi mức thuế cuối cùng được công bố.",
    "related_data": [
     "Túi nhựa và sàn nhựa xuất khẩu",
@@ -653,7 +745,7 @@
    "id": "price",
    "title": "Giá dầu và giá hạt nhựa",
    "background": "Brent giảm khoảng 20% từ cuối tháng 10 xuống quanh 90–91 USD/thùng ngày 10/11/2026 khi nguồn cung vượt tiêu thụ. Trong khi đó, trị giá nhập khẩu chất dẻo nguyên liệu 10 tháng tăng 11,1% với lượng gần đi ngang, cho thấy giá nhập bình quân cao hơn cùng kỳ. Cập nhật phân tích 28/11/2026. Brent hồi lên dưới 93 USD/thùng ngày 4/12/2026, vẫn thấp hơn khoảng một phần năm so với đỉnh cuối tháng 10; nhập khẩu chất dẻo tháng 11 tăng 42,3% về trị giá.",
-   "next_check": "Theo dõi: Brent, giá naphtha và hạt PE/PP/PVC châu Á, giá nhập bình quân chất dẻo tháng 11–12; kết thúc theo dõi khi giá nhập bình quân quay về mức 2025.",
+   "next_check": "Theo dõi: Brent, giá naphtha và hạt PE/PP/PVC châu Á, giá nhập bình quân chất dẻo tháng 12 (tháng 11 khoảng 1.577 USD/tấn); kết thúc theo dõi khi giá nhập bình quân quay về mức 2025.",
    "related_data": [
     "Giá hạt nhựa theo dầu, khí",
     "#rf-q-price"

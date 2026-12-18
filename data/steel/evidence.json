@@ -1629,5 +1629,45 @@
   "quote": "the benchmark price unchanged at 531 USD/tonne CFR Vietnam",
   "status": "match",
   "note": "Bài đề cập chờ chào giá mới của nhà máy nội địa; không có giá Hòa Phát/Formosa tháng 11 nên không tính chênh lệch."
+ },
+ {
+  "block": "th-cn-01",
+  "claim": "NBS thép thô Trung Quốc tháng 11/2026",
+  "value": "67,88 triệu tấn; -2,9%",
+  "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261217_1966113.html",
+  "opened_at": "2026-12-18",
+  "quote": "Crude Steel (10,000 tons) 6788 -2.9 86401 -3.1",
+  "status": "match",
+  "note": "Bổ sung qua data/steel/china/public-supplement.json (cùng gang 6129, thép cán 11165, than cốc 3818, xi măng 13424, ô tô 309,7 vạn chiếc) khi WiData chưa chạy."
+ },
+ {
+  "block": "th-cs-08",
+  "claim": "Vốn đầu tư thực hiện từ NSNN 11T/2026",
+  "value": "913,7 nghìn tỷ đồng; +20,1%",
+  "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+  "opened_at": "2026-12-18",
+  "quote": "Tính chung mười một tháng năm 2026, vốn đầu tư thực hiện từ nguồn ngân sách nhà nước ước đạt 913,7 nghìn tỷ đồng, bằng 77,4% kế hoạch năm và tăng 20,1% so với cùng kỳ năm trước",
+  "status": "match",
+  "note": "Báo cáo KT-XH tháng 11 đăng 03/12/2026."
+ },
+ {
+  "block": "th-t1",
+  "claim": "Hòa Phát MOU cung cấp HRC cho POSCO Việt Nam",
+  "value": "660.000 tấn, 2027–2029",
+  "url": "https://www.hoaphat.com.vn/tin-tuc/hoa-phat-du-kien-cung-cap-660-000-tan-thep-cuon-can-nong-cho-posco-viet-nam.html",
+  "opened_at": "2026-12-18",
+  "quote": "Tập đoàn Hòa Phát đã ký kết biên bản ghi nhớ với POSCO Việt Nam về cung ứng 660.000 tấn thép cuộn cán nóng (HRC) trong giai đoạn 2027 - 2029",
+  "status": "match",
+  "note": "Tin đăng 30/11/2026; biên bản ghi nhớ, chưa phải hợp đồng."
+ },
+ {
+  "block": "th-cap-map",
+  "claim": "Tôn Hòa Phát mở rộng giai đoạn 2",
+  "value": "tôn mạ 650.000 tấn/năm; gần 2.400 tỷ đồng",
+  "url": "https://www.hoaphat.com.vn/tin-tuc/ton-hoa-phat-mo-rong-nha-may--nang-cong-suat-ton-ma-len-650-000-tan-nam.html",
+  "opened_at": "2026-12-18",
+  "quote": "Công suất sản xuất tôn mạ các loại sẽ đạt 650.000 tấn/năm",
+  "status": "match",
+  "note": "Tin đăng 17/12/2026; giai đoạn đầu dự kiến xong 4/2027. Dự án P_HPG_PN2 trong plants.json, không suy phần tăng thêm."
  }
 ]

@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-26",
+ "generated": "2026-12-18",
  "series": {
   "cn_tire_output": {
    "name": "Sản lượng lốp cao su (橡胶轮胎外胎) Trung Quốc, DN quy mô trên",
@@ -934,6 +934,16 @@
      "production": 35,
      "published": "2026-11-11",
      "source_url": "https://www.miit.gov.cn/jgsj/zbys/qcgy/art/2026/art_e1b7c39634fb435a99ca42ff0e118197.html"
+    },
+    {
+     "date": "2026-11",
+     "value": 37.2,
+     "yoy_pub": -5.1,
+     "ytd": 403.5,
+     "ytd_yoy_pub": 4.2,
+     "production": 38.7,
+     "published": "2026-12-10",
+     "source_url": "https://www.miit.gov.cn/gxsj/tjfx/zbgy/qc/art/2026/art_cd92b17515fc4b64a96e7e830a92c299.html"
     }
    ]
   },
@@ -3980,6 +3990,27 @@
      "total_stock": 67804.0,
      "chg_warrant": -116370.0,
      "source_url": "https://www.shfe.com.cn/data/tradedata/future/stockdata/weeklystock_20261120/ZH/all.html"
+    },
+    {
+     "date": "2026-11-27",
+     "value": 36650.0,
+     "total_stock": 46541.0,
+     "chg_warrant": 10190.0,
+     "source_url": "https://www.shfe.com.cn/data/tradedata/future/stockdata/weeklystock_20261127/ZH/all.html"
+    },
+    {
+     "date": "2026-12-04",
+     "value": 36820.0,
+     "total_stock": 53874.0,
+     "chg_warrant": 170.0,
+     "source_url": "https://www.shfe.com.cn/data/tradedata/future/stockdata/weeklystock_20261204/ZH/all.html"
+    },
+    {
+     "date": "2026-12-11",
+     "value": 38720.0,
+     "total_stock": 55637.0,
+     "chg_warrant": 1900.0,
+     "source_url": "https://www.shfe.com.cn/data/tradedata/future/stockdata/weeklystock_20261211/ZH/all.html"
     }
    ]
   },
@@ -5399,6 +5430,30 @@
      "chg_warrant": 100.0,
      "source_url": "https://www.shfe.com.cn/data/tradedata/future/stockdata/weeklystock_20261120/ZH/all.html",
      "factory_warrant": 0.0
+    },
+    {
+     "date": "2026-11-27",
+     "value": 3629.0,
+     "total_stock": 4435.0,
+     "chg_warrant": 102.0,
+     "source_url": "https://www.shfe.com.cn/data/tradedata/future/stockdata/weeklystock_20261127/ZH/all.html",
+     "factory_warrant": 0.0
+    },
+    {
+     "date": "2026-12-04",
+     "value": 3628.0,
+     "total_stock": 4535.0,
+     "chg_warrant": -1.0,
+     "source_url": "https://www.shfe.com.cn/data/tradedata/future/stockdata/weeklystock_20261204/ZH/all.html",
+     "factory_warrant": 0.0
+    },
+    {
+     "date": "2026-12-11",
+     "value": 3628.0,
+     "total_stock": 4535.0,
+     "chg_warrant": 0.0,
+     "source_url": "https://www.shfe.com.cn/data/tradedata/future/stockdata/weeklystock_20261211/ZH/all.html",
+     "factory_warrant": 6048.0
     }
    ]
   },
@@ -5407,7 +5462,7 @@
    "unit": "tấn",
    "freq": "monthly",
    "source": "DOSM Monthly Rubber Statistics (Overview)",
-   "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statisticse-sep2026",
+   "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-oct2026",
    "records": [
     {
      "date": "2025-03",
@@ -5520,8 +5575,14 @@
     {
      "date": "2026-09",
      "value": 31657,
-     "note": "bản đầu",
+     "note": "số tháng trước (thông cáo T10 nêu 31.657, như bản đầu)",
      "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statisticse-sep2026"
+    },
+    {
+     "date": "2026-10",
+     "value": 22376,
+     "note": "bản đầu",
+     "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-oct2026"
     }
    ]
   },
@@ -5530,7 +5591,7 @@
    "unit": "tấn",
    "freq": "monthly",
    "source": "DOSM Monthly Rubber Statistics",
-   "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statisticse-sep2026",
+   "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-oct2026",
    "records": [
     {
      "date": "2026-02",
@@ -5576,9 +5637,15 @@
     },
     {
      "date": "2026-09",
-     "value": 142523,
+     "value": 142521,
+     "note": "bản sửa; bản đầu 142.523",
+     "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-oct2026"
+    },
+    {
+     "date": "2026-10",
+     "value": 117918,
      "note": "bản đầu",
-     "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statisticse-sep2026"
+     "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-oct2026"
     }
    ]
   },
@@ -5587,7 +5654,7 @@
    "unit": "tấn",
    "freq": "monthly",
    "source": "DOSM Monthly Rubber Statistics",
-   "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statisticse-sep2026",
+   "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-oct2026",
    "records": [
     {
      "date": "2026-02",
@@ -5636,6 +5703,12 @@
      "value": 29438,
      "note": "số mới nhất (bản sửa ở kỳ sau nếu có)",
      "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statisticse-sep2026"
+    },
+    {
+     "date": "2026-10",
+     "value": 33870,
+     "note": "số mới nhất (bản sửa ở kỳ sau nếu có)",
+     "source_url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-oct2026"
     }
    ]
   },
@@ -5644,8 +5717,24 @@
    "unit": "triệu tấn",
    "freq": "yearly",
    "source": "ANRPC Monthly NR Statistical Report (thông cáo công khai)",
-   "source_url": "https://www.anrpc.org/newsla/anrpc-releases-monthly-nr-statistical-report-september-2026",
+   "source_url": "https://www.anrpc.org/newsla/anrpc-releases-monthly-nr-statistical-report-october-2026",
    "records": [
+    {
+     "date": "2026",
+     "production": 15.042,
+     "consumption": 15.356,
+     "vintage": "2026-10",
+     "status": "dự báo",
+     "source_url": "https://www.anrpc.org/newsla/anrpc-releases-monthly-nr-statistical-report-october-2026"
+    },
+    {
+     "date": "2025",
+     "production": 15.029,
+     "consumption": 15.301,
+     "vintage": "2026-10",
+     "status": "ước tính",
+     "source_url": "https://www.anrpc.org/newsla/anrpc-releases-monthly-nr-statistical-report-october-2026"
+    },
     {
      "date": "2026",
      "production": 15.039,
@@ -5661,6 +5750,14 @@
      "vintage": "2026-09",
      "status": "ước tính",
      "source_url": "https://www.anrpc.org/newsla/anrpc-releases-monthly-nr-statistical-report-september-2026"
+    },
+    {
+     "date": "2026-10",
+     "production": 1.455,
+     "consumption": null,
+     "vintage": "2026-10",
+     "status": "ước tính (tháng)",
+     "source_url": "https://www.anrpc.org/newsla/anrpc-releases-monthly-nr-statistical-report-october-2026"
     },
     {
      "date": "2026",
@@ -7186,12 +7283,13 @@
  },
  "gaps": [
   "cn_tire_output: data.stats.gov.cn (NBS) chặn IP Việt Nam (403 UrlACL, cả bằng trình duyệt); thông cáo 规模以上工业生产 hằng tháng không có dòng lốp. Số lấy qua WiData (bản sao số NBS), đã đối chiếu 1 điểm (T6/2026). Chưa đối chiếu CNRA. T1 và T2 không có số riêng (NBS gộp).",
-  "cn_cv_sales: chỉ có 2025-01 → 2026-10 (22 tháng) từ MIIT; MIIT chỉ đăng bài 汽车工业经济运行情况 từ 2025. 2022–2024 thiếu: trang CAAM chỉ còn vài bài rời rạc (vd 2023-07 → 2023-10), không đủ chuỗi.",
+  "cn_cv_sales: chỉ có 2025-01 → 2026-11 (23 tháng) từ MIIT; MIIT chỉ đăng bài 汽车工业经济运行情况 từ 2025. 2022–2024 thiếu: trang CAAM chỉ còn vài bài rời rạc (vd 2023-07 → 2023-10), không đủ chuỗi.",
   "cn_tire_export: GACC chỉ công bố dòng 新的充气橡胶轮胎 (lốp hơi mới ~ HS 4011) theo vạn chiếc + giá trị và dòng tổng 橡胶轮胎 (vạn tấn); không tách theo mã HS 8 số. Bảng T1/2026 không có cột lũy kế.",
-  "ine_nr_stock: ine.cn có WAF (kiểm tra JS); dùng báo cáo tuần trên shfe.com.cn (có mục 20号胶). Đến 24/10/2025 SHFE có file JSON công khai .../weeklydata/YYYYMMDDweeklystock.dat (trường WRTWGHTS = phiếu kho, SPOTWGHTS = tồn kho đạt chuẩn); từ 31/10/2025 chuyển sang trang HTML weeklystock_YYYYMMDD/ZH/all.html. Bản JSON cũ không tách 20号胶 仓库/厂库. Tuần 20/11/2026 phiếu kho RU giảm mạnh (142.830 → 26.460 tấn) – số nguyên văn SHFE, cần kiểm tra lý do (khả năng phiếu kho đến hạn tháng 11) trước khi diễn giải.",
+  "ine_nr_stock: ine.cn có WAF (kiểm tra JS); dùng báo cáo tuần trên shfe.com.cn (có mục 20号胶). Đến 24/10/2025 SHFE có file JSON công khai .../weeklydata/YYYYMMDDweeklystock.dat (trường WRTWGHTS = phiếu kho, SPOTWGHTS = tồn kho đạt chuẩn); từ 31/10/2025 chuyển sang trang HTML weeklystock_YYYYMMDD/ZH/all.html. Bản JSON cũ không tách 20号胶 仓库/厂库. Tuần 20/11/2026 phiếu kho RU giảm mạnh (142.830 → 26.460 tấn) – số nguyên văn SHFE, cần kiểm tra lý do (khả năng phiếu kho đến hạn tháng 11) trước khi diễn giải. Các tuần sau phục hồi một phần: 27/11 36.650 t, 04/12 36.820 t, 11/12 38.720 t (kiểm 18/12/2026; tuần 18/12 SHFE chưa đăng).",
   "my_production/my_stock: chỉ lấy từ 7 thông cáo DOSM 2026 (kỳ T3–T9/2026): tồn kho 2026-02 → 09, sản lượng 2025-03 → 09 (số cùng kỳ) và 2026-02 → 09; sản lượng 2025-10 → 2026-01 bổ sung 09/12/2026 từ thông cáo DOSM tháng 10/2025–1/2026 (bản đầu). Chuỗi dài hơn cần file Excel/PDF DOSM (eStatistik) hoặc thông cáo cũ; OpenDOSM/data.gov.my không có catalogue cao su. Tiêu thụ nội địa Malaysia chưa có (thông cáo không nêu).",
   "anrpc_world: thông cáo công khai chỉ nêu 2025 (ước tính) và 2026 (dự báo); số 2023–2024 nằm trong báo cáo thuê bao ANRPC – không lấy được. Có thể dùng FAO 'World' cho sản lượng 2023–2024.",
   "fao: dữ liệu đến 2024 (bản bulk 12/2025). Giữ 'China, mainland' và 'World'. Cờ A = chính thức, E/I = ước tính/quy nạp. Kiểm lại 02/12/2026: datasets_E.json ghi QCL DateUpdate 2025-12-31, file bulk năm mới nhất của item 836 vẫn là 2024 – FAOSTAT chưa phát hành 2025, không ghép nguồn khác (ANRPC) vào chuỗi này.",
-  "cn_imports (cs-34, data/raw/public/rubber-comtrade.json): kiểm lại 02/12/2026 – UN Comtrade getDA/getDATariffline cho Trung Quốc (156) theo tháng chỉ đến 202412 (phát hành 07/2025); năm 2025 chỉ có bản năm (phát hành 22/09/2026). Trang thống kê GACC (stats.customs.gov.cn) chặn truy cập tự động (412, kiểm tra JS). WiData bảng 318 chỉ có trị giá USD theo HS4 × đối tác, không có khối lượng – không dùng để nối chuỗi nghìn tấn."
+  "cn_imports (cs-34, data/raw/public/rubber-comtrade.json): kiểm lại 02/12/2026 – UN Comtrade getDA/getDATariffline cho Trung Quốc (156) theo tháng chỉ đến 202412 (phát hành 07/2025); năm 2025 chỉ có bản năm (phát hành 22/09/2026). Trang thống kê GACC (stats.customs.gov.cn) chặn truy cập tự động (412, kiểm tra JS). WiData bảng 318 chỉ có trị giá USD theo HS4 × đối tác, không có khối lượng – không dùng để nối chuỗi nghìn tấn.",
+  "cn_tire_output / cn_nr_sr_import / cn_tire_export kỳ 11/2026 (kiểm 18/12/2026): NBS data.stats.gov.cn vẫn chặn, thông cáo 15/12/2026 không có dòng lốp, không tìm thấy bài trích số NBS; trang GACC customs.gov.cn chặn truy cập tự động (JS/chứng chỉ) và chưa thấy bài trích số nhập khẩu cao su 11/2026 – giữ kỳ 10/2026."
  ]
 }

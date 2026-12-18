@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-02",
+ "as_of": "2026-12-18",
  "about": "Nguồn duy nhất của Bức tranh ngành › 05 Chính sách trang Dược & y tế (Duoc/app/pharma-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_pharma_policy.py → data/pharma-policy.js. Số trên chart tĩnh phải khớp đoạn trích trong evidence (hoặc ghi calc là phép tự tính); chart 1.2 và 2.1 tự tính từ data/pharma-financials.js và data/pharma-extra-data.js khi mở trang.",
  "groups": [
   {
@@ -153,8 +153,12 @@
       "TT 40/2025/TT-BYT (đấu thầu thuốc, hiệu lực 25/10/2025); TT 32/2026/TT-BYT (đăng ký lưu hành, ký 29/07/2026, hiệu lực 01/10/2026)"
      ],
      [
+      "Sửa đổi 2026",
+      "Luật sửa đổi Luật Dược, Luật BHYT và 4 luật khác thông qua 21/11/2026, hiệu lực 01/03/2027: giá bán buôn dự kiến công bố ngay sau khi sản xuất/nhập khẩu, trước khi bán buôn lô đầu tiên; Bộ Y tế trình thông tư phương pháp xác định giá bán buôn trước 10/01/2027"
+     ],
+     [
       "Còn theo dõi",
-      "Đợt gia hạn đăng ký tiếp theo của Cục Quản lý Dược; bảng công bố giá bán buôn dự kiến trên cổng Bộ Y tế"
+      "Thông tư phương pháp xác định giá bán buôn thuốc (hạn trình 10/01/2027); đợt gia hạn đăng ký tiếp theo của Cục Quản lý Dược; bảng công bố giá bán buôn dự kiến trên cổng Bộ Y tế"
      ]
     ]
    },
@@ -175,6 +179,14 @@
     {
      "label": "Thông tư 32/2026/TT-BYT (toàn văn)",
      "url": "https://nghiahanh.quangngai.gov.vn/upload/2006784/20260810/Thong_tu_32_dang_ky_luu_hanh_thuoc_d0d6d.pdf"
+    },
+    {
+     "label": "VietTimes 09/12/2026: xác định giá bán thuốc bằng phương pháp mới",
+     "url": "https://viettimes.vn/xac-dinh-gia-ban-thuoc-bang-phuong-phap-moi-post209387.html"
+    },
+    {
+     "label": "VietTimes 11/12/2026: giá thuốc phải công khai",
+     "url": "https://viettimes.vn/gia-thuoc-phai-cong-khai-nguoi-dan-co-the-tra-cuu-va-so-sanh-post209492.html"
     }
    ]
   },
@@ -449,7 +461,7 @@
    "block": "duoc-cs-05",
    "short": "Chi quỹ BHYT",
    "title": "Quỹ BHYT, người trả chính của kênh bệnh viện, chi bao nhiêu và tăng nhanh cỡ nào?",
-   "insight": "Chi khám chữa bệnh BHYT tăng từ 124.300 tỷ đồng (2023) lên hơn 166.000 tỷ (2025), khoảng 15–16% mỗi năm; 9 tháng 2026 đã hơn 133.300 tỷ, bằng khoảng 80% cả năm 2025. Cầu thuốc kê đơn ở bệnh viện tăng theo nhịp chi của quỹ.",
+   "insight": "Chi khám chữa bệnh BHYT tăng từ 124.300 tỷ đồng (2023) lên hơn 166.000 tỷ (2025), khoảng 15–16% mỗi năm; 11 tháng 2026 đã khoảng 166.814 tỷ, xấp xỉ cả năm 2025. Cầu thuốc kê đơn ở bệnh viện tăng theo nhịp chi của quỹ.",
    "chart": {
     "type": "bars",
     "title": "Chi phí khám chữa bệnh BHYT đề nghị thanh toán",
@@ -485,6 +497,13 @@
       "ev": "bhyt-9t2026",
       "partial": true,
       "text": "hơn 133.300"
+     },
+     {
+      "label": "11T/2026",
+      "value": 166814,
+      "ev": "bhyt-11t2026",
+      "partial": true,
+      "text": "khoảng 166.814"
      }
     ]
    },
@@ -519,13 +538,13 @@
    "detail": {
     "text": [
      "Năm 2024: 186,2 triệu lượt khám chữa bệnh BHYT, số tiền đề nghị thanh toán 142.985 tỷ đồng, tăng 18.685 tỷ so với 2023 (số 2023 trên chart tự tính từ hai số này). Năm 2025: 195,1 triệu lượt, tổng chi vượt 166 nghìn tỷ đồng; bao phủ 95,1% dân số.",
-     "6 tháng 2026: khoảng 93,749 triệu lượt, chi đề nghị thanh toán 84.669 tỷ đồng, tăng hơn 8.326 tỷ so với cùng kỳ; bao phủ khoảng 96,91% dân số. 9 tháng 2026: khoảng 148 triệu lượt, chi hơn 133.300 tỷ đồng; 98,64 triệu người tham gia.",
+     "6 tháng 2026: khoảng 93,749 triệu lượt, chi đề nghị thanh toán 84.669 tỷ đồng, tăng hơn 8.326 tỷ so với cùng kỳ; bao phủ khoảng 96,91% dân số. 9 tháng 2026: khoảng 148 triệu lượt, chi hơn 133.300 tỷ đồng; 98,64 triệu người tham gia. 11 tháng 2026 (báo cáo kinh tế - xã hội của Bộ Tài chính): khoảng 187 triệu lượt (+5,27%), chi phí khám chữa bệnh BHYT khoảng 166.814 tỷ đồng; hơn 99 triệu người tham gia.",
      "Thuốc là khoản lớn trong chi khám chữa bệnh, nên tốc độ chi của quỹ là trần tăng trưởng của kênh ETC; khi quỹ chịu áp lực, cơ quan BHXH tăng giám định và kiểm soát chi."
     ],
     "framework": [
      [
       "Số liệu",
-      "BHXH Việt Nam: báo cáo năm 2024 (06/01/2025), bài 02/07/2026; Thời báo Tài chính 08/10/2026 (9 tháng 2026)"
+      "BHXH Việt Nam: báo cáo năm 2024 (06/01/2025), bài 02/07/2026; Thời báo Tài chính 08/10/2026 (9 tháng 2026); Bộ Tài chính qua Thị trường Tài chính Tiền tệ 04/12/2026 (11 tháng 2026)"
      ],
      [
       "Còn chờ",
@@ -546,6 +565,10 @@
     {
      "label": "Thời báo Tài chính 08/10/2026",
      "url": "https://thoibaotaichinhvietnam.vn/bao-hiem-xa-hoi-viet-nam-don-luc-ve-dich-nam-2026-205083.html"
+    },
+    {
+     "label": "TTTCTT 04/12/2026: BHYT 11 tháng 2026 (báo cáo Bộ Tài chính)",
+     "url": "https://thitruongtaichinhtiente.vn/gan-23-trieu-nguoi-tham-gia-bhxh-hon-99-trieu-nguoi-tham-gia-bhyt-87522.html"
     }
    ]
   },
@@ -766,6 +789,12 @@
    "url": "https://thoibaotaichinhvietnam.vn/bao-hiem-xa-hoi-viet-nam-don-luc-ve-dich-nam-2026-205083.html",
    "opened_at": "2026-12-02",
    "quote": "Trong 9 tháng năm 2026, các cơ sở khám, chữa bệnh BHYT trên toàn quốc tiếp nhận khoảng 148 triệu lượt khám, chữa bệnh BHYT; đề nghị thanh toán chi phí khám, chữa bệnh BHYT hơn 133.300 tỷ đồng."
+  },
+  {
+   "id": "bhyt-11t2026",
+   "url": "https://thitruongtaichinhtiente.vn/gan-23-trieu-nguoi-tham-gia-bhxh-hon-99-trieu-nguoi-tham-gia-bhyt-87522.html",
+   "opened_at": "2026-12-18",
+   "quote": "Trong lĩnh vực BHYT, cả nước ghi nhận khoảng 187 triệu lượt khám, chữa bệnh BHYT trong 11 tháng, tăng 5,27% so với cùng kỳ năm trước. Chi phí khám, chữa bệnh BHYT đạt khoảng 166.814 tỷ đồng."
   }
  ]
 }

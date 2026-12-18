@@ -37,7 +37,9 @@ class DairyMarket(unittest.TestCase):
                 if 'source_url' in x:
                     self.assertTrue(x['source_url'].startswith('https://'), x.get('source_name'))
                 if 'source_name' in x:
-                    self.assertEqual(x.get('last_verified'), '2026-12-02')
+                    # Ngày kiểm hợp lệ, không sớm hơn lần rà soát đầu 02/12/2026 (nguồn được kiểm lại thì ngày tăng).
+                    self.assertRegex(x.get('last_verified') or '', r'^\d{4}-\d{2}-\d{2}$')
+                    self.assertGreaterEqual(x['last_verified'], '2026-12-02')
                 for v in x.values():
                     walk(v)
             elif isinstance(x, list):

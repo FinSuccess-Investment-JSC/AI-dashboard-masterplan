@@ -253,7 +253,7 @@ if(feLines('chVlccMeg',[['vlcc_avail_meg','VLCC sẵn sàng Vịnh Ba Tư 30 ng�
 // Đồng hồ lợi nhuận theo mã — bước 1: chỉ mã có TC đang ký trên trang gốc
 if(document.getElementById('tbl-profit-gauge')){
  const af=feL('tc1y_aframax')?.value;
- const rows=[['PVP','Aframax Apollo (1 tàu)','TC tái ký 70.000 USD/ngày (5/2026)',70,af,'—'],['PVT','Aframax (đội tàu quốc tế)','TC Aframax ~55.000 (ACBS 8/2026)',55,af,'—'],['PVT · VTO · VIP','MR','TC MR ~27.000 (ACBS 8/2026)',27,null,'—'],['HAH','12/20 tàu cho thuê 1.700–2.500 TEU','HARPEX 23/10: 2.500 TEU 46.000; 1.700 TEU 35.000 (thị trường)',null,null,'—']];
+ const rows=[['PVP','Aframax Apollo (1 tàu)','TC tái ký 70.000 USD/ngày (5/2026)',70,af,'—'],['PVT','Aframax (đội tàu quốc tế)','TC Aframax ~55.000 (ACBS 8/2026)',55,af,'—'],['PVT · VTO · VIP','MR','TC MR ~27.000 (ACBS 8/2026)',27,null,'—'],['HAH','12/20 tàu cho thuê 1.700–2.500 TEU','HARPEX 11/12: 2.500 TEU 47.000; 1.700 TEU 36.000 (thị trường)',null,null,'—']];
  fillTable('tbl-profit-gauge',['Mã','Tàu','TC đang ký / thị trường (nguồn)','TC ký (nghìn USD/ngày)','TCE 1 năm cùng cỡ (Fearnleys, nghìn)','Chênh thị trường − đang ký','Tháng đáo hạn'],rows.map(([m,t,n,tc,mk,exp])=>[m,t,n,tc==null?'—':nf(tc,0),mk==null?'— (Fearnleys không có TC 1 năm MR)':nf(mk,0),tc!=null&&mk!=null?signed(mk-tc,0)+' ('+signed((mk/tc-1)*100,0)+'%)':'—',exp]));
 }
 // Cung tàu theo phân khúc (số đã có trong evidence: Clarksons H1/2026, BIMCO)
@@ -268,7 +268,7 @@ const FB=B.fbx||{},fbD=Object.keys(FB.days||{}).sort(),fbv=fbD.length?FB.days[fb
 if(fbD.length&&document.getElementById('chFbx')){
  const L=[['FBX01','→ Bờ Tây Bắc Mỹ'],['FBX03','→ Bờ Đông Bắc Mỹ'],['FBX11','→ Bắc Âu'],['FBX13','→ Địa Trung Hải'],['FBX','FBX tổng hợp']].filter(([k])=>fbv[k]);
  hbarCompare('chFbx',{items:L.map(([k,l])=>({label:l,value:fbv[k],color:k==='FBX'?C.navy:C.teal})),unit:'USD/FEU',digits:0,labelW:150,ariaLabel:'FBX theo tuyến'});
- sourceLine('chFbx',[['Freightos Baltic Index',FB.url],['HARPEX','https://www.harperpetersen.com/harpex']],short(fbD.at(-1)),'Cước giao ngay container 40 feet (Freightos FBX, ngày đọc). HARPEX (giá thuê tàu) 23/10/2026 2.525 điểm — ở bảng Key players. HAH chạy nội Á, không có trong FBX: đọc gián tiếp.',false);
+ sourceLine('chFbx',[['Freightos Baltic Index',FB.url],['HARPEX','https://www.harperpetersen.com/harpex']],short(fbD.at(-1)),'Cước giao ngay container 40 feet (Freightos FBX, ngày đọc). HARPEX (giá thuê tàu) 11/12/2026 2.589 điểm — ở bảng Key players. HAH chạy nội Á, không có trong FBX: đọc gián tiếp.',false);
  insight('chFbx','FBX tổng hợp '+nf(fbv.FBX,0)+' USD/FEU; HAH ăn chủ yếu giá thuê tàu (HARPEX, 12/20 tàu cho thuê) hơn là cước tuyến dài. Cước tuyến dài giảm thường dẫn giá thuê tàu giảm 1–2 quý sau.');
 }
 function ctBarS(id,model){const host=document.getElementById(id);if(!host)return;if(window.ChartTypes)return ChartTypes.mount(host,{...model,native:'bar'},()=>{host.innerHTML=ChartTypes.render(model,'bar')});barLineChart(id,{...model,height:260})}

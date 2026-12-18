@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11",
+ "updated_at": "2026-12-18",
  "articles": [
   {
    "id": "a1",
@@ -231,6 +231,41 @@
    "title": "Giá tăng bù lượng giảm, xuất khẩu cao su chuyển dịch thị trường",
    "url": "https://vneconomy.vn/gia-tang-bu-luong-giam-xuat-khau-cao-su-chuyen-dich-thi-truong.htm",
    "published_at": "2026-11-26"
+  },
+  {
+   "id": "a34",
+   "source_name": "Thời báo Tài chính Việt Nam",
+   "title": "Ngày 14/12: Giá cao su thế giới tăng giảm đan xen, trong nước bình ổn",
+   "url": "https://thoibaotaichinhvietnam.vn/ngay-14-12-gia-cao-su-the-gioi-tang-giam-dan-xen-trong-nuoc-binh-on-208457.html",
+   "published_at": "2026-12-14"
+  },
+  {
+   "id": "a35",
+   "source_name": "Cao su Đồng Phú (DPR) – báo cáo SXKD",
+   "title": "Báo cáo ước thực hiện 11 tháng năm 2026",
+   "url": "https://doruco.com.vn/tin-tuc/bao-cao-uoc-thuc-hien-11-thang-nam-2026/",
+   "published_at": "2026-12-08"
+  },
+  {
+   "id": "a36",
+   "source_name": "Bộ Công nghiệp và Thông tin hóa Trung Quốc (MIIT), số liệu CAAM",
+   "title": "2026年11月汽车工业经济运行情况",
+   "url": "https://www.miit.gov.cn/gxsj/tjfx/zbgy/qc/art/2026/art_cd92b17515fc4b64a96e7e830a92c299.html",
+   "published_at": "2026-12-10"
+  },
+  {
+   "id": "a37",
+   "source_name": "Cục Thống kê Malaysia (DOSM)",
+   "title": "Monthly Rubber Statistics, October 2026",
+   "url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-oct2026",
+   "published_at": "2026-12-10"
+  },
+  {
+   "id": "a38",
+   "source_name": "ANRPC",
+   "title": "ANRPC releases Monthly NR Statistical Report, October 2026",
+   "url": "https://www.anrpc.org/newsla/anrpc-releases-monthly-nr-statistical-report-october-2026",
+   "published_at": "2026-11-27"
   }
  ],
  "events": [
@@ -1409,14 +1444,152 @@
     "a33"
    ],
    "impact": "Biến số liên quan: tỷ trọng Trung Quốc trong xuất khẩu và giá xuất bình quân, đơn hàng sang Ấn Độ, Indonesia, Malaysia."
+  },
+  {
+   "id": "ev45",
+   "title": "Giữa tháng 12 giá cao su đi ngang ở vùng cao: SGX TSR20 259,70 cent Mỹ/kg, SHFE 19.905 NDT/tấn; giá mủ trong nước giữ nguyên",
+   "summary": "Phiên 14/12/2026: TSR20 SGX kỳ hạn 1/2027 259,70 cent Mỹ/kg (-0,92%); SHFE kỳ hạn 1/2027 19.905 NDT/tấn (-0,62%); RSS3 TOCOM kỳ hạn 1/2027 455,90 yên/kg (+1,10%); giá chào RSS3 Thái Lan (FOB) đi ngang 95,52 baht/kg. Trong nước Bình Long 540 đồng/TSC tại nhà máy, Bà Rịa và Phú Riềng 420 đồng/TSC.",
+   "new_information": "Giá sàn giữ quanh mức 9/12 (TSR20 258,40 cent) thay vì tăng tiếp; giá chào RSS3 Thái Lan 95,52 baht/kg cao hơn mức 93,16 ngày 20/11. Giá mủ trong nước tiếp tục đứng yên.",
+   "key_figures": [
+    "SGX TSR20 T1/2027: 259,70 cent Mỹ/kg (-0,92%)",
+    "SHFE T1/2027: 19.905 NDT/tấn (-0,62%)",
+    "RSS3 Thái Lan FOB: 95,52 baht/kg",
+    "Bình Long: 540 đồng/TSC"
+   ],
+   "companies": [
+    "GVR",
+    "PHR",
+    "DPR"
+   ],
+   "segments": [
+    "Giá thế giới",
+    "Giá trong nước"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "price"
+   ],
+   "importance": 1,
+   "event_date": "2026-12-14",
+   "article_ids": [
+    "a34"
+   ],
+   "impact": "Biến số liên quan: giá bán mủ quý 4/2026 và quý 1/2027 của các công ty cao su niêm yết."
+  },
+  {
+   "id": "ev46",
+   "title": "DPR tháng 11/2026: sản lượng 2.063 tấn, giá bán bình quân 69,44 triệu đồng/tấn; 11 tháng lãi trước thuế 462 tỷ đồng (97,8% kế hoạch năm)",
+   "summary": "Báo cáo SXKD tháng 11/2026 của Cao su Đồng Phú (ký 7/12/2026): sản lượng khai thác 1.642 tấn, thu mua 421 tấn; tiêu thụ 564,54 tấn; giá bán bình quân 69,44 triệu đồng/tấn (xuất khẩu 2.805 USD/tấn). Lũy kế 11 tháng: sản lượng 13.462,5 tấn (96,9% KH), tiêu thụ 13.134,57 tấn, giá bình quân 58,95 triệu đồng/tấn (+16,3% cùng kỳ), doanh thu 1.226,6 tỷ đồng, lợi nhuận trước thuế 462,1 tỷ đồng (+26,4%), trong đó lợi nhuận SXKD cao su 183,8 tỷ đồng.",
+   "new_information": "Giá bán bình quân tháng 11 lên 69,44 triệu đồng/tấn (tháng 10: 64,57); lượng tiêu thụ tháng giảm còn 564,54 tấn và tồn kho cuối kỳ tăng lên 2.431,57 tấn.",
+   "key_figures": [
+    "Giá bán T11: 69,44 triệu đồng/tấn",
+    "Sản lượng 11T: 13.462,5 tấn (96,9% KH)",
+    "LNTT 11T: 462,1 tỷ đồng (97,8% KH)",
+    "Tồn kho cuối T11: 2.431,57 tấn"
+   ],
+   "companies": [
+    "DPR"
+   ],
+   "segments": [
+    "Doanh nghiệp"
+   ],
+   "category": "companies",
+   "topic_ids": [
+    "companies"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-07",
+   "article_ids": [
+    "a35"
+   ],
+   "impact": "Biến số liên quan: giá bán và lượng tồn kho chuyển sang tháng 12 của DPR; mức hoàn thành kế hoạch lợi nhuận năm."
+  },
+  {
+   "id": "ev47",
+   "title": "Trung Quốc tháng 11/2026: doanh số xe thương mại 37,2 vạn chiếc (-5,1%), tổng ô tô 309 vạn (-9,9%)",
+   "summary": "MIIT (số liệu CAAM, đăng 10/12/2026): tháng 11 ô tô sản xuất 317,2 vạn, tiêu thụ 309 vạn chiếc (-10,2%, -9,9%); xe du lịch tiêu thụ 271,9 vạn (-10,5%); xe thương mại sản xuất 38,7 vạn, tiêu thụ 37,2 vạn (-0,3%, -5,1%). 11 tháng: xe thương mại tiêu thụ 403,5 vạn (+4,2%); xuất khẩu ô tô 103,2 vạn trong tháng (+41,8%).",
+   "new_information": "Tháng thứ hai liên tiếp doanh số xe thương mại giảm so cùng kỳ (tháng 10: -1,8%); lũy kế tăng trưởng thu hẹp từ +5,3% (10T) xuống +4,2%.",
+   "key_figures": [
+    "Xe thương mại T11: 37,2 vạn (-5,1%)",
+    "Xe thương mại 11T: 403,5 vạn (+4,2%)",
+    "Tổng ô tô T11: 309 vạn (-9,9%)",
+    "Xuất khẩu ô tô T11: 103,2 vạn (+41,8%)"
+   ],
+   "companies": [],
+   "segments": [
+    "Trung Quốc",
+    "Ô tô, lốp"
+   ],
+   "category": "demand",
+   "topic_ids": [
+    "demand"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-10",
+   "article_ids": [
+    "a36"
+   ],
+   "impact": "Biến số liên quan: nhu cầu lốp xe tải, xe buýt (dùng nhiều cao su tự nhiên) và nhập khẩu cao su của Trung Quốc."
+  },
+  {
+   "id": "ev48",
+   "title": "Malaysia tháng 10/2026: sản lượng cao su 22.376 tấn (-24,6% cùng kỳ), tồn kho giảm 17,3% còn 117.918 tấn",
+   "summary": "DOSM (10/12/2026): sản lượng cao su tự nhiên tháng 10 giảm 29,3% so tháng 9 (31.657 tấn) và 24,6% so cùng kỳ (29.673 tấn); tồn kho cuối tháng 117.918 tấn (tháng 9: 142.521); xuất khẩu 33.870 tấn (+15,1% so tháng 9), Trung Quốc chiếm 38,3%. Giá latex cô đặc bình quân 7,80 RM/kg (+14,6%).",
+   "new_information": "Sản lượng giảm mạnh và tồn kho rút 24.603 tấn trong một tháng, cùng chiều nguồn cung thắt ở Đông Nam Á.",
+   "key_figures": [
+    "Sản lượng T10: 22.376 tấn (-24,6% cùng kỳ)",
+    "Tồn kho cuối T10: 117.918 tấn (-17,3%)",
+    "Xuất khẩu T10: 33.870 tấn (+15,1%)"
+   ],
+   "companies": [],
+   "segments": [
+    "Nguồn cung",
+    "Malaysia"
+   ],
+   "category": "supply",
+   "topic_ids": [
+    "supply"
+   ],
+   "importance": 1,
+   "event_date": "2026-12-10",
+   "article_ids": [
+    "a37"
+   ],
+   "impact": "Biến số liên quan: nguồn cung khu vực và giá TSR20/SMR20."
+  },
+  {
+   "id": "ev49",
+   "title": "ANRPC hạ dự báo sản lượng 2026 tăng còn 0,1% (15,042 triệu tấn), nhu cầu 15,356 triệu tấn",
+   "summary": "Báo cáo tháng 10/2026 của ANRPC (27/11/2026): sản lượng cao su tự nhiên thế giới 2026 dự báo 15,042 triệu tấn (+0,1%) so 15,029 triệu tấn năm 2025 (sau điều chỉnh số Indonesia 2025 và Trung Quốc 2026); tiêu thụ dự báo 15,356 triệu tấn (+0,4%). Sản lượng riêng tháng 10 ước 1,455 triệu tấn. SMR-20 bình quân 2,60 USD/kg (+4,10%), STR-20 2,64 USD/kg (+4,45%).",
+   "new_information": "So bản tháng 9 (sản lượng 15,039 triệu tấn, +0,6% trên nền 14,953), năm 2025 được nâng lên 15,029 triệu tấn nên tăng trưởng 2026 còn 0,1%; chênh lệch cầu – cung dự báo khoảng 314 nghìn tấn.",
+   "key_figures": [
+    "Sản lượng 2026: 15,042 triệu tấn (+0,1%)",
+    "Tiêu thụ 2026: 15,356 triệu tấn (+0,4%)",
+    "Sản lượng T10/2026: 1,455 triệu tấn"
+   ],
+   "companies": [],
+   "segments": [
+    "Nguồn cung",
+    "Thế giới"
+   ],
+   "category": "supply",
+   "topic_ids": [
+    "supply"
+   ],
+   "importance": 2,
+   "event_date": "2026-11-27",
+   "article_ids": [
+    "a38"
+   ],
+   "impact": "Biến số liên quan: cân đối cung – cầu toàn cầu và mặt bằng giá 2027."
   }
  ],
  "topics": [
   {
    "id": "price",
    "title": "Giá cao su thế giới",
-   "background": "SGX TSR20 lập đỉnh 13 năm cuối tháng 9/2026 (2.548 USD/tấn kỳ hạn tháng 11 ngày 30/9) và lên 270,80 cent Mỹ/kg ngày 12/10. Đầu tháng 11 giá giảm về 237,30 cent Mỹ/kg, phục hồi lên 251,50 giữa tháng rồi còn 241,30 ngày 20/11 cùng chiều giá dầu. Giá chào RSS3 Thái Lan giảm từ 97,59 (12/10) xuống 93,16 baht/kg (20/11); giá mủ thu mua trong nước đứng yên giữa tháng 11 (Bình Long 540 đồng/TSC). Đầu tháng 12 giá hồi mạnh: TSR20 SGX 247,60 cent (3/12), 252,30 (7/12) và 258,40 cent Mỹ/kg (9/12, +5,13% trong phiên); SHFE 19.920 NDT/tấn; giá mủ trong nước vẫn đứng yên (Bình Long 540 đồng/TSC).",
-   "next_check": "Theo dõi: SGX TSR20 quanh 250–260 cent Mỹ/kg và mốc đỉnh 270,80 (12/10), giá dầu và butadiene SHFE (16.205 NDT/tấn ngày 9/12), giá chào RSS3 Thái Lan, thời điểm giá mủ trong nước điều chỉnh. Cập nhật 11/12/2026.",
+   "background": "SGX TSR20 lập đỉnh 13 năm cuối tháng 9/2026 (2.548 USD/tấn kỳ hạn tháng 11 ngày 30/9) và lên 270,80 cent Mỹ/kg ngày 12/10. Đầu tháng 11 giá giảm về 237,30 cent Mỹ/kg, phục hồi lên 251,50 giữa tháng rồi còn 241,30 ngày 20/11 cùng chiều giá dầu. Giá chào RSS3 Thái Lan giảm từ 97,59 (12/10) xuống 93,16 baht/kg (20/11); giá mủ thu mua trong nước đứng yên giữa tháng 11 (Bình Long 540 đồng/TSC). Đầu tháng 12 giá hồi mạnh: TSR20 SGX 247,60 cent (3/12), 252,30 (7/12) và 258,40 cent Mỹ/kg (9/12, +5,13% trong phiên); SHFE 19.920 NDT/tấn; giá mủ trong nước vẫn đứng yên (Bình Long 540 đồng/TSC). Giữa tháng 12 giá đi ngang ở vùng cao: TSR20 SGX 259,70 cent Mỹ/kg, SHFE 19.905 NDT/tấn, RSS3 Thái Lan 95,52 baht/kg (14/12); giá mủ trong nước vẫn giữ (Bình Long 540 đồng/TSC).",
+   "next_check": "Theo dõi: SGX TSR20 quanh 255–260 cent Mỹ/kg và mốc đỉnh 270,80 (12/10), giá dầu, giá chào RSS3 Thái Lan (95,52 baht/kg ngày 14/12), thời điểm giá mủ trong nước điều chỉnh. Cập nhật 18/12/2026.",
    "related_data": [
     "Bức tranh ngành › 01 Giá cao su",
     "?sub=price#mt2"
@@ -1425,8 +1598,8 @@
   {
    "id": "supply",
    "title": "Nguồn cung & thời tiết",
-   "background": "ANRPC dự báo cung cao su tự nhiên 2026 thiếu khoảng 213.000 tấn (bản tin 5/10/2026), tiêu thụ khoảng 15,6 triệu tấn; một bản dẫn khác nêu sản lượng 15,039 so với nhu cầu 15,356 triệu tấn. Xuất khẩu Thái Lan 8 tháng 2026 giảm 10% còn 1,62 triệu tấn. Tồn kho Thanh Đảo giảm 17.400 tấn trong tuần đến 18/9; WMO dự báo El Niño kéo dài đến tháng 2/2027.",
-   "next_check": "Theo dõi: báo cáo tháng ANRPC, mưa và mùa cạo cao điểm Thái Lan quý 4, tồn kho Thanh Đảo/SHFE, hạn hán đầu vụ 2027.",
+   "background": "ANRPC dự báo cung cao su tự nhiên 2026 thiếu khoảng 213.000 tấn (bản tin 5/10/2026), tiêu thụ khoảng 15,6 triệu tấn; một bản dẫn khác nêu sản lượng 15,039 so với nhu cầu 15,356 triệu tấn. Xuất khẩu Thái Lan 8 tháng 2026 giảm 10% còn 1,62 triệu tấn. Tồn kho Thanh Đảo giảm 17.400 tấn trong tuần đến 18/9; WMO dự báo El Niño kéo dài đến tháng 2/2027. ANRPC (báo cáo tháng 10, 27/11/2026): sản lượng 2026 dự báo 15,042 triệu tấn (+0,1%), tiêu thụ 15,356 triệu tấn. Malaysia tháng 10: sản lượng 22.376 tấn (-24,6% cùng kỳ), tồn kho 117.918 tấn (-17,3% so tháng 9).",
+   "next_check": "Theo dõi: báo cáo tháng 11 ANRPC (cuối 12/2026), DOSM tháng 11 (13/1/2027), tồn kho SHFE (phiếu kho RU 38.720 tấn ngày 11/12), mưa và mùa cạo cao điểm Thái Lan quý 4. Cập nhật 18/12/2026.",
    "related_data": [
     "Bức tranh ngành › 04 Cung & tồn kho",
     "?sub=supply#mt2"
@@ -1445,8 +1618,8 @@
   {
    "id": "demand",
    "title": "Cầu Trung Quốc",
-   "background": "Trung Quốc nhập khẩu cao su tự nhiên và tổng hợp 9 tháng 2026 giảm 7,1% còn 5,683 triệu tấn. Doanh số xe du lịch nội địa tháng 10/2026 giảm 27,3% còn 1,65 triệu chiếc, xuất khẩu xe tăng 68,2% lên 932.000 chiếc. Lượng cao su Việt Nam xuất sang Trung Quốc tháng 8 giảm 41,2%, tháng 9 giảm 38,8% so cùng kỳ. CPCA: bán lẻ xe du lịch Trung Quốc tháng 11 đạt 1,717 triệu xe (-22,9% cùng kỳ, +4,2% so tháng 10), 11 tháng -22,4%; xuất khẩu xe +46,8% lên 882.000 chiếc.",
-   "next_check": "Theo dõi: nhập khẩu cao su Trung Quốc tháng 10–11, doanh số ô tô tháng 11, công suất nhà máy lốp, tồn kho Thanh Đảo. Thêm (11/12): nhập khẩu cao su tháng 11 của Trung Quốc (Hải quan, chưa tìm thấy số liệu).",
+   "background": "Trung Quốc nhập khẩu cao su tự nhiên và tổng hợp 9 tháng 2026 giảm 7,1% còn 5,683 triệu tấn. Doanh số xe du lịch nội địa tháng 10/2026 giảm 27,3% còn 1,65 triệu chiếc, xuất khẩu xe tăng 68,2% lên 932.000 chiếc. Lượng cao su Việt Nam xuất sang Trung Quốc tháng 8 giảm 41,2%, tháng 9 giảm 38,8% so cùng kỳ. CPCA: bán lẻ xe du lịch Trung Quốc tháng 11 đạt 1,717 triệu xe (-22,9% cùng kỳ, +4,2% so tháng 10), 11 tháng -22,4%; xuất khẩu xe +46,8% lên 882.000 chiếc. MIIT/CAAM tháng 11: xe thương mại tiêu thụ 37,2 vạn chiếc (-5,1%), 11 tháng 403,5 vạn (+4,2%); tổng ô tô 309 vạn (-9,9%).",
+   "next_check": "Theo dõi: nhập khẩu cao su tự nhiên và tổng hợp tháng 11 của Trung Quốc (Hải quan, chưa tìm thấy số liệu đến 18/12), sản lượng lốp tháng 11 (NBS), tồn kho Thanh Đảo, doanh số ô tô tháng 12.",
    "related_data": [
     "Bức tranh ngành › 03 Cầu Trung Quốc",
     "?sub=demand#mt2"
@@ -1455,7 +1628,7 @@
   {
    "id": "companies",
    "title": "Doanh nghiệp niêm yết: KQKD quý 3/2026",
-   "background": "GVR ước 9 tháng 2026 doanh thu 29.428 tỷ đồng (+28,9%), lãi trước thuế 6.818 tỷ (+9,6%), giá bán bình quân 53,7 triệu đồng/tấn. PHR 9 tháng lãi sau thuế hơn 882 tỷ (+91%); DPR quý 3 giá bán 63,2 triệu đồng/tấn, lãi khoảng 199 tỷ (+45%); TRC 9 tháng lãi 246 tỷ (+11%). Ở hạ nguồn, CSM 9 tháng lãi 15,9 tỷ đồng (-74%) do chi phí nguyên liệu tăng.",
+   "background": "GVR ước 9 tháng 2026 doanh thu 29.428 tỷ đồng (+28,9%), lãi trước thuế 6.818 tỷ (+9,6%), giá bán bình quân 53,7 triệu đồng/tấn. PHR 9 tháng lãi sau thuế hơn 882 tỷ (+91%); DPR quý 3 giá bán 63,2 triệu đồng/tấn, lãi khoảng 199 tỷ (+45%); TRC 9 tháng lãi 246 tỷ (+11%). Ở hạ nguồn, CSM 9 tháng lãi 15,9 tỷ đồng (-74%) do chi phí nguyên liệu tăng. DPR tháng 11: giá bán bình quân 69,44 triệu đồng/tấn, 11 tháng lãi trước thuế 462,1 tỷ đồng (97,8% kế hoạch năm), sản lượng 13.462,5 tấn (96,9%).",
    "next_check": "Theo dõi: KQKD quý 4 và cả năm 2026, giá bán mủ quý 4 (PHR dự kiến ~62 triệu đồng/tấn), cổ phiếu thưởng DPR, giới hạn sở hữu nước ngoài PHR.",
    "related_data": [
     "Bức tranh ngành › 05 Doanh nghiệp",

@@ -44,7 +44,7 @@ const TREE = {
     {k: 'all', t: 'Toàn ngành', d: 'Sức mua thực đang tăng bao nhiêu? Tổng mức bán lẻ, tăng trưởng so cùng kỳ, cơ cấu chi tiêu; CPI, khách quốc tế, tín dụng là lớp giải thích.', items: [
       {grp: 'Sức mua'},
       {q: 'Sức mua thực đang tăng bao nhiêu?', id: 'rf-q-real', meta: 'NSO, giá hiện hành, theo tháng', take: ['bl-10', 'bl-16']},
-      {q: 'Tiền chi tiêu đi vào đâu?', id: 'rf-q-mix', meta: 'cơ cấu cộng đúng về tổng 9T/2026', take: ['bl-13']},
+      {q: 'Tiền chi tiêu đi vào đâu?', id: 'rf-q-mix', meta: 'cơ cấu cộng đúng về tổng 11T/2026', take: ['bl-13']},
       {grp: 'Chỉ báo giải thích'},
       {q: 'Giá, khách quốc tế và tín dụng giải thích gì cho sức mua?', id: 'rf-q-drivers', meta: 'CPI % so cùng kỳ · khách quốc tế theo tháng · <b>tổng</b> tín dụng nền kinh tế (chưa tách tín dụng tiêu dùng)', take: ['bl-11', 'bl-33', 'bl-12'],
         fold: [['.fsv-heat', 'Bảng nhiệt: tăng trưởng so cùng kỳ của các chỉ báo theo tháng']]},

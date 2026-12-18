@@ -1388,9 +1388,15 @@
      "v": 27.2,
      "status": "actual",
      "src": 46
+    },
+    {
+     "p": "2026-10",
+     "v": 28,
+     "status": "estimate",
+     "src": 69
     }
    ],
-   "notes": "9/2025 = 'hơn 14 triệu' (cận dưới). 3/2026 nguồn báo chí không nêu cơ quan. Chưa có số cuối năm 2025 chính thức."
+   "notes": "9/2025 = 'hơn 14 triệu' (cận dưới). 3/2026 nguồn báo chí không nêu cơ quan. Chưa có số cuối năm 2025 chính thức. 10/2026 = '28 triệu' (số tròn, nêu tại họp báo thường kỳ tháng 10/2026 của Bộ KH&CN ngày 4/11/2026; kỳ ghi theo tháng họp báo)."
   },
   {
    "key": "subs_5g_viettel",
@@ -2800,6 +2806,13 @@
    "url": "https://baomoi.com/lap-11-591-tram-bts-5g-gan-bang-8-so-tram-4g-c52261382.epi",
    "published": "2025-05",
    "quote": "Lắp 11.591 trạm BTS 5G, gần bằng 8% số trạm 4G"
+  },
+  {
+   "id": 69,
+   "name": "Báo Pháp luật – Xuất khẩu phần cứng, điện tử đạt hơn 30,6 tỷ USD, tăng 108% (họp báo thường kỳ tháng 10/2026 Bộ KH&CN, 4/11/2026)",
+   "url": "https://baophapluat.vn/xuat-khau-phan-cung-dien-tu-dat-hon-30-6-ty-usd-tang-108.html",
+   "published": "2026-11-04",
+   "quote": "Đến nay, cả nước có 28 triệu thuê bao 5G."
   }
  ],
  "gaps": [
