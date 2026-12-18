@@ -228,8 +228,9 @@ sector-journal-summary:
       when: never
     - if: $CLAUDE_CODE_OAUTH_TOKEN == null || $CLAUDE_CODE_OAUTH_TOKEN == ""
       when: never
+    # Mọi lần push lên main (không lọc changes: pipeline bị hủy vì commit mới đẩy liền sau thì mục chờ vẫn được lượt sau bắt);
+    # không có mục needsSummary thì thoát sau vài giây.
     - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-      changes: ["*/journal.json"]
   variables:
     GIT_DEPTH: "50"
   script:
