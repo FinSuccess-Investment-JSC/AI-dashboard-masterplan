@@ -186,8 +186,7 @@
   "power.policy": {
    "lastAttempt": "2026-12-18T11:41:28+07:00",
    "lastSuccess": "2026-12-18T11:41:28+07:00",
-   "lastNote": "data/power-policy.json as_of 18/12/2026: thêm khung giá BESS 2026 (QĐ 2987/QĐ-BCT ngày 11/11/2026, trần 3.209,98 đ/kWh; Mekong ASEAN + Báo Đấu thầu) vào policies + price_frameworks + evidence; cập nhật pdp8-adjust-2 (Văn bản 10013/BCT-ĐL 24/11/2026 lấy ý kiến, 1647-CV/VPĐU 01/11 cho thủ tục rút gọn, vốn 2026–2030 134,9 tỷ USD; chưa phê duyệt); thêm dự thảo sửa TT 60/2025 về thực hiện giá bán điện ",
-   "quiet": 0
+   "lastNote": "data/power-policy.json as_of 18/12/2026: thêm khung giá BESS 2026 (QĐ 2987/QĐ-BCT ngày 11/11/2026, trần 3.209,98 đ/kWh; Mekong ASEAN + Báo Đấu thầu) vào policies + price_frameworks + evidence; cập nhật pdp8-adjust-2 (Văn bản 10013/BCT-ĐL 24/11/2026 lấy ý kiến, 1647-CV/VPĐU 01/11 cho thủ tục rút gọn, vốn 2026–2030 134,9 tỷ USD; chưa phê duyệt); thêm dự thảo sửa TT 60/2025 về thực hiện giá bán điện "
   },
   "power.capacity": {
    "lastAttempt": "2026-12-18T11:41:30+07:00",
@@ -403,8 +402,7 @@
   "seafood.trade": {
    "lastAttempt": "2026-12-18T11:41:46+07:00",
    "lastSuccess": "2026-12-18T11:41:46+07:00",
-   "lastNote": "VASEP 10T→11T/2026. chVasep: tôm 4,22→4,6 tỷ USD (+8,1%, VASEP 17/12), cá tra 2,0→2,2 tỷ (+10%, VASEP 15/12), cá ngừ 817→~902 triệu (+7%, VASEP 16/12); bảng: tổng 10,459→11,5 tỷ (+11,7%), T11 ước 1,1 tỷ (+13,2%) (TTXVN/SKĐS 08/12 dẫn VASEP). chMkt2: TQ 2,62→~2,9 tỷ (+28,6%), Mỹ 1,63→~1,8 (đi ngang), ASEAN 722→~805 triệu (+21,3%). Cá tra theo TT 11T: TQ 601, Mỹ 277, Brazil 190 triệu USD (khối 'Ba b",
-   "quiet": 0
+   "lastNote": "VASEP 10T→11T/2026. chVasep: tôm 4,22→4,6 tỷ USD (+8,1%, VASEP 17/12), cá tra 2,0→2,2 tỷ (+10%, VASEP 15/12), cá ngừ 817→~902 triệu (+7%, VASEP 16/12); bảng: tổng 10,459→11,5 tỷ (+11,7%), T11 ước 1,1 tỷ (+13,2%) (TTXVN/SKĐS 08/12 dẫn VASEP). chMkt2: TQ 2,62→~2,9 tỷ (+28,6%), Mỹ 1,63→~1,8 (đi ngang), ASEAN 722→~805 triệu (+21,3%). Cá tra theo TT 11T: TQ 601, Mỹ 277, Brazil 190 triệu USD (khối 'Ba b"
   },
   "seafood.hot-topics": {
    "lastAttempt": "2026-12-17T13:02:52+07:00",
@@ -462,8 +460,7 @@
   "shipping.policy": {
    "lastAttempt": "2026-12-18T11:41:39+07:00",
    "lastSuccess": "2026-12-18T11:41:39+07:00",
-   "lastNote": "Bộ luật Hàng hải và Đường thủy (sửa đổi) CHƯA thông qua: Nghị quyết Kỳ họp thứ 2 (thông qua 21/11/2026; LSVN 08/12) chốt xem xét, thông qua tại Kỳ họp thứ 3 (~5/2027); kỳ 2 thông qua 38 luật, không có Bộ luật này. IMO NZF: MEPC 85 (04/12/2026) hoãn lần 2, chỉ có dàn ý 3 trang, kỳ tuân thủ đầu 01/01/2030, phiên bất thường sớm nhất nối lại 15/10/2027 (Riviera 04/12, Marine Insight 08/12) → module 1.",
-   "quiet": 0
+   "lastNote": "Bộ luật Hàng hải và Đường thủy (sửa đổi) CHƯA thông qua: Nghị quyết Kỳ họp thứ 2 (thông qua 21/11/2026; LSVN 08/12) chốt xem xét, thông qua tại Kỳ họp thứ 3 (~5/2027); kỳ 2 thông qua 38 luật, không có Bộ luật này. IMO NZF: MEPC 85 (04/12/2026) hoãn lần 2, chỉ có dàn ý 3 trang, kỳ tuân thủ đầu 01/01/2030, phiên bất thường sớm nhất nối lại 15/10/2027 (Riviera 04/12, Marine Insight 08/12) → module 1."
   },
   "shipping.rates": {
    "lastAttempt": "2026-12-18T11:41:39+07:00",
@@ -509,14 +506,12 @@
   "construction.disbursement": {
    "lastAttempt": "2026-12-18T11:41:57+07:00",
    "lastSuccess": "2026-12-18T11:41:57+07:00",
-   "lastNote": "Giải ngân ĐTC 11T/2026 (đến 30/11): 809.386,1 tỷ = 83,5% KH TTg giao 968.789,4 tỷ (BC 973/BC-BTC 01/12/2026; +22,9 điểm %, +256.135,7 tỷ so cùng kỳ; cùng kỳ 553.250 tỷ/60,6%). Thêm mốc 03/12 823.016,8 tỷ (85%) và 10/12 841.959,5 tỷ (86,9%, TBTCVN 17/12). Cập nhật bảng + chart chPubPlan (9T→11T, KH 1.022,6→968,8), WEEK, insight xd-42/xd-43, đoạn xd-02, scope ô bản tin dùng mẫu số 968.789,4. xd-32: ",
-   "quiet": 0
+   "lastNote": "Giải ngân ĐTC 11T/2026 (đến 30/11): 809.386,1 tỷ = 83,5% KH TTg giao 968.789,4 tỷ (BC 973/BC-BTC 01/12/2026; +22,9 điểm %, +256.135,7 tỷ so cùng kỳ; cùng kỳ 553.250 tỷ/60,6%). Thêm mốc 03/12 823.016,8 tỷ (85%) và 10/12 841.959,5 tỷ (86,9%, TBTCVN 17/12). Cập nhật bảng + chart chPubPlan (9T→11T, KH 1.022,6→968,8), WEEK, insight xd-42/xd-43, đoạn xd-02, scope ô bản tin dùng mẫu số 968.789,4. xd-32: "
   },
   "construction.policy": {
    "lastAttempt": "2026-12-18T11:41:58+07:00",
    "lastSuccess": "2026-12-18T11:41:58+07:00",
-   "lastNote": "Luật Đấu thầu 60/2026/QH16: QH thông qua 21/11/2026, công bố 11/12/2026, hiệu lực 01/03/2027 thay Luật 22/2023 (mở rộng chỉ định thầu, thêm đàm phán cạnh tranh) — thêm vào module 2.2 (gantt, legal, nguồn Báo Đấu thầu), as_of 18/12/2026; build_construction_policy.py OK. Không thấy văn bản CBPG thép/clinker mới (chưa rà sâu trav.gov.vn).",
-   "quiet": 0
+   "lastNote": "Luật Đấu thầu 60/2026/QH16: QH thông qua 21/11/2026, công bố 11/12/2026, hiệu lực 01/03/2027 thay Luật 22/2023 (mở rộng chỉ định thầu, thêm đàm phán cạnh tranh) — thêm vào module 2.2 (gantt, legal, nguồn Báo Đấu thầu), as_of 18/12/2026; build_construction_policy.py OK. Không thấy văn bản CBPG thép/clinker mới (chưa rà sâu trav.gov.vn)."
   },
   "construction.prices": {
    "lastAttempt": "2026-12-15T13:02:55+07:00",
@@ -613,14 +608,12 @@
   "retail.market": {
    "lastAttempt": "2026-12-18T11:41:59+07:00",
    "lastSuccess": "2026-12-18T11:41:59+07:00",
-   "lastNote": "bl-13 cơ cấu tổng mức bán lẻ 9T→11T/2026: tổng 7.343,0 nghìn tỷ (+13,9%; loại trừ giá +8,4%), hàng hóa 5.522,6 (+13,2%), lưu trú-ăn uống 938 (+17,3%), dịch vụ khác 785,3 (+14,2%), lữ hành 97,1 (+18,5%) — NSO báo cáo T11 (nso.gov.vn), VietnamPlus 06/12, Thương hiệu & Công luận 06/12. bl-14 số cửa hàng: BHX 3.904→4.626, ĐMX 1.998→2.000, TGDĐ 919→921, An Khang 438→457, EraBlue 337→404, TopZone 86 (30",
-   "quiet": 0
+   "lastNote": "bl-13 cơ cấu tổng mức bán lẻ 9T→11T/2026: tổng 7.343,0 nghìn tỷ (+13,9%; loại trừ giá +8,4%), hàng hóa 5.522,6 (+13,2%), lưu trú-ăn uống 938 (+17,3%), dịch vụ khác 785,3 (+14,2%), lữ hành 97,1 (+18,5%) — NSO báo cáo T11 (nso.gov.vn), VietnamPlus 06/12, Thương hiệu & Công luận 06/12. bl-14 số cửa hàng: BHX 3.904→4.626, ĐMX 1.998→2.000, TGDĐ 919→921, An Khang 438→457, EraBlue 337→404, TopZone 86 (30"
   },
   "retail.policy": {
    "lastAttempt": "2026-12-18T11:41:59+07:00",
    "lastSuccess": "2026-12-18T11:41:59+07:00",
-   "lastNote": "Đã có đủ NĐ 68/2026, 141/2026, 254/2026 (HĐĐT), NQ 43/2026, NĐ 390/2026, NĐ 399/2026. Không tìm thấy nghị quyết gia hạn giảm 2% VAT sang 2027 (mốc hết hạn 31/12/2026 giữ nguyên) hay văn bản thuế hộ kinh doanh/hóa đơn mới tháng 12. test_retail_policy OK.",
-   "quiet": 1
+   "lastNote": "Đã có đủ NĐ 68/2026, 141/2026, 254/2026 (HĐĐT), NQ 43/2026, NĐ 390/2026, NĐ 399/2026. Không tìm thấy nghị quyết gia hạn giảm 2% VAT sang 2027 (mốc hết hạn 31/12/2026 giữ nguyên) hay văn bản thuế hộ kinh doanh/hóa đơn mới tháng 12. test_retail_policy OK."
   },
   "retail.companies": {
    "lastAttempt": "2026-10-11T17:03:33+07:00",
@@ -659,14 +652,12 @@
   "pharma.market": {
    "lastAttempt": "2026-12-18T11:42:00+07:00",
    "lastSuccess": "2026-12-18T11:42:00+07:00",
-   "lastNote": "duoc-05: BHYT 9T (>133.300 tỷ, 148 triệu lượt) → 11T/2026 ≈166.814 tỷ (≈100% cả năm 2025), ≈187 triệu lượt (+5,27%); dòng Đọc nhanh cập nhật. duoc-13: thêm mốc Cục QLD 2025 = 8 tỷ USD, 2026 ước 8,8 tỷ USD (≈231.000 tỷ đồng) (Đại Đoàn Kết 07/12/2026), chart chMarket + bảng + lưu ý. duoc-20 Long Châu: không có kỳ mới sau 9T (2.741 nhà thuốc đã có trong tin) → giữ. Thêm 6 dòng evidence.",
-   "quiet": 0
+   "lastNote": "duoc-05: BHYT 9T (>133.300 tỷ, 148 triệu lượt) → 11T/2026 ≈166.814 tỷ (≈100% cả năm 2025), ≈187 triệu lượt (+5,27%); dòng Đọc nhanh cập nhật. duoc-13: thêm mốc Cục QLD 2025 = 8 tỷ USD, 2026 ước 8,8 tỷ USD (≈231.000 tỷ đồng) (Đại Đoàn Kết 07/12/2026), chart chMarket + bảng + lưu ý. duoc-20 Long Châu: không có kỳ mới sau 9T (2.741 nhà thuốc đã có trong tin) → giữ. Thêm 6 dòng evidence."
   },
   "pharma.policy": {
    "lastAttempt": "2026-12-18T11:42:00+07:00",
    "lastSuccess": "2026-12-18T11:42:00+07:00",
-   "lastNote": "Module 3.1 (Chi quỹ BHYT): thêm cột 11T/2026 = 166.814 tỷ (evidence bhyt-11t2026), sửa insight. Module 1.1: thêm dòng 'Sửa đổi 2026' (luật sửa 6 luật thông qua 21/11/2026, hiệu lực 01/03/2027; thông tư phương pháp giá bán buôn trình trước 10/01/2027) + 2 nguồn VietTimes. as_of 2026-12-18; build_pharma_policy.py OK; tests/test_pharma_policy.py pass.",
-   "quiet": 0
+   "lastNote": "Module 3.1 (Chi quỹ BHYT): thêm cột 11T/2026 = 166.814 tỷ (evidence bhyt-11t2026), sửa insight. Module 1.1: thêm dòng 'Sửa đổi 2026' (luật sửa 6 luật thông qua 21/11/2026, hiệu lực 01/03/2027; thông tư phương pháp giá bán buôn trình trước 10/01/2027) + 2 nguồn VietTimes. as_of 2026-12-18; build_pharma_policy.py OK; tests/test_pharma_policy.py pass."
   },
   "pharma.companies": {
    "lastAttempt": "2026-10-12T14:05:25+07:00",
@@ -730,8 +721,7 @@
   "steel.policy": {
    "lastAttempt": "2026-12-18T13:06:20+07:00",
    "lastSuccess": "2026-12-18T13:06:20+07:00",
-   "lastNote": "Module 3.1 (th-cs-08): thêm điểm 11T/2026 vốn đầu tư thực hiện từ NSNN 913,7 nghìn tỷ (+20,1%, 77,4% KH; T11 129,3 nghìn tỷ +21,3%) từ báo cáo NSO đăng 03/12/2026; as_of 18/12. Vụ Anh AD0098 đã có sẵn ở module 2.4. Tín hiệu watcher (giải ngân đầu tư công giữa tháng 12 ~87%) là số Bộ Tài chính khác định nghĩa, không đưa vào chart.",
-   "quiet": 0
+   "lastNote": "Module 3.1 (th-cs-08): thêm điểm 11T/2026 vốn đầu tư thực hiện từ NSNN 913,7 nghìn tỷ (+20,1%, 77,4% KH; T11 129,3 nghìn tỷ +21,3%) từ báo cáo NSO đăng 03/12/2026; as_of 18/12. Vụ Anh AD0098 đã có sẵn ở module 2.4. Tín hiệu watcher (giải ngân đầu tư công giữa tháng 12 ~87%) là số Bộ Tài chính khác định nghĩa, không đưa vào chart."
   },
   "steel.public.monthly": {},
   "steel.public.weekly": {},
@@ -901,26 +891,22 @@
   "dairy.policy": {
    "lastAttempt": "2026-12-18T11:41:54+07:00",
    "lastSuccess": "2026-12-18T11:41:54+07:00",
-   "lastNote": "TTĐB nước giải khát có đường 8% từ 01/01/2027 đã có; VAT giảm 2% hết 31/12/2026, chưa thấy gia hạn.",
-   "quiet": 1
+   "lastNote": "TTĐB nước giải khát có đường 8% từ 01/01/2027 đã có; VAT giảm 2% hết 31/12/2026, chưa thấy gia hạn."
   },
   "beer.policy": {
    "lastAttempt": "2026-12-18T11:41:53+07:00",
    "lastSuccess": "2026-12-18T11:41:53+07:00",
-   "lastNote": "Lộ trình TTĐB bia 70% từ 01/01/2027 (Luật 66/2025) đã có; VAT giảm 2% theo NQ 204/2025 hết 31/12/2026, chưa thấy văn bản gia hạn (WebSearch 18/12).",
-   "quiet": 1
+   "lastNote": "Lộ trình TTĐB bia 70% từ 01/01/2027 (Luật 66/2025) đã có; VAT giảm 2% theo NQ 204/2025 hết 31/12/2026, chưa thấy văn bản gia hạn (WebSearch 18/12)."
   },
   "auto.market": {
    "lastAttempt": "2026-12-18T11:41:53+07:00",
    "lastSuccess": "2026-12-18T11:41:53+07:00",
-   "lastNote": "Phần VAMA của mục này nằm trong data/auto-sales.js (xem auto.sales: VAMA T11/2026 26.601 xe). Khối Ban-le (chRetailMix/chStores, MWG/FRT/PNJ) không thuộc trang Ô tô; không sửa.",
-   "quiet": 0
+   "lastNote": "Phần VAMA của mục này nằm trong data/auto-sales.js (xem auto.sales: VAMA T11/2026 26.601 xe). Khối Ban-le (chRetailMix/chStores, MWG/FRT/PNJ) không thuộc trang Ô tô; không sửa."
   },
   "auto.policy": {
    "lastAttempt": "2026-12-18T11:41:53+07:00",
    "lastSuccess": "2026-12-18T11:41:53+07:00",
-   "lastNote": "Timeline oto-52: không có văn bản mới. NĐ 202/2026 (LPTB 0% xe điện 01/03/2027–31/12/2030) đã có; không tìm thấy nghị quyết gia hạn giảm 2% VAT sang 2027 (NQ 204/2025 hết hạn 31/12/2026).",
-   "quiet": 1
+   "lastNote": "Timeline oto-52: không có văn bản mới. NĐ 202/2026 (LPTB 0% xe điện 01/03/2027–31/12/2030) đã có; không tìm thấy nghị quyết gia hạn giảm 2% VAT sang 2027 (NQ 204/2025 hết hạn 31/12/2026)."
   },
   "livestock.public.monthly": {},
   "livestock.public.weekly": {},
@@ -1483,9 +1469,7 @@
     "33e50988bd17d016",
     "df2b3f82f383a523"
    ],
-   "lastNew": "2026-12-04T10:34:53+07:00",
-   "lastError": "URLError: <urlopen error [Errno -5] No address associated with hostname>",
-   "alertedOn": "2026-12-18"
+   "lastNew": "2026-12-04T10:34:53+07:00"
   },
   "cafef.bctc.plx": {
    "seen": [
@@ -2350,7 +2334,7 @@
    ],
    "lastNew": "2026-12-01T23:46:55+07:00",
    "lastError": "HTTP 200",
-   "alertedOn": "2026-12-18"
+   "alertedOn": "2026-12-19"
   },
   "moit.notices": {
    "seen": [
@@ -2746,10 +2730,12 @@
   "fr.vn-seafood": {
    "seen": [],
    "lastError": "không thấy mục nào trên trang",
-   "alertedOn": "2026-12-18"
+   "alertedOn": "2026-12-19"
   },
   "news.vasep": {
    "seen": [
+    "a3705a8c6f1556cf",
+    "ea934fc55a45a257",
     "8634a6752dbcb179",
     "9e3b1ad8565bb416",
     "12fbd32bb4cc5a74",
@@ -2853,10 +2839,11 @@
     "9e6a12a13c89bf7a",
     "d2d32128058c8df1"
    ],
-   "lastNew": "2026-12-18T07:43:04+07:00"
+   "lastNew": "2026-12-19T07:43:03+07:00"
   },
   "news.shipping-policy": {
    "seen": [
+    "b8c08bbd32e4dc3d",
     "b8220413f43d020b",
     "3fcc33190c01742c",
     "bbaa067cbdd9d771",
@@ -2969,10 +2956,32 @@
     "e09ce7e2766b145a",
     "489f66b7b29e12c2"
    ],
-   "lastNew": "2026-12-17T07:43:02+07:00"
+   "lastNew": "2026-12-19T07:43:03+07:00"
   },
   "news.public-investment": {
    "seen": [
+    "2cdb36b5cf622edb",
+    "f51a22f7d2f97276",
+    "addee67d7791bb66",
+    "7c8fd9e0c5318aba",
+    "7c62fe95e254d153",
+    "9cd7769142b6b389",
+    "e3aed86c2734aeaf",
+    "6791b7235d10dca6",
+    "2ec1b372f6141bf4",
+    "2069a50e922f4cf3",
+    "f2f98d49578d28ba",
+    "7249f4b914e5932c",
+    "2be7d2496f678c1d",
+    "1605c60cd52dea77",
+    "9a44cb69e3167b06",
+    "bd1d5d18acef4cbb",
+    "5b9bcf119b315e44",
+    "a23939cca0e5ed32",
+    "d68733aa1c507fe5",
+    "bd99e42ed4dca4a6",
+    "56efa2df4712c909",
+    "6f8ccd52a93c2493",
     "4937a7d81e8f86c2",
     "d832a56d187ef3c6",
     "46f1accce816a2dd",
@@ -4577,7 +4586,7 @@
     "a9dc3ce7573cfb4b",
     "c136a535a0237e84"
    ],
-   "lastNew": "2026-12-18T07:43:04+07:00"
+   "lastNew": "2026-12-19T07:43:03+07:00"
   },
   "news.insurance": {
    "seen": [
@@ -4687,6 +4696,10 @@
   },
   "news.retail": {
    "seen": [
+    "06d42897a016ecac",
+    "3445787ba6eaf6b7",
+    "0a742d832ed40f6c",
+    "761a50fe5394ff20",
     "7f4240cf7c2cdb9b",
     "a8e5efbff86ba026",
     "8e35478318ed5841",
@@ -5234,7 +5247,7 @@
     "655044340c760fdb",
     "fb4c59f0162643ab"
    ],
-   "lastNew": "2026-12-18T07:43:04+07:00"
+   "lastNew": "2026-12-19T07:43:03+07:00"
   },
   "moit.power-prices": {
    "seen": [
@@ -5247,6 +5260,8 @@
   },
   "news.power-prices": {
    "seen": [
+    "724c546e54aa8b27",
+    "932a10f88e11c097",
     "6c443239aea2f467",
     "1765df4ed407e4e3",
     "73778d752e5c4a5f",
@@ -5766,10 +5781,24 @@
     "41ddc1b9143721a2",
     "665b9d09899dadc1"
    ],
-   "lastNew": "2026-12-18T07:43:04+07:00"
+   "lastNew": "2026-12-19T07:43:03+07:00"
   },
   "news.pharma": {
    "seen": [
+    "4936c1fa2c37bd1d",
+    "8accbb84e693d593",
+    "962e3d664cc2e478",
+    "716f7cac60d9b0bb",
+    "794bae8966da8bd0",
+    "a44990fcc0ab4b2d",
+    "cd0a9d956de438c7",
+    "209fd7d41f0f217d",
+    "c20fe688a59485d4",
+    "ba68f08a70a89357",
+    "f4b3bb1f7bcad107",
+    "ddc25b3a39aea991",
+    "efc4f398a68a5fb1",
+    "da276cae72545f0b",
     "e64933e958ae0aa3",
     "cb18454bd16dcc68",
     "da1ebf1ad16f9055",
@@ -6339,28 +6368,811 @@
     "dafce1840a27baa8",
     "a3f2552974bf4f5f"
    ],
-   "lastNew": "2026-12-18T07:43:04+07:00"
+   "lastNew": "2026-12-19T07:43:03+07:00"
   }
  },
  "queue": [
   {
-   "id": "shipping.wi.fearnleys",
-   "tier": "B",
-   "title": "Wi: Fearnleys TC 1 năm, giá tàu cũ/đóng mới, VLCC MEG",
-   "since": "2026-11-05T14:20:04+07:00",
+   "id": "power.policy",
+   "tier": "C",
+   "title": "Tab Policy Điện: cẩm nang cơ chế (quy hoạch, giá điện, thị trường, thuế, môi trường) và tra cứu văn bản",
+   "since": "2026-12-19T07:43:03+07:00",
    "reasons": [
-    "lần đầu: rà soát số đang hiển thị",
-    "lịch 02/11 07:00",
-    "lịch 07/12 07:00",
-    "lịch 09/11 07:00",
-    "lịch 14/12 07:00",
-    "lịch 16/11 07:00",
-    "lịch 30/11 07:00"
+    "watcher báo có công bố mới"
+   ],
+   "signals": [
+    {
+     "watcher": "news.power-prices",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Từ 10/5/2025: Tăng 4,8% giá bán lẻ điện sinh hoạt - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMioAFBVV95cUxOX1RZbmNJVDRvRUpsYmliam1wTzRIbENGckI4em82TkdHeVNSSFJVV1dma0I3OHN6djVHMG1PU2lKWWRPTy1MY0VtOTAyMEFwQUxjeWRNcHpaaUk0WnNJZ2s3YjhTcWlXekZuM1dVekRUOGxDSllrMzc4RjVoZF96Y2xlNTI4QzJQZjVIaHlwVGhzOW5HNHh6UUZtV214Z2k4?oc=5"
+    },
+    {
+     "watcher": "news.power-prices",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Bảo đảm cung ứng điện và điều chỉnh Quy hoạch điện VIII - baochinhphu.vn — https://news.google.com/rss/articles/CBMingFBVV95cUxPNWxaYVBURGp0dkRZckNFVlZDNkpqQTBWTDRSQUFPelZFQ1RZSGhFWXU0N1A0d0g3NHdVb19WMWVnN25qTndfRXo1MmJFQkxTRHVTU0RKNDBzWjMzU0tTczEtRUl6cVkwRGNWeGVUWDM1TVI1aG9yOE1vNFFqYkJLSlpuNWlWUnM4djRMQW8tek9ieTRSUEFtekpSVlBQUQ?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "port.throughput",
+   "tier": "C",
+   "title": "Hàng hóa, container qua cảng toàn quốc, Hải Phòng, Cái Mép; sản lượng doanh nghiệp; cung – cầu cụm cảng",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "lịch 19/12 07:00"
+   ],
+   "signals": []
+  },
+  {
+   "id": "seafood.trade",
+   "tier": "C",
+   "title": "VASEP: XK cá tra, tôm theo thị trường; IUU; MMPA",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "lịch 19/12 07:00"
+   ],
+   "signals": [
+    {
+     "watcher": "news.vasep",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Xuất khẩu thủy sản tháng 11 duy trì đà tăng, cả năm hướng tới 12,5 tỷ USD - Vasep — https://news.google.com/rss/articles/CBMi5gFBVV95cUxOQmdnRll4a3BfcjVLUzlybzRfc1MzdFJOZ292QjJtcjNxN29xc2VTVlJIZW0xeUVCRlhoZHhkaTNvMmFHVXZodU51TFNMRjZpd3NKV3lqZC1zSmswR0pUcXR4cHV3bXBMUndEdDFzTVc5a2pUWWhYMHJzN1pxZGZWM2w1RnFaMlZYMkZDRHAxSmIxaVVDZjI2UWVTNlZkMG5Xb2R1LU03ZkN5Z0lTa3Z3Vm45VS1FQU1tX0lzdVJZZVliRk1FU2JvOEdfTVpLUmVxSlhhT29PRnprUjFnUkpIUGNsY1V4Zw?oc=5"
+    },
+    {
+     "watcher": "news.vasep",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Xuất khẩu cá ngừ nửa đầu 2026: Một tháng bật tăng chưa đủ xóa áp lực - Vasep — https://news.google.com/rss/articles/CBMi1wFBVV95cUxNSnljTVNBc1hjQlNhUENRNkdWY19sS0dkTjNLdzZ2UUl4M1R4Y05FWE9ac05mZW9DZkJtcUZMcG94QmpFaTQ2dklUUG5ZM29RV2hSUWM0d3E3WWU4Tmp6dllnQlp0cjc4Sy04MXQ4amtVYWVWUy11RWk3U3V0QldUcEdyZ3dzLUZHTy1XYkZHWVhfR1JpdWNiZVV2cEdiNXE0ZzNLZHNmdGhPNUpzY2dWX2x1LUU1YXNLSE5HY3ZpMmtRYnppa25ScTlxaU5ldHRWMTdlUXo3NNIBpgFBVV95cUxNNGhMSGNiRGFUU3ZOQkpRUmpYMXB5THhkamdQU0owOFA2UnpXck9aSjdhYkNjb0VuM0tUOWJMcXZjRTFETjE3czIxamJmYVRqcVRaVGMxTk1WNGpEc3M1SDkyQngwb0c3QlZQU3g0TDVHUklYRDRBYVFaa3hpaXRqb3ZPUlk2THJXcDluRFJTang3RHhpZXVpTGFQVmNMX2x5eXQ3ZjlB?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "shipping.policy",
+   "tier": "C",
+   "title": "USTR phí cảng (hết hoãn ~10/11/2026), OFAC/EU cấm vận, IMO NZF (4/12/2026), EU ETS; Bộ luật Hàng hải (QH kỳ 2 10/2026), TT phí hàng hải",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "watcher báo có công bố mới"
+   ],
+   "signals": [
+    {
+     "watcher": "news.shipping-policy",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Thứ trưởng Nguyễn Xuân Sang: Dồn lực hoàn thiện Bộ luật Hàng hải và Đường thủy Việt Nam - Báo Xây dựng — https://news.google.com/rss/articles/CBMiywFBVV95cUxNN2FhQUxwSkdJUUd5WU1FbWNudGRSY1RobDE5LVVIX29CNVZCQjdZcjNKMjlRUFJMZUVrR3VrVnZ3RGk2YUE1YUFEMUYwTWwyYW51RkYxbmdLYjVDMXhzM2xmVzJ6UEE3ZVR2d00ycTNjeVp4RzRBYnVYdm56b2phVGdkbEJfMm12RHhpRjFsWDFMSEdWQzVzZ3g5SmZST1B1bVlIdk1CdHloc2ZvczRsamlIQVVlaWo0WkhuQjVsUlpOanhQQlVWZEo5TQ?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "steel.policy",
+   "tier": "C",
+   "title": "phòng vệ thương mại thép, thuế Mỹ, EU",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "watcher báo có công bố mới"
+   ],
+   "signals": [
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Phú Thọ siết tiến độ giải ngân vốn đầu tư công, tạo lực đẩy tăng trưởng - tin.skydoor.net — https://news.google.com/rss/articles/CBMipgFBVV95cUxNYWY3X3FRLUVrYml3TGZpdEtQMlVyUG9FN1FIR2w2NGJLMEpFaWJmakIwaVZLaF9qQlk1QXpJdm1wcFp3MGprbWo1LVlFLUZVa0RwTXJ5ZU5QOXVhbUM5VlMzb2Q4RnM1bEJjREp2THhaYk9ORHJxVjNCYXdCYUJicVBHLVNXdkVBdERsZzlNa2NpSU90ME10YkdNeVVEOS13Y3VpTTFR?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Giải ngân vốn đầu tư công của Nghệ An cao hơn mức bình quân chung cả nước - Báo Nhân Dân điện tử — https://news.google.com/rss/articles/CBMirgFBVV95cUxNVk5yZ1MzTk5QOFRTaW5wLURHcHRmM052Um1SY09iSHJRUHBCbWRaVUNNT1B2QzV5c0NzbDVzeXYzS0VzNFdxQTdwWUxNMnJGaUNhZm1SN2VXbHlXZGtCVC1PUmdFUmFuQWpIWkY3OGRidmZyb0xLb0RSdVBIa1BRb1pkVjQwbVFBRUZJQUcxMVBrQUVBRklDQUhSZG9ydTBySWZCeFhDa3RmWUhIRHc?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Hoàn thành kế hoạch giải ngân vốn đầu tư công năm 2026 trước thời hạn - Báo Công An Đà Nẵng — https://news.google.com/rss/articles/CBMiqAFBVV95cUxPc19jYkdOUmppY1BGcEt2Y0ZtTC1oNTNLdV9hY0J5b2N3dXZGMURKdE8tX3hXWVFPT2YtWG9OQWVpdkQ4SVFpemM2ek5uUmFCRnJWRHZ5RVhtVUd1YlRrS2ppNjFEXzNuZXdoanJoN2EyRXc0SW5EUkRqMWJBenJsZlQzdWU4cWRoSnFHZThPdXJQQUpWVDFyV2oyaS1COHR1X1JVZ3NFWXI?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Cà Mau đặt mục tiêu giải ngân 97 - 99% vốn đầu tư công năm 2026 - VnEconomy — https://news.google.com/rss/articles/CBMijgFBVV95cUxPNldqQmp4RVJBLS1RNGxpRk5KQ2lXVlYwcmo0T3VzYWpoeUdjWmFieWZKMnNwTEROalFNTDRXVzJrMEhETnJZWGk0OEJ4MzNlQkY4Wm12WjFjVERKTGpGcUNYN0xkQXRVYl9iWkd5THRQQ2NtVW5rNDEyT0lWb3NTc1F2eC1mUEpNZnJRNDdR?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Xã Nhơn Mỹ giải ngân vốn đầu tư công đạt 100% - Báo Cần Thơ — https://news.google.com/rss/articles/CBMiiwFBVV95cUxObzQ3RFRBckZkemxUYWJIQ212eS1fcXNkU2dJcEJCT2JQY090SXB0ZjlaSE92Nm9lVEhwbTZUY2JzeDhCdVhmeWVlTkxBQU5TRHlXemczVm1vX1p5YjJtZDY0eE9WU3BCSmtpNlFaN0xjcHVEYWVpUVRaaldhVUwtTDNFOEEyU3dGZXdN?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Tập trung cao độ đưa giải ngân vốn đầu tư công vượt kế hoạch - Bnews.vn — https://news.google.com/rss/articles/CBMikwFBVV95cUxPOFhMZmdISVBoZG96MVQxS3ZzTGVlZHktTUFUWWVCZUVWeWxtanJLc3FNc016VmxkWXQyelVwRG1YSmVWekw2V2paa19BLWpfQnpBNHdKT1lIX0puZU1UcXdXQUhsb09ETzhpbHhLM2FFREpPZE5UNjVib01iODh0VEtUdzhnOTRmZGtRazJTalpCT0U?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Giải ngân vốn đầu tư công nhiều địa phương đạt kết quả cao - Báo Công An Đà Nẵng — https://news.google.com/rss/articles/CBMimgFBVV95cUxORG9ZN1pQdVdyaTBUVDBzTGM5a3RQeVhza29Ec2VScmQ2UDUtTWotazM0RUtFWjVNNE9xdjhFa1FDSHlOOEJ1ZXlMZ0ZWOElXTlVuTlhXekdQbTNsYjZaSVJjaHF0OEd3R1BqZ25scFNVWFp5cVN1YVExMTVOOE9XTFRYVHdDRGJPSWpwZXE4UTAydnVxcVl0cVVR?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đẩy nhanh giải ngân 300 tỷ đồng tại Dự án cao tốc Khánh Hòa - Buôn Ma Thuột - Baodautu.vn — https://news.google.com/rss/articles/CBMirAFBVV95cUxPcjNpR2ZiTnktMDZZcFlKU3AwaFFLRGgtLTJjLWJjaF91RDVxN3laV09ZajdGdDh1Zi11d3N2NnJQY05UMUVVRkMwRkVoMG1NZFNhQzVwT3FJWGI0R3RMVHl0Z3BHdFd4eHREdG9VaFk5RElCLUxTb0I0NWFEQlpJY0d2aWNZXzg5UnJKUlA3ZHpZTW5weDhTWS1DWHNLSE1uaUJ4Y3lfaTFQMTBT?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "INFOGRAPHIC: Thêm gần 19 nghìn tỷ đồng giải ngân đầu tư công trong 1 tuần - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMitwFBVV95cUxPSC05c3VTNUZnSGtaRWlmYTFIY05RZXRGcWsyZGVvWHVJR2xYYTZSMHpacHlMZUgtRmZIdFpPcTBjMkd0OTZhdDZ5bGpzMVpCY1NIbVdHOWl0M3pkMzRhRjI0ZmdQMGZseGZva3FBNHZsVm16WDNzWUZzU1lQeHh5OEN0RVZqVy0wQWpGOTgzZXVmb1prdE1KeVRDUHB1YzlRdmw2Q3pkRnEzcTVJWTZrd3liZDRoZ0E?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Khơi thông nguồn lực, nhiều địa phương cán đích giải ngân đầu tư công - Báo và Phát thanh Truyền hình Hà Nội — https://news.google.com/rss/articles/CBMitAFBVV95cUxQSU93QV83V01oWkVxdVA2UEllVlRROEtBSEJ5WXJWX2dKRWRzRFpzSFZnOC0ySmJCVDNoSHFuanBlLWlPa2tSTG5MMjdUWi1TSGs0RVJmdnZNY0J1dHpEamlzRGVERDN6c1JicEZXOHh1T3JQbUg1NjItYVl5dXpBRUI2WlRPeGh6RG5yeGFjUEpOMm5zLUgzdEtPSFc5WV9Da0FwbjV3eTVrdWt0TUtnai1CQ2U?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "''Chạy nước rút'' giải ngân vốn đầu tư công - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMijAFBVV95cUxNYld6dG9Bb3Rjam40YXRzb2M5NHQybWUydFdyWEN0WUFIN2VlZWw5a1I5Y2xaLXpHYWI2WlFJYk5NWHVaM3hTYlFIeHNIUlB3Vk5wblhZb09zdTZwQzZTdW50ejR5N3ZGQ3pCUldvalg0V183ZzRWRjVWeUN1Q0EzNXRGcENvc3RITzNDXw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đẩy nhanh giải ngân đầu tư công, khơi thông nguồn lực tăng trưởng - Vietnam.vn — https://news.google.com/rss/articles/CBMikAFBVV95cUxPQUcwRXZhQXdTY281c0Nza1R6SHo4Y28xM1F2ZG0wbm9SUl9rUjBOeW9xUnczT3NSZnNqX0szUUhBVW1leTVhTnQ3NUJLY2Vpb0t1MmgyTUtRZEI0N3QteUVaMmpsc3FRZGpQMzlZaVdkWG1YcGZMZW5POVZxSVc5Zlg0NEJoOU9SX1ozN25JTmw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "An Giang chủ động triển khai, khơi thông nguồn vốn đầu tư công - Báo An Giang Online — https://news.google.com/rss/articles/CBMiogFBVV95cUxOLWotaVBIa19HczNXMG9NcllCSDY5WFVfSm44SmdfYm9lam14Q29MMlFobS1YNmY2azJZR2wwdGhvUnVac0twaThZQlgwckdMQk5vdWY1X0RmUkdGUE5FNEtqX3hIVkk5SEpGeVptZU4yRmlBcXpZVXJERmVTaWFKYk5KWm5VamQ5bTNFa1NPNDN0UDJSdVBxZHNTTlFjOXlaY2c?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Giải ngân vốn đầu tư công đạt 86,9% kế hoạch Thủ tướng Chính phủ giao - Báo Đời sống và Pháp luật — https://news.google.com/rss/articles/CBMisgFBVV95cUxPRE9RWjEtellhN3F1UG9xU19PNzM5bkRVR0xYMjNkczVNbGdUbU1BUTN3SFlTaTBidTNHMW1USFM4LVozRW5iV1RER2Vla2diRmpxTmZyUVA5Znc0QWRkLXRRWHhCeGxQN05qVjVCS1JWZFBpbGVCalhxTjdmdXZrYUxlemFralpPNDBpV0FtTkhtbUdOSWxHd3Aya1diZUZHLXQzOUFDM3VQY1Y4WEJCQTFn0gG3AUFVX3lxTFAyUmJqSUNNcXJLSjBMSzlpNkZnYnlUelgzVmNUd25rR1ltM3kyWHp1NGlYZFVEdkRjYTIwSjRGMTZfNUpIZUtmajQ0cDZEcjhwQ2g0VXJhTTJLOGM5cHFiTm5wa0QyVk9fZXM4Z0loZmVQNkY4NUZOLWwxaU82VDZBS24zeDc4VUNFOGNWRHNCX0VwaFROcmRkdVJqNmNlSUgwXzNsLVE5dU1pQ3g2emM1a0diSG5Tcw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đầu tư công - động lực thúc đẩy phát triển Thủ đô - Báo Hànộimới — https://news.google.com/rss/articles/CBMihwFBVV95cUxPaklFN3dqSzl5djB6blFBWHoyS19lUGhJb1Rua2xDZW9XejlkeDJlUTZFZHFHNlRqV2JWMF8yZENCNmZPTVFlaXVJXzBYS1cyWXVxNVdMTmhMQ3R4WFBrMnNoOXhOMUt6SXdLN2owQ3dmLU1ld2NJdi1jQ0tSSERramN4bUNrVHc?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Phú Thọ siết tiến độ giải ngân vốn đầu tư công, tạo lực đẩy tăng trưởng - Bnews.vn — https://news.google.com/rss/articles/CBMioAFBVV95cUxNVFFmY1UtR1h5UnFYZVg3dVFvUXN6d0pyVXI3TnJ0WjJ3dzhZYjhESmc1bENyQVZvaVhaYjdmZHd0STM4NUN4N0w5aWU4Wm9CblNHNHdFMzFIZ1FkLW9FN28zN01ZWnVfYVU2eE1PbExObW50X19IRXM5YkFzTFAyNlNNbUUySTFfUUtSc292YzZJQVF0cU9rSzlzQTh5V01x?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "12 xã, phường phấn đấu giải ngân đạt gần 100% kế hoạch vốn năm 2026 - Vietnam.vn — https://news.google.com/rss/articles/CBMikgFBVV95cUxNblUxUWhkbDRTVlRMeUpLMFByak5yTm4tSHNFTWphR1NFeEZtUUxwY1E3bVpQXzVrOWdmQWtzc0dSOXFjZ3hXWC05Tnh2Q29fZDdwbjZoZ0xLRUlDVmszYWNhY2ZyaGdyaFZPdXVocWF5eG9aLUpBUkUyTF9FNHdrYmd5RDlZMG80ZkVGZENwRFF2Zw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Tây Ninh: Giải ngân vốn đầu tư công đạt gần 93% kế hoạch Thủ tướng giao - dangcongsan.vn — https://news.google.com/rss/articles/CBMiwAFBVV95cUxOOVBzNEUxejBkX25GOC1laW9uYlByb21KNnc4eEJ5MFF5Ulk5UUtodHE1eEZRYTVrZ2ZaaFgwYzdETEdyUm53QnRBdm9kYjNvdXM2cWFua0ZaWDU4dGlaa2w4b1hKOFlWNko2TF84RVdqdUFpSF8wclRiMFJncGw3SGNnQ1JZWDhtejZtaHl2cVFkTncwUDAweHRmUWlmdkpBVzk5Q0VCRGgtQ1U0ZXZ4Z1pJaVU0djdhTV9obVotdGw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Sơn La giải ngân vốn đầu tư công đạt 72,5% kế hoạch vốn giao - dangcongsan.vn — https://news.google.com/rss/articles/CBMisAFBVV95cUxQWVJxVFNaQnc0Z0FURWZMWWxHV19NRmZYT1ltSlEyRXRSeU1lTi1OaVFHdVJYR09CR3Zxc29XM0huSWVUX2lXRVk4MVVTckZleDFpVUpMUUNNNm9TRTNhVTYxMGkySVJ0ZG5EbmN2czV3Zk9XOGcwa2k4QVZBYnRkRlByckxQU2RhVHhJYTRBdC1qRXU4WGdLRTdGLUVuX2NEQVZPTkRlQ0o0VDRlaVlBOQ?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Infographics: 7.749,848 tỷ đồng được giải ngân cho các dự án phục vụ APEC 2027 - Tài sản công — https://news.google.com/rss/articles/CBMirwFBVV95cUxNYnJBMENfX2d5czd5dk8zaVdhSHhEVVhSN1NyUjdIalNhMXpDMVdRTno2Tk5iUmFuNlc1dllpN0d4QWQ5bmdDY1ZDY2k0LXNhVVNmRHRqMVZIVU1zRGJQbXlmODFsTDFHUGJMNmt2ZU45bkNocmh4anNWZjJXQnFPQkV5bWV6V2NsaEZnOGxMRVM4blR6MmtlRl9hdzlheFlNZVF5NzRrbXFxQ05TTWVB?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "construction.disbursement",
+   "tier": "C",
+   "title": "Giải ngân đầu tư công so kế hoạch (Bộ Tài chính); dự án trọng điểm",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "watcher báo có công bố mới"
+   ],
+   "signals": [
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Phú Thọ siết tiến độ giải ngân vốn đầu tư công, tạo lực đẩy tăng trưởng - tin.skydoor.net — https://news.google.com/rss/articles/CBMipgFBVV95cUxNYWY3X3FRLUVrYml3TGZpdEtQMlVyUG9FN1FIR2w2NGJLMEpFaWJmakIwaVZLaF9qQlk1QXpJdm1wcFp3MGprbWo1LVlFLUZVa0RwTXJ5ZU5QOXVhbUM5VlMzb2Q4RnM1bEJjREp2THhaYk9ORHJxVjNCYXdCYUJicVBHLVNXdkVBdERsZzlNa2NpSU90ME10YkdNeVVEOS13Y3VpTTFR?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Giải ngân vốn đầu tư công của Nghệ An cao hơn mức bình quân chung cả nước - Báo Nhân Dân điện tử — https://news.google.com/rss/articles/CBMirgFBVV95cUxNVk5yZ1MzTk5QOFRTaW5wLURHcHRmM052Um1SY09iSHJRUHBCbWRaVUNNT1B2QzV5c0NzbDVzeXYzS0VzNFdxQTdwWUxNMnJGaUNhZm1SN2VXbHlXZGtCVC1PUmdFUmFuQWpIWkY3OGRidmZyb0xLb0RSdVBIa1BRb1pkVjQwbVFBRUZJQUcxMVBrQUVBRklDQUhSZG9ydTBySWZCeFhDa3RmWUhIRHc?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Hoàn thành kế hoạch giải ngân vốn đầu tư công năm 2026 trước thời hạn - Báo Công An Đà Nẵng — https://news.google.com/rss/articles/CBMiqAFBVV95cUxPc19jYkdOUmppY1BGcEt2Y0ZtTC1oNTNLdV9hY0J5b2N3dXZGMURKdE8tX3hXWVFPT2YtWG9OQWVpdkQ4SVFpemM2ek5uUmFCRnJWRHZ5RVhtVUd1YlRrS2ppNjFEXzNuZXdoanJoN2EyRXc0SW5EUkRqMWJBenJsZlQzdWU4cWRoSnFHZThPdXJQQUpWVDFyV2oyaS1COHR1X1JVZ3NFWXI?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Cà Mau đặt mục tiêu giải ngân 97 - 99% vốn đầu tư công năm 2026 - VnEconomy — https://news.google.com/rss/articles/CBMijgFBVV95cUxPNldqQmp4RVJBLS1RNGxpRk5KQ2lXVlYwcmo0T3VzYWpoeUdjWmFieWZKMnNwTEROalFNTDRXVzJrMEhETnJZWGk0OEJ4MzNlQkY4Wm12WjFjVERKTGpGcUNYN0xkQXRVYl9iWkd5THRQQ2NtVW5rNDEyT0lWb3NTc1F2eC1mUEpNZnJRNDdR?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Xã Nhơn Mỹ giải ngân vốn đầu tư công đạt 100% - Báo Cần Thơ — https://news.google.com/rss/articles/CBMiiwFBVV95cUxObzQ3RFRBckZkemxUYWJIQ212eS1fcXNkU2dJcEJCT2JQY090SXB0ZjlaSE92Nm9lVEhwbTZUY2JzeDhCdVhmeWVlTkxBQU5TRHlXemczVm1vX1p5YjJtZDY0eE9WU3BCSmtpNlFaN0xjcHVEYWVpUVRaaldhVUwtTDNFOEEyU3dGZXdN?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Tập trung cao độ đưa giải ngân vốn đầu tư công vượt kế hoạch - Bnews.vn — https://news.google.com/rss/articles/CBMikwFBVV95cUxPOFhMZmdISVBoZG96MVQxS3ZzTGVlZHktTUFUWWVCZUVWeWxtanJLc3FNc016VmxkWXQyelVwRG1YSmVWekw2V2paa19BLWpfQnpBNHdKT1lIX0puZU1UcXdXQUhsb09ETzhpbHhLM2FFREpPZE5UNjVib01iODh0VEtUdzhnOTRmZGtRazJTalpCT0U?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Giải ngân vốn đầu tư công nhiều địa phương đạt kết quả cao - Báo Công An Đà Nẵng — https://news.google.com/rss/articles/CBMimgFBVV95cUxORG9ZN1pQdVdyaTBUVDBzTGM5a3RQeVhza29Ec2VScmQ2UDUtTWotazM0RUtFWjVNNE9xdjhFa1FDSHlOOEJ1ZXlMZ0ZWOElXTlVuTlhXekdQbTNsYjZaSVJjaHF0OEd3R1BqZ25scFNVWFp5cVN1YVExMTVOOE9XTFRYVHdDRGJPSWpwZXE4UTAydnVxcVl0cVVR?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đẩy nhanh giải ngân 300 tỷ đồng tại Dự án cao tốc Khánh Hòa - Buôn Ma Thuột - Baodautu.vn — https://news.google.com/rss/articles/CBMirAFBVV95cUxPcjNpR2ZiTnktMDZZcFlKU3AwaFFLRGgtLTJjLWJjaF91RDVxN3laV09ZajdGdDh1Zi11d3N2NnJQY05UMUVVRkMwRkVoMG1NZFNhQzVwT3FJWGI0R3RMVHl0Z3BHdFd4eHREdG9VaFk5RElCLUxTb0I0NWFEQlpJY0d2aWNZXzg5UnJKUlA3ZHpZTW5weDhTWS1DWHNLSE1uaUJ4Y3lfaTFQMTBT?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "INFOGRAPHIC: Thêm gần 19 nghìn tỷ đồng giải ngân đầu tư công trong 1 tuần - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMitwFBVV95cUxPSC05c3VTNUZnSGtaRWlmYTFIY05RZXRGcWsyZGVvWHVJR2xYYTZSMHpacHlMZUgtRmZIdFpPcTBjMkd0OTZhdDZ5bGpzMVpCY1NIbVdHOWl0M3pkMzRhRjI0ZmdQMGZseGZva3FBNHZsVm16WDNzWUZzU1lQeHh5OEN0RVZqVy0wQWpGOTgzZXVmb1prdE1KeVRDUHB1YzlRdmw2Q3pkRnEzcTVJWTZrd3liZDRoZ0E?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Khơi thông nguồn lực, nhiều địa phương cán đích giải ngân đầu tư công - Báo và Phát thanh Truyền hình Hà Nội — https://news.google.com/rss/articles/CBMitAFBVV95cUxQSU93QV83V01oWkVxdVA2UEllVlRROEtBSEJ5WXJWX2dKRWRzRFpzSFZnOC0ySmJCVDNoSHFuanBlLWlPa2tSTG5MMjdUWi1TSGs0RVJmdnZNY0J1dHpEamlzRGVERDN6c1JicEZXOHh1T3JQbUg1NjItYVl5dXpBRUI2WlRPeGh6RG5yeGFjUEpOMm5zLUgzdEtPSFc5WV9Da0FwbjV3eTVrdWt0TUtnai1CQ2U?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "''Chạy nước rút'' giải ngân vốn đầu tư công - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMijAFBVV95cUxNYld6dG9Bb3Rjam40YXRzb2M5NHQybWUydFdyWEN0WUFIN2VlZWw5a1I5Y2xaLXpHYWI2WlFJYk5NWHVaM3hTYlFIeHNIUlB3Vk5wblhZb09zdTZwQzZTdW50ejR5N3ZGQ3pCUldvalg0V183ZzRWRjVWeUN1Q0EzNXRGcENvc3RITzNDXw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đẩy nhanh giải ngân đầu tư công, khơi thông nguồn lực tăng trưởng - Vietnam.vn — https://news.google.com/rss/articles/CBMikAFBVV95cUxPQUcwRXZhQXdTY281c0Nza1R6SHo4Y28xM1F2ZG0wbm9SUl9rUjBOeW9xUnczT3NSZnNqX0szUUhBVW1leTVhTnQ3NUJLY2Vpb0t1MmgyTUtRZEI0N3QteUVaMmpsc3FRZGpQMzlZaVdkWG1YcGZMZW5POVZxSVc5Zlg0NEJoOU9SX1ozN25JTmw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "An Giang chủ động triển khai, khơi thông nguồn vốn đầu tư công - Báo An Giang Online — https://news.google.com/rss/articles/CBMiogFBVV95cUxOLWotaVBIa19HczNXMG9NcllCSDY5WFVfSm44SmdfYm9lam14Q29MMlFobS1YNmY2azJZR2wwdGhvUnVac0twaThZQlgwckdMQk5vdWY1X0RmUkdGUE5FNEtqX3hIVkk5SEpGeVptZU4yRmlBcXpZVXJERmVTaWFKYk5KWm5VamQ5bTNFa1NPNDN0UDJSdVBxZHNTTlFjOXlaY2c?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Giải ngân vốn đầu tư công đạt 86,9% kế hoạch Thủ tướng Chính phủ giao - Báo Đời sống và Pháp luật — https://news.google.com/rss/articles/CBMisgFBVV95cUxPRE9RWjEtellhN3F1UG9xU19PNzM5bkRVR0xYMjNkczVNbGdUbU1BUTN3SFlTaTBidTNHMW1USFM4LVozRW5iV1RER2Vla2diRmpxTmZyUVA5Znc0QWRkLXRRWHhCeGxQN05qVjVCS1JWZFBpbGVCalhxTjdmdXZrYUxlemFralpPNDBpV0FtTkhtbUdOSWxHd3Aya1diZUZHLXQzOUFDM3VQY1Y4WEJCQTFn0gG3AUFVX3lxTFAyUmJqSUNNcXJLSjBMSzlpNkZnYnlUelgzVmNUd25rR1ltM3kyWHp1NGlYZFVEdkRjYTIwSjRGMTZfNUpIZUtmajQ0cDZEcjhwQ2g0VXJhTTJLOGM5cHFiTm5wa0QyVk9fZXM4Z0loZmVQNkY4NUZOLWwxaU82VDZBS24zeDc4VUNFOGNWRHNCX0VwaFROcmRkdVJqNmNlSUgwXzNsLVE5dU1pQ3g2emM1a0diSG5Tcw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đầu tư công - động lực thúc đẩy phát triển Thủ đô - Báo Hànộimới — https://news.google.com/rss/articles/CBMihwFBVV95cUxPaklFN3dqSzl5djB6blFBWHoyS19lUGhJb1Rua2xDZW9XejlkeDJlUTZFZHFHNlRqV2JWMF8yZENCNmZPTVFlaXVJXzBYS1cyWXVxNVdMTmhMQ3R4WFBrMnNoOXhOMUt6SXdLN2owQ3dmLU1ld2NJdi1jQ0tSSERramN4bUNrVHc?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Phú Thọ siết tiến độ giải ngân vốn đầu tư công, tạo lực đẩy tăng trưởng - Bnews.vn — https://news.google.com/rss/articles/CBMioAFBVV95cUxNVFFmY1UtR1h5UnFYZVg3dVFvUXN6d0pyVXI3TnJ0WjJ3dzhZYjhESmc1bENyQVZvaVhaYjdmZHd0STM4NUN4N0w5aWU4Wm9CblNHNHdFMzFIZ1FkLW9FN28zN01ZWnVfYVU2eE1PbExObW50X19IRXM5YkFzTFAyNlNNbUUySTFfUUtSc292YzZJQVF0cU9rSzlzQTh5V01x?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "12 xã, phường phấn đấu giải ngân đạt gần 100% kế hoạch vốn năm 2026 - Vietnam.vn — https://news.google.com/rss/articles/CBMikgFBVV95cUxNblUxUWhkbDRTVlRMeUpLMFByak5yTm4tSHNFTWphR1NFeEZtUUxwY1E3bVpQXzVrOWdmQWtzc0dSOXFjZ3hXWC05Tnh2Q29fZDdwbjZoZ0xLRUlDVmszYWNhY2ZyaGdyaFZPdXVocWF5eG9aLUpBUkUyTF9FNHdrYmd5RDlZMG80ZkVGZENwRFF2Zw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Tây Ninh: Giải ngân vốn đầu tư công đạt gần 93% kế hoạch Thủ tướng giao - dangcongsan.vn — https://news.google.com/rss/articles/CBMiwAFBVV95cUxOOVBzNEUxejBkX25GOC1laW9uYlByb21KNnc4eEJ5MFF5Ulk5UUtodHE1eEZRYTVrZ2ZaaFgwYzdETEdyUm53QnRBdm9kYjNvdXM2cWFua0ZaWDU4dGlaa2w4b1hKOFlWNko2TF84RVdqdUFpSF8wclRiMFJncGw3SGNnQ1JZWDhtejZtaHl2cVFkTncwUDAweHRmUWlmdkpBVzk5Q0VCRGgtQ1U0ZXZ4Z1pJaVU0djdhTV9obVotdGw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Sơn La giải ngân vốn đầu tư công đạt 72,5% kế hoạch vốn giao - dangcongsan.vn — https://news.google.com/rss/articles/CBMisAFBVV95cUxQWVJxVFNaQnc0Z0FURWZMWWxHV19NRmZYT1ltSlEyRXRSeU1lTi1OaVFHdVJYR09CR3Zxc29XM0huSWVUX2lXRVk4MVVTckZleDFpVUpMUUNNNm9TRTNhVTYxMGkySVJ0ZG5EbmN2czV3Zk9XOGcwa2k4QVZBYnRkRlByckxQU2RhVHhJYTRBdC1qRXU4WGdLRTdGLUVuX2NEQVZPTkRlQ0o0VDRlaVlBOQ?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Infographics: 7.749,848 tỷ đồng được giải ngân cho các dự án phục vụ APEC 2027 - Tài sản công — https://news.google.com/rss/articles/CBMirwFBVV95cUxNYnJBMENfX2d5czd5dk8zaVdhSHhEVVhSN1NyUjdIalNhMXpDMVdRTno2Tk5iUmFuNlc1dllpN0d4QWQ5bmdDY1ZDY2k0LXNhVVNmRHRqMVZIVU1zRGJQbXlmODFsTDFHUGJMNmt2ZU45bkNocmh4anNWZjJXQnFPQkV5bWV6V2NsaEZnOGxMRVM4blR6MmtlRl9hdzlheFlNZVF5NzRrbXFxQ05TTWVB?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "construction.policy",
+   "tier": "C",
+   "title": "Luật đầu tư công, đấu thầu, cơ chế đường sắt; CBPG thép, Mục 232, EU; thuế XK clinker",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "watcher báo có công bố mới"
+   ],
+   "signals": [
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Phú Thọ siết tiến độ giải ngân vốn đầu tư công, tạo lực đẩy tăng trưởng - tin.skydoor.net — https://news.google.com/rss/articles/CBMipgFBVV95cUxNYWY3X3FRLUVrYml3TGZpdEtQMlVyUG9FN1FIR2w2NGJLMEpFaWJmakIwaVZLaF9qQlk1QXpJdm1wcFp3MGprbWo1LVlFLUZVa0RwTXJ5ZU5QOXVhbUM5VlMzb2Q4RnM1bEJjREp2THhaYk9ORHJxVjNCYXdCYUJicVBHLVNXdkVBdERsZzlNa2NpSU90ME10YkdNeVVEOS13Y3VpTTFR?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Giải ngân vốn đầu tư công của Nghệ An cao hơn mức bình quân chung cả nước - Báo Nhân Dân điện tử — https://news.google.com/rss/articles/CBMirgFBVV95cUxNVk5yZ1MzTk5QOFRTaW5wLURHcHRmM052Um1SY09iSHJRUHBCbWRaVUNNT1B2QzV5c0NzbDVzeXYzS0VzNFdxQTdwWUxNMnJGaUNhZm1SN2VXbHlXZGtCVC1PUmdFUmFuQWpIWkY3OGRidmZyb0xLb0RSdVBIa1BRb1pkVjQwbVFBRUZJQUcxMVBrQUVBRklDQUhSZG9ydTBySWZCeFhDa3RmWUhIRHc?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Hoàn thành kế hoạch giải ngân vốn đầu tư công năm 2026 trước thời hạn - Báo Công An Đà Nẵng — https://news.google.com/rss/articles/CBMiqAFBVV95cUxPc19jYkdOUmppY1BGcEt2Y0ZtTC1oNTNLdV9hY0J5b2N3dXZGMURKdE8tX3hXWVFPT2YtWG9OQWVpdkQ4SVFpemM2ek5uUmFCRnJWRHZ5RVhtVUd1YlRrS2ppNjFEXzNuZXdoanJoN2EyRXc0SW5EUkRqMWJBenJsZlQzdWU4cWRoSnFHZThPdXJQQUpWVDFyV2oyaS1COHR1X1JVZ3NFWXI?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Cà Mau đặt mục tiêu giải ngân 97 - 99% vốn đầu tư công năm 2026 - VnEconomy — https://news.google.com/rss/articles/CBMijgFBVV95cUxPNldqQmp4RVJBLS1RNGxpRk5KQ2lXVlYwcmo0T3VzYWpoeUdjWmFieWZKMnNwTEROalFNTDRXVzJrMEhETnJZWGk0OEJ4MzNlQkY4Wm12WjFjVERKTGpGcUNYN0xkQXRVYl9iWkd5THRQQ2NtVW5rNDEyT0lWb3NTc1F2eC1mUEpNZnJRNDdR?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Xã Nhơn Mỹ giải ngân vốn đầu tư công đạt 100% - Báo Cần Thơ — https://news.google.com/rss/articles/CBMiiwFBVV95cUxObzQ3RFRBckZkemxUYWJIQ212eS1fcXNkU2dJcEJCT2JQY090SXB0ZjlaSE92Nm9lVEhwbTZUY2JzeDhCdVhmeWVlTkxBQU5TRHlXemczVm1vX1p5YjJtZDY0eE9WU3BCSmtpNlFaN0xjcHVEYWVpUVRaaldhVUwtTDNFOEEyU3dGZXdN?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Tập trung cao độ đưa giải ngân vốn đầu tư công vượt kế hoạch - Bnews.vn — https://news.google.com/rss/articles/CBMikwFBVV95cUxPOFhMZmdISVBoZG96MVQxS3ZzTGVlZHktTUFUWWVCZUVWeWxtanJLc3FNc016VmxkWXQyelVwRG1YSmVWekw2V2paa19BLWpfQnpBNHdKT1lIX0puZU1UcXdXQUhsb09ETzhpbHhLM2FFREpPZE5UNjVib01iODh0VEtUdzhnOTRmZGtRazJTalpCT0U?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Giải ngân vốn đầu tư công nhiều địa phương đạt kết quả cao - Báo Công An Đà Nẵng — https://news.google.com/rss/articles/CBMimgFBVV95cUxORG9ZN1pQdVdyaTBUVDBzTGM5a3RQeVhza29Ec2VScmQ2UDUtTWotazM0RUtFWjVNNE9xdjhFa1FDSHlOOEJ1ZXlMZ0ZWOElXTlVuTlhXekdQbTNsYjZaSVJjaHF0OEd3R1BqZ25scFNVWFp5cVN1YVExMTVOOE9XTFRYVHdDRGJPSWpwZXE4UTAydnVxcVl0cVVR?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đẩy nhanh giải ngân 300 tỷ đồng tại Dự án cao tốc Khánh Hòa - Buôn Ma Thuột - Baodautu.vn — https://news.google.com/rss/articles/CBMirAFBVV95cUxPcjNpR2ZiTnktMDZZcFlKU3AwaFFLRGgtLTJjLWJjaF91RDVxN3laV09ZajdGdDh1Zi11d3N2NnJQY05UMUVVRkMwRkVoMG1NZFNhQzVwT3FJWGI0R3RMVHl0Z3BHdFd4eHREdG9VaFk5RElCLUxTb0I0NWFEQlpJY0d2aWNZXzg5UnJKUlA3ZHpZTW5weDhTWS1DWHNLSE1uaUJ4Y3lfaTFQMTBT?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "INFOGRAPHIC: Thêm gần 19 nghìn tỷ đồng giải ngân đầu tư công trong 1 tuần - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMitwFBVV95cUxPSC05c3VTNUZnSGtaRWlmYTFIY05RZXRGcWsyZGVvWHVJR2xYYTZSMHpacHlMZUgtRmZIdFpPcTBjMkd0OTZhdDZ5bGpzMVpCY1NIbVdHOWl0M3pkMzRhRjI0ZmdQMGZseGZva3FBNHZsVm16WDNzWUZzU1lQeHh5OEN0RVZqVy0wQWpGOTgzZXVmb1prdE1KeVRDUHB1YzlRdmw2Q3pkRnEzcTVJWTZrd3liZDRoZ0E?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Khơi thông nguồn lực, nhiều địa phương cán đích giải ngân đầu tư công - Báo và Phát thanh Truyền hình Hà Nội — https://news.google.com/rss/articles/CBMitAFBVV95cUxQSU93QV83V01oWkVxdVA2UEllVlRROEtBSEJ5WXJWX2dKRWRzRFpzSFZnOC0ySmJCVDNoSHFuanBlLWlPa2tSTG5MMjdUWi1TSGs0RVJmdnZNY0J1dHpEamlzRGVERDN6c1JicEZXOHh1T3JQbUg1NjItYVl5dXpBRUI2WlRPeGh6RG5yeGFjUEpOMm5zLUgzdEtPSFc5WV9Da0FwbjV3eTVrdWt0TUtnai1CQ2U?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "''Chạy nước rút'' giải ngân vốn đầu tư công - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMijAFBVV95cUxNYld6dG9Bb3Rjam40YXRzb2M5NHQybWUydFdyWEN0WUFIN2VlZWw5a1I5Y2xaLXpHYWI2WlFJYk5NWHVaM3hTYlFIeHNIUlB3Vk5wblhZb09zdTZwQzZTdW50ejR5N3ZGQ3pCUldvalg0V183ZzRWRjVWeUN1Q0EzNXRGcENvc3RITzNDXw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đẩy nhanh giải ngân đầu tư công, khơi thông nguồn lực tăng trưởng - Vietnam.vn — https://news.google.com/rss/articles/CBMikAFBVV95cUxPQUcwRXZhQXdTY281c0Nza1R6SHo4Y28xM1F2ZG0wbm9SUl9rUjBOeW9xUnczT3NSZnNqX0szUUhBVW1leTVhTnQ3NUJLY2Vpb0t1MmgyTUtRZEI0N3QteUVaMmpsc3FRZGpQMzlZaVdkWG1YcGZMZW5POVZxSVc5Zlg0NEJoOU9SX1ozN25JTmw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "An Giang chủ động triển khai, khơi thông nguồn vốn đầu tư công - Báo An Giang Online — https://news.google.com/rss/articles/CBMiogFBVV95cUxOLWotaVBIa19HczNXMG9NcllCSDY5WFVfSm44SmdfYm9lam14Q29MMlFobS1YNmY2azJZR2wwdGhvUnVac0twaThZQlgwckdMQk5vdWY1X0RmUkdGUE5FNEtqX3hIVkk5SEpGeVptZU4yRmlBcXpZVXJERmVTaWFKYk5KWm5VamQ5bTNFa1NPNDN0UDJSdVBxZHNTTlFjOXlaY2c?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Giải ngân vốn đầu tư công đạt 86,9% kế hoạch Thủ tướng Chính phủ giao - Báo Đời sống và Pháp luật — https://news.google.com/rss/articles/CBMisgFBVV95cUxPRE9RWjEtellhN3F1UG9xU19PNzM5bkRVR0xYMjNkczVNbGdUbU1BUTN3SFlTaTBidTNHMW1USFM4LVozRW5iV1RER2Vla2diRmpxTmZyUVA5Znc0QWRkLXRRWHhCeGxQN05qVjVCS1JWZFBpbGVCalhxTjdmdXZrYUxlemFralpPNDBpV0FtTkhtbUdOSWxHd3Aya1diZUZHLXQzOUFDM3VQY1Y4WEJCQTFn0gG3AUFVX3lxTFAyUmJqSUNNcXJLSjBMSzlpNkZnYnlUelgzVmNUd25rR1ltM3kyWHp1NGlYZFVEdkRjYTIwSjRGMTZfNUpIZUtmajQ0cDZEcjhwQ2g0VXJhTTJLOGM5cHFiTm5wa0QyVk9fZXM4Z0loZmVQNkY4NUZOLWwxaU82VDZBS24zeDc4VUNFOGNWRHNCX0VwaFROcmRkdVJqNmNlSUgwXzNsLVE5dU1pQ3g2emM1a0diSG5Tcw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đầu tư công - động lực thúc đẩy phát triển Thủ đô - Báo Hànộimới — https://news.google.com/rss/articles/CBMihwFBVV95cUxPaklFN3dqSzl5djB6blFBWHoyS19lUGhJb1Rua2xDZW9XejlkeDJlUTZFZHFHNlRqV2JWMF8yZENCNmZPTVFlaXVJXzBYS1cyWXVxNVdMTmhMQ3R4WFBrMnNoOXhOMUt6SXdLN2owQ3dmLU1ld2NJdi1jQ0tSSERramN4bUNrVHc?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Phú Thọ siết tiến độ giải ngân vốn đầu tư công, tạo lực đẩy tăng trưởng - Bnews.vn — https://news.google.com/rss/articles/CBMioAFBVV95cUxNVFFmY1UtR1h5UnFYZVg3dVFvUXN6d0pyVXI3TnJ0WjJ3dzhZYjhESmc1bENyQVZvaVhaYjdmZHd0STM4NUN4N0w5aWU4Wm9CblNHNHdFMzFIZ1FkLW9FN28zN01ZWnVfYVU2eE1PbExObW50X19IRXM5YkFzTFAyNlNNbUUySTFfUUtSc292YzZJQVF0cU9rSzlzQTh5V01x?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "12 xã, phường phấn đấu giải ngân đạt gần 100% kế hoạch vốn năm 2026 - Vietnam.vn — https://news.google.com/rss/articles/CBMikgFBVV95cUxNblUxUWhkbDRTVlRMeUpLMFByak5yTm4tSHNFTWphR1NFeEZtUUxwY1E3bVpQXzVrOWdmQWtzc0dSOXFjZ3hXWC05Tnh2Q29fZDdwbjZoZ0xLRUlDVmszYWNhY2ZyaGdyaFZPdXVocWF5eG9aLUpBUkUyTF9FNHdrYmd5RDlZMG80ZkVGZENwRFF2Zw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Tây Ninh: Giải ngân vốn đầu tư công đạt gần 93% kế hoạch Thủ tướng giao - dangcongsan.vn — https://news.google.com/rss/articles/CBMiwAFBVV95cUxOOVBzNEUxejBkX25GOC1laW9uYlByb21KNnc4eEJ5MFF5Ulk5UUtodHE1eEZRYTVrZ2ZaaFgwYzdETEdyUm53QnRBdm9kYjNvdXM2cWFua0ZaWDU4dGlaa2w4b1hKOFlWNko2TF84RVdqdUFpSF8wclRiMFJncGw3SGNnQ1JZWDhtejZtaHl2cVFkTncwUDAweHRmUWlmdkpBVzk5Q0VCRGgtQ1U0ZXZ4Z1pJaVU0djdhTV9obVotdGw?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Sơn La giải ngân vốn đầu tư công đạt 72,5% kế hoạch vốn giao - dangcongsan.vn — https://news.google.com/rss/articles/CBMisAFBVV95cUxQWVJxVFNaQnc0Z0FURWZMWWxHV19NRmZYT1ltSlEyRXRSeU1lTi1OaVFHdVJYR09CR3Zxc29XM0huSWVUX2lXRVk4MVVTckZleDFpVUpMUUNNNm9TRTNhVTYxMGkySVJ0ZG5EbmN2czV3Zk9XOGcwa2k4QVZBYnRkRlByckxQU2RhVHhJYTRBdC1qRXU4WGdLRTdGLUVuX2NEQVZPTkRlQ0o0VDRlaVlBOQ?oc=5"
+    },
+    {
+     "watcher": "news.public-investment",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Infographics: 7.749,848 tỷ đồng được giải ngân cho các dự án phục vụ APEC 2027 - Tài sản công — https://news.google.com/rss/articles/CBMirwFBVV95cUxNYnJBMENfX2d5czd5dk8zaVdhSHhEVVhSN1NyUjdIalNhMXpDMVdRTno2Tk5iUmFuNlc1dllpN0d4QWQ5bmdDY1ZDY2k0LXNhVVNmRHRqMVZIVU1zRGJQbXlmODFsTDFHUGJMNmt2ZU45bkNocmh4anNWZjJXQnFPQkV5bWV6V2NsaEZnOGxMRVM4blR6MmtlRl9hdzlheFlNZVF5NzRrbXFxQ05TTWVB?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "insurance.market",
+   "tier": "C",
+   "title": "Toàn thị trường: phí, chi trả, nghiệp vụ, thị phần, khai thác mới nhân thọ",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "lịch 19/12 07:00"
+   ],
+   "signals": []
+  },
+  {
+   "id": "retail.market",
+   "tier": "C",
+   "title": "Sức mua toàn thị trường, VAMA/VAMM/VinFast, giá vàng, TMĐT, mạng lưới cửa hàng, số tháng MWG/FRT/PNJ",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "lịch 19/12 07:00"
+   ],
+   "signals": [
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đề xuất siết quản lý rượu dân tự nấu, bảo đảm thu thuế tiêu thụ đặc biệt - Người Quan Sát — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVUZSZXF2aW04Y2hZVEpjZnR4enhDREVCYnBJNjJ2SjhqY2toaDVDdGRvZEtEZUhQMGtONzJmZHdqMkNfQWhJTVpFb0lNX2M4N2hLaUNEYWE0dnZYcHJKRGZEOWxuRVNqN0FBMzctZDJIYVdzeGhGNGstZVBPbzN5Z0M5dm5CMVVQajZBem1hd21HQjRXa3UtMDVDRlBrYVRSSzBFRmhRZWo3NE0?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Áp thuế tiêu thụ đặc biệt cần tính toán kĩ lưỡng - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMiogFBVV95cUxPbTQ3MVZkWEJ4RWFRY29lM3NXUjNFVzRfa0xKWkdkWVFoT0xRUFBkOE1RbnZwN1RyblZSSmRrLThfTXV0LW50UHYxMHo5SlhZcGtSVy1Eb0dCU043M3JHbUI5ZFpobk9CQmVpbzhITktwa0pFMVNhY2xGT3ljbkZlYjY0R3g0MjdoN1VEeXVDUkJlbm1uQmUyNUNpSHAyQ2UyOHc?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "VAMA Việt Nam: Từ thị trường 14.000 xe đến hành trình chuyển dịch xanh - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDg0VUNqRVdkVnBSY3k2Vi01X2xnbkN5WEZoMWxtOHlGN0lPb3YxSzNieGItajdVV1ZrOUxzN01ZWFhiMjhFblFDQjRIYmxDVi1pa19xV240S3V0Wm14el9wU0hhVXZ2ZWJGTnRybHJlWXNuU00xYlAtZTdPS1BJMGNJdDVibTVtWVYtckdLUzZwVDd5T0FJaHBZclpsQ0dxUTNZdkc1bUt2VDdpY1ZWVXVpejhWZWZFT3NzRmZCbGdvMnc?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Kích cầu nội địa, tăng tổng mức bán lẻ hàng hóa - Vietnam.vn — https://news.google.com/rss/articles/CBMieEFVX3lxTFBRajVPalE1dGFtZkRZQm4zd1g5dGxZZ015VkhPUV9ib0hBQU44UGF0M3hWbmdEZHFSTkRQZVN2Y2pBMWQ2R1M5VmYwZEcxSGNLVzhSa1dXei1Qd1I4Wi1wZnJIbE5sYkVnU2NsUGJqOGstdFUydy1YcQ?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "retail.policy",
+   "tier": "C",
+   "title": "Chính sách bán lẻ: VAT, TTĐB, TNCN, thuế hộ kinh doanh, hóa đơn điện tử, TMĐT, vàng, lương, bảo hiểm",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "watcher báo có công bố mới"
+   ],
+   "signals": [
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đề xuất siết quản lý rượu dân tự nấu, bảo đảm thu thuế tiêu thụ đặc biệt - Người Quan Sát — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVUZSZXF2aW04Y2hZVEpjZnR4enhDREVCYnBJNjJ2SjhqY2toaDVDdGRvZEtEZUhQMGtONzJmZHdqMkNfQWhJTVpFb0lNX2M4N2hLaUNEYWE0dnZYcHJKRGZEOWxuRVNqN0FBMzctZDJIYVdzeGhGNGstZVBPbzN5Z0M5dm5CMVVQajZBem1hd21HQjRXa3UtMDVDRlBrYVRSSzBFRmhRZWo3NE0?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Áp thuế tiêu thụ đặc biệt cần tính toán kĩ lưỡng - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMiogFBVV95cUxPbTQ3MVZkWEJ4RWFRY29lM3NXUjNFVzRfa0xKWkdkWVFoT0xRUFBkOE1RbnZwN1RyblZSSmRrLThfTXV0LW50UHYxMHo5SlhZcGtSVy1Eb0dCU043M3JHbUI5ZFpobk9CQmVpbzhITktwa0pFMVNhY2xGT3ljbkZlYjY0R3g0MjdoN1VEeXVDUkJlbm1uQmUyNUNpSHAyQ2UyOHc?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "VAMA Việt Nam: Từ thị trường 14.000 xe đến hành trình chuyển dịch xanh - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDg0VUNqRVdkVnBSY3k2Vi01X2xnbkN5WEZoMWxtOHlGN0lPb3YxSzNieGItajdVV1ZrOUxzN01ZWFhiMjhFblFDQjRIYmxDVi1pa19xV240S3V0Wm14el9wU0hhVXZ2ZWJGTnRybHJlWXNuU00xYlAtZTdPS1BJMGNJdDVibTVtWVYtckdLUzZwVDd5T0FJaHBZclpsQ0dxUTNZdkc1bUt2VDdpY1ZWVXVpejhWZWZFT3NzRmZCbGdvMnc?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Kích cầu nội địa, tăng tổng mức bán lẻ hàng hóa - Vietnam.vn — https://news.google.com/rss/articles/CBMieEFVX3lxTFBRajVPalE1dGFtZkRZQm4zd1g5dGxZZ015VkhPUV9ib0hBQU44UGF0M3hWbmdEZHFSTkRQZVN2Y2pBMWQ2R1M5VmYwZEcxSGNLVzhSa1dXei1Qd1I4Wi1wZnJIbE5sYkVnU2NsUGJqOGstdFUydy1YcQ?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pharma.market",
+   "tier": "C",
+   "title": "BHYT, đấu thầu, quy mô thị trường dược, Long Châu, TNH",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "watcher báo có công bố mới"
+   ],
+   "signals": [
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Long Châu nhận giải ESG Toàn diện tại Vietnam ESG Awards 2026 - Báo VietNamNet — https://news.google.com/rss/articles/CBMinAFBVV95cUxPSDIyc1ZuQ3NtUl9RSUJ5OVJvYmhhOHNzak42X2NYd1RiSDNqOEl2TWpzZm1PWG92M0JJMWtRTmg2bjdZQ2UtcmNNcEVOTGg3czdKTW9Pd255UVlEWjdjV0VmMGJwLWctZlphS2h5Vm5qOUhSX1ZlRnhLUjFMYk9qTGh6eWhrODhHblM0Vi1ZWXBMNjhwWHFRcDJWT2w?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Long Châu nhận giải ESG toàn diện tại Vietnam ESG Awards - VnExpress — https://news.google.com/rss/articles/CBMilgFBVV95cUxPUGs1bmUtUW9MTzV3aS03Z2dzaUliSTRTeWtaX3F5MnNkWnY3WkRfeXNRNkgxSnI3c1JwWXJHWjdzQlBhQlVwdl9zQUVvdlBNQm9IY19CUjdsTS1saTlHbER5RE91bG9mbFVMUVJpTnVabF8tS3dwN2t6NDRvbXF1d09UR2FXTF9ZR0J1c1JOV3NMdTdNMFE?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Điều gì đưa Long Châu vào nhóm doanh nghiệp thực thi ESG toàn diện tại Việt Nam - Giáo dục Việt Nam — https://news.google.com/rss/articles/CBMitwFBVV95cUxPYjlnQ0ctMXNYYndZNUhDcElSWGFqc29YM0JhS1hQb1BjTzhQZWtwY2VLZy0xbkhUOEsxNE1CWEk5clczalFDcUJqeEhCZW85NFVEM1BRbWhKbHZMaDN2TWJLV2hrbnNSNDctUmkxb0l0MjEzQzBZaVptX19wR0pHRmJoWEQ5b25ZcGtDRkVBVWlaQVJObEhOWk1pQ0lIN0oydDg2M0J5aTV2amRZZUJTUG5KanFwN3c?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Cục Quản lý Dược yêu cầu thu hồi 51 sản phẩm mỹ phẩm chưa được công bố - Pháp Luật Plus — https://news.google.com/rss/articles/CBMisAFBVV95cUxPcGdXQ1p0XzJuQ0VyYVJSeml4eXJQenQ0NWFSREFVUjRkcXVKX1d3TDZiaHdCc0tkTFg0SEhJRjNEUmdld0Q5dFhOeHJzZmlhMm9lYVFUaHBWZDdEQzY4eGV2eXZDSU1rS1JvYWFwUTB6eDhIUjNTUVF5U1ZxT1g0NkhPRGVENDVDdF9HOFlxWWZkRW5NZkJySVhVWWZCaGZQRXN5TlVWeWhMSFNtOGtHaQ?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Vụ thanh tra phát hiện vi phạm, bất cập liên quan giá thuốc: Lãnh đạo Cục quản lý Dược giai đoạn 2023-2025 là ai ? - CafeBiz — https://news.google.com/rss/articles/CBMi5wFBVV95cUxQR0wtRS01S0xSTV9YaHRyd3ZvaFYyWnFtcW4tVzlxUGFweHFmNnlxSFJzUTBVdS02Y1BvalplQ1U0ZlZsMHlHcEUyaW5BUkZKYU9TS3pxemw5V180SXBEMl9VRVpZZkhPWjdLalhaYzlTRTI1d3FSczluU250N3lOaEk3TUJDdjhEcU82YUdpRXFzUy1kTW13N0NhRXMyTTlYeE0zb3BoNFdaZGtOcHdHQzA4RVlVYzU0dlUtT2xzSW1HTmpDM2dsa3JMS3NTTkxXTDB2SS1ZX3lqTFhLeTNyX204TXhFU1U?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Bí thư Tỉnh ủy Trần Văn Lâu thăm, tặng quà người có công tại phường Long Châu - Báo Vĩnh Long — https://news.google.com/rss/articles/CBMixAFBVV95cUxQRUlBZHQ4M2dWSEpidTZaLVBoTW1yYjhHT21hU2dPQXM3Qjh6UlhKb0ZZVkhOMGVPN0ZCcjZnMmppekpjWkxUOFRuNnVEOWtVR25Cc2M4WXhXdFFSZERpejdncFZDUHItRkNLdWVibkR3QTJSbE9PcFNDOVN0bVpzN1dHME8zMUsxMnRvVllxNUZpS1RObGUxdTJ3Mk96cEFfWG1yR3VZNHVLN1NMVmNjb01jNWlXN01CdGZyRHY5LWxQazln?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Long Châu đạt giải ESG Toàn diện tại Vietnam ESG Awards 2026 - Báo Công Thương — https://news.google.com/rss/articles/CBMingFBVV95cUxQOHByOXVKUEE3UEZ2WnhsaTlWeFp0cC0xUWpnM004Mnhza3A3dEM0dGFzVVl3dEpyMi1KT3hnbEV6NXpmcUdNTmsyLVFDMzIyQW02YloyUl9MSkJEV1dBN1E2QWN3d29aaGVWNEgxOFhCMmhpbUxQNU9VNElQS05QTHJJYmpZaG1paENkUmt2R3d4MG5xNkVDVW1vbWNOdw?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Cục Quản lý Dược thu hồi hàng loạt mỹ phẩm do Công ty Gia Hỷ nhập khẩu, phân phối - Việt Báo — https://news.google.com/rss/articles/CBMisAFBVV95cUxQOGhncUtvM3JMTHVobXhmVmlPWFNTTVFXb05malBMdXp2SFA1UVRGbmg2MHVodzFDZXZIOHNSaTlsUzNSXy0xRG1iYXNNZXkyZzdsanhZN09mam80WEJDUzZFN0ZyT3Y0Znh0WUcyc292dUhWaTdOREpDbDd2c3kzY3l2V1VLWDRlQmw2bWxyNllEd1ZJY0hCYTBmLXVyTE9pV2Q1MWVUOHB4OGFPTExPXw?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Chưa đầy 9 tháng, giải pháp chăm sóc sức khỏe số Tài khoản gia đình Long Châu chạm mốc 1 triệu người tham gia - VnEconomy — https://news.google.com/rss/articles/CBMizgFBVV95cUxPdVNvV0JsaVhRQlJZUWxtY1NWU1NURGRVNWMxTHJuOFd3U1B6clBTSVhDaW5NcVh5c2laQXRVNklOLWlmMnV0UjZpQmgzSHRrdXlZYldwWEx2ZElLU0JYVkh1Zm9mOGs0eHJhdnRTeFJPUGhRMFhVRk5pbTQ5RXkwNERrRDluZWJRWG5rVURITWVEa213OTFJM0ZVZWwzVUJXMzZ0TUVaYkVGdHNQY3RvQVRWZ2dYV2lob3RPd2NCdXNITWZRekRSNFRvekxmdw?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Long Châu đưa tiện ích chăm sóc sức khỏe gia đình lên nền tảng số - Báo VietNamNet — https://news.google.com/rss/articles/CBMiogFBVV95cUxNZDB3ZGgyQ2ExenhIaUpVWUotUFU2bkxxVVRPNU9NR3dMNFZUMUtYRmlrSWFlbW93M2RRN1E2a0E5azVzaEdLOGJzTzNpMDdpMFRCcUdmOWxXN2VfQ3FINjc0WDhXdF9WVi1uTzh3S1FXQzdWb3dwRHpqMGQydV9aWlpZZ2xoUzRFSHBDaFA2MVRTaHNNM083TjNSU2QtZkMydHc?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Ghi dấu 39 triệu khách hàng: Long Châu gửi lời tri ân bằng những điểm chạm giàu cảm xúc - Báo Tiền Phong — https://news.google.com/rss/articles/CBMiwAFBVV95cUxPWXQydFpOeVZIbHQ3aFdwUTctb2lkdThRdFZNeDdUVkxLZWJNQzZjSkZTblFyaE80dkdEZExzd3ByNjNiLVVENzFKNEVsLS1IMUtONXY0Zm4xbnRTdVdzQ1JNSVZLM1FfN2c0eHFMdXBCRVJ6aUV4UU41ZTNqWHZRa0ZXc0FEVjdrRXo2emh2c0RTZ2RSZzJ0THNZbW11QWZKUGZYVUdGLXhDcGFsZTFvSHRhbm5KaTBObHdNb1BkU04?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Triệu người Việt tin dùng Tài khoản gia đình Long Châu - Báo Hànộimới — https://news.google.com/rss/articles/CBMikAFBVV95cUxQN3d4NTZHcXR4SEdNbWRqRUdzOFByVmRtaDB3ZGFTUkRyNjlMLWhiamwtdHZ6eDAzRzR1aHQ2S0Y5Zy02T2ZLU2djSFZrMUhvTUZUZVdKaUFXWEFQLXg1V1NIN0Qyc1Roa1BySGphdF9IMDBiMFphY0dPWTlCOEVhQVhzUGFGZ2VJbHBaR0VfNm8?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Thanh tra Chính phủ đề nghị làm rõ trách nhiệm của Cục Quản lý Dược - Phapluatchinhsach.vn — https://news.google.com/rss/articles/CBMivAFBVV95cUxOakpwWG5FLXQydFhWS2x1Z1Y2ZVBxOEZHSkI3VDZoQ0IyRHRmLVB3cjBiWU9kZmQ3S2tTTVUzbmw0emtRNElhTUxpeTZHY3NFMjRZdlZXdW5QLUVTUnBkNnRIeHUxcGFISXl4RzRBc3lLWUN5a3dMNEIyYWxJeDVxY1lydl9fVmhYdXhfcVRVZ19veExCY241eW1tR213WmpULUVrRWNVTm1tdmRfaWh6VjdHbDdfWnBqeTAxNg?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Thanh tra Chính phủ đề nghị làm rõ trách nhiệm của Cục Quản lý Dược - Báo VietNamNet — https://news.google.com/rss/articles/CBMipAFBVV95cUxQaDYtblE4T2JjUnotY21lUmM2TkFGTTNrRWs3SDFMZlhsbmdOTENVME9tZVZ6Ynp4M0VJaTlYb2ZOZm9PUjlBYzV1eHJSZk1YY3R4Z1dwYmtXRFotRDJxUVc3VDM4d1g1X2JzdmthTTJoYmxNcFV5X0dwQ1FoUWhDLURTakstLVRobU5KeGVvOG5vV1VQa2pBQzZIeHN1WVlveS1zSA?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "pharma.policy",
+   "tier": "C",
+   "title": "Luật Dược, NĐ 163/2025, TT 40/2025 đấu thầu, gia hạn số đăng ký, giá thuốc",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "watcher báo có công bố mới"
+   ],
+   "signals": [
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Long Châu nhận giải ESG Toàn diện tại Vietnam ESG Awards 2026 - Báo VietNamNet — https://news.google.com/rss/articles/CBMinAFBVV95cUxPSDIyc1ZuQ3NtUl9RSUJ5OVJvYmhhOHNzak42X2NYd1RiSDNqOEl2TWpzZm1PWG92M0JJMWtRTmg2bjdZQ2UtcmNNcEVOTGg3czdKTW9Pd255UVlEWjdjV0VmMGJwLWctZlphS2h5Vm5qOUhSX1ZlRnhLUjFMYk9qTGh6eWhrODhHblM0Vi1ZWXBMNjhwWHFRcDJWT2w?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Long Châu nhận giải ESG toàn diện tại Vietnam ESG Awards - VnExpress — https://news.google.com/rss/articles/CBMilgFBVV95cUxPUGs1bmUtUW9MTzV3aS03Z2dzaUliSTRTeWtaX3F5MnNkWnY3WkRfeXNRNkgxSnI3c1JwWXJHWjdzQlBhQlVwdl9zQUVvdlBNQm9IY19CUjdsTS1saTlHbER5RE91bG9mbFVMUVJpTnVabF8tS3dwN2t6NDRvbXF1d09UR2FXTF9ZR0J1c1JOV3NMdTdNMFE?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Điều gì đưa Long Châu vào nhóm doanh nghiệp thực thi ESG toàn diện tại Việt Nam - Giáo dục Việt Nam — https://news.google.com/rss/articles/CBMitwFBVV95cUxPYjlnQ0ctMXNYYndZNUhDcElSWGFqc29YM0JhS1hQb1BjTzhQZWtwY2VLZy0xbkhUOEsxNE1CWEk5clczalFDcUJqeEhCZW85NFVEM1BRbWhKbHZMaDN2TWJLV2hrbnNSNDctUmkxb0l0MjEzQzBZaVptX19wR0pHRmJoWEQ5b25ZcGtDRkVBVWlaQVJObEhOWk1pQ0lIN0oydDg2M0J5aTV2amRZZUJTUG5KanFwN3c?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Cục Quản lý Dược yêu cầu thu hồi 51 sản phẩm mỹ phẩm chưa được công bố - Pháp Luật Plus — https://news.google.com/rss/articles/CBMisAFBVV95cUxPcGdXQ1p0XzJuQ0VyYVJSeml4eXJQenQ0NWFSREFVUjRkcXVKX1d3TDZiaHdCc0tkTFg0SEhJRjNEUmdld0Q5dFhOeHJzZmlhMm9lYVFUaHBWZDdEQzY4eGV2eXZDSU1rS1JvYWFwUTB6eDhIUjNTUVF5U1ZxT1g0NkhPRGVENDVDdF9HOFlxWWZkRW5NZkJySVhVWWZCaGZQRXN5TlVWeWhMSFNtOGtHaQ?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Vụ thanh tra phát hiện vi phạm, bất cập liên quan giá thuốc: Lãnh đạo Cục quản lý Dược giai đoạn 2023-2025 là ai ? - CafeBiz — https://news.google.com/rss/articles/CBMi5wFBVV95cUxQR0wtRS01S0xSTV9YaHRyd3ZvaFYyWnFtcW4tVzlxUGFweHFmNnlxSFJzUTBVdS02Y1BvalplQ1U0ZlZsMHlHcEUyaW5BUkZKYU9TS3pxemw5V180SXBEMl9VRVpZZkhPWjdLalhaYzlTRTI1d3FSczluU250N3lOaEk3TUJDdjhEcU82YUdpRXFzUy1kTW13N0NhRXMyTTlYeE0zb3BoNFdaZGtOcHdHQzA4RVlVYzU0dlUtT2xzSW1HTmpDM2dsa3JMS3NTTkxXTDB2SS1ZX3lqTFhLeTNyX204TXhFU1U?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Bí thư Tỉnh ủy Trần Văn Lâu thăm, tặng quà người có công tại phường Long Châu - Báo Vĩnh Long — https://news.google.com/rss/articles/CBMixAFBVV95cUxQRUlBZHQ4M2dWSEpidTZaLVBoTW1yYjhHT21hU2dPQXM3Qjh6UlhKb0ZZVkhOMGVPN0ZCcjZnMmppekpjWkxUOFRuNnVEOWtVR25Cc2M4WXhXdFFSZERpejdncFZDUHItRkNLdWVibkR3QTJSbE9PcFNDOVN0bVpzN1dHME8zMUsxMnRvVllxNUZpS1RObGUxdTJ3Mk96cEFfWG1yR3VZNHVLN1NMVmNjb01jNWlXN01CdGZyRHY5LWxQazln?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Long Châu đạt giải ESG Toàn diện tại Vietnam ESG Awards 2026 - Báo Công Thương — https://news.google.com/rss/articles/CBMingFBVV95cUxQOHByOXVKUEE3UEZ2WnhsaTlWeFp0cC0xUWpnM004Mnhza3A3dEM0dGFzVVl3dEpyMi1KT3hnbEV6NXpmcUdNTmsyLVFDMzIyQW02YloyUl9MSkJEV1dBN1E2QWN3d29aaGVWNEgxOFhCMmhpbUxQNU9VNElQS05QTHJJYmpZaG1paENkUmt2R3d4MG5xNkVDVW1vbWNOdw?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Cục Quản lý Dược thu hồi hàng loạt mỹ phẩm do Công ty Gia Hỷ nhập khẩu, phân phối - Việt Báo — https://news.google.com/rss/articles/CBMisAFBVV95cUxQOGhncUtvM3JMTHVobXhmVmlPWFNTTVFXb05malBMdXp2SFA1UVRGbmg2MHVodzFDZXZIOHNSaTlsUzNSXy0xRG1iYXNNZXkyZzdsanhZN09mam80WEJDUzZFN0ZyT3Y0Znh0WUcyc292dUhWaTdOREpDbDd2c3kzY3l2V1VLWDRlQmw2bWxyNllEd1ZJY0hCYTBmLXVyTE9pV2Q1MWVUOHB4OGFPTExPXw?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Chưa đầy 9 tháng, giải pháp chăm sóc sức khỏe số Tài khoản gia đình Long Châu chạm mốc 1 triệu người tham gia - VnEconomy — https://news.google.com/rss/articles/CBMizgFBVV95cUxPdVNvV0JsaVhRQlJZUWxtY1NWU1NURGRVNWMxTHJuOFd3U1B6clBTSVhDaW5NcVh5c2laQXRVNklOLWlmMnV0UjZpQmgzSHRrdXlZYldwWEx2ZElLU0JYVkh1Zm9mOGs0eHJhdnRTeFJPUGhRMFhVRk5pbTQ5RXkwNERrRDluZWJRWG5rVURITWVEa213OTFJM0ZVZWwzVUJXMzZ0TUVaYkVGdHNQY3RvQVRWZ2dYV2lob3RPd2NCdXNITWZRekRSNFRvekxmdw?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Long Châu đưa tiện ích chăm sóc sức khỏe gia đình lên nền tảng số - Báo VietNamNet — https://news.google.com/rss/articles/CBMiogFBVV95cUxNZDB3ZGgyQ2ExenhIaUpVWUotUFU2bkxxVVRPNU9NR3dMNFZUMUtYRmlrSWFlbW93M2RRN1E2a0E5azVzaEdLOGJzTzNpMDdpMFRCcUdmOWxXN2VfQ3FINjc0WDhXdF9WVi1uTzh3S1FXQzdWb3dwRHpqMGQydV9aWlpZZ2xoUzRFSHBDaFA2MVRTaHNNM083TjNSU2QtZkMydHc?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Ghi dấu 39 triệu khách hàng: Long Châu gửi lời tri ân bằng những điểm chạm giàu cảm xúc - Báo Tiền Phong — https://news.google.com/rss/articles/CBMiwAFBVV95cUxPWXQydFpOeVZIbHQ3aFdwUTctb2lkdThRdFZNeDdUVkxLZWJNQzZjSkZTblFyaE80dkdEZExzd3ByNjNiLVVENzFKNEVsLS1IMUtONXY0Zm4xbnRTdVdzQ1JNSVZLM1FfN2c0eHFMdXBCRVJ6aUV4UU41ZTNqWHZRa0ZXc0FEVjdrRXo2emh2c0RTZ2RSZzJ0THNZbW11QWZKUGZYVUdGLXhDcGFsZTFvSHRhbm5KaTBObHdNb1BkU04?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Triệu người Việt tin dùng Tài khoản gia đình Long Châu - Báo Hànộimới — https://news.google.com/rss/articles/CBMikAFBVV95cUxQN3d4NTZHcXR4SEdNbWRqRUdzOFByVmRtaDB3ZGFTUkRyNjlMLWhiamwtdHZ6eDAzRzR1aHQ2S0Y5Zy02T2ZLU2djSFZrMUhvTUZUZVdKaUFXWEFQLXg1V1NIN0Qyc1Roa1BySGphdF9IMDBiMFphY0dPWTlCOEVhQVhzUGFGZ2VJbHBaR0VfNm8?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Thanh tra Chính phủ đề nghị làm rõ trách nhiệm của Cục Quản lý Dược - Phapluatchinhsach.vn — https://news.google.com/rss/articles/CBMivAFBVV95cUxOakpwWG5FLXQydFhWS2x1Z1Y2ZVBxOEZHSkI3VDZoQ0IyRHRmLVB3cjBiWU9kZmQ3S2tTTVUzbmw0emtRNElhTUxpeTZHY3NFMjRZdlZXdW5QLUVTUnBkNnRIeHUxcGFISXl4RzRBc3lLWUN5a3dMNEIyYWxJeDVxY1lydl9fVmhYdXhfcVRVZ19veExCY241eW1tR213WmpULUVrRWNVTm1tdmRfaWh6VjdHbDdfWnBqeTAxNg?oc=5"
+    },
+    {
+     "watcher": "news.pharma",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Thanh tra Chính phủ đề nghị làm rõ trách nhiệm của Cục Quản lý Dược - Báo VietNamNet — https://news.google.com/rss/articles/CBMipAFBVV95cUxQaDYtblE4T2JjUnotY21lUmM2TkFGTTNrRWs3SDFMZlhsbmdOTENVME9tZVZ6Ynp4M0VJaTlYb2ZOZm9PUjlBYzV1eHJSZk1YY3R4Z1dwYmtXRFotRDJxUVc3VDM4d1g1X2JzdmthTTJoYmxNcFV5X0dwQ1FoUWhDLURTakstLVRobU5KeGVvOG5vV1VQa2pBQzZIeHN1WVlveS1zSA?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "seafood.wi.monthly",
+   "tier": "B",
+   "title": "Wi: XK thủy sản tổng và theo Mỹ, Trung Quốc, Nhật, Hàn",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "lịch 19/12 07:00"
+   ],
+   "signals": []
+  },
+  {
+   "id": "dairy.policy",
+   "tier": "C",
+   "title": "Sữa: VAT 2%, thuế TTĐB bia và nước giải khát, luật TMĐT, NĐ 24 vàng, lệ phí trước bạ, lương",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "watcher báo có công bố mới"
+   ],
+   "signals": [
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đề xuất siết quản lý rượu dân tự nấu, bảo đảm thu thuế tiêu thụ đặc biệt - Người Quan Sát — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVUZSZXF2aW04Y2hZVEpjZnR4enhDREVCYnBJNjJ2SjhqY2toaDVDdGRvZEtEZUhQMGtONzJmZHdqMkNfQWhJTVpFb0lNX2M4N2hLaUNEYWE0dnZYcHJKRGZEOWxuRVNqN0FBMzctZDJIYVdzeGhGNGstZVBPbzN5Z0M5dm5CMVVQajZBem1hd21HQjRXa3UtMDVDRlBrYVRSSzBFRmhRZWo3NE0?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Áp thuế tiêu thụ đặc biệt cần tính toán kĩ lưỡng - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMiogFBVV95cUxPbTQ3MVZkWEJ4RWFRY29lM3NXUjNFVzRfa0xKWkdkWVFoT0xRUFBkOE1RbnZwN1RyblZSSmRrLThfTXV0LW50UHYxMHo5SlhZcGtSVy1Eb0dCU043M3JHbUI5ZFpobk9CQmVpbzhITktwa0pFMVNhY2xGT3ljbkZlYjY0R3g0MjdoN1VEeXVDUkJlbm1uQmUyNUNpSHAyQ2UyOHc?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "VAMA Việt Nam: Từ thị trường 14.000 xe đến hành trình chuyển dịch xanh - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDg0VUNqRVdkVnBSY3k2Vi01X2xnbkN5WEZoMWxtOHlGN0lPb3YxSzNieGItajdVV1ZrOUxzN01ZWFhiMjhFblFDQjRIYmxDVi1pa19xV240S3V0Wm14el9wU0hhVXZ2ZWJGTnRybHJlWXNuU00xYlAtZTdPS1BJMGNJdDVibTVtWVYtckdLUzZwVDd5T0FJaHBZclpsQ0dxUTNZdkc1bUt2VDdpY1ZWVXVpejhWZWZFT3NzRmZCbGdvMnc?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Kích cầu nội địa, tăng tổng mức bán lẻ hàng hóa - Vietnam.vn — https://news.google.com/rss/articles/CBMieEFVX3lxTFBRajVPalE1dGFtZkRZQm4zd1g5dGxZZ015VkhPUV9ib0hBQU44UGF0M3hWbmdEZHFSTkRQZVN2Y2pBMWQ2R1M5VmYwZEcxSGNLVzhSa1dXei1Qd1I4Wi1wZnJIbE5sYkVnU2NsUGJqOGstdFUydy1YcQ?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "beer.policy",
+   "tier": "C",
+   "title": "Bia: VAT 2%, thuế TTĐB bia và nước giải khát, luật TMĐT, NĐ 24 vàng, lệ phí trước bạ, lương",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "watcher báo có công bố mới"
+   ],
+   "signals": [
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đề xuất siết quản lý rượu dân tự nấu, bảo đảm thu thuế tiêu thụ đặc biệt - Người Quan Sát — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVUZSZXF2aW04Y2hZVEpjZnR4enhDREVCYnBJNjJ2SjhqY2toaDVDdGRvZEtEZUhQMGtONzJmZHdqMkNfQWhJTVpFb0lNX2M4N2hLaUNEYWE0dnZYcHJKRGZEOWxuRVNqN0FBMzctZDJIYVdzeGhGNGstZVBPbzN5Z0M5dm5CMVVQajZBem1hd21HQjRXa3UtMDVDRlBrYVRSSzBFRmhRZWo3NE0?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Áp thuế tiêu thụ đặc biệt cần tính toán kĩ lưỡng - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMiogFBVV95cUxPbTQ3MVZkWEJ4RWFRY29lM3NXUjNFVzRfa0xKWkdkWVFoT0xRUFBkOE1RbnZwN1RyblZSSmRrLThfTXV0LW50UHYxMHo5SlhZcGtSVy1Eb0dCU043M3JHbUI5ZFpobk9CQmVpbzhITktwa0pFMVNhY2xGT3ljbkZlYjY0R3g0MjdoN1VEeXVDUkJlbm1uQmUyNUNpSHAyQ2UyOHc?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "VAMA Việt Nam: Từ thị trường 14.000 xe đến hành trình chuyển dịch xanh - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDg0VUNqRVdkVnBSY3k2Vi01X2xnbkN5WEZoMWxtOHlGN0lPb3YxSzNieGItajdVV1ZrOUxzN01ZWFhiMjhFblFDQjRIYmxDVi1pa19xV240S3V0Wm14el9wU0hhVXZ2ZWJGTnRybHJlWXNuU00xYlAtZTdPS1BJMGNJdDVibTVtWVYtckdLUzZwVDd5T0FJaHBZclpsQ0dxUTNZdkc1bUt2VDdpY1ZWVXVpejhWZWZFT3NzRmZCbGdvMnc?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Kích cầu nội địa, tăng tổng mức bán lẻ hàng hóa - Vietnam.vn — https://news.google.com/rss/articles/CBMieEFVX3lxTFBRajVPalE1dGFtZkRZQm4zd1g5dGxZZ015VkhPUV9ib0hBQU44UGF0M3hWbmdEZHFSTkRQZVN2Y2pBMWQ2R1M5VmYwZEcxSGNLVzhSa1dXei1Qd1I4Wi1wZnJIbE5sYkVnU2NsUGJqOGstdFUydy1YcQ?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "auto.market",
+   "tier": "C",
+   "title": "Ô tô - Xe máy: Sức mua toàn thị trường, VAMA/VAMM/VinFast, giá vàng, TMĐT, mạng lưới cửa hàng, số tháng MWG/FRT/PNJ",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "lịch 19/12 07:00"
+   ],
+   "signals": [
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đề xuất siết quản lý rượu dân tự nấu, bảo đảm thu thuế tiêu thụ đặc biệt - Người Quan Sát — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVUZSZXF2aW04Y2hZVEpjZnR4enhDREVCYnBJNjJ2SjhqY2toaDVDdGRvZEtEZUhQMGtONzJmZHdqMkNfQWhJTVpFb0lNX2M4N2hLaUNEYWE0dnZYcHJKRGZEOWxuRVNqN0FBMzctZDJIYVdzeGhGNGstZVBPbzN5Z0M5dm5CMVVQajZBem1hd21HQjRXa3UtMDVDRlBrYVRSSzBFRmhRZWo3NE0?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Áp thuế tiêu thụ đặc biệt cần tính toán kĩ lưỡng - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMiogFBVV95cUxPbTQ3MVZkWEJ4RWFRY29lM3NXUjNFVzRfa0xKWkdkWVFoT0xRUFBkOE1RbnZwN1RyblZSSmRrLThfTXV0LW50UHYxMHo5SlhZcGtSVy1Eb0dCU043M3JHbUI5ZFpobk9CQmVpbzhITktwa0pFMVNhY2xGT3ljbkZlYjY0R3g0MjdoN1VEeXVDUkJlbm1uQmUyNUNpSHAyQ2UyOHc?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "VAMA Việt Nam: Từ thị trường 14.000 xe đến hành trình chuyển dịch xanh - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDg0VUNqRVdkVnBSY3k2Vi01X2xnbkN5WEZoMWxtOHlGN0lPb3YxSzNieGItajdVV1ZrOUxzN01ZWFhiMjhFblFDQjRIYmxDVi1pa19xV240S3V0Wm14el9wU0hhVXZ2ZWJGTnRybHJlWXNuU00xYlAtZTdPS1BJMGNJdDVibTVtWVYtckdLUzZwVDd5T0FJaHBZclpsQ0dxUTNZdkc1bUt2VDdpY1ZWVXVpejhWZWZFT3NzRmZCbGdvMnc?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Kích cầu nội địa, tăng tổng mức bán lẻ hàng hóa - Vietnam.vn — https://news.google.com/rss/articles/CBMieEFVX3lxTFBRajVPalE1dGFtZkRZQm4zd1g5dGxZZ015VkhPUV9ib0hBQU44UGF0M3hWbmdEZHFSTkRQZVN2Y2pBMWQ2R1M5VmYwZEcxSGNLVzhSa1dXei1Qd1I4Wi1wZnJIbE5sYkVnU2NsUGJqOGstdFUydy1YcQ?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "auto.sales",
+   "tier": "C",
+   "title": "Ô tô: doanh số VAMA, Hyundai Thành Công, VinFast theo tháng; theo hãng, mẫu xe; nhập khẩu theo nước; truyền dẫn doanh nghiệp",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "lịch 19/12 07:00"
+   ],
+   "signals": []
+  },
+  {
+   "id": "auto.policy",
+   "tier": "C",
+   "title": "Ô tô - Xe máy: VAT 2%, thuế TTĐB bia và nước giải khát, luật TMĐT, NĐ 24 vàng, lệ phí trước bạ, lương",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "watcher báo có công bố mới"
+   ],
+   "signals": [
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Đề xuất siết quản lý rượu dân tự nấu, bảo đảm thu thuế tiêu thụ đặc biệt - Người Quan Sát — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVUZSZXF2aW04Y2hZVEpjZnR4enhDREVCYnBJNjJ2SjhqY2toaDVDdGRvZEtEZUhQMGtONzJmZHdqMkNfQWhJTVpFb0lNX2M4N2hLaUNEYWE0dnZYcHJKRGZEOWxuRVNqN0FBMzctZDJIYVdzeGhGNGstZVBPbzN5Z0M5dm5CMVVQajZBem1hd21HQjRXa3UtMDVDRlBrYVRSSzBFRmhRZWo3NE0?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Áp thuế tiêu thụ đặc biệt cần tính toán kĩ lưỡng - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMiogFBVV95cUxPbTQ3MVZkWEJ4RWFRY29lM3NXUjNFVzRfa0xKWkdkWVFoT0xRUFBkOE1RbnZwN1RyblZSSmRrLThfTXV0LW50UHYxMHo5SlhZcGtSVy1Eb0dCU043M3JHbUI5ZFpobk9CQmVpbzhITktwa0pFMVNhY2xGT3ljbkZlYjY0R3g0MjdoN1VEeXVDUkJlbm1uQmUyNUNpSHAyQ2UyOHc?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "VAMA Việt Nam: Từ thị trường 14.000 xe đến hành trình chuyển dịch xanh - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDg0VUNqRVdkVnBSY3k2Vi01X2xnbkN5WEZoMWxtOHlGN0lPb3YxSzNieGItajdVV1ZrOUxzN01ZWFhiMjhFblFDQjRIYmxDVi1pa19xV240S3V0Wm14el9wU0hhVXZ2ZWJGTnRybHJlWXNuU00xYlAtZTdPS1BJMGNJdDVibTVtWVYtckdLUzZwVDd5T0FJaHBZclpsQ0dxUTNZdkc1bUt2VDdpY1ZWVXVpejhWZWZFT3NzRmZCbGdvMnc?oc=5"
+    },
+    {
+     "watcher": "news.retail",
+     "seenAt": "2026-12-19T07:43:03+07:00",
+     "what": "Kích cầu nội địa, tăng tổng mức bán lẻ hàng hóa - Vietnam.vn — https://news.google.com/rss/articles/CBMieEFVX3lxTFBRajVPalE1dGFtZkRZQm4zd1g5dGxZZ015VkhPUV9ib0hBQU44UGF0M3hWbmdEZHFSTkRQZVN2Y2pBMWQ2R1M5VmYwZEcxSGNLVzhSa1dXei1Qd1I4Wi1wZnJIbE5sYkVnU2NsUGJqOGstdFUydy1YcQ?oc=5"
+    }
+   ]
+  },
+  {
+   "id": "port.wi.portwatch",
+   "tier": "B",
+   "title": "Wi: PortWatch cấp quốc gia, hàng container xuất/nhập qua cảng VN (tháng)",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "lịch 19/12 07:00"
+   ],
+   "signals": []
+  },
+  {
+   "id": "steel.public.china",
+   "tier": "C",
+   "title": "Thép Trung Quốc: CISA 10 ngày (MacroDataHub) + hải quan TQ theo lượng (CI)",
+   "since": "2026-12-19T07:43:03+07:00",
+   "reasons": [
+    "lịch 18/12 13:00"
    ],
    "signals": []
   }
  ],
- "updatedAt": "2026-12-18T15:14:21+07:00",
+ "updatedAt": "2026-12-19T07:43:03+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -6409,6 +7221,21 @@
   },
   {
    "at": "2026-12-18T15:14:21+07:00",
+   "B": {
+    "items": 0,
+    "firstReview": 0,
+    "oldestDays": 0,
+    "stuck": 0
+   },
+   "C,D": {
+    "items": 0,
+    "firstReview": 0,
+    "oldestDays": 0,
+    "stuck": 0
+   }
+  },
+  {
+   "at": "2026-12-19T07:43:03+07:00",
    "B": {
     "items": 0,
     "firstReview": 0,

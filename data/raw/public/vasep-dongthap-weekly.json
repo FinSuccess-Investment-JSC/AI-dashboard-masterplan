@@ -2,7 +2,7 @@
 "source": "VASEP · giá nguyên liệu thủy sản tại Đồng Tháp (tuần)",
 "url": "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc",
 "unit": "nghìn VND/kg (điểm giữa khoảng giá)",
-"checked": "2026-12-18",
+"checked": "2026-12-19",
 "series": {
 "pangasius": {
 "2014-06-11": {
@@ -3538,6 +3538,12 @@
 "size": "0,7 - 1,0 kg/con",
 "range": "35.000 - 38.500",
 "url": "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-28-11-04-12-2026-27250.html"
+},
+"2026-12-18": {
+"value": 35.0,
+"size": "0,7 - 1,2 kg/con",
+"range": "34.000 - 36.000",
+"url": "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-12-12-18-12-2026-27299.html"
 }
 },
 "pangasius_fry": {
@@ -3810,6 +3816,12 @@
 "size": "30 – 35 con/kg",
 "range": "45.000 - 50.000",
 "url": "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-28-11-04-12-2026-27250.html"
+},
+"2026-12-18": {
+"value": 36.5,
+"size": "30 – 35 con/kg",
+"range": "35.000 - 38.000",
+"url": "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-12-12-18-12-2026-27299.html"
 }
 },
 "shrimp": {
@@ -5246,6 +5258,12 @@
 "size": "50 - 100 con/kg",
 "range": "85.000 - 130.000",
 "url": "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-28-11-04-12-2026-27250.html"
+},
+"2026-12-18": {
+"value": 107.5,
+"size": "50 - 100 con/kg",
+"range": "85.000 - 130.000",
+"url": "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-12-12-18-12-2026-27299.html"
 }
 }
 },
@@ -5363,6 +5381,7 @@
 "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-12-11-18-11-2014-13333.html",
 "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-12-11-18-11-2021-22121.html",
 "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-12-12-17-12-2015-14169.html",
+"https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-12-12-18-12-2026-27299.html",
 "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-12-18-12-2025-26510.html",
 "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-12-3-18-3-2021-21488.html",
 "https://vasep.com.vn/gia-thuy-san/gia-trong-nuoc/gia-nguyen-lieu-thuy-san-tai-dong-thap-tu-12-5-18-5-2017-15163.html",

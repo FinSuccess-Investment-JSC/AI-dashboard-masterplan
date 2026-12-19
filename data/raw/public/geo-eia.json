@@ -461,5 +461,6 @@
    }
   }
  },
- "error": null
+ "error": "curl https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints: Command '['curl', '-sfL', '--compressed', '-m', '60', '-A', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36', 'https://www.eia.gov/international/analysis/special-topics/World_Oil_Transit_Chokepoints']' returned non-zero exit status 22.",
+ "stale": true
 }

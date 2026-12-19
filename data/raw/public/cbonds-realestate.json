@@ -1,11 +1,11 @@
 {
 "source": "HNX · Chuyên trang thông tin trái phiếu doanh nghiệp",
 "url": "https://cbonds.hnx.vn/",
-"captured": "2026-12-18",
+"captured": "2026-12-19",
 "definition": "Tổ chức phát hành có lĩnh vực hoạt động \"Bất động sản\" trên HNX; VND",
 "issuer_count": 423,
-"outstanding_bonds": 851,
-"outstanding_value": 443702.6,
+"outstanding_bonds": 849,
+"outstanding_value": 443494.2,
 "issuance": [
 {
 "date": "2020-12-01",
@@ -736,15 +736,15 @@
 "maturity": [
 {
 "date": "2026-12-01",
-"due": 12396.3,
-"interest": 3959.2,
-"bond_count": 26,
-"issuers": 7
+"due": 12235.8,
+"interest": 3957.4,
+"bond_count": 24,
+"issuers": 6
 },
 {
 "date": "2027-01-01",
-"due": 1993.2,
-"interest": 3862.4,
+"due": 1945.3,
+"interest": 3862.0,
 "bond_count": 42,
 "issuers": 3
 },

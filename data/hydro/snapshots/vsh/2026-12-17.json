@@ -1,0 +1,38 @@
+{
+ "source": "https://vshpc.evn.com.vn/vi-VN",
+ "retrieved_at": "2026-12-19T08:23:46+07:00",
+ "data_date": "2026-12-17",
+ "unit": "kWh",
+ "labels": [
+  "Sản lượng ngày 17/12/2026 (kWh)",
+  "Sản lượng tháng 12/2026 (kWh)",
+  "Sản lượng quý IV/2026 (kWh)",
+  "Sản lượng năm 2026 (kWh)"
+ ],
+ "columns": [
+  "day",
+  "month",
+  "quarter",
+  "year"
+ ],
+ "rows": {
+  "vsh-vinh-son": [
+   12650,
+   25895358,
+   53364515,
+   316849100
+  ],
+  "vsh-song-hinh": [
+   0,
+   24780082,
+   93423340,
+   371319832
+  ],
+  "vsh-thuong-kon-tum": [
+   5332733,
+   90556366,
+   333615211,
+   1205473180
+  ]
+ }
+}

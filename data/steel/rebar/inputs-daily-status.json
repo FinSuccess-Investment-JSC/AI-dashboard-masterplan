@@ -1,12 +1,12 @@
 {
- "checked_at": "2026-12-18",
- "digest": "83d60541f485e3cd",
+ "checked_at": "2026-12-19",
+ "digest": "695fdd34662ee155",
  "series": {
   "ore_dce": {
-   "last_obs": "2026-12-17",
-   "age_days": 1,
-   "stale": false,
-   "n_obs": 1676,
+   "last_obs": "2026-12-04",
+   "age_days": 15,
+   "stale": true,
+   "n_obs": 1667,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
    "benchmark": "Dalian Commodity Exchange Iron Ore Futures (I), chuỗi liên tục do nhà cung cấp dựng",
    "jumps_gt12pct": [
@@ -55,10 +55,10 @@
    ]
   },
   "ore_spot": {
-   "last_obs": "2026-12-17",
-   "age_days": 1,
-   "stale": false,
-   "n_obs": 1817,
+   "last_obs": "2026-12-04",
+   "age_days": 15,
+   "stale": true,
+   "n_obs": 1808,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
    "benchmark": "China Iron Ore (Spot), giá đánh giá hằng ngày",
    "jumps_gt12pct": [
@@ -74,10 +74,10 @@
    "gaps_gt10d": []
   },
   "coal_spot": {
-   "last_obs": "2026-12-17",
-   "age_days": 1,
-   "stale": false,
-   "n_obs": 1793,
+   "last_obs": "2026-12-04",
+   "age_days": 15,
+   "stale": true,
+   "n_obs": 1784,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
    "benchmark": "China Coking Coal (Spot), giá đánh giá hằng ngày",
    "jumps_gt12pct": [],
@@ -89,10 +89,10 @@
    ]
   },
   "scrap_lme": {
-   "last_obs": "2026-12-17",
-   "age_days": 1,
-   "stale": false,
-   "n_obs": 1750,
+   "last_obs": "2026-12-04",
+   "age_days": 15,
+   "stale": true,
+   "n_obs": 1741,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
    "benchmark": "LME Steel Scrap CFR Turkey (Platts) Futures (mã SC), chuỗi liên tục do nhà cung cấp dựng",
    "jumps_gt12pct": [
@@ -129,20 +129,20 @@
    ]
   },
   "rebar_spot": {
-   "last_obs": "2026-12-17",
-   "age_days": 1,
-   "stale": false,
-   "n_obs": 1817,
+   "last_obs": "2026-12-04",
+   "age_days": 15,
+   "stale": true,
+   "n_obs": 1808,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
    "benchmark": "China Rebar (Spot), giá đánh giá hằng ngày",
    "jumps_gt12pct": [],
    "gaps_gt10d": []
   },
   "rb_shfe": {
-   "last_obs": "2026-12-17",
+   "last_obs": "2026-12-18",
    "age_days": 1,
    "stale": false,
-   "n_obs": 1687,
+   "n_obs": 1688,
    "source": "Shanghai Futures Exchange (SHFE), file dữ liệu ngày công khai",
    "benchmark": "SHFE Steel Rebar Futures (RB), hợp đồng chính = open interest lớn nhất trong ngày",
    "jumps_gt12pct": [],
