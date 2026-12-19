@@ -84,7 +84,7 @@
    }
   }
  },
- "last_run": "2026-12-19T01:04:05Z",
+ "last_run": "2026-12-19T09:12:26Z",
  "observations": 3582,
  "new_reported": 0,
  "revised": 0,
@@ -95,8 +95,6 @@
   "warnings": 2
  },
  "review_queue": 7,
- "last_successful_update": "2026-12-19T01:04:05Z",
- "changed_files": [
-  "data/offshore-rigs.js"
- ]
+ "last_successful_update": "2026-12-19T09:12:26Z",
+ "changed_files": []
 }
