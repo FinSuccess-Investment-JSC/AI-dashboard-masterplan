@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "checked_at": "2026-12-20T07:34:45+07:00",
+ "checked_at": "2026-12-20T15:35:16+07:00",
  "provider": "VNDirect finfo",
  "method": "P/E, P/B, vốn hóa của VNDirect tại ngày tham chiếu, điều chỉnh theo giá đóng cửa phiên mới nhất; EPS, BVPS, số cổ phiếu giữ nguyên đến kỳ BCTC sau. median5: trung vị P/E, P/B theo ngày 5 năm gần nhất (VNDirect), bỏ giá trị ≤ 0; P/E hãng của VNDirect không point-in-time (mẫu số đổi bậc trước ngày công bố) và ngành chu kỳ ở đỉnh lợi nhuận có P/E dưới trung vị chưa chắc là rẻ (bẫy giá trị).",
  "units": {

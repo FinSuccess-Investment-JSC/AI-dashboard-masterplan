@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-20T00:34:38.669986+00:00",
+  "run_at": "2026-12-20T08:35:09.126856+00:00",
   "errors": 0,
   "sources": {
     "wti": {
@@ -103,8 +103,8 @@
     "middle_east_crude_exports": {
       "status": "ok",
       "latest_observation": "2026-09-01",
-      "last_success_at": "2026-12-20T00:34:38.669986+00:00",
-      "last_checked_at": "2026-12-20T00:34:38.669986+00:00",
+      "last_success_at": "2026-12-20T08:35:09.126856+00:00",
+      "last_checked_at": "2026-12-20T08:35:09.126856+00:00",
       "error": null
     },
     "sugar_producers": {
@@ -208,8 +208,8 @@
     "vn_power_daily": {
       "status": "ok",
       "latest_observation": "2026-12-17",
-      "last_success_at": "2026-12-20T00:34:38.669986+00:00",
-      "last_checked_at": "2026-12-20T00:34:38.669986+00:00",
+      "last_success_at": "2026-12-20T08:35:09.126856+00:00",
+      "last_checked_at": "2026-12-20T08:35:09.126856+00:00",
       "error": null
     },
     "sugar_world_shares": {
