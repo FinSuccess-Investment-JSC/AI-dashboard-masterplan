@@ -17,9 +17,9 @@ const host = h => { try { return new URL(h).hostname.replace(/^www\./, ''); } ca
 function build(p, o) {
   const P = (window.FERT_DATA && window.FERT_DATA.plants && window.FERT_DATA.plants.plants) || [];
   const rowsAll = P.map(pl => ({pl, np: (pl.products || []).find(x => x.product === 'NPK')})).filter(r => r.np && r.pl.ticker);
-  const plants = rowsAll.filter(r => fin(r.np.capacity_kt) && r.np.capacity_kt > 0).map(r => ({id: r.pl.id, tk: r.pl.ticker, name: r.pl.plant, owner: r.pl.owner, loc: [r.pl.location, r.pl.province_current].filter(Boolean).join(', '),
-    cap: r.np.capacity_kt, note: r.np.capacity_note || '', src: r.np.source, period: r.pl.period || '', out: r.pl.output_note || ''}));
-  const missing = rowsAll.filter(r => !(fin(r.np.capacity_kt) && r.np.capacity_kt > 0)).map(r => ({tk: r.pl.ticker, name: r.pl.plant, loc: r.pl.province_current, note: r.np.capacity_note || ''}));
+  const plants = rowsAll.filter(r => fin(r.np.capacity_kt) && r.np.capacity_kt > 0 && r.np.verification_status !== 'unverified').map(r => ({id: r.pl.id, tk: r.pl.ticker, name: r.pl.plant, owner: r.pl.owner, loc: [r.pl.location, r.pl.province_current].filter(Boolean).join(', '),
+    cap: r.np.capacity_kt, rng: fin(r.np.capacity_max_kt) && r.np.capacity_max_kt > r.np.capacity_kt ? `${nf(r.np.capacity_kt)}–${nf(r.np.capacity_max_kt)}` : '', note: r.np.capacity_note || '', src: r.np.source, period: r.pl.period || '', out: r.pl.output_note || ''}));
+  const missing = rowsAll.filter(r => !(fin(r.np.capacity_kt) && r.np.capacity_kt > 0 && r.np.verification_status !== 'unverified')).map(r => ({tk: r.pl.ticker, name: r.pl.plant, loc: r.pl.province_current, note: r.np.capacity_note || ''}));
   if (!plants.length) return false;
   const total = plants.reduce((s, x) => s + x.cap, 0);
   const co = {};
@@ -32,7 +32,7 @@ function build(p, o) {
   const q = o.panel('·', 'Cấu trúc công suất và phân bố nhà máy NPK');
   const c = o.card('pb-n-cap', 'Công suất sản xuất NPK theo doanh nghiệp và nhà máy', {sub: 'Nghìn tấn/năm · công suất thiết kế, không phải sản lượng · tập dữ liệu theo dõi', cadence: 'event', kind: 'static',
     source: 'FinSuccess tổng hợp từ BCTN, website doanh nghiệp, Petrovietnam, Vinachem (nguồn và kỳ từng nhà máy ở tooltip)',
-    note: 'Tỷ trọng là trong tập dữ liệu theo dõi, không phải thị phần toàn ngành. ' + (ND ? `${ND} cơ sở chưa công bố công suất nên không vào tổng. ` : '') + 'Số công suất thiết kế (BFC 2018, NFC 2012, LAS 2017), không phải sản lượng.'});
+    note: 'Tỷ trọng là trong tập dữ liệu theo dõi, không phải thị phần toàn ngành. ' + (ND ? `${ND} cơ sở chưa công bố công suất nên không vào tổng. ` : '') + (plants.some(x => x.rng) ? 'Nhà máy có nguồn chưa thống nhất tính theo cận dưới, khoảng ở tooltip. ' : '') + 'Công suất thiết kế, không phải sản lượng.'});
   q.append(c.el);
   const body = c.host; body.classList.add('nc'); body.innerHTML = `<div class="nc-kpis"></div><div class="nc-seg" role="group" aria-label="Chế độ xem"><button type="button" data-m="co" aria-pressed="true">Theo doanh nghiệp</button><button type="button" data-m="pl" aria-pressed="false">Theo nhà máy</button></div><button type="button" class="nc-tb" aria-pressed="false">Bảng</button><div class="nc-chart"></div><div class="nc-drill" hidden></div><div class="nc-ins"></div>`;
   const kp = [['Tổng công suất thiết kế', nf(total), 'nghìn tấn/năm'], ['Số nhà máy', String(plants.length), `có công suất công bố${ND ? ` (+${ND} chưa công bố)` : ''}`],
@@ -43,7 +43,7 @@ function build(p, o) {
   const step = max > 600 ? 200 : 100, top = Math.ceil(max / step) * step, ticks = []; for (let v = 0; v <= top; v += step) ticks.push(v);
   let mode = 'co', open = null;
   const tipEl = el('div', 'nc-tip'); tipEl.hidden = true; document.body.append(tipEl);
-  const tipOf = (x, ctot) => `<b>${esc(x.name)}</b><div><u>Doanh nghiệp</u> ${esc(x.tk)} · ${esc(x.owner || '')}</div><div><u>Địa điểm</u> ${esc(x.loc)}</div><div><u>Công suất thiết kế</u> ${nf(x.cap)} nghìn tấn/năm</div><div><u>% công suất ${esc(x.tk)}</u> ${nf(x.cap / ctot * 100, 1)}%</div><div><u>% tập dữ liệu</u> ${nf(x.cap / total * 100, 1)}%</div><div><u>Nguồn, kỳ</u> ${esc(host(x.src))}${x.period ? ' · ' + esc(x.period) : ''}${x.note ? '<br>' + esc(x.note) : ''}</div>`;
+  const tipOf = (x, ctot) => `<b>${esc(x.name)}</b><div><u>Doanh nghiệp</u> ${esc(x.tk)} · ${esc(x.owner || '')}</div><div><u>Địa điểm</u> ${esc(x.loc)}</div><div><u>Công suất thiết kế</u> ${x.rng || nf(x.cap)} nghìn tấn/năm${x.rng ? ' (nguồn chưa thống nhất)' : ''}</div><div><u>% công suất ${esc(x.tk)}</u> ${nf(x.cap / ctot * 100, 1)}%</div><div><u>% tập dữ liệu</u> ${nf(x.cap / total * 100, 1)}%</div><div><u>Nguồn, kỳ</u> ${esc(host(x.src))}${x.period ? ' · ' + esc(x.period) : ''}${x.note ? '<br>' + esc(x.note) : ''}</div>`;
   const place = e => { tipEl.style.left = Math.max(8, Math.min(e.clientX + 14, innerWidth - tipEl.offsetWidth - 8)) + 'px'; tipEl.style.top = Math.max(8, Math.min(e.clientY + 14, innerHeight - tipEl.offsetHeight - 8)) + 'px'; };
   const wire = (n, x, ctot) => { n.addEventListener('mousemove', e => { tipEl.innerHTML = tipOf(x, ctot); tipEl.hidden = false; place(e); }); n.addEventListener('mouseleave', () => { tipEl.hidden = true; }); };
   const axis = `<div class="nc-axis"><span></span><div class="nc-ax"><svg class="chart" width="100%" height="14" role="img" aria-label="Trục công suất, nghìn tấn mỗi năm">${ticks.map(v => `<text x="${v / top * 100}%" y="11" text-anchor="middle">${v}</text>`).join('')}</svg></div><span></span><span></span></div>`;

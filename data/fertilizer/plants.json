@@ -1,10 +1,11 @@
 {
  "meta": {
-  "updated": "2026-11-25",
+  "updated": "2026-12-21",
   "method": "Nhập tay từ tài liệu đã mở (BCTN, website doanh nghiệp, Petrovietnam, Vinachem, báo chuyên ngành); mỗi dòng ghi nguồn và kỳ. Số không xác minh được để null.",
   "source_note": "BCTN, website doanh nghiệp, Petrovietnam, Vinachem, báo chuyên ngành (nguồn ghi theo từng nhà máy)",
   "coord_note": "Tọa độ ước theo khu công nghiệp/xã của nhà máy, chưa đo trên bản đồ địa chính",
-  "note": "Chỉ ghi số liệu có nguồn đã mở; null = chưa xác minh"
+  "note": "Chỉ ghi số liệu có nguồn đã mở; null = chưa xác minh",
+  "npk_note": "NPK: capacity_kt = công suất dùng để cộng (cận dưới khi nguồn chưa thống nhất); capacity_min/max_kt = khoảng; design_capacity_kt = số thiết kế đã công bố (kể cả số cũ hoặc chưa tính). verification_status: verified, conflicting (nguồn chưa thống nhất, cộng theo khoảng), unverified (không cộng). Tổng là của các nhà máy đã thu thập, không phải toàn ngành."
  },
  "plants": [
   {
@@ -69,7 +70,17 @@
      "product": "NPK",
      "capacity_kt": 250,
      "capacity_note": "Công suất thiết kế; công nghệ hóa học (Incro); SX thương mại đầu 2018",
-     "source": "https://baodautu.vn/pvfcco-trao-thau-gan-5000-ty-dong-cho-nhieu-nha-thau-ngoai-d27938.html"
+     "source": "https://baodautu.vn/pvfcco-trao-thau-gan-5000-ty-dong-cho-nhieu-nha-thau-ngoai-d27938.html",
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 250,
+     "npk_type": "NPK hóa học (công nghệ Incro)",
+     "status": "Đang vận hành",
+     "verification_status": "verified",
+     "source_page": null,
+     "source_date": null,
+     "quote": null,
+     "as_of": null
     }
    ],
    "technology": "NPK",
@@ -143,7 +154,17 @@
      "product": "NPK",
      "capacity_kt": 300,
      "capacity_note": "Phức hợp một hạt từ urê nóng chảy, dây chuyền ESPINDESA; chạy thử 8/2020",
-     "source": "https://tapchicongthuong.vn/pvcfc-van-hanh-thu-nghiem-du-an-phan-bon-phuc-hop-tu-urea-nong-chay-73868.htm"
+     "source": "https://tapchicongthuong.vn/pvcfc-van-hanh-thu-nghiem-du-an-phan-bon-phuc-hop-tu-urea-nong-chay-73868.htm",
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 300,
+     "npk_type": "NPK phức hợp một hạt từ urê nóng chảy",
+     "status": "Đang vận hành",
+     "verification_status": "verified",
+     "source_page": null,
+     "source_date": null,
+     "quote": null,
+     "as_of": null
     }
    ],
    "technology": "NPK",
@@ -177,7 +198,17 @@
      "product": "NPK",
      "capacity_kt": 360,
      "capacity_note": "Công suất thiết kế; vận hành từ 12/2017; PVCFC tiếp nhận 4/2024",
-     "source": "https://tapchicongthuong.vn/phan-bon-han-viet-chinh-thuc-ve-chung-nha-voi-dam-ca-mau--dcm-119049.htm"
+     "source": "https://tapchicongthuong.vn/phan-bon-han-viet-chinh-thuc-ve-chung-nha-voi-dam-ca-mau--dcm-119049.htm",
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 360,
+     "npk_type": null,
+     "status": "Đang vận hành",
+     "verification_status": "verified",
+     "source_page": null,
+     "source_date": null,
+     "quote": null,
+     "as_of": null
     }
    ],
    "technology": "NPK",
@@ -360,9 +391,9 @@
    "products": [
     {
      "product": "Supe lân",
-     "capacity_kt": 750,
-     "capacity_note": "Tổng supe lân sau mở rộng 1999–2004",
-     "source": "https://static2.vietstock.vn/vietstock/2018/4/13/1.LAS_2018.4.13_822bb92_LAS_Bao_cao_TN_2017.pdf"
+     "capacity_kt": 800,
+     "capacity_note": "02 dây chuyền, tổng 800 nghìn t/năm (hồ sơ GPMT LAS 2026, tr. 18, 59); sản lượng 2025: 443 nghìn tấn (tr. 52)",
+     "source": "https://thamvan.mae.gov.vn/Uploads/09022026/OHBao%20cao%20de%20xuat%20cap%20GPMT.pdf"
     },
     {
      "product": "Axit sulfuric",
@@ -373,14 +404,26 @@
     {
      "product": "NPK",
      "capacity_kt": 450,
-     "capacity_note": "Suy ra: công suất NPK cả công ty 600 nghìn tấn/năm (BCTN LAS 2017, tổng sau đầu tư) trừ Xí nghiệp Hải Dương 150 nghìn tấn (đã tính riêng) = 450; tránh cộng trùng. Chưa có số công bố riêng theo site.",
-     "source": "https://static2.vietstock.vn/vietstock/2018/4/13/1.LAS_2018.4.13_822bb92_LAS_Bao_cao_TN_2017.pdf"
+     "capacity_note": "Hồ sơ GPMT 2026: công suất NPK 450 nghìn t/năm, 3 dây chuyền (gồm 9,5 nghìn t hữu cơ khoáng); thay cách suy ra cũ (600 − 150)",
+     "source": "https://thamvan.mae.gov.vn/Uploads/09022026/OHBao%20cao%20de%20xuat%20cap%20GPMT.pdf",
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 450,
+     "npk_type": "NPK tạo hạt, 3 xí nghiệp (gồm 9,5 nghìn tấn hữu cơ khoáng)",
+     "status": "Đang vận hành",
+     "verification_status": "verified",
+     "source_page": "18, 59",
+     "source_date": "2026-02-09",
+     "quote": "Công suất sản xuất NPK: 450.000 tấn/năm. Bao gồm sản phẩm phân hữu cơ khoáng: 9.500 tấn/năm",
+     "as_of": "2026-02-09"
     },
     {
      "product": "Lân nung chảy",
-     "capacity_kt": 300,
-     "capacity_note": "Dây chuyền đầu tư năm 2010",
-     "source": "https://static2.vietstock.vn/vietstock/2018/4/13/1.LAS_2018.4.13_822bb92_LAS_Bao_cao_TN_2017.pdf"
+     "capacity_kt": 0,
+     "capacity_note": "Đã dừng sản xuất, thanh lý dây chuyền (BCTN LAS 2023, tr. 69); thiết kế cũ 300 nghìn t/năm, không tính vào công suất hiện hữu",
+     "source": "https://old.supelamthao.vn/assets/images/RptEnterprise/rptenterprise202403220403220322.pdf",
+     "design_capacity_kt": 300,
+     "status": "Đã dừng sản xuất"
     },
     {
      "product": "Khác",
@@ -401,9 +444,10 @@
     "https://static2.vietstock.vn/vietstock/2018/4/13/1.LAS_2018.4.13_822bb92_LAS_Bao_cao_TN_2017.pdf",
     "https://tapchicongthuong.vn/lam-chu-cong-nghe-sop-hien-dai--supe-lam-thao-mo-rong-he-sinh-thai-phan-bon-chat-luong-cao-516208.htm",
     "https://stockbiz.vn/tin-tuc/dgc-tai-sao-cung-quang-apatit-hoa-chat-duc-giang-lai-gap-3-lan-cac-cong-ty-phan-bon/38956636",
-    "https://tapchicongthuong.vn/san-xuat-phan-bon-chua-lan-co-nguy-co--phai-dong-cua-do-thieu-quang-apatit-83761.htm"
+    "https://tapchicongthuong.vn/san-xuat-phan-bon-chua-lan-co-nguy-co--phai-dong-cua-do-thieu-quang-apatit-83761.htm",
+    "https://thamvan.mae.gov.vn/Uploads/09022026/OHBao%20cao%20de%20xuat%20cap%20GPMT.pdf"
    ],
-   "period": "2017 (BCTN)"
+   "period": "2026 (hồ sơ GPMT); 2017 (BCTN) cho NPK, axit"
   },
   {
    "id": "las_haiduong",
@@ -421,9 +465,19 @@
    "products": [
     {
      "product": "NPK",
-     "capacity_kt": 150,
-     "capacity_note": "Dây chuyền đầu tư năm 2003",
-     "source": "https://static2.vietstock.vn/vietstock/2018/4/13/1.LAS_2018.4.13_822bb92_LAS_Bao_cao_TN_2017.pdf"
+     "capacity_kt": null,
+     "capacity_note": "Thiết kế 150 nghìn t/năm (2003). BCTN LAS 2025: tổ chức lại, tinh giản XN NPK Hải Dương (QĐ 80/QĐ-SPLT 21/7/2025, QĐ 89/QĐ-SPLT 07/8/2025); không tính vào tổng",
+     "source": "https://cdn.simplize.vn/simplizevn/report/LAS/Bao_cao_thuong_nien_nam_2025_.zip",
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 150,
+     "npk_type": null,
+     "status": "Tái cơ cấu 2025, chưa rõ còn sản xuất",
+     "verification_status": "unverified",
+     "source_page": "5, 43",
+     "source_date": "2026-03-16",
+     "quote": null,
+     "as_of": "2025-12-31"
     }
    ],
    "technology": "NPK",
@@ -435,7 +489,8 @@
    "cost_mechanism_source": null,
    "output_note": null,
    "sources": [
-    "https://static2.vietstock.vn/vietstock/2018/4/13/1.LAS_2018.4.13_822bb92_LAS_Bao_cao_TN_2017.pdf"
+    "https://static2.vietstock.vn/vietstock/2018/4/13/1.LAS_2018.4.13_822bb92_LAS_Bao_cao_TN_2017.pdf",
+    "https://cdn.simplize.vn/simplizevn/report/LAS/Bao_cao_thuong_nien_nam_2025_.zip"
    ],
    "period": "2017 (BCTN)"
   },
@@ -468,8 +523,18 @@
     {
      "product": "NPK",
      "capacity_kt": null,
-     "capacity_note": "Có sản xuất NPK; công suất chưa xác minh từ nguồn đã mở",
-     "source": "https://tapchicongthuong.vn/cong-ty-cp-phan-bon-mien-nam--50-nam-tu-hao-truyen-thong--vung-buoc-tuong-lai-510897.htm"
+     "capacity_note": "BCTN SFG 2018: chủ trương đầu tư dây chuyền NPK 60 nghìn t/năm (2017); chưa có bằng chứng đã xây",
+     "source": "https://tapchicongthuong.vn/cong-ty-cp-phan-bon-mien-nam--50-nam-tu-hao-truyen-thong--vung-buoc-tuong-lai-510897.htm",
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": null,
+     "npk_type": null,
+     "status": "Chưa rõ",
+     "verification_status": "unverified",
+     "source_page": "27",
+     "source_date": "2018-04-11",
+     "quote": null,
+     "as_of": null
     }
    ],
    "technology": "Supe lân",
@@ -501,9 +566,19 @@
    "products": [
     {
      "product": "NPK",
-     "capacity_kt": 100,
-     "capacity_note": "Chỉ dây chuyền hơi nước thùng quay quyết toán 2023; tổng nhà máy chưa rõ",
-     "source": "https://static2.vietstock.vn/vietstock/2024/3/28/20240328_20240327___sfg___bao_cao_thuong_nien_nam_2023.pdf"
+     "capacity_kt": 150,
+     "capacity_note": "Không dùng một dây chuyền làm công suất nhà máy. BCTN SFG 2022: dây chuyền 150 nghìn t/năm (tr. 31) và dây chuyền 100 nghìn t/năm (QĐ 37/QĐ-HĐQT 28/12/2022, tr. 39); chưa rõ hai dây chuyền có trùng nhau không",
+     "source": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/SFG_Baocaothuongnien_2022.pdf",
+     "capacity_min_kt": 150,
+     "capacity_max_kt": 250,
+     "design_capacity_kt": null,
+     "npk_type": "Tạo hạt hơi nước thùng quay",
+     "status": "Đang vận hành",
+     "verification_status": "conflicting",
+     "source_page": "31, 39",
+     "source_date": "2022",
+     "quote": "Cải tạo dây chuyền hơi nước thùng quay 150.000 tấn/năm tại Nhà máy Phân bón Hiệp Phước",
+     "as_of": "2023-03-17"
     }
    ],
    "technology": "NPK",
@@ -515,7 +590,8 @@
    "cost_mechanism_source": null,
    "output_note": null,
    "sources": [
-    "https://static2.vietstock.vn/vietstock/2024/3/28/20240328_20240327___sfg___bao_cao_thuong_nien_nam_2023.pdf"
+    "https://static2.vietstock.vn/vietstock/2024/3/28/20240328_20240327___sfg___bao_cao_thuong_nien_nam_2023.pdf",
+    "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/SFG_Baocaothuongnien_2022.pdf"
    ],
    "period": "2023"
   },
@@ -535,9 +611,19 @@
    "products": [
     {
      "product": "NPK",
-     "capacity_kt": null,
-     "capacity_note": "Công suất chưa công bố trong nguồn đã mở",
-     "source": "https://static2.vietstock.vn/vietstock/2024/3/28/20240328_20240327___sfg___bao_cao_thuong_nien_nam_2023.pdf"
+     "capacity_kt": 120,
+     "capacity_note": "Tối thiểu 120 nghìn t/năm, 3 dây chuyền (Cổng xúc tiến thương mại Vĩnh Long, 11/03/2020)",
+     "source": "https://vks.vinhlong.gov.vn/portal/wpxttm/xttm/page/xemtin.cpx?item=6049d01c933250171fecb698",
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 120,
+     "npk_type": "3 dây chuyền (gồm 60 nghìn t hơi nước thùng quay)",
+     "status": "Đang vận hành",
+     "verification_status": "verified",
+     "source_page": null,
+     "source_date": "2020-03-11",
+     "quote": "Nhà máy hiện có 03 dây chuyền sản xuất phân NPK với công suất tối thiểu 120.000 tấn/năm.",
+     "as_of": null
     }
    ],
    "technology": "NPK",
@@ -549,7 +635,8 @@
    "cost_mechanism_source": null,
    "output_note": null,
    "sources": [
-    "https://static2.vietstock.vn/vietstock/2024/3/28/20240328_20240327___sfg___bao_cao_thuong_nien_nam_2023.pdf"
+    "https://static2.vietstock.vn/vietstock/2024/3/28/20240328_20240327___sfg___bao_cao_thuong_nien_nam_2023.pdf",
+    "https://vks.vinhlong.gov.vn/portal/wpxttm/xttm/page/xemtin.cpx?item=6049d01c933250171fecb698"
    ],
    "period": "2023"
   },
@@ -577,7 +664,17 @@
      "product": "NPK",
      "capacity_kt": 150,
      "capacity_note": "",
-     "source": "https://tapchicongthuong.vn/phan-lan-van-dien--di-dau-trong-doi-moi-khoa-hoc-cong-nghe-phuc-vu-nong-nghiep-xanh-45045.htm"
+     "source": "https://tapchicongthuong.vn/phan-lan-van-dien--di-dau-trong-doi-moi-khoa-hoc-cong-nghe-phuc-vu-nong-nghiep-xanh-45045.htm",
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 150,
+     "npk_type": null,
+     "status": "Đang vận hành",
+     "verification_status": "verified",
+     "source_page": null,
+     "source_date": null,
+     "quote": null,
+     "as_of": null
     }
    ],
    "technology": "Lân nung chảy",
@@ -618,8 +715,18 @@
     {
      "product": "NPK",
      "capacity_kt": 150,
-     "capacity_note": "Nguồn 2012; nguồn khác (chưa mở) ghi 200 nghìn",
-     "source": "https://vneconomy.vn/cong-ty-co-phan-phan-lan-ninh-binh-niferco.htm"
+     "capacity_note": "150 (VnEconomy 2012), 200 (danh bạ doanh nghiệp), 180 gồm NPK và vô cơ khác (Tạp chí Công Thương 15/12/2026); chưa tìm được hồ sơ môi trường 2026; BCTN 2025 không ghi công suất",
+     "source": "https://cdn.simplize.vn/simplizevn/report/NFC/Bao_cao_thuong_nien_nam_2025_.zip",
+     "capacity_min_kt": 150,
+     "capacity_max_kt": 200,
+     "design_capacity_kt": 150,
+     "npk_type": null,
+     "status": "Đang vận hành",
+     "verification_status": "conflicting",
+     "source_page": "5",
+     "source_date": "2026-03-09",
+     "quote": null,
+     "as_of": "2025-12-31"
     }
    ],
    "technology": "Lân nung chảy",
@@ -633,7 +740,8 @@
    "sources": [
     "https://vneconomy.vn/cong-ty-co-phan-phan-lan-ninh-binh-niferco.htm",
     "https://stockbiz.vn/tin-tuc/dgc-tai-sao-cung-quang-apatit-hoa-chat-duc-giang-lai-gap-3-lan-cac-cong-ty-phan-bon/38956636",
-    "https://viettimes.vn/tkv-se-hiep-thuong-gia-ban-than-cho-san-xuat-phan-bon-post45671.html"
+    "https://viettimes.vn/tkv-se-hiep-thuong-gia-ban-than-cho-san-xuat-phan-bon-post45671.html",
+    "https://cdn.simplize.vn/simplizevn/report/NFC/Bao_cao_thuong_nien_nam_2025_.zip"
    ],
    "period": "2012"
   },
@@ -654,8 +762,18 @@
     {
      "product": "NPK",
      "capacity_kt": 500,
-     "capacity_note": "CSTK theo bảng FPTS 10/2018; hoạt động từ 1973",
-     "source": "https://static1.vietstock.vn/edocs/6238/BFC_20181008_FTS.pdf"
+     "capacity_note": "500 (bảng FPTS 10/2018); 600 (trang giới thiệu cũ binhdien.vn, không ghi ngày); BCTN BFC 2025 không có công suất theo nhà máy",
+     "source": "https://binhdien.vn/gioithieu/about-binh-dien/",
+     "capacity_min_kt": 500,
+     "capacity_max_kt": 600,
+     "design_capacity_kt": 500,
+     "npk_type": null,
+     "status": "Đang vận hành",
+     "verification_status": "conflicting",
+     "source_page": null,
+     "source_date": null,
+     "quote": null,
+     "as_of": null
     }
    ],
    "technology": "NPK",
@@ -668,7 +786,8 @@
    "output_note": null,
    "sources": [
     "https://static1.vietstock.vn/edocs/6238/BFC_20181008_FTS.pdf",
-    "https://static2.vietstock.vn/vietstock/2025/3/31/20250331_20250331___bfc___bao_cao_thuong_nien_nam_2024.pdf"
+    "https://static2.vietstock.vn/vietstock/2025/3/31/20250331_20250331___bfc___bao_cao_thuong_nien_nam_2024.pdf",
+    "https://binhdien.vn/gioithieu/about-binh-dien/"
    ],
    "period": "2018"
   },
@@ -688,9 +807,19 @@
    "products": [
     {
      "product": "NPK",
-     "capacity_kt": 200,
-     "capacity_note": "CSTK theo bảng FPTS 10/2018; hoạt động từ 2015",
-     "source": "https://static1.vietstock.vn/edocs/6238/BFC_20181008_FTS.pdf"
+     "capacity_kt": 150,
+     "capacity_note": "Giai đoạn 1: 200 nghìn t/năm gồm cả NPK và hữu cơ (Thời báo Tài chính 21/10/2015); bài ĐHĐCĐ 2025 ghi duy trì 150 nghìn t/năm; không cộng giai đoạn 2 và phân hữu cơ",
+     "source": "https://thoibaotaichinhvietnam.vn/",
+     "capacity_min_kt": 150,
+     "capacity_max_kt": 200,
+     "design_capacity_kt": 200,
+     "npk_type": "NPK (2 dây chuyền một hạt) và hữu cơ",
+     "status": "Đang vận hành",
+     "verification_status": "conflicting",
+     "source_page": null,
+     "source_date": "2015-10-21",
+     "quote": "Giai đoạn 1… xây dựng nhà máy sản xuất phân bón NPK và hữu cơ, công suất 200.000 tấn/năm",
+     "as_of": null
     }
    ],
    "technology": "NPK",
@@ -703,7 +832,8 @@
    "output_note": null,
    "sources": [
     "https://static1.vietstock.vn/edocs/6238/BFC_20181008_FTS.pdf",
-    "https://static2.vietstock.vn/vietstock/2025/3/31/20250331_20250331___bfc___bao_cao_thuong_nien_nam_2024.pdf"
+    "https://static2.vietstock.vn/vietstock/2025/3/31/20250331_20250331___bfc___bao_cao_thuong_nien_nam_2024.pdf",
+    "https://thoibaotaichinhvietnam.vn/"
    ],
    "period": "2018"
   },
@@ -724,8 +854,18 @@
     {
      "product": "NPK",
      "capacity_kt": 100,
-     "capacity_note": "CSTK theo bảng FPTS 10/2018; hoạt động từ 1997",
-     "source": "https://static1.vietstock.vn/edocs/6238/BFC_20181008_FTS.pdf"
+     "capacity_note": "100 (FPTS 10/2018); 200 (trang giới thiệu cũ binhdien.vn); con số 130 chưa tìm được nguồn",
+     "source": "https://binhdien.vn/gioithieu/about-binh-dien/",
+     "capacity_min_kt": 100,
+     "capacity_max_kt": 200,
+     "design_capacity_kt": 100,
+     "npk_type": null,
+     "status": "Đang vận hành",
+     "verification_status": "conflicting",
+     "source_page": null,
+     "source_date": null,
+     "quote": null,
+     "as_of": null
     }
    ],
    "technology": "NPK",
@@ -738,7 +878,8 @@
    "output_note": null,
    "sources": [
     "https://static1.vietstock.vn/edocs/6238/BFC_20181008_FTS.pdf",
-    "https://static2.vietstock.vn/vietstock/2025/3/31/20250331_20250331___bfc___bao_cao_thuong_nien_nam_2024.pdf"
+    "https://static2.vietstock.vn/vietstock/2025/3/31/20250331_20250331___bfc___bao_cao_thuong_nien_nam_2024.pdf",
+    "https://binhdien.vn/gioithieu/about-binh-dien/"
    ],
    "period": "2018"
   },
@@ -759,8 +900,18 @@
     {
      "product": "NPK",
      "capacity_kt": 75,
-     "capacity_note": "CSTK theo bảng FPTS 10/2018; hoạt động từ 2007",
-     "source": "https://static1.vietstock.vn/edocs/6238/BFC_20181008_FTS.pdf"
+     "capacity_note": "Tổng nhà máy 200 nghìn t/năm sau dây chuyền 2019 (trang BFC, bản sao không chính thức); phần NPK: 75 (FPTS 2018), 110 (tiêu đề GPMT tỉnh Quảng Trị 14/03/2024, trang gốc không còn mở được)",
+     "source": "https://static1.vietstock.vn/edocs/6238/BFC_20181008_FTS.pdf",
+     "capacity_min_kt": 75,
+     "capacity_max_kt": 110,
+     "design_capacity_kt": 75,
+     "npk_type": "Tạo hạt hơi nước thùng quay, urê hóa lỏng (dây chuyền 2019)",
+     "status": "Đang vận hành",
+     "verification_status": "conflicting",
+     "source_page": null,
+     "source_date": "2024-03-14",
+     "quote": null,
+     "as_of": null
     }
    ],
    "technology": "NPK",
@@ -793,9 +944,19 @@
    "products": [
     {
      "product": "NPK",
-     "capacity_kt": 100,
-     "capacity_note": "CSTK theo bảng FPTS 10/2018; hoạt động từ 2005",
-     "source": "https://static1.vietstock.vn/edocs/6238/BFC_20181008_FTS.pdf"
+     "capacity_kt": 50,
+     "capacity_note": "100 (FPTS 10/2018); 50 (trang giới thiệu cũ binhdien.vn); có thêm dây chuyền hữu cơ 9 nghìn t/năm không cộng",
+     "source": "https://binhdien.vn/gioithieu/bdmk/",
+     "capacity_min_kt": 50,
+     "capacity_max_kt": 100,
+     "design_capacity_kt": 100,
+     "npk_type": null,
+     "status": "Đang vận hành",
+     "verification_status": "conflicting",
+     "source_page": null,
+     "source_date": null,
+     "quote": null,
+     "as_of": null
     }
    ],
    "technology": "NPK",
@@ -808,7 +969,8 @@
    "output_note": null,
    "sources": [
     "https://static1.vietstock.vn/edocs/6238/BFC_20181008_FTS.pdf",
-    "https://static2.vietstock.vn/vietstock/2025/3/31/20250331_20250331___bfc___bao_cao_thuong_nien_nam_2024.pdf"
+    "https://static2.vietstock.vn/vietstock/2025/3/31/20250331_20250331___bfc___bao_cao_thuong_nien_nam_2024.pdf",
+    "https://binhdien.vn/gioithieu/bdmk/"
    ],
    "period": "2018"
   },
@@ -828,9 +990,19 @@
    "products": [
     {
      "product": "NPK",
-     "capacity_kt": null,
-     "capacity_note": "Không nêu công suất; hoạt động từ 1998, lũy kế >5 triệu tấn NPK",
-     "source": "https://thuonghieucongluan.com.vn/cong-ty-phan-bon-viet-nhat-jvf-25-nam-dong-hanh-va-phat-trien-cung-nen-nong-nghiep-viet-nam-a197127.html"
+     "capacity_kt": 350,
+     "capacity_note": "Hồ sơ đề xuất cấp GPMT (đăng 11/11/2024): công suất 350 nghìn t/năm, công nghệ tạo hạt hơi nước; sản lượng 2021–2023: 179,5; 114,9; 139,6 nghìn tấn",
+     "source": "https://thamvan.mae.gov.vn/Uploads/11112024/M111.11.%20BC%20GPMT%20PHAN%20BON%20VIET%20-%20NHAT.pdf",
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 350,
+     "npk_type": "Tạo hạt bằng hơi nước",
+     "status": "Đang vận hành",
+     "verification_status": "verified",
+     "source_page": "8–9",
+     "source_date": "2024-11-11",
+     "quote": "Công suất hoạt động của cơ sở: 350.000 tấn/năm",
+     "as_of": "2023-12-31"
     }
    ],
    "technology": "NPK",
@@ -842,7 +1014,8 @@
    "cost_mechanism_source": null,
    "output_note": null,
    "sources": [
-    "https://thuonghieucongluan.com.vn/cong-ty-phan-bon-viet-nhat-jvf-25-nam-dong-hanh-va-phat-trien-cung-nen-nong-nghiep-viet-nam-a197127.html"
+    "https://thuonghieucongluan.com.vn/cong-ty-phan-bon-viet-nhat-jvf-25-nam-dong-hanh-va-phat-trien-cung-nen-nong-nghiep-viet-nam-a197127.html",
+    "https://thamvan.mae.gov.vn/Uploads/11112024/M111.11.%20BC%20GPMT%20PHAN%20BON%20VIET%20-%20NHAT.pdf"
    ],
    "period": "2023",
    "short": "JVF"
@@ -864,8 +1037,18 @@
     {
      "product": "NPK",
      "capacity_kt": null,
-     "capacity_note": "Trang công ty ghi '200.000t NPK' nhưng không rõ là tấn/năm",
-     "source": "https://wp.baconco.aesirx.io/en/about-us/our-factory/"
+     "capacity_note": "Không tìm được nguồn cho 450 nghìn t/năm; website ghi \"sản xuất và phân phối gần 200 000 tấn phân bón NPK\", không phải công suất",
+     "source": "https://baconco.com.vn/ve-chung-toi/nha-may-baconco/",
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": null,
+     "npk_type": null,
+     "status": "Đang vận hành",
+     "verification_status": "unverified",
+     "source_page": null,
+     "source_date": null,
+     "quote": null,
+     "as_of": null
     }
    ],
    "technology": "NPK",
@@ -877,10 +1060,275 @@
    "cost_mechanism_source": null,
    "output_note": null,
    "sources": [
-    "https://wp.baconco.aesirx.io/en/about-us/our-factory/"
+    "https://wp.baconco.aesirx.io/en/about-us/our-factory/",
+    "https://baconco.com.vn/ve-chung-toi/nha-may-baconco/"
    ],
    "period": null,
    "short": "Baconco"
+  },
+  {
+   "id": "dgc_daknong",
+   "plant": "Nhà máy Hóa chất Đức Giang – Đắk Nông",
+   "owner": "Công ty TNHH MTV Hóa chất Đức Giang Đắk Nông (100% DGC)",
+   "ticker": "DGC",
+   "listed": true,
+   "province_current": "Lâm Đồng",
+   "province_old": "Lâm Đồng",
+   "location": "KCN Tâm Thắng, Cư Jút (Đắk Nông cũ)",
+   "lat": 12.7,
+   "lon": 107.85,
+   "coord_note": "Ước lượng thủ công theo vị trí KCN/xã đã biết, sai số vài km",
+   "region": "Tây Nguyên",
+   "products": [
+    {
+     "capacity_kt": 100,
+     "capacity_min_kt": 100,
+     "capacity_max_kt": 200,
+     "design_capacity_kt": 200,
+     "npk_type": null,
+     "status": "Đang vận hành (khánh thành 8/2023)",
+     "verification_status": "conflicting",
+     "source_page": null,
+     "source_date": "2023-12-01",
+     "quote": "công suất 200.000 tấn NPK và 4.800 tấn Kali Sunfat/năm",
+     "as_of": null,
+     "product": "NPK",
+     "capacity_note": "Thiết kế 200 nghìn t/năm (DGC; Báo Lâm Đồng 01/12/2023); SHS 13/03/2025 ghi giai đoạn 1: 100 nghìn t/năm",
+     "source": "https://baolamdong.vn/seu-dau-dan-den-dau-tu-tai-dak-nong-189046.html"
+    }
+   ],
+   "technology": "NPK",
+   "feedstock": "Phân đơn",
+   "feed_supply": null,
+   "feed_supply_status": "unknown",
+   "feed_supply_source": null,
+   "cost_mechanism": null,
+   "cost_mechanism_source": null,
+   "output_note": null,
+   "sources": [
+    "https://baolamdong.vn/seu-dau-dan-den-dau-tu-tai-dak-nong-189046.html"
+   ],
+   "period": "2026-12 (rà soát)"
+  },
+  {
+   "id": "dgc_laocai",
+   "plant": "Hóa chất Đức Giang – Lào Cai (nhà máy NPK)",
+   "owner": "CTCP Hóa chất Đức Giang Lào Cai (DGC)",
+   "ticker": "DGC",
+   "listed": true,
+   "province_current": "Lào Cai",
+   "province_old": "Lào Cai",
+   "location": "KCN Tằng Loỏng, Bảo Thắng",
+   "lat": 22.33,
+   "lon": 104.07,
+   "coord_note": "Ước lượng thủ công theo vị trí KCN/xã đã biết, sai số vài km",
+   "region": "Trung du & miền núi phía Bắc",
+   "products": [
+    {
+     "capacity_kt": 100,
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 100,
+     "npk_type": "NPK hóa học",
+     "status": "Chưa rõ tình trạng hiện tại",
+     "verification_status": "verified",
+     "source_page": null,
+     "source_date": "2021-08-03",
+     "quote": "xây dựng được nhà máy với công suất lên tới 100.000 tấn/năm",
+     "as_of": null,
+     "product": "NPK",
+     "capacity_note": "Website DGC mục G: nhà máy NPK hóa học tới 100 nghìn t/năm (đăng 2014, sửa 03/08/2021); không thấy nguồn nói dùng chung dây chuyền DAP, MAP",
+     "source": "https://ducgiangchem.vn/cong-ty-co-phan-hoa-chat-duc-giang-lao-cai/"
+    }
+   ],
+   "technology": "NPK",
+   "feedstock": "Phân đơn",
+   "feed_supply": null,
+   "feed_supply_status": "unknown",
+   "feed_supply_source": null,
+   "cost_mechanism": null,
+   "cost_mechanism_source": null,
+   "output_note": null,
+   "sources": [
+    "https://ducgiangchem.vn/cong-ty-co-phan-hoa-chat-duc-giang-lao-cai/"
+   ],
+   "period": "2026-12 (rà soát)"
+  },
+  {
+   "id": "apromaco_laocai",
+   "plant": "Nhà máy Supe lân và NPK Lào Cai (Apromaco)",
+   "owner": "Công ty TNHH MTV Supe lân Apromaco Lào Cai (CTCP Vật tư Nông sản)",
+   "ticker": null,
+   "listed": false,
+   "province_current": "Lào Cai",
+   "province_old": "Lào Cai",
+   "location": "KCN Tằng Loỏng, Bảo Thắng",
+   "lat": 22.32,
+   "lon": 104.09,
+   "coord_note": "Ước lượng thủ công theo vị trí KCN/xã đã biết, sai số vài km",
+   "region": "Trung du & miền núi phía Bắc",
+   "products": [
+    {
+     "capacity_kt": 200,
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 200,
+     "npk_type": "2 dây chuyền: 150 nghìn t và 50 nghìn t hơi nước",
+     "status": "Đang vận hành (theo Apromaco)",
+     "verification_status": "verified",
+     "source_page": null,
+     "source_date": "2019-04-15",
+     "quote": "dây chuyền sản xuất NPK 150.000 tấn/năm",
+     "as_of": null,
+     "product": "NPK",
+     "capacity_note": "150 + 50 (hơi nước) nghìn t/năm (Apromaco, bài về chuyến thăm 15/4/2019); dây chuyền số 2 từng bị đình chỉ do khí thải (Nhân Dân, khoảng 2021)",
+     "source": "https://apromaco.vn/apromaco-tang-cuong-nang-luc-san-xuat-npk/"
+    }
+   ],
+   "technology": "NPK",
+   "feedstock": "Phân đơn",
+   "feed_supply": null,
+   "feed_supply_status": "unknown",
+   "feed_supply_source": null,
+   "cost_mechanism": null,
+   "cost_mechanism_source": null,
+   "output_note": null,
+   "sources": [
+    "https://apromaco.vn/apromaco-tang-cuong-nang-luc-san-xuat-npk/"
+   ],
+   "period": "2026-12 (rà soát)"
+  },
+  {
+   "id": "cfc_cantho",
+   "plant": "Nhà máy Phân bón Cò Bay (CFC)",
+   "owner": "CTCP Phân bón và Hóa chất Cần Thơ (Vinachem)",
+   "ticker": null,
+   "listed": false,
+   "province_current": "Cần Thơ",
+   "province_old": "Cần Thơ",
+   "location": "KCN Trà Nóc 1",
+   "lat": 10.11,
+   "lon": 105.72,
+   "coord_note": "Ước lượng thủ công theo vị trí KCN/xã đã biết, sai số vài km",
+   "region": "Đồng bằng sông Cửu Long",
+   "products": [
+    {
+     "capacity_kt": 300,
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 300,
+     "npk_type": "Tạo hạt hơi nước",
+     "status": "Đang vận hành",
+     "verification_status": "verified",
+     "source_page": null,
+     "source_date": null,
+     "quote": "Phân NPK 300.000 tấn/năm",
+     "as_of": null,
+     "product": "NPK",
+     "capacity_note": "Website CFC (không ghi ngày): NPK 300 nghìn t/năm; phân hữu cơ 40 nghìn t/năm tính riêng",
+     "source": "https://cfccobay.com/"
+    }
+   ],
+   "technology": "NPK",
+   "feedstock": "Phân đơn",
+   "feed_supply": null,
+   "feed_supply_status": "unknown",
+   "feed_supply_source": null,
+   "cost_mechanism": null,
+   "cost_mechanism_source": null,
+   "output_note": null,
+   "sources": [
+    "https://cfccobay.com/"
+   ],
+   "period": "2026-12 (rà soát)"
+  },
+  {
+   "id": "namsao",
+   "plant": "Nhà máy NPK Năm Sao",
+   "owner": "CTCP Quốc tế Năm Sao (Five Star)",
+   "ticker": null,
+   "listed": false,
+   "province_current": "Tây Ninh",
+   "province_old": "Tây Ninh",
+   "location": "CCN Long Định, Cần Đước (Long An cũ)",
+   "lat": 10.53,
+   "lon": 106.6,
+   "coord_note": "Ước lượng thủ công theo vị trí KCN/xã đã biết, sai số vài km",
+   "region": "Đồng bằng sông Cửu Long",
+   "products": [
+    {
+     "capacity_kt": null,
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 300,
+     "npk_type": "Tạo hạt hơi nước",
+     "status": "Chưa rõ",
+     "verification_status": "unverified",
+     "source_page": null,
+     "source_date": "2006-09-19",
+     "quote": null,
+     "as_of": null,
+     "product": "NPK",
+     "capacity_note": "300 nghìn t/năm theo Tiền Phong 19/09/2006; nguồn cũ, chỉ báo chí, chưa tính vào tổng",
+     "source": "https://tienphong.vn/"
+    }
+   ],
+   "technology": "NPK",
+   "feedstock": "Phân đơn",
+   "feed_supply": null,
+   "feed_supply_status": "unknown",
+   "feed_supply_source": null,
+   "cost_mechanism": null,
+   "cost_mechanism_source": null,
+   "output_note": null,
+   "sources": [
+    "https://tienphong.vn/"
+   ],
+   "period": "2026-12 (rà soát)"
+  },
+  {
+   "id": "halan",
+   "plant": "Nhà máy Phân bón Hà Lan",
+   "owner": "CTCP Phân bón Hà Lan",
+   "ticker": null,
+   "listed": false,
+   "province_current": "Tây Ninh",
+   "province_old": "Tây Ninh",
+   "location": "KCN Tân Kim, Cần Giuộc (Long An cũ)",
+   "lat": 10.62,
+   "lon": 106.64,
+   "coord_note": "Ước lượng thủ công theo vị trí KCN/xã đã biết, sai số vài km",
+   "region": "Đồng bằng sông Cửu Long",
+   "products": [
+    {
+     "capacity_kt": 100,
+     "capacity_min_kt": null,
+     "capacity_max_kt": null,
+     "design_capacity_kt": 100,
+     "npk_type": "Tạo hạt urê hóa lỏng",
+     "status": "Đang vận hành",
+     "verification_status": "verified",
+     "source_page": null,
+     "source_date": "2025-11-17",
+     "quote": "với công suất 100.000 tấn mỗi năm",
+     "as_of": null,
+     "product": "NPK",
+     "capacity_note": "Diễn đàn Doanh nghiệp 17/11/2025: 100 nghìn t/năm (báo chí)",
+     "source": "https://diendandoanhnghiep.vn/phan-bon-ha-lan-dau-an-10-nam-phat-trien-thi-truong-phia-bac-10164931.html"
+    }
+   ],
+   "technology": "NPK",
+   "feedstock": "Phân đơn",
+   "feed_supply": null,
+   "feed_supply_status": "unknown",
+   "feed_supply_source": null,
+   "cost_mechanism": null,
+   "cost_mechanism_source": null,
+   "output_note": null,
+   "sources": [
+    "https://diendandoanhnghiep.vn/phan-bon-ha-lan-dau-an-10-nam-phat-trien-thi-truong-phia-bac-10164931.html"
+   ],
+   "period": "2026-12 (rà soát)"
   }
  ],
  "raw_regions": [
@@ -1095,5 +1543,90 @@
   "Đức Giang (DGC) Lào Cai: dự án NPK 200 nghìn t (FPTS 2018) chưa xác minh, chưa đưa vào",
   "Lô B – Ô Môn: không có bằng chứng cấp khí cho Đạm Cà Mau; Nam Du–U Minh chưa xác minh",
   "Tọa độ toàn bộ là ước lượng thủ công, chưa đối chiếu bản đồ"
- ]
+ ],
+ "npk_output": {
+  "about": "Sản lượng NPK sản xuất thực tế năm gần nhất. plants = các nhà máy mà số sản lượng bao phủ; hiệu suất = sản lượng ÷ tổng công suất các nhà máy đó (khoảng khi công suất là khoảng). Chỉ số có nguồn.",
+  "rows": [
+   {
+    "company": "LAS",
+    "scope": "Lâm Thao (không gồm Hải Dương)",
+    "plants": [
+     "las_lamthao"
+    ],
+    "year": 2025,
+    "tonnes": 398718,
+    "history": {
+     "2023": 401018,
+     "2024": 383386,
+     "2025": 398718
+    },
+    "source": "https://thamvan.mae.gov.vn/Uploads/09022026/OHBao%20cao%20de%20xuat%20cap%20GPMT.pdf",
+    "source_page": "52",
+    "source_name": "Hồ sơ GPMT LAS 2026, bảng 1.9"
+   },
+   {
+    "company": "BFC",
+    "scope": "Công ty mẹ (nhà máy Long An)",
+    "plants": [
+     "bfc_longan"
+    ],
+    "year": 2025,
+    "tonnes": 450673,
+    "history": {
+     "2024": 411773,
+     "2025": 450673
+    },
+    "source": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/BFC_Baocaothuongnien_2025.pdf",
+    "source_page": "53",
+    "source_name": "BCTN BFC 2025"
+   },
+   {
+    "company": "SFG",
+    "scope": "Toàn công ty",
+    "plants": [
+     "sfg_longthanh",
+     "sfg_hiepphuoc",
+     "sfg_cuulong"
+    ],
+    "year": 2025,
+    "tonnes": 109636,
+    "history": {
+     "2024": 74378,
+     "2025": 109636
+    },
+    "source": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1868028",
+    "source_page": "93",
+    "source_name": "BCTN SFG 2025"
+   },
+   {
+    "company": "NFC",
+    "scope": "Toàn công ty",
+    "plants": [
+     "nfc"
+    ],
+    "year": 2025,
+    "tonnes": 37000,
+    "source": "https://cdn.simplize.vn/simplizevn/report/NFC/Bao_cao_thuong_nien_nam_2025_.zip",
+    "source_page": "5",
+    "source_name": "BCTN NFC 2025"
+   },
+   {
+    "company": "JVF",
+    "scope": "Nhà máy Gò Dầu",
+    "plants": [
+     "jvf"
+    ],
+    "year": 2023,
+    "tonnes": 139564,
+    "history": {
+     "2021": 179481,
+     "2022": 114925,
+     "2023": 139564
+    },
+    "source": "https://thamvan.mae.gov.vn/Uploads/11112024/M111.11.%20BC%20GPMT%20PHAN%20BON%20VIET%20-%20NHAT.pdf",
+    "source_page": "8",
+    "source_name": "Hồ sơ đề xuất cấp GPMT JVF 2024"
+   }
+  ]
+ }
 }
