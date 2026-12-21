@@ -83,3 +83,4 @@ competition_engine/**/*.csv
 !competition_engine/tests/fixtures/*.csv
 !competition_engine/tests/fixtures/survey_demo.xlsx
 # (export zip da duoc chan boi *.zip)
+.embed-try.html

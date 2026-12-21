@@ -52,7 +52,7 @@ export async function launch({ width = 1440, height = 1000 } = {}) {
       await Promise.race([loaded, new Promise((r) => setTimeout(r, 45000))]); await new Promise((r) => setTimeout(r, settle));
     },
     async eval(fn, ...args) {
-      const r = await send('Runtime.evaluate', { expression: `(${fn})(...${JSON.stringify(args)})`, awaitPromise: true, returnByValue: true });
+      const r = await send('Runtime.evaluate', { expression: `(${fn})(...${JSON.stringify(args)})`, awaitPromise: true, returnByValue: true }, 150000);
       if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
       return r.result.value;
     },
