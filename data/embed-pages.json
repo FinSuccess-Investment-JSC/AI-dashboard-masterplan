@@ -47,7 +47,6 @@
     "app/pane-subtabs.js",
     "app/peer-valuation.js",
     "app/research-editorial.js",
-    "app/research-sources.js",
     "app/rs-flow.js",
     "app/sector-assessment.js",
     "app/sector-companies.js",
@@ -83,7 +82,8 @@
     "app/geo-s2.js",
     "app/geo-s3.js",
     "app/geo-s4.js",
-    "app/geo-s6.js"
+    "app/geo-s6.js",
+    "app/research-sources.js"
    ]
   },
   "Dau-khi/embed-mt4.html": {
@@ -306,25 +306,21 @@
    "from": "Dien/index.html",
    "tab": "mt2",
    "drop": [
-    "../Dau-thau/app/procurement.js",
     "../data/company-comparison.js",
     "../data/company-quarterly.js",
     "../data/company-valuation.js",
     "../data/corp-map-re.js",
     "../data/corp-map-thermal.js",
-    "../data/gas-supply.js",
     "../data/gas-tracker.js",
     "../data/pharma-public-data.js",
     "../data/power-backtest-evt.js",
     "../data/power-backtest-nav.js",
     "../data/power-consensus.js",
-    "../data/power-corp-output.js",
     "../data/power-cycle-research.js",
     "../data/power-cycle.js",
     "../data/power-manual.js",
     "../data/power-overview.js",
     "../data/power-plant-summary.js",
-    "../data/procurement/loader.js",
     "../data/rs-flow/power.js",
     "../data/site-nav.js",
     "../data/valuation-backtest/power.js",
@@ -360,11 +356,9 @@
     "app/power-chp-detail.js",
     "app/power-company-workspace.js",
     "app/power-consensus.js",
-    "app/power-corp-output.js",
     "app/power-cycle-core.js",
     "app/power-cycle.js",
     "app/power-finance.js",
-    "app/power-gas-supply.js",
     "app/power-hub.js",
     "app/power-labels.js",
     "app/power-metrics.js",
@@ -410,7 +404,13 @@
     "app/hydro-rainfall.js",
     "app/hydro-reservoirs.js",
     "app/power-hydro-monitor.js",
-    "app/solar-potential.js"
+    "app/solar-potential.js",
+    "../Dau-thau/app/procurement.js",
+    "../data/gas-supply.js",
+    "../data/power-corp-output.js",
+    "../data/procurement/loader.js",
+    "app/power-corp-output.js",
+    "app/power-gas-supply.js"
    ]
   },
   "Bat-dong-san-KCN/embed-mt15.html": {
@@ -1213,7 +1213,6 @@
    "from": "Xay-dung/index.html",
    "tab": "mt2",
    "drop": [
-    "../Dau-thau/app/procurement.js",
     "../data/company-comparison.js",
     "../data/company-quarterly.js",
     "../data/company-valuation.js",
@@ -1237,6 +1236,9 @@
     "app/site-navigation.js",
     "app/valuation-backtest.js",
     "app/xd-finance.js"
+   ],
+   "keep": [
+    "../Dau-thau/app/procurement.js"
    ]
   },
   "Ban-le/embed-mt15.html": {
@@ -1766,7 +1768,6 @@
     "../data/re-map.js",
     "../data/realestate-policy.js",
     "../data/rs-flow/realestate.js",
-    "../data/valuation-backtest/rs.js",
     "../data/valuation-backtest/survivorship.js",
     "app/re-explorer.js",
     "app/re-map.js",
@@ -1776,6 +1777,9 @@
     "app/sector-layout.js",
     "app/sector-runtime.js",
     "app/site-navigation.js"
+   ],
+   "keep": [
+    "../data/valuation-backtest/rs.js"
    ]
   },
   "Bia/embed-mt14.html": {
@@ -1788,7 +1792,6 @@
     "../data/company-comparison.js",
     "../data/cycle/beer-research.js",
     "../data/cycle/beer.js",
-    "../data/valuation-backtest/rs.js",
     "../data/valuation-backtest/survivorship.js",
     "../data/valuation-history.js",
     "app/beer-market.js",
@@ -1796,6 +1799,9 @@
     "app/sector-cycle.js",
     "app/sector-journal.js",
     "app/site-navigation.js"
+   ],
+   "keep": [
+    "../data/valuation-backtest/rs.js"
    ]
   },
   "Ca-tra/embed-mt14.html": {
@@ -2092,7 +2098,6 @@
     "../data/cycle/auto.js",
     "../data/daily-data.js",
     "../data/moto.js",
-    "../data/retail-public-data.js",
     "../data/valuation-backtest/survivorship.js",
     "../data/valuation-history.js",
     "app/auto-sales.js",
@@ -2103,6 +2108,9 @@
     "app/sector-layout.js",
     "app/sector-runtime.js",
     "app/site-navigation.js"
+   ],
+   "keep": [
+    "../data/retail-public-data.js"
    ]
   },
   "Sua/embed-mt14.html": {
@@ -2184,7 +2192,6 @@
     "../data/fmc-monthly.js",
     "../data/seafood-news.js",
     "../data/shrimp-market.js",
-    "../data/valuation-backtest/rs.js",
     "../data/valuation-backtest/survivorship.js",
     "../data/valuation-history.js",
     "app/sector-content.js",
@@ -2193,6 +2200,9 @@
     "app/sector-layout.js",
     "app/sector-runtime.js",
     "app/site-navigation.js"
+   ],
+   "keep": [
+    "../data/valuation-backtest/rs.js"
    ]
   },
   "Van-tai-bien/embed-mt14.html": {
