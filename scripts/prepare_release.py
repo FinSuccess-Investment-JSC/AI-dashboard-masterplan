@@ -45,6 +45,10 @@ def main():
             return f'{attribute}="{parsed.path}?v={digest(local)[:12]}"'
         text=re.sub(r'\b(src|href)="([^"]+)"',asset,text)
         page.write_text(text,encoding='utf-8',newline='\n')  # LF cả trên Windows
+    # Bản nhẹ để trang ngành nhúng chart: sinh lại từ index.html vừa gắn phiên bản (scripts/build_embed_pages.py)
+    from build_embed_pages import build as build_embed
+    for name in build_embed():
+        public_files.add(name)
     manifest={
         'version':args.version,
         'routes':{'home':'./','oil':'Dau-khi/','sugar':'Sugar/','bank':'Bank/','securities':'Chung-khoan/','power':'Dien/','realestate':'Bat-dong-san/','industrial':'Bat-dong-san-KCN/','textile':'Det-may/','port':'Cang-bien/','agri':'Nong-nghiep/','seafood':'Thuy-san/','shipping':'Van-tai-bien/','aviation':'Hang-khong/','steel':'Thep/','construction':'Xay-dung/','materials':'Vat-lieu-xay-dung/','plastic':'Nhua/','insurance':'Bao-hiem/','retail':'Ban-le/','livestock':'Chan-nuoi/','dairy':'Sua/','beer':'Bia/','auto':'O-to-xe-may/','pharma':'Duoc/','fertilizer':'Phan-bon/','chloralkali':'Xut-clo/','telecom':'Vien-thong/','rubber':'Cao-su/','pangasius':'Ca-tra/','shrimp':'Tom/'},

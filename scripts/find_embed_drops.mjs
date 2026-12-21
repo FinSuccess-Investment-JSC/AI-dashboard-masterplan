@@ -1,0 +1,67 @@
+#!/usr/bin/env node
+// Tìm các <script> mà một tab của dashboard không cần, ghi vào data/embed-pages.json cho build_embed_pages.py (21/12/2026).
+// Cách làm: mở bản đầy đủ, chép lại các chart trong tab (vẽ được hay không) và lỗi JS; rồi thử bỏ từng file, nặng trước,
+// giữ việc bỏ nếu mọi chart của tab vẫn y như cũ và không phát sinh lỗi mới. Chạy trên máy (Chrome), mỗi tab ~10–20 phút:
+//   node --experimental-websocket scripts/find_embed_drops.mjs Dau-khi mt2 [mt4 …]
+import { readFileSync, writeFileSync, statSync, unlinkSync } from 'node:fs';
+import { spawn, execFileSync } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { launch } from './cdp.mjs';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), CONF = join(ROOT, 'data/embed-pages.json');
+const [dash, ...tabs] = process.argv.slice(2); if (!dash || !tabs.length) { console.error('Cần: <ngành> <tab> …'); process.exit(1); }
+const PORT = 8765 + Math.floor(Math.random() * 500), srv = spawn('python3', ['-m', 'http.server', PORT, '--bind', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 1200));
+const TAG = /<script\b[^>]*\bsrc="([^"?]+)(?:\?[^"]*)?"[^>]*>\s*<\/script>\n?/g, full = readFileSync(join(ROOT, dash, 'index.html'), 'utf8');
+const size = (p) => { try { return statSync(join(ROOT, dash, p)).size; } catch { return 0; } };
+const all = [...new Set([...full.matchAll(TAG)].map((m) => m[1]).filter((p) => !/^https?:/.test(p)))];
+const TRY = join(ROOT, dash, '.embed-try.html');
+const page = (drop) => full.replace(TAG, (m, p) => (drop.has(p) ? '' : m));
+// Ảnh chụp tab: từng thẻ chart trong pane (khóa = id/data-block-id/tên) → đã vẽ hay chưa; kèm lỗi JS
+async function probe(b, drop, tab) {
+  writeFileSync(TRY, page(drop)); const errs = [];
+  const h = (m) => { if (m.method === 'Runtime.exceptionThrown') errs.push((m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text || '').split('\n')[0]); };
+  b.on(h);
+  await b.goto(`http://127.0.0.1:${PORT}/${dash}/.embed-try.html?lazy=0`, 1500);
+  const snap = await b.eval(async (tab) => {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    for (let i = 0; i < 40 && !document.querySelector(`button[data-tab="${tab}"]`); i++) await sleep(250);
+    document.querySelector(`button[data-tab="${tab}"]`)?.click(); await sleep(2500);
+    const pane = document.getElementById('pane-' + tab); if (!pane) return null;
+    pane.querySelectorAll('details').forEach((d) => { d.open = true; }); await sleep(1500);
+    const out = {};
+    pane.querySelectorAll('.fs-share-host,[data-block-id]').forEach((n, i) => {
+      const t = n.querySelector('h3,.chart-title')?.textContent.replace(/\s+/g, ' ').trim().slice(0, 80);
+      const k = n.id || n.dataset.blockId || t || 'n' + i;
+      const ok = [...n.querySelectorAll('canvas')].some((c) => window.Chart?.getChart(c) && c.width > 100) || [...n.querySelectorAll('svg,table')].some((x) => x.getBoundingClientRect().width > 150 && x.querySelectorAll('path,rect,td').length > 3);
+      out[k] = (out[k] || false) || ok;
+    });
+    return out;
+  }, tab);
+  // gỡ handler
+  return { snap, errs: [...new Set(errs)] };
+}
+const conf = JSON.parse(readFileSync(CONF, 'utf8').trim() || '{"pages":{}}');
+const b = await launch({ width: 1440, height: 9000 });
+try {
+  for (const tab of tabs) {
+    const base = await probe(b, new Set(), tab);
+    if (!base.snap) { console.error(tab, 'không có pane-' + tab); continue; }
+    const want = JSON.stringify(base.snap), drawn = Object.values(base.snap).filter(Boolean).length;
+    console.log(`${dash} ${tab}: ${Object.keys(base.snap).length} thẻ, ${drawn} đã vẽ; lỗi sẵn có: ${base.errs.length}`);
+    const drop = new Set(), cand = all.slice().sort((a, c) => size(c) - size(a));
+    for (const p of cand) {
+      drop.add(p); const r = await probe(b, drop, tab);
+      const bad = !r.snap || JSON.stringify(r.snap) !== want || r.errs.some((e) => !base.errs.includes(e));
+      if (bad) drop.delete(p); else console.log('  bỏ', p, Math.round(size(p) / 1024) + ' KB');
+    }
+    const fin = await probe(b, drop, tab);
+    if (JSON.stringify(fin.snap) !== want) { console.error(tab, 'kiểm lần cuối không khớp, không ghi'); continue; }
+    const kb = [...drop].reduce((s, p) => s + size(p), 0) / 1024, tot = all.reduce((s, p) => s + size(p), 0) / 1024;
+    conf.pages[`${dash}/embed-${tab}.html`] = { from: `${dash}/index.html`, tab, drop: [...drop].sort() };
+    console.log(`${dash} ${tab}: bỏ ${drop.size}/${all.length} file, ${Math.round(kb)}/${Math.round(tot)} KB`);
+    writeFileSync(CONF, JSON.stringify(conf, null, 1) + '\n');
+  }
+} finally { await b.close(); srv.kill(); try { unlinkSync(TRY); } catch {} }
+execFileSync('python3', [join(ROOT, 'scripts/build_embed_pages.py')], { stdio: 'inherit' });
+process.exit();
