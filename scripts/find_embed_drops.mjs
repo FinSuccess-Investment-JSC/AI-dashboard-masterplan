@@ -49,11 +49,11 @@ const conf = JSON.parse(readFileSync(CONF, 'utf8').trim() || '{"pages":{}}');
 const b = await launch({ width: 1440, height: 9000 });
 try {
   for (const tab of tabs) {
-    const base = await probe(b, new Set(), tab);
-    if (!base.snap) { console.error(tab, 'không có pane-' + tab); continue; }
+    const hang = () => ({ snap: null, errs: ['treo'] }), base = await probe(b, new Set(), tab).catch(hang);
+    if (!base.snap) { console.error(dash, tab, base.errs[0] === 'treo' ? 'bản đầy đủ treo khi chụp' : 'không có pane-' + tab); continue; }
     if (!Object.values(base.snap).some(Boolean)) { console.error(dash, tab, 'bản đầy đủ không có chart nào nhận ra là đã vẽ: bỏ qua, không làm bản nhẹ'); continue; }
     // Chụp lại lần nữa: thẻ lúc vẽ lúc không (dựng theo hẹn giờ) không dùng để so
-    const again = await probe(b, new Set(), tab), stable = Object.keys(base.snap).filter((k) => again.snap?.[k] === base.snap[k]);
+    const again = await probe(b, new Set(), tab).catch(hang), stable = Object.keys(base.snap).filter((k) => again.snap?.[k] === base.snap[k]);
     const pick = (s) => JSON.stringify(stable.map((k) => s?.[k] ?? null)), want = pick(base.snap), drawn = stable.filter((k) => base.snap[k]).length;
     console.log(`  ${stable.length}/${Object.keys(base.snap).length} thẻ ổn định, ${drawn} đã vẽ`);
     console.log(`${dash} ${tab}: ${Object.keys(base.snap).length} thẻ, ${drawn} đã vẽ; lỗi sẵn có: ${base.errs.length}`);
@@ -72,7 +72,7 @@ try {
       lot.forEach((p) => drop.delete(p));
       for (const p of lot) { drop.add(p); if (await pass()) console.log('  bỏ', p, Math.round(size(p) / 1024) + ' KB'); else drop.delete(p); }
     }
-    const fin = await probe(b, drop, tab);
+    const fin = await probe(b, drop, tab).catch(hang);
     if (pick(fin.snap) !== want) { console.error(tab, 'kiểm lần cuối không khớp, không ghi'); continue; }
     const kb = [...drop].reduce((s, p) => s + size(p), 0) / 1024, tot = all.reduce((s, p) => s + size(p), 0) / 1024;
     Object.assign(conf, JSON.parse(readFileSync(CONF, 'utf8'))); // chạy song song nhiều ngành: đọc lại trước khi ghi

@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt2, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Cảng &amp; kho bãi Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/sector-boot.js?v=e24b91b2110c"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/value-chain.js?v=a597c7c73610" defer></script>
+<script src="app/data-math.js?v=ed6356aac3af" defer></script>
+<script src="../data/port-public-data.js?v=4e72be9f8d5e" defer></script>
+<script src="app/sector-visuals.js?v=b6d8862318b6" defer></script>
+<script src="app/port-dashboard.js?v=6103b6a582fb" defer></script>
+<script src="../data/port-authority.js?v=6962f7349034" defer></script>
+<script src="app/port-authority.js?v=40ae1690061c" defer></script>
+<link rel="stylesheet" href="app/port-authority.css?v=867aa47386ce">
+<script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
+<script src="app/share-image.js?v=7a5c6618ccbd" defer></script>
+<script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
+<script src="app/dashboard-ui.js?v=08a5cb16b308" defer></script>
+<script src="app/sector-smart.js?v=a3ea2a3e8148" defer></script>
+<script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
+<script src="app/research-layout.js?v=c8b5ec7c66c9" defer></script>
+<script src="app/research-sources.js?v=2e0a8424c403" defer></script>
+<script src="app/research-editorial.js?v=8cb5c80fa3b9" defer></script>
+<script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
+<script src="app/table-fold.js?v=ef1324e22786" defer></script>
+<script src="app/motion.js?v=fdb0c76dabb8" defer></script>
+<script src="app/stock-dom.js?v=8e2aed9c870e" defer></script>
+<script src="app/layout-balance.js?v=1266e321a8da" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="app/source-gap.js?v=f5423408804a" defer></script>
+<script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
+<script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
+<script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<script src="app/link-twin.js?v=87a83a6b7654" defer></script>
+<script src="../data/port-manual.js?v=9ef645cd09a3" defer></script>
+<script src="app/port-listed-data.js?v=c33bc74f9f06" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="app/sector-companies.js?v=147d8d41e151" defer data-label="cảng biển"></script>
+<script src="../data/consensus-port.js?v=c54d8ca85e98" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/valuation-history-chart.js?v=7a82fdf1a53d" defer></script>
+<script src="app/port-anatomy.js?v=0a97a819fb0a" defer></script>
+<link rel="stylesheet" href="app/port-anatomy.css?v=4a66ce3138e7">
+<link rel="stylesheet" href="app/port-corridor.css?v=8a1dbb110c6d">
+<script src="../data/port-hah.js?v=d411f10bbefc" defer></script>
+<script src="app/port-hah.js?v=8bfceb4b271e" defer></script>
+<link rel="stylesheet" href="app/port-hah.css?v=4011fb4c28c7">
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<script src="app/port-frame.js?v=6289363120e6" defer></script>
+<script src="app/port-news.js?v=f38964551577" defer></script>
+<script src="../data/port-policy.js?v=012802ccba5e" defer></script>
+<script src="app/port-policy.js?v=4db0d61a98e8" defer></script>
+<link rel="stylesheet" href="app/port-policy.css?v=ee43c288e12d">
+<script src="app/site-navigation.js?v=e693bd5365c6" data-release="20261221T021313Z-data"></script>
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/port-news.css?v=5bac2debb75b">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/port.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="port" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<style>
+  #pane-mt2 .pp-kpis,
+  #pane-mt2 .pp-flow { display: none !important; }
+</style>
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=387221fa76ea" defer></script>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<script src="app/port-listed.js?v=66105ed24085" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<link rel="stylesheet" href="app/sector-present.css?v=3f5724d7b2ed">
+<script src="app/tab-recap.js?v=83069620729b" defer></script>
+<script src="app/sector-present-config.js?v=19848204153b" defer></script>
+<script src="app/sector-present.js?v=ee864336eb21" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<body data-sector="port">
+<nav data-site-navigation="port"><a data-site-route="home" href="../">Trang tổng</a><a data-site-route="oil" href="../Dau-khi/">Dầu khí</a><a data-site-route="sugar" href="../Sugar/">Đường</a><a data-site-route="bank" href="../Bank/">Ngân hàng</a><a data-site-route="power" href="../Dien/">Điện</a><a data-site-route="realestate" href="../Bat-dong-san/">Bất động sản</a><a data-site-route="textile" href="../Det-may/">Dệt may</a><a data-site-route="port" href="./" aria-current="page">Cảng &amp; kho bãi</a><a data-site-route="seafood" href="../Thuy-san/">Thủy sản</a></nav>
+<div class="fiscbar"><span>Dashboard ngành · Cảng &amp; kho bãi Việt Nam · khung nghiên cứu gốc 09/10/2026 · rà soát 11/12/2026</span></div>
+
+<nav class="majortabs">
+  <button class="majortabbtn active" onclick="showMajorTab('mt1',this)">1. Tổng quan ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt2',this)">2. Cung – Cầu</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt3',this)">3. Giá – Chi phí – Margin</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt4',this)">4. Policy / Trade / Tax</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt6',this)">6. Key players</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt7',this)">7. Chủ đề nóng</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt10',this)">8. Dự án cảng mới</button>
+</nav>
+
+<div class="container">
+  <section class="hero">
+    <h1>Bức tranh ngành cảng &amp; kho bãi <em>Việt Nam</em></h1>
+    <p>Cảng ăn theo sản lượng hàng xuất nhập khẩu và giá bốc xếp; vận tải biển ăn theo cước và giá thuê tàu; kho hàng không ăn theo sân bay. Ba lực khác nhau, đọc tách.</p>
+    <div class="tagrow">
+      <span class="tag">Bản nghiên cứu: 09/10/2026 · rà 09/11/2026</span>
+      <span class="tag">Vận tải, XNK: <a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">NSO, Hải quan</a></span>
+      <span class="tag">Cước container: <a href="https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry" target="_blank" rel="noopener">Drewry WCI</a></span>
+    </div>
+    <div class="insight" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot"></div>
+  </section>
+  <div class="majorpane active" data-tab="mt1" id="pane-mt1">
+    <div class="sectionhead"><div><h2>1. Tổng quan ngành cảng &amp; kho bãi</h2><p>Doanh thu cảng = sản lượng × giá bốc xếp. Sản lượng đi theo xuất nhập khẩu và tuyến tàu mẹ; giá đi theo khung giá sàn của Nhà nước và mức cạnh tranh trong từng cụm cảng.</p></div></div>
+    <section class="grid kpis">
+      <div class="kpi"><div class="label">Vận chuyển hàng hóa đường biển</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-sea"></div></div>
+      <div class="kpi"><div class="label">Xuất nhập khẩu hàng hóa</div><div class="value">—</div><div class="delta"></div><div class="sub">Hải quan</div><div id="spk-trade"></div></div>
+      <div class="kpi"><div class="label">Vận chuyển hàng không của hãng VN</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-air"></div></div>
+      <div class="kpi"><div class="label">Cước container Drewry WCI</div><div class="value">4.609</div><div class="delta">+6% so tuần trước</div><div class="sub">USD/FEU · 17/12/2026</div><div id="spk-wci"></div></div>
+      <div class="kpi"><div class="label">Tàu container cập Hải Phòng + Cái Mép</div><div class="value">—</div><div class="delta"></div><div class="sub">IMF PortWatch</div><div id="spk-portcalls"></div></div>
+      <div class="kpi"><div class="label">P/E cảng &amp; dịch vụ hàng hải</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-pe"></div></div>
+    </section>
+    <div class="card" data-block-id="cg-70" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"></div>
+    <div class="grid two">
+      <div class="card" data-block-id="cg-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Chuỗi giá trị và vị trí doanh nghiệp niêm yết</h3>
+        <p style="font-size:12.5px;line-height:1.6;margin:0">12 doanh nghiệp: cảng (GMD, PHP, SGP, VSC, CDN, DVP, PDN), vận tải biển (HAH), hàng không (SCS, SGN), kho bãi &amp; logistics (TCL, STG).</p>
+      </div>
+      <div class="card" data-block-id="cg-02" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Vị trí trong chu kỳ</h3>
+        <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Container tăng nhưng giảm tốc.</mark> Cả nước <b>+14%</b> (5T/2026) → <b>+9%</b> (9T) → <b>+8%</b> (11T, <b>34,03 triệu TEU</b>), thấp hơn <b>+11%</b> của 2025; hàng qua cảng 11T <b>+15%</b> (gồm cảng thủy nội địa). Tăng trưởng dồn về cảng nước sâu: 6T/2026 PHP <b>+31,5%</b> TEU, Cái Mép Q1 <b>+13%</b>.</p>
+        <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Giá bốc xếp tăng lần hai.</mark> Khung giá sàn Cái Mép, Lạch Huyện <b>+~10%</b> từ <b>01/02/2026</b>, sau lần tăng 10% năm 2024.</p>
+        <p style="font-size:12.5px;line-height:1.65;margin-bottom:0"><mark class="key-phrase">Cung mới đang về.</mark> Hải Phòng thêm khoảng <b>2,5–3 triệu TEU</b> công suất từ 2025 (Lạch Huyện 3–6, Nam Đình Vũ 3); Gemalink 2 vào Q4/2027, Cần Giờ 2030 theo kế hoạch cũ (khởi công đã lùi sang 2027). Lãi 6T/2026 của các cảng tăng 20–100%, nhưng một phần là thu nhập một lần (GMD).</p>
+        <div class="source-note">Nguồn: <a href="https://baochinhphu.vn/giam-thu-tuc-hanh-chinh-hang-hoa-qua-cang-bien-tang-manh-102260528153427691.htm" target="_blank" rel="noopener">Báo Chính phủ – 5T/2026</a> · <a href="https://www.sggp.org.vn/tang-gia-dich-vu-boc-do-container-tai-cang-nuoc-sau-tu-ngay-1-2-post832247.html" target="_blank" rel="noopener">SGGP – tăng giá bốc dỡ từ 1/2</a> · <a href="https://vietstock.vn/2026/05/vi-sao-gemadept-chua-lo-mat-loi-the-truoc-cuoc-dua-cang-bien-o-cai-mep-va-lach-huyen-737-1438822.htm" target="_blank" rel="noopener">Vietstock – cuộc đua cảng Cái Mép, Lạch Huyện</a> · <a href="https://mekongasean.vn/nganh-cang-bien-quy-22026-loat-doanh-nghiep-an-nen-lam-ra-58159.html" target="_blank" rel="noopener">MekongAsean – cảng biển Q2/2026</a></div>
+      </div>
+    </div>
+    <div class="card sector-valuation" style="margin-top:14px" data-block-id="cg-13" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">P/E nhóm cảng, vận tải biển, logistics — theo phiên</div>
+        <div class="chart-sub">lần · rổ mã theo dõi (VNDirect) · mỗi 5 phiên · P/B ở bảng</div>
+        <div id="chSectorVal"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-sector-val"></table></div></details>
+    </div>
+    <div class="port-prices">
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="cg-04" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Cước container Drewry WCI — tổng hợp và theo tuyến</div>
+        <div class="chart-sub">USD/FEU · 29/10/2026 · cột cuối là chỉ số tổng hợp</div>
+        <div id="chWci"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-wci"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cg-05" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Drewry WCI tổng hợp — các tuần gần nhất</div>
+        <div class="chart-sub">USD/FEU</div>
+        <div id="chWciWeeks"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-wci-weeks"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Trang Drewry chỉ hiện tuần mới nhất; script <code>fetch_drewry_wci.py</code> lưu số mỗi lượt job nên chuỗi tuần tự dài thêm từ 15/10/2026 (20/08 và 08/10 mở tay); tuần 22/10 và 29/10 do script lưu, Drewry công bố 29/10/2026. Chưa có chuỗi giá thuê tàu container (Harpex, New ConTex); Nguồn công khai chưa có chỉ số cước container.</div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="cg-06" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
+        <div class="chart-title">Khung giá bốc dỡ container tàu mẹ — Cái Mép, Lạch Huyện</div>
+        <div class="chart-sub">USD/container · hàng XNK · mức sàn – trần của khung</div>
+        <div id="chTariff"></div>
+        <div class="tablewrap" data-no-fold><table class="compare-table"><thead><tr><th>Loại</th><th>TT 39/2023 · từ 15/02/2024</th><th>Sửa QĐ 810 · từ 01/02/2026</th><th>Thay đổi</th></tr></thead><tbody><tr><td>Cont 20'</td><td>57–66</td><td><b>63–73</b></td><td>+~10%</td></tr><tr><td>Cont 40'</td><td>85–97</td><td><b>94–107</b></td><td>+~10%</td></tr><tr><td>Cont &gt;40'</td><td>94–108</td><td><b>103–119</b></td><td>+~10%</td></tr><tr><td>Quá cảnh, trung chuyển 20'</td><td>—</td><td><b>37–44</b></td><td>—</td></tr></tbody></table></div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Khung giá là mức sàn – trần; giá thực thu của từng cảng không công bố. TT 39/2023 tăng ~10% so với TT 54/2018; mức TT 54/2018 theo từng loại cont chưa mở được trang gốc. Khu vực I = cảng từ vĩ tuyến 20 trở lên phía Bắc (Quảng Ninh, Hải Phòng thượng lưu, Thái Bình, Nam Định; không gồm Lạch Huyện), theo TT 39/2023: 36–53 USD/20', 55–81 USD/40'.</div></details>
+        <div class="source-note">Nguồn: <a href="https://www.sggp.org.vn/tang-gia-dich-vu-boc-do-container-tai-cang-nuoc-sau-tu-ngay-1-2-post832247.html" target="_blank" rel="noopener">SGGP – giá bốc dỡ cảng nước sâu từ 1/2/2026</a> · <a href="https://trungtamwto.vn/chuyen-de/25294-chinh-thuc-dieu-chinh-tang-10-gia-boc-do-container-cang-bien" target="_blank" rel="noopener">Trung tâm WTO – TT 39/2023</a></div>
+      </div>
+      <div class="card" data-block-id="cg-07" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Chỉ số giá dịch vụ bốc xếp, kho bãi, vận tải biển</div>
+        <div class="chart-sub">% so cùng kỳ · theo quý</div>
+        <div id="chPpi"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-ppi"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="cg-08" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Cạnh tranh trong cụm Cái Mép – Thị Vải</div>
+        <div class="chart-sub">nghìn TEU tàu mẹ · Q1/2026 · % so cùng kỳ ở bảng</div>
+        <div id="chCaiMep"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-caimep"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>"Bến khác" = tổng cụm 1,94 triệu TEU trừ ba bến có số (TCIT, TCTT, SP-PSA… không công bố riêng trong bài). Chỉ tính container tàu mẹ, không gồm sà lan. Thị phần từng bến ở Hải Phòng chưa có nguồn công khai.</div></details>
+      </div>
+      <div class="card" data-block-id="cg-09" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Cung – cầu container hai cụm cảng chính</div>
+        <div class="chart-sub">triệu TEU/năm</div>
+        <div class="tablewrap"><table class="compare-table"><thead><tr><th>Cụm</th><th>Sản lượng gần nhất</th><th>Công suất mới</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td><b>Hải Phòng</b></td><td>8,35 (2025, +13%) · KH 2026 9,1</td><td>+2,5–3 từ 2025 (Lạch Huyện 3–6, NĐV 3); Bạch Đằng 0,7 cuối 2027</td><td>Cung về trước cầu → <mark class="key-phrase">cạnh tranh giá ở hạ lưu</mark></td></tr><tr><td><b>Cái Mép / TP.HCM</b></td><td>~7,6 (vùng) · Cái Mép tàu mẹ 1,94 Q1/2026 (+13%)</td><td>Gemalink 2 Q4/2027; Cái Mép Hạ; Cần Giờ 4,8 năm 2030 theo kế hoạch cũ, khởi công đã lùi sang 2027 → công suất vùng ~10,5 năm 2030, sản lượng dự báo 12,5–12,7</td><td>Cầu vẫn cao hơn công suất vùng tới 2030</td></tr></tbody></table></div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Công suất Lạch Huyện 5–6 chưa tìm được trang gốc. Chưa có số công suất toàn ngành đã xác minh.</div></details>
+        <div class="source-note">Nguồn: <a href="https://moc.gov.vn/vn/tin-tuc/1184/91079/cang-bien-hai-phong-phan-dau-dat-122-trieu-tan-hang-hoa-thong-qua-trong-nam-2026.aspx" target="_blank" rel="noopener">Bộ Xây dựng – cảng Hải Phòng 2026</a> · <a href="https://vietstock.vn/2026/05/vi-sao-gemadept-chua-lo-mat-loi-the-truoc-cuoc-dua-cang-bien-o-cai-mep-va-lach-huyen-737-1438822.htm" target="_blank" rel="noopener">Vietstock 05/2026</a> · <a href="https://tapchikinhtetaichinh.vn/cang-bien-viet-nam-2026-gia-dich-vu-tang-va-su-phan-hoa-co-phieu-149644.html" target="_blank" rel="noopener">Tạp chí KTTC – cảng biển 2026</a></div>
+      </div>
+    </div>
+    </div>
+    <div class="card pc-card" style="margin-top:14px" data-block-id="cg-60" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot"></div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-62" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot"></div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-63" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot"></div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-64" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot"></div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-65" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot"></div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-66" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot"></div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-03" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Doanh nghiệp theo dõi và biến quyết định của từng nhóm</h3>
+      <div class="tablewrap"><table><thead><tr><th>Nhóm</th><th>Mã</th><th>Doanh thu đến từ</th><th>Biến quyết định</th><th>Đọc ở</th></tr></thead><tbody><tr><td><b>Cảng container nước sâu</b></td><td>GMD · PHP · SGP</td><td>Bốc xếp tàu mẹ ở Lạch Huyện, Cái Mép, Nam Đình Vũ; liên doanh với hãng tàu</td><td>Tuyến tàu mẹ · khung giá Cái Mép, Lạch Huyện · tiến độ bến mới</td><td>Cảng · Dự án cảng mới</td></tr><tr><td><b>Cảng hạ lưu, cảng địa phương</b></td><td>VSC · DVP · CDN · PDN</td><td>Bốc xếp tàu feeder, hàng tổng hợp; dịch vụ bãi</td><td>Cạnh tranh với Lạch Huyện · hàng nội địa · cổ tức</td><td>Cảng</td></tr><tr><td><b>Vận tải biển container</b></td><td>HAH</td><td>Cước tự khai thác tuyến nội Á; cho thuê tàu</td><td>Cước container · giá thuê tàu · đội tàu mới</td><td>Vận tải biển</td></tr><tr><td><b>Hàng không</b></td><td>SCS · SGN</td><td>Phục vụ hàng hóa, phục vụ mặt đất tại Tân Sơn Nhất</td><td>Hàng hóa hàng không · lộ trình sân bay Long Thành</td><td>Kho bãi</td></tr><tr><td><b>Kho bãi &amp; logistics</b></td><td>TCL · STG</td><td>Kho, ICD, depot, vận tải nội địa</td><td>Sản lượng Cát Lái · hàng XNK phía Nam</td><td>Kho bãi</td></tr></tbody></table></div>
+      <div class="source-note">P/E, P/B, vốn hóa cập nhật mỗi phiên (VNDirect); số BCTC chỉ cập nhật khi người dùng yêu cầu.</div>
+    </div>
+  </div>
+  <div class="majorpane" data-tab="mt2" id="pane-mt2">
+  <section class="section">
+    <div class="sectionhead"><div><h2>2. Cung – Cầu</h2><p>Cảng: hàng qua cảng, cầu XNK, sản lượng từng doanh nghiệp. Vận tải biển: khối lượng vận chuyển, cước hàng rời, đội tàu. Kho bãi: hàng không, thủy nội địa.</p></div></div>
+    <h3 class="subhead">Cảng</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="cg-22" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Lượt tàu container cập cảng — theo cảng</div>
+        <div class="chart-sub">lượt/ngày · bình quân trượt 28 ngày · AIS</div>
+        <div id="chPortCalls"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-portcalls"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Số lượt tàu theo AIS do IMF PortWatch ước tính; trễ khoảng 5 ngày; đếm lượt, không phải TEU. Cảng theo ranh giới PortWatch (Cái Mép gồm cả cụm Thị Vải; Sài Gòn không gồm Cát Lái port2085).</div></details>
+      </div>
+      <div class="card" data-block-id="cg-23" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Hàng container xuất/nhập qua cảng Việt Nam — theo tháng</div>
+        <div class="chart-sub">triệu tấn · IMF PortWatch cấp quốc gia</div>
+        <div id="chPwMonthly"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-pw-monthly"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="cg-10" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất nhập khẩu hàng hóa — theo tháng</div>
+        <div class="chart-sub">tỷ USD · cầu của hàng container</div>
+        <div id="chTrade"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-trade"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cg-11" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Hàng hóa và container qua cảng — toàn quốc</div>
+        <div class="chart-sub">% so cùng kỳ · lũy kế theo công bố của Cục Hàng hải và Đường thủy</div>
+        <div id="chThroughput"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-throughput"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Số toàn quốc gồm cả cảng thủy nội địa; chưa rõ có tính hàng quá cảnh. Chưa có chuỗi năm 2015–2024 và lũy kế 9T/2026. Quy hoạch 2030 (QĐ 1579/QĐ-TTg): 1.249–1.494 triệu tấn, 46,3–54,3 triệu TEU (đoạn trích).</div></details>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-12" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <div class="chart-title">Sản lượng cụm cảng và doanh nghiệp</div>
+      <div class="chart-sub">kỳ công bố gần nhất</div>
+      <div class="tablewrap"><table><thead><tr><th>Đối tượng</th><th>Kỳ</th><th>Sản lượng</th><th>So cùng kỳ</th><th>Nguồn</th></tr></thead><tbody><tr><td><b>Toàn quốc</b></td><td>2025</td><td>~1.170 triệu tấn · 34,36 triệu TEU</td><td>+12% · +11%</td><td><a href="https://vmrcc.gov.vn/tin-tuc/cuc-hang-hai-va-duong-thuy-viet-nam-to-chuc-hoi-nghi-tong-ket-cong-tac-nam-2025-va-trien-khai-ke-hoach-nam-2026-1907.html" target="_blank" rel="noopener">Cục Hàng hải và Đường thủy</a></td></tr><tr><td><b>Toàn quốc</b></td><td>5T/2026</td><td>&gt;546 triệu tấn · &gt;15 triệu TEU</td><td>+15% · +14%</td><td><a href="https://baochinhphu.vn/giam-thu-tuc-hanh-chinh-hang-hoa-qua-cang-bien-tang-manh-102260528153427691.htm" target="_blank" rel="noopener">Báo Chính phủ</a></td></tr><tr><td><b>Toàn quốc</b></td><td>11T/2026 (ước)</td><td>&gt;1.140 triệu tấn · 34,03 triệu TEU</td><td>+15% · +8%</td><td><a href="https://baoxaydung.vn/hang-qua-cang-vuot-114-ty-tan-tang-truong-hai-con-so-192261126221424241.htm" target="_blank" rel="noopener">Báo Xây dựng 27/11/2026</a></td></tr><tr><td><b>Cảng Hải Phòng</b></td><td>8T/2026</td><td>134,34 triệu tấn</td><td>+11,7%</td><td><a href="https://bnews.vn/san-luong-hang-hoa-qua-cac-cang-hai-phong-vuot-kich-ban-8-thang/434888.html" target="_blank" rel="noopener">Bnews</a></td></tr><tr><td><b>Khu vực cảng biển Hải Phòng (Cảng vụ)</b></td><td>9T/2026</td><td>90 triệu tấn (74% kế hoạch năm)</td><td>+6,7%</td><td><a href="https://baohaiphong.vn/cang-bien-hai-phong-but-pha-558025.html" target="_blank" rel="noopener">Báo Hải Phòng 09/11/2026</a></td></tr><tr><td><b>Lạch Huyện</b></td><td>01/01–11/12/2026</td><td>&gt;24,2 triệu tấn · &gt;3,4 triệu TEU</td><td>TEU +47%</td><td><a href="https://baoxaydung.vn/cang-bien-lach-huyen-tang-truong-47-don-lan-song-dau-tu-hang-chuc-nghin-ty-dong-192261215142419684.htm" target="_blank" rel="noopener">Báo Xây dựng 15/12/2026</a></td></tr><tr><td><b>Cái Mép – Thị Vải (tàu mẹ)</b></td><td>Q1/2026</td><td>1,94 triệu TEU</td><td>+13%</td><td><a href="https://dttc.sggp.org.vn/cum-cang-cai-mep-thi-vai-don-nhan-gan-2-trieu-teu-sau-3-thang-post133521.html" target="_blank" rel="noopener">SGGP</a></td></tr><tr><td><b>PHP</b></td><td>9T/2026</td><td>38,1 triệu tấn · TEU toàn cảng chưa công bố (HTIT gần 550 nghìn TEU)</td><td>gần +28% · +30,7%</td><td><a href="https://vietstock.vn/2026/10/lai-truoc-thue-cang-hai-phong-tang-55-trong-9-thang-san-luong-container-qua-cac-ben-lach-huyen-dat-550-ngan-teu-737-1506063.htm" target="_blank" rel="noopener">Vietstock 23/10/2026</a></td></tr><tr><td><b>SGP</b></td><td>2025</td><td>11,81 triệu tấn · 280 nghìn TEU</td><td>+15% · +13%</td><td><a href="https://saigonport.vn/wp-content/uploads/2026/04/VN_04-Bao-cao-cua-HDQT-tai-DHDCD-2026.pdf" target="_blank" rel="noopener">SGP – Báo cáo HĐQT 2026</a></td></tr><tr><td><b>GMD · Nam Đình Vũ</b></td><td>2025 · KH 2026</td><td>~1,5 · 1,85 triệu TEU</td><td>—</td><td><a href="https://vietstock.vn/2026/05/vi-sao-gemadept-chua-lo-mat-loi-the-truoc-cuoc-dua-cang-bien-o-cai-mep-va-lach-huyen-737-1438822.htm" target="_blank" rel="noopener">Vietstock</a></td></tr><tr><td><b>Gemalink · CMIT · SSIT</b></td><td>Q1/2026</td><td>523 · 371 · 269 nghìn TEU</td><td>+17% · +14% · +47%</td><td><a href="https://dttc.sggp.org.vn/cum-cang-cai-mep-thi-vai-don-nhan-gan-2-trieu-teu-sau-3-thang-post133521.html" target="_blank" rel="noopener">SGGP</a></td></tr></tbody></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Chưa có sản lượng 2026 của VSC, DVP, PDN, TCL. Mỗi nguồn tính phạm vi khác nhau (tấn, TEU, tàu mẹ, hợp nhất), không cộng các dòng.</div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-79" data-no-recap data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+      <div class="chart-title">Giá trị báo cáo theo cảng vụ hàng hải — theo tháng</div>
+      <div class="chart-sub">đơn vị gốc chưa xác minh · 14 cảng vụ · 12/2023–11/2026</div>
+      <div class="pa-controls" id="paControls"></div>
+      <div id="chPortAuth"></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-portauth"></table></div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-81" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+      <div class="chart-title">Cảng vụ — tháng đóng mới nhất, so tháng trước và cùng kỳ</div>
+      <div class="chart-sub">đơn vị gốc chưa xác minh · chỉ so khi hai kỳ cùng phạm vi</div>
+      <div class="tablewrap"><table id="tbl-pa-latest" class="compare-table"></table></div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-80" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+      <div class="chart-title">Độ phủ dữ liệu và điểm đứt gãy theo cảng vụ</div>
+      <div class="chart-sub">có số / không có số theo tháng · 14 cảng vụ × 37 tháng</div>
+      <div id="paMatrix"></div>
+    </div>
+    <h3 class="subhead">Vận tải biển</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="cg-14" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Vận chuyển hàng hóa đường biển — theo tháng</div>
+        <div class="chart-sub">triệu tấn · doanh nghiệp vận tải Việt Nam</div>
+        <div id="chSea"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-sea"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cg-15" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Cước container FBX theo tuyến (Freightos)</div>
+        <div class="chart-sub">USD/FEU · từ Trung Quốc/Đông Á · ngày đọc gần nhất</div>
+        <div id="chFbx"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-fbx"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Cước ≠ doanh thu cảng: cảng thu giá bốc xếp theo khung của Nhà nước; cước là doanh thu của hãng tàu (HAH). Trang Freightos chỉ hiện số mới nhất, chuỗi tự dài thêm từ 05/11/2026. BDI (hàng rời) xem ở dashboard Vận tải biển.</div></details>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-16" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-76" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot"></div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-77" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot"></div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-78" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot"></div>
+    <h3 class="subhead">Kho bãi</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="cg-17" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Vận chuyển hàng không của hãng Việt Nam — theo tháng</div>
+        <div class="chart-sub">nghìn tấn · NSO</div>
+        <div id="chAir"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-air"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Đây là hàng do hãng hàng không Việt Nam chở, không phải "hàng hóa thông qua cảng hàng không" (mọi hãng, ~1,6 triệu tấn/10T theo báo) — biến doanh thu của SCS, SGN. Chuỗi thông qua cảng chưa có nguồn mở được (caa.gov.vn 404).</div></details>
+      </div>
+      <div class="card" data-block-id="cg-18" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Vận chuyển hàng hóa đường thủy nội địa — theo tháng</div>
+        <div class="chart-sub">triệu tấn · sà lan nối cảng biển với ICD, kho</div>
+        <div id="chInland"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-inland"></table></div></details>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-19" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <div class="chart-title">Kho hàng không, kho bãi: sản lượng và mốc Long Thành</div>
+      <div class="chart-sub">kỳ công bố gần nhất</div>
+      <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Tài sản</th><th>Sản lượng</th><th>Mốc / rủi ro</th><th>Nguồn</th></tr></thead><tbody><tr><td><b>SCS</b></td><td>Nhà ga hàng hóa Tân Sơn Nhất</td><td>Q2/2026: 61.974 tấn (−8%); quốc tế 50.163 tấn (−8%)</td><td>Long Thành: 2 nhà ga hàng hóa × 550 nghìn tấn; nhà ga số 1 chưa chọn nhà đầu tư, SCS dự thầu. Lộ trình chuyển 90% chuyến quốc tế sang Long Thành đến hết 2027</td><td><a href="https://extgw.dsc.com.vn/eback/uploads/BC_SCS_Q2_2026_7b2337abcc.pdf" target="_blank" rel="noopener">DSC – SCS Q2/2026</a> · <a href="https://theleader.vn/scsc-thu-lai-ky-luc-va-khuc-cua-tu-san-bay-long-thanh-d43973.html" target="_blank" rel="noopener">The Leader</a></td></tr><tr><td><b>SGN</b></td><td>Phục vụ mặt đất Tân Sơn Nhất, Đà Nẵng</td><td>—</td><td>Mất khách Vietjet ở Tân Sơn Nhất; chi phí chuẩn bị Long Thành ~53 tỷ</td><td><a href="https://www.dnse.com.vn/senses/tin-tuc/dhdcd-sgn-doanh-thu-6-thang-uoc-dat-816-ty-dong-loi-nhuan-van-bi-nen-boi-chi-phi-long-thanh-35238545" target="_blank" rel="noopener">DNSE</a></td></tr><tr><td><b>TCL</b></td><td>Kho bãi Cát Lái; Tân Cảng Nhơn Trạch, Dĩ An Depot (528 tỷ)</td><td>—</td><td>Tân Cảng Sài Gòn nắm 51%; cổ tức 25%</td><td><a href="https://vietnamfinance.vn/tan-cang-logistics-loi-nhuan-tang-chia-co-tuc-25-nhung-co-phieu-giao-dich-tram-lang-d145280.html" target="_blank" rel="noopener">VietnamFinance</a></td></tr><tr><td><b>STG</b></td><td>Sotrans: kho, ICD, logistics phía Nam</td><td>—</td><td>Chưa có số 2026</td><td>—</td></tr></tbody></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>STG chưa tìm được kế hoạch, kết quả 2026 trên nguồn mở. SGN số 6T chỉ ở đoạn trích, chưa rõ kỳ.</div></details>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt3" id="pane-mt3">
+  <section id="price" class="section">
+    <div class="sectionhead"><div><h2>3. Giá – Chi phí – Margin</h2><p>Giá bốc xếp đi theo khung sàn của Nhà nước; khoảng cách giữa khung tàu mẹ và giá thực tế toàn quốc là chênh lệch biên giữa cảng nước sâu và cảng hạ lưu.</p></div></div>
+    <div class="grid two">
+      <div class="card" data-block-id="cg-24" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá sàn bốc xếp tàu mẹ theo đợt so giá bốc xếp thực tế</div>
+        <div class="chart-sub">2023 = 100 · theo quý · phép tính</div>
+        <div id="chTariffIdx"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-tariff-idx"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Mức sàn TT 54/2018 suy ngược từ TT 39/2023 (+~10%), chưa mở văn bản gốc TT 54. Chỉ số NSO là YoY nối thành mức, gồm mọi loại cảng và hàng.</div></details>
+      </div>
+      <div class="card" data-block-id="cg-25" data-update-kind="document" data-cadence="event" data-refresh-status="snapshot">
+        <div class="chart-title">Giá bốc dỡ container: khu vực I so cảng nước sâu</div>
+        <div class="chart-sub">USD/container hàng XNK · mức sàn – trần</div>
+        <div class="tablewrap" data-no-fold><table class="compare-table"><thead><tr><th>Loại</th><th>Khu vực I (TT 39/2023)</th><th>Cái Mép, Lạch Huyện (QĐ 810 sửa, 01/02/2026)</th><th>Chênh lệch sàn</th></tr></thead><tbody><tr><td>Cont 20'</td><td>36–53</td><td><b>63–73</b></td><td><b>+75%</b></td></tr><tr><td>Cont 40'</td><td>55–81</td><td><b>94–107</b></td><td><b>+71%</b></td></tr></tbody></table></div>
+        <p style="font-size:12.5px;margin:8px 0 0">Khu vực I = cảng biển từ vĩ tuyến 20 trở lên phía Bắc (Quảng Ninh, Hải Phòng, Thái Bình, Nam Định), trừ Lạch Huyện.</p>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Khung khu vực I theo TT 39/2023 từ 15/02/2024; chưa có văn bản điều chỉnh khu vực I năm 2026. Giá thực thu từng cảng không công bố. Khu vực II, III có khung riêng chưa đưa vào.</div></details>
+        <div class="source-note">Nguồn: <a href="https://baophapluat.vn/tu-1522024-dieu-chinh-gia-dich-vu-boc-do-container-cang-bien-post502859.html" target="_blank" rel="noopener">Báo Pháp luật 26/01/2024</a> · <a href="https://trungtamwto.vn/chuyen-de/25294-chinh-thuc-dieu-chinh-tang-10-gia-boc-do-container-cang-bien" target="_blank" rel="noopener">Trung tâm WTO</a> · <a href="https://www.sggp.org.vn/tang-gia-dich-vu-boc-do-container-tai-cang-nuoc-sau-tu-ngay-1-2-post832247.html" target="_blank" rel="noopener">SGGP</a></div>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt4" id="pane-mt4">
+  <!-- Chính sách: app/port-frame.js dời các module này vào Bức tranh ngành › 06 (#of-mt2-plan, #of-mt2-price); nội dung + hình do app/port-policy.js vẽ từ data/port-policy.js. -->
+  <section id="policy" class="section"><div id="port-policy-root">
+    <section class="cgp-module" id="cgp-m-1-1" data-mod="1.1" data-block-id="cg-cs-01" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+    <section class="cgp-module" id="cgp-m-1-2" data-mod="1.2" data-block-id="cg-cs-02" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+    <section class="cgp-module" id="cgp-m-1-3" data-mod="1.3" data-block-id="cg-cs-03" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+    <section class="cgp-module" id="cgp-m-2-1" data-mod="2.1" data-block-id="cg-cs-04" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+    <section class="cgp-module" id="cgp-m-2-2" data-mod="2.2" data-block-id="cg-cs-05" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+  </div></section>
+  </div>
+  <div class="majorpane" data-tab="mt6" id="pane-mt6">
+  <section class="section">
+    <div class="sectionhead"><div><h2>6. Key players</h2><p>12 doanh nghiệp theo bốn nhóm. Bảng so sánh tài chính và định giá hằng ngày ở Tổng quan.</p></div></div>
+    <div class="card" data-block-id="cg-30" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <div class="chart-title">Kế hoạch và kết quả 2026</div>
+      <div class="chart-sub">tỷ đồng · 6T/2026 trừ khi ghi khác · số 9T/2026 của GMD, PHP, CDN, DVP ở tab Chủ đề nóng</div>
+      <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Kế hoạch 2026</th><th>Kết quả gần nhất</th><th>Điểm cần biết</th><th>Nguồn</th></tr></thead><tbody><tr><td><b>GMD</b></td><td>DT 6.500 · LNTT 2.800</td><td>DT 3.214 (+16%) · LNTT 2.267 (+80%) · 81% KH LNTT</td><td>~609 tỷ lãi thoái vốn một lần</td><td><a href="https://mekongasean.vn/gemadept-bao-lai-tang-bang-lan-nho-dot-bien-doanh-thu-tai-chinh-58034.html" target="_blank" rel="noopener">MekongAsean</a></td></tr><tr><td><b>PHP</b></td><td>LNTT 1.520</td><td>DT 1.695 (+37%) · LNTT 1.012 (+92%) · 67% KH</td><td>Lạch Huyện 3–4 (HTIT) khai thác từ 4/2025</td><td><a href="https://mekongasean.vn/nganh-cang-bien-quy-22026-loat-doanh-nghiep-an-nen-lam-ra-58159.html" target="_blank" rel="noopener">MekongAsean</a></td></tr><tr><td><b>SGP</b></td><td>DT 1.554 · LN 481</td><td>Q1: LNTT 159 (+31%)</td><td>Góp 2.899 tỷ vào Cần Giờ</td><td><a href="https://saigonport.vn/wp-content/uploads/2026/04/VN_04-Bao-cao-cua-HDQT-tai-DHDCD-2026.pdf" target="_blank" rel="noopener">SGP</a> · <a href="https://vietnamfinance.vn/quy-dau-nam-2026-doanh-nghiep-cang-bien-dong-loat-bao-lai-lon-d144311.html" target="_blank" rel="noopener">Q1</a></td></tr><tr><td><b>VSC</b></td><td>DT 3.250 · LNTT 750</td><td>DT 1.722 (+16%) · LNTT 381 (+22%)</td><td>Nợ vay 6,5 nghìn tỷ; đầu tư ~2.496 tỷ vào HAH</td><td><a href="https://mekongasean.vn/viconship-bao-lai-tang-64-rot-gan-2500-ty-dong-vao-hah-57970.html" target="_blank" rel="noopener">MekongAsean</a></td></tr><tr><td><b>CDN</b></td><td>DT 2.029 · LNTT 526</td><td>DT 1.007 (+29%) · LNST 240 (+32,5%)</td><td>Cảng Tiên Sa; Liên Chiểu sẽ thay hàng hóa</td><td><a href="https://nhadautu.vn/doanh-nghiep-cang-bien-tang-toc-loi-nhuan-cac-cang-thuoc-vimc-dan-song-d106784.html" target="_blank" rel="noopener">Nhà Đầu Tư</a></td></tr><tr><td><b>DVP</b></td><td>DT 820 · LNTT 460</td><td>DT 335 (+9%) · LN 158 (+20%)</td><td>Cổ tức tối thiểu 600 tỷ trong 2 năm</td><td><a href="https://nhadautu.vn/doanh-nghiep-cang-bien-tang-toc-loi-nhuan-cac-cang-thuoc-vimc-dan-song-d106784.html" target="_blank" rel="noopener">Nhà Đầu Tư</a> · <a href="https://doanhnhan.baophapluat.vn/cang-dinh-vu-dvp-dat-muc-tieu-lai-nam-2026-dat-460-ty-dong-du-chi-toi-thieu-600-ty-dong-co-tuc-trong-hai-nam.html" target="_blank" rel="noopener">KH 2026</a></td></tr><tr><td><b>PDN</b></td><td>LNST 456</td><td>DT 815 (+9%) · LNST 251 (+11%) · ~55% KH</td><td>—</td><td><a href="https://doanhnhan.baophapluat.vn/cang-dong-nai-pdn-bao-lai-quy-ii-cao-nhat-hon-3-nam-hoan-thanh-55-ke-hoach-nam-sau-6-thang.html" target="_blank" rel="noopener">Doanh nhân</a></td></tr><tr><td><b>HAH</b></td><td>DT 5.140 · LNST 1.250 (−11%)</td><td>DT 2.798 (+14%) · LNST 818 (+19%) · ~65% KH</td><td>Đội tàu lên 60.000 TEU năm 2028</td><td><a href="https://mekongasean.vn/dhdcd-hai-an-muc-tieu-lai-giam-11-huy-dong-gan-1900-ty-dong-trai-phieu-55971.html" target="_blank" rel="noopener">MekongAsean</a></td></tr><tr><td><b>SCS</b></td><td>6T đạt 42% KH DT, 47% KH LNTT</td><td>DT 551 (−1%) · LNTT 453 (+1%)</td><td>Sản lượng Q2 −8%; Long Thành</td><td><a href="https://extgw.dsc.com.vn/eback/uploads/BC_SCS_Q2_2026_7b2337abcc.pdf" target="_blank" rel="noopener">DSC</a></td></tr><tr><td><b>SGN</b></td><td>DT 1.534 · LNST 171 (−18%)</td><td>—</td><td>Mất khách Vietjet</td><td><a href="https://www.dnse.com.vn/senses/tin-tuc/dhdcd-sgn-doanh-thu-6-thang-uoc-dat-816-ty-dong-loi-nhuan-van-bi-nen-boi-chi-phi-long-thanh-35238545" target="_blank" rel="noopener">DNSE</a></td></tr><tr><td><b>TCL</b></td><td>DT 2.026 · LN 149</td><td>Q1: DT 442 (+27%) · LNST 32 (+23%)</td><td>Cổ tức 25%</td><td><a href="https://vietnamfinance.vn/tan-cang-logistics-loi-nhuan-tang-chia-co-tuc-25-nhung-co-phieu-giao-dich-tram-lang-d145280.html" target="_blank" rel="noopener">VietnamFinance</a></td></tr><tr><td><b>STG</b></td><td>—</td><td>—</td><td>Chưa có số 2026</td><td>—</td></tr></tbody></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Chỉ tiêu kế hoạch khác nhau giữa các dòng (DT, LNTT, LNST, "LN" theo nguồn trích). Hai chỗ khác chỉ tiêu với consensus (data/consensus-port.js), không phải hai bản số cùng định nghĩa nên giữ cả hai: SGP kế hoạch "LN 481" (nguồn không ghi LNTT hay LNST; 385,12 ÷ 0,8 = 481,4 nên khớp nếu 481 là LNTT, chưa xác minh) so với kế hoạch LNST 385,12; DVP kế hoạch LNTT 460 so với kế hoạch LNST 273,6. Số PDN, SGN, SGP Q1 và kế hoạch VSC, DVP, SCS lấy từ đoạn trích kết quả tìm kiếm; chưa đối chiếu BCTC gốc. Số BCTC chỉ cập nhật khi người dùng yêu cầu.</div></details>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt7" id="pane-mt7">
+    <!-- 28/11/2026: luồng tin theo bố cục trang Điện (app/port-news.js, data/port/news.json → scripts/build_port_news.py → data/port-news.js).
+         Các thẻ chủ đề cũ thành "Chủ đề đang theo dõi" (giữ ý, ngày phân tích, mã chịu tác động, điều kiện kết thúc); thẻ gốc giữ trong details.of-rest ẩn. -->
+    <section class="section"><div id="cb-news" aria-label="Tin ngành Cảng &amp; kho bãi"><p role="status">Đang tải tin ngành Cảng &amp; kho bãi…</p></div></section>
+    <details class="research-fold of-rest"><summary>Thẻ chủ đề cũ</summary><div class="research-detail">
+    <div data-topic-key="haiphong_oversupply" data-topic-segment="Cảng" data-topic-title="Dư cung Hải Phòng">
+      <div class="card" data-block-id="cg-t1" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Lạch Huyện 3–4 (1,1 triệu TEU) khai thác từ 4/2025, Lạch Huyện 5–6 đã vận hành; Nam Đình Vũ 3 (0,65 triệu TEU). Tổng thêm 2,5–3 triệu TEU từ 2025</li><li>Sản lượng Hải Phòng 2025: 8,35 triệu TEU (+13%), KH 2026 9,1 triệu</li><li>Cảng hạ lưu (VSC, DVP) mất hàng tàu lớn sang Lạch Huyện</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▲ PHP · GMD · ▼ VSC · DVP</p>
+        <div class="source-note">Nguồn: <a href="https://tapchicongthuong.vn/ben-so-3--4-lach-huyen-tao-cu-hich--cang-hai-phong--php--tang-toc-voi-loat-du-an-moi-525571.htm" target="_blank" rel="noopener">Tạp chí Công Thương – Lạch Huyện 3–4</a> · <a href="https://vietstock.vn/2026/05/vi-sao-gemadept-chua-lo-mat-loi-the-truoc-cuoc-dua-cang-bien-o-cai-mep-va-lach-huyen-737-1438822.htm" target="_blank" rel="noopener">Vietstock</a></div>
+      </div>
+    </div>
+    <div data-topic-key="tariff_2026" data-topic-segment="Cảng" data-topic-title="Giá bốc xếp tăng 2026">
+      <div class="card" data-block-id="cg-t2" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Cái Mép, Lạch Huyện: 63–73 USD/20', 94–107 USD/40' từ 01/02/2026 (+~10%)</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▲ GMD · PHP · SGP</p>
+        <div class="source-note">Nguồn: <a href="https://www.sggp.org.vn/tang-gia-dich-vu-boc-do-container-tai-cang-nuoc-sau-tu-ngay-1-2-post832247.html" target="_blank" rel="noopener">SGGP</a></div>
+      </div>
+    </div>
+    <div data-topic-key="can_gio" data-topic-segment="Cảng" data-topic-title="Cảng trung chuyển Cần Giờ">
+      <div class="card" data-block-id="cg-t3" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Duyệt nhà đầu tư 29/04/2026: TIL/MSC 49%, VIMC 36%, SGP 15%</li><li>4,8 triệu TEU năm 2030; 16,9 triệu TEU năm 2047; vốn 128.873 tỷ</li><li>TP.HCM thúc khởi công trong 10/2026</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▲ SGP (góp 2.899 tỷ) · ▼ GMD (cạnh tranh trung chuyển, dài hạn)</p>
+        <div class="source-note">Nguồn: <a href="https://www.tinnhanhchungkhoan.vn/tphcm-thuc-nha-dau-tu-du-an-cang-quoc-te-can-gio-khoi-cong-trong-thang-10-post397552.html" target="_blank" rel="noopener">Tin nhanh chứng khoán 14/09/2026</a> · <a href="https://mekongasean.vn/cang-sai-gon-tri-nh-co-dong-phuong-an-gop-von-lam-sieu-cang-can-gio-53938.html" target="_blank" rel="noopener">MekongAsean</a></div>
+      </div>
+    </div>
+    <div data-topic-key="long_thanh" data-topic-segment="Kho bãi" data-topic-title="Sân bay Long Thành">
+      <div class="card" data-block-id="cg-t4" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>2 nhà ga hàng hóa × 550 nghìn tấn + 100 nghìn tấn chuyển phát nhanh</li><li>Nhà ga số 2: Vietnam Airlines; nhà ga số 1 chưa có nhà đầu tư</li><li>ACV dự kiến khai thác từ <b>24/12/2026</b> (trước đó công bố 1/12); một phần nhà ga hàng hóa số 1 phục vụ hàng nội địa cùng ngày, chuyến quốc tế từ 1/2027 (trừ châu Âu, Mỹ)</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▼ SCS · SGN</p>
+        <div class="source-note">Nguồn: <a href="https://theleader.vn/scsc-thu-lai-ky-luc-va-khuc-cua-tu-san-bay-long-thanh-d43973.html" target="_blank" rel="noopener">The Leader</a> · <a href="https://mekongasean.vn/acv-cong-bo-thoi-diem-du-kien-khai-thac-san-bay-long-thanh-61304.html" target="_blank" rel="noopener">MekongAsean 31/10/2026 – ACV</a></div>
+      </div>
+    </div>
+    </div></details>
+  </div>
+  <div class="majorpane" data-tab="mt10" id="pane-mt10">
+    <div class="sectionhead"><div><h2>Dự án cảng mới</h2><p>Công suất mới quyết định giá và thị phần 2027–2030: Hải Phòng nhận cung trước, Cái Mép – Cần Giờ sau.</p></div></div>
+    <div class="grid two">
+      <div class="card" data-block-id="cg-40" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Công suất container mới theo năm khai thác</div>
+        <div class="chart-sub">triệu TEU/năm · chỉ dự án có số công suất</div>
+        <div id="chNewCap"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-newcap"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Gemalink 2: phần tăng thêm ước bằng tổng sau mở rộng (&gt;3 triệu TEU) trừ công suất giai đoạn 1 (1,5 triệu TEU) — là phép tính, không phải số công bố. Lạch Huyện 5–6 và Cái Mép Hạ chưa có công suất, năm khai thác trên trang gốc nên không vẽ.</div></details>
+      </div>
+      <div class="card" data-block-id="cg-41" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Vốn đầu tư các dự án lớn</div>
+        <div class="chart-sub">nghìn tỷ đồng · tổng mức đầu tư công bố</div>
+        <div id="chCapex"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-43" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <div class="chart-title">Đồng hồ công suất sử dụng theo bến — bước 1</div>
+      <div class="chart-sub">% = sản lượng quy năm ÷ công suất thiết kế · phép tính</div>
+      <div class="tablewrap" data-no-fold><table id="tbl-util"></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Chỉ tính bến có cả công suất thiết kế và sản lượng trên trang gốc (evidence): Gemalink GĐ1 1,5 triệu TEU (Gemadept), sản lượng Q1/2026 523 nghìn TEU (SGGP) quy năm ×4; Lạch Huyện 3–4 1,1 triệu TEU, kế hoạch 2026 0,7–0,8 (Tạp chí Công Thương). Chưa có tổng công suất bến đang khai thác của cụm Hải Phòng, Cái Mép (Lạch Huyện 5–6, TCIT, TCTT, Nam Đình Vũ GĐ1–2 chưa xác minh) nên % cụm để trống.</div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="cg-42" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <div class="chart-title">Danh sách dự án</div>
+      <div class="chart-sub">tình trạng đến 09/10/2026; bổ sung Cái Mép Hạ hạ lưu theo bài 15/12/2026</div>
+      <div class="tablewrap" data-no-fold><table><thead><tr><th>Dự án</th><th>Cụm</th><th>Chủ đầu tư · mã</th><th>Công suất</th><th>Vốn</th><th>Tiến độ</th><th>Nguồn</th></tr></thead><tbody>
+      <tr><td><b>Lạch Huyện 3–4 (HTIT)</b></td><td>Hải Phòng</td><td>PHP + TIL/MSC</td><td>1,1 triệu TEU; tàu 14.000 TEU</td><td>—</td><td>Khai thác 4/2025; KH 2026 0,7–0,8 triệu TEU, đầy công suất 2027</td><td><a href="https://tapchicongthuong.vn/ben-so-3--4-lach-huyen-tao-cu-hich--cang-hai-phong--php--tang-toc-voi-loat-du-an-moi-525571.htm" target="_blank" rel="noopener">Tạp chí Công Thương</a></td></tr>
+      <tr><td><b>Lạch Huyện 5–6</b></td><td>Hải Phòng</td><td>Hateco (không niêm yết)</td><td>—</td><td>8.951 tỷ</td><td>—</td><td><a href="https://vietnamfinance.vn/2-ben-cang-tai-cang-lach-huyen-cua-dai-gia-tran-van-ky-tang-von-dau-tu-len-hon-8950-ty-d76584.html" target="_blank" rel="noopener">VietnamFinance</a></td></tr>
+      <tr><td><b>Nam Đình Vũ GĐ3</b></td><td>Hải Phòng</td><td>GMD</td><td>0,65 triệu TEU</td><td>2.800 tỷ</td><td>Khởi công dự kiến 10/2024, khai thác Q4/2025</td><td><a href="https://baodautu.vn/gemadept-dau-tu-cang-nam-dinh-vu-giai-doan-3-voi-cong-suat-650000-teunam-d227192.html" target="_blank" rel="noopener">Báo Đầu tư</a></td></tr>
+      <tr><td><b>Cảng tổng hợp Bạch Đằng</b></td><td>Hải Phòng</td><td>PHP 51%</td><td>0,7 triệu TEU</td><td>4.200 tỷ</td><td>Bến đầu cuối 2027</td><td><a href="https://tapchicongthuong.vn/ben-so-3--4-lach-huyen-tao-cu-hich--cang-hai-phong--php--tang-toc-voi-loat-du-an-moi-525571.htm" target="_blank" rel="noopener">Tạp chí Công Thương</a></td></tr>
+            <tr><td><b>Gemalink GĐ2</b></td><td>Cái Mép</td><td>GMD + CMA CGM</td><td>Tổng &gt;3 triệu TEU; tàu 24.000 TEU</td><td>—</td><td>Động thổ 17/04/2026; khai thác Q4/2027; GĐ3 ~2028–29 (tổng ~4 triệu)</td><td><a href="https://www.gemadept.com.vn/en/groundbreaking-for-gemalink-deep-sea-port-phase-2-elevating-the-status-of-an-international-trade-gateway/" target="_blank" rel="noopener">Gemadept</a></td></tr>
+      <tr><td><b>Cái Mép Hạ</b></td><td>Cái Mép</td><td>Geleximco, ITC, SCIC</td><td>~11 triệu TEU</td><td>50.200 tỷ</td><td>Chủ trương 01/2026; khai thác dự kiến Q4/2028</td><td><a href="https://baodauthau.vn/chay-nuoc-rut-trien-khai-du-an-cang-bien-tai-tphcm-khong-de-nha-dau-tu-vuong-thu-tuc-post196899.html" target="_blank" rel="noopener">Báo Đấu thầu</a></td></tr>
+      <tr><td><b>Cái Mép Hạ hạ lưu (liên danh Vingroup)</b></td><td>Cái Mép</td><td>CTCP Đô thị Du lịch Cần Giờ (Vingroup) đại diện liên danh 5 DN</td><td>Toàn bộ 23,4 triệu TEU/năm</td><td>204.658 tỷ (~7,9 tỷ USD; phần cảng container ~153.550 tỷ)</td><td>TP.HCM chấp thuận chủ trương giữa 11/2026; 3 cầu cảng đầu tiên mục tiêu vận hành 7/2031</td><td><a href="https://nguoiquansat.vn/lien-danh-vingroup-lam-du-an-gan-8-ty-usd-tai-cai-mep-ha-cuoc-dua-cang-nuoc-sau-phia-nam-them-nong-333494.html" target="_blank" rel="noopener">Người Quan Sát 15/12/2026</a></td></tr> <tr><td><b>Cảng trung chuyển Cần Giờ</b></td><td>TP.HCM</td><td>TIL/MSC 49% · VIMC 36% · SGP 15%</td><td>4,8 triệu TEU (2030) → 16,9 (2047)</td><td>128.873 tỷ</td><td>Duyệt nhà đầu tư 29/04/2026; chưa khởi công</td><td><a href="https://www.tinnhanhchungkhoan.vn/tphcm-thuc-nha-dau-tu-du-an-cang-quoc-te-can-gio-khoi-cong-trong-thang-10-post397552.html" target="_blank" rel="noopener">Tin nhanh chứng khoán</a></td></tr>
+      <tr><td><b>Liên Chiểu</b></td><td>Đà Nẵng</td><td>Hạ tầng ngân sách; bến: Adani đề xuất</td><td>Tàu tổng hợp, hàng rời 100.000 tấn; container 6.000–8.000 TEU</td><td>Hạ tầng &gt;3.400 tỷ</td><td>Tình trạng 2026 chưa xác minh</td><td><a href="https://tuoitre.vn/saigontimes/cang-lien-chieu-se-duoc-khoi-cong-cuoi-nam-nay/" target="_blank" rel="noopener">Tuổi Trẻ</a></td></tr>
+      <tr><td><b>Nhà ga hàng hóa Long Thành</b></td><td>Đồng Nai</td><td>Nhà ga 2: Vietnam Airlines; nhà ga 1: chưa chọn</td><td>2 × 550 nghìn tấn</td><td>—</td><td>Áp lực lên SCS từ nửa sau 2027</td><td><a href="https://theleader.vn/scsc-thu-lai-ky-luc-va-khuc-cua-tu-san-bay-long-thanh-d43973.html" target="_blank" rel="noopener">The Leader</a></td></tr>
+      </tbody></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Đã mở trang gốc từng dòng (09/10/2026, data/port/evidence.json). Vốn Lạch Huyện 3–4, Gemalink 2; công suất, ngày khai thác Lạch Huyện 5–6; thông tin Lạch Huyện 7–8 chưa tìm được trang gốc nên để trống/bỏ. Các nguồn lệch nhau về chủ đầu tư Cái Mép Hạ. Chưa có: Lạch Huyện 9–12, Nam Đồ Sơn, Hòn Khoai, Vân Phong, mở rộng SP-SSA, TCTT, ICD mới. Chưa có bảng cung mới theo năm của CTCK.</div></details>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px" data-block-id="cg-50" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+    <h3 style="margin-top:0;font-size:13.5px">Nguồn dữ liệu và khả năng tự động cập nhật</h3>
+    <div class="tablewrap"><table><thead><tr><th>Nhóm dữ liệu</th><th>Nguồn</th><th>Kỳ</th><th>Cách cập nhật</th></tr></thead><tbody><tr><td><b>Vận chuyển hàng hóa đường biển, hàng không, thủy nội địa</b></td><td><a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">Cục Thống kê (NSO) · biểu số liệu tháng</a></td><td>Tháng</td><td>Script mỗi lượt job</td></tr><tr><td><b>Xuất nhập khẩu hàng hóa</b></td><td><a href="https://www.customs.gov.vn/index.jsp?pageId=4&cid=1294" target="_blank" rel="noopener">Cục Hải quan · số liệu thống kê</a></td><td>Tháng</td><td>Script mỗi lượt job (fetch_customs.py)</td></tr><tr><td><b>Chỉ số giá bốc xếp, kho bãi, vận tải biển</b></td><td><a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">Cục Thống kê (NSO) · biểu số liệu tháng</a></td><td>Quý</td><td>Script mỗi lượt job</td></tr><tr><td><b>BDI</b></td><td><a href="https://www.cnbc.com/quotes/.BADI" target="_blank" rel="noopener">Baltic Exchange qua CNBC</a></td><td>Ngày · hiển thị cuối tháng</td><td>Script mỗi lượt job (fetch_markets.py)</td></tr><tr><td><b>P/E, P/B nhóm ngành</b></td><td><a href="https://dstock.vndirect.com.vn/" target="_blank" rel="noopener">VNDirect finfo</a> · rổ mã theo dõi</td><td>Phiên</td><td>Script mỗi lượt job</td></tr><tr><td><b>P/E, P/B, vốn hóa từng mã</b></td><td><a href="https://dstock.vndirect.com.vn/" target="_blank" rel="noopener">VNDirect</a></td><td>Phiên</td><td>Script GitHub mỗi lượt job</td></tr><tr><td><b>Cước container WCI, SCFI</b></td><td><a href="https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry" target="_blank" rel="noopener">Drewry</a></td><td>Tuần (thứ Năm)</td><td>Routine tài liệu thứ Hai</td></tr><tr><td><b>Sản lượng cảng, giá bốc xếp, dự án, chính sách</b></td><td>Cục Hàng hải và Đường thủy, báo chí, IR doanh nghiệp (link tại từng thẻ)</td><td>Quý / theo sự kiện</td><td>Routine tài liệu thứ Hai</td></tr><tr><td><b>Số BCTC doanh nghiệp</b></td><td>BCTC công bố</td><td>Quý / năm</td><td>Khi người dùng yêu cầu</td></tr><tr><td><b>Lượt tàu container cập cảng theo ngày (HP, CM, SG, ĐN)</b></td><td><a href="https://portwatch.imf.org/" target="_blank" rel="noopener">IMF PortWatch · Daily_Ports_Data</a></td><td>Ngày (trễ ~5 ngày)</td><td>Script mỗi lượt job (fetch_portwatch_ports.py)</td></tr><tr><td><b>Hàng container xuất/nhập qua cảng VN</b></td><td><a href="https://widata.vn/" target="_blank" rel="noopener">IMF PortWatch qua WiData (bảng 363)</a></td><td>Tháng</td><td>Routine Wi</td></tr><tr><td><b>Cước container FBX theo tuyến</b></td><td><a href="https://www.freightos.com/enterprise/terminal/freightos-baltic-index-global-container-pricing-index/" target="_blank" rel="noopener">Freightos FBX</a></td><td>Ngày</td><td>Script mỗi lượt job (fetch_fbx.py)</td></tr></tbody></table></div>
+    <div class="source-note" id="wi-built">Giá hàng hóa: IMF Primary Commodity Prices (FRED), EIA, ICE — scripts/build_sector_public.py. PortWatch theo cảng, FBX: script mỗi lượt job; PortWatch quốc gia, định giá: WiData.</div>
+  </div>
+  <div class="footer">Vietnam Ports &amp; Warehousing Dashboard · Dựng từ nguồn công khai có trích dẫn · Khung nghiên cứu 09/10/2026 · rà soát 11/12/2026.</div>
+</div>
+<script>
+/* ---------- tiny SVG chart engine ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs){
+  const e=document.createElementNS(NS,tag);
+  if(attrs){ for(const k in attrs){ e.setAttribute(k, attrs[k]); } }
+  return e;
+}
+function txt(tag,attrs,text){ const e=el(tag,attrs); if(text!==undefined) e.textContent=text; return e; }
+function niceMax(v){
+  if(v<=0) return 1;
+  const mag=Math.pow(10,Math.floor(Math.log10(v)));
+  const n=v/mag;
+  let step;
+  if(n<=1) step=1; else if(n<=2) step=2; else if(n<=2.5) step=2.5; else if(n<=5) step=5; else step=10;
+  return step*mag;
+}
+function fmt(v,d){
+  d = d===undefined?0:d;
+  return Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+let tipEl=null;
+function tipBox(){
+  if(!tipEl){ tipEl=document.createElement('div'); tipEl.className='chtip'; document.body.appendChild(tipEl); }
+  return tipEl;
+}
+function showTip(evt,title,rows){
+  const t=tipBox();
+  t.innerHTML='';
+  const h=document.createElement('div'); h.className='chtip-title'; h.textContent=title; t.appendChild(h);
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='chtip-row';
+    const key=document.createElement('span'); key.className='chtip-key';
+    if(r.color){ const dot=document.createElement('span'); dot.className='chtip-dot'; dot.style.background=r.color; key.appendChild(dot); }
+    const kt=document.createElement('span'); kt.textContent=r.label; key.appendChild(kt);
+    const val=document.createElement('span'); val.className='chtip-val'; val.textContent=r.value;
+    row.appendChild(key); row.appendChild(val);
+    t.appendChild(row);
+  });
+  t.style.display='block';
+  moveTip(evt);
+}
+function moveTip(evt){
+  const t=tipBox();
+  const pad=16;
+  let x=evt.clientX+pad, y=evt.clientY+pad;
+  const rect=t.getBoundingClientRect();
+  if(x+rect.width>window.innerWidth-8) x=evt.clientX-rect.width-pad;
+  if(y+rect.height>window.innerHeight-8) y=evt.clientY-rect.height-pad;
+  t.style.left=x+'px'; t.style.top=y+'px';
+}
+function hideTip(){ if(tipEl) tipEl.style.display='none'; }
+
+function baseSvg(W,H,label){
+  return el('svg',{viewBox:'0 0 '+W+' '+H, width:'100%', height:H, class:'chartsvg', role:'img', 'aria-label':label||''});
+}
+function floatRange(minV,maxV){
+  const span=(maxV-minV)||Math.abs(maxV)||1;
+  const step=niceMax(span/4);
+  const lo=Math.floor((minV-span*0.15)/step)*step;
+  const hi=Math.ceil((maxV+span*0.15)/step)*step;
+  return [minV<0?lo:Math.max(lo,0), hi]; // negative series (YoY %) keep their own floor
+}
+function yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,digits,yMin,steps=4){
+  yMin=yMin||0;
+  const yToPx=(v)=> padT + plotH*(1-(v-yMin)/(yMax-yMin));
+  for(let i=0;i<=steps;i++){
+    const v=yMin+(yMax-yMin)*i/steps;
+    const y=yToPx(v);
+    svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,class:'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'}, fmt(v,digits)));
+  }
+  return yToPx;
+}
+
+/* categorical bar / combo chart */
+function barLineChartBase(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host) return;
+  const cats=opts.categories, n=cats.length;
+  const rotate = opts.rotateLabels===false ? false : n>8;
+  const W=640, H=260;
+  const padL=50,padR=14,padT=14,padB= rotate?56:30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  let maxV=0;
+  opts.series.forEach(s=> s.values.forEach(v=>{ if(v!=null && v>maxV) maxV=v; }));
+  let yMin=0, yMax=niceMax(maxV*1.15);
+  if(opts.zeroBase===false && opts.series.every(s=>s.kind==='line')){
+    let mn=Infinity; opts.series.forEach(s=>s.values.forEach(v=>{ if(v!=null && v<mn) mn=v; }));
+    const r=floatRange(mn,maxV); yMin=r[0]; yMax=r[1];
+  }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin,opts.yGridSteps||4);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const band=plotW/n;
+  const barSeries=opts.series.filter(s=>s.kind!=='line');
+  const lineSeries=opts.series.filter(s=>s.kind==='line');
+  const barW=Math.min(24, band*0.62/(barSeries.length||1));
+  const linePts={};
+  lineSeries.forEach(s=>{ linePts[s.name]=[]; });
+
+  cats.forEach((cat,i)=>{
+    const bandX=padL+i*band;
+    const cx=bandX+band/2;
+    const rows=[];
+    barSeries.forEach((s,si)=>{
+      const v=s.values[i];
+      const gx = cx - (barSeries.length*barW)/2 + si*barW;
+      if(v!=null){
+        const y0=yToPx(0), y1=yToPx(v);
+        const r=el('rect',{x:gx+1,y:Math.min(y0,y1),width:Math.max(barW-2,2),height:Math.max(Math.abs(y0-y1),1),rx:3,ry:3,fill:s.color, opacity: s.confArr && s.confArr[i]===false ? 0.55 : 1});
+        r.appendChild(txt('title',{},cat+' — '+s.name+': '+fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+        svg.appendChild(r);
+        if(i===n-1){ svg.appendChild(txt('text',{x:gx+barW/2,y:Math.min(y0,y1)-6,'text-anchor':'middle',class:'endlabel',fill:s.color},fmt(v,opts.digits))); }
+        rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color});
+      }
+    });
+    lineSeries.forEach(s=>{
+      const v=s.values[i];
+      if(v!=null){ linePts[s.name].push([cx, yToPx(v)]); rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color}); }
+      else { linePts[s.name].push(null); }
+    });
+    const hit=el('rect',{x:bandX,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, cat, rows));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    hit.addEventListener('focus',e=>showTip({clientX:bandX+ (host.getBoundingClientRect ? host.getBoundingClientRect().left:0), clientY:80}, cat, rows));
+    hit.addEventListener('blur',hideTip);
+    svg.appendChild(hit);
+    const lx=cx, ly=padT+plotH+14;
+    const everyN = opts.maxLabels ? Math.max(1,Math.ceil(n/opts.maxLabels)) : n>24 ? Math.ceil(n/18) : 1;
+    if(i%everyN===0 || i===n-1){
+      const label=txt('text',{x:lx,y:ly,'text-anchor': rotate?'end':'middle',class:'catlabel'}, opts.tickLabels?.[i]||cat);
+      if(rotate) label.setAttribute('transform','rotate(-40 '+lx+' '+ly+')');
+      svg.appendChild(label);
+    }
+  });
+
+  const endLabelY=[];
+  lineSeries.forEach(s=>{
+    const pts=linePts[s.name].filter(p=>p);
+    if(pts.length>1){
+      let d='', pen=false;
+      linePts[s.name].forEach(p=>{if(!p){pen=false;return;}d+=(pen?' L':' M')+p[0]+','+p[1];pen=true;});
+      svg.appendChild(el('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.strokeWidth||2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    }
+    linePts[s.name].forEach((p,i)=>{
+      if(!p) return;
+      if(s.markers!==false){
+        const c=el('circle',{cx:p[0],cy:p[1],r:3.5,fill:s.color,stroke:'var(--card)','stroke-width':1.5});
+        svg.appendChild(c);
+      }
+      if(i===n-1){
+        let ly=p[1]-12;
+        while(endLabelY.some(v=>Math.abs(v-ly)<13)) ly-=14;
+        endLabelY.push(ly);
+        svg.appendChild(txt('text',{x:p[0],y:ly,'text-anchor':'middle',class:'endlabel',fill:s.color}, fmt(s.values[i],opts.digits)));
+      }
+    });
+  });
+
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* single-series line chart, evenly spaced (for monthly world price) */
+function lineChartBase(containerId, opts){
+  const labels=opts.labels, n=labels.length;
+  const W=640,H=260;
+  const padL=44,padR=14,padT=14,padB=30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxV=Math.max.apply(null, opts.values);
+  const minV=Math.min.apply(null, opts.values);
+  let yMin=0, yMax=niceMax(maxV*1.1);
+  if(opts.zeroBase===false){ const r=floatRange(minV,maxV); yMin=r[0]; yMax=r[1]; }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const step=plotW/(n-1);
+  const pts=opts.values.map((v,i)=>[padL+i*step, yToPx(v)]);
+  const areaD='M'+pts.map(p=>p[0]+','+p[1]).join(' L')+' L'+pts[pts.length-1][0]+','+(padT+plotH)+' L'+pts[0][0]+','+(padT+plotH)+' Z';
+  svg.appendChild(el('path',{d:areaD,fill:opts.color,opacity:0.1}));
+  const lineD='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  svg.appendChild(el('path',{d:lineD,fill:'none',stroke:opts.color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  labels.forEach((lab,i)=>{
+    const showTick = (i%Math.max(1,Math.ceil(n/10))===0)||i===n-1;
+    const hit=el('rect',{x:padL+i*step-step/2,y:padT,width:step,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, lab, [{label:opts.seriesName||'Giá trị',value:fmt(opts.values[i],opts.digits)+(opts.unit?(' '+opts.unit):''),color:opts.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(hit);
+    const c=el('circle',{cx:pts[i][0],cy:pts[i][1],r:2.6,fill:opts.color,stroke:'var(--card)','stroke-width':1});
+    svg.appendChild(c);
+    if(showTick){
+      svg.appendChild(txt('text',{x:pts[i][0],y:padT+plotH+14,'text-anchor':'middle',class:'catlabel'}, lab));
+    }
+    if(i===n-1){ svg.appendChild(txt('text',{x:pts[i][0],y:pts[i][1]-10,'text-anchor':'end',class:'endlabel',fill:opts.color}, fmt(opts.values[i],opts.digits))); }
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* chart-type switcher (assets/chart-types.js): native view = renderer above */
+function barLineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return barLineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.categories,tickLabels:opts.tickLabels,series:opts.series.map(s=>({name:s.name,color:s.color,kind:s.kind,values:s.values,conf:s.confArr,strokeWidth:s.strokeWidth})),unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,stackable:opts.stackable,aria:opts.ariaLabel},()=>barLineChartBase(containerId,opts));
+}
+function lineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return lineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.labels,series:[{name:opts.seriesName||'Giá trị',color:opts.color,kind:'line',values:opts.values}],unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,aria:opts.ariaLabel},()=>lineChartBase(containerId,opts));
+}
+
+/* multi-series real-date range/dot chart (VN price) */
+function rangeDotChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.dots(document.getElementById(containerId),opts))return;
+  const W=640,H=260;
+  const padL=48,padR=14,padT=14,padB=28;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const domainStart=opts.domain[0].getTime(), domainEnd=opts.domain[1].getTime();
+  const xOf=(d)=> padL + plotW*( (d.getTime()-domainStart) / (domainEnd-domainStart) );
+  let maxV=0;
+  opts.series.forEach(s=> s.points.forEach(p=>{ if(p.high>maxV) maxV=p.high; }));
+  const yMax=niceMax(maxV*1.1);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  for(let y=opts.domain[0].getFullYear(); y<=opts.domain[1].getFullYear(); y++){
+    const d=new Date(y+'-01-01T00:00:00');
+    if(d<opts.domain[0]||d>opts.domain[1]) continue;
+    const x=xOf(d);
+    svg.appendChild(el('line',{x1:x,x2:x,y1:padT,y2:padT+plotH,class:'gridline'}));
+    svg.appendChild(txt('text',{x:x,y:padT+plotH+13,'text-anchor':'start',class:'catlabel'}, String(y)));
+  }
+  opts.series.forEach(s=>{
+    s.points.forEach(p=>{
+      const d=new Date(p.date+'T00:00:00');
+      const x=xOf(d);
+      const yLow=yToPx(p.low), yHigh=yToPx(p.high), yMid=yToPx(p.mid);
+      if(p.high>p.low){ svg.appendChild(el('line',{x1:x,x2:x,y1:yHigh,y2:yLow,stroke:s.color,'stroke-width':2,opacity:0.55})); }
+      const c=el('circle',{cx:x,cy:yMid,r: p.conf===false?4:4.5, fill: p.conf===false? 'var(--card)':s.color, stroke:s.color,'stroke-width':2});
+      const hit=el('circle',{cx:x,cy:yMid,r:13,fill:'transparent',class:'hitband',tabindex:'0'});
+      const label=p.label+(p.conf===false?' (độ tin cậy thấp)':'');
+      hit.addEventListener('pointerenter',e=>showTip(e, p.date.split('-').reverse().join('/'), [{label:label,value:fmt(p.low)+'–'+fmt(p.high)+' đ/kg',color:s.color}]));
+      hit.addEventListener('pointermove',moveTip);
+      hit.addEventListener('pointerleave',hideTip);
+      svg.appendChild(hit);
+      svg.appendChild(c);
+    });
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* horizontal compare bars — single snapshot, N entities */
+function hbarCompare(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.hbar(document.getElementById(containerId),opts))return;
+  const items=opts.items, n=items.length;
+  const W=640, padT=8, padB=8, rowH=Math.max(38,(260-padT-padB)/n); /* same total height as the other charts */
+  const H=padT+padB+rowH*n;
+  const padL=8, padR=64, labelW=opts.labelW||112;
+  const plotW=W-padL-padR-labelW;
+  const maxV=niceMax(Math.max.apply(null, items.map(it=>it.value))*1.15);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  items.forEach((it,i)=>{
+    const y=padT+i*rowH;
+    const barH=Math.min(rowH-16,30), barY=y+(rowH-barH)/2;
+    const bw=plotW*(it.value/maxV);
+    svg.appendChild(txt('text',{x:padL+labelW-8,y:y+rowH/2+4,'text-anchor':'end',class:'catlabel',style:'font-weight:700'}, it.label));
+    const r=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,rx:4,ry:4,fill:it.color});
+    r.appendChild(txt('title',{},it.label+': '+fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    const hit=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, it.label, [{label:opts.unit||'Giá trị', value:fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):''), color:it.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(r);
+    svg.appendChild(txt('text',{x:padL+labelW+bw+8,y:y+rowH/2+4,class:'endlabel',fill:'var(--ink2)'}, fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    svg.appendChild(hit);
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function balanceBarChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.balance(document.getElementById(containerId),opts))return;
+  const labels=opts.labels, values=opts.values, every=opts.labelEvery||1, digits=opts.digits??1;
+  const W=640,H=260,padL=52,padR=20,padT=16,padB=38;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxAbs=Math.max(opts.minScale||1, Math.max.apply(null, values.map(v=>Math.abs(v))))*1.2;
+  const zeroY=padT+plotH/2;
+  const svg=baseSvg(W,H,opts.ariaLabel||containerId);
+  [-1,0,1].forEach(t=>{
+    const y=zeroY-(plotH/2)*t;
+    svg.appendChild(el('line',{x1:padL,y1:y,x2:W-padR,y2:y,class:t===0?'axisline':'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'},fmt(t*maxAbs,digits)));
+  });
+  const band=plotW/labels.length, barW=Math.max(1,Math.min(46, band*(every>1?0.8:0.55)));
+  values.forEach((v,i)=>{
+    const x=padL+i*band+(band-barW)/2;
+    const yVal=zeroY-(plotH/2)*(v/maxAbs);
+    const y=Math.min(zeroY,yVal);
+    const h=Math.max(1,Math.abs(zeroY-yVal));
+    const color=v>=0?(opts.colors?.[0]||S3):(opts.colors?.[1]||S2);
+    svg.appendChild(el('rect',{x:x,y:y,width:barW,height:h,rx:every>1?0:4,ry:every>1?0:4,fill:color,opacity:.9}));
+    const hit=el('rect',{x:padL+i*band,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:every>1?'-1':'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, labels[i], [{label:opts.name||'Cung - cầu', value:fmt(v,digits)+' '+(opts.unit||''), color:color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    if(every===1) svg.appendChild(txt('text',{x:x+barW/2,y:v>=0?y-5:y+h+12,'text-anchor':'middle',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));
+    if((i%every===0&&labels.length-1-i>=every/2)||i===labels.length-1) svg.appendChild(txt('text',{x:x+barW/2,y:H-14,'text-anchor':'middle',class:'catlabel'},labels[i]));
+    svg.appendChild(hit);
+  });
+  if(every>1){const i=values.length-1,v=values[i],x=padL+i*band+band/2,yVal=zeroY-(plotH/2)*(v/maxAbs);svg.appendChild(txt('text',{x:x-4,y:v>=0?yVal-6:yVal+14,'text-anchor':'end',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));}
+  svg.appendChild(txt('text',{x:padL,y:H-4,class:'axislabel'},opts.unit||''));
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function sparkline(id, values, color){
+  const host=document.getElementById(id);
+  if(!host) return;
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.spark(host,values,color))return;
+  const W=100,H=26,pad=3;
+  const maxV=Math.max.apply(null, values), minV=Math.min.apply(null, values);
+  const range=(maxV-minV)||1;
+  const step=(W-pad*2)/(values.length-1);
+  const pts=values.map((v,i)=>[pad+i*step, H-pad-(H-pad*2)*((v-minV)/range)]);
+  const d='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  host.appendChild(el('path',{d:d,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0.55}));
+  const last=pts[pts.length-1];
+  host.appendChild(el('circle',{cx:last[0],cy:last[1],r:2.4,fill:color}));
+}
+
+function fillTable(id, headers, rows){
+  const t=document.getElementById(id);
+  if(!t) return;
+  const thead=el('thead' ); // not svg NS, use html
+  t.innerHTML='';
+  const theadHtml=document.createElement('thead');
+  const trh=document.createElement('tr');
+  headers.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; trh.appendChild(th); });
+  theadHtml.appendChild(trh); t.appendChild(theadHtml);
+  const tbody=document.createElement('tbody');
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    r.forEach(c=>{ const td=document.createElement('td'); td.textContent=c; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+}
+
+function showMajorTab(key, btn){
+  document.querySelectorAll(".majorpane").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".majortabbtn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll('.majorpane[data-tab="'+key+'"]').forEach(x=>x.classList.add("active"));
+  const activeBtn = btn || Array.from(document.querySelectorAll(".majortabbtn")).find(x => (x.getAttribute("onclick") || "").indexOf("'"+key+"'") >= 0);
+  if(activeBtn) activeBtn.classList.add("active");
+  if(location.hash !== "#"+key) history.replaceState(null, "", "#"+key);
+}
+const initialTab = (location.hash || "").replace("#", "");
+if(document.querySelector('.majorpane[data-tab="'+initialTab+'"]')) showMajorTab(initialTab);
+window.addEventListener("hashchange", () => {
+  const nextTab = (location.hash || "").replace("#", "");
+  if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
+});
+</script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
+<script>window.SECTOR_CYCLE_KEY='port';window.SECTOR_CYCLE_TAB='mt15';</script>
+</body>
+</html>

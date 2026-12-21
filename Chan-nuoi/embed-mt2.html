@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt2, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Chăn nuôi Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/sector-boot.js?v=e24b91b2110c"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/value-chain.js?v=a597c7c73610" defer></script>
+<script src="app/data-math.js?v=ed6356aac3af" defer></script>
+<script src="../data/agri-public-data.js?v=361a9f64f366" defer></script>
+<script src="../data/livestock-public-data.js?v=c4d3e28822d0" defer></script>
+<script src="app/sector-visuals.js?v=e9a02f556077" defer></script>
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<script src="app/livestock-config.js?v=529b7d58778b" defer></script>
+<script src="app/pkg-dashboard.js?v=825665c9ec7d" defer></script>
+<script src="app/hog-dashboard.js?v=92bb463ec4de" defer></script>
+<script src="app/livestock-picture-calc.js?v=3dd1d66740ac" defer></script>
+<script src="app/livestock-picture-feed.js?v=da6d3c0ad813" defer></script>
+<script src="app/livestock-picture-hog.js?v=8641cb774bfa" defer></script>
+<link rel="stylesheet" href="app/livestock-chain.css?v=24ca15c1d872">
+<link rel="stylesheet" href="app/hog-dashboard.css?v=593db865c2b8">
+<script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
+<script src="app/share-image.js?v=7a5c6618ccbd" defer></script>
+<script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
+<script src="app/dashboard-ui.js?v=08a5cb16b308" defer></script>
+<script src="app/sector-smart.js?v=a3ea2a3e8148" defer></script>
+<script src="../data/company-comparison.js?v=0704d9e8cfd7" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="app/sector-companies.js?v=147d8d41e151" defer data-label="chăn nuôi"></script>
+<script src="../data/consensus-livestock.js?v=1bb77d00f9a6" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/valuation-history-chart.js?v=7a82fdf1a53d" defer></script>
+<script src="../data/valuation-backtest/survivorship.js?v=629e6ce5de81" defer></script>
+<script src="app/valuation-backtest.js?v=0ee9a7b72e8e" defer></script>
+<script src="app/pkg-shim.js?v=d953110f5aa0" defer></script>
+<script src="app/company-trend.js?v=cbd06a3f5d6f" defer></script>
+<script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
+<script src="app/research-sources.js?v=2e0a8424c403" defer></script>
+<script src="app/research-editorial.js?v=53be49980eb9" defer></script>
+<script src="../data/livestock-policy.js?v=8babb3581d52" defer></script>
+<script src="app/livestock-policy.js?v=21f65c60da23" defer></script>
+<link rel="stylesheet" href="app/livestock-policy.css?v=4768dc746c95">
+<script src="app/livestock-news.js?v=a2d6b1d6da88" defer></script>
+<script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
+<script src="app/table-fold.js?v=ef1324e22786" defer></script>
+<script src="app/motion.js?v=fdb0c76dabb8" defer></script>
+<script src="app/stock-dom.js?v=8e2aed9c870e" defer></script>
+<script src="app/layout-balance.js?v=1266e321a8da" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="app/source-gap.js?v=f5423408804a" defer></script>
+<script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
+<script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
+<script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<script src="app/pkg-frame.js?v=b064817b9aaa" defer></script>
+<link rel="stylesheet" href="app/pkg-frame.css?v=03c9cd033dc9">
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/livestock-news.css?v=b25fd41b74a0">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<script src="app/outlook-config.js?v=fbec0f693137" defer></script>
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/livestock.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="livestock" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<style>
+  #pane-mt2 .pp-kpis,
+  #pane-mt2 .pp-flow { display: none !important; }
+</style>
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=387221fa76ea" defer></script>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<!-- Lớp trình bày dùng chung (Phase C, 14/12/2026): đầu pane, mục 0.2/1.2/1.3, selector phân khúc, link chart; không đổi số liệu -->
+<link rel="stylesheet" href="app/sector-present.css?v=3f5724d7b2ed">
+<script src="app/sector-present-config.js?v=fbf6539f3a5e" defer></script>
+<script src="app/sector-present.js?v=ee864336eb21" defer></script>
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<body data-sector="retail" data-pkg="livestock">
+<nav data-site-navigation="livestock" aria-label="Điều hướng dashboard ngành"></nav>
+<div class="fiscbar"><span>Dashboard ngành · Chăn nuôi · tách khỏi Nông nghiệp &amp; thực phẩm 26/11/2026</span></div>
+
+<nav class="majortabs">
+  <button class="majortabbtn active" onclick="showMajorTab('mt1',this)">Tổng quan ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt2',this)">Bức tranh ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt14',this)">Tài chính ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt7',this)">Chủ đề nóng</button>
+</nav>
+
+<div class="container">
+  <section class="hero">
+    <h1>Ngành <em>chăn nuôi heo</em> Việt Nam</h1>
+    <p>Giá heo hơi quyết định doanh thu; giá ngô, khô đậu nhập khẩu và tỷ giá quyết định giá thành.</p>
+  </section>
+  <div class="majorpane active" data-tab="mt1" id="pane-mt1">
+    <div class="sectionhead"><div><h2>Tổng quan ngành chăn nuôi</h2></div></div>
+  </div>
+  <div class="majorpane" data-tab="mt2" id="pane-mt2">
+  <section class="section">
+    <div class="sectionhead"><div><h2>Bức tranh ngành</h2><p></p></div></div>
+    <section class="grid kpis">
+      <div class="kpi"><div class="label">Giá heo hơi toàn quốc</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-hog"></div></div>
+      <div class="kpi"><div class="label">Thức ăn gia súc sản xuất</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-feed"></div></div>
+      <div class="kpi"><div class="label">Giá khô đậu tương</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-soy"></div></div>
+      <div class="kpi"><div class="label">P/E rổ chăn nuôi</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-pe"></div></div>
+      <!-- 28/11/2026 (khung chuẩn Điện): ô số sub-tab Chăn nuôi heo, tính trong livestock-config.js từ LIVESTOCK_DATA.evidence (NSO) -->
+      <div class="kpi"><div class="label">Tổng đàn heo so cùng kỳ</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-herd"></div></div>
+      <div class="kpi"><div class="label">Thịt heo hơi xuất chuồng (lũy kế)</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-pigout"></div></div>
+    </section>
+    <!-- research-layout.js dựng lưới giá vào #supply-world / #supply-vietnam (khung chung của gói); để rỗng -->
+    <div class="supply-pane" id="supply-world"></div><div class="supply-pane" id="supply-vietnam"></div>
+      <div class="card" data-block-id="cn-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <div class="chart-title">Chuỗi giá trị ngành chăn nuôi</div>
+        <div id="chLiveChain"></div>
+      </div>
+      <div class="card" data-block-id="cn-05" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <div class="chart-title">Mô hình kiếm tiền của doanh nghiệp chăn nuôi niêm yết</div>
+        <div id="chLiveModels"></div>
+      </div>
+      <div class="card" data-block-id="cn-h1" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Giá heo hơi ba miền đang hồi hay giảm?</div>
+        <div class="chart-sub">nghìn đ/kg tại chuồng · bình quân 7 ngày hoặc giá ngày</div>
+        <div id="chHog3"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-hog3"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-h2" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá ngô, khô đậu tương, đậu tương, lúa mì thế giới</div>
+        <div class="chart-sub">USD/tấn, VND/kg hoặc chỉ số · theo tháng từ 2010 · World Bank Pink Sheet</div>
+        <div id="chGrain"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-grain"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-h6" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Giá heo theo tỉnh: tăng ở diện rộng hay cục bộ?</div>
+        <div class="chart-sub">nghìn đ/kg · tỉnh × tuần (bật theo ngày)</div>
+        <div id="chHeat"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-heat"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-h7" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Bao nhiêu tỉnh có giá cao hơn 7 ngày trước?</div>
+        <div class="chart-sub">% số tỉnh có giá cả hai ngày</div>
+        <div id="chBreadth"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-breadth"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-h8" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Các nguồn báo giá cùng ngày</div>
+        <div class="chart-sub">nghìn đ/kg · nguồn chính và nguồn đối chiếu</div>
+        <div id="chHogRef"></div>
+      </div>
+      <div class="card" data-block-id="cn-10" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá heo hơi toàn quốc nhiều năm và mùa vụ</div>
+        <div class="chart-sub">nghìn đ/kg · giá phiên cuối tháng · WiData</div>
+        <div id="chHog"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-hog"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-h9" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Chênh lệch giá heo hơi giữa các miền</div>
+        <div class="chart-sub">nghìn đ/kg · theo ngày</div>
+        <div id="chSpread"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-cn-h9"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-h10" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá heo hơi so với giá nguyên liệu thức ăn nhập khẩu</div>
+        <div class="chart-sub">chỉ số T1/2023 = 100 hoặc % so cùng kỳ · theo tháng</div>
+        <div id="chHogFeed"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-cn-h10"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-21h" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tổng đàn heo cuối kỳ so cùng kỳ</div>
+        <div class="chart-sub">% so cùng thời điểm năm trước · NSO ước tính</div>
+        <div id="chHerd"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-herd"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-22h" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng thịt heo hơi xuất chuồng</div>
+        <div class="chart-sub">theo kỳ NSO công bố</div>
+        <div id="chPigOut"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-pigout"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-24" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng thịt gia cầm hơi xuất chuồng</div>
+        <div class="chart-sub">protein thay thế · theo kỳ NSO công bố</div>
+        <div id="chPoultry"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-poultry"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-30" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Thịt heo nhập khẩu (HS 0203) lũy kế từ đầu năm</div>
+        <div class="chart-sub">nghìn tấn · 2026 so với 2025 cùng số tháng</div>
+        <div id="chImp"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-imp"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-31" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Đơn giá thịt heo nhập khẩu hàm ý</div>
+        <div class="chart-sub">USD/tấn = trị giá ÷ lượng · lũy kế từ đầu năm</div>
+        <div id="chImpPx"></div>
+      </div>
+      <div class="card" data-block-id="cn-32" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Thịt heo nhập khẩu theo xuất xứ</div>
+        <div class="chart-sub">% lượng nhập khẩu HS 0203</div>
+        <div id="chImpOrigin"></div>
+      </div>
+      <div class="card" data-block-id="cn-41" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Đợt dịch tả heo châu Phi 2025 đi vào tổng đàn và giá heo</div>
+        <div class="chart-sub">% so cùng kỳ · theo tháng</div>
+        <div id="chAsf"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-asf"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-f1" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng thức ăn và tổng đàn heo so cùng kỳ</div>
+        <div class="chart-sub">% so cùng kỳ · theo tháng · NSO</div>
+        <div id="chHerdF"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-herdf"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-d1" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Doanh thu và lợi nhuận theo quý</div>
+        <div class="chart-sub">nghìn tỷ đồng · mã đang chọn (BAF, DBC, MML)</div>
+        <div id="chCoView"></div>
+        <div id="coKpis" class="hd-cokpis"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-coview"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-d2" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Biên gộp so với giá heo (TB 3 giá cuối tháng của quý)</div>
+        <div class="chart-sub">% và nghìn đ/kg · mã đang chọn (BAF, DBC, MML)</div>
+        <div id="chCoMargin"></div>
+      </div>
+      <div class="card" data-block-id="cn-12" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Nhập khẩu ngô, đậu tương, lúa mì</div>
+        <div class="chart-sub">nghìn tấn hoặc triệu USD · theo tháng · Hải quan</div>
+        <div id="chFeedImp"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-feedimp"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-11" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng thức ăn gia súc</div>
+        <div class="chart-sub">nghìn tấn · theo tháng · toàn ngành (NSO)</div>
+        <div id="chFeed"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-feed"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-f3" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Đơn giá nhập khẩu ngô, đậu tương, lúa mì</div>
+        <div class="chart-sub">USD/tấn hoặc VND/kg · trị giá ÷ lượng · Hải quan</div>
+        <div id="chFeedPx"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-cn-f3"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-f4" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá thế giới và đơn giá nhập về Việt Nam</div>
+        <div class="chart-sub">USD/tấn hoặc chỉ số · Pink Sheet so với Hải quan</div>
+        <div id="chFeedGap"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-cn-f4"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-f5" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Cân đối cung cầu thế giới và các nước chính</div>
+        <div class="chart-sub">nghìn tấn · niên vụ · USDA PSD</div>
+        <div id="chPsd"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-cn-f5"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-22" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Biên gộp và biên ròng theo quý</div>
+        <div class="chart-sub">% doanh thu thuần · DBC, BAF, HAG · BCTC hợp nhất</div>
+        <div id="chLiveGM"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-live-gm"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-52" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
+        <div class="chart-title">Mốc chính sách và dịch bệnh</div>
+        <div class="chart-sub">● đã ban hành · sự kiện</div>
+        <div id="liveTimeline"></div>
+      </div>
+      <div class="card" data-block-id="cn-03" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">P/E rổ chăn nuôi theo phiên</div>
+        <div class="chart-sub">lần · rổ VNDirect · mỗi 5 phiên</div>
+        <div id="chLivePE"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-live-pe"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-06" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Doanh thu và lợi nhuận theo quý</div>
+        <div class="chart-sub">nghìn tỷ đồng · DBC, BAF, HAG, từng mã không cộng (rổ 5 mã đầy đủ ở 01 Tài chính ngành)</div>
+        <div id="chLiveRev"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-live-rev"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-60" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Kế hoạch 2026 và kết quả gần nhất</div>
+        <div class="chart-sub">tỷ đồng · số doanh nghiệp công bố</div>
+        <div id="chLivePlan"></div>
+      </div>
+  </section>
+  </div>
+  <!-- research-layout.js cần các pane mt3, mt4, mt6 (bố cục chung của gói); để rỗng -->
+  <div class="majorpane" data-tab="mt3" id="pane-mt3"></div>
+  <div class="majorpane" data-tab="mt4" id="pane-mt4"><section id="policy" class="section"></section></div>
+  <div class="majorpane" data-tab="mt6" id="pane-mt6"></div>
+  <div class="majorpane" data-tab="mt7" id="pane-mt7">
+    <!-- 28/11/2026: khối tin như Điện (app/livestock-news.js); thẻ chủ đề cũ bên dưới được dời vào details.of-rest ẩn khi dựng -->
+    <section class="section"><div id="cn-news" aria-label="Tin ngành Chăn nuôi"><p role="status">Đang tải tin ngành Chăn nuôi…</p></div></section>
+    <div class="sectionhead"><div><h2>Chủ đề nóng</h2><p>Câu chuyện đang dẫn dắt ngành.</p></div></div>
+    <div data-topic-key="hog_cycle" data-topic-segment="Chăn nuôi" data-topic-title="Giá heo và chi phí thức ăn">
+      <div class="card" data-block-id="cn-t1" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <!-- 11/12/2026: số lấy động từ dữ liệu trên trang (hog-dashboard.js hotTopic); nội dung tĩnh dưới đây chỉ là snapshot 23/10/2026 khi chưa có dữ liệu -->
+        <ul id="cnHotHog" style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Snapshot 23/10/2026: heo hơi <b>46.000–51.000 đ/kg</b> toàn quốc (06/10: cao nhất 56.000)</li><li>Snapshot 6T/2026: BAF xuất bán heo +61%</li></ul>
+        <p id="cnHotHogImp" style="font-size:12.5px;margin:0"></p>
+        <div class="source-note" id="cnHotHogSrc">Nguồn: <a href="https://baovanhoa.vn/kinh-te/gia-heo-hoi-hom-nay-24102026-theo-doi-cung-cau-sau-dot-giam-278504.html" target="_blank" rel="noopener">Báo Văn hóa 24/10/2026</a> · <a href="https://baolaocai.vn/gia-lon-hoi-hom-nay-6102026-cao-nhat-56000-dongkg-post911190.html" target="_blank" rel="noopener">Báo Lào Cai 06/10/2026</a> · <a href="https://tapchicongthuong.vn/baf-tang-61--san-luong-heo-6-thang-dau-nam-2026--day-manh-dau-tu-cho-chu-ky-tang-truong-moi-538213.htm" target="_blank" rel="noopener">Tạp chí Công Thương</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px" data-block-id="cn-90" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+    <details><summary style="cursor:pointer;font-size:13.5px;font-weight:700">Nguồn dữ liệu và khả năng tự động cập nhật</summary>
+    <div class="source-note">Giá heo ba miền và tỉnh: scripts/fetch_hog_prices.py (Báo Hà Tĩnh, mỗi lượt 07:30 và 15:30) → data/raw/public/hog-prices.json; ngô, khô đậu: scripts/fetch_pinksheet.py (World Bank); ghép: scripts/build_livestock_public.py → data/livestock-public-data.js; quan sát nhập tay có kiểm: data/livestock/observations.json. Chuỗi tháng khác: scripts/build_sector_public.py (heo hơi WiData, ngô và khô đậu IMF/FRED, thức ăn NSO, nhập khẩu Hải quan, tỷ giá NHNN, P/E rổ VNDirect) → data/agri-public-data.js. BCTC quý: scripts/update_company_comparison.py (rổ livestock) → data/company-comparison.js, data/company-quarterly.js. Số tài liệu: data/agri/evidence.json.</div>
+    </details>
+  </div>
+  <div class="footer">Ngành Chăn nuôi Việt Nam · Dựng từ nguồn công khai có trích dẫn · 26/11/2026.</div>
+</div>
+<script>
+/* ---------- tiny SVG chart engine ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs){
+  const e=document.createElementNS(NS,tag);
+  if(attrs){ for(const k in attrs){ e.setAttribute(k, attrs[k]); } }
+  return e;
+}
+function txt(tag,attrs,text){ const e=el(tag,attrs); if(text!==undefined) e.textContent=text; return e; }
+function niceMax(v){
+  if(v<=0) return 1;
+  const mag=Math.pow(10,Math.floor(Math.log10(v)));
+  const n=v/mag;
+  let step;
+  if(n<=1) step=1; else if(n<=2) step=2; else if(n<=2.5) step=2.5; else if(n<=5) step=5; else step=10;
+  return step*mag;
+}
+function fmt(v,d){
+  d = d===undefined?0:d;
+  return Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+let tipEl=null;
+function tipBox(){
+  if(!tipEl){ tipEl=document.createElement('div'); tipEl.className='chtip'; document.body.appendChild(tipEl); }
+  return tipEl;
+}
+function showTip(evt,title,rows){
+  const t=tipBox();
+  t.innerHTML='';
+  const h=document.createElement('div'); h.className='chtip-title'; h.textContent=title; t.appendChild(h);
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='chtip-row';
+    const key=document.createElement('span'); key.className='chtip-key';
+    if(r.color){ const dot=document.createElement('span'); dot.className='chtip-dot'; dot.style.background=r.color; key.appendChild(dot); }
+    const kt=document.createElement('span'); kt.textContent=r.label; key.appendChild(kt);
+    const val=document.createElement('span'); val.className='chtip-val'; val.textContent=r.value;
+    row.appendChild(key); row.appendChild(val);
+    t.appendChild(row);
+  });
+  t.style.display='block';
+  moveTip(evt);
+}
+function moveTip(evt){
+  const t=tipBox();
+  const pad=16;
+  let x=evt.clientX+pad, y=evt.clientY+pad;
+  const rect=t.getBoundingClientRect();
+  if(x+rect.width>window.innerWidth-8) x=evt.clientX-rect.width-pad;
+  if(y+rect.height>window.innerHeight-8) y=evt.clientY-rect.height-pad;
+  t.style.left=x+'px'; t.style.top=y+'px';
+}
+function hideTip(){ if(tipEl) tipEl.style.display='none'; }
+
+function baseSvg(W,H,label){
+  return el('svg',{viewBox:'0 0 '+W+' '+H, width:'100%', height:H, class:'chartsvg', role:'img', 'aria-label':label||''});
+}
+function floatRange(minV,maxV){
+  const span=(maxV-minV)||Math.abs(maxV)||1;
+  const step=niceMax(span/4);
+  const lo=Math.floor((minV-span*0.15)/step)*step;
+  const hi=Math.ceil((maxV+span*0.15)/step)*step;
+  return [minV<0?lo:Math.max(lo,0), hi]; // negative series (YoY %) keep their own floor
+}
+function yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,digits,yMin,steps=4){
+  yMin=yMin||0;
+  const yToPx=(v)=> padT + plotH*(1-(v-yMin)/(yMax-yMin));
+  for(let i=0;i<=steps;i++){
+    const v=yMin+(yMax-yMin)*i/steps;
+    const y=yToPx(v);
+    svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,class:'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'}, fmt(v,digits)));
+  }
+  return yToPx;
+}
+
+/* categorical bar / combo chart */
+function barLineChartBase(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host) return;
+  const cats=opts.categories, n=cats.length;
+  const rotate = opts.rotateLabels===false ? false : n>8;
+  const W=640, H=260;
+  const padL=50,padR=14,padT=14,padB= rotate?56:30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  let maxV=0;
+  opts.series.forEach(s=> s.values.forEach(v=>{ if(v!=null && v>maxV) maxV=v; }));
+  let yMin=0, yMax=niceMax(maxV*1.15);
+  if(opts.zeroBase===false && opts.series.every(s=>s.kind==='line')){
+    let mn=Infinity; opts.series.forEach(s=>s.values.forEach(v=>{ if(v!=null && v<mn) mn=v; }));
+    const r=floatRange(mn,maxV); yMin=r[0]; yMax=r[1];
+  }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin,opts.yGridSteps||4);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const band=plotW/n;
+  const barSeries=opts.series.filter(s=>s.kind!=='line');
+  const lineSeries=opts.series.filter(s=>s.kind==='line');
+  const barW=Math.min(24, band*0.62/(barSeries.length||1));
+  const linePts={};
+  lineSeries.forEach(s=>{ linePts[s.name]=[]; });
+
+  cats.forEach((cat,i)=>{
+    const bandX=padL+i*band;
+    const cx=bandX+band/2;
+    const rows=[];
+    barSeries.forEach((s,si)=>{
+      const v=s.values[i];
+      const gx = cx - (barSeries.length*barW)/2 + si*barW;
+      if(v!=null){
+        const y0=yToPx(0), y1=yToPx(v);
+        const r=el('rect',{x:gx+1,y:Math.min(y0,y1),width:Math.max(barW-2,2),height:Math.max(Math.abs(y0-y1),1),rx:3,ry:3,fill:s.color, opacity: s.confArr && s.confArr[i]===false ? 0.55 : 1});
+        r.appendChild(txt('title',{},cat+' — '+s.name+': '+fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+        svg.appendChild(r);
+        if(i===n-1){ svg.appendChild(txt('text',{x:gx+barW/2,y:Math.min(y0,y1)-6,'text-anchor':'middle',class:'endlabel',fill:s.color},fmt(v,opts.digits))); }
+        rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color});
+      }
+    });
+    lineSeries.forEach(s=>{
+      const v=s.values[i];
+      if(v!=null){ linePts[s.name].push([cx, yToPx(v)]); rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color}); }
+      else { linePts[s.name].push(null); }
+    });
+    const hit=el('rect',{x:bandX,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, cat, rows));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    hit.addEventListener('focus',e=>showTip({clientX:bandX+ (host.getBoundingClientRect ? host.getBoundingClientRect().left:0), clientY:80}, cat, rows));
+    hit.addEventListener('blur',hideTip);
+    svg.appendChild(hit);
+    const lx=cx, ly=padT+plotH+14;
+    const everyN = opts.maxLabels ? Math.max(1,Math.ceil(n/opts.maxLabels)) : n>24 ? Math.ceil(n/18) : 1;
+    if(i%everyN===0 || i===n-1){
+      const label=txt('text',{x:lx,y:ly,'text-anchor': rotate?'end':'middle',class:'catlabel'}, opts.tickLabels?.[i]||cat);
+      if(rotate) label.setAttribute('transform','rotate(-40 '+lx+' '+ly+')');
+      svg.appendChild(label);
+    }
+  });
+
+  const endLabelY=[];
+  lineSeries.forEach(s=>{
+    const pts=linePts[s.name].filter(p=>p);
+    if(pts.length>1){
+      let d='', pen=false;
+      linePts[s.name].forEach(p=>{if(!p){pen=false;return;}d+=(pen?' L':' M')+p[0]+','+p[1];pen=true;});
+      svg.appendChild(el('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.strokeWidth||2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    }
+    linePts[s.name].forEach((p,i)=>{
+      if(!p) return;
+      if(s.markers!==false){
+        const c=el('circle',{cx:p[0],cy:p[1],r:3.5,fill:s.color,stroke:'var(--card)','stroke-width':1.5});
+        svg.appendChild(c);
+      }
+      if(i===n-1){
+        let ly=p[1]-12;
+        while(endLabelY.some(v=>Math.abs(v-ly)<13)) ly-=14;
+        endLabelY.push(ly);
+        svg.appendChild(txt('text',{x:p[0],y:ly,'text-anchor':'middle',class:'endlabel',fill:s.color}, fmt(s.values[i],opts.digits)));
+      }
+    });
+  });
+
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* single-series line chart, evenly spaced (for monthly world price) */
+function lineChartBase(containerId, opts){
+  const labels=opts.labels, n=labels.length;
+  const W=640,H=260;
+  const padL=44,padR=14,padT=14,padB=30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxV=Math.max.apply(null, opts.values);
+  const minV=Math.min.apply(null, opts.values);
+  let yMin=0, yMax=niceMax(maxV*1.1);
+  if(opts.zeroBase===false){ const r=floatRange(minV,maxV); yMin=r[0]; yMax=r[1]; }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const step=plotW/(n-1);
+  const pts=opts.values.map((v,i)=>[padL+i*step, yToPx(v)]);
+  const areaD='M'+pts.map(p=>p[0]+','+p[1]).join(' L')+' L'+pts[pts.length-1][0]+','+(padT+plotH)+' L'+pts[0][0]+','+(padT+plotH)+' Z';
+  svg.appendChild(el('path',{d:areaD,fill:opts.color,opacity:0.1}));
+  const lineD='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  svg.appendChild(el('path',{d:lineD,fill:'none',stroke:opts.color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  labels.forEach((lab,i)=>{
+    const showTick = (i%Math.max(1,Math.ceil(n/10))===0)||i===n-1;
+    const hit=el('rect',{x:padL+i*step-step/2,y:padT,width:step,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, lab, [{label:opts.seriesName||'Giá trị',value:fmt(opts.values[i],opts.digits)+(opts.unit?(' '+opts.unit):''),color:opts.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(hit);
+    const c=el('circle',{cx:pts[i][0],cy:pts[i][1],r:2.6,fill:opts.color,stroke:'var(--card)','stroke-width':1});
+    svg.appendChild(c);
+    if(showTick){
+      svg.appendChild(txt('text',{x:pts[i][0],y:padT+plotH+14,'text-anchor':'middle',class:'catlabel'}, lab));
+    }
+    if(i===n-1){ svg.appendChild(txt('text',{x:pts[i][0],y:pts[i][1]-10,'text-anchor':'end',class:'endlabel',fill:opts.color}, fmt(opts.values[i],opts.digits))); }
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* chart-type switcher (assets/chart-types.js): native view = renderer above */
+function barLineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return barLineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.categories,tickLabels:opts.tickLabels,series:opts.series.map(s=>({name:s.name,color:s.color,kind:s.kind,values:s.values,conf:s.confArr,strokeWidth:s.strokeWidth})),unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,stackable:opts.stackable,aria:opts.ariaLabel},()=>barLineChartBase(containerId,opts));
+}
+function lineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return lineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.labels,series:[{name:opts.seriesName||'Giá trị',color:opts.color,kind:'line',values:opts.values}],unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,aria:opts.ariaLabel},()=>lineChartBase(containerId,opts));
+}
+
+/* multi-series real-date range/dot chart (VN price) */
+function rangeDotChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.dots(document.getElementById(containerId),opts))return;
+  const W=640,H=260;
+  const padL=48,padR=14,padT=14,padB=28;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const domainStart=opts.domain[0].getTime(), domainEnd=opts.domain[1].getTime();
+  const xOf=(d)=> padL + plotW*( (d.getTime()-domainStart) / (domainEnd-domainStart) );
+  let maxV=0;
+  opts.series.forEach(s=> s.points.forEach(p=>{ if(p.high>maxV) maxV=p.high; }));
+  const yMax=niceMax(maxV*1.1);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  for(let y=opts.domain[0].getFullYear(); y<=opts.domain[1].getFullYear(); y++){
+    const d=new Date(y+'-01-01T00:00:00');
+    if(d<opts.domain[0]||d>opts.domain[1]) continue;
+    const x=xOf(d);
+    svg.appendChild(el('line',{x1:x,x2:x,y1:padT,y2:padT+plotH,class:'gridline'}));
+    svg.appendChild(txt('text',{x:x,y:padT+plotH+13,'text-anchor':'start',class:'catlabel'}, String(y)));
+  }
+  opts.series.forEach(s=>{
+    s.points.forEach(p=>{
+      const d=new Date(p.date+'T00:00:00');
+      const x=xOf(d);
+      const yLow=yToPx(p.low), yHigh=yToPx(p.high), yMid=yToPx(p.mid);
+      if(p.high>p.low){ svg.appendChild(el('line',{x1:x,x2:x,y1:yHigh,y2:yLow,stroke:s.color,'stroke-width':2,opacity:0.55})); }
+      const c=el('circle',{cx:x,cy:yMid,r: p.conf===false?4:4.5, fill: p.conf===false? 'var(--card)':s.color, stroke:s.color,'stroke-width':2});
+      const hit=el('circle',{cx:x,cy:yMid,r:13,fill:'transparent',class:'hitband',tabindex:'0'});
+      const label=p.label+(p.conf===false?' (độ tin cậy thấp)':'');
+      hit.addEventListener('pointerenter',e=>showTip(e, p.date.split('-').reverse().join('/'), [{label:label,value:fmt(p.low)+'–'+fmt(p.high)+' đ/kg',color:s.color}]));
+      hit.addEventListener('pointermove',moveTip);
+      hit.addEventListener('pointerleave',hideTip);
+      svg.appendChild(hit);
+      svg.appendChild(c);
+    });
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* horizontal compare bars — single snapshot, N entities */
+function hbarCompare(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.hbar(document.getElementById(containerId),opts))return;
+  const items=opts.items, n=items.length;
+  const W=640, padT=8, padB=8, rowH=Math.max(38,(260-padT-padB)/n); /* same total height as the other charts */
+  const H=padT+padB+rowH*n;
+  const padL=8, padR=64, labelW=opts.labelW||112;
+  const plotW=W-padL-padR-labelW;
+  const maxV=niceMax(Math.max.apply(null, items.map(it=>it.value))*1.15);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  items.forEach((it,i)=>{
+    const y=padT+i*rowH;
+    const barH=Math.min(rowH-16,30), barY=y+(rowH-barH)/2;
+    const bw=plotW*(it.value/maxV);
+    svg.appendChild(txt('text',{x:padL+labelW-8,y:y+rowH/2+4,'text-anchor':'end',class:'catlabel',style:'font-weight:700'}, it.label));
+    const r=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,rx:4,ry:4,fill:it.color});
+    r.appendChild(txt('title',{},it.label+': '+fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    const hit=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, it.label, [{label:opts.unit||'Giá trị', value:fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):''), color:it.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(r);
+    svg.appendChild(txt('text',{x:padL+labelW+bw+8,y:y+rowH/2+4,class:'endlabel',fill:'var(--ink2)'}, fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    svg.appendChild(hit);
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function balanceBarChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.balance(document.getElementById(containerId),opts))return;
+  const labels=opts.labels, values=opts.values, every=opts.labelEvery||1, digits=opts.digits??1;
+  const W=640,H=260,padL=52,padR=20,padT=16,padB=38;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxAbs=Math.max(opts.minScale||1, Math.max.apply(null, values.map(v=>Math.abs(v))))*1.2;
+  const zeroY=padT+plotH/2;
+  const svg=baseSvg(W,H,opts.ariaLabel||containerId);
+  [-1,0,1].forEach(t=>{
+    const y=zeroY-(plotH/2)*t;
+    svg.appendChild(el('line',{x1:padL,y1:y,x2:W-padR,y2:y,class:t===0?'axisline':'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'},fmt(t*maxAbs,digits)));
+  });
+  const band=plotW/labels.length, barW=Math.max(1,Math.min(46, band*(every>1?0.8:0.55)));
+  values.forEach((v,i)=>{
+    const x=padL+i*band+(band-barW)/2;
+    const yVal=zeroY-(plotH/2)*(v/maxAbs);
+    const y=Math.min(zeroY,yVal);
+    const h=Math.max(1,Math.abs(zeroY-yVal));
+    const color=v>=0?(opts.colors?.[0]||S3):(opts.colors?.[1]||S2);
+    svg.appendChild(el('rect',{x:x,y:y,width:barW,height:h,rx:every>1?0:4,ry:every>1?0:4,fill:color,opacity:.9}));
+    const hit=el('rect',{x:padL+i*band,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:every>1?'-1':'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, labels[i], [{label:opts.name||'Cung - cầu', value:fmt(v,digits)+' '+(opts.unit||''), color:color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    if(every===1) svg.appendChild(txt('text',{x:x+barW/2,y:v>=0?y-5:y+h+12,'text-anchor':'middle',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));
+    if((i%every===0&&labels.length-1-i>=every/2)||i===labels.length-1) svg.appendChild(txt('text',{x:x+barW/2,y:H-14,'text-anchor':'middle',class:'catlabel'},labels[i]));
+    svg.appendChild(hit);
+  });
+  if(every>1){const i=values.length-1,v=values[i],x=padL+i*band+band/2,yVal=zeroY-(plotH/2)*(v/maxAbs);svg.appendChild(txt('text',{x:x-4,y:v>=0?yVal-6:yVal+14,'text-anchor':'end',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));}
+  svg.appendChild(txt('text',{x:padL,y:H-4,class:'axislabel'},opts.unit||''));
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function sparkline(id, values, color){
+  const host=document.getElementById(id);
+  if(!host) return;
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.spark(host,values,color))return;
+  const W=100,H=26,pad=3;
+  const maxV=Math.max.apply(null, values), minV=Math.min.apply(null, values);
+  const range=(maxV-minV)||1;
+  const step=(W-pad*2)/(values.length-1);
+  const pts=values.map((v,i)=>[pad+i*step, H-pad-(H-pad*2)*((v-minV)/range)]);
+  const d='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  host.appendChild(el('path',{d:d,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0.55}));
+  const last=pts[pts.length-1];
+  host.appendChild(el('circle',{cx:last[0],cy:last[1],r:2.4,fill:color}));
+}
+
+function fillTable(id, headers, rows){
+  const t=document.getElementById(id);
+  if(!t) return;
+  const thead=el('thead' ); // not svg NS, use html
+  t.innerHTML='';
+  const theadHtml=document.createElement('thead');
+  const trh=document.createElement('tr');
+  headers.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; trh.appendChild(th); });
+  theadHtml.appendChild(trh); t.appendChild(theadHtml);
+  const tbody=document.createElement('tbody');
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    r.forEach(c=>{ const td=document.createElement('td'); td.textContent=c; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+}
+
+function showMajorTab(key, btn){
+  document.querySelectorAll(".majorpane").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".majortabbtn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll('.majorpane[data-tab="'+key+'"]').forEach(x=>x.classList.add("active"));
+  const activeBtn = btn || Array.from(document.querySelectorAll(".majortabbtn")).find(x => (x.getAttribute("onclick") || "").indexOf("'"+key+"'") >= 0);
+  if(activeBtn) activeBtn.classList.add("active");
+  if(location.hash !== "#"+key) history.replaceState(null, "", "#"+key);
+}
+const initialTab = (location.hash || "").replace("#", "");
+if(document.querySelector('.majorpane[data-tab="'+initialTab+'"]')) showMajorTab(initialTab);
+window.addEventListener("hashchange", () => {
+  const nextTab = (location.hash || "").replace("#", "");
+  if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
+});
+</script>
+<script src="../data/cycle/livestock.js?v=55dd458f2fe5" defer></script>
+<script src="../data/cycle/livestock-research.js?v=b065023ff4e0" defer></script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
+<script>window.SECTOR_CYCLE_KEY='livestock';window.SECTOR_CYCLE_TAB='mt15';</script>
+</body>
+</html>
