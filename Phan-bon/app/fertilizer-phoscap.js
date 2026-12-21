@@ -1,6 +1,6 @@
 /* Phân bón · Bức tranh ngành › 04 Phân lân & DAP › Năng lực sản xuất DAP, MAP và phân lân (02/12/2026, spec người dùng).
    Dữ liệu: FERT_DATA.phos_cap (data/fertilizer/phosphate-capacity.json, tấn/năm; mỗi dòng = một sản phẩm tại một nhà máy/dây chuyền).
-   Chỉ dòng verified và conflicting (nguồn chưa thống nhất, đánh dấu) lên chart; dòng unverified ở lại dataset.
+   Chỉ dòng verified lên chart (21/12/2026: người dùng bỏ dòng nguồn chưa thống nhất); dòng khác ở lại dataset.
    Giá trị = active_capacity_tonnes (công suất đang hoạt động), thiếu thì design_capacity_tonnes; dây chuyền đã dừng (active = 0) không lên chart (21/12/2026).
    Thanh ngang, mỗi sản phẩm một thanh, không chừa chỗ cho sản phẩm doanh nghiệp không làm (dataset grouped:false, mỗi hàng chỉ một chuỗi có số).
    Bộ lọc Tất cả | DAP | MAP | Supe lân | Lân nung chảy; hàng KPI đổi theo bộ lọc. Không cộng công suất khác loại sản phẩm thành tổng ngành.
@@ -31,7 +31,7 @@ let registered = false;
 
 function build(panel) {
   const PC = D && D.phos_cap; if (!PC) return null;
-  const all = (PC.lines || []).filter(r => r.verification_status !== 'unverified' && typeof V(r) === 'number' && V(r) > 0 && GROUPS.includes(r.product_group));
+  const all = (PC.lines || []).filter(r => r.verification_status === 'verified' && typeof V(r) === 'number' && V(r) > 0 && GROUPS.includes(r.product_group));
   const c = document.createElement('div'); c.className = 'card pp-card fs-share-host fb-pc';
   c.dataset.blockId = 'pb-p-cap'; c.dataset.updateKind = 'static'; c.dataset.cadence = 'event'; c.dataset.refreshStatus = 'loaded';
   c.innerHTML = `<div class="chart-title">Công suất thiết kế phân bón gốc phosphate theo nhà máy<button class="chart-info-button fb-info-btn" type="button" aria-expanded="false" aria-label="Cách đọc, cách tính">ⓘ</button></div>
@@ -39,7 +39,7 @@ function build(panel) {
     <div class="fb-info" hidden>Mỗi thanh là một sản phẩm tại một nhà máy hoặc dây chuyền. Tỷ trọng là tỷ trọng công suất thiết kế, không phải thị phần tiêu thụ hay sản lượng. Không cộng công suất DAP, MAP, supe lân và lân nung chảy thành một tổng ngành. DAP 64% của DDV là sản phẩm nâng cấp trên dây chuyền DAP hiện hữu, không tính thêm công suất. Công suất DAP của DGC lấy từ báo cáo VNDIRECT 02/06/2025.</div>
     <div class="fb-pc-bar"><div class="fb-gm-seg" role="group" aria-label="Nhóm sản phẩm">${['Tất cả', ...GROUPS].map((g, i) => `<button type="button" data-v="${g}" aria-pressed="${!i}">${g}</button>`).join('')}</div></div>
     <div class="fb-pc-kpi"></div><div class="pp-host" id="pb-p-cap-host"></div>
-    <div class="pw-src">* nguồn chưa thống nhất, số tham chiếu · Nguồn: FinSuccess tổng hợp</div>`;
+    <div class="pw-src">Nguồn: FinSuccess tổng hợp</div>`;
   panel.append(c);
   const ib = c.querySelector('.fb-info-btn'); ib.addEventListener('click', () => { const i = c.querySelector('.fb-info'); i.hidden = !i.hidden; ib.setAttribute('aria-expanded', String(!i.hidden)); });
   const host = c.querySelector('.pp-host'), kpi = c.querySelector('.fb-pc-kpi');

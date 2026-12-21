@@ -17,9 +17,9 @@ const host = h => { try { return new URL(h).hostname.replace(/^www\./, ''); } ca
 function build(p, o) {
   const P = (window.FERT_DATA && window.FERT_DATA.plants && window.FERT_DATA.plants.plants) || [];
   const rowsAll = P.map(pl => ({pl, np: (pl.products || []).find(x => x.product === 'NPK')})).filter(r => r.np && r.pl.ticker);
-  const plants = rowsAll.filter(r => fin(r.np.capacity_kt) && r.np.capacity_kt > 0 && r.np.verification_status !== 'unverified').map(r => ({id: r.pl.id, tk: r.pl.ticker, name: r.pl.plant, owner: r.pl.owner, loc: [r.pl.location, r.pl.province_current].filter(Boolean).join(', '),
+  const plants = rowsAll.filter(r => fin(r.np.capacity_kt) && r.np.capacity_kt > 0 && r.np.verification_status === 'verified').map(r => ({id: r.pl.id, tk: r.pl.ticker, name: r.pl.plant, owner: r.pl.owner, loc: [r.pl.location, r.pl.province_current].filter(Boolean).join(', '),
     cap: r.np.capacity_kt, rng: fin(r.np.capacity_max_kt) && r.np.capacity_max_kt > r.np.capacity_kt ? `${nf(r.np.capacity_kt)}–${nf(r.np.capacity_max_kt)}` : '', note: r.np.capacity_note || '', src: r.np.source, period: r.pl.period || '', out: r.pl.output_note || ''}));
-  const missing = rowsAll.filter(r => !(fin(r.np.capacity_kt) && r.np.capacity_kt > 0 && r.np.verification_status !== 'unverified')).map(r => ({tk: r.pl.ticker, name: r.pl.plant, loc: r.pl.province_current, note: r.np.capacity_note || ''}));
+  const missing = rowsAll.filter(r => !(fin(r.np.capacity_kt) && r.np.capacity_kt > 0 && r.np.verification_status === 'verified')).map(r => ({tk: r.pl.ticker, name: r.pl.plant, loc: r.pl.province_current, note: r.np.capacity_note || ''}));
   if (!plants.length) return false;
   const total = plants.reduce((s, x) => s + x.cap, 0);
   const co = {};
