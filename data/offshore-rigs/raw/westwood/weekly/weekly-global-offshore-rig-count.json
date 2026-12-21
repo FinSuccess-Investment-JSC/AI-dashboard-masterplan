@@ -2,8 +2,8 @@
  "slug": "weekly-global-offshore-rig-count",
  "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-count",
  "kind": "weekly",
- "page_sha256": "aa5e6b8e06a5f2e770bbee34b85ebfdf7d10c175b6b6d8bc8e8955ed62aa0162",
- "retrieved_at": "2026-12-15T03:50:07Z",
+ "page_sha256": "8c4ce7aeda2eb7de86ec3b639e066a78d845ec6c732539eb2de744f2c54126d7",
+ "retrieved_at": "2026-12-21T01:04:46Z",
  "weekly": {
   "tables": [
    [
@@ -16,6 +16,11 @@
      "Monday 7th December",
      "381",
      "135"
+    ],
+    [
+     "Monday 14th December",
+     "379",
+     "134"
     ]
    ],
    [
@@ -342,6 +347,10 @@
    ]
   ],
   "asof": [
+   {
+    "week": "week 51",
+    "date": "Monday 14th December, 2026"
+   },
    {
     "week": "week 50",
     "date": "Monday 7th December, 2026"
