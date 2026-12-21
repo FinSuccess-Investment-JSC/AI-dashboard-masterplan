@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt14, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Điện Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=59eaa38e3c4f">
+<link rel="stylesheet" href="app/hydro-rainfall.css?v=a54ca38434e0">
+<link rel="stylesheet" href="app/solar-potential.css?v=e4641a7d92b3">
+<script src="app/dien-boot.js?v=879d35a413cb"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/chart-types.js?v=97e32985ca2f"></script>
+<script src="../data/daily-data.js?v=e58b60843636" defer></script>
+<script src="../data/hydro-reservoir-params.js?v=610a2963b595" defer></script>
+<script src="app/value-chain.js?v=e7fa6f46247a" defer></script>
+<script src="app/data-math.js?v=ed6356aac3af" defer></script>
+<script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
+<script src="app/power-visuals.js?v=12b2757ca6c4" defer></script>
+<script src="app/power-hub.js?v=9dbf2b52d935" defer></script>
+<script src="app/sector-ticker.js?v=24097f7668e0" defer></script>
+<script src="app/hydro-reservoirs.js?v=c003b22fed58" defer></script>
+<script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
+<script src="app/share-image.js?v=7a5c6618ccbd" defer></script>
+<script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
+<script src="app/dashboard-ui.js?v=08a5cb16b308" defer></script>
+<script src="app/sector-smart.js?v=cdfb846ccce4" defer></script>
+<script src="../data/company-valuation.js?v=de7856bac61f" defer></script>
+<script src="../data/company-quarterly.js?v=2d750b7dcf6a" defer></script>
+<script src="app/company-trend.js?v=5d532da0b784" defer></script>
+<script src="app/power-metrics.js?v=62ca65acb69c" defer></script>
+<script src="app/power-company-workspace.js?v=ad71aadbcfa3" defer></script>
+<script src="app/financial-comparison.js?v=f9e2e5ff1152" defer></script>
+<script src="app/research-layout.js?v=cc9b4bb7a2ce" defer></script>
+<script src="app/research-sources.js?v=2e0a8424c403" defer></script>
+<script src="app/research-editorial.js?v=86662e805e05" defer></script>
+<script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
+<script src="app/table-fold.js?v=0b26617696c0" defer></script>
+<script src="app/motion.js?v=fdb0c76dabb8" defer></script>
+<script src="app/stock-dom.js?v=8e2aed9c870e" defer></script>
+<script src="app/layout-balance.js?v=1266e321a8da" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="app/source-gap.js?v=9088a32101e6" defer></script>
+<script src="../data/power-hydro-assets.js?v=7826338c16e2" defer></script>
+<script src="app/power-insights.js?v=a60f497a8a82" defer></script>
+<link rel="stylesheet" href="app/power-news.css?v=154058d6d195">
+<script src="app/power-news.js?v=10d753bc53a4" defer></script>
+<script src="../data/power-manual.js?v=eee3ba8fa908" defer></script>
+<script src="../data/power-financials.js?v=5d42d596145c" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="../data/power-consensus.js?v=645cdedf6008" defer></script>
+<script src="app/power-consensus.js?v=fd517872638b" defer></script>
+<script src="app/peer-valuation.js?v=df8ed9a6a45d" defer data-auto></script>
+<script src="../data/valuation-daily/power.js?v=4f0b11d7e767" defer></script>
+<script src="../data/valuation-backtest/power_wi.js?v=f1d853fcd9cc" defer></script>
+<script src="app/valuation-history-chart.js?v=7a82fdf1a53d" defer></script>
+<script src="../data/valuation-backtest/rs.js?v=3bad6f779f70" defer></script>
+<script src="app/valuation-backtest.js?v=0ee9a7b72e8e" defer></script>
+<script src="app/power-finance.js?v=7a1051df7290" defer></script>
+<script src="../data/power-corp-output.js?v=8f2530bd9536" defer></script>
+<script src="../data/hydro-monitor.js?v=68311bcf77dc" defer></script>
+<script src="app/power-tbc-detail.js?v=44e8c5abfa03" defer></script>
+<script src="../data/hydro-chp.js?v=af171f38cbde" defer></script>
+<script src="app/power-chp-detail.js?v=cc2efd960c00" defer></script>
+<script src="../data/hydro-ree.js?v=0978d4a46b69" defer></script>
+<script src="app/power-ree-detail.js?v=371065edd129" defer></script>
+<script src="app/corp-map.js?v=8696b8013261" defer></script>
+<script src="../data/corp-map-thermal.js?v=bee19180b285" defer></script>
+<script src="app/corp-map-thermal.js?v=0d9382f9907a" defer></script>
+<script src="app/corp-map-hydro.js?v=3cb8b52090db" defer></script>
+<script src="app/corp-map-re.js?v=9cf0ce83fed4" defer></script>
+<script src="app/power-corp-output.js?v=dc4e9aeb7d83" defer></script>
+<script src="app/power-gas-supply.js?v=812f9a5a2b1e" defer></script>
+<!-- Tạm ẩn sub-tab Chi tiết cấu phần ngành điện: bỏ nạp electricity-consumption.js, power-demand-detail.js/.css (xem SHOW_DEMAND_DETAIL trong power-picture.js) -->
+<!-- Trúng thầu (Bức tranh ngành › 08, 09/12/2026): loader + trình hiển thị dùng chung với trang Dau-thau/; dữ liệu chỉ tải khi mở sub-tab. -->
+<script src="../data/procurement/loader.js?v=cc5a45c136df" defer></script>
+<link rel="stylesheet" href="../Dau-thau/app/procurement.css?v=df50ecfca551">
+<script src="app/power-picture.js?v=6d2a2d65ea94" defer></script>
+<script src="../data/power-overview.js?v=b84ece377c7e" defer></script>
+<script src="../data/power-plant-summary.js?v=68bf061cc4d1" defer></script>
+<script src="app/power-overview-visual.js?v=429ed32abead" defer></script>
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<script src="app/power-overview.js?v=710860e7d836" defer></script>
+<script src="app/power-plant-map.js?v=d6a8c67ed5dc" defer></script>
+<script src="app/power-backtest-evt-ui.js?v=952aef9cfd60" defer></script>
+<script src="app/power-cycle-core.js?v=00af218acf0d" defer></script>
+<script src="app/power-chart-source.js?v=796b2a9f6c1b" defer></script>
+<script src="app/power-labels.js?v=6e633cf95d7c" defer></script>
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/power-policy.css?v=3b04824c73b3">
+<link rel="stylesheet" href="app/power-overview.css?v=05f9a12d9773">
+<link rel="stylesheet" href="app/power-backtest.css?v=e2c5919eea97">
+<link rel="stylesheet" href="app/power-backtest-evt-ui.css?v=e3079c871990">
+<link rel="stylesheet" href="app/power-cycle.css?v=82ee974fcb26">
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/power.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="power" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=d67c84e7f679" defer></script>
+<style>
+  #pane-mt2 .pp-kpis,
+  #pane-mt2 .pp-flow { display: none !important; }
+</style>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=93a87b6f8027" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<script src="app/tab-recap.js?v=7477cad7e1e0" defer></script>
+<link rel="stylesheet" href="app/power-company-workspace.css?v=fafdaeb35be8">
+<link rel="stylesheet" href="app/gas-supply.css?v=d0c1878ef877">
+<script src="app/gas-supply.js?v=96a0de0a3c29" defer></script>
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<body data-sector="power">
+<div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="power"><a href="../">Trang tổng</a><a href="../Dau-khi/">Dầu khí</a><a href="../Sugar/">Đường</a><a href="../Bank/">Ngân hàng</a><a href="../Dien/">Điện</a></nav><p class="site-release-note" data-release-label></p></div></div>
+<div class="fiscbar">
+  <div class="fiscbar-inner">
+    <img src="data:image/png;base64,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" alt="FinSuccess" />
+    <div class="fiscbar-doc">Dashboard ngành · <b>Điện Việt Nam</b> · khung nghiên cứu gốc 06/10/2026 · rà soát 09/11/2026</div>
+  </div>
+</div>
+
+<nav class="majortabs">
+  <button class="majortabbtn active" onclick="showMajorTab('mt1',this)">1. Tổng quan ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt2',this)">2. Cung – Cầu</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt3',this)">3. Giá – Chi phí – Margin</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt4',this)">4. Policy / Trade / Tax</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt6',this)">6. Key players</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt7',this)">7. Chủ đề nóng</button>
+</nav>
+
+<div class="container">
+  <section class="hero">
+    <h1>Bức tranh ngành điện <em>Việt Nam</em></h1>
+    <p>Phụ tải, cơ cấu huy động, thủy văn, giá nhiên liệu và giá điện, đọc theo từng nhóm nguồn thay vì một con số chung cho cả ngành.</p>
+    <div class="tagrow">
+      <span class="tag">Bản nghiên cứu: 06/10/2026 · rà 18/12/2026</span>
+      <span class="tag">Vận hành hệ thống: <a href="https://www.evn.com.vn/vi-VN/news-l/Thong-tin-tom-tat-van-hanh-HTD-Quoc-gia-60-2015" target="_blank" rel="noopener">EVN · bản tin ngày</a></span>
+      <span class="tag">ENSO: <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" target="_blank" rel="noopener">NOAA CPC</a></span>
+      <span class="tag">Mọi khoảng trống dữ liệu được hiển thị là khoảng trống</span>
+    </div>
+    <div class="insight" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot"><b>Đọc nhanh:</b> sản lượng toàn hệ thống 10 tháng 2026 đạt <b>297,4 tỷ kWh (+9,8%)</b>, riêng tháng 10 <b>+14,3%</b>; than gánh <b>49,7%</b>, thủy điện <b>24,7%</b> (10T/2025: 32,6%). El Niño ở mức mạnh, NOAA dự báo yếu dần từ mùa xuân 2027 (ONI <span id="rq-oni-season">SON 2026</span> <b id="rq-oni">+2,73 °C</b>), rủi ro chính là nước về hồ mùa khô 2026–27. Giá bán lẻ <b>giảm 2% còn 2.159,90 đ/kWh</b> từ 01/11/2026 (QĐ 1305/QĐ-EVN) — lần giảm đầu tiên, thu hẹp dư địa EVN thanh toán cho nhà máy khi nhiên liệu đắt lên.</div>
+  </section>
+
+  <div class="majorpane active" data-tab="mt1" id="pane-mt1">
+  <section class="grid kpis">
+    <div class="kpi">
+      <div class="label">Sản lượng hệ thống ngày</div><div class="value" id="kpi-daily">—</div>
+      <div class="delta d-warn" id="kpi-daily-delta">Chờ bản tin EVN</div>
+      <div class="sub">triệu kWh · <a class="src-link" href="https://www.evn.com.vn/vi-VN/news-l/Thong-tin-tom-tat-van-hanh-HTD-Quoc-gia-60-2015" target="_blank" rel="noopener">EVN</a></div>
+      <svg class="spark" id="spk-daily" viewBox="0 0 100 26" width="100" height="26"></svg>
+    </div>
+    <div class="kpi">
+      <div class="label">Lũy kế 10T/2026</div><div class="value">297,4</div>
+      <div class="delta d-good">▲ 9,8% so cùng kỳ</div>
+      <div class="sub">tỷ kWh · <a class="src-link" href="https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-10-nam-2026-muc-tieu-nhiem-vu-cong-tac-thang-11-nam-2026-60-142-510184" target="_blank" rel="noopener">EVN, tháng 10/2026</a></div>
+    </div>
+    <div class="kpi">
+      <div class="label">Pmax 2026</div><div class="value" id="kpi-pmax">57.537</div>
+      <div class="delta d-warn" id="kpi-pmax-delta">kỷ lục ngày 24/06/2026 (thương phẩm)</div>
+      <div class="sub">MW · <a class="src-link" href="https://en.evn.com.vn/d/en-US/news/EVN-ensures-reliable-power-supply-in-first-half-of-2026-proactively-prepares-for-2027-60-163-501548" target="_blank" rel="noopener">EVN, 07/07/2026</a></div>
+      <svg class="spark" id="spk-pmax" viewBox="0 0 100 26" width="100" height="26"></svg>
+    </div>
+    <div class="kpi">
+      <div class="label">Giá bán lẻ bình quân</div><div class="value">2.160</div>
+      <div class="delta d-bad">▼ 2% từ 01/11/2026</div>
+      <div class="sub">đ/kWh · <a class="src-link" href="https://www.evn.com.vn/d/vi-VN/news/Dieu-chinh-gia-ban-le-dien-binh-quan-tu-ngay-01-thang-11-nam-2026-60-134-510169" target="_blank" rel="noopener">QĐ 1305/QĐ-EVN</a></div>
+    </div>
+    <div class="kpi">
+      <div class="label">ONI · El Niño</div><div class="value" id="kpi-oni">+2,73</div>
+      <div class="delta d-bad" id="kpi-oni-delta">SON 2026 · El Niño mạnh</div>
+      <div class="sub">°C · <a class="src-link" href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt" target="_blank" rel="noopener">NOAA CPC</a></div>
+      <svg class="spark" id="spk-oni" viewBox="0 0 100 26" width="100" height="26"></svg>
+    </div>
+    <div class="kpi">
+      <div class="label">Than Newcastle</div><div class="value" id="kpi-coal">—</div>
+      <div class="delta d-warn" id="kpi-coal-delta">Chờ phiên mới</div>
+      <div class="sub">USD/tấn · <a class="src-link" href="https://www.ice.com/products/1137/globalCOAL-Newcastle-Coal-Futures" target="_blank" rel="noopener">ICE futures</a></div>
+      <svg class="spark" id="spk-coal" viewBox="0 0 100 26" width="100" height="26"></svg>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sectionhead"><div><h2>1. Tổng quan ngành điện Việt Nam</h2><p>Bốn nhóm nguồn có bốn biến lợi nhuận khác nhau: than và khí theo giá nhiên liệu và mức huy động, thủy điện theo nước về, năng lượng tái tạo theo giá bán và cắt giảm công suất, xây lắp lưới theo vốn đầu tư.</p></div></div>
+    <div class="grid two">
+      <div class="card" data-block-id="dien-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Chuỗi giá trị</h3>
+        <p style="font-size:12.5px;line-height:1.6;color:var(--ink2);margin:0">EVN (qua Công ty Mua bán điện EPTC) là bên mua chính của nhà máy phát; NSMO điều độ hệ thống và vận hành thị trường bán buôn; EVNNPT truyền tải, các tổng công ty điện lực phân phối và bán lẻ theo giá Nhà nước quy định.</p>
+      </div>
+      <div class="card" data-block-id="dien-02" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Vị trí trong chu kỳ</h3>
+        <p class="analysis-date">Phân tích AI ngày 18/12/2026 · số EVN 10T/2026, ONI SON 2026</p>
+                <p style="font-size:12.5px;line-height:1.6;color:var(--ink2);margin:0 0 8px">Cầu tăng nhanh hơn nguồn mới: sản lượng 10T/2026 <b>+9,8%</b> (tháng 10 <b>+14,3%</b>), Pmax kỷ lục <b>57.537 MW</b> (24/06/2026, cơ sở thương phẩm), trong khi theo Báo cáo 760/BC-BCT mới khoảng <b>5%</b> dự án nguồn trong quy hoạch đã vận hành.</p>
+        <p style="font-size:12.5px;line-height:1.6;color:var(--ink2);margin:0">El Niño mạnh (ONI SON 2026 <b>+2,73 °C</b>), NOAA 10/12/2026 dự báo duy trì đến T1–T3/2027 rồi yếu dần: mùa khô 2026–27 nghiêng về thiếu nước; than đang gánh <b>49,7%</b> sản lượng 10 tháng, thủy điện giảm <b>16,2%</b> so cùng kỳ. EVN đã xóa hết lỗ lũy kế (30/06/2026) nhưng giá bán lẻ <b>giảm 2% từ 01/11/2026</b> (lần giảm đầu tiên): nhiên liệu đắt lên có thể dồn vào tài chính EVN và tiến độ thanh toán cho nhà máy (xem phải thu và số ngày thu tiền ở tab Tài chính).</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="dien-03" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">18 doanh nghiệp theo dõi: tài sản phát điện và biến lợi nhuận chính</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Mã · sàn</th><th>Tài sản chính</th><th>Biến lợi nhuận chính</th><th>Sự kiện 2025–26</th></tr></thead>
+        <tbody>
+          <tr><td colspan="4"><b>Nhiệt điện than &amp; khí</b></td></tr>
+          <tr><td><b>POW</b> · HOSE</td><td>Khí Cà Mau 1&amp;2 1.500 MW, Nhơn Trạch 1–2 1.200 MW; LNG Nhơn Trạch 3&amp;4 1.624 MW; than Vũng Áng 1 1.200 MW; thủy điện 325 MW</td><td>Giá khí, LNG, than; sản lượng hợp đồng (Qc) và giá thị trường</td><td>NT3&amp;4 vận hành thương mại 05/01/2026; tháng 8/2026 phát 382,9 triệu kWh</td></tr>
+          <tr><td><b>NT2</b> · HOSE</td><td>Tua-bin khí chu trình hỗn hợp Nhơn Trạch 2, 750 MW</td><td>Giá khí (bình quân 8/2026: 9,908 USD/triệu BTU); Qc</td><td>Tháng 8/2026: 350,27 triệu kWh, doanh thu 853,39 tỷ đồng</td></tr>
+          <tr><td><b>PPC</b> · HOSE</td><td>Than Phả Lại 1 (440 MW, vận hành 1983–86) và Phả Lại 2 (600 MW)</td><td>Giá than (khoảng 85% chi phí sản xuất điện 2024); mức huy động</td><td>Giấy phép hoạt động điện lực Phả Lại 1 hết hạn 30/11/2026; LNST 2025 169 tỷ đồng (−60%)</td></tr>
+          <tr><td><b>QTP</b> · UPCoM</td><td>Than Quảng Ninh 1&amp;2, 1.200 MW</td><td>Giá than; El Niño làm tăng huy động; vốn đầu tư xử lý khí thải</td><td>LNST 6T/2026 524 tỷ đồng (+44,3%); dự án xử lý khí thải khoảng 3.800 tỷ, lùi sang 2027</td></tr>
+          <tr><td><b>HND</b> · UPCoM</td><td>Than Hải Phòng, 1.200 MW</td><td>Giá than; chuẩn SO₂/NOx theo giấy phép môi trường</td><td>Hải Phòng yêu cầu đẩy nhanh nâng cấp xử lý khí thải (08/2026)</td></tr>
+          <tr><td><b>BTP</b> · HOSE</td><td>Tua-bin khí/dầu Bà Rịa, 389 MW; góp vốn HND, QTP</td><td>Mức huy động dự phòng, phủ đỉnh; cổ tức từ HND, QTP</td><td>2025 chỉ phát 13,71 triệu kWh (16% kế hoạch)</td></tr>
+          <tr><td colspan="4"><b>Thủy điện &amp; đa ngành</b></td></tr>
+          <tr><td><b>REE</b> · HOSE</td><td>Danh mục điện 2.752 MW, sở hữu thực 996 MW (thủy điện 1.371, than 1.040 qua PPC, gió 127, mặt trời 215 MW); cơ điện lạnh, văn phòng, nước</td><td>Thủy văn, giá thị trường điện; hợp đồng cơ điện chưa thực hiện</td><td>Khởi công gió Phú Cường 1A&amp;1B 200 MW (19/05/2026), mục tiêu 2.000–2.500 MW NLTT cuối 2030</td></tr>
+          <tr><td><b>VSH</b> · HOSE</td><td>Thủy điện 356 MW: Vĩnh Sơn 66, Sông Hinh 70, Thượng Kon Tum 220 MW</td><td>Thủy văn miền Trung – Tây Nguyên; lãi vay Thượng Kon Tum</td><td>2025: Thượng Kon Tum 1.516 triệu kWh (+50%)</td></tr>
+          <tr><td><b>CHP</b> · HOSE</td><td>Thủy điện A Lưới 170 MW; mặt trời Cư Jút 50 MWp</td><td>Thủy văn Huế; giá thị trường</td><td>2025: LNST 460 tỷ đồng (+47%)</td></tr>
+          <tr><td><b>SBA</b> · HOSE</td><td>Thủy điện 79 MW: Krông H'năng 64, Khe Diên 15 MW</td><td>Thủy văn Đà Nẵng, Đắk Lắk</td><td>18/09/2026: hồ sơ phát hành cổ phiếu tăng vốn từ vốn chủ sở hữu</td></tr>
+          <tr><td><b>TMP</b> · HOSE</td><td>Thủy điện 170 MW (Thác Mơ 150 MW); mặt trời 50 MWp</td><td>Thủy văn sông Bé; giá thị trường</td><td>2025: LNST 295 tỷ đồng (−10,2%) do giá thị trường giảm</td></tr>
+          <tr><td><b>SHP</b> · HOSE</td><td>Thủy điện 122,5 MW ở Lâm Đồng (Đambri 75 MW)</td><td>Thủy văn Lâm Đồng; giá thị trường</td><td>2025: 665 triệu kWh (+10,6%), LNST 298 tỷ đồng</td></tr>
+          <tr><td colspan="4"><b>Năng lượng tái tạo</b></td></tr>
+          <tr><td><b>GEG</b> · HOSE</td><td>Gần 800 MWp: 24 nhà máy gió, mặt trời, thủy điện và mái nhà</td><td>Giá FIT, giá chuyển tiếp; gió, bức xạ</td><td>Đức Huệ 2 (49 MWp) bán điện trực tiếp DPPA từ 2026</td></tr>
+          <tr><td><b>HDG</b> · HOSE</td><td>462 MW vận hành: thủy điện 314, mặt trời 98, gió 50 MW</td><td>Thủy văn; rà soát giá FIT; bất động sản</td><td><mark class="key-phrase">BCTC bán niên 2026 có ý kiến lưu ý về rà soát FIT</mark>; đã trích dự phòng</td></tr>
+          <tr><td><b>TTA</b> · HOSE</td><td>Thủy điện 82,4 MW; mặt trời 111,8 MWp</td><td>Thủy văn Tây Bắc; bức xạ, giá FIT</td><td>Trả cổ tức bằng cổ phiếu (12/2025)</td></tr>
+          <tr><td colspan="4"><b>Lưới, xây lắp &amp; thiết bị</b></td></tr>
+          <tr><td><b>PC1</b> · HOSE</td><td>EPC lưới và NLTT, cột thép; điện 313 MW (thủy điện 169, gió 144 MW); mỏ niken</td><td>Vốn đầu tư lưới của EVN; giá trị hợp đồng EPC chưa thực hiện 8.250 tỷ đồng cuối 2025; giá niken</td><td><mark class="key-phrase">16/05/2026: khởi tố, tạm giam Chủ tịch HĐQT</mark> và 6 người khác</td></tr>
+          <tr><td><b>TV2</b> · HOSE</td><td>Tư vấn thiết kế (hơn 200 dự án nguồn), tổng thầu EPC, vận hành bảo dưỡng</td><td>Hợp đồng tư vấn, EPC chưa thực hiện theo Quy hoạch điện VIII</td><td>Liên danh EPC Ô Môn IV 1.155 MW; EPC sinh khối Yên Bái 1, Tuyên Quang</td></tr>
+          <tr><td><b>GEX</b> · HOSE</td><td>Thiết bị điện (CADIVI, THIBIDI, EMIC), vật liệu xây dựng (Viglacera), nước sạch</td><td>Vốn đầu tư lưới; giá đồng; bất động sản khu công nghiệp</td><td>Không còn nhà máy NLTT vận hành sau khi thoái vốn Sông Bung 4A (Q4/2025)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="source-note">Nguồn theo mã: <a href="https://pvpower.vn/pow-media/to-ir/16-9-26---v--thong-cao-ndt_08-2026.pdf" target="_blank" rel="noopener">POW thông cáo 08/2026</a> · <a href="https://pvpower.vn/vi/post/nha-may-dien-khi-lng-nhon-trach-3-va-nhon-trach-4-chinh-thuc-van-hanh-thuong-mai-6688.htm" target="_blank" rel="noopener">POW 07/01/2026</a> · <a href="https://pvpnt2.vn/quan-he-co-dong/tong-ket-va-bao-cao/nt2-thong-bao-thang-92026-gui-co-dong-va-nha-dau-tu" target="_blank" rel="noopener">NT2 thông báo 09/2026</a> · <a href="http://ppc.evn.vn/tin-tuc/thu-truong-bo-cong-thuong-lam-viec-voi-ppc-thao-go-kho-khan-vuong-mac-trong-sxkd-cua-nmnd-pha-lai-1.html" target="_blank" rel="noopener">PPC 15/08/2026</a> · <a href="https://doanhnhan.baophapluat.vn/nhiet-dien-pha-lai-ppc-muon-dieu-chinh-du-an-dien-lng-hai-duong-huong-toi-nhiet-dien-than-cong-nghe-cao.html" target="_blank" rel="noopener">PPC ĐHĐCĐ 2026</a> · <a href="https://extgw.dsc.com.vn/eback/uploads/BC_QTP_Q2_2026_20260827_1034_761dfeb2cc.pdf" target="_blank" rel="noopener">QTP · DSC 08/2026</a> · <a href="https://tapchicongthuong.vn/nhiet-dien-hai-phong-chu-dong-bao-dam-nguon-dien--tap-trung-nang-cap-he-thong-xu-ly-khi-thai-543352.htm" target="_blank" rel="noopener">HND · Tạp chí Công Thương</a> · <a href="https://btp.com.vn/userfile/files/20260521---BTP---CBTT-BB-va-NQ-hop-DHDCD-thuong-nien-2026-20260521155216801.pdf" target="_blank" rel="noopener">BTP ĐHĐCĐ 2026</a> · <a href="https://www.reecorp.com/wp-content/uploads/2026/03/20260330-ree-bao-cao-thuong-nien-nam-2025.pdf" target="_blank" rel="noopener">REE BCTN 2025 (REE, VSH, CHP, TMP, SHP)</a> · <a href="https://www.reecorp.com/khoi-cong-du-an-ree-phu-cuong-1a-1b-200mw-tai-xa-lai-hoa-thanh-pho-can-tho/" target="_blank" rel="noopener">REE 20/05/2026</a> · <a href="https://songba.vn/gioi-thieu/gioi-thieu-chung" target="_blank" rel="noopener">SBA</a> · <a href="https://geccom.vn/thong-cao-bao-chi/gec-duy-tri-hieu-qua-hoat-dong-trong-6-thang-dau-nam-2026" target="_blank" rel="noopener">GEG 6T/2026</a> · <a href="https://doanhnhan.baophapluat.vn/lai-rong-tap-doan-ha-do-hdg-vot-len-386-ty-dong-sau-soat-xet-lo-rui-ro-thu-hoi-gia-dien-fit.html" target="_blank" rel="noopener">HDG 04/09/2026</a> · <a href="https://truongthanhgroup.com.vn/wp-content/uploads/2026/04/20260410-TTA-CBTT-Bao-cao-thuong-nien-2025-che-tt.pdf" target="_blank" rel="noopener">TTA BCTN 2025</a> · <a href="https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/PC1_Baocaothuongnien_2025.pdf" target="_blank" rel="noopener">PC1 BCTN 2025</a> · <a href="https://tuoitre.vn/khoi-to-bat-tam-giam-chu-tich-tong-giam-doc-tap-doan-pc1-cung-nhieu-ca-nhan-khac-20260516220522039.htm" target="_blank" rel="noopener">PC1 · Tuổi Trẻ 16/05/2026</a> · <a href="https://pecc2.com/vn/pecc2-trien-khai-loat-du-an-epc-trong-diem-nho-nen-tang-phat-trien-ben-vung.html" target="_blank" rel="noopener">TV2 29/05/2026</a> · <a href="https://gelex.vn/wp-content/uploads/2026/03/GELEX_BCTN_2025.pdf" target="_blank" rel="noopener">GEX BCTN 2025</a>. Sàn niêm yết theo Vietstock ngày 06/10/2026. BCG không còn niêm yết (hủy niêm yết HOSE 15/07/2026, rời UPCoM 19/08/2026) nên không theo dõi. Số BCTC chỉ cập nhật khi có yêu cầu.</div>
+    </div>
+  </section>
+  </div>
+
+  <div class="majorpane" data-tab="mt2" id="pane-mt2">
+  <section class="section">
+    <div class="sectionhead"><div><h2>2. Cung – Cầu</h2><p>Thế giới: ENSO quyết định nước về hồ thủy điện vài quý tới. Việt Nam: phụ tải và cơ cấu huy động theo bản tin vận hành hằng ngày của EVN.</p></div></div>
+
+    <h3 class="subhead">Thủy văn toàn cầu · ENSO</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="dien-04" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">ONI — chỉ số El Niño / La Niña</div>
+        <div class="chart-sub">°C chênh so trung bình · trung bình trượt 3 tháng · từ +0,5 là El Niño, từ −0,5 trở xuống là La Niña</div>
+        <div id="chEnso"></div>
+        <div class="source-note">NOAA CPC tính ONI từ nhiệt độ mặt biển vùng Niño 3.4 (ERSSTv5). Các mùa gần nhất có thể được NOAA sửa lại.</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-enso"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dien-05" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Niño 3.4 — nhiệt độ mặt biển hằng tuần</div>
+        <div class="chart-sub">°C chênh so trung bình 1991–2020 · tín hiệu sớm hơn ONI vài tuần</div>
+        <div id="chNino34"></div>
+        <div class="source-note">NOAA CPC, OISST tuần. Chuỗi tuần dao động mạnh hơn ONI; dùng để thấy hướng, không thay ONI khi xếp loại El Niño.</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-nino34"></table></div></details>
+      </div>
+    </div>
+
+    <h3 class="subhead">Thủy văn hồ chứa</h3>
+    <div class="card rm-card" data-block-id="dien-hydro-reservoirs" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
+      <div id="hydro-monitor"></div>
+    </div>
+    <div class="card rm-card cl-wide-src" data-block-id="dien-hydro-rainfall" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
+      <div id="hydro-rainfall"></div>
+    </div>
+    <div class="card rm-card cl-wide-src" data-block-id="dien-solar-potential" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
+      <div id="solar-potential"></div>
+    </div>
+    <h3 class="subhead">Cung – cầu điện Việt Nam</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="dien-06" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng điện toàn hệ thống — theo ngày</div>
+        <div class="chart-sub">triệu kWh · sản xuất và nhập khẩu · 120 ngày gần nhất</div>
+        <div id="chDaily"></div>
+        <div class="legend"><span class="li"><span class="dot" style="background:#59C5C8"></span>Sản lượng ngày</span><span class="li"><span class="dot" style="background:#2938A8"></span>Bình quân 7 ngày</span></div>
+        <div class="source-note">EVN đăng bản tin ngày D vào khoảng 10:20–11:00 ngày D+1. Từ 06/2024 EVN ghi hai cơ sở tính điện mặt trời mái nhà (thương phẩm, đầu cực); trang dùng cơ sở thương phẩm. Bài trước đó ghi "sản lượng tiêu thụ trong ngày".</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-daily"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dien-07" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Cơ cấu huy động theo nguồn — theo tháng</div>
+        <div class="chart-sub">% sản lượng toàn hệ thống · cộng từ bản tin ngày</div>
+        <div id="chMixShare"></div>
+        <div class="legend"><span class="li"><span class="dot" style="background:#2938A8"></span>Nhiệt điện than</span><span class="li"><span class="dot" style="background:#59C5C8"></span>Thủy điện</span><span class="li"><span class="dot" style="background:#c29100"></span>NLTT (gió, mặt trời)</span><span class="li"><span class="dot" style="background:#861C52"></span>Khí &amp; dầu</span><span class="li"><span class="dot" style="background:#6b7686"></span>Nhập khẩu</span></div>
+        <div class="source-note">Năng lượng tái tạo gồm gió, mặt trời trang trại và mái nhà (ước tính thương phẩm). Khí gồm tua bin khí và nhiệt điện dầu.</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-mix"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dien-08" data-update-kind="public" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng toàn hệ thống — theo tháng</div>
+        <div class="chart-sub">tỷ kWh · sản xuất và nhập khẩu</div>
+        <div id="chMonthly"></div>
+        <div class="source-note">Cộng từ bản tin ngày. Đối chiếu thông cáo tháng của EVN: lệch dưới 0,5% (tháng 8, 9/2026 khớp). * = tháng chưa đủ ngày có bản tin.</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-monthly"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dien-09" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Công suất cực đại (Pmax) — theo tháng</div>
+        <div class="chart-sub">MW · Pmax cao nhất trong tháng theo bản tin ngày</div>
+        <div id="chPmax"></div>
+        <div class="source-note">Pmax trong bản tin ngày của EVN, cơ sở thương phẩm (bài trước 06/2024 không ghi cơ sở).</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-pmax"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dien-10" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Công suất nguồn cuối 2025 theo loại</div>
+        <div class="chart-sub">MW · không gồm công suất nhập khẩu · tổng khoảng 87.600 MW, tăng gần 6.400 MW so 2024</div>
+        <div id="chCapacity"></div>
+        <div class="source-note">Nguồn: <a href="https://nhandan.vn/post-933828.html" target="_blank" rel="noopener">Nhân Dân 29/12/2025, số EVN tổng kết năm 2025 (ước tính)</a> · <a href="https://moit.gov.vn/upload/2005517/fck/files/768_QD-TTg_15042025-signed_1__9548d.pdf" target="_blank" rel="noopener">QĐ 768/QĐ-TTg, bản ký, tr. 6–10</a>. "Còn lại" = tổng trừ ba nhóm EVN công bố (tự tính), gồm khí, dầu và nguồn khác. Các nhóm 2025 và 2030 khác định nghĩa nên chỉ so theo dòng.</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-capacity"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dien-11" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng cần tăng 11,7–14,1%/năm để đạt mục tiêu 2030</div>
+        <div class="chart-sub">tỷ kWh · điện sản xuất và nhập khẩu toàn hệ thống</div>
+        <div id="chOutputTarget"></div>
+        <div class="tablewrap compare-table" style="margin-top:8px"><table>
+          <thead><tr><th>Mốc</th><th>Sản lượng</th><th>Tăng trưởng</th></tr></thead>
+          <tbody>
+            <tr><td>2025 (ước)</td><td>322,8 tỷ kWh</td><td>+4,6% so 2024</td></tr>
+            <tr><td>10 tháng 2026</td><td>297,4 tỷ kWh</td><td class="after"><b>+9,8%</b> so cùng kỳ</td></tr>
+            <tr><td>2030 (QHĐ VIII điều chỉnh)</td><td>560,4 – 624,6 tỷ kWh</td><td class="after">cần <b>11,7–14,1%/năm</b> từ 2025 (tự tính)</td></tr>
+          </tbody>
+        </table></div>
+        <div class="source-note">Nguồn: <a href="https://nhandan.vn/post-933828.html" target="_blank" rel="noopener">Nhân Dân 29/12/2025</a> · <a href="https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-10-nam-2026-muc-tieu-nhiem-vu-cong-tac-thang-11-nam-2026-60-142-510184" target="_blank" rel="noopener">EVN, tháng 10/2026 (đăng 03/11/2026)</a> · <a href="https://moit.gov.vn/upload/2005517/fck/files/768_QD-TTg_15042025-signed_1__9548d.pdf" target="_blank" rel="noopener">QĐ 768/QĐ-TTg, tr. 4</a>. Kiểm tra 18/12/2026: EVN chưa đăng báo cáo tháng 11/2026.</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-output-target"></table></div></details>
+      </div>
+    </div>
+    <div class="card" data-block-id="dien-11-sources" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot" style="margin-top:12px">
+      <div class="chart-title">Sản lượng tăng chủ yếu từ nguồn nào?</div>
+      <div class="chart-sub">10 tháng 2025 so 10 tháng 2026 · tỷ kWh · cùng kỳ để loại ảnh hưởng mùa vụ</div>
+      <div id="chOutputSources"></div>
+      <div class="legend"><span class="li"><span class="dot" style="background:#A9B1E2"></span>10T/2025</span><span class="li"><span class="dot" style="background:#2938A8"></span>10T/2026</span></div>
+      <div class="conf-note"><b>Than +23,52 tỷ kWh</b>, tương đương khoảng 83% mức tăng ròng của 5 nhóm (+28,49 tỷ kWh); thủy điện giảm 14,19 tỷ kWh (−16,2%).</div>
+      <details class="dtable" style="margin-top:10px"><summary>Xem bảng so sánh theo nguồn (tăng/giảm, %)</summary><div class="tablewrap compare-table"><table>
+        <thead><tr><th>Nguồn</th><th>10T/2025</th><th>10T/2026</th><th>Tăng/giảm</th><th>So cùng kỳ</th></tr></thead>
+        <tbody id="tbl-output-sources-summary"></tbody>
+      </table></div></details>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>EVN ghi tổng sản lượng 10T/2026 tăng 9,8% so cùng kỳ; hai mức tổng đã công bố (268,82 và 297,4 tỷ kWh) cho kết quả tự tính 10,6%. Chưa rõ nguyên nhân chênh lệch (có thể EVN đã điều chỉnh số 2025); % theo từng nguồn ở trên tính từ các mức công bố. Kỳ 9T trước đó cũng lệch tương tự (EVN +9,3%, tự tính 10,1%). EVN không ra báo cáo riêng tháng 11 (năm 2025 cũng không); tháng 11/2026 EVN chỉ ước 28,9 tỷ kWh (+14,4%) trong báo cáo tháng 10, chưa có theo nguồn, nên trang giữ kỳ 10T đến khi có báo cáo cả năm.</div></details>
+      <div class="source-note">Nguồn: <a href="https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-10-nam-2025-Muc-tieu-nhiem-vu-cong-tac-thang-11-nam-2025-60-142-505475" target="_blank" rel="noopener">EVN, 10T/2025 (đăng 05/11/2025)</a> · <a href="https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-10-nam-2026-muc-tieu-nhiem-vu-cong-tac-thang-11-nam-2026-60-142-510184" target="_blank" rel="noopener">EVN, 10T/2026 (đăng 03/11/2026)</a>; kiểm tra 18/12/2026. Năm nhóm cộng lại lệch tổng 0,37 (2025) và 0,46 tỷ kWh (2026); số làm tròn. Quy hoạch điện VIII điều chỉnh công bố tổng sản lượng 2030 và công suất MW theo nguồn, chưa có sản lượng kWh mục tiêu theo từng nguồn.</div>
+      <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-output-sources"></table></div></details>
+    </div>
+  </section>
+  </div>
+
+  <div class="majorpane" data-tab="mt3" id="pane-mt3">
+  <section id="price" class="section">
+    <div class="sectionhead"><div><h2>3. Giá – Chi phí – Margin</h2><p>Thế giới: giá than và khí là chi phí biến đổi của nhiệt điện. Việt Nam: giá bán lẻ, giá thị trường điện và tài chính EVN quyết định dòng tiền về nhà máy.</p></div></div>
+    <div class="grid two">
+      <div class="card" data-block-id="dien-12" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá than nhiệt quốc tế — bình quân tháng</div>
+        <div class="chart-sub">USD/tấn · 36 tháng gần nhất</div>
+        <div id="chCoalM"></div>
+        <div class="legend"><span class="li"><span class="dot" style="background:#2938A8"></span>Australia (Newcastle)</span><span class="li"><span class="dot" style="background:#c29100"></span>Nam Phi</span></div>
+        <div class="source-note">World Bank Pink Sheet: than Australia (Newcastle) và Nam Phi. Giá quốc tế, chưa phải giá than TKV hay than nhập về đến nhà máy.</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-coalm"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dien-13" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá khí & LNG quốc tế — bình quân tháng</div>
+        <div class="chart-sub">USD/MMBtu · LNG Nhật Bản, khí châu Âu (TTF), khí Mỹ (Henry Hub)</div>
+        <div id="chGasM"></div>
+        <div class="legend"><span class="li"><span class="dot" style="background:#2938A8"></span>LNG Nhật Bản</span><span class="li"><span class="dot" style="background:#861C52"></span>Khí châu Âu (TTF)</span><span class="li"><span class="dot" style="background:#59C5C8"></span>Khí Mỹ (Henry Hub)</span></div>
+        <div class="source-note">World Bank Pink Sheet. LNG Nhật Bản là giá nhập khẩu bình quân theo hợp đồng, chậm hơn giá giao ngay JKM.</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-gasm"></table></div></details>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="card" data-block-id="dien-14" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
+        <div class="chart-title">Giá bán lẻ điện bình quân — các lần điều chỉnh</div>
+        <div class="chart-sub">đ/kWh, chưa VAT · lần giảm đầu tiên: −2% từ 01/11/2026</div>
+        <div id="chTariff"></div>
+        <div class="source-note">Nguồn: <a href="https://moit.gov.vn/van-ban-phap-luat/van-ban-dieu-hanh/-ve-viec-dieu-chinh-muc-gia-ban-le-dien-binh-quan-va-quy-din.html" target="_blank" rel="noopener">QĐ 648/QĐ-BCT, áp dụng 20/03/2019</a> · <a href="https://moit.gov.vn/tin-tuc/bao-chi-voi-nguoi-dan/dieu-chinh-gia-ban-le-dien-binh-quan-tu-ngay-04-5-2023.html" target="_blank" rel="noopener">QĐ 377/QĐ-EVN, áp dụng 04/05/2023</a> · <a href="https://baophapluat.vn/gia-ban-le-dien-binh-quan-tang-len-muc-200679-dongkwh-post494794.html" target="_blank" rel="noopener">QĐ 1416/QĐ-EVN, áp dụng 09/11/2023</a> · <a href="https://tapchicongthuong.vn/gia-ban-le-dien-binh-quan-tang-4-8--tu-hom-nay--11-10-128048.htm" target="_blank" rel="noopener">QĐ 1046/QĐ-EVN, áp dụng 11/10/2024</a> · <a href="https://vneconomy.vn/tang-gia-ban-le-dien-binh-quan-them-4-8.htm" target="_blank" rel="noopener">QĐ 599/QĐ-EVN, áp dụng 10/05/2025</a> · <a href="https://www.evn.com.vn/d/vi-VN/news/Dieu-chinh-gia-ban-le-dien-binh-quan-tu-ngay-01-thang-11-nam-2026-60-134-510169" target="_blank" rel="noopener">QĐ 1305/QĐ-EVN, áp dụng 01/11/2026 (EVN, 31/10/2026)</a>; kèm QĐ 2892/QĐ-BCT (31/10/2026) biểu giá theo nhóm khách hàng; kiểm tra 18/12/2026 chưa có điều chỉnh mới · <a href="https://tuoitre.vn/evn-mua-dien-binh-quan-thang-3-la-1-907-65-dong-kwh-thap-hon-gia-ban-le-binh-quan-20260520102220005.htm" target="_blank" rel="noopener">Tuổi Trẻ 20/05/2026</a>. Khung giá bình quân 1.826,22 – 2.444,09 đ/kWh theo QĐ 07/2025/QĐ-TTg.</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-tariff"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dien-15" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá thị trường điện: FMP theo tháng, CAN theo năm</div>
+        <div class="chart-sub">đ/kWh · FMP = SMP + CAN tại từng chu kỳ giao dịch · FMP bình quân tháng từ IR PGV; T11/2026 từ thông cáo PV Power</div>
+        <div id="chFmpTrend"></div>
+        <div class="legend"><span class="li"><span class="dot" style="background:#2938A8"></span>FMP bình quân tháng</span><span class="li"><span class="dot" style="background:#C29100"></span>CAN bình quân năm · mốc tham chiếu</span></div>
+        <div class="can-year-strip"><span>CAN 2024 <b>330,47</b></span><span>CAN 2025 <b>47,74</b></span><span>CAN 2026 <b>129</b> đ/kWh</span></div>
+        <div class="conf-note">FMP bình quân 11T/2026: <b>1.509 đ/kWh</b>, tăng <b>68,6%</b> so bình quân 11T/2025 (tự tính từ 11 mức tháng, chưa trọng số theo ngày).</div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>CAN 2023 để trống vì tài liệu doanh nghiệp ghi hai mức bình quân khác nhau. CAN 2024–2026 là bình quân cả năm theo kế hoạch, không phải CAN từng tháng; không lấy FMP tháng trừ mức này để suy SMP tháng.</div></details>
+        <div class="source-note">FMP: <a href="https://www.genco3.com/data/files/20250210/638747777356047107_0.pdf" target="_blank" rel="noopener">PGV IR tháng 12/2024, tr. 4 (2023–2024)</a> và <a href="https://www.genco3.com/data/files/20261120/639307806800313479_0.pdf" target="_blank" rel="noopener">PGV IR tháng 10/2026 (đăng 20/11/2026, số liệu đến 30/10/2026), tr. 3 (2025–10/2026)</a>, <a href="https://pvpower.vn/vi/post/thong-cao-nha-dau-tu-thang-11-nam-2026-7255.htm" target="_blank" rel="noopener">PV Power, thông cáo nhà đầu tư tháng 11/2026 (T11/2026)</a>; kiểm tra 16/12/2026. CAN bình quân năm 2024: 330,47 đ/kWh; 2025: 47,74 đ/kWh theo <a href="https://pvpower.vn/pow-media/to-ir/POW_BCTN-2025-TV---6-4-26.pdf" target="_blank" rel="noopener">PV Power BCTN 2025, tr. 58</a> và <a href="https://thuvienphapluat.vn/van-ban/Tai-nguyen-Moi-truong/Quyet-dinh-3621-QD-BCT-2024-Ke-hoach-van-hanh-thi-truong-ban-buon-dien-canh-tranh-2025-639438.aspx" target="_blank" rel="noopener">QĐ 3621/QĐ-BCT (2025)</a>. CAN 2026: 129 đ/kWh theo <a href="https://www.reecorp.com/wp-content/uploads/2026/03/20260330-ree-bao-cao-thuong-nien-nam-2025.pdf" target="_blank" rel="noopener">REE BCTN 2025</a>. CAN 2023: PV Power ghi 300,76, còn <a href="https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2025/04/25/File_1_9899_20250425_-_SHP_-_Bien_ban_Nghi_quyet_va_TL_DHDCD_thuong_nien_2025_Signed-da_nen.pdf" target="_blank" rel="noopener">SHP ghi 297,7</a> đ/kWh. Công thức FMP theo <a href="https://vbpl.vn/bocongthuong/Pages/vbpq-toanvan.aspx?ItemID=175369" target="_blank" rel="noopener">Thông tư 16/2025/TT-BCT, Điều 82</a>. SMP phản ánh giá điện năng biên theo huy động; NSMO không công bố dữ liệu giờ.</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-fmp-trend"></table></div></details>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- Tài chính ngành (tab lớn, 25/11/2026): dựng ở app/power-overview.js -->
+  <div class="majorpane" data-tab="mt14" id="pane-mt14"></div>
+
+  <!-- Chu kỳ ngành (tab lớn, 09/12/2026): dựng ở app/power-cycle.js từ data/power-cycle.js -->
+  <div class="majorpane" data-tab="mt15" id="pane-mt15"></div>
+
+  <div class="majorpane" data-tab="mt4" id="pane-mt4">
+  <section id="policy" class="section">
+    <div class="sectionhead"><div><h2>4. Policy / Trade / Tax</h2><p>Cẩm nang cơ chế: quy hoạch, giá điện, thị trường, thuế và nghĩa vụ môi trường chi phối doanh thu, vốn đầu tư và dòng tiền của doanh nghiệp điện như thế nào.</p></div></div>
+    <div id="power-policy" data-policy-layout data-no-fold>
+    <nav class="pp-subnav" id="pp-tabs"></nav>
+    <div class="pp-tabpane" data-pane="plan" id="pp-pane-plan">
+      <aside class="pp-toc"></aside>
+      <div class="pp-mods">
+        <section class="pp-module" id="pp-m-1-1" data-mod="1.1" data-block-id="dien-18" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    <div class="pp-tabpane" data-pane="price" id="pp-pane-price">
+      <aside class="pp-toc"></aside>
+      <div class="pp-mods">
+        <section class="pp-module" id="pp-m-2-1" data-mod="2.1" data-block-id="dien-35" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="pp-module" id="pp-m-2-2" data-mod="2.2" data-block-id="dien-17" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="pp-module" id="pp-m-2-3" data-mod="2.3" data-block-id="dien-36" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="pp-module" id="pp-m-2-4" data-mod="2.4" data-block-id="dien-19" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    </div>
+  </section>
+  </div>
+
+
+
+  <div class="majorpane" data-tab="mt6" id="pane-mt6"></div>
+
+  <div class="majorpane" data-tab="mt7" id="pane-mt7">
+    <section id="power-news" data-feed="../data/power/news.json" aria-label="Tin ngành Điện"><p role="status">Đang tải tin ngành Điện…</p></section>
+    <div hidden id="power-news-legacy" style="display:none">
+    <div data-topic-key="el-nino" data-topic-title="El Niño &amp; thủy văn">
+      <p class="research-caption">Phân tích AI ngày 06/10/2026 · El Niño mạnh là rủi ro lớn nhất với sản lượng thủy điện mùa khô 2026–27; nhiệt điện than, khí được huy động bù.</p>
+      <div class="grid two">
+        <div class="card" data-block-id="dien-21" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+          <h3 style="margin-top:0;font-size:13.5px">NOAA: El Niño rất mạnh, dự kiến đạt đỉnh trong 1–2 tháng tới</h3>
+          <div class="tablewrap"><table class="compare-table">
+            <thead><tr><th>Chỉ báo</th><th>Bản 08/10/2026</th><th>Bản 10/12/2026</th></tr></thead>
+            <tbody>
+              <tr><td>Trạng thái cảnh báo</td><td><b>El Niño Advisory</b></td><td><b>El Niño Advisory</b></td></tr>
+              <tr><td>ONI (mùa gần nhất)</td><td>JAS 2026: +2,16 °C</td><td><b>SON 2026: +2,73 °C</b></td></tr>
+              <tr><td>Niño 3.4 (tháng gần nhất)</td><td>+2,1 °C</td><td>+2,3 °C (T11, giảm nhẹ so với tháng trước)</td></tr>
+              <tr><td>Khả năng El Niño mạnh đến rất mạnh</td><td>trên 83% đến T1–T3/2027</td><td><b>trên 81%</b> đến T1–T3/2027, yếu dần trong mùa xuân bán cầu Bắc</td></tr>
+              <tr><td>Khả năng vượt +2,5 °C (RONI, mức lịch sử)</td><td>83% (OND 2026)</td><td><b>1 trên 4</b> (NDJ), giảm mạnh</td></tr>
+            </tbody>
+          </table></div>
+          <div class="source-note">Nguồn: <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml" target="_blank" rel="noopener">NOAA CPC · ENSO Diagnostic Discussion 10/12/2026</a> (bản kế tiếp 14/01/2027) · <a href="https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt" target="_blank" rel="noopener">ONI</a>. Chuỗi ONI tự cập nhật ở tab Bức tranh ngành. Kiểm tra 15/12/2026.</div>
+        </div>
+        <div class="card" data-block-id="dien-22" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+          <h3 style="margin-top:0;font-size:13.5px">Ứng phó cho mùa khô 2026–27</h3>
+          <div class="tablewrap"><table>
+            <thead><tr><th>Ngày</th><th>Việc đã làm</th></tr></thead>
+            <tbody>
+              <tr><td>03/11/2026</td><td>EVN yêu cầu tích nước các hồ lên mực nước dâng bình thường cuối năm, nhiệt điện sẵn sàng huy động hỗ trợ; Quảng Trạch I (than, 1.403 MW) cơ bản hoàn thành, đã phát 620 triệu kWh, mục tiêu vận hành thương mại 2 tổ máy trong 2026.</td></tr>
+              <tr><td>05/10/2026</td><td>QĐ 1928/QĐ-TTg: quy trình vận hành liên hồ chứa sông Hồng (Sơn La, Hòa Bình, Lai Châu, Bản Chát, Huội Quảng, Tuyên Quang, Thác Bà); <mark class="key-phrase">phát điện xếp sau an toàn công trình và cấp nước hạ du</mark>. Thay QĐ 740/2019 và QĐ 922/2025.</td></tr>
+              <tr><td>07/07/2026</td><td>EVN điều tiết hồ theo hướng tiết kiệm nước, tích nước cho mùa khô 2026–27, chuẩn bị chương trình điều chỉnh phụ tải.</td></tr>
+              <tr><td>09/2026</td><td>Pin lưu trữ miền Bắc đã đóng điện: EVNHANOI 50 MW, EVNNPC 155 MW (mục tiêu 305 MW trong 10/2026).</td></tr>
+            </tbody>
+          </table></div>
+          <div class="source-note">Nguồn: <a href="https://baochinhphu.vn/quy-trinh-van-hanh-lien-ho-chua-tren-luu-vuc-song-hong-102261005184650503.htm" target="_blank" rel="noopener">Báo Chính phủ 05/10/2026</a> · <a href="https://en.evn.com.vn/d/en-US/news/EVN-ensures-reliable-power-supply-in-first-half-of-2026-proactively-prepares-for-2027-60-163-501548" target="_blank" rel="noopener">EVN 07/07/2026</a> · <a href="https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-9-nam-2026-nhiem-vu-trong-tam-3-thang-cuoi-nam-2026-60-142-509877" target="_blank" rel="noopener">EVN 06/10/2026</a> · <a href="https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-10-nam-2026-muc-tieu-nhiem-vu-cong-tac-thang-11-nam-2026-60-142-510184" target="_blank" rel="noopener">EVN 03/11/2026</a>. Kiểm tra 18/12/2026.</div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px" data-block-id="dien-23" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">El Niño tác động khác nhau theo nhóm doanh nghiệp</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Nhóm</th><th>Mã</th><th>Khi El Niño làm ít nước</th><th>Dấu hiệu đã thấy</th></tr></thead>
+          <tbody>
+            <tr><td><b>Thủy điện</b></td><td>REE, VSH, CHP, SBA, TMP, SHP; mảng thủy điện của HDG, TTA, PC1, POW</td><td>Sản lượng giảm</td><td>HDG: sản lượng điện quý II/2026 211 triệu kWh (−32,4%)</td></tr>
+            <tr><td><b>Nhiệt điện than</b></td><td>PPC, QTP, HND; Vũng Áng 1 của POW</td><td>Được huy động nhiều hơn để bù thủy điện</td><td>DSC đánh giá El Niño có lợi cho nhiệt điện than (QTP); than gánh 49,7% sản lượng 10T/2026 (EVN)</td></tr>
+            <tr><td><b>Điện khí, LNG</b></td><td>POW, NT2, BTP</td><td>Có thể được huy động thêm; lợi nhuận phụ thuộc giá khí và sản lượng hợp đồng</td><td>NT2: giá khí bình quân 8/2026 9,908 USD/triệu BTU</td></tr>
+            <tr><td><b>Lưới, NLTT</b></td><td>PC1, TV2, GEX; GEG</td><td>Ít phụ thuộc thủy văn; nhu cầu pin lưu trữ và lưới tăng</td><td>GEG: thủy điện chỉ 12% sản lượng 6T/2026</td></tr>
+          </tbody>
+        </table></div>
+        <div class="source-note">Nguồn: <a href="https://hado.com.vn/Uploads/files/BAN%20TIN%20IR%20QUY%202%202026.pdf" target="_blank" rel="noopener">HDG bản tin IR quý II/2026</a> · <a href="https://extgw.dsc.com.vn/eback/uploads/BC_QTP_Q2_2026_20260827_1034_761dfeb2cc.pdf" target="_blank" rel="noopener">DSC, báo cáo QTP 08/2026</a> · <a href="https://pvpnt2.vn/quan-he-co-dong/tong-ket-va-bao-cao/nt2-thong-bao-thang-92026-gui-co-dong-va-nha-dau-tu" target="_blank" rel="noopener">NT2 thông báo 09/2026</a> · <a href="https://geccom.vn/thong-cao-bao-chi/gec-duy-tri-hieu-qua-hoat-dong-trong-6-thang-dau-nam-2026" target="_blank" rel="noopener">GEG 6T/2026</a> · <a href="https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-9-nam-2026-nhiem-vu-trong-tam-3-thang-cuoi-nam-2026-60-142-509877" target="_blank" rel="noopener">EVN 06/10/2026</a>. Phân nhóm theo tài sản của từng doanh nghiệp ở tab Tổng quan; đây là khung đọc AI, chưa phải ước tính lợi nhuận.</div>
+      </div>
+    </div>
+    <div data-topic-key="tariff-evn" data-topic-title="Giá điện &amp; tài chính EVN">
+      <p class="research-caption">Phân tích AI ngày 06/10/2026, cập nhật giá bán lẻ 05/11/2026 · EVN hết lỗ lũy kế nhưng giá bán lẻ vừa giảm 2%: biên an toàn mỏng nếu nhiên liệu đắt lên mùa khô 2027.</p>
+      <div class="card" data-block-id="dien-20" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">EVN: hết lỗ lũy kế, giá bán lẻ giảm 2% từ 01/11/2026</h3>
+        <div class="tablewrap compare-table"><table>
+          <thead><tr><th>Chỉ tiêu</th><th>Trước</th><th>Hiện tại</th></tr></thead>
+          <tbody>
+            <tr><td>Lỗ lũy kế công ty mẹ</td><td class="before">44.792 tỷ đồng (cuối 2024)</td><td class="after"><b>Đã xử lý hết</b> (30/06/2026); cuối 2025 còn 5.611 tỷ đồng</td></tr>
+            <tr><td>LNST công ty mẹ</td><td class="before">2025: 39.762 tỷ đồng (kiểm toán)</td><td class="after">6T/2026: 8.631 tỷ đồng (+26,2%)</td></tr>
+            <tr><td>Giá bán lẻ bình quân</td><td class="before">2.204,07 đ/kWh (từ 10/05/2025)</td><td class="after"><b>2.159,90 đ/kWh (từ 01/11/2026), giảm 2%</b> — lần giảm đầu tiên kể từ 2019 (<a href="https://www.evn.com.vn/d/vi-VN/news/Dieu-chinh-gia-ban-le-dien-binh-quan-tu-ngay-01-thang-11-nam-2026-60-134-510169" target="_blank" rel="noopener">QĐ 1305/QĐ-EVN</a>)</td></tr>
+            <tr><td>Giá mua điện bình quân của EVN</td><td class="before">—</td><td class="after">1.907,65 đ/kWh (tháng 3/2026), thấp hơn giá bán lẻ mới khoảng 252 đ/kWh (tự tính, chưa trừ chi phí truyền tải – phân phối)</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:12.5px;line-height:1.6;margin:10px 0 0">Cần theo dõi: NĐ 278/2026 bắt EVN báo cáo chi phí thực tế trước 30/06 hằng năm; chi phí giảm từ 1% thì EVN phải giảm giá sau khi Bộ Công Thương có ý kiến. Với IPP, tài chính EVN tốt hơn là điều kiện để thu tiền điện đúng hạn.</p>
+        <div class="source-note">Nguồn: <a href="https://tuoitre.vn/evn-mua-dien-binh-quan-thang-3-la-1-907-65-dong-kwh-thap-hon-gia-ban-le-binh-quan-20260520102220005.htm" target="_blank" rel="noopener">Tuổi Trẻ 20/05/2026</a> · <a href="https://tapchicongthuong.vn/evn-lam-ro-mot-so-thong-tin-trong-bao-cao-tai-chinh-nam-2025-cua-cong-ty-me-evn-va-bao-cao-hop-nhat-toan-tap-doan-524528.htm" target="_blank" rel="noopener">Tạp chí Công Thương 09/06/2026</a> · <a href="https://dantri.com.vn/kinh-doanh/evn-het-lo-luy-ke-gia-dien-co-the-giam-20260918140922434.htm" target="_blank" rel="noopener">Dân trí 18/09/2026</a> · <a href="https://dantri.com.vn/thoi-su/thu-tuong-chi-dao-khong-tang-gia-dien-20261003144838224.htm" target="_blank" rel="noopener">Dân trí 03/10/2026</a> · <a href="https://vanban.chinhphu.vn/?docid=218849&amp;pageid=27160" target="_blank" rel="noopener">NĐ 278/2026</a>.</div>
+      </div>
+    </div>
+    <div data-topic-key="transition" data-topic-title="Chuyển dịch năng lượng">
+      <p class="research-caption">Phân tích AI ngày 06/10/2026 · nguồn mới chậm là rủi ro thiếu điện 2027–2030 và là nguồn hợp đồng cho POW, PC1, TV2.</p>
+      <div class="grid two">
+        <div class="card" data-block-id="dien-24" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+          <div class="chart-title">Dự án nguồn điện trong quy hoạch: mới khoảng 5% đã vận hành</div>
+          <div class="chart-sub">% dự án nguồn điện theo Quy hoạch điện VIII điều chỉnh, theo giai đoạn · Báo cáo 760/BC-BCT ngày 10/09/2026</div>
+          <div id="chPipeline"></div>
+          <div class="source-note">Nguồn: <a href="https://nangluongvietnam.vn/tien-do-cac-loai-hinh-nguon-dien-va-van-de-cung-ung-dien-giai-doan-2026-2030-trong-bao-cao-760-cua-bo-cong-thuong-36624.html" target="_blank" rel="noopener">Tạp chí Năng lượng Việt Nam, 17/09/2026</a>, trích Báo cáo 760/BC-BCT của Bộ Công Thương. Bài báo không nêu tỷ lệ tính theo số dự án hay theo MW; các nhóm cộng 99% do làm tròn.</div>
+          <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-pipeline"></table></div></details>
+        </div>
+        <div class="card" data-block-id="dien-25" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+          <div class="chart-title">Công suất thiếu hụt nếu dự án tiếp tục chậm</div>
+          <div class="chart-sub">MW · kịch bản chậm tiến độ của Bộ Công Thương, Báo cáo 760/BC-BCT</div>
+          <div id="chShortfall"></div>
+          <div class="source-note">Nguồn: <a href="https://nangluongvietnam.vn/tien-do-cac-loai-hinh-nguon-dien-va-van-de-cung-ung-dien-giai-doan-2026-2030-trong-bao-cao-760-cua-bo-cong-thuong-36624.html" target="_blank" rel="noopener">Tạp chí Năng lượng Việt Nam, 17/09/2026</a>. Đây là kịch bản tính toán của Bộ, không phải dự báo thiếu điện chắc chắn xảy ra.</div>
+          <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-shortfall"></table></div></details>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px" data-block-id="dien-26" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Điện khí LNG: mục tiêu 22.524 MW năm 2030, mới Nhơn Trạch 3 &amp; 4 vận hành</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Dự án</th><th>MW</th><th>Chủ đầu tư</th><th>Tình trạng</th><th>Vận hành dự kiến</th></tr></thead>
+          <tbody>
+            <tr><td><b>Nhơn Trạch 3 &amp; 4</b></td><td>1.624</td><td>PV Power (POW)</td><td><mark class="key-phrase">Đã vận hành</mark>, khánh thành 14/12/2025; Qc 65% trong 10 năm</td><td>Thương mại từ 05/01/2026 (NT3 được công nhận 19–20/11/2025)</td></tr>
+            <tr><td>Hiệp Phước GĐ1</td><td>1.200</td><td>Điện lực Hiệp Phước (BOO)</td><td>Khởi công 26/03/2026; xây dựng khoảng 60% (04/10/2026)</td><td>10–12/2028</td></tr>
+            <tr><td>Quảng Trạch II</td><td>1.612,8</td><td>EVN</td><td>Ký EPC 09/02/2026 (25.202 tỷ đồng); đã khởi công, thiết kế kỹ thuật trình EVN quý IV/2026 (EVN 03/11/2026)</td><td>2028–2029</td></tr>
+            <tr><td>LNG Thái Bình</td><td>1.500</td><td>Tokyo Gas, Kyuden, TTVN</td><td>Khởi công 10/10/2025</td><td>Quý IV/2029</td></tr>
+            <tr><td>Quỳnh Lập</td><td>1.500</td><td>PV Power 51%, SK Innovation, NASU</td><td>Khởi công hạ tầng 18/05/2026</td><td>2030</td></tr>
+            <tr><td>Cà Ná</td><td>1.500</td><td>Trung Nam – Sideros River</td><td>Ký hợp đồng dự án 10/04/2026; giá trúng thầu đề nghị 3.294,22 đ/kWh</td><td>Trước 31/12/2030</td></tr>
+            <tr><td>LNG Quảng Ninh</td><td>1.500</td><td>PV Power – Colavi – Tokyo Gas – Marubeni</td><td><mark class="key-phrase">Kẹt</mark>: chưa thống nhất PPA, khó mua LNG dài hạn và tua-bin</td><td>Chưa có mốc mới</td></tr>
+            <tr><td>Long An I</td><td>1.500</td><td>GS Energy, VinaCapital</td><td>Chưa khởi công (27/07/2026); vướng PPA, vốn</td><td>Kế hoạch 06/2028</td></tr>
+            <tr><td>Bạc Liêu LNG</td><td>3.200</td><td>Delta Offshore Energy</td><td>PPA chưa thống nhất sau 12 vòng</td><td>Kế hoạch quý IV/2030, có nguy cơ trượt</td></tr>
+            <tr><td>Nghi Sơn LNG</td><td>1.500</td><td>Chưa có</td><td>Mời thầu lần 3 không có hồ sơ (20/04/2026)</td><td>Chưa có</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:12.5px;line-height:1.6;margin:10px 0 0"><mark class="key-phrase">Khung giá phát điện LNG năm 2026: 0 – 3.453,72 đ/kWh</mark> (chưa VAT), Quyết định 2972/QĐ-BCT ngày 09/11/2026; giá LNG nhập khẩu tính <b>13,4099 USD/triệu BTU</b>, tỷ giá 26.378 đ/USD. EVN và chủ nhà máy dùng khung này để thoả thuận PPA — điểm nghẽn của các dự án đang kẹt PPA ở trên.</p>
+        <div class="source-note">Nguồn: <a href="https://petrotimes.vn/khung-gia-phat-dien-lng-nam-2026-cao-nhat-3-453-72-dong-kwh-747882.html" target="_blank" rel="noopener">Petrotimes · QĐ 2972/QĐ-BCT (kiểm tra 16/11/2026)</a> · <a href="https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-10-nam-2026-muc-tieu-nhiem-vu-cong-tac-thang-11-nam-2026-60-142-510184" target="_blank" rel="noopener">EVN 03/11/2026 (Quảng Trạch II, kiểm tra 18/12/2026)</a> · <a href="https://dantri.com.vn/kinh-doanh/gia-tran-dien-khi-lng-tang-len-hon-3410-dongkwh-20260727155721690.htm" target="_blank" rel="noopener">Dân trí 27/07/2026</a> (mục tiêu 22.524 MW) · <a href="https://vneconomy.vn/nha-may-dien-lng-dau-tien-van-hanh-thuong-mai-mo-duong-cho-chuyen-dich-nang-luong" target="_blank" rel="noopener">VnEconomy 07/01/2026</a> · <a href="https://baochinhphu.vn/nha-may-nhon-trach-3-va-4-dau-moc-tien-phong-cua-dien-khi-lng-viet-nam-102251206110225844.htm" target="_blank" rel="noopener">Báo Chính phủ 08/12/2025</a> · <a href="https://tapchicongthuong.vn/pho-thu-tuong-thuong-truc-pham-gia-tuc--tp--ho-chi-minh-khong-the-thieu-dien-cho-tang-truong-555463.htm" target="_blank" rel="noopener">Tạp chí Công Thương 06/10/2026</a> · <a href="https://www.evn.com.vn/d/vi-VN/news/Le-ky-ket-hop-dong-EPC-Du-an-thanh-phan-1-nha-may-dien-thuoc-Du-an-Nha-may-Nhiet-dien-LNG-Quang-Trach-II-60-142-506817" target="_blank" rel="noopener">EVN 09/02/2026</a> · <a href="https://vnexpress.net/khoi-cong-nha-may-nhiet-dien-lng-tai-thai-binh-4950580.html" target="_blank" rel="noopener">VnExpress 13/10/2025</a> · <a href="https://petrovietnam.petrotimes.vn/khoi-cong-ha-tang-ky-thuat-nha-may-dien-lng-quynh-lap-741050.html" target="_blank" rel="noopener">Petrotimes 18/05/2026</a> · <a href="https://www.sggp.org.vn/khanh-hoa-ky-ket-dau-tu-du-an-nha-may-nhiet-dien-lng-ca-na-post847388.html" target="_blank" rel="noopener">SGGP 10/04/2026</a> · <a href="https://nangluongvietnam.vn/lien-danh-trung-nam-sideros-river-trung-thau-du-an-nha-may-dien-lng-ca-na-35599.html" target="_blank" rel="noopener">Tạp chí Năng lượng VN 30/01/2026</a> · <a href="https://baoquangninh.vn/quang-ninh-de-xuat-thao-go-vuong-mac-du-an-nha-may-dien-khi-lng-post3422560.html" target="_blank" rel="noopener">Báo Quảng Ninh 01/10/2026</a> · <a href="https://www.vietnamplus.vn/go-vuong-de-som-khoi-cong-nha-may-dien-khi-lng-long-an-1-va-2-post1126616.vnp" target="_blank" rel="noopener">VietnamPlus 27/07/2026</a> · <a href="https://theleader.vn/lng-bac-lieu-4-ty-usd-truoc-nguy-co-truot-tien-do-d47307.html" target="_blank" rel="noopener">The Leader 17/08/2026</a> · <a href="https://vneconomy.vn/tiep-tuc-huy-thau-du-an-lng-nghi-son-58000-ty-dong-do-khong-co-nha-dau-tu-tham-gia.htm" target="_blank" rel="noopener">VnEconomy 04/05/2026</a>. Dự án LNG Thái Bình: bài nguồn thuộc mục doanh nghiệp tự viết.</div>
+      </div>
+      <div class="grid two" style="margin-top:14px">
+        <div class="card" data-block-id="dien-27" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+          <h3 style="margin-top:0;font-size:13.5px">Mái nhà &amp; mua bán điện trực tiếp: NĐ 243/2026 nới cơ chế</h3>
+          <div class="tablewrap compare-table"><table>
+            <thead><tr><th>Nội dung</th><th>Trước (NĐ 57, 58/2025)</th><th>Từ 26/06/2026 (NĐ 243/2026)</th></tr></thead>
+            <tbody>
+              <tr><td>Điện mặt trời mái nhà bán điện dư</td><td class="before">Tối đa 20%</td><td class="after"><b>Tối đa 50%</b>; đến 31/12/2030 được thỏa thuận cao hơn nếu lưới đáp ứng</td></tr>
+              <tr><td>Khách hàng mua điện trực tiếp (DPPA)</td><td class="before">Khách hàng sử dụng điện lớn</td><td class="after">Thêm trung tâm dữ liệu, trạm sạc và tủ đổi pin xe điện (đấu nối từ 22 kV); đơn vị bán lẻ điện tại khu, cụm công nghiệp</td></tr>
+            </tbody>
+          </table></div>
+          <p style="font-size:12.5px;line-height:1.6;margin:10px 0 0">Mái nhà lắp mới theo NĐ 58 và 243 tới hết 07/2026: <b>1.614 MWp</b>, chỉ 287 hệ thống có bán điện dư. Hợp đồng DPPA qua lưới quốc gia đầu tiên chạy từ <b>01/06/2026</b> (Samsung Thái Nguyên mua của TTC Đức Huệ 2, khoảng 70 GWh/năm).</p>
+          <div class="source-note">Nguồn: <a href="https://vanban.chinhphu.vn/?pageid=27160&amp;docid=218605" target="_blank" rel="noopener">NĐ 243/2026/NĐ-CP · vanban.chinhphu.vn</a> · <a href="https://congthuong.vn/nghi-dinh-243-2026-nd-cp-tao-dong-luc-moi-phat-trien-dien-mat-troi-mai-nha-472711.html" target="_blank" rel="noopener">Báo Công Thương 12/09/2026</a> · <a href="https://tuoitre.vn/dien-mat-troi-mai-nha-duoc-ban-truc-tiep-cho-tram-sac-xe-dien-trung-tam-du-lieu-100260629104421264.htm" target="_blank" rel="noopener">Tuổi Trẻ 29/06/2026</a> · <a href="https://tuoitre.vn/bo-cong-thuong-thuc-dia-phuong-som-co-chinh-sach-ho-tro-nguoi-dan-lap-dien-mat-troi-mai-nha-100260916161146567.htm" target="_blank" rel="noopener">Tuổi Trẻ 16/09/2026</a> · <a href="https://nld.com.vn/cu-hich-mua-ban-dien-truc-tiep-196260602210455046.htm" target="_blank" rel="noopener">Người Lao Động 03/06/2026</a>.</div>
+        </div>
+        <div class="card" data-block-id="dien-28" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+          <h3 style="margin-top:0;font-size:13.5px">Năng lượng tái tạo: giá chuyển tiếp và tranh chấp FIT</h3>
+          <div class="tablewrap"><table>
+            <thead><tr><th>Nhóm dự án chuyển tiếp (đến 23/09/2026)</th><th>Dự án</th><th>MW</th></tr></thead>
+            <tbody>
+              <tr><td><b>Tổng dự án chuyển tiếp</b> (khung giá QĐ 21/QĐ-BCT, 2023)</td><td>85</td><td>hơn 4.734</td></tr>
+              <tr><td>Đã vận hành thương mại</td><td>46</td><td>2.386</td></tr>
+              <tr><td>· trong đó đã ký PPA chính thức với EVN</td><td>39</td><td>2.283</td></tr>
+              <tr><td>· trong đó chưa thỏa thuận giá, thanh toán theo giá tạm (50% giá trần)</td><td>7</td><td>102</td></tr>
+              <tr><td>Chưa đàm phán hoặc dừng đàm phán</td><td>39</td><td>gần 2.200</td></tr>
+              <tr><td>· trong đó dừng đàm phán</td><td>7</td><td>494</td></tr>
+              <tr><td>· trong đó chưa gửi hồ sơ đàm phán</td><td>32</td><td>hơn 1.700</td></tr>
+            </tbody>
+          </table></div>
+          <p style="font-size:12.5px;line-height:1.6;margin:10px 0 0"><mark class="key-phrase">Rủi ro FIT</mark>: Bộ Công Thương xác định <b>173 nhà máy</b> (VTV ghi 172) đã vận hành nhưng thiếu văn bản chấp thuận nghiệm thu khi hưởng giá FIT. Ngày 05/10/2026 EPTC đề nghị các chủ đầu tư đàm phán giảm giá cho giai đoạn này; nhà đầu tư phản đối hồi tố. Chưa có danh sách nhà máy theo từng mã niêm yết.</p>
+          <div class="source-note">Nguồn: <a href="https://vnexpress.net/hon-2-200-mw-dien-tai-tao-chuyen-tiep-chua-dam-phan-gia-5125904.html" target="_blank" rel="noopener">VnExpress 28/09/2026</a> · <a href="https://dantri.com.vn/kinh-doanh/46-du-an-dien-tai-tao-chuyen-tiep-van-chua-chot-duoc-gia-dien-20260929083924571.htm" target="_blank" rel="noopener">Dân trí 29/09/2026</a> · <a href="https://vnexpress.net/evn-de-nghi-dam-phan-lai-gia-mua-dien-loat-du-an-tai-tao-vuong-nghiem-thu-5128495.html" target="_blank" rel="noopener">VnExpress 05/10/2026</a> · <a href="https://vtv.vn/de-nghi-dam-phan-lai-gia-mua-ban-dien-tai-tao-100261005200708919.htm" target="_blank" rel="noopener">VTV 05/10/2026</a>.</div>
+        </div>
+      </div>
+      <details class="research-fold" style="margin-top:14px">
+        <summary>Mốc chính: LNG, gió ngoài khơi, hạt nhân, pin lưu trữ</summary>
+        <div class="research-detail">
+          <div class="tablewrap"><table>
+            <thead><tr><th>Ngày</th><th>Sự kiện</th><th>Nguồn</th></tr></thead>
+            <tbody>
+              <tr><td>22/01/2026</td><td>Giao 63.811 ha biển khảo sát điện gió ngoài khơi: EVN 24.000 ha (Bắc Bộ), PVN 39.811 ha (Nam Trung Bộ)</td><td><a href="https://vnexpress.net/giao-gan-64-000-ha-bien-cho-evn-pvn-khao-sat-lam-dien-gio-ngoai-khoi-5008702.html" target="_blank" rel="noopener">VnExpress</a></td></tr>
+              <tr><td>23/03/2026</td><td>Hiệp định Việt Nam – Nga về điện hạt nhân Ninh Thuận 1: 2 tổ VVER-1200, tổng 2.400 MW, EVN làm chủ đầu tư</td><td><a href="https://tuoitre.vn/viet-nam-hop-tac-xay-dung-nha-may-dien-hat-nhan-he-lo-cong-nghe-tu-tap-doan-rosatom-20260324105427308.htm" target="_blank" rel="noopener">Tuổi Trẻ</a></td></tr>
+              <tr><td>04/07/2026</td><td>NĐ 272/2026/NĐ-CP: cơ chế phát triển năng lượng 2026–2030, gồm điện gió ngoài khơi (mục tiêu 6.000 MW năm 2030)</td><td><a href="https://tapchicongthuong.vn/chinh-phu-quy-dinh-chi-tiet-mot-so-co-che--chinh-sach-phat-trien-nang-luong-giai-doan-2026-2030-531949.htm" target="_blank" rel="noopener">Tạp chí Công Thương</a></td></tr>
+              <tr><td>24/08/2026</td><td>Quốc hội tách dự án điện hạt nhân Ninh Thuận thành 3 dự án độc lập; mục tiêu vận hành "đến 2035"</td><td><a href="https://www.evn.com.vn/d/vi-VN/news/Tach-Du-an-dien-hat-nhan-Ninh-Thuan-thanh-3-du-an-doc-lap-60-12-509391" target="_blank" rel="noopener">EVN</a></td></tr>
+              <tr><td>09/2026</td><td>Pin lưu trữ: EVNHANOI đã đóng điện 50 MW, EVNNPC 155 MW (mục tiêu 305 MW trong 10/2026); quy hoạch 10.000–16.300 MW đến 2030</td><td><a href="https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-9-nam-2026-nhiem-vu-trong-tam-3-thang-cuoi-nam-2026-60-142-509877" target="_blank" rel="noopener">EVN</a> · <a href="https://baochinhphu.vn/evn-day-nhanh-lo-trinh-phat-trien-pin-luu-tru-nang-luong-tren-luoi-dien-10226040811234785.htm" target="_blank" rel="noopener">Báo Chính phủ</a></td></tr>
+              <tr><td>15/09/2026</td><td>Thông báo 487/TB-VPCP: khí Lô B về bờ không muộn hơn quý III/2027 (PVN dự kiến 31/08/2027); Ô Môn IV vận hành 2028, Ô Môn III quý II/2030</td><td><a href="https://nangluongvietnam.vn/chuoi-du-an-khi-dien-lo-b-o-mon-tien-do-cua-mot-mat-xich-khong-the-tach-khoi-toan-chuoi-36656.html" target="_blank" rel="noopener">Tạp chí Năng lượng VN</a></td></tr>
+              <tr><td>28/09/2026</td><td>Nhiệt điện Quảng Trạch I: tổ máy 2 hòa lưới; mục tiêu thương mại tổ 1 cuối 11/2026, tổ 2 cuối 12/2026</td><td><a href="https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-9-nam-2026-nhiem-vu-trong-tam-3-thang-cuoi-nam-2026-60-142-509877" target="_blank" rel="noopener">EVN</a></td></tr>
+              <tr><td>02/12/2026</td><td>QĐ 2360/QĐ-TTg phê duyệt Kế hoạch tổng thể phát triển cơ sở hạ tầng điện hạt nhân giai đoạn đến năm 2035 (chuẩn bị cho Ninh Thuận 1 và 2; doanh nghiệp trong nước phấn đấu 30% tổng mức đầu tư hạng mục xây lắp phụ trợ). Văn bản không nêu năm vận hành mới</td><td><a href="https://vcci.com.vn/news/phe-duyet-ke-hoach-tong-the-phat-trien-co-so-ha-tang-dien-hat-nhan-giai-doan-den-nam-2035" target="_blank" rel="noopener">VCCI 03/12/2026 (theo Báo Chính phủ)</a></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+    </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ---------- tiny SVG chart engine ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs){
+  const e=document.createElementNS(NS,tag);
+  if(attrs){ for(const k in attrs){ e.setAttribute(k, attrs[k]); } }
+  return e;
+}
+function txt(tag,attrs,text){ const e=el(tag,attrs); if(text!==undefined) e.textContent=text; return e; }
+function niceMax(v){
+  if(v<=0) return 1;
+  const mag=Math.pow(10,Math.floor(Math.log10(v)));
+  const n=v/mag;
+  let step;
+  if(n<=1) step=1; else if(n<=2) step=2; else if(n<=2.5) step=2.5; else if(n<=5) step=5; else step=10;
+  return step*mag;
+}
+function fmt(v,d){
+  d = d===undefined?0:d;
+  return Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+let tipEl=null;
+function tipBox(){
+  if(!tipEl){ tipEl=document.createElement('div'); tipEl.className='chtip'; document.body.appendChild(tipEl); }
+  return tipEl;
+}
+function showTip(evt,title,rows){
+  const t=tipBox();
+  t.innerHTML='';
+  const h=document.createElement('div'); h.className='chtip-title'; h.textContent=title; t.appendChild(h);
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='chtip-row';
+    const key=document.createElement('span'); key.className='chtip-key';
+    if(r.color){ const dot=document.createElement('span'); dot.className='chtip-dot'; dot.style.background=r.color; key.appendChild(dot); }
+    const kt=document.createElement('span'); kt.textContent=r.label; key.appendChild(kt);
+    const val=document.createElement('span'); val.className='chtip-val'; val.textContent=r.value;
+    row.appendChild(key); row.appendChild(val);
+    t.appendChild(row);
+  });
+  t.style.display='block';
+  moveTip(evt);
+}
+function moveTip(evt){
+  const t=tipBox();
+  const pad=16;
+  let x=evt.clientX+pad, y=evt.clientY+pad;
+  const rect=t.getBoundingClientRect();
+  if(x+rect.width>window.innerWidth-8) x=evt.clientX-rect.width-pad;
+  if(y+rect.height>window.innerHeight-8) y=evt.clientY-rect.height-pad;
+  t.style.left=x+'px'; t.style.top=y+'px';
+}
+function hideTip(){ if(tipEl) tipEl.style.display='none'; }
+// Bước nhãn trục X theo nhãn dài nhất (catlabel 9,5px ≈ 5,6px/ký tự); nhãn cuối luôn hiện, nhãn sát trước nó bị bỏ.
+function tickEvery(labels,plotW,minEvery=1){
+  const n=labels.length, w=Math.max(...labels.map(t=>String(t).length))*5.6+14;
+  return Math.max(minEvery,Math.ceil(n/Math.max(2,Math.floor(plotW/w))));
+}
+function showTickAt(i,n,every){ return i===n-1 || (i%every===0 && n-1-i>=every*0.7); }
+
+function baseSvg(W,H,label){
+  return el('svg',{viewBox:'0 0 '+W+' '+H, width:'100%', height:H, class:'chartsvg', role:'img', 'aria-label':label||''});
+}
+function floatRange(minV,maxV){
+  const span=(maxV-minV)||Math.abs(maxV)||1;
+  const step=niceMax(span/4);
+  const lo=Math.floor((minV-span*0.15)/step)*step;
+  const hi=Math.ceil((maxV+span*0.15)/step)*step;
+  return [Math.max(lo,0), hi];
+}
+function yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,digits,yMin,steps=4){
+  yMin=yMin||0;
+  const yToPx=(v)=> padT + plotH*(1-(v-yMin)/(yMax-yMin));
+  for(let i=0;i<=steps;i++){
+    const v=yMin+(yMax-yMin)*i/steps;
+    const y=yToPx(v);
+    svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,class:'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'}, fmt(v,digits)));
+  }
+  return yToPx;
+}
+
+/* categorical bar / combo chart */
+function barLineChartBase(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host) return;
+  const cats=opts.categories, n=cats.length;
+  const rotate = opts.rotateLabels===false ? false : n>8;
+  const W=640, H=260;
+  const padL=50,padR=14,padT=14,padB= rotate?56:30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  let maxV=0;
+  opts.series.forEach(s=> s.values.forEach(v=>{ if(v!=null && v>maxV) maxV=v; }));
+  let yMin=0, yMax=niceMax(maxV*1.15);
+  if(opts.zeroBase===false && opts.series.every(s=>s.kind==='line')){
+    let mn=Infinity; opts.series.forEach(s=>s.values.forEach(v=>{ if(v!=null && v<mn) mn=v; }));
+    const r=floatRange(mn,maxV); yMin=r[0]; yMax=r[1];
+  }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin,opts.yGridSteps||4);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const band=plotW/n;
+  const barSeries=opts.series.filter(s=>s.kind!=='line');
+  const lineSeries=opts.series.filter(s=>s.kind==='line');
+  const barW=Math.min(24, band*0.62/(barSeries.length||1));
+  const linePts={};
+  lineSeries.forEach(s=>{ linePts[s.name]=[]; });
+
+  cats.forEach((cat,i)=>{
+    const bandX=padL+i*band;
+    const cx=bandX+band/2;
+    const rows=[];
+    barSeries.forEach((s,si)=>{
+      const v=s.values[i];
+      const gx = cx - (barSeries.length*barW)/2 + si*barW;
+      if(v!=null){
+        const y0=yToPx(0), y1=yToPx(v);
+        const r=el('rect',{x:gx+1,y:Math.min(y0,y1),width:Math.max(barW-2,2),height:Math.max(Math.abs(y0-y1),1),rx:3,ry:3,fill:s.color, opacity: s.confArr && s.confArr[i]===false ? 0.55 : 1});
+        r.appendChild(txt('title',{},cat+' — '+s.name+': '+fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+        svg.appendChild(r);
+        if(i===n-1){ svg.appendChild(txt('text',{x:gx+barW/2,y:Math.min(y0,y1)-6,'text-anchor':'middle',class:'endlabel',fill:s.color},fmt(v,opts.digits))); }
+        rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color});
+      }
+    });
+    lineSeries.forEach(s=>{
+      const v=s.values[i];
+      if(v!=null){ linePts[s.name].push([cx, yToPx(v)]); rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color}); }
+      else { linePts[s.name].push(null); }
+    });
+    const hit=el('rect',{x:bandX,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, cat, rows));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    hit.addEventListener('focus',e=>showTip({clientX:bandX+ (host.getBoundingClientRect ? host.getBoundingClientRect().left:0), clientY:80}, cat, rows));
+    hit.addEventListener('blur',hideTip);
+    svg.appendChild(hit);
+    const lx=cx, ly=padT+plotH+14;
+    const everyN = rotate ? (opts.maxLabels ? Math.max(1,Math.ceil(n/opts.maxLabels)) : n>24 ? Math.ceil(n/18) : 1)
+      : tickEvery(cats.map((c,k)=>opts.tickLabels?.[k]||c),plotW,opts.maxLabels?Math.ceil(n/opts.maxLabels):1);
+    if(showTickAt(i,n,everyN)){
+      const label=txt('text',{x:lx,y:ly,'text-anchor': rotate?'end':'middle',class:'catlabel'}, opts.tickLabels?.[i]||cat);
+      if(rotate) label.setAttribute('transform','rotate(-40 '+lx+' '+ly+')');
+      svg.appendChild(label);
+    }
+  });
+
+  const endLabelY=[];
+  lineSeries.forEach(s=>{
+    const pts=linePts[s.name].filter(p=>p);
+    if(pts.length>1){
+      let d='', pen=false;
+      linePts[s.name].forEach(p=>{if(!p){pen=false;return;}d+=(pen?' L':' M')+p[0]+','+p[1];pen=true;});
+      svg.appendChild(el('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.strokeWidth||2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    }
+    linePts[s.name].forEach((p,i)=>{
+      if(!p) return;
+      if(s.markers!==false){
+        const c=el('circle',{cx:p[0],cy:p[1],r:3.5,fill:s.color,stroke:'var(--card)','stroke-width':1.5});
+        svg.appendChild(c);
+      }
+      if(i===n-1){
+        let ly=p[1]-12;
+        while(endLabelY.some(v=>Math.abs(v-ly)<13)) ly-=14;
+        endLabelY.push(ly);
+        svg.appendChild(txt('text',{x:p[0],y:ly,'text-anchor':'middle',class:'endlabel',fill:s.color}, fmt(s.values[i],opts.digits)));
+      }
+    });
+  });
+
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* single-series line chart, evenly spaced (for monthly world price) */
+function lineChartBase(containerId, opts){
+  const labels=opts.labels, n=labels.length;
+  const W=640,H=260;
+  const padL=44,padR=14,padT=14,padB=30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxV=Math.max.apply(null, opts.values);
+  const minV=Math.min.apply(null, opts.values);
+  let yMin=0, yMax=niceMax(maxV*1.1);
+  if(opts.zeroBase===false){ const r=floatRange(minV,maxV); yMin=r[0]; yMax=r[1]; }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const step=plotW/(n-1);
+  const pts=opts.values.map((v,i)=>[padL+i*step, yToPx(v)]);
+  const areaD='M'+pts.map(p=>p[0]+','+p[1]).join(' L')+' L'+pts[pts.length-1][0]+','+(padT+plotH)+' L'+pts[0][0]+','+(padT+plotH)+' Z';
+  svg.appendChild(el('path',{d:areaD,fill:opts.color,opacity:0.1}));
+  const lineD='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  svg.appendChild(el('path',{d:lineD,fill:'none',stroke:opts.color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  labels.forEach((lab,i)=>{
+    const showTick = showTickAt(i,n,tickEvery(opts.labels,plotW));
+    const hit=el('rect',{x:padL+i*step-step/2,y:padT,width:step,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, lab, [{label:opts.seriesName||'Giá trị',value:fmt(opts.values[i],opts.digits)+(opts.unit?(' '+opts.unit):''),color:opts.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(hit);
+    const c=el('circle',{cx:pts[i][0],cy:pts[i][1],r:2.6,fill:opts.color,stroke:'var(--card)','stroke-width':1});
+    svg.appendChild(c);
+    if(showTick){
+      svg.appendChild(txt('text',{x:pts[i][0],y:padT+plotH+14,'text-anchor':'middle',class:'catlabel'}, lab));
+    }
+    if(i===n-1){ svg.appendChild(txt('text',{x:pts[i][0],y:pts[i][1]-10,'text-anchor':'end',class:'endlabel',fill:opts.color}, fmt(opts.values[i],opts.digits))); }
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* chart-type switcher (assets/chart-types.js): native view = renderer above */
+function barLineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return barLineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.categories,tickLabels:opts.tickLabels,series:opts.series.map(s=>({name:s.name,color:s.color,kind:s.kind,values:s.values,conf:s.confArr,strokeWidth:s.strokeWidth})),unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,stackable:opts.stackable,aria:opts.ariaLabel},()=>barLineChartBase(containerId,opts));
+}
+function lineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return lineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.labels,series:[{name:opts.seriesName||'Giá trị',color:opts.color,kind:'line',values:opts.values}],unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,aria:opts.ariaLabel},()=>lineChartBase(containerId,opts));
+}
+
+/* multi-series real-date range/dot chart (VN price) */
+function rangeDotChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.dots(document.getElementById(containerId),opts))return;
+  const W=640,H=260;
+  const padL=48,padR=14,padT=14,padB=28;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const domainStart=opts.domain[0].getTime(), domainEnd=opts.domain[1].getTime();
+  const xOf=(d)=> padL + plotW*( (d.getTime()-domainStart) / (domainEnd-domainStart) );
+  let maxV=0;
+  opts.series.forEach(s=> s.points.forEach(p=>{ if(p.high>maxV) maxV=p.high; }));
+  const yMax=niceMax(maxV*1.1);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  for(let y=opts.domain[0].getFullYear(); y<=opts.domain[1].getFullYear(); y++){
+    const d=new Date(y+'-01-01T00:00:00');
+    if(d<opts.domain[0]||d>opts.domain[1]) continue;
+    const x=xOf(d);
+    svg.appendChild(el('line',{x1:x,x2:x,y1:padT,y2:padT+plotH,class:'gridline'}));
+    svg.appendChild(txt('text',{x:x,y:padT+plotH+13,'text-anchor':'start',class:'catlabel'}, String(y)));
+  }
+  opts.series.forEach(s=>{
+    s.points.forEach(p=>{
+      const d=new Date(p.date+'T00:00:00');
+      const x=xOf(d);
+      const yLow=yToPx(p.low), yHigh=yToPx(p.high), yMid=yToPx(p.mid);
+      if(p.high>p.low){ svg.appendChild(el('line',{x1:x,x2:x,y1:yHigh,y2:yLow,stroke:s.color,'stroke-width':2,opacity:0.55})); }
+      const c=el('circle',{cx:x,cy:yMid,r: p.conf===false?4:4.5, fill: p.conf===false? 'var(--card)':s.color, stroke:s.color,'stroke-width':2});
+      const hit=el('circle',{cx:x,cy:yMid,r:13,fill:'transparent',class:'hitband',tabindex:'0'});
+      const label=p.label+(p.conf===false?' (độ tin cậy thấp)':'');
+      hit.addEventListener('pointerenter',e=>showTip(e, p.date.split('-').reverse().join('/'), [{label:label,value:fmt(p.low)+'–'+fmt(p.high)+' đ/kg',color:s.color}]));
+      hit.addEventListener('pointermove',moveTip);
+      hit.addEventListener('pointerleave',hideTip);
+      svg.appendChild(hit);
+      svg.appendChild(c);
+    });
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* horizontal compare bars — single snapshot, N entities */
+function hbarCompare(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.hbar(document.getElementById(containerId),opts))return;
+  const items=opts.items, n=items.length;
+  const W=640, padT=8, padB=8, rowH=Math.max(38,(260-padT-padB)/n); /* same total height as the other charts */
+  const H=padT+padB+rowH*n;
+  const padL=8, padR=64, labelW=opts.labelW||112;
+  const plotW=W-padL-padR-labelW;
+  const maxV=niceMax(Math.max.apply(null, items.map(it=>it.value))*1.15);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  items.forEach((it,i)=>{
+    const y=padT+i*rowH;
+    const barH=Math.min(rowH-16,30), barY=y+(rowH-barH)/2;
+    const bw=plotW*(it.value/maxV);
+    svg.appendChild(txt('text',{x:padL+labelW-8,y:y+rowH/2+4,'text-anchor':'end',class:'catlabel',style:'font-weight:700'}, it.label));
+    const r=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,rx:4,ry:4,fill:it.color});
+    r.appendChild(txt('title',{},it.label+': '+fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    const hit=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, it.label, [{label:opts.unit||'Giá trị', value:fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):''), color:it.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(r);
+    svg.appendChild(txt('text',{x:padL+labelW+bw+8,y:y+rowH/2+4,class:'endlabel',fill:'var(--ink2)'}, fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    svg.appendChild(hit);
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function balanceBarChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.balance(document.getElementById(containerId),opts))return;
+  const labels=opts.labels, values=opts.values, every=opts.labelEvery||1, digits=opts.digits??1;
+  const W=640,H=260,padL=52,padR=20,padT=16,padB=38;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxAbs=Math.max(opts.minScale||1, Math.max.apply(null, values.map(v=>Math.abs(v))))*1.2;
+  const zeroY=padT+plotH/2;
+  const svg=baseSvg(W,H,opts.ariaLabel||containerId);
+  [-1,0,1].forEach(t=>{
+    const y=zeroY-(plotH/2)*t;
+    svg.appendChild(el('line',{x1:padL,y1:y,x2:W-padR,y2:y,class:t===0?'axisline':'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'},fmt(t*maxAbs,digits)));
+  });
+  const band=plotW/labels.length, barW=Math.max(1,Math.min(46, band*(every>1?0.8:0.55)));
+  values.forEach((v,i)=>{
+    const x=padL+i*band+(band-barW)/2;
+    const yVal=zeroY-(plotH/2)*(v/maxAbs);
+    const y=Math.min(zeroY,yVal);
+    const h=Math.max(1,Math.abs(zeroY-yVal));
+    const color=v>=0?(opts.colors?.[0]||S3):(opts.colors?.[1]||S2);
+    svg.appendChild(el('rect',{x:x,y:y,width:barW,height:h,rx:every>1?0:4,ry:every>1?0:4,fill:color,opacity:.9}));
+    const hit=el('rect',{x:padL+i*band,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:every>1?'-1':'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, labels[i], [{label:opts.name||'Cung - cầu', value:fmt(v,digits)+' '+(opts.unit||''), color:color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    if(every===1) svg.appendChild(txt('text',{x:x+barW/2,y:v>=0?y-5:y+h+12,'text-anchor':'middle',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));
+    if((i%every===0&&labels.length-1-i>=every/2)||i===labels.length-1) svg.appendChild(txt('text',{x:x+barW/2,y:H-14,'text-anchor':'middle',class:'catlabel'},labels[i]));
+    svg.appendChild(hit);
+  });
+  if(every>1){const i=values.length-1,v=values[i],x=padL+i*band+band/2,yVal=zeroY-(plotH/2)*(v/maxAbs);svg.appendChild(txt('text',{x:x-4,y:v>=0?yVal-6:yVal+14,'text-anchor':'end',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));}
+  svg.appendChild(txt('text',{x:padL,y:H-4,class:'axislabel'},opts.unit||''));
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function sparkline(id, values, color){
+  const host=document.getElementById(id);
+  if(!host) return;
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.spark(host,values,color))return;
+  const W=100,H=26,pad=3;
+  const maxV=Math.max.apply(null, values), minV=Math.min.apply(null, values);
+  const range=(maxV-minV)||1;
+  const step=(W-pad*2)/(values.length-1);
+  const pts=values.map((v,i)=>[pad+i*step, H-pad-(H-pad*2)*((v-minV)/range)]);
+  const d='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  host.appendChild(el('path',{d:d,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0.55}));
+  const last=pts[pts.length-1];
+  host.appendChild(el('circle',{cx:last[0],cy:last[1],r:2.4,fill:color}));
+}
+
+function fillTable(id, headers, rows){
+  const t=document.getElementById(id);
+  if(!t) return;
+  const thead=el('thead' ); // not svg NS, use html
+  t.innerHTML='';
+  const theadHtml=document.createElement('thead');
+  const trh=document.createElement('tr');
+  headers.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; trh.appendChild(th); });
+  theadHtml.appendChild(trh); t.appendChild(theadHtml);
+  const tbody=document.createElement('tbody');
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    r.forEach(c=>{ const td=document.createElement('td'); td.textContent=c; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+}
+
+/* ---------- DỮ LIỆU ---------- */
+const CS=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const S1=CS('--s1'),S2=CS('--s2'),S3=CS('--s3'),S4=CS('--s4'),S5=CS('--s5'),S6=CS('--s6'),S7=CS('--s7'),S8=CS('--s8');
+
+/* Chủ đề Chuyển dịch năng lượng · Báo cáo 760/BC-BCT (Tạp chí Năng lượng VN, 17/09/2026) */
+const pipelineStages=['Đã vận hành','Đã khởi công','Có nhà đầu tư, chưa khởi công','Có chủ trương, chưa có nhà đầu tư','Chưa có chủ trương đầu tư'];
+const pipelineShare=[5,9,28,12,45];
+hbarCompare('chPipeline',{items:pipelineStages.map((label,i)=>({label,value:pipelineShare[i],color:[S3,S1,S4,S5,S2][i]})),unit:'%',digits:0,height:230,labelW:250});
+fillTable('tbl-pipeline',['Giai đoạn','Tỷ lệ (%)'],pipelineStages.map((l,i)=>[l,fmt(pipelineShare[i],0)]));
+const shortfallYears=['2027','2028','2029','2030'],shortfallMw=[4256,8309,13348,13964];
+barLineChart('chShortfall',{categories:shortfallYears,series:[{name:'Công suất thiếu hụt',color:S2,values:shortfallMw}],unit:'MW',digits:0,height:240});
+fillTable('tbl-shortfall',['Năm','MW thiếu hụt nếu chậm tiến độ'],shortfallYears.map((y,i)=>[y,fmt(shortfallMw[i],0)]));
+
+/* Công suất cuối 2025 (Nhân Dân 29/12/2025, số EVN ước tính) · "Còn lại" tự tính = tổng − ba nhóm công bố */
+const capItems=[['Nhiệt điện than',28100,S1],['Thủy điện',24640,S3],['Năng lượng tái tạo',24453,S4],['Còn lại (khí, dầu, khác)*',87600-28100-24640-24453,S5]];
+hbarCompare('chCapacity',{items:capItems.map(([label,value,color])=>({label,value,color})),unit:'MW',digits:0,height:200,labelW:200});
+fillTable('tbl-capacity',['Loại nguồn','MW cuối 2025','Tỷ trọng'],capItems.map(([l,v])=>[l,fmt(v,0),fmt(v/87600*100,1)+'%']).concat([['Tổng (không gồm nhập khẩu)','87.600','100%']]));
+
+/* Sản lượng 2025 và mục tiêu 2030 (QĐ 768/QĐ-TTg) */
+const outLabels=['2025 (ước)','2030 · cận dưới','2030 · cận trên'],outVals=[322.8,560.4,624.6];
+barLineChart('chOutputTarget',{categories:outLabels,series:[{name:'Điện sản xuất và nhập khẩu',color:S1,values:outVals}],unit:'tỷ kWh',digits:1,height:240,rotateLabels:false});
+fillTable('tbl-output-target',['Mốc','Tỷ kWh','Tăng bình quân cần từ 2025'],outLabels.map((l,i)=>[l,fmt(outVals[i],1),i?fmt((Math.pow(outVals[i]/322.8,1/5)-1)*100,1)+'%/năm':'—']));
+
+/* Sản lượng nguồn: hai kỳ 10 tháng EVN công bố, không suy từ công suất 2030. */
+const outputSources=[
+  {name:'Nhiệt điện than',before:124.26,after:147.78},
+  {name:'Tuabin khí',before:16.64,after:23.28},
+  {name:'Nhập khẩu',before:7.38,after:11.77},
+  {name:'Năng lượng tái tạo',before:32.59,after:40.72},
+  {name:'Thủy điện',before:87.58,after:73.39}
+];
+barLineChart('chOutputSources',{categories:outputSources.map(s=>s.name),series:[
+  {name:'10T/2025',color:'#A9B1E2',values:outputSources.map(s=>s.before)},
+  {name:'10T/2026',color:'#2938A8',values:outputSources.map(s=>s.after)}
+],unit:'tỷ kWh',digits:2,height:260,rotateLabels:false,ariaLabel:'So sánh sản lượng 10 tháng 2025 và 2026 theo từng nguồn điện'});
+const signed=(v,d)=> (v>0?'+':'')+fmt(v,d);
+document.getElementById('tbl-output-sources-summary').innerHTML=outputSources.map(s=>{
+  const delta=s.after-s.before;
+  return '<tr><td>'+s.name+'</td><td>'+fmt(s.before,2)+'</td><td>'+fmt(s.after,2)+'</td><td><b>'+signed(delta,2)+'</b> tỷ kWh</td><td><b>'+signed(delta/s.before*100,1)+'%</b></td></tr>';
+}).join('');
+fillTable('tbl-output-sources',['Nguồn','10T/2025 (tỷ kWh)','10T/2026 (tỷ kWh)','Tăng/giảm (tỷ kWh)','So cùng kỳ'],outputSources.map(s=>[s.name,fmt(s.before,2),fmt(s.after,2),signed(s.after-s.before,2),signed((s.after-s.before)/s.before*100,1)+'%']));
+
+/* Trần phát điện: từng cột giữ năm và vùng của quyết định gốc. */
+const RE='#27af95',ST='#7f8fd6',TH='#1D2678';
+/* Giá bán lẻ điện bình quân (đ/kWh, chưa VAT) theo ngày áp dụng */
+const tariffDates=['20/03/2019','04/05/2023','09/11/2023','11/10/2024','10/05/2025','01/11/2026'],tariffVals=[1864.44,1920.3732,2006.79,2103.1159,2204.0655,2159.9037],tariffChange=['+8,36%','+3%','+4,5%','+4,8%','+4,8%','−2%'];
+barLineChart('chTariff',{categories:tariffDates,series:[{name:'Giá bán lẻ bình quân',kind:'line',color:S1,values:tariffVals}],unit:'đ/kWh',digits:0,height:250,rotateLabels:false,zeroBase:false});
+fillTable('tbl-tariff',['Áp dụng từ','đ/kWh','Mức tăng','Văn bản'],tariffDates.map((d,i)=>[d,fmt(tariffVals[i],2),tariffChange[i],['QĐ 648/QĐ-BCT','QĐ 377/QĐ-EVN','QĐ 1416/QĐ-EVN','QĐ 1046/QĐ-EVN','QĐ 599/QĐ-EVN','QĐ 1305/QĐ-EVN'][i]]));
+
+/* FMP tháng: bảng IR PGV T12/2024 (2023–24) và T10/2026 (2025–10/2026); tháng PGV chưa đăng lấy thông cáo PV Power (T11/2026), khai ở fmpPow.
+   CAN là bình quân năm theo tài liệu, không nội suy thành CAN tháng thực tế. */
+const fmpYears={
+  2023:[1456,1915,1697,1964,1943,1626,1464,783,998,829,794,1289],
+  2024:[1441,1422,1635,1748,1560,1032,1126,1507,987,1497,1566,1590],
+  2025:[978,1355,1408,1404,1230,487,637,849,690,518,290,885],
+  2026:[1142,1191,1538,1754,1650,1734,1280,1203,1555,1787,1767]
+};
+const fmpPow={'2026-11':'2026-12-16'}; // tháng lấy từ PV Power → ngày biết; bỏ khi đã có bản tin PGV
+const canYear={2024:330.47,2025:47.74,2026:129};
+const fmpRows=Object.entries(fmpYears).flatMap(([year,values])=>values.map((fmp,i)=>({period:year+'-'+String(i+1).padStart(2,'0'),year:+year,fmp,can:canYear[year]??null})).map(r=>fmpPow[r.period]?{...r,known:fmpPow[r.period],src:'PV Power, thông cáo T'+(+r.period.slice(5))+'/'+r.year}:r));
+barLineChart('chFmpTrend',{categories:fmpRows.map(r=>r.period),tickLabels:fmpRows.map(r=>r.period.slice(5)+'/'+r.period.slice(2,4)),series:[
+  {name:'FMP bình quân tháng',kind:'line',color:S1,values:fmpRows.map(r=>r.fmp),markers:false},
+  {name:'CAN bình quân năm',kind:'line',color:S4,values:fmpRows.map(r=>r.can),markers:false}
+],unit:'đ/kWh',digits:0,height:260,rotateLabels:false,maxLabels:6,ariaLabel:'Giá FMP bình quân tháng theo PGV, PV Power và CAN bình quân năm 2023 đến tháng 11 năm 2026'});
+fillTable('tbl-fmp-trend',['Tháng','FMP (đ/kWh)','CAN bình quân năm (đ/kWh)','Nguồn FMP'],fmpRows.map(r=>[r.period,fmt(r.fmp,0),r.can==null?'Chưa đối chiếu':fmt(r.can,2),r.src||(r.year<=2024?'PGV IR T12/2024':'PGV IR T10/2026')]));
+
+/* Lỗ lũy kế công ty mẹ EVN (tỷ đồng, số âm) — chart bỏ 25/11/2026 theo yêu cầu người dùng; giữ số cho POWER_CORE */
+const lossLabels=['Cuối 2024','Cuối 2025','30/06/2026'],lossVals=[-44792,-5611,0];
+
+/* ---------- tab và kịch bản ---------- */
+function showMajorTab(key, btn){
+  document.querySelectorAll(".majorpane").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".majortabbtn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll('.majorpane[data-tab="'+key+'"]').forEach(x=>x.classList.add("active"));
+  const activeBtn = btn || Array.from(document.querySelectorAll(".majortabbtn")).find(x => (x.getAttribute("onclick") || "").indexOf("'"+key+"'") >= 0);
+  if(activeBtn) activeBtn.classList.add("active");
+  if(location.hash !== "#"+key) history.replaceState(null, "", "#"+key);
+}
+const scenarioText = {
+  base:"<b>Kịch bản cơ sở — El Niño mạnh kéo dài qua mùa khô 2027.</b> Nước về hồ thấp hơn trung bình; than và khí được huy động nhiều hơn; giá bán lẻ giữ mức 2.159,90 đ/kWh (đã giảm 2% từ 01/11/2026). Nhiệt điện có lợi về sản lượng, thủy điện giảm sản lượng mùa khô; chi phí mua điện của EVN tăng.",
+  bull:"<b>Kịch bản thuận lợi — phụ tải tăng nhanh, nhiên liệu hạ, giá điện được điều chỉnh.</b> Dòng tiền EVN cải thiện, nhà máy được thanh toán đúng hạn; nhu cầu đầu tư nguồn và lưới tăng, hỗ trợ nhóm xây lắp.",
+  bear:"<b>Kịch bản bất lợi — El Niño sâu, nhiên liệu đắt, giá điện không đổi.</b> EVN lỗ trở lại và chậm thanh toán; rủi ro thiếu điện miền Bắc mùa khô như 05–06/2023."
+};
+function selectScenario(key, elx){
+  document.querySelectorAll(".scenario").forEach(x=>x.classList.remove("active"));
+  elx.classList.add("active");
+  document.getElementById("scenarioDetail").innerHTML=scenarioText[key];
+}
+if(document.querySelector(".scenario"))selectScenario("base", document.querySelector(".scenario")); // khối kịch bản ở tab Động lực · Rủi ro đã bỏ 25/11/2026
+const initialTab = (location.hash || "").replace("#", "");
+if(document.querySelector('.majorpane[data-tab="'+initialTab+'"]')) showMajorTab(initialTab);
+window.addEventListener("hashchange", () => {
+  const nextTab = (location.hash || "").replace("#", "");
+  if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
+});
+
+</script>
+</body>
+</html>

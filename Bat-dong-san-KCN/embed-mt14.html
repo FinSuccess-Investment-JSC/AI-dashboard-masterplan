@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt14, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành BĐS khu công nghiệp Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/sector-boot.js?v=e24b91b2110c"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/chart-types.js?v=97e32985ca2f"></script>
+<script src="../data/realestate-public-data.js?v=b06badfa46ac" defer></script>
+<script src="app/data-math.js?v=ed6356aac3af" defer></script>
+<script src="../data/kcn-cbre-absorption.js?v=c865ec6193a8" defer></script>
+<script src="app/value-chain.js?v=a597c7c73610" defer></script>
+<script src="app/kcn-brief.js?v=1251b0adeaa1" defer></script>
+<script src="app/kcn-chain.js?v=336c068b6cfd" defer></script>
+<script src="app/kcn-charts.js?v=aa163c1f2413" defer></script>
+<script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
+<script src="app/share-image.js?v=7a5c6618ccbd" defer></script>
+<script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
+<script src="app/dashboard-ui.js?v=08a5cb16b308" defer></script>
+<script src="app/sector-smart.js?v=08c992f95b65" defer></script>
+<script src="../data/company-valuation.js?v=de7856bac61f" defer></script>
+<script src="../data/company-quarterly.js?v=2d750b7dcf6a" defer></script>
+<script src="app/ticker-scope.js?v=5442eb0f9351" defer></script>
+<script src="app/company-trend.js?v=40965108ec24" defer></script>
+<script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
+<script src="app/research-layout.js?v=20d5090ea744" defer></script>
+<script src="app/research-sources.js?v=2e0a8424c403" defer></script>
+<script src="app/research-editorial.js?v=a55abfa4e692" defer></script>
+<script src="app/pane-subtabs.js?v=f5823a01e98b" defer></script>
+<script src="app/table-fold.js?v=ef1324e22786" defer></script>
+<script src="app/motion.js?v=fdb0c76dabb8" defer></script>
+<script src="app/stock-dom.js?v=1a4638440c18" defer></script>
+<script src="app/layout-balance.js?v=1266e321a8da" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="app/source-gap.js?v=f5423408804a" defer></script>
+<script src="../data/kcn-manual.js?v=9e0c5b15ec85" defer></script>
+<script src="../data/kcn-financials.js?v=c36c53f82f78" defer></script>
+<script src="../data/kcn/segments.js?v=b025000b7bf3" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="app/sector-companies.js?v=147d8d41e151" defer data-label="khu công nghiệp"></script>
+<script src="../data/consensus-kcn.js?v=4a9fb003b1c9" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/peer-valuation.js?v=214cd37392cf" defer data-auto></script>
+<script src="../data/valuation-daily/kcn.js?v=c2f516513180" defer></script>
+<script src="../data/valuation-backtest/kcn.js?v=091e7a6b98a3" defer></script>
+<script src="app/valuation-history-chart.js?v=7a82fdf1a53d" defer></script>
+<script src="../data/valuation-backtest/rs.js?v=3bad6f779f70" defer></script>
+<script src="app/valuation-backtest.js?v=0ee9a7b72e8e" defer></script>
+<script src="app/kcn-finance.js?v=5b31034abbf6" defer></script>
+<script src="app/kcn-finance-kpi-a.js?v=7186eeed50f5" defer></script>
+<script src="app/kcn-finance-charts.js?v=656d92e74487" defer></script>
+<script src="app/kcn-finance-b-c.js?v=cfc3b2f08a77" defer></script>
+<script src="app/kcn-finance-d-compare.js?v=1e2d38775682" defer></script>
+<script src="../data/kcn-project-status.js?v=d12465be209f" defer></script>
+<script src="../data/kcn-rubber-land.js?v=0cb5c42cf48a" defer></script>
+<script src="app/kcn-policy.js?v=0304e7f3a661" defer></script>
+<link rel="stylesheet" href="app/kcn-news.css?v=5e70294be7fb">
+<script src="app/kcn-news.js?v=b8cafdec6f9e" defer></script>
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<script src="app/kcn-overview.js?v=ae693515aa96" defer></script>
+<script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
+<script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
+<script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/kcn-explorer.css?v=0d23cf9f6e4e">
+<link rel="stylesheet" href="app/kcn-workspace.css?v=0d689537e1eb">
+<link rel="stylesheet" href="app/kcn-overview.css?v=31752ccca12a">
+<link rel="stylesheet" href="app/kcn-chain.css?v=4336d7c63eec">
+<link rel="stylesheet" href="app/kcn-map.css?v=e8dc367a1d7f">
+<link rel="stylesheet" href="app/kcn-policy.css?v=98ebd218230d">
+<link rel="stylesheet" href="app/kcn-frame.css?v=c7d2940e6a3e">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<script src="app/price-ticker.js?v=9869fca8a959" defer></script>
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<script src="app/outlook-config.js?v=dc307e4c4aeb" defer></script>
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/industrial.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="industrial" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<style>
+  #pane-mt2 .pp-kpis:not(.kr-kpis),
+  #pane-mt2 .pp-flow { display: none !important; }
+</style>
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=387221fa76ea" defer></script>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<body data-sector="industrial">
+<nav data-site-navigation="industrial"><a data-site-route="home" href="../">Trang tổng</a><a data-site-route="oil" href="../Dau-khi/">Dầu khí</a><a data-site-route="sugar" href="../Sugar/">Đường</a><a data-site-route="bank" href="../Bank/">Ngân hàng</a><a data-site-route="power" href="../Dien/">Điện</a><a data-site-route="realestate" href="../Bat-dong-san/">Bất động sản</a><a data-site-route="industrial" href="./" aria-current="page">BĐS KCN</a><a data-site-route="textile" href="../Det-may/">Dệt may</a><a data-site-route="port" href="../Cang-bien/">Cảng &amp; kho bãi</a><a data-site-route="seafood" href="../Thuy-san/">Thủy sản</a></nav>
+<div class="fiscbar"><span>Dashboard ngành · Bất động sản khu công nghiệp Việt Nam · khung theo dashboard ngành Điện · cập nhật 10/12/2026</span></div>
+
+<nav class="majortabs">
+  <button class="majortabbtn active" onclick="showMajorTab('mt1',this)">1. Tổng quan ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt2',this)">2. Bức tranh ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt14',this)">3. Tài chính ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt7',this)">4. Chủ đề nóng</button>
+</nav>
+
+<div class="container">
+  <section class="hero">
+    <h1>Bức tranh ngành bất động sản khu công nghiệp <em>Việt Nam</em></h1>
+    <p>Cầu thuê đất đi theo FDI chế biến chế tạo; lấp đầy và giá thuê đi theo nguồn cung mới từng vùng; lợi nhuận doanh nghiệp đi theo quỹ đất đã đền bù và tiến độ bàn giao.</p>
+    <div class="tagrow">
+      <span class="tag">Workbook KCN: 12/11/2026 · bổ sung HSC 01/12/2026, BCTC 10/12/2026</span>
+      <span class="tag">Lấp đầy, giá thuê: <a href="https://www.cushmanwakefield.com/vi-vn/vietnam" target="_blank" rel="noopener">Cushman &amp; Wakefield</a> · <a href="https://www.cbre.com.vn/" target="_blank" rel="noopener">CBRE</a></span>
+      <span class="tag">FDI: <a href="https://fia.mpi.gov.vn/" target="_blank" rel="noopener">Cục ĐTNN</a> · <a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">NSO</a></span>
+      <span class="tag">BCTC: <a href="https://api-finfo.vndirect.com.vn/v4/financial_statements" target="_blank" rel="noopener">VNDirect finfo</a></span>
+    </div>
+  </section>
+
+  <div class="majorpane active" data-tab="mt1" id="pane-mt1">
+    <div class="sectionhead"><div><h2>1. Tổng quan ngành bất động sản khu công nghiệp</h2><p>FDI chế biến chế tạo tạo cầu thuê đất; quỹ đất đã đền bù và hạ tầng sẵn sàng quyết định ai ký được hợp đồng; tiền thuê trả một lần nên doanh thu đi theo tiến độ bàn giao.</p></div></div>
+    <section class="grid kpis">
+      <div class="kpi"><div class="label">Lấp đầy miền Bắc</div><div class="value">—</div><div class="delta"></div><div class="sub">C&amp;W</div></div>
+      <div class="kpi"><div class="label">Lấp đầy miền Nam</div><div class="value">—</div><div class="delta"></div><div class="sub">C&amp;W</div></div>
+      <div class="kpi"><div class="label">Hấp thụ đất cộng dồn</div><div class="value">—</div><div class="delta"></div><div class="sub">CBRE</div></div>
+      <div class="kpi"><div class="label">FDI chế biến, chế tạo</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục ĐTNN</div></div>
+    </section>
+    <!-- 02/12/2026: gộp 0.1 (kcn-04, sơ đồ FISC) và 0.2 (kcn-01, các bên trong chuỗi) thành một sơ đồ; app/kcn-chain.js dựng. -->
+    <div class="card kvc" data-block-id="kcn-04" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+      <div id="kcn-vc" class="kx-host"></div>
+      <div class="source-note">Nguồn: FISC tự tổng hợp (slide chuỗi giá trị BĐS KCN); Luật Đầu tư, Luật Đất đai 2024, Nghị định 35/2022/NĐ-CP và dữ liệu tab Chính sách; báo cáo thường niên, BCTC doanh nghiệp. Mã là đại diện theo hoạt động đã công bố.</div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="kcn-03" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Doanh nghiệp theo dõi và biến quyết định</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Nhóm</th><th>Mã</th><th>Doanh thu đến từ</th><th>Biến quyết định</th></tr></thead>
+        <tbody>
+          <tr><td><b>KCN miền Bắc</b></td><td>KBC</td><td>Cho thuê đất KCN (Quang Châu, Tràng Duệ, Nam Sơn Hạp Lĩnh…), bán đất đô thị</td><td>FDI điện tử · quỹ đất Hải Phòng, Bắc Ninh · tiến độ bàn giao</td></tr>
+          <tr><td><b>KCN miền Nam</b></td><td>IDC · SZC · SIP · LHG · NTC · D2D · TIP</td><td>Cho thuê đất, nhà xưởng; điện, nước, xử lý nước thải (SIP, IDC)</td><td>Quỹ đất sạch ở Bà Rịa – Vũng Tàu cũ, Đồng Nai, Long An cũ, Bình Dương cũ · giá thuê · đền bù đất cao su</td></tr>
+          <tr><td><b>Đa ngành có mảng KCN</b></td><td>BCM · VGC</td><td>KCN kèm đô thị, hạ tầng (BCM) hoặc vật liệu xây dựng (VGC)</td><td>Chuyển nhượng dự án · thị trường nhà ở · giá VLXD</td></tr>
+        </tbody>
+      </table></div>
+      <div class="source-note">P/E, P/B, vốn hóa theo phiên (VNDirect). Tài chính toàn ngành theo quý ở Bức tranh ngành › Tài chính ngành.</div>
+    </div>
+  </div>
+
+  <div class="majorpane" data-tab="mt2" id="pane-mt2">
+  <section class="section">
+    <div class="sectionhead"><div><h2>2. Bức tranh ngành</h2><p>Nhu cầu → nguồn cung → giá thuê → quỹ đất doanh nghiệp → tài chính ngành.</p></div></div>
+    <div id="supply-world"></div>
+    <div id="supply-vietnam"></div>
+    <div id="kcn-workspace"></div>
+    <div class="grid two">
+      <div class="card" data-block-id="bds-09" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">FDI đăng ký vào công nghiệp chế biến, chế tạo — lũy kế cùng kỳ</div>
+        <div class="chart-sub">triệu USD · nguồn cầu chính của đất khu công nghiệp · cùng số tháng đầu năm mỗi năm</div>
+        <div id="chFdiMfg"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-fdi-mfg"></table></div></details>
+      </div>
+      <div class="card" data-block-id="bds-10" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Vốn FDI thực hiện — lũy kế cùng kỳ</div>
+        <div class="chart-sub">triệu USD · toàn nền kinh tế · cùng mốc tháng với chart FDI đăng ký · 9T/2026: 21,07 tỷ USD, cao nhất 5 năm</div>
+        <div id="chFdiRealized"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-fdi-realized"></table></div></details>
+      </div>
+      <div class="card" data-block-id="bds-11" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">IIP công nghiệp chế biến, chế tạo — so cùng kỳ</div>
+        <div class="chart-sub">% · sản xuất của khách thuê khu công nghiệp</div>
+        <div id="chIipMfg"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-iip-mfg"></table></div></details>
+      </div>
+      <div class="card" data-block-id="bds-47" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">FDI đăng ký mới theo quốc gia, 2025</div>
+        <div class="chart-sub">% tổng vốn đăng ký mới · FDI ngoài BĐS 2025 ước <b>36,7 tỷ USD (+15%)</b></div>
+        <div id="chFdiCountry"></div>
+        <div class="source-note">Nguồn: <a href="https://www.vdsc.com.vn/" target="_blank" rel="noopener">VDSC · BĐS KCN "Vững vàng trước những cơn gió" (01/2026)</a>, tr. 4–5 (GSO). Singapore chủ yếu vào BĐS; Trung Quốc chiếm gần 23% vốn đăng ký mới đến 10/2025.</div>
+      </div>
+      <div class="card" data-block-id="bds-44" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Diện tích ký mới của doanh nghiệp KCN</div>
+        <div class="chart-sub">ha · 2024 thực tế, 2025–2026 là dự phóng của VDSC</div>
+        <div id="chKcnLeased"></div>
+        <div class="source-note">Nguồn: <a href="https://www.vdsc.com.vn/" target="_blank" rel="noopener">VDSC · BĐS KCN "Vững vàng trước những cơn gió" (01/2026)</a>, tr. 10. NTC 2024 không có nhãn số trong báo cáo nên để trống. Thực tế 2025 đã công bố: SIP cho thuê <b>28,6 ha</b> (kế hoạch 45 ha; <a href="https://vietnambiz.vn/dhdcd-sip-lai-quy-i-khoang-352-ty-co-dong-hoi-ve-chien-luoc-thu-hut-dau-tu-khi-dong-nai-trong-lo-trinh-len-thanh-pho-truc-thuoc-trung-uong-2026421123944831.htm" target="_blank" rel="noopener">ĐHĐCĐ SIP, VietnamBiz 21/04/2026</a>) — thấp hơn mức 45 ha VDSC dự phóng; KBC, LHG, NTC chưa có số cả năm 2025 có nguồn gốc nên cột 2025F vẫn là dự phóng.</div>
+      </div>
+      <div class="card" data-block-id="bds-45" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Giá thuê các KCN mở bán 2026</div>
+        <div class="chart-sub">USD/m² · KCN dự kiến triển khai trong 2026, kèm diện tích dự án</div>
+        <div id="chKcnRent"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-kcn-rent"></table></div></details>
+        <div class="source-note">Nguồn: <a href="https://www.vdsc.com.vn/" target="_blank" rel="noopener">VDSC · BĐS KCN "Vững vàng trước những cơn gió" (01/2026)</a>, tr. 7 (bảng trên bản đồ). Giá chào thuê theo chu kỳ thuê, không phải giá giao dịch bình quân.</div>
+      </div>
+      <div class="card" data-block-id="bds-46" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Đất cao su chuyển sang KCN</div>
+        <div class="chart-sub">ha · nguồn doanh thu đền bù của PHR, TRC, GVR</div>
+        <div class="tablewrap"><table><thead><tr><th>KCN</th><th>Địa phương</th><th>Quy mô (ha)</th><th>Triển khai</th></tr></thead><tbody>
+          <tr><td>Hiệp Thạnh giai đoạn 1 (TRC)</td><td>Tây Ninh</td><td><b>495</b></td><td>2025–2027</td></tr>
+          <tr><td>Chuyên ngành cơ khí · Thaco (PHR)</td><td>Tân Uyên, Bình Dương cũ</td><td><b>786</b></td><td>2025–2028</td></tr>
+          <tr><td>Bắc Đồng Phú giai đoạn 2</td><td>Bình Phước cũ</td><td><b>317</b></td><td>2025–2030</td></tr>
+          <tr><td>Minh Hưng III giai đoạn 2</td><td>Bình Phước cũ</td><td><b>483</b></td><td>2026–2030</td></tr>
+          <tr><td>Nam Đồng Phú giai đoạn 2</td><td>Bình Phước cũ</td><td><b>480</b></td><td>Sau 2025</td></tr>
+        </tbody></table></div>
+        <div class="source-note">Nguồn: <a href="https://www.vdsc.com.vn/" target="_blank" rel="noopener">VDSC · BĐS KCN "Vững vàng trước những cơn gió" (01/2026)</a>, tr. 11. Đơn giá đền bù VDSC giả định: PHR ~2,5 tỷ đồng/ha, TRC ~1,3 tỷ đồng/ha (tr. 22, 25).</div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="majorpane" data-tab="mt3" id="pane-mt3">
+  <section id="price" class="section">
+    <div class="sectionhead"><div><h2>3. Giá – Chi phí – Margin</h2><p>Định giá nhóm khu công nghiệp theo phiên.</p></div></div>
+    <div class="grid two">
+      <div class="card" data-block-id="bds-41" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">P/B và P/E bất động sản công nghiệp — theo phiên</div>
+        <div class="chart-sub">lần · rổ 7 mã KCN (KBC, IDC, BCM, SZC, SIP, VGC, LHG) · mỗi 5 phiên</div>
+        <div id="chIpPb"></div>
+        <div class="legend"><span class="li"><span class="dot" style="background:#2938A8"></span>P/B</span><span class="li"><span class="dot" style="background:#c29100"></span>P/E ÷ 10</span></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-ip-pb"></table></div></details>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="majorpane" data-tab="mt4" id="pane-mt4"><section id="policy" class="section"><div class="sectionhead"><div><h2>Chính sách</h2></div></div></section></div>
+
+  <div class="majorpane" data-tab="mt14" id="pane-mt14"></div>
+
+  <div class="majorpane" data-tab="mt6" id="pane-mt6">
+  <section class="section">
+    <div class="sectionhead"><div><h2>6. Key players</h2><p>10 doanh nghiệp hạ tầng khu công nghiệp niêm yết.</p></div></div>
+  </section>
+  </div>
+
+  <div class="majorpane" data-tab="mt7" id="pane-mt7">
+    <!-- 26/11/2026: luồng tin theo bố cục trang Điện (app/kcn-news.js, data/kcn/news.json). Hai bài phân tích cũ (FDI kỷ lục & thuế quan Mỹ,
+         Quỹ đất KCN) thành hai chủ đề đang theo dõi, giữ luận điểm, ngày phân tích, điều kiện kết thúc trong cửa sổ chi tiết. -->
+    <section id="kcn-news" data-feed="../data/kcn/news.json" aria-label="Tin ngành BĐS KCN"><p role="status">Đang tải tin ngành BĐS KCN…</p></section>
+  </div>
+
+  <div class="footer">Vietnam Industrial Property Dashboard · Dựng từ nguồn công khai có trích dẫn · cập nhật 10/12/2026.</div>
+</div>
+
+<script>
+/* ---------- tiny SVG chart engine ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs){
+  const e=document.createElementNS(NS,tag);
+  if(attrs){ for(const k in attrs){ e.setAttribute(k, attrs[k]); } }
+  return e;
+}
+function txt(tag,attrs,text){ const e=el(tag,attrs); if(text!==undefined) e.textContent=text; return e; }
+function niceMax(v){
+  if(v<=0) return 1;
+  const mag=Math.pow(10,Math.floor(Math.log10(v)));
+  const n=v/mag;
+  let step;
+  if(n<=1) step=1; else if(n<=2) step=2; else if(n<=2.5) step=2.5; else if(n<=5) step=5; else step=10;
+  return step*mag;
+}
+function fmt(v,d){
+  d = d===undefined?0:d;
+  return Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+let tipEl=null;
+function tipBox(){
+  if(!tipEl){ tipEl=document.createElement('div'); tipEl.className='chtip'; document.body.appendChild(tipEl); }
+  return tipEl;
+}
+function showTip(evt,title,rows){
+  const t=tipBox();
+  t.innerHTML='';
+  const h=document.createElement('div'); h.className='chtip-title'; h.textContent=title; t.appendChild(h);
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='chtip-row';
+    const key=document.createElement('span'); key.className='chtip-key';
+    if(r.color){ const dot=document.createElement('span'); dot.className='chtip-dot'; dot.style.background=r.color; key.appendChild(dot); }
+    const kt=document.createElement('span'); kt.textContent=r.label; key.appendChild(kt);
+    const val=document.createElement('span'); val.className='chtip-val'; val.textContent=r.value;
+    row.appendChild(key); row.appendChild(val);
+    t.appendChild(row);
+  });
+  t.style.display='block';
+  moveTip(evt);
+}
+function moveTip(evt){
+  const t=tipBox();
+  const pad=16;
+  let x=evt.clientX+pad, y=evt.clientY+pad;
+  const rect=t.getBoundingClientRect();
+  if(x+rect.width>window.innerWidth-8) x=evt.clientX-rect.width-pad;
+  if(y+rect.height>window.innerHeight-8) y=evt.clientY-rect.height-pad;
+  t.style.left=x+'px'; t.style.top=y+'px';
+}
+function hideTip(){ if(tipEl) tipEl.style.display='none'; }
+
+function baseSvg(W,H,label){
+  return el('svg',{viewBox:'0 0 '+W+' '+H, width:'100%', height:H, class:'chartsvg', role:'img', 'aria-label':label||''});
+}
+function floatRange(minV,maxV){
+  const span=(maxV-minV)||Math.abs(maxV)||1;
+  const step=niceMax(span/4);
+  const lo=Math.floor((minV-span*0.15)/step)*step;
+  const hi=Math.ceil((maxV+span*0.15)/step)*step;
+  return [Math.max(lo,0), hi];
+}
+function yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,digits,yMin,steps=4){
+  yMin=yMin||0;
+  const yToPx=(v)=> padT + plotH*(1-(v-yMin)/(yMax-yMin));
+  for(let i=0;i<=steps;i++){
+    const v=yMin+(yMax-yMin)*i/steps;
+    const y=yToPx(v);
+    svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,class:'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'}, fmt(v,digits)));
+  }
+  return yToPx;
+}
+
+/* categorical bar / combo chart */
+function barLineChartBase(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host) return;
+  const cats=opts.categories, n=cats.length;
+  const rotate = opts.rotateLabels===false ? false : n>8;
+  const W=640, H=260;
+  const padL=50,padR=14,padT=14,padB= rotate?56:30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  let maxV=0;
+  opts.series.forEach(s=> s.values.forEach(v=>{ if(v!=null && v>maxV) maxV=v; }));
+  let yMin=0, yMax=niceMax(maxV*1.15);
+  if(opts.zeroBase===false && opts.series.every(s=>s.kind==='line')){
+    let mn=Infinity; opts.series.forEach(s=>s.values.forEach(v=>{ if(v!=null && v<mn) mn=v; }));
+    const r=floatRange(mn,maxV); yMin=r[0]; yMax=r[1];
+  }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin,opts.yGridSteps||4);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const band=plotW/n;
+  const barSeries=opts.series.filter(s=>s.kind!=='line');
+  const lineSeries=opts.series.filter(s=>s.kind==='line');
+  const barW=Math.min(24, band*0.62/(barSeries.length||1));
+  const linePts={};
+  lineSeries.forEach(s=>{ linePts[s.name]=[]; });
+
+  cats.forEach((cat,i)=>{
+    const bandX=padL+i*band;
+    const cx=bandX+band/2;
+    const rows=[];
+    barSeries.forEach((s,si)=>{
+      const v=s.values[i];
+      const gx = cx - (barSeries.length*barW)/2 + si*barW;
+      if(v!=null){
+        const y0=yToPx(0), y1=yToPx(v);
+        const r=el('rect',{x:gx+1,y:Math.min(y0,y1),width:Math.max(barW-2,2),height:Math.max(Math.abs(y0-y1),1),rx:3,ry:3,fill:s.color, opacity: s.confArr && s.confArr[i]===false ? 0.55 : 1});
+        r.appendChild(txt('title',{},cat+' — '+s.name+': '+fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+        svg.appendChild(r);
+        if(i===n-1){ svg.appendChild(txt('text',{x:gx+barW/2,y:Math.min(y0,y1)-6,'text-anchor':'middle',class:'endlabel',fill:s.color},fmt(v,opts.digits))); }
+        rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color});
+      }
+    });
+    lineSeries.forEach(s=>{
+      const v=s.values[i];
+      if(v!=null){ linePts[s.name].push([cx, yToPx(v)]); rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color}); }
+      else { linePts[s.name].push(null); }
+    });
+    const hit=el('rect',{x:bandX,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, cat, rows));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    hit.addEventListener('focus',e=>showTip({clientX:bandX+ (host.getBoundingClientRect ? host.getBoundingClientRect().left:0), clientY:80}, cat, rows));
+    hit.addEventListener('blur',hideTip);
+    svg.appendChild(hit);
+    const lx=cx, ly=padT+plotH+14;
+    const everyN = opts.maxLabels ? Math.max(1,Math.ceil(n/opts.maxLabels)) : n>24 ? Math.ceil(n/18) : 1;
+    if(i%everyN===0 || i===n-1){
+      const label=txt('text',{x:lx,y:ly,'text-anchor': rotate?'end':'middle',class:'catlabel'}, opts.tickLabels?.[i]||cat);
+      if(rotate) label.setAttribute('transform','rotate(-40 '+lx+' '+ly+')');
+      svg.appendChild(label);
+    }
+  });
+
+  const endLabelY=[];
+  lineSeries.forEach(s=>{
+    const pts=linePts[s.name].filter(p=>p);
+    if(pts.length>1){
+      let d='', pen=false;
+      linePts[s.name].forEach(p=>{if(!p){pen=false;return;}d+=(pen?' L':' M')+p[0]+','+p[1];pen=true;});
+      svg.appendChild(el('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.strokeWidth||2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    }
+    linePts[s.name].forEach((p,i)=>{
+      if(!p) return;
+      if(s.markers!==false){
+        const c=el('circle',{cx:p[0],cy:p[1],r:3.5,fill:s.color,stroke:'var(--card)','stroke-width':1.5});
+        svg.appendChild(c);
+      }
+      if(i===n-1){
+        let ly=p[1]-12;
+        while(endLabelY.some(v=>Math.abs(v-ly)<13)) ly-=14;
+        endLabelY.push(ly);
+        svg.appendChild(txt('text',{x:p[0],y:ly,'text-anchor':'middle',class:'endlabel',fill:s.color}, fmt(s.values[i],opts.digits)));
+      }
+    });
+  });
+
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* single-series line chart, evenly spaced (for monthly world price) */
+function lineChartBase(containerId, opts){
+  const labels=opts.labels, n=labels.length;
+  const W=640,H=260;
+  const padL=44,padR=14,padT=14,padB=30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxV=Math.max.apply(null, opts.values);
+  const minV=Math.min.apply(null, opts.values);
+  let yMin=0, yMax=niceMax(maxV*1.1);
+  if(opts.zeroBase===false){ const r=floatRange(minV,maxV); yMin=r[0]; yMax=r[1]; }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const step=plotW/(n-1);
+  const pts=opts.values.map((v,i)=>[padL+i*step, yToPx(v)]);
+  const areaD='M'+pts.map(p=>p[0]+','+p[1]).join(' L')+' L'+pts[pts.length-1][0]+','+(padT+plotH)+' L'+pts[0][0]+','+(padT+plotH)+' Z';
+  svg.appendChild(el('path',{d:areaD,fill:opts.color,opacity:0.1}));
+  const lineD='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  svg.appendChild(el('path',{d:lineD,fill:'none',stroke:opts.color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  labels.forEach((lab,i)=>{
+    const showTick = (i%Math.max(1,Math.ceil(n/10))===0)||i===n-1;
+    const hit=el('rect',{x:padL+i*step-step/2,y:padT,width:step,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, lab, [{label:opts.seriesName||'Giá trị',value:fmt(opts.values[i],opts.digits)+(opts.unit?(' '+opts.unit):''),color:opts.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(hit);
+    const c=el('circle',{cx:pts[i][0],cy:pts[i][1],r:2.6,fill:opts.color,stroke:'var(--card)','stroke-width':1});
+    svg.appendChild(c);
+    if(showTick){
+      svg.appendChild(txt('text',{x:pts[i][0],y:padT+plotH+14,'text-anchor':'middle',class:'catlabel'}, lab));
+    }
+    if(i===n-1){ svg.appendChild(txt('text',{x:pts[i][0],y:pts[i][1]-10,'text-anchor':'end',class:'endlabel',fill:opts.color}, fmt(opts.values[i],opts.digits))); }
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* chart-type switcher (assets/chart-types.js): native view = renderer above */
+function barLineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return barLineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.categories,tickLabels:opts.tickLabels,series:opts.series.map(s=>({name:s.name,color:s.color,kind:s.kind,values:s.values,conf:s.confArr,strokeWidth:s.strokeWidth})),unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,stackable:opts.stackable,aria:opts.ariaLabel},()=>barLineChartBase(containerId,opts));
+}
+function lineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return lineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.labels,series:[{name:opts.seriesName||'Giá trị',color:opts.color,kind:'line',values:opts.values}],unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,aria:opts.ariaLabel},()=>lineChartBase(containerId,opts));
+}
+
+/* multi-series real-date range/dot chart (VN price) */
+function rangeDotChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.dots(document.getElementById(containerId),opts))return;
+  const W=640,H=260;
+  const padL=48,padR=14,padT=14,padB=28;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const domainStart=opts.domain[0].getTime(), domainEnd=opts.domain[1].getTime();
+  const xOf=(d)=> padL + plotW*( (d.getTime()-domainStart) / (domainEnd-domainStart) );
+  let maxV=0;
+  opts.series.forEach(s=> s.points.forEach(p=>{ if(p.high>maxV) maxV=p.high; }));
+  const yMax=niceMax(maxV*1.1);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  for(let y=opts.domain[0].getFullYear(); y<=opts.domain[1].getFullYear(); y++){
+    const d=new Date(y+'-01-01T00:00:00');
+    if(d<opts.domain[0]||d>opts.domain[1]) continue;
+    const x=xOf(d);
+    svg.appendChild(el('line',{x1:x,x2:x,y1:padT,y2:padT+plotH,class:'gridline'}));
+    svg.appendChild(txt('text',{x:x,y:padT+plotH+13,'text-anchor':'start',class:'catlabel'}, String(y)));
+  }
+  opts.series.forEach(s=>{
+    s.points.forEach(p=>{
+      const d=new Date(p.date+'T00:00:00');
+      const x=xOf(d);
+      const yLow=yToPx(p.low), yHigh=yToPx(p.high), yMid=yToPx(p.mid);
+      if(p.high>p.low){ svg.appendChild(el('line',{x1:x,x2:x,y1:yHigh,y2:yLow,stroke:s.color,'stroke-width':2,opacity:0.55})); }
+      const c=el('circle',{cx:x,cy:yMid,r: p.conf===false?4:4.5, fill: p.conf===false? 'var(--card)':s.color, stroke:s.color,'stroke-width':2});
+      const hit=el('circle',{cx:x,cy:yMid,r:13,fill:'transparent',class:'hitband',tabindex:'0'});
+      const label=p.label+(p.conf===false?' (độ tin cậy thấp)':'');
+      hit.addEventListener('pointerenter',e=>showTip(e, p.date.split('-').reverse().join('/'), [{label:label,value:fmt(p.low)+'–'+fmt(p.high)+' đ/kg',color:s.color}]));
+      hit.addEventListener('pointermove',moveTip);
+      hit.addEventListener('pointerleave',hideTip);
+      svg.appendChild(hit);
+      svg.appendChild(c);
+    });
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* horizontal compare bars — single snapshot, N entities */
+function hbarCompare(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.hbar(document.getElementById(containerId),opts))return;
+  const items=opts.items, n=items.length;
+  const W=640, padT=8, padB=8, rowH=Math.max(38,(260-padT-padB)/n); /* same total height as the other charts */
+  const H=padT+padB+rowH*n;
+  const padL=8, padR=64, labelW=opts.labelW||112;
+  const plotW=W-padL-padR-labelW;
+  const maxV=niceMax(Math.max.apply(null, items.map(it=>it.value))*1.15);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  items.forEach((it,i)=>{
+    const y=padT+i*rowH;
+    const barH=Math.min(rowH-16,30), barY=y+(rowH-barH)/2;
+    const bw=plotW*(it.value/maxV);
+    svg.appendChild(txt('text',{x:padL+labelW-8,y:y+rowH/2+4,'text-anchor':'end',class:'catlabel',style:'font-weight:700'}, it.label));
+    const r=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,rx:4,ry:4,fill:it.color});
+    r.appendChild(txt('title',{},it.label+': '+fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    const hit=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, it.label, [{label:opts.unit||'Giá trị', value:fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):''), color:it.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(r);
+    svg.appendChild(txt('text',{x:padL+labelW+bw+8,y:y+rowH/2+4,class:'endlabel',fill:'var(--ink2)'}, fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    svg.appendChild(hit);
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function balanceBarChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.balance(document.getElementById(containerId),opts))return;
+  const labels=opts.labels, values=opts.values, every=opts.labelEvery||1, digits=opts.digits??1;
+  const W=640,H=260,padL=52,padR=20,padT=16,padB=38;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxAbs=Math.max(opts.minScale||1, Math.max.apply(null, values.map(v=>Math.abs(v))))*1.2;
+  const zeroY=padT+plotH/2;
+  const svg=baseSvg(W,H,opts.ariaLabel||containerId);
+  [-1,0,1].forEach(t=>{
+    const y=zeroY-(plotH/2)*t;
+    svg.appendChild(el('line',{x1:padL,y1:y,x2:W-padR,y2:y,class:t===0?'axisline':'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'},fmt(t*maxAbs,digits)));
+  });
+  const band=plotW/labels.length, barW=Math.max(1,Math.min(46, band*(every>1?0.8:0.55)));
+  values.forEach((v,i)=>{
+    const x=padL+i*band+(band-barW)/2;
+    const yVal=zeroY-(plotH/2)*(v/maxAbs);
+    const y=Math.min(zeroY,yVal);
+    const h=Math.max(1,Math.abs(zeroY-yVal));
+    const color=v>=0?(opts.colors?.[0]||S3):(opts.colors?.[1]||S2);
+    svg.appendChild(el('rect',{x:x,y:y,width:barW,height:h,rx:every>1?0:4,ry:every>1?0:4,fill:color,opacity:.9}));
+    const hit=el('rect',{x:padL+i*band,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:every>1?'-1':'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, labels[i], [{label:opts.name||'Cung - cầu', value:fmt(v,digits)+' '+(opts.unit||''), color:color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    if(every===1) svg.appendChild(txt('text',{x:x+barW/2,y:v>=0?y-5:y+h+12,'text-anchor':'middle',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));
+    if((i%every===0&&labels.length-1-i>=every/2)||i===labels.length-1) svg.appendChild(txt('text',{x:x+barW/2,y:H-14,'text-anchor':'middle',class:'catlabel'},labels[i]));
+    svg.appendChild(hit);
+  });
+  if(every>1){const i=values.length-1,v=values[i],x=padL+i*band+band/2,yVal=zeroY-(plotH/2)*(v/maxAbs);svg.appendChild(txt('text',{x:x-4,y:v>=0?yVal-6:yVal+14,'text-anchor':'end',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));}
+  svg.appendChild(txt('text',{x:padL,y:H-4,class:'axislabel'},opts.unit||''));
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function sparkline(id, values, color){
+  const host=document.getElementById(id);
+  if(!host) return;
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.spark(host,values,color))return;
+  const W=100,H=26,pad=3;
+  const maxV=Math.max.apply(null, values), minV=Math.min.apply(null, values);
+  const range=(maxV-minV)||1;
+  const step=(W-pad*2)/(values.length-1);
+  const pts=values.map((v,i)=>[pad+i*step, H-pad-(H-pad*2)*((v-minV)/range)]);
+  const d='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  host.appendChild(el('path',{d:d,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0.55}));
+  const last=pts[pts.length-1];
+  host.appendChild(el('circle',{cx:last[0],cy:last[1],r:2.4,fill:color}));
+}
+
+function fillTable(id, headers, rows){
+  const t=document.getElementById(id);
+  if(!t) return;
+  const thead=el('thead' ); // not svg NS, use html
+  t.innerHTML='';
+  const theadHtml=document.createElement('thead');
+  const trh=document.createElement('tr');
+  headers.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; trh.appendChild(th); });
+  theadHtml.appendChild(trh); t.appendChild(theadHtml);
+  const tbody=document.createElement('tbody');
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    r.forEach(c=>{ const td=document.createElement('td'); td.textContent=c; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+}
+
+/* ---------- tab ---------- */
+function showMajorTab(key, btn){
+  document.querySelectorAll(".majorpane").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".majortabbtn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll('.majorpane[data-tab="'+key+'"]').forEach(x=>x.classList.add("active"));
+  const activeBtn = btn || Array.from(document.querySelectorAll(".majortabbtn")).find(x => (x.getAttribute("onclick") || "").indexOf("'"+key+"'") >= 0);
+  if(activeBtn) activeBtn.classList.add("active");
+  if(location.hash !== "#"+key) history.replaceState(null, "", "#"+key);
+}
+const initialTab = (location.hash || "").replace("#", "");
+if(document.querySelector('.majorpane[data-tab="'+initialTab+'"]')) showMajorTab(initialTab);
+window.addEventListener("hashchange", () => {
+  const nextTab = (location.hash || "").replace("#", "");
+  if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
+});
+</script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
+<script>window.SECTOR_CYCLE_KEY='kcn';window.SECTOR_CYCLE_TAB='mt15';</script>
+<script src="app/sector-cycle.js?v=195195163f59" defer></script>
+</body>
+</html>

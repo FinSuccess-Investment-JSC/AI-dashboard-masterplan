@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt15, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Nông nghiệp Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/sector-boot.js?v=e24b91b2110c"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/agri-listed-data.js?v=a7d20e3a9daf" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="app/agri-chain-data.js?v=fcc73857aa86" defer></script>
+<script src="app/agri-chain.js?v=6d999e2a6687" defer></script>
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<script src="../data/agri-news.js?v=35e04cedde71" defer></script>
+<script src="app/agri-news.js?v=5231ed72d8b3" defer></script>
+<script src="../data/agri-policy.js?v=b595c914de39" defer></script>
+<script src="app/agri-policy.js?v=96f02c8e1f1d" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<link rel="stylesheet" href="app/overview.css?v=60ef68f8baa1">
+<link rel="stylesheet" href="app/agri.css?v=0345da16db43">
+<link rel="stylesheet" href="app/agri-news.css?v=4387a2c88668">
+<link rel="stylesheet" href="app/agri-policy.css?v=1922f38c9cb0">
+<script src="app/listed-compare.js?v=b0de580c385a" defer></script>
+<script src="app/sector-companies.js?v=147d8d41e151" defer data-label="nông nghiệp"></script>
+<script src="../data/consensus-agri.js?v=1726aa00aa84" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/valuation-history-chart.js?v=7a82fdf1a53d" defer></script>
+<script src="app/agri-listed.js?v=66f64f67b7c2" defer></script>
+<script src="app/price-ticker.js?v=ba6f36d984d3" defer></script>
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="agri" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
+<style>
+  #pane-mt2 .pp-kpis,
+  #pane-mt2 .pp-flow { display: none !important; }
+</style>
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=387221fa76ea" defer></script>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-present.css?v=3f5724d7b2ed">
+<script src="app/nn-present.js?v=a06d0c479aad" defer></script>
+<script src="app/sector-present-config.js?v=932adc6ef795" defer></script>
+<script src="app/sector-present.js?v=ee864336eb21" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<!-- Dashboard Nông nghiệp Việt Nam (30/11/2026, đề bài "Prompt triển khai dashboard Nông nghiệp Việt Nam cho Finsuccess"), khung chuẩn Điện §42.
+     Trồng trọt là đối tượng chính; công tắc phạm vi Trồng trọt · Nông–lâm–thủy sản. Chăn nuôi, Cao su, Đường, Phân bón, Sữa có dashboard riêng; thủy sản (Cá tra, Tôm) bỏ khỏi trang này 03/12/2026 (drill-down).
+     app/agri.js dựng Tổng quan + Bức tranh ngành; app/agri-finance.js tab Tài chính ngành; app/peer-valuation.js 03 Định giá; app/agri-news.js Chủ đề nóng.
+     Dữ liệu: data/agri-data.js (scripts/build_agri.py từ data/agri/seed-observations.csv + Pink Sheet, Hải quan, FAO, USDA, VNDirect). -->
+<body data-sector="agri">
+<div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="agri"><a href="../">Trang tổng</a><a href="../Nong-nghiep/">Nông nghiệp</a></nav><p class="site-release-note" data-release-label></p></div></div>
+
+<nav class="majortabs tabs" role="tablist" aria-label="Các phần nghiên cứu">
+  <button class="majortabbtn active" type="button" data-tab="mt1" role="tab" aria-selected="true">Tổng quan ngành</button>
+  <button class="majortabbtn" type="button" data-tab="mt2" role="tab" aria-selected="false">Bức tranh ngành</button>
+  <button class="majortabbtn" type="button" data-tab="mt14" role="tab" aria-selected="false">Tài chính ngành</button>
+  <button class="majortabbtn" type="button" data-tab="mt7" role="tab" aria-selected="false">Chủ đề nóng</button>
+</nav>
+
+<div class="container wrap">
+  <header class="research-header"><h1>Nông nghiệp</h1></header>
+
+  <section class="majorpane active" data-tab="mt1" id="pane-mt1">
+    <section class="db card" id="dataBrief" data-block-id="nn-00" data-update-kind="public" data-cadence="monthly" hidden></section>
+    <section class="section">
+      <div class="sectionhead"><div><h2 class="sec">Tổng quan ngành nông nghiệp</h2></div></div>
+      <div class="nn-scope" role="group" aria-label="Phạm vi">
+        <span>Phạm vi</span>
+        <button type="button" data-scope="crop" aria-pressed="true">Trồng trọt</button>
+        <button type="button" data-scope="broad" aria-pressed="false">Nông–lâm–thủy sản</button>
+      </div>
+      <div class="nn-kpis" id="nn-kpis" data-block-id="nn-01" data-update-kind="public" data-cadence="monthly"></div>
+      <div class="ov-nav" role="tablist" aria-label="Tổng quan ngành">
+        <button class="tabbtn ov-tab active" type="button" id="nn-ov-map-tab" role="tab" data-ov="map" aria-controls="nn-ov-map" aria-selected="true"><span>00</span>Bản đồ ngành<small>Chuỗi giá trị · ai trả tiền · ngành liên quan</small></button>
+        <button class="tabbtn ov-tab" type="button" id="nn-ov-outlook-tab" role="tab" data-ov="outlook" aria-controls="nn-ov-outlook" aria-selected="false"><span>01</span>Triển vọng<small>Giả thuyết · lịch dữ liệu sắp công bố</small></button>
+      </div>
+      <div class="pane-subpane ov-pane" id="nn-ov-map" data-ov="map" role="tabpanel" aria-labelledby="nn-ov-map-tab">
+        <header class="ov-head"><div><span class="ov-k">00 · Toàn cảnh ngành</span><h2>Bản đồ ngành</h2></div></header>
+      </div>
+      <div class="pane-subpane ov-pane" id="nn-ov-outlook" data-ov="outlook" role="tabpanel" aria-labelledby="nn-ov-outlook-tab" hidden>
+        <header class="ov-head"><div><span class="ov-k">01 · Kiểm chứng</span><h2>Triển vọng</h2></div></header>
+      </div>
+    </section>
+  </section>
+
+  <section class="majorpane" data-tab="mt2" id="pane-mt2">
+    <section class="section">
+      <div class="sectionhead"><div><h2 class="sec">Bức tranh ngành</h2></div></div>
+      <div class="pp-nav" role="tablist" aria-label="Bức tranh ngành nông nghiệp">
+        <button class="tabbtn pp-tab active" type="button" role="tab" data-sub="all" aria-selected="true"><span>01</span>Toàn ngành</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="prod" aria-selected="false"><span>02</span>Sản xuất &amp; vùng</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="price" aria-selected="false"><span>03</span>Giá &amp; đầu vào</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="trade" aria-selected="false"><span>04</span>Xuất nhập khẩu</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="balance" aria-selected="false"><span>05</span>Cung cầu &amp; mùa vụ</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="broad" aria-selected="false"><span>06</span>Chăn nuôi · lâm nghiệp</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="policy" aria-selected="false"><span>07</span>Chính sách</button>
+      </div>
+      <div class="pane-subpane pp-pane" id="nn-pp-all" data-sub="all">
+        <header class="pp-head"><div><span class="pp-k">01</span><h2>Toàn ngành</h2></div><span class="pp-asof" data-asof="all"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="nn-pp-prod" data-sub="prod" hidden>
+        <header class="pp-head"><div><span class="pp-k">02</span><h2>Sản xuất &amp; vùng</h2></div><span class="pp-asof" data-asof="prod"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="nn-pp-price" data-sub="price" hidden>
+        <header class="pp-head"><div><span class="pp-k">03</span><h2>Giá &amp; đầu vào</h2></div><span class="pp-asof" data-asof="price"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="nn-pp-trade" data-sub="trade" hidden>
+        <header class="pp-head"><div><span class="pp-k">04</span><h2>Xuất nhập khẩu</h2></div><span class="pp-asof" data-asof="trade"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="nn-pp-balance" data-sub="balance" hidden>
+        <header class="pp-head"><div><span class="pp-k">05</span><h2>Cung cầu &amp; mùa vụ</h2></div><span class="pp-asof" data-asof="balance"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="nn-pp-broad" data-sub="broad" hidden>
+        <header class="pp-head"><div><span class="pp-k">06</span><h2>Chăn nuôi · lâm nghiệp</h2></div><span class="pp-asof" data-asof="broad"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="nn-pp-policy" data-sub="policy" hidden>
+        <header class="pp-head"><div><span class="pp-k">07</span><h2>Chính sách</h2></div><span class="pp-asof" data-asof="policy"></span></header>
+      <div id="agri-policy" data-policy-layout data-no-fold>
+        <nav class="ap-groups" id="ap-groups"></nav>
+        <div class="ap-pane" data-group="input" id="ap-pane-input" hidden>
+          <div class="ap-layout">
+            <aside class="ap-toc"></aside>
+            <div class="ap-mods">
+              <section class="ap-module" id="ap-m-1-1" data-mod="1.1" data-block-id="nn-cs-11" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+              <section class="ap-module" id="ap-m-1-2" data-mod="1.2" data-block-id="nn-cs-12" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+              <section class="ap-module" id="ap-m-1-3" data-mod="1.3" data-block-id="nn-cs-13" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+            </div>
+          </div>
+        </div>
+        <div class="ap-pane" data-group="rice" id="ap-pane-rice" hidden>
+          <div class="ap-layout">
+            <aside class="ap-toc"></aside>
+            <div class="ap-mods">
+              <section class="ap-module" id="ap-m-2-1" data-mod="2.1" data-block-id="nn-cs-21" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+              <section class="ap-module" id="ap-m-2-2" data-mod="2.2" data-block-id="nn-cs-22" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+            </div>
+          </div>
+        </div>
+        <div class="ap-pane" data-group="market" id="ap-pane-market" hidden>
+          <div class="ap-layout">
+            <aside class="ap-toc"></aside>
+            <div class="ap-mods">
+              <section class="ap-module" id="ap-m-3-1" data-mod="3.1" data-block-id="nn-cs-31" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+              <section class="ap-module" id="ap-m-3-2" data-mod="3.2" data-block-id="nn-cs-32" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+  </section>
+
+  <section class="majorpane" data-tab="mt14" id="pane-mt14">
+    <section class="section">
+      <div class="sectionhead"><div><h2 class="sec">Tài chính ngành</h2></div></div>
+      <div class="pp-nav" role="tablist" aria-label="Tài chính ngành">
+        <button class="tabbtn pp-tab active" type="button" role="tab" data-fin="sector" aria-selected="true"><span>01</span>Tài chính ngành</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-fin="listed" aria-selected="false"><span>02</span>Doanh nghiệp niêm yết</button>
+      </div>
+      <div class="pane-subpane pp-pane fn-pane" data-fin="sector">
+        <header class="pp-head"><div><span class="pp-k">01</span><h2>Tài chính ngành</h2></div><span class="pp-asof" data-asof="fin"></span></header>
+        <div id="nn-fin-root"></div>
+      </div>
+      <div class="pane-subpane pp-pane" id="nn-fin-listed" data-fin="listed" hidden>
+        <header class="pp-head"><div><span class="pp-k">02</span><h2>Doanh nghiệp niêm yết</h2></div><span class="pp-asof" data-asof="listed"></span></header>
+      </div>
+    </section>
+  </section>
+
+  <section class="majorpane" data-tab="mt7" id="pane-mt7">
+    <section class="section"><div id="nn-news" aria-label="Tin ngành Nông nghiệp"><p role="status">Đang tải tin ngành Nông nghiệp…</p></div></section>
+  </section>
+
+</div>
+<script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<script src="../data/cycle/agri.js?v=624bf64649ec" defer></script>
+<script src="../data/cycle/agri-research.js?v=935dc6122357" defer></script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
+<script>window.SECTOR_CYCLE_KEY='agri';window.SECTOR_CYCLE_TAB='mt15';</script>
+<script src="app/sector-cycle.js?v=195195163f59" defer></script>
+</body>
+</html>

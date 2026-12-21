@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt14, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Phân bón Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/sector-boot.js?v=e24b91b2110c"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/chart-types.js?v=97e32985ca2f"></script>
+<script src="app/share-image.js?v=7a5c6618ccbd" defer></script>
+<script src="../data/fertilizer-data.js?v=84ca13d202fc" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="app/value-chain.js?v=a597c7c73610" defer></script>
+<script src="app/fertilizer-finance.js?v=c19512bdd23a" defer></script>
+<script src="app/vn-geo.js?v=07f6be6d571b" defer></script>
+<script src="app/fertilizer-map.js?v=c8b7206f90fd" defer></script>
+<script src="app/chem-flow.js?v=2ea71d346a1e" defer></script>
+<script src="app/fertilizer-chains.js?v=373e036f690e" defer></script>
+<script src="app/fertilizer-phoscap.js?v=a0042ba920c1" defer></script>
+<script src="app/fertilizer-cost.js?v=61456fe83db7" defer></script>
+<script src="app/fertilizer-gasmap.js?v=14c86500157e" defer></script>
+<script src="app/fertilizer-news.js?v=3a5456f68ef8" defer></script>
+<script src="app/fert-npkcap.js?v=f1e8f06f8146" defer></script>
+<script src="app/fert-vc.js?v=cdba2c4ae445" defer></script>
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<script src="app/fertilizer.js?v=36dd64f8c3a2" defer></script>
+<script src="../data/company-valuation.js?v=de7856bac61f" defer></script>
+<script src="app/listed-compare.js?v=b0de580c385a" defer></script>
+<script src="app/sector-companies.js?v=147d8d41e151" defer data-label="phân bón"></script>
+<script src="../data/consensus-fertilizer.js?v=38601021cecd" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/peer-valuation.js?v=214cd37392cf" defer data-auto></script>
+<script src="../data/valuation-daily/fertilizer.js?v=c75eac99f38b" defer></script>
+<script src="../data/valuation-backtest/fertilizer_wi.js?v=e925636742d5" defer></script>
+<script src="app/valuation-history-chart.js?v=f323abe377b0" defer></script>
+<script src="../data/valuation-backtest/rs.js?v=3bad6f779f70" defer></script>
+<script src="app/valuation-backtest.js?v=0ee9a7b72e8e" defer></script>
+<script src="app/price-ticker.js?v=9869fca8a959" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<link rel="stylesheet" href="app/overview.css?v=df1f3604e1b6">
+<link rel="stylesheet" href="app/fert-npkcap.css?v=d23ed4a01f8c">
+<link rel="stylesheet" href="app/fert-overview.css?v=9e049428dd94">
+<link rel="stylesheet" href="app/fert-vc.css?v=3b55319e0bf4">
+<link rel="stylesheet" href="app/fertilizer.css?v=2fc67efc1c30">
+<link rel="stylesheet" href="app/chem-flow.css?v=086cd6147d2f">
+<link rel="stylesheet" href="app/fertilizer-news.css?v=9d82d1bbf2d8">
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<script src="app/outlook-config.js?v=09738c2c3f46" defer></script>
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/fertilizer.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="fertilizer" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<style>
+  #pane-mt2 .pp-kpis,
+  #pane-mt2 .pp-flow { display: none !important; }
+</style>
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=387221fa76ea" defer></script>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<link rel="stylesheet" href="app/sector-present.css?v=3f5724d7b2ed">
+<link rel="stylesheet" href="app/sector-present-pb.css?v=d83d0b350ed1">
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<!-- Trang Phân bón theo khung trang Điện (25/11/2026), viết sẵn bố cục cuối (không có "tab nền" để dời DOM).
+     app/fertilizer.js dựng nội dung Tổng quan + Bức tranh ngành; app/fertilizer-finance.js dựng tab Tài chính ngành.
+     Dữ liệu: data/fertilizer-data.js (scripts/build_fertilizer.py). Thẻ chart có data-block-id + mục updates/registry.json. -->
+<body data-sector="fertilizer">
+<div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="fertilizer"><a href="../">Trang tổng</a><a href="../Phan-bon/">Phân bón</a></nav><p class="site-release-note" data-release-label></p></div></div>
+
+<nav class="majortabs tabs" role="tablist" aria-label="Các phần nghiên cứu">
+  <button class="majortabbtn active" type="button" data-tab="mt1" role="tab" aria-selected="true">Tổng quan ngành</button>
+  <button class="majortabbtn" type="button" data-tab="mt2" role="tab" aria-selected="false">Bức tranh ngành</button>
+  <button class="majortabbtn" type="button" data-tab="mt14" role="tab" aria-selected="false">Tài chính ngành</button>
+  <button class="majortabbtn" type="button" data-tab="mt7" role="tab" aria-selected="false">Chủ đề nóng</button>
+</nav>
+
+<div class="container wrap">
+  <header class="research-header"><h1>Phân bón</h1></header>
+
+  <section class="majorpane active" data-tab="mt1" id="pane-mt1">
+    <section class="db card" id="dataBrief" data-block-id="pb-00" data-update-kind="public" data-cadence="monthly"></section>
+    <section class="section">
+      <div class="sectionhead"><div><h2 class="sec">Tổng quan ngành phân bón</h2></div></div>
+      <div class="ov-nav" role="tablist" aria-label="Tổng quan ngành">
+        <button class="tabbtn ov-tab active" type="button" id="fb-ov-map-tab" role="tab" data-ov="map" aria-controls="fb-ov-map" aria-selected="true"><span>00</span>Bản đồ ngành<small>Chuỗi giá trị · nhà máy · vùng nguyên liệu</small></button>
+        <button class="tabbtn ov-tab" type="button" id="fb-ov-cap-tab" role="tab" data-ov="cap" aria-controls="fb-ov-cap" aria-selected="false"><span>01</span>Năng lực sản xuất<small>Công suất · công nghệ · nguồn cung</small></button>
+      </div>
+      <div class="pane-subpane ov-pane" id="fb-ov-map" data-ov="map" role="tabpanel" aria-labelledby="fb-ov-map-tab">
+        <header class="ov-head"><div><span class="ov-k">00 · Toàn cảnh ngành</span><h2>Bản đồ ngành</h2><p>Vị trí nhà máy → nguồn nguyên liệu → công nghệ → công suất → yếu tố chi phí.</p></div></header>
+      </div>
+      <div class="pane-subpane ov-pane" id="fb-ov-cap" data-ov="cap" role="tabpanel" aria-labelledby="fb-ov-cap-tab" hidden>
+        <header class="ov-head"><div><span class="ov-k">01 · Năng lực sản xuất</span><h2>Năng lực sản xuất</h2><p>Công suất thiết kế theo vùng, công nghệ và nhà máy; nguyên liệu, nguồn cung và yếu tố chi phí của từng nhà máy.</p></div></header>
+      </div>
+    </section>
+  </section>
+
+  <section class="majorpane" data-tab="mt2" id="pane-mt2">
+    <section class="section">
+      <div class="sectionhead"><div><h2 class="sec">Bức tranh ngành</h2></div></div>
+      <!-- 28/11/2026 khung chuẩn Điện (§42): 01 Toàn ngành (giá và ma trận tác động, khóa cũ matrix) → từng loại phân theo luồng → nguồn khí. -->
+      <div class="pp-nav" role="tablist" aria-label="Bức tranh ngành phân bón">
+        <button class="tabbtn pp-tab active" type="button" role="tab" data-sub="all" aria-selected="true"><span>01</span>Toàn ngành</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="urea" aria-selected="false"><span>02</span>Phân đạm (urê)</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="gas" aria-selected="false"><span>03</span>Nguồn khí</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="phos" aria-selected="false"><span>04</span>Phân lân & DAP</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="npk" aria-selected="false"><span>05</span>NPK & kali</button>
+      </div>
+      <div class="pane-subpane pp-pane" id="fb-pp-all" data-sub="all">
+        <header class="pp-head"><div><span class="pp-k">01</span><h2>Toàn ngành</h2><p>Quy mô và cung cầu, mùa vụ và chu kỳ tiêu thụ, động lực nhu cầu từ nông nghiệp, thời tiết và nguồn nước, chu kỳ giá thế giới.</p></div><span class="pp-asof" data-asof="all"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="fb-pp-urea" data-sub="urea" hidden>
+        <header class="pp-head"><div><span class="pp-k">02</span><h2>Phân đạm (urê)</h2><p>Đầu vào than → sản xuất (sản lượng, công suất urê) → đầu ra (giá urê, biên gộp DPM, DCM, DHB).</p></div><span class="pp-asof" data-asof="urea"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="fb-pp-gas" data-sub="gas" hidden>
+        <header class="pp-head"><div><span class="pp-k">03</span><h2>Nguồn khí</h2><p>Giá khí theo khu vực, giá dầu trong công thức giá khí, hệ thống cung cấp khí tới nhà máy đạm.</p></div><span class="pp-asof" data-asof="gas"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="fb-pp-phos" data-sub="phos" hidden>
+        <header class="pp-head"><div><span class="pp-k">04</span><h2>Phân lân & DAP</h2><p>Đầu vào quặng phosphate → sản xuất (công suất DAP & lân) → đầu ra (giá DAP, biên gộp DDV, LAS, VAF, NFC).</p></div><span class="pp-asof" data-asof="dap"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="fb-pp-npk" data-sub="npk" hidden>
+        <header class="pp-head"><div><span class="pp-k">05</span><h2>NPK & kali</h2><p>Đầu vào kali, urê, DAP → sản xuất (sản lượng, công suất NPK) → đầu ra (biên gộp, tồn kho BFC, SFG).</p></div><span class="pp-asof" data-asof="npk"></span></header>
+      </div>
+    </section>
+  </section>
+
+  <!-- Tài chính ngành (#mt14, link cũ #mt3 chuyển về đây), 28/11/2026 theo §42: 01 Tài chính ngành · 02 Doanh nghiệp niêm yết · 03 Định giá (app/peer-valuation.js tự thêm). -->
+  <section class="majorpane" data-tab="mt14" id="pane-mt14">
+    <section class="section">
+      <div class="sectionhead"><div><h2 class="sec">Tài chính ngành</h2></div></div>
+      <div class="pp-nav" role="tablist" aria-label="Tài chính ngành">
+        <button class="tabbtn pp-tab active" type="button" role="tab" data-fin="sector" aria-selected="true"><span>01</span>Tài chính ngành</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-fin="listed" aria-selected="false"><span>02</span>Doanh nghiệp niêm yết</button>
+      </div>
+      <div class="pane-subpane pp-pane fn-pane" data-fin="sector">
+        <header class="pp-head"><div><span class="pp-k">01</span><h2>Tài chính ngành</h2><p>Lợi nhuận, biên, dòng vốn đầu tư, công nợ, dòng tiền và hiệu quả vốn.</p></div><span class="pp-asof" data-asof="fin"></span></header>
+        <div id="fb-fin-root"></div>
+      </div>
+      <div class="pane-subpane pp-pane" id="fb-fin-listed" data-fin="listed" hidden>
+        <header class="pp-head"><div><span class="pp-k">02</span><h2>Doanh nghiệp niêm yết</h2><p>Quy mô, lợi nhuận, biên, nợ vay và định giá của từng mã.</p></div><span class="pp-asof" data-asof="listed"></span></header>
+      </div>
+    </section>
+  </section>
+
+  <section class="majorpane" data-tab="mt7" id="pane-mt7">
+    <section class="section"><div id="fb-news" aria-label="Tin ngành Phân bón"><p role="status">Đang tải tin ngành Phân bón…</p></div></section>
+  </section>
+
+</div>
+<script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
+<script>window.SECTOR_CYCLE_KEY='fertilizer';window.SECTOR_CYCLE_TAB='mt15';</script>
+<script src="app/sector-present-config.js?v=f66d23d3e63f" defer></script>
+<script src="app/sector-present.js?v=ee864336eb21" defer></script>
+</body>
+</html>

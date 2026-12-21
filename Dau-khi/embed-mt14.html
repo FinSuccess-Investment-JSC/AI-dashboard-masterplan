@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt14, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<link rel="stylesheet" href="app/geo-flows.css?v=295857f8f54f">
+<link rel="stylesheet" href="app/geo-s12.css?v=3698cb44c0ef">
+<link rel="stylesheet" href="app/geo-s34.css?v=2d01bb276844">
+<link rel="stylesheet" href="app/geo-s56.css?v=c12a26001d3c">
+<link rel="stylesheet" href="app/crude-layout.css?v=577e1d5e502f">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Dầu khí Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=d976072f9368">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/sector-boot.js?v=e24b91b2110c"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/chart-types.js?v=97e32985ca2f"></script>
+<script src="../data/oil-public-data.js?v=cd640e7fccd5" defer></script>
+<script src="app/value-chain.js?v=a597c7c73610" defer></script>
+<script src="app/data-math.js?v=ed6356aac3af" defer></script>
+<script src="app/sector-layout.js?v=ec06f3268dba" defer></script>
+<script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
+<script src="app/share-image.js?v=7a5c6618ccbd" defer></script>
+<script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
+<script src="app/dashboard-ui.js?v=08a5cb16b308" defer></script>
+<script src="app/sector-smart.js?v=3548e1b8da86" defer></script>
+<script src="app/sector-ticker.js?v=24097f7668e0" defer></script>
+<script src="../data/company-valuation.js?v=de7856bac61f" defer></script>
+<script src="../data/oil-financials.js?v=af8461d6cda3" defer></script>
+<script src="app/oil-listed-data.js?v=3fe61b86e8e0" defer></script>
+<script src="app/company-trend.js?v=32425cc088ef" defer></script>
+<script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
+<script src="app/research-layout.js?v=a386455b2446" defer></script>
+<script src="app/research-sources.js?v=2e0a8424c403" defer></script>
+<script src="app/research-editorial.js?v=6a6bfd7dbf6a" defer></script>
+<script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
+<script src="app/table-fold.js?v=ef1324e22786" defer></script>
+<script src="app/motion.js?v=fdb0c76dabb8" defer></script>
+<script src="app/stock-dom.js?v=8e2aed9c870e" defer></script>
+<script src="app/layout-balance.js?v=1266e321a8da" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="app/source-gap.js?v=f5423408804a" defer></script>
+<script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
+<script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
+<script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<script src="../data/oil-manual.js?v=b7e99e281bc0" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="app/sector-companies.js?v=147d8d41e151" defer data-label="dầu khí"></script>
+<script src="../data/consensus-oil.js?v=9575276a9dd2" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/peer-valuation.js?v=98a96e730819" defer data-auto></script>
+<script src="../data/valuation-daily/oil.js?v=83c6b44bec77" defer></script>
+<script src="../data/valuation-backtest/oil.js?v=86078de7446b" defer></script>
+<script src="app/valuation-history-chart.js?v=612b3a0bc3eb" defer></script>
+<script src="../data/valuation-backtest/rs.js?v=3bad6f779f70" defer></script>
+<script src="app/valuation-backtest.js?v=0ee9a7b72e8e" defer></script>
+<script src="app/oil-finance.js?v=46a1eb8a52c9" defer></script>
+<script src="../data/oil-policy.js?v=8b94ef368a89" defer></script>
+<link rel="stylesheet" href="app/oil-policy.css?v=e174b7281cc2">
+<script src="app/oil-policy.js?v=e618116569e7" defer></script>
+<script src="../data/oil-output.js?v=ddc24b949931" defer></script>
+<script src="../data/oil-projects.js?v=293bf5951101" defer></script>
+<script src="../data/oil-crude-export.js?v=5ba2290e41d8" defer></script>
+<script src="app/oil-upstream.js?v=002fdd4ad7a9" defer></script>
+<script src="../data/power-corp-output.js?v=8f2530bd9536" defer></script>
+<script src="app/gas-output.js?v=bab10339c568" defer></script>
+<script src="../data/oil-gas.js?v=2160b130a754" defer></script>
+<script src="app/gas-lng.js?v=fd7afb2af618" defer></script>
+<script src="../data/oil-fleet.js?v=3e5db9fec623" defer></script>
+<script src="app/oil-shipping.js?v=3c3510edb359" defer></script>
+<script src="app/oil-trade.js?v=0606b008664f" defer></script>
+<script src="../data/geo-security.js?v=82f99bede33c" defer></script>
+<script src="app/geo-s2.js?v=9be9c486bb8e" defer></script>
+<script src="app/geo-s3.js?v=5e936f341cb9" defer></script>
+<script src="app/geo-s6.js?v=53a94e2638fa" defer></script>
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<script src="app/oil-frame.js?v=e4c88129ec45" defer></script>
+<script src="app/crude-layout.js?v=30455115767a" defer></script>
+<script src="app/oil-listed.js?v=35a9bcc6bd78" defer></script>
+<script src="app/oil-legal.js?v=8ef597a6e169" defer></script>
+<script src="app/gas-map.js?v=4f173c9ebb51" defer></script>
+<script src="app/oil-news.js?v=957cac387916" defer></script>
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
+<link rel="stylesheet" href="app/gas-map.css?v=55bdad206125">
+<link rel="stylesheet" href="app/oil-map.css?v=425a77186989">
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<link rel="stylesheet" href="app/oil-news.css?v=58f85847c6b5">
+<link rel="stylesheet" href="app/oil-refinery.css?v=22d2e1d2d195">
+<link rel="stylesheet" href="app/oil-crude.css?v=02aa8a04b03e">
+<link rel="stylesheet" href="app/gas-output.css?v=897faa73def0">
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<script src="app/sector-overview.js?v=fd30947315cc" defer></script>
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/oil.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="oil" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<style>
+  #pane-mt2 .pp-kpis,
+  #pane-mt2 .pp-flow { display: none !important; }
+  /* Tên tab con dài hơn Điện: nút hẹp lại chút để nằm một hàng như Điện */
+  html.fs-compact body .pp-nav .tabbtn, html.fs-compact body .ov-nav .tabbtn { min-width: 170px; padding: 0 16px !important; }
+  /* 02/12/2026 (người dùng): bỏ bảng So sánh theo mô hình kinh doanh và bảng số vận hành; ẩn, không xóa (trước nằm trong sector-nav.js/oil-nav.js) */
+  .pv-tcard { display: none !important; }
+  /* Nút tab con có thuộc tính hidden không được CSS bố cục gọn hiện lại */
+  html.fs-compact body .pp-nav .tabbtn[hidden], html.fs-compact body .ov-nav .tabbtn[hidden] { display: none !important; }
+</style>
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=387221fa76ea" defer></script>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<body>
+<div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="oil"><a href="../">Trang tổng</a><a href="../Dau-khi/">Dầu khí</a><a href="../Sugar/">Đường</a><a href="../Bank/">Ngân hàng</a><a href="../Dien/">Điện</a></nav><p class="site-release-note" data-release-label></p></div></div>
+<div class="fiscbar">
+  <div class="fiscbar-inner">
+    <img src="data:image/png;base64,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" alt="FinSuccess" />
+    <div class="fiscbar-doc">Dashboard ngành · <b>Dầu khí Việt Nam</b> · khung nghiên cứu gốc 03/09/2026 · rà soát 09/11/2026</div>
+    <div class="fiscbar-nav">
+      <a href="#mt1">Tổng quan</a><a href="#mt2">Cung – Cầu</a><a href="#mt3">Giá – Margin</a>
+      <a href="#mt4">Policy</a><a href="#mt6">Key players</a><a href="#mt7">Hormuz</a>
+    </div>
+  </div>
+</div>
+
+<nav class="majortabs">
+  <button class="majortabbtn active" onclick="showMajorTab('mt1',this)">1. Tổng quan ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt2',this)">2. Cung – Cầu</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt3',this)">3. Giá – Chi phí – Margin</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt4',this)">4. Policy / Trade / Tax</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt6',this)">6. Key players</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt7',this)">7. Hormuz &amp; dòng chảy</button>
+</nav>
+
+<div class="container">
+  <section class="hero">
+    <h1>Bức tranh ngành dầu khí <em>Việt Nam</em></h1>
+    <p>Giá dầu, crack spread, tồn kho, sản lượng khai thác trong nước và chuỗi dự án khí — đọc theo khung cân bằng vật chất thay vì theo tiêu đề tin tức. Nguyên tắc xuyên suốt: không suy thẳng từ giá dầu sang lợi nhuận doanh nghiệp, mà đi qua biến trung gian riêng của từng mô hình kinh doanh.</p>
+    <div class="tagrow">
+      <span class="tag">Bản nghiên cứu: 03/09/2026 · rà 09/11/2026</span>
+      <span class="tag">Ngày dữ liệu &amp; kiểm tra: ghi riêng tại từng chart</span>
+      <span class="tag">Số liệu doanh nghiệp: ưu tiên công bố public</span>
+      <span class="tag">Mọi khoảng trống dữ liệu được hiển thị là khoảng trống</span>
+    </div>
+    <div class="insight" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot"><details><summary><b>Đọc nhanh</b> · Phân tích AI ngày 18/12/2026 (số liệu tới 17/12/2026; KPI và chart bên dưới tự cập nhật)</summary>Thị trường đã chuyển từ <b>pha khủng hoảng sang pha bình thường hóa nhưng mong manh</b>. Brent phiên 15/12 còn <b>83,33 USD/thùng</b> (EIA), bình quân 2026 tới 15/12 là 96,18, sau đỉnh bình quân tháng 10 là 123,9. Lớp sản phẩm bớt căng: tồn kho distillate Mỹ hồi lên <b>113,3 triệu thùng</b> (11/12) từ đáy 99,3 (30/10); crack gasoil Singapore còn <b>41,52 USD/thùng</b> và crack xăng 12,68 (17/12), vẫn trên bình quân 2025 (18,37 và 9,44). Đường cong WTI thoải dần (chênh kỳ gần − T12/2027 <b>8,10 USD/thùng</b> ngày 16/12, từ 18,84 ngày 27/10) và quỹ đầu cơ chuyển sang vị thế bán ròng (−5,9 nghìn hợp đồng, 08/12). Nhưng hệ thống vẫn hết đệm: dư địa công suất OPEC theo EIA STEO 12/2026 chỉ <b>0,02 triệu thùng/ngày</b> (T11/2026). Ba tổ chức cùng nhìn dư cung năm 2027 nhưng lệch nhau về 2026, và đều là <b>số dự báo</b>: EIA STEO 12/2026 dư cung 2027 <b>+3,80 triệu thùng/ngày</b>; IEA OMR 12/2026 (qua Reuters 11/12) dư cung 2027 2,5 triệu thùng/ngày, cầu 2026 giảm 2,7; OPEC MOMR 12/2026 (qua TASS 14/12) cầu 2026 vẫn tăng 0,12 triệu thùng/ngày. Với Việt Nam, giá RON95 Vùng 1 về <b>18.040 đ/lít</b> (17/12) từ đỉnh 28.250 (08/10): khâu lọc dầu còn biên crack trên mức 2025, còn khâu phân phối chịu chiều giá giảm liên tục với hàng tồn kho trong quý 4. Rủi ro đầu 2027: ưu đãi thuế bảo vệ môi trường, GTGT, nhập khẩu xăng dầu hết hạn 31/12/2026, tới 18/12 chưa có văn bản gia hạn.<details style="margin-top:8px"><summary>Bản trước · snapshot AI, số liệu tới 01/09/2026</summary>Thị trường đang ở chế độ <b>sản phẩm dẫn dắt</b>, không phải dầu thô dẫn dắt. Brent ở <b>96,02 USD/thùng</b> (01/09/2026), cao hơn 41% so cùng kỳ nhưng vẫn dưới đỉnh bình quân tháng 4/2026 (117,29). Trong khi đó <b>crack diesel Bờ Vịnh Mỹ đạt 102,8 USD/thùng</b> — gấp hơn 4 lần mức bình quân 2025 (24,4) — và tồn kho distillate Mỹ còn <b>104,2 triệu thùng</b>, thấp nhất trong 6 năm cùng kỳ tháng 8. Tồn kho dầu thô Mỹ 424,5 triệu thùng và sản lượng dầu Mỹ 13,86 triệu thùng/ngày là nhóm chỉ báo tần suất cao hữu ích, nhưng cần đặt cạnh cân bằng cung-cầu toàn cầu để đánh giá regime giá. Ở tầng toàn cầu, IEA nhìn cung dầu 2026 giảm mạnh vì Middle East/Hormuz và Nga, trong khi OPEC vẫn nhìn nhu cầu tăng nhẹ — chính độ lệch giữa hai tổ chức này là tín hiệu phải theo dõi. Dư địa công suất OPEC theo EIA đã sụp từ 2,96 xuống 0,02 triệu thùng/ngày kể từ tháng 3/2026 trong khi gián đoạn ngoài kế hoạch còn 7,04 triệu thùng/ngày — hệ thống không còn bộ giảm xóc. Điều giữ cho đây chưa thành khủng hoảng cấu trúc là đường cong kỳ hạn: backwardation dốc 19,83 USD/thùng cho thấy thị trường tin tình trạng này là tạm thời, và vị thế đầu cơ ở mức giữa dải nên giá đang được dẫn bởi điều kiện vật chất chứ không phải dòng tiền. Với Việt Nam, chế độ này tách nhóm dầu khí làm hai nửa có dấu ngược nhau: doanh nghiệp bán crack đang ở điều kiện thuận lợi hiếm gặp, còn khâu phân phối chịu độ lệch pha giữa giá vốn nhập và chu kỳ điều hành giá bán lẻ trong nước.</details></details></div>
+  </section>
+
+  <div class="majorpane active" data-tab="mt1" id="pane-mt1">
+  <section class="grid kpis">
+    <div class="kpi">
+      <div class="label">Brent spot</div><div class="value">96,02</div>
+      <div class="delta d-warn">▲ 41,2% so T9/2025</div>
+      <div class="sub">USD/thùng · <a class="src-link" href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=RBRTE&amp;f=D" target="_blank" rel="noopener">EIA</a>, 01/09/2026</div>
+      <svg class="spark" id="spk-brent" viewBox="0 0 100 26" width="100" height="26"></svg>
+    </div>
+    <div class="kpi">
+      <div class="label">Crack diesel</div><div class="value">102,8</div>
+      <div class="delta d-bad">▲ 272% so T9/2025</div>
+      <div class="sub">USD/thùng · ULSD Bờ Vịnh trừ Brent, 01/09/2026</div>
+      <svg class="spark" id="spk-crack" viewBox="0 0 100 26" width="100" height="26"></svg>
+    </div>
+    <div class="kpi">
+      <div class="label">Tồn kho distillate Mỹ</div><div class="value">104,2</div>
+      <div class="delta d-bad">▼ thấp nhất 6 năm cùng kỳ</div>
+      <div class="sub">triệu thùng · <a class="src-link" href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WDISTUS1&amp;f=W" target="_blank" rel="noopener">EIA</a>, 28/08/2026</div>
+      <svg class="spark" id="spk-dist" viewBox="0 0 100 26" width="100" height="26"></svg>
+    </div>
+    <div class="kpi">
+      <div class="label">Tồn kho dầu thô Mỹ</div><div class="value">424,5</div>
+      <div class="delta d-good">▲ 4,3% so cuối T7/2026</div>
+      <div class="sub">triệu thùng · <a class="src-link" href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTUS1&amp;f=W" target="_blank" rel="noopener">EIA</a>, 28/08/2026</div>
+      <svg class="spark" id="spk-crude" viewBox="0 0 100 26" width="100" height="26"></svg>
+    </div>
+    <div class="kpi">
+      <div class="label">Diesel bán lẻ trong nước</div><div class="value">27.740</div>
+      <div class="delta d-bad">cao hơn xăng RON 95</div>
+      <div class="sub">VND/lít · <a class="src-link" href="https://costflow.vn/du-lieu/gia-xang-dau-lap-du-toan" target="_blank" rel="noopener">kỳ điều hành 03/09/2026</a></div>
+    </div>
+    <div class="kpi" id="kpi-vn-crude">
+      <div class="label">Khai thác dầu thô T1–T11/2026</div><div class="value">8,18tr</div>
+      <div class="delta d-good">▲ 9,5% so cùng kỳ</div>
+      <div class="sub">tấn · NSO, tính từ chuỗi tháng (<a class="src-link" href="https://www.nso.gov.vn/bao-cao-tinh-hinh-kinh-te-xa-hoi-hang-thang/" target="_blank" rel="noopener">NSO</a>), T11 ước tính</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sectionhead"><div><h2>1. Tổng quan ngành dầu khí Việt Nam</h2><p>Ngành này không phải một khối đồng nhất. Cùng một cú sốc giá dầu có thể tốt cho khâu này và xấu cho khâu kia — nên điểm khởi đầu phải là vị trí của từng doanh nghiệp trong chuỗi giá trị, không phải mức giá dầu.</p></div></div>
+    <div class="grid two">
+      <div class="card of-wide" data-custom="1" data-block-id="dau-khi-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Chuỗi giá trị và hệ sinh thái ngành dầu khí Việt Nam</h3>
+        <div id="oc-eco"></div>
+      </div>
+      <div class="card of-wide" data-block-id="dau-khi-oc-life" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Vòng đời dự án dầu khí và vị trí tham gia của doanh nghiệp</h3>
+        <div id="oc-life"></div>
+      </div>
+      <div class="card" data-block-id="dau-khi-02" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Vị trí trong chu kỳ</h3>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:0 0 10px">Brent bình quân 2026 tới 15/12 ở <b>96,18 USD/thùng</b> (EIA, 243 phiên), so với 69,14 của cả năm 2025, nhưng giá đã rời đỉnh: bình quân tháng 10 <b>123,9</b>, tháng 11 <b>95,7</b>, phiên 15/12 còn <b>83,33</b>.</p>
+        <div class="tablewrap"><table class="compare-table">
+          <thead><tr><th>Chỉ tiêu</th><th>Trước (28/10)</th><th>Sau (18/12)</th></tr></thead>
+          <tbody>
+            <tr><td>Brent, phiên gần nhất</td><td class="before">115,22 (20/10)</td><td class="after"><b>83,33</b> (15/12)</td></tr>
+            <tr><td>Chênh WTI kỳ gần − T12/2027</td><td class="before">18,84 (27/10)</td><td class="after"><b>8,10</b> (78,34 − 70,24; 16/12)</td></tr>
+            <tr><td>Tồn kho distillate Mỹ</td><td class="before">104,3 triệu thùng (16/10)</td><td class="after"><b>113,3</b> (11/12), hồi từ đáy 99,3 (30/10)</td></tr>
+            <tr><td>Tồn kho dầu thô Mỹ</td><td class="before">412,5 (16/10)</td><td class="after">422,5 (11/12)</td></tr>
+            <tr><td>Dư địa công suất OPEC</td><td class="before">0,02 triệu thùng/ngày (T9)</td><td class="after"><b>0,02</b> (T11)</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:10px 0 0">Thị trường đã <b>chuyển từ pha khủng hoảng sang pha bình thường hóa</b>: đường cong thoải dần, tồn kho sản phẩm hồi, EIA STEO dự báo <b>dư cung 3,8 triệu thùng/ngày năm 2027</b>. Nhưng hệ thống <b>vẫn hết đệm</b>: dư địa OPEC gần bằng 0, tàu dầu qua Hormuz chỉ <b>0–6 lượt/ngày</b> (30/11–13/12, IMF PortWatch). Rủi ro hai chiều: gián đoạn tái diễn đẩy giá lên lại, hoặc dư cung 2027 kéo giá xuống tiếp. Chi tiết ở tab <b>2</b> và <b>3</b>.</p>
+        <p class="note" style="margin:6px 0 0">Phân tích AI ngày 18/12/2026 (số liệu tới 16/12/2026)</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="dau-khi-03" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Sáu doanh nghiệp đại diện trong dashboard này</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Mã</th><th>Sàn</th><th>Vị trí trong chuỗi</th><th>Biến trung gian thật sự quyết định lợi nhuận</th><th>Độ trễ so với giá dầu</th></tr></thead>
+        <tbody>
+          <tr><td><b>GAS</b></td><td>HOSE · VN30</td><td>Thu gom, vận chuyển và kinh doanh khí</td><td>Công thức giá bán neo vào giá dầu nhiên liệu; sản lượng khí; cơ cấu nguồn khí (mỏ giá rẻ cạn dần)</td><td>Khoảng 1 quý</td></tr>
+          <tr><td><b>BSR</b></td><td>HOSE</td><td>Lọc hóa dầu Dung Quất</td><td><b>Crack spread</b> + chênh giá dầu thô đầu vào + lãi/lỗ hàng tồn kho + lịch bảo dưỡng</td><td>Crack: tức thì. Tồn kho: theo quý</td></tr>
+          <tr><td><b>PLX</b></td><td>HOSE · VN30</td><td>Phân phối xăng dầu</td><td>Sản lượng bán + biên theo cơ chế điều hành + <b>lãi/lỗ hàng tồn kho</b></td><td>Trong quý</td></tr>
+          <tr><td><b>PVD</b></td><td>HOSE · VN100</td><td>Dịch vụ khoan</td><td><b>Giá thuê giàn</b> và hiệu suất sử dụng giàn</td><td>4–8 quý</td></tr>
+          <tr><td><b>PVS</b></td><td>HNX · VN100</td><td>Cơ khí, EPCI, kho nổi</td><td><b>Backlog hợp đồng</b> và tiến độ thực hiện dự án lớn</td><td>4–8 quý</td></tr>
+          <tr><td><b>PVT</b></td><td>HOSE · VN100</td><td>Vận tải dầu, khí, hóa chất</td><td><b>Cước vận tải</b> và cơ cấu spot so với hợp đồng dài hạn</td><td>Không xác định dấu theo giá dầu</td></tr>
+        </tbody>
+      </table></div>
+      <div class="source-note">Phân loại theo mô hình kinh doanh của từng doanh nghiệp; bảng biến trung gian dựa trên khung phân tích ngành và công bố doanh nghiệp. Hồ sơ đầy đủ và số liệu vận hành ở tab <b>6. Key players</b>.</div>
+    </div>
+    <div class="card focus-card" style="margin-top:14px" data-block-id="dau-khi-04" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+      <details class="note-icon"><summary>ⓘ Độ tin cậy nguồn dữ liệu</summary><div>
+      <div class="tablewrap"><table class="confidence-table">
+        <thead><tr><th>Nhóm dữ liệu</th><th>Mức tin cậy</th><th>Cách dùng đúng</th></tr></thead>
+        <tbody>
+          <tr><td><b>Giá dầu, crack, tồn kho Mỹ, CFTC</b></td><td>Cao</td><td>Đã đối chiếu với EIA/CFTC; dùng được cho nhận định market regime.</td></tr>
+          <tr><td><b>OPEC spare capacity, unplanned outage</b></td><td>Trung bình-cao</td><td>Nguồn EIA STEO; nên đọc như ước tính/dự báo, không phải số đo trực tiếp.</td></tr>
+          <tr><td><b>Global demand/supply outlook</b></td><td>Trung bình</td><td>IEA và OPEC đang lệch quan điểm; nên trình bày theo range và nêu rõ nguồn.</td></tr>
+          <tr><td><b>Hormuz traffic</b></td><td>Trung bình-cao</td><td>IMF PortWatch có API công khai; dùng để theo dõi xu hướng dòng chảy, đọc kèm IEA/OPEC để tránh suy diễn quá mức từ AIS.</td></tr>
+          <tr><td><b>Số liệu doanh nghiệp chưa có API công khai</b></td><td>Trung bình-thấp</td><td>Chỉ dùng khi đã đối chiếu BCTC/công bố gốc; nếu chưa có nguồn public thì đánh dấu đỏ hoặc bỏ khỏi bản chính.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="source-note">Bảng này được thêm sau rà soát chéo ngày 03/09/2026. Mục tiêu nguồn dữ liệu là public-source automation; file riêng chưa đối chiếu không phải nguồn đích của dashboard.</div></div></details>
+    </div>
+  </section>
+  </div>
+
+  <div class="majorpane" data-tab="mt2" id="pane-mt2">
+  <section class="section">
+    <div class="sectionhead"><div><h2>2. Cung – Cầu</h2><p>Dầu là hàng hóa toàn cầu, nên cân bằng cung cầu phải đọc theo hai tầng: cân bằng thế giới quyết định giá, rồi mới tới cân bằng trong nước quyết định sản lượng và nguồn cung nhiên liệu của Việt Nam. Đọc ngược thứ tự này là nguyên nhân phổ biến nhất khiến phân tích ngành dầu khí sai ngay từ đầu. Bốn cổng bắt buộc phải qua trước khi kết luận: tồn kho, dư địa công suất, cấu trúc đường cong kỳ hạn và vị thế đầu cơ — bản này đã có đủ cả bốn.</p></div></div>
+
+    <h3 class="subhead">Tầng 1 — Cân bằng thế giới</h3>
+    <div class="card focus-card" style="margin-bottom:14px" data-block-id="dau-khi-05" data-update-kind="ai" data-cadence="monthly" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Cân bằng cung-cầu toàn cầu và các biến giải thích chính</h3>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:0 0 10px">Dữ liệu Mỹ có lợi thế là cập nhật theo tuần, nhưng chỉ phản ánh một thị trường được che chắn bởi sản lượng nội địa cao và hạ tầng tồn kho sâu. Outlook cung-cầu thế giới phải được đọc thêm qua bốn lớp: <b>nguồn cung OPEC+</b>, <b>tăng trưởng ngoài OPEC</b>, <b>cầu theo vùng tiêu thụ</b>, và <b>nút thắt lọc dầu/sản phẩm</b>.</p>
+      <div class="tablewrap"><table class="compare-table">
+        <thead><tr><th>Cân bằng cung − cầu (EIA STEO, triệu thùng/ngày)</th><th>Trước (STEO 10/2026)</th><th>Sau (STEO 12/2026)</th></tr></thead>
+        <tbody>
+          <tr><td>2026 (ước tính)</td><td class="before">−1,30</td><td class="after"><b>−0,55</b> (cung 101,92; cầu 102,47)</td></tr>
+          <tr><td>2027 (dự báo)</td><td class="before">+4,89</td><td class="after"><b>+3,80</b> (cung 108,16; cầu 104,37)</td></tr>
+          <tr><td>2023 / 2024 (EIA sửa số lịch sử)</td><td class="before">+1,03 / +0,05</td><td class="after">+0,20 / −0,71</td></tr>
+        </tbody>
+      </table></div>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:10px 0 10px">EIA <b>thu hẹp cả hai đầu</b>: thiếu cung 2026 nhỏ hơn một nửa, dư cung 2027 bớt <b>1,1 triệu thùng/ngày</b> nhưng vẫn rất lớn — hướng giảm giá trung hạn giữ nguyên, mức độ nhẹ hơn. Đây là số <b>ước tính/dự báo</b> của EIA, không phải số đo. Dư địa công suất OPEC vẫn <b>0,02 triệu thùng/ngày</b> (T11/2026), nên dư cung 2027 phụ thuộc vào việc nguồn cung vùng Vịnh phục hồi đúng kế hoạch. (Phân tích AI ngày 18/12/2026)</p>
+      <div class="viz-grid">
+        <div class="viz-block">
+          <div class="chart-title">Cung – cầu dầu và nhiên liệu lỏng toàn cầu — 2022–2027E</div>
+          <div class="chart-sub">triệu thùng/ngày, bình quân năm</div>
+          <div id="chWorldSD"></div>
+          <div class="legend">
+            <span class="li"><span class="dot" style="background:var(--s3)"></span>Cung toàn cầu</span>
+            <span class="li"><span class="dot" style="background:var(--s2)"></span>Cầu toàn cầu</span>
+          </div>
+        </div>
+        <div class="viz-block">
+          <div class="chart-title">Balance: cung trừ cầu</div>
+          <div class="chart-sub">triệu thùng/ngày · dương = dư cung, âm = thiếu cung</div>
+          <div id="chWorldBalance"></div>        </div>
+      </div>
+      <details class="dtable"><summary>Xem bảng dữ liệu cung-cầu toàn cầu</summary><div class="tablewrap"><table id="tbl-worldbalance"></table></div></details>
+      <div class="source-note"><b>Nguồn chart cung-cầu:</b> tự cập nhật từ file công khai <a href="https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx" target="_blank" rel="noopener">EIA STEO tháng hiện hành</a>, sheet <code>3atab</code>. Cân bằng = cung (<code>papr_world</code>) − cầu (<code>patc_world</code>), bình quân 12 tháng từng năm.</div>
+      <div class="tablewrap"><table class="global-balance-table">
+        <thead><tr><th>Lớp phân tích</th><th>Biến cần theo dõi</th><th>Tín hiệu hiện tại</th><th>Hàm ý cho Việt Nam</th></tr></thead>
+        <tbody>
+          <tr><td><b>OPEC / OPEC+</b></td><td>Saudi, Iraq, UAE, Kuwait, Iran, Russia; quota, compliance, spare capacity</td><td>IEA ước tính OPEC+ tháng 7/2026 vẫn thấp hơn target khoảng 6,0 mb/d (chưa có số target tháng mới hơn từ bản gốc IEA); OPEC MOMR 12/2026 (nguồn thứ cấp, qua Trend 16/12): sản lượng dầu thô nhóm DoC tháng 11/2026 bình quân <b>41,45 mb/d</b>, tăng khoảng 0,11 mb/d so với tháng 10; EIA STEO 12/2026: spare capacity OPEC <b>0,02 triệu thùng/ngày</b> (T11/2026), gần như bằng không từ tháng 3/2026; JODI: xuất khẩu dầu thô Saudi <b>5,38 triệu thùng/ngày</b> (T9/2026, từ 4,45 T8)</td><td>Giá và nguồn nguyên liệu của Nghi Sơn nhạy hơn với từng thay đổi của Hormuz/Kuwait</td></tr>
+          <tr><td><b>Non-OPEC supply</b></td><td>Mỹ, Brazil, Canada, Guyana, Argentina, Norway</td><td>IEA nhìn tăng trưởng từ châu Mỹ chỉ bù được một phần thiệt hại Middle East/Russia; OPEC vẫn xem Mỹ, Brazil, Canada, Argentina là driver tăng cung chính</td><td>Không đủ để kết luận dầu thô toàn cầu dư dả nếu route và product trade bị tắc</td></tr>
+          <tr><td><b>Disrupted supply</b></td><td>Middle East/Hormuz, Nga, Caspian, Libya/Nigeria</td><td>IEA tháng 8/2026 nêu Gulf output còn thấp hơn pre-war 8,3 mb/d và global supply 2026 dự kiến giảm 4,3 mb/d. IEA OMR 12/2026 (qua Reuters 11/12, dự báo): hạ cung toàn cầu 2027 thêm 1,3 xuống <b>106,9 mb/d</b> (Saudi −0,7, Nga −0,3), dư cung 2027 còn <b>2,5 mb/d</b> từ 3,8; sản lượng dầu Nga tháng 11 giảm gần 9% so với tháng 10</td><td>Rủi ro không chỉ nằm ở giá Brent, mà nằm ở khả năng mua được crude/product đúng chuẩn</td></tr>
+          <tr><td><b>Demand by bloc</b></td><td>OECD, China, India, Other Asia, Europe, Middle East, Africa</td><td>Trước (IEA/OPEC 8/2026): IEA dự báo nhu cầu 2026 giảm 1,6 mb/d; OPEC tăng khoảng 580 kb/d. Sau (12/2026, dự báo): IEA nhu cầu 2026 giảm <b>2,7 mb/d</b>, 2027 tăng 2,18 mb/d (Reuters 11/12); OPEC 2026 tăng <b>0,12 mb/d</b> (tháng trước 0,2), cầu 105,64 mb/d, 2027 tăng khoảng 2,6 mb/d, không đổi (TASS 14/12, Trend 16/12)</td><td>Cần trình bày range/độ lệch quan điểm, không dùng một forecast duy nhất</td></tr>
+          <tr><td><b>Product balance</b></td><td>Refinery runs, diesel/jet/gasoline cracks, product exports, oil-on-water</td><td>IEA ghi nhận refinery throughput tháng 7/2026 vẫn thấp hơn gần 5 mb/d YoY và seaborne product trade giảm mạnh</td><td>BSR/PLX chịu tác động trực tiếp hơn từ crack và nguồn hàng sản phẩm so với từ Brent</td></tr>
+        </tbody>
+      </table></div>
+      <div class="srcrow"><a href="https://www.iea.org/topics/oil-market-report" target="_blank" rel="noopener">IEA · Oil Market Report (bản mới nhất)</a><a href="https://www.eia.gov/outlooks/steo/report/" target="_blank" rel="noopener">EIA · STEO 12/2026</a><a href="https://www.opec.org/pr-detail/611-2-august-2026.html" target="_blank" rel="noopener">OPEC+ · quyết định sản lượng 02/08/2026</a><a href="https://publications.opec.org/momr/" target="_blank" rel="noopener">OPEC · Monthly Oil Market Report</a><a href="https://finance.yahoo.com/energy/articles/world-oil-market-see-smaller-124241567.html" target="_blank" rel="noopener">Reuters 11/12/2026 · IEA OMR 12/2026</a><a href="https://tass.com/economy/2234711" target="_blank" rel="noopener">TASS 14/12/2026 · OPEC MOMR 12/2026</a><a href="https://www.trend.az/world/4258605.html" target="_blank" rel="noopener">Trend 16/12/2026 · OPEC MOMR, sản lượng DoC T11</a></div>
+      <div class="source-note">IEA và OPEC chặn truy cập tự động (iea.org, opec.org, publications.opec.org trả 403, kiểm 18/12/2026): số tháng 12/2026 lấy qua Reuters, TASS, Trend, chưa đối chiếu bản gốc; số tháng 7–8/2026 giữ để so sánh.</div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px" data-block-id="dau-khi-40" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+      <div class="chart-title">Xuất khẩu dầu thô Trung Đông · Saudi Arabia và Kuwait</div>
+      <div class="chart-sub">triệu thùng/ngày · số liệu tháng do từng nước báo cáo cho JODI</div>
+      <div id="chMiddleEastExports"></div>
+      <div class="legend"><span class="li"><span class="dot" style="background:#2938A8"></span>Saudi Arabia</span><span class="li"><span class="dot" style="background:#861C52"></span>Kuwait</span></div>
+      <div class="source-note">Chỉ hai nước có chuỗi xuất khẩu dầu thô công khai đủ kỳ trong JODI; không phải tổng xuất khẩu Trung Đông.</div>
+      <div class="srcrow"><a href="https://www.jodidata.org/oil/database/data-downloads.aspx" target="_blank" rel="noopener">JODI Oil · CSV xuất khẩu dầu thô</a><a href="https://www.jodidata.org/oil/support/user-guide/assessments.aspx" target="_blank" rel="noopener">JODI · mã đánh giá dữ liệu</a><a href="https://www.iea.org/data-and-statistics/charts/gulf-producers-oil-exports-february-august-2026" target="_blank" rel="noopener">IEA · xuất khẩu dầu vùng Vịnh (phạm vi rộng hơn)</a></div>
+      <details class="dtable"><summary>Xem số liệu tháng theo quốc gia</summary><div class="tablewrap"><table id="tbl-middleeast-exports"></table></div></details>
+    </div>
+
+    <h3 class="subhead">Tín hiệu tần suất cao — Mỹ</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="dau-khi-06" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Tồn kho dầu thô thương mại Mỹ — 36 tháng</div>
+        <div class="chart-sub">triệu thùng · Số tuần cuối có dữ liệu mỗi tháng</div>
+        <div id="chCrudeStock"></div>
+        <div class="source-note">Đây là tồn kho Mỹ, không phải toàn cầu.</div>
+        <div class="srcrow"><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTUS1&amp;f=W" target="_blank" rel="noopener">EIA · chuỗi WCESTUS1</a><a href="https://www.eia.gov/petroleum/supply/weekly/" target="_blank" rel="noopener">EIA Weekly Petroleum Status Report</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-crudestock"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dau-khi-07" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Tồn kho sản phẩm Mỹ — xăng và distillate, 36 tháng</div>
+        <div class="chart-sub">triệu thùng · Số tuần cuối có dữ liệu mỗi tháng</div>
+        <div id="chProdStock"></div>
+        <div class="legend">
+          <span class="li"><span class="dot" style="background:var(--s4)"></span>Xăng</span>
+          <span class="li"><span class="dot" style="background:var(--s2)"></span>Distillate (diesel, dầu sưởi)</span>
+        </div>
+        <div class="srcrow"><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WGTSTUS1&amp;f=W" target="_blank" rel="noopener">EIA · tồn kho xăng WGTSTUS1</a><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WDISTUS1&amp;f=W" target="_blank" rel="noopener">EIA · tồn kho distillate WDISTUS1</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-prodstock"></table></div></details>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dau-khi-08" data-transform="derived" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Tồn kho distillate Mỹ tháng 8 — so sánh 6 năm</div>
+        <div class="chart-sub">triệu thùng, bình quân các tuần trong tháng 8 mỗi năm · loại bỏ yếu tố mùa vụ</div>
+        <div id="chDistYear"></div>
+        <div class="source-note">Tự tính bình quân các tuần tháng 8 từng năm từ chuỗi tuần của EIA; ngày quan sát và ngày kiểm tra nguồn hiển thị dưới chart.</div>
+        <div class="srcrow"><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WDISTUS1&amp;f=W" target="_blank" rel="noopener">EIA · chuỗi WDISTUS1</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-distyear"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dau-khi-09" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng dầu thô Mỹ — 36 tháng</div>
+        <div class="chart-sub">triệu thùng/ngày, bình quân tháng</div>
+        <div id="chUsProd"></div>
+        <div class="source-note">Sản lượng là ước tính tuần của EIA.</div>
+        <div class="srcrow"><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCRFPUS2&amp;f=W" target="_blank" rel="noopener">EIA · chuỗi WCRFPUS2</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-usprod"></table></div></details>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dau-khi-10" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Tồn kho tại Cushing — 36 tháng</div>
+        <div class="chart-sub">triệu thùng · điểm giao nhận hợp đồng WTI</div>
+        <div id="chCushing"></div>
+        <div class="srcrow"><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=W_EPC0_SAX_YCUOK_MBBL&amp;f=W" target="_blank" rel="noopener">EIA · tồn kho Cushing</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-cushing"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dau-khi-11" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Đường cong giá kỳ hạn WTI — theo ngày giao dịch</div>
+        <div class="chart-sub">USD/thùng · giá hợp đồng theo tháng đáo hạn</div>
+        <div id="chCurve"></div>
+        <div class="source-note">Giá đóng cửa hợp đồng WTI NYMEX lấy qua Yahoo Finance (nguồn không chính thức), không phải giá thanh toán.</div>
+        <div class="srcrow"><a href="https://finance.yahoo.com/quote/CL%3DF/futures" target="_blank" rel="noopener">Yahoo Finance · chuỗi hợp đồng WTI theo tháng đáo hạn</a><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=RCLC1&amp;f=D" target="_blank" rel="noopener">EIA · chuỗi kỳ hạn (đã dừng 04/2024)</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-curve"></table></div></details>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px" data-block-id="dau-khi-12" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+      <div class="chart-title">Dư địa công suất OPEC và gián đoạn nguồn cung ngoài kế hoạch</div>
+      <div class="chart-sub">triệu thùng/ngày</div>
+      <div id="chSpare"></div>
+      <div class="legend">
+        <span class="li"><span class="dot" style="background:#59C5C8"></span>Dư địa công suất OPEC</span>
+        <span class="li"><span class="dot" style="background:#861C52"></span>Gián đoạn ngoài kế hoạch</span>
+      </div>
+      <div class="source-note">Ước tính của EIA STEO (sheet <code>3dtab</code>, <code>cops_opec</code> và <code>padi_OPEC</code>); chỉ vẽ tháng có đủ cả hai chuỗi.</div>
+      <div class="srcrow"><a href="https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx" target="_blank" rel="noopener">EIA STEO · file tháng hiện hành (.xlsx)</a><a href="https://www.eia.gov/outlooks/steo/release_schedule.php" target="_blank" rel="noopener">EIA · lịch phát hành STEO</a><a href="https://www.eia.gov/todayinenergy/detail.php?id=66904" target="_blank" rel="noopener">EIA · phương pháp ước tính</a></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu (31 tháng)</summary><div class="tablewrap"><table id="tbl-spare"></table></div></details>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dau-khi-13" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Vị thế ròng của quỹ đầu cơ trên hợp đồng WTI — theo tuần</div>
+        <div class="chart-sub">nghìn hợp đồng · mua trừ bán của quỹ quản lý tiền</div>
+        <div id="chCot"></div>
+        <div class="source-note">Báo cáo Cam kết của các nhà giao dịch, bản phân tách futures-only, hợp đồng <code>WTI-PHYSICAL</code> trên NYMEX (mã CFTC 067651). Lấy Managed Money Long trừ Short; ngày vị thế thứ Ba, thường công bố thứ Sáu.</div>
+        <div class="srcrow"><a href="https://www.cftc.gov/dea/futures/petroleum_sf.htm" target="_blank" rel="noopener">CFTC · báo cáo phân tách nhóm dầu khí, tuần mới nhất</a><a href="https://www.cftc.gov/files/dea/history/fut_disagg_txt_2026.zip" target="_blank" rel="noopener">CFTC · dữ liệu lịch sử 2026 (.zip)</a><a href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm" target="_blank" rel="noopener">CFTC · trang gốc bộ báo cáo</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu (86 tuần)</summary><div class="tablewrap"><table id="tbl-cot"></table></div></details>
+      </div>
+      <div class="card" style="border-left:4px solid var(--accent)" data-block-id="dau-khi-14" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Đọc chế độ thị trường · Phân tích AI ngày 18/12/2026 (snapshot, số liệu tới 16/12/2026)</h3>
+        <div class="source-note">Các số và nhận định trong bảng dưới là bản phân tích lưu tại ngày ghi trên tiêu đề; đọc tín hiệu từ dữ liệu mới dưới từng chart để đánh giá hiện tại.</div>
+        <div class="tablewrap"><table class="compare-table">
+          <thead><tr><th>Cổng</th><th>Trước (28/10)</th><th>Sau (18/12)</th><th>Nói lên điều gì</th></tr></thead>
+          <tbody>
+            <tr><td><b>Tồn kho</b></td><td class="before">Dầu thô Mỹ 412,5 triệu thùng (16/10); distillate 104,3</td><td class="after">Dầu thô <b>422,5</b> (11/12); distillate <b>113,3</b>, hồi từ đáy 99,3 (30/10) — thấp nhất chuỗi từ 2020</td><td>Lớp sản phẩm <b>đã bớt cạn</b>; dầu thô dồi dào hơn</td></tr>
+            <tr><td><b>Dư địa công suất</b></td><td class="before">0,02 triệu thùng/ngày (T9/2026)</td><td class="after"><b>0,02</b> (T11/2026); gián đoạn ngoài kế hoạch OPEC 5,50</td><td>Vẫn <b>không có bộ giảm xóc</b> — cú sốc mới đi thẳng vào giá</td></tr>
+            <tr><td><b>Cấu trúc đường cong</b></td><td class="before">WTI T12/2026 99,90 so với T12/2027 81,06, chênh 18,84 (27/10)</td><td class="after">WTI T1/2027 78,34 so với T12/2027 70,24, chênh <b>8,10 USD/thùng</b> (đóng cửa 16/12, chưa phải giá thanh toán)</td><td>Backwardation còn nhưng <b>thoải hơn một nửa</b> — thị trường bớt định giá thiếu hụt tức thời</td></tr>
+            <tr><td><b>Vị thế đầu cơ</b></td><td class="before">+36,2 nghìn hợp đồng ròng (20/10)</td><td class="after"><b>−5,9 nghìn</b> (08/12), lần đầu âm kể từ 02/12/2025; dải hai năm −38,2 đến 253,9</td><td>Quỹ <b>nghiêng bán</b>: không còn dòng tiền đỡ giá; nếu có cú sốc cung, mua bù vị thế bán có thể khuếch đại nhịp tăng</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:10px 0 0">Bốn cổng gộp lại: luận điểm 28/10 — <b>"hệ thống hết đệm nhưng thị trường tin gián đoạn sẽ được gỡ"</b> — đã diễn ra theo vế sau: giá, đường cong và vị thế đầu cơ cùng hạ nhiệt. Phần còn lại của rủi ro là vế đầu: dư địa công suất vẫn <b>0,02 triệu thùng/ngày</b>, nên chế độ hiện tại là <b>bình thường hóa nhưng mong manh</b>, không phải dư thừa.</p>
+        <div class="source-note">Dùng WTI làm đại diện; chưa có đường cong và vị thế đầu cơ của Brent (ICE). Nguồn: EIA WPSR, EIA STEO tháng 12/2026, CFTC COT, Yahoo Finance (đường cong WTI).</div>
+      </div>
+    </div>
+
+    <h3 class="subhead">Tầng 2 — Cân bằng Việt Nam</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="dau-khi-15" data-update-kind="document" data-cadence="irregular" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng khai thác dầu thô và khí tự nhiên — 2020–2026 YTD</div>
+        <div class="chart-sub">dầu thô: triệu tấn · khí: tỷ m³ · 2026 = 9 tháng (NSO)</div>
+        <div id="chVnUpstream"></div>
+        <div class="legend">
+          <span class="li"><span class="dot" style="background:var(--s2)"></span>Khai thác dầu thô (triệu tấn)</span>
+          <span class="li"><span class="dot" style="background:var(--s1)"></span>Khai thác khí tự nhiên (tỷ m³)</span>
+        </div>
+        <div class="source-note"><b>Nguồn công khai:</b> <a href="https://www.nso.gov.vn/bai-top/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/" target="_blank" rel="noopener">Cục Thống kê · báo cáo KT-XH Quý III và 9 tháng 2026</a> (biểu 10: dầu mỏ thô khai thác 6.663,6 nghìn tấn, khí 4.862,5 triệu m³; công bố 10/2026, kiểm tra 06/10/2026); <a href="https://petrovietnam.petrotimes.vn/giu-vung-nen-tang-nang-luong-tao-da-tang-truong-743208.html" target="_blank" rel="noopener">Petrovietnam · 6T/2026</a> công bố dầu thô 5,5 triệu tấn và khí 3,19 tỷ m³; <a href="https://petrovietnam.petrotimes.vn/thuong-mai-dau-tho-mat-xich-quan-trong-trong-chuoi-gia-tri-petrovietnam-736864.html" target="_blank" rel="noopener">Petrovietnam · 2025</a> công bố dầu thô tăng 0,8%.</div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-vnup"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dau-khi-16" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng khí vào bờ và LNG nhập khẩu — 2021–2026</div>
+        <div class="chart-sub">triệu m³ · 2026 = kế hoạch</div>
+        <div id="chGasVol"></div>
+        <div class="legend">
+          <span class="li"><span class="dot" style="background:var(--s1)"></span>Khí ẩm nội địa</span>
+          <span class="li"><span class="dot" style="background:var(--s3)"></span>LNG nhập khẩu</span>
+        </div>
+        <div class="conf-note">Cột 2026 vẽ mờ vì là kế hoạch, không phải kết quả thực hiện.</div>
+        <div class="source-note"><b>Nguồn công khai:</b> <a href="https://www.pvgas.com.vn/" target="_blank" rel="noopener">PV GAS</a> công bố sản lượng và tài liệu đại hội cổ đông; <a href="https://finance.vietstock.vn/GAS/tai-chinh.htm" target="_blank" rel="noopener">Vietstock · BCTC GAS</a> dùng để đối chiếu tài chính. Ước tính cả năm 2026 (PV GAS 09/12/2026, qua <a href="https://tienphong.vn/chu-dong-cac-giai-phap-cung-ung-lng-phat-dien-tang-cao-nam-2027-post1901658.tpo" target="_blank" rel="noopener">Tiền Phong 09/12/2026</a>): khí nội địa cấp cho điện <b>4,02 tỷ Sm³</b> (106% kế hoạch), LNG tái hóa cấp cho điện khoảng <b>1,48 tỷ Sm³</b> (126% kế hoạch); chỉ là phần cấp cho điện, khác phạm vi hai cột trên chart nên không vẽ vào cột 2026. Chưa có số thực hiện 2026 về khí ẩm vào bờ và LNG nhập khẩu (pvgas.com.vn trả 403, kiểm 18/12/2026).</div>
+        <div class="srcrow"><a href="https://www.pvgas.com.vn/" target="_blank" rel="noopener">PV GAS · trang công bố thông tin</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-gasvol"></table></div></details>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dau-khi-17" data-update-kind="document" data-cadence="irregular" data-refresh-status="snapshot">
+        <div class="chart-title">Vị trí của PV GAS trong nền kinh tế — số liệu công bố</div>
+        <div class="chart-sub">%</div>
+        <div id="chGasCustomer"></div>
+        <div class="source-note">Thị phần khí khô và LPG bán buôn theo bài về ngành công nghiệp khí trên Tạp chí Năng lượng Việt Nam. Tỷ trọng đóng góp sản lượng điện quốc gia (6,3%) và sản lượng đạm cả nước (70%) theo công bố tại đại hội cổ đông thường niên 2026 của PV GAS. Bổ sung: 7 tháng đầu 2026 PV GAS cấp 325 triệu Sm³ khí cho sản xuất đạm khu vực Đông Nam Bộ, kế hoạch cả năm 590 triệu Sm³.</div>
+        <div class="srcrow"><a href="https://nangluongvietnam.vn/dai-hoi-dong-co-dong-thuong-nien-cua-pv-gas-nam-2026-36090.html" target="_blank" rel="noopener">PV GAS · đại hội cổ đông 2026</a><a href="https://nangluongvietnam.vn/pv-gas-doanh-nghiep-chu-luc-dan-dat-nganh-cong-nghiep-khi-viet-nam-29437.html" target="_blank" rel="noopener">Năng lượng Việt Nam · thị phần PV GAS</a><a href="https://petrovietnam.petrotimes.vn/petrovietnam-chu-dong-nguon-khi-cho-dien-dam-khu-vuc-dong-nam-bo-745039.html" target="_blank" rel="noopener">Petrovietnam · cấp khí cho điện và đạm</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-gascust"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dau-khi-18" data-update-kind="document" data-cadence="irregular" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Cân đối xăng dầu: hai nhà máy đáp ứng khoảng 70% nhu cầu</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Nhà máy</th><th>Công suất thiết kế</th><th>Ghi chú vận hành 2026</th></tr></thead>
+          <tbody>
+            <tr><td><b>Dung Quất</b> (BSR)</td><td>~6,5 triệu tấn dầu thô/năm</td><td>Năm 2026 vận hành ở mức <b>123%</b> công suất thiết kế (Petrovietnam, 16/12/2026); nguồn dầu thô cơ bản không bị ảnh hưởng trực tiếp bởi gián đoạn Trung Đông</td></tr>
+            <tr><td><b>Nghi Sơn</b> (chưa niêm yết)</td><td>~10 triệu tấn dầu thô/năm</td><td><b>Phụ thuộc nguồn dầu Kuwait</b> — điểm chịu rủi ro trực tiếp nhất của cả hệ thống khi eo Hormuz gián đoạn; năm 2026 vẫn chạy <b>125%</b> công suất thiết kế nhờ Petrovietnam mua dầu thô bù (khoảng <b>63.000 tỷ đồng</b> doanh thu cung cấp dầu thô)</td></tr>
+          </tbody>
+        </table></div>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:10px 0 0">Tổng công suất khoảng <b>16,5 triệu tấn/năm</b>, đáp ứng khoảng <b>70%</b> nhu cầu tiêu thụ trong nước; khoảng <b>30%</b> còn lại phải nhập khẩu. Trong khi đó sản lượng dầu thô nội địa giai đoạn 2026–2030 được dự báo chỉ còn <b>5,8–8 triệu tấn/năm</b>, thấp hơn mức bình quân 8,6 triệu tấn của 5 năm gần nhất — nghĩa là ngay cả phần nguyên liệu đầu vào cũng ngày càng phụ thuộc nhập khẩu.</p>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:8px 0 0"><b>16/10/2026</b> · Bộ Chính trị đồng ý cơ chế ưu đãi cao nhất cho Trung tâm lọc hóa dầu và năng lượng quốc gia tại KKT Dung Quất; dự thảo Nghị quyết Quốc hội (16 điều) đặt mục tiêu 2030 đáp ứng <b>tối thiểu 30%</b> nhu cầu xăng dầu cả nước, dự trữ dầu thô 20 ngày sản xuất, xăng dầu 20 ngày tiêu thụ. <b>05/11/2026</b> Quốc hội bổ sung nội dung này vào chương trình kỳ họp thứ 2 (444/444 đại biểu tán thành) (<a href="https://petrotimes.vn/quoc-hoi-se-xem-xet-co-che-chinh-sach-phat-trien-trung-tam-loc-hoa-dau-va-nang-luong-quoc-gia-tai-kkt-dung-quat-747564.html" target="_blank" rel="noopener">Petrotimes 05/11/2026</a>; <a href="https://petrotimes.vn/bo-chinh-tri-dong-y-co-che-uu-dai-cao-nhat-cho-phat-trien-trung-tam-loc-hoa-dau-va-nang-luong-quoc-gia-tai-kkt-dung-quat-746857.html" target="_blank" rel="noopener">Petrotimes 16/10/2026</a>). <b>21/11/2026</b> · Quốc hội thông qua <mark class="key-phrase">Nghị quyết 64/2026/QH16</mark> về Kỳ họp thứ 2: KKT Dung Quất được áp dụng cơ chế, chính sách đang dành cho khu thương mại tự do Hải Phòng, Đà Nẵng và ưu đãi cao nhất theo Luật Phát triển đô thị, <b>hiệu lực 01/01/2027</b>; Chính phủ được giao quyết định cơ chế cụ thể (nằm trong nghị quyết chung của kỳ họp, không phải nghị quyết riêng) (<a href="https://luatnguyen.vn/van-ban-moi/nghi-quyet-64-2026-qh16-ve-ky-hop-thu-2-quoc-hoi-khoa-xvi-4860.html" target="_blank" rel="noopener">Văn bản NQ 64/2026/QH16</a>; <a href="https://baochinhphu.vn/dung-quat-truoc-van-hoi-moi-102261215113650052.htm" target="_blank" rel="noopener">Báo Chính phủ 15/12/2026</a>; kiểm tra 18/12/2026).</p>
+        <div class="source-note">Các con số công suất và tỷ lệ đáp ứng là số tròn được dẫn lại từ báo chí trong nước, chưa phải số liệu vận hành theo tháng.</div>
+        <div class="srcrow"><a href="https://vietnambiz.vn/vi-sao-viet-nam-van-phai-nhap-khau-xang-dau-du-da-co-hai-nha-may-loc-dau-lon-2026391598846.htm" target="_blank" rel="noopener">VietnamBiz · vì sao vẫn phải nhập khẩu xăng dầu</a><a href="https://tuoitre.vn/bo-cong-thuong-thong-tin-moi-nhat-ve-nguon-cung-xang-dau-chi-dao-dau-moi-tim-nguon-nhap-khau-20260309113839283.htm" target="_blank" rel="noopener">Tuổi Trẻ · Bộ Công Thương về nguồn cung xăng dầu</a><a href="https://dantri.com.vn/kinh-doanh/petrovietnam-ung-pho-bien-dong-gia-dau-doanh-thu-vuot-1-trieu-ty-dong-20261216134040383.htm" target="_blank" rel="noopener">Dân trí 16/12/2026 · công suất Dung Quất, Nghi Sơn năm 2026</a></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px" data-block-id="dau-khi-19" data-update-kind="document" data-cadence="irregular" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Chuỗi dự án khí — nguồn cung tương lai và thời điểm dòng khí đầu tiên</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Dự án</th><th>Lô / bể</th><th>Trữ lượng khí (tỷ m³)</th><th>Sản lượng/năm (tỷ m³)</th><th>Dòng khí đầu tiên</th><th>Mức đầu tư (triệu USD)</th></tr></thead>
+        <tbody>
+          <tr><td><b>Lô B</b></td><td>48/95 &amp; 52/97 (Malay – Thổ Chu)</td><td>107</td><td>5,06</td><td>Mục tiêu quý 3/2027 (Báo Đấu thầu 24/11/2026: hướng tới cuối tháng 8/2027; chưa có mốc mới trong tháng 12, kiểm 18/12/2026)</td><td>12.000</td></tr>
+          <tr><td><b>Sư Tử Trắng</b> giai đoạn 2B</td><td>15-1 (Cửu Long)</td><td>17,05</td><td>1,29</td><td>29/06/2026 (dòng khí sớm)</td><td>1.300</td></tr>
+          <tr><td><b>Thiên Nga – Hải Âu</b></td><td>12/11 (Nam Côn Sơn)</td><td>7,43</td><td>0,62</td><td>Kế hoạch quý 4/2026; giàn BK-TNHA, CPP Rồng Đôi, ống 16 inch đã có vùng an toàn hàng hải (02/12/2026), chưa có tin dòng khí đầu tiên (kiểm 18/12/2026)</td><td>348</td></tr>
+          <tr><td><b>Lạc Đà Vàng</b> GĐ 1A</td><td>15/1-05 (Cửu Long)</td><td>—</td><td>—</td><td><b>27/09/2026</b> dòng dầu đầu tiên (mỏ dầu; đỉnh ròng Murphy 10–15 nghìn thùng quy đổi/ngày 2028–2029)</td><td>693</td></tr>
+          <tr><td><b>Khánh Mỹ – Đầm Dơi</b></td><td>46/13 (Malay – Thổ Chu)</td><td>4,03</td><td>0,20</td><td>Quý 4/2027</td><td>—</td></tr>
+          <tr><td><b>Nam Du – U Minh</b></td><td>46/07 &amp; 51 (Malay – Thổ Chu)</td><td>4,44</td><td>0,70</td><td>Cuối 2028</td><td>750</td></tr>
+          <tr><td><b>Cá Voi Xanh</b></td><td>117–119 (Sông Hồng)</td><td>150</td><td>8,00</td><td>Quý IV/2030; Petronas thay ExxonMobil điều hành từ 30/11/2026</td><td>4.600</td></tr>
+          <tr><td><b>Kèn Bầu</b></td><td>114 (Sông Hồng)</td><td>225 (giá trị giữa dải ước tính)</td><td>—</td><td>Chưa có kế hoạch phát triển mỏ</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+      <div class="source-note"><b>Nguồn công khai:</b> <a href="https://petrovietnam.petrotimes.vn/" target="_blank" rel="noopener">Petrovietnam</a>, công bố của từng chủ đầu tư và báo cáo thường niên/ĐHĐCĐ của doanh nghiệp liên quan. Các mốc thời gian là kế hoạch tại thời điểm cập nhật gần nhất. Cập nhật 18/12/2026: <a href="https://www.sec.gov/Archives/edgar/data/0000717423/000162828026065580/mur-20261012xexhibit991.htm" target="_blank" rel="noopener">Murphy Oil 12/10/2026 · Lạc Đà Vàng</a> · <a href="https://baoxaydung.vn/thiet-lap-vung-an-toan-hang-hai-quanh-cac-cong-trinh-dau-khi-mo-thien-nga-hai-au-192261202160458531.htm" target="_blank" rel="noopener">Báo Xây dựng 02/12/2026 · Thiên Nga – Hải Âu</a> · <a href="https://cafef.vn/mo-dau-khi-khong-lo-cua-viet-nam-du-kien-mang-ve-hon-520000-ty-tap-doan-200-ty-usd-cua-malaysia-chinh-thuc-thay-cong-ty-my-dieu-hanh-188261201110421143.chn" target="_blank" rel="noopener">CafeF 01/12/2026 · Cá Voi Xanh</a> · <a href="https://baodauthau.vn/sieu-du-an-lo-b-o-mon-tang-toc-yeu-cau-cac-hang-muc-trong-diem-bam-sat-tien-do-post213533.html" target="_blank" rel="noopener">Báo Đấu thầu 24/11/2026 · Lô B</a>.</div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>trữ lượng, capex và sản lượng/năm của từng dự án thường nằm rải rác trong PDF/bài công bố, không có API công khai ổn định. Giữ bảng này vì rất quan trọng cho outlook khí, nhưng pipeline tự động cần bước bóc tách tài liệu hoặc vendor dữ liệu dự án.</div></details>
+    </div>
+  </section>
+  </div>
+
+  <div class="majorpane" data-tab="mt3" id="pane-mt3">
+  <section class="section">
+    <div class="sectionhead"><div><h2>3. Giá – Chi phí – Margin</h2><p>Với ngành dầu khí, thứ tự đọc phải đảo so với thông thường: <b>crack spread trước, giá bán sau</b>. Nhà máy lọc dầu không bán dầu thô — họ bán chênh lệch giữa giá sản phẩm và giá dầu thô. Chênh lệch đó mới là biến quyết định biên lợi nhuận, không phải mức giá dầu.</p></div></div>
+
+    <div class="grid two crack-comparison">
+    <div class="card" data-block-id="dau-khi-20" data-transform="derived" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Crack spread — 24 tháng gần nhất</div>
+      <div class="chart-sub">USD/thùng, bình quân tháng · giá USGC trừ Brent</div>
+      <div id="chCrack"></div>
+      <div class="legend">
+        <span class="li"><span class="dot" style="background:var(--s2)"></span>Crack diesel (ULSD)</span>
+        <span class="li"><span class="dot" style="background:var(--s4)"></span>Crack xăng (USGC conventional)</span>
+        <span class="li"><span class="dot" style="background:var(--s1)"></span>Crack tổng hợp 3-2-1</span>
+      </div>
+      <div class="source-note">Crack sản phẩm = giá sản phẩm (USD/gallon × 42) − Brent; 3-2-1 = (2 xăng + 1 diesel) / 3 − Brent (EIA Brent, USGC xăng, USGC ULSD).</div>
+      <div class="srcrow"><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=RBRTE&amp;f=D" target="_blank" rel="noopener">EIA · Brent spot</a><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=EER_EPMRU_PF4_RGC_DPG&amp;f=D" target="_blank" rel="noopener">EIA · xăng Bờ Vịnh</a><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=EER_EPD2DXL0_PF4_RGC_DPG&amp;f=D" target="_blank" rel="noopener">EIA · diesel ULSD Bờ Vịnh</a></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu (24 tháng)</summary><div class="tablewrap"><table id="tbl-crack"></table></div></details>
+    </div>
+    <div class="card" data-block-id="dau-khi-singapore-crack" data-transform="derived" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
+      <div class="chart-title">Singapore crack spread so Dubai — BSR proxy</div>
+      <div class="chart-sub">USD/thùng, bình quân tháng từ giá cùng ngày · 24 tháng</div>
+      <div id="chSingaporeCrack"></div>
+      <div class="legend">
+        <span class="li"><span class="dot" style="background:var(--s2)"></span>Gasoil 0,001% – Dubai</span>
+        <span class="li"><span class="dot" style="background:var(--s4)"></span>Gasoline RON 92 – Dubai</span>
+      </div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Chỉ báo khu vực cho BSR, không phải biên thực tế: chưa trừ chi phí vận hành, vận chuyển hay tính cơ cấu dầu thô và sản phẩm của nhà máy. Giá KNOC là ước tính thị trường Singapore; tháng hiện tại chưa đủ kỳ.</div></details>
+      <div class="srcrow"><a href="https://www.opinet.co.kr/glopopdSelect.do" target="_blank" rel="noopener">KNOC Opinet · giá sản phẩm Singapore</a><a href="https://www.opinet.co.kr/gloptotSelect.do" target="_blank" rel="noopener">KNOC Opinet · Dubai spot</a></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu (24 tháng)</summary><div class="tablewrap"><table id="tbl-singapore-crack"></table></div></details>
+    </div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dau-khi-21" data-transform="derived" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá sản phẩm quốc tế proxy — 24 tháng</div>
+        <div class="chart-sub">USD/thùng, bình quân tháng · EIA USGC</div>
+        <div id="chMoit"></div>
+        <div class="source-note">Nguồn: EIA Brent spot, USGC gasoline, USGC ULSD; không phải giá thành phẩm trong công thức điều hành của Bộ Công Thương.</div>
+        <div class="srcrow"><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=RBRTE&amp;f=D" target="_blank" rel="noopener">EIA · Brent spot</a><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=EER_EPMRU_PF4_RGC_DPG&amp;f=D" target="_blank" rel="noopener">EIA · xăng USGC</a><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=EER_EPD2DXL0_PF4_RGC_DPG&amp;f=D" target="_blank" rel="noopener">EIA · diesel ULSD USGC</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-moit"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dau-khi-22" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
+        <div class="chart-title">Giá bán lẻ trong nước — 10 kỳ điều hành gần nhất</div>
+        <div class="chart-sub">đồng/lít, Vùng 1 · theo kỳ công bố Petrolimex</div>
+        <div id="chRetailFuelMini"></div>
+        <div class="legend">
+          <span class="li"><span class="dot" style="background:var(--s4)"></span>E5 RON 92-II</span>
+          <span class="li"><span class="dot" style="background:var(--s3)"></span>E10 RON 95-III</span>
+          <span class="li"><span class="dot" style="background:var(--s2)"></span>DO 0,05S-II</span>
+        </div>
+        <div class="srcrow"><a href="https://home.petrolimex.com.vn/ndi/thong-cao-bao-chi.html" target="_blank" rel="noopener">Petrolimex · thông cáo giá từng kỳ</a><a href="https://moit.gov.vn/van-ban-phap-luat/van-ban-phap-quy/thong-bao-dieu-hanh-gia-ban-xang-dau.html" target="_blank" rel="noopener">Bộ Công Thương · văn bản điều hành</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-retailmini"></table></div></details>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dau-khi-23" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Brent — 24 tháng gần nhất</div>
+        <div class="chart-sub">USD/thùng, bình quân tháng · EIA Europe Brent Spot FOB</div>
+        <div id="chBrent24"></div>
+        <div class="conf-note">Điểm tháng hiện tại là bình quân các phiên đã công bố, không phải bình quân tháng đầy đủ.</div>
+        <div class="srcrow"><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=RBRTE&amp;f=D" target="_blank" rel="noopener">EIA · Brent spot theo ngày</a><a href="https://fred.stlouisfed.org/series/DCOILBRENTEU" target="_blank" rel="noopener">FRED · DCOILBRENTEU</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu (24 tháng)</summary><div class="tablewrap"><table id="tbl-brent24"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dau-khi-24" data-transform="derived" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Brent — bình quân năm, 2010–2026</div>
+        <div class="chart-sub">USD/thùng, bình quân năm</div>
+        <div id="chBrentYear"></div>
+        <div class="conf-note">Năm hiện tại là bình quân phần năm đã có dữ liệu (YTD), không so sánh trực tiếp với các năm đủ 12 tháng.</div>
+        <div class="srcrow"><a href="https://fred.stlouisfed.org/series/DCOILBRENTEU" target="_blank" rel="noopener">FRED · DCOILBRENTEU</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-brentyear"></table></div></details>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dau-khi-25" data-transform="derived" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Brent so với WTI — 24 tháng</div>
+        <div class="chart-sub">USD/thùng, bình quân tháng</div>
+        <div id="chBrentWti"></div>
+        <div class="legend">
+          <span class="li"><span class="dot" style="background:var(--s1)"></span>Brent</span>
+          <span class="li"><span class="dot" style="background:var(--s2)"></span>WTI</span>
+        </div>
+        <div class="srcrow"><a href="https://fred.stlouisfed.org/series/DCOILBRENTEU" target="_blank" rel="noopener">FRED · Brent</a><a href="https://fred.stlouisfed.org/series/DCOILWTICO" target="_blank" rel="noopener">FRED · WTI</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-bw"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dau-khi-26" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Vì sao biên của khâu phân phối không đi theo giá thế giới</h3>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:0 0 10px">Giá bán lẻ trong nước được điều hành theo chu kỳ, có công cụ bình ổn. Hệ quả là khi giá thế giới biến động nhanh, <b>giá vốn nhập khẩu đi trước giá bán lẻ được phép áp dụng</b>. Độ lệch pha đó tạo ra lãi hoặc lỗ tạm thời cho doanh nghiệp phân phối — hoàn toàn độc lập với năng lực vận hành của họ.</p>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:0 0 10px">Vì vậy doanh nghiệp phân phối là <b>cổ phiếu của xu hướng giá, không phải của mức giá</b>: giá dầu tăng đều đặn trong quý thì có lợi (hàng tồn kho mua rẻ bán đắt), còn giá dầu ở mức cao nhưng đang giảm thì bất lợi. Đây là chỗ nhiều báo cáo đọc ngược.</p>
+        <p class="note" style="margin:0">Bằng chứng bằng số cho luận điểm này nằm ở tab <b>6. Key players</b>, phần theo dõi tồn kho theo quý của PLX — nơi doanh nghiệp lỗ ngay trong quý giá dầu tăng mạnh nhất.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="majorpane" data-tab="mt4" id="pane-mt4">
+  <section class="section">
+    <div class="sectionhead"><div><h2>4. Policy / Trade / Tax</h2><p>Hai lớp chính sách có độ dài tác động rất khác nhau: cơ chế điều hành giá tác động ngay trong quý, còn khung pháp lý thượng nguồn tác động qua nhiều năm. Không nên trộn hai lớp này vào cùng một luận điểm.</p></div></div>
+
+    <div class="card" data-block-id="dau-khi-27" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Cơ chế điều hành giá xăng dầu — tác động trong quý</h3>
+      <div class="viz-grid">
+        <div class="viz-block">
+          <div class="chart-title">Giá bán lẻ cuối năm / hiện tại — 2016–2026</div>
+          <div class="chart-sub">đồng/lít, Vùng 1 · mốc cuối năm hoặc mốc mới nhất trong năm</div>
+          <div id="chRetailYear"></div>
+        </div>
+        <div class="viz-block">
+          <div class="chart-title">10 kỳ điều hành gần nhất — cập nhật nhanh</div>
+          <div class="chart-sub">đồng/lít, Vùng 1 · 10 kỳ gần nhất</div>
+          <div id="chRetailFuel"></div>
+        </div>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Cấu phần</th><th>Cách vận hành</th><th>Ảnh hưởng tới doanh nghiệp</th></tr></thead>
+        <tbody>
+          <tr><td><b>Chu kỳ điều hành</b></td><td>Liên Bộ Công Thương – Tài chính công bố giá trần bán lẻ theo kỳ, dựa trên bình quân giá thành phẩm thế giới giữa hai kỳ</td><td>Tạo độ trễ giữa giá vốn nhập và giá bán được phép áp dụng — nguồn gốc của lãi/lỗ hàng tồn kho</td></tr>
+          <tr><td><b>Quỹ bình ổn giá</b></td><td>Quỹ tạm ứng từ ngân sách (TT 19/2026, sửa bởi TT 67/2026; phương án trích/chi QĐ 2958/QĐ-BCT 06/11/2026). Kỳ <b>17/12/2026</b> (QĐ 3415/QĐ-BCT): trích <mark class="key-phrase">diesel 200 đ/lít</mark>, xăng 0, chi 0; kỳ 10/12 (QĐ 3301/QĐ-BCT): trích/chi 0; kỳ 03/12 (QĐ 3228/QĐ-BCT): trích xăng 600 đ/lít</td><td>Trích lập hoặc chi quỹ làm thay đổi phần giá được chuyển vào giá bán; kỳ 17/12 giá trần E5 RON92 <b>17.342</b>, E10 RON95 <b>18.044</b>, diesel <b>22.188</b> đ/lít</td></tr>
+          <tr><td><b>Nghị định kinh doanh xăng dầu</b> (thay NĐ 83/2014)</td><td>Dự thảo (16 lần lấy ý kiến): hai khâu tạo nguồn – phân phối, tinh gọn trung gian; <mark class="key-phrase">chấm dứt trích/chi Quỹ bình ổn khi nghị định có hiệu lực</mark>. 15/12/2026 Phó Thủ tướng Thường trực yêu cầu trình ban hành trong tháng 12; đến 18/12 chưa ban hành</td><td>Doanh nghiệp đầu mối (PLX, OIL) phải quyết toán các khoản Quỹ tồn đọng; khâu trung gian giữa các thương nhân phân phối bị cắt giảm theo lộ trình</td></tr>
+          <tr><td><b>Ưu đãi thuế xăng dầu</b></td><td>Thuế BVMT 0 đ/lít, không nộp GTGT, thuế nhập khẩu ưu đãi hết hạn <b>31/12/2026</b> (NQ 43/2026/NQ-CP); thuế TTĐB xăng 0% tới 31/03/2027 (NQ 45/2026/NQ-CP). Từ 01/01/2027 thuế BVMT thực hiện theo Biểu thuế NQ 579/2018/UBTVQH14 (NQ 109/2025/UBTVQH15): xăng 4.000 đ/lít, diesel 2.000 đ/lít. Đến 18/12/2026 chưa thấy văn bản gia hạn (danh mục văn bản Chính phủ tới 16/12 không có)</td><td>Không gia hạn thì giá bán lẻ từ kỳ đầu 2027 phải cộng lại thuế BVMT và GTGT</td></tr>
+          <tr><td><b>Giá thành phẩm tham chiếu</b></td><td>Văn bản Bộ Công Thương có PDF từng kỳ; HTML chỉ expose metadata nên pipeline cần OCR/PDF parser</td><td>Đây là đầu vào sát nhất cho PLX/nhà phân phối, nhưng chưa có API public sạch</td></tr>
+          <tr><td><b>Hao hụt xăng dầu</b></td><td>Thông tư 68/2026/TT-BCT (30/10/2026) quy định tỷ lệ hao hụt tối đa, <mark class="key-phrase">hiệu lực 01/01/2027</mark>, thay Thông tư 43/2015/TT-BCT</td><td>Khung hao hụt mới áp cho nhập khẩu, pha chế, phân phối, bảo quản, vận chuyển; mức tỷ lệ cụ thể chưa đọc trong bài tổng hợp</td></tr>
+        </tbody>
+      </table></div>
+      <div class="source-note">Mốc cuối năm từ CostFlow/Petrolimex; điểm 2026 và chart 10 kỳ lấy từ thông cáo Petrolimex. Điểm 2026 là một mốc giá, không phải bình quân năm.</div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>giá thành phẩm thế giới trong công thức điều hành nằm trong PDF Bộ Công Thương từng kỳ; file PDF tải được nhưng không extract text sạch bằng <code>pdftotext</code>. Pipeline tự động cần OCR/PDF parser hoặc nguồn vendor.</div></details>
+      <div class="srcrow"><a href="https://costflow.vn/du-lieu/gia-xang-dau-lap-du-toan" target="_blank" rel="noopener">CostFlow · mốc cuối năm 2016–2025</a><a href="https://home.petrolimex.com.vn/ndi/thong-cao-bao-chi.html" target="_blank" rel="noopener">Petrolimex · giá theo kỳ 2026</a><a href="https://moit.gov.vn/van-ban-phap-luat/van-ban-phap-quy/thong-bao-dieu-hanh-gia-ban-xang-dau.html" target="_blank" rel="noopener">Bộ Công Thương · văn bản điều hành</a><a href="https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-thong-tu-quy-dinh-ty-le-hao-hut-xang-dau-trong-hoat-dong-kinh-doanh-xang-dau.html" target="_blank" rel="noopener">Bộ Công Thương · TT 68/2026/TT-BCT (30/10/2026, kiểm tra 16/11/2026)</a><a href="https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html" target="_blank" rel="noopener">Bộ Công Thương · điều hành giá 17/12/2026 (QĐ 3415/QĐ-BCT)</a><a href="https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html" target="_blank" rel="noopener">Bộ Công Thương · điều hành giá 10/12/2026 (QĐ 3301/QĐ-BCT)</a><a href="https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-quyet-dinh-ve-ap-dung-bien-phap-su-dung-quy-binh-on-gia-xang-dau.html" target="_blank" rel="noopener">Bộ Công Thương · QĐ 3228/QĐ-BCT (đăng 17/12/2026)</a><a href="https://dantri.com.vn/kinh-doanh/chinh-phu-xem-xet-ban-hanh-nghi-dinh-ve-kinh-doanh-xang-dau-trong-thang-12-20261215221514548.htm" target="_blank" rel="noopener">Dân trí 15/12/2026 · nghị định kinh doanh xăng dầu (kiểm tra 18/12/2026)</a><a href="https://lsvn.vn/nghi-quyet-ve-muc-thue-bao-ve-moi-truong-doi-voi-xang-dau-mo-nhon-a165700.html" target="_blank" rel="noopener">LSVN · NQ 109/2025/UBTVQH15 (thuế BVMT 2026, từ 2027)</a><a href="https://vnexpress.net/thue-moi-truong-voi-xang-dau-tiep-tuc-giam-het-2026-4952559.html" target="_blank" rel="noopener">VnExpress 17/10/2025 · mức thuế BVMT từ 2027</a><a href="https://vanban.chinhphu.vn/he-thong-van-ban?mode=1&amp;classid=1&amp;typeid=3" target="_blank" rel="noopener">Chính phủ · danh mục văn bản (kiểm tra 18/12/2026)</a></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu theo năm</summary><div class="tablewrap"><table id="tbl-retailyear"></table></div></details>
+      <details class="dtable"><summary>Xem bảng dữ liệu 10 kỳ gần nhất</summary><div class="tablewrap"><table id="tbl-retailfuel"></table></div></details>
+    </div>
+
+    <div class="card" style="margin-top:14px" data-block-id="dau-khi-28" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Luật Dầu khí 2026 — tác động ở đầu nguồn chu kỳ đầu tư</h3>
+      <a class="law-cta" href="https://thanhnhan-04.github.io/Luat-Dau-Khi-2026/" target="_blank" rel="noopener">
+        <div class="eyebrow">Dashboard chuyên đề cần đọc kèm</div>
+        <div class="title">Luật Dầu khí 2026</div>
+        <div class="desc">Trang này chỉ tóm tắt kênh truyền dẫn tới ngành; phần điều khoản, timeline và tác động pháp lý chi tiết nằm ở dashboard luật riêng.</div>
+      </a>
+      <p class="policy-lead">Luật không tạo doanh thu trực tiếp. Chuỗi truyền dẫn: hiệu quả dự án tốt hơn → nhiều quyết định đầu tư hơn → hợp đồng dịch vụ → sản lượng &amp; dòng tiền. <mark class="key-phrase">Dịch vụ (PVD, PVS) hưởng lợi trước</mark>, sản lượng và hạ tầng (GAS) hưởng lợi sau.</p>
+      <div class="tablewrap compare-table"><table>
+        <thead><tr><th>Nội dung</th><th>Trước Luật 2026</th><th>Từ 01/03/2027</th><th>Ý nghĩa với doanh nghiệp</th></tr></thead>
+        <tbody>
+          <tr><td>Thẩm quyền phê duyệt</td><td class="before">Nhiều nội dung chuyên môn, chọn nhà thầu, quản lý hợp đồng phải trình cấp trên</td><td class="after">Petrovietnam được giao thêm thẩm quyền</td><td><mark class="key-phrase">Rút ngắn thời gian phê duyệt</mark> → giảm chi phí vốn và rủi ro trượt giá thiết bị, kể cả khi giá dầu không đổi</td></tr>
+          <tr><td>Thu hồi chi phí · mỏ cận biên, gia tăng thu hồi dầu</td><td class="before">Trần thu hồi chi phí theo mức đang áp dụng</td><td class="after">Được đề xuất nâng trần thêm tối đa 10%</td><td>Thu hồi chi phí là phần doanh thu nhà thầu giữ để bù chi phí trước khi chia lợi nhuận → <mark class="key-phrase">dòng tiền về sớm hơn</mark></td></tr>
+          <tr><td>Thời hạn hợp đồng &amp; diện tích</td><td class="before">Hết hạn thăm dò / hợp đồng có thể mất diện tích dù đã có phát hiện khí</td><td class="after">Gia hạn hợp đồng, gia hạn thăm dò, giữ lại diện tích có phát hiện khí</td><td><mark class="key-phrase">Không mất cơ hội thương mại hóa</mark> trong lúc chờ đường ống và hộ tiêu thụ</td></tr>
+          <tr><td>Phạm vi luật</td><td class="before">Dầu khí truyền thống</td><td class="after">Thêm năng lượng ngoài khơi và thu giữ – lưu trữ CO₂, gồm cách tính chi phí này trong thu hồi chi phí</td><td>Nhu cầu dài hạn mới: khảo sát, khoan giếng bơm ép, đường ống, cải hoán giàn</td></tr>
+        </tbody>
+      </table></div>
+      <div class="conf-note">Hiệu lực từ 01/03/2027 · tác động 2026 chủ yếu là kỳ vọng · tốc độ thực thi phụ thuộc nghị định, thông tư hướng dẫn. Nghị định quy định chi tiết Luật Dầu khí 10/2026/QH16 (thay NĐ 45/2023/NĐ-CP) <b>vẫn là dự thảo</b>: 13 chương, 89 điều, Bộ Công Thương lấy ý kiến theo CV 7884/BCT-NLDK ngày 30/09/2026, cổng Chính phủ ghi đã hết hạn góp ý; dự kiến hiệu lực 01/03/2027; danh mục văn bản Chính phủ tới 16/12/2026 chưa có (<a href="https://petrotimes.vn/bo-cong-thuong-lay-y-kien-voi-ho-so-du-thao-nghi-dinh-huong-dan-thi-hanh-luat-dau-khi-nam-2026-746195.html" target="_blank" rel="noopener">Petrotimes 01/10/2026</a>; <a href="https://chinhphu.vn/du-thao-vbqppl/ho-so-du-thao-nghi-dinh-quy-dinh-chi-tiet-mot-so-dieu-va-bien-phap-de-to-chuc-huong-dan-thi-hanh-7935" target="_blank" rel="noopener">Cổng Chính phủ · hồ sơ dự thảo</a>; kiểm tra 18/12/2026).</div>
+      <div class="source-note"><b>Nguồn công khai:</b> văn bản luật gốc tra tại <a href="https://vanban.chinhphu.vn/" target="_blank" rel="noopener">Cơ sở dữ liệu văn bản quy phạm pháp luật của Chính phủ</a> và <a href="https://quochoi.vn/" target="_blank" rel="noopener">Quốc hội</a>; tác động tới từng doanh nghiệp dẫn theo công bố của chính doanh nghiệp.</div>
+      <div class="srcrow"><a href="https://thanhnhan-04.github.io/Luat-Dau-Khi-2026/" target="_blank" rel="noopener">Dashboard chuyên đề · Luật Dầu khí 2026</a><a href="https://www.pvgas.com.vn/" target="_blank" rel="noopener">PV GAS</a><a href="https://www.bsr.com.vn/" target="_blank" rel="noopener">BSR</a><a href="https://www.pvtrans.vn/" target="_blank" rel="noopener">PVTrans</a></div>
+    </div>
+  </section>
+  </div>
+
+
+  <div class="majorpane" data-tab="mt6" id="pane-mt6">
+  <section class="section">
+    <div class="sectionhead"><div><h2>6. Key players</h2><p>Mỗi doanh nghiệp được đọc qua biến trung gian của riêng nó, không qua giá dầu. Đây là điểm phân biệt quan trọng nhất của tab này so với cách trình bày ngành thông thường.</p></div></div>
+
+    <div class="grid two">
+      <div class="card" data-block-id="dau-khi-30" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">BSR — biên lợi nhuận gộp theo năm, 2015–2025</div>
+        <div class="chart-sub">% · biên gộp của nhà máy lọc dầu dao động theo crack, không theo giá dầu</div>
+        <div id="chBsrMargin"></div>
+        <div class="source-note"><b>Nguồn công khai để tự động hóa:</b> <a href="https://finance.vietstock.vn/BSR/tai-chinh.htm" target="_blank" rel="noopener">Vietstock · BCTC BSR</a> hoặc báo cáo tài chính công bố bởi BSR. Biên gộp tự tính = (doanh thu − giá vốn) / doanh thu, chưa đối chiếu BCTC kiểm toán. Năm 2025: LN gộp 6.113,9 / DT thuần 141.582,1 tỷ đ = 4,32% (BCTC năm 2025 công bố 27/03/2026, qua Vietcap IQ; kiểm tra 18/12/2026).</div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>chuỗi biên gộp BSR là dữ liệu quan trọng nhưng chưa có API public miễn phí ổn định trong repo. Khi publish, cần nối nguồn BCTC public hoặc vendor và đối chiếu với báo cáo kiểm toán.</div></details>
+        <div class="srcrow"><a href="https://www.bsr.com.vn/" target="_blank" rel="noopener">BSR · công bố thông tin</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-bsr"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dau-khi-31" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">PLX — hàng tồn kho cuối quý</div>
+        <div class="chart-sub">tỷ đồng · đọc kèm giá Brent cuối quý, lợi nhuận và dự phòng trong bảng dữ liệu bên dưới</div>
+        <div id="chPlx"></div>
+        <div class="source-note">Nguồn công khai: BCTC hợp nhất quý của Petrolimex đến quý 3/2026 (công bố 02/11/2026), số lấy qua Vietcap IQ và đối chiếu báo chí. Tồn kho là giá gốc trước dự phòng (dòng "Hàng tồn kho"); LNST là LNST hợp nhất. Chuỗi Brent cuối quý là giá Brent giao ngay EIA ngày giao dịch cuối quý (qua FRED DCOILBRENTEU). Kiểm tra 18/12/2026.</div>
+        <div class="srcrow"><a href="https://vietstock.vn/2026/05/petrolimex-lo-bao-nhieu-trong-quy-1-737-1437802.htm" target="_blank" rel="noopener">Vietstock · PLX lỗ quý 1/2026</a><a href="https://cafef.vn/petrolimex-chinh-thuc-cong-bo-so-lo-quy-1-2026-188260504215537198.chn" target="_blank" rel="noopener">CafeF · công bố số lỗ</a><a href="https://www.dnse.com.vn/senses/tin-tuc/petrolimex-ton-kho-ky-luc-gan-30000-ty-ong-bat-ngo-gia-tri-hang-mua-ang-i-uong-35223668" target="_blank" rel="noopener">DNSE · tồn kho kỷ lục</a><a href="https://finance.vietstock.vn/PLX/tai-chinh.htm" target="_blank" rel="noopener">Vietstock · BCTC PLX</a><a href="https://vneconomy.vn/plx-bao-lai-quy-32026-tang-93.htm" target="_blank" rel="noopener">VnEconomy · PLX lãi quý 3/2026 (04/11/2026)</a><a href="https://fred.stlouisfed.org/series/DCOILBRENTEU" target="_blank" rel="noopener">FRED · Brent giao ngay EIA</a></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-plx"></table></div></details>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dau-khi-32" data-update-kind="document" data-cadence="irregular" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">PVD — đội giàn khoan, biến trung gian là hiệu suất sử dụng</h3>
+        <div class="mini-matrix">
+          <div class="mini-cell"><div class="k">Driver</div><div class="v">Dayrate</div><div class="s">giá thuê giàn</div></div>
+          <div class="mini-cell"><div class="k">Driver</div><div class="v">Util.</div><div class="s">tỷ lệ giàn có việc</div></div>
+          <div class="mini-cell"><div class="k">Lag</div><div class="v">4-8Q</div><div class="s">so với giá dầu</div></div>
+          <div class="mini-cell"><div class="k">Source</div><div class="v">PDF</div><div class="s">BCTN/ĐHĐCĐ</div></div>
+          <div class="mini-cell"><div class="k">Auto</div><div class="v">Khó</div><div class="s">cần bóc tách</div></div>
+        </div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>chưa hiển thị bảng từng giàn/dayrate vì chưa có chuỗi public dạng máy đọc được trong repo. Dữ liệu này quan trọng cho PVD, nhưng nên lấy từ báo cáo thường niên, tài liệu ĐHĐCĐ, công bố hợp đồng hoặc vendor dữ liệu giàn khoan trước khi đưa số cụ thể vào dashboard.</div></details>
+        <div class="source-note"><b>Nguồn công khai cần nối:</b> <a href="https://www.pvdrilling.com.vn/" target="_blank" rel="noopener">PV Drilling</a> cho báo cáo thường niên/tài liệu nhà đầu tư; <a href="https://finance.vietstock.vn/PVD/tai-chinh.htm" target="_blank" rel="noopener">Vietstock · BCTC PVD</a> để đối chiếu tài chính.</div>
+        <div class="srcrow"><a href="https://www.pvdrilling.com.vn/" target="_blank" rel="noopener">PV Drilling · quan hệ cổ đông</a></div>
+      </div>
+      <div class="card" data-block-id="dau-khi-33" data-update-kind="document" data-cadence="irregular" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">PVS — backlog theo dự án, biến trung gian là khối lượng công việc đã ký</h3>
+        <div class="mini-matrix">
+          <div class="mini-cell"><div class="k">Driver</div><div class="v">Backlog</div><div class="s">hợp đồng đã ký</div></div>
+          <div class="mini-cell"><div class="k">Driver</div><div class="v">Award</div><div class="s">dự án mới</div></div>
+          <div class="mini-cell"><div class="k">Lag</div><div class="v">4-8Q</div><div class="s">ghi nhận doanh thu</div></div>
+          <div class="mini-cell"><div class="k">Source</div><div class="v">PDF</div><div class="s">CBTT/BCTN</div></div>
+          <div class="mini-cell"><div class="k">Auto</div><div class="v">Khó</div><div class="s">cần bóc tách</div></div>
+        </div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>đã gỡ bảng backlog chi tiết vì các giá trị dự án chưa được đối chiếu lại từ nguồn public trong repo. Đây là dữ liệu quan trọng, nên khi có pipeline cần lấy từ công bố hợp đồng, báo cáo thường niên, tài liệu ĐHĐCĐ hoặc vendor; không nên hiển thị số dự án nếu chỉ đến từ file tổng hợp chưa đối chiếu.</div></details>
+        <div class="source-note"><b>Nguồn công khai cần nối:</b> <a href="https://www.ptsc.com.vn/" target="_blank" rel="noopener">PTSC/PVS</a> cho công bố hợp đồng và tiến độ dự án; <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener">Vietstock · BCTC PVS</a> để đối chiếu tài chính.</div>
+        <div class="srcrow"><a href="https://www.ptsc.com.vn/" target="_blank" rel="noopener">PTSC / PVS · công bố thông tin</a></div>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dau-khi-34" data-update-kind="document" data-cadence="irregular" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">GAS — công thức giá và cơ cấu nguồn</h3>
+        <div class="mini-matrix">
+          <div class="mini-cell"><div class="k">Driver</div><div class="v">Mix</div><div class="s">khí nội địa/LNG</div></div>
+          <div class="mini-cell"><div class="k">Driver</div><div class="v">LNG</div><div class="s">giá nhập khẩu</div></div>
+          <div class="mini-cell"><div class="k">Driver</div><div class="v">Volume</div><div class="s">khí khô/LNG</div></div>
+          <div class="mini-cell"><div class="k">Demand</div><div class="v">Power</div><div class="s">điện/đạm/CNG</div></div>
+          <div class="mini-cell"><div class="k">Auto</div><div class="v">Khó</div><div class="s">PDF/BCTC</div></div>
+        </div>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:10px 0 0">Điều cần đọc ở đây không phải mức giá, mà <b>cơ cấu nguồn</b>: khí ẩm nội địa giá rẻ đang cạn dần, phần hụt được bù bằng LNG nhập khẩu có giá cao hơn. Ngay cả khi sản lượng bán tăng, biên lợi nhuận vẫn có thể bị bào mòn nếu tỷ trọng nguồn đắt tăng nhanh hơn.</p>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>đã gỡ bảng giá mua LNG/phí vận chuyển/giá bán vì chưa có chuỗi public dạng máy đọc được để đối chiếu từng con số. Đây vẫn là dữ liệu quan trọng cho GAS, nhưng cần nối từ tài liệu PV GAS, BCTC, thuyết minh sản lượng hoặc vendor trước khi hiển thị số cụ thể.</div></details>
+        <div class="source-note"><b>Nguồn công khai cần nối:</b> <a href="https://www.pvgas.com.vn/" target="_blank" rel="noopener">PV GAS</a> cho tài liệu nhà đầu tư, báo cáo thường niên và công bố sản lượng; <a href="https://finance.vietstock.vn/GAS/tai-chinh.htm" target="_blank" rel="noopener">Vietstock · BCTC GAS</a> để đối chiếu doanh thu, biên và cơ cấu tài chính.</div>
+        <div class="srcrow"><a href="https://www.pvgas.com.vn/" target="_blank" rel="noopener">PV GAS · công bố thông tin</a></div>
+      </div>
+      <div class="card" data-block-id="dau-khi-35" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">PVT — vì sao không được suy từ giá dầu</h3>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:0 0 10px">Biến quyết định của doanh nghiệp vận tải là <b>cước vận tải</b>, và cước có quan hệ với giá dầu <b>không xác định dấu</b>:</p>
+        <ul class="list">
+          <li>Giá dầu giảm vì nguồn cung được bơm thêm → quãng đường vận chuyển tăng → cước tăng → có lợi cho vận tải, dù giá dầu giảm.</li>
+          <li>Giá dầu tăng vì mất nguồn cung → mất lô hàng → có thể bất lợi cho vận tải, dù giá dầu tăng.</li>
+          <li>Giá dầu tăng còn đẩy chi phí nhiên liệu chạy tàu lên, bào mòn biên ở phần đội tàu chạy theo chuyến.</li>
+        </ul>
+        <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:10px 0 0">Hai câu hỏi bắt buộc trước khi kết luận: <b>cơ cấu spot so với hợp đồng dài hạn</b> của đội tàu là bao nhiêu, và phần vận tải nội địa phục vụ nhà máy lọc dầu trong nước chiếm tỷ trọng nào — phần này chạy theo hợp đồng nên gần như miễn nhiễm với sóng cước quốc tế.</p>
+        <div class="source-note">Chưa có chuỗi cước vận tải và cơ cấu hợp đồng đội tàu.</div>
+        <div class="srcrow"><a href="https://www.pvtrans.vn/" target="_blank" rel="noopener">PVTrans · quan hệ cổ đông</a></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="majorpane" data-tab="mt7" id="pane-mt7">
+    <!-- 28/11/2026: luồng tin theo bố cục trang Điện (app/oil-news.js, data/oil/news.json → data/oil-news.js qua scripts/build_oil_news.py).
+         Chủ đề cũ "Hormuz · dòng chảy & tác động" thành một mục trong "Chủ đề đang theo dõi" (link Bức tranh ngành › 06, ?sub=flows#mt2).
+         Thẻ dau-khi-37, dau-khi-41 (sang Bức tranh ngành › 06) và dau-khi-38 (sang Tổng quan › 01) vẫn do app/oil-frame.js dời như trước;
+         thẻ nguồn và khả năng tự động cập nhật giữ ở cuối tab. -->
+    <section class="section"><div id="dk-news" aria-label="Tin ngành Dầu khí"><p role="status">Đang tải tin ngành Dầu khí…</p></div></section>
+  <section class="section">
+
+    <div class="card" style="margin-top:14px" data-block-id="dau-khi-37" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Tàu chở dầu qua Hormuz</div>
+      <div class="chart-sub">lượt tàu/ngày</div>
+      <div id="chHormuzM"></div>
+      <div class="srcrow"><a href="https://portwatch.imf.org/pages/chokepoint6" target="_blank" rel="noopener">IMF PortWatch · eo Hormuz</a></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu theo ngày (242 ngày)</summary><div class="tablewrap"><table id="tbl-hormuz"></table></div></details>
+    </div>
+
+    <div class="card" style="margin-top:14px" data-block-id="dau-khi-41" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Transit calls qua eo Bab el-Mandeb</div>
+      <div class="chart-sub">tổng lượt tàu/ngày · IMF PortWatch</div>
+      <div id="chBabMandeb"></div>
+      <div class="legend"><span class="li"><span class="dot" style="background:#59C5C8"></span>Tổng lượt từng ngày</span><span class="li"><span class="dot" style="background:#861C52"></span>Bình quân 7 ngày</span></div>
+      <div class="source-note">Lượt tàu AIS gồm nhiều loại tàu; không quy đổi thành thùng dầu.</div>
+      <div class="srcrow"><a href="https://portwatch.imf.org/pages/6b1814d64903461b98144a6cc25eb79c" target="_blank" rel="noopener">IMF PortWatch · Bab el-Mandeb</a></div>
+      <details class="dtable"><summary>Xem số liệu ngày</summary><div class="tablewrap"><table id="tbl-bab-mandeb"></table></div></details>
+    </div>
+
+    <div class="card" style="margin-top:14px" data-block-id="dau-khi-38" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Năm kênh truyền dẫn tới doanh nghiệp Việt Nam</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Kênh</th><th>Cơ chế</th><th>Ai chịu tác động</th><th>Chiều tác động</th></tr></thead>
+        <tbody>
+          <tr><td><b>Nguyên liệu đầu vào</b></td><td>Nghi Sơn phụ thuộc nguồn dầu thô Kuwait — đi qua đúng tuyến bị gián đoạn; năm 2026 vẫn chạy <b>125%</b> công suất nhờ Petrovietnam mua dầu thô bù (Dân trí 16/12)</td><td>Nguồn cung xăng dầu nội địa nói chung</td><td>Tiêu cực nhưng <b>đã được bù</b>; rủi ro còn nếu Hormuz tắc lại</td></tr>
+          <tr><td><b>Crack spread</b></td><td>Vùng Vịnh là trung tâm xuất khẩu diesel và nhiên liệu bay; mất dòng chảy làm crack sản phẩm giãn mạnh; crack gasoil Singapore <b>41,52 USD/thùng</b> (17/12), từ 64,69 (27/10); crack xăng <b>12,68</b> từ 27,49 — vẫn trên bình quân 2025 (18,37 và 9,44)</td><td>Doanh nghiệp lọc dầu còn đủ nguyên liệu để chạy</td><td>Tích cực, nhưng <b>thu hẹp khoảng một phần ba</b> so với 27/10</td></tr>
+          <tr><td><b>Giá bán lẻ trong nước</b></td><td>Giá vốn biến động nhanh hơn chu kỳ điều hành; RON95 Vùng 1 <b>18.040 đ/lít</b> (17/12) từ 24.910 (22/10), diesel <b>22.180</b> từ 29.250; RON95 giảm ở 8/9 kỳ điều chỉnh sau 29/10</td><td>Khâu phân phối</td><td>Giá giảm liên tục là chiều <b>bất lợi cho tồn kho</b> khâu phân phối trong quý 4; phụ thuộc hướng đi của giá, không phụ thuộc mức giá</td></tr>
+          <tr><td><b>Cước vận tải</b></td><td>Tuyến chạy dài hơn khi phải vòng tránh; đồng thời chi phí nhiên liệu chạy tàu tăng</td><td>Vận tải biển dầu khí</td><td>Không xác định dấu — cần xem cơ cấu spot và hợp đồng</td></tr>
+          <tr><td><b>Nhu cầu toàn cầu</b></td><td>IEA dự báo nhu cầu 2026 giảm, OPEC vẫn dự báo tăng nhưng đã hạ outlook — dấu hiệu demand đang chịu áp lực từ giá nhiên liệu và gián đoạn logistics</td><td>Toàn ngành, độ trễ dài</td><td>Tiêu cực về dài hạn</td></tr>
+        </tbody>
+      </table></div>
+      <div class="srcrow"><a href="https://www.iea.org/topics/oil-market-report" target="_blank" rel="noopener">IEA · Oil Market Report (bản mới nhất)</a><a href="https://publications.opec.org/momr/" target="_blank" rel="noopener">OPEC · Monthly Oil Market Report</a><a href="https://tuoitre.vn/bo-cong-thuong-thong-tin-moi-nhat-ve-nguon-cung-xang-dau-chi-dao-dau-moi-tim-nguon-nhap-khau-20260309113839283.htm" target="_blank" rel="noopener">Tuổi Trẻ · chỉ đạo tìm nguồn nhập khẩu</a><a href="https://www.eia.gov/outlooks/steo/report/global_oil.php" target="_blank" rel="noopener">EIA STEO · tác động tới tồn kho toàn cầu</a><a href="https://www.opinet.co.kr/glopopdSelect.do" target="_blank" rel="noopener">Opinet · giá Singapore</a></div>
+      <p class="note" style="margin:6px 0 0">Phân tích AI ngày 18/12/2026 (số liệu tới 17/12/2026)</p>
+    </div>
+  
+    <div class="card" style="margin-top:14px;border-left:4px solid var(--accent)">
+      <details class="note-icon"><summary>ⓘ Nguồn và khả năng tự động cập nhật</summary><div>
+      <p style="font-size:12.5px;line-height:1.65;color:var(--ink2);margin:0 0 10px">Mục tiêu là mọi số trên dashboard đều đến từ nguồn công khai, để sau này chạy tự động. Bảng dưới liệt kê từng khối dữ liệu, nguồn công khai tương ứng, và mức độ tự động hóa được ngay hôm nay.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Khối dữ liệu</th><th>Nguồn công khai</th><th>Dạng truy cập</th><th>Tần suất</th><th>Tự động hóa</th></tr></thead>
+        <tbody>
+          <tr><td>Giá Brent, WTI, xăng và diesel Bờ Vịnh</td><td><a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=RBRTE&amp;f=D" target="_blank" rel="noopener">EIA</a></td><td>File .xls theo đường dẫn cố định</td><td>Ngày</td><td><b>Được ngay</b></td></tr>
+          <tr><td>Tồn kho dầu thô, xăng, distillate, Cushing; sản lượng dầu Mỹ</td><td><a href="https://www.eia.gov/petroleum/supply/weekly/" target="_blank" rel="noopener">EIA Weekly Petroleum Status Report</a></td><td>File .xls theo đường dẫn cố định</td><td>Tuần</td><td><b>Được ngay</b></td></tr>
+          <tr><td>Cung-cầu dầu và nhiên liệu lỏng toàn cầu</td><td><a href="https://www.eia.gov/outlooks/steo/" target="_blank" rel="noopener">EIA STEO archive</a></td><td>File .xlsx, sheet <code>3atab</code></td><td>Tháng</td><td><b>Được ngay</b></td></tr>
+          <tr><td>Dư địa công suất OPEC, gián đoạn ngoài kế hoạch</td><td><a href="https://www.eia.gov/outlooks/steo/" target="_blank" rel="noopener">EIA STEO archive</a></td><td>File .xlsx, sheet <code>3dtab</code></td><td>Tháng</td><td><b>Được ngay</b></td></tr>
+          <tr><td>Vị thế đầu cơ trên hợp đồng WTI</td><td><a href="https://www.cftc.gov/files/dea/history/fut_disagg_txt_2026.zip" target="_blank" rel="noopener">CFTC</a></td><td>File .zip theo năm</td><td>Tuần</td><td><b>Được ngay</b></td></tr>
+          <tr><td>Lưu lượng tàu qua eo Hormuz</td><td><a href="https://portwatch.imf.org/pages/chokepoint6" target="_blank" rel="noopener">IMF PortWatch</a></td><td><b>API JSON</b> (<code>chokepoint6</code>)</td><td>Tuần, số liệu theo ngày</td><td><b>Được ngay</b></td></tr>
+          <tr class="gap-row"><td>Đường cong giá kỳ hạn WTI</td><td><a href="https://finance.yahoo.com/quote/CL%3DF/futures" target="_blank" rel="noopener">Yahoo Finance</a></td><td>JSON, <b>nguồn không chính thức</b></td><td>Ngày</td><td>Tạm được — nên thay bằng dữ liệu vendor</td></tr>
+          <tr><td>Giá bán lẻ trong nước</td><td><a href="https://costflow.vn/du-lieu/gia-xang-dau-lap-du-toan" target="_blank" rel="noopener">CostFlow/Petrolimex</a> · <a href="https://moit.gov.vn/" target="_blank" rel="noopener">Bộ Công Thương</a></td><td>HTML có chuỗi lịch sử; văn bản MOIT để đối chiếu</td><td>Mỗi kỳ điều hành</td><td>Tạm được — cần kiểm soát đối chiếu</td></tr>
+          <tr class="gap-row"><td>Giá thành phẩm thế giới trong công thức điều hành</td><td><a href="https://moit.gov.vn/" target="_blank" rel="noopener">Bộ Công Thương</a></td><td>PDF từng kỳ, chưa extract text sạch</td><td>Mỗi kỳ điều hành</td><td>Cần OCR/PDF parser hoặc vendor</td></tr>
+          <tr><td>Sản lượng khai thác dầu thô và khí của Việt Nam</td><td><a href="https://www.nso.gov.vn/so-lieu-thong-ke/" target="_blank" rel="noopener">Cục Thống kê</a> · <a href="https://petrovietnam.petrotimes.vn/" target="_blank" rel="noopener">Petrovietnam</a></td><td>Trang tin và tệp PDF</td><td>Tháng, quý</td><td>Cần bóc tách</td></tr>
+          <tr class="gap-row"><td>Báo cáo tài chính doanh nghiệp (GAS, BSR, PLX, PVD, PVS)</td><td>Công bố của doanh nghiệp · <a href="https://finance.vietstock.vn/GAS/tai-chinh.htm" target="_blank" rel="noopener">Vietstock</a></td><td>Trang web, không có API miễn phí</td><td>Quý</td><td><b>Cần mua dữ liệu vendor</b></td></tr>
+          <tr class="gap-row"><td>Đội giàn PVD, backlog PVS, chuỗi dự án khí</td><td>Báo cáo thường niên và tài liệu đại hội cổ đông</td><td>Tệp PDF</td><td>Năm hoặc theo sự kiện</td><td>Nhập tay có kiểm soát</td></tr>
+        </tbody>
+      </table></div>
+      <div class="conf-note"><b>Tổng kết:</b> 6 trên 12 khối dữ liệu đã có nguồn công khai với đường dẫn/API ổn định và có thể tự động cập nhật ngay — phần thị trường dầu thế giới, CFTC và lưu lượng qua eo Hormuz. Hai khối cần bóc tách HTML/PDF hoặc đối chiếu định kỳ. Bốn khối màu đỏ là dữ liệu quan trọng nhưng <b>chưa có nguồn public/free/machine-readable đủ ổn định</b>, nên cần vendor hoặc quy trình nhập tay có kiểm soát.</div></div></details>
+    </div>
+</section>
+  </div>
+
+  <div class="footer">Dashboard ngành Dầu khí Việt Nam · FinSuccess Research · Dựng theo mẫu chung của bộ dashboard ngành: Tổng quan → Cung–Cầu → Giá–Chi phí–Margin → Policy/Trade/Tax → Catalyst/Risk → Key players, cộng một tab riêng cho đặc thù ngành · Số liệu thị trường ưu tiên nguồn công khai cập nhật ngày 03/09/2026; dữ liệu doanh nghiệp chưa có pipeline public được gắn nhãn data limitation · Bản v1.1 bổ sung global balance, watch KPIs và source-confidence.</div>
+</div>
+
+<script>
+/* ---------- tiny SVG chart engine ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs){
+  const e=document.createElementNS(NS,tag);
+  if(attrs){ for(const k in attrs){ e.setAttribute(k, attrs[k]); } }
+  return e;
+}
+function txt(tag,attrs,text){ const e=el(tag,attrs); if(text!==undefined) e.textContent=text; return e; }
+function niceMax(v){
+  if(v<=0) return 1;
+  const mag=Math.pow(10,Math.floor(Math.log10(v)));
+  const n=v/mag;
+  let step;
+  if(n<=1) step=1; else if(n<=2) step=2; else if(n<=2.5) step=2.5; else if(n<=5) step=5; else step=10;
+  return step*mag;
+}
+function fmt(v,d){
+  d = d===undefined?0:d;
+  return Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+let tipEl=null;
+function tipBox(){
+  if(!tipEl){ tipEl=document.createElement('div'); tipEl.className='chtip'; document.body.appendChild(tipEl); }
+  return tipEl;
+}
+function showTip(evt,title,rows){
+  const t=tipBox();
+  t.innerHTML='';
+  const h=document.createElement('div'); h.className='chtip-title'; h.textContent=title; t.appendChild(h);
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='chtip-row';
+    const key=document.createElement('span'); key.className='chtip-key';
+    if(r.color){ const dot=document.createElement('span'); dot.className='chtip-dot'; dot.style.background=r.color; key.appendChild(dot); }
+    const kt=document.createElement('span'); kt.textContent=r.label; key.appendChild(kt);
+    const val=document.createElement('span'); val.className='chtip-val'; val.textContent=r.value;
+    row.appendChild(key); row.appendChild(val);
+    t.appendChild(row);
+  });
+  t.style.display='block';
+  moveTip(evt);
+}
+function moveTip(evt){
+  const t=tipBox();
+  const pad=16;
+  let x=evt.clientX+pad, y=evt.clientY+pad;
+  const rect=t.getBoundingClientRect();
+  if(x+rect.width>window.innerWidth-8) x=evt.clientX-rect.width-pad;
+  if(y+rect.height>window.innerHeight-8) y=evt.clientY-rect.height-pad;
+  t.style.left=x+'px'; t.style.top=y+'px';
+}
+function hideTip(){ if(tipEl) tipEl.style.display='none'; }
+
+function baseSvg(W,H,label){
+  return el('svg',{viewBox:'0 0 '+W+' '+H, width:'100%', height:H, class:'chartsvg', role:'img', 'aria-label':label||''});
+}
+function floatRange(minV,maxV){
+  const span=(maxV-minV)||Math.abs(maxV)||1;
+  const step=niceMax(span/4);
+  const lo=Math.floor((minV-span*0.15)/step)*step;
+  const hi=Math.ceil((maxV+span*0.15)/step)*step;
+  return [Math.max(lo,0), hi];
+}
+function yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,digits,yMin,steps=4){
+  yMin=yMin||0;
+  const yToPx=(v)=> padT + plotH*(1-(v-yMin)/(yMax-yMin));
+  for(let i=0;i<=steps;i++){
+    const v=yMin+(yMax-yMin)*i/steps;
+    const y=yToPx(v);
+    svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,class:'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'}, fmt(v,digits)));
+  }
+  return yToPx;
+}
+
+/* categorical bar / combo chart */
+function barLineChartBase(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host) return;
+  const cats=opts.categories, n=cats.length;
+  const rotate = opts.rotateLabels===false ? false : n>8;
+  const W=640, H=260;
+  const padL=50,padR=14,padT=14,padB= rotate?56:30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  let maxV=0;
+  opts.series.forEach(s=> s.values.forEach(v=>{ if(v!=null && v>maxV) maxV=v; }));
+  let yMin=0, yMax=niceMax(maxV*1.15);
+  if(opts.zeroBase===false && opts.series.every(s=>s.kind==='line')){
+    let mn=Infinity; opts.series.forEach(s=>s.values.forEach(v=>{ if(v!=null && v<mn) mn=v; }));
+    const r=floatRange(mn,maxV); yMin=r[0]; yMax=r[1];
+  }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin,opts.yGridSteps||4);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const band=plotW/n;
+  const barSeries=opts.series.filter(s=>s.kind!=='line');
+  const lineSeries=opts.series.filter(s=>s.kind==='line');
+  const barW=Math.min(24, band*0.62/(barSeries.length||1));
+  const linePts={};
+  lineSeries.forEach(s=>{ linePts[s.name]=[]; });
+
+  cats.forEach((cat,i)=>{
+    const bandX=padL+i*band;
+    const cx=bandX+band/2;
+    const rows=[];
+    barSeries.forEach((s,si)=>{
+      const v=s.values[i];
+      const gx = cx - (barSeries.length*barW)/2 + si*barW;
+      if(v!=null){
+        const y0=yToPx(0), y1=yToPx(v);
+        const r=el('rect',{x:gx+1,y:Math.min(y0,y1),width:Math.max(barW-2,2),height:Math.max(Math.abs(y0-y1),1),rx:3,ry:3,fill:s.color, opacity: s.confArr && s.confArr[i]===false ? 0.55 : 1});
+        r.appendChild(txt('title',{},cat+' — '+s.name+': '+fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+        svg.appendChild(r);
+        if(i===n-1){ svg.appendChild(txt('text',{x:gx+barW/2,y:Math.min(y0,y1)-6,'text-anchor':'middle',class:'endlabel',fill:s.color},fmt(v,opts.digits))); }
+        rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color});
+      }
+    });
+    lineSeries.forEach(s=>{
+      const v=s.values[i];
+      if(v!=null){ linePts[s.name].push([cx, yToPx(v)]); rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color}); }
+      else { linePts[s.name].push(null); }
+    });
+    const hit=el('rect',{x:bandX,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, cat, rows));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    hit.addEventListener('focus',e=>showTip({clientX:bandX+ (host.getBoundingClientRect ? host.getBoundingClientRect().left:0), clientY:80}, cat, rows));
+    hit.addEventListener('blur',hideTip);
+    svg.appendChild(hit);
+    const lx=cx, ly=padT+plotH+14;
+    const everyN = opts.maxLabels ? Math.max(1,Math.ceil(n/opts.maxLabels)) : n>24 ? Math.ceil(n/18) : 1;
+    if(i%everyN===0 || i===n-1){
+      const label=txt('text',{x:lx,y:ly,'text-anchor': rotate?'end':'middle',class:'catlabel'}, opts.tickLabels?.[i]||cat);
+      if(rotate) label.setAttribute('transform','rotate(-40 '+lx+' '+ly+')');
+      svg.appendChild(label);
+    }
+  });
+
+  const endLabelY=[];
+  lineSeries.forEach(s=>{
+    const pts=linePts[s.name].filter(p=>p);
+    if(pts.length>1){
+      let d='', pen=false;
+      linePts[s.name].forEach(p=>{if(!p){pen=false;return;}d+=(pen?' L':' M')+p[0]+','+p[1];pen=true;});
+      svg.appendChild(el('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.strokeWidth||2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    }
+    linePts[s.name].forEach((p,i)=>{
+      if(!p) return;
+      if(s.markers!==false){
+        const c=el('circle',{cx:p[0],cy:p[1],r:3.5,fill:s.color,stroke:'var(--card)','stroke-width':1.5});
+        svg.appendChild(c);
+      }
+      if(i===n-1){
+        let ly=p[1]-12;
+        while(endLabelY.some(v=>Math.abs(v-ly)<13)) ly-=14;
+        endLabelY.push(ly);
+        svg.appendChild(txt('text',{x:p[0],y:ly,'text-anchor':'middle',class:'endlabel',fill:s.color}, fmt(s.values[i],opts.digits)));
+      }
+    });
+  });
+
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* single-series line chart, evenly spaced (for monthly world price) */
+function lineChartBase(containerId, opts){
+  const labels=opts.labels, n=labels.length;
+  const W=640,H=260;
+  const padL=44,padR=14,padT=14,padB=30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxV=Math.max.apply(null, opts.values);
+  const minV=Math.min.apply(null, opts.values);
+  let yMin=0, yMax=niceMax(maxV*1.1);
+  if(opts.zeroBase===false){ const r=floatRange(minV,maxV); yMin=r[0]; yMax=r[1]; }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const step=plotW/(n-1);
+  const pts=opts.values.map((v,i)=>[padL+i*step, yToPx(v)]);
+  const areaD='M'+pts.map(p=>p[0]+','+p[1]).join(' L')+' L'+pts[pts.length-1][0]+','+(padT+plotH)+' L'+pts[0][0]+','+(padT+plotH)+' Z';
+  svg.appendChild(el('path',{d:areaD,fill:opts.color,opacity:0.1}));
+  const lineD='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  svg.appendChild(el('path',{d:lineD,fill:'none',stroke:opts.color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  labels.forEach((lab,i)=>{
+    const showTick = (i%Math.max(1,Math.ceil(n/10))===0)||i===n-1;
+    const hit=el('rect',{x:padL+i*step-step/2,y:padT,width:step,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, lab, [{label:opts.seriesName||'Giá trị',value:fmt(opts.values[i],opts.digits)+(opts.unit?(' '+opts.unit):''),color:opts.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(hit);
+    const c=el('circle',{cx:pts[i][0],cy:pts[i][1],r:2.6,fill:opts.color,stroke:'var(--card)','stroke-width':1});
+    svg.appendChild(c);
+    if(showTick){
+      svg.appendChild(txt('text',{x:pts[i][0],y:padT+plotH+14,'text-anchor':'middle',class:'catlabel'}, lab));
+    }
+    if(i===n-1){ svg.appendChild(txt('text',{x:pts[i][0],y:pts[i][1]-10,'text-anchor':'end',class:'endlabel',fill:opts.color}, fmt(opts.values[i],opts.digits))); }
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* chart-type switcher (assets/chart-types.js): native view = renderer above */
+function barLineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return barLineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.categories,tickLabels:opts.tickLabels,series:opts.series.map(s=>({name:s.name,color:s.color,kind:s.kind,values:s.values,conf:s.confArr,strokeWidth:s.strokeWidth})),unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,stackable:opts.stackable,aria:opts.ariaLabel},()=>barLineChartBase(containerId,opts));
+}
+function lineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return lineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.labels,series:[{name:opts.seriesName||'Giá trị',color:opts.color,kind:'line',values:opts.values}],unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,aria:opts.ariaLabel},()=>lineChartBase(containerId,opts));
+}
+
+/* multi-series real-date range/dot chart (VN price) */
+function rangeDotChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.dots(document.getElementById(containerId),opts))return;
+  const W=640,H=260;
+  const padL=48,padR=14,padT=14,padB=28;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const domainStart=opts.domain[0].getTime(), domainEnd=opts.domain[1].getTime();
+  const xOf=(d)=> padL + plotW*( (d.getTime()-domainStart) / (domainEnd-domainStart) );
+  let maxV=0;
+  opts.series.forEach(s=> s.points.forEach(p=>{ if(p.high>maxV) maxV=p.high; }));
+  const yMax=niceMax(maxV*1.1);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  for(let y=opts.domain[0].getFullYear(); y<=opts.domain[1].getFullYear(); y++){
+    const d=new Date(y+'-01-01T00:00:00');
+    if(d<opts.domain[0]||d>opts.domain[1]) continue;
+    const x=xOf(d);
+    svg.appendChild(el('line',{x1:x,x2:x,y1:padT,y2:padT+plotH,class:'gridline'}));
+    svg.appendChild(txt('text',{x:x,y:padT+plotH+13,'text-anchor':'start',class:'catlabel'}, String(y)));
+  }
+  opts.series.forEach(s=>{
+    s.points.forEach(p=>{
+      const d=new Date(p.date+'T00:00:00');
+      const x=xOf(d);
+      const yLow=yToPx(p.low), yHigh=yToPx(p.high), yMid=yToPx(p.mid);
+      if(p.high>p.low){ svg.appendChild(el('line',{x1:x,x2:x,y1:yHigh,y2:yLow,stroke:s.color,'stroke-width':2,opacity:0.55})); }
+      const c=el('circle',{cx:x,cy:yMid,r: p.conf===false?4:4.5, fill: p.conf===false? 'var(--card)':s.color, stroke:s.color,'stroke-width':2});
+      const hit=el('circle',{cx:x,cy:yMid,r:13,fill:'transparent',class:'hitband',tabindex:'0'});
+      const label=p.label+(p.conf===false?' (độ tin cậy thấp)':'');
+      hit.addEventListener('pointerenter',e=>showTip(e, p.date.split('-').reverse().join('/'), [{label:label,value:fmt(p.low)+'–'+fmt(p.high)+' đ/kg',color:s.color}]));
+      hit.addEventListener('pointermove',moveTip);
+      hit.addEventListener('pointerleave',hideTip);
+      svg.appendChild(hit);
+      svg.appendChild(c);
+    });
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* horizontal compare bars — single snapshot, N entities */
+function hbarCompare(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.hbar(document.getElementById(containerId),opts))return;
+  const items=opts.items, n=items.length;
+  const W=640, padT=8, padB=8, rowH=Math.max(38,(260-padT-padB)/n); /* same total height as the other charts */
+  const H=padT+padB+rowH*n;
+  const padL=8, padR=64, labelW=112;
+  const plotW=W-padL-padR-labelW;
+  const maxV=niceMax(Math.max.apply(null, items.map(it=>it.value))*1.15);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  items.forEach((it,i)=>{
+    const y=padT+i*rowH;
+    const barH=Math.min(rowH-16,30), barY=y+(rowH-barH)/2;
+    const bw=plotW*(it.value/maxV);
+    svg.appendChild(txt('text',{x:padL+labelW-8,y:y+rowH/2+4,'text-anchor':'end',class:'catlabel',style:'font-weight:700'}, it.label));
+    const r=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,rx:4,ry:4,fill:it.color});
+    r.appendChild(txt('title',{},it.label+': '+fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    const hit=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, it.label, [{label:opts.unit||'Giá trị', value:fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):''), color:it.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(r);
+    svg.appendChild(txt('text',{x:padL+labelW+bw+8,y:y+rowH/2+4,class:'endlabel',fill:'var(--ink2)'}, fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    svg.appendChild(hit);
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function balanceBarChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.balance(document.getElementById(containerId),opts))return;
+  const labels=opts.labels, values=opts.values;
+  const W=640,H=260,padL=52,padR=20,padT=16,padB=38;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxAbs=Math.max(1, Math.max.apply(null, values.map(v=>Math.abs(v))))*1.2;
+  const zeroY=padT+plotH/2;
+  const svg=baseSvg(W,H,opts.ariaLabel||containerId);
+  [-1,0,1].forEach(t=>{
+    const y=zeroY-(plotH/2)*t;
+    svg.appendChild(el('line',{x1:padL,y1:y,x2:W-padR,y2:y,class:t===0?'axisline':'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'},fmt(t*maxAbs,1)));
+  });
+  const band=plotW/labels.length, barW=Math.min(46, band*0.55);
+  values.forEach((v,i)=>{
+    const x=padL+i*band+(band-barW)/2;
+    const yVal=zeroY-(plotH/2)*(v/maxAbs);
+    const y=Math.min(zeroY,yVal);
+    const h=Math.max(2,Math.abs(zeroY-yVal));
+    const color=v>=0?S3:S2;
+    const r=el('rect',{x:x,y:y,width:barW,height:h,rx:4,ry:4,fill:color,opacity:.9});
+    const hit=el('rect',{x:x-4,y:padT,width:barW+8,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, labels[i], [{label:'Cung - cầu', value:fmt(v,2)+' '+(opts.unit||''), color:color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(r);
+    svg.appendChild(txt('text',{x:x+barW/2,y:v>=0?y-5:y+h+12,'text-anchor':'middle',class:'endlabel',fill:'var(--ink2)'},fmt(v,1)));
+    svg.appendChild(txt('text',{x:x+barW/2,y:H-14,'text-anchor':'middle',class:'catlabel'},labels[i]));
+    svg.appendChild(hit);
+  });
+  svg.appendChild(txt('text',{x:padL,y:H-4,class:'axislabel'},opts.unit||''));
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function sparkline(id, values, color){
+  const host=document.getElementById(id);
+  if(!host) return;
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.spark(host,values,color))return;
+  const W=100,H=26,pad=3;
+  const maxV=Math.max.apply(null, values), minV=Math.min.apply(null, values);
+  const range=(maxV-minV)||1;
+  const step=(W-pad*2)/(values.length-1);
+  const pts=values.map((v,i)=>[pad+i*step, H-pad-(H-pad*2)*((v-minV)/range)]);
+  const d='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  host.appendChild(el('path',{d:d,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0.55}));
+  const last=pts[pts.length-1];
+  host.appendChild(el('circle',{cx:last[0],cy:last[1],r:2.4,fill:color}));
+}
+
+function fillTable(id, headers, rows){
+  const t=document.getElementById(id);
+  if(!t) return;
+  const thead=el('thead' ); // not svg NS, use html
+  t.innerHTML='';
+  const theadHtml=document.createElement('thead');
+  const trh=document.createElement('tr');
+  headers.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; trh.appendChild(th); });
+  theadHtml.appendChild(trh); t.appendChild(theadHtml);
+  const tbody=document.createElement('tbody');
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    r.forEach(c=>{ const td=document.createElement('td'); td.textContent=c; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+}
+
+
+/* ---------- DỮ LIỆU ---------- */
+const CS=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const S1=CS('--s1'),S2=CS('--s2'),S3=CS('--s3'),S4=CS('--s4'),S5=CS('--s5'),S7=CS('--s7'),S8=CS('--s8');
+const worldYears=["2022","2023","2024","2025","2026E","2027E"];
+const worldSupply=[100.41,102.45,103.07,106.10,100.87,109.73];
+const worldDemand=[99.77,101.45,102.80,103.98,102.74,104.96];
+const worldBalance=worldSupply.map((v,i)=>+(v-worldDemand[i]).toFixed(2));
+const lb24=["T10/24","T11/24","T12/24","T1/25","T2/25","T3/25","T4/25","T5/25","T6/25","T7/25","T8/25","T9/25","T10/25","T11/25","T12/25","T1/26","T2/26","T3/26","T4/26","T5/26","T6/26","T7/26","T8/26","T9/26"];
+const brent24=[75.63,74.35,73.86,79.27,75.44,72.73,68.13,64.45,71.44,71.04,67.87,67.99,64.54,63.8,62.54,66.6,70.89,103.13,117.29,107.14,85.4,83.76,91.08,96.02];
+const wti24=[71.98,69.95,70.12,75.74,71.53,68.24,63.54,62.17,68.17,68.39,64.86,63.96,60.89,60.06,57.97,60.04,64.51,91.38,100.32,102.13,84.81,80.46,83.9,91.48];
+const spread24=[3.65,4.4,3.74,3.53,3.9,4.49,4.6,2.29,3.28,2.65,3.01,4.03,3.65,3.73,4.57,6.57,6.38,11.75,16.97,5.01,0.59,3.3,7.18,4.54];
+const yrB=["2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"];
+const brentY=[79.61,111.26,111.57,108.56,98.97,52.32,43.64,54.12,71.33,64.3,41.96,70.86,100.93,82.49,80.52,69.14,90.41];
+const lb36=["T9/23","T10/23","T11/23","T12/23","T1/24","T2/24","T3/24","T4/24","T5/24","T6/24","T7/24","T8/24","T9/24","T10/24","T11/24","T12/24","T1/25","T2/25","T3/25","T4/25","T5/25","T6/25","T7/25","T8/25","T9/25","T10/25","T11/25","T12/25","T1/26","T2/26","T3/26","T4/26","T5/26","T6/26","T7/26","T8/26"];
+const crudeSt=[414.1,421.9,449.7,431.1,421.9,447.2,451.4,460.9,455.9,448.5,433.0,418.3,416.9,425.5,423.4,415.6,423.8,433.8,439.8,440.4,436.1,419.0,426.7,420.7,416.5,421.2,427.5,422.9,420.3,439.3,461.6,459.5,433.7,408.4,407.0,424.5];
+const gasoSt=[227.0,223.5,218.2,237.0,254.1,244.2,227.8,227.1,230.9,231.7,223.8,219.2,221.2,210.9,214.6,231.4,251.1,246.8,237.6,225.5,228.3,232.1,228.4,218.5,220.7,206.0,214.4,234.3,257.9,253.1,240.9,222.3,215.0,214.0,209.7,205.7];
+const distSt=[118.8,111.3,110.8,125.9,130.8,121.1,116.1,115.8,122.5,119.7,126.8,122.7,121.6,112.9,118.1,122.9,118.5,119.2,114.6,107.8,107.6,103.6,113.5,115.9,123.6,111.5,114.3,123.7,127.4,120.8,117.8,103.6,102.3,108.6,107.2,104.2];
+const cushSt=[22.1,21.5,27.7,34.7,28.1,31.0,33.2,33.5,35.4,34.2,29.8,26.4,23.7,25.4,24.2,22.5,20.9,25.7,25.1,25.7,24.1,20.7,22.6,24.2,23.5,22.9,21.3,22.1,24.0,26.5,31.5,29.8,22.4,19.7,21.0,22.5];
+const usProd=[12.88,13.2,13.2,13.2,12.95,13.3,13.12,13.1,13.1,13.2,13.3,13.34,13.25,13.48,13.42,13.6,13.45,13.5,13.58,13.46,13.39,13.43,13.34,13.37,13.5,13.64,13.83,13.84,13.64,13.71,13.66,13.59,13.68,13.81,13.82,13.86];
+const dyY=["2021","2022","2023","2024","2025","2026"];
+const dyV=[138.4,111.8,116.5,124.5,114.6,105.1];
+const ckD=[15.3,16.2,16.1,21.6,23.6,18.7,18.8,20.2,21.3,28.0,24.5,27.6,28.2,35.6,24.5,22.1,25.8,57.8,47.1,55.1,55.6,78.9,85.7,102.8];
+const ckG=[9.3,7.6,7.5,8.2,11.7,13.5,15.7,20.8,15.7,17.3,19.9,19.8,16.3,17.7,11.3,19.5,12.0,17.4,18.8,39.5,41.1,53.9,48.5,48.6];
+const ck321=[11.3,10.4,10.3,12.6,15.6,15.2,16.7,20.6,17.6,20.9,21.4,22.4,20.3,23.7,15.7,20.3,16.6,30.8,28.3,44.7,45.9,62.2,60.9,66.7];
+const prodGas24=brent24.map((v,i)=>+(v+ckG[i]).toFixed(2));
+const prodDiesel24=brent24.map((v,i)=>+(v+ckD[i]).toFixed(2));
+const retailDates=["07/02","07/09","07/16","07/23","07/30","08/06","08/13","08/20","08/27","09/03"];
+const retailE5=[19730,19190,19820,20880,22380,21720,21230,21830,21760,22480];
+const retailRon95=[20410,20000,20550,21430,22850,22320,22110,22660,22600,23270];
+const retailDiesel=[21170,21740,23320,25760,27620,27540,27230,28540,28080,27740];
+const retailYears=["2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026"];
+const retailE5Y=[17320,18240,16780,19880,15510,22550,19970,21180,19810,18430,22480];
+const retailRon95Y=[null,19280,18140,20990,16470,23290,20700,22140,20540,18800,23270];
+const retailDieselY=[null,null,16000,16590,12370,17570,21600,19780,18630,17250,27740];
+const hzLab=["01/01","02/01","03/01","04/01","05/01","06/01","07/01","08/01","09/01","10/01","11/01","12/01","13/01","14/01","15/01","16/01","17/01","18/01","19/01","20/01","21/01","22/01","23/01","24/01","25/01","26/01","27/01","28/01","29/01","30/01","31/01","01/02","02/02","03/02","04/02","05/02","06/02","07/02","08/02","09/02","10/02","11/02","12/02","13/02","14/02","15/02","16/02","17/02","18/02","19/02","20/02","21/02","22/02","23/02","24/02","25/02","26/02","27/02","28/02","01/03","02/03","03/03","04/03","05/03","06/03","07/03","08/03","09/03","10/03","11/03","12/03","13/03","14/03","15/03","16/03","17/03","18/03","19/03","20/03","21/03","22/03","23/03","24/03","25/03","26/03","27/03","28/03","29/03","30/03","31/03","01/04","02/04","03/04","04/04","05/04","06/04","07/04","08/04","09/04","10/04","11/04","12/04","13/04","14/04","15/04","16/04","17/04","18/04","19/04","20/04","21/04","22/04","23/04","24/04","25/04","26/04","27/04","28/04","29/04","30/04","01/05","02/05","03/05","04/05","05/05","06/05","07/05","08/05","09/05","10/05","11/05","12/05","13/05","14/05","15/05","16/05","17/05","18/05","19/05","20/05","21/05","22/05","23/05","24/05","25/05","26/05","27/05","28/05","29/05","30/05","31/05","01/06","02/06","03/06","04/06","05/06","06/06","07/06","08/06","09/06","10/06","11/06","12/06","13/06","14/06","15/06","16/06","17/06","18/06","19/06","20/06","21/06","22/06","23/06","24/06","25/06","26/06","27/06","28/06","29/06","30/06","01/07","02/07","03/07","04/07","05/07","06/07","07/07","08/07","09/07","10/07","11/07","12/07","13/07","14/07","15/07","16/07","17/07","18/07","19/07","20/07","21/07","22/07","23/07","24/07","25/07","26/07","27/07","28/07","29/07","30/07","31/07","01/08","02/08","03/08","04/08","05/08","06/08","07/08","08/08","09/08","10/08","11/08","12/08","13/08","14/08","15/08","16/08","17/08","18/08","19/08","20/08","21/08","22/08","23/08","24/08","25/08","26/08","27/08","28/08","29/08","30/08"];
+const hzTanker=[29,23,34,26,30,31,37,37,40,34,31,34,26,34,35,29,23,20,29,33,29,38,24,21,41,19,30,28,41,39,40,19,41,33,20,36,34,40,32,33,39,49,32,54,53,42,35,40,54,63,55,53,69,65,49,59,45,37,36,5,1,1,0,1,0,1,0,1,1,0,0,0,0,2,0,1,0,0,2,0,0,2,1,2,0,0,1,2,3,2,1,0,2,3,4,0,2,0,5,0,3,3,4,3,4,1,3,12,1,2,3,2,0,2,2,1,2,3,23,4,2,4,1,0,0,0,0,0,1,2,4,1,2,3,2,1,1,1,3,4,2,0,1,2,0,2,1,0,0,0,0,1,3,3,1,0,0,0,1,2,0,2,1,0,0,2,3,0,10,3,12,1,12,12,20,21,17,9,7,13,6,18,15,17,8,16,16,10,8,3,4,3,1,2,5,3,1,1,2,2,2,1,1,0,0,0,2,0,1,3,1,2,3,0,3,4,0,0,4,2,0,2,2,1,2,2,1,1,3,4,4,2,2,1,1,2,4,2,2,0,1,2];
+const hzTotal=[64,51,59,49,61,61,66,62,74,63,64,52,53,61,62,53,38,54,58,58,56,64,48,46,64,43,61,54,72,71,70,49,67,66,43,71,60,60,58,53,65,81,68,103,91,74,54,75,109,115,94,86,127,104,93,116,89,64,57,20,4,4,0,3,2,3,2,2,2,2,1,0,1,7,4,1,0,0,3,0,2,4,2,2,4,2,6,5,6,5,7,1,3,11,4,5,3,3,8,3,7,12,7,5,7,3,8,20,2,3,4,5,3,6,4,3,7,10,39,11,7,6,6,2,0,0,0,0,1,7,7,3,4,10,4,7,3,4,4,8,5,2,6,5,4,4,1,2,1,4,5,2,11,9,3,2,2,2,7,4,3,2,1,0,0,7,10,8,20,9,25,6,16,29,51,46,30,25,16,26,16,29,28,24,17,22,25,26,20,10,7,6,4,10,8,9,6,1,6,4,5,6,6,0,3,2,3,5,5,7,4,8,5,3,6,7,5,2,6,10,3,4,9,3,6,7,1,1,4,6,6,5,4,7,3,3,4,5,2,7,3,6];
+
+barLineChart("chWorldSD",{categories:worldYears,series:[{name:"Cung toàn cầu",color:S3,kind:"line",values:worldSupply},{name:"Cầu toàn cầu",color:S2,kind:"line",values:worldDemand}],unit:"mb/d",digits:2,height:250,zeroBase:false});
+balanceBarChart("chWorldBalance",{labels:worldYears,values:worldBalance,unit:"mb/d",height:230});
+fillTable("tbl-worldbalance",["Năm","Cung toàn cầu (mb/d)","Cầu toàn cầu (mb/d)","Balance: cung - cầu (mb/d)","Đọc nhanh"],worldYears.map((l,i)=>[l,fmt(worldSupply[i],2),fmt(worldDemand[i],2),fmt(worldBalance[i],2),worldBalance[i]>=0?"Dư cung / tồn kho tăng":"Thiếu cung / tồn kho rút"]));
+
+lineChart("chBrent24",{labels:lb24,values:brent24,color:S1,unit:"USD/thùng",digits:2,zeroBase:false,seriesName:"Brent"});
+fillTable("tbl-brent24",["Tháng","USD/thùng"],lb24.map((l,i)=>[l,fmt(brent24[i],2)]));
+
+const confY=yrB.map(y=>y!=="2026");
+barLineChart("chBrentYear",{categories:yrB,series:[{name:"Brent bình quân năm",color:S1,values:brentY,confArr:confY}],unit:"USD/thùng",digits:2,height:250});
+fillTable("tbl-brentyear",["Năm","USD/thùng"],yrB.map((l,i)=>[l,fmt(brentY[i],2)]));
+
+barLineChart("chBrentWti",{categories:lb24,series:[{name:"Brent",color:S1,kind:"line",values:brent24},{name:"WTI",color:S2,kind:"line",values:wti24}],unit:"USD/thùng",digits:2,height:250,zeroBase:false});
+fillTable("tbl-bw",["Tháng","Brent","WTI","Chênh lệch"],lb24.map((l,i)=>[l,fmt(brent24[i],2),fmt(wti24[i],2),fmt(spread24[i],2)]));
+
+lineChart("chCrudeStock",{labels:lb36,values:crudeSt,color:S7,unit:"triệu thùng",digits:1,zeroBase:false,seriesName:"Tồn kho dầu thô Mỹ"});
+fillTable("tbl-crudestock",["Tháng","Triệu thùng"],lb36.map((l,i)=>[l,fmt(crudeSt[i],1)]));
+
+barLineChart("chProdStock",{categories:lb36,series:[{name:"Tồn kho xăng",color:S4,kind:"line",values:gasoSt},{name:"Tồn kho distillate",color:S2,kind:"line",values:distSt}],unit:"triệu thùng",digits:1,height:250,zeroBase:false});
+fillTable("tbl-prodstock",["Tháng","Xăng","Distillate"],lb36.map((l,i)=>[l,fmt(gasoSt[i],1),fmt(distSt[i],1)]));
+
+lineChart("chCushing",{labels:lb36,values:cushSt,color:S5,unit:"triệu thùng",digits:1,zeroBase:false,seriesName:"Tồn kho Cushing"});
+fillTable("tbl-cushing",["Tháng","Triệu thùng"],lb36.map((l,i)=>[l,fmt(cushSt[i],1)]));
+
+lineChart("chUsProd",{labels:lb36,values:usProd,color:S3,unit:"triệu thùng/ngày",digits:2,zeroBase:false,seriesName:"Sản lượng dầu Mỹ"});
+fillTable("tbl-usprod",["Tháng","Triệu thùng/ngày"],lb36.map((l,i)=>[l,fmt(usProd[i],2)]));
+
+barLineChart("chDistYear",{categories:dyY,series:[{name:"Tồn kho distillate bình quân tháng 8",color:S2,values:dyV}],unit:"triệu thùng",digits:1,height:240});
+fillTable("tbl-distyear",["Năm","Triệu thùng (bình quân tháng 8)"],dyY.map((l,i)=>[l,fmt(dyV[i],1)]));
+
+barLineChart("chCrack",{categories:lb24,series:[{name:"Crack diesel",color:S2,kind:"line",values:ckD},{name:"Crack xăng",color:S4,kind:"line",values:ckG},{name:"Crack 3-2-1",color:S1,kind:"line",values:ck321}],unit:"USD/thùng",digits:1,height:280});
+fillTable("tbl-crack",["Tháng","Crack diesel","Crack xăng","Crack 3-2-1"],lb24.map((l,i)=>[l,fmt(ckD[i],1),fmt(ckG[i],1),fmt(ck321[i],1)]));
+
+/* Giá sản phẩm quốc tế proxy, thay cho snapshot một kỳ */
+barLineChart("chMoit",{categories:lb24,series:[{name:"Brent",color:S7,kind:"line",values:brent24},{name:"Xăng USGC proxy",color:S4,kind:"line",values:prodGas24},{name:"Diesel USGC proxy",color:S2,kind:"line",values:prodDiesel24}],unit:"USD/thùng",digits:1,height:250,zeroBase:false});
+fillTable("tbl-moit",["Tháng","Brent","Xăng proxy","Diesel proxy","Diesel - Brent"],lb24.map((l,i)=>[l,fmt(brent24[i],2),fmt(prodGas24[i],2),fmt(prodDiesel24[i],2),fmt(ckD[i],1)]));
+barLineChart("chRetailFuelMini",{categories:retailDates,series:[{name:"E5 RON 92-II",color:S4,kind:"line",values:retailE5},{name:"E10 RON 95-III",color:S3,kind:"line",values:retailRon95},{name:"DO 0,05S-II",color:S2,kind:"line",values:retailDiesel}],unit:"đ/lít",digits:0,height:250,zeroBase:false});
+fillTable("tbl-retailmini",["Mốc giá","E5 RON 92-II","E10 RON 95-III","DO 0,05S-II"],retailDates.map((l,i)=>[l,fmt(retailE5[i],0),fmt(retailRon95[i],0),fmt(retailDiesel[i],0)]));
+barLineChart("chRetailYear",{categories:retailYears,series:[{name:"E5 RON 92-II",color:S4,kind:"line",values:retailE5Y},{name:"RON95/E10 RON95-III",color:S3,kind:"line",values:retailRon95Y},{name:"DO 0,05S-II",color:S2,kind:"line",values:retailDieselY}],unit:"đ/lít",digits:0,height:250,zeroBase:false});
+barLineChart("chRetailFuel",{categories:retailDates,series:[{name:"E5 RON 92-II",color:S4,kind:"line",values:retailE5},{name:"E10 RON 95-III",color:S3,kind:"line",values:retailRon95},{name:"DO 0,05S-II",color:S2,kind:"line",values:retailDiesel}],unit:"đ/lít",digits:0,height:250,zeroBase:false});
+fillTable("tbl-retailyear",["Năm","E5 RON 92-II","RON95/E10 RON95-III","DO 0,05S-II","Mốc"],retailYears.map((l,i)=>[l,retailE5Y[i]==null?"—":fmt(retailE5Y[i],0),retailRon95Y[i]==null?"—":fmt(retailRon95Y[i],0),retailDieselY[i]==null?"—":fmt(retailDieselY[i],0),l==="2026"?"03/09/2026":"mốc cuối năm"]));
+fillTable("tbl-retailfuel",["Mốc giá","E5 RON 92-II","E10 RON 95-III","DO 0,05S-II"],retailDates.map((l,i)=>[l,fmt(retailE5[i],0),fmt(retailRon95[i],0),fmt(retailDiesel[i],0)]));
+
+/* Khai thác dầu thô và khí Việt Nam trong nước: chart năm + chart tháng do app/oil-output.js dựng từ data/oil-output.js (04/12/2026) */
+
+/* Sản lượng khí vào bờ và LNG */
+const gasYears=["2021","2022","2023","2024","2025","2026 KH"];
+const gasDom=[7386,7994,7473,6400,5861,6535];
+const gasLng=[null,null,85,400,539,900];
+const gasConf=[true,true,true,true,true,false];
+barLineChart("chGasVol",{categories:gasYears,series:[{name:"Khí ẩm nội địa",color:S1,values:gasDom,confArr:gasConf},{name:"LNG nhập khẩu",color:S3,values:gasLng,confArr:gasConf}],unit:"triệu m³",digits:0,height:250,stackable:true});
+fillTable("tbl-gasvol",["Năm","Khí ẩm nội địa (triệu m³)","LNG nhập khẩu (triệu m³)"],gasYears.map((l,i)=>[l,fmt(gasDom[i],0),gasLng[i]==null?"không có số liệu":fmt(gasLng[i],0)]));
+
+/* Cơ cấu hộ tiêu thụ khí 2025 */
+const gasCust=[{label:"Thị phần khí khô",value:100,color:S1},{label:"Thị phần LPG bán buôn",value:70,color:S3},{label:"Sản lượng đạm cả nước",value:70,color:S4},{label:"Sản lượng điện quốc gia",value:6.3,color:S7}];
+hbarCompare("chGasCustomer",{items:gasCust,unit:"%",digits:1});
+fillTable("tbl-gascust",["Chỉ tiêu","Tỷ trọng (%)","Nguồn công bố"],[["Thị phần khí khô trong nước","100,0","Năng lượng Việt Nam"],["Thị phần LPG bán buôn","70,0","Năng lượng Việt Nam"],["Đóng góp sản lượng đạm cả nước","70,0","ĐHĐCĐ PV GAS 2026"],["Đóng góp sản lượng điện quốc gia","6,3","ĐHĐCĐ PV GAS 2026"]]);
+
+/* BSR biên lợi nhuận gộp */
+const bsrYears=["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"];
+const bsrMarginRaw=[10.32,8.59,11.18,1.69,2.79,-3.84,7.62,9.63,6.62,0.40,4.32];
+const bsrMargin=bsrMarginRaw.map(v=>v<0?null:v);
+barLineChart("chBsrMargin",{categories:bsrYears,series:[{name:"Biên lợi nhuận gộp",color:S8,values:bsrMargin}],unit:"%",digits:2,height:250});
+fillTable("tbl-bsr",["Năm","Biên lợi nhuận gộp (%)"],bsrYears.map((l,i)=>[l,fmt(bsrMarginRaw[i],2)]));
+
+/* PLX tồn kho cuối quý */
+const plxQ=["Q2/25","Q3/25","Q4/25","Q1/26","Q2/26","Q3/26"];
+const plxStock=[17005.2,16852.5,14032.3,36266.2,20512.2,29664.3];
+const plxBrentEnd=[68,69,61,127,70,116];
+const plxNpat=[1424.4,706,685.6,-662.5,3052.2,1363.1];
+const plxProv=[-215.8,-235.2,-170.5,-6512.3,-436.8,-368.6];
+barLineChart("chPlx",{categories:plxQ,series:[{name:"Hàng tồn kho cuối quý",color:S3,values:plxStock}],unit:"tỷ đồng",digits:0,height:250});
+fillTable("tbl-plx",["Quý","Tồn kho cuối quý (tỷ đ)","Brent cuối quý (USD/thùng)","Lợi nhuận sau thuế (tỷ đ)","Dự phòng giảm giá tồn kho (tỷ đ)"],plxQ.map((l,i)=>[l,fmt(plxStock[i],0),fmt(plxBrentEnd[i],0),fmt(plxNpat[i],1),fmt(plxProv[i],1)]));
+
+/* Lưu lượng tàu qua eo Hormuz */
+barLineChart("chHormuzM",{categories:hzLab,series:[{name:"Tàu chở dầu",color:S2,kind:"line",values:hzTanker}],unit:"lượt tàu/ngày",digits:0,height:220});
+fillTable("tbl-hormuz",["Ngày (2026)","Tàu chở dầu","Tổng số tàu"],hzLab.map((l,i)=>[l,fmt(hzTanker[i],0),fmt(hzTotal[i],0)]));
+
+/* ---- Cong cua che do: du dia cong suat, gian doan, duong cong, vi the ---- */
+const spLab=["T1/24","T2/24","T3/24","T4/24","T5/24","T6/24","T7/24","T8/24","T9/24","T10/24","T11/24","T12/24","T1/25","T2/25","T3/25","T4/25","T5/25","T6/25","T7/25","T8/25","T9/25","T10/25","T11/25","T12/25","T1/26","T2/26","T3/26","T4/26","T5/26","T6/26","T7/26"];
+const spVal=[3.44,3.29,3.13,3.15,3.44,3.86,3.52,3.48,3.85,3.78,3.88,3.96,4.02,4.03,3.69,3.94,3.75,3.05,3.48,3.56,2.57,3.0,3.08,3.0,2.96,2.21,0.07,0.11,0.03,0.02,0.02];
+const ouVal=[1.56,1.41,1.27,1.37,1.28,1.3,1.22,1.38,1.8,1.39,1.2,1.02,1.07,0.93,1.07,0.97,0.9,1.13,1.05,1.02,0.92,0.87,0.93,0.89,1.02,0.94,8.56,11.0,11.68,8.98,7.04];
+barLineChart("chSpare",{categories:spLab,series:[{name:"Dư địa công suất OPEC",color:"#59C5C8",kind:"line",values:spVal},{name:"Gián đoạn ngoài kế hoạch",color:"#861C52",kind:"line",values:ouVal}],unit:"triệu thùng/ngày",digits:2,height:280});
+fillTable("tbl-spare",["Tháng","Dư địa công suất (triệu thùng/ngày)","Gián đoạn ngoài kế hoạch"],spLab.map((l,i)=>[l,fmt(spVal[i],2),ouVal[i]==null?"—":fmt(ouVal[i],2)]));
+
+const cvLab=["T10/26","T11/26","T12/26","T1/27","T2/27","T3/27","T4/27","T6/27","T9/27","T12/27"];
+const cvPx=[90.55,87.73,84.66,81.89,79.47,77.56,76.03,73.86,71.89,70.72];
+lineChart("chCurve",{labels:cvLab,values:cvPx,color:S1,unit:"USD/thùng",digits:2,zeroBase:false,seriesName:"Giá hợp đồng kỳ hạn WTI"});
+fillTable("tbl-curve",["Tháng đáo hạn","USD/thùng","Chênh so tháng gần nhất"],cvLab.map((l,i)=>[l,fmt(cvPx[i],2),i===0?"—":fmt(cvPx[i]-cvPx[0],2)]));
+
+const cotLab=["07/01","14/01","21/01","28/01","04/02","11/02","18/02","25/02","04/03","11/03","18/03","25/03","01/04","08/04","15/04","22/04","29/04","06/05","13/05","20/05","27/05","03/06","10/06","17/06","24/06","01/07","08/07","15/07","22/07","29/07","05/08","12/08","19/08","26/08","02/09","09/09","16/09","23/09","30/09","07/10","14/10","21/10","28/10","04/11","10/11","18/11","25/11","02/12","09/12","16/12","23/12","30/12","06/01","13/01","20/01","27/01","03/02","10/02","17/02","24/02","03/03","10/03","17/03","24/03","31/03","07/04","14/04","21/04","28/04","05/05","12/05","19/05","26/05","02/06","09/06","16/06","23/06","30/06","07/07","14/07","21/07","28/07","04/08","11/08","18/08","25/08"];
+const cotNet=[253.9,236.2,247.4,191.5,144.1,130.3,105.9,68.8,98.6,107.7,92.3,93.2,101.4,48.5,79.9,131.7,140.0,128.6,118.1,111.9,103.9,144.6,161.6,170.6,161.5,174.6,145.7,91.8,98.2,97.4,81.3,48.9,27.4,24.6,27.3,10.0,36.8,26.5,14.1,-17.5,-18.8,-38.2,-8.6,7.7,-11.6,-12.7,-37.0,-34.8,6.9,0.1,11.4,15.7,24.5,47.6,47.5,59.0,76.8,79.1,63.8,67.7,68.4,92.1,96.4,94.3,73.3,78.7,98.4,99.9,80.3,70.8,72.8,98.2,79.9,90.8,94.7,96.2,82.9,81.3,64.0,62.0,64.0,92.9,87.0,79.9,87.5,84.0];
+lineChart("chCot",{labels:cotLab,values:cotNet,color:S7,unit:"nghìn hợp đồng",digits:1,zeroBase:false,seriesName:"Vị thế ròng của quỹ đầu cơ"});
+fillTable("tbl-cot",["Tuần (ngày/tháng)","Vị thế ròng (nghìn hợp đồng)"],cotLab.map((l,i)=>[l,fmt(cotNet[i],1)]));
+
+sparkline("spk-brent",brent24.slice(-8),S1);
+sparkline("spk-crack",ckD.slice(-8),S2);
+sparkline("spk-dist",distSt.slice(-8),S2);
+sparkline("spk-crude",crudeSt.slice(-8),S7);
+
+/* ---------- tab và kịch bản ---------- */
+function showMajorTab(key, btn){
+  document.querySelectorAll(".majorpane").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".majortabbtn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll('.majorpane[data-tab="'+key+'"]').forEach(x=>x.classList.add("active"));
+  const activeBtn = btn || Array.from(document.querySelectorAll(".majortabbtn")).find(x => (x.getAttribute("onclick") || "").indexOf("'"+key+"'") >= 0);
+  if(activeBtn) activeBtn.classList.add("active");
+  if(location.hash !== "#"+key) history.replaceState(null, "", "#"+key);
+}
+const scenarioText = {
+  base:"<b>Kịch bản cơ sở — Brent 85 đến 100 USD/thùng.</b> Giả định: gián đoạn kéo dài nhưng không leo thang thêm; tồn kho distillate Mỹ phục hồi chậm về vùng 110–120 triệu thùng; crack diesel hạ dần từ vùng 100 xuống 50–70 USD/thùng trong 2–3 quý. Hàm ý: biên lọc dầu vẫn tốt hơn trung bình nhiều năm nhưng không còn ở mức cực đoan; nhóm dịch vụ thượng nguồn tiếp tục chạy theo tiến độ dự án đã ký chứ không theo giá dầu giao ngay. <b>Ngưỡng làm kịch bản này sai:</b> tồn kho distillate Mỹ thủng 100 triệu thùng, hoặc crack diesel vượt 120 USD/thùng trong hai tuần liên tiếp.",
+  bull:"<b>Kịch bản tăng — Brent vượt 110 USD/thùng.</b> Giả định: leo thang làm mất thêm dòng chảy vật chất chứ không chỉ là phần bù rủi ro; tồn kho distillate tiếp tục rút xuống dưới 100 triệu thùng; nguồn dầu thô cho nhà máy Nghi Sơn bị gián đoạn thật sự. Hàm ý hai chiều: crack càng giãn, nhưng <b>rủi ro thiếu nguyên liệu đầu vào lấn át</b> — nhà máy có crack cao mà không có dầu để chạy thì crack không có ý nghĩa. <b>Ngưỡng làm kịch bản này sai:</b> lưu lượng tàu qua eo Hormuz phục hồi về vùng 50 lượt/ngày như tháng 2/2026, hoặc tồn kho dầu thô Mỹ tăng liên tiếp trên 4 tuần trong khi crack thu hẹp.",
+  bear:"<b>Kịch bản giảm — Brent dưới 75 USD/thùng.</b> Giả định: dòng chảy bình thường hóa nhanh hơn dự kiến; nhu cầu yếu theo hướng IEA đang dự báo và OPEC tiếp tục hạ outlook; tồn kho sản phẩm hồi phục về vùng trung bình 5 năm. Hàm ý: biên lọc dầu về mặt bằng bình thường; khâu phân phối chịu áp lực lỗ hàng tồn kho nếu giá giảm nhanh trong quý. <b>Ngưỡng làm kịch bản này sai:</b> crack diesel giữ trên 60 USD/thùng qua một tháng dù giá dầu thô giảm — dấu hiệu nút thắt lọc dầu chưa được gỡ."
+};
+function selectScenario(key, elx){
+  document.querySelectorAll(".scenario").forEach(x=>x.classList.remove("active"));
+  elx.classList.add("active");
+  document.getElementById("scenarioDetail").innerHTML=scenarioText[key];
+}
+if(document.querySelector(".scenario"))selectScenario("base", document.querySelector(".scenario")); // khối kịch bản ở tab Động lực · Rủi ro đã bỏ 25/11/2026
+const initialTab = (location.hash || "").replace("#", "");
+if(document.querySelector('.majorpane[data-tab="'+initialTab+'"]')) showMajorTab(initialTab);
+window.addEventListener("hashchange", () => {
+  const nextTab = (location.hash || "").replace("#", "");
+  if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
+});
+
+</script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
+<script>window.SECTOR_CYCLE_KEY='oil';window.SECTOR_CYCLE_TAB='mt15';</script>
+</body>
+</html>

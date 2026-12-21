@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt14, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Dược & y tế Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/sector-boot.js?v=e24b91b2110c"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/chart-types.js?v=97e32985ca2f"></script>
+<script src="app/value-chain.js?v=a597c7c73610" defer></script>
+<script src="app/data-math.js?v=ed6356aac3af" defer></script>
+<script src="../data/pharma-public-data.js?v=fc5081e998e1" defer></script>
+<script src="app/sector-visuals.js?v=bc0e8465725c" defer></script>
+<script src="app/pharma-dashboard.js?v=62fe32344842" defer></script>
+<script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
+<script src="app/share-image.js?v=7a5c6618ccbd" defer></script>
+<script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
+<script src="app/dashboard-ui.js?v=08a5cb16b308" defer></script>
+<script src="app/sector-smart.js?v=a3ea2a3e8148" defer></script>
+<script src="../data/company-valuation.js?v=de7856bac61f" defer></script>
+<script src="../data/company-quarterly.js?v=2d750b7dcf6a" defer></script>
+<script src="app/company-trend.js?v=cbd06a3f5d6f" defer></script>
+<script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
+<script src="app/research-layout.js?v=11ad76a29d87" defer></script>
+<script src="../data/pharma-policy.js?v=8b8c41c489ea" defer></script>
+<script src="app/pharma-policy.js?v=c2e97128bf75" defer></script>
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<script src="app/pharma-frame.js?v=ccc6f671c0a5" defer></script>
+<script src="app/research-sources.js?v=2e0a8424c403" defer></script>
+<script src="app/research-editorial.js?v=90a4cea655a1" defer></script>
+<script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
+<script src="../data/pharma-manual.js?v=17996f771007" defer></script>
+<script src="../data/pharma-financials.js?v=3cfe6bc0d864" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="app/sector-companies.js?v=147d8d41e151" defer data-label="dược"></script>
+<script src="../data/consensus-pharma.js?v=ba51212b9470" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/peer-valuation.js?v=214cd37392cf" defer data-auto></script>
+<script src="../data/valuation-daily/pharma.js?v=8d2f047e2f8c" defer></script>
+<script src="../data/valuation-backtest/pharma.js?v=d30102b06639" defer></script>
+<script src="app/valuation-history-chart.js?v=7a82fdf1a53d" defer></script>
+<script src="../data/valuation-backtest/rs.js?v=3bad6f779f70" defer></script>
+<script src="app/valuation-backtest.js?v=0ee9a7b72e8e" defer></script>
+<script src="app/pharma-finance.js?v=74deb475464a" defer></script>
+<script src="app/pharma-production-math.js?v=62c89b3e2f94" defer></script>
+<script src="../data/pharma-news.js?v=b8f7e95e51bb" defer></script>
+<script src="app/pharma-news.js?v=b28b8b6ba4e3" defer></script>
+<link rel="stylesheet" href="app/pharma-policy.css?v=eafb31f6f54b">
+<link rel="stylesheet" href="app/pharma-news.css?v=3b709958c36c">
+<script src="app/table-fold.js?v=ef1324e22786" defer></script>
+<script src="app/motion.js?v=fdb0c76dabb8" defer></script>
+<script src="app/stock-dom.js?v=8e2aed9c870e" defer></script>
+<script src="app/layout-balance.js?v=1266e321a8da" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="app/source-gap.js?v=f5423408804a" defer></script>
+<script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
+<script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
+<script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<script src="app/price-ticker.js?v=9869fca8a959" defer></script>
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<link rel="stylesheet" href="app/pharma-eco.css?v=2b111775617f">
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/pharma.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="pharma" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<style>
+  /* 03/12/2026: sub-tab Toàn ngành (Pharmaceutical Market Monitor) và Kênh bệnh viện & đấu thầu (Tender Monitor) giữ hàng 6 ô số theo đặc tả, không dùng dải tóm tắt tự sinh */
+  #pane-mt2 .pp-pane:not([data-sub="all"]):not([data-sub="etc"]) .pp-kpis,
+  #pane-mt2 .pp-flow { display: none !important; }
+</style>
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=387221fa76ea" defer></script>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<link rel="stylesheet" href="app/sector-present.css?v=3f5724d7b2ed">
+<link rel="stylesheet" href="app/sector-present-duoc.css?v=70a88d25f2a8">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<body data-sector="pharma">
+<nav data-site-navigation="pharma" aria-label="Điều hướng dashboard ngành"></nav>
+<div class="fiscbar"><span>Dashboard ngành · Dược &amp; y tế · khung nghiên cứu gốc 12/10/2026 · rà soát 18/12/2026</span></div>
+
+<nav class="majortabs">
+  <button class="majortabbtn active" onclick="showMajorTab('mt1',this)">1. Tổng quan ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt2',this)">2. Cung – Cầu</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt3',this)">3. Giá – Chi phí – Margin</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt4',this)">4. Policy / Trade / Tax</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt6',this)">6. Key players</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt7',this)">7. Chủ đề nóng</button>
+</nav>
+
+<div class="container">
+  <section class="hero">
+    <h1>Bức tranh ngành <em>dược &amp; y tế</em> Việt Nam</h1>
+    <p>Cầu tăng theo dân số già và BHYT; biên nhà sản xuất chịu tác động của giá API nhập, tỷ giá và giá trúng thầu (giả thuyết, chưa có chuỗi đơn giá API).</p>
+    <div class="tagrow">
+      <span class="tag">Bản nghiên cứu: 12/10/2026 · rà 09/11/2026</span>
+      <span class="tag">Nhập khẩu, IIP, CPI, tỷ giá: NSO, Hải quan</span>
+    </div>
+    <div class="insight" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot"><b>Đọc nhanh:</b> nhập khẩu thuốc và nguyên liệu (Hải quan), IIP thuốc, CPI y tế, tỷ giá, GDP y tế và P/E ngành dược đang tự cập nhật — câu tóm tắt số mới nhất được viết lại từ dữ liệu khi trang nạp. BHYT 11T/2026: <b>≈187 triệu lượt</b> (+5,27%), chi phí KCB <b>≈166.814 tỷ</b> — xấp xỉ cả năm 2025.</div>
+  </section>
+  <div class="majorpane active" data-tab="mt1" id="pane-mt1">
+    <div class="sectionhead"><div><h2>1. Tổng quan ngành dược &amp; y tế</h2><p>8 doanh nghiệp: dược phẩm (DHG, IMP, DBD, TRA, DMC, DVN), dịch vụ y tế (FRT – Long Châu, TNH).</p></div></div>
+    <section class="grid kpis">
+      <div class="kpi"><div class="label">Thuốc nhập khẩu</div><div class="value">—</div><div class="delta"></div><div class="sub">Hải quan</div><div id="spk-import"></div></div>
+      <div class="kpi"><div class="label">IIP sản xuất thuốc</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-iip"></div></div>
+      <div class="kpi"><div class="label">P/E ngành dược</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-pe"></div></div>
+      <!-- 03/12/2026: ô số Toàn ngành (pharma-market.js điền) -->
+      <div class="kpi"><div class="label">Quy mô thị trường dược</div><div class="value">—</div><div class="delta"></div><div class="sub">IMARC</div><div id="spk-mk-size"></div></div>
+      <div class="kpi"><div class="label">Chi tiêu thuốc bình quân</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-mk-capita"></div></div>
+      <div class="kpi"><div class="label">Tăng trưởng IIP sản xuất dược</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-mk-iip"></div></div>
+      <div class="kpi"><div class="label">Nhập khẩu dược phẩm</div><div class="value">—</div><div class="delta"></div><div class="sub">Hải quan</div><div id="spk-mk-import"></div></div>
+      <div class="kpi"><div class="label">Nhập khẩu nguyên phụ liệu dược</div><div class="value">—</div><div class="delta"></div><div class="sub">Hải quan</div><div id="spk-mk-api"></div></div>
+      <div class="kpi"><div class="label">Tỷ lệ bao phủ BHYT</div><div class="value">—</div><div class="delta"></div><div class="sub">BHXH</div><div id="spk-mk-bhyt"></div></div>
+      <!-- 28/11/2026: ô số thêm cho sub-tab Bức tranh ngành (pharma-dashboard.js điền) -->
+      <!-- 03/12/2026: ô số Pharmaceutical Tender Monitor (pharma-tender.js điền) -->
+      <div class="kpi"><div class="label">Giá trị trúng thầu thuốc</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-td-total"></div></div>
+      <div class="kpi"><div class="label">Giá trị thuốc sản xuất trong nước</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-td-vn"></div></div>
+      <div class="kpi"><div class="label">Tỷ trọng thuốc trong nước</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-td-vnshare"></div></div>
+      <div class="kpi"><div class="label">Tỷ trọng nhóm generic 1 và 2</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-td-g12"></div></div>
+      <div class="kpi"><div class="label">Cơ sở mua sắm có dữ liệu</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-td-buy"></div></div>
+      <div class="kpi"><div class="label">Mặt hàng trúng thầu</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-td-prod"></div></div>
+      <div class="kpi"><div class="label">GDP y tế &amp; cứu trợ xã hội</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-gdp"></div></div>
+      <div class="kpi"><div class="label">Nhà thuốc Long Châu</div><div class="value">—</div><div class="delta"></div><div class="sub">FRT</div><div id="spk-lc"></div></div>
+      <div class="kpi"><div class="label">Dân số từ 65 tuổi</div><div class="value">—</div><div class="delta"></div><div class="sub">World Bank</div><div id="spk-pop65"></div></div>
+    </section>
+    <div class="grid two">
+      <div data-block-id="duoc-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"></div>
+      <div class="card" data-block-id="duoc-02" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Vị trí trong chu kỳ</h3>
+        <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Cầu tăng chủ yếu nhờ chi/lượt.</mark> Chi KCB BHYT 2025 <b>166,4 nghìn tỷ đồng (+16,4%)</b> trong khi lượt khám <b>195,1 triệu (+4,8%)</b> (BHXH); bao phủ BHYT <b>95,1%</b> dân số, tiền thuốc bình quân <b>78,3 USD/người</b> (Cục Quản lý Dược).</p>
+        <p style="font-size:12.5px;line-height:1.65" id="duoc-02-earn"><mark class="key-phrase">Lợi nhuận sản xuất phân hóa.</mark> <span data-fin-summary>Số LNST cổ đông mẹ theo BCTC quý ở bảng Key players và chart Tài chính ngành.</span></p>
+        <div class="chart-title" style="margin-top:6px">Dân số từ 65 tuổi trở lên</div><div class="chart-sub">% tổng dân số · năm</div><div id="chPop65"></div>
+        <p style="font-size:12.5px;line-height:1.65;margin-bottom:0"><mark class="key-phrase">Khung pháp lý mới đã vào guồng.</mark> Luật Dược sửa đổi hiệu lực <b>1/7/2025</b>; Thông tư 40/2025 về đấu thầu thuốc hiệu lực <b>25/10/2025</b>.</p>
+        <div class="source-note">Nguồn: <a href="https://stockbiz.vn/tin-tuc/cuoc-chien-moi-cua-nganh-duoc/40361759" target="_blank" rel="noopener">Stockbiz – Cục QLD</a> · <a href="https://daibieunhandan.vn/bao-hiem-xa-hoi-viet-nam-no-luc-but-pha-vung-tru-cot-an-sinh-10401248.html" target="_blank" rel="noopener">Đại biểu Nhân dân – BHXH</a> · <a href="https://vcci.com.vn/tin-tuc/nhieu-diem-sang-trong-buc-tranh-ban-nien-2026-cua-nganh-duoc" target="_blank" rel="noopener">VCCI</a></div>
+      </div>
+    </div>
+    <div data-block-id="duoc-gmp" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot"></div>
+    <div class="card sector-valuation" style="margin-top:14px" data-block-id="duoc-03" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Định giá ngành dược — theo phiên</div>
+        <div class="chart-sub">lần · rổ mã theo dõi (VNDirect) · mỗi 5 phiên</div>
+        <div id="chSectorVal"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-sector-val"></table></div></details>
+    </div>
+    <div class="pharma-tender">
+      <div class="card" data-block-id="duoc-05" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Đấu thầu thuốc &amp; BHYT</div>
+        <div class="chart-sub">kỳ công bố gần nhất</div>
+        <div class="tablewrap"><table class="compare-table"><thead><tr><th>Chỉ tiêu</th><th>Số</th><th>Ý nghĩa</th><th>Nguồn</th></tr></thead><tbody>
+        <tr><td>Chi phí KCB BHYT 11T/2026</td><td><b>≈166.814 tỷ đồng</b> (≈ 100% mức cả năm 2025: 166,4 nghìn tỷ; 9T: &gt;133.300 tỷ)</td><td>Quỹ BHYT là người trả chính của kênh ETC</td><td><a href="https://thitruongtaichinhtiente.vn/gan-23-trieu-nguoi-tham-gia-bhxh-hon-99-trieu-nguoi-tham-gia-bhyt-87522.html" target="_blank" rel="noopener">Bộ Tài chính qua TT Tài chính Tiền tệ 04/12/2026</a> · <a href="https://thoibaotaichinhvietnam.vn/bao-hiem-xa-hoi-viet-nam-don-luc-ve-dich-nam-2026-205083.html" target="_blank" rel="noopener">9T: Thời báo Tài chính</a></td></tr>
+        <tr><td>Lượt KCB BHYT 11T/2026</td><td><b>≈187 triệu lượt</b> (+5,27% so cùng kỳ; cả năm 2025: 195,1 triệu)</td><td>Cầu thuốc kê đơn tại bệnh viện</td><td><a href="https://thitruongtaichinhtiente.vn/gan-23-trieu-nguoi-tham-gia-bhxh-hon-99-trieu-nguoi-tham-gia-bhyt-87522.html" target="_blank" rel="noopener">TT Tài chính Tiền tệ 04/12/2026</a> · <a href="https://daibieunhandan.vn/bao-hiem-xa-hoi-viet-nam-no-luc-but-pha-vung-tru-cot-an-sinh-10401248.html" target="_blank" rel="noopener">Đại biểu Nhân dân (2025)</a></td></tr>
+        <tr><td>Bao phủ BHYT 2025</td><td><b>95,1%</b> dân số</td><td>Gần toàn dân: tăng trưởng tiếp theo đến từ chi/lượt</td><td>Đại biểu Nhân dân</td></tr>
+        <tr><td>Thông tư 40/2025/TT-BYT (thay TT 07/2024)</td><td>Hiệu lực <b>25/10/2025</b></td><td>Khung đấu thầu thuốc tại cơ sở y tế công lập</td><td><a href="https://hethongphapluat.com/phap-luat/node/2259" target="_blank" rel="noopener">Hệ thống pháp luật</a></td></tr>
+        <tr><td>Kênh ETC (bệnh viện) / OTC (nhà thuốc) 2023</td><td><b>40%</b> (3,4 tỷ USD, +4 điểm %) / <b>60%</b> (5,1 tỷ USD)</td><td>ETC tăng tỷ trọng: lợi cho doanh nghiệp có thuốc trúng thầu nhóm cao</td><td><a href="https://www.imexpharm.com/Data/Sites/1/media/ir/analyst%20report/vdsc_nganh-duoc_01jan2024_vie.pdf" target="_blank" rel="noopener">VDSC (IQVIA)</a></td></tr><tr><td>Nhóm 1</td><td>Toàn bộ dây chuyền <b>EU-GMP</b> hoặc tương đương tại nước SRA/EMA; biệt dược gốc; hoặc sản xuất tại VN trên dây chuyền EU-GMP và được nước SRA/EMA cấp phép</td><td rowspan="5">Nhóm càng cao càng ít đối thủ, giá trúng thầu cao hơn; IMP, DHG, DBD đầu tư nhà máy EU-GMP để vào nhóm 1–2</td><td><a href="https://vnras.com/thong-tu-so-40-2025-tt-byt-quy-dinh-ve-dau-thau-thuoc-tai-co-so-y-te-cong-lap/" target="_blank" rel="noopener">TT 40/2025, Điều 4</a></td></tr><tr><td>Nhóm 2</td><td>Toàn bộ dây chuyền <b>EU-GMP</b> (hoặc tương đương) được Việt Nam công bố; hoặc <b>PIC/s-GMP</b> tại nước thành viên PIC/s và ICH</td><td>TT 40/2025</td></tr><tr><td>Nhóm 3</td><td>Có chứng minh <b>tương đương sinh học</b></td><td>TT 40/2025</td></tr><tr><td>Nhóm 4</td><td>Sản xuất toàn bộ tại Việt Nam trên dây chuyền <b>GMP</b></td><td>TT 40/2025</td></tr><tr><td>Nhóm 5</td><td>Thuốc có giấy đăng ký lưu hành/giấy phép nhập khẩu, không thuộc nhóm trên</td><td>TT 40/2025</td></tr>
+        </tbody></table></div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Số 11T/2026 trích Báo cáo KT-XH tháng 11 của Bộ Tài chính qua báo (cả hai số đều "khoảng"; ghi "chi phí KCB", 9T là "đề nghị thanh toán" của BHXH — có thể lệch định nghĩa); tỷ lệ ≈100% tự tính so số cả năm 2025 (166,4 nghìn tỷ, 195,1 triệu lượt; BHXH công bố 17/04/2026, cùng bộ số với sub-tab An sinh xã hội). Các con số 161.628 tỷ / 195,5 triệu lượt từng ghi ở đây là số ước tính cũ, đã thay. Tỷ trọng ETC/OTC mới nhất có nguồn là năm 2023 (IQVIA qua VDSC); slide IMP ghi 41/59 cho MAT Q3/2024 nhưng chỉ đọc được từ biểu đồ nên chưa dùng.</div></details>
+      </div>
+    </div>
+  </div>
+  <div class="majorpane" data-tab="mt2" id="pane-mt2">
+  <div id="pharma-market" hidden></div>
+  <div id="pharma-tender" hidden></div>
+  <div id="pharma-care" hidden></div>
+  <div id="pharma-social" hidden></div>
+  <section class="section">
+    <div class="sectionhead"><div><h2>2. Cung – Cầu</h2><p>Cầu là tiền thuốc, BHYT và lượt khám; cung là thuốc sản xuất trong nước, thuốc nhập và mạng lưới nhà thuốc, bệnh viện.</p></div></div>
+    <h3 class="subhead">Dược phẩm</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="duoc-10" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Nhập khẩu thuốc thành phẩm và nguyên liệu dược</div>
+        <div class="chart-sub">triệu USD · theo tháng</div>
+        <div id="chImports"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-imports"></table></div></details>
+      </div>
+      <div class="card" data-block-id="duoc-11" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">IIP sản xuất thuốc, hóa dược, dược liệu</div>
+        <div class="chart-sub">% so cùng kỳ · theo tháng</div>
+        <div id="chIip"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-iip"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="duoc-13" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Quy mô thị trường dược Việt Nam</div>
+        <div class="chart-sub">tỷ USD · các mốc công bố</div>
+        <div id="chMarket"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table class="compare-table"><thead><tr><th>Mốc</th><th>Tỷ USD</th><th>Nguồn</th></tr></thead><tbody><tr><td>2015</td><td>2,7</td><td>PLO</td></tr><tr><td>2022</td><td>7</td><td>PLO</td></tr><tr><td>2025 (IMARC ước)</td><td>7,98</td><td>Stockbiz</td></tr><tr><td>2025 (Cục QLD)</td><td>8</td><td><a href="https://daidoanket.vn/siet-kiem-soat-chat-luong-duoc-pham.html" target="_blank" rel="noopener">Đại Đoàn Kết 07/12/2026</a></td></tr><tr><td>2026 (Cục QLD ước)</td><td>8,8 (≈231.000 tỷ đồng)</td><td><a href="https://daidoanket.vn/siet-kiem-soat-chat-luong-duoc-pham.html" target="_blank" rel="noopener">Đại Đoàn Kết 07/12/2026</a></td></tr><tr><td>2026 (dự báo cũ)</td><td>&gt;10</td><td>PLO</td></tr><tr><td>Tiền thuốc bình quân 2025</td><td>78,3 USD/người</td><td>Cục QLD qua Stockbiz</td></tr></tbody></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Các mốc từ nguồn khác nhau (Bộ Y tế qua PLO, IMARC), không phải một chuỗi thống nhất; 2026 là ước tính. Cục Quản lý Dược (qua Đại Đoàn Kết 07/12/2026) ước 2026 khoảng 8,8 tỷ USD, 2025 là 8 tỷ USD — thấp hơn dự báo cũ "hơn 10 tỷ USD".</div></details>
+      </div>
+    </div>
+    <h3 class="subhead">Dịch vụ y tế</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="duoc-20" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Long Châu: số nhà thuốc và trung tâm tiêm chủng</div>
+        <div class="chart-sub">điểm · cuối năm 2020–2025, T6/2026 và T9/2026</div>
+        <div id="chStores"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table class="compare-table"><thead><tr><th>Chỉ tiêu</th><th>Số</th></tr></thead><tbody><tr><td>Nhà thuốc cuối T9/2026</td><td>2.741 (+324 so đầu năm)</td></tr><tr><td>Trung tâm tiêm chủng cuối T9/2026</td><td>244 (+21 so đầu năm)</td></tr><tr><td>Doanh thu Long Châu 9T/2026</td><td>33.408 tỷ (+35%), 69% doanh thu FRT</td></tr><tr><td>Doanh thu/nhà thuốc/tháng (doanh nghiệp công bố)</td><td>1,3 tỷ</td></tr><tr><td>FRT hợp nhất 9T: doanh thu / LNTT</td><td>48.273 tỷ (+33%) / 1.724 tỷ (+114%)</td></tr><tr><td>Nhà thuốc / TTTC cuối T6/2026</td><td>2.639 / 236</td></tr><tr><td>Doanh thu Long Châu 6T/2026</td><td>21.448 tỷ (+33%)</td></tr><tr><td>FRT hợp nhất 6T: doanh thu / LNTT</td><td>30.743 tỷ / 1.038 tỷ (67% kế hoạch)</td></tr></tbody></table></div></details>
+      </div>
+      <div class="card" data-block-id="duoc-21" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">GDP ngành y tế &amp; cứu trợ xã hội</div>
+        <div class="chart-sub">nghìn tỷ đồng · danh nghĩa · lũy kế 9 tháng</div>
+        <div id="chGdpHealth"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-gdp"></table></div></details>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt4" id="pane-mt4">
+  <section id="policy" class="section">
+    <div id="pharma-policy"></div>
+    <div class="card" style="margin-top:14px" data-block-id="duoc-51" data-update-kind="event" data-cadence="monthly" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Lịch 12 tháng</h3>
+      <div class="tablewrap compare-table"><table><thead><tr><th>Mốc</th><th>Sự kiện</th><th>Ai chịu / cần xem gì</th></tr></thead><tbody>
+      <tr><td>01/07/2026</td><td class="after">Lương cơ sở 2,53 triệu đ → mức đóng, mức hưởng BHYT tăng theo — đã áp dụng</td><td>Quỹ BHYT · kênh ETC</td></tr>
+      <tr><td>01/10/2026</td><td class="after">TT 32/2026/TT-BYT đăng ký lưu hành thuốc (thay TT 12/2025) — đã áp dụng</td><td>Cả ngành: cấp, gia hạn số đăng ký</td></tr>
+      <tr><td>T10/2026</td><td class="after">Mời thầu tập trung quốc gia 2026–2028: 4 gói (<a href="https://baodauthau.vn/dau-thau-mua-sam-thuoc-tap-trung-can-co-che-linh-hoat-de-bao-dam-nguon-thuoc-post209755.html" target="_blank" rel="noopener">Báo Đấu thầu 13/10/2026</a>)</td><td>Thuốc nhóm 1–2 · IMP, DHG, DBD</td></tr>
+      <tr><td>T12/2026 <small style="color:#7a8794">(chưa xác nhận)</small></td><td>Công bố kết quả thầu tập trung 2026–2028</td><td>Ai trúng → doanh thu ETC 2027–28</td></tr>
+      <tr><td>Theo đợt</td><td>Cục QLD công bố kết quả trúng thầu bệnh viện (ngày dữ liệu cuối của dashboard ghi ở sub-tab Kênh bệnh viện &amp; đấu thầu)</td><td>Chart trúng thầu theo mã (Bức tranh ngành)</td></tr>
+      <tr><td>Từ 20/01/2027 · 20/04 · 20/07</td><td>BCTC quý IV/2026, I/2027, II/2027</td><td>Biên gộp quý nhà sản xuất dược</td></tr>
+      <tr><td>Trước 10/01/2027</td><td>Bộ Y tế trình thông tư phương pháp xác định giá bán buôn thuốc (<a href="https://viettimes.vn/xac-dinh-gia-ban-thuoc-bang-phuong-phap-moi-post209387.html" target="_blank" rel="noopener">VietTimes 09/12/2026</a>)</td><td>Nhà sản xuất, nhập khẩu: kê khai, công bố giá</td></tr>
+      <tr><td>Quý I/2027 <small style="color:#7a8794">(chưa xác nhận)</small></td><td>BHXH công bố chi KCB BHYT cả năm 2026</td><td>So 11T/2026: ≈166.814 tỷ</td></tr>
+      <tr><td>01/03/2027</td><td>Luật sửa đổi Luật Dược, Luật BHYT có hiệu lực: công bố giá bán buôn dự kiến trước khi bán lô đầu tiên (<a href="https://viettimes.vn/gia-thuoc-phai-cong-khai-nguoi-dan-co-the-tra-cuu-va-so-sanh-post209492.html" target="_blank" rel="noopener">VietTimes 11/12/2026</a>)</td><td>Cả ngành · nhà thuốc chuỗi</td></tr>
+      </tbody></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Ngày đóng thầu và giá trị 4 gói (khoảng 7.105 tỷ theo kết quả tìm kiếm) chưa thấy trong trang gốc đã mở nên để trống; mốc kết quả là ước tính theo thời gian chấm thầu thông lệ. Lương cơ sở theo NĐ 161/2026/NĐ-CP qua trang tổng hợp, chưa mở văn bản gốc.</div></details>
+      <div class="source-note">Nguồn: <a href="https://baodauthau.vn/tu-khoa/dau-thau-thuoc-quoc-gia-tag61518.html" target="_blank" rel="noopener">Báo Đấu thầu · thầu thuốc quốc gia</a> · <a href="https://baohiemxahoidientu.vn/bhxh/chinh-sach-bhyt-tu-01-07-2026.html" target="_blank" rel="noopener">Chính sách BHYT từ 01/07/2026</a> · TT 32/2026 và BHYT 9T: bảng Pháp lý, Đấu thầu &amp; BHYT ở Tổng quan.</div>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt6" id="pane-mt6">
+  <section class="section">
+    <div class="sectionhead"><div><h2>6. Key players</h2><p>8 doanh nghiệp. Bảng so sánh tài chính, biên gộp và định giá hằng ngày ở Tổng quan.</p></div></div>
+    <div class="card" data-block-id="duoc-60" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Kết quả gần nhất và kế hoạch 2026</h3>
+      <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Kế hoạch 2026</th><th>KQ gần nhất (LNST cổ đông mẹ, tỷ · YoY)</th><th>Nguồn</th></tr></thead><tbody>
+      <tr><td><b>DHG</b></td><td>DT thuần >5.530 tỷ; LNTT 1.007 tỷ <a href="https://doanhnghiephoinhap.vn/duoc-hau-giang-bao-lai-quy-ii-tang-26-hoan-thanh-70-ke-hoach-loi-nhuan-sau-nua-dau-nam-144524.html" target="_blank" rel="noopener" aria-label="Nguồn kế hoạch DHG">↗</a></td><td data-fin-kq="DHG">6T: <b>614 · +22%</b>; Q2 299 (+26%)</td><td><a href="https://vcci.com.vn/tin-tuc/nhieu-diem-sang-trong-buc-tranh-ban-nien-2026-cua-nganh-duoc" target="_blank" rel="noopener">VCCI</a> · BCTC</td></tr>
+      <tr><td><b>IMP</b></td><td>Doanh thu gộp 3.200 tỷ; LNTT +12,5%</td><td data-fin-kq="IMP">6T: 176 · +7%</td><td><a href="https://vietnamnet.vn/imexpharm-dat-muc-tieu-tang-truong-2-chu-so-doanh-thu-3-200-ty-dong-2509299.html" target="_blank" rel="noopener">VietNamNet</a> · VCCI</td></tr>
+      <tr><td><b>DBD</b></td><td>DT 2.090 tỷ (+7%); LNTT 375 tỷ (+9%) <a href="https://baodautu.vn/doanh-thu-dat-hon-1940-ty-dong-nam-2026-bidiphar-dat-muc-tieu-hon-2000-ty-dong-d576937.html" target="_blank" rel="noopener" aria-label="Nguồn kế hoạch DBD">↗</a></td><td data-fin-kq="DBD">Q1: 80,3 · đi ngang (-0,9%)</td><td><a href="https://doanhnhan.baophapluat.vn/loi-nhuan-doanh-nghiep-nganh-duoc-quy-1-2026-phan-hoa-nhieu-ong-lon-bao-lai-dam-nho-toi-uu-chi-phi.html" target="_blank" rel="noopener">DN&amp;PL</a></td></tr>
+      <tr><td><b>TRA</b></td><td>DT thuần 2.923 tỷ; LNST 306 tỷ <a href="https://doanhnhan.baophapluat.vn/dhdcd-2026-traphaco-tra-loi-nhuan-quy-1-but-toc-42-chot-dau-tu-nha-may-eu-gmp-700-ty-va-chia-thuong-co-phieu-1-1.html" target="_blank" rel="noopener" aria-label="Nguồn kế hoạch TRA">↗</a></td><td data-fin-kq="TRA">6T: 113,7 · +2,5%; Q2 52,1 (-24,7%)</td><td>BCTC (số báo chí cũ ghi 119 · +8%, Q2 58 · +38% không khớp BCTC)</td></tr>
+      <tr><td><b>DMC</b></td><td>DT 2.210 tỷ; LNST 226 tỷ <a href="https://extgw.dsc.com.vn/eback/uploads/DMC_Q1_26_a97da71bc9.pdf" target="_blank" rel="noopener" aria-label="Nguồn kế hoạch DMC">↗</a></td><td data-fin-kq="DMC">6T: 109,4 · +39%</td><td>BCTC</td></tr>
+      <tr><td><b>DVN</b></td><td>—</td><td data-fin-kq="DVN">6T: <b>282,6 · +31,5%</b></td><td>BCTC (số báo chí cũ ghi 263 · +22%)</td></tr>
+      <tr><td><b>FRT</b></td><td>—</td><td data-fin-kq="FRT" data-fin-append="1">6T: LNTT 1.038 (67% KH); DT 30.743 (+33%)</td><td><a href="https://doanhnhan.baophapluat.vn/doanh-thu-fpt-retail-frt-vuot-30-700-ty-dong-ban-nien-2026-chuoi-long-chau-tiep-tuc-dan-dat-da-tang-truong.html" target="_blank" rel="noopener">DN&amp;PL</a></td></tr>
+      <tr><td><b>TNH</b></td><td>DT 836 tỷ (+64%), lỗ 51 tỷ</td><td data-fin-kq="TNH" data-fin-append="1">Q2: lỗ 25,3; DT 6T 276 (+28%)</td><td><a href="https://vietnamfinance.vn/benh-vien-duy-nhat-tren-hose-len-ke-hoach-lo-51-ty-dong-trong-nam-2026-d144699.html" target="_blank" rel="noopener">VietnamFinance</a> · <a href="https://nhadautu.vn/them-benh-vien-moi-di-vao-van-hanh-tap-doan-tnh-noi-dai-chuoi-lo-sang-quy-thu-7-d106808.html" target="_blank" rel="noopener">Nhà đầu tư</a></td></tr>
+      </tbody></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Ô "—": chưa mở được nguồn gốc (kế hoạch 2026 bằng số của DVN — ĐHCĐ chỉ nêu "tăng trưởng 2 con số"; KQ của DMC). Cột KQ lấy từ BCTC hợp nhất theo quý trong data/pharma-financials.json (LNST cổ đông mẹ, tự cập nhật khi có quý mới); số báo chí cũ lệch BCTC ở TRA và DVN nên đã thay.</div></details>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt7" id="pane-mt7">
+    <!-- 28/11/2026: luồng tin theo bố cục trang Điện (app/pharma-news.js, data/pharma/news.json → data/pharma-news.js). Các thẻ chủ đề cũ thành
+         "Chủ đề đang theo dõi" (giữ ý, ngày phân tích, điều kiện kết thúc); thẻ gốc nằm trong details.of-rest ẩn bên dưới, không xóa. -->
+    <section id="duoc-news" aria-label="Tin ngành Dược &amp; y tế"><p role="status">Đang tải tin ngành Dược &amp; y tế…</p></section>
+    <details class="research-fold of-rest" hidden><summary>Thẻ chủ đề cũ (đã chuyển thành Chủ đề đang theo dõi)</summary>
+    <div data-topic-key="tender-gmp" data-topic-segment="Dược phẩm" data-topic-title="Đấu thầu theo 5 nhóm GMP">
+      <div class="card" data-block-id="duoc-t1" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Thông tư 40/2025/TT-BYT thay TT 07/2024, hiệu lực 25/10/2025; thuốc generic chia 5 nhóm theo GMP</li><li>Hơn 700 thuốc được gia hạn số đăng ký (603 thuốc trong nước) để kịp dự thầu</li><li>01/10/2026: TT 32/2026/TT-BYT về đăng ký lưu hành thuốc có hiệu lực, thay TT 12/2025 (<a href="https://nghiahanh.quangngai.gov.vn/upload/2006784/20260810/Thong_tu_32_dang_ky_luu_hanh_thuoc_d0d6d.pdf" target="_blank" rel="noopener">toàn văn, ký 29/7/2026</a>)</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▲ IMP · DHG (nhà máy chuẩn cao) · ▼ thuốc nhóm thấp</p>
+        <div class="source-note">Nguồn: <a href="https://hethongphapluat.com/phap-luat/node/2259" target="_blank" rel="noopener">HTPL</a> · <a href="https://doanhnghiephoinhap.vn/hon-700-san-pham-thuoc-phuc-vu-dau-thau-mua-sam-duoc-gia-han-dang-ky-luu-hanh-101211.html" target="_blank" rel="noopener">DN Hội nhập</a></div>
+      </div>
+    </div>
+    <div data-topic-key="long-chau" data-topic-segment="Dịch vụ y tế" data-topic-title="Long Châu mở rộng">
+      <div class="card" data-block-id="duoc-t2" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>2.639 nhà thuốc + 236 trung tâm tiêm chủng cuối T6/2026</li><li>Doanh thu 6T 21.448 tỷ (+33%), 1,3 tỷ/nhà thuốc/tháng</li><li>Luật Dược sửa đổi công nhận bán thuốc qua TMĐT từ 1/7/2025</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▲ FRT · nhà thuốc lẻ mất thị phần</p>
+        <div class="source-note">Nguồn: <a href="https://doanhnhan.baophapluat.vn/doanh-thu-fpt-retail-frt-vuot-30-700-ty-dong-ban-nien-2026-chuoi-long-chau-tiep-tuc-dan-dat-da-tang-truong.html" target="_blank" rel="noopener">DN&amp;PL</a></div>
+      </div>
+    </div>
+    <div data-topic-key="tnh-loss" data-topic-segment="Dịch vụ y tế" data-topic-title="TNH: lỗ khi mở bệnh viện mới">
+      <div class="card" data-block-id="duoc-t3" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Q2/2026 lỗ 25,3 tỷ — quý lỗ thứ 7 liên tiếp; doanh thu Q2 159 tỷ (+30%)</li><li>Kế hoạch 2026: doanh thu 836 tỷ (+64%), lỗ 51 tỷ</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▼ TNH đến khi bệnh viện mới đủ công suất</p>
+        <div class="source-note">Nguồn: <a href="https://nhadautu.vn/them-benh-vien-moi-di-vao-van-hanh-tap-doan-tnh-noi-dai-chuoi-lo-sang-quy-thu-7-d106808.html" target="_blank" rel="noopener">Nhà đầu tư</a> · <a href="https://vietnamfinance.vn/benh-vien-duy-nhat-tren-hose-len-ke-hoach-lo-51-ty-dong-trong-nam-2026-d144699.html" target="_blank" rel="noopener">VietnamFinance</a></div>
+      </div>
+    </div>
+    </details>
+  </div>
+  <div class="card" style="margin-top:14px" data-block-id="duoc-90" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+    <h3 style="margin-top:0;font-size:13.5px">Nguồn dữ liệu và khả năng tự động cập nhật</h3>
+    <div class="tablewrap"><table><thead><tr><th>Nhóm dữ liệu</th><th>Nguồn</th><th>Kỳ</th><th>Cách cập nhật</th></tr></thead><tbody><tr><td><b>Nhập khẩu dược, nguyên liệu; IIP; CPI y tế; GDP y tế</b></td><td><a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">Cục Thống kê (NSO) · biểu số liệu tháng</a>, <a href="https://www.customs.gov.vn/index.jsp?pageId=4&cid=1294" target="_blank" rel="noopener">Cục Hải quan · số liệu thống kê</a></td><td>Tháng / quý</td><td>Script mỗi lượt job · GDP từ 2024; tỷ giá trung tâm chưa có nguồn thay thế</td></tr><tr><td><b>Tỷ giá trung tâm</b></td><td><a href="https://www.sbv.gov.vn/" target="_blank" rel="noopener">NHNN</a></td><td>Tháng</td><td>Cùng lời gọi hằng tháng</td></tr><tr><td><b>P/E, P/B ngành dược; từng mã</b></td><td><a href="https://dstock.vndirect.com.vn/" target="_blank" rel="noopener">VNDirect</a></td><td>Phiên</td><td>Script mỗi lượt job</td></tr><tr><td><b>BHYT, đấu thầu, pháp lý, Long Châu, TNH</b></td><td>Báo, cơ quan nhà nước (link tại từng thẻ)</td><td>Quý / sự kiện</td><td>Routine tài liệu thứ Hai</td></tr><tr><td><b>Số BCTC từng doanh nghiệp</b></td><td>BCTC công bố</td><td>Quý</td><td>Khi người dùng yêu cầu</td></tr><tr><td><b>Kết quả trúng thầu thuốc (theo mã, nhóm 1–5, nội/ngoại)</b></td><td><a href="https://dichvucong.dav.gov.vn/congbotrungthau" target="_blank" rel="noopener">Cục Quản lý Dược · API công khai</a></td><td>Theo đợt (QĐ bệnh viện)</td><td>Script scripts/fetch_dav_tenders.py, tuần; lần đầu 100.000/199.879 bản ghi (10/2025–10/2026)</td></tr><tr><td><b>Dân số 65+</b></td><td><a href="https://fred.stlouisfed.org/series/SPPOP65UPTOZSVNM" target="_blank" rel="noopener">World Bank qua FRED</a></td><td>Năm</td><td>Script scripts/fetch_fred_pop65.py (giữ bản cũ nếu FRED lỗi)</td></tr><tr><td><b>BHYT lượt khám, chi KCB</b></td><td>BHXH Việt Nam qua báo (trang BHXH 502)</td><td>Quý</td><td>Routine tài liệu; mới nhất 11T/2026</td></tr></tbody></table></div>
+    <div class="source-note" id="wi-built">Giá hàng hóa: IMF Primary Commodity Prices (FRED), EIA, ICE — scripts/build_sector_public.py. Số vĩ mô, xuất nhập khẩu và định giá ngành dựng từ scripts/build_sector_public.py (NSO, Hải quan, NHNN, VNDirect; Wi lấp chỗ thiếu).</div>
+  </div>
+  <div class="footer">Vietnam Pharma &amp; Healthcare Dashboard · Dựng từ nguồn công khai có trích dẫn · Khung nghiên cứu 12/10/2026 · rà soát 18/12/2026.</div>
+</div>
+<script>
+window.PHARMA_DOCS={charts:[
+ {id:'chMarket',title:'Quy mô thị trường dược',kind:'bar',categories:['2015','2022','2025 (IMARC)','2025 (Cục QLD)','2026 (Cục QLD ước)','2026 (dự báo cũ)'],series:[['Tỷ USD',[2.7,7,7.98,8,8.8,10]]],unit:'tỷ USD',digits:1,period:'2015–2026',sources:[['PLO','https://tuoitre.vn/plo/thi-truong-duoc-pham-viet-nam-du-bao-dat-hon-10-ti-usd-nam-2026-post757134.html'],['Stockbiz','https://stockbiz.vn/tin-tuc/cuoc-chien-moi-cua-nganh-duoc/40361759'],['Đại Đoàn Kết 07/12/2026 (Cục QLD)','https://daidoanket.vn/siet-kiem-soat-chat-luong-duoc-pham.html']],method:'Mốc rời từ nguồn khác nhau; 2026 Cục QLD ước khoảng 8,8 tỷ USD (≈231.000 tỷ đồng); "hơn 10 tỷ USD" là dự báo cũ của PLO.',insight:'Thị trường gần gấp ba sau 7 năm; tiền thuốc bình quân 78,3 USD/người (2025) vẫn thấp so khu vực — dư địa tăng theo thu nhập và dân số già.'},
+ {id:'chStores',title:'Long Châu mạng lưới',kind:'bar',categories:['2020','2021','2022','2023','2024','2025','T6/2026','T9/2026'],series:[['Nhà thuốc',[200,400,937,1497,1943,2417,2639,2741]],['Trung tâm tiêm chủng',[null,null,null,10,126,223,236,244]]],unit:'điểm',digits:0,period:'cuối năm, T6/2026, T9/2026',sources:[['BSC','https://www.bsc.com.vn/Report/ReportFile/9692'],['ABS','https://www.abs.vn/wp-content/uploads/2023/04/Bao-cao-cap-nhat-DHCD-2023-FRT.pdf'],['ACBS','https://acbs.com.vn/Files/Domains/ACBS/WFL-1585/240422081145-1015-1015000013.pdf'],['Mekong ASEAN','https://mekongasean.vn/fpt-retail-gan-quay-ve-dinh-loi-nhuan-co-1943-nha-thuoc-long-chau-37786.html'],['DN&PL 2025','https://doanhnhan.baophapluat.vn/fpt-retail-frt-vuot-ke-hoach-kinh-doanh-nam-2025.html'],['DN&PL T6/2026','https://doanhnhan.baophapluat.vn/doanh-thu-fpt-retail-frt-vuot-30-700-ty-dong-ban-nien-2026-chuoi-long-chau-tiep-tuc-dan-dat-da-tang-truong.html'],['DN&PL T9/2026 (29/10/2026)','https://doanhnhan.baophapluat.vn/fpt-retail-ghi-nhan-doanh-thu-48-273-ty-dong-sau-9-thang-tang-33-so-voi-cung-ky.html']],method:'Số cuối năm; T6/2026 và T9/2026 là số cuối kỳ FRT công bố (thời điểm, không phải cả năm); trung tâm tiêm chủng bắt đầu từ 2023 (10 trung tâm mở trong năm).',insight:'Mỗi năm mở thêm 450–550 nhà thuốc; 9T/2026 mở thêm 324 nhà thuốc và 21 trung tâm tiêm chủng, doanh thu bình quân vẫn 1,3 tỷ đồng/nhà thuốc/tháng.'},
+]};
+</script>
+
+<script>
+/* ---------- tiny SVG chart engine ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs){
+  const e=document.createElementNS(NS,tag);
+  if(attrs){ for(const k in attrs){ e.setAttribute(k, attrs[k]); } }
+  return e;
+}
+function txt(tag,attrs,text){ const e=el(tag,attrs); if(text!==undefined) e.textContent=text; return e; }
+function niceMax(v){
+  if(v<=0) return 1;
+  const mag=Math.pow(10,Math.floor(Math.log10(v)));
+  const n=v/mag;
+  let step;
+  if(n<=1) step=1; else if(n<=2) step=2; else if(n<=2.5) step=2.5; else if(n<=5) step=5; else step=10;
+  return step*mag;
+}
+function fmt(v,d){
+  d = d===undefined?0:d;
+  return Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+let tipEl=null;
+function tipBox(){
+  if(!tipEl){ tipEl=document.createElement('div'); tipEl.className='chtip'; document.body.appendChild(tipEl); }
+  return tipEl;
+}
+function showTip(evt,title,rows){
+  const t=tipBox();
+  t.innerHTML='';
+  const h=document.createElement('div'); h.className='chtip-title'; h.textContent=title; t.appendChild(h);
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='chtip-row';
+    const key=document.createElement('span'); key.className='chtip-key';
+    if(r.color){ const dot=document.createElement('span'); dot.className='chtip-dot'; dot.style.background=r.color; key.appendChild(dot); }
+    const kt=document.createElement('span'); kt.textContent=r.label; key.appendChild(kt);
+    const val=document.createElement('span'); val.className='chtip-val'; val.textContent=r.value;
+    row.appendChild(key); row.appendChild(val);
+    t.appendChild(row);
+  });
+  t.style.display='block';
+  moveTip(evt);
+}
+function moveTip(evt){
+  const t=tipBox();
+  const pad=16;
+  let x=evt.clientX+pad, y=evt.clientY+pad;
+  const rect=t.getBoundingClientRect();
+  if(x+rect.width>window.innerWidth-8) x=evt.clientX-rect.width-pad;
+  if(y+rect.height>window.innerHeight-8) y=evt.clientY-rect.height-pad;
+  t.style.left=x+'px'; t.style.top=y+'px';
+}
+function hideTip(){ if(tipEl) tipEl.style.display='none'; }
+
+function baseSvg(W,H,label){
+  return el('svg',{viewBox:'0 0 '+W+' '+H, width:'100%', height:H, class:'chartsvg', role:'img', 'aria-label':label||''});
+}
+function floatRange(minV,maxV){
+  const span=(maxV-minV)||Math.abs(maxV)||1;
+  const step=niceMax(span/4);
+  const lo=Math.floor((minV-span*0.15)/step)*step;
+  const hi=Math.ceil((maxV+span*0.15)/step)*step;
+  return [minV<0?lo:Math.max(lo,0), hi]; // negative series (YoY %) keep their own floor
+}
+function yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,digits,yMin,steps=4){
+  yMin=yMin||0;
+  const yToPx=(v)=> padT + plotH*(1-(v-yMin)/(yMax-yMin));
+  for(let i=0;i<=steps;i++){
+    const v=yMin+(yMax-yMin)*i/steps;
+    const y=yToPx(v);
+    svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,class:'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'}, fmt(v,digits)));
+  }
+  return yToPx;
+}
+
+/* categorical bar / combo chart */
+function barLineChartBase(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host) return;
+  const cats=opts.categories, n=cats.length;
+  const rotate = opts.rotateLabels===false ? false : n>8;
+  const W=640, H=260;
+  const padL=50,padR=14,padT=14,padB= rotate?56:30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  let maxV=0;
+  opts.series.forEach(s=> s.values.forEach(v=>{ if(v!=null && v>maxV) maxV=v; }));
+  let yMin=0, yMax=niceMax(maxV*1.15);
+  if(opts.zeroBase===false && opts.series.every(s=>s.kind==='line')){
+    let mn=Infinity; opts.series.forEach(s=>s.values.forEach(v=>{ if(v!=null && v<mn) mn=v; }));
+    const r=floatRange(mn,maxV); yMin=r[0]; yMax=r[1];
+  }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin,opts.yGridSteps||4);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const band=plotW/n;
+  const barSeries=opts.series.filter(s=>s.kind!=='line');
+  const lineSeries=opts.series.filter(s=>s.kind==='line');
+  const barW=Math.min(24, band*0.62/(barSeries.length||1));
+  const linePts={};
+  lineSeries.forEach(s=>{ linePts[s.name]=[]; });
+
+  cats.forEach((cat,i)=>{
+    const bandX=padL+i*band;
+    const cx=bandX+band/2;
+    const rows=[];
+    barSeries.forEach((s,si)=>{
+      const v=s.values[i];
+      const gx = cx - (barSeries.length*barW)/2 + si*barW;
+      if(v!=null){
+        const y0=yToPx(0), y1=yToPx(v);
+        const r=el('rect',{x:gx+1,y:Math.min(y0,y1),width:Math.max(barW-2,2),height:Math.max(Math.abs(y0-y1),1),rx:3,ry:3,fill:s.color, opacity: s.confArr && s.confArr[i]===false ? 0.55 : 1});
+        r.appendChild(txt('title',{},cat+' — '+s.name+': '+fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+        svg.appendChild(r);
+        if(i===n-1){ svg.appendChild(txt('text',{x:gx+barW/2,y:Math.min(y0,y1)-6,'text-anchor':'middle',class:'endlabel',fill:s.color},fmt(v,opts.digits))); }
+        rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color});
+      }
+    });
+    lineSeries.forEach(s=>{
+      const v=s.values[i];
+      if(v!=null){ linePts[s.name].push([cx, yToPx(v)]); rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color}); }
+      else { linePts[s.name].push(null); }
+    });
+    const hit=el('rect',{x:bandX,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, cat, rows));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    hit.addEventListener('focus',e=>showTip({clientX:bandX+ (host.getBoundingClientRect ? host.getBoundingClientRect().left:0), clientY:80}, cat, rows));
+    hit.addEventListener('blur',hideTip);
+    svg.appendChild(hit);
+    const lx=cx, ly=padT+plotH+14;
+    const everyN = opts.maxLabels ? Math.max(1,Math.ceil(n/opts.maxLabels)) : n>24 ? Math.ceil(n/18) : 1;
+    if(i%everyN===0 || i===n-1){
+      const label=txt('text',{x:lx,y:ly,'text-anchor': rotate?'end':'middle',class:'catlabel'}, opts.tickLabels?.[i]||cat);
+      if(rotate) label.setAttribute('transform','rotate(-40 '+lx+' '+ly+')');
+      svg.appendChild(label);
+    }
+  });
+
+  const endLabelY=[];
+  lineSeries.forEach(s=>{
+    const pts=linePts[s.name].filter(p=>p);
+    if(pts.length>1){
+      let d='', pen=false;
+      linePts[s.name].forEach(p=>{if(!p){pen=false;return;}d+=(pen?' L':' M')+p[0]+','+p[1];pen=true;});
+      svg.appendChild(el('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.strokeWidth||2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    }
+    linePts[s.name].forEach((p,i)=>{
+      if(!p) return;
+      if(s.markers!==false){
+        const c=el('circle',{cx:p[0],cy:p[1],r:3.5,fill:s.color,stroke:'var(--card)','stroke-width':1.5});
+        svg.appendChild(c);
+      }
+      if(i===n-1){
+        let ly=p[1]-12;
+        while(endLabelY.some(v=>Math.abs(v-ly)<13)) ly-=14;
+        endLabelY.push(ly);
+        svg.appendChild(txt('text',{x:p[0],y:ly,'text-anchor':'middle',class:'endlabel',fill:s.color}, fmt(s.values[i],opts.digits)));
+      }
+    });
+  });
+
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* single-series line chart, evenly spaced (for monthly world price) */
+function lineChartBase(containerId, opts){
+  const labels=opts.labels, n=labels.length;
+  const W=640,H=260;
+  const padL=44,padR=14,padT=14,padB=30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxV=Math.max.apply(null, opts.values);
+  const minV=Math.min.apply(null, opts.values);
+  let yMin=0, yMax=niceMax(maxV*1.1);
+  if(opts.zeroBase===false){ const r=floatRange(minV,maxV); yMin=r[0]; yMax=r[1]; }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const step=plotW/(n-1);
+  const pts=opts.values.map((v,i)=>[padL+i*step, yToPx(v)]);
+  const areaD='M'+pts.map(p=>p[0]+','+p[1]).join(' L')+' L'+pts[pts.length-1][0]+','+(padT+plotH)+' L'+pts[0][0]+','+(padT+plotH)+' Z';
+  svg.appendChild(el('path',{d:areaD,fill:opts.color,opacity:0.1}));
+  const lineD='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  svg.appendChild(el('path',{d:lineD,fill:'none',stroke:opts.color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  labels.forEach((lab,i)=>{
+    const showTick = (i%Math.max(1,Math.ceil(n/10))===0)||i===n-1;
+    const hit=el('rect',{x:padL+i*step-step/2,y:padT,width:step,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, lab, [{label:opts.seriesName||'Giá trị',value:fmt(opts.values[i],opts.digits)+(opts.unit?(' '+opts.unit):''),color:opts.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(hit);
+    const c=el('circle',{cx:pts[i][0],cy:pts[i][1],r:2.6,fill:opts.color,stroke:'var(--card)','stroke-width':1});
+    svg.appendChild(c);
+    if(showTick){
+      svg.appendChild(txt('text',{x:pts[i][0],y:padT+plotH+14,'text-anchor':'middle',class:'catlabel'}, lab));
+    }
+    if(i===n-1){ svg.appendChild(txt('text',{x:pts[i][0],y:pts[i][1]-10,'text-anchor':'end',class:'endlabel',fill:opts.color}, fmt(opts.values[i],opts.digits))); }
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* chart-type switcher (assets/chart-types.js): native view = renderer above */
+function barLineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return barLineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.categories,tickLabels:opts.tickLabels,series:opts.series.map(s=>({name:s.name,color:s.color,kind:s.kind,values:s.values,conf:s.confArr,strokeWidth:s.strokeWidth})),unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,stackable:opts.stackable,aria:opts.ariaLabel},()=>barLineChartBase(containerId,opts));
+}
+function lineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return lineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.labels,series:[{name:opts.seriesName||'Giá trị',color:opts.color,kind:'line',values:opts.values}],unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,aria:opts.ariaLabel},()=>lineChartBase(containerId,opts));
+}
+
+/* multi-series real-date range/dot chart (VN price) */
+function rangeDotChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.dots(document.getElementById(containerId),opts))return;
+  const W=640,H=260;
+  const padL=48,padR=14,padT=14,padB=28;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const domainStart=opts.domain[0].getTime(), domainEnd=opts.domain[1].getTime();
+  const xOf=(d)=> padL + plotW*( (d.getTime()-domainStart) / (domainEnd-domainStart) );
+  let maxV=0;
+  opts.series.forEach(s=> s.points.forEach(p=>{ if(p.high>maxV) maxV=p.high; }));
+  const yMax=niceMax(maxV*1.1);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  for(let y=opts.domain[0].getFullYear(); y<=opts.domain[1].getFullYear(); y++){
+    const d=new Date(y+'-01-01T00:00:00');
+    if(d<opts.domain[0]||d>opts.domain[1]) continue;
+    const x=xOf(d);
+    svg.appendChild(el('line',{x1:x,x2:x,y1:padT,y2:padT+plotH,class:'gridline'}));
+    svg.appendChild(txt('text',{x:x,y:padT+plotH+13,'text-anchor':'start',class:'catlabel'}, String(y)));
+  }
+  opts.series.forEach(s=>{
+    s.points.forEach(p=>{
+      const d=new Date(p.date+'T00:00:00');
+      const x=xOf(d);
+      const yLow=yToPx(p.low), yHigh=yToPx(p.high), yMid=yToPx(p.mid);
+      if(p.high>p.low){ svg.appendChild(el('line',{x1:x,x2:x,y1:yHigh,y2:yLow,stroke:s.color,'stroke-width':2,opacity:0.55})); }
+      const c=el('circle',{cx:x,cy:yMid,r: p.conf===false?4:4.5, fill: p.conf===false? 'var(--card)':s.color, stroke:s.color,'stroke-width':2});
+      const hit=el('circle',{cx:x,cy:yMid,r:13,fill:'transparent',class:'hitband',tabindex:'0'});
+      const label=p.label+(p.conf===false?' (độ tin cậy thấp)':'');
+      hit.addEventListener('pointerenter',e=>showTip(e, p.date.split('-').reverse().join('/'), [{label:label,value:fmt(p.low)+'–'+fmt(p.high)+' đ/kg',color:s.color}]));
+      hit.addEventListener('pointermove',moveTip);
+      hit.addEventListener('pointerleave',hideTip);
+      svg.appendChild(hit);
+      svg.appendChild(c);
+    });
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* horizontal compare bars — single snapshot, N entities */
+function hbarCompare(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.hbar(document.getElementById(containerId),opts))return;
+  const items=opts.items, n=items.length;
+  const W=640, padT=8, padB=8, rowH=Math.max(38,(260-padT-padB)/n); /* same total height as the other charts */
+  const H=padT+padB+rowH*n;
+  const padL=8, padR=64, labelW=opts.labelW||112;
+  const plotW=W-padL-padR-labelW;
+  const maxV=niceMax(Math.max.apply(null, items.map(it=>it.value))*1.15);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  items.forEach((it,i)=>{
+    const y=padT+i*rowH;
+    const barH=Math.min(rowH-16,30), barY=y+(rowH-barH)/2;
+    const bw=plotW*(it.value/maxV);
+    svg.appendChild(txt('text',{x:padL+labelW-8,y:y+rowH/2+4,'text-anchor':'end',class:'catlabel',style:'font-weight:700'}, it.label));
+    const r=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,rx:4,ry:4,fill:it.color});
+    r.appendChild(txt('title',{},it.label+': '+fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    const hit=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, it.label, [{label:opts.unit||'Giá trị', value:fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):''), color:it.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(r);
+    svg.appendChild(txt('text',{x:padL+labelW+bw+8,y:y+rowH/2+4,class:'endlabel',fill:'var(--ink2)'}, fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    svg.appendChild(hit);
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function balanceBarChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.balance(document.getElementById(containerId),opts))return;
+  const labels=opts.labels, values=opts.values, every=opts.labelEvery||1, digits=opts.digits??1;
+  const W=640,H=260,padL=52,padR=20,padT=16,padB=38;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxAbs=Math.max(opts.minScale||1, Math.max.apply(null, values.map(v=>Math.abs(v))))*1.2;
+  const zeroY=padT+plotH/2;
+  const svg=baseSvg(W,H,opts.ariaLabel||containerId);
+  [-1,0,1].forEach(t=>{
+    const y=zeroY-(plotH/2)*t;
+    svg.appendChild(el('line',{x1:padL,y1:y,x2:W-padR,y2:y,class:t===0?'axisline':'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'},fmt(t*maxAbs,digits)));
+  });
+  const band=plotW/labels.length, barW=Math.max(1,Math.min(46, band*(every>1?0.8:0.55)));
+  values.forEach((v,i)=>{
+    const x=padL+i*band+(band-barW)/2;
+    const yVal=zeroY-(plotH/2)*(v/maxAbs);
+    const y=Math.min(zeroY,yVal);
+    const h=Math.max(1,Math.abs(zeroY-yVal));
+    const color=v>=0?(opts.colors?.[0]||S3):(opts.colors?.[1]||S2);
+    svg.appendChild(el('rect',{x:x,y:y,width:barW,height:h,rx:every>1?0:4,ry:every>1?0:4,fill:color,opacity:.9}));
+    const hit=el('rect',{x:padL+i*band,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:every>1?'-1':'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, labels[i], [{label:opts.name||'Cung - cầu', value:fmt(v,digits)+' '+(opts.unit||''), color:color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    if(every===1) svg.appendChild(txt('text',{x:x+barW/2,y:v>=0?y-5:y+h+12,'text-anchor':'middle',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));
+    if((i%every===0&&labels.length-1-i>=every/2)||i===labels.length-1) svg.appendChild(txt('text',{x:x+barW/2,y:H-14,'text-anchor':'middle',class:'catlabel'},labels[i]));
+    svg.appendChild(hit);
+  });
+  if(every>1){const i=values.length-1,v=values[i],x=padL+i*band+band/2,yVal=zeroY-(plotH/2)*(v/maxAbs);svg.appendChild(txt('text',{x:x-4,y:v>=0?yVal-6:yVal+14,'text-anchor':'end',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));}
+  svg.appendChild(txt('text',{x:padL,y:H-4,class:'axislabel'},opts.unit||''));
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function sparkline(id, values, color){
+  const host=document.getElementById(id);
+  if(!host) return;
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.spark(host,values,color))return;
+  const W=100,H=26,pad=3;
+  const maxV=Math.max.apply(null, values), minV=Math.min.apply(null, values);
+  const range=(maxV-minV)||1;
+  const step=(W-pad*2)/(values.length-1);
+  const pts=values.map((v,i)=>[pad+i*step, H-pad-(H-pad*2)*((v-minV)/range)]);
+  const d='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  host.appendChild(el('path',{d:d,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0.55}));
+  const last=pts[pts.length-1];
+  host.appendChild(el('circle',{cx:last[0],cy:last[1],r:2.4,fill:color}));
+}
+
+function fillTable(id, headers, rows){
+  const t=document.getElementById(id);
+  if(!t) return;
+  const thead=el('thead' ); // not svg NS, use html
+  t.innerHTML='';
+  const theadHtml=document.createElement('thead');
+  const trh=document.createElement('tr');
+  headers.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; trh.appendChild(th); });
+  theadHtml.appendChild(trh); t.appendChild(theadHtml);
+  const tbody=document.createElement('tbody');
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    r.forEach(c=>{ const td=document.createElement('td'); td.textContent=c; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+}
+
+function showMajorTab(key, btn){
+  document.querySelectorAll(".majorpane").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".majortabbtn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll('.majorpane[data-tab="'+key+'"]').forEach(x=>x.classList.add("active"));
+  const activeBtn = btn || Array.from(document.querySelectorAll(".majortabbtn")).find(x => (x.getAttribute("onclick") || "").indexOf("'"+key+"'") >= 0);
+  if(activeBtn) activeBtn.classList.add("active");
+  if(location.hash !== "#"+key) history.replaceState(null, "", "#"+key);
+}
+const initialTab = (location.hash || "").replace("#", "");
+if(document.querySelector('.majorpane[data-tab="'+initialTab+'"]')) showMajorTab(initialTab);
+window.addEventListener("hashchange", () => {
+  const nextTab = (location.hash || "").replace("#", "");
+  if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
+});
+</script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
+<script>window.SECTOR_CYCLE_KEY='pharma';window.SECTOR_CYCLE_TAB='mt15';</script>
+<script src="app/sector-present-config.js?v=6625c4e27f92" defer></script>
+<script src="app/sector-present.js?v=ee864336eb21" defer></script>
+<script src="app/sector-journal.js?v=af88c7cd8d29"></script>
+</body>
+</html>

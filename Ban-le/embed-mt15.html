@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt15, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Bán lẻ & tiêu dùng Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/sector-boot.js?v=e24b91b2110c"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/value-chain.js?v=a597c7c73610" defer></script>
+<script src="app/data-math.js?v=ed6356aac3af" defer></script>
+<script src="app/sector-visuals.js?v=0d8667f742c6" defer></script>
+<script src="../data/cycle/retail.js?v=fd3c98fb4b09" defer></script>
+<script src="app/retail-chain.js?v=e16f8e5f1850" defer></script>
+<script src="../data/retail-fmcg-chain.js?v=717c316b91ae" defer></script>
+<script src="app/retail-fmcg-chain.js?v=65cfd6e2048d" defer></script>
+<script src="app/retail-network.js?v=97da6c3c9ec1" defer></script>
+<script src="../data/retail-ict.js?v=e02d9fdafb42" defer></script>
+<script src="app/retail-ict.js?v=893836b04232" defer></script>
+<script src="../data/retail-jewelry-chain.js?v=3bb181444f6d" defer></script>
+<script src="app/retail-jewelry-chain.js?v=f8b1409ed105" defer></script>
+<script src="app/retail-pnj.js?v=13ffc3790b63" defer></script>
+<script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
+<script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
+<script src="app/dashboard-ui.js?v=08a5cb16b308" defer></script>
+<script src="app/sector-smart.js?v=a3ea2a3e8148" defer></script>
+<script src="app/company-trend.js?v=cbd06a3f5d6f" defer></script>
+<script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
+<script src="app/research-sources.js?v=2e0a8424c403" defer></script>
+<script src="app/research-editorial.js?v=53be49980eb9" defer></script>
+<script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
+<script src="app/table-fold.js?v=ef1324e22786" defer></script>
+<script src="app/motion.js?v=fdb0c76dabb8" defer></script>
+<script src="app/stock-dom.js?v=8e2aed9c870e" defer></script>
+<script src="app/layout-balance.js?v=1266e321a8da" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="app/source-gap.js?v=f5423408804a" defer></script>
+<script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
+<script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
+<script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<script src="../data/retail-manual.js?v=ab6c2345d505" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="app/sector-companies.js?v=147d8d41e151" defer data-label="bán lẻ"></script>
+<script src="../data/consensus-retail.js?v=8565299e7138" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/valuation-history-chart.js?v=7a82fdf1a53d" defer></script>
+<link rel="stylesheet" href="app/retail-policy.css?v=2a4edcc27f0d">
+<link rel="stylesheet" href="app/retail-frame.css?v=5b2cda738665">
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<!-- 28/11/2026: Chủ đề nóng theo bố cục tin tức của Điện (data/retail/news.json → scripts/build_retail_news.py). -->
+<script src="app/retail-news.js?v=937d2c3b3959" defer></script>
+<link rel="stylesheet" href="app/retail-news.css?v=90c9961b0f2e">
+<!-- 28/11/2026: Đánh giá ngành (DASHBOARD_WORKFLOW §52) thay vị trí Bản tin dữ liệu; cấu hình riêng data/sector-assessment/retail.json (đọc lúc mở trang, đăng từ khung chỉnh ?edit=1). -->
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="retail" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=387221fa76ea" defer></script>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<link rel="stylesheet" href="app/retail-chain.css?v=1ef64971de4d">
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<body data-sector="retail">
+<nav data-site-navigation="retail" aria-label="Điều hướng dashboard ngành"></nav>
+<div class="fiscbar"><span>Dashboard ngành · Bán lẻ & tiêu dùng · khung nghiên cứu gốc 11/10/2026 · rà soát 09/11/2026</span></div>
+
+<nav class="majortabs">
+  <button class="majortabbtn active" onclick="showMajorTab('mt1',this)">1. Tổng quan ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt2',this)">2. Cung – Cầu</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt3',this)">3. Giá – Chi phí – Margin</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt4',this)">4. Policy / Trade / Tax</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt6',this)">6. Key players</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt7',this)">7. Chủ đề nóng</button>
+</nav>
+
+<div class="container">
+  <section class="hero">
+    <h1>Bức tranh ngành <em>bán lẻ &amp; tiêu dùng</em> Việt Nam</h1>
+    <p>Sức mua là trục chính: thu nhập, tín dụng và khách quốc tế quyết định doanh thu; giá nguyên liệu, thuế và chi phí mặt bằng quyết định biên.</p>
+    <div class="tagrow">
+      <span class="tag">Bản nghiên cứu: 11/10/2026 · rà 11/12/2026</span>
+      <span class="tag">Bán lẻ, CPI, khách, sản lượng: <a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">NSO</a></span>
+      <span class="tag">Giá nguyên liệu: ICE, CBOT</span>
+    </div>
+    <div class="insight" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot"><b>Đọc nhanh:</b> bán lẻ, CPI, khách quốc tế, sản lượng (NSO), giá nguyên liệu (FRED, ICE), vàng SJC (WiData) và định giá theo phiên — đang nạp.</div>
+  </section>
+  <div class="majorpane active" data-tab="mt1" id="pane-mt1">
+    <div class="sectionhead"><div><h2>1. Tổng quan ngành bán lẻ &amp; tiêu dùng</h2><p>8 doanh nghiệp: bán lẻ hiện đại & điện máy (MWG, FRT, DGW, PET), trang sức (PNJ), tiêu dùng nhanh (QNS, MSN, KDC). Sữa, Bia, Ô tô – Xe máy có dashboard riêng.</p></div></div>
+    <section class="grid kpis">
+      <div class="kpi"><div class="label">Tổng mức bán lẻ</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-retail"></div></div>
+      <div class="kpi"><div class="label">CPI</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-cpi"></div></div>
+      <div class="kpi"><div class="label">Khách quốc tế</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-tourist"></div></div>
+      <div class="kpi"><div class="label">P/E chuỗi bán lẻ</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-pe"></div></div>
+    </section>
+    <div class="card" style="margin-top:14px" data-block-id="bl-08" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+      <div id="blTypeChain"></div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-08e" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+      <div id="blEcon"></div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-30c" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+      <div id="blFmcgChain"></div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-09" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
+      <div class="chart-title">Ba biến cần theo dõi</div>
+      <div id="blOutlook"></div>
+    </div>
+    <div class="card sector-valuation" style="margin-top:14px" data-block-id="bl-03" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">P/E chuỗi bán lẻ, phân phối, xe, sữa, bia — theo phiên</div>
+        <div class="chart-sub">lần · P/E TTM · rổ vẽ: MWG+FRT, DGW+PET, PNJ (không phải toàn ngành) · mỗi 5 phiên · P/B ở bảng</div>
+        <div id="chSectorVal"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-sector-val"></table></div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-06" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+      <div class="chart-title">Doanh thu và lợi nhuận ròng theo quý của từng nhóm</div>
+      <div class="chart-sub">nghìn tỷ đồng · Σ BCTC hợp nhất quý của rổ mã · cấp doanh nghiệp, không phải cấp mảng</div>
+      <div class="rf-ctl" id="finGroupCtl"></div>
+      <div id="chFinRev"></div>
+      <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-fin-rev"></table></div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-07" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+      <div class="chart-title">Biên gộp và biên ròng theo quý của từng nhóm</div>
+      <div class="chart-sub">% · Σ lãi gộp (lãi ròng) ÷ Σ doanh thu thuần cùng rổ · BCTC hợp nhất quý</div>
+      <div id="chFinMargin"></div>
+      <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-fin-margin"></table></div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-60" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Bán lẻ hiện đại, phân phối và trang sức</h3>
+      <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Kế hoạch 2026 (DT / LN, tỷ)</th><th>KQ gần nhất (LN, tỷ · YoY · %KH)</th><th>Động lực</th><th>Rủi ro</th><th>Nguồn</th></tr></thead><tbody>
+      <tr><td><b>MWG</b></td><td>185.000 / LNST 9.200 (+30%); cổ tức tiền 20%</td><td>6T: <b>6.112 · +82%</b> (LNST hợp nhất); 8T DT 129.431 (+29%, 70% KH); ĐMX 9T 99.460 (81% KH)</td><td>Bách Hóa Xanh 8T 40.100 tỷ (+32%), 3.612 cửa hàng; EraBlue +86%; IPO ĐMX 16,3%</td><td>TGDĐ/ĐMX thu hẹp mạng lưới; phụ thuộc Apple, mùa vụ</td><td><a href="https://doanhnhan.baophapluat.vn/quy-mo-tien-cua-the-gioi-di-dong-mwg-vot-len-63-600-ty-dong-loi-nhuan-ban-nien-tang-82.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://thitruongtaichinhtiente.vn/dien-may-xanh-tien-sat-moc-doanh-thu-100-000-ty-dong-sau-9-thang-86085.html" target="_blank" rel="noopener">TTTC-TT</a></td></tr>
+      <tr><td><b>FRT</b></td><td>59.500 / LNTT 1.550 (+27%)</td><td>6T: LNTT <b>1.038 · 67%</b>; DT 30.743 (+33%)</td><td>Long Châu 21.448 tỷ (+33%), 2.639 nhà thuốc, 1,3 tỷ/nhà thuốc/tháng; FPT Shop có lãi, 2,5 tỷ/cửa hàng</td><td>Tồn kho 14.448 tỷ; vay ngắn hạn 12.381 tỷ</td><td><a href="https://cafef.vn/doanh-thu-fpt-retail-dat-30743-ty-dong-trong-nua-dau-nam-2026-nha-thuoc-long-chau-dan-dat-da-tang-truong-188260729174415306.chn" target="_blank" rel="noopener">CafeF</a> · <a href="https://nhadautu.vn/fpt-retail-mo-them-100-nha-thuoc-long-chau-hang-ton-kho-tang-hon-2500-ty-dong-d104649.html" target="_blank" rel="noopener">Nhà đầu tư</a></td></tr>
+      <tr><td><b>DGW</b></td><td>31.500 / LNST 660 (+20%)</td><td>6T: <b>511 · +127% · 77%</b>; Q2 309 (+161%)</td><td>Biên gộp 8,5% → 13%; laptop +37% (giá +20% do RAM); thiết bị văn phòng +47%</td><td>Giá RAM, chip tăng đến 2027 (cầu kéo trước); cổ phiếu −39% (2–7/2026)</td><td><a href="https://doanhnhan.baophapluat.vn/digiworld-dgw-bao-lai-quy-ii-cao-ky-luc-co-cau-lai-danh-muc-dau-tu-chung-khoan.html" target="_blank" rel="noopener">DN&amp;PL</a></td></tr>
+      <tr><td><b>PET</b></td><td>23.000 / LNST 318 (−9%)</td><td>6T: 202 · +97% · 64%; Q2 101 (+85%)</td><td>Biên gộp 4,3% → 6,2%; tăng vốn lên 1.553 tỷ + chào bán 106,7 triệu cp</td><td>Vay ngắn hạn 6.805 tỷ; phải thu 43% tài sản; góp 2.200 tỷ dự án BT</td><td><a href="https://nhadautu.vn/nua-dau-nam-2026-petrosetco-hoan-thanh-hon-63-ke-hoach-nam-d106688.html" target="_blank" rel="noopener">Nhà đầu tư</a> · <a href="https://mekongasean.vn/chi-phi-leo-thang-petrosetco-van-bao-lai-quy-2-tang-manh-57949.html" target="_blank" rel="noopener">Mekong ASEAN</a></td></tr>
+      <tr><td><b>PNJ</b></td><td>Điều chỉnh (ĐHĐCĐ bất thường 21/10): DT 39.057 / <b>lỗ 6.271</b>; cổ tức 2026 0%</td><td>Q2 LNST −739 theo BCTC (số ước tính trước đó: lỗ 283; dự phòng ước tính 865); 6T kiểm toán LNST mẹ 729 (−35%); T7–8 lỗ 61</td><td>Lõi 2026 ước ~800 tỷ LNST; vàng 24K +169%; kiểm định 100% kim cương; xin phép sản xuất vàng miếng</td><td>Dự phòng thu đổi kim cương 7.071 tỷ; mua lại 4.997 tỷ, tổn thất 1.446 tỷ; vay 700 tỷ từ gia đình Chủ tịch; huy động 8.000 tỷ</td><td><a href="https://doanhnhan.baophapluat.vn/vang-bac-da-quy-phu-nhuan-pnj-bat-ngo-dieu-chinh-ke-hoach-bao-lo-hon-6-200-ty-dong-khong-chia-co-tuc-tien-mat-nam-2026.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://mekongasean.vn/pnj-se-tai-thiet-nhu-the-nao-sau-cu-soc-kim-cuong-60086.html" target="_blank" rel="noopener">Mekong ASEAN</a> · <a href="https://nguoiquansat.vn/pnj-bao-lo-hai-thang-dau-quy-iii-2026-318915.html" target="_blank" rel="noopener">NQS</a></td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-61" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Hàng tiêu dùng nhanh</h3>
+      <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Kế hoạch 2026 (DT / LN, tỷ)</th><th>KQ gần nhất (LN, tỷ · YoY · %KH)</th><th>Động lực</th><th>Rủi ro</th><th>Nguồn</th></tr></thead><tbody>
+      <tr><td><b>QNS</b></td><td>10.500 (−5%) / LNST 1.512 (−21%); cổ tức ≥15%</td><td>6T: 958 · +2% · 63%; Q2 567 (+4%)</td><td>Lợi nhuận gộp Q2 +21%; tiền gửi 8.469 tỷ; tạm ứng cổ tức 10%</td><td>Tồn kho 2.310 tỷ (+69%), vay 3.794 tỷ (+50%); đường lậu, HFCS; TTĐB nước giải khát</td><td><a href="https://vietnamfinance.vn/duong-quang-ngai-lai-gan-1000-ty-dong-sau-6-thang-hang-ton-kho-tang-manh-d148824.html" target="_blank" rel="noopener">VietnamFinance</a> · <a href="https://mekongasean.vn/duong-quang-ngai-dat-muc-tieu-loi-nhuan-nam-2026-giam-21-52795.html" target="_blank" rel="noopener">Mekong ASEAN</a></td></tr>
+      <tr><td><b>MSN</b></td><td>Đề xuất nâng: 98.000–105.000 / LNST 10.000–11.500; không cổ tức 2025</td><td>Q2: <b>3.800 · gấp 2,3 (kỷ lục)</b>; 6T 5.773, LN ròng 4.371 (gấp 3)</td><td>WinCommerce 11.629 tỷ (+27%), 5.141 cửa hàng; MCH +14%; MSR lãi 1.666 tỷ (APT cao); TCB 1.450 tỷ</td><td>Phụ thuộc giá vonfram (APT); không cổ tức</td><td><a href="https://doanhnhan.baophapluat.vn/masan-group-msn-bao-lai-ky-luc-3-800-ty-dong-quy-ii-2026-tu-tin-nang-chi-tieu-kinh-doanh-ca-nam.html" target="_blank" rel="noopener">DN&amp;PL</a></td></tr>
+      <tr><td><b>KDC</b></td><td>12.000 (+32%) / LNTT 700 (−4%)</td><td>6T: LNTT soát xét 148,7 · ~21%; Q2 52,9 (−60%)</td><td>Biên gộp 18,5% → 21,9%; thực phẩm +58%</td><td>Tiền mặt giảm 71% còn 450 tỷ; vay 3.516 tỷ; chi phí tài chính +50%</td><td><a href="https://mekongasean.vn/lai-quy-2-giam-60-kido-moi-hoan-thanh-13-ke-hoach-loi-nhuan-nam-58037.html" target="_blank" rel="noopener">Mekong ASEAN</a> · <a href="https://doanhnhan.baophapluat.vn/lai-truoc-thue-ban-nien-cua-kido-kdc-tang-manh-sau-soat-xet.html" target="_blank" rel="noopener">DN&amp;PL</a></td></tr>
+      </tbody></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Chưa có KQ Q3/9T 2026 trừ số tháng của MWG (ĐMX 9T) và PNJ (T7–8). SAB có hai số kế hoạch 2026 lệch nhau giữa báo (28.959/4.937 và 28.316/4.609 theo NHSV) — bảng dùng số ĐHĐCĐ. HAX: số Q2 hợp nhất (DNSE) khác bài DN&amp;PL (số công ty mẹ). PNJ 6T sau kiểm toán lấy từ bài tổng hợp, cần đối chiếu BCTC soát xét. Số BCTC cập nhật khi người dùng yêu cầu.</div></details>
+    </div>
+  </div>
+  <div class="majorpane" data-tab="mt2" id="pane-mt2">
+  <section class="section">
+    <div class="sectionhead"><div><h2>2. Cung – Cầu</h2><p>Cầu là sức mua (bán lẻ, thu nhập, khách quốc tế, tín dụng); cung là cửa hàng, hàng hóa và sản lượng nhà máy.</p></div></div>
+    <h3 class="subhead">Bán lẻ hiện đại &amp; điện máy</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="bl-10" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tổng mức bán lẻ hàng hóa và dịch vụ</div>
+        <div class="chart-sub">nghìn tỷ đồng · theo tháng</div>
+        <div id="chRetail"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-retail"></table></div></details>
+      </div>
+      <div class="card" data-block-id="bl-16" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tăng trưởng so cùng kỳ: tổng mức và riêng hàng hóa</div>
+        <div class="chart-sub">% so cùng tháng năm trước · giá hiện hành (danh nghĩa) · theo tháng</div>
+        <div id="chRetailYoY"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-retail-yoy"></table></div></details>
+      </div>
+      <div class="card" data-block-id="bl-11" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Lạm phát: CPI chung và nhóm tiêu dùng</div>
+        <div class="chart-sub">% so cùng kỳ · theo tháng</div>
+        <div id="chCpi"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-cpi"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="bl-12" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tiền gửi dân cư và tín dụng</div>
+        <div class="chart-sub">% so cùng kỳ · theo tháng</div>
+        <div id="chCredit"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-credit"></table></div></details>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-44" data-update-kind="document" data-cadence="rare" data-refresh-status="snapshot">
+      <div class="chart-title">Cơ cấu kênh bán lẻ: truyền thống, hiện đại, thương mại điện tử</div>
+      <div class="chart-sub">% doanh thu bán lẻ · theo năm · số làm tròn, khác nguồn tổng hợp</div>
+      <div id="chChannelMix"></div>
+      <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-channel-mix"></table></div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-ict" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+      <div class="chart-title">Chuỗi giá trị ngành bán lẻ ICT Việt Nam</div>
+      <div class="chart-sub">nhà cung cấp → nhà phân phối → nhà bán lẻ → kênh bán → thị trường tiêu thụ · số 2025</div>
+      <div id="blIct"></div>
+      <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap" data-no-fold><table id="tbl-bl-ict"></table></div></details>
+      <div class="pw-src">Nguồn: Cục Thống kê, VNGlobalTrade; VnEconomy; Người Quan Sát; VietTimes; Finsuccess tổng hợp và ước tính</div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-70" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Quy mô mạng lưới theo nhóm cạnh tranh</div>
+      <div class="chart-sub">điểm bán Bizmap ghi nhận · chuỗi niêm yết và đối thủ chưa niêm yết cùng mô hình</div>
+      <div class="bn-filters" id="bnFilters"></div>
+      <div class="bn-kpis" id="bnKpis"></div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-71" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Bản đồ mạng lưới cửa hàng theo tỉnh/thành</div>
+      <div class="chart-sub">điểm bán · mỗi tỉnh một hình tròn chia theo chuỗi đang chọn</div>
+      <div class="bn-map" id="bnMap"><p class="bn-empty">Đang tải bản đồ…</p></div>
+      <div class="bn-map-legend" id="bnMapLegend"></div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-72" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">So sánh quy mô mạng lưới trong nhóm</div>
+      <div class="chart-sub">điểm bán Bizmap ghi nhận</div>
+      <div id="bnScale"></div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-74" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Phân bổ điểm bán theo 3 miền</div>
+      <div class="chart-sub">điểm bán và % trong mạng lưới của từng chuỗi · Bắc, Trung, Nam</div>
+      <div id="bnRegion"></div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-73" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Số doanh nghiệp công bố và số Bizmap ghi nhận</div>
+      <div class="chart-sub">điểm bán · độ phủ dữ liệu chỉ tính khi cùng phạm vi</div>
+      <div id="bnOfficial"></div>
+      <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-bn-official"></table></div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-14" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+      <div class="chart-title">Số điểm bán của từng chuỗi</div>
+      <div class="chart-sub">điểm bán · cuối kỳ công bố (ghi trong nhãn) · tách nhà thuốc với điểm tiêm chủng, Việt Nam với nước ngoài</div>
+      <div id="chStores"></div>
+      <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table class="compare-table"><thead><tr><th>Chuỗi</th><th>Số điểm bán</th><th>Thời điểm</th><th>Thay đổi</th><th>Nguồn</th></tr></thead><tbody>
+      <tr><td>WinCommerce (MSN)</td><td>5.486</td><td>cuối Q3/2026</td><td>+345 thuần trong quý (5.141 cuối Q2); mục tiêu mở mới 1.000–1.500 cả năm</td><td><a href="https://cafef.vn/wincommerce-lai-670-ty-dong-sau-9-thang-mo-rong-quy-mo-cung-loi-nhuan-1882610280812025.chn" target="_blank" rel="noopener">CafeF 28/10/2026</a></td></tr>
+      <tr><td>Bách Hóa Xanh (MWG)</td><td>4.626</td><td>30/11/2026</td><td>3.904 cuối T9</td><td><a href="https://doanhnhan.baophapluat.vn/dau-tu-the-gioi-di-dong-mwg-dat-185-000-ty-dong-doanh-thu-sau-11-thang.html" target="_blank" rel="noopener">DN&amp;PL 14/12/2026</a></td></tr>
+      <tr><td>Long Châu nhà thuốc (FRT)</td><td>2.741</td><td>cuối Q3/2026</td><td>2.639 cuối T6</td><td><a href="https://doanhnhan.baophapluat.vn/fpt-retail-ghi-nhan-doanh-thu-48-273-ty-dong-sau-9-thang-tang-33-so-voi-cung-ky.html" target="_blank" rel="noopener">DN&amp;PL 29/10/2026</a></td></tr>
+      <tr><td>Long Châu trung tâm tiêm chủng (FRT)</td><td>244</td><td>cuối Q3/2026</td><td>236 cuối T6</td><td><a href="https://doanhnhan.baophapluat.vn/fpt-retail-ghi-nhan-doanh-thu-48-273-ty-dong-sau-9-thang-tang-33-so-voi-cung-ky.html" target="_blank" rel="noopener">DN&amp;PL 29/10/2026</a></td></tr>
+      <tr><td>Điện Máy Xanh (MWG)</td><td>2.000</td><td>30/11/2026</td><td>−8 so đầu năm (1.998 cuối T9)</td><td><a href="https://doanhnhan.baophapluat.vn/dien-may-xanh-dmx-vuot-ke-hoach-doanh-thu-sau-11-thang-erablue-tiep-tuc-tang-toc-tai-indonesia.html" target="_blank" rel="noopener">DN&amp;PL 09/12/2026</a></td></tr>
+      <tr><td>Thế Giới Di Động (MWG)</td><td>921</td><td>30/11/2026</td><td>−6 so đầu năm (919 cuối T9)</td><td><a href="https://doanhnhan.baophapluat.vn/dien-may-xanh-dmx-vuot-ke-hoach-doanh-thu-sau-11-thang-erablue-tiep-tuc-tang-toc-tai-indonesia.html" target="_blank" rel="noopener">DN&amp;PL 09/12/2026</a></td></tr>
+      <tr><td>FPT Shop (FRT)</td><td>622</td><td>Q3/2026</td><td>—</td><td><a href="https://doanhnhan.baophapluat.vn/fpt-retail-ghi-nhan-doanh-thu-48-273-ty-dong-sau-9-thang-tang-33-so-voi-cung-ky.html" target="_blank" rel="noopener">DN&amp;PL 29/10/2026</a></td></tr>
+      <tr><td>An Khang (MWG)</td><td>457</td><td>30/11/2026</td><td>438 cuối T9</td><td><a href="https://doanhnhan.baophapluat.vn/dau-tu-the-gioi-di-dong-mwg-dat-185-000-ty-dong-doanh-thu-sau-11-thang.html" target="_blank" rel="noopener">DN&amp;PL 14/12/2026</a></td></tr>
+      <tr><td>PNJ</td><td>424</td><td>cuối Q3/2026</td><td>cả năm dự kiến đóng 25–30, mở ~10</td><td><a href="https://thitruongtaichinhtiente.vn/pnj-lo-gan-258-ty-dong-trong-quy-iii-ton-kho-vuot-18-800-ty-dong-86712.html" target="_blank" rel="noopener">TTTC-TT 22/10/2026</a></td></tr>
+      <tr><td>EraBlue (MWG, Indonesia)</td><td>404</td><td>30/11/2026</td><td>+223 so đầu năm; mục tiêu 500 (2027)</td><td><a href="https://doanhnhan.baophapluat.vn/dien-may-xanh-dmx-vuot-ke-hoach-doanh-thu-sau-11-thang-erablue-tiep-tuc-tang-toc-tai-indonesia.html" target="_blank" rel="noopener">DN&amp;PL 09/12/2026</a></td></tr>
+      <tr><td>TopZone (MWG)</td><td>86</td><td>30/11/2026</td><td>+1 so đầu năm</td><td><a href="https://doanhnhan.baophapluat.vn/dien-may-xanh-dmx-vuot-ke-hoach-doanh-thu-sau-11-thang-erablue-tiep-tuc-tang-toc-tai-indonesia.html" target="_blank" rel="noopener">DN&amp;PL 09/12/2026</a></td></tr>
+      </tbody></table></div></details>
+      <div class="pw-src">Nguồn: MWG, Điện Máy Xanh và FPT Retail qua Doanh Nhân &amp; Pháp Luật; Masan qua CafeF; PNJ qua Thị trường Tài chính Tiền tệ</div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-15" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <div class="chart-title">Mỗi cửa hàng bán được bao nhiêu một tháng</div>
+      <div class="chart-sub">tỷ đồng / cửa hàng / tháng · ● doanh nghiệp công bố · ○ tự tính = doanh thu kỳ ÷ số cửa hàng cuối kỳ ÷ số tháng</div>
+      <div id="chStoreRev"></div>
+      <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table class="compare-table"><thead><tr><th>Chuỗi</th><th>Tỷ/cửa hàng/tháng</th><th>Kỳ</th><th>Cách có số</th><th>Nguồn</th></tr></thead><tbody>
+      <tr><td>PNJ (bán lẻ)</td><td>~4,5</td><td>9T/2026</td><td>Tự tính: doanh thu bán lẻ 17.271 tỷ ÷ 424 cửa hàng cuối Q3 ÷ 9</td><td><a href="https://thitruongtaichinhtiente.vn/pnj-lo-gan-258-ty-dong-trong-quy-iii-ton-kho-vuot-18-800-ty-dong-86712.html" target="_blank" rel="noopener">TTTC-TT 22/10/2026</a></td></tr>
+      <tr><td>ĐMX + TGDĐ + TopZone (MWG, Việt Nam)</td><td>~3,5</td><td>9T/2026</td><td>Tự tính: (99.200 − 4.635 tỷ EraBlue) ÷ 3.003 cửa hàng cuối T9 ÷ 9</td><td><a href="https://thoibaotaichinhvietnam.vn/doanh-thu-9-thang-cua-the-gioi-di-dong-tang-30-dat-gan-148-000-ty-dong-205356.html" target="_blank" rel="noopener">TBTC 14/10/2026</a> · <a href="https://thitruongtaichinhtiente.vn/dien-may-xanh-tien-sat-moc-doanh-thu-100-000-ty-dong-sau-9-thang-86085.html" target="_blank" rel="noopener">TTTC-TT</a></td></tr>
+      <tr><td>FPT Shop (FRT)</td><td><b>~3,0</b></td><td>Q3/2026</td><td>Doanh nghiệp công bố; 622 cửa hàng; 9T 15.014 tỷ (+30%)</td><td><a href="https://doanhnhan.baophapluat.vn/fpt-retail-ghi-nhan-doanh-thu-48-273-ty-dong-sau-9-thang-tang-33-so-voi-cung-ky.html" target="_blank" rel="noopener">DN&amp;PL 29/10/2026</a></td></tr>
+      <tr><td>EraBlue (MWG, Indonesia)</td><td>~1,5</td><td>9T/2026</td><td>Tự tính: 4.635 tỷ ÷ 337 cửa hàng cuối T9 ÷ 9 (chuỗi mở mới nhanh, mẫu số cuối kỳ làm số thấp hơn thực)</td><td><a href="https://thitruongtaichinhtiente.vn/dien-may-xanh-tien-sat-moc-doanh-thu-100-000-ty-dong-sau-9-thang-86085.html" target="_blank" rel="noopener">TTTC-TT</a></td></tr>
+      <tr><td>Long Châu (FRT)</td><td><b>1,3</b></td><td>9T/2026</td><td>Doanh nghiệp công bố; 2.741 nhà thuốc + 244 trung tâm tiêm chủng; 9T 33.408 tỷ (+35%)</td><td><a href="https://doanhnhan.baophapluat.vn/fpt-retail-ghi-nhan-doanh-thu-48-273-ty-dong-sau-9-thang-tang-33-so-voi-cung-ky.html" target="_blank" rel="noopener">DN&amp;PL 29/10/2026</a></td></tr>
+      <tr><td>Bách Hóa Xanh (MWG)</td><td>~1,3</td><td>9T/2026</td><td>Tự tính: 45.900 tỷ ÷ 3.904 cửa hàng cuối T9 ÷ 9 (mở mới nhanh nên thấp hơn thực)</td><td><a href="https://thoibaotaichinhvietnam.vn/doanh-thu-9-thang-cua-the-gioi-di-dong-tang-30-dat-gan-148-000-ty-dong-205356.html" target="_blank" rel="noopener">TBTC 14/10/2026</a></td></tr>
+      <tr><td>WinCommerce (MSN)</td><td>~0,78</td><td>Q3/2026</td><td>Tự tính: doanh thu quý III 12.775 tỷ (+21,2%) ÷ 5.486 cửa hàng cuối Q3 ÷ 3 (bình quân đầu–cuối quý: ~0,80); Q2/2026: 11.629 tỷ ÷ 5.141 ÷ 3 ≈ 0,75. LNST trước lợi ích thiểu số Q3: 325 tỷ (+86%)</td><td><a href="https://www.masangroup.com/news/press-releases/masan-groups-earnings-more-than-double-in-3q2026-9-month-profit-beats-full-year-base-case-guidance/" target="_blank" rel="noopener">Masan 22/10/2026</a> · <a href="https://doanhnhan.baophapluat.vn/masan-group-msn-bao-lai-ky-luc-3-800-ty-dong-quy-ii-2026-tu-tin-nang-chi-tieu-kinh-doanh-ca-nam.html" target="_blank" rel="noopener">DN&amp;PL (Q2)</a></td></tr>
+      <tr><td>An Khang (MWG)</td><td>&gt;0,55</td><td>T11/2025</td><td>Doanh nghiệp công bố (số cũ nhất, không vẽ)</td><td><a href="https://doanhnhan.baophapluat.vn/the-gioi-di-dong-mwg-dragon-capital-tro-lai-ghe-co-dong-lon-doanh-thu-11-thang-vuot-142000-ty-dong-90042.html" target="_blank" rel="noopener">DN&amp;PL 12/2025</a></td></tr>
+      </tbody></table></div></details>
+    </div>
+    <h3 class="subhead">Hàng lâu bền: trang sức</h3>
+    <div class="grid two">
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="bl-jwc" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <div class="chart-title">Chuỗi giá trị ngành vàng bạc, đá quý &amp; trang sức</div>
+        <div class="chart-sub">nguồn nguyên liệu → sản xuất &amp; chế tác → sản phẩm → phân phối &amp; thương hiệu</div>
+        <div id="blJwChain"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-80" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <div class="chart-title">Số cửa hàng PNJ công bố</div>
+      <div class="chart-sub">cửa hàng · tổng điểm bán (PNJ, Style by PNJ, CAO, trung tâm sỉ) cuối kỳ</div>
+      <div id="pnjStores"></div>
+      <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-pnj-stores"></table></div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-81" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Cửa hàng PNJ theo tỉnh/thành và miền</div>
+      <div class="chart-sub">cửa hàng · Bizmap ghi nhận · 34 tỉnh/thành từ 01/07/2025</div>
+      <div id="pnjReg" class="pnj-regs"></div>
+      <div id="pnjGeo"></div>
+      <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-pnj-geo"></table></div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-82" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Cửa hàng PNJ theo tuần</div>
+      <div class="chart-sub">cửa hàng · Bizmap ghi nhận, ảnh chụp hằng tuần · bảng: tỉnh mở thêm/đóng bớt giữa 2 tuần gần nhất</div>
+      <div id="pnjWeek"></div>
+      <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-pnj-week"></table></div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-24" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Giá vàng miếng SJC và vàng nhẫn</div>
+      <div class="chart-sub">triệu đồng/lượng · cuối tháng (WiData nén từ chuỗi ngày) · điểm cuối là ngày gọi</div>
+      <div id="chGold"></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-gold"></table></div></details>
+    </div>
+    <h3 class="subhead">Hàng tiêu dùng nhanh</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="bl-31" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">IIP chế biến thực phẩm và đồ uống</div>
+        <div class="chart-sub">% so cùng kỳ · theo tháng</div>
+        <div id="chIip"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-iip"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="bl-32" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá nguyên liệu thực phẩm, đồ uống, sữa</div>
+        <div class="chart-sub">chỉ số, T1/2024 = 100 · theo tháng · giá gốc (USD, US cent) ở Chi tiết dữ liệu</div>
+        <div id="chInputs"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-inputs"></table></div></details>
+      </div>
+      <div class="card" data-block-id="bl-33" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Khách quốc tế</div>
+        <div class="chart-sub">triệu lượt · theo tháng</div>
+        <div id="chTourist"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-tourist"></table></div></details>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt3" id="pane-mt3">
+  <section id="price" class="section">
+    <div class="sectionhead"><div><h2>3. Giá – Chi phí – Margin</h2><p>Biên gộp hàng tiêu dùng nhanh đi theo giá nguyên liệu nhập của 2 quý trước; trang sức đi theo chênh lệch vàng trong nước – thế giới. CPI và giá nguyên liệu hằng tháng ở Bức tranh ngành.</p></div></div>
+    <div class="grid two">
+      <div class="card" data-block-id="bl-40" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Biên gộp hàng tiêu dùng nhanh theo quý</div>
+        <div class="chart-sub">% doanh thu · VNM, SAB, KDC, MSN · BCTC hợp nhất quý</div>
+        <div id="chMarginQ"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-margin-q"></table></div></details>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-42" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Vàng trong nước so với giá thế giới quy đổi, ngày 11/10/2026</div>
+      <div class="chart-sub">triệu đồng/lượng · một ngày đã đối chiếu · thế giới quy đổi = XAU/USD × tỷ giá × 1,2057 oz/lượng</div>
+      <div id="chGoldGap"></div>
+      <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table class="compare-table"><thead><tr><th>Ngày</th><th>SJC bán ra</th><th>Nhẫn bán ra</th><th>Thế giới quy đổi</th><th>Chênh lệch SJC</th><th>Nguồn</th></tr></thead><tbody>
+      <tr><td>11/10/2026</td><td>144,8</td><td>144,3</td><td>131,7 (4.152 USD/oz × 26.070)</td><td><b>+13,1</b></td><td><a href="https://vov.vn/thi-truong/gia-vang-hom-nay-1110-vang-trong-nuoc-di-ngang-post1340142.vov" target="_blank" rel="noopener">VOV 11/10/2026</a></td></tr>
+      <tr><td id="gold-latest-date">—</td><td id="gold-latest-sjc">—</td><td id="gold-latest-ring">—</td><td>chưa có chuỗi thế giới</td><td>—</td><td><a href="https://widata.vn/" target="_blank" rel="noopener">WiData</a></td></tr>
+      </tbody></table></div><div class="source-note">Quy đổi tự tính: 4.152 USD/oz × 26.070 đ/USD × 1,2057 oz/lượng (37,5 g) = 130,5 triệu/lượng, thấp hơn số bài nguồn 131,7 triệu khoảng 1,2 triệu — bài không nêu cách quy đổi. Chênh lệch SJC tính theo quy đổi tự tính là +14,3 triệu, theo bài là +13,1 triệu. Chuỗi chênh lệch theo ngày chưa dựng vì repo chưa có XAU/USD và tỷ giá theo ngày khớp với ngày giá SJC.</div></details>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt4" id="pane-mt4">
+  <section id="policy" class="section">
+    <div class="sectionhead"><div><h2>4. Policy / Trade / Tax</h2><p>Thuế gián thu, thương mại điện tử và lương là ba nhóm chính sách đụng trực tiếp vào giá bán và sức mua.</p></div></div>
+    <!-- 01/12/2026: bl-52 (timeline) và bl-50 (bảng văn bản) đã chuyển thành database data/retail/policy/; 02/12/2026 trình bày theo flow Điện (app/retail-policy.js) ở Bức tranh ngành › 06 Chính sách -->
+  </section>
+  </div>
+  <!-- research-layout.js cần pane mt6 (Key players cũ); bl-60, bl-61 đã dời sang Tổng quan → retail-frame.js đưa vào Tài chính ngành › Doanh nghiệp niêm yết -->
+  <div class="majorpane" data-tab="mt6" id="pane-mt6"></div>
+  <div class="majorpane" data-tab="mt7" id="pane-mt7">
+    <div class="sectionhead"><div><h2>7. Chủ đề nóng</h2><p>Bốn câu chuyện đang dẫn dắt ngành.</p></div></div>
+    <div data-topic-key="pnj-diamond" data-topic-segment="Hàng lâu bền" data-topic-title="PNJ: cú sốc kim cương">
+      <div class="card" data-block-id="bl-t1" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Q2 LNST −739 tỷ theo BCTC (số ước tính trước đó lỗ 283 tỷ; dự phòng ước tính 865 tỷ); T7–8 tiếp tục lỗ 61 tỷ, biên gộp ~10%</li><li>Kế hoạch 2026 điều chỉnh: DT 39.057 tỷ, lỗ 6.271 tỷ; dự phòng thu đổi 7.071 tỷ; không chia cổ tức tiền</li><li>Vay 700 tỷ từ gia đình Chủ tịch, dự kiến huy động 8.000 tỷ; đóng 25–30 cửa hàng; lõi vẫn ước lãi ~800 tỷ</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▼ PNJ (2026) · ĐHĐCĐ bất thường 21/10 đã thông qua KH lỗ 6.271 tỷ, phát hành riêng lẻ tối đa 550 triệu cp; Q3 lỗ ròng <b>258 tỷ</b> theo báo chí; BCTC trong bộ dữ liệu −257 tỷ (Q3/2025 lãi 496 tỷ) · <a href="https://vneconomy.vn/pnj-bao-lo-258-ty.htm" target="_blank" rel="noopener">VnEconomy 22/10/2026</a></p>
+        <div class="source-note">Nguồn: <a href="https://vneconomy.vn/pnj-bao-lo-quy-2-do-trich-lap-du-phong-uoc-tinh-865-ty-dong.htm" target="_blank" rel="noopener">VnEconomy</a> · <a href="https://mekongasean.vn/pnj-du-kien-lo-hon-6000-ty-dong-ha-ty-le-co-tuc-60015.html" target="_blank" rel="noopener">Mekong ASEAN</a> · <a href="https://nguoiquansat.vn/pnj-bao-lo-hai-thang-dau-quy-iii-2026-318915.html" target="_blank" rel="noopener">NQS</a></div>
+      </div>
+    </div>
+    <div data-topic-key="bhx" data-topic-segment="Bán lẻ hiện đại &amp; điện máy" data-topic-title="Bách Hóa Xanh, Long Châu tăng tốc">
+      <div class="card" data-block-id="bl-t2" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Bách Hóa Xanh 10T/2026: gần 52.000 tỷ (+35%), 4.613 cửa hàng tại 29/11, mở ~10 cửa hàng/ngày trong T11; kế hoạch năm 55.500 tỷ (<a href="https://doanhnhan.baophapluat.vn/bach-hoa-xanh-cua-the-gioi-di-dong-mwg-vuot-ke-hoach-mo-moi-voi-4-613-cua-hang-doanh-thu-10-thang-gan-52-000-ty-dong.html" target="_blank" rel="noopener">DN&amp;PL 30/11/2026</a>); đã có lãi; MWG tính IPO. Kỳ trước 9T: 45.900 tỷ (+34%), 3.904 cửa hàng (<a href="https://doanhnhan.baophapluat.vn/dau-tu-the-gioi-di-dong-mwg-thu-gan-148-000-ty-dong-sau-9-thang-bach-hoa-xanh-tang-truong-34.html" target="_blank" rel="noopener">DN&amp;PL 15/10/2026</a>)</li><li>Long Châu 6T: 21.448 tỷ (+33%), 2.639 nhà thuốc + 236 trung tâm tiêm chủng, thêm 450 điểm năm 2026</li><li>WinCommerce 5.141 cửa hàng, 6T lãi 142 tỷ; mục tiêu 6.000 cửa hàng</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▲ MWG · FRT · MSN — bán lẻ hiện đại lấy thị phần từ chợ, tạp hóa</p>
+        <div class="source-note">Nguồn: <a href="https://thitruongtaichinhtiente.vn/bach-hoa-xanh-tang-toc-doanh-thu-8-thang-vuot-40-000-ty-dong-mo-moi-hon-1-000-cua-hang-85540.html" target="_blank" rel="noopener">TTTC-TT</a> · <a href="https://cafef.vn/doanh-thu-fpt-retail-dat-30743-ty-dong-trong-nua-dau-nam-2026-nha-thuoc-long-chau-dan-dat-da-tang-truong-188260729174415306.chn" target="_blank" rel="noopener">CafeF</a> · <a href="https://doanhnhan.baophapluat.vn/masan-group-msn-bao-lai-ky-luc-3-800-ty-dong-quy-ii-2026-tu-tin-nang-chi-tieu-kinh-doanh-ca-nam.html" target="_blank" rel="noopener">DN&amp;PL</a></div>
+      </div>
+    </div>
+    <div data-topic-key="ecommerce" data-topic-segment="Bán lẻ hiện đại &amp; điện máy" data-topic-title="TMĐT +44% và luật mới">
+      <div class="card" data-block-id="bl-t4" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>TMĐT 2025: 458.160 tỷ (+26%, YouNet), Shopee 57,5%; Metric 429.700 tỷ (+34,8%)</li><li>6T/2026: Metric 291.600 tỷ (+44,1%); YouNet: Shopee 54,5%, TikTok Shop 43,4%</li><li>Luật TMĐT hiệu lực 1/7/2026: ký quỹ nền tảng ngoại, định danh người livestream; VAT hàng dưới 1 triệu từ 2/2025</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> MWG · FRT · DGW (cạnh tranh giá) · ▲ khi hàng xuyên biên giới bị siết</p>
+        <div class="source-note">Nguồn: <a href="https://nguoiquansat.vn/bo-tui-gan-292-000-ty-dong-sau-6-thang-thuong-mai-dien-tu-viet-nam-tang-toc-ngoai-suc-tuong-tuong-306108.html" target="_blank" rel="noopener">NQS – Metric</a> · <a href="https://www.vietnamplus.vn/doanh-thu-thi-truong-thuong-mai-dien-tu-viet-nam-ra-sao-trong-thoi-gian-qua-post1129441.vnp" target="_blank" rel="noopener">VietnamPlus – YouNet</a> · <a href="https://baodauthau.vn/8-noi-dung-moi-noi-bat-cua-luat-thuong-mai-dien-tu-post191869.html" target="_blank" rel="noopener">Báo Đấu thầu</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px" data-block-id="bl-90" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+    <h3 style="margin-top:0;font-size:13.5px">Nguồn dữ liệu và khả năng tự động cập nhật</h3>
+    <div class="source-note" id="wi-built">scripts/build_sector_public.py (NSO, NHNN, FRED, ICE, VNDirect) + scripts/build_retail_wi.py (WiData lấp chỗ thiếu).</div>
+  </div>
+  <div class="footer">Vietnam Retail &amp; Consumer Dashboard · Dựng từ nguồn công khai có trích dẫn · Khung nghiên cứu 11/10/2026 · rà soát 09/11/2026.</div>
+</div>
+<script>
+/* ---------- tiny SVG chart engine ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs){
+  const e=document.createElementNS(NS,tag);
+  if(attrs){ for(const k in attrs){ e.setAttribute(k, attrs[k]); } }
+  return e;
+}
+function txt(tag,attrs,text){ const e=el(tag,attrs); if(text!==undefined) e.textContent=text; return e; }
+function niceMax(v){
+  if(v<=0) return 1;
+  const mag=Math.pow(10,Math.floor(Math.log10(v)));
+  const n=v/mag;
+  let step;
+  if(n<=1) step=1; else if(n<=2) step=2; else if(n<=2.5) step=2.5; else if(n<=5) step=5; else step=10;
+  return step*mag;
+}
+function fmt(v,d){
+  d = d===undefined?0:d;
+  return Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+let tipEl=null;
+function tipBox(){
+  if(!tipEl){ tipEl=document.createElement('div'); tipEl.className='chtip'; document.body.appendChild(tipEl); }
+  return tipEl;
+}
+function showTip(evt,title,rows){
+  const t=tipBox();
+  t.innerHTML='';
+  const h=document.createElement('div'); h.className='chtip-title'; h.textContent=title; t.appendChild(h);
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='chtip-row';
+    const key=document.createElement('span'); key.className='chtip-key';
+    if(r.color){ const dot=document.createElement('span'); dot.className='chtip-dot'; dot.style.background=r.color; key.appendChild(dot); }
+    const kt=document.createElement('span'); kt.textContent=r.label; key.appendChild(kt);
+    const val=document.createElement('span'); val.className='chtip-val'; val.textContent=r.value;
+    row.appendChild(key); row.appendChild(val);
+    t.appendChild(row);
+  });
+  t.style.display='block';
+  moveTip(evt);
+}
+function moveTip(evt){
+  const t=tipBox();
+  const pad=16;
+  let x=evt.clientX+pad, y=evt.clientY+pad;
+  const rect=t.getBoundingClientRect();
+  if(x+rect.width>window.innerWidth-8) x=evt.clientX-rect.width-pad;
+  if(y+rect.height>window.innerHeight-8) y=evt.clientY-rect.height-pad;
+  t.style.left=x+'px'; t.style.top=y+'px';
+}
+function hideTip(){ if(tipEl) tipEl.style.display='none'; }
+
+function baseSvg(W,H,label){
+  return el('svg',{viewBox:'0 0 '+W+' '+H, width:'100%', height:H, class:'chartsvg', role:'img', 'aria-label':label||''});
+}
+function floatRange(minV,maxV){
+  const span=(maxV-minV)||Math.abs(maxV)||1;
+  const step=niceMax(span/4);
+  const lo=Math.floor((minV-span*0.15)/step)*step;
+  const hi=Math.ceil((maxV+span*0.15)/step)*step;
+  return [minV<0?lo:Math.max(lo,0), hi]; // negative series (YoY %) keep their own floor
+}
+function yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,digits,yMin,steps=4){
+  yMin=yMin||0;
+  const yToPx=(v)=> padT + plotH*(1-(v-yMin)/(yMax-yMin));
+  for(let i=0;i<=steps;i++){
+    const v=yMin+(yMax-yMin)*i/steps;
+    const y=yToPx(v);
+    svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,class:'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'}, fmt(v,digits)));
+  }
+  return yToPx;
+}
+
+/* categorical bar / combo chart */
+function barLineChartBase(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host) return;
+  const cats=opts.categories, n=cats.length;
+  const rotate = opts.rotateLabels===false ? false : n>8;
+  const W=640, H=260;
+  const padL=50,padR=14,padT=14,padB= rotate?56:30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  let maxV=0;
+  opts.series.forEach(s=> s.values.forEach(v=>{ if(v!=null && v>maxV) maxV=v; }));
+  let yMin=0, yMax=niceMax(maxV*1.15);
+  if(opts.zeroBase===false && opts.series.every(s=>s.kind==='line')){
+    let mn=Infinity; opts.series.forEach(s=>s.values.forEach(v=>{ if(v!=null && v<mn) mn=v; }));
+    const r=floatRange(mn,maxV); yMin=r[0]; yMax=r[1];
+  }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin,opts.yGridSteps||4);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const band=plotW/n;
+  const barSeries=opts.series.filter(s=>s.kind!=='line');
+  const lineSeries=opts.series.filter(s=>s.kind==='line');
+  const barW=Math.min(24, band*0.62/(barSeries.length||1));
+  const linePts={};
+  lineSeries.forEach(s=>{ linePts[s.name]=[]; });
+
+  cats.forEach((cat,i)=>{
+    const bandX=padL+i*band;
+    const cx=bandX+band/2;
+    const rows=[];
+    barSeries.forEach((s,si)=>{
+      const v=s.values[i];
+      const gx = cx - (barSeries.length*barW)/2 + si*barW;
+      if(v!=null){
+        const y0=yToPx(0), y1=yToPx(v);
+        const r=el('rect',{x:gx+1,y:Math.min(y0,y1),width:Math.max(barW-2,2),height:Math.max(Math.abs(y0-y1),1),rx:3,ry:3,fill:s.color, opacity: s.confArr && s.confArr[i]===false ? 0.55 : 1});
+        r.appendChild(txt('title',{},cat+' — '+s.name+': '+fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+        svg.appendChild(r);
+        if(i===n-1){ svg.appendChild(txt('text',{x:gx+barW/2,y:Math.min(y0,y1)-6,'text-anchor':'middle',class:'endlabel',fill:s.color},fmt(v,opts.digits))); }
+        rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color});
+      }
+    });
+    lineSeries.forEach(s=>{
+      const v=s.values[i];
+      if(v!=null){ linePts[s.name].push([cx, yToPx(v)]); rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color}); }
+      else { linePts[s.name].push(null); }
+    });
+    const hit=el('rect',{x:bandX,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, cat, rows));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    hit.addEventListener('focus',e=>showTip({clientX:bandX+ (host.getBoundingClientRect ? host.getBoundingClientRect().left:0), clientY:80}, cat, rows));
+    hit.addEventListener('blur',hideTip);
+    svg.appendChild(hit);
+    const lx=cx, ly=padT+plotH+14;
+    const everyN = opts.maxLabels ? Math.max(1,Math.ceil(n/opts.maxLabels)) : n>24 ? Math.ceil(n/18) : 1;
+    if(i%everyN===0 || i===n-1){
+      const label=txt('text',{x:lx,y:ly,'text-anchor': rotate?'end':'middle',class:'catlabel'}, opts.tickLabels?.[i]||cat);
+      if(rotate) label.setAttribute('transform','rotate(-40 '+lx+' '+ly+')');
+      svg.appendChild(label);
+    }
+  });
+
+  const endLabelY=[];
+  lineSeries.forEach(s=>{
+    const pts=linePts[s.name].filter(p=>p);
+    if(pts.length>1){
+      let d='', pen=false;
+      linePts[s.name].forEach(p=>{if(!p){pen=false;return;}d+=(pen?' L':' M')+p[0]+','+p[1];pen=true;});
+      svg.appendChild(el('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.strokeWidth||2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    }
+    linePts[s.name].forEach((p,i)=>{
+      if(!p) return;
+      if(s.markers!==false){
+        const c=el('circle',{cx:p[0],cy:p[1],r:3.5,fill:s.color,stroke:'var(--card)','stroke-width':1.5});
+        svg.appendChild(c);
+      }
+      if(i===n-1){
+        let ly=p[1]-12;
+        while(endLabelY.some(v=>Math.abs(v-ly)<13)) ly-=14;
+        endLabelY.push(ly);
+        svg.appendChild(txt('text',{x:p[0],y:ly,'text-anchor':'middle',class:'endlabel',fill:s.color}, fmt(s.values[i],opts.digits)));
+      }
+    });
+  });
+
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* single-series line chart, evenly spaced (for monthly world price) */
+function lineChartBase(containerId, opts){
+  const labels=opts.labels, n=labels.length;
+  const W=640,H=260;
+  const padL=44,padR=14,padT=14,padB=30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxV=Math.max.apply(null, opts.values);
+  const minV=Math.min.apply(null, opts.values);
+  let yMin=0, yMax=niceMax(maxV*1.1);
+  if(opts.zeroBase===false){ const r=floatRange(minV,maxV); yMin=r[0]; yMax=r[1]; }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const step=plotW/(n-1);
+  const pts=opts.values.map((v,i)=>[padL+i*step, yToPx(v)]);
+  const areaD='M'+pts.map(p=>p[0]+','+p[1]).join(' L')+' L'+pts[pts.length-1][0]+','+(padT+plotH)+' L'+pts[0][0]+','+(padT+plotH)+' Z';
+  svg.appendChild(el('path',{d:areaD,fill:opts.color,opacity:0.1}));
+  const lineD='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  svg.appendChild(el('path',{d:lineD,fill:'none',stroke:opts.color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  labels.forEach((lab,i)=>{
+    const showTick = (i%Math.max(1,Math.ceil(n/10))===0)||i===n-1;
+    const hit=el('rect',{x:padL+i*step-step/2,y:padT,width:step,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, lab, [{label:opts.seriesName||'Giá trị',value:fmt(opts.values[i],opts.digits)+(opts.unit?(' '+opts.unit):''),color:opts.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(hit);
+    const c=el('circle',{cx:pts[i][0],cy:pts[i][1],r:2.6,fill:opts.color,stroke:'var(--card)','stroke-width':1});
+    svg.appendChild(c);
+    if(showTick){
+      svg.appendChild(txt('text',{x:pts[i][0],y:padT+plotH+14,'text-anchor':'middle',class:'catlabel'}, lab));
+    }
+    if(i===n-1){ svg.appendChild(txt('text',{x:pts[i][0],y:pts[i][1]-10,'text-anchor':'end',class:'endlabel',fill:opts.color}, fmt(opts.values[i],opts.digits))); }
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* chart-type switcher (assets/chart-types.js): native view = renderer above */
+function barLineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return barLineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.categories,tickLabels:opts.tickLabels,series:opts.series.map(s=>({name:s.name,color:s.color,kind:s.kind,values:s.values,conf:s.confArr,strokeWidth:s.strokeWidth})),unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,stackable:opts.stackable,aria:opts.ariaLabel},()=>barLineChartBase(containerId,opts));
+}
+function lineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return lineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.labels,series:[{name:opts.seriesName||'Giá trị',color:opts.color,kind:'line',values:opts.values}],unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,aria:opts.ariaLabel},()=>lineChartBase(containerId,opts));
+}
+
+/* multi-series real-date range/dot chart (VN price) */
+function rangeDotChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.dots(document.getElementById(containerId),opts))return;
+  const W=640,H=260;
+  const padL=48,padR=14,padT=14,padB=28;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const domainStart=opts.domain[0].getTime(), domainEnd=opts.domain[1].getTime();
+  const xOf=(d)=> padL + plotW*( (d.getTime()-domainStart) / (domainEnd-domainStart) );
+  let maxV=0;
+  opts.series.forEach(s=> s.points.forEach(p=>{ if(p.high>maxV) maxV=p.high; }));
+  const yMax=niceMax(maxV*1.1);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  for(let y=opts.domain[0].getFullYear(); y<=opts.domain[1].getFullYear(); y++){
+    const d=new Date(y+'-01-01T00:00:00');
+    if(d<opts.domain[0]||d>opts.domain[1]) continue;
+    const x=xOf(d);
+    svg.appendChild(el('line',{x1:x,x2:x,y1:padT,y2:padT+plotH,class:'gridline'}));
+    svg.appendChild(txt('text',{x:x,y:padT+plotH+13,'text-anchor':'start',class:'catlabel'}, String(y)));
+  }
+  opts.series.forEach(s=>{
+    s.points.forEach(p=>{
+      const d=new Date(p.date+'T00:00:00');
+      const x=xOf(d);
+      const yLow=yToPx(p.low), yHigh=yToPx(p.high), yMid=yToPx(p.mid);
+      if(p.high>p.low){ svg.appendChild(el('line',{x1:x,x2:x,y1:yHigh,y2:yLow,stroke:s.color,'stroke-width':2,opacity:0.55})); }
+      const c=el('circle',{cx:x,cy:yMid,r: p.conf===false?4:4.5, fill: p.conf===false? 'var(--card)':s.color, stroke:s.color,'stroke-width':2});
+      const hit=el('circle',{cx:x,cy:yMid,r:13,fill:'transparent',class:'hitband',tabindex:'0'});
+      const label=p.label+(p.conf===false?' (độ tin cậy thấp)':'');
+      hit.addEventListener('pointerenter',e=>showTip(e, p.date.split('-').reverse().join('/'), [{label:label,value:fmt(p.low)+'–'+fmt(p.high)+' đ/kg',color:s.color}]));
+      hit.addEventListener('pointermove',moveTip);
+      hit.addEventListener('pointerleave',hideTip);
+      svg.appendChild(hit);
+      svg.appendChild(c);
+    });
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* horizontal compare bars — single snapshot, N entities */
+function hbarCompare(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.hbar(document.getElementById(containerId),opts))return;
+  const items=opts.items, n=items.length;
+  const W=640, padT=8, padB=8, rowH=Math.max(38,(260-padT-padB)/n); /* same total height as the other charts */
+  const H=padT+padB+rowH*n;
+  const padL=8, padR=64, labelW=opts.labelW||112;
+  const plotW=W-padL-padR-labelW;
+  const maxV=niceMax(Math.max.apply(null, items.map(it=>it.value))*1.15);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  items.forEach((it,i)=>{
+    const y=padT+i*rowH;
+    const barH=Math.min(rowH-16,30), barY=y+(rowH-barH)/2;
+    const bw=plotW*(it.value/maxV);
+    svg.appendChild(txt('text',{x:padL+labelW-8,y:y+rowH/2+4,'text-anchor':'end',class:'catlabel',style:'font-weight:700'}, it.label));
+    const r=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,rx:4,ry:4,fill:it.color});
+    r.appendChild(txt('title',{},it.label+': '+fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    const hit=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, it.label, [{label:opts.unit||'Giá trị', value:fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):''), color:it.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(r);
+    svg.appendChild(txt('text',{x:padL+labelW+bw+8,y:y+rowH/2+4,class:'endlabel',fill:'var(--ink2)'}, fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    svg.appendChild(hit);
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function balanceBarChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.balance(document.getElementById(containerId),opts))return;
+  const labels=opts.labels, values=opts.values, every=opts.labelEvery||1, digits=opts.digits??1;
+  const W=640,H=260,padL=52,padR=20,padT=16,padB=38;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxAbs=Math.max(opts.minScale||1, Math.max.apply(null, values.map(v=>Math.abs(v))))*1.2;
+  const zeroY=padT+plotH/2;
+  const svg=baseSvg(W,H,opts.ariaLabel||containerId);
+  [-1,0,1].forEach(t=>{
+    const y=zeroY-(plotH/2)*t;
+    svg.appendChild(el('line',{x1:padL,y1:y,x2:W-padR,y2:y,class:t===0?'axisline':'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'},fmt(t*maxAbs,digits)));
+  });
+  const band=plotW/labels.length, barW=Math.max(1,Math.min(46, band*(every>1?0.8:0.55)));
+  values.forEach((v,i)=>{
+    const x=padL+i*band+(band-barW)/2;
+    const yVal=zeroY-(plotH/2)*(v/maxAbs);
+    const y=Math.min(zeroY,yVal);
+    const h=Math.max(1,Math.abs(zeroY-yVal));
+    const color=v>=0?(opts.colors?.[0]||S3):(opts.colors?.[1]||S2);
+    svg.appendChild(el('rect',{x:x,y:y,width:barW,height:h,rx:every>1?0:4,ry:every>1?0:4,fill:color,opacity:.9}));
+    const hit=el('rect',{x:padL+i*band,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:every>1?'-1':'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, labels[i], [{label:opts.name||'Cung - cầu', value:fmt(v,digits)+' '+(opts.unit||''), color:color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    if(every===1) svg.appendChild(txt('text',{x:x+barW/2,y:v>=0?y-5:y+h+12,'text-anchor':'middle',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));
+    if((i%every===0&&labels.length-1-i>=every/2)||i===labels.length-1) svg.appendChild(txt('text',{x:x+barW/2,y:H-14,'text-anchor':'middle',class:'catlabel'},labels[i]));
+    svg.appendChild(hit);
+  });
+  if(every>1){const i=values.length-1,v=values[i],x=padL+i*band+band/2,yVal=zeroY-(plotH/2)*(v/maxAbs);svg.appendChild(txt('text',{x:x-4,y:v>=0?yVal-6:yVal+14,'text-anchor':'end',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));}
+  svg.appendChild(txt('text',{x:padL,y:H-4,class:'axislabel'},opts.unit||''));
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function sparkline(id, values, color){
+  const host=document.getElementById(id);
+  if(!host) return;
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.spark(host,values,color))return;
+  const W=100,H=26,pad=3;
+  const maxV=Math.max.apply(null, values), minV=Math.min.apply(null, values);
+  const range=(maxV-minV)||1;
+  const step=(W-pad*2)/(values.length-1);
+  const pts=values.map((v,i)=>[pad+i*step, H-pad-(H-pad*2)*((v-minV)/range)]);
+  const d='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  host.appendChild(el('path',{d:d,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0.55}));
+  const last=pts[pts.length-1];
+  host.appendChild(el('circle',{cx:last[0],cy:last[1],r:2.4,fill:color}));
+}
+
+function fillTable(id, headers, rows){
+  const t=document.getElementById(id);
+  if(!t) return;
+  const thead=el('thead' ); // not svg NS, use html
+  t.innerHTML='';
+  const theadHtml=document.createElement('thead');
+  const trh=document.createElement('tr');
+  headers.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; trh.appendChild(th); });
+  theadHtml.appendChild(trh); t.appendChild(theadHtml);
+  const tbody=document.createElement('tbody');
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    r.forEach(c=>{ const td=document.createElement('td'); td.textContent=c; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+}
+
+function showMajorTab(key, btn){
+  document.querySelectorAll(".majorpane").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".majortabbtn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll('.majorpane[data-tab="'+key+'"]').forEach(x=>x.classList.add("active"));
+  const activeBtn = btn || Array.from(document.querySelectorAll(".majortabbtn")).find(x => (x.getAttribute("onclick") || "").indexOf("'"+key+"'") >= 0);
+  if(activeBtn) activeBtn.classList.add("active");
+  if(location.hash !== "#"+key) history.replaceState(null, "", "#"+key);
+}
+const initialTab = (location.hash || "").replace("#", "");
+if(document.querySelector('.majorpane[data-tab="'+initialTab+'"]')) showMajorTab(initialTab);
+window.addEventListener("hashchange", () => {
+  const nextTab = (location.hash || "").replace("#", "");
+  if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
+});
+</script>
+<script src="../data/cycle/retail-research.js?v=3e05d3d271d3" defer></script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
+<script>window.SECTOR_CYCLE_KEY='retail';window.SECTOR_CYCLE_TAB='mt15';</script>
+<script src="app/sector-cycle.js?v=195195163f59" defer></script>
+</body>
+</html>
