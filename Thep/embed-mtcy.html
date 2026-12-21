@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mtcy, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Thép Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/sector-boot.js?v=e24b91b2110c"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/value-chain.js?v=a597c7c73610" defer></script>
+<script src="app/data-math.js?v=ed6356aac3af" defer></script>
+<script src="app/sector-visuals.js?v=b6d8862318b6" defer></script>
+<script src="../data/steel/hrc-sales.js?v=843f51167b7a" defer></script>
+<script src="../data/steel/vsa-products.js?v=479a9a365656" defer></script>
+<script src="app/steel-chain.js?v=a2c25d4f7de5" defer></script>
+<script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
+<script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
+<script src="app/dashboard-ui.js?v=08a5cb16b308" defer></script>
+<script src="app/sector-smart.js?v=a3ea2a3e8148" defer></script>
+<script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
+<script src="app/steel-rebar-inputs.js?v=2272139634b8" defer></script>
+<script src="app/steel-hrc.js?v=57080df185d5" defer></script>
+<script src="app/steel-vsa.js?v=f84b0606ce74" defer></script>
+<script src="app/steel-export.js?v=20e9fc98af97" defer></script>
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<link rel="stylesheet" href="app/steel-policy.css?v=d76f9cfce041">
+<script src="app/steel-policy.js?v=cacdc90a15e1" defer></script>
+<link rel="stylesheet" href="app/steel-capacity-map.css?v=38d927bba740">
+<script src="app/legal-config.js?v=5540fff5c483" defer></script>
+<script src="app/sector-legal.js?v=37028112dd61" defer></script>
+<script src="app/research-sources.js?v=2e0a8424c403" defer></script>
+<script src="app/research-editorial.js?v=3509c9ce376b" defer></script>
+<script src="app/pane-subtabs.js?v=eff8759e9478" defer></script>
+<script src="../data/steel-manual.js?v=731599b2d6e9" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="../data/consensus-steel.js?v=897b53289e29" defer></script>
+<script src="app/sector-consensus.js?v=e7f1adbf133a" defer></script>
+<script src="app/sector-companies.js?v=147d8d41e151" defer data-label="thép"></script>
+<script src="app/valuation-history-chart.js?v=7a82fdf1a53d" defer></script>
+<script src="app/steel-news.js?v=e47af4f9685b" defer></script>
+<link rel="stylesheet" href="app/steel-news.css?v=d2501d98f8d1">
+<script src="app/table-fold.js?v=ef1324e22786" defer></script>
+<script src="app/motion.js?v=fdb0c76dabb8" defer></script>
+<script src="app/stock-dom.js?v=8e2aed9c870e" defer></script>
+<script src="app/layout-balance.js?v=1266e321a8da" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="app/source-gap.js?v=f5423408804a" defer></script>
+<script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
+<script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
+<script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/steel-chain.css?v=b5fa07dbe658">
+<link rel="stylesheet" href="app/steel-china.css?v=88d3cf184d3d">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<style>
+.hrc3-box{display:flex;flex-direction:column;justify-content:center;gap:6px;min-height:200px;padding:14px 16px;border:1px solid var(--border,#e4e8f0);border-radius:10px;background:var(--bg-soft,#f7f8fb)}
+.hrc3-label{font-size:12px;color:var(--muted,#6b7686)}.hrc3-big{font-size:34px;font-weight:700;line-height:1.1}.hrc3-sub{font-size:12px;color:var(--muted,#6b7686)}.hrc3-read{font-size:12.5px;line-height:1.55;margin-top:4px}
+.pvtm-cal td:first-child{white-space:nowrap}.pvtm-cal .est{color:var(--muted,#6b7686)}
+</style>
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<script src="app/outlook-config.js?v=7fb5954efaad" defer></script>
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/steel.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="steel" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<style>
+  #pane-mt2 .pp-kpis,
+  #pane-mt2 .pp-flow { display: none !important; }
+</style>
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=387221fa76ea" defer></script>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<body data-sector="steel">
+<nav data-site-navigation="steel" aria-label="Điều hướng dashboard ngành"></nav>
+<div class="fiscbar"><span>Dashboard ngành · Thép · khung nghiên cứu gốc 04/11/2026</span></div>
+
+<nav class="majortabs">
+  <button class="majortabbtn active" onclick="showMajorTab('mt1',this)">1. Tổng quan ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt2',this)">2. Cung – Cầu</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt3',this)">3. Giá – Chi phí – Margin</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt6',this)">6. Key players</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt7',this)">7. Chủ đề nóng</button>
+</nav>
+
+<div class="container">
+  <section class="hero">
+    <h1>Bức tranh ngành <em>thép</em> Việt Nam</h1>
+    <p>Thép xây dựng gắn với cầu nội địa; HRC và tôn mạ chịu cạnh tranh từ giá Trung Quốc và thuế phòng vệ.</p>
+    <div class="tagrow"><span class="tag">Bản nghiên cứu: 04/11/2026</span></div>
+    <div class="insight" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot"><b>Đọc nhanh:</b> đang tải dữ liệu.</div>
+  </section>
+  <div class="majorpane active" data-tab="mt1" id="pane-mt1">
+    <div class="sectionhead"><div><h2>1. Tổng quan ngành thép</h2><p>Ba nhóm: thép xây dựng &amp; HRC (HPG, POM, TVN), tôn mạ &amp; ống (HSG, NKG, VGS), thương mại thép (TLH, SMC).</p></div></div>
+    <section class="grid kpis"><div class="kpi"><div class="label">Thép CB300 Hòa Phát</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-rebar"></div></div><div class="kpi"><div class="label">HRC SHFE</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-hrc"></div></div><div class="kpi"><div class="label">Tôn lạnh Hoa Sen</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-ton"></div></div><div class="kpi"><div class="label">Quặng sắt</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-ore"></div></div><div class="kpi"><div class="label">Thép thanh, góc</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-bar"></div></div><div class="kpi"><div class="label">P/E thép</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-pe"></div></div><!-- 28/11/2026: ô số thêm cho sub-tab Bức tranh ngành (steel-dashboard.js điền) --><div class="kpi"><div class="label">Xuất khẩu sắt thép</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-exp"></div></div><div class="kpi"><div class="label">Spread lò cao (ước)</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-spread"></div></div><div class="kpi"><div class="label">HRC 3 tháng</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-hrc3"></div></div><div class="kpi"><div class="label">Chênh tôn lạnh − HRC (ước)</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-coat"></div></div><div class="kpi"><div class="label">Mỹ nhập tôn mạ HS 7210 từ VN</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-us7210"></div></div></section>
+    <div class="card steel-chain-card" data-block-id="th-05" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"><div class="chart-title">Chuỗi giá trị ngành thép Việt Nam</div>
+      <!-- 02/12/2026: gộp th-05 (quy trình) + th-01 (vị trí doanh nghiệp niêm yết) thành một sơ đồ 5 cột + hàng 4 biểu đồ cơ cấu; app/steel-chain.js dựng. -->
+      <div id="steel-vc" class="svc-host"></div>
+      <div class="source-note">Nguồn: FinSuccess tự tổng hợp; mã theo nhà máy ở bản đồ năng lực sản xuất (data/steel/capacity/plants.json) và bảng Doanh nghiệp theo dõi. Tỷ trọng giữ nguyên bản tổng hợp gốc, bản gốc không ghi kỳ số liệu.</div></div>
+    <div class="card sector-valuation" style="margin-top:14px" data-block-id="th-03" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot"><div class="chart-title">P/B các nhóm thép — theo phiên</div><div class="chart-sub">lần · rổ mã theo dõi (VNDirect) · mỗi 5 phiên · P/E ở bảng</div><div id="chSectorVal"></div><details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-sector-val"></table></div></details></div>
+    <div class="card" style="margin-top:14px" data-block-id="th-04" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"><h3 style="margin-top:0;font-size:13.5px">Doanh nghiệp theo dõi</h3><div class="tablewrap"><table><thead><tr><th>Mã</th><th>Nhóm</th><th>Mô hình</th></tr></thead><tbody><tr><td><b>HPG</b></td><td>Thép xây dựng &amp; HRC</td><td>Lò cao tích hợp: HRC, thép xây dựng, phôi; ống, tôn mạ; nông nghiệp, điện lạnh. Thép 97% doanh thu, 77% lợi nhuận 9T</td></tr><tr><td><b>POM</b></td><td>Thép xây dựng &amp; HRC</td><td>Thép xây dựng, phôi lò điện/lò cao; đang tái khởi động với vốn Vingroup. Không có nguồn cho thấy sản xuất HRC</td></tr><tr><td><b>TVN</b></td><td>Thép xây dựng &amp; HRC</td><td>Tổng công ty nhiều đơn vị con, liên kết; thép cán dài, phôi. Không có nguồn cho thấy sản xuất HRC</td></tr><tr><td><b>HSG</b></td><td>Tôn mạ &amp; ống</td><td>Tôn mạ, ống; hệ thống 9 nhà máy; niên độ kết thúc 30/9</td></tr><tr><td><b>NKG</b></td><td>Tôn mạ &amp; ống</td><td>Tôn mạ, ống; xuất khẩu lớn, XK 6T -33%</td></tr><tr><td><b>VGS</b></td><td>Tôn mạ &amp; ống</td><td>Ống thép; tôn cán nguội, tôn mạ; thép xây dựng; cùng 3 dự án BĐS (nên ghi chú nhóm: có thép xây dựng)</td></tr><tr><td><b>TLH</b></td><td>Thương mại thép</td><td>Mô hình chi tiết chưa mở được nguồn; giữ nhóm thương mại theo đề bài</td></tr><tr><td><b>SMC</b></td><td>Thương mại thép</td><td>Thương mại thép khoảng một nửa doanh thu, biên gộp 0,1-0,2%; coil center khoảng 7,5%. Nhóm đúng hơn: Thương mại &amp; gia công</td></tr></tbody></table></div><div class="source-note">P/E, P/B cập nhật mỗi phiên (VNDirect); số BCTC chỉ cập nhật khi người dùng yêu cầu.</div></div>
+  </div>
+  <div class="majorpane" data-tab="mt2" id="pane-mt2">
+  <section class="section">
+    <div class="sectionhead"><div><h2>2. Cung – Cầu</h2><p>Bốn nhóm.</p></div></div>
+    <h3 class="subhead">Nguyên liệu</h3>
+    <div class="grid two"><div class="card" data-block-id="th-10" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Quặng, than cốc, thép phế</div><div class="chart-sub">chỉ số T2/2024 = 100 · cuối tháng</div><div id="chInput"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-input"></table></div></details></div><div class="card" data-block-id="th-11" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Thép thô Trung Quốc</div><div class="chart-sub">triệu tấn · theo tháng</div><div id="chCrudeCn"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-crude-cn"></table></div></details></div></div>
+    <h3 class="subhead">Thép xây dựng</h3>
+    <div class="grid two"><div class="card" data-block-id="th-20" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá thép CB300 Hòa Phát</div><div class="chart-sub">nghìn đ/kg · cuối tháng</div><div id="chRebar"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-rebar"></table></div></details></div><div class="card" data-block-id="th-13" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng thép cán và thép xây dựng</div><div class="chart-sub">nghìn tấn · theo tháng</div><div id="chSteelOut"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-steel-out"></table></div></details></div></div>
+    <h3 class="subhead">HRC &amp; tôn mạ</h3>
+    <div class="grid two"><div class="card" data-block-id="th-21" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá HRC, thép mạ và tôn</div><div class="chart-sub">chỉ số T2/2024 = 100 · cuối tháng</div><div id="chHrc"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-hrc"></table></div></details></div></div>
+    <div class="card" style="margin-top:14px" data-block-id="th-16" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Quặng, than cốc, thép phế</div><div class="chart-sub">chỉ số T2/2024 = 100 · cuối tháng · chi phí nguyên liệu của lò cao và lò điện</div><div id="chInputRb"></div></div>
+    <div class="card" style="margin-top:14px" data-block-id="th-18" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng bán tôn mạ, ống thép của Hòa Phát</div><div class="chart-sub">triệu tấn theo quý · cột chồng</div><div id="chHpgCoat"></div></div>
+    <div class="card" style="margin-top:14px" data-block-id="th-15" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng bán hàng Hòa Phát theo sản phẩm và nhập khẩu sắt thép cả nước</div><div class="chart-sub">triệu tấn theo quý · cột chồng · nhập khẩu tỷ USD cộng 3 tháng (trục chung)</div><div id="chHpgVol"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-hpg-vol"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Số từ tin sản lượng của Hòa Phát (đã mở trang, <code>data/steel/evidence.json</code> th-15), làm tròn như tin gốc. Phôi thép Q1, Q2/2026 không công bố riêng: suy từ tổng bán hàng (3,0 và 3,5 triệu tấn) trừ HRC và thép xây dựng. Nhập khẩu là giá trị USD "sắt thép các loại" cả nước (Hải quan), không tách HRC.</div></details></div>
+    <h3 class="subhead">Xuất nhập khẩu</h3>
+    <div class="grid two"><div class="card" data-block-id="th-30-old" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất nhập khẩu sắt thép</div><div class="chart-sub">triệu USD · theo tháng</div><div id="chTrade"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-trade"></table></div></details></div></div>
+    <div class="card" style="margin-top:14px" data-block-id="th-32" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Mỹ nhập khẩu tôn mạ (HS 7210) từ Việt Nam</div><div class="chart-sub">triệu USD · theo tháng · US Census qua WiData</div><div id="chUs7210"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-us-7210"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Wi bảng 312 (nhập khẩu Mỹ theo HS4 × nước xuất xứ, chỉ tiêu 352711), giá trị USD, trễ khoảng 2 tháng. Một số tháng Wi không trả số (ví dụ 7/2026) nên để trống. Chưa có khối lượng (tấn) và HS 7225/7226 (tôn mạ hợp kim).</div></details></div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt3" id="pane-mt3"><section id="price" class="section"><div class="sectionhead"><div><h2>3. Giá – Chi phí – Margin</h2><p>Hai chênh lệch giá quyết định biên: lò cao (HRC − quặng, than cốc) và tôn mạ (tôn − HRC). Giá gốc từng nhóm ở Bức tranh ngành.</p></div></div>
+    <div class="grid two" style="margin-top:14px"><div class="card" data-block-id="th-42" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Chênh tôn lạnh − HRC (ước)</div><div class="chart-sub">triệu đ/tấn · tôn lạnh Hoa Sen 0,45 mm bán lẻ quy đổi · HRC SHFE quy đổi VND</div><div id="chCoatSpread"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-coat-spread"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Cách quy đổi: tôn lạnh Hoa Sen "45mm" (Wi 74143, nghìn đ/m²) hiểu là độ dày 0,45 mm; 1 m² ≈ 0,45 mm × 7.850 kg/m³ = 3,53 kg → chia ra triệu đ/tấn. HRC SHFE (CNY/tấn) × tỷ giá trung tâm USD/VND (SBV, bình quân tháng) ÷ CNY/USD (FRED DEXCHUS, cuối tháng). Giá tôn là giá niêm yết bán lẻ có VAT, chưa trừ chiết khấu; HRC Trung Quốc chưa gồm cước, thuế chống bán phá giá 23,1–27,83% nên mức chênh cao hơn biên thực của HSG, NKG. Chỉ đọc xu hướng, không đọc mức.</div></details></div></div>
+  </section></div>
+  <!-- 02/12/2026: Chính sách dời về Bức tranh ngành › 05 (app/steel-policy.js, data/steel-policy.js); th-50…52 thành module 1.1, 2.1, 1.3. #mt4 cũ chỉ còn chỗ chứa ẩn. -->
+  <div class="majorpane" data-tab="mt4" id="pane-mt4">
+  <section id="policy" class="section">
+    <div id="steel-policy"></div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt6" id="pane-mt6">
+  <section class="section">
+    <div class="sectionhead"><div><h2>6. Key players</h2><p>8 doanh nghiệp. So sánh tài chính và định giá hằng ngày ở Tổng quan.</p></div></div>
+    <div class="card" data-block-id="th-60" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot"><h3 style="margin-top:0;font-size:13.5px">Công suất, kế hoạch, kết quả mới nhất (tỷ đồng)</h3><div class="chart-sub">6 cột số · chữ (động lực, rủi ro, nguồn) trong "Chi tiết" · số trong bảng lấy ngày 04/11/2026 (báo chí và WiData, hợp nhất), số theo quý mới nhất xem Tài chính ngành › 01 Tài chính</div>
+<div class="tablewrap"><table class="kp-num"><thead><tr><th>Mã</th><th>Công suất (triệu tấn/năm)</th><th>KH 2026 DT / LN (tỷ)</th><th>Kết quả mới nhất DT / LN (tỷ)</th><th>% KH lợi nhuận</th><th>Nợ vay (tỷ) · so VCSH</th><th>Tồn kho (tỷ)</th></tr></thead><tbody>
+<tr><td><b>HPG</b></td><td>16 (thép thô)</td><td>210.000 / 22.000</td><td>9T: <b>171.539 / 23.746</b> (+54% / +104%)</td><td><b>108%</b></td><td>≈98.530 vay + thuê (30/6)</td><td>Chưa có (30/9)</td></tr>
+<tr><td><b>POM</b></td><td>Cán 1,5; KH phôi 0,67</td><td>8.511 / —</td><td>6T: 2.177 / <b>−325</b></td><td>—</td><td>Nợ phải trả &gt;11.000 (31/3); <b>VCSH âm 948</b> (30/6)</td><td>Chưa có</td></tr>
+<tr><td><b>TVN</b></td><td>Chưa có (tiêu thụ 2025: 4,05)</td><td>49.240 / LNTT 725</td><td>Q3 (Wi): <b>14.362 / 1.163</b>; 6T: 26.170 / 652</td><td>6T LNTT 99%</td><td>9.645 vay tài chính (30/6)</td><td>7.108–7.163 (30/6)</td></tr>
+<tr><td><b>HSG</b></td><td>Chưa có (bán 1,79 NĐTC 25-26)</td><td>NĐTC 25-26: 35.000 / 500 (PA cao 600)</td><td>NĐTC 25-26: <b>37.736 / 624</b> (+3% / −15%); Q4 ≈ 10.384 / 56</td><td>104% PA cao</td><td>Nợ phải trả 10.343 (30/6, +36%)</td><td>8.268 (30/6)</td></tr>
+<tr><td><b>NKG</b></td><td>Phú Mỹ 1,3 (mới, chưa xác nhận chạy)</td><td>22.000 / LNTT 400</td><td>9T: <b>12.883,6 / 251,8</b> (+10% / +124%)</td><td>— (thiếu LNTT 9T)</td><td><b>8.635 · 111% VCSH</b> (30/9)</td><td>6.354,3 (30/9)</td></tr>
+<tr><td><b>VGS</b></td><td>≈1,3 (bài 2/2025)</td><td>6.450 / 99,6 (Wi)</td><td>Q3 (Wi): 2.139 / 96</td><td>—</td><td>Chưa có</td><td>Chưa có</td></tr>
+<tr><td><b>TLH</b></td><td>Chưa có</td><td>4.000 / 64</td><td>Q3 (Wi): 1.052 / 7; Q1: 1.032 / 6,4</td><td>—</td><td>Chưa có (lỗ lũy kế 11,45, 31/3)</td><td>Chưa có</td></tr>
+<tr><td><b>SMC</b></td><td>KH 2026: 0,42 (bán hàng)</td><td>7.000 / ≈30</td><td>6T: 2.386 / 45 (LN khác 67,5); Q3 (Wi): 1.238 / 30</td><td>—</td><td><b>1.301,7 · 123,7% VCSH</b> (30/6)</td><td>Chưa có</td></tr>
+</tbody></table></div>
+<details class="kp-detail"><summary>Chi tiết: công suất, kế hoạch, động lực, rủi ro và nguồn từng mã</summary><div class="tablewrap"><table><thead><tr><th>Mã</th><th>Công suất</th><th>Kế hoạch 2026</th><th>Kết quả mới nhất</th><th>Tài sản, nợ</th><th>Động lực, rủi ro</th><th>Nguồn</th></tr></thead><tbody><tr><td><b>HPG</b></td><td>16 triệu tấn/năm; 9T thép thô 10,7 triệu tấn (+35%), HRC 5,47 triệu tấn (+59%), XD + cuộn CLC hơn 4 triệu tấn (+15%)</td><td>DT 210.000 tỷ / LNST 22.000 tỷ</td><td>9T: DT 171.539 tỷ (+54%), LNST 23.746 tỷ (+104%), 82% / 108% KH. Q3: DT 62.669 tỷ (+70%), LNST 8.265 tỷ (+106%). Số sơ bộ</td><td>Nợ vay + thuê khoảng 98.530 tỷ (30/6). Tồn kho, nợ tại 30/9 chưa có</td><td>Động lực: HRC thay hàng nhập, ray 700.000 tấn/năm (80%, ray từ quý II/2027). Rủi ro: HRC Trung Quốc 495-505 USD FOB</td><td><a href="https://cafef.vn/hoa-phat-lai-8265-ty-dong-tang-106-trong-quy-32026-188261029100153096.chn" target="_blank" rel="noopener">CafeF</a> · <a href="https://mekongasean.vn/hoa-phat-cong-bo-loi-nhuan-quy-32026-61227.html" target="_blank" rel="noopener">Mekong ASEAN</a> · <a href="https://tapchicongthuong.vn/hoa-phat-ban-hon-10-3-trieu-tan-thep-trong-9-thang--tang-39--so-voi-cung-ky-nam-truoc-557317.htm" target="_blank" rel="noopener">Tạp chí Công Thương</a> · <a href="https://tapchikinhtetaichinh.vn/hoa-phat-lai-gap-doi-chat-luong-tang-truong-den-tu-dau-164452.html" target="_blank" rel="noopener">KT Tài chính</a></td></tr><tr><td><b>POM</b></td><td>Cán 1,5 triệu tấn/năm; KH 2026 hơn 666.000 tấn phôi</td><td>DT 8.511 tỷ; LN chưa có</td><td>6T: DT 2.177 tỷ (gần +46%), lỗ 325 tỷ; Q2 DT 1.711 tỷ, lỗ 146 tỷ. Q3 chưa có</td><td>VCSH âm gần 948 tỷ (30/6); lỗ chưa phân phối 3.809 tỷ so vốn 2.797 tỷ; phải trả nhóm Vingroup 1.424 tỷ; nợ phải trả hơn 11.000 tỷ (31/3); tồn kho chưa có</td><td>Động lực: vốn và đầu ra Vingroup. Rủi ro: lãi vay 6T hơn 322 tỷ, âm vốn</td><td><a href="https://doanhnhan.baophapluat.vn/doanh-thu-tang-bang-lan-thep-pomina-pom-van-am-von-chu-so-huu-no-nhom-vingroup-vuot-1-400-ty-dong.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://doanhnhan.baophapluat.vn/cu-bat-tay-voi-vingroup-va-bai-toan-am-von-chu-so-huu-cua-thep-pomina-pom-truoc-them-dai-hoi-2026.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://nhadautu.vn/hsc-vinmetal-co-the-mua-lai-pomina-d100971.html" target="_blank" rel="noopener">Nhà đầu tư</a></td></tr><tr><td><b>TVN</b></td><td>Tiêu thụ 2025 trên 4,05 triệu tấn; công suất chưa có</td><td>DT 49.240 tỷ / LNTT 725 tỷ (ĐHĐCĐ; dự thảo trước đó 40.000 / 300)</td><td>6T lệch hai nguồn: DT 26.170 tỷ, LNST 652 tỷ, LNTT 718 tỷ (99% KH) vs DT 24.749 tỷ, LNST 650 tỷ. Q3 chưa mở được trang<br>Q3 (Wi): <b>DT 14.362 · LNST 1.163</b></td><td>Tồn kho 7.108 hoặc 7.163 tỷ; vay tài chính 9.645 tỷ (30/6)</td><td>Động lực: bán 46,85% VTM 1.048,68 tỷ, đã dự phòng 100%. Rủi ro: Tisco dở dang hơn 6.723 tỷ</td><td><a href="https://tapchicongthuong.vn/tong-cong-ty-thep-viet-nam--dai-hoi-dong-co-dong-thuong-nien-2026--dat-muc-tieu-tang-truong-than-trong-513910.htm" target="_blank" rel="noopener">Tạp chí Công Thương</a> · <a href="https://doanhnhan.baophapluat.vn/vnsteel-tvn-du-chi-hon-203-ty-dong-de-tra-co-tuc-lai-quy-ii-tang-truong-manh.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://mekongasean.vn/vnsteel-lai-dot-bien-tu-cong-ty-lien-doanh-lien-ket-58074.html" target="_blank" rel="noopener">Mekong ASEAN</a> · <a href="https://doanhnhan.baophapluat.vn/tong-cong-ty-thep-viet-nam-tvn-chot-gia-ban-lien-doanh-vtm-gan-1-050-ty-dong-du-kien-ghi-nhan-loi-nhuan-ky-luc.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://static2.vietstock.vn/vietstock/2026/4/7/37_tvn_2026_4_7_95037ab_10_vi_totrinhkhsxkd2026_signed.pdf" target="_blank" rel="noopener">Tờ trình TVN</a></td></tr><tr><td><b>HSG</b></td><td>NĐTC bán hơn 1,794 triệu tấn (97% KH); công suất chưa có</td><td>NĐTC 2025-26: PA1 35.000 tỷ / 500 tỷ; PA cao LNST 600 tỷ. NĐTC 2026-27 chưa có</td><td>NĐTC 2025-26: DT gần 37.736 tỷ (+3%), LNST gần 624 tỷ (-15%), 104% PA cao. Q4: DT hơn 10.384 tỷ (+24%), LNST khoảng 56 tỷ (tự trừ 624-568)</td><td>30/6: tồn kho 8.268 tỷ, nợ phải trả 10.343 tỷ (+36,1%). 30/9 chưa có</td><td>Biên gộp 12,37% lên 12,63%, nhưng Q4 lãi thấp xa Q3 382 tỷ. Rủi ro: tôn mạ toàn ngành bán -9,5% 6T; AD Mỹ 110.19</td><td><a href="https://tapchikinhtetaichinh.vn/hoa-sen-vuot-ke-hoach-loi-nhuan-doanh-thu-quy-cuoi-tang-24-171159.html" target="_blank" rel="noopener">KT Tài chính</a> · <a href="https://hoasengroup.vn/vi/bai-viet/hsg-uoc-hoan-thanh-114-ke-hoach-loi-nhuan-ndtc-2025-2026-sau-09-thang/" target="_blank" rel="noopener">Hoa Sen</a> · <a href="https://www.nguoiduatin.vn/hoa-sen-bao-lai-hon-568-ty-dong-sau-9-thang-tong-tai-san-vuot-22200-ty-dong-204260730113855747.htm" target="_blank" rel="noopener">Người đưa tin</a></td></tr><tr><td><b>NKG</b></td><td>Phú Mỹ 1,3 triệu tấn/năm, 6.200 tỷ, 2 giai đoạn; chưa xác nhận chạy thương mại</td><td>DT 22.000 tỷ / LNTT 400 tỷ</td><td>9T: DT 12.883,6 tỷ (+10,4%), LNST 251,8 tỷ (+124,4%). Q3: DT 5.472,01 tỷ (+45%), LNST 127,66 tỷ (+157,7%). LNTT 9T chưa có nên %KH chuẩn chưa tính</td><td>30/9: tồn kho 6.354,3 tỷ (31,7% tài sản), nợ vay 8.635 tỷ (+25,7%, 111% VCSH)</td><td>Động lực: Phú Mỹ thay hàng nhập. Rủi ro: nợ vay, AD Mỹ 94.89</td><td><a href="https://doanhnhan.baophapluat.vn/thep-nam-kim-nkg-lai-quy-3-tang-vot-157-du-no-vay-vuot-muc-von-chu-so-huu.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://doanhnhan.baophapluat.vn/dhdcd-thep-nam-kim-nkg-2026-nha-may-phu-my-sap-van-hanh-chot-ke-hoach-loi-nhuan-400-ty-dong.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://tapchicongthuong.vn/chuan-bi-van-hanh--sieu--du-an-phu-my--thep-nam-kim--nkg--ky-vong-but-toc-tu-quy-3-2026-518977.htm" target="_blank" rel="noopener">Tạp chí Công Thương</a> · <a href="https://24hmoney.vn/news/ctcp-thep-nam-kim-ghi-nhan-loi-nhuan-quy-2-2026-tang-manh-nho-san-luong-phuc-hoi-va-bien-loi-nhuan-cai-thien-song-ket-qua-luy-ke-6-thang-van-thap-hon-ky-vong-ca-nam-c30a2816072.html" target="_blank" rel="noopener">24hMoney</a></td></tr><tr><td><b>VGS</b></td><td>Khoảng 1,3 triệu tấn/năm (bài 2/2025); thị phần ống 7,39% (2025)</td><td>Wi: DT 6.450 / LNST 99,6</td><td>Q3 (Wi): <b>DT 2.139 · LNST 96</b></td><td>Chưa có</td><td>Legend City 62,08ha, 6.269 tỷ. CVD Mỹ 257.83 cho &quot;Vietnam Germany Steel JSC&quot; nếu đúng là VGS</td><td><a href="https://doanhnhan.baophapluat.vn/phac-hoa-dai-gia-nganh-thep-lan-san-sang-bat-dong-san-van-co-hang-trieu-do-cua-doanh-nhan-dung-sau-de-che-thep-viet-duc-80964.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://bbw.vn/doanh-nghiep/co-phieu-VGS" target="_blank" rel="noopener">BBW</a> · <a href="https://www.trade.gov/final-determinations-antidumping-and-countervailing-duty-investigations-corrosion-resistant-steel" target="_blank" rel="noopener">trade.gov</a></td></tr><tr><td><b>TLH</b></td><td>Chưa có</td><td>DT 4.000 tỷ / LNST 64 tỷ</td><td>Q1: DT 1.032,47 tỷ, LNST 6,42 tỷ; 2025: DT 5.320 tỷ, LNST 5,7 tỷ. 6T, 9T chưa mở được trang<br>Q3 (Wi): DT 1.052 · LNST 7</td><td>Lỗ lũy kế 11,45 tỷ (31/3); tồn kho, nợ vay 2026 chưa có</td><td>Rủi ro: quy mô co lại (KH DT -24,8%), biên mỏng</td><td><a href="https://doanhnhan.baophapluat.vn/thep-tien-len-tlh-dat-muc-tieu-loi-nhuan-64-ty-dong-tam-dung-chao-ban-co-phieu.html" target="_blank" rel="noopener">DN&amp;PL</a></td></tr><tr><td><b>SMC</b></td><td>KH 2026 420.000 tấn</td><td>DT 7.000 tỷ / LNST khoảng 30 tỷ</td><td>6T: DT 2.386,23 tỷ (-37,2%), LNST 45,06 tỷ, nhờ lợi nhuận khác 67,53 tỷ. Q3 chưa mở được trang<br>Q3 (Wi): DT 1.238 · LNST 30</td><td>Nợ vay 1.301,7 tỷ, 123,7% VCSH (30/6); tồn kho chưa có</td><td>Động lực: coil center + cơ khí lên 50-60 tỷ/năm. Rủi ro: lãi không từ cốt lõi; tăng vốn tối đa 550 tỷ</td><td><a href="https://doanhnhan.baophapluat.vn/dau-tu-thuong-mai-smc-smc-dat-ke-hoach-lai-nam-2026-giam-manh-muon-huy-dong-550-ty-dong-tu-phat-hanh-co-phieu.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://doanhnhan.baophapluat.vn/dau-tu-thuong-mai-smc-smc-thoai-toan-bo-von-tai-tan-tao.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://cafef.vn/smc-bat-ngo-thay-nguoi-dieu-hanh-cua-6-cong-ty-con-dong-thoi-thoai-von-khoi-doanh-nghiep-200-ty-dong-188261012134537355.chn" target="_blank" rel="noopener">CafeF</a></td></tr></tbody></table></div></details>
+    <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>HPG 9T: doanh thu 171.539 và lợi nhuận 23.746 là số hợp nhất theo báo chí; bảng tài chính ngành (data/steel-financials.json) ghi doanh thu thuần 170.274 và LNST cổ đông mẹ 23.582 cùng kỳ, nên hai nguồn khác định nghĩa. Số Q3 ghi "(Wi)" lấy từ BCTC trên WiData 04/11/2026, quý chưa kiểm toán, chưa đối chiếu báo. POM chưa có Q3. TVN Q3 chưa rõ có gồm khoản bán VTM không. HPG doanh thu Q3 là số sơ bộ, Wi ghi 62.214 tỷ. POM doanh thu Q2 lệch: báo 1.711, Wi 1.480. TLH kế hoạch lệch: báo 4.000/64, Wi 7.900/120. NKG "63% KH" trên báo lấy LNST chia LNTT nên không dùng. HSG Q4 ~56 tỷ là phép trừ 624−568, Wi 55,6.</div></details></div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt7" id="pane-mt7">
+    <!-- 28/11/2026: luồng tin theo bố cục trang Điện (app/steel-news.js, data/steel/news.json → data/steel-news.js). Các thẻ chủ đề cũ thành
+         "Chủ đề đang theo dõi" (giữ ý, ngày phân tích, điều kiện kết thúc); thẻ gốc nằm trong details.of-rest ẩn bên dưới, không xóa. -->
+    <section id="th-news" aria-label="Tin ngành Thép"><p role="status">Đang tải tin ngành Thép…</p></section>
+    <details class="research-fold of-rest" hidden><summary>Thẻ chủ đề cũ (đã chuyển thành Chủ đề đang theo dõi)</summary>
+    <div data-topic-key="hrc-dung-quat" data-topic-segment="Thép xây dựng &amp; HRC" data-topic-title="HRC Hòa Phát thay hàng nhập"><div class="card" data-block-id="th-t1" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot"><ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>HRC 9T 5,47 triệu tấn (+59%); xuất khẩu 24,6% sản lượng Q3 · <a href="https://tapchicongthuong.vn/hoa-phat-ban-hon-10-3-trieu-tan-thep-trong-9-thang--tang-39--so-voi-cung-ky-nam-truoc-557317.htm" target="_blank" rel="noopener">Tạp chí Công Thương</a></li><li>LNST 9T 23.746 tỷ, 108% KH · <a href="https://cafef.vn/hoa-phat-lai-8265-ty-dong-tang-106-trong-quy-32026-188261029100153096.chn" target="_blank" rel="noopener">CafeF</a></li><li>Nhập khẩu thép 9T vẫn +3,5%, 11,58 triệu tấn · <a href="https://www.steelorbis.com/steel-news/latest-news/vietnamssteelimportsdown-110-percent-in-september-2026-from-august-1482643.htm" target="_blank" rel="noopener">SteelOrbis</a></li><li>Rà soát CBPG HRC mở 27/7/2026 · <a href="https://trungtamwto.vn/chuyen-de/33118-bct-ban-hanh-quyet-dinh-ra-soat-lan-thu-nhat-viec-ap-dung-bien-phap-cbpg-doi-voi-can-nong-co-xuat-xu-tu-trung-quoc-ar01ad20" target="_blank" rel="noopener">trungtamwto.vn</a></li><li>30/11/2026: MOU cấp 660.000 tấn HRC cho POSCO Việt Nam 2027–2029 · <a href="https://www.hoaphat.com.vn/tin-tuc/hoa-phat-du-kien-cung-cap-660-000-tan-thep-cuon-can-nong-cho-posco-viet-nam.html" target="_blank" rel="noopener">Hòa Phát</a></li></ul><p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▲HPG · ▼HSG NKG</p></div></div><div data-topic-key="ton-ma-phan-hoa" data-topic-segment="Tôn mạ &amp; ống" data-topic-title="Tôn mạ yếu, thép xây dựng mạnh"><div class="card" data-block-id="th-t2" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot"><ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>SX tôn mạ 7T -13,5%; thành phẩm toàn ngành +15,4% · <a href="https://vcci.com.vn/news/thep-tho-tang-truong-28-them-dong-luc-cho-cong-nghiep-che-tao" target="_blank" rel="noopener">VCCI</a></li><li>NKG XK 6T -33%; nợ vay 8.635 tỷ · <a href="https://24hmoney.vn/news/ctcp-thep-nam-kim-ghi-nhan-loi-nhuan-quy-2-2026-tang-manh-nho-san-luong-phuc-hoi-va-bien-loi-nhuan-cai-thien-song-ket-qua-luy-ke-6-thang-van-thap-hon-ky-vong-ca-nam-c30a2816072.html" target="_blank" rel="noopener">24hMoney</a></li><li>HSG Q4 DT +24% nhưng LNST khoảng 56 tỷ so 382 tỷ Q3 · <a href="https://tapchikinhtetaichinh.vn/hoa-sen-vuot-ke-hoach-loi-nhuan-doanh-thu-quy-cuoi-tang-24-171159.html" target="_blank" rel="noopener">KT Tài chính</a></li><li>17/12/2026: Tôn Hòa Phát mở rộng lên 650.000 tấn/năm, vốn gần 2.400 tỷ, giai đoạn đầu xong 4/2027 · <a href="https://www.hoaphat.com.vn/tin-tuc/ton-hoa-phat-mo-rong-nha-may--nang-cong-suat-ton-ma-len-650-000-tan-nam.html" target="_blank" rel="noopener">Hòa Phát</a></li></ul><p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> HSG · NKG · VGS</p></div></div><div data-topic-key="rao-can-xuat-khau" data-topic-segment="Tôn mạ &amp; ống" data-topic-title="Rào cản EU, Mỹ, Canada"><div class="card" data-block-id="th-t3" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot"><ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>EU hạn ngạch 18,35 triệu tấn, vượt 50% · <a href="https://news.metal.com/newscontent/103885117-SMM-Iron-Steel-EU-Implements-Landmark-Steel-Import-Regulation-with-50-Punitive-Tariff" target="_blank" rel="noopener">news.metal.com</a></li><li>XK sang EU 6T -14,2%; sang Mỹ +35,1% · <a href="https://thuehaiquan.tapchikinhtetaichinh.vn/xuat-khau-thep-tang-manh-tai-cac-thi-truong-moi-noi-162223.html" target="_blank" rel="noopener">Thuế Hải quan</a></li><li>AD tôn mạ Mỹ HSG 110,19%, NKG 94,89% · <a href="https://www.trade.gov/final-determinations-antidumping-and-countervailing-duty-investigations-corrosion-resistant-steel" target="_blank" rel="noopener">trade.gov</a></li><li>Australia chấm dứt 19/6/2026 · <a href="https://news.metal.com/en/newscontent/103967730-australia-terminates-anti-dumping-probe-on-south-korean-vietnamese-galvanised-steel-sheets" target="_blank" rel="noopener">news.metal.com</a></li><li>2/12/2026: Anh khởi xướng CBPG thép mạ (AD0098, 67 mã hàng) · <a href="https://www.vietnamplus.vn/anh-khoi-xuong-dieu-tra-chong-ban-pha-gia-mot-so-san-pham-thep-ma-tu-viet-nam-post1153023.vnp" target="_blank" rel="noopener">VietnamPlus</a></li></ul><p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> HSG · NKG · HPG</p></div></div><div data-topic-key="tai-co-cau-nhom-yeu" data-topic-segment="Thương mại thép" data-topic-title="Xử lý bảng cân đối nhóm yếu"><div class="card" data-block-id="th-t4" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot"><ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>POM âm vốn gần 948 tỷ, phải trả Vingroup 1.424 tỷ · <a href="https://doanhnhan.baophapluat.vn/doanh-thu-tang-bang-lan-thep-pomina-pom-van-am-von-chu-so-huu-no-nhom-vingroup-vuot-1-400-ty-dong.html" target="_blank" rel="noopener">DN&amp;PL</a></li><li>TVN bán VTM 1.048,68 tỷ · <a href="https://doanhnhan.baophapluat.vn/tong-cong-ty-thep-viet-nam-tvn-chot-gia-ban-lien-doanh-vtm-gan-1-050-ty-dong-du-kien-ghi-nhan-loi-nhuan-ky-luc.html" target="_blank" rel="noopener">DN&amp;PL</a></li><li>SMC nợ vay 123,7% VCSH, lãi từ lợi nhuận khác 67,53 tỷ · <a href="https://doanhnhan.baophapluat.vn/dau-tu-thuong-mai-smc-smc-thoai-toan-bo-von-tai-tan-tao.html" target="_blank" rel="noopener">DN&amp;PL</a></li></ul><p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> POM · TVN · SMC</p></div></div>
+    </details>
+  </div>
+  <div class="card" style="margin-top:14px" data-block-id="th-90" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"><h3 style="margin-top:0;font-size:13.5px">Nguồn dữ liệu và khả năng tự động cập nhật</h3><div class="tablewrap"><table><thead><tr><th>Nhóm dữ liệu</th><th>Nguồn</th><th>Kỳ</th><th>Cách cập nhật</th></tr></thead><tbody><tr><td><b>Sản lượng, IIP</b></td><td><a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">NSO</a></td><td>Tháng</td><td>Tự động</td></tr><tr><td><b>Xuất nhập khẩu</b></td><td><a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Hải quan</a></td><td>Tháng</td><td>Tự động</td></tr><tr><td><b>HRC, thép thanh</b></td><td><a href="https://www.shfe.com.cn/eng/Market/Futures/" target="_blank" rel="noopener">SHFE</a></td><td>Ngày</td><td>Tự động</td></tr><tr><td><b>CB300, tôn, quặng, than cốc, phế, thép thô TQ; Mỹ nhập khẩu HS 7210 từ VN</b></td><td><a href="https://widata.vn/" target="_blank" rel="noopener">WiData</a></td><td>Tuần, tháng</td><td>Routine Wi (contract <code>data/steel-wi-contract.json</code>)</td></tr><tr><td><b>Tỷ giá CNY/USD, USD/VND (quy đổi spread)</b></td><td><a href="https://fred.stlouisfed.org/series/DEXCHUS" target="_blank" rel="noopener">FRED DEXCHUS</a> · <a href="https://www.sbv.gov.vn/" target="_blank" rel="noopener">SBV tỷ giá trung tâm</a></td><td>Ngày, hiển thị tháng</td><td>Tự động (build_sector_public.py)</td></tr><tr><td><b>Spread lò cao, chênh tôn − HRC, HRC 3 tháng</b></td><td>Tính từ các chuỗi trên (công thức ở ⓘ từng thẻ)</td><td>Tháng</td><td>Tự động khi chuỗi gốc đổi</td></tr><tr><td><b>Sản lượng Hòa Phát theo sản phẩm</b></td><td><a href="https://www.hoaphat.com.vn/tin-tuc/tin-tuc-tap-doan" target="_blank" rel="noopener">Hòa Phát · tin tức</a></td><td>Quý (tin đầu quý sau)</td><td>Routine tài liệu; evidence</td></tr><tr><td><b>Lịch phòng vệ thương mại</b></td><td><a href="https://trav.gov.vn/" target="_blank" rel="noopener">TRAV</a> · <a href="https://trungtamwto.vn/" target="_blank" rel="noopener">Trung tâm WTO</a> · <a href="https://ec.europa.eu/taxation_customs/dds2/taric/quota_consultation.jsp?Lang=en" target="_blank" rel="noopener">EU TRQ</a></td><td>Theo sự kiện</td><td>Routine tài liệu; mốc "ước" ghi rõ</td></tr><tr><td><b>Biên gộp HPG theo quý</b></td><td><a href="https://dstock.vndirect.com.vn/" target="_blank" rel="noopener">VNDirect · BCTC quý</a> (<code>data/company-quarterly.json</code>)</td><td>Quý</td><td>Khi người dùng yêu cầu</td></tr></tbody></table></div><div class="source-note" id="wi-built"></div></div>
+  <div class="footer">Vietnam Steel Dashboard · Dựng từ nguồn công khai và WiData · Khung nghiên cứu 04/11/2026.</div>
+</div>
+<script>
+/* ---------- tiny SVG chart engine ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs){
+  const e=document.createElementNS(NS,tag);
+  if(attrs){ for(const k in attrs){ e.setAttribute(k, attrs[k]); } }
+  return e;
+}
+function txt(tag,attrs,text){ const e=el(tag,attrs); if(text!==undefined) e.textContent=text; return e; }
+function niceMax(v){
+  if(v<=0) return 1;
+  const mag=Math.pow(10,Math.floor(Math.log10(v)));
+  const n=v/mag;
+  let step;
+  if(n<=1) step=1; else if(n<=2) step=2; else if(n<=2.5) step=2.5; else if(n<=5) step=5; else step=10;
+  return step*mag;
+}
+function fmt(v,d){
+  d = d===undefined?0:d;
+  return Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+let tipEl=null;
+function tipBox(){
+  if(!tipEl){ tipEl=document.createElement('div'); tipEl.className='chtip'; document.body.appendChild(tipEl); }
+  return tipEl;
+}
+function showTip(evt,title,rows){
+  const t=tipBox();
+  t.innerHTML='';
+  const h=document.createElement('div'); h.className='chtip-title'; h.textContent=title; t.appendChild(h);
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='chtip-row';
+    const key=document.createElement('span'); key.className='chtip-key';
+    if(r.color){ const dot=document.createElement('span'); dot.className='chtip-dot'; dot.style.background=r.color; key.appendChild(dot); }
+    const kt=document.createElement('span'); kt.textContent=r.label; key.appendChild(kt);
+    const val=document.createElement('span'); val.className='chtip-val'; val.textContent=r.value;
+    row.appendChild(key); row.appendChild(val);
+    t.appendChild(row);
+  });
+  t.style.display='block';
+  moveTip(evt);
+}
+function moveTip(evt){
+  const t=tipBox();
+  const pad=16;
+  let x=evt.clientX+pad, y=evt.clientY+pad;
+  const rect=t.getBoundingClientRect();
+  if(x+rect.width>window.innerWidth-8) x=evt.clientX-rect.width-pad;
+  if(y+rect.height>window.innerHeight-8) y=evt.clientY-rect.height-pad;
+  t.style.left=x+'px'; t.style.top=y+'px';
+}
+function hideTip(){ if(tipEl) tipEl.style.display='none'; }
+
+function baseSvg(W,H,label){
+  return el('svg',{viewBox:'0 0 '+W+' '+H, width:'100%', height:H, class:'chartsvg', role:'img', 'aria-label':label||''});
+}
+function floatRange(minV,maxV){
+  const span=(maxV-minV)||Math.abs(maxV)||1;
+  const step=niceMax(span/4);
+  const lo=Math.floor((minV-span*0.15)/step)*step;
+  const hi=Math.ceil((maxV+span*0.15)/step)*step;
+  return [minV<0?lo:Math.max(lo,0), hi]; // negative series (YoY %) keep their own floor
+}
+function yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,digits,yMin,steps=4){
+  yMin=yMin||0;
+  const yToPx=(v)=> padT + plotH*(1-(v-yMin)/(yMax-yMin));
+  for(let i=0;i<=steps;i++){
+    const v=yMin+(yMax-yMin)*i/steps;
+    const y=yToPx(v);
+    svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,class:'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'}, fmt(v,digits)));
+  }
+  return yToPx;
+}
+
+/* categorical bar / combo chart */
+function barLineChartBase(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host) return;
+  const cats=opts.categories, n=cats.length;
+  const rotate = opts.rotateLabels===false ? false : n>8;
+  const W=640, H=260;
+  const padL=50,padR=14,padT=14,padB= rotate?56:30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  let maxV=0;
+  opts.series.forEach(s=> s.values.forEach(v=>{ if(v!=null && v>maxV) maxV=v; }));
+  let yMin=0, yMax=niceMax(maxV*1.15);
+  if(opts.zeroBase===false && opts.series.every(s=>s.kind==='line')){
+    let mn=Infinity; opts.series.forEach(s=>s.values.forEach(v=>{ if(v!=null && v<mn) mn=v; }));
+    const r=floatRange(mn,maxV); yMin=r[0]; yMax=r[1];
+  }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin,opts.yGridSteps||4);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const band=plotW/n;
+  const barSeries=opts.series.filter(s=>s.kind!=='line');
+  const lineSeries=opts.series.filter(s=>s.kind==='line');
+  const barW=Math.min(24, band*0.62/(barSeries.length||1));
+  const linePts={};
+  lineSeries.forEach(s=>{ linePts[s.name]=[]; });
+
+  cats.forEach((cat,i)=>{
+    const bandX=padL+i*band;
+    const cx=bandX+band/2;
+    const rows=[];
+    barSeries.forEach((s,si)=>{
+      const v=s.values[i];
+      const gx = cx - (barSeries.length*barW)/2 + si*barW;
+      if(v!=null){
+        const y0=yToPx(0), y1=yToPx(v);
+        const r=el('rect',{x:gx+1,y:Math.min(y0,y1),width:Math.max(barW-2,2),height:Math.max(Math.abs(y0-y1),1),rx:3,ry:3,fill:s.color, opacity: s.confArr && s.confArr[i]===false ? 0.55 : 1});
+        r.appendChild(txt('title',{},cat+' — '+s.name+': '+fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+        svg.appendChild(r);
+        if(i===n-1){ svg.appendChild(txt('text',{x:gx+barW/2,y:Math.min(y0,y1)-6,'text-anchor':'middle',class:'endlabel',fill:s.color},fmt(v,opts.digits))); }
+        rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color});
+      }
+    });
+    lineSeries.forEach(s=>{
+      const v=s.values[i];
+      if(v!=null){ linePts[s.name].push([cx, yToPx(v)]); rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color}); }
+      else { linePts[s.name].push(null); }
+    });
+    const hit=el('rect',{x:bandX,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, cat, rows));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    hit.addEventListener('focus',e=>showTip({clientX:bandX+ (host.getBoundingClientRect ? host.getBoundingClientRect().left:0), clientY:80}, cat, rows));
+    hit.addEventListener('blur',hideTip);
+    svg.appendChild(hit);
+    const lx=cx, ly=padT+plotH+14;
+    const everyN = opts.maxLabels ? Math.max(1,Math.ceil(n/opts.maxLabels)) : n>24 ? Math.ceil(n/18) : 1;
+    if(i%everyN===0 || i===n-1){
+      const label=txt('text',{x:lx,y:ly,'text-anchor': rotate?'end':'middle',class:'catlabel'}, opts.tickLabels?.[i]||cat);
+      if(rotate) label.setAttribute('transform','rotate(-40 '+lx+' '+ly+')');
+      svg.appendChild(label);
+    }
+  });
+
+  const endLabelY=[];
+  lineSeries.forEach(s=>{
+    const pts=linePts[s.name].filter(p=>p);
+    if(pts.length>1){
+      let d='', pen=false;
+      linePts[s.name].forEach(p=>{if(!p){pen=false;return;}d+=(pen?' L':' M')+p[0]+','+p[1];pen=true;});
+      svg.appendChild(el('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.strokeWidth||2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    }
+    linePts[s.name].forEach((p,i)=>{
+      if(!p) return;
+      if(s.markers!==false){
+        const c=el('circle',{cx:p[0],cy:p[1],r:3.5,fill:s.color,stroke:'var(--card)','stroke-width':1.5});
+        svg.appendChild(c);
+      }
+      if(i===n-1){
+        let ly=p[1]-12;
+        while(endLabelY.some(v=>Math.abs(v-ly)<13)) ly-=14;
+        endLabelY.push(ly);
+        svg.appendChild(txt('text',{x:p[0],y:ly,'text-anchor':'middle',class:'endlabel',fill:s.color}, fmt(s.values[i],opts.digits)));
+      }
+    });
+  });
+
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* single-series line chart, evenly spaced (for monthly world price) */
+function lineChartBase(containerId, opts){
+  const labels=opts.labels, n=labels.length;
+  const W=640,H=260;
+  const padL=44,padR=14,padT=14,padB=30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxV=Math.max.apply(null, opts.values);
+  const minV=Math.min.apply(null, opts.values);
+  let yMin=0, yMax=niceMax(maxV*1.1);
+  if(opts.zeroBase===false){ const r=floatRange(minV,maxV); yMin=r[0]; yMax=r[1]; }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const step=plotW/(n-1);
+  const pts=opts.values.map((v,i)=>[padL+i*step, yToPx(v)]);
+  const areaD='M'+pts.map(p=>p[0]+','+p[1]).join(' L')+' L'+pts[pts.length-1][0]+','+(padT+plotH)+' L'+pts[0][0]+','+(padT+plotH)+' Z';
+  svg.appendChild(el('path',{d:areaD,fill:opts.color,opacity:0.1}));
+  const lineD='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  svg.appendChild(el('path',{d:lineD,fill:'none',stroke:opts.color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  labels.forEach((lab,i)=>{
+    const showTick = (i%Math.max(1,Math.ceil(n/10))===0)||i===n-1;
+    const hit=el('rect',{x:padL+i*step-step/2,y:padT,width:step,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, lab, [{label:opts.seriesName||'Giá trị',value:fmt(opts.values[i],opts.digits)+(opts.unit?(' '+opts.unit):''),color:opts.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(hit);
+    const c=el('circle',{cx:pts[i][0],cy:pts[i][1],r:2.6,fill:opts.color,stroke:'var(--card)','stroke-width':1});
+    svg.appendChild(c);
+    if(showTick){
+      svg.appendChild(txt('text',{x:pts[i][0],y:padT+plotH+14,'text-anchor':'middle',class:'catlabel'}, lab));
+    }
+    if(i===n-1){ svg.appendChild(txt('text',{x:pts[i][0],y:pts[i][1]-10,'text-anchor':'end',class:'endlabel',fill:opts.color}, fmt(opts.values[i],opts.digits))); }
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* chart-type switcher (assets/chart-types.js): native view = renderer above */
+function barLineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return barLineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.categories,tickLabels:opts.tickLabels,series:opts.series.map(s=>({name:s.name,color:s.color,kind:s.kind,values:s.values,conf:s.confArr,strokeWidth:s.strokeWidth})),unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,stackable:opts.stackable,aria:opts.ariaLabel},()=>barLineChartBase(containerId,opts));
+}
+function lineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return lineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.labels,series:[{name:opts.seriesName||'Giá trị',color:opts.color,kind:'line',values:opts.values}],unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,aria:opts.ariaLabel},()=>lineChartBase(containerId,opts));
+}
+
+/* multi-series real-date range/dot chart (VN price) */
+function rangeDotChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.dots(document.getElementById(containerId),opts))return;
+  const W=640,H=260;
+  const padL=48,padR=14,padT=14,padB=28;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const domainStart=opts.domain[0].getTime(), domainEnd=opts.domain[1].getTime();
+  const xOf=(d)=> padL + plotW*( (d.getTime()-domainStart) / (domainEnd-domainStart) );
+  let maxV=0;
+  opts.series.forEach(s=> s.points.forEach(p=>{ if(p.high>maxV) maxV=p.high; }));
+  const yMax=niceMax(maxV*1.1);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  for(let y=opts.domain[0].getFullYear(); y<=opts.domain[1].getFullYear(); y++){
+    const d=new Date(y+'-01-01T00:00:00');
+    if(d<opts.domain[0]||d>opts.domain[1]) continue;
+    const x=xOf(d);
+    svg.appendChild(el('line',{x1:x,x2:x,y1:padT,y2:padT+plotH,class:'gridline'}));
+    svg.appendChild(txt('text',{x:x,y:padT+plotH+13,'text-anchor':'start',class:'catlabel'}, String(y)));
+  }
+  opts.series.forEach(s=>{
+    s.points.forEach(p=>{
+      const d=new Date(p.date+'T00:00:00');
+      const x=xOf(d);
+      const yLow=yToPx(p.low), yHigh=yToPx(p.high), yMid=yToPx(p.mid);
+      if(p.high>p.low){ svg.appendChild(el('line',{x1:x,x2:x,y1:yHigh,y2:yLow,stroke:s.color,'stroke-width':2,opacity:0.55})); }
+      const c=el('circle',{cx:x,cy:yMid,r: p.conf===false?4:4.5, fill: p.conf===false? 'var(--card)':s.color, stroke:s.color,'stroke-width':2});
+      const hit=el('circle',{cx:x,cy:yMid,r:13,fill:'transparent',class:'hitband',tabindex:'0'});
+      const label=p.label+(p.conf===false?' (độ tin cậy thấp)':'');
+      hit.addEventListener('pointerenter',e=>showTip(e, p.date.split('-').reverse().join('/'), [{label:label,value:fmt(p.low)+'–'+fmt(p.high)+' đ/kg',color:s.color}]));
+      hit.addEventListener('pointermove',moveTip);
+      hit.addEventListener('pointerleave',hideTip);
+      svg.appendChild(hit);
+      svg.appendChild(c);
+    });
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* horizontal compare bars — single snapshot, N entities */
+function hbarCompare(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.hbar(document.getElementById(containerId),opts))return;
+  const items=opts.items, n=items.length;
+  const W=640, padT=8, padB=8, rowH=Math.max(38,(260-padT-padB)/n); /* same total height as the other charts */
+  const H=padT+padB+rowH*n;
+  const padL=8, padR=64, labelW=opts.labelW||112;
+  const plotW=W-padL-padR-labelW;
+  const maxV=niceMax(Math.max.apply(null, items.map(it=>it.value))*1.15);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  items.forEach((it,i)=>{
+    const y=padT+i*rowH;
+    const barH=Math.min(rowH-16,30), barY=y+(rowH-barH)/2;
+    const bw=plotW*(it.value/maxV);
+    svg.appendChild(txt('text',{x:padL+labelW-8,y:y+rowH/2+4,'text-anchor':'end',class:'catlabel',style:'font-weight:700'}, it.label));
+    const r=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,rx:4,ry:4,fill:it.color});
+    r.appendChild(txt('title',{},it.label+': '+fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    const hit=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, it.label, [{label:opts.unit||'Giá trị', value:fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):''), color:it.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(r);
+    svg.appendChild(txt('text',{x:padL+labelW+bw+8,y:y+rowH/2+4,class:'endlabel',fill:'var(--ink2)'}, fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    svg.appendChild(hit);
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function balanceBarChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.balance(document.getElementById(containerId),opts))return;
+  const labels=opts.labels, values=opts.values, every=opts.labelEvery||1, digits=opts.digits??1;
+  const W=640,H=260,padL=52,padR=20,padT=16,padB=38;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxAbs=Math.max(opts.minScale||1, Math.max.apply(null, values.map(v=>Math.abs(v))))*1.2;
+  const zeroY=padT+plotH/2;
+  const svg=baseSvg(W,H,opts.ariaLabel||containerId);
+  [-1,0,1].forEach(t=>{
+    const y=zeroY-(plotH/2)*t;
+    svg.appendChild(el('line',{x1:padL,y1:y,x2:W-padR,y2:y,class:t===0?'axisline':'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'},fmt(t*maxAbs,digits)));
+  });
+  const band=plotW/labels.length, barW=Math.max(1,Math.min(46, band*(every>1?0.8:0.55)));
+  values.forEach((v,i)=>{
+    const x=padL+i*band+(band-barW)/2;
+    const yVal=zeroY-(plotH/2)*(v/maxAbs);
+    const y=Math.min(zeroY,yVal);
+    const h=Math.max(1,Math.abs(zeroY-yVal));
+    const color=v>=0?(opts.colors?.[0]||S3):(opts.colors?.[1]||S2);
+    svg.appendChild(el('rect',{x:x,y:y,width:barW,height:h,rx:every>1?0:4,ry:every>1?0:4,fill:color,opacity:.9}));
+    const hit=el('rect',{x:padL+i*band,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:every>1?'-1':'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, labels[i], [{label:opts.name||'Cung - cầu', value:fmt(v,digits)+' '+(opts.unit||''), color:color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    if(every===1) svg.appendChild(txt('text',{x:x+barW/2,y:v>=0?y-5:y+h+12,'text-anchor':'middle',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));
+    if((i%every===0&&labels.length-1-i>=every/2)||i===labels.length-1) svg.appendChild(txt('text',{x:x+barW/2,y:H-14,'text-anchor':'middle',class:'catlabel'},labels[i]));
+    svg.appendChild(hit);
+  });
+  if(every>1){const i=values.length-1,v=values[i],x=padL+i*band+band/2,yVal=zeroY-(plotH/2)*(v/maxAbs);svg.appendChild(txt('text',{x:x-4,y:v>=0?yVal-6:yVal+14,'text-anchor':'end',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));}
+  svg.appendChild(txt('text',{x:padL,y:H-4,class:'axislabel'},opts.unit||''));
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function sparkline(id, values, color){
+  const host=document.getElementById(id);
+  if(!host) return;
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.spark(host,values,color))return;
+  const W=100,H=26,pad=3;
+  const maxV=Math.max.apply(null, values), minV=Math.min.apply(null, values);
+  const range=(maxV-minV)||1;
+  const step=(W-pad*2)/(values.length-1);
+  const pts=values.map((v,i)=>[pad+i*step, H-pad-(H-pad*2)*((v-minV)/range)]);
+  const d='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  host.appendChild(el('path',{d:d,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0.55}));
+  const last=pts[pts.length-1];
+  host.appendChild(el('circle',{cx:last[0],cy:last[1],r:2.4,fill:color}));
+}
+
+function fillTable(id, headers, rows){
+  const t=document.getElementById(id);
+  if(!t) return;
+  const thead=el('thead' ); // not svg NS, use html
+  t.innerHTML='';
+  const theadHtml=document.createElement('thead');
+  const trh=document.createElement('tr');
+  headers.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; trh.appendChild(th); });
+  theadHtml.appendChild(trh); t.appendChild(theadHtml);
+  const tbody=document.createElement('tbody');
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    r.forEach(c=>{ const td=document.createElement('td'); td.textContent=c; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+}
+
+function showMajorTab(key, btn){
+  document.querySelectorAll(".majorpane").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".majortabbtn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll('.majorpane[data-tab="'+key+'"]').forEach(x=>x.classList.add("active"));
+  const activeBtn = btn || Array.from(document.querySelectorAll(".majortabbtn")).find(x => (x.getAttribute("onclick") || "").indexOf("'"+key+"'") >= 0);
+  if(activeBtn) activeBtn.classList.add("active");
+  if(location.hash !== "#"+key) history.replaceState(null, "", "#"+key);
+}
+const initialTab = (location.hash || "").replace("#", "");
+if(document.querySelector('.majorpane[data-tab="'+initialTab+'"]')) showMajorTab(initialTab);
+window.addEventListener("hashchange", () => {
+  const nextTab = (location.hash || "").replace("#", "");
+  if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
+});
+</script>
+<script src="../data/cycle/steel.js?v=193412dbd6fe" defer></script>
+<script src="../data/cycle/steel-research.js?v=8c3af0c91d47" defer></script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
+<script>window.SECTOR_CYCLE_KEY='steel';window.SECTOR_CYCLE_TAB='mtcy';</script>
+<script src="app/sector-cycle.js?v=195195163f59" defer></script>
+</body>
+</html>

@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt1, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Vận tải biển Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/sector-boot.js?v=e24b91b2110c"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/chart-types.js?v=e6799369d583"></script>
+<script src="app/value-chain.js?v=a597c7c73610" defer></script>
+<script src="app/data-math.js?v=ed6356aac3af" defer></script>
+<script src="../data/shipping-public-data.js?v=337be165a279" defer></script>
+<script src="app/sector-visuals.js?v=b6d8862318b6" defer></script>
+<script src="app/shipping-dashboard.js?v=865aacc95152" defer></script>
+<script src="app/shipping-daily.js?v=552a2527bd76" defer></script>
+<script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
+<script src="app/share-image.js?v=7a5c6618ccbd" defer></script>
+<script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
+<script src="app/dashboard-ui.js?v=08a5cb16b308" defer></script>
+<script src="app/sector-smart.js?v=a3ea2a3e8148" defer></script>
+<script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
+<script src="app/research-sources.js?v=2e0a8424c403" defer></script>
+<script src="app/research-editorial.js?v=5c086de36662" defer></script>
+<script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
+<script src="app/table-fold.js?v=ef1324e22786" defer></script>
+<script src="app/motion.js?v=fdb0c76dabb8" defer></script>
+<script src="app/stock-dom.js?v=8e2aed9c870e" defer></script>
+<script src="app/layout-balance.js?v=1266e321a8da" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="app/source-gap.js?v=f5423408804a" defer></script>
+<script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
+<script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
+<script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<script src="app/link-twin.js?v=87a83a6b7654" defer></script>
+<script src="../data/ship-manual.js?v=e480ca615a2e" defer></script>
+<script src="app/ship-listed-data.js?v=9bd3957a43fd" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="app/sector-companies.js?v=147d8d41e151" defer data-label="vận tải biển"></script>
+<script src="../data/consensus-ship.js?v=e61bc61f2038" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/valuation-history-chart.js?v=7a82fdf1a53d" defer></script>
+<script src="../data/ship-fleet.js?v=2ffa78045d30" defer></script>
+<script src="app/ship-overview.js?v=155ae817a9bf" defer></script>
+<link rel="stylesheet" href="app/ship-overview.css?v=552bd83b0d8e">
+<script src="../data/shipping-policy.js?v=2db85cd5d41c" defer></script>
+<script src="app/vtb-policy.js?v=e46bc9a24cbd" defer></script>
+<link rel="stylesheet" href="app/vtb-policy.css?v=489d60abd57f">
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<script src="app/ship-frame.js?v=e185ca1d5354" defer></script>
+<script src="app/shipping-news.js?v=cf73f4b4e177" defer></script>
+<script src="app/legal-config.js?v=57eb5349b8a6" defer></script>
+<script src="app/sector-legal.js?v=37028112dd61" defer></script>
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/shipping-news.css?v=435ece3f7942">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/shipping.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="shipping" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<style>
+  #pane-mt2 .pp-kpis,
+  #pane-mt2 .pp-flow { display: none !important; }
+  /* 02/12/2026: ẩn bảng so sánh ở Định giá (trước nằm trong sector-nav.js); ẩn, không xóa */
+  .pv-tcard { display: none !important; }
+  html.fs-compact body .pp-nav .tabbtn[hidden], html.fs-compact body .ov-nav .tabbtn[hidden] { display: none !important; }
+</style>
+<style>
+  #vt-ov-legal,
+  #vt-q-chem,
+  #of-mt2-crude > .lt-twin:has(.fs-arr-card),
+  #vt-q-fbx .data-gap,
+  #vt-ov-charter,
+  #of-mt2-container > .lt-twin .lt-card.compact-chart-card:not(.fs-share-host),
+  #vt-st-cost-out,
+  #vt-q-gauge,
+  #vt-q-cape { display: none !important; }
+  #of-mt2-container > .lt-twin .lt-grid { grid-template-columns: minmax(0, 1fr); }
+  /* 14/12/2026: Tổng quan trước đây không có bộ chọn "Số kỳ" chung. Bản vẽ lại ở mục 0.2 (app/sector-present.js) làm compact-layout hiện thanh này ở Tổng quan; ẩn để không thêm điều khiển đổi kỳ chung của cả trang (mỗi chart vẫn có bộ chọn kỳ riêng). */
+  #pane-mt1 .cl-period { display: none !important; }
+</style>
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=387221fa76ea" defer></script>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<script src="app/ship-listed.js?v=7171fa2d91fb" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<link rel="stylesheet" href="app/sector-present.css?v=3f5724d7b2ed">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<script src="app/sector-present-config.js?v=4874821f1166" defer></script>
+<script src="app/sector-present.js?v=ee864336eb21" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<body data-sector="shipping">
+<nav data-site-navigation="shipping" aria-label="Điều hướng dashboard ngành"></nav>
+<div class="fiscbar"><span>Dashboard ngành · Vận tải biển Việt Nam · khung nghiên cứu gốc 10/10/2026 · rà soát 11/12/2026 · số cố định trong bảng ghi kèm ngày, chart và KPI lấy theo dữ liệu mới nhất</span></div>
+
+<nav class="majortabs">
+  <button class="majortabbtn active" onclick="showMajorTab('mt1',this)">1. Tổng quan ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt2',this)">2. Cung – Cầu</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt3',this)">3. Giá – Chi phí – Margin</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt4',this)">4. Policy / Trade / Tax</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt6',this)">6. Key players</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt7',this)">7. Chủ đề nóng</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt10',this)">8. Địa chính trị &amp; tuyến</button>
+</nav>
+
+<div class="container">
+  <section class="hero">
+    <h1>Bức tranh ngành vận tải biển <em>Việt Nam</em></h1>
+    <p>Cước là biến số lớn nhất, nhưng doanh nghiệp chỉ nhận cước thị trường ở phần tàu chạy chuyến; phần cho thuê định hạn khóa giá 1–3 năm. Eo biển đóng làm tăng tấn-dặm, không phải cầu hàng.</p>
+    <div class="tagrow">
+      <span class="tag">Bản nghiên cứu: 10/10/2026 · rà 09/11/2026</span>
+      <span class="tag">Cước, nhiên liệu: <a href="https://www.balticexchange.com/" target="_blank" rel="noopener">Baltic, ICE</a></span>
+      <span class="tag">Eo biển: <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">IMF PortWatch</a></span>
+    </div>
+    <div class="insight" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot"></div>
+  </section>
+  <div class="majorpane active" data-tab="mt1" id="pane-mt1">
+    <div class="sectionhead"><div><h2>1. Tổng quan ngành vận tải biển</h2><p>Doanh thu = ngày tàu hoạt động × cước (TCE). Cước theo chỉ số thế giới từng phân khúc; chi phí lớn là nhiên liệu (nếu chạy chuyến), khấu hao và lãi vay USD.</p></div></div>
+    <section class="grid kpis">
+      <div class="kpi"><div class="label">BDTI · cước dầu thô</div><div class="value">—</div><div class="delta"></div><div class="sub">Baltic</div><div id="spk-bdti"></div></div>
+      <div class="kpi"><div class="label">BCTI · cước dầu sản phẩm</div><div class="value">—</div><div class="delta"></div><div class="sub">Baltic</div><div id="spk-bcti"></div></div>
+      <div class="kpi"><div class="label">BDI · cước hàng rời</div><div class="value">—</div><div class="delta"></div><div class="sub">Baltic</div><div id="spk-bdi"></div></div>
+      <div class="kpi"><div class="label">Hormuz</div><div class="value">—</div><div class="delta"></div><div class="sub">PortWatch</div><div id="spk-hormuz"></div></div>
+      <div class="kpi"><div class="label">Brent</div><div class="value">—</div><div class="delta"></div><div class="sub">ICE</div><div id="spk-brent"></div></div>
+      <div class="kpi"><div class="label">P/E vận tải đường thủy</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-pe"></div></div>
+    </section>
+    <!-- 01/12/2026 Tổng quan › Bản đồ ngành: 4 module trực quan (app/ship-overview.js), thay 0.1 lộ trình, 0.2 chuỗi giá trị, 1.1 mô hình kinh doanh. -->
+    <div class="card vo-card" data-block-id="vt-80" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"><div class="vo-host cl-wide-src"></div><div class="pw-src">Nguồn: FinSuccess tổng hợp · mã cổ phiếu theo đội tàu ở mục 0.4</div></div>
+    <div class="card vo-card" data-block-id="vt-81" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"><div class="vo-host cl-wide-src"></div><div class="pw-src">Nguồn: FinSuccess tổng hợp theo mẫu hợp đồng thuê tàu thông dụng</div></div>
+    <div class="card vo-card" data-block-id="vt-82" data-update-kind="periodic" data-cadence="daily" data-refresh-status="loaded"><div class="vo-host cl-wide-src"></div><div class="pw-src">Nguồn: Baltic Exchange, Fearnleys, SHFE, Affinity, Cục Thống kê · số mới nhất của các chuỗi đã nạp trên trang</div></div>
+    <div class="card vo-card" data-block-id="vt-83" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"><div class="vo-host cl-wide-src"></div></div>
+    <div class="grid two">
+      <div class="card" data-block-id="vt-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Chuỗi giá trị và vị trí doanh nghiệp niêm yết</h3>
+        <p style="font-size:12.5px;line-height:1.6;margin:0">8 doanh nghiệp: tàu dầu &amp; khí (PVT, VTO, VIP, PVP, GSP), hàng rời (VOS, VNA), container (HAH).</p>
+      </div>
+      <div class="card" data-block-id="vt-02" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Vị trí trong chu kỳ</h3>
+        <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Hormuz vẫn gần như đóng, cước VLCC Vịnh bắt đầu hạ nhiệt.</mark> Hormuz <b>2,7 lượt/ngày</b> T11 và <b>2,9</b> ngày 1–13/12/2026 (cùng kỳ 2023: ~75–77); IMO ghi nhận <b>160 sự cố</b> tàu tới 14/12. VLCC TD3C 11/12 còn <b>849.751 USD/ngày</b> (−18% so 04/12) nhưng Aframax TD7 lên <b>304.098</b>; BDTI <b id="vt02-bdti-x">gấp nhiều lần</b> cùng kỳ. Phí bảo hiểm chiến tranh <b>7,5–12,5%</b> giá trị tàu mỗi lượt (trước xung đột ~0,25%).</p>
+        <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Bab el-Mandeb đứng ở ~35% mức 2023, Suez hồi dần.</mark> Bab el-Mandeb <b>26,4 lượt/ngày</b> T11 và <b>27,8</b> ngày 1–13/12/2026 (T11/2023: 77); Suez 1–15/12 có <b>726 tàu</b> (cùng kỳ 531), Maersk dự kiến quay lại toàn bộ trong Q1/2027 (theo Cơ quan kênh Suez). Tuyến ngắn lại → <b>rủi ro dư cung tàu</b> container 2027.</p>
+        <p style="font-size:12.5px;line-height:1.65;margin-bottom:0"><mark class="key-phrase">Cung tàu đang tăng.</mark> Orderbook <b>21%</b> đội tàu (container <b>40–42%</b>, tanker 25%, hàng rời 14%); đội tàu container <b>+9%</b> năm 2027; tuần 50 CMA CGM được cho là đặt thêm <b>19 tàu 24.000 TEU</b>. Hàng rời có orderbook thấp nhất (14%, Clarksons giữa 2026), Breakwave đo 16,1% ngày 30/11/2026.</p>
+        <div class="source-note">Nguồn: <a href="https://portwatch.imf.org/" target="_blank" rel="noopener">IMF PortWatch</a> · <a href="https://www.breakwaveadvisors.com/insights/980026wetreportkju458-ook57" target="_blank" rel="noopener">Breakwave – bảo hiểm chiến tranh</a> · <a href="https://cyprusshippingnews.com/2026/09/22/adm-rabiee-the-suez-canal-witnesses-the-first-transit-of-the-mega-container-ship-oocl-portugal-amongst-vessels-of-the-north-convoy/" target="_blank" rel="noopener">SCA qua Cyprus Shipping News</a> · <a href="https://hellenicshippingnews.com/first-half-2026-shipping-market-review-clarksea-index-up-61" target="_blank" rel="noopener">Clarksons H1 2026</a> · <a href="https://cyprusshippingnews.com/2026/09/28/bimcos-container-shipping-market-overview-outlook-september-2026-is-out/" target="_blank" rel="noopener">BIMCO container 9/2026</a> · <a href="https://www.hellenicshippingnews.com/wp-content/uploads/2026/12/Affinity-Tanker-Weekly-11.12.2026-HSN.pdf" target="_blank" rel="noopener">Affinity 11/12</a> · <a href="https://engine.online/news/middle-east-war-strait-of-hormuz-may-end-2026-as-active-conflict-zone-858f" target="_blank" rel="noopener">ENGINE 15/12</a> · <a href="https://riotimesonline.com/suez-canal-revenue-doubles-as-ships-return-december-2026" target="_blank" rel="noopener">Rio Times 15/12</a> · <a href="https://www.hellenicshippingnews.com/wp-content/uploads/2026/12/Bancosta-Weekly-2026-50.pdf" target="_blank" rel="noopener">Banchero Costa tuần 50</a> · Phân tích AI ngày 18/12/2026</div>
+      </div>
+    </div>
+    <div class="card sector-valuation" style="margin-top:14px" data-block-id="vt-03" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">P/E vận tải đường thủy và cảng — theo phiên</div>
+        <div class="chart-sub">lần · rổ mã theo dõi (VNDirect) · mỗi 5 phiên · P/B ở bảng</div>
+        <div id="chSectorVal"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-sector-val"></table></div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="vt-04" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Doanh nghiệp theo dõi và biến quyết định của từng nhóm</h3>
+      <div class="tablewrap"><table><thead><tr><th>Phân khúc</th><th>Mã</th><th>Doanh thu đến từ</th><th>Biến quyết định</th></tr></thead><tbody><tr><td><b>Tàu dầu &amp; khí</b></td><td>PVT · VTO · VIP · PVP · GSP</td><td>Chở dầu thô, xăng dầu, hóa chất, LPG; phần lớn cho thuê định hạn quốc tế; PVT, GSP có hợp đồng dài với PVN</td><td>BDTI, BCTI · Hormuz · hợp đồng TC đáo hạn · giá tàu cũ</td></tr><tr><td><b>Hàng rời</b></td><td>VOS · VNA</td><td>Chở than, ngũ cốc, phân bón; chạy chuyến nhiều hơn</td><td>BDI, TCE Supramax · nhiên liệu · tuổi tàu cao</td></tr><tr><td><b>Container</b></td><td>HAH</td><td>Tuyến nội Á tự khai thác + cho thuê tàu (cũng ở dashboard Cảng)</td><td>SCFI, giá thuê tàu · Biển Đỏ, Suez · đội tàu mới</td></tr></tbody></table></div>
+      <div class="source-note">P/E, P/B, vốn hóa cập nhật mỗi phiên (VNDirect); số BCTC chỉ cập nhật khi người dùng yêu cầu. HAH nằm ở cả dashboard Cảng &amp; kho bãi.</div>
+    </div>
+  </div>
+  <div class="majorpane" data-tab="mt2" id="pane-mt2">
+  <section class="section">
+    <div class="sectionhead"><div><h2>2. Cung – Cầu</h2><p>Ba phân khúc: tàu dầu &amp; khí, hàng rời, container. Mỗi phân khúc có chỉ số cước, cung tàu và chi phí riêng.</p></div></div>
+    <h3 class="subhead">Tổng quan</h3>
+    <div class="grid two" style="margin-top:14px" id="ship-stocks-grid">
+      <div class="card" data-block-id="vt-66" data-update-kind="periodic" data-cadence="daily" data-refresh-status="loaded">
+        <div class="chart-title">Cổ phiếu vận tải Việt Nam — thay đổi so với 31/12/2025</div>
+        <div class="chart-sub">% · giá đóng cửa điều chỉnh, từ 8/2026</div>
+        <div id="chShipStocks"></div>
+      </div>
+      <div class="card" data-block-id="vt-67" data-update-kind="periodic" data-cadence="daily" data-refresh-status="loaded">
+        <div class="chart-title">Giá gần nhất</div>
+        <div class="chart-sub">một tuần = 5 phiên giao dịch</div>
+        <div class="tablewrap"><table id="tbl-ship-stocks"></table></div>
+      </div>
+    </div>
+    <h3 class="subhead">Tàu dầu thô</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="vt-10" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Cước tàu dầu: BDTI và BCTI</div>
+        <div class="chart-sub">điểm · cuối tháng</div>
+        <div id="chTanker"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-tanker"></table></div></details>
+      </div>
+      <div class="card" data-block-id="vt-11" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Nhiên liệu: Brent và dầu nhiên liệu</div>
+        <div class="chart-sub">cuối tháng · dầu nhiên liệu SHFE quy USD/tấn (tỷ giá CNY/USD Fed H.10), ÷10 để cùng trục</div>
+        <div id="chFuel"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-fuel"></table></div></details>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="vt-12" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <div class="chart-title">Cung – cầu tanker dầu thô theo BIMCO</div>
+      <div class="chart-sub">% tăng trưởng · hai kịch bản Hormuz · điểm giữa khoảng dự báo</div>
+      <div id="chSdTanker"></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table class="compare-table"><thead><tr><th>Chỉ tiêu</th><th>Trước xung đột (11/2025)</th><th>Kịch bản mở lại (6/2026)</th><th>Kịch bản đóng kéo dài (6/2026)</th></tr></thead><tbody><tr><td>Cầu tanker dầu thô 2026</td><td>+1–2%</td><td>−4 đến −6%</td><td><b>−11 đến −13%</b></td></tr><tr><td>Cầu tanker dầu thô 2027</td><td>0–1%</td><td>+6,5 đến +8,5%</td><td>−8,5 đến −10,5%</td></tr><tr><td>Cung tanker dầu thô 2026 / 2027</td><td>+1,5%</td><td colspan="2">0 đến −1% / +5–6%</td></tr><tr><td>Xuất khẩu dầu lũy kế 8T/2026</td><td>—</td><td colspan="2">Dầu thô −5,7%, sản phẩm sạch −11,2%; tồn kho giảm &gt;500 triệu thùng</td></tr><tr><td>Orderbook tanker (Clarksons H1/2026)</td><td>—</td><td colspan="2">25% đội tàu; &gt;150 VLCC đặt mới 2026, cao nhất từ 1973</td></tr></tbody></table></div></details>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Cầu tanker giảm theo tấn (ít dầu xuất) nhưng cước vẫn tăng vì tấn-dặm tăng và tàu bị kẹt: BIMCO đo cầu theo tấn-dặm có điều chỉnh. Bản BIMCO 8/2026 không nêu % mới, % kịch bản lấy từ bản 6/2026; bimco.org không mở trực tiếp, số lấy qua trang đăng lại thông cáo.</div></details>
+      <div class="source-note">Nguồn: <a href="https://gcaptain.com/bimco-sees-tanker-markets-splitting-as-geopolitics-reshape-global-oil-trade/" target="_blank" rel="noopener">gCaptain – BIMCO 11/2025</a> · <a href="https://www.hellenicshippingnews.com/?p=1136526" target="_blank" rel="noopener">Hellenic – BIMCO 6/2026</a> · <a href="https://cyprusshippingnews.com/2026/08/31/export-disruptions-increasingly-hurting-tanker-demand-bimcos-tanker-shipping-market-overview-outlook-august-2026-is-out/" target="_blank" rel="noopener">BIMCO 8/2026</a> · <a href="https://hellenicshippingnews.com/first-half-2026-shipping-market-review-clarksea-index-up-61" target="_blank" rel="noopener">Clarksons H1/2026</a></div>
+    </div>
+<div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="vt-13" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">TC 1 năm tàu dầu theo cỡ so mức doanh nghiệp VN đang ký</div>
+        <div class="chart-sub">nghìn USD/ngày · Fearnleys · đường ngang = TC PVT ký (ACBS 8/2026)</div>
+        <div id="chTc1yTanker"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-tc1y-tanker"></table></div></details><details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Fearnleys công bố theo tuần; Wi trả chuỗi nén về tháng khi gọi từ 2024 (mỗi điểm là một tuần đại diện trong tháng). Mức ~55/~27 nghìn là TC quốc tế hiện hành ACBS nêu, không phải từng hợp đồng của PVT.</div></details>
+      </div>
+      <div class="card" data-block-id="vt-14" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">VLCC sẵn sàng tại Vịnh Ba Tư và số tàu chốt hợp đồng</div>
+        <div class="chart-sub">tàu · Fearnleys</div>
+        <div id="chVlccMeg"></div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Fearnleys công bố theo tuần; Wi trả chuỗi nén về tháng khi gọi từ 2024 (mỗi điểm là một tuần đại diện trong tháng).</div></details>
+      </div>
+    </div>
+      <div class="card" style="margin-top:14px" data-block-id="vt-61" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Thu nhập tàu dầu thô theo tuyến Baltic</div>
+      <div class="chart-sub">TCE USD/ngày · thang logarit · ba tuần gần nhất</div>
+      <div id="chTceRoutes"></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu (theo quý, Affinity)</summary><div class="tablewrap"><table class="compare-table"><thead><tr><th>Tuyến</th><th>19/12/2025</th><th>20/03/2026</th><th>19/06/2026</th><th>25/09/2026</th><th>02/10/2026</th><th>23/10/2026</th><th>30/10/2026</th><th>06/11/2026</th><th>13/11/2026</th><th>20/11/2026</th><th>27/11/2026</th><th>04/12/2026</th><th>11/12/2026</th></tr></thead><tbody><tr><td>VLCC TD3C</td><td>110.068</td><td>384.449</td><td>490.423</td><td>1.234.685</td><td>1.286.655</td><td>1.294.761</td><td>1.351.405</td><td>1.285.922</td><td>1.056.208</td><td>1.088.938</td><td>1.101.386</td><td>1.041.916</td><td><b>849.751</b></td></tr><tr><td>Aframax TD7</td><td>71.230</td><td>191.767</td><td>41.315</td><td>314.796</td><td>305.166</td><td>485.769</td><td>457.742</td><td>219.773</td><td>141.063</td><td>214.162</td><td>239.651</td><td>245.963</td><td><b>304.098</b></td></tr><tr><td>LR1 TC5</td><td>28.705</td><td>62.439</td><td>99.269</td><td>187.550</td><td>196.155</td><td>232.035</td><td>211.870</td><td>212.207</td><td>207.023</td><td>205.643</td><td>207.155</td><td>209.963</td><td><b>211.744</b></td></tr><tr><td>MR TC17</td><td>28.184</td><td>65.612</td><td>65.481</td><td>112.326</td><td>116.097</td><td>113.387</td><td>112.859</td><td>114.811</td><td>119.503</td><td>117.528</td><td>118.769</td><td>116.414</td><td><b>116.350</b></td></tr><tr><td>MR TC2 (Đại Tây Dương)</td><td>9.765</td><td>18.983</td><td>6.304</td><td>6.380</td><td>14.577</td><td>17.647</td><td>16.961</td><td>12.340</td><td>14.687</td><td>10.511</td><td>10.694</td><td>14.586</td><td><b>28.185</b></td></tr><tr><td>TD15 · Suezmax/VLCC · Tây Phi – Trung Quốc</td><td></td><td></td><td></td><td></td><td></td><td></td><td>641.064</td><td>493.106</td><td>277.472</td><td>282.130</td><td>278.975</td><td>250.615</td><td><b>225.907</b></td></tr><tr><td>TD22 · VLCC · Vịnh Mỹ – Trung Quốc</td><td></td><td></td><td></td><td></td><td></td><td></td><td>495.725</td><td>415.390</td><td>232.090</td><td>258.447</td><td>269.651</td><td>226.764</td><td><b>215.913</b></td></tr><tr><td>TD20 · Suezmax · Tây Phi – châu Âu</td><td></td><td></td><td></td><td></td><td></td><td></td><td>387.888</td><td>207.106</td><td>151.618</td><td>182.348</td><td>195.742</td><td>204.479</td><td><b>224.718</b></td></tr><tr><td>TD19 · Aframax · Địa Trung Hải</td><td></td><td></td><td></td><td></td><td></td><td></td><td>306.471</td><td>92.619</td><td>85.775</td><td>152.102</td><td>165.755</td><td>264.153</td><td><b>236.018</b></td></tr><tr><td>TD25 · Aframax · Vịnh Mỹ – châu Âu</td><td></td><td></td><td></td><td></td><td></td><td></td><td>212.107</td><td>83.176</td><td>78.274</td><td>188.145</td><td>147.489</td><td>203.425</td><td><b>205.127</b></td></tr><tr><td>TC20 · LR2 · Vịnh Ả Rập – châu Âu</td><td></td><td></td><td></td><td></td><td></td><td></td><td>336.121</td><td>292.594</td><td>294.036</td><td>286.931</td><td>289.732</td><td>294.738</td><td><b>313.697</b></td></tr><tr><td>TC1 · LR2 · Vịnh Ả Rập – Nhật</td><td></td><td></td><td></td><td></td><td></td><td></td><td>291.884</td><td>294.560</td><td>296.831</td><td>308.433</td><td>310.538</td><td>312.956</td><td><b>316.628</b></td></tr><tr><td>TC8 · LR1 · Vịnh Ả Rập – châu Âu</td><td></td><td></td><td></td><td></td><td></td><td></td><td>251.289</td><td>223.790</td><td>223.211</td><td>221.085</td><td>222.195</td><td>238.454</td><td><b>247.659</b></td></tr><tr><td>TC14 · MR · Vịnh Mỹ – châu Âu</td><td></td><td></td><td></td><td></td><td></td><td></td><td>69.329</td><td>62.921</td><td>47.726</td><td>23.650</td><td>44.771</td><td>61.194</td><td><b>92.946</b></td></tr><tr><td>TC7 · MR · Singapore – Úc</td><td></td><td></td><td></td><td></td><td></td><td></td><td>68.196</td><td>66.831</td><td>62.233</td><td>42.012</td><td>32.806</td><td>30.073</td><td><b>45.467</b></td></tr></tbody></table></div></details>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>TC dài hạn thấp hơn spot nhiều: Aframax ~55.000, MR ~27.000, Handy ~25.000 USD/ngày (ACBS 8/2026). Clarksons Q3/2026 bình quân VLCC 277.995, Aframax 119.189, MR 31.157; ClarkSea 46.384 USD/ngày — kỷ lục. Bản Affinity 27/03 và 26/06 lỗi 404 → dùng 20/03 và 19/06. Spot Vịnh (TD3C, TC5, TC17) cực cao vì rất ít tàu chịu vào; tàu VN chủ yếu nhận TC nên hưởng một phần.</div></details>
+      <div class="source-note">Nguồn: <a href="https://www.hellenicshippingnews.com/" target="_blank" rel="noopener">Affinity qua Hellenic Shipping News</a> (PDF từng tuần trong evidence) · <a href="https://acbs.com.vn/acbsmedia/2026/08/PVT_Update-Q2-2026.pdf" target="_blank" rel="noopener">ACBS</a></div>
+    </div>
+    <h3 class="subhead">Tàu sản phẩm &amp; hóa chất</h3>
+    <p class="research-caption" style="margin:0 0 10px">VTO, VIP (MR, Petrolimex), PVT (mảng sản phẩm), GSP (LPG, hóa chất).</p>
+    <div class="grid two">
+      <div class="card" data-block-id="vt-70" data-update-kind="periodic" data-cadence="daily" data-refresh-status="loaded">
+        <div class="chart-title">BCTI — cước tàu sản phẩm theo phiên</div>
+        <div class="chart-sub">điểm · đóng cửa từng phiên từ 5/2026</div>
+        <div id="chBctiDaily"></div>
+      </div>
+      <div class="card" data-block-id="vt-71" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="loaded">
+        <div class="chart-title">Thu nhập tàu sản phẩm theo tuyến Baltic</div>
+        <div class="chart-sub">TCE USD/ngày · thang logarit · ba tuần gần nhất</div>
+        <div id="chTceProduct"></div>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="vt-72" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="loaded">
+        <div class="chart-title">Giá tàu MR cũ và đóng mới product tanker</div>
+        <div class="chart-sub">triệu USD · Fearnleys</div>
+        <div id="chMrPrice"></div>
+      </div>
+      <div class="card" data-block-id="vt-73" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="loaded">
+        <div class="chart-title">Thuê tàu khí LPG theo cỡ</div>
+        <div class="chart-sub">nghìn USD/tháng · Fearnleys, giá spot</div>
+        <div id="chLpg"></div>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="vt-75" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="loaded">
+        <div class="chart-title">Thuê định hạn 12 tháng tàu MR và LR1</div>
+        <div class="chart-sub">nghìn USD/ngày · Compass Maritime, tuần</div>
+        <div id="chMrTc"></div>
+      </div>
+      <div class="card" data-block-id="vt-74" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Tàu hóa chất</div>
+        <div class="chart-sub">TCE bình quân quý của Odfjell (hãng tàu hóa chất lớn) · USD/ngày</div>
+        <div class="tablewrap"><table class="compare-table"><thead><tr><th>Quý</th><th>TCE Odfjell</th></tr></thead><tbody><tr><td>Q2/2026</td><td>29.486</td></tr><tr><td>Q3/2026</td><td><b>27.892</b></td></tr></tbody></table></div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Chưa có chỉ số tuần công khai cho tàu hóa chất (Drewry, McQuilling thu phí); Fearnleys, Affinity, Baltic không có mục hóa chất trong bản mở. Số Odfjell là kết quả một doanh nghiệp, không phải chỉ số thị trường. GSP chạy 2 tàu hóa chất nhỏ, chưa công bố TCE.</div></details>
+        <div class="source-note">Nguồn: <a href="https://www.bairdmaritime.com/shipping/tankers/odfjell-third-quarter-profit-falls" target="_blank" rel="noopener">Baird Maritime 05/11/2026 (KQKD Odfjell Q3/2026)</a></div>
+      </div>
+    </div>
+    <h3 class="subhead">Hàng rời</h3>
+    <div class="card" data-block-id="vt-65" data-update-kind="periodic" data-cadence="daily" data-refresh-status="loaded" style="margin-bottom:14px">
+      <div class="chart-title">Baltic Dry Index — theo phiên</div>
+      <div class="chart-sub">điểm · đóng cửa từng phiên từ 5/2026</div>
+      <div id="chBdiDaily"></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-bdi-daily"></table></div></details>
+    </div>
+    <div class="grid two bdi-sub-grid" style="margin-bottom:14px">
+      <div class="card" data-block-id="vt-65a" data-update-kind="periodic" data-cadence="daily" data-refresh-status="loaded">
+        <div class="chart-title">Capesize (BCI)</div>
+        <div class="chart-sub">Quặng sắt, bauxite, than</div>
+        <div id="chBdiSuba"></div>
+      </div>
+      <div class="card" data-block-id="vt-65b" data-update-kind="periodic" data-cadence="daily" data-refresh-status="loaded">
+        <div class="chart-title">Panamax (BPI)</div>
+        <div class="chart-sub">Than, ngũ cốc</div>
+        <div id="chBdiSubb"></div>
+      </div>
+      <div class="card" data-block-id="vt-65c" data-update-kind="periodic" data-cadence="daily" data-refresh-status="loaded">
+        <div class="chart-title">Supramax (BSI)</div>
+        <div class="chart-sub">Hàng rời nhỏ, thép</div>
+        <div id="chBdiSubc"></div>
+      </div>
+      <div class="card" data-block-id="vt-65d" data-update-kind="periodic" data-cadence="daily" data-refresh-status="loaded">
+        <div class="chart-title">Handysize (BHSI)</div>
+        <div class="chart-sub">Tàu nhỏ, tuyến khu vực</div>
+        <div id="chBdiSubd"></div>
+      </div>
+    </div>
+    <div class="grid two">
+      <div class="card" data-block-id="vt-20" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Baltic Dry Index</div>
+        <div class="chart-sub">điểm · cuối tháng</div>
+        <div id="chBdi"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-bdi"></table></div></details>
+      </div>
+      <div class="card" data-block-id="vt-21" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Vận chuyển đường biển của đội tàu Việt Nam</div>
+        <div class="chart-sub">triệu tấn · theo tháng</div>
+        <div id="chSea"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-sea"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="vt-22" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Chỉ số giá vận tải biển trong nước</div>
+        <div class="chart-sub">% so cùng kỳ · theo quý</div>
+        <div id="chPpi"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-ppi"></table></div></details>
+      </div>
+      <div class="card" data-block-id="vt-23" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Cung – cầu hàng rời theo BIMCO</div>
+      <div class="chart-sub">% tăng trưởng · tấn-dặm so đội tàu</div>
+      <div id="chSdBulk"></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table class="compare-table"><thead><tr><th>Chỉ tiêu</th><th>2026 (BIMCO 7/2026)</th><th>2027 (11/2026)</th><th>2028 (11/2026)</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td>Cầu (tấn-dặm)</td><td><b>+2,5 đến +3,5%</b> (+1 điểm % nếu Hormuz mở)</td><td>+0,5 đến +2,5% (đóng); mở: cao hơn 1 điểm %</td><td>+0,5 đến +2,5%</td><td>Cầu vượt cung năm nay</td></tr><tr><td>Cung đội tàu</td><td>+1,5 đến +2,5%</td><td><b>+3 đến +4%</b> (mở: cao hơn 1 điểm %)</td><td><b>+3 đến +4%</b></td><td>Cung tăng tốc 2027 → cước khó giữ</td></tr><tr><td>Orderbook (Clarksons)</td><td colspan="3">14% đội tàu — thấp nhất ba phân khúc</td><td>Thuận cho VOS, VNA</td></tr></tbody></table></div></details>
+        <div class="source-note">Nguồn: <a href="https://cyprusshippingnews.com/2026/11/02/bimco-dry-bulk-shipping-market-overview-outlook-3" target="_blank" rel="noopener">BIMCO dry bulk 02/11/2026</a> · <a href="https://cyprusshippingnews.com/2026/07/31/bimco-dry-bulk-shipping-market-overview-outlook-2/" target="_blank" rel="noopener">BIMCO 7/2026 (số 2026)</a> · <a href="https://hellenicshippingnews.com/first-half-2026-shipping-market-review-clarksea-index-up-61" target="_blank" rel="noopener">Clarksons</a></div>
+      </div>
+    </div>
+<div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="vt-24" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">TC 1 năm tàu hàng rời theo cỡ</div>
+        <div class="chart-sub">nghìn USD/ngày · Fearnleys</div>
+        <div id="chTc1yBulk"></div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Fearnleys công bố theo tuần; Wi trả chuỗi nén về tháng khi gọi từ 2024 (mỗi điểm là một tuần đại diện trong tháng).</div></details>
+      </div>
+      <div class="card" data-block-id="vt-25" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Cung tàu theo phân khúc: orderbook và tăng cung 2027</div>
+        <div class="chart-sub">% · Clarksons, BIMCO</div>
+        <div id="chOrderbook"></div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Gom số đã có ở các bảng BIMCO/Clarksons (evidence); chưa có lịch giao theo năm và phá dỡ theo phân khúc từ nguồn mở được.</div></details>
+      </div>
+    </div>
+    <h3 class="subhead">Container</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="vt-30" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất nhập khẩu hàng hóa — cầu của container</div>
+        <div class="chart-sub">tỷ USD · theo tháng</div>
+        <div id="chTrade"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-trade"></table></div></details>
+      </div>
+      <div class="card" data-block-id="vt-31" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Cung – cầu container theo BIMCO</div>
+      <div class="chart-sub">% tăng trưởng · khối lượng so đội tàu 34 triệu TEU</div>
+      <div id="chSdCont"></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table class="compare-table"><thead><tr><th>Chỉ tiêu</th><th>Số</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td>Khối lượng 7T/2026</td><td>+5,1% YoY</td><td>Cầu hàng vẫn tăng</td></tr><tr><td>Đội tàu 2026 / 2027</td><td>+4,6% / <b>+9%</b></td><td>Cung tăng mạnh 2027</td></tr><tr><td>Orderbook</td><td><b>&gt;14 triệu TEU = 42% đội tàu</b></td><td>Cao nhất ba phân khúc</td></tr><tr><td>Nếu Suez bình thường hoàn toàn</td><td>Cầu tàu <b>−10%</b></td><td>Tấn-dặm mất đi → thừa tàu, giá thuê tàu giảm</td></tr></tbody></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Cước container (SCFI, WCI) và giá thuê tàu không có trong nguồn; WCI theo tuần xem ở dashboard Cảng &amp; kho bãi.</div></details>
+        <div class="source-note">Nguồn: <a href="https://cyprusshippingnews.com/2026/09/28/bimcos-container-shipping-market-overview-outlook-september-2026-is-out/" target="_blank" rel="noopener">BIMCO container 9/2026</a></div>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="vt-32" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Cước container FBX theo tuyến (Freightos)</div>
+        <div class="chart-sub">USD/FEU · ngày đọc gần nhất</div>
+        <div id="chFbx"></div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Cước ≠ doanh thu cảng; HAH chạy nội Á nên chỉ đọc gián tiếp. Trang Freightos chỉ hiện số mới nhất, chuỗi dài thêm từ 05/11/2026.</div></details>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt3" id="pane-mt3">
+  <section id="price" class="section">
+    <div class="sectionhead"><div><h2>3. Giá – Chi phí – Margin</h2><p>Lợi nhuận = (TCE − chi phí ngày tàu) × ngày tàu; phần TC đã khóa chỉ đổi khi đáo hạn. So giá thị trường với mức doanh nghiệp đang ký để biết dư địa.</p></div></div>
+    <div class="card" data-block-id="vt-63" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Đồng hồ lợi nhuận theo mã — bước 1</div>
+      <div class="chart-sub">TC đang ký so TC 1 năm thị trường cùng cỡ · chỉ mã có số trên trang gốc</div>
+      <div class="tablewrap" data-no-fold><table id="tbl-profit-gauge"></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>TC đang ký: PVP Apollo 70.000 (elibook 25/05/2026), Aframax ~55.000 và MR ~27.000 (ACBS 8/2026, mức TC quốc tế, không phải từng hợp đồng). Tháng đáo hạn TC từng mã chưa công bố trên nguồn mở được — để trống. VOS, VNA, GSP chưa có TC đang ký. Mở rộng (số tàu theo cỡ, % spot, ΔLNTT) khi được nhắn BCTC.</div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="vt-64" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Giá tàu cũ 5/10 tuổi và giá đóng mới</div>
+      <div class="chart-sub">triệu USD · Fearnleys</div>
+      <div id="chShipPrice"></div>
+      <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-ship-price"></table></div></details>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Fearnleys công bố theo tuần; Wi nén về tháng. Không có giá Supramax/Handysize cũ trong bảng Wi.</div></details>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt4" id="pane-mt4">
+  <!-- Chính sách: app/ship-frame.js dời #vtb-policy vào Bức tranh ngành › Chính sách; hình và chữ do app/vtb-policy.js vẽ từ data/shipping-policy.js. -->
+  <section id="policy" class="section">
+    <div id="vtb-policy" data-policy-layout data-no-fold>
+    <nav class="vp-subnav" id="vp-tabs"></nav>
+    <div class="vp-tabpane" data-pane="carbon" id="vp-pane-carbon">
+      <aside class="vp-toc"></aside>
+      <div class="vp-mods">
+        <section class="vp-module" id="vp-m-1-1" data-mod="1.1" data-block-id="vt-cs-01" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="vp-module" id="vp-m-1-2" data-mod="1.2" data-block-id="vt-cs-02" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="vp-module" id="vp-m-1-3" data-mod="1.3" data-block-id="vt-cs-03" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="vp-module" id="vp-m-1-4" data-mod="1.4" data-block-id="vt-cs-04" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    <div class="vp-tabpane" data-pane="trade" id="vp-pane-trade">
+      <aside class="vp-toc"></aside>
+      <div class="vp-mods">
+        <section class="vp-module" id="vp-m-2-1" data-mod="2.1" data-block-id="vt-cs-05" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="vp-module" id="vp-m-2-2" data-mod="2.2" data-block-id="vt-cs-06" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt6" id="pane-mt6">
+  <section class="section">
+    <div class="sectionhead"><div><h2>6. Key players</h2><p>8 doanh nghiệp theo ba phân khúc. Bảng so sánh tài chính và định giá hằng ngày ở Tổng quan.</p></div></div>
+    <div class="card" data-block-id="vt-60" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">8 doanh nghiệp: đội tàu, mô hình, kế hoạch và kết quả 6T/2026</h3>
+      <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Đội tàu</th><th>Cách bán cước</th><th>Kế hoạch 2026 (DT / LNST, tỷ)</th><th>6T/2026 (LNST, tỷ · YoY · %KH)</th><th>Đầu tư tàu</th><th>Nguồn</th></tr></thead><tbody>
+      <tr><td><b>PVT</b></td><td>65 tàu, &gt;2,0 triệu DWT (+19%); 50% tàu &lt;15 tuổi</td><td>90% tuyến quốc tế; đa số TC hoặc pool; còn 1 tàu trong Vịnh (7 tàu cuối T2)</td><td>16.500 / 1.200 (−10%)</td><td><b>1.066 · +67% · 89%</b><br><small class="vt-vnd" style="font-weight:400">VNDirect (hợp nhất): 6T 1.093,8, 9T 1.583,2 (+61% so cùng kỳ); cổ đông mẹ 6T 897,8, 9T 1.272,9; 9T = 132% KH</small></td><td>Capex 3.858 tỷ; chưa mua tàu 1H vì giá tàu cũ cao; mục tiêu 100 tàu 2030</td><td><a href="https://mekongasean.vn/van-tai-bien-quy-22026-nguoi-thang-lon-ke-hut-hoi-58346.html" target="_blank" rel="noopener">Mekong ASEAN</a> · <a href="https://acbs.com.vn/acbsmedia/2026/08/PVT_Update-Q2-2026.pdf" target="_blank" rel="noopener">ACBS</a></td></tr>
+      <tr><td><b>PVP</b></td><td>4 tàu, &gt;300.000 DWT (FSO Đại Hùng, Aframax Apollo ~20 tuổi, 2 MR) — số cuối 2024</td><td>3 tàu dầu TC quốc tế; Apollo tái ký <b>70.000 USD/ngày</b> (gấp đôi)</td><td>2.700 / 216</td><td><b>209,7 · +145% · 78%</b><br><small class="vt-vnd" style="font-weight:400">VNDirect (hợp nhất): 6T 210,5, 9T 278,0 (+79% so cùng kỳ); 9T = 129% KH</small></td><td>116 triệu USD: Aframax số 2, MR; ĐHĐCĐ bất thường 23/10/2026 về Aframax số 3</td><td><a href="https://doanhnhan.baophapluat.vn/van-tai-dau-khi-thai-binh-duong-pvp-bao-lai-quy-ii-2026-tang-gap-3-lan-hoan-thanh-gan-80-ke-hoach-nam.html" target="_blank" rel="noopener">PLVN Q2</a> · <a href="https://doanhnhan.baophapluat.vn/van-tai-dau-khi-thai-binh-duong-pvp-trieu-tap-dhdcd-bat-thuong-muon-mua-them-tau-aframax-thu-3.html" target="_blank" rel="noopener">EGM</a></td></tr>
+      <tr><td><b>VTO</b></td><td>Đội tàu già, Petrolimex 20 hết khấu hao giữa 2025; số tàu không có trong nguồn mở được</td><td>Nội địa + nội Á; Petrolimex và PG Tanker = 89% doanh thu</td><td>1.022 / 102,9</td><td>79,6 · +77% · 77%<br><small class="vt-vnd" style="font-weight:400">VNDirect (hợp nhất): 6T 109,4, 9T 125,0 (+60% so cùng kỳ); 9T = 121% KH</small></td><td>Mua 1 MR ≤50.000 DWT, &lt;8 tuổi, ≤56 triệu USD trong 2026–27</td><td><a href="https://files.petrolimex.com.vn/pdfs/8fb3004feb6e476ab3d74cd47d96c59b/448e69f0965143b693fa1f7ea1b2c626/13%20Bao%20cao%20KQ%20kinh%20doanh%20quan%20tri%202025%20KH2026%20tong%20ket%20hoat%20dong%20HDQT%20NK2021-2025%20va%20dinh%20huong%202026-2031.pdf" target="_blank" rel="noopener">BC HĐQT</a> · <a href="https://s.cafef.vn/bao-cao-tai-chinh/VTO/IncSta/2026/2/0/0/ket-qua-hoat-dong-kinh-doanh-.chn" target="_blank" rel="noopener">BCTC</a></td></tr>
+      <tr><td><b>VIP</b></td><td>4 tàu MR, &gt;150.000 DWT; tuổi bình quân ~21 (tàu 1999–2010)</td><td>TC với PG Tanker, không có TC thì chạy spot; lãi tiền gửi = 32% LNTT</td><td>Không công bố trong nguồn mở được</td><td>30,1 · <b>−52%</b><br><small class="vt-vnd" style="font-weight:400">VNDirect (hợp nhất): 6T 30,1, 9T 61,7 (−22% so cùng kỳ)</small></td><td>Kế hoạch tàu &lt;50.000 DWT lùi sang 1H2026 (elibook 1/2026), chưa thấy CBTT nhận tàu; cổ tức 2025 10% tiền</td><td><a href="https://www.bvsc.com.vn/media/lo5njtei/bvsc-b%C3%A1o-c%C3%A1o-l%E1%BA%A7n-%C4%91%E1%BA%A7u-vip-022025.pdf" target="_blank" rel="noopener">BVSC</a> · <a href="https://s.cafef.vn/bao-cao-tai-chinh/VIP/IncSta/2026/2/0/0/ket-qua-hoat-dong-kinh-doanh-.chn" target="_blank" rel="noopener">BCTC</a></td></tr>
+      <tr><td><b>GSP</b></td><td>9 tàu (7 LPG + 2 hóa chất) ~63.000 DWT; nhận 1 LPG ~5.000 CBM Q2/2026</td><td>LPG định áp tuyến quốc tế; tỷ trọng TC/spot không có trong nguồn mở được</td><td>3.200 / 104</td><td>~41 · <b>−27%</b> · 39%<br><small class="vt-vnd" style="font-weight:400">VNDirect (hợp nhất): 6T 40,9, 9T 49,3 (−17% so cùng kỳ); 9T = 47% KH</small></td><td>1.047 tỷ; xem xét thêm 1 tàu hóa chất ≤25.000 DWT</td><td><a href="https://doanhnhan.baophapluat.vn/gas-shipping-gsp-dat-muc-tieu-lai-130-ty-dong-trong-nam-2026.html" target="_blank" rel="noopener">PLVN KH</a> · <a href="https://mekongasean.vn/cong-ty-con-cua-pvtrans-bao-lai-quy-2-giam-gan-mot-nua-57398.html" target="_blank" rel="noopener">Q2</a></td></tr>
+      <tr><td><b>VOS</b></td><td>18 tàu (12 hàng khô, 2 container, 4 dầu SP); mục tiêu 1,2 triệu DWT 2030</td><td>Vận tải biển &gt;95% lợi nhuận gộp; hàng rời tuyến quốc tế</td><td>4.851 / LNTT 275,5 (−28%, hụt lãi bán tàu)</td><td>46 (cùng kỳ lỗ 44) · 21%<br><small class="vt-vnd" style="font-weight:400">VNDirect (hợp nhất): 6T 45,6, 9T 122,5 (+39% so cùng kỳ)</small></td><td>Đóng 2 MR 50.000 DWT Hàn Quốc ≤52 triệu USD/tàu, giao 2028; cân nhắc bán 1–3 Supramax</td><td><a href="https://doanhnhan.baophapluat.vn/dhdcd-van-tai-bien-viet-nam-vos-nam-2026-dat-muc-tieu-loi-nhuan-2026-di-lui-bien-dong-nhan-su-hdqt.html" target="_blank" rel="noopener">ĐHĐCĐ</a> · <a href="https://doanhnhan.baophapluat.vn/loi-nhuan-vosco-vos-quy-ii-tang-gap-bon-lan-nho-suc-bat-tu-mang-van-tai-bien.html" target="_blank" rel="noopener">Q2</a></td></tr>
+      <tr><td><b>VNA</b></td><td>4 tàu Handysize 76.230 DWT đầu 2026; Q2 bán Gold, mua Amity; mục tiêu 6 tàu ~140.000 DWT</td><td>ĐNA – Bắc Á (gạo, phân, xi măng); có cho thuê tàu</td><td>790 / LNTT 130 (+140%)</td><td>86 · lãi chủ yếu từ bán tàu (Pearl 61, Gold 46)<br><small class="vt-vnd" style="font-weight:400">VNDirect (hợp nhất): 6T 85,7, 9T 95,1 (9T cùng kỳ lỗ 8,7)</small></td><td>Mua 2 tàu cũ 28–35.000 DWT ~11,5 triệu USD/tàu; không cổ tức 2025</td><td><a href="https://baodautu.vn/vinaship-len-ke-hoach-lai-tham-vong-130-ty-dong-trong-nam-2026-d547526.html" target="_blank" rel="noopener">Đầu tư</a> · <a href="https://www.tinnhanhchungkhoan.vn/vinaship-vna-se-khong-tra-co-tuc-nam-2025-va-len-ke-hoach-mua-lai-2-tau-post388328.html" target="_blank" rel="noopener">TNCK</a></td></tr>
+      <tr><td><b>HAH</b></td><td>20 tàu, 33.070 TEU (+13%), chủ yếu 1.800–3.000 TEU</td><td><b>12 tàu cho thuê định hạn / 8 tự khai thác</b> nội địa + nội Á</td><td>5.140 / 1.250 (−11%)</td><td><b>818 · +19% · 65%</b><br><small class="vt-vnd" style="font-weight:400">VNDirect (hợp nhất): 6T 817,6, 9T 1.183,6 (+14% so cùng kỳ); cổ đông mẹ 6T 672,1, 9T 1.000,6; 9T = 95% KH</small></td><td>Đóng mới 4×3.000 TEU + 7.100 TEU, 552 triệu USD, giao 2027–2029; trái phiếu kèm CQ 1.883 tỷ; cổ tức 2026 đề xuất 30%</td><td><a href="https://mekongasean.vn/dhdcd-hai-an-muc-tieu-lai-giam-11-huy-dong-gan-1900-ty-dong-trai-phieu-55971.html" target="_blank" rel="noopener">ĐHĐCĐ</a> · <a href="https://shinhansec.com.vn/uploads/report/SSV_HAH_Update_Q2_2026_VN.pdf" target="_blank" rel="noopener">SSV</a></td></tr>
+      </tbody></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Bảng giữ số 6T/2026 có nguồn đã mở; doanh thu, biên gộp và LNST Q3/2026 từng mã xem chart xu hướng doanh nghiệp (VNDirect, cập nhật hằng ngày). VTO, VIP không có bài Q2 — số lấy từ bảng BCTC trên CafeF, YoY tự tính. GSP hai nguồn lệch số tàu LPG (7 và 9). HAH: elibook ghi KH 5.500/1.000, ưu tiên Mekong ASEAN 5.140/1.250. Tỷ trọng TC/spot chỉ rõ với HAH. Số BCTC cập nhật khi người dùng yêu cầu. Dòng nhỏ “VNDirect” lấy từ data/ship-financials.json (BCTC hợp nhất quý, nạp 26/11/2026; %KH tính trên kế hoạch ghi ở cột 4, coi KH là LNST hợp nhất). Số báo chí và số VNDirect lệch ở PVT (6T 1.066 so 1.093,8) và VTO (79,6 so 109,4): chưa đối chiếu được nguyên nhân nên giữ cả hai.</div></details>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="vt-62" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Hàng rời, container và giá tàu</div>
+        <div class="chart-sub">kỳ công bố gần nhất</div>
+        <div class="tablewrap"><table class="compare-table"><thead><tr><th>Chỉ tiêu</th><th>Cuối 2025</th><th>Cuối Q2/2026</th><th>Mới nhất</th></tr></thead><tbody><tr><td>BDI / BSI</td><td>1.889 / 1.162</td><td>2.501 / 1.667</td><td><b>3.173 / 1.930</b> (17/12; 27/10: 2.603 / 1.883)</td></tr><tr><td>Supramax TCE (USD/ngày)</td><td>14.687</td><td>21.076</td><td><b>24.650</b> (11/12; 23.486 ngày 04/12)</td></tr><tr><td>SCFI / CCFI (điểm)</td><td>—</td><td>—</td><td><b>3.715,63 / 1.917,29</b> (11/12; 04/12: 3.606,44 / 1.885,80)</td></tr><tr><td>HARPEX (thuê tàu container)</td><td>—</td><td>—</td><td><b>2.589</b> (11/12); 2.500 TEU 47.000 USD/ngày, 1.700 TEU 36.000</td></tr><tr><td>Giá tàu cũ</td><td colspan="3">MR2 13 tuổi 35,0 triệu USD; Supramax 15 tuổi 20,75 triệu (06/10/2026); MR đóng mới ~52 triệu, resale ~55 triệu (6/2026); Compass 14/12/2026: MR 51.000 DWT 10 tuổi 45 triệu, 5 tuổi 54 triệu, đóng mới 53 triệu</td></tr></tbody></table></div>
+        <p style="font-size:12.5px;line-height:1.6;margin:8px 0 0"><mark class="key-phrase">Đọc cho mã VN:</mark> HAH cho thuê 12/20 tàu cỡ 1.800–3.000 TEU đúng dải giá thuê đang cao; VOS, VNA ăn Supramax TCE tăng 68% so cuối 2025; giá tàu cũ cao làm PVT, VTO, VIP chậm mua tàu.</p>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>SCFI/CCFI tổng hợp 11/12/2026 đọc từ dữ liệu trang chỉ số của Sở Giao dịch Vận tải biển Thượng Hải (SSE, kiểm 18/12/2026), khớp ShipUniverse; SSE bản mở không hiện số theo tuyến. Bản 18/12 SSE công bố chiều thứ Sáu, chưa có lúc kiểm. BDI/BSI 17/12/2026 lấy từ East Money (chuỗi Baltic Exchange theo phiên, kiểm 18/12/2026); BDI 16/12 = 3.193 khớp CNBC (.BADI). Supramax TCE 11/12 là BSI 63 TC trung bình theo bảng Banchero Costa tuần 50. Giá MR2 13 tuổi, Supramax 15 tuổi chưa có số mới; Compass chỉ cho mốc 5/10 tuổi (khác tuổi, ghi riêng, không thay).</div></details>
+        <div class="source-note">Nguồn: <a href="https://www.handybulk.com/" target="_blank" rel="noopener">Handybulk</a> · <a href="https://data.eastmoney.com/cjsj/hyzs_list_EMI00107664.html" target="_blank" rel="noopener">East Money BDI</a>, <a href="https://data.eastmoney.com/cjsj/hyzs_list_EMI00107667.html" target="_blank" rel="noopener">BSI</a> (17/12) · <a href="https://www.hellenicshippingnews.com/wp-content/uploads/2026/12/Bancosta-Weekly-2026-50.pdf" target="_blank" rel="noopener">Banchero Costa tuần 50 (11/12)</a> · <a href="https://en.sse.net.cn/indices/scfinew.jsp" target="_blank" rel="noopener">SSE SCFI</a>, <a href="https://en.sse.net.cn/indices/ccfinew.jsp" target="_blank" rel="noopener">CCFI</a> (11/12) · <a href="https://compassmar.com/wp-content/uploads/2026/12/Compass-Weekly-Report-Dec-14-26.pdf" target="_blank" rel="noopener">Compass Maritime 14/12</a> · <a href="https://www.harperpetersen.com/harpex" target="_blank" rel="noopener">Harper Petersen HARPEX</a> · <a href="https://container-news.com/" target="_blank" rel="noopener">Container News</a> · VesselsValue, Riviera (link trong evidence)</div>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt7" id="pane-mt7">
+    <!-- 28/11/2026: luồng tin theo bố cục trang Điện (app/shipping-news.js, data/shipping/news.json → scripts/build_shipping_news.py → data/shipping-news.js).
+         Các thẻ chủ đề cũ thành "Chủ đề đang theo dõi" (giữ ý, ngày phân tích, mã chịu tác động, điều kiện kết thúc); thẻ gốc giữ trong details.of-rest ẩn. -->
+    <section class="section"><div id="vt-news" aria-label="Tin ngành Vận tải biển"><p role="status">Đang tải tin ngành Vận tải biển…</p></div></section>
+    <details class="research-fold of-rest"><summary>Thẻ chủ đề cũ</summary><div class="research-detail">
+    <div data-topic-key="hormuz" data-topic-segment="Tàu dầu &amp; khí" data-topic-title="Hormuz đóng: cước tanker và bảo hiểm">
+      <div class="card" data-block-id="vt-t1" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Xung đột từ tháng 2/2026; ngừng bắn 08/04; tái leo thang từ tháng 7; đầu 10/2026 Iran tuyên bố eo chưa mở, 224 tàu neo chờ</li><li>Hormuz 3,6 lượt/ngày T9/2026 (T9/2025: 88); 18/10 chỉ 4 lượt (trước chiến tranh ~85); Clarksons: −95% lượt từ tháng 3</li><li>Tháng 10/2026: <b>28 vụ tấn công</b> tàu quanh eo — tháng tệ nhất; 113 vụ từ 28/02</li><li>Bảo hiểm chiến tranh 7,5–12,5% giá trị tàu mỗi lượt</li><li>10/11/2026: một tàu dầu bị trúng đạn cách Lima (Oman) 19 hải lý, UKMTO cảnh báo 201-26, thủy thủ an toàn; tàu ADNOC L&amp;S bị hư hại cùng ngày trong vịnh Ba Tư (chưa rõ hai vụ có liên quan)</li><li>14/12/2026: IMO ghi nhận <b>160 sự cố</b> tàu trong khu vực từ đầu chiến tranh; thêm 1 tàu dầu trúng vật thể bay; hơn 4.500 tàu qua eo dưới hộ tống Mỹ</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▲ PVT · PVP · VTO · VIP (cước) · ▼ nếu mở lại đột ngột</p>
+        <div class="source-note">Nguồn: <a href="https://gcaptain.com/hormuz-on-a-knife-edge-shipping-pays-the-price-as-the-iran-u-s-ceasefire-unravels/" target="_blank" rel="noopener">gCaptain</a> · <a href="https://straits.live/briefs/2026-10-05" target="_blank" rel="noopener">straits.live 05/10</a> · <a href="https://www.breakwaveadvisors.com/insights/980026wetreportkju458-ook57" target="_blank" rel="noopener">Breakwave</a> · <a href="https://gcaptain.com/as-attacks-mount-shipping-faces-an-uncomfortable-question-are-safety-rules-fit-for-war/" target="_blank" rel="noopener">gCaptain 26/10</a> · <a href="https://gcaptain.com/adnoc-vessel-damaged-in-gulf-attack-as-ukmto-reports-fresh-tanker-strike-near-hormuz/" target="_blank" rel="noopener">gCaptain 10/11</a> · <a href="https://engine.online/news/middle-east-war-strait-of-hormuz-may-end-2026-as-active-conflict-zone-858f" target="_blank" rel="noopener">ENGINE 15/12</a></div>
+      </div>
+    </div>
+    <div data-topic-key="suez" data-topic-segment="Container" data-topic-title="Biển Đỏ: hãng tàu quay lại Suez">
+      <div class="card" data-block-id="vt-t2" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>CMA CGM, Maersk, MSC, Hapag-Lloyd, COSCO đã quay lại từng phần; Gemini chuyển thêm 4 dịch vụ về Suez (16/09/2026)</li><li>Suez T9/2026 40 lượt/ngày (T9/2023: 74); 1–4/10: 47 lượt, container 16</li><li>BIMCO: tàu container qua Suez đầu 10/2026 <b>753k TEU/tuần</b> (~52% cùng kỳ 2023); 36% công suất đi Suez/Mũi Hảo Vọng chọn Suez (trước: 80%)</li><li>SCA: tải trọng container 8T +54%; 6T năm tài khóa 1.315 tàu, 449 triệu USD</li><li>1–15/12/2026: Suez thu <b>373 triệu USD</b>, gấp đôi cùng kỳ; 726 tàu qua kênh (cùng kỳ 531); Maersk dự kiến quay lại toàn bộ trong Q1/2027 (theo Cơ quan kênh Suez)</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▼ HAH (cung tàu dư khi tuyến ngắn lại) · ▼ tanker đi vòng</p>
+        <div class="source-note">Nguồn: <a href="https://gcaptain.com/container-shipping-returns-to-suez-despite-rising-red-sea-risks/" target="_blank" rel="noopener">gCaptain 16/09</a> · <a href="https://shippingtelegraph.com/shipping-reports/suez-canal-sees-1315-ships-and-449m-in-revenue-since-2026/" target="_blank" rel="noopener">Shipping Telegraph</a> · <a href="https://cyprusshippingnews.com/2026/10/16/bimco-shipping-number-of-the-week-118/" target="_blank" rel="noopener">BIMCO 16/10</a> · <a href="https://riotimesonline.com/suez-canal-revenue-doubles-as-ships-return-december-2026" target="_blank" rel="noopener">Rio Times 15/12</a></div>
+      </div>
+    </div>
+    <div data-topic-key="sanctions" data-topic-segment="Tàu dầu &amp; khí" data-topic-title="Cấm vận shadow fleet">
+      <div class="card" data-block-id="vt-t3" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>OFAC 08/10/2026: 22 tàu dầu/khí vào SDN; 25/02: 12 tàu Iran</li><li>EU gói 21 (23/07): +41 tàu, tổng &gt;670; price cap 44,10 USD</li><li>Mỹ tấn công 5 tàu dầu Iran 08/09/2026, 3 tàu có liên hệ shadow fleet Nga</li><li>EU gói 22 (thông qua 17/12/2026): <b>+74 tàu</b>, tổng &gt;735; cấm dịch vụ hàng hải EU với mọi tàu dầu bảo hiểm tại Nga</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▲ PVT · VTO (cung tàu hợp pháp khan)</p>
+        <div class="source-note">Nguồn: <a href="https://ofac.treasury.gov/recent-actions/20261008" target="_blank" rel="noopener">OFAC</a> · <a href="https://www.skuld.com/topics/legal/sanctions/russia/eu-sanctions-21st-sanctions-package-against-russia/" target="_blank" rel="noopener">Skuld</a> · <a href="https://euromaidanpress.com/2026/09/10/3-of-5-iranian-tankers-hit-by-us-had-links-to-russias-shadow-fleet/" target="_blank" rel="noopener">Euromaidan Press</a> · <a href="https://finance.ec.europa.eu/news/eu-adopts-22nd-package-sanctions-against-russia-2026-12-17_en" target="_blank" rel="noopener">Ủy ban châu Âu 17/12</a></div>
+      </div>
+    </div>
+    <div data-topic-key="orderbook" data-topic-segment="Container" data-topic-title="Cung tàu mới 2027">
+      <div class="card" data-block-id="vt-t4" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+        <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Orderbook 21% đội tàu: container/LNG/LPG 40%, tanker 25%, hàng rời 14%</li><li>Đội tàu container +9% năm 2027; &gt;150 VLCC đặt mới 2026</li><li>Phí cảng Mỹ với tàu Trung Quốc: USTR đã chính thức hoãn tiếp tới 23:59 ET 09/01/2027, hiệu lực từ 09/11/2026 (gCaptain 10/11/2026; đề xuất 26/10)</li><li>Tuần 50/2026: CMA CGM được cho là đặt <b>19 tàu 24.000 TEU</b> tại Yangzijiang (240–250 triệu USD/tàu); orderbook container gần 50% đội tàu hiện có</li></ul>
+        <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> ▼ HAH (giá thuê tàu 2027) · ▲ VOS · VNA (cung hàng rời chặt)</p>
+        <div class="source-note">Nguồn: <a href="https://hellenicshippingnews.com/first-half-2026-shipping-market-review-clarksea-index-up-61" target="_blank" rel="noopener">Clarksons H1/2026</a> · <a href="https://www.hklaw.com/en/insights/publications/2025/11/ustr-port-fee-suspension-what-you-need-to-know" target="_blank" rel="noopener">Holland &amp; Knight</a> · <a href="https://gcaptain.com/u-s-formalizes-two-month-extension-of-china-ship-port-fee-suspension/" target="_blank" rel="noopener">gCaptain 10/11</a> · <a href="https://www.hellenicshippingnews.com/wp-content/uploads/2026/12/Bancosta-Weekly-2026-50.pdf" target="_blank" rel="noopener">Banchero Costa tuần 50</a></div>
+      </div>
+    </div>
+    </div></details>
+  </div>
+  <div class="majorpane" data-tab="mt10" id="pane-mt10">
+    <div class="sectionhead"><div><h2>Địa chính trị &amp; tuyến</h2><p>Hai eo biển quyết định tấn-dặm của tanker và container. Số lượt tàu theo AIS từ IMF PortWatch, cập nhật tự động mỗi lượt job.</p></div></div>
+    <div class="grid two">
+      <div class="card" data-block-id="vt-40" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Hormuz và Bab el-Mandeb — bình quân tháng</div>
+        <div class="chart-sub">lượt tàu hàng/ngày · 36 tháng</div>
+        <div id="chChoke"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-choke"></table></div></details>
+      </div>
+      <div class="card" data-block-id="vt-41" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Hormuz theo ngày</div>
+        <div class="chart-sub">lượt · 120 ngày gần nhất · đường = tàu dầu</div>
+        <div id="chHormuzDaily"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-hormuz-daily"></table></div></details>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="vt-42" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+      <div class="chart-title">Suez, Mũi Hảo Vọng và chi phí đi vòng</div>
+      <div class="chart-sub">kỳ công bố gần nhất</div>
+      <div class="tablewrap"><table class="compare-table"><thead><tr><th>Chỉ tiêu</th><th>Trước khủng hoảng (9/2023)</th><th>Mới nhất</th><th>Ý nghĩa</th><th>Nguồn</th></tr></thead><tbody><tr><td>Suez (lượt/ngày, PortWatch)</td><td>74,2 (container 20,7; tanker 25,2)</td><td><b>40,4</b> T9/2026 (container 10,8; tanker 15,6); 1–4/10: 47,2</td><td>Mới bằng ~54%; container tăng nhanh nhất</td><td><a href="https://portwatch.imf.org/" target="_blank" rel="noopener">PortWatch</a></td></tr><tr><td>Mũi Hảo Vọng (lượt/ngày)</td><td>55,8</td><td><b>~92</b></td><td>Phần lớn tàu vẫn đi vòng → tấn-dặm cao</td><td>PortWatch</td></tr><tr><td>Hormuz (lượt/ngày)</td><td>102,4 (T9/2023)</td><td><b>3,6</b> T9/2026; 1–4/10: 2,5</td><td>Gần như đóng từ tháng 3/2026</td><td>PortWatch</td></tr><tr><td>Bảo hiểm chiến tranh vào Vịnh</td><td>~0,25% giá trị tàu</td><td><b>7,5–12,5%</b>/lượt (9/2026); 3–10% (7/2026)</td><td>Chi phí lớn ngang cước một chuyến</td><td><a href="https://www.breakwaveadvisors.com/insights/980026wetreportkju458-ook57" target="_blank" rel="noopener">Breakwave</a></td></tr><tr><td>SCA tải trọng container</td><td>—</td><td>8T/2026 72,1 triệu tấn (+54%)</td><td>Hãng container trở lại trước tanker</td><td><a href="https://cyprusshippingnews.com/2026/09/22/adm-rabiee-the-suez-canal-witnesses-the-first-transit-of-the-mega-container-ship-oocl-portugal-amongst-vessels-of-the-north-convoy/" target="_blank" rel="noopener">SCA qua CSN</a></td></tr><tr><td>Tàu container qua Suez (TEU/tuần, Clarksons)</td><td>1.457k (đầu 10/2023)</td><td><b>753k</b> 2 tuần đầu 10/2026</td><td>~52%; BIMCO: hiệu ứng đi vòng (+10% cầu tàu) đang giảm</td><td><a href="https://cyprusshippingnews.com/2026/10/16/bimco-shipping-number-of-the-week-118/" target="_blank" rel="noopener">BIMCO 16/10/2026</a></td></tr></tbody></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Bình quân tháng PortWatch do mình tính từ bảng ngày (API ArcGIS), không phải số PortWatch công bố sẵn; so sánh dùng tháng 9/2023. suezcanal.gov.eg không mở được, số SCA qua trang đăng lại thông cáo. AIS thiếu tàu tắt tín hiệu.</div></details>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px" data-block-id="vt-90" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+    <h3 style="margin-top:0;font-size:13.5px">Nguồn dữ liệu và khả năng tự động cập nhật</h3>
+    <div class="tablewrap"><table><thead><tr><th>Nhóm dữ liệu</th><th>Nguồn</th><th>Kỳ</th><th>Cách cập nhật</th></tr></thead><tbody><tr><td><b>BDTI, BCTI, BDI, Brent, dầu nhiên liệu</b></td><td><a href="https://www.eia.gov/dnav/pet/hist/RBRTEd.htm" target="_blank" rel="noopener">EIA</a> (Brent), <a href="https://www.shfe.com.cn/eng/Market/Futures/" target="_blank" rel="noopener">SHFE</a> (dầu nhiên liệu)</td><td>Ngày · hiển thị cuối tháng</td><td>Brent, dầu nhiên liệu: Script mỗi lượt job; BDI: CNBC (.BADI); BDTI/BCTI: <a href="https://widata.vn/" target="_blank" rel="noopener">WiData (WiMCP)</a></td></tr><tr><td><b>Hormuz, Bab el-Mandeb</b></td><td><a href="https://portwatch.imf.org/" target="_blank" rel="noopener">IMF PortWatch</a></td><td>Ngày</td><td>Script GitHub mỗi lượt job (dùng chung với Dầu khí)</td></tr><tr><td><b>Vận chuyển đường biển, chỉ số giá vận tải, XNK</b></td><td><a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">Cục Thống kê (NSO) · biểu số liệu tháng</a>, <a href="https://www.customs.gov.vn/index.jsp?pageId=4&cid=1294" target="_blank" rel="noopener">Cục Hải quan · số liệu thống kê</a></td><td>Tháng / quý</td><td>Script mỗi lượt job</td></tr><tr><td><b>P/E, P/B ngành; từng mã</b></td><td><a href="https://dstock.vndirect.com.vn/" target="_blank" rel="noopener">VNDirect</a></td><td>Phiên</td><td>Script mỗi lượt job</td></tr><tr><td><b>BIMCO, Clarksons, Suez, cấm vận, USTR, IMO</b></td><td>Thông cáo qua báo ngành, hãng luật (link tại từng thẻ)</td><td>Tháng / sự kiện</td><td>Routine tài liệu thứ Hai</td></tr><tr><td><b>Số BCTC doanh nghiệp</b></td><td>BCTC công bố</td><td>Quý / năm</td><td>Khi người dùng yêu cầu</td></tr><tr><td><b>TC 1 năm, giá tàu cũ/đóng mới, VLCC MEG</b></td><td><a href="https://widata.vn/" target="_blank" rel="noopener">Fearnleys qua WiData (bảng 362)</a></td><td>Tuần (Wi nén tháng)</td><td>Routine Wi</td></tr><tr><td><b>Cước container FBX theo tuyến</b></td><td><a href="https://www.freightos.com/enterprise/terminal/freightos-baltic-index-global-container-pricing-index/" target="_blank" rel="noopener">Freightos FBX</a></td><td>Ngày</td><td>Script mỗi lượt job (fetch_fbx.py)</td></tr></tbody></table></div>
+    <div class="source-note" id="wi-built">Giá hàng hóa: IMF Primary Commodity Prices (FRED), EIA, ICE — scripts/build_sector_public.py. Fearnleys (TC 1 năm, giá tàu): WiData; FBX: script mỗi lượt job; tỷ giá CNY: FRED.</div>
+  </div>
+  <div class="footer">Vietnam Shipping Dashboard · Dựng từ nguồn công khai có trích dẫn · Khung nghiên cứu 10/10/2026 · rà soát 11/12/2026.</div>
+</div>
+<script>
+/* ---------- tiny SVG chart engine ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs){
+  const e=document.createElementNS(NS,tag);
+  if(attrs){ for(const k in attrs){ e.setAttribute(k, attrs[k]); } }
+  return e;
+}
+function txt(tag,attrs,text){ const e=el(tag,attrs); if(text!==undefined) e.textContent=text; return e; }
+function niceMax(v){
+  if(v<=0) return 1;
+  const mag=Math.pow(10,Math.floor(Math.log10(v)));
+  const n=v/mag;
+  let step;
+  if(n<=1) step=1; else if(n<=2) step=2; else if(n<=2.5) step=2.5; else if(n<=5) step=5; else step=10;
+  return step*mag;
+}
+function fmt(v,d){
+  d = d===undefined?0:d;
+  return Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+let tipEl=null;
+function tipBox(){
+  if(!tipEl){ tipEl=document.createElement('div'); tipEl.className='chtip'; document.body.appendChild(tipEl); }
+  return tipEl;
+}
+function showTip(evt,title,rows){
+  const t=tipBox();
+  t.innerHTML='';
+  const h=document.createElement('div'); h.className='chtip-title'; h.textContent=title; t.appendChild(h);
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='chtip-row';
+    const key=document.createElement('span'); key.className='chtip-key';
+    if(r.color){ const dot=document.createElement('span'); dot.className='chtip-dot'; dot.style.background=r.color; key.appendChild(dot); }
+    const kt=document.createElement('span'); kt.textContent=r.label; key.appendChild(kt);
+    const val=document.createElement('span'); val.className='chtip-val'; val.textContent=r.value;
+    row.appendChild(key); row.appendChild(val);
+    t.appendChild(row);
+  });
+  t.style.display='block';
+  moveTip(evt);
+}
+function moveTip(evt){
+  const t=tipBox();
+  const pad=16;
+  let x=evt.clientX+pad, y=evt.clientY+pad;
+  const rect=t.getBoundingClientRect();
+  if(x+rect.width>window.innerWidth-8) x=evt.clientX-rect.width-pad;
+  if(y+rect.height>window.innerHeight-8) y=evt.clientY-rect.height-pad;
+  t.style.left=x+'px'; t.style.top=y+'px';
+}
+function hideTip(){ if(tipEl) tipEl.style.display='none'; }
+
+function baseSvg(W,H,label){
+  return el('svg',{viewBox:'0 0 '+W+' '+H, width:'100%', height:H, class:'chartsvg', role:'img', 'aria-label':label||''});
+}
+function floatRange(minV,maxV){
+  const span=(maxV-minV)||Math.abs(maxV)||1;
+  const step=niceMax(span/4);
+  const lo=Math.floor((minV-span*0.15)/step)*step;
+  const hi=Math.ceil((maxV+span*0.15)/step)*step;
+  return [minV<0?lo:Math.max(lo,0), hi]; // negative series (YoY %) keep their own floor
+}
+function yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,digits,yMin,steps=4){
+  yMin=yMin||0;
+  const yToPx=(v)=> padT + plotH*(1-(v-yMin)/(yMax-yMin));
+  for(let i=0;i<=steps;i++){
+    const v=yMin+(yMax-yMin)*i/steps;
+    const y=yToPx(v);
+    svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,class:'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'}, fmt(v,digits)));
+  }
+  return yToPx;
+}
+
+/* categorical bar / combo chart */
+function barLineChartBase(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host) return;
+  const cats=opts.categories, n=cats.length;
+  const rotate = opts.rotateLabels===false ? false : n>8;
+  const W=640, H=260;
+  const padL=50,padR=14,padT=14,padB= rotate?56:30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  let maxV=0;
+  opts.series.forEach(s=> s.values.forEach(v=>{ if(v!=null && v>maxV) maxV=v; }));
+  let yMin=0, yMax=niceMax(maxV*1.15);
+  if(opts.zeroBase===false && opts.series.every(s=>s.kind==='line')){
+    let mn=Infinity; opts.series.forEach(s=>s.values.forEach(v=>{ if(v!=null && v<mn) mn=v; }));
+    const r=floatRange(mn,maxV); yMin=r[0]; yMax=r[1];
+  }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin,opts.yGridSteps||4);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const band=plotW/n;
+  const barSeries=opts.series.filter(s=>s.kind!=='line');
+  const lineSeries=opts.series.filter(s=>s.kind==='line');
+  const barW=Math.min(24, band*0.62/(barSeries.length||1));
+  const linePts={};
+  lineSeries.forEach(s=>{ linePts[s.name]=[]; });
+
+  cats.forEach((cat,i)=>{
+    const bandX=padL+i*band;
+    const cx=bandX+band/2;
+    const rows=[];
+    barSeries.forEach((s,si)=>{
+      const v=s.values[i];
+      const gx = cx - (barSeries.length*barW)/2 + si*barW;
+      if(v!=null){
+        const y0=yToPx(0), y1=yToPx(v);
+        const r=el('rect',{x:gx+1,y:Math.min(y0,y1),width:Math.max(barW-2,2),height:Math.max(Math.abs(y0-y1),1),rx:3,ry:3,fill:s.color, opacity: s.confArr && s.confArr[i]===false ? 0.55 : 1});
+        r.appendChild(txt('title',{},cat+' — '+s.name+': '+fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+        svg.appendChild(r);
+        if(i===n-1){ svg.appendChild(txt('text',{x:gx+barW/2,y:Math.min(y0,y1)-6,'text-anchor':'middle',class:'endlabel',fill:s.color},fmt(v,opts.digits))); }
+        rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color});
+      }
+    });
+    lineSeries.forEach(s=>{
+      const v=s.values[i];
+      if(v!=null){ linePts[s.name].push([cx, yToPx(v)]); rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color}); }
+      else { linePts[s.name].push(null); }
+    });
+    const hit=el('rect',{x:bandX,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, cat, rows));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    hit.addEventListener('focus',e=>showTip({clientX:bandX+ (host.getBoundingClientRect ? host.getBoundingClientRect().left:0), clientY:80}, cat, rows));
+    hit.addEventListener('blur',hideTip);
+    svg.appendChild(hit);
+    const lx=cx, ly=padT+plotH+14;
+    const everyN = opts.maxLabels ? Math.max(1,Math.ceil(n/opts.maxLabels)) : n>24 ? Math.ceil(n/18) : 1;
+    if(i%everyN===0 || i===n-1){
+      const label=txt('text',{x:lx,y:ly,'text-anchor': rotate?'end':'middle',class:'catlabel'}, opts.tickLabels?.[i]||cat);
+      if(rotate) label.setAttribute('transform','rotate(-40 '+lx+' '+ly+')');
+      svg.appendChild(label);
+    }
+  });
+
+  const endLabelY=[];
+  lineSeries.forEach(s=>{
+    const pts=linePts[s.name].filter(p=>p);
+    if(pts.length>1){
+      let d='', pen=false;
+      linePts[s.name].forEach(p=>{if(!p){pen=false;return;}d+=(pen?' L':' M')+p[0]+','+p[1];pen=true;});
+      svg.appendChild(el('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.strokeWidth||2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    }
+    linePts[s.name].forEach((p,i)=>{
+      if(!p) return;
+      if(s.markers!==false){
+        const c=el('circle',{cx:p[0],cy:p[1],r:3.5,fill:s.color,stroke:'var(--card)','stroke-width':1.5});
+        svg.appendChild(c);
+      }
+      if(i===n-1){
+        let ly=p[1]-12;
+        while(endLabelY.some(v=>Math.abs(v-ly)<13)) ly-=14;
+        endLabelY.push(ly);
+        svg.appendChild(txt('text',{x:p[0],y:ly,'text-anchor':'middle',class:'endlabel',fill:s.color}, fmt(s.values[i],opts.digits)));
+      }
+    });
+  });
+
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* single-series line chart, evenly spaced (for monthly world price) */
+function lineChartBase(containerId, opts){
+  const labels=opts.labels, n=labels.length;
+  const W=640,H=260;
+  const padL=44,padR=14,padT=14,padB=30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxV=Math.max.apply(null, opts.values);
+  const minV=Math.min.apply(null, opts.values);
+  let yMin=0, yMax=niceMax(maxV*1.1);
+  if(opts.zeroBase===false){ const r=floatRange(minV,maxV); yMin=r[0]; yMax=r[1]; }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const step=plotW/(n-1);
+  const pts=opts.values.map((v,i)=>[padL+i*step, yToPx(v)]);
+  const areaD='M'+pts.map(p=>p[0]+','+p[1]).join(' L')+' L'+pts[pts.length-1][0]+','+(padT+plotH)+' L'+pts[0][0]+','+(padT+plotH)+' Z';
+  svg.appendChild(el('path',{d:areaD,fill:opts.color,opacity:0.1}));
+  const lineD='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  svg.appendChild(el('path',{d:lineD,fill:'none',stroke:opts.color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  labels.forEach((lab,i)=>{
+    const showTick = (i%Math.max(1,Math.ceil(n/10))===0)||i===n-1;
+    const hit=el('rect',{x:padL+i*step-step/2,y:padT,width:step,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, lab, [{label:opts.seriesName||'Giá trị',value:fmt(opts.values[i],opts.digits)+(opts.unit?(' '+opts.unit):''),color:opts.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(hit);
+    const c=el('circle',{cx:pts[i][0],cy:pts[i][1],r:2.6,fill:opts.color,stroke:'var(--card)','stroke-width':1});
+    svg.appendChild(c);
+    if(showTick){
+      svg.appendChild(txt('text',{x:pts[i][0],y:padT+plotH+14,'text-anchor':'middle',class:'catlabel'}, lab));
+    }
+    if(i===n-1){ svg.appendChild(txt('text',{x:pts[i][0],y:pts[i][1]-10,'text-anchor':'end',class:'endlabel',fill:opts.color}, fmt(opts.values[i],opts.digits))); }
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* chart-type switcher (assets/chart-types.js): native view = renderer above */
+function barLineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return barLineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.categories,tickLabels:opts.tickLabels,series:opts.series.map(s=>({name:s.name,color:s.color,kind:s.kind,values:s.values,conf:s.confArr,strokeWidth:s.strokeWidth})),unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,stackable:opts.stackable,aria:opts.ariaLabel},()=>barLineChartBase(containerId,opts));
+}
+function lineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return lineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.labels,series:[{name:opts.seriesName||'Giá trị',color:opts.color,kind:'line',values:opts.values}],unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,aria:opts.ariaLabel},()=>lineChartBase(containerId,opts));
+}
+
+/* multi-series real-date range/dot chart (VN price) */
+function rangeDotChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.dots(document.getElementById(containerId),opts))return;
+  const W=640,H=260;
+  const padL=48,padR=14,padT=14,padB=28;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const domainStart=opts.domain[0].getTime(), domainEnd=opts.domain[1].getTime();
+  const xOf=(d)=> padL + plotW*( (d.getTime()-domainStart) / (domainEnd-domainStart) );
+  let maxV=0;
+  opts.series.forEach(s=> s.points.forEach(p=>{ if(p.high>maxV) maxV=p.high; }));
+  const yMax=niceMax(maxV*1.1);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  for(let y=opts.domain[0].getFullYear(); y<=opts.domain[1].getFullYear(); y++){
+    const d=new Date(y+'-01-01T00:00:00');
+    if(d<opts.domain[0]||d>opts.domain[1]) continue;
+    const x=xOf(d);
+    svg.appendChild(el('line',{x1:x,x2:x,y1:padT,y2:padT+plotH,class:'gridline'}));
+    svg.appendChild(txt('text',{x:x,y:padT+plotH+13,'text-anchor':'start',class:'catlabel'}, String(y)));
+  }
+  opts.series.forEach(s=>{
+    s.points.forEach(p=>{
+      const d=new Date(p.date+'T00:00:00');
+      const x=xOf(d);
+      const yLow=yToPx(p.low), yHigh=yToPx(p.high), yMid=yToPx(p.mid);
+      if(p.high>p.low){ svg.appendChild(el('line',{x1:x,x2:x,y1:yHigh,y2:yLow,stroke:s.color,'stroke-width':2,opacity:0.55})); }
+      const c=el('circle',{cx:x,cy:yMid,r: p.conf===false?4:4.5, fill: p.conf===false? 'var(--card)':s.color, stroke:s.color,'stroke-width':2});
+      const hit=el('circle',{cx:x,cy:yMid,r:13,fill:'transparent',class:'hitband',tabindex:'0'});
+      const label=p.label+(p.conf===false?' (độ tin cậy thấp)':'');
+      hit.addEventListener('pointerenter',e=>showTip(e, p.date.split('-').reverse().join('/'), [{label:label,value:fmt(p.low)+'–'+fmt(p.high)+' đ/kg',color:s.color}]));
+      hit.addEventListener('pointermove',moveTip);
+      hit.addEventListener('pointerleave',hideTip);
+      svg.appendChild(hit);
+      svg.appendChild(c);
+    });
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* horizontal compare bars — single snapshot, N entities */
+function hbarCompare(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.hbar(document.getElementById(containerId),opts))return;
+  const items=opts.items, n=items.length;
+  const W=640, padT=8, padB=8, rowH=Math.max(38,(260-padT-padB)/n); /* same total height as the other charts */
+  const H=padT+padB+rowH*n;
+  const padL=8, padR=64, labelW=opts.labelW||112;
+  const plotW=W-padL-padR-labelW;
+  const maxV=niceMax(Math.max.apply(null, items.map(it=>it.value))*1.15);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  items.forEach((it,i)=>{
+    const y=padT+i*rowH;
+    const barH=Math.min(rowH-16,30), barY=y+(rowH-barH)/2;
+    const bw=plotW*(it.value/maxV);
+    svg.appendChild(txt('text',{x:padL+labelW-8,y:y+rowH/2+4,'text-anchor':'end',class:'catlabel',style:'font-weight:700'}, it.label));
+    const r=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,rx:4,ry:4,fill:it.color});
+    r.appendChild(txt('title',{},it.label+': '+fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    const hit=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, it.label, [{label:opts.unit||'Giá trị', value:fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):''), color:it.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(r);
+    svg.appendChild(txt('text',{x:padL+labelW+bw+8,y:y+rowH/2+4,class:'endlabel',fill:'var(--ink2)'}, fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    svg.appendChild(hit);
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function balanceBarChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.balance(document.getElementById(containerId),opts))return;
+  const labels=opts.labels, values=opts.values, every=opts.labelEvery||1, digits=opts.digits??1;
+  const W=640,H=260,padL=52,padR=20,padT=16,padB=38;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxAbs=Math.max(opts.minScale||1, Math.max.apply(null, values.map(v=>Math.abs(v))))*1.2;
+  const zeroY=padT+plotH/2;
+  const svg=baseSvg(W,H,opts.ariaLabel||containerId);
+  [-1,0,1].forEach(t=>{
+    const y=zeroY-(plotH/2)*t;
+    svg.appendChild(el('line',{x1:padL,y1:y,x2:W-padR,y2:y,class:t===0?'axisline':'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'},fmt(t*maxAbs,digits)));
+  });
+  const band=plotW/labels.length, barW=Math.max(1,Math.min(46, band*(every>1?0.8:0.55)));
+  values.forEach((v,i)=>{
+    const x=padL+i*band+(band-barW)/2;
+    const yVal=zeroY-(plotH/2)*(v/maxAbs);
+    const y=Math.min(zeroY,yVal);
+    const h=Math.max(1,Math.abs(zeroY-yVal));
+    const color=v>=0?(opts.colors?.[0]||S3):(opts.colors?.[1]||S2);
+    svg.appendChild(el('rect',{x:x,y:y,width:barW,height:h,rx:every>1?0:4,ry:every>1?0:4,fill:color,opacity:.9}));
+    const hit=el('rect',{x:padL+i*band,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:every>1?'-1':'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, labels[i], [{label:opts.name||'Cung - cầu', value:fmt(v,digits)+' '+(opts.unit||''), color:color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    if(every===1) svg.appendChild(txt('text',{x:x+barW/2,y:v>=0?y-5:y+h+12,'text-anchor':'middle',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));
+    if((i%every===0&&labels.length-1-i>=every/2)||i===labels.length-1) svg.appendChild(txt('text',{x:x+barW/2,y:H-14,'text-anchor':'middle',class:'catlabel'},labels[i]));
+    svg.appendChild(hit);
+  });
+  if(every>1){const i=values.length-1,v=values[i],x=padL+i*band+band/2,yVal=zeroY-(plotH/2)*(v/maxAbs);svg.appendChild(txt('text',{x:x-4,y:v>=0?yVal-6:yVal+14,'text-anchor':'end',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));}
+  svg.appendChild(txt('text',{x:padL,y:H-4,class:'axislabel'},opts.unit||''));
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function sparkline(id, values, color){
+  const host=document.getElementById(id);
+  if(!host) return;
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.spark(host,values,color))return;
+  const W=100,H=26,pad=3;
+  const maxV=Math.max.apply(null, values), minV=Math.min.apply(null, values);
+  const range=(maxV-minV)||1;
+  const step=(W-pad*2)/(values.length-1);
+  const pts=values.map((v,i)=>[pad+i*step, H-pad-(H-pad*2)*((v-minV)/range)]);
+  const d='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  host.appendChild(el('path',{d:d,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0.55}));
+  const last=pts[pts.length-1];
+  host.appendChild(el('circle',{cx:last[0],cy:last[1],r:2.4,fill:color}));
+}
+
+function fillTable(id, headers, rows){
+  const t=document.getElementById(id);
+  if(!t) return;
+  const thead=el('thead' ); // not svg NS, use html
+  t.innerHTML='';
+  const theadHtml=document.createElement('thead');
+  const trh=document.createElement('tr');
+  headers.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; trh.appendChild(th); });
+  theadHtml.appendChild(trh); t.appendChild(theadHtml);
+  const tbody=document.createElement('tbody');
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    r.forEach(c=>{ const td=document.createElement('td'); td.textContent=c; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+}
+
+function showMajorTab(key, btn){
+  document.querySelectorAll(".majorpane").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".majortabbtn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll('.majorpane[data-tab="'+key+'"]').forEach(x=>x.classList.add("active"));
+  const activeBtn = btn || Array.from(document.querySelectorAll(".majortabbtn")).find(x => (x.getAttribute("onclick") || "").indexOf("'"+key+"'") >= 0);
+  if(activeBtn) activeBtn.classList.add("active");
+  if(location.hash !== "#"+key) history.replaceState(null, "", "#"+key);
+}
+const initialTab = (location.hash || "").replace("#", "");
+if(document.querySelector('.majorpane[data-tab="'+initialTab+'"]')) showMajorTab(initialTab);
+window.addEventListener("hashchange", () => {
+  const nextTab = (location.hash || "").replace("#", "");
+  if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
+});
+</script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
+<script>window.SECTOR_CYCLE_KEY='ship';window.SECTOR_CYCLE_TAB='mt15';</script>
+</body>
+</html>

@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt2, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Dệt may Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/sector-boot.js?v=e24b91b2110c"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/chart-types.js?v=97e32985ca2f"></script>
+<script src="app/value-chain.js?v=a597c7c73610" defer></script>
+<script src="app/data-math.js?v=ed6356aac3af" defer></script>
+<script src="../data/textile-public-data.js?v=d7ddcfe55308" defer></script>
+<script src="app/sector-visuals.js?v=b6d8862318b6" defer></script>
+<script src="../data/cycle/textile.js?v=5cfe139bd53f" defer></script>
+<script src="app/textile-dashboard.js?v=e46b1809c7a3" defer></script>
+<script src="../data/textile-fdi-export.js?v=6aaad8547d20" defer></script>
+<script src="app/textile-fdi.js?v=aa3c1cc729ca" defer></script>
+<script src="../data/textile-export.js?v=4da04b1831e9" defer></script>
+<script src="app/textile-export.js?v=2501a0d24229" defer></script>
+<script src="app/textile-picture-calc.js?v=4fa92f5815eb" defer></script>
+<script src="app/textile-picture.js?v=e45887cfa241" defer></script>
+<script src="../data/textile-inputs.js?v=09e3bcb76117" defer></script>
+<script src="app/textile-inputs-calc.js?v=06941c1c762e" defer></script>
+<script src="app/textile-inputs.js?v=c3888893c8d0" defer></script>
+<script src="../data/textile-overview.js?v=12f504999c6f" defer></script>
+<script src="app/textile-overview.js?v=3fdfdbda6077" defer></script>
+<script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
+<script src="app/share-image.js?v=7a5c6618ccbd" defer></script>
+<script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
+<script src="app/dashboard-ui.js?v=08a5cb16b308" defer></script>
+<script src="app/sector-smart.js?v=a3ea2a3e8148" defer></script>
+<script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
+<script src="app/research-sources.js?v=2e0a8424c403" defer></script>
+<script src="app/research-editorial.js?v=aad10008bd65" defer></script>
+<script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
+<script src="app/table-fold.js?v=ef1324e22786" defer></script>
+<script src="app/motion.js?v=fdb0c76dabb8" defer></script>
+<script src="app/stock-dom.js?v=8e2aed9c870e" defer></script>
+<script src="app/layout-balance.js?v=1266e321a8da" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="app/source-gap.js?v=f5423408804a" defer></script>
+<script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
+<script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
+<script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<script src="../data/textile-manual.js?v=a4fb1e29cfdf" defer></script>
+<script src="app/textile-listed-data.js?v=3f852897633b" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="app/sector-companies.js?v=147d8d41e151" defer data-label="dệt may"></script>
+<script src="../data/consensus-textile.js?v=dc512c007840" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/valuation-history-chart.js?v=7a82fdf1a53d" defer></script>
+<script src="../data/textile-policy.js?v=2042f3272eac" defer></script>
+<script src="app/textile-policy.js?v=b050261c33ea" defer></script>
+<link rel="stylesheet" href="app/textile-policy.css?v=a42e5cbddbb6">
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<script src="app/textile-frame.js?v=6e7375a265ef" defer></script>
+<script src="app/textile-news.js?v=e315f77eecee" defer></script>
+<script src="app/legal-config.js?v=2f617a33336c" defer></script>
+<script src="app/sector-legal.js?v=37028112dd61" defer></script>
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<style>.pvtm-cal td:first-child{white-space:nowrap}.pvtm-cal .est{color:var(--muted,#6b7686)}</style>
+<style>
+  /* 02/12/2026 (người dùng): bỏ bảng So sánh theo mô hình kinh doanh và bảng số vận hành; ẩn, không xóa (trước nằm trong sector-nav.js/oil-nav.js) */
+  .pv-tcard { display: none !important; }
+  /* Nút tab con có thuộc tính hidden không được CSS bố cục gọn hiện lại */
+  html.fs-compact body .pp-nav .tabbtn[hidden], html.fs-compact body .ov-nav .tabbtn[hidden] { display: none !important; }
+</style>
+<link rel="stylesheet" href="app/textile-news.css?v=1361ed7a240a">
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<link rel="stylesheet" href="app/textile-export.css?v=e2f2ed479ee1">
+<link rel="stylesheet" href="app/textile-inputs.css?v=36af106ff9ad">
+<link rel="stylesheet" href="app/textile-overview.css?v=042b7f5e850f">
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/textile.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="textile" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=387221fa76ea" defer></script>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<script src="app/textile-listed.js?v=3295a7fc04f6" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<script src="app/sector-present-config.js?v=62ea46c562f9" defer></script>
+<script src="app/sector-present.js?v=ee864336eb21" defer></script>
+<script src="app/textile-present-nav.js?v=eae52bb5dacb" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<link rel="stylesheet" href="app/sector-present.css?v=3f5724d7b2ed">
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<body data-sector="textile">
+<nav data-site-navigation="textile"><a data-site-route="home" href="../">Trang tổng</a><a data-site-route="oil" href="../Dau-khi/">Dầu khí</a><a data-site-route="sugar" href="../Sugar/">Đường</a><a data-site-route="bank" href="../Bank/">Ngân hàng</a><a data-site-route="power" href="../Dien/">Điện</a><a data-site-route="realestate" href="../Bat-dong-san/">Bất động sản</a><a data-site-route="textile" href="./" aria-current="page">Dệt may</a><a data-site-route="port" href="../Cang-bien/">Cảng &amp; kho bãi</a><a data-site-route="seafood" href="../Thuy-san/">Thủy sản</a></nav>
+<div class="fiscbar"><span>Dashboard ngành · Dệt may Việt Nam · khung nghiên cứu gốc 08/10/2026 · rà soát 09/11/2026</span></div>
+
+<nav class="majortabs">
+  <button class="majortabbtn active" onclick="showMajorTab('mt1',this)">1. Tổng quan ngành</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt2',this)">2. Cung – Cầu</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt3',this)">3. Giá – Chi phí – Margin</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt4',this)">4. Policy / Trade / Tax</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt6',this)">6. Key players</button>
+  <button class="majortabbtn" onclick="showMajorTab('mt7',this)">7. Chủ đề nóng</button>
+</nav>
+
+<div class="container">
+  <section class="hero">
+    <h1>Bức tranh ngành dệt may <em>Việt Nam</em></h1>
+    <p>Sợi đi theo giá bông – xơ và cầu Trung Quốc; may đi theo đơn hàng nhãn hàng Mỹ, EU và thuế quan. Đọc theo từng khâu, không gom thành một con số chung.</p>
+    <div class="tagrow">
+      <span class="tag">Bản nghiên cứu: 08/10/2026 · rà 09/11/2026</span>
+      <span class="tag">Xuất nhập khẩu: <a href="https://www.customs.gov.vn/" target="_blank" rel="noopener">Hải quan</a></span>
+      <span class="tag">Thuế quan: <a href="https://www.morganlewis.com/pubs/2026/07/us-administration-rebuilds-global-tariff-program-under-section-301" target="_blank" rel="noopener">Mục 301 · Morgan Lewis</a></span>
+    </div>
+    <div class="insight" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot"><b>Đọc nhanh:</b> câu tóm tắt được viết lại từ số mới nhất khi trang nạp.</div>
+  </section>
+  <div class="majorpane active" data-tab="mt1" id="pane-mt1">
+    <div class="sectionhead"><div><h2>1. Tổng quan ngành dệt may</h2><p>Gia công xuất khẩu là chính: đơn hàng do nhãn hàng Mỹ, EU, Nhật quyết định; biên lợi nhuận do thuế quan, giá bông – xơ và lương quyết định. Sợi và may chạy theo hai lực khác nhau.</p></div></div>
+    <div class="grid two">
+    <section class="ov-merge tov-sec" id="tov-01"><header class="ov-merge-h"><span class="ov-merge-n">0.1</span><div><h3>Chuỗi giá trị ngành dệt may</h3></div></header>
+      <div class="ov-merge-b"><div class="card" data-block-id="dm-44" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <div class="chart-title">Chuỗi giá trị ngành dệt may</div>
+        <div id="tovChain" class="cl-wide-src"></div>
+      </div></div></section>
+    <section class="ov-merge tov-sec" id="tov-sel"><header class="ov-merge-h"><span class="ov-merge-n">0.2</span><div><h3>Chuỗi giá trị theo phân khúc</h3></div></header>
+      <div class="ov-merge-b"></div></section>
+    <section class="ov-merge tov-sec" id="tov-02"><header class="ov-merge-h"><span class="ov-merge-n">0.3</span><div><h3>Cấu trúc xuất nhập khẩu</h3></div></header>
+      <div class="ov-merge-b"><div class="card" data-block-id="dm-45" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Cấu trúc xuất nhập khẩu</div>
+        <div id="tovTrade" class="cl-wide-src"></div>
+      </div></div></section>
+    <section class="ov-merge tov-sec" id="tov-03"><header class="ov-merge-h"><span class="ov-merge-n">0.4</span><div><h3>Vị trí doanh nghiệp niêm yết trong chuỗi giá trị</h3></div></header>
+      <div class="ov-merge-b"><div class="card" data-block-id="dm-46" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Vị trí doanh nghiệp niêm yết trong chuỗi giá trị</div>
+        <div id="tovExposure" class="cl-wide-src"></div>
+      </div></div></section>
+    <section class="ov-merge tov-sec" id="tov-04"><header class="ov-merge-h"><div><h3>Các mô hình kinh doanh trong ngành may mặc</h3></div></header>
+      <div class="ov-merge-b"><div class="card" data-block-id="dm-47" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <div class="chart-title">Các mô hình kinh doanh trong ngành may mặc</div>
+        <div id="tovModels" class="cl-wide-src"></div>
+      </div></div></section>
+      <div class="card" data-block-id="dm-02" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
+        <h3 style="margin-top:0;font-size:13.5px">Vị trí trong chu kỳ</h3>
+        <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Xuất khẩu tăng thấp, phân hóa.</mark> <span id="dm02-live">Chuỗi Hải quan nhóm “Hàng dệt, may” (cùng số với chart xuất khẩu): đang nạp.</span> 11T/2026 theo VITAS <b>43,61 tỷ USD (+4,3%)</b>, cả năm ước khoảng 48 tỷ USD; VITIC (Bộ Công Thương, từ số Cục Thống kê) ước 44,54 tỷ USD (+4,17%), trong đó may mặc chỉ <b>+2,62%</b>. Phạm vi số VITAS, VITIC chưa đối chiếu được với nhóm “Hàng dệt, may” của chart (9T chart: 30,26 tỷ USD, +1,7%), nên không so trực tiếp với nền 39,6 tỷ USD (2025, chuỗi chart).</p>
+        <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Thuế Mỹ: bất lợi tương đối.</mark> Từ 24/07/2026 hàng Việt Nam chịu <b>12,5%</b> theo Mục 301, cao hơn mức <b>10%</b> của Bangladesh, Campuchia, Indonesia, Ấn Độ; ba nước đầu còn được hạn ngạch miễn thuế nếu dùng bông, vải Mỹ. Ngày 25/11/2026 USTR đề xuất thêm tối đa <b>35%</b> (Mục 301 dư thừa công suất; 20% nếu ký hiệp định đối ứng), quyết định muộn nhất 11/03/2027. Ngày 14/12/2026 hai nước ký Tuyên bố chung kết thúc đàm phán Hiệp định ART; văn bản chưa nêu mức thuế, Chủ tịch Vinatex dự báo dệt may khoảng <b>20%</b>.</p>
+        <p style="font-size:12.5px;line-height:1.65;margin-bottom:0"><mark class="key-phrase">Chi phí tăng.</mark> Lương tối thiểu vùng <b>+7,2%</b> từ 01/01/2026<span id="dm02-cost"></span>; từ 01/01/2027 vùng I lên <b>5,70 triệu đồng</b> (+390.000 đồng, NĐ 399/2026/NĐ-CP). Nhãn hàng: Inditex (<b>+13,4%</b> so với doanh thu +8,4%), Fast Retailing (+20,8% so với +16,6%) tồn kho tăng nhanh hơn doanh thu; Nike quý II FY27 doanh thu <b>−11%</b>, tồn kho −3%; Gap tồn kho −6%. Mỹ nhập may mặc 10T/2026 −4,59%, từ Việt Nam <b>+0,62%</b> (thị phần khoảng 22,4%).</p>
+        <div class="source-note">Phân tích AI ngày 18/12/2026, số chuỗi Hải quan và chi phí tự cập nhật theo dữ liệu · Nguồn: <a href="https://www.vietnam.vn/xuat-khau-det-may-2027-va-tac-dong-tu-ket-thuc-dam-phan-hiep-dinh-art" target="_blank" rel="noopener">Báo Đầu tư 16/12/2026 (VITAS 11T)</a> · <a href="https://vinanet.vn/thuong-mai-cha/nganh-det-may-giu-nhip-tang-truong-417-trong-11-thang-nam-2026-818930.html" target="_blank" rel="noopener">Vinanet 06/12/2026 (VITIC 11T)</a> · <a href="https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-an-agreement-between-the-united-states-of-america-and-the-socialist-republic-of-viet-nam-on-reciprocal-fair-and-balanced-trade/" target="_blank" rel="noopener">Nhà Trắng 14/12/2026 (Tuyên bố chung ART)</a> · <a href="https://nguoiquansat.vn/viet-nam-ket-thuc-dam-phan-thuong-mai-voi-hoa-ky-chu-tich-vinatex-du-bao-mat-hang-det-may-chi-chiu-thue-20-333871.html" target="_blank" rel="noopener">Người Quan Sát 17/12/2026 (Vinatex)</a> · <a href="https://www.tbsnews.net/economy/rmg/bangladesh-gains-us-apparel-market-share-imports-china-india-decline-1628521" target="_blank" rel="noopener">TBS 09/12/2026 (OTEXA 10T)</a> · <a href="https://about.nike.com/newsroom/releases/nike-inc-reports-fiscal-2027-second-quarter-results" target="_blank" rel="noopener">Nike Q2 FY27</a> · <a href="https://www.inditex.com/itxcomweb/api/media/dc5a36e7-f7c3-49df-bde8-251c98e0ab74/INDITEX9M2026Results.pdf" target="_blank" rel="noopener">Inditex 9M2026 Results 02/12/2026 (bảng cân đối hợp nhất, tr.6)</a> · <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1008/2026100800271.pdf" target="_blank" rel="noopener">Fast Retailing FY2026 (HKEX)</a> · <a href="https://tapchikinhtetaichinh.vn/nganh-det-may-tang-truong-phan-hoa-ap-luc-bien-loi-nhuan-gia-tang-166977.html" target="_blank" rel="noopener">Tạp chí Kinh tế Tài chính 14/9/2026</a> · <a href="https://vnbusiness.vn/thue-quan-my-bien-dong-co-hoi-hoan-thue-va-bai-toan-15-voi-det-may-viet-nam.html" target="_blank" rel="noopener">VnBusiness – Thuế quan Mỹ biến động</a> · <a href="https://www.morganlewis.com/pubs/2026/07/us-administration-rebuilds-global-tariff-program-under-section-301" target="_blank" rel="noopener">Morgan Lewis – Section 301 global tariff program</a> · <a href="https://baophapluat.vn/chinh-phu-quyet-dinh-tang-luong-toi-thieu-vung-tu-1-1-2026.html" target="_blank" rel="noopener">Báo Pháp luật – Tăng lương tối thiểu vùng từ 1/1/2026</a></div>
+      </div>
+    </div>
+    <div class="card sector-valuation" style="margin-top:14px" data-block-id="dm-13" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">P/E hai phân ngành dệt may — theo phiên</div>
+        <div class="chart-sub">lần · P/E trailing VNDirect · rổ May: TCM, TNG, MSH, GIL (có GIL; khác rổ 7 mã ở tab Chu kỳ ngành) · mỗi 5 phiên · P/B ở bảng</div>
+        <div id="chSectorVal"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-sector-val"></table></div></details>
+      </div>
+    <div class="card" style="margin-top:14px" data-block-id="dm-03" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Doanh nghiệp theo dõi và biến quyết định của từng nhóm</h3>
+      <div class="tablewrap"><table><thead><tr><th>Nhóm</th><th>Mã</th><th>Doanh thu đến từ</th><th>Biến quyết định</th><th>Đọc ở tab</th></tr></thead><tbody><tr><td><b>May xuất khẩu</b></td><td>TCM · TNG · MSH · GIL</td><td>Gia công (CMT) và FOB cho nhãn hàng Mỹ, EU, Nhật, Hàn</td><td>Đơn hàng nhãn hàng · thuế Mỹ · lương · tỷ giá</td><td>XK &amp; thuế quan · Đơn hàng &amp; nhãn hàng</td></tr><tr><td><b>Sợi</b></td><td>STK (sợi filament polyester) · ADS (sợi cotton, cotton pha)</td><td>Bán sợi cho nhà dệt trong nước và xuất khẩu</td><td>Giá xơ PSF, PTA/MEG, bông · chênh giá sợi – bông · phòng vệ thương mại</td><td>Giá – Chi phí – Margin</td></tr><tr><td><b>Tập đoàn</b></td><td>VGT (Vinatex)</td><td>Công ty con, liên kết từ sợi đến may</td><td>Cả hai chuỗi; lợi nhuận phần lớn từ liên kết</td><td>Cung – Cầu</td></tr></tbody></table></div>
+      <div class="source-note">VGT không có bảng tài chính trên nguồn công khai dùng cho bảng so sánh (stockanalysis không có trang UPCOM của VGT). P/E, P/B, vốn hóa cập nhật mỗi phiên (VNDirect); số BCTC chỉ cập nhật khi người dùng yêu cầu.</div>
+    </div>
+  </div>
+  <div class="majorpane" data-tab="mt2" id="pane-mt2">
+  <section class="section">
+    <div class="sectionhead"><div><h2>2. Cung – Cầu</h2><p>Dệt nhuộm – May: xuất khẩu theo tháng, theo thị trường, sản lượng và nguyên liệu nhập. Sợi: xuất khẩu xơ sợi và sản lượng vải.</p></div></div>
+    <h3 class="subhead">Dệt nhuộm – May</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="dm-04" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất khẩu hàng dệt, may — theo tháng</div>
+        <div class="chart-sub">triệu USD · số hải quan</div>
+        <div id="chExport"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-export"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dm-41" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Cơ cấu xuất khẩu hàng dệt may theo loại hình doanh nghiệp</div>
+        <div class="chart-sub">Việt Nam | 2015–2025</div>
+        <div id="txFdi" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-42" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Kim ngạch xuất khẩu hàng dệt, may</div>
+        <div class="chart-sub">Việt Nam · tháng, quý, năm, lũy kế · tỷ USD</div>
+        <div id="txAnnual" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-43" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Cơ cấu thị trường xuất khẩu hàng dệt may</div>
+        <div class="chart-sub">Việt Nam | 2015–2025</div>
+        <div id="txMarkets" class="cl-wide-src"></div>
+      </div>
+      <!-- 08/12/2026: chart gộp, dẫn xuất (app/textile-picture.js). Nguồn thêm: lượng bông, xơ sợi trong biểu 2N/2X Hải quan (fetch_customs.py); EU nhập may mặc Eurostat Comext (fetch_eurostat_apparel.py). -->
+      <div class="card" data-block-id="dm-53" data-update-kind="derived" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Mùa vụ xuất khẩu hàng dệt, may</div>
+        <div class="chart-sub">Việt Nam · tháng trong năm · tỷ USD</div>
+        <div id="txSeason" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-54" data-update-kind="derived" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Đóng góp của khối FDI và khối trong nước vào tăng trưởng xuất khẩu</div>
+        <div class="chart-sub">Việt Nam · năm · điểm % so với năm trước</div>
+        <div id="txFdiContrib" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-55" data-update-kind="derived" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất khẩu hàng dệt, may theo thị trường</div>
+        <div class="chart-sub">Việt Nam · kim ngạch, tỷ trọng, tăng trưởng, đóng góp</div>
+        <div id="txMkt" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-58" data-update-kind="derived" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">EU nhập khẩu may mặc từ ngoài EU</div>
+        <div class="chart-sub">EU27 · HS 61 + 62 · triệu EUR · nghìn tấn · EUR/kg</div>
+        <div id="txEuDemand" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-59" data-update-kind="derived" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Việt Nam trong nhập khẩu may mặc của EU</div>
+        <div class="chart-sub">EU27 · thị phần, đơn giá, phân rã nhu cầu – thị phần</div>
+        <div id="txEuShare" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-05" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất khẩu dệt may theo thị trường — theo tháng</div>
+        <div class="chart-sub">triệu USD · Mỹ, Nhật Bản, Hàn Quốc, Trung Quốc và phần còn lại</div>
+        <div id="chExportMkt"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-export-mkt"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dm-06" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng quần áo và IIP sản xuất trang phục</div>
+        <div class="chart-sub">triệu cái · IIP so cùng kỳ (%)</div>
+        <div id="chGarment"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-garment"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dm-07" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá trị nhập khẩu nguyên liệu dệt may</div>
+        <div class="chart-sub">triệu USD · tháng</div>
+        <div id="chImport"></div>
+      </div>
+      <div class="card" data-block-id="dm-48" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tăng trưởng nhập khẩu nguyên liệu dệt may</div>
+        <div class="chart-sub">% so với cùng kỳ · tháng</div>
+        <div id="chImpYoy"></div>
+      </div>
+      <div class="card" data-block-id="dm-49" data-update-kind="document" data-cadence="event" data-refresh-status="snapshot">
+        <div class="chart-title">Lương tối thiểu theo vùng</div>
+        <div class="chart-sub">triệu đồng/tháng · theo ngày hiệu lực</div>
+        <div id="chMinWage"></div>
+      </div>
+      <div class="card" data-block-id="dm-50" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Thu nhập bình quân người lao động</div>
+        <div class="chart-sub">triệu đồng/tháng · năm</div>
+        <div id="chIncome"></div>
+      </div>
+      <div class="card" data-block-id="dm-51" data-update-kind="document" data-cadence="event" data-refresh-status="snapshot">
+        <div class="chart-title">Biểu giá điện ngành sản xuất</div>
+        <div class="chart-sub">đồng/kWh, chưa gồm VAT · theo ngày hiệu lực</div>
+        <div id="chPower"></div>
+      </div>
+      <div class="card" data-block-id="dm-52" data-update-kind="derived" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Chỉ số chi phí đầu vào</div>
+        <div class="chart-sub">năm gốc = 100 · bình quân năm</div>
+        <div id="chCostIdx"></div>
+      </div>
+    </div>
+    <h3 class="subhead">Sợi</h3>
+    <div class="grid two">
+      <div class="card" data-block-id="dm-08" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất khẩu xơ, sợi dệt — theo tháng</div>
+        <div class="chart-sub">triệu USD</div>
+        <div id="chYarnExp"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-yarn-exp"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dm-56" data-update-kind="derived" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Nhập khẩu bông, xơ sợi: lượng và đơn giá</div>
+        <div class="chart-sub">Việt Nam · nghìn tấn · USD/kg</div>
+        <div id="txFlowIn" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-57" data-update-kind="derived" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất khẩu xơ, sợi dệt: kim ngạch, lượng và đơn giá</div>
+        <div class="chart-sub">Việt Nam · triệu USD · nghìn tấn · USD/kg</div>
+        <div id="txFlowOut" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-09" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng vải dệt và IIP ngành dệt</div>
+        <div class="chart-sub">triệu m² · IIP so cùng kỳ (%)</div>
+        <div id="chFabric"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-fabric"></table></div></details>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt3" id="pane-mt3">
+  <section id="price" class="section">
+    <div class="sectionhead"><div><h2>3. Giá – Chi phí – Margin</h2><p>Nguyên liệu (bông, xơ polyester và PTA/MEG), chênh giá sợi – bông, chi phí lao động và định giá hai phân ngành.</p></div></div>
+    <div class="grid two">
+      <div class="card" data-block-id="dm-10" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Giá bông thế giới: Cotlook A</div>
+        <div class="chart-sub">US cent/pound · bình quân tháng · IMF</div>
+        <div id="chCotton"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-cotton"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dm-11" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Giá sợi cotton và bông xơ Trung Quốc (ZCE)</div>
+        <div class="chart-sub">CNY/tấn · cuối tháng · chênh lệch giá sợi − bông, chưa trừ chi phí sản xuất</div>
+        <div id="chYarnSpread"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-yarn-spread"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dm-12" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Xơ polyester và nguyên liệu PTA, MEG</div>
+        <div class="chart-sub">CNY/tấn · cuối tháng</div>
+        <div id="chPoly"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-poly"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dm-17" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Chênh lệch giá xơ PSF và nguyên liệu PTA, MEG</div>
+        <div class="chart-sub">CNY/tấn · cuối tháng · PSF − (0,86 × PTA + 0,34 × MEG) · chênh lệch giá nguyên liệu, không phải biên lợi nhuận</div>
+        <div id="chPsfSpread"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-psf-spread"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Định mức 0,86 tấn PTA + 0,34 tấn MEG cho 1 tấn polyester là định mức ngành phổ biến, không phải số của STK. PSF là xơ ngắn; STK kéo sợi filament (POY/DTY) từ chip PET nên spread này là proxy cho giá đầu vào – đầu ra của cả chuỗi polyester Trung Quốc, chưa trừ điện, nhân công, khấu hao. Hợp đồng liên tục Trịnh Châu/Đại Liên có bước nhảy khi chuyển hợp đồng.</div></details>
+      </div>
+    </div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt4" id="pane-mt4">
+  <section id="policy" class="section">
+    <div class="sectionhead"><div><h2>4. Policy / Trade / Tax</h2><p>Ba nhóm: chi phí trong nước (lương, BHXH, thuế, môi trường), phòng vệ thương mại với sợi, yêu cầu xanh của EU. Thuế Mỹ và FTA ở tab XK &amp; thuế quan.</p></div></div>
+    <div class="card" data-block-id="dm-15" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Chính sách trong nước và yêu cầu xanh EU</h3>
+      <div class="tablewrap"><table><thead><tr><th>Văn bản</th><th>Nhóm</th><th>Hiệu lực</th><th>Ảnh hưởng</th><th>Mã chịu</th><th>Nguồn</th></tr></thead><tbody><tr><td><b>NĐ 399/2026/NĐ-CP – lương tối thiểu vùng 2027</b></td><td>Trong nước</td><td>2027-01-01</td><td>Tăng 310.000–390.000 đ/tháng (bình quân 7,8%), vùng I <b>5,70 triệu đ</b>; ký 2/11/2026, thay NĐ 293/2025 → áp lực biên CMT năm 2027</td><td>TCM · TNG · MSH · GIL · ADS · VGT</td><td><a href="https://nhandan.vn/tang-muc-luong-toi-thieu-vung-tu-ngay-112027-post999945.html" target="_blank" rel="noopener">Nhân Dân 03/11/2026 – NĐ 399/2026</a></td></tr><tr><td><b>NĐ 293/2025 – lương tối thiểu vùng</b></td><td>Trong nước</td><td>2026-01-01</td><td>+7,2% sàn lương; may là ngành thâm dụng lao động → áp lực biên CMT</td><td>TCM · TNG · MSH · GIL · ADS · VGT</td><td><a href="https://baophapluat.vn/chinh-phu-quyet-dinh-tang-luong-toi-thieu-vung-tu-1-1-2026.html" target="_blank" rel="noopener">Báo Pháp luật</a></td></tr><tr><td><b>Luật BHXH 41/2024/QH15</b></td><td>Trong nước</td><td>2025-07-01</td><td>Mở rộng đối tượng bắt buộc, phạt chậm đóng 0,03%/ngày; thời gian đóng tối thiểu hưởng hưu 15 năm</td><td>TCM · TNG · MSH · GIL · VGT</td><td><a href="https://amis.misa.vn/230823/luat-bao-hiem-xa-hoi-2024/" target="_blank" rel="noopener">MISA AMIS – 14 điểm Luật BHXH 2024</a></td></tr><tr><td><b>Luật Thuế TNDN 67/2025/QH15</b></td><td>Trong nước</td><td>2025-10-01 (áp dụng kỳ tính thuế 2025)</td><td>Thuế suất phổ thông 20%; 15%/17% cho DN doanh thu ≤3/≤50 tỷ; mở rộng chi phí được trừ (R&amp;D, môi trường)</td><td>TCM · TNG · MSH · GIL · STK · ADS · VGT</td><td><a href="https://amis.misa.vn/232301/luat-thue-thu-nhap-doanh-nghiep-2025/" target="_blank" rel="noopener">MISA AMIS – Luật TNDN 2025</a></td></tr><tr><td><b>NĐ 05/2025/NĐ-CP sửa NĐ 08/2022 (EPR, giấy phép môi trường)</b></td><td>Trong nước</td><td>2025-01-06</td><td>Hệ thống EPR liên thông thuế/hải quan; tỷ lệ tái chế bắt buộc theo phụ lục, rà soát 3 năm/lần; ảnh hưởng chủ yếu bao bì</td><td>TCM · MSH · STK</td><td><a href="https://luatvietan.vn/nghi-dinh-05-2025-nd-cp-trach-nhiem-nha-san-xuat-va-thu-tuc-cap-phep-moi-truong.html" target="_blank" rel="noopener">Luật Việt An – NĐ 05/2025</a></td></tr><tr><td><b>Hoàn thuế GTGT</b></td><td>Trong nước</td><td>H1/2025</td><td>Hoàn 74.084 tỷ đ = 42% dự toán 176.000 tỷ; DN XK phụ thuộc vốn lưu động</td><td>TNG · GIL · ADS · STK</td><td><a href="https://vcci.com.vn/tin-tuc/hoan-thue-vat-moi-dat-42-du-toan-ca-nam" target="_blank" rel="noopener">VCCI – Hoàn thuế VAT mới đạt 42% dự toán</a></td></tr><tr><td><b>Dự án dệt nhuộm tập trung</b></td><td>Trong nước</td><td>2024–2025</td><td>VD: Jinnor (HK) 9 triệu USD, ~50 triệu m² vải/năm tại KCN Rạng Đông (Nam Định), dự kiến vận hành 10/2025. Phê duyệt KCN dệt nhuộm mới 2025–26: chưa xác minh</td><td>TCM · TNG</td><td><a href="https://doanhnhan.baophapluat.vn/them-mot-ong-lon-trung-quoc-dau-tu-du-an-san-xuat-soi-va-det-nhuom-tai-nam-dinh-77494.html" target="_blank" rel="noopener">Báo Pháp luật – dự án sợi và dệt nhuộm tại Nam Định</a></td></tr><tr><td><b>EU ESPR – cấm tiêu hủy hàng may mặc tồn; DPP</b></td><td>Yêu cầu xanh EU</td><td>2026-07-19 (DN lớn)</td><td>DPP cho dệt may dự kiến thông qua 2027 (chỉ ở snippet; trang CMS trả 403) – chưa xác minh trực tiếp</td><td>TCM · MSH · TNG</td><td><a href="https://tapchikinhtetaichinh.vn/nganh-det-may-tang-truong-phan-hoa-ap-luc-bien-loi-nhuan-gia-tang-166977.html" target="_blank" rel="noopener">Tạp chí Kinh tế Tài chính 14/9/2026 (nêu lệnh cấm tiêu hủy từ 7/2026)</a></td></tr></tbody></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Thuế nhập khẩu bông, sợi và các KCN dệt nhuộm mới phê duyệt 2025–2026 chưa xác minh được nguồn. Hộ chiếu số sản phẩm (DPP) dệt may của EU: thời điểm thông qua chưa xác minh trực tiếp.</div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="dm-16" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
+      <h3 style="margin-top:0;font-size:13.5px">Phòng vệ thương mại với sợi polyester</h3>
+      <div class="tablewrap"><table><thead><tr><th>Vụ việc</th><th>Chiều</th><th>Mốc</th><th>Mức thuế · biên độ</th><th>Mã chịu</th><th>Nguồn</th></tr></thead><tbody><tr><td><b>VN chống bán phá giá sợi filament polyester nhập khẩu (AD10)</b></td><td>Việt Nam phòng vệ</td><td>2021, rà soát QĐ 2302/2023; <b>gia hạn 5 năm 16/10/2026 → 15/10/2031</b> (QĐ 2652/QĐ-BCT 13/10/2026)</td><td>Trung Quốc 17%, Ấn Độ 54,9%, Indonesia 60,6%, Malaysia 6,4% (mức trước gia hạn); mức gia hạn 3,36–54,9%, chưa có mức từng nước – bảo hộ STK</td><td>STK</td><td><a href="https://antidumping.vn/vietnam-imposes-anti-dumping-duty-on-polyester-yarn-imports-n27719.html" target="_blank" rel="noopener">antidumping.vn – VN áp thuế CBPG sợi polyester</a> · <a href="https://vietnamnews.vn/economy/1801989/viet-nam-extends-anti-dumping-duties-on-polyester-filament-yarn-for-five-years.html" target="_blank" rel="noopener">Viet Nam News 14/10/2026 – gia hạn</a></td></tr><tr><td><b>Mỹ CBPG sợi dún polyester (PTY) VN</b></td><td>Nước ngoài điều tra sợi Việt Nam</td><td>2021; <b>kết luận cuối DOC 10/2021</b></td><td>Cuối cùng: STK <b>2,58%</b>, các DN Việt Nam khác 22,36% (sơ bộ 2,67–22,82%); HS 5402.33. Lệnh áp thuế 14/12/2021; đến 18/12/2026 chưa có kỳ rà soát hành chính nào cho Việt Nam nên mức thuế giữ như lệnh gốc; rà soát cuối kỳ 5 năm khởi xướng 02/11/2026</td><td>STK</td><td><a href="https://moit.gov.vn/tin-tuc/thong-bao/hoa-ky-ban-hanh-ket-luan-cuoi-cung-trong-vu-viec-dieu-tra-chong-ban-pha-gia-doi-voi-soi-pty-cua-viet-nam.html" target="_blank" rel="noopener">Bộ Công Thương – kết luận cuối PTY</a> · <a href="https://www.federalregister.gov/documents/2021/12/14/2021-27003" target="_blank" rel="noopener">Federal Register 14/12/2021 – lệnh áp thuế</a> · <a href="https://www.federalregister.gov/documents/2026/11/02/2026-22312" target="_blank" rel="noopener">Federal Register 02/11/2026 – khởi xướng rà soát cuối kỳ</a> · <a href="https://haiphongnews.gov.vn/foreign-activities/us-gives-preliminary-conclusions-on-anti-dumping-of-local-pty-products-ct290.html" target="_blank" rel="noopener">Haiphong News – kết luận sơ bộ PTY</a> · <a href="https://www.textileexcellence.com/single-news/5271/us-imposes-anti-dumping-duty-on-pty-from-4-asean-countries" target="_blank" rel="noopener">Textile Excellence – Mỹ thu thuế CBPG PTY</a></td></tr><tr><td><b>Thổ Nhĩ Kỳ – sợi FDY polyester (HS 5402.47) VN &amp; Hàn Quốc</b></td><td>Nước ngoài điều tra sợi Việt Nam</td><td>đơn kiện 2021</td><td>XK VN sang TNK 2020 ~11 triệu USD; biên độ DTY 34,81–72,56% chỉ thấy ở snippet → chưa xác minh</td><td>STK</td><td><a href="https://baodauthau.vn/soi-polyester-viet-nam-bi-xem-xet-khoi-xuong-dieu-tra-chong-ban-pha-gia-tai-tho-nhi-ky-post107187.html" target="_blank" rel="noopener">Báo Đấu thầu – Thổ Nhĩ Kỳ xem xét CBPG sợi polyester</a></td></tr><tr><td><b>Brazil CBPG xơ staple polyester (PSF)</b></td><td>Nước ngoài điều tra sợi Việt Nam</td><td>khởi xướng 21/3/2024; <b>thuế chính thức 1/9/2025</b></td><td>Nghị quyết GECEX 778 (28/8/2025, tối đa 5 năm): Việt Nam <b>297,95 USD/tấn</b> (cáo buộc 385,25 USD/tấn, 39,3%; tạm thời 308,58), Vietnam New Century Polyester Fibre loại trừ; PSF không phải sản phẩm chính của STK (STK làm filament)</td><td>STK</td><td><a href="https://www.trenchrossi.com/en/legal-alerts/now-open-antidumping-investigation-on-brazilian-imports-of-polyester-staple-fiber-psf-from-china-india-vietnam-malaysia-and-thailand/" target="_blank" rel="noopener">Trench Rossi – Brazil PSF AD</a> · <a href="https://www.normasbrasil.com.br/norma/resolucao-778-2025_482865.html" target="_blank" rel="noopener">Nghị quyết GECEX 778/2025</a></td></tr><tr><td><b>Ấn Độ CBPG sợi đàn hồi (spandex) từ TQ &amp; VN</b></td><td>Nước ngoài điều tra sợi Việt Nam</td><td>khởi xướng 4/2025; <b>kết luận cuối 18/03/2026</b></td><td>DGTR kiến nghị thuế VN 794–1.262 USD/tấn (chưa thấy Bộ Tài chính Ấn Độ ban hành); HS 54024400/54041100</td><td>—</td><td><a href="https://antidumping.vn/india-initiates-anti-dumping-probe-into-yarn-from-vietnam-n28607.html" target="_blank" rel="noopener">antidumping.vn – India probe</a> · <a href="https://worldtradescanner.com/DGTR%20Issues%20Final%20Findings%20Recommending%20Anti-Dumping%20Duty%20on%20Elastomeric%20Filament%20Yarn.htm" target="_blank" rel="noopener">World Trade Scanner – kết luận DGTR 18/03/2026</a></td></tr></tbody></table></div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="dm-18" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"><h3 style="margin-top:0;font-size:13.5px">Lịch thuế quan, ưu đãi và chi phí: mốc sắp tới</h3>
+      <div class="tablewrap"><table class="pvtm-cal"><thead><tr><th>Mốc</th><th>Sự kiện</th><th>Đã biết / ước</th><th>Mã</th><th>Nguồn</th></tr></thead><tbody>
+      <tr><td><b>24/11/2026</b></td><td>Bangladesh rời nhóm LDC: mất ưu đãi EBA của EU nếu không gia hạn (thuế EU với may mặc Bangladesh có thể ~12%)</td><td>Đã biết (ngày); mức thuế ước</td><td>▲ TCM · TNG · MSH (khách EU)</td><td><a href="https://asiatimes.com/2026/02/why-us-bangladesh-rushed-through-a-pre-election-trade-deal/" target="_blank" rel="noopener">Asia Times</a></td></tr>
+      <tr><td><b>14/12/2026</b></td><td>Việt Nam – Mỹ ký Tuyên bố chung kết thúc đàm phán Hiệp định thương mại đối ứng (ART); hai bên làm thủ tục nội bộ để ký và đưa vào hiệu lực. Văn bản chưa nêu mức thuế; Chủ tịch Vinatex dự báo dệt may khoảng 20%</td><td>Đã biết (ngày); mức thuế chưa công bố</td><td>Cả nhóm may</td><td><a href="https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-an-agreement-between-the-united-states-of-america-and-the-socialist-republic-of-viet-nam-on-reciprocal-fair-and-balanced-trade/" target="_blank" rel="noopener">Nhà Trắng</a> · <a href="https://nguoiquansat.vn/viet-nam-ket-thuc-dam-phan-thuong-mai-voi-hoa-ky-chu-tich-vinatex-du-bao-mat-hang-det-may-chi-chiu-thue-20-333871.html" target="_blank" rel="noopener">Người Quan Sát 17/12/2026</a></td></tr>
+      <tr><td><b>01/01/2027</b></td><td>Lương tối thiểu vùng 2027: tăng 310.000–390.000 đ/tháng (bình quân 7,8%), vùng I 5,70 triệu đ</td><td>Đã ban hành (NĐ 399/2026/NĐ-CP, 2/11/2026)</td><td>▼ TNG · MSH · TCM · GIL · VGT</td><td><a href="https://nhandan.vn/tang-muc-luong-toi-thieu-vung-tu-ngay-112027-post999945.html" target="_blank" rel="noopener">Nhân Dân 03/11/2026 – NĐ 399/2026</a></td></tr>
+      <tr><td><b>25/01/2027 → 11/03/2027</b></td><td>Mục 301 dư thừa công suất: điều trần từ 25/1/2027, quyết định cuối muộn nhất 11/3/2027; đề xuất thuế bổ sung tối đa 35% với Việt Nam (20% nếu có hiệp định đối ứng)</td><td>Đề xuất, chưa hiệu lực</td><td>▼ TNG · MSH · TCM · GIL</td><td><a href="https://vnbusiness.vn/hoa-ky-de-xuat-thue-35-voi-hang-viet-nam-co-hoi-giam-con-20-van-de-ngo.html" target="_blank" rel="noopener">VnBusiness 26/11/2026</a></td></tr>
+      <tr><td><b>2027</b></td><td>EVFTA: toàn bộ dòng dệt may về 0% (lộ trình 7 năm từ 8/2020)</td><td>Theo lộ trình hiệp định</td><td>▲ TCM · MSH · TNG</td><td><a href="https://tapchicongthuong.vn/nhung-dieu-can-biet-ve-evfta--cam-ket-xoa-bo-thue-nhap-khau-cua-eu-72249.htm" target="_blank" rel="noopener">Tạp chí Công Thương</a></td></tr>
+      <tr><td><b>24/7/2030 (ước)</b></td><td>Hết hiệu lực 4 năm của thuế bổ sung Mục 301 (12,5% với Việt Nam) nếu không gia hạn</td><td>Ước từ thời hạn 4 năm</td><td>Cả nhóm may</td><td><a href="https://www.kelleydrye.com/viewpoints/blogs/trade-and-manufacturing-monitor/ustr-announces-final-tariff-rates-exclusions-and-tariff-rate-quotas" target="_blank" rel="noopener">Kelley Drye</a></td></tr>
+      <tr><td><b>15/10/2031</b></td><td>Hết hạn gia hạn CBPG sợi filament polyester (AD10); rà soát giữa kỳ có thể mở sớm hơn</td><td>Đã biết (QĐ 2652/QĐ-BCT)</td><td>▲ STK</td><td><a href="https://vietnamnews.vn/economy/1801989/viet-nam-extends-anti-dumping-duties-on-polyester-filament-yarn-for-five-years.html" target="_blank" rel="noopener">Viet Nam News</a></td></tr>
+      </tbody></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Mức thuế EU với Bangladesh sau LDC (~12%) và việc EU có gia hạn ưu đãi hay không chưa có văn bản; lương 2027 là dự thảo. Hộ chiếu số sản phẩm EU (DPP) dệt may 2027 chưa xác minh nên không đưa vào lịch.</div></details></div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt6" id="pane-mt6">
+  <section class="section">
+    <div class="sectionhead"><div><h2>6. Key players</h2><p>7 doanh nghiệp niêm yết theo ba nhóm. Bảng so sánh tài chính và định giá hằng ngày nằm ở Tổng quan; khách hàng, kế hoạch và kết quả 2026 ở tab Đơn hàng &amp; nhãn hàng.</p></div></div>
+  </section>
+  </div>
+  <div class="majorpane" data-tab="mt7" id="pane-mt7">
+    <!-- 28/11/2026: luồng tin theo bố cục trang Điện (app/textile-news.js, data/textile/news.json → data/textile-news.js qua scripts/build_textile_news.py).
+         Bảy thẻ chủ đề cũ dm-t1…dm-t7 (Thuế Mỹ & chuyển tải; Đơn hàng dịch chuyển; Phòng vệ thương mại sợi polyester; Giá bông; Thiếu lao động & lương;
+         Yêu cầu xanh EU; Bangladesh) thành "Chủ đề đang theo dõi". Thẻ gốc giữ trong details.of-rest ẩn bên dưới (không xóa, không nhân bản);
+         thuộc tính data-topic-* đổi thành data-old-topic-* để app/research-editorial.js không dựng lại thanh chủ đề cũ. -->
+    <section class="section"><div id="dm-news" aria-label="Tin ngành Dệt may"><p role="status">Đang tải tin ngành Dệt may…</p></div></section>
+    <details class="research-fold of-rest" hidden><summary>Thẻ chủ đề cũ (đã chuyển thành Chủ đề đang theo dõi)</summary>
+      <div data-old-topic-key="us_tariff" data-old-topic-segment="Dệt nhuộm – May" data-old-topic-title="Thuế Mỹ &amp; chuyển tải">
+        <div class="card" data-block-id="dm-t1" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+          <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Khung 7/2025: 20% hàng VN, 40% hàng chuyển tải</li><li>24/2/2026: thuế IEEPA dừng, thay bằng Section 122 10% (150 ngày)</li><li>24/7/2026: thêm 12,5% theo Mục 301 (lao động cưỡng bức), hiệu lực 4 năm</li><li>Mỹ ~40% XK dệt may VN; 2025 XK sang Mỹ 17,8–18,6 tỷ USD (tùy nguồn)</li><li>25/11/2026: USTR kết luận sơ bộ điều tra Mục 301 (dư thừa công suất): <b>đề xuất tới 35%</b> với hàng VN; VN–Mỹ ký tuyên bố chung kết thúc đàm phán ART; Vinatex kỳ vọng dệt may ~20% (ước tính, chưa phải văn bản)</li></ul>
+          <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> TCM · TNG · MSH · GIL · ADS · VGT</p>
+          <div class="source-note">Nguồn: <a href="https://vnbusiness.vn/viet-nam/tong-thong-trump-cong-bo-thoa-thuan-thue-20-voi-viet-nam-hang-trung-chuyen-chiu-40-1107896.html" target="_blank" rel="noopener">VnBusiness 3/7/2025</a> · <a href="https://vnbusiness.vn/thue-quan-my-bien-dong-co-hoi-hoan-thue-va-bai-toan-15-voi-det-may-viet-nam.html" target="_blank" rel="noopener">VnBusiness – hoàn thuế &amp; 15%</a> · <a href="https://trungtamwto.vn/chuyen-de/33074-hoa-ky-chinh-thuc-ap-thue-bo-sung-len-60-nen-kinh-te-theo-dieu-tra-301-hang-viet-nam-chiu-thue-bo-sung-125" target="_blank" rel="noopener">Trung tâm WTO – Mục 301, VN 12,5%</a> · <a href="https://trungtamwto.vn/tin-tuc/31777-dieu-chinh-chien-luoc-xuat-khau-sang-my" target="_blank" rel="noopener">Trung tâm WTO – rủi ro hàng trung chuyển</a> · <a href="https://www.tinnhanhchungkhoan.vn/xuat-khau-det-may-2027-va-tac-dong-tu-ket-thuc-dam-phan-hiep-dinh-art-post403313.html" target="_blank" rel="noopener">TNCK 16/12/2026</a></div>
+        </div>
+      </div>
+      <div data-old-topic-key="china_plus_one" data-old-topic-segment="Dệt nhuộm – May" data-old-topic-title="Đơn hàng dịch chuyển / tăng trưởng phân hóa">
+        <div class="card" data-block-id="dm-t2" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+          <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>9T/2026 XK <b>35,72 tỷ USD (+3,3%)</b> (VITAS ước; 6T: 22,2 tỷ, +1,7%)</li><li>9T: xơ sợi <b>+13,08%</b> vs may mặc <b>+2,2%</b> (28,24 tỷ USD)</li><li>3/2026 XK 3,82 tỷ USD (+4,4%)</li><li>11T/2026 XK <b>43,61 tỷ USD (+4,3%)</b> (VITAS ước); cả năm ~48 tỷ USD (+~3,9%); 10T 39,84 tỷ</li></ul>
+          <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> TNG · MSH · TCM</p>
+          <div class="source-note">Nguồn: <a href="https://vcci.com.vn/news/det-may-viet-nam-xoay-xo-giu-don-hang" target="_blank" rel="noopener">VCCI 16/10/2026 – VITAS 9T</a> · <a href="https://tapchikinhtetaichinh.vn/nganh-det-may-tang-truong-phan-hoa-ap-luc-bien-loi-nhuan-gia-tang-166977.html" target="_blank" rel="noopener">Tạp chí KTTC 14/9/2026</a> · <a href="https://doanhnghiephoinhap.vn/don-hang-doi-dao-nganh-det-may-buoc-vao-cuoc-dua-nhan-luc-nam-2026-132618.html" target="_blank" rel="noopener">DN Hội nhập – cuộc đua nhân lực 2026</a> · <a href="https://nhandan.vn/xuat-khau-det-may-dat-48-ty-usd-post1006398.html" target="_blank" rel="noopener">Nhân Dân 30/11/2026</a> · <a href="https://www.tinnhanhchungkhoan.vn/xuat-khau-det-may-2027-va-tac-dong-tu-ket-thuc-dam-phan-hiep-dinh-art-post403313.html" target="_blank" rel="noopener">TNCK 16/12/2026 – 11T</a></div>
+        </div>
+      </div>
+      <div data-old-topic-key="polyester_ad" data-old-topic-segment="Sợi" data-old-topic-title="Phòng vệ thương mại sợi polyester (STK)">
+        <div class="card" data-block-id="dm-t3" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+          <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>VN áp CBPG FDY nhập: TQ 17%, Ấn 54,9%, Indo 60,6%</li><li>Mỹ PTY: kết luận cuối 2021 STK 2,58%, DN VN khác 22,36%</li><li>Brazil PSF: thuế chính thức VN 297,95 USD/tấn (GECEX 778, 2025)</li></ul>
+          <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> STK</p>
+          <div class="source-note">Nguồn: <a href="https://antidumping.vn/vietnam-imposes-anti-dumping-duty-on-polyester-yarn-imports-n27719.html" target="_blank" rel="noopener">antidumping.vn</a> · <a href="https://haiphongnews.gov.vn/foreign-activities/us-gives-preliminary-conclusions-on-anti-dumping-of-local-pty-products-ct290.html" target="_blank" rel="noopener">Haiphong News</a> · <a href="https://www.trenchrossi.com/en/legal-alerts/now-open-antidumping-investigation-on-brazilian-imports-of-polyester-staple-fiber-psf-from-china-india-vietnam-malaysia-and-thailand/" target="_blank" rel="noopener">Trench Rossi</a></div>
+        </div>
+      </div>
+      <div data-old-topic-key="cotton" data-old-topic-segment="Sợi" data-old-topic-title="Giá bông">
+        <div class="card" data-block-id="dm-t4" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+          <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>IMF global cotton price 7/2026: 88,78 US cent/lb (FRED, cập nhật 17/8/2026)</li><li>Giá giá bông/polyester duy trì cao do cung hạn chế (KAFI qua Tạp chí KTTC)</li></ul>
+          <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> TCM · ADS · TNG</p>
+          <div class="source-note">Nguồn: <a href="https://fred.stlouisfed.org/series/PCOTTINDUSDM" target="_blank" rel="noopener">FRED PCOTTINDUSDM</a> · <a href="https://tapchikinhtetaichinh.vn/nganh-det-may-tang-truong-phan-hoa-ap-luc-bien-loi-nhuan-gia-tang-166977.html" target="_blank" rel="noopener">Tạp chí KTTC 14/9/2026</a></div>
+        </div>
+      </div>
+      <div data-old-topic-key="labor" data-old-topic-segment="Dệt nhuộm – May" data-old-topic-title="Thiếu lao động &amp; lương">
+        <div class="card" data-block-id="dm-t5" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+          <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Lương TTV +7,2% từ 1/1/2026</li><li>Lương bình quân dệt may ~11,7 triệu đ/tháng (2025) vs xây dựng 14–35 triệu</li><li>VITAS: khó khăn lớn nhất là thiếu lao động, không phải đơn hàng</li></ul>
+          <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> TNG · MSH · TCM · GIL · VGT</p>
+          <div class="source-note">Nguồn: <a href="https://vietnamfinance.vn/lanh-dao-vitas-tra-luong-nhu-vincons-thi-doanh-nghiep-det-may-pha-san-d147242.html" target="_blank" rel="noopener">VietnamFinance</a> · <a href="https://baophapluat.vn/chinh-phu-quyet-dinh-tang-luong-toi-thieu-vung-tu-1-1-2026.html" target="_blank" rel="noopener">Báo Pháp luật – NĐ 293</a></div>
+        </div>
+      </div>
+      <div data-old-topic-key="eu_green" data-old-topic-segment="Dệt nhuộm – May" data-old-topic-title="Yêu cầu xanh EU">
+        <div class="card" data-block-id="dm-t6" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+          <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Cấm tiêu hủy hàng may mặc chưa bán từ 19/7/2026 (DN lớn)</li><li>Tỷ lệ tận dụng ưu đãi EVFTA 30–35%, CPTPP 20–25%</li></ul>
+          <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> TCM · MSH · TNG</p>
+          <div class="source-note">Nguồn: <a href="https://tapchikinhtetaichinh.vn/nganh-det-may-tang-truong-phan-hoa-ap-luc-bien-loi-nhuan-gia-tang-166977.html" target="_blank" rel="noopener">Tạp chí KTTC 14/9/2026</a> · <a href="https://thuehaiquan.tapchikinhtetaichinh.vn/xuat-khau-det-may-viet-nam-nam-2025-uoc-dat-46-ty-usd-103853.html" target="_blank" rel="noopener">Tạp chí Thuế Hải quan</a></div>
+        </div>
+      </div>
+      <div data-old-topic-key="bangladesh" data-old-topic-segment="Dệt nhuộm – May" data-old-topic-title="Bangladesh">
+        <div class="card" data-block-id="dm-t7" data-update-kind="document" data-cadence="weekly" data-refresh-status="snapshot">
+          <ul style="font-size:12.5px;line-height:1.65;margin:0 0 8px;padding-left:18px"><li>Thỏa thuận Mỹ–Bangladesh 9/2/2026: thuế đối ứng 20%→15%; miễn thuế theo m² vải dùng bông/xơ Mỹ</li><li>Bầu cử 12/2/2026; tốt nghiệp LDC 24/11/2026; may mặc ~85% XK</li><li>Ước mất tới 8 tỷ USD/năm XK sau LDC</li></ul>
+          <p style="font-size:12.5px;margin:0"><mark class="key-phrase">Mã chịu tác động:</mark> TCM · TNG · MSH · GIL</p>
+          <div class="source-note">Nguồn: <a href="https://asiatimes.com/2026/02/why-us-bangladesh-rushed-through-a-pre-election-trade-deal/" target="_blank" rel="noopener">Asia Times 2/2026</a> · <a href="https://apparelresources.com/business-news/trade-business-news/bangladesh-apparel-exporters-warn-prolonged-challenges-2026/" target="_blank" rel="noopener">Apparel Resources – BGMEA cảnh báo 2026</a></div>
+        </div>
+      </div>
+    </details>
+  </div>
+  <div class="majorpane" data-tab="mt10" id="pane-mt10">
+    <div class="sectionhead"><div><h2>8. Thị trường XK &amp; thuế quan</h2><p>Mỹ chiếm khoảng 45% xuất khẩu dệt may. Thuế Mỹ đã đổi ba lần từ 2025; vị thế của Việt Nam so với Bangladesh, Campuchia, Indonesia, Ấn Độ quyết định đơn hàng dịch chuyển.</p></div></div>
+    <div class="txt-trade">
+    <div class="grid two">
+      <div class="card" data-block-id="dm-20" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Thị phần nhập khẩu may mặc của Mỹ — theo năm</div>
+        <div class="chart-sub">% · OTEXA · 2026: 5, 8 và 10 tháng đầu năm</div>
+        <div id="chUsShare"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-us-share"></table></div></details>
+        <details class="dtable"><summary>10T/2026: nhập khẩu may mặc của Mỹ thay đổi theo nước (OTEXA qua TBS 09/12/2026, Textile Focus 10/12/2026)</summary><div class="tablewrap"><table id="tbl-us-h1"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dm-21" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Thuế bổ sung của Mỹ qua từng giai đoạn</div>
+        <div class="chart-sub">% · cộng thêm vào thuế MFN</div>
+        <div id="chTariffHist"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-tariff-hist"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dm-22" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất khẩu dệt may theo thị trường — theo năm</div>
+        <div class="chart-sub">triệu USD · hải quan · 8 thị trường lớn</div>
+        <div id="chMktYear"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-mkt-year"></table></div></details>
+        <details class="dtable"><summary>VITAS: xuất khẩu theo thị trường 2025 và mục tiêu 2026</summary><div class="tablewrap"><table id="tbl-vitas-mkt"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dm-23" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất khẩu dệt may sang Mỹ — lũy kế theo năm</div>
+        <div class="chart-sub">triệu USD · hải quan · năm hiện tại đến tháng gần nhất</div>
+        <div id="chUsYtd"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-us-ytd"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dm-34" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Thị phần của Việt Nam và Trung Quốc tại EU, Nhật, Hàn</div>
+        <div class="chart-sub">% nhập khẩu may mặc · EU 2026 là 5 tháng đầu năm</div>
+        <div id="chOtherShare"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-other-share"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dm-36" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Thị phần Việt Nam và Trung Quốc trong nhập khẩu HS 6204 của Mỹ — theo tháng</div>
+        <div class="chart-sub">% giá trị · HS 6204 = quần áo nữ dệt thoi · US Census qua WiData</div>
+        <div id="chUsHsShare"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-us-hs-share"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Wi bảng 312: 352579 (6204 từ Việt Nam), 352570 (6204 từ Trung Quốc), 1280043 (6204 mọi đối tác); giá trị USD, trễ ~2 tháng. Một mã HS4 không đại diện toàn bộ may mặc (OTEXA tổng hợp HS 61+62) nên mức thị phần khác bảng OTEXA theo năm; đọc hướng và mùa vụ.</div></details>
+      </div>
+      <div class="card" data-block-id="dm-37" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Mỹ nhập khẩu từ Việt Nam theo mã HS: 6204, 6110, 6203</div>
+        <div class="chart-sub">triệu USD · theo tháng · cột chồng</div>
+        <div id="chUsHsVn"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-us-hs-vn"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>6204 quần áo nữ dệt thoi; 6110 áo len, áo nỉ dệt kim; 6203 quần áo nam dệt thoi (Wi 352579, 352557, 352568). Ba mã lớn nhưng không phải toàn bộ may mặc Việt Nam vào Mỹ (thiếu 6109 áo thun, 6104, 6211…). Chưa có khối lượng nên chưa tính đơn giá.</div></details>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="dm-24" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
+      <div class="chart-title">Thuế Mỹ với hàng may mặc: Việt Nam so với đối thủ</div>
+      <div class="chart-sub">thuế bổ sung theo từng lớp, cộng thêm vào thuế MFN · hiện hành = Mục 301 từ 24/07/2026</div>
+      <div class="tablewrap"><table class="compare-table"><thead><tr><th>Nước</th><th>IEEPA<br>8/2025–2/2026</th><th>Mục 122<br>24/2–24/7/2026</th><th>Mục 301<br>từ 24/7/2026</th><th>Hạn ngạch miễn thuế dệt may</th><th>Thuế bổ sung hiện hành</th><th>Ghi chú</th><th>Nguồn</th></tr></thead><tbody><tr class="row-focus"><td><b>Việt Nam</b></td><td>20%</td><td>10%</td><td><b>12,5%</b></td><td>Không</td><td><b>12,5%</b></td><td>Thuế chuyển tải 40% hết hiệu lực cùng IEEPA</td><td><a href="https://www.kelleydrye.com/viewpoints/blogs/trade-and-manufacturing-monitor/ustr-announces-final-tariff-rates-exclusions-and-tariff-rate-quotas" target="_blank" rel="noopener">Kelley Drye – USTR final S301 rates, TRQs (eff. 24-Jul-2026)</a> · <a href="https://www.wilmerhale.com/en/insights/client-alerts/20250804-president-trump-announces-new-reciprocal-tariffs--set-to-take-effect-this-week" target="_blank" rel="noopener">WilmerHale – reciprocal rates eff. 7-Aug-2025</a> · <a href="https://www.ghy.com/trade-compliance/us-10-percent-section-122-tariff/" target="_blank" rel="noopener">GHY – Section 122 10%</a></td></tr><tr><td><b>Trung Quốc</b></td><td>20%</td><td>10%</td><td><b>12,5%</b></td><td>Không</td><td><b>≥ 12,5%</b></td><td>IEEPA = 10% đối ứng + 10% fentanyl (20% trước 10/11/2025); thuế Mục 301 cũ (List 4A 7,5%) chưa xác minh</td><td><a href="https://www.kelleydrye.com/viewpoints/blogs/trade-and-manufacturing-monitor/ustr-announces-final-tariff-rates-exclusions-and-tariff-rate-quotas" target="_blank" rel="noopener">Kelley Drye – S301 final</a> · <a href="https://www.thompsoncoburn.com/insights/58-november-4-2025-reducing-the-20-ieepa-fentanyl-tariffs-on-china-to-10-reciprocal-tariffs-on-china-remain-at-10-until-november-2026/" target="_blank" rel="noopener">Thompson Coburn – fentanyl 20%→10%, reciprocal 10%</a></td></tr><tr><td><b>Bangladesh</b></td><td>20%</td><td>10%</td><td><b>10%</b></td><td>Có</td><td><b>10%</b></td><td>MFN bình quân may mặc ~16,5% (Textalks) → tổng ~26,5%</td><td><a href="https://textalks.com/?p=85234" target="_blank" rel="noopener">Textalks 31-Aug-2026 – ~26.5% effective (16.5% MFN + 10%)</a> · <a href="https://www.kelleydrye.com/viewpoints/blogs/trade-and-manufacturing-monitor/ustr-announces-final-tariff-rates-exclusions-and-tariff-rate-quotas" target="_blank" rel="noopener">Kelley Drye – S301 final</a></td></tr><tr><td><b>Campuchia</b></td><td>19%</td><td>10%</td><td><b>10%</b></td><td>Có</td><td><b>10%</b></td><td></td><td><a href="https://www.kelleydrye.com/viewpoints/blogs/trade-and-manufacturing-monitor/ustr-announces-final-tariff-rates-exclusions-and-tariff-rate-quotas" target="_blank" rel="noopener">Kelley Drye</a> · <a href="https://www.wilmerhale.com/en/insights/client-alerts/20250804-president-trump-announces-new-reciprocal-tariffs--set-to-take-effect-this-week" target="_blank" rel="noopener">WilmerHale</a></td></tr><tr><td><b>Indonesia</b></td><td>19%</td><td>10%</td><td><b>10%</b></td><td>Có</td><td><b>10%</b></td><td></td><td><a href="https://www.kelleydrye.com/viewpoints/blogs/trade-and-manufacturing-monitor/ustr-announces-final-tariff-rates-exclusions-and-tariff-rate-quotas" target="_blank" rel="noopener">Kelley Drye</a></td></tr><tr><td><b>Ấn Độ</b></td><td>50%</td><td>10%</td><td><b>10%</b></td><td>Không</td><td><b>10%</b></td><td>IEEPA = 25% đối ứng + 25% phạt dầu Nga</td><td><a href="https://www.kelleydrye.com/viewpoints/blogs/trade-and-manufacturing-monitor/ustr-announces-final-tariff-rates-exclusions-and-tariff-rate-quotas" target="_blank" rel="noopener">Kelley Drye</a> · <a href="https://www.wilmerhale.com/en/insights/client-alerts/20250804-president-trump-announces-new-reciprocal-tariffs--set-to-take-effect-this-week" target="_blank" rel="noopener">WilmerHale</a></td></tr><tr><td><b>Mexico</b></td><td>—</td><td>10%</td><td><b>10%</b></td><td>USMCA</td><td><b>10%</b></td><td>Hàng đạt xuất xứ USMCA miễn thuế MFN và Mục 122</td><td><a href="https://www.kelleydrye.com/viewpoints/blogs/trade-and-manufacturing-monitor/ustr-announces-final-tariff-rates-exclusions-and-tariff-rate-quotas" target="_blank" rel="noopener">Kelley Drye</a> · <a href="https://www.ghy.com/trade-compliance/us-10-percent-section-122-tariff/" target="_blank" rel="noopener">GHY – S122 exemptions</a></td></tr></tbody></table></div>
+      <p style="font-size:12.5px;line-height:1.6;margin:8px 0 0"><mark class="key-phrase">Tổng thuế = MFN + thuế bổ sung.</mark> Thuế MFN theo dòng hàng như nhau cho Việt Nam, Trung Quốc, Bangladesh, Campuchia, Indonesia, Ấn Độ (không nước nào có FTA với Mỹ), nên chênh lệch giữa các nước nằm ở cột thuế bổ sung: Việt Nam cao hơn nhóm 10% <b>2,5 điểm %</b> và không có hạn ngạch miễn thuế.</p>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Mục 122: GHY và Kelley Drye ghi 10% áp dụng 24/02–24/07/2026 (tuyên bố cho phép tối đa 15%; một số báo ghi 15% nhưng không thấy bằng chứng đã áp). Mục 301 thay Mục 122 khi hết hạn, không cộng dồn. Mức IEEPA 8/2025 và phần giảm thuế fentanyl của Trung Quốc lấy từ kết quả tìm kiếm (WilmerHale, Thompson Coburn), chưa mở trang gốc. MFN bình quân theo từng nước chỉ có số của Bangladesh. Các link WilmerHale (IEEPA 8/2025), Thompson Coburn (fentanyl Trung Quốc) và Baker Botts là trang chưa mở được, lấy từ kết quả tìm kiếm; mức 12,5%/10% của Mục 301 đã đối chiếu thêm với Vinatex (đã mở, evidence dm-24).</div></details>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dm-25" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
+        <div class="chart-title">Quy tắc xuất xứ</div>
+        <div class="chart-sub">điều kiện để được hưởng thuế ưu đãi hoặc tránh thuế chuyển tải</div>
+        <div class="tablewrap"><table><thead><tr><th>Quy tắc</th><th>Nội dung</th><th>Nguồn</th></tr></thead><tbody><tr><td><b>US transshipment penalty (IEEPA era)</b></td><td>Goods found transshipped to evade duties: 40%, plus penalties under 19 USC 1592, no mitigation; struck down with IEEPA 2026-02-20</td><td><a href="https://antidumping.vn/us-tariffs-on-vietnamese-exports-analyzing-the-executive-order-of-july-2025-n29057.html" target="_blank" rel="noopener">antidumping.vn</a> · <a href="https://www.vietnam-briefing.com/news/us-supreme-court-blocks-trumps-tariffs-implications-for-vietnam-us-trade.html/" target="_blank" rel="noopener">Vietnam Briefing</a></td></tr><tr><td><b>EVFTA rule of origin</b></td><td>Fabric-forward (2-stage); cumulation with Korean fabric allowed</td><td><a href="https://tapchicongthuong.vn/nhung-dieu-can-biet-ve-evfta--cam-ket-xoa-bo-thue-nhap-khau-cua-eu-72249.htm" target="_blank" rel="noopener">Tạp chí Công Thương – EVFTA</a></td></tr><tr><td><b>CPTPP rule of origin</b></td><td>Yarn-forward</td><td><a href="https://trungtamwto.vn/chuyen-de/22400-hiep-dinh-evfta-mo-rong-canh-cua-cho-nganh-det-may" target="_blank" rel="noopener">Trung tâm WTO – EVFTA mở rộng cánh cửa dệt may</a></td></tr><tr><td><b>China share of Vietnam total imports</b></td><td>40% 7M/2025 all goods, not textile-specific; fabric-from-China share not found on an opened page</td><td><a href="https://textalks.com/vietnams-textile-and-apparel-trade-thrives-but-remains-heavily-import-dependent/" target="_blank" rel="noopener">Textalks – VN textile trade import-dependent</a></td></tr><tr><td><b>Vietnam fabric/yarn import share from China</b></td><td>—</td><td></td></tr></tbody></table></div>
+      </div>
+      <div class="card" data-block-id="dm-26" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
+        <div class="chart-title">Hiệp định thương mại tự do</div>
+        <div class="chart-sub">tình trạng ưu đãi thuế với dệt may năm 2026</div>
+        <div class="tablewrap"><table><thead><tr><th>FTA</th><th>Tình trạng 2026</th><th>Nguồn</th></tr></thead><tbody><tr><td><b>EVFTA</b></td><td>In force since 2020-08-01 (date from general knowledge, not on opened page); 77.3% of VN textile export value 0% within 5 yrs, remaining 22.7% within 7 yrs -&gt; all lines 0% by ~2027</td><td><a href="https://tapchicongthuong.vn/nhung-dieu-can-biet-ve-evfta--cam-ket-xoa-bo-thue-nhap-khau-cua-eu-72249.htm" target="_blank" rel="noopener">Tạp chí Công Thương</a> · <a href="https://trungtamwto.vn/chuyen-de/22400-hiep-dinh-evfta-mo-rong-canh-cua-cho-nganh-det-may" target="_blank" rel="noopener">Trung tâm WTO</a></td></tr><tr><td><b>CPTPP</b></td><td>Chưa kiểm (quy tắc xuất xứ từ sợi; mức thuế dệt may 2026 chưa mở được nguồn)</td><td>—</td></tr><tr><td><b>UKVFTA</b></td><td>Chưa kiểm</td><td>—</td></tr><tr><td><b>RCEP</b></td><td>Chưa kiểm</td><td>—</td></tr></tbody></table></div>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Tình trạng thuế CPTPP, UKVFTA, RCEP với dệt may năm 2026 chưa xác minh được nguồn. Ngày hiệu lực EVFTA (01/08/2020) không có trên trang đã mở.</div></details>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="majorpane" data-tab="mt11" id="pane-mt11">
+    <div class="sectionhead"><div><h2>9. Đơn hàng &amp; nhãn hàng</h2><p>Đơn hàng của nhà may Việt Nam đi sau tồn kho và doanh số của nhãn hàng 1–2 quý. Đọc bán lẻ quần áo Mỹ, tồn kho nhãn hàng lớn, rồi khách hàng và kế hoạch từng doanh nghiệp.</p></div></div>
+    <div class="grid two">
+      <div class="card" data-block-id="dm-27" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Bán lẻ quần áo, phụ kiện của Mỹ</div>
+        <div class="chart-sub">tỷ USD/tháng · so cùng kỳ (%)</div>
+        <div id="chUsRetail"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-us-retail"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dm-28" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Tồn kho và doanh thu nhãn hàng — quý gần nhất</div>
+        <div class="chart-sub">% so cùng kỳ</div>
+        <div id="chBrands"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-brands-chart"></table></div></details>
+      </div>
+    </div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card" data-block-id="dm-32" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tồn kho / doanh số cửa hàng quần áo Mỹ</div>
+        <div class="chart-sub">lần · theo tháng (FRED MRTSIR448USS) · thấp hơn = kho sạch hơn</div>
+        <div id="chUsIS"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-us-is"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dm-35" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tồn kho/doanh số Mỹ (đảo chiều, dịch 6 tháng) và XK dệt may sang Mỹ YoY</div>
+        <div class="chart-sub">% YoY · tồn kho/doanh số đảo chiều = (2,3 − tỷ lệ) × 100, vẽ tại t + 6 tháng · hệ số tương quan ở ⓘ Insight</div>
+        <div id="chLeadLag"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-lead-lag"></table></div></details>
+        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Tỷ lệ tồn kho/doanh số cửa hàng quần áo Mỹ (FRED MRTSIR448USS, điều chỉnh mùa vụ) được đảo chiều và dịch 6 tháng về sau để chồng lên XK hàng dệt, may Việt Nam sang Mỹ (Hải quan, YoY). Hệ số tương quan Pearson tính trong trình duyệt giữa XK YoY tháng t và tỷ lệ tồn kho/doanh số tháng t − k (k = 3, 6, 9), cửa sổ từ 01/2021 để bỏ nhiễu Covid; dấu âm là đúng chiều kỳ vọng (kho giảm → đơn tăng). Tương quan không phải nhân quả; thuế quan 2025–2026 làm lệch nhịp. Quan hệ dẫn trước không ổn định giữa các giai đoạn: tab Chu kỳ ngành kiểm định tồn kho/doanh số là chỉ báo đồng thời (độ trễ 0 với LNST, biên gộp) và không dùng làm tín hiệu dẫn trước.</div></details>
+      </div>
+    </div>
+    <div class="card cl-wide-src" style="margin-top:14px" data-block-id="dm-33" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+      <div class="chart-title">Doanh nghiệp ↔ khách hàng: mức bằng chứng</div>
+      <div class="chart-sub">doanh nghiệp bán cho nhãn hàng nào; tách quan hệ đã xác nhận, theo báo cáo và gián tiếp</div>
+      <div class="tablewrap"><table><thead><tr><th>Doanh nghiệp</th><th>Khách hàng</th><th>Bằng chứng</th><th>Mức</th><th>Nguồn</th></tr></thead><tbody><tr><td rowspan="2"><b>TNG</b></td><td><b>Decathlon</b></td><td>Công bố của doanh nghiệp</td><td><span style="color:#27af95;font-weight:700">Đã xác nhận</span></td><td><a href="https://tng.vn/page/tin-bai/TNG-DECATHLON-Dong-hanh-tao-nen-suc-bat-cho-nam-2026-184103" target="_blank" rel="noopener">link</a></td></tr><tr><td><b>Haddad · Columbia · Asmara · Nike</b></td><td>Báo chí, CTCK (SHS 13/08/2026)</td><td><span style="color:#c29100;font-weight:700">Báo cáo</span></td><td><a href="https://shinhansec.com.vn/uploads/report/TNG_Q2_2026_VN.pdf" target="_blank" rel="noopener">link</a></td></tr><tr><td><b>MSH</b></td><td><b>Nike · Target · Columbia · Walmart</b></td><td>CTCK; cần IR xác nhận</td><td><span style="color:#c29100;font-weight:700">Báo cáo</span></td><td><a href="https://www.songhong.vn/Quan-he-co-dong" target="_blank" rel="noopener">link</a></td></tr><tr><td><b>TCM</b></td><td><b>adidas · Columbia</b></td><td>Báo cáo thường niên các năm trước</td><td><span style="color:#c29100;font-weight:700">Báo cáo</span></td><td><a href="https://www.thanhcong.com.vn/annual-report/" target="_blank" rel="noopener">link</a></td></tr><tr><td><b>STK</b></td><td><b>Nike · adidas (thương hiệu cuối)</b></td><td>Gián tiếp qua sợi → vải → nhãn hàng</td><td><span style="color:#6b7686;font-weight:700">Gián tiếp</span></td><td><a href="https://www.theky.vn/" target="_blank" rel="noopener">link</a></td></tr></tbody></table></div>
+      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Lấy từ dashboard dệt may nội bộ (28/07/2026) và tin công bố; "Báo cáo" chưa phải tỷ trọng doanh thu hiện tại. GIL và ADS chưa có khách hàng công bố.</div></details>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px" data-block-id="dm-40" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+    <h3 style="margin-top:0;font-size:13.5px">Nguồn dữ liệu và khả năng tự động cập nhật</h3>
+    <div class="tablewrap"><table><thead><tr><th>Nhóm dữ liệu</th><th>Nguồn</th><th>Kỳ</th><th>Cách cập nhật</th></tr></thead><tbody><tr><td><b>Xuất nhập khẩu dệt may, xơ sợi, bông, vải; theo thị trường</b></td><td><a href="https://www.customs.gov.vn/index.jsp?pageId=4&cid=1294" target="_blank" rel="noopener">Cục Hải quan · số liệu thống kê</a></td><td>Tháng</td><td>Script mỗi lượt job</td></tr><tr><td><b>Sản lượng vải, quần áo; IIP dệt, trang phục</b></td><td><a href="https://www.nso.gov.vn/" target="_blank" rel="noopener">Cục Thống kê (NSO) · biểu số liệu tháng</a></td><td>Tháng · ngày 6</td><td>Script mỗi lượt job</td></tr><tr><td><b>Bán lẻ quần áo Mỹ</b></td><td><a href="https://fred.stlouisfed.org/series/RSCCAS" target="_blank" rel="noopener">US Census qua FRED (RSCCAS)</a></td><td>Tháng</td><td>Script mỗi lượt job</td></tr><tr><td><b>Bông ICE, sợi, xơ PSF, PTA, MEG</b></td><td><a href="https://fred.stlouisfed.org/series/PCOTTINDUSDM" target="_blank" rel="noopener">IMF qua FRED (Cotlook A)</a></td><td>Ngày · hiển thị cuối tháng</td><td>Bông: Script mỗi lượt job; sợi, bông, PSF, PTA, MEG Trung Quốc: hợp đồng tương lai liên tục qua Sina Finance</td></tr><tr><td><b>P/E, P/B hai phân ngành</b></td><td><a href="https://dstock.vndirect.com.vn/" target="_blank" rel="noopener">VNDirect finfo</a> · rổ mã theo dõi</td><td>Phiên</td><td>Script mỗi lượt job</td></tr><tr><td><b>P/E, P/B, vốn hóa từng mã</b></td><td><a href="https://dstock.vndirect.com.vn/" target="_blank" rel="noopener">VNDirect</a></td><td>Phiên</td><td>Script GitHub mỗi lượt job</td></tr><tr><td><b>Thuế Mỹ, FTA, xuất xứ; nhập khẩu may mặc Mỹ; VITAS; nhãn hàng; tín hiệu đơn hàng; chính sách</b></td><td>OTEXA, Morgan Lewis, VITAS, báo cáo nhãn hàng, báo chí (link tại từng thẻ)</td><td>Quý / theo sự kiện</td><td>Routine tài liệu thứ Hai</td></tr><tr><td><b>Tồn kho/doanh số cửa hàng quần áo Mỹ; lead–lag</b></td><td><a href="https://fred.stlouisfed.org/series/MRTSIR448USS" target="_blank" rel="noopener">US Census qua FRED (MRTSIR448USS)</a></td><td>Tháng (giữa tháng)</td><td>Script mỗi lượt job (build_sector_public.py); tương quan tính trong trình duyệt</td></tr><tr><td><b>Mỹ nhập khẩu theo HS 6204, 6110, 6203 từ Việt Nam; 6204 Trung Quốc, tổng</b></td><td><a href="https://widata.vn/" target="_blank" rel="noopener">US Census qua WiData (bảng 312)</a></td><td>Tháng</td><td>Routine Wi (contract <code>data/textile-wi-contract.json</code>, call us_hs_apparel)</td></tr><tr><td><b>Chênh PSF − (PTA + MEG)</b></td><td>Tính từ chuỗi Sina Finance đã có</td><td>Tháng</td><td>Tự động khi chuỗi gốc đổi</td></tr><tr><td><b>Thị phần OTEXA 8T/2026; lịch thuế quan, lương</b></td><td><a href="https://vinatex.com.vn/" target="_blank" rel="noopener">Vinatex · cập nhật thị trường quý</a></td><td>Quý</td><td>Routine tài liệu; evidence</td></tr><tr><td><b>Số BCTC doanh nghiệp</b></td><td>BCTC công bố</td><td>Quý / năm</td><td>Khi người dùng yêu cầu</td></tr></tbody></table></div>
+    <div class="source-note" id="wi-built">Giá hàng hóa: IMF Primary Commodity Prices (FRED), EIA, ICE — scripts/build_sector_public.py. Số vĩ mô, xuất nhập khẩu (NSO, Hải quan) và định giá ngành (VNDirect) lấy từ data/textile-public-data.js, cập nhật mỗi lượt job.</div>
+  </div>
+  <div class="footer">Vietnam Textile &amp; Garment Dashboard · Dựng từ nguồn công khai có trích dẫn · Khung nghiên cứu 08/10/2026 · rà soát 09/11/2026.</div>
+</div>
+
+<script>
+/* ---------- tiny SVG chart engine ---------- */
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs){
+  const e=document.createElementNS(NS,tag);
+  if(attrs){ for(const k in attrs){ e.setAttribute(k, attrs[k]); } }
+  return e;
+}
+function txt(tag,attrs,text){ const e=el(tag,attrs); if(text!==undefined) e.textContent=text; return e; }
+function niceMax(v){
+  if(v<=0) return 1;
+  const mag=Math.pow(10,Math.floor(Math.log10(v)));
+  const n=v/mag;
+  let step;
+  if(n<=1) step=1; else if(n<=2) step=2; else if(n<=2.5) step=2.5; else if(n<=5) step=5; else step=10;
+  return step*mag;
+}
+function fmt(v,d){
+  d = d===undefined?0:d;
+  return Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+let tipEl=null;
+function tipBox(){
+  if(!tipEl){ tipEl=document.createElement('div'); tipEl.className='chtip'; document.body.appendChild(tipEl); }
+  return tipEl;
+}
+function showTip(evt,title,rows){
+  const t=tipBox();
+  t.innerHTML='';
+  const h=document.createElement('div'); h.className='chtip-title'; h.textContent=title; t.appendChild(h);
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='chtip-row';
+    const key=document.createElement('span'); key.className='chtip-key';
+    if(r.color){ const dot=document.createElement('span'); dot.className='chtip-dot'; dot.style.background=r.color; key.appendChild(dot); }
+    const kt=document.createElement('span'); kt.textContent=r.label; key.appendChild(kt);
+    const val=document.createElement('span'); val.className='chtip-val'; val.textContent=r.value;
+    row.appendChild(key); row.appendChild(val);
+    t.appendChild(row);
+  });
+  t.style.display='block';
+  moveTip(evt);
+}
+function moveTip(evt){
+  const t=tipBox();
+  const pad=16;
+  let x=evt.clientX+pad, y=evt.clientY+pad;
+  const rect=t.getBoundingClientRect();
+  if(x+rect.width>window.innerWidth-8) x=evt.clientX-rect.width-pad;
+  if(y+rect.height>window.innerHeight-8) y=evt.clientY-rect.height-pad;
+  t.style.left=x+'px'; t.style.top=y+'px';
+}
+function hideTip(){ if(tipEl) tipEl.style.display='none'; }
+
+function baseSvg(W,H,label){
+  return el('svg',{viewBox:'0 0 '+W+' '+H, width:'100%', height:H, class:'chartsvg', role:'img', 'aria-label':label||''});
+}
+function floatRange(minV,maxV){
+  const span=(maxV-minV)||Math.abs(maxV)||1;
+  const step=niceMax(span/4);
+  const lo=Math.floor((minV-span*0.15)/step)*step;
+  const hi=Math.ceil((maxV+span*0.15)/step)*step;
+  return [Math.max(lo,0), hi];
+}
+function yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,digits,yMin,steps=4){
+  yMin=yMin||0;
+  const yToPx=(v)=> padT + plotH*(1-(v-yMin)/(yMax-yMin));
+  for(let i=0;i<=steps;i++){
+    const v=yMin+(yMax-yMin)*i/steps;
+    const y=yToPx(v);
+    svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:y,y2:y,class:'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'}, fmt(v,digits)));
+  }
+  return yToPx;
+}
+
+/* categorical bar / combo chart */
+function barLineChartBase(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host) return;
+  const cats=opts.categories, n=cats.length;
+  const rotate = opts.rotateLabels===false ? false : n>8;
+  const W=640, H=260;
+  const padL=50,padR=14,padT=14,padB= rotate?56:30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  let maxV=0;
+  opts.series.forEach(s=> s.values.forEach(v=>{ if(v!=null && v>maxV) maxV=v; }));
+  let yMin=0, yMax=niceMax(maxV*1.15);
+  if(opts.zeroBase===false && opts.series.every(s=>s.kind==='line')){
+    let mn=Infinity; opts.series.forEach(s=>s.values.forEach(v=>{ if(v!=null && v<mn) mn=v; }));
+    const r=floatRange(mn,maxV); yMin=r[0]; yMax=r[1];
+  }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin,opts.yGridSteps||4);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const band=plotW/n;
+  const barSeries=opts.series.filter(s=>s.kind!=='line');
+  const lineSeries=opts.series.filter(s=>s.kind==='line');
+  const barW=Math.min(24, band*0.62/(barSeries.length||1));
+  const linePts={};
+  lineSeries.forEach(s=>{ linePts[s.name]=[]; });
+
+  cats.forEach((cat,i)=>{
+    const bandX=padL+i*band;
+    const cx=bandX+band/2;
+    const rows=[];
+    barSeries.forEach((s,si)=>{
+      const v=s.values[i];
+      const gx = cx - (barSeries.length*barW)/2 + si*barW;
+      if(v!=null){
+        const y0=yToPx(0), y1=yToPx(v);
+        const r=el('rect',{x:gx+1,y:Math.min(y0,y1),width:Math.max(barW-2,2),height:Math.max(Math.abs(y0-y1),1),rx:3,ry:3,fill:s.color, opacity: s.confArr && s.confArr[i]===false ? 0.55 : 1});
+        r.appendChild(txt('title',{},cat+' — '+s.name+': '+fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+        svg.appendChild(r);
+        if(i===n-1){ svg.appendChild(txt('text',{x:gx+barW/2,y:Math.min(y0,y1)-6,'text-anchor':'middle',class:'endlabel',fill:s.color},fmt(v,opts.digits))); }
+        rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color});
+      }
+    });
+    lineSeries.forEach(s=>{
+      const v=s.values[i];
+      if(v!=null){ linePts[s.name].push([cx, yToPx(v)]); rows.push({label:s.name,value:fmt(v,opts.digits)+(opts.unit?(' '+opts.unit):''),color:s.color}); }
+      else { linePts[s.name].push(null); }
+    });
+    const hit=el('rect',{x:bandX,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, cat, rows));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    hit.addEventListener('focus',e=>showTip({clientX:bandX+ (host.getBoundingClientRect ? host.getBoundingClientRect().left:0), clientY:80}, cat, rows));
+    hit.addEventListener('blur',hideTip);
+    svg.appendChild(hit);
+    const lx=cx, ly=padT+plotH+14;
+    const everyN = opts.maxLabels ? Math.max(1,Math.ceil(n/opts.maxLabels)) : n>24 ? Math.ceil(n/18) : 1;
+    if(i%everyN===0 || i===n-1){
+      const label=txt('text',{x:lx,y:ly,'text-anchor': rotate?'end':'middle',class:'catlabel'}, opts.tickLabels?.[i]||cat);
+      if(rotate) label.setAttribute('transform','rotate(-40 '+lx+' '+ly+')');
+      svg.appendChild(label);
+    }
+  });
+
+  const endLabelY=[];
+  lineSeries.forEach(s=>{
+    const pts=linePts[s.name].filter(p=>p);
+    if(pts.length>1){
+      let d='', pen=false;
+      linePts[s.name].forEach(p=>{if(!p){pen=false;return;}d+=(pen?' L':' M')+p[0]+','+p[1];pen=true;});
+      svg.appendChild(el('path',{d:d,fill:'none',stroke:s.color,'stroke-width':s.strokeWidth||2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    }
+    linePts[s.name].forEach((p,i)=>{
+      if(!p) return;
+      if(s.markers!==false){
+        const c=el('circle',{cx:p[0],cy:p[1],r:3.5,fill:s.color,stroke:'var(--card)','stroke-width':1.5});
+        svg.appendChild(c);
+      }
+      if(i===n-1){
+        let ly=p[1]-12;
+        while(endLabelY.some(v=>Math.abs(v-ly)<13)) ly-=14;
+        endLabelY.push(ly);
+        svg.appendChild(txt('text',{x:p[0],y:ly,'text-anchor':'middle',class:'endlabel',fill:s.color}, fmt(s.values[i],opts.digits)));
+      }
+    });
+  });
+
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* single-series line chart, evenly spaced (for monthly world price) */
+function lineChartBase(containerId, opts){
+  const labels=opts.labels, n=labels.length;
+  const W=640,H=260;
+  const padL=44,padR=14,padT=14,padB=30;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxV=Math.max.apply(null, opts.values);
+  const minV=Math.min.apply(null, opts.values);
+  let yMin=0, yMax=niceMax(maxV*1.1);
+  if(opts.zeroBase===false){ const r=floatRange(minV,maxV); yMin=r[0]; yMax=r[1]; }
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits,yMin);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  const step=plotW/(n-1);
+  const pts=opts.values.map((v,i)=>[padL+i*step, yToPx(v)]);
+  const areaD='M'+pts.map(p=>p[0]+','+p[1]).join(' L')+' L'+pts[pts.length-1][0]+','+(padT+plotH)+' L'+pts[0][0]+','+(padT+plotH)+' Z';
+  svg.appendChild(el('path',{d:areaD,fill:opts.color,opacity:0.1}));
+  const lineD='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  svg.appendChild(el('path',{d:lineD,fill:'none',stroke:opts.color,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  labels.forEach((lab,i)=>{
+    const showTick = (i%Math.max(1,Math.ceil(n/10))===0)||i===n-1;
+    const hit=el('rect',{x:padL+i*step-step/2,y:padT,width:step,height:plotH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, lab, [{label:opts.seriesName||'Giá trị',value:fmt(opts.values[i],opts.digits)+(opts.unit?(' '+opts.unit):''),color:opts.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(hit);
+    const c=el('circle',{cx:pts[i][0],cy:pts[i][1],r:2.6,fill:opts.color,stroke:'var(--card)','stroke-width':1});
+    svg.appendChild(c);
+    if(showTick){
+      svg.appendChild(txt('text',{x:pts[i][0],y:padT+plotH+14,'text-anchor':'middle',class:'catlabel'}, lab));
+    }
+    if(i===n-1){ svg.appendChild(txt('text',{x:pts[i][0],y:pts[i][1]-10,'text-anchor':'end',class:'endlabel',fill:opts.color}, fmt(opts.values[i],opts.digits))); }
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* chart-type switcher (assets/chart-types.js): native view = renderer above */
+function barLineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return barLineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.categories,tickLabels:opts.tickLabels,series:opts.series.map(s=>({name:s.name,color:s.color,kind:s.kind,values:s.values,conf:s.confArr,strokeWidth:s.strokeWidth})),unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,stackable:opts.stackable,aria:opts.ariaLabel},()=>barLineChartBase(containerId,opts));
+}
+function lineChart(containerId, opts){
+  const host=document.getElementById(containerId);
+  if(!host||!window.ChartTypes) return lineChartBase(containerId, opts);
+  ChartTypes.mount(host,{categories:opts.labels,series:[{name:opts.seriesName||'Giá trị',color:opts.color,kind:'line',values:opts.values}],unit:opts.unit,digits:opts.digits,zeroBase:opts.zeroBase,height:opts.height,aria:opts.ariaLabel},()=>lineChartBase(containerId,opts));
+}
+
+/* multi-series real-date range/dot chart (VN price) */
+function rangeDotChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.dots(document.getElementById(containerId),opts))return;
+  const W=640,H=260;
+  const padL=48,padR=14,padT=14,padB=28;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const domainStart=opts.domain[0].getTime(), domainEnd=opts.domain[1].getTime();
+  const xOf=(d)=> padL + plotW*( (d.getTime()-domainStart) / (domainEnd-domainStart) );
+  let maxV=0;
+  opts.series.forEach(s=> s.points.forEach(p=>{ if(p.high>maxV) maxV=p.high; }));
+  const yMax=niceMax(maxV*1.1);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  const yToPx=yGrid(svg,padL,padR,padT,plotW,plotH,yMax,W,opts.digits);
+  svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:padT+plotH,y2:padT+plotH,class:'axisline'}));
+  for(let y=opts.domain[0].getFullYear(); y<=opts.domain[1].getFullYear(); y++){
+    const d=new Date(y+'-01-01T00:00:00');
+    if(d<opts.domain[0]||d>opts.domain[1]) continue;
+    const x=xOf(d);
+    svg.appendChild(el('line',{x1:x,x2:x,y1:padT,y2:padT+plotH,class:'gridline'}));
+    svg.appendChild(txt('text',{x:x,y:padT+plotH+13,'text-anchor':'start',class:'catlabel'}, String(y)));
+  }
+  opts.series.forEach(s=>{
+    s.points.forEach(p=>{
+      const d=new Date(p.date+'T00:00:00');
+      const x=xOf(d);
+      const yLow=yToPx(p.low), yHigh=yToPx(p.high), yMid=yToPx(p.mid);
+      if(p.high>p.low){ svg.appendChild(el('line',{x1:x,x2:x,y1:yHigh,y2:yLow,stroke:s.color,'stroke-width':2,opacity:0.55})); }
+      const c=el('circle',{cx:x,cy:yMid,r: p.conf===false?4:4.5, fill: p.conf===false? 'var(--card)':s.color, stroke:s.color,'stroke-width':2});
+      const hit=el('circle',{cx:x,cy:yMid,r:13,fill:'transparent',class:'hitband',tabindex:'0'});
+      const label=p.label+(p.conf===false?' (độ tin cậy thấp)':'');
+      hit.addEventListener('pointerenter',e=>showTip(e, p.date.split('-').reverse().join('/'), [{label:label,value:fmt(p.low)+'–'+fmt(p.high)+' đ/kg',color:s.color}]));
+      hit.addEventListener('pointermove',moveTip);
+      hit.addEventListener('pointerleave',hideTip);
+      svg.appendChild(hit);
+      svg.appendChild(c);
+    });
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+/* horizontal compare bars — single snapshot, N entities */
+function hbarCompare(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.hbar(document.getElementById(containerId),opts))return;
+  const items=opts.items, n=items.length;
+  const W=640, padT=8, padB=8, rowH=Math.max(38,(260-padT-padB)/n); /* same total height as the other charts */
+  const H=padT+padB+rowH*n;
+  const padL=8, padR=64, labelW=opts.labelW||112;
+  const plotW=W-padL-padR-labelW;
+  const maxV=niceMax(Math.max.apply(null, items.map(it=>it.value))*1.15);
+  const svg=baseSvg(W,H,opts.ariaLabel);
+  items.forEach((it,i)=>{
+    const y=padT+i*rowH;
+    const barH=Math.min(rowH-16,30), barY=y+(rowH-barH)/2;
+    const bw=plotW*(it.value/maxV);
+    svg.appendChild(txt('text',{x:padL+labelW-8,y:y+rowH/2+4,'text-anchor':'end',class:'catlabel',style:'font-weight:700'}, it.label));
+    const r=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,rx:4,ry:4,fill:it.color});
+    r.appendChild(txt('title',{},it.label+': '+fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    const hit=el('rect',{x:padL+labelW,y:barY,width:Math.max(bw,2),height:barH,fill:'transparent',class:'hitband',tabindex:'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, it.label, [{label:opts.unit||'Giá trị', value:fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):''), color:it.color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    svg.appendChild(r);
+    svg.appendChild(txt('text',{x:padL+labelW+bw+8,y:y+rowH/2+4,class:'endlabel',fill:'var(--ink2)'}, fmt(it.value,opts.digits)+(opts.unit?(' '+opts.unit):'')));
+    svg.appendChild(hit);
+  });
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function balanceBarChart(containerId, opts){
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.balance(document.getElementById(containerId),opts))return;
+  const labels=opts.labels, values=opts.values, every=opts.labelEvery||1, digits=opts.digits??1;
+  const W=640,H=260,padL=52,padR=20,padT=16,padB=38;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const maxAbs=Math.max(opts.minScale||1, Math.max.apply(null, values.map(v=>Math.abs(v))))*1.2;
+  const zeroY=padT+plotH/2;
+  const svg=baseSvg(W,H,opts.ariaLabel||containerId);
+  [-1,0,1].forEach(t=>{
+    const y=zeroY-(plotH/2)*t;
+    svg.appendChild(el('line',{x1:padL,y1:y,x2:W-padR,y2:y,class:t===0?'axisline':'gridline'}));
+    svg.appendChild(txt('text',{x:padL-8,y:y+3,'text-anchor':'end',class:'axislabel'},fmt(t*maxAbs,digits)));
+  });
+  const band=plotW/labels.length, barW=Math.max(1,Math.min(46, band*(every>1?0.8:0.55)));
+  values.forEach((v,i)=>{
+    const x=padL+i*band+(band-barW)/2;
+    const yVal=zeroY-(plotH/2)*(v/maxAbs);
+    const y=Math.min(zeroY,yVal);
+    const h=Math.max(1,Math.abs(zeroY-yVal));
+    const color=v>=0?(opts.colors?.[0]||S3):(opts.colors?.[1]||S2);
+    svg.appendChild(el('rect',{x:x,y:y,width:barW,height:h,rx:every>1?0:4,ry:every>1?0:4,fill:color,opacity:.9}));
+    const hit=el('rect',{x:padL+i*band,y:padT,width:band,height:plotH,fill:'transparent',class:'hitband',tabindex:every>1?'-1':'0'});
+    hit.addEventListener('pointerenter',e=>showTip(e, labels[i], [{label:opts.name||'Cung - cầu', value:fmt(v,digits)+' '+(opts.unit||''), color:color}]));
+    hit.addEventListener('pointermove',moveTip);
+    hit.addEventListener('pointerleave',hideTip);
+    if(every===1) svg.appendChild(txt('text',{x:x+barW/2,y:v>=0?y-5:y+h+12,'text-anchor':'middle',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));
+    if((i%every===0&&labels.length-1-i>=every/2)||i===labels.length-1) svg.appendChild(txt('text',{x:x+barW/2,y:H-14,'text-anchor':'middle',class:'catlabel'},labels[i]));
+    svg.appendChild(hit);
+  });
+  if(every>1){const i=values.length-1,v=values[i],x=padL+i*band+band/2,yVal=zeroY-(plotH/2)*(v/maxAbs);svg.appendChild(txt('text',{x:x-4,y:v>=0?yVal-6:yVal+14,'text-anchor':'end',class:'endlabel',fill:'var(--ink2)'},fmt(v,digits)));}
+  svg.appendChild(txt('text',{x:padL,y:H-4,class:'axislabel'},opts.unit||''));
+  const host=document.getElementById(containerId);
+  host.innerHTML=''; host.appendChild(svg);
+}
+
+function sparkline(id, values, color){
+  const host=document.getElementById(id);
+  if(!host) return;
+  if(window.ChartTypes&&ChartTypes.useChart()&&ChartTypes.spark(host,values,color))return;
+  const W=100,H=26,pad=3;
+  const maxV=Math.max.apply(null, values), minV=Math.min.apply(null, values);
+  const range=(maxV-minV)||1;
+  const step=(W-pad*2)/(values.length-1);
+  const pts=values.map((v,i)=>[pad+i*step, H-pad-(H-pad*2)*((v-minV)/range)]);
+  const d='M'+pts.map(p=>p[0]+','+p[1]).join(' L');
+  host.appendChild(el('path',{d:d,fill:'none',stroke:color,'stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0.55}));
+  const last=pts[pts.length-1];
+  host.appendChild(el('circle',{cx:last[0],cy:last[1],r:2.4,fill:color}));
+}
+
+function fillTable(id, headers, rows){
+  const t=document.getElementById(id);
+  if(!t) return;
+  const thead=el('thead' ); // not svg NS, use html
+  t.innerHTML='';
+  const theadHtml=document.createElement('thead');
+  const trh=document.createElement('tr');
+  headers.forEach(h=>{ const th=document.createElement('th'); th.textContent=h; trh.appendChild(th); });
+  theadHtml.appendChild(trh); t.appendChild(theadHtml);
+  const tbody=document.createElement('tbody');
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    r.forEach(c=>{ const td=document.createElement('td'); td.textContent=c; tr.appendChild(td); });
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+}
+
+function showMajorTab(key, btn){
+  document.querySelectorAll(".majorpane").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".majortabbtn").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll('.majorpane[data-tab="'+key+'"]').forEach(x=>x.classList.add("active"));
+  const activeBtn = btn || Array.from(document.querySelectorAll(".majortabbtn")).find(x => (x.getAttribute("onclick") || "").indexOf("'"+key+"'") >= 0);
+  if(activeBtn) activeBtn.classList.add("active");
+  if(location.hash !== "#"+key) history.replaceState(null, "", "#"+key);
+}
+const initialTab = (location.hash || "").replace("#", "");
+if(document.querySelector('.majorpane[data-tab="'+initialTab+'"]')) showMajorTab(initialTab);
+window.addEventListener("hashchange", () => {
+  const nextTab = (location.hash || "").replace("#", "");
+  if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
+});
+</script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
+<script>window.SECTOR_CYCLE_KEY='textile';window.SECTOR_CYCLE_TAB='mt15';</script>
+</body>
+</html>
