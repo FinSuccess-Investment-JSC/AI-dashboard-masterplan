@@ -29,10 +29,12 @@ async function probe(b, drop, tab) {
     document.querySelector(`button[data-tab="${tab}"]`)?.click(); await sleep(2500);
     const pane = document.getElementById('pane-' + tab); if (!pane) return null;
     pane.querySelectorAll('details').forEach((d) => { d.open = true; }); await sleep(1500);
+    // canvas không phải Chart.js (Bank…): coi là đã vẽ nếu khác một canvas trống cùng cỡ
+    const blank = {}, drawn = (c) => { try { const k = c.width + 'x' + c.height; if (!(k in blank)) { const e = document.createElement('canvas'); e.width = c.width; e.height = c.height; blank[k] = e.toDataURL(); } return c.toDataURL() !== blank[k]; } catch { return true; } };
     const out = {}, grab = () => pane.querySelectorAll('.fs-share-host,[data-block-id]').forEach((n, i) => {
       const t = n.querySelector('h3,.chart-title')?.textContent.replace(/\s+/g, ' ').trim().slice(0, 80);
       const k = n.id || n.dataset.blockId || t || 'n' + i;
-      const ok = [...n.querySelectorAll('canvas')].some((c) => window.Chart?.getChart(c) && c.width > 100) || [...n.querySelectorAll('svg,table')].some((x) => x.getBoundingClientRect().width > 150 && x.querySelectorAll('path,rect,td').length > 3);
+      const ok = [...n.querySelectorAll('canvas')].some((c) => c.width > 100 && (window.Chart?.getChart(c) || drawn(c))) || [...n.querySelectorAll('svg,table')].some((x) => x.getBoundingClientRect().width > 150 && x.querySelectorAll('path,rect,td').length > 3);
       out[k] = (out[k] || false) || ok;
     });
     grab();
@@ -49,13 +51,20 @@ try {
   for (const tab of tabs) {
     const base = await probe(b, new Set(), tab);
     if (!base.snap) { console.error(tab, 'không có pane-' + tab); continue; }
-    const want = JSON.stringify(base.snap), drawn = Object.values(base.snap).filter(Boolean).length;
+    if (!Object.values(base.snap).some(Boolean)) { console.error(dash, tab, 'bản đầy đủ không có chart nào nhận ra là đã vẽ: bỏ qua, không làm bản nhẹ'); continue; }
+    // Chụp lại lần nữa: thẻ lúc vẽ lúc không (dựng theo hẹn giờ) không dùng để so
+    const again = await probe(b, new Set(), tab), stable = Object.keys(base.snap).filter((k) => again.snap?.[k] === base.snap[k]);
+    const pick = (s) => JSON.stringify(stable.map((k) => s?.[k] ?? null)), want = pick(base.snap), drawn = stable.filter((k) => base.snap[k]).length;
+    console.log(`  ${stable.length}/${Object.keys(base.snap).length} thẻ ổn định, ${drawn} đã vẽ`);
     console.log(`${dash} ${tab}: ${Object.keys(base.snap).length} thẻ, ${drawn} đã vẽ; lỗi sẵn có: ${base.errs.length}`);
     // keep: file luôn giữ (khối dựng muộn mà bước chụp không thấy, vd Điện: thủy văn, điện mặt trời), ghi tay trong embed-pages.json
     const old = JSON.parse(readFileSync(CONF, 'utf8')).pages[`${dash}/embed-${tab}.html`], keep = new Set(old?.keep || []);
-    const drop = new Set(), cand = all.filter((p) => !keep.has(p)).sort((a, c) => size(c) - size(a));
+    // Chỉ thử file ≥ 30 KB: file nhỏ bỏ đi gần như không nhanh hơn mà tốn mỗi file một lần thử
+    const drop = new Set(), cand = all.filter((p) => !keep.has(p) && size(p) >= 30 * 1024).sort((a, c) => size(c) - size(a));
     const pass = async () => { const r = await probe(b, drop, tab).catch(() => ({ snap: null, errs: ['treo'] })); // trang treo: tính là hỏng
-      return r.snap && JSON.stringify(r.snap) === want && !r.errs.some((e) => !base.errs.includes(e)); };
+      const ok = r.snap && pick(r.snap) === want && !r.errs.some((e) => !base.errs.includes(e));
+      if (!ok && process.env.DEBUG) console.log('   hỏng:', r.snap ? stable.filter((k) => r.snap[k] !== base.snap[k]).slice(0, 3).join(' | ') : 'treo', r.errs.filter((e) => !base.errs.includes(e)).slice(0, 2).join(' | '));
+      return ok; };
     // Thử bỏ từng lô 8 file; lô hỏng thì thử lại từng file trong lô
     for (let i = 0; i < cand.length; i += 8) {
       const lot = cand.slice(i, i + 8); lot.forEach((p) => drop.add(p));
@@ -64,7 +73,7 @@ try {
       for (const p of lot) { drop.add(p); if (await pass()) console.log('  bỏ', p, Math.round(size(p) / 1024) + ' KB'); else drop.delete(p); }
     }
     const fin = await probe(b, drop, tab);
-    if (JSON.stringify(fin.snap) !== want) { console.error(tab, 'kiểm lần cuối không khớp, không ghi'); continue; }
+    if (pick(fin.snap) !== want) { console.error(tab, 'kiểm lần cuối không khớp, không ghi'); continue; }
     const kb = [...drop].reduce((s, p) => s + size(p), 0) / 1024, tot = all.reduce((s, p) => s + size(p), 0) / 1024;
     Object.assign(conf, JSON.parse(readFileSync(CONF, 'utf8'))); // chạy song song nhiều ngành: đọc lại trước khi ghi
     conf.pages[`${dash}/embed-${tab}.html`] = { from: `${dash}/index.html`, tab, ...(keep.size ? { keep: [...keep].sort() } : {}), drop: [...drop].sort() };
