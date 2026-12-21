@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt2, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Viễn thông Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/chart-types.js?v=97e32985ca2f"></script>
+<script src="../data/telecom-industry.js?v=5bed4b276372" defer></script>
+<script src="../data/telecom-benchmarks.js?v=5787220b6d0a" defer></script>
+<script src="../data/telecom-financials.js?v=f27a246fe876" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="../data/telecom-news.js?v=fb9fdf4fdbce" defer></script>
+<script src="../data/telecom-policy.js?v=6bc6061c90ca" defer></script>
+<script src="app/telecom-policy.js?v=fe078eda2c52" defer></script>
+<link rel="stylesheet" href="app/telecom-policy.css?v=a7f8ee76ce8d">
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/telecom-dashboard.js?v=119dde877821" defer></script>
+<link rel="stylesheet" href="app/telecom-news.css?v=0d798a99b516">
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<link rel="stylesheet" href="app/telecom.css?v=1850fd42e56a">
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/telecom.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<style>
+  #pane-mt2 .pp-kpis,
+  #pane-mt2 .pp-flow { display: none !important; }
+</style>
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<link rel="stylesheet" href="app/sector-present.css?v=3f5724d7b2ed">
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+</head>
+<body data-sector="telecom">
+<nav data-site-navigation="telecom" aria-label="Điều hướng dashboard ngành"></nav>
+<div class="fiscbar"><span>Dashboard ngành · Viễn thông</span></div>
+
+<nav class="majortabs" role="tablist" aria-label="Tab chính">
+  <button class="majortabbtn active" type="button" data-tab="mt1" aria-selected="true">Tổng quan ngành</button>
+  <button class="majortabbtn" type="button" data-tab="mt2" aria-selected="false">Bức tranh ngành</button>
+  <button class="majortabbtn" type="button" data-tab="mt14" aria-selected="false">Tài chính ngành</button>
+  <button class="majortabbtn" type="button" data-tab="mt7" aria-selected="false">Chủ đề nóng</button>
+</nav>
+
+<div class="container">
+  <div class="majorpane active" data-tab="mt1" id="pane-mt1"></div>
+  <div class="majorpane" data-tab="mt2" id="pane-mt2"></div>
+  <div class="majorpane" data-tab="mt14" id="pane-mt14"></div>
+  <div class="majorpane" data-tab="mt7" id="pane-mt7"></div>
+</div>
+<script>window.SECTOR_CYCLE_KEY='telecom';window.SECTOR_CYCLE_TAB='mt15';</script>
+</body>
+</html>

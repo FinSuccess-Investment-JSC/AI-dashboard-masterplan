@@ -49,16 +49,19 @@ try {
     if (!base.snap) { console.error(tab, 'không có pane-' + tab); continue; }
     const want = JSON.stringify(base.snap), drawn = Object.values(base.snap).filter(Boolean).length;
     console.log(`${dash} ${tab}: ${Object.keys(base.snap).length} thẻ, ${drawn} đã vẽ; lỗi sẵn có: ${base.errs.length}`);
-    const drop = new Set(), cand = all.slice().sort((a, c) => size(c) - size(a));
+    // keep: file luôn giữ (khối dựng muộn mà bước chụp không thấy, vd Điện: thủy văn, điện mặt trời), ghi tay trong embed-pages.json
+    const old = JSON.parse(readFileSync(CONF, 'utf8')).pages[`${dash}/embed-${tab}.html`], keep = new Set(old?.keep || []);
+    const drop = new Set(), cand = all.filter((p) => !keep.has(p)).sort((a, c) => size(c) - size(a));
     for (const p of cand) {
-      drop.add(p); const r = await probe(b, drop, tab);
+      drop.add(p); const r = await probe(b, drop, tab).catch(() => ({ snap: null, errs: ['treo'] })); // bỏ file làm trang treo: giữ file
       const bad = !r.snap || JSON.stringify(r.snap) !== want || r.errs.some((e) => !base.errs.includes(e));
       if (bad) drop.delete(p); else console.log('  bỏ', p, Math.round(size(p) / 1024) + ' KB');
     }
     const fin = await probe(b, drop, tab);
     if (JSON.stringify(fin.snap) !== want) { console.error(tab, 'kiểm lần cuối không khớp, không ghi'); continue; }
     const kb = [...drop].reduce((s, p) => s + size(p), 0) / 1024, tot = all.reduce((s, p) => s + size(p), 0) / 1024;
-    conf.pages[`${dash}/embed-${tab}.html`] = { from: `${dash}/index.html`, tab, drop: [...drop].sort() };
+    Object.assign(conf, JSON.parse(readFileSync(CONF, 'utf8'))); // chạy song song nhiều ngành: đọc lại trước khi ghi
+    conf.pages[`${dash}/embed-${tab}.html`] = { from: `${dash}/index.html`, tab, ...(keep.size ? { keep: [...keep].sort() } : {}), drop: [...drop].sort() };
     console.log(`${dash} ${tab}: bỏ ${drop.size}/${all.length} file, ${Math.round(kb)}/${Math.round(tot)} KB`);
     writeFileSync(CONF, JSON.stringify(conf, null, 1) + '\n');
   }
