@@ -29,13 +29,15 @@ async function probe(b, drop, tab) {
     document.querySelector(`button[data-tab="${tab}"]`)?.click(); await sleep(2500);
     const pane = document.getElementById('pane-' + tab); if (!pane) return null;
     pane.querySelectorAll('details').forEach((d) => { d.open = true; }); await sleep(1500);
-    const out = {};
-    pane.querySelectorAll('.fs-share-host,[data-block-id]').forEach((n, i) => {
+    const out = {}, grab = () => pane.querySelectorAll('.fs-share-host,[data-block-id]').forEach((n, i) => {
       const t = n.querySelector('h3,.chart-title')?.textContent.replace(/\s+/g, ' ').trim().slice(0, 80);
       const k = n.id || n.dataset.blockId || t || 'n' + i;
       const ok = [...n.querySelectorAll('canvas')].some((c) => window.Chart?.getChart(c) && c.width > 100) || [...n.querySelectorAll('svg,table')].some((x) => x.getBoundingClientRect().width > 150 && x.querySelectorAll('path,rect,td').length > 3);
       out[k] = (out[k] || false) || ok;
     });
+    grab();
+    // Bấm qua từng sub-tab của tab (khối trong sub-tab ẩn chỉ dựng khi mở; 21/12/2026 Điện thủy văn bị bỏ nhầm vì thiếu bước này)
+    for (const t of [...pane.querySelectorAll('button.pp-tab[aria-controls],button[role=tab][aria-controls]')]) { t.click(); await sleep(900); grab(); }
     return out;
   }, tab);
   // gỡ handler
@@ -52,10 +54,14 @@ try {
     // keep: file luôn giữ (khối dựng muộn mà bước chụp không thấy, vd Điện: thủy văn, điện mặt trời), ghi tay trong embed-pages.json
     const old = JSON.parse(readFileSync(CONF, 'utf8')).pages[`${dash}/embed-${tab}.html`], keep = new Set(old?.keep || []);
     const drop = new Set(), cand = all.filter((p) => !keep.has(p)).sort((a, c) => size(c) - size(a));
-    for (const p of cand) {
-      drop.add(p); const r = await probe(b, drop, tab).catch(() => ({ snap: null, errs: ['treo'] })); // bỏ file làm trang treo: giữ file
-      const bad = !r.snap || JSON.stringify(r.snap) !== want || r.errs.some((e) => !base.errs.includes(e));
-      if (bad) drop.delete(p); else console.log('  bỏ', p, Math.round(size(p) / 1024) + ' KB');
+    const pass = async () => { const r = await probe(b, drop, tab).catch(() => ({ snap: null, errs: ['treo'] })); // trang treo: tính là hỏng
+      return r.snap && JSON.stringify(r.snap) === want && !r.errs.some((e) => !base.errs.includes(e)); };
+    // Thử bỏ từng lô 8 file; lô hỏng thì thử lại từng file trong lô
+    for (let i = 0; i < cand.length; i += 8) {
+      const lot = cand.slice(i, i + 8); lot.forEach((p) => drop.add(p));
+      if (await pass()) { lot.forEach((p) => console.log('  bỏ', p, Math.round(size(p) / 1024) + ' KB')); continue; }
+      lot.forEach((p) => drop.delete(p));
+      for (const p of lot) { drop.add(p); if (await pass()) console.log('  bỏ', p, Math.round(size(p) / 1024) + ' KB'); else drop.delete(p); }
     }
     const fin = await probe(b, drop, tab);
     if (JSON.stringify(fin.snap) !== want) { console.error(tab, 'kiểm lần cuối không khớp, không ghi'); continue; }
