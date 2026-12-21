@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-21T00:35:22.675183+00:00",
-  "errors": 4,
+  "run_at": "2026-12-21T08:34:55.848047+00:00",
+  "errors": 6,
   "sources": {
     "wti": {
       "status": "ok",
@@ -45,18 +45,18 @@
       "error": null
     },
     "hormuz": {
-      "status": "ok",
+      "status": "error",
       "latest_observation": "2026-12-13",
       "last_success_at": "2026-12-21T00:35:22.675183+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
-      "error": null
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
+      "error": "PortWatch: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (9818 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}"
     },
     "bab_el_mandeb": {
-      "status": "ok",
+      "status": "error",
       "latest_observation": "2026-12-13",
       "last_success_at": "2026-12-21T00:35:22.675183+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
-      "error": null
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
+      "error": "PortWatch: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (9764 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}"
     },
     "cushing": {
       "status": "ok",
@@ -96,15 +96,15 @@
     "sugar_monthly": {
       "status": "ok",
       "latest_observation": "2026-11-30",
-      "last_success_at": "2026-12-21T00:35:22.675183+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
+      "last_success_at": "2026-12-21T08:34:55.848047+00:00",
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
       "error": null
     },
     "middle_east_crude_exports": {
       "status": "ok",
       "latest_observation": "2026-09-01",
-      "last_success_at": "2026-12-21T00:35:22.675183+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
+      "last_success_at": "2026-12-21T08:34:55.848047+00:00",
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
       "error": null
     },
     "sugar_producers": {
@@ -124,22 +124,22 @@
     "wti_cot": {
       "status": "ok",
       "latest_observation": "2026-12-16",
-      "last_success_at": "2026-12-21T00:35:22.675183+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
+      "last_success_at": "2026-12-21T08:34:55.848047+00:00",
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
       "error": null
     },
     "opec_capacity": {
       "status": "error",
       "latest_observation": "2026-11-30",
       "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
       "error": "403 Client Error: Forbidden for url: https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx"
     },
     "retail_fuel": {
       "status": "ok",
       "latest_observation": "2026-12-17",
-      "last_success_at": "2026-12-21T00:35:22.675183+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
+      "last_success_at": "2026-12-21T08:34:55.848047+00:00",
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
       "error": null
     },
     "singapore_cracks": {
@@ -153,7 +153,7 @@
       "status": "error",
       "latest_observation": "2027-12-31",
       "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
       "error": "403 Client Error: Forbidden for url: https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx"
     },
     "sugar_vn_balance": {
@@ -166,8 +166,8 @@
     "wb_energy_monthly": {
       "status": "ok",
       "latest_observation": "2026-11-30",
-      "last_success_at": "2026-12-21T00:35:22.675183+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
+      "last_success_at": "2026-12-21T08:34:55.848047+00:00",
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
       "error": null
     },
     "coal_newcastle": {
@@ -180,8 +180,8 @@
     "enso_oni": {
       "status": "ok",
       "latest_observation": "2026-10-31",
-      "last_success_at": "2026-12-21T00:35:22.675183+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
+      "last_success_at": "2026-12-21T08:34:55.848047+00:00",
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
       "error": null
     },
     "lng_jkm": {
@@ -193,9 +193,9 @@
     },
     "nino34_weekly": {
       "status": "ok",
-      "latest_observation": "2026-12-09",
-      "last_success_at": "2026-12-21T00:35:22.675183+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
+      "latest_observation": "2026-12-16",
+      "last_success_at": "2026-12-21T08:34:55.848047+00:00",
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
       "error": null
     },
     "henry_hub": {
@@ -207,9 +207,9 @@
     },
     "vn_power_daily": {
       "status": "ok",
-      "latest_observation": "2026-12-19",
-      "last_success_at": "2026-12-21T00:35:22.675183+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
+      "latest_observation": "2026-12-20",
+      "last_success_at": "2026-12-21T08:34:55.848047+00:00",
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
       "error": null
     },
     "sugar_world_shares": {
@@ -223,14 +223,14 @@
       "status": "error",
       "latest_observation": "2026-11-30",
       "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
       "error": "403 Client Error: Forbidden for url: https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx"
     },
     "world_demand": {
       "status": "error",
       "latest_observation": "2026-11-30",
       "last_success_at": "2026-12-15T03:13:29.699748+00:00",
-      "last_checked_at": "2026-12-21T00:35:22.675183+00:00",
+      "last_checked_at": "2026-12-21T08:34:55.848047+00:00",
       "error": "403 Client Error: Forbidden for url: https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx"
     },
     "lng_jkm_history": {

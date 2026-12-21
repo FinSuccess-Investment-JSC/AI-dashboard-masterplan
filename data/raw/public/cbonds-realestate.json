@@ -4,8 +4,8 @@
 "captured": "2026-12-21",
 "definition": "Tổ chức phát hành có lĩnh vực hoạt động \"Bất động sản\" trên HNX; VND",
 "issuer_count": 423,
-"outstanding_bonds": 847,
-"outstanding_value": 443486.2,
+"outstanding_bonds": 848,
+"outstanding_value": 444381.1,
 "issuance": [
 {
 "date": "2020-12-01",
@@ -725,11 +725,11 @@
 },
 {
 "date": "2026-12-01",
-"value": 1900.0,
-"issue_count": 1,
-"wavg_coupon": 11.0,
+"value": 3000.0,
+"issue_count": 2,
+"wavg_coupon": 11.55,
 "buckets": {
-"3-5 năm": 1900.0
+"3-5 năm": 3000.0
 }
 }
 ],
@@ -737,91 +737,91 @@
 {
 "date": "2026-12-01",
 "due": 12227.8,
-"interest": 3957.3,
+"interest": 3966.9,
 "bond_count": 22,
 "issuers": 5
 },
 {
 "date": "2027-01-01",
-"due": 1945.3,
-"interest": 3862.0,
+"due": 1740.2,
+"interest": 3871.6,
 "bond_count": 42,
 "issuers": 3
 },
 {
 "date": "2027-02-01",
 "due": 2235.1,
-"interest": 3848.9,
+"interest": 3860.3,
 "bond_count": 49,
 "issuers": 2
 },
 {
 "date": "2027-03-01",
 "due": 10511.6,
-"interest": 3828.6,
+"interest": 3840.0,
 "bond_count": 41,
 "issuers": 4
 },
 {
 "date": "2027-04-01",
 "due": 12717.5,
-"interest": 3730.0,
+"interest": 3741.5,
 "bond_count": 28,
 "issuers": 6
 },
 {
 "date": "2027-05-01",
 "due": 14286.8,
-"interest": 3625.7,
+"interest": 3637.1,
 "bond_count": 52,
 "issuers": 6
 },
 {
 "date": "2027-06-01",
 "due": 22322.0,
-"interest": 3483.3,
+"interest": 3494.7,
 "bond_count": 50,
 "issuers": 8
 },
 {
 "date": "2027-07-01",
 "due": 3943.5,
-"interest": 3296.6,
+"interest": 3308.0,
 "bond_count": 61,
 "issuers": 3
 },
 {
 "date": "2027-08-01",
 "due": 13719.2,
-"interest": 3263.3,
+"interest": 3274.7,
 "bond_count": 189,
 "issuers": 8
 },
 {
 "date": "2027-09-01",
 "due": 10428.5,
-"interest": 3144.5,
+"interest": 3156.0,
 "bond_count": 22,
 "issuers": 5
 },
 {
 "date": "2027-10-01",
 "due": 8688.0,
-"interest": 3050.6,
+"interest": 3062.1,
 "bond_count": 5,
 "issuers": 5
 },
 {
 "date": "2027-11-01",
 "due": 10725.7,
-"interest": 2966.5,
+"interest": 2977.9,
 "bond_count": 64,
 "issuers": 5
 },
 {
 "date": "2027-12-01",
 "due": 19953.4,
-"interest": 2864.1,
+"interest": 2875.6,
 "bond_count": 9,
 "issuers": 8
 }

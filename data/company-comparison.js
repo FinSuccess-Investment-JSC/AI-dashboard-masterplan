@@ -1,7 +1,7 @@
 window.COMPANY_COMPARISON = {
   "schema": 1,
-  "built_at": "2026-12-20T08:51:18.532317+00:00",
-  "checked_at": "2026-12-20T08:51:18.479753+00:00",
+  "built_at": "2026-12-21T08:51:12.600775+00:00",
+  "checked_at": "2026-12-21T08:51:12.368756+00:00",
   "provider": "Stock Analysis · S&P Global Market Intelligence",
   "amount_unit": "tỷ VND",
   "ratio_unit": "% / lần",
@@ -32,7 +32,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GAS/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/GAS/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:44:27.236832+00:00",
+        "checked_at": "2026-12-21T08:43:42.350318+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -56,7 +56,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GAS/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/GAS/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:44:27.234272+00:00",
+        "checked_at": "2026-12-21T08:43:42.787414+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -65,7 +65,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.32,
         "market_cap": 170112.958,
         "source_url": "https://stockanalysis.com/quote/hose/GAS/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:31.393457+00:00"
+        "checked_at": "2026-12-21T08:43:45.588768+00:00"
       },
       "errors": [],
       "history": {
@@ -158,7 +158,7 @@ window.COMPANY_COMPARISON = {
           4576.462
         ],
         "source_url": "https://stockanalysis.com/quote/hose/GAS/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:27.234272+00:00",
+        "checked_at": "2026-12-21T08:43:42.787414+00:00",
         "duplicates": []
       }
     },
@@ -188,7 +188,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BSR/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/BSR/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:44:29.427232+00:00",
+        "checked_at": "2026-12-21T08:43:44.845860+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -212,7 +212,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BSR/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/BSR/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:44:30.096073+00:00",
+        "checked_at": "2026-12-21T08:43:46.217806+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -221,7 +221,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.32,
         "market_cap": 110160.593,
         "source_url": "https://stockanalysis.com/quote/hose/BSR/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:33.339324+00:00"
+        "checked_at": "2026-12-21T08:43:48.682670+00:00"
       },
       "errors": [],
       "history": {
@@ -314,7 +314,7 @@ window.COMPANY_COMPARISON = {
           8959.712
         ],
         "source_url": "https://stockanalysis.com/quote/hose/BSR/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:30.096073+00:00",
+        "checked_at": "2026-12-21T08:43:46.217806+00:00",
         "duplicates": []
       }
     },
@@ -344,7 +344,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PLX/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PLX/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:44:32.262327+00:00",
+        "checked_at": "2026-12-21T08:43:48.295755+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -368,7 +368,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PLX/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PLX/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:44:34.050021+00:00",
+        "checked_at": "2026-12-21T08:43:50.963986+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -377,7 +377,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.36,
         "market_cap": 38040.016,
         "source_url": "https://stockanalysis.com/quote/hose/PLX/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:36.010103+00:00"
+        "checked_at": "2026-12-21T08:43:51.292156+00:00"
       },
       "errors": [],
       "history": {
@@ -470,7 +470,7 @@ window.COMPANY_COMPARISON = {
           1240.939
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PLX/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:34.050021+00:00",
+        "checked_at": "2026-12-21T08:43:50.963986+00:00",
         "duplicates": []
       }
     },
@@ -500,7 +500,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PVD/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PVD/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:44:35.863991+00:00",
+        "checked_at": "2026-12-21T08:43:50.822203+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -524,7 +524,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PVD/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PVD/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:44:38.120801+00:00",
+        "checked_at": "2026-12-21T08:43:53.474609+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -533,7 +533,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.88,
         "market_cap": 15075.811,
         "source_url": "https://stockanalysis.com/quote/hose/PVD/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:38.442016+00:00"
+        "checked_at": "2026-12-21T08:43:54.001073+00:00"
       },
       "errors": [],
       "history": {
@@ -626,7 +626,7 @@ window.COMPANY_COMPARISON = {
           70.938
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PVD/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:38.120801+00:00",
+        "checked_at": "2026-12-21T08:43:53.474609+00:00",
         "duplicates": []
       }
     },
@@ -656,7 +656,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/PVS/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/PVS/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:44:38.104527+00:00",
+        "checked_at": "2026-12-21T08:43:54.236774+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -680,7 +680,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/PVS/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/PVS/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:44:40.716952+00:00",
+        "checked_at": "2026-12-21T08:43:57.047187+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -689,7 +689,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.06,
         "market_cap": 16631.251,
         "source_url": "https://stockanalysis.com/quote/hnx/PVS/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:40.851174+00:00"
+        "checked_at": "2026-12-21T08:43:57.143307+00:00"
       },
       "errors": [],
       "history": {
@@ -782,7 +782,7 @@ window.COMPANY_COMPARISON = {
           315.217
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/PVS/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:40.716952+00:00",
+        "checked_at": "2026-12-21T08:43:57.047187+00:00",
         "duplicates": []
       }
     },
@@ -812,7 +812,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PVT/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PVT/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:47.368232+00:00",
+        "checked_at": "2026-12-21T08:47:26.313272+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -836,7 +836,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PVT/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PVT/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:48.245317+00:00",
+        "checked_at": "2026-12-21T08:47:28.707277+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -845,7 +845,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.02,
         "market_cap": 10079.919,
         "source_url": "https://stockanalysis.com/quote/hose/PVT/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:49.783626+00:00"
+        "checked_at": "2026-12-21T08:47:29.203578+00:00"
       },
       "errors": [],
       "history": {
@@ -938,7 +938,7 @@ window.COMPANY_COMPARISON = {
           375.131
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PVT/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:48.245317+00:00",
+        "checked_at": "2026-12-21T08:47:29.170930+00:00",
         "duplicates": []
       }
     },
@@ -968,7 +968,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SBT/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SBT/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:44:43.575918+00:00",
+        "checked_at": "2026-12-21T08:44:01.495551+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -992,7 +992,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SBT/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SBT/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:44:45.901899+00:00",
+        "checked_at": "2026-12-21T08:44:02.901346+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -1001,7 +1001,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.67,
         "market_cap": 20375.025,
         "source_url": "https://stockanalysis.com/quote/hose/SBT/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:45.645256+00:00"
+        "checked_at": "2026-12-21T08:44:03.510709+00:00"
       },
       "errors": [],
       "history": {
@@ -1094,7 +1094,7 @@ window.COMPANY_COMPARISON = {
           144.77
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SBT/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:45.987560+00:00",
+        "checked_at": "2026-12-21T08:44:02.901346+00:00",
         "duplicates": []
       }
     },
@@ -1146,7 +1146,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/SLS/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/SLS/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:44:47.285355+00:00",
+        "checked_at": "2026-12-21T08:44:05.788752+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -1170,7 +1170,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/SLS/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/SLS/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:44:48.280033+00:00",
+        "checked_at": "2026-12-21T08:44:06.341205+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -1179,7 +1179,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.64,
         "market_cap": 1148.595,
         "source_url": "https://stockanalysis.com/quote/hnx/SLS/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:49.250669+00:00"
+        "checked_at": "2026-12-21T08:44:09.243992+00:00"
       },
       "errors": [],
       "history": {
@@ -1272,7 +1272,7 @@ window.COMPANY_COMPARISON = {
           22.562
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/SLS/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:48.280033+00:00",
+        "checked_at": "2026-12-21T08:44:06.341205+00:00",
         "duplicates": [
           "Q2/2026"
         ]
@@ -1304,7 +1304,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/LSS/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/LSS/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:44:49.314754+00:00",
+        "checked_at": "2026-12-21T08:44:08.776845+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -1328,7 +1328,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/LSS/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/LSS/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:44:50.791411+00:00",
+        "checked_at": "2026-12-21T08:44:10.118227+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -1337,7 +1337,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.37,
         "market_cap": 665.297,
         "source_url": "https://stockanalysis.com/quote/hose/LSS/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:51.136016+00:00"
+        "checked_at": "2026-12-21T08:44:11.613517+00:00"
       },
       "errors": [],
       "history": {
@@ -1430,7 +1430,7 @@ window.COMPANY_COMPARISON = {
           12.206
         ],
         "source_url": "https://stockanalysis.com/quote/hose/LSS/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:50.791411+00:00",
+        "checked_at": "2026-12-21T08:44:10.118227+00:00",
         "duplicates": []
       }
     },
@@ -1460,7 +1460,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/KTS/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/KTS/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:44:51.609470+00:00",
+        "checked_at": "2026-12-21T08:44:11.034057+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -1484,7 +1484,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/KTS/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/KTS/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:44:52.584854+00:00",
+        "checked_at": "2026-12-21T08:44:12.442685+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -1493,7 +1493,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.39,
         "market_cap": 100.386,
         "source_url": "https://stockanalysis.com/quote/hnx/KTS/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:53.755377+00:00"
+        "checked_at": "2026-12-21T08:44:13.604196+00:00"
       },
       "errors": [],
       "history": {
@@ -1586,7 +1586,7 @@ window.COMPANY_COMPARISON = {
           0.314
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/KTS/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:52.584854+00:00",
+        "checked_at": "2026-12-21T08:44:12.442685+00:00",
         "duplicates": [
           "Q2/2026"
         ]
@@ -1618,7 +1618,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/POW/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/POW/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:44:53.785505+00:00",
+        "checked_at": "2026-12-21T08:44:13.644941+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -1642,7 +1642,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/POW/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/POW/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:44:56.071757+00:00",
+        "checked_at": "2026-12-21T08:44:15.470707+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -1651,7 +1651,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.92,
         "market_cap": 39728.602,
         "source_url": "https://stockanalysis.com/quote/hose/POW/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:56.184974+00:00"
+        "checked_at": "2026-12-21T08:44:16.312119+00:00"
       },
       "errors": [],
       "history": {
@@ -1744,7 +1744,7 @@ window.COMPANY_COMPARISON = {
           1859.572
         ],
         "source_url": "https://stockanalysis.com/quote/hose/POW/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:56.071757+00:00",
+        "checked_at": "2026-12-21T08:44:15.470707+00:00",
         "duplicates": []
       }
     },
@@ -1774,7 +1774,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/NT2/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/NT2/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:44:56.173874+00:00",
+        "checked_at": "2026-12-21T08:44:16.144009+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -1798,7 +1798,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/NT2/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/NT2/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:44:57.890568+00:00",
+        "checked_at": "2026-12-21T08:44:18.619061+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -1807,7 +1807,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.2,
         "market_cap": 6491.604,
         "source_url": "https://stockanalysis.com/quote/hose/NT2/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:58.510892+00:00"
+        "checked_at": "2026-12-21T08:44:18.697739+00:00"
       },
       "errors": [],
       "history": {
@@ -1900,7 +1900,7 @@ window.COMPANY_COMPARISON = {
           418.613
         ],
         "source_url": "https://stockanalysis.com/quote/hose/NT2/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:44:58.276841+00:00",
+        "checked_at": "2026-12-21T08:44:18.619061+00:00",
         "duplicates": []
       }
     },
@@ -1930,7 +1930,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PPC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PPC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:44:59.510193+00:00",
+        "checked_at": "2026-12-21T08:44:18.909773+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -1954,7 +1954,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PPC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PPC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:00.487265+00:00",
+        "checked_at": "2026-12-21T08:44:20.904344+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -1963,7 +1963,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.57,
         "market_cap": 2532.843,
         "source_url": "https://stockanalysis.com/quote/hose/PPC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:01.059890+00:00"
+        "checked_at": "2026-12-21T08:44:20.962415+00:00"
       },
       "errors": [],
       "history": {
@@ -2056,7 +2056,7 @@ window.COMPANY_COMPARISON = {
           4.117
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PPC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:00.487265+00:00",
+        "checked_at": "2026-12-21T08:44:20.904344+00:00",
         "duplicates": []
       }
     },
@@ -2087,8 +2087,8 @@ window.COMPANY_COMPARISON = {
       "quote": null,
       "errors": [
         "income_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/HND/financials/income-statement/",
-        "balance_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/HND/financials/balance-sheet/",
         "income_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/HND/financials/income-statement/?p=quarterly",
+        "balance_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/HND/financials/balance-sheet/",
         "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/HND/financials/balance-sheet/?p=quarterly",
         "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/HND/financials/ratios/?p=quarterly"
       ],
@@ -2120,7 +2120,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BTP/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/BTP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:02.557515+00:00",
+        "checked_at": "2026-12-21T08:44:24.067045+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -2144,7 +2144,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BTP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/BTP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:03.819178+00:00",
+        "checked_at": "2026-12-21T08:44:24.497218+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -2153,7 +2153,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.37,
         "market_cap": 393.156,
         "source_url": "https://stockanalysis.com/quote/hose/BTP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:04.472354+00:00"
+        "checked_at": "2026-12-21T08:44:25.844238+00:00"
       },
       "errors": [],
       "history": {
@@ -2246,7 +2246,7 @@ window.COMPANY_COMPARISON = {
           -6.5
         ],
         "source_url": "https://stockanalysis.com/quote/hose/BTP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:03.819178+00:00",
+        "checked_at": "2026-12-21T08:44:24.497218+00:00",
         "duplicates": []
       }
     },
@@ -2276,7 +2276,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/REE/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/REE/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:04.892258+00:00",
+        "checked_at": "2026-12-21T08:44:25.408189+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -2300,16 +2300,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/REE/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/REE/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:06.028148+00:00",
+        "checked_at": "2026-12-21T08:44:27.221222+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
-        "pe": 10.09,
+        "date": "2026-12-18",
+        "pe": 9.92,
         "pb": 1.23,
-        "market_cap": 27803.597,
+        "market_cap": 27336.048,
         "source_url": "https://stockanalysis.com/quote/hose/REE/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:07.238014+00:00"
+        "checked_at": "2026-12-21T08:44:29.596411+00:00"
       },
       "errors": [],
       "history": {
@@ -2402,7 +2402,7 @@ window.COMPANY_COMPARISON = {
           787.999
         ],
         "source_url": "https://stockanalysis.com/quote/hose/REE/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:06.028148+00:00",
+        "checked_at": "2026-12-21T08:44:27.221222+00:00",
         "duplicates": []
       }
     },
@@ -2432,7 +2432,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VSH/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VSH/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:07.305380+00:00",
+        "checked_at": "2026-12-21T08:44:29.683424+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -2456,7 +2456,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VSH/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VSH/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:09.761127+00:00",
+        "checked_at": "2026-12-21T08:44:31.866602+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -2465,7 +2465,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.93,
         "market_cap": 9378.777,
         "source_url": "https://stockanalysis.com/quote/hose/VSH/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:10.095594+00:00"
+        "checked_at": "2026-12-21T08:44:32.202089+00:00"
       },
       "errors": [],
       "history": {
@@ -2558,7 +2558,7 @@ window.COMPANY_COMPARISON = {
           120.828
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VSH/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:09.761127+00:00",
+        "checked_at": "2026-12-21T08:44:31.866602+00:00",
         "duplicates": []
       }
     },
@@ -2588,7 +2588,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/CHP/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/CHP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:09.825279+00:00",
+        "checked_at": "2026-12-21T08:44:31.849901+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -2612,7 +2612,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/CHP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/CHP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:12.173218+00:00",
+        "checked_at": "2026-12-21T08:44:34.873849+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -2621,7 +2621,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.27,
         "market_cap": 4154.29,
         "source_url": "https://stockanalysis.com/quote/hose/CHP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:12.632514+00:00"
+        "checked_at": "2026-12-21T08:44:34.871451+00:00"
       },
       "errors": [],
       "history": {
@@ -2714,7 +2714,7 @@ window.COMPANY_COMPARISON = {
           65.907
         ],
         "source_url": "https://stockanalysis.com/quote/hose/CHP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:12.173218+00:00",
+        "checked_at": "2026-12-21T08:44:34.892157+00:00",
         "duplicates": []
       }
     },
@@ -2744,7 +2744,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SBA/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SBA/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:12.755761+00:00",
+        "checked_at": "2026-12-21T08:44:35.352585+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -2768,7 +2768,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SBA/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SBA/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:14.937987+00:00",
+        "checked_at": "2026-12-21T08:44:37.547025+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -2777,7 +2777,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.38,
         "market_cap": 1390.928,
         "source_url": "https://stockanalysis.com/quote/hose/SBA/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:14.896509+00:00"
+        "checked_at": "2026-12-21T08:44:37.914915+00:00"
       },
       "errors": [],
       "history": {
@@ -2870,7 +2870,7 @@ window.COMPANY_COMPARISON = {
           21.176
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SBA/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:14.937987+00:00",
+        "checked_at": "2026-12-21T08:44:37.547025+00:00",
         "duplicates": []
       }
     },
@@ -2900,7 +2900,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TMP/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TMP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:14.809541+00:00",
+        "checked_at": "2026-12-21T08:44:39.188076+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -2924,7 +2924,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TMP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TMP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:17.083060+00:00",
+        "checked_at": "2026-12-21T08:44:39.952612+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -2933,7 +2933,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.85,
         "market_cap": 3318.0,
         "source_url": "https://stockanalysis.com/quote/hose/TMP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:17.023856+00:00"
+        "checked_at": "2026-12-21T08:44:40.757180+00:00"
       },
       "errors": [],
       "history": {
@@ -3026,7 +3026,7 @@ window.COMPANY_COMPARISON = {
           124.01
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TMP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:17.083060+00:00",
+        "checked_at": "2026-12-21T08:44:39.952612+00:00",
         "duplicates": []
       }
     },
@@ -3056,7 +3056,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SHP/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SHP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:17.880554+00:00",
+        "checked_at": "2026-12-21T08:44:41.159101+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -3080,7 +3080,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SHP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SHP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:18.816277+00:00",
+        "checked_at": "2026-12-21T08:44:42.320710+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -3089,7 +3089,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.51,
         "market_cap": 3162.699,
         "source_url": "https://stockanalysis.com/quote/hose/SHP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:19.785249+00:00"
+        "checked_at": "2026-12-21T08:44:44.035897+00:00"
       },
       "errors": [],
       "history": {
@@ -3182,7 +3182,7 @@ window.COMPANY_COMPARISON = {
           132.216
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SHP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:18.816277+00:00",
+        "checked_at": "2026-12-21T08:44:42.320710+00:00",
         "duplicates": []
       }
     },
@@ -3212,7 +3212,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GEG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/GEG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:20.133704+00:00",
+        "checked_at": "2026-12-21T08:44:44.054060+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -3236,7 +3236,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GEG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/GEG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:21.111697+00:00",
+        "checked_at": "2026-12-21T08:44:45.766709+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -3245,7 +3245,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.88,
         "market_cap": 4138.426,
         "source_url": "https://stockanalysis.com/quote/hose/GEG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:22.281164+00:00"
+        "checked_at": "2026-12-21T08:44:46.846986+00:00"
       },
       "errors": [],
       "history": {
@@ -3338,7 +3338,7 @@ window.COMPANY_COMPARISON = {
           89.713
         ],
         "source_url": "https://stockanalysis.com/quote/hose/GEG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:21.111697+00:00",
+        "checked_at": "2026-12-21T08:44:45.766709+00:00",
         "duplicates": []
       }
     },
@@ -3368,7 +3368,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HDG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HDG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:21.987146+00:00",
+        "checked_at": "2026-12-21T08:44:46.806935+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -3392,7 +3392,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HDG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HDG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:23.516445+00:00",
+        "checked_at": "2026-12-21T08:44:48.955148+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -3401,7 +3401,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.91,
         "market_cap": 6490.969,
         "source_url": "https://stockanalysis.com/quote/hose/HDG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:24.769896+00:00"
+        "checked_at": "2026-12-21T08:44:50.085294+00:00"
       },
       "errors": [],
       "history": {
@@ -3494,7 +3494,7 @@ window.COMPANY_COMPARISON = {
           163.424
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HDG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:23.516445+00:00",
+        "checked_at": "2026-12-21T08:44:48.955148+00:00",
         "duplicates": []
       }
     },
@@ -3524,7 +3524,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TTA/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TTA/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:24.436261+00:00",
+        "checked_at": "2026-12-21T08:44:49.555442+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -3548,7 +3548,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TTA/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TTA/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:25.723910+00:00",
+        "checked_at": "2026-12-21T08:44:50.797465+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -3557,7 +3557,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.72,
         "market_cap": 1821.303,
         "source_url": "https://stockanalysis.com/quote/hose/TTA/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:26.579667+00:00"
+        "checked_at": "2026-12-21T08:44:52.080514+00:00"
       },
       "errors": [],
       "history": {
@@ -3650,7 +3650,7 @@ window.COMPANY_COMPARISON = {
           74.346
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TTA/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:25.723910+00:00",
+        "checked_at": "2026-12-21T08:44:50.797465+00:00",
         "duplicates": []
       }
     },
@@ -3680,7 +3680,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PC1/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PC1/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:26.434991+00:00",
+        "checked_at": "2026-12-21T08:44:52.218443+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -3704,7 +3704,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PC1/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PC1/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:28.852323+00:00",
+        "checked_at": "2026-12-21T08:44:54.037777+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -3713,7 +3713,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.19,
         "market_cap": 8277.118,
         "source_url": "https://stockanalysis.com/quote/hose/PC1/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:29.384427+00:00"
+        "checked_at": "2026-12-21T08:44:54.789912+00:00"
       },
       "errors": [],
       "history": {
@@ -3806,7 +3806,7 @@ window.COMPANY_COMPARISON = {
           257.774
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PC1/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:28.852323+00:00",
+        "checked_at": "2026-12-21T08:44:54.037777+00:00",
         "duplicates": []
       }
     },
@@ -3836,7 +3836,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TV2/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TV2/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:29.389642+00:00",
+        "checked_at": "2026-12-21T08:44:54.494081+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -3860,7 +3860,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TV2/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TV2/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:32.411555+00:00",
+        "checked_at": "2026-12-21T08:44:55.881437+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -3869,7 +3869,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.32,
         "market_cap": 1762.433,
         "source_url": "https://stockanalysis.com/quote/hose/TV2/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:32.568293+00:00"
+        "checked_at": "2026-12-21T08:44:57.563857+00:00"
       },
       "errors": [],
       "history": {
@@ -3962,7 +3962,7 @@ window.COMPANY_COMPARISON = {
           60.765
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TV2/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:32.411555+00:00",
+        "checked_at": "2026-12-21T08:44:55.881437+00:00",
         "duplicates": []
       }
     },
@@ -3992,7 +3992,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GEX/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/GEX/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:32.689073+00:00",
+        "checked_at": "2026-12-21T08:44:56.996944+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -4016,7 +4016,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GEX/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/GEX/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:35.110642+00:00",
+        "checked_at": "2026-12-21T08:44:58.325383+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -4025,7 +4025,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.21,
         "market_cap": 24272.144,
         "source_url": "https://stockanalysis.com/quote/hose/GEX/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:35.131934+00:00"
+        "checked_at": "2026-12-21T08:45:00.307859+00:00"
       },
       "errors": [],
       "history": {
@@ -4118,7 +4118,7 @@ window.COMPANY_COMPARISON = {
           245.927
         ],
         "source_url": "https://stockanalysis.com/quote/hose/GEX/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:35.110642+00:00",
+        "checked_at": "2026-12-21T08:44:58.325383+00:00",
         "duplicates": []
       }
     },
@@ -4148,7 +4148,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VHM/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VHM/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:35.655427+00:00",
+        "checked_at": "2026-12-21T08:45:00.003452+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -4172,16 +4172,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VHM/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VHM/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:36.721204+00:00",
+        "checked_at": "2026-12-21T08:45:02.294349+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
-        "pe": 4.72,
+        "date": "2026-12-18",
+        "pe": 4.55,
         "pb": 1.59,
-        "market_cap": 455101.25,
+        "market_cap": 438671.602,
         "source_url": "https://stockanalysis.com/quote/hose/VHM/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:37.678564+00:00"
+        "checked_at": "2026-12-21T08:45:02.929417+00:00"
       },
       "errors": [],
       "history": {
@@ -4274,7 +4274,7 @@ window.COMPANY_COMPARISON = {
           23146.135
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VHM/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:36.721204+00:00",
+        "checked_at": "2026-12-21T08:45:02.294349+00:00",
         "duplicates": []
       }
     },
@@ -4304,7 +4304,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/NVL/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/NVL/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:38.311725+00:00",
+        "checked_at": "2026-12-21T08:45:02.931307+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -4328,7 +4328,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/NVL/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/NVL/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:39.218521+00:00",
+        "checked_at": "2026-12-21T08:45:05.560276+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -4337,7 +4337,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.48,
         "market_cap": 23996.659,
         "source_url": "https://stockanalysis.com/quote/hose/NVL/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:40.352384+00:00"
+        "checked_at": "2026-12-21T08:45:05.645287+00:00"
       },
       "errors": [],
       "history": {
@@ -4430,7 +4430,7 @@ window.COMPANY_COMPARISON = {
           1118.731
         ],
         "source_url": "https://stockanalysis.com/quote/hose/NVL/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:39.218521+00:00",
+        "checked_at": "2026-12-21T08:45:05.560276+00:00",
         "duplicates": []
       }
     },
@@ -4460,7 +4460,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/KDH/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/KDH/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:40.222204+00:00",
+        "checked_at": "2026-12-21T08:45:05.925993+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -4484,7 +4484,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/KDH/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/KDH/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:41.601521+00:00",
+        "checked_at": "2026-12-21T08:45:08.138406+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -4493,7 +4493,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.85,
         "market_cap": 16047.673,
         "source_url": "https://stockanalysis.com/quote/hose/KDH/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:43.043453+00:00"
+        "checked_at": "2026-12-21T08:45:08.263824+00:00"
       },
       "errors": [],
       "history": {
@@ -4586,7 +4586,7 @@ window.COMPANY_COMPARISON = {
           175.646
         ],
         "source_url": "https://stockanalysis.com/quote/hose/KDH/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:41.601521+00:00",
+        "checked_at": "2026-12-21T08:45:08.138406+00:00",
         "duplicates": []
       }
     },
@@ -4616,7 +4616,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/NLG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/NLG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:42.826957+00:00",
+        "checked_at": "2026-12-21T08:45:08.616830+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -4640,7 +4640,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/NLG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/NLG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:45.182915+00:00",
+        "checked_at": "2026-12-21T08:45:10.566684+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -4649,7 +4649,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.71,
         "market_cap": 9022.811,
         "source_url": "https://stockanalysis.com/quote/hose/NLG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:45.712743+00:00"
+        "checked_at": "2026-12-21T08:45:11.010236+00:00"
       },
       "errors": [],
       "history": {
@@ -4742,7 +4742,7 @@ window.COMPANY_COMPARISON = {
           4.799
         ],
         "source_url": "https://stockanalysis.com/quote/hose/NLG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:45.652461+00:00",
+        "checked_at": "2026-12-21T08:45:10.566684+00:00",
         "duplicates": []
       }
     },
@@ -4772,7 +4772,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DXG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/DXG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:45.211326+00:00",
+        "checked_at": "2026-12-21T08:45:11.350883+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -4796,7 +4796,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DXG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/DXG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:47.432097+00:00",
+        "checked_at": "2026-12-21T08:45:13.359606+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -4805,7 +4805,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.85,
         "market_cap": 12186.489,
         "source_url": "https://stockanalysis.com/quote/hose/DXG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:47.761792+00:00"
+        "checked_at": "2026-12-21T08:45:13.818989+00:00"
       },
       "errors": [],
       "history": {
@@ -4898,7 +4898,7 @@ window.COMPANY_COMPARISON = {
           15.245
         ],
         "source_url": "https://stockanalysis.com/quote/hose/DXG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:47.432097+00:00",
+        "checked_at": "2026-12-21T08:45:13.359606+00:00",
         "duplicates": []
       }
     },
@@ -4928,7 +4928,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PDR/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PDR/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:48.238797+00:00",
+        "checked_at": "2026-12-21T08:45:13.789475+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -4952,7 +4952,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PDR/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PDR/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:49.531970+00:00",
+        "checked_at": "2026-12-21T08:45:16.133072+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -4961,7 +4961,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.81,
         "market_cap": 10177.656,
         "source_url": "https://stockanalysis.com/quote/hose/PDR/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:50.414097+00:00"
+        "checked_at": "2026-12-21T08:45:16.750707+00:00"
       },
       "errors": [],
       "history": {
@@ -5054,7 +5054,7 @@ window.COMPANY_COMPARISON = {
           10.187
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PDR/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:49.531970+00:00",
+        "checked_at": "2026-12-21T08:45:16.133072+00:00",
         "duplicates": []
       }
     },
@@ -5084,7 +5084,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DIG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/DIG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:50.577082+00:00",
+        "checked_at": "2026-12-21T08:45:16.780544+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -5108,7 +5108,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DIG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/DIG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:52.510762+00:00",
+        "checked_at": "2026-12-21T08:45:18.765689+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -5117,7 +5117,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.74,
         "market_cap": 7513.316,
         "source_url": "https://stockanalysis.com/quote/hose/DIG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:53.008272+00:00"
+        "checked_at": "2026-12-21T08:45:18.783296+00:00"
       },
       "errors": [],
       "history": {
@@ -5210,7 +5210,7 @@ window.COMPANY_COMPARISON = {
           76.997
         ],
         "source_url": "https://stockanalysis.com/quote/hose/DIG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:53.014304+00:00",
+        "checked_at": "2026-12-21T08:45:18.765689+00:00",
         "duplicates": []
       }
     },
@@ -5240,7 +5240,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/CEO/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/CEO/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:53.066833+00:00",
+        "checked_at": "2026-12-21T08:45:19.628907+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -5264,7 +5264,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/CEO/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/CEO/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:55.226889+00:00",
+        "checked_at": "2026-12-21T08:45:20.685386+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -5273,7 +5273,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.97,
         "market_cap": 6136.49,
         "source_url": "https://stockanalysis.com/quote/hnx/CEO/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:55.276235+00:00"
+        "checked_at": "2026-12-21T08:45:21.840519+00:00"
       },
       "errors": [],
       "history": {
@@ -5366,7 +5366,7 @@ window.COMPANY_COMPARISON = {
           40.941
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/CEO/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:55.226889+00:00",
+        "checked_at": "2026-12-21T08:45:20.685386+00:00",
         "duplicates": []
       }
     },
@@ -5396,7 +5396,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/AGG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/AGG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:55.678351+00:00",
+        "checked_at": "2026-12-21T08:45:22.495425+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -5420,7 +5420,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/AGG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/AGG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:57.658324+00:00",
+        "checked_at": "2026-12-21T08:45:23.169714+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -5429,7 +5429,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.36,
         "market_cap": 1360.35,
         "source_url": "https://stockanalysis.com/quote/hose/AGG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:57.695899+00:00"
+        "checked_at": "2026-12-21T08:45:24.880923+00:00"
       },
       "errors": [],
       "history": {
@@ -5522,7 +5522,7 @@ window.COMPANY_COMPARISON = {
           15.348
         ],
         "source_url": "https://stockanalysis.com/quote/hose/AGG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:57.658324+00:00",
+        "checked_at": "2026-12-21T08:45:23.169714+00:00",
         "duplicates": [
           "Q2/2022",
           "Q4/2022",
@@ -5557,7 +5557,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TCH/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TCH/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:45:58.220140+00:00",
+        "checked_at": "2026-12-21T08:45:24.381746+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -5581,7 +5581,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TCH/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TCH/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:45:59.642092+00:00",
+        "checked_at": "2026-12-21T08:45:25.506073+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -5590,7 +5590,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.97,
         "market_cap": 11839.091,
         "source_url": "https://stockanalysis.com/quote/hose/TCH/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:00.464973+00:00"
+        "checked_at": "2026-12-21T08:45:27.241007+00:00"
       },
       "errors": [],
       "history": {
@@ -5683,7 +5683,7 @@ window.COMPANY_COMPARISON = {
           537.233
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TCH/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:45:59.642092+00:00",
+        "checked_at": "2026-12-21T08:45:25.506073+00:00",
         "duplicates": [
           "Q1/2023"
         ]
@@ -5715,7 +5715,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/NTL/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/NTL/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:00.698391+00:00",
+        "checked_at": "2026-12-21T08:45:27.353801+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -5739,16 +5739,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/NTL/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/NTL/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:02.139831+00:00",
+        "checked_at": "2026-12-21T08:45:29.751545+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
         "date": "2026-12-17",
         "pe": 48.74,
-        "pb": 0.87,
+        "pb": 0.85,
         "market_cap": 1408.868,
         "source_url": "https://stockanalysis.com/quote/hose/NTL/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:03.312144+00:00"
+        "checked_at": "2026-12-21T08:45:29.939810+00:00"
       },
       "errors": [],
       "history": {
@@ -5841,7 +5841,7 @@ window.COMPANY_COMPARISON = {
           4.764
         ],
         "source_url": "https://stockanalysis.com/quote/hose/NTL/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:02.139831+00:00",
+        "checked_at": "2026-12-21T08:45:29.771768+00:00",
         "duplicates": []
       }
     },
@@ -5871,7 +5871,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/KBC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/KBC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:03.131250+00:00",
+        "checked_at": "2026-12-21T08:45:29.470594+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -5895,7 +5895,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/KBC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/KBC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:05.885311+00:00",
+        "checked_at": "2026-12-21T08:45:31.546887+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -5904,7 +5904,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.94,
         "market_cap": 24485.624,
         "source_url": "https://stockanalysis.com/quote/hose/KBC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:05.840104+00:00"
+        "checked_at": "2026-12-21T08:45:32.147692+00:00"
       },
       "errors": [],
       "history": {
@@ -5997,7 +5997,7 @@ window.COMPANY_COMPARISON = {
           911.255
         ],
         "source_url": "https://stockanalysis.com/quote/hose/KBC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:05.885311+00:00",
+        "checked_at": "2026-12-21T08:45:31.546887+00:00",
         "duplicates": []
       }
     },
@@ -6027,7 +6027,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/IDC/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/IDC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:05.840341+00:00",
+        "checked_at": "2026-12-21T08:45:32.424851+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -6051,7 +6051,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/IDC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/IDC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:07.973010+00:00",
+        "checked_at": "2026-12-21T08:45:34.604108+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -6060,7 +6060,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.04,
         "market_cap": 14819.364,
         "source_url": "https://stockanalysis.com/quote/hnx/IDC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:07.935589+00:00"
+        "checked_at": "2026-12-21T08:45:34.929969+00:00"
       },
       "errors": [],
       "history": {
@@ -6153,7 +6153,7 @@ window.COMPANY_COMPARISON = {
           492.84
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/IDC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:07.973010+00:00",
+        "checked_at": "2026-12-21T08:45:34.604108+00:00",
         "duplicates": []
       }
     },
@@ -6183,7 +6183,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BCM/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/BCM/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:08.768380+00:00",
+        "checked_at": "2026-12-21T08:45:34.931978+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -6207,7 +6207,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BCM/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/BCM/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:10.407977+00:00",
+        "checked_at": "2026-12-21T08:45:38.059985+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -6216,7 +6216,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.46,
         "market_cap": 32602.5,
         "source_url": "https://stockanalysis.com/quote/hose/BCM/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:11.217589+00:00"
+        "checked_at": "2026-12-21T08:45:37.957760+00:00"
       },
       "errors": [],
       "history": {
@@ -6309,7 +6309,7 @@ window.COMPANY_COMPARISON = {
           563.317
         ],
         "source_url": "https://stockanalysis.com/quote/hose/BCM/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:10.407977+00:00",
+        "checked_at": "2026-12-21T08:45:38.069529+00:00",
         "duplicates": []
       }
     },
@@ -6339,7 +6339,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SZC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SZC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:11.339943+00:00",
+        "checked_at": "2026-12-21T08:45:37.985514+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -6363,7 +6363,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SZC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SZC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:12.271578+00:00",
+        "checked_at": "2026-12-21T08:45:40.082013+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -6372,7 +6372,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.11,
         "market_cap": 3392.734,
         "source_url": "https://stockanalysis.com/quote/hose/SZC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:13.457289+00:00"
+        "checked_at": "2026-12-21T08:45:40.656857+00:00"
       },
       "errors": [],
       "history": {
@@ -6465,7 +6465,7 @@ window.COMPANY_COMPARISON = {
           21.614
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SZC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:12.271578+00:00",
+        "checked_at": "2026-12-21T08:45:40.518942+00:00",
         "duplicates": []
       }
     },
@@ -6495,7 +6495,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SIP/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SIP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:13.462537+00:00",
+        "checked_at": "2026-12-21T08:45:41.273388+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -6519,7 +6519,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SIP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SIP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:15.331654+00:00",
+        "checked_at": "2026-12-21T08:45:43.575073+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -6528,7 +6528,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.99,
         "market_cap": 10289.8,
         "source_url": "https://stockanalysis.com/quote/hose/SIP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:15.744859+00:00"
+        "checked_at": "2026-12-21T08:45:44.010613+00:00"
       },
       "errors": [],
       "history": {
@@ -6621,7 +6621,7 @@ window.COMPANY_COMPARISON = {
           344.379
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SIP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:15.331654+00:00",
+        "checked_at": "2026-12-21T08:45:43.575073+00:00",
         "duplicates": []
       }
     },
@@ -6651,7 +6651,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VGC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VGC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:33.975148+00:00",
+        "checked_at": "2026-12-21T08:48:16.517169+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -6675,7 +6675,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VGC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VGC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:35.882661+00:00",
+        "checked_at": "2026-12-21T08:48:18.296869+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -6684,7 +6684,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.97,
         "market_cap": 17485.65,
         "source_url": "https://stockanalysis.com/quote/hose/VGC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:36.584571+00:00"
+        "checked_at": "2026-12-21T08:48:18.617101+00:00"
       },
       "errors": [],
       "history": {
@@ -6777,7 +6777,7 @@ window.COMPANY_COMPARISON = {
           463.718
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VGC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:35.882661+00:00",
+        "checked_at": "2026-12-21T08:48:18.296869+00:00",
         "duplicates": []
       }
     },
@@ -6807,7 +6807,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/LHG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/LHG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:18.689755+00:00",
+        "checked_at": "2026-12-21T08:45:48.444496+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -6831,7 +6831,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/LHG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/LHG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:19.228071+00:00",
+        "checked_at": "2026-12-21T08:45:50.810543+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -6840,7 +6840,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.67,
         "market_cap": 1295.311,
         "source_url": "https://stockanalysis.com/quote/hose/LHG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:20.958797+00:00"
+        "checked_at": "2026-12-21T08:45:50.980473+00:00"
       },
       "errors": [],
       "history": {
@@ -6933,7 +6933,7 @@ window.COMPANY_COMPARISON = {
           53.813
         ],
         "source_url": "https://stockanalysis.com/quote/hose/LHG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:19.228071+00:00",
+        "checked_at": "2026-12-21T08:45:50.810543+00:00",
         "duplicates": []
       }
     },
@@ -6963,7 +6963,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VRE/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VRE/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:20.333716+00:00",
+        "checked_at": "2026-12-21T08:45:51.297107+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -6987,7 +6987,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VRE/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VRE/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:21.658337+00:00",
+        "checked_at": "2026-12-21T08:45:53.764198+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -6996,7 +6996,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.02,
         "market_cap": 51808.86,
         "source_url": "https://stockanalysis.com/quote/hose/VRE/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:22.782563+00:00"
+        "checked_at": "2026-12-21T08:45:53.761618+00:00"
       },
       "errors": [],
       "history": {
@@ -7089,7 +7089,7 @@ window.COMPANY_COMPARISON = {
           1522.067
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VRE/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:21.658337+00:00",
+        "checked_at": "2026-12-21T08:45:53.764198+00:00",
         "duplicates": []
       }
     },
@@ -7119,7 +7119,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DXS/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/DXS/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:22.557521+00:00",
+        "checked_at": "2026-12-21T08:45:55.311805+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -7143,16 +7143,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DXS/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/DXS/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:24.744834+00:00",
+        "checked_at": "2026-12-21T08:45:56.929823+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
-        "pe": 17.75,
+        "date": "2026-12-18",
+        "pe": 16.6,
         "pb": 0.38,
-        "market_cap": 2420.651,
+        "market_cap": 2264.293,
         "source_url": "https://stockanalysis.com/quote/hose/DXS/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:24.744716+00:00"
+        "checked_at": "2026-12-21T08:45:57.697788+00:00"
       },
       "errors": [],
       "history": {
@@ -7245,7 +7245,7 @@ window.COMPANY_COMPARISON = {
           -23.18
         ],
         "source_url": "https://stockanalysis.com/quote/hose/DXS/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:24.744834+00:00",
+        "checked_at": "2026-12-21T08:45:56.929823+00:00",
         "duplicates": []
       }
     },
@@ -7275,7 +7275,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TCM/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TCM/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:25.183242+00:00",
+        "checked_at": "2026-12-21T08:45:58.499912+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -7299,7 +7299,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TCM/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TCM/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:27.381678+00:00",
+        "checked_at": "2026-12-21T08:45:59.924644+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -7308,7 +7308,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.65,
         "market_cap": 1594.003,
         "source_url": "https://stockanalysis.com/quote/hose/TCM/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:27.665669+00:00"
+        "checked_at": "2026-12-21T08:46:00.878035+00:00"
       },
       "errors": [],
       "history": {
@@ -7401,7 +7401,7 @@ window.COMPANY_COMPARISON = {
           47.927
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TCM/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:27.381678+00:00",
+        "checked_at": "2026-12-21T08:45:59.924644+00:00",
         "duplicates": []
       }
     },
@@ -7431,7 +7431,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/TNG/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/TNG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:27.887038+00:00",
+        "checked_at": "2026-12-21T08:46:00.870587+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -7455,7 +7455,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/TNG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/TNG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:29.847790+00:00",
+        "checked_at": "2026-12-21T08:46:03.913033+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -7464,7 +7464,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.04,
         "market_cap": 2111.193,
         "source_url": "https://stockanalysis.com/quote/hnx/TNG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:30.395657+00:00"
+        "checked_at": "2026-12-21T08:46:03.500293+00:00"
       },
       "errors": [],
       "history": {
@@ -7557,7 +7557,7 @@ window.COMPANY_COMPARISON = {
           151.531
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/TNG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:29.847790+00:00",
+        "checked_at": "2026-12-21T08:46:03.913033+00:00",
         "duplicates": []
       }
     },
@@ -7587,7 +7587,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MSH/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/MSH/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:30.547525+00:00",
+        "checked_at": "2026-12-21T08:46:03.468138+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -7611,7 +7611,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MSH/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/MSH/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:32.832653+00:00",
+        "checked_at": "2026-12-21T08:46:06.684637+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -7620,7 +7620,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.47,
         "market_cap": 3229.353,
         "source_url": "https://stockanalysis.com/quote/hose/MSH/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:33.090979+00:00"
+        "checked_at": "2026-12-21T08:46:06.953825+00:00"
       },
       "errors": [],
       "history": {
@@ -7713,7 +7713,7 @@ window.COMPANY_COMPARISON = {
           196.266
         ],
         "source_url": "https://stockanalysis.com/quote/hose/MSH/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:32.840522+00:00",
+        "checked_at": "2026-12-21T08:46:06.684637+00:00",
         "duplicates": []
       }
     },
@@ -7743,7 +7743,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GIL/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/GIL/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:33.287349+00:00",
+        "checked_at": "2026-12-21T08:46:07.388848+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -7767,7 +7767,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GIL/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/GIL/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:34.944659+00:00",
+        "checked_at": "2026-12-21T08:46:09.571174+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -7776,7 +7776,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.34,
         "market_cap": 860.101,
         "source_url": "https://stockanalysis.com/quote/hose/GIL/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:35.610651+00:00"
+        "checked_at": "2026-12-21T08:46:10.016336+00:00"
       },
       "errors": [],
       "history": {
@@ -7869,7 +7869,7 @@ window.COMPANY_COMPARISON = {
           23.705
         ],
         "source_url": "https://stockanalysis.com/quote/hose/GIL/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:34.944659+00:00",
+        "checked_at": "2026-12-21T08:46:09.571174+00:00",
         "duplicates": []
       }
     },
@@ -7899,7 +7899,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/STK/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/STK/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:36.391176+00:00",
+        "checked_at": "2026-12-21T08:46:10.423925+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -7923,7 +7923,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/STK/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/STK/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:37.711264+00:00",
+        "checked_at": "2026-12-21T08:46:12.312827+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -7932,7 +7932,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.72,
         "market_cap": 1179.133,
         "source_url": "https://stockanalysis.com/quote/hose/STK/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:38.297111+00:00"
+        "checked_at": "2026-12-21T08:46:13.063397+00:00"
       },
       "errors": [],
       "history": {
@@ -8025,7 +8025,7 @@ window.COMPANY_COMPARISON = {
           -34.438
         ],
         "source_url": "https://stockanalysis.com/quote/hose/STK/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:37.711264+00:00",
+        "checked_at": "2026-12-21T08:46:12.312827+00:00",
         "duplicates": []
       }
     },
@@ -8055,7 +8055,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/ADS/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/ADS/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:38.183946+00:00",
+        "checked_at": "2026-12-21T08:46:13.670730+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -8079,7 +8079,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/ADS/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/ADS/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:39.870021+00:00",
+        "checked_at": "2026-12-21T08:46:14.705473+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -8088,7 +8088,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.58,
         "market_cap": 553.862,
         "source_url": "https://stockanalysis.com/quote/hose/ADS/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:40.224229+00:00"
+        "checked_at": "2026-12-21T08:46:15.742493+00:00"
       },
       "errors": [],
       "history": {
@@ -8153,7 +8153,7 @@ window.COMPANY_COMPARISON = {
           26.824
         ],
         "source_url": "https://stockanalysis.com/quote/hose/ADS/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:39.870021+00:00",
+        "checked_at": "2026-12-21T08:46:14.705473+00:00",
         "duplicates": []
       }
     },
@@ -8183,7 +8183,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HTG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HTG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:40.601670+00:00",
+        "checked_at": "2026-12-21T08:46:15.773468+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -8207,7 +8207,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HTG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HTG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:41.690175+00:00",
+        "checked_at": "2026-12-21T08:46:18.168265+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -8216,7 +8216,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.12,
         "market_cap": 1471.041,
         "source_url": "https://stockanalysis.com/quote/hose/HTG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:42.553838+00:00"
+        "checked_at": "2026-12-21T08:46:17.511041+00:00"
       },
       "errors": [],
       "history": {
@@ -8309,7 +8309,7 @@ window.COMPANY_COMPARISON = {
           108.235
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HTG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:41.690175+00:00",
+        "checked_at": "2026-12-21T08:46:18.194027+00:00",
         "duplicates": []
       }
     },
@@ -8324,8 +8324,8 @@ window.COMPANY_COMPARISON = {
       "errors": [
         "income_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGG/financials/income-statement/",
         "balance_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGG/financials/balance-sheet/",
-        "income_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGG/financials/income-statement/?p=quarterly",
         "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGG/financials/balance-sheet/?p=quarterly",
+        "income_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGG/financials/income-statement/?p=quarterly",
         "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGG/financials/ratios/?p=quarterly"
       ],
       "history": null
@@ -8339,11 +8339,11 @@ window.COMPANY_COMPARISON = {
       "quarter": null,
       "quote": null,
       "errors": [
-        "income_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGT/financials/income-statement/",
         "balance_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGT/financials/balance-sheet/",
+        "income_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGT/financials/income-statement/",
         "income_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGT/financials/income-statement/?p=quarterly",
-        "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGT/financials/balance-sheet/?p=quarterly",
-        "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGT/financials/ratios/?p=quarterly"
+        "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGT/financials/ratios/?p=quarterly",
+        "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/VGT/financials/balance-sheet/?p=quarterly"
       ],
       "history": null
     },
@@ -8373,7 +8373,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GMD/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/GMD/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:43.727119+00:00",
+        "checked_at": "2026-12-21T08:46:19.940269+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -8397,7 +8397,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GMD/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/GMD/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:45.420040+00:00",
+        "checked_at": "2026-12-21T08:46:21.445079+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -8406,7 +8406,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.23,
         "market_cap": 31687.732,
         "source_url": "https://stockanalysis.com/quote/hose/GMD/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:45.820031+00:00"
+        "checked_at": "2026-12-21T08:46:21.762728+00:00"
       },
       "errors": [],
       "history": {
@@ -8499,7 +8499,7 @@ window.COMPANY_COMPARISON = {
           443.906
         ],
         "source_url": "https://stockanalysis.com/quote/hose/GMD/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:45.420040+00:00",
+        "checked_at": "2026-12-21T08:46:21.445079+00:00",
         "duplicates": []
       }
     },
@@ -8530,10 +8530,10 @@ window.COMPANY_COMPARISON = {
       "quote": null,
       "errors": [
         "income_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/SGP/financials/income-statement/",
-        "balance_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/SGP/financials/balance-sheet/",
         "income_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/SGP/financials/income-statement/?p=quarterly",
-        "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/SGP/financials/ratios/?p=quarterly",
-        "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/SGP/financials/balance-sheet/?p=quarterly"
+        "balance_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/SGP/financials/balance-sheet/",
+        "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/SGP/financials/balance-sheet/?p=quarterly",
+        "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/SGP/financials/ratios/?p=quarterly"
       ],
       "history": null
     },
@@ -8563,7 +8563,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VSC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VSC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:47.401506+00:00",
+        "checked_at": "2026-12-21T08:46:23.360749+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -8587,7 +8587,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VSC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VSC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:49.038554+00:00",
+        "checked_at": "2026-12-21T08:46:25.124728+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -8596,7 +8596,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.82,
         "market_cap": 4567.318,
         "source_url": "https://stockanalysis.com/quote/hose/VSC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:49.772504+00:00"
+        "checked_at": "2026-12-21T08:46:26.061341+00:00"
       },
       "errors": [],
       "history": {
@@ -8689,7 +8689,7 @@ window.COMPANY_COMPARISON = {
           -9.43
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VSC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:49.038554+00:00",
+        "checked_at": "2026-12-21T08:46:25.124728+00:00",
         "duplicates": []
       }
     },
@@ -8719,7 +8719,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/CDN/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/CDN/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:50.013238+00:00",
+        "checked_at": "2026-12-21T08:46:26.250775+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -8743,7 +8743,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/CDN/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/CDN/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:50.958541+00:00",
+        "checked_at": "2026-12-21T08:46:27.424475+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -8752,7 +8752,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.18,
         "market_cap": 2742.3,
         "source_url": "https://stockanalysis.com/quote/hnx/CDN/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:51.945984+00:00"
+        "checked_at": "2026-12-21T08:46:28.410759+00:00"
       },
       "errors": [],
       "history": {
@@ -8845,7 +8845,7 @@ window.COMPANY_COMPARISON = {
           138.857
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/CDN/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:50.958541+00:00",
+        "checked_at": "2026-12-21T08:46:27.424475+00:00",
         "duplicates": []
       }
     },
@@ -8875,7 +8875,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DVP/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/DVP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:52.153738+00:00",
+        "checked_at": "2026-12-21T08:46:28.353562+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -8899,7 +8899,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DVP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/DVP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:52.931715+00:00",
+        "checked_at": "2026-12-21T08:46:29.366952+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -8908,7 +8908,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.19,
         "market_cap": 2976.0,
         "source_url": "https://stockanalysis.com/quote/hose/DVP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:54.662605+00:00"
+        "checked_at": "2026-12-21T08:46:30.702250+00:00"
       },
       "errors": [],
       "history": {
@@ -9001,7 +9001,7 @@ window.COMPANY_COMPARISON = {
           93.713
         ],
         "source_url": "https://stockanalysis.com/quote/hose/DVP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:52.931715+00:00",
+        "checked_at": "2026-12-21T08:46:29.366952+00:00",
         "duplicates": []
       }
     },
@@ -9031,7 +9031,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PDN/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PDN/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:54.544742+00:00",
+        "checked_at": "2026-12-21T08:46:30.475410+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -9055,7 +9055,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PDN/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PDN/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:46:56.650010+00:00",
+        "checked_at": "2026-12-21T08:46:33.030466+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -9064,7 +9064,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.65,
         "market_cap": 4250.785,
         "source_url": "https://stockanalysis.com/quote/hose/PDN/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:57.146212+00:00"
+        "checked_at": "2026-12-21T08:46:33.110331+00:00"
       },
       "errors": [],
       "history": {
@@ -9157,7 +9157,7 @@ window.COMPANY_COMPARISON = {
           118.591
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PDN/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:46:56.650010+00:00",
+        "checked_at": "2026-12-21T08:46:33.030466+00:00",
         "duplicates": []
       }
     },
@@ -9187,7 +9187,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HAH/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HAH/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:02.888423+00:00",
+        "checked_at": "2026-12-21T08:47:43.031900+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -9211,7 +9211,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HAH/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HAH/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:04.758579+00:00",
+        "checked_at": "2026-12-21T08:47:44.408683+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -9220,7 +9220,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.67,
         "market_cap": 9122.011,
         "source_url": "https://stockanalysis.com/quote/hose/HAH/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:05.444874+00:00"
+        "checked_at": "2026-12-21T08:47:45.378809+00:00"
       },
       "errors": [],
       "history": {
@@ -9313,7 +9313,7 @@ window.COMPANY_COMPARISON = {
           328.519
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HAH/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:04.758579+00:00",
+        "checked_at": "2026-12-21T08:47:44.408683+00:00",
         "duplicates": []
       }
     },
@@ -9343,7 +9343,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SCS/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SCS/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:46:59.890913+00:00",
+        "checked_at": "2026-12-21T08:46:35.996442+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -9367,7 +9367,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SCS/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SCS/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:02.084871+00:00",
+        "checked_at": "2026-12-21T08:46:38.366472+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -9376,7 +9376,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.11,
         "market_cap": 3692.446,
         "source_url": "https://stockanalysis.com/quote/hose/SCS/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:02.189504+00:00"
+        "checked_at": "2026-12-21T08:46:38.567767+00:00"
       },
       "errors": [],
       "history": {
@@ -9469,7 +9469,7 @@ window.COMPANY_COMPARISON = {
           194.082
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SCS/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:02.084871+00:00",
+        "checked_at": "2026-12-21T08:46:38.366472+00:00",
         "duplicates": []
       }
     },
@@ -9499,7 +9499,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SGN/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SGN/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:03.029515+00:00",
+        "checked_at": "2026-12-21T08:46:39.925464+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -9523,7 +9523,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SGN/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SGN/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:04.240285+00:00",
+        "checked_at": "2026-12-21T08:46:40.985743+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -9532,7 +9532,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.44,
         "market_cap": 1839.073,
         "source_url": "https://stockanalysis.com/quote/hose/SGN/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:04.948032+00:00"
+        "checked_at": "2026-12-21T08:46:41.536914+00:00"
       },
       "errors": [],
       "history": {
@@ -9625,7 +9625,7 @@ window.COMPANY_COMPARISON = {
           78.498
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SGN/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:04.240285+00:00",
+        "checked_at": "2026-12-21T08:46:40.985743+00:00",
         "duplicates": []
       }
     },
@@ -9655,7 +9655,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TCL/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TCL/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:05.424898+00:00",
+        "checked_at": "2026-12-21T08:46:42.590918+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -9679,7 +9679,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TCL/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TCL/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:06.328566+00:00",
+        "checked_at": "2026-12-21T08:46:43.750531+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -9688,7 +9688,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.2,
         "market_cap": 858.008,
         "source_url": "https://stockanalysis.com/quote/hose/TCL/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:07.849805+00:00"
+        "checked_at": "2026-12-21T08:46:44.660522+00:00"
       },
       "errors": [],
       "history": {
@@ -9781,7 +9781,7 @@ window.COMPANY_COMPARISON = {
           45.798
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TCL/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:06.328566+00:00",
+        "checked_at": "2026-12-21T08:46:43.750531+00:00",
         "duplicates": []
       }
     },
@@ -9811,7 +9811,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/STG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/STG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:07.805715+00:00",
+        "checked_at": "2026-12-21T08:46:44.781416+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -9835,7 +9835,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/STG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/STG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:08.641431+00:00",
+        "checked_at": "2026-12-21T08:46:45.856606+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -9844,7 +9844,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.98,
         "market_cap": 2770.745,
         "source_url": "https://stockanalysis.com/quote/hose/STG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:09.533756+00:00"
+        "checked_at": "2026-12-21T08:46:46.704668+00:00"
       },
       "errors": [],
       "history": {
@@ -9937,7 +9937,7 @@ window.COMPANY_COMPARISON = {
           99.389
         ],
         "source_url": "https://stockanalysis.com/quote/hose/STG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:08.641431+00:00",
+        "checked_at": "2026-12-21T08:46:45.856606+00:00",
         "duplicates": []
       }
     },
@@ -9984,7 +9984,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PAN/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PAN/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:10.741834+00:00",
+        "checked_at": "2026-12-21T08:46:48.150877+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -10008,7 +10008,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PAN/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PAN/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:12.196517+00:00",
+        "checked_at": "2026-12-21T08:46:49.016626+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -10017,7 +10017,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.75,
         "market_cap": 4173.708,
         "source_url": "https://stockanalysis.com/quote/hose/PAN/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:12.977289+00:00"
+        "checked_at": "2026-12-21T08:46:50.225850+00:00"
       },
       "errors": [],
       "history": {
@@ -10110,7 +10110,7 @@ window.COMPANY_COMPARISON = {
           195.756
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PAN/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:12.196517+00:00",
+        "checked_at": "2026-12-21T08:46:49.016626+00:00",
         "duplicates": []
       }
     },
@@ -10140,7 +10140,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GVR/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/GVR/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:13.028485+00:00",
+        "checked_at": "2026-12-21T08:46:50.682275+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -10164,7 +10164,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GVR/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/GVR/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:14.294228+00:00",
+        "checked_at": "2026-12-21T08:46:51.206820+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -10173,7 +10173,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.78,
         "market_cap": 112600.0,
         "source_url": "https://stockanalysis.com/quote/hose/GVR/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:15.181632+00:00"
+        "checked_at": "2026-12-21T08:46:52.620947+00:00"
       },
       "errors": [],
       "history": {
@@ -10266,7 +10266,7 @@ window.COMPANY_COMPARISON = {
           3335.909
         ],
         "source_url": "https://stockanalysis.com/quote/hose/GVR/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:14.294228+00:00",
+        "checked_at": "2026-12-21T08:46:51.206820+00:00",
         "duplicates": []
       }
     },
@@ -10296,7 +10296,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DPR/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/DPR/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:15.492275+00:00",
+        "checked_at": "2026-12-21T08:46:53.119415+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -10320,7 +10320,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DPR/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/DPR/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:17.229556+00:00",
+        "checked_at": "2026-12-21T08:46:53.887596+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -10329,7 +10329,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.01,
         "market_cap": 2936.745,
         "source_url": "https://stockanalysis.com/quote/hose/DPR/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:17.767991+00:00"
+        "checked_at": "2026-12-21T08:46:55.461802+00:00"
       },
       "errors": [],
       "history": {
@@ -10422,7 +10422,7 @@ window.COMPANY_COMPARISON = {
           198.667
         ],
         "source_url": "https://stockanalysis.com/quote/hose/DPR/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:17.229556+00:00",
+        "checked_at": "2026-12-21T08:46:53.887596+00:00",
         "duplicates": []
       }
     },
@@ -10452,7 +10452,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PHR/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PHR/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:17.348354+00:00",
+        "checked_at": "2026-12-21T08:46:55.800745+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -10476,7 +10476,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PHR/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PHR/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:19.725286+00:00",
+        "checked_at": "2026-12-21T08:46:57.146903+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -10485,7 +10485,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.41,
         "market_cap": 6865.744,
         "source_url": "https://stockanalysis.com/quote/hose/PHR/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:20.444879+00:00"
+        "checked_at": "2026-12-21T08:46:58.227668+00:00"
       },
       "errors": [],
       "history": {
@@ -10578,7 +10578,7 @@ window.COMPANY_COMPARISON = {
           426.507
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PHR/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:19.725286+00:00",
+        "checked_at": "2026-12-21T08:46:57.146903+00:00",
         "duplicates": []
       }
     },
@@ -10608,7 +10608,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VNM/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VNM/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:28.279908+00:00",
+        "checked_at": "2026-12-21T08:49:12.438102+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -10632,7 +10632,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VNM/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VNM/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:29.366718+00:00",
+        "checked_at": "2026-12-21T08:49:13.404691+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -10641,7 +10641,7 @@ window.COMPANY_COMPARISON = {
         "pb": 3.15,
         "market_cap": 108677.683,
         "source_url": "https://stockanalysis.com/quote/hose/VNM/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:30.501765+00:00"
+        "checked_at": "2026-12-21T08:49:15.080695+00:00"
       },
       "errors": [],
       "history": {
@@ -10734,7 +10734,7 @@ window.COMPANY_COMPARISON = {
           2964.175
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VNM/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:29.366718+00:00",
+        "checked_at": "2026-12-21T08:49:13.404691+00:00",
         "duplicates": []
       }
     },
@@ -10764,7 +10764,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MSN/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/MSN/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:11.779272+00:00",
+        "checked_at": "2026-12-21T08:48:56.573998+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -10788,7 +10788,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MSN/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/MSN/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:13.034309+00:00",
+        "checked_at": "2026-12-21T08:48:57.582508+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -10797,7 +10797,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.19,
         "market_cap": 95654.537,
         "source_url": "https://stockanalysis.com/quote/hose/MSN/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:13.824907+00:00"
+        "checked_at": "2026-12-21T08:48:58.784060+00:00"
       },
       "errors": [],
       "history": {
@@ -10890,7 +10890,7 @@ window.COMPANY_COMPARISON = {
           3670.901
         ],
         "source_url": "https://stockanalysis.com/quote/hose/MSN/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:13.034309+00:00",
+        "checked_at": "2026-12-21T08:48:57.582508+00:00",
         "duplicates": []
       }
     },
@@ -10920,7 +10920,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SAB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SAB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:33.155907+00:00",
+        "checked_at": "2026-12-21T08:49:17.099466+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -10944,7 +10944,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SAB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SAB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:35.659934+00:00",
+        "checked_at": "2026-12-21T08:49:19.796918+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -10953,7 +10953,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.69,
         "market_cap": 55791.463,
         "source_url": "https://stockanalysis.com/quote/hose/SAB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:35.426174+00:00"
+        "checked_at": "2026-12-21T08:49:19.907649+00:00"
       },
       "errors": [],
       "history": {
@@ -11046,7 +11046,7 @@ window.COMPANY_COMPARISON = {
           1232.263
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SAB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:35.659934+00:00",
+        "checked_at": "2026-12-21T08:49:19.796918+00:00",
         "duplicates": []
       }
     },
@@ -11076,7 +11076,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/KDC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/KDC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:14.621664+00:00",
+        "checked_at": "2026-12-21T08:48:59.200126+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -11100,7 +11100,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/KDC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/KDC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:15.804838+00:00",
+        "checked_at": "2026-12-21T08:49:00.076671+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -11109,7 +11109,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.48,
         "market_cap": 13817.265,
         "source_url": "https://stockanalysis.com/quote/hose/KDC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:16.939564+00:00"
+        "checked_at": "2026-12-21T08:49:01.385334+00:00"
       },
       "errors": [],
       "history": {
@@ -11202,7 +11202,7 @@ window.COMPANY_COMPARISON = {
           217.755
         ],
         "source_url": "https://stockanalysis.com/quote/hose/KDC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:15.804838+00:00",
+        "checked_at": "2026-12-21T08:49:00.076671+00:00",
         "duplicates": []
       }
     },
@@ -11232,7 +11232,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VHC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VHC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:32.059868+00:00",
+        "checked_at": "2026-12-21T08:47:09.894952+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -11256,16 +11256,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VHC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VHC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:33.749726+00:00",
+        "checked_at": "2026-12-21T08:47:12.424346+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "pe": 8.13,
         "pb": 0.99,
         "market_cap": 9519.646,
         "source_url": "https://stockanalysis.com/quote/hose/VHC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:34.337109+00:00"
+        "checked_at": "2026-12-21T08:47:12.253913+00:00"
       },
       "errors": [],
       "history": {
@@ -11358,7 +11358,7 @@ window.COMPANY_COMPARISON = {
           213.124
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VHC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:33.749726+00:00",
+        "checked_at": "2026-12-21T08:47:12.424346+00:00",
         "duplicates": []
       }
     },
@@ -11388,7 +11388,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/ANV/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/ANV/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:34.447926+00:00",
+        "checked_at": "2026-12-21T08:47:12.741615+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -11412,7 +11412,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/ANV/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/ANV/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:36.247668+00:00",
+        "checked_at": "2026-12-21T08:47:14.596292+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -11421,7 +11421,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.13,
         "market_cap": 4592.912,
         "source_url": "https://stockanalysis.com/quote/hose/ANV/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:37.143880+00:00"
+        "checked_at": "2026-12-21T08:47:15.524504+00:00"
       },
       "errors": [],
       "history": {
@@ -11514,7 +11514,7 @@ window.COMPANY_COMPARISON = {
           206.656
         ],
         "source_url": "https://stockanalysis.com/quote/hose/ANV/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:36.247668+00:00",
+        "checked_at": "2026-12-21T08:47:14.596292+00:00",
         "duplicates": []
       }
     },
@@ -11544,7 +11544,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/IDI/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/IDI/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:37.166658+00:00",
+        "checked_at": "2026-12-21T08:47:16.019349+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -11568,7 +11568,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/IDI/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/IDI/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:39.380554+00:00",
+        "checked_at": "2026-12-21T08:47:17.681821+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -11577,7 +11577,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.33,
         "market_cap": 1160.984,
         "source_url": "https://stockanalysis.com/quote/hose/IDI/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:38.748729+00:00"
+        "checked_at": "2026-12-21T08:47:18.325316+00:00"
       },
       "errors": [],
       "history": {
@@ -11670,7 +11670,7 @@ window.COMPANY_COMPARISON = {
           18.597
         ],
         "source_url": "https://stockanalysis.com/quote/hose/IDI/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:39.380554+00:00",
+        "checked_at": "2026-12-21T08:47:17.681821+00:00",
         "duplicates": []
       }
     },
@@ -11700,7 +11700,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/FMC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/FMC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:39.691510+00:00",
+        "checked_at": "2026-12-21T08:47:18.749699+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -11724,7 +11724,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/FMC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/FMC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:41.197859+00:00",
+        "checked_at": "2026-12-21T08:47:19.981871+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -11733,7 +11733,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.86,
         "market_cap": 2206.875,
         "source_url": "https://stockanalysis.com/quote/hose/FMC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:41.736204+00:00"
+        "checked_at": "2026-12-21T08:47:20.664734+00:00"
       },
       "errors": [],
       "history": {
@@ -11826,7 +11826,7 @@ window.COMPANY_COMPARISON = {
           188.482
         ],
         "source_url": "https://stockanalysis.com/quote/hose/FMC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:41.197859+00:00",
+        "checked_at": "2026-12-21T08:47:19.981871+00:00",
         "duplicates": []
       }
     },
@@ -11842,8 +11842,8 @@ window.COMPANY_COMPARISON = {
         "income_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MPC/financials/income-statement/",
         "balance_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MPC/financials/balance-sheet/",
         "income_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MPC/financials/income-statement/?p=quarterly",
-        "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MPC/financials/balance-sheet/?p=quarterly",
-        "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MPC/financials/ratios/?p=quarterly"
+        "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MPC/financials/ratios/?p=quarterly",
+        "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MPC/financials/balance-sheet/?p=quarterly"
       ],
       "history": null
     },
@@ -11873,7 +11873,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/CMX/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/CMX/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:42.422219+00:00",
+        "checked_at": "2026-12-21T08:47:21.467696+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -11897,7 +11897,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/CMX/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/CMX/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:44.002450+00:00",
+        "checked_at": "2026-12-21T08:47:22.822640+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -11906,7 +11906,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.34,
         "market_cap": 448.356,
         "source_url": "https://stockanalysis.com/quote/hose/CMX/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:44.167665+00:00"
+        "checked_at": "2026-12-21T08:47:23.729580+00:00"
       },
       "errors": [],
       "history": {
@@ -11999,7 +11999,7 @@ window.COMPANY_COMPARISON = {
           38.584
         ],
         "source_url": "https://stockanalysis.com/quote/hose/CMX/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:44.002450+00:00",
+        "checked_at": "2026-12-21T08:47:22.822640+00:00",
         "duplicates": []
       }
     },
@@ -12029,7 +12029,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/ASM/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/ASM/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:44.781886+00:00",
+        "checked_at": "2026-12-21T08:47:24.047619+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -12053,7 +12053,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/ASM/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/ASM/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:45.964938+00:00",
+        "checked_at": "2026-12-21T08:47:25.470811+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -12062,7 +12062,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.28,
         "market_cap": 1563.626,
         "source_url": "https://stockanalysis.com/quote/hose/ASM/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:46.861112+00:00"
+        "checked_at": "2026-12-21T08:47:26.278313+00:00"
       },
       "errors": [],
       "history": {
@@ -12155,7 +12155,7 @@ window.COMPANY_COMPARISON = {
           15.132
         ],
         "source_url": "https://stockanalysis.com/quote/hose/ASM/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:45.964938+00:00",
+        "checked_at": "2026-12-21T08:47:25.470811+00:00",
         "duplicates": []
       }
     },
@@ -12185,7 +12185,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PVT/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PVT/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:47.368232+00:00",
+        "checked_at": "2026-12-21T08:47:26.313272+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -12209,7 +12209,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PVT/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PVT/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:48.245317+00:00",
+        "checked_at": "2026-12-21T08:47:28.707277+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -12218,7 +12218,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.02,
         "market_cap": 10079.919,
         "source_url": "https://stockanalysis.com/quote/hose/PVT/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:49.783626+00:00"
+        "checked_at": "2026-12-21T08:47:29.203578+00:00"
       },
       "errors": [],
       "history": {
@@ -12311,7 +12311,7 @@ window.COMPANY_COMPARISON = {
           375.131
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PVT/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:48.245317+00:00",
+        "checked_at": "2026-12-21T08:47:29.170930+00:00",
         "duplicates": []
       }
     },
@@ -12341,7 +12341,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VTO/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VTO/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:49.615569+00:00",
+        "checked_at": "2026-12-21T08:47:29.148665+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -12365,7 +12365,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VTO/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VTO/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:51.741217+00:00",
+        "checked_at": "2026-12-21T08:47:31.729641+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -12374,7 +12374,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.69,
         "market_cap": 818.633,
         "source_url": "https://stockanalysis.com/quote/hose/VTO/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:52.431688+00:00"
+        "checked_at": "2026-12-21T08:47:31.333566+00:00"
       },
       "errors": [],
       "history": {
@@ -12467,7 +12467,7 @@ window.COMPANY_COMPARISON = {
           15.551
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VTO/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:51.741217+00:00",
+        "checked_at": "2026-12-21T08:47:31.729641+00:00",
         "duplicates": []
       }
     },
@@ -12497,7 +12497,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VIP/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VIP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:52.045518+00:00",
+        "checked_at": "2026-12-21T08:47:31.912435+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -12521,7 +12521,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VIP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VIP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:53.428397+00:00",
+        "checked_at": "2026-12-21T08:47:33.770674+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -12530,7 +12530,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.53,
         "market_cap": 668.276,
         "source_url": "https://stockanalysis.com/quote/hose/VIP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:54.611275+00:00"
+        "checked_at": "2026-12-21T08:47:34.355579+00:00"
       },
       "errors": [],
       "history": {
@@ -12623,7 +12623,7 @@ window.COMPANY_COMPARISON = {
           31.615
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VIP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:53.428397+00:00",
+        "checked_at": "2026-12-21T08:47:33.770674+00:00",
         "duplicates": []
       }
     },
@@ -12653,7 +12653,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PVP/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PVP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:54.539027+00:00",
+        "checked_at": "2026-12-21T08:47:34.560981+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -12677,7 +12677,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PVP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PVP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:56.354616+00:00",
+        "checked_at": "2026-12-21T08:47:36.020149+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -12686,7 +12686,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.84,
         "market_cap": 1757.757,
         "source_url": "https://stockanalysis.com/quote/hose/PVP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:57.366722+00:00"
+        "checked_at": "2026-12-21T08:47:36.894323+00:00"
       },
       "errors": [],
       "history": {
@@ -12779,7 +12779,7 @@ window.COMPANY_COMPARISON = {
           67.514
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PVP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:56.354616+00:00",
+        "checked_at": "2026-12-21T08:47:36.020149+00:00",
         "duplicates": []
       }
     },
@@ -12809,7 +12809,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GSP/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/GSP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:56.795417+00:00",
+        "checked_at": "2026-12-21T08:47:36.935985+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -12833,7 +12833,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/GSP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/GSP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:47:58.402680+00:00",
+        "checked_at": "2026-12-21T08:47:38.765165+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -12842,7 +12842,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.76,
         "market_cap": 724.117,
         "source_url": "https://stockanalysis.com/quote/hose/GSP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:59.536981+00:00"
+        "checked_at": "2026-12-21T08:47:39.387713+00:00"
       },
       "errors": [],
       "history": {
@@ -12935,7 +12935,7 @@ window.COMPANY_COMPARISON = {
           8.373
         ],
         "source_url": "https://stockanalysis.com/quote/hose/GSP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:47:58.402680+00:00",
+        "checked_at": "2026-12-21T08:47:38.765165+00:00",
         "duplicates": []
       }
     },
@@ -12965,7 +12965,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VOS/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VOS/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:47:59.537076+00:00",
+        "checked_at": "2026-12-21T08:47:39.341753+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -12989,7 +12989,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VOS/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VOS/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:01.606568+00:00",
+        "checked_at": "2026-12-21T08:47:41.437313+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -12998,7 +12998,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.69,
         "market_cap": 1442.0,
         "source_url": "https://stockanalysis.com/quote/hose/VOS/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:01.711745+00:00"
+        "checked_at": "2026-12-21T08:47:41.276093+00:00"
       },
       "errors": [],
       "history": {
@@ -13091,7 +13091,7 @@ window.COMPANY_COMPARISON = {
           76.903
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VOS/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:01.606568+00:00",
+        "checked_at": "2026-12-21T08:47:41.437313+00:00",
         "duplicates": []
       }
     },
@@ -13138,7 +13138,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HAH/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HAH/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:02.888423+00:00",
+        "checked_at": "2026-12-21T08:47:43.031900+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -13162,7 +13162,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HAH/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HAH/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:04.758579+00:00",
+        "checked_at": "2026-12-21T08:47:44.408683+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -13171,7 +13171,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.67,
         "market_cap": 9122.011,
         "source_url": "https://stockanalysis.com/quote/hose/HAH/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:05.444874+00:00"
+        "checked_at": "2026-12-21T08:47:45.378809+00:00"
       },
       "errors": [],
       "history": {
@@ -13264,7 +13264,7 @@ window.COMPANY_COMPARISON = {
           328.519
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HAH/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:04.758579+00:00",
+        "checked_at": "2026-12-21T08:47:44.408683+00:00",
         "duplicates": []
       }
     },
@@ -13294,7 +13294,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HPG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HPG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:05.450420+00:00",
+        "checked_at": "2026-12-21T08:47:45.736330+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -13318,7 +13318,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HPG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HPG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:07.068789+00:00",
+        "checked_at": "2026-12-21T08:47:46.738184+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -13327,7 +13327,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.12,
         "market_cap": 167170.697,
         "source_url": "https://stockanalysis.com/quote/hose/HPG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:07.695000+00:00"
+        "checked_at": "2026-12-21T08:47:47.732520+00:00"
       },
       "errors": [],
       "history": {
@@ -13420,7 +13420,7 @@ window.COMPANY_COMPARISON = {
           8217.34
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HPG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:07.068789+00:00",
+        "checked_at": "2026-12-21T08:47:46.738184+00:00",
         "duplicates": []
       }
     },
@@ -13451,10 +13451,10 @@ window.COMPANY_COMPARISON = {
       "quote": null,
       "errors": [
         "income_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/TVN/financials/income-statement/",
-        "balance_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/TVN/financials/balance-sheet/",
         "income_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/TVN/financials/income-statement/?p=quarterly",
         "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/TVN/financials/balance-sheet/?p=quarterly",
-        "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/TVN/financials/ratios/?p=quarterly"
+        "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/TVN/financials/ratios/?p=quarterly",
+        "balance_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/TVN/financials/balance-sheet/"
       ],
       "history": null
     },
@@ -13484,7 +13484,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HSG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HSG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:08.919909+00:00",
+        "checked_at": "2026-12-21T08:47:49.380693+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -13508,7 +13508,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HSG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HSG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:10.222873+00:00",
+        "checked_at": "2026-12-21T08:47:50.227526+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -13517,7 +13517,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.67,
         "market_cap": 7991.901,
         "source_url": "https://stockanalysis.com/quote/hose/HSG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:11.123096+00:00"
+        "checked_at": "2026-12-21T08:47:51.505569+00:00"
       },
       "errors": [],
       "history": {
@@ -13610,7 +13610,7 @@ window.COMPANY_COMPARISON = {
           55.186
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HSG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:10.222873+00:00",
+        "checked_at": "2026-12-21T08:47:50.227526+00:00",
         "duplicates": []
       }
     },
@@ -13640,7 +13640,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/NKG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/NKG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:11.743745+00:00",
+        "checked_at": "2026-12-21T08:47:51.847111+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -13664,7 +13664,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/NKG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/NKG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:12.627700+00:00",
+        "checked_at": "2026-12-21T08:47:53.096297+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -13673,7 +13673,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.65,
         "market_cap": 5021.704,
         "source_url": "https://stockanalysis.com/quote/hose/NKG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:13.888761+00:00"
+        "checked_at": "2026-12-21T08:47:54.459702+00:00"
       },
       "errors": [],
       "history": {
@@ -13766,7 +13766,7 @@ window.COMPANY_COMPARISON = {
           126.204
         ],
         "source_url": "https://stockanalysis.com/quote/hose/NKG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:12.627700+00:00",
+        "checked_at": "2026-12-21T08:47:53.096297+00:00",
         "duplicates": []
       }
     },
@@ -13796,7 +13796,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/VGS/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/VGS/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:13.866584+00:00",
+        "checked_at": "2026-12-21T08:47:54.220698+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -13820,16 +13820,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/VGS/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/VGS/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:14.706051+00:00",
+        "checked_at": "2026-12-21T08:47:56.497664+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
-        "pe": 4.32,
+        "date": "2026-12-18",
+        "pe": 4.11,
         "pb": 0.82,
-        "market_cap": 1168.959,
+        "market_cap": 1113.587,
         "source_url": "https://stockanalysis.com/quote/hnx/VGS/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:16.212074+00:00"
+        "checked_at": "2026-12-21T08:47:57.348511+00:00"
       },
       "errors": [],
       "history": {
@@ -13922,7 +13922,7 @@ window.COMPANY_COMPARISON = {
           96.24
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/VGS/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:14.706051+00:00",
+        "checked_at": "2026-12-21T08:47:56.497664+00:00",
         "duplicates": []
       }
     },
@@ -13952,7 +13952,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TLH/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TLH/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:15.843288+00:00",
+        "checked_at": "2026-12-21T08:47:56.510144+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -13976,7 +13976,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TLH/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TLH/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:16.959122+00:00",
+        "checked_at": "2026-12-21T08:47:58.280721+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -13985,7 +13985,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.26,
         "market_cap": 331.344,
         "source_url": "https://stockanalysis.com/quote/hose/TLH/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:18.340088+00:00"
+        "checked_at": "2026-12-21T08:47:59.766339+00:00"
       },
       "errors": [],
       "history": {
@@ -14078,7 +14078,7 @@ window.COMPANY_COMPARISON = {
           6.919
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TLH/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:16.959122+00:00",
+        "checked_at": "2026-12-21T08:47:58.280721+00:00",
         "duplicates": []
       }
     },
@@ -14108,7 +14108,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SMC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SMC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:18.307809+00:00",
+        "checked_at": "2026-12-21T08:47:59.929180+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -14132,7 +14132,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SMC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SMC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:20.553349+00:00",
+        "checked_at": "2026-12-21T08:48:02.387494+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -14141,7 +14141,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.6,
         "market_cap": 662.462,
         "source_url": "https://stockanalysis.com/quote/hose/SMC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:21.104466+00:00"
+        "checked_at": "2026-12-21T08:48:02.656281+00:00"
       },
       "errors": [],
       "history": {
@@ -14234,7 +14234,7 @@ window.COMPANY_COMPARISON = {
           30.641
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SMC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:20.553349+00:00",
+        "checked_at": "2026-12-21T08:48:02.387494+00:00",
         "duplicates": []
       }
     },
@@ -14264,7 +14264,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HT1/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HT1/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:20.636120+00:00",
+        "checked_at": "2026-12-21T08:48:02.489917+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -14288,7 +14288,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HT1/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HT1/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:22.430476+00:00",
+        "checked_at": "2026-12-21T08:48:05.222964+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -14297,7 +14297,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.94,
         "market_cap": 4788.953,
         "source_url": "https://stockanalysis.com/quote/hose/HT1/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:23.375394+00:00"
+        "checked_at": "2026-12-21T08:48:05.526116+00:00"
       },
       "errors": [],
       "history": {
@@ -14390,7 +14390,7 @@ window.COMPANY_COMPARISON = {
           99.37
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HT1/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:22.430476+00:00",
+        "checked_at": "2026-12-21T08:48:05.222964+00:00",
         "duplicates": []
       }
     },
@@ -14420,7 +14420,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/BCC/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/BCC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:23.725236+00:00",
+        "checked_at": "2026-12-21T08:48:06.012255+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -14444,7 +14444,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/BCC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/BCC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:25.234784+00:00",
+        "checked_at": "2026-12-21T08:48:07.382447+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -14453,7 +14453,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.33,
         "market_cap": 628.37,
         "source_url": "https://stockanalysis.com/quote/hnx/BCC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:25.860672+00:00"
+        "checked_at": "2026-12-21T08:48:07.995394+00:00"
       },
       "errors": [],
       "history": {
@@ -14546,7 +14546,7 @@ window.COMPANY_COMPARISON = {
           42.834
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/BCC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:25.234784+00:00",
+        "checked_at": "2026-12-21T08:48:07.382447+00:00",
         "duplicates": []
       }
     },
@@ -14593,7 +14593,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/KSB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/KSB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:26.624637+00:00",
+        "checked_at": "2026-12-21T08:48:08.895446+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -14617,16 +14617,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/KSB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/KSB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:27.234707+00:00",
+        "checked_at": "2026-12-21T08:48:10.697699+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
-        "pe": 7.24,
+        "date": "2026-12-18",
+        "pe": 7.12,
         "pb": 0.46,
-        "market_cap": 1310.38,
+        "market_cap": 1287.492,
         "source_url": "https://stockanalysis.com/quote/hose/KSB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:28.855724+00:00"
+        "checked_at": "2026-12-21T08:48:11.386455+00:00"
       },
       "errors": [],
       "history": {
@@ -14719,7 +14719,7 @@ window.COMPANY_COMPARISON = {
           30.426
         ],
         "source_url": "https://stockanalysis.com/quote/hose/KSB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:27.234707+00:00",
+        "checked_at": "2026-12-21T08:48:10.697699+00:00",
         "duplicates": []
       }
     },
@@ -14749,7 +14749,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DHA/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/DHA/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:29.369600+00:00",
+        "checked_at": "2026-12-21T08:48:11.500729+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -14773,7 +14773,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DHA/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/DHA/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:30.646022+00:00",
+        "checked_at": "2026-12-21T08:48:13.423782+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -14782,7 +14782,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.56,
         "market_cap": 884.736,
         "source_url": "https://stockanalysis.com/quote/hose/DHA/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:31.672655+00:00"
+        "checked_at": "2026-12-21T08:48:13.765455+00:00"
       },
       "errors": [],
       "history": {
@@ -14875,7 +14875,7 @@ window.COMPANY_COMPARISON = {
           79.578
         ],
         "source_url": "https://stockanalysis.com/quote/hose/DHA/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:30.646022+00:00",
+        "checked_at": "2026-12-21T08:48:13.423782+00:00",
         "duplicates": []
       }
     },
@@ -14905,7 +14905,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/PLC/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/PLC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:31.906168+00:00",
+        "checked_at": "2026-12-21T08:48:14.074043+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -14929,7 +14929,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/PLC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/PLC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:32.816714+00:00",
+        "checked_at": "2026-12-21T08:48:15.710694+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -14938,7 +14938,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.02,
         "market_cap": 1527.074,
         "source_url": "https://stockanalysis.com/quote/hnx/PLC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:33.986278+00:00"
+        "checked_at": "2026-12-21T08:48:16.276579+00:00"
       },
       "errors": [],
       "history": {
@@ -15031,7 +15031,7 @@ window.COMPANY_COMPARISON = {
           70.939
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/PLC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:32.816714+00:00",
+        "checked_at": "2026-12-21T08:48:15.710694+00:00",
         "duplicates": []
       }
     },
@@ -15061,7 +15061,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VGC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VGC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:33.975148+00:00",
+        "checked_at": "2026-12-21T08:48:16.517169+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -15085,7 +15085,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VGC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VGC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:35.882661+00:00",
+        "checked_at": "2026-12-21T08:48:18.296869+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -15094,7 +15094,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.97,
         "market_cap": 17485.65,
         "source_url": "https://stockanalysis.com/quote/hose/VGC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:36.584571+00:00"
+        "checked_at": "2026-12-21T08:48:18.617101+00:00"
       },
       "errors": [],
       "history": {
@@ -15187,7 +15187,7 @@ window.COMPANY_COMPARISON = {
           463.718
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VGC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:35.882661+00:00",
+        "checked_at": "2026-12-21T08:48:18.296869+00:00",
         "duplicates": []
       }
     },
@@ -15217,7 +15217,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/CTD/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/CTD/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:36.583468+00:00",
+        "checked_at": "2026-12-21T08:48:19.098604+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -15241,7 +15241,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/CTD/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/CTD/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:38.524196+00:00",
+        "checked_at": "2026-12-21T08:48:20.886061+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -15250,7 +15250,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.75,
         "market_cap": 7447.426,
         "source_url": "https://stockanalysis.com/quote/hose/CTD/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:37.983252+00:00"
+        "checked_at": "2026-12-21T08:48:21.924815+00:00"
       },
       "errors": [],
       "history": {
@@ -15343,7 +15343,7 @@ window.COMPANY_COMPARISON = {
           305.451
         ],
         "source_url": "https://stockanalysis.com/quote/hose/CTD/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:38.524196+00:00",
+        "checked_at": "2026-12-21T08:48:20.886061+00:00",
         "duplicates": [
           "Q4/2022"
         ]
@@ -15392,7 +15392,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VCG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VCG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:39.341453+00:00",
+        "checked_at": "2026-12-21T08:48:23.292681+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -15416,7 +15416,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VCG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VCG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:41.681085+00:00",
+        "checked_at": "2026-12-21T08:48:24.956968+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -15425,7 +15425,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.81,
         "market_cap": 9425.379,
         "source_url": "https://stockanalysis.com/quote/hose/VCG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:42.101555+00:00"
+        "checked_at": "2026-12-21T08:48:25.552858+00:00"
       },
       "errors": [],
       "history": {
@@ -15518,7 +15518,7 @@ window.COMPANY_COMPARISON = {
           305.865
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VCG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:41.750424+00:00",
+        "checked_at": "2026-12-21T08:48:24.956968+00:00",
         "duplicates": []
       }
     },
@@ -15548,7 +15548,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/FCN/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/FCN/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:42.211346+00:00",
+        "checked_at": "2026-12-21T08:48:25.483178+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -15572,7 +15572,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/FCN/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/FCN/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:43.652558+00:00",
+        "checked_at": "2026-12-21T08:48:28.008627+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -15581,7 +15581,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.55,
         "market_cap": 1487.799,
         "source_url": "https://stockanalysis.com/quote/hose/FCN/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:44.430527+00:00"
+        "checked_at": "2026-12-21T08:48:28.062585+00:00"
       },
       "errors": [],
       "history": {
@@ -15674,7 +15674,7 @@ window.COMPANY_COMPARISON = {
           90.266
         ],
         "source_url": "https://stockanalysis.com/quote/hose/FCN/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:43.652558+00:00",
+        "checked_at": "2026-12-21T08:48:28.008627+00:00",
         "duplicates": []
       }
     },
@@ -15704,7 +15704,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DPG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/DPG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:45.343962+00:00",
+        "checked_at": "2026-12-21T08:48:28.276758+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -15728,7 +15728,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DPG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/DPG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:46.140255+00:00",
+        "checked_at": "2026-12-21T08:48:30.683060+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -15737,7 +15737,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.09,
         "market_cap": 3350.085,
         "source_url": "https://stockanalysis.com/quote/hose/DPG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:47.252296+00:00"
+        "checked_at": "2026-12-21T08:48:30.695405+00:00"
       },
       "errors": [],
       "history": {
@@ -15830,7 +15830,7 @@ window.COMPANY_COMPARISON = {
           108.379
         ],
         "source_url": "https://stockanalysis.com/quote/hose/DPG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:46.140255+00:00",
+        "checked_at": "2026-12-21T08:48:30.683060+00:00",
         "duplicates": []
       }
     },
@@ -15844,10 +15844,10 @@ window.COMPANY_COMPARISON = {
       "quote": null,
       "errors": [
         "income_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/C4G/financials/income-statement/",
-        "income_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/C4G/financials/income-statement/?p=quarterly",
         "balance_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/C4G/financials/balance-sheet/",
-        "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/C4G/financials/ratios/?p=quarterly",
-        "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/C4G/financials/balance-sheet/?p=quarterly"
+        "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/C4G/financials/balance-sheet/?p=quarterly",
+        "income_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/C4G/financials/income-statement/?p=quarterly",
+        "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/C4G/financials/ratios/?p=quarterly"
       ],
       "history": null
     },
@@ -15877,7 +15877,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/LCG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/LCG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:48.367575+00:00",
+        "checked_at": "2026-12-21T08:48:33.043107+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -15901,7 +15901,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/LCG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/LCG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:50.276550+00:00",
+        "checked_at": "2026-12-21T08:48:33.700177+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -15910,7 +15910,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.43,
         "market_cap": 1132.18,
         "source_url": "https://stockanalysis.com/quote/hose/LCG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:50.776765+00:00"
+        "checked_at": "2026-12-21T08:48:34.953818+00:00"
       },
       "errors": [],
       "history": {
@@ -16003,7 +16003,7 @@ window.COMPANY_COMPARISON = {
           40.205
         ],
         "source_url": "https://stockanalysis.com/quote/hose/LCG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:50.276550+00:00",
+        "checked_at": "2026-12-21T08:48:33.700177+00:00",
         "duplicates": []
       }
     },
@@ -16033,7 +16033,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HHV/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HHV/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:50.962459+00:00",
+        "checked_at": "2026-12-21T08:48:34.501229+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -16057,7 +16057,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HHV/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HHV/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:52.584610+00:00",
+        "checked_at": "2026-12-21T08:48:35.781636+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -16066,7 +16066,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.44,
         "market_cap": 5113.156,
         "source_url": "https://stockanalysis.com/quote/hose/HHV/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:52.890072+00:00"
+        "checked_at": "2026-12-21T08:48:37.005128+00:00"
       },
       "errors": [],
       "history": {
@@ -16159,7 +16159,7 @@ window.COMPANY_COMPARISON = {
           186.327
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HHV/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:52.584610+00:00",
+        "checked_at": "2026-12-21T08:48:35.781636+00:00",
         "duplicates": []
       }
     },
@@ -16189,7 +16189,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/CII/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/CII/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:53.436793+00:00",
+        "checked_at": "2026-12-21T08:48:37.336774+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -16213,7 +16213,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/CII/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/CII/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:54.698374+00:00",
+        "checked_at": "2026-12-21T08:48:38.289097+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -16222,7 +16222,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.81,
         "market_cap": 7795.029,
         "source_url": "https://stockanalysis.com/quote/hose/CII/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:55.518585+00:00"
+        "checked_at": "2026-12-21T08:48:39.879435+00:00"
       },
       "errors": [],
       "history": {
@@ -16315,7 +16315,7 @@ window.COMPANY_COMPARISON = {
           6.614
         ],
         "source_url": "https://stockanalysis.com/quote/hose/CII/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:54.698374+00:00",
+        "checked_at": "2026-12-21T08:48:38.289097+00:00",
         "duplicates": []
       }
     },
@@ -16345,7 +16345,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/HUT/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/HUT/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:55.952156+00:00",
+        "checked_at": "2026-12-21T08:48:39.864061+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -16369,7 +16369,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/HUT/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/HUT/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:56.956801+00:00",
+        "checked_at": "2026-12-21T08:48:42.071054+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -16378,7 +16378,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.18,
         "market_cap": 13033.084,
         "source_url": "https://stockanalysis.com/quote/hnx/HUT/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:58.061526+00:00"
+        "checked_at": "2026-12-21T08:48:42.558432+00:00"
       },
       "errors": [],
       "history": {
@@ -16471,7 +16471,7 @@ window.COMPANY_COMPARISON = {
           32.778
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/HUT/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:56.956801+00:00",
+        "checked_at": "2026-12-21T08:48:42.071054+00:00",
         "duplicates": []
       }
     },
@@ -16501,7 +16501,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MWG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/MWG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:48:57.739026+00:00",
+        "checked_at": "2026-12-21T08:48:42.100078+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -16525,7 +16525,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MWG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/MWG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:48:59.612385+00:00",
+        "checked_at": "2026-12-21T08:48:43.667665+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -16534,7 +16534,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.17,
         "market_cap": 102265.6,
         "source_url": "https://stockanalysis.com/quote/hose/MWG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:00.997064+00:00"
+        "checked_at": "2026-12-21T08:48:44.510676+00:00"
       },
       "errors": [],
       "history": {
@@ -16627,7 +16627,7 @@ window.COMPANY_COMPARISON = {
           3094.266
         ],
         "source_url": "https://stockanalysis.com/quote/hose/MWG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:48:59.612385+00:00",
+        "checked_at": "2026-12-21T08:48:43.667665+00:00",
         "duplicates": []
       }
     },
@@ -16657,7 +16657,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/FRT/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/FRT/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:31.226093+00:00",
+        "checked_at": "2026-12-21T08:50:16.430878+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -16681,16 +16681,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/FRT/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/FRT/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:33.147795+00:00",
+        "checked_at": "2026-12-21T08:50:17.627039+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
-        "pe": 20.05,
+        "date": "2026-12-18",
+        "pe": 19.36,
         "pb": 5.19,
-        "market_cap": 27197.77,
+        "market_cap": 26250.05,
         "source_url": "https://stockanalysis.com/quote/hose/FRT/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:33.657027+00:00"
+        "checked_at": "2026-12-21T08:50:18.687130+00:00"
       },
       "errors": [],
       "history": {
@@ -16783,7 +16783,7 @@ window.COMPANY_COMPARISON = {
           440.325
         ],
         "source_url": "https://stockanalysis.com/quote/hose/FRT/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:33.147795+00:00",
+        "checked_at": "2026-12-21T08:50:17.627039+00:00",
         "duplicates": []
       }
     },
@@ -16813,7 +16813,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DGW/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/DGW/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:03.022737+00:00",
+        "checked_at": "2026-12-21T08:48:47.834880+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -16837,7 +16837,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DGW/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/DGW/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:05.333749+00:00",
+        "checked_at": "2026-12-21T08:48:49.710872+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -16846,7 +16846,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.5,
         "market_cap": 8376.038,
         "source_url": "https://stockanalysis.com/quote/hose/DGW/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:05.723536+00:00"
+        "checked_at": "2026-12-21T08:48:50.225775+00:00"
       },
       "errors": [],
       "history": {
@@ -16939,7 +16939,7 @@ window.COMPANY_COMPARISON = {
           276.197
         ],
         "source_url": "https://stockanalysis.com/quote/hose/DGW/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:05.333749+00:00",
+        "checked_at": "2026-12-21T08:48:49.710872+00:00",
         "duplicates": []
       }
     },
@@ -16969,7 +16969,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PET/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PET/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:06.061522+00:00",
+        "checked_at": "2026-12-21T08:48:50.149900+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -16993,7 +16993,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PET/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PET/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:08.147167+00:00",
+        "checked_at": "2026-12-21T08:48:52.087430+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -17002,7 +17002,7 @@ window.COMPANY_COMPARISON = {
         "pb": 3.14,
         "market_cap": 8046.675,
         "source_url": "https://stockanalysis.com/quote/hose/PET/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:08.520253+00:00"
+        "checked_at": "2026-12-21T08:48:53.162101+00:00"
       },
       "errors": [],
       "history": {
@@ -17095,7 +17095,7 @@ window.COMPANY_COMPARISON = {
           69.213
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PET/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:08.147167+00:00",
+        "checked_at": "2026-12-21T08:48:52.087430+00:00",
         "duplicates": []
       }
     },
@@ -17125,7 +17125,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PNJ/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/PNJ/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:08.508132+00:00",
+        "checked_at": "2026-12-21T08:48:52.746458+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -17149,16 +17149,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/PNJ/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/PNJ/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:10.349863+00:00",
+        "checked_at": "2026-12-21T08:48:53.962712+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
-        "pe": 4.44,
+        "date": "2026-12-18",
+        "pe": 4.13,
         "pb": 0.56,
-        "market_cap": 7317.624,
+        "market_cap": 6805.902,
         "source_url": "https://stockanalysis.com/quote/hose/PNJ/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:10.758227+00:00"
+        "checked_at": "2026-12-21T08:48:55.408622+00:00"
       },
       "errors": [],
       "history": {
@@ -17251,7 +17251,7 @@ window.COMPANY_COMPARISON = {
           -256.865
         ],
         "source_url": "https://stockanalysis.com/quote/hose/PNJ/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:10.349863+00:00",
+        "checked_at": "2026-12-21T08:48:53.962712+00:00",
         "duplicates": []
       }
     },
@@ -17303,7 +17303,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MSN/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/MSN/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:11.779272+00:00",
+        "checked_at": "2026-12-21T08:48:56.573998+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -17327,7 +17327,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MSN/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/MSN/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:13.034309+00:00",
+        "checked_at": "2026-12-21T08:48:57.582508+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -17336,7 +17336,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.19,
         "market_cap": 95654.537,
         "source_url": "https://stockanalysis.com/quote/hose/MSN/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:13.824907+00:00"
+        "checked_at": "2026-12-21T08:48:58.784060+00:00"
       },
       "errors": [],
       "history": {
@@ -17429,7 +17429,7 @@ window.COMPANY_COMPARISON = {
           3670.901
         ],
         "source_url": "https://stockanalysis.com/quote/hose/MSN/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:13.034309+00:00",
+        "checked_at": "2026-12-21T08:48:57.582508+00:00",
         "duplicates": []
       }
     },
@@ -17459,7 +17459,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/KDC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/KDC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:14.621664+00:00",
+        "checked_at": "2026-12-21T08:48:59.200126+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -17483,7 +17483,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/KDC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/KDC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:15.804838+00:00",
+        "checked_at": "2026-12-21T08:49:00.076671+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -17492,7 +17492,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.48,
         "market_cap": 13817.265,
         "source_url": "https://stockanalysis.com/quote/hose/KDC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:16.939564+00:00"
+        "checked_at": "2026-12-21T08:49:01.385334+00:00"
       },
       "errors": [],
       "history": {
@@ -17585,7 +17585,7 @@ window.COMPANY_COMPARISON = {
           217.755
         ],
         "source_url": "https://stockanalysis.com/quote/hose/KDC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:15.804838+00:00",
+        "checked_at": "2026-12-21T08:49:00.076671+00:00",
         "duplicates": []
       }
     },
@@ -17615,7 +17615,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DBC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/DBC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:16.939666+00:00",
+        "checked_at": "2026-12-21T08:49:01.842523+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -17639,16 +17639,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DBC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/DBC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:18.692605+00:00",
+        "checked_at": "2026-12-21T08:49:03.985282+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
-        "pe": 6.47,
+        "date": "2026-12-18",
+        "pe": 6.26,
         "pb": 0.75,
-        "market_cap": 6551.907,
+        "market_cap": 6336.384,
         "source_url": "https://stockanalysis.com/quote/hose/DBC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:19.107837+00:00"
+        "checked_at": "2026-12-21T08:49:04.310944+00:00"
       },
       "errors": [],
       "history": {
@@ -17741,7 +17741,7 @@ window.COMPANY_COMPARISON = {
           200.169
         ],
         "source_url": "https://stockanalysis.com/quote/hose/DBC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:18.692605+00:00",
+        "checked_at": "2026-12-21T08:49:03.985282+00:00",
         "duplicates": []
       }
     },
@@ -17771,7 +17771,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BAF/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/BAF/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:19.907552+00:00",
+        "checked_at": "2026-12-21T08:49:04.100291+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -17795,7 +17795,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BAF/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/BAF/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:21.289348+00:00",
+        "checked_at": "2026-12-21T08:49:06.804134+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -17804,7 +17804,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.55,
         "market_cap": 11200.125,
         "source_url": "https://stockanalysis.com/quote/hose/BAF/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:22.280727+00:00"
+        "checked_at": "2026-12-21T08:49:06.584124+00:00"
       },
       "errors": [],
       "history": {
@@ -17897,7 +17897,7 @@ window.COMPANY_COMPARISON = {
           19.531
         ],
         "source_url": "https://stockanalysis.com/quote/hose/BAF/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:21.289348+00:00",
+        "checked_at": "2026-12-21T08:49:06.804134+00:00",
         "duplicates": []
       }
     },
@@ -17927,7 +17927,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HPA/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HPA/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:21.859135+00:00",
+        "checked_at": "2026-12-21T08:49:07.216814+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -17951,7 +17951,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HPA/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HPA/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:23.469597+00:00",
+        "checked_at": "2026-12-21T08:49:08.174434+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -17960,7 +17960,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.41,
         "market_cap": 6654.75,
         "source_url": "https://stockanalysis.com/quote/hose/HPA/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:24.115229+00:00"
+        "checked_at": "2026-12-21T08:49:08.853145+00:00"
       },
       "errors": [],
       "history": {
@@ -18017,7 +18017,7 @@ window.COMPANY_COMPARISON = {
           302.201
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HPA/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:23.469597+00:00",
+        "checked_at": "2026-12-21T08:49:08.174434+00:00",
         "duplicates": [
           "Q2/2024"
         ]
@@ -18035,8 +18035,8 @@ window.COMPANY_COMPARISON = {
         "income_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MML/financials/income-statement/",
         "balance_year: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MML/financials/balance-sheet/",
         "income_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MML/financials/income-statement/?p=quarterly",
-        "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MML/financials/ratios/?p=quarterly",
-        "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MML/financials/balance-sheet/?p=quarterly"
+        "balance_quarter: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MML/financials/balance-sheet/?p=quarterly",
+        "valuation: 404 Client Error: Not Found for url: https://stockanalysis.com/quote/upcom/MML/financials/ratios/?p=quarterly"
       ],
       "history": null
     },
@@ -18066,7 +18066,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HAG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HAG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:25.174660+00:00",
+        "checked_at": "2026-12-21T08:49:09.791591+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -18090,7 +18090,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HAG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HAG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:26.813926+00:00",
+        "checked_at": "2026-12-21T08:49:11.796136+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -18099,7 +18099,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.09,
         "market_cap": 17300.0,
         "source_url": "https://stockanalysis.com/quote/hose/HAG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:27.477507+00:00"
+        "checked_at": "2026-12-21T08:49:12.400321+00:00"
       },
       "errors": [],
       "history": {
@@ -18192,7 +18192,7 @@ window.COMPANY_COMPARISON = {
           405.796
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HAG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:26.813926+00:00",
+        "checked_at": "2026-12-21T08:49:11.796136+00:00",
         "duplicates": []
       }
     },
@@ -18222,7 +18222,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VNM/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VNM/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:28.279908+00:00",
+        "checked_at": "2026-12-21T08:49:12.438102+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -18246,7 +18246,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VNM/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VNM/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:29.366718+00:00",
+        "checked_at": "2026-12-21T08:49:13.404691+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -18255,7 +18255,7 @@ window.COMPANY_COMPARISON = {
         "pb": 3.15,
         "market_cap": 108677.683,
         "source_url": "https://stockanalysis.com/quote/hose/VNM/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:30.501765+00:00"
+        "checked_at": "2026-12-21T08:49:15.080695+00:00"
       },
       "errors": [],
       "history": {
@@ -18348,7 +18348,7 @@ window.COMPANY_COMPARISON = {
           2964.175
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VNM/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:29.366718+00:00",
+        "checked_at": "2026-12-21T08:49:13.404691+00:00",
         "duplicates": []
       }
     },
@@ -18378,7 +18378,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MCM/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/MCM/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:30.857024+00:00",
+        "checked_at": "2026-12-21T08:49:14.737442+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -18402,7 +18402,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MCM/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/MCM/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:32.131646+00:00",
+        "checked_at": "2026-12-21T08:49:16.847521+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -18411,7 +18411,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.12,
         "market_cap": 2629.0,
         "source_url": "https://stockanalysis.com/quote/hose/MCM/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:33.100013+00:00"
+        "checked_at": "2026-12-21T08:49:17.592852+00:00"
       },
       "errors": [],
       "history": {
@@ -18504,7 +18504,7 @@ window.COMPANY_COMPARISON = {
           39.198
         ],
         "source_url": "https://stockanalysis.com/quote/hose/MCM/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:32.131646+00:00",
+        "checked_at": "2026-12-21T08:49:16.847521+00:00",
         "duplicates": []
       }
     },
@@ -18534,7 +18534,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SAB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SAB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:33.155907+00:00",
+        "checked_at": "2026-12-21T08:49:17.099466+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -18558,7 +18558,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SAB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SAB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:35.659934+00:00",
+        "checked_at": "2026-12-21T08:49:19.796918+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -18567,7 +18567,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.69,
         "market_cap": 55791.463,
         "source_url": "https://stockanalysis.com/quote/hose/SAB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:35.426174+00:00"
+        "checked_at": "2026-12-21T08:49:19.907649+00:00"
       },
       "errors": [],
       "history": {
@@ -18660,7 +18660,7 @@ window.COMPANY_COMPARISON = {
           1232.263
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SAB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:35.659934+00:00",
+        "checked_at": "2026-12-21T08:49:19.796918+00:00",
         "duplicates": []
       }
     },
@@ -18690,7 +18690,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BHN/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/BHN/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:35.673198+00:00",
+        "checked_at": "2026-12-21T08:49:20.232182+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -18714,7 +18714,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BHN/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/BHN/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:38.151421+00:00",
+        "checked_at": "2026-12-21T08:49:21.946874+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -18723,7 +18723,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.34,
         "market_cap": 5887.72,
         "source_url": "https://stockanalysis.com/quote/hose/BHN/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:38.368903+00:00"
+        "checked_at": "2026-12-21T08:49:22.891718+00:00"
       },
       "errors": [],
       "history": {
@@ -18816,7 +18816,7 @@ window.COMPANY_COMPARISON = {
           174.057
         ],
         "source_url": "https://stockanalysis.com/quote/hose/BHN/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:38.292307+00:00",
+        "checked_at": "2026-12-21T08:49:21.946874+00:00",
         "duplicates": []
       }
     },
@@ -18846,7 +18846,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SMB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SMB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:38.378953+00:00",
+        "checked_at": "2026-12-21T08:49:23.057962+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -18870,7 +18870,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SMB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SMB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:40.756673+00:00",
+        "checked_at": "2026-12-21T08:49:25.127927+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -18879,7 +18879,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.62,
         "market_cap": 1134.173,
         "source_url": "https://stockanalysis.com/quote/hose/SMB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:40.782891+00:00"
+        "checked_at": "2026-12-21T08:49:25.580157+00:00"
       },
       "errors": [],
       "history": {
@@ -18964,7 +18964,7 @@ window.COMPANY_COMPARISON = {
           48.858
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SMB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:40.782725+00:00",
+        "checked_at": "2026-12-21T08:49:25.127927+00:00",
         "duplicates": [
           "Q2/2016",
           "Q4/2024"
@@ -18997,7 +18997,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/HAD/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/HAD/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:41.057471+00:00",
+        "checked_at": "2026-12-21T08:49:25.749034+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -19021,7 +19021,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/HAD/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/HAD/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:43.021715+00:00",
+        "checked_at": "2026-12-21T08:49:27.586989+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -19030,7 +19030,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.67,
         "market_cap": 52.0,
         "source_url": "https://stockanalysis.com/quote/hnx/HAD/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:42.953486+00:00"
+        "checked_at": "2026-12-21T08:49:27.976068+00:00"
       },
       "errors": [],
       "history": {
@@ -19123,7 +19123,7 @@ window.COMPANY_COMPARISON = {
           4.793
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/HAD/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:43.021715+00:00",
+        "checked_at": "2026-12-21T08:49:27.586989+00:00",
         "duplicates": [
           "Q4/2023"
         ]
@@ -19155,7 +19155,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HAX/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HAX/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:43.882758+00:00",
+        "checked_at": "2026-12-21T08:49:28.257701+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -19179,7 +19179,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HAX/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HAX/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:45.733622+00:00",
+        "checked_at": "2026-12-21T08:49:30.342647+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -19188,7 +19188,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.74,
         "market_cap": 828.36,
         "source_url": "https://stockanalysis.com/quote/hose/HAX/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:45.954341+00:00"
+        "checked_at": "2026-12-21T08:49:30.607623+00:00"
       },
       "errors": [],
       "history": {
@@ -19281,7 +19281,7 @@ window.COMPANY_COMPARISON = {
           3.214
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HAX/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:45.733622+00:00",
+        "checked_at": "2026-12-21T08:49:30.342647+00:00",
         "duplicates": []
       }
     },
@@ -19311,7 +19311,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SVC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SVC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:46.477263+00:00",
+        "checked_at": "2026-12-21T08:49:30.981553+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -19335,7 +19335,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SVC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SVC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:48.192953+00:00",
+        "checked_at": "2026-12-21T08:49:32.083731+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -19344,7 +19344,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.8,
         "market_cap": 1636.85,
         "source_url": "https://stockanalysis.com/quote/hose/SVC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:48.965451+00:00"
+        "checked_at": "2026-12-21T08:49:33.304011+00:00"
       },
       "errors": [],
       "history": {
@@ -19437,7 +19437,7 @@ window.COMPANY_COMPARISON = {
           85.343
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SVC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:48.192953+00:00",
+        "checked_at": "2026-12-21T08:49:32.083731+00:00",
         "duplicates": []
       }
     },
@@ -19467,7 +19467,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/CTF/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/CTF/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:49.586356+00:00",
+        "checked_at": "2026-12-21T08:49:33.046638+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -19491,7 +19491,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/CTF/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/CTF/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:51.344929+00:00",
+        "checked_at": "2026-12-21T08:49:34.814025+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -19500,7 +19500,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.81,
         "market_cap": 1817.423,
         "source_url": "https://stockanalysis.com/quote/hose/CTF/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:51.758068+00:00"
+        "checked_at": "2026-12-21T08:49:36.067315+00:00"
       },
       "errors": [],
       "history": {
@@ -19593,7 +19593,7 @@ window.COMPANY_COMPARISON = {
           1.492
         ],
         "source_url": "https://stockanalysis.com/quote/hose/CTF/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:51.344929+00:00",
+        "checked_at": "2026-12-21T08:49:34.814025+00:00",
         "duplicates": []
       }
     },
@@ -19623,7 +19623,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TMT/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TMT/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:52.193880+00:00",
+        "checked_at": "2026-12-21T08:49:35.877308+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -19647,7 +19647,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TMT/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TMT/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:53.836184+00:00",
+        "checked_at": "2026-12-21T08:49:37.749156+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -19656,7 +19656,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.36,
         "market_cap": 331.902,
         "source_url": "https://stockanalysis.com/quote/hose/TMT/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:54.572868+00:00"
+        "checked_at": "2026-12-21T08:49:38.675905+00:00"
       },
       "errors": [],
       "history": {
@@ -19749,7 +19749,7 @@ window.COMPANY_COMPARISON = {
           6.214
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TMT/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:53.836184+00:00",
+        "checked_at": "2026-12-21T08:49:37.749156+00:00",
         "duplicates": []
       }
     },
@@ -19779,7 +19779,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BMP/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/BMP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:54.471462+00:00",
+        "checked_at": "2026-12-21T08:49:38.371148+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -19803,16 +19803,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BMP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/BMP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:55.897230+00:00",
+        "checked_at": "2026-12-21T08:49:40.063540+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
-        "pe": 8.4,
+        "date": "2026-12-18",
+        "pe": 8.38,
         "pb": 3.31,
-        "market_cap": 10510.944,
+        "market_cap": 10494.572,
         "source_url": "https://stockanalysis.com/quote/hose/BMP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:57.009634+00:00"
+        "checked_at": "2026-12-21T08:49:41.062665+00:00"
       },
       "errors": [],
       "history": {
@@ -19905,7 +19905,7 @@ window.COMPANY_COMPARISON = {
           319.338
         ],
         "source_url": "https://stockanalysis.com/quote/hose/BMP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:55.897230+00:00",
+        "checked_at": "2026-12-21T08:49:40.063540+00:00",
         "duplicates": []
       }
     },
@@ -19935,7 +19935,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/NTP/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/NTP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:56.941425+00:00",
+        "checked_at": "2026-12-21T08:49:41.050049+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -19959,7 +19959,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/NTP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/NTP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:49:59.252420+00:00",
+        "checked_at": "2026-12-21T08:49:42.271175+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -19968,7 +19968,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.43,
         "market_cap": 11309.011,
         "source_url": "https://stockanalysis.com/quote/hnx/NTP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:59.194667+00:00"
+        "checked_at": "2026-12-21T08:49:43.976890+00:00"
       },
       "errors": [],
       "history": {
@@ -20061,7 +20061,7 @@ window.COMPANY_COMPARISON = {
           289.614
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/NTP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:49:59.252420+00:00",
+        "checked_at": "2026-12-21T08:49:42.271175+00:00",
         "duplicates": []
       }
     },
@@ -20091,7 +20091,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/DNP/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/DNP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:49:59.694785+00:00",
+        "checked_at": "2026-12-21T08:49:43.809440+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -20115,7 +20115,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/DNP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/DNP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:00.407236+00:00",
+        "checked_at": "2026-12-21T08:49:45.604305+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -20124,7 +20124,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.14,
         "market_cap": 2791.128,
         "source_url": "https://stockanalysis.com/quote/hnx/DNP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:01.660740+00:00"
+        "checked_at": "2026-12-21T08:49:46.473189+00:00"
       },
       "errors": [],
       "history": {
@@ -20217,7 +20217,7 @@ window.COMPANY_COMPARISON = {
           50.889
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/DNP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:00.407236+00:00",
+        "checked_at": "2026-12-21T08:49:45.604305+00:00",
         "duplicates": []
       }
     },
@@ -20247,7 +20247,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HCD/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HCD/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:02.176592+00:00",
+        "checked_at": "2026-12-21T08:49:46.157342+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -20271,7 +20271,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HCD/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HCD/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:03.084933+00:00",
+        "checked_at": "2026-12-21T08:49:47.677442+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -20280,7 +20280,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.79,
         "market_cap": 410.422,
         "source_url": "https://stockanalysis.com/quote/hose/HCD/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:04.252481+00:00"
+        "checked_at": "2026-12-21T08:49:48.697825+00:00"
       },
       "errors": [],
       "history": {
@@ -20341,7 +20341,7 @@ window.COMPANY_COMPARISON = {
           7.104
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HCD/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:03.084933+00:00",
+        "checked_at": "2026-12-21T08:49:47.677442+00:00",
         "duplicates": [
           "Q2/2024",
           "Q4/2024"
@@ -20374,7 +20374,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/AAA/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/AAA/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:04.716454+00:00",
+        "checked_at": "2026-12-21T08:49:49.072847+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -20398,7 +20398,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/AAA/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/AAA/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:07.038517+00:00",
+        "checked_at": "2026-12-21T08:49:50.443800+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -20407,7 +20407,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.42,
         "market_cap": 2437.267,
         "source_url": "https://stockanalysis.com/quote/hose/AAA/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:07.478935+00:00"
+        "checked_at": "2026-12-21T08:49:51.481272+00:00"
       },
       "errors": [],
       "history": {
@@ -20500,7 +20500,7 @@ window.COMPANY_COMPARISON = {
           153.914
         ],
         "source_url": "https://stockanalysis.com/quote/hose/AAA/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:07.038517+00:00",
+        "checked_at": "2026-12-21T08:49:50.443800+00:00",
         "duplicates": []
       }
     },
@@ -20530,7 +20530,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TDP/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TDP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:07.461987+00:00",
+        "checked_at": "2026-12-21T08:49:51.590784+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -20554,7 +20554,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TDP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TDP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:09.845548+00:00",
+        "checked_at": "2026-12-21T08:49:52.376229+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -20563,7 +20563,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.17,
         "market_cap": 2793.184,
         "source_url": "https://stockanalysis.com/quote/hose/TDP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:09.939102+00:00"
+        "checked_at": "2026-12-21T08:49:53.930518+00:00"
       },
       "errors": [],
       "history": {
@@ -20656,7 +20656,7 @@ window.COMPANY_COMPARISON = {
           10.566
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TDP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:09.845548+00:00",
+        "checked_at": "2026-12-21T08:49:52.376229+00:00",
         "duplicates": []
       }
     },
@@ -20686,7 +20686,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/TPP/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/TPP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:10.114176+00:00",
+        "checked_at": "2026-12-21T08:49:54.029612+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -20710,7 +20710,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/TPP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/TPP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:12.197598+00:00",
+        "checked_at": "2026-12-21T08:49:55.541081+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -20719,7 +20719,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.62,
         "market_cap": 635.151,
         "source_url": "https://stockanalysis.com/quote/hnx/TPP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:12.688631+00:00"
+        "checked_at": "2026-12-21T08:49:56.503142+00:00"
       },
       "errors": [],
       "history": {
@@ -20812,7 +20812,7 @@ window.COMPANY_COMPARISON = {
           31.355
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/TPP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:12.197598+00:00",
+        "checked_at": "2026-12-21T08:49:55.541081+00:00",
         "duplicates": []
       }
     },
@@ -20842,7 +20842,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/NHH/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/NHH/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:13.027952+00:00",
+        "checked_at": "2026-12-21T08:49:56.227159+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -20866,7 +20866,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/NHH/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/NHH/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:14.443849+00:00",
+        "checked_at": "2026-12-21T08:49:57.915770+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -20875,7 +20875,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.57,
         "market_cap": 1075.417,
         "source_url": "https://stockanalysis.com/quote/hose/NHH/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:14.580261+00:00"
+        "checked_at": "2026-12-21T08:49:58.570301+00:00"
       },
       "errors": [],
       "history": {
@@ -20932,7 +20932,7 @@ window.COMPANY_COMPARISON = {
           18.575
         ],
         "source_url": "https://stockanalysis.com/quote/hose/NHH/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:14.443849+00:00",
+        "checked_at": "2026-12-21T08:49:57.915770+00:00",
         "duplicates": [
           "Q4/2024"
         ]
@@ -20964,7 +20964,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/VTZ/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/VTZ/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:14.874691+00:00",
+        "checked_at": "2026-12-21T08:49:58.570401+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -20988,16 +20988,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/VTZ/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/VTZ/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:16.837157+00:00",
+        "checked_at": "2026-12-21T08:49:59.936123+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
         "date": "2026-12-17",
         "pe": 24.51,
-        "pb": 1.65,
+        "pb": 1.82,
         "market_cap": 1530.813,
         "source_url": "https://stockanalysis.com/quote/hnx/VTZ/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:17.092954+00:00"
+        "checked_at": "2026-12-21T08:50:00.974754+00:00"
       },
       "errors": [],
       "history": {
@@ -21090,7 +21090,7 @@ window.COMPANY_COMPARISON = {
           10.726
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/VTZ/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:16.837157+00:00",
+        "checked_at": "2026-12-21T08:49:59.936123+00:00",
         "duplicates": []
       }
     },
@@ -21120,7 +21120,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DHG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/DHG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:17.626546+00:00",
+        "checked_at": "2026-12-21T08:50:01.040648+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -21144,7 +21144,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DHG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/DHG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:19.202550+00:00",
+        "checked_at": "2026-12-21T08:50:03.375245+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -21153,7 +21153,7 @@ window.COMPANY_COMPARISON = {
         "pb": 3.19,
         "market_cap": 11204.938,
         "source_url": "https://stockanalysis.com/quote/hose/DHG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:19.749007+00:00"
+        "checked_at": "2026-12-21T08:50:03.534604+00:00"
       },
       "errors": [],
       "history": {
@@ -21246,7 +21246,7 @@ window.COMPANY_COMPARISON = {
           98.496
         ],
         "source_url": "https://stockanalysis.com/quote/hose/DHG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:19.202550+00:00",
+        "checked_at": "2026-12-21T08:50:03.375245+00:00",
         "duplicates": []
       }
     },
@@ -21276,7 +21276,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/IMP/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/IMP/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:19.840838+00:00",
+        "checked_at": "2026-12-21T08:50:03.358562+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -21300,7 +21300,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/IMP/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/IMP/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:22.059706+00:00",
+        "checked_at": "2026-12-21T08:50:06.804042+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -21309,7 +21309,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.7,
         "market_cap": 4112.039,
         "source_url": "https://stockanalysis.com/quote/hose/IMP/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:21.755083+00:00"
+        "checked_at": "2026-12-21T08:50:06.737579+00:00"
       },
       "errors": [],
       "history": {
@@ -21402,7 +21402,7 @@ window.COMPANY_COMPARISON = {
           83.965
         ],
         "source_url": "https://stockanalysis.com/quote/hose/IMP/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:22.059706+00:00",
+        "checked_at": "2026-12-21T08:50:06.804042+00:00",
         "duplicates": []
       }
     },
@@ -21432,7 +21432,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DBD/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/DBD/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:22.417995+00:00",
+        "checked_at": "2026-12-21T08:50:07.051459+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -21456,7 +21456,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DBD/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/DBD/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:24.088500+00:00",
+        "checked_at": "2026-12-21T08:50:10.000637+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -21465,7 +21465,7 @@ window.COMPANY_COMPARISON = {
         "pb": 2.16,
         "market_cap": 3921.304,
         "source_url": "https://stockanalysis.com/quote/hose/DBD/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:24.834892+00:00"
+        "checked_at": "2026-12-21T08:50:10.041825+00:00"
       },
       "errors": [],
       "history": {
@@ -21558,7 +21558,7 @@ window.COMPANY_COMPARISON = {
           84.44
         ],
         "source_url": "https://stockanalysis.com/quote/hose/DBD/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:24.088500+00:00",
+        "checked_at": "2026-12-21T08:50:10.000637+00:00",
         "duplicates": []
       }
     },
@@ -21588,7 +21588,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TRA/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TRA/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:25.098973+00:00",
+        "checked_at": "2026-12-21T08:50:10.334826+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -21612,7 +21612,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TRA/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TRA/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:27.541089+00:00",
+        "checked_at": "2026-12-21T08:50:12.548272+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -21621,7 +21621,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.7,
         "market_cap": 2611.384,
         "source_url": "https://stockanalysis.com/quote/hose/TRA/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:27.364711+00:00"
+        "checked_at": "2026-12-21T08:50:13.025544+00:00"
       },
       "errors": [],
       "history": {
@@ -21714,7 +21714,7 @@ window.COMPANY_COMPARISON = {
           64.415
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TRA/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:27.541089+00:00",
+        "checked_at": "2026-12-21T08:50:12.548272+00:00",
         "duplicates": []
       }
     },
@@ -21744,7 +21744,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DMC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/DMC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:27.622579+00:00",
+        "checked_at": "2026-12-21T08:50:13.366864+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -21768,7 +21768,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/DMC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/DMC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:29.805552+00:00",
+        "checked_at": "2026-12-21T08:50:15.115189+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -21777,7 +21777,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.01,
         "market_cap": 1736.373,
         "source_url": "https://stockanalysis.com/quote/hose/DMC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:29.881098+00:00"
+        "checked_at": "2026-12-21T08:50:15.591232+00:00"
       },
       "errors": [],
       "history": {
@@ -21870,7 +21870,7 @@ window.COMPANY_COMPARISON = {
           38.854
         ],
         "source_url": "https://stockanalysis.com/quote/hose/DMC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:29.805552+00:00",
+        "checked_at": "2026-12-21T08:50:15.115189+00:00",
         "duplicates": []
       }
     },
@@ -21917,7 +21917,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/FRT/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/FRT/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:31.226093+00:00",
+        "checked_at": "2026-12-21T08:50:16.430878+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -21941,16 +21941,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/FRT/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/FRT/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:33.147795+00:00",
+        "checked_at": "2026-12-21T08:50:17.627039+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
-        "pe": 20.05,
+        "date": "2026-12-18",
+        "pe": 19.36,
         "pb": 5.19,
-        "market_cap": 27197.77,
+        "market_cap": 26250.05,
         "source_url": "https://stockanalysis.com/quote/hose/FRT/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:33.657027+00:00"
+        "checked_at": "2026-12-21T08:50:18.687130+00:00"
       },
       "errors": [],
       "history": {
@@ -22043,7 +22043,7 @@ window.COMPANY_COMPARISON = {
           440.325
         ],
         "source_url": "https://stockanalysis.com/quote/hose/FRT/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:33.147795+00:00",
+        "checked_at": "2026-12-21T08:50:17.627039+00:00",
         "duplicates": []
       }
     },
@@ -22073,7 +22073,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TNH/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TNH/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:33.679727+00:00",
+        "checked_at": "2026-12-21T08:50:19.294006+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -22097,7 +22097,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TNH/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TNH/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:35.393867+00:00",
+        "checked_at": "2026-12-21T08:50:20.742329+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -22106,7 +22106,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.66,
         "market_cap": 1052.366,
         "source_url": "https://stockanalysis.com/quote/hose/TNH/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:35.580994+00:00"
+        "checked_at": "2026-12-21T08:50:21.832837+00:00"
       },
       "errors": [],
       "history": {
@@ -22199,7 +22199,7 @@ window.COMPANY_COMPARISON = {
           -41.275
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TNH/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:35.393867+00:00",
+        "checked_at": "2026-12-21T08:50:20.742329+00:00",
         "duplicates": []
       }
     },
@@ -22229,7 +22229,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BVH/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/BVH/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:36.177549+00:00",
+        "checked_at": "2026-12-21T08:50:21.881580+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -22253,7 +22253,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BVH/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/BVH/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:38.179540+00:00",
+        "checked_at": "2026-12-21T08:50:24.128421+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -22262,7 +22262,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.49,
         "market_cap": 39120.41,
         "source_url": "https://stockanalysis.com/quote/hose/BVH/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:38.686121+00:00"
+        "checked_at": "2026-12-21T08:50:24.691191+00:00"
       },
       "errors": [],
       "history": {
@@ -22355,7 +22355,7 @@ window.COMPANY_COMPARISON = {
           824.311
         ],
         "source_url": "https://stockanalysis.com/quote/hose/BVH/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:38.179540+00:00",
+        "checked_at": "2026-12-21T08:50:24.128421+00:00",
         "duplicates": []
       }
     },
@@ -22385,7 +22385,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/PVI/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/PVI/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:38.680232+00:00",
+        "checked_at": "2026-12-21T08:50:24.277504+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -22409,7 +22409,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/PVI/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/PVI/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:41.128420+00:00",
+        "checked_at": "2026-12-21T08:50:26.864698+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -22418,7 +22418,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.74,
         "market_cap": 15537.263,
         "source_url": "https://stockanalysis.com/quote/hnx/PVI/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:40.713061+00:00"
+        "checked_at": "2026-12-21T08:50:27.430467+00:00"
       },
       "errors": [],
       "history": {
@@ -22511,7 +22511,7 @@ window.COMPANY_COMPARISON = {
           372.312
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/PVI/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:41.128420+00:00",
+        "checked_at": "2026-12-21T08:50:26.864698+00:00",
         "duplicates": []
       }
     },
@@ -22541,7 +22541,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BMI/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/BMI/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:41.475559+00:00",
+        "checked_at": "2026-12-21T08:50:27.339336+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -22565,7 +22565,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BMI/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/BMI/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:42.822312+00:00",
+        "checked_at": "2026-12-21T08:50:29.604521+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -22574,7 +22574,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.65,
         "market_cap": 1987.229,
         "source_url": "https://stockanalysis.com/quote/hose/BMI/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:43.695419+00:00"
+        "checked_at": "2026-12-21T08:50:29.801264+00:00"
       },
       "errors": [],
       "history": {
@@ -22667,7 +22667,7 @@ window.COMPANY_COMPARISON = {
           75.777
         ],
         "source_url": "https://stockanalysis.com/quote/hose/BMI/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:42.822312+00:00",
+        "checked_at": "2026-12-21T08:50:29.604521+00:00",
         "duplicates": []
       }
     },
@@ -22697,7 +22697,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MIG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/MIG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:43.744633+00:00",
+        "checked_at": "2026-12-21T08:50:30.944157+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -22721,7 +22721,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MIG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/MIG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:45.810677+00:00",
+        "checked_at": "2026-12-21T08:50:32.666538+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -22730,7 +22730,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.05,
         "market_cap": 2812.996,
         "source_url": "https://stockanalysis.com/quote/hose/MIG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:45.834675+00:00"
+        "checked_at": "2026-12-21T08:50:33.269538+00:00"
       },
       "errors": [],
       "history": {
@@ -22823,7 +22823,7 @@ window.COMPANY_COMPARISON = {
           84.365
         ],
         "source_url": "https://stockanalysis.com/quote/hose/MIG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:45.810677+00:00",
+        "checked_at": "2026-12-21T08:50:32.666538+00:00",
         "duplicates": []
       }
     },
@@ -22853,7 +22853,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/PTI/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/PTI/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:46.210466+00:00",
+        "checked_at": "2026-12-21T08:50:33.401973+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -22877,7 +22877,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/PTI/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/PTI/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:48.251402+00:00",
+        "checked_at": "2026-12-21T08:50:35.355553+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -22886,7 +22886,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.61,
         "market_cap": 1724.467,
         "source_url": "https://stockanalysis.com/quote/hnx/PTI/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:47.964484+00:00"
+        "checked_at": "2026-12-21T08:50:35.736435+00:00"
       },
       "errors": [],
       "history": {
@@ -22979,7 +22979,7 @@ window.COMPANY_COMPARISON = {
           63.523
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/PTI/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:48.251402+00:00",
+        "checked_at": "2026-12-21T08:50:35.355553+00:00",
         "duplicates": []
       }
     },
@@ -23009,7 +23009,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BIC/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/BIC/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:48.880223+00:00",
+        "checked_at": "2026-12-21T08:50:36.225135+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -23033,7 +23033,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BIC/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/BIC/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:50.353015+00:00",
+        "checked_at": "2026-12-21T08:50:38.851644+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -23042,7 +23042,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.99,
         "market_cap": 3475.553,
         "source_url": "https://stockanalysis.com/quote/hose/BIC/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:51.192528+00:00"
+        "checked_at": "2026-12-21T08:50:38.975402+00:00"
       },
       "errors": [],
       "history": {
@@ -23135,7 +23135,7 @@ window.COMPANY_COMPARISON = {
           101.356
         ],
         "source_url": "https://stockanalysis.com/quote/hose/BIC/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:50.353015+00:00",
+        "checked_at": "2026-12-21T08:50:38.851644+00:00",
         "duplicates": []
       }
     },
@@ -23165,7 +23165,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/VNR/financials/income-statement/",
           "https://stockanalysis.com/quote/hnx/VNR/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:51.366246+00:00",
+        "checked_at": "2026-12-21T08:50:38.954752+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -23189,7 +23189,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hnx/VNR/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hnx/VNR/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:53.128591+00:00",
+        "checked_at": "2026-12-21T08:50:41.786743+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -23198,7 +23198,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.82,
         "market_cap": 3518.043,
         "source_url": "https://stockanalysis.com/quote/hnx/VNR/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:53.537597+00:00"
+        "checked_at": "2026-12-21T08:50:41.356136+00:00"
       },
       "errors": [],
       "history": {
@@ -23291,7 +23291,7 @@ window.COMPANY_COMPARISON = {
           114.427
         ],
         "source_url": "https://stockanalysis.com/quote/hnx/VNR/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:53.128591+00:00",
+        "checked_at": "2026-12-21T08:50:41.935137+00:00",
         "duplicates": []
       }
     },
@@ -23321,7 +23321,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VCB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VCB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:53.569841+00:00",
+        "checked_at": "2026-12-21T08:50:43.097476+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -23345,7 +23345,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VCB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VCB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:55.725025+00:00",
+        "checked_at": "2026-12-21T08:50:43.993914+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -23354,7 +23354,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.54,
         "market_cap": 390210.027,
         "source_url": "https://stockanalysis.com/quote/hose/VCB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:55.586420+00:00"
+        "checked_at": "2026-12-21T08:50:45.378618+00:00"
       },
       "errors": [],
       "history": {
@@ -23447,7 +23447,7 @@ window.COMPANY_COMPARISON = {
           9033.302
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VCB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:55.725025+00:00",
+        "checked_at": "2026-12-21T08:50:43.993914+00:00",
         "duplicates": []
       }
     },
@@ -23477,7 +23477,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/CTG/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/CTG/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:56.311899+00:00",
+        "checked_at": "2026-12-21T08:50:45.510284+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -23501,7 +23501,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/CTG/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/CTG/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:50:57.328536+00:00",
+        "checked_at": "2026-12-21T08:50:46.275804+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -23510,7 +23510,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.11,
         "market_cap": 229124.867,
         "source_url": "https://stockanalysis.com/quote/hose/CTG/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:58.138772+00:00"
+        "checked_at": "2026-12-21T08:50:48.236803+00:00"
       },
       "errors": [],
       "history": {
@@ -23603,7 +23603,7 @@ window.COMPANY_COMPARISON = {
           10834.809
         ],
         "source_url": "https://stockanalysis.com/quote/hose/CTG/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:57.328536+00:00",
+        "checked_at": "2026-12-21T08:50:46.275804+00:00",
         "duplicates": []
       }
     },
@@ -23633,7 +23633,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BID/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/BID/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:50:58.249098+00:00",
+        "checked_at": "2026-12-21T08:50:48.180652+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -23657,7 +23657,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/BID/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/BID/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:51:00.124286+00:00",
+        "checked_at": "2026-12-21T08:50:49.346908+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -23666,7 +23666,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.16,
         "market_cap": 228010.666,
         "source_url": "https://stockanalysis.com/quote/hose/BID/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:50:59.468443+00:00"
+        "checked_at": "2026-12-21T08:50:51.237198+00:00"
       },
       "errors": [],
       "history": {
@@ -23759,7 +23759,7 @@ window.COMPANY_COMPARISON = {
           8330.653
         ],
         "source_url": "https://stockanalysis.com/quote/hose/BID/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:00.124286+00:00",
+        "checked_at": "2026-12-21T08:50:49.346908+00:00",
         "duplicates": []
       }
     },
@@ -23789,7 +23789,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TCB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TCB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:51:00.440405+00:00",
+        "checked_at": "2026-12-21T08:50:50.416604+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -23813,16 +23813,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TCB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TCB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:51:01.702011+00:00",
+        "checked_at": "2026-12-21T08:50:52.311865+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
-        "pe": 7.51,
+        "date": "2026-12-18",
+        "pe": 7.23,
         "pb": 1.15,
-        "market_cap": 214713.085,
+        "market_cap": 206741.064,
         "source_url": "https://stockanalysis.com/quote/hose/TCB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:02.124350+00:00"
+        "checked_at": "2026-12-21T08:50:53.221829+00:00"
       },
       "errors": [],
       "history": {
@@ -23915,7 +23915,7 @@ window.COMPANY_COMPARISON = {
           7942.932
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TCB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:01.702011+00:00",
+        "checked_at": "2026-12-21T08:50:52.311865+00:00",
         "duplicates": []
       }
     },
@@ -23945,7 +23945,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VPB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VPB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:51:02.771000+00:00",
+        "checked_at": "2026-12-21T08:50:53.914357+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -23969,7 +23969,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VPB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VPB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:51:03.969221+00:00",
+        "checked_at": "2026-12-21T08:50:54.902608+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -23978,7 +23978,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.11,
         "market_cap": 197499.996,
         "source_url": "https://stockanalysis.com/quote/hose/VPB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:04.352810+00:00"
+        "checked_at": "2026-12-21T08:50:56.081346+00:00"
       },
       "errors": [],
       "history": {
@@ -24071,7 +24071,7 @@ window.COMPANY_COMPARISON = {
           8862.91
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VPB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:03.969221+00:00",
+        "checked_at": "2026-12-21T08:50:54.902608+00:00",
         "duplicates": []
       }
     },
@@ -24101,7 +24101,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MBB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/MBB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:51:04.891606+00:00",
+        "checked_at": "2026-12-21T08:50:56.655864+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -24125,16 +24125,16 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/MBB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/MBB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:51:06.256612+00:00",
+        "checked_at": "2026-12-21T08:50:58.404157+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
-        "date": "2026-12-17",
-        "pe": 5.06,
+        "date": "2026-12-18",
+        "pe": 4.95,
         "pb": 1.14,
-        "market_cap": 178720.31,
+        "market_cap": 174692.811,
         "source_url": "https://stockanalysis.com/quote/hose/MBB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:07.171958+00:00"
+        "checked_at": "2026-12-21T08:50:58.992516+00:00"
       },
       "errors": [],
       "history": {
@@ -24227,7 +24227,7 @@ window.COMPANY_COMPARISON = {
           8039.497
         ],
         "source_url": "https://stockanalysis.com/quote/hose/MBB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:06.256612+00:00",
+        "checked_at": "2026-12-21T08:50:58.404157+00:00",
         "duplicates": []
       }
     },
@@ -24257,7 +24257,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/ACB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/ACB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:51:07.433137+00:00",
+        "checked_at": "2026-12-21T08:50:58.851002+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -24281,7 +24281,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/ACB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/ACB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:51:08.880309+00:00",
+        "checked_at": "2026-12-21T08:51:00.937974+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -24290,7 +24290,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.1,
         "market_cap": 114927.555,
         "source_url": "https://stockanalysis.com/quote/hose/ACB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:09.327430+00:00"
+        "checked_at": "2026-12-21T08:51:01.097907+00:00"
       },
       "errors": [],
       "history": {
@@ -24383,7 +24383,7 @@ window.COMPANY_COMPARISON = {
           4698.837
         ],
         "source_url": "https://stockanalysis.com/quote/hose/ACB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:08.880309+00:00",
+        "checked_at": "2026-12-21T08:51:00.937974+00:00",
         "duplicates": []
       }
     },
@@ -24413,7 +24413,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HDB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/HDB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:51:09.693280+00:00",
+        "checked_at": "2026-12-21T08:51:01.619269+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -24437,7 +24437,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/HDB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/HDB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:51:11.751706+00:00",
+        "checked_at": "2026-12-21T08:51:03.553133+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -24446,7 +24446,7 @@ window.COMPANY_COMPARISON = {
         "pb": 1.47,
         "market_cap": 132089.242,
         "source_url": "https://stockanalysis.com/quote/hose/HDB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:11.909196+00:00"
+        "checked_at": "2026-12-21T08:51:03.546969+00:00"
       },
       "errors": [],
       "history": {
@@ -24539,7 +24539,7 @@ window.COMPANY_COMPARISON = {
           3851.786
         ],
         "source_url": "https://stockanalysis.com/quote/hose/HDB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:11.877814+00:00",
+        "checked_at": "2026-12-21T08:51:03.553133+00:00",
         "duplicates": []
       }
     },
@@ -24569,7 +24569,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TPB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/TPB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:51:12.011851+00:00",
+        "checked_at": "2026-12-21T08:51:04.636000+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -24593,7 +24593,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/TPB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/TPB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:51:13.982311+00:00",
+        "checked_at": "2026-12-21T08:51:05.621970+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -24602,7 +24602,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.8,
         "market_cap": 38600.862,
         "source_url": "https://stockanalysis.com/quote/hose/TPB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:13.691292+00:00"
+        "checked_at": "2026-12-21T08:51:06.380671+00:00"
       },
       "errors": [],
       "history": {
@@ -24695,7 +24695,7 @@ window.COMPANY_COMPARISON = {
           2308.904
         ],
         "source_url": "https://stockanalysis.com/quote/hose/TPB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:13.982311+00:00",
+        "checked_at": "2026-12-21T08:51:05.621970+00:00",
         "duplicates": []
       }
     },
@@ -24725,7 +24725,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VIB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/VIB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:51:14.665520+00:00",
+        "checked_at": "2026-12-21T08:51:07.360475+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -24749,7 +24749,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/VIB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/VIB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:51:15.511144+00:00",
+        "checked_at": "2026-12-21T08:51:08.537044+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -24758,7 +24758,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.99,
         "market_cap": 49307.099,
         "source_url": "https://stockanalysis.com/quote/hose/VIB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:16.124743+00:00"
+        "checked_at": "2026-12-21T08:51:10.100539+00:00"
       },
       "errors": [],
       "history": {
@@ -24851,7 +24851,7 @@ window.COMPANY_COMPARISON = {
           1924.872
         ],
         "source_url": "https://stockanalysis.com/quote/hose/VIB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:15.511144+00:00",
+        "checked_at": "2026-12-21T08:51:08.537044+00:00",
         "duplicates": []
       }
     },
@@ -24881,7 +24881,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SHB/financials/income-statement/",
           "https://stockanalysis.com/quote/hose/SHB/financials/balance-sheet/"
         ],
-        "checked_at": "2026-12-20T08:51:16.881818+00:00",
+        "checked_at": "2026-12-21T08:51:10.131007+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quarter": {
@@ -24905,7 +24905,7 @@ window.COMPANY_COMPARISON = {
           "https://stockanalysis.com/quote/hose/SHB/financials/income-statement/?p=quarterly",
           "https://stockanalysis.com/quote/hose/SHB/financials/balance-sheet/?p=quarterly"
         ],
-        "checked_at": "2026-12-20T08:51:17.819684+00:00",
+        "checked_at": "2026-12-21T08:51:12.368756+00:00",
         "method": "Bank net margin and CIR use revenue before loan losses; bank revenue growth compares the same fiscal period a year earlier. ROA uses net income to common / average total assets. ROE = net income to common / average total common equity at opening and closing of period. Quarterly ROE is not annualized. Net margin uses net income to common. Short debt includes current portion of long-term debt only if both source components exist."
       },
       "quote": {
@@ -24914,7 +24914,7 @@ window.COMPANY_COMPARISON = {
         "pb": 0.59,
         "market_cap": 46855.779,
         "source_url": "https://stockanalysis.com/quote/hose/SHB/financials/ratios/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:18.479753+00:00"
+        "checked_at": "2026-12-21T08:51:12.218591+00:00"
       },
       "errors": [],
       "history": {
@@ -25007,7 +25007,7 @@ window.COMPANY_COMPARISON = {
           4118.855
         ],
         "source_url": "https://stockanalysis.com/quote/hose/SHB/financials/income-statement/?p=quarterly",
-        "checked_at": "2026-12-20T08:51:17.819684+00:00",
+        "checked_at": "2026-12-21T08:51:12.368756+00:00",
         "duplicates": []
       }
     }

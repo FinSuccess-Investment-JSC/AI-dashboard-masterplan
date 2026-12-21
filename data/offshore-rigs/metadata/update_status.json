@@ -84,9 +84,9 @@
    }
   }
  },
- "last_run": "2026-12-21T01:04:46Z",
+ "last_run": "2026-12-21T09:15:12Z",
  "observations": 3586,
- "new_reported": 2,
+ "new_reported": 0,
  "revised": 0,
  "carried_over": 0,
  "conflicts": 0,
@@ -95,10 +95,6 @@
   "warnings": 2
  },
  "review_queue": 7,
- "last_successful_update": "2026-12-21T01:04:46Z",
- "changed_files": [
-  "global_offshore_weekly",
-  "offshore_rigs_long.csv",
-  "data/offshore-rigs.js"
- ]
+ "last_successful_update": "2026-12-21T09:15:12Z",
+ "changed_files": []
 }

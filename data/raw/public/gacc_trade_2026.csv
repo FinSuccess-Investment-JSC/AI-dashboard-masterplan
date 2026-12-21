@@ -9,6 +9,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,65.0,10000T,376596.0,523.0,2935695.0,-1.4,5.0,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/483644f3-811c-41bc-a7b5-27a5a266e72f.html
 2026-09,74.0,10000T,432312.0,597.0,3368005.0,0.8,8.0,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/cde2e4ad-3815-4104-b22d-83f8d49b6bc1.html
 2026-10,74.0,10000T,421339.0,671.0,3789361.0,7.2,13.4,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/36686183-f7fe-4213-a0ff-a4aa0ac944e5.html
+2026-11,78.0,10000T,449249.0,749.0,4238533.0,10.1,17.6,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/f0f43579-04f3-40b9-8e87-9dfe69b56ac7.html
 2026-01,113.0,10000T,613112.0,113.0,613112.0,-4.0,-12.4,export,"Bars and rods, of steel or iron",http://english.customs.gov.cn/Statics/271edd94-6eea-432e-9b1b-ff10c742cd9b.html
 2026-02,119.0,10000T,686012.0,232.0,1299124.0,-7.7,-5.1,export,"Bars and rods, of steel or iron",http://english.customs.gov.cn/Statics/db588b0c-a437-4232-affa-75693c5ffefc.html
 2026-03,192.0,10000T,1032634.0,423.0,2331159.0,15.5,12.9,export,"Bars and rods, of steel or iron",http://english.customs.gov.cn/Statics/11ba7ac6-4858-401e-be06-4e0c28afb8f7.html
@@ -19,6 +20,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,193.0,10000T,1134657.0,1386.0,7811055.0,18.1,24.8,export,"Bars and rods, of steel or iron",http://english.customs.gov.cn/Statics/483644f3-811c-41bc-a7b5-27a5a266e72f.html
 2026-09,190.0,10000T,1133426.0,1576.0,8944480.0,13.5,21.8,export,"Bars and rods, of steel or iron",http://english.customs.gov.cn/Statics/cde2e4ad-3815-4104-b22d-83f8d49b6bc1.html
 2026-10,183.0,10000T,1076284.0,1759.0,10020738.0,12.7,21.0,export,"Bars and rods, of steel or iron",http://english.customs.gov.cn/Statics/36686183-f7fe-4213-a0ff-a4aa0ac944e5.html
+2026-11,202.0,10000T,1167751.0,1961.0,11188435.0,18.0,24.3,export,"Bars and rods, of steel or iron",http://english.customs.gov.cn/Statics/f0f43579-04f3-40b9-8e87-9dfe69b56ac7.html
 2026-01,44.0,10000T,66322.0,44.0,66322.0,19.9,10.3,export,Coal and lignite,http://english.customs.gov.cn/Statics/271edd94-6eea-432e-9b1b-ff10c742cd9b.html
 2026-02,56.0,10000T,81410.0,100.0,147732.0,-2.9,-13.1,export,Coal and lignite,http://english.customs.gov.cn/Statics/db588b0c-a437-4232-affa-75693c5ffefc.html
 2026-03,38.0,10000T,59640.0,138.0,207250.0,-18.7,-21.2,export,Coal and lignite,http://english.customs.gov.cn/Statics/11ba7ac6-4858-401e-be06-4e0c28afb8f7.html
@@ -29,6 +31,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,64.0,10000T,88705.0,417.0,619372.0,21.5,25.6,export,Coal and lignite,http://english.customs.gov.cn/Statics/483644f3-811c-41bc-a7b5-27a5a266e72f.html
 2026-09,57.0,10000T,87882.0,474.0,707258.0,-21.2,-9.5,export,Coal and lignite,http://english.customs.gov.cn/Statics/cde2e4ad-3815-4104-b22d-83f8d49b6bc1.html
 2026-10,29.0,10000T,45365.0,504.0,752623.0,-19.4,-18.6,export,Coal and lignite,http://english.customs.gov.cn/Statics/36686183-f7fe-4213-a0ff-a4aa0ac944e5.html
+2026-11,40.0,10000T,69631.0,544.0,822379.0,-10.0,6.5,export,Coal and lignite,http://english.customs.gov.cn/Statics/f0f43579-04f3-40b9-8e87-9dfe69b56ac7.html
 2026-01,84.0,10000T,139113.0,84.0,139113.0,41.8,20.7,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/271edd94-6eea-432e-9b1b-ff10c742cd9b.html
 2026-02,59.0,10000T,104132.0,143.0,243246.0,42.2,29.3,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/db588b0c-a437-4232-affa-75693c5ffefc.html
 2026-03,52.0,10000T,85779.0,195.0,328986.0,-31.8,-35.0,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/11ba7ac6-4858-401e-be06-4e0c28afb8f7.html
@@ -39,6 +42,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,72.0,10000T,127797.0,516.0,907734.0,30.8,58.6,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/483644f3-811c-41bc-a7b5-27a5a266e72f.html
 2026-09,53.0,10000T,108778.0,568.0,1016099.0,-2.5,30.0,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/cde2e4ad-3815-4104-b22d-83f8d49b6bc1.html
 2026-10,74.0,10000T,170471.0,642.0,1186495.0,2.2,51.8,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/36686183-f7fe-4213-a0ff-a4aa0ac944e5.html
+2026-11,71.0,10000T,167284.0,713.0,1353356.0,-1.4,46.3,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/f0f43579-04f3-40b9-8e87-9dfe69b56ac7.html
 2026-01,6.0,10000T,135775.0,6.0,135775.0,0.0,-12.3,export,Ferro-alloys,http://english.customs.gov.cn/Statics/271edd94-6eea-432e-9b1b-ff10c742cd9b.html
 2026-02,4.0,10000T,99410.0,11.0,235184.0,-12.4,0.4,export,Ferro-alloys,http://english.customs.gov.cn/Statics/db588b0c-a437-4232-affa-75693c5ffefc.html
 2026-03,8.0,10000T,193549.0,19.0,428734.0,30.6,52.8,export,Ferro-alloys,http://english.customs.gov.cn/Statics/11ba7ac6-4858-401e-be06-4e0c28afb8f7.html
@@ -49,6 +53,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,7.0,10000T,167027.0,53.0,1238306.0,3.1,20.1,export,Ferro-alloys,http://english.customs.gov.cn/Statics/483644f3-811c-41bc-a7b5-27a5a266e72f.html
 2026-09,5.0,10000T,134842.0,58.0,1373216.0,-21.1,2.3,export,Ferro-alloys,http://english.customs.gov.cn/Statics/cde2e4ad-3815-4104-b22d-83f8d49b6bc1.html
 2026-10,5.0,10000T,137355.0,63.0,1510646.0,-3.2,12.2,export,Ferro-alloys,http://english.customs.gov.cn/Statics/36686183-f7fe-4213-a0ff-a4aa0ac944e5.html
+2026-11,6.0,10000T,121809.0,68.0,1632464.0,-19.1,-19.6,export,Ferro-alloys,http://english.customs.gov.cn/Statics/f0f43579-04f3-40b9-8e87-9dfe69b56ac7.html
 2026-01,775.0,10000T,5300320.0,775.0,5300320.0,-13.2,-20.4,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/271edd94-6eea-432e-9b1b-ff10c742cd9b.html
 2026-02,784.0,10000T,5714206.0,1559.0,11014526.0,-2.5,4.8,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/db588b0c-a437-4232-affa-75693c5ffefc.html
 2026-03,913.0,10000T,6254506.0,2472.0,17261940.0,-12.6,-13.8,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/11ba7ac6-4858-401e-be06-4e0c28afb8f7.html
@@ -59,6 +64,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,1015.0,10000T,7334004.0,7515.0,53047207.0,6.8,10.5,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/483644f3-811c-41bc-a7b5-27a5a266e72f.html
 2026-09,1049.0,10000T,7718943.0,8564.0,60757515.0,0.2,8.6,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/cde2e4ad-3815-4104-b22d-83f8d49b6bc1.html
 2026-10,985.0,10000T,7151795.0,9549.0,67907666.0,0.7,6.8,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/36686183-f7fe-4213-a0ff-a4aa0ac944e5.html
+2026-11,1069.0,10000T,7769464.0,10618.0,75676055.0,7.1,12.1,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/f0f43579-04f3-40b9-8e87-9dfe69b56ac7.html
 2026-01,470.0,10000T,2944446.0,470.0,2944446.0,-16.3,-22.7,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/271edd94-6eea-432e-9b1b-ff10c742cd9b.html
 2026-02,463.0,10000T,3065681.0,933.0,6010128.0,-12.6,-8.7,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/db588b0c-a437-4232-affa-75693c5ffefc.html
 2026-03,528.0,10000T,3451756.0,1460.0,9455309.0,-19.1,-18.4,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/11ba7ac6-4858-401e-be06-4e0c28afb8f7.html
@@ -69,6 +75,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,600.0,10000T,4007613.0,4426.0,29080307.0,6.6,11.1,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/483644f3-811c-41bc-a7b5-27a5a266e72f.html
 2026-09,620.0,10000T,4160731.0,5046.0,33238724.0,-3.1,3.4,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/cde2e4ad-3815-4104-b22d-83f8d49b6bc1.html
 2026-10,574.0,10000T,3824554.0,5620.0,37062516.0,-3.9,-0.4,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/36686183-f7fe-4213-a0ff-a4aa0ac944e5.html
+2026-11,621.0,10000T,4130711.0,6241.0,41192255.0,3.5,7.7,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/f0f43579-04f3-40b9-8e87-9dfe69b56ac7.html
 2026-01,863.0,T,86180.0,863.0,86180.0,-47.1,25.4,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/271edd94-6eea-432e-9b1b-ff10c742cd9b.html
 2026-02,485.0,T,59889.0,1348.0,146069.0,10.7,209.2,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/db588b0c-a437-4232-affa-75693c5ffefc.html
 2026-03,661.0,T,102399.0,2008.0,248468.0,31.6,319.3,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/11ba7ac6-4858-401e-be06-4e0c28afb8f7.html
@@ -79,6 +86,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,926.0,T,184142.0,6749.0,1291956.0,-42.8,143.2,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/483644f3-811c-41bc-a7b5-27a5a266e72f.html
 2026-09,816.0,T,147592.0,7565.0,1439549.0,-25.2,155.0,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/cde2e4ad-3815-4104-b22d-83f8d49b6bc1.html
 2026-10,706.0,T,135451.0,8271.0,1574999.0,-13.7,152.6,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/36686183-f7fe-4213-a0ff-a4aa0ac944e5.html
+2026-11,970.0,T,158678.0,9241.0,1733678.0,16.2,156.2,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/f0f43579-04f3-40b9-8e87-9dfe69b56ac7.html
 2026-01,54.0,10000T,1983480.0,54.0,1983480.0,9.8,17.0,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/271edd94-6eea-432e-9b1b-ff10c742cd9b.html
 2026-02,43.0,10000T,1644670.0,97.0,3628150.0,16.7,25.8,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/db588b0c-a437-4232-affa-75693c5ffefc.html
 2026-03,49.0,10000T,1943097.0,146.0,5571234.0,-4.1,9.3,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/11ba7ac6-4858-401e-be06-4e0c28afb8f7.html
@@ -89,6 +97,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,63.0,10000T,2536453.0,466.0,18704795.0,17.3,38.5,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/483644f3-811c-41bc-a7b5-27a5a266e72f.html
 2026-09,66.0,10000T,2661157.0,532.0,21365472.0,25.9,46.7,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/cde2e4ad-3815-4104-b22d-83f8d49b6bc1.html
 2026-10,59.0,10000T,2437772.0,591.0,23803302.0,18.0,38.8,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/36686183-f7fe-4213-a0ff-a4aa0ac944e5.html
+2026-11,61.0,10000T,2486364.0,652.0,26289807.0,6.9,24.1,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/f0f43579-04f3-40b9-8e87-9dfe69b56ac7.html
 2026-01,187430.0,T,2331058.0,187430.0,2331058.0,98.5,142.5,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/271edd94-6eea-432e-9b1b-ff10c742cd9b.html
 2026-02,156194.0,T,2051999.0,343624.0,4383058.0,92.1,153.6,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/db588b0c-a437-4232-affa-75693c5ffefc.html
 2026-03,144281.0,T,1961826.0,487897.0,6345382.0,-0.4,35.6,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/11ba7ac6-4858-401e-be06-4e0c28afb8f7.html
@@ -99,6 +108,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,136472.0,T,2022856.0,1140792.0,15653042.0,20.9,69.1,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/483644f3-811c-41bc-a7b5-27a5a266e72f.html
 2026-09,150503.0,T,2311637.0,1291298.0,17963505.0,57.1,123.5,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/cde2e4ad-3815-4104-b22d-83f8d49b6bc1.html
 2026-10,111917.0,T,1810835.0,1403216.0,19774920.0,-16.6,25.4,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/36686183-f7fe-4213-a0ff-a4aa0ac944e5.html
+2026-11,119064.0,T,1925881.0,1522280.0,21700754.0,-45.9,-20.5,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/f0f43579-04f3-40b9-8e87-9dfe69b56ac7.html
 2026-01,17.0,10000T,147194.0,17.0,147194.0,-31.6,-28.1,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/271edd94-6eea-432e-9b1b-ff10c742cd9b.html
 2026-02,21.0,10000T,176359.0,38.0,323553.0,50.2,45.5,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/db588b0c-a437-4232-affa-75693c5ffefc.html
 2026-03,20.0,10000T,169519.0,57.0,493044.0,-28.0,-22.2,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/11ba7ac6-4858-401e-be06-4e0c28afb8f7.html
@@ -109,6 +119,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,24.0,10000T,202741.0,184.0,1560023.0,-9.1,-2.4,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/483644f3-811c-41bc-a7b5-27a5a266e72f.html
 2026-09,24.0,10000T,211735.0,208.0,1771756.0,-11.0,1.1,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/cde2e4ad-3815-4104-b22d-83f8d49b6bc1.html
 2026-10,23.0,10000T,203097.0,231.0,1974057.0,9.4,19.9,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/36686183-f7fe-4213-a0ff-a4aa0ac944e5.html
+2026-11,26.0,10000T,220364.0,257.0,2194463.0,3.9,11.1,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/f0f43579-04f3-40b9-8e87-9dfe69b56ac7.html
 2026-01,1925.0,10000T,1323672.0,1925.0,1323672.0,19.3,3.1,import,Aluminium ores and concentrates,http://english.customs.gov.cn/Statics/93b3ac7a-57ec-41e5-9ecf-ac5b90e70ad3.html
 2026-02,1695.0,10000T,1127039.0,3621.0,2450710.0,18.1,-12.0,import,Aluminium ores and concentrates,http://english.customs.gov.cn/Statics/010f42a9-0e59-4a1e-a9c3-0445d4261b5c.html
 2026-03,2178.0,10000T,1369948.0,5797.0,3817709.0,32.8,-10.8,import,Aluminium ores and concentrates,http://english.customs.gov.cn/Statics/5c7d3091-1ebb-4614-ab63-db474b16ad14.html
@@ -119,6 +130,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,1545.0,10000T,1013546.0,15525.0,9955686.0,-15.0,-19.0,import,Aluminium ores and concentrates,http://english.customs.gov.cn/Statics/4b78370a-cd59-4e25-b483-5ef203143664.html
 2026-09,1833.0,10000T,1218188.0,17353.0,11171459.0,16.0,11.6,import,Aluminium ores and concentrates,http://english.customs.gov.cn/Statics/34406857-c7a7-478a-bf26-8f7f4b64c635.html
 2026-10,1970.0,10000T,1345696.0,19319.0,12515251.0,43.7,40.8,import,Aluminium ores and concentrates,http://english.customs.gov.cn/Statics/59749bd6-8f72-448a-a9c4-8e1ca4a20138.html
+2026-11,1710.0,10000T,1163295.0,21015.0,13671360.0,13.7,12.5,import,Aluminium ores and concentrates,http://english.customs.gov.cn/Statics/3d81fcb9-1e39-4aa0-a74b-571cc72908cc.html
 2026-01,4628.0,10000T,3530063.0,4628.0,3530063.0,10.8,-3.5,import,Coal and lignite,http://english.customs.gov.cn/Statics/93b3ac7a-57ec-41e5-9ecf-ac5b90e70ad3.html
 2026-02,3094.0,10000T,2256889.0,7722.0,5786953.0,-9.9,-19.4,import,Coal and lignite,http://english.customs.gov.cn/Statics/010f42a9-0e59-4a1e-a9c3-0445d4261b5c.html
 2026-03,3906.0,10000T,2944151.0,11628.0,8734285.0,0.8,4.0,import,Coal and lignite,http://english.customs.gov.cn/Statics/5c7d3091-1ebb-4614-ab63-db474b16ad14.html
@@ -129,6 +141,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,4209.0,10000T,4170867.0,31019.0,26670090.0,-1.5,47.1,import,Coal and lignite,http://english.customs.gov.cn/Statics/4b78370a-cd59-4e25-b483-5ef203143664.html
 2026-09,4337.0,10000T,4542880.0,35354.0,31247755.0,-5.7,44.0,import,Coal and lignite,http://english.customs.gov.cn/Statics/34406857-c7a7-478a-bf26-8f7f4b64c635.html
 2026-10,3943.0,10000T,4767063.0,39296.0,36031205.0,-5.5,58.7,import,Coal and lignite,http://english.customs.gov.cn/Statics/59749bd6-8f72-448a-a9c4-8e1ca4a20138.html
+2026-11,4027.0,10000T,4869216.0,43322.0,40978776.0,-8.4,50.9,import,Coal and lignite,http://english.customs.gov.cn/Statics/3d81fcb9-1e39-4aa0-a74b-571cc72908cc.html
 2026-01,262.0,10000T,8322585.0,262.0,8322585.0,4.0,32.0,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/93b3ac7a-57ec-41e5-9ecf-ac5b90e70ad3.html
 2026-02,231.0,10000T,7989849.0,493.0,16312434.0,6.0,43.1,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/010f42a9-0e59-4a1e-a9c3-0445d4261b5c.html
 2026-03,263.0,10000T,9560387.0,756.0,25935669.0,10.0,61.1,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/5c7d3091-1ebb-4614-ab63-db474b16ad14.html
@@ -139,6 +152,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,251.0,10000T,9359025.0,1949.0,71640332.0,-9.5,19.1,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/4b78370a-cd59-4e25-b483-5ef203143664.html
 2026-09,248.0,10000T,9282304.0,2197.0,81057425.0,-3.7,14.1,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/34406857-c7a7-478a-bf26-8f7f4b64c635.html
 2026-10,217.0,10000T,8562743.0,2414.0,89857938.0,-11.6,4.4,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/59749bd6-8f72-448a-a9c4-8e1ca4a20138.html
+2026-11,225.0,10000T,8834647.0,2639.0,99021566.0,-11.1,1.5,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/3d81fcb9-1e39-4aa0-a74b-571cc72908cc.html
 2026-01,11239.0,10000T,11358150.0,11239.0,11358150.0,15.9,17.7,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/93b3ac7a-57ec-41e5-9ecf-ac5b90e70ad3.html
 2026-02,9764.0,10000T,9894824.0,21002.0,21252974.0,3.9,3.7,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/010f42a9-0e59-4a1e-a9c3-0445d4261b5c.html
 2026-03,10474.0,10000T,10430508.0,31476.0,31694286.0,11.7,12.3,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/5c7d3091-1ebb-4614-ab63-db474b16ad14.html
@@ -149,6 +163,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,10854.0,10000T,10363536.0,84527.0,85361802.0,3.3,1.0,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/4b78370a-cd59-4e25-b483-5ef203143664.html
 2026-09,10982.0,10000T,10444127.0,95497.0,95843079.0,-5.5,-10.4,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/34406857-c7a7-478a-bf26-8f7f4b64c635.html
 2026-10,10566.0,10000T,9908736.0,106055.0,105694447.0,-5.0,-13.1,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/59749bd6-8f72-448a-a9c4-8e1ca4a20138.html
+2026-11,10980.0,10000T,9948550.0,117023.0,115407563.0,-0.6,-11.5,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/3d81fcb9-1e39-4aa0-a74b-571cc72908cc.html
 2026-01,14343.0,10000T,26468118.0,14343.0,26468118.0,17.8,26.0,import,Metal mines and ores,http://english.customs.gov.cn/Statics/93b3ac7a-57ec-41e5-9ecf-ac5b90e70ad3.html
 2026-02,12386.0,10000T,24192665.0,26729.0,50660783.0,5.5,19.9,import,Metal mines and ores,http://english.customs.gov.cn/Statics/010f42a9-0e59-4a1e-a9c3-0445d4261b5c.html
 2026-03,13826.0,10000T,27711307.0,40548.0,78441077.0,16.2,38.7,import,Metal mines and ores,http://english.customs.gov.cn/Statics/5c7d3091-1ebb-4614-ab63-db474b16ad14.html
@@ -159,6 +174,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,13963.0,10000T,27041177.0,110928.0,217639838.0,0.0,11.2,import,Metal mines and ores,http://english.customs.gov.cn/Statics/4b78370a-cd59-4e25-b483-5ef203143664.html
 2026-09,14439.0,10000T,27872342.0,125344.0,245580829.0,-2.5,9.4,import,Metal mines and ores,http://english.customs.gov.cn/Statics/34406857-c7a7-478a-bf26-8f7f4b64c635.html
 2026-10,14012.0,10000T,26462963.0,139344.0,272121677.0,1.0,5.3,import,Metal mines and ores,http://english.customs.gov.cn/Statics/59749bd6-8f72-448a-a9c4-8e1ca4a20138.html
+2026-11,14008.0,10000T,25795763.0,153324.0,297705449.0,1.2,-0.4,import,Metal mines and ores,http://english.customs.gov.cn/Statics/3d81fcb9-1e39-4aa0-a74b-571cc72908cc.html
 2026-01,46.0,10000T,821957.0,46.0,821957.0,-8.6,-4.6,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/93b3ac7a-57ec-41e5-9ecf-ac5b90e70ad3.html
 2026-02,37.0,10000T,641455.0,83.0,1463411.0,-33.5,-27.9,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/010f42a9-0e59-4a1e-a9c3-0445d4261b5c.html
 2026-03,51.0,10000T,875318.0,134.0,2338716.0,1.8,1.7,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/5c7d3091-1ebb-4614-ab63-db474b16ad14.html
@@ -169,6 +185,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,43.0,10000T,869025.0,357.0,6580448.0,-13.3,4.6,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/4b78370a-cd59-4e25-b483-5ef203143664.html
 2026-09,49.0,10000T,930843.0,407.0,7511161.0,-10.2,4.6,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/34406857-c7a7-478a-bf26-8f7f4b64c635.html
 2026-10,39.0,10000T,784570.0,446.0,8295711.0,-21.4,-2.1,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/59749bd6-8f72-448a-a9c4-8e1ca4a20138.html
+2026-11,45.0,10000T,858379.0,491.0,9153736.0,-8.9,6.1,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/3d81fcb9-1e39-4aa0-a74b-571cc72908cc.html
 2026-01,31.0,10000T,984255.0,31.0,984255.0,8.1,24.5,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/93b3ac7a-57ec-41e5-9ecf-ac5b90e70ad3.html
 2026-02,29.0,10000T,931150.0,60.0,1915405.0,-10.0,4.3,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/010f42a9-0e59-4a1e-a9c3-0445d4261b5c.html
 2026-03,36.0,10000T,1217219.0,96.0,3132686.0,6.9,28.1,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/5c7d3091-1ebb-4614-ab63-db474b16ad14.html
@@ -179,6 +196,7 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,29.0,10000T,1013491.0,244.0,8481963.0,-10.0,11.0,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/4b78370a-cd59-4e25-b483-5ef203143664.html
 2026-09,28.0,10000T,989050.0,272.0,9471148.0,-21.5,-2.2,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/34406857-c7a7-478a-bf26-8f7f4b64c635.html
 2026-10,30.0,10000T,1040247.0,302.0,10511438.0,-15.9,3.5,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/59749bd6-8f72-448a-a9c4-8e1ca4a20138.html
+2026-11,32.0,10000T,1085547.0,333.0,11602473.0,31.5,45.9,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/3d81fcb9-1e39-4aa0-a74b-571cc72908cc.html
 2026-01,38.0,10000T,4734767.0,38.0,4734767.0,-7.7,21.4,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/93b3ac7a-57ec-41e5-9ecf-ac5b90e70ad3.html
 2026-02,32.0,10000T,4138588.0,70.0,8873355.0,-24.5,3.1,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/010f42a9-0e59-4a1e-a9c3-0445d4261b5c.html
 2026-03,42.0,10000T,5502417.0,112.0,14384643.0,-10.7,20.4,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/5c7d3091-1ebb-4614-ab63-db474b16ad14.html
@@ -189,3 +207,4 @@ date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pc
 2026-08,38.0,10000T,5530467.0,330.0,44828531.0,-10.2,27.4,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/4b78370a-cd59-4e25-b483-5ef203143664.html
 2026-09,46.0,10000T,6808214.0,376.0,51689381.0,-4.9,35.7,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/34406857-c7a7-478a-bf26-8f7f4b64c635.html
 2026-10,45.0,10000T,6786164.0,421.0,58520109.0,3.5,42.5,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/59749bd6-8f72-448a-a9c4-8e1ca4a20138.html
+2026-11,50.0,10000T,7379370.0,471.0,65949243.0,17.7,53.9,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/3d81fcb9-1e39-4aa0-a74b-571cc72908cc.html

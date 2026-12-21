@@ -1,6 +1,6 @@
 {
  "checked_at": "2026-12-21",
- "digest": "695fdd34662ee155",
+ "digest": "52d4bdc2909e2650",
  "series": {
   "ore_dce": {
    "last_obs": "2026-12-04",
@@ -139,10 +139,10 @@
    "gaps_gt10d": []
   },
   "rb_shfe": {
-   "last_obs": "2026-12-18",
-   "age_days": 3,
+   "last_obs": "2026-12-21",
+   "age_days": 0,
    "stale": false,
-   "n_obs": 1688,
+   "n_obs": 1689,
    "source": "Shanghai Futures Exchange (SHFE), file dữ liệu ngày công khai",
    "benchmark": "SHFE Steel Rebar Futures (RB), hợp đồng chính = open interest lớn nhất trong ngày",
    "jumps_gt12pct": [],
