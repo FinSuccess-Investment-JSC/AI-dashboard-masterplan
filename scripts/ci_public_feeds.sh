@@ -108,6 +108,10 @@ python scripts/fetch_seafood_financials.py && python scripts/build_seafood_finan
 python scripts/update_fmc_monthly.py --scheduled || echo "::warning::update_fmc_monthly lỗi, giữ data/fmc-monthly.js cũ"
 python scripts/fetch_beer_financials.py && python scripts/build_beer_financials.py || true
 python scripts/fetch_dairy_financials.py && python scripts/build_dairy_financials.py || true
+# Sữa › dairy-trend (22/12/2026): giá WMP/SMP và chỉ số GDT từ S3 công khai của Global Dairy Trade (phiên nửa tháng), rồi dựng data/dairy-trend.js
+# từ data/dairy/trend/*.json (số nhập tay: NIQ, thị phần, TMĐT, đàn bò, sữa bò tươi NSO). Lỗi nguồn giữ gdt.json cũ; build lỗi giữ file cũ.
+python scripts/fetch_gdt.py || echo "::warning::fetch_gdt lỗi, giữ data/dairy/trend/gdt.json cũ"
+python scripts/build_dairy_trend.py || echo "::warning::build_dairy_trend lỗi, giữ data/dairy-trend.js cũ"
 python scripts/fetch_plastic_financials.py && python scripts/build_plastic_financials.py || true
 python scripts/fetch_auto_financials.py && python scripts/build_auto_model.py && python scripts/build_auto_financials.py || true
 python scripts/build_aviation_data.py || true
