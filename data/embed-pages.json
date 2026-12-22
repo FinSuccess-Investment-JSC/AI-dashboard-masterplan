@@ -2857,6 +2857,75 @@
     "app/xd-glass-tile.js",
     "app/xd-stone.js"
    ]
+  },
+  "Cao-su/embed-mt2.html": {
+   "from": "Cao-su/index.html",
+   "tab": "mt2",
+   "drop": [
+    "../data/company-valuation.js",
+    "../data/cycle/rubber-research.js",
+    "../data/cycle/rubber.js",
+    "../data/rs-flow/rubber.js",
+    "../data/rubber-map.js",
+    "../data/rubber-news.js",
+    "../data/valuation-backtest/rs.js",
+    "../data/valuation-backtest/rubber.js",
+    "../data/valuation-backtest/rubber_wi.js",
+    "../data/valuation-backtest/survivorship.js",
+    "../data/valuation-daily/rubber.js",
+    "../data/valuation-history.js",
+    "app/peer-valuation.js",
+    "app/rubber-finance.js",
+    "app/rubber-map.js",
+    "app/rubber-more.js",
+    "app/sector-cycle.js",
+    "app/sector-journal.js",
+    "app/share-image.js",
+    "app/site-navigation.js",
+    "app/valuation-backtest.js"
+   ]
+  },
+  "Bank/embed-mt2.html": {
+   "from": "Bank/index.html",
+   "tab": "mt2",
+   "drop": [
+    "../data/company-comparison.js",
+    "../data/company-quarterly.js",
+    "../data/company-valuation.js",
+    "app/sector-content.js"
+   ]
+  },
+  "Ca-tra/embed-mt1.html": {
+   "from": "Ca-tra/index.html",
+   "tab": "mt1",
+   "drop": [
+    "../data/company-comparison.js",
+    "../data/company-quarterly.js",
+    "../data/company-valuation.js",
+    "../data/cycle/seafood-research.js",
+    "../data/cycle/seafood.js",
+    "../data/daily-data.js",
+    "../data/pangasius/market/gmi-core.js",
+    "../data/rs-flow/seafood.js",
+    "../data/seafood-news.js",
+    "../data/valuation-backtest/rs.js",
+    "../data/valuation-backtest/seafood.js",
+    "../data/valuation-backtest/survivorship.js",
+    "../data/valuation-daily/seafood.js",
+    "../data/valuation-history.js",
+    "app/pang-gmi-p2.js",
+    "app/pang-gmi.js",
+    "app/peer-valuation.js",
+    "app/research-layout.js",
+    "app/seafood-finance.js",
+    "app/sector-content.js",
+    "app/sector-cycle.js",
+    "app/sector-journal.js",
+    "app/sector-layout.js",
+    "app/sector-runtime.js",
+    "app/site-navigation.js",
+    "app/valuation-backtest.js"
+   ]
   }
  }
 }

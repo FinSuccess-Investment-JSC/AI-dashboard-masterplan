@@ -23,7 +23,7 @@ async function snap(b, url, tab) {
     const out = {}, grab = () => pane.querySelectorAll('.fs-share-host,[data-block-id]').forEach((n, i) => {
       const t = n.querySelector('h3,.chart-title')?.textContent.replace(/\s+/g, ' ').trim().slice(0, 80);
       const k = n.id || n.dataset.blockId || t || 'n' + i;
-      const ok = [...n.querySelectorAll('canvas')].some((c) => c.width > 100 && (window.Chart?.getChart(c) || drawn(c))) || [...n.querySelectorAll('svg,table')].some((x) => x.getBoundingClientRect().width > 150 && x.querySelectorAll('path,rect,td').length > 3);
+      const ok = [...n.querySelectorAll('canvas')].some((c) => (() => { const ch = window.Chart?.getChart(c); return ch ? ch.data.datasets.some((d) => (d.data || []).length) : c.width > 100 && drawn(c); })()) || [...n.querySelectorAll('svg,table')].some((x) => x.getBoundingClientRect().width > 150 && x.querySelectorAll('path,rect,td').length > 3);
       out[k] = out[k] || ok;
     });
     grab();

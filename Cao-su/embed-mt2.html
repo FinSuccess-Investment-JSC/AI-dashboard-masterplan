@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex"><!-- Bản nhẹ để nhúng chart tab mt2, sinh từ index.html bởi scripts/build_embed_pages.py; không sửa tay -->
+<meta charset="utf-8" />
+<script src="app/view-only.js?v=35f1ba7124cc"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
+<title>Ngành Cao su Việt Nam · FinSuccess Research</title>
+<link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
+<script src="app/sector-boot.js?v=e24b91b2110c"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=588646b382f5"></script>
+<script src="app/chart-types.js?v=97e32985ca2f"></script>
+<script src="../data/rubber-data.js?v=9934b231b0e7" defer></script>
+<script src="app/industry-fin.js?v=11dc89bca5a8" defer></script>
+<script src="../data/rubber-policy.js?v=5ef5ca51666e" defer></script>
+<script src="app/rubber-policy.js?v=96d063efbef2" defer></script>
+<link rel="stylesheet" href="app/rs-flow.css?v=f9107da4baee">
+<script src="app/rs-flow.js?v=805e249aa383" defer></script>
+<script src="app/rubber.js?v=da56d11822c6" defer></script>
+<link rel="stylesheet" href="app/rubber-policy.css?v=c206dd546238">
+<script src="app/rubber-news.js?v=c3a443487c87" defer></script>
+<script src="app/rubber-chain.js?v=7bd7d8605187" defer></script>
+<script src="app/value-chain.js?v=f08b07360bab" defer></script>
+<link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
+<link rel="stylesheet" href="app/site-sidebar.css?v=0cdf0c6352e1">
+<link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
+<script src="../data/site-nav.js?v=5d24c57ff03e"></script>
+<script src="app/site-sidebar.js?v=772cd97a47f3"></script>
+<script src="app/site-tidy.js?v=8e40e5d32bce"></script>
+<link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
+<link rel="stylesheet" href="app/sector-base.css?v=61c916df28f7">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=97fe6f84b6c7">
+<link rel="stylesheet" href="app/brand.css?v=38214be48bac">
+<link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
+<link rel="stylesheet" href="app/overview.css?v=019b75a168ed">
+<link rel="stylesheet" href="app/rubber.css?v=6b7000b80456">
+<link rel="stylesheet" href="app/rubber-news.css?v=51c00384fae5">
+<link rel="stylesheet" href="app/rubber-map.css?v=dec385f8506b">
+<link rel="stylesheet" href="app/rubber-chain.css?v=f722122a4ba7">
+<script src="app/listed-compare.js?v=09d34c83eb2f" defer></script>
+<script src="app/sector-companies.js?v=147d8d41e151" defer data-label="cao su"></script>
+<script src="../data/consensus-rubber.js?v=e636b719a62c" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/valuation-history-chart.js?v=f323abe377b0" defer></script>
+<script src="app/price-ticker.js?v=9869fca8a959" defer></script>
+<link rel="stylesheet" href="app/sector-frame.css?v=e313adb33427">
+<script src="app/outlook-config.js?v=dd8c694d64d8" defer></script>
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/rubber.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="rubber" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=e70e3799d5f5">
+<style>
+  #pane-mt2 .pp-kpis,
+  #pane-mt2 .pp-flow { display: none !important; }
+</style>
+<!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/compact-layout.css?v=9bbf3825c563">
+<script src="app/compact-layout.js?v=387221fa76ea" defer></script>
+<link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
+<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=47d4235c536f">
+<link rel="stylesheet" href="app/sector-present.css?v=3f5724d7b2ed">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=844e20f5fbaa">
+<link rel="stylesheet" href="app/dark-theme.css?v=17301525e2bd">
+<script src="app/dark-theme.js?v=09d5e3640ec5" defer></script>
+</head>
+<!-- Trang Cao su (26/11/2026) theo khung trang Điện / Phân bón, viết sẵn bố cục cuối (không "tab nền").
+     app/rubber.js dựng Tổng quan + Bức tranh ngành 01–02; app/rubber-more.js dựng 03–05 từ khối nhập tay có nguồn;
+     app/rubber-finance.js dựng tab Tài chính ngành. Dữ liệu: data/rubber-data.js (scripts/build_rubber.py).
+     30/11/2026 Tổng quan: 00 Bản đồ ngành = 0.1 Chuỗi giá trị (ValueChain, app/rubber.js) rồi 0.2–0.4 bản đồ vùng trồng cao su (app/rubber-map.js, data/rubber-map.js + data/rubber-map-geo.js tải lười); không còn thẻ phụ.
+     28/11/2026 khung chuẩn Điện (§42): Doanh nghiệp niêm yết và sub-tab 05 Doanh nghiệp dời sang Tài chính ngành (#mt14) › 02; 03 Định giá: app/peer-valuation.js. -->
+<body data-sector="rubber">
+<div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="rubber"><a href="../">Trang tổng</a><a href="../Cao-su/">Cao su</a></nav><p class="site-release-note" data-release-label></p></div></div>
+
+<nav class="majortabs tabs" role="tablist" aria-label="Các phần nghiên cứu">
+  <button class="majortabbtn active" type="button" data-tab="mt1" role="tab" aria-selected="true">Tổng quan ngành</button>
+  <button class="majortabbtn" type="button" data-tab="mt2" role="tab" aria-selected="false">Bức tranh ngành</button>
+  <button class="majortabbtn" type="button" data-tab="mt14" role="tab" aria-selected="false">Tài chính ngành</button>
+  <button class="majortabbtn" type="button" data-tab="mt7" role="tab" aria-selected="false">Chủ đề nóng</button>
+</nav>
+
+<div class="container wrap">
+  <header class="research-header"><h1>Cao su</h1></header>
+
+  <section class="majorpane active" data-tab="mt1" id="pane-mt1">
+    <section class="db card" id="dataBrief" data-block-id="cs-00" data-update-kind="public" data-cadence="daily"></section>
+    <section class="section">
+      <div class="sectionhead"><div><h2 class="sec">Tổng quan ngành cao su</h2></div></div>
+      <div class="ov-nav" role="tablist" aria-label="Tổng quan ngành">
+        <button class="tabbtn ov-tab active" type="button" id="cs-ov-map-tab" role="tab" data-ov="map" aria-controls="cs-ov-map" aria-selected="true"><span>00</span>Bản đồ ngành<small>Chuỗi giá trị · vùng trồng · doanh nghiệp</small></button>
+      </div>
+      <div class="pane-subpane ov-pane" id="cs-ov-map" data-ov="map" role="tabpanel" aria-labelledby="cs-ov-map-tab">
+        <header class="ov-head"><div><span class="ov-k">00 · Toàn cảnh ngành</span><h2>Bản đồ ngành</h2><p>Chuỗi giá trị cao su tự nhiên, rồi bản đồ vùng trồng (Rubber Plantation Map): diện tích, sản lượng, năng suất, doanh nghiệp niêm yết, chuyển đổi đất.</p></div></header>
+      </div>
+    </section>
+  </section>
+
+  <section class="majorpane" data-tab="mt2" id="pane-mt2">
+    <section class="section">
+      <div class="sectionhead"><div><h2 class="sec">Bức tranh ngành</h2></div></div>
+      <div class="pp-nav" role="tablist" aria-label="Bức tranh ngành cao su">
+        <button class="tabbtn pp-tab active" type="button" role="tab" data-sub="all" aria-selected="true"><span>01</span>Toàn ngành</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="price" aria-selected="false"><span>02</span>Giá cao su</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="export" aria-selected="false"><span>03</span>Xuất khẩu Việt Nam</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="demand" aria-selected="false"><span>04</span>Cầu Trung Quốc</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="supply" aria-selected="false"><span>05</span>Cung & tồn kho</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="policy" aria-selected="false"><span>06</span>Chính sách</button>
+      </div>
+      <div class="pane-subpane pp-pane" id="cs-pp-all" data-sub="all">
+        <header class="pp-head"><div><span class="pp-k">01</span><h2>Toàn ngành</h2></div></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="cs-pp-price" data-sub="price" hidden>
+        <header class="pp-head"><div><span class="pp-k">02</span><h2>Giá cao su</h2></div><span class="pp-asof" data-asof="price"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="cs-pp-export" data-sub="export" hidden>
+        <header class="pp-head"><div><span class="pp-k">03</span><h2>Xuất khẩu Việt Nam</h2></div><span class="pp-asof" data-asof="export"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="cs-pp-demand" data-sub="demand" hidden>
+        <header class="pp-head"><div><span class="pp-k">04</span><h2>Cầu Trung Quốc</h2><p>Trung Quốc nhập cao su → sản xuất lốp → xuất khẩu lốp, doanh số xe.</p></div><span class="pp-asof" data-asof="demand"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="cs-pp-supply" data-sub="supply" hidden>
+        <header class="pp-head"><div><span class="pp-k">05</span><h2>Cung & tồn kho</h2><p>Vườn cây các nước → sản lượng, cân đối cung cầu → tồn kho.</p></div><span class="pp-asof" data-asof="supply"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="cs-pp-policy" data-sub="policy" hidden>
+        <header class="pp-head"><div><span class="pp-k">06</span><h2>Chính sách</h2></div><span class="pp-asof" data-asof="policy"></span></header>
+        <div id="rubber-policy"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Tài chính ngành (#mt14, link cũ #mt3), 28/11/2026 theo §42: 01 Tài chính ngành · 02 Doanh nghiệp niêm yết · 03 Định giá (app/peer-valuation.js tự thêm). -->
+  <section class="majorpane" data-tab="mt14" id="pane-mt14">
+    <section class="section">
+      <div class="sectionhead"><div><h2 class="sec">Tài chính ngành</h2></div></div>
+      <div class="pp-nav" role="tablist" aria-label="Tài chính ngành">
+        <button class="tabbtn pp-tab active" type="button" role="tab" data-fin="sector" aria-selected="true"><span>01</span>Tài chính ngành</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-fin="listed" aria-selected="false"><span>02</span>Doanh nghiệp niêm yết</button>
+      </div>
+      <div class="pane-subpane pp-pane fn-pane" data-fin="sector">
+        <header class="pp-head"><div><span class="pp-k">01</span><h2>Tài chính ngành</h2></div><span class="pp-asof" data-asof="fin"></span></header>
+        <div id="cs-fin-root"></div>
+      </div>
+      <div class="pane-subpane pp-pane" id="cs-fin-listed" data-fin="listed" hidden>
+        <header class="pp-head"><div><span class="pp-k">02</span><h2>Doanh nghiệp niêm yết</h2><p>Quy mô, biên, định giá và vận hành của từng mã.</p></div><span class="pp-asof" data-asof="listed"></span></header>
+      </div>
+    </section>
+  </section>
+
+  <section class="majorpane" data-tab="mt7" id="pane-mt7">
+    <section class="section"><div id="cs-news" aria-label="Tin ngành Cao su"><p role="status">Đang tải tin ngành Cao su…</p></div></section>
+  </section>
+
+</div>
+<script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<script src="app/sector-cycle-core.js?v=eab20f2dc653" defer></script>
+<script>window.SECTOR_CYCLE_KEY='rubber';window.SECTOR_CYCLE_TAB='mt15';</script>
+<script src="app/sector-present-config.js?v=c20c4005b48a" defer></script>
+<script src="app/sector-present.js?v=ee864336eb21" defer></script>
+</body>
+</html>

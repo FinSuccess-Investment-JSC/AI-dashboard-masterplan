@@ -27,7 +27,7 @@ async function ok(drop) {
       const seen = new Set(), grab = () => pane.querySelectorAll('.fs-share-host,[data-block-id]').forEach((n) => {
         const t = n.querySelector('h3,.chart-title')?.textContent.replace(/\s+/g, ' ').trim().slice(0, 80);
         const k = n.id || n.dataset.blockId || t || '';
-        if ([...n.querySelectorAll('canvas')].some((c) => c.width > 100 && window.Chart?.getChart(c)) || [...n.querySelectorAll('svg,table')].some((x) => x.getBoundingClientRect().width > 150 && x.querySelectorAll('path,rect,td').length > 3)) seen.add(k);
+        if ([...n.querySelectorAll('canvas')].some((c) => window.Chart?.getChart(c)?.data.datasets.some((d) => (d.data || []).length)) || [...n.querySelectorAll('svg,table')].some((x) => x.getBoundingClientRect().width > 150 && x.querySelectorAll('path,rect,td').length > 3)) seen.add(k);
       });
       grab(); for (const t of [...pane.querySelectorAll('button.pp-tab[aria-controls],button[role=tab][aria-controls]')]) { t.click(); await sleep(900); grab(); }
       return keys.every((k) => [...seen].some((s) => s === k || s.includes(k)));
