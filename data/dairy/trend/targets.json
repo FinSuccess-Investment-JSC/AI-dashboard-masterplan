@@ -1,0 +1,156 @@
+{
+ "note": "Chỉ tiêu chiến lược ngoài overview/targets.json (sữa bột, sữa lỏng, sữa tươi, tiêu thụ 2030/2045 của QĐ 309) và số thực hiện lịch sử để so sánh. Toàn văn QĐ 309 và QĐ 1520 chưa tải được (thuvienphapluat chặn máy); số chép từ bản tin Bộ Công Thương và báo, 5 nguồn khớp nhau. Chính sách khác (không có chuỗi số, chỉ ghi ở lời dẫn): thuế TTĐB nước giải khát có đường 8% từ 2027, 10% từ 2028, sữa và sản phẩm sữa không thuộc đối tượng; EVFTA sữa bột nguyên liệu về 0% sau 2022; NĐ 46/2026 thay NĐ 15/2018 về công bố sản phẩm, đã tạm ngưng hiệu lực (NQ 15/2026) chờ Luật ATTP sửa đổi.",
+ "series": [
+  {
+   "key": "self_hist",
+   "title": "Sữa tươi nguyên liệu trong nước đáp ứng nhu cầu chế biến",
+   "unit": "% nhu cầu chế biến",
+   "scope": "Việt Nam, tỷ lệ sữa tươi nguyên liệu trong nước trên nhu cầu của ngành chế biến, Bộ Công Thương nêu 10/2024",
+   "source_name": "Bộ Công Thương, bài \"Ngành chế biến sữa đứng trước cơ hội và thách thức trong bối cảnh thực thi EVFTA\" (03/10/2024)",
+   "source_url": "https://moit.gov.vn/tin-tuc/bao-chi-voi-nguoi-dan/nganh-che-bien-sua-dung-truoc-co-hoi-va-thach-thuc-trong-boi-canh-thuc-thi-hiep-dinh-evfta.html",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2015",
+     "value": 34,
+     "published": "2024-10-03",
+     "quote": "tỷ lệ sữa tươi nguyên liệu trong nước đáp ứng nhu cầu chế biến: 34% (2015), 38% (2020), hiện khoảng 35–40%"
+    },
+    {
+     "period": "2020",
+     "value": 38,
+     "published": "2024-10-03",
+     "quote": "(câu trên)"
+    }
+   ],
+   "note": "mốc hiện tại (khoảng 40%, 2024) đã có ở supply/self_sufficiency.json",
+   "irregular": true
+  },
+  {
+   "key": "percap_moit",
+   "title": "Tiêu thụ sữa bình quân đầu người",
+   "unit": "kg/người/năm",
+   "scope": "Việt Nam, tiêu thụ sữa và sản phẩm sữa bình quân đầu người, Bộ Công Thương nêu 10/2024",
+   "source_name": "Bộ Công Thương (03/10/2024)",
+   "source_url": "https://moit.gov.vn/tin-tuc/bao-chi-voi-nguoi-dan/nganh-che-bien-sua-dung-truoc-co-hoi-va-thach-thuc-trong-boi-canh-thuc-thi-hiep-dinh-evfta.html",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2015",
+     "value": 16,
+     "published": "2024-10-03",
+     "quote": "tiêu thụ sữa bình quân đầu người 16 kg (2015), 20 kg (2020), hơn 24 kg (2022)"
+    },
+    {
+     "period": "2020",
+     "value": 20,
+     "published": "2024-10-03",
+     "quote": "(câu trên)"
+    },
+    {
+     "period": "2022",
+     "value": 24,
+     "published": "2024-10-03",
+     "quote": "(câu trên; \"hơn 24 kg\", lấy 24)"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "percap_vda",
+   "title": "Tiêu thụ sữa bình quân đầu người (Hiệp hội Sữa)",
+   "unit": "lít/người/năm",
+   "scope": "Việt Nam, Hiệp hội Sữa Việt Nam nêu tại hội thảo Bộ Công Thương 12/8/2025; mức thấp của khoảng 26–28",
+   "source_name": "Hiệp hội Sữa Việt Nam qua Tuổi Trẻ 12/08/2025",
+   "source_url": "https://tuoitre.vn/nganh-sua-dat-muc-tieu-lon-tieu-thu-70-lit-nguoi-nam-vao-2045-20250812161033735.htm",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2025",
+     "value": 26,
+     "published": "2025-08-12",
+     "quote": "mức tiêu thụ sữa bình quân đầu người hiện khoảng 26–28 lít/người/năm",
+     "note": "các nguồn khác cùng năm nêu 24–29 lít; lấy mức thấp của Hiệp hội Sữa"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "target_raw_milk",
+   "title": "Mục tiêu sản lượng sữa tươi nguyên liệu trong nước",
+   "unit": "triệu lít/năm (QĐ 1520 ghi triệu tấn)",
+   "scope": "Chỉ tiêu chiến lược: QĐ 1520/QĐ-TTg (chăn nuôi) năm 2025 1,7–1,8 triệu tấn (lấy mức thấp), 2030 2,6 triệu tấn; QĐ 309/QĐ-TTg (ngành sữa) 2030 2.600 triệu lít, 2045 8.000 triệu lít",
+   "source_name": "Quyết định 1520/QĐ-TTg (06/10/2020) và Quyết định 309/QĐ-TTg (23/02/2026)",
+   "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2025",
+     "value": 1700,
+     "source_url": "https://dongnai.gov.vn/en/news/Socio-Economic-information/strategy-for-livestock-development-until-2045-4120.html",
+     "published": "2020-10-06",
+     "quote": "sản lượng sữa tươi đạt 1,7–1,8 triệu tấn vào năm 2025 (Chiến lược phát triển chăn nuôi 2021–2030)",
+     "note": "mức thấp của khoảng"
+    },
+    {
+     "period": "2030",
+     "value": 2600,
+     "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+     "published": "2026-02-23",
+     "quote": "Sản lượng sữa tươi nguyên liệu trong nước đạt khoảng 2.600 triệu lít/năm"
+    },
+    {
+     "period": "2045",
+     "value": 8000,
+     "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+     "published": "2026-02-23",
+     "quote": "Sản lượng sữa tươi nguyên liệu trong nước đạt khoảng 8.000 triệu lít/năm"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "target_herd",
+   "title": "Mục tiêu đàn bò sữa",
+   "unit": "nghìn con",
+   "scope": "Chỉ tiêu Chiến lược phát triển chăn nuôi 2021–2030 (QĐ 1520/QĐ-TTg): đàn bò sữa 650–700 nghìn con năm 2030, khoảng 60% nuôi trong trang trại; lấy mức thấp",
+   "source_name": "Quyết định 1520/QĐ-TTg qua Tuổi Trẻ 12/08/2025",
+   "source_url": "https://tuoitre.vn/nganh-sua-dat-muc-tieu-lon-tieu-thu-70-lit-nguoi-nam-vao-2045-20250812161033735.htm",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2030",
+     "value": 650,
+     "published": "2025-08-12",
+     "quote": "mục tiêu đến năm 2030 đàn bò sữa đạt 650–700 nghìn con (Tuổi Trẻ dẫn Chiến lược phát triển chăn nuôi)",
+     "note": "toàn văn QĐ 1520 chưa đối chiếu; VietNamNet 20/8/2025 ghi 650–670 nghìn"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "target_growth",
+   "title": "Mục tiêu tăng trưởng ngành sữa bình quân",
+   "unit": "%/năm",
+   "scope": "Chỉ tiêu QĐ 309/QĐ-TTg: tăng trưởng ngành sữa bình quân 12–14%/năm đến 2030, 5–6%/năm đến 2045; sữa bột 7–8%/năm đến 2030; lấy mức thấp",
+   "source_name": "Quyết định 309/QĐ-TTg (23/02/2026), bản tin Bộ Công Thương",
+   "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2030",
+     "value": 12,
+     "published": "2026-02-23",
+     "quote": "đến năm 2030, tốc độ tăng trưởng ngành sữa bình quân hàng năm khoảng 12,0% - 14,0%/năm"
+    },
+    {
+     "period": "2045",
+     "value": 5,
+     "published": "2026-02-23",
+     "quote": "Đến năm 2045, tốc độ tăng trưởng ngành sữa bình quân hàng năm từ 5,0% - 6,0%/năm"
+    }
+   ],
+   "irregular": true
+  }
+ ]
+}

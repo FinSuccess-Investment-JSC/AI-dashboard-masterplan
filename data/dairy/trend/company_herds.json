@@ -1,5 +1,5 @@
 {
- "note": "Đàn bò theo doanh nghiệp, con, cuối năm hoặc thời điểm bài công bố trong năm đó. Trang trại tập trung không gồm nông hộ liên kết. Số trong năm 2025 của TH (73.000, VCCI) nằm ở data/dairy/supply/farms.json. Nguồn báo chí dẫn doanh nghiệp, mỗi điểm một bài; số tròn là số doanh nghiệp công bố.",
+ "note": "Đàn bò theo doanh nghiệp, con, cuối năm hoặc thời điểm bài công bố trong năm đó. Trang trại tập trung không gồm nông hộ liên kết. Số trong năm 2025 của TH (73.000, VCCI) nằm ở data/dairy/supply/farms.json. Nguồn báo chí dẫn doanh nghiệp, mỗi điểm một bài; số tròn là số doanh nghiệp công bố. Bổ sung 22/12/2026: VNM 2015, 2016, 2019; TH 2012–2016; MCM 2018, 2019, 2023 từ BCTN và báo chí (năm 2017, 2018 của VNM và 2019–2021 của TH không có số riêng: báo chí lặp lại số cũ).",
  "series": [
   {
    "key": "th_farm",
@@ -10,6 +10,34 @@
    "source_url": "https://vnexpress.net/projects/mo-hinh-trang-trai-cong-nghe-cao-ty-do-cua-th-group-3760083/index.html",
    "last_verified": "2026-12-22",
    "observations": [
+    {
+     "period": "2012",
+     "value": 20000,
+     "source_url": "https://tienphong.vn/xa-hoi/phong-su/572198/Tan-thay-noi-nuoi-bo-sua-bang-cong-nghe-cao-tpov.html",
+     "published": "2012-04-05",
+     "quote": "đàn bò giống nhập ngoại hoàn toàn từ New Zealand và Úc với gần 20.000 con"
+    },
+    {
+     "period": "2013",
+     "value": 30000,
+     "source_url": "https://tapchicongthuong.vn/bo-va-sua-th-true-milk--nhung-dieu-mat-thay--tai-nghe-32416.htm",
+     "published": "2013-11-05",
+     "quote": "trang trại bò sữa của TH đã có gần 30.000 con"
+    },
+    {
+     "period": "2015",
+     "value": 45000,
+     "source_url": "https://baophapluat.vn/th-true-milk-xac-lap-ky-luc-cum-trang-trai-ung-dung-cong-nghe-cao-lon-nhat-chau-a-post196207.html",
+     "published": "2015-05-18",
+     "quote": "tổng đàn bò là 45.000 con, trong đó có hơn 22.000 con đang cho sữa"
+    },
+    {
+     "period": "2016",
+     "value": 45000,
+     "source_url": "https://vnexpress.net/dai-gia-viet-dua-nuoi-bo-3366083.html",
+     "published": "2016-03-08",
+     "quote": "Hiện TH có 45.000 con bò"
+    },
     {
      "period": "2018",
      "value": 45000,
@@ -87,6 +115,20 @@
    "last_verified": "2026-12-22",
    "observations": [
     {
+     "period": "2018",
+     "value": 25000,
+     "source_url": "https://baodautu.vn/sua-moc-chau-tang-truong-song-hanh-cung-phat-trien-ben-vung-d98228.html",
+     "published": "2019-04-08",
+     "quote": "Tính đến tháng 12/2018, đàn bò của Mộc Châu Milk lên tới 25.000 con, với 100% đàn bò thuần chủng"
+    },
+    {
+     "period": "2019",
+     "value": 25000,
+     "source_url": "https://tuoitre.vn/6-thap-ky-an-tuong-cua-moc-chau-milk-20190410090511918.htm",
+     "published": "2019-04-10",
+     "quote": "Mộc Châu Milk nay đã sở hữu đàn bò hơn 25.000 con; gần 600 nông hộ liên kết"
+    },
+    {
      "period": "2020",
      "value": 26000,
      "source_url": "https://static2.vietstock.vn/vietstock/2021/5/19/20210519_20210518 - VNM - Bao cao thuong nien 2020.pdf",
@@ -101,6 +143,13 @@
      "quote": "hơn 2.000 con tại trang trại và 25.000 con thông qua việc liên kết chặt chẽ với khoảng 600 hộ nông dân",
      "published": "2022-03-18",
      "qualifier": "cộng hai số"
+    },
+    {
+     "period": "2023",
+     "value": 27000,
+     "source_url": "https://nongnghiepmoitruong.vn/hoa-hau-bo-sua-moc-chau-2023-cho-gan-13-tan-sua-chu-ky-d365057.html",
+     "published": "2023-10-15",
+     "quote": "1 trang trại chăn nuôi tập trung cùng 510 hộ nông dân chăn nuôi bò sữa liên kết với công ty … quy mô tổng đàn bò hơn 27.000 con"
     },
     {
      "period": "2024",
@@ -127,6 +176,28 @@
    "source_url": "https://www.vinamilk.com.vn/investor/reports/annual",
    "last_verified": "2026-12-22",
    "observations": [
+    {
+     "period": "2015",
+     "value": 110000,
+     "source_url": "https://static2.vietstock.vn/vietstock/2016/3/21/20160321_20160321%20-%20VNM%20-%20BCTN%202015.pdf",
+     "published": "2016-03-21",
+     "quote": "tổng đàn bò cung cấp sữa cho công ty bao gồm các trang trại của Vinamilk và bà con nông dân có ký kết hợp đồng bán sữa cho Vinamilk là hơn 110.000 con bò (BCTN 2015, tr.50)"
+    },
+    {
+     "period": "2016",
+     "value": 120000,
+     "source_url": "https://tuoitre.vn/vinamilk-vuon-tam-cao-moi-1244080.htm",
+     "published": "2016-12-29",
+     "quote": "Tổng đàn bò cung cấp sữa cho công ty (bao gồm các trang trại của Vinamilk và bà con nông dân có ký kết) lên tới hơn 120.000 con; hệ thống 10 trang trại"
+    },
+    {
+     "period": "2019",
+     "value": 130000,
+     "source_url": "https://vnexpress.net/resort-4-0-cho-bo-sua-vinamilk-3930182.html",
+     "published": "2019-05-28",
+     "quote": "Tổng đàn bò quản lý và khai thác sữa gần 130.000 con, 12 trang trại cả nước",
+     "note": "bài giữa 2019; không có số riêng 2017, 2018 (BCTN gốc trên vinamilk.com.vn chặn tải tự động)"
+    },
     {
      "period": "2020",
      "value": 132000,

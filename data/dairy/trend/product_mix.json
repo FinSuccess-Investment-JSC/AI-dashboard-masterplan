@@ -1,0 +1,430 @@
+{
+ "note": "Cơ cấu doanh thu thị trường sữa theo nhóm sản phẩm. Không nguồn công khai nào có chuỗi 5 nhóm theo năm kèm nhãn số (Euromonitor trả phí; chart trong báo cáo CTCK không nhãn, không đọc số từ hình). Có: chuỗi 3 nhóm Euromonitor 2019–2024 (Mirae), hai mốc 5 nhóm 2019 (FPTS) và 2024 (Mirae), tăng trưởng bình quân từng tiểu nhóm.",
+ "series": [
+  {
+   "key": "mix3_baby",
+   "title": "Thực phẩm cho trẻ nhỏ",
+   "unit": "% doanh thu",
+   "scope": "Việt Nam, doanh thu bán lẻ ngành sữa và sữa thực vật theo 3 nhóm Euromonitor (thực phẩm cho trẻ nhỏ gồm sữa công thức và thức ăn dặm; sản phẩm sữa gồm sữa uống, sữa chua, sữa đặc, phô mai, bơ; sữa từ thực vật); bỏ 2025F",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2019",
+     "value": 28,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2020",
+     "value": 27,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2021",
+     "value": 25,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2022",
+     "value": 24,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2023",
+     "value": 24,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2024",
+     "value": 24,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    }
+   ]
+  },
+  {
+   "key": "mix3_dairy",
+   "title": "Sản phẩm sữa",
+   "unit": "% doanh thu",
+   "scope": "Việt Nam, doanh thu bán lẻ ngành sữa và sữa thực vật theo 3 nhóm Euromonitor (thực phẩm cho trẻ nhỏ gồm sữa công thức và thức ăn dặm; sản phẩm sữa gồm sữa uống, sữa chua, sữa đặc, phô mai, bơ; sữa từ thực vật); bỏ 2025F",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2019",
+     "value": 67,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2020",
+     "value": 69,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2021",
+     "value": 70,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2022",
+     "value": 71,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2023",
+     "value": 72,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2024",
+     "value": 72,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    }
+   ]
+  },
+  {
+   "key": "mix3_plant",
+   "title": "Sữa từ thực vật",
+   "unit": "% doanh thu",
+   "scope": "Việt Nam, doanh thu bán lẻ ngành sữa và sữa thực vật theo 3 nhóm Euromonitor (thực phẩm cho trẻ nhỏ gồm sữa công thức và thức ăn dặm; sản phẩm sữa gồm sữa uống, sữa chua, sữa đặc, phô mai, bơ; sữa từ thực vật); bỏ 2025F",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2019",
+     "value": 5,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2020",
+     "value": 4,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2021",
+     "value": 4,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2022",
+     "value": 4,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2023",
+     "value": 4,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    },
+    {
+     "period": "2024",
+     "value": 4,
+     "published": "2025-11-21",
+     "quote": "Chart \"Cơ cấu doanh thu ngành sữa và sữa thực vật tại Việt Nam\", trang 9, Nguồn: Tổng hợp từ Euromonitor"
+    }
+   ]
+  },
+  {
+   "key": "mix5_liquid",
+   "title": "Sữa nước",
+   "unit": "% doanh thu",
+   "scope": "Việt Nam, cơ cấu doanh thu ngành sữa và sản phẩm từ sữa theo 5 nhóm (không gồm sữa thực vật); hai mốc từ hai báo cáo CTCK cùng trích Euromonitor, không phải một chuỗi liên tục; mốc 2024 báo cáo không ghi năm (ngữ cảnh 2024)",
+   "source_name": "FPTS (07/2020) và Mirae Asset (11/2025), cùng trích Euromonitor",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2019",
+     "value": 44.2,
+     "source_url": "https://finance.vietstock.vn/downloadedoc/7442",
+     "published": "2020-07-21",
+     "quote": "Ngành hàng sữa nước đạt giá trị lớn nhất với 44,2% cơ cấu thị trường, tiếp theo là các sản phẩm sữa bột (32,6%), sữa chua (14%) và sữa đặc (6,7%). (FPTS, báo cáo định giá lần đầu VNM, trang 11, Nguồn: Euromonitor)"
+    },
+    {
+     "period": "2024",
+     "value": 46,
+     "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+     "published": "2025-11-21",
+     "quote": "Bảng Nhóm sản phẩm / Tỷ trọng doanh thu: Sữa nước 46%, Sữa bột 30%, Sữa chua 16%, Sữa đặc 6%, Phô mai / Kem / Bơ 2% (Mirae Asset 11/2025, trang 7–8)",
+     "note": "báo cáo không ghi năm"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "mix5_powder",
+   "title": "Sữa bột / công thức",
+   "unit": "% doanh thu",
+   "scope": "Việt Nam, cơ cấu doanh thu ngành sữa và sản phẩm từ sữa theo 5 nhóm (không gồm sữa thực vật); hai mốc từ hai báo cáo CTCK cùng trích Euromonitor, không phải một chuỗi liên tục; mốc 2024 báo cáo không ghi năm (ngữ cảnh 2024)",
+   "source_name": "FPTS (07/2020) và Mirae Asset (11/2025), cùng trích Euromonitor",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2019",
+     "value": 32.6,
+     "source_url": "https://finance.vietstock.vn/downloadedoc/7442",
+     "published": "2020-07-21",
+     "quote": "Ngành hàng sữa nước đạt giá trị lớn nhất với 44,2% cơ cấu thị trường, tiếp theo là các sản phẩm sữa bột (32,6%), sữa chua (14%) và sữa đặc (6,7%). (FPTS, báo cáo định giá lần đầu VNM, trang 11, Nguồn: Euromonitor)"
+    },
+    {
+     "period": "2024",
+     "value": 30,
+     "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+     "published": "2025-11-21",
+     "quote": "Bảng Nhóm sản phẩm / Tỷ trọng doanh thu: Sữa nước 46%, Sữa bột 30%, Sữa chua 16%, Sữa đặc 6%, Phô mai / Kem / Bơ 2% (Mirae Asset 11/2025, trang 7–8)",
+     "note": "báo cáo không ghi năm"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "mix5_yogurt",
+   "title": "Sữa chua",
+   "unit": "% doanh thu",
+   "scope": "Việt Nam, cơ cấu doanh thu ngành sữa và sản phẩm từ sữa theo 5 nhóm (không gồm sữa thực vật); hai mốc từ hai báo cáo CTCK cùng trích Euromonitor, không phải một chuỗi liên tục; mốc 2024 báo cáo không ghi năm (ngữ cảnh 2024)",
+   "source_name": "FPTS (07/2020) và Mirae Asset (11/2025), cùng trích Euromonitor",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2019",
+     "value": 14.0,
+     "source_url": "https://finance.vietstock.vn/downloadedoc/7442",
+     "published": "2020-07-21",
+     "quote": "Ngành hàng sữa nước đạt giá trị lớn nhất với 44,2% cơ cấu thị trường, tiếp theo là các sản phẩm sữa bột (32,6%), sữa chua (14%) và sữa đặc (6,7%). (FPTS, báo cáo định giá lần đầu VNM, trang 11, Nguồn: Euromonitor)"
+    },
+    {
+     "period": "2024",
+     "value": 16,
+     "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+     "published": "2025-11-21",
+     "quote": "Bảng Nhóm sản phẩm / Tỷ trọng doanh thu: Sữa nước 46%, Sữa bột 30%, Sữa chua 16%, Sữa đặc 6%, Phô mai / Kem / Bơ 2% (Mirae Asset 11/2025, trang 7–8)",
+     "note": "báo cáo không ghi năm"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "mix5_cond",
+   "title": "Sữa đặc",
+   "unit": "% doanh thu",
+   "scope": "Việt Nam, cơ cấu doanh thu ngành sữa và sản phẩm từ sữa theo 5 nhóm (không gồm sữa thực vật); hai mốc từ hai báo cáo CTCK cùng trích Euromonitor, không phải một chuỗi liên tục; mốc 2024 báo cáo không ghi năm (ngữ cảnh 2024)",
+   "source_name": "FPTS (07/2020) và Mirae Asset (11/2025), cùng trích Euromonitor",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2019",
+     "value": 6.7,
+     "source_url": "https://finance.vietstock.vn/downloadedoc/7442",
+     "published": "2020-07-21",
+     "quote": "Ngành hàng sữa nước đạt giá trị lớn nhất với 44,2% cơ cấu thị trường, tiếp theo là các sản phẩm sữa bột (32,6%), sữa chua (14%) và sữa đặc (6,7%). (FPTS, báo cáo định giá lần đầu VNM, trang 11, Nguồn: Euromonitor)"
+    },
+    {
+     "period": "2024",
+     "value": 6,
+     "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+     "published": "2025-11-21",
+     "quote": "Bảng Nhóm sản phẩm / Tỷ trọng doanh thu: Sữa nước 46%, Sữa bột 30%, Sữa chua 16%, Sữa đặc 6%, Phô mai / Kem / Bơ 2% (Mirae Asset 11/2025, trang 7–8)",
+     "note": "báo cáo không ghi năm"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "mix5_other",
+   "title": "Khác (phô mai, kem, bơ)",
+   "unit": "% doanh thu",
+   "scope": "như mix5_liquid; năm 2019 FPTS không ghi nhóm Khác nên chỉ có 2024",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2024",
+     "value": 2,
+     "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+     "published": "2025-11-21",
+     "quote": "Phô mai / Kem / Bơ 2%"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "cagr_flav",
+   "title": "Sữa có hương vị",
+   "unit": "%/năm",
+   "scope": "Việt Nam, tăng trưởng doanh thu bán lẻ bình quân năm giai đoạn 2019–2024 của tiểu nhóm, Euromonitor qua Mirae Asset; ghi tại năm cuối kỳ",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2024",
+     "value": 9,
+     "published": "2025-11-21",
+     "quote": "Đồ uống sữa có hương vị CAGR ~9% (2019–2024)",
+     "note": "kỳ 2019–2024"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "cagr_fresh",
+   "title": "Sữa tươi",
+   "unit": "%/năm",
+   "scope": "Việt Nam, tăng trưởng doanh thu bán lẻ bình quân năm giai đoạn 2019–2024 của tiểu nhóm, Euromonitor qua Mirae Asset; ghi tại năm cuối kỳ",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2024",
+     "value": 9.4,
+     "published": "2025-11-21",
+     "quote": "Sữa tươi CAGR 9,4% (trang 6)",
+     "note": "kỳ 2019–2024"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "cagr_uht",
+   "title": "Sữa tiệt trùng",
+   "unit": "%/năm",
+   "scope": "Việt Nam, tăng trưởng doanh thu bán lẻ bình quân năm giai đoạn 2019–2024 của tiểu nhóm, Euromonitor qua Mirae Asset; ghi tại năm cuối kỳ",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2024",
+     "value": 2.8,
+     "published": "2025-11-21",
+     "quote": "Sữa tiệt trùng CAGR 2,8% (trang 6)",
+     "note": "kỳ 2019–2024"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "cagr_powder",
+   "title": "Sữa bột (sữa uống dạng bột)",
+   "unit": "%/năm",
+   "scope": "Việt Nam, tăng trưởng doanh thu bán lẻ bình quân năm giai đoạn 2019–2024 của tiểu nhóm, Euromonitor qua Mirae Asset; ghi tại năm cuối kỳ",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2024",
+     "value": 1,
+     "published": "2025-11-21",
+     "quote": "Sữa bột CAGR ~1% (2019–2024)",
+     "note": "kỳ 2019–2024"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "cagr_yogurt",
+   "title": "Sữa chua",
+   "unit": "%/năm",
+   "scope": "Việt Nam, tăng trưởng doanh thu bán lẻ bình quân năm giai đoạn 2020–2024 của tiểu nhóm, Euromonitor qua Mirae Asset; ghi tại năm cuối kỳ",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2024",
+     "value": 9,
+     "published": "2025-11-21",
+     "quote": "Giai đoạn 2020–2024, thị trường sữa chua Việt Nam duy trì tăng trưởng doanh thu ổn định 9%/năm",
+     "note": "kỳ 2020–2024"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "cagr_cond",
+   "title": "Sữa đặc",
+   "unit": "%/năm",
+   "scope": "Việt Nam, tăng trưởng doanh thu bán lẻ bình quân năm giai đoạn 2020–2024 của tiểu nhóm, Euromonitor qua Mirae Asset; ghi tại năm cuối kỳ",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2024",
+     "value": 3,
+     "published": "2025-11-21",
+     "quote": "Giai đoạn 2020–2024, sữa đặc là mảng chỉ tăng nhẹ 3%/năm",
+     "note": "kỳ 2020–2024"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "cagr_total_drink",
+   "title": "Toàn bộ sữa uống",
+   "unit": "%/năm",
+   "scope": "Việt Nam, tăng trưởng doanh thu bán lẻ bình quân năm giai đoạn 2019–2024 của tiểu nhóm, Euromonitor qua Mirae Asset; ghi tại năm cuối kỳ",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2024",
+     "value": 5,
+     "published": "2025-11-21",
+     "quote": "tổng doanh thu ngành sữa uống tại Việt Nam tăng từ 50,0 nghìn tỷ đồng lên 63,1 nghìn tỷ đồng, tương ứng CAGR ~5%/năm",
+     "note": "kỳ 2019–2024"
+    }
+   ],
+   "irregular": true
+  },
+  {
+   "key": "drink_value",
+   "title": "Doanh thu sữa uống",
+   "unit": "nghìn tỷ đồng",
+   "scope": "Việt Nam, doanh thu bán lẻ sữa uống (sữa có hương vị, sữa tươi, sữa tiệt trùng, sữa bột), Euromonitor qua Mirae Asset; chỉ hai mốc trong lời văn",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2019",
+     "value": 50.0,
+     "published": "2025-11-21",
+     "quote": "tổng doanh thu ngành sữa uống tại Việt Nam tăng từ 50,0 nghìn tỷ đồng lên 63,1 nghìn tỷ đồng"
+    },
+    {
+     "period": "2024",
+     "value": 63.1,
+     "published": "2025-11-21",
+     "quote": "(câu trên)"
+    }
+   ],
+   "irregular": true
+  }
+ ]
+}

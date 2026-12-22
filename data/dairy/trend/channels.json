@@ -1,0 +1,343 @@
+{
+ "note": "Cơ cấu kênh bán lẻ ngành sữa theo năm (Euromonitor qua Mirae Asset, 2020–2024, nhãn số trên chart) và các mốc kênh của Vinamilk. Không trộn với Shinhan (gộp siêu thị vào truyền thống, >98%) hay USDA (toàn ngành bán lẻ thực phẩm).",
+ "series": [
+  {
+   "key": "ch_gt",
+   "title": "Tạp hóa (cửa hàng bách hóa nhỏ)",
+   "unit": "% giá trị bán lẻ ngành sữa",
+   "scope": "Việt Nam, cơ cấu kênh bán lẻ ngành sữa theo giá trị, Euromonitor qua Mirae Asset; bỏ 2025F; mỗi năm 6 kênh cộng 100",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025, trang 11, chart \"Cơ cấu kênh phân phối\" (Nguồn: Tổng hợp từ Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 60.5,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2021",
+     "value": 59.7,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2022",
+     "value": 57.8,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2023",
+     "value": 56.9,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2024",
+     "value": 56.1,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    }
+   ]
+  },
+  {
+   "key": "ch_super",
+   "title": "Siêu thị",
+   "unit": "% giá trị bán lẻ ngành sữa",
+   "scope": "Việt Nam, cơ cấu kênh bán lẻ ngành sữa theo giá trị, Euromonitor qua Mirae Asset; bỏ 2025F; mỗi năm 6 kênh cộng 100",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025, trang 11, chart \"Cơ cấu kênh phân phối\" (Nguồn: Tổng hợp từ Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 13.1,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2021",
+     "value": 13.7,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2022",
+     "value": 14.6,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2023",
+     "value": 15.1,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2024",
+     "value": 15.4,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    }
+   ]
+  },
+  {
+   "key": "ch_hyper",
+   "title": "Đại siêu thị",
+   "unit": "% giá trị bán lẻ ngành sữa",
+   "scope": "Việt Nam, cơ cấu kênh bán lẻ ngành sữa theo giá trị, Euromonitor qua Mirae Asset; bỏ 2025F; mỗi năm 6 kênh cộng 100",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025, trang 11, chart \"Cơ cấu kênh phân phối\" (Nguồn: Tổng hợp từ Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 6.9,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2021",
+     "value": 7.2,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2022",
+     "value": 7.7,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2023",
+     "value": 7.9,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2024",
+     "value": 8.0,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    }
+   ]
+  },
+  {
+   "key": "ch_cvs",
+   "title": "Cửa hàng tiện lợi",
+   "unit": "% giá trị bán lẻ ngành sữa",
+   "scope": "Việt Nam, cơ cấu kênh bán lẻ ngành sữa theo giá trị, Euromonitor qua Mirae Asset; bỏ 2025F; mỗi năm 6 kênh cộng 100",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025, trang 11, chart \"Cơ cấu kênh phân phối\" (Nguồn: Tổng hợp từ Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 2.4,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2021",
+     "value": 2.6,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2022",
+     "value": 2.9,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2023",
+     "value": 3.1,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2024",
+     "value": 3.4,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    }
+   ]
+  },
+  {
+   "key": "ch_ecom",
+   "title": "Thương mại điện tử",
+   "unit": "% giá trị bán lẻ ngành sữa",
+   "scope": "Việt Nam, cơ cấu kênh bán lẻ ngành sữa theo giá trị, Euromonitor qua Mirae Asset; bỏ 2025F; mỗi năm 6 kênh cộng 100",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025, trang 11, chart \"Cơ cấu kênh phân phối\" (Nguồn: Tổng hợp từ Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 0.6,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2021",
+     "value": 0.7,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2022",
+     "value": 1.1,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2023",
+     "value": 1.2,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2024",
+     "value": 1.2,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    }
+   ]
+  },
+  {
+   "key": "ch_other",
+   "title": "Khác (nguồn không tách)",
+   "unit": "% giá trị bán lẻ ngành sữa",
+   "scope": "Việt Nam, cơ cấu kênh bán lẻ ngành sữa theo giá trị, Euromonitor qua Mirae Asset; bỏ 2025F; mỗi năm 6 kênh cộng 100",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025, trang 11, chart \"Cơ cấu kênh phân phối\" (Nguồn: Tổng hợp từ Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 16.5,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2021",
+     "value": 16.1,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2022",
+     "value": 15.9,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2023",
+     "value": 15.8,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    },
+    {
+     "period": "2024",
+     "value": 15.9,
+     "published": "2025-11-21",
+     "quote": "nhãn số trên chart; câu dẫn: Kênh tạp hóa giảm tỷ trọng từ ~60.5% (2020) xuống ~56.1% (2024). Trong khi, nhóm siêu thị, cửa hàng tiện lợi và thương mại điện tử tăng liên tục"
+    }
+   ]
+  },
+  {
+   "key": "vnm_gt",
+   "title": "Vinamilk: kênh truyền thống",
+   "unit": "% doanh thu",
+   "scope": "Chỉ Vinamilk; điểm rời từ ba nguồn với cách chia kênh khác nhau (2022: tổng doanh thu, hiện đại gồm cả cửa hàng; từ 2025: doanh thu nội địa; Q2/2026 tách riêng cửa hàng và trực tuyến); không phải một chuỗi đồng nhất",
+   "irregular": true,
+   "source_name": "KIS Vietnam (02/2023), FPTS (11/2025), Shinhan Securities (08/2026)",
+   "source_url": "https://shinhansec.com.vn/uploads/report/REPORT_VNM_-_EN_-_Q2_20264.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2022",
+     "value": 85,
+     "source_url": "https://kisvn.vn/wp-content/uploads/2023/02/VNM-_AM-Brief-in-Feb-2023_VIE.pdf",
+     "published": "2023-02-10",
+     "quote": "VNM mất thị phần trong nước vào năm 2022 do tái cấu trúc kênh phân phối GM (kênh truyền thống với 85% doanh thu) và MT (kênh hiện đại với 15% doanh thu) (KIS, họp nhà phân tích 09/02/2023)",
+     "note": "% tổng doanh thu"
+    },
+    {
+     "period": "2025-Q3",
+     "value": 75,
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/11/12/112025VNMCap_nhat_nhanhThuNTT_021bb1ff.pdf",
+     "published": "2025-11-12",
+     "quote": "kênh truyền thống (75% doanh thu nội địa) phục hồi +3,9% YoY; kênh hiện đại (25% doanh thu nội địa) +11,0% YoY (FPTS)",
+     "note": "% doanh thu nội địa; kênh hiện đại gồm cả cửa hàng và trực tuyến"
+    },
+    {
+     "period": "2026-Q2",
+     "value": 65,
+     "source_url": "https://shinhansec.com.vn/uploads/report/REPORT_VNM_-_EN_-_Q2_20264.pdf",
+     "published": "2026-08-11",
+     "quote": "GT roughly 65% of domestic revenue; MT about 19%; direct purchases and e-commerce (fulfilled via stores) approximately 15-16% (Shinhan)",
+     "note": "% doanh thu nội địa; cửa hàng riêng và trực tuyến tách khỏi kênh hiện đại; 15,5 là giữa khoảng 15–16"
+    }
+   ]
+  },
+  {
+   "key": "vnm_mt",
+   "title": "Vinamilk: kênh hiện đại",
+   "unit": "% doanh thu",
+   "scope": "Chỉ Vinamilk; điểm rời từ ba nguồn với cách chia kênh khác nhau (2022: tổng doanh thu, hiện đại gồm cả cửa hàng; từ 2025: doanh thu nội địa; Q2/2026 tách riêng cửa hàng và trực tuyến); không phải một chuỗi đồng nhất",
+   "irregular": true,
+   "source_name": "KIS Vietnam (02/2023), FPTS (11/2025), Shinhan Securities (08/2026)",
+   "source_url": "https://shinhansec.com.vn/uploads/report/REPORT_VNM_-_EN_-_Q2_20264.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2022",
+     "value": 15,
+     "source_url": "https://kisvn.vn/wp-content/uploads/2023/02/VNM-_AM-Brief-in-Feb-2023_VIE.pdf",
+     "published": "2023-02-10",
+     "quote": "VNM mất thị phần trong nước vào năm 2022 do tái cấu trúc kênh phân phối GM (kênh truyền thống với 85% doanh thu) và MT (kênh hiện đại với 15% doanh thu) (KIS, họp nhà phân tích 09/02/2023)",
+     "note": "% tổng doanh thu"
+    },
+    {
+     "period": "2025-Q3",
+     "value": 25,
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/11/12/112025VNMCap_nhat_nhanhThuNTT_021bb1ff.pdf",
+     "published": "2025-11-12",
+     "quote": "kênh truyền thống (75% doanh thu nội địa) phục hồi +3,9% YoY; kênh hiện đại (25% doanh thu nội địa) +11,0% YoY (FPTS)",
+     "note": "% doanh thu nội địa; kênh hiện đại gồm cả cửa hàng và trực tuyến"
+    },
+    {
+     "period": "2026-Q2",
+     "value": 19,
+     "source_url": "https://shinhansec.com.vn/uploads/report/REPORT_VNM_-_EN_-_Q2_20264.pdf",
+     "published": "2026-08-11",
+     "quote": "GT roughly 65% of domestic revenue; MT about 19%; direct purchases and e-commerce (fulfilled via stores) approximately 15-16% (Shinhan)",
+     "note": "% doanh thu nội địa; cửa hàng riêng và trực tuyến tách khỏi kênh hiện đại; 15,5 là giữa khoảng 15–16"
+    }
+   ]
+  },
+  {
+   "key": "vnm_direct",
+   "title": "Vinamilk: cửa hàng riêng và trực tuyến",
+   "unit": "% doanh thu",
+   "scope": "Chỉ Vinamilk; điểm rời từ ba nguồn với cách chia kênh khác nhau (2022: tổng doanh thu, hiện đại gồm cả cửa hàng; từ 2025: doanh thu nội địa; Q2/2026 tách riêng cửa hàng và trực tuyến); không phải một chuỗi đồng nhất",
+   "irregular": true,
+   "source_name": "KIS Vietnam (02/2023), FPTS (11/2025), Shinhan Securities (08/2026)",
+   "source_url": "https://shinhansec.com.vn/uploads/report/REPORT_VNM_-_EN_-_Q2_20264.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2026-Q2",
+     "value": 15.5,
+     "source_url": "https://shinhansec.com.vn/uploads/report/REPORT_VNM_-_EN_-_Q2_20264.pdf",
+     "published": "2026-08-11",
+     "quote": "GT roughly 65% of domestic revenue; MT about 19%; direct purchases and e-commerce (fulfilled via stores) approximately 15-16% (Shinhan)",
+     "note": "% doanh thu nội địa; cửa hàng riêng và trực tuyến tách khỏi kênh hiện đại; 15,5 là giữa khoảng 15–16"
+    }
+   ]
+  }
+ ]
+}

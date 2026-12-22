@@ -13,6 +13,9 @@ source_name, source_url (https), last_verified, observations [{period, value, (s
   gdt.json               Global Dairy Trade: chỉ số giá và giá WMP, SMP từng phiên đấu giá
   company_herds.json     đàn bò theo doanh nghiệp theo năm (TH, Nutifood, Vinamilk tổng đàn…)
   market.json            thị phần toàn ngành theo năm, quy mô thị trường, tiêu thụ bình quân
+  product_mix.json       cơ cấu doanh thu theo nhóm sản phẩm (3 nhóm Euromonitor theo năm; 5 nhóm hai mốc; CAGR tiểu nhóm)
+  channels.json          cơ cấu kênh bán lẻ theo năm (Euromonitor qua CTCK), kênh của Vinamilk
+  targets.json           chỉ tiêu chiến lược ngành sữa, chăn nuôi và số thực hiện (ngoài QĐ 309 đã có ở overview/targets.json)
 Kiểm tra (lỗi thì dừng, giữ bản cũ): khóa trùng, thiếu nguồn, link không https, kỳ sai hoặc trùng, giá trị không phải số.
 Số dẫn xuất (so cùng kỳ, tỷ trọng) tính ở trang.
 """
@@ -22,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 IN = ROOT / 'data/dairy/trend'
 OUT_JS = ROOT / 'data/dairy-trend.js'
-FILES = ('industry_growth', 'nso_herd_milk', 'ecom', 'gdt', 'company_herds', 'market')
+FILES = ('industry_growth', 'nso_herd_milk', 'ecom', 'gdt', 'company_herds', 'market', 'product_mix', 'channels', 'targets')
 RE_PERIOD = {'year': re.compile(r'^(19|20)\d\d$'), 'quarter': re.compile(r'^(19|20)\d\d-Q[1-4]$'),
              'half': re.compile(r'^(19|20)\d\d-H[12]$'), 'ytd': re.compile(r'^(19|20)\d\d-([1-9]|1[0-2])T$'),
              'month': re.compile(r'^(19|20)\d\d-(0[1-9]|1[0-2])$'), 'day': re.compile(r'^(19|20)\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$')}
