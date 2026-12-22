@@ -1,0 +1,269 @@
+{
+ "note": "Chuỗi thị phần theo năm đọc từ nhãn cột biểu đồ trong một báo cáo duy nhất (Mirae 11/2025, Euromonitor) để không trộn nguồn. Năm 2020 toàn ngành của Vinamilk lấy từ lời dẫn cùng báo cáo (43,7%). Quy mô thị trường và tiêu thụ bình quân đầu người: các nguồn công khai lệch nhau (Euromonitor, VDA, VIRAC, IMARC; lít và kg) nên chưa đưa vào.",
+ "series": [
+  {
+   "key": "share_all_vnm",
+   "title": "Vinamilk",
+   "unit": "%",
+   "scope": "Thị phần giá trị bán lẻ toàn ngành sữa và sữa thực vật Việt Nam theo Euromonitor, nhãn cột biểu đồ trong báo cáo Mirae; chỉ lấy năm thực tế, bỏ 2025F",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 43.7
+    },
+    {
+     "period": "2021",
+     "value": 42.6
+    },
+    {
+     "period": "2022",
+     "value": 40.5
+    },
+    {
+     "period": "2023",
+     "value": 39.4
+    },
+    {
+     "period": "2024",
+     "value": 39.4
+    }
+   ],
+   "note": "lời dẫn ghi 39,5% cho 2024, nhãn biểu đồ 39,4"
+  },
+  {
+   "key": "share_all_fc",
+   "title": "FrieslandCampina",
+   "unit": "%",
+   "scope": "Thị phần giá trị bán lẻ toàn ngành sữa và sữa thực vật Việt Nam theo Euromonitor, nhãn cột biểu đồ trong báo cáo Mirae; chỉ lấy năm thực tế, bỏ 2025F",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2021",
+     "value": 10.2
+    },
+    {
+     "period": "2022",
+     "value": 10.0
+    },
+    {
+     "period": "2023",
+     "value": 10.0
+    },
+    {
+     "period": "2024",
+     "value": 9.3
+    }
+   ]
+  },
+  {
+   "key": "share_all_th",
+   "title": "TH true MILK",
+   "unit": "%",
+   "scope": "Thị phần giá trị bán lẻ toàn ngành sữa và sữa thực vật Việt Nam theo Euromonitor, nhãn cột biểu đồ trong báo cáo Mirae; chỉ lấy năm thực tế, bỏ 2025F",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2021",
+     "value": 7.7
+    },
+    {
+     "period": "2022",
+     "value": 8.0
+    },
+    {
+     "period": "2023",
+     "value": 8.2
+    },
+    {
+     "period": "2024",
+     "value": 8.1
+    }
+   ]
+  },
+  {
+   "key": "share_all_nestle",
+   "title": "Nestlé",
+   "unit": "%",
+   "scope": "Thị phần giá trị bán lẻ toàn ngành sữa và sữa thực vật Việt Nam theo Euromonitor, nhãn cột biểu đồ trong báo cáo Mirae; chỉ lấy năm thực tế, bỏ 2025F",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2021",
+     "value": 7.0
+    },
+    {
+     "period": "2022",
+     "value": 7.2
+    },
+    {
+     "period": "2023",
+     "value": 7.7
+    },
+    {
+     "period": "2024",
+     "value": 7.7
+    }
+   ]
+  },
+  {
+   "key": "share_all_abbott",
+   "title": "Abbott",
+   "unit": "%",
+   "scope": "Thị phần giá trị bán lẻ toàn ngành sữa và sữa thực vật Việt Nam theo Euromonitor, nhãn cột biểu đồ trong báo cáo Mirae; chỉ lấy năm thực tế, bỏ 2025F",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2021",
+     "value": 5.6
+    },
+    {
+     "period": "2022",
+     "value": 5.7
+    },
+    {
+     "period": "2023",
+     "value": 5.8
+    },
+    {
+     "period": "2024",
+     "value": 6.3
+    }
+   ]
+  },
+  {
+   "key": "share_liq_vnm",
+   "title": "Vinamilk",
+   "unit": "%",
+   "scope": "Thị phần giá trị bán lẻ sữa uống (drinking milk) Việt Nam theo Euromonitor, nhãn cột biểu đồ trong báo cáo Mirae; bỏ 2025F",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 47.7
+    },
+    {
+     "period": "2021",
+     "value": 45.9
+    },
+    {
+     "period": "2022",
+     "value": 42.3
+    },
+    {
+     "period": "2023",
+     "value": 39.7
+    },
+    {
+     "period": "2024",
+     "value": 38.7
+    }
+   ]
+  },
+  {
+   "key": "share_liq_th",
+   "title": "TH true MILK",
+   "unit": "%",
+   "scope": "Thị phần giá trị bán lẻ sữa uống (drinking milk) Việt Nam theo Euromonitor, nhãn cột biểu đồ trong báo cáo Mirae; bỏ 2025F",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 14.3
+    },
+    {
+     "period": "2021",
+     "value": 14.8
+    },
+    {
+     "period": "2022",
+     "value": 15.1
+    },
+    {
+     "period": "2023",
+     "value": 15.1
+    },
+    {
+     "period": "2024",
+     "value": 15.1
+    }
+   ]
+  },
+  {
+   "key": "share_liq_fc",
+   "title": "FrieslandCampina",
+   "unit": "%",
+   "scope": "Thị phần giá trị bán lẻ sữa uống (drinking milk) Việt Nam theo Euromonitor, nhãn cột biểu đồ trong báo cáo Mirae; bỏ 2025F",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 11.4
+    },
+    {
+     "period": "2021",
+     "value": 10.4
+    },
+    {
+     "period": "2022",
+     "value": 10.4
+    },
+    {
+     "period": "2023",
+     "value": 10.5
+    },
+    {
+     "period": "2024",
+     "value": 10.0
+    }
+   ]
+  },
+  {
+   "key": "share_liq_nestle",
+   "title": "Nestlé",
+   "unit": "%",
+   "scope": "Thị phần giá trị bán lẻ sữa uống (drinking milk) Việt Nam theo Euromonitor, nhãn cột biểu đồ trong báo cáo Mirae; bỏ 2025F",
+   "source_name": "Mirae Asset Securities Vietnam, Báo cáo ngành Sữa 11/2025 (số liệu Euromonitor)",
+   "source_url": "https://masvn.com/api/attachment/file/1763696958333-MASVN_NganhSua_112025.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 8.2
+    },
+    {
+     "period": "2021",
+     "value": 8.3
+    },
+    {
+     "period": "2022",
+     "value": 8.4
+    },
+    {
+     "period": "2023",
+     "value": 9.4
+    },
+    {
+     "period": "2024",
+     "value": 9.4
+    }
+   ]
+  }
+ ]
+}

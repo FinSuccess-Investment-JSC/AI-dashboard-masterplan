@@ -1,0 +1,131 @@
+{
+ "note": "Không có chuỗi quý liên tục cho toàn ngành hàng sữa trên sàn; mỗi chuỗi là một nhóm sản phẩm với phạm vi và kỳ riêng, không cộng hay so sánh chéo. Số 11T/2024 (3.400 tỷ, Tuổi Trẻ dẫn Metric) bỏ vì không rõ phạm vi sàn.",
+ "series": [
+  {
+   "key": "ecom_formula",
+   "title": "Sữa công thức và thực phẩm cho bé trên 4 sàn",
+   "scope": "Doanh số nhóm Sữa công thức & thực phẩm cho bé trên Shopee, TikTok Shop, Lazada, Tiki theo Metric; mỗi kỳ một bài công bố, kỳ không liền nhau (9 tháng, 6 tháng)",
+   "unit": "tỷ đồng",
+   "source_name": "Metric.vn (bài công bố và bài báo dẫn lại)",
+   "source_url": "https://metric.vn/insights",
+   "last_verified": "2026-12-22",
+   "irregular": true,
+   "observations": [
+    {
+     "period": "2023-9T",
+     "value": 1544.2,
+     "yoy": 10,
+     "scope": "nhóm Sữa công thức & thực phẩm cho bé, ngành Mẹ & Bé, 5 sàn (Shopee, Lazada, Tiki, Sendo, TikTok Shop)",
+     "quote": "sữa công thức & thực phẩm cho bé ... với 1.544,2 tỷ đồng thu về trong 9 tháng đầu năm 2023, tăng 10% so với cùng kỳ năm trước",
+     "source_name": "Metric.vn qua Nhà Đầu Tư",
+     "source_url": "https://nhadautu.vn/3-nghin-ty-dong-mua-bim-sua-qua-thuong-mai-dien-tu-d81237.html",
+     "published": "2023-11-05"
+    },
+    {
+     "period": "2025-9T",
+     "value": 3200,
+     "yoy": 40,
+     "scope": "nhóm Sữa công thức (19,1% doanh số ngành Mẹ & Bé), 4 sàn; sản lượng 4,8 triệu (+23%)",
+     "quote": "mức tăng trưởng 40% trong 9 tháng đầu năm 2025, đạt 3.2 nghìn tỷ đồng",
+     "source_name": "Metric Insights",
+     "source_url": "https://metric.vn/insights/thi-truong-sua-cong-thuc-viet-nam-xu-huong-va-co-hoi-tang-truong-cho-thuong-hieu-2026/",
+     "published": "2025-12-31"
+    },
+    {
+     "period": "2026-H1",
+     "value": 4090,
+     "yoy": 48,
+     "scope": "nhóm Sữa công thức & thực phẩm cho bé, 4 sàn; 9,8 triệu sản phẩm (+24%); Shopee 65% (+55%), TikTok Shop 22% (+101%); Vinamilk +167%, đóng góp 17% doanh số tăng thêm",
+     "quote": "trong giai đoạn 6 tháng đầu năm 2026 đạt tổng doanh số 4,09 nghìn tỷ đồng",
+     "source_name": "Metric Insights",
+     "source_url": "https://metric.vn/insights/toan-canh-thi-truong-top-5-thuong-hieu-nganh-sua-cong-thuc-cho-be-tren-tmdt-h1-2026/",
+     "published": "2026-08-28"
+    }
+   ]
+  },
+  {
+   "key": "ecom_liquid_4s",
+   "title": "Sữa nước trên 4 sàn",
+   "scope": "Doanh số sữa nước trên 4 sàn theo YouNet ECI, 4 tháng đầu 2025",
+   "unit": "tỷ đồng",
+   "source_name": "YouNet ECI",
+   "source_url": "https://youneteci.com/vi/2-ngay-tung-1-san-pham-moi-vinamilk-co-dat-duoc-qua-ngot-tren-tmdt/",
+   "last_verified": "2026-12-22",
+   "irregular": true,
+   "observations": [
+    {
+     "period": "2025-4T",
+     "value": 1100,
+     "yoy": 138,
+     "scope": "ngành hàng Sữa nước, 4 sàn (Shopee, TikTok Shop, Lazada, Tiki); Vinamilk gian hàng chính hãng 168,9 tỷ (+113%)",
+     "quote": "doanh thu ngành hàng Sữa nước trên 4 sàn TMĐT lớn cán mức 1.1 nghìn tỷ đồng, tăng 138% so với cùng kỳ năm trước",
+     "source_name": "YouNet ECI (bài gốc); VietnamBiz dẫn lại",
+     "source_url": "https://youneteci.com/vi/2-ngay-tung-1-san-pham-moi-vinamilk-co-dat-duoc-qua-ngot-tren-tmdt/",
+     "published": "2025-07-04"
+    }
+   ]
+  },
+  {
+   "key": "ecom_liquid_shopee",
+   "title": "Sữa nước, chỉ Shopee",
+   "scope": "Doanh số sữa nước trên Shopee theo Metric Insights, Q1/2026 (1/1–28/3)",
+   "unit": "tỷ đồng",
+   "source_name": "Metric.vn (bài công bố và bài báo dẫn lại)",
+   "source_url": "https://metric.vn/insights",
+   "last_verified": "2026-12-22",
+   "irregular": true,
+   "observations": [
+    {
+     "period": "2026-Q1",
+     "value": 561.7,
+     "yoy": 62,
+     "scope": "ngành hàng Sữa nước, CHỈ Shopee, 1/1-28/3/2026; 1,6 triệu sản phẩm (+79%); Shop Mall 84,7%; thị phần Vinamilk 53,6%, TH true MILK 16,6%, Milo 6,7%, Đà Lạt Milk 6%",
+     "quote": "đạt 561,7 tỷ đồng trong giai đoạn 1/1-28/3/2026, tăng tới 62% so với cùng kỳ năm trước",
+     "source_name": "Metric Insights",
+     "source_url": "https://metric.vn/insights/thi-truong-sua-nuoc-viet-nam-qua-lang-kinh-san-tmdt-shopee-quy-mo-xu-huong-co-hoi-tang-truong-2026/",
+     "published": "2026-04-03"
+    }
+   ]
+  },
+  {
+   "key": "ecom_yogurt",
+   "title": "Sữa chua trên 4 sàn",
+   "scope": "Doanh số sữa chua trên 4 sàn năm 2025 theo Metric eReport",
+   "unit": "tỷ đồng",
+   "source_name": "Metric.vn (bài công bố và bài báo dẫn lại)",
+   "source_url": "https://metric.vn/insights",
+   "last_verified": "2026-12-22",
+   "irregular": true,
+   "observations": [
+    {
+     "period": "2025",
+     "value": 404.9,
+     "scope": "nhóm Sữa chua, 4 sàn, 01-12/2025; Shopee 59,3%, TikTok 27,4%, Lazada 12,6%, Tiki 0,7% doanh số",
+     "quote": "Doanh số (VNĐ) 404,9 tỷ ... Từ tháng 01/2025 đến tháng 12/2025",
+     "source_name": "Metric eReport",
+     "source_url": "https://metric.vn/ereport/sua-chua"
+    }
+   ]
+  },
+  {
+   "key": "ecom_adult",
+   "title": "Sữa cho người lớn trên 4 sàn",
+   "scope": "Doanh số sữa cho người lớn trên 4 sàn năm 2025 theo Metric eReport",
+   "unit": "tỷ đồng",
+   "source_name": "Metric.vn (bài công bố và bài báo dẫn lại)",
+   "source_url": "https://metric.vn/insights",
+   "last_verified": "2026-12-22",
+   "irregular": true,
+   "observations": [
+    {
+     "period": "2025",
+     "value": 138.1,
+     "scope": "nhóm Sữa cho người lớn, 4 sàn, 01-12/2025; Shopee 63,7%, Lazada 20,0%, TikTok 16,3%",
+     "quote": "Doanh số (VNĐ) 138,1 tỷ",
+     "source_name": "Metric eReport",
+     "source_url": "https://metric.vn/ereport/sua-cho-nguoi-lon"
+    }
+   ]
+  }
+ ]
+}

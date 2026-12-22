@@ -1,0 +1,274 @@
+{
+ "note": "Sản lượng sữa bò tươi của Cục Thống kê. Chuỗi năm chỉ lấy Niên giám 2024 (đã điều chỉnh; số báo cáo cuối năm trước đó lệch nhiều, ví dụ 2022 báo cáo 1.277,5 nhưng niên giám 1.124,3) cộng 2025 từ báo cáo năm. Chuỗi quý lấy câu trong báo cáo quý hoặc dòng Sữa trong file Biểu số liệu kèm báo cáo; dùng số đã điều chỉnh ở kỳ sau khi có. NSO ghi lẫn nghìn tấn và triệu lít cho cùng số. Đàn bò sữa: NSO chỉ công bố 2015, 2016; các năm khác không có nguồn NSO nên trang vẫn dùng FAOSTAT (data/dairy/supply).",
+ "series": [
+  {
+   "key": "milk_y",
+   "title": "Sản lượng sữa bò tươi cả nước",
+   "unit": "nghìn tấn (niên giám ghi triệu lít)",
+   "scope": "Việt Nam, sản lượng sữa bò tươi theo năm, Cục Thống kê (Niên giám 2024 cho 2020–2024, báo cáo năm cho 2025)",
+   "source_name": "Cục Thống kê (NSO), Niên giám thống kê 2024 và báo cáo kinh tế xã hội năm 2025",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/01/NG-TONG-CUC-2024_OKIN_Final.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 1049.3,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/01/NG-TONG-CUC-2024_OKIN_Final.pdf",
+     "published": "2026-01-15",
+     "quote": "Niên giám thống kê 2024, mục Chăn nuôi: Sản lượng sữa tươi (triệu lít): 1049,3 (2020) 1067,0 (2021) 1124,3 (2022) 1185,3 (2023) 1239,7 (sơ bộ 2024)"
+    },
+    {
+     "period": "2021",
+     "value": 1067.0,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/01/NG-TONG-CUC-2024_OKIN_Final.pdf",
+     "published": "2026-01-15",
+     "quote": "Niên giám thống kê 2024, mục Chăn nuôi: Sản lượng sữa tươi (triệu lít): 1049,3 (2020) 1067,0 (2021) 1124,3 (2022) 1185,3 (2023) 1239,7 (sơ bộ 2024)"
+    },
+    {
+     "period": "2022",
+     "value": 1124.3,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/01/NG-TONG-CUC-2024_OKIN_Final.pdf",
+     "published": "2026-01-15",
+     "quote": "Niên giám thống kê 2024, mục Chăn nuôi: Sản lượng sữa tươi (triệu lít): 1049,3 (2020) 1067,0 (2021) 1124,3 (2022) 1185,3 (2023) 1239,7 (sơ bộ 2024)"
+    },
+    {
+     "period": "2023",
+     "value": 1185.3,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/01/NG-TONG-CUC-2024_OKIN_Final.pdf",
+     "published": "2026-01-15",
+     "quote": "Niên giám thống kê 2024, mục Chăn nuôi: Sản lượng sữa tươi (triệu lít): 1049,3 (2020) 1067,0 (2021) 1124,3 (2022) 1185,3 (2023) 1239,7 (sơ bộ 2024)"
+    },
+    {
+     "period": "2024",
+     "value": 1239.7,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/01/NG-TONG-CUC-2024_OKIN_Final.pdf",
+     "published": "2026-01-15",
+     "quote": "Niên giám thống kê 2024, mục Chăn nuôi: Sản lượng sữa tươi (triệu lít): 1049,3 (2020) 1067,0 (2021) 1124,3 (2022) 1185,3 (2023) 1239,7 (sơ bộ 2024)"
+    },
+    {
+     "period": "2025",
+     "value": 1302.9,
+     "source_url": "https://www.nso.gov.vn/bai-top/2026/01/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
+     "published": "2026-01-05",
+     "quote": "sữa tươi đạt 1,3 triệu tấn, tăng 5,5% (Biểu 12.2025: năm 2025 1.302,88 nghìn tấn)",
+     "note": "số ước tính kỳ công bố, niên giám có thể điều chỉnh"
+    }
+   ]
+  },
+  {
+   "key": "milk_q",
+   "title": "Sản lượng sữa bò tươi theo quý",
+   "unit": "nghìn tấn, từng quý",
+   "scope": "Việt Nam, sản lượng sữa bò tươi từng quý, Cục Thống kê (báo cáo kinh tế xã hội quý và Biểu số liệu kèm theo); số sơ bộ, kỳ sau có thể điều chỉnh",
+   "note": "số sơ bộ của Cục Thống kê, kỳ sau có thể điều chỉnh; tổng 4 quý không bằng số niên giám",
+   "source_name": "Cục Thống kê (NSO), báo cáo kinh tế xã hội quý và Biểu số liệu kèm theo",
+   "source_url": "https://www.nso.gov.vn/bai-top/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2019-Q3",
+     "value": 260.4,
+     "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2019/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2019/",
+     "published": "2019-09-28",
+     "quote": "quý III đạt 260,4 nghìn tấn, tăng 11,6%"
+    },
+    {
+     "period": "2019-Q4",
+     "value": 260.9,
+     "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2019/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2019/",
+     "published": "2019-12-27",
+     "quote": "quý IV đạt 260,9 nghìn tấn, tăng 12,1%"
+    },
+    {
+     "period": "2020-Q1",
+     "value": 257.1,
+     "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2020/03/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-i-nam-2020/",
+     "published": "2020-03-27",
+     "quote": "sản lượng sữa bò tươi đạt 257,1 nghìn tấn, tăng 5%"
+    },
+    {
+     "period": "2020-Q2",
+     "value": 262.1,
+     "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2020/06/bao-cao-tinh-hinh-kinh-te-xa-hoi-6-thang-dau-nam-2020/",
+     "published": "2020-06-29",
+     "quote": "quý II đạt 262,1 nghìn tấn, tăng 10%"
+    },
+    {
+     "period": "2020-Q3",
+     "value": 277.1,
+     "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2020/09/tinh-hinh-kinh-te-xa-hoi-thang-9-va-9-thang-nam-2020/",
+     "published": "2020-09-29",
+     "quote": "quý III đạt 277,1 nghìn tấn, tăng 13,6%"
+    },
+    {
+     "period": "2020-Q4",
+     "value": 287.1,
+     "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2020/12/baocao-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2020/",
+     "published": "2020-12-27",
+     "quote": "quý IV đạt 287,1 nghìn tấn, tăng 10,9%"
+    },
+    {
+     "period": "2021-Q1",
+     "value": 270.1,
+     "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2021/03/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-i-nam-2021/",
+     "published": "2021-03-29",
+     "quote": "sản lượng sữa bò tươi đạt 270,1 nghìn tấn, tăng 5,1%"
+    },
+    {
+     "period": "2021-Q2",
+     "value": 285.5,
+     "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2021/06/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-ii-va-6-thang-dau-nam-2021/",
+     "published": "2021-06-29",
+     "quote": "quý II đạt 285,5 nghìn tấn, tăng 12,8%"
+    },
+    {
+     "period": "2021-Q3",
+     "value": 295.5,
+     "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2021/09/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2021/",
+     "published": "2021-09-29",
+     "quote": "quý III đạt 295,5 nghìn tấn, tăng 10,5%"
+    },
+    {
+     "period": "2021-Q4",
+     "value": 314.2,
+     "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2021/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2021/",
+     "published": "2021-12-29",
+     "quote": "quý IV đạt 314,2 nghìn tấn, tăng 13,3%"
+    },
+    {
+     "period": "2022-Q1",
+     "value": 298.0,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2023/03/02-Bieu-T3.2023-3.xlsx",
+     "published": "2023-03-29",
+     "quote": "Biểu T3.2023, Sữa (nghìn tấn): thực hiện quý I/2022 298 (báo cáo quý I/2022 ước 304,4, đã điều chỉnh)"
+    },
+    {
+     "period": "2022-Q2",
+     "value": 313.3,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2022/09/03-Bieu-9.2022.xlsx",
+     "published": "2022-09-29",
+     "quote": "Biểu 9.2022, Sữa (nghìn tấn): quý II/2022 313,33"
+    },
+    {
+     "period": "2022-Q3",
+     "value": 314.4,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2022/09/03-Bieu-9.2022.xlsx",
+     "published": "2022-09-29",
+     "quote": "Biểu 9.2022, Sữa (nghìn tấn): quý III/2022 314,38"
+    },
+    {
+     "period": "2022-Q4",
+     "value": 345.4,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2022/12/03-Bieu-2022.xlsx",
+     "published": "2022-12-29",
+     "quote": "Biểu 12.2022, Sữa (nghìn tấn): ước quý IV/2022 345,38 (năm 2022 sau đó bị niên giám hạ mạnh, quý IV có thể đã điều chỉnh)"
+    },
+    {
+     "period": "2023-Q1",
+     "value": 323.5,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2023/03/02-Bieu-T3.2023-3.xlsx",
+     "published": "2023-03-29",
+     "quote": "Biểu T3.2023, Sữa (nghìn tấn): ước quý I/2023 323,5"
+    },
+    {
+     "period": "2023-Q2",
+     "value": 295.3,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2023/09/02-Bieu-so-lieu-9-thang-2023-2.xlsx",
+     "published": "2023-09-29",
+     "quote": "Biểu 9T.2023, Sữa (nghìn tấn): quý II/2023 295,28"
+    },
+    {
+     "period": "2023-Q3",
+     "value": 282.3,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2023/09/02-Bieu-so-lieu-9-thang-2023-2.xlsx",
+     "published": "2023-09-29",
+     "quote": "Biểu 9T.2023, Sữa (nghìn tấn): quý III/2023 282,28"
+    },
+    {
+     "period": "2023-Q4",
+     "value": 273.3,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2023/12/02.Bieu-T12.2023.xlsx",
+     "published": "2023-12-29",
+     "quote": "Biểu T12.2023, Sữa (nghìn tấn): ước quý IV/2023 273,28"
+    },
+    {
+     "period": "2024-Q1",
+     "value": 332.4,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2024/06/02.Bieu-T6.2024.xlsx",
+     "published": "2024-06-29",
+     "quote": "Biểu T6.2024, Sữa: quý I/2024 332,38"
+    },
+    {
+     "period": "2024-Q2",
+     "value": 311.3,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2024/06/02.Bieu-T6.2024.xlsx",
+     "published": "2024-06-29",
+     "quote": "Biểu T6.2024, Sữa: quý II/2024 311,28"
+    },
+    {
+     "period": "2024-Q3",
+     "value": 298.6,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2024/10/2.Bieu-T9.2024-4.xlsx",
+     "published": "2024-10-06",
+     "quote": "Biểu T9.2024, Sữa (nghìn tấn): quý III/2024 298,65"
+    },
+    {
+     "period": "2024-Q4",
+     "value": 292.9,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2025/01/02.Bieu-T12.2024.xlsx",
+     "published": "2025-01-06",
+     "quote": "Biểu T12.2024, Sữa (nghìn tấn): ước quý IV/2024 292,95"
+    },
+    {
+     "period": "2025-Q1",
+     "value": 346.7,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/04/02.-Bieu-T3.2026-2.xlsx",
+     "published": "2026-04-08",
+     "quote": "Biểu T3.2026, Sữa (nghìn tấn): thực hiện quý I/2025 346,7 (báo cáo quý I/2025 ước 350,9, đã điều chỉnh)"
+    },
+    {
+     "period": "2025-Q2",
+     "value": 329.8,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2025/10/02.-Bieu-T9.2025-final.xlsx",
+     "published": "2025-10-06",
+     "quote": "Biểu T9.2025, Sữa (nghìn tấn): quý II/2025 329,85"
+    },
+    {
+     "period": "2025-Q3",
+     "value": 312.7,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/01/02.-Bieu-12.2025-4.xlsx",
+     "published": "2026-01-06",
+     "quote": "Biểu 12.2025, Sữa (nghìn tấn): sơ bộ quý III/2025 312,68 (Biểu T9.2025 ước 316,55)"
+    },
+    {
+     "period": "2025-Q4",
+     "value": 307.0,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/01/02.-Bieu-12.2025-4.xlsx",
+     "published": "2026-01-06",
+     "quote": "Biểu 12.2025, Sữa (nghìn tấn): ước quý IV/2025 306,96"
+    },
+    {
+     "period": "2026-Q1",
+     "value": 359.7,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/04/02.-Bieu-T3.2026-2.xlsx",
+     "published": "2026-04-08",
+     "quote": "Biểu T3.2026, Sữa (nghìn tấn): ước quý I/2026 359,71"
+    },
+    {
+     "period": "2026-Q2",
+     "value": 340.4,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/10/02.-Bieu-thang-9.2026.xlsx",
+     "published": "2026-10-03",
+     "quote": "Biểu tháng 9.2026, Sữa (nghìn tấn): sơ bộ quý II/2026 340,42"
+    },
+    {
+     "period": "2026-Q3",
+     "value": 326.0,
+     "source_url": "https://www.nso.gov.vn/wp-content/uploads/2026/10/02.-Bieu-thang-9.2026.xlsx",
+     "published": "2026-10-03",
+     "quote": "Biểu tháng 9.2026, Sữa (nghìn tấn): ước quý III/2026 325,99"
+    }
+   ]
+  }
+ ]
+}

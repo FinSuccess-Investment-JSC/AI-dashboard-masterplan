@@ -1,0 +1,176 @@
+{
+ "note": "Đàn bò theo doanh nghiệp, con, cuối năm hoặc thời điểm bài công bố trong năm đó. Trang trại tập trung không gồm nông hộ liên kết. Số trong năm 2025 của TH (73.000, VCCI) nằm ở data/dairy/supply/farms.json. Nguồn báo chí dẫn doanh nghiệp, mỗi điểm một bài; số tròn là số doanh nghiệp công bố.",
+ "series": [
+  {
+   "key": "th_farm",
+   "title": "TH true MILK (trang trại)",
+   "unit": "con",
+   "scope": "Đàn bò sữa chăn nuôi tập trung của TH true MILK tại Nghệ An, số doanh nghiệp công bố qua báo chí",
+   "source_name": "Báo chí dẫn TH true MILK (VnExpress, VTC News, Nông nghiệp và Môi trường, Thương hiệu và Công luận)",
+   "source_url": "https://vnexpress.net/projects/mo-hinh-trang-trai-cong-nghe-cao-ty-do-cua-th-group-3760083/index.html",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2018",
+     "value": 45000,
+     "source_url": "https://vnexpress.net/projects/mo-hinh-trang-trai-cong-nghe-cao-ty-do-cua-th-group-3760083/index.html",
+     "quote": "Trong điều kiện TH True Milk nuôi số lượng 45.000 con bò",
+     "published": "2018-06-20"
+    },
+    {
+     "period": "2022",
+     "value": 70000,
+     "source_url": "https://thuonghieucongluan.com.vn/khat-vong-cua-thuong-hieu-lam-thay-doi-ban-chat-nganh-sua-viet-a228028.html",
+     "quote": "Tính đến tháng 12/2022, dự án đã sở hữu đàn bò quy mô gần 70.000 con",
+     "published": "2024-07-12",
+     "qualifier": "gần"
+    },
+    {
+     "period": "2023",
+     "value": 70000,
+     "source_url": "https://vtcnews.vn/th-true-milk-nhan-giai-thuong-trang-trai-chan-nuoi-bo-sua-tot-nhat-viet-nam-ar826546.html",
+     "quote": "đã vận hành 9 trang trại với gần 70.000 con bò sữa",
+     "published": "2023-10-12",
+     "qualifier": "gần"
+    },
+    {
+     "period": "2024",
+     "value": 70000,
+     "source_url": "https://nongnghiepmoitruong.vn/chan-nuoi-nghe-an-vuon-tam-the-gioi-tu-dau-tau-tap-doan-th-d403985.html",
+     "quote": "TH hiện có tổng đàn bò sữa tiệm cận 70.000 con",
+     "published": "2024-10-17",
+     "qualifier": "tiệm cận"
+    }
+   ]
+  },
+  {
+   "key": "nutifood_farm",
+   "title": "Nutifood (trang trại NutiMilk Gia Lai)",
+   "unit": "con",
+   "scope": "Đàn bò tại trang trại NutiMilk Gia Lai của Nutifood, số công bố qua báo chí",
+   "source_name": "Báo chí dẫn Nutifood (SGGP, Báo Đầu tư, Pháp luật Việt Nam)",
+   "source_url": "https://www.sggp.org.vn/nutifood-ra-mat-trang-trai-bo-sua-nutimilk-post566159.html",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 7000,
+     "source_url": "https://www.sggp.org.vn/nutifood-ra-mat-trang-trai-bo-sua-nutimilk-post566159.html",
+     "quote": "trang trại bò sữa NutiMilk là ngôi nhà xanh của hơn 7.000 con bò sữa và bê con",
+     "published": "2020-08-24",
+     "qualifier": "hơn; gồm bê"
+    },
+    {
+     "period": "2024",
+     "value": 11000,
+     "source_url": "https://baodautu.vn/nutifood-rot-them-761-ty-dong-vao-nha-may-che-bien-sua-tai-gia-lai-d372200.html",
+     "quote": "quy mô khoảng 11.000 con bò (thời điểm tháng 10/2024)",
+     "published": "2025-08-27",
+     "qualifier": "khoảng"
+    },
+    {
+     "period": "2025",
+     "value": 12000,
+     "source_url": "https://doanhnhan.baophapluat.vn/nutifood-tang-dau-tu-them-6000-ty-dong-mo-rong-trang-trai-va-nha-may-tai-gia-lai-86072.html",
+     "quote": "mở rộng quy mô Trang trại Bò sữa NutiMilk Gia Lai từ 12.000 con lên 30.000 con",
+     "published": "2025-08-29"
+    }
+   ]
+  },
+  {
+   "key": "mcm_total",
+   "title": "Mộc Châu Milk (trang trại và nông hộ liên kết)",
+   "unit": "con",
+   "scope": "Tổng đàn bò Mộc Châu Milk quản lý: 2 trang trại tập trung và hộ liên kết; theo báo cáo thường niên Vinamilk và Mộc Châu Milk",
+   "source_name": "Báo cáo thường niên Vinamilk 2020, 2021; Mộc Châu Milk 2024, 2025",
+   "source_url": "https://static2.vietstock.vn/vietstock/2026/4/6/20260406___mcm___bao_cao_thuong_nien_2025_signed.pdf",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 26000,
+     "source_url": "https://static2.vietstock.vn/vietstock/2021/5/19/20210519_20210518 - VNM - Bao cao thuong nien 2020.pdf",
+     "quote": "hơn 2.000 con tại trang trại và 24.000 con thông qua việc liên kết chặt chẽ với hơn 600 hộ nông dân",
+     "published": "2021-05-19",
+     "qualifier": "cộng hai số"
+    },
+    {
+     "period": "2021",
+     "value": 27000,
+     "source_url": "https://static2.vietstock.vn/vietstock/2022/3/18/20220318_20220318___vnm___bao_cao_thuong_nien_2021.pdf",
+     "quote": "hơn 2.000 con tại trang trại và 25.000 con thông qua việc liên kết chặt chẽ với khoảng 600 hộ nông dân",
+     "published": "2022-03-18",
+     "qualifier": "cộng hai số"
+    },
+    {
+     "period": "2024",
+     "value": 27651,
+     "source_url": "https://static2.vietstock.vn/vietstock/2025/4/14/20250414_mcm_250414_annual_report_2024.pdf",
+     "quote": "Total cows 27,651 COWS (as of December 31, 2024)",
+     "published": "2025-04-14"
+    },
+    {
+     "period": "2025",
+     "value": 26077,
+     "source_url": "https://static2.vietstock.vn/vietstock/2026/4/6/20260406___mcm___bao_cao_thuong_nien_2025_signed.pdf",
+     "quote": "ĐÀN BÒ 26.077 con (tại ngày 31/12/2025)",
+     "published": "2026-04-06"
+    }
+   ]
+  },
+  {
+   "key": "vnm_total",
+   "title": "Vinamilk (trang trại và nông hộ liên kết, gồm Mộc Châu Milk)",
+   "unit": "con",
+   "scope": "Tổng đàn bò Vinamilk quản lý và khai thác: trang trại Vinamilk, Mộc Châu Milk và hộ nông dân ký hợp đồng bán sữa; theo báo cáo thường niên Vinamilk từng năm",
+   "source_name": "Vinamilk, báo cáo thường niên 2020–2025",
+   "source_url": "https://www.vinamilk.com.vn/investor/reports/annual",
+   "last_verified": "2026-12-22",
+   "observations": [
+    {
+     "period": "2020",
+     "value": 132000,
+     "source_url": "https://static2.vietstock.vn/vietstock/2021/5/19/20210519_20210518 - VNM - Bao cao thuong nien 2020.pdf",
+     "quote": "132.000 TỔNG ĐÀN BÒ KHAI THÁC (*) Gồm đàn bò tại trang trại của Vinamilk và các hộ nông dân ký hợp đồng thu mua sữa tươi nguyên liệu",
+     "published": "2021-05-19"
+    },
+    {
+     "period": "2021",
+     "value": 160000,
+     "source_url": "https://static2.vietstock.vn/vietstock/2022/3/18/20220318_20220318___vnm___bao_cao_thuong_nien_2021.pdf",
+     "quote": "toàn tập đoàn đang quản lý, khai thác đàn bò hơn 160.000 con cùng 14 trang trại bò sữa",
+     "published": "2022-03-18",
+     "qualifier": "hơn"
+    },
+    {
+     "period": "2022",
+     "value": 146000,
+     "source_url": "https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2022/download-file/vinamilk_annual_report_2022.pdf",
+     "quote": "More than 146,000 Total cows under management",
+     "qualifier": "hơn"
+    },
+    {
+     "period": "2023",
+     "value": 140000,
+     "source_url": "https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2023/_astro/VINAMILK-ANNUAL-REPORT-2023.CA8i9BsJ.pdf",
+     "quote": "a total herd of approximately 140,000 dairy cows. In which, 38,000 cow heads are managed across Vinamilk farm system, and a herd of over 101,500 cows as a result of collaboration",
+     "qualifier": "khoảng"
+    },
+    {
+     "period": "2024",
+     "value": 130000,
+     "source_url": "https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2024/doc/en/vinamilk-ar-eng-full-layout-interactive.pdf",
+     "quote": "the dairy herd under management to reach 130,000 cows, supplying 402,000 tons of milk for production"
+    },
+    {
+     "period": "2025",
+     "value": 130000,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VNM_Baocaothuongnien_2025.pdf",
+     "quote": "Với đàn bò sữa trên 130.000 con trong đó 39.500 con bò sữa đang được nuôi tại 15 Trang trại",
+     "published": "2026-03-19",
+     "qualifier": "trên"
+    }
+   ]
+  }
+ ]
+}
