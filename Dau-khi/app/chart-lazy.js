@@ -6,6 +6,18 @@
    Chart ở tab ẩn (display:none) không giao với màn hình nên chờ tới khi tab được mở và cuộn tới.
    Dữ liệu và options không đổi; code trang gọi chart.update() lúc chart còn chờ thì được gộp vào lần dựng đầu.
    Tắt: thêm ?lazy=0 vào địa chỉ trang (để so sánh). */
+// Định dạng số (22/12/2026): toLocaleString kèm tùy chọn tạo bộ định dạng mới mỗi lần gọi (~0,4 giây lúc mở trang Dầu khí).
+// Giữ lại bộ định dạng theo (ngôn ngữ, tùy chọn); kết quả y như cũ.
+(() => {
+  const own = Number.prototype.toLocaleString, memo = new Map();
+  Number.prototype.toLocaleString = function (loc, opt) {
+    if (loc === undefined && opt === undefined) return own.call(this);
+    let k; try { k = String(loc) + '|' + JSON.stringify(opt || {}); } catch (_) { return own.call(this, loc, opt); }
+    let f = memo.get(k);
+    if (!f) { try { f = new Intl.NumberFormat(loc, opt); } catch (_) { return own.call(this, loc, opt); } if (memo.size < 500) memo.set(k, f); }
+    return f.format(this);
+  };
+})();
 (() => {
   'use strict';
   if (!window.Chart || !('IntersectionObserver' in window) || /[?&]lazy=0\b/.test(location.search)) return;

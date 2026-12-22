@@ -71,8 +71,11 @@ function controls(card, groups, onChange) {
 function draw(card, cfg) {
   if (!window.Chart) return; const cv = card.querySelector('canvas'); window.Chart.getChart(cv)?.destroy(); new window.Chart(cv, cfg);
 }
+// Bảng "Xem bảng dữ liệu" nằm trong <details> đang đóng: chỉ dựng khi mở ra (22/12/2026, mở trang tốn ~0,2 giây cho bảng không ai xem)
 function fillTable(card, labels, ds, maxRows = 240) {
-  const t = card.querySelector('table'); if (!t) return; const n = labels.length, from = Math.max(0, n - maxRows);
+  const t = card.querySelector('table'); if (!t) return; const dt = t.closest('details');
+  if (dt && !dt.open) { t._fill = () => fillTable(card, labels, ds, maxRows); if (!dt._lazy) { dt._lazy = 1; dt.addEventListener('toggle', () => { if (dt.open && t._fill) { const f = t._fill; t._fill = null; f(); } }); } return; }
+  t._fill = null; const n = labels.length, from = Math.max(0, n - maxRows);
   const cols = ds.filter(d => d.table !== false);
   t.innerHTML = `<thead><tr><th>Kỳ</th>${cols.map(d => `<th>${esc(d.label)}</th>`).join('')}</tr></thead><tbody>${labels.slice(from).map((l, i) => `<tr><td>${esc(l)}</td>${cols.map(d => `<td>${nf(d.data[i + from], d.dig ?? 1)}</td>`).join('')}</tr>`).join('')}</tbody>`
     + (from ? `<caption>Hiển thị ${maxRows} kỳ gần nhất; chart có đủ ${n} kỳ.</caption>` : '');

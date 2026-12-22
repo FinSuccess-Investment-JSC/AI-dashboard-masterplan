@@ -56,7 +56,6 @@
     "app/sector-cycle.js",
     "app/sector-journal.js",
     "app/sector-overview.js",
-    "app/sector-runtime.js",
     "app/sector-smart.js",
     "app/sector-ticker.js",
     "app/site-navigation.js",
@@ -83,7 +82,8 @@
     "app/geo-s3.js",
     "app/geo-s4.js",
     "app/geo-s6.js",
-    "app/research-sources.js"
+    "app/research-sources.js",
+    "app/sector-runtime.js"
    ]
   },
   "Dau-khi/embed-mt4.html": {

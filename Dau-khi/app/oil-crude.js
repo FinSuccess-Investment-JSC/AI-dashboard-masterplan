@@ -78,8 +78,11 @@ function register(card, paint) {
   if (io) io.observe(card); else { card._oc.shown = true; card._oc.paint(); }
   return () => { if (card._oc.shown) card._oc.paint(); };
 }
+// Bảng trong <details> đang đóng: chỉ dựng khi mở ra (22/12/2026)
 function fillTable(card, labels, ds, maxRows = 160) {
-  const t = card.querySelector('table'); if (!t) return; const n = labels.length, from = Math.max(0, n - maxRows), cols = ds.filter(d => d.table !== false);
+  const t = card.querySelector('table'); if (!t) return; const dt = t.closest('details');
+  if (dt && !dt.open) { t._fill = () => fillTable(card, labels, ds, maxRows); if (!dt._lazy) { dt._lazy = 1; dt.addEventListener('toggle', () => { if (dt.open && t._fill) { const f = t._fill; t._fill = null; f(); } }); } return; }
+  t._fill = null; const n = labels.length, from = Math.max(0, n - maxRows), cols = ds.filter(d => d.table !== false);
   t.innerHTML = `<thead><tr><th>Kỳ</th>${cols.map(d => `<th>${esc(d.label)}</th>`).join('')}</tr></thead><tbody>${labels.slice(from).map((l, i) => `<tr><td>${esc(l)}</td>${cols.map(d => `<td>${nf(d.data[i + from], d.dig ?? 2)}</td>`).join('')}</tr>`).join('')}</tbody>`
     + (from ? `<caption>Hiển thị ${maxRows} kỳ gần nhất; chart có đủ ${n} kỳ.</caption>` : '');
 }
