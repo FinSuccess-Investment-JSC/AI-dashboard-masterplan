@@ -366,6 +366,26 @@ def eu_apparel():
     return out
 
 
+def jp_kr_apparel():
+    """22/12/2026: Nhật Bản, Hàn Quốc nhập khẩu may mặc (HS 61 + 62) theo nước xuất xứ, UN Comtrade (scripts/fetch_comtrade_apparel.py).
+    jp_app_<nước>, kr_app_<nước>: triệu USD. Chỉ cộng tháng có đủ cả HS 61 và 62. Hàn Quốc nộp số tháng chậm khoảng một năm."""
+    f = ROOT / 'data/raw/public/comtrade-apparel.json'
+    if not f.exists():
+        return {}
+    d = json.loads(f.read_text(encoding='utf-8'))
+    out = {}
+    for rc, rname in d['reporters'].items():
+        h = d['series'].get(rc, {})
+        for pc, pname in d['partners'].items():
+            a, b = h.get('61', {}).get('usd', {}).get(pc, {}), h.get('62', {}).get('usd', {}).get(pc, {})
+            recs = [{'date': m + '-01', 'value': round((a[m] + b[m]) / 1e6, 4)} for m in sorted(a) if m in b]
+            if recs:
+                what = f'Nhập khẩu may mặc của {rname}' if pc == 'ext' else f'{rname} nhập khẩu may mặc từ {pname}'
+                out[f'{rc}_app_{pc}'] = {'name': f'{what} (HS 61 + 62)', 'unit': 'triệu USD', 'time_type': 'monthly',
+                                        'source': f'UN Comtrade ({rname} báo cáo, nhập khẩu HS 61 và 62 theo nước xuất xứ)', 'url': d['url'], 'records': recs}
+    return out
+
+
 def us_apparel_is():
     """Textile (05/11/2026): US clothing-store inventories/sales ratio (Census via FRED MRTSIR448USS, SA, monthly) for the
     lead-lag overlay against VN textile exports to the US. Network failure leaves the series out (page shows the old static table)."""
@@ -632,6 +652,7 @@ def main():
             ms.update(us_apparel())
             ms.update(us_apparel_is())
             ms.update(eu_apparel())
+            ms.update(jp_kr_apparel())
         sh = {**shfe_series(sector), **market_series(sector), **sxd_series(sector), **farm_series(sector)}
         if sector == 'steel':
             sh.update(cny_usd())
