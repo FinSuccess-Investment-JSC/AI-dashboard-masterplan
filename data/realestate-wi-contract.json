@@ -74,6 +74,17 @@
    "cadence": "daily"
   },
   {
+   "block": "housing_pipeline",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "74973,74975,75032,74977,75017,77215,75930",
+    "limit": 80
+   },
+   "cadence": "daily",
+   "note": "Bộ Xây dựng qua Wi: bốn khâu dự án nhà ở thương mại (cấp phép, đang triển khai, đủ điều kiện bán, hoàn thành) và tổng giao dịch thành công theo quý, từ Q3/2019. 75930 (tín dụng dịch vụ khác) chỉ gọi kèm, không dùng."
+  },
+  {
    "block": "fdi_sector",
    "tool": "wi_data_macro",
    "input": {
@@ -325,6 +336,36 @@
    "FDI đăng ký vào thông tin và truyền thông, lũy kế từ đầu năm",
    "triệu USD",
    "ytd"
+  ],
+  "74973": [
+   "housing_licensed",
+   "Nhà ở thương mại được cấp phép, số căn",
+   "căn",
+   "quarterly"
+  ],
+  "74975": [
+   "housing_underway",
+   "Nhà ở thương mại đang triển khai, số căn",
+   "căn",
+   "quarterly"
+  ],
+  "75032": [
+   "housing_eligible",
+   "Nhà ở thương mại đủ điều kiện bán nhà ở hình thành trong tương lai, số căn",
+   "căn",
+   "quarterly"
+  ],
+  "74977": [
+   "housing_completed",
+   "Nhà ở thương mại hoàn thành, số căn",
+   "căn",
+   "quarterly"
+  ],
+  "75017": [
+   "re_transactions_q",
+   "Tổng giao dịch bất động sản thành công theo quý",
+   "giao dịch",
+   "quarterly"
   ]
  },
  "sectors": {

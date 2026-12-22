@@ -235,7 +235,7 @@ def main(argv=None):
     put('cbond_issuance', build_issuance(resp('cbond_issuance')) if resp('cbond_issuance') else None, ['cbond_issuance'])
     mats = [resp(b) for b in ('cbond_maturity_2026', 'cbond_maturity_2027') if resp(b)]
     put('cbond_maturity', build_maturity(mats) if mats else None, [b for b in ('cbond_maturity_2026', 'cbond_maturity_2027') if resp(b)])
-    macro_blocks = ('refi_hist_2016', 'refi_hist_2019', 'refi_hist_2021', 'refi_recent', 'fdi_sector', 'macro_core', 'macro_kcn')
+    macro_blocks = ('refi_hist_2016', 'refi_hist_2019', 'refi_hist_2021', 'refi_recent', 'fdi_sector', 'macro_core', 'macro_kcn', 'housing_pipeline')
     macro_resps = [resp(b) for b in macro_blocks if resp(b)]
     put('macro', build_macro(macro_resps, contract['indicators']) if macro_resps else None, [b for b in macro_blocks if resp(b)])
     put('commodity', build_macro([resp('commodity')], contract['indicators']) if resp('commodity') else None, ['commodity'])
