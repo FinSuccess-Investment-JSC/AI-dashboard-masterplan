@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Nhật Bản và Hàn Quốc nhập khẩu may mặc (HS 61 + 62) theo nước xuất xứ, theo tháng (Dệt may › Bức tranh xuất khẩu, 22/12/2026).
+"""Mỹ, Nhật Bản và Hàn Quốc nhập khẩu may mặc (HS 61 + 62) theo nước xuất xứ, theo tháng (Dệt may › Bức tranh xuất khẩu, 22/12/2026).
 
 Nguồn: UN Comtrade, API preview công khai (không cần khóa; mỗi lần gọi chỉ một kỳ, tối đa 500 dòng; nghỉ >= 6 giây giữa các lần).
-Người nhập: Nhật Bản (392), Hàn Quốc (410); đối tác: thế giới (0) và Việt Nam, Trung Quốc, Bangladesh; nhóm HS 61 (dệt kim)
+Người nhập: Hoa Kỳ (842), Nhật Bản (392), Hàn Quốc (410); đối tác: thế giới (0) và Việt Nam, Trung Quốc, Bangladesh, Ấn Độ,
+Indonesia, Campuchia, Mexico (thị phần các nước xuất khẩu tại từng thị trường; EU lấy từ Eurostat); nhóm HS 61 (dệt kim)
 và HS 62 (không dệt kim); chiều nhập (flow M); trị giá USD (CIF theo quy ước Comtrade) và khối lượng tịnh kg.
 
 Lưu số gốc của Comtrade (không quy đổi, không nội suy). Kỳ chưa có trên Comtrade thì không có khóa: Hàn Quốc nộp số tháng
@@ -11,6 +12,7 @@ chậm (12/2026 mới có đến 12/2025), Nhật Bản chậm khoảng 2 tháng
     python3 scripts/fetch_comtrade_apparel.py [--since 2018-01] [--max-calls 40]   # ghi data/raw/public/comtrade-apparel.json
 
 Chạy lại an toàn: kỳ đã có trong file thì bỏ qua, trừ 3 kỳ mới nhất của mỗi nước (nước báo cáo có thể sửa số).
+Đổi danh sách đối tác thì mọi kỳ được tải lại (file ghi danh sách đối tác đã dùng).
 --max-calls giới hạn số lần gọi mỗi lượt (CI); lấp lịch sử lần đầu chạy tay với --max-calls 0 (không giới hạn).
 """
 import argparse
@@ -29,8 +31,9 @@ BASE = 'https://comtradeapi.un.org/public/v1'
 PAGE = 'https://comtradeplus.un.org/'
 UA = {'User-Agent': 'FinSuccess-sector-dashboard/1.0 (public data research script)'}
 SLEEP = 6  # preview trả 429 khi gọi dày hơn
-REPORTERS = {'392': ('jp', 'Nhật Bản'), '410': ('kr', 'Hàn Quốc')}
-PARTNERS = {'0': ('ext', 'Thế giới (tổng nhập khẩu)'), '704': ('vn', 'Việt Nam'), '156': ('cn', 'Trung Quốc'), '50': ('bd', 'Bangladesh')}
+REPORTERS = {'842': ('us', 'Hoa Kỳ'), '392': ('jp', 'Nhật Bản'), '410': ('kr', 'Hàn Quốc')}
+PARTNERS = {'0': ('ext', 'Thế giới (tổng nhập khẩu)'), '704': ('vn', 'Việt Nam'), '156': ('cn', 'Trung Quốc'), '50': ('bd', 'Bangladesh'),
+            '699': ('in', 'Ấn Độ'), '360': ('id', 'Indonesia'), '116': ('kh', 'Campuchia'), '484': ('mx', 'Mexico')}
 PRODUCTS = {'61': 'HS 61 · quần áo dệt kim', '62': 'HS 62 · quần áo không dệt kim'}
 RECHECK = 3  # kỳ mới nhất của mỗi nước luôn tải lại
 
@@ -101,6 +104,8 @@ def main():
     a = ap.parse_args()
     old = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {}
     series = old.get('series') or {}
+    if set((old.get('partners') or {}).keys()) != {v[0] for v in PARTNERS.values()}:
+        series = {}  # đối tác đổi: tải lại từ đầu để mọi kỳ có đủ nước
     try:
         avail = available(a.since)
     except Exception as e:  # noqa: BLE001
