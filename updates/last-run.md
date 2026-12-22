@@ -1,21 +1,20 @@
-# Lịch cập nhật — 21/12/2026 15:51
+# Lịch cập nhật — 22/12/2026 07:43
 
-- 🆕 nso.rss: 1 mục mới — Một số nét chính tình hình kinh tế – xã hội tháng 11 và 11 tháng năm 2026 — https://www.nso.gov.vn/bai-top/2026/12/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-thang-11-va-11-thang-nam-2026/
 - ⚠️ watcher pvn.news: HTTP 200
 - ⚠️ watcher fr.vn-seafood: không thấy mục nào trên trang
-- 🆕 news.public-investment: 6 mục mới — Vì sao giải ngân vốn đầu tư công ở Huế thấp hơn bình quân cả nước? - Báo Tiền Phong — https://news.google.com/rss/articles/CBMipAFBVV95cUxNSHRnYXRZeHVraDFjclhObmRnX1ZzN0lpcFVBV3UzbE1jODdybzRMR09pQy05c242NDJKalBHZ1VzeV9DVFVPQnRobkVkZG9oQ204UmhMb0JjMDJsZ2NPQkNQazBsUG1hX2lWV2l6VFQwYjRNVjNZdjRhYnJhQndPdXBUcDNHeEViekNMaWZlRkNSVGpoRU10M0RBR0JSRS0yaE1RVQ?oc=5; Quảng Ngãi đang nằm vị trí 31/34 giải ngân đầu tư công, Chủ tịch UBND tỉnh yêu cầu tăng tốc - Báo Dân Việt — https://news.google.com/rss/articles/CBMiyAFBVV95cUxQY09BQTQwQTVkb081N05SdS1oM3ptUFFlVEpWcWowQ25Bck82Y0dtQUVXbzFiQTlkaWFSV2Y5YkVHRDVuLWFlU1U0b3FJb0FOQVFlYkd2ZVNnMjZTbnFVZ2F5TkpsUE9SZW41T3ZIcHF3aEk1aU0wRUZVRWZaUFhJVmpvY3l6d0JQbUllZW81cnhUTmZkblRJSXhMVVRFbk1na19mSjZyV0VQanM0T3l4c0FHZlZtOHB3elBzaHlwUlJraEhMbUdVaQ?oc=5; Vốn tạm ứng đầu tư công phải được chuyển hóa thành khối lượng thực hiện - Thời báo Tài chính Việt Nam — https://news.google.com/rss/articles/CBMiwgFBVV95cUxQOTI1WE84em4yM3JHWU5wbTNjeENBcWhYT2QyVFFpa2VwcC15RTBNeXhOWVNqYklqTzhDZEFHSzZmSlR1QUdNVHdHS1JpaDJpNFJVNXZPMnZYWEpZLVh6MXduWlJFZGVJMkc5QkxaNzNZNDNvUFZGQnl0UThoUk5FNnQtbi14UGZCQ0lyaGRfNWY4ckYtNGZjVmt3eGt3eV9SbTE2YkloOUMzSV9WVmhSQTlYSzlMaWE5cTQtcWNhcjUzQQ?oc=5
-- 🆕 news.retail: 1 mục mới — Các hãng đua mở rộng mạng lưới tại Việt Nam: 2 hãng top VAMA đều có từ 80 điểm dịch vụ trở lên, có hãng tăng 13 cơ sở trong năm - CafeF — https://news.google.com/rss/articles/CBMi-AFBVV95cUxQSWMyOUxJNDk0bkxEbDBKeEdvdUNkTDU1STkzSzIwN2FxTDR6SDZmNDFWMW9ETTM5Zkw1NVBabXRKQWthUGZ6cHpCLTRqYTNNS1dwajVVcGZQWngycTN4UTQ3dHhycGk1NXNhTkNpeDBLaTA0cGh5UE52Z1MyRmgxOVhfaXN0YUhoVVdmSWJXd2lvVGxnZlpBN3RNSnhaMW9VWTZaS1k0c01xTDZLU2wwcDdwSVByVnc5NjRLcWtEUk0tVGtEQnhjX255SWlnUWJ6OWE3OGZ2NHlXNHlwckNHVEVlSGt0c0xIYm5yQmZmcS1xa1pYVFN4SQ?oc=5
-- 🆕 news.pharma: 4 mục mới — Long Châu và hành trình giữ chân hơn 22.000 dược sĩ, chuyên viên y tế - Báo Dân trí — https://news.google.com/rss/articles/CBMivAFBVV95cUxQUm9JLS1kNmhFSDQtMUQ2dm9UMW9IbHBCNDcwRXNfWDVOQmFNVjRMODFaVTVmV0RnbW03WWNsa3lCOXpNYTVKRFlWa040d2lyY2NfSm1HS2pxdm5tWGF5UXhjTWNEaEJhSkpyMDJjTWFOa3RZQTJZamNaYTlyS2FLLTR0Rk9GWE9LTGtoNmtkc2hQc1V4OElDSkxQTWxDUjNESUxTR2R2dkVDT1MxR2RfMnkzS3B6b3E4Uks3bg?oc=5; Long Châu được vinh danh Doanh nghiệp xuất sắc Châu Á tại Asia Pacific Enterprise Awards 2026 - Giáo dục Việt Nam — https://news.google.com/rss/articles/CBMiygFBVV95cUxQd3BWbXJRWjlYcXh1clhrVTdOSVhjYXFEZXAxNjRSd3VTWFVKLUYtX1F6dy1GdnhYUWVBaVI2M09KWkhyMEQ4SVN3dmJzbjhBYnhBUUpGb0NvOVdhYTdMNGdWeDZ1OExGeTNnLU16R1hQelRETFVXamxjVF9sdXlGUzM0UHNpdzZVT2plSGI3dGJBN0d6UjRvdWhlNVp4NlF5UkxEbDhoNjEwMUswQm8xcUhYZnNKRnh1UUFabFozUjUzN2h5cUFheS1R?oc=5; Suboi cùng Long Châu gửi lời nhắn đặc biệt đến phụ nữ Lâm Đồng: Đừng quên chăm sóc chính mình - Báo Tuổi Trẻ — https://news.google.com/rss/articles/CBMizwFBVV95cUxPU1EyUjUtajRacjh0Y1hpeFFDb19US2lQc0xyLW9KWHZiX1VMbkFyMU80alpkYVRMbTYtalk4WURxRENlbl81MGtIQTlFdV9nTjN3dmVDVS1abGo4YXR5Z3lCcjBqcm1uZ00tT2diSzZtbm9VVVdGM2VNUWgzYzBUSnkyZ3JoT05qZFBZUmtQSFdUTjAwQUFwNnlOck1VUW5IM3J0WXZTak1rVFVDNXpIY1VSQi1KRVhZTUJJc1FRNEZLbTFUVlRpVkdPdEM1WTA?oc=5
-- Hàng chờ: B 31 mục (lần đầu 0, cũ nhất 2 ngày) · C,D 43 mục (lần đầu 0, cũ nhất 2 ngày)
-- ❌ oil.steo lỗi 0 ngày: opec_capacity, world_balance
-- ❌ oil.portwatch lỗi 0 ngày: hormuz, bab_el_mandeb
-- ❌ bank.eximbank lỗi 0 ngày: bank_eximbank
-- → hàng chờ [B] bank.wi.daily: lịch 21/12 07:00
+- 🆕 news.public-investment: 18 mục mới — Siết trách nhiệm, gỡ vướng mặt bằng để tăng tốc giải ngân vốn đầu tư công - Vietnam+ (VietnamPlus) — https://news.google.com/rss/articles/CBMitgFBVV95cUxNWW5McjZrOWxDX1V5bDlZb0hxbzVfVUE5by1FLTVGdGxTYkRFOXNtRS1Qb1c1UGpiSlRYWEtTUTM1VWY0ZlM2aDlJdmdpOU8tbUFtVHFtbW96QkozbTA4WF9fbV9NdnRMajFuaVB2d0NNREhwNlJGR0JMVUJ3OE5RcXJJeUpHY0VPMkxZbE12X3Q5dnVWQkpWakdFVkJTcnNDQmNPcERkLUU3dzJXcXJFZjd6WnZ1Zw?oc=5; Giải ngân vốn đầu tư công: Quyết tâm về đích đúng hạn - Báo Nhân Dân điện tử — https://news.google.com/rss/articles/CBMikgFBVV95cUxNNTh5UGxwTXlKaEEzWWVVRC1YVzBpNGdTQkpDdks1UnN2TWNxcFRadG1BdnRmZmI1LW9KVGk0cjFRQWMzU1psUVZ6ek4yODNtb0ZMM2c3UWhyM2Z6cjVBT1B4SDVxOWNmUHhSSWMzSkw2ZmhMdVRRMWJFemRkVlY4YkVoOFJGMFZsTENITzJRMXg0dw?oc=5; Tập trung thực hiện, giải ngân các nguồn vốn đầu tư công - Báo Đắk Lắk điện tử — https://news.google.com/rss/articles/CBMiqwFBVV95cUxPT1hMaDd1NVpfY29XdURfRUtDZEx1M2k1TVNON3lHQnN3Y3ZJOGdveUx3VnJOX1pkQWEyd3NwSjZIRmZuQk50NGV0aTJaR3lsdHYzbTQzeThBZDBQYTV5U3A2ZjFfQnNJSG9NQi1rb1pFUllCY2hqa21Bd0dyREswZVI2d0kyaHhrQkpranhWRVlDREd0Z2daOHFwYkcxQTVHb2JwZFBkYjVVY1k?oc=5
+- 🆕 news.retail: 2 mục mới — Thuế tiêu thụ đặc biệt về 0%, giá xăng đồng loạt giảm tới 1.804 đồng mỗi lít - Báo Bắc Ninh — https://news.google.com/rss/articles/CBMiwANBVV95cUxPd2lnV3I0a3hZOTF3T3N4YW5Cd2hDQTUzOE9fLVNjaG9VZjh1aHBzR1Rwd2dPTmw4LW9VMnZ1R21YNkRVQ3BkeW9QYUprQm1uUzZjcTFTOGowVG9VWmttc0xpTUw0eFRBUHQxRUhIQ3VTclVnZ2V2akJWdUlGanZvN0VOdHQ4d1VDUjZ6bHFES0ZRNVZjc04xb1J3VUE4TXhYaF9nWUJ0Y3YtQ3kyaG1VVkljNXdwX0k2eEdQWGRWem80ZG5IWXliNUVBMlBxSms3SWlBV29xUjNUYVJ1OVl6VVhHRC1YajhzR2xRdUtJc2dfVnBoLTNaRlFzbkpOOHBLX2FuTFZCdE8xT2ZqQ2M2RllHT05UMzdjWWI0X1FSQ0VNOWt2d2hlQ09LRG9Kai1SUW02dk5lUkNYVmpLV2xrb2puNVRDUjR2WFpJQk1LMnpKMHlYd2dUMVJYR24tZjRxcFRxc2hoMW1wVjZ2Q2N2V0NXeEtGU2lmajl3UWNnMUs3SThPbVhCdVd1YmYzWWdaMEJ6eVZQVDZsRE8xNWpuWC1PUTVzQ3F0ZmdxRkF2QlpyaUNLeWhFbmNTaUM1TGpM?oc=5; DOANH NGHIỆP KINH DOANH XĂNG DẦU CẦN LƯU Ý CHÍNH SÁCH THUẾ TIÊU THỤ ĐẶC BIỆT ĐỐI VỚI XĂNG - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMixgFBVV95cUxPeGZSYW1zYUpBOHFXSFhHMXZJd3BZYWhpOWNTRmIxQ092LWw0U2ZlQXFXWjFjZjl5Y3JhYzdWNDE5Y0pBVEl3RU9WektOZmhpck9mdEE2SU14THBiUkU4TGc0Ri1JWWpJM21oVldLQTEzOWxhY18ybjJrQUdvRE1qUFdhdmZZMzhtT2pBU001dnh4RUU5ZUpYYnNGSlFISDhkYUpXTHAyZmNvTmpSUGRHTjRxeG5xZzN6dmNrTlZ5bkxDbWxWemc?oc=5
+- 🆕 news.power-prices: 1 mục mới — Khung giá phát điện, ai quản là hợp lý? - Thanh Niên — https://news.google.com/rss/articles/CBMihwFBVV95cUxNSEVkM2FUUTQzXy1Ld3gybmtvc3BZTTk3YjZ0TXpkTTVGQzZ3R29NOWkzWXVpZTlmdVRUS0FFa2gwdmxyMzV2UC1xenhqX3pQYVZzN0NScVpBVTdTbzJWNE83dHFPaVVXb19GNk1tRGtxd3hIQUl1SWR6aEpRRzJxX3pFTUFuX0U?oc=5
+- 🆕 news.pharma: 6 mục mới — Cục Quản lý Dược thu hồi, tiêu hủy 41 sản phẩm mỹ phẩm do Công ty Trang Ly sản xuất - Thuonghieucongluan.com.vn — https://news.google.com/rss/articles/CBMiyAFBVV95cUxNczByRFh2VmFIUVliOUNwNVR3aGd6VERhMzgxendSOU1mNEFneXVDY3NJQVBOU1BSbUJSMjJ2YWZYMmQ3RUk0ckNxMHZsN2E2bHVYYVNCQVpjMDc2UXdDR2JMLWJiSkJwVy1IQVpxekRieHgza1U2cVM1emRZLXFqb1haRFJOUVRidzNPbWVKNTE3WEY0M0RaQ0gyVDhHUDNJcEFINnRzaUI2RTMxLW1zSEZPUE4zd3NnQ3JrMFQ5Nmx0bmoxUlVUdw?oc=5; Nhà ở xã hội RiceCity Long Châu đảm bảo tiến độ bàn giao - Báo và Phát thanh Truyền hình Hà Nội — https://news.google.com/rss/articles/CBMipAFBVV95cUxOdFNUcHZGdGNZRjRlSlUwWUpVTHo1X1gya3p1UDIxNFg1d3ZkQ2R0ZGRmdFlDSFdtLXI2Rk5IaElDejBGRXY5dHluTEVGcWszTVVRb0R1N2x4eDR6ZnMyQjRIM3RqMVQ5b183TS1yeV8xbi1tVUJYTUUwWnhmdG5fUXdsR0prektqTFdwVEJtWk1ZekVZRjg2cTlFNHBLR21lODZrYw?oc=5; Long Châu đưa hàng ngàn suất tầm soát ung thư miễn phí đến vùng cao - Báo Sức khỏe & Đời sống — https://news.google.com/rss/articles/CBMitwFBVV95cUxQZFpocTdsMnR1OXAteDlEZ0gwTHRvOGd3ZWw3YzZjaWVnaVZzVmppWERMQlVZZ1BXZy1rak1iYUtsc3ZMRE1xNGxUU1YyaWVGWWxXRldvSDJOdXotRGZ5MUN5clFDTTd2Yk9iendTRURRLU9xY2ZaRXZFS2ExZmxhOGVhNFRRcEdSalljV3VtS2V6U1BNd0Q3b21xelZPcGRwejVudEtzWUgyWXAwZXE0MFZPY0tZZGc?oc=5
+- Hàng chờ: B 31 mục (lần đầu 0, cũ nhất 3 ngày) · C,D 64 mục (lần đầu 0, cũ nhất 3 ngày)
+- ❌ oil.steo lỗi 1 ngày: opec_capacity, world_balance
+- ❌ oil.portwatch lỗi 1 ngày: hormuz, bab_el_mandeb
+- ❌ bank.eximbank lỗi 1 ngày: bank_eximbank
+- → hàng chờ [B] bank.wi.daily: lịch 22/12 07:00
 - → hàng chờ [B] bank.wi.monthly: lịch 21/12 07:00
 - → hàng chờ [C] power.evn-reservoirs: lịch 21/12 07:00
 - → hàng chờ [C] power.policy: lịch 21/12 07:00
 - → hàng chờ [C] power.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] realestate.policy: watcher báo có công bố mới
 - → hàng chờ [C] realestate.hot-topics: lịch 21/12 07:00
 - → hàng chờ [C] textile.trade-tariff: lịch 21/12 07:00
 - → hàng chờ [C] textile.orders-brands: lịch 21/12 07:00
@@ -41,28 +40,28 @@
 - → hàng chờ [C] retail.hot-topics: lịch 21/12 07:00
 - → hàng chờ [C] pharma.market: watcher báo có công bố mới
 - → hàng chờ [C] pharma.policy: watcher báo có công bố mới
-- → hàng chờ [B] realestate.wi.daily: lịch 21/12 07:00
+- → hàng chờ [B] realestate.wi.daily: lịch 22/12 07:00
 - → hàng chờ [B] realestate.wi.weekly: lịch 21/12 07:00
-- → hàng chờ [B] textile.wi.daily: lịch 21/12 07:00
+- → hàng chờ [B] textile.wi.daily: lịch 22/12 07:00
 - → hàng chờ [B] textile.wi.weekly: lịch 21/12 07:00
 - → hàng chờ [B] port.wi.weekly: lịch 21/12 07:00
 - → hàng chờ [B] agri.wi.weekly: lịch 21/12 07:00
-- → hàng chờ [B] seafood.wi.monthly: lịch 21/12 07:00
+- → hàng chờ [B] seafood.wi.monthly: lịch 22/12 07:00
 - → hàng chờ [B] seafood.wi.weekly: lịch 21/12 07:00
-- → hàng chờ [B] port.wi.valuation: lịch 21/12 07:00
-- → hàng chờ [B] agri.wi.valuation: lịch 21/12 07:00
-- → hàng chờ [B] seafood.wi.valuation: lịch 21/12 07:00
-- → hàng chờ [B] shipping.wi.daily: lịch 21/12 07:00
+- → hàng chờ [B] port.wi.valuation: lịch 22/12 07:00
+- → hàng chờ [B] agri.wi.valuation: lịch 22/12 07:00
+- → hàng chờ [B] seafood.wi.valuation: lịch 22/12 07:00
+- → hàng chờ [B] shipping.wi.daily: lịch 22/12 07:00
 - → hàng chờ [B] shipping.wi.weekly: lịch 21/12 07:00
-- → hàng chờ [B] shipping.wi.valuation: lịch 21/12 07:00
+- → hàng chờ [B] shipping.wi.valuation: lịch 22/12 07:00
 - → hàng chờ [B] construction.wi.weekly: lịch 21/12 07:00
 - → hàng chờ [B] materials.wi.steel_brand: lịch 21/12 07:00
-- → hàng chờ [B] construction.wi.valuation: lịch 21/12 07:00
+- → hàng chờ [B] construction.wi.valuation: lịch 22/12 07:00
 - → hàng chờ [B] insurance.wi.weekly: lịch 21/12 07:00
-- → hàng chờ [B] insurance.wi.valuation: lịch 21/12 07:00
+- → hàng chờ [B] insurance.wi.valuation: lịch 22/12 07:00
 - → hàng chờ [B] retail.wi.weekly: lịch 21/12 07:00
-- → hàng chờ [B] retail.wi.valuation: lịch 21/12 07:00
-- → hàng chờ [B] pharma.wi.valuation: lịch 21/12 07:00
+- → hàng chờ [B] retail.wi.valuation: lịch 22/12 07:00
+- → hàng chờ [B] pharma.wi.valuation: lịch 22/12 07:00
 - → hàng chờ [C] livestock.policy: lịch 21/12 07:00
 - → hàng chờ [C] livestock.hot-topics: lịch 21/12 07:00
 - → hàng chờ [C] construction.disbursement-race: lịch 21/12 07:00
@@ -103,19 +102,29 @@
 - → hàng chờ [C] steel.hot-news: lịch 21/12 08:30
 - → hàng chờ [C] pharma.hot-news: lịch 21/12 08:30
 - → hàng chờ [C] agri.hot-news: lịch 21/12 08:30
-- → hàng chờ [B] steel.wi.daily: lịch 21/12 07:00
+- → hàng chờ [B] steel.wi.daily: lịch 22/12 07:00
 - Hàng chờ Claude: 95 mục — power.policy, port.throughput, seafood.trade, shipping.policy, steel.policy, construction.disbursement, construction.policy, insurance.market, retail.market, retail.policy
 
 ## Cảnh báo
 
+- ⚠️ Watcher pvn.news không đọc được trang (HTTP 200)
+- ⚠️ Watcher fr.vn-seafood: trang không còn mục nào khớp, kiểm lại cấu hình
 - 📈 Hàng chờ B: 31 mục (ngưỡng 25). Cách xử lý: thêm một giờ chạy cho routine Wi 09:00 (cùng prompt) hoặc tăng TAKE.
+- ❌ Nguồn tự động vẫn lỗi 1 ngày, web giữ số cũ — Dư địa công suất OPEC, cung cầu dầu toàn cầu (EIA STEO) (opec_capacity: 403 Client Error: Forbidden for url: https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx; world_balance: 403 Client Error: Forbidden for url: https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx)
+- ❌ Nguồn tự động vẫn lỗi 1 ngày, web giữ số cũ — Lượt tàu qua Hormuz, Bab el-Mandeb (IMF PortWatch) (hormuz: PortWatch: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API ; bab_el_mandeb: PortWatch: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API )
+- ❌ Nguồn tự động vẫn lỗi 1 ngày, web giữ số cũ — Eximbank lãi suất cho vay, chênh lệch bình quân (bank_eximbank: Command '['curl', '--fail', '--silent', '--show-error', '--location', '--retry', '2', '--max-time', )
 
-## Thông báo CI 21/12 17:18
+## Thông báo CI 22/12 09:16
 
-- Nguồn lỗi, giữ số cũ: hormuz: PortWatch: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded; bab_el_mandeb: PortWatch: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded
-- Đã cập nhật và publish: nino34_weekly (2026-12-16), vn_power_daily (2026-12-20)
+- Đã cập nhật và publish: brent_futures (2026-12-18), sugar_futures (2026-12-18), middle_east_crude_exports (2026-10-01), singapore_cracks (2026-12-21), coal_newcastle (2026-12-21), lng_jkm (2026-12-21)
+- Adapter trả mã lỗi (xem log GitHub Actions): market, bank
+- ⚠️ Watcher pvn.news không đọc được trang (HTTP 200)
+- ⚠️ Watcher fr.vn-seafood: trang không còn mục nào khớp, kiểm lại cấu hình
 - 📈 Hàng chờ B: 31 mục (ngưỡng 25). Cách xử lý: thêm một giờ chạy cho routine Wi 09:00 (cùng prompt) hoặc tăng TAKE.
-- 🆕 nso.rss: 1 mục mới — Một số nét chính tình hình kinh tế – xã hội tháng 11 và 11 tháng năm 2026 — https://www.nso.gov.vn/bai-top/2026/12/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-thang-11-va-11-thang-nam-2026/
-- 🆕 news.public-investment: 6 mục mới — Vì sao giải ngân vốn đầu tư công ở Huế thấp hơn bình quân cả nước? - Báo Tiền Phong — https://news.google.com/rss/articles/CBMipAFBVV95cUxNSHRnYXRZeHVraDFjclhObmRnX1ZzN0lpcFVBV3UzbE1jODdybzRMR09pQy05c242NDJKalBHZ1VzeV9DVFVPQnRobkVkZG9oQ204UmhMb0JjMDJsZ2NPQkNQazBsUG1hX2lWV2l6VFQwYjRNVjNZdjRhYnJhQndPdXBUcDNHeEViekNMaWZlRkNSVGpoRU10M0RBR0JSRS0yaE1RVQ?oc=5; Quảng Ngãi đang nằm vị trí 31/34 giải ngân đầu tư công, Chủ tịch UBND tỉnh yêu cầu tăng tốc - Báo Dân Việt — https://news.google.com/rss/articles/CBMiyAFBVV95cUxQY09BQTQwQTVkb081N05SdS1oM3ptUFFlVEpWcWowQ25Bck82Y0dtQUVXbzFiQTlkaWFSV2Y5YkVHRDVuLWFlU1U0b3FJb0FOQVFlYkd2ZVNnMjZTbnFVZ2F5TkpsUE9SZW41T3ZIcHF3aEk1aU0wRUZVRWZaUFhJVmpvY3l6d0JQbUllZW81cnhUTmZkblRJSXhMVVRFbk1na19mSjZyV0VQanM0T3l4c0FHZlZtOHB3elBzaHlwUlJraEhMbUdVaQ?oc=5; Vốn tạm ứng đầu tư công phải được chuyển hóa thành khối lượng thực hiện - Thời báo Tài chính Việt Nam — https://news.google.com/rss/articles/CBMiwgFBVV95cUxQOTI1WE84em4yM3JHWU5wbTNjeENBcWhYT2QyVFFpa2VwcC15RTBNeXhOWVNqYklqTzhDZEFHSzZmSlR1QUdNVHdHS1JpaDJpNFJVNXZPMnZYWEpZLVh6MXduWlJFZGVJMkc5QkxaNzNZNDNvUFZGQnl0UThoUk5FNnQtbi14UGZCQ0lyaGRfNWY4ckYtNGZjVmt3eGt3eV9SbTE2YkloOUMzSV9WVmhSQTlYSzlMaWE5cTQtcWNhcjUzQQ?oc=5
-- 🆕 news.retail: 1 mục mới — Các hãng đua mở rộng mạng lưới tại Việt Nam: 2 hãng top VAMA đều có từ 80 điểm dịch vụ trở lên, có hãng tăng 13 cơ sở trong năm - CafeF — https://news.google.com/rss/articles/CBMi-AFBVV95cUxQSWMyOUxJNDk0bkxEbDBKeEdvdUNkTDU1STkzSzIwN2FxTDR6SDZmNDFWMW9ETTM5Zkw1NVBabXRKQWthUGZ6cHpCLTRqYTNNS1dwajVVcGZQWngycTN4UTQ3dHhycGk1NXNhTkNpeDBLaTA0cGh5UE52Z1MyRmgxOVhfaXN0YUhoVVdmSWJXd2lvVGxnZlpBN3RNSnhaMW9VWTZaS1k0c01xTDZLU2wwcDdwSVByVnc5NjRLcWtEUk0tVGtEQnhjX255SWlnUWJ6OWE3OGZ2NHlXNHlwckNHVEVlSGt0c0xIYm5yQmZmcS1xa1pYVFN4SQ?oc=5
-- 🆕 news.pharma: 4 mục mới — Long Châu và hành trình giữ chân hơn 22.000 dược sĩ, chuyên viên y tế - Báo Dân trí — https://news.google.com/rss/articles/CBMivAFBVV95cUxQUm9JLS1kNmhFSDQtMUQ2dm9UMW9IbHBCNDcwRXNfWDVOQmFNVjRMODFaVTVmV0RnbW03WWNsa3lCOXpNYTVKRFlWa040d2lyY2NfSm1HS2pxdm5tWGF5UXhjTWNEaEJhSkpyMDJjTWFOa3RZQTJZamNaYTlyS2FLLTR0Rk9GWE9LTGtoNmtkc2hQc1V4OElDSkxQTWxDUjNESUxTR2R2dkVDT1MxR2RfMnkzS3B6b3E4Uks3bg?oc=5; Long Châu được vinh danh Doanh nghiệp xuất sắc Châu Á tại Asia Pacific Enterprise Awards 2026 - Giáo dục Việt Nam — https://news.google.com/rss/articles/CBMiygFBVV95cUxQd3BWbXJRWjlYcXh1clhrVTdOSVhjYXFEZXAxNjRSd3VTWFVKLUYtX1F6dy1GdnhYUWVBaVI2M09KWkhyMEQ4SVN3dmJzbjhBYnhBUUpGb0NvOVdhYTdMNGdWeDZ1OExGeTNnLU16R1hQelRETFVXamxjVF9sdXlGUzM0UHNpdzZVT2plSGI3dGJBN0d6UjRvdWhlNVp4NlF5UkxEbDhoNjEwMUswQm8xcUhYZnNKRnh1UUFabFozUjUzN2h5cUFheS1R?oc=5; Suboi cùng Long Châu gửi lời nhắn đặc biệt đến phụ nữ Lâm Đồng: Đừng quên chăm sóc chính mình - Báo Tuổi Trẻ — https://news.google.com/rss/articles/CBMizwFBVV95cUxPU1EyUjUtajRacjh0Y1hpeFFDb19US2lQc0xyLW9KWHZiX1VMbkFyMU80alpkYVRMbTYtalk4WURxRENlbl81MGtIQTlFdV9nTjN3dmVDVS1abGo4YXR5Z3lCcjBqcm1uZ00tT2diSzZtbm9VVVdGM2VNUWgzYzBUSnkyZ3JoT05qZFBZUmtQSFdUTjAwQUFwNnlOck1VUW5IM3J0WXZTak1rVFVDNXpIY1VSQi1KRVhZTUJJc1FRNEZLbTFUVlRpVkdPdEM1WTA?oc=5
+- ❌ Nguồn tự động vẫn lỗi 1 ngày, web giữ số cũ — Dư địa công suất OPEC, cung cầu dầu toàn cầu (EIA STEO) (opec_capacity: 403 Client Error: Forbidden for url: https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx; world_balance: 403 Client Error: Forbidden for url: https://www.eia.gov/outlooks/steo/xls/STEO_m.xlsx)
+- ❌ Nguồn tự động vẫn lỗi 1 ngày, web giữ số cũ — Lượt tàu qua Hormuz, Bab el-Mandeb (IMF PortWatch) (hormuz: PortWatch: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API ; bab_el_mandeb: PortWatch: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API )
+- ❌ Nguồn tự động vẫn lỗi 1 ngày, web giữ số cũ — Eximbank lãi suất cho vay, chênh lệch bình quân (bank_eximbank: Command '['curl', '--fail', '--silent', '--show-error', '--location', '--retry', '2', '--max-time', )
+- 🆕 news.public-investment: 18 mục mới — Siết trách nhiệm, gỡ vướng mặt bằng để tăng tốc giải ngân vốn đầu tư công - Vietnam+ (VietnamPlus) — https://news.google.com/rss/articles/CBMitgFBVV95cUxNWW5McjZrOWxDX1V5bDlZb0hxbzVfVUE5by1FLTVGdGxTYkRFOXNtRS1Qb1c1UGpiSlRYWEtTUTM1VWY0ZlM2aDlJdmdpOU8tbUFtVHFtbW96QkozbTA4WF9fbV9NdnRMajFuaVB2d0NNREhwNlJGR0JMVUJ3OE5RcXJJeUpHY0VPMkxZbE12X3Q5dnVWQkpWakdFVkJTcnNDQmNPcERkLUU3dzJXcXJFZjd6WnZ1Zw?oc=5; Giải ngân vốn đầu tư công: Quyết tâm về đích đúng hạn - Báo Nhân Dân điện tử — https://news.google.com/rss/articles/CBMikgFBVV95cUxNNTh5UGxwTXlKaEEzWWVVRC1YVzBpNGdTQkpDdks1UnN2TWNxcFRadG1BdnRmZmI1LW9KVGk0cjFRQWMzU1psUVZ6ek4yODNtb0ZMM2c3UWhyM2Z6cjVBT1B4SDVxOWNmUHhSSWMzSkw2ZmhMdVRRMWJFemRkVlY4YkVoOFJGMFZsTENITzJRMXg0dw?oc=5; Tập trung thực hiện, giải ngân các nguồn vốn đầu tư công - Báo Đắk Lắk điện tử — https://news.google.com/rss/articles/CBMiqwFBVV95cUxPT1hMaDd1NVpfY29XdURfRUtDZEx1M2k1TVNON3lHQnN3Y3ZJOGdveUx3VnJOX1pkQWEyd3NwSjZIRmZuQk50NGV0aTJaR3lsdHYzbTQzeThBZDBQYTV5U3A2ZjFfQnNJSG9NQi1rb1pFUllCY2hqa21Bd0dyREswZVI2d0kyaHhrQkpranhWRVlDREd0Z2daOHFwYkcxQTVHb2JwZFBkYjVVY1k?oc=5
+- 🆕 news.retail: 2 mục mới — Thuế tiêu thụ đặc biệt về 0%, giá xăng đồng loạt giảm tới 1.804 đồng mỗi lít - Báo Bắc Ninh — https://news.google.com/rss/articles/CBMiwANBVV95cUxPd2lnV3I0a3hZOTF3T3N4YW5Cd2hDQTUzOE9fLVNjaG9VZjh1aHBzR1Rwd2dPTmw4LW9VMnZ1R21YNkRVQ3BkeW9QYUprQm1uUzZjcTFTOGowVG9VWmttc0xpTUw0eFRBUHQxRUhIQ3VTclVnZ2V2akJWdUlGanZvN0VOdHQ4d1VDUjZ6bHFES0ZRNVZjc04xb1J3VUE4TXhYaF9nWUJ0Y3YtQ3kyaG1VVkljNXdwX0k2eEdQWGRWem80ZG5IWXliNUVBMlBxSms3SWlBV29xUjNUYVJ1OVl6VVhHRC1YajhzR2xRdUtJc2dfVnBoLTNaRlFzbkpOOHBLX2FuTFZCdE8xT2ZqQ2M2RllHT05UMzdjWWI0X1FSQ0VNOWt2d2hlQ09LRG9Kai1SUW02dk5lUkNYVmpLV2xrb2puNVRDUjR2WFpJQk1LMnpKMHlYd2dUMVJYR24tZjRxcFRxc2hoMW1wVjZ2Q2N2V0NXeEtGU2lmajl3UWNnMUs3SThPbVhCdVd1YmYzWWdaMEJ6eVZQVDZsRE8xNWpuWC1PUTVzQ3F0ZmdxRkF2QlpyaUNLeWhFbmNTaUM1TGpM?oc=5; DOANH NGHIỆP KINH DOANH XĂNG DẦU CẦN LƯU Ý CHÍNH SÁCH THUẾ TIÊU THỤ ĐẶC BIỆT ĐỐI VỚI XĂNG - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMixgFBVV95cUxPeGZSYW1zYUpBOHFXSFhHMXZJd3BZYWhpOWNTRmIxQ092LWw0U2ZlQXFXWjFjZjl5Y3JhYzdWNDE5Y0pBVEl3RU9WektOZmhpck9mdEE2SU14THBiUkU4TGc0Ri1JWWpJM21oVldLQTEzOWxhY18ybjJrQUdvRE1qUFdhdmZZMzhtT2pBU001dnh4RUU5ZUpYYnNGSlFISDhkYUpXTHAyZmNvTmpSUGRHTjRxeG5xZzN6dmNrTlZ5bkxDbWxWemc?oc=5
+- 🆕 news.power-prices: 1 mục mới — Khung giá phát điện, ai quản là hợp lý? - Thanh Niên — https://news.google.com/rss/articles/CBMihwFBVV95cUxNSEVkM2FUUTQzXy1Ld3gybmtvc3BZTTk3YjZ0TXpkTTVGQzZ3R29NOWkzWXVpZTlmdVRUS0FFa2gwdmxyMzV2UC1xenhqX3pQYVZzN0NScVpBVTdTbzJWNE83dHFPaVVXb19GNk1tRGtxd3hIQUl1SWR6aEpRRzJxX3pFTUFuX0U?oc=5
+- 🆕 news.pharma: 6 mục mới — Cục Quản lý Dược thu hồi, tiêu hủy 41 sản phẩm mỹ phẩm do Công ty Trang Ly sản xuất - Thuonghieucongluan.com.vn — https://news.google.com/rss/articles/CBMiyAFBVV95cUxNczByRFh2VmFIUVliOUNwNVR3aGd6VERhMzgxendSOU1mNEFneXVDY3NJQVBOU1BSbUJSMjJ2YWZYMmQ3RUk0ckNxMHZsN2E2bHVYYVNCQVpjMDc2UXdDR2JMLWJiSkJwVy1IQVpxekRieHgza1U2cVM1emRZLXFqb1haRFJOUVRidzNPbWVKNTE3WEY0M0RaQ0gyVDhHUDNJcEFINnRzaUI2RTMxLW1zSEZPUE4zd3NnQ3JrMFQ5Nmx0bmoxUlVUdw?oc=5; Nhà ở xã hội RiceCity Long Châu đảm bảo tiến độ bàn giao - Báo và Phát thanh Truyền hình Hà Nội — https://news.google.com/rss/articles/CBMipAFBVV95cUxOdFNUcHZGdGNZRjRlSlUwWUpVTHo1X1gya3p1UDIxNFg1d3ZkQ2R0ZGRmdFlDSFdtLXI2Rk5IaElDejBGRXY5dHluTEVGcWszTVVRb0R1N2x4eDR6ZnMyQjRIM3RqMVQ5b183TS1yeV8xbi1tVUJYTUUwWnhmdG5fUXdsR0prektqTFdwVEJtWk1ZekVZRjg2cTlFNHBLR21lODZrYw?oc=5; Long Châu đưa hàng ngàn suất tầm soát ung thư miễn phí đến vùng cao - Báo Sức khỏe & Đời sống — https://news.google.com/rss/articles/CBMitwFBVV95cUxQZFpocTdsMnR1OXAteDlEZ0gwTHRvOGd3ZWw3YzZjaWVnaVZzVmppWERMQlVZZ1BXZy1rak1iYUtsc3ZMRE1xNGxUU1YyaWVGWWxXRldvSDJOdXotRGZ5MUN5clFDTTd2Yk9iendTRURRLU9xY2ZaRXZFS2ExZmxhOGVhNFRRcEdSalljV3VtS2V6U1BNd0Q3b21xelZPcGRwejVudEtzWUgyWXAwZXE0MFZPY0tZZGc?oc=5

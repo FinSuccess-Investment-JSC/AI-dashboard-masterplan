@@ -82,7 +82,29 @@
       "content_type": "text/html; charset=utf-8",
       "publication_date": "2026-11-14",
       "source_key": "evn_news"
+    },
+    "https://www.evn.com.vn/d/vi-VN/news/Nhung-hinh-anh-noi-bat-tai-Hoi-nghi-tong-ket-cong-tac-nam-2026-trien-khai-nhiem-vu-nam-2027-cua-EVN-60-43-510769": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/Nhung-hinh-anh-noi-bat-tai-Hoi-nghi-tong-ket-cong-tac-nam-2026-trien-khai-nhiem-vu-nam-2027-cua-EVN-60-43-510769",
+      "title": "Những hình ảnh nổi bật tại Hội nghị tổng kết công tác năm 2026, triển khai nhiệm vụ năm 2027 của EVN",
+      "status": "irrelevant",
+      "fetched_at": "2026-12-22T08:39:04+07:00",
+      "sha256": "bb735356c5469d2889807b6e6cb8a3779c927cd12e253e933c0ae5a3a2ef5e02",
+      "bytes": 87737,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-12-21",
+      "source_key": "evn_news"
+    },
+    "https://www.evn.com.vn/d/vi-VN/news/Ba-tap-the-cua-EVN-nhan-bang-khen-tai-Hoi-nghi-tong-ket-nganh-Cong-Thuong-nam-2026-60-12-510782": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/Ba-tap-the-cua-EVN-nhan-bang-khen-tai-Hoi-nghi-tong-ket-nganh-Cong-Thuong-nam-2026-60-12-510782",
+      "title": "Ba tập thể của EVN nhận bằng khen tại Hội nghị tổng kết ngành Công Thương năm 2026",
+      "status": "irrelevant",
+      "fetched_at": "2026-12-22T08:39:05+07:00",
+      "sha256": "cd0c9a94ad2f604ce61ebdf7a894dc4c0e816b195183bdb9f29c794269524ad5",
+      "bytes": 81557,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-12-21",
+      "source_key": "evn_news"
     }
   },
-  "updated_at": "2026-12-07T10:29:25+07:00"
+  "updated_at": "2026-12-22T08:39:07+07:00"
 }
