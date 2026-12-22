@@ -282,6 +282,8 @@ pages:
     - mkdir public
     - git ls-files | grep -vE '(^|/)[._]' | tar -cf - -T - | tar -xf - -C public
     - git rev-parse HEAD > public/deploy-sha.txt
+    # Máy chủ Pages không tự nén; GitLab Pages gửi sẵn bản .gz khi trình duyệt nhận gzip (22/12/2026)
+    - find public -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' -o -name '*.json' -o -name '*.svg' -o -name '*.csv' \) -size +1k -exec gzip -kf6 {} +
     - du -sh public && find public -type f | wc -l
   pages: true
   artifacts:
