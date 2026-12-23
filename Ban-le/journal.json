@@ -15,7 +15,9 @@
     "inbox/_nhatky/Ban-le/mmxzhf010/mxzhf014-1.pdf"
    ],
    "needsSummary": true,
-   "status": "draft"
+   "status": "draft",
+   "summaryError": "Hết hạn mức AI tuần (reset 13:00 hôm nay). Tự thử lại ở lượt sau, hoặc bấm Tóm tắt lại.",
+   "summaryFailedAt": "2026-12-23T02:08:13.000Z"
   },
   {
    "id": "ai-px-Ban-le-gold_sjc-2026-12-02",

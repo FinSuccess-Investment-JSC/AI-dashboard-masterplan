@@ -247,10 +247,23 @@ sector-journal-summary:
       apt-get update -qq && apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-vie nodejs npm >/dev/null
       pip install --quiet pypdf python-docx python-pptx openpyxl pillow
       npm install -g --silent @anthropic-ai/claude-code
+      # Báo trang nhật ký "AI đang đọc" ([skip ci]: không mở pipeline mới chạy trùng).
+      python3 scripts/sector_journal_mark.py start && git add -A '*/journal.json' && git commit -qm "Nhật ký ngành: AI bắt đầu tóm tắt [skip ci]" && git push -q origin "HEAD:$CI_DEFAULT_BRANCH" || true
+      set +e
       claude -p "Repo dashboard ngành FinSuccess ở thư mục hiện tại (origin = gitlab.fisc.vn, đã có quyền push). Đọc updates/sector-journal-routine.md và chỉ làm phần C. Push lên origin main. Không in token/biến bí mật ra log." \
         --model claude-sonnet-5-5 --max-turns 80 \
         --allowedTools "Bash Read Write Edit Glob Grep WebFetch" \
-        --output-format text | tee sector-journal-summary.log
+        --output-format text > sector-journal-summary.log 2>&1
+      RC=$?; set -e; cat sector-journal-summary.log
+      # Mục còn needsSummary sau lượt chạy = chưa tóm tắt được: ghi lý do để trang hiện thay vì "chờ" mãi.
+      git fetch -q origin "$CI_DEFAULT_BRANCH" && git reset -q --hard "origin/$CI_DEFAULT_BRANCH"
+      WHY=$(grep -m1 -iE "limit|rate|overloaded|error|unauthor|credit" sector-journal-summary.log | cut -c1-160)
+      case "$WHY" in *"weekly limit"*|*"usage limit"*) WHY="Hết hạn mức AI ($WHY). Tự thử lại ở lượt sau, hoặc bấm Tóm tắt lại sau giờ reset.";; esac
+      [ -n "$WHY" ] || WHY="AI dừng giữa chừng (mã $RC), chưa ra bản nháp. Bấm Tóm tắt lại để thử tiếp."
+      if [ "$(python3 scripts/sector_journal_mark.py fail "$WHY")" != 0 ]; then
+        git add -A '*/journal.json' && git commit -qm "Nhật ký ngành: AI chưa tóm tắt được [skip ci]" && git push -q origin "HEAD:$CI_DEFAULT_BRANCH" || true
+        exit 1
+      fi
   artifacts:
     when: always
     paths: [sector-journal-summary.log]

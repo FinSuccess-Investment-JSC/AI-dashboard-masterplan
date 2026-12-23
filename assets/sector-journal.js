@@ -307,9 +307,9 @@
           + (e.author ? '<span>' + esc(e.author) + '</span>' : '')
           + (e.community ? '<span style="border-radius:6px;padding:1px 8px;background:#E8EBF7;color:#1D2678;font-weight:600">Cộng đồng</span>' : '')
           + (e.premier ? '<span style="border-radius:6px;padding:1px 8px;background:#FFF4D6;color:#7A5A00;font-weight:600">Premier</span>' : '')
-          + (draft || e.unsent ? '<span title="Bản nháp do AI soạn, chỉ analyst thấy. Bấm Duyệt để đăng cho khách." style="border-radius:6px;padding:1px 8px;background:#FDE8EE;color:#861C52;font-weight:600">' + (e.unsent ? (sending[e.id] ? 'Đang gửi…' : 'Chưa gửi được') : e.needsSummary ? 'Chờ AI tóm tắt' : 'Nháp AI — chờ duyệt') + '</span>' : '')
+          + (draft || e.unsent ? '<span title="Bản nháp do AI soạn, chỉ analyst thấy. Bấm Duyệt để đăng cho khách." style="border-radius:6px;padding:1px 8px;background:#FDE8EE;color:#861C52;font-weight:600">' + (e.unsent ? (sending[e.id] ? 'Đang gửi…' : 'Chưa gửi được') : e.needsSummary ? aiState(e) : 'Nháp AI — chờ duyệt') + '</span>' : '')
           + (e.summaryError && an ? '<span style="color:#a33a48">AI chưa tóm tắt được: ' + esc(e.summaryError) + '</span>' : '')
-          + (an ? '<span style="margin-left:auto;display:inline-flex;gap:10px">' + (e.unsent && !sending[e.id] ? '<a href="#" data-send="' + esc(e.id) + '" style="font-weight:700;color:#861C52">Gửi lại</a>' : '') + (draft && !e.needsSummary ? '<a href="#" data-ok="' + esc(e.id) + '" style="font-weight:700;color:#1D6F72">Duyệt</a>' : '') + (draft && !e.needsSummary && e.files && e.files.length ? '<a href="#" data-redo="' + esc(e.id) + '" title="Hướng dẫn AI cách viết rồi tóm tắt lại">Tóm tắt lại</a>' : '') + '<a href="#" data-edit="' + esc(e.id) + '">Sửa</a><a href="#" data-del="' + esc(e.id) + '" style="color:#a33a48">Xóa</a></span>' : '')
+          + (an ? '<span style="margin-left:auto;display:inline-flex;gap:10px">' + (e.unsent && !sending[e.id] ? '<a href="#" data-send="' + esc(e.id) + '" style="font-weight:700;color:#861C52">Gửi lại</a>' : '') + (draft && !e.needsSummary ? '<a href="#" data-ok="' + esc(e.id) + '" style="font-weight:700;color:#1D6F72">Duyệt</a>' : '') + (draft && (!e.needsSummary || e.summaryError) && e.files && e.files.length ? '<a href="#" data-redo="' + esc(e.id) + '" title="Hướng dẫn AI cách viết rồi tóm tắt lại">Tóm tắt lại</a>' : '') + '<a href="#" data-edit="' + esc(e.id) + '">Sửa</a><a href="#" data-del="' + esc(e.id) + '" style="color:#a33a48">Xóa</a></span>' : '')
           + '</div><div style="font-weight:650;font-size:16px;color:#243878;margin:6px 0 0 20px">' + esc(e.title || (e.body || '').split('\n')[0].slice(0, 90) || (e.attach && e.attach[0] && e.attach[0].n) || '') + '</div></summary>'
           + '<div class="fsj-body" style="font-size:14.5px;line-height:1.6;color:#334155;padding:10px 14px 14px 34px;border-top:1px solid #EEF2F7;overflow-wrap:anywhere">' + bodyOf(e) + '</div>' + (FN ? FN.html(e.attach) : '') + '</details>';
       }).join('') : '<p style="color:#64748B;margin:8px 0">' + (all.length ? 'Không có ghi chú khớp bộ lọc.' : 'Chưa có ghi chú nào.') + '</p>')
@@ -333,7 +333,34 @@
   // "Chưa gửi được" + nút Gửi lại (như Stock dashboard). GitLab có lúc từ chối khi nhánh vừa nhận commit khác: thử lại tối đa 4 lần.
   var sending = {};
   function keepLocal(x) { var loc = local(); loc[x.id] = x; try { localStorage.setItem(LKEY, JSON.stringify(loc)); } catch (e) {} }
-  function refresh() { if (!pane.querySelector('.fsj-form form')) render(); }   // đang mở form thì không vẽ lại, tránh mất chữ
+  function refresh() { if (!pane.querySelector('.fsj-form form')) render(); }
+  // Tiến độ AI tóm tắt: chữ trên nhãn + theo dõi journal.json trên GitLab mỗi phút, xong/lỗi thì báo.
+  function mins(t) { var m = Math.max(0, Math.round((Date.now() - Date.parse(t || '')) / 60000)); return isNaN(m) ? '' : m < 60 ? m + ' phút' : Math.floor(m / 60) + ' giờ ' + (m % 60) + ' phút'; }
+  function aiState(e) {
+    if (e.summaryError) return 'AI chưa tóm tắt được';
+    if (e.summaryStartedAt) return 'AI đang đọc tài liệu… ' + mins(e.summaryStartedAt);
+    return 'Đã gửi, chờ AI nhận (' + mins(e.ts) + ')';
+  }
+  var watchT = null;
+  function watchAI() {
+    if (watchT || !token()) return;
+    var pend = function () { return entries().filter(function (e) { return e.needsSummary; }); };
+    if (!pend().length) return;
+    watchT = setInterval(function () {
+      var before = {}; pend().forEach(function (e) { before[e.id] = e.summaryError || ''; });
+      if (!Object.keys(before).length) { clearInterval(watchT); watchT = null; return; }
+      api('GET', '/repository/files/' + FPATH + '?ref=main').then(function (cur) {
+        if (!cur) return; var d = JSON.parse(b64d(cur.content)); pub = d.entries || pub;
+        entries().forEach(function (e) {
+          if (!(e.id in before)) return;
+          var nm = e.title || 'ghi chú';
+          if (!e.needsSummary) toast('AI đã tóm tắt xong: ' + nm + '. Mở mục để đọc rồi bấm Duyệt.');
+          else if (e.summaryError && e.summaryError !== before[e.id]) toast('AI chưa tóm tắt được ' + nm + ': ' + e.summaryError, false);
+        });
+        refresh();
+      }).catch(function () { refresh(); });
+    }, 60000);
+  }   // đang mở form thì không vẽ lại, tránh mất chữ
   function save(x, attempt) {
     attempt = attempt || 0; delete x.unsent; sending[x.id] = true;
     keepLocal(Object.assign({}, x, { unsent: true })); if (attempt) refresh(); else { render(); toast('Đang đăng ghi chú…'); }
@@ -344,7 +371,7 @@
       doc.entries.sort(function (a, b) { return ((b.date || '') + (b.ts || '')).localeCompare((a.date || '') + (a.ts || '')); });
       return api(cur ? 'PUT' : 'POST', '/repository/files/' + FPATH, { branch: 'main', content: b64e(JSON.stringify(doc, null, 1) + '\n'), encoding: 'base64',
         commit_message: 'Nhật ký ngành ' + SECTOR + ': ' + (x.deleted ? 'xóa ' : x.status === 'draft' ? 'sửa nháp ' : '') + (x.title || x.date), last_commit_id: cur ? cur.last_commit_id : undefined });
-    }).then(function () { delete sending[x.id]; keepLocal(x); refresh(); toast(x.deleted ? 'Đã xóa. Trang công khai cập nhật sau vài phút.' : x.needsSummary ? 'Đã gửi. AI đọc và tóm tắt, bản nháp hiện sau khoảng 10–20 phút để bạn duyệt.' : x.status === 'draft' ? 'Đã lưu nháp.' : 'Đã đăng. Mọi người thấy sau khoảng 5–10 phút.'); })
+    }).then(function () { delete sending[x.id]; keepLocal(x); refresh(); toast(x.deleted ? 'Đã xóa. Trang công khai cập nhật sau vài phút.' : x.needsSummary ? (watchAI(), 'Đã gửi. AI đọc và tóm tắt khoảng 10–20 phút; trang tự báo khi xong, nhãn trên mục cho biết tiến độ.') : x.status === 'draft' ? 'Đã lưu nháp.' : 'Đã đăng. Mọi người thấy sau khoảng 5–10 phút.'); })
       .catch(function (e) {
         var auth = e.status === 401 || e.status === 403;
         if (!auth && attempt < 4) { setTimeout(function () { save(x, attempt + 1); }, 1500 * (attempt + 1)); return; }
@@ -408,7 +435,7 @@
         + '<button type="submit" style="border:0;border-radius:8px;padding:8px 14px;background:#1D2678;color:#fff;font-weight:600;cursor:pointer">Mở khóa</button></div></form>';
       document.body.appendChild(m);
       var input = m.querySelector('input'), err = m.querySelector('[role=alert]'), ok = m.querySelector('[type=submit]');
-      var done = function (v) { m.remove(); document.removeEventListener('keydown', onKey); if (v) render(); resolve(v); };
+      var done = function (v) { m.remove(); document.removeEventListener('keydown', onKey); if (v) { render(); watchAI(); } resolve(v); };
       var onKey = function (e) { if (e.key === 'Escape') done(false); };
       document.addEventListener('keydown', onKey);
       m.querySelector('[type=button]').onclick = function () { done(false); };
@@ -687,7 +714,7 @@
         return api(guideSha ? 'PUT' : 'POST', '/repository/files/' + gfile(x.id), { branch: 'main', encoding: 'base64', content: b64e(gtxt + '\n'), commit_message: 'Nhật ký ngành ' + SECTOR + ': hướng dẫn AI tóm tắt' });
       }).then(function () {
         if (paths.length) x.files = (x.files || []).concat(paths);
-        x.needsSummary = true; x.status = 'draft'; delete x.summaryError; x.ts = new Date().toISOString();
+        x.needsSummary = true; x.status = 'draft'; delete x.summaryError; delete x.summaryStartedAt; delete x.summaryFailedAt; x.ts = new Date().toISOString();
         done();
       });
       }).catch(function (er) {
@@ -718,5 +745,5 @@
 
   render();
   fetch('journal.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) { if (d && d.entries) { pub = d.entries; render(); } }).catch(function () {});
+    .then(function (d) { if (d && d.entries) { pub = d.entries; render(); } watchAI(); }).catch(function () { watchAI(); });
 })();
