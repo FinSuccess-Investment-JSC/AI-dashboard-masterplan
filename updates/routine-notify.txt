@@ -1,7 +1,5 @@
-Lượt C,D 18/12: xong 10/10, hàng chờ C,D còn 109
-📈 Hàng chờ B: mục tới hạn cũ nhất chờ 42 ngày (ngưỡng 21); 1 mục lỗi liên tiếp. Cách xử lý: thêm giờ chạy cho routine Wi 09:00 hoặc tăng TAKE.
-📈 Hàng chờ C,D: mục tới hạn cũ nhất chờ 50 ngày (ngưỡng 21). Cách xử lý: thêm giờ chạy cho routine tài liệu 13:00 hoặc tăng TAKE.
-Cập nhật số: shipping.hot-topics (3 sự kiện gCaptain 16–17/12), agri.seed + agri.hot-news (NSO T11/2026: thủy sản 11T 9,73 triệu tấn +4,0%, gỗ +6,0%, lúa mùa thu hoạch 93,9%), oil.price-policy (QĐ 3228 quỹ bình ổn 03/12).
-Không có số mới: construction.province-index-bot, steel.docs.hpg-volume, steel.policy, power.hot-topics, realestate.kcn-broker, sugar.trade.
-Chuyển sang sugar.policy: MOIT 10/12 đấu giá bổ sung 64.000 tấn TRQ đường 2026 (hồ sơ 11–19/12).
-Test: tests/ còn 1 failure + 11 errors có sẵn từ trước lượt (không do thay đổi này). Chưa kiểm giao diện bằng trình duyệt.
+Lượt C,D 23/12: xong 10/10, hàng chờ còn 87 (C,D 56)
+📈 Hàng chờ B: 31 mục (ngưỡng 25). Cách xử lý: thêm một giờ chạy cho routine Wi 09:00 (cùng prompt) hoặc tăng TAKE.
+Cập nhật: power.policy — thêm dự thảo sửa TT 09/2025 (EVN → đơn vị vận hành HT/TT điện lập khung giá từ 2027; chưa ban hành).
+9 mục còn lại kiểm xong, không có số mới (nochange): port.throughput, seafood.trade, shipping.policy, steel.policy, construction.disbursement/policy, insurance.market, retail.market/policy.
+Chưa kiểm giao diện bằng trình duyệt. Một số test cũ (valuation, solar, daily_update…) lỗi sẵn từ trước, không do lượt này.
