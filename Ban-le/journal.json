@@ -16,8 +16,8 @@
    ],
    "needsSummary": true,
    "status": "draft",
-   "summaryError": "Hết hạn mức AI (You've hit your weekly limit · resets 6am (UTC)). Tự thử lại ở lượt sau, hoặc bấm Tóm tắt lại sau giờ reset.",
-   "summaryFailedAt": "2026-12-23T02:11:52.000Z"
+   "summaryFailedAt": "2026-12-23T02:11:52.000Z",
+   "summaryStartedAt": "2026-12-23T02:16:48.000Z"
   },
   {
    "id": "ai-px-Ban-le-gold_sjc-2026-12-02",
