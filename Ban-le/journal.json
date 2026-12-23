@@ -2,16 +2,20 @@
  "sector": "Ban-le",
  "entries": [
   {
-   "id": "ai-px-Ban-le-retail_total-2026-11-01",
-   "date": "2026-11-01",
-   "type": "data",
-   "title": "Tổng mức bán lẻ hàng hóa & dịch vụ T11/2026 +18,78% so với cùng kỳ: 718.011,24 tỷ VND",
-   "bodyHtml": "<p>Tổng mức bán lẻ hàng hóa & dịch vụ đạt 718.011,24 tỷ VND (kỳ 01/11/2026), +18,78% so với cùng tháng năm trước (604.509,27 tỷ VND, kỳ 01/11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/retail-public-data.json\">số liệu dashboard</a>, ngày 01/11/2026.</i></p>",
-   "body": "Tổng mức bán lẻ hàng hóa & dịch vụ đạt 718.011,24 tỷ VND (kỳ 01/11/2026), +18,78% so với cùng tháng năm trước (604.509,27 tỷ VND, kỳ 01/11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 01/11/2026.",
-   "author": "AI FinSuccess",
-   "status": "draft",
-   "src": "số liệu dashboard",
-   "ts": 1797590117437
+   "id": "mmxzhf010",
+   "date": "2026-12-23",
+   "type": "note",
+   "title": "",
+   "body": "",
+   "author": "Thanh Nhàn",
+   "bodyHtml": "",
+   "ts": "2026-12-23T01:56:39.313Z",
+   "community": true,
+   "files": [
+    "inbox/_nhatky/Ban-le/mmxzhf010/mxzhf014-1.pdf"
+   ],
+   "needsSummary": true,
+   "status": "draft"
   },
   {
    "id": "ai-px-Ban-le-gold_sjc-2026-12-02",
@@ -20,6 +24,18 @@
    "title": "Vàng miếng SJC −0,91% so với 30/11/2026: 130.000 nghìn VND/lượng",
    "bodyHtml": "<p>Vàng miếng SJC ở mức 130.000 nghìn VND/lượng (điểm dữ liệu 02/12/2026), −0,91% so với điểm trước (30/11/2026: 131.200) và −10,78% so với 4 điểm trước (29/08/2026: 145.700). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/retail-public-data.json\">số liệu dashboard</a>, ngày 02/12/2026.</i></p>",
    "body": "Vàng miếng SJC ở mức 130.000 nghìn VND/lượng (điểm dữ liệu 02/12/2026), −0,91% so với điểm trước (30/11/2026: 131.200) và −10,78% so với 4 điểm trước (29/08/2026: 145.700). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 02/12/2026.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "số liệu dashboard",
+   "ts": 1797590117437
+  },
+  {
+   "id": "ai-px-Ban-le-retail_total-2026-11-01",
+   "date": "2026-11-01",
+   "type": "data",
+   "title": "Tổng mức bán lẻ hàng hóa & dịch vụ T11/2026 +18,78% so với cùng kỳ: 718.011,24 tỷ VND",
+   "bodyHtml": "<p>Tổng mức bán lẻ hàng hóa & dịch vụ đạt 718.011,24 tỷ VND (kỳ 01/11/2026), +18,78% so với cùng tháng năm trước (604.509,27 tỷ VND, kỳ 01/11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này).</p><p><i>Nguồn: <a href=\"data/retail-public-data.json\">số liệu dashboard</a>, ngày 01/11/2026.</i></p>",
+   "body": "Tổng mức bán lẻ hàng hóa & dịch vụ đạt 718.011,24 tỷ VND (kỳ 01/11/2026), +18,78% so với cùng tháng năm trước (604.509,27 tỷ VND, kỳ 01/11/2025). Chuỗi theo tháng nên chỉ so cùng kỳ, không so với tháng liền trước vì có mùa vụ. Chưa xác định được nguyên nhân từ nguồn công khai (chưa tìm được bài nêu rõ nguyên nhân cho biến động này). Nguồn: số liệu dashboard, ngày 01/11/2026.",
    "author": "AI FinSuccess",
    "status": "draft",
    "src": "số liệu dashboard",
