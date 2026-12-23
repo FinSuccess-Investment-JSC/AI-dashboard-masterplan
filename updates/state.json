@@ -201,9 +201,10 @@
    "lastNote": "Lỗi cũ đã được xác nhận: QĐ 1305/QĐ-EVN ngày 30/10/2026, giá bán lẻ bình quân 2.159,9037 đ/kWh (chưa VAT) từ 01/11/2026, −2%; kèm QĐ 2892/QĐ-BCT ngày 31/10/2026 (biểu giá). Trang đã có số; đến 18/12/2026 không có điều chỉnh mới. Đã thêm QĐ 2892 + ngày kiểm vào nguồn dien-14. Giá mua điện bình quân EVN mới nhất vẫn là T3/2026 (gap)."
   },
   "power.policy": {
-   "lastAttempt": "2026-12-18T11:41:28+07:00",
-   "lastSuccess": "2026-12-18T11:41:28+07:00",
-   "lastNote": "data/power-policy.json as_of 18/12/2026: thêm khung giá BESS 2026 (QĐ 2987/QĐ-BCT ngày 11/11/2026, trần 3.209,98 đ/kWh; Mekong ASEAN + Báo Đấu thầu) vào policies + price_frameworks + evidence; cập nhật pdp8-adjust-2 (Văn bản 10013/BCT-ĐL 24/11/2026 lấy ý kiến, 1647-CV/VPĐU 01/11 cho thủ tục rút gọn, vốn 2026–2030 134,9 tỷ USD; chưa phê duyệt); thêm dự thảo sửa TT 60/2025 về thực hiện giá bán điện "
+   "lastAttempt": "2026-12-23T13:02:09+07:00",
+   "lastSuccess": "2026-12-23T13:02:09+07:00",
+   "lastNote": "Thêm dự thảo sửa TT 09/2025 (EVN→đơn vị vận hành HT/TT điện lập khung giá từ 2027; lấy ý kiến 13/11–14/12/2026, chưa ban hành); QĐ 3244, giá bán lẻ 1/11 đã có sẵn",
+   "quiet": 0
   },
   "power.capacity": {
    "lastAttempt": "2026-12-18T11:41:30+07:00",
@@ -6522,83 +6523,6 @@
  },
  "queue": [
   {
-   "id": "power.policy",
-   "tier": "C",
-   "title": "Tab Policy Điện: cẩm nang cơ chế (quy hoạch, giá điện, thị trường, thuế, môi trường) và tra cứu văn bản",
-   "since": "2026-12-19T07:43:03+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Từ 10/5/2025: Tăng 4,8% giá bán lẻ điện sinh hoạt - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMioAFBVV95cUxOX1RZbmNJVDRvRUpsYmliam1wTzRIbENGckI4em82TkdHeVNSSFJVV1dma0I3OHN6djVHMG1PU2lKWWRPTy1MY0VtOTAyMEFwQUxjeWRNcHpaaUk0WnNJZ2s3YjhTcWlXekZuM1dVekRUOGxDSllrMzc4RjVoZF96Y2xlNTI4QzJQZjVIaHlwVGhzOW5HNHh6UUZtV214Z2k4?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Bảo đảm cung ứng điện và điều chỉnh Quy hoạch điện VIII - baochinhphu.vn — https://news.google.com/rss/articles/CBMingFBVV95cUxPNWxaYVBURGp0dkRZckNFVlZDNkpqQTBWTDRSQUFPelZFQ1RZSGhFWXU0N1A0d0g3NHdVb19WMWVnN25qTndfRXo1MmJFQkxTRHVTU0RKNDBzWjMzU0tTczEtRUl6cVkwRGNWeGVUWDM1TVI1aG9yOE1vNFFqYkJLSlpuNWlWUnM4djRMQW8tek9ieTRSUEFtekpSVlBQUQ?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-20T07:43:09+07:00",
-     "what": "Bộ Công Thương lập Hội đồng 26 thành viên thẩm định điều chỉnh Quy hoạch điện VIII - Laodong.vn — https://news.google.com/rss/articles/CBMiwgFBVV95cUxOMXpqQ0lGUDBEeXVvOFYzM0VpQ3lCRktZWUpYRFFjUklGZ0tnVlhSbko1LS1JSU5rMmdNTW11eERmTWlYaS11ZVU3RjZraEFocDNtYzhuS2Q0ajZSbHNnYnpiWjdjMzNiWXJCMGdjZm42Yy1ITkN1LXZfNmxZczVKSGYyZG5rTldfUzBHMXhFYW1qQTNNYWRzQXA0UnlzUUx3blVYNEtVOVQ5MWJvMEcxUXdVT2loMVdNTHRsOWZ3SnJkQQ?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Quyết định 3244/QĐ-BCT 2026 phê duyệt khung giá phát điện nhà máy nhiệt điện than - LuatVietnam — https://news.google.com/rss/articles/CBMixwFBVV95cUxPZmpHWkJHU0c5eXg5aDU5ZUE3U0pxRXY1NWhPVGE4NTJyZUk4ZExTMnhTMXBOOTkwU2RGaVBMblloMUJTV1dkZjZwYUM3Y3pXRjF5S1JoRVUtWENGZHZvRDd5dnNIWDJSd2liYzZJekd1cG5vTDVWU1NoOXcwc3FqaDktNHZabmpaTm1yamI3U0RJbGFNN2N0eVZBRjQ2YkYydWZmNDNJSHZDTWpUYkI4VEdmUG51NVRmN09mc2loZWlqaTJJazVj?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Đề xuất EVN không còn lập khung giá phát điện từ năm 2027 - CafeF — https://news.google.com/rss/articles/CBMingFBVV95cUxQLW9GVTBjTVJqUUdtb3BWdGVZSVFwcjNSeWdsMjVOdEdTWnMybmppYWNITjI5MlZrcG5yR2o5dEFTSEZ6WjhOc3FBSTRBeDhYQ3hybUI3bDRmZHhLQW83REtnWUJnTllLUTVYMkZQOFJQTnV5VTZndExxUkRYcjEwNGE2VWUzVjlwOTYydHk4Uno3Y1ExaGg3eC1MZXBZUQ?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Minh bạch giá điện: Đề xuất tước quyền lập khung giá phát điện của EVN từ 2027 - 24HMoney — https://news.google.com/rss/articles/CBMiuwFBVV95cUxQX0c5ckNBaFdSSnEybjBKYm5TaXRuRjA2RW1QZkh6SjNlR3lVeDRBOXRqWHNwQTJBWkdWSEtZdVR1MlhaMk1mMlZCV3ZNOTd2eFZXbV9lMDZ2SkhNVS1DeFdmeUthMkRzTnFUUGFRYWVfQ0hrVTVEWmhsdUdRSTBNRXJTTjJGNGtUclF6YV9MNU5UU2VLT0hQbkRTZVg3YWVKUW0tR1FaZW14Rkg0TnFpT2UzUTFiSlRHbTY0?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Đề xuất đưa khoản lỗ khoảng 45.000 tỷ đồng của EVN vào giá bán lẻ điện, loạt doanh nghiệp được kỳ vọng hưởng lợi - Tạp chí Kinh tế chứng kho — https://news.google.com/rss/articles/CBMi1AFBVV95cUxPLU1DOUt5V2RBeG5qWUN3ZUZmNG5fWmlUelZuVkM3cE5RckowWjllQTYyX0NrQkhVNWdrTEpLQ2FTMmd4Q2JxUEdGZHotdXA1Q096dHNCdGRrbkRBVWxUVXVDdGlXVjh2UjhUXzBud1BBSmo3c1Mtb1phRDJTZ1Itb0ZDZVVHTWpUSFNDYW5DOFdOcjc4b1dMTEl5dWtCS25Va1hUX3ZhOHRyaU8xNzFfRlEybTV5ekZiOG5mWFVkb0Y3bDVwUlJqUW1LWDJfSThiaHo3UA?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Khung giá phát điện, ai quản là hợp lý? - Thanh Niên — https://news.google.com/rss/articles/CBMihwFBVV95cUxNSEVkM2FUUTQzXy1Ld3gybmtvc3BZTTk3YjZ0TXpkTTVGQzZ3R29NOWkzWXVpZTlmdVRUS0FFa2gwdmxyMzV2UC1xenhqX3pQYVZzN0NScVpBVTdTbzJWNE83dHFPaVVXb19GNk1tRGtxd3hIQUl1SWR6aEpRRzJxX3pFTUFuX0U?oc=5"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Longform | TS Lê Quốc Phương: Nghị định 384/2026/NĐ-CP là bước chuyển trong quản lý xuất xứ hàng hóa — /tin-tuc/ts-le-quoc-phuong-nghi-dinh-384-la-buoc-chuyen-trong-quan-ly-xuat-xu-hang-hoa.html"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Tổng hợp danh sách văn bản về khung giá phát điện 2026 ở các loại hình [Cập nhật] - LuatVietnam — https://news.google.com/rss/articles/CBMi1wFBVV95cUxPX2s4akhDZkZYWGpKUXpnS3pTYk9XTGtLR2RmMVgybEYzZ290OEsySFFYbG91TVo3b2Vud1RCR0dETUhzbTlFVzFsWHl1bEpxdzlTdlFWWnNTUnlSdnlZQkJHeFBJOXhVNVJXT0V1cmxETEt4al8tNGdZMjl6WkdXWXR4WVhSZmNLT2UxOHBFMTQ1Vlkxam9YMjh6N0RWdldlT2djSURPVVcxYkJSZVl5MzlYSVhSd042VXFFS1RVbXZRc1lLOHlOQmxyRFJ4aWZVc1J1RTA0OA?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Khung giá phát điện, ai quản là hợp lý? - Báo Thanh Niên — https://news.google.com/rss/articles/CBMihwFBVV95cUxNSEVkM2FUUTQzXy1Ld3gybmtvc3BZTTk3YjZ0TXpkTTVGQzZ3R29NOWkzWXVpZTlmdVRUS0FFa2gwdmxyMzV2UC1xenhqX3pQYVZzN0NScVpBVTdTbzJWNE83dHFPaVVXb19GNk1tRGtxd3hIQUl1SWR6aEpRRzJxX3pFTUFuX0U?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Điều chỉnh giá bán lẻ điện bình quân từ ngày 01 tháng 11 năm 2026 - Tập đoàn Điện lực Việt Nam (EVN) — https://news.google.com/rss/articles/CBMigAJBVV95cUxNeVF4djVXb1FITHlUWUNZMVVrVXV1SjJCblNSOVNUcnFzOExxSGR6WmtKaVd4Z212YmYwdGhSejlpTjNsY1hGQTBDY083QUhXM3hTbWZ3Rl9ZT3Jtek5FZ2hIZ0ZvNmtXZllTb1F6dmlUeUJDZEQwTG4yRDkzSEZyWEpibjh0SzZOaElBc190V09hWjFvZW9RYTlZcU5CYnlfaks2eWRXT09mM1J6Q3B0UXJrcTY0STliVldNSldGeW4wdlNONUJMQ01XQ1dQeEV2WHVSV1VjdEpvaXdCVXp5MFdpOE5xeW95VXp3NVYzVnVoaFdfYlE5NjVSMTJiQXVt?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Đề xuất áp dụng giá bán lẻ điện sản xuất đối với hoạt động của trung tâm dữ liệu - petrotimes.vn — https://news.google.com/rss/articles/CBMitAFBVV95cUxQZmVyWEhOVjJ1ckNaWnl0cEl4ZXNNRzRCYWh4dFVUel9sVkxKVHp0Tk94N0VpeGVQeFB2bGU4aGp2ZVVTZER4YkZLU0NFLUVMV2FjZjFfR096R3duSGpnd3N3Rjk0VVV3aTBzWWN2Q0hlenhrX1p3aEVmV0FBbnl1QmxfVWdyemsxazlDTGdOa2pYTDZHb254ZnJoeGExX0U4LXlsdTJpZnVPSnR3ZU9MOFNmeTE?oc=5"
-    }
-   ]
-  },
-  {
    "id": "port.throughput",
    "tier": "C",
    "title": "Hàng hóa, container qua cảng toàn quốc, Hải Phòng, Cái Mép; sản lượng doanh nghiệp; cung – cầu cụm cảng",
@@ -8633,7 +8557,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-23T07:43:16+07:00",
+ "updatedAt": "2026-12-23T13:02:09+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",

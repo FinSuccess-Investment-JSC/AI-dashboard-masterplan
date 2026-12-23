@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-18",
+ "as_of": "2026-12-23",
  "about": "Dữ liệu tab Policy / Tax / Trade ngành Điện. Mỗi số có nguồn đã mở; số trích từ tài liệu có dòng tương ứng trong data/power/evidence.json. Sửa file này rồi chạy python scripts/build_power_policy.py.",
  "groups": [
   {
@@ -2351,6 +2351,53 @@
     {
      "label": "Bộ Công Thương 09/12/2026",
      "url": "https://moit.gov.vn/tin-tuc/phat-trien-nang-luong/bo-cong-thuong-cong-bo-ban-tong-hop-giai-trinh-tiep-thu-y-kien-gop-y-ve-du-thao-thong-tu-sua-doi-bo-sung-thong-tu-so-60-.html",
+     "kind": "cơ quan nhà nước"
+    }
+   ]
+  },
+  {
+   "expiration_date": "",
+   "last_verified_at": "2026-12-23",
+   "data_confidence": "Medium",
+   "impact_from": "",
+   "policy_id": "draft-tt09-amend-2026",
+   "short_name": "Dự thảo sửa TT 09/2025 (khung giá phát điện)",
+   "policy_name": "Dự thảo Thông tư sửa đổi, bổ sung Thông tư 09/2025/TT-BCT về khung giá phát điện và nhập khẩu điện",
+   "issuing_authority": "Bộ Công Thương (dự thảo)",
+   "document_number": "Chưa ban hành",
+   "issue_date": "",
+   "effective_date": "",
+   "policy_status": "Draft",
+   "policy_category": "price",
+   "applicable_technologies": [
+    "hydro",
+    "solar",
+    "wind"
+   ],
+   "applicable_assets": "Khung giá phát điện từ năm 2027; nhập khẩu điện",
+   "previous_regulation": "TT 09/2025/TT-BCT: EVN lập khung giá phát điện.",
+   "regulatory_change": "Chuyển trách nhiệm lập khung giá từ EVN sang đơn vị vận hành hệ thống điện và thị trường điện từ khung giá 2027; thêm bước lấy ý kiến công khai tối thiểu 7 ngày; hợp đồng đã ký không đàm phán lại khi khung giá năm mới ban hành; năm chưa có khung mới thì dùng khung năm liền trước làm cơ sở đàm phán. Thủy điện xác định theo suất đầu tư và sản lượng; mặt trời/gió chia theo vùng kinh tế - xã hội.",
+   "radar_change": "Dự thảo lấy ý kiến 13/11–14/12/2026; dự kiến trình Bộ trưởng ký trong tháng 12/2026; chưa ban hành.",
+   "impact_mechanism": "Nếu ban hành, đổi cơ chế lập khung giá (bớt xung đột lợi ích của bên mua lớn nhất) và cách tính khung thủy điện; hợp đồng đã ký không bị đàm phán lại.",
+   "channel": "Cơ quan lập khung giá → trần giá → giá hợp đồng PPA mới",
+   "financial_drivers": [
+    "revenue"
+   ],
+   "impact_horizon": "medium",
+   "direction": "Uncertain",
+   "impact_level": "nq",
+   "impact_basis": "Chưa định lượng được tác động: dự thảo chưa ban hành.",
+   "exposed_companies": [],
+   "implementation": "Bộ trưởng Bộ Công Thương ký ban hành sau khi hoàn thiện dự thảo.",
+   "monitoring_indicators": [
+    "Thông tư ban hành và hiệu lực",
+    "Khung giá năm 2027 do đơn vị nào lập"
+   ],
+   "primary_source_url": "https://tapchicongthuong.vn/bo-cong-thuong-hoan-thien-du-thao-quy-dinh-ve-khung-gia-phat-dien-va-nhap-khau-dien-567771.htm",
+   "sources": [
+    {
+     "label": "Tạp chí Công Thương 20/11/2026 · Dự thảo sửa TT 09/2025",
+     "url": "https://tapchicongthuong.vn/bo-cong-thuong-hoan-thien-du-thao-quy-dinh-ve-khung-gia-phat-dien-va-nhap-khau-dien-567771.htm",
      "kind": "cơ quan nhà nước"
     }
    ]
