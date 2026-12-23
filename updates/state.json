@@ -28,15 +28,15 @@
   },
   "comparison.financials": {},
   "bank.wi.daily": {
-   "lastAttempt": "2026-12-18T11:41:34+07:00",
-   "lastSuccess": "2026-12-18T11:41:34+07:00",
-   "lastNote": "wi_ingest: lãi suất huy động 12T (18/12), liên NH ON 2,00% (17/12), OMO hút ròng 13.124 tỷ (17/12), tỷ giá TT 25.725 (18/12), VN10Y 4,506%, P/E VNINDEX 10,49 (18/12), TPDN ngân hàng. Lỗi riêng: gbond_primary_auctions (thiếu cột winning_yield do phiên thất bại), sector_ratio_daily_107 rỗng (v3).",
+   "lastAttempt": "2026-12-23T14:02:39+07:00",
+   "lastSuccess": "2026-12-23T14:02:39+07:00",
+   "lastNote": "LS huy động, liên NH, OMO, tỷ giá, TPCP, định giá, tin tức đến 22-23/12/2026",
    "quiet": 0
   },
   "bank.wi.monthly": {
-   "lastAttempt": "2026-12-18T11:41:34+07:00",
-   "lastSuccess": "2026-12-18T11:41:34+07:00",
-   "lastNote": "Tín dụng T9/2026 +16,81% YoY/+11,69% YTD; huy động T9 +14,09% YoY/+9,53% YTD; tín dụng theo ngành T9; GDP/FX dự báo (MBS 16/12, Vietcap 9/12). Lỗi: macro_forecast_rates_credit thiếu cột scenario (dòng OCBC) → giữ số 22/10. Tiền gửi dân cư/TCKT vẫn T8. build_bank_wi OK; test_bank_wi + test_wi_ingest 26 OK.",
+   "lastAttempt": "2026-12-23T14:02:39+07:00",
+   "lastSuccess": "2026-12-23T14:02:39+07:00",
+   "lastNote": "tín dụng T10/2026 +16,25% yoy; vĩ mô T11/2026; dự báo MBS 17/12",
    "quiet": 0
   },
   "bank.wi.quarterly": {
@@ -340,9 +340,9 @@
    "lastNote": "XK dệt may 9T/2026 35,72 tỷ USD +3,3%"
   },
   "port.wi.weekly": {
-   "lastAttempt": "2026-12-15T09:17:15+07:00",
-   "lastSuccess": "2026-12-15T09:17:15+07:00",
-   "lastNote": "Wi: 4 ngành cập nhật (merge kho _archive, build_sector_public xong 15/12). Định giá ngành sector_id cũ rỗng ở nguồn Wi (dùng nguồn công khai)",
+   "lastAttempt": "2026-12-23T14:02:38+07:00",
+   "lastSuccess": "2026-12-23T14:02:38+07:00",
+   "lastNote": "BDI đến 22/12/2026 = 3.277 (indicator 205629 lỗi 404 phía Wi, giữ số cũ)",
    "quiet": 0
   },
   "port.freight": {
@@ -399,15 +399,15 @@
    "quiet": 0
   },
   "seafood.wi.monthly": {
-   "lastAttempt": "2026-12-18T11:41:36+07:00",
-   "lastSuccess": "2026-12-18T11:41:36+07:00",
-   "lastNote": "macro (5 sửa), commodity, us_eu_imports_vn, us_imports_total; XK thủy sản T11 1.117,7 tr USD; giá cá tra 35 (11/12).",
+   "lastAttempt": "2026-12-23T14:02:38+07:00",
+   "lastSuccess": "2026-12-23T14:02:38+07:00",
+   "lastNote": "XK thủy sản T11/2026: tổng 1.117,7 tr USD (Mỹ 168,1; TQ 229,1; Nhật 174,6; Hàn 85,6). Wi sửa 5 số",
    "quiet": 0
   },
   "seafood.wi.weekly": {
-   "lastAttempt": "2026-12-16T09:24:56+07:00",
-   "lastSuccess": "2026-12-16T09:24:56+07:00",
-   "lastNote": "giá thủy sản/thức ăn đến 16/12/2026",
+   "lastAttempt": "2026-12-23T14:02:38+07:00",
+   "lastSuccess": "2026-12-23T14:02:38+07:00",
+   "lastNote": "giá cá tra/tôm đến 18/12/2026, khô đậu/ngô CBOT đến 23/12",
    "quiet": 0
   },
   "seafood.duties": {
@@ -433,9 +433,9 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 09/10/2026 (Wi mới + evidence.json); không cần rà lần đầu"
   },
   "port.wi.valuation": {
-   "lastAttempt": "2026-12-18T15:14:17+07:00",
-   "lastSuccess": "2026-12-18T15:14:17+07:00",
-   "lastNote": "Audit 18/12 line 17 [partial]: Map 309/186/185/183/182 → 534/528/527/536/537; khối mới sector_ratio_v3 (pe, pb, market_cap_bn) đến phiên 2026-12-18; lịch sử v2 (đến 2026-10-09) trích từ git bf511f4fa vào _archive. | Trang chưa đọc sector_ratio_v3 (chờ analyst quyết cách hiển thị).",
+   "lastAttempt": "2026-12-23T14:02:38+07:00",
+   "lastSuccess": "2026-12-23T14:02:38+07:00",
+   "lastNote": "định giá phân ngành đến 23/12/2026",
    "quiet": 0
   },
   "agri.wi.valuation": {
@@ -445,9 +445,9 @@
    "quiet": 0
   },
   "seafood.wi.valuation": {
-   "lastAttempt": "2026-12-18T15:14:18+07:00",
-   "lastSuccess": "2026-12-18T15:14:18+07:00",
-   "lastNote": "Audit 18/12 line 19 [partial]: Map 238/235 → 577/582; khối mới sector_ratio_v3 (pe, pb, market_cap_bn) đến phiên 2026-12-18; lịch sử v2 (đến 2026-10-09) trích từ git bf511f4fa vào _archive. | Trang chưa đọc sector_ratio_v3 (chờ analyst quyết cách hiển thị).",
+   "lastAttempt": "2026-12-23T14:02:38+07:00",
+   "lastSuccess": "2026-12-23T14:02:38+07:00",
+   "lastNote": "định giá phân ngành đến 23/12/2026",
    "quiet": 0
   },
   "shipping.wi.daily": {
@@ -757,9 +757,10 @@
   },
   "steel.ai.cycle": {},
   "steel.wi.weekly": {
-   "lastAttempt": "2026-12-14T09:22:41+07:00",
-   "lastSuccess": "2026-12-14T09:22:41+07:00",
-   "lastNote": "Wi 14/12/2026: thép thô VN đến 11/2026 (2.254,9 nghìn tấn), CN đến 10/2026; giá HRC/phế/quặng/than cốc đến 11–13/12; XK thép 11/2026 823 triệu USD"
+   "lastAttempt": "2026-12-23T14:02:39+07:00",
+   "lastSuccess": "2026-12-23T14:02:39+07:00",
+   "lastNote": "CB300, tôn HS, phế, than cốc, quặng đến 22-23/12/2026",
+   "quiet": 0
   },
   "steel.wi.monthly": {
    "lastAttempt": "2026-12-18T11:41:35+07:00",
@@ -828,9 +829,9 @@
    "quiet": 0
   },
   "port.wi.portwatch": {
-   "lastAttempt": "2026-12-18T11:41:36+07:00",
-   "lastSuccess": "2026-12-18T11:41:36+07:00",
-   "lastNote": "portwatch_vn tới 2026-11 (36 sửa), macro_transport (13 sửa), BDI. Id 205629 vẫn 404.",
+   "lastAttempt": "2026-12-23T14:02:38+07:00",
+   "lastSuccess": "2026-12-23T14:02:38+07:00",
+   "lastNote": "PortWatch VN T11/2026 (container XK 2,00 tr tấn; NK 2,77). Wi sửa 15 số",
    "quiet": 0
   },
   "port.price-margin": {
@@ -853,9 +854,10 @@
   },
   "power.calendar": {},
   "seafood.wi.us-imports": {
-   "lastAttempt": "2026-11-27T09:19:55+07:00",
-   "lastSuccess": "2026-11-27T09:19:55+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-23T14:02:38+07:00",
+   "lastSuccess": "2026-12-23T14:02:38+07:00",
+   "lastNote": "Mỹ NK HS0304/0306 T10/2026; EU HS0304 T10/2026",
+   "quiet": 0
   },
   "seafood.duties.landed": {
    "lastAttempt": "2026-11-09T14:42:15+07:00",
@@ -1453,9 +1455,9 @@
    "quiet": 0
   },
   "steel.wi.daily": {
-   "lastAttempt": "2026-12-18T11:41:35+07:00",
-   "lastSuccess": "2026-12-18T11:41:35+07:00",
-   "lastNote": "Đầu vào thép ngày tới 2026-12-17 (trước 2026-12-04); CB300 HPG 14,21 (18/12).",
+   "lastAttempt": "2026-12-23T14:02:39+07:00",
+   "lastSuccess": "2026-12-23T14:02:39+07:00",
+   "lastNote": "giá ngày quặng/than cốc/phế/mạ kẽm TQ đến 22/12/2026",
    "quiet": 0
   },
   "power.cycle-market": {},
@@ -6752,20 +6754,6 @@
    ]
   },
   {
-   "id": "seafood.wi.monthly",
-   "tier": "B",
-   "title": "Wi: XK thủy sản tổng và theo Mỹ, Trung Quốc, Nhật, Hàn",
-   "since": "2026-12-19T07:43:03+07:00",
-   "reasons": [
-    "lịch 19/12 07:00",
-    "lịch 20/12 07:00",
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "dairy.policy",
    "tier": "C",
    "title": "Sữa: VAT 2%, thuế TTĐB bia và nước giải khát, luật TMĐT, NĐ 24 vàng, lệ phí trước bạ, lương",
@@ -7122,17 +7110,6 @@
    ]
   },
   {
-   "id": "port.wi.portwatch",
-   "tier": "B",
-   "title": "Wi: PortWatch cấp quốc gia, hàng container xuất/nhập qua cảng VN (tháng)",
-   "since": "2026-12-19T07:43:03+07:00",
-   "reasons": [
-    "lịch 19/12 07:00",
-    "lịch 20/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "steel.public.china",
    "tier": "C",
    "title": "Thép Trung Quốc: CISA 10 ngày (MacroDataHub) + hải quan TQ theo lượng (CI)",
@@ -7189,38 +7166,6 @@
    "since": "2026-12-20T07:43:09+07:00",
    "reasons": [
     "lịch 20/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "seafood.wi.us-imports",
-   "tier": "B",
-   "title": "Wi: Mỹ NK HS 0304/0306 theo nước, EU NK HS 0304 từ VN",
-   "since": "2026-12-20T07:43:09+07:00",
-   "reasons": [
-    "lịch 20/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "bank.wi.daily",
-   "tier": "B",
-   "title": "Wi: lãi suất huy động, liên ngân hàng, OMO, tỷ giá, TPCP, định giá, tin tức",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "bank.wi.monthly",
-   "tier": "B",
-   "title": "Wi: tiền gửi, cung tiền, tín dụng, tín dụng theo ngành, vĩ mô, dự báo, TPDN",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
    ],
    "signals": []
   },
@@ -7351,16 +7296,6 @@
    "signals": []
   },
   {
-   "id": "steel.wi.weekly",
-   "tier": "B",
-   "title": "Wi: CB300, tôn Hoa Sen, thép phế, than cốc, quặng, mạ kẽm TQ",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "construction.hot-topics",
    "tier": "C",
    "title": "Chủ đề nóng: luồng tin dự án, giải ngân, nhà thầu, vật liệu (Tiêu điểm → Tin mới nhất → Chủ đề đang theo dõi)",
@@ -7425,16 +7360,6 @@
    "signals": []
   },
   {
-   "id": "port.wi.weekly",
-   "tier": "B",
-   "title": "Wi: Baltic Dry Index",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "agri.wi.weekly",
    "tier": "B",
    "title": "Wi: heo hơi, gạo nội địa, Robusta, TSR20, ngô, khô đậu CBOT",
@@ -7445,41 +7370,7 @@
    "signals": []
   },
   {
-   "id": "seafood.wi.weekly",
-   "tier": "B",
-   "title": "Wi: giá cá tra nguyên liệu, cá giống, tôm thẻ 50 con; khô đậu, ngô CBOT",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "port.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "agri.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "seafood.wi.valuation",
    "tier": "B",
    "title": "Wi: định giá phân ngành (P/E, P/B, vốn hóa) theo phiên",
    "since": "2026-12-21T07:44:10+07:00",
@@ -7709,18 +7600,6 @@
    "since": "2026-12-21T07:44:10+07:00",
    "reasons": [
     "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "steel.wi.daily",
-   "tier": "B",
-   "title": "Wi: giá ngày quặng sắt DCE/spot, than luyện cốc spot, thép phế LME SC, thép thanh spot TQ",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
    ],
    "signals": []
   },
@@ -7978,7 +7857,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-23T13:04:14+07:00",
+ "updatedAt": "2026-12-23T14:02:39+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -8101,11 +7980,11 @@
    }
   },
   {
-   "at": "2026-12-23T13:04:14+07:00",
+   "at": "2026-12-23T14:02:39+07:00",
    "B": {
-    "items": 31,
+    "items": 20,
     "firstReview": 0,
-    "oldestDays": 4,
+    "oldestDays": 2,
     "stuck": 0
    },
    "C,D": {
