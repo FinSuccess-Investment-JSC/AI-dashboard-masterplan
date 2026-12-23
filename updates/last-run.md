@@ -1,4 +1,4 @@
-# Lịch cập nhật — 23/12/2026 14:02
+# Lịch cập nhật — 23/12/2026 14:03
 
 - Hàng chờ: B 20 mục (lần đầu 0, cũ nhất 2 ngày) · C,D 56 mục (lần đầu 0, cũ nhất 4 ngày)
 - → hàng chờ [C] power.evn-reservoirs: lịch 21/12 07:00
