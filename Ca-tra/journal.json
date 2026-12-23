@@ -2,6 +2,18 @@
  "sector": "Ca-tra",
  "entries": [
   {
+   "id": "ai-px-Ca-tra-pangasius-2026-12-18",
+   "date": "2026-12-18",
+   "type": "data",
+   "title": "Cá tra nguyên liệu Đồng Tháp 35,0 nghìn đồng/kg ngày 18/12/2026, −4,8% so với cuối tháng 11",
+   "bodyHtml": "<p>Giá cá tra nguyên liệu Đồng Tháp (data/seafood-public-data.json) 35,0 nghìn VND/kg ngày 18/12/2026, giảm 4,76% so với 27/11/2026 (36,75) nhưng tăng 12,9% so với 28/08/2026 (31,0). Chuỗi là chuỗi cuối tháng, điểm cuối là giữa tháng.</p><p>Chưa xác định được nguyên nhân của mức giảm từ nguồn công khai. Bối cảnh: VietnamPlus nêu từ tháng 7 đến tháng 11/2026 giá cá tra nguyên liệu trong nước tăng 25,2% (29,3 lên 36,7 nghìn đồng/kg). Các bài báo khác ghi giá thu mua 37–38 nghìn đồng/kg ở Đồng Tháp, An Giang; lệch với số trên dashboard, analyst nên kiểm nguồn.</p><p><i>Nguồn: <a href=\"https://www.vietnamplus.vn/nganh-ca-tra-dat-muc-tieu-nam-2027-xuat-khau-24-ty-usd-post1152387.vnp\">VietnamPlus</a>, ngày 18/12/2026.</i></p>",
+   "body": "Cá tra Đồng Tháp 35,0 nghìn đ/kg (18/12/2026), -4,76% so với 27/11 (36,75), +12,9% so với 28/08 (31,0). Chưa xác định được nguyên nhân giảm.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "VietnamPlus",
+   "ts": 1798022143363
+  },
+  {
    "id": "ai-px-Ca-tra-pangasius-2026-12-04",
    "date": "2026-12-04",
    "type": "data",

@@ -2,6 +2,18 @@
  "sector": "Chan-nuoi",
  "entries": [
   {
+   "id": "ai-px-Chan-nuoi-hog-2026-12-22",
+   "date": "2026-12-22",
+   "type": "data",
+   "title": "Heo hơi toàn quốc 51 nghìn đồng/kg ngày 22/12/2026, −6,1% so với cuối tháng 11",
+   "bodyHtml": "<p>Giá heo hơi toàn quốc (data/agri-public-data.json) 51 nghìn VND/kg ngày 22/12/2026, giảm 6,13% so với 30/11/2026 (54,33) và giảm 10,0% so với 30/09/2026 (56,67). Chuỗi cuối tháng nên điểm cuối là giữa kỳ.</p><p>Báo Lao Cai (11/12/2026) ghi giá thu mua giảm 1.000 đồng/kg ở nhiều địa phương, còn 49–55 nghìn đồng/kg; Báo Văn hóa (14/12) ghi miền Bắc dưới 51 nghìn đồng/kg. Các bài này chưa nêu rõ nguyên nhân; nguyên nhân chưa xác định được từ nguồn công khai.</p><p><i>Nguồn: <a href=\"https://baolaocai.vn/gia-lon-hoi-hom-nay-11122026-dong-loat-giam-tai-19-tinh-thanh-pho-post916638.html\">Báo Lào Cai</a>, <a href=\"https://baovanhoa.vn/gia-heo-hoi-hom-nay-14-12-2026-mien-bac-duoi-nguong-51-000-dong-kg.html\">Báo Văn hóa</a>, ngày 22/12/2026.</i></p>",
+   "body": "Heo hơi 51 nghìn đ/kg (22/12/2026), -6,13% so với 30/11 (54,33), -10,0% so với 30/09 (56,67). Chưa xác định được nguyên nhân.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "Báo Lào Cai, Báo Văn hóa",
+   "ts": 1798022143363
+  },
+  {
    "id": "ai-px-Chan-nuoi-hog-2026-12-16",
    "date": "2026-12-16",
    "type": "data",

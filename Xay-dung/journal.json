@@ -2,6 +2,18 @@
  "sector": "Xay-dung",
  "entries": [
   {
+   "id": "ai-px-Xay-dung-asphalt-2026-12-22",
+   "date": "2026-12-22",
+   "type": "data",
+   "title": "Nhựa đường SHFE 4.245 CNY/tấn ngày 22/12/2026, −2,0% so với cuối tháng 11",
+   "bodyHtml": "<p>Nhựa đường SHFE (data/construction-public-data.json) 4.245 CNY/tấn ngày 22/12/2026, giảm 1,96% so với 30/11/2026 (4.330) và giảm 16,62% so với 30/09/2026 (5.091). Chuỗi cuối tháng nên điểm cuối là giữa kỳ.</p><p>Chưa xác định được nguyên nhân từ nguồn công khai. Tìm kiếm chỉ thấy số quy USD của MeltValue (3/12/2026: 651,77 USD/tấn), không có giá CNY tháng 12 để đối chiếu.</p><p><i>Nguồn: <a href=\"https://meltvalue.com/bitumen-price\">MeltValue</a>, ngày 22/12/2026.</i></p>",
+   "body": "Nhựa đường SHFE 4.245 CNY/tấn (22/12/2026), -1,96% so với 30/11 (4.330), -16,62% so với 30/09 (5.091). Chưa xác định nguyên nhân.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "MeltValue",
+   "ts": 1798022143363
+  },
+  {
    "id": "ai-px-Xay-dung-asphalt-2026-12-17",
    "date": "2026-12-17",
    "type": "data",

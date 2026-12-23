@@ -2,6 +2,18 @@
  "sector": "Van-tai-bien",
  "entries": [
   {
+   "id": "ai-px-Van-tai-bien-bdti-2026-12-22",
+   "date": "2026-12-22",
+   "type": "data",
+   "title": "Baltic Dirty Tanker Index 4.315 điểm ngày 22/12/2026, −14,4% so với cuối tháng 11",
+   "bodyHtml": "<p>BDTI (data/shipping-public-data.json) ở 4.315 điểm ngày 22/12/2026, giảm 14,38% so với điểm cuối tháng 11 (30/11/2026: 5.040) và giảm 21,53% so với cuối tháng 9 (30/09/2026: 5.499). Chuỗi là chuỗi cuối tháng nên điểm cuối là giữa kỳ, không phải một phiên.</p><p>Nguyên nhân từ nguồn công khai: Kpler (11/12/2026) nêu cước VLCC tiếp tục mềm do nhu cầu Trung Đông yếu; báo cáo tuần 18/12 nêu lượng tàu rảnh tăng ở mọi khu vực. Theo Signal Group, BDTI ở 4.689 ngày 15/12, giảm 9,9% so với tuần trước.</p><p><i>Nguồn: <a href=\"https://www.kpler.com/blog/vlcc-rates-search-for-a-floor-as-mrs-surge\">Kpler</a>, <a href=\"https://www.seatrade-maritime.com/tankers/tanker-and-bulk-carrier-rates-ease-as-year-end-approaches\">Seatrade Maritime</a>, ngày 22/12/2026.</i></p>",
+   "body": "BDTI 4.315 điểm (22/12/2026), -14,38% so với 30/11 (5.040), -21,53% so với 30/09 (5.499). Cước VLCC mềm do nhu cầu Trung Đông yếu (Kpler).",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "Baltic Exchange, Kpler",
+   "ts": 1798022143363
+  },
+  {
    "id": "mmxshbgjt",
    "date": "2026-12-18",
    "type": "note",
