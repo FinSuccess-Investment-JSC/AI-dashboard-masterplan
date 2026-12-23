@@ -159,7 +159,7 @@
   }
   document.addEventListener('DOMContentLoaded', () => setTimeout(watchChains, 0));
   // Ngân hàng (05/11/2026): nhúng bank-dashboard bản ?embed=1 thay nội dung cũ; nội dung cũ vẫn trong file, mở bằng ?cu=1.
-  const BANK_EMBED = 'https://bank-dashboard-kappa-seven.vercel.app/';
+  const BANK_EMBED = 'https://pages.fisc.vn/finsuccess/finsuccess-macro/';
   const BANK_PAGES = {VCB:'vcb.html', BID:'bid.html', CTG:'index.html', TCB:'tcb.html', MBB:'mbb.html', ACB:'acb.html', STB:'stb.html', VPB:'vpb.html', HDB:'hdb.html'};
   // Chứng khoán (23/11/2026): cùng bank-dashboard, ck.html (ngành) hoặc dn.html?s=<MÃ> (10 CTCK), ?ma=SSI#fin chọn mã/tab.
   const CK_CODES = ['SSI','TCX','VCK','VPX','HCM','VCI','MBS','VND','SHS','VIX'];
