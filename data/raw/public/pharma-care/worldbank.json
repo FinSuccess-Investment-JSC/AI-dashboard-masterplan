@@ -6,7 +6,7 @@
 "unit":"giường/1.000 dân",
 "url":"https://api.worldbank.org/v2/country/VNM/indicator/SH.MED.BEDS.ZS",
 "lastupdated":"2026-12-16",
-"fetched_at":"2026-12-22T00:55:11Z",
+"fetched_at":"2026-12-23T01:01:13Z",
 "status":"ok",
 "records":{
 "1980":3.49729990959167,
@@ -39,7 +39,7 @@
 "unit":"bác sĩ/1.000 dân",
 "url":"https://api.worldbank.org/v2/country/VNM/indicator/SH.MED.PHYS.ZS",
 "lastupdated":"2026-12-16",
-"fetched_at":"2026-12-22T00:55:11Z",
+"fetched_at":"2026-12-23T01:01:13Z",
 "status":"ok",
 "records":{
 "1980":0.241,

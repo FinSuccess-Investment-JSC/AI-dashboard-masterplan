@@ -9,7 +9,7 @@
 "FBX11": "Trung Quốc/Đông Á → Bắc Âu",
 "FBX13": "Trung Quốc/Đông Á → Địa Trung Hải"
 },
-"checked": "2026-12-22",
+"checked": "2026-12-23",
 "note": "Trang chỉ hiện giá trị mới nhất; ngày = ngày script đọc trang (FBX công bố theo ngày làm việc). Cước container của hãng tàu/forwarder, không phải doanh thu cảng.",
 "days": {
 "2026-11-05": {
@@ -216,6 +216,13 @@
 "FBX13": 7311
 },
 "2026-12-22": {
+"FBX": 3584,
+"FBX01": 6811,
+"FBX03": 8616,
+"FBX11": 4497,
+"FBX13": 7311
+},
+"2026-12-23": {
 "FBX": 3584,
 "FBX01": 6811,
 "FBX03": 8616,
@@ -433,6 +440,13 @@
 "FBX03": 3.3,
 "FBX11": 1.05,
 "FBX13": 4.0
+},
+"2026-12-23": {
+"FBX": 2.65,
+"FBX01": 2.82,
+"FBX03": 3.3,
+"FBX11": 1.05,
+"FBX13": 4.0
 }
 },
 "quotes": {
@@ -640,6 +654,13 @@
 "FBX13": "{\"label\":\"FBX13\",\"value\":\"$7,311\",\"change\":\"+4%\""
 },
 "2026-12-22": {
+"FBX": "{\"label\":\"FBX\",\"value\":\"$3,584\",\"change\":\"+2.65%\"",
+"FBX01": "{\"label\":\"FBX01\",\"value\":\"$6,811\",\"change\":\"+2.82%\"",
+"FBX03": "{\"label\":\"FBX03\",\"value\":\"$8,616\",\"change\":\"+3.3%\"",
+"FBX11": "{\"label\":\"FBX11\",\"value\":\"$4,497\",\"change\":\"+1.05%\"",
+"FBX13": "{\"label\":\"FBX13\",\"value\":\"$7,311\",\"change\":\"+4%\""
+},
+"2026-12-23": {
 "FBX": "{\"label\":\"FBX\",\"value\":\"$3,584\",\"change\":\"+2.65%\"",
 "FBX01": "{\"label\":\"FBX01\",\"value\":\"$6,811\",\"change\":\"+2.82%\"",
 "FBX03": "{\"label\":\"FBX03\",\"value\":\"$8,616\",\"change\":\"+3.3%\"",

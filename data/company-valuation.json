@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "checked_at": "2026-12-22T07:34:38+07:00",
+ "checked_at": "2026-12-23T07:34:45+07:00",
  "provider": "VNDirect finfo",
  "method": "P/E, P/B, vốn hóa của VNDirect tại ngày tham chiếu, điều chỉnh theo giá đóng cửa phiên mới nhất; EPS, BVPS, số cổ phiếu giữ nguyên đến kỳ BCTC sau. median5: trung vị P/E, P/B theo ngày 5 năm gần nhất (VNDirect), bỏ giá trị ≤ 0; P/E hãng của VNDirect không point-in-time (mẫu số đổi bậc trước ngày công bố) và ngành chu kỳ ở đỉnh lợi nhuận có P/E dưới trung vị chưa chắc là rẻ (bẫy giá trị).",
  "units": {
@@ -17,859 +17,860 @@
   "POM": "không có giá đóng cửa ngày 2022-09-06",
   "TNH": "không có giá đóng cửa ngày 2025-05-05",
   "MFS": "không có giá đóng cửa ngày 2026-06-29",
+  "VTC": "không có giá đóng cửa ngày 2026-11-09",
   "TAR": "không có giá đóng cửa ngày 2026-08-06",
   "HNG": "không có giá đóng cửa ngày 2021-12-30",
   "CSM": "không có giá đóng cửa ngày 2026-10-26"
  },
- "data_hash": "78c164775e1e2bf6823ae4ed1edb05e8e8282c4066c74f3e26c1cf49ef7a1bec",
- "latest_observation": "2026-12-21",
+ "data_hash": "a00a902804514bbf575596a095d8d35ed6efe12898f751ff6aebff23e2d9810f",
+ "latest_observation": "2026-12-22",
  "companies": {
   "GAS": {
-   "date": "2026-12-21",
-   "close": 69.6,
-   "pe": 11.39,
-   "pb": 2.29,
-   "market_cap": 167941.3,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 70.7,
+   "pe": 11.57,
+   "pb": 2.33,
+   "market_cap": 170595.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/GAS",
    "median5": {
     "pe": 15.19,
     "pb": 2.83,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "BSR": {
-   "date": "2026-12-21",
-   "close": 21.3,
-   "pe": 3.81,
-   "pb": 1.28,
-   "market_cap": 106655.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 20.45,
+   "pe": 3.66,
+   "pb": 1.23,
+   "market_cap": 102399.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BSR",
    "median5": {
-    "pe": 8.97,
+    "pe": 8.96,
     "pb": 1.26,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1105,
     "n_pb": 1231
    }
   },
   "PLX": {
-   "date": "2026-12-21",
-   "close": 28.2,
-   "pe": 9.5,
-   "pb": 1.31,
-   "market_cap": 36487.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 27.8,
+   "pe": 9.36,
+   "pb": 1.29,
+   "market_cap": 35969.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PLX",
    "median5": {
     "pe": 20.49,
     "pb": 1.93,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "PVD": {
-   "date": "2026-12-21",
-   "close": 15.75,
-   "pe": 16.14,
-   "pb": 0.85,
-   "market_cap": 14611.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 15.6,
+   "pe": 15.99,
+   "pb": 0.84,
+   "market_cap": 14472.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PVD",
    "median5": {
-    "pe": 23.04,
+    "pe": 23.0,
     "pb": 0.94,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1115,
     "n_pb": 1239
    }
   },
   "PVS": {
-   "date": "2026-12-21",
-   "close": 26.2,
-   "pe": 7.67,
-   "pb": 1.03,
-   "market_cap": 16078.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 26.1,
+   "pe": 7.64,
+   "pb": 1.02,
+   "market_cap": 16017.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PVS",
    "median5": {
-    "pe": 17.74,
+    "pe": 17.73,
     "pb": 1.23,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "PVT": {
-   "date": "2026-12-21",
-   "close": 19.3,
-   "pe": 6.48,
-   "pb": 1.01,
-   "market_cap": 9976.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 18.6,
+   "pe": 6.25,
+   "pb": 0.98,
+   "market_cap": 9614.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PVT",
    "median5": {
     "pe": 8.78,
     "pb": 1.18,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "SBT": {
-   "date": "2026-12-21",
-   "close": 21.45,
-   "pe": 25.75,
-   "pb": 1.65,
-   "market_cap": 20511.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 21.4,
+   "pe": 25.69,
+   "pb": 1.64,
+   "market_cap": 20463.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SBT",
    "median5": {
     "pe": 17.62,
     "pb": 1.25,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "QNS": {
-   "date": "2026-12-21",
-   "close": 49.4,
-   "pe": 9.08,
+   "date": "2026-12-22",
+   "close": 49.5,
+   "pe": 9.07,
    "pb": 1.69,
-   "market_cap": 18208.9,
-   "basis_date": "2026-12-21",
+   "market_cap": 18180.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/QNS",
    "median5": {
     "pe": 9.04,
     "pb": 1.98,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "SLS": {
-   "date": "2026-12-21",
-   "close": 115.1,
-   "pe": 8.52,
+   "date": "2026-12-22",
+   "close": 116.0,
+   "pe": 8.59,
    "pb": 0.67,
-   "market_cap": 1127.1,
-   "basis_date": "2026-12-21",
+   "market_cap": 1135.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SLS",
    "median5": {
     "pe": 4.4,
     "pb": 1.33,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "LSS": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 7.48,
    "pe": 15.19,
    "pb": 0.38,
    "market_cap": 673.4,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/LSS",
    "median5": {
     "pe": 10.36,
     "pb": 0.48,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "KTS": {
-   "date": "2026-12-21",
-   "close": 19.9,
-   "pe": 29.75,
-   "pb": 0.39,
-   "market_cap": 100.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 18.0,
+   "pe": 26.91,
+   "pb": 0.35,
+   "market_cap": 91.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/KTS",
    "median5": {
     "pe": 6.82,
-    "pb": 0.75,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pb": 0.74,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1221,
-    "n_pb": 1173
+    "n_pb": 1174
    }
   },
   "VCB": {
-   "date": "2026-12-21",
-   "close": 45.3,
-   "pe": 9.08,
-   "pb": 1.49,
-   "market_cap": 378512.1,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 45.4,
+   "pe": 9.1,
+   "pb": 1.5,
+   "market_cap": 379347.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VCB",
    "median5": {
     "pe": 14.89,
     "pb": 2.82,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "CTG": {
-   "date": "2026-12-21",
-   "close": 28.8,
-   "pe": 5.26,
+   "date": "2026-12-22",
+   "close": 28.65,
+   "pe": 5.23,
    "pb": 1.08,
-   "market_cap": 223688.0,
-   "basis_date": "2026-12-21",
+   "market_cap": 222523.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/CTG",
    "median5": {
     "pe": 8.51,
     "pb": 1.36,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1216,
     "n_pb": 1239
    }
   },
   "BID": {
-   "date": "2026-12-21",
-   "close": 24.1,
-   "pe": 6.38,
-   "pb": 1.12,
-   "market_cap": 221129.1,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 23.65,
+   "pe": 6.27,
+   "pb": 1.1,
+   "market_cap": 217000.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BID",
    "median5": {
     "pe": 11.63,
     "pb": 2.03,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TCB": {
-   "date": "2026-12-21",
-   "close": 19.45,
-   "pe": 7.22,
-   "pb": 1.11,
-   "market_cap": 206741.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 19.4,
+   "pe": 7.2,
+   "pb": 1.1,
+   "market_cap": 206209.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TCB",
    "median5": {
     "pe": 7.94,
     "pb": 1.24,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "VPB": {
-   "date": "2026-12-21",
-   "close": 18.9,
-   "pe": 6.06,
-   "pb": 1.01,
-   "market_cap": 189000.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 19.05,
+   "pe": 6.11,
+   "pb": 1.02,
+   "market_cap": 190500.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VPB",
    "median5": {
     "pe": 10.57,
     "pb": 1.28,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "MBB": {
-   "date": "2026-12-21",
-   "close": 17.35,
-   "pe": 5.37,
-   "pb": 1.11,
-   "market_cap": 174692.8,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 17.5,
+   "pe": 5.41,
+   "pb": 1.12,
+   "market_cap": 176203.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/MBB",
    "median5": {
     "pe": 6.16,
     "pb": 1.29,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "ACB": {
-   "date": "2026-12-21",
-   "close": 19.25,
-   "pe": 6.94,
-   "pb": 1.07,
-   "market_cap": 111735.1,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 19.3,
+   "pe": 6.96,
+   "pb": 1.08,
+   "market_cap": 112025.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/ACB",
    "median5": {
     "pe": 6.91,
     "pb": 1.4,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HDB": {
-   "date": "2026-12-21",
-   "close": 20.25,
-   "pe": 6.83,
+   "date": "2026-12-22",
+   "close": 20.2,
+   "pe": 6.81,
    "pb": 1.47,
-   "market_cap": 131763.9,
-   "basis_date": "2026-12-21",
+   "market_cap": 131438.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HDB",
    "median5": {
     "pe": 6.59,
     "pb": 1.52,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1245,
     "n_pb": 1245
    }
   },
   "TPB": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 12.0,
    "pe": 4.53,
    "pb": 0.82,
    "market_cap": 38281.6,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TPB",
    "median5": {
-    "pe": 7.05,
+    "pe": 7.04,
     "pb": 1.18,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "VIB": {
-   "date": "2026-12-21",
-   "close": 13.1,
-   "pe": 6.34,
+   "date": "2026-12-22",
+   "close": 13.05,
+   "pe": 6.31,
    "pb": 0.98,
-   "market_cap": 48933.6,
-   "basis_date": "2026-12-21",
+   "market_cap": 48746.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VIB",
    "median5": {
     "pe": 7.02,
     "pb": 1.44,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "SHB": {
-   "date": "2026-12-21",
-   "close": 10.3,
-   "pe": 4.03,
-   "pb": 0.69,
-   "market_cap": 55040.1,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 10.35,
+   "pe": 4.05,
+   "pb": 0.7,
+   "market_cap": 55307.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SHB",
    "median5": {
     "pe": 5.46,
     "pb": 0.84,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "POW": {
-   "date": "2026-12-21",
-   "close": 12.55,
-   "pe": 5.5,
-   "pb": 0.89,
-   "market_cap": 38501.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 12.7,
+   "pe": 5.56,
+   "pb": 0.9,
+   "market_cap": 38961.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/POW",
    "median5": {
     "pe": 19.21,
     "pb": 0.98,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "NT2": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 22.3,
    "pe": 4.4,
    "pb": 1.25,
    "market_cap": 6419.6,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/NT2",
    "median5": {
-    "pe": 11.52,
+    "pe": 11.5,
     "pb": 1.58,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "PPC": {
-   "date": "2026-12-21",
-   "close": 7.83,
-   "pe": 8.62,
-   "pb": 0.58,
-   "market_cap": 2510.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 7.7,
+   "pe": 8.48,
+   "pb": 0.57,
+   "market_cap": 2468.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PPC",
    "median5": {
     "pe": 12.12,
     "pb": 0.87,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "QTP": {
-   "date": "2026-12-21",
-   "close": 10.0,
-   "pe": 3.65,
-   "pb": 0.76,
-   "market_cap": 4521.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 10.1,
+   "pe": 3.63,
+   "pb": 0.75,
+   "market_cap": 4500.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/QTP",
    "median5": {
     "pe": 10.1,
     "pb": 1.16,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HND": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 8.1,
-   "pe": 8.22,
-   "pb": 0.66,
-   "market_cap": 4057.5,
-   "basis_date": "2026-12-21",
+   "pe": 8.11,
+   "pb": 0.65,
+   "market_cap": 4000.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HND",
    "median5": {
     "pe": 13.62,
     "pb": 1.1,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "BTP": {
-   "date": "2026-12-21",
-   "close": 6.5,
-   "pe": 7.51,
-   "pb": 0.38,
-   "market_cap": 393.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 6.55,
+   "pe": 7.57,
+   "pb": 0.39,
+   "market_cap": 396.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BTP",
    "median5": {
-    "pe": 11.31,
+    "pe": 11.3,
     "pb": 0.7,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "REE": {
-   "date": "2026-12-21",
-   "close": 43.85,
-   "pe": 9.93,
-   "pb": 1.21,
-   "market_cap": 27336.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 43.95,
+   "pe": 9.95,
+   "pb": 1.22,
+   "market_cap": 27398.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/REE",
    "median5": {
     "pe": 12.21,
     "pb": 1.68,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "VSH": {
-   "date": "2026-12-21",
-   "close": 40.0,
-   "pe": 11.19,
+   "date": "2026-12-22",
+   "close": 39.95,
+   "pe": 11.17,
    "pb": 1.94,
-   "market_cap": 9449.6,
-   "basis_date": "2026-12-21",
+   "market_cap": 9437.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VSH",
    "median5": {
     "pe": 11.64,
     "pb": 2.13,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "CHP": {
-   "date": "2026-12-21",
-   "close": 26.35,
-   "pe": 11.79,
-   "pb": 2.27,
-   "market_cap": 4154.3,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 26.3,
+   "pe": 11.77,
+   "pb": 2.26,
+   "market_cap": 4146.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/CHP",
    "median5": {
     "pe": 10.35,
     "pb": 2.13,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "SBA": {
-   "date": "2026-12-21",
-   "close": 21.5,
-   "pe": 9.74,
-   "pb": 1.36,
-   "market_cap": 1365.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 21.25,
+   "pe": 9.63,
+   "pb": 1.34,
+   "market_cap": 1349.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SBA",
    "median5": {
     "pe": 10.06,
     "pb": 1.64,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1225,
     "n_pb": 1239
    }
   },
   "TMP": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 47.4,
    "pe": 8.99,
    "pb": 1.92,
    "market_cap": 3318.0,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TMP",
    "median5": {
-    "pe": 10.58,
+    "pe": 10.57,
     "pb": 2.71,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "SHP": {
-   "date": "2026-12-21",
-   "close": 31.25,
-   "pe": 10.53,
-   "pb": 2.51,
-   "market_cap": 3162.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 31.2,
+   "pe": 10.51,
+   "pb": 2.5,
+   "market_cap": 3157.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SHP",
    "median5": {
     "pe": 10.77,
     "pb": 2.66,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1226,
     "n_pb": 1239
    }
   },
   "GEG": {
-   "date": "2026-12-21",
-   "close": 10.85,
-   "pe": 11.33,
+   "date": "2026-12-22",
+   "close": 10.9,
+   "pe": 11.38,
    "pb": 0.89,
-   "market_cap": 4695.0,
-   "basis_date": "2026-12-21",
+   "market_cap": 4716.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/GEG",
    "median5": {
-    "pe": 20.83,
+    "pe": 20.75,
     "pb": 1.1,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HDG": {
-   "date": "2026-12-21",
-   "close": 15.8,
-   "pe": 7.9,
-   "pb": 0.9,
-   "market_cap": 6429.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 15.55,
+   "pe": 7.78,
+   "pb": 0.89,
+   "market_cap": 6328.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HDG",
    "median5": {
     "pe": 12.66,
     "pb": 1.52,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TTA": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 10.1,
    "pe": 7.21,
    "pb": 0.71,
    "market_cap": 1803.4,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TTA",
    "median5": {
     "pe": 8.91,
     "pb": 0.82,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "PC1": {
-   "date": "2026-12-21",
-   "close": 17.4,
-   "pe": 7.4,
-   "pb": 1.19,
-   "market_cap": 8229.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 17.25,
+   "pe": 7.33,
+   "pb": 1.18,
+   "market_cap": 8158.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PC1",
    "median5": {
     "pe": 17.55,
     "pb": 1.54,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TV2": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 25.6,
    "pe": 8.19,
    "pb": 1.3,
    "market_cap": 1728.7,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TV2",
    "median5": {
     "pe": 31.1,
     "pb": 1.73,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1240,
     "n_pb": 1240
    }
   },
   "GEX": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 18.0,
    "pe": 23.62,
    "pb": 1.18,
    "market_cap": 23552.5,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/GEX",
    "median5": {
-    "pe": 25.86,
+    "pe": 25.79,
     "pb": 1.54,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "VHM": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 53.4,
    "pe": 4.44,
    "pb": 1.53,
    "market_cap": 438671.6,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VHM",
    "median5": {
     "pe": 7.69,
-    "pb": 1.58,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pb": 1.57,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "NVL": {
-   "date": "2026-12-21",
-   "close": 9.7,
-   "pe": 3.76,
-   "pb": 0.36,
-   "market_cap": 23343.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 9.8,
+   "pe": 3.79,
+   "pb": 0.37,
+   "market_cap": 23584.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/NVL",
    "median5": {
-    "pe": 35.49,
+    "pe": 35.46,
     "pb": 0.76,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 840,
     "n_pb": 1239
    }
   },
   "KDH": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 12.45,
    "pe": 9.13,
    "pb": 0.83,
    "market_cap": 15504.0,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/KDH",
    "median5": {
     "pe": 28.47,
     "pb": 1.94,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "NLG": {
-   "date": "2026-12-21",
-   "close": 18.0,
-   "pe": 18.35,
-   "pb": 0.69,
-   "market_cap": 8731.8,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 18.2,
+   "pe": 18.55,
+   "pb": 0.7,
+   "market_cap": 8828.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/NLG",
    "median5": {
     "pe": 21.8,
-    "pb": 1.49,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pb": 1.48,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DXG": {
-   "date": "2026-12-21",
-   "close": 9.21,
-   "pe": 101.94,
-   "pb": 0.82,
-   "market_cap": 11679.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 9.48,
+   "pe": 104.93,
+   "pb": 0.84,
+   "market_cap": 12021.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DXG",
    "median5": {
-    "pe": 54.36,
+    "pe": 54.46,
     "pb": 1.16,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1070,
     "n_pb": 1239
    }
   },
   "PDR": {
-   "date": "2026-12-21",
-   "close": 10.0,
-   "pe": 18.59,
+   "date": "2026-12-22",
+   "close": 9.98,
+   "pe": 18.55,
    "pb": 0.79,
-   "market_cap": 9978.1,
-   "basis_date": "2026-12-21",
+   "market_cap": 9958.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PDR",
    "median5": {
-    "pe": 28.05,
+    "pe": 27.95,
     "pb": 1.66,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DIG": {
-   "date": "2026-12-21",
-   "close": 8.41,
-   "pe": 11.23,
+   "date": "2026-12-22",
+   "close": 8.44,
+   "pe": 11.27,
    "pb": 0.7,
-   "market_cap": 7099.7,
-   "basis_date": "2026-12-21",
+   "market_cap": 7125.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DIG",
    "median5": {
-    "pe": 53.13,
+    "pe": 53.01,
     "pb": 1.67,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1176,
     "n_pb": 1239
    }
   },
   "CEO": {
-   "date": "2026-12-21",
-   "close": 10.0,
-   "pe": 32.19,
-   "pb": 0.94,
-   "market_cap": 5957.8,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 10.1,
+   "pe": 32.51,
+   "pb": 0.95,
+   "market_cap": 6017.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/CEO",
    "median5": {
     "pe": 43.15,
     "pb": 1.66,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 1232,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 1233,
     "n_pb": 1239
    }
   },
   "AGG": {
-   "date": "2026-12-21",
-   "close": 7.28,
-   "pe": 2.79,
-   "pb": 0.35,
-   "market_cap": 1320.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 7.15,
+   "pe": 2.74,
+   "pb": 0.34,
+   "market_cap": 1296.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/AGG",
    "median5": {
     "pe": 9.85,
     "pb": 1.01,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1046,
-    "n_pb": 1232
+    "n_pb": 1233
    }
   },
   "TCH": {
-   "date": "2026-12-21",
-   "close": 11.2,
-   "pe": 14.11,
-   "pb": 0.92,
-   "market_cap": 11237.1,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 11.25,
+   "pe": 14.18,
+   "pb": 0.93,
+   "market_cap": 11287.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TCH",
    "median5": {
-    "pe": 23.31,
+    "pe": 23.3,
     "pb": 1.1,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
@@ -893,1939 +894,1939 @@
    "last_good": true
   },
   "KBC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 25.7,
    "pe": 13.82,
    "pb": 0.93,
    "market_cap": 24203.1,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/KBC",
    "median5": {
-    "pe": 20.9,
+    "pe": 20.87,
     "pb": 1.26,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "IDC": {
-   "date": "2026-12-21",
-   "close": 33.9,
-   "pe": 7.77,
-   "pb": 1.95,
-   "market_cap": 14151.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 34.0,
+   "pe": 7.79,
+   "pb": 1.96,
+   "market_cap": 14193.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/IDC",
    "median5": {
-    "pe": 9.18,
+    "pe": 9.17,
     "pb": 3.16,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "BCM": {
-   "date": "2026-12-21",
-   "close": 29.8,
-   "pe": 14.73,
-   "pb": 1.38,
-   "market_cap": 30843.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 30.05,
+   "pe": 14.85,
+   "pb": 1.39,
+   "market_cap": 31101.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BCM",
    "median5": {
-    "pe": 27.85,
-    "pb": 3.79,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pe": 27.82,
+    "pb": 3.78,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1221,
     "n_pb": 1239
    }
   },
   "SZC": {
-   "date": "2026-12-21",
-   "close": 17.8,
-   "pe": 19.97,
-   "pb": 1.05,
-   "market_cap": 3203.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 18.1,
+   "pe": 20.31,
+   "pb": 1.07,
+   "market_cap": 3257.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SZC",
    "median5": {
-    "pe": 20.76,
+    "pe": 20.75,
     "pb": 2.26,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "SIP": {
-   "date": "2026-12-21",
-   "close": 42.05,
-   "pe": 7.28,
+   "date": "2026-12-22",
+   "close": 42.0,
+   "pe": 7.27,
    "pb": 2.49,
-   "market_cap": 10180.8,
-   "basis_date": "2026-12-21",
+   "market_cap": 10168.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SIP",
    "median5": {
-    "pe": 11.81,
-    "pb": 3.09,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pe": 11.8,
+    "pb": 3.08,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1234,
     "n_pb": 1234
    }
   },
   "VGC": {
-   "date": "2026-12-21",
-   "close": 37.5,
-   "pe": 9.37,
-   "pb": 1.9,
-   "market_cap": 16813.1,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 38.2,
+   "pe": 9.54,
+   "pb": 1.93,
+   "market_cap": 17127.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VGC",
    "median5": {
     "pe": 16.08,
     "pb": 2.55,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "LHG": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 25.4,
    "pe": 4.41,
    "pb": 0.66,
    "market_cap": 1270.3,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/LHG",
    "median5": {
     "pe": 6.7,
     "pb": 0.96,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "VRE": {
-   "date": "2026-12-21",
-   "close": 21.95,
-   "pe": 6.74,
-   "pb": 0.98,
-   "market_cap": 49877.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 22.1,
+   "pe": 6.79,
+   "pb": 0.99,
+   "market_cap": 50218.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VRE",
    "median5": {
-    "pe": 13.79,
-    "pb": 1.51,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pe": 13.77,
+    "pb": 1.5,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DXS": {
-   "date": "2026-12-21",
-   "close": 3.91,
-   "pe": 17.17,
+   "date": "2026-12-22",
+   "close": 3.92,
+   "pe": 17.21,
    "pb": 0.35,
-   "market_cap": 2264.3,
-   "basis_date": "2026-12-21",
+   "market_cap": 2270.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DXS",
    "median5": {
-    "pe": 17.36,
+    "pe": 17.33,
     "pb": 0.69,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 881,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 882,
     "n_pb": 1247
    }
   },
   "TCM": {
-   "date": "2026-12-21",
-   "close": 13.25,
-   "pe": 7.61,
-   "pb": 0.64,
-   "market_cap": 1558.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 12.95,
+   "pe": 7.44,
+   "pb": 0.62,
+   "market_cap": 1523.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TCM",
    "median5": {
-    "pe": 17.36,
+    "pe": 17.32,
     "pb": 1.97,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TNG": {
-   "date": "2026-12-21",
-   "close": 16.4,
-   "pe": 4.45,
-   "pb": 1.04,
-   "market_cap": 2111.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 16.0,
+   "pe": 4.34,
+   "pb": 1.01,
+   "market_cap": 2059.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TNG",
    "median5": {
-    "pe": 8.01,
-    "pb": 1.37,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pe": 7.99,
+    "pb": 1.36,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "MSH": {
-   "date": "2026-12-21",
-   "close": 28.65,
-   "pe": 5.12,
-   "pb": 1.85,
-   "market_cap": 3223.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 28.5,
+   "pe": 5.1,
+   "pb": 1.84,
+   "market_cap": 3206.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/MSH",
    "median5": {
-    "pe": 8.55,
+    "pe": 8.52,
     "pb": 1.96,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "GIL": {
-   "date": "2026-12-21",
-   "close": 8.55,
-   "pe": 4.92,
+   "date": "2026-12-22",
+   "close": 8.53,
+   "pe": 4.91,
    "pb": 0.34,
-   "market_cap": 868.6,
-   "basis_date": "2026-12-21",
+   "market_cap": 866.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/GIL",
    "median5": {
     "pe": 19.89,
     "pb": 0.77,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1063,
     "n_pb": 1239
    }
   },
   "ADS": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 7.23,
    "pe": 5.71,
    "pb": 0.58,
    "market_cap": 552.3,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/ADS",
    "median5": {
     "pe": 11.5,
     "pb": 0.86,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "VGT": {
-   "date": "2026-12-21",
-   "close": 10.4,
-   "pe": 4.51,
+   "date": "2026-12-22",
+   "close": 10.5,
+   "pe": 4.5,
    "pb": 0.65,
-   "market_cap": 5234.0,
-   "basis_date": "2026-12-21",
+   "market_cap": 5223.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VGT",
    "median5": {
-    "pe": 11.17,
+    "pe": 11.16,
     "pb": 0.91,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "GMD": {
-   "date": "2026-12-21",
-   "close": 47.5,
-   "pe": 11.45,
-   "pb": 2.17,
-   "market_cap": 30843.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 47.0,
+   "pe": 11.33,
+   "pb": 2.15,
+   "market_cap": 30518.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/GMD",
    "median5": {
-    "pe": 17.14,
+    "pe": 17.13,
     "pb": 2.32,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "PHP": {
-   "date": "2026-12-21",
-   "close": 40.6,
-   "pe": 9.73,
-   "pb": 1.98,
-   "market_cap": 13311.8,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 40.1,
+   "pe": 9.48,
+   "pb": 1.93,
+   "market_cap": 12970.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PHP",
    "median5": {
     "pe": 12.93,
     "pb": 1.77,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1231,
     "n_pb": 1231
    }
   },
   "SGP": {
-   "date": "2026-12-21",
-   "close": 16.7,
-   "pe": 9.39,
-   "pb": 1.17,
-   "market_cap": 3640.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 17.0,
+   "pe": 9.27,
+   "pb": 1.15,
+   "market_cap": 3591.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SGP",
    "median5": {
-    "pe": 14.39,
+    "pe": 14.38,
     "pb": 1.77,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1238
    }
   },
   "VSC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 11.4,
    "pe": 16.75,
    "pb": 0.77,
    "market_cap": 4267.8,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VSC",
    "median5": {
     "pe": 18.2,
     "pb": 1.4,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1245,
     "n_pb": 1245
    }
   },
   "CDN": {
-   "date": "2026-12-21",
-   "close": 27.6,
-   "pe": 6.05,
-   "pb": 1.18,
-   "market_cap": 2732.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 27.5,
+   "pe": 6.03,
+   "pb": 1.17,
+   "market_cap": 2722.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/CDN",
    "median5": {
     "pe": 9.9,
     "pb": 1.68,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1224,
     "n_pb": 1239
    }
   },
   "DVP": {
-   "date": "2026-12-21",
-   "close": 74.3,
-   "pe": 7.89,
-   "pb": 2.19,
-   "market_cap": 2972.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 72.7,
+   "pe": 7.72,
+   "pb": 2.14,
+   "market_cap": 2908.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DVP",
    "median5": {
     "pe": 8.48,
     "pb": 1.98,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "PDN": {
-   "date": "2026-12-21",
-   "close": 72.6,
-   "pe": 8.72,
-   "pb": 2.61,
-   "market_cap": 4034.1,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 71.9,
+   "pe": 8.64,
+   "pb": 2.58,
+   "market_cap": 3995.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PDN",
    "median5": {
     "pe": 12.47,
     "pb": 3.74,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HAH": {
-   "date": "2026-12-21",
-   "close": 47.0,
-   "pe": 6.89,
-   "pb": 1.65,
-   "market_cap": 9016.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 47.75,
+   "pe": 7.0,
+   "pb": 1.67,
+   "market_cap": 9160.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HAH",
    "median5": {
     "pe": 8.29,
-    "pb": 1.92,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pb": 1.91,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "SCS": {
-   "date": "2026-12-21",
-   "close": 38.4,
-   "pe": 5.32,
-   "pb": 2.18,
-   "market_cap": 3959.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 38.35,
+   "pe": 5.31,
+   "pb": 2.17,
+   "market_cap": 3953.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SCS",
    "median5": {
     "pe": 10.91,
-    "pb": 4.68,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pb": 4.67,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1245,
     "n_pb": 1245
    }
   },
   "SGN": {
-   "date": "2026-12-21",
-   "close": 54.5,
-   "pe": 7.24,
-   "pb": 1.52,
-   "market_cap": 1825.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 53.3,
+   "pe": 7.08,
+   "pb": 1.49,
+   "market_cap": 1785.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SGN",
    "median5": {
     "pe": 11.82,
     "pb": 2.6,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TCL": {
-   "date": "2026-12-21",
-   "close": 28.35,
-   "pe": 4.88,
+   "date": "2026-12-22",
+   "close": 28.2,
+   "pe": 4.85,
    "pb": 1.19,
-   "market_cap": 855.0,
-   "basis_date": "2026-12-21",
+   "market_cap": 850.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TCL",
    "median5": {
     "pe": 7.95,
     "pb": 1.88,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "STG": {
-   "date": "2026-12-21",
-   "close": 28.2,
-   "pe": 7.55,
-   "pb": 0.98,
-   "market_cap": 2770.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 26.45,
+   "pe": 7.09,
+   "pb": 0.92,
+   "market_cap": 2598.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/STG",
    "median5": {
     "pe": 16.52,
     "pb": 1.69,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1217,
     "n_pb": 1239
    }
   },
   "PAN": {
-   "date": "2026-12-21",
-   "close": 16.35,
-   "pe": 3.32,
-   "pb": 0.74,
-   "market_cap": 4098.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 16.7,
+   "pe": 3.4,
+   "pb": 0.75,
+   "market_cap": 4186.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PAN",
    "median5": {
     "pe": 10.03,
     "pb": 1.03,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "GVR": {
-   "date": "2026-12-21",
-   "close": 27.35,
-   "pe": 12.96,
-   "pb": 1.77,
-   "market_cap": 109400.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 27.0,
+   "pe": 12.79,
+   "pb": 1.75,
+   "market_cap": 108000.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/GVR",
    "median5": {
-    "pe": 24.34,
+    "pe": 24.32,
     "pb": 2.07,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DPR": {
-   "date": "2026-12-21",
-   "close": 17.2,
-   "pe": 7.13,
-   "pb": 1.03,
-   "market_cap": 2988.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 17.6,
+   "pe": 7.3,
+   "pb": 1.06,
+   "market_cap": 3058.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DPR",
    "median5": {
-    "pe": 11.26,
+    "pe": 11.25,
     "pb": 1.32,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1249,
     "n_pb": 1249
    }
   },
   "PHR": {
-   "date": "2026-12-21",
-   "close": 27.35,
-   "pe": 6.05,
-   "pb": 1.37,
-   "market_cap": 6670.6,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 27.05,
+   "pe": 5.99,
+   "pb": 1.36,
+   "market_cap": 6597.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PHR",
    "median5": {
-    "pe": 12.65,
+    "pe": 12.64,
     "pb": 2.0,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DBC": {
-   "date": "2026-12-21",
-   "close": 14.7,
-   "pe": 6.26,
-   "pb": 0.73,
-   "market_cap": 6336.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 14.5,
+   "pe": 6.18,
+   "pb": 0.72,
+   "market_cap": 6250.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DBC",
    "median5": {
     "pe": 11.29,
     "pb": 1.31,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1113,
     "n_pb": 1239
    }
   },
   "HAG": {
-   "date": "2026-12-21",
-   "close": 13.75,
-   "pe": 5.27,
-   "pb": 1.09,
-   "market_cap": 17426.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 13.8,
+   "pe": 5.29,
+   "pb": 1.1,
+   "market_cap": 17490.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HAG",
    "median5": {
-    "pe": 7.92,
+    "pe": 7.91,
     "pb": 1.58,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 1216,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 1217,
     "n_pb": 1239
    }
   },
   "BAF": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 30.6,
    "pe": 136.46,
    "pb": 2.52,
    "market_cap": 12616.5,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BAF",
    "median5": {
     "pe": 24.31,
     "pb": 2.3,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 1232,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 1233,
     "n_pb": 1239
    }
   },
   "VNM": {
-   "date": "2026-12-21",
-   "close": 53.7,
-   "pe": 9.84,
-   "pb": 3.84,
-   "market_cap": 112230.6,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 53.9,
+   "pe": 9.88,
+   "pb": 3.85,
+   "market_cap": 112648.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VNM",
    "median5": {
     "pe": 15.19,
     "pb": 4.49,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "MSN": {
-   "date": "2026-12-21",
-   "close": 63.0,
-   "pe": 10.16,
-   "pb": 2.21,
-   "market_cap": 96701.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 63.1,
+   "pe": 10.18,
+   "pb": 2.22,
+   "market_cap": 96855.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/MSN",
    "median5": {
     "pe": 38.28,
     "pb": 3.6,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "SAB": {
-   "date": "2026-12-21",
-   "close": 43.4,
-   "pe": 11.98,
-   "pb": 2.68,
-   "market_cap": 55663.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 43.85,
+   "pe": 12.1,
+   "pb": 2.71,
+   "market_cap": 56240.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SAB",
    "median5": {
     "pe": 17.44,
     "pb": 3.31,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "KDC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 50.0,
    "pe": 19.07,
    "pb": 2.48,
    "market_cap": 13817.3,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/KDC",
    "median5": {
     "pe": 32.59,
     "pb": 2.41,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 994,
     "n_pb": 1239
    }
   },
   "VHC": {
-   "date": "2026-12-21",
-   "close": 45.45,
-   "pe": 7.73,
+   "date": "2026-12-22",
+   "close": 45.3,
+   "pe": 7.7,
    "pb": 0.99,
-   "market_cap": 9519.6,
-   "basis_date": "2026-12-21",
+   "market_cap": 9488.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VHC",
    "median5": {
     "pe": 9.7,
     "pb": 1.7,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "ANV": {
-   "date": "2026-12-21",
-   "close": 17.3,
-   "pe": 5.84,
-   "pb": 1.13,
-   "market_cap": 4606.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 17.8,
+   "pe": 6.01,
+   "pb": 1.17,
+   "market_cap": 4739.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/ANV",
    "median5": {
-    "pe": 16.49,
+    "pe": 16.36,
     "pb": 1.59,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1201,
     "n_pb": 1249
    }
   },
   "IDI": {
-   "date": "2026-12-21",
-   "close": 4.12,
-   "pe": 7.37,
+   "date": "2026-12-22",
+   "close": 4.08,
+   "pe": 7.29,
    "pb": 0.32,
-   "market_cap": 1125.5,
-   "basis_date": "2026-12-21",
+   "market_cap": 1114.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/IDI",
    "median5": {
-    "pe": 19.58,
-    "pb": 0.78,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pe": 19.51,
+    "pb": 0.77,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "FMC": {
-   "date": "2026-12-21",
-   "close": 32.95,
-   "pe": 3.99,
+   "date": "2026-12-22",
+   "close": 32.6,
+   "pe": 3.95,
    "pb": 0.84,
-   "market_cap": 2154.6,
-   "basis_date": "2026-12-21",
+   "market_cap": 2131.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/FMC",
    "median5": {
-    "pe": 9.52,
+    "pe": 9.48,
     "pb": 1.45,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "MPC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 11.8,
-   "pe": 7.12,
+   "pe": 7.11,
    "pb": 0.82,
-   "market_cap": 4645.7,
-   "basis_date": "2026-12-21",
+   "market_cap": 4640.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/MPC",
    "median5": {
     "pe": 12.81,
     "pb": 1.26,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 936,
     "n_pb": 1239
    }
   },
   "CMX": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 4.3,
    "pe": 5.2,
    "pb": 0.34,
    "market_cap": 438.2,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/CMX",
    "median5": {
     "pe": 13.27,
     "pb": 0.72,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "ASM": {
-   "date": "2026-12-21",
-   "close": 3.6,
-   "pe": 10.07,
-   "pb": 0.26,
-   "market_cap": 1465.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 3.69,
+   "pe": 10.33,
+   "pb": 0.27,
+   "market_cap": 1502.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/ASM",
    "median5": {
     "pe": 14.95,
     "pb": 0.59,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "VTO": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 10.2,
    "pe": 4.84,
    "pb": 0.68,
    "market_cap": 814.6,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VTO",
    "median5": {
     "pe": 8.27,
     "pb": 0.77,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "VIP": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 9.66,
    "pe": 9.68,
    "pb": 0.53,
    "market_cap": 661.4,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VIP",
    "median5": {
     "pe": 9.57,
     "pb": 0.63,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 1085,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 1086,
     "n_pb": 1239
    }
   },
   "PVP": {
-   "date": "2026-12-21",
-   "close": 16.5,
-   "pe": 5.32,
-   "pb": 0.81,
-   "market_cap": 1711.1,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 16.15,
+   "pe": 5.2,
+   "pb": 0.8,
+   "market_cap": 1674.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PVP",
    "median5": {
     "pe": 7.75,
     "pb": 0.84,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1233,
     "n_pb": 1233
    }
   },
   "GSP": {
-   "date": "2026-12-21",
-   "close": 9.52,
-   "pe": 8.13,
-   "pb": 0.74,
-   "market_cap": 707.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 9.19,
+   "pe": 7.85,
+   "pb": 0.72,
+   "market_cap": 682.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/GSP",
    "median5": {
     "pe": 7.99,
     "pb": 0.87,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "VOS": {
-   "date": "2026-12-21",
-   "close": 10.0,
-   "pe": 4.13,
-   "pb": 0.72,
-   "market_cap": 1400.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 9.83,
+   "pe": 4.06,
+   "pb": 0.7,
+   "market_cap": 1376.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VOS",
    "median5": {
     "pe": 5.05,
     "pb": 1.05,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1178,
     "n_pb": 1239
    }
   },
   "VNA": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 12.3,
    "pe": 2.84,
    "pb": 0.63,
    "market_cap": 418.2,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VNA",
    "median5": {
     "pe": 7.68,
     "pb": 1.11,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HPG": {
-   "date": "2026-12-21",
-   "close": 19.35,
-   "pe": 5.95,
-   "pb": 1.1,
-   "market_cap": 163371.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 19.25,
+   "pe": 5.92,
+   "pb": 1.09,
+   "market_cap": 162527.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HPG",
    "median5": {
     "pe": 13.97,
     "pb": 1.54,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1175,
     "n_pb": 1239
    }
   },
   "HSG": {
-   "date": "2026-12-21",
-   "close": 10.1,
-   "pe": 13.08,
-   "pb": 0.69,
-   "market_cap": 8153.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 9.98,
+   "pe": 12.93,
+   "pb": 0.68,
+   "market_cap": 8056.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HSG",
    "median5": {
     "pe": 15.51,
     "pb": 0.96,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1050,
     "n_pb": 1239
    }
   },
   "NKG": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 10.2,
    "pe": 20.64,
    "pb": 0.65,
    "market_cap": 5021.7,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/NKG",
    "median5": {
-    "pe": 16.16,
+    "pe": 16.22,
     "pb": 0.92,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 981,
     "n_pb": 1239
    }
   },
   "HT1": {
-   "date": "2026-12-21",
-   "close": 12.2,
-   "pe": 11.63,
-   "pb": 0.91,
-   "market_cap": 4655.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 12.3,
+   "pe": 11.72,
+   "pb": 0.92,
+   "market_cap": 4693.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HT1",
    "median5": {
     "pe": 34.23,
     "pb": 1.03,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "BCC": {
-   "date": "2026-12-21",
-   "close": 5.0,
-   "pe": 7.89,
+   "date": "2026-12-22",
+   "close": 5.1,
+   "pe": 8.05,
    "pb": 0.33,
-   "market_cap": 616.0,
-   "basis_date": "2026-12-21",
+   "market_cap": 628.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BCC",
    "median5": {
     "pe": 20.52,
     "pb": 0.56,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 685,
     "n_pb": 1239
    }
   },
   "VLB": {
-   "date": "2026-12-21",
-   "close": 48.2,
-   "pe": 3.38,
+   "date": "2026-12-22",
+   "close": 48.5,
+   "pe": 3.39,
    "pb": 2.12,
-   "market_cap": 2255.2,
-   "basis_date": "2026-12-21",
+   "market_cap": 2261.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VLB",
    "median5": {
-    "pe": 9.11,
+    "pe": 9.1,
     "pb": 2.81,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 992,
     "n_pb": 1239
    }
   },
   "KSB": {
-   "date": "2026-12-21",
-   "close": 11.25,
-   "pe": 6.42,
+   "date": "2026-12-22",
+   "close": 11.1,
+   "pe": 6.34,
    "pb": 0.45,
-   "market_cap": 1287.5,
-   "basis_date": "2026-12-21",
+   "market_cap": 1270.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/KSB",
    "median5": {
     "pe": 15.87,
     "pb": 0.84,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1245,
     "n_pb": 1245
    }
   },
   "DHA": {
-   "date": "2026-12-21",
-   "close": 59.8,
-   "pe": 5.8,
-   "pb": 1.56,
-   "market_cap": 880.6,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 57.5,
+   "pe": 5.58,
+   "pb": 1.5,
+   "market_cap": 846.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DHA",
    "median5": {
     "pe": 8.15,
     "pb": 1.54,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "PLC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 18.2,
    "pe": 7.8,
    "pb": 0.98,
    "market_cap": 1470.5,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PLC",
    "median5": {
     "pe": 23.59,
     "pb": 1.7,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1179,
     "n_pb": 1239
    }
   },
   "CTD": {
-   "date": "2026-12-21",
-   "close": 65.0,
-   "pe": 9.1,
-   "pb": 0.73,
-   "market_cap": 7268.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 64.4,
+   "pe": 9.01,
+   "pb": 0.72,
+   "market_cap": 7201.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/CTD",
    "median5": {
-    "pe": 23.95,
+    "pe": 23.85,
     "pb": 0.78,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1032,
     "n_pb": 1239
    }
   },
   "HBC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 2.5,
-   "pe": 13.57,
-   "pb": 0.5,
-   "market_cap": 1003.4,
-   "basis_date": "2026-12-21",
+   "pe": 13.47,
+   "pb": 0.49,
+   "market_cap": 995.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HBC",
    "median5": {
     "pe": 7.15,
-    "pb": 1.24,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pb": 1.23,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 879,
     "n_pb": 1231
    }
   },
   "VCG": {
-   "date": "2026-12-21",
-   "close": 12.9,
-   "pe": 8.03,
-   "pb": 0.77,
-   "market_cap": 9006.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 12.6,
+   "pe": 7.84,
+   "pb": 0.75,
+   "market_cap": 8797.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VCG",
    "median5": {
     "pe": 13.68,
     "pb": 1.48,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "FCN": {
-   "date": "2026-12-21",
-   "close": 9.29,
-   "pe": 9.57,
-   "pb": 0.55,
-   "market_cap": 1462.6,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 9.25,
+   "pe": 9.53,
+   "pb": 0.54,
+   "market_cap": 1456.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/FCN",
    "median5": {
     "pe": 57.38,
     "pb": 0.88,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 979,
     "n_pb": 1239
    }
   },
   "DPG": {
-   "date": "2026-12-21",
-   "close": 27.35,
-   "pe": 7.75,
-   "pb": 1.06,
-   "market_cap": 3243.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 27.55,
+   "pe": 7.8,
+   "pb": 1.07,
+   "market_cap": 3267.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DPG",
    "median5": {
-    "pe": 12.35,
+    "pe": 12.34,
     "pb": 1.65,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "C4G": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 4.1,
-   "pe": 35.81,
+   "pe": 35.64,
    "pb": 0.37,
-   "market_cap": 1471.7,
-   "basis_date": "2026-12-21",
+   "market_cap": 1464.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/C4G",
    "median5": {
     "pe": 26.28,
     "pb": 0.87,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1249,
     "n_pb": 1249
    }
   },
   "LCG": {
-   "date": "2026-12-21",
-   "close": 5.37,
-   "pe": 7.35,
+   "date": "2026-12-22",
+   "close": 5.33,
+   "pe": 7.29,
    "pb": 0.42,
-   "market_cap": 1109.5,
-   "basis_date": "2026-12-21",
+   "market_cap": 1101.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/LCG",
    "median5": {
     "pe": 14.53,
     "pb": 0.83,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HHV": {
-   "date": "2026-12-21",
-   "close": 8.68,
-   "pe": 7.27,
-   "pb": 0.43,
-   "market_cap": 4986.8,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 8.56,
+   "pe": 7.17,
+   "pb": 0.42,
+   "market_cap": 4917.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HHV",
    "median5": {
-    "pe": 13.9,
+    "pe": 13.88,
     "pb": 0.61,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1230,
     "n_pb": 1230
    }
   },
   "CII": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 10.95,
    "pe": 69.66,
    "pb": 0.76,
    "market_cap": 7347.3,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/CII",
    "median5": {
-    "pe": 70.03,
+    "pe": 69.8,
     "pb": 0.93,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1191,
     "n_pb": 1249
    }
   },
   "HUT": {
-   "date": "2026-12-21",
-   "close": 12.2,
-   "pe": 46.78,
-   "pb": 1.18,
-   "market_cap": 13033.1,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 12.5,
+   "pe": 47.93,
+   "pb": 1.21,
+   "market_cap": 13353.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HUT",
    "median5": {
-    "pe": 75.71,
+    "pe": 75.46,
     "pb": 1.71,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 1232,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 1233,
     "n_pb": 1239
    }
   },
   "BVH": {
-   "date": "2026-12-21",
-   "close": 51.6,
-   "pe": 11.32,
-   "pb": 1.49,
-   "market_cap": 38303.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 52.0,
+   "pe": 11.4,
+   "pb": 1.51,
+   "market_cap": 38600.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BVH",
    "median5": {
-    "pe": 18.78,
+    "pe": 18.76,
     "pb": 1.69,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "PVI": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 60.0,
    "pe": 11.82,
    "pb": 1.73,
    "market_cap": 15459.9,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PVI",
    "median5": {
     "pe": 13.81,
     "pb": 1.61,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "BMI": {
-   "date": "2026-12-21",
-   "close": 12.1,
-   "pe": 7.69,
-   "pb": 0.65,
-   "market_cap": 2003.8,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 11.5,
+   "pe": 7.31,
+   "pb": 0.62,
+   "market_cap": 1904.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BMI",
    "median5": {
     "pe": 9.42,
     "pb": 1.02,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "MIG": {
-   "date": "2026-12-21",
-   "close": 13.05,
-   "pe": 9.32,
-   "pb": 1.03,
-   "market_cap": 2760.1,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 12.9,
+   "pe": 9.22,
+   "pb": 1.02,
+   "market_cap": 2728.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/MIG",
    "median5": {
     "pe": 12.73,
     "pb": 1.49,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "PTI": {
-   "date": "2026-12-21",
-   "close": 15.0,
-   "pe": 7.14,
-   "pb": 0.64,
-   "market_cap": 1808.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 15.3,
+   "pe": 7.28,
+   "pb": 0.65,
+   "market_cap": 1845.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PTI",
    "median5": {
     "pe": 10.88,
     "pb": 1.32,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 956,
     "n_pb": 1239
    }
   },
   "BIC": {
-   "date": "2026-12-21",
-   "close": 17.1,
-   "pe": 7.86,
-   "pb": 1.06,
-   "market_cap": 3455.3,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 16.85,
+   "pe": 7.74,
+   "pb": 1.05,
+   "market_cap": 3404.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BIC",
    "median5": {
     "pe": 8.74,
     "pb": 1.36,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "VNR": {
-   "date": "2026-12-21",
-   "close": 16.5,
-   "pe": 7.42,
-   "pb": 0.81,
-   "market_cap": 3475.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 16.4,
+   "pe": 7.37,
+   "pb": 0.8,
+   "market_cap": 3454.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VNR",
    "median5": {
     "pe": 9.78,
     "pb": 1.05,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1217,
     "n_pb": 1239
    }
   },
   "MWG": {
-   "date": "2026-12-21",
-   "close": 67.3,
-   "pe": 8.88,
-   "pb": 2.17,
-   "market_cap": 99314.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 68.0,
+   "pe": 8.98,
+   "pb": 2.19,
+   "market_cap": 100347.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/MWG",
    "median5": {
     "pe": 21.53,
     "pb": 3.31,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "FRT": {
-   "date": "2026-12-21",
-   "close": 146.8,
-   "pe": 19.32,
-   "pb": 5.01,
-   "market_cap": 26250.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 148.0,
+   "pe": 19.48,
+   "pb": 5.05,
+   "market_cap": 26464.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/FRT",
    "median5": {
-    "pe": 24.39,
+    "pe": 24.35,
     "pb": 6.89,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 930,
     "n_pb": 1239
    }
   },
   "DGW": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 36.35,
    "pe": 8.59,
    "pb": 2.6,
    "market_cap": 8119.2,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DGW",
    "median5": {
-    "pe": 17.1,
-    "pb": 3.22,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pe": 17.09,
+    "pb": 3.21,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "PET": {
-   "date": "2026-12-21",
-   "close": 50.6,
-   "pe": 27.89,
-   "pb": 3.05,
-   "market_cap": 7830.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 51.0,
+   "pe": 28.11,
+   "pb": 3.08,
+   "market_cap": 7891.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PET",
    "median5": {
-    "pe": 19.68,
+    "pe": 19.69,
     "pb": 1.46,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "PNJ": {
-   "date": "2026-12-21",
-   "close": 13.3,
-   "pe": 4.03,
-   "pb": 0.52,
-   "market_cap": 6805.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 13.7,
+   "pe": 4.15,
+   "pb": 0.53,
+   "market_cap": 7010.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PNJ",
    "median5": {
-    "pe": 14.57,
+    "pe": 14.56,
     "pb": 2.98,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HAX": {
-   "date": "2026-12-21",
-   "close": 7.59,
-   "pe": 14.76,
-   "pb": 0.73,
-   "market_cap": 815.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 7.12,
+   "pe": 13.85,
+   "pb": 0.68,
+   "market_cap": 765.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HAX",
    "median5": {
     "pe": 15.24,
     "pb": 1.28,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "SVC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 17.55,
    "pe": 13.13,
    "pb": 0.8,
    "market_cap": 1636.8,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SVC",
    "median5": {
-    "pe": 13.51,
+    "pe": 13.5,
     "pb": 1.15,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DHG": {
-   "date": "2026-12-21",
-   "close": 86.0,
-   "pe": 13.19,
-   "pb": 3.2,
-   "market_cap": 11244.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 85.5,
+   "pe": 13.11,
+   "pb": 3.18,
+   "market_cap": 11178.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DHG",
    "median5": {
-    "pe": 14.61,
-    "pb": 3.23,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pe": 14.6,
+    "pb": 3.22,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "IMP": {
-   "date": "2026-12-21",
-   "close": 27.0,
-   "pe": 11.32,
-   "pb": 1.71,
-   "market_cap": 4158.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 26.8,
+   "pe": 11.23,
+   "pb": 1.7,
+   "market_cap": 4127.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/IMP",
    "median5": {
-    "pe": 20.31,
+    "pe": 20.29,
     "pb": 2.53,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DBD": {
-   "date": "2026-12-21",
-   "close": 41.45,
-   "pe": 12.45,
-   "pb": 2.15,
-   "market_cap": 3916.6,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 41.85,
+   "pe": 12.57,
+   "pb": 2.17,
+   "market_cap": 3954.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DBD",
    "median5": {
     "pe": 15.66,
     "pb": 2.74,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TRA": {
-   "date": "2026-12-21",
-   "close": 31.5,
-   "pe": 10.49,
-   "pb": 1.81,
-   "market_cap": 2611.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 30.5,
+   "pe": 10.16,
+   "pb": 1.75,
+   "market_cap": 2528.5,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TRA",
    "median5": {
     "pe": 13.26,
     "pb": 2.35,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DMC": {
-   "date": "2026-12-21",
-   "close": 49.95,
-   "pe": 7.58,
+   "date": "2026-12-22",
+   "close": 49.8,
+   "pe": 7.56,
    "pb": 1.01,
-   "market_cap": 1734.6,
-   "basis_date": "2026-12-21",
+   "market_cap": 1729.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DMC",
    "median5": {
     "pe": 10.68,
     "pb": 1.32,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DVN": {
-   "date": "2026-12-21",
-   "close": 18.3,
-   "pe": 6.0,
-   "pb": 1.12,
-   "market_cap": 4339.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 18.0,
+   "pe": 5.95,
+   "pb": 1.11,
+   "market_cap": 4305.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DVN",
    "median5": {
-    "pe": 14.77,
+    "pe": 14.76,
     "pb": 1.6,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TVN": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 8.7,
-   "pe": 3.29,
+   "pe": 3.27,
    "pb": 0.57,
-   "market_cap": 5879.6,
-   "basis_date": "2026-12-21",
+   "market_cap": 5830.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TVN",
    "median5": {
     "pe": 13.78,
     "pb": 0.61,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 779,
     "n_pb": 1239
    }
   },
   "VGS": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 18.1,
    "pe": 4.02,
    "pb": 0.78,
    "market_cap": 1113.6,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VGS",
    "median5": {
-    "pe": 10.85,
-    "pb": 1.21,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pe": 10.84,
+    "pb": 1.2,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TLH": {
-   "date": "2026-12-21",
-   "close": 2.94,
-   "pe": 26.65,
+   "date": "2026-12-22",
+   "close": 2.89,
+   "pe": 26.2,
    "pb": 0.26,
-   "market_cap": 330.2,
-   "basis_date": "2026-12-21",
+   "market_cap": 324.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TLH",
    "median5": {
     "pe": 28.87,
     "pb": 0.46,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 608,
     "n_pb": 1239
    }
   },
   "SMC": {
-   "date": "2026-12-21",
-   "close": 9.0,
-   "pe": 1.53,
-   "pb": 0.45,
-   "market_cap": 662.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 8.9,
+   "pe": 1.51,
+   "pb": 0.44,
+   "market_cap": 655.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SMC",
    "median5": {
     "pe": 3.07,
     "pb": 0.73,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 427,
     "n_pb": 1239
    }
   },
   "HTG": {
-   "date": "2026-12-21",
-   "close": 33.9,
-   "pe": 4.11,
+   "date": "2026-12-22",
+   "close": 34.0,
+   "pe": 4.13,
    "pb": 1.11,
-   "market_cap": 1464.6,
-   "basis_date": "2026-12-21",
+   "market_cap": 1468.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HTG",
    "median5": {
     "pe": 4.78,
     "pb": 1.47,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1232,
     "n_pb": 1232
    }
   },
   "VGG": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 38.9,
    "pe": 3.64,
    "pb": 0.68,
    "market_cap": 1715.5,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VGG",
    "median5": {
-    "pe": 8.2,
+    "pe": 8.18,
     "pb": 0.88,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HVN": {
-   "date": "2026-12-21",
-   "close": 21.75,
-   "pe": 16.62,
-   "pb": 7.24,
-   "market_cap": 67647.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 21.35,
+   "pe": 16.31,
+   "pb": 7.1,
+   "market_cap": 66402.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HVN",
    "median5": {
-    "pe": 12.1,
-    "pb": 14.46,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 594,
+    "pe": 12.11,
+    "pb": 14.41,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 595,
     "n_pb": 455
    }
   },
   "VJC": {
-   "date": "2026-12-21",
-   "close": 137.5,
-   "pe": 47.98,
-   "pb": 3.99,
-   "market_cap": 105750.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 135.4,
+   "pe": 47.24,
+   "pb": 3.93,
+   "market_cap": 104135.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VJC",
    "median5": {
-    "pe": 51.97,
+    "pe": 51.92,
     "pb": 3.65,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 986,
     "n_pb": 1237
    }
   },
   "ACV": {
-   "date": "2026-12-21",
-   "close": 34.1,
-   "pe": 11.72,
-   "pb": 1.62,
-   "market_cap": 123701.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 33.7,
+   "pe": 11.4,
+   "pb": 1.58,
+   "market_cap": 120366.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/ACV",
    "median5": {
     "pe": 21.86,
     "pb": 3.74,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "NCT": {
-   "date": "2026-12-21",
-   "close": 76.2,
-   "pe": 4.53,
+   "date": "2026-12-22",
+   "close": 76.0,
+   "pe": 4.52,
    "pb": 2.54,
-   "market_cap": 1993.8,
-   "basis_date": "2026-12-21",
+   "market_cap": 1988.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/NCT",
    "median5": {
     "pe": 10.02,
     "pb": 4.93,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "AST": {
-   "date": "2026-12-21",
-   "close": 56.4,
-   "pe": 9.56,
-   "pb": 4.42,
-   "market_cap": 3045.6,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 57.6,
+   "pe": 9.76,
+   "pb": 4.52,
+   "market_cap": 3110.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/AST",
    "median5": {
     "pe": 17.74,
     "pb": 5.37,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 966,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 967,
     "n_pb": 1239
    }
   },
   "SAS": {
-   "date": "2026-12-21",
-   "close": 29.7,
-   "pe": 4.4,
-   "pb": 2.13,
-   "market_cap": 3993.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 29.8,
+   "pe": 4.38,
+   "pb": 2.11,
+   "market_cap": 3972.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SAS",
    "median5": {
-    "pe": 12.47,
+    "pe": 12.45,
     "pb": 2.57,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1177,
     "n_pb": 1239
    }
   },
   "NTC": {
-   "date": "2026-12-21",
-   "close": 124.5,
-   "pe": 12.22,
+   "date": "2026-12-22",
+   "close": 124.6,
+   "pe": 12.23,
    "pb": 2.21,
-   "market_cap": 2988.0,
-   "basis_date": "2026-12-21",
+   "market_cap": 2990.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/NTC",
    "median5": {
-    "pe": 15.09,
-    "pb": 4.23,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pe": 15.03,
+    "pb": 4.22,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1216,
     "n_pb": 1231
    }
   },
   "D2D": {
-   "date": "2026-12-21",
-   "close": 18.0,
-   "pe": 29.47,
+   "date": "2026-12-22",
+   "close": 17.9,
+   "pe": 29.3,
    "pb": 0.94,
-   "market_cap": 544.7,
-   "basis_date": "2026-12-21",
+   "market_cap": 541.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/D2D",
    "median5": {
-    "pe": 13.93,
+    "pe": 14.03,
     "pb": 1.35,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TIP": {
-   "date": "2026-12-21",
-   "close": 14.8,
-   "pe": 4.22,
+   "date": "2026-12-22",
+   "close": 14.75,
+   "pe": 4.2,
    "pb": 0.51,
-   "market_cap": 962.1,
-   "basis_date": "2026-12-21",
+   "market_cap": 958.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TIP",
    "median5": {
-    "pe": 7.83,
+    "pe": 7.82,
     "pb": 0.8,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
-    "n_pb": 1232
+    "n_pb": 1233
    }
   },
   "PVB": {
-   "date": "2026-12-21",
-   "close": 15.1,
-   "pe": 4.11,
-   "pb": 0.72,
-   "market_cap": 326.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 14.9,
+   "pe": 4.06,
+   "pb": 0.71,
+   "market_cap": 321.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PVB",
    "median5": {
     "pe": 18.64,
     "pb": 1.3,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 917,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 918,
     "n_pb": 1239
    }
   },
   "CNG": {
-   "date": "2026-12-21",
-   "close": 18.3,
-   "pe": 9.4,
-   "pb": 1.05,
-   "market_cap": 642.3,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 17.35,
+   "pe": 8.92,
+   "pb": 1.0,
+   "market_cap": 609.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/CNG",
    "median5": {
-    "pe": 10.45,
+    "pe": 10.44,
     "pb": 1.64,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "OIL": {
-   "date": "2026-12-21",
-   "close": 10.9,
-   "pe": 9.55,
-   "pb": 1.01,
-   "market_cap": 11477.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 10.7,
+   "pe": 9.28,
+   "pb": 0.98,
+   "market_cap": 11158.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/OIL",
    "median5": {
-    "pe": 23.23,
+    "pe": 23.22,
     "pb": 1.15,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DTK": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 9.8,
    "pe": 9.65,
    "pb": 0.81,
    "market_cap": 6691.1,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DTK",
    "median5": {
     "pe": 10.88,
     "pb": 0.95,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "PGV": {
-   "date": "2026-12-21",
-   "close": 20.4,
-   "pe": 4.14,
-   "pb": 1.26,
-   "market_cap": 24752.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 20.25,
+   "pe": 4.11,
+   "pb": 1.25,
+   "market_cap": 24570.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PGV",
    "median5": {
-    "pe": 11.1,
+    "pe": 11.07,
     "pb": 1.54,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 981,
     "n_pb": 1231
    }
   },
   "FOX": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 45.7,
-   "pe": 10.44,
-   "pb": 3.2,
-   "market_cap": 39333.8,
-   "basis_date": "2026-12-21",
+   "pe": 10.3,
+   "pb": 3.16,
+   "market_cap": 38818.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/FOX",
    "median5": {
     "pe": 13.11,
     "pb": 3.94,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "CTR": {
-   "date": "2026-12-21",
-   "close": 57.8,
-   "pe": 11.07,
-   "pb": 3.28,
-   "market_cap": 7404.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 57.0,
+   "pe": 10.91,
+   "pb": 3.24,
+   "market_cap": 7302.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/CTR",
    "median5": {
-    "pe": 18.46,
+    "pe": 18.45,
     "pb": 5.37,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1233,
     "n_pb": 1233
    }
   },
   "VGI": {
-   "date": "2026-12-21",
-   "close": 67.3,
-   "pe": 17.9,
-   "pb": 5.02,
-   "market_cap": 205712.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 67.2,
+   "pe": 17.77,
+   "pb": 4.98,
+   "market_cap": 204142.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VGI",
    "median5": {
-    "pe": 52.62,
+    "pe": 52.54,
     "pb": 5.5,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 1043,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 1044,
     "n_pb": 1239
    }
   },
   "TTN": {
-   "date": "2026-12-21",
-   "close": 10.8,
-   "pe": 6.01,
-   "pb": 0.78,
-   "market_cap": 396.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 10.7,
+   "pe": 5.96,
+   "pb": 0.77,
+   "market_cap": 393.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TTN",
    "median5": {
     "pe": 10.0,
     "pb": 1.09,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1226,
     "n_pb": 1239
    }
@@ -2845,463 +2846,464 @@
     "to": "2026-12-21",
     "n_pe": 1021,
     "n_pb": 1239
-   }
+   },
+   "last_good": true
   },
   "ABC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 9.9,
-   "pe": 1.79,
+   "pe": 1.8,
    "pb": 0.32,
-   "market_cap": 196.9,
-   "basis_date": "2026-12-21",
+   "market_cap": 198.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/ABC",
    "median5": {
-    "pe": 2.35,
+    "pe": 2.34,
     "pb": 0.47,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 907,
     "n_pb": 971
    }
   },
   "SGT": {
-   "date": "2026-12-21",
-   "close": 8.62,
-   "pe": 72.49,
-   "pb": 0.58,
-   "market_cap": 1275.8,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 9.2,
+   "pe": 77.36,
+   "pb": 0.62,
+   "market_cap": 1361.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SGT",
    "median5": {
     "pe": 21.87,
     "pb": 1.17,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1048,
     "n_pb": 1239
    }
   },
   "ELC": {
-   "date": "2026-12-21",
-   "close": 10.1,
-   "pe": 8.68,
-   "pb": 0.86,
-   "market_cap": 1189.3,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 10.65,
+   "pe": 9.15,
+   "pb": 0.91,
+   "market_cap": 1254.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/ELC",
    "median5": {
     "pe": 23.3,
     "pb": 1.54,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "ICT": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 15.65,
    "pe": 9.49,
    "pb": 0.77,
    "market_cap": 503.7,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/ICT",
    "median5": {
     "pe": 16.65,
     "pb": 0.69,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1178,
     "n_pb": 1239
    }
   },
   "POT": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 19.5,
    "pe": 4.82,
    "pb": 1.07,
    "market_cap": 378.9,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/POT",
    "median5": {
     "pe": 32.23,
     "pb": 1.15,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1048,
     "n_pb": 1239
    }
   },
   "MML": {
-   "date": "2026-12-21",
-   "close": 21.0,
-   "pe": 15.1,
-   "pb": 1.34,
-   "market_cap": 7334.6,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 20.7,
+   "pe": 14.75,
+   "pb": 1.31,
+   "market_cap": 7161.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/MML",
    "median5": {
-    "pe": 18.83,
+    "pe": 18.82,
     "pb": 2.1,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 765,
     "n_pb": 1239
    }
   },
   "HPA": {
-   "date": "2026-12-21",
-   "close": 23.35,
-   "pe": 5.34,
-   "pb": 1.41,
-   "market_cap": 6654.8,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 23.2,
+   "pe": 5.31,
+   "pb": 1.4,
+   "market_cap": 6612.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HPA",
    "median5": {
     "pe": 6.11,
     "pb": 2.22,
     "from": "2026-02-06",
-    "to": "2026-12-21",
-    "n_pe": 189,
-    "n_pb": 215
+    "to": "2026-12-22",
+    "n_pe": 190,
+    "n_pb": 216
    }
   },
   "CSV": {
-   "date": "2026-12-21",
-   "close": 22.5,
-   "pe": 8.44,
-   "pb": 1.37,
-   "market_cap": 2486.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 22.65,
+   "pe": 8.5,
+   "pb": 1.38,
+   "market_cap": 2502.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/CSV",
    "median5": {
     "pe": 11.62,
-    "pb": 1.79,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pb": 1.78,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HVT": {
-   "date": "2026-12-21",
-   "close": 17.7,
-   "pe": 3.97,
-   "pb": 0.86,
-   "market_cap": 486.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 17.9,
+   "pe": 4.01,
+   "pb": 0.87,
+   "market_cap": 491.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HVT",
    "median5": {
     "pe": 7.62,
     "pb": 1.71,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1235,
     "n_pb": 1239
    }
   },
   "DGC": {
-   "date": "2026-12-21",
-   "close": 33.15,
-   "pe": 6.79,
-   "pb": 0.96,
-   "market_cap": 12589.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 32.85,
+   "pe": 6.73,
+   "pb": 0.95,
+   "market_cap": 12475.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DGC",
    "median5": {
-    "pe": 10.24,
+    "pe": 10.23,
     "pb": 2.7,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DPM": {
-   "date": "2026-12-21",
-   "close": 17.0,
-   "pe": 7.33,
-   "pb": 1.02,
-   "market_cap": 11558.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 16.9,
+   "pe": 7.29,
+   "pb": 1.01,
+   "market_cap": 11490.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DPM",
    "median5": {
-    "pe": 8.81,
+    "pe": 8.79,
     "pb": 1.3,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1218,
     "n_pb": 1239
    }
   },
   "DCM": {
-   "date": "2026-12-21",
-   "close": 27.75,
-   "pe": 5.41,
-   "pb": 1.24,
-   "market_cap": 14690.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 26.8,
+   "pe": 5.22,
+   "pb": 1.2,
+   "market_cap": 14187.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DCM",
    "median5": {
-    "pe": 9.63,
+    "pe": 9.62,
     "pb": 1.78,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DHB": {
-   "date": "2026-12-21",
-   "close": 8.9,
-   "pe": 2.33,
-   "pb": 1.5,
-   "market_cap": 2422.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 8.8,
+   "pe": 2.31,
+   "pb": 1.48,
+   "market_cap": 2397.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DHB",
    "median5": {
     "pe": 2.95,
     "pb": 3.89,
     "from": "2021-12-31",
-    "to": "2026-12-21",
-    "n_pe": 1043,
-    "n_pb": 719
+    "to": "2026-12-22",
+    "n_pe": 1044,
+    "n_pb": 720
    }
   },
   "DDV": {
-   "date": "2026-12-21",
-   "close": 14.2,
-   "pe": 5.32,
-   "pb": 0.95,
-   "market_cap": 2093.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 14.0,
+   "pe": 5.15,
+   "pb": 0.92,
+   "market_cap": 2026.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DDV",
    "median5": {
     "pe": 12.49,
     "pb": 1.52,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "LAS": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 10.0,
    "pe": 12.89,
    "pb": 0.87,
    "market_cap": 1128.6,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/LAS",
    "median5": {
     "pe": 13.17,
     "pb": 1.26,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "VAF": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 23.4,
    "pe": 4.09,
    "pb": 1.26,
    "market_cap": 969.5,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VAF",
    "median5": {
     "pe": 9.08,
     "pb": 1.08,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1225,
     "n_pb": 1230
    }
   },
   "NFC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 49.7,
    "pe": 5.3,
    "pb": 2.32,
    "market_cap": 781.8,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/NFC",
    "median5": {
     "pe": 8.11,
-    "pb": 1.33,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pb": 1.34,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "BFC": {
-   "date": "2026-12-21",
-   "close": 70.0,
-   "pe": 15.49,
+   "date": "2026-12-22",
+   "close": 69.8,
+   "pe": 15.44,
    "pb": 2.95,
-   "market_cap": 4001.8,
-   "basis_date": "2026-12-21",
+   "market_cap": 3990.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BFC",
    "median5": {
     "pe": 7.93,
     "pb": 1.83,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1214,
     "n_pb": 1239
    }
   },
   "SFG": {
-   "date": "2026-12-21",
-   "close": 8.58,
-   "pe": 10.24,
-   "pb": 0.62,
-   "market_cap": 411.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 8.39,
+   "pe": 10.01,
+   "pb": 0.6,
+   "market_cap": 401.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SFG",
    "median5": {
-    "pe": 14.25,
+    "pe": 14.19,
     "pb": 0.77,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TRC": {
-   "date": "2026-12-21",
-   "close": 18.8,
-   "pe": 8.23,
+   "date": "2026-12-22",
+   "close": 18.75,
+   "pe": 8.21,
    "pb": 1.0,
-   "market_cap": 2256.0,
-   "basis_date": "2026-12-21",
+   "market_cap": 2250.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TRC",
    "median5": {
     "pe": 11.33,
     "pb": 0.79,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DRI": {
-   "date": "2026-12-21",
-   "close": 13.0,
-   "pe": 4.58,
-   "pb": 1.31,
-   "market_cap": 956.6,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 12.9,
+   "pe": 4.5,
+   "pb": 1.29,
+   "market_cap": 939.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DRI",
    "median5": {
     "pe": 8.99,
     "pb": 1.35,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TNC": {
-   "date": "2026-12-21",
-   "close": 55.3,
-   "pe": 17.92,
-   "pb": 3.01,
-   "market_cap": 1064.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 51.5,
+   "pe": 16.69,
+   "pb": 2.8,
+   "market_cap": 991.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TNC",
    "median5": {
     "pe": 19.7,
     "pb": 2.38,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HRC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 30.85,
    "pe": 13.6,
    "pb": 1.38,
    "market_cap": 931.9,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HRC",
    "median5": {
-    "pe": 73.9,
+    "pe": 73.87,
     "pb": 2.62,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "BRR": {
-   "date": "2026-12-21",
-   "close": 16.0,
-   "pe": 8.83,
-   "pb": 1.12,
-   "market_cap": 1800.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 16.9,
+   "pe": 9.33,
+   "pb": 1.18,
+   "market_cap": 1901.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BRR",
    "median5": {
-    "pe": 15.39,
+    "pe": 15.38,
     "pb": 1.53,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DRG": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 7.5,
    "pe": 7.43,
    "pb": 0.65,
    "market_cap": 1168.5,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DRG",
    "median5": {
-    "pe": 19.8,
+    "pe": 19.71,
     "pb": 0.78,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1204,
     "n_pb": 1239
    }
   },
   "RTB": {
-   "date": "2026-12-21",
-   "close": 24.0,
-   "pe": 4.58,
-   "pb": 0.94,
-   "market_cap": 2095.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 23.6,
+   "pe": 4.54,
+   "pb": 0.93,
+   "market_cap": 2073.7,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/RTB",
    "median5": {
     "pe": 8.46,
     "pb": 1.32,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DRC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 8.49,
    "pe": 13.18,
    "pb": 0.68,
    "market_cap": 1311.1,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DRC",
    "median5": {
     "pe": 13.0,
-    "pb": 1.5,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pb": 1.49,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
@@ -3325,579 +3327,579 @@
    "last_good": true
   },
   "SRC": {
-   "date": "2026-12-21",
-   "close": 27.25,
-   "pe": 18.35,
-   "pb": 1.69,
-   "market_cap": 994.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 25.35,
+   "pe": 17.07,
+   "pb": 1.57,
+   "market_cap": 924.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SRC",
    "median5": {
     "pe": 23.17,
     "pb": 1.43,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1249,
     "n_pb": 1249
    }
   },
   "MCM": {
-   "date": "2026-12-21",
-   "close": 24.0,
-   "pe": 10.12,
-   "pb": 1.12,
-   "market_cap": 2640.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 24.5,
+   "pe": 10.33,
+   "pb": 1.14,
+   "market_cap": 2695.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/MCM",
    "median5": {
     "pe": 13.09,
     "pb": 1.76,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1232,
     "n_pb": 1232
    }
   },
   "BHN": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 25.4,
    "pe": 10.8,
    "pb": 1.34,
    "market_cap": 5887.7,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BHN",
    "median5": {
-    "pe": 22.5,
-    "pb": 1.97,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pe": 22.48,
+    "pb": 1.96,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "SMB": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 38.2,
    "pe": 7.06,
    "pb": 1.78,
    "market_cap": 1140.1,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SMB",
    "median5": {
     "pe": 6.85,
     "pb": 1.93,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HAD": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 12.0,
    "pe": 4.87,
    "pb": 0.62,
    "market_cap": 48.0,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HAD",
    "median5": {
     "pe": 8.78,
     "pb": 0.82,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 1232,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 1233,
     "n_pb": 1239
    }
   },
   "CTF": {
-   "date": "2026-12-21",
-   "close": 18.35,
-   "pe": 139.47,
-   "pb": 1.75,
-   "market_cap": 1755.2,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 18.9,
+   "pe": 143.65,
+   "pb": 1.8,
+   "market_cap": 1807.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/CTF",
    "median5": {
     "pe": 51.49,
     "pb": 2.19,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1247,
     "n_pb": 1247
    }
   },
   "TMT": {
-   "date": "2026-12-21",
-   "close": 9.1,
-   "pe": 4.42,
-   "pb": 1.38,
-   "market_cap": 335.6,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 8.95,
+   "pe": 4.35,
+   "pb": 1.36,
+   "market_cap": 330.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TMT",
    "median5": {
-    "pe": 12.78,
+    "pe": 12.69,
     "pb": 1.63,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 798,
-    "n_pb": 1232
+    "n_pb": 1233
    }
   },
   "BMP": {
-   "date": "2026-12-21",
-   "close": 128.2,
-   "pe": 8.38,
-   "pb": 3.31,
-   "market_cap": 10494.6,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 125.1,
+   "pe": 8.18,
+   "pb": 3.23,
+   "market_cap": 10240.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BMP",
    "median5": {
     "pe": 9.65,
     "pb": 3.24,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "NTP": {
-   "date": "2026-12-21",
-   "close": 54.6,
-   "pe": 9.15,
-   "pb": 2.41,
-   "market_cap": 11206.4,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 54.7,
+   "pe": 9.17,
+   "pb": 2.42,
+   "market_cap": 11226.9,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/NTP",
    "median5": {
     "pe": 10.86,
     "pb": 2.4,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "DNP": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 19.8,
    "pe": 11.59,
    "pb": 1.14,
    "market_cap": 2791.1,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/DNP",
    "median5": {
     "pe": 58.78,
     "pb": 1.54,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HCD": {
-   "date": "2026-12-21",
-   "close": 5.6,
-   "pe": 18.62,
-   "pb": 0.77,
-   "market_cap": 399.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 5.5,
+   "pe": 18.29,
+   "pb": 0.75,
+   "market_cap": 392.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HCD",
    "median5": {
     "pe": 8.3,
     "pb": 0.62,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1224,
     "n_pb": 1239
    }
   },
   "AAA": {
-   "date": "2026-12-21",
-   "close": 6.0,
-   "pe": 4.07,
+   "date": "2026-12-22",
+   "close": 6.08,
+   "pe": 4.12,
    "pb": 0.41,
-   "market_cap": 2362.5,
-   "basis_date": "2026-12-21",
+   "market_cap": 2394.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/AAA",
    "median5": {
-    "pe": 11.15,
+    "pe": 11.06,
     "pb": 0.63,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TDP": {
-   "date": "2026-12-21",
-   "close": 27.0,
-   "pe": 25.36,
-   "pb": 2.16,
-   "market_cap": 2782.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 27.3,
+   "pe": 25.64,
+   "pb": 2.19,
+   "market_cap": 2813.8,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TDP",
    "median5": {
     "pe": 29.06,
     "pb": 2.68,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "TPP": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 10.1,
    "pe": 2.95,
    "pb": 0.62,
    "market_cap": 635.2,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/TPP",
    "median5": {
     "pe": 20.62,
     "pb": 0.87,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1221,
     "n_pb": 1239
    }
   },
   "NHH": {
-   "date": "2026-12-21",
-   "close": 9.39,
-   "pe": 13.97,
-   "pb": 0.57,
-   "market_cap": 1060.7,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 9.36,
+   "pe": 13.92,
+   "pb": 0.56,
+   "market_cap": 1057.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/NHH",
    "median5": {
-    "pe": 11.19,
+    "pe": 11.22,
     "pb": 0.77,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "VTZ": {
-   "date": "2026-12-21",
-   "close": 18.4,
-   "pe": 22.51,
-   "pb": 1.66,
-   "market_cap": 1541.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 18.6,
+   "pe": 22.75,
+   "pb": 1.68,
+   "market_cap": 1558.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VTZ",
    "median5": {
-    "pe": 18.95,
+    "pe": 18.99,
     "pb": 1.35,
     "from": "2021-12-31",
-    "to": "2026-12-21",
-    "n_pe": 1089,
-    "n_pb": 1183
+    "to": "2026-12-22",
+    "n_pe": 1090,
+    "n_pb": 1184
    }
   },
   "VEA": {
-   "date": "2026-12-21",
-   "close": 30.9,
-   "pe": 5.25,
+   "date": "2026-12-22",
+   "close": 30.8,
+   "pe": 5.23,
    "pb": 1.6,
-   "market_cap": 41099.8,
-   "basis_date": "2026-12-21",
+   "market_cap": 40903.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VEA",
    "median5": {
     "pe": 7.08,
     "pb": 1.94,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1223,
     "n_pb": 1239
    }
   },
   "BSQ": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 16.5,
    "pe": 6.88,
    "pb": 0.86,
    "market_cap": 742.5,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BSQ",
    "median5": {
     "pe": 8.89,
     "pb": 1.1,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "BSL": {
-   "date": "2026-12-21",
-   "close": 12.9,
-   "pe": 5.37,
+   "date": "2026-12-22",
+   "close": 13.0,
+   "pe": 5.4,
    "pb": 1.04,
-   "market_cap": 582.1,
-   "basis_date": "2026-12-21",
+   "market_cap": 585.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BSL",
    "median5": {
-    "pe": 12.99,
+    "pe": 12.98,
     "pb": 0.93,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "WSB": {
-   "date": "2026-12-21",
-   "close": 50.0,
-   "pe": 6.67,
+   "date": "2026-12-22",
+   "close": 49.9,
+   "pe": 6.6,
    "pb": 0.88,
-   "market_cap": 725.0,
-   "basis_date": "2026-12-21",
+   "market_cap": 718.2,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/WSB",
    "median5": {
     "pe": 8.99,
     "pb": 1.0,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "BSP": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 13.0,
    "pe": 7.62,
    "pb": 0.85,
    "market_cap": 162.5,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BSP",
    "median5": {
     "pe": 19.34,
     "pb": 0.72,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "BSH": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 16.4,
    "pe": 6.88,
    "pb": 0.93,
    "market_cap": 295.2,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/BSH",
    "median5": {
     "pe": 8.45,
     "pb": 1.19,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "SBL": {
-   "date": "2026-12-21",
-   "close": 7.4,
-   "pe": 68.8,
-   "pb": 0.49,
-   "market_cap": 88.9,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 8.0,
+   "pe": 74.38,
+   "pb": 0.53,
+   "market_cap": 96.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SBL",
    "median5": {
-    "pe": 26.91,
+    "pe": 26.94,
     "pb": 0.5,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 1107,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 1108,
     "n_pb": 1239
    }
   },
   "THB": {
-   "date": "2026-12-21",
-   "close": 7.7,
-   "pe": 12.82,
-   "pb": 0.58,
-   "market_cap": 88.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 7.9,
+   "pe": 13.15,
+   "pb": 0.59,
+   "market_cap": 90.3,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/THB",
    "median5": {
     "pe": 24.54,
     "pb": 0.89,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HAT": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 30.0,
    "pe": 10.77,
    "pb": 1.44,
    "market_cap": 93.7,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HAT",
    "median5": {
     "pe": 7.14,
     "pb": 1.56,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 1232,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 1233,
     "n_pb": 1239
    }
   },
   "IDP": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 256.8,
    "pe": 16.87,
    "pb": 5.24,
    "market_cap": 15871.4,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/IDP",
    "median5": {
     "pe": 16.92,
     "pb": 5.39,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1245,
     "n_pb": 1245
    }
   },
   "HNM": {
-   "date": "2026-12-21",
-   "close": 8.8,
-   "pe": 22.61,
-   "pb": 0.85,
-   "market_cap": 398.6,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 8.5,
+   "pe": 21.85,
+   "pb": 0.82,
+   "market_cap": 385.1,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HNM",
    "median5": {
     "pe": 12.35,
-    "pb": 0.87,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "pb": 0.86,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "HII": {
-   "date": "2026-12-21",
-   "close": 7.44,
-   "pe": 2.29,
-   "pb": 0.48,
-   "market_cap": 548.1,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 7.29,
+   "pe": 2.24,
+   "pb": 0.47,
+   "market_cap": 537.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/HII",
    "median5": {
-    "pe": 7.41,
+    "pe": 7.4,
     "pb": 0.46,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 916,
     "n_pb": 1239
    }
   },
   "PLP": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 1.94,
    "pe": 3.74,
    "pb": 0.16,
    "market_cap": 174.6,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PLP",
    "median5": {
     "pe": 14.76,
     "pb": 0.43,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 985,
     "n_pb": 1239
    }
   },
   "NSC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 54.9,
    "pe": 5.02,
    "pb": 0.66,
    "market_cap": 964.8,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/NSC",
    "median5": {
     "pe": 6.09,
     "pb": 0.99,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
   },
   "SSC": {
-   "date": "2026-12-21",
+   "date": "2026-12-22",
    "close": 20.0,
    "pe": 332.02,
    "pb": 0.81,
    "market_cap": 265.4,
-   "basis_date": "2026-12-21",
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/SSC",
    "median5": {
     "pe": 9.35,
     "pb": 1.13,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1238,
     "n_pb": 1221
    }
   },
   "VSF": {
-   "date": "2026-12-21",
-   "close": 28.5,
-   "pe": 436.39,
-   "pb": 6.14,
-   "market_cap": 14237.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 28.1,
+   "pe": 431.34,
+   "pb": 6.07,
+   "market_cap": 14072.0,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/VSF",
    "median5": {
-    "pe": 685.08,
+    "pe": 684.94,
     "pb": 5.76,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
-    "n_pe": 705,
+    "from": "2021-12-23",
+    "to": "2026-12-22",
+    "n_pe": 706,
     "n_pb": 1239
    }
   },
   "CAP": {
-   "date": "2026-12-21",
-   "close": 33.2,
-   "pe": 5.93,
-   "pb": 2.08,
-   "market_cap": 507.0,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 33.1,
+   "pe": 5.91,
+   "pb": 2.07,
+   "market_cap": 505.4,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/CAP",
    "median5": {
     "pe": 8.17,
     "pb": 3.11,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1167,
     "n_pb": 1155
    }
   },
   "PTB": {
-   "date": "2026-12-21",
-   "close": 28.15,
-   "pe": 5.38,
-   "pb": 0.78,
-   "market_cap": 2826.5,
-   "basis_date": "2026-12-21",
+   "date": "2026-12-22",
+   "close": 28.6,
+   "pe": 5.47,
+   "pb": 0.79,
+   "market_cap": 2871.6,
+   "basis_date": "2026-12-22",
    "source_url": "https://dstock.vndirect.com.vn/tong-quan/PTB",
    "median5": {
-    "pe": 8.83,
+    "pe": 8.82,
     "pb": 1.34,
-    "from": "2021-12-22",
-    "to": "2026-12-21",
+    "from": "2021-12-23",
+    "to": "2026-12-22",
     "n_pe": 1239,
     "n_pb": 1239
    }
@@ -4254,6 +4256,13 @@
     11.39,
     2.29,
     167941.3
+   ],
+   [
+    "2026-12-22",
+    70.7,
+    11.57,
+    2.33,
+    170595.5
    ]
   ],
   "BSR": [
@@ -4606,6 +4615,13 @@
     3.81,
     1.28,
     106655.5
+   ],
+   [
+    "2026-12-22",
+    20.45,
+    3.66,
+    1.23,
+    102399.3
    ]
   ],
   "PLX": [
@@ -4958,6 +4974,13 @@
     9.5,
     1.31,
     36487.4
+   ],
+   [
+    "2026-12-22",
+    27.8,
+    9.36,
+    1.29,
+    35969.8
    ]
   ],
   "PVD": [
@@ -5310,6 +5333,13 @@
     16.14,
     0.85,
     14611.9
+   ],
+   [
+    "2026-12-22",
+    15.6,
+    15.99,
+    0.84,
+    14472.8
    ]
   ],
   "PVS": [
@@ -5662,6 +5692,13 @@
     7.67,
     1.03,
     16078.9
+   ],
+   [
+    "2026-12-22",
+    26.1,
+    7.64,
+    1.02,
+    16017.6
    ]
   ],
   "PVT": [
@@ -6021,6 +6058,13 @@
     6.48,
     1.01,
     9976.5
+   ],
+   [
+    "2026-12-22",
+    18.6,
+    6.25,
+    0.98,
+    9614.7
    ]
   ],
   "SBT": [
@@ -6373,6 +6417,13 @@
     25.75,
     1.65,
     20511.5
+   ],
+   [
+    "2026-12-22",
+    21.4,
+    25.69,
+    1.64,
+    20463.7
    ]
   ],
   "QNS": [
@@ -6732,6 +6783,13 @@
     9.08,
     1.69,
     18208.9
+   ],
+   [
+    "2026-12-22",
+    49.5,
+    9.07,
+    1.69,
+    18180.2
    ]
   ],
   "SLS": [
@@ -7091,6 +7149,13 @@
     8.52,
     0.67,
     1127.1
+   ],
+   [
+    "2026-12-22",
+    116.0,
+    8.59,
+    0.67,
+    1135.9
    ]
   ],
   "LSS": [
@@ -7446,6 +7511,13 @@
    ],
    [
     "2026-12-21",
+    7.48,
+    15.19,
+    0.38,
+    673.4
+   ],
+   [
+    "2026-12-22",
     7.48,
     15.19,
     0.38,
@@ -7809,6 +7881,13 @@
     29.75,
     0.39,
     100.9
+   ],
+   [
+    "2026-12-22",
+    18.0,
+    26.91,
+    0.35,
+    91.3
    ]
   ],
   "VCB": [
@@ -8168,6 +8247,13 @@
     9.08,
     1.49,
     378512.1
+   ],
+   [
+    "2026-12-22",
+    45.4,
+    9.1,
+    1.5,
+    379347.6
    ]
   ],
   "CTG": [
@@ -8527,6 +8613,13 @@
     5.26,
     1.08,
     223688.0
+   ],
+   [
+    "2026-12-22",
+    28.65,
+    5.23,
+    1.08,
+    222523.0
    ]
   ],
   "BID": [
@@ -8886,6 +8979,13 @@
     6.38,
     1.12,
     221129.1
+   ],
+   [
+    "2026-12-22",
+    23.65,
+    6.27,
+    1.1,
+    217000.1
    ]
   ],
   "TCB": [
@@ -9238,6 +9338,13 @@
     7.22,
     1.11,
     206741.0
+   ],
+   [
+    "2026-12-22",
+    19.4,
+    7.2,
+    1.1,
+    206209.5
    ]
   ],
   "VPB": [
@@ -9597,6 +9704,13 @@
     6.06,
     1.01,
     189000.0
+   ],
+   [
+    "2026-12-22",
+    19.05,
+    6.11,
+    1.02,
+    190500.0
    ]
   ],
   "MBB": [
@@ -9956,6 +10070,13 @@
     5.37,
     1.11,
     174692.8
+   ],
+   [
+    "2026-12-22",
+    17.5,
+    5.41,
+    1.12,
+    176203.1
    ]
   ],
   "ACB": [
@@ -10315,6 +10436,13 @@
     6.94,
     1.07,
     111735.1
+   ],
+   [
+    "2026-12-22",
+    19.3,
+    6.96,
+    1.08,
+    112025.3
    ]
   ],
   "HDB": [
@@ -10674,6 +10802,13 @@
     6.83,
     1.47,
     131763.9
+   ],
+   [
+    "2026-12-22",
+    20.2,
+    6.81,
+    1.47,
+    131438.6
    ]
   ],
   "TPB": [
@@ -11029,6 +11164,13 @@
    ],
    [
     "2026-12-21",
+    12.0,
+    4.53,
+    0.82,
+    38281.6
+   ],
+   [
+    "2026-12-22",
     12.0,
     4.53,
     0.82,
@@ -11392,6 +11534,13 @@
     6.34,
     0.98,
     48933.6
+   ],
+   [
+    "2026-12-22",
+    13.05,
+    6.31,
+    0.98,
+    48746.8
    ]
   ],
   "SHB": [
@@ -11751,6 +11900,13 @@
     4.03,
     0.69,
     55040.1
+   ],
+   [
+    "2026-12-22",
+    10.35,
+    4.05,
+    0.7,
+    55307.3
    ]
   ],
   "POW": [
@@ -12110,6 +12266,13 @@
     5.5,
     0.89,
     38501.5
+   ],
+   [
+    "2026-12-22",
+    12.7,
+    5.56,
+    0.9,
+    38961.6
    ]
   ],
   "NT2": [
@@ -12465,6 +12628,13 @@
    ],
    [
     "2026-12-21",
+    22.3,
+    4.4,
+    1.25,
+    6419.6
+   ],
+   [
+    "2026-12-22",
     22.3,
     4.4,
     1.25,
@@ -12828,6 +12998,13 @@
     8.62,
     0.58,
     2510.4
+   ],
+   [
+    "2026-12-22",
+    7.7,
+    8.48,
+    0.57,
+    2468.7
    ]
   ],
   "QTP": [
@@ -13187,6 +13364,13 @@
     3.65,
     0.76,
     4521.9
+   ],
+   [
+    "2026-12-22",
+    10.1,
+    3.63,
+    0.75,
+    4500.7
    ]
   ],
   "HND": [
@@ -13546,6 +13730,13 @@
     8.22,
     0.66,
     4057.5
+   ],
+   [
+    "2026-12-22",
+    8.1,
+    8.11,
+    0.65,
+    4000.0
    ]
   ],
   "BTP": [
@@ -13905,6 +14096,13 @@
     7.51,
     0.38,
     393.2
+   ],
+   [
+    "2026-12-22",
+    6.55,
+    7.57,
+    0.39,
+    396.2
    ]
   ],
   "REE": [
@@ -14264,6 +14462,13 @@
     9.93,
     1.21,
     27336.0
+   ],
+   [
+    "2026-12-22",
+    43.95,
+    9.95,
+    1.22,
+    27398.4
    ]
   ],
   "VSH": [
@@ -14623,6 +14828,13 @@
     11.19,
     1.94,
     9449.6
+   ],
+   [
+    "2026-12-22",
+    39.95,
+    11.17,
+    1.94,
+    9437.8
    ]
   ],
   "CHP": [
@@ -14982,6 +15194,13 @@
     11.79,
     2.27,
     4154.3
+   ],
+   [
+    "2026-12-22",
+    26.3,
+    11.77,
+    2.26,
+    4146.4
    ]
   ],
   "SBA": [
@@ -15341,6 +15560,13 @@
     9.74,
     1.36,
     1365.5
+   ],
+   [
+    "2026-12-22",
+    21.25,
+    9.63,
+    1.34,
+    1349.6
    ]
   ],
   "TMP": [
@@ -15696,6 +15922,13 @@
    ],
    [
     "2026-12-21",
+    47.4,
+    8.99,
+    1.92,
+    3318.0
+   ],
+   [
+    "2026-12-22",
     47.4,
     8.99,
     1.92,
@@ -16059,6 +16292,13 @@
     10.53,
     2.51,
     3162.7
+   ],
+   [
+    "2026-12-22",
+    31.2,
+    10.51,
+    2.5,
+    3157.6
    ]
   ],
   "GEG": [
@@ -16418,6 +16658,13 @@
     11.33,
     0.89,
     4695.0
+   ],
+   [
+    "2026-12-22",
+    10.9,
+    11.38,
+    0.89,
+    4716.6
    ]
   ],
   "HDG": [
@@ -16777,6 +17024,13 @@
     7.9,
     0.9,
     6429.9
+   ],
+   [
+    "2026-12-22",
+    15.55,
+    7.78,
+    0.89,
+    6328.2
    ]
   ],
   "TTA": [
@@ -17132,6 +17386,13 @@
    ],
    [
     "2026-12-21",
+    10.1,
+    7.21,
+    0.71,
+    1803.4
+   ],
+   [
+    "2026-12-22",
     10.1,
     7.21,
     0.71,
@@ -17495,6 +17756,13 @@
     7.4,
     1.19,
     8229.7
+   ],
+   [
+    "2026-12-22",
+    17.25,
+    7.33,
+    1.18,
+    8158.8
    ]
   ],
   "TV2": [
@@ -17850,6 +18118,13 @@
    ],
    [
     "2026-12-21",
+    25.6,
+    8.19,
+    1.3,
+    1728.7
+   ],
+   [
+    "2026-12-22",
     25.6,
     8.19,
     1.3,
@@ -18213,6 +18488,13 @@
     23.62,
     1.18,
     23552.5
+   ],
+   [
+    "2026-12-22",
+    18.0,
+    23.62,
+    1.18,
+    23552.5
    ]
   ],
   "VHM": [
@@ -18561,6 +18843,13 @@
    ],
    [
     "2026-12-21",
+    53.4,
+    4.44,
+    1.53,
+    438671.6
+   ],
+   [
+    "2026-12-22",
     53.4,
     4.44,
     1.53,
@@ -18917,6 +19206,13 @@
     3.76,
     0.36,
     23343.9
+   ],
+   [
+    "2026-12-22",
+    9.8,
+    3.79,
+    0.37,
+    23584.5
    ]
   ],
   "KDH": [
@@ -19265,6 +19561,13 @@
    ],
    [
     "2026-12-21",
+    12.45,
+    9.13,
+    0.83,
+    15504.0
+   ],
+   [
+    "2026-12-22",
     12.45,
     9.13,
     0.83,
@@ -19621,6 +19924,13 @@
     18.35,
     0.69,
     8731.8
+   ],
+   [
+    "2026-12-22",
+    18.2,
+    18.55,
+    0.7,
+    8828.8
    ]
   ],
   "DXG": [
@@ -19973,6 +20283,13 @@
     101.94,
     0.82,
     11679.2
+   ],
+   [
+    "2026-12-22",
+    9.48,
+    104.93,
+    0.84,
+    12021.6
    ]
   ],
   "PDR": [
@@ -20325,6 +20642,13 @@
     18.59,
     0.79,
     9978.1
+   ],
+   [
+    "2026-12-22",
+    9.98,
+    18.55,
+    0.79,
+    9958.1
    ]
   ],
   "DIG": [
@@ -20677,6 +21001,13 @@
     11.23,
     0.7,
     7099.7
+   ],
+   [
+    "2026-12-22",
+    8.44,
+    11.27,
+    0.7,
+    7125.0
    ]
   ],
   "CEO": [
@@ -21029,6 +21360,13 @@
     32.19,
     0.94,
     5957.8
+   ],
+   [
+    "2026-12-22",
+    10.1,
+    32.51,
+    0.95,
+    6017.3
    ]
   ],
   "AGG": [
@@ -21381,6 +21719,13 @@
     2.79,
     0.35,
     1320.4
+   ],
+   [
+    "2026-12-22",
+    7.15,
+    2.74,
+    0.34,
+    1296.9
    ]
   ],
   "TCH": [
@@ -21733,6 +22078,13 @@
     14.11,
     0.92,
     11237.1
+   ],
+   [
+    "2026-12-22",
+    11.25,
+    14.18,
+    0.93,
+    11287.3
    ]
   ],
   "NTL": [
@@ -22353,6 +22705,13 @@
     13.82,
     0.93,
     24203.1
+   ],
+   [
+    "2026-12-22",
+    25.7,
+    13.82,
+    0.93,
+    24203.1
    ]
   ],
   "IDC": [
@@ -22705,6 +23064,13 @@
     7.77,
     1.95,
     14151.4
+   ],
+   [
+    "2026-12-22",
+    34.0,
+    7.79,
+    1.96,
+    14193.2
    ]
   ],
   "BCM": [
@@ -23057,6 +23423,13 @@
     14.73,
     1.38,
     30843.0
+   ],
+   [
+    "2026-12-22",
+    30.05,
+    14.85,
+    1.39,
+    31101.8
    ]
   ],
   "SZC": [
@@ -23409,6 +23782,13 @@
     19.97,
     1.05,
     3203.7
+   ],
+   [
+    "2026-12-22",
+    18.1,
+    20.31,
+    1.07,
+    3257.7
    ]
   ],
   "SIP": [
@@ -23761,6 +24141,13 @@
     7.28,
     2.49,
     10180.8
+   ],
+   [
+    "2026-12-22",
+    42.0,
+    7.27,
+    2.49,
+    10168.7
    ]
   ],
   "VGC": [
@@ -24113,6 +24500,13 @@
     9.37,
     1.9,
     16813.1
+   ],
+   [
+    "2026-12-22",
+    38.2,
+    9.54,
+    1.93,
+    17127.0
    ]
   ],
   "LHG": [
@@ -24461,6 +24855,13 @@
    ],
    [
     "2026-12-21",
+    25.4,
+    4.41,
+    0.66,
+    1270.3
+   ],
+   [
+    "2026-12-22",
     25.4,
     4.41,
     0.66,
@@ -24817,6 +25218,13 @@
     6.74,
     0.98,
     49877.4
+   ],
+   [
+    "2026-12-22",
+    22.1,
+    6.79,
+    0.99,
+    50218.2
    ]
   ],
   "DXS": [
@@ -25169,6 +25577,13 @@
     17.17,
     0.35,
     2264.3
+   ],
+   [
+    "2026-12-22",
+    3.92,
+    17.21,
+    0.35,
+    2270.1
    ]
   ],
   "TCM": [
@@ -25521,6 +25936,13 @@
     7.61,
     0.64,
     1558.7
+   ],
+   [
+    "2026-12-22",
+    12.95,
+    7.44,
+    0.62,
+    1523.4
    ]
   ],
   "TNG": [
@@ -25873,6 +26295,13 @@
     4.45,
     1.04,
     2111.2
+   ],
+   [
+    "2026-12-22",
+    16.0,
+    4.34,
+    1.01,
+    2059.7
    ]
   ],
   "MSH": [
@@ -26225,6 +26654,13 @@
     5.12,
     1.85,
     3223.7
+   ],
+   [
+    "2026-12-22",
+    28.5,
+    5.1,
+    1.84,
+    3206.8
    ]
   ],
   "GIL": [
@@ -26577,6 +27013,13 @@
     4.92,
     0.34,
     868.6
+   ],
+   [
+    "2026-12-22",
+    8.53,
+    4.91,
+    0.34,
+    866.6
    ]
   ],
   "ADS": [
@@ -26925,6 +27368,13 @@
    ],
    [
     "2026-12-21",
+    7.23,
+    5.71,
+    0.58,
+    552.3
+   ],
+   [
+    "2026-12-22",
     7.23,
     5.71,
     0.58,
@@ -27281,6 +27731,13 @@
     4.51,
     0.65,
     5234.0
+   ],
+   [
+    "2026-12-22",
+    10.5,
+    4.5,
+    0.65,
+    5223.5
    ]
   ],
   "GMD": [
@@ -27619,6 +28076,13 @@
     11.45,
     2.17,
     30843.5
+   ],
+   [
+    "2026-12-22",
+    47.0,
+    11.33,
+    2.15,
+    30518.9
    ]
   ],
   "PHP": [
@@ -27957,6 +28421,13 @@
     9.73,
     1.98,
     13311.8
+   ],
+   [
+    "2026-12-22",
+    40.1,
+    9.48,
+    1.93,
+    12970.5
    ]
   ],
   "SGP": [
@@ -28295,6 +28766,13 @@
     9.39,
     1.17,
     3640.4
+   ],
+   [
+    "2026-12-22",
+    17.0,
+    9.27,
+    1.15,
+    3591.3
    ]
   ],
   "VSC": [
@@ -28629,6 +29107,13 @@
    ],
    [
     "2026-12-21",
+    11.4,
+    16.75,
+    0.77,
+    4267.8
+   ],
+   [
+    "2026-12-22",
     11.4,
     16.75,
     0.77,
@@ -28971,6 +29456,13 @@
     6.05,
     1.18,
     2732.4
+   ],
+   [
+    "2026-12-22",
+    27.5,
+    6.03,
+    1.17,
+    2722.5
    ]
   ],
   "DVP": [
@@ -29309,6 +29801,13 @@
     7.89,
     2.19,
     2972.0
+   ],
+   [
+    "2026-12-22",
+    72.7,
+    7.72,
+    2.14,
+    2908.0
    ]
   ],
   "PDN": [
@@ -29647,6 +30146,13 @@
     8.72,
     2.61,
     4034.1
+   ],
+   [
+    "2026-12-22",
+    71.9,
+    8.64,
+    2.58,
+    3995.2
    ]
   ],
   "HAH": [
@@ -29985,6 +30491,13 @@
     6.89,
     1.65,
     9016.5
+   ],
+   [
+    "2026-12-22",
+    47.75,
+    7.0,
+    1.67,
+    9160.4
    ]
   ],
   "SCS": [
@@ -30323,6 +30836,13 @@
     5.32,
     2.18,
     3959.0
+   ],
+   [
+    "2026-12-22",
+    38.35,
+    5.31,
+    2.17,
+    3953.8
    ]
   ],
   "SGN": [
@@ -30661,6 +31181,13 @@
     7.24,
     1.52,
     1825.7
+   ],
+   [
+    "2026-12-22",
+    53.3,
+    7.08,
+    1.49,
+    1785.5
    ]
   ],
   "TCL": [
@@ -30999,6 +31526,13 @@
     4.88,
     1.19,
     855.0
+   ],
+   [
+    "2026-12-22",
+    28.2,
+    4.85,
+    1.19,
+    850.5
    ]
   ],
   "STG": [
@@ -31337,6 +31871,13 @@
     7.55,
     0.98,
     2770.7
+   ],
+   [
+    "2026-12-22",
+    26.45,
+    7.09,
+    0.92,
+    2598.8
    ]
   ],
   "PAN": [
@@ -31675,6 +32216,13 @@
     3.32,
     0.74,
     4098.5
+   ],
+   [
+    "2026-12-22",
+    16.7,
+    3.4,
+    0.75,
+    4186.2
    ]
   ],
   "GVR": [
@@ -32013,6 +32561,13 @@
     12.96,
     1.77,
     109400.0
+   ],
+   [
+    "2026-12-22",
+    27.0,
+    12.79,
+    1.75,
+    108000.0
    ]
   ],
   "DPR": [
@@ -32351,6 +32906,13 @@
     7.13,
     1.03,
     2988.9
+   ],
+   [
+    "2026-12-22",
+    17.6,
+    7.3,
+    1.06,
+    3058.4
    ]
   ],
   "PHR": [
@@ -32689,6 +33251,13 @@
     6.05,
     1.37,
     6670.6
+   ],
+   [
+    "2026-12-22",
+    27.05,
+    5.99,
+    1.36,
+    6597.4
    ]
   ],
   "DBC": [
@@ -33027,6 +33596,13 @@
     6.26,
     0.73,
     6336.4
+   ],
+   [
+    "2026-12-22",
+    14.5,
+    6.18,
+    0.72,
+    6250.2
    ]
   ],
   "HAG": [
@@ -33365,6 +33941,13 @@
     5.27,
     1.09,
     17426.7
+   ],
+   [
+    "2026-12-22",
+    13.8,
+    5.29,
+    1.1,
+    17490.1
    ]
   ],
   "BAF": [
@@ -33699,6 +34282,13 @@
    ],
    [
     "2026-12-21",
+    30.6,
+    136.46,
+    2.52,
+    12616.5
+   ],
+   [
+    "2026-12-22",
     30.6,
     136.46,
     2.52,
@@ -34041,6 +34631,13 @@
     9.84,
     3.84,
     112230.6
+   ],
+   [
+    "2026-12-22",
+    53.9,
+    9.88,
+    3.85,
+    112648.6
    ]
   ],
   "MSN": [
@@ -34379,6 +34976,13 @@
     10.16,
     2.21,
     96701.9
+   ],
+   [
+    "2026-12-22",
+    63.1,
+    10.18,
+    2.22,
+    96855.4
    ]
   ],
   "SAB": [
@@ -34717,6 +35321,13 @@
     11.98,
     2.68,
     55663.2
+   ],
+   [
+    "2026-12-22",
+    43.85,
+    12.1,
+    2.71,
+    56240.4
    ]
   ],
   "KDC": [
@@ -35051,6 +35662,13 @@
    ],
    [
     "2026-12-21",
+    50.0,
+    19.07,
+    2.48,
+    13817.3
+   ],
+   [
+    "2026-12-22",
     50.0,
     19.07,
     2.48,
@@ -35393,6 +36011,13 @@
     7.73,
     0.99,
     9519.6
+   ],
+   [
+    "2026-12-22",
+    45.3,
+    7.7,
+    0.99,
+    9488.2
    ]
   ],
   "ANV": [
@@ -35731,6 +36356,13 @@
     5.84,
     1.13,
     4606.2
+   ],
+   [
+    "2026-12-22",
+    17.8,
+    6.01,
+    1.17,
+    4739.4
    ]
   ],
   "IDI": [
@@ -36069,6 +36701,13 @@
     7.37,
     0.32,
     1125.5
+   ],
+   [
+    "2026-12-22",
+    4.08,
+    7.29,
+    0.32,
+    1114.5
    ]
   ],
   "FMC": [
@@ -36407,6 +37046,13 @@
     3.99,
     0.84,
     2154.6
+   ],
+   [
+    "2026-12-22",
+    32.6,
+    3.95,
+    0.84,
+    2131.7
    ]
   ],
   "MPC": [
@@ -36745,6 +37391,13 @@
     7.12,
     0.82,
     4645.7
+   ],
+   [
+    "2026-12-22",
+    11.8,
+    7.11,
+    0.82,
+    4640.5
    ]
   ],
   "CMX": [
@@ -37079,6 +37732,13 @@
    ],
    [
     "2026-12-21",
+    4.3,
+    5.2,
+    0.34,
+    438.2
+   ],
+   [
+    "2026-12-22",
     4.3,
     5.2,
     0.34,
@@ -37421,6 +38081,13 @@
     10.07,
     0.26,
     1465.9
+   ],
+   [
+    "2026-12-22",
+    3.69,
+    10.33,
+    0.27,
+    1502.5
    ]
   ],
   "VTO": [
@@ -37755,6 +38422,13 @@
    ],
    [
     "2026-12-21",
+    10.2,
+    4.84,
+    0.68,
+    814.6
+   ],
+   [
+    "2026-12-22",
     10.2,
     4.84,
     0.68,
@@ -38097,6 +38771,13 @@
     9.68,
     0.53,
     661.4
+   ],
+   [
+    "2026-12-22",
+    9.66,
+    9.68,
+    0.53,
+    661.4
    ]
   ],
   "PVP": [
@@ -38435,6 +39116,13 @@
     5.32,
     0.81,
     1711.1
+   ],
+   [
+    "2026-12-22",
+    16.15,
+    5.2,
+    0.8,
+    1674.8
    ]
   ],
   "GSP": [
@@ -38773,6 +39461,13 @@
     8.13,
     0.74,
     707.0
+   ],
+   [
+    "2026-12-22",
+    9.19,
+    7.85,
+    0.72,
+    682.5
    ]
   ],
   "VOS": [
@@ -39111,6 +39806,13 @@
     4.13,
     0.72,
     1400.0
+   ],
+   [
+    "2026-12-22",
+    9.83,
+    4.06,
+    0.7,
+    1376.2
    ]
   ],
   "VNA": [
@@ -39445,6 +40147,13 @@
    ],
    [
     "2026-12-21",
+    12.3,
+    2.84,
+    0.63,
+    418.2
+   ],
+   [
+    "2026-12-22",
     12.3,
     2.84,
     0.63,
@@ -39787,6 +40496,13 @@
     5.95,
     1.1,
     163371.4
+   ],
+   [
+    "2026-12-22",
+    19.25,
+    5.92,
+    1.09,
+    162527.1
    ]
   ],
   "HSG": [
@@ -40125,6 +40841,13 @@
     13.08,
     0.69,
     8153.4
+   ],
+   [
+    "2026-12-22",
+    9.98,
+    12.93,
+    0.68,
+    8056.5
    ]
   ],
   "NKG": [
@@ -40459,6 +41182,13 @@
    ],
    [
     "2026-12-21",
+    10.2,
+    20.64,
+    0.65,
+    5021.7
+   ],
+   [
+    "2026-12-22",
     10.2,
     20.64,
     0.65,
@@ -40801,6 +41531,13 @@
     11.63,
     0.91,
     4655.4
+   ],
+   [
+    "2026-12-22",
+    12.3,
+    11.72,
+    0.92,
+    4693.6
    ]
   ],
   "BCC": [
@@ -41139,6 +41876,13 @@
     7.89,
     0.33,
     616.0
+   ],
+   [
+    "2026-12-22",
+    5.1,
+    8.05,
+    0.33,
+    628.4
    ]
   ],
   "VLB": [
@@ -41477,6 +42221,13 @@
     3.38,
     2.12,
     2255.2
+   ],
+   [
+    "2026-12-22",
+    48.5,
+    3.39,
+    2.12,
+    2261.2
    ]
   ],
   "KSB": [
@@ -41815,6 +42566,13 @@
     6.42,
     0.45,
     1287.5
+   ],
+   [
+    "2026-12-22",
+    11.1,
+    6.34,
+    0.45,
+    1270.3
    ]
   ],
   "DHA": [
@@ -42153,6 +42911,13 @@
     5.8,
     1.56,
     880.6
+   ],
+   [
+    "2026-12-22",
+    57.5,
+    5.58,
+    1.5,
+    846.7
    ]
   ],
   "PLC": [
@@ -42487,6 +43252,13 @@
    ],
    [
     "2026-12-21",
+    18.2,
+    7.8,
+    0.98,
+    1470.5
+   ],
+   [
+    "2026-12-22",
     18.2,
     7.8,
     0.98,
@@ -42829,6 +43601,13 @@
     9.1,
     0.73,
     7268.5
+   ],
+   [
+    "2026-12-22",
+    64.4,
+    9.01,
+    0.72,
+    7201.4
    ]
   ],
   "HBC": [
@@ -43167,6 +43946,13 @@
     13.57,
     0.5,
     1003.4
+   ],
+   [
+    "2026-12-22",
+    2.5,
+    13.47,
+    0.49,
+    995.8
    ]
   ],
   "VCG": [
@@ -43505,6 +44291,13 @@
     8.03,
     0.77,
     9006.5
+   ],
+   [
+    "2026-12-22",
+    12.6,
+    7.84,
+    0.75,
+    8797.0
    ]
   ],
   "FCN": [
@@ -43843,6 +44636,13 @@
     9.57,
     0.55,
     1462.6
+   ],
+   [
+    "2026-12-22",
+    9.25,
+    9.53,
+    0.54,
+    1456.3
    ]
   ],
   "DPG": [
@@ -44181,6 +44981,13 @@
     7.75,
     1.06,
     3243.4
+   ],
+   [
+    "2026-12-22",
+    27.55,
+    7.8,
+    1.07,
+    3267.1
    ]
   ],
   "C4G": [
@@ -44519,6 +45326,13 @@
     35.81,
     0.37,
     1471.7
+   ],
+   [
+    "2026-12-22",
+    4.1,
+    35.64,
+    0.37,
+    1464.9
    ]
   ],
   "LCG": [
@@ -44857,6 +45671,13 @@
     7.35,
     0.42,
     1109.5
+   ],
+   [
+    "2026-12-22",
+    5.33,
+    7.29,
+    0.42,
+    1101.2
    ]
   ],
   "HHV": [
@@ -45195,6 +46016,13 @@
     7.27,
     0.43,
     4986.8
+   ],
+   [
+    "2026-12-22",
+    8.56,
+    7.17,
+    0.42,
+    4917.8
    ]
   ],
   "CII": [
@@ -45529,6 +46357,13 @@
    ],
    [
     "2026-12-21",
+    10.95,
+    69.66,
+    0.76,
+    7347.3
+   ],
+   [
+    "2026-12-22",
     10.95,
     69.66,
     0.76,
@@ -45871,6 +46706,13 @@
     46.78,
     1.18,
     13033.1
+   ],
+   [
+    "2026-12-22",
+    12.5,
+    47.93,
+    1.21,
+    13353.6
    ]
   ],
   "BVH": [
@@ -46209,6 +47051,13 @@
     11.32,
     1.49,
     38303.9
+   ],
+   [
+    "2026-12-22",
+    52.0,
+    11.4,
+    1.51,
+    38600.8
    ]
   ],
   "PVI": [
@@ -46543,6 +47392,13 @@
    ],
    [
     "2026-12-21",
+    60.0,
+    11.82,
+    1.73,
+    15459.9
+   ],
+   [
+    "2026-12-22",
     60.0,
     11.82,
     1.73,
@@ -46885,6 +47741,13 @@
     7.69,
     0.65,
     2003.8
+   ],
+   [
+    "2026-12-22",
+    11.5,
+    7.31,
+    0.62,
+    1904.4
    ]
   ],
   "MIG": [
@@ -47223,6 +48086,13 @@
     9.32,
     1.03,
     2760.1
+   ],
+   [
+    "2026-12-22",
+    12.9,
+    9.22,
+    1.02,
+    2728.4
    ]
   ],
   "PTI": [
@@ -47561,6 +48431,13 @@
     7.14,
     0.64,
     1808.9
+   ],
+   [
+    "2026-12-22",
+    15.3,
+    7.28,
+    0.65,
+    1845.1
    ]
   ],
   "BIC": [
@@ -47899,6 +48776,13 @@
     7.86,
     1.06,
     3455.3
+   ],
+   [
+    "2026-12-22",
+    16.85,
+    7.74,
+    1.05,
+    3404.8
    ]
   ],
   "VNR": [
@@ -48237,6 +49121,13 @@
     7.42,
     0.81,
     3475.9
+   ],
+   [
+    "2026-12-22",
+    16.4,
+    7.37,
+    0.8,
+    3454.8
    ]
   ],
   "MWG": [
@@ -48575,6 +49466,13 @@
     8.88,
     2.17,
     99314.2
+   ],
+   [
+    "2026-12-22",
+    68.0,
+    8.98,
+    2.19,
+    100347.2
    ]
   ],
   "FRT": [
@@ -48913,6 +49811,13 @@
     19.32,
     5.01,
     26250.0
+   ],
+   [
+    "2026-12-22",
+    148.0,
+    19.48,
+    5.05,
+    26464.6
    ]
   ],
   "DGW": [
@@ -49247,6 +50152,13 @@
    ],
    [
     "2026-12-21",
+    36.35,
+    8.59,
+    2.6,
+    8119.2
+   ],
+   [
+    "2026-12-22",
     36.35,
     8.59,
     2.6,
@@ -49589,6 +50501,13 @@
     27.89,
     3.05,
     7830.0
+   ],
+   [
+    "2026-12-22",
+    51.0,
+    28.11,
+    3.08,
+    7891.9
    ]
   ],
   "PNJ": [
@@ -49927,6 +50846,13 @@
     4.03,
     0.52,
     6805.9
+   ],
+   [
+    "2026-12-22",
+    13.7,
+    4.15,
+    0.53,
+    7010.6
    ]
   ],
   "HAX": [
@@ -50265,6 +51191,13 @@
     14.76,
     0.73,
     815.5
+   ],
+   [
+    "2026-12-22",
+    7.12,
+    13.85,
+    0.68,
+    765.0
    ]
   ],
   "SVC": [
@@ -50599,6 +51532,13 @@
    ],
    [
     "2026-12-21",
+    17.55,
+    13.13,
+    0.8,
+    1636.8
+   ],
+   [
+    "2026-12-22",
     17.55,
     13.13,
     0.8,
@@ -50941,6 +51881,13 @@
     13.19,
     3.2,
     11244.2
+   ],
+   [
+    "2026-12-22",
+    85.5,
+    13.11,
+    3.18,
+    11178.8
    ]
   ],
   "IMP": [
@@ -51279,6 +52226,13 @@
     11.32,
     1.71,
     4158.2
+   ],
+   [
+    "2026-12-22",
+    26.8,
+    11.23,
+    1.7,
+    4127.4
    ]
   ],
   "DBD": [
@@ -51617,6 +52571,13 @@
     12.45,
     2.15,
     3916.6
+   ],
+   [
+    "2026-12-22",
+    41.85,
+    12.57,
+    2.17,
+    3954.4
    ]
   ],
   "TRA": [
@@ -51955,6 +52916,13 @@
     10.49,
     1.81,
     2611.4
+   ],
+   [
+    "2026-12-22",
+    30.5,
+    10.16,
+    1.75,
+    2528.5
    ]
   ],
   "DMC": [
@@ -52293,6 +53261,13 @@
     7.58,
     1.01,
     1734.6
+   ],
+   [
+    "2026-12-22",
+    49.8,
+    7.56,
+    1.01,
+    1729.4
    ]
   ],
   "DVN": [
@@ -52631,6 +53606,13 @@
     6.0,
     1.12,
     4339.9
+   ],
+   [
+    "2026-12-22",
+    18.0,
+    5.95,
+    1.11,
+    4305.6
    ]
   ],
   "TVN": [
@@ -52850,6 +53832,13 @@
     3.29,
     0.57,
     5879.6
+   ],
+   [
+    "2026-12-22",
+    8.7,
+    3.27,
+    0.57,
+    5830.1
    ]
   ],
   "VGS": [
@@ -53065,6 +54054,13 @@
    ],
    [
     "2026-12-21",
+    18.1,
+    4.02,
+    0.78,
+    1113.6
+   ],
+   [
+    "2026-12-22",
     18.1,
     4.02,
     0.78,
@@ -53288,6 +54284,13 @@
     26.65,
     0.26,
     330.2
+   ],
+   [
+    "2026-12-22",
+    2.89,
+    26.2,
+    0.26,
+    324.6
    ]
   ],
   "SMC": [
@@ -53507,6 +54510,13 @@
     1.53,
     0.45,
     662.5
+   ],
+   [
+    "2026-12-22",
+    8.9,
+    1.51,
+    0.44,
+    655.1
    ]
   ],
   "HTG": [
@@ -53628,6 +54638,13 @@
     4.11,
     1.11,
     1464.6
+   ],
+   [
+    "2026-12-22",
+    34.0,
+    4.13,
+    1.11,
+    1468.9
    ]
   ],
   "VGG": [
@@ -53745,6 +54762,13 @@
    ],
    [
     "2026-12-21",
+    38.9,
+    3.64,
+    0.68,
+    1715.5
+   ],
+   [
+    "2026-12-22",
     38.9,
     3.64,
     0.68,
@@ -53870,6 +54894,13 @@
     16.62,
     7.24,
     67647.0
+   ],
+   [
+    "2026-12-22",
+    21.35,
+    16.31,
+    7.1,
+    66402.9
    ]
   ],
   "VJC": [
@@ -53991,6 +55022,13 @@
     47.98,
     3.99,
     105750.5
+   ],
+   [
+    "2026-12-22",
+    135.4,
+    47.24,
+    3.93,
+    104135.4
    ]
   ],
   "ACV": [
@@ -54112,6 +55150,13 @@
     11.72,
     1.62,
     123701.2
+   ],
+   [
+    "2026-12-22",
+    33.7,
+    11.4,
+    1.58,
+    120366.1
    ]
   ],
   "NCT": [
@@ -54233,6 +55278,13 @@
     4.53,
     2.54,
     1993.8
+   ],
+   [
+    "2026-12-22",
+    76.0,
+    4.52,
+    2.54,
+    1988.6
    ]
   ],
   "AST": [
@@ -54354,6 +55406,13 @@
     9.56,
     4.42,
     3045.6
+   ],
+   [
+    "2026-12-22",
+    57.6,
+    9.76,
+    4.52,
+    3110.4
    ]
   ],
   "SAS": [
@@ -54475,6 +55534,13 @@
     4.4,
     2.13,
     3993.0
+   ],
+   [
+    "2026-12-22",
+    29.8,
+    4.38,
+    2.11,
+    3972.1
    ]
   ],
   "NTC": [
@@ -54596,6 +55662,13 @@
     12.22,
     2.21,
     2988.0
+   ],
+   [
+    "2026-12-22",
+    124.6,
+    12.23,
+    2.21,
+    2990.4
    ]
   ],
   "D2D": [
@@ -54717,6 +55790,13 @@
     29.47,
     0.94,
     544.7
+   ],
+   [
+    "2026-12-22",
+    17.9,
+    29.3,
+    0.94,
+    541.6
    ]
   ],
   "TIP": [
@@ -54838,6 +55918,13 @@
     4.22,
     0.51,
     962.1
+   ],
+   [
+    "2026-12-22",
+    14.75,
+    4.2,
+    0.51,
+    958.9
    ]
   ],
   "PVB": [
@@ -54959,6 +56046,13 @@
     4.11,
     0.72,
     326.2
+   ],
+   [
+    "2026-12-22",
+    14.9,
+    4.06,
+    0.71,
+    321.8
    ]
   ],
   "CNG": [
@@ -55080,6 +56174,13 @@
     9.4,
     1.05,
     642.3
+   ],
+   [
+    "2026-12-22",
+    17.35,
+    8.92,
+    1.0,
+    609.0
    ]
   ],
   "OIL": [
@@ -55201,6 +56302,13 @@
     9.55,
     1.01,
     11477.9
+   ],
+   [
+    "2026-12-22",
+    10.7,
+    9.28,
+    0.98,
+    11158.3
    ]
   ],
   "DTK": [
@@ -55318,6 +56426,13 @@
    ],
    [
     "2026-12-21",
+    9.8,
+    9.65,
+    0.81,
+    6691.1
+   ],
+   [
+    "2026-12-22",
     9.8,
     9.65,
     0.81,
@@ -55443,6 +56558,13 @@
     4.14,
     1.26,
     24752.2
+   ],
+   [
+    "2026-12-22",
+    20.25,
+    4.11,
+    1.25,
+    24570.2
    ]
   ],
   "FOX": [
@@ -55564,6 +56686,13 @@
     10.44,
     3.2,
     39333.8
+   ],
+   [
+    "2026-12-22",
+    45.7,
+    10.3,
+    3.16,
+    38818.9
    ]
   ],
   "CTR": [
@@ -55685,6 +56814,13 @@
     11.07,
     3.28,
     7404.7
+   ],
+   [
+    "2026-12-22",
+    57.0,
+    10.91,
+    3.24,
+    7302.2
    ]
   ],
   "VGI": [
@@ -55806,6 +56942,13 @@
     17.9,
     5.02,
     205712.9
+   ],
+   [
+    "2026-12-22",
+    67.2,
+    17.77,
+    4.98,
+    204142.3
    ]
   ],
   "TTN": [
@@ -55927,6 +57070,13 @@
     6.01,
     0.78,
     396.5
+   ],
+   [
+    "2026-12-22",
+    10.7,
+    5.96,
+    0.77,
+    393.1
    ]
   ],
   "VTC": [
@@ -56071,6 +57221,13 @@
     1.79,
     0.32,
     196.9
+   ],
+   [
+    "2026-12-22",
+    9.9,
+    1.8,
+    0.32,
+    198.8
    ]
   ],
   "SGT": [
@@ -56192,6 +57349,13 @@
     72.49,
     0.58,
     1275.8
+   ],
+   [
+    "2026-12-22",
+    9.2,
+    77.36,
+    0.62,
+    1361.6
    ]
   ],
   "ELC": [
@@ -56313,6 +57477,13 @@
     8.68,
     0.86,
     1189.3
+   ],
+   [
+    "2026-12-22",
+    10.65,
+    9.15,
+    0.91,
+    1254.0
    ]
   ],
   "ICT": [
@@ -56430,6 +57601,13 @@
    ],
    [
     "2026-12-21",
+    15.65,
+    9.49,
+    0.77,
+    503.7
+   ],
+   [
+    "2026-12-22",
     15.65,
     9.49,
     0.77,
@@ -56555,6 +57733,13 @@
     4.82,
     1.07,
     378.9
+   ],
+   [
+    "2026-12-22",
+    19.5,
+    4.82,
+    1.07,
+    378.9
    ]
   ],
   "MML": [
@@ -56676,6 +57861,13 @@
     15.1,
     1.34,
     7334.6
+   ],
+   [
+    "2026-12-22",
+    20.7,
+    14.75,
+    1.31,
+    7161.7
    ]
   ],
   "HPA": [
@@ -56797,6 +57989,13 @@
     5.34,
     1.41,
     6654.8
+   ],
+   [
+    "2026-12-22",
+    23.2,
+    5.31,
+    1.4,
+    6612.0
    ]
   ],
   "CSV": [
@@ -56918,6 +58117,13 @@
     8.44,
     1.37,
     2486.2
+   ],
+   [
+    "2026-12-22",
+    22.65,
+    8.5,
+    1.38,
+    2502.8
    ]
   ],
   "HVT": [
@@ -57039,6 +58245,13 @@
     3.97,
     0.86,
     486.2
+   ],
+   [
+    "2026-12-22",
+    17.9,
+    4.01,
+    0.87,
+    491.7
    ]
   ],
   "DGC": [
@@ -57160,6 +58373,13 @@
     6.79,
     0.96,
     12589.7
+   ],
+   [
+    "2026-12-22",
+    32.85,
+    6.73,
+    0.95,
+    12475.7
    ]
   ],
   "DPM": [
@@ -57281,6 +58501,13 @@
     7.33,
     1.02,
     11558.7
+   ],
+   [
+    "2026-12-22",
+    16.9,
+    7.29,
+    1.01,
+    11490.7
    ]
   ],
   "DCM": [
@@ -57402,6 +58629,13 @@
     5.41,
     1.24,
     14690.9
+   ],
+   [
+    "2026-12-22",
+    26.8,
+    5.22,
+    1.2,
+    14187.9
    ]
   ],
   "DHB": [
@@ -57523,6 +58757,13 @@
     2.33,
     1.5,
     2422.9
+   ],
+   [
+    "2026-12-22",
+    8.8,
+    2.31,
+    1.48,
+    2397.0
    ]
   ],
   "DDV": [
@@ -57644,6 +58885,13 @@
     5.32,
     0.95,
     2093.9
+   ],
+   [
+    "2026-12-22",
+    14.0,
+    5.15,
+    0.92,
+    2026.8
    ]
   ],
   "LAS": [
@@ -57761,6 +59009,13 @@
    ],
    [
     "2026-12-21",
+    10.0,
+    12.89,
+    0.87,
+    1128.6
+   ],
+   [
+    "2026-12-22",
     10.0,
     12.89,
     0.87,
@@ -57886,6 +59141,13 @@
     4.09,
     1.26,
     969.5
+   ],
+   [
+    "2026-12-22",
+    23.4,
+    4.09,
+    1.26,
+    969.5
    ]
   ],
   "NFC": [
@@ -58003,6 +59265,13 @@
    ],
    [
     "2026-12-21",
+    49.7,
+    5.3,
+    2.32,
+    781.8
+   ],
+   [
+    "2026-12-22",
     49.7,
     5.3,
     2.32,
@@ -58128,6 +59397,13 @@
     15.49,
     2.95,
     4001.8
+   ],
+   [
+    "2026-12-22",
+    69.8,
+    15.44,
+    2.95,
+    3990.3
    ]
   ],
   "SFG": [
@@ -58249,6 +59525,13 @@
     10.24,
     0.62,
     411.0
+   ],
+   [
+    "2026-12-22",
+    8.39,
+    10.01,
+    0.6,
+    401.9
    ]
   ],
   "TRC": [
@@ -58370,6 +59653,13 @@
     8.23,
     1.0,
     2256.0
+   ],
+   [
+    "2026-12-22",
+    18.75,
+    8.21,
+    1.0,
+    2250.0
    ]
   ],
   "DRI": [
@@ -58491,6 +59781,13 @@
     4.58,
     1.31,
     956.6
+   ],
+   [
+    "2026-12-22",
+    12.9,
+    4.5,
+    1.29,
+    939.4
    ]
   ],
   "TNC": [
@@ -58612,6 +59909,13 @@
     17.92,
     3.01,
     1064.5
+   ],
+   [
+    "2026-12-22",
+    51.5,
+    16.69,
+    2.8,
+    991.4
    ]
   ],
   "HRC": [
@@ -58729,6 +60033,13 @@
    ],
    [
     "2026-12-21",
+    30.85,
+    13.6,
+    1.38,
+    931.9
+   ],
+   [
+    "2026-12-22",
     30.85,
     13.6,
     1.38,
@@ -58854,6 +60165,13 @@
     8.83,
     1.12,
     1800.0
+   ],
+   [
+    "2026-12-22",
+    16.9,
+    9.33,
+    1.18,
+    1901.2
    ]
   ],
   "DRG": [
@@ -58971,6 +60289,13 @@
    ],
    [
     "2026-12-21",
+    7.5,
+    7.43,
+    0.65,
+    1168.5
+   ],
+   [
+    "2026-12-22",
     7.5,
     7.43,
     0.65,
@@ -59096,6 +60421,13 @@
     4.58,
     0.94,
     2095.9
+   ],
+   [
+    "2026-12-22",
+    23.6,
+    4.54,
+    0.93,
+    2073.7
    ]
   ],
   "DRC": [
@@ -59213,6 +60545,13 @@
    ],
    [
     "2026-12-21",
+    8.49,
+    13.18,
+    0.68,
+    1311.1
+   ],
+   [
+    "2026-12-22",
     8.49,
     13.18,
     0.68,
@@ -59375,6 +60714,13 @@
     18.35,
     1.69,
     994.2
+   ],
+   [
+    "2026-12-22",
+    25.35,
+    17.07,
+    1.57,
+    924.9
    ]
   ],
   "MCM": [
@@ -59496,6 +60842,13 @@
     10.12,
     1.12,
     2640.0
+   ],
+   [
+    "2026-12-22",
+    24.5,
+    10.33,
+    1.14,
+    2695.0
    ]
   ],
   "BHN": [
@@ -59613,6 +60966,13 @@
    ],
    [
     "2026-12-21",
+    25.4,
+    10.8,
+    1.34,
+    5887.7
+   ],
+   [
+    "2026-12-22",
     25.4,
     10.8,
     1.34,
@@ -59738,6 +61098,13 @@
     7.06,
     1.78,
     1140.1
+   ],
+   [
+    "2026-12-22",
+    38.2,
+    7.06,
+    1.78,
+    1140.1
    ]
   ],
   "HAD": [
@@ -59855,6 +61222,13 @@
    ],
    [
     "2026-12-21",
+    12.0,
+    4.87,
+    0.62,
+    48.0
+   ],
+   [
+    "2026-12-22",
     12.0,
     4.87,
     0.62,
@@ -59980,6 +61354,13 @@
     139.47,
     1.75,
     1755.2
+   ],
+   [
+    "2026-12-22",
+    18.9,
+    143.65,
+    1.8,
+    1807.9
    ]
   ],
   "TMT": [
@@ -60101,6 +61482,13 @@
     4.42,
     1.38,
     335.6
+   ],
+   [
+    "2026-12-22",
+    8.95,
+    4.35,
+    1.36,
+    330.1
    ]
   ],
   "BMP": [
@@ -60222,6 +61610,13 @@
     8.38,
     3.31,
     10494.6
+   ],
+   [
+    "2026-12-22",
+    125.1,
+    8.18,
+    3.23,
+    10240.8
    ]
   ],
   "NTP": [
@@ -60343,6 +61738,13 @@
     9.15,
     2.41,
     11206.4
+   ],
+   [
+    "2026-12-22",
+    54.7,
+    9.17,
+    2.42,
+    11226.9
    ]
   ],
   "DNP": [
@@ -60460,6 +61862,13 @@
    ],
    [
     "2026-12-21",
+    19.8,
+    11.59,
+    1.14,
+    2791.1
+   ],
+   [
+    "2026-12-22",
     19.8,
     11.59,
     1.14,
@@ -60585,6 +61994,13 @@
     18.62,
     0.77,
     399.7
+   ],
+   [
+    "2026-12-22",
+    5.5,
+    18.29,
+    0.75,
+    392.6
    ]
   ],
   "AAA": [
@@ -60706,6 +62122,13 @@
     4.07,
     0.41,
     2362.5
+   ],
+   [
+    "2026-12-22",
+    6.08,
+    4.12,
+    0.41,
+    2394.0
    ]
   ],
   "TDP": [
@@ -60827,6 +62250,13 @@
     25.36,
     2.16,
     2782.9
+   ],
+   [
+    "2026-12-22",
+    27.3,
+    25.64,
+    2.19,
+    2813.8
    ]
   ],
   "TPP": [
@@ -60944,6 +62374,13 @@
    ],
    [
     "2026-12-21",
+    10.1,
+    2.95,
+    0.62,
+    635.2
+   ],
+   [
+    "2026-12-22",
     10.1,
     2.95,
     0.62,
@@ -61069,6 +62506,13 @@
     13.97,
     0.57,
     1060.7
+   ],
+   [
+    "2026-12-22",
+    9.36,
+    13.92,
+    0.56,
+    1057.3
    ]
   ],
   "VTZ": [
@@ -61190,6 +62634,13 @@
     22.51,
     1.66,
     1541.5
+   ],
+   [
+    "2026-12-22",
+    18.6,
+    22.75,
+    1.68,
+    1558.2
    ]
   ],
   "VEA": [
@@ -61311,6 +62762,13 @@
     5.25,
     1.6,
     41099.8
+   ],
+   [
+    "2026-12-22",
+    30.8,
+    5.23,
+    1.6,
+    40903.1
    ]
   ],
   "BSQ": [
@@ -61428,6 +62886,13 @@
    ],
    [
     "2026-12-21",
+    16.5,
+    6.88,
+    0.86,
+    742.5
+   ],
+   [
+    "2026-12-22",
     16.5,
     6.88,
     0.86,
@@ -61553,6 +63018,13 @@
     5.37,
     1.04,
     582.1
+   ],
+   [
+    "2026-12-22",
+    13.0,
+    5.4,
+    1.04,
+    585.0
    ]
   ],
   "WSB": [
@@ -61674,6 +63146,13 @@
     6.67,
     0.88,
     725.0
+   ],
+   [
+    "2026-12-22",
+    49.9,
+    6.6,
+    0.88,
+    718.2
    ]
   ],
   "BSP": [
@@ -61791,6 +63270,13 @@
    ],
    [
     "2026-12-21",
+    13.0,
+    7.62,
+    0.85,
+    162.5
+   ],
+   [
+    "2026-12-22",
     13.0,
     7.62,
     0.85,
@@ -61916,6 +63402,13 @@
     6.88,
     0.93,
     295.2
+   ],
+   [
+    "2026-12-22",
+    16.4,
+    6.88,
+    0.93,
+    295.2
    ]
   ],
   "SBL": [
@@ -62037,6 +63530,13 @@
     68.8,
     0.49,
     88.9
+   ],
+   [
+    "2026-12-22",
+    8.0,
+    74.38,
+    0.53,
+    96.1
    ]
   ],
   "THB": [
@@ -62158,6 +63658,13 @@
     12.82,
     0.58,
     88.0
+   ],
+   [
+    "2026-12-22",
+    7.9,
+    13.15,
+    0.59,
+    90.3
    ]
   ],
   "HAT": [
@@ -62275,6 +63782,13 @@
    ],
    [
     "2026-12-21",
+    30.0,
+    10.77,
+    1.44,
+    93.7
+   ],
+   [
+    "2026-12-22",
     30.0,
     10.77,
     1.44,
@@ -62400,6 +63914,13 @@
     16.87,
     5.24,
     15871.4
+   ],
+   [
+    "2026-12-22",
+    256.8,
+    16.87,
+    5.24,
+    15871.4
    ]
   ],
   "HNM": [
@@ -62521,6 +64042,13 @@
     22.61,
     0.85,
     398.6
+   ],
+   [
+    "2026-12-22",
+    8.5,
+    21.85,
+    0.82,
+    385.1
    ]
   ],
   "HII": [
@@ -62642,6 +64170,13 @@
     2.29,
     0.48,
     548.1
+   ],
+   [
+    "2026-12-22",
+    7.29,
+    2.24,
+    0.47,
+    537.0
    ]
   ],
   "PLP": [
@@ -62759,6 +64294,13 @@
    ],
    [
     "2026-12-21",
+    1.94,
+    3.74,
+    0.16,
+    174.6
+   ],
+   [
+    "2026-12-22",
     1.94,
     3.74,
     0.16,
@@ -62884,6 +64426,13 @@
     5.02,
     0.66,
     964.8
+   ],
+   [
+    "2026-12-22",
+    54.9,
+    5.02,
+    0.66,
+    964.8
    ]
   ],
   "SSC": [
@@ -63001,6 +64550,13 @@
    ],
    [
     "2026-12-21",
+    20.0,
+    332.02,
+    0.81,
+    265.4
+   ],
+   [
+    "2026-12-22",
     20.0,
     332.02,
     0.81,
@@ -63126,6 +64682,13 @@
     436.39,
     6.14,
     14237.0
+   ],
+   [
+    "2026-12-22",
+    28.1,
+    431.34,
+    6.07,
+    14072.0
    ]
   ],
   "CAP": [
@@ -63247,6 +64810,13 @@
     5.93,
     2.08,
     507.0
+   ],
+   [
+    "2026-12-22",
+    33.1,
+    5.91,
+    2.07,
+    505.4
    ]
   ],
   "PTB": [
@@ -63368,8 +64938,15 @@
     5.38,
     0.78,
     2826.5
+   ],
+   [
+    "2026-12-22",
+    28.6,
+    5.47,
+    0.79,
+    2871.6
    ]
   ]
  },
- "changed_at": "2026-12-22T07:34:38+07:00"
+ "changed_at": "2026-12-23T07:34:45+07:00"
 }

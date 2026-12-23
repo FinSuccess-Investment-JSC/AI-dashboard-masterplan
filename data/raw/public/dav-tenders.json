@@ -2,7 +2,7 @@
  "source": "Cục Quản lý Dược · công bố kết quả trúng thầu thuốc",
  "url": "https://dichvucong.dav.gov.vn/congbotrungthauthuoc/index",
  "api": "https://dichvucong.dav.gov.vn/api/services/app/davCongBoTrungThauThuoc/frontEnd_GetAllServerPaging",
- "checked": "2026-12-22T07:52:52+07:00",
+ "checked": "2026-12-23T07:58:31+07:00",
  "unit": "VND (thanhTien)",
  "groups": [
   "Nhóm 1",

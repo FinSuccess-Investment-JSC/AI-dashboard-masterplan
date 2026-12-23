@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-22T01:31:12Z",
+ "generated_utc": "2026-12-23T01:39:54Z",
  "note": "GFS phân tích 1° (gfs_an) so với NASA POWER ở giai đoạn trùng; NASA POWER/mô hình so với Global Solar Atlas dài hạn. ERA5: chưa so (không có khóa CDS).",
  "plants": {
   "solar-geg-phong-dien": {
