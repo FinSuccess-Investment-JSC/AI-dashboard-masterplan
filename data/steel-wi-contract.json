@@ -75,6 +75,44 @@
    ],
    "pick": "max_to_time",
    "note": "XK sắt thép các loại theo thị trường (bảng 87, Hải quan qua WiData), triệu USD/tháng. to_time = hôm nay khi gọi lại."
+  },
+  {
+   "block": "commodity_ducanh",
+   "tool": "wi_data_commodity",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "203130,203148",
+    "from_time": "2024-01-01",
+    "to_time": "2026-12-24",
+    "limit": 800
+   },
+   "cadence": "weekly",
+   "match_keys": [
+    "action",
+    "indicator_id",
+    "from_time"
+   ],
+   "pick": "max_to_time",
+   "note": "Bức tranh ngành ở finsuccess-sector/Thep-moi (24/12/2026): than cốc và HRC giao ngay Trung Quốc (than luyện cốc, thép thanh vằn đã có giá ngày ở steel-wi-daily-contract). Wi nén chuỗi ngày về cuối tháng. to_time = hôm nay khi gọi lại."
+  },
+  {
+   "block": "macro_ducanh",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "82123",
+    "from_time": "2024-01-01",
+    "to_time": "2026-12-24",
+    "limit": 60
+   },
+   "cadence": "monthly",
+   "match_keys": [
+    "action",
+    "indicator_id",
+    "from_time"
+   ],
+   "pick": "max_to_time",
+   "note": "Bức tranh ngành ở finsuccess-sector/Thep-moi (24/12/2026): sản lượng thép cán Việt Nam. to_time = hôm nay khi gọi lại."
   }
  ],
  "indicators": {
@@ -238,6 +276,24 @@
    "xk_tr",
    "Thổ Nhĩ Kỳ",
    "triệu USD",
+   "monthly"
+  ],
+  "203130": [
+   "coke_spot",
+   "Than cốc giao ngay Trung Quốc",
+   "CNY/tấn",
+   "monthly"
+  ],
+  "203148": [
+   "hrc_cn_spot",
+   "HRC giao ngay Trung Quốc",
+   "CNY/tấn",
+   "monthly"
+  ],
+  "82123": [
+   "rolled_vn",
+   "Sản lượng thép cán Việt Nam",
+   "nghìn tấn",
    "monthly"
   ]
  }

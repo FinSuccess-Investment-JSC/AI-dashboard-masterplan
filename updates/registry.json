@@ -4134,7 +4134,8 @@
    "tier": "B",
    "title": "Wi: CB300, tôn Hoa Sen, thép phế, than cốc, quặng, mạ kẽm TQ",
    "wiBlocks": [
-    "commodity_steel"
+    "commodity_steel",
+    "commodity_ducanh"
    ],
    "wiContract": "data/steel-wi-contract.json",
    "schedule": {
@@ -4169,6 +4170,7 @@
    "title": "Wi: thép thô Việt Nam, thép thô Trung Quốc",
    "wiBlocks": [
     "macro_steel",
+    "macro_ducanh",
     "us_hs_steel"
    ],
    "wiContract": "data/steel-wi-contract.json",
