@@ -4,7 +4,7 @@
      window.STEEL_HRC_SALES      sản lượng bán hàng HRC toàn ngành (VSA) — dùng để đối chiếu dòng HRC của bảng
      window.STEEL_PUBLIC         sản lượng thép cán / thanh, góc (Cục Thống kê) và sắt, thép thô (WiData)
      window.STEEL_REBAR.meta.vsa sản xuất thép xây dựng theo kỳ của VSA (chỉ kỳ có số)
-   Quy tắc: kỳ thiếu = null (khoảng trống trên chart, ô trống trong CSV), không điền 0, không nội suy. Q4/2023 trong bảng lặp đúng Q2/2023 → "chưa xác nhận".
+   Quy tắc: kỳ thiếu = null (khoảng trống trên chart, ô trống trong CSV), không điền 0, không nội suy. Q2/2023 trong bảng gốc chép nhầm số Q4/2023 → tính lại từ số cả năm của VSA (derived).
    Tổng chỉ là "tổng các nhóm có số"; QoQ/YoY của tổng chỉ tính trên rổ nhóm có số ở cả hai kỳ và ghi rõ rổ. Không gọi tổng là nhu cầu thép cuối cùng. */
 (() => {
 'use strict';
@@ -13,8 +13,8 @@ const D = () => window.STEEL_VSA_PRODUCTS;
 const QL = p => p.replace(/^(\d{4})-Q(\d)$/, 'Q$2/$1');
 const NAME = {rebar: 'Thép xây dựng', hrc: 'HRC', crc: 'CRC', coat: 'Tôn mạ', pipe: 'Ống thép'};
 const IDS = {rebar: 'th-34', hrc: 'th-35', crc: 'th-36', coat: 'th-37', pipe: 'th-38'};
-const SRC = 'Bảng 5 nhóm sản phẩm do người dùng cung cấp 07/12/2026 (ảnh bảng tính; chưa có link nguồn gốc, dòng HRC đối chiếu với VSA)';
-const NOTE_COMMON = 'Số từ bảng "Toàn ngành" người dùng cung cấp 07/12/2026, chưa có link nguồn gốc; chỉ dòng HRC đối chiếu được với số VSA ở th-17. Q4/2023 để trống vì mọi nhóm lặp đúng số Q2/2023 (chưa xác nhận). Ô trống trong bảng gốc (CRC Q3/2026) để trống, không phải 0. Các nhóm nằm ở nhiều công đoạn của chuỗi thép nên tổng không phải nhu cầu thép cuối cùng của Việt Nam.';
+const SRC = 'Bảng 5 nhóm sản phẩm do người dùng cung cấp 07/12/2026 (ảnh bảng tính; dòng HRC đối chiếu với VSA); Q2/2023 tính lại từ số cả năm 2023 của VSA (báo cáo thị trường thép năm 2023, VietnamBiz)';
+const NOTE_COMMON = 'Số từ bảng "Toàn ngành" người dùng cung cấp 07/12/2026, chưa có link nguồn gốc; chỉ dòng HRC đối chiếu được với số VSA ở th-17. Q2/2023 tính lại = cả năm 2023 (VSA) − Q1 − Q3 − Q4 vì bảng gốc chép nhầm số Q4/2023 sang Q2/2023 (Q4/2023 khớp tổng tháng 10–12/2023 của VSA); ống thép Q2/2023 để trống vì hai cách tính lệch nhau. Ô trống trong bảng gốc (CRC Q3/2026) để trống, không phải 0. Các nhóm nằm ở nhiều công đoạn của chuỗi thép nên tổng không phải nhu cầu thép cuối cùng của Việt Nam.';
 const pctTxt = v => (v > 0 ? '+' : '') + v.toLocaleString('vi-VN', {maximumFractionDigits: 1}) + '%';
 const fmt = v => v == null ? '' : v.toLocaleString('vi-VN');
 
@@ -25,7 +25,10 @@ const val = (d, set, key, i) => isBad(d, i) ? null : (d[set][key][i] ?? null);
 /* Trạng thái từng điểm (tooltip, CSV). "VSA xác minh" chỉ khi số HRC khớp số VSA đã công bố ở th-17. */
 function status(d, set, key, i) {
   if (isBad(d, i)) return 'Chưa xác nhận (trùng Q2/2023)';
-  const v = d[set][key][i]; if (v == null) return 'Trống trong bảng gốc';
+  const v = d[set][key][i];
+  const dv = d.derived && d.derived[d.quarters[i]];
+  if (dv) return v == null ? 'Để trống: hai cách tính từ số VSA lệch nhau' : 'Tính lại từ số cả năm 2023 của VSA (bảng gốc chép nhầm Q4/2023)';
+  if (v == null) return 'Trống trong bảng gốc';
   if (set === 'consumption' && key === 'hrc') {
     const r = hrcRows().get(d.quarters[i]);
     if (r) return r.value === v ? (r.status === 'reported' ? 'VSA xác minh (khớp số công bố ở th-17)' : 'Khớp th-17 (' + ({derived: 'tính từ lũy kế', approximate: 'xấp xỉ'}[r.status] || r.status) + ')')
