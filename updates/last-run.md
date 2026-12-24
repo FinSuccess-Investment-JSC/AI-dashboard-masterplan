@@ -1,6 +1,6 @@
-# Lịch cập nhật — 24/12/2026 09:27
+# Lịch cập nhật — 24/12/2026 13:09
 
-- Hàng chờ: B 11 mục (lần đầu 0, cũ nhất 3 ngày) · C,D 56 mục (lần đầu 0, cũ nhất 5 ngày)
+- Hàng chờ: B 11 mục (lần đầu 0, cũ nhất 3 ngày) · C,D 46 mục (lần đầu 0, cũ nhất 4 ngày)
 - → hàng chờ [B] bank.wi.daily: lịch 24/12 07:00
 - → hàng chờ [C] power.evn-reservoirs: lịch 21/12 07:00
 - → hàng chờ [C] power.hot-topics: lịch 21/12 07:00
@@ -34,13 +34,8 @@
 - → hàng chờ [C] construction.disbursement-race: lịch 21/12 07:00
 - → hàng chờ [B] retail.wi.gold: lịch 21/12 07:00
 - → hàng chờ [C] dairy.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] auto.market: lịch 20/12 07:00
-- → hàng chờ [C] auto.sales: lịch 20/12 07:00
 - → hàng chờ [C] auto.hot-topics: lịch 21/12 07:00
 - → hàng chờ [C] pharma.calendar: lịch 21/12 08:30
-- → hàng chờ [C] steel.docs.hrc-monitor: lịch 23/12 13:00
-- → hàng chờ [C] steel.wi.china: lịch 23/12 13:00
-- → hàng chờ [C] steel.public.china: lịch 22/12 13:00
 - → hàng chờ [C] plastic.hot-topics: lịch 21/12 07:00
 - → hàng chờ [C] aviation.documents: lịch 21/12 07:00
 - → hàng chờ [B] chloralkali.wi.p4: lịch 21/12 07:00
@@ -65,4 +60,4 @@
 - → hàng chờ [C] pharma.hot-news: lịch 21/12 08:30
 - → hàng chờ [C] agri.hot-news: lịch 21/12 08:30
 - → hàng chờ [B] steel.wi.daily: lịch 24/12 07:00
-- Hàng chờ Claude: 67 mục — pharma.market, pharma.policy, dairy.policy, beer.policy, auto.market, auto.sales, auto.policy, steel.public.china, steel.docs.hrc-monitor, steel.wi.china
+- Hàng chờ Claude: 57 mục — port.corridors, port.hah, power.evn-reservoirs, power.hot-topics, realestate.hot-topics, textile.trade-tariff, textile.orders-brands, textile.hot-topics, port.freight, port.projects

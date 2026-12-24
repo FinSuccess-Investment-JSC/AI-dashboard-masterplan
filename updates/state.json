@@ -672,14 +672,16 @@
    "quiet": 0
   },
   "pharma.market": {
-   "lastAttempt": "2026-12-18T11:42:00+07:00",
-   "lastSuccess": "2026-12-18T11:42:00+07:00",
-   "lastNote": "duoc-05: BHYT 9T (>133.300 tỷ, 148 triệu lượt) → 11T/2026 ≈166.814 tỷ (≈100% cả năm 2025), ≈187 triệu lượt (+5,27%); dòng Đọc nhanh cập nhật. duoc-13: thêm mốc Cục QLD 2025 = 8 tỷ USD, 2026 ước 8,8 tỷ USD (≈231.000 tỷ đồng) (Đại Đoàn Kết 07/12/2026), chart chMarket + bảng + lưu ý. duoc-20 Long Châu: không có kỳ mới sau 9T (2.741 nhà thuốc đã có trong tin) → giữ. Thêm 6 dòng evidence."
+   "lastAttempt": "2026-12-24T13:07:38+07:00",
+   "lastSuccess": "2026-12-24T13:07:38+07:00",
+   "lastNote": "24/12: tín hiệu watcher chỉ là tin PR Long Châu/thu hồi mỹ phẩm, không có công bố BHXH/đấu thầu mới; không sửa trang",
+   "quiet": 1
   },
   "pharma.policy": {
-   "lastAttempt": "2026-12-18T11:42:00+07:00",
-   "lastSuccess": "2026-12-18T11:42:00+07:00",
-   "lastNote": "Module 3.1 (Chi quỹ BHYT): thêm cột 11T/2026 = 166.814 tỷ (evidence bhyt-11t2026), sửa insight. Module 1.1: thêm dòng 'Sửa đổi 2026' (luật sửa 6 luật thông qua 21/11/2026, hiệu lực 01/03/2027; thông tư phương pháp giá bán buôn trình trước 10/01/2027) + 2 nguồn VietTimes. as_of 2026-12-18; build_pharma_policy.py OK; tests/test_pharma_policy.py pass."
+   "lastAttempt": "2026-12-24T13:07:38+07:00",
+   "lastSuccess": "2026-12-24T13:07:38+07:00",
+   "lastNote": "24/12: tín hiệu là tin Long Châu và thu hồi mỹ phẩm (Cục QLD), không có văn bản Luật Dược/NĐ/TT mới; không sửa policy.json",
+   "quiet": 1
   },
   "pharma.companies": {
    "lastAttempt": "2026-10-12T14:05:25+07:00",
@@ -918,24 +920,28 @@
    "quiet": 0
   },
   "dairy.policy": {
-   "lastAttempt": "2026-12-18T11:41:54+07:00",
-   "lastSuccess": "2026-12-18T11:41:54+07:00",
-   "lastNote": "TTĐB nước giải khát có đường 8% từ 01/01/2027 đã có; VAT giảm 2% hết 31/12/2026, chưa thấy gia hạn."
+   "lastAttempt": "2026-12-24T13:07:38+07:00",
+   "lastSuccess": "2026-12-24T13:07:38+07:00",
+   "lastNote": "24/12: tín hiệu là tin bán lẻ và thuế TTĐB xăng (NQ 45/2026/NQ-CP, 0% từ 1/11/2026 đến 31/3/2027), không đụng bảng bl-50 của Sữa; không sửa",
+   "quiet": 1
   },
   "beer.policy": {
-   "lastAttempt": "2026-12-18T11:41:53+07:00",
-   "lastSuccess": "2026-12-18T11:41:53+07:00",
-   "lastNote": "Lộ trình TTĐB bia 70% từ 01/01/2027 (Luật 66/2025) đã có; VAT giảm 2% theo NQ 204/2025 hết 31/12/2026, chưa thấy văn bản gia hạn (WebSearch 18/12)."
+   "lastAttempt": "2026-12-24T13:07:39+07:00",
+   "lastSuccess": "2026-12-24T13:07:39+07:00",
+   "lastNote": "24/12: tín hiệu là tin bán lẻ, rượu dân tự nấu và TTĐB xăng; không có văn bản mới về TTĐB bia (mốc 2027 đã có); không sửa",
+   "quiet": 1
   },
   "auto.market": {
-   "lastAttempt": "2026-12-18T11:41:53+07:00",
-   "lastSuccess": "2026-12-18T11:41:53+07:00",
-   "lastNote": "Phần VAMA của mục này nằm trong data/auto-sales.js (xem auto.sales: VAMA T11/2026 26.601 xe). Khối Ban-le (chRetailMix/chStores, MWG/FRT/PNJ) không thuộc trang Ô tô; không sửa."
+   "lastAttempt": "2026-12-24T13:07:39+07:00",
+   "lastSuccess": "2026-12-24T13:07:39+07:00",
+   "lastNote": "24/12: VAMA mới nhất vẫn tháng 11/2026 (fetch_vama không đổi); tin tín hiệu không có số mới cho chRetailMix/chStores",
+   "quiet": 1
   },
   "auto.policy": {
-   "lastAttempt": "2026-12-18T11:41:53+07:00",
-   "lastSuccess": "2026-12-18T11:41:53+07:00",
-   "lastNote": "Timeline oto-52: không có văn bản mới. NĐ 202/2026 (LPTB 0% xe điện 01/03/2027–31/12/2030) đã có; không tìm thấy nghị quyết gia hạn giảm 2% VAT sang 2027 (NQ 204/2025 hết hạn 31/12/2026)."
+   "lastAttempt": "2026-12-24T13:07:39+07:00",
+   "lastSuccess": "2026-12-24T13:07:39+07:00",
+   "lastNote": "24/12: chỉ có TTĐB xăng 0% (NQ 45/2026/NQ-CP, 01/11/2026–31/03/2027) là chính sách nhiên liệu, ngoài phạm vi mốc giá xe/doanh số của oto-52; không có thay đổi TTĐB ô tô; không sửa",
+   "quiet": 1
   },
   "livestock.public.monthly": {},
   "livestock.public.weekly": {},
@@ -1291,10 +1297,10 @@
    "quiet": 0
   },
   "auto.sales": {
-   "lastAttempt": "2026-12-18T11:41:52+07:00",
-   "lastSuccess": "2026-12-18T11:41:52+07:00",
-   "lastNote": "VAMA T11/2026 (thư bìa gốc vama.org.vn, Cover Letter Sales report November 2026): toàn thị trường 26.601 xe (T10: 28.957), du lịch 19.621, thương mại 6.563, chuyên dụng 417; CKD 11.549, CBU 15.052. VAMA đính chính T10: xe thương mại 9.698 → 7.698 (tổng 28.957 không đổi, bản CBU/ mới). Hyundai TC T11/2026 3.837 xe (thanhcong.vn 11/12/2026; Tucson 801, Creta 784, Palisade 685). dlkt/github bổ sung c",
-   "quiet": 0
+   "lastAttempt": "2026-12-24T13:09:18+07:00",
+   "lastSuccess": "2026-12-24T13:09:18+07:00",
+   "lastNote": "24/12: fetch_vama (857 dòng, tới 2026-11) và fetch_auto_sales (tc 488, dlkt 1732, github 2883 dòng) chạy ổn, không có kỳ mới",
+   "quiet": 1
   },
   "auto.moto": {
    "lastAttempt": "2026-12-18T11:41:52+07:00",
@@ -1309,22 +1315,22 @@
    "quiet": 0
   },
   "steel.docs.hrc-monitor": {
-   "lastAttempt": "2026-12-18T15:14:20+07:00",
-   "lastSuccess": "2026-12-18T15:14:20+07:00",
-   "lastNote": "Audit 18/12 line 29 [partial]: Thêm OP281 HPG 14.410–14.440 đ/kg ≈548–549 USD/t chưa VAT (giữ nguyên VND); OP282 FHS 14.220–14.650 đ/kg ≈544–560 USD/t CIF (+~5 USD/t, 5 bậc); OP283 CFR 541 USD/t (15/12, từ 531 ngày 27/11). build_steel_hrc.py chạy OK.",
-   "quiet": 0
+   "lastAttempt": "2026-12-24T13:07:39+07:00",
+   "lastSuccess": "2026-12-24T13:07:39+07:00",
+   "lastNote": "24/12: không thấy quyết định phòng vệ thương mại HRC mới trong 12/2026 (mốc gần nhất 28/07/2026 đã có); Comtrade VN vẫn 12/2023",
+   "quiet": 1
   },
   "steel.wi.china": {
-   "lastAttempt": "2026-12-18T15:14:21+07:00",
-   "lastSuccess": "2026-12-18T15:14:21+07:00",
-   "lastNote": "Audit 18/12 line 33 [updated]: NBS T11/2026 lấy từ Wi. So với public-supplement: thép thô cn_crude 2026-11 = 67,879 triệu tấn (Wi) vs 67,88 (supplement, NBS làm tròn) — chỉ lệch làm tròn; các chỉ tiêu khác cũng chỉ lệch làm tròn. ws_cn_crude 2026-11 vẫn lấy từ supplement vì worldsteel trên Wi mới đến 2026-10.",
-   "quiet": 0
+   "lastAttempt": "2026-12-24T13:07:39+07:00",
+   "lastSuccess": "2026-12-24T13:07:39+07:00",
+   "lastNote": "24/12: gọi lại call 001 Wi, kỳ cuối vẫn 11/2026, 12 chuỗi giống hệt bản 18/12; số liệu NBS 12/2026 chưa công bố; không thay raw",
+   "quiet": 1
   },
   "steel.public.china": {
-   "lastAttempt": "2026-12-18T11:41:43+07:00",
-   "lastSuccess": "2026-12-18T11:41:43+07:00",
-   "lastNote": "Chạy fetch_mdh_page_table (CISA tới 30/11/2026, không kỳ mới), fetch_gacc_commodity (2026-01..10, hải quan TQ chưa có bảng T11), build_china_steel. Thêm vào public-supplement từ NBS 17/12/2026: cn_crude 67,88; cn_crude_yoy -2,9; cn_pig 61,29; cn_rolled 111,65; cn_coke 38,18; cn_cement 134,24; cn_auto 3,097 (tháng 11/2026), ws_cn_crude/ws_cn_pig copy. Chuỗi cn_* giờ tới 2026-11.",
-   "quiet": 0
+   "lastAttempt": "2026-12-24T13:07:39+07:00",
+   "lastSuccess": "2026-12-24T13:07:39+07:00",
+   "lastNote": "24/12: GACC gacc_trade_2026.csv tới 2026-11 (209 dòng) không đổi; CISA (macrodatahub) trả 403 từ cloud nên chưa làm mới chuỗi CISA 10 ngày",
+   "quiet": 1
   },
   "plastic.policy-tab": {
    "lastAttempt": "2026-12-18T11:41:56+07:00",
@@ -6532,624 +6538,6 @@
  },
  "queue": [
   {
-   "id": "pharma.market",
-   "tier": "C",
-   "title": "BHYT, đấu thầu, quy mô thị trường dược, Long Châu, TNH",
-   "since": "2026-12-19T07:43:03+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Long Châu đưa câu chuyện tiêm chủng vào Top 3 chiến dịch YouTube xuất sắc tại Việt Nam - Baodautu.vn — https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYzdhLXB0REJHekV6TW5NblZ2RXNkdXVQZWdnMzBNdVc4UzdvSEc1dnpUaFdKcGZ1VEtLQ2tvSE5ReU9ENnNsOWxOOXNxRkJ0UTZuRks4d09hZVB4NTVPOVkyLVAxZ3VHd1l4MUdxOHhQOWJHdGJBdTNvZUZOa0dlR1J1UHZsci1wUUJZVmRFRlRwSXExal9lSVFuS2pGQ2VGYUhpb0JvRzl4Y3F0dWhiVjhNal9kNlVHNFJn?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Nhà thuốc Long Châu được định giá 45.000 tỷ đồng, gấp 18,3 lần FPT Shop - Tạp chí Doanh nhân trẻ — https://news.google.com/rss/articles/CBMirAFBVV95cUxPXzZiOXpiWF9MTW9ZZU04Q0R6VXd6MHAzOEo2c0EzaXgyN3RhR2F1eFNUcjZJVkpaNW05NloyWTgxanBudHRDVExoWHJIbnFySjFKbHJEVE5GcTVqMlN1aWNyazJFTzJsOTNYYVN6b01xa0pGdDRwNDFpcUgtZ1hIcTE3RXp4eFl5WEYwNUFkOGxrS20yYktFeVRPY0dkZG9GMXVCelVDa2lOclkz?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Long Châu cùng Hội Thầy thuốc trẻ Việt Nam, 16 hãng dược đa quốc gia hợp lực đưa bác sĩ đến gần người dân - thanhnienviet.vn — https://news.google.com/rss/articles/CBMi5wFBVV95cUxNdVVsaHpPeS1WSzQwb2JmU05oQTVvN3otc21WcnpUZ2NTVHBNQXJWRWE2ZWh2Q19wYWdFRVJWQkpCaFU2SFVaYXJ0blIycWpESkVDQng5RDNjc0drRjlKWDlYLVozMFpRcldKcU5NM25XZEtYSjc1VU9RZzRUbno0THB3X1JueTJSaFVxYXFuRnBsVF9oLW9xcjVaS0xQNDYwUmUyaGlFWmNQb01QbEZNQ3VOYnhaMXhubEZ5aGJYN0x2aDdIc2xFYXBRRkxCc2Y0T2t4dVNrekExZUZsenpBZ3VzWFdpNlU?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Long Châu tiếp tục ghi danh 'Top 10 nơi làm việc tốt nhất Việt Nam' - Znews — https://news.google.com/rss/articles/CBMioAFBVV95cUxOSDd5dVBvckJ3QXZobGRSU0E0dVg3cWdIT0l6RHJnSHJSNnJKVFZqeEdSMFJ5OGl0andMdFdYaGxuU3llVjNMQW5MMTdWd2lLX3ZpY0pIQnB0WE40T2xJM0MtU1pENE1MZ3czS1psWUdsMHg2S1RSREdtVmR1QlJ3NXlqTHAtcGQ1ZW1ERF9CZ3VLbFZCcWc4NG51UHdQUVMx?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Long Châu và hành trình giữ chân hơn 22.000 dược sĩ, chuyên viên y tế - Báo Dân trí — https://news.google.com/rss/articles/CBMivAFBVV95cUxQUm9JLS1kNmhFSDQtMUQ2dm9UMW9IbHBCNDcwRXNfWDVOQmFNVjRMODFaVTVmV0RnbW03WWNsa3lCOXpNYTVKRFlWa040d2lyY2NfSm1HS2pxdm5tWGF5UXhjTWNEaEJhSkpyMDJjTWFOa3RZQTJZamNaYTlyS2FLLTR0Rk9GWE9LTGtoNmtkc2hQc1V4OElDSkxQTWxDUjNESUxTR2R2dkVDT1MxR2RfMnkzS3B6b3E4Uks3bg?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Long Châu được vinh danh Doanh nghiệp xuất sắc Châu Á tại Asia Pacific Enterprise Awards 2026 - Giáo dục Việt Nam — https://news.google.com/rss/articles/CBMiygFBVV95cUxQd3BWbXJRWjlYcXh1clhrVTdOSVhjYXFEZXAxNjRSd3VTWFVKLUYtX1F6dy1GdnhYUWVBaVI2M09KWkhyMEQ4SVN3dmJzbjhBYnhBUUpGb0NvOVdhYTdMNGdWeDZ1OExGeTNnLU16R1hQelRETFVXamxjVF9sdXlGUzM0UHNpdzZVT2plSGI3dGJBN0d6UjRvdWhlNVp4NlF5UkxEbDhoNjEwMUswQm8xcUhYZnNKRnh1UUFabFozUjUzN2h5cUFheS1R?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Suboi cùng Long Châu gửi lời nhắn đặc biệt đến phụ nữ Lâm Đồng: Đừng quên chăm sóc chính mình - Báo Tuổi Trẻ — https://news.google.com/rss/articles/CBMizwFBVV95cUxPU1EyUjUtajRacjh0Y1hpeFFDb19US2lQc0xyLW9KWHZiX1VMbkFyMU80alpkYVRMbTYtalk4WURxRENlbl81MGtIQTlFdV9nTjN3dmVDVS1abGo4YXR5Z3lCcjBqcm1uZ00tT2diSzZtbm9VVVdGM2VNUWgzYzBUSnkyZ3JoT05qZFBZUmtQSFdUTjAwQUFwNnlOck1VUW5IM3J0WXZTak1rVFVDNXpIY1VSQi1KRVhZTUJJc1FRNEZLbTFUVlRpVkdPdEM1WTA?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Tài khoản gia đình Long Châu: Tối ưu chi tiêu y tế, dễ dàng chăm sóc sức khỏe người thân từ xa - Vietnam.vn — https://news.google.com/rss/articles/CBMitgFBVV95cUxOUlB4UjN1ZndnUTUwRHpHVWJIY3FoNm9VTGk4SmNEZEpCWmFHTC1GSGRTb1AzVlBqSnFaVGJ3RE91MXhUUVFuaDdwTm9GcDI1ZmFHbV9CMlhGV2F1NlVrd2VMYUZkRDVKREcxSy0wYmtudnJqZGlZS01yNTYzZlZtczk3bElvV1dJbW92YllyZ19td2hCN3VhNkttRVpja3ZXVHM5RVgwdDdTMUFCNEhOdVQzc0ItQQ?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Cục Quản lý Dược thu hồi, tiêu hủy 41 sản phẩm mỹ phẩm do Công ty Trang Ly sản xuất - Thuonghieucongluan.com.vn — https://news.google.com/rss/articles/CBMiyAFBVV95cUxNczByRFh2VmFIUVliOUNwNVR3aGd6VERhMzgxendSOU1mNEFneXVDY3NJQVBOU1BSbUJSMjJ2YWZYMmQ3RUk0ckNxMHZsN2E2bHVYYVNCQVpjMDc2UXdDR2JMLWJiSkJwVy1IQVpxekRieHgza1U2cVM1emRZLXFqb1haRFJOUVRidzNPbWVKNTE3WEY0M0RaQ0gyVDhHUDNJcEFINnRzaUI2RTMxLW1zSEZPUE4zd3NnQ3JrMFQ5Nmx0bmoxUlVUdw?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Nhà ở xã hội RiceCity Long Châu đảm bảo tiến độ bàn giao - Báo và Phát thanh Truyền hình Hà Nội — https://news.google.com/rss/articles/CBMipAFBVV95cUxOdFNUcHZGdGNZRjRlSlUwWUpVTHo1X1gya3p1UDIxNFg1d3ZkQ2R0ZGRmdFlDSFdtLXI2Rk5IaElDejBGRXY5dHluTEVGcWszTVVRb0R1N2x4eDR6ZnMyQjRIM3RqMVQ5b183TS1yeV8xbi1tVUJYTUUwWnhmdG5fUXdsR0prektqTFdwVEJtWk1ZekVZRjg2cTlFNHBLR21lODZrYw?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Long Châu đưa hàng ngàn suất tầm soát ung thư miễn phí đến vùng cao - Báo Sức khỏe & Đời sống — https://news.google.com/rss/articles/CBMitwFBVV95cUxQZFpocTdsMnR1OXAteDlEZ0gwTHRvOGd3ZWw3YzZjaWVnaVZzVmppWERMQlVZZ1BXZy1rak1iYUtsc3ZMRE1xNGxUU1YyaWVGWWxXRldvSDJOdXotRGZ5MUN5clFDTTd2Yk9iendTRURRLU9xY2ZaRXZFS2ExZmxhOGVhNFRRcEdSalljV3VtS2V6U1BNd0Q3b21xelZPcGRwejVudEtzWUgyWXAwZXE0MFZPY0tZZGc?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Long Châu và chiến lược chuyển hóa lợi thế quy mô thành giá trị bền vững cho cộng đồng - VietQ.vn — https://news.google.com/rss/articles/CBMitwFBVV95cUxOOVpoc0pvY1VoZ0d4NjBvZ1RoSXZUR2JJRlpMRFFoVDRDSnRvMnFnTDVudjRwTzJPa21jUGtZTGtNY05ydm5kTTVKd1FkOHRnN2JibktXSGRadUlaSU1kN29Eamh5aFhWYUtOSE5WSW1nTUtTQWJzdDg1ZkxleXEzd2R2WUJrb05SbzV2R0FFMm90N0dldmFUb3BjQmtQMXV5dFVRY1NDQTF0OTlPNll5am9kbXdoYlE?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Long Châu - gần một thập kỷ bền bỉ chăm sóc sức khỏe người Việt - Báo Hànộimới — https://news.google.com/rss/articles/CBMimgFBVV95cUxOamdPWkNKQm1HSjVibEJSOU52X0poTUVkd0h3bUwybTlhVXZ2aDMyX0xJSDU3M1RaeFZ0bWp2dG82YVhXaW9DcW14OHRFRFFHcFUyNXhRRWxSc2RLVjEzeEFZb00zSHc4bHNDWDRqR3AwNHJJQ2hMaVdheGQyR1g4RmlLeVFxT1IxMkZTZDFva00tQ1E1UDdNTlln?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Công ty Traphaco bị chỉ ra loạt sai phạm, Cục Quản lý Dược nói gì về chất lượng thuốc? - Tin tức 24h — https://news.google.com/rss/articles/CBMizgFBVV95cUxPSjhkRW5yQkNBTzdHamJrZkNyb0tLX1JLTFlPRGgtblRRUGxYMEVOQTlfcm9QWXRpYWJsMEFKR0syTmEzRGhsNEJCbmRkVEd5dmpiUEJZcHFxdmowalplRnVlcHFNdS1keW82MnMzNzRCYndLY2hFbVZYczBQalJoVUxla0JZOU0yX0lHaDRFdHR5LUhOSERFc1JIc2NnZ0M3eG9ZMzhKVTFFM3R2WWFjRDAzZVk4eXYyMUpWRFFjUWxOR0Q4UDFhYjVmdFlIdw?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Từ Vĩnh Long đến TP.HCM: Long Châu đồng hành tầm soát ung thư miễn phí cho hơn 3.000 phụ nữ - Báo Thanh Niên — https://news.google.com/rss/articles/CBMizAFBVV95cUxPbXU4NGVyS2xWRHd3SWY5ay05d3NZZEozSWswZU0zUGFXcEJwUnM3NjM2d0NQS2hNeFJ5WC11bVU1THNUQW56dmlha0c3ZVF5MnhzeFJBTzcwenZfcTE1aU9iaHNtUlo3bThHMUVVZkVQMXh5aUppenJ3ckRacHJ4enBGNmxCZnAyN0gwcWtZNTZKTTBzV1lSXzlRMjFBb1FvU1l5eDh4OGdUSHRQTXI5b0FZaTVscm11bjdRT2cydWtNZUFGRFgwenFubk0?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "122 sản phẩm mặt nạ, kem tẩy lông... vừa bị Cục Quản lý Dược đình chỉ lưu hành, thu hồi trên toàn quốc - Người Quan Sát — https://news.google.com/rss/articles/CBMizgFBVV95cUxOcGg2UkNjTUc1YUdDVWFENjB6bjQ4aUl2QTJhdl8wYThTY193aDMyRzQyYVFfQjlkWUpuSjRWOHJRUE05R254MmR6b0IwamJ1Vmwyd1VzLWNmQVZueWNibjQ5QlBjZnBFUW9RRV9uSFRiNnk3b1Z4RWVVOWttNTE2bjZoUmRPd1N6d0hjUzlQZEFGSkpoNVo1dFB3eEJOcVVDVHBnMFBFc0pYTGFWd01HenNfbE9aWXRGRHR2RzMtZGlTcEdmclZMOVg0aDBYUQ?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Long Châu 3 năm liền vào Top 10 Nơi làm việc tốt nhất ngành chăm sóc sức khỏe - Báo VietNamNet — https://news.google.com/rss/articles/CBMisgFBVV95cUxOMW42S3gzOXdJTUpTeENHcjEzRkQ5ckswVS1vWmdpUUYtcGQ1dF9DSzVmbjRpQU9IY29QUFNwWEUycWJHaE1rUVlGRzNKMEtvUmh5R2UtWWJMb3lLZC0wT2FnclBEbi1nM2pzaGFpYjJWNldsME5sVTdZVklQVHoyZU9wcjRzSGU1UENhY2ROTFI2b29hWklxQnNJTmJlREdsSmxDVDYxQWsxel9SbVJMdUt3?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Hai đại diện \"Liên minh phụ nữ vì phụ nữ” tiếp tục cùng Long Châu lan tỏa thông điệp chủ động tầm soát ung thư đến phụ nữ TP.HCM - Tin tức 2 — https://news.google.com/rss/articles/CBMikAJBVV95cUxNeDdGN1BQUVA5YllSV0xDcW9xS1VIdjRmd1NTRzVUZE1pWGhCUExSYjA5UFFmRmx4eFZMTW9xWnd2bXZPMGNGeUVRZ0h0WXM2V1g4Uno1dnlmMHNIcjE1UXNUa2ZwZVJHSzlaTElZN3hFVXFQQzFnTWlDWXlZWi00NFhzNGZTUFRpMDF0ajljV2hoRzk5anBqRzZaTFROWHNkdXhWNlp6UF9CXzA3bGRyOTF1VEhobjBPWm9NOGdhQ2NUZXVJUzJrTV8zcUJmZldrSk50MWdhVUl4T0FacWl2bDlXeTNYbGtFdEJmRFJ6M2FWaGtjRkswdzVQc2QwS2VCMWZVQmdzcVQ2MWg5eFdkeA?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Điều gì đưa Long Châu vào nhóm doanh nghiệp thực thi ESG toàn diện tại Việt Nam? - Báo Điện tử An ninh Thủ đô — https://news.google.com/rss/articles/CBMiugFBVV95cUxOYzRiS1FFYTJlSUhMYm5FVF9PMkFuMXM4WGFvUFpZRHViYTZXd194LVJHNGZLRmN6dmNWdDd4RlZ6YkVuVW5oMUpGdWJ5LWV6ZmtfR0RwSk5fNlBCN0w3QUJxTGRNZV82TlJsN3d6a0VkZXlLbnFaay1JVU9GVC1UakpzUEJUZXc3cHNaQWttTkIxRFMwbnlNN0FGNlFSNVFNRm5UWUloMzFPQThTUC1BS2pOcTYyLVlCUlE?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Cục Quản lý Dược thu hồi 463 số tiếp nhận Phiếu công bố mỹ phẩm của Công ty Logitem Việt Nam - thuonghieucongluan.com.vn — https://news.google.com/rss/articles/CBMi1gFBVV95cUxPd2t2V1kxSjVYNTlwM3lVMkZUbGxaUWVKY2tmTlh2dWRGM3Q3bGtMYjBEZkhxcXZPeU1DNUp6WG9WWHh2bTU0X3RtYnlrWWtOOXBYeW9yRnBlRTJDd3VZOWU3M1daemhTdTYyMUJHdS12MmJrb05NU0lVMzRjZk83REt6R2MzZ2ZwMWdWcVBSaTN2cHNza2FscGhSYkI2S0UzS01IYUhXaXFaOWxoTGlnMjJCT1ctZDNNVW9VZGVZLVgwRm9KOTBrSjFreGlPbXQ0YW1OZTF3?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "pharma.policy",
-   "tier": "C",
-   "title": "Luật Dược, NĐ 163/2025, TT 40/2025 đấu thầu, gia hạn số đăng ký, giá thuốc",
-   "since": "2026-12-19T07:43:03+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Long Châu đưa câu chuyện tiêm chủng vào Top 3 chiến dịch YouTube xuất sắc tại Việt Nam - Baodautu.vn — https://news.google.com/rss/articles/CBMiuwFBVV95cUxNYzdhLXB0REJHekV6TW5NblZ2RXNkdXVQZWdnMzBNdVc4UzdvSEc1dnpUaFdKcGZ1VEtLQ2tvSE5ReU9ENnNsOWxOOXNxRkJ0UTZuRks4d09hZVB4NTVPOVkyLVAxZ3VHd1l4MUdxOHhQOWJHdGJBdTNvZUZOa0dlR1J1UHZsci1wUUJZVmRFRlRwSXExal9lSVFuS2pGQ2VGYUhpb0JvRzl4Y3F0dWhiVjhNal9kNlVHNFJn?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Nhà thuốc Long Châu được định giá 45.000 tỷ đồng, gấp 18,3 lần FPT Shop - Tạp chí Doanh nhân trẻ — https://news.google.com/rss/articles/CBMirAFBVV95cUxPXzZiOXpiWF9MTW9ZZU04Q0R6VXd6MHAzOEo2c0EzaXgyN3RhR2F1eFNUcjZJVkpaNW05NloyWTgxanBudHRDVExoWHJIbnFySjFKbHJEVE5GcTVqMlN1aWNyazJFTzJsOTNYYVN6b01xa0pGdDRwNDFpcUgtZ1hIcTE3RXp4eFl5WEYwNUFkOGxrS20yYktFeVRPY0dkZG9GMXVCelVDa2lOclkz?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Long Châu cùng Hội Thầy thuốc trẻ Việt Nam, 16 hãng dược đa quốc gia hợp lực đưa bác sĩ đến gần người dân - thanhnienviet.vn — https://news.google.com/rss/articles/CBMi5wFBVV95cUxNdVVsaHpPeS1WSzQwb2JmU05oQTVvN3otc21WcnpUZ2NTVHBNQXJWRWE2ZWh2Q19wYWdFRVJWQkpCaFU2SFVaYXJ0blIycWpESkVDQng5RDNjc0drRjlKWDlYLVozMFpRcldKcU5NM25XZEtYSjc1VU9RZzRUbno0THB3X1JueTJSaFVxYXFuRnBsVF9oLW9xcjVaS0xQNDYwUmUyaGlFWmNQb01QbEZNQ3VOYnhaMXhubEZ5aGJYN0x2aDdIc2xFYXBRRkxCc2Y0T2t4dVNrekExZUZsenpBZ3VzWFdpNlU?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Long Châu tiếp tục ghi danh 'Top 10 nơi làm việc tốt nhất Việt Nam' - Znews — https://news.google.com/rss/articles/CBMioAFBVV95cUxOSDd5dVBvckJ3QXZobGRSU0E0dVg3cWdIT0l6RHJnSHJSNnJKVFZqeEdSMFJ5OGl0andMdFdYaGxuU3llVjNMQW5MMTdWd2lLX3ZpY0pIQnB0WE40T2xJM0MtU1pENE1MZ3czS1psWUdsMHg2S1RSREdtVmR1QlJ3NXlqTHAtcGQ1ZW1ERF9CZ3VLbFZCcWc4NG51UHdQUVMx?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Long Châu và hành trình giữ chân hơn 22.000 dược sĩ, chuyên viên y tế - Báo Dân trí — https://news.google.com/rss/articles/CBMivAFBVV95cUxQUm9JLS1kNmhFSDQtMUQ2dm9UMW9IbHBCNDcwRXNfWDVOQmFNVjRMODFaVTVmV0RnbW03WWNsa3lCOXpNYTVKRFlWa040d2lyY2NfSm1HS2pxdm5tWGF5UXhjTWNEaEJhSkpyMDJjTWFOa3RZQTJZamNaYTlyS2FLLTR0Rk9GWE9LTGtoNmtkc2hQc1V4OElDSkxQTWxDUjNESUxTR2R2dkVDT1MxR2RfMnkzS3B6b3E4Uks3bg?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Long Châu được vinh danh Doanh nghiệp xuất sắc Châu Á tại Asia Pacific Enterprise Awards 2026 - Giáo dục Việt Nam — https://news.google.com/rss/articles/CBMiygFBVV95cUxQd3BWbXJRWjlYcXh1clhrVTdOSVhjYXFEZXAxNjRSd3VTWFVKLUYtX1F6dy1GdnhYUWVBaVI2M09KWkhyMEQ4SVN3dmJzbjhBYnhBUUpGb0NvOVdhYTdMNGdWeDZ1OExGeTNnLU16R1hQelRETFVXamxjVF9sdXlGUzM0UHNpdzZVT2plSGI3dGJBN0d6UjRvdWhlNVp4NlF5UkxEbDhoNjEwMUswQm8xcUhYZnNKRnh1UUFabFozUjUzN2h5cUFheS1R?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Suboi cùng Long Châu gửi lời nhắn đặc biệt đến phụ nữ Lâm Đồng: Đừng quên chăm sóc chính mình - Báo Tuổi Trẻ — https://news.google.com/rss/articles/CBMizwFBVV95cUxPU1EyUjUtajRacjh0Y1hpeFFDb19US2lQc0xyLW9KWHZiX1VMbkFyMU80alpkYVRMbTYtalk4WURxRENlbl81MGtIQTlFdV9nTjN3dmVDVS1abGo4YXR5Z3lCcjBqcm1uZ00tT2diSzZtbm9VVVdGM2VNUWgzYzBUSnkyZ3JoT05qZFBZUmtQSFdUTjAwQUFwNnlOck1VUW5IM3J0WXZTak1rVFVDNXpIY1VSQi1KRVhZTUJJc1FRNEZLbTFUVlRpVkdPdEM1WTA?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Tài khoản gia đình Long Châu: Tối ưu chi tiêu y tế, dễ dàng chăm sóc sức khỏe người thân từ xa - Vietnam.vn — https://news.google.com/rss/articles/CBMitgFBVV95cUxOUlB4UjN1ZndnUTUwRHpHVWJIY3FoNm9VTGk4SmNEZEpCWmFHTC1GSGRTb1AzVlBqSnFaVGJ3RE91MXhUUVFuaDdwTm9GcDI1ZmFHbV9CMlhGV2F1NlVrd2VMYUZkRDVKREcxSy0wYmtudnJqZGlZS01yNTYzZlZtczk3bElvV1dJbW92YllyZ19td2hCN3VhNkttRVpja3ZXVHM5RVgwdDdTMUFCNEhOdVQzc0ItQQ?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Cục Quản lý Dược thu hồi, tiêu hủy 41 sản phẩm mỹ phẩm do Công ty Trang Ly sản xuất - Thuonghieucongluan.com.vn — https://news.google.com/rss/articles/CBMiyAFBVV95cUxNczByRFh2VmFIUVliOUNwNVR3aGd6VERhMzgxendSOU1mNEFneXVDY3NJQVBOU1BSbUJSMjJ2YWZYMmQ3RUk0ckNxMHZsN2E2bHVYYVNCQVpjMDc2UXdDR2JMLWJiSkJwVy1IQVpxekRieHgza1U2cVM1emRZLXFqb1haRFJOUVRidzNPbWVKNTE3WEY0M0RaQ0gyVDhHUDNJcEFINnRzaUI2RTMxLW1zSEZPUE4zd3NnQ3JrMFQ5Nmx0bmoxUlVUdw?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Nhà ở xã hội RiceCity Long Châu đảm bảo tiến độ bàn giao - Báo và Phát thanh Truyền hình Hà Nội — https://news.google.com/rss/articles/CBMipAFBVV95cUxOdFNUcHZGdGNZRjRlSlUwWUpVTHo1X1gya3p1UDIxNFg1d3ZkQ2R0ZGRmdFlDSFdtLXI2Rk5IaElDejBGRXY5dHluTEVGcWszTVVRb0R1N2x4eDR6ZnMyQjRIM3RqMVQ5b183TS1yeV8xbi1tVUJYTUUwWnhmdG5fUXdsR0prektqTFdwVEJtWk1ZekVZRjg2cTlFNHBLR21lODZrYw?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Long Châu đưa hàng ngàn suất tầm soát ung thư miễn phí đến vùng cao - Báo Sức khỏe & Đời sống — https://news.google.com/rss/articles/CBMitwFBVV95cUxQZFpocTdsMnR1OXAteDlEZ0gwTHRvOGd3ZWw3YzZjaWVnaVZzVmppWERMQlVZZ1BXZy1rak1iYUtsc3ZMRE1xNGxUU1YyaWVGWWxXRldvSDJOdXotRGZ5MUN5clFDTTd2Yk9iendTRURRLU9xY2ZaRXZFS2ExZmxhOGVhNFRRcEdSalljV3VtS2V6U1BNd0Q3b21xelZPcGRwejVudEtzWUgyWXAwZXE0MFZPY0tZZGc?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Long Châu và chiến lược chuyển hóa lợi thế quy mô thành giá trị bền vững cho cộng đồng - VietQ.vn — https://news.google.com/rss/articles/CBMitwFBVV95cUxOOVpoc0pvY1VoZ0d4NjBvZ1RoSXZUR2JJRlpMRFFoVDRDSnRvMnFnTDVudjRwTzJPa21jUGtZTGtNY05ydm5kTTVKd1FkOHRnN2JibktXSGRadUlaSU1kN29Eamh5aFhWYUtOSE5WSW1nTUtTQWJzdDg1ZkxleXEzd2R2WUJrb05SbzV2R0FFMm90N0dldmFUb3BjQmtQMXV5dFVRY1NDQTF0OTlPNll5am9kbXdoYlE?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Long Châu - gần một thập kỷ bền bỉ chăm sóc sức khỏe người Việt - Báo Hànộimới — https://news.google.com/rss/articles/CBMimgFBVV95cUxOamdPWkNKQm1HSjVibEJSOU52X0poTUVkd0h3bUwybTlhVXZ2aDMyX0xJSDU3M1RaeFZ0bWp2dG82YVhXaW9DcW14OHRFRFFHcFUyNXhRRWxSc2RLVjEzeEFZb00zSHc4bHNDWDRqR3AwNHJJQ2hMaVdheGQyR1g4RmlLeVFxT1IxMkZTZDFva00tQ1E1UDdNTlln?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Công ty Traphaco bị chỉ ra loạt sai phạm, Cục Quản lý Dược nói gì về chất lượng thuốc? - Tin tức 24h — https://news.google.com/rss/articles/CBMizgFBVV95cUxPSjhkRW5yQkNBTzdHamJrZkNyb0tLX1JLTFlPRGgtblRRUGxYMEVOQTlfcm9QWXRpYWJsMEFKR0syTmEzRGhsNEJCbmRkVEd5dmpiUEJZcHFxdmowalplRnVlcHFNdS1keW82MnMzNzRCYndLY2hFbVZYczBQalJoVUxla0JZOU0yX0lHaDRFdHR5LUhOSERFc1JIc2NnZ0M3eG9ZMzhKVTFFM3R2WWFjRDAzZVk4eXYyMUpWRFFjUWxOR0Q4UDFhYjVmdFlIdw?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Từ Vĩnh Long đến TP.HCM: Long Châu đồng hành tầm soát ung thư miễn phí cho hơn 3.000 phụ nữ - Báo Thanh Niên — https://news.google.com/rss/articles/CBMizAFBVV95cUxPbXU4NGVyS2xWRHd3SWY5ay05d3NZZEozSWswZU0zUGFXcEJwUnM3NjM2d0NQS2hNeFJ5WC11bVU1THNUQW56dmlha0c3ZVF5MnhzeFJBTzcwenZfcTE1aU9iaHNtUlo3bThHMUVVZkVQMXh5aUppenJ3ckRacHJ4enBGNmxCZnAyN0gwcWtZNTZKTTBzV1lSXzlRMjFBb1FvU1l5eDh4OGdUSHRQTXI5b0FZaTVscm11bjdRT2cydWtNZUFGRFgwenFubk0?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "122 sản phẩm mặt nạ, kem tẩy lông... vừa bị Cục Quản lý Dược đình chỉ lưu hành, thu hồi trên toàn quốc - Người Quan Sát — https://news.google.com/rss/articles/CBMizgFBVV95cUxOcGg2UkNjTUc1YUdDVWFENjB6bjQ4aUl2QTJhdl8wYThTY193aDMyRzQyYVFfQjlkWUpuSjRWOHJRUE05R254MmR6b0IwamJ1Vmwyd1VzLWNmQVZueWNibjQ5QlBjZnBFUW9RRV9uSFRiNnk3b1Z4RWVVOWttNTE2bjZoUmRPd1N6d0hjUzlQZEFGSkpoNVo1dFB3eEJOcVVDVHBnMFBFc0pYTGFWd01HenNfbE9aWXRGRHR2RzMtZGlTcEdmclZMOVg0aDBYUQ?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Long Châu 3 năm liền vào Top 10 Nơi làm việc tốt nhất ngành chăm sóc sức khỏe - Báo VietNamNet — https://news.google.com/rss/articles/CBMisgFBVV95cUxOMW42S3gzOXdJTUpTeENHcjEzRkQ5ckswVS1vWmdpUUYtcGQ1dF9DSzVmbjRpQU9IY29QUFNwWEUycWJHaE1rUVlGRzNKMEtvUmh5R2UtWWJMb3lLZC0wT2FnclBEbi1nM2pzaGFpYjJWNldsME5sVTdZVklQVHoyZU9wcjRzSGU1UENhY2ROTFI2b29hWklxQnNJTmJlREdsSmxDVDYxQWsxel9SbVJMdUt3?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Hai đại diện \"Liên minh phụ nữ vì phụ nữ” tiếp tục cùng Long Châu lan tỏa thông điệp chủ động tầm soát ung thư đến phụ nữ TP.HCM - Tin tức 2 — https://news.google.com/rss/articles/CBMikAJBVV95cUxNeDdGN1BQUVA5YllSV0xDcW9xS1VIdjRmd1NTRzVUZE1pWGhCUExSYjA5UFFmRmx4eFZMTW9xWnd2bXZPMGNGeUVRZ0h0WXM2V1g4Uno1dnlmMHNIcjE1UXNUa2ZwZVJHSzlaTElZN3hFVXFQQzFnTWlDWXlZWi00NFhzNGZTUFRpMDF0ajljV2hoRzk5anBqRzZaTFROWHNkdXhWNlp6UF9CXzA3bGRyOTF1VEhobjBPWm9NOGdhQ2NUZXVJUzJrTV8zcUJmZldrSk50MWdhVUl4T0FacWl2bDlXeTNYbGtFdEJmRFJ6M2FWaGtjRkswdzVQc2QwS2VCMWZVQmdzcVQ2MWg5eFdkeA?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Điều gì đưa Long Châu vào nhóm doanh nghiệp thực thi ESG toàn diện tại Việt Nam? - Báo Điện tử An ninh Thủ đô — https://news.google.com/rss/articles/CBMiugFBVV95cUxOYzRiS1FFYTJlSUhMYm5FVF9PMkFuMXM4WGFvUFpZRHViYTZXd194LVJHNGZLRmN6dmNWdDd4RlZ6YkVuVW5oMUpGdWJ5LWV6ZmtfR0RwSk5fNlBCN0w3QUJxTGRNZV82TlJsN3d6a0VkZXlLbnFaay1JVU9GVC1UakpzUEJUZXc3cHNaQWttTkIxRFMwbnlNN0FGNlFSNVFNRm5UWUloMzFPQThTUC1BS2pOcTYyLVlCUlE?oc=5"
-    },
-    {
-     "watcher": "news.pharma",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Cục Quản lý Dược thu hồi 463 số tiếp nhận Phiếu công bố mỹ phẩm của Công ty Logitem Việt Nam - thuonghieucongluan.com.vn — https://news.google.com/rss/articles/CBMi1gFBVV95cUxPd2t2V1kxSjVYNTlwM3lVMkZUbGxaUWVKY2tmTlh2dWRGM3Q3bGtMYjBEZkhxcXZPeU1DNUp6WG9WWHh2bTU0X3RtYnlrWWtOOXBYeW9yRnBlRTJDd3VZOWU3M1daemhTdTYyMUJHdS12MmJrb05NU0lVMzRjZk83REt6R2MzZ2ZwMWdWcVBSaTN2cHNza2FscGhSYkI2S0UzS01IYUhXaXFaOWxoTGlnMjJCT1ctZDNNVW9VZGVZLVgwRm9KOTBrSjFreGlPbXQ0YW1OZTF3?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "dairy.policy",
-   "tier": "C",
-   "title": "Sữa: VAT 2%, thuế TTĐB bia và nước giải khát, luật TMĐT, NĐ 24 vàng, lệ phí trước bạ, lương",
-   "since": "2026-12-19T07:43:03+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Đề xuất siết quản lý rượu dân tự nấu, bảo đảm thu thuế tiêu thụ đặc biệt - Người Quan Sát — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVUZSZXF2aW04Y2hZVEpjZnR4enhDREVCYnBJNjJ2SjhqY2toaDVDdGRvZEtEZUhQMGtONzJmZHdqMkNfQWhJTVpFb0lNX2M4N2hLaUNEYWE0dnZYcHJKRGZEOWxuRVNqN0FBMzctZDJIYVdzeGhGNGstZVBPbzN5Z0M5dm5CMVVQajZBem1hd21HQjRXa3UtMDVDRlBrYVRSSzBFRmhRZWo3NE0?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Áp thuế tiêu thụ đặc biệt cần tính toán kĩ lưỡng - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMiogFBVV95cUxPbTQ3MVZkWEJ4RWFRY29lM3NXUjNFVzRfa0xKWkdkWVFoT0xRUFBkOE1RbnZwN1RyblZSSmRrLThfTXV0LW50UHYxMHo5SlhZcGtSVy1Eb0dCU043M3JHbUI5ZFpobk9CQmVpbzhITktwa0pFMVNhY2xGT3ljbkZlYjY0R3g0MjdoN1VEeXVDUkJlbm1uQmUyNUNpSHAyQ2UyOHc?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "VAMA Việt Nam: Từ thị trường 14.000 xe đến hành trình chuyển dịch xanh - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDg0VUNqRVdkVnBSY3k2Vi01X2xnbkN5WEZoMWxtOHlGN0lPb3YxSzNieGItajdVV1ZrOUxzN01ZWFhiMjhFblFDQjRIYmxDVi1pa19xV240S3V0Wm14el9wU0hhVXZ2ZWJGTnRybHJlWXNuU00xYlAtZTdPS1BJMGNJdDVibTVtWVYtckdLUzZwVDd5T0FJaHBZclpsQ0dxUTNZdkc1bUt2VDdpY1ZWVXVpejhWZWZFT3NzRmZCbGdvMnc?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Kích cầu nội địa, tăng tổng mức bán lẻ hàng hóa - Vietnam.vn — https://news.google.com/rss/articles/CBMieEFVX3lxTFBRajVPalE1dGFtZkRZQm4zd1g5dGxZZ015VkhPUV9ib0hBQU44UGF0M3hWbmdEZHFSTkRQZVN2Y2pBMWQ2R1M5VmYwZEcxSGNLVzhSa1dXei1Qd1I4Wi1wZnJIbE5sYkVnU2NsUGJqOGstdFUydy1YcQ?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T15:50:40+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tăng gần 20% - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMirgFBVV95cUxQc3dlNmRYWVlrSzlYZ1RLTzRlcjE4eTZqNEdIem5QaW04VzV3UUR4ZEhqSFdJbGlaejBpQ2M3NEJqVzdUMVY1aUZrNlBKTUFxc0l2N0pKY05rUWF1VEs5NGhjMFRQRUVjWkhGY3BqS21XcjBTazRqajB3RXdtX1RmaFNRV0xpdmdtNHlxU0dIWHFkSnVSb3FhTFZodkctdWhkc0poSDh6bXdnN01ST3c?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T15:50:40+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng của Hải Phòng tăng 16,37% - Báo Hải Phòng — https://news.google.com/rss/articles/CBMitgFBVV95cUxQOTY0eG9Dc0VGY3N6cGp6NkxZdlVWNjlTeTVkNldBNldYM2M0dnh1S1RnZjVSOU9fWnYzajBzUklsdnJnQTdETUlGeVBHT18tcS1HUFZybm1OM2RVbURSeGU3V0hEVDExMFVsVks4Q29MVTRBLWFFTGRtYWdialItQjdfNEUyLTVhTUw5TUZsVUJqR0NiTHZRVW8yWF9oeFZwU09XTENfc21KRS1jTHJzVVd0Rzd6UQ?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-20T07:43:09+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ 10 tháng tăng 13,5% - Tạp chí Thương trường — https://news.google.com/rss/articles/CBMirAFBVV95cUxOVm9uS1ZPNjNFT0J5dWVvZmItSm9FU0VRTlNQaDFXc0ZiQzVmUUdzT01IR3k1T2xwTkNIQU5NbHBZbEx4QnVCVjBmYmtpbnlLN1BJd0tqSWRydDN2ZElxVWkxcDI4eUhzNEh1amVvMGRBVjFNOTJSbWZTaTZ1QVgxMGxjSFprSXljVGtMdGF4bm50M2VaXzVrMXpFYTI4cEk0S2pQX3BJZWtuUlpi?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tăng 22,2% so với cùng kỳ - Báo Thanh Hóa — https://news.google.com/rss/articles/CBMipwFBVV95cUxPX05nelM1RDNfQ29LeVZGQjBWT0EtTy1iRWY3SDI2bkd4dWJTeXBiRnJFaUNHdTM3NTY4dU9UMzVYTFNYbHRibFpiMTktT185dEdTU2tfaHBNcVN0TElla19xMjl6UlFGYjVHTWxhM0M4ei1FQUZzZVJpZlNiUG5zcEdydWFwMEpXRXNhV3hsR1Q2NFRPRGxuejNHd0daTUpNZklwUmtoaw?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Nếu thuế tiêu thụ đặc biệt về 0%, giá xăng có thể giảm bao nhiêu? - Báo Tiền Phong — https://news.google.com/rss/articles/CBMioAFBVV95cUxOc0dmM0JYR25XOG52Vm1TSUFwYWdZVlpybDVVUzlXdlBUY0tDNVdCd2NQd1UzOGVPLUZFZ2p2eVRQSmRiMFRpdmExM3ZDOHpCdDFETUpMVVU5QXNnaVVXUFBQYkUyNTlidmJhVUJGbTNvT3dEcHVydk5Lek9IVDY5aVd1YmdiQ1ViM2NaUlFlaWZTdVhLb1RnXzJrTFl4SjJT?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tăng 22,2% so với cùng kỳ - Báo Thanh Hóa — https://news.google.com/rss/articles/CBMirwFBVV95cUxQLTRiX1RxUXh0UWRVVl8xcFdvSzNjVHFTWktsN1VpT3g1OXdaV2ZodWRsdjI3NGUtU2JaN0E3ZTNCZmdfU3B1Z0Z6eDNTdzZfM1ZLd1l5MEtaeXVTTV9rTFhTTXk1bWJIZmlRc1pnWW5EaTVSVzhZdW5waFd3dmdQRGVfTG5IY19iVHJlUlRGMW9CNkFReWtleWl4Z2VOVEZmY1NCQzFEcmgzTmJseXBV?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Từ 1/11/2026, thuế suất thuế tiêu thụ đặc biệt đối với xăng là 0% - Tạp chí Việt Mỹ — https://news.google.com/rss/articles/CBMinwFBVV95cUxQanpMZjBoSHRUM25YTjRpcGIxM0FZRlY2WFBtUS1vRWtPbG8tYnVBUEdqd1I4UHkwWDFGMnBPVUlZSjhGaGNUcG5xN0pGX3lZeTNVMXcyYUlxVjR0RVg1RlN4N1pkRUtKSU9HMmIyMnZYc0VuSnJ6QjdUZjZzYnJoNFFZLU55MVJHUVd1WDM1YXVWRExUTUx2VUZWRjVrRjg?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Các hãng đua mở rộng mạng lưới tại Việt Nam: 2 hãng top VAMA đều có từ 80 điểm dịch vụ trở lên, có hãng tăng 13 cơ sở trong năm - CafeF — https://news.google.com/rss/articles/CBMi-AFBVV95cUxQSWMyOUxJNDk0bkxEbDBKeEdvdUNkTDU1STkzSzIwN2FxTDR6SDZmNDFWMW9ETTM5Zkw1NVBabXRKQWthUGZ6cHpCLTRqYTNNS1dwajVVcGZQWngycTN4UTQ3dHhycGk1NXNhTkNpeDBLaTA0cGh5UE52Z1MyRmgxOVhfaXN0YUhoVVdmSWJXd2lvVGxnZlpBN3RNSnhaMW9VWTZaS1k0c01xTDZLU2wwcDdwSVByVnc5NjRLcWtEUk0tVGtEQnhjX255SWlnUWJ6OWE3OGZ2NHlXNHlwckNHVEVlSGt0c0xIYm5yQmZmcS1xa1pYVFN4SQ?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Thuế tiêu thụ đặc biệt về 0%, giá xăng đồng loạt giảm tới 1.804 đồng mỗi lít - Báo Bắc Ninh — https://news.google.com/rss/articles/CBMiwANBVV95cUxPd2lnV3I0a3hZOTF3T3N4YW5Cd2hDQTUzOE9fLVNjaG9VZjh1aHBzR1Rwd2dPTmw4LW9VMnZ1R21YNkRVQ3BkeW9QYUprQm1uUzZjcTFTOGowVG9VWmttc0xpTUw0eFRBUHQxRUhIQ3VTclVnZ2V2akJWdUlGanZvN0VOdHQ4d1VDUjZ6bHFES0ZRNVZjc04xb1J3VUE4TXhYaF9nWUJ0Y3YtQ3kyaG1VVkljNXdwX0k2eEdQWGRWem80ZG5IWXliNUVBMlBxSms3SWlBV29xUjNUYVJ1OVl6VVhHRC1YajhzR2xRdUtJc2dfVnBoLTNaRlFzbkpOOHBLX2FuTFZCdE8xT2ZqQ2M2RllHT05UMzdjWWI0X1FSQ0VNOWt2d2hlQ09LRG9Kai1SUW02dk5lUkNYVmpLV2xrb2puNVRDUjR2WFpJQk1LMnpKMHlYd2dUMVJYR24tZjRxcFRxc2hoMW1wVjZ2Q2N2V0NXeEtGU2lmajl3UWNnMUs3SThPbVhCdVd1YmYzWWdaMEJ6eVZQVDZsRE8xNWpuWC1PUTVzQ3F0ZmdxRkF2QlpyaUNLeWhFbmNTaUM1TGpM?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "DOANH NGHIỆP KINH DOANH XĂNG DẦU CẦN LƯU Ý CHÍNH SÁCH THUẾ TIÊU THỤ ĐẶC BIỆT ĐỐI VỚI XĂNG - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMixgFBVV95cUxPeGZSYW1zYUpBOHFXSFhHMXZJd3BZYWhpOWNTRmIxQ092LWw0U2ZlQXFXWjFjZjl5Y3JhYzdWNDE5Y0pBVEl3RU9WektOZmhpck9mdEE2SU14THBiUkU4TGc0Ri1JWWpJM21oVldLQTEzOWxhY18ybjJrQUdvRE1qUFdhdmZZMzhtT2pBU001dnh4RUU5ZUpYYnNGSlFISDhkYUpXTHAyZmNvTmpSUGRHTjRxeG5xZzN6dmNrTlZ5bkxDbWxWemc?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Land Rover đề xuất Thái Lan đổi cách tính thuế tiêu thụ đặc biệt - Znews — https://news.google.com/rss/articles/CBMiqgFBVV95cUxNM2MxMkJwSm1pSnBnT3ppM3FqUm9qX1dZdzVsazdoSU1JWThPUmpwNWdMSmlRWVc2TTBtY0VCVzBYSFo0SDYxU1h5enhad2M2RW43c3o3ZmxieDFMWkxJNkc1eWxRclgxTXFmc3VrUkRuanJ5VVI3UnhPZjBiajRRVlNDREpIcWRTaW83TmtzOGlNNDlmQXNscDdTSk42dEppVnF4d2hWR3pWZw?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "beer.policy",
-   "tier": "C",
-   "title": "Bia: VAT 2%, thuế TTĐB bia và nước giải khát, luật TMĐT, NĐ 24 vàng, lệ phí trước bạ, lương",
-   "since": "2026-12-19T07:43:03+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Đề xuất siết quản lý rượu dân tự nấu, bảo đảm thu thuế tiêu thụ đặc biệt - Người Quan Sát — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVUZSZXF2aW04Y2hZVEpjZnR4enhDREVCYnBJNjJ2SjhqY2toaDVDdGRvZEtEZUhQMGtONzJmZHdqMkNfQWhJTVpFb0lNX2M4N2hLaUNEYWE0dnZYcHJKRGZEOWxuRVNqN0FBMzctZDJIYVdzeGhGNGstZVBPbzN5Z0M5dm5CMVVQajZBem1hd21HQjRXa3UtMDVDRlBrYVRSSzBFRmhRZWo3NE0?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Áp thuế tiêu thụ đặc biệt cần tính toán kĩ lưỡng - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMiogFBVV95cUxPbTQ3MVZkWEJ4RWFRY29lM3NXUjNFVzRfa0xKWkdkWVFoT0xRUFBkOE1RbnZwN1RyblZSSmRrLThfTXV0LW50UHYxMHo5SlhZcGtSVy1Eb0dCU043M3JHbUI5ZFpobk9CQmVpbzhITktwa0pFMVNhY2xGT3ljbkZlYjY0R3g0MjdoN1VEeXVDUkJlbm1uQmUyNUNpSHAyQ2UyOHc?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "VAMA Việt Nam: Từ thị trường 14.000 xe đến hành trình chuyển dịch xanh - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDg0VUNqRVdkVnBSY3k2Vi01X2xnbkN5WEZoMWxtOHlGN0lPb3YxSzNieGItajdVV1ZrOUxzN01ZWFhiMjhFblFDQjRIYmxDVi1pa19xV240S3V0Wm14el9wU0hhVXZ2ZWJGTnRybHJlWXNuU00xYlAtZTdPS1BJMGNJdDVibTVtWVYtckdLUzZwVDd5T0FJaHBZclpsQ0dxUTNZdkc1bUt2VDdpY1ZWVXVpejhWZWZFT3NzRmZCbGdvMnc?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Kích cầu nội địa, tăng tổng mức bán lẻ hàng hóa - Vietnam.vn — https://news.google.com/rss/articles/CBMieEFVX3lxTFBRajVPalE1dGFtZkRZQm4zd1g5dGxZZ015VkhPUV9ib0hBQU44UGF0M3hWbmdEZHFSTkRQZVN2Y2pBMWQ2R1M5VmYwZEcxSGNLVzhSa1dXei1Qd1I4Wi1wZnJIbE5sYkVnU2NsUGJqOGstdFUydy1YcQ?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T15:50:40+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tăng gần 20% - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMirgFBVV95cUxQc3dlNmRYWVlrSzlYZ1RLTzRlcjE4eTZqNEdIem5QaW04VzV3UUR4ZEhqSFdJbGlaejBpQ2M3NEJqVzdUMVY1aUZrNlBKTUFxc0l2N0pKY05rUWF1VEs5NGhjMFRQRUVjWkhGY3BqS21XcjBTazRqajB3RXdtX1RmaFNRV0xpdmdtNHlxU0dIWHFkSnVSb3FhTFZodkctdWhkc0poSDh6bXdnN01ST3c?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T15:50:40+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng của Hải Phòng tăng 16,37% - Báo Hải Phòng — https://news.google.com/rss/articles/CBMitgFBVV95cUxQOTY0eG9Dc0VGY3N6cGp6NkxZdlVWNjlTeTVkNldBNldYM2M0dnh1S1RnZjVSOU9fWnYzajBzUklsdnJnQTdETUlGeVBHT18tcS1HUFZybm1OM2RVbURSeGU3V0hEVDExMFVsVks4Q29MVTRBLWFFTGRtYWdialItQjdfNEUyLTVhTUw5TUZsVUJqR0NiTHZRVW8yWF9oeFZwU09XTENfc21KRS1jTHJzVVd0Rzd6UQ?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-20T07:43:09+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ 10 tháng tăng 13,5% - Tạp chí Thương trường — https://news.google.com/rss/articles/CBMirAFBVV95cUxOVm9uS1ZPNjNFT0J5dWVvZmItSm9FU0VRTlNQaDFXc0ZiQzVmUUdzT01IR3k1T2xwTkNIQU5NbHBZbEx4QnVCVjBmYmtpbnlLN1BJd0tqSWRydDN2ZElxVWkxcDI4eUhzNEh1amVvMGRBVjFNOTJSbWZTaTZ1QVgxMGxjSFprSXljVGtMdGF4bm50M2VaXzVrMXpFYTI4cEk0S2pQX3BJZWtuUlpi?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tăng 22,2% so với cùng kỳ - Báo Thanh Hóa — https://news.google.com/rss/articles/CBMipwFBVV95cUxPX05nelM1RDNfQ29LeVZGQjBWT0EtTy1iRWY3SDI2bkd4dWJTeXBiRnJFaUNHdTM3NTY4dU9UMzVYTFNYbHRibFpiMTktT185dEdTU2tfaHBNcVN0TElla19xMjl6UlFGYjVHTWxhM0M4ei1FQUZzZVJpZlNiUG5zcEdydWFwMEpXRXNhV3hsR1Q2NFRPRGxuejNHd0daTUpNZklwUmtoaw?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Nếu thuế tiêu thụ đặc biệt về 0%, giá xăng có thể giảm bao nhiêu? - Báo Tiền Phong — https://news.google.com/rss/articles/CBMioAFBVV95cUxOc0dmM0JYR25XOG52Vm1TSUFwYWdZVlpybDVVUzlXdlBUY0tDNVdCd2NQd1UzOGVPLUZFZ2p2eVRQSmRiMFRpdmExM3ZDOHpCdDFETUpMVVU5QXNnaVVXUFBQYkUyNTlidmJhVUJGbTNvT3dEcHVydk5Lek9IVDY5aVd1YmdiQ1ViM2NaUlFlaWZTdVhLb1RnXzJrTFl4SjJT?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tăng 22,2% so với cùng kỳ - Báo Thanh Hóa — https://news.google.com/rss/articles/CBMirwFBVV95cUxQLTRiX1RxUXh0UWRVVl8xcFdvSzNjVHFTWktsN1VpT3g1OXdaV2ZodWRsdjI3NGUtU2JaN0E3ZTNCZmdfU3B1Z0Z6eDNTdzZfM1ZLd1l5MEtaeXVTTV9rTFhTTXk1bWJIZmlRc1pnWW5EaTVSVzhZdW5waFd3dmdQRGVfTG5IY19iVHJlUlRGMW9CNkFReWtleWl4Z2VOVEZmY1NCQzFEcmgzTmJseXBV?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Từ 1/11/2026, thuế suất thuế tiêu thụ đặc biệt đối với xăng là 0% - Tạp chí Việt Mỹ — https://news.google.com/rss/articles/CBMinwFBVV95cUxQanpMZjBoSHRUM25YTjRpcGIxM0FZRlY2WFBtUS1vRWtPbG8tYnVBUEdqd1I4UHkwWDFGMnBPVUlZSjhGaGNUcG5xN0pGX3lZeTNVMXcyYUlxVjR0RVg1RlN4N1pkRUtKSU9HMmIyMnZYc0VuSnJ6QjdUZjZzYnJoNFFZLU55MVJHUVd1WDM1YXVWRExUTUx2VUZWRjVrRjg?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Các hãng đua mở rộng mạng lưới tại Việt Nam: 2 hãng top VAMA đều có từ 80 điểm dịch vụ trở lên, có hãng tăng 13 cơ sở trong năm - CafeF — https://news.google.com/rss/articles/CBMi-AFBVV95cUxQSWMyOUxJNDk0bkxEbDBKeEdvdUNkTDU1STkzSzIwN2FxTDR6SDZmNDFWMW9ETTM5Zkw1NVBabXRKQWthUGZ6cHpCLTRqYTNNS1dwajVVcGZQWngycTN4UTQ3dHhycGk1NXNhTkNpeDBLaTA0cGh5UE52Z1MyRmgxOVhfaXN0YUhoVVdmSWJXd2lvVGxnZlpBN3RNSnhaMW9VWTZaS1k0c01xTDZLU2wwcDdwSVByVnc5NjRLcWtEUk0tVGtEQnhjX255SWlnUWJ6OWE3OGZ2NHlXNHlwckNHVEVlSGt0c0xIYm5yQmZmcS1xa1pYVFN4SQ?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Thuế tiêu thụ đặc biệt về 0%, giá xăng đồng loạt giảm tới 1.804 đồng mỗi lít - Báo Bắc Ninh — https://news.google.com/rss/articles/CBMiwANBVV95cUxPd2lnV3I0a3hZOTF3T3N4YW5Cd2hDQTUzOE9fLVNjaG9VZjh1aHBzR1Rwd2dPTmw4LW9VMnZ1R21YNkRVQ3BkeW9QYUprQm1uUzZjcTFTOGowVG9VWmttc0xpTUw0eFRBUHQxRUhIQ3VTclVnZ2V2akJWdUlGanZvN0VOdHQ4d1VDUjZ6bHFES0ZRNVZjc04xb1J3VUE4TXhYaF9nWUJ0Y3YtQ3kyaG1VVkljNXdwX0k2eEdQWGRWem80ZG5IWXliNUVBMlBxSms3SWlBV29xUjNUYVJ1OVl6VVhHRC1YajhzR2xRdUtJc2dfVnBoLTNaRlFzbkpOOHBLX2FuTFZCdE8xT2ZqQ2M2RllHT05UMzdjWWI0X1FSQ0VNOWt2d2hlQ09LRG9Kai1SUW02dk5lUkNYVmpLV2xrb2puNVRDUjR2WFpJQk1LMnpKMHlYd2dUMVJYR24tZjRxcFRxc2hoMW1wVjZ2Q2N2V0NXeEtGU2lmajl3UWNnMUs3SThPbVhCdVd1YmYzWWdaMEJ6eVZQVDZsRE8xNWpuWC1PUTVzQ3F0ZmdxRkF2QlpyaUNLeWhFbmNTaUM1TGpM?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "DOANH NGHIỆP KINH DOANH XĂNG DẦU CẦN LƯU Ý CHÍNH SÁCH THUẾ TIÊU THỤ ĐẶC BIỆT ĐỐI VỚI XĂNG - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMixgFBVV95cUxPeGZSYW1zYUpBOHFXSFhHMXZJd3BZYWhpOWNTRmIxQ092LWw0U2ZlQXFXWjFjZjl5Y3JhYzdWNDE5Y0pBVEl3RU9WektOZmhpck9mdEE2SU14THBiUkU4TGc0Ri1JWWpJM21oVldLQTEzOWxhY18ybjJrQUdvRE1qUFdhdmZZMzhtT2pBU001dnh4RUU5ZUpYYnNGSlFISDhkYUpXTHAyZmNvTmpSUGRHTjRxeG5xZzN6dmNrTlZ5bkxDbWxWemc?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Land Rover đề xuất Thái Lan đổi cách tính thuế tiêu thụ đặc biệt - Znews — https://news.google.com/rss/articles/CBMiqgFBVV95cUxNM2MxMkJwSm1pSnBnT3ppM3FqUm9qX1dZdzVsazdoSU1JWThPUmpwNWdMSmlRWVc2TTBtY0VCVzBYSFo0SDYxU1h5enhad2M2RW43c3o3ZmxieDFMWkxJNkc1eWxRclgxTXFmc3VrUkRuanJ5VVI3UnhPZjBiajRRVlNDREpIcWRTaW83TmtzOGlNNDlmQXNscDdTSk42dEppVnF4d2hWR3pWZw?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "auto.market",
-   "tier": "C",
-   "title": "Ô tô - Xe máy: Sức mua toàn thị trường, VAMA/VAMM/VinFast, giá vàng, TMĐT, mạng lưới cửa hàng, số tháng MWG/FRT/PNJ",
-   "since": "2026-12-19T07:43:03+07:00",
-   "reasons": [
-    "lịch 19/12 07:00",
-    "lịch 20/12 07:00"
-   ],
-   "signals": [
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Đề xuất siết quản lý rượu dân tự nấu, bảo đảm thu thuế tiêu thụ đặc biệt - Người Quan Sát — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVUZSZXF2aW04Y2hZVEpjZnR4enhDREVCYnBJNjJ2SjhqY2toaDVDdGRvZEtEZUhQMGtONzJmZHdqMkNfQWhJTVpFb0lNX2M4N2hLaUNEYWE0dnZYcHJKRGZEOWxuRVNqN0FBMzctZDJIYVdzeGhGNGstZVBPbzN5Z0M5dm5CMVVQajZBem1hd21HQjRXa3UtMDVDRlBrYVRSSzBFRmhRZWo3NE0?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Áp thuế tiêu thụ đặc biệt cần tính toán kĩ lưỡng - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMiogFBVV95cUxPbTQ3MVZkWEJ4RWFRY29lM3NXUjNFVzRfa0xKWkdkWVFoT0xRUFBkOE1RbnZwN1RyblZSSmRrLThfTXV0LW50UHYxMHo5SlhZcGtSVy1Eb0dCU043M3JHbUI5ZFpobk9CQmVpbzhITktwa0pFMVNhY2xGT3ljbkZlYjY0R3g0MjdoN1VEeXVDUkJlbm1uQmUyNUNpSHAyQ2UyOHc?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "VAMA Việt Nam: Từ thị trường 14.000 xe đến hành trình chuyển dịch xanh - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDg0VUNqRVdkVnBSY3k2Vi01X2xnbkN5WEZoMWxtOHlGN0lPb3YxSzNieGItajdVV1ZrOUxzN01ZWFhiMjhFblFDQjRIYmxDVi1pa19xV240S3V0Wm14el9wU0hhVXZ2ZWJGTnRybHJlWXNuU00xYlAtZTdPS1BJMGNJdDVibTVtWVYtckdLUzZwVDd5T0FJaHBZclpsQ0dxUTNZdkc1bUt2VDdpY1ZWVXVpejhWZWZFT3NzRmZCbGdvMnc?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Kích cầu nội địa, tăng tổng mức bán lẻ hàng hóa - Vietnam.vn — https://news.google.com/rss/articles/CBMieEFVX3lxTFBRajVPalE1dGFtZkRZQm4zd1g5dGxZZ015VkhPUV9ib0hBQU44UGF0M3hWbmdEZHFSTkRQZVN2Y2pBMWQ2R1M5VmYwZEcxSGNLVzhSa1dXei1Qd1I4Wi1wZnJIbE5sYkVnU2NsUGJqOGstdFUydy1YcQ?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T15:50:40+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tăng gần 20% - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMirgFBVV95cUxQc3dlNmRYWVlrSzlYZ1RLTzRlcjE4eTZqNEdIem5QaW04VzV3UUR4ZEhqSFdJbGlaejBpQ2M3NEJqVzdUMVY1aUZrNlBKTUFxc0l2N0pKY05rUWF1VEs5NGhjMFRQRUVjWkhGY3BqS21XcjBTazRqajB3RXdtX1RmaFNRV0xpdmdtNHlxU0dIWHFkSnVSb3FhTFZodkctdWhkc0poSDh6bXdnN01ST3c?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T15:50:40+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng của Hải Phòng tăng 16,37% - Báo Hải Phòng — https://news.google.com/rss/articles/CBMitgFBVV95cUxQOTY0eG9Dc0VGY3N6cGp6NkxZdlVWNjlTeTVkNldBNldYM2M0dnh1S1RnZjVSOU9fWnYzajBzUklsdnJnQTdETUlGeVBHT18tcS1HUFZybm1OM2RVbURSeGU3V0hEVDExMFVsVks4Q29MVTRBLWFFTGRtYWdialItQjdfNEUyLTVhTUw5TUZsVUJqR0NiTHZRVW8yWF9oeFZwU09XTENfc21KRS1jTHJzVVd0Rzd6UQ?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-20T07:43:09+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ 10 tháng tăng 13,5% - Tạp chí Thương trường — https://news.google.com/rss/articles/CBMirAFBVV95cUxOVm9uS1ZPNjNFT0J5dWVvZmItSm9FU0VRTlNQaDFXc0ZiQzVmUUdzT01IR3k1T2xwTkNIQU5NbHBZbEx4QnVCVjBmYmtpbnlLN1BJd0tqSWRydDN2ZElxVWkxcDI4eUhzNEh1amVvMGRBVjFNOTJSbWZTaTZ1QVgxMGxjSFprSXljVGtMdGF4bm50M2VaXzVrMXpFYTI4cEk0S2pQX3BJZWtuUlpi?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tăng 22,2% so với cùng kỳ - Báo Thanh Hóa — https://news.google.com/rss/articles/CBMipwFBVV95cUxPX05nelM1RDNfQ29LeVZGQjBWT0EtTy1iRWY3SDI2bkd4dWJTeXBiRnJFaUNHdTM3NTY4dU9UMzVYTFNYbHRibFpiMTktT185dEdTU2tfaHBNcVN0TElla19xMjl6UlFGYjVHTWxhM0M4ei1FQUZzZVJpZlNiUG5zcEdydWFwMEpXRXNhV3hsR1Q2NFRPRGxuejNHd0daTUpNZklwUmtoaw?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Nếu thuế tiêu thụ đặc biệt về 0%, giá xăng có thể giảm bao nhiêu? - Báo Tiền Phong — https://news.google.com/rss/articles/CBMioAFBVV95cUxOc0dmM0JYR25XOG52Vm1TSUFwYWdZVlpybDVVUzlXdlBUY0tDNVdCd2NQd1UzOGVPLUZFZ2p2eVRQSmRiMFRpdmExM3ZDOHpCdDFETUpMVVU5QXNnaVVXUFBQYkUyNTlidmJhVUJGbTNvT3dEcHVydk5Lek9IVDY5aVd1YmdiQ1ViM2NaUlFlaWZTdVhLb1RnXzJrTFl4SjJT?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tăng 22,2% so với cùng kỳ - Báo Thanh Hóa — https://news.google.com/rss/articles/CBMirwFBVV95cUxQLTRiX1RxUXh0UWRVVl8xcFdvSzNjVHFTWktsN1VpT3g1OXdaV2ZodWRsdjI3NGUtU2JaN0E3ZTNCZmdfU3B1Z0Z6eDNTdzZfM1ZLd1l5MEtaeXVTTV9rTFhTTXk1bWJIZmlRc1pnWW5EaTVSVzhZdW5waFd3dmdQRGVfTG5IY19iVHJlUlRGMW9CNkFReWtleWl4Z2VOVEZmY1NCQzFEcmgzTmJseXBV?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Từ 1/11/2026, thuế suất thuế tiêu thụ đặc biệt đối với xăng là 0% - Tạp chí Việt Mỹ — https://news.google.com/rss/articles/CBMinwFBVV95cUxQanpMZjBoSHRUM25YTjRpcGIxM0FZRlY2WFBtUS1vRWtPbG8tYnVBUEdqd1I4UHkwWDFGMnBPVUlZSjhGaGNUcG5xN0pGX3lZeTNVMXcyYUlxVjR0RVg1RlN4N1pkRUtKSU9HMmIyMnZYc0VuSnJ6QjdUZjZzYnJoNFFZLU55MVJHUVd1WDM1YXVWRExUTUx2VUZWRjVrRjg?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Các hãng đua mở rộng mạng lưới tại Việt Nam: 2 hãng top VAMA đều có từ 80 điểm dịch vụ trở lên, có hãng tăng 13 cơ sở trong năm - CafeF — https://news.google.com/rss/articles/CBMi-AFBVV95cUxQSWMyOUxJNDk0bkxEbDBKeEdvdUNkTDU1STkzSzIwN2FxTDR6SDZmNDFWMW9ETTM5Zkw1NVBabXRKQWthUGZ6cHpCLTRqYTNNS1dwajVVcGZQWngycTN4UTQ3dHhycGk1NXNhTkNpeDBLaTA0cGh5UE52Z1MyRmgxOVhfaXN0YUhoVVdmSWJXd2lvVGxnZlpBN3RNSnhaMW9VWTZaS1k0c01xTDZLU2wwcDdwSVByVnc5NjRLcWtEUk0tVGtEQnhjX255SWlnUWJ6OWE3OGZ2NHlXNHlwckNHVEVlSGt0c0xIYm5yQmZmcS1xa1pYVFN4SQ?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Thuế tiêu thụ đặc biệt về 0%, giá xăng đồng loạt giảm tới 1.804 đồng mỗi lít - Báo Bắc Ninh — https://news.google.com/rss/articles/CBMiwANBVV95cUxPd2lnV3I0a3hZOTF3T3N4YW5Cd2hDQTUzOE9fLVNjaG9VZjh1aHBzR1Rwd2dPTmw4LW9VMnZ1R21YNkRVQ3BkeW9QYUprQm1uUzZjcTFTOGowVG9VWmttc0xpTUw0eFRBUHQxRUhIQ3VTclVnZ2V2akJWdUlGanZvN0VOdHQ4d1VDUjZ6bHFES0ZRNVZjc04xb1J3VUE4TXhYaF9nWUJ0Y3YtQ3kyaG1VVkljNXdwX0k2eEdQWGRWem80ZG5IWXliNUVBMlBxSms3SWlBV29xUjNUYVJ1OVl6VVhHRC1YajhzR2xRdUtJc2dfVnBoLTNaRlFzbkpOOHBLX2FuTFZCdE8xT2ZqQ2M2RllHT05UMzdjWWI0X1FSQ0VNOWt2d2hlQ09LRG9Kai1SUW02dk5lUkNYVmpLV2xrb2puNVRDUjR2WFpJQk1LMnpKMHlYd2dUMVJYR24tZjRxcFRxc2hoMW1wVjZ2Q2N2V0NXeEtGU2lmajl3UWNnMUs3SThPbVhCdVd1YmYzWWdaMEJ6eVZQVDZsRE8xNWpuWC1PUTVzQ3F0ZmdxRkF2QlpyaUNLeWhFbmNTaUM1TGpM?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "DOANH NGHIỆP KINH DOANH XĂNG DẦU CẦN LƯU Ý CHÍNH SÁCH THUẾ TIÊU THỤ ĐẶC BIỆT ĐỐI VỚI XĂNG - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMixgFBVV95cUxPeGZSYW1zYUpBOHFXSFhHMXZJd3BZYWhpOWNTRmIxQ092LWw0U2ZlQXFXWjFjZjl5Y3JhYzdWNDE5Y0pBVEl3RU9WektOZmhpck9mdEE2SU14THBiUkU4TGc0Ri1JWWpJM21oVldLQTEzOWxhY18ybjJrQUdvRE1qUFdhdmZZMzhtT2pBU001dnh4RUU5ZUpYYnNGSlFISDhkYUpXTHAyZmNvTmpSUGRHTjRxeG5xZzN6dmNrTlZ5bkxDbWxWemc?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Land Rover đề xuất Thái Lan đổi cách tính thuế tiêu thụ đặc biệt - Znews — https://news.google.com/rss/articles/CBMiqgFBVV95cUxNM2MxMkJwSm1pSnBnT3ppM3FqUm9qX1dZdzVsazdoSU1JWThPUmpwNWdMSmlRWVc2TTBtY0VCVzBYSFo0SDYxU1h5enhad2M2RW43c3o3ZmxieDFMWkxJNkc1eWxRclgxTXFmc3VrUkRuanJ5VVI3UnhPZjBiajRRVlNDREpIcWRTaW83TmtzOGlNNDlmQXNscDdTSk42dEppVnF4d2hWR3pWZw?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "auto.sales",
-   "tier": "C",
-   "title": "Ô tô: doanh số VAMA, Hyundai Thành Công, VinFast theo tháng; theo hãng, mẫu xe; nhập khẩu theo nước; truyền dẫn doanh nghiệp",
-   "since": "2026-12-19T07:43:03+07:00",
-   "reasons": [
-    "lịch 19/12 07:00",
-    "lịch 20/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "auto.policy",
-   "tier": "C",
-   "title": "Ô tô - Xe máy: VAT 2%, thuế TTĐB bia và nước giải khát, luật TMĐT, NĐ 24 vàng, lệ phí trước bạ, lương",
-   "since": "2026-12-19T07:43:03+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Đề xuất siết quản lý rượu dân tự nấu, bảo đảm thu thuế tiêu thụ đặc biệt - Người Quan Sát — https://news.google.com/rss/articles/CBMiqwFBVV95cUxOVUZSZXF2aW04Y2hZVEpjZnR4enhDREVCYnBJNjJ2SjhqY2toaDVDdGRvZEtEZUhQMGtONzJmZHdqMkNfQWhJTVpFb0lNX2M4N2hLaUNEYWE0dnZYcHJKRGZEOWxuRVNqN0FBMzctZDJIYVdzeGhGNGstZVBPbzN5Z0M5dm5CMVVQajZBem1hd21HQjRXa3UtMDVDRlBrYVRSSzBFRmhRZWo3NE0?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Áp thuế tiêu thụ đặc biệt cần tính toán kĩ lưỡng - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMiogFBVV95cUxPbTQ3MVZkWEJ4RWFRY29lM3NXUjNFVzRfa0xKWkdkWVFoT0xRUFBkOE1RbnZwN1RyblZSSmRrLThfTXV0LW50UHYxMHo5SlhZcGtSVy1Eb0dCU043M3JHbUI5ZFpobk9CQmVpbzhITktwa0pFMVNhY2xGT3ljbkZlYjY0R3g0MjdoN1VEeXVDUkJlbm1uQmUyNUNpSHAyQ2UyOHc?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "VAMA Việt Nam: Từ thị trường 14.000 xe đến hành trình chuyển dịch xanh - Tạp chí Kinh tế - Tài chính Online — https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRDg0VUNqRVdkVnBSY3k2Vi01X2xnbkN5WEZoMWxtOHlGN0lPb3YxSzNieGItajdVV1ZrOUxzN01ZWFhiMjhFblFDQjRIYmxDVi1pa19xV240S3V0Wm14el9wU0hhVXZ2ZWJGTnRybHJlWXNuU00xYlAtZTdPS1BJMGNJdDVibTVtWVYtckdLUzZwVDd5T0FJaHBZclpsQ0dxUTNZdkc1bUt2VDdpY1ZWVXVpejhWZWZFT3NzRmZCbGdvMnc?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T07:43:03+07:00",
-     "what": "Kích cầu nội địa, tăng tổng mức bán lẻ hàng hóa - Vietnam.vn — https://news.google.com/rss/articles/CBMieEFVX3lxTFBRajVPalE1dGFtZkRZQm4zd1g5dGxZZ015VkhPUV9ib0hBQU44UGF0M3hWbmdEZHFSTkRQZVN2Y2pBMWQ2R1M5VmYwZEcxSGNLVzhSa1dXei1Qd1I4Wi1wZnJIbE5sYkVnU2NsUGJqOGstdFUydy1YcQ?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T15:50:40+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tăng gần 20% - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMirgFBVV95cUxQc3dlNmRYWVlrSzlYZ1RLTzRlcjE4eTZqNEdIem5QaW04VzV3UUR4ZEhqSFdJbGlaejBpQ2M3NEJqVzdUMVY1aUZrNlBKTUFxc0l2N0pKY05rUWF1VEs5NGhjMFRQRUVjWkhGY3BqS21XcjBTazRqajB3RXdtX1RmaFNRV0xpdmdtNHlxU0dIWHFkSnVSb3FhTFZodkctdWhkc0poSDh6bXdnN01ST3c?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-19T15:50:40+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng của Hải Phòng tăng 16,37% - Báo Hải Phòng — https://news.google.com/rss/articles/CBMitgFBVV95cUxQOTY0eG9Dc0VGY3N6cGp6NkxZdlVWNjlTeTVkNldBNldYM2M0dnh1S1RnZjVSOU9fWnYzajBzUklsdnJnQTdETUlGeVBHT18tcS1HUFZybm1OM2RVbURSeGU3V0hEVDExMFVsVks4Q29MVTRBLWFFTGRtYWdialItQjdfNEUyLTVhTUw5TUZsVUJqR0NiTHZRVW8yWF9oeFZwU09XTENfc21KRS1jTHJzVVd0Rzd6UQ?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-20T07:43:09+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ 10 tháng tăng 13,5% - Tạp chí Thương trường — https://news.google.com/rss/articles/CBMirAFBVV95cUxOVm9uS1ZPNjNFT0J5dWVvZmItSm9FU0VRTlNQaDFXc0ZiQzVmUUdzT01IR3k1T2xwTkNIQU5NbHBZbEx4QnVCVjBmYmtpbnlLN1BJd0tqSWRydDN2ZElxVWkxcDI4eUhzNEh1amVvMGRBVjFNOTJSbWZTaTZ1QVgxMGxjSFprSXljVGtMdGF4bm50M2VaXzVrMXpFYTI4cEk0S2pQX3BJZWtuUlpi?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tăng 22,2% so với cùng kỳ - Báo Thanh Hóa — https://news.google.com/rss/articles/CBMipwFBVV95cUxPX05nelM1RDNfQ29LeVZGQjBWT0EtTy1iRWY3SDI2bkd4dWJTeXBiRnJFaUNHdTM3NTY4dU9UMzVYTFNYbHRibFpiMTktT185dEdTU2tfaHBNcVN0TElla19xMjl6UlFGYjVHTWxhM0M4ei1FQUZzZVJpZlNiUG5zcEdydWFwMEpXRXNhV3hsR1Q2NFRPRGxuejNHd0daTUpNZklwUmtoaw?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-20T15:51:24+07:00",
-     "what": "Nếu thuế tiêu thụ đặc biệt về 0%, giá xăng có thể giảm bao nhiêu? - Báo Tiền Phong — https://news.google.com/rss/articles/CBMioAFBVV95cUxOc0dmM0JYR25XOG52Vm1TSUFwYWdZVlpybDVVUzlXdlBUY0tDNVdCd2NQd1UzOGVPLUZFZ2p2eVRQSmRiMFRpdmExM3ZDOHpCdDFETUpMVVU5QXNnaVVXUFBQYkUyNTlidmJhVUJGbTNvT3dEcHVydk5Lek9IVDY5aVd1YmdiQ1ViM2NaUlFlaWZTdVhLb1RnXzJrTFl4SjJT?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tăng 22,2% so với cùng kỳ - Báo Thanh Hóa — https://news.google.com/rss/articles/CBMirwFBVV95cUxQLTRiX1RxUXh0UWRVVl8xcFdvSzNjVHFTWktsN1VpT3g1OXdaV2ZodWRsdjI3NGUtU2JaN0E3ZTNCZmdfU3B1Z0Z6eDNTdzZfM1ZLd1l5MEtaeXVTTV9rTFhTTXk1bWJIZmlRc1pnWW5EaTVSVzhZdW5waFd3dmdQRGVfTG5IY19iVHJlUlRGMW9CNkFReWtleWl4Z2VOVEZmY1NCQzFEcmgzTmJseXBV?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-21T07:44:10+07:00",
-     "what": "Từ 1/11/2026, thuế suất thuế tiêu thụ đặc biệt đối với xăng là 0% - Tạp chí Việt Mỹ — https://news.google.com/rss/articles/CBMinwFBVV95cUxQanpMZjBoSHRUM25YTjRpcGIxM0FZRlY2WFBtUS1vRWtPbG8tYnVBUEdqd1I4UHkwWDFGMnBPVUlZSjhGaGNUcG5xN0pGX3lZeTNVMXcyYUlxVjR0RVg1RlN4N1pkRUtKSU9HMmIyMnZYc0VuSnJ6QjdUZjZzYnJoNFFZLU55MVJHUVd1WDM1YXVWRExUTUx2VUZWRjVrRjg?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Các hãng đua mở rộng mạng lưới tại Việt Nam: 2 hãng top VAMA đều có từ 80 điểm dịch vụ trở lên, có hãng tăng 13 cơ sở trong năm - CafeF — https://news.google.com/rss/articles/CBMi-AFBVV95cUxQSWMyOUxJNDk0bkxEbDBKeEdvdUNkTDU1STkzSzIwN2FxTDR6SDZmNDFWMW9ETTM5Zkw1NVBabXRKQWthUGZ6cHpCLTRqYTNNS1dwajVVcGZQWngycTN4UTQ3dHhycGk1NXNhTkNpeDBLaTA0cGh5UE52Z1MyRmgxOVhfaXN0YUhoVVdmSWJXd2lvVGxnZlpBN3RNSnhaMW9VWTZaS1k0c01xTDZLU2wwcDdwSVByVnc5NjRLcWtEUk0tVGtEQnhjX255SWlnUWJ6OWE3OGZ2NHlXNHlwckNHVEVlSGt0c0xIYm5yQmZmcS1xa1pYVFN4SQ?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "Thuế tiêu thụ đặc biệt về 0%, giá xăng đồng loạt giảm tới 1.804 đồng mỗi lít - Báo Bắc Ninh — https://news.google.com/rss/articles/CBMiwANBVV95cUxPd2lnV3I0a3hZOTF3T3N4YW5Cd2hDQTUzOE9fLVNjaG9VZjh1aHBzR1Rwd2dPTmw4LW9VMnZ1R21YNkRVQ3BkeW9QYUprQm1uUzZjcTFTOGowVG9VWmttc0xpTUw0eFRBUHQxRUhIQ3VTclVnZ2V2akJWdUlGanZvN0VOdHQ4d1VDUjZ6bHFES0ZRNVZjc04xb1J3VUE4TXhYaF9nWUJ0Y3YtQ3kyaG1VVkljNXdwX0k2eEdQWGRWem80ZG5IWXliNUVBMlBxSms3SWlBV29xUjNUYVJ1OVl6VVhHRC1YajhzR2xRdUtJc2dfVnBoLTNaRlFzbkpOOHBLX2FuTFZCdE8xT2ZqQ2M2RllHT05UMzdjWWI0X1FSQ0VNOWt2d2hlQ09LRG9Kai1SUW02dk5lUkNYVmpLV2xrb2puNVRDUjR2WFpJQk1LMnpKMHlYd2dUMVJYR24tZjRxcFRxc2hoMW1wVjZ2Q2N2V0NXeEtGU2lmajl3UWNnMUs3SThPbVhCdVd1YmYzWWdaMEJ6eVZQVDZsRE8xNWpuWC1PUTVzQ3F0ZmdxRkF2QlpyaUNLeWhFbmNTaUM1TGpM?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-22T07:43:25+07:00",
-     "what": "DOANH NGHIỆP KINH DOANH XĂNG DẦU CẦN LƯU Ý CHÍNH SÁCH THUẾ TIÊU THỤ ĐẶC BIỆT ĐỐI VỚI XĂNG - Cổng Thông tin điện tử Chính phủ — https://news.google.com/rss/articles/CBMixgFBVV95cUxPeGZSYW1zYUpBOHFXSFhHMXZJd3BZYWhpOWNTRmIxQ092LWw0U2ZlQXFXWjFjZjl5Y3JhYzdWNDE5Y0pBVEl3RU9WektOZmhpck9mdEE2SU14THBiUkU4TGc0Ri1JWWpJM21oVldLQTEzOWxhY18ybjJrQUdvRE1qUFdhdmZZMzhtT2pBU001dnh4RUU5ZUpYYnNGSlFISDhkYUpXTHAyZmNvTmpSUGRHTjRxeG5xZzN6dmNrTlZ5bkxDbWxWemc?oc=5"
-    },
-    {
-     "watcher": "news.retail",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Land Rover đề xuất Thái Lan đổi cách tính thuế tiêu thụ đặc biệt - Znews — https://news.google.com/rss/articles/CBMiqgFBVV95cUxNM2MxMkJwSm1pSnBnT3ppM3FqUm9qX1dZdzVsazdoSU1JWThPUmpwNWdMSmlRWVc2TTBtY0VCVzBYSFo0SDYxU1h5enhad2M2RW43c3o3ZmxieDFMWkxJNkc1eWxRclgxTXFmc3VrUkRuanJ5VVI3UnhPZjBiajRRVlNDREpIcWRTaW83TmtzOGlNNDlmQXNscDdTSk42dEppVnF4d2hWR3pWZw?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "steel.public.china",
-   "tier": "C",
-   "title": "Thép Trung Quốc: CISA 10 ngày (MacroDataHub) + hải quan TQ theo lượng (CI)",
-   "since": "2026-12-19T07:43:03+07:00",
-   "reasons": [
-    "lịch 18/12 13:00",
-    "lịch 19/12 13:00",
-    "lịch 20/12 13:00",
-    "lịch 21/12 13:00",
-    "lịch 22/12 13:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "steel.docs.hrc-monitor",
-   "tier": "C",
-   "title": "HRC Market Monitor: giá chào HPG/Formosa, HRC nhập khẩu CFR, bán HRC Hòa Phát, mốc AD20, nhập khẩu theo nước",
-   "since": "2026-12-19T15:50:40+07:00",
-   "reasons": [
-    "lịch 19/12 13:00",
-    "lịch 20/12 13:00",
-    "lịch 21/12 13:00",
-    "lịch 22/12 13:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "steel.wi.china",
-   "tier": "C",
-   "title": "Thép Trung Quốc: số NBS, hải quan, worldsteel, BĐS, Việt Nam nhập từ TQ (WiData, tháng)",
-   "since": "2026-12-19T15:50:40+07:00",
-   "reasons": [
-    "lịch 19/12 13:00",
-    "lịch 20/12 13:00",
-    "lịch 21/12 13:00",
-    "lịch 22/12 13:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "port.corridors",
    "tier": "C",
    "title": "Sơ đồ cụm cảng: bến, sở hữu, công suất, sản lượng, độ sâu, dự án, hậu phương theo 5 cụm",
@@ -7757,7 +7145,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-24T09:27:46+07:00",
+ "updatedAt": "2026-12-24T13:09:18+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -7895,7 +7283,7 @@
    }
   },
   {
-   "at": "2026-12-24T09:27:46+07:00",
+   "at": "2026-12-24T13:09:18+07:00",
    "B": {
     "items": 11,
     "firstReview": 0,
@@ -7903,9 +7291,9 @@
     "stuck": 0
    },
    "C,D": {
-    "items": 56,
+    "items": 46,
     "firstReview": 0,
-    "oldestDays": 5,
+    "oldestDays": 4,
     "stuck": 0
    }
   }

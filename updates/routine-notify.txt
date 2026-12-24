@@ -1,7 +1,5 @@
-Lượt B 24/12: xong 9/9 mục Wi (4 ngành), hàng chờ còn 67
-BĐS: TPDN phát hành/dư nợ/chậm trả đến 11/2026 (12/2026 tạm tính), FDI BĐS 11/2026, tín dụng 10/2026, định giá 4 phân ngành 23/12.
-Dệt may: XNK 11/2026, bán lẻ quần áo Mỹ 10/2026; bông/sợi/PSF/PTA/MEG đến 23/12.
-Nông nghiệp: heo hơi, gạo, ngô, cà phê, cao su đến 24/12; vĩ mô 11/2026. Vận tải biển: 11/2026, BDI/BDTI/BCTI/Brent đến 23-24/12, Fearnleys 18/12.
-Wi sửa số: nông nghiệp 13+29 số, vận tải biển 11 số, BĐS 16 số (nhỏ). Không có mục lỗi.
-Test: 11 lỗi do môi trường cloud thiếu scipy/xlrd/pvlib (không liên quan thay đổi); build_sector_public gọi VNDirect lỗi (cloud).
-Chưa kiểm giao diện bằng trình duyệt.
+Lượt C,D 24/12: xong 10/10 (không có trang đổi), hàng chờ C,D còn 46
+Cả 10 mục đóng --nochange: pharma.market/policy, dairy.policy, beer.policy, auto.market/sales/policy, steel.docs.hrc-monitor, steel.wi.china, steel.public.china.
+Tín hiệu chủ yếu là tin PR Long Châu và thuế TTĐB xăng (NQ 45/2026/NQ-CP, 0% từ 1/11/2026 đến 31/3/2027), không phải số mới cho các card.
+VAMA, GACC, Wi thép TQ đều vẫn tới tháng 11/2026. CISA (macrodatahub) trả 403 từ cloud.
+Chưa kiểm giao diện bằng trình duyệt (không sửa giao diện).

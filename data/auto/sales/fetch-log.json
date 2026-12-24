@@ -40,5 +40,26 @@
   "ok": true,
   "rows": 2883,
   "sec": 1.1
+ },
+ {
+  "at": "2026-12-24T06:04:17",
+  "source": "tc",
+  "ok": true,
+  "rows": 488,
+  "sec": 84.8
+ },
+ {
+  "at": "2026-12-24T06:07:44",
+  "source": "dlkt",
+  "ok": true,
+  "rows": 1732,
+  "sec": 207.4
+ },
+ {
+  "at": "2026-12-24T06:07:45",
+  "source": "github",
+  "ok": true,
+  "rows": 2883,
+  "sec": 0.5
  }
 ]
