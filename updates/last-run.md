@@ -1,6 +1,7 @@
-# Lịch cập nhật — 23/12/2026 14:03
+# Lịch cập nhật — 24/12/2026 09:27
 
-- Hàng chờ: B 20 mục (lần đầu 0, cũ nhất 2 ngày) · C,D 56 mục (lần đầu 0, cũ nhất 4 ngày)
+- Hàng chờ: B 11 mục (lần đầu 0, cũ nhất 3 ngày) · C,D 56 mục (lần đầu 0, cũ nhất 5 ngày)
+- → hàng chờ [B] bank.wi.daily: lịch 24/12 07:00
 - → hàng chờ [C] power.evn-reservoirs: lịch 21/12 07:00
 - → hàng chờ [C] power.hot-topics: lịch 21/12 07:00
 - → hàng chờ [C] realestate.hot-topics: lịch 21/12 07:00
@@ -17,23 +18,17 @@
 - → hàng chờ [C] steel.hot-topics: lịch 21/12 07:00
 - → hàng chờ [C] construction.hot-topics: lịch 21/12 07:00
 - → hàng chờ [C] retail.hot-topics: lịch 21/12 07:00
-- → hàng chờ [B] realestate.wi.daily: lịch 23/12 07:00
-- → hàng chờ [B] realestate.wi.weekly: lịch 21/12 07:00
-- → hàng chờ [B] textile.wi.daily: lịch 23/12 07:00
-- → hàng chờ [B] textile.wi.weekly: lịch 21/12 07:00
-- → hàng chờ [B] agri.wi.weekly: lịch 21/12 07:00
-- → hàng chờ [B] agri.wi.valuation: lịch 23/12 07:00
-- → hàng chờ [B] shipping.wi.daily: lịch 23/12 07:00
-- → hàng chờ [B] shipping.wi.weekly: lịch 21/12 07:00
-- → hàng chờ [B] shipping.wi.valuation: lịch 23/12 07:00
+- → hàng chờ [B] seafood.wi.monthly: lịch 24/12 07:00
+- → hàng chờ [B] port.wi.valuation: lịch 24/12 07:00
+- → hàng chờ [B] seafood.wi.valuation: lịch 24/12 07:00
 - → hàng chờ [B] construction.wi.weekly: lịch 21/12 07:00
 - → hàng chờ [B] materials.wi.steel_brand: lịch 21/12 07:00
-- → hàng chờ [B] construction.wi.valuation: lịch 23/12 07:00
+- → hàng chờ [B] construction.wi.valuation: lịch 24/12 07:00
 - → hàng chờ [B] insurance.wi.weekly: lịch 21/12 07:00
-- → hàng chờ [B] insurance.wi.valuation: lịch 23/12 07:00
+- → hàng chờ [B] insurance.wi.valuation: lịch 24/12 07:00
 - → hàng chờ [B] retail.wi.weekly: lịch 21/12 07:00
-- → hàng chờ [B] retail.wi.valuation: lịch 23/12 07:00
-- → hàng chờ [B] pharma.wi.valuation: lịch 23/12 07:00
+- → hàng chờ [B] retail.wi.valuation: lịch 24/12 07:00
+- → hàng chờ [B] pharma.wi.valuation: lịch 24/12 07:00
 - → hàng chờ [C] livestock.policy: lịch 21/12 07:00
 - → hàng chờ [C] livestock.hot-topics: lịch 21/12 07:00
 - → hàng chờ [C] construction.disbursement-race: lịch 21/12 07:00
@@ -69,4 +64,5 @@
 - → hàng chờ [C] steel.hot-news: lịch 21/12 08:30
 - → hàng chờ [C] pharma.hot-news: lịch 21/12 08:30
 - → hàng chờ [C] agri.hot-news: lịch 21/12 08:30
-- Hàng chờ Claude: 76 mục — pharma.market, pharma.policy, dairy.policy, beer.policy, auto.market, auto.sales, auto.policy, steel.public.china, steel.docs.hrc-monitor, steel.wi.china
+- → hàng chờ [B] steel.wi.daily: lịch 24/12 07:00
+- Hàng chờ Claude: 67 mục — pharma.market, pharma.policy, dairy.policy, beer.policy, auto.market, auto.sales, auto.policy, steel.public.china, steel.docs.hrc-monitor, steel.wi.china

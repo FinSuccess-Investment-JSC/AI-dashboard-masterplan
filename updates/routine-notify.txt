@@ -1,7 +1,7 @@
-Lượt B 23/12: xong 11/11 mục (4 ngành: thủy sản, cảng biển, thép, ngân hàng), hàng chờ Claude còn 76 (chủ yếu C/D)
-Thủy sản: XK T11/2026 1.117,7 tr USD; giá cá tra/tôm đến 18/12; Wi sửa 5+4+4 số
-Cảng biển: PortWatch T11/2026; BDI đến 22/12 = 3.277 (chuỗi 205629 Wi trả 404, giữ số cũ); Wi sửa 13+15 số
-Thép: giá quặng/than cốc/phế/mạ kẽm đến 22/12; XK thép T11/2026 823 tr USD; Wi sửa 2+23+29 số
-Ngân hàng: LS/liên NH/OMO/tỷ giá/TPCP/định giá đến 22-23/12; tín dụng T10/2026 +16,25% yoy; tin tức thay mới
-Test: 11 lỗi do thiếu xlrd/pvlib trong môi trường cloud, không liên quan dữ liệu
-Chưa kiểm giao diện bằng trình duyệt
+Lượt B 24/12: xong 9/9 mục Wi (4 ngành), hàng chờ còn 67
+BĐS: TPDN phát hành/dư nợ/chậm trả đến 11/2026 (12/2026 tạm tính), FDI BĐS 11/2026, tín dụng 10/2026, định giá 4 phân ngành 23/12.
+Dệt may: XNK 11/2026, bán lẻ quần áo Mỹ 10/2026; bông/sợi/PSF/PTA/MEG đến 23/12.
+Nông nghiệp: heo hơi, gạo, ngô, cà phê, cao su đến 24/12; vĩ mô 11/2026. Vận tải biển: 11/2026, BDI/BDTI/BCTI/Brent đến 23-24/12, Fearnleys 18/12.
+Wi sửa số: nông nghiệp 13+29 số, vận tải biển 11 số, BĐS 16 số (nhỏ). Không có mục lỗi.
+Test: 11 lỗi do môi trường cloud thiếu scipy/xlrd/pvlib (không liên quan thay đổi); build_sector_public gọi VNDirect lỗi (cloud).
+Chưa kiểm giao diện bằng trình duyệt.

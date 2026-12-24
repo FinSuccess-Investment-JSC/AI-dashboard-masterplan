@@ -235,15 +235,15 @@
    "quiet": 0
   },
   "realestate.wi.daily": {
-   "lastAttempt": "2026-12-18T11:41:37+07:00",
-   "lastSuccess": "2026-12-18T11:41:37+07:00",
-   "lastNote": "TPDN BĐS: dư nợ 11/2026 428.910 tỷ, chậm trả 33.844 tỷ; phát hành tới 12/2026 (tạm tính); lịch đáo hạn 2026/2027; FDI BĐS tới 2026-11; refi 4,5% tới 18/12. Giá xi măng vẫn 2026-10. sector_ratio bỏ qua (v3).",
+   "lastAttempt": "2026-12-24T09:27:35+07:00",
+   "lastSuccess": "2026-12-24T09:27:35+07:00",
+   "lastNote": "TPDN BĐS: phát hành/dư nợ/chậm trả tới 11/2026 (12/2026 tạm tính); FDI BĐS, tín dụng 10/2026; định giá 4 phân ngành 23/12. Wi sửa số vĩ mô/FDI nhỏ",
    "quiet": 0
   },
   "realestate.wi.weekly": {
-   "lastAttempt": "2026-12-15T09:11:50+07:00",
-   "lastSuccess": "2026-12-15T09:11:50+07:00",
-   "lastNote": "Wi BĐS: TPDN cashflow/phát hành tới T11/2026 (T12 dở dang), vĩ mô FDI tới 09/2026, CPI nhà ở 11/2026, tái cấp vốn 4,5% 15/12. Định giá 4 phân ngành vẫn rỗng: sector_id 157/159/160/161 không còn trong cây v3 (cần ánh xạ lại)",
+   "lastAttempt": "2026-12-24T09:27:35+07:00",
+   "lastSuccess": "2026-12-24T09:27:35+07:00",
+   "lastNote": "Lịch đáo hạn TPDN 2026-2027 cập nhật 24/12; thép CB300 Hòa Phát 15,12 nghìn đ/kg (24/12); xi măng tháng 10/2026",
    "quiet": 0
   },
   "realestate.market-quarterly": {
@@ -299,15 +299,15 @@
    "quiet": 1
   },
   "textile.wi.daily": {
-   "lastAttempt": "2026-12-18T11:41:37+07:00",
-   "lastSuccess": "2026-12-18T11:41:37+07:00",
-   "lastNote": "XNK/SLSX/IIP dệt may tới 2026-11 (21 sửa), bông/sợi/PTA/MEG tới 17-18/12, HS Mỹ tới 2026-10 (20 sửa). mkt_yearly vẫn 2025. sector_ratio bỏ qua (v3).",
+   "lastAttempt": "2026-12-24T09:27:35+07:00",
+   "lastSuccess": "2026-12-24T09:27:35+07:00",
+   "lastNote": "XNK dệt may 11/2026, bán lẻ quần áo Mỹ 10/2026, định giá 23/12",
    "quiet": 0
   },
   "textile.wi.weekly": {
-   "lastAttempt": "2026-12-15T09:12:13+07:00",
-   "lastSuccess": "2026-12-15T09:12:13+07:00",
-   "lastNote": "Wi dệt may: XK dệt may tới 11/2026, nhập khẩu HS Mỹ tới 10/2026, giá bông/sợi/PTA tới 14/12/2026. Định giá ngành (sector_id 204/207/252) vẫn rỗng do id không còn trong cây v3",
+   "lastAttempt": "2026-12-24T09:27:35+07:00",
+   "lastSuccess": "2026-12-24T09:27:35+07:00",
+   "lastNote": "Bông/sợi/PSF/PTA/MEG tới 23/12/2026; bông ICE 24/12",
    "quiet": 0
   },
   "textile.trade-tariff": {
@@ -381,9 +381,9 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 09/10/2026 (Wi mới + evidence.json); không cần rà lần đầu"
   },
   "agri.wi.weekly": {
-   "lastAttempt": "2026-12-15T09:17:15+07:00",
-   "lastSuccess": "2026-12-15T09:17:15+07:00",
-   "lastNote": "Wi: 4 ngành cập nhật (merge kho _archive, build_sector_public xong 15/12). Định giá ngành sector_id cũ rỗng ở nguồn Wi (dùng nguồn công khai)",
+   "lastAttempt": "2026-12-24T09:27:35+07:00",
+   "lastSuccess": "2026-12-24T09:27:35+07:00",
+   "lastNote": "Giá heo hơi, gạo, ngô, bột đậu nành, cà phê, cao su tới 24/12/2026; vĩ mô nông nghiệp 11/2026",
    "quiet": 0
   },
   "port.wi.monthly": {
@@ -439,9 +439,9 @@
    "quiet": 0
   },
   "agri.wi.valuation": {
-   "lastAttempt": "2026-12-18T15:14:18+07:00",
-   "lastSuccess": "2026-12-18T15:14:18+07:00",
-   "lastNote": "Audit 18/12 line 18 [partial]: Map 282/239/240/235/120/241 → 622/579/580/582/574/585; khối mới sector_ratio_v3 (pe, pb, market_cap_bn) đến phiên 2026-12-18; lịch sử v2 (đến 2026-10-09) trích từ git bf511f4fa vào _archive. | Trang chưa đọc sector_ratio_v3 (chờ analyst quyết cách hiển thị).",
+   "lastAttempt": "2026-12-24T09:27:35+07:00",
+   "lastSuccess": "2026-12-24T09:27:35+07:00",
+   "lastNote": "Định giá các phân ngành nông nghiệp 23/12/2026",
    "quiet": 0
   },
   "seafood.wi.valuation": {
@@ -451,21 +451,21 @@
    "quiet": 0
   },
   "shipping.wi.daily": {
-   "lastAttempt": "2026-12-18T11:41:35+07:00",
-   "lastSuccess": "2026-12-18T11:41:35+07:00",
-   "lastNote": "macro (11 sửa) + commodity: BDI 3173 (17/12), Brent 88,23 (18/12). sector_ratio 185/309 rỗng (v3) → giữ kho.",
+   "lastAttempt": "2026-12-24T09:27:35+07:00",
+   "lastSuccess": "2026-12-24T09:27:35+07:00",
+   "lastNote": "Vận tải biển 11/2026, BDI/BDTI/BCTI/Brent tới 23-24/12, định giá 23/12",
    "quiet": 0
   },
   "shipping.wi.weekly": {
-   "lastAttempt": "2026-12-16T09:24:56+07:00",
-   "lastSuccess": "2026-12-16T09:24:56+07:00",
-   "lastNote": "BDI/BDTI/BCTI đến 15/12/2026",
+   "lastAttempt": "2026-12-24T09:27:35+07:00",
+   "lastSuccess": "2026-12-24T09:27:35+07:00",
+   "lastNote": "Fearnleys cước/giá tàu tới 18/12/2026",
    "quiet": 0
   },
   "shipping.wi.valuation": {
-   "lastAttempt": "2026-12-18T15:14:18+07:00",
-   "lastSuccess": "2026-12-18T15:14:18+07:00",
-   "lastNote": "Audit 18/12 line 20 [partial]: Map 185/309 → 527/534; khối mới sector_ratio_v3 (pe, pb, market_cap_bn) đến phiên 2026-12-18; lịch sử v2 (đến 2026-10-09) trích từ git bf511f4fa vào _archive. | Trang chưa đọc sector_ratio_v3 (chờ analyst quyết cách hiển thị).",
+   "lastAttempt": "2026-12-24T09:27:36+07:00",
+   "lastSuccess": "2026-12-24T09:27:36+07:00",
+   "lastNote": "Định giá vận tải biển/cảng 23/12/2026",
    "quiet": 0
   },
   "shipping.outlook": {
@@ -7316,106 +7316,6 @@
    "signals": []
   },
   {
-   "id": "realestate.wi.daily",
-   "tier": "B",
-   "title": "Wi: TPDN BĐS (phát hành, dư nợ, chậm trả), vĩ mô (FDI, GDP, CPI nhà ở, tín dụng, lãi suất), định giá 4 phân ngành",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "realestate.wi.weekly",
-   "tier": "B",
-   "title": "Wi: lịch đáo hạn TPDN BĐS 2026–2027, giá thép, xi măng",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "textile.wi.daily",
-   "tier": "B",
-   "title": "Wi: xuất nhập khẩu dệt may theo tháng và thị trường, sản lượng, IIP, bán lẻ quần áo Mỹ, định giá hai phân ngành",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "textile.wi.weekly",
-   "tier": "B",
-   "title": "Wi: giá bông ICE, sợi và bông Trung Quốc, xơ PSF, PTA, MEG",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "agri.wi.weekly",
-   "tier": "B",
-   "title": "Wi: heo hơi, gạo nội địa, Robusta, TSR20, ngô, khô đậu CBOT",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "agri.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.wi.daily",
-   "tier": "B",
-   "title": "Wi: BDTI, BCTI, BDI; vận chuyển đường biển, chỉ số giá vận tải, XNK",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.wi.weekly",
-   "tier": "B",
-   "title": "Wi: Brent, dầu nhiên liệu Trung Quốc",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành vận tải đường thủy, cảng (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "construction.wi.weekly",
    "tier": "B",
    "title": "Wi: thép CB300 Hòa Phát, HRC, quặng, than cốc, than Newcastle, thép phế, nhựa đường; xi măng, đá (Sở XD)",
@@ -7857,7 +7757,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-23T14:03:36+07:00",
+ "updatedAt": "2026-12-24T09:27:46+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -7991,6 +7891,21 @@
     "items": 56,
     "firstReview": 0,
     "oldestDays": 4,
+    "stuck": 0
+   }
+  },
+  {
+   "at": "2026-12-24T09:27:46+07:00",
+   "B": {
+    "items": 11,
+    "firstReview": 0,
+    "oldestDays": 3,
+    "stuck": 0
+   },
+   "C,D": {
+    "items": 56,
+    "firstReview": 0,
+    "oldestDays": 5,
     "stuck": 0
    }
   }
