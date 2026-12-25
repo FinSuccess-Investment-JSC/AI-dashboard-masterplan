@@ -1,5 +1,7 @@
-Lượt C,D 24/12: xong 10/10 (không có trang đổi), hàng chờ C,D còn 46
-Cả 10 mục đóng --nochange: pharma.market/policy, dairy.policy, beer.policy, auto.market/sales/policy, steel.docs.hrc-monitor, steel.wi.china, steel.public.china.
-Tín hiệu chủ yếu là tin PR Long Châu và thuế TTĐB xăng (NQ 45/2026/NQ-CP, 0% từ 1/11/2026 đến 31/3/2027), không phải số mới cho các card.
-VAMA, GACC, Wi thép TQ đều vẫn tới tháng 11/2026. CISA (macrodatahub) trả 403 từ cloud.
-Chưa kiểm giao diện bằng trình duyệt (không sửa giao diện).
+Lượt B 25/12: xong 8/8 mục (4 ngành), hàng chờ còn 49 (còn B: steel.wi.daily)
+Xây dựng: thép CB300 Hòa Phát 15,12 (25/12), HRC 3.120 CNY (23/12), vĩ mô đến T11/2026; định giá đến 24/12.
+VLXD: giá thép theo hãng đến 25/12 (CB300 D10 HP 15,12, trước 14,21).
+Bảo hiểm: macro T11, DT/LN ngành Q3/2026, TPCP 10Y 4,505%; Wi sửa 7 số.
+Bán lẻ: bán lẻ T11 718.011 tỷ, vàng SJC 131.500; Wi sửa 34 số.
+Lưu ý: 11 lỗi unittest có sẵn trước lượt này (solar, valuation, daily_update...); fetch VNDirect ratios lỗi ở build_sector_public (nguồn công khai).
+Chưa kiểm giao diện bằng trình duyệt.

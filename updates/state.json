@@ -510,15 +510,15 @@
    "quiet": 0
   },
   "construction.wi.weekly": {
-   "lastAttempt": "2026-12-16T09:24:56+07:00",
-   "lastSuccess": "2026-12-16T09:24:56+07:00",
-   "lastNote": "giá VLXD đến 12/2026",
+   "lastAttempt": "2026-12-25T09:22:01+07:00",
+   "lastSuccess": "2026-12-25T09:22:01+07:00",
+   "lastNote": "Wi xây dựng: thép CB300 HP 15,12 (25/12), HRC 3.120 CNY (23/12), vĩ mô T11/2026",
    "quiet": 0
   },
   "construction.wi.valuation": {
-   "lastAttempt": "2026-12-18T15:14:18+07:00",
-   "lastSuccess": "2026-12-18T15:14:18+07:00",
-   "lastNote": "Audit 18/12 line 21 [partial]: Map 281/264/260/170/171 → 607/608/609/544/543+545; khối mới sector_ratio_v3 (pe, pb, market_cap_bn) đến phiên 2026-12-18; lịch sử v2 (đến 2026-10-09) trích từ git bf511f4fa vào _archive. | Trang chưa đọc sector_ratio_v3 (chờ analyst quyết cách hiển thị).",
+   "lastAttempt": "2026-12-25T09:22:01+07:00",
+   "lastSuccess": "2026-12-25T09:22:01+07:00",
+   "lastNote": "Định giá phân ngành đến 24/12/2026",
    "quiet": 0
   },
   "construction.disbursement": {
@@ -568,15 +568,15 @@
    "quiet": 0
   },
   "insurance.wi.weekly": {
-   "lastAttempt": "2026-12-16T09:24:56+07:00",
-   "lastSuccess": "2026-12-16T09:24:56+07:00",
-   "lastNote": "TPCP 10Y 4,493% (16/12/2026)",
+   "lastAttempt": "2026-12-25T09:22:01+07:00",
+   "lastSuccess": "2026-12-25T09:22:01+07:00",
+   "lastNote": "Wi bảo hiểm: macro đến T11/2026 (Wi sửa 7 số), DT/LN ngành Q3/2026, TPCP 10Y 4,505% (25/12)",
    "quiet": 0
   },
   "insurance.wi.valuation": {
-   "lastAttempt": "2026-12-18T15:14:18+07:00",
-   "lastSuccess": "2026-12-18T15:14:18+07:00",
-   "lastNote": "Audit 18/12 line 22 [partial]: Map 151/285/154 → 617 (+ sector_fs_ins 617); khối mới sector_ratio_v3 (pe, pb, market_cap_bn) đến phiên 2026-12-18; lịch sử v2 (đến 2026-10-09) trích từ git bf511f4fa vào _archive. | Trang chưa đọc sector_ratio_v3 (chờ analyst quyết cách hiển thị).",
+   "lastAttempt": "2026-12-25T09:22:01+07:00",
+   "lastSuccess": "2026-12-25T09:22:01+07:00",
+   "lastNote": "Định giá ngành BH đến 24/12/2026 (P/E 10,0)",
    "quiet": 0
   },
   "insurance.market": {
@@ -614,15 +614,15 @@
    "quiet": 0
   },
   "retail.wi.weekly": {
-   "lastAttempt": "2026-12-18T09:21:58+07:00",
-   "lastSuccess": "2026-12-18T09:21:58+07:00",
-   "lastNote": "ghép cùng lượt retail (T11/2026)",
+   "lastAttempt": "2026-12-25T09:22:01+07:00",
+   "lastSuccess": "2026-12-25T09:22:01+07:00",
+   "lastNote": "Wi bán lẻ: bán lẻ T11/2026 718.011 tỷ; Wi sửa 34 số (17+13+4)",
    "quiet": 0
   },
   "retail.wi.valuation": {
-   "lastAttempt": "2026-12-18T15:14:19+07:00",
-   "lastSuccess": "2026-12-18T15:14:19+07:00",
-   "lastNote": "Audit 18/12 line 23 [partial]: Map 220/215/224/239/120 → 562/562/563/579/574; khối mới sector_ratio_v3 (pe, pb, market_cap_bn) đến phiên 2026-12-18; lịch sử v2 (đến 2026-10-09) trích từ git bf511f4fa vào _archive. | Trang chưa đọc sector_ratio_v3 (chờ analyst quyết cách hiển thị).",
+   "lastAttempt": "2026-12-25T09:22:01+07:00",
+   "lastSuccess": "2026-12-25T09:22:01+07:00",
+   "lastNote": "Định giá bán lẻ đến 24/12/2026",
    "quiet": 0
   },
   "retail.market": {
@@ -813,9 +813,9 @@
    "lastNote": "Mở guycarp.com: chỉ có index 1/1/2026; chưa có index 1/1/2027, trang giữ 1/7/2026 -16% toàn cầu"
   },
   "retail.wi.gold": {
-   "lastAttempt": "2026-12-18T09:21:58+07:00",
-   "lastSuccess": "2026-12-18T09:21:58+07:00",
-   "lastNote": "Vàng SJC đến 18/12/2026",
+   "lastAttempt": "2026-12-25T09:22:01+07:00",
+   "lastSuccess": "2026-12-25T09:22:01+07:00",
+   "lastNote": "Vàng SJC 131.500 nghìn/lượng (25/12/2026)",
    "quiet": 0
   },
   "retail.calendar": {
@@ -1455,9 +1455,9 @@
   },
   "port.authority": {},
   "materials.wi.steel_brand": {
-   "lastAttempt": "2026-12-18T11:41:35+07:00",
-   "lastSuccess": "2026-12-18T11:41:35+07:00",
-   "lastNote": "steel_brand_recent tới 18/12; build_material_prices OK nhưng audit FAIL_STALE_SOURCE 10 (nguồn ngoài Wi).",
+   "lastAttempt": "2026-12-25T09:22:01+07:00",
+   "lastSuccess": "2026-12-25T09:22:01+07:00",
+   "lastNote": "Giá thép theo hãng đến 25/12/2026 (CB300 D10 HP 15,12; tăng từ 14,21 tháng 11)",
    "quiet": 0
   },
   "steel.wi.daily": {
@@ -6704,82 +6704,6 @@
    "signals": []
   },
   {
-   "id": "construction.wi.weekly",
-   "tier": "B",
-   "title": "Wi: thép CB300 Hòa Phát, HRC, quặng, than cốc, than Newcastle, thép phế, nhựa đường; xi măng, đá (Sở XD)",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "materials.wi.steel_brand",
-   "tier": "B",
-   "title": "Wi: giá thép CB240 D6 và D10 theo hãng (Hòa Phát, Việt Đức, Việt Sing, …), giá báo cuối tháng",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "construction.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành thép, xi măng, đá, xây dựng (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "insurance.wi.weekly",
-   "tier": "B",
-   "title": "Wi: lợi suất TPCP 10 năm",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "insurance.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành bảo hiểm (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "retail.wi.weekly",
-   "tier": "B",
-   "title": "Wi: đường thô, dầu cọ, khô đậu nành, ngô",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "retail.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành bán lẻ, phân phối, xe, sữa, bia theo phiên",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "pharma.wi.valuation",
    "tier": "B",
    "title": "Wi: P/E, P/B ngành dược theo phiên",
@@ -6815,16 +6739,6 @@
    "id": "construction.disbursement-race",
    "tier": "C",
    "title": "Đường đua giải ngân % KH: mốc tuần Bộ Tài chính (TBTCVN)",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "retail.wi.gold",
-   "tier": "B",
-   "title": "Wi: vàng SJC, vàng nhẫn",
    "since": "2026-12-21T07:44:10+07:00",
    "reasons": [
     "lịch 21/12 07:00"
@@ -7145,7 +7059,7 @@
    ]
   }
  ],
- "updatedAt": "2026-12-24T13:09:18+07:00",
+ "updatedAt": "2026-12-25T09:22:01+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -7294,6 +7208,21 @@
     "items": 46,
     "firstReview": 0,
     "oldestDays": 4,
+    "stuck": 0
+   }
+  },
+  {
+   "at": "2026-12-25T09:22:01+07:00",
+   "B": {
+    "items": 3,
+    "firstReview": 0,
+    "oldestDays": 4,
+    "stuck": 0
+   },
+   "C,D": {
+    "items": 46,
+    "firstReview": 0,
+    "oldestDays": 5,
     "stuck": 0
    }
   }
