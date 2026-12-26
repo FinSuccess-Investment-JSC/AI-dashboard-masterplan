@@ -1,3 +1,330 @@
 {
- "items": []
+ "items": [
+  {
+   "sector": "Dau-khi",
+   "kind": "price",
+   "key": "brent",
+   "label": "Brent giao ngay (EIA)",
+   "unit": "USD/thùng",
+   "date": "2026-12-22",
+   "value": 93.05,
+   "prev": {
+    "date": "2026-12-21",
+    "value": 92.01,
+    "via": "cmd"
+   },
+   "week_ago": {
+    "date": "2026-12-15",
+    "value": 83.33
+   },
+   "chg_day_pct": 1.13,
+   "chg_5d_pct": 11.66,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/daily-data.js",
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Dau-khi",
+   "kind": "price",
+   "key": "wti",
+   "label": "WTI (EIA)",
+   "unit": "USD/thùng",
+   "date": "2026-12-22",
+   "value": 86.64,
+   "prev": {
+    "date": "2026-12-21",
+    "value": 84.47,
+    "via": "cmd"
+   },
+   "week_ago": {
+    "date": "2026-12-15",
+    "value": 77.73
+   },
+   "chg_day_pct": 2.57,
+   "chg_5d_pct": 11.46,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/daily-data.js",
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Dau-khi",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "eia-steo",
+     "name": "EIA Short-Term Energy Outlook",
+     "url": "https://www.eia.gov/outlooks/steo/"
+    },
+    {
+     "id": "opec-momr",
+     "name": "OPEC Monthly Oil Market Report",
+     "url": "https://www.opec.org/opec_web/en/publications/338.htm"
+    },
+    {
+     "id": "iea-omr",
+     "name": "IEA Oil Market Report",
+     "url": "https://www.iea.org/topics/oil-market-report"
+    },
+    {
+     "id": "opecplus",
+     "name": "Quyết định sản lượng OPEC+ (họp JMMC/ministerial)",
+     "url": "https://www.opec.org/opec_web/en/press_room/28.htm"
+    }
+   ],
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Thep",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "worldsteel-sro",
+     "name": "worldsteel Short Range Outlook",
+     "url": "https://worldsteel.org/media/press-releases/"
+    }
+   ],
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Van-tai-bien",
+   "kind": "price",
+   "key": "bdti",
+   "label": "Baltic Dirty Tanker Index",
+   "unit": "điểm",
+   "date": "2026-12-24",
+   "value": 4394,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 5040
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 5499
+   },
+   "chg_day_pct": -12.82,
+   "chg_5d_pct": -20.09,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/shipping-public-data.json",
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Det-may",
+   "kind": "price",
+   "key": "cotton_cn",
+   "label": "Bông ZCE",
+   "unit": "CNY/tấn",
+   "date": "2026-12-25",
+   "value": 14555.0,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 15610.0
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 15615.0
+   },
+   "chg_day_pct": -6.76,
+   "chg_5d_pct": -6.79,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/textile-public-data.json",
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Det-may",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "usda-wasde",
+     "name": "USDA WASDE (bông)",
+     "url": "https://www.usda.gov/oce/commodity/wasde"
+    }
+   ],
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Chan-nuoi",
+   "kind": "price",
+   "key": "hog",
+   "label": "Heo hơi toàn quốc",
+   "unit": "nghìn VND/kg",
+   "date": "2026-12-25",
+   "value": 50,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 54.3333
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 56.6667
+   },
+   "chg_day_pct": -7.98,
+   "chg_5d_pct": -11.76,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/agri-public-data.json",
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Chan-nuoi",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "usda-wasde",
+     "name": "USDA WASDE (ngô, đậu tương)",
+     "url": "https://www.usda.gov/oce/commodity/wasde"
+    }
+   ],
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Sugar",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "iso-sugar",
+     "name": "ISO Quarterly Market Outlook",
+     "url": "https://www.isosugar.org/publications"
+    }
+   ],
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Xay-dung",
+   "kind": "price",
+   "key": "asphalt",
+   "label": "Nhựa đường SHFE",
+   "unit": "CNY/tấn",
+   "date": "2026-12-25",
+   "value": 4165,
+   "prev": {
+    "date": "2026-11-30",
+    "value": 4330
+   },
+   "week_ago": {
+    "date": "2026-09-30",
+    "value": 5091
+   },
+   "chg_day_pct": -3.81,
+   "chg_5d_pct": -18.19,
+   "back": 3,
+   "freq": "m",
+   "source_file": "data/construction-public-data.json",
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Cao-su",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "anrpc-mrrt",
+     "name": "ANRPC Monthly Rubber Market Report",
+     "url": "https://www.anrpc.org/"
+    }
+   ],
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Phan-bon",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "wb-pinksheet",
+     "name": "World Bank Commodity Markets (Pink Sheet)",
+     "url": "https://www.worldbank.org/en/research/commodity-markets"
+    }
+   ],
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Nong-nghiep",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "usda-wasde",
+     "name": "USDA WASDE (gạo, cà phê)",
+     "url": "https://www.usda.gov/oce/commodity/wasde"
+    }
+   ],
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Hang-khong",
+   "kind": "price",
+   "key": "brent",
+   "label": "Brent (chi phí nhiên liệu bay)",
+   "unit": "USD/thùng",
+   "date": "2026-12-22",
+   "value": 93.05,
+   "prev": {
+    "date": "2026-12-21",
+    "value": 92.01,
+    "via": "cmd"
+   },
+   "week_ago": {
+    "date": "2026-12-15",
+    "value": 83.33
+   },
+   "chg_day_pct": 1.13,
+   "chg_5d_pct": 11.66,
+   "back": 5,
+   "freq": "d",
+   "source_file": "data/daily-data.js",
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Bat-dong-san",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "cbre-vn",
+     "name": "CBRE Vietnam Market Insights (quý)",
+     "url": "https://www.cbre.com.vn/insights"
+    },
+    {
+     "id": "dkra",
+     "name": "DKRA Group báo cáo thị trường (tháng/quý)",
+     "url": "https://dkra.vn/"
+    }
+   ],
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Bat-dong-san-KCN",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "cw-marketbeat",
+     "name": "Cushman & Wakefield MarketBeat KCN (quý)",
+     "url": "https://www.cushmanwakefield.com/en/vietnam/insights"
+    },
+    {
+     "id": "cbre-vn",
+     "name": "CBRE Vietnam Market Insights (quý)",
+     "url": "https://www.cbre.com.vn/insights"
+    },
+    {
+     "id": "mpi-fdi",
+     "name": "FDI đăng ký/giải ngân hằng tháng (Cục Đầu tư nước ngoài)",
+     "url": "https://fia.mof.gov.vn/"
+    }
+   ],
+   "found": "2026-12-26T09:29+07:00"
+  },
+  {
+   "sector": "Vien-thong",
+   "kind": "outlooks",
+   "list": [
+    {
+     "id": "mic-telecom",
+     "name": "Số liệu viễn thông của Bộ KH&CN (thuê bao, doanh thu)",
+     "url": "https://mst.gov.vn/"
+    }
+   ],
+   "found": "2026-12-26T09:29+07:00"
+  }
+ ]
 }
