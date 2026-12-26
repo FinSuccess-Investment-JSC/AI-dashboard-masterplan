@@ -24,6 +24,18 @@
    "status": "draft",
    "src": "số liệu dashboard",
    "ts": 1797590117437
+  },
+  {
+   "id": "ai-px-Hang-khong-brent-2026-12-22",
+   "date": "2026-12-22",
+   "type": "data",
+   "title": "Brent +11,66% trong 5 phiên đến 22/12/2026: 93,05 USD/thùng",
+   "bodyHtml": "<p>Brent giao ngay (EIA) đạt 93,05 USD/thùng ngày 22/12/2026, +1,13% so với 21/12/2026 (92,01) và +11,66% so với 15/12/2026 (83,33).</p><p>Nguồn nêu nguyên nhân là các vụ tấn công tàu chở dầu ở vùng Vịnh và tuyên bố của Houthi về tấn công cơ sở năng lượng Saudi Arabia làm tăng lo ngại nguồn cung; Brent theo nguồn này đóng cửa gần 93,90 USD/thùng (hợp đồng tương lai), mức cao nhất gần ba tuần.</p><p>Nhiên liệu bay là một khoản chi phí chính của hãng hàng không; dashboard theo dõi Brent làm chỉ báo chi phí nhiên liệu.</p><p><i>Nguồn: <a href=\"https://www.nationthailand.com/news/world/40074950\">Nation Thailand</a>, ngày 22/12/2026.</i></p>",
+   "body": "Brent giao ngay (EIA) đạt 93,05 USD/thùng ngày 22/12/2026, +1,13% so với 21/12/2026 (92,01) và +11,66% so với 15/12/2026 (83,33). Nguồn nêu nguyên nhân là các vụ tấn công tàu chở dầu ở vùng Vịnh và tuyên bố của Houthi về tấn công cơ sở năng lượng Saudi Arabia làm tăng lo ngại nguồn cung; Brent theo nguồn này đóng cửa gần 93,90 USD/thùng (hợp đồng tương lai), mức cao nhất gần ba tuần. Nhiên liệu bay là một khoản chi phí chính của hãng hàng không; dashboard theo dõi Brent làm chỉ báo chi phí nhiên liệu.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "https://www.nationthailand.com/news/world/40074950",
+   "ts": "2026-12-26T02:30:17.000Z"
   }
  ]
 }

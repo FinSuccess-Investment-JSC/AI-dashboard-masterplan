@@ -49,6 +49,18 @@
    "status": "draft",
    "src": "số liệu dashboard",
    "ts": 1797590117437
+  },
+  {
+   "id": "ai-px-Van-tai-bien-bdti-2026-12-24",
+   "date": "2026-12-24",
+   "type": "data",
+   "title": "Baltic Dirty Tanker Index −12,82% so với cuối tháng 11/2026: 4.394 điểm",
+   "bodyHtml": "<p>BDTI ở mức 4.394 điểm ngày 24/12/2026, −12,82% so với cuối tháng 11/2026 (30/11/2026: 5.040) và −20,09% so với cuối tháng 9/2026 (30/09/2026: 5.499).</p><p>Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai. Bối cảnh: các vụ tấn công tàu chở dầu vùng Vịnh trong tuần 21–22/12/2026 được báo cáo là tác động lên giá dầu.</p><p><i>Nguồn: <a href=\"https://www.nationthailand.com/news/world/40074950\">Nation Thailand (về bối cảnh tàu dầu)</a>, ngày 22/12/2026.</i></p>",
+   "body": "BDTI ở mức 4.394 điểm ngày 24/12/2026, −12,82% so với cuối tháng 11/2026 (30/11/2026: 5.040) và −20,09% so với cuối tháng 9/2026 (30/09/2026: 5.499). Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai. Bối cảnh: các vụ tấn công tàu chở dầu vùng Vịnh trong tuần 21–22/12/2026 được báo cáo là tác động lên giá dầu.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "https://www.nationthailand.com/news/world/40074950",
+   "ts": "2026-12-26T02:30:17.000Z"
   }
  ]
 }

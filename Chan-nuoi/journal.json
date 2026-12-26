@@ -36,6 +36,18 @@
    "status": "draft",
    "ts": "2026-12-24T03:00:00.000Z",
    "body": "USDA WASDE ngày 10/12/2026, vụ 2026/27: xuất khẩu ngô giảm 100 triệu bushel còn 3,175 tỷ, tồn kho cuối vụ tăng lên 1,858 tỷ bushel (cao hơn kỳ vọng thị trường); năng suất giữ 179,6 bushel/acre. Đậu tương: sản lượng 4,574 tỷ bushel và tồn kho cuối vụ 300 triệu bushel, đều không đổi so với kỳ tháng 11/2026. Số liệu từ bản tin báo chí, chưa đối chiếu bảng chính thức.  Nguồn: DTN , AgWeb , ngày 10/12/2026."
+  },
+  {
+   "id": "ai-px-Chan-nuoi-hog-2026-12-25",
+   "date": "2026-12-25",
+   "type": "data",
+   "title": "Heo hơi toàn quốc −7,98% so với cuối tháng 11/2026: 50 nghìn VND/kg",
+   "bodyHtml": "<p>Giá heo hơi toàn quốc 50 nghìn VND/kg ngày 25/12/2026, −7,98% so với cuối tháng 11/2026 (30/11/2026: 54,33) và −11,76% so với cuối tháng 9/2026 (30/09/2026: 56,67).</p><p>Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai.</p><p><i>Nguồn: <a href=\"https://nongnghiepmoitruong.vn/\">Báo Nông nghiệp và Môi trường (tìm không thấy bài tháng 12/2026)</a>, ngày 26/12/2026.</i></p>",
+   "body": "Giá heo hơi toàn quốc 50 nghìn VND/kg ngày 25/12/2026, −7,98% so với cuối tháng 11/2026 (30/11/2026: 54,33) và −11,76% so với cuối tháng 9/2026 (30/09/2026: 56,67). Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "https://nongnghiepmoitruong.vn/",
+   "ts": "2026-12-26T02:30:17.000Z"
   }
  ]
 }

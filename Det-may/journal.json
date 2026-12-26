@@ -24,6 +24,18 @@
    "status": "draft",
    "ts": "2026-12-24T03:00:00.000Z",
    "body": "USDA WASDE ngày 10/12/2026: năng suất bông Mỹ giảm 32 lb còn 743 lb/acre (Texas giảm 49 lb), sản lượng giảm 530.000 kiện so với kỳ tháng 11/2026 còn 12,65 triệu kiện. Số liệu lấy từ bản tin báo chí, chưa đối chiếu bảng chính thức (file WASDE đọc không rõ); tồn kho cuối vụ và giá chưa xác định được.  Nguồn: AgWeb , DTN , ngày 10/12/2026."
+  },
+  {
+   "id": "ai-px-Det-may-cotton_cn-2026-12-25",
+   "date": "2026-12-25",
+   "type": "data",
+   "title": "Bông ZCE −6,76% so với cuối tháng 11/2026: 14.555 CNY/tấn",
+   "bodyHtml": "<p>Bông ZCE ở mức 14.555 CNY/tấn ngày 25/12/2026, −6,76% so với cuối tháng 11/2026 (30/11/2026: 15.610) và −6,79% so với cuối tháng 9/2026 (30/09/2026: 15.615).</p><p>Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai. Cùng kỳ, USDA WASDE tháng 12/2026 hạ sản lượng bông Mỹ 530.000 kiện xuống 12,65 triệu kiện và nâng dự báo giá lên 78 US cent/lb; hướng này ngược với giá ZCE.</p><p><i>Nguồn: <a href=\"https://www.rfdtv.com/usda-lowers-corn-exports-raises-cotton-prices-in-december-outlook\">RFD-TV</a>, ngày 26/12/2026.</i></p>",
+   "body": "Bông ZCE ở mức 14.555 CNY/tấn ngày 25/12/2026, −6,76% so với cuối tháng 11/2026 (30/11/2026: 15.610) và −6,79% so với cuối tháng 9/2026 (30/09/2026: 15.615). Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai. Cùng kỳ, USDA WASDE tháng 12/2026 hạ sản lượng bông Mỹ 530.000 kiện xuống 12,65 triệu kiện và nâng dự báo giá lên 78 US cent/lb; hướng này ngược với giá ZCE.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "https://www.rfdtv.com/usda-lowers-corn-exports-raises-cotton-prices-in-december-outlook",
+   "ts": "2026-12-26T02:30:17.000Z"
   }
  ]
 }

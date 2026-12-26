@@ -72,6 +72,30 @@
    "status": "draft",
    "ts": "2026-12-24T03:00:00.000Z",
    "body": "OPEC (MOMR ngày 14/12/2026) hạ dự báo tăng trưởng cầu dầu 2026 xuống hơn 0,1 triệu thùng/ngày, từ khoảng 0,2 triệu ở kỳ tháng 11/2026. Tăng trưởng cầu 2027 giữ 2,6 triệu thùng/ngày, tổng cầu khoảng 108,2 triệu thùng/ngày; dự báo cung ngoài OPEC+ không đổi. Giỏ OPEC bình quân tháng 11/2026 là 88,59 USD/thùng, giảm 23,53 USD so với tháng trước. Enerdata ghi OPEC đã nhiều lần hạ dự báo cầu từ khi xung đột Mỹ – Iran bùng phát cuối tháng 2/2026. Lý do chi tiết trong báo cáo gốc chưa đọc được (trang OPEC trả lỗi 402).  Nguồn: Enerdata , TradeArabia , ngày 14/12/2026."
+  },
+  {
+   "id": "ai-px-Dau-khi-brent-2026-12-22",
+   "date": "2026-12-22",
+   "type": "data",
+   "title": "Brent giao ngay (EIA) +1,13% ngày 22/12/2026: 93,05 USD/thùng",
+   "bodyHtml": "<p>Brent giao ngay (EIA) đạt 93,05 USD/thùng ngày 22/12/2026, +1,13% so với 21/12/2026 (92,01) và +11,66% so với 15/12/2026 (83,33, 5 phiên trước).</p><p>Nguồn nêu nguyên nhân là các vụ tấn công tàu chở dầu ở vùng Vịnh và tuyên bố của Houthi về tấn công cơ sở năng lượng Saudi Arabia làm tăng lo ngại nguồn cung; Brent theo nguồn này đóng cửa gần 93,90 USD/thùng (hợp đồng tương lai), mức cao nhất gần ba tuần.</p><p>Giá EIA giao ngay và giá hợp đồng tương lai chênh nhau (93,05 so với khoảng 93,90) vì khác chuỗi số liệu; analyst nên đối chiếu.</p><p><i>Nguồn: <a href=\"https://www.nationthailand.com/news/world/40074950\">Nation Thailand</a>, ngày 22/12/2026.</i></p>",
+   "body": "Brent giao ngay (EIA) đạt 93,05 USD/thùng ngày 22/12/2026, +1,13% so với 21/12/2026 (92,01) và +11,66% so với 15/12/2026 (83,33, 5 phiên trước). Nguồn nêu nguyên nhân là các vụ tấn công tàu chở dầu ở vùng Vịnh và tuyên bố của Houthi về tấn công cơ sở năng lượng Saudi Arabia làm tăng lo ngại nguồn cung; Brent theo nguồn này đóng cửa gần 93,90 USD/thùng (hợp đồng tương lai), mức cao nhất gần ba tuần. Giá EIA giao ngay và giá hợp đồng tương lai chênh nhau (93,05 so với khoảng 93,90) vì khác chuỗi số liệu; analyst nên đối chiếu.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "https://www.nationthailand.com/news/world/40074950",
+   "ts": "2026-12-26T02:30:17.000Z"
+  },
+  {
+   "id": "ai-px-Dau-khi-wti-2026-12-22",
+   "date": "2026-12-22",
+   "type": "data",
+   "title": "WTI (EIA) +2,57% ngày 22/12/2026: 86,64 USD/thùng",
+   "bodyHtml": "<p>WTI (EIA) đạt 86,64 USD/thùng ngày 22/12/2026, +2,57% so với 21/12/2026 (84,47) và +11,46% so với 15/12/2026 (77,73).</p><p>Nguồn nêu WTI hợp đồng tương lai tăng lên 84,34 USD/thùng cùng ngày, do tấn công tàu chở dầu vùng Vịnh và tuyên bố của Houthi về cơ sở năng lượng Saudi Arabia. Số EIA và số futures lệch nhau (86,64 so với 84,34), analyst nên kiểm.</p><p><i>Nguồn: <a href=\"https://www.nationthailand.com/news/world/40074950\">Nation Thailand</a>, ngày 22/12/2026.</i></p>",
+   "body": "WTI (EIA) đạt 86,64 USD/thùng ngày 22/12/2026, +2,57% so với 21/12/2026 (84,47) và +11,46% so với 15/12/2026 (77,73). Nguồn nêu WTI hợp đồng tương lai tăng lên 84,34 USD/thùng cùng ngày, do tấn công tàu chở dầu vùng Vịnh và tuyên bố của Houthi về cơ sở năng lượng Saudi Arabia. Số EIA và số futures lệch nhau (86,64 so với 84,34), analyst nên kiểm.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "https://www.nationthailand.com/news/world/40074950",
+   "ts": "2026-12-26T02:30:17.000Z"
   }
  ]
 }
