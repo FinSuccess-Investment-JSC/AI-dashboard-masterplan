@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-23T00:34:29.840903+00:00",
-  "errors": 5,
+  "run_at": "2026-12-26T00:34:23.065844+00:00",
+  "errors": 0,
   "sources": {
     "wti": {
       "status": "error",
@@ -47,15 +47,15 @@
     "hormuz": {
       "status": "ok",
       "latest_observation": "2026-12-20",
-      "last_success_at": "2026-12-23T00:34:29.840903+00:00",
-      "last_checked_at": "2026-12-23T00:34:29.840903+00:00",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     },
     "bab_el_mandeb": {
       "status": "ok",
       "latest_observation": "2026-12-20",
-      "last_success_at": "2026-12-23T00:34:29.840903+00:00",
-      "last_checked_at": "2026-12-23T00:34:29.840903+00:00",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     },
     "cushing": {
@@ -67,23 +67,23 @@
     },
     "wti_curve": {
       "status": "ok",
-      "latest_observation": "2026-12-21",
-      "last_success_at": "2026-12-23T00:34:29.840903+00:00",
-      "last_checked_at": "2026-12-23T00:34:29.840903+00:00",
+      "latest_observation": "2026-12-24",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     },
     "brent_futures": {
       "status": "ok",
-      "latest_observation": "2026-12-21",
-      "last_success_at": "2026-12-23T00:34:29.840903+00:00",
-      "last_checked_at": "2026-12-23T00:34:29.840903+00:00",
+      "latest_observation": "2026-12-24",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     },
     "sugar_futures": {
       "status": "ok",
-      "latest_observation": "2026-12-21",
-      "last_success_at": "2026-12-23T00:34:29.840903+00:00",
-      "last_checked_at": "2026-12-23T00:34:29.840903+00:00",
+      "latest_observation": "2026-12-24",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     },
     "distillate_stock": {
@@ -103,8 +103,8 @@
     "middle_east_crude_exports": {
       "status": "ok",
       "latest_observation": "2026-10-01",
-      "last_success_at": "2026-12-23T00:34:29.840903+00:00",
-      "last_checked_at": "2026-12-23T00:34:29.840903+00:00",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     },
     "sugar_producers": {
@@ -123,9 +123,9 @@
     },
     "wti_cot": {
       "status": "ok",
-      "latest_observation": "2026-12-16",
-      "last_success_at": "2026-12-22T00:34:28.984821+00:00",
-      "last_checked_at": "2026-12-22T00:34:28.984821+00:00",
+      "latest_observation": "2026-12-21",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     },
     "opec_capacity": {
@@ -137,16 +137,16 @@
     },
     "retail_fuel": {
       "status": "ok",
-      "latest_observation": "2026-12-17",
-      "last_success_at": "2026-12-23T00:34:29.840903+00:00",
-      "last_checked_at": "2026-12-23T00:34:29.840903+00:00",
+      "latest_observation": "2026-12-24",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     },
     "singapore_cracks": {
       "status": "ok",
-      "latest_observation": "2026-12-22",
-      "last_success_at": "2026-12-23T00:34:29.840903+00:00",
-      "last_checked_at": "2026-12-23T00:34:29.840903+00:00",
+      "latest_observation": "2026-12-24",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     },
     "world_balance": {
@@ -172,9 +172,9 @@
     },
     "coal_newcastle": {
       "status": "ok",
-      "latest_observation": "2026-12-22",
-      "last_success_at": "2026-12-23T00:34:29.840903+00:00",
-      "last_checked_at": "2026-12-23T00:34:29.840903+00:00",
+      "latest_observation": "2026-12-24",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     },
     "enso_oni": {
@@ -186,9 +186,9 @@
     },
     "lng_jkm": {
       "status": "ok",
-      "latest_observation": "2026-12-22",
-      "last_success_at": "2026-12-23T00:34:29.840903+00:00",
-      "last_checked_at": "2026-12-23T00:34:29.840903+00:00",
+      "latest_observation": "2026-12-24",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     },
     "nino34_weekly": {
@@ -207,9 +207,9 @@
     },
     "vn_power_daily": {
       "status": "ok",
-      "latest_observation": "2026-12-21",
-      "last_success_at": "2026-12-23T00:34:29.840903+00:00",
-      "last_checked_at": "2026-12-23T00:34:29.840903+00:00",
+      "latest_observation": "2026-12-24",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     },
     "sugar_world_shares": {
@@ -235,9 +235,9 @@
     },
     "lng_jkm_history": {
       "status": "ok",
-      "latest_observation": "2026-12-21",
-      "last_success_at": "2026-12-23T00:34:29.840903+00:00",
-      "last_checked_at": "2026-12-23T00:34:29.840903+00:00",
+      "latest_observation": "2026-12-24",
+      "last_success_at": "2026-12-26T00:34:23.065844+00:00",
+      "last_checked_at": "2026-12-26T00:34:23.065844+00:00",
       "error": null
     }
   }

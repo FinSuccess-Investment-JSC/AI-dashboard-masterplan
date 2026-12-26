@@ -104,7 +104,29 @@
       "content_type": "text/html; charset=utf-8",
       "publication_date": "2026-12-21",
       "source_key": "evn_news"
+    },
+    "https://www.evn.com.vn/d/vi-VN/news/Thuy-dien-Huoi-Quang-Ban-Chat-Tong-ket-cong-tac-nam-2026-trien-khai-nhiem-vu-nam-2027-60-12-510822": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/Thuy-dien-Huoi-Quang-Ban-Chat-Tong-ket-cong-tac-nam-2026-trien-khai-nhiem-vu-nam-2027-60-12-510822",
+      "title": "Thủy điện Huội Quảng - Bản Chát: Tổng kết công tác năm 2026, triển khai nhiệm vụ năm 2027",
+      "status": "irrelevant",
+      "fetched_at": "2026-12-26T08:51:14+07:00",
+      "sha256": "a5ae14871a3e5a280d9cb6df19c21f3af9dc05e0db2b216bde24875f52de3861",
+      "bytes": 83307,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-12-24",
+      "source_key": "evn_news"
+    },
+    "https://www.evn.com.vn/d/vi-VN/news/Nhiet-dien-Thai-Binh-phan-dau-vuot-ke-hoach-san-luong-dien-nam-2027-60-12-510795": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/Nhiet-dien-Thai-Binh-phan-dau-vuot-ke-hoach-san-luong-dien-nam-2027-60-12-510795",
+      "title": "Nhiệt điện Thái Bình phấn đấu vượt kế hoạch sản lượng điện năm 2027",
+      "status": "irrelevant",
+      "fetched_at": "2026-12-26T08:51:15+07:00",
+      "sha256": "e43df933f7b6e5f17bf7e1e9093ed155e8534c93681cacd835fdd719629490ac",
+      "bytes": 85957,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-12-22",
+      "source_key": "evn_news"
     }
   },
-  "updated_at": "2026-12-22T08:39:07+07:00"
+  "updated_at": "2026-12-26T08:51:16+07:00"
 }

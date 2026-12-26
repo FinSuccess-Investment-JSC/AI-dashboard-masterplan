@@ -2,7 +2,7 @@
 "source": "UN Comtrade (API preview công khai), nhập khẩu HS 61 và 62 theo nước xuất xứ",
 "url": "https://comtradeplus.un.org/",
 "api": "https://comtradeapi.un.org/public/v1",
-"checked": "2026-12-23T00:57:12Z",
+"checked": "2026-12-26T01:10:11Z",
 "reporters": {
 "us": "Hoa Kỳ",
 "jp": "Nhật Bản",
@@ -27,7 +27,7 @@
 "kg": "kg khối lượng tịnh"
 },
 "last_month": {
-"us": "2026-09",
+"us": "2026-10",
 "jp": "2026-10",
 "kr": "2025-12"
 },
