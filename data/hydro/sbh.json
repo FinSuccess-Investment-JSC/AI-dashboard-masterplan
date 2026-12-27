@@ -4,8 +4,8 @@
  "tickers": [
   "SBH"
  ],
- "retrieved_at": "2026-12-26T01:40:26+00:00",
- "last_data_date": "2026-12-25",
+ "retrieved_at": "2026-12-27T01:43:34+00:00",
+ "last_data_date": "2026-12-26",
  "plants": [
   {
    "plant_id": "sbh-ba-ha",
@@ -52950,16 +52950,16 @@
    "plant_id": "sbh-ba-ha",
    "frequency": "year",
    "period_start": "2026-01-01",
-   "period_end": "2026-12-25",
-   "generation_gwh": 536.3927582,
+   "period_end": "2026-12-26",
+   "generation_gwh": 537.5559752,
    "kind": "generated",
    "status": "partial_ytd",
    "mtd_gwh": null,
    "qtd_gwh": null,
-   "ytd_gwh": 536.3927582,
+   "ytd_gwh": 537.5559752,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 536392758.2,
+   "orig_value": 537555975.2,
    "orig_unit": "kWh",
    "source_id": "s_202612"
   },
@@ -57795,16 +57795,16 @@
    "plant_id": "sbh-ba-ha",
    "frequency": "quarter",
    "period_start": "2026-10-01",
-   "period_end": "2026-12-25",
-   "generation_gwh": 182.6588473,
+   "period_end": "2026-12-26",
+   "generation_gwh": 183.8220643,
    "kind": "generated",
    "status": "partial_qtd",
    "mtd_gwh": null,
-   "qtd_gwh": 182.6588473,
+   "qtd_gwh": 183.8220643,
    "ytd_gwh": null,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 182658847.3,
+   "orig_value": 183822064.3,
    "orig_unit": "kWh",
    "source_id": "s_202612"
   },
@@ -58866,16 +58866,16 @@
    "plant_id": "sbh-ba-ha",
    "frequency": "month",
    "period_start": "2026-12-01",
-   "period_end": "2026-12-25",
-   "generation_gwh": 27.306962,
+   "period_end": "2026-12-26",
+   "generation_gwh": 28.470179,
    "kind": "generated",
    "status": "partial_mtd",
-   "mtd_gwh": 27.306962,
+   "mtd_gwh": 28.470179,
    "qtd_gwh": null,
    "ytd_gwh": null,
    "plan_gwh": null,
    "qc_gwh": null,
-   "orig_value": 27306962.0,
+   "orig_value": 28470179.0,
    "orig_unit": "kWh",
    "source_id": "s_202612"
   },
@@ -59284,6 +59284,23 @@
    "plan_gwh": null,
    "qc_gwh": null,
    "orig_value": 1313954.0,
+   "orig_unit": "kWh",
+   "source_id": "s_202612"
+  },
+  {
+   "plant_id": "sbh-ba-ha",
+   "frequency": "day",
+   "period_start": "2026-12-26",
+   "period_end": "2026-12-26",
+   "generation_gwh": 1.163217,
+   "kind": "generated",
+   "status": "actual",
+   "mtd_gwh": 28.470179,
+   "qtd_gwh": 183.8220643,
+   "ytd_gwh": 537.5559752,
+   "plan_gwh": null,
+   "qc_gwh": null,
+   "orig_value": 1163217.0,
    "orig_unit": "kWh",
    "source_id": "s_202612"
   }
@@ -102565,6 +102582,19 @@
    "rainfall_mm": null,
    "operating_capacity_mw": 220.0,
    "source_id": "s_202612"
+  },
+  {
+   "plant_id": "sbh-ba-ha",
+   "observation_date": "2026-12-26",
+   "upstream_level_m": 104.91,
+   "downstream_level_m": 38.0,
+   "inflow_m3s": 66.52,
+   "turbine_flow_m3s": null,
+   "spill_flow_m3s": null,
+   "total_discharge_m3s": 0.0,
+   "rainfall_mm": null,
+   "operating_capacity_mw": 220.0,
+   "source_id": "s_202612"
   }
  ],
  "sources": [
@@ -102575,7 +102605,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": null,
-   "retrieved_at": "2026-12-26T01:40:26+00:00",
+   "retrieved_at": "2026-12-27T01:43:34+00:00",
    "raw_file": "data/raw/hydro/sbh/2026-12.html"
   },
   {
@@ -104605,7 +104635,7 @@
    "page": null,
    "extraction_method": "form_post",
    "publication_date": null,
-   "retrieved_at": "2026-12-26T01:40:24+00:00",
+   "retrieved_at": "2026-12-27T01:43:33+00:00",
    "raw_file": "data/raw/hydro/sbh/2026-11.html"
   },
   {
@@ -104615,7 +104645,7 @@
    "page": null,
    "extraction_method": "form_post",
    "publication_date": null,
-   "retrieved_at": "2026-12-26T01:40:26+00:00",
+   "retrieved_at": "2026-12-27T01:43:34+00:00",
    "raw_file": "data/raw/hydro/sbh/2026-12.html"
   }
  ],
@@ -104624,8 +104654,8 @@
    "plant_id": "sbh-ba-ha",
    "frequency": "day",
    "first": "2017-06-01",
-   "last": "2026-12-25",
-   "n_obs": 3327,
+   "last": "2026-12-26",
+   "n_obs": 3328,
    "missing_periods": [
     "2017-12-08..2017-12-31",
     "2018-09-24..2018-09-30",
@@ -104636,7 +104666,7 @@
    "plant_id": "sbh-ba-ha",
    "frequency": "month",
    "first": "2017-01-01",
-   "last": "2026-12-25",
+   "last": "2026-12-26",
    "n_obs": 116,
    "missing_periods": []
   },
@@ -104644,7 +104674,7 @@
    "plant_id": "sbh-ba-ha",
    "frequency": "quarter",
    "first": "2017-07-01",
-   "last": "2026-12-25",
+   "last": "2026-12-26",
    "n_obs": 35,
    "missing_periods": []
   },
@@ -104652,7 +104682,7 @@
    "plant_id": "sbh-ba-ha",
    "frequency": "year",
    "first": "2017-01-01",
-   "last": "2026-12-25",
+   "last": "2026-12-26",
    "n_obs": 8,
    "missing_periods": []
   },
@@ -104660,8 +104690,8 @@
    "plant_id": "sbh-ba-ha",
    "frequency": "hydrology_day",
    "first": "2017-01-01",
-   "last": "2026-12-25",
-   "n_obs": 3329,
+   "last": "2026-12-26",
+   "n_obs": 3330,
    "missing_periods": []
   }
  ],

@@ -1,5 +1,5 @@
 {
-"fetched": "2026-12-26T01:50:59+00:00",
+"fetched": "2026-12-27T01:54:38+00:00",
 "series": {
 "crude": {
 "series_id": "wto_axs_hormuz_crude_oil_outbound_intake_index",
@@ -13,12 +13,12 @@
 "definition": "Daily voyage intake index, by volume, of crude oil cargoes leaving the Persian Gulf through the Strait of Hormuz to destinations outside the Gulf, dated by voyage LOAD date (voy_load_date). Trang WTO ghi \"Index, by volume, 2025 average = 100\".",
 "method": "AXSMarine (Signal Group) vessel tracking; chỉ tính giai đoạn tàu đang phát AIS (AIS-traceable vessels only) nên có thể thấp hơn khối lượng thực (tàu tắt AIS không được ghi). Trang cập nhật hằng ngày; 7-day MA tính trên trình duyệt từ CSV này.",
 "frequency": "daily",
-"publication_date": "2026-12-25",
-"last_modified_utc": "2026-12-25T05:50:18+00:00",
+"publication_date": "2026-12-26",
+"last_modified_utc": "2026-12-26T05:50:19+00:00",
 "start": "2025-01-01",
-"asof": "2026-12-25",
+"asof": "2026-12-26",
 "last_nonzero_date": "2026-11-28",
-"n": 724,
+"n": 725,
 "missing_days_in_range": 0,
 "check_2025_mean": 100.0,
 "dates": [
@@ -745,7 +745,8 @@
 "2026-12-22",
 "2026-12-23",
 "2026-12-24",
-"2026-12-25"
+"2026-12-25",
+"2026-12-26"
 ],
 "values": [
 119.8974,
@@ -1471,6 +1472,7 @@
 0.0,
 0.0,
 0.0,
+0.0,
 0.0
 ]
 },
@@ -1486,12 +1488,12 @@
 "definition": "Daily voyage intake index, by volume, of LNG cargoes leaving the Persian Gulf through the Strait of Hormuz to destinations outside the Gulf, dated by voyage LOAD date (voy_load_date). Trang WTO ghi \"Index, by volume, 2025 average = 100\".",
 "method": "AXSMarine (Signal Group) vessel tracking; chỉ tính giai đoạn tàu đang phát AIS (AIS-traceable vessels only) nên có thể thấp hơn khối lượng thực (tàu tắt AIS không được ghi). Trang cập nhật hằng ngày; 7-day MA tính trên trình duyệt từ CSV này.",
 "frequency": "daily",
-"publication_date": "2026-12-25",
-"last_modified_utc": "2026-12-25T05:50:31+00:00",
+"publication_date": "2026-12-26",
+"last_modified_utc": "2026-12-26T05:50:33+00:00",
 "start": "2025-01-01",
-"asof": "2026-12-25",
+"asof": "2026-12-26",
 "last_nonzero_date": "2026-08-07",
-"n": 724,
+"n": 725,
 "missing_days_in_range": 0,
 "check_2025_mean": 100.0,
 "dates": [
@@ -2218,7 +2220,8 @@
 "2026-12-22",
 "2026-12-23",
 "2026-12-24",
-"2026-12-25"
+"2026-12-25",
+"2026-12-26"
 ],
 "values": [
 135.6381,
@@ -2805,6 +2808,7 @@
 0.0,
 0.0,
 29.3936,
+0.0,
 0.0,
 0.0,
 0.0,
