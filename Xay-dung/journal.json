@@ -2,6 +2,18 @@
  "sector": "Xay-dung",
  "entries": [
   {
+   "id": "ai-wk-Xay-dung-2026-12-28",
+   "date": "2026-12-28",
+   "type": "weekly",
+   "title": "Tuần qua của ngành Xây dựng (21/12–27/12)",
+   "bodyHtml": "<p>Giá/số liệu tuần qua (so với điểm gần nhất tới 21/12/2026; chuỗi cuối tháng so với cuối tháng 11):</p><ul><li>Thép CB300 Hòa Phát: 14,21 (20/12) → 14,21 (23/12) nghìn VND/kg, +0,0%</li><li>Nhựa đường SHFE: 4.330 (30/11) → 4.165 (25/12) CNY/tấn, -3,8%</li></ul><p>Mục nhật ký trong 7 ngày:</p><ul><li>22/12: Nhựa đường SHFE 4.245 CNY/tấn ngày 22/12/2026, −2,0% so với cuối tháng 11 (nháp)</li><li>25/12: Nhựa đường SHFE −3,81% so với cuối tháng 11/2026: 4.165 CNY/tấn (nháp)</li></ul><p><i>Nguồn: data/daily-data.js và dữ liệu ngành trên dashboard, tính đến 27/12/2026.</i></p>",
+   "body": "Giá/số liệu tuần qua:\nThép CB300 Hòa Phát: 14,21 (20/12) → 14,21 (23/12) nghìn VND/kg, +0,0%\nNhựa đường SHFE: 4.330 (30/11) → 4.165 (25/12) CNY/tấn, -3,8%\nMục nhật ký trong 7 ngày: Nhựa đường SHFE 4.245 CNY/tấn ngày 22/12/2026, −2,0% so với cuối tháng 11; Nhựa đường SHFE −3,81% so với cuối tháng 11/2026: 4.165 CNY/tấn",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "",
+   "ts": "2026-12-28T02:35:26.000Z"
+  },
+  {
    "id": "ai-px-Xay-dung-asphalt-2026-12-22",
    "date": "2026-12-22",
    "type": "data",

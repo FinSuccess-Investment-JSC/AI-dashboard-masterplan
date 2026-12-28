@@ -2,6 +2,18 @@
  "sector": "Thep",
  "entries": [
   {
+   "id": "ai-wk-Thep-2026-12-28",
+   "date": "2026-12-28",
+   "type": "weekly",
+   "title": "Tuần qua của ngành Thép (21/12–27/12)",
+   "bodyHtml": "<p>Giá/số liệu tuần qua (so với điểm gần nhất tới 21/12/2026; chuỗi cuối tháng so với cuối tháng 11):</p><ul><li>HRC SHFE: 3.193 (30/11) → 3.117 (25/12) CNY/tấn, -2,4%</li><li>Thép thanh SHFE: 3.046 (30/11) → 2.973 (25/12) CNY/tấn, -2,4%</li><li>Quặng sắt giao ngay: 625 (18/12) → 619 (22/12) CNY/tấn, -1,0%</li><li>Than cốc: 2000 (18/12) → 1988 (22/12) CNY/tấn, -0,6%</li><li>Thép CB300 Hòa Phát: 14,21 (20/12) → 14,21 (23/12) nghìn VND/kg, +0,0%</li></ul><p>Mục nhật ký trong 7 ngày:</p><ul><li>28/12: HSC | Ngành thép: Hưởng lợi lớn từ chính sách; HPG là lựa  chọn hàng đầu</li></ul><p><i>Nguồn: data/daily-data.js và dữ liệu ngành trên dashboard, tính đến 27/12/2026.</i></p>",
+   "body": "Giá/số liệu tuần qua:\nHRC SHFE: 3.193 (30/11) → 3.117 (25/12) CNY/tấn, -2,4%\nThép thanh SHFE: 3.046 (30/11) → 2.973 (25/12) CNY/tấn, -2,4%\nQuặng sắt giao ngay: 625 (18/12) → 619 (22/12) CNY/tấn, -1,0%\nThan cốc: 2000 (18/12) → 1988 (22/12) CNY/tấn, -0,6%\nThép CB300 Hòa Phát: 14,21 (20/12) → 14,21 (23/12) nghìn VND/kg, +0,0%\nMục nhật ký trong 7 ngày: HSC | Ngành thép: Hưởng lợi lớn từ chính sách; HPG là lựa  chọn hàng đầu",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "",
+   "ts": "2026-12-28T02:35:26.000Z"
+  },
+  {
    "id": "mmy6n23fp",
    "date": "2026-12-28",
    "type": "note",

@@ -2,6 +2,18 @@
  "sector": "Cao-su",
  "entries": [
   {
+   "id": "ai-wk-Cao-su-2026-12-28",
+   "date": "2026-12-28",
+   "type": "weekly",
+   "title": "Tuần qua của ngành Cao su (21/12–27/12)",
+   "bodyHtml": "<p>Giá/số liệu tuần qua (so với điểm gần nhất tới 21/12/2026; chuỗi cuối tháng so với cuối tháng 11):</p><ul><li>STR 20 Thái Lan: 261 (18/12) → 261 (24/12) US cent/kg, -0,2%</li><li>TSR 20 Singapore: 260 (18/12) → 255 (24/12) US cent/kg, -2,0%</li></ul><p><i>Nguồn: data/daily-data.js và dữ liệu ngành trên dashboard, tính đến 27/12/2026.</i></p>",
+   "body": "Giá/số liệu tuần qua:\nSTR 20 Thái Lan: 261 (18/12) → 261 (24/12) US cent/kg, -0,2%\nTSR 20 Singapore: 260 (18/12) → 255 (24/12) US cent/kg, -2,0%",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "",
+   "ts": "2026-12-28T02:35:26.000Z"
+  },
+  {
    "id": "ai-px-Cao-su-sg_tsr20-2026-12-09",
    "date": "2026-12-09",
    "type": "data",

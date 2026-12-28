@@ -2,6 +2,18 @@
  "sector": "Van-tai-bien",
  "entries": [
   {
+   "id": "ai-wk-Van-tai-bien-2026-12-28",
+   "date": "2026-12-28",
+   "type": "weekly",
+   "title": "Tuần qua của ngành Vận tải biển (21/12–27/12)",
+   "bodyHtml": "<p>Giá/số liệu tuần qua (so với điểm gần nhất tới 21/12/2026; chuỗi cuối tháng so với cuối tháng 11):</p><ul><li>Baltic Dry Index: 3.079 (30/11) → 3.248 (24/12) điểm, +5,5%</li><li>Baltic Dirty Tanker Index: 5.040 (30/11) → 4.394 (24/12) điểm, -12,8%</li><li>Baltic Clean Tanker Index: 2.493 (30/11) → 2.581 (24/12) điểm, +3,5%</li></ul><p>Mục nhật ký trong 7 ngày:</p><ul><li>22/12: Baltic Dirty Tanker Index 4.315 điểm ngày 22/12/2026, −14,4% so với cuối tháng 11 (nháp)</li><li>24/12: Baltic Dirty Tanker Index −12,82% so với cuối tháng 11/2026: 4.394 điểm (nháp)</li></ul><p><i>Nguồn: data/daily-data.js và dữ liệu ngành trên dashboard, tính đến 27/12/2026.</i></p>",
+   "body": "Giá/số liệu tuần qua:\nBaltic Dry Index: 3.079 (30/11) → 3.248 (24/12) điểm, +5,5%\nBaltic Dirty Tanker Index: 5.040 (30/11) → 4.394 (24/12) điểm, -12,8%\nBaltic Clean Tanker Index: 2.493 (30/11) → 2.581 (24/12) điểm, +3,5%\nMục nhật ký trong 7 ngày: Baltic Dirty Tanker Index 4.315 điểm ngày 22/12/2026, −14,4% so với cuối tháng 11; Baltic Dirty Tanker Index −12,82% so với cuối tháng 11/2026: 4.394 điểm",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "",
+   "ts": "2026-12-28T02:35:26.000Z"
+  },
+  {
    "id": "ai-px-Van-tai-bien-bdti-2026-12-22",
    "date": "2026-12-22",
    "type": "data",

@@ -2,6 +2,18 @@
  "sector": "Dien",
  "entries": [
   {
+   "id": "ai-wk-Dien-2026-12-28",
+   "date": "2026-12-28",
+   "type": "weekly",
+   "title": "Tuần qua của ngành Điện (21/12–27/12)",
+   "bodyHtml": "<p>Giá/số liệu tuần qua (so với điểm gần nhất tới 21/12/2026; chuỗi cuối tháng so với cuối tháng 11):</p><ul><li>Than Newcastle: 155 (18/12) → 157 (24/12) USD/tấn, +1,2%</li><li>LNG JKM: 21,54 (18/12) → 20,36 (24/12) USD/MMBtu, -5,5%</li></ul><p><i>Nguồn: data/daily-data.js và dữ liệu ngành trên dashboard, tính đến 27/12/2026.</i></p>",
+   "body": "Giá/số liệu tuần qua:\nThan Newcastle: 155 (18/12) → 157 (24/12) USD/tấn, +1,2%\nLNG JKM: 21,54 (18/12) → 20,36 (24/12) USD/MMBtu, -5,5%",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "",
+   "ts": "2026-12-28T02:35:26.000Z"
+  },
+  {
    "id": "ai-px-Dien-lng_jkm-2026-12-17",
    "date": "2026-12-17",
    "type": "data",

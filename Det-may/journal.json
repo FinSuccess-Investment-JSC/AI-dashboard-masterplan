@@ -2,6 +2,18 @@
  "sector": "Det-may",
  "entries": [
   {
+   "id": "ai-wk-Det-may-2026-12-28",
+   "date": "2026-12-28",
+   "type": "weekly",
+   "title": "Tuần qua của ngành Dệt may (21/12–27/12)",
+   "bodyHtml": "<p>Giá/số liệu tuần qua (so với điểm gần nhất tới 21/12/2026; chuỗi cuối tháng so với cuối tháng 11):</p><ul><li>Bông ZCE: 15.610 (30/11) → 14.555 (25/12) CNY/tấn, -6,8%</li><li>Sợi cotton ZCE: 20.990 (30/11) → 20.060 (25/12) CNY/tấn, -4,4%</li><li>Xơ polyester PSF: 7.892 (30/11) → 7.618 (25/12) CNY/tấn, -3,5%</li></ul><p>Mục nhật ký trong 7 ngày:</p><ul><li>25/12: Bông ZCE −6,76% so với cuối tháng 11/2026: 14.555 CNY/tấn (nháp)</li></ul><p><i>Nguồn: data/daily-data.js và dữ liệu ngành trên dashboard, tính đến 27/12/2026.</i></p>",
+   "body": "Giá/số liệu tuần qua:\nBông ZCE: 15.610 (30/11) → 14.555 (25/12) CNY/tấn, -6,8%\nSợi cotton ZCE: 20.990 (30/11) → 20.060 (25/12) CNY/tấn, -4,4%\nXơ polyester PSF: 7.892 (30/11) → 7.618 (25/12) CNY/tấn, -3,5%\nMục nhật ký trong 7 ngày: Bông ZCE −6,76% so với cuối tháng 11/2026: 14.555 CNY/tấn",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "",
+   "ts": "2026-12-28T02:35:26.000Z"
+  },
+  {
    "id": "ai-px-Det-may-psf-2026-12-16",
    "date": "2026-12-16",
    "type": "data",
