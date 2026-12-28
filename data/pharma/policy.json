@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-18",
+ "as_of": "2026-12-28",
  "about": "Nguồn duy nhất của Bức tranh ngành › 05 Chính sách trang Dược & y tế (Duoc/app/pharma-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_pharma_policy.py → data/pharma-policy.js. Số trên chart tĩnh phải khớp đoạn trích trong evidence (hoặc ghi calc là phép tự tính); chart 1.2 và 2.1 tự tính từ data/pharma-financials.js và data/pharma-extra-data.js khi mở trang.",
  "groups": [
   {
@@ -40,11 +40,11 @@
    "block": "duoc-cs-01",
    "short": "Mốc hiệu lực",
    "title": "Những văn bản nào đã đổi luật chơi của ngành dược từ 2024, và đã có hiệu lực chưa?",
-   "insight": "Từ 21/11/2024 đến 26/10/2026 có 8 mốc đã tới: Luật Dược 44/2024 cho bán thuốc qua thương mại điện tử và lập chuỗi nhà thuốc thành loại hình kinh doanh riêng từ 01/07/2025; đợt gia hạn công bố 14/04/2025 giữ hơn 700 thuốc (603 thuốc sản xuất trong nước) đủ điều kiện dự thầu.",
+   "insight": "Từ 21/11/2024 đến 26/10/2026 có 8 mốc đã tới: Luật Dược 44/2024 cho bán thuốc qua thương mại điện tử và lập chuỗi nhà thuốc thành loại hình kinh doanh riêng từ 01/07/2025; đợt gia hạn công bố 14/04/2025 giữ hơn 700 thuốc (603 thuốc sản xuất trong nước) đủ điều kiện dự thầu. Ba mốc sắp tới trong quý 1/2027: hạn trình thông tư giá bán buôn 10/01, Thông tư 56/2026 với danh mục 279 thuốc ưu tiên thuốc trong nước có hiệu lực 15/01, luật sửa Luật Dược và Luật BHYT có hiệu lực 01/03.",
    "chart": {
     "type": "timeline",
-    "title": "Mốc pháp lý ngành dược 11/2024 – 12/2026",
-    "sub": "chấm đặc: đã diễn ra · màu theo nhóm chính sách · vạch đỏ: 02/12/2026",
+    "title": "Mốc pháp lý ngành dược 11/2024 – 03/2027",
+    "sub": "chấm đặc: đã diễn ra, chấm rỗng: sắp tới · màu theo nhóm chính sách · vạch đỏ: 28/12/2026",
     "items": [
      {
       "date": "2024-11-21",
@@ -101,6 +101,27 @@
       "t": "Đóng thầu tập trung quốc gia 2026–2028 (dự kiến)",
       "d": "4 gói, hơn 7.105 tỷ đồng",
       "ev": "dttt-close"
+     },
+     {
+      "date": "2027-01-10",
+      "grp": "mfg",
+      "t": "Hạn trình thông tư giá bán buôn thuốc",
+      "d": "Bộ Y tế; giá bán buôn dự kiến công bố trước khi bán lô đầu",
+      "ev": "wholesale-deadline"
+     },
+     {
+      "date": "2027-01-15",
+      "grp": "tender",
+      "t": "TT 56/2026 có hiệu lực: 279 thuốc ưu tiên",
+      "d": "thuốc có ít nhất 3 hãng trong nước đạt EU-GMP; thay Thông tư 03/2024",
+      "ev": "tt56"
+     },
+     {
+      "date": "2027-03-01",
+      "grp": "mfg",
+      "t": "Luật sửa Luật Dược, Luật BHYT có hiệu lực",
+      "d": "Quốc hội thông qua 21/11/2026",
+      "ev": "law-2026-eff"
      }
     ]
    },
@@ -187,6 +208,10 @@
     {
      "label": "VietTimes 11/12/2026: giá thuốc phải công khai",
      "url": "https://viettimes.vn/gia-thuoc-phai-cong-khai-nguoi-dan-co-the-tra-cuu-va-so-sanh-post209492.html"
+    },
+    {
+     "label": "Thông tư 56/2026/TT-BYT (toàn văn, Cổng thông tin Chính phủ)",
+     "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/56-byt.signed.pdf"
     }
    ]
   },
@@ -795,6 +820,24 @@
    "url": "https://thitruongtaichinhtiente.vn/gan-23-trieu-nguoi-tham-gia-bhxh-hon-99-trieu-nguoi-tham-gia-bhyt-87522.html",
    "opened_at": "2026-12-18",
    "quote": "Trong lĩnh vực BHYT, cả nước ghi nhận khoảng 187 triệu lượt khám, chữa bệnh BHYT trong 11 tháng, tăng 5,27% so với cùng kỳ năm trước. Chi phí khám, chữa bệnh BHYT đạt khoảng 166.814 tỷ đồng."
+  },
+  {
+   "id": "wholesale-deadline",
+   "url": "https://viettimes.vn/xac-dinh-gia-ban-thuoc-bang-phuong-phap-moi-post209387.html",
+   "opened_at": "2026-12-28",
+   "quote": "Bộ Y tế dự kiến ban hành thông tư quy định phương pháp để cơ sở sản xuất, cơ sở nhập khẩu làm căn cứ xác định giá bán buôn thuốc, với thời hạn trình trước ngày 10/1/2027."
+  },
+  {
+   "id": "tt56",
+   "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/56-byt.signed.pdf",
+   "opened_at": "2026-12-28",
+   "quote": "Điều 3. 1. Ban hành kèm theo Thông tư này danh mục 279 thuốc có ít nhất 03 hãng trong nước sản xuất trên dây chuyền sản xuất thuốc đáp ứng nguyên tắc, tiêu chuẩn EU-GMP hoặc tương đương EU-GMP … Điều 5. 1. Thông tư này có hiệu lực thi hành kể từ ngày 15 tháng 01 năm 2027. 2. Thông tư số 03/2024/TT-BYT … hết hiệu lực kể từ ngày Thông tư này có hiệu lực thi hành."
+  },
+  {
+   "id": "law-2026-eff",
+   "url": "https://viettimes.vn/xac-dinh-gia-ban-thuoc-bang-phuong-phap-moi-post209387.html",
+   "opened_at": "2026-12-28",
+   "quote": "3 Luật được Quốc hội khóa XVI thông qua ngày 21/11/2026 … nhóm Luật sửa đổi, bổ sung một số điều của Luật Trẻ em, Luật Người khuyết tật, Luật Khám bệnh, chữa bệnh, Luật Dược, Luật Người cao tuổi và Luật Bảo hiểm y tế có hiệu lực từ ngày 1/3/2027, dự kiến cần 4 văn bản hướng dẫn."
   }
  ]
 }

@@ -52,16 +52,18 @@ function timelineChart(c, W) {
     });
     return svg(W, H, c.title, g);
   }
-  const L = 16, R = 16, H = 300, AY = 150, t0 = T('2024-11-01'), t1 = T('2026-12-31'), X = t => L + (W - L - R) * (t - t0) / (t1 - t0);
-  let g = `<line x1="${L}" x2="${W - R}" y1="${AY}" y2="${AY}" class="axb"/>`;
-  yearTicks(t0, t1, X, 50).forEach(([y, x]) => { g += `<line x1="${x}" x2="${x}" y1="${AY - 4}" y2="${AY + 4}" class="axl"/>` + txt(x + 3, AY + 16, y, 'ax', 'start'); });
-  const xn = X(T(NOW)); g += `<line x1="${xn}" x2="${xn}" y1="${AY - 14}" y2="${AY + 14}" class="now"/>` + txt(xn + 4, AY + 28, 'Nay', 'nowl');
+  const L = 16, R = 16, t0 = T('2024-11-01'), t1 = Math.max(T('2026-12-31'), T(ev[ev.length - 1].date) + 45 * 864e5, T(NOW) + 30 * 864e5), X = t => L + (W - L - R) * (t - t0) / (t1 - t0);
   const xs = ev.map(e => X(T(e.date))), side = ev.map((_, i) => i % 2 ? 1 : -1);
   const wOf = e => Math.max(tw(e.t, 12) * 1.18, tw(dmy(e.date), 11)) + 14;
   const spanOf = (e, x) => x + wOf(e) > W - R ? [x - 6 - wOf(e), x + 4] : [x - 4, x + wOf(e)];
-  const laneUp = lanes(ev.map((e, i) => side[i] < 0 ? spanOf(e, xs[i]) : [1e9, 1e9]), 3), laneDn = lanes(ev.map((e, i) => side[i] > 0 ? spanOf(e, xs[i]) : [1e9, 1e9]), 3);
+  // Xếp làn riêng từng phía (trên, dưới) theo bề rộng nhãn để nhãn các mốc gần nhau không đè lên nhau (28/12/2026: thêm mốc 2027 làm dồn ở mép phải)
+  const laneOf = {}, nLane = {}; [-1, 1].forEach(sd => { const ix = ev.map((e, i) => i).filter(i => side[i] === sd); const ls = lanes(ix.map(i => spanOf(ev[i], xs[i])), 4); ls.forEach((l, k) => { laneOf[ix[k]] = l; }); nLane[sd] = ls.length ? Math.max(...ls) + 1 : 1; });
+  const AY = 34 + (nLane[-1] - 1) * 40 + 36, H = AY + 52 + (nLane[1] - 1) * 40 + 20;
+  let g = `<line x1="${L}" x2="${W - R}" y1="${AY}" y2="${AY}" class="axb"/>`;
+  yearTicks(t0, t1, X, 50).forEach(([y, x]) => { g += `<line x1="${x}" x2="${x}" y1="${AY - 4}" y2="${AY + 4}" class="axl"/>` + txt(x + 3, AY + 16, y, 'ax', 'start'); });
+  const xn = X(T(NOW)); g += `<line x1="${xn}" x2="${xn}" y1="${AY - 14}" y2="${AY + 14}" class="now"/>` + txt(xn + 4, AY + 28, 'Nay', 'nowl');
   ev.forEach((e, i) => {
-    const x = xs[i], up = side[i] < 0, ln = (i >> 1) % 3, c0 = col(e);
+    const x = xs[i], up = side[i] < 0, ln = laneOf[i] || 0, c0 = col(e);
     const y1 = up ? AY - 34 - ln * 40 : AY + 52 + ln * 40, w = wOf(e), ar = x + w > W - R, tx = ar ? x - 6 : x + 6, an = ar ? 'end' : 'start';
     g += `<line x1="${x}" x2="${x}" y1="${AY}" y2="${up ? y1 + 6 : y1 - 16}" stroke="${c0}" stroke-width="1.2" opacity=".55"/>`;
     g += past(e) ? `<circle cx="${x}" cy="${AY}" r="6" fill="${c0}"><title>${esc(e.d || '')}</title></circle>` : `<circle cx="${x}" cy="${AY}" r="6" fill="#fff" stroke="${c0}" stroke-width="2.5"/>`;
