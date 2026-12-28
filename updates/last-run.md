@@ -1,96 +1,79 @@
-# Lịch cập nhật — 27/12/2026 07:44
+# Lịch cập nhật — 28/12/2026 13:04
 
-- ⚠️ watcher pvn.news: HTTP 200
-- ⚠️ watcher vcbs.sector: HTTP 403
-- 🆕 news.public-investment: 20 mục mới — TPHCM: Giải ngân vốn đầu tư công vượt mốc 100% - Báo Sài Gòn Đầu Tư Tài Chính — https://news.google.com/rss/articles/CBMijgFBVV95cUxQUHd4VXd2clJ5YnVkcS1Fa3g4ZUhpeldPRUNvN1VEaHozd002c0N5UTBuZU5jYmdLcnEwU0N3VFF6RTFWVEVUTGdyRy1nbm0tREI5R2ZHRFJySVBWSzFYSERGNjE2Q25DMllGX1BNeFNRY0hIZzBMNHdNbkg3VU0tYkFSbUMyU0lCejBYVXlB?oc=5; Bộ Xây dựng lên dây cót giải ngân số vốn "khủng" giai đoạn 2026 - 2030 - dangcongsan.vn — https://news.google.com/rss/articles/CBMivwFBVV95cUxNUWM4Wm5CNWozLTFUX1dEZ0tvbTJIeExKdXF3QlFIY29pa3EyZTlCeHRlQ09sVS1uejlrVnNtUlhOUjNHeVVxZFdNSTVZSEVIWkZCTFZhSTgwdWVwSGZBMzV6MXVOd3R2NGtjWnc2NWpoNUFfLTQ0VGNXT0dzcUwzc0RvZjktVnpkQjNUczNhazFwVXpwMU9MUEpMUVg5emh4Q1hwbFo5RjhHazRXblJ3WHVTUmZMTXpBSHJmWE9XUQ?oc=5; Chấm điểm giải ngân: Đánh giá sát thực tế, rõ trách nhiệm - Thời báo Tài chính Việt Nam — https://news.google.com/rss/articles/CBMiowFBVV95cUxQTmpweDdlYS16dElKWjBRcVFvZmdNRW5lRW5jaDJFbVNrOGJOazY4Y2M5TG51b1RMVkxVMzRQMEJzRkVNNTNmdVVqdmFKa1I3Z29aRkE0NDFCX0Z1ejc5SE1WUzJVT19YVW1PN1p3V3RnREtqb1R6SkhDS1hBdEV1NWk1MS1JdTAzVnFMcDBGdk5VRW5FNWNqX1cwOEhIM2pRbldR?oc=5
-- 🆕 news.power-prices: 1 mục mới — Bộ Công Thương làm việc với Hà Tĩnh về triển khai Quy hoạch điện VIII điều chỉnh - Cổng thông tin điện tử tỉnh Hà Tĩnh — https://news.google.com/rss/articles/CBMixgFBVV95cUxNamlVVXdjdEFGZEJPdkZjWWNKN0tEOXhxVDkyeGdnNEVYdmtrTTBVZ0l3a0tfTTVZVWxGV2pZaHhsZ1VMUGpNc0U2azl3LWRNb2VRcEw4R3ltNXEyaDFIQU5MMHlPbm4zMGx4MUFILTk5VEV4cTBVdk1LVV9EamtQSEs5Y2w0VEFvU2E5MmlyVnVmREhBSzhWXzZnN3dGa0RabV9SX1lvdlVsUUdLSU0yM2xBZ0xDZmU0ck1ibTAzVnd1RjBFZ0E?oc=5
-- 🆕 news.pharma: 9 mục mới — Cục Quản lý Dược thu hồi 152 số tiếp nhận Phiếu công bố mỹ phẩm của 9 doanh nghiệp - Hangthat.vn — https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZEp4TjM4WjB0QVZieGxPdFlYWEdvdDZXVVFFdkk2MHQ3WWZXOVJTQllkNmVuR2FWaWJidFJkUG5zbFQtZmtpcElPbm4wcjhVZk1lWTU2SldKWGprUk5zeEh0WkR2TVlMd00tT3QtTEZzdW1QZTJOVlk5NnJYY3ZxTUczUHVoRmg5R2QySnFiZk04OF9rVFZfWjlLc2tSUWlLVm4zZlV0LXlxWkZ5WHp5endsUnhZbEFFLWNoV2pUTnJZQzVYLVh3YUdRbTgyTG5Zc0llWQ?oc=5; Có mặt khi người dân cần: Hạnh phúc giản dị của đội ngũ chuyên viên y tế tuyến đầu Long Châu - Báo Tuổi Trẻ — https://news.google.com/rss/articles/CBMizgFBVV95cUxONG9YcWhpNGVOMmMxZTdLdFRiS0Z2QlRXelcxQ1JnQVF1amR5akRWVXhtRTVJNFBZR2dzSHc2ZjhaOS1hNjhqMFIxLXFmM1dtTW5xSVdtTjhOdmZzTVRhaW0waWhNSlEzMDBQZnpfYWF5NnpwRkhkdS1McWcyZXJHSXBua2RSTlQzcXNpOGRiaUVFMm1wQ05rWV9sNkJWTVY1Y2U3UWplMFp4ZnBKZUxBRFoxTDFTYXh3SjlZeEdtRTRYWlVfTnNQR1EteVVqQQ?oc=5; NSND Bạch Tuyết, Hari Won cùng Long Châu lan tỏa thông điệp chủ động tầm soát ung thư - Báo Dân trí — https://news.google.com/rss/articles/CBMi0wFBVV95cUxOVHZGSTRjem5GR3dCQVRuMF9QMTVrT2lyaVdHcVpZVThYU1lqaUFlck1zMnpRNjN1cndxeHBVMFpWNVlkOTVZNzVQTEZTeV9ZTGR2cWloOWZubHJLSEZ1LXo5WGlUOEZIXzlKM05UMzktekZJcmNTTWFscmJVZVF0NEhsTVMxYlVzYWI4ZjN1bk9SMEZwam9xUjhnMDJmbHdLSVNacURFZ1E3WnVzeTVmMzJ6aEVrX0FEaWJwcmd0TlQwWU9JTVQ1enloNHd4UF9EaF9r?oc=5
-- Hàng chờ: B 13 mục (lần đầu 0, cũ nhất 6 ngày) · C,D 66 mục (lần đầu 0, cũ nhất 7 ngày)
-- ❌ oil.eia-spot lỗi 4 ngày: brent, wti, gasoline, diesel
-- ❌ oil.steo lỗi 6 ngày: opec_capacity, world_balance
-- ❌ bank.eximbank lỗi 6 ngày: bank_eximbank
-- ❌ power.picture-derived lỗi 4 ngày: henry_hub
-- ❌ power.overview-derived lỗi 4 ngày: henry_hub
-- → hàng chờ [B] bank.wi.daily: lịch 25/12 07:00
+- Hàng chờ: B 13 mục (lần đầu 0, cũ nhất 7 ngày) · C,D 60 mục (lần đầu 0, cũ nhất 8 ngày)
+- → hàng chờ [B] bank.wi.daily: lịch 28/12 07:00
+- → hàng chờ [B] bank.wi.monthly: lịch 28/12 07:00
 - → hàng chờ [D] oil.ai.cycle: đổi đáng kể: brent.value: 83.33 → 93.05
 - → hàng chờ [D] oil.ai.regime: đổi đáng kể: brent.value: 83.33 → 93.05
 - → hàng chờ [D] oil.ai.channels: đổi đáng kể: brent.value: 83.33 → 93.05; retail_fuel.ron95: 18040 → 18630
 - → hàng chờ [D] bank.ai.read: sau bank.wi.daily, bank.wi.monthly
-- → hàng chờ [C] power.evn-reservoirs: lịch 21/12 07:00
-- → hàng chờ [C] power.policy: watcher báo có công bố mới
-- → hàng chờ [C] power.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] realestate.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] textile.trade-tariff: lịch 21/12 07:00
-- → hàng chờ [C] textile.orders-brands: lịch 21/12 07:00
-- → hàng chờ [C] textile.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] port.freight: lịch 21/12 07:00
-- → hàng chờ [C] port.projects: lịch 21/12 07:00
+- → hàng chờ [C] power.evn-reservoirs: lịch 28/12 07:00
+- → hàng chờ [C] power.policy: lịch 28/12 07:00
 - → hàng chờ [C] port.corridors: lịch 20/12 07:00
-- → hàng chờ [C] port.hah: lịch 20/12 07:00
-- → hàng chờ [C] seafood.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] shipping.rates: lịch 21/12 07:00
-- → hàng chờ [C] shipping.hot-topics: lịch 21/12 07:00
+- → hàng chờ [C] seafood.hot-topics: lịch 28/12 07:00
+- → hàng chờ [C] shipping.rates: lịch 28/12 07:00
+- → hàng chờ [C] shipping.hot-topics: lịch 28/12 07:00
 - → hàng chờ [D] shipping.ai.cycle: số liệu nền đổi: hormuz, bab_el_mandeb
-- → hàng chờ [C] steel.policy: watcher báo có công bố mới
-- → hàng chờ [C] steel.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] construction.disbursement: watcher báo có công bố mới
-- → hàng chờ [C] construction.policy: watcher báo có công bố mới
-- → hàng chờ [C] construction.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] retail.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] pharma.market: watcher báo có công bố mới
-- → hàng chờ [C] pharma.policy: watcher báo có công bố mới
-- → hàng chờ [B] realestate.wi.daily: lịch 25/12 07:00
-- → hàng chờ [B] textile.wi.daily: lịch 25/12 07:00
-- → hàng chờ [B] seafood.wi.monthly: lịch 27/12 07:00
-- → hàng chờ [B] port.wi.valuation: lịch 25/12 07:00
-- → hàng chờ [B] agri.wi.valuation: lịch 25/12 07:00
-- → hàng chờ [B] seafood.wi.valuation: lịch 25/12 07:00
-- → hàng chờ [B] shipping.wi.daily: lịch 25/12 07:00
-- → hàng chờ [B] shipping.wi.valuation: lịch 25/12 07:00
-- → hàng chờ [B] pharma.wi.valuation: lịch 25/12 07:00
-- → hàng chờ [C] livestock.policy: lịch 21/12 07:00
-- → hàng chờ [C] livestock.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] construction.disbursement-race: lịch 21/12 07:00
-- → hàng chờ [C] dairy.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] auto.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] pharma.calendar: lịch 21/12 08:30
-- → hàng chờ [C] plastic.hot-topics: lịch 21/12 07:00
-- → hàng chờ [C] aviation.documents: lịch 21/12 07:00
-- → hàng chờ [B] chloralkali.wi.p4: lịch 21/12 07:00
-- → hàng chờ [B] chloralkali.wi.naoh: lịch 21/12 07:00
-- → hàng chờ [C] oil.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] shipping.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] port.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] realestate.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] textile.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] seafood.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] sugar.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] beer.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] dairy.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] livestock.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] aviation.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] retail.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] plastic.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] auto.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] rubber.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] fertilizer.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] steel.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] pharma.hot-news: lịch 21/12 08:30
-- → hàng chờ [C] agri.hot-news: lịch 21/12 08:30
-- → hàng chờ [B] steel.wi.daily: lịch 25/12 07:00
-- Hàng chờ Claude: 81 mục — port.corridors, port.hah, power.evn-reservoirs, power.hot-topics, realestate.hot-topics, textile.trade-tariff, textile.orders-brands, textile.hot-topics, port.freight, port.projects
+- → hàng chờ [C] steel.hot-topics: lịch 28/12 07:00
+- → hàng chờ [B] steel.wi.weekly: lịch 28/12 07:00
+- → hàng chờ [C] construction.hot-topics: lịch 28/12 07:00
+- → hàng chờ [C] retail.hot-topics: lịch 28/12 07:00
+- → hàng chờ [B] realestate.wi.daily: lịch 28/12 07:00
+- → hàng chờ [B] realestate.wi.weekly: lịch 28/12 07:00
+- → hàng chờ [B] textile.wi.daily: lịch 28/12 07:00
+- → hàng chờ [B] textile.wi.weekly: lịch 28/12 07:00
+- → hàng chờ [B] port.wi.weekly: lịch 28/12 07:00
+- → hàng chờ [B] agri.wi.weekly: lịch 28/12 07:00
+- → hàng chờ [B] seafood.wi.monthly: lịch 28/12 07:00
+- → hàng chờ [B] seafood.wi.weekly: lịch 28/12 07:00
+- → hàng chờ [B] port.wi.valuation: lịch 28/12 07:00
+- → hàng chờ [B] agri.wi.valuation: lịch 28/12 07:00
+- → hàng chờ [B] seafood.wi.valuation: lịch 28/12 07:00
+- → hàng chờ [B] shipping.wi.daily: lịch 28/12 07:00
+- → hàng chờ [B] shipping.wi.weekly: lịch 28/12 07:00
+- → hàng chờ [B] shipping.wi.valuation: lịch 28/12 07:00
+- → hàng chờ [B] construction.wi.weekly: lịch 28/12 07:00
+- → hàng chờ [B] materials.wi.steel_brand: lịch 28/12 07:00
+- → hàng chờ [B] construction.wi.valuation: lịch 28/12 07:00
+- → hàng chờ [B] insurance.wi.weekly: lịch 28/12 07:00
+- → hàng chờ [B] insurance.wi.valuation: lịch 28/12 07:00
+- → hàng chờ [B] retail.wi.weekly: lịch 28/12 07:00
+- → hàng chờ [B] retail.wi.valuation: lịch 28/12 07:00
+- → hàng chờ [B] pharma.wi.valuation: lịch 28/12 07:00
+- → hàng chờ [C] livestock.policy: lịch 28/12 07:00
+- → hàng chờ [C] livestock.hot-topics: lịch 28/12 07:00
+- → hàng chờ [C] construction.disbursement-race: lịch 28/12 07:00
+- → hàng chờ [B] retail.wi.gold: lịch 28/12 07:00
+- → hàng chờ [C] dairy.hot-topics: lịch 28/12 07:00
+- → hàng chờ [C] auto.hot-topics: lịch 28/12 07:00
+- → hàng chờ [C] pharma.calendar: lịch 28/12 08:30
+- → hàng chờ [C] plastic.hot-topics: lịch 28/12 07:00
+- → hàng chờ [C] aviation.caa: lịch 28/12 09:00
+- → hàng chờ [C] aviation.documents: lịch 28/12 07:00
+- → hàng chờ [B] chloralkali.wi.p4: lịch 28/12 07:00
+- → hàng chờ [B] chloralkali.wi.naoh: lịch 28/12 07:00
+- → hàng chờ [C] oil.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] shipping.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] port.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] realestate.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] textile.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] seafood.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] sugar.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] beer.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] dairy.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] livestock.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] aviation.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] retail.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] plastic.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] auto.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] rubber.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] fertilizer.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] steel.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] pharma.hot-news: lịch 28/12 08:30
+- → hàng chờ [C] agri.hot-news: lịch 28/12 08:30
+- → hàng chờ [B] steel.wi.daily: lịch 28/12 07:00
+- Hàng chờ Claude: 73 mục — port.corridors, power.evn-reservoirs, seafood.hot-topics, shipping.rates, shipping.hot-topics, steel.hot-topics, construction.hot-topics, retail.hot-topics, pharma.wi.valuation, livestock.policy
 
 ## Cảnh báo
 
-- ⚠️ Watcher pvn.news không đọc được trang (HTTP 200)
-- ⚠️ Watcher vcbs.sector không đọc được trang (HTTP 403)
-- 📈 Hàng chờ C,D: tăng 48 mục trong 7 ngày. Cách xử lý: thêm một giờ chạy cho routine tài liệu 13:00 (cùng prompt) hoặc tăng TAKE.
-
-## Thông báo CI 27/12 09:31
-
-- ⚠️ Watcher pvn.news không đọc được trang (HTTP 200)
-- ⚠️ Watcher vcbs.sector không đọc được trang (HTTP 403)
-- 📈 Hàng chờ C,D: tăng 48 mục trong 7 ngày. Cách xử lý: thêm một giờ chạy cho routine tài liệu 13:00 (cùng prompt) hoặc tăng TAKE.
-- 🆕 news.public-investment: 20 mục mới — TPHCM: Giải ngân vốn đầu tư công vượt mốc 100% - Báo Sài Gòn Đầu Tư Tài Chính — https://news.google.com/rss/articles/CBMijgFBVV95cUxQUHd4VXd2clJ5YnVkcS1Fa3g4ZUhpeldPRUNvN1VEaHozd002c0N5UTBuZU5jYmdLcnEwU0N3VFF6RTFWVEVUTGdyRy1nbm0tREI5R2ZHRFJySVBWSzFYSERGNjE2Q25DMllGX1BNeFNRY0hIZzBMNHdNbkg3VU0tYkFSbUMyU0lCejBYVXlB?oc=5; Bộ Xây dựng lên dây cót giải ngân số vốn "khủng" giai đoạn 2026 - 2030 - dangcongsan.vn — https://news.google.com/rss/articles/CBMivwFBVV95cUxNUWM4Wm5CNWozLTFUX1dEZ0tvbTJIeExKdXF3QlFIY29pa3EyZTlCeHRlQ09sVS1uejlrVnNtUlhOUjNHeVVxZFdNSTVZSEVIWkZCTFZhSTgwdWVwSGZBMzV6MXVOd3R2NGtjWnc2NWpoNUFfLTQ0VGNXT0dzcUwzc0RvZjktVnpkQjNUczNhazFwVXpwMU9MUEpMUVg5emh4Q1hwbFo5RjhHazRXblJ3WHVTUmZMTXpBSHJmWE9XUQ?oc=5; Chấm điểm giải ngân: Đánh giá sát thực tế, rõ trách nhiệm - Thời báo Tài chính Việt Nam — https://news.google.com/rss/articles/CBMiowFBVV95cUxQTmpweDdlYS16dElKWjBRcVFvZmdNRW5lRW5jaDJFbVNrOGJOazY4Y2M5TG51b1RMVkxVMzRQMEJzRkVNNTNmdVVqdmFKa1I3Z29aRkE0NDFCX0Z1ejc5SE1WUzJVT19YVW1PN1p3V3RnREtqb1R6SkhDS1hBdEV1NWk1MS1JdTAzVnFMcDBGdk5VRW5FNWNqX1cwOEhIM2pRbldR?oc=5
-- 🆕 news.power-prices: 1 mục mới — Bộ Công Thương làm việc với Hà Tĩnh về triển khai Quy hoạch điện VIII điều chỉnh - Cổng thông tin điện tử tỉnh Hà Tĩnh — https://news.google.com/rss/articles/CBMixgFBVV95cUxNamlVVXdjdEFGZEJPdkZjWWNKN0tEOXhxVDkyeGdnNEVYdmtrTTBVZ0l3a0tfTTVZVWxGV2pZaHhsZ1VMUGpNc0U2azl3LWRNb2VRcEw4R3ltNXEyaDFIQU5MMHlPbm4zMGx4MUFILTk5VEV4cTBVdk1LVV9EamtQSEs5Y2w0VEFvU2E5MmlyVnVmREhBSzhWXzZnN3dGa0RabV9SX1lvdlVsUUdLSU0yM2xBZ0xDZmU0ck1ibTAzVnd1RjBFZ0E?oc=5
-- 🆕 news.pharma: 9 mục mới — Cục Quản lý Dược thu hồi 152 số tiếp nhận Phiếu công bố mỹ phẩm của 9 doanh nghiệp - Hangthat.vn — https://news.google.com/rss/articles/CBMi1AFBVV95cUxQZEp4TjM4WjB0QVZieGxPdFlYWEdvdDZXVVFFdkk2MHQ3WWZXOVJTQllkNmVuR2FWaWJidFJkUG5zbFQtZmtpcElPbm4wcjhVZk1lWTU2SldKWGprUk5zeEh0WkR2TVlMd00tT3QtTEZzdW1QZTJOVlk5NnJYY3ZxTUczUHVoRmg5R2QySnFiZk04OF9rVFZfWjlLc2tSUWlLVm4zZlV0LXlxWkZ5WHp5endsUnhZbEFFLWNoV2pUTnJZQzVYLVh3YUdRbTgyTG5Zc0llWQ?oc=5; Có mặt khi người dân cần: Hạnh phúc giản dị của đội ngũ chuyên viên y tế tuyến đầu Long Châu - Báo Tuổi Trẻ — https://news.google.com/rss/articles/CBMizgFBVV95cUxONG9YcWhpNGVOMmMxZTdLdFRiS0Z2QlRXelcxQ1JnQVF1amR5akRWVXhtRTVJNFBZR2dzSHc2ZjhaOS1hNjhqMFIxLXFmM1dtTW5xSVdtTjhOdmZzTVRhaW0waWhNSlEzMDBQZnpfYWF5NnpwRkhkdS1McWcyZXJHSXBua2RSTlQzcXNpOGRiaUVFMm1wQ05rWV9sNkJWTVY1Y2U3UWplMFp4ZnBKZUxBRFoxTDFTYXh3SjlZeEdtRTRYWlVfTnNQR1EteVVqQQ?oc=5; NSND Bạch Tuyết, Hari Won cùng Long Châu lan tỏa thông điệp chủ động tầm soát ung thư - Báo Dân trí — https://news.google.com/rss/articles/CBMi0wFBVV95cUxOVHZGSTRjem5GR3dCQVRuMF9QMTVrT2lyaVdHcVpZVThYU1lqaUFlck1zMnpRNjN1cndxeHBVMFpWNVlkOTVZNzVQTEZTeV9ZTGR2cWloOWZubHJLSEZ1LXo5WGlUOEZIXzlKM05UMzktekZJcmNTTWFscmJVZVF0NEhsTVMxYlVzYWI4ZjN1bk9SMEZwam9xUjhnMDJmbHdLSVNacURFZ1E3WnVzeTVmMzJ6aEVrX0FEaWJwcmd0TlQwWU9JTVQ1enloNHd4UF9EaF9r?oc=5
+- 📈 Hàng chờ C,D: tăng 38 mục trong 7 ngày. Cách xử lý: thêm một giờ chạy cho routine tài liệu 13:00 (cùng prompt) hoặc tăng TAKE.

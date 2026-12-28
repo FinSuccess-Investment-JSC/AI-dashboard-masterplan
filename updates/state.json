@@ -213,9 +213,10 @@
    "quiet": 1
   },
   "power.hot-topics": {
-   "lastAttempt": "2026-12-18T13:07:09+07:00",
-   "lastSuccess": "2026-12-18T13:07:09+07:00",
-   "lastNote": "NOAA 10/12/2026 đã có trên trang (dien-21). Thêm dòng 03/11/2026 vào dien-22 (EVN tích nước hồ lên MNDBT cuối năm; Quảng Trạch I 1.403 MW cơ bản hoàn thành, đã phát 620 triệu kWh, mục tiêu COD 2 tổ máy 2026); dien-26 Quảng Trạch II: đã khởi công, TKKT trình quý IV/2026 (EVN 03/11/2026). Không thấy tin mới T11–12 cho Hiệp Phước, LNG Quảng Ninh, hạt nhân, gió ngoài khơi, FIT."
+   "lastAttempt": "2026-12-28T13:01:36+07:00",
+   "lastSuccess": "2026-12-28T13:01:36+07:00",
+   "lastNote": "NOAA 10/12/2026 đã có sẵn trong trang (bản kế 14/01/2027); 3 tín hiệu MOIT về nghị định xuất xứ không liên quan ngành điện; chỉ cập nhật ngày kiểm 28/12",
+   "quiet": 1
   },
   "power.ai.cycle": {
    "lastAttempt": "2026-12-18T11:41:28+07:00",
@@ -270,10 +271,10 @@
    "quiet": 0
   },
   "realestate.hot-topics": {
-   "lastAttempt": "2026-12-18T11:41:44+07:00",
-   "lastSuccess": "2026-12-18T11:41:44+07:00",
-   "lastNote": "bds-23 thêm mốc 18/12 (83% dự án chung cư HN giảm giá rao, lãi thả nổi 14–16%); bds-24 thêm mốc 17/12 (Đồng Nai 14.780 căn NOXH 2026).",
-   "quiet": 0
+   "lastAttempt": "2026-12-28T13:02:53+07:00",
+   "lastSuccess": "2026-12-28T13:02:53+07:00",
+   "lastNote": "3 luật BĐS (thông qua 21/11, hiệu lực 01/07/2027, giá đất mới 01/01/2028) đã có trong trang; tìm thêm không có mốc mới",
+   "quiet": 1
   },
   "realestate.ai.cycle": {
    "lastAttempt": "2026-10-28T18:13:36+07:00",
@@ -281,10 +282,12 @@
    "lastNote": "Q3/2026 BXD: 92.004 giao dịch (=92% Q2), tồn kho 51.950"
   },
   "power.evn-reservoirs": {
-   "lastAttempt": "2026-12-18T11:41:29+07:00",
+   "lastAttempt": "2026-12-28T13:01:43+07:00",
    "lastSuccess": "2026-12-18T11:41:29+07:00",
    "lastNote": "fetch_hydro_reservoirs.py --backfill-from 2026-12-07: lưu thêm 15, 16, 17, 18/12/2026 (39 hồ/ngày); 12 và 13/12 không có mẫu trong ±2h quanh 00h. update_hydro_reservoirs.py dựng lại, mẫu mới nhất 18/12/2026.",
-   "quiet": 0
+   "quiet": 0,
+   "lastError": "evn.com.vn chặn IP cloud; raw mới nhất 18/12/2026, chờ launchd trên Mac (hydro_capture_run.sh) backfill",
+   "attempts": 1
   },
   "power.market-fmp": {
    "lastAttempt": "2026-12-18T11:41:30+07:00",
@@ -311,16 +314,16 @@
    "quiet": 0
   },
   "textile.trade-tariff": {
-   "lastAttempt": "2026-12-18T11:41:45+07:00",
-   "lastSuccess": "2026-12-18T11:41:45+07:00",
-   "lastNote": "OTEXA 10T/2026 (TBS 09/12, Textile Focus 10/12, số khớp nhau): tổng NK may mặc Mỹ 63,61 tỷ USD −4,59% (lượng −6,35%, đơn giá +1,87%); VN 14,26 tỷ +0,62% (thị phần tự tính 22,4%), TQ 7,78 tỷ −18,08% (12,2%), Bangladesh 6,92 tỷ −2,29% (10,88%), Ấn Độ 3,38 tỷ −23,12% (5,3%). Thêm cột 10T/2026 vào chUsShare (dm-20), thay bảng 8T bằng 10T. trade.json: thêm kỳ 10M/2026, thêm 2 dòng thuế (đề xuất Mục 301",
-   "quiet": 0
+   "lastAttempt": "2026-12-28T13:02:53+07:00",
+   "lastSuccess": "2026-12-28T13:02:53+07:00",
+   "lastNote": "Trang đã cập nhật 18/12 (ART 14/12, Section 301 12,5%); tìm 28/12 chưa thấy mức thuế cuối cùng mới",
+   "quiet": 1
   },
   "textile.orders-brands": {
-   "lastAttempt": "2026-12-18T11:41:45+07:00",
-   "lastSuccess": "2026-12-18T11:41:45+07:00",
-   "lastNote": "orders.json + chart chBrands (dm-28), bảng, insight AI 18/12: Nike Q1 FY27 (−3%/−4%) → Q2 FY27 tồn kho 7,5 tỷ USD −3%, DT −11% (PR 17/12/2026); Adidas Q2 (+13/+13) → Q3/2026 tồn kho 5.739 tr EUR +5%, DT +9% (PR 29/10); Inditex H1 (+9,3/+7,6) → 9T FY26 tồn kho 5.102 tr EUR +13,4%, DT +8,4% (Modaes 02/12); Gap Q2 (0/−2) → Q3 FY26 2.305 tr USD −6%, DT +2% (8-K 19/11); Fast Retailing Q3 → FY2026 tồn k",
-   "quiet": 0
+   "lastAttempt": "2026-12-28T13:02:53+07:00",
+   "lastSuccess": "2026-12-28T13:02:53+07:00",
+   "lastNote": "Nike Q2 FY27, Inditex 9M đã có (18/12); chưa có kỳ báo cáo nhãn hàng mới",
+   "quiet": 1
   },
   "textile.policy": {
    "lastAttempt": "2026-12-18T11:41:46+07:00",
@@ -329,10 +332,10 @@
    "quiet": 0
   },
   "textile.hot-topics": {
-   "lastAttempt": "2026-12-17T13:02:52+07:00",
-   "lastSuccess": "2026-12-17T13:02:52+07:00",
-   "lastNote": "dm-t1: USTR 25/11 đề xuất Mục 301 tới 35%, ART kết thúc đàm phán; dm-t2: 11T/2026 XK 43,61 tỷ USD +4,3% (VITAS ước). dm-t3..t7 chưa tìm thấy mốc mới",
-   "quiet": 0
+   "lastAttempt": "2026-12-28T13:02:53+07:00",
+   "lastSuccess": "2026-12-28T13:02:53+07:00",
+   "lastNote": "Hot topics cập nhật 18/12, chưa có mốc mới đã xác minh",
+   "quiet": 1
   },
   "textile.ai.cycle": {
    "lastAttempt": "2026-10-28T18:13:37+07:00",
@@ -346,10 +349,10 @@
    "quiet": 0
   },
   "port.freight": {
-   "lastAttempt": "2026-12-18T11:41:40+07:00",
-   "lastSuccess": "2026-12-18T11:41:40+07:00",
-   "lastNote": "Mở trang Drewry bằng curl từ máy VN: WCI 17/12/2026 = 4.609 USD/FEU (+6%), Rotterdam 4.869, Genoa 6.670 (+15%), LA 6.316, NY 7.660. Bản CI (data/raw/public/drewry-wci-weekly.json) thiếu Rotterdam/Genoa vì câu gộp → thêm tay vào raw + vá data/port-public-data.js/.json cho tuần 17/12. KPI tĩnh trong HTML 4.429 (29/10) → 4.609 (17/12). Chart/bảng tự lấy từ bundle.",
-   "quiet": 0
+   "lastAttempt": "2026-12-28T13:02:18+07:00",
+   "lastSuccess": "2026-12-28T13:02:18+07:00",
+   "lastNote": "Drewry WCI trang vẫn ghi 17/12/2026 (4.609 USD/FEU, +6%), đã có trong trang",
+   "quiet": 1
   },
   "port.throughput": {
    "lastAttempt": "2026-12-23T13:02:27+07:00",
@@ -364,10 +367,10 @@
    "quiet": 1
   },
   "port.projects": {
-   "lastAttempt": "2026-12-17T13:03:30+07:00",
-   "lastSuccess": "2026-12-17T13:03:30+07:00",
-   "lastNote": "cg-42: thêm dòng Cái Mép Hạ hạ lưu (Vingroup) 204.658 tỷ, 23,4 triệu TEU, 7/2031 (Người Quan Sát 15/12). Lưu ý: bài ghi Cái Mép Hạ Geleximco 50.820 tỷ/2 triệu TEU, bảng đang 50.200/~11 triệu — chưa sửa, cần mở nguồn gốc",
-   "quiet": 0
+   "lastAttempt": "2026-12-28T13:02:53+07:00",
+   "lastSuccess": "2026-12-28T13:02:53+07:00",
+   "lastNote": "Gemalink 2 (Q4/2027), Cần Giờ (lùi sang 2027) đã đúng trong trang; không có tiến độ mới tháng 12",
+   "quiet": 1
   },
   "port.hot-topics": {
    "lastAttempt": "2026-12-17T13:04:20+07:00",
@@ -961,10 +964,12 @@
   "chloralkali.financials": {},
   "aviation.valuation": {},
   "port.corridors": {
-   "lastAttempt": "2026-12-18T11:41:41+07:00",
+   "lastAttempt": "2026-12-28T13:02:53+07:00",
    "lastSuccess": "2026-12-18T11:41:41+07:00",
    "lastNote": "Rà soát: Lạch Huyện bến 9–10 'approved' → 'construction' (khởi công 23/11/2026, chủ đầu tư CTCP Đầu tư Cảng Lạch Huyện = Xuân Cầu – PSA, 24.845 tỷ, 4,5 triệu TEU/năm cả bến 9–12; LSVN 25/11); bến 11–12 sửa ghi chú nhà đầu tư (trước ghi 'chưa chọn'). Cần Giờ: thêm mốc khởi công 2027. Các số khác (công suất, độ sâu, sản lượng) không thấy kỳ mới. build_port_corridors.py OK.",
-   "quiet": 0
+   "quiet": 0,
+   "lastError": "Chưa xác minh số mới: vpa.org.vn chuyển hướng/không có bảng số liệu; cần mở báo cáo cảng vụ/doanh nghiệp thủ công",
+   "attempts": 1
   },
   "seafood.group-margin": {
    "lastAttempt": "2026-12-18T11:41:47+07:00",
@@ -1432,10 +1437,10 @@
    "quiet": 1
   },
   "port.hah": {
-   "lastAttempt": "2026-12-18T11:41:42+07:00",
-   "lastSuccess": "2026-12-18T11:41:42+07:00",
-   "lastNote": "Đội tàu đã có Green View (21 tàu, 35.700 TEU) — không đổi. Giá thuê thị trường: thêm HARPEX 11/12/2026 (chỉ số 2.589; 1.700 TEU 36.000, 2.500 TEU 47.000, 2.700 TEU 49.000 USD/ngày) và New ConTex 17/12/2026 (1.714 điểm; 1.800 TEU 39.621, 2.500 TEU 41.202). Không có hợp đồng thuê mới/tái ký công bố sau 01/11. NQ HĐQT 26/11 (vay hợp vốn tối đa 121,24 triệu USD cho 2 tàu 7.100 TEU) và 17/12 (SBLC 124,",
-   "quiet": 0
+   "lastAttempt": "2026-12-28T13:02:28+07:00",
+   "lastSuccess": "2026-12-28T13:02:28+07:00",
+   "lastNote": "HARPEX trang hiện cùng giá hàng 11/12 (2.589; 1.700 TEU 36.000), không có dòng mới đã xác minh; New ConTex đã có đến 17/12",
+   "quiet": 1
   },
   "textile.eurostat.monthly": {},
   "materials.ivc.quarterly": {},
@@ -6653,105 +6658,9 @@
    "signals": []
   },
   {
-   "id": "port.hah",
-   "tier": "C",
-   "title": "HAH: đội tàu, lịch bàn giao tàu mới, hợp đồng cho thuê, giá thuê tàu thị trường",
-   "since": "2026-12-20T07:43:09+07:00",
-   "reasons": [
-    "lịch 20/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "power.evn-reservoirs",
    "tier": "C",
    "title": "Hồ thủy điện EVN · ảnh chụp 00h, trung bình tháng",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "power.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng: El Niño & thủy văn, giá điện & EVN, chuyển dịch năng lượng",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": [
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Longform | TS Lê Quốc Phương: Nghị định 384/2026/NĐ-CP là bước chuyển trong quản lý xuất xứ hàng hóa — /tin-tuc/ts-le-quoc-phuong-nghi-dinh-384-la-buoc-chuyen-trong-quan-ly-xuat-xu-hang-hoa.html"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Bộ Công Thương phổ biến Nghị định 449/2026/NĐ-CP về xuất xứ hàng hoá đến doanh nghiệp Gia Lai — /tin-tuc/bo-cong-thuong-pho-bien-nghi-dinh-449-2026-nd-cp-ve-xuat-xu-hang-hoa-den-doanh-nghiep-gia-lai.html"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Chính phủ ban hành Nghị định mới về xuất xứ hàng hóa, kịp thời tháo gỡ khó khăn cho doanh nghiệp — /tin-tuc/chinh-phu-ban-hanh-nghi-dinh-moi-ve-xuat-xu-hang-hoa-kip-thoi-thao-go-kho-khan-cho-doanh-nghiep.html"
-    }
-   ]
-  },
-  {
-   "id": "realestate.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng: dự án tồn đọng, giá nhà, bảng giá đất, NOXH, KCN & thuế quan, tái cấu trúc nợ; dự án theo dõi",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "textile.trade-tariff",
-   "tier": "C",
-   "title": "Thuế Mỹ (Mục 301, danh sách miễn trừ, hạn ngạch đối thủ), FTA, xuất xứ; nhập khẩu may mặc Mỹ (OTEXA); VITAS theo thị trường",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "textile.orders-brands",
-   "tier": "C",
-   "title": "Tồn kho, doanh thu nhãn hàng (Nike, Adidas, H&M, Inditex, Gap, Fast Retailing…); tín hiệu đơn hàng VITAS, Vinatex",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "textile.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng dệt may: thuế Mỹ, dịch chuyển đơn, phòng vệ sợi, bông, lao động, EU xanh, Bangladesh",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "port.freight",
-   "tier": "C",
-   "title": "Cước container Drewry WCI theo tuyến, SCFI; giá thuê tàu nếu có nguồn",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "port.projects",
-   "tier": "C",
-   "title": "Dự án cảng mới: Lạch Huyện, Nam Đình Vũ, Gemalink, Cái Mép Hạ, Cần Giờ, Liên Chiểu, Long Thành",
    "since": "2026-12-21T07:44:10+07:00",
    "reasons": [
     "lịch 21/12 07:00"
@@ -8294,7 +8203,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-27T07:44:28+07:00",
+ "updatedAt": "2026-12-28T13:04:05+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -8490,7 +8399,22 @@
     "oldestDays": 7,
     "stuck": 0
    }
+  },
+  {
+   "at": "2026-12-28T13:04:05+07:00",
+   "B": {
+    "items": 13,
+    "firstReview": 0,
+    "oldestDays": 7,
+    "stuck": 0
+   },
+   "C,D": {
+    "items": 60,
+    "firstReview": 0,
+    "oldestDays": 8,
+    "stuck": 0
+   }
   }
  ],
- "healthAlertedOn": "2026-12-27"
+ "healthAlertedOn": "2026-12-28"
 }
