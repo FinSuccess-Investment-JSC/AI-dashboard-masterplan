@@ -1,0 +1,44 @@
+{
+  "dataset": "trade_mirror",
+  "title": "Xuất khẩu bia HS 2203 theo nước nhập khẩu báo cáo",
+  "unit": "triệu USD",
+  "scope": "Tổng giá trị các nước nhập khẩu khai báo với UN Comtrade là nhập từ Việt Nam, HS 2203, giá CIF, mọi nước báo cáo (số ngược, mirror). Dùng vì Việt Nam chưa nộp số 2024, 2025 cho Comtrade. Thấp hơn số Việt Nam tự báo cáo khoảng 15–20% (2023: 95,7 so 117,5 triệu USD) vì vài nước nhập lớn như Indonesia không báo cáo; năm mới nhất còn thiếu nước chưa nộp, số sẽ tăng khi cập nhật. Chiều nhập khẩu không dùng: số các nước khai xuất sang Việt Nam gấp 3–4 lần số Việt Nam khai nhập (hàng quá cảnh, mã khác), không so được.",
+  "observations": [
+    {
+      "period": "2020",
+      "entity": "X",
+      "value": 64.55,
+      "source": "comtrade_mirror"
+    },
+    {
+      "period": "2021",
+      "entity": "X",
+      "value": 76.43,
+      "source": "comtrade_mirror"
+    },
+    {
+      "period": "2022",
+      "entity": "X",
+      "value": 99.95,
+      "source": "comtrade_mirror"
+    },
+    {
+      "period": "2023",
+      "entity": "X",
+      "value": 95.73,
+      "source": "comtrade_mirror"
+    },
+    {
+      "period": "2024",
+      "entity": "X",
+      "value": 103.19,
+      "source": "comtrade_mirror"
+    },
+    {
+      "period": "2025",
+      "entity": "X",
+      "value": 101.55,
+      "source": "comtrade_mirror"
+    }
+  ]
+}
