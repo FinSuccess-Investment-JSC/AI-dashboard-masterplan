@@ -424,10 +424,10 @@
    "lastNote": "Trang Cá tra/Tôm đã ở kỳ 11T/2026 (VASEP); tín hiệu chỉ là tin lặp/cá rô phi, không có số mới"
   },
   "seafood.hot-topics": {
-   "lastAttempt": "2026-12-17T13:02:52+07:00",
-   "lastSuccess": "2026-12-17T13:02:52+07:00",
-   "lastNote": "ts-t1 (Cá tra, Tôm): thêm 11T/2026 XK 11,5 tỷ USD +11,7%, TQ ~2,9 tỷ +28,6%, Mỹ ~1,8 tỷ đi ngang, tôm 4,6 tỷ +8%, cá tra ~2,2 tỷ +10,5% (VASEP 08/12). ts-t2..t4 không có mốc mới đã mở gốc",
-   "quiet": 0
+   "lastAttempt": "2026-12-29T13:02:51+07:00",
+   "lastSuccess": "2026-12-29T13:02:51+07:00",
+   "lastNote": "Kiểm 29/12: số mới nhất vẫn là VASEP 11T (08/12), đã có trên trang; chưa thấy báo cáo cả năm chính thức",
+   "quiet": 1
   },
   "seafood.ai.cycle": {
    "lastAttempt": "2026-10-09T23:21:15+07:00",
@@ -482,10 +482,12 @@
    "lastNote": "Tín hiệu chỉ là tin Bộ luật Hàng hải đang soạn thảo, chưa có văn bản/số mới; giữ nguyên"
   },
   "shipping.rates": {
-   "lastAttempt": "2026-12-18T11:41:39+07:00",
+   "lastAttempt": "2026-12-29T13:02:15+07:00",
    "lastSuccess": "2026-12-18T11:41:39+07:00",
    "lastNote": "vt-61: thêm cột Affinity 20/11, 27/11, 04/12, 11/12/2026 cho 15 tuyến (TD3C 1.056.208 (13/11) → 849.751 (11/12); TD7 141.063 → 304.098; TC2 14.687 → 28.185) — PDF Affinity Tanker Weekly trên HSN, đã đối chiếu pdftotext. vt-62: HARPEX 2.585 (06/11) → 2.589 (11/12), 1.700 TEU 35.000 → 36.000, 2.500 TEU 47.000 (harperpetersen.com); Supramax TCE 23.806 (27/10) → 24.650 (11/12, BSI 63 TC, Banchero Cost",
-   "quiet": 0
+   "quiet": 0,
+   "lastError": "Không mở được PDF/trang HARPEX, SCFI, Handybulk kỳ cuối 12/2026 (chỉ có tóm tắt tìm kiếm BDI); không bịa số",
+   "attempts": 1
   },
   "shipping.companies": {
    "lastAttempt": "2026-10-10T10:47:46+07:00",
@@ -493,9 +495,9 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 10/10/2026 (evidence.json, Wi build 10:00)"
   },
   "shipping.hot-topics": {
-   "lastAttempt": "2026-12-18T13:02:12+07:00",
-   "lastSuccess": "2026-12-18T13:02:12+07:00",
-   "lastNote": "Thêm 1 mốc có ngày + link vào mỗi thẻ vt-t1..t4: Hormuz 160 sự cố tới 14/12 (ENGINE); Suez 1–15/12 thu 373 triệu USD, 726 tàu (Rio Times, theo Cơ quan kênh Suez); EU gói 22 (17/12); CMA CGM đặt 19 tàu 24.000 TEU, orderbook container gần 50% đội tàu (Banchero Costa tuần 50).",
+   "lastAttempt": "2026-12-29T13:02:15+07:00",
+   "lastSuccess": "2026-12-29T13:02:15+07:00",
+   "lastNote": "vt-t1 thêm mốc 11/12/2026 (CENTCOM/UKMTO); vt-t2..t4 chưa có mốc mới mở được",
    "quiet": 0
   },
   "shipping.ai.cycle": {
@@ -544,10 +546,12 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 11/10/2026"
   },
   "construction.hot-topics": {
-   "lastAttempt": "2026-12-18T11:41:58+07:00",
+   "lastAttempt": "2026-12-29T13:03:57+07:00",
    "lastSuccess": "2026-12-18T11:41:58+07:00",
    "lastNote": "hub.json: +4 bài (TBTCVN 17/12, Báo Đấu thầu 11/12 x2, VietnamPlus 30/10), +3 sự kiện (giải ngân 10/12 86,9%; Long Thành khai thác 24/12; Luật Đấu thầu 60/2026); sửa thesis/next_check chủ đề disbursement và rail-airport; build_construction_hub.py sạch (31 tin).",
-   "quiet": 0
+   "quiet": 0,
+   "lastError": "Hết lượt, chưa rà hub.json (cần mở từng bài); để lượt sau",
+   "attempts": 1
   },
   "construction.ai.cycle": {
    "lastAttempt": "2026-10-11T13:59:19+07:00",
@@ -638,10 +642,10 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 11/10/2026"
   },
   "retail.hot-topics": {
-   "lastAttempt": "2026-12-15T13:02:55+07:00",
-   "lastSuccess": "2026-12-15T13:02:55+07:00",
-   "lastNote": "bl-t2: Bách Hóa Xanh 10T/2026 ~52.000 tỷ (+35%), 4.613 cửa hàng 29/11 (DN&PL 30/11); bl-t1/bl-t4 không có số mới",
-   "quiet": 0
+   "lastAttempt": "2026-12-29T13:03:57+07:00",
+   "lastSuccess": "2026-12-29T13:03:57+07:00",
+   "lastNote": "Tìm 29/12: không thấy văn bản/mốc mới có ngày + link mở được",
+   "quiet": 1
   },
   "retail.ai.cycle": {
    "lastAttempt": "2026-10-11T17:03:33+07:00",
@@ -744,9 +748,9 @@
   "steel.public.weekly": {},
   "steel.public.valuation": {},
   "steel.hot-topics": {
-   "lastAttempt": "2026-12-18T11:41:43+07:00",
-   "lastSuccess": "2026-12-18T11:41:43+07:00",
-   "lastNote": "th-t1 thêm mốc 30/11 MOU HPG–POSCO 660.000 tấn HRC; th-t2 thêm 17/12 Tôn Hòa Phát 650.000 tấn/năm; th-t3 thêm 2/12 Anh khởi xướng CBPG thép mạ AD0098 (link gốc).",
+   "lastAttempt": "2026-12-29T13:01:47+07:00",
+   "lastSuccess": "2026-12-29T13:01:47+07:00",
+   "lastNote": "th-t1 thêm mốc 16/12/2026 (HPG tháng 10); th-t2..t4 không có mốc mới mở được",
    "quiet": 0
   },
   "steel.ai.cycle": {},
@@ -782,9 +786,9 @@
   "seafood.public.margin": {},
   "seafood.public.por": {},
   "construction.disbursement-race": {
-   "lastAttempt": "2026-12-17T13:01:46+07:00",
-   "lastSuccess": "2026-12-17T13:01:46+07:00",
-   "lastNote": "Thêm mốc 12/11 (730.006,4 tỷ, 75,3%) và 30/11 (809.386,1 tỷ, 83,5%, BC 973/BC-BTC); mốc 19/11 chưa mở được bài gốc nên bỏ",
+   "lastAttempt": "2026-12-29T13:03:21+07:00",
+   "lastSuccess": "2026-12-29T13:03:21+07:00",
+   "lastNote": "Thêm mốc 17/12/2026: 872.412,4 tỷ, 90,5% KH (TBTCVN 24/12)",
    "quiet": 0
   },
   "construction.province-index-bot": {
@@ -1015,16 +1019,16 @@
    "quiet": 0
   },
   "livestock.policy": {
-   "lastAttempt": "2026-12-18T11:41:48+07:00",
-   "lastSuccess": "2026-12-18T11:41:48+07:00",
-   "lastNote": "Không thấy văn bản trung ương mới tháng 12/2026 về thuế ngô, khô đậu, GTGT thức ăn hay ASF (đã tìm trên web; Bộ Tài chính vẫn ở giai đoạn phương án). Đã thêm vào liveTimeline (cn-52) một mốc sự kiện dịch bệnh ngày 18/12/2026: ASF năm 2026 ổ dịch −40%, tiêu hủy −83%; LMLM +70%, viêm da nổi cục +34% (Hội Chăn nuôi VN, nhachannuoi.vn 18/12/2026).",
-   "quiet": 0
+   "lastAttempt": "2026-12-29T13:03:56+07:00",
+   "lastSuccess": "2026-12-29T13:03:56+07:00",
+   "lastNote": "Tìm 29/12: không thấy văn bản/mốc mới có ngày + link mở được",
+   "quiet": 1
   },
   "livestock.hot-topics": {
-   "lastAttempt": "2026-12-18T11:41:48+07:00",
-   "lastSuccess": "2026-12-18T11:41:48+07:00",
-   "lastNote": "Khối cn-t1 lấy số động từ hog-prices.json; ngày 18/12/2026 chuỗi Báo Hà Tĩnh đã có số mới nhất: Bắc 52.250, Trung 51.200, Nam 51.500 đ/kg. Đã thêm mốc tháng 12 có ngày và link vào chủ đề hog_cycle trong news.json: 30/11, 13–14/12, 18/12. Không sửa snapshot tĩnh dự phòng. Các bài báo 'giá heo 17–18/12' của baoquocte và thoibaotaichinh là năm 2025 (đã kiểm datePublished) nên không dùng.",
-   "quiet": 0
+   "lastAttempt": "2026-12-29T13:03:40+07:00",
+   "lastSuccess": "2026-12-29T13:03:40+07:00",
+   "lastNote": "cn-t1 lấy giá động từ hog-prices (fetch_hog_prices.py); không sửa tay",
+   "quiet": 1
   },
   "livestock.nso.supply": {
    "lastAttempt": "2026-12-18T11:41:48+07:00",
@@ -1040,10 +1044,10 @@
   },
   "retail.bizmap": {},
   "dairy.hot-topics": {
-   "lastAttempt": "2026-12-18T11:41:51+07:00",
-   "lastSuccess": "2026-12-18T11:41:51+07:00",
-   "lastNote": "Thẻ sua-t1 đã chuyển vào topics news.json (dairy-news.js); cập nhật topic gdt (background + next_check: giảm 3,6% ngày 1/12 và 3% ngày 16/12). Số VNM 9T trong thẻ vẫn là kỳ mới nhất (Q4 chưa công bố). Không sửa Sua/index.html.",
-   "quiet": 0
+   "lastAttempt": "2026-12-29T13:03:57+07:00",
+   "lastSuccess": "2026-12-29T13:03:57+07:00",
+   "lastNote": "Tìm 29/12: không thấy văn bản/mốc mới có ngày + link mở được",
+   "quiet": 1
   },
   "beer.hot-topics": {
    "lastAttempt": "2026-12-18T11:41:51+07:00",
@@ -6668,39 +6672,9 @@
    "signals": []
   },
   {
-   "id": "seafood.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng: Trung Quốc thay Mỹ, thuế Mỹ, thức ăn, MMPA/IUU",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "shipping.rates",
    "tier": "C",
    "title": "TCE tàu dầu (Affinity), BDI/Supramax (Handybulk), HARPEX, SCFI, giá tàu cũ",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng: Hormuz, Suez, cấm vận, orderbook",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "steel.hot-topics",
-   "tier": "C",
-   "title": "chủ đề nóng ngành thép",
    "since": "2026-12-21T07:44:10+07:00",
    "reasons": [
     "lịch 21/12 07:00"
@@ -6718,16 +6692,6 @@
    "signals": []
   },
   {
-   "id": "retail.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng: PNJ kim cương, Bách Hóa Xanh/Long Châu, thuế TTĐB, TMĐT",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "pharma.wi.valuation",
    "tier": "B",
    "title": "Wi: P/E, P/B ngành dược theo phiên",
@@ -6737,46 +6701,6 @@
     "lịch 22/12 07:00",
     "lịch 23/12 07:00",
     "lịch 25/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "livestock.policy",
-   "tier": "C",
-   "title": "Chăn nuôi: thuế nhập khẩu ngô, khô đậu; dịch tả heo châu Phi",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "livestock.hot-topics",
-   "tier": "C",
-   "title": "Chăn nuôi: Chủ đề nóng: chu kỳ giá heo",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "construction.disbursement-race",
-   "tier": "C",
-   "title": "Đường đua giải ngân % KH: mốc tuần Bộ Tài chính (TBTCVN)",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "dairy.hot-topics",
-   "tier": "C",
-   "title": "Sữa: Chủ đề nóng: PNJ kim cương, Bách Hóa Xanh/Long Châu, thuế TTĐB, TMĐT",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
    ],
    "signals": []
   },
@@ -8203,7 +8127,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-28T13:04:05+07:00",
+ "updatedAt": "2026-12-29T13:04:48+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -8412,6 +8336,21 @@
     "items": 60,
     "firstReview": 0,
     "oldestDays": 8,
+    "stuck": 0
+   }
+  },
+  {
+   "at": "2026-12-29T13:04:48+07:00",
+   "B": {
+    "items": 13,
+    "firstReview": 0,
+    "oldestDays": 8,
+    "stuck": 0
+   },
+   "C,D": {
+    "items": 52,
+    "firstReview": 0,
+    "oldestDays": 9,
     "stuck": 0
    }
   }

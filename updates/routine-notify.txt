@@ -1,5 +1,7 @@
-Lượt C,D 28/12: xong 9/10 (1 lỗi), hàng chờ còn 60
-📈 Hàng chờ C,D: tăng 38 mục trong 7 ngày. Cách xử lý: thêm một giờ chạy cho routine tài liệu 13:00 (cùng prompt) hoặc tăng TAKE.
-Không có số mới cần sửa: power.hot-topics (chỉ đổi ngày kiểm 28/12), port.hah, port.freight (WCI 17/12), port.projects, realestate.hot-topics, textile x3 — đều đã có trong trang.
-Lỗi: power.evn-reservoirs (evn.com.vn không có dữ liệu cho IP cloud, chờ Mac), port.corridors (chưa xác minh được số mới).
-Test nền có sẵn lỗi (1 failure, 11 errors, giống trước khi sửa). Chưa kiểm giao diện bằng trình duyệt.
+Lượt C,D 29/12: xong 8/10 (1 mục lỗi do hết lượt, 1 lỗi nguồn), hàng chờ C,D còn 52
+Thép: thêm mốc HPG tháng 10 (16/12). Vận tải biển: thêm mốc Hormuz 11/12 (CENTCOM/UKMTO).
+Xây dựng: giải ngân đầu tư công đến 17/12 = 872.412,4 tỷ, 90,5% KH (WEEK + bảng + evidence).
+Không đổi: thủy sản, chăn nuôi (2), bán lẻ, sữa (không thấy mốc mới mở được).
+Lỗi: shipping.rates (không mở được HARPEX/SCFI/Handybulk kỳ cuối 12/2026); construction.hot-topics (chưa rà hub.json).
+Test: 11 lỗi import có sẵn (test_daily_update, valuation_*, solar…), không do lượt này.
+Chưa kiểm giao diện bằng trình duyệt.
