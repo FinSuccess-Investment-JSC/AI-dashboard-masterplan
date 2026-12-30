@@ -41,7 +41,7 @@ default:
 
 # Tương đương refresh-data.yml
 refresh:
-  timeout: 120m  # các lượt gần đây chạy 41–75 phút, thêm nguồn là vượt 75m
+  timeout: 180m  # 30/12/2026: 120m không đủ từ 23/12 (13 trong 16 lượt bị cắt khi đang chạy test cuối), thêm nguồn thì xem lại
   resource_group: dashboard-data-refresh
   cache:
     key: valuation-bt-cache-v1
