@@ -343,3 +343,38 @@ community-sync:
         git commit -qm "Cộng đồng: cập nhật bài ngành đã đăng $(date +'%d/%m/%Y %H:%M')"
         for i in 1 2 3; do git pull -q --rebase -X theirs origin "$CI_DEFAULT_BRANCH" && git push -q origin HEAD:"$CI_DEFAULT_BRANCH" && break; sleep 5; done
       fi
+
+# ── Ghi số vào Database - FinSuccess (30/12/2026, Minh Đức duyệt) ─────────────
+# Lịch riêng mỗi ngày một lượt, biến SCHED=ghikho; chạy tay: Run pipeline với biến SCHED=ghikho. Không sửa file nào của repo này.
+# Bảng khai báo: kho/khai-bao*.csv (chuỗi nào lấy ở file, khóa nào). Cách thêm dòng: kho/README.md. Cần biến DATABASE_PUSH_TOKEN.
+ghi-kho:
+  image: python:3.11-slim
+  timeout: 15m
+  resource_group: ghi-kho
+  before_script: []
+  variables:
+    GIT_DEPTH: "1"
+  rules:
+    - if: $SCHED == "ghikho"
+  script:
+    - |
+      [ -n "${DATABASE_PUSH_TOKEN:-}" ] || { echo "Chưa có DATABASE_PUSH_TOKEN, bỏ qua ghi kho"; exit 0; }
+      apt-get update -qq && apt-get install -y -qq git >/dev/null
+      for i in 1 2 3; do
+        rm -rf /tmp/kho; cd "$CI_PROJECT_DIR"
+        git clone -q --depth 1 "https://oauth2:$(printf %s "$DATABASE_PUSH_TOKEN" | tr -d '\r\n" ')@${CI_SERVER_HOST}/finsuccess/finsuccess-database.git" /tmp/kho 2>/dev/null || { echo "Không clone được Database"; exit 1; }
+        MA=0
+        # mỗi project trong kho một commit riêng; dòng lỗi không chặn các dòng khác, mã thoát giữ lại để job báo vàng
+        ghi() {
+          python3 /tmp/kho/tools/ghi_khai_bao.py --project "$1" --khai "$2" --goc . || MA=1
+          ( cd /tmp/kho && git add chuoi dn && { git diff --cached --quiet && echo "$1: không có số mới" || git -c user.name=fisc-data-bot -c user.email=data-bot@fisc.vn commit -qm "$1: cập nhật số $(date +%d/%m/%Y)" -m "Project-Ghi: $1"; } )
+        }
+        ghi AI-dashboard-masterplan kho/khai-bao.csv
+        ghi FinSuccess-dashboard-source kho/khai-bao-doanh-nghiep.csv   # số doanh nghiệp lấy từ file ngành của repo này
+        cd /tmp/kho
+        [ -n "$(git log --oneline origin/main..HEAD)" ] || exit $MA
+        git push -q origin HEAD:main 2>/dev/null && { echo "Đã ghi Database"; exit $MA; }
+        sleep $((i * 15))   # project khác vừa đẩy: lấy lại bản mới rồi ghi lại
+      done
+      echo "Đẩy Database lỗi 3 lần"; exit 1
+  allow_failure: true
