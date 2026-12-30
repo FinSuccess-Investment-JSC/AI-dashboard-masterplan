@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18",
+ "updated_at": "2026-12-30",
  "articles": [
   {
    "id": "a1",
@@ -287,6 +287,13 @@
    "title": "Giá dầu tăng mạnh sau loạt vụ tấn công tàu chở dầu ở Trung Đông",
    "url": "https://dantri.com.vn/kinh-doanh/gia-dau-tang-manh-sau-loat-vu-tan-cong-tau-cho-dau-o-trung-dong-20261217221551042.htm",
    "published_at": "2026-12-17"
+  },
+  {
+   "id": "a42",
+   "source_name": "VietNamNet",
+   "title": "Giá xăng dầu đồng loạt tăng, xăng E10 đắt thêm gần 600 đồng/lít",
+   "url": "https://vietnamnet.vn/gia-xang-dau-dong-loat-tang-xang-e10-dat-them-gan-600-dong-lit-2588180.html",
+   "published_at": "2026-12-24"
   }
  ],
  "events": [
@@ -1329,6 +1336,32 @@
     "a41"
    ],
    "impact": "Biến số liên quan: giá cơ sở kỳ điều hành 24/12 có thể đảo chiều tăng nếu Brent giữ quanh 89 USD."
+  },
+  {
+   "id": "e40",
+   "title": "Kỳ 24/12: xăng tăng 561–587 đồng/lít, diesel tăng 169 đồng/lít, không trích và không chi Quỹ Bình ổn",
+   "summary": "Từ 15h ngày 24/12, E5 RON92 lên 17.903 đồng/lít (+561), E10 RON95-III 18.631 (+587), diesel 0.05S 22.357 (+169), mazut 17.544 đồng/kg (+136).",
+   "new_information": "Liên Bộ Công Thương – Tài chính không trích lập và không chi Quỹ Bình ổn giá ở tất cả mặt hàng. Brent sáng 24/12 khoảng 90,47 USD/thùng.",
+   "key_figures": [
+    "E5 RON92 17.903 đồng/lít (+561)",
+    "E10 RON95-III 18.631 đồng/lít (+587)",
+    "Diesel 0.05S 22.357 đồng/lít (+169)",
+    "Brent 90,47 USD/thùng (sáng 24/12)"
+   ],
+   "companies": [],
+   "segments": [
+    "Xăng dầu bán lẻ"
+   ],
+   "category": "retail",
+   "topic_ids": [
+    "retail"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-24",
+   "article_ids": [
+    "a42"
+   ],
+   "impact": "Biến số liên quan: kỳ 31/12 là kỳ cuối năm; 31/12/2026 hết ưu đãi thuế nhập khẩu, bảo vệ môi trường, VAT nếu không gia hạn."
   }
  ],
  "topics": [
@@ -1356,7 +1389,7 @@
    "id": "retail",
    "title": "Giá xăng dầu trong nước & thuế",
    "background": "Giá bán lẻ đổi theo từng kỳ điều hành của liên Bộ Công Thương – Tài chính, đi trễ giá thế giới. Cuối tháng 10 E10 ở 25.734 đồng/lít; từ 01/11 thuế tiêu thụ đặc biệt xăng về 0% và giá thế giới giảm làm giá xăng giảm liên tiếp xuống quanh 19.000 đồng/lít.",
-   "next_check": "Kỳ điều hành 24/12 và 31/12/2026; nghị định kinh doanh xăng dầu thay NĐ 83/2014 (Chính phủ yêu cầu ban hành trong tháng 12/2026, bỏ Quỹ bình ổn khi hiệu lực); 31/12/2026 hết ưu đãi thuế nhập khẩu, bảo vệ môi trường, VAT (NQ 43/2026) — đến 18/12 chưa có văn bản gia hạn; 31/3/2027 hết thuế TTĐB 0% (NQ 45/2026).",
+   "next_check": "Kỳ điều hành 31/12/2026 (kỳ 24/12 đã tăng, không dùng Quỹ Bình ổn); nghị định kinh doanh xăng dầu thay NĐ 83/2014 (Chính phủ yêu cầu ban hành trong tháng 12/2026, bỏ Quỹ bình ổn khi hiệu lực); 31/12/2026 hết ưu đãi thuế nhập khẩu, bảo vệ môi trường, VAT (NQ 43/2026) — đến 18/12 chưa có văn bản gia hạn; 31/3/2027 hết thuế TTĐB 0% (NQ 45/2026).",
    "related_data": [
     "Bức tranh ngành › 05 Phân phối xăng dầu",
     "?sub=retail#mt2"

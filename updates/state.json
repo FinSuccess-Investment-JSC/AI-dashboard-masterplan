@@ -260,9 +260,10 @@
    "quiet": 1
   },
   "realestate.policy": {
-   "lastAttempt": "2026-12-18T15:14:20+07:00",
-   "lastSuccess": "2026-12-18T15:14:20+07:00",
-   "lastNote": "Audit 18/12 line 32 [updated]: Số hiệu: Luật Đất đai 47/2026/QH16, KD BĐS 48/2026/QH16 (khoản 1 Điều 64 hiệu lực 15/01/2027; thay 29/2023/QH15), Nhà ở 56/2026/QH16 (thay 27/2023/QH15, NQ 201/2025/QH15 hết hiệu lực 01/07/2027 trừ Điều 129), Luật thuế 33/2026/QH16; công bố lệnh 11/12/2026. Bảng giá 2027: TP.HCM QĐ 7823/QĐ-UBND (dự "
+   "lastAttempt": "2026-12-30T13:03:12+07:00",
+   "lastSuccess": "2026-12-30T13:03:12+07:00",
+   "lastNote": "Watcher NSO là báo cáo KTXH T11, không phải văn bản BĐS; tìm 12/2026 chưa mở được văn bản gốc mới nào (lệnh công bố Luật KDBĐS/Nhà ở 03/12/2026 mới thấy ở trang bị khóa, chưa xác minh) - lượt sau kiểm lại",
+   "quiet": 1
   },
   "realestate.credit-rates": {
    "lastAttempt": "2026-12-17T13:04:20+07:00",
@@ -821,10 +822,10 @@
    "quiet": 1
   },
   "pharma.calendar": {
-   "lastAttempt": "2026-12-18T11:42:01+07:00",
-   "lastSuccess": "2026-12-18T11:42:01+07:00",
-   "lastNote": "duoc-51: thêm mốc 'Trước 10/01/2027' (trình thông tư phương pháp xác định giá bán buôn) và '01/03/2027' (luật sửa đổi Luật Dược/BHYT hiệu lực); mốc Quý I/2027 so với 11T/2026 ≈166.814 tỷ. Các mốc đã qua đã ghi 'đã áp dụng'; T12/2026 kết quả thầu tập trung vẫn chưa xác nhận (giữ). Ngày rà soát trang 09/11 → 18/12/2026.",
-   "quiet": 0
+   "lastAttempt": "2026-12-30T13:03:25+07:00",
+   "lastSuccess": "2026-12-30T13:03:25+07:00",
+   "lastNote": "Kết quả thầu tập trung 2026-2028 chưa công bố (4 gói đang mời thầu, tìm 30/12); mốc T12/2026 giữ 'chưa xác nhận'",
+   "quiet": 1
   },
   "port.wi.portwatch": {
    "lastAttempt": "2026-12-23T14:02:38+07:00",
@@ -1056,9 +1057,9 @@
    "quiet": 1
   },
   "auto.hot-topics": {
-   "lastAttempt": "2026-12-18T11:41:50+07:00",
-   "lastSuccess": "2026-12-18T11:41:50+07:00",
-   "lastNote": "Thẻ oto-t1 đã bị auto-news.js dời vào details ẩn; nội dung chủ đề sống ở topics trong data/auto/news.json – đã cập nhật background/next_check của 'market' và 'ev-shift' (Hyundai, VinFast tháng 11). Không sửa O-to-xe-may/index.html.",
+   "lastAttempt": "2026-12-30T13:01:38+07:00",
+   "lastSuccess": "2026-12-30T13:01:38+07:00",
+   "lastNote": "Chủ đề nóng xe điện: VinFast T10/2026 22.896 xe, 10T 200.593 (CafeF, 24HMoney 11/11); T11 chỉ 1 nguồn nên chưa đưa; 3 chủ đề khác chưa có tin mới kiểm chứng",
    "quiet": 0
   },
   "steel.docs.vsa-hrc": {
@@ -1093,9 +1094,9 @@
   },
   "plastic.policy": {},
   "plastic.hot-topics": {
-   "lastAttempt": "2026-12-18T11:41:56+07:00",
-   "lastSuccess": "2026-12-18T11:41:56+07:00",
-   "lastNote": "nh-t1: NK chất dẻo 11T/2026 8,91 triệu tấn, +1,7% lượng, +13,9% trị giá, giá BQ 1.458 USD/t (link biểu 2N T11). nh-t2: thêm dòng XK sản phẩm nhựa 11T/2026 7,68 tỷ USD +13,4% (Hải quan sơ bộ 04/12/2026). nh-t3 (tự vệ PET Anh): giữ nguyên, chưa thấy quyết định cuối của Anh (TRA chỉ có kết luận sơ bộ 23/10; S&P 07/12 làm rõ phạm vi, bài 403). Footer cập nhật 18/12/2026.",
+   "lastAttempt": "2026-12-30T13:02:12+07:00",
+   "lastSuccess": "2026-12-30T13:02:12+07:00",
+   "lastNote": "x",
    "quiet": 0
   },
   "aviation.caa": {
@@ -1105,9 +1106,9 @@
    "quiet": 0
   },
   "aviation.documents": {
-   "lastAttempt": "2026-12-18T11:41:54+07:00",
-   "lastSuccess": "2026-12-18T11:41:54+07:00",
-   "lastNote": "IATA Fuel Monitor tuần đến 11/12/2026: toàn cầu 154,76 → 130,86 USD/thùng (−9,5% w/w, +45,4% so bình quân năm trước), châu Á 127,14, Brent 97,77, crack 33,09 (extra.iata). Thẻ hk-t1 (giá EIA 15/12: 2,71 USD/gal, −39,5% so BQ T10; IATA 11/12), hk-t2 (thêm 11T khách quốc tế qua cảng, VNA 11T), hk-t3 (sửa tiêu đề sai 'chưa khai thác trong 2026' → dự kiến khai thác 24/12/2026 theo Cục HK 30/10, DATP3 ",
+   "lastAttempt": "2026-12-30T13:02:57+07:00",
+   "lastSuccess": "2026-12-30T13:02:57+07:00",
+   "lastNote": "Long Thành DA TP3: khối lượng 89,82%, giải ngân 58,65% (đầu 12/2026); mốc 24/12 xa vời, lùi 3-6 tháng. ACV T11, IATA chưa có số mới",
    "quiet": 0
   },
   "beer.market": {
@@ -1129,34 +1130,34 @@
    "quiet": 0
   },
   "oil.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:32+07:00",
-   "lastSuccess": "2026-12-18T11:41:32+07:00",
-   "lastNote": "data/oil/news.json +8 bài (a34–a41), +7 sự kiện (e33–e39): kỳ giá 10/12, 17/12; dự thảo NĐ xăng dầu; NQ 64 Dung Quất; PVN 2026 (DT hợp nhất >1 triệu tỷ, LNTT ~120.000 tỷ, dầu 11,01 tr tấn, khí 6,39 tỷ m³); IEA 12/2026 dư cung 2027 2,5 tr thùng/ngày (Reuters qua Yahoo); Brent 88,77 ngày 17/12 (Dân trí). next_check retail/refining cập nhật; build_oil_news.py sạch (41 bài, 39 sự kiện, 8 chủ đề).",
+   "lastAttempt": "2026-12-30T13:04:31+07:00",
+   "lastSuccess": "2026-12-30T13:04:31+07:00",
+   "lastNote": "Thêm kỳ điều hành 24/12 (xăng +561–587, diesel +169, không dùng Quỹ BOG; VietNamet)",
    "quiet": 0
   },
   "shipping.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:40+07:00",
-   "lastSuccess": "2026-12-18T11:41:40+07:00",
-   "lastNote": "+5 bài, +5 sự kiện (ev39–ev43): EU thông qua gói trừng phạt 22 ngày 17/12 (+74 tàu, tổng >735, cấm tàu dầu bảo hiểm tại Nga; trang Ủy ban châu Âu); Hormuz: 160 sự cố tới 14/12 (ENGINE 15/12); PVT ước 11T LNTT ~2.000 tỷ (+43%) (Người Quan Sát 08/12); Nghị quyết Kỳ họp 2 → Bộ luật thông qua Kỳ họp 3; Affinity 11/12. Chủ đề hormuz/sanctions/earnings/code: analyzed_at 18/12, cập nhật background; sanct",
+   "lastAttempt": "2026-12-30T13:04:31+07:00",
+   "lastSuccess": "2026-12-30T13:04:31+07:00",
+   "lastNote": "Thêm Drewry WCI 17/12: 4.609 USD/FEU +6%",
    "quiet": 0
   },
   "port.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:41+07:00",
-   "lastSuccess": "2026-12-18T11:41:41+07:00",
-   "lastNote": "+4 bài, +4 sự kiện (ev33–36): Lạch Huyện tới 11/12 >3,4 triệu TEU (+47%) và bến 9–12 khởi công; VSC được cấp phép chào bán 187,19 triệu cổ phiếu (1.871,85 tỷ, 1.581,85 tỷ để trả nợ; 17/12); HAH nhận Green View 2.702 TEU, đội tàu 21 chiếc/35.700 TEU; Bộ luật sang Kỳ họp 3. Chủ đề haiphong_oversupply/earnings/code: analyzed_at 18/12. build_port_news.py OK (36/36/7).",
+   "lastAttempt": "2026-12-30T13:04:50+07:00",
+   "lastSuccess": "2026-12-30T13:04:50+07:00",
+   "lastNote": "Thêm Long Thành: mốc 24/12 xa vời, DA TP3 89,82%/giải ngân 58,65% (Báo Đầu tư 23/12); chưa tìm thấy số container T11 từ nguồn gốc",
    "quiet": 0
   },
   "realestate.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:44+07:00",
-   "lastSuccess": "2026-12-18T11:41:44+07:00",
-   "lastNote": "Thêm 2 bài/2 sự kiện: Batdongsan ~83% dự án chung cư HN giảm giá rao (đến T11; lãi thả nổi 14–16% theo DKRA) — VnExpress 18/12; Đồng Nai khởi công NOXH Long Bình 1.365 căn, cả năm 16 dự án 14.780 căn — VnExpress 17/12. Cập nhật background gia-nha, noxh; build_realestate_news.py sạch.",
-   "quiet": 0
+   "lastAttempt": "2026-12-30T13:05:12+07:00",
+   "lastSuccess": "2026-12-30T13:05:12+07:00",
+   "lastNote": "Chưa có nguồn gốc mới kiểm chứng: BXD quý IV và kết quả chào bán NVL chưa công bố (tìm 30/12)",
+   "quiet": 1
   },
   "textile.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:45+07:00",
-   "lastSuccess": "2026-12-18T11:41:45+07:00",
-   "lastNote": "Thêm 8 bài gốc (a33–a40), 4 sự kiện: ev30 Tuyên bố chung ART Việt–Mỹ 14/12/2026 (Nhà Trắng; Vinatex dự báo thuế dệt may ~20%); ev31 XK 11T/2026: VITIC 44,54 tỷ USD +4,17% (T11 3,87 tỷ, +8,02% YoY), VITAS 43,61 tỷ +4,3%, Vinatex 45,5 tỷ (ghi nguồn từng số); ev32 OTEXA 10T/2026 (TBS 09/12); ev33 Nike Q2 FY27 + Inditex 9T. Cập nhật next_check chủ đề us_tariff, orders; updated_at 18/12; build_textile_",
-   "quiet": 0
+   "lastAttempt": "2026-12-30T13:05:12+07:00",
+   "lastSuccess": "2026-12-30T13:05:12+07:00",
+   "lastNote": "VITAS ước 48 tỷ USD đã có trong chủ đề 'orders'; số T12/cả năm chưa công bố",
+   "quiet": 1
   },
   "seafood.hot-news": {
    "lastAttempt": "2026-12-18T11:41:46+07:00",
@@ -6705,36 +6706,6 @@
    "signals": []
   },
   {
-   "id": "auto.hot-topics",
-   "tier": "C",
-   "title": "Ô tô - Xe máy: Chủ đề nóng: PNJ kim cương, Bách Hóa Xanh/Long Châu, thuế TTĐB, TMĐT",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "plastic.hot-topics",
-   "tier": "C",
-   "title": "Nhựa: Chủ đề nóng: Long Sơn, sàn nhựa sang Mỹ, tự vệ PET",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "aviation.documents",
-   "tier": "C",
-   "title": "Hàng không: số tài liệu (SHS, ACV, SCSC, Long Thành, IATA, kế hoạch doanh nghiệp, chủ đề nóng)",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "chloralkali.wi.p4",
    "tier": "B",
    "title": "Wi: giá phốt pho vàng (P4) giao ngay Trung Quốc (Sunsirs, chỉ tiêu 73965)",
@@ -6751,87 +6722,6 @@
    "since": "2026-12-21T07:44:10+07:00",
    "reasons": [
     "lịch 21/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "realestate.policy",
-   "tier": "C",
-   "title": "Luật Đất đai, Nhà ở, KD BĐS, bảng giá đất, tín dụng BĐS, thuế BĐS",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "nso.rss",
-     "seenAt": "2026-12-21T15:51:20+07:00",
-     "what": "Một số nét chính tình hình kinh tế – xã hội tháng 11 và 11 tháng năm 2026 — https://www.nso.gov.vn/bai-top/2026/12/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-thang-11-va-11-thang-nam-2026/"
-    },
-    {
-     "watcher": "nso.rss",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Một số nét chính tình hình kinh tế – xã hội tháng 11 và 11 tháng năm 2026 — https://www.nso.gov.vn/tin-tuc-thong-ke/2026/12/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-thang-11-va-11-thang-nam-2026/"
-    }
-   ]
-  },
-  {
-   "id": "pharma.calendar",
-   "tier": "C",
-   "title": "Lịch 12 tháng Dược",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "oil.hot-news",
-   "tier": "C",
-   "title": "Dầu khí · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.hot-news",
-   "tier": "C",
-   "title": "Vận tải biển · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "port.hot-news",
-   "tier": "C",
-   "title": "Cảng & kho bãi · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "realestate.hot-news",
-   "tier": "C",
-   "title": "BĐS dân cư · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "textile.hot-news",
-   "tier": "C",
-   "title": "Dệt may · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
    ],
    "signals": []
   },
@@ -8127,7 +8017,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-29T13:04:48+07:00",
+ "updatedAt": "2026-12-30T13:06:22+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -8351,6 +8241,21 @@
     "items": 52,
     "firstReview": 0,
     "oldestDays": 9,
+    "stuck": 0
+   }
+  },
+  {
+   "at": "2026-12-30T13:06:22+07:00",
+   "B": {
+    "items": 13,
+    "firstReview": 0,
+    "oldestDays": 9,
+    "stuck": 0
+   },
+   "C,D": {
+    "items": 42,
+    "firstReview": 0,
+    "oldestDays": 10,
     "stuck": 0
    }
   }
