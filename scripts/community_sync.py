@@ -12,6 +12,8 @@ Nguồn (18/12/2026): mục trong <MÃ>/journal.json và <MÃ>/catalyst-notes.js
 - API nhận một ảnh mỗi bài (trường `image`) và bỏ thẻ <img> trong nội dung: ghi chú có nhiều ảnh thì ghép dọc
   thành một ảnh (khung đôi giữ hai ảnh cạnh nhau); không có Pillow thì gửi ảnh đầu tiên.
 - Trạng thái (mã → hash nội dung đã gửi) ở _template/updates/community-posted.json, job CI commit lại.
+- COMMUNITY_API_MULTI_IMAGE=1: gửi từng ảnh riêng qua `images[]` thay vì ghép. CHỈ bật khi fisc.vn xác nhận API
+  tích hợp nhận `images[]`; bật sớm thì API bỏ qua trường này và bài mất ảnh.
 
 Biến môi trường: COMMUNITY_API_ENDPOINT (vd https://beta.fisc.vn), COMMUNITY_API_PUBLISH_KEY.
 Thiếu một trong hai thì bỏ qua (không lỗi). --dry-run: chỉ in việc sẽ làm.
@@ -37,6 +39,28 @@ TAGS = {'sector': {'note': 'ShortNote', 'data': 'SốLiệuNgành', 'outlook': '
                     'kqkd': 'KQKD', 'report': 'BáoCáo'},
         'catalyst': {'catalyst': 'Catalyst', 'watch': 'ĐiểmCầnTheoDõi', 'risk': 'RủiRo', 'other': 'Catalyst'}}
 IMG = re.compile(r'<img\b[^>]*?\bsrc="data:(image/(?:jpeg|png|gif|webp));base64,([^"]+)"[^>]*>', re.I)
+
+MULTI = os.environ.get('COMMUNITY_API_MULTI_IMAGE') == '1'
+
+
+def split_images(html):
+    """Từng ảnh riêng, đúng thứ tự. Lưới nhiều ảnh của Cộng đồng cắt ô 4:3 nên thêm nền trắng cho đủ 4:3,
+    để bảng và biểu đồ không bị cắt mép."""
+    raw = [(m.group(1).lower(), base64.b64decode(m.group(2))) for m in IMG.finditer(html)]
+    if len(raw) < 2:
+        return raw
+    from PIL import Image
+    out = []
+    for _, data in raw:
+        im = Image.open(io.BytesIO(data)).convert('RGBA')
+        im.thumbnail((2000, 2000), Image.LANCZOS)
+        W, H = max(im.width, round(im.height * 4 / 3)), max(im.height, round(im.width * 3 / 4))
+        flat = Image.new('RGB', (W, H), 'white')
+        flat.paste(im, ((W - im.width) // 2, (H - im.height) // 2), im.getchannel('A'))
+        b = io.BytesIO()
+        flat.save(b, 'JPEG', quality=88)
+        out.append(('image/jpeg', b.getvalue()))
+    return out
 
 
 def wanted(e, kind='journal'):
@@ -118,7 +142,8 @@ def desired(authors):
                     continue
                 html = e.get('bodyHtml') or ''.join(f'<p>{l}</p>' for l in
                        (e.get('body') or '').replace('&', '&amp;').replace('<', '&lt;').split('\n'))
-                image = pick_image(html)
+                one = None if MULTI else pick_image(html)
+                images = split_images(html) if MULTI else [one] if one else []
                 html = re.sub(r'<img\b[^>]*>', '', html)
                 if e.get('bodyHtml'):
                     html = convert(html)  # giữ định dạng Nhật ký theo thẻ Cộng đồng nhận
@@ -148,8 +173,8 @@ def desired(authors):
                     skipped.append(f'{ext} (Premier: chờ slug kênh từ fisc.vn)')
                     continue
                 h = hashlib.sha256(json.dumps(item, ensure_ascii=False).encode()
-                                   + (image[1] if image else b'')).hexdigest()[:16]
-                out[ext] = (item, image, h)
+                                   + b''.join(d for _, d in images)).hexdigest()[:16]
+                out[ext] = (item, images, h)
     return out, skipped
 
 
@@ -171,14 +196,15 @@ def call(method, url, key, body=None, ctype=None):
     return 429, ''
 
 
-def multipart(fields, image):
+def multipart(fields, images):
     b = uuid.uuid4().hex
     parts = []
     for k, v in fields.items():
         parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
-    if image:
+    for n, image in enumerate(images, 1):
+        name = 'images[]' if MULTI else 'image'
         ext = image[0].split('/')[1].replace('jpeg', 'jpg')
-        parts.append(f'--{b}\r\nContent-Disposition: form-data; name="image"; filename="note.{ext}"\r\n'
+        parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{name}"; filename="note-{n}.{ext}"\r\n'
                      f'Content-Type: {image[0]}\r\n\r\n'.encode() + image[1] + b'\r\n')
     parts.append(f'--{b}--\r\n'.encode())
     return b''.join(parts), f'multipart/form-data; boundary={b}'
@@ -200,21 +226,21 @@ def main():
     state = state_all.setdefault(endpoint or 'dry-run', {})
     want, skipped = desired(authors)
     errors = 0
-    for ext, (item, image, h) in want.items():
+    for ext, (item, images, h) in want.items():
         prev = state.get(ext)
         if prev and prev.get('hash') == h:
             continue
         fields = dict(item)
-        if not image and prev and prev.get('image'):
+        if not images and prev and prev.get('image'):
             fields['delete_image'] = '1'
         print(('Cập nhật ' if prev else 'Đăng ') + ext)
         if dry:
             continue
-        body, ctype = multipart(fields, image)
+        body, ctype = multipart(fields, images)
         code, txt = call('POST', base, key, body, ctype)
         if code in (200, 201):
             d = json.loads(txt).get('data') or {}
-            state[ext] = {'hash': h, 'image': bool(image), 'id': d.get('id'), 'url': d.get('url')}
+            state[ext] = {'hash': h, 'image': bool(images), 'id': d.get('id'), 'url': d.get('url')}
         else:
             errors += 1
             print(f'  lỗi {code}: {txt[:300]}')
