@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18",
+ "updated_at": "2026-12-31",
  "articles": [
   {
    "id": "a1",
@@ -252,6 +252,13 @@
    "title": "Giá heo hơi ngày 18/12: Miền Bắc tăng lên 53.000 đồng/kg, ba miền phân hóa",
    "url": "https://nhachannuoi.vn/gia-heo-hoi-ngay-18-12-mien-bac-tang-len-53-000-dong-kg-ba-mien-phan-hoa/",
    "published_at": "2026-12-18"
+  },
+  {
+   "id": "a37",
+   "source_name": "Báo Văn hóa",
+   "title": "Giá heo hơi hôm nay 29/12/2026: Chờ lực mua sau nhịp chững giá",
+   "url": "https://baovanhoa.vn/gia-heo-hoi-hom-nay-29-12-2026-cho-luc-mua-sau-nhip-chung-gia.html",
+   "published_at": "2026-12-29"
   }
  ],
  "events": [
@@ -1211,13 +1218,41 @@
     "a36"
    ],
    "impact": "Biến số liên quan: giá heo dịp Tết và rủi ro dịch bệnh khi tái đàn."
+  },
+  {
+   "id": "ev35",
+   "title": "29/12 heo hơi 48.000–52.000 đ/kg, 23/34 địa phương dưới 50.000",
+   "summary": "Theo số công bố 28/12/2026 (bài đăng 29/12), giá heo hơi cả nước 48.000–52.000 đ/kg: 8 địa phương thấp nhất 48.000 (Tuyên Quang, Thái Nguyên, Lạng Sơn, Ninh Bình, Phú Thọ, Thanh Hóa, Nghệ An, Hà Tĩnh), cao nhất 52.000 (Lâm Đồng, Đồng Nai, Tây Ninh, TP.HCM). 23/34 địa phương dưới 50.000 đ/kg.",
+   "new_information": "Giá quay đầu giảm sau nhịp hồi 18/12 (50.000–53.000), chững lại cuối tháng; bài chưa coi là đảo chiều, phụ thuộc lực mua của giết mổ, chế biến.",
+   "key_figures": [
+    "28/12/2026: cả nước 48.000–52.000 đ/kg",
+    "23/34 địa phương dưới 50.000 đ/kg"
+   ],
+   "companies": [
+    "DBC",
+    "BAF",
+    "HPA"
+   ],
+   "segments": [
+    "Heo hơi"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "hog_cycle"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-29",
+   "article_ids": [
+    "a37"
+   ],
+   "impact": "Giá heo ngay trước Tết Đinh Mùi vẫn quanh vùng hòa vốn; biên quý 4 của các hãng chăn nuôi chịu sức ép."
   }
  ],
  "topics": [
   {
    "id": "hog_cycle",
    "title": "Giá heo giảm, thức ăn tăng",
-   "background": "Heo hơi giữ 57.000–60.000 đ/kg ngày 11/9/2026, rồi giảm về bình quân 48.000 đ/kg ngày 23/10 (thấp nhất từ đầu năm) và chạm vùng 43.000–46.000 đ/kg ngày 1/11; từ giữa tháng 11 giá hồi lên 52.000–57.000 đ/kg (28/11). Chi phí đi ngược chiều: giá thức ăn chăn nuôi tăng khoảng 20% từ đầu năm, thức ăn chiếm 60–70% giá thành. Nguồn cung dồi dào: 9 tháng tổng đàn lợn tăng 5,4%, thịt lợn hơi xuất chuồng khoảng 4,28 triệu tấn (+4,4%). VCBS ước giá heo quý 3 bình quân 56.100 đ/kg, tháng 10 về 46.000–49.000 đ/kg, sát ngưỡng hòa vốn. Cập nhật 11/12: đầu tháng 12 giá đi ngang 51.000–56.000 đ/kg (8–9/12), đỉnh cả nước lùi từ 57.000 về 56.000 đ/kg. Cập nhật 18/12: cuối tháng 11 giá lên 53.000–56.000 đ/kg (Bộ Công Thương, +6.000 so cuối tháng 10), giữa tháng 12 lùi về 48.000–54.000 (13/12) rồi hồi lên 50.000–53.000 đ/kg (18/12). Tổng đàn heo cuối tháng 11 +5,4% so cùng kỳ (từ +5,1% cuối tháng 10).",
+   "background": "Heo hơi giữ 57.000–60.000 đ/kg ngày 11/9/2026, rồi giảm về bình quân 48.000 đ/kg ngày 23/10 (thấp nhất từ đầu năm) và chạm vùng 43.000–46.000 đ/kg ngày 1/11; từ giữa tháng 11 giá hồi lên 52.000–57.000 đ/kg (28/11). Chi phí đi ngược chiều: giá thức ăn chăn nuôi tăng khoảng 20% từ đầu năm, thức ăn chiếm 60–70% giá thành. Nguồn cung dồi dào: 9 tháng tổng đàn lợn tăng 5,4%, thịt lợn hơi xuất chuồng khoảng 4,28 triệu tấn (+4,4%). VCBS ước giá heo quý 3 bình quân 56.100 đ/kg, tháng 10 về 46.000–49.000 đ/kg, sát ngưỡng hòa vốn. Cập nhật 11/12: đầu tháng 12 giá đi ngang 51.000–56.000 đ/kg (8–9/12), đỉnh cả nước lùi từ 57.000 về 56.000 đ/kg. Cập nhật 18/12: cuối tháng 11 giá lên 53.000–56.000 đ/kg (Bộ Công Thương, +6.000 so cuối tháng 10), giữa tháng 12 lùi về 48.000–54.000 (13/12) rồi hồi lên 50.000–53.000 đ/kg (18/12). Tổng đàn heo cuối tháng 11 +5,4% so cùng kỳ (từ +5,1% cuối tháng 10). Cập nhật 31/12: số công bố 28/12 cả nước 48.000–52.000 đ/kg, 23/34 địa phương dưới 50.000 (Báo Văn hóa 29/12).",
    "next_check": "Theo dõi: giá heo hơi tuần 4 tháng 12 và nhu cầu trước Tết Đinh Mùi 2027; tổng đàn cuối tháng 12 và sản lượng heo xuất chuồng cả năm (báo cáo KT-XH quý IV của Cục Thống kê, đầu tháng 1/2027); giá thức ăn chăn nuôi; giá bán bình quân quý 4 của DBC, BAF, HAG, HPA.",
    "related_data": [
     "Bức tranh ngành › Giá heo ba miền",

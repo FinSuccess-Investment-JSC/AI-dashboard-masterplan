@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18",
+ "updated_at": "2026-12-31",
  "articles": [
   {
    "id": "a1",
@@ -273,6 +273,13 @@
    "title": "Bản tin thị trường nông, lâm, thủy sản số ra ngày 11/12/2026 (Thị trường cao su, tr. 8–10)",
    "url": "https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_11_12_2026_cf199.pdf",
    "published_at": "2026-12-11"
+  },
+  {
+   "source_name": "Thương hiệu & Công luận",
+   "title": "Giá cao su hôm nay 26/12: Tăng mạnh trên sàn SGX và SHFE",
+   "url": "https://thuonghieucongluan.com.vn/gia-cao-su-hom-nay-26-12-tang-manh-tren-san-sgx-va-shfe-a346456.html",
+   "published_at": "2026-12-26",
+   "id": "a40"
   }
  ],
  "events": [
@@ -1617,13 +1624,37 @@
     "a39"
    ],
    "impact": "Biến số liên quan: lượng và giá xuất khẩu bình quân (chuỗi Hải quan exp_q/exp_v tháng 11 trùng số, chỉ bổ sung xuất xứ), tỷ trọng Trung Quốc, dịch chuyển sang Ấn Độ, In-đô-nê-xi-a, Ma-lai-xi-a. Bảng đầy đủ: data/rubber/export-markets.json."
+  },
+  {
+   "title": "26/12 TSR20 SGX tăng ~2,4% lên 260,80 cent/kg (kỳ hạn 1/2027), SHFE 20.090 CNY/tấn",
+   "summary": "Ngày 26/12/2026 TSR20 SGX kỳ hạn 1/2027 260,80 cent/kg (+2,39%), 3/2027 261,90 (+2,46%), 5/2027 261,50 (+2,59%); SHFE kỳ hạn 1/2027 20.090 CNY/tấn (+0,68%), 6/2027 20.230 (+1,07%). TOCOM đi ngược chiều.",
+   "new_information": "Giá TSR20 hồi lên vùng 260–262 cent/kg, thấp hơn mốc đỉnh 270,80 (12/10); bài không nêu nguyên nhân cụ thể, chỉ ghi lực mua chiếm ưu thế và TOCOM chưa đồng thuận.",
+   "key_figures": [
+    "TSR20 SGX T1/2027: 260,80 cent/kg (+2,39%)",
+    "SHFE T1/2027: 20.090 CNY/tấn (+0,68%)"
+   ],
+   "companies": [],
+   "segments": [
+    "Giá thế giới"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "price"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-26",
+   "impact": "Biến số liên quan: giá chào mủ và giá bán quý 4 của PHR, DPR, GVR.",
+   "id": "ev51",
+   "article_ids": [
+    "a40"
+   ]
   }
  ],
  "topics": [
   {
    "id": "price",
    "title": "Giá cao su thế giới",
-   "background": "SGX TSR20 lập đỉnh 13 năm cuối tháng 9/2026 (2.548 USD/tấn kỳ hạn tháng 11 ngày 30/9) và lên 270,80 cent Mỹ/kg ngày 12/10. Đầu tháng 11 giá giảm về 237,30 cent Mỹ/kg, phục hồi lên 251,50 giữa tháng rồi còn 241,30 ngày 20/11 cùng chiều giá dầu. Giá chào RSS3 Thái Lan giảm từ 97,59 (12/10) xuống 93,16 baht/kg (20/11); giá mủ thu mua trong nước đứng yên giữa tháng 11 (Bình Long 540 đồng/TSC). Đầu tháng 12 giá hồi mạnh: TSR20 SGX 247,60 cent (3/12), 252,30 (7/12) và 258,40 cent Mỹ/kg (9/12, +5,13% trong phiên); SHFE 19.920 NDT/tấn; giá mủ trong nước vẫn đứng yên (Bình Long 540 đồng/TSC). Giữa tháng 12 giá đi ngang ở vùng cao: TSR20 SGX 259,70 cent Mỹ/kg, SHFE 19.905 NDT/tấn, RSS3 Thái Lan 95,52 baht/kg (14/12); giá mủ trong nước vẫn giữ (Bình Long 540 đồng/TSC).",
+   "background": "SGX TSR20 lập đỉnh 13 năm cuối tháng 9/2026 (2.548 USD/tấn kỳ hạn tháng 11 ngày 30/9) và lên 270,80 cent Mỹ/kg ngày 12/10. Đầu tháng 11 giá giảm về 237,30 cent Mỹ/kg, phục hồi lên 251,50 giữa tháng rồi còn 241,30 ngày 20/11 cùng chiều giá dầu. Giá chào RSS3 Thái Lan giảm từ 97,59 (12/10) xuống 93,16 baht/kg (20/11); giá mủ thu mua trong nước đứng yên giữa tháng 11 (Bình Long 540 đồng/TSC). Đầu tháng 12 giá hồi mạnh: TSR20 SGX 247,60 cent (3/12), 252,30 (7/12) và 258,40 cent Mỹ/kg (9/12, +5,13% trong phiên); SHFE 19.920 NDT/tấn; giá mủ trong nước vẫn đứng yên (Bình Long 540 đồng/TSC). Giữa tháng 12 giá đi ngang ở vùng cao: TSR20 SGX 259,70 cent Mỹ/kg, SHFE 19.905 NDT/tấn, RSS3 Thái Lan 95,52 baht/kg (14/12); giá mủ trong nước vẫn giữ (Bình Long 540 đồng/TSC). Cập nhật 31/12: 26/12 TSR20 SGX T1/2027 260,80 cent/kg (+2,39%); SHFE T1/2027 20.090 CNY/tấn.",
    "next_check": "Theo dõi: SGX TSR20 quanh 255–260 cent Mỹ/kg và mốc đỉnh 270,80 (12/10), giá dầu, giá chào RSS3 Thái Lan (95,52 baht/kg ngày 14/12), thời điểm giá mủ trong nước điều chỉnh. Cập nhật 18/12/2026.",
    "related_data": [
     "Bức tranh ngành › 01 Giá cao su",

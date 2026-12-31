@@ -1160,63 +1160,63 @@
    "quiet": 1
   },
   "seafood.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:46+07:00",
-   "lastSuccess": "2026-12-18T11:41:46+07:00",
-   "lastNote": "news.json updated_at 11/12→18/12: +2 bài VASEP (cá tra 11T 15/12; tôm 11T 17/12), +2 sự kiện ev38 (cá tra 11T, Mỹ T11 +33%), ev39 (tôm 11T +8,1%); cập nhật background/next_check chủ đề china_shift_pang, china_shift_shrimp. build_seafood_news.py chạy sạch (38 bài, 39 sự kiện, 10 chủ đề).",
-   "quiet": 0
+   "lastAttempt": "2026-12-31T13:04:04+07:00",
+   "lastSuccess": "2026-12-31T13:04:04+07:00",
+   "lastNote": "31/12: chưa tìm được bài gốc mới đã mở sau 18/12 (số tháng 12/cả năm chưa công bố); sugar: phiên đấu giá 31/12 chưa có kết quả, bài 10/12 đã có sẵn",
+   "quiet": 1
   },
   "sugar.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:49+07:00",
-   "lastSuccess": "2026-12-18T11:41:49+07:00",
-   "lastNote": "Thêm 2 bài (MOIT 10/12, Tiền Phong 13/12), 2 sự kiện sg27 (đấu giá bổ sung 64.000 tấn) và sg28 (VSSA kiến nghị không nhập thêm; 0,8–1 triệu tấn đường lậu; giá 25/26 = 68% khu vực); cập nhật background/next_check chủ đề gia-trong-nuoc, phong-ve; build_sugar_news.py: 28 bài, 28 sự kiện, 6 chủ đề.",
-   "quiet": 0
+   "lastAttempt": "2026-12-31T13:04:04+07:00",
+   "lastSuccess": "2026-12-31T13:04:04+07:00",
+   "lastNote": "31/12: chưa tìm được bài gốc mới đã mở sau 18/12 (số tháng 12/cả năm chưa công bố); sugar: phiên đấu giá 31/12 chưa có kết quả, bài 10/12 đã có sẵn",
+   "quiet": 1
   },
   "beer.hot-news": {
-   "lastAttempt": "2026-12-18T15:14:19+07:00",
-   "lastSuccess": "2026-12-18T15:14:19+07:00",
-   "lastNote": "Audit 18/12 line 27 [partial]: news.json 25 bài/24 sự kiện → 26 bài/25 sự kiện: thêm e25 Habeco khuyến mại Tết 2027 (01/11/2026–31/3/2027, URL gốc, ngày sự kiện 01/11, ngày đăng 01/12, tác động chi phí bán hàng BHN). Khử lặp: tin tạm ứng cổ tức SAB tháng 12 (VnEconomy, Báo Pháp luật) là đăng lại sự kiện e13 đã có → không thêm; st",
+   "lastAttempt": "2026-12-31T13:04:04+07:00",
+   "lastSuccess": "2026-12-31T13:04:04+07:00",
+   "lastNote": "Thêm Tuổi Trẻ 21/12: sản lượng bia 11T +14,9%, thuế TTĐB 70% từ 1/1/2027",
    "quiet": 0
   },
   "dairy.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:50+07:00",
-   "lastSuccess": "2026-12-18T11:41:50+07:00",
-   "lastNote": "Thêm phiên GDT 418 (16/12/2026): chỉ số -3% (mức 1163), giá bình quân 3.902 USD/tấn, WMP 3.743 (-3,3%), SMP 3.981 (-4,3%), bơ 3.843 USD/tấn (-2,6%, thấp nhất từ 11/2020), bán 34.439 tấn; nguồn newswire.co.nz 16/12/2026 (Farmers Weekly ghi WMP 3.715 – lệch, dùng số newswire). next_check gdt → phiên 5/1/2027. build_dairy_news.py sạch, node --check OK.",
-   "quiet": 0
+   "lastAttempt": "2026-12-31T13:04:05+07:00",
+   "lastSuccess": "2026-12-31T13:04:05+07:00",
+   "lastNote": "31/12: chưa tìm được bài gốc mới đã mở sau 18/12 (số tháng 12/cả năm chưa công bố); sugar: phiên đấu giá 31/12 chưa có kết quả, bài 10/12 đã có sẵn",
+   "quiet": 1
   },
   "livestock.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:48+07:00",
-   "lastSuccess": "2026-12-18T11:41:48+07:00",
-   "lastNote": "news.json thêm 4 bài a33–a36 và 4 sự kiện ev31–ev34: MOIT 30/11 (giá heo cuối T11: Bắc 53.000, Trung 55.000, Nam 56.000 đ/kg, cùng +6.000); Đại Đoàn Kết 04/12 (đàn heo T11 +5,4%); Báo Văn hóa 14/12 (cả nước 48.000–54.000 đ/kg); Tạp chí Chăn nuôi VN 18/12 (50.000–53.000 đ/kg; ổ dịch ASF năm 2026 −40%, heo tiêu hủy −83%). Đã cập nhật background/next_check của hog_cycle, asf, meat_import; updated_at=",
+   "lastAttempt": "2026-12-31T13:04:04+07:00",
+   "lastSuccess": "2026-12-31T13:04:04+07:00",
+   "lastNote": "Thêm bài Báo Văn hóa 29/12: heo hơi 48.000–52.000 đ/kg (số 28/12), 23/34 địa phương <50.000",
    "quiet": 0
   },
   "aviation.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:54+07:00",
-   "lastSuccess": "2026-12-18T11:41:54+07:00",
-   "lastNote": "Thêm 7 bài (a36–a42, 04–17/12/2026: Cục HK Tết 41.000 chuyến; Báo Xây dựng 11T 121,5 triệu; Thanh Niên 11T; VNA 11T; Cục HK slot Nội Bài Tết; KKT đặc biệt Long Thành 138-KL/TW; SPA 58 tàu 2027), 5 sự kiện ev30–ev34, cập nhật background/next_check 4 chủ đề (tet, share, longthanh, fleet). build_aviation_news.py: 40 bài, 34 sự kiện, 6 chủ đề.",
+   "lastAttempt": "2026-12-31T13:04:04+07:00",
+   "lastSuccess": "2026-12-31T13:04:04+07:00",
+   "lastNote": "Thêm Tuổi Trẻ 22/12: khảo sát giá vé Tết 27/1–10/2/2027; chưa tìm được bài đã mở xác nhận chuyến bay Long Thành 24/12",
    "quiet": 0
   },
   "retail.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:59+07:00",
-   "lastSuccess": "2026-12-18T11:41:59+07:00",
-   "lastNote": "Rà soát: news.json đã có tới 07/12 (NSO 11T, ĐMX 11T, BHX 4.613). Thêm a30/ev29 MWG 11T (185.040 tỷ, +30%, 8.588 cửa hàng; DN&PL 14/12/2026); updated_at 18/12; build_retail_news.py chạy sạch (30 bài, 29 sự kiện).",
-   "quiet": 0
+   "lastAttempt": "2026-12-31T13:04:05+07:00",
+   "lastSuccess": "2026-12-31T13:04:05+07:00",
+   "lastNote": "31/12: chưa tìm được bài gốc mới đã mở sau 18/12 (số tháng 12/cả năm chưa công bố); sugar: phiên đấu giá 31/12 chưa có kết quả, bài 10/12 đã có sẵn",
+   "quiet": 1
   },
   "plastic.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:56+07:00",
-   "lastSuccess": "2026-12-18T11:41:56+07:00",
-   "lastNote": "Thêm a20, a21 (biểu Hải quan T11/2026, 04/12/2026) và ev19 (NK chất dẻo 11T 8.907.529 tấn, lượng +1,7%; T11 910.393 tấn, giá BQ ~1.577 USD/t Finsuccess tính), ev20 (XK sản phẩm nhựa 11T 7,68 tỷ USD +13,4%; T11 736,0 tr USD −2,2% m/m), ev21 (XK chất dẻo nguyên liệu 11T 2.367.902 tấn, 2,97 tỷ USD +38,3%). Sửa background/next_check chủ đề long-son, spc-us, price; updated_at 2026-12-18. build_plastic_",
-   "quiet": 0
+   "lastAttempt": "2026-12-31T13:04:05+07:00",
+   "lastSuccess": "2026-12-31T13:04:05+07:00",
+   "lastNote": "31/12: chưa tìm được bài gốc mới đã mở sau 18/12 (số tháng 12/cả năm chưa công bố); sugar: phiên đấu giá 31/12 chưa có kết quả, bài 10/12 đã có sẵn",
+   "quiet": 1
   },
   "auto.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:50+07:00",
-   "lastSuccess": "2026-12-18T11:41:50+07:00",
-   "lastNote": "Thêm 2 bài/2 sự kiện: Hyundai Thành Công T11/2026 3.837 xe (+12,1% m/m), lũy kế 42.671 xe (thitruongtaichinhtiente.vn 11/12/2026); VinFast T11/2026 19.435 ô tô điện, lũy kế 11T 220.028 xe, VF 2 dẫn đầu 5.330 xe (VnReview 11/12/2026 dẫn công bố VinFast, chưa thấy thông cáo gốc). VAMA T11 đã có từ trước (ev18). updated_at 18/12; next_check market/ev-shift chuyển sang số tháng 12 + cả năm (~10/1/2027",
+   "lastAttempt": "2026-12-31T13:04:04+07:00",
+   "lastSuccess": "2026-12-31T13:04:04+07:00",
+   "lastNote": "Thêm CafeF 25/12: lũy kế 11T/2026 VinFast 220.028 xe, HTC 42.671 (-8%); chưa có số tháng 12",
    "quiet": 0
   },
   "rubber.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:57+07:00",
-   "lastSuccess": "2026-12-18T11:41:57+07:00",
-   "lastNote": "Thêm 5 bài/5 sự kiện (a34–a38, ev45–ev49): giá 14/12 (Thời báo Tài chính, TSR20 259,70 cent, SHFE 19.905 NDT/t), DPR T11/2026 (doruco 08/12), MIIT xe T11 (10/12), DOSM T10 (10/12), ANRPC T10 (27/11). Cập nhật background/next_check chủ đề price, supply, demand, companies; build_rubber_news.py sạch: 38 bài, 48 sự kiện, 7 chủ đề.",
+   "lastAttempt": "2026-12-31T13:04:04+07:00",
+   "lastSuccess": "2026-12-31T13:04:04+07:00",
+   "lastNote": "Thêm giá 26/12: TSR20 SGX T1/2027 260,80 cent/kg (+2,39%), SHFE 20.090 CNY/t",
    "quiet": 0
   },
   "rubber.manual.plantation-map": {
@@ -6726,106 +6726,6 @@
    "signals": []
   },
   {
-   "id": "seafood.hot-news",
-   "tier": "C",
-   "title": "Cá tra · Tôm · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "sugar.hot-news",
-   "tier": "C",
-   "title": "Đường · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "beer.hot-news",
-   "tier": "C",
-   "title": "Bia · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "dairy.hot-news",
-   "tier": "C",
-   "title": "Sữa · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "livestock.hot-news",
-   "tier": "C",
-   "title": "Chăn nuôi · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "aviation.hot-news",
-   "tier": "C",
-   "title": "Hàng không · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "retail.hot-news",
-   "tier": "C",
-   "title": "Bán lẻ · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "plastic.hot-news",
-   "tier": "C",
-   "title": "Nhựa · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "auto.hot-news",
-   "tier": "C",
-   "title": "Ô tô – Xe máy · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
-   "id": "rubber.hot-news",
-   "tier": "C",
-   "title": "Cao su · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30"
-   ],
-   "signals": []
-  },
-  {
    "id": "fertilizer.hot-news",
    "tier": "C",
    "title": "Phân bón · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
@@ -8017,7 +7917,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-30T13:06:22+07:00",
+ "updatedAt": "2026-12-31T13:04:05+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -8256,6 +8156,21 @@
     "items": 42,
     "firstReview": 0,
     "oldestDays": 10,
+    "stuck": 0
+   }
+  },
+  {
+   "at": "2026-12-31T13:04:05+07:00",
+   "B": {
+    "items": 13,
+    "firstReview": 0,
+    "oldestDays": 10,
+    "stuck": 0
+   },
+   "C,D": {
+    "items": 32,
+    "firstReview": 0,
+    "oldestDays": 11,
     "stuck": 0
    }
   }

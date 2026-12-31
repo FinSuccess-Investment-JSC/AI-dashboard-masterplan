@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18",
+ "updated_at": "2026-12-31",
  "articles": [
   {
    "id": "a1",
@@ -280,6 +280,13 @@
    "title": "Sun PhuQuoc Airways lên kế hoạch tăng gần gấp đôi số tàu bay trong năm 2027",
    "url": "https://caa.gov.vn/theo-canh-bay/sun-phuquoc-airways-len-ke-hoach-tang-gan-gap-doi-so-tau-bay-trong-nam-2027-20261216090601301.htm",
    "published_at": "2026-12-17"
+  },
+  {
+   "source_name": "Tuổi Trẻ",
+   "title": "So sánh giá vé máy bay của một số hãng những ngày cao điểm Tết Đinh Mùi 2027",
+   "url": "https://tuoitre.vn/so-sanh-gia-ve-may-bay-cua-mot-so-hang-nhung-ngay-cao-diem-tet-dinh-mui-2027-100261222161107031.htm",
+   "published_at": "2026-12-22",
+   "id": "a43"
   }
  ],
  "events": [
@@ -1281,6 +1288,35 @@
     "a42"
    ],
    "impact": "Biến số liên quan: cạnh tranh giá vé nội địa và thị phần quốc tế của HVN, VJC; sản lượng khách qua Phú Quốc (ACV)."
+  },
+  {
+   "title": "22/12 giá vé Tết 2027 chênh tới hơn 50 lần giữa ngày cao điểm và ngày thấp điểm",
+   "summary": "Khảo sát ngày 27/1–10/2/2027 của Tuổi Trẻ: chặng TP.HCM–Hà Nội (Vietnam Airlines) có thời điểm 3,74 triệu đồng (đã gồm thuế phí), xuống 1,72 triệu ngày 10/2; TP.HCM–Vinh có lúc chỉ còn vé nối chuyến qua Hà Nội 5,5 triệu đồng, Vietjet hết chỗ nhiều ngày; TP.HCM–Chu Lai (Vietjet, giá cơ bản) từ 3,99 triệu ngày 3/2 xuống 290.000 đồng ngày 10/2. Theo Cục Hàng không, nhiều chặng tỷ lệ đặt chỗ trên 90%.",
+   "new_information": "Chênh lệch giá cùng chặng giữa các ngày lên hơn 50 lần (trước thuế phí); chiều cao điểm kín chỗ, chiều ngược lại giá rất thấp.",
+   "key_figures": [
+    "TP.HCM–Hà Nội VNA: 3,74 triệu → 1,72 triệu đồng (10/2)",
+    "TP.HCM–Chu Lai Vietjet: 3,99 triệu (3/2) → 290.000 đồng (10/2)",
+    "Nhiều chặng đặt chỗ trên 90%"
+   ],
+   "companies": [
+    "HVN",
+    "VJC"
+   ],
+   "segments": [
+    "Nội địa",
+    "Tết"
+   ],
+   "category": "traffic",
+   "topic_ids": [
+    "tet"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-22",
+   "impact": "Biến số liên quan: giá vé thực tế tuần 4–10/2/2027 và số chuyến bay đêm thực hiện.",
+   "id": "ev35",
+   "article_ids": [
+    "a43"
+   ]
   }
  ],
  "topics": [
@@ -1337,7 +1373,7 @@
   {
    "id": "tet",
    "title": "Cao điểm Tết 2027: nguồn cung tăng, giá vé vẫn tăng",
-   "background": "Vietnam Airlines Group mở bán gần 3,7 triệu chỗ cho giai đoạn 22/1–20/2/2027, tăng 11% so với Tết 2026; Vietjet mở bán 3,1 triệu vé, tăng 6%. Tổng cộng gần 6,8 triệu vé, chỗ đã mở bán nhưng giá từ TP.HCM đi miền Bắc, miền Trung tăng 10–20% sau hai tháng; vé thấp nhất TP.HCM – Hà Nội ngày 28 Tết của Vietjet khoảng 3,2 triệu đồng, Vietnam Airlines khoảng 3,7 triệu đồng. Lịch bay nội địa mùa Đông 2026 có 4.182 chuyến/tuần, tăng 202 chuyến; ngày 19/11, Cục HK yêu cầu các hãng giữ giá vé phổ thông cơ bản trong mức tối đa và không để giá 'tăng nhanh, giảm chậm'. Từ 02/12/2026 Vietjet bán vé Eco từ 0 đồng (chưa gồm thuế, phí) đến 28/02/2027 cho chiều bay ngược hướng cao điểm; nhóm Vietnam Airlines có khoảng 3,7 triệu chỗ nội địa Tết, Vietjet mở bán sớm khoảng 3,1 triệu vé. Cục HK (04/12/2026): các hãng dự kiến hơn 41.000 chuyến dịp Tết (+21%), gần 9 triệu ghế (+21%), gần 4.900 chuyến bay đêm; Tân Sơn Nhất thiếu hơn 1.744 slot. Ngày 16/12, Nội Bài nâng slot khung 00h00–05h55 từ 37 lên 40 chuyến/giờ (29/01–15/02/2027).",
+   "background": "Vietnam Airlines Group mở bán gần 3,7 triệu chỗ cho giai đoạn 22/1–20/2/2027, tăng 11% so với Tết 2026; Vietjet mở bán 3,1 triệu vé, tăng 6%. Tổng cộng gần 6,8 triệu vé, chỗ đã mở bán nhưng giá từ TP.HCM đi miền Bắc, miền Trung tăng 10–20% sau hai tháng; vé thấp nhất TP.HCM – Hà Nội ngày 28 Tết của Vietjet khoảng 3,2 triệu đồng, Vietnam Airlines khoảng 3,7 triệu đồng. Lịch bay nội địa mùa Đông 2026 có 4.182 chuyến/tuần, tăng 202 chuyến; ngày 19/11, Cục HK yêu cầu các hãng giữ giá vé phổ thông cơ bản trong mức tối đa và không để giá 'tăng nhanh, giảm chậm'. Từ 02/12/2026 Vietjet bán vé Eco từ 0 đồng (chưa gồm thuế, phí) đến 28/02/2027 cho chiều bay ngược hướng cao điểm; nhóm Vietnam Airlines có khoảng 3,7 triệu chỗ nội địa Tết, Vietjet mở bán sớm khoảng 3,1 triệu vé. Cục HK (04/12/2026): các hãng dự kiến hơn 41.000 chuyến dịp Tết (+21%), gần 9 triệu ghế (+21%), gần 4.900 chuyến bay đêm; Tân Sơn Nhất thiếu hơn 1.744 slot. Ngày 16/12, Nội Bài nâng slot khung 00h00–05h55 từ 37 lên 40 chuyến/giờ (29/01–15/02/2027). Cập nhật 31/12: Tuổi Trẻ 22/12 khảo sát giá vé 27/1–10/2/2027, chênh giá cùng chặng hơn 50 lần giữa ngày.",
    "next_check": "Theo dõi: giá vé chặng trục thực tế tuần 4/2–10/2/2027, số chuyến bay đêm thực hiện, việc cấp thêm slot Tân Sơn Nhất và hệ số sử dụng ghế quý 1/2027. Cập nhật 18/12/2026.",
    "related_data": [
     "Bức tranh ngành › Lịch bay",

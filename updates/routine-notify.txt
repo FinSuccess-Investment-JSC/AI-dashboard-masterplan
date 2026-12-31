@@ -1,5 +1,6 @@
-Lượt C,D 30/12: xong 10/10, hàng chờ C,D còn 42
-Cập nhật: Ô tô (VinFast T10/2026 22.896 xe, 10T 200.593), Nhựa (Anh chưa áp tự vệ tạm thời PET 17/12), Hàng không (Long Thành khối lượng 89,82%, giải ngân 58,65%; mốc 24/12 xa vời), Dầu khí (giá xăng dầu kỳ 24/12), Vận tải biển (WCI 17/12 4.609 USD/FEU), Cảng (Long Thành lùi mốc).
-Không có số mới (giãn lịch): BĐS chính sách, Dược lịch, BĐS tin, Dệt may tin.
-Test: 1 failure + 11 error có sẵn từ trước (thiếu module trong môi trường cloud), không do thay đổi này.
+Lượt C,D 31/12: xong 10/10, hàng chờ C,D còn 32
+Cập nhật bài mới: Chăn nuôi (heo hơi 48.000–52.000 đ/kg, số 28/12), Bia (sản lượng 11T +14,9%, thuế TTĐB 70% từ 1/1/2027), Hàng không (khảo sát giá vé Tết 27/1–10/2/2027), Cao su (TSR20 SGX 260,80 cent/kg ngày 26/12), Ô tô (lũy kế 11T VinFast 220.028 xe).
+Không có bài mới kiểm chứng: Cá tra–Tôm, Đường, Sữa, Bán lẻ, Nhựa (--nochange).
+Hàng không: chưa có bài đã mở xác nhận chuyến bay Long Thành 24/12 (đã tìm; chỉ thấy bài dự kiến/bài 15/12/2025).
+Test: 1 FAIL + 11 ERROR có sẵn trước thay đổi (test_rubber_policy, solar, valuation...), không do lượt này.
 Chưa kiểm giao diện bằng trình duyệt.
