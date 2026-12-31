@@ -537,8 +537,6 @@
       {k: 'member', h: 'Thành viên', wrap: 1, v: p => p.member_name, c: p => `${esc(p.member_name)}${keyChips(pickFlags(p).filter(f => f.code !== 'EXCHANGE_UNRESOLVED')) ? '<div class="cc-chips">' + keyChips(pickFlags(p).filter(f => f.code !== 'EXCHANGE_UNRESOLVED')) + '</div>' : ''}`},
       {k: 'ticker', h: 'Mã', v: p => p.ticker, c: p => `<button type="button" class="cc-link" data-act="openpick" data-id="${esc(p.pick_id)}">${esc(p.ticker)}</button>`},
       {k: 'exchange', h: 'Sàn', np: 1, v: p => p.exchange, c: p => (p.exchange ? esc(p.exchange) : `<span class="cc-chip cc-chip-warn" title="${esc(FLAG_VI.EXCHANGE_UNRESOLVED[2])}">Chưa rõ sàn</span>`)},
-      {k: 'submission_date', h: 'Ngày submit', v: p => p.submission_date, c: p => ddcell(p, 'submission_date')},
-      {k: 'entry_session', h: 'Phiên giá vào', v: p => p.entry_session, c: p => ddcell(p, 'entry_session')},
       {k: 'entry_price', h: 'Giá vào', num: 1, v: p => p.entry_price, c: p => pcell(p, 'entry_price', fmtPrice)},
       {k: 'end_price', h: 'Giá cuối / hiện tại', num: 1, v: p => p.end_price, c: p => pcell(p, 'end_price', fmtPrice)},
       {k: 'holding_sessions', h: 'Số phiên giữ', num: 1, np: 1, v: p => p.holding_sessions, c: p => pcell(p, 'holding_sessions', fmtInt)},
@@ -828,7 +826,7 @@
   }
 
   // ---------- tab 4: Thành viên & Pick ----------
-  const GCOLS = ['x', 'ticker', 'exchange', 'submission_date', 'entry_session', 'entry_price', 'end_price', 'stock_return', 'benchmark_return', 'rank', 'status'];
+  const GCOLS = ['x', 'ticker', 'exchange', 'entry_price', 'end_price', 'stock_return', 'benchmark_return', 'rank', 'status'];
   const rankOr = x => (isNum(x) ? x : 1e9);
   function memberGroups() {
     const ids = V.members.map(m => m.member_id);
