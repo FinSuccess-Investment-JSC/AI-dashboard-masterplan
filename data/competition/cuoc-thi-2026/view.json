@@ -26,14 +26,14 @@
   "cash_dividend_policy": "CASH_HELD"
  },
  "run": {
-  "run_id": "RUN-b6c519e2a4b0",
+  "run_id": "RUN-134ceade2470",
   "requested_as_of": "2026-12-31",
   "effective_as_of": "2026-12-31",
   "price_session": "2026-12-31",
   "end_session": "2026-12-31",
-  "data_revision": "9f3cacb4d8dd6850",
+  "data_revision": "5eb7a9a630be347e",
   "engine_version": "0.1.0",
-  "generated_at": "2026-12-31T08:31:50Z",
+  "generated_at": "2026-12-31T08:49:39Z",
   "is_official": false,
   "snapshot_id": null,
   "manifest_hash": null
@@ -42,22 +42,22 @@
   "coverage": 1.0,
   "excluded": 0,
   "ineligible": 0,
-  "mean_return": -0.11939080638803277,
-  "median_return": -0.13557977901865273,
-  "members": 9,
-  "pct_beating_benchmark": 0.3333333333333333,
+  "mean_return": -0.11503691093441469,
+  "median_return": -0.12491466994334084,
+  "members": 10,
+  "pct_beating_benchmark": 0.35,
   "pending": 0,
-  "picks": 18,
+  "picks": 20,
   "review_required": 0,
   "stale_provisional": 0,
-  "valid": 18
+  "valid": 20
  },
  "picks": [
   {
    "pick_id": "PK-8a08c4bea579",
    "rank": 1,
    "metric_value": 0.1718,
-   "member_id": "TV-09",
+   "member_id": "TV-10",
    "member_name": "Vũ T. H.",
    "ticker": "CTD",
    "exchange": "HOSE",
@@ -273,7 +273,7 @@
    "pick_id": "PK-62f1690af00d",
    "rank": 5,
    "metric_value": -0.036,
-   "member_id": "TV-08",
+   "member_id": "TV-09",
    "member_name": "Trang N. C.",
    "ticker": "HDB",
    "exchange": "HOSE",
@@ -342,8 +342,65 @@
    ]
   },
   {
-   "pick_id": "PK-a4bb4eb02090",
+   "pick_id": "PK-0a2af4086e65",
    "rank": 6,
+   "metric_value": -0.048,
+   "member_id": "TV-08",
+   "member_name": "Thành T.",
+   "ticker": "VHC",
+   "exchange": "HOSE",
+   "submission_date": "2026-10-06",
+   "entry_session": "2026-10-06",
+   "entry_price": 50000.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "SAME_DAY_CLOSE: dùng close đúng ngày đề xuất.",
+   "valuation_session": "2026-12-31",
+   "price_session": "2026-12-31",
+   "end_price": 44600.0,
+   "holding_sessions": 61,
+   "holding_days": 86,
+   "stock_return": -0.048,
+   "benchmark_return": -0.10183163926597995,
+   "excess_pp": 5.3831639265979945,
+   "relative_return": 0.05993490933257382,
+   "max_drawdown": -0.11981132075471698,
+   "volatility": 0.016270358420176014,
+   "status": "VALID",
+   "entry_status": "RESOLVED",
+   "official": true,
+   "thesis": "",
+   "flags": [
+    {
+     "code": "CORPORATE_ACTION_APPLIED",
+     "message": "CASH_DIVIDEND ex 09/12/2026 được tính trong sổ corporate action.",
+     "severity": "info"
+    },
+    {
+     "code": "BASIS_MISMATCH",
+     "message": "Excess so sánh lệch basis (TOTAL_RETURN vs benchmark PRICE) được admin cho phép; chỉ mang tính tham khảo.",
+     "severity": "warning"
+    }
+   ],
+   "unavailable": {},
+   "external_pick_id": "11-VHC",
+   "submission_id": "11",
+   "stated_price_text": null,
+   "corporate_actions": [
+    {
+     "type": "CASH_DIVIDEND",
+     "ex_date": "2026-12-09",
+     "terms": {
+      "cash_per_share": 3000.0,
+      "note": "Trả cổ tức năm 2026 (3000 đ/cp)",
+      "source_type": "DIVIDEND",
+      "verified_by": "adClose/close nhảy đúng hệ số tại ngày ex"
+     }
+    }
+   ]
+  },
+  {
+   "pick_id": "PK-a4bb4eb02090",
+   "rank": 7,
    "metric_value": -0.0543,
    "member_id": "TV-07",
    "member_name": "Nhàn N.",
@@ -384,7 +441,7 @@
   },
   {
    "pick_id": "PK-b75a3698e775",
-   "rank": 7,
+   "rank": 8,
    "metric_value": -0.103,
    "member_id": "TV-01",
    "member_name": "Anh L. Đ.",
@@ -441,8 +498,65 @@
    ]
   },
   {
+   "pick_id": "PK-5d9a7be9c83e",
+   "rank": 9,
+   "metric_value": -0.1037,
+   "member_id": "TV-08",
+   "member_name": "Thành T.",
+   "ticker": "KDH",
+   "exchange": "HOSE",
+   "submission_date": "2026-10-06",
+   "entry_session": "2026-10-06",
+   "entry_price": 14850.0,
+   "entry_price_source": "CLOSE",
+   "entry_reason": "SAME_DAY_CLOSE: dùng close đúng ngày đề xuất.",
+   "valuation_session": "2026-12-31",
+   "price_session": "2026-12-31",
+   "end_price": 12100.0,
+   "holding_sessions": 61,
+   "holding_days": 86,
+   "stock_return": -0.1037037037037037,
+   "benchmark_return": -0.10183163926597995,
+   "excess_pp": -0.18720644377237597,
+   "relative_return": -0.0020843134979658287,
+   "max_drawdown": -0.28173374613003094,
+   "volatility": 0.02811983134999389,
+   "status": "VALID",
+   "entry_status": "RESOLVED",
+   "official": true,
+   "thesis": "",
+   "flags": [
+    {
+     "code": "CORPORATE_ACTION_APPLIED",
+     "message": "STOCK_DIVIDEND ex 07/10/2026 được tính trong sổ corporate action.",
+     "severity": "info"
+    },
+    {
+     "code": "BASIS_MISMATCH",
+     "message": "Excess so sánh lệch basis (TOTAL_RETURN vs benchmark PRICE) được admin cho phép; chỉ mang tính tham khảo.",
+     "severity": "warning"
+    }
+   ],
+   "unavailable": {},
+   "external_pick_id": "11-KDH",
+   "submission_id": "11",
+   "stated_price_text": null,
+   "corporate_actions": [
+    {
+     "type": "STOCK_DIVIDEND",
+     "ex_date": "2026-10-07",
+     "terms": {
+      "note": "Trả cổ tức năm 2025, tỷ lệ 100:10",
+      "share_multiplier": 1.1,
+      "source_type": "STOCKDIV",
+      "verified_by": "adClose/close nhảy đúng hệ số tại ngày ex"
+     }
+    }
+   ]
+  },
+  {
    "pick_id": "PK-e6375b722982",
-   "rank": 8,
+   "rank": 10,
    "metric_value": -0.1209,
    "member_id": "TV-04",
    "member_name": "Khoa N.",
@@ -514,7 +628,7 @@
   },
   {
    "pick_id": "PK-18880efaab35",
-   "rank": 9,
+   "rank": 11,
    "metric_value": -0.1289,
    "member_id": "TV-02",
    "member_name": "Dự L.",
@@ -571,7 +685,7 @@
   },
   {
    "pick_id": "PK-a40995f4924d",
-   "rank": 10,
+   "rank": 12,
    "metric_value": -0.1422,
    "member_id": "TV-03",
    "member_name": "Đức N.",
@@ -612,7 +726,7 @@
   },
   {
    "pick_id": "PK-633d6ddd9696",
-   "rank": 11,
+   "rank": 13,
    "metric_value": -0.145,
    "member_id": "TV-04",
    "member_name": "Khoa N.",
@@ -653,9 +767,9 @@
   },
   {
    "pick_id": "PK-b88ea13446f6",
-   "rank": 12,
+   "rank": 14,
    "metric_value": -0.1518,
-   "member_id": "TV-09",
+   "member_id": "TV-10",
    "member_name": "Vũ T. H.",
    "ticker": "TCB",
    "exchange": "HOSE",
@@ -715,7 +829,7 @@
   },
   {
    "pick_id": "PK-bae3971bfa7c",
-   "rank": 13,
+   "rank": 15,
    "metric_value": -0.1766,
    "member_id": "TV-05",
    "member_name": "Minh D. N.",
@@ -756,7 +870,7 @@
   },
   {
    "pick_id": "PK-9511214732f7",
-   "rank": 14,
+   "rank": 16,
    "metric_value": -0.2191,
    "member_id": "TV-05",
    "member_name": "Minh D. N.",
@@ -797,7 +911,7 @@
   },
   {
    "pick_id": "PK-9a99747f908f",
-   "rank": 15,
+   "rank": 17,
    "metric_value": -0.2256,
    "member_id": "TV-01",
    "member_name": "Anh L. Đ.",
@@ -838,7 +952,7 @@
   },
   {
    "pick_id": "PK-227f4bec4aec",
-   "rank": 16,
+   "rank": 18,
    "metric_value": -0.2348,
    "member_id": "TV-02",
    "member_name": "Dự L.",
@@ -895,7 +1009,7 @@
   },
   {
    "pick_id": "PK-d3d4f6534ae4",
-   "rank": 17,
+   "rank": 19,
    "metric_value": -0.2753,
    "member_id": "TV-07",
    "member_name": "Nhàn N.",
@@ -936,9 +1050,9 @@
   },
   {
    "pick_id": "PK-6cc08f549492",
-   "rank": 18,
+   "rank": 20,
    "metric_value": -0.4277,
-   "member_id": "TV-08",
+   "member_id": "TV-09",
    "member_name": "Trang N. C.",
    "ticker": "BSR",
    "exchange": "HOSE",
@@ -996,7 +1110,7 @@
    "flags": []
   },
   {
-   "member_id": "TV-09",
+   "member_id": "TV-10",
    "member_name": "Vũ T. H.",
    "rank": 2,
    "metric_value": 0.01,
@@ -1032,9 +1146,27 @@
    "flags": []
   },
   {
+   "member_id": "TV-08",
+   "member_name": "Thành T.",
+   "rank": 4,
+   "metric_value": -0.0759,
+   "count_total": 2,
+   "count_valid": 2,
+   "count_pending": 0,
+   "count_excluded": 0,
+   "raw_mean": -0.07585185185185185,
+   "excess_mean_pp": 2.5979787414128093,
+   "win_rate_vs_benchmark": 0.5,
+   "best_pick_id": "PK-0a2af4086e65",
+   "worst_pick_id": "PK-5d9a7be9c83e",
+   "mean_holding_sessions": 61.0,
+   "status": "OFFICIAL",
+   "flags": []
+  },
+  {
    "member_id": "TV-04",
    "member_name": "Khoa N.",
-   "rank": 4,
+   "rank": 5,
    "metric_value": -0.1329,
    "count_total": 2,
    "count_valid": 2,
@@ -1052,7 +1184,7 @@
   {
    "member_id": "TV-01",
    "member_name": "Anh L. Đ.",
-   "rank": 5,
+   "rank": 6,
    "metric_value": -0.1643,
    "count_total": 2,
    "count_valid": 2,
@@ -1070,7 +1202,7 @@
   {
    "member_id": "TV-07",
    "member_name": "Nhàn N.",
-   "rank": 6,
+   "rank": 7,
    "metric_value": -0.1648,
    "count_total": 2,
    "count_valid": 2,
@@ -1088,7 +1220,7 @@
   {
    "member_id": "TV-02",
    "member_name": "Dự L.",
-   "rank": 7,
+   "rank": 8,
    "metric_value": -0.1819,
    "count_total": 2,
    "count_valid": 2,
@@ -1106,7 +1238,7 @@
   {
    "member_id": "TV-05",
    "member_name": "Minh D. N.",
-   "rank": 8,
+   "rank": 9,
    "metric_value": -0.1978,
    "count_total": 2,
    "count_valid": 2,
@@ -1122,9 +1254,9 @@
    "flags": []
   },
   {
-   "member_id": "TV-08",
+   "member_id": "TV-09",
    "member_name": "Trang N. C.",
-   "rank": 9,
+   "rank": 10,
    "metric_value": -0.2318,
    "count_total": 2,
    "count_valid": 2,
@@ -1141,6 +1273,566 @@
   }
  ],
  "series": {
+  "PK-0a2af4086e65": [
+   {
+    "d": "2026-10-06",
+    "h": 0,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.0,
+    "excess_pp": 0.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-07",
+    "h": 1,
+    "stock_wealth": 101.6,
+    "benchmark_wealth": 99.67653546171863,
+    "raw_return": 0.016,
+    "excess_pp": 1.9234645382813744,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-08",
+    "h": 2,
+    "stock_wealth": 106.0,
+    "benchmark_wealth": 98.85678877595106,
+    "raw_return": 0.06,
+    "excess_pp": 7.143211224048935,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-09",
+    "h": 3,
+    "stock_wealth": 104.8,
+    "benchmark_wealth": 98.63621893262388,
+    "raw_return": 0.048,
+    "excess_pp": 6.163781067376129,
+    "drawdown": -0.011320754716981131
+   },
+   {
+    "d": "2026-10-12",
+    "h": 4,
+    "stock_wealth": 104.0,
+    "benchmark_wealth": 97.83409509516338,
+    "raw_return": 0.04,
+    "excess_pp": 6.165904904836619,
+    "drawdown": -0.018867924528301886
+   },
+   {
+    "d": "2026-10-13",
+    "h": 5,
+    "stock_wealth": 102.0,
+    "benchmark_wealth": 97.74541237465039,
+    "raw_return": 0.02,
+    "excess_pp": 4.254587625349615,
+    "drawdown": -0.03773584905660377
+   },
+   {
+    "d": "2026-10-14",
+    "h": 6,
+    "stock_wealth": 101.6,
+    "benchmark_wealth": 96.91827546217341,
+    "raw_return": 0.016,
+    "excess_pp": 4.681724537826591,
+    "drawdown": -0.04150943396226415
+   },
+   {
+    "d": "2026-10-15",
+    "h": 7,
+    "stock_wealth": 101.4,
+    "benchmark_wealth": 96.5476271687473,
+    "raw_return": 0.014,
+    "excess_pp": 4.8523728312527,
+    "drawdown": -0.04339622641509434
+   },
+   {
+    "d": "2026-10-16",
+    "h": 8,
+    "stock_wealth": 101.2,
+    "benchmark_wealth": 96.97739727584874,
+    "raw_return": 0.012,
+    "excess_pp": 4.222602724151261,
+    "drawdown": -0.045283018867924525
+   },
+   {
+    "d": "2026-10-19",
+    "h": 9,
+    "stock_wealth": 102.8,
+    "benchmark_wealth": 96.06385155876936,
+    "raw_return": 0.028,
+    "excess_pp": 6.736148441230643,
+    "drawdown": -0.03018867924528302
+   },
+   {
+    "d": "2026-10-20",
+    "h": 10,
+    "stock_wealth": 103.6,
+    "benchmark_wealth": 96.18493758100826,
+    "raw_return": 0.036,
+    "excess_pp": 7.415062418991746,
+    "drawdown": -0.022641509433962263
+   },
+   {
+    "d": "2026-10-21",
+    "h": 11,
+    "stock_wealth": 103.6,
+    "benchmark_wealth": 98.83973440662164,
+    "raw_return": 0.036,
+    "excess_pp": 4.760265593378357,
+    "drawdown": -0.022641509433962263
+   },
+   {
+    "d": "2026-10-22",
+    "h": 12,
+    "stock_wealth": 103.0,
+    "benchmark_wealth": 100.08811424153535,
+    "raw_return": 0.03,
+    "excess_pp": 2.911885758464652,
+    "drawdown": -0.02830188679245283
+   },
+   {
+    "d": "2026-10-23",
+    "h": 13,
+    "stock_wealth": 104.2,
+    "benchmark_wealth": 100.85669781931465,
+    "raw_return": 0.042,
+    "excess_pp": 3.3433021806853582,
+    "drawdown": -0.016981132075471698
+   },
+   {
+    "d": "2026-10-26",
+    "h": 14,
+    "stock_wealth": 104.0,
+    "benchmark_wealth": 100.25411010300839,
+    "raw_return": 0.04,
+    "excess_pp": 3.7458898969916095,
+    "drawdown": -0.018867924528301886
+   },
+   {
+    "d": "2026-10-27",
+    "h": 15,
+    "stock_wealth": 102.2,
+    "benchmark_wealth": 100.15860563476363,
+    "raw_return": 0.022,
+    "excess_pp": 2.0413943652363735,
+    "drawdown": -0.035849056603773584
+   },
+   {
+    "d": "2026-10-28",
+    "h": 16,
+    "stock_wealth": 103.2,
+    "benchmark_wealth": 100.43033858607909,
+    "raw_return": 0.032,
+    "excess_pp": 2.7696614139209133,
+    "drawdown": -0.026415094339622643
+   },
+   {
+    "d": "2026-10-29",
+    "h": 17,
+    "stock_wealth": 103.0,
+    "benchmark_wealth": 99.80273779475635,
+    "raw_return": 0.03,
+    "excess_pp": 3.19726220524365,
+    "drawdown": -0.02830188679245283
+   },
+   {
+    "d": "2026-10-30",
+    "h": 18,
+    "stock_wealth": 100.6,
+    "benchmark_wealth": 99.00743570502763,
+    "raw_return": 0.006,
+    "excess_pp": 1.592564294972372,
+    "drawdown": -0.0509433962264151
+   },
+   {
+    "d": "2026-11-02",
+    "h": 19,
+    "stock_wealth": 95.0,
+    "benchmark_wealth": 97.25083566409714,
+    "raw_return": -0.05,
+    "excess_pp": -2.2508356640971416,
+    "drawdown": -0.10377358490566038
+   },
+   {
+    "d": "2026-11-03",
+    "h": 20,
+    "stock_wealth": 96.1,
+    "benchmark_wealth": 96.61982399890852,
+    "raw_return": -0.039,
+    "excess_pp": -0.5198239989085204,
+    "drawdown": -0.09339622641509433
+   },
+   {
+    "d": "2026-11-04",
+    "h": 21,
+    "stock_wealth": 98.5,
+    "benchmark_wealth": 98.51854378425085,
+    "raw_return": -0.015,
+    "excess_pp": -0.018543784250858404,
+    "drawdown": -0.07075471698113207
+   },
+   {
+    "d": "2026-11-05",
+    "h": 22,
+    "stock_wealth": 98.8,
+    "benchmark_wealth": 98.95684107601701,
+    "raw_return": -0.012,
+    "excess_pp": -0.1568410760170089,
+    "drawdown": -0.06792452830188679
+   },
+   {
+    "d": "2026-11-06",
+    "h": 23,
+    "stock_wealth": 98.1,
+    "benchmark_wealth": 98.08308888737294,
+    "raw_return": -0.019,
+    "excess_pp": 0.016911112627055053,
+    "drawdown": -0.07452830188679245
+   },
+   {
+    "d": "2026-11-09",
+    "h": 24,
+    "stock_wealth": 97.6,
+    "benchmark_wealth": 97.4554880960502,
+    "raw_return": -0.024,
+    "excess_pp": 0.14451190394979194,
+    "drawdown": -0.07924528301886792
+   },
+   {
+    "d": "2026-11-10",
+    "h": 25,
+    "stock_wealth": 99.8,
+    "benchmark_wealth": 99.0898651567865,
+    "raw_return": -0.002,
+    "excess_pp": 0.710134843213498,
+    "drawdown": -0.05849056603773585
+   },
+   {
+    "d": "2026-11-11",
+    "h": 26,
+    "stock_wealth": 99.1,
+    "benchmark_wealth": 99.30759260522547,
+    "raw_return": -0.009,
+    "excess_pp": -0.20759260522545878,
+    "drawdown": -0.06509433962264151
+   },
+   {
+    "d": "2026-11-12",
+    "h": 27,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 98.61689064738385,
+    "raw_return": 0.0,
+    "excess_pp": 1.3831093526161402,
+    "drawdown": -0.05660377358490566
+   },
+   {
+    "d": "2026-11-13",
+    "h": 28,
+    "stock_wealth": 102.4,
+    "benchmark_wealth": 98.6271232689815,
+    "raw_return": 0.024,
+    "excess_pp": 3.7728767310184868,
+    "drawdown": -0.033962264150943396
+   },
+   {
+    "d": "2026-11-16",
+    "h": 29,
+    "stock_wealth": 101.4,
+    "benchmark_wealth": 98.73854514860041,
+    "raw_return": 0.014,
+    "excess_pp": 2.6614548513995953,
+    "drawdown": -0.04339622641509434
+   },
+   {
+    "d": "2026-11-17",
+    "h": 30,
+    "stock_wealth": 102.8,
+    "benchmark_wealth": 98.160402028333,
+    "raw_return": 0.028,
+    "excess_pp": 4.6395979716670075,
+    "drawdown": -0.03018867924528302
+   },
+   {
+    "d": "2026-11-18",
+    "h": 31,
+    "stock_wealth": 102.0,
+    "benchmark_wealth": 96.81253837233099,
+    "raw_return": 0.02,
+    "excess_pp": 5.187461627669009,
+    "drawdown": -0.03773584905660377
+   },
+   {
+    "d": "2026-11-19",
+    "h": 32,
+    "stock_wealth": 102.4,
+    "benchmark_wealth": 96.05134502126111,
+    "raw_return": 0.024,
+    "excess_pp": 6.348654978738886,
+    "drawdown": -0.033962264150943396
+   },
+   {
+    "d": "2026-11-20",
+    "h": 33,
+    "stock_wealth": 101.0,
+    "benchmark_wealth": 96.00416126611638,
+    "raw_return": 0.01,
+    "excess_pp": 4.9958387338836205,
+    "drawdown": -0.04716981132075472
+   },
+   {
+    "d": "2026-11-23",
+    "h": 34,
+    "stock_wealth": 100.4,
+    "benchmark_wealth": 96.47884121245197,
+    "raw_return": 0.004,
+    "excess_pp": 3.9211587875480363,
+    "drawdown": -0.052830188679245285
+   },
+   {
+    "d": "2026-11-25",
+    "h": 35,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 95.92798508311162,
+    "raw_return": 0.0,
+    "excess_pp": 4.0720149168883735,
+    "drawdown": -0.05660377358490566
+   },
+   {
+    "d": "2026-11-26",
+    "h": 36,
+    "stock_wealth": 96.0,
+    "benchmark_wealth": 92.64388202924256,
+    "raw_return": -0.04,
+    "excess_pp": 3.3561179707574413,
+    "drawdown": -0.09433962264150944
+   },
+   {
+    "d": "2026-11-27",
+    "h": 37,
+    "stock_wealth": 96.2,
+    "benchmark_wealth": 94.02073811310457,
+    "raw_return": -0.038,
+    "excess_pp": 2.1792618868954228,
+    "drawdown": -0.09245283018867924
+   },
+   {
+    "d": "2026-11-30",
+    "h": 38,
+    "stock_wealth": 96.3,
+    "benchmark_wealth": 93.94910976192101,
+    "raw_return": -0.037,
+    "excess_pp": 2.3508902380789958,
+    "drawdown": -0.09150943396226414
+   },
+   {
+    "d": "2026-12-01",
+    "h": 39,
+    "stock_wealth": 96.4,
+    "benchmark_wealth": 95.28105600654888,
+    "raw_return": -0.036,
+    "excess_pp": 1.1189439934511223,
+    "drawdown": -0.09056603773584905
+   },
+   {
+    "d": "2026-12-02",
+    "h": 40,
+    "stock_wealth": 97.3,
+    "benchmark_wealth": 94.92120881369807,
+    "raw_return": -0.027,
+    "excess_pp": 2.3787911863019304,
+    "drawdown": -0.0820754716981132
+   },
+   {
+    "d": "2026-12-03",
+    "h": 41,
+    "stock_wealth": 98.3,
+    "benchmark_wealth": 93.78425085840325,
+    "raw_return": -0.017,
+    "excess_pp": 4.515749141596744,
+    "drawdown": -0.07264150943396226
+   },
+   {
+    "d": "2026-12-04",
+    "h": 42,
+    "stock_wealth": 100.2,
+    "benchmark_wealth": 94.34192873547536,
+    "raw_return": 0.002,
+    "excess_pp": 5.8580712645246376,
+    "drawdown": -0.05471698113207547
+   },
+   {
+    "d": "2026-12-07",
+    "h": 43,
+    "stock_wealth": 99.0,
+    "benchmark_wealth": 94.24244491438706,
+    "raw_return": -0.01,
+    "excess_pp": 4.757555085612934,
+    "drawdown": -0.0660377358490566
+   },
+   {
+    "d": "2026-12-08",
+    "h": 44,
+    "stock_wealth": 97.8,
+    "benchmark_wealth": 93.39882211155832,
+    "raw_return": -0.022,
+    "excess_pp": 4.401177888441685,
+    "drawdown": -0.07735849056603773
+   },
+   {
+    "d": "2026-12-09",
+    "h": 45,
+    "stock_wealth": 96.1,
+    "benchmark_wealth": 95.0485481046911,
+    "raw_return": -0.039,
+    "excess_pp": 1.0514518953089114,
+    "drawdown": -0.09339622641509433
+   },
+   {
+    "d": "2026-12-10",
+    "h": 46,
+    "stock_wealth": 96.5,
+    "benchmark_wealth": 95.05139049957933,
+    "raw_return": -0.035,
+    "excess_pp": 1.4486095004206745,
+    "drawdown": -0.08962264150943396
+   },
+   {
+    "d": "2026-12-11",
+    "h": 47,
+    "stock_wealth": 96.5,
+    "benchmark_wealth": 94.37319507924597,
+    "raw_return": -0.035,
+    "excess_pp": 2.1268049207540307,
+    "drawdown": -0.08962264150943396
+   },
+   {
+    "d": "2026-12-14",
+    "h": 48,
+    "stock_wealth": 97.2,
+    "benchmark_wealth": 94.48234304295427,
+    "raw_return": -0.028,
+    "excess_pp": 2.7176569570457283,
+    "drawdown": -0.0830188679245283
+   },
+   {
+    "d": "2026-12-15",
+    "h": 49,
+    "stock_wealth": 100.7,
+    "benchmark_wealth": 94.3208950133024,
+    "raw_return": 0.007,
+    "excess_pp": 6.379104986697592,
+    "drawdown": -0.05
+   },
+   {
+    "d": "2026-12-16",
+    "h": 50,
+    "stock_wealth": 99.2,
+    "benchmark_wealth": 94.23107533483412,
+    "raw_return": -0.008,
+    "excess_pp": 4.968924665165882,
+    "drawdown": -0.06415094339622641
+   },
+   {
+    "d": "2026-12-17",
+    "h": 51,
+    "stock_wealth": 98.6,
+    "benchmark_wealth": 93.72114969188439,
+    "raw_return": -0.014,
+    "excess_pp": 4.878850308115606,
+    "drawdown": -0.06981132075471698
+   },
+   {
+    "d": "2026-12-18",
+    "h": 52,
+    "stock_wealth": 96.9,
+    "benchmark_wealth": 93.41985583373126,
+    "raw_return": -0.031,
+    "excess_pp": 3.4801441662687314,
+    "drawdown": -0.08584905660377358
+   },
+   {
+    "d": "2026-12-21",
+    "h": 53,
+    "stock_wealth": 96.9,
+    "benchmark_wealth": 92.01741819587512,
+    "raw_return": -0.031,
+    "excess_pp": 4.882581804124883,
+    "drawdown": -0.08584905660377358
+   },
+   {
+    "d": "2026-12-22",
+    "h": 54,
+    "stock_wealth": 96.6,
+    "benchmark_wealth": 92.07028674079632,
+    "raw_return": -0.034,
+    "excess_pp": 4.529713259203675,
+    "drawdown": -0.08867924528301886
+   },
+   {
+    "d": "2026-12-23",
+    "h": 55,
+    "stock_wealth": 95.3,
+    "benchmark_wealth": 91.27441617208996,
+    "raw_return": -0.047,
+    "excess_pp": 4.025583827910044,
+    "drawdown": -0.1009433962264151
+   },
+   {
+    "d": "2026-12-24",
+    "h": 56,
+    "stock_wealth": 93.3,
+    "benchmark_wealth": 89.3143006571617,
+    "raw_return": -0.067,
+    "excess_pp": 3.9856993428383016,
+    "drawdown": -0.11981132075471698
+   },
+   {
+    "d": "2026-12-25",
+    "h": 57,
+    "stock_wealth": 94.4,
+    "benchmark_wealth": 89.42970188962413,
+    "raw_return": -0.056,
+    "excess_pp": 4.970298110375878,
+    "drawdown": -0.10943396226415095
+   },
+   {
+    "d": "2026-12-28",
+    "h": 58,
+    "stock_wealth": 94.0,
+    "benchmark_wealth": 88.50876594583532,
+    "raw_return": -0.06,
+    "excess_pp": 5.491234054164677,
+    "drawdown": -0.11320754716981132
+   },
+   {
+    "d": "2026-12-29",
+    "h": 59,
+    "stock_wealth": 96.0,
+    "benchmark_wealth": 89.3455670009323,
+    "raw_return": -0.04,
+    "excess_pp": 6.654432999067694,
+    "drawdown": -0.09433962264150944
+   },
+   {
+    "d": "2026-12-30",
+    "h": 60,
+    "stock_wealth": 96.1,
+    "benchmark_wealth": 89.50474111467358,
+    "raw_return": -0.039,
+    "excess_pp": 6.5952588853264205,
+    "drawdown": -0.09339622641509433
+   },
+   {
+    "d": "2026-12-31",
+    "h": 61,
+    "stock_wealth": 95.2,
+    "benchmark_wealth": 89.816836073402,
+    "raw_return": -0.048,
+    "excess_pp": 5.3831639265979945,
+    "drawdown": -0.1018867924528302
+   }
+  ],
   "PK-18880efaab35": [
    {
     "d": "2026-10-06",
@@ -2828,6 +3520,566 @@
     "raw_return": 0.007905138339920948,
     "excess_pp": 10.672444018797023,
     "drawdown": -0.06934306569343066
+   }
+  ],
+  "PK-5d9a7be9c83e": [
+   {
+    "d": "2026-10-06",
+    "h": 0,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 100.0,
+    "raw_return": 0.0,
+    "excess_pp": 0.0,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-07",
+    "h": 1,
+    "stock_wealth": 100.37037037037037,
+    "benchmark_wealth": 99.67653546171863,
+    "raw_return": 0.003703703703703704,
+    "excess_pp": 0.6938349086517447,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-08",
+    "h": 2,
+    "stock_wealth": 98.14814814814815,
+    "benchmark_wealth": 98.85678877595106,
+    "raw_return": -0.018518518518518517,
+    "excess_pp": -0.7086406278029171,
+    "drawdown": -0.02214022140221402
+   },
+   {
+    "d": "2026-10-09",
+    "h": 3,
+    "stock_wealth": 99.25925925925925,
+    "benchmark_wealth": 98.63621893262388,
+    "raw_return": -0.007407407407407408,
+    "excess_pp": 0.6230403266353877,
+    "drawdown": -0.01107011070110701
+   },
+   {
+    "d": "2026-10-12",
+    "h": 4,
+    "stock_wealth": 101.48148148148148,
+    "benchmark_wealth": 97.83409509516338,
+    "raw_return": 0.014814814814814815,
+    "excess_pp": 3.6473863863181006,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-13",
+    "h": 5,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 97.74541237465039,
+    "raw_return": 0.0,
+    "excess_pp": 2.2545876253496147,
+    "drawdown": -0.014598540145985401
+   },
+   {
+    "d": "2026-10-14",
+    "h": 6,
+    "stock_wealth": 100.0,
+    "benchmark_wealth": 96.91827546217341,
+    "raw_return": 0.0,
+    "excess_pp": 3.081724537826591,
+    "drawdown": -0.014598540145985401
+   },
+   {
+    "d": "2026-10-15",
+    "h": 7,
+    "stock_wealth": 101.11111111111111,
+    "benchmark_wealth": 96.5476271687473,
+    "raw_return": 0.011111111111111112,
+    "excess_pp": 4.563483942363812,
+    "drawdown": -0.0036496350364963502
+   },
+   {
+    "d": "2026-10-16",
+    "h": 8,
+    "stock_wealth": 104.81481481481481,
+    "benchmark_wealth": 96.97739727584874,
+    "raw_return": 0.04814814814814815,
+    "excess_pp": 7.837417538966076,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-19",
+    "h": 9,
+    "stock_wealth": 104.81481481481481,
+    "benchmark_wealth": 96.06385155876936,
+    "raw_return": 0.04814814814814815,
+    "excess_pp": 8.750963256045457,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-20",
+    "h": 10,
+    "stock_wealth": 104.81481481481481,
+    "benchmark_wealth": 96.18493758100826,
+    "raw_return": 0.04814814814814815,
+    "excess_pp": 8.62987723380656,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-21",
+    "h": 11,
+    "stock_wealth": 110.0,
+    "benchmark_wealth": 98.83973440662164,
+    "raw_return": 0.1,
+    "excess_pp": 11.160265593378357,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-22",
+    "h": 12,
+    "stock_wealth": 110.37037037037037,
+    "benchmark_wealth": 100.08811424153535,
+    "raw_return": 0.1037037037037037,
+    "excess_pp": 10.282256128835023,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-23",
+    "h": 13,
+    "stock_wealth": 111.85185185185185,
+    "benchmark_wealth": 100.85669781931465,
+    "raw_return": 0.11851851851851852,
+    "excess_pp": 10.99515403253721,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-10-26",
+    "h": 14,
+    "stock_wealth": 109.25925925925925,
+    "benchmark_wealth": 100.25411010300839,
+    "raw_return": 0.09259259259259259,
+    "excess_pp": 9.005149156250868,
+    "drawdown": -0.023178807947019868
+   },
+   {
+    "d": "2026-10-27",
+    "h": 15,
+    "stock_wealth": 108.88888888888889,
+    "benchmark_wealth": 100.15860563476363,
+    "raw_return": 0.08888888888888889,
+    "excess_pp": 8.730283254125263,
+    "drawdown": -0.026490066225165563
+   },
+   {
+    "d": "2026-10-28",
+    "h": 16,
+    "stock_wealth": 105.55555555555556,
+    "benchmark_wealth": 100.43033858607909,
+    "raw_return": 0.05555555555555555,
+    "excess_pp": 5.125216969476469,
+    "drawdown": -0.056291390728476824
+   },
+   {
+    "d": "2026-10-29",
+    "h": 17,
+    "stock_wealth": 103.70370370370371,
+    "benchmark_wealth": 99.80273779475635,
+    "raw_return": 0.037037037037037035,
+    "excess_pp": 3.9009659089473536,
+    "drawdown": -0.0728476821192053
+   },
+   {
+    "d": "2026-10-30",
+    "h": 18,
+    "stock_wealth": 102.96296296296296,
+    "benchmark_wealth": 99.00743570502763,
+    "raw_return": 0.02962962962962963,
+    "excess_pp": 3.955527257935335,
+    "drawdown": -0.07947019867549669
+   },
+   {
+    "d": "2026-11-02",
+    "h": 19,
+    "stock_wealth": 98.51851851851852,
+    "benchmark_wealth": 97.25083566409714,
+    "raw_return": -0.014814814814814815,
+    "excess_pp": 1.2676828544213767,
+    "drawdown": -0.11920529801324503
+   },
+   {
+    "d": "2026-11-03",
+    "h": 20,
+    "stock_wealth": 96.29629629629629,
+    "benchmark_wealth": 96.61982399890852,
+    "raw_return": -0.037037037037037035,
+    "excess_pp": -0.3235277026122241,
+    "drawdown": -0.1390728476821192
+   },
+   {
+    "d": "2026-11-04",
+    "h": 21,
+    "stock_wealth": 102.22222222222223,
+    "benchmark_wealth": 98.51854378425085,
+    "raw_return": 0.022222222222222223,
+    "excess_pp": 3.7036784379713636,
+    "drawdown": -0.08609271523178808
+   },
+   {
+    "d": "2026-11-05",
+    "h": 22,
+    "stock_wealth": 106.29629629629629,
+    "benchmark_wealth": 98.95684107601701,
+    "raw_return": 0.06296296296296296,
+    "excess_pp": 7.339455220279287,
+    "drawdown": -0.04966887417218543
+   },
+   {
+    "d": "2026-11-06",
+    "h": 23,
+    "stock_wealth": 111.85185185185185,
+    "benchmark_wealth": 98.08308888737294,
+    "raw_return": 0.11851851851851852,
+    "excess_pp": 13.768762964478906,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-11-09",
+    "h": 24,
+    "stock_wealth": 111.48148148148148,
+    "benchmark_wealth": 97.4554880960502,
+    "raw_return": 0.11481481481481481,
+    "excess_pp": 14.025993385431274,
+    "drawdown": -0.0033112582781456954
+   },
+   {
+    "d": "2026-11-10",
+    "h": 25,
+    "stock_wealth": 117.77777777777777,
+    "benchmark_wealth": 99.0898651567865,
+    "raw_return": 0.17777777777777778,
+    "excess_pp": 18.687912620991277,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-11-11",
+    "h": 26,
+    "stock_wealth": 114.81481481481481,
+    "benchmark_wealth": 99.30759260522547,
+    "raw_return": 0.14814814814814814,
+    "excess_pp": 15.507222209589356,
+    "drawdown": -0.025157232704402517
+   },
+   {
+    "d": "2026-11-12",
+    "h": 27,
+    "stock_wealth": 115.18518518518519,
+    "benchmark_wealth": 98.61689064738385,
+    "raw_return": 0.15185185185185185,
+    "excess_pp": 16.568294537801325,
+    "drawdown": -0.0220125786163522
+   },
+   {
+    "d": "2026-11-13",
+    "h": 28,
+    "stock_wealth": 116.29629629629629,
+    "benchmark_wealth": 98.6271232689815,
+    "raw_return": 0.16296296296296298,
+    "excess_pp": 17.669173027314784,
+    "drawdown": -0.012578616352201259
+   },
+   {
+    "d": "2026-11-16",
+    "h": 29,
+    "stock_wealth": 111.85185185185185,
+    "benchmark_wealth": 98.73854514860041,
+    "raw_return": 0.11851851851851852,
+    "excess_pp": 13.113306703251448,
+    "drawdown": -0.050314465408805034
+   },
+   {
+    "d": "2026-11-17",
+    "h": 30,
+    "stock_wealth": 115.92592592592592,
+    "benchmark_wealth": 98.160402028333,
+    "raw_return": 0.15925925925925927,
+    "excess_pp": 17.765523897592935,
+    "drawdown": -0.015723270440251572
+   },
+   {
+    "d": "2026-11-18",
+    "h": 31,
+    "stock_wealth": 119.62962962962963,
+    "benchmark_wealth": 96.81253837233099,
+    "raw_return": 0.1962962962962963,
+    "excess_pp": 22.81709125729864,
+    "drawdown": 0.0
+   },
+   {
+    "d": "2026-11-19",
+    "h": 32,
+    "stock_wealth": 117.03703703703704,
+    "benchmark_wealth": 96.05134502126111,
+    "raw_return": 0.17037037037037037,
+    "excess_pp": 20.985692015775925,
+    "drawdown": -0.021671826625386997
+   },
+   {
+    "d": "2026-11-20",
+    "h": 33,
+    "stock_wealth": 114.07407407407408,
+    "benchmark_wealth": 96.00416126611638,
+    "raw_return": 0.14074074074074075,
+    "excess_pp": 18.069912807957696,
+    "drawdown": -0.04643962848297214
+   },
+   {
+    "d": "2026-11-23",
+    "h": 34,
+    "stock_wealth": 113.70370370370371,
+    "benchmark_wealth": 96.47884121245197,
+    "raw_return": 0.13703703703703704,
+    "excess_pp": 17.22486249125174,
+    "drawdown": -0.04953560371517028
+   },
+   {
+    "d": "2026-11-25",
+    "h": 35,
+    "stock_wealth": 110.74074074074075,
+    "benchmark_wealth": 95.92798508311162,
+    "raw_return": 0.10740740740740741,
+    "excess_pp": 14.812755657629115,
+    "drawdown": -0.07430340557275542
+   },
+   {
+    "d": "2026-11-26",
+    "h": 36,
+    "stock_wealth": 103.70370370370371,
+    "benchmark_wealth": 92.64388202924256,
+    "raw_return": 0.037037037037037035,
+    "excess_pp": 11.059821674461146,
+    "drawdown": -0.13312693498452013
+   },
+   {
+    "d": "2026-11-27",
+    "h": 37,
+    "stock_wealth": 103.70370370370371,
+    "benchmark_wealth": 94.02073811310457,
+    "raw_return": 0.037037037037037035,
+    "excess_pp": 9.682965590599126,
+    "drawdown": -0.13312693498452013
+   },
+   {
+    "d": "2026-11-30",
+    "h": 38,
+    "stock_wealth": 103.70370370370371,
+    "benchmark_wealth": 93.94910976192101,
+    "raw_return": 0.037037037037037035,
+    "excess_pp": 9.7545939417827,
+    "drawdown": -0.13312693498452013
+   },
+   {
+    "d": "2026-12-01",
+    "h": 39,
+    "stock_wealth": 102.96296296296296,
+    "benchmark_wealth": 95.28105600654888,
+    "raw_return": 0.02962962962962963,
+    "excess_pp": 7.681906956414085,
+    "drawdown": -0.1393188854489164
+   },
+   {
+    "d": "2026-12-02",
+    "h": 40,
+    "stock_wealth": 102.22222222222223,
+    "benchmark_wealth": 94.92120881369807,
+    "raw_return": 0.022222222222222223,
+    "excess_pp": 7.3010134085241525,
+    "drawdown": -0.14551083591331268
+   },
+   {
+    "d": "2026-12-03",
+    "h": 41,
+    "stock_wealth": 98.88888888888889,
+    "benchmark_wealth": 93.78425085840325,
+    "raw_return": -0.011111111111111112,
+    "excess_pp": 5.104638030485632,
+    "drawdown": -0.17337461300309598
+   },
+   {
+    "d": "2026-12-04",
+    "h": 42,
+    "stock_wealth": 103.70370370370371,
+    "benchmark_wealth": 94.34192873547536,
+    "raw_return": 0.037037037037037035,
+    "excess_pp": 9.361774968228342,
+    "drawdown": -0.13312693498452013
+   },
+   {
+    "d": "2026-12-07",
+    "h": 43,
+    "stock_wealth": 101.11111111111111,
+    "benchmark_wealth": 94.24244491438706,
+    "raw_return": 0.011111111111111112,
+    "excess_pp": 6.868666196724045,
+    "drawdown": -0.15479876160990713
+   },
+   {
+    "d": "2026-12-08",
+    "h": 44,
+    "stock_wealth": 95.92592592592592,
+    "benchmark_wealth": 93.39882211155832,
+    "raw_return": -0.040740740740740744,
+    "excess_pp": 2.5271038143676114,
+    "drawdown": -0.19814241486068113
+   },
+   {
+    "d": "2026-12-09",
+    "h": 45,
+    "stock_wealth": 99.25925925925925,
+    "benchmark_wealth": 95.0485481046911,
+    "raw_return": -0.007407407407407408,
+    "excess_pp": 4.210711154568171,
+    "drawdown": -0.17027863777089783
+   },
+   {
+    "d": "2026-12-10",
+    "h": 46,
+    "stock_wealth": 98.51851851851852,
+    "benchmark_wealth": 95.05139049957933,
+    "raw_return": -0.014814814814814815,
+    "excess_pp": 3.467128018939193,
+    "drawdown": -0.17647058823529413
+   },
+   {
+    "d": "2026-12-11",
+    "h": 47,
+    "stock_wealth": 97.4074074074074,
+    "benchmark_wealth": 94.37319507924597,
+    "raw_return": -0.025925925925925925,
+    "excess_pp": 3.0342123281614377,
+    "drawdown": -0.18575851393188855
+   },
+   {
+    "d": "2026-12-14",
+    "h": 48,
+    "stock_wealth": 97.77777777777777,
+    "benchmark_wealth": 94.48234304295427,
+    "raw_return": -0.022222222222222223,
+    "excess_pp": 3.2954347348235062,
+    "drawdown": -0.1826625386996904
+   },
+   {
+    "d": "2026-12-15",
+    "h": 49,
+    "stock_wealth": 97.4074074074074,
+    "benchmark_wealth": 94.3208950133024,
+    "raw_return": -0.025925925925925925,
+    "excess_pp": 3.0865123941049992,
+    "drawdown": -0.18575851393188855
+   },
+   {
+    "d": "2026-12-16",
+    "h": 50,
+    "stock_wealth": 97.4074074074074,
+    "benchmark_wealth": 94.23107533483412,
+    "raw_return": -0.025925925925925925,
+    "excess_pp": 3.1763320725732895,
+    "drawdown": -0.18575851393188855
+   },
+   {
+    "d": "2026-12-17",
+    "h": 51,
+    "stock_wealth": 97.4074074074074,
+    "benchmark_wealth": 93.72114969188439,
+    "raw_return": -0.025925925925925925,
+    "excess_pp": 3.686257715523013,
+    "drawdown": -0.18575851393188855
+   },
+   {
+    "d": "2026-12-18",
+    "h": 52,
+    "stock_wealth": 96.29629629629629,
+    "benchmark_wealth": 93.41985583373126,
+    "raw_return": -0.037037037037037035,
+    "excess_pp": 2.8764404625650277,
+    "drawdown": -0.19504643962848298
+   },
+   {
+    "d": "2026-12-21",
+    "h": 53,
+    "stock_wealth": 92.22222222222223,
+    "benchmark_wealth": 92.01741819587512,
+    "raw_return": -0.07777777777777778,
+    "excess_pp": 0.20480402634710568,
+    "drawdown": -0.22910216718266255
+   },
+   {
+    "d": "2026-12-22",
+    "h": 54,
+    "stock_wealth": 92.22222222222223,
+    "benchmark_wealth": 92.07028674079632,
+    "raw_return": -0.07777777777777778,
+    "excess_pp": 0.15193548142589686,
+    "drawdown": -0.22910216718266255
+   },
+   {
+    "d": "2026-12-23",
+    "h": 55,
+    "stock_wealth": 92.22222222222223,
+    "benchmark_wealth": 91.27441617208996,
+    "raw_return": -0.07777777777777778,
+    "excess_pp": 0.9478060501322662,
+    "drawdown": -0.22910216718266255
+   },
+   {
+    "d": "2026-12-24",
+    "h": 56,
+    "stock_wealth": 89.25925925925925,
+    "benchmark_wealth": 89.3143006571617,
+    "raw_return": -0.10740740740740741,
+    "excess_pp": -0.0550413979024389,
+    "drawdown": -0.25386996904024767
+   },
+   {
+    "d": "2026-12-25",
+    "h": 57,
+    "stock_wealth": 90.37037037037037,
+    "benchmark_wealth": 89.42970188962413,
+    "raw_return": -0.0962962962962963,
+    "excess_pp": 0.9406684807462486,
+    "drawdown": -0.24458204334365324
+   },
+   {
+    "d": "2026-12-28",
+    "h": 58,
+    "stock_wealth": 85.92592592592592,
+    "benchmark_wealth": 88.50876594583532,
+    "raw_return": -0.14074074074074075,
+    "excess_pp": -2.5828400199093973,
+    "drawdown": -0.28173374613003094
+   },
+   {
+    "d": "2026-12-29",
+    "h": 59,
+    "stock_wealth": 90.0,
+    "benchmark_wealth": 89.3455670009323,
+    "raw_return": -0.1,
+    "excess_pp": 0.6544329990676945,
+    "drawdown": -0.2476780185758514
+   },
+   {
+    "d": "2026-12-30",
+    "h": 60,
+    "stock_wealth": 88.88888888888889,
+    "benchmark_wealth": 89.50474111467358,
+    "raw_return": -0.1111111111111111,
+    "excess_pp": -0.6158522257846905,
+    "drawdown": -0.25696594427244585
+   },
+   {
+    "d": "2026-12-31",
+    "h": 61,
+    "stock_wealth": 89.62962962962963,
+    "benchmark_wealth": 89.816836073402,
+    "raw_return": -0.1037037037037037,
+    "excess_pp": -0.18720644377237597,
+    "drawdown": -0.25077399380804954
    }
   ],
   "PK-62f1690af00d": [
@@ -11516,122 +12768,131 @@
   {
    "as_of": "2026-12-17",
    "picks": {
-    "PK-18880efaab35": 10,
-    "PK-227f4bec4aec": 14,
+    "PK-0a2af4086e65": 5,
+    "PK-18880efaab35": 12,
+    "PK-227f4bec4aec": 16,
     "PK-3223e45b626d": 3,
-    "PK-62f1690af00d": 9,
-    "PK-633d6ddd9696": 17,
-    "PK-6cb6c7cb008a": 6,
-    "PK-6cc08f549492": 18,
+    "PK-5d9a7be9c83e": 8,
+    "PK-62f1690af00d": 11,
+    "PK-633d6ddd9696": 19,
+    "PK-6cb6c7cb008a": 7,
+    "PK-6cc08f549492": 20,
     "PK-8a08c4bea579": 1,
-    "PK-9511214732f7": 11,
-    "PK-9a99747f908f": 16,
-    "PK-a40995f4924d": 13,
-    "PK-a4bb4eb02090": 5,
+    "PK-9511214732f7": 13,
+    "PK-9a99747f908f": 18,
+    "PK-a40995f4924d": 15,
+    "PK-a4bb4eb02090": 6,
     "PK-b75a3698e775": 4,
-    "PK-b88ea13446f6": 8,
-    "PK-bae3971bfa7c": 7,
-    "PK-d3d4f6534ae4": 15,
+    "PK-b88ea13446f6": 10,
+    "PK-bae3971bfa7c": 9,
+    "PK-d3d4f6534ae4": 17,
     "PK-e07596cfa31b": 2,
-    "PK-e6375b722982": 12
+    "PK-e6375b722982": 14
    },
    "members": {
-    "TV-01": 7,
-    "TV-02": 5,
+    "TV-01": 8,
+    "TV-02": 6,
     "TV-03": 3,
-    "TV-04": 8,
-    "TV-05": 4,
+    "TV-04": 9,
+    "TV-05": 5,
     "TV-06": 2,
-    "TV-07": 6,
-    "TV-08": 9,
-    "TV-09": 1
+    "TV-07": 7,
+    "TV-08": 4,
+    "TV-09": 10,
+    "TV-10": 1
    }
   },
   {
    "as_of": "2026-12-30",
    "picks": {
-    "PK-18880efaab35": 9,
-    "PK-227f4bec4aec": 16,
+    "PK-0a2af4086e65": 5,
+    "PK-18880efaab35": 11,
+    "PK-227f4bec4aec": 18,
     "PK-3223e45b626d": 4,
-    "PK-62f1690af00d": 5,
-    "PK-633d6ddd9696": 13,
+    "PK-5d9a7be9c83e": 9,
+    "PK-62f1690af00d": 6,
+    "PK-633d6ddd9696": 15,
     "PK-6cb6c7cb008a": 3,
-    "PK-6cc08f549492": 18,
+    "PK-6cc08f549492": 20,
     "PK-8a08c4bea579": 1,
-    "PK-9511214732f7": 14,
-    "PK-9a99747f908f": 15,
-    "PK-a40995f4924d": 10,
-    "PK-a4bb4eb02090": 6,
-    "PK-b75a3698e775": 7,
-    "PK-b88ea13446f6": 11,
-    "PK-bae3971bfa7c": 12,
-    "PK-d3d4f6534ae4": 17,
+    "PK-9511214732f7": 16,
+    "PK-9a99747f908f": 17,
+    "PK-a40995f4924d": 12,
+    "PK-a4bb4eb02090": 7,
+    "PK-b75a3698e775": 8,
+    "PK-b88ea13446f6": 13,
+    "PK-bae3971bfa7c": 14,
+    "PK-d3d4f6534ae4": 19,
     "PK-e07596cfa31b": 2,
-    "PK-e6375b722982": 8
+    "PK-e6375b722982": 10
    },
    "members": {
-    "TV-01": 5,
-    "TV-02": 7,
+    "TV-01": 6,
+    "TV-02": 8,
     "TV-03": 3,
-    "TV-04": 4,
-    "TV-05": 8,
+    "TV-04": 5,
+    "TV-05": 9,
     "TV-06": 2,
-    "TV-07": 6,
-    "TV-08": 9,
-    "TV-09": 1
+    "TV-07": 7,
+    "TV-08": 4,
+    "TV-09": 10,
+    "TV-10": 1
    }
   },
   {
    "as_of": "2026-12-31",
    "picks": {
-    "PK-18880efaab35": 9,
-    "PK-227f4bec4aec": 16,
+    "PK-0a2af4086e65": 6,
+    "PK-18880efaab35": 11,
+    "PK-227f4bec4aec": 18,
     "PK-3223e45b626d": 4,
+    "PK-5d9a7be9c83e": 9,
     "PK-62f1690af00d": 5,
-    "PK-633d6ddd9696": 11,
+    "PK-633d6ddd9696": 13,
     "PK-6cb6c7cb008a": 3,
-    "PK-6cc08f549492": 18,
+    "PK-6cc08f549492": 20,
     "PK-8a08c4bea579": 1,
-    "PK-9511214732f7": 14,
-    "PK-9a99747f908f": 15,
-    "PK-a40995f4924d": 10,
-    "PK-a4bb4eb02090": 6,
-    "PK-b75a3698e775": 7,
-    "PK-b88ea13446f6": 12,
-    "PK-bae3971bfa7c": 13,
-    "PK-d3d4f6534ae4": 17,
+    "PK-9511214732f7": 16,
+    "PK-9a99747f908f": 17,
+    "PK-a40995f4924d": 12,
+    "PK-a4bb4eb02090": 7,
+    "PK-b75a3698e775": 8,
+    "PK-b88ea13446f6": 14,
+    "PK-bae3971bfa7c": 15,
+    "PK-d3d4f6534ae4": 19,
     "PK-e07596cfa31b": 2,
-    "PK-e6375b722982": 8
+    "PK-e6375b722982": 10
    },
    "members": {
-    "TV-01": 5,
-    "TV-02": 7,
+    "TV-01": 6,
+    "TV-02": 8,
     "TV-03": 3,
-    "TV-04": 4,
-    "TV-05": 8,
+    "TV-04": 5,
+    "TV-05": 9,
     "TV-06": 1,
-    "TV-07": 6,
-    "TV-08": 9,
-    "TV-09": 2
+    "TV-07": 7,
+    "TV-08": 4,
+    "TV-09": 10,
+    "TV-10": 2
    }
   }
  ],
  "snapshots": [],
  "data_quality": {
   "coverage": {
-   "requested": 18,
-   "available": 18,
+   "requested": 20,
+   "available": 20,
    "missing": []
   },
   "stale": [],
   "sources": [
    {
-    "id": "SRC-64bb6c174fab",
+    "id": "SRC-a08d926a43d4",
     "label": "Widata",
     "provider": "vnd",
     "methodology": "API VND (hiển thị là Widata): finfo v4/stock_prices (close = RAW, adClose = điều chỉnh của nguồn chỉ để đối chiếu; giá nghìn đồng đã đổi sang VND/cp), v4/events (cổ tức tiền/cổ phiếu/quyền mua; độ phủ không cam kết), v4/stocks (ngày hủy niêm yết), dchart/history (VNINDEX, giá điểm). Phiên hôm nay chỉ nhận sau 15:30 giờ VN. Không có cờ tạm ngừng giao dịch.",
-    "retrieved_at": "2026-12-31T08:31:49+00:00",
-    "content_hash": "d360c0ae7e4eea3baa32c12fdaf551767d93adf4d36113c9f4d31f79539a4eed"
+    "retrieved_at": "2026-12-31T08:49:11+00:00",
+    "content_hash": "e81f210bfa26e3d2063def505c7f581a7582cd8759c840095e8b62f5d2e312f6"
    }
   ],
   "issues": [
@@ -11648,6 +12909,6 @@
     "entity": ""
    }
   ],
-  "last_sync": "2026-12-31T08:31:49Z"
+  "last_sync": "2026-12-31T08:49:11Z"
  }
 }
