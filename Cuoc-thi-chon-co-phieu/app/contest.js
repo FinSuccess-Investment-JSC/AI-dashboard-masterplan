@@ -448,7 +448,6 @@
     MCOLS = [
       {k: 'rank', h: 'Rank', num: 1, v: m => m.rank, c: (m, t) => (isNum(m.rank) ? `<span class="cc-n cc-rank">${esc(m.rank)}</span>${t.get(m.rank) > 1 ? '<span class="cc-tie" title="Đồng hạng">=</span>' : ''}` : na('Chưa có pick hợp lệ để xếp hạng'))},
       {k: 'member_name', h: 'Thành viên', wrap: 1, v: m => m.member_name, c: m => { return `<button type="button" class="cc-link" data-act="openmember" data-id="${esc(m.member_id)}">${esc(m.member_name)}</button>`; }},
-      {k: 'subs', h: 'Lần nộp · mã', num: 1, v: m => memberSubs(m.member_id).length, c: m => { const sb = memberSubs(m.member_id).length, tk = new Set(memberPicks(m.member_id).map(p => p.ticker)).size; return `<span class="cc-n" title="Số lần nộp (theo mã dòng form hoặc ngày submit) · số mã khác nhau">${sb} · ${tk}</span>`; }},
       {k: 'count_valid', h: 'Hợp lệ / Tổng', num: 1, np: 1, v: m => m.count_valid, c: m => `<span class="cc-n">${esc(m.count_valid ?? '—')}/${esc(m.count_total ?? '—')}</span>${m.count_pending ? ` <small title="Chờ / giá cũ / cần xem xét">+${esc(m.count_pending)} chờ</small>` : ''}${m.count_excluded ? ` <small title="Loại / rút">${esc(m.count_excluded)} loại</small>` : ''}`},
       {k: 'raw_mean', h: 'Return TB', num: 1, v: m => m.raw_mean, c: m => numCell(m.raw_mean, v => fmtPct(v), 'Chưa có pick hợp lệ', true)},
       {k: 'excess_mean_pp', h: bm ? 'Vượt trội TB pp (tham khảo)' : 'Vượt trội TB (pp)', num: 1, ref: bm, np: bm, v: m => m.excess_mean_pp, c: m => numCell(m.excess_mean_pp, v => fmtPP(v), 'Chưa có pick hợp lệ', !bm)},
