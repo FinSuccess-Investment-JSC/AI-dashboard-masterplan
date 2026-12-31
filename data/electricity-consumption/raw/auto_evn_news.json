@@ -1,7 +1,7 @@
 {
   "source_key": "auto_evn_news",
   "schema": 1,
-  "retrieved_at": "2026-12-07T10:29:25+07:00",
+  "retrieved_at": "2026-12-31T17:44:57+07:00",
   "records": [
     {
       "period_start": "2025-01-01",
@@ -26,6 +26,33 @@
       "id": "EVN|TOTAL|ANNUAL|2025-01-01|SINGLE_PERIOD|VOLUME|2026-09-08",
       "metric_type": "VOLUME",
       "original_value": 287.51,
+      "original_unit": "tỷ kWh",
+      "normalized_value": null,
+      "normalized_unit": "GWh"
+    },
+    {
+      "period_start": "2026-01-01",
+      "period_end": "2026-12-31",
+      "frequency": "ANNUAL",
+      "period_type": "SINGLE_PERIOD",
+      "geography_id": "EVNNPC",
+      "geography_name": "Tổng công ty Điện lực miền Bắc",
+      "geography_type": "UTILITY",
+      "geography_scope_version": null,
+      "customer_segment_original": "Điện thương phẩm (tổng)",
+      "customer_segment_id": "TOTAL",
+      "data_status": "ESTIMATED_BY_SOURCE",
+      "publication_date": "2026-12-30",
+      "source_organization": "Tập đoàn Điện lực Việt Nam (evn.com.vn)",
+      "source_document": "EVNNPC chủ động bảo đảm điện cho mục tiêu tăng trưởng kinh tế hai con số",
+      "source_url": "https://www.evn.com.vn/d/vi-VN/news/EVNNPC-chu-dong-bao-dam-dien-cho-muc-tieu-tang-truong-kinh-te-hai-con-so-60-3557-510907",
+      "source_page": null,
+      "source_quote": "Với sản lượng điện thương phẩm năm 2026 ước đạt 119,3 tỷ kWh, tăng 11,98% so với năm 2025, chiếm khoảng 37,5% sản lượng điện thương phẩm toàn EVN, EVNNPC tiếp tục giữ vị trí dẫn đầu về chỉ tiêu này trong 5 tổng công ty điện lực phân phối thuộc EVN.",
+      "retrieved_at": "2026-12-31T17:44:57+07:00",
+      "revision_id": 1,
+      "id": "EVNNPC|TOTAL|ANNUAL|2026-01-01|SINGLE_PERIOD|VOLUME|2026-12-30",
+      "metric_type": "VOLUME",
+      "original_value": 119.3,
       "original_unit": "tỷ kWh",
       "normalized_value": null,
       "normalized_unit": "GWh"

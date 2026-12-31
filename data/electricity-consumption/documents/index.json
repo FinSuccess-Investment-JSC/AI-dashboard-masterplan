@@ -140,7 +140,23 @@
       "text_file": "text/da4ca2444c9c4fa6.txt",
       "n_records": 0,
       "notes": []
+    },
+    "https://www.evn.com.vn/d/vi-VN/news/EVNNPC-chu-dong-bao-dam-dien-cho-muc-tieu-tang-truong-kinh-te-hai-con-so-60-3557-510907": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/EVNNPC-chu-dong-bao-dam-dien-cho-muc-tieu-tang-truong-kinh-te-hai-con-so-60-3557-510907",
+      "title": "EVNNPC chủ động bảo đảm điện cho mục tiêu tăng trưởng kinh tế hai con số",
+      "status": "extracted",
+      "fetched_at": "2026-12-31T17:44:56+07:00",
+      "sha256": "d6977c440d39746dd6eb33ca2811bd4c292d9f8959508704193ad5eca40d4848",
+      "bytes": 93998,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-12-30",
+      "source_key": "evn_news",
+      "text_file": "text/d6977c440d39746d.txt",
+      "n_records": 1,
+      "notes": [
+        "EVNNPC năm 2026 (kỳ lấy từ câu): 119.3 tỷ kWh"
+      ]
     }
   },
-  "updated_at": "2026-12-31T13:29:39+07:00"
+  "updated_at": "2026-12-31T17:44:57+07:00"
 }

@@ -1,32 +1,32 @@
 # QC — electricity_consumption (sinh tự động, không sửa tay)
 
-Dựng lúc: 2026-12-31T13:29:39+07:00. Chi tiết đầy đủ: `data/electricity-consumption/qc.json`.
+Dựng lúc: 2026-12-31T17:44:57+07:00. Chi tiết đầy đủ: `data/electricity-consumption/qc.json`.
 
 ## 1. Tổng quan
 
 | Chỉ số | Giá trị |
 |---|---|
 | raw_files | 9 |
-| records_read | 2238 |
-| records_accepted | 2238 |
+| records_read | 2239 |
+| records_accepted | 2239 |
 | records_rejected | 0 |
 | records_duplicate_dropped | 0 |
 | records_unmapped_segment | 32 |
 | keys_with_revision | 189 |
-| series_points | 803 |
+| series_points | 804 |
 | series | 72 |
 | iip_points | 190 |
 | ytd_growth_records_unused | 0 |
 | lỗi (error) | 0 |
 | cảnh báo (warning) | 192 |
-| thông tin (info) | 207 |
+| thông tin (info) | 208 |
 
 ## 2. Theo file thô
 
 | File | Đọc | Nạp | Loại |
 |---|---|---|---|
 | ai_supplement_20261207.json | 427 | 427 | 0 |
-| auto_evn_news.json | 1 | 1 | 0 |
+| auto_evn_news.json | 2 | 2 | 0 |
 | evn_national.json | 243 | 243 | 0 |
 | evncpc.json | 59 | 59 | 0 |
 | evnhanoi.json | 8 | 8 | 0 |
@@ -216,7 +216,7 @@ Dựng lúc: 2026-12-31T13:29:39+07:00. Chi tiết đầy đủ: `data/electrici
 - EVNSPC/TOTAL/2019-01/2025-04: lũy kế có điều chỉnh 88 GWh (nhiều phiên bản khác số) chưa đối chiếu; không trừ
 - EVNSPC/TOTAL/2025-07/2026-03: lũy kế có điều chỉnh 10 GWh (nhiều phiên bản khác số) chưa đối chiếu; không trừ
 
-### Tổng các đơn vị theo dõi (TRACKED_SUM) — info (28)
+### Tổng các đơn vị theo dõi (TRACKED_SUM) — info (29)
 
 - TRACKED_SUM chưa tổng hợp được kỳ nào: thiếu đủ 5 tổng công ty cùng kỳ/nhóm
 - INDUSTRY_CONSTRUCTION/MONTHLY: 2 kỳ không tổng hợp được vì thiếu EVNSPC, EVNCPC, EVNHCMC, EVNHANOI
@@ -243,7 +243,7 @@ Dựng lúc: 2026-12-31T13:29:39+07:00. Chi tiết đầy đủ: `data/electrici
 - TOTAL/ANNUAL: 1 kỳ không tổng hợp được vì thiếu EVNNPC, EVNHCMC, EVNHANOI
 - TOTAL/ANNUAL: 2 kỳ không tổng hợp được vì thiếu EVNCPC, EVNHCMC
 - TOTAL/ANNUAL: 1 kỳ không tổng hợp được vì thiếu EVNNPC, EVNSPC, EVNCPC, EVNHANOI
-- … còn 3 mục (xem qc.json)
+- … còn 4 mục (xem qc.json)
 
 ### YoY công bố so với tự tính — warning (17)
 
@@ -285,7 +285,7 @@ Dựng lúc: 2026-12-31T13:29:39+07:00. Chi tiết đầy đủ: `data/electrici
 
 ### Hàng chờ review (adapter) — info (1)
 
-- 2 mục chờ review trong pending_review.json (adapter không chắc kỳ/phạm vi; không nạp)
+- 3 mục chờ review trong pending_review.json (adapter không chắc kỳ/phạm vi; không nạp)
 
 ## Bảng: Số tháng có sản lượng theo đơn vị × năm (TOTAL; đủ 5 nhóm)
 

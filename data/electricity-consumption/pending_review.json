@@ -18,7 +18,16 @@
       "snippet": "Sản lượng điện thương phẩm: 65,80 tỷ kWh",
       "detected_at": "2026-12-31T13:29:39+07:00",
       "status": "pending_review"
+    },
+    {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/EVNNPC-chu-dong-bao-dam-dien-cho-muc-tieu-tang-truong-kinh-te-hai-con-so-60-3557-510907",
+      "title": "EVNNPC chủ động bảo đảm điện cho mục tiêu tăng trưởng kinh tế hai con số",
+      "publication_date": "2026-12-30",
+      "reason": "kế hoạch/dự báo, không phải số thực hiện",
+      "snippet": "Dự báo công suất phụ tải cực đại năm 2027 có thể tăng hơn 2.800MW so với năm 2026, EVNNPC đặt mục tiêu sản lượng điện thương phẩm đạt 129,85 tỷ kWh, tăng 8,84%",
+      "detected_at": "2026-12-31T17:44:57+07:00",
+      "status": "pending_review"
     }
   ],
-  "updated_at": "2026-12-31T13:29:39+07:00"
+  "updated_at": "2026-12-31T17:44:57+07:00"
 }

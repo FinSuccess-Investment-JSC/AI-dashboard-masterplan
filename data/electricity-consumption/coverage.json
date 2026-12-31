@@ -173,12 +173,12 @@
     "customer_segment_id": "TOTAL",
     "frequency": "ANNUAL",
     "first_available_period": "2020",
-    "latest_available_period": "2025",
-    "expected_period_count": 6,
-    "available_period_count": 5,
+    "latest_available_period": "2026",
+    "expected_period_count": 7,
+    "available_period_count": 6,
     "missing_period_count": 1,
-    "coverage_pct": 83.33,
-    "latest_publication_date": "2026-01-12",
+    "coverage_pct": 85.71,
+    "latest_publication_date": "2026-12-30",
     "primary_source": "EVNNPC"
   },
   {

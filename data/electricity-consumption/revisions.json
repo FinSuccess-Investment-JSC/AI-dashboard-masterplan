@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-07T11:39:25+07:00",
+  "updated_at": "2026-12-31T17:44:58+07:00",
   "keys": {
     "EVNCPC|AGRICULTURE|BASELINE|MONTHLY|2020-02-29|YTD|YOY_GROWTH": {
       "versions": [
@@ -14207,6 +14207,25 @@
           "source_url": "https://npc.com.vn/thong-cao-bao-chi/evnnpc-to-chuc-trien-lam-khoa-hoc-cong-nghe-techshow-va-hoi-thao-khoa-hoc-cong-nghe-nam-2026-khoa-hoc-cong-nghe-tao-don-bay-nang-cao-hieu-qua-san-xuat-kinh-doanh-48092.html",
           "source_file": "evnnpc.json",
           "retrieved_at": "2026-12-07T11:00:00+07:00",
+          "current": true,
+          "in_raw": true
+        }
+      ],
+      "changed": false
+    },
+    "EVNNPC|TOTAL|2025-07|ANNUAL|2026-01-01|SINGLE_PERIOD|VOLUME": {
+      "versions": [
+        {
+          "record_id": "EVNNPC|TOTAL|ANNUAL|2026-01-01|SINGLE_PERIOD|VOLUME|2026-12-30",
+          "publication_date": "2026-12-30",
+          "revision_id": 1,
+          "original_value": 119.3,
+          "original_unit": "tỷ kWh",
+          "normalized_value": 119300.0,
+          "data_status": "ESTIMATED_BY_SOURCE",
+          "source_url": "https://www.evn.com.vn/d/vi-VN/news/EVNNPC-chu-dong-bao-dam-dien-cho-muc-tieu-tang-truong-kinh-te-hai-con-so-60-3557-510907",
+          "source_file": "auto_evn_news.json",
+          "retrieved_at": "2026-12-31T17:44:57+07:00",
           "current": true,
           "in_raw": true
         }
