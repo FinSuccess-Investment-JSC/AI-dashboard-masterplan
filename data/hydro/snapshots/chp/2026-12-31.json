@@ -1,0 +1,57 @@
+{
+"ticker": "CHP",
+"retrieved_at": "2026-12-31T13:20:23+07:00",
+"generation": [
+{
+"plant_id": "chp-a-luoi",
+"frequency": "day",
+"period_start": "2026-12-30",
+"period_end": "2026-12-30",
+"generation_gwh": 0.7164,
+"kind": "generated",
+"status": "actual",
+"mtd_gwh": null,
+"qtd_gwh": null,
+"ytd_gwh": null,
+"plan_gwh": null,
+"qc_gwh": null,
+"orig_value": 716400,
+"orig_unit": "kWh",
+"source_id": "s8"
+},
+{
+"plant_id": "chp-a-luoi",
+"frequency": "month",
+"period_start": "2026-12-01",
+"period_end": "2026-12-30",
+"generation_gwh": 69.955247,
+"kind": "generated",
+"status": "partial_mtd",
+"mtd_gwh": 69.955247,
+"qtd_gwh": null,
+"ytd_gwh": null,
+"plan_gwh": null,
+"qc_gwh": null,
+"orig_value": 69955247,
+"orig_unit": "kWh",
+"source_id": "s8"
+},
+{
+"plant_id": "chp-a-luoi",
+"frequency": "year",
+"period_start": "2026-01-01",
+"period_end": "2026-12-30",
+"generation_gwh": 614.129147,
+"kind": "generated",
+"status": "partial_ytd",
+"mtd_gwh": null,
+"qtd_gwh": null,
+"ytd_gwh": 614.129147,
+"plan_gwh": null,
+"qc_gwh": null,
+"orig_value": 614129147,
+"orig_unit": "kWh",
+"source_id": "s8"
+}
+]
+}

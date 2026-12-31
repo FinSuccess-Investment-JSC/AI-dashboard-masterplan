@@ -1,6 +1,6 @@
 # QC — electricity_consumption (sinh tự động, không sửa tay)
 
-Dựng lúc: 2026-12-07T11:39:25+07:00. Chi tiết đầy đủ: `data/electricity-consumption/qc.json`.
+Dựng lúc: 2026-12-31T13:29:39+07:00. Chi tiết đầy đủ: `data/electricity-consumption/qc.json`.
 
 ## 1. Tổng quan
 
@@ -19,7 +19,7 @@ Dựng lúc: 2026-12-07T11:39:25+07:00. Chi tiết đầy đủ: `data/electrici
 | ytd_growth_records_unused | 0 |
 | lỗi (error) | 0 |
 | cảnh báo (warning) | 192 |
-| thông tin (info) | 206 |
+| thông tin (info) | 207 |
 
 ## 2. Theo file thô
 
@@ -282,6 +282,10 @@ Dựng lúc: 2026-12-07T11:39:25+07:00. Chi tiết đầy đủ: `data/electrici
 - EVNNPC: dữ liệu có 2 scope_version (2019-01, 2025-07); mỗi scope là một chuỗi riêng, không nối/tính tăng trưởng xuyên mốc
 - EVNSPC: dữ liệu có 2 scope_version (2019-01, 2025-07); mỗi scope là một chuỗi riêng, không nối/tính tăng trưởng xuyên mốc
 - VN: dữ liệu có 3 scope_version (EVN-RELEASE-LABELLED-NATIONAL, MOIT-PDP8-REVIEW-LABELLED-NATIONAL, NSO-2026-01-EVN-DATA-LABELLED-NATIONAL); mỗi scope là một chuỗi riêng, không nối/tính tăng trưởng xuyên mốc
+
+### Hàng chờ review (adapter) — info (1)
+
+- 2 mục chờ review trong pending_review.json (adapter không chắc kỳ/phạm vi; không nạp)
 
 ## Bảng: Số tháng có sản lượng theo đơn vị × năm (TOTAL; đủ 5 nhóm)
 

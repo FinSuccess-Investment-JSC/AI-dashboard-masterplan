@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "source": "EVNGENCO3 (PGV) bản tin nhà đầu tư",
- "generated": "2026-12-27",
+ "generated": "2026-12-31",
  "records": [
   {
    "period": "2018-05",
@@ -9750,6 +9750,20 @@
    "notes": "không xác định được kỳ bản tin"
   },
   {
+   "bulletin": "?",
+   "period": null,
+   "kind": "unknown",
+   "source_url": "https://www.genco3.com/data/files/20261228/639340426179863089_0.pdf",
+   "publication_date": "2026-12-28",
+   "pages": 0,
+   "file": null,
+   "status": "not_bulletin",
+   "notes": "không đọc được PDF: thieu pymupdf (pip install pymupdf)",
+   "catalog_href": "https://www.genco3.com/data/files/20261228/639340426179863089_0.pdf",
+   "catalog_title": "Bản tin Nhà đầu tư tháng 11 năm 2026",
+   "listed_date": "2026-12-15"
+  },
+  {
    "bulletin": "T4/2018",
    "period": "2018-04",
    "kind": "month",
@@ -11270,6 +11284,10 @@
   {
    "level": "info",
    "text": "File cục bộ trùng/sai tên: 'tháng 06/2025' thực chất là bản T7/2025; 'tháng_07_2025' và 'bản đúng' trùng nội dung nhau; 'tháng 01 2020' (bản tiếng Anh tổng kết 2020) và 'tháng 12 2020' là bản tổng kết cả năm 2020; 'tháng 3 2019' có chữ 'quý I' trong nội dung nhưng là bản tháng 3; 20150722_VN100.pdf không phải bản tin."
+  },
+  {
+   "level": "info",
+   "text": "bỏ qua file không phải bản tin nhà đầu tư/không xác định được kỳ: Bản tin Nhà đầu tư tháng 11 năm 2026"
   },
   {
    "level": "warn",

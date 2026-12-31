@@ -126,7 +126,21 @@
       "content_type": "text/html; charset=utf-8",
       "publication_date": "2026-12-22",
       "source_key": "evn_news"
+    },
+    "https://www.evn.com.vn/d/vi-VN/news/EVNHCMC-dat-muc-tieu-dot-pha-trong-xay-dung-luoi-dien-tao-da-tang-truong-ben-vung-60-12-510895": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/EVNHCMC-dat-muc-tieu-dot-pha-trong-xay-dung-luoi-dien-tao-da-tang-truong-ben-vung-60-12-510895",
+      "title": "EVNHCMC đặt mục tiêu đột phá trong xây dựng lưới điện, tạo đà tăng trưởng bền vững",
+      "status": "pending_review",
+      "fetched_at": "2026-12-31T13:29:37+07:00",
+      "sha256": "da4ca2444c9c4fa6a85fbc8cbf28501bc82e685b0acdc643e1eec7e9bb183e42",
+      "bytes": 96594,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-12-29",
+      "source_key": "evn_news",
+      "text_file": "text/da4ca2444c9c4fa6.txt",
+      "n_records": 0,
+      "notes": []
     }
   },
-  "updated_at": "2026-12-26T08:51:16+07:00"
+  "updated_at": "2026-12-31T13:29:39+07:00"
 }
