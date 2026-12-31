@@ -48,6 +48,18 @@
    "status": "draft",
    "src": "https://www.nationthailand.com/news/world/40074950",
    "ts": "2026-12-26T02:30:17.000Z"
+  },
+  {
+   "id": "ai-px-Xay-dung-asphalt-2026-12-31",
+   "date": "2026-12-31",
+   "type": "data",
+   "title": "Nhựa đường SHFE −0,79% so với cuối tháng 11/2026: 4.296 CNY/tấn",
+   "bodyHtml": "<p>Nhựa đường SHFE ở mức 4.296 CNY/tấn ngày 31/12/2026, −0,79% so với cuối tháng 11/2026 (30/11/2026: 4.330) và −15,62% so với cuối tháng 9/2026 (30/09/2026: 5.091). Mức này cao hơn điểm 25/12/2026 (4.165).</p><p>Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai.</p><p><i>Nguồn: <a href=\"data/construction-public-data.json\">số liệu dashboard</a>, ngày 31/12/2026.</i></p>",
+   "body": "Nhựa đường SHFE ở mức 4.296 CNY/tấn ngày 31/12/2026, −0,79% so với cuối tháng 11/2026 (30/11/2026: 4.330) và −15,62% so với cuối tháng 9/2026 (30/09/2026: 5.091). Mức này cao hơn điểm 25/12/2026 (4.165). Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "data/construction-public-data.json",
+   "ts": "2026-12-31T11:58:06.000Z"
   }
  ]
 }

@@ -60,6 +60,18 @@
    "status": "draft",
    "src": "https://nongnghiepmoitruong.vn/",
    "ts": "2026-12-26T02:30:17.000Z"
+  },
+  {
+   "id": "ai-px-Chan-nuoi-hog-2026-12-30",
+   "date": "2026-12-30",
+   "type": "data",
+   "title": "Heo hơi toàn quốc −8,28% so với cuối tháng 11/2026: 49,83 nghìn VND/kg",
+   "bodyHtml": "<p>Giá heo hơi toàn quốc 49,83 nghìn VND/kg ngày 30/12/2026, −8,28% so với cuối tháng 11/2026 (30/11/2026: 54,33) và −12,06% so với cuối tháng 9/2026 (30/09/2026: 56,67).</p><p>Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai.</p><p><i>Nguồn: <a href=\"data/agri-public-data.json\">số liệu dashboard</a>, ngày 30/12/2026.</i></p>",
+   "body": "Giá heo hơi toàn quốc 49,83 nghìn VND/kg ngày 30/12/2026, −8,28% so với cuối tháng 11/2026 (30/11/2026: 54,33) và −12,06% so với cuối tháng 9/2026 (30/09/2026: 56,67). Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "data/agri-public-data.json",
+   "ts": "2026-12-31T11:58:06.000Z"
   }
  ]
 }

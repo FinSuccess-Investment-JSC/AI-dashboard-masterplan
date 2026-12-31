@@ -24,6 +24,18 @@
    "status": "draft",
    "src": "số liệu dashboard",
    "ts": 1797590117437
+  },
+  {
+   "id": "ai-px-Ca-tra-pangasius-2026-12-26",
+   "date": "2026-12-26",
+   "type": "data",
+   "title": "Cá tra nguyên liệu Đồng Tháp −4,76% so với 27/11/2026: 35 nghìn VND/kg",
+   "bodyHtml": "<p>Cá tra nguyên liệu Đồng Tháp ở mức 35 nghìn VND/kg (điểm dữ liệu 26/12/2026), −4,76% so với điểm trước (27/11/2026: 36,75) và +12,90% so với 4 điểm trước (28/08/2026: 31). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ.</p><p>Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai.</p><p><i>Nguồn: <a href=\"data/seafood-public-data.json\">số liệu dashboard</a>, ngày 26/12/2026.</i></p>",
+   "body": "Cá tra nguyên liệu Đồng Tháp ở mức 35 nghìn VND/kg (điểm dữ liệu 26/12/2026), −4,76% so với điểm trước (27/11/2026: 36,75) và +12,90% so với 4 điểm trước (28/08/2026: 31). Đây là chuỗi theo tháng/tuần, điểm cuối có thể là giữa kỳ. Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "data/seafood-public-data.json",
+   "ts": "2026-12-31T11:58:06.000Z"
   }
  ]
 }

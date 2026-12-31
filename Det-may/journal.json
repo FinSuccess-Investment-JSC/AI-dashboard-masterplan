@@ -48,6 +48,18 @@
    "status": "draft",
    "src": "https://www.rfdtv.com/usda-lowers-corn-exports-raises-cotton-prices-in-december-outlook",
    "ts": "2026-12-26T02:30:17.000Z"
+  },
+  {
+   "id": "ai-px-Det-may-cotton_cn-2026-12-31",
+   "date": "2026-12-31",
+   "type": "data",
+   "title": "Bông ZCE −7,59% so với cuối tháng 11/2026: 14.425 CNY/tấn",
+   "bodyHtml": "<p>Bông ZCE ở mức 14.425 CNY/tấn ngày 31/12/2026, −7,59% so với cuối tháng 11/2026 (30/11/2026: 15.610) và −7,62% so với cuối tháng 9/2026 (30/09/2026: 15.615). Chuỗi theo tháng, điểm cuối là 31/12/2026.</p><p>Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai.</p><p><i>Nguồn: <a href=\"data/textile-public-data.json\">số liệu dashboard</a>, ngày 31/12/2026.</i></p>",
+   "body": "Bông ZCE ở mức 14.425 CNY/tấn ngày 31/12/2026, −7,59% so với cuối tháng 11/2026 (30/11/2026: 15.610) và −7,62% so với cuối tháng 9/2026 (30/09/2026: 15.615). Chuỗi theo tháng, điểm cuối là 31/12/2026. Nguyên nhân: chưa xác định được nguyên nhân từ nguồn công khai.",
+   "author": "AI FinSuccess",
+   "status": "draft",
+   "src": "data/textile-public-data.json",
+   "ts": "2026-12-31T11:58:06.000Z"
   }
  ]
 }
