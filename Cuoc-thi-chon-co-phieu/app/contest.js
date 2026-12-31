@@ -60,23 +60,6 @@
   };
   const TERM_LABEL = {cash_per_share: 'Tiền mặt/cp (VND)', share_multiplier: 'Hệ số số cp', ratio: 'Tỷ lệ', price: 'Giá (VND)'};
   const SEV = {error: ['Lỗi', 'err'], warning: ['Cảnh báo', 'warn'], info: ['Thông tin', 'mute']};
-  // Cờ cảnh báo -> chip tiếng Việt dễ hiểu: [nhãn, mức, giải thích]
-  const FLAG_VI = {
-    GUEST_MEMBER: ['Khách vãng lai', 'warn', 'Tên dạng "Guest User …" không ổn định danh tính: mỗi tên được coi là một thành viên riêng; admin ánh xạ nếu biết là ai.'],
-    MULTIPLE_SUBMISSIONS: ['Nhiều lần nộp', 'warn', 'Thành viên này nộp nhiều dòng trong form: mọi pick đều được giữ, không tự gộp hay bỏ; admin quyết định.'],
-    EXCHANGE_UNRESOLVED: ['Chưa rõ sàn', 'warn', 'Chưa xác định được sàn niêm yết của mã: cần admin xác nhận trước khi tính.'],
-    EXCHANGE_NOT_PERMITTED: ['Sàn không hợp lệ', 'err', 'Sàn của mã không nằm trong phạm vi cuộc thi.'], EXCHANGE_UNKNOWN: ['Chưa rõ sàn', 'warn', 'Dữ liệu thị trường không cho biết sàn của mã.'],
-    SUBMITTED_AFTER_DEADLINE: ['Nộp sau hạn', 'err', 'Ngày submit sau hạn nộp của cuộc thi.'], SUBMITTED_BEFORE_START: ['Nộp trước kỳ thi', 'warn', 'Ngày submit trước ngày bắt đầu cuộc thi.'],
-    ENTRY_AFTER_END: ['Vào sau kỳ thi', 'err', 'Phiên giá vào nằm sau ngày kết thúc cuộc thi.'], ENTRY_NOT_REACHED: ['Chưa tới phiên vào', 'mute', 'Chưa có phiên giá vào để tính.'],
-    MISSING_ENTRY_PRICE: ['Thiếu giá vào', 'err', 'Không có giá đóng cửa tại phiên giá vào; không tự điền giá thay thế.'],
-    STALE_PRICE: ['Giá cũ', 'warn', 'Giá cuối cũ hơn phiên định giá: chỉ tạm tính.'], STALE_EXCEEDED: ['Giá quá cũ', 'err', 'Giá cuối cũ quá ngưỡng cho phép: không vào xếp hạng official.'],
-    CORPORATE_ACTION_APPLIED: ['Đã tính sự kiện DN', 'mute', 'Có corporate action trong cửa sổ nắm giữ và đã được tính trong kết quả.'],
-    RIGHTS_UNVERIFIED: ['Quyền mua chưa xử lý', 'err', 'Có quyền mua; chưa có quy tắc xử lý nên cần admin quyết định.'], UNVERIFIED_ADJUSTMENT: ['Điều chỉnh giá chưa xác minh', 'warn', 'Giá điều chỉnh của nguồn thay đổi mà sổ corporate action không giải thích.'],
-    BENCHMARK_MISSING: ['Thiếu benchmark', 'warn', 'Thiếu giá benchmark trong cửa sổ nắm giữ (chỉ ảnh hưởng cột tham khảo nếu xếp hạng theo lợi suất tuyệt đối).'],
-    STATED_PRICE_DATE_UNPARSED: ['Ngày chốt giá khó đọc', 'mute', 'Không đọc được ngày chốt giá người trả lời khai; giữ nguyên chữ gốc, không dùng để tính.'],
-    MEMBER_PICKS_EXCLUDED: ['Có pick bị loại', 'mute', 'Một số pick của thành viên bị loại/rút theo luật hoặc admin (xem lý do từng pick).'], MEMBER_INCOMPLETE: ['Thiếu pick hợp lệ', 'warn', 'Thành viên còn pick chưa tính được nên chưa xếp hạng official.']
-  };
-  const KEY_FLAGS = ['GUEST_MEMBER', 'MULTIPLE_SUBMISSIONS', 'EXCHANGE_UNRESOLVED'];
   const RANK_RULE = {RAW_RETURN: 'Xếp hạng theo lợi suất tuyệt đối', EXCESS_RETURN_PPT: 'Xếp hạng theo mức vượt trội so với benchmark', RELATIVE_RETURN: 'Xếp hạng theo lợi suất tương đối so với benchmark'};
   const TABS = [
     ['overview', 'Tổng quan'], ['leaderboard', 'Bảng xếp hạng'], ['analytics', 'Phân tích hiệu suất']
@@ -84,8 +67,6 @@
   const MAX_SEL = 6;
 
   const chip = (text, kind, title) => `<span class="cc-chip cc-chip-${kind || 'mute'}"${title ? ` title="${esc(title)}"` : ''}>${esc(text)}</span>`;
-  const flagLabel = c => (FLAG_VI[c] ? FLAG_VI[c][0] : c);
-  const flagChip = f => { const m = FLAG_VI[f.code] || [f.code, f.severity === 'error' ? 'err' : f.severity === 'warning' ? 'warn' : 'mute', '']; return `<span class="cc-chip cc-chip-${m[1]} cc-flagchip" tabindex="0" title="${esc([m[2], f.message, f.derived ? '(suy ra từ dữ liệu hiển thị)' : '', '[' + f.code + ']'].filter(Boolean).join('\n'))}">${esc(m[0])}</span>`; };
   const statusChip = st => { const m = ST[st] || [st || '—', 'mute']; return chip(m[0], m[1], st); };
 
   // ---------- trạng thái ----------
@@ -407,7 +388,6 @@
   const tickOf = id => (byPick.get(id) ? byPick.get(id).ticker : null);
 
   // ----- cờ, lần nộp, ghi chú giá khai -----
-  const isGuestName = n => /^\s*guest\s*user\b/i.test(String(n || ''));
   const subKey = p => {
     const ext = String(p.external_pick_id || ''), sn = /^(.+?)-[A-Z0-9.]{1,10}$/.exec(ext);
     return String(p.submission_id ?? p.source_sn ?? p.submission_ref ?? p.submission_timestamp ?? (sn ? sn[1] : null) ?? p.submission_date ?? '');
@@ -418,24 +398,6 @@
     memberPicks(id).forEach(p => { const k = subKey(p); if (!m.has(k)) m.set(k, {key: k, date: p.submission_date, picks: []}); m.get(k).picks.push(p); });
     return [...m.values()].sort((a, b) => String(a.date).localeCompare(String(b.date)) || String(a.key).localeCompare(String(b.key)));
   };
-  // cờ của một pick: cờ engine/import + cờ khóa lấy từ data_quality.issues theo entity (nếu có) + cờ suy ra (guest theo tên, nhiều lần nộp theo số lần nộp)
-  function pickFlags(p) {
-    const out = (Array.isArray(p.flags) ? p.flags : []).slice(), have = new Set(out.map(f => f.code));
-    (V.data_quality.issues || []).forEach(i => { if (KEY_FLAGS.includes(i.code) && (i.entity === p.pick_id) && !have.has(i.code)) { out.push({code: i.code, message: i.message, severity: i.severity || 'warning'}); have.add(i.code); } });
-    if (!have.has('GUEST_MEMBER') && isGuestName(p.member_name)) out.push({code: 'GUEST_MEMBER', message: 'Tên thành viên có dạng "Guest User".', severity: 'warning', derived: true});
-    if (!p.exchange && !have.has('EXCHANGE_UNRESOLVED') && !have.has('EXCHANGE_UNKNOWN')) out.push({code: 'EXCHANGE_UNRESOLVED', message: 'Dữ liệu không có sàn của mã này.', severity: 'warning', derived: true});
-    return out;
-  }
-  function memberFlags(id) {
-    const m = byMember.get(id), out = [], seen = new Set();
-    const add = f => { if (!seen.has(f.code)) { seen.add(f.code); out.push(f); } };
-    ((m && m.flags) || []).forEach(add);
-    (V.data_quality.issues || []).forEach(i => { if (KEY_FLAGS.includes(i.code) && i.entity === id) add({code: i.code, message: i.message, severity: i.severity || 'warning'}); });
-    memberPicks(id).forEach(p => pickFlags(p).forEach(f => { if (KEY_FLAGS.includes(f.code)) add(f); }));
-    if (!seen.has('MULTIPLE_SUBMISSIONS') && memberSubs(id).length > 1) add({code: 'MULTIPLE_SUBMISSIONS', message: `Có ${memberSubs(id).length} lần nộp khác nhau.`, severity: 'warning', derived: true});
-    if (!seen.has('GUEST_MEMBER') && m && isGuestName(m.member_name)) add({code: 'GUEST_MEMBER', message: 'Tên thành viên có dạng "Guest User".', severity: 'warning', derived: true});
-    return out;
-  }
   const FORM_RE = /^\[Form\][^\n]*$/m;
   function statedNote(p) {
     const txt = p.stated_price_text || (FORM_RE.exec(p.thesis || '') || [''])[0].replace(/^\[Form\]\s*/, '');
@@ -443,25 +405,10 @@
     return p.stated_price_date ? `Ngày chốt giá khai báo: ${fmtDate(p.stated_price_date) || p.stated_price_date}` : '';
   }
   const thesisText = p => String(p.thesis || '').replace(/^\[Form\][^\n]*\n?/gm, '').trim();
-  const isWarnFlag = f => f.severity === 'error' || f.severity === 'warning' || KEY_FLAGS.includes(f.code);
-  function flagList(flags) {
-    return flags.length ? `<ul class="cc-flags">${flags.map(f => `<li class="cc-flag cc-flag-${esc(f.severity || 'info')}">${flagChip(f)} <span>${esc((FLAG_VI[f.code] && FLAG_VI[f.code][2]) || f.message)}${FLAG_VI[f.code] && f.message && f.message !== FLAG_VI[f.code][2] ? ` <small>${esc(f.message)}</small>` : ''}</span> <code>${esc(f.code)}</code></li>`).join('')}</ul>` : '';
-  }
-  // chip cờ khóa (khách, nhiều lần nộp, chưa rõ sàn) + số cờ còn lại
-  function keyChips(flags) {
-    const keys = flags.filter(f => KEY_FLAGS.includes(f.code)), rest = flags.filter(f => !KEY_FLAGS.includes(f.code) && isWarnFlag(f));
-    return keys.map(flagChip).join(' ') + (rest.length ? ` <span class="cc-chip cc-chip-${rest.some(f => f.severity === 'error') ? 'err' : 'warn'} cc-flagbadge" tabindex="0" title="${esc(rest.map(f => `${flagLabel(f.code)}: ${f.message}`).join('\n'))}">+${rest.length} cảnh báo</span>` : '');
-  }
-  function flagBadge(flags) {
-    if (!Array.isArray(flags) || !flags.length) return '';
-    const worst = flags.some(f => f.severity === 'error') ? 'err' : flags.some(f => f.severity === 'warning') ? 'warn' : 'mute';
-    return ` <span class="cc-chip cc-chip-${worst} cc-flagbadge" tabindex="0" title="${esc(flags.map(f => `${flagLabel(f.code)}: ${f.message}`).join('\n'))}">${flags.length} cờ</span>`;
-  }
   const reasonOf = p => (MUTED.has(p.status) || p.status === 'STALE_PROVISIONAL' ? ((p.unavailable && (p.unavailable.metric_value || p.unavailable.entry_price)) || p.entry_reason || STATUS_WHY[p.status] || '') : '');
   function rowReason(p) {
     const parts = [];
     if (MUTED.has(p.status)) parts.push((ST[p.status] || [p.status])[0] + ': ' + reasonOf(p));
-    pickFlags(p).forEach(f => parts.push(`${flagLabel(f.code)}: ${f.message}`));
     return parts.join('\n');
   }
   function termsText(terms) {
@@ -469,14 +416,14 @@
     return Object.entries(terms).map(([k, v]) => `${TERM_LABEL[k] || k}: ${isNum(v) ? nf(v, 0, 4) : v}`).join(' · ') || '—';
   }
   function pickExpand(p, n) {
-    const fl = pickFlags(p), note = statedNote(p), r = reasonOf(p);
+    const note = statedNote(p), r = reasonOf(p);
     const ca = (p.corporate_actions || []).map(a => `<li><b>${esc(ACTION_LABEL[a.type] || a.type)}</b> · GDKHQ ${esc(fmtDate(a.ex_date) || '—')}${a.terms && a.terms.note ? ' · ' + esc(a.terms.note) : a.terms ? ' · ' + esc(termsText(a.terms)) : ''}</li>`).join('');
     return `<tr class="cc-exp" id="cc-exp-${esc(p.pick_id)}"><td colspan="${n}"><div class="cc-exp-grid">
       <div><h4 class="cc-h4">Vì sao lấy phiên và giá vào này</h4><p>${p.entry_reason ? esc(p.entry_reason) : na(why(p, 'entry_reason'))}</p>
         <p class="cc-muted">Ngày submit ${esc(fmtDateDowLong(p.submission_date) || '—')} · phiên giá vào ${esc(fmtDateDowLong(p.entry_session) || '—')} · nguồn giá: ${esc(p.entry_price_source || '—')}</p></div>
       <div><h4 class="cc-h4">Cổ tức và quyền đã điều chỉnh</h4>${ca ? `<ul class="cc-ul">${ca}</ul>` : '<p class="cc-muted">Không có sự kiện nào trong kỳ giữ.</p>'}
         <h4 class="cc-h4">Ghi chú giá người trả lời chốt</h4>${note ? `<p>${esc(note)}</p><p class="cc-muted">Chỉ để tham khảo: giá vào tính theo thể lệ, không lấy giá/ngày khai trong form.</p>` : '<p class="cc-muted">Không có ghi chú giá khai báo trong dữ liệu.</p>'}</div>
-      <div><h4 class="cc-h4">Trạng thái và cảnh báo</h4><p>${statusChip(p.status)}${r ? ' ' + esc(r) : ''}</p>${fl.length ? flagList(fl) : '<p class="cc-muted">Không có cờ cảnh báo.</p>'}
+      <div><h4 class="cc-h4">Trạng thái</h4><p>${statusChip(p.status)}${r ? ' ' + esc(r) : ''}</p>
       </div>
       </div></td></tr>`;
   }
@@ -487,20 +434,20 @@
     PCOLS = [
       {k: 'x', h: 'Chi tiết', nosort: 1, np: 1, v: p => p.pick_id, c: p => `<button type="button" class="cc-exp-btn" data-act="exp" data-id="${esc(p.pick_id)}" aria-expanded="${S.exp.has(p.pick_id)}" aria-controls="cc-exp-${esc(p.pick_id)}"><span aria-hidden="true">${S.exp.has(p.pick_id) ? '▾' : '▸'}</span><span class="cc-sr">Chi tiết pick ${esc(p.ticker)} của ${esc(p.member_name)}</span></button>`},
       {k: 'rank', h: 'Rank', num: 1, v: p => p.rank, c: (p, t) => rankCell(p, t)},
-      {k: 'member', h: 'Thành viên', wrap: 1, v: p => p.member_name, c: p => `${esc(p.member_name)}${keyChips(pickFlags(p).filter(f => f.code !== 'EXCHANGE_UNRESOLVED')) ? '<div class="cc-chips">' + keyChips(pickFlags(p).filter(f => f.code !== 'EXCHANGE_UNRESOLVED')) + '</div>' : ''}`},
+      {k: 'member', h: 'Thành viên', wrap: 1, v: p => p.member_name, c: p => esc(p.member_name)},
       {k: 'ticker', h: 'Mã', v: p => p.ticker, c: p => `<button type="button" class="cc-link" data-act="openpick" data-id="${esc(p.pick_id)}">${esc(p.ticker)}</button>`},
-      {k: 'exchange', h: 'Sàn', np: 1, v: p => p.exchange, c: p => (p.exchange ? esc(p.exchange) : `<span class="cc-chip cc-chip-warn" title="${esc(FLAG_VI.EXCHANGE_UNRESOLVED[2])}">Chưa rõ sàn</span>`)},
+      {k: 'exchange', h: 'Sàn', np: 1, v: p => p.exchange, c: p => (p.exchange ? esc(p.exchange) : `<span class="cc-chip cc-chip-warn" title="Chưa xác định được sàn niêm yết của mã: cần admin xác nhận trước khi tính.">Chưa rõ sàn</span>`)},
       {k: 'entry_price', h: 'Giá vào', num: 1, v: p => p.entry_price, c: p => pcell(p, 'entry_price', fmtPrice)},
       {k: 'end_price', h: 'Giá cuối / hiện tại', num: 1, v: p => p.end_price, c: p => pcell(p, 'end_price', fmtPrice)},
       {k: 'holding_sessions', h: 'Số phiên giữ', num: 1, np: 1, v: p => p.holding_sessions, c: p => pcell(p, 'holding_sessions', fmtInt)},
       {k: 'stock_return', h: 'Return CP', num: 1, v: p => p.stock_return, c: p => pcell(p, 'stock_return', v => fmtPct(v), true)},
       {k: 'benchmark_return', h: bm ? 'Return BM (tham khảo)' : 'Return BM', num: 1, ref: bm, v: p => p.benchmark_return, c: p => pcell(p, 'benchmark_return', v => fmtPct(v), true)},
       {k: 'excess_pp', h: bm ? 'Vượt trội pp (tham khảo)' : 'Vượt trội (pp)', num: 1, ref: bm, np: bm, v: p => p.excess_pp, c: p => pcell(p, 'excess_pp', v => fmtPP(v), true)},
-      {k: 'status', h: 'Trạng thái', v: p => p.status, c: p => `${statusChip(p.status)}${keyChips(pickFlags(p).filter(f => f.code === 'EXCHANGE_UNRESOLVED' || !KEY_FLAGS.includes(f.code))) ? ' ' + keyChips(pickFlags(p).filter(f => f.code === 'EXCHANGE_UNRESOLVED' || !KEY_FLAGS.includes(f.code))) : ''}`}
+      {k: 'status', h: 'Trạng thái', v: p => p.status, c: p => statusChip(p.status)}
     ];
     MCOLS = [
       {k: 'rank', h: 'Rank', num: 1, v: m => m.rank, c: (m, t) => (isNum(m.rank) ? `<span class="cc-n cc-rank">${esc(m.rank)}</span>${t.get(m.rank) > 1 ? '<span class="cc-tie" title="Đồng hạng">=</span>' : ''}` : na('Chưa có pick hợp lệ để xếp hạng'))},
-      {k: 'member_name', h: 'Thành viên', wrap: 1, v: m => m.member_name, c: m => { const ch = keyChips(memberFlags(m.member_id)); return `<button type="button" class="cc-link" data-act="openmember" data-id="${esc(m.member_id)}">${esc(m.member_name)}</button>${ch ? '<div class="cc-chips">' + ch + '</div>' : ''}`; }},
+      {k: 'member_name', h: 'Thành viên', wrap: 1, v: m => m.member_name, c: m => { return `<button type="button" class="cc-link" data-act="openmember" data-id="${esc(m.member_id)}">${esc(m.member_name)}</button>`; }},
       {k: 'subs', h: 'Lần nộp · mã', num: 1, v: m => memberSubs(m.member_id).length, c: m => { const sb = memberSubs(m.member_id).length, tk = new Set(memberPicks(m.member_id).map(p => p.ticker)).size; return `<span class="cc-n" title="Số lần nộp (theo mã dòng form hoặc ngày submit) · số mã khác nhau">${sb} · ${tk}</span>`; }},
       {k: 'count_valid', h: 'Hợp lệ / Tổng', num: 1, np: 1, v: m => m.count_valid, c: m => `<span class="cc-n">${esc(m.count_valid ?? '—')}/${esc(m.count_total ?? '—')}</span>${m.count_pending ? ` <small title="Chờ / giá cũ / cần xem xét">+${esc(m.count_pending)} chờ</small>` : ''}${m.count_excluded ? ` <small title="Loại / rút">${esc(m.count_excluded)} loại</small>` : ''}`},
       {k: 'raw_mean', h: 'Return TB', num: 1, v: m => m.raw_mean, c: m => numCell(m.raw_mean, v => fmtPct(v), 'Chưa có pick hợp lệ', true)},
@@ -509,7 +456,7 @@
       {k: 'best', h: 'Pick tốt nhất', np: 1, v: m => tickOf(m.best_pick_id), c: m => (m.best_pick_id ? `<button type="button" class="cc-link" data-act="openpick" data-id="${esc(m.best_pick_id)}">${esc(tickOf(m.best_pick_id) || m.best_pick_id)}</button>` : na('Chưa có pick hợp lệ'))},
       {k: 'worst', h: 'Pick kém nhất', np: 1, v: m => tickOf(m.worst_pick_id), c: m => (m.worst_pick_id ? `<button type="button" class="cc-link" data-act="openpick" data-id="${esc(m.worst_pick_id)}">${esc(tickOf(m.worst_pick_id) || m.worst_pick_id)}</button>` : na('Chưa có pick hợp lệ'))},
       {k: 'mean_holding_sessions', h: 'Phiên giữ TB', num: 1, np: 1, v: m => m.mean_holding_sessions, c: m => numCell(m.mean_holding_sessions, v => nf(v, 1, 1), 'Chưa có pick hợp lệ')},
-      {k: 'status', h: 'Trạng thái', v: m => m.status, c: m => statusChip(m.status) + flagBadge((m.flags || []).filter(f => !KEY_FLAGS.includes(f.code)))}
+      {k: 'status', h: 'Trạng thái', v: m => m.status, c: m => statusChip(m.status)}
     ];
   }
   const colCls = c => `${c.num ? 'num' : ''}${c.ref ? ' cc-ref' : ''}${c.np ? ' cc-noprint' : ''}${c.wrap ? ' cc-wrapc' : ''}`.trim();
