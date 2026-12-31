@@ -79,8 +79,7 @@
   const KEY_FLAGS = ['GUEST_MEMBER', 'MULTIPLE_SUBMISSIONS', 'EXCHANGE_UNRESOLVED'];
   const RANK_RULE = {RAW_RETURN: 'Xếp hạng theo lợi suất tuyệt đối', EXCESS_RETURN_PPT: 'Xếp hạng theo mức vượt trội so với benchmark', RELATIVE_RETURN: 'Xếp hạng theo lợi suất tương đối so với benchmark'};
   const TABS = [
-    ['overview', 'Tổng quan'], ['leaderboard', 'Bảng xếp hạng'], ['analytics', 'Phân tích hiệu suất'],
-    ['details', 'Thành viên & Pick'], ['admin', 'Dữ liệu & Chất lượng']
+    ['overview', 'Tổng quan'], ['leaderboard', 'Bảng xếp hạng'], ['analytics', 'Phân tích hiệu suất']
   ];
   const MAX_SEL = 6;
 
@@ -94,11 +93,11 @@
   let IDX = null, V = null, BASE = '', ENTRY = null;
   const S = {
     tab: 'overview', lbMode: 'picks', sort: {picks: {k: 'rank', d: 1}, members: {k: 'rank', d: 1}},
-    f: {q: '', status: '', member: '', exchange: ''}, scY: 'return',
+    f: {q: '', status: '', member: '', exchange: ''},
     an: {mode: 'stock', sel: null, color: {}, member: '', q: '', from: '', to: '', rank: 'picks'},
-    dm: '', dp: '', dq: '', dwarn: false, dsort: 'rank', dopen: new Set(), exp: new Set()
+    exp: new Set()
   };
-  const resetState = () => { S.f = {q: '', status: '', member: '', exchange: ''}; S.an = {mode: 'stock', sel: null, color: {}, member: '', q: '', from: '', to: '', rank: 'picks'}; S.dm = ''; S.dp = ''; S.dq = ''; S.dwarn = false; S.dopen = new Set(); S.exp = new Set(); };
+  const resetState = () => { S.f = {q: '', status: '', member: '', exchange: ''}; S.an = {mode: 'stock', sel: null, color: {}, member: '', q: '', from: '', to: '', rank: 'picks'}; S.exp = new Set(); };
   const charts = {};
   let byPick = new Map(), byMember = new Map();
 
@@ -129,7 +128,7 @@
     root.removeAttribute('aria-busy');
     root.innerHTML = `<section class="card cc-card cc-fatal" role="alert"><h1 class="cc-h1">${esc(title)}</h1><p>${esc(detail)}</p>${hint ? `<p class="cc-muted">${hint}</p>` : ''}${retry ? '<p><button type="button" class="cc-btn" data-act="retry">Thử lại</button></p>' : ''}</section>`;
   }
-  const cliHint = 'Dữ liệu thật do pipeline sinh: <code>python -m competition_engine publish --out data/competition</code> (xem tab Dữ liệu &amp; Chất lượng sau khi có dữ liệu). Dữ liệu thật đặt ở thư mục riêng thì mở với <code>?base=_real</code>.';
+  const cliHint = 'Dữ liệu thật do pipeline sinh: <code>python -m competition_engine publish --out data/competition</code>. Dữ liệu thật đặt ở thư mục riêng thì mở với <code>?base=_real</code>.';
 
   let loadSeq = 0;
   async function boot() {
@@ -226,19 +225,16 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; p.hidden = !on;
     });
     destroyCharts();
-    ({overview: renderOverview, leaderboard: renderLeaderboard, analytics: renderAnalytics, details: renderDetails, admin: renderAdmin})[tab]();
+    ({overview: renderOverview, leaderboard: renderLeaderboard, analytics: renderAnalytics})[tab]();
     if (!noHash) setHash();
   }
   function setHash() {
     const p = new URLSearchParams(); p.set('tab', S.tab); if (ENTRY) p.set('c', ENTRY.id);
-    if (S.tab === 'details') { if (S.dm) p.set('m', S.dm); if (S.dp) p.set('p', S.dp); }
     try { history.replaceState(null, '', location.pathname + location.search + '#' + p.toString()); } catch (e) { /* bỏ qua */ }
   }
   function parseHash() {
     const p = new URLSearchParams(location.hash.replace(/^#/, ''));
     if (TABS.some(t => t[0] === p.get('tab'))) S.tab = p.get('tab');
-    if (p.get('m') && byMember.has(p.get('m'))) S.dm = p.get('m');
-    if (p.get('p') && byPick.has(p.get('p'))) { S.dp = p.get('p'); S.dm = byPick.get(S.dp).member_id; }
   }
   window.addEventListener('hashchange', () => { if (V) { parseHash(); showTab(S.tab, true); } });
 
@@ -314,7 +310,7 @@
       kp(`% pick vượt benchmark${benchRef() ? ' (tham khảo)' : ''}`, isNum(s.pct_beating_benchmark) ? esc(fmtPct(s.pct_beating_benchmark, 0, false)) : na('Chưa tính được'), 'Trên pick hợp lệ có benchmark'),
       kp('Độ phủ dữ liệu', isNum(s.coverage) ? esc(fmtPct(s.coverage, 0, false)) : na('Chưa tính được'), isNum(dqc.available) && isNum(dqc.requested) ? `${esc(fmtInt(dqc.available))}/${esc(fmtInt(dqc.requested))} chuỗi giá có dữ liệu` : '')
     ].join('');
-    const top = topRows();
+    const top = topRows(), hasHist = (V.rank_history || []).length > 1;
     el.innerHTML = `
       <section class="card cc-card cc-facts" aria-label="Thông tin cuộc thi">
         ${fact('Hạn cuối cuộc thi', esc(fmtDateDow(c.end_date) || '—'))}
@@ -327,16 +323,11 @@
       <section class="cc-kpis" aria-label="Chỉ số chính">${kpis}</section>
       <div class="cc-grid">
         ${chartCard('cc-ch-top', 'Top pick theo tiêu chí chính thức', `Xếp theo Rank; thanh = ${esc(METRIC_LABEL[ru.ranking_metric] || 'metric xếp hạng')}. Đồng hạng đánh dấu "=" và chia sẻ cùng số hạng.`,
-          {h: Math.max(230, top.length * 30 + 70), empty: top.length ? '' : 'Chưa có pick nào đủ điều kiện xếp hạng official.', foot: srcFoot(),
+          {wide: !hasHist, h: Math.max(230, top.length * 30 + 70), empty: top.length ? '' : 'Chưa có pick nào đủ điều kiện xếp hạng official.', foot: srcFoot(),
             aria: 'Biểu đồ cột ngang top pick: ' + top.slice(0, 5).map(p => `hạng ${p.rank} ${p.ticker} ${fmtMetric(p.metric_value)}`).join('; ')})}
-        ${chartCard('cc-ch-sc', 'Số phiên giữ và hiệu suất', 'Mỗi chấm là một pick có đủ số. Chấm đặc: official; chấm rỗng: tạm tính / đang xem xét. Đường đứt là mốc 0.',
-          {h: 330, ctl: seg('scy', S.scY, [['return', 'Lợi suất CP'], ['excess', 'Vượt trội (pp)']]), foot: srcFoot(),
-            empty: scatterPts().length ? '' : 'Chưa có pick nào có đủ số phiên giữ và lợi suất.', aria: 'Biểu đồ phân tán số phiên giữ so với hiệu suất'})}
-        ${chartCard('cc-ch-hist', 'Phân phối lợi suất pick hợp lệ', `Số pick theo khoảng lợi suất cổ phiếu${isNum(V.summary.median_return) ? `; trung vị ${esc(fmtPct(V.summary.median_return))}` : ''}.`,
-          {h: 280, empty: V.picks.some(p => p.official && isNum(p.stock_return)) ? '' : 'Chưa có pick hợp lệ để dựng phân phối.', foot: srcFoot(), aria: 'Biểu đồ cột phân phối lợi suất pick hợp lệ'})}
-        <article class="card cc-card"><div class="cc-card-head"><h3 class="cc-h3">Thay đổi hạng gần đây</h3></div>${rankChanges()}</article>
+        ${hasHist ? `<article class="card cc-card"><div class="cc-card-head"><h3 class="cc-h3">Thay đổi hạng gần đây</h3></div>${rankChanges()}</article>` : ''}
       </div>`;
-    drawTop(top); drawScatter(); drawHist();
+    drawTop(top);
   }
 
   const benchRef = () => rk() === 'RAW_RETURN';
@@ -381,51 +372,6 @@
             afterBody: c => { const p = rows[c[0].dataIndex], n = ties.get(p.rank); return n > 1 ? [`Đồng hạng ${n} pick (cùng hạng ${p.rank})`] : []; }
           }}
         }
-      })
-    });
-  }
-
-  function scatterPts() {
-    return V.picks.filter(p => isNum(p.holding_sessions) && isNum(S.scY === 'excess' ? p.excess_pp : p.stock_return));
-  }
-  function drawScatter() {
-    const pts = scatterPts(); if (!pts.length) return;
-    const t = T(), ex = S.scY === 'excess', yv = p => (ex ? p.excess_pp : p.stock_return * 100);
-    drawChart('cc-ch-sc', {
-      type: 'scatter', plugins: [refLine],
-      data: {datasets: [{label: 'Pick', data: pts.map(p => ({x: p.holding_sessions, y: yv(p)})),
-        pointRadius: 6, pointHoverRadius: 8, borderWidth: 2,
-        borderColor: pts.map(p => (yv(p) >= 0 ? t.pos : t.neg)), backgroundColor: pts.map(p => (p.official ? (yv(p) >= 0 ? t.pos : t.neg) : 'rgba(0,0,0,0)'))}]},
-      options: baseOpts(t, {
-        scales: {x: axis(t, 'Số phiên giữ', {beginAtZero: true, ticks: {color: t.ink, font: {size: 12}, precision: 0}}), y: axis(t, ex ? 'Vượt trội so với benchmark (pp)' : 'Lợi suất cổ phiếu (%)', {grace: '8%', ticks: {color: t.ink, font: {size: 12}, callback: v => nf(v, 0, 1)}})},
-        plugins: {legend: {display: false}, ccRef: {axis: 'y', value: 0, color: t.muted},
-          tooltip: {backgroundColor: t.tipBg, titleColor: '#fff', bodyColor: '#fff', padding: 10, callbacks: {
-            title: c => { const p = pts[c[0].dataIndex]; return `${p.ticker} · ${p.member_name}`; },
-            label: c => { const p = pts[c.dataIndex]; return [`Ngày vào: ${fmtDate(p.entry_session) || '—'}`, `Giữ: ${p.holding_sessions} phiên`, ex ? `Vượt trội: ${fmtPP(p.excess_pp)}` : `Lợi suất CP: ${fmtPct(p.stock_return)}`, `Trạng thái: ${(ST[p.status] || [p.status])[0]}`]; }
-          }}}
-      })
-    });
-  }
-
-  function histBins(vals) {
-    const min = Math.min(...vals), max = Math.max(...vals);
-    const steps = [0.005, 0.01, 0.02, 0.025, 0.05, 0.1, 0.2, 0.5];
-    const w = steps.find(s => Math.ceil((max - Math.floor(min / s) * s) / s + 1e-9) <= 10) || 1;
-    const lo = Math.floor(min / w + 1e-9) * w, n = Math.max(1, Math.ceil((max - lo) / w + 1e-9));
-    const bins = Array.from({length: n}, (_, i) => ({lo: lo + i * w, hi: lo + (i + 1) * w, n: 0}));
-    vals.forEach(v => { const i = Math.min(n - 1, Math.max(0, Math.floor((v - lo) / w + 1e-9))); bins[i].n++; });
-    return {bins, dec: Math.abs(w * 100 - Math.round(w * 100)) < 1e-9 ? 0 : 1};
-  }
-  function drawHist() {
-    const vals = V.picks.filter(p => p.official && isNum(p.stock_return)).map(p => p.stock_return);
-    if (!vals.length) return;
-    const t = T(), {bins, dec} = histBins(vals), f = x => nf(x * 100, dec, dec);
-    drawChart('cc-ch-hist', {
-      type: 'bar',
-      data: {labels: bins.map(b => `${f(b.lo)}% … ${f(b.hi)}%`), datasets: [{label: 'Số pick', data: bins.map(b => b.n), backgroundColor: bins.map(b => ((b.lo + b.hi) / 2 >= 0 ? t.pos : t.neg)), borderRadius: 3, maxBarThickness: 48}]},
-      options: baseOpts(t, {
-        scales: {x: axis(t, 'Khoảng lợi suất cổ phiếu', {grid: {display: false}, ticks: {color: t.ink, font: {size: 11}, maxRotation: 40}}), y: axis(t, 'Số pick', {beginAtZero: true, ticks: {color: t.ink, font: {size: 12}, precision: 0, stepSize: 1}})},
-        plugins: {legend: {display: false}, tooltip: {backgroundColor: t.tipBg, titleColor: '#fff', bodyColor: '#fff', padding: 10}}
       })
     });
   }
@@ -518,14 +464,21 @@
     pickFlags(p).forEach(f => parts.push(`${flagLabel(f.code)}: ${f.message}`));
     return parts.join('\n');
   }
+  function termsText(terms) {
+    if (!terms || typeof terms !== 'object') return '—';
+    return Object.entries(terms).map(([k, v]) => `${TERM_LABEL[k] || k}: ${isNum(v) ? nf(v, 0, 4) : v}`).join(' · ') || '—';
+  }
   function pickExpand(p, n) {
     const fl = pickFlags(p), note = statedNote(p), r = reasonOf(p);
+    const ca = (p.corporate_actions || []).map(a => `<li><b>${esc(ACTION_LABEL[a.type] || a.type)}</b> · GDKHQ ${esc(fmtDate(a.ex_date) || '—')}${a.terms && a.terms.note ? ' · ' + esc(a.terms.note) : a.terms ? ' · ' + esc(termsText(a.terms)) : ''}</li>`).join('');
     return `<tr class="cc-exp" id="cc-exp-${esc(p.pick_id)}"><td colspan="${n}"><div class="cc-exp-grid">
       <div><h4 class="cc-h4">Vì sao lấy phiên và giá vào này</h4><p>${p.entry_reason ? esc(p.entry_reason) : na(why(p, 'entry_reason'))}</p>
         <p class="cc-muted">Ngày submit ${esc(fmtDateDowLong(p.submission_date) || '—')} · phiên giá vào ${esc(fmtDateDowLong(p.entry_session) || '—')} · nguồn giá: ${esc(p.entry_price_source || '—')}</p></div>
-      <div><h4 class="cc-h4">Ghi chú giá người trả lời chốt</h4>${note ? `<p>${esc(note)}</p><p class="cc-muted">Chỉ để tham khảo: giá vào tính theo thể lệ, không lấy giá/ngày khai trong form.</p>` : '<p class="cc-muted">Không có ghi chú giá khai báo trong dữ liệu.</p>'}</div>
+      <div><h4 class="cc-h4">Cổ tức và quyền đã điều chỉnh</h4>${ca ? `<ul class="cc-ul">${ca}</ul>` : '<p class="cc-muted">Không có sự kiện nào trong kỳ giữ.</p>'}
+        <h4 class="cc-h4">Ghi chú giá người trả lời chốt</h4>${note ? `<p>${esc(note)}</p><p class="cc-muted">Chỉ để tham khảo: giá vào tính theo thể lệ, không lấy giá/ngày khai trong form.</p>` : '<p class="cc-muted">Không có ghi chú giá khai báo trong dữ liệu.</p>'}</div>
       <div><h4 class="cc-h4">Trạng thái và cảnh báo</h4><p>${statusChip(p.status)}${r ? ' ' + esc(r) : ''}</p>${fl.length ? flagList(fl) : '<p class="cc-muted">Không có cờ cảnh báo.</p>'}
-        <p><button type="button" class="cc-link" data-act="openpick" data-id="${esc(p.pick_id)}">Mở trang chi tiết pick ${esc(p.ticker)}</button></p></div></div></td></tr>`;
+      </div>
+      </div></td></tr>`;
   }
   // chuỗi cột; build sau khi biết quy tắc xếp hạng (nhãn "tham khảo" cho cột benchmark)
   let PCOLS = [], MCOLS = [];
@@ -825,216 +778,23 @@
     });
   }
 
-  // ---------- tab 4: Thành viên & Pick ----------
-  const GCOLS = ['x', 'ticker', 'exchange', 'entry_price', 'end_price', 'stock_return', 'benchmark_return', 'rank', 'status'];
-  const rankOr = x => (isNum(x) ? x : 1e9);
-  function memberGroups() {
-    const ids = V.members.map(m => m.member_id);
-    V.picks.forEach(p => { if (!ids.includes(p.member_id)) ids.push(p.member_id); });
-    return ids.map(id => {
-      const m = byMember.get(id) || {member_id: id, member_name: memName(id), rank: null, status: null, flags: []}, picks = memberPicks(id), subs = memberSubs(id), flags = memberFlags(id);
-      const warn = flags.some(isWarnFlag) || picks.some(p => pickFlags(p).some(isWarnFlag) || ['REVIEW_REQUIRED', 'DISQUALIFIED', 'STALE_PROVISIONAL'].includes(p.status));
-      return {m, id, picks, subs, flags, warn, tickers: new Set(picks.map(p => p.ticker)).size};
-    });
-  }
-  function renderDetails() {
-    const el = document.getElementById('cc-p-details');
-    if (!V.members.length && !V.picks.length) { el.innerHTML = '<p class="cc-empty">Chưa có thành viên hoặc pick nào.</p>'; return; }
-    if (S.dm && !byMember.has(S.dm) && !V.picks.some(p => p.member_id === S.dm)) S.dm = '';
-    if (S.dp && (!byPick.has(S.dp) || byPick.get(S.dp).member_id !== S.dm)) S.dp = '';
-    el.innerHTML = `
-      <section class="card cc-card cc-ctl"><div class="cc-filters">
-        <label>Tìm thành viên hoặc mã<input type="search" id="cc-dq" value="${esc(S.dq)}" placeholder="Tên thành viên hoặc mã" autocomplete="off"></label>
-        <label>Sắp xếp<select id="cc-dsort"><option value="rank"${S.dsort === 'rank' ? ' selected' : ''}>Theo hạng thành viên</option><option value="name"${S.dsort === 'name' ? ' selected' : ''}>Theo tên</option><option value="subs"${S.dsort === 'subs' ? ' selected' : ''}>Số lần nộp nhiều nhất</option></select></label>
-        <label class="cc-chkline"><input type="checkbox" id="cc-dwarn"${S.dwarn ? ' checked' : ''}> Chỉ thành viên có cảnh báo</label>
-      </div><p class="cc-sortnote" id="cc-dcount" role="status"></p>
-      <p class="cc-foot">Mỗi thành viên có thể nộp nhiều dòng và mỗi dòng nhiều mã: bảng liệt kê mọi pick, kể cả pick chờ vào lệnh, cần xem xét hoặc bị loại (kèm lý do). Số lần nộp đếm theo mã dòng form nếu có, nếu không thì theo ngày submit. Hạng và Return TB do engine tính.</p></section>
-      <div id="cc-mlist"></div>
-      <div id="cc-dsec" tabindex="-1"></div>`;
-    renderMemberList(); renderDetailSection();
-  }
-  function renderMemberList() {
-    const host = document.getElementById('cc-mlist'); if (!host) return;
-    const q = norm(S.dq), ties = tieCounts();
-    let gs = memberGroups(); const total = gs.length;
-    gs = gs.filter(g => (!q || norm(g.m.member_name).includes(q) || g.picks.some(p => norm(p.ticker).includes(q))) && (!S.dwarn || g.warn));
-    gs.sort(S.dsort === 'name' ? (a, b) => String(a.m.member_name).localeCompare(String(b.m.member_name), 'vi', {numeric: true})
-      : S.dsort === 'subs' ? (a, b) => b.subs.length - a.subs.length || rankOr(a.m.rank) - rankOr(b.m.rank)
-      : (a, b) => rankOr(a.m.rank) - rankOr(b.m.rank) || String(a.m.member_name).localeCompare(String(b.m.member_name), 'vi', {numeric: true}));
-    const cnt = document.getElementById('cc-dcount');
-    if (cnt) cnt.textContent = `Hiển thị ${gs.length}/${total} thành viên${S.dwarn ? ' (chỉ có cảnh báo)' : ''}.`;
-    if (!gs.length) { host.innerHTML = `<p class="cc-empty">${total ? 'Không có thành viên nào khớp bộ lọc.' : 'Chưa có thành viên.'}</p>`; return; }
-    const cols = GCOLS.map(k => PCOLS.find(c => c.k === k)).filter(Boolean);
-    host.innerHTML = gs.map(g => {
-      const m = g.m, open = S.dopen.has(g.id) || g.id === S.dm, multi = g.subs.length > 1, notCounted = g.picks.filter(p => !p.official).length;
-      const heads = new Map();
-      if (multi) g.subs.forEach((sb, i) => { const first = sb.picks.slice().sort((a, b) => String(a.ticker).localeCompare(b.ticker))[0]; heads.set(first.pick_id, `<tr class="cc-subhead"><th scope="colgroup" colspan="${cols.length}">Lần nộp ${i + 1}/${g.subs.length} · ${esc(fmtDateDowLong(sb.date) || '—')} · ${sb.picks.length} mã</th></tr>`); });
-      const ordered = g.subs.flatMap(sb => sb.picks.slice().sort((a, b) => String(a.ticker).localeCompare(b.ticker)));
-      const stat = [`${g.subs.length} lần nộp`, `${g.tickers} mã${g.picks.length !== g.tickers ? ` (${g.picks.length} pick)` : ''}`];
-      return `<details class="card cc-card cc-mg${g.warn ? ' cc-mg-warn' : ''}" data-mid="${esc(g.id)}"${open ? ' open' : ''}>
-        <summary><span class="cc-mg-main"><b class="cc-mg-name">${esc(m.member_name)}</b>${m.status ? ' ' + statusChip(m.status) : ''}${g.flags.length ? ' <span class="cc-chips">' + keyChips(g.flags) + '</span>' : ''}</span>
-          <span class="cc-mg-stats"><span>Hạng ${isNum(m.rank) ? `<b>${esc(m.rank)}</b>${mtie(m.rank) ? '=' : ''}` : na('Chưa có pick hợp lệ để xếp hạng')}</span><span>${esc(stat.join(' · '))}</span><span>Return TB ${numCell(m.raw_mean, v => fmtPct(v), 'Chưa có pick hợp lệ', true)}</span>${notCounted ? `<span class="cc-mg-un">${notCounted} pick chưa vào xếp hạng</span>` : ''}</span></summary>
-        <div class="cc-tblwrap" tabindex="0" role="region" aria-label="Pick của ${esc(m.member_name)}"><table class="cc-t cc-lb"><caption class="cc-sr">Các pick của ${esc(m.member_name)}, ${g.picks.length} pick trong ${g.subs.length} lần nộp</caption><thead><tr>${theadHtml(cols, null)}</tr></thead><tbody>${pickRows(ordered, cols, ties, heads) || '<tr><td colspan="' + cols.length + '">Chưa có pick.</td></tr>'}</tbody></table></div>
-        <p class="cc-mg-act"><button type="button" class="cc-btn cc-btn-ghost" data-act="openmember" data-id="${esc(g.id)}">Xem biểu đồ và chi tiết</button></p></details>`;
-    }).join('');
-  }
-  const mtie = r => V.members.filter(m => m.rank === r).length > 1;
-
-  function renderDetailSection() {
-    const host = document.getElementById('cc-dsec'); if (!host) return;
-    if (!S.dm) { host.innerHTML = '<p class="cc-empty">Chọn "Xem biểu đồ và chi tiết" ở một thành viên, hoặc bấm mã trong bảng, để xem biểu đồ hiệu suất và chi tiết từng pick.</p>'; return; }
-    const mine = memberPicks(S.dm);
-    if (!S.dp && mine.length) S.dp = mine.slice().sort((a, b) => rankOr(a.rank) - rankOr(b.rank))[0].pick_id;
-    host.innerHTML = `<section class="card cc-card cc-ctl"><div class="cc-filters"><label>Pick của thành viên đang xem<select id="cc-dp">${mine.length ? mine.map(p => `<option value="${esc(p.pick_id)}"${p.pick_id === S.dp ? ' selected' : ''}>${esc(p.ticker)} · ${esc(fmtDateDow(p.submission_date) || '—')} · ${esc((ST[p.status] || [p.status])[0])}</option>`).join('') : '<option value="">(chưa có pick)</option>'}</select></label></div></section>
-      <div id="cc-mdetail"></div><div id="cc-pdetail"></div>`;
-    renderMemberDetail(); renderPickDetail();
-  }
-
-  function renderMemberDetail() {
-    const m = byMember.get(S.dm) || {member_id: S.dm, member_name: memName(S.dm), flags: []}, host = document.getElementById('cc-mdetail'); if (!host) return;
-    const mine = memberPicks(m.member_id), ids = mine.filter(p => hasSeries(p.pick_id)).map(p => p.pick_id), subs = memberSubs(m.member_id);
-    const kp = (l, v, s) => `<div class="cc-kpi"><span class="cc-kpi-l">${esc(l)}</span><b class="cc-kpi-v">${v}</b>${s ? `<small>${s}</small>` : ''}</div>`;
-    const fl = memberFlags(m.member_id);
-    host.innerHTML = `<h2 class="cc-h2">Thành viên: ${esc(m.member_name)} ${m.status ? statusChip(m.status) : ''}${fl.length ? ' <span class="cc-chips">' + keyChips(fl) + '</span>' : ''}</h2>
-      <section class="cc-kpis">
-        ${kp('Hạng thành viên', isNum(m.rank) ? esc(m.rank) : na('Chưa có pick hợp lệ để xếp hạng'), isNum(m.metric_value) ? `Metric ${esc(fmtMetric(m.metric_value))}` : '')}
-        ${kp('Return TB', numCell(m.raw_mean, v => fmtPct(v), 'Chưa có pick hợp lệ', true), 'Pick hợp lệ')}
-        ${kp(benchRef() ? 'Vượt trội TB (tham khảo)' : 'Vượt trội TB', numCell(m.excess_mean_pp, v => fmtPP(v), 'Chưa có pick hợp lệ', !benchRef()))}
-        ${kp(benchRef() ? 'Tỷ lệ thắng benchmark (tham khảo)' : 'Tỷ lệ thắng benchmark', numCell(m.win_rate_vs_benchmark, v => fmtPct(v, 0, false), 'Chưa có pick hợp lệ'))}
-        ${kp('Lần nộp · mã', `${subs.length} · ${new Set(mine.map(p => p.ticker)).size}`, `${esc(m.count_valid ?? '—')}/${esc(m.count_total ?? mine.length)} pick hợp lệ · ${esc(m.count_pending ?? 0)} chờ/giá cũ/xem xét · ${esc(m.count_excluded ?? 0)} loại`)}
-      </section>
-      <div class="cc-grid">
-        ${chartCard('cc-dm-ch', 'Đường hiệu suất các pick của thành viên', 'Wealth chuẩn hóa (phiên vào = 100) theo ngày lịch; mỗi đường bắt đầu từ phiên giá vào của pick. Pick chưa vào lệnh hoặc bị loại không có đường (xem bảng pick ở trên).', {h: 300, wide: true, empty: ids.length ? '' : 'Thành viên chưa có pick nào có chuỗi hiệu suất.', foot: srcFoot(), aria: 'Biểu đồ đường các pick của thành viên'})}
-      </div>`;
-    if (ids.length) {
-      const saved = S.an.color; S.an.color = {}; ids.forEach(id => colorOf(id));
-      drawChart('cc-dm-ch', lineCfg(ids, 'cal', 'stock'));
-      S.an.color = saved;
-    }
-  }
-
-  function termsText(terms) {
-    if (!terms || typeof terms !== 'object') return '—';
-    return Object.entries(terms).map(([k, v]) => `${TERM_LABEL[k] || k}: ${isNum(v) ? nf(v, 0, 4) : v}`).join(' · ') || '—';
-  }
-  function renderPickDetail() {
-    const p = byPick.get(S.dp), host = document.getElementById('cc-pdetail'); if (!host) return; if (!p) { host.innerHTML = ''; return; }
-    const ties = tieCounts(), has = hasSeries(p.pick_id), fl = flagList(pickFlags(p)), note = statedNote(p), th = thesisText(p);
-    const un = Object.entries(p.unavailable || {}).map(([k, v]) => `<li><code>${esc(k)}</code>: ${esc(v)}</li>`).join('');
-    const ca = (p.corporate_actions || []).map(a => `<tr><td>${esc(ACTION_LABEL[a.type] || a.type)}</td><td class="num">${esc(fmtDate(a.ex_date) || '—')}</td><td>${esc(termsText(a.terms))}</td></tr>`).join('');
-    const kv = (l, v) => `<div class="cc-fact"><span>${esc(l)}</span><b>${v}</b></div>`;
-    const bmv = benchRef() ? ' (tham khảo)' : '';
-    host.innerHTML = `<h2 class="cc-h2">Pick: ${esc(p.ticker)} <small>${esc(p.exchange || 'chưa rõ sàn')}</small> ${statusChip(p.status)}${keyChips(pickFlags(p))}</h2>
-      <section class="card cc-card">
-        <div class="cc-facts-grid">
-          ${kv('Thành viên', `<button type="button" class="cc-link" data-act="openmember" data-id="${esc(p.member_id)}">${esc(p.member_name)}</button>`)}
-          ${kv('Hạng', rankCell(p, ties))}
-          ${kv('Metric xếp hạng', numCell(p.metric_value, fmtMetric, why(p, 'metric_value')))}
-          ${kv('Ngày submit', ddcell(p, 'submission_date'))}
-          ${kv('Phiên giá vào', ddcell(p, 'entry_session'))}
-          ${kv('Giá vào', pcell(p, 'entry_price', fmtPrice))}
-          ${kv('Phiên giá cuối', ddcell(p, 'price_session'))}
-          ${kv('Phiên định giá', ddcell(p, 'valuation_session'))}
-          ${kv('Giá cuối / hiện tại', pcell(p, 'end_price', fmtPrice))}
-          ${kv('Số phiên giữ', isNum(p.holding_sessions) ? `${esc(fmtInt(p.holding_sessions))} phiên${isNum(p.holding_days) ? ` (${esc(fmtInt(p.holding_days))} ngày)` : ''}` : na(why(p, 'holding_sessions')))}
-          ${kv('Return cổ phiếu', pcell(p, 'stock_return', v => fmtPct(v), true))}
-          ${kv('Return benchmark' + bmv, pcell(p, 'benchmark_return', v => fmtPct(v), true))}
-          ${kv('Vượt trội (pp)' + bmv, pcell(p, 'excess_pp', v => fmtPP(v), true))}
-          ${kv('Lợi suất tương đối' + bmv, pcell(p, 'relative_return', v => fmtPct(v), true))}
-          ${kv('Max drawdown', pcell(p, 'max_drawdown', v => fmtPct(v)))}
-          ${kv('Biến động (độ lệch chuẩn return ngày)', pcell(p, 'volatility', v => fmtPct(v, 2, false)))}
-        </div>
-        <div class="cc-two">
-          <div><h3 class="cc-h3">Luận điểm gốc (đăng ký, nguyên văn)</h3>${th ? `<blockquote class="cc-thesis">${esc(th)}</blockquote>` : `<p class="cc-na-p">${na('Không có luận điểm đăng ký')} Không có luận điểm đăng ký trong dữ liệu.</p>`}
-            <h3 class="cc-h3">Ghi chú giá người trả lời chốt</h3>${note ? `<p>${esc(note)}</p><p class="cc-muted">Chỉ để tham khảo: giá vào tính theo thể lệ (${esc(ENTRY_LABEL[V.rules.entry_policy] || V.rules.entry_policy || '—')}), không lấy giá hay ngày khai trong form.</p>` : '<p class="cc-muted">Không có ghi chú giá khai báo trong dữ liệu.</p>'}</div>
-          <div><h3 class="cc-h3">Giải thích phiên vào lệnh</h3><p>${p.entry_reason ? esc(p.entry_reason) : na(why(p, 'entry_reason'))}</p><p class="cc-muted">Nguồn giá vào: ${p.entry_price_source ? esc(p.entry_price_source) : na('Chưa có nguồn giá vào')}</p></div>
-        </div>
-      </section>
-      <div class="cc-grid">
-        ${chartCard('cc-dp-ch', `Wealth ${p.ticker} và benchmark`, 'Chuẩn hóa phiên vào = 100. Giá vào/giá cuối ở trên là giá đóng cửa thực của phiên (raw); đường wealth là chuỗi chuẩn hóa do engine tính (đã xử lý corporate action), không phải giá thực hiện.', {h: 300, empty: has ? '' : (why(p, 'stock_return') + '. Không dựng biểu đồ từ số giả.'), foot: srcFoot(), aria: `Biểu đồ wealth ${p.ticker} so với benchmark`})}
-        <article class="card cc-card">
-          <h3 class="cc-h3">Corporate actions</h3>
-          ${ca ? `<div class="cc-tblwrap"><table class="cc-t"><caption class="cc-sr">Corporate actions của ${esc(p.ticker)}</caption><thead><tr><th scope="col">Loại</th><th scope="col" class="num">Ngày GDKHQ</th><th scope="col">Điều khoản</th></tr></thead><tbody>${ca}</tbody></table></div>` : '<p class="cc-empty">Không có corporate action ghi nhận trong cửa sổ nắm giữ.</p>'}
-          <h3 class="cc-h3">Cờ cảnh báo</h3>${fl || '<p class="cc-empty">Không có cờ.</p>'}
-          ${un ? `<h3 class="cc-h3">Trường không có giá trị</h3><ul class="cc-un">${un}</ul>` : ''}
-          <h3 class="cc-h3">Nguồn dữ liệu</h3>${sourceList()}
-        </article>
-      </div>`;
-    if (has) {
-      const t = T();
-      drawChart('cc-dp-ch', lineCfg([p.pick_id], 'cal', 'bench', {colorFor: () => t.single, benchColor: t.bench, stockLabel: `Cổ phiếu ${p.ticker}`, benchLabel: `Benchmark ${V.competition.benchmark_id || ''} (cùng cửa sổ)`, showBenchLegend: true}));
-    }
-  }
-  function sourceList() {
-    const s = V.data_quality.sources || [];
-    if (!s.length) return '<p class="cc-empty">Chưa có thông tin nguồn.</p>';
-    return `<ul class="cc-srcs">${s.map(x => `<li><b>${esc(x.label || x.id)}</b><br><small>${esc(x.methodology || '')} · truy xuất ${esc(fmtDT(x.retrieved_at) || '—')} · hash <code title="${esc(x.content_hash || '')}">${esc(trunc(x.content_hash, 12) || '—')}</code></small></li>`).join('')}</ul>`;
-  }
-
-  // ---------- tab 5: Admin / Chất lượng dữ liệu (chỉ đọc) ----------
-  const GL_KEY = {ticker: 'Mã', last_session: 'Phiên giá cuối', stale_sessions: 'Số phiên cũ', message: 'Ghi chú', severity: 'Mức', code: 'Mã lỗi', entity: 'Đối tượng', id: 'ID', reason: 'Lý do'};
-  function genericList(arr, emptyMsg) {
-    if (!Array.isArray(arr) || !arr.length) return `<p class="cc-empty">${esc(emptyMsg)}</p>`;
-    if (arr.every(x => typeof x !== 'object' || x === null)) return `<ul class="cc-ul">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-    const keys = [...new Set(arr.flatMap(x => (x && typeof x === 'object' ? Object.keys(x) : [])))];
-    const fv = v => (v == null ? '—' : /^\d{4}-\d{2}-\d{2}/.test(String(v)) ? (fmtDate(v) || esc(v)) : isNum(v) ? nf(v, 0, 4) : typeof v === 'object' ? esc(JSON.stringify(v)) : esc(v));
-    return `<div class="cc-tblwrap"><table class="cc-t"><thead><tr>${keys.map(k => `<th scope="col">${esc(GL_KEY[k] || k)}</th>`).join('')}</tr></thead><tbody>${arr.map(x => `<tr>${keys.map(k => `<td>${x && typeof x === 'object' ? fv(x[k]) : (k === keys[0] ? esc(x) : '—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  }
-  const CLI = [
-    ['Khởi tạo CSDL', 'python -m competition_engine init-db'],
-    ['Tạo cuộc thi và bộ quy tắc', 'python -m competition_engine create-competition\npython -m competition_engine rules-draft\npython -m competition_engine rules-approve'],
-    ['Nhập danh sách pick (xem trước rồi xác nhận)', 'python -m competition_engine import-preview <file>\npython -m competition_engine import-commit <import_id>'],
-    ['Đồng bộ giá thị trường', 'python -m competition_engine sync --provider csv   # hoặc --provider vnd'],
-    ['Tính kết quả', 'python -m competition_engine calculate [--as-of YYYY-MM-DD]'],
-    ['Khóa kết quả official và sửa sai có lý do', 'python -m competition_engine finalize\npython -m competition_engine correct'],
-    ['Xuất báo cáo', 'python -m competition_engine export --format csv|xlsx|zip'],
-    ['Xuất bản dữ liệu cho trang này', 'python -m competition_engine publish --out data/competition'],
-    ['Chạy thử toàn bộ bằng dữ liệu mẫu (DEMO)', 'python -m competition_engine demo']
-  ];
-  function renderAdmin() {
-    const el = document.getElementById('cc-p-admin'), r = V.run, ru = V.rules, dq = V.data_quality, cv = dq.coverage || {}, s = V.summary;
-    const kv = (l, v) => `<div class="cc-fact"><span>${esc(l)}</span><b>${v}</b></div>`;
-    const code = (v, n) => (v ? `<code title="${esc(v)}">${esc(trunc(v, n || 16))}</code>` : na('Chưa có'));
-    const sevRank = {error: 0, warning: 1, info: 2};
-    const issues = (dq.issues || []).slice().sort((a, b) => (sevRank[a.severity] ?? 9) - (sevRank[b.severity] ?? 9));
-    const issueHtml = issues.length ? `<div class="cc-tblwrap" tabindex="0" role="region" aria-label="Danh sách vấn đề dữ liệu"><table class="cc-t"><caption class="cc-sr">Vấn đề dữ liệu</caption><thead><tr><th scope="col">Mức</th><th scope="col">Mã</th><th scope="col">Đối tượng</th><th scope="col">Mô tả</th></tr></thead><tbody>${issues.map(i => `<tr><td>${chip((SEV[i.severity] || [i.severity])[0], (SEV[i.severity] || [0, 'mute'])[1])}</td><td><code>${esc(i.code)}</code></td><td>${esc(i.entity || '—')}</td><td>${esc(i.message)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="cc-empty">Không có vấn đề dữ liệu nào được ghi nhận.</p>';
-    const srcHtml = (dq.sources || []).length ? `<div class="cc-tblwrap"><table class="cc-t"><caption class="cc-sr">Nguồn dữ liệu</caption><thead><tr><th scope="col">Nguồn</th><th scope="col">Phương pháp</th><th scope="col">Truy xuất</th><th scope="col">Hash nội dung (SHA-256)</th></tr></thead><tbody>${dq.sources.map(x => `<tr><td><b>${esc(x.label || x.id)}</b><br><small>${esc(x.id || '')}</small></td><td>${esc(x.methodology || '—')}</td><td>${esc(fmtDT(x.retrieved_at) || '—')}</td><td>${code(x.content_hash, 20)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="cc-empty">Chưa có thông tin nguồn.</p>';
-    const snapHtml = V.snapshots.length ? `<div class="cc-tblwrap"><table class="cc-t"><caption class="cc-sr">Snapshot</caption><thead><tr><th scope="col">ID</th><th scope="col">Tạo lúc</th><th scope="col">Trạng thái</th><th scope="col">Manifest hash</th><th scope="col">Thay thế</th><th scope="col">Lý do</th></tr></thead><tbody>${V.snapshots.map(x => `<tr><td>${esc(x.id)}</td><td>${esc(fmtDT(x.generated_at) || '—')}</td><td>${statusChip(x.status)}</td><td>${code(x.manifest_hash, 16)}</td><td>${esc(x.supersedes_id || '—')}</td><td>${esc(x.reason || '—')}</td></tr>`).join('')}</tbody></table></div>` : '<p class="cc-empty">Chưa có snapshot nào được lưu. Snapshot official chỉ có sau lệnh finalize.</p>';
-    el.innerHTML = `
-      <div class="cc-banner cc-banner-REVIEW" role="note"><b class="cc-banner-k">CHỈ ĐỌC</b><span>Trang tĩnh, không có nút ghi. Mọi thao tác (nhập pick, đồng bộ, tính, khóa kết quả) chạy bằng dòng lệnh ở cuối trang; sau đó xuất bản lại dữ liệu để trang này cập nhật.</span></div>
-      <div class="cc-grid">
-        <article class="card cc-card"><div class="cc-card-head"><h3 class="cc-h3">Lần chạy và bộ quy tắc</h3></div><div class="cc-facts-grid">
-          ${kv('Run ID', code(r.run_id, 24))}${kv('As-of yêu cầu', esc(fmtDate(r.requested_as_of) || '—'))}${kv('As-of hiệu lực', esc(fmtDate(r.effective_as_of) || '—'))}
-          ${kv('Phiên giá', esc(fmtDate(r.price_session) || '—'))}${kv('Phiên kết thúc', esc(fmtDate(r.end_session) || '—'))}${kv('Revision dữ liệu', code(r.data_revision, 24))}
-          ${kv('Phiên bản engine', esc(r.engine_version || '—'))}${kv('Tạo lúc', esc(fmtDT(r.generated_at) || '—'))}${kv('Official', r.is_official === true ? chip('Đã khóa', 'ok') : chip('Chưa khóa', 'warn'))}
-          ${kv('Snapshot', r.snapshot_id ? esc(r.snapshot_id) : na('Chưa có snapshot official'))}${kv('Manifest hash', code(r.manifest_hash, 20))}${kv('Bộ quy tắc', `${esc(ru.version || '—')} · ${esc(ru.status || '—')}`)}
-          ${kv('Hash quy tắc', code(ru.hash, 20))}${kv('Tổng hợp thành viên', esc(AGG_LABEL[ru.member_aggregation] || ru.member_aggregation || '—'))}${kv('Cổ tức tiền mặt', esc(DIV_LABEL[ru.cash_dividend_policy] || ru.cash_dividend_policy || '—'))}
-          ${kv('Giá cũ tối đa', isNum(ru.max_stale_sessions) ? esc(ru.max_stale_sessions) + ' phiên' : na())}
-        </div></article>
-        <article class="card cc-card"><div class="cc-card-head"><h3 class="cc-h3">Độ phủ dữ liệu giá</h3></div><div class="cc-facts-grid">
-          ${kv('Cần có', isNum(cv.requested) ? esc(fmtInt(cv.requested)) + ' chuỗi' : na())}${kv('Có dữ liệu', isNum(cv.available) ? esc(fmtInt(cv.available)) + ' chuỗi' : na())}
-          ${kv('Độ phủ', isNum(s.coverage) ? esc(fmtPct(s.coverage, 1, false)) : na('Chưa tính được'))}${kv('Đồng bộ gần nhất', esc(fmtDT(dq.last_sync) || '—'))}</div>
-          <h4 class="cc-h4">Chuỗi còn thiếu</h4>${genericList(cv.missing, 'Không thiếu chuỗi nào.')}
-          <h4 class="cc-h4">Giá cũ (stale)</h4>${genericList(dq.stale, 'Không có mã nào dùng giá cũ.')}</article>
-      </div>
-      <article class="card cc-card"><div class="cc-card-head"><h3 class="cc-h3">Vấn đề dữ liệu (${issues.length})</h3></div>${issueHtml}</article>
-      <article class="card cc-card"><div class="cc-card-head"><h3 class="cc-h3">Nguồn dữ liệu và hash</h3></div>${srcHtml}</article>
-      <article class="card cc-card"><div class="cc-card-head"><h3 class="cc-h3">Snapshot</h3></div>${snapHtml}</article>
-      <article class="card cc-card"><div class="cc-card-head"><h3 class="cc-h3">Hướng dẫn lệnh (CLI)</h3></div>
-        <p class="cc-sub">Chạy từ thư mục gốc repo. Thứ tự thường dùng; chi tiết xem competition_engine/docs.</p>
-        <ol class="cc-cli">${CLI.map(([t, c]) => `<li><b>${esc(t)}</b><pre><code>${esc(c)}</code></pre><button type="button" class="cc-btn cc-btn-ghost" data-act="copy" data-v="${esc(c)}">Sao chép</button></li>`).join('')}</ol></article>`;
-  }
-
   // ---------- điều hướng & sự kiện ----------
-  function toDetail() {
-    const t = document.getElementById('cc-dsec'); if (!t) return;
-    t.scrollIntoView({behavior: reduced() ? 'auto' : 'smooth', block: 'start'}); try { t.focus({preventScroll: true}); } catch (e) { /* bỏ qua */ }
+  // mở bảng xếp hạng đúng dòng pick / lọc theo thành viên
+  function openPick(id) {
+    if (!byPick.has(id)) return;
+    if (S.tab === 'leaderboard' && S.lbMode === 'picks') return toggleExp(id);
+    S.lbMode = 'picks'; S.f = {q: '', status: '', member: '', exchange: ''}; S.exp.add(id); showTab('leaderboard');
+    const b = root.querySelector(`[data-act="exp"][data-id="${CSS.escape(id)}"]`);
+    if (b) { b.scrollIntoView({behavior: reduced() ? 'auto' : 'smooth', block: 'center'}); b.focus({preventScroll: true}); }
   }
-  function openPick(id) { const p = byPick.get(id); if (!p) return; S.dp = id; S.dm = p.member_id; S.dopen.add(p.member_id); showTab('details'); toDetail(); }
-  function openMember(id) { if (!byMember.has(id) && !V.picks.some(p => p.member_id === id)) return; S.dm = id; S.dp = ''; S.dopen.add(id); showTab('details'); toDetail(); }
+  function openMember(id) {
+    if (!byMember.has(id)) return;
+    S.lbMode = 'picks'; S.f = {q: '', status: '', member: id, exchange: ''}; showTab('leaderboard');
+    const m = document.getElementById('cc-fm'); if (m) m.focus();
+  }
   function toggleExp(id) {
     if (S.exp.has(id)) S.exp.delete(id); else S.exp.add(id);
-    if (S.tab === 'details') renderMemberList(); else renderLbTable();
+    renderLbTable();
     const b = root.querySelector(`[data-act="exp"][data-id="${CSS.escape(id)}"]`); if (b) b.focus();
   }
 
@@ -1054,12 +814,10 @@
       if (act === 'resetsort') { S.sort[S.lbMode] = {k: 'rank', d: 1}; return renderLbTable(); }
       if (act === 'clearf') { S.f = {q: '', status: '', member: '', exchange: ''}; return renderLeaderboard(); }
       if (act === 'csv') return exportCsv();
-      if (act === 'scy') { S.scY = v; return renderOverview(); }
       if (act === 'anmode') { S.an.mode = v; return renderAnalytics(); }
       if (act === 'rankmode') { S.an.rank = v; return renderAnCharts(); }
       if (act === 'seltop') { S.an.sel = defaultSel(); S.an.color = {}; S.an.sel.forEach(id => colorOf(id)); renderPickList(); return renderAnCharts(); }
       if (act === 'selnone') { S.an.sel = []; S.an.color = {}; renderPickList(); return renderAnCharts(); }
-      if (act === 'copy') { try { navigator.clipboard.writeText(v); b.textContent = 'Đã sao chép'; setTimeout(() => { b.textContent = 'Sao chép'; }, 1500); } catch (err) { b.textContent = 'Không sao chép được'; } return; }
     }
     const tr = e.target.closest('tr[data-row-pick],tr[data-row-member]');
     if (tr && !e.target.closest('button,a,input,select')) {
@@ -1069,7 +827,6 @@
   root.addEventListener('input', e => {
     if (e.target.id === 'cc-q') { S.f.q = e.target.value; renderLbTable(); }
     else if (e.target.id === 'cc-aq') { S.an.q = e.target.value; renderPickList(); }
-    else if (e.target.id === 'cc-dq') { S.dq = e.target.value; renderMemberList(); }
   });
   root.addEventListener('change', e => {
     const t = e.target;
@@ -1079,9 +836,6 @@
     else if (t.id === 'cc-am') { S.an.member = t.value; renderPickList(); }
     else if (t.id === 'cc-af') { S.an.from = t.value; renderPickList(); }
     else if (t.id === 'cc-at') { S.an.to = t.value; renderPickList(); }
-    else if (t.id === 'cc-dsort') { S.dsort = t.value; renderMemberList(); }
-    else if (t.id === 'cc-dwarn') { S.dwarn = t.checked; renderMemberList(); }
-    else if (t.id === 'cc-dp') { S.dp = t.value; renderPickDetail(); setHash(); }
     else if (t.dataset && t.dataset.act === 'selpick') {
       const id = t.value, sel = S.an.sel;
       if (t.checked) { if (sel.length < MAX_SEL) { sel.push(id); colorOf(id); } }
@@ -1089,7 +843,6 @@
       renderPickList(); renderAnCharts();
     }
   });
-  root.addEventListener('toggle', e => { const d = e.target; if (d && d.classList && d.classList.contains('cc-mg')) { if (d.open) S.dopen.add(d.dataset.mid); else S.dopen.delete(d.dataset.mid); } }, true);
   root.addEventListener('keydown', e => {
     const tb = e.target.closest && e.target.closest('[role="tab"]');
     if (!tb) return;
