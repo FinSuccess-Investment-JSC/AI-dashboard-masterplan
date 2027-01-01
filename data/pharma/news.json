@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18",
+ "updated_at": "2027-01-01",
  "articles": [
   {
    "id": "a1",
@@ -259,6 +259,13 @@
    "title": "Giá thuốc phải công khai, người dân có thể tra cứu và so sánh",
    "url": "https://viettimes.vn/gia-thuoc-phai-cong-khai-nguoi-dan-co-the-tra-cuu-va-so-sanh-post209492.html",
    "published_at": "2026-12-11"
+  },
+  {
+   "id": "a38",
+   "source_name": "Báo Đầu tư",
+   "title": "Đấu thầu, đàm phán giá thuốc giúp tiết kiệm gần 4.000 tỷ đồng trong năm 2026",
+   "url": "https://baodautu.vn/dau-thau-dam-phan-gia-thuoc-giup-tiet-kiem-gan-4000-ty-dong-trong-nam-2026-d757394.html",
+   "published_at": "2026-12-09"
   }
  ],
  "events": [
@@ -1269,6 +1276,32 @@
     "a37"
    ],
    "impact": "Biến số liên quan: chi phí tuân thủ kê khai giá và khả năng tăng giá bán buôn của nhà sản xuất, nhập khẩu (DHG, IMP, DBD, TRA)."
+  },
+  {
+   "id": "ev38",
+   "title": "Đấu thầu thuốc 2026: 268 thuốc trúng thầu, 65 thuốc + 1 vắc-xin đàm phán giá; tiết kiệm dự kiến gần 4.000 tỷ đồng",
+   "summary": "Báo Đầu tư (09/12/2026): đến hết tháng 11/2026, đấu thầu tập trung thành công 268 thuốc, đàm phán giá thành công 65 thuốc và 1 vắc-xin. Tổng giá trị trúng thầu cả năm 2026 dự kiến thấp hơn giá kế hoạch gần 4.000 tỷ đồng (ước tính, chưa phải kết quả chính thức).",
+   "new_information": "Số thuốc đã đấu thầu/đàm phán đến hết tháng 11/2026 và mức tiết kiệm dự kiến cả năm.",
+   "key_figures": [
+    "268 thuốc trúng thầu",
+    "65 thuốc + 1 vắc-xin đàm phán",
+    "Tiết kiệm dự kiến ~4.000 tỷ đồng"
+   ],
+   "companies": [],
+   "segments": [
+    "Dược phẩm",
+    "Đấu thầu"
+   ],
+   "category": "policy",
+   "topic_ids": [
+    "tender-gmp"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-09",
+   "article_ids": [
+    "a38"
+   ],
+   "impact": "Biến số liên quan: giá trúng thầu thấp hơn kế hoạch gây áp lực biên lợi nhuận nhóm thuốc đấu thầu (chưa có số theo nhóm thuốc)."
   }
  ],
  "topics": [

@@ -1239,9 +1239,9 @@
    "quiet": 0
   },
   "pharma.hot-news": {
-   "lastAttempt": "2026-12-18T11:42:00+07:00",
-   "lastSuccess": "2026-12-18T11:42:00+07:00",
-   "lastNote": "Thêm 3 bài/2 sự kiện: BHYT 11T/2026 ≈187 triệu lượt (+5,27%), chi phí KCB ≈166.814 tỷ (Báo cáo KT-XH T11 Bộ Tài chính qua thitruongtaichinhtiente.vn 04/12/2026); Bộ Y tế: thông tư phương pháp xác định giá bán buôn thuốc trình trước 10/01/2027, giá bán buôn dự kiến công bố trước khi bán lô đầu (VietTimes 09/12 và 11/12/2026). Cập nhật chủ đề bhyt, pharma-law; build_pharma_news.py sạch (37 bài/37 sự",
+   "lastAttempt": "2027-01-01T13:02:44+07:00",
+   "lastSuccess": "2027-01-01T13:02:44+07:00",
+   "lastNote": "Thêm ev38: đấu thầu 268 thuốc, đàm phán 65 thuốc đến hết T11/2026 (Báo Đầu tư 09/12); không thấy tin lớn khác",
    "quiet": 0
   },
   "retail.ict-chain": {
@@ -6807,17 +6807,6 @@
    "signals": []
   },
   {
-   "id": "pharma.hot-news",
-   "tier": "C",
-   "title": "Dược & y tế · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30",
-    "lịch 28/12 08:30"
-   ],
-   "signals": []
-  },
-  {
    "id": "agri.hot-news",
    "tier": "C",
    "title": "Nông nghiệp · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
@@ -8646,7 +8635,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2027-01-01T13:02:21+07:00",
+ "updatedAt": "2027-01-01T13:02:44+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
