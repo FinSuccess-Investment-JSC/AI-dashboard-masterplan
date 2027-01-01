@@ -31,16 +31,18 @@
   },
   "comparison.financials": {},
   "bank.wi.daily": {
-   "lastAttempt": "2026-12-23T14:02:39+07:00",
-   "lastSuccess": "2026-12-23T14:02:39+07:00",
-   "lastNote": "LS huy động, liên NH, OMO, tỷ giá, TPCP, định giá, tin tức đến 22-23/12/2026",
+   "lastAttempt": "2027-01-01T09:13:26+07:00",
+   "lastSuccess": "2027-01-01T09:13:26+07:00",
+   "lastNote": "Bank daily: lãi suất, tỷ giá, TPCP, P/E-P/B, tin 24-31/12/2026",
    "quiet": 0
   },
   "bank.wi.monthly": {
-   "lastAttempt": "2026-12-23T14:02:39+07:00",
+   "lastAttempt": "2027-01-01T09:13:26+07:00",
    "lastSuccess": "2026-12-23T14:02:39+07:00",
    "lastNote": "tín dụng T10/2026 +16,25% yoy; vĩ mô T11/2026; dự báo MBS 17/12",
-   "quiet": 0
+   "quiet": 0,
+   "lastError": "Hết credit Wi tuần (làm mới 08/01): thiếu macro_vn_activity, macro_forecast_gdp_fx, cbond issuances/buybacks; đã ghép funding_credit, credit_sectors, forecast_rates",
+   "attempts": 1
   },
   "bank.wi.quarterly": {
    "lastAttempt": "2026-10-06T14:22:41+07:00",
@@ -665,9 +667,9 @@
    "quiet": 0
   },
   "pharma.wi.valuation": {
-   "lastAttempt": "2026-12-18T15:14:19+07:00",
-   "lastSuccess": "2026-12-18T15:14:19+07:00",
-   "lastNote": "Audit 18/12 line 24 [partial]: Map 222 → 514; khối mới sector_ratio_v3 (pe, pb, market_cap_bn) đến phiên 2026-12-18; lịch sử v2 (đến 2026-10-09) trích từ git bf511f4fa vào _archive. | Trang chưa đọc sector_ratio_v3 (chờ analyst quyết cách hiển thị).",
+   "lastAttempt": "2027-01-01T09:11:14+07:00",
+   "lastSuccess": "2027-01-01T09:11:14+07:00",
+   "lastNote": "P/E ngành dược 12,38x, P/B 1,63x (31/12/2026); macro tháng 11/2026; Wi sửa vài số IIP/NK",
    "quiet": 0
   },
   "pharma.market": {
@@ -1117,15 +1119,15 @@
    "quiet": 1
   },
   "chloralkali.wi.p4": {
-   "lastAttempt": "2026-12-18T09:21:58+07:00",
-   "lastSuccess": "2026-12-18T09:21:58+07:00",
-   "lastNote": "Phốt pho vàng đến 17/12/2026: 28.193 CNY/tấn",
+   "lastAttempt": "2027-01-01T09:11:25+07:00",
+   "lastSuccess": "2027-01-01T09:11:25+07:00",
+   "lastNote": "P4 28.159 CNY/t (31/12/2026)",
    "quiet": 0
   },
   "chloralkali.wi.naoh": {
-   "lastAttempt": "2026-12-18T09:21:58+07:00",
-   "lastSuccess": "2026-12-18T09:21:58+07:00",
-   "lastNote": "Xút NaOH đến 17/12/2026: 600 CNY/tấn",
+   "lastAttempt": "2027-01-01T09:11:25+07:00",
+   "lastSuccess": "2027-01-01T09:11:25+07:00",
+   "lastNote": "NaOH 584 CNY/t (31/12/2026)",
    "quiet": 0
   },
   "oil.hot-news": {
@@ -6805,42 +6807,6 @@
    "signals": []
   },
   {
-   "id": "pharma.wi.valuation",
-   "tier": "B",
-   "title": "Wi: P/E, P/B ngành dược theo phiên",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 22/12 07:00",
-    "lịch 23/12 07:00",
-    "lịch 25/12 07:00",
-    "lịch 31/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "chloralkali.wi.p4",
-   "tier": "B",
-   "title": "Wi: giá phốt pho vàng (P4) giao ngay Trung Quốc (Sunsirs, chỉ tiêu 73965)",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 28/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "chloralkali.wi.naoh",
-   "tier": "B",
-   "title": "Wi: giá xút (NaOH) giao ngay Trung Quốc (Sunsirs, chỉ tiêu 73964)",
-   "since": "2026-12-21T07:44:10+07:00",
-   "reasons": [
-    "lịch 21/12 07:00",
-    "lịch 28/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "fertilizer.hot-news",
    "tier": "C",
    "title": "Phân bón · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
@@ -6945,17 +6911,6 @@
      "what": "Indonesia vận hành cơ chế giám sát xuất khẩu tập trung đối với 3 nhóm hàng từ 1/1/2027 — /tin-tuc/indonesia-van-hanh-co-che-giam-sat-xuat-khau-tap-trung-doi-voi-3-nhom-hang-tu-1-1-2027.html"
     }
    ]
-  },
-  {
-   "id": "bank.wi.daily",
-   "tier": "B",
-   "title": "Wi: lãi suất huy động, liên ngân hàng, OMO, tỷ giá, TPCP, định giá, tin tức",
-   "since": "2026-12-26T07:42:50+07:00",
-   "reasons": [
-    "lịch 25/12 07:00",
-    "lịch 31/12 07:00"
-   ],
-   "signals": []
   },
   {
    "id": "oil.ai.channels",
@@ -8713,7 +8668,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-31T16:07:34+07:00",
+ "updatedAt": "2027-01-01T09:13:26+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
@@ -8967,6 +8922,21 @@
     "items": 32,
     "firstReview": 0,
     "oldestDays": 11,
+    "stuck": 0
+   }
+  },
+  {
+   "at": "2027-01-01T09:13:26+07:00",
+   "B": {
+    "items": 25,
+    "firstReview": 0,
+    "oldestDays": 6,
+    "stuck": 0
+   },
+   "C,D": {
+    "items": 46,
+    "firstReview": 0,
+    "oldestDays": 12,
     "stuck": 0
    }
   }

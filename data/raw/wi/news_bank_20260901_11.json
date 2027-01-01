@@ -4,11 +4,11 @@
    "tool": "wi_data_news",
    "action": "exchange_news",
    "symbol": "VCB,CTG,BID,TCB,VPB,MBB,ACB,HDB,TPB,VIB,SHB,STB,LPB,MSB,OCB,EIB",
-   "from_time": "2026-12-11",
-   "to_time": "2026-12-23",
+   "from_time": "2026-12-24",
+   "to_time": "2027-01-01",
    "limit": 25,
    "meta": {
-    "total_count": 70,
+    "total_count": 77,
     "returned": 25
    }
   },
@@ -18,240 +18,240 @@
    "category_type": "Vĩ mô Việt Nam",
    "limit": 11,
    "meta": {
-    "total_count": 279,
-    "returned": 11
+    "total_count": 278,
+    "returned": 10
    }
   }
  ],
- "fetched_at": "2026-12-23T09:50:00+07:00",
+ "fetched_at": "2027-01-01T09:25:00+07:00",
  "note": "exchange_news = CBTT chính thức HOSE (publish_time là ngày công bố; ngày sự kiện nằm trong tiêu đề/PDF). ai_news = tin tự động của Wi từ dữ liệu Wi (tỷ giá/ON/OMO hằng ngày), không phải nguồn độc lập với các chuỗi đã lấy. Từ 11/2026 Wi không cấp link PDF CBTT nên cột url để trống.",
  "exchange_news": [
   [
-   "2026-12-23T10:10",
-   "HDB",
-   "Nghị quyết HĐQT",
-   "Nghị quyết HĐQT về việc nội dung thay đổi liên quan đến khoản trái phiếu chuyển đổi đã phát hành",
+   "2026-12-31T19:11",
+   "MSB",
+   "Ngày đăng ký cuối cùng",
+   "Thông báo ngày ĐKCC lấy ý kiến cổ đông bằng văn bản",
    ""
   ],
   [
-   "2026-12-23T10:09",
+   "2026-12-31T18:15",
    "BID",
-   "Ngày đăng ký cuối cùng",
-   "CBTT ngày ĐKCC thực hiện quyền thanh toán lãi trái phiếu",
-   ""
-  ],
-  [
-   "2026-12-23T09:29",
-   "LPB",
-   "Thông báo khác",
-   "Thông báo công văn của NHNN về chấp thuận cho LPB thay đổi địa điểm Phòng GD Tủa Chùa",
-   ""
-  ],
-  [
-   "2026-12-22T18:25",
-   "VCB",
-   "Nghị quyết HĐQT",
-   "Nghị quyết HĐQT về việc thông qua phương án phân phối lợi nhuận năm 2024, 2025",
-   ""
-  ],
-  [
-   "2026-12-22T18:23",
-   "SHB",
-   "Công văn",
-   "Nhận được công văn của VSDC về việc điều chỉnh thông tin số lượng CK đăng ký",
-   ""
-  ],
-  [
-   "2026-12-22T18:12",
-   "VIB",
-   "Thông báo khác",
-   "Thông báo ký hợp đồng kiểm toán BCTC 2027",
-   ""
-  ],
-  [
-   "2026-12-22T17:56",
-   "LPB",
-   "Nghị quyết HĐQT",
-   "Nghị quyết HĐQT về việc lấy ý kiến cổ đông bằng văn bản",
-   ""
-  ],
-  [
-   "2026-12-22T17:47",
-   "OCB",
-   "Nghị quyết HĐQT",
-   "Nghị quyết HĐQT về việc thông qua các hợp đồng giao dịch với người có liên quan và người nội bộ",
-   ""
-  ],
-  [
-   "2026-12-22T15:00",
-   "VPB",
-   "Nghị quyết HĐQT",
-   "Nghị quyết HĐQT số 355 ngày 21/12/2026",
-   ""
-  ],
-  [
-   "2026-12-22T14:55",
-   "MSB",
-   "Tin giao dịch",
-   "Thông báo giao dịch quyền mua CP của người có liên quan đến người nội bộ Lê Thị Thanh Huyền, Phạm Thị Hà Thủy",
-   ""
-  ],
-  [
-   "2026-12-22T14:53",
-   "MSB",
-   "Tin giao dịch",
-   "Thông báo giao dịch quyền mua CP của người có liên quan đến người nội bộ Phạm Lê Việt Anh, Đỗ Ngọc Cương, Phạm Kim Chung",
-   ""
-  ],
-  [
-   "2026-12-21T18:25",
-   "SHB",
-   "Niêm yết, lưu hành",
-   "Quyết định về việc thay đổi đăng ký niêm yết",
-   ""
-  ],
-  [
-   "2026-12-21T18:23",
-   "TCB",
-   "Nghị quyết HĐQT",
-   "Quyết định của HĐQT về việc thay đổi địa điểm PGD Hiệp Phú, An Đông, Hiệp Bình Phước",
-   ""
-  ],
-  [
-   "2026-12-21T16:45",
-   "MSB",
-   "Tin giao dịch",
-   "Thông báo thực hiện quyền mua cổ phiếu của người nội bộ Chu Thị Đàm, Lê Thanh Hà",
-   ""
-  ],
-  [
-   "2026-12-21T16:31",
-   "SHB",
-   "Ngày đăng ký cuối cùng",
-   "Nghị quyết HĐQT về phê duyệt ngày đăng ký cuối cùng thực hiện quyền nhận cổ tức năm 2025 bằng tiền",
-   ""
-  ],
-  [
-   "2026-12-21T16:28",
-   "CTG",
-   "Nghị quyết HĐQT",
-   "HĐQT thông qua nội dung Văn bản sửa đổi bổ sung thỏa thuận với MUFG",
-   ""
-  ],
-  [
-   "2026-12-21T16:23",
-   "VCB",
-   "Tin giao dịch",
-   "Thông báo giao dịch cổ phiếu của Người nội bộ Lê Quang Vinh",
-   ""
-  ],
-  [
-   "2026-12-21T15:33",
-   "OCB",
-   "Thông báo khác",
-   "Thông báo nhận được công văn của NHNN Chi nhánh Khu vực 13 về việc chấp thuận thay đổi địa điểm đặt trụ sở Chi nhánh Long An",
-   ""
-  ],
-  [
-   "2026-12-21T14:39",
-   "VIB",
-   "Nghị quyết HĐQT",
-   "Nghị quyết HĐQT số 067.26.BOD.1 ngày 18/12/2026",
-   ""
-  ],
-  [
-   "2026-12-21T14:06",
-   "MSB",
-   "Tin giao dịch",
-   "Thông báo giao dịch cổ phiếu của người có liên quan đến người nội bộ Lê Cẩm Thúy",
-   ""
-  ],
-  [
-   "2026-12-21T14:04",
-   "MSB",
-   "Tin giao dịch",
-   "Thông báo giao dịch cổ phiếu của người nội bộ Nguyễn Hà Thanh, Hoàng Việt Phương",
-   ""
-  ],
-  [
-   "2026-12-21T13:25",
-   "MSB",
-   "Tin giao dịch",
-   "Thông báo thực hiện giao dịch quyền mua cổ phiếu của người nội bộ Phạm Thị Thành, Nguyễn Hương Loan, Nguyễn Hoàng An",
-   ""
-  ],
-  [
-   "2026-12-21T11:08",
-   "MSB",
-   "Tin giao dịch",
-   "Thông báo thực hiện giao dịch quyền mua cổ phiếu của người nội bộ Lê Thị Liên",
-   ""
-  ],
-  [
-   "2026-12-18T17:44",
-   "TCB",
    "Niêm yết, lưu hành",
    "Thông báo về việc giao dịch chứng khoán thay đổi đăng ký niêm yết",
    ""
   ],
   [
-   "2026-12-18T17:31",
-   "SHB",
+   "2026-12-31T18:14",
+   "VCB",
+   "Thông báo khác",
+   "Thông báo ký hợp đồng kiểm toán BCTC 2027",
+   ""
+  ],
+  [
+   "2026-12-31T18:14",
+   "TPB",
    "Niêm yết, lưu hành",
-   "Hiệu chỉnh một số nội dung Báo cáo kết quả đợt chào bán thêm cổ phiếu ra công chúng",
+   "Báo cáo kết quả đợt chào bán cổ phiếu ra công chúng đợt 1",
+   ""
+  ],
+  [
+   "2026-12-31T17:40",
+   "MBB",
+   "Khác",
+   "Giấy phép thành lập và hoạt động về việc thay đổi Vốn điều lệ",
+   ""
+  ],
+  [
+   "2026-12-31T17:19",
+   "ACB",
+   "Nghị quyết HĐQT",
+   "Các Nghị quyết HĐQT về việc cho ACBI thuê một phần trụ sở và thỏa thuận với ACBI",
+   ""
+  ],
+  [
+   "2026-12-31T17:00",
+   "SHB",
+   "Trái phiếu",
+   "Thông báo chào bán trái phiếu ra công chúng đợt 2",
+   ""
+  ],
+  [
+   "2026-12-31T16:57",
+   "LPB",
+   "Thông báo khác",
+   "Thông báo công văn của NHNN về chấp thuận cho LPB thay đổi địa điểm Phòng GD Quảng Uyên",
+   ""
+  ],
+  [
+   "2026-12-31T16:07",
+   "VCB",
+   "Niêm yết, lưu hành",
+   "Thông báo nhận được Công văn của UBCKNN về tài liệu báo cáo kết quả chào bán cổ phiếu riêng lẻ",
+   ""
+  ],
+  [
+   "2026-12-31T16:06",
+   "MSB",
+   "Tin giao dịch",
+   "Báo cáo kết quả giao dịch quyền mua cổ phiếu của Người nội bộ Nguyễn Hà Thanh",
+   ""
+  ],
+  [
+   "2026-12-31T16:04",
+   "MSB",
+   "Tin giao dịch",
+   "Thông báo thực hiện giao dịch quyền mua cổ phiếu của Người nội bộ Trần Anh Tuấn, Nguyễn Hà Thanh",
+   ""
+  ],
+  [
+   "2026-12-31T16:02",
+   "MSB",
+   "Tin giao dịch",
+   "Thông báo thực hiện giao dịch quyền mua cổ phiếu của tổ chức có liên quan đến Người nội bộ Công đoàn Ngân hàng Thương mại Cổ phần Hàng Hải Việt Nam",
+   ""
+  ],
+  [
+   "2026-12-31T15:54",
+   "VPB",
+   "Nghị quyết HĐQT",
+   "Nghị quyết HĐQT thông qua việc cấp tín dụng cho CTCP Ván Công nghệ cao Bison",
+   ""
+  ],
+  [
+   "2026-12-30T18:17",
+   "LPB",
+   "Nghị quyết HĐQT",
+   "Nghị quyết HĐQT thay đổi địa điểm trụ sở PGD Ninh Hòa",
+   ""
+  ],
+  [
+   "2026-12-30T18:17",
+   "ACB",
+   "Tin giao dịch",
+   "Thông báo giao dịch cổ phiếu của người nội bộ Đàm Văn Tuấn",
+   ""
+  ],
+  [
+   "2026-12-30T18:16",
+   "TCB",
+   "Thông báo khác",
+   "Thông báo Giấy phép thành lập và hoạt động của Ngân hàng TM TNHH MTV Kỹ thương Quốc tế",
+   ""
+  ],
+  [
+   "2026-12-30T18:13",
+   "SHB",
+   "Trái phiếu",
+   "Thông báo công văn của UBCKNN về tài liệu báo cáo triển khai thực hiện chào bán trái phiếu ra công chúng đợt 2 của SHB",
+   ""
+  ],
+  [
+   "2026-12-30T17:35",
+   "BID",
+   "Khác",
+   "Quyết định của NHNN về sửa đổi nội dung vốn điều lệ ghi tại Giấy phép thành lập và hoạt động của BIDV",
+   ""
+  ],
+  [
+   "2026-12-30T17:01",
+   "BID",
+   "Tin giao dịch",
+   "Thông báo giao dịch với bên có liên quan BIC",
+   ""
+  ],
+  [
+   "2026-12-30T16:51",
+   "VPB",
+   "Nghị quyết HĐQT",
+   "Nghị quyết HĐQT về thay đổi địa điểm Chi nhánh Đà Lạt - Hải Dương",
+   ""
+  ],
+  [
+   "2026-12-30T16:50",
+   "VPB",
+   "Nghị quyết HĐQT",
+   "Nghị quyết HĐQT về hợp đồng, giao dịch cho vay hợp vốn giữa VPBank và GPBank",
+   ""
+  ],
+  [
+   "2026-12-30T15:34",
+   "CTG",
+   "Nghị quyết HĐQT",
+   "Nghị quyết HĐQT về việc phê duyệt sửa đổi, bổ sung và ban hành điều lệ công ty",
+   ""
+  ],
+  [
+   "2026-12-30T15:33",
+   "CTG",
+   "Nghị quyết HĐQT",
+   "Quy chế tổ chức và hoạt động của HĐQT",
+   ""
+  ],
+  [
+   "2026-12-30T15:31",
+   "CTG",
+   "Khác",
+   "Quy chế quản trị nội bộ",
+   ""
+  ],
+  [
+   "2026-12-30T15:30",
+   "VCB",
+   "Niêm yết, lưu hành",
+   "Thông báo thay đổi số lượng cổ phiếu có quyền biểu quyết đang lưu hành",
    ""
   ]
  ],
  "ai_news": [
   [
-   "2026-12-23",
-   "Tỷ giá 23/12/2026: Trung tâm 25,719, giảm 3",
-   "Tỷ giá Trung tâm ngày 23/12/2026 niêm yết ở mức 25,719 đồng, giảm 3 đồng so với phiên trước. Tại các NHTM, tỷ giá Mua/Bán phổ biến quanh mức 25,840/26,250 đồng, biến động lần lượt là -20 đồng và -20 đồng. Trên thị trường tự do, tỷ giá giao dịch ở mức 26,370/26,410 đồng. Chênh lệch tỷ giá giữa NHTM và thị trường tự do duy trì ở mức 0.6%."
+   "2026-12-31",
+   "NHNN bơm ròng 28,132.3 tỷ đồng qua OMO phiên 31/12/2026",
+   "Trên thị trường mở phiên 31/12/2026, ở kênh Reverse Repo, NHNN phát hành 34,545 tỷ đồng kỳ hạn 14 ngày, 28 ngày và 91 ngày, lãi suất 4.5% giữ nguyên và có 6,412.8 tỷ đồng đáo hạn. Kết phiên, NHNN bơm ròng 28,132.3 tỷ đồng qua kênh OMO. Tổng lượng OMO đang lưu hành đạt 270,831.6 tỷ đồng, thiết lập đỉnh mới."
   ],
   [
-   "2026-12-22",
-   "NHNN bơm ròng 7,316.6 tỷ đồng qua OMO phiên 22/12/2026",
-   "Trên thị trường mở phiên 22/12/2026, ở kênh Reverse Repo, NHNN phát hành 12,107.3 tỷ đồng kỳ hạn 14 ngày, 28 ngày và 91 ngày, lãi suất 4.5% giữ nguyên và có 4,790.7 tỷ đồng đáo hạn. Ở kênh Tín phiếu, NHNN không phát hành tín phiếu mới và không có khối lượng đáo hạn. Kết phiên, NHNN bơm ròng 7,316.6 tỷ đồng qua kênh OMO. Tổng lượng OMO đang lưu hành đạt 157,065.5 tỷ đồng, thấp hơn 72,050.3 tỷ so với mức đỉnh 229,115.9 tỷ đồng cách đây 3 tuần."
+   "2026-12-31",
+   "Tỷ giá 31/12/2026: Trung tâm 25,706, tăng 4",
+   "Tỷ giá Trung tâm ngày 31/12/2026 niêm yết ở mức 25,706 đồng, tăng 4 đồng so với phiên trước. Tại các NHTM, tỷ giá Mua/Bán phổ biến quanh mức 25,730/26,140 đồng. Trên thị trường tự do, tỷ giá giao dịch ở mức 26,200/26,250 đồng. Chênh lệch tỷ giá giữa NHTM và thị trường tự do duy trì ở mức 0.4%."
   ],
   [
-   "2026-12-21",
-   "Lãi suất ON 21/12/2026: 3.82%, tăng 218 bps",
-   "Lãi suất liên ngân hàng kỳ hạn qua đêm (ON) phiên ngày 21/12/2026 đạt 3.82%, tăng 218 điểm cơ bản (bps) so với phiên trước. Các kỳ hạn chủ chốt khác (1W, 1M) dao động quanh mức 4.19% - 8.10%. Doanh số giao dịch kỳ hạn ON đạt 828,984 tỷ đồng, chiếm 92% tổng doanh số.Về xu hướng, mặt bằng lãi suất ngắn hạn đang nới lỏng khi mức bình quân 5 ngày gần nhất (3.08%) thấp hơn so với mức nền bình quân 1 tháng trước đó (4.97%)."
+   "2026-12-30",
+   "NHNN bơm ròng 19,270.2 tỷ đồng qua OMO phiên 30/12/2026",
+   "Trên thị trường mở phiên 30/12/2026, NHNN phát hành 20,672.2 tỷ đồng Reverse Repo kỳ hạn 14, 28 và 91 ngày, lãi suất 4.5% giữ nguyên, 1,402 tỷ đồng đáo hạn. Kết phiên, NHNN bơm ròng 19,270.2 tỷ đồng. Tổng lượng OMO lưu hành đạt 242,699.4 tỷ đồng, thiết lập đỉnh mới."
   ],
   [
-   "2026-12-18",
-   "Lãi suất ON 18/12/2026: 1.64%, giảm 52 bps",
-   "Lãi suất liên ngân hàng kỳ hạn qua đêm (ON) phiên ngày 18/12/2026 đạt 1.64%, giảm 52 điểm cơ bản (bps) so với phiên trước. Các kỳ hạn chủ chốt khác (1W, 1M) dao động quanh mức 2.19% - 8.28%. Doanh số giao dịch kỳ hạn ON đạt 827,161 tỷ đồng, chiếm 96% tổng doanh số.Về xu hướng, mặt bằng lãi suất ngắn hạn đang nới lỏng khi mức bình quân 5 ngày gần nhất (3.37%) thấp hơn so với mức nền bình quân 1 tháng trước đó (4.98%)."
+   "2026-12-30",
+   "Tỷ giá 30/12/2026: Trung tâm 25,702, tăng 2",
+   "Tỷ giá Trung tâm ngày 30/12/2026 niêm yết ở mức 25,702 đồng, tăng 2 đồng so với phiên trước. Tại các NHTM, tỷ giá Mua/Bán phổ biến quanh mức 25,800/26,210 đồng. Trên thị trường tự do, tỷ giá giao dịch ở mức 26,180/26,220 đồng."
   ],
   [
-   "2026-12-22",
-   "Tỷ giá 22/12/2026: Trung tâm 25,722, tăng 2",
-   "Tỷ giá Trung tâm ngày 22/12/2026 niêm yết ở mức 25,722 đồng, tăng 2 đồng so với phiên trước. Tại các NHTM, tỷ giá Mua/Bán phổ biến quanh mức 25,870/26,280 đồng, biến động lần lượt là -60 đồng và -60 đồng. Trên thị trường tự do, tỷ giá giao dịch ở mức 26,270/26,310 đồng. Chênh lệch tỷ giá giữa NHTM và thị trường tự do duy trì ở mức 0.1%."
+   "2026-12-29",
+   "Lãi suất ON 29/12/2026: 0.49%, giảm 112 bps",
+   "Lãi suất liên ngân hàng kỳ hạn qua đêm (ON) phiên ngày 29/12/2026 đạt 0.49%, giảm 112 bps so với phiên trước. Các kỳ hạn 1W, 1M quanh mức 9.71% - 11.07%. Doanh số ON đạt 856,237 tỷ đồng, chiếm 91% tổng doanh số."
+  ],
+  [
+   "2026-12-29",
+   "NHNN bơm ròng 28,060.3 tỷ đồng qua OMO phiên 29/12/2026",
+   "Trên thị trường mở phiên 29/12/2026, NHNN phát hành 28,995.1 tỷ đồng Reverse Repo kỳ hạn 7, 14, 28 và 91 ngày, lãi suất 4.5% giữ nguyên, 934.7 tỷ đồng đáo hạn. NHNN bơm ròng 28,060.3 tỷ đồng. Tổng lượng OMO lưu hành đạt 223,429.1 tỷ đồng."
+  ],
+  [
+   "2026-12-29",
+   "Tỷ giá 29/12/2026: Trung tâm 25,700, tăng 4",
+   "Tỷ giá Trung tâm ngày 29/12/2026 niêm yết ở mức 25,700 đồng, tăng 4 đồng so với phiên trước. Tại các NHTM, tỷ giá Mua/Bán phổ biến quanh mức 25,760/26,170 đồng. Trên thị trường tự do, tỷ giá giao dịch ở mức 26,190/26,240 đồng."
+  ],
+  [
+   "2026-12-28",
+   "Lãi suất ON 28/12/2026: 1.61%, giảm 146 bps",
+   "Lãi suất liên ngân hàng kỳ hạn qua đêm (ON) phiên ngày 28/12/2026 đạt 1.61%, giảm 146 bps so với phiên trước. Các kỳ hạn 1W, 1M quanh mức 8.45% - 9.48%. Doanh số ON đạt 778,148 tỷ đồng, chiếm 90% tổng doanh số."
+  ],
+  [
+   "2026-12-25",
+   "Lãi suất ON 25/12/2026: 3.07%, giảm 120 bps",
+   "Lãi suất liên ngân hàng kỳ hạn qua đêm (ON) phiên ngày 25/12/2026 đạt 3.07%, giảm 120 bps so với phiên trước. Các kỳ hạn 1W, 1M quanh mức 5.42% - 8.46%. Doanh số ON đạt 886,475 tỷ đồng, chiếm 89% tổng doanh số."
   ],
   [
    "2026-10-01",
-   "Tín dụng toàn nền kinh tế tháng 10/2026 tăng 16.25% so với cùng kỳ, đạt 12.58% so với đầu năm",
-   "Tăng trưởng tín dụng toàn nền kinh tế tính đến tháng 10/2026 đạt 12.58% so với đầu năm và tăng 16.25% so với cùng kỳ. Về xu hướng, tốc độ giải ngân vốn chững lại khi mức tăng này thấp hơn tháng trước (16.81%) và kém mức bình quân 3 tháng gần nhất (16.81%)."
-  ],
-  [
-   "2026-12-21",
-   "NHNN hút ròng 2,103.9 tỷ đồng qua OMO phiên 21/12/2026",
-   "Trên thị trường mở phiên 21/12/2026, ở kênh Reverse Repo, NHNN phát hành 1,897.1 tỷ đồng kỳ hạn 28 ngày và 91 ngày, lãi suất 4.5% giữ nguyên và có 4,001 tỷ đồng đáo hạn. Ở kênh Tín phiếu, NHNN không phát hành tín phiếu mới và không có khối lượng đáo hạn. Kết phiên, NHNN hút ròng 2,103.9 tỷ đồng qua kênh OMO. Tổng lượng OMO đang lưu hành đạt 149,749 tỷ đồng, thấp hơn 79,366.9 tỷ so với mức đỉnh 229,115.9 tỷ đồng cách đây 2 tuần."
-  ],
-  [
-   "2026-12-21",
-   "Tỷ giá 21/12/2026: Trung tâm 25,720, đi ngang",
-   "Tỷ giá Trung tâm ngày 21/12/2026 niêm yết ở mức 25,720 đồng, đi ngang so với phiên trước. Tại các NHTM, tỷ giá Mua/Bán phổ biến quanh mức 25,890/26,300 đồng, biến động lần lượt là +50 đồng và +50 đồng. Trên thị trường tự do, tỷ giá giao dịch ở mức 26,240/26,280 đồng. Chênh lệch tỷ giá giữa NHTM và thị trường tự do duy trì ở mức 0.1%."
-  ],
-  [
-   "2026-12-18",
-   "NHNN hút ròng 9,881.2 tỷ đồng qua OMO phiên 18/12/2026",
-   "Trên thị trường mở phiên 18/12/2026, ở kênh Reverse Repo, NHNN phát hành 4,246.2 tỷ đồng kỳ hạn 28 ngày và 91 ngày, lãi suất 4.5% giữ nguyên và có 14,127.5 tỷ đồng đáo hạn. Ở kênh Tín phiếu, NHNN không phát hành tín phiếu mới và không có khối lượng đáo hạn. Kết phiên, NHNN hút ròng 9,881.2 tỷ đồng qua kênh OMO. Tổng lượng OMO đang lưu hành đạt 151,852.9 tỷ đồng, thấp hơn 77,263 tỷ so với mức đỉnh 229,115.9 tỷ đồng cách đây 2 tuần."
-  ],
-  [
-   "2026-12-17",
-   "Lãi suất ON 17/12/2026: 2.16%, giảm 127 bps",
-   "Lãi suất liên ngân hàng kỳ hạn qua đêm (ON) phiên ngày 17/12/2026 đạt 2.16%, giảm 127 điểm cơ bản (bps) so với phiên trước. Các kỳ hạn chủ chốt khác (1W, 1M) dao động quanh mức 3.05% - 7.46%. Doanh số giao dịch kỳ hạn ON đạt 842,672 tỷ đồng, chiếm 98% tổng doanh số.Về xu hướng, mặt bằng lãi suất ngắn hạn đang nới lỏng khi mức bình quân 5 ngày gần nhất (4.07%) thấp hơn so với mức nền bình quân 1 tháng trước đó (4.97%)."
+   "Cung tiền M2 tháng 10/2026 tăng 13.93% so với cùng kỳ, tăng 9.73% so với đầu năm",
+   "Cung tiền M2 tính đến tháng 10/2026 tăng 9.73% so với đầu năm và tăng 13.93% so với cùng kỳ; thấp hơn tháng trước (17.89%) và bình quân 3 tháng (16.66%)."
   ]
  ]
 }
