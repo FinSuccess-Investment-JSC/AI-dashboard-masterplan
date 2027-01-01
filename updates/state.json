@@ -200,14 +200,16 @@
   "power.wb-energy": {},
   "power.futures": {},
   "power.tariff-evn": {
-   "lastAttempt": "2026-12-18T11:41:27+07:00",
-   "lastSuccess": "2026-12-18T11:41:27+07:00",
-   "lastNote": "Lỗi cũ đã được xác nhận: QĐ 1305/QĐ-EVN ngày 30/10/2026, giá bán lẻ bình quân 2.159,9037 đ/kWh (chưa VAT) từ 01/11/2026, −2%; kèm QĐ 2892/QĐ-BCT ngày 31/10/2026 (biểu giá). Trang đã có số; đến 18/12/2026 không có điều chỉnh mới. Đã thêm QĐ 2892 + ngày kiểm vào nguồn dien-14. Giá mua điện bình quân EVN mới nhất vẫn là T3/2026 (gap)."
+   "lastAttempt": "2027-01-01T13:04:39+07:00",
+   "lastSuccess": "2027-01-01T13:04:39+07:00",
+   "lastNote": "Kiểm 01/01/2027: chưa có điều chỉnh giá bán lẻ sau 01/11/2026 (2.159,9 đ/kWh, QĐ 1305/QĐ-EVN); VOV 21/12 đã có trên trang; tín hiệu watcher là NĐ xuất xứ",
+   "quiet": 1
   },
   "power.policy": {
-   "lastAttempt": "2026-12-23T13:02:09+07:00",
-   "lastSuccess": "2026-12-23T13:02:09+07:00",
-   "lastNote": "Thêm dự thảo sửa TT 09/2025 (EVN→đơn vị vận hành HT/TT điện lập khung giá từ 2027; lấy ý kiến 13/11–14/12/2026, chưa ban hành); QĐ 3244, giá bán lẻ 1/11 đã có sẵn"
+   "lastAttempt": "2027-01-01T13:05:15+07:00",
+   "lastSuccess": "2027-01-01T13:05:15+07:00",
+   "lastNote": "Kiểm 01/01/2027: dự thảo giao NSMO lập khung giá 2027 đã có trong evidence (23/12, Tiền Phong 20/12 cùng nội dung); QH VIII điều chỉnh vẫn QĐ 768/QĐ-TTg; chưa có khung giá mới ngoài đã ghi",
+   "quiet": 1
   },
   "power.capacity": {
    "lastAttempt": "2026-12-18T11:41:30+07:00",
@@ -417,14 +419,16 @@
    "quiet": 0
   },
   "seafood.duties": {
-   "lastAttempt": "2026-10-09T23:21:14+07:00",
-   "lastSuccess": "2026-10-09T23:21:14+07:00",
-   "lastNote": "Đã dựng và kiểm chứng ngày 09/10/2026 (Wi mới + evidence.json); không cần rà lần đầu"
+   "lastAttempt": "2027-01-01T13:07:33+07:00",
+   "lastSuccess": "2027-01-01T13:07:33+07:00",
+   "lastNote": "Thêm FR 2026-26092 (23/12/2026): sơ bộ CVD tôm kỳ 01/04–31/12/2024, có trợ cấp, hủy một phần 164 công ty; mức % chưa đọc được (FR chặn) – ghi hạn chế, không đổi mức 2,84%",
+   "quiet": 0
   },
   "seafood.trade": {
-   "lastAttempt": "2026-12-23T13:02:33+07:00",
-   "lastSuccess": "2026-12-23T13:02:33+07:00",
-   "lastNote": "Trang Cá tra/Tôm đã ở kỳ 11T/2026 (VASEP); tín hiệu chỉ là tin lặp/cá rô phi, không có số mới"
+   "lastAttempt": "2027-01-01T13:06:46+07:00",
+   "lastSuccess": "2027-01-01T13:06:46+07:00",
+   "lastNote": "Kiểm 01/01/2027: trang đã có số 11T/2026 (tổng 11,5 tỷ USD +11,7%; T11 1,12 tỷ +13,2%; tôm/cá tra/cá ngừ) khớp VASEP 01/12; chưa có số tháng 12 (ra đầu T1); tín hiệu watcher là bài cũ/ngoài phạm vi",
+   "quiet": 1
   },
   "seafood.hot-topics": {
    "lastAttempt": "2026-12-29T13:02:51+07:00",
@@ -6808,37 +6812,6 @@
    "signals": []
   },
   {
-   "id": "power.tariff-evn",
-   "tier": "C",
-   "title": "Giá bán lẻ điện và tài chính EVN",
-   "since": "2026-12-23T07:43:16+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Longform | TS Lê Quốc Phương: Nghị định 384/2026/NĐ-CP là bước chuyển trong quản lý xuất xứ hàng hóa — /tin-tuc/ts-le-quoc-phuong-nghi-dinh-384-la-buoc-chuyen-trong-quan-ly-xuat-xu-hang-hoa.html"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Bộ Công Thương phổ biến Nghị định 449/2026/NĐ-CP về xuất xứ hàng hoá đến doanh nghiệp Gia Lai — /tin-tuc/bo-cong-thuong-pho-bien-nghi-dinh-449-2026-nd-cp-ve-xuat-xu-hang-hoa-den-doanh-nghiep-gia-lai.html"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Chính phủ ban hành Nghị định mới về xuất xứ hàng hóa, kịp thời tháo gỡ khó khăn cho doanh nghiệp — /tin-tuc/chinh-phu-ban-hanh-nghi-dinh-moi-ve-xuat-xu-hang-hoa-kip-thoi-thao-go-kho-khan-cho-doanh-nghiep.html"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Indonesia vận hành cơ chế giám sát xuất khẩu tập trung đối với 3 nhóm hàng từ 1/1/2027 — /tin-tuc/indonesia-van-hanh-co-che-giam-sat-xuat-khau-tap-trung-doi-voi-3-nhom-hang-tu-1-1-2027.html"
-    }
-   ]
-  },
-  {
    "id": "oil.ai.channels",
    "tier": "D",
    "title": "Dầu khí: năm kênh truyền dẫn, PVT",
@@ -6859,180 +6832,6 @@
     "sau bank.wi.daily, bank.wi.monthly"
    ],
    "signals": []
-  },
-  {
-   "id": "power.policy",
-   "tier": "C",
-   "title": "Tab Policy Điện: cẩm nang cơ chế (quy hoạch, giá điện, thị trường, thuế, môi trường) và tra cứu văn bản",
-   "since": "2026-12-26T07:42:50+07:00",
-   "reasons": [
-    "lịch 28/12 07:00",
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Bộ Công Thương phổ biến Nghị định 449/2026/NĐ-CP về xuất xứ hàng hoá đến doanh nghiệp Gia Lai — /tin-tuc/bo-cong-thuong-pho-bien-nghi-dinh-449-2026-nd-cp-ve-xuat-xu-hang-hoa-den-doanh-nghiep-gia-lai.html"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Chính phủ ban hành Nghị định mới về xuất xứ hàng hóa, kịp thời tháo gỡ khó khăn cho doanh nghiệp — /tin-tuc/chinh-phu-ban-hanh-nghi-dinh-moi-ve-xuat-xu-hang-hoa-kip-thoi-thao-go-kho-khan-cho-doanh-nghiep.html"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Mở rộng 24 nhà máy thủy điện tại Dự thảo Quy hoạch điện VIII điều chỉnh: Thêm dư địa cho nhà đầu tư, nhà thầu - Báo Đấu thầu — https://news.google.com/rss/articles/CBMi3gFBVV95cUxQM0VVVC02N1FHV0haZS1LWVRVbTBONVlkaFd1S2Zpd1BuNG1mdEVsc0FYamt6TTlOS04tR2FZV0VtdGoxdFNtZlYxNDhYME1BcUNnLUY4aHpoTm41S2JZVTQ2bGFJb1Q2VjhON2QyVkdzc0tyWXY3cjR5R21QMU11UjZkS1N3ZHdUTkJJMWJuVjB2VUV2RzktNnkxYWlrRldHNk1lb3lGakhXY3hNY29DTkxxN3VHSUs5RlY5Nzc0SmRwcTNPMTYzb0RQMWctMm5zZ18zNUpta2hHMi1CRVE?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-27T07:44:28+07:00",
-     "what": "Bộ Công Thương làm việc với Hà Tĩnh về triển khai Quy hoạch điện VIII điều chỉnh - Cổng thông tin điện tử tỉnh Hà Tĩnh — https://news.google.com/rss/articles/CBMixgFBVV95cUxNamlVVXdjdEFGZEJPdkZjWWNKN0tEOXhxVDkyeGdnNEVYdmtrTTBVZ0l3a0tfTTVZVWxGV2pZaHhsZ1VMUGpNc0U2azl3LWRNb2VRcEw4R3ltNXEyaDFIQU5MMHlPbm4zMGx4MUFILTk5VEV4cTBVdk1LVV9EamtQSEs5Y2w0VEFvU2E5MmlyVnVmREhBSzhWXzZnN3dGa0RabV9SX1lvdlVsUUdLSU0yM2xBZ0xDZmU0ck1ibTAzVnd1RjBFZ0E?oc=5"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Indonesia vận hành cơ chế giám sát xuất khẩu tập trung đối với 3 nhóm hàng từ 1/1/2027 — /tin-tuc/indonesia-van-hanh-co-che-giam-sat-xuat-khau-tap-trung-doi-voi-3-nhom-hang-tu-1-1-2027.html"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Nguồn điện vận hành mới chiếm 5% Quy hoạch điện VIII điều chỉnh, yêu cầu siết tiến độ loạt dự án trọng điểm - Vietstock — https://news.google.com/rss/articles/CBMi5AFBVV95cUxNcEdNbGJ4cmNxeEctYXd6LUVVZVJRRHEzN2VFZ2dUYldFQko4dGdEdHctV1RleUlhb1ZSVlVJWTRjWU91TncxNXJqUUo0MS1ibmFXM2VNT2xMaHJPT3Y0bEMwakhOVnExWjliSjhMc1lBdm9IUXRiRVk3a3hDenVUODdKMXlwek9WZlNUWWUtWXlocktWS2ZHeU0xZks3ZmVqV3Z3WlUyYWlyNFRSeEZMd2FLSkEwTlZ0NXFxZUE0QlU1VlJCbG1pcll0bGliemNLbGRMd0hWcVc0X0xvMHhYN2RHczU?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Đề xuất EVN không còn lập khung giá phát điện từ năm 2027 - Vietstock — https://news.google.com/rss/articles/CBMipAFBVV95cUxPMDB1dTdGQm14R0xDZTJJYzJpQ3lGWlFUR0t5d3ZGUHpoaE5yWTZmUFhOQW5wUUpsbmFvOTZDNDRCMEN2RHRnNTFFTDE5M0VJQ01mQng4cEQ1aTZXeEZYZllHTmNUby1sMmJKcWpJVHEtaWFJNVR5QWhzUjBuT01nVTIyY1JqMGpOb1JkTXhyQTFfZ1pTeDNTNGxhM2pEUGR0SGs3OA?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Phê duyệt khung giá phát điện năm 2026 cho nhà máy nhiệt điện than - PetroTimes — https://news.google.com/rss/articles/CBMiogFBVV95cUxOZ3VTOS12V3BtWDJKZDdvR3dRYW9nWVhuZnhVdElzUzB6RlNqTWtpZFdJOVFveFZwWFdRTThnbTcyRlM3ZW1Ic19xeU1zbjIzQ0IxMG9LV1BHSWg1bXRSVTg4WEtxcXVPRXREeHRvbzc3SGtNWEh1Uk56Ymh1cUV6QkV3MVN5LW9Md1hadS1zQ2J5U19RNVZ6cWRidElKUVVNQVE?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Hội nghị trực tuyến về về phê duyệt điều chỉnh quy hoạch điện VIII và giải pháp bảo đảm cung cấp điện trong thời gian tới - Cổng thông tin đ — https://news.google.com/rss/articles/CBMi_AFBVV95cUxQYm5FdEUtbUpRUUVPeU5uUFpXYmRqRW85aTdUbjF6STdjWFpCM3BXNVNpUl9LRHJQRFUyVXktSzluRjNaeWNsa2QwQzM1OUowRVhwd3FRaGpCTjA1OGpybEVyd1JiRWZVSnowTVRzVlVTdDB2Vk16aDlYdFBOV213ME4wcVo4c2VFM0NmRXdOcDBnSExEZ3lRTXl2akVDME4wb1lLdnRHVXRaZHZYaVBnNDZJbTdaUS1hRVFuOVNSRlR0LVZrSFdmaXBmVGVlUU9MMnMyV0dzOGhyaldST0FPR1FVS0drN3gtRDRRZVBIY3JCdzcwSjNWMGc2Tmo?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Điều chỉnh giảm 2% giá bán lẻ điện từ 1-11 - baocantho.com.vn — https://news.google.com/rss/articles/CBMihgFBVV95cUxOekt2YjhnekxTVHYyenZZOGNiQ21JUDhDak5oTnFOYWRYbGFqQURUcnR2U0tFbGM2NzJjTnJkbkFlemNNU1hSZUI2RHdPM01ncEY1NHlUR2R6dy1vOU91UV9FWXBEenpIVE01djZxQnRuOXM3QjM3Wk1reFM5TmpPV3NlSEx4Zw?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Phê duyệt khung giá phát điện LNG năm 2026, tối đa 3.453,72 đồng/kWh - Vĩnh Long Online — https://news.google.com/rss/articles/CBMitgFBVV95cUxQcEhxNk1JSTVHQUo5aGRFc0JLS0dGQ2JIOF9uRkdUTVZiR2hLQ3hJU3NqQ3ZOQUhrVUlOOTQ2NW5wZ3pxUWJ6VV9JRDdvWVNUeEtjQjNJaUJWbEhFZVRZTURralY2anNnS2llMHl2YjN4YnQwX3FERndoTy1NdnFBY1B1Z2NmeDBTNmZabjJxX1MyZjVlNXNOWm5QS191d3htLU1DWjlUSVVCY2U1Zkx2NEQ3cUtIQQ?oc=5"
-    },
-    {
-     "watcher": "news.power-prices",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Đề xuất EVN không còn lập khung giá phát điện từ năm 2027 Theo Vietstock - Investing.com Việt Nam — https://news.google.com/rss/articles/CBMirAFBVV95cUxNNDlQbWdXenM4ZGEyNEM1VXk2S2V4MFFDVWVJMURBRjM1U2tQbW1VejkwYzM0TmhRWXl1aVFqVGItanhhaHJfdTh1cC1aaC1XTjZLamg2OWxBZ0ZiM1U0bXl5dXM0UzRvZDA5OV85WVlEQjExdzg4UWtqd2pZcURxTEtpOFZHMjROYkh6WGRweWE5WlpMUUpsb1VidEtScF9ScmZBUk9kNnhOc1Fw?oc=5"
-    }
-   ]
-  },
-  {
-   "id": "seafood.duties",
-   "tier": "C",
-   "title": "CBPG cá tra, tôm (POR), CVD tôm, Mục 301; so sánh Ấn Độ, Ecuador",
-   "since": "2026-12-26T07:42:50+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "fr.vn-seafood",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Frozen Warmwater Shrimp From the Socialist Republic of Vietnam: Preliminary Results and Rescission, in Part, of Countervailing Duty Administ — https://www.federalregister.gov/documents/2026/12/23/2026-26092/frozen-warmwater-shrimp-from-the-socialist-republic-of-vietnam-preliminary-results-and-rescission-in"
-    }
-   ]
-  },
-  {
-   "id": "seafood.trade",
-   "tier": "C",
-   "title": "VASEP: XK cá tra, tôm theo thị trường; IUU; MMPA",
-   "since": "2026-12-26T07:42:50+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Xuất khẩu thủy sản Nga sang Hàn Quốc 11 tháng tăng 10% - Vasep — https://news.google.com/rss/articles/CBMi0gFBVV95cUxOUnNROUFRUllBdERWRHJFb0tlMGlMR2ZtTWxVRExzYlNtSDVTYXNZYVNQYm5VUVI3MnJsc0k2ejF0bnIzT1hOZmJBQkJUejVNMVQ5aHlCTzV0LWt6cy16X1FBdlNrdTJFVWdwVWhWMzMtZzFTaFI1X1hVazJIOVVqYXhpSUw5VHVwNm1PdzlhQ1RBX1M3YmhLUHhmZnJhNm1aZ25LenN6T29ONENJZWtybG14RVVjeF9zUl85Vm9VbTBJem0xSXl2RUcyYVhQdTEwS2fSAZMBQVVfeXFMTnRMQzZWRUpJeTlOWHNuYVFHMlpVMU4yUnJwUkJ3SHBaT05lbkgxU29DM1BBeS1sUkxvbURHa252R0x6bUYzZEJMMVZpM1NTdC13dG9SX1hKaDFGZ2hnalJWcGRSaVg4REpMNXROcktrS2FZZGxzM0pTQlZkNUFXY21GeWkydDJJRzRKUU1pX25rQUxz?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Xuất khẩu cá ngừ nửa đầu 2026: Một tháng bật tăng chưa đủ xóa áp lực - VASEP — https://news.google.com/rss/articles/CBMi1wFBVV95cUxNSnljTVNBc1hjQlNhUENRNkdWY19sS0dkTjNLdzZ2UUl4M1R4Y05FWE9ac05mZW9DZkJtcUZMcG94QmpFaTQ2dklUUG5ZM29RV2hSUWM0d3E3WWU4Tmp6dllnQlp0cjc4Sy04MXQ4amtVYWVWUy11RWk3U3V0QldUcEdyZ3dzLUZHTy1XYkZHWVhfR1JpdWNiZVV2cEdiNXE0ZzNLZHNmdGhPNUpzY2dWX2x1LUU1YXNLSE5HY3ZpMmtRYnppa25ScTlxaU5ldHRWMTdlUXo3NNIBpgFBVV95cUxNNGhMSGNiRGFUU3ZOQkpRUmpYMXB5THhkamdQU0owOFA2UnpXck9aSjdhYkNjb0VuM0tUOWJMcXZjRTFETjE3czIxamJmYVRqcVRaVGMxTk1WNGpEc3M1SDkyQngwb0c3QlZQU3g0TDVHUklYRDRBYVFaa3hpaXRqb3ZPUlk2THJXcDluRFJTang3RHhpZXVpTGFQVmNMX2x5eXQ3ZjlB?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Xuất khẩu thủy sản 9 tháng vượt 9 tỷ USD, quý IV tăng trưởng chậm lại - vasep.com.vn — https://news.google.com/rss/articles/CBMi4AFBVV95cUxOMzdrSjVqRk1IQ0hXOGVaWkc2bDFnUlRMeG9yY01XMWdlMzQ1N041LVo2LVozc0ZKNDVBMjk5Q0lqaWc3a0J4WllWbmNMaGt6c19XTGJrY2p6ZU5DN0NpeHZ5blotaC0zb2V3T21HSE01UjdqUWUwNEZFTkpWY3NOZjFHZkNQWVQ2WUV6RlBCajNpNC0yMkdaeTVWS1lvX3MydkV4em5KNU82UE4zZ3djakVnVVd5NnpwWW41N2ExQzlPVHJoclFpV1Y1dzZheUZMMXJLQS1oQ05DSGUyaEtDVQ?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Xuất khẩu thủy sản tháng 11 duy trì đà tăng, cả năm hướng tới 12,5 tỷ USD - vasep.com.vn — https://news.google.com/rss/articles/CBMi5gFBVV95cUxOQmdnRll4a3BfcjVLUzlybzRfc1MzdFJOZ292QjJtcjNxN29xc2VTVlJIZW0xeUVCRlhoZHhkaTNvMmFHVXZodU51TFNMRjZpd3NKV3lqZC1zSmswR0pUcXR4cHV3bXBMUndEdDFzTVc5a2pUWWhYMHJzN1pxZGZWM2w1RnFaMlZYMkZDRHAxSmIxaVVDZjI2UWVTNlZkMG5Xb2R1LU03ZkN5Z0lTa3Z3Vm45VS1FQU1tX0lzdVJZZVliRk1FU2JvOEdfTVpLUmVxSlhhT29PRnprUjFnUkpIUGNsY1V4Zw?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Xuất khẩu thủy sản tháng 8/2026: Tăng trưởng thu hẹp, động lực tiếp tục lệch về châu Á - vasep.com.vn — https://news.google.com/rss/articles/CBMi9gFBVV95cUxNLWRISkhDWE9vdmZTWm9lU2l0SEYwTlhxTF9TLXpsSS1QNWVyTzJLbkpYSmRQeDdJb18yaW9kUThBRWdjNW1FV0NyVTlwc1ZhNU5CWTdqd3M5R1VJNUZ0TS1NbVREQnowUl93TU1BZkhrUk1hcWoxRVhoZFhrcEdYYWwxX2Y4Tk5kbzFtXzBoNXRIR1IyLVdtUmpTSHFQZHFTa0RyNk9uVjc3TlpoVktCQUxMUFZ4WWd4Rld2SnBUMzYzYjZNZmlVM0dUaXBvT1JyOW9yQ1huLWNVemV6U3Z0R0tfcnQxQUlZb1FnMWNlc3hZd0VfVWfSAbwBQVVfeXFMTUk0MFJwczJpNjQtdkR6YmttTFAxNERyNURuTE52Q0FNdS1xb0hqU1B3X1gxVjJ3WEhBWC1KTEVDT01WQjZnaTZhRUxQUm9KbzMxTkFYVUdTMko5b0lIX1B2dEMwT0lIOTgtVkd6RkFqRFljLVlaMGExZGRxUnJWYVNrMUdtSDIxM0dFeElrOHNtNkhleDdZYVBDTC1CSEFmcENYQzgyNmh0bDJFUjB1aW81YlQwMjUzUDRxYUI?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Báo cáo Xuất khẩu Thủy sản Việt Nam Quý III/2026 - vasep.com.vn — https://news.google.com/rss/articles/CBMiugFBVV95cUxOZnJSTzlDeVhoLVZiUlRpRlNkR3h5b2p5ZEFWZ05IQzdHemVpT2pZZ1NpWXpQNF95RkxmdlFJeEQ3ZDgzTnJSNUVBSFZaZnZvc0s3M0NrVTc0aTg2ZTdobC1yMUw3Qm5NOElwZFJHMXoweU9rOTR1S2p1TVRUVWJndHYyQzROaHdZNWFoaWcybDBEV3ZCOS1iYXpVb2tKNlRrZjhQMTlIRUVORzhEcTdEcGdVMXpXeVlGV3c?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Xuất khẩu tôm 10 tháng 2026: Vượt 4,2 tỷ USD nhưng đà tăng tiếp tục chậm lại - vasep.com.vn — https://news.google.com/rss/articles/CBMi3gFBVV95cUxPMXVyYTR5Y3BzVUtqaktjZFFxZ3AzM3Vud0tHZTVacGVjX2RiMnlOVTlxWkJJTFVKUi02cWFEaFdtX01MMmVGWVRQSWVNN1A3dnJtbkhlOVQ4ekNNbEZmZVNMZHFmbDZuZ0tsVldBTE8zOHNpTVg5LWFZeklYYjktaG9obUsxU0VTbktZQnF0NjV2VkF5cXJMUUJHOFBiN09Sa2lqZEdNWWozbFRiYUpqQVRlV3U4c3VyMXJ5Wmdjcm9ORndLYndYT1FDY3U3SnpVRlpJVzR0OEhSdDZuOVHSAbABQVVfeXFMTzllT2xCclROMEtzcF9tTmt3SjduZ1E5VXV0eFBaLXYxekNlV0RJbVFneUkzOXk0OXZfb0JfdFB0UjBKOVpsNEJrTjNpbFNjcUw4V3N1ekV1VUV5RWJubjdsRXZmTGZtMVpsVV9DUS1RTGtUS3pHd0Q3c0RFZzVaR2V2ZmtSR2F3eFYwdXdpejkzTzRtTUEzbXg4LVFzVWNuRGtRcGJ0dHhrMWtJVnR5Ums?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Xuất khẩu thủy sản duy trì trên 1,1 tỷ USD trong tháng 7: Đà tăng sẽ chậm lại khi thuế Mỹ bắt đầu “ngấm” vào đơn hàng - vasep.com.vn — https://news.google.com/rss/articles/CBMingJBVV95cUxOZElVT3VQUXdBRmRqbGY3YlpiYzk5SFhmVnBvVXJsVlMwRjJDdXppZzhNbHUxWnBmSVVTa1FZck5hRUxqUENCRFFnYmt3N3ZmZy1mM0RaaGtEUHFiLV9zbE4yWE5Edmw1bWpzS0dnMHZMRWwwb3ZzbVZ3YmI3aGtFUWVOWFgwSVhKSkhtMlh3OW9US1N4MFZCNEh4Q1pDYWxZcFppTnhZYWIzeGZ2T092WFFyNThiaVAxYVlVaXVJWk5GemdQbld3T1dzYTRyRzJNOXRrV05UbXdSTTdlYTlYUm9HZ3d5anhmYXpqUVJlMnI0UjVlME56aEY5WmdfOWw2S01RUkJ2NmJUVmx3dmxtcWVkX21QUnFkQngyM0JR0gHkAUFVX3lxTE9FWHhEQkMwWWJrQzRCU2diTTNRR2x0eXk0c2EwMjc4OHJDYjBQVFM1Ml90c2s0MnNOSC0ycE56VVRvSlppXzJwckpLNWt3Nk9jdnJreURKd2FYU0hzVGhkU1Y1S0JMTnF2ajFjVzJtTmlydElGWTctNmx0RS1STjNfZk9EaGVqTEJrRU80b2huNXEzeGw2cGJVcllBNVBLbktlNXRYOWlrNG1vd1FRdDdjWXFGLWdqUXBxVVlXLTJZckpKbWNzVkNXVHJ1M29yelBfVk9keGttUW93SDhXcDM5aEJxNA?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Đạt 5,8 tỷ USD, xuất khẩu thủy sản 6 tháng đầu năm 2026 duy trì tăng trưởng nhưng áp lực chi phí, thị trường và logistics còn lớn - vasep.co — https://news.google.com/rss/articles/CBMirwJBVV95cUxNSmlMVjNDVmFxM1RScmdGR29ZR0ZnbG9nc3dDQ0RhOWVGNktoUGhneUtuY3NQUGhCM3BQNWQ2endndktWcnc4OUNUVkFWcFpfNE5XNHJnU1hCVXA3aEIzQ3RmbzdGaklHOWFORFUyQWdhTjF0eUxhYW5LdFp1YzNPVzFydHg3UjVxdEdCNWkwcDM2OGlnWFI3N0JqQUFBZms5UTJLNzVmenFBRzc5aVVXaHEwcm1lTDBOcmZSNG1EczJfWURIaGlEVTBfRTBRQk92Smx5bTFudDlxNEZwR1E3R1FYTU1ENm85TWo0TEhZaFMwRUlwQUNRaEJRQkdxbGFidDhPUjdraEcwTXBpRW9sVWJsSGZIYnp6RzA4VlpQQXg5RVlYRHlfNHF4M0hsQkHSAfYBQVVfeXFMT1JRd0c3QjBkMjRBUnYzenJFalFxcGFZMmxaRlJ1eTE3WWhBMlZTZC1EX3RMTXRnMG5QY18wcmU5SUg3R1Q3VmtNMXlZY3g3WXgtZElidlI1ekdEY0Vwa0diSGdLanZBal9nTWpZNFdsQXNLZ2w3N01JMVRHTUpUX2V0MVBHaFJDcFhkVVZrVFlrTnE4VHpheVh2SkpVZW1kNkllV2NDUWhmNzJ0QVpmd0NsdVBhcmVLdEd3QzYweGVmSUROSmNJY28zdHNlOWN4YkpYUHo1ZGFZcEZQOEwtZDRmVm9vZndidldaWTJzRFRDeThaN1pR?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "5 tháng đầu năm 2026: Xuất khẩu thủy sản tăng trưởng tích cực, nhưng đơn hàng nửa cuối năm còn nhiều biến số - vasep.com.vn — https://news.google.com/rss/articles/CBMikwJBVV95cUxQMzc0SEJpX1g1LUdhdGJYMnBYM2p3NEhoMFB0ZGpLR0VDVG82YUwxNjVudFdKd3lwckt6cXctRTUxQS1WenVHWDgyZ1p3SjBveElXcFRLTUVWYXM3SFRqbWtWOXJaVWpRRDRudjhNX1YzdnpUVTZMS2JMUWhoOW9FU2lDWGlVNlZNU0dUWHYtNjFqTUZTLXlNbWRhUmhxU2RIbVV2WVJ0NjRPcDVESHh1RUplLVJhWGdKMDlkMThCajdmMl9uU21fbXF3V3pnV1JVX0ZxOF9lVnQtek0wQXh3eEtjSDIxNmtGXzhGV2RPOGV6cXNnLWstN2d4OUExdFJOY0IzV2lKbTJfTld3MjkxY3BZRQ?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "📘 BÁO CÁO XUẤT KHẨU THỦY SẢN VIỆT NAM – QUÝ II/2026 - vasep.com.vn — https://news.google.com/rss/articles/CBMiuAFBVV95cUxNNG01bXpkQ2pRUENMMDFYVXpfcmV4VDF4RWdGYW90YnN1OTVzbl9oV2Z3U1NCTzVaTHdYanBVbmdPcUg0Y1dHTFJVUGd1M1dpTXpxYk5POGtLeTFycklaZjR4ZVUxV2NCRzZaUW5YTE80RzdYZGVaRWhWcG5ZVnpTdVlLeVdmWlZYdnFEcGRFQkI3aURLcGUzY2pQWTZTeW1pSkxzTDZwOWJOVmJXdUdORXBTanpSUkZL?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Xuất khẩu cá tra 8 tháng: Duy trì đà tăng, Trung Quốc và Brazil tạo lực đẩy - vasep.com.vn — https://news.google.com/rss/articles/CBMi3wFBVV95cUxNNlFNLWtETnFUdkppUmJ3bkM1cFRxbTduakVkdXFXZjNBM3Y4akpOWDRsQXROaVB4VUdydnhNQU8yNmR1Nk9qeVlMZ0U1dWxjemdOM1VUNmtmN0pnX1RKUnAyYU9DYXAyMDgxcDRnbEFUbmdFN2lzVURNX0dKZk9tZE5wQjd4Z3E4bDNJcmVGZ1JGa20zOVRnRXZnOFpFMUNUdHBNYkhoUnBqSm9BMVhpeElpZUZYdHBsWjRfdWVidmJXaVhtSHcxOUVuM093Ri10TzY0RFZNcG9xV0Fmb1dZ0gGuAUFVX3lxTE12eFR3SDFzbE5FdVVVdXpkLTRJTmdaR0t2SXRoSXE5cHpuckx4UFZ2R2ZuU2wyV1ZIYjhMeHUtMXBUc1ZvQ0ZpWXFpb0h4WWZpTGpJXzE0QnE0R1RDUTZvbUlwb0tDc1pFMmRlZjBVQXl1d1hMakZmdnJUUWNmaHBCYVFLUlVfMnhRRGdZNVlqaE1SeXJuai1iQ2RXS2hfeVg5UVRKQkJleTFuN3NGZw?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Xuất khẩu cá tra tháng 4/2026 tăng trưởng 18%, thị trường Mỹ có tín hiệu phục hồi - vasep.com.vn — https://news.google.com/rss/articles/CBMi5wFBVV95cUxQTGtSeFFPVVM4dDk3Y3VqZ0lid1VsTGhvSWludlRJN01qWmdUaGdEVEVPQVdETjlmbTBDdVVudVlpdTd1a29jZk9CeEVLUnhQbGttejZkVm1Vdm1nazBJbFVWcENnblNBWmNoYVpEYW95b1VxblNFckVmTW9XNTFkR1A2Ty1XQXFvNTNsR0VXX2xkUXRnc3dZOHgxY3ptd3hKVEFST1FFbjBTVUNWTWlqellXQmQwVGtKWlI1OU83b2RCRncxWVVKN1V6RUtfanlhTV90d2poWkRmeDBsbjhsVkJDT0ZfYUXSAbYBQVVfeXFMUGltWUJDbzhEVk0wcHozX1c5eHBUVG1XNHNoUzFNX3ZoaW40Qm4tZE5fNHBVb1JlMlhfMTJMN0l6NGRlUTVZdnFZQkg2ZHo2MERKdVpHNjJUM0pzRTR5RVFQVkJ5RHNMTGp4N3duUjNsWFhkTHVvVG9nQTZZQkNRamsyTlZTWFpHUl85S3NoemJ4eGpIUDVnRkZ0Szk3dDJwNlRHSFlVdTdrUk9DWmhWWXNaeXZBREE?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Xuất khẩu cá ngừ nửa đầu 2026: Một tháng bật tăng chưa đủ xóa áp lực - vasep.com.vn — https://news.google.com/rss/articles/CBMi1wFBVV95cUxNSnljTVNBc1hjQlNhUENRNkdWY19sS0dkTjNLdzZ2UUl4M1R4Y05FWE9ac05mZW9DZkJtcUZMcG94QmpFaTQ2dklUUG5ZM29RV2hSUWM0d3E3WWU4Tmp6dllnQlp0cjc4Sy04MXQ4amtVYWVWUy11RWk3U3V0QldUcEdyZ3dzLUZHTy1XYkZHWVhfR1JpdWNiZVV2cEdiNXE0ZzNLZHNmdGhPNUpzY2dWX2x1LUU1YXNLSE5HY3ZpMmtRYnppa25ScTlxaU5ldHRWMTdlUXo3NNIBpgFBVV95cUxNNGhMSGNiRGFUU3ZOQkpRUmpYMXB5THhkamdQU0owOFA2UnpXck9aSjdhYkNjb0VuM0tUOWJMcXZjRTFETjE3czIxamJmYVRqcVRaVGMxTk1WNGpEc3M1SDkyQngwb0c3QlZQU3g0TDVHUklYRDRBYVFaa3hpaXRqb3ZPUlk2THJXcDluRFJTang3RHhpZXVpTGFQVmNMX2x5eXQ3ZjlB?oc=5"
-    },
-    {
-     "watcher": "news.vasep",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Xuất khẩu thủy sản tháng 2/2026 tăng chậm lại, kỳ vọng khởi sắc trong tháng 3 - vasep.com.vn — https://news.google.com/rss/articles/CBMi6wFBVV95cUxNSjB6bTJQWkh3OGd6ek8ydTY1ZGFmTGdJT0tJUnpqdjlpQlNMWmQ5SWNTZzhxNmNWbnI5UWFKcW93RnctZjI4NnNqcWxrVTJYanhwWkVBbktpQl9qSVR0bVpVR05DaTcxcUVYVU50MFFibnNaQ0x1WFptRmdlSXRPSXh5WXdUNlVlNVl6dUVWb0wxVkpNZEdMS1RZaFhKY0RXVUdwVDE4X1NUZWF4YnFnZmlCa2QxeWNpcm51QXFsT3RxRkJVWmwzaDFuaGdxZ0xSamw4N0pFbXJpWlc1Mlc2ekNLSk9kQU9WdFJj?oc=5"
-    }
-   ]
   },
   {
    "id": "shipping.policy",
@@ -8594,7 +8393,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2027-01-01T13:04:13+07:00",
+ "updatedAt": "2027-01-01T13:07:33+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
