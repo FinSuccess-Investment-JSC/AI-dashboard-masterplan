@@ -1233,9 +1233,9 @@
    "quiet": 0
   },
   "steel.hot-news": {
-   "lastAttempt": "2026-12-18T11:41:43+07:00",
-   "lastSuccess": "2026-12-18T11:41:43+07:00",
-   "lastNote": "Thêm 4 bài/4 sự kiện: NBS thép thô T11/2026 67,88 tr tấn (-2,9%), 11T 864,01 tr tấn (-3,1%); MOU HPG–POSCO VN 660.000 tấn HRC 2027–2029 (30/11); Tôn Hòa Phát 650.000 tấn/năm (17/12); Anh khởi xướng CBPG thép mạ AD0098 (VietnamPlus 07/12). Cập nhật background/next_check 4 chủ đề; build_steel_news.py sạch.",
+   "lastAttempt": "2027-01-01T13:01:47+07:00",
+   "lastSuccess": "2027-01-01T13:01:47+07:00",
+   "lastNote": "Thêm ev43: Hòa Phát giữ chào HRC 14.410–14.440 đ/kg, dự kiến +200 T1/2027 (SMM 28/12); thị phần 40,4% (9T/2026)",
    "quiet": 0
   },
   "pharma.hot-news": {
@@ -6818,17 +6818,6 @@
    "signals": []
   },
   {
-   "id": "steel.hot-news",
-   "tier": "C",
-   "title": "Thép · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30",
-    "lịch 28/12 08:30"
-   ],
-   "signals": []
-  },
-  {
    "id": "pharma.hot-news",
    "tier": "C",
    "title": "Dược & y tế · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
@@ -8668,7 +8657,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2027-01-01T09:13:26+07:00",
+ "updatedAt": "2027-01-01T13:01:47+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",

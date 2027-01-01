@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18",
+ "updated_at": "2027-01-01",
  "articles": [
   {
    "id": "a1",
@@ -280,6 +280,20 @@
    "title": "Thái Lan khởi xướng rà soát cuối kỳ thuế chống bán phá giá (CBPG) đối với sản phẩm thép cán nóng dạng cuộn và không cuộn có xuất xứ từ Việt Nam và Ai Cập",
    "url": "https://trav.gov.vn/default.aspx?page=news-detail&do=detail&id=fe6b5b95-12ce-40d9-b95e-45d2e99921c3",
    "published_at": "2026-12-14"
+  },
+  {
+   "id": "a41",
+   "source_name": "SMM (Shanghai Metals Market)",
+   "title": "SMM Thép | Giá HRC nhập khẩu tăng tạo dư địa cho Hòa Phát nâng giá tháng 1",
+   "url": "https://news.metal.com/vn/newscontent/K4PVLOI2XJUAL253XBTSIFF6SPQUQAQW4XTKWNQ-smm-thép-giá-hrc-nhập-khẩu-tăng-tạo-dư-địa-cho-hòa-phát-nâng-giá-tháng-1",
+   "published_at": "2026-12-28"
+  },
+  {
+   "id": "a42",
+   "source_name": "Người Quan Sát",
+   "title": "Việt Nam giáng đòn thuế lên thép HRC Trung Quốc, thị phần Hòa Phát tăng gấp 4 lần chỉ sau 2 năm",
+   "url": "https://nguoiquansat.vn/viet-nam-giang-don-thue-len-thep-hrc-trung-quoc-thi-phan-hoa-phat-tang-gap-4-lan-chi-sau-2-nam-335090.html",
+   "published_at": "2026-12-24"
   }
  ],
  "events": [
@@ -1501,6 +1515,36 @@
     "a40"
    ],
    "impact": "Biến số liên quan: lượng HRC Việt Nam xuất sang Thái Lan và kết luận rà soát cuối kỳ (gia hạn thêm 5 năm hay chấm dứt)."
+  },
+  {
+   "id": "ev43",
+   "title": "Hòa Phát giữ giá chào HRC 14.410–14.440 đ/kg, dự kiến tăng ~200 đ/kg tháng 1/2027; thị phần HRC nội địa 40,4%",
+   "summary": "SMM (28/12/2026): giá chào HRC nội địa của Hòa Phát giữ 14.410–14.440 đồng/kg (chưa VAT) hai tháng liền, dự kiến tăng khoảng 200 đồng/kg trong chào giá tháng 1/2027; HRC Trung Quốc tăng 8–10 USD/tấn, Krakatau Steel bán 30.000 tấn 538–539 USD/tấn CFR. Người Quan Sát (24/12, dẫn Mirae Asset): thuế CBPG chính thức 23,1–27,83% với HRC Trung Quốc, nhập khẩu 9 tháng 2026 giảm 26%; thị phần HRC nội địa của Hòa Phát 9,6% (2024) → 29,6% (2025) → 40,4% (9T/2026).",
+   "new_information": "Dư địa tăng giá HRC nội địa tháng 1/2027 nhờ giá nhập khẩu nhích lên; thị phần Hòa Phát 40,4% là số 9 tháng 2026.",
+   "key_figures": [
+    "14.410–14.440 đ/kg",
+    "+~200 đ/kg (dự kiến T1/2027)",
+    "Thị phần 40,4%",
+    "Nhập khẩu 9T -26%"
+   ],
+   "companies": [
+    "HPG"
+   ],
+   "segments": [
+    "HRC"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "hrc-dung-quat",
+    "gia-thep"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-28",
+   "article_ids": [
+    "a41",
+    "a42"
+   ],
+   "impact": "Biến số liên quan: mức chào HRC tháng 1/2027 thực tế của Hòa Phát (dự kiến là kỳ vọng của SMM, chưa phải giá công bố) và kết quả rà soát AR01.AD20."
   }
  ],
  "topics": [
@@ -1548,7 +1592,7 @@
    "id": "gia-thep",
    "title": "Giá thép & nguyên liệu",
    "background": "Quặng sắt trên sàn Đại Liên xuống 648 nhân dân tệ/tấn (bài ngày 17/11/2026), thấp nhất hơn 16 tháng, khi thép thô Trung Quốc tháng 10 giảm 6,9% theo ngày và tồn kho cảng lên 156,2 triệu tấn; đến 27/11 giá hồi về 655,5 nhân dân tệ/tấn. Giá thép xây dựng trong nước đi ngang, Hòa Phát CB240 ở 14.920 đồng/kg và D10 CB300 ở 14.210 đồng/kg từ 17/11 đến 28/11. Cập nhật 7/12: giá trong nước vẫn đi ngang (Hòa Phát CB240 14.920 đồng/kg); quặng DCE hồi lên 676,5 nhân dân tệ/tấn, SGX 90,9 USD/tấn; vài hãng nâng 100.000–300.000 đồng/tấn nhưng không đồng đều, nhu cầu công trình mạnh còn nhà ở yếu.",
-   "next_check": "Theo dõi: giá quặng sắt và than cốc khi Trung Quốc tích trữ mùa đông, đợt điều chỉnh giá thép xây dựng cuối tháng 12, chênh lệch giá HRC Trung Quốc – Việt Nam. Cập nhật 11/12/2026.",
+   "next_check": "Theo dõi: giá quặng sắt và than cốc khi Trung Quốc tích trữ mùa đông, đợt điều chỉnh giá thép xây dựng cuối tháng 12, chênh lệch giá HRC Trung Quốc – Việt Nam. Cập nhật 11/12/2026. Thêm (01/01/2027): mức chào HRC tháng 1/2027 của Hòa Phát so với kỳ vọng +~200 đ/kg.",
    "related_data": [
     "Bức tranh ngành › Toàn ngành",
     "?sub=all#mt2"
