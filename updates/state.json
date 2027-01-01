@@ -78,9 +78,10 @@
    "quiet": 0
   },
   "oil.price-policy": {
-   "lastAttempt": "2026-12-18T13:06:57+07:00",
-   "lastSuccess": "2026-12-18T13:06:57+07:00",
-   "lastNote": "dau-khi-27: Quỹ BOG theo kỳ: 17/12 QĐ 3415/QĐ-BCT trích diesel 200 đ/l, chi 0, giá trần E5 17.342, E10 RON95 18.044, diesel 22.188; 10/12 QĐ 3301 trích/chi 0; 03/12 QĐ 3228 trích xăng 600 đ/l (bài watcher đăng 17/12 thuộc kỳ 03/12). Thêm dòng dự thảo NĐ kinh doanh xăng dầu (họp 15/12, chưa ban hành 18/12) và ưu đãi thuế BVMT/GTGT/NK hết hạn 31/12/2026 (NQ 43/2026), TTĐB xăng 0% đến 31/03/2027 (NQ "
+   "lastAttempt": "2027-01-01T13:04:13+07:00",
+   "lastSuccess": "2027-01-01T13:04:13+07:00",
+   "lastNote": "Kỳ 24/12 QĐ 3495 (trích/chi 0; E5 17.903, E10 18.631, DO 22.357); ưu đãi thuế: dự thảo CV 20523 gia hạn tới 31/03/2027, chưa ban hành. Tín hiệu watcher là NĐ xuất xứ, không liên quan",
+   "quiet": 0
   },
   "oil.bsr-annual": {
    "lastAttempt": "2026-12-18T11:41:33+07:00",
@@ -6807,37 +6808,6 @@
    "signals": []
   },
   {
-   "id": "oil.price-policy",
-   "tier": "C",
-   "title": "Cơ chế điều hành giá xăng dầu, Luật Dầu khí",
-   "since": "2026-12-23T07:43:16+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-23T07:43:16+07:00",
-     "what": "Longform | TS Lê Quốc Phương: Nghị định 384/2026/NĐ-CP là bước chuyển trong quản lý xuất xứ hàng hóa — /tin-tuc/ts-le-quoc-phuong-nghi-dinh-384-la-buoc-chuyen-trong-quan-ly-xuat-xu-hang-hoa.html"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Bộ Công Thương phổ biến Nghị định 449/2026/NĐ-CP về xuất xứ hàng hoá đến doanh nghiệp Gia Lai — /tin-tuc/bo-cong-thuong-pho-bien-nghi-dinh-449-2026-nd-cp-ve-xuat-xu-hang-hoa-den-doanh-nghiep-gia-lai.html"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Chính phủ ban hành Nghị định mới về xuất xứ hàng hóa, kịp thời tháo gỡ khó khăn cho doanh nghiệp — /tin-tuc/chinh-phu-ban-hanh-nghi-dinh-moi-ve-xuat-xu-hang-hoa-kip-thoi-thao-go-kho-khan-cho-doanh-nghiep.html"
-    },
-    {
-     "watcher": "moit.notices",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Indonesia vận hành cơ chế giám sát xuất khẩu tập trung đối với 3 nhóm hàng từ 1/1/2027 — /tin-tuc/indonesia-van-hanh-co-che-giam-sat-xuat-khau-tap-trung-doi-voi-3-nhom-hang-tu-1-1-2027.html"
-    }
-   ]
-  },
-  {
    "id": "power.tariff-evn",
    "tier": "C",
    "title": "Giá bán lẻ điện và tài chính EVN",
@@ -8624,7 +8594,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2027-01-01T13:03:16+07:00",
+ "updatedAt": "2027-01-01T13:04:13+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
