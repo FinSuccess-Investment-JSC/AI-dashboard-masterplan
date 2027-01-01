@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18",
+ "updated_at": "2027-01-01",
  "articles": [
   {
    "id": "a1",
@@ -336,6 +336,13 @@
    "title": "Global fertilizer market faces weak demand and limited supply",
    "url": "https://ukragroconsult.com/en/news/global-fertilizer-market-faces-weak-demand-and-limited-supply/",
    "published_at": "2026-12-15"
+  },
+  {
+   "id": "a58",
+   "source_name": "Thương hiệu và Công luận",
+   "title": "Ngành phân bón năm 2027: Từ lợi thế giá bán đến sức ép cạnh tranh",
+   "url": "https://thuonghieucongluan.com.vn/nganh-phan-bon-nam-2027-tu-loi-the-gia-ban-den-suc-ep-canh-tranh-a346589.html",
+   "published_at": "2026-12-27"
   }
  ],
  "events": [
@@ -1675,6 +1682,35 @@
     "a57"
    ],
    "impact": "Biến số liên quan: giá urê xuất khẩu Đông Nam Á (mặt bằng tham chiếu của DPM, DCM), kết quả thầu NFL."
+  },
+  {
+   "id": "ev47",
+   "title": "Giá urê quốc tế về 414 USD/tấn tháng 11/2026, từ đỉnh 857 USD/tấn tháng 4 (số WB)",
+   "summary": "Theo bài ngày 27/12/2026 dẫn Ngân hàng Thế giới: chỉ số giá phân bón toàn cầu quý 3/2026 giảm 22% so với quý trước, tháng 11 giảm gần 6% so với tháng 10; trung bình cả năm 2026 vẫn cao hơn 2025 khoảng 14%. Giá urê giảm từ 857 USD/tấn (tháng 4/2026) xuống 414 USD/tấn (tháng 11/2026). Dự báo 2027 của WB: chỉ số chung -12%, urê -16%, DAP -18%, kali MOP -9%. Một số nhà phân tích quốc tế cho rằng nguồn cung Trung Đông hồi phục chậm nên giá khó về ngay mức trước xung đột.",
+   "new_information": "Số giá urê tháng 11/2026 (414 USD/tấn) và mức giảm so với đỉnh tháng 4 (857 USD/tấn); dự báo 2027 giữ nguyên như bài 07/12.",
+   "key_figures": [
+    "Urê 414 USD/tấn (T11/2026)",
+    "Đỉnh 857 USD/tấn (T4/2026)",
+    "Chỉ số Q3 -22% q/q",
+    "WB 2027: urê -16%"
+   ],
+   "companies": [
+    "DPM",
+    "DCM"
+   ],
+   "segments": [
+    "Urê"
+   ],
+   "category": "price",
+   "topic_ids": [
+    "urea_world"
+   ],
+   "importance": 2,
+   "event_date": "2026-12-27",
+   "article_ids": [
+    "a58"
+   ],
+   "impact": "Biến số liên quan: giá urê Trung Đông/Trung Quốc tháng 12–1 và giá bán DPM/DCM; số WB là tổng hợp qua báo chí, chưa mở bản gốc WB."
   }
  ],
  "topics": [
@@ -1682,7 +1718,7 @@
    "id": "urea_world",
    "title": "Giá urê thế giới",
    "background": "Năm 2026, gián đoạn vận chuyển qua eo Hormuz đẩy giá urê FOB Trung Đông lên đỉnh 908 USD/tấn cuối tháng 4, sau đó giảm về khoảng 400 USD/tấn khi Trung Quốc cấp hạn ngạch xuất khẩu từ cuối tháng 5. Các phiên thầu của Ấn Độ (IPL, NFL, RCF) là mốc tham chiếu giá; phiên đóng 7/10/2026 có giá chào thấp nhất quanh 352–356 USD/tấn CFR. Giá khí châu Âu (TTF) ở mức cao khiến chi phí sản xuất urê Tây Bắc Âu lên khoảng 740 USD/tấn và Yara cắt giảm sản lượng amoniac.",
-   "next_check": "Kết quả phiên thầu mua 1,5 triệu tấn urê của Ấn Độ; mua vào của châu Âu và Brazil tháng 1/2027; hạn mức xuất khẩu urê Trung Quốc 2027; hạn ngạch xuất khẩu Nga (18,8 triệu tấn, đến hết tháng 5/2027); lưu thông qua eo Hormuz.",
+   "next_check": "Kết quả phiên thầu mua 1,5 triệu tấn urê của Ấn Độ; mua vào của châu Âu và Brazil tháng 1/2027; hạn mức xuất khẩu urê Trung Quốc 2027; hạn ngạch xuất khẩu Nga (18,8 triệu tấn, đến hết tháng 5/2027); lưu thông qua eo Hormuz. Thêm (01/01/2027): giá urê tháng 12/2026 theo WB Pink Sheet (đầu tháng 1).",
    "related_data": [
     "Bức tranh ngành › 02 Phân đạm (urê)",
     "?sub=urea#mt2"

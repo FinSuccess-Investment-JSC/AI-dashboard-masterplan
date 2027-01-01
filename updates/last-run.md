@@ -1,4 +1,4 @@
-# Lịch cập nhật — 01/01/2027 13:01
+# Lịch cập nhật — 01/01/2027 13:02
 
-- ✅ steel.hot-news: Thêm ev43: Hòa Phát giữ chào HRC 14.410–14.440 đ/kg, dự kiến +200 T1/2027 (SMM 28/12); thị phần 40,4% (9T/2026)
-- Hàng chờ Claude: 70 mục — port.corridors, power.evn-reservoirs, shipping.rates, construction.hot-topics, fertilizer.hot-news, pharma.hot-news, agri.hot-news, oil.price-policy, power.tariff-evn, oil.ai.channels
+- ✅ fertilizer.hot-news: Thêm ev47: urê 414 USD/t T11/2026 (đỉnh 857 T4), WB 2027 urê -16%; bài 27/12
+- Hàng chờ Claude: 69 mục — port.corridors, power.evn-reservoirs, shipping.rates, construction.hot-topics, pharma.hot-news, agri.hot-news, oil.price-policy, power.tariff-evn, oil.ai.channels, bank.ai.read
