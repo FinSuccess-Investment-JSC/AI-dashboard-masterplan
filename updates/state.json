@@ -914,9 +914,9 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 30/11/2026 (build_agri.py fixture, evidence.json)"
   },
   "agri.hot-news": {
-   "lastAttempt": "2026-12-18T13:05:16+07:00",
-   "lastSuccess": "2026-12-18T13:05:16+07:00",
-   "lastNote": "Thêm 4 bài (NSO T11 03/12; Báo Chính phủ 04/12; Ủy ban châu Âu 15/12 EUDR; GMA 15/12 Philippines nhập 5,36 triệu tấn gạo đến 10/12) và 5 sự kiện ev18–ev22; cập nhật nền chủ đề production/rice/coffee/export; updated_at 18/12/2026; build_agri_news: 15 bài, 22 sự kiện.",
+   "lastAttempt": "2027-01-01T13:03:16+07:00",
+   "lastSuccess": "2027-01-01T13:03:16+07:00",
+   "lastNote": "Thêm ev23: XK nông lâm thủy sản 2026 ước 75 tỷ USD (Bộ NN&MT, Vietnam+ 16/12)",
    "quiet": 0
   },
   "dairy.policy": {
@@ -6807,17 +6807,6 @@
    "signals": []
   },
   {
-   "id": "agri.hot-news",
-   "tier": "C",
-   "title": "Nông nghiệp · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
-   "since": "2026-12-21T15:51:20+07:00",
-   "reasons": [
-    "lịch 21/12 08:30",
-    "lịch 28/12 08:30"
-   ],
-   "signals": []
-  },
-  {
    "id": "oil.price-policy",
    "tier": "C",
    "title": "Cơ chế điều hành giá xăng dầu, Luật Dầu khí",
@@ -8635,7 +8624,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2027-01-01T13:02:44+07:00",
+ "updatedAt": "2027-01-01T13:03:16+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
