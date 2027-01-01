@@ -1,4 +1,4 @@
 # Lịch cập nhật — 01/01/2027 13:07
 
-- ✅ seafood.duties: Thêm FR 2026-26092 (23/12/2026): sơ bộ CVD tôm kỳ 01/04–31/12/2024, có trợ cấp, hủy một phần 164 công ty; mức % chưa đọc được (FR chặn) – ghi hạn chế, không đổi mức 2,84%
-- Hàng chờ Claude: 62 mục — port.corridors, power.evn-reservoirs, shipping.rates, construction.hot-topics, oil.ai.channels, bank.ai.read, shipping.policy, shipping.ai.cycle, steel.policy, construction.disbursement
+- ✅ shipping.policy: Kiểm 01/01/2027: tín hiệu chỉ là tin thảo luận Bộ luật Hàng hải và Đường thủy (sửa đổi), chưa xác nhận được trạng thái thông qua/hiệu lực nên không thêm; các module USTR/OFAC/IMO không có văn bản mới trong lượt (không đổi, giãn lịch lần 1)
+- Hàng chờ Claude: 61 mục — port.corridors, power.evn-reservoirs, shipping.rates, construction.hot-topics, oil.ai.channels, bank.ai.read, shipping.ai.cycle, steel.policy, construction.disbursement, construction.policy

@@ -1,6 +1,5 @@
-Lượt B 01/01: xong 4/7 mục Wi, hàng chờ B còn 25. HẾT CREDIT WI TUẦN (làm mới 00:00 T6 08/01).
-Xong: dược (P/E 12,38x, P/B 1,63x ngày 31/12), xút-clo (P4 28.159 CNY/t, NaOH 584 CNY/t ngày 31/12), bank.wi.daily (đến 31/12).
-bank.wi.monthly: chỉ ghép được tín dụng/huy động T10, dự báo lãi suất; thiếu macro_vn_activity, dự báo GDP/tỷ giá, TPDN bank -> đánh lỗi.
-Chưa làm: realestate.wi.daily/weekly (hết credit). Wi sửa vài số IIP/NK dược.
-test_bank_wi test_check_dates_rejects_bad_input lỗi vì ngày 2027-01-01 đang là hôm nay (test cứng); 12 test lỗi khác có sẵn trên main.
-Chưa kiểm giao diện bằng trình duyệt.
+Lượt C,D 01/01: xong 10/10, hàng chờ còn 62 (C,D 37)
+📈 Hàng chờ B: tăng 22 mục trong 7 ngày — nên thêm một giờ chạy cho routine Wi 09:00 hoặc tăng TAKE.
+Cập nhật số: Thép (HRC Hòa Phát 14.410–14.440 đ/kg, dự kiến +200 T1/2027), Phân bón (urê 414 USD/t T11/2026), Dược (268 thuốc trúng thầu đến T11), Nông nghiệp (XK 2026 ước 75 tỷ USD), Xăng dầu (kỳ 24/12 QĐ 3495; dự thảo gia hạn thuế tới 31/03/2027), Tôm CVD (sơ bộ FR 2026-26092, chưa đọc được mức %).
+Không có gì mới: power.tariff-evn, power.policy, seafood.trade, shipping.policy.
+Test nền: 13 test lỗi sẵn có trên main (không do lượt này). Chưa kiểm giao diện bằng trình duyệt.

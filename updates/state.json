@@ -484,9 +484,10 @@
    "quiet": 1
   },
   "shipping.policy": {
-   "lastAttempt": "2026-12-23T13:02:33+07:00",
-   "lastSuccess": "2026-12-23T13:02:33+07:00",
-   "lastNote": "Tín hiệu chỉ là tin Bộ luật Hàng hải đang soạn thảo, chưa có văn bản/số mới; giữ nguyên"
+   "lastAttempt": "2027-01-01T13:07:49+07:00",
+   "lastSuccess": "2027-01-01T13:07:49+07:00",
+   "lastNote": "Kiểm 01/01/2027: tín hiệu chỉ là tin thảo luận Bộ luật Hàng hải và Đường thủy (sửa đổi), chưa xác nhận được trạng thái thông qua/hiệu lực nên không thêm; các module USTR/OFAC/IMO không có văn bản mới trong lượt",
+   "quiet": 1
   },
   "shipping.rates": {
    "lastAttempt": "2026-12-29T13:02:15+07:00",
@@ -6834,27 +6835,6 @@
    "signals": []
   },
   {
-   "id": "shipping.policy",
-   "tier": "C",
-   "title": "USTR phí cảng (hết hoãn ~10/11/2026), OFAC/EU cấm vận, IMO NZF (4/12/2026), EU ETS; Bộ luật Hàng hải (QH kỳ 2 10/2026), TT phí hàng hải",
-   "since": "2026-12-26T07:42:50+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "news.shipping-policy",
-     "seenAt": "2026-12-26T07:42:50+07:00",
-     "what": "Xây dựng Bộ Luật hàng hải và Đường thuỷ nội địa: Cơ chế pháp lý hiện đại hoá lĩnh vực chuyên ngành - BÁO AN NINH HẢI PHÒNG — https://news.google.com/rss/articles/CBMiwwFBVV95cUxOU3VFNU9ET3R0dE1zQVNKbVAteDlDTXAtTnVxbVhUZG4xc2pGUzMtUHc3RTB0SVp1YUpCTDdIaWJ4RmhHMWdvSTlEZmhFNVlmM3dnZlJaNnpUQ0FYbThWMkI0bUwyelcyYUV2MVVaeTYzcVEyZ2pJdnhkdGJzX3FZS25hQk1KRDBmTHFicXNUMGZpeUdEc3dETGl5TXBFOC1QQzF5VDE2Ukx1NDZPY1QyUzdwNWVUMmlyUm5SUk5lZzhZcXM?oc=5"
-    },
-    {
-     "watcher": "news.shipping-policy",
-     "seenAt": "2026-12-31T16:07:34+07:00",
-     "what": "Bà Tô Ái Vang, Phó trưởng đoàn chuyên trách Đoàn đại biểu Quốc hội TP Cần Thơ, góp ý dự án Bộ luật Hàng hải và Đường thủy Việt Nam (sửa đổi) — https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNS1JTzc2T2FEdkZwUm5oWFRVVXNVR1AzV0tDMHBvWS1XYk5KMzlYa0h1T1IwRk9FczI1NWNoUE42YkVLTmwtc0pwRVBZTFVPV0pNMFk2WWU4cS01MHJybzNmSlJXQUE3dHEtV3dZMWFMdVRYcWxKUUtoMTY5SUMtTXJwWkR1SG0xSFJLWGM1T3NBcjZQUkZoN3dvYnd3VWR2cVdzaWxUWXBrX2l1VTVrM3RWUGNxdGk1RUp5Z0p3Mnd6WmNnWUFMV0MwZEYyTjUz?oc=5"
-    }
-   ]
-  },
-  {
    "id": "shipping.ai.cycle",
    "tier": "D",
    "title": "Vận tải biển: vị trí trong chu kỳ, đọc nhanh",
@@ -8393,7 +8373,7 @@
    "signals": []
   }
  ],
- "updatedAt": "2027-01-01T13:07:33+07:00",
+ "updatedAt": "2027-01-01T13:07:49+07:00",
  "health": [
   {
    "at": "2026-12-15T15:51:10+07:00",
